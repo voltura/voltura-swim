@@ -78539,5 +78539,71 @@
       }
     ],
     "photoSources": []
+  },
+  {
+    "id": "badholmarna-bovallstrand",
+    "name": "Badholmarna i Bovallstrand",
+    "operator": "AB Bovallstrands Badinrättning",
+    "municipalityCode": "1427",
+    "format": "factsOnly",
+    "requiredSourceHeading": "Bastu",
+    "url": "https://www.badholmarna.se/bastu/",
+    "address": "Badholmsvägen, Bovallstrand",
+    "district": "Bovallstrand",
+    "location": [
+      58.474833,
+      11.315667
+    ],
+    "environment": "outdoor",
+    "pools": [],
+    "amenities": [
+      "sauna"
+    ],
+    "photoSources": [],
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Fredagsbastuns kalender",
+          "url": "https://www.badholmarna.se/#kalender"
+        },
+        {
+          "title": "Vägbeskrivning till Badholmarna",
+          "url": "https://www.badholmarna.se/hitta-hit/"
+        }
+      ]
+    },
+    "booking": [
+      {
+        "title": "Boka privat bastu på Badholmarna",
+        "url": "https://badholmarna.bokamera.se/book"
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://www.badholmarna.se/bastu/",
+        "title": "Badholmarnas bastu och besöksregler",
+        "selector": "main h1",
+        "requiredText": "^Bastu$",
+        "rules": [
+          {
+            "selector": "#fredagsbastu .prose li",
+            "lineCount": 2,
+            "pattern": "^Damer 15:00 till 18:00 Herrar 18:15 till ca 20:30$",
+            "text": "På fredagar under bastusäsongen: damer 15.00–18.00, herrar 18.15–cirka 20.30. Kontrollera kalendern inför besöket."
+          },
+          {
+            "selector": "#fredagsbastu .prose p",
+            "pattern": "^Pris per gång 50 kr, terminskort 350 kr och årskort 650 kr[.] Endast betalning via Swish[.]$",
+            "text": "Fredagsbastun kostar 50 kr per tillfälle och betalas med Swish."
+          },
+          {
+            "selector": ".phero-lead",
+            "pattern": "^Hyr hela bastun för ditt sällskap, max 10 personer[.] Bokning och tillgänglighet sköts i vårt bokningssystem[.]$",
+            "text": "Privat bastu bokas separat för upp till tio personer. Lediga tider visas i bokningen."
+          }
+        ]
+      }
+    ]
   }
 ]

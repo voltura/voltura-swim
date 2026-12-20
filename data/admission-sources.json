@@ -1,4 +1,24 @@
 {
+  "badholmarna-bovallstrand": [
+    {
+      "url": "https://www.badholmarna.se/bastu/",
+      "title": "Fredagsbastu: engångsentré och kort",
+      "selector": "#fredagsbastu .prose",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^Pris per gång \\d+ kr, terminskort \\d+ kr och årskort \\d+ kr[.] Endast betalning via Swish[.]$",
+      "requiredPriceRows": 1
+    },
+    {
+      "url": "https://www.badholmarna.se/bastu/",
+      "title": "Privat bastu: tre timmar",
+      "selector": "main .boka-pris",
+      "rows": "p.boka-pris",
+      "prices": true,
+      "priceRows": "^\\d[ \\d]* kr / 3 timmar$",
+      "requiredPriceRows": 1
+    }
+  ],
   "grinda-sea-lodge-bastu": [
     {
       "url": "https://grinda.se/aktiviteter/",

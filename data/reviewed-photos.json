@@ -1,4 +1,19 @@
 {
+  "badholmarna-bovallstrand": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Badholmarna.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Badholmarna.jpg/960px-Badholmarna.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Badholmarna.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Ascilto",
+      "caption": "Badholmarna vid Bottnafjorden i Bovallstrand.",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": true
+    }
+  ],
   "grinda-sea-lodge-bastu": [
     {
       "url": "https://upload.wikimedia.org/wikipedia/commons/7/74/SAT_Grinda_20250825_Batch_15.jpg",
