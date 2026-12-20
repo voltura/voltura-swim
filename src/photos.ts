@@ -25,7 +25,9 @@ function displayablePhotos(section: Section) {
 
 export function facilityThumbnails(facilities: Facility[]) {
   const owners = new Map<string, Set<string>>();
-  for (const facility of facilities) for (const photo of gallery(facility)) {
+  // Gallery display may combine multiple URLs, but section covers retain
+  // their original image URLs and ownership.
+  for (const facility of facilities) for (const photo of facility.sections.flatMap(displayablePhotos)) {
     const key = photoIdentity(photo);
     const existing = owners.get(key) ?? new Set<string>();
     existing.add(facility.id);
@@ -44,6 +46,46 @@ export function facilityThumbnails(facilities: Facility[]) {
   return bySection;
 }
 
+// Only canonicalize transformations we recognize. On other hosts a query
+// parameter may be the image ID itself (for example Luleå's archive).
+function galleryIdentity(photo: Photo) {
+  const url = new URL(photo.url);
+  if (url.origin === "https://motionera.stockholm" &&
+      /^\/(?:optimized\/[a-z\d_]+\/)?siteassets\//iu.test(url.pathname) &&
+      [...url.searchParams.keys()].every(key => key === "format")) {
+    return url.origin + url.pathname.replace(/^\/optimized\/[a-z\d_]+(?=\/siteassets\/)/iu, "");
+  }
+  if (url.origin === "https://cdn.medley.se" && !url.search &&
+      /^\/uploads\/[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}__[\da-f]{40}\.(?:jpe?g|png|webp)$/iu.test(url.pathname)) {
+    return photoIdentity(photo);
+  }
+  if (url.origin === "https://www.visitkarlskrona.se" &&
+      [...url.searchParams.keys()].every(key => key === "itok")) {
+    const asset = /^\/sites\/cb_visitkarlskrona\/files\/styles\/[a-z\d_]+\/http\/images\.citybreak\.com\/(\d+\.jpe?g\.webp)$/iu.exec(url.pathname);
+    if (asset) return url.origin + "/citybreak-image/" + asset[1];
+  }
+  return photo.url;
+}
+
 export function gallery(facility: Facility) {
-  return [...new Map(facility.sections.flatMap(displayablePhotos).map(photo => [photo.url, photo])).values()];
+  const photos = new Map<string, Photo>();
+  for (const section of facility.sections) for (const photo of displayablePhotos(section)) {
+    const key = galleryIdentity(photo);
+    const previous = photos.get(key);
+    if (!previous) {
+      photos.set(key, photo);
+      continue;
+    }
+    // Keep an explicit credit and license together. Otherwise preserve
+    // the already preferred cover and its optimized preview.
+    const replace = Boolean(photo.license) !== Boolean(previous.license) ? Boolean(photo.license)
+      : (photo.cover === true && previous.cover !== true) || (previous.cover === false && photo.cover !== false);
+    const [keeper, duplicate] = replace ? [photo, previous] : [previous, photo];
+    photos.set(key, {
+      ...keeper,
+      caption: keeper.caption || duplicate.caption,
+      ...(keeper.publisher || !duplicate.publisher ? {} : { publisher: duplicate.publisher }),
+    });
+  }
+  return [...photos.values()];
 }

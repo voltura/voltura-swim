@@ -18,7 +18,7 @@ registerHooks({ resolve(specifier, context, next) {
   return next(url, context);
 } });
 const { facilityDetail } = await import("../src/views.ts");
-const { facilityThumbnails } = await import("../src/photos.ts");
+const { facilityThumbnails, gallery } = await import("../src/photos.ts");
 const full = JSON.parse(await readFile(new URL("../public/pilots/no/catalog.v1.json", import.meta.url), "utf8"));
 const facility = full.facilities.find(entry => entry.id === "no-forsand-svommehall");
 const existingCover = {
@@ -91,4 +91,32 @@ test("Täby's two reviewed photos keep the existing gallery and cover", async ()
     assert.equal(photo.cover, false);
   }
   assert.equal(isCatalogue(seed), true);
+});
+
+test("venue galleries collapse reviewed image variations without changing their card cover", () => {
+  const stockholm = "https://motionera.stockholm";
+  const asset = "/siteassets/motionera-simma-och-trana/simhallar/farstasimhall.jpg";
+  const city = { ...existingCover, url: stockholm+"/optimized/c2x1_medium"+asset+"?format=jpeg", preview:stockholm+"/optimized/c2x1_xsmall"+asset+"?format=webp" };
+  const duplicate = { ...city, url:stockholm+"/optimized/large"+asset, preview:undefined, cover:false, publisher:"Stockholms stad" };
+  const archiveId = n => ({ ...archive, url:"https://bildinternet.lulea.se/getWebbImage.aspx?bildnummer="+n });
+  const imageId="abeae081-4999-4c13-90a8-3cb77a927651", medley = (hash,caption) =>
+    ({url:"https://cdn.medley.se/uploads/"+imageId+"__"+hash.repeat(40)+".jpeg",source:"https://www.medley.se/logarangsbadet/",caption});
+  const tourism = (style) => ({...archive,url:"https://www.visitkarlskrona.se/sites/cb_visitkarlskrona/files/styles/"+style+"/http/images.citybreak.com/1443752.jpeg.webp?itok=x"});
+  const [venue] = fixture([city,duplicate,archiveId(1),archiveId(2),medley("a",""),medley("b","Pool"),tourism("slide_large"),tourism("cbis_product_large")]).facilities;
+  const items = gallery(venue);
+  assert.deepEqual(items.map(p=>p.url),[city.url,archiveId(1).url,archiveId(2).url,medley("a","").url,tourism("slide_large").url]);
+  assert.equal(items[0].publisher,"Stockholms stad");
+  assert.equal(items[0].preview,city.preview);
+  assert.equal(items[3].caption,"Pool");
+  assert.deepEqual(facilityThumbnails([venue]).get(venue.sections[0].id),city);
+  const [licensed] = fixture([city,{...duplicate,source:"https://example.com/rights",license:archive.license}]).facilities;
+  assert.equal(gallery(licensed)[0].source,"https://example.com/rights");
+  assert.equal(gallery(licensed)[0].license.url,archive.license.url);
+  const [disjoint] = fixture([city,{...city,url:city.url+"&image=other"},{...duplicate,url:duplicate.url.replace(stockholm,"https://other.example")}]).facilities;
+  assert.equal(gallery(disjoint).length,3);
+  const [twoSections] = fixture([{...tourism("slide_large"),caption:"Simbassängen inomhus",cover:undefined}]).facilities;
+  twoSections.sections.push({...twoSections.sections[0],id:"second-pool",
+    photos:[{...tourism("cbis_product_large"),caption:"Simbassängen utomhus",cover:undefined}]});
+  assert.equal(gallery(twoSections).length,1);
+  assert.equal(facilityThumbnails([twoSections]).get("second-pool").url,tourism("cbis_product_large").url);
 });
