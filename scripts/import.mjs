@@ -31,7 +31,7 @@ import { applyTrampoolinSessions } from "./trampoolin-application.mjs";
 import { collectTrampoolinSessions } from "./trampoolin-sessions.mjs";
 import { refreshBabysim } from "./babysim.mjs";
 import { normalizeHolidayRules } from "../src/availability.ts";
-import { applyReviewedSpas } from "../src/model.ts";
+import { applyReviewedAbsences, applyReviewedSpas } from "../src/model.ts";
 import { importCityClasses, importMedleyClasses, applyClassTimetables } from "./classes.mjs";
 import { applyReviewedContacts } from "./reviewed-contacts.mjs";
 import admissionSources from "../data/admission-sources.json" with { type: "json" };
@@ -371,6 +371,7 @@ if (duplicates.size) throw new Error("Duplicate facility IDs: " + [...duplicates
 if (facilities.length < 19) throw new Error("Catalogue is unexpectedly incomplete");
 applyReviewedContacts(facilities);
 applyReviewedSpas(facilities);
+applyReviewedAbsences(facilities);
 applyReviewedPhotos(facilities);
 const [cityClasses, medleyClasses] = await Promise.all([
   trySource("Stockholm City group training", () => importCityClasses(fetchOfficial, facilities, today, stamp)),

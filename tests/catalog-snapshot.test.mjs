@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { assertOpeningHoursCoverage, isCatalogSnapshot, newerCompatibleSnapshot, openingHoursChecked } from "../scripts/catalog-snapshot.mjs";
-import { applyReviewedSpas } from "../src/model.ts";
+import { applyReviewedAbsences, applyReviewedSpas, facilityAmenity } from "../src/model.ts";
 import reviewedSpas from "../data/reviewed-spas.json" with { type: "json" };
 
 const checkedIn = JSON.parse(readFileSync(new URL("../public/data/catalog.v1.json", import.meta.url), "utf8"));
@@ -81,4 +81,18 @@ test("snapshots with duplicate facilities or missing section data are rejected",
   other.id = otherId;
   invalid.facilities[1].id = invalid.facilities[0].id;
   assert.equal(isCatalogSnapshot(invalid), false);
+});
+
+test("the firsthand hot tub correction applies only to Saltsjöqvarn, including cached data", () => {
+  const facility = structuredClone(checkedIn.facilities.find(item => item.id === "vana-spa-saltsjoqvarn"));
+  const other = structuredClone(facility);
+  other.sections[0].id = "other-spa";
+  const sauna = structuredClone(facility.sections[0].amenities.sauna);
+  for (const available of [null, true]) {
+    facility.sections[0].amenities.hotTub = { available, count: 1 };
+    applyReviewedAbsences([facility, other]);
+    assert.deepEqual(facilityAmenity(facility, "hotTub"), { available: false });
+    assert.deepEqual(facility.sections[0].amenities.sauna, sauna);
+    assert.deepEqual(facilityAmenity(other, "hotTub"), { available: null });
+  }
 });

@@ -1,3 +1,4 @@
+import reviewedAbsences from "../data/reviewed-amenity-absences.json" with { type: "json" };
 import reviewedSpas from "../data/reviewed-spas.json" with { type: "json" };
 import { noticeApplies } from "./availability.ts";
 
@@ -148,6 +149,19 @@ export type Catalog = {
   cardThumbnails?: Record<string, string>;
   coverage?: Coverage[];
 };
+
+// A firsthand negative is distinct from silence on an operator page. Apply it
+// to the same section in fresh imports and in older cached catalogues.
+export function applyReviewedAbsences(facilities: Facility[]) {
+  for (const { sectionId, amenity } of reviewedAbsences) {
+    const key = amenityKeys.find(item => item === amenity);
+    if (!key) throw new Error("Unknown reviewed amenity: " + amenity);
+    for (const facility of facilities) {
+      const section = facility.sections.find(item => item.id === sectionId);
+      if (section) section.amenities[key] = { available: false };
+    }
+  }
+}
 
 export function applyReviewedSpas(facilities: Facility[]) {
   const sources = new Map<string, { url: string; name?: string }>(Object.entries(reviewedSpas));

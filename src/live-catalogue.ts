@@ -3,7 +3,7 @@ import { isCatalogue } from "./catalogue-schema.mjs";
 import { base } from "./html";
 import { cachedRelease, saveRelease } from "./release-cache";
 import type { Language } from "./i18n";
-import { backfillReviewedSpas, poolStatistics, validStatistics } from "./model";
+import { applyReviewedAbsences, backfillReviewedSpas, poolStatistics, validStatistics } from "./model";
 
 const pilot = activeMarket !== "se" && !publishedMarkets.includes(activeMarket);
 const local = import.meta.env.DEV || pilot;
@@ -62,6 +62,7 @@ async function parseCatalogue(response: Response, p?: Pointer, market = activeMa
   if (!isCatalogue(data) || market !== "se" && (!("market" in data) || data.market !== market ||
     data.facilities.some(facility => !facility.id.startsWith(market + "-"))) || p && data.generatedAt !== p.generatedAt) throw new Error("Invalid release catalogue");
   backfillReviewedSpas(data.facilities);
+  applyReviewedAbsences(data.facilities);
   return { data, release: p?.release ?? data.generatedAt };
 }
 export async function offlineCatalogue() {
