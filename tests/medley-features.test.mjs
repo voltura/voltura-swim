@@ -268,10 +268,10 @@ test("Medley shows the Myrsjö opening estimate only before regular public swimm
   const directory = '<div class="region"><h4>Stor-Stockholm</h4>' + names.map(id => '<a href="/' + id + '/">' + id + '</a>').join("") + "</div>";
   const open = '<td><time datetime="08:00">08:00</time>–<time datetime="18:00">18:00</time></td>';
   const regular = "<table><tbody><tr><td>Simhall</td>" + open.repeat(7) + "</tr></tbody></table>";
-  const refresh = async (today, opening, edition, prior) => {
+  const refresh = async (today, opening, edition, prior, homeHeading = "<h1>Snart öppnar Myrsjö badhus</h1>") => {
     const { venues } = await importMedley(async url => {
       if (url.endsWith("/vara-anlaggningar/")) return directory;
-      if (url === myrsjo) return site([], myrsjo, "<main><h1>Snart öppnar Myrsjö badhus</h1></main>");
+      if (url === myrsjo) return site([], myrsjo, "<main>" + homeHeading + "</main>");
       if (url === myrsjo + "oppettider/") return opening;
       if (url === campaign && edition) return '<link rel="canonical" href="' + campaign + '"><main>'
         + "<p>Du köper medlemskapet nu. Det börjar gälla när Myrsjö Badhus öppnar i februari.</p>"
@@ -302,6 +302,21 @@ test("Medley shows the Myrsjö opening estimate only before regular public swimm
   assert.equal(opened.sections[0].closure,undefined);
   assert.ok(opened.sections[0].hours.some(group => group.kind === "swim"));
   assert.deepEqual(opened.sections[0].notices, []);
+
+  const headline = "<h1>Den 22 februari 2027 öppnar Myrsjö badhus</h1>";
+  const exact = await refresh("2027-02-20", regular, edition, undefined, headline);
+  assert.equal(exact.upcoming, true, "published future hours do not mean the pool has opened");
+  assert.deepEqual(exact.sections[0].closure, { to: "2027-02-21", url: myrsjo, text: "Badhuset har inte öppnat än." });
+  assert.deepEqual(exact.sections[0].notices, [{
+    text: "Medley anger 22 februari 2027 som öppningsdatum för Myrsjö badhus.", url: myrsjo, to: "2027-02-22",
+  }]);
+  const openingDay = await refresh("2027-02-22", regular, edition, undefined, headline);
+  assert.equal(openingDay.upcoming, undefined);
+  assert.equal(openingDay.sections[0].closure, undefined);
+  assert.deepEqual(openingDay.sections[0].notices, []);
+
+  const hidden = await refresh("2027-02-20", regular, edition, undefined, '<div hidden>' + headline + '</div>');
+  assert.equal(hidden.sections[0].closure, undefined);
 });
 
 test("Medley assigns a diving tower to the section its sources describe", () => {

@@ -575,7 +575,15 @@ export function medleyHours($, venue, today, checkedAt) {
   const tabyHolidayDates = new Set();
   const staleFjaras = new Map();
   const exactHoursPage = $("link[rel=canonical]").attr("href") === source.url;
-  for (const header of $(".info-box h4").toArray()) {
+  const hidden = "[hidden],[aria-hidden=true i],[inert]";
+  const holidayHeaders = $(".info-box h4").toArray();
+  const tabyLap = "50-m motionssim";
+  const tabySplitDates = new Set(["2026-12-28", "2026-12-29", "2027-01-04", "2027-01-05", "2027-01-07"]);
+  const tabySplitPage = exactHoursPage && venue.id === "taby-simhall" &&
+    source.url === medley + "/taby-simhall/oppettider/" &&
+    normal($("main h1").text()) === "Öppettider på Täby Simhall" &&
+    holidayHeaders.filter(header => normal($(header).text()) === tabyLap).length === 1;
+  for (const header of holidayHeaders) {
     const label = normal($(header).text());
     const group = hours.find(entry => entry.label.toLowerCase() === label.toLowerCase());
     const items = $(header).parent().find(".price-item").toArray();
@@ -615,11 +623,38 @@ export function medleyHours($, venue, today, checkedAt) {
         continue;
       }
     }
+    // Täby's official 50 m lap timetable lists the morning and evening as
+    // separate rows in one panel on these dates. Preserve the midday gap.
+    const tabySplit = new Map();
+    if (tabySplitPage && label === tabyLap && !$(header).closest(hidden).length) {
+      for (const item of items) {
+        const name = normal($(item).find(".price-label").text());
+        const date = isoDate(name, today);
+        if (!tabySplitDates.has(date)) continue;
+        const rows = tabySplit.get(date) ?? [];
+        rows.push({ item, name, value: normal($(item).find(".price-value").text()) });
+        tabySplit.set(date, rows);
+      }
+    }
     for (const item of items) {
       const name = normal($(item).find(".price-label").text());
       const value = normal($(item).find(".price-value").text());
       const date = isoDate(name, today);
       if (!date) continue;
+      const split = tabySplit.get(date);
+      if (split?.length > 1) {
+        if (split[0].item !== item) continue;
+        const intervals = split.length === 2 && split.every(row => /^\(\d{1,2} (?:Dec|Jan)\)$/u.test(row.name) &&
+          !$(row.item).closest(hidden).length && /^\d{2}:\d{2} *[-–] *\d{2}:\d{2}$/u.test(row.value))
+          ? timePairs(split.flatMap(row => row.value.match(/\d{2}:\d{2}/gu))) : null;
+        intervals?.sort((a, b) => a.start - b.start);
+        if (intervals && intervals[0].end < intervals[1].start) {
+          exceptions.push({ label, kind: group.kind, from: date, to: date, intervals });
+        } else {
+          exceptions.push({ label, kind: group.kind, from: date, to: date, unconfirmed: true });
+        }
+        continue;
+      }
       const times = [...value.matchAll(/\b\d{1,2}:\d{2}\b/gu)].map(match => match[0]);
       const closed = /\bstängt\b/iu.test(value) || !value && /\bstängt\b/iu.test(name);
       const intervals = closed ? [] : times.length ? timePairs(times) : null;
@@ -1221,8 +1256,15 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
     && swimHours.length === 1 && bookedActivityHours.test(swimHours[0].label);
   const isSimstadion = venue.id === simstadion.id;
   const offSeason = isSimstadion && !hasSwim ? winterOutdoorClosure(today, simstadion.municipalSource) : openingData.closure;
-  const upcoming = venue.id === "myrsjo-badhus" && !hasSwim && Boolean(upcomingHeading);
-  if (upcoming) notices.push({ text: upcomingHeading, url: venue.url });
+  const myrsjoHeadline = $("main h1").filter((_, node) => !$(node).closest("[hidden],[aria-hidden=true i],[inert]").length);
+  const myrsjoOpening = venue.id === "myrsjo-badhus" && venue.url === medley + "/myrsjo-badhus/" &&
+    $("link[rel=canonical]").attr("href") === venue.url && myrsjoHeadline.length === 1 &&
+    normal(myrsjoHeadline.text()) === "Den 22 februari 2027 öppnar Myrsjö badhus" ? "2027-02-22" : undefined;
+  const myrsjoPending = myrsjoOpening && today < myrsjoOpening;
+  const upcoming = venue.id === "myrsjo-badhus" && Boolean(myrsjoPending || !hasSwim && upcomingHeading);
+  if (myrsjoPending) {
+    notices.push({ text: "Medley anger 22 februari 2027 som öppningsdatum för Myrsjö badhus.", url: venue.url, to: myrsjoOpening });
+  } else if (upcoming) notices.push({ text: upcomingHeading, url: venue.url });
   if (venue.id === "solskiftesbadet" && !reservationOnly) {
     const bookingText = factsPage("main p").toArray().map(item => normal(factsPage(item).text())).find(line => /öppet i samband med bokade aktiviteter/iu.test(line));
     if (bookingText) notices.push({ text: bookingText, url: poolFactsUrl(venue) });
@@ -1305,7 +1347,8 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
     pools: isSimstadion ? simstadion.pools : outdoorConfig?.outdoorOnlyLength
       ? details.pools.filter(pool => pool.length !== outdoorConfig.outdoorOnlyLength) : details.pools,
     poolCount: isSimstadion ? simstadion.pools.length : details.count,
-    ...(offSeason ? { closure: offSeason } : {}),
+    ...(myrsjoPending ? { closure: { to: addDays(myrsjoOpening, -1), url: venue.url, text: "Badhuset har inte öppnat än." } }
+      : offSeason ? { closure: offSeason } : {}),
     ...(reservationOnly ? { reservationOnly: true } : {}),
     photos: isSimstadion ? [simstadion.photo] : medleyPhotos($, factsPage, venue), booking, schedules, visit,
     sources: { hours: source, facts: { url: swimming ? poolFactsUrl(venue) : venue.url, checkedAt }, directory: directorySource },
@@ -1618,7 +1661,7 @@ async function collectHuvudstabadetRamp(section, prior, fetchOfficial, trySource
 
 async function collectMyrsjoOpening(section, prior, today, fetchOfficial, trySource) {
   const to = "2027-02-28";
-  if (today > to) return;
+  if (today > to || section.closure?.url === section.website) return;
   const url = section.website + "vinterkampanj/";
   const announced = await trySource(url, async () => {
     const page = load(await fetchOfficial(url));
