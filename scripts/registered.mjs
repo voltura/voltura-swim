@@ -3173,7 +3173,7 @@ function parseHultsfredHours($, venue, source, today, educationCalendar, prior) 
     { ...makeGroup(swimming, week, source), ...validity },
     { ...makeGroup({ label: "Insläpp", kind: "entry" }, admission, source), ...validity },
   ];
-  const holiday = hagadalChristmas($, article, source, start, today, lead);
+  const holiday = hagadalChristmas($, article, source, start, today, lead, prior);
   const retained = !holiday && retainedHagadalChristmas(prior, source, today);
   const hold = hagadalSchoolHolidayHold(educationCalendar, today, prior);
   return { ...(retained || { hours }), exceptions: [...(holiday ?? retained?.exceptions ?? []), ...hold] };

@@ -137,6 +137,18 @@ test("Hagadal uses exact water rows and separate last entry for its Christmas sc
   assert.deepEqual(cell(result,"Bad","2026-12-24"),[]);
   assert.equal(cell(result,"Bad","2026-12-27"),null);
   assert.equal(cell(result,"Insläpp","2026-12-27"),null);
+  const sunday = "<tr><td>Söndag 27 dec</td><td>13.00 – 16.45</td><td>9.00 – 17.00</td></tr>";
+  const revised = page.replace("2026-12-03T11:11:30","2026-12-17T15:04:53")
+    .replace("<tr><td>Måndag 28 dec",sunday+"<tr><td>Måndag 28 dec");
+  const complete = parse(venue,revised,"2026-12-22",undefined,result);
+  assert.deepEqual(cell(complete,"Bad","2026-12-27"),[{start:780,end:1005}]);
+  assert.deepEqual(cell(complete,"Insläpp","2026-12-27"),[{start:780,end:975}]);
+  assert.notEqual(complete.sources.hours.checkedAt,result.sources.hours.checkedAt);
+  for (const partial of [revised.replace(sunday,""),page,revised.replace("Måndag 28 dec","Tisdag 28 dec")]) {
+    const kept = parse(venue,partial,"2026-12-23",undefined,complete);
+    assert.deepEqual(kept.exceptions,complete.exceptions);
+    assert.equal(kept.sources.hours.checkedAt,complete.sources.hours.checkedAt);
+  }
   const malformed=page.replace("Måndag 21 dec","Tisdag 21 dec");
   const retained=parse(venue,malformed,"2026-12-24",undefined,result);
   assert.deepEqual(retained.exceptions,result.exceptions);

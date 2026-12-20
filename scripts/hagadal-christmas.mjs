@@ -6,7 +6,7 @@ import { addOverride, clockRanges, dateOf, weekdays } from "./swedish-timetable.
 const from = "2026-12-21", to = "2027-01-06", missing = "2026-12-27";
 const scopes = [{ label: "Bad", kind: "swim" }, { label: "Insläpp", kind: "entry" }];
 
-export function hagadalChristmas($, article, source, start, today, lead) {
+export function hagadalChristmas($, article, source, start, today, lead, prior) {
   if (today > to || start !== "2026-08-31" || source.url !== "https://www.hultsfred.se/artikel/simhallens-oppettider/" ||
     $("link[rel=canonical]").length !== 1 || $("link[rel=canonical]").attr("href") !== source.url ||
     article.find("h1").length !== 1 || normal(article.find("h1").text()) !== "Simhallens öppettider") return;
@@ -18,6 +18,11 @@ export function hagadalChristmas($, article, source, start, today, lead) {
   const cells = node => $(node).children("th,td").toArray().map(cell => normal($(cell).text()));
   if (cells(header).join("|") !== "|Simhall|Friskotek") return;
 
+  const edition = $('meta[property="article:modified_time"]');
+  const updated = edition.attr("content")?.slice(0, 10);
+  if (edition.length !== 1 || !/^2026-12-\d{2}$/u.test(updated ?? "")) return;
+  const priorSunday = reviewedHagadalRows(prior, source).filter(item => item.from === missing);
+  const oldEdition = updated < "2026-12-17" && !priorSunday.some(item => !item.unconfirmed);
   const values = new Map();
   let active;
   try {
@@ -29,7 +34,7 @@ export function hagadalChristmas($, article, source, start, today, lead) {
         if (!match) return;
         active = dateOf(match[2] + " " + match[3], today, match[3] === "dec" ? 2026 : 2027);
         if (!active || active < from || active > to || weekdays[weekday(active)] !== match[1] ||
-          active === missing || values.has(active) || (values.size && active <= [...values.keys()].at(-1))) return;
+          values.has(active) || (values.size && active <= [...values.keys()].at(-1))) return;
         values.set(active, []);
       } else if (!active || !values.get(active).length || values.get(active).at(-1).closed) return;
       if (/^stängt$/iu.test(water) && label) values.get(active).push({ closed: true });
@@ -40,10 +45,10 @@ export function hagadalChristmas($, article, source, start, today, lead) {
       }
     }
   } catch { return; }
-  if (values.size !== 16) return;
+  if (values.size !== 17 && !(oldEdition && values.size === 16 && !values.has(missing))) return;
   const exceptions = [];
   for (let date = from; date <= to; date = addDays(date, 1)) {
-    if (date === missing) {
+    if (date === missing && !values.has(date)) {
       scopes.forEach(group => exceptions.push({ from: date, to: date, kind: group.kind, label: group.label, unconfirmed: true }));
       continue;
     }
@@ -58,13 +63,23 @@ export function hagadalChristmas($, article, source, start, today, lead) {
   return exceptions;
 }
 
-export function retainedHagadalChristmas(prior, source, today) {
-  if (today > to || prior?.sources.hours.url !== source.url) return;
-  const exceptions = prior.exceptions.filter(row => row.from === row.to && row.from >= from && row.to <= to &&
+function reviewedHagadalRows(prior, source) {
+  if (prior?.sources?.hours?.url !== source.url) return [];
+  return (prior.exceptions ?? []).filter(row => row.from === row.to && row.from >= from && row.to <= to &&
     scopes.some(group => row.kind === group.kind && row.label === group.label));
-  if (exceptions.length === 34 && exceptions.filter(row => row.from === missing && row.unconfirmed).length === 2) {
-    return { hours: prior.hours, hoursSource: prior.sources.hours, exceptions };
+}
+
+export function retainedHagadalChristmas(prior, source, today) {
+  if (today > to) return;
+  const exceptions = reviewedHagadalRows(prior, source);
+  if (exceptions.length !== 34) return;
+  for (let date = from; date <= to; date = addDays(date, 1)) {
+    const rows = exceptions.filter(item => item.from === date);
+    if (rows.length !== 2 || !scopes.every(group => rows.some(item => item.kind === group.kind && item.label === group.label)) ||
+        !(rows.every(item => Array.isArray(item.intervals) && !item.unconfirmed) ||
+          date === missing && rows.every(item => item.unconfirmed))) return;
   }
+  return { hours: prior.hours, hoursSource: prior.sources.hours, exceptions };
 }
 
 export function hagadalSchoolHolidayHold(calendar, today, prior) {
