@@ -47,6 +47,7 @@ jobs:
         run: npm run build
         env:
           VITE_SWIM_PUBLISHED_MARKETS: ${{ vars.SWIM_PUBLISHED_MARKETS }}
+          SWIM_HOSTED_SWEDEN: "1"
           SWIM_BASE: ${{ steps.pages.outputs.base_path }}/
           SWIM_SITE_URL: ${{ steps.pages.outputs.base_url }}
       - name: Name the Pages artifact for this build attempt

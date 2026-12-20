@@ -199,6 +199,11 @@ test("Nordic venue initial markup includes only sourced visitor information", as
     production: true, now, catalogues: [{ market: "fi", snapshot: fi, pilot: false }, { market: "no", snapshot: no, pilot: false }] });
   const main = async path => (await readFile(new URL(path + "index.html", dist), "utf8")).match(/<main[^>]*>[^]*?<\/main>/u)[0];
   const wintterin = await main("fi/bad/wintterin-uimahalli/");
+  assert.ok(wintterin.includes(section.visit.notes[0]));
+  assert.match(wintterin, /maps[.]google|www[.]google[.]com\/maps\/dir/u);
+  const city = await main(`fi/municipalities/${fi.facilities[0].municipalityCode}/`);
+  assert.match(city, /Wintterin uimahalli.*Indoor/u);
+  assert.match(city, /href="\/fi\/regions\/\d+\/"/u);
   assert.match(wintterin, /datetime="2026-12-13"[^]*?12:00–17:00/u);
   assert.doesNotMatch(wintterin, /datetime="2026-12-12"|datetime="2026-12-14"|Expired test edition|Stale undated timetable/u);
   assert.match(wintterin, /Aikuiset 7,00 €/u);

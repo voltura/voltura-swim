@@ -8,7 +8,7 @@ const markets = ["ax", "dk", "fi", "is", "no"];
 const origin = "https://swim.voltura.se";
 const releaseId = /^\d{8}T\d{9}Z$/u;
 
-async function hostedJson(url, cacheDirective, request) {
+export async function hostedJson(url, cacheDirective, request) {
   const options = {
     cache: "no-store",
     redirect: "error",

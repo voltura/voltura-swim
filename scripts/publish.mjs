@@ -5,6 +5,7 @@ import { escape as html } from "../src/html.ts";
 import { publishMarketPages } from "./market-pages.mjs";
 import { isInternationalVenueId, validateMarketCatalogue } from "./market-catalogue.mjs";
 import { isMarket } from "../src/markets.ts";
+import { matchesSwedishPages, publishedSweden } from "./swedish-pages.mjs";
 import { isCatalogSnapshot } from "./catalog-snapshot.mjs";
 import { publishSearchPages, withAppRevision } from "./search-pages.mjs";
 
@@ -18,7 +19,7 @@ const mapWarmup = assets.filter(path => /^assets\/map-[\w-]+\.(?:js|css)$/u.test
   .map(path => `<meta name="voltura-swim-map-asset" content="${html(base + path)}">`).join("\n    ");
 const template = (await readFile(rootPath, "utf8")).replaceAll(canonical, site)
   .replace("</head>", `${mapWarmup}\n  </head>`);
-const catalogue = JSON.parse(await readFile(new URL("data/catalog.v1.json", dist), "utf8"));
+const catalogue = process.env.SWIM_HOSTED_SWEDEN === "1" ? await publishedSweden() : JSON.parse(await readFile(new URL("data/catalog.v1.json", dist), "utf8"));
 await rm(new URL("data/", dist), { recursive: true });
 if (!isCatalogSnapshot(catalogue) || catalogue.facilities.some(({ id }) => isInternationalVenueId(id))) {
   throw new Error("Cannot publish an invalid Swedish catalogue.");
@@ -63,6 +64,7 @@ await writeFile(new URL("404.html", dist), withAppRevision(fallback, revision));
 const creditsPage = fallback.replace("<title>Voltura Swim</title>", "<title>Image credits · Voltura Swim</title>")
   .replaceAll(site + '/"', site + '/arms/credits.html"');
 await writeFile(new URL("arms/credits.html", dist), withAppRevision(creditsPage, revision));
+if (!matchesSwedishPages(catalogue, locations, site)) throw new Error("Missing Swedish facility pages");
 await writeFile(new URL("sitemap.xml", dist), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${locations.map(url => `  <url><loc>${html(url)}</loc></url>`).join("\n")}

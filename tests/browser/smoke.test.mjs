@@ -150,6 +150,20 @@ test("published Swedish facility details survive an unavailable catalogue and re
   await retry.waitFor({ state: "hidden" });
 });
 
+test("a published venue survives a catalogue that predates its addition", async t => {
+  const page = await openPage(t);
+  const old = JSON.parse(await readFile(catalogueFile, "utf8"));
+  old.facilities = old.facilities.filter(facility => facility.id !== poolId);
+  const url = `${dataHost}data/releases/${catalogue.release}/catalog.v1.json`;
+  await page.route(url, route => reply(route, old));
+  const loaded = page.waitForResponse(url);
+  await page.goto(origin + "/bad/eriksdalsbadet/");
+  await loaded;
+  await page.waitForLoadState("networkidle");
+  await page.locator("#main").getByRole("heading", { name: poolName, exact: true, level: 1 }).waitFor();
+  assert.ok(await page.locator("#main a[href^='https://']").count());
+});
+
 test("Swedish municipality and facility pages are crawlable and an unknown facility is a real 404", async t => {
   const page = await openPage(t, { ...devices["iPhone 13"], javaScriptEnabled: false });
   const guide = "/sv/cities/stockholm/";

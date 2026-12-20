@@ -71,6 +71,20 @@ export async function publishMarketPages({ dist, template, base, site, revision,
           alternates: { ...alternates, "x-default": alternates.en } });
       };
       const venueUrl = facility => prefix(locale) + "bad/" + facility.id.slice(market.length + 1) + "/";
+      const regionLink = code => {
+        const region = regionForMunicipality.get(code);
+        const name = geo.regions.find(([id]) => id === region)?.[1];
+        return name ? link(prefix(locale) + `regions/${region}/`, name) : "";
+      };
+      const venueSummary = facility => {
+        const lengths = publicLapLengths(facility).map(length => `${new Intl.NumberFormat(locale).format(length)} m`);
+        const addresses = facility.sections.map(section => section.address);
+        const settings = facility.sections.map(section => t(section.environment));
+        const amenities = amenityKeys.filter(key => facility.sections.some(section =>
+          sectionAmenity(section, key, today).available === true)).map(key => t(key));
+        const facts = [...new Set([...addresses, ...settings, ...lengths, ...amenities].filter(Boolean))];
+        return [link(venueUrl(facility), facility.name), ...facts.map(e)].join(" · ");
+      };
       const venues = list(snapshot.facilities.map(facility => link(venueUrl(facility), facility.name)));
       const marketName = localizedMarketName(market, locale);
       const home = link(prefix(locale), marketName);
@@ -110,7 +124,7 @@ export async function publishMarketPages({ dist, template, base, site, revision,
           list(municipalities.map(([code, label]) => {
             const venues = byMunicipality.get(code) ?? [];
             return link(prefix(locale) + `municipalities/${code}/`, label) + " · " +
-              e(listedPoolCountLabel(locale, venues.length)) + (venues.length ? list(venues.map(venue => link(venueUrl(venue), venue.name))) : "");
+              e(listedPoolCountLabel(locale, venues.length)) + (venues.length ? list(venues.map(venueSummary)) : "");
           })),
         !pilot && municipalities.some(([code]) => byMunicipality.has(code)));
       }
@@ -119,12 +133,8 @@ export async function publishMarketPages({ dist, template, base, site, revision,
         const path = `municipalities/${code}/`;
         const map = link(prefix(locale) + path + "?view=map", t("map"));
         const count = listedPoolCountLabel(locale, facilities.length);
-        await page(path, municipalityGuideTitle(locale, name), `<p>${home} · ${map}</p><p>${e(count)}</p>` +
-          list(facilities.map(facility => {
-            const lengths = publicLapLengths(facility).map(length => `${new Intl.NumberFormat(locale).format(length)} m`);
-            const addresses = [...new Set(facility.sections.map(section => section.address).filter(Boolean))];
-            return [link(venueUrl(facility), facility.name), ...addresses.map(e), ...lengths.map(e)].join(" · ");
-          })), !pilot && facilities.length > 0, `${municipalityGuideTitle(locale, name)} · ${count} · ${marketName}`);
+        await page(path, municipalityGuideTitle(locale, name), `<p>${home} · ${regionLink(code)} · ${map}</p><p>${e(count)}</p>` +
+          list(facilities.map(venueSummary)), !pilot && facilities.length > 0, `${municipalityGuideTitle(locale, name)} · ${count} · ${marketName}`);
       }
       for (const facility of snapshot.facilities) {
         const city = link(prefix(locale) + `municipalities/${facility.municipalityCode}/`, facility.municipality);
@@ -139,15 +149,25 @@ export async function publishMarketPages({ dist, template, base, site, revision,
           const links = [[website, t("website")], [sources.hours.url, t("officialHours")]]
             .filter(([url], i) => url && href(url) !== "#" && (i === 1 || url !== sources.hours.url))
             .map(([url, label]) => `<a href="${href(url)}">${e(label)}</a>`);
+          const destination = section.location?.join(",") || address;
+          if (destination) {
+            const url = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(destination) + "&dir_action=navigate";
+            links.push(`<a href="${href(url)}">${e(t("directions"))}</a>`);
+          }
+          const notes = [...new Set(section.visit?.notes ?? [])];
+          const references = (section.visit?.links ?? []).filter(({ url }) =>
+            url !== website && url !== sources.hours.url && href(url) !== "#");
           return `<section><h2>${e(heading)}</h2><p>${e(address || facility.municipality)}</p>
+            ${notes.length ? list(notes.map(e)) : ""}
             ${section.reservationOnly ? `<p>${e(t("bookingRequired"))}</p>` : ""}
             ${section.memberSwimming ? `<p>${e(t("memberSwimming"))}</p>` : ""}
             ${staticNordicHours(section, facts)}${staticVisitorFacts(section, facts)}
             ${amenities.length ? `<h3>${e(t("amenity"))}</h3>${list(amenities.map(e))}` : ""}
             ${contact?.phone ? `<p>${e(t("phone"))} · ${e(contact.phone)}</p>` : ""}
+            ${references.length ? list(references.map(item => `<a href="${href(item.url)}">${e(item.title)}</a>`)) : ""}
             ${links.length ? `<p>${links.join(" · ")}</p>` : ""}</section>`;
         }).join("");
-        await page(venueUrl(facility).slice(prefix(locale).length), facility.name, `<p>${city} · ${home}</p>
+        await page(venueUrl(facility).slice(prefix(locale).length), facility.name, `<p>${city} · ${regionLink(facility.municipalityCode)} · ${home}</p>
           ${facility.operator ? `<p>${e(t("operator"))} · ${e(facility.operator)}</p>` : ""}
           ${lengths.length ? `<p>${e(t("length"))} · ${e(lengths.join(", "))}</p>` : ""}
           ${details}`, !pilot, `${title} · ${marketName} · ${t("pools")} · ${t("officialHours")}`);

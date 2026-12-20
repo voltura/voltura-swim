@@ -793,10 +793,12 @@ function render({ restoreSearchFocus = true } = {}) {
   }
   const publishedGuide = (browse === "municipality" || browse === "spa" || browse === "spa-counties" || routedPath().startsWith("counties/") || routedPath().startsWith("regions/")) &&
     new URLSearchParams(location.search).get("view") !== "map";
-  if (!catalogue && publishedContent && location.pathname === publishedPath && locale === publishedLanguage
-    && (selectedFacility || publishedGuide)) {
-    // Keep the published article readable even if live data is temporarily unavailable.
-    content = publishedContent;
+  // The offline snapshot may predate this venue. Keep the actual page until its
+  // detail arrives, even if the visitor prefers another language.
+  if (publishedContent && location.pathname === publishedPath &&
+    (selectedFacility ? !venue : !catalogue && publishedGuide)) {
+    content = locale === publishedLanguage ? publishedContent
+      : `<article lang="${e(publishedLanguage)}">${publishedContent}</article>`;
     if (fetchFailed) content += `<p class="empty" role="status">${tHtml("failed")}</p>
       <button class="button" data-action="retry">${tHtml("retry")}</button>`;
   }
