@@ -19489,7 +19489,7 @@ function applyRonnebyAdmission(venue, prices, timetable, prior, checkedAt) {
 function parseSoderhamnAquarena($, venue, source, today, schoolPage) {
   const tables = $("table").toArray();
   const byCaption = pattern => tables.find(table => pattern.test(normal($(table).find("caption").text())));
-  const regular = tableRows($, byCaption(/^Öppettider Aquarena$/iu));
+  const regular = tableRows($, byCaption(/^(?:Öppettider Aquarena|Ordinarie öppettider)$/iu));
   const holidayRows = tableRows($, byCaption(/^Öppettider helgdagar/iu));
   const pageText = normal($(".sv-text-portlet-content").text() || $("body").text());
   const admissionLead = Number(pageText.match(/Kassan stänger en timme/iu) ? 60
@@ -19500,7 +19500,8 @@ function parseSoderhamnAquarena($, venue, source, today, schoolPage) {
   const cap = (windows, lead) => windows.map(({ start, end }) => ({ start, end: end - lead })).filter(row => row.end > row.start);
   const weekly = weekdays.map(day => {
     const row = regular.find(([label]) => label.toLowerCase() === day);
-    const spans = row && clockRanges(row[1]);
+    // Monday counter opening is not permission to enter the closed pool.
+    const spans = row && (/^Stängt för bad[.]/iu.test(row[1]) ? [] : clockRanges(row[1]));
     if (!spans) throw new Error("Missing Aquarena schedule for " + day);
     return spans;
   });

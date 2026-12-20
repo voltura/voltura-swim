@@ -13,6 +13,8 @@ const fixture = '<main><div><h3>Julens öppettider – SportCity</h3><p>21 decem
 test("Kalix covers exactly the published holiday days without projecting lap sessions",()=>{
  const run=(page=fixture,today="2026-12-13")=>kalixHoliday(load(page), kalixHoursUrl,today);
  const rows=run();assert.equal(rows.length,21);
+ assert.deepEqual(run(fixture.replace("Julens öppettider – SportCity","Julens öppettider")), rows);
+ assert.throws(()=>run(fixture.replace("21 december 2026 – 10 januari 2027","21 december 2025 – 10 januari 2026")), /Incomplete/);
  const jan7=rows.find(x=>x.date==="2027-01-07");
  assert.deepEqual(jan7.pool,[{start:540,end:720}]);assert.deepEqual(jan7.gym,[{start:360,end:1260}]);
  assert.deepEqual(jan7.lap,[{start:360,end:480,note:"Morgonsim"},{start:1200,end:1260,note:"Kvällssim"}]);

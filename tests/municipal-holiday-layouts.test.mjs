@@ -83,3 +83,19 @@ test("Nybro accepts the new dated board but never treats reservations as drop-in
   assert.deepEqual(day("2026-12-26","Simhallens avvikande tider").intervals,[]);
   assert.throws(()=>read("nybro-simhall",html.replace("Familjebad öppnar 12:30 pga Babysim","Familjebad öppnar senare")), /Unrecognized Nybro/u);
 });
+
+test("Aquarena accepts the municipal caption change and never treats Monday cashier hours as swimming", () => {
+  const days=["Måndag","Tisdag","Onsdag","Torsdag","Fredag","Lördag","Söndag"];
+  const weekly=days.map((day,i)=>`<tr><th>${day}</th><td>${i===0?"Stängt för bad.<br>Kassan öppen 08.30-19.30.":"09.30-16.00"}</td></tr>`).join("");
+  const html=`<main><div class="sv-text-portlet-content"><table><caption>Ordinarie öppettider</caption>
+    <tr><th>Dag</th><th>Öppet</th></tr>${weekly}</table>
+    <p>Kassan stänger en timme innan sluttid.</p><p>Bassängerna stänger 30 minuter innan sluttid.</p>
+    <table><caption>Öppettider helgdagar och högtider</caption><tr><th>Helgdag</th><th>Öppet</th></tr>
+      <tr><th>Julafton</th><td>Stängt</td></tr><tr><th>Trettondagen</th><td>09.30-14.30</td></tr></table></div></main>`;
+  const result=read("aquarena-soderhamn",html);
+  assert.deepEqual(result.hours.map(x=>x.week[0]),[[],[]]);
+  assert.deepEqual(result.hours.map(x=>x.week[1]),[[{start:570,end:900}],[{start:570,end:930}]]);
+  assert.deepEqual(result.exceptions.filter(x=>x.from==="2027-01-06").map(x=>x.intervals),
+    [[{start:570,end:810}],[{start:570,end:840}]]);
+  assert.throws(()=>read("aquarena-soderhamn",html.replace("Ordinarie öppettider","Reception")), /Missing Aquarena hours/u);
+});

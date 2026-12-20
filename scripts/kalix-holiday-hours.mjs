@@ -11,7 +11,7 @@ const named = {
 
 export function kalixHoliday($, url, today, prior) {
   if (url !== kalixHoursUrl || today < "2026-12-01" || today > end) return [];
-  const heading = $("main h3").filter((_, x) => normal($(x).text()) === "Julens öppettider – SportCity");
+  const heading = $("main h3").filter((_, x) => /^Julens öppettider(?:\s*[-–—]\s*SportCity)?$/u.test(normal($(x).text())));
   const block = heading.parent();
   const fail = () => {
     if (heading.length || prior?.sources?.hours?.url === url && prior.exceptions?.some(e =>
@@ -20,7 +20,7 @@ export function kalixHoliday($, url, today, prior) {
     }
     return [];
   };
-  if (heading.length !== 1 || !lines($, block.children("p")).includes("21 december 2026 – 10 januari 2027") ||
+  if (heading.length !== 1 || !lines($, block.children("p")).some(row => /^21 december 2026\s*[-–—]\s*10 januari 2027$/u.test(row)) ||
       !lines($, block.children("p")).includes("Inget morgonsim eller kvällssim på röda dagar.")) return fail();
   const tables = block.find("table").toArray().map(table =>
     $(table).find("tr").toArray().map(tr => $(tr).children("th,td").toArray().map(cell => lines($, cell).join(" "))));
