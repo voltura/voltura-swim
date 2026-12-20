@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import venues from "../data/registered-venues.json" with {type:"json"};
-import {parseRegistered} from "../scripts/registered.mjs";
+import {importRegistered, parseRegistered} from "../scripts/registered.mjs";
 import {hoursFor, publicHoursFor} from "../src/availability.ts";
 
 const venue = venues.find(v => v.id === "burea-badhus");
@@ -42,4 +42,36 @@ test("Bureå keeps child-only holiday hours out of the public main-pool timetabl
 test("Bureå refuses conflicting or malformed child-pool clocks instead of exposing them as unrestricted", () => {
   assert.throws(()=>parse(make("Barnbassängen: 08:00-18:30")),/Conflicting Bureå/u);
   assert.throws(()=>parse(make().replace("Barnpoolen 07:00-18:30","Barnpoolen 07:00")),/Unclear Bureå/u);
+});
+
+test("Bureå reads a child-pool clock followed by the separate no-water-exercise note", () => {
+  const page=make().replace("Barnbassängen: 07:00-11:00","Barnpoolen: 07:00-11:00, OBS! Ingen vattenträning");
+  const s=parse(page);
+  const target="2026-12-23";
+  const get=label=>s.hours.find(g=>g.label===label);
+  assert.deepEqual(hoursFor(s,get("Allmänt bad"),target),[{start:540,end:660}]);
+  assert.deepEqual(hoursFor(s,get("Barnbassängen"),target),
+    [{start:420,end:660,restricted:true,note:venue.groups[0].childPoolRestriction}]);
+  assert.throws(()=>parse(page.replace("OBS! Ingen vattenträning","övriga tider obekräftade")),/Unclear Bureå/u);
+});
+
+test("Bureå keeps the preceding pool and lap snapshot if a live programme is incomplete", async () => {
+  const day="2026-12-21", previousStamp=day+"T08:00:00Z", nextStamp=day+"T09:00:00Z";
+  const verified=make("Barnbassängen: 07:00-18:30");
+  const prior=parseRegistered(venue,verified,undefined,day,previousStamp);
+  const missing=verified.replace('"info":"Barnbassängen: 07:00-11:00"','"info":""');
+  const duplicate=verified.replace('"date":"söndag 27 december"','"date":"lördag 26 december"');
+  assert.throws(()=>parseRegistered(venue,missing,undefined,day,nextStamp,undefined,prior.sections[0]),
+    /Missing previously verified Bureå/u);
+  assert.throws(()=>parse(duplicate),/Repeated Bureå/u);
+  const attempt=async(name,run)=>{
+    if(name!==venue.name) return;
+    try{return await run();}catch{return undefined;}
+  };
+  for (const fetchOfficial of [async()=>missing, async()=>{throw new Error("HTTP 503");}]) {
+    const next=(await importRegistered(fetchOfficial,attempt,{facilities:[prior]},nextStamp,day)).find(f=>f.id===venue.id).sections[0];
+    assert.deepEqual(next.hours,prior.sections[0].hours);
+    assert.deepEqual(next.exceptions,prior.sections[0].exceptions);
+    assert.deepEqual(next.sources.hours,prior.sections[0].sources.hours);
+  }
 });

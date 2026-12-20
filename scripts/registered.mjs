@@ -12251,8 +12251,13 @@ function bureaCalendarWindows(time, info) {
   const pattern = /^Barn(?:bassängen|poolen)(?:\s*:\s*|\s+)(.+)$/iu;
   const entries = time.split(/,\s*(?=[a-zåäö])/iu);
   const children = entries.filter(entry => pattern.test(entry)).map(entry => entry.match(pattern)[1]);
-  const fromInfo = info.match(pattern)?.[1];
-  if (fromInfo) children.push(fromInfo);
+  const childInfo = info.match(pattern)?.[1];
+  if (childInfo) {
+    // The operator sometimes adds a separate note about water exercise
+    // directly after the child pool clock in this calendar field.
+    const exact = childInfo.match(/^(.+),\s*OBS! Ingen vattenträning[.]?$/iu);
+    children.push(exact?.[1] ?? childInfo);
+  }
   const childWindows = children.map(entry => {
     if (!/^\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2}$/u.test(entry)) {
       throw new Error("Unclear Bureå children's pool timing");
@@ -12271,7 +12276,7 @@ function bureaCalendarWindows(time, info) {
   return { ordinary, children: childWindows[0] };
 }
 
-function parseSitevisionCalendar($, venue, source, today) {
+function parseSitevisionCalendar($, venue, source, today, _companion, prior) {
   const items = $("main script[type='application/json'][data-id^='app_data_']").toArray().flatMap(node => {
     const data = JSON.parse($(node).text());
     return Array.isArray(data.items) ? data.items : [];
@@ -12280,8 +12285,12 @@ function parseSitevisionCalendar($, venue, source, today) {
     .map(row => row.match(/lördagar, söndagar samt helgdagar stänger alla bassänger (\d+) min(?:uter)? före utsatt tid/iu)).find(Boolean);
   const seasonClosedDays = [];
   const exceptions = [];
+  const bureaMain = venue.id === "burea-badhus";
+  const bureaDays = [];
   const hours = venue.groups.flatMap(spec => {
-    const schedule = items.find(item => item.name === spec.calendar)?.openingHours;
+    const matching = items.filter(item => item.name === spec.calendar);
+    if (bureaMain && matching.length !== 1) throw new Error("Missing or repeated Bureå programme");
+    const schedule = matching[0]?.openingHours;
     const current = Array.isArray(schedule) && schedule.find(row => row.isToday);
     if (!current || schedule.length < 7 || dateOf(current.date, today) !== today) {
       throw new Error("Missing current public calendar for " + spec.calendar);
@@ -12290,9 +12299,13 @@ function parseSitevisionCalendar($, venue, source, today) {
     if (closedDates) seasonClosedDays.push(closedDates);
     const group = makeGroup(spec, emptyWeek(), source);
     const childPool = spec.childPoolRestriction && makeGroup({ label: "Barnbassängen", kind: "swim", poolKind: "leisure" }, emptyWeek(), source);
+    const programmeDates = new Set();
+    if (bureaMain) bureaDays.push(programmeDates);
     for (const row of schedule) {
       const date = dateOf(row.date, today);
       if (!date) throw new Error("Invalid calendar date: " + row.date);
+      if (bureaMain && programmeDates.has(date)) throw new Error("Repeated Bureå programme date");
+      if (bureaMain) programmeDates.add(date);
       const writtenDay = weekdays.indexOf(row.date.toLowerCase().match(weekdayStart)?.[0]);
       if (writtenDay !== (new Date(date).getUTCDay() + 6) % 7) throw new Error("Calendar weekday and date disagree: " + row.date);
       if (closedDates && /^stängt för säsongen[.!]?$/iu.test(normal(row.time) || normal(row.info ?? ""))) closedDates.add(date);
@@ -12319,6 +12332,15 @@ function parseSitevisionCalendar($, venue, source, today) {
     }
     return childPool ? [group, childPool] : [group];
   });
+  if (bureaMain && (bureaDays.length !== 2 || bureaDays[0].size !== bureaDays[1].size ||
+      [...bureaDays[0]].some(date => !bureaDays[1].has(date)))) {
+    throw new Error("Bureå public and lap calendar dates disagree");
+  }
+  if (bureaMain && prior?.sources?.hours?.url === source.url && prior.exceptions?.some(old => old.to >= today &&
+      hours.some(group => group.label === old.label && group.kind === old.kind) && Array.isArray(old.intervals) &&
+      !exceptions.some(row => row.from === old.from && row.to === old.to && row.label === old.label && row.kind === old.kind))) {
+    throw new Error("Missing previously verified Bureå calendar row");
+  }
   let closure;
   if (seasonClosedDays.length && seasonClosedDays.every(dates => dates.has(today))) {
     let to = today;
