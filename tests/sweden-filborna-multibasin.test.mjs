@@ -76,3 +76,24 @@ test("Filborna rejects unknown audience or wrong source identity without changin
   const [other] = parse(ambiguous, { ...venue, id: "another-venue" }).sections;
   assert.equal(other.hours.filter(group => group.label.startsWith("Multibassäng,")).length, 1);
 });
+
+test("Filborna closes only the multibasin for dated service and retains previously verified ordinary hours", () => {
+  const previous = parse().sections[0];
+  const closed = scope.map((row,i)=>i<3?"STÄNGD FÖR SERVICE 21-23/12":row);
+  const html = fixture(closed)
+    .replace("Multibassäng, Motionssim & Allmänt bad</h3>","Multibassäng, Motionssim & Allmänt bad</h3><p>OBS - stängd för service 21-23/12</p>")
+    .replace("Avvikande öppettider 2026</h3>","Avvikande öppettider 2026</h3><p>Motionssim följer gymmets öppettider, med undantag för de röda dagar då simhallen är stängd.</p>");
+  const check=(prior=previous)=>parseRegistered(venue,html,undefined,"2026-12-20","2026-12-20T12:45:00Z",undefined,prior).sections[0];
+  const s = check();
+  const [lap,family]=filbornaMultibasinLabels.map(label=>s.hours.find(group=>group.label===label));
+  for(const date of ["2026-12-21","2026-12-22","2026-12-23"]){
+    for(const g of [lap,family]) assert.deepEqual(hoursFor(s,g,date),[]);
+    assert.deepEqual(hoursFor(s,s.hours[0],date),[{start:840,end:960}]);
+  }
+  assert.deepEqual(hoursFor(s,lap,"2026-12-28"),[{start:375,end:450}]);
+  assert.equal(lap.source.checkedAt, stamp);
+  const fresh=check(null);
+  assert.equal(hoursFor(fresh,fresh.hours.find(group=>group.label===lap.label),"2026-12-28"),null);
+  assert.throws(()=>parseRegistered(venue,html.replace("OBS - stängd för service 21-23/12","OBS - stängd för service 24-25/12"),
+    undefined,"2026-12-20","2026-12-20T12:45:00Z",undefined,previous),/Unrecognized Filborna/u);
+});

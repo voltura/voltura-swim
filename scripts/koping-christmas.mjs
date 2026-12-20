@@ -20,12 +20,76 @@ function windows(text) {
   return ranges;
 }
 
-function apply(exceptions, groups, date, ordinary, morning = [], event = false) {
+function apply(exceptions, groups, date, ordinary, morning = [], event = false, lapUnconfirmed = false) {
   const shift = lead => ordinary.map(item => ({ ...item, end: item.end - lead }))
     .filter(item => item.start < item.end);
   addOverride(exceptions, groups[0], date, event ? ordinary : shift(30));
-  addOverride(exceptions, groups[1], date, morning.map(item => ({ ...item, note: "Endast motionssim" })));
+  if (lapUnconfirmed) exceptions.push({ from: date, to: date, label: groups[1].label, kind: groups[1].kind, unconfirmed: true });
+  else addOverride(exceptions, groups[1], date, morning.map(item => ({ ...item, note: "Endast motionssim" })));
   addOverride(exceptions, groups[2], date, [...morning, ...(event ? ordinary : shift(60))]);
+}
+
+function publishedWeek($, headingId, title, edition, expectedHeader) {
+  const section = $("h2" + headingId).filter((_, node) => removeHidden($(node)) && clean($, node) === title);
+  const scope = section.nextUntil("h2").filter((_, node) => removeHidden($(node)));
+  if (section.length !== 1 || scope.filter("h3").length !== 1 ||
+      normal(scope.filter("h3").text()).replace(/\s*[–—-]\s*/u, "-") !== edition ||
+      scope.filter("table").length !== 1) throw Error("Unverified Köping holiday table edition");
+  const [header, ...rows] = scope.filter("table").find("tr").toArray().filter(node => removeHidden($(node)))
+    .map(node => $(node).children("th,td").toArray().map(item => lines($, item).join(" ")));
+  if (header?.join("|") !== expectedHeader || rows.length !== 7 ||
+      rows.some((row, i) => row.length !== header.length || row[0].toLowerCase() !== weekdays[i])) {
+    throw Error("Incomplete Köping holiday table");
+  }
+  return rows;
+}
+
+function holidayList($, headingId, title) {
+  const heading = $("h2" + headingId).filter((_, node) => removeHidden($(node)) && clean($, node) === title);
+  const list = heading.nextUntil("h2").filter("ul").filter((_, node) => removeHidden($(node)));
+  if (heading.length !== 1 || list.length !== 1) throw Error("Unverified Köping dated holiday exceptions");
+  return lines($, list.children("li").filter((_, node) => removeHidden($(node))));
+}
+
+function currentIndoor($, groups) {
+  const week = publishedWeek($, "#h-OppettiderJullovet", "Öppettider Jullovet", "18 december-10 januari 2027", "Dag|Tid")
+    .map(row => windows(row[1]));
+  const rows = holidayList($, "#h-AvvikandeoppettiderunderJulNyar", "Avvikande öppettider under Jul & Nyår");
+  const closed = ["Julafton, 24 december (Stängt)", "Juldagen, 25 december (Stängt)",
+    "Nyårsafton, 31 december (Stängt)", "Nyårsdagen, 1 januari (Stängt)"];
+  const special = rows.map(row => /^Trettondag jul, 6 januari \(Öppet: (.+)\)$/iu.exec(row)).filter(Boolean);
+  if (rows.length !== 5 || !closed.every(label => rows.includes(label)) || special.length !== 1) {
+    throw Error("Unverified Köping holiday closures");
+  }
+  const holidays = new Set(["2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01"]);
+  const epiphany = windows(special[0][1]), exceptions = [];
+  for (let date = "2026-12-18"; date <= seasonEnd; date = addDays(date, 1)) {
+    apply(exceptions, groups, date, holidays.has(date) ? [] :
+      date === "2027-01-06" ? epiphany : week[(weekdayOf(date) + 6) % 7], [], false, !holidays.has(date));
+  }
+  return exceptions;
+}
+
+function currentMalma($, groups) {
+  const week = publishedWeek($, "#h-OppettiderJullov", "Öppettider Jullov", "21 december-9 januari 2027",
+    "Dag|Öppettider|Morgon/kvällssim – endast motionssim");
+  const expected = ["21/12 och 28/12 Inget kvällsim", "", "30/12 Morgonsim kl. 06.45-8.00", "",
+    "8/1 Morgonsim kl. 06.45-8.00", "", ""];
+  if (week.some((row, i) => row[2] !== expected[i])) throw Error("Unverified Malmabadet morning programme");
+  const rows = holidayList($, "#h-Avvikandeoppettider", "Avvikande öppettider");
+  const special = rows.map(row => /^6 januari: Öppet kl (.+) \(Vattengympa, kl[.] 12[.]00-12[.]45\)$/iu.exec(row)).filter(Boolean);
+  if (rows.length !== 3 || special.length !== 1 ||
+      !rows.includes("23-26 december (Stängt)") || !rows.includes("31 december - 1 januari (Stängt)")) {
+    throw Error("Unverified Malmabadet holiday closures");
+  }
+  const ordinary = week.map(row => /^Stängt$/iu.test(row[1]) ? [] : windows(row[1]));
+  const epiphany = windows(special[0][1]), morning = windows("06.45-8.00"), exceptions = [];
+  for (let date = "2026-12-21"; date <= "2027-01-09"; date = addDays(date, 1)) {
+    const closed = date >= "2026-12-23" && date <= "2026-12-26" || date === "2026-12-31" || date === "2027-01-01";
+    apply(exceptions, groups, date, closed ? [] : date === "2027-01-06" ? epiphany :
+      ordinary[(weekdayOf(date) + 6) % 7], ["2026-12-30", "2027-01-08"].includes(date) ? morning : []);
+  }
+  return exceptions;
 }
 
 function indoor($, groups) {
@@ -142,5 +206,6 @@ export function kopingChristmas($, venue, source, today, hours, pageDate) {
       !visible || dateOf(visible[1], pageDate) !== pageDate || hours.length !== 3) {
     throw Error("Unverified Köping municipal holiday edition");
   }
-  return malma ? malmabadet($, hours) : indoor($, hours);
+  return malma ? ($("#h-OppettiderJullov").length ? currentMalma($, hours) : malmabadet($, hours))
+    : ($("#h-OppettiderJullovet").length ? currentIndoor($, hours) : indoor($, hours));
 }

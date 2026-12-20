@@ -1,5 +1,5 @@
 import { linkedMetropoolenPoster, metropoolenPosterExceptions, verifyMetropoolenPoster } from "./metropoolen-christmas-poster.mjs";
-import { filbornaMultibasinGroups } from "./filborna-multibasin-se.mjs";
+import { filbornaMultibasinGroups, filbornaMultibasinLabels, filbornaService } from "./filborna-multibasin-se.mjs";
 import { ludvikaChristmas } from "./ludvika-holiday-hours.mjs";
 import { ulricehamnChristmas, ulricehamnWinterEvent } from "./ulricehamn-christmas.mjs";
 import { lysekilPublicSauna, ulricehamnPublicSauna, sibbarpsPublicSauna } from "./swedish-public-kallbad.mjs";
@@ -771,13 +771,19 @@ function zoeziComponents($, path) {
   return components;
 }
 
-function parseZoeziPoolHours($, venue, source, today) {
+function parseZoeziPoolHours($, venue, source, today, _supporting, previousSection) {
   const path = new URL(source.url).pathname;
   const records = new Map();
   let title = "";
+  let multibasinService = false;
   for (const { component, props } of zoeziComponents($, path)) {
     if (component === "zoezi-text-next" && props.html) {
-      title = normal(load(props.html)("h3").first().text()).replace(/\s+,/gu, ",");
+      const copy = load(props.html);
+      title = normal(copy("h3").first().text()).replace(/\s+,/gu, ",");
+      if (venue.id === "filborna-arena" && title === "Multibassäng, Motionssim & Allmänt bad") {
+        multibasinService = today >= "2026-12-16" && today <= "2027-01-10" &&
+          lines(copy, copy("p")).some(row => /^OBS\s*[-–—]\s*stängd för service 21\s*[-–—]\s*23\/12$/iu.test(row));
+      }
     } else if (component === "zoezi-open-hours") {
       records.set(title, props);
       title = "";
@@ -786,7 +792,7 @@ function parseZoeziPoolHours($, venue, source, today) {
   const hours = venue.groups.flatMap(spec => {
     const regular = records.get(spec.label);
     if (!regular) throw new Error("Missing Zoezi timetable for " + spec.label);
-    const scoped = filbornaMultibasinGroups(venue, spec, regular, source);
+    const scoped = filbornaMultibasinGroups(venue, spec, regular, source, multibasinService, previousSection);
     if (scoped) return scoped;
     const week = weekdays.map((_, day) => {
       const text = regular["day" + (day + 1)];
@@ -806,6 +812,7 @@ function parseZoeziPoolHours($, venue, source, today) {
       continue;
     }
     if (!year) continue;
+    if (venue.id === "filborna-arena" && row === "Motionssim följer gymmets öppettider, med undantag för de röda dagar då simhallen är stängd.") continue;
     const time = row.match(/(?<![\d/])\d{1,2}(?:[.:]\d{2})?\s*[-–]\s*\d{1,2}(?:[.:]\d{2})?|\bstängt\b/iu);
     if (!time) throw new Error("Unrecognized Zoezi holiday hours");
     const name = row.slice(0, time.index).replace(/[\s-]+$/u, "").toLowerCase();
@@ -818,13 +825,28 @@ function parseZoeziPoolHours($, venue, source, today) {
     if (date < today) continue;
     const weekday = (new Date(date).getUTCDay() + 6) % 7;
     for (const group of hours) {
+      if (limits.length && group.week[weekday] === null) continue;
       addOverride(exceptions, group, date, (group.week[weekday] ?? []).flatMap(window =>
         limits.map(limit => ({ start: Math.max(window.start, limit.start), end: Math.min(window.end, limit.end) }))
           .filter(window => window.start < window.end)));
     }
   }
   if (!year) throw new Error("Missing Zoezi holiday schedule");
-  return { hours, exceptions };
+  if (multibasinService) {
+    for (const group of hours.filter(group => filbornaMultibasinLabels.includes(group.label))) {
+      for (let date = filbornaService.from; date <= filbornaService.to; date = addDays(date, 1)) {
+        if (date < today) continue;
+        const existing = exceptions.find(rule => rule.from === date && rule.to === date && rule.label === group.label);
+        if (existing) existing.intervals = [];
+        else addOverride(exceptions, group, date, []);
+      }
+    }
+  }
+  return { hours, exceptions, datedOnly: multibasinService,
+    ...(multibasinService && today <= filbornaService.to && { notices: [{
+      ...filbornaService, url: source.url, text: "Multibassängen är stängd för service 21–23 december. Övriga bassänger har separata öppettider.",
+    }] }),
+  };
 }
 
 function parseBillesholmWeek($, _venue, source, today) {
@@ -8401,6 +8423,10 @@ function parseKopingIndoor($, venue, source, today) {
     ? publicHolidays.map(name => ({ name, kind: "closed" })) : [];
   const exceptions = [];
   const pageDate = $("time[datetime]").first().attr("datetime")?.slice(0, 10);
+  if (malma && /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/u.test(pageDate ?? "") &&
+      pageDate.startsWith("2026-12-") && normal($("#h-Gallertomsondag20december").text()) === "Gäller t.o.m söndag 20 december.") {
+    for (const group of hours) group.validTo = "2026-12-20";
+  }
   const christmas = kopingChristmas($, venue, source, today, hours, pageDate);
   if (christmas) return { hours, exceptions: christmas, holidays };
   if (!/^\d{4}-\d{2}-\d{2}$/u.test(pageDate ?? "") || !Number.isFinite(Date.parse(pageDate))) {

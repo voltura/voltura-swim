@@ -82,3 +82,39 @@ test("Köping rejects incomplete, contradictory and unrelated holiday evidence",
   assert.throws(() => section(ma, maPage.replace(ma.hoursUrl, ko.hoursUrl)), /Wrong Köping/u);
   assert.throws(() => section(ma, maPage.replace("09 december 2026", "09 december 2025")), /Unverified/u);
 });
+
+test("Köping rereads the new split holiday table and does not invent lap allocations", () => {
+  const holiday = '<h2 id="h-OppettiderJullovet">Öppettider Jullovet</h2><h3>18 december-10 januari 2027</h3>' +
+    table(["Dag", "Tid"], weekdays.map((day, i) => [day, ["10.00-20.00","06.00-20.00","10.00-20.00","06.00-20.00","06.00-20.00","09.00-17.00","09.00-17.00"][i]])) +
+    '<h2 id="h-AvvikandeoppettiderunderJulNyar">Avvikande öppettider under Jul & Nyår</h2><ul>' +
+    ['Julafton, 24 december (Stängt)','Juldagen, 25 december (Stängt)','Nyårsafton, 31 december (Stängt)',
+      'Nyårsdagen, 1 januari (Stängt)','Trettondag jul, 6 januari (Öppet: 9.00-17.00)'].map(t => '<li>'+t+'</li>').join("") + '</ul>';
+  const html = koPage.slice(0,koPage.indexOf("<div><h2>Avvikande")) + holiday;
+  const s=section(ko,html,"2026-12-20");
+  assert.equal(s.exceptions.length,72);
+  assert.deepEqual(posted(s,0,"2026-12-20"),[[540,990]]);
+  assert.deepEqual(posted(s,0,"2027-01-06"),[[540,990]]);
+  assert.deepEqual(posted(s,2,"2027-01-06"),[[540,960]]);
+  assert.equal(s.exceptions.find(e=>e.from==="2026-12-22"&&e.label===s.hours[1].label).unconfirmed,true);
+  assert.deepEqual(posted(s,1,"2026-12-24"),[]);
+  assert.throws(()=>section(ko,html.replace("1 januari (Stängt)","2 januari (Stängt)"),"2026-12-20"),/holiday closures/u);
+});
+
+test("Malmabadet uses the dated weekly edition, morning exemptions, and verified closures", () => {
+  const holiday = '<h2 id="h-OppettiderJullov">Öppettider Jullov</h2><h3>21 december-9 januari 2027</h3>'+
+    table(["Dag","Öppettider","Morgon/kvällssim – endast motionssim"],rows(["10.00-20.00","10.00-19.30","10.00-20.00",
+      "10.00-19.30","10.00-20.00","10.00-14.00","Stängt"],["21/12 och 28/12<br>Inget kvällsim","","30/12 Morgonsim<br>kl. 06.45-8.00","","8/1 Morgonsim<br>kl. 06.45-8.00"]))+
+    '<h2 id="h-Avvikandeoppettider">Avvikande öppettider</h2><h3>Jul & nyår, Trettondedag jul</h3><ul>'+
+    ['23-26 december (Stängt)','31 december - 1 januari (Stängt)','6 januari: Öppet kl 10.00-14.00 (Vattengympa, kl. 12.00-12.45)'].map(t=>'<li>'+t+'</li>').join("")+'</ul>';
+  const html=maPage.slice(0,maPage.indexOf('<div><h2 id="h-Avvikandeoppettider"')).replace("<table>",'<h3 id="h-Gallertomsondag20december">Gäller t.o.m söndag 20 december.</h3><table>')+holiday;
+  const s=section(ma,html,"2026-12-20");
+  assert.equal(s.hours[0].validTo,"2026-12-20");
+  assert.equal(s.exceptions.length,60);
+  assert.deepEqual(posted(s,0,"2026-12-23"),[]);
+  assert.deepEqual(posted(s,0,"2027-01-06"),[[600,810]]);
+  assert.deepEqual(dateHours(s,0,"2027-01-06"),[[600,780]]);
+  assert.deepEqual(dateHours(s,1,"2026-12-30"),[[405,480]]);
+  assert.deepEqual(dateHours(s,2,"2026-12-30"),[[405,480],[600,1140]]);
+  assert.equal(publicHoursFor(s,s.hours[0],"2027-01-11"),null);
+  assert.throws(()=>section(ma,html.replace("30/12 Morgonsim","31/12 Morgonsim"),"2026-12-20"),/morning programme/u);
+});
