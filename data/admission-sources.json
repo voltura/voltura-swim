@@ -6426,7 +6426,15 @@
   "tibro-badhus": [
     {
       "url": "https://www.tibro.se/Kultur-fritid-och-idrott/friluftsliv-och-motion/anlaggningar/badhuset/",
-      "title": "Boka badhuset och se timpriser"
+      "title": "Timpriser för att hyra hela badhuset",
+      "selector": "main .article-editor",
+      "heading": "Bokningar",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^Kostnad (?:bidragsberättigade föreningar från Tibro kommun: 105|privatpersoner, idrottsförbund och föreningar från andra kommuner: 315) kr/timma[.]$",
+      "requiredPriceRows": 2,
+      "retainLastGoodOnFailure": true
     }
   ],
   "tibro-varmbadhus": [

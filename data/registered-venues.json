@@ -50223,7 +50223,18 @@
       {
         "url": "https://www.tibro.se/Kultur-fritid-och-idrott/friluftsliv-och-motion/anlaggningar/badhuset/",
         "title": "Besöksinformation och tillgänglighet",
+        "retainOnMissing": true,
         "rules": [
+          {
+            "selector": "main .article-editor p",
+            "pattern": "Nyckel och passerkort kvitteras ut på Tibro Bibliotek tidigast 5 dagar innan din bokade tid[.] Medtag giltig legitimation, bud visar bådas legitimation[.]",
+            "text": "Hämta nyckel och passerkort på Tibro bibliotek tidigast fem dagar före bokningen. Ta med legitimation; om någon hämtar åt dig behövs bådas legitimation."
+          },
+          {
+            "selector": "main .article-editor p",
+            "pattern": "^Passerkort och nyckel återlämnas inom en vecka efter bokad tid[.]$",
+            "text": "Lämna tillbaka passerkort och nyckel inom en vecka efter den bokade tiden."
+          },
           {
             "selector": "main p",
             "pattern": "^Hjärtstartare finns i anslutning till denna lokal\\. Till vänster om huvudentrén\\.$",
