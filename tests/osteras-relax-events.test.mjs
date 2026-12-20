@@ -41,6 +41,16 @@ test("Österåsbadet labels the January prices as relaxation and exercise, not g
   assert.equal(changed.from,"2027-01-01");
   assert.equal(changed.to,"2027-01-31");
   assert.match(changed.text, /Röd avgång på relaxen 150 kr.*Ordinarie badentréer visas separat/u);
-  assert.equal(osterasRelaxPriceNotice(html.replace("från 140 till 150","från 140 till 160"),"2026-12-20"), null);
+  assert.throws(() => osterasRelaxPriceNotice(html.replace("från 140 till 150","från 140 till 160"),"2026-12-20"), /tariff values/u);
   assert.equal(osterasRelaxPriceNotice(html,"2027-02-01"), undefined);
+});
+
+test("Österåsbadet retains exactly the affected event on a partial response, but honours explicit cancellation", () => {
+  const prior = osterasRelaxNotices(page, "2026-12-20").map(event => ({ ...event, text: event.text + " Tidigare verifierad." }));
+  const partial = page.replace("11:00–14:00", "12:00–14:00");
+  const notices = osterasRelaxNotices(partial, "2026-12-20", prior);
+  assert.deepEqual(notices[0], prior[0]);
+  assert.notDeepEqual(notices[1], prior[1]);
+  const cancelled = page.replace("<p>Endast förköp", "<p>Eventet är inställt.</p><p>Endast förköp");
+  assert.deepEqual(osterasRelaxNotices(cancelled, "2026-12-20", prior).map(event => event.from), ["2026-12-29"]);
 });

@@ -118,3 +118,12 @@ test("Malmabadet uses the dated weekly edition, morning exemptions, and verified
   assert.equal(publicHoursFor(s,s.hours[0],"2027-01-11"),null);
   assert.throws(()=>section(ma,html.replace("30/12 Morgonsim","31/12 Morgonsim"),"2026-12-20"),/morning programme/u);
 });
+
+test("Köping and Malmabadet do not forget verified Christmas closures when only regular HTML remains", () => {
+  for (const [venue, html, marker] of [[ko, koPage, "<div><h2>Avvikande"], [ma, maPage, '<div><h2 id="h-Avvikandeoppettider"']]) {
+    const prior = section(venue, html);
+    const partial = html.slice(0, html.indexOf(marker));
+    assert.throws(() => parseRegistered(venue, partial, undefined, "2026-12-20", "2026-12-20T13:30:00Z", undefined, prior),
+      /Missing.*Christmas|timetable edition/u);
+  }
+});

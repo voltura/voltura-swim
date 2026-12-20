@@ -97,3 +97,16 @@ test("Filborna closes only the multibasin for dated service and retains previous
   assert.throws(()=>parseRegistered(venue,html.replace("OBS - stängd för service 21-23/12","OBS - stängd för service 24-25/12"),
     undefined,"2026-12-20","2026-12-20T12:45:00Z",undefined,previous),/Unrecognized Filborna/u);
 });
+
+test("Filborna rejects a partial HTTP 200 that omits an active verified holiday or service closure", () => {
+  const closed = scope.map((row, i) => i < 3 ? "STÄNGD FÖR SERVICE 21-23/12" : row);
+  const ordinary = fixture();
+  const duringService = fixture(closed)
+    .replace("Multibassäng, Motionssim & Allmänt bad</h3>", "Multibassäng, Motionssim & Allmänt bad</h3><p>OBS - stängd för service 21-23/12</p>");
+  const day = "2026-12-20", checkedAt = day + "T13:00:00Z";
+  const prior = parseRegistered(venue, duringService, undefined, day, checkedAt).sections[0];
+  const parseNext = html => parseRegistered(venue, html, undefined, day, day + "T14:00:00Z", undefined, prior);
+  assert.throws(() => parseNext(ordinary), /previously verified Filborna multibasin/u);
+  assert.throws(() => parseNext(duringService.replace("<p>Juldagen - Stängt</p>", "")), /previously verified Filborna holiday/u);
+  assert.equal(parseNext(duringService).sections[0].sources.hours.checkedAt, day + "T14:00:00Z");
+});

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import { refreshAdmission } from "../scripts/admission.mjs";
 import { importRegistered, parseRegistered } from "../scripts/registered.mjs";
 import { availability, hoursFor } from "../src/availability.ts";
 
@@ -98,4 +99,59 @@ test("Halmstad rejects stale edits, different pool tables, and other venues",()=
     [homeProof,bathProof.replace(venue.url,"https://www.actic.se/annat-bad/"),reopenProof],
     [homeProof,bathProof,reopenProof.replace("2026-12-19T","2026-12-18T")],
   ]) assert.deepEqual(reopening(home,bath,project).sections[0].hours,[]);
+});
+
+test("Halmstad keeps the last verified reopening week, closures and original proof on partial HTTP 200", () => {
+  const [verified] = reopening().sections;
+  const next = "2026-12-21";
+  for (const [home, bath] of [
+    [homeProof, bathProof.replace("12:15-18:30", "12:00-19:00")],
+    [homeProof, bathProof.replace("Från 16 år är det möjligt att betala engångsentré.", "Besökare behöver medlemskap för att bada.")],
+    [homeProof.replace("<li>25 Dec STÄNGT</li>", ""), bathProof],
+    [homeProof.replace("2026-12-19T", "2026-11-19T"), bathProof],
+    [homeProof, "<main><h1>Tillfälligt fel</h1></main>"],
+  ]) {
+    const [retained] = parseRegistered(venue, home, home, next, next + "T12:00:00Z", undefined, verified, reopenProof, bath).sections;
+    for (const field of ["hours", "exceptions", "notices"]) assert.deepEqual(retained[field], verified[field]);
+    assert.deepEqual(retained.sources.hours, verified.sources.hours);
+  }
+});
+
+test("Registered refresh leaves an HTTP 429 venue untouched while Halmstad advances", async () => {
+  const ordinary = registry.find(entry => entry.id === "filborna-arena");
+  const peer = JSON.parse(await readFile(new URL("../public/data/catalog.v1.json", import.meta.url), "utf8"))
+    .facilities.find(f => f.id === ordinary.id);
+  const old = reopening();
+  const newer = "2026-12-21T12:15:00Z";
+  const urls = new Map([[venue.hoursUrl, homeProof], [venue.url, bathProof], [venue.hoursCalendarUrl, reopenProof]]);
+  const fetchOfficial = async url => {
+    if (urls.has(url)) return urls.get(url);
+    throw new Error(url === ordinary.hoursUrl || url === ordinary.url ? "HTTP 429" : "Unavailable");
+  };
+  const failed = [];
+  const trySource = async (label, read, fallback) => {
+    try { return await read(); } catch { failed.push(label); return fallback; }
+  };
+  const facilities = await importRegistered(fetchOfficial, trySource, { facilities: [peer, old] }, newer, "2026-12-21");
+  const [retained] = facilities.find(f => f.id === peer.id).sections;
+  const [before] = peer.sections;
+  for (const key of ["hours", "exceptions", "sources", "amenities", "pools", "visit"]) assert.deepEqual(retained[key], before[key]);
+  assert.ok(before.photos.every(photo => retained.photos.some(item => item.url === photo.url)));
+  assert.ok(failed.includes(ordinary.name));
+  assert.equal(facilities.find(f => f.id === venue.id).sections[0].sources.hours.checkedAt, newer);
+});
+
+test("Halmstad keeps the day-visitor price and original check on failed or truncated tariff HTML", async () => {
+  const rules = JSON.parse(await readFile(new URL("../data/admission-sources.json", import.meta.url), "utf8"));
+  const [rule] = rules[venue.id];
+  const last = { title: rule.title, url: rule.url, prices: ["Engångsentré - 120 kr"], terms: [], checkedAt: post };
+  const previous = new Map([[venue.id, { admission: [last] }]]);
+  const trySource = async (_label, read) => {
+    try { return await read(); } catch { return undefined; }
+  };
+  for (const fetchOfficial of [async () => { throw new Error("HTTP 429"); }, async () => "<main><h1>Bada &amp; simma på Actic Simhallsbadet</h1></main>"]) {
+    const current = [{ name: venue.name, sections: [{ id: venue.id }] }];
+    await refreshAdmission(current, rules, previous, fetchOfficial, trySource, "2026-12-21T12:00:00Z", "2026-12-21");
+    assert.deepEqual(current[0].sections[0].admission, [last]);
+  }
 });

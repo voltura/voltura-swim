@@ -139,7 +139,8 @@
       "rows": ".page-component-center-open-hours-info li",
       "audienceHeading": ".list-item-accordion",
       "priceRows": "^Engångsentré [-–—] [0-9]+ kr$",
-      "requiredPriceRows": 1
+      "requiredPriceRows": 1,
+      "retainLastGoodOnFailure": true
     }
   ],
   "actic-uppsala-centralbadet": [

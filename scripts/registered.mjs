@@ -674,10 +674,8 @@ function halmstadReopenedPool(home, bath, project, prior, today, checkedAt) {
   const modified = page => page?.('meta[property="article:modified_time"]').attr("content")?.match(/^20\d{2}-\d{2}-\d{2}(?=T)/u)?.[0];
   const reviewedPrior = prior?.hours.find(group => group.label === "Bad" && group.poolLength === 25 &&
     group.validFrom === halmstadNormalHoursFrom && group.source.url === halmstadHome && group.source.checkedAt);
-  if (reviewedPrior && (!home?.("main h1").length || !bath)) {
-    return { hours: [reviewedPrior], exceptions: prior.exceptions, notices: prior.notices,
-      hoursSource: reviewedPrior.source };
-  }
+  const lastGood = () => reviewedPrior && ({ hours: prior.hours, exceptions: prior.exceptions,
+    notices: prior.notices, hoursSource: prior.sources.hours });
   const reopened = byPage(project, halmstadRenovationUrl, "Renovering Actic Halmstad Simhallsbadet") &&
     modified(project) >= "2026-12-19" && modified(project) <= today &&
     lines(project, project("main h2,main h3,main p,main li")).some(row => /nyöppningserbjudande|Lördagen den 19 december (?:öppnar vi|slår vi)/iu.test(row));
@@ -685,7 +683,7 @@ function halmstadReopenedPool(home, bath, project, prior, today, checkedAt) {
       !(modified(home) >= "2026-12-19" && modified(home) <= today) ||
       !byPage(bath, halmstadBath, "Bada & simma på Actic Simhallsbadet") ||
       !(reopened || reviewedPrior) ||
-      !bath("main p, main li").toArray().some(row => /Från 16 år är det möjligt att betala engångsentré/iu.test(normal(bath(row).text())))) return;
+      !bath("main p, main li").toArray().some(row => /Från 16 år är det möjligt att betala engångsentré/iu.test(normal(bath(row).text())))) return lastGood();
   const lists = (page, label) => page("#oppettider .page-component-center-open-hours-item").filter((_, list) =>
     normal(page(list).children("li").first().find("span").first().text()).toLowerCase() === label.toLowerCase());
   const weekFor = page => {
@@ -700,7 +698,7 @@ function halmstadReopenedPool(home, bath, project, prior, today, checkedAt) {
     if (week.every(Boolean)) return week;
   };
   const week = weekFor(home), corroborated = weekFor(bath);
-  if (!week || !corroborated || JSON.stringify(week) !== JSON.stringify(corroborated)) return;
+  if (!week || !corroborated || JSON.stringify(week) !== JSON.stringify(corroborated)) return lastGood();
   const source = { url: halmstadHome, checkedAt };
   const hours = [{ ...makeGroup({ label: "Bad", kind: "swim", poolKind: "lap", poolLength: 25 }, week, source),
     validFrom: halmstadNormalHoursFrom }];
@@ -714,11 +712,14 @@ function halmstadReopenedPool(home, bath, project, prior, today, checkedAt) {
   for (const row of special.find("ul").first().children("li").toArray()) {
     const text = normal(home(row).text());
     const date = reviewedHolidayDates[text.match(/^\d{1,2}\s+(?:dec|jan)\b/iu)?.[0].toLowerCase()];
-    if (!date || date < today || dates.has(date)) continue;
+    if (!date || date < today) continue;
+    if (dates.has(date)) return lastGood();
     dates.add(date);
     if (/\bstängt$/iu.test(text)) addOverride(exceptions, hours[0], date, []);
     else exceptions.push({ from: date, to: date, label: "Bad", kind: "swim", unconfirmed: true });
   }
+  // A partial HTML response may omit the seasonal panel while retaining the regular week.
+  if (Object.values(reviewedHolidayDates).some(date => date >= today && !dates.has(date))) return lastGood();
   return { hours, exceptions, hoursSource: source };
 }
 
@@ -892,6 +893,18 @@ function parseZoeziPoolHours($, venue, source, today, _supporting, previousSecti
     }
   }
   if (!year) throw new Error("Missing Zoezi holiday schedule");
+  if (venue.id === "filborna-arena" && previousSection?.sources.hours.url === source.url) {
+    if (!multibasinService && today <= filbornaService.to && previousSection.notices.some(notice =>
+      notice.url === source.url && notice.from === filbornaService.from && notice.to === filbornaService.to &&
+      notice.text.startsWith("Multibassängen är stängd för service"))) {
+      throw new Error("Missing previously verified Filborna multibasin service closure");
+    }
+    if (previousSection.exceptions.some(prior => prior.from === prior.to && prior.from >= today &&
+        (prior.from < filbornaService.from || prior.from > filbornaService.to || !filbornaMultibasinLabels.includes(prior.label)) &&
+        !exceptions.some(item => item.from === prior.from && item.to === prior.to && item.label === prior.label && item.kind === prior.kind))) {
+      throw new Error("Missing previously verified Filborna holiday swim hours");
+    }
+  }
   if (multibasinService) {
     for (const group of hours.filter(group => filbornaMultibasinLabels.includes(group.label))) {
       for (let date = filbornaService.from; date <= filbornaService.to; date = addDays(date, 1)) {
@@ -8438,7 +8451,7 @@ function kopingAdjustedHours(intervals, lead) {
     .filter(interval => interval.end > interval.start);
 }
 
-function parseKopingIndoor($, venue, source, today) {
+function parseKopingIndoor($, venue, source, today, _supporting, previousSection) {
   const malma = venue.format === "kopingMalma";
   const table = $("table").toArray().map(node => tableRows($, node))
     .find(([header]) => header.some(cell => (malma ? /^Morgon\/kvällssim/iu : /^Innebadet$/iu).test(cell)));
@@ -8489,6 +8502,12 @@ function parseKopingIndoor($, venue, source, today) {
   }
   const christmas = kopingChristmas($, venue, source, today, hours, pageDate);
   if (christmas) return { hours, exceptions: christmas, holidays };
+  const editionEnd = malma ? "2027-01-09" : "2027-01-10";
+  if (today >= "2026-12-18" && today <= editionEnd && previousSection?.sources.hours.url === source.url &&
+      previousSection.exceptions.some(item => item.from === "2026-12-24" && item.to === item.from &&
+        item.label === hours[0].label && item.intervals?.length === 0)) {
+    throw new Error("Missing previously verified Köping Christmas timetable");
+  }
   if (!/^\d{4}-\d{2}-\d{2}$/u.test(pageDate ?? "") || !Number.isFinite(Date.parse(pageDate))) {
     return { hours, exceptions, holidays };
   }
@@ -21132,7 +21151,7 @@ const osterasEvents = [
   },
 ];
 
-export function osterasRelaxNotices(html, today) {
+export function osterasRelaxNotices(html, today, previous = []) {
   const page = load(html);
   if (page("link[rel=canonical]").length !== 1 || page("link[rel=canonical]").attr("href") !== osterasRelaxUrl ||
       normal(page("main h1").text()) !== "Relaxavdelningen" ||
@@ -21142,14 +21161,16 @@ export function osterasRelaxNotices(html, today) {
   return osterasEvents.flatMap(({ id, title, date, proof, text }) => {
     if (date < today) return [];
     const scope = page("main h2#" + id).filter((_, node) => !page(node).closest(bookingHidden).length);
-    if (scope.length !== 1 || normal(scope.text()) !== title) return [];
+    const url = osterasRelaxUrl + "#" + id;
+    const retained = previous.filter(item => item.url === url && item.from === date && item.to === date);
+    if (scope.length !== 1 || normal(scope.text()) !== title) return retained;
     const related = scope.nextUntil("h1,h2").filter((_, node) => !page(node).closest(bookingHidden).length);
     const rows = lines(page, related);
-    if (rows.some(row => /\binställ[dt]\b/iu.test(row)) ||
-        !proof.every(expected => rows.some(row => expected.test(row))) ||
+    if (rows.some(row => /\binställ[dt]\b/iu.test(row))) return [];
+    if (!proof.every(expected => rows.some(row => expected.test(row))) ||
         !related.find("a[href]").toArray().some(node =>
-          page(node).attr("href") === osterasBookingsUrl && /\bboka din plats här\b/iu.test(normal(page(node).text())))) return [];
-    return [{ from: date, to: date, text, url: osterasRelaxUrl + "#" + id }];
+          page(node).attr("href") === osterasBookingsUrl && /\bboka din plats här\b/iu.test(normal(page(node).text())))) return retained;
+    return [{ from: date, to: date, text, url }];
   });
 }
 
@@ -21167,7 +21188,7 @@ export function osterasRelaxPriceNotice(html, today) {
   const prices = linesOf("main li");
   if (!copy.includes("De nya priserna och avgifterna gäller från och med den 1 januari 2027.") ||
       !prices.includes("Röd avgång på Relaxavdelningen höjs från 140 till 150 kr.") ||
-      !prices.some(line => /^Vattengympa: Drop-in höjs från 100 till 150 kr per tillfälle[.]/u.test(line))) return null;
+      !prices.some(line => /^Vattengympa: Drop-in höjs från 100 till 150 kr per tillfälle[.]/u.test(line))) throw new Error("Missing reviewed Österåsbadet tariff values");
   return { from: "2027-01-01", to: "2027-01-31", url: osterasTariffUrl,
     text: "Från 1 januari kostar Röd avgång på relaxen 150 kr. Drop-in på vattengympa kostar 150 kr per tillfälle. Ordinarie badentréer visas separat.",
   };
@@ -21177,7 +21198,7 @@ async function collectOsterasRelaxEvents(section, prior, today, fetchOfficial, t
   const own = item => item.url === osterasTariffUrl || osterasEvents.some(event => item.url === osterasRelaxUrl + "#" + event.id && item.from === event.date);
   const old = prior?.notices?.filter(item => own(item) && item.to >= today) ?? [];
   const checked = today >= "2026-12-15" && today <= "2027-01-15"
-    ? await trySource(osterasRelaxUrl, async () => osterasRelaxNotices(await fetchOfficial(osterasRelaxUrl), today))
+    ? await trySource(osterasRelaxUrl, async () => osterasRelaxNotices(await fetchOfficial(osterasRelaxUrl), today, old))
     : [];
   const tariff = today >= "2026-12-17" && today <= "2027-01-31"
     ? await trySource(osterasTariffUrl, async () => osterasRelaxPriceNotice(await fetchOfficial(osterasTariffUrl), today))
