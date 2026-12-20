@@ -32,6 +32,7 @@ import { collectDuvaFamilySwim } from "./swedish-duva-family-swim.mjs";
 import { collectHagastrandBookings } from "./swedish-hagastrand-bookings.mjs";
 import { parseSkjulstabastun } from "./swedish-skjulstabastun.mjs";
 import { load } from "cheerio";
+import { collectVerifiedSwedishFilters } from "./swedish-verified-visitor-filters.mjs";
 import { arjeplogConsolidatedWeek } from "./arjeplog-swim-editions.mjs";
 import { collectGoteborgAccessibility, goteborgContact, goteborgPoolDetails } from "./goteborg-pools.mjs";
 import { applyAccessibilityGuide, sitevisionAccessibility } from "./municipal-accessibility.mjs";
@@ -22258,6 +22259,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       }
       if (!verified && venue.id === martenslundPensionerId) fallback = removeObsoleteMartenslundHours(fallback);
       let facility = verified ?? fallback;
+      if (facility) facility = await collectVerifiedSwedishFilters(facility, previousSection, stamp, fetchOfficial, trySource);
       if (facility && venue.id === "tibro-varmbadhus") {
         const [section] = facility.sections;
         const staleAddress = section.address === "Gymnasiegatan 29";
