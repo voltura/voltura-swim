@@ -144,6 +144,40 @@ h1,h2,h3,h4,p { margin: 0; }
 }
 .page { max-width: 1120px; min-height: calc(100dvh - 175px); margin:auto; padding: 29px 26px 36px; }
 .title { margin-bottom:27px; }
+.page .title {
+  position:relative;
+  isolation:isolate;
+}
+.page .title::before,
+.page .title::after {
+  content:"";
+  position:absolute;
+  inset:-12px;
+  z-index:-1;
+  pointer-events:none;
+  background:url("./assets/hero-wave-swell.png") center / 100% 115% no-repeat;
+  mask-image:linear-gradient(90deg, transparent, #0004 35%, black 70%, transparent),
+    linear-gradient(transparent, black 18% 82%, transparent);
+  mask-composite:intersect;
+  transform-origin:90% 50%;
+  animation:wave-drift 9s ease-in-out infinite alternate;
+}
+.page .title::after {
+  background-image:url("./assets/hero-wave-crest.png");
+  animation-duration:12s;
+  animation-direction:alternate-reverse;
+}
+@media (max-width:680px) {
+  .page .title::before,
+  .page .title::after {
+    mask-image:linear-gradient(90deg, transparent, #0003 55%, #000b 82%, transparent),
+      linear-gradient(transparent, black 18% 82%, transparent);
+  }
+}
+@keyframes wave-drift {
+  from { transform:translateY(-3%) skewY(-1deg) scaleX(.90); }
+  to { transform:translateY(4%) skewY(1.7deg); }
+}
 .title h1, .card .identity h2 { font-family: "Satoshi", var(--ui-font); }
 .title h1 { font-size: clamp(2.12rem, 5vw, 3.65rem); line-height:1.04; letter-spacing:-.052em; font-weight:770; }
 .title p { font-size:clamp(1.05rem,2.1vw,1.55rem); margin-top:7px; color:var(--subtle); letter-spacing:-.025em; }
