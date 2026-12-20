@@ -9,7 +9,7 @@ import { ornahallenId, refreshOrnahallenChristmas } from "./ornahallen-christmas
 import { orkelljungaFormat, orkelljungaHolidayRelevant, parseOrkelljungaPool, retainedOrkelljungaHoliday } from "./orkelljunga-terms.mjs";
 import { arvidsjaurHoliday } from "./arvidsjaur-holiday.mjs";
 import { almhultNextWeek } from "./almhult-limepark.mjs";
-import { torvallaHoursUrl, torvallaWinterHours } from "./torvalla-winter-hours.mjs";
+import { torvallaHolidayProgramme, torvallaHoursUrl, torvallaProgrammeUrl, torvallaRomanClosures, torvallaWinterHours } from "./torvalla-winter-hours.mjs";
 import { kalixHoliday } from "./kalix-holiday-hours.mjs";
 import { sysslebacksHoliday } from "./sysslebacks-holiday.mjs";
 import { osterasChristmas } from "./osteras-christmas.mjs";
@@ -2230,7 +2230,7 @@ function abybadetNotices(venue, html, today, hours) {
   return { exceptions, notices };
 }
 
-function parseTorvalla($, source, today, prior) {
+function parseTorvalla($, venue, source, today, calendar, prior) {
   const groups = [
     ["^Receptionens", "Reception", "entry"],
     ["^Stora bassängens", "Stora bassängen", "swim", "lap"],
@@ -2289,7 +2289,15 @@ function parseTorvalla($, source, today, prior) {
     }
     return group;
   });
-  return { hours, exceptions, notices: [...notices.values()] };
+  const programme = venue.hoursCalendarUrl === torvallaProgrammeUrl && source.url === torvallaHoursUrl
+    ? torvallaHolidayProgramme(calendar, today, source.checkedAt, prior) : undefined;
+  const replaced = new Set(programme?.exceptions.map(row => JSON.stringify([row.kind,row.label,row.from,row.to])));
+  const regular = exceptions.filter(row => !replaced.has(JSON.stringify([row.kind,row.label,row.from,row.to])));
+  return {
+    hours: programme ? [...hours, programme.play] : hours,
+    exceptions: [...regular, ...(programme?.exceptions ?? [])],
+    notices: [...notices.values(), ...(programme?.notices ?? []), ...torvallaRomanClosures($, today, updated)],
+  };
 }
 
 function parseSjuntorp($, _venue, source) {
@@ -20063,7 +20071,7 @@ const parsers = {
   abybadetMolndal: parseAbybadetMolndal,
   streteredsbadet: parseStreteredsbadet,
   tranemoSimhall: parseTranemoSimhall,
-  torvalla: (page, _venue, source, today, _calendar, prior) => parseTorvalla(page, source, today, prior),
+  torvalla: parseTorvalla,
   tumlaren: parseTumlaren,
   smogensHafvsbad: parseSmogensHafvsbad,
   lidkopingsBadhus: parseLidkopingsBadhus,
