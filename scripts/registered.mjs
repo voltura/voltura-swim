@@ -6611,29 +6611,105 @@ function parseHolidayClubAre($, _venue, source) {
 }
 
 function parseKockumSwim($, venue, source, today, calendar, previous) {
-  const openingHeading = heading($, "^Öppettider kommande sju dagar$");
-  const aquaHeading = heading($, "^Tider vattengympa$");
-  const schedule = title => tableRows($, title.closest(".rc__main").find("table").first())
-    .map(([label, range = ""]) => ({ day: weekdays.indexOf(label.toLowerCase()), range }));
+  const hidden = "[hidden],[aria-hidden=true i],[inert],template,noscript";
+  const visibleHeading = label => $("h1,h2,h3,h4").filter((_, node) =>
+    normal($(node).text()) === label && !$(node).closest(hidden).length);
+  const openingHeading = visibleHeading("Öppettider kommande sju dagar");
+  const aquaHeading = visibleHeading("Tider vattengympa");
+  const schedule = title => {
+    const table = title.closest(".rc__main").find("table");
+    if (title.length !== 1 || table.length !== 1 || title.closest(hidden).length || table.closest(hidden).length) return [];
+    return table.find("tr").toArray().filter(row => !$(row).closest(hidden).length).map(row => {
+      const cells = $(row).children("td");
+      return { day: cells.length === 2 ? weekdays.indexOf(normal(cells.first().text()).toLowerCase()) : -1,
+        ranges: lines($, cells.eq(1)) };
+    });
+  };
   const opening = schedule(openingHeading);
   const aqua = schedule(aquaHeading);
-  const firstDay = opening[0]?.day;
+  const calendarUrl = "https://kockumfritid.se/information/infor-ditt-besok/";
+  const scheduleUrl = "https://kockumfritid.se/aktiviteter/simhall/simhallens-oppettider/";
+  const canonical = $("link[rel=canonical]").attr("href");
+  if (canonical && canonical !== scheduleUrl) throw new Error("Unrecognized Kockum Fritid swim timetable");
+  const validCalendar = venue.hoursCalendarUrl === calendarUrl &&
+    calendar?.('link[rel="canonical"]').length === 1 && calendar('link[rel="canonical"]').attr("href") === calendarUrl;
+  const edition = validCalendar && calendar(".et_pb_text_inner > h1").filter((_, x) =>
+    normal(calendar(x).text()) === "2026" && !calendar(x).closest(hidden).length);
+  const holidayRows = edition?.length === 1 ? lines(calendar, edition.parent().children("p")
+    .filter((_, node) => !calendar(node).closest(hidden).length)) : [];
+  const announcement = "Anläggningen är stängd.";
+  const closures = new Set([
+    ["Julafton", "2026-12-24"], ["Juldagen", "2026-12-25"], ["Nyårsafton", "2026-12-31"],
+  ].filter(([label, date]) => {
+    if (date < today) return false;
+    const listed = holidayRows.filter(row => row.startsWith(label + " "));
+    const exact = listed.length === 1 && listed[0] === label + " Stängt";
+    const provenOpen = listed.length === 1 && Boolean(clockRanges(listed[0])?.length);
+    return exact || !provenOpen && previous?.notices?.some(x =>
+      x.url === calendarUrl && x.from === date && x.to === date && x.text === announcement);
+  }).map(([, date]) => date));
   const todayDay = (new Date(today).getUTCDay() + 6) % 7;
-  if (firstDay !== todayDay || opening.length !== 7 || opening.some(({ day }, index) => day !== (firstDay + index) % 7)) {
-    throw new Error("Missing current seven-day Kockum Fritid swimming schedule");
-  }
-  if (aqua.length !== 7 || aqua.some(({ day }, index) => day !== opening[index].day)) {
+  if (aqua.length !== 7 || aqua.some(({ day }, index) => day !== (todayDay + index) % 7)) {
     throw new Error("Missing current Kockum Fritid water aerobics schedule");
+  }
+  const datedOpening = new Map();
+  let prevIndex = -1;
+  for (const row of opening) {
+    const index = aqua.findIndex(x => x.day === row.day);
+    if (index <= prevIndex) throw new Error("Unordered Kockum Fritid swimming schedule");
+    datedOpening.set(index, row.ranges);
+    prevIndex = index;
+  }
+  if (opening.length !== 7) {
+    const todayLabel = validCalendar && calendar(".rc__main h2").filter((_, node) =>
+      normal(calendar(node).text()) === "Öppettider " + today && !calendar(node).closest(hidden).length);
+    const swimLink = todayLabel?.length === 1 && todayLabel.parent().find("tr").filter((_, row) =>
+      !calendar(row).closest(hidden).length && normal(calendar(row).children("td").first().text()) === "Simhallen")
+      .find("a[href]").toArray().filter(node => calendar(node).attr("href") === scheduleUrl);
+    const aquaLegend = normal(aquaHeading.next("p").text()) === "*Motionssim avstängt";
+    const admissionRule = lines($, $(".et_pb_text_inner li").filter((_, node) => !$(node).closest(hidden).length))
+      .includes("Inpassering för motionssim stänger 30 min före simhallen stänger.");
+    // The operator omits verified closed days from the pool table. Require an
+    // independent exact date anchor and explicit closure proof for each gap.
+    if (!opening.length || canonical !== scheduleUrl || visibleHeading("Simhallens öppettider").length !== 1 ||
+        swimLink?.length !== 1 || !aquaLegend || !admissionRule ||
+        aqua.some((_, i) => !datedOpening.has(i) && !closures.has(addDays(today, i)))) {
+      throw new Error("Missing current seven-day Kockum Fritid swimming schedule");
+    }
   }
   const entry = makeGroup({ label: "Insläpp", kind: "entry" }, emptyWeek(), source);
   const swim = makeGroup({ label: "Simhall", kind: "swim", poolKind: "lap", poolLength: 25 }, emptyWeek(), source);
   const exceptions = [];
-  for (const [index, { range }] of opening.entries()) {
+  const notices = [];
+  const dec23Building = holidayRows.filter(row => row.startsWith("23 december "));
+  // This is an upper bound only, not a swimming timetable.
+  const dec23BuildingEnd = dec23Building.length === 1
+    ? clockRanges(dec23Building[0].split("(")[0])?.[0]?.end : undefined;
+  for (const [index, item] of aqua.entries()) {
     const date = addDays(today, index);
-    const windows = /^[-–—]$/u.test(range) ? [] : clockRanges(range);
-    if (!windows) throw new Error("Invalid Kockum Fritid swimming hours for " + date);
-    const fullPool = [...aqua[index].range.matchAll(/([0-9:.]+\s*[-–—]\s*[0-9:.]+)\s*\*/gu)]
-      .flatMap(([, match]) => clockRanges(match) ?? []);
+    if (closures.has(date)) continue;
+    const ranges = datedOpening.get(index);
+    const clock = /^\d{1,2}[.:]\d{2}\s*[-–—]\s*\d{1,2}[.:]\d{2}$/u;
+    const isDash = values => values.length === 1 && /^[-–—]$/u.test(values[0]);
+    if (!ranges?.length || !isDash(ranges) && !ranges.every(range => clock.test(range) && clockRanges(range)?.length === 1)) {
+      throw new Error("Invalid Kockum Fritid swimming hours for " + date);
+    }
+    const windows = isDash(ranges) ? [] : ranges.flatMap(clockRanges);
+    if (!item.ranges.length || !isDash(item.ranges) && !item.ranges.every(range => {
+      const part = range.replace(/\s*\*$/u, "");
+      return clock.test(part) && clockRanges(part)?.length === 1;
+    })) throw new Error("Invalid Kockum Fritid water aerobics hours for " + date);
+    const oldConflict = previous?.exceptions?.some(row => row.from === date && row.to === date &&
+      row.label === swim.label && row.kind === swim.kind && row.unconfirmed) &&
+      previous?.notices?.some(note => note.from === date && note.url === calendarUrl && note.text.startsWith("Motstridiga öppettider"));
+    if (date === "2026-12-23" && (dec23BuildingEnd !== undefined
+      ? windows.some(window => window.end > dec23BuildingEnd) : oldConflict)) {
+      for (const { label, kind } of [entry, swim]) exceptions.push({ from: date, to: date, label, kind, unconfirmed: true });
+      notices.push({ from: date, to: date, url: calendarUrl,
+        text: "Motstridiga öppettider. Kontrollera med simhallen." });
+      continue;
+    }
+    const fullPool = item.ranges.filter(range => range.endsWith("*")).flatMap(range => clockRanges(range.slice(0, -1)) ?? []);
     const available = lead => fullPool.reduce((intervals, reserved) => intervals.flatMap(interval => [
       { start: interval.start, end: Math.min(interval.end, reserved.start - lead) },
       { start: Math.max(interval.start, reserved.end), end: interval.end },
@@ -6642,26 +6718,9 @@ function parseKockumSwim($, venue, source, today, calendar, previous) {
     addOverride(exceptions, entry, date, available(30));
     addOverride(exceptions, swim, date, available(0));
   }
-  const notices = [];
-  const calendarUrl = "https://kockumfritid.se/information/infor-ditt-besok/";
-  if (venue.hoursCalendarUrl === calendarUrl && today <= "2026-12-31") {
-    const dates = [["Julafton", "2026-12-24"], ["Juldagen", "2026-12-25"], ["Nyårsafton", "2026-12-31"]];
-    const announcement = "Anläggningen är stängd.";
-    const edition = calendar && calendar('.et_pb_text_inner > h1').filter((_, x) => normal(calendar(x).text()) === "2026");
-    const valid = calendar && calendar('link[rel="canonical"]').attr("href") === calendarUrl && edition.length === 1;
-    const rows = valid ? lines(calendar, edition.parent()) : [];
-    for (const [label, date] of dates) {
-      if (date < today) continue;
-      const row = rows.some(value => value === label + " Stängt");
-      const retained = !calendar && previous?.notices?.some(x => x.url === calendarUrl && x.from === date && x.to === date && x.text === announcement);
-      if (!row && !retained) continue;
-      for (const scope of [entry, swim]) {
-        const prior = exceptions.find(x => x.label === scope.label && x.kind === scope.kind && x.from === date);
-        if (prior) prior.intervals = [];
-        else addOverride(exceptions, scope, date, []);
-      }
-      notices.push({ from: date, to: date, url: calendarUrl, text: announcement });
-    }
+  for (const date of closures) {
+    for (const scope of [entry, swim]) addOverride(exceptions, scope, date, []);
+    notices.push({ from: date, to: date, url: calendarUrl, text: announcement });
   }
   return { hours: [entry, swim], exceptions, notices };
 }
