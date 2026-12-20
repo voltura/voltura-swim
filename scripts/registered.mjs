@@ -14353,26 +14353,32 @@ function parseFirstCampSummer($, _venue, source, today) {
     ...confirmedDates.map(window => ({ ...window, label: admission.label, kind: admission.kind }))] };
 }
 
-function parsePoolHoursByHeading($, venue, source, today) {
+function parsePoolHoursByHeading($, venue, source, today, _companion, prior) {
   const title = pattern => $("h3").filter((_, node) => pattern.test(normal($(node).text()))).first();
   const block = (section, label) => {
     const group = section.nextUntil("h3", "h6").filter((_, node) => normal($(node).text()) === label).first();
     return lines($, group.nextUntil("h3,h6", "p"));
   };
   const regular = title(/^Ordinarie öppettider$/iu);
-  const special = title(/^Avvikande öppettider/iu);
-  const admission = normal(regular.parent().text()).match(/sista insläpp[^.]+?(\d+) min(?:uter)? före simhallens stängning/iu);
-  if (!admission) throw new Error("Missing Kristinedal last admission");
+  const special = title(/^(?:Avvikande öppettider|Jul och nyår$)/iu);
+  const shell = regular.closest(".theme");
+  const admissionProof = [...new Set(lines($, (shell.length ? shell : $("body")).find("p,li"))
+    .flatMap(row => row.match(/^Sista insläpp[^.]+?(\d+) min(?:uter)? före simhallens stängning[.]?$/iu)?.[1] ?? []))];
+  const lead = Number(admissionProof[0]);
+  if (admissionProof.length !== 1 || !Number.isInteger(lead) || lead < 1 || lead > 90) {
+    throw new Error("Missing Kristinedal last admission");
+  }
   const normalizeRange = row => row.replace(/(?<=:\s|[–-])\d{1,2}(?=\s*[–-]|$)/gu, hour => hour + ":00");
   const year = Number(today.slice(0, 4));
   const holidayCalendars = [year - 1, year, year + 1].map(holidayDates);
   const exceptions = [];
   const hours = venue.groups.map(spec => {
-    const cap = intervals => intervals.map(interval => ({ ...interval, end: interval.end - (spec.kind === "entry" ? Number(admission[1]) : 0) }))
+    const cap = intervals => intervals.map(interval => ({ ...interval, end: interval.end - (spec.kind === "entry" ? lead : 0) }))
       .filter(interval => interval.end > interval.start);
     const weekly = block(regular, spec.heading).map(row => normalizeRange(row.replace(/\btill\b/iu, "–")));
     const week = parseWeek(weekly);
-    const group = makeGroup(spec, week.map(day => day && cap(day)), source);
+    if (week.some(day => day === null) || !week.some(day => day?.length)) throw new Error("Incomplete Kristinedal weekly pool timetable");
+    const group = makeGroup(spec, week.map(cap), source);
     for (const row of block(special, spec.heading)) {
       const delimiter = row.indexOf(":");
       if (delimiter < 0) continue;
@@ -14387,6 +14393,11 @@ function parsePoolHoursByHeading($, venue, source, today) {
     }
     return group;
   });
+  if (prior?.sources?.hours?.url === source.url && prior.exceptions?.some(old => old.to >= today &&
+      hours.some(group => group.label === old.label && group.kind === old.kind) &&
+      !exceptions.some(row => row.from === old.from && row.to === old.to && row.label === old.label && row.kind === old.kind))) {
+    throw new Error("Missing previously verified Kristinedal pool holiday timetable");
+  }
   return { hours, exceptions };
 }
 
