@@ -148,6 +148,51 @@ export function rimboRestrictedHolidayNotice(html, { date, url }) {
   return { from: date, to: date, text: `Bad för barn med särskilda behov ${time}. Föranmälan krävs.`, url };
 }
 
+export const hallstavikHolidayUrl = "https://www.norrtalje.se/nyheterna/2026-12/jullov-pa-hallstavik-badhus/";
+
+// Activities supplement the operator's dated timetable. They never imply
+// public admission, availability on closed days, or an entire pool closure.
+export function hallstavikHolidayNotices(html, today) {
+  const $ = load(html);
+  $("nav,aside,footer,header,[role='navigation'],[inert]," + bookingHidden).remove();
+  $("[style]").filter((_, node) =>
+    /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\b/iu.test($(node).attr("style") ?? "")).remove();
+  const title = $("main h1");
+  if (title.length !== 1 || normal(title.text()) !== "Jullov på Hallstavik badhus" ||
+      !lines($, $("main .topDate")).includes("15 december 2026")) {
+    throw new Error("Unconfirmed Hallstavik holiday programme edition");
+  }
+  const matches = (name, checks) => {
+    const section = $("main h2").filter((_, node) => name.test(normal($(node).text())));
+    if (section.length !== 1) return false;
+    const paragraphs = lines($, section.nextUntil("h1,h2,h3,h4", "p"));
+    return !paragraphs.some(row => /\binställ[dt]\b/iu.test(row)) &&
+      checks.every(check => paragraphs.some(row => check.test(row)));
+  };
+  const notices = [];
+  const add = (from, to, text) => {
+    if (to >= today) notices.push({ from, to, text, url: hallstavikHolidayUrl });
+  };
+  if (matches(/^Wibitbana$/u, [/^22 december\s*[-–]\s*11 januari$/u,
+    /^Vardagar 13[.]00\s*[-–]\s*16[.]00, helger 12[.]00\s*[-–]\s*15[.]00$/u, /^Ordinarie entré[.]$/u])) {
+    add("2026-12-22", "2027-01-11",
+      "Wibitbana under jullovet: vardagar 13.00–16.00 och helger 12.00–15.00, när badhuset är öppet. Ordinarie entré.");
+  }
+  // The municipal headline currently misspells “onsdag” as “onsadg”.
+  if (matches(/^Bad för barn med särskilda behov\s*[-–]\s*(?:onsdag|onsadg) 30 december$/iu,
+    [/^Klockan 09[.]00\s*[-–]\s*11[.]00$/u, /^Badhuset är reserverat\b/u, /\bföranmälan krävs\b/iu])) {
+    add("2026-12-30", "2026-12-30",
+      "Badhuset är reserverat 09.00–11.00 för barn med särskilda behov. Föranmälan krävs. Allmänhetens badtider visas separat.");
+  }
+  if (matches(/^Sjöjungfrusim\s*[-–]\s*tisdag 5 januari$/iu,
+    [/^Klockan 12[.]00\s*[-–]\s*12[.]30 samt 12[.]45\s*[-–]\s*13[.]15$/u, /\bföranmälan krävs\b/iu,
+      /^För simkunniga barn\b/u, /^Ordinarie entré[.]$/u])) {
+    add("2027-01-05", "2027-01-05",
+      "Sjöjungfrusim för simkunniga barn 12.00–12.30 och 12.45–13.15. Föranmälan krävs. Ordinarie entré.");
+  }
+  return notices;
+}
+
 export function municipalExceptions(venue, html, today, hours, admissionLead) {
   const norrtalje = venue.municipalityCode === "0188" &&
     ["norrtalje-badhus", "hallstavik-badhus", "rimbo-badhus"].includes(venue.id);

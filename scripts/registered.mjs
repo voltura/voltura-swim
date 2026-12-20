@@ -18,7 +18,7 @@ import { collectLateSwedishBabyCourse, lateSwedishHoliday } from "./swedish-late
 import { vaggerydWinterEdition } from "./vaggeryd-winter-edition.mjs";
 import { weekdays, weekdayStart, months, bookingHidden, minutes, clockRanges, dateOf, lines, heading, addOverride, combineSwimWindows, weeklyCell, publicHolidays, emptyWeek, makeGroup, poolHoursWithin, fullClock, isoWeekStart, eslovClock } from "./swedish-timetable.mjs";
 import { parseSeason, parseSatraBrunnSwim, parseSpaDayHours, martenslundPensionerId, removeObsoleteMartenslundHours, parseMoraHotelSpa, parseHallstabergetSpa, parseStrawberrySpaHours, parseArlandaPool, parseElementsSundsvall, parseSanktJorgenPoolClub, parseVanaSpa, parseElementsGoteborg, parseHotelSkansenSpa, parseElementsUmea, parseElementsStockholm, parseRonnebyGardenSpa } from "./swedish-spa-season.mjs";
-import { listedAdmission, municipalExceptions, rimboHolidayNotice, rimboRestrictedHolidayNotice } from "./municipal-exceptions.mjs";
+import { hallstavikHolidayNotices, hallstavikHolidayUrl, listedAdmission, municipalExceptions, rimboHolidayNotice, rimboRestrictedHolidayNotice } from "./municipal-exceptions.mjs";
 import { createHash } from "node:crypto";
 import { registeredSources } from "./registered-sources.mjs";
 import { forgetMaryhillPropertyHours, parseMaryhillDayPass } from "./maryhill-day-pass.mjs";
@@ -21834,6 +21834,14 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       }
       if (facility && venue.id === "tranas-simhall") {
         await collectTranasNewYearEvent(facility.sections[0], previousSection, today, fetchOfficial, trySource);
+      }
+      if (facility && venue.id === "hallstavik-badhus") {
+        const [section] = facility.sections;
+        const isProgramme = notice => notice.url === hallstavikHolidayUrl;
+        const published = today >= "2026-12-15" && today <= "2027-01-11" ? await trySource(hallstavikHolidayUrl, async () =>
+          hallstavikHolidayNotices(await fetchOfficial(hallstavikHolidayUrl), today)) : [];
+        const retained = previousSection?.notices.filter(item => isProgramme(item) && item.to >= today) ?? [];
+        section.notices = [...section.notices.filter(item => !isProgramme(item)), ...(published ?? retained)];
       }
       if (facility && venue.id === "rimbo-badhus" && venue.restrictedHolidayEvent?.date >= today) {
         const event = venue.restrictedHolidayEvent;
