@@ -20977,6 +20977,7 @@
     "operator": "Trampoolin",
     "directory": "https://trampoolin.com/bassanger-skane/",
     "id": "trampoolin-parkmollan",
+    "nonPublicAccess": "bookingRequired",
     "spaAmenityPages": [
       {
         "url": "https://trampoolin.com/malmo-friskis-svettis/",
@@ -21511,6 +21512,7 @@
   },
   {
     "id": "varvets-bad-ellos",
+    "nonPublicAccess": "privateHire",
     "visitPages": [
       {
         "url": "https://www.hotellvarvet.se/bad",
@@ -43498,6 +43500,7 @@
   },
   {
     "id": "ostbergsbadet",
+    "nonPublicAccess": "privateHire",
     "amenitiesPage": {
       "url": "https://www.ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/badhus.html#ostbergsbadet",
       "accessibilityGuide": {
@@ -50194,6 +50197,7 @@
     "directory": "https://www.tibro.se/Kultur-fritid-och-idrott/friluftsliv-och-motion/anlaggningar",
     "reservationOnly": true,
     "id": "tibro-badhus",
+    "nonPublicAccess": "privateHire",
     "visitPages": [
       {
         "url": "https://www.tibro.se/Kultur-fritid-och-idrott/ungitibro/lovaktiviteter/",
@@ -56600,6 +56604,7 @@
   },
   {
     "id": "spangabadet",
+    "nonPublicAccess": "schoolClubOnly",
     "visitPages": [
       {
         "url": "https://www.kappis.se/om-foreningen/simhallar/",

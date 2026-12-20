@@ -12,7 +12,7 @@ import { localizedPoolLabel, localizedSource } from "./catalogue-localization";
 import { sourceTextIsOriginal } from "./source-text";
 import { accessWording, hoursLabelNeedsReview } from "./source-policy";
 import { gallery, type Photo } from "./photos";
-import { detailedTimetable, statusTimetables, type StatusTimetable } from "./status-timetable";
+import { detailedTimetable, poolAccessSummary, statusTimetables, type PoolAccessSummary, type StatusTimetable } from "./status-timetable";
 
 export type Translate = (key: Message, values?: Record<string, string | number>) => string;
 export function backToTopButton(label: string, placement: "floating" | "inline" | "conditional") {
@@ -83,7 +83,7 @@ function intervals(entries: Interval[] | null, t: Translate, noteLocale?: Langua
     ${noteLocale && (entry.restricted || entry.note) ? `<small>${entry.note ? sourceSpan(entry.note, noteLocale, true) : e(t("limited"))}</small>` : ""}</span>`).join("");
 }
 
-type StatusLabelOptions = { planned?: boolean; upcoming?: boolean; timetables?: StatusTimetable[]; detailed?: ReturnType<typeof detailedTimetable>; filtered?: boolean; card?: boolean };
+type StatusLabelOptions = { access?: PoolAccessSummary; planned?: boolean; upcoming?: boolean; timetables?: StatusTimetable[]; detailed?: ReturnType<typeof detailedTimetable>; filtered?: boolean; card?: boolean };
 
 function needsTimetable(status: DirectoryResult["status"]) {
   return status.kind === "unconfirmed" || (status.kind === "opens" && status.entryUnknown);
@@ -91,10 +91,14 @@ function needsTimetable(status: DirectoryResult["status"]) {
 
 function timetableOptions(facility: Facility, sections: Section[], status: DirectoryResult["status"], ctx: ViewContext, filtered = false) {
   if (!needsTimetable(status)) return {};
+  const candidate = status.kind === "unconfirmed" ? poolAccessSummary(facility, sections, ctx.now, ctx.online) : undefined;
+  const access = candidate?.kind === "bookingRequired" && !sections.every(section => section.nonPublicAccess === "bookingRequired")
+    ? undefined : candidate;
+  if (access && access.kind !== "publishedFutureSwim" && access.kind !== "bookingRequired") return { access };
   if (filtered) return { filtered, detailed: detailedTimetable(facility, sections, ctx.now, ctx.online, status.date) };
   const timetables = statusTimetables(facility, sections, ctx.now, ctx.online, undefined,
     name => localizedPoolLabel(name, ctx.locale, true).text);
-  return timetables.length ? { timetables } : { detailed: detailedTimetable(facility, sections, ctx.now, ctx.online) };
+  return timetables.length ? { access, timetables } : { access, detailed: detailedTimetable(facility, sections, ctx.now, ctx.online) };
 }
 
 function checkedDate(checkedAt: string, { t, locale, now }: ViewContext) {
@@ -103,9 +107,10 @@ function checkedDate(checkedAt: string, { t, locale, now }: ViewContext) {
 }
 
 export function statusText(status: DirectoryResult["status"], ctx: ViewContext,
-  { planned = false, upcoming = false, timetables, detailed, filtered, card = false }: StatusLabelOptions = {}) {
+  { access, planned = false, upcoming = false, timetables, detailed, filtered, card = false }: StatusLabelOptions = {}) {
   const { t, locale, now } = ctx;
   if (upcoming) return t("comingSoon");
+  if (!planned && status.kind === "unconfirmed" && access && access.kind !== "publishedFutureSwim" && access.kind !== "bookingRequired") return t(access.kind);
   if (!planned && needsTimetable(status) && timetables?.length) {
     if (card && timetables.length > 1) return t("timetableDetails");
     const groups = new Map<string, string[]>();
@@ -127,6 +132,10 @@ export function statusText(status: DirectoryResult["status"], ctx: ViewContext,
   if (!planned && needsTimetable(status) && detailed) {
     const label = t("timetableDetails");
     return detailed.stale ? `${label} · ${checkedDate(detailed.checkedAt, ctx)}` : label;
+  }
+  if (!planned && status.kind === "unconfirmed" && access?.kind === "bookingRequired") return t("bookingRequired");
+  if (!planned && !filtered && status.kind === "unconfirmed" && access?.kind === "publishedFutureSwim") {
+    return t("publishedFutureSwim", { day: formattedDate(access.date, locale, { weekday: "short", day: "numeric", month: "short" }), time: time(access.start) });
   }
   if (status.kind === "booking") {
     const today = localClock(now).date;
@@ -211,14 +220,14 @@ function programmeSummary(rows: StatusTimetable[], ctx: ViewContext) {
 }
 
 function statusBadge(status: DirectoryResult["status"], ctx: ViewContext,
-  { planned = false, upcoming = false, summarizeWindow = false, timetables, detailed, filtered, card }: StatusLabelOptions & { summarizeWindow?: boolean } = {}) {
+  { access, planned = false, upcoming = false, summarizeWindow = false, timetables, detailed, filtered, card }: StatusLabelOptions & { summarizeWindow?: boolean } = {}) {
   const kind = upcoming ? "opens" : status.kind;
   if (!card && !planned && !upcoming && needsTimetable(status) && timetables && timetables.length > 1) {
     const markup = programmeSummary(timetables, ctx);
     return { badge: markup, markup, summarized: false };
   }
   const mark = { open: "check", opens: "clock", closed: "minus", unconfirmed: "info", booking: "calendar" } as const;
-  const exact = statusText(status, ctx, { planned, upcoming, timetables, detailed, filtered, card });
+  const exact = statusText(status, ctx, { access, planned, upcoming, timetables, detailed, filtered, card });
   const glyph = status.entryUnknown && kind === "opens" ? "info" : mark[kind];
   // An unverified arrival gate gets no opening countdown: "Opens in …"
   // would promise entry at a time entry is not verified for.
@@ -521,7 +530,7 @@ function sectionHours(section: Section, facility: Facility, ctx: ViewContext, sh
   const sourceDetails = showHoursNote || checked || (closedThisWeek && status.kind === "unconfirmed") ? [checked, officialHours].filter(Boolean).join(" · ") : "";
   const overrides = [...new Set(section.exceptions.filter(item => item.to >= date).flatMap(item => [item.from, item.to]))].sort().slice(0, 7);
   const options = timetableOptions(facility, [section], status, ctx);
-  const useBookingLink = status.kind === "unconfirmed" && booking.length && !options.timetables && !options.detailed;
+  const useBookingLink = status.kind === "unconfirmed" && booking.length && !options.access && !options.timetables && !options.detailed;
   const badge = useBookingLink || (needsTimetable(status) && summarizedSections?.has(section.id)) ? ""
     : statusBadge(status, ctx, options).markup;
   const sectionStatus = (badge === summaryStatus ? "" : badge) +
@@ -795,7 +804,7 @@ export function facilityDetail(facility: Facility, catalog: Facility[], requeste
   const scope = area ? [area] : facility.sections;
   const summaryTimetable = timetableOptions(facility, scope, status, ctx);
   const useBookingLinks = !facility.upcoming && status.kind === "unconfirmed" &&
-    !summaryTimetable.timetables && !summaryTimetable.detailed && scope.every(section => reservationLinks(facility, section).length);
+    !summaryTimetable.access && !summaryTimetable.timetables && !summaryTimetable.detailed && scope.every(section => reservationLinks(facility, section).length);
   const summaryStatus = useBookingLinks ? "" : statusBadge(status, ctx, { upcoming: facility.upcoming, ...summaryTimetable }).markup;
   const summarizedSections = summaryTimetable.timetables?.length && (summaryTimetable.timetables.length > 1 || summaryTimetable.timetables[0].access !== "booking")
     ? new Set(summaryTimetable.timetables.map(row => row.sectionId)) : undefined;

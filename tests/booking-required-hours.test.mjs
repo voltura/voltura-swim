@@ -34,7 +34,7 @@ const { availability, hoursFor, plannedSwimWindows, publicHoursFor, timetableHou
 const { findFacilities, initialFilters } = await import("../src/directory.ts");
 const { languages, translate } = await import("../src/i18n.ts");
 const { statusText, facilityCard, facilityDetail, mapAvailabilitySummary } = await import("../src/views.ts");
-const { statusTimetables } = await import("../src/status-timetable.ts");
+const { poolAccessSummary, statusTimetables } = await import("../src/status-timetable.ts");
 
 const stamp = date => ({ url: "https://example.com/spa/", checkedAt: date.toISOString() });
 
@@ -383,7 +383,7 @@ test("today's displayed timetable follows the active FI, AX and IS route across 
       globalThis.location = { pathname: "/${market}/" };
       const { activeMarket, marketInfo } = await import(${JSON.stringify(new URL("../src/markets.ts", import.meta.url).href)});
       const { localClock, zone } = await import(${JSON.stringify(new URL("../src/availability.ts", import.meta.url).href)});
-      const { statusTimetables } = await import(${JSON.stringify(new URL("../src/status-timetable.ts", import.meta.url).href)});
+      const { poolAccessSummary, statusTimetables } = await import(${JSON.stringify(new URL("../src/status-timetable.ts", import.meta.url).href)});
       const now = new Date("${instant}");
       assert.equal(activeMarket, "${market}");
       assert.equal(zone, marketInfo.zone);
@@ -1022,4 +1022,74 @@ test("availability wording separates no applicable data, known limited programme
   assert.match(withProgramme, /Hotel guests only/u);
   const scopedPlan = facilityDetail(limited, [limited], "hours", en, undefined, false, { ...plan, length: 50 }, undefined, "/");
   assert.match(scopedPlan, /planned-summary[\s\S]*No matching hours available/u);
+});
+
+test("confirmed access labels appear on cards, map and details without changing walk-in search", () => {
+  const ui = viewContext("en", fixNow);
+  const variants = [
+    [{ nonPublicAccess: "privateHire", reservationOnly: true }, "privateHire"],
+    [{ nonPublicAccess: "schoolClubOnly" }, "schoolClubOnly"],
+    [{ memberSwimming: true }, "memberSwimming"],
+    [{ nonPublicAccess: "bookingRequired", reservationOnly: true }, "bookingRequired"],
+  ];
+  for (const [extra, message] of variants) {
+    const f = gatedVenue({ swimGroups: [] });
+    const [s] = f.sections;
+    Object.assign(s, extra);
+    const search = filters => findFacilities([f], { ...initialFilters(), ...filters }, "name", undefined, fixNow, true);
+    const [result] = search({});
+    const badge = mapAvailabilitySummary(result,s,ui);
+    assert.deepEqual(badge, { kind:"unconfirmed", label:ui.t(message), hours:"" });
+    assert.ok(facilityCard(result,ui,new Map(),new Set(),{ compact:false, popular:false }).includes(ui.t(message)));
+    assert.ok(facilityDetail(f,[f],"hours",ui,undefined,false,undefined,undefined,"/").includes(ui.t(message)));
+    assert.equal(availability(f,fixNow,true).kind,"unconfirmed");
+    assert.deepEqual(search({open:true}),[]);
+    assert.deepEqual(search({plan:{date:"2026-12-11",minute:600}}),[]);
+  }
+
+  const f=gatedVenue({swimGroups:[]});
+  Object.assign(f.sections[0],{nonPublicAccess:"privateHire",reservationOnly:true});
+  f.sections.push({...f.sections[0],id:"other",name:"Public pool",nonPublicAccess:undefined,reservationOnly:false});
+  assert.equal(poolAccessSummary(f,f.sections,fixNow,true),undefined);
+});
+
+test("a dated public swim can be displayed without turning an unknown today into an opening", () => {
+  const today="2026-12-11", tomorrow="2026-12-12";
+  const f=gatedVenue({swimGroups:[swimGroup("Public Swim",[{start:600,end:900}])],exceptions:[
+    {kind:"swim",from:today,to:today,unconfirmed:true},
+    {kind:"swim",from:tomorrow,to:tomorrow,intervals:[{start:660,end:900}]},
+  ]});
+  const [s]=f.sections;
+  const [result]=findFacilities([f],initialFilters(),"name",undefined,fixNow,true);
+  assert.equal(result.status.kind,"unconfirmed");
+  assert.deepEqual(poolAccessSummary(f,[s],fixNow,true),{kind:"publishedFutureSwim",date:tomorrow,start:660});
+  assert.equal(poolAccessSummary(f,[s],fixNow,false),undefined);
+  assert.match(mapAvailabilitySummary(result,s,viewContext("sv",fixNow)).label,/Nästa publicerade badtid:.*11:00/u);
+  assert.deepEqual(findFacilities([f],{...initialFilters(),open:true},"name",undefined,fixNow,true),[]);
+  const qualified=structuredClone(f);
+  qualified.sections[0].exceptions[1].intervals[0].restricted=true;
+  assert.equal(poolAccessSummary(qualified,qualified.sections,fixNow,true),undefined);
+  const stale=structuredClone(f);
+  stale.sections[0].hours[0].source={...stale.sections[0].hours[0].source,checkedAt:"2026-12-11T00:00:00Z"};
+  assert.equal(poolAccessSummary(stale,stale.sections,fixNow,true),undefined);
+  const noDate=structuredClone(f);
+  noDate.sections[0].exceptions.pop();
+  assert.equal(poolAccessSummary(noDate,noDate.sections,fixNow,true),undefined);
+  for (const language of Object.keys(languages)) if (language!=="en") {
+    for (const key of ["privateHire","schoolClubOnly","publishedFutureSwim"]) {
+      assert.notEqual(translate(language,key,{day:"D",time:"11:00"}),translate("en",key,{day:"D",time:"11:00"}),language);
+    }
+  }
+});
+
+test("an inactive outdoor sibling does not hide a separately published indoor swim", () => {
+  const today="2026-12-11", tomorrow="2026-12-12";
+  const f=gatedVenue({swimGroups:[swimGroup("Public Swim",[{start:600,end:900}])],exceptions:[
+    {kind:"swim",from:today,to:today,unconfirmed:true},
+    {kind:"swim",from:tomorrow,to:tomorrow,intervals:[{start:660,end:900}]},
+  ]});
+  f.sections.push({...f.sections[0],id:"outside",name:"Outdoor pool",environment:"outdoor",
+    closure:{from:today,to:"2027-01-01",text:"Closed for season",url:"https://example.com/spa/"}});
+  assert.deepEqual(poolAccessSummary(f,f.sections,fixNow,true),{kind:"publishedFutureSwim",date:tomorrow,start:660});
+  assert.equal(poolAccessSummary(f,[f.sections[1]],fixNow,true),undefined);
 });

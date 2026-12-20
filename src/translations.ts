@@ -111,6 +111,23 @@ const bookingRequiredCopy: Record<Exclude<Language, "en">, string> = {
   "pt-PT": "Reserva obrigatória",
   "zh-TW": "須預約",
 };
+const publicAccessStatusCopy: Record<Exclude<Language, "en">, [string, string, string]> = {
+  sv: ["Endast privat bokning", "Inget allmänbad", "Nästa publicerade badtid: {day} kl. {time}"],
+  da: ["Kun privat leje", "Ingen offentlig svømning", "Offentliggjort svømmetid: {day} kl. {time}"],
+  nb: ["Kun privat leie", "Ikke åpent for publikum", "Publisert badetid: {day} kl. {time}"],
+  fi: ["Vain yksityisvarauksella", "Ei yleisöuintia", "Julkaistu uintiaika: {day} klo {time}"],
+  is: ["Aðeins í einkaleigu", "Ekki opið almenningi til sunds", "Birtur sundtími: {day} kl. {time}"],
+  de: ["Nur zur privaten Miete", "Kein öffentliches Schwimmen", "Veröffentlichte Schwimmzeit: {day}, {time} Uhr"],
+  es: ["Solo alquiler privado", "Sin baño público", "Horario de baño publicado: {day} a las {time}"],
+  fr: ["Location privée uniquement", "Pas de baignade publique", "Créneau publié : {day} à {time}"],
+  it: ["Solo per affitti privati", "Nuoto libero non disponibile", "Orario di nuoto pubblicato: {day} alle {time}"],
+  ja: ["貸切利用のみ", "一般遊泳なし", "公表済みの遊泳時間：{day} {time}"],
+  nl: ["Alleen privéverhuur", "Geen openbaar zwemmen", "Gepubliceerde zwemtijd: {day} om {time}"],
+  pl: ["Tylko wynajem prywatny", "Brak pływania ogólnodostępnego", "Opublikowana godzina pływania: {day}, {time}"],
+  "pt-BR": ["Somente locação privativa", "Sem natação aberta ao público", "Horário de natação publicado: {day} às {time}"],
+  "pt-PT": ["Apenas aluguer privado", "Sem acesso público para nadar", "Horário de natação publicado: {day} às {time}"],
+  "zh-TW": ["僅供私人租用", "不開放一般游泳", "已公布游泳時段：{day} {time}"],
+};
 const currentHoursCopy: Record<Exclude<Language, "en">, [string, string, string, string]> = {
   "sv": ["Öppettiderna är inte verifierade","Se programdetaljer","Offline. Aktuell tillgänglighet visas inte.", "Inga öppettider för det här urvalet"],
   "da": ["Åbningstiderne er ikke bekræftet","Se programdetaljer","Offline. Aktuel tilgængelighed kan ikke vises.", "Ingen åbningstider for dette valg"],
@@ -280,6 +297,9 @@ export const geographyTranslations = Object.fromEntries(Object.entries({
   unconfirmed: currentHoursCopy[locale as Exclude<Language, "en">][0],
   timetableDetails: currentHoursCopy[locale as Exclude<Language, "en">][1],
   offline: currentHoursCopy[locale as Exclude<Language, "en">][2],
+  privateHire: publicAccessStatusCopy[locale as Exclude<Language, "en">][0],
+  schoolClubOnly: publicAccessStatusCopy[locale as Exclude<Language, "en">][1],
+  publishedFutureSwim: publicAccessStatusCopy[locale as Exclude<Language, "en">][2],
   timetableNoMatch: currentHoursCopy[locale as Exclude<Language, "en">][3],
   swimFrom: swimFromCopy[locale as Exclude<Language, "en">],
   swimBooking: swimBookingCopy[locale as Exclude<Language, "en">][0],

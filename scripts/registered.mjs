@@ -21334,6 +21334,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
       : Boolean(venue.exceptionsUrl) && !["datedArenaSkovde", "tanumHorisontHours", "datedUlricehamnSimhall", "bjurholmHours"].includes(venue.format),
     ...((timetable.reservationOnly ?? venue.reservationOnly) && { reservationOnly: true }),
     ...(venue.memberSwimming && { memberSwimming: true }),
+    ...(venue.nonPublicAccess && { nonPublicAccess: venue.nonPublicAccess }),
     schedules: timetable.schedules ?? (venue.schedule ? [{ title: "Bassängschema", url: new URL(venue.schedule, venue.url).href }] : []),
     booking: timetable.booking ?? venue.booking ?? [], sources: { hours: timetable.hoursSource ?? source, facts: parsedFactsPage ? { url: factsUrl, checkedAt } : previousSection?.sources.facts ?? { url: factsUrl, checkedAt: "" },
       ...(timetable.bookingSource && { booking: timetable.bookingSource }),

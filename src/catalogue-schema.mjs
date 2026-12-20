@@ -89,6 +89,7 @@ export function isCatalogue(data, minimumFacilities = 1) {
         && optional(pool.lanesSource, source) && optional(pool.temperatureSource, source) && optional(pool.restricted, flag => flag === true))
       && list(section.schedules, schedule) && list(section.booking, link)
       && optional(section.memberSwimming, flag => flag === true)
+      && optional(section.nonPublicAccess, value => value === "privateHire" || value === "schoolClubOnly" || value === "bookingRequired")
       && optional(section.visit, visit => object(visit) && list(visit.notes ?? [], text) && list(visit.links ?? [], link))
       && optional(section.admission, entries => list(entries, entry => source(entry) && timestamp(entry.checkedAt)
         && text(entry.title) && optional(entry.scope, text) && list(entry.prices, text) && list(entry.terms, text)))

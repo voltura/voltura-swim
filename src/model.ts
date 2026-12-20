@@ -121,6 +121,7 @@ export type Section = {
   statusRequired?: boolean;
   reservationOnly?: boolean;
   memberSwimming?: true;
+  nonPublicAccess?: "privateHire" | "schoolClubOnly" | "bookingRequired";
 };
 export type Facility = {
   id: string;

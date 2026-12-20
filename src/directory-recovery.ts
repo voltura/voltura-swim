@@ -47,7 +47,7 @@ export function directoryRecovery(facilities: Facility[], filters: Filters, poin
   if (timeFiltered) {
     const pools = candidates.flatMap(({ facility, sections, sectionStatuses }) => {
       if (facility.upcoming) return [];
-      const unconfirmed = sections.filter(section => !section.reservationOnly && sectionStatuses.get(section.id)?.kind === "unconfirmed");
+      const unconfirmed = sections.filter(section => !section.reservationOnly && !section.memberSwimming && !section.nonPublicAccess && sectionStatuses.get(section.id)?.kind === "unconfirmed");
       return unconfirmed.length ? [{ facility, sections: unconfirmed }] : [];
     });
     if (pools.length) return { kind: "unconfirmed", pools };

@@ -1,4 +1,4 @@
-import { fresh, hoursFor, hoursInPeriod, localClock, noticeApplies, swimProgrammeKey } from "./availability.ts";
+import { addDays, fresh, hoursFor, hoursInPeriod, localClock, noticeApplies, swimProgrammeKey } from "./availability.ts";
 import { swimmingLength, type Facility, type Interval, type Section } from "./model.ts";
 
 export type StatusTimetable = {
@@ -74,4 +74,61 @@ export function statusTimetables(facility: Facility, sections: Section[], now: D
       return [{ scope, needsScope: basinScoped || Boolean(group.facilityOnly) || facility.sections.length > 1, windows, access: section.reservationOnly && !basinScoped ? "booking" as const : "unconfirmed" as const,
         sectionId: section.id, sectionLabel, programmeLabel, checkedAt, stale }];
     });
+}
+
+export type PoolAccessSummary =
+  | { kind: "privateHire" | "schoolClubOnly" | "memberSwimming" | "bookingRequired" }
+  | { kind: "publishedFutureSwim"; date: string; start: number };
+
+// This is descriptive only. Never feed an access label or a later date back
+// into availability, open-now filters, last admission, or the swim planner.
+export function poolAccessSummary(facility: Facility, sections: Section[], now: Date, online: boolean): PoolAccessSummary | undefined {
+  if (!sections.length || facility.upcoming) return;
+  const { date } = localClock(now);
+  const visible = sections.filter(section => !section.closure || !noticeApplies(section.closure, date));
+  if (!visible.length) return;
+  const access = visible.map(section => section.nonPublicAccess ?? (section.memberSwimming ? "memberSwimming"
+    : section.reservationOnly ? "bookingRequired" : undefined));
+  const [first] = access;
+  if (first && access.every(value => value === first)) return { kind: first };
+  if (!online) return;
+  let next: { kind: "publishedFutureSwim"; date: string; start: number } | undefined;
+  const tomorrow = addDays(date, 1), horizon = addDays(date, 32);
+  for (const [index, section] of visible.entries()) {
+    if (access[index] || !fresh(section.sources.hours, now)
+      || (section.statusRequired || section.outdoorStatusRequired) && !fresh(section.sources.status, now)
+      || section.outdoorStatusRequired && !section.statusRequired && !fresh(section.sources.directory, now)) continue;
+    for (const group of section.hours) {
+      if (group.kind !== "swim" || !fresh(group.source, now) || group.notes.length ||
+        /(?:rehab|terapi|skol|school|klubb|club|medlem|member|förening|privat|hotellgäster|only|endast)/iu.test(group.label)) continue;
+      const dates = new Set<string>();
+      const add = (from: string, to: string) => {
+        for (let day = from < tomorrow ? tomorrow : from; day <= to && day <= horizon; day = addDays(day, 1)) dates.add(day);
+      };
+      if (group.validFrom && group.validFrom >= tomorrow) add(group.validFrom, group.validTo ?? addDays(group.validFrom, 6));
+      for (const rule of section.exceptions) {
+        if ((!rule.kind || rule.kind === "swim") && (!rule.label || rule.label === group.label) &&
+          !rule.unconfirmed && rule.intervals?.some(window => !window.restricted && !window.publicBookable && !window.ticketSalesClosed)) {
+          add(rule.from, rule.to);
+        }
+      }
+      for (const candidate of [...dates].sort()) {
+        if (next && candidate > next.date) break;
+        if (section.closure && noticeApplies(section.closure, candidate)) continue;
+        if (section.hours.filter(other => other.kind === "swim" && hoursInPeriod(other, candidate) &&
+          swimProgrammeKey(other) === swimProgrammeKey(group)).length !== 1) continue;
+        const rules = section.exceptions.filter(rule => (!rule.kind || rule.kind === "swim") &&
+          (!rule.label || rule.label === group.label) && noticeApplies(rule, candidate));
+        if (rules.some(rule => rule.unconfirmed) || rules.filter(rule => rule.intervals !== undefined).length > 1) continue;
+        const water = hoursFor(section, group, candidate)?.filter(window => !window.restricted &&
+          !window.publicBookable && !window.ticketSalesClosed);
+        if (!water?.length) continue;
+        const start = Math.min(...water.map(window => window.start));
+        if (!next || candidate < next.date || candidate === next.date && start < next.start) {
+          next = { kind: "publishedFutureSwim", date: candidate, start };
+        }
+      }
+    }
+  }
+  return next;
 }
