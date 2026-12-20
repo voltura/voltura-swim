@@ -37,3 +37,24 @@ test("Hörby accepts a corroborated January holiday edition without requiring it
   assert.equal(after.statusRequired,false);
   assert.equal(after.exceptions.length,0);
 });
+
+test("Hörby accepts the verified holiday-only front page without restamping ordinary hours", () => {
+  const prior=run(cal,"2026-12-17");
+  const sauna='<h2>Bastustugans öppettider under jullovet</h2><div><table>'+tr("Tisdag 10:00-18:30","Lördag 11:00-16:30")+'</table></div>';
+  const main=cal.replace(venue.exceptionsUrl,venue.hoursUrl).replace("2026-12-10","2026-12-20")
+    .replace("<h1>Jullov</h1>","<h1>Öppettider</h1><h2>Öppettider under julen</h2>").replace("</main>",sauna+"</main>");
+  const at="2026-12-20", stamp=at+"T12:00:00Z";
+  const read=body=>parseRegistered(venue,body,undefined,at,stamp,undefined,prior).sections[0];
+  const s=read(main);
+  assert.deepEqual(s.hours.slice(0,2),prior.hours);
+  assert.equal(s.sources.hours.checkedAt,stamp);
+  assert.deepEqual(s.sources.status,{url:venue.hoursUrl,checkedAt:stamp});
+  const [leisure,lap]=s.hours.slice(2);
+  assert.equal(leisure.validFrom,"2026-12-21");
+  assert.deepEqual(hoursFor(s,leisure,"2026-12-23"),[{start:360,end:720}]);
+  assert.equal(hoursFor(s,lap,"2026-12-23"),null);
+  assert.deepEqual(hoursFor(s,leisure,"2027-01-06"),[{start:660,end:1005}]);
+  assert.deepEqual(hoursFor(s,leisure,"2026-12-25"),[]);
+  assert.equal(hoursFor(s,leisure,"2027-01-11"),null);
+  assert.throws(()=>read(main.replace(tr("Lördag","10:00 – 19:00"),"")),/Invalid Hörby public swim holiday table/u);
+});

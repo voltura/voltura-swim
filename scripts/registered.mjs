@@ -14471,16 +14471,19 @@ function horbyHolidayStatusRequired(today) {
   return month==="12" && day>="14" || month==="01" && day<="15";
 }
 
-function horbyChristmas(venue, html, today, hours) {
+function horbyChristmas(venue, html, today, hours, mainSource) {
   if (today.slice(5,7)!=="12" && !horbyHolidayStatusRequired(today)) return {exceptions:[],notices:[]};
-  const $=load(html);
-  if (!heading($,"^Jullov$").length || $('link[rel=canonical]').attr("href")!==venue.exceptionsUrl) throw Error("Unrecognized Hörby holiday source");
+  const $=typeof html === "string" ? load(html) : html;
+  const url=mainSource ?? venue.exceptionsUrl;
+  if (!heading($,mainSource ? "^Öppettider$" : "^Jullov$").length || $('link[rel=canonical]').attr("href")!==url ||
+      mainSource && !heading($,"^Öppettider under julen$").length) throw Error("Unrecognized Hörby holiday source");
   const edition=$('meta[name=moddate]').attr("content")?.match(/^(20\d{2})-(12|01)-\d{2}$/u);
   const year=Number(today.slice(0,4))-(today.slice(5,7)==="01"?1:0);
   if (!edition || Number(edition[1])-(edition[2]==="01"?1:0)!==year) throw Error("Missing Hörby holiday edition");
   const groups=hours.filter(x=>x.kind==="swim" && ["Allmänt bad","Motionssim"].includes(x.label));
   if (groups.length!==2) throw Error("Unexpected Hörby public swim programmes");
-  const tables=$("main table").toArray();
+  // Sauna hours are in a fourth table; the public swimming edition is the three named weeks.
+  const tables=$("main table").toArray().filter(table => /^Vecka \d{1,2}$/iu.test(normal($(table).parent().prev().text())));
   if (tables.length!==3) throw Error("Incomplete Hörby holiday edition");
   const exceptions=[];
   let first;
@@ -14508,11 +14511,28 @@ function horbyChristmas(venue, html, today, hours) {
       }
     }
   }
-  return {exceptions,notices:[{from:first,to:addDays(first,20),url:venue.exceptionsUrl,text:"Jullovets öppettider för allmänt bad gäller. Tider för motionssim framgår inte av lovschemat."}]};
+  return {exceptions,notices:[{from:first,to:addDays(first,20),url,text:"Jullovets öppettider för allmänt bad gäller. Tider för motionssim framgår inte av lovschemat."}]};
 }
 
-function parseHorbyIndoor($, _venue, source) {
-  const table = $("main table").filter((_, node) => /Öppettider Allmänt Bad/iu.test($(node).text())).first();
+function parseHorbyIndoor($, venue, source, today, _companion, previous) {
+  const table = $("main table").filter((_, node) => /Öppettider Allmänt Bad/iu.test($(node).text()) &&
+    !/^Vecka \d{1,2}$/iu.test(normal($(node).parent().prev().text()))).first();
+  if (!table.length && venue.id === "lagedammsbadet" && today >= "2026-12-20" && today <= "2027-01-10") {
+    const general = makeGroup({ label: "Allmänt bad", kind: "swim", poolKind: "leisure" }, emptyWeek(), source);
+    const lap = makeGroup({ label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 }, emptyWeek(), source);
+    const dated = horbyChristmas(venue, $, today, [general, lap], source.url);
+    const [edition] = dated.notices;
+    if (edition?.from !== "2026-12-21" || edition?.to !== "2027-01-10") {
+      throw Error("Unexpected Hörby holiday edition");
+    }
+    const validity = { validFrom: edition.from, validTo: edition.to };
+    const priorOrdinary = previous?.hours.filter(group => group.source.url === source.url &&
+      !group.validFrom && !group.validTo && group.kind === "swim" &&
+      ["Allmänt bad", "Motionssim"].includes(group.label)) ?? [];
+    return { ...dated, datedOnly: true, horbyMainHoliday: true, statusSource: source,
+      hours: [...priorOrdinary, { ...general, ...validity }, { ...lap, ...validity }],
+      holidays: previous?.holidays ?? [] };
+  }
   const ordinaryWeek = emptyWeek();
   const lapWeek = emptyWeek();
   for (const [label, general, lapOnly, access] of tableRows($, table).slice(1)) {
@@ -21151,7 +21171,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
       group.week.some(value => value === null)))) {
     throw new Error("Incomplete opening hours");
   }
-  const irregular = specialHours && !["datedArenaSkovde", "brahogsbadetIndoor", "datedVictoriabadet", "orkelljungaPool", "farilaSwim", "moraSwim", "boxholmSwim", "ribersborgBath", "tanumHorisontHours", "datedUlricehamnSimhall"].includes(venue.format)
+  const irregular = specialHours && !timetable.horbyMainHoliday && !["datedArenaSkovde", "brahogsbadetIndoor", "datedVictoriabadet", "orkelljungaPool", "farilaSwim", "moraSwim", "boxholmSwim", "ribersborgBath", "tanumHorisontHours", "datedUlricehamnSimhall"].includes(venue.format)
     ? registeredExceptions(venue, specialHours, today, hours, timetable.admissionLead, checkedAt, published, previousSection) : { exceptions: [], notices: [] };
   const priorStatus = previousSection?.sources.status;
   const previousStatus = priorStatus?.url === venue.exceptionsUrl ? priorStatus : undefined;
@@ -21195,7 +21215,8 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     schedules: timetable.schedules ?? (venue.schedule ? [{ title: "Bassängschema", url: new URL(venue.schedule, venue.url).href }] : []),
     booking: timetable.booking ?? venue.booking ?? [], sources: { hours: timetable.hoursSource ?? source, facts: parsedFactsPage ? { url: factsUrl, checkedAt } : previousSection?.sources.facts ?? { url: factsUrl, checkedAt: "" },
       ...(timetable.bookingSource && { booking: timetable.bookingSource }),
-      ...(venue.format === orkelljungaFormat ? (timetable.statusSource ? { status: timetable.statusSource } : {})
+      ...(timetable.horbyMainHoliday ? { status: timetable.statusSource }
+        : venue.format === orkelljungaFormat ? (timetable.statusSource ? { status: timetable.statusSource } : {})
         : specialHours ? { status: { url: venue.exceptionsUrl, checkedAt } } : previousStatus ? { status: previousStatus } : {}) },
     ...(visit && { visit: { notes: visit.notes ?? [], links: visit.links ?? [] } }),
   };
