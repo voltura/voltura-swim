@@ -43,3 +43,14 @@ test("Aqua Barn missing venue, family policy, local date, available seats or ano
   }
   assert.throws(()=>replay(undefined,policy.replace("i vattnet krävs","i vattnet rekommenderas")),/Unverified Vattenkompaniet/u);
 });
+
+test("A larger Aqua Barn season preserves the near-term horizon and still verifies every row",()=>{
+  const later = (id) => row(id,"10:00 - 11:00").replace("14 december 2026","25 mars 2027").replace("Måndag","Torsdag");
+  const kupol = name => card("Vattenkompaniet VK - Kupolbassängen, varmbassäng", name);
+  const extended = Array.from({length:184},(_,i)=>later(i+100)).join("");
+  const longEdition = headings+a+kupol(row(2,"11:00 - 11:30")+extended);
+  assert.deepEqual(replay(longEdition), replay(headings+a+b));
+  assert.throws(()=>replay(longEdition.replace("25 mars 2027","26 mars 2027")), /Unverified Vattenkompaniet/u);
+  const tooLarge = Array.from({length:513},(_,i)=>later(i+1000)).join("");
+  assert.throws(()=>replay(headings+a+kupol(tooLarge)), /Unverified Vattenkompaniet/u);
+});

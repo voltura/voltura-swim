@@ -40,7 +40,9 @@ export function parseAquaFamily($, venue, source, today, calendar) {
     witnessed.add(text);
     const list = card.children("ul[id=activities]");
     const rows = list.children("li");
-    guard(list.length === 1 && rows.length > 0 && rows.length <= 160);
+    // The operator can list a full term for one pool. Validate the complete
+    // edition but publish only the supported near-term window.
+    guard(list.length === 1 && rows.length > 0 && rows.length <= 512);
     const seen = new Set();
     for (const row of rows.toArray()) {
       const rowNode = calendar(row);
@@ -54,7 +56,7 @@ export function parseAquaFamily($, venue, source, today, calendar) {
       const date = /^\d{1,2} \p{L}+ 20\d{2}$/u.test(dateText) && dateOf(dateText, today);
       const time = clockText.match(/^(\p{L}+) (\d{2}:\d{2} *[-–] *\d{2}:\d{2})$/u);
       const interval = time && clockRanges(time[2])?.[0];
-      guard(date && date <= latest && time && weekdays[weekday(date)] === time[1].toLocaleLowerCase("sv") &&
+      guard(date && time && weekdays[weekday(date)] === time[1].toLocaleLowerCase("sv") &&
         interval && [30,45,60].includes(interval.end - interval.start));
 
       const detail = rowNode.children("div.collapse" + target).children(".js-collapse-outside");
@@ -69,7 +71,7 @@ export function parseAquaFamily($, venue, source, today, calendar) {
         data[2] === "Pris (vuxen)" && data[4] === "Pris (barn)" &&
         /^\d{2,4} kr$/u.test(data[3]) && /^\d{2,4} kr$/u.test(data[5]) &&
         one(calendar, head.find('span[title=Pris]'), data[3].split(" ")[0] + "/" + data[5]));
-      if (date < today || capacity.startsWith("0 ")) continue;
+      if (date < today || date > latest || capacity.startsWith("0 ")) continue;
       const byTime = dates.get(date) ?? new Map();
       byTime.set(interval.start + ":" + interval.end, { ...interval, restricted: true, publicBookable: true });
       dates.set(date, byTime);
