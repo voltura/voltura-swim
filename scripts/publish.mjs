@@ -15,10 +15,13 @@ const canonical = "https://swim.voltura.se";
 const site = process.env.SWIM_SITE_URL?.replace(/^http:/u, "https:").replace(/\/$/u, "") || canonical;
 const rootPath = new URL("index.html", dist);
 const assets = (await readdir(new URL("assets/", dist))).sort().map(path => "assets/" + path);
+// Fetch the app alongside the entry module instead of waiting for its dynamic import.
+const appWarmup = assets.filter(path => /^assets\/main-[\w-]+\.js$/u.test(path))
+  .map(path => `<link rel="modulepreload" crossorigin href="${html(base + path)}">`).join("\n    ");
 const mapWarmup = assets.filter(path => /^assets\/map-[\w-]+\.(?:js|css)$/u.test(path))
   .map(path => `<meta name="voltura-swim-map-asset" content="${html(base + path)}">`).join("\n    ");
 const template = (await readFile(rootPath, "utf8")).replaceAll(canonical, site)
-  .replace("</head>", `${mapWarmup}\n  </head>`);
+  .replace("</head>", `${appWarmup}\n    ${mapWarmup}\n  </head>`);
 const catalogue = process.env.SWIM_HOSTED_SWEDEN === "1" ? await publishedSweden() : JSON.parse(await readFile(new URL("data/catalog.v1.json", dist), "utf8"));
 await rm(new URL("data/", dist), { recursive: true });
 if (!isCatalogSnapshot(catalogue) || catalogue.facilities.some(({ id }) => isInternationalVenueId(id))) {

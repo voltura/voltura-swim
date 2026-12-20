@@ -130,6 +130,18 @@ test("the country selector uses its snapshot count until a valid live index is a
   assert.equal(await link.evaluate(element => element === document.activeElement), true);
 });
 
+test("the published document is styled before the app module runs", async t => {
+  const page = await openPage(t);
+  await page.route("**/assets/index-*.js", route => route.abort());
+  for (const path of ["/", "/se/", "/sv/", "/bad/eriksdalsbadet/"]) {
+    await page.goto(origin + path);
+    await page.locator("[data-published-page] h1").waitFor();
+    assert.equal(await page.locator('head link[rel="stylesheet"]').count(), 1);
+    assert.equal(await page.locator("body").evaluate(body => getComputedStyle(body).margin), "0px");
+    assert.match(await page.locator("body").evaluate(body => getComputedStyle(body).fontFamily), /Inter/u);
+  }
+});
+
 test("published Swedish facility details survive an unavailable catalogue and recover on retry", async t => {
   const page = await openPage(t);
   const pointer = dataHost + "data/current.v1.json";

@@ -112,6 +112,12 @@ dialog { --scroll-track: var(--surface); }
 }
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
+/* Quick reloads go straight to the app. A slow or failed script still leaves
+   the styled document available, and no-script visitors see it immediately. */
+@media (scripting: enabled) {
+  [data-published-page] { animation: wait-for-swim 250ms; }
+  @keyframes wait-for-swim { from, to { visibility: hidden; } }
+}
 body { margin: 0; min-width: 280px; min-height: 100vh; }
 button, select, input { font: inherit; color: inherit; }
 button { cursor: pointer; }

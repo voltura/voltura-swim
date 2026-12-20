@@ -1,5 +1,4 @@
 import { statisticsView, showStatistics, isStatistics } from "./nordic-statistics";
-import "./style.css";
 import { activeMarket, availableMarkets, isMarket, isMarketChooser, localizedMarketName, publishedMarkets, marketChooser, marketFlag, marketHome, marketInfo, marketLanguage, marketRoute, markets, preferredMarket, saveMarketPreference } from "./markets";
 import { locateMarket, marketChooserView, updateMarketCounts, updateMarketLocationStatus, type MarketLocationStatus } from "./market-chooser";
 import { catalogueIntro } from "./market-translations";
