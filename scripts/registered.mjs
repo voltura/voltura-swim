@@ -662,6 +662,66 @@ function halmstadRenovationTimetable(project, prior, today, checkedAt) {
   };
 }
 
+const halmstadNormalHoursFrom = "2026-12-20";
+const halmstadHome = "https://www.actic.se/hitta-gym/gym-i-halmstad/halmstad-simhallsbadet/";
+const halmstadBath = halmstadHome + "bad/";
+
+function halmstadReopenedPool(home, bath, project, prior, today, checkedAt) {
+  if (today < halmstadNormalHoursFrom) return;
+  const byPage = (page, url, title) => page &&
+    page('meta[property="og:url"]').attr("content") === url &&
+    page("main h1").length === 1 && normal(page("main h1").text()) === title;
+  const modified = page => page?.('meta[property="article:modified_time"]').attr("content")?.match(/^20\d{2}-\d{2}-\d{2}(?=T)/u)?.[0];
+  const reviewedPrior = prior?.hours.find(group => group.label === "Bad" && group.poolLength === 25 &&
+    group.validFrom === halmstadNormalHoursFrom && group.source.url === halmstadHome && group.source.checkedAt);
+  if (reviewedPrior && (!home?.("main h1").length || !bath)) {
+    return { hours: [reviewedPrior], exceptions: prior.exceptions, notices: prior.notices,
+      hoursSource: reviewedPrior.source };
+  }
+  const reopened = byPage(project, halmstadRenovationUrl, "Renovering Actic Halmstad Simhallsbadet") &&
+    modified(project) >= "2026-12-19" && modified(project) <= today &&
+    lines(project, project("main h2,main h3,main p,main li")).some(row => /nyöppningserbjudande|Lördagen den 19 december (?:öppnar vi|slår vi)/iu.test(row));
+  if (!byPage(home, halmstadHome, "Gym & bad Actic Halmstad, Simhallsbadet") ||
+      !(modified(home) >= "2026-12-19" && modified(home) <= today) ||
+      !byPage(bath, halmstadBath, "Bada & simma på Actic Simhallsbadet") ||
+      !(reopened || reviewedPrior) ||
+      !bath("main p, main li").toArray().some(row => /Från 16 år är det möjligt att betala engångsentré/iu.test(normal(bath(row).text())))) return;
+  const lists = (page, label) => page("#oppettider .page-component-center-open-hours-item").filter((_, list) =>
+    normal(page(list).children("li").first().find("span").first().text()).toLowerCase() === label.toLowerCase());
+  const weekFor = page => {
+    const list = lists(page, "BAD");
+    const rows = list.find("ul").first().children("li").map((_, row) => normal(page(row).text())).get();
+    if (list.length !== 1 || rows.length !== 7) return;
+    const week = rows.map((row, i) => {
+      const match = /^(\p{L}+) (\d{1,2}:\d{2}\s*[-–—]\s*\d{1,2}:\d{2})$/iu.exec(row);
+      const intervals = match && match[1].toLowerCase() === weekdays[i] ? clockRanges(match[2]) : null;
+      return intervals?.length === 1 ? intervals : null;
+    });
+    if (week.every(Boolean)) return week;
+  };
+  const week = weekFor(home), corroborated = weekFor(bath);
+  if (!week || !corroborated || JSON.stringify(week) !== JSON.stringify(corroborated)) return;
+  const source = { url: halmstadHome, checkedAt };
+  const hours = [{ ...makeGroup({ label: "Bad", kind: "swim", poolKind: "lap", poolLength: 25 }, week, source),
+    validFrom: halmstadNormalHoursFrom }];
+  const exceptions = [{ from: halmstadClosureFrom, to: halmstadClosureTo, label: "Bad", kind: "swim", intervals: [] }];
+  // Shared positive holiday hours do not prove pool hours. An explicitly
+  // closed facility closes the pool too. Never import the inauguration as swimming.
+  const special = lists(home, "Avvikande tider");
+  const dates = new Set();
+  const reviewedHolidayDates = { "23 dec": "2026-12-23", "24 dec": "2026-12-24", "25 dec": "2026-12-25",
+    "31 dec": "2026-12-31", "1 jan": "2027-01-01", "6 jan": "2027-01-06" };
+  for (const row of special.find("ul").first().children("li").toArray()) {
+    const text = normal(home(row).text());
+    const date = reviewedHolidayDates[text.match(/^\d{1,2}\s+(?:dec|jan)\b/iu)?.[0].toLowerCase()];
+    if (!date || date < today || dates.has(date)) continue;
+    dates.add(date);
+    if (/\bstängt$/iu.test(text)) addOverride(exceptions, hours[0], date, []);
+    else exceptions.push({ from: date, to: date, label: "Bad", kind: "swim", unconfirmed: true });
+  }
+  return { hours, exceptions, hoursSource: source };
+}
+
 function parseActic($, venue, source, today) {
   const sharedHolidayHours = venue.acticSharedHolidayHours;
   if (sharedHolidayHours && !heading($, "^" + RegExp.escape(sharedHolidayHours.facilityHeading) + "$").length) {
@@ -20579,7 +20639,8 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   }
   let factsClosure;
   if (venue.id === halmstadSimhallsbadetId && today >= halmstadClosureFrom) {
-    factsClosure = halmstadRenovationTimetable(supportingPage, previousSection, today, checkedAt);
+    factsClosure = halmstadReopenedPool(published, eveningHtml && load(eveningHtml), supportingPage, previousSection, today, checkedAt)
+      ?? halmstadRenovationTimetable(supportingPage, previousSection, today, checkedAt);
   } else if (venue.id === grosvadId && today >= grosvadClosureFrom) {
     factsClosure = parseGrosvadMunicipalClosure(supportingPage, venue, checkedAt);
   } else if (venue.factsClosedHeading) {
@@ -21370,7 +21431,8 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           venue.id === "metropoolen" ? opening.then(html => verifyMetropoolenPoster(html, today, fetchOfficial, trySource))
             : venue.hoursCalendarUrl ? trySource(venue.hoursCalendarUrl, () => fetchOfficial(venue.hoursCalendarUrl)) : undefined,
           venue.exceptionsUrl ? trySource(venue.exceptionsUrl, () => fetchRegisteredExceptions(venue, fetchOfficial)) : undefined,
-          venue.format === "elisefarmDaySpa" ? trySource(venue.eveningBookingUrl, () => fetchOfficial(venue.eveningBookingUrl)) : undefined,
+          venue.format === "elisefarmDaySpa" ? trySource(venue.eveningBookingUrl, () => fetchOfficial(venue.eveningBookingUrl))
+            : venue.id === halmstadSimhallsbadetId && today >= halmstadNormalHoursFrom ? trySource(halmstadBath, () => fetchOfficial(halmstadBath)) : undefined,
           gymUrl ? trySource(gymUrl, async () => {
             const parsed = medleyHours(load(await fetchOfficial(gymUrl)), { id: venue.id, url: venue.medleyGymUrl }, today, stamp);
             if (!parsed.hours.some(group => group.kind === "gym")) throw new Error("Missing Medley gym opening hours");

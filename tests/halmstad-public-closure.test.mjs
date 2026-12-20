@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { importRegistered, parseRegistered } from "../scripts/registered.mjs";
-import { availability } from "../src/availability.ts";
+import { availability, hoursFor } from "../src/availability.ts";
 
 const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
 const venue = registry.find(entry => entry.id === "actic-halmstad-simhallsbadet");
@@ -61,4 +61,41 @@ test("Halmstad generic hours do not prove reopening and the same dated renovatio
     assert.equal(s.sources.hours.checkedAt, "");
     assert.equal(s.notices.length, today === "2026-12-19" ? 1 : 0);
   }
+});
+
+const halmstadTable = (type, rows) => '<section id="oppettider"><ul class="page-component-center-open-hours-item">' +
+  '<li><span>'+type+'</span></li><li><ul>'+rows.map(row=>"<li>"+row+"</li>").join("")+'</ul></li></ul></section>';
+const exact = (url, title, edits, content) => '<meta property="og:url" content="'+url+'"><meta property="article:modified_time" content="'+edits+'T16:53:57+00:00"><main><h1>'+title+'</h1>'+content+'</main>';
+const bathTimes=["Måndag 06:30-20:30","Tisdag 06:30-20:30","Onsdag 06:30-20:30","Torsdag 06:30-20:30","Fredag 06:30-18:20","Lördag 08:15-14:30","Söndag 12:15-18:30"];
+const homeProof=exact(venue.hoursUrl,"Gym &amp; bad Actic Halmstad, Simhallsbadet","2026-12-19",halmstadTable("BAD",bathTimes)+
+ halmstadTable("GYM",["Söndag 12:00-19:00"])+halmstadTable("Avvikande tider",["23 Dec 08:00-15:00","24 Dec STÄNGT","25 Dec STÄNGT","31 Dec STÄNGT","1 Jan STÄNGT","6 Jan 12:00-19:00"]));
+const bathProof=exact(venue.url,"Bada &amp; simma på Actic Simhallsbadet","2026-09-23",halmstadTable("BAD",bathTimes)+
+ '<p>Från 16 år är det möjligt att betala engångsentré.</p>');
+const reopenProof=exact(venue.hoursCalendarUrl,"Renovering Actic Halmstad Simhallsbadet","2026-12-19","<h2>Nyöppningserbjudande</h2>");
+const post="2026-12-20T12:52:00Z";
+const reopening = (home=homeProof,bath=bathProof,announcement=reopenProof,old=prior.sections[0],today="2026-12-20") =>
+  parseRegistered(venue,home,home,today,post,undefined,old,announcement,bath);
+
+test("Halmstad restores only the corroborated post-reopening bath timetable, never the gym clock",()=>{
+  const f=reopening(); const s=f.sections[0], g=s.hours[0];
+  assert.equal(g.validFrom,"2026-12-20");
+  assert.deepEqual(g.week[6],[{start:735,end:1110}]);
+  assert.deepEqual(g.week[0],[{start:390,end:1230}]);
+  assert.equal(g.poolLength,25);
+  assert.deepEqual(s.exceptions.find(e=>e.from==="2026-11-16").intervals,[]);
+  assert.equal(s.exceptions.find(e=>e.from==="2026-12-23").unconfirmed,true);
+  assert.deepEqual(s.exceptions.find(e=>e.from==="2026-12-24").intervals,[]);
+  assert.equal(s.exceptions.find(e=>e.from==="2027-01-06").unconfirmed,true);
+  assert.equal(hoursFor(s, g, "2026-12-19"), null);
+  assert.equal(availability(f,new Date(post),true).kind,"open");
+  assert.deepEqual(reopening(homeProof,null,reopenProof,s).sections[0].sources.hours,s.sources.hours);
+});
+
+test("Halmstad rejects stale edits, different pool tables, and other venues",()=>{
+  for(const [home,bath,project] of [
+    [homeProof.replace("2026-12-19T","2026-11-19T"),bathProof,reopenProof],
+    [homeProof,bathProof.replace("12:15-18:30","12:00-19:00"),reopenProof],
+    [homeProof,bathProof.replace(venue.url,"https://www.actic.se/annat-bad/"),reopenProof],
+    [homeProof,bathProof,reopenProof.replace("2026-12-19T","2026-12-18T")],
+  ]) assert.deepEqual(reopening(home,bath,project).sections[0].hours,[]);
 });

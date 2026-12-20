@@ -133,7 +133,13 @@
   "actic-halmstad-simhallsbadet": [
     {
       "url": "https://www.actic.se/hitta-gym/gym-i-halmstad/halmstad-simhallsbadet/bad/",
-      "title": "Entré och badmedlemskap"
+      "title": "Engångsentré till badet",
+      "prices": true,
+      "selector": "#priser .page-component-center-open-hours-item:has(.list-item-accordion:contains(Engångsentré))",
+      "rows": ".page-component-center-open-hours-info li",
+      "audienceHeading": ".list-item-accordion",
+      "priceRows": "^Engångsentré [-–—] [0-9]+ kr$",
+      "requiredPriceRows": 1
     }
   ],
   "actic-uppsala-centralbadet": [
