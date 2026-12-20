@@ -19879,12 +19879,15 @@ function parseEnaPoolWeek($, _venue, source) {
   return { hours: [group], exceptions };
 }
 
-function skonvikWinterEdition($, source, today, group) {
+function skonvikWinterEdition($, source, today, group, prior) {
   const first = "2026-12-23", last = "2027-01-06";
   if (today < "2026-12-15" || today > last) return [];
   const title = $("main .c-accordion__content h2").filter((_, node) =>
     normal($(node).text()) === "Öppettider under jul och nyår");
-  if (!title.length && today < first) return [];
+  const hadEdition = prior?.sources?.hours?.url === source.url && prior.exceptions?.some(row =>
+    row.from === first && row.to === first && row.label === group.label && row.kind === group.kind &&
+    row.intervals?.some(({ start, end }) => start === 900 && end === 1080));
+  if (!title.length && today < first && !hadEdition) return [];
   const date = $("main .c-signature__updated > time.c-date");
   const exactSite = $('link[rel="canonical"]').attr("href") === source.url &&
     normal($("#article h1#page-title").text()) === "Simhall och bastu";
@@ -19907,14 +19910,14 @@ function skonvikWinterEdition($, source, today, group) {
   ];
   // The operator's dates omit the year. Only apply the reviewed cross-year edition.
   if (!exactSite || title.length !== 1 || bath.length !== 1 || date.length !== 1 ||
-    !date.attr("datetime")?.startsWith("2026-12-15T") ||
+    !/^2026-12-(?:15|18)T/u.test(date.attr("datetime") ?? "") ||
     rows.join("|") !== [...edition.map(([text]) => text), "Från 7 januari gäller ordinarie öppettider"].join("|")) {
     throw new Error("Missing or changed Skönvikshallen 2026/27 holiday edition");
   }
   return edition.map(([, from, to, intervals]) => ({ from, to, label: group.label, kind: group.kind, intervals }));
 }
 
-function parseSkonvikPublicWeek($, venue, source, today, school) {
+function parseSkonvikPublicWeek($, venue, source, today, school, prior) {
   const list = heading($, "^Öppettider bad$").next("ul,ol");
   const rows = lines($, list.find("li"));
   const rules = rows.filter(row => !/mjuksim/iu.test(row)).map(row => row.replace(/\s+kl\.\s*/iu, " "));
@@ -19923,7 +19926,7 @@ function parseSkonvikPublicWeek($, venue, source, today, school) {
   const group = makeGroup({ label: "Simhall", kind: "swim", poolKind: "lap", poolLength: 25 }, week.map(day => day ?? []), source);
   const softSwim = rows.find(row => /mjuksim/iu.test(row));
   if (softSwim) group.notes.push(softSwim);
-  const exceptions = venue.id === "skonvikshallen" ? skonvikWinterEdition($, source, today, group) : [];
+  const exceptions = venue.id === "skonvikshallen" ? skonvikWinterEdition($, source, today, group, prior) : [];
   if (/bassängen är stängd sommartid, från midsommar till skolstart/iu.test(normal($("main").text()))) {
     group.notes.push("Simhallen är sommarstängd från midsommar till skolstart.");
     if (!school) throw new Error("Missing Säters kommun school dates");

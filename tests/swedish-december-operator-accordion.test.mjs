@@ -51,8 +51,12 @@ test("Skönvikshallen applies only its verified 2026–27 holiday edition", () =
     5 januari kl. 12.00-18.00 och morgonsim kl. 06.15-07.30<br>6 januari STÄNGT<br>Från 7 januari gäller ordinarie öppettider</p>
     <h3>Skönviks varmbad</h3><p>Se passbokningen.</p>`)}
     <h2>Öppettider bad</h2><ul><li>Tisdag kl. 15.00-20.00</li></ul>`);
-  const parse = (input, date = clock) => parseRegistered(venue, input, input, date, stamp).sections[0];
+  const parse = (input, date = clock, old) => parseRegistered(venue, input, input, date, stamp, undefined, old).sections[0];
   const section = parse(html);
+  const updated = html.replace("2026-12-15T10:05:15", "2026-12-18T10:51:20");
+  assert.deepEqual(parse(updated, "2026-12-20", section).exceptions, section.exceptions);
+  assert.throws(() => parse(updated.replace("Öppettider under jul och nyår", "Jultider"), "2026-12-20", section),
+    /holiday edition/u);
   assert.deepEqual(section.pools.map(pool => pool.width), [12, 6]);
   assert.equal(section.exceptions.length, 11);
   assert.deepEqual(section.exceptions.find(x => x.from === "2026-12-31").intervals, []);
