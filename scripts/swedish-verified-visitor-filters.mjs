@@ -14,6 +14,85 @@ const varvetClosure = {
 };
 const kungalvOasen = "https://www.kungalv.se/kultur--fritid/idrottsanlaggningar/oasen-sim-och-ishall/";
 const reviewed = new Map([
+  ["smogens-hafvsbad", [
+    { key: "cafe", url: "https://www.smogenshafvsbad.se/spa/dagspa/", region: "body",
+      pageTitle: "Njutningsfulla Dagspa & Spapaket på Smögens Hafvsbad", title: "Dagspa", heading: "Morgonsol",
+      proof: [/Starta med en härlig frukost.*avsluta med en utsökt lunch i vår restaurang/u],
+      note: "Dagspapaketet Morgonsol inkluderar frukost och lunch i restaurangen.",
+      linkTitle: "Dagspa Morgonsol" },
+  ]],
+  ["boxholms-simhall", [
+    { key: "relaxArea", url: "https://www.boxholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-anlaggningar",
+      title: "Hallar och anläggningar", heading: "Simhall",
+      proof: [/^Boxholms simhall erbjuder:/u, /^Bastu och relax för avkoppling\.$/u],
+      note: "Kommunen anger bastu och relax på Boxholms simhall.",
+      linkTitle: "Simhallens bastu och relax" },
+  ]],
+  ["borgholms-badhus", [
+    { key: "hotTub", available: false, sectionId: "borgholms-badhus", url: "https://borgholmsbadhus.se/driftstatus/",
+      pageTitle: "Driftstatus - Borgholms Badhus", identitySelector: "h2",
+      title: "Driftstatus", heading: "Driftstatus",
+      proof: [/^Bubbelpoolen är ur funktion\.?$/u],
+      note: "Bubbelpoolen är ur funktion enligt badhusets driftstatus. Något öppningsdatum är inte bekräftat.",
+      linkTitle: "Badhusets driftstatus" },
+  ]],
+  ["satra-brunn-spa", [
+    { key: "cafe", url: "https://satrabrunn.se/spa/spa-over-dagen/",
+      pageTitle: "Sätra brunn - Ta en spa tur över dagen och skäm bort dig själv", identitySelector: "h2",
+      title: "Alla behöver en härlig spadag!", heading: "Dagspa / Söndagsspa från 1095 kr/pers",
+      proof: [/^Onsdag-fredagar börjar dagen med lunch som serveras i Brunnsgårdens restaurang/u],
+      note: "Valda dagspapaket inkluderar mat i Brunnsgårdens restaurang.",
+      linkTitle: "Dagspapaket och restaurang" },
+  ]],
+  ["billingehus-elevation-spa", [
+    { key: "cafe", url: "https://billingehus.com/erbjudanden/kvallsfrid/",
+      title: "Kvällsfrid", heading: "Avsluta dagen med en rofylld stund på spa",
+      proof: [/^Starta med en bistrorätt på Uno Bar & Bistro och fortsätt till spa/u, /plockmat upp i vår spalounge\./u],
+      note: "I det bokningsbara kvällspaketet Kvällsfrid ingår en bistrorätt före spa och plockmat i spaloungen.",
+      linkTitle: "Kvällsspa med mat" },
+  ]],
+  ["lejondals-slott-spa", [
+    { key: "cafe", url: "https://lejondalsslott.se/spa",
+      title: "Spa & Wellness i slottsmiljö", heading: "dagspa",
+      proof: [/Boka ett dagspa i vår Pool Lounge.*frukostbuffé eller vår omtyckta Afternoon Tea\./u],
+      note: "Dagspa kan kombineras med frukostbuffé eller afternoon tea.",
+      linkTitle: "Dagspa med mat" },
+  ]],
+  ["orbaden-spa", [
+    { key: "cafe", url: "https://orbaden.se/spa/dagspa/",
+      title: "Dagspa", heading: "Spaentré med frukostbuffé",
+      proof: [/^Börja dagen med vår härliga frukostbuffé i restaurangen\.$/u, /^Spaentré$/u],
+      note: "Det finns dagspapaket med måltid i restaurangen, utan krav på övernattning.",
+      linkTitle: "Dagspapaket med restaurang" },
+  ]],
+  ["kiviks-hotell-spa", [
+    { key: "cafe", url: "https://kivikshotell.se/dagspa-upplevelser/",
+      pageTitle: "Dagspa & Spa-upplevelser | Kiviks Hotell Österlen", identitySelector: "h2",
+      title: "Lounge och Spa", heading: "Lounge och Spa",
+      proof: [/Njut av en valfri rätt från vår Loungemeny.*glaslounge kombinerat med en avkopplande stund/u],
+      note: "I dagspapaketet Lounge och Spa ingår en rätt från loungemenyn.",
+      linkTitle: "Loungemeny och dagspa" },
+  ]],
+  ["johannesbergs-slott-spa", [
+    { key: "cafe", url: "https://www.johannesbergsslott.se/dagspa-lunch.html", canonicalOptional: true, region: "body",
+      pageTitle: "Dagspa med Lunch - JOHANNESBERGS SLOTT", identitySelector: "h2.wsite-content-title",
+      title: "DAGSPA MED LUNCH", heading: "DAGSPA MED LUNCH",
+      proof: [/På Johannesbergs Slott erbjuder vi .*en välsmakande lunch/u, /Dagspa med lunch för/u],
+      note: "Det finns ett separat dagspapaket med lunch för gäster över 16 år.",
+      linkTitle: "Dagspa med lunch och bokningsvillkor" },
+  ]],
+  ["vansbro-simhall", [
+    { key: "sauna", url: "https://www.vansbro.se/uppleva-och-gora/idrott-och-motion/simhall-och-gym/trivsel-och-ordningsregler.html",
+      title: "Trivsel och ordningsregler", heading: "Trivsel och ordningsregler",
+      proof: [/^För att du ska känna dig trygg och trivas när du är hos oss på Vansbro Simhall och Gym/u, /^I bastun sitter man på handduk, naken\.$/u],
+      note: "Simhallen har bastu och kommunen anger basturegler för badgäster.",
+      linkTitle: "Simhallens basturegler" },
+    { key: "relaxArea", url: "https://www.vansbro.se/uppleva-och-gora/turism.html",
+      title: "Turism i Vansbro", heading: "Turism i Vansbro",
+      proof: [/^I Medborgarhuset i Vansbro finns en simhall med 25-metersbassäng, bastu och relaxavdelning/u],
+      note: "Kommunens besöksinformation listar en relaxavdelning vid simhallen i Medborgarhuset.",
+      linkTitle: "Simhallen i Medborgarhuset" },
+  ]],
   ["bjorna-simhall", [
     { key: "gym", url: "https://bjorna.nu/service-tjanster/bjorna-sim-sporthall/", region: '[data-elementor-type="wp-page"]',
       title: "Björna Sim- & sporthall", heading: "Björnahallen",
@@ -160,14 +239,15 @@ function applyVarvetRestaurantClosure(section, previous, content, today) {
 export async function collectVerifiedSwedishFilters(facility, previous, stamp, fetchOfficial, trySource, today = stamp.slice(0, 10)) {
   const rules = reviewed.get(facility.id);
   if (!rules) return facility;
-  const [base] = facility.sections;
-  if (facility.sections.length !== 1 || base.id !== facility.id) return facility;
+  const base = facility.sections.find(section => section.id === facility.id);
+  if (!base || facility.sections.length !== 1 && !rules.every(rule => rule.sectionId === base.id)) return facility;
   let section = base;
   for (const rule of rules) {
     const checked = await trySource(rule.url, async () => confirmed(await fetchOfficial(rule.url), rule));
     const old = rule.key && previous?.id === base.id ? previous.amenities[rule.key] : undefined;
-    const value = !rule.key ? undefined : checked ? { available: true, source: { url: rule.url, checkedAt: stamp } }
-      : old?.available === true && old.source?.url === rule.url ? old : undefined;
+    const available = rule.available ?? true;
+    const value = !rule.key ? undefined : checked ? { available, source: { url: rule.url, checkedAt: stamp } }
+      : old?.available === available && old.source?.url === rule.url && old.source?.checkedAt ? old : undefined;
     const retainedNote = rule.note && previous?.id === base.id && previous.visit?.notes.includes(rule.note) &&
       previous.visit.links.some(link => link.url === rule.url);
     if (!value && !rule.varvetClosure && (rule.key || !rule.note || !checked && !retainedNote)) continue;
@@ -183,5 +263,5 @@ export async function collectVerifiedSwedishFilters(facility, previous, stamp, f
       };
     }
   }
-  return section === base ? facility : { ...facility, sections: [section] };
+  return section === base ? facility : { ...facility, sections: facility.sections.map(item => item === base ? section : item) };
 }
