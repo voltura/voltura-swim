@@ -7,6 +7,7 @@ import { browseAreaParam, countyPagePath, escape as html, facilityPagePath, filt
 import { applyReviewedAbsences, amenityKeys, backfillReviewedSpas, publicLapLengths, sectionAmenity, swimmingLength } from "../src/model.ts";
 import { facilityThumbnails } from "../src/photos.ts";
 import { spaCountyIndexPath, spaFacilities, spaGuideCopy, spaPagePath } from "../src/spa-guides.ts";
+import { matchesSwedishPages } from "./swedish-pages.mjs";
 import { staticVisitorFacts } from "./static-visitor-facts.mjs";
 import { stockholmCountyCode, stockholmLongCourseBody, stockholmLongCourseCopy, stockholmLongCoursePath } from "../src/stockholm-long-course.ts";
 
@@ -436,5 +437,6 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
       });
     }
   }
+  if (!matchesSwedishPages(catalogue, locations, site)) throw new Error("Missing Swedish facility pages");
   return { revision, locations };
 }
