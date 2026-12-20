@@ -30,3 +30,45 @@ test("Landskrona maps all 19 Christmas and New Year dates to separate lap and pu
   assert.throws(()=>read("<main>"+base+"</main>","2026-12-14",section),/previously verified/);
   assert.equal(read(make(fixture,2025)).exceptions.filter(x=>x.from>="2026-12-23").length,0);
 });
+
+const clockTable = (heading, headings, data) => '<section class="c-table"><div class="c-table__header"><h2>' + heading +
+  '</h2></div><div class="c-table__inner"><table class="c-table__table"><tr>' + headings.map(t=>"<th>"+t+"</th>").join("") +
+  "</tr>" + data.map(row=>"<tr>"+row.map(t=>"<td>"+t+"</td>").join("")+"</tr>").join("")+"</table></div></section>";
+const holidayTitle = "Öppettider jul och nyår";
+const laps = [["Måndag-fredag","06.00-07.30"],["Tisdag, onsdag, fredag","11.00-16.00"],
+  ["Onsdag","19.00-20.30 (insläpp 18.45)"],["Torsdag","11.30-16.00"]];
+const revised = fixture.map(([label, lap, swim]) => [
+  label === "10/1" ? "10/11" : label,
+  lap === "-" ? "Ingen motionssimning" : label === "6/1" ? "06.00–08.00 och 19.30–20.30" : lap,
+  swim,
+]);
+function modPage(schedule = revised) {
+  return '<link rel="canonical" href="'+venue.hoursUrl.replace("://www.","://")+'"><main>'+
+    clockTable(holidayTitle, ["Datum", "Motionssimning","Allmänhetens bad"], schedule) +
+    clockTable("Öppettider - motionssim",["Dag","Tid"],laps) +
+    clockTable("Öppettider - vattengympa",["Dag","Tid"],[["Måndag","14.15-15.00"]])+
+    clockTable("Öppettider - allmänhetens bad",["Dag","Tid"],[["Lördag","13.00-16.00 (barn i vuxet sällskap)"]])+
+    "<p>Bassängen stänger 30 minuter innan stängning.</p>"+
+    clockTable("Öppettider - kassan",["Dag","Tid"],[["Måndag-fredag","06.00-16.00"]])+
+    '<span class="c-signature__updated">Uppdaterad: <time datetime="2026-12-18T13:54:10">18 december 2026</time></span></main>';
+}
+test("Landskrona reads scoped heading tables, retains the last verified January 10, and never guesses the typo",()=>{
+  const day="2026-12-20";
+  const old=read(), fresh=read(modPage(),day,old), [lap, family]=fresh.hours;
+  assert.equal(fresh.hours.length,2);
+  assert.deepEqual(hoursFor(fresh,lap,"2027-01-06"),[{start:360,end:480},{start:1170,end:1230}]);
+  assert.deepEqual(hoursFor(fresh,lap,"2026-12-22"),[{start:360,end:450},{start:660,end:960}]);
+  assert.deepEqual(hoursFor(fresh,lap,"2027-01-02"),[]);
+  assert.deepEqual(hoursFor(fresh,family,"2027-01-02"),[{start:780,end:930}]);
+  assert.deepEqual(fresh.exceptions.filter(e=>e.from==="2027-01-10"),old.exceptions.filter(e=>e.from==="2027-01-10"));
+  assert.match(fresh.notices.at(-1).text,/oklart datum/u);
+  const noPrior=read(modPage(),day);
+  assert.equal(hoursFor(noPrior,noPrior.hours[0],"2027-01-10"),null);
+  const corrected=read(modPage().replace("10/11","10/1"),day,old);
+  assert.equal(corrected.notices.length,0);
+  assert.deepEqual(hoursFor(corrected,corrected.hours[0],"2027-01-10"),[]);
+  assert.throws(()=>read(modPage(revised.slice(1)),day,old),/Missing date/u);
+  assert.throws(()=>read(modPage().replace("<tr><td>Onsdag</td><td>19.00-20.30 (insläpp 18.45)</td></tr>",""),day,fresh),/Missing previously verified regular/u);
+  assert.throws(()=>read(modPage().replace(holidayTitle,"Ny information"),day,old),/previously verified/u);
+  assert.throws(()=>read(modPage().replace("landskrona.se/","example.com/"),day,old),/Unverified/u);
+});

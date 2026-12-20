@@ -1028,34 +1028,53 @@ function parseHebyArena($, _venue, source, today) {
 }
 
 
+function landskronaScopedTables($, pattern) {
+  return $("main .c-table .c-table__header h2").filter((_, node) => pattern.test(normal($(node).text())))
+    .closest(".c-table").find("table.c-table__table");
+}
 function landskronaHolidayTable($, source, today, hours, prior) {
   const end = "2027-01-10", start = "2026-12-23";
-  if (today > end) return [];
-  const table = $("main table").filter((_, node) =>
+  if (today > end) return { overrides: [], notes: [] };
+  const caption = $("main table").filter((_, node) =>
     normal($(node).children("caption").text()) === "Öppettider jul och nyår");
+  const headingTable = landskronaScopedTables($, /^Öppettider jul och nyår$/iu);
+  const table = caption.add(headingTable);
   const validSource = source.url === "https://www.landskrona.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badhus-och-friluftsbad/tillfallig-simhall-2/oppettider-i-tillfalliga-simhallen/";
-  const updated = $("main footer time[datetime]").filter((_, node) =>
+  const canonical = $("link[rel=canonical]").attr("href");
+  const headingLayout = Boolean(headingTable.length);
+  if (headingLayout && (!validSource || canonical !== source.url.replace("://www.", "://"))) {
+    throw new Error("Unverified Landskrona timetable page");
+  }
+  const updated = $(headingLayout ? "main .c-signature__updated time[datetime]" : "main footer time[datetime]").filter((_, node) =>
     /^Uppdaterad\s*:/u.test(normal($(node).parent().text()))).attr("datetime");
-  if (!validSource || table.length === 0 || !/^2026-12-\d{2}$/u.test(updated ?? "")) {
+  if (!validSource || table.length === 0 || !/^2026-12-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:[+-]\d{2}:\d{2}|Z)?)?$/u.test(updated ?? "")) {
     if (validSource && prior?.exceptions?.some(item => item.from >= start && item.to <= end && item.label === "Motionssim")) {
       throw new Error("Missing previously verified Landskrona holiday table");
     }
-    return [];
+    return { overrides: [], notes: [] };
   }
   if (table.length !== 1) throw new Error("Ambiguous Landskrona holiday table");
   const [head, ...rows] = tableRows($, table);
   const lap = hours.find(x => x.label === "Motionssim"), swim = hours.find(x => x.label === "Allmänhetens bad");
-  if (head?.join("|") !== "Dag|Motionssimning|Allmänhetens bad" || !lap || !swim) {
+  if (!["Dag|Motionssimning|Allmänhetens bad", "Datum|Motionssimning|Allmänhetens bad"].includes(head?.join("|")) || !lap || !swim) {
     throw new Error("Invalid Landskrona holiday headings");
   }
   const collected = new Map();
+  let typo = false;
   for (const [label, laps, publicSwim] of rows) {
+    // Do not turn the December 18 edition’s exact ambiguous last row into a January closure.
+    if (headingLayout && updated.startsWith("2026-12-18T") && label === "10/11" && laps === "Stängt" && publicSwim === "Stängt") {
+      if (typo) throw new Error("Duplicate ambiguous Landskrona holiday date");
+      typo = true;
+      continue;
+    }
     const m = label.match(/^(?:(\d{1,2})(?:\/(12|1))?\s*[-–]\s*)?(\d{1,2})\/(12|1)$/u);
     if (!m || laps === undefined || publicSwim === undefined) throw new Error("Invalid Landskrona holiday row");
     const [, first, firstMonth, last, lastMonth] = m;
     const iso = (d, month) => (month === "12" ? "2026-12-" : "2027-01-") + d.padStart(2, "0");
     const from = iso(first ?? last, firstMonth ?? lastMonth), to = iso(last, lastMonth);
-    const windows = [laps, publicSwim].map(text => /^[-–—]$/.test(text) ? [] : clockRanges(text));
+    const windows = [laps, publicSwim].map((text, i) =>
+      (/^[-–—]$/.test(text) || i === 0 && /^Ingen motionssimning$/iu.test(text)) ? [] : clockRanges(text));
     if (from > to || from < start || to > end || windows.some(value => value === null)) {
       throw new Error("Incomplete Landskrona holiday times");
     }
@@ -1067,23 +1086,48 @@ function landskronaHolidayTable($, source, today, hours, prior) {
   const overrides = [];
   for (let day = start; day <= end; day = addDays(day, 1)) {
     const windows = collected.get(day);
+    if (!windows && day === end && typo) {
+      for (const group of [lap, swim]) {
+        const last = prior?.sources.hours.url === source.url && prior.sources.hours.checkedAt
+          ? prior.exceptions.find(item => item.from === day && item.to === day && item.label === group.label && item.kind === group.kind) : undefined;
+        overrides.push(last ?? { from: day, to: day, label: group.label, kind: group.kind, unconfirmed: true });
+      }
+      continue;
+    }
     if (!windows) throw new Error("Missing date in Landskrona holiday table");
+    if (day === end && typo) throw new Error("Conflicting Landskrona holiday dates");
     // The operator posts these specifically as swim hours, without an
     // extra holiday cashier or water-out cut-off. Do not double-trim them.
     addOverride(overrides, lap, day, windows[0]);
     addOverride(overrides, swim, day, windows[1]);
   }
-  return overrides;
+  return { overrides, notes: typo ? [{ from: end, to: end, url: source.url,
+    text: "Kommunens uppdaterade lovschema har ett oklart datum efter 9 januari. Kontrollera tiderna för 10 januari med simhallen före besök." }] : [] };
 }
 function parseLandskronaTables($, venue, source, today, _companion, prior) {
   const exceptions = [];
   const notices = [];
   const hours = venue.groups.map(spec => {
-    const table = $("table").filter((_, node) => new RegExp(spec.caption, "iu").test(normal($(node).children("caption").text()))).first();
-    if (!table.length) throw new Error("Missing Landskrona pool timetable");
-    const rows = tableRows($, table).slice(1);
-    const week = parseWeek(rows.filter(([day]) => weekdayStart.test(day)).map(([day, time]) => day + " " + time)).map(day => day ?? []);
-    if (!week.some(day => day.length)) throw new Error("Missing regular Landskrona swimming hours");
+    const caption = $("table").filter((_, node) => new RegExp(spec.caption, "iu").test(normal($(node).children("caption").text())));
+    const headingTable = venue.id === "landskrona-tillfalliga-simhall"
+      ? landskronaScopedTables($, new RegExp("^Öppettider\\s*[-–—]\\s*" + spec.caption + "$", "iu")) : $();
+    const table = caption.add(headingTable);
+    if (table.length !== 1) throw new Error("Missing or ambiguous Landskrona pool timetable");
+    if (headingTable.length && $("link[rel=canonical]").attr("href") !== source.url.replace("://www.", "://")) {
+      throw new Error("Unverified Landskrona swimming hours page");
+    }
+    const [header, ...rows] = tableRows($, table);
+    if (headingTable.length && header?.join("|") !== "Dag|Tid") throw new Error("Unexpected Landskrona regular timetable columns");
+    const readWeek = parseWeek(rows.filter(([day]) => weekdayStart.test(day)).map(([day, time]) => day + " " + time));
+    const previousGroup = headingTable.length && prior?.hours.find(h => h.label === spec.label && h.source.url === source.url);
+    if (previousGroup && previousGroup.week.some((day, i) => day?.length &&
+        (readWeek[i] === null || readWeek[i].length > 0 && readWeek[i].length < day.length))) {
+      throw new Error("Missing previously verified regular Landskrona swim sessions");
+    }
+    const week = readWeek.map(day => day ?? []);
+    if (!week.some(day => day.length) || headingTable.length && spec.poolKind === "lap" && week.slice(0, 5).some(day => !day.length)) {
+      throw new Error("Missing regular Landskrona swimming hours");
+    }
     if (spec.poolKind === "leisure") {
       const delay = lines($, $("main p")).map(line => line.match(/^Bassängen stänger (\d+) minuter/iu)).find(Boolean);
       if (!delay) throw new Error("Missing Landskrona family swim cutoff");
@@ -1100,8 +1144,9 @@ function parseLandskronaTables($, venue, source, today, _companion, prior) {
     }
     return group;
   });
-  exceptions.push(...landskronaHolidayTable($, source, today, hours, prior));
-  return { hours, exceptions, notices };
+  const holiday = landskronaHolidayTable($, source, today, hours, prior);
+  exceptions.push(...holiday.overrides);
+  return { hours, exceptions, notices: [...notices, ...holiday.notes] };
 }
 
 function parseStenungsundArena($, _venue, source) {
