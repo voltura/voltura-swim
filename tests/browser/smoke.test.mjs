@@ -150,6 +150,15 @@ test("published Swedish facility details survive an unavailable catalogue and re
   await retry.waitFor({ state: "hidden" });
 });
 
+test("language preference keeps the original venue readable when live data fails", async t => {
+  const page = await openPage(t, { locale: "sv-SE" });
+  await page.route(dataHost + "data/current.v1.json", route => reply(route, {}, 503));
+  await page.goto(origin + "/bad/eriksdalsbadet/");
+  await page.locator('[data-action="retry"]').waitFor();
+  assert.equal(new URL(page.url()).pathname, "/sv/bad/eriksdalsbadet/");
+  await page.locator('#main article[lang="en"]').getByRole("heading", { name: poolName, exact: true, level: 1 }).waitFor();
+});
+
 test("a published venue survives a catalogue that predates its addition", async t => {
   const page = await openPage(t);
   const old = JSON.parse(await readFile(catalogueFile, "utf8"));

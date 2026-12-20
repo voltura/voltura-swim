@@ -74,7 +74,7 @@ const locationUseKey = "voltura-swim-location-use";
 const expandedListKey = "voltura-swim-expanded-list";
 const root = document.querySelector<HTMLElement>("#app")!;
 const publishedContent = root.querySelector<HTMLElement>("[data-published-page]")?.innerHTML;
-const publishedPath = location.pathname;
+const publishedPath = routedPath();
 const publishedLanguage = document.documentElement.lang;
 let jumpToFilteredResults = location.hash === filteredResultsHash;
 const dialog = document.querySelector<HTMLDialogElement>("#dialog")!;
@@ -795,7 +795,7 @@ function render({ restoreSearchFocus = true } = {}) {
     new URLSearchParams(location.search).get("view") !== "map";
   // The offline snapshot may predate this venue. Keep the actual page until its
   // detail arrives, even if the visitor prefers another language.
-  if (publishedContent && location.pathname === publishedPath &&
+  if (publishedContent && marketRoute(location.pathname).market === activeMarket && routedPath() === publishedPath &&
     (selectedFacility ? !venue : !catalogue && publishedGuide)) {
     content = locale === publishedLanguage ? publishedContent
       : `<article lang="${e(publishedLanguage)}">${publishedContent}</article>`;
