@@ -38957,7 +38957,7 @@
         "rules": [
           {
             "selector": "main p:contains('Gymmet på övre plan är öppet')",
-            "pattern": "^Gymmet på övre plan är öppet men källarplanet [(]både gymmets källarplan och studion[)] är (?:fortfarande )?avstängt på grund av arbete med att förbättra utrymningsvägarna[.]",
+            "pattern": "^Gymmet på övre plan är öppet(?: alla dagar 05[.]00[–-]22[.]00)? men källarplanet [(]både gymmets källarplan och studion[)] är (?:fortfarande )?avstängt på grund av arbete med att förbättra utrymningsvägarna[.]",
             "text": "Övre gymplanet är öppet. Källarplanet och studion är avstängda medan utrymningsvägarna förbättras."
           }
         ]

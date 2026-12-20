@@ -63,3 +63,44 @@ test("Sävar takes the complete venue holiday edition before school-calendar hol
   assert.deepEqual((await replay(live.replace("6 januari: Stängt", "6 januari: Se receptionen"), undefined, "2026-12-17")).notices, undefined);
   assert.deepEqual((await replay(live, out, "2027-01-11", "2027-01-11T12:00:00Z")).notices, undefined);
 });
+
+test("Sävar replaces the older no-lap edition without promising walk-in access at closed reception", async () => {
+  const groups = "<div class='sv-text-portlet-content'><h2>Badets öppettider under jullovet</h2>"
+    + "<p>Följande öppettider gäller från och med 19 december till och med 10 januari.</p><h3>Bad</h3><ul>"
+    + ["19 december till 23 december: 11.00–15.00", "24 och 25 december: Stängt",
+      "26 december till 30 december: 11.00–15.00", "31 december och 1 januari: Stängt",
+      "2 januari till 5 januari: 11.00–15.00", "6 januari: Stängt",
+      "7 januari: Stängt (endast motionssim kl. 18.00–20.00)", "8 januari till 10 januari: 11.00–15.00"].map(x=>"<li>"+x+"</li>").join("")
+    + "</ul><h3>Motionssim</h3><ul>"
+    + ["22 december: 07.00–09.00", "29 december: 07.00–09.00", "5 januari: 07.00–09.00",
+      "7 januari: 18.00–20.00"].map(x=>"<li>"+x+"</li>").join("")
+    + "</ul><h3>Reception</h3><ul><li>Receptionens öppettider under jullovet är desamma som för bad.</li></ul></div>"
+    + "<span class='sol-toolbar-item'><time>2026-12-18</time></span>";
+  const official = venue.replace("</main>", groups + "</main>");
+  const day = "2026-12-20", stamp = day + "T12:31:00Z";
+  const wrongNotice = { from: "2026-12-19", to: "2027-01-10", text: "Inget motionssim under jullovet.",
+    url: official.match(/href="([^"]+)"/u)[1] };
+  const make = async (html, prior, checkedAt = stamp) => {
+    const s = section();
+    s.notices = [wrongNotice];
+    await collectSavarSchoolBreaks(s, prior, html, day, checkedAt,
+      async () => { throw Error("offline"); }, trySource);
+    return s;
+  };
+  const ok = await make(official);
+  const on = (kind,date) => ok.exceptions.find(x=>x.label===kind && x.from<=date && x.to>=date)?.intervals;
+  assert.equal(ok.exceptions.length,31);
+  assert.equal(ok.exceptions.filter(x=>x.label==="Motionssim" && x.intervals.length).length,4);
+  assert.deepEqual(on(water.label,"2026-12-22"),[{start:660,end:900}]);
+  assert.deepEqual(on(water.label,"2027-01-07"),[]);
+  assert.deepEqual(on("Motionssim","2027-01-07"),[{start:1080,end:1200,restricted:true,note:"Receptionen är stängd under motionssimmet."}]);
+  assert.deepEqual(on("Motionssim","2026-12-22"),[{start:420,end:540,restricted:true,note:"Receptionen är stängd under motionssimmet."}]);
+  assert.equal(ok.notices.some(n=>n.text===wrongNotice.text),false);
+  assert.equal(ok.sources.status.checkedAt,stamp);
+  for (const partial of [undefined, official.replace(/<li>29 december[^<]+<\/li>/u,""),
+    official.replace("18.00–20.00</li>","19.00–17.00</li>"), official.replace("2026-12-18","2026-12-16")]) {
+    const saved = await make(partial,ok,day+"T13:30:00Z");
+    assert.deepEqual(saved,ok);
+  }
+  assert.equal((await make(official,ok,day+"T13:30:00Z")).sources.status.checkedAt,day+"T13:30:00Z");
+});

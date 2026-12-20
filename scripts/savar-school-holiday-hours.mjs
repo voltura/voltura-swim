@@ -1,6 +1,6 @@
 import { load } from "cheerio";
 import { addDays, holidayDates, weekday } from "../src/availability.ts";
-import { lines } from "./swedish-timetable.mjs";
+import { emptyWeek, lines } from "./swedish-timetable.mjs";
 import { normal } from "./stockholm.mjs";
 
 const calendar = "https://www.umea.se/forskolaskolaochutbildning/grundskola/lasarstiderochlov.4.27a2de8b172da059ace1ee0.html";
@@ -91,14 +91,105 @@ function savarChristmas($) {
   return rows;
 }
 
+const updatedNotice = "Receptionen följer jullovets tider för allmänt bad. Under motionssimmet är receptionen stängd; kontrollera hur du kommer in.";
+const lapLabel = "Motionssim";
+const updatedRows = [
+  ...christmasRows.slice(0, -1),
+  ["7 januari", "2027-01-07", "2027-01-07", true],
+  ["8 januari till 10 januari", "2027-01-08", "2027-01-10", false],
+];
+const exactLap = new Map([
+  ["22 december", "2026-12-22"], ["29 december", "2026-12-29"],
+  ["5 januari", "2027-01-05"], ["7 januari", "2027-01-07"],
+]);
+const updatedSlots = (value) => {
+  const match = /^([01]?\d|2[0-3])[.:]([0-5]\d)\s*[–-]\s*([01]?\d|2[0-3])[.:]([0-5]\d)$/u.exec(value);
+  if (!match) return null;
+  const start = Number(match[1]) * 60 + Number(match[2]);
+  const end = Number(match[3]) * 60 + Number(match[4]);
+  return start < end ? [{ start, end }] : null;
+};
+
+function updatedSavarChristmas($, stamp) {
+  const block = $("main .sv-text-portlet-content").filter((_, node) =>
+    normal($(node).children("h2").first().text()) === "Badets öppettider under jullovet");
+  if (block.length !== 1 || !$(".sol-toolbar-item time").toArray().some(node =>
+    /^2026-12-(?:1[89]|2[0-9]|3[01])$/u.test(normal($(node).text())))) return;
+  const [intro] = lines($, block.children("h2").first().next("p"));
+  const [bath, lap, reception] = block.children("h3").toArray().slice(0, 3).map(node => $(node));
+  if (intro !== "Följande öppettider gäller från och med 19 december till och med 10 januari." ||
+      [bath, lap, reception].some((node, i) => !node || normal(node.text()) !== ["Bad", lapLabel, "Reception"][i]) ||
+      lines($, reception.next("ul")).join(" ") !== "Receptionens öppettider under jullovet är desamma som för bad.") return;
+  const rows = lines($, bath.next("ul"));
+  const lapRows = lines($, lap.next("ul"));
+  if (rows.length !== updatedRows.length || lapRows.length !== exactLap.size) return;
+  const lapDays = new Map();
+  for (const row of lapRows) {
+    const [label, value, ...other] = row.split(": ");
+    const date = exactLap.get(label);
+    const intervals = updatedSlots(value);
+    if (!date || lapDays.has(date) || other.length || intervals?.length !== 1) return;
+    lapDays.set(date, intervals);
+  }
+  const offsets = [];
+  for (const [i, [lead, from, to, closed]] of updatedRows.entries()) {
+    if (!rows[i].startsWith(lead + ": ")) return;
+    const value = rows[i].slice(lead.length + 2);
+    const jan7 = from === "2027-01-07";
+    const intervals = closed ? [] : updatedSlots(value);
+    if (closed && (jan7 ? !/^Stängt \(endast motionssim kl[.] (.+)\)$/u.test(value) ||
+      JSON.stringify(updatedSlots(value.match(/^Stängt \(endast motionssim kl[.] (.+)\)$/u)[1])) !== JSON.stringify(lapDays.get(from))
+      : value !== "Stängt") || !closed && intervals?.length !== 1) return;
+    if (!closed && [...lapDays].some(([date, slots]) => date >= from && date <= to &&
+      slots.some(slot => intervals.some(window => slot.start < window.end && window.start < slot.end)))) return;
+    offsets.push({ from, to, label: water, kind: "swim", intervals });
+  }
+  for (let date = christmas.from; date <= christmas.to; date = addDays(date, 1)) {
+    // A scheduled lap session outside staffed reception does not establish a walk-in gate.
+    const intervals = (lapDays.get(date) ?? []).map(window => ({
+      ...window, restricted: true, note: "Receptionen är stängd under motionssimmet.",
+    }));
+    offsets.push({ from: date, to: date, label: lapLabel, kind: "swim", intervals });
+  }
+  const source = { url: venue, checkedAt: stamp };
+  const make = (label, kind) => ({ label, kind, week: emptyWeek(), notes: [], source, validFrom: christmas.from, validTo: christmas.to });
+  return { offsets, groups: [{ ...make(lapLabel, "swim"), poolKind: "lap", poolLength: 16 }], source };
+}
+
+function retainedUpdatedSavar(previous) {
+  const source = previous?.sources.status;
+  if (source?.url !== venue || !source.checkedAt ||
+    !previous.notices?.some(note => note.url === venue && note.text === updatedNotice &&
+      note.from === christmas.from && note.to === christmas.to)) return;
+  const groups = previous.hours.filter(g => g.validFrom === christmas.from && g.validTo === christmas.to &&
+    g.source.url === venue && g.label === lapLabel && g.kind === "swim");
+  const offsets = previous.exceptions.filter(x => x.from >= christmas.from && x.to <= christmas.to &&
+    x.kind === "swim" && [water, lapLabel].includes(x.label) &&
+    Array.isArray(x.intervals));
+  if (groups.length === 1 && offsets.length === 31) return { offsets, groups, source };
+}
+
 export async function collectSavarSchoolBreaks(section, previous, html, today, stamp, fetchOfficial, trySource) {
   if (section.closure || !section.hours.some(group => group.kind === "swim" && group.label === water)) return;
   const opening = html && load(html);
   const identity = opening && opening("link[rel=canonical]").attr("href") === venue &&
     normal(opening("main h1").text()) === "Sävar simhall";
   const prior = previous?.sources.status;
-  const edition = today <= christmas.to && identity ? savarChristmas(opening) : undefined;
-  const saved = today <= christmas.to && prior?.url === venue && prior.checkedAt &&
+  const updated = today <= christmas.to && (
+    (identity && updatedSavarChristmas(opening, stamp)) || retainedUpdatedSavar(previous));
+  if (updated) {
+    section.hours = [...section.hours.filter(g => !(g.validFrom === christmas.from &&
+      g.label === lapLabel)), ...updated.groups];
+    section.exceptions = section.exceptions.filter(row => !(row.from >= christmas.from && row.to <= christmas.to &&
+      row.kind === "swim" && [water, lapLabel].includes(row.label)));
+    section.exceptions.push(...updated.offsets);
+    section.notices = [...(section.notices ?? []).filter(notice => !(notice.url === venue &&
+      [christmas.text, updatedNotice].includes(notice.text) && notice.from === christmas.from && notice.to === christmas.to)),
+    { from: christmas.from, to: christmas.to, text: updatedNotice, url: venue }];
+    section.sources.status = updated.source;
+  }
+  const edition = !updated && today <= christmas.to && identity ? savarChristmas(opening) : undefined;
+  const saved = !updated && today <= christmas.to && prior?.url === venue && prior.checkedAt &&
     christmasRows.map(([, from, to, closed]) => previous.exceptions.find(row =>
       row.from === from && row.to === to && row.kind === "swim" && row.label === water &&
       row.intervals?.length === (closed ? 0 : 1)));
@@ -124,6 +215,6 @@ export async function collectSavarSchoolBreaks(section, previous, html, today, s
   if (!rows || !rows.length) return;
   const existing = section.exceptions.filter(item => item.label === water && item.kind === "swim");
   section.exceptions.push(...rows.filter(row => !existing.some(item => item.from <= row.from && item.to >= row.to)));
-  if (!holiday) section.sources.status = found ? { url: calendar, checkedAt: stamp } : prior;
+  if (!updated && !holiday) section.sources.status = found ? { url: calendar, checkedAt: stamp } : prior;
 }
 
