@@ -42,3 +42,14 @@ test("Malå rejects an unproven edition, retains the last-good status timestamp 
   assert.deepEqual(outage.exceptions,old.exceptions);
   assert.deepEqual(outage.notices,old.notices);
 });
+
+test("Malå accepts the revised December 16 edition without treating Christmas Eve as walk-in",()=>{
+  const revised=holiday.replace("15 december 2026","16 december 2026")
+    .replaceAll("kl. 10:00-16:00","kl. 12:00-16:00")
+    .replace("Torsdag 24/12 kl. 09:00-20:00","Torsdag 24/12 kl. 09:00-16:00");
+  const section=unpack(revised,"2026-12-20");
+  assert.deepEqual(on(section,"2026-12-21","Allmänt bad").intervals,[{start:720,end:960}]);
+  assert.deepEqual(on(section,"2026-12-24","Allmänt bad").intervals,[]);
+  assert.ok(section.notices.some(n=>n.from==="2026-12-24"&&n.text.includes("09:00–16:00")));
+  assert.throws(()=>unpack(revised.replace("16 december 2026","17 december 2026")),/Unrecognized Malå Christmas/u);
+});

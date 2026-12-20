@@ -21,7 +21,7 @@ export function malaWinterEdition(venue, html, today, hours) {
   const $ = load(html);
   const title = $("article.article h1");
   const paragraphs = $("article.article p");
-  const edition = $("main").text().match(/Senast uppdaterad den 15 december 2026/u);
+  const edition = $("main").text().match(/Senast uppdaterad den 1[56] december 2026\b/u);
   if (venue.id !== "mala-simhall" || venue.exceptionsUrl !== malaWinterUrl ||
       $("link[rel=canonical]").attr("href") !== malaWinterUrl || title.length !== 1 ||
       normal(title.text()) !== "ÖPPETTIDER MALÅ SIMHALL JULLOV" || !edition) {
