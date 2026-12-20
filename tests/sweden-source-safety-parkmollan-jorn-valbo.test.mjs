@@ -48,6 +48,28 @@ test("Parkmöllan withdraws the contradictory Barkgatan lift claim, including on
   assert.deepEqual((await run(otherProof, no)).sections[0].amenities.accessible, otherProof.sections[0].amenities.accessible);
 });
 
+test("Parkmöllan corrects the booking note on a clean import and preserves last-good evidence offline", async () => {
+  const v = byId("trampoolin-parkmollan");
+  const html = '<main><h1>Simskola i Malmö, Friskis &amp; Svettis Parkmöllan</h1><p>Hyr hela bassängen</p></main>';
+  const prior = parseRegistered(v, html, html, today, stamp);
+  const old = prior.sections[0];
+  const note = "Bassängen kan hyras per timme för privat bad. Motionssim bokas som en kurs med fasta tider. Enstaka pass kan bokas om de visas i bokningen.";
+  const outdated = "Bassängen kan hyras per timme för privat bad. Motionssim erbjuds som enstaka bokningspass och som en separat kurs.";
+  assert.ok(old.visit.notes.includes(note));
+  const direct = "https://trampoolin.on-courze.app/sv/schedule?facilities=49&groups=238";
+  assert.ok(old.visit.links.some(link => link.url === direct));
+  old.visit.notes = old.visit.notes.map(value => value === note ? outdated : value);
+  old.hours = [{ label: "Motionssim", week: Array.from({ length: 7 }, () => []), source: { url: direct, checkedAt: stamp } }];
+  old.sources.hours = { url: direct, checkedAt: stamp };
+  const lost = (await importRegistered(no, tolerate, { facilities: [prior] }, later, today)).find(f => f.id === v.id).sections[0];
+  assert.deepEqual(lost.visit.notes, old.visit.notes.map(value => value === outdated ? note : value));
+  assert.deepEqual(lost.visit.links, old.visit.links);
+  assert.deepEqual(lost.booking, old.booking);
+  assert.deepEqual(lost.hours, old.hours);
+  assert.deepEqual(lost.sources, old.sources);
+  assert.ok(old.visit.notes.includes(outdated));
+});
+
 test("Jörn does not roll an undated weekly grid into a new annual edition", () => {
   const v = byId("jorns-badhus");
   const html = "<main><p>Jörns bad &amp; sport</p><p>Måndag: Allmäntbad kl. 15–19</p><p>Tisdag: Allmäntbad kl. 15–19</p><p>Fredag: Allmäntbad kl. 15–19</p></main>";

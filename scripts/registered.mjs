@@ -21769,6 +21769,19 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
   // Prefer last-published evidence. The verified seed covers venues awaiting their first successful refresh.
   const old = new Map([...seed?.facilities ?? [], ...previous?.facilities ?? []].flatMap(facility => facility.sections.map(section =>
     [section.id, { ...facility, sections: [section] }])));
+  // Correct known outdated copy even if the Parkmöllan source cannot be refreshed.
+  const parkmollanId = "trampoolin-parkmollan";
+  const parkmollan = old.get(parkmollanId);
+  const oldBookingNote = "Bassängen kan hyras per timme för privat bad. Motionssim erbjuds som enstaka bokningspass och som en separat kurs.";
+  const [parkmollanSection] = parkmollan?.sections ?? [];
+  if (parkmollanSection?.id === parkmollanId && parkmollanSection.visit?.notes.includes(oldBookingNote)) {
+    const currentBookingNote = venues.find(venue => venue.id === parkmollanId)?.visit?.notes
+      .find(note => note.startsWith("Bassängen kan hyras per timme för privat bad."));
+    const oldNotes = parkmollanSection.visit.notes;
+    const notes = oldNotes.flatMap(note => note !== oldBookingNote ? [note] :
+      currentBookingNote && !oldNotes.includes(currentBookingNote) ? [currentBookingNote] : []);
+    old.set(parkmollanId, { ...parkmollan, sections: [{ ...parkmollanSection, visit: { ...parkmollanSection.visit, notes } }] });
+  }
   const results = [];
   const collectKristianstadClasses = kristianstadPrivateSwimCollector(fetchOfficial, trySource, stamp);
   let next = 0;
