@@ -3333,10 +3333,60 @@ function parseKapelludden($, _venue, source, today) {
   return publishedSummer(blocks, year, today, source);
 }
 
-function parseKramforsPoolHours($, venue, source) {
+const kramforsChristmasDates = {
+  "adalshallen-simhall": ["2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-30", "2026-12-31", "2027-01-05", "2027-01-06"],
+  "bollstahallen-simhall": [...Array.from({ length: 9 }, (_, i) => "2026-12-" + (23 + i)), "2027-01-01", "2027-01-05", "2027-01-06"],
+};
+
+function kramforsChristmas($, venue, source, today, hours, poolPortlet) {
+  const dates = kramforsChristmasDates[venue.id];
+  if (!dates || today < "2026-12-16" || today > "2027-01-06") return [];
+  const checked = $("time[datetime]").filter((_, node) =>
+    /^Uppdaterad:/u.test(normal($(node).parent().text()))).attr("datetime")?.split("T")[0];
+  const canonical = $("link[rel=canonical]").attr("href");
+  if (source.url !== venue.url || !canonical || !URL.canParse(canonical, source.url) ||
+      new URL(canonical, source.url).href !== venue.url || !checked || checked < "2026-12-16" || checked > today) {
+    throw new Error("Unverified Kramfors Christmas edition");
+  }
+  const title = poolPortlet.find("h3").filter((_, node) => /^Avvikande öppettider jul och nyår$/iu.test(normal($(node).text())));
+  const table = title.next("table,div:has(table)").first();
+  if (title.length !== 1 || table.length !== 1) throw new Error("Missing Kramfors pool holiday table");
+  const values = new Map();
+  for (const [label, clock] of tableRows($, table.is("table") ? table : table.find("table"))) {
+    const m = /^(?:Trettondagsafton |Trettondagen )?(\d{1,2})\/(12|1)(?:\s*[-–]\s*(\d{1,2})\/(12|1))?$/iu.exec(label);
+    const windows = clock && (/^Stängt$/iu.test(clock) ? [] : clockRanges(clock));
+    if (!m || !windows) throw new Error("Unrecognized Kramfors pool holiday row");
+    const iso = (day, month) => (month === "12" ? "2026-12-" : "2027-01-") + day.padStart(2, "0");
+    const from = iso(m[1], m[2]), to = m[3] ? iso(m[3], m[4]) : from;
+    if (from > to || !dates.includes(from) || !dates.includes(to)) throw new Error("Unexpected Kramfors pool holiday dates");
+    for (let date = from; date <= to; date = addDays(date, 1)) {
+      if (!dates.includes(date) || values.has(date)) throw new Error("Overlapping Kramfors pool holiday dates");
+      values.set(date, windows);
+    }
+  }
+  if (values.size !== dates.length) throw new Error("Incomplete Kramfors pool holiday table");
+  const swim = hours.find(group => group.kind === "swim");
+  const entry = hours.find(group => group.kind === "entry");
+  const exceptions = [];
+  for (const [date, windows] of values) {
+    addOverride(exceptions, swim, date, windows);
+    // Pool times do not establish the public last-entry or cash desk hours.
+    if (entry) exceptions.push({ from: date, to: date, label: entry.label, kind: entry.kind, unconfirmed: true });
+  }
+  return exceptions;
+}
+
+function parseKramforsPoolHours($, venue, source, today) {
+  let poolPortlet;
   const hours = venue.groups.map(spec => {
-    const portlet = heading($, "^" + spec.heading + "$").closest(".sv-text-portlet");
-    const table = portlet.add(portlet.next(".sv-text-portlet")).find("table").first();
+    const title = heading($, "^" + spec.heading + "$");
+    const portlet = title.closest(".sv-text-portlet");
+    if (spec.kind === "swim") poolPortlet = portlet;
+    const candidate = portlet.add(portlet.next(".sv-text-portlet")).find("table");
+    const table = kramforsChristmasDates[venue.id]
+      ? candidate.filter((_, node) => tableRows($, $(node)).some(([label]) => weekdayStart.test(label)))
+      : candidate.first();
+    if (table.length !== 1) throw new Error("Missing or ambiguous Kramfors timetable: " + spec.heading);
     const week = venue.sparseDays ? weekdays.map(() => []) : emptyWeek();
     let rows = 0;
     for (const row of table.find("tr").toArray()) {
@@ -3354,7 +3404,7 @@ function parseKramforsPoolHours($, venue, source) {
       rows++;
       for (let day = first; day <= last; day++) week[day] = intervals;
     }
-    if (!rows) throw new Error("Missing Kramfors pool timetable: " + spec.heading);
+    if (!rows || kramforsChristmasDates[venue.id] && week.some(day => day === null)) throw new Error("Incomplete Kramfors timetable: " + spec.heading);
     return makeGroup(spec, week, source);
   });
   if (venue.sparseDays) {
@@ -3364,7 +3414,7 @@ function parseKramforsPoolHours($, venue, source) {
       .filter(({ start, end }) => start < end));
     hours.push(makeGroup({ label: "Kassa", kind: "entry" }, week, source));
   }
-  return { hours };
+  return { hours, exceptions: kramforsChristmas($, venue, source, today, hours, poolPortlet) };
 }
 
 function parseAkerbobadetHours($, _venue, source, today) {
