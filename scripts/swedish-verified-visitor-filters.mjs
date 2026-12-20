@@ -14,6 +14,58 @@ const varvetClosure = {
 };
 const kungalvOasen = "https://www.kungalv.se/kultur--fritid/idrottsanlaggningar/oasen-sim-och-ishall/";
 const reviewed = new Map([
+  ["bjorna-simhall", [
+    { key: "gym", url: "https://bjorna.nu/service-tjanster/bjorna-sim-sporthall/", region: '[data-elementor-type="wp-page"]',
+      title: "Björna Sim- & sporthall", heading: "Björnahallen",
+      proof: [/^Björnahallen är en samlingsplats .* badminton och gym\./u, /Genom att vi byggt ihop den med simhallen/u],
+      note: "Gymmet finns i sporthallen som är sammanbyggd med simhallen. Gymkort köps separat.",
+      linkTitle: "Gym och simhall i Björnahallen" },
+  ]],
+  ["arjeplogs-simhall", [
+    { key: "accessible", url: "https://arjeplog.se/nyheter/simhall-och-omkladningsrum-halls-stangda-fran-lordag-14-februari/",
+      title: "Uppdatering: Simhallen öppen från tisdag", heading: "Uppdatering: Simhallen öppen från tisdag",
+      proof: [/^Uppdatering 16\/2: Badet öppet som vanligt från tisdag 17 februari\..*på badsidan.*det tillgänglighetsanpassade omklädningsrummet/u],
+      note: "Tillgänglighet – Kommunen bekräftar ett anpassat omklädningsrum för badgäster. Bassänglift är inte bekräftad.",
+      linkTitle: "Kommunens uppgift om omklädningsrummet" },
+  ]],
+  ["copperhill-level-spa", [
+    { key: "hotTub", url: "https://www.copperhill.se/en/spa/privat-spa/", region: "#services .section-text.text-left.black",
+      pageTitle: "Private spa | Relax in an exclusive environment | Copperhill Mountain Lodge",
+      title: "An exclusive spa experience", heading: "An exclusive spa experience",
+      proof: [/^Experience a secluded and luxurious oasis with a hot tub, sauna,/u],
+      note: "Bubbelbadet hör till privatspa som bokas separat och ingår inte i vanlig spaentré.",
+      linkTitle: "Privatspa och separat bokning" },
+  ]],
+  ["hallstaberget-spa", [
+    { key: "cafe", url: "https://hallstaberget.se/bistro-spa/", region: "body",
+      pageTitle: "Bistro & Spa - Hotell Hallstaberget", identitySelector: "h2",
+      title: "Bistro & spa", heading: "Bistro & spa",
+      proof: [/^Vi hälsar er hjärtligt välkomna upp på vårt fantastiska berg i Sollefteå, Hallstaberget! Njut av stunden, maten, drycken/u],
+      note: "Mat och dryck kan köpas separat i hotellets bistro.",
+      linkTitle: "Bistro och meny" },
+  ]],
+  ["anderstorps-simhall", [
+    { url: "https://anderstorpsimhall.se/simhallen/", region: '#simhall .et_pb_text_inner:has(> h3:contains("BADKALAS I SIMHALLEN"))',
+      pageTitle: "Simhallen - Anderstorps Simhall och Träningsverket", identitySelector: "h3", directProofTags: "div",
+      title: "BADKALAS I SIMHALLEN", heading: "BADKALAS I SIMHALLEN",
+      proof: [/köpa i vår kiosk/u, /Du behöver dock boka plats/u],
+      note: "Vid bokade badkalas kan arrangören ta med fika eller köpa det i simhallens kiosk. Ordinarie kiosktider är inte angivna.",
+      linkTitle: "Badkalas och kiosk" },
+  ]],
+  ["bollnas-simhall", [
+    { url: "https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/bollnas-simhall",
+      title: "Bollnäs simhall", heading: "Bollnäs simhall",
+      proof: [/^I simhallen finns två bassänger, en 25-metersbassäng med en 3- och 1-meters svikt/u],
+      note: "Det finns sviktbrädor på 1 och 3 meter vid 25-metersbassängen.",
+      linkTitle: "Bassänger och sviktbrädor" },
+  ]],
+  ["dorotea-simhall", [
+    { url: "https://www.dorotea.se/uppleva-och-gora/aktiviteter-anlaggningar-och-oppettider/simhall/",
+      title: "Simhall", heading: "Simhall",
+      proof: [/^I Medborgarhuset har vi en fräsch och fin simhall med 25-metersbassäng och svikt\.$/u],
+      note: "Vid 25-metersbassängen finns en sviktbräda.",
+      linkTitle: "Bassäng och sviktbräda" },
+  ]],
   ["oasen-sim-och-ishall", [
     { key: "babysim", url: kungalvOasen + "infor-ditt-besok/", canonicalOptional: true, region: "#maincontent",
       title: "Inför ditt besök på Oasen sim- och ishall", pageTitle: "Inför ditt besök på Oasen sim- och ishall - kungalv.se",
@@ -78,13 +130,15 @@ function confirmed(html, rule) {
     throw new Error("Unrecognized reviewed visitor filter source");
   }
   scope.find(hidden).remove();
-  const heading = scope.find("h1");
+  const headings = scope.find(rule.identitySelector ?? "h1");
+  const heading = rule.identitySelector ? headings.filter((_, node) => normal(page(node).text()) === rule.title) : headings;
   if (heading.length !== 1 || normal(heading.text()) !== rule.title) throw new Error("Missing reviewed visitor filter title");
-  const scopedPage = page("main").length ? page : load("<main>" + scope.html() + "</main>");
-  const content = facilityPageText(scopedPage, rule.heading);
+  const scopedPage = page("main").length && !rule.identitySelector ? page : load("<main>" + scope.html() + "</main>");
+  const content = rule.directProofTags ? scope.children(rule.directProofTags).toArray().map(node => normal(page(node).text()))
+    : facilityPageText(scopedPage, rule.heading);
   if (!rule.proof.every(proof => content.some(value => proof.test(value))) ||
       rule.booking && !scope.find("a[href]").toArray().some(node => page(node).attr("href") === rule.booking)) {
-    throw new Error("Missing scoped evidence for reviewed " + rule.key + " filter");
+    throw new Error("Missing scoped evidence for reviewed " + (rule.key ?? "visit note"));
   }
   return content;
 }
@@ -111,14 +165,16 @@ export async function collectVerifiedSwedishFilters(facility, previous, stamp, f
   let section = base;
   for (const rule of rules) {
     const checked = await trySource(rule.url, async () => confirmed(await fetchOfficial(rule.url), rule));
-    const old = previous?.id === base.id ? previous.amenities[rule.key] : undefined;
-    const value = checked ? { available: true, source: { url: rule.url, checkedAt: stamp } }
+    const old = rule.key && previous?.id === base.id ? previous.amenities[rule.key] : undefined;
+    const value = !rule.key ? undefined : checked ? { available: true, source: { url: rule.url, checkedAt: stamp } }
       : old?.available === true && old.source?.url === rule.url ? old : undefined;
-    if (!value && !rule.varvetClosure) continue;
+    const retainedNote = rule.note && previous?.id === base.id && previous.visit?.notes.includes(rule.note) &&
+      previous.visit.links.some(link => link.url === rule.url);
+    if (!value && !rule.varvetClosure && (rule.key || !rule.note || !checked && !retainedNote)) continue;
     if (section === base) section = { ...base, amenities: { ...base.amenities } };
     if (value) section.amenities[rule.key] = value;
     if (rule.varvetClosure) applyVarvetRestaurantClosure(section, previous, checked, today);
-    if (rule.note && (checked || previous?.visit?.notes.includes(rule.note))) {
+    if (rule.note && (checked || retainedNote)) {
       const visit = section.visit ?? { notes: [], links: [] };
       section.visit = {
         notes: [...new Set([...visit.notes, rule.note])],
