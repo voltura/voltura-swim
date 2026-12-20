@@ -22326,7 +22326,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       }
       if (!verified && venue.id === martenslundPensionerId) fallback = removeObsoleteMartenslundHours(fallback);
       let facility = verified ?? fallback;
-      if (facility) facility = await collectVerifiedSwedishFilters(facility, previousSection, stamp, fetchOfficial, trySource);
+      if (facility) facility = await collectVerifiedSwedishFilters(facility, previousSection, stamp, fetchOfficial, trySource, today);
       if (facility && venue.id === "tibro-varmbadhus") {
         const [section] = facility.sections;
         const staleAddress = section.address === "Gymnasiegatan 29";

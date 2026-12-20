@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { collectVerifiedSwedishFilters } from "../scripts/swedish-verified-visitor-filters.mjs";
+import { sectionAmenity } from "../src/model.ts";
 import { importRegistered } from "../scripts/registered.mjs";
 import catalog from "../public/data/catalog.v1.json" with { type: "json" };
 
@@ -93,4 +94,59 @@ test("A broken primary timetable cannot block verified filter refresh or erase p
     assert.deepEqual(section.sources.hours,previous.sources.hours);
   }
   assert.ok(labels.includes("Haganäsbadet"));
+});
+
+const kungalv = "https://www.kungalv.se/kultur--fritid/idrottsanlaggningar/oasen-sim-och-ishall/infor-ditt-besok/";
+const varvet = "https://www.hotellvarvet.se/restaurang/";
+const oasenPage = '<title>Inför ditt besök på Oasen sim- och ishall - kungalv.se</title>'+
+  '<section id="maincontent"><h1>Inför ditt besök på Oasen sim- och ishall</h1><h2>Lagunen (varmbassängen)</h2>'+
+  '<p>Lagunen har begränsade öppettider och är i första hand till för sjukgymnastik, babysim och omsorgsverksamheter.</p></section>';
+const varvetPage = '<title>Restaurang | Hotellvarvet</title><link rel="canonical" href="https://hotellvarvet.se/restaurang/">'+
+  '<h1>Hotellets Restaurang</h1><div><p>Lunchmeny vecka 51</p>'+
+  '<p>Vi vill informera alla våra gäster om att restaurangen kommer att vara stängd från och med måndag den 21 december.</p>'+
+  '<p>Vi öppnar återigen måndag den 4 januari.</p><p>Måndag-fredag 11:30-14:30 Lunchbuffe (även a&#39; la carte)</p></div>';
+
+test("Oasen’s municipal Lagunen section confirms babysim only at Kungälv without touching accessibility", async () => {
+  const local = stub("oasen-sim-och-ishall"), other = stub("oasen-bad-motion-kungsholmen");
+  const source = async url => { assert.equal(url,kungalv); return oasenPage; };
+  const old = (await collectVerifiedSwedishFilters(local,undefined,oldTime,source,safe)).sections[0];
+  assert.deepEqual(old.amenities.babysim,{available:true,source:{url:kungalv,checkedAt:oldTime}});
+  assert.equal(old.amenities.accessible,undefined);
+  assert.deepEqual(old.hours,local.sections[0].hours);
+  for (const bad of [oasenPage.replace("Lagunen (varmbassängen)", "Ishallen"),
+    oasenPage.replace("<p>", "<p hidden>"), oasenPage.replace("<title>", '<link rel="canonical" href="https://example.test/"><title>')]) {
+    const retained = (await collectVerifiedSwedishFilters(local,old,newTime,async()=>bad,safe)).sections[0];
+    assert.deepEqual(retained,old);
+    assert.deepEqual(await collectVerifiedSwedishFilters(local,undefined,newTime,async()=>bad,safe),local);
+  }
+  assert.equal(await collectVerifiedSwedishFilters(other,undefined,newTime,source,safe),other);
+});
+
+test("Varvet’s dated restaurant closure hides only the food filter, survives partial reads and expires", async () => {
+  const facility=stub("varvets-bad-ellos");
+  facility.sections[0].notices=[{text:"Pool notice",url:"https://www.hotellvarvet.se/bad"}];
+  facility.sections[0].amenities.sauna={available:true};
+  const source = async url => { assert.equal(url,varvet); return varvetPage; };
+  const verified=await collectVerifiedSwedishFilters(facility,undefined,oldTime,source,safe);
+  const old=verified.sections[0];
+  assert.deepEqual(old.amenities.cafe,{available:true,source:{url:varvet,checkedAt:oldTime}});
+  assert.equal(old.notices.length,2);
+  assert.deepEqual(old.notices[1].unavailableAmenities,["cafe"]);
+  assert.equal(old.closure,undefined);
+  assert.deepEqual(old.hours,facility.sections[0].hours);
+  assert.equal(sectionAmenity(old,"cafe","2026-12-20").available,true);
+  assert.equal(sectionAmenity(old,"cafe","2026-12-21").available,false);
+  assert.equal(sectionAmenity(old,"cafe","2027-01-03").available,false);
+  assert.equal(sectionAmenity(old,"cafe","2027-01-04").available,true);
+  assert.equal(sectionAmenity(old,"sauna","2026-12-21").available,true);
+  const unavailable = () => { throw Error("Source unavailable"); };
+  const retained=await collectVerifiedSwedishFilters(facility,old,newTime,unavailable,safe,"2026-12-22");
+  assert.deepEqual(retained,verified);
+  const partial=await collectVerifiedSwedishFilters(facility,old,newTime,
+    async()=>varvetPage.replace("Vi öppnar återigen måndag den 4 januari.",""),safe,"2026-12-22");
+  assert.deepEqual(partial.sections[0].notices,old.notices);
+  const after=await collectVerifiedSwedishFilters(verified,old,newTime,source,safe,"2027-01-04");
+  assert.deepEqual(after.sections[0].notices,facility.sections[0].notices);
+  assert.equal(after.sections[0].amenities.cafe.available,true);
+  assert.deepEqual(after.sections[0].hours,facility.sections[0].hours);
 });
