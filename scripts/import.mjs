@@ -16,7 +16,7 @@ import { assertOpeningHoursCoverage, isCatalogSnapshot, openingHoursChecked } fr
 import { bookVisitHost, fetchSourceResponse, readSourceResponse, retryAfterMilliseconds,
   sourceDiagnostic, sourceDownloadGroup, SourceWriteRedirect } from "./source-response.mjs";
 import { sollefteaBrowserSource } from "./solleftea-browser-source.mjs";
-import { salaBrowserSource } from "./sala-browser-source.mjs";
+import { gnosjoBrowserSource, salaBrowserSource } from "./sala-browser-source.mjs";
 import { karlskronaBrowserSource } from "./karlskrona-browser-source.mjs";
 import { aminneBrowserSource } from "./aminne-browser-source.mjs";
 import { recoverNest403, recoverSodraKajen403 } from "./sodra-kajen-source.mjs";
@@ -194,6 +194,7 @@ async function downloadOfficial(url, format, init, bookVisit) {
   } catch (error) {
     if (error instanceof SourceWriteRedirect) throw error;
     const browserSource = salaBrowserSource(url, format, options.method, error)
+      ?? gnosjoBrowserSource(url, format, options.method, error)
       ?? sollefteaBrowserSource(url, format, options.method, error)
       ?? karlskronaBrowserSource(url, format, options.method, error.status)
       ?? aminneBrowserSource(url, format, options.method, error);

@@ -4,14 +4,28 @@ const salaPages = new Set([
   "https://www.sala.se/contactother/15459/",
 ]);
 
-export function salaBrowserSource(url, format, method, error, read = readSalaPage) {
-  // Chromium can retrieve Sala's missing intermediate and verify the full chain.
-  if (format !== "text" || method && method !== "GET" || !salaPages.has(url)
+const gnosjoPages = new Set([
+  "https://www.gnosjo.se/uppleva-och-gora/tollstorpshallen/simhall",
+  "https://www.gnosjo.se/uppleva-och-gora/tollstorpshallen/simhall/simkurser",
+]);
+
+function verifiedPublicFallback(pages, url, format, method, error, read) {
+  // The browser can complete validation of the issuer chain. It must still
+  // reject expired certificates, other transport errors and redirects.
+  if (format !== "text" || method && method !== "GET" || !pages.has(url)
     || !["UNABLE_TO_VERIFY_LEAF_SIGNATURE", "UNABLE_TO_GET_ISSUER_CERT_LOCALLY"].includes(error.cause?.code)) return;
   return read(url);
 }
 
-async function readSalaPage(url) {
+export function salaBrowserSource(url, format, method, error, read = readPublicPage) {
+  return verifiedPublicFallback(salaPages, url, format, method, error, read);
+}
+
+export function gnosjoBrowserSource(url, format, method, error, read = readPublicPage) {
+  return verifiedPublicFallback(gnosjoPages, url, format, method, error, read);
+}
+
+async function readPublicPage(url) {
   const { chromium } = await import("playwright");
   const browser = await chromium.launch({ timeout: 15_000 });
   try {
@@ -24,12 +38,12 @@ async function readSalaPage(url) {
     const response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 16_000 });
     if (!response?.ok() || response.url() !== url || response.request().redirectedFrom()
       || !/^text\/html\b/iu.test(response.headers()["content-type"] ?? "")) {
-      throw new Error("Unexpected Sala browser response for " + url + " (HTTP " + (response?.status() ?? "unknown") + ")");
+      throw new Error("Unexpected municipal browser response for " + url + " (HTTP " + (response?.status() ?? "unknown") + ")");
     }
     const limit = 12_000_000;
-    if (Number(response.headers()["content-length"]) > limit) throw new Error("Sala browser page exceeds its size limit");
+    if (Number(response.headers()["content-length"]) > limit) throw new Error("municipal browser page exceeds its size limit");
     const html = await page.content();
-    if (Buffer.byteLength(html) > limit) throw new Error("Sala browser page exceeds its size limit");
+    if (Buffer.byteLength(html) > limit) throw new Error("municipal browser page exceeds its size limit");
     return html;
   } finally {
     await browser.close();

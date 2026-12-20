@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { fetchSourceResponse, readSourceResponse, retryAfterMilliseconds, sourceDiagnostic,
   sourceDownloadGroup } from "../scripts/source-response.mjs";
-import { salaBrowserSource } from "../scripts/sala-browser-source.mjs";
+import { gnosjoBrowserSource, salaBrowserSource } from "../scripts/sala-browser-source.mjs";
 import { karlskronaBrowserSource } from "../scripts/karlskrona-browser-source.mjs";
 import { aminneBrowserSource } from "../scripts/aminne-browser-source.mjs";
 import { hotelSpaBrowserSource, kallanRelaxUrl } from "../scripts/hotel-spa-browser-source.mjs";
@@ -180,4 +180,20 @@ test("Sollefteå browser fallback is limited to the exact shared municipal GET a
   for (const other of [destination + "&other=x", url + "?other=x", url + "/", url.replace("https:", "http:")]) {
     assert.equal(matchesPoolPage(other), false);
   }
+});
+
+test("Gnosjö browser fallback is limited to exact reviewed public GETs with missing issuer evidence", async () => {
+  const page = "https://www.gnosjo.se/uppleva-och-gora/tollstorpshallen/simhall";
+  const issue = new Error("Cannot verify issuer", { cause: { code: "UNABLE_TO_VERIFY_LEAF_SIGNATURE" } });
+  const calls = [];
+  const read = async url => { calls.push(url); return "<main>Simhall</main>"; };
+  for (const url of [page,page+"/simkurser"]) assert.equal(await gnosjoBrowserSource(url,"text","GET",issue,read),"<main>Simhall</main>");
+  for (const [url,format,method,error] of [
+    [page+"?redirect=1","text","GET",issue], [page+"/not-reviewed","text","GET",issue],
+    [page,"json","GET",issue], [page,"text","POST",issue],
+    [page,"text","GET",new Error("Expired", {cause:{code:"CERT_HAS_EXPIRED"}})],
+    [page,"text","GET",new Error("HTTP 429")],
+  ]) assert.equal(gnosjoBrowserSource(url,format,method,error,read),undefined);
+  assert.deepEqual(calls,[page,page+"/simkurser"]);
+  await assert.rejects(gnosjoBrowserSource(page,"text","GET",issue,async()=>{throw new Error("Unverified browser response");}),/Unverified/u);
 });

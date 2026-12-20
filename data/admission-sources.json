@@ -6537,7 +6537,9 @@
       "selector": "table:has(tr:contains(\"En-dags familjekort\"))",
       "priceRows": "^(?:Vuxen|Ungdom|Pensionär|En-dags familjekort)",
       "rows": "tr",
-      "prices": true
+      "prices": true,
+      "requiredPriceRows": 4,
+      "retainLastGoodOnFailure": true
     }
   ],
   "toreboda-camping-bad": [
