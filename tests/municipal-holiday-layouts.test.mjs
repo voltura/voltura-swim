@@ -87,6 +87,13 @@ test("Nybro accepts the new dated board but never treats reservations as drop-in
   assert.ok(section.notices.some(n=>n.from==="2026-12-22"&&n.text.includes("Familjebadet börjar 12.30")));
   assert.deepEqual(day("2026-12-26","Simhallens avvikande tider").intervals,[]);
   assert.throws(()=>read("nybro-simhall",html.replace("Familjebad öppnar 12:30 pga Babysim","Familjebad öppnar senare")), /Unrecognized Nybro/u);
+  const omitDetail = html.replace("<p>Motionssim/frisim från kl. 10:00</p><p>Familjebad öppnar 12:30 pga Babysim</p>", "");
+  assert.throws(()=>read("nybro-simhall",omitDetail,"2026-12-20",section), /Missing previously verified Nybro programme details/u);
+  const omitDropIn = html.replace("<p>Drop in mellan kl. 15:00-17:00</p>", "");
+  assert.throws(()=>read("nybro-simhall",omitDropIn,"2026-12-20",section), /Missing previously verified Nybro programme details/u);
+  const explicitClosure = html.replace(/(<p>Måndag 21[/]12<[/]p>).*?<hr>/u, "$1<p>Stängt</p><hr>");
+  const closed=read("nybro-simhall",explicitClosure,"2026-12-20",section);
+  assert.deepEqual(closed.exceptions.find(x=>x.from==="2026-12-21"&&x.label==="Simhallens avvikande tider").intervals, []);
 });
 
 test("Aquarena accepts the municipal caption change and never treats Monday cashier hours as swimming", () => {

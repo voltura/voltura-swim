@@ -18290,7 +18290,7 @@ function parseGustavsvikSummer($, _venue, source, today) {
   return { hours: [group], closure };
 }
 
-function parseNybroHours($, _venue, source, today) {
+function parseNybroHours($, _venue, source, today, _companion, prior) {
   const answer = label => $("main .faq-button").filter((_, node) => normal($(node).text()) === label).first().next(".faq_answer");
   const parseRows = rows => {
     const week = emptyWeek();
@@ -18318,6 +18318,12 @@ function parseNybroHours($, _venue, source, today) {
     ...mainGroups,
     makeGroup({ label: "Familjebad", kind: "swim" }, parseRows(answer("Familjebad").children("p")), source),
   ];
+  const exactPrior = prior?.sources?.hours?.url === source.url ? prior : undefined;
+  if (hours.some(group => {
+    const last = exactPrior?.hours?.find(item => item.label === group.label && item.kind === group.kind &&
+      item.source?.url === source.url && (!item.validTo || item.validTo >= today));
+    return last?.week?.some((day, index) => Array.isArray(day) && group.week[index] === null);
+  })) throw new Error("Missing previously verified Nybro weekly hours");
   const exceptions = [];
   const cutoff = lines($, $("#mainContent li")).map(row => row.match(/stänger (\d+) minuter innan badet/iu)?.[1]).find(Boolean);
   const holidayRows = lines($, answer("Avvikande tider").children("h2,p"));
@@ -18366,7 +18372,18 @@ function parseNybroHours($, _venue, source, today) {
     const unknown = (group, date) => exceptions.push({ from: date, to: date, label: group.label, kind: group.kind, unconfirmed: true });
     const display = window => [window.start, window.end].map(minute => String(Math.floor(minute / 60)).padStart(2, "0")
       + ":" + String(minute % 60).padStart(2, "0")).join("–");
+    const familyStartNotice = "Motionssim och frisim börjar 10.00. Familjebadet börjar 12.30 på grund av babysim. Sluttiderna för de enskilda aktiviteterna anges inte.";
     for (const [date, day] of detailed) {
+      const wasOpen = group => exactPrior?.exceptions?.some(item => item.from === date && item.to === date &&
+        item.label === group.label && item.kind === group.kind && item.intervals?.length);
+      // A printed closure supersedes prior times; an omitted paragraph does not.
+      if (date >= today && !day.closed && (
+          !day.drop.length && wasOpen(holidaySwim) ||
+          !cutoff && day.drop.length && wasOpen(reception) ||
+          !day.earlyLap && exactPrior?.notices?.some(item => item.from === date && item.to === date &&
+            item.url === source.url && item.text === familyStartNotice))) {
+        throw new Error("Missing previously verified Nybro programme details on " + date);
+      }
       const bound = generic.get(date);
       const all = [...day.passes, ...day.drop];
       const conflict = bound && (day.closed ? bound.length > 0
@@ -18396,8 +18413,7 @@ function parseNybroHours($, _venue, source, today) {
         unknown(reception, date);
       }
       // Nybro is not globally booking-only. Keep advertised passes separate from planner availability.
-      if (day.earlyLap && day.lateFamily) notices.push({ from: date, to: date, url: source.url,
-        text: "Motionssim och frisim börjar 10.00. Familjebadet börjar 12.30 på grund av babysim. Sluttiderna för de enskilda aktiviteterna anges inte." });
+      if (day.earlyLap && day.lateFamily) notices.push({ from: date, to: date, url: source.url, text: familyStartNotice });
       const clock = day.passes.map(display).join(", ");
       const lunch = day.break ? " Receptionen har lunchstängt " + display(day.break) + "." : "";
       notices.push({ from: date, to: date, url: source.url,
