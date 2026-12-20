@@ -2075,7 +2075,7 @@ function parseMarkKaskad($, _venue, source, today, _supportingPage, previousSect
   return { hours: [group], exceptions };
 }
 
-function parseOsmo($, source, today) {
+function parseOsmo($, source, today, previousSection) {
   const group = makeGroup({ label: "Simhall", kind: "swim" }, emptyWeek(), source);
   const laps = makeGroup({ label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 }, emptyWeek(), source);
   const split = rows => {
@@ -2093,8 +2093,26 @@ function parseOsmo($, source, today) {
       ? "Gratisbad för barn utan motionsbana" : undefined;
     return (clockRanges(row) ?? []).map(interval => note ? { ...interval, restricted: true, note } : interval);
   });
-  const weekly = heading($, "^Ordinarie öppettider").nextUntil("h2,h3", "p");
-  for (const { day, times } of split(lines($, weekly))) {
+  const ordinary = heading($, "^Ordinarie öppettider");
+  const accordion = ordinary.next(".sv-vertical.sv-layout.env-collapse");
+  const ordinaryRows = accordion.length
+    ? accordion.find(".sv-text-portlet p").toArray().flatMap(p => lines($, $(p)))
+    : lines($, ordinary.nextUntil("h2,h3", "p"));
+  const weekly = split(ordinaryRows);
+  if (accordion.length) {
+    const sourcePath = "/uppleva/se--gora/osmo-simhall";
+    const canonical = $('link[rel="canonical"]').attr("href");
+    if (ordinary.length !== 1 || accordion.length !== 1 || !ordinary.closest(".sv-collapsible-content").length ||
+        source.url !== "https://nynashamn.se" + sourcePath || (canonical !== sourcePath && canonical !== source.url) ||
+        $("h1").length !== 1 || normal($("h1").text()) !== "Ösmo simhall") throw new Error("Unverified Ösmo timetable page");
+    for (const { day, times } of weekly) {
+      const rows = times.filter(row => !/^(?:Allmänheten|Motionssim)\s*[-–—]|^Vid angivet sista klockslag/iu.test(row));
+      if (!rows.length || rows.some(row => !/^Stängt$/iu.test(row) && !(/^Klockan\s+\d/iu.test(row) && clockRanges(row)?.length))) {
+        throw new Error("Incomplete Ösmo ordinary swim timetable: " + day);
+      }
+    }
+  }
+  for (const { day, times } of weekly) {
     for (const [index, weekday] of weekdays.entries()) {
       if (day.toLowerCase().includes(weekday)) {
         group.week[index] = publicSwim(times);
@@ -2107,7 +2125,10 @@ function parseOsmo($, source, today) {
   const updated = $("time[datetime]").filter((_, node) => /^Sidan senast ändrad:/iu.test(normal($(node).parent().text())))
     .first().attr("datetime")?.slice(0, 10);
   const hours = [group, laps];
-  if (!updated || !Number.isFinite(Date.parse(updated))) return { hours, exceptions };
+  if (!updated || !Number.isFinite(Date.parse(updated))) {
+    if (accordion.length) throw new Error("Missing Ösmo timetable edition");
+    return { hours, exceptions };
+  }
   const noticeText = "På söndag 13 december är simhallen stängd med anledning av den årliga simtävlingen Ösmo Race.";
   const raceDay = "2026-12-13";
   const exactPath = "/uppleva/se--gora/osmo-simhall";
@@ -2130,7 +2151,20 @@ function parseOsmo($, source, today) {
     addOverride(exceptions, group, date, publicSwim(times));
     addOverride(exceptions, laps, date, publicSwim(times, true));
   };
-  for (const { day, times } of split(lines($, holiday.next()))) {
+  const holidayBody = holiday.next(".sv-vertical.sv-layout.env-collapse");
+  const requireHoliday = !!accordion.length && today >= "2026-12-18" && today <= "2027-01-08";
+  const holidayRows = holidayBody.length ? holidayBody.find(".sv-text-portlet p").toArray().flatMap(p => lines($, $(p))) : lines($, holiday.next());
+  if (requireHoliday && (holiday.length !== 1 || holidayBody.length !== 1 || from !== "2026-12-21" || to !== "2027-01-08" ||
+      !holiday.closest(".sv-collapsible-content").length || updated < "2026-12-18" || updated > today)) {
+    throw new Error("Missing or changed Ösmo Christmas timetable");
+  }
+  for (const { day, times } of split(holidayRows)) {
+    if (requireHoliday) {
+      const rows = times.filter(row => !/^(?:Allmänheten|Motionssim)\s*[-–—]|^Vid angivet sista klockslag/iu.test(row));
+      if (!rows.length || rows.some(row => !/^Stängt$/iu.test(row) && !(/^Klockan\s+\d/iu.test(row) && clockRanges(row)?.length))) {
+        throw new Error("Incomplete Ösmo Christmas timetable: " + day);
+      }
+    }
     const dated = [...day.matchAll(/\b(\d{1,2})(?:\s+(januari|december))?\b/giu)];
     if (!dated.length && from && to && /^Lördagar och söndagar$/iu.test(day)) {
       for (let date = from; date <= to; date = addDays(date, 1)) {
@@ -2145,6 +2179,17 @@ function parseOsmo($, source, today) {
       const weekday = weekdays.indexOf(day.match(weekdayStart)?.[0].toLowerCase());
       if (weekday >= 0 && (new Date(date).getUTCDay() + 6) % 7 !== weekday) continue;
       addHoliday(date, times);
+    }
+  }
+  if (requireHoliday) {
+    const calendar = new Set(exceptions.filter(item => item.label === group.label).map(item => item.from));
+    for (let date = today > from ? today : from; date <= to; date = addDays(date, 1)) {
+      if (!calendar.has(date)) throw new Error("Missing Ösmo Christmas date: " + date);
+    }
+    const previousSwim = previousSection?.hours.find(h => h.label === group.label && h.source.url === source.url);
+    if (previousSwim && previousSwim.week.some((windows, day) => windows?.length && group.week[day]?.length === 0 &&
+        !weekly.some(block => block.day.toLowerCase().includes(weekdays[day]) && block.times.some(line => /^Stängt$/iu.test(line))))) {
+      throw new Error("Previously verified Ösmo swim day no longer explained");
     }
   }
   return { hours, exceptions, notices };
@@ -20447,7 +20492,7 @@ const parsers = {
   markKaskad: parseMarkKaskad,
   datedMarkarydIndoor: parseMarkarydIndoor,
   datedMarkarydOutdoor: parseMarkarydOutdoor,
-  osmo: (page, _venue, source, today) => parseOsmo(page, source, today),
+  osmo: (page, _venue, source, today, _companion, prior) => parseOsmo(page, source, today, prior),
   abybadetMolndal: parseAbybadetMolndal,
   streteredsbadet: parseStreteredsbadet,
   tranemoSimhall: parseTranemoSimhall,
