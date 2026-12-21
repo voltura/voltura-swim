@@ -129,6 +129,8 @@ test("facility pages carry hours, photo, directions, contact and structured data
   assert.match(full, /<table>[\s\S]*Monday[\s\S]*09:00–12:45[\s\S]*Sunday[\s\S]*Closed/);
   assert.match(full, /<img src="https:\/\/pool\.example\/photos\/pool-preview\.jpg" alt="The pool hall"/);
   assert.match(full, /property="og:image" content="https:\/\/pool\.example\/photos\/pool-preview\.jpg"/);
+  assert.match(full, /name="twitter:image:alt" content="The pool hall"/);
+  assert.match(full, /property="og:image:alt" content="The pool hall"/);
   assert.doesNotMatch(full, /og:image:width/);
   assert.match(full, /google\.com\/maps\/dir\/\?api=1&amp;destination=59\.33%2C18\.06/);
   assert.match(full, /tel:\+46700000000/);
@@ -149,7 +151,8 @@ test("facility pages carry hours, photo, directions, contact and structured data
   assert.doesNotMatch(bare, /<table>/);
   assert.doesNotMatch(bare, /<img /);
   assert.doesNotMatch(bare, /google\.com\/maps/);
-  assert.match(bare, /property="og:image" content="https:\/\/swim\.voltura\.se\/social\.png"/);
+  assert.match(bare, /property="og:image" content="https:\/\/swim\.voltura\.se\/social\.png\?v=nordics"/);
+  assert.match(bare, /property="og:image:alt" content="[^"]*across the Nordics/);
   assert.match(bare, /og:image:width/);
   const bareJsonLd = JSON.parse(bare.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.equal(bareJsonLd["@type"], "SportsActivityLocation");
@@ -214,6 +217,6 @@ test("preview pages preserve the configured default sharing image", async t => {
     base: "/", site, catalogue: { facilities: [], generatedAt: now.toISOString() }, production: false, createRevision: () => "test-revision", now,
   });
   const doc = await readFile(join(dist, "counties/index.html"), "utf8");
-  assert.match(doc, /property="og:image" content="https:\/\/preview\.example\/social\.png"/);
-  assert.match(doc, /name="twitter:image" content="https:\/\/preview\.example\/social\.png"/);
+  assert.match(doc, /property="og:image" content="https:\/\/preview\.example\/social\.png\?v=nordics"/);
+  assert.match(doc, /name="twitter:image" content="https:\/\/preview\.example\/social\.png\?v=nordics"/);
 });

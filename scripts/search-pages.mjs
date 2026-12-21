@@ -159,9 +159,11 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
         .replace("<title>Voltura Swim</title>", () => `<title>${pageTitle}</title>`)
         .replace('property="og:title" content="Voltura Swim"', () => `property="og:title" content="${pageTitle}"`)
         .replace(/((?:name|property)="(?:description|og:description)" content=")[^"]+/gu, (_match, prefix) => prefix + html(description))
-        .replace(/(property="og:image" content=")[^"]+/u, (_match, prefix) => image ? prefix + href(image.url) : _match)
-        .replace(/(name="twitter:image" content=")[^"]+/u, (_match, prefix) => image ? prefix + href(image.url) : _match)
-        .replace(/(property="og:image:alt" content=")[^"]+/u, (_match, prefix) => prefix + html(image?.alt ?? `Voltura Swim. ${words.home}.`))
+        .replace(/((?:property="og|name="twitter):image" content=")[^"]+/gu, (match, prefix) => image ? prefix + href(image.url) : match)
+        .replace(/((?:property="og|name="twitter):image:alt" content=")[^"]+/gu, (match, prefix) => {
+          if (image) return prefix + html(image.alt);
+          return swedish ? prefix + "Voltura Swim. Bad, öppettider och vägbeskrivningar i hela Norden." : match;
+        })
         .replace(/\n[ ]*<meta property="og:image:(?:width|height)" content="[^"]+">/gu, image ? "" : "$&")
         .replaceAll(site + '/"', html(location) + '"')
         .replace("</head>", () => `  ${structuredDataScript}${alternateLinks.join("\n    ")}\n  </head>`)

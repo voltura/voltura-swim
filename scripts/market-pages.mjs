@@ -18,11 +18,13 @@ export async function publishMarketPages({ dist, template, base, site, revision,
   const publish = async ({ path, locale = "en", title, description = title, body, alternates, canonicalPath = path, index = true }) => {
     const url = site + "/" + canonicalPath;
     const fullTitle = e(`${title} · Voltura Swim`);
-    const markup = template
+    // The country chooser keeps the site-wide sharing copy from index.html.
+    const pageTemplate = path ? template
       .replace('<html lang="en"', `<html lang="${locale}"`)
       .replace("<title>Voltura Swim</title>", () => `<title>${fullTitle}</title>`)
       .replace('property="og:title" content="Voltura Swim"', () => `property="og:title" content="${fullTitle}"`)
-      .replace(/((?:name|property)="(?:description|og:description)" content=")[^"]+/gu, (_match, prefix) => prefix + e(description))
+      .replace(/((?:name|property)="(?:description|og:description)" content=")[^"]+/gu, (_match, prefix) => prefix + e(description)) : template;
+    const markup = pageTemplate
       .replaceAll(site + '/"', e(url) + '"')
       .replace("</head>", () => `${index ? "" : '<meta name="robots" content="noindex">'}
         ${production && !path ? '<meta name="google-site-verification" content="IgaWcUJSeCeBDPc2B6g16qNweuWu149sjShGiNw_Cks">' : ""}

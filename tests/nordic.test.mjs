@@ -139,6 +139,11 @@ test("market guides have unique canonicals and only published pages have hreflan
       catalogues: [{ market: "ax", snapshot: ax, pilot: false }, { market: "is", snapshot: is, pilot: true }] });
     const read = path => readFile(new URL(path + "index.html", dist), "utf8");
     const chooser = await read("");
+    assert.match(chooser, /property="og:title" content="Voltura Swim"/u);
+    assert.match(chooser, /property="og:description" content="[^"]*across the Nordics/u);
+    assert.match(chooser, /property="og:image:alt" content="[^"]*across the Nordics/u);
+    assert.match(chooser, /name="twitter:image:alt" content="[^"]*across the Nordics/u);
+    assert.match(chooser, /<h1>Choose a country or region<\/h1>/u);
     assert.match(chooser, /href="\/se\/"[^]*?class="coverage-count">1 listed pool</u);
     assert.match(chooser, new RegExp(`href="/ax/"[^]*?class="coverage-count">${ax.facilities.length} listed pools<`, "u"));
     assert(!chooser.includes('href="/is/"'));
