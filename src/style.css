@@ -600,7 +600,7 @@ legend { padding:0; font-weight:680; }
 .today-line .interval { font-weight:650; }
 .button:is(.directions, #suggest-market) { border-color:var(--accent); color:var(--accent-strong); }
 .button.directions { width:100%; min-height:42px; padding:7px 9px; }
-.button:is(.directions, #suggest-market, [data-action="coverage-location"], [data-action="share"], .detail-links a):not(:disabled, [aria-disabled="true"]):is(:hover, :focus-visible) {
+.button:is(.directions, #suggest-market, [data-action="coverage-location"], [data-action="share"], .detail-links a, .photo-nav > button):not(:disabled, [aria-disabled="true"]):is(:hover, :focus-visible) {
   background-color:var(--tint);
 }
 .muted, .footer { color:var(--subtle); }
