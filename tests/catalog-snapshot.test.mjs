@@ -96,3 +96,20 @@ test("the firsthand hot tub correction applies only to Saltsjöqvarn, including 
     assert.deepEqual(facilityAmenity(other, "hotTub"), { available: null });
   }
 });
+
+test("the reviewed Saltsjöqvarn pool correction survives stale snapshots and stays venue-scoped", () => {
+  const facility = structuredClone(checkedIn.facilities.find(item => item.id === "vana-spa-saltsjoqvarn"));
+  const [section] = facility.sections;
+  const remaining = section.pools.filter(pool => pool.name !== "Kallbad");
+  assert.ok(remaining.some(pool => pool.name === "Inomhuspool"));
+  section.pools = [...remaining, { name: "Kallbad", kind: "leisure" }];
+  const other = structuredClone(facility);
+  other.sections[0].id = "other-spa";
+  const before = structuredClone(other);
+  for (let i = 0; i < 2; i++) {
+    applyReviewedAbsences([facility, other]);
+    assert.deepEqual(section.pools, remaining);
+    assert.deepEqual(other, before);
+    assert.deepEqual(facilityAmenity(facility, "hotTub"), { available: false });
+  }
+});

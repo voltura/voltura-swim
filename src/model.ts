@@ -153,12 +153,14 @@ export type Catalog = {
 // A firsthand negative is distinct from silence on an operator page. Apply it
 // to the same section in fresh imports and in older cached catalogues.
 export function applyReviewedAbsences(facilities: Facility[]) {
-  for (const { sectionId, amenity } of reviewedAbsences) {
+  for (const { sectionId, amenity, poolName } of reviewedAbsences) {
     const key = amenityKeys.find(item => item === amenity);
-    if (!key) throw new Error("Unknown reviewed amenity: " + amenity);
+    if (!poolName && !key) throw new Error("Unknown reviewed amenity: " + amenity);
     for (const facility of facilities) {
       const section = facility.sections.find(item => item.id === sectionId);
-      if (section) section.amenities[key] = { available: false };
+      if (!section) continue;
+      if (poolName) section.pools = section.pools.filter(pool => pool.name !== poolName);
+      else if (key) section.amenities[key] = { available: false };
     }
   }
 }

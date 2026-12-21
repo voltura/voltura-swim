@@ -4,5 +4,11 @@
     "amenity": "hotTub",
     "evidence": "Firsthand visitor confirmation",
     "confirmedOn": "2026-12-20"
+  },
+  {
+    "sectionId": "vana-spa-saltsjoqvarn",
+    "poolName": "Kallbad",
+    "evidence": "Visitor correction, consistent with the operator’s spa facilities list",
+    "confirmedOn": "2026-12-21"
   }
 ]
