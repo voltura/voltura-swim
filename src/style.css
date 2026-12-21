@@ -444,6 +444,8 @@ legend { padding:0; font-weight:680; }
 .chip:hover { border-color:var(--accent); }
 .clear { text-decoration:underline; text-underline-offset:3px; }
 .cards { display:grid; gap:12px; }
+/* Offscreen cards can retain their old intrinsic width after a resize. */
+#filtered-cards { grid-template-columns:minmax(0, 1fr); }
 .cards.compact-list { gap:6px; }
 @media (pointer:fine) {
   #filtered-cards > .card:nth-child(n+5) {
@@ -881,8 +883,37 @@ details > summary { cursor:pointer; font-weight:720; padding:9px 0; }
 .class-sessions li { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline; gap:10px; padding:9px 0; border-top:1px solid var(--line); }
 .class-sessions li > span { color:var(--subtle); font-variant-numeric:tabular-nums; }
 .footer { max-width:1120px; margin:0 auto; padding:8px 26px max(16px,env(safe-area-inset-bottom)); border-top:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 20px; font-size:.87rem; }
-.footer div { display:flex; flex-wrap:wrap; align-items:center; gap:0 15px; }
-.footer a { padding-block:12px; color:var(--subtle); }
+.footer div { display:flex; flex-wrap:wrap; align-items:center; gap:0 2px; margin-inline:-7px; }
+.footer a { display:inline-flex; align-items:center; min-height:44px; padding:7px; border-radius:8px; color:var(--subtle); }
+.footer :is(a, button):is(:hover, :focus-visible) {
+  background:linear-gradient(90deg, color-mix(in srgb, var(--accent) 18%, var(--tint)), transparent);
+  text-decoration:underline;
+  text-underline-offset:.18em;
+}
+@media (forced-colors: none) {
+  /* Anchor the panorama to the document end, behind the centred footer. */
+  #app { position:relative; }
+  .footer::before {
+    content:"";
+    position:absolute;
+    inset:auto 0 0;
+    height:clamp(170px, 33.33vw, 820px);
+    z-index:-1;
+    pointer-events:none;
+    background:var(--accent) url("./assets/poolside.webp") center bottom / cover no-repeat;
+    background-blend-mode:luminosity;
+    mask-image:linear-gradient(transparent 15%, #0009 48%, #000 73%, #0006 100%);
+    opacity:.21;
+  }
+  :root[data-mode="dark"] .footer::before {
+    background-color:var(--tint);
+    background-blend-mode:overlay;
+    opacity:.72;
+  }
+  @media (max-width:510px) {
+    .footer::before { background-position:right bottom; }
+  }
+}
 .toast { z-index:5; border-radius:9px; position:fixed; bottom:max(20px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); background:var(--accent-strong); color:var(--on-accent); padding:11px 16px; box-shadow:var(--shadow); max-width:90vw; pointer-events:none; }
 .toast:empty { padding:0; box-shadow:none; }
 dialog { padding:0; color:var(--ink); background:var(--surface); width:min(520px,calc(100% - 26px)); max-height:88dvh; border:1px solid var(--edge); border-radius:13px; box-shadow:var(--shadow); }
