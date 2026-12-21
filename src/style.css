@@ -121,6 +121,10 @@ dialog { --scroll-track: var(--surface); }
 body { margin: 0; min-width: 280px; min-height: 100vh; }
 button, select, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
+button, .button, [role="button"], select {
+  -webkit-user-select:none;
+  user-select:none;
+}
 button:disabled { cursor: default; opacity: .6; }
 a { color: var(--accent-strong); text-underline-offset: .18em; overflow-wrap: anywhere; }
 button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, .leaflet-shell:focus-visible {
@@ -214,7 +218,10 @@ h1,h2,h3,h4,p { margin: 0; }
 .tabs button { flex:1; justify-content:center; border:0; border-radius:0; }
 .tabs button:first-child { border-radius:8px 0 0 8px; }
 .tabs button:last-child { border-radius:0 8px 8px 0; }
-.tabs button[aria-pressed="false"]:hover { background:var(--tint); }
+:is(.tabs button, .density-toggle, .quick-filters button, .nearest-sort,
+  .result-bar select, select[name="coverage-sort"], select[name="guide-sort"]):enabled:not([aria-pressed="true"]):is(:hover, :focus-visible) {
+  background-color:var(--tint);
+}
 .view-switch button { min-width:96px; }
 .button.density-toggle { color:var(--accent-strong); }
 .button.density-toggle[aria-pressed="true"] { background:var(--accent-strong); border-color:var(--accent-strong); color:var(--on-accent); }
@@ -594,7 +601,9 @@ legend { padding:0; font-weight:680; }
 .today-line .interval { font-weight:650; }
 .button:is(.directions, #suggest-market) { border-color:var(--accent); color:var(--accent-strong); }
 .button.directions { width:100%; min-height:42px; padding:7px 9px; }
-.button:is(.directions, #suggest-market):hover { background:var(--tint); }
+.button:is(.directions, #suggest-market, [data-action="coverage-location"], [data-action="share"], .detail-links a):not(:disabled, [aria-disabled="true"]):is(:hover, :focus-visible) {
+  background-color:var(--tint);
+}
 .muted, .footer { color:var(--subtle); }
 .empty { display:grid; gap:11px; padding:24px; background:var(--surface); border:1px solid var(--edge); border-radius:12px; justify-items:start; }
 .empty-message { display:flex; align-items:flex-start; gap:9px; font-size:1.1rem; line-height:1.4; font-weight:680; }
@@ -639,7 +648,7 @@ dialog.map-surface.is-fullscreen { position:fixed; inset:0; height:100dvh; borde
 .leaflet-shell .leaflet-control-zoom a:focus-visible { outline-offset:-3px; }
 .leaflet-shell .leaflet-control-zoom .leaflet-disabled { opacity:.55; }
 button:is(.fullscreen-toggle, .map-location-toggle) { display:grid; place-items:center; width:44px; height:44px; padding:0; background:var(--surface); color:var(--accent-strong); border:1px solid var(--ui-outline-color); border-radius:10px; box-shadow:var(--panel-shadow); }
-button:is(.fullscreen-toggle, .map-location-toggle):hover { background:var(--tint); }
+button:is(.fullscreen-toggle, .map-location-toggle):is(:hover, :focus-visible) { background:var(--tint); }
 .map-location-control { display:flex; align-items:flex-end; gap:7px; }
 .leaflet-shell .leaflet-bottom .map-location-detail { flex-direction:column-reverse; align-items:flex-start; margin-bottom:26px; }
 .map-location-detail .map-location-toggle { display:flex; justify-content:center; gap:6px; width:auto; padding-inline:10px;
@@ -694,7 +703,7 @@ button:is(.fullscreen-toggle, .map-location-toggle):hover { background:var(--tin
 .nearby-pools { margin-block-start:24px; }
 .nearby-pools > h2 { font-size:1.15rem; margin-block-end:9px; }
 .nearby-locations { display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; margin-block-end:10px; color:var(--subtle); }
-.nearby-locations a { display:inline-flex; align-items:center; gap:6px; }
+.nearby-locations a { display:inline-flex; align-items:center; gap:6px; min-height:36px; }
 .nearby-locations img { width:18px; height:22px; flex:none; object-fit:contain; }
 .nearby-pools > .cards { grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:8px; }
 .detail-tools, .detail-action, .panel-title { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:9px; }
@@ -885,10 +894,23 @@ details > summary { cursor:pointer; font-weight:720; padding:9px 0; }
 .footer { max-width:1120px; margin:0 auto; padding:8px 26px max(16px,env(safe-area-inset-bottom)); border-top:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 20px; font-size:.87rem; }
 .footer div { display:flex; flex-wrap:wrap; align-items:center; gap:0 2px; margin-inline:-7px; }
 .footer a { display:inline-flex; align-items:center; min-height:44px; padding:7px; border-radius:8px; color:var(--subtle); }
-.footer :is(a, button):is(:hover, :focus-visible) {
-  background:linear-gradient(90deg, color-mix(in srgb, var(--accent) 18%, var(--tint)), transparent);
-  text-decoration:underline;
-  text-underline-offset:.18em;
+/* Reserve the highlight inset at rest so wrapped links never shift on hover. */
+.footer :is(a, button), a.market-switch, a.back, .panel a[target="_blank"]:not(.button),
+:is(.coverage-note, .coverage-nav, .coverage-explainer, .nearby-locations,
+  .long-course-links, .card-source-links, .recovery-pools, .photo-links, .privacy-copy,
+  .links, .contact-list, .alternative) a {
+  &:not(.footer *, .market-switch) {
+    padding-inline:4px;
+    margin-inline:-4px;
+    -webkit-box-decoration-break:clone;
+    box-decoration-break:clone;
+  }
+  &:is(:hover, :focus-visible) {
+    border-radius:7px;
+    background:linear-gradient(90deg, color-mix(in srgb, var(--accent) 18%, var(--tint)), transparent);
+    text-decoration:underline;
+    text-underline-offset:.18em;
+  }
 }
 @media (forced-colors: none) {
   /* Anchor the panorama to the document end, behind the centred footer. */
