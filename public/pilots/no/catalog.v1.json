@@ -27873,6 +27873,34 @@
               "publisher": "Oslo kommune",
               "caption": "Simbassäng",
               "cover": true
+            },
+            {
+              "url": "https://www.oslo.kommune.no/get-image/765822/16-9_800/0/0/175aa7a543baab5564a3a2e36a46d8d7b82c41ee65331f859b43328e3ceea1c2",
+              "source": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/toyenbadet/",
+              "publisher": "Tove Lauluten / Oslobygg KF",
+              "caption": "Hovedbassenget",
+              "cover": false
+            },
+            {
+              "url": "https://www.oslo.kommune.no/get-image/765824/16-9_800/0/0/10deca286e27523e29eadc6acf5b6a799b84f91e75d614acad128828e107e2aa",
+              "source": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/toyenbadet/",
+              "publisher": "Bymiljøetaten / Oslo kommune",
+              "caption": "Utendørsbassengene",
+              "cover": false
+            },
+            {
+              "url": "https://www.oslo.kommune.no/get-image/765825/16-9_800/0/0/58647bfc790c5cfc4142a81ad54dec5aeddbdb92982e5f85127d8d83567647a8",
+              "source": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/toyenbadet/",
+              "publisher": "Bymiljøetaten / Oslo kommune",
+              "caption": "Utendørs vannsklie",
+              "cover": false
+            },
+            {
+              "url": "https://www.oslo.kommune.no/get-image/765826/16-9_800/0/0/9629a0a36c5be2b56c43ec80eaf87575e11262d17e4ad5ea0e05094bca224191",
+              "source": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/toyenbadet/",
+              "publisher": "Tove Lauluten / Oslobygg KF",
+              "caption": "Den oransje garderoben",
+              "cover": false
             }
           ],
           "admission": [
