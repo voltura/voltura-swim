@@ -458,9 +458,13 @@ function shell(content: string) {
     </div>
   </div></header>
   <main id="main" class="page" tabindex="-1">${content}</main>
-  <footer class="footer"><div>${chooser ? (isStatistics() ? "" : `<a data-chooser-view href="${marketChooser()}&amp;view=statistics">${tHtml("poolStatistics")}</a>`) : `<a href="${coveragePath("counties")}">${tHtml("browseCounties")}</a><a href="${coveragePath("statistics")}">${tHtml("poolStatistics")}</a>`}${translatedLink}<a href="https://voltura.se/" target="_blank" rel="noopener">Voltura.se</a><a href="https://ko-fi.com/voltura" target="_blank" rel="noopener">Ko-fi</a>${chooser ? "" : `<button type="button" class="text-button" data-action="report">${tHtml("reportMissing")}</button>`}${privacyLink()}</div>
+  <footer class="footer"><div>${chooser ? (isStatistics() ? "" : `<a data-chooser-view href="${marketChooser()}&amp;view=statistics">${tHtml("poolStatistics")}</a>`) : `<a href="${coveragePath("counties")}">${tHtml("browseCounties")}</a><a href="${coveragePath("statistics")}">${tHtml("poolStatistics")}</a>`}${translatedLink}<a href="https://voltura.se/" target="_blank" rel="noopener">Voltura.se</a><a href="https://ko-fi.com/voltura" target="_blank" rel="noopener">Ko-fi</a>${privacyLink()}</div>
+    <div class="footer-actions">
+      ${chooser ? "" : `<button type="button" class="text-button" data-action="report">${icon("addPlace", 17)}${tHtml("reportMissing")}</button>`}
+      ${isInstalled() ? "" : `<button type="button" class="text-button" data-action="install">${icon("download", 17)}${tHtml("install")}</button>`}
+    </div>
     ${chooser || isArmsCreditsPage() ? "" : `<p id="catalogue-age">${e(catalogueAge())}</p>`}
-    ${isInstalled() ? "" : `<button class="text-button" data-action="install">${tHtml("install")}</button>`}</footer>
+  </footer>
   <div role="status" class="toast"></div>`;
 }
 

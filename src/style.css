@@ -733,8 +733,8 @@ button:is(.fullscreen-toggle, .map-location-toggle):is(:hover, :focus-visible) {
 .detail-links .spa-link { grid-column:1 / -1; }
 .alternative { background:var(--tint); border:1px solid var(--edge); padding:11px; border-radius:8px; margin:12px 0; }
 .alternative a { margin-inline-start:6px; font-weight:750; }
-.correction-trigger { display:inline-flex; align-items:center; gap:7px; padding-inline:11px; background:var(--tint); text-align:start; }
-@media (hover:hover) { .correction-trigger:hover { background:color-mix(in srgb, var(--tint) 88%, var(--accent)); } }
+:is(.correction-trigger, .footer-actions button) { display:inline-flex; align-items:center; gap:7px; padding-inline:11px; background:var(--tint); text-align:start; }
+@media (hover:hover) { :is(.correction-trigger, .footer-actions button):hover { background:color-mix(in srgb, var(--tint) 88%, var(--accent)); } }
 .detail-tabs { margin:14px 0; }
 .detail-tabs button { min-height:44px; min-width:0; }
 .detail-tabs button span { min-width:0; overflow-wrap:anywhere; }
@@ -892,10 +892,12 @@ details > summary { cursor:pointer; font-weight:720; padding:9px 0; }
 .class-sessions li { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline; gap:10px; padding:9px 0; border-top:1px solid var(--line); }
 .class-sessions li > span { color:var(--subtle); font-variant-numeric:tabular-nums; }
 .footer { max-width:1120px; margin:0 auto; padding:8px 26px max(16px,env(safe-area-inset-bottom)); border-top:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 20px; font-size:.87rem; }
-.footer div { display:flex; flex-wrap:wrap; align-items:center; gap:0 2px; margin-inline:-7px; }
+.footer .footer-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.footer .footer-actions:not(:has(button)) { display:none; }
+.footer div:first-child { display:flex; flex-wrap:wrap; align-items:center; gap:0 2px; margin-inline:-7px; }
 .footer a { display:inline-flex; align-items:center; min-height:44px; padding:7px; border-radius:8px; color:var(--subtle); }
 /* Reserve the highlight inset at rest so wrapped links never shift on hover. */
-.footer :is(a, button), a.market-switch, a.back, .panel a[target="_blank"]:not(.button),
+.footer :is(a, .info-link), a.market-switch, a.back, .panel a[target="_blank"]:not(.button),
 :is(.coverage-note, .coverage-nav, .coverage-explainer, .nearby-locations,
   .long-course-links, .card-source-links, .recovery-pools, .photo-links, .privacy-copy,
   .links, .contact-list, .alternative) a {

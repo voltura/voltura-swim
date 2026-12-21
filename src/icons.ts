@@ -5,6 +5,7 @@ const marks = {
   colorModeLight: '<circle cx="12" cy="12" r="9" fill="#f2f8f8"/>',
   colorModeDark: '<circle cx="12" cy="12" r="9" fill="#122c36"/>',
   map: '<path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+  addPlace: '<path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0ZM9 10h6m-3-3v6"/>',
   district: '<path d="M3 21h18M5 21V10h5v11m0 0V4h5v17m0 0v-8h4v8M7 13h.01m0 3h.01m5-9h.01m0 4h.01m0 4h.01m5 1h.01"/>',
   list: '<path d="M4 6h16M4 12h16M4 18h16"/>',
   grip: '<path d="M9 5h.01m6 0h.01M9 12h.01m6 0h.01M9 19h.01m6 0h.01" stroke-width="3"/>',
