@@ -218,7 +218,7 @@ h1,h2,h3,h4,p { margin: 0; }
 .tabs button { flex:1; justify-content:center; border:0; border-radius:0; }
 .tabs button:first-child { border-radius:8px 0 0 8px; }
 .tabs button:last-child { border-radius:0 8px 8px 0; }
-:is(.tabs button, .density-toggle, .quick-filters button, .nearest-sort,
+:is(.tabs button, .density-toggle, .quick-filters button, .nearest-sort, .settings-fields .button,
   .result-bar select, select[name="coverage-sort"], select[name="guide-sort"]):enabled:not([aria-pressed="true"]):is(:hover, :focus-visible) {
   background-color:var(--tint);
 }
@@ -896,12 +896,13 @@ details > summary { cursor:pointer; font-weight:720; padding:9px 0; }
 .footer div:first-child { display:flex; flex-wrap:wrap; align-items:center; gap:0 2px; margin-inline:-7px; }
 .footer a { display:inline-flex; align-items:center; min-height:44px; padding:7px; border-radius:8px; color:var(--subtle); }
 /* Reserve the highlight inset at rest so wrapped links never shift on hover. */
-.footer :is(a, .info-link), a.market-switch, a.back, a.notice-link, a.compact-warning,
+.footer :is(a, .info-link), .settings-links .info-link, [data-install-settings] > summary,
+a.market-switch, a.back, a.notice-link, a.compact-warning,
 .panel a[target="_blank"]:not(.button),
 :is(.coverage-note, .coverage-nav, .coverage-explainer, .nearby-locations,
   .long-course-links, .card-source-links, .recovery-pools, .photo-links, .privacy-copy,
   .links, .contact-list, .alternative) a {
-  &:not(.footer *, .market-switch, .compact-warning) {
+  &:not(.footer *, .info-link, summary, .market-switch, .compact-warning) {
     padding-inline:4px;
     margin-inline:-4px;
     -webkit-box-decoration-break:clone;
@@ -910,8 +911,10 @@ details > summary { cursor:pointer; font-weight:720; padding:9px 0; }
   &:is(:hover, :focus-visible) {
     border-radius:7px;
     background:linear-gradient(90deg, color-mix(in srgb, var(--accent) 18%, var(--tint)), transparent);
-    text-decoration:underline;
-    text-underline-offset:.18em;
+    &:not(summary) {
+      text-decoration:underline;
+      text-underline-offset:.18em;
+    }
   }
 }
 @media (forced-colors: none) {
@@ -998,6 +1001,7 @@ dialog::backdrop { background:#0a1e2bb0; }
   .directory-picker-choices { max-height:min(37dvh, 24rem); }
 }
 .settings-fields details { border-top:1px solid var(--line); }
+[data-install-settings] > summary { padding-inline:7px; user-select:none; -webkit-user-select:none; }
 .settings-links { display:flex; flex-wrap:wrap; column-gap:8px; }
 .settings-fields :is(.settings-action-label, .info-link) { display:inline-flex; align-items:center; gap:8px; }
 .settings-action-label { vertical-align:middle; }
