@@ -1001,13 +1001,50 @@ function parseHebySwimWeek(rows) {
   return week;
 }
 
+function hebyChristmas($, today, swimming) {
+  // The dates and weekday labels identify this undated holiday edition.
+  const from = "2026-12-21", to = "2027-01-10";
+  if (today < "2026-12-14" || today > to) return [];
+  const title = $("main h2").filter((_, node) =>
+    /^Öppettider simhall jul och nyår$/iu.test(normal($(node).text())));
+  if (title.length !== 1) throw new Error("Missing or ambiguous Heby Arena holiday swim edition");
+  const rows = lines($, title.next(".sv-text-portlet").find("p"));
+  if (rows.length !== 21) throw new Error("Incomplete Heby Arena holiday swim edition");
+  return rows.map((row, i) => {
+    const date = addDays(from, i);
+    const m = row.match(/^(\p{L}+):?\s+(\d{1,2})\s+(december|decemer|januari)(?:\s+(?:JULAFTON|JULDAGEN|ANNANDAGEN|NYÅRSAFTON|NYÅRSDAGEN))?\s*:\s*(.+)$/iu);
+    if (!m || m[1].toLowerCase() !== weekdays[weekday(date)] || Number(m[2]) !== Number(date.slice(-2)) ||
+      (m[3].toLowerCase() === "januari" ? date.slice(5, 7) !== "01" : date.slice(5, 7) !== "12") ||
+      (m[3].toLowerCase() === "decemer" && date !== "2026-12-24")) {
+      throw new Error("Unrecognized Heby Arena holiday swim date: " + row);
+    }
+    const result = { from: date, to: date, label: swimming.label, kind: swimming.kind, intervals: [] };
+    if (/^stängt$/iu.test(m[4])) return result;
+
+    // December 29's identical closing time is printed correctly in the adult session.
+    const times = date === "2026-12-29"
+      ? m[4].replace(/^11\.00-20-30 \(Vuxensim 19\.00-20\.30\)$/u, "11.00-20.30 (Vuxensim 19.00-20.30)")
+      : m[4];
+    const parts = times.match(/^(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})(?:\s*\((Vuxensim|Morgonbad)\s+(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})\))?$/iu);
+    if (!parts) throw new Error("Unrecognized Heby Arena holiday swim hours: " + row);
+    const [regular] = clockRanges(parts[1]);
+    const [extra] = parts[3] ? clockRanges(parts[3]) : [];
+    if (!extra) result.intervals.push(regular);
+    else if (/^vuxensim$/iu.test(parts[2]) && extra.end === regular.end && extra.start > regular.start) {
+      result.intervals.push({ ...regular, end: extra.start }, { ...extra, restricted: true, note: "Vuxensim 18+" });
+    } else if (/^morgonbad$/iu.test(parts[2]) && extra.end <= regular.start) result.intervals.push(extra, regular);
+    else throw new Error("Conflicting Heby Arena holiday swim sessions: " + row);
+    return result;
+  });
+}
+
 function parseHebyArena($, _venue, source, today) {
   const regular = heading($, "^Ordinarie öppettider$");
   const block = regular.next("h3").filter((_, node) => /^Simhall$/iu.test(normal($(node).text()))).next("p");
   const rows = lines($, block);
   const swimming = makeGroup({ label: "Simhall", kind: "swim" }, parseHebySwimWeek(rows), source);
   const hours = [swimming];
-  const exceptions = [];
+  const exceptions = hebyChristmas($, today, swimming);
   const sunday = rows.find(row => /^söndag\b/iu.test(row));
   const monthlyBreak = sunday?.match(/\bgäller ej under\s+([\p{L}]+)\s*[-–]\s*([\p{L}]+)/iu);
   if (monthlyBreak) {
