@@ -123,7 +123,7 @@ export function bindFavoriteReorder(list: HTMLElement, changed: (ids: string[]) 
   list.addEventListener("keydown", event => {
     const handle = (event.target as Element).closest(".favorite-grip");
     const card = handle?.closest<HTMLElement>("[data-facility]");
-    if (!card || !["ArrowUp", "ArrowDown"].includes(event.key) || event.ctrlKey || event.metaKey) return;
+    if (!card || !["ArrowUp", "ArrowDown"].includes(event.key) || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     event.preventDefault();
     const items = cards();
     const from = items.indexOf(card);

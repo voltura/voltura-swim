@@ -489,7 +489,7 @@ legend { padding:0; font-weight:680; }
 .card-title { display:flex; align-items:flex-start; justify-content:space-between; gap:4px; }
 .card-title h2 { flex:1; min-width:0; overflow-wrap:anywhere; }
 .favorite-button { position:relative; z-index:2; display:grid; place-items:center; flex:none; width:44px; height:44px; border:0; border-radius:8px; background:transparent; color:var(--accent-strong); }
-.card-title :is(.favorite-button, .favorite-grip) { margin-block:-6px; }
+.card-title :is(.favorite-button, .favorite-grip) { margin-block:-6px; scroll-margin-block:8px; }
 .favorite-grip { position:relative; z-index:2; display:grid; place-items:center; flex:none; width:44px; height:44px; padding:0; cursor:grab; touch-action:none; user-select:none; -webkit-touch-callout:none; }
 .favorite-grip:active { cursor:grabbing; }
 .favorite-cards:has(.favorite-reorder-slot) { overflow-anchor:none; }

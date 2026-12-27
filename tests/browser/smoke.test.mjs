@@ -2316,3 +2316,174 @@ test("keyboard map keeps the focused title when its cover fails after opening", 
   await cover.waitFor({ state: "detached" });
   assert.equal(await title.evaluate(node => node === document.activeElement), true);
 });
+
+async function favoritesPage(t) {
+  const page = await openPage(t, { viewport: { width: 390, height: 592 } });
+  const { facilities } = JSON.parse(await readFile(catalogueFile, "utf8"));
+  const ids = facilities.slice(0, 7).map(f => f.id);
+  await page.addInitScript(ids => localStorage.setItem("voltura-swim-favorites", JSON.stringify(ids)), ids);
+  await openDirectory(page);
+  await page.locator("#favorite-cards .favorite-grip").first().waitFor();
+  return { page, ids };
+}
+
+test("pinned cards ignore modified arrow shortcuts", async t => {
+  const { page, ids } = await favoritesPage(t);
+  await page.locator("#favorite-cards .favorite-grip").first().press("Alt+ArrowDown");
+  assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem("voltura-swim-favorites"))), ids);
+});
+
+test("pinned cards keep the reordered keyboard grip on the screen", async t => {
+  const { page, ids } = await favoritesPage(t);
+  const grip = page.locator(`#favorite-cards [data-facility="${ids[0]}"] .favorite-grip`);
+  await grip.focus();
+  for (let i = 0; i < 4; i++) await page.keyboard.press("ArrowDown");
+  assert.equal(await grip.evaluate(el => el === document.activeElement), true);
+  assert.equal(await grip.evaluate(el => el.getBoundingClientRect().bottom <= innerHeight && el.getBoundingClientRect().top >= 0), true);
+  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("voltura-swim-favorites"))[4]), ids[0]);
+});
+
+test("pinned cards return keyboard focus to a visible heart after pinning from lower in the list", async t => {
+  const { page } = await favoritesPage(t);
+  const heart = page.locator("#filtered-cards .favorite-button").nth(9);
+  const card = await heart.evaluate(el => el.closest("[data-facility]").dataset.facility);
+  await heart.focus();
+  await page.keyboard.press("Enter");
+  const pinned = page.locator(`#favorite-cards [data-facility="${card}"] .favorite-button`);
+  assert.equal(await pinned.evaluate(el => el === document.activeElement), true);
+  assert.equal(await pinned.evaluate(el => el.getBoundingClientRect().top >= 0 && el.getBoundingClientRect().bottom <= innerHeight), true);
+});
+
+test("pinned cards keep focus when another tab removes the last favorite", async t => {
+  const { page } = await favoritesPage(t);
+  const other = await page.context().newPage();
+  await other.goto(origin + "/?choose=1");
+  await page.locator(".favorites-toggle").focus();
+  await other.evaluate(() => localStorage.removeItem("voltura-swim-favorites"));
+  await page.locator(".favorites").waitFor({ state: "detached" });
+  assert.equal(await page.evaluate(() => document.activeElement.id), "result-count");
+});
+
+test("results menu stays reachable on a narrower screen", async t => {
+  const page = await openPage(t);
+  await openDirectory(page);
+  await page.locator("#more-results-toggle").click();
+  const menu = page.locator("#more-results-menu");
+  await menu.waitFor();
+  await page.setViewportSize({ width: 350, height: 650 });
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+  assert.equal(await menu.evaluate(el => {
+    const rect = el.getBoundingClientRect();
+    return el.hidden ? document.activeElement.id === "more-results-toggle" :
+      rect.left >= 0 && rect.top >= 0 && rect.right <= innerWidth && rect.bottom <= innerHeight;
+  }), true);
+});
+
+test("results menu closes when the paging controls scroll out of sight", async t => {
+  const page = await openPage(t);
+  await openDirectory(page);
+  await page.locator("#more-results-toggle").click();
+  const menu = page.locator("#more-results-menu");
+  await menu.waitFor();
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  await page.waitForFunction(() => window.scrollY === 0);
+  await menu.waitFor({ state: "hidden", timeout: 1500 });
+  assert.equal(await page.locator("#more-results-toggle").getAttribute("aria-expanded"), "false");
+});
+
+test("correction dialog rejects links with user information before submission", async t => {
+  const page = await openPage(t);
+  await page.goto(origin + "/bad/" + poolId + "/");
+  await page.locator('[data-action="suggest-correction"]').click();
+  const url = page.locator('#pool-report [name="website"]');
+  await url.fill("https://visitor@example.org/pool");
+  assert.equal(await url.evaluate(el => el.checkValidity()), false);
+  await url.fill("https://example.org/pools/@Stockholm");
+  assert.equal(await url.evaluate(el => el.checkValidity()), true);
+});
+
+test("correction dialog announces a failed submission at the visible retry action", async t => {
+  const page = await openPage(t, { viewport: { width: 350, height: 525 } });
+  await page.context().route(reportUrl, route => reply(route, { ok: false }, 503));
+  await page.goto(origin + "/bad/" + poolId + "/");
+  await page.locator('[data-action="suggest-correction"]').click();
+  const form = page.locator("#pool-report");
+  await form.locator("textarea").fill("Revised hours");
+  await form.locator('[type="submit"]').press("Enter");
+  await form.locator(".report-response[data-error]").waitFor();
+  assert.equal(await page.evaluate(() => document.activeElement.matches(".report-response, #pool-report [type=submit]")), true);
+  assert.equal(await form.locator("textarea").inputValue(), "Revised hours");
+});
+
+test("correction dialog returns to the trigger after a venue status refresh", async t => {
+  const page = await openPage(t);
+  await page.goto(origin + "/bad/" + poolId + "/");
+  const button = page.locator('[data-action="suggest-correction"]');
+  await button.click();
+  const original = await button.elementHandle();
+  await page.context().setOffline(true);
+  await page.waitForFunction(button => !button.isConnected, original);
+  await page.keyboard.press("Escape");
+  await page.locator("#pool-report").waitFor({ state: "hidden" });
+  assert.equal(await button.evaluate(el => el === document.activeElement), true);
+});
+
+function offerInstallation() {
+  const event = new Event("beforeinstallprompt", { cancelable: true });
+  event.prompt = async () => { window.prompted = true; };
+  window.dispatchEvent(event);
+}
+
+test("active settings refresh every radius option when distance units change", async t => {
+  const page = await openPage(t, { permissions: ["geolocation"], geolocation: { latitude: 59.33, longitude: 18.06 } });
+  await openDirectory(page);
+  await page.locator('[data-action="filters"]').click();
+  await page.locator('[data-action="near-me"]').click();
+  const radius = page.locator('select[name="radius"]');
+  await radius.selectOption("25");
+  await page.locator('[data-action="settings"]').click();
+  const units = page.locator('#dialog select[name="preference-units"]');
+  await units.selectOption("imperial");
+  assert.deepEqual(await radius.locator("option").allTextContents(), ["6 mi", "16 mi", "31 mi", "62 mi"]);
+  assert.equal(await radius.inputValue(), "25");
+  await units.selectOption("metric");
+  assert.deepEqual(await radius.locator("option").allTextContents(), ["10 km", "25 km", "50 km", "100 km"]);
+});
+
+test("active settings pick up a newly available install prompt without reopening", async t => {
+  const page = await openPage(t);
+  await openDirectory(page);
+  await page.locator('[data-action="settings"]').click();
+  await page.locator("[data-install-settings] summary").click();
+  await page.evaluate(offerInstallation);
+  const install = page.locator('[data-action="native-install"]');
+  assert.equal(await install.isVisible(), true);
+  await install.click();
+  assert.equal(await page.evaluate(() => window.prompted), true);
+});
+
+test("active settings discard an expired installation action after the manifest changes", async t => {
+  const page = await openPage(t, { colorScheme: "light" });
+  await openDirectory(page);
+  await page.evaluate(offerInstallation);
+  await page.locator('[data-action="settings"]').click();
+  await page.locator("[data-install-settings] summary").click();
+  const install = page.locator('[data-action="native-install"]');
+  await install.waitFor();
+  await page.locator('select[name="preference-mode"]').selectOption("dark");
+  assert.equal(await install.isVisible(), false);
+  assert.equal(await page.locator("[data-install-settings]").evaluate(el => el.open), true);
+});
+
+test("active settings return keyboard focus to the trigger after a network change", async t => {
+  const page = await openPage(t);
+  await openDirectory(page);
+  const button = page.locator('[data-action="settings"]');
+  await button.click();
+  const original = await button.elementHandle();
+  await page.context().setOffline(true);
+  await page.waitForFunction(button => !button.isConnected, original);
+  await page.keyboard.press("Escape");
+  await page.locator("#dialog").waitFor({ state: "hidden" });
+  assert.equal(await button.evaluate(el => el === document.activeElement), true);
+});

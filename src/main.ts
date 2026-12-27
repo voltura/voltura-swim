@@ -373,6 +373,9 @@ function reorderFavorites(ids: string[]) {
   favorites = new Set([...favorites].map(id => available.has(id) ? ids[index++] : id));
   saveFavorites();
   renderResults();
+  if (document.activeElement?.matches(".favorite-grip:focus-visible")) {
+    document.activeElement.scrollIntoView({ block: "nearest", behavior: "instant" });
+  }
   toast("favoriteMoved");
 }
 
@@ -448,7 +451,7 @@ function applySettings(language = locale) {
   if (touchIcon) touchIcon.href = dir + "apple-touch-icon.png";
   if (appManifest && appManifest.getAttribute("href") !== manifest) {
     appManifest.href = manifest;
-    installEvent = undefined;
+    setInstallEvent(undefined);
   }
   const mark = root.querySelector<HTMLImageElement>(".brand img");
   if (mark) mark.src = dir + "icon.svg";
@@ -504,6 +507,10 @@ function catalogueAge() {
 function lengthOptions() {
   return ordinalOptions([[0, t("any")], ...lengthFilters.map(length =>
     [length, formatLengths([length], locale, settings.units)] as [number, string])], filters.length);
+}
+
+function radiusChoices() {
+  return ordinalOptions(radiusOptions.map(km => [km, radiusLabel(km)]), filters.radius || 50);
 }
 
 function radiusLabel(km: number) {
@@ -564,7 +571,7 @@ function filtersForm() {
     <fieldset class="geography-fields"><legend>${tHtml("location")}</legend><div class="field-selects">
       ${directoryPickerField("county")}${directoryPickerField("municipality")}
       <button class="button" type="button" data-action="near-me" aria-pressed="${Boolean(filters.radius)}">${icon("nearby", 17)}${tHtml("nearMe")}</button>
-      <label id="radius-field" hidden>${tHtml("radius")}<select name="radius">${ordinalOptions(radiusOptions.map(km => [km, radiusLabel(km)]), filters.radius || 50)}</select></label>
+      <label id="radius-field" hidden>${tHtml("radius")}<select name="radius">${radiusChoices()}</select></label>
     </div></fieldset>
     ${filterDisclosure()}
     <fieldset><legend>${tHtml("facilityAmenities")}</legend><div class="amenity-choices">
@@ -619,6 +626,19 @@ function scheduleScrollUpdate() {
   scrollUpdateFrame = requestAnimationFrame(() => {
     scrollUpdateFrame = 0;
     document.documentElement.toggleAttribute("data-page-scrolled", scrollY > 0);
+    const menu = openResultsMenu();
+    if (menu) {
+      const trigger = document.getElementById(menu.dataset.trigger ?? "");
+      const rect = trigger?.getBoundingClientRect();
+      if (!trigger || !rect || rect.bottom <= 0 || rect.top >= innerHeight) {
+        const restore = menu.contains(document.activeElement);
+        closeResultsMenu(menu);
+        if (restore) trigger?.focus({ preventScroll: true });
+      } else {
+        const box = menu.getBoundingClientRect();
+        if (box.right > innerWidth || box.bottom > innerHeight) showResultsMenu(trigger);
+      }
+    }
     const floating = root.querySelector("#floating-back-to-top");
     if (!floating) return;
     const inline = root.querySelector('.more-results [data-action="back-to-top"]');
@@ -1625,7 +1645,7 @@ function renderResults(listPosition = view === "list" ? expandedListPosition() :
       (next ?? card?.querySelector<HTMLElement>("h2 a") ?? directoryFocusTarget())?.focus({ preventScroll: true });
     } else if (resultNavigation) {
       const selector = resultNavigation.id ? "#matching-results-heading" : `[data-action="${resultNavigation.dataset.action}"]`;
-      target.querySelector<HTMLElement>(selector)?.focus({ preventScroll: true });
+      (target.querySelector<HTMLElement>(selector) ?? count).focus({ preventScroll: true });
     } else if (recoveryFocus) {
       (target.querySelector<HTMLElement>(`[data-recovery-focus="${CSS.escape(recoveryFocus)}"]`)
         ?? target.querySelector<HTMLElement>("[data-recovery-focus]") ?? count).focus({ preventScroll: true });
@@ -1825,7 +1845,7 @@ function showReportForm(correction?: Facility, reportMunicipality?: string) {
     <label>${tHtml("municipality")}${correction
       ? `<input name="municipality" value="${e(municipalityName(suggested) || correction.municipality)}" readonly>`
       : `<select name="municipality" required><option value="" disabled${suggested ? "" : " selected"}>${tHtml("reportChooseMunicipality")}</option>${ordinalOptions(areas, municipalityName(suggested))}</select>`}</label>
-    <label>${tHtml(correction ? "reportCorrectionSource" : "reportWebsite")}<input name="website" type="url" pattern="[Hh][Tt][Tt][Pp][Ss]?://.+" maxlength="500" inputmode="url" autocomplete="url"></label>
+    <label>${tHtml(correction ? "reportCorrectionSource" : "reportWebsite")}<input name="website" type="url" pattern="[Hh][Tt][Tt][Pp][Ss]?://(?![^\\x2f?#]*@).+" maxlength="500" inputmode="url" autocomplete="url"></label>
     ${details}
     <label class="report-company" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
     <div class="report-response" role="status" tabindex="-1" hidden></div>
@@ -1918,6 +1938,7 @@ async function submitReport(form: HTMLFormElement) {
   for (const field of fields) field.disabled = false;
   submit.disabled = false;
   submit.textContent = t(correction ? "reportSuggestionSend" : "reportSend");
+  response.focus();
 }
 
 function showWaitingUpdate(fromSettings = false) {
@@ -2031,6 +2052,14 @@ function changeLanguage(language: LanguagePreference) {
   void loadSourceCopy();
 }
 
+function setInstallEvent(event: InstallEvent | undefined) {
+  installEvent = event;
+  const button = dialog.querySelector<HTMLButtonElement>('[data-action="native-install"]');
+  if (!button) return;
+  if (!event && document.activeElement === button) button.closest("details")?.querySelector("summary")?.focus();
+  button.hidden = !event;
+}
+
 function showSettings(showInstall = false) {
   const modes = [["system", "colorMode"], ["light", "colorModeLight"], ["dark", "colorModeDark"]] as const;
   const modeOptions = modes.map(([mode, glyph]) =>
@@ -2052,7 +2081,7 @@ function showSettings(showInstall = false) {
   const installed = isInstalled();
   const canPrompt = Boolean(installEvent);
   const installation = installed ? "" : `<details data-install-settings${showInstall ? " open" : ""}><summary><span class="settings-action-label">${icon("download", 18)}${tHtml("install")}</span></summary><p>${tHtml(installGuidance(navigator, canPrompt), { install: t("install") })}</p>
-    ${canPrompt ? `<button class="button" data-action="native-install">${icon("download")}${tHtml("install")}</button>` : ""}</details>`;
+    <button class="button" data-action="native-install"${canPrompt ? "" : " hidden"}>${icon("download")}${tHtml("install")}</button></details>`;
   modalContent("settings", t("settings"), `<div class="settings-fields">
     <div class="preference-group">
       <label><span>${tHtml("appearance")}</span><select class="select-preview" name="preference-mode"><button><selectedcontent></selectedcontent></button>${modeOptions}</select></label>
@@ -2771,7 +2800,12 @@ document.addEventListener("click", event => {
     if (!wasSaved) favorites.add(id);
     saveFavorites();
     if (selectedFacility) syncNearbyFavorites();
-    else renderResults();
+    else {
+      renderResults();
+      if (!event.detail && document.activeElement?.matches(".favorite-button")) {
+        document.activeElement.scrollIntoView({ block: "nearest", behavior: "instant" });
+      }
+    }
     toast(wasSaved ? "favoriteRemoved" : "favoriteAdded");
   }
   if (action === "more-features") {
@@ -2944,9 +2978,12 @@ document.addEventListener("click", event => {
   if (action === "check-update") void checkUpdates();
   if (action === "update-now") void applyUpdate();
   if (action === "native-install" && installEvent) {
-    void installEvent.prompt().catch(() => toast("installFailed"));
-    installEvent = undefined;
-    dialog.close();
+    const prompt = installEvent;
+    setInstallEvent(undefined);
+    try {
+      void prompt.prompt().catch(() => toast("installFailed"));
+      dialog.close();
+    } catch { toast("installFailed"); }
   }
   if (action === "retry") void loadCatalogue();
   if (action === "share") void share();
@@ -3029,6 +3066,8 @@ document.addEventListener("change", event => {
       else {
         const lengths = root.querySelector<HTMLSelectElement>('select[name="length"]');
         if (lengths) lengths.innerHTML = lengthOptions();
+        const radius = root.querySelector<HTMLSelectElement>('select[name="radius"]');
+        if (radius) radius.innerHTML = radiusChoices();
         renderLocationResults();
       }
     }
@@ -3074,6 +3113,10 @@ document.addEventListener("error", event => {
 }, true);
 
 dialog.addEventListener("close", () => {
+  if (modal === "settings" && !restoreFocus?.isConnected) {
+    restoreFocus = (restoreFocus?.dataset.action === "install" ? root.querySelector<HTMLElement>('[data-action="install"]') : null)
+      ?? root.querySelector<HTMLElement>('[data-action="settings"]');
+  }
   if (modal === "directory-picker" && !restoreFocus?.isConnected) {
     const key = restoreFocus?.dataset.picker;
     restoreFocus = root.querySelector<HTMLElement>(`[data-action="directory-picker"][data-picker="${key}"]`);
@@ -3087,6 +3130,9 @@ dialog.addEventListener("close", () => {
   }
   if ((modal === "spa-visit-info" || modal === "directory-info") && !restoreFocus?.isConnected) {
     restoreFocus = root.querySelector<HTMLElement>(`[data-action="${modal}"]`);
+  }
+  if (modal === "report" && !restoreFocus?.isConnected && restoreFocus?.dataset.action === "suggest-correction") {
+    restoreFocus = root.querySelector<HTMLElement>('[data-action="suggest-correction"]');
   }
   if (modal === "report" && !restoreFocus?.isConnected && restoreFocus?.dataset.recoveryFocus === "report") {
     restoreFocus = root.querySelector<HTMLElement>('[data-recovery-focus="report"]') ?? root.querySelector<HTMLElement>("#result-count");
@@ -3208,7 +3254,7 @@ function refreshConnectionState() {
 }
 window.addEventListener("online", () => { failedThumbnails.clear(); refreshConnectionState(); void loadCatalogue(false); });
 window.addEventListener("offline", refreshConnectionState);
-window.addEventListener("beforeinstallprompt", event => { event.preventDefault(); installEvent = event as InstallEvent; });
+window.addEventListener("beforeinstallprompt", event => { event.preventDefault(); setInstallEvent(event as InstallEvent); });
 window.addEventListener("appinstalled", () => {
   installedHere = true;
   installEvent = undefined;
