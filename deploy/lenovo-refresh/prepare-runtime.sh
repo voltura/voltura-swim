@@ -32,7 +32,7 @@ curl -fsSLo "$archive" "$origin/$archive"
 curl -fsSLo SHASUMS256.txt "$origin/SHASUMS256.txt"
 awk -v file="$archive" '$2 == file { print; found++ } END { exit found != 1 }' SHASUMS256.txt > node.sha256
 sha256sum --check node.sha256
-mkdir node app
+mkdir node
 tar xf "$archive" -C node --strip-components=1
 rm -- "$archive"
 export PATH="$runtime/node/bin:/usr/sbin:/usr/bin:/sbin:/bin"
@@ -40,15 +40,7 @@ manager=$(node -p "require(process.argv[1]).packageManager" "$source_dir/package
 npm install --global --prefix "$runtime/node" --ignore-scripts --no-fund "$manager"
 node --version
 npm --version
-cp -- "$source_dir"/package{,-lock}.json app/
-cp -R -- "$source_dir"/{scripts,src,data} app/
-install -D -m 0644 "$source_dir/public/data/catalog.v1.json" app/public/data/catalog.v1.json
-for market in ax no fi dk is; do
-  seed="public/pilots/$market/catalog.v1.json"
-  install -D -m 0644 "$source_dir/$seed" "app/$seed"
-done
-install -d app/deploy/lenovo-refresh
-cp -- "$source_dir"/deploy/lenovo-refresh/*.{mjs,py,sh} app/deploy/lenovo-refresh/
+bash "$source_dir/deploy/lenovo-refresh/stage-runtime-app.sh" "$runtime/app"
 cd app
 npm ci --ignore-scripts --include=dev --no-fund
 npm audit --audit-level=low
@@ -70,6 +62,13 @@ fi
 install -d -o "$account" -g "$account" -m 0700 "$state" "$state/chromium" "$state/models" "$state/snapshots"
 chmod 0755 "$runtime"
 as_publisher=(runuser -u "$account" -- env "HOME=$state" "PATH=$PATH" "PLAYWRIGHT_BROWSERS_PATH=$state/chromium" "SWIM_TRANSLATOR_CACHE=$state/models")
+"${as_publisher[@]}" node --input-type=module -e '
+  import { accessSync, constants } from "node:fs";
+  for (const file of ["package.json", "deploy/lenovo-refresh/check-medley.mjs", "scripts/import.mjs",
+    "src/photos.ts", "data/catalogue-english.json", "public/data/catalog.v1.json"]) accessSync(file, constants.R_OK);
+  await import("sharp");
+  await import("cheerio");
+'
 "${as_publisher[@]}" node node_modules/playwright/cli.js install chromium
 "${as_publisher[@]}" node deploy/lenovo-refresh/check-medley.mjs
 printf 'Verified publisher runtime %s\n' "$runtime"

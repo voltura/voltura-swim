@@ -28,6 +28,10 @@ Keep requested animations and visual effects enabled when the operating system o
 
 Before asking the user to run a command on Lenovo, read `reports/lenovo-ssh-local.md` and try the documented SSH connection. If the user still needs to act, explain why their SSH session or interactive `sudo` is required.
 
+For a protected publisher runtime change, stage a clean checkout of the reviewed upstream commit on Lenovo. Keep the staging root private. Before handing over `sudo`, run `bash deploy/lenovo-refresh/stage-runtime-app.sh "$fresh_directory/app"` in a disposable directory and check that the copied directories have mode `0755` and the public source files `0644`, even when the checkout uses `umask 077`. The publisher and release accounts must be able to traverse the runtime and read `check-medley.mjs`, the manifests, scripts, registries and sources. Never relax permissions on credentials, service state or the private checkout. The installer checks access as the actual publisher before activation.
+
+After activation, confirm the active runtime and file hashes, the service results, and the public one.com release pointers, indexes and thumbnails for the affected markets. A running job can still be using the previous runtime.
+
 ## Browser fallback for public sources
 
 - If a public operator page loads in Chrome but the collector fails, reproduce the ordinary download failure on Lenovo and test the exact URL with Playwright's headless Chromium there. Verify the final HTTPS URL, response status, and the fields produced by the real importer. Chrome-style headers can help with an HTTP rejection, as in [Ersbodabadet](scripts/ersbodabadet.mjs). Sala's issuer error persisted with those same headers. [The Sala fallback](scripts/sala-browser-source.mjs) uses Chromium with certificate validation enabled for the three reviewed pages.
