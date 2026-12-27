@@ -12,10 +12,11 @@ struct NativeContent: Decodable {
     let palettes: [String: [String: [String]]]
     let defaultTheme: String
     let reviewed: [String: [String: String]]
+    let poolLabels: [String: [String: String]]
     let spaCountyNames: [String: [String: String]]
 
     static let empty = NativeContent(languages: ["en": "English", "sv": "Svenska"], themeIds: ["modern-blue"],
-                                     palettes: [:], defaultTheme: "modern-blue", reviewed: [:], spaCountyNames: [:])
+                                     palettes: [:], defaultTheme: "modern-blue", reviewed: [:], poolLabels: [:], spaCountyNames: [:])
 
     static func resource(_ name: String) -> URL? {
         Bundle.main.url(forResource: name, withExtension: "json", subdirectory: "Content")
@@ -240,10 +241,24 @@ final class SwimState {
         }
     }
 
+    private func phraseKey(_ text: String) -> String {
+        text.split(whereSeparator: \.isWhitespace).joined(separator: " ").lowercased()
+    }
+
+    func poolLabel(_ text: String, reviewedOnly: Bool = false) -> String {
+        let locale = copy.localeID
+        if preferences.sourceOriginal || locale == "sv" { return text }
+        let key = phraseKey(text.replacingOccurrences(of: "\u{ad}", with: ""))
+        if let translated = content.poolLabels[locale]?[key] {
+            return translated == key ? text : translated
+        }
+        return source(text, reviewedOnly: reviewedOnly)
+    }
+
     func source(_ text: String, reviewedOnly: Bool = false) -> String {
         let locale = copy.localeID
         if preferences.sourceOriginal || locale == "sv" { return text }
-        if let reviewed = content.reviewed[locale]?[text] { return reviewed }
+        if let reviewed = content.reviewed[locale]?[phraseKey(text)] { return reviewed }
         if (!reviewedOnly || locale == "en"), sourceContext == (release ?? "") + "/" + locale,
            let translation = sourceDictionary[text], !translation.isEmpty { return translation }
         return text
@@ -276,18 +291,30 @@ final class SwimState {
         copy.number(preferences.imperial ? 32 + celsius * 1.8 : celsius) + (preferences.imperial ? " °F" : " °C")
     }
 
+    private func bookingStatus(_ value: Availability) -> String {
+        let windows = (value.bookingWindows ?? []).map {
+            SwimTime.timeString($0.start) + "–" + SwimTime.timeString($0.end)
+        }
+        let day = value.date == SwimTime(now).date ? copy("today") : value.date ?? ""
+        return [copy("bookingRequired"), day, windows.joined(separator: ", ")].filter { !$0.isEmpty }.joined(separator: " · ")
+    }
+
     func status(_ value: Availability) -> String {
         switch value.kind {
         case .open:
             copy(value.lastEntry ? "lastEntryAt" : "openUntil", ["time": SwimTime.timeString(value.end ?? 0)])
         case .opens:
-            if value.date == SwimTime(now).date {
+            if value.entryUnknown {
+                copy("swimFrom", ["time": SwimTime.timeString(value.start ?? 0)])
+            } else if value.date == SwimTime(now).date {
                 copy("opensToday", ["time": SwimTime.timeString(value.start ?? 0)])
             } else if value.date == SwimTime.addDays(1, to: SwimTime(now).date) {
                 copy("opensTomorrow", ["time": SwimTime.timeString(value.start ?? 0)])
             } else {
                 copy("opensAt", ["day": value.date ?? "", "time": SwimTime.timeString(value.start ?? 0)])
             }
+        case .booking:
+            bookingStatus(value)
         case .closed: copy("closed")
         case .unconfirmed: copy("unconfirmed")
         }

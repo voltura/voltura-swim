@@ -322,10 +322,6 @@ export function plannedSwimWindows(section: Section, hours: Hours, now: Date, pl
 }
 
 type Availability = {
-  // "booking" is web-only (PR #87): the native Swift availability
-  // (ios/Sources/SwimCore/Availability.swift) has no such kind and still
-  // treats booking-required hours as unconfirmed. Add Swift parity before
-  // the first App Store release.
   kind: "open" | "opens" | "closed" | "unconfirmed" | "booking";
   end?: number;
   lastEntry?: true;
@@ -380,9 +376,7 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
   // A booking-required section with verified hours counts toward confirmed
   // coverage: its hours are known, so the venue is not "unconfirmed". It
   // still never contributes a walk-in window below, and its status is the
-  // separate "booking" kind, never "open" or "opens". Web-only: the native
-  // iOS availability has no "booking" kind (see the note on the
-  // Availability type above).
+  // separate "booking" kind, never "open" or "opens".
   const eligible = sections.filter(section => (!section.nonPublicAccess || section.reservationOnly) && fresh(section.sources.hours, now)
     && (!(section.statusRequired || section.outdoorStatusRequired) || fresh(section.sources.status, now))
     && (!(section.outdoorStatusRequired && !section.statusRequired) || fresh(section.sources.directory, now)));
@@ -542,7 +536,6 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
   // No walk-in window in the next seven days, but a verified bookable window
   // exists: the hours are confirmed, entry is by booking only. The window is
   // the current-or-next bookable one; it never promises a free booking slot.
-  // Web-only kind: the native iOS availability never returns "booking".
   for (let offset = 0; offset <= 7; offset++) {
     const day = addDays(date, offset);
     const windows = bookable(day, eligible, now);

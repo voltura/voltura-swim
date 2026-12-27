@@ -6,7 +6,10 @@ public enum CatalogueError: Error, Equatable {
 }
 
 public func catalogueTimestamp(_ value: String) -> Date? {
-    (try? Date.ISO8601FormatStyle(includingFractionalSeconds: true).parse(value))
+    // Foundation accepts trailing text and normalizes some invalid dates.
+    guard value.wholeMatch(of: #/[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\.[0-9]+)?(?:Z|[+-][0-9]{2}:[0-9]{2})/#) != nil,
+          SwimTime.isValidDate(String(value.prefix(10))) else { return nil }
+    return (try? Date.ISO8601FormatStyle(includingFractionalSeconds: true).parse(value))
         ?? (try? Date.ISO8601FormatStyle().parse(value))
 }
 
@@ -16,7 +19,7 @@ public func isFacilityID(_ value: String) -> Bool {
 
 public func operatorURL(_ value: String) -> URL? {
     guard let url = URL(string: value), url.scheme?.lowercased() == "https",
-          url.host != nil, url.user == nil, url.password == nil else { return nil }
+          url.host?.isEmpty == false, url.user == nil, url.password == nil else { return nil }
     return url
 }
 
@@ -74,15 +77,28 @@ public struct Interval: Codable, Hashable, Sendable {
     public var end: Int
     public let restricted: Bool?
     public let note: String?
+    public let publicBookable: Bool?
+    public let ticketSalesClosed: Bool?
 
-    public init(start: Int, end: Int, restricted: Bool? = nil, note: String? = nil) {
+    public var generallyBookable: Bool {
+        restricted == true && publicBookable == true && ticketSalesClosed != true
+    }
+
+    public init(start: Int, end: Int, restricted: Bool? = nil, note: String? = nil,
+                publicBookable: Bool? = nil, ticketSalesClosed: Bool? = nil) {
         self.start = start
         self.end = end
         self.restricted = restricted
         self.note = note
+        self.publicBookable = publicBookable
+        self.ticketSalesClosed = ticketSalesClosed
     }
 
     var valid: Bool { start >= 0 && start < end && end <= 1440 }
+
+    func validBookingProof(swimming: Bool) -> Bool {
+        publicBookable == nil || (swimming && generallyBookable && ticketSalesClosed == nil)
+    }
 }
 
 public enum HoursKind: String, Codable, Hashable, Sendable { case swim, gym, entry }
@@ -96,6 +112,9 @@ public struct Hours: Codable, Hashable, Sendable {
     public let poolLength: Double?
     public let poolName: String?
     public let entryBeforeSwim: Bool?
+    public let bookingSlots: Bool?
+    public let weeklyBookingSlots: Bool?
+    public let facilityOnly: Bool?
     public let closedOnEvenWeekday: Int?
     public let week: [[Interval]?]
     public let validFrom: String?
@@ -104,6 +123,39 @@ public struct Hours: Codable, Hashable, Sendable {
     public let source: Source
 
     public func applies(on date: String) -> Bool { dateInRange(date, from: validFrom, to: validTo) }
+
+    fileprivate func valid(reservationOnly: Bool) -> Bool {
+        guard week.count == 7, validRange(validFrom, validTo), source.valid,
+              poolLength.map({ $0 > 0 }) ?? true, closedOnEvenWeekday.map({ (0..<7).contains($0) }) ?? true,
+              entryBeforeSwim == nil || (entryBeforeSwim == true && kind == .entry),
+              facilityOnly == nil || (facilityOnly == true && kind == .swim && poolLength == nil && poolName == nil && poolKind == nil)
+        else { return false }
+        if bookingSlots != nil {
+            guard bookingSlots == true, reservationOnly, kind == .swim, validFrom != nil, validFrom == validTo,
+                  week.compactMap({ $0 }).joined().allSatisfy(\.generallyBookable) else { return false }
+        }
+        if weeklyBookingSlots != nil {
+            guard weeklyBookingSlots == true, bookingSlots == nil, reservationOnly, kind == .swim,
+                  validFrom == nil, validTo == nil, week.allSatisfy({ day in
+                      guard let day, !day.isEmpty, day.allSatisfy(\.generallyBookable) else { return false }
+                      return zip(day, day.dropFirst()).allSatisfy { $0.end <= $1.start }
+                  }) else { return false }
+        }
+        for day in week.compactMap({ $0 }) {
+            for (index, interval) in day.enumerated() {
+                guard interval.valid, interval.validBookingProof(swimming: kind == .swim) else { return false }
+                if interval.ticketSalesClosed != nil {
+                    guard interval.ticketSalesClosed == true, kind == .swim, interval.restricted == true,
+                          interval.note?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false,
+                          interval.end < 1440, index > 0, day[index - 1].restricted != true,
+                          day[index - 1].end == interval.start, !day.enumerated().contains(where: { i, other in
+                              i != index && i != index - 1 && other.start < interval.end && other.end > day[index - 1].start
+                          }) else { return false }
+                }
+            }
+        }
+        return true
+    }
 
     public var programmeKey: String {
         let values: [Any] = [label, poolName ?? "", poolLength ?? 0, poolKind?.rawValue ?? ""]
@@ -303,9 +355,46 @@ public struct PoolSection: Codable, Identifiable, Sendable {
     public let outdoorStatusRequired: Bool?
     public let statusRequired: Bool?
     public let reservationOnly: Bool?
+    public let nonPublicAccess: String?
     public let memberSwimming: Bool?
 
     public var displayName: String { spaName ?? name }
+
+    fileprivate var valid: Bool {
+        guard sources["hours"] != nil, sources["facts"] != nil, sources.values.allSatisfy(\.valid),
+              hours.allSatisfy({ $0.valid(reservationOnly: reservationOnly == true) }),
+              nonPublicAccess.map({ ["schoolClubOnly", "privateHire", "bookingRequired"].contains($0) }) ?? true,
+              poolCount.map({ $0 >= 0 }) ?? true,
+              closure?.valid != false, notices.allSatisfy(\.valid) else { return false }
+        for rule in holidays where rule.kind == .cap {
+            guard let end = rule.end, (0...1440).contains(end) else { return false }
+            if let start = rule.start, start < 0 || start >= end { return false }
+        }
+        for override in exceptions {
+            let from = override.floor ?? 0, to = override.cap ?? 1440
+            guard validRange(override.from, override.to), from >= 0, from <= to, to <= 1440,
+                  (override.intervals ?? []).allSatisfy({
+                      $0.valid && $0.ticketSalesClosed == nil && $0.validBookingProof(swimming: override.kind == .swim)
+                  }) else { return false }
+        }
+        for pool in pools {
+            if (pool.quantity ?? 1) <= 0 || (pool.lanes ?? 0) < 0 || (pool.length ?? 1) <= 0 || (pool.swimLength ?? 1) <= 0 { return false }
+            if let water = pool.temperature, water.low < 0 || water.high > 45 { return false }
+            for value in [pool.temperatureMinimum, pool.temperatureApproximate].compactMap({ $0 }) where value <= 0 || value > 45 {
+                return false
+            }
+            if pool.temperatureSource?.valid == false || pool.temperatureMinimumSource?.valid == false || pool.lanesSource?.valid == false { return false }
+        }
+        for schedule in schedules {
+            guard operatorURL(schedule.url) != nil, validRange(schedule.from, schedule.to), (schedule.length ?? 1) > 0 else { return false }
+            if let stamp = schedule.checkedAt, !stamp.isEmpty && catalogueTimestamp(stamp) == nil { return false }
+            for window in schedule.windows ?? [] {
+                guard SwimTime.isValidDate(window.date), Interval(start: window.start, end: window.end).valid,
+                      (window.publicLanes ?? 0) >= 0 else { return false }
+            }
+        }
+        return amenities.values.allSatisfy { ($0.count ?? 0) >= 0 && $0.source?.valid != false }
+    }
 
     public func hasAmenityOutage(_ key: AmenityKey, on date: String) -> Bool {
         ((closure.map { [$0] } ?? []) + notices).contains { $0.applies(on: date) && $0.unavailableAmenities?.contains(key) == true }
@@ -347,6 +436,7 @@ public struct Facility: Codable, Identifiable, Sendable {
     public let municipality: String
     public let municipalityCode: String?
     public let operatorName: String
+    public let aliases: [String]?
     public let hotel: String?
     public let directory: String
     public var sections: [PoolSection]
@@ -356,7 +446,7 @@ public struct Facility: Codable, Identifiable, Sendable {
     public let classes: SwimClasses?
 
     private enum CodingKeys: String, CodingKey {
-        case id, name, municipality, municipalityCode, hotel, directory, sections, alternative, upcoming, babysim, classes
+        case id, name, aliases, municipality, municipalityCode, hotel, directory, sections, alternative, upcoming, babysim, classes
         case operatorName = "operator"
     }
 }
@@ -397,17 +487,21 @@ public struct Catalogue: Codable, Sendable {
               generatedAt == nil || value.generatedAt == generatedAt, !value.facilities.isEmpty else {
             throw CatalogueError.invalidData
         }
+        guard value.directories.allSatisfy(\.valid) else { throw CatalogueError.invalidData }
         var facilityIDs = Set<String>()
         var sectionIDs = Set<String>()
         for facility in value.facilities {
             guard isFacilityID(facility.id), facilityIDs.insert(facility.id).inserted, !facility.sections.isEmpty else {
                 throw CatalogueError.invalidData
             }
+            if let classes = facility.classes {
+                guard classes.source.valid, SwimTime.isValidDate(classes.date),
+                      classes.sessions.allSatisfy({ Interval(start: $0.start, end: $0.end).valid }) else {
+                    throw CatalogueError.invalidData
+                }
+            }
             for section in facility.sections {
-                guard isFacilityID(section.id), sectionIDs.insert(section.id).inserted,
-                      section.sources["hours"] != nil, section.sources["facts"] != nil,
-                      section.hours.allSatisfy({ $0.week.count == 7 && $0.week.compactMap { $0 }.joined().allSatisfy(\.valid) }),
-                      section.exceptions.allSatisfy({ $0.intervals?.allSatisfy(\.valid) ?? true }) else {
+                guard isFacilityID(section.id), sectionIDs.insert(section.id).inserted, section.valid else {
                     throw CatalogueError.invalidData
                 }
             }
@@ -433,6 +527,7 @@ public struct Geography: Decodable, Sendable {
     public let counties: [Area]
     public let municipalities: [Area]
     private let municipalityCodes: [String: String]
+    private let municipalityNames: [String: String]
     private let countyNames: [String: String]
 
     public init(from decoder: Decoder) throws {
@@ -441,6 +536,7 @@ public struct Geography: Decodable, Sendable {
         counties = try fields.decode([Area].self, forKey: .counties)
         municipalities = try fields.decode([Area].self, forKey: .municipalities)
         municipalityCodes = Dictionary(municipalities.map { ($0.name, $0.code) }, uniquingKeysWith: { first, _ in first })
+        municipalityNames = Dictionary(municipalities.map { ($0.code, $0.name) }, uniquingKeysWith: { first, _ in first })
         countyNames = Dictionary(counties.map { ($0.code, $0.name) }, uniquingKeysWith: { first, _ in first })
     }
 
@@ -448,9 +544,31 @@ public struct Geography: Decodable, Sendable {
         facility.municipalityCode ?? municipalityCodes[facility.municipality] ?? ""
     }
 
+    public func municipalityName(_ code: String) -> String { municipalityNames[code] ?? "" }
+
     public func countyName(_ code: String) -> String { countyNames[code] ?? "" }
 }
 
 func dateInRange(_ date: String, from: String?, to: String?) -> Bool {
     (from.map { $0 <= date } ?? true) && (to.map { $0 >= date } ?? true)
+}
+
+private func validRange(_ from: String?, _ to: String?) -> Bool {
+    if let from, !SwimTime.isValidDate(from) { return false }
+    if let to, !SwimTime.isValidDate(to) { return false }
+    if let from, let to { return from <= to }
+    return true
+}
+
+private extension Source {
+    var valid: Bool {
+        // Reviewed facility facts can cite a calendar date without a time.
+        // isFresh still requires a timestamp before confirming live hours.
+        operatorURL(url) != nil && (checkedAt.isEmpty || catalogueTimestamp(checkedAt) != nil || SwimTime.isValidDate(checkedAt))
+            && (referenceDate.map(SwimTime.isValidDate) ?? true)
+    }
+}
+
+private extension Notice {
+    var valid: Bool { operatorURL(url) != nil && validRange(from, to) }
 }

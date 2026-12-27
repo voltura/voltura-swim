@@ -24,6 +24,8 @@ const [
   { themeIds, themePalettes, defaultTheme },
   { counties },
   { englishForSource },
+  { reviewedCatalogueEnglish },
+  { poolLabel, poolLabelKeys },
   { reviewedSource },
   { sourceTexts },
   { spaGuideText },
@@ -35,6 +37,8 @@ const [
   import("../src/appearance.ts"),
   import("../src/geography.ts"),
   import("../src/source-english.ts"),
+  import("../src/catalogue-phrases.ts"),
+  import("../src/pool-labels.ts"),
   import("../src/source-reviewed.ts"),
   import("../scripts/source-text.mjs"),
   import("../src/guide-copy.ts"),
@@ -102,11 +106,23 @@ const strings = Object.fromEntries(Object.keys(table.en).map(key => [key, {
     stringUnit: { state: "translated", value: table[locale][key] },
   }])),
 }]));
+// Published venues can be newer than the bundled snapshot. Include every
+// reviewed phrase and keep pool-specific vocabulary in its own namespace.
+const phrases = JSON.parse(await read("data/catalogue-english.json"));
+const originals = new Set([...Object.keys(phrases), ...sourceTexts(catalogue).map(([text]) => text)]);
+const phraseKey = text => text.normalize("NFC").trim().replace(/\s+/gu, " ").toLocaleLowerCase("sv");
 const reviewed = Object.fromEntries(locales.filter(locale => locale !== "sv").map(locale => [locale, Object.fromEntries(
-  sourceTexts(catalogue).flatMap(([text]) => {
-    const english = englishForSource(text);
+  [...originals].flatMap(text => {
+    const english = reviewedCatalogueEnglish(text) ?? englishForSource(text);
     const review = locale === "en" ? english : reviewedSource(english, locale);
-    return review ? [[text, review]] : [];
+    return review ? [[phraseKey(text), review]] : [];
+  }),
+)]));
+const vocabulary = poolLabelKeys();
+const poolLabels = Object.fromEntries(locales.filter(locale => locale !== "sv").map(locale => [locale, Object.fromEntries(
+  [...vocabulary].flatMap(key => {
+    const label = poolLabel(key, locale, "sv");
+    return label ? [[key, label]] : [];
   }),
 )]));
 
@@ -157,7 +173,7 @@ await Promise.all([
   copyFile(new URL("data/sweden-geography.json", root), new URL("geography.json", content)),
   copyFile(new URL("data/reviewed-spas.json", root), new URL("reviewed-spas.json", content)),
   json(content, "native-content.json", {
-    languages, themeIds, palettes, defaultTheme, reviewed,
+    languages, themeIds, palettes, defaultTheme, reviewed, poolLabels,
     spaCountyNames: Object.fromEntries(locales.map(locale => [locale, Object.fromEntries(
       counties.map(({ code }) => [code, spaGuideText(locale, code).title]),
     )])),

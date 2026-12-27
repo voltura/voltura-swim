@@ -1,7 +1,7 @@
 {
   "now": "2026-12-11T09:00:00.000Z",
   "web": "booking",
-  "native": "unconfirmed",
+  "native": "booking",
   "section": {
     "id": "reservation-fixture",
     "name": "Reservation test",

@@ -905,6 +905,11 @@ const importedEnglish = new Set([
   "Indoor Pool",
 ].map(normalize));
 
+// Native builds consume the same reviewed vocabulary as the website.
+export function poolLabelKeys() {
+  return new Set([...labels.keys(), ...attractionNames]);
+}
+
 export function poolLabel(name: string, locale: Language, source: Language) {
   const key = normalize(name);
   if (locale === source && !importedEnglish.has(key)) return;

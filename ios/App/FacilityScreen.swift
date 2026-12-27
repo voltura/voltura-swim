@@ -28,7 +28,7 @@ struct FacilityScreen: View {
             let sections = area.flatMap { selected in facility.sections.first { $0.id == selected }.map { [$0] } } ?? facility.sections
             let activeDate = plan?.time.date ?? SwimTime(state.now).date
             let clock = ScheduleClock(now: state.now, online: state.online, for: activeDate)
-            let availability = clock.availability(sections, at: plan?.time)
+            let availability = clock.availability(sections, at: plan?.time, upcoming: facility.upcoming == true)
             let share = FacilityRoute(id: facility.id, area: area, plan: plan, swedish: t.localeID == "sv")
             List {
                 Section {
@@ -36,7 +36,7 @@ struct FacilityScreen: View {
                         Text(facility.name).font(.largeTitle.bold()).accessibilityAddTraits(.isHeader)
                         Text([facility.municipality, facility.operatorName, facility.hotel].compactMap { $0 }.joined(separator: " · "))
                             .foregroundStyle(.secondary)
-                        StatusLabel(status: availability)
+                        if facility.upcoming != true { StatusLabel(status: availability) }
                         if facility.upcoming == true { Label(t("comingSoon"), systemImage: "calendar.badge.clock") }
                         if facility.sections.count > 1 {
                             Picker(t("section"), selection: $area) {
@@ -249,7 +249,7 @@ private struct FacilityHours: View {
     var body: some View {
         let t = state.copy
         let title = planned ? t("plannedHours", ["day": activeDate]) : t("todayHours")
-        let active = section.hours.filter { $0.applies(on: activeDate) || !(clock.publicHours($0, section: section, on: activeDate)?.isEmpty ?? true) }
+        let active = section.hours.filter { $0.applies(on: activeDate) || !(clock.hours($0, section: section, on: activeDate)?.isEmpty ?? true) }
         Section(section.displayName + " · " + title) {
             if section.reservationOnly == true { Label(t("bookingRequired"), systemImage: "calendar") }
             if section.memberSwimming == true { Label(t("memberSwimming"), systemImage: "person.crop.circle.badge.checkmark") }
@@ -257,7 +257,7 @@ private struct FacilityHours: View {
             ForEach(Array(active.enumerated()), id: \.offset) { _, group in
                 VStack(alignment: .leading, spacing: 6) {
                     Text(state.source(group.label, reviewedOnly: true)).font(.headline)
-                    if let intervals = clock.publicHours(group, section: section, on: activeDate) {
+                    if let intervals = clock.hours(group, section: section, on: activeDate) {
                         if intervals.isEmpty {
                             Text(t("closed"))
                         } else {
@@ -305,7 +305,7 @@ private struct FacilityHours: View {
         let t = state.copy
         return VStack(alignment: .leading, spacing: 3) {
             Text(SwimTime.timeString(value.start) + "–" + SwimTime.timeString(value.end)).monospacedDigit()
-            if value.restricted == true { Text(t("limited")).font(.caption).foregroundStyle(.secondary) }
+            if value.restricted == true { Text(t(value.generallyBookable ? "bookingRequired" : "limited")).font(.caption).foregroundStyle(.secondary) }
             if let note = value.note { Text(state.source(note, reviewedOnly: true)).font(.caption).foregroundStyle(.secondary) }
         }
     }
@@ -374,7 +374,7 @@ private struct FacilityFacts: View {
             Text(t(section.environment.rawValue)).foregroundStyle(.secondary)
             ForEach(Array(section.pools.enumerated()), id: \.offset) { _, pool in
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(state.source(pool.name, reviewedOnly: pool.restricted == true)).font(.headline)
+                    Text(state.poolLabel(pool.name, reviewedOnly: pool.restricted == true)).font(.headline)
                     if let length = pool.swimmingLength { Text(state.length(length)) }
                     if let lanes = pool.lanes { Text(t("lanes", ["count": t.number(lanes)])) }
                     if let temperature = pool.temperature {

@@ -78,6 +78,20 @@ public struct SwimTime: Hashable, Sendable {
         return nil
     }
 
+    // Sweden advances the clock by one hour in spring. Count only minutes a
+    // visitor can spend in the water and reject arrivals in the missing hour.
+    static func skippedHour(_ date: String) -> Int? {
+        guard let day = dateValue(date) else { return nil }
+        let before = stockholmZone.secondsFromGMT(for: day)
+        let after = stockholmZone.secondsFromGMT(for: day.addingTimeInterval(4 * 3_600))
+        return after > before ? before / 3_600 + 1 : nil
+    }
+
+    static func swimmingMinutes(_ date: String, from start: Int, to end: Int) -> Int {
+        guard let hour = skippedHour(date) else { return end - start }
+        return end - start - max(0, min(end, hour * 60 + 60) - max(start, hour * 60))
+    }
+
     static func holidayDates(_ year: Int) -> [String: String] {
         let cycle = year % 19
         let century = year / 100
@@ -125,13 +139,15 @@ public struct SwimPlan: Hashable, Sendable {
 }
 
 public struct Availability: Hashable, Sendable {
-    public enum Kind: Int, Hashable, Sendable { case open, opens, closed, unconfirmed }
+    public enum Kind: Int, Hashable, Sendable { case open, opens, booking, closed, unconfirmed }
     public let kind: Kind
     public var start: Int?
     public var end: Int?
     public var date: String?
     public var lastEntry = false
     public var today: [Interval]
+    public var entryUnknown = false
+    public var bookingWindows: [Interval]?
 }
 
 public struct SwimWindow: Hashable, Sendable {
@@ -169,13 +185,13 @@ public struct ScheduleClock: Sendable {
     public func hours(_ group: Hours, section: PoolSection, on date: String) -> [Interval]? {
         if section.closure?.applies(on: date) == true { return [] }
         guard let weekday = SwimTime.weekday(date), group.week.indices.contains(weekday) else { return nil }
-        if group.closedOnEvenWeekday == weekday, SwimTime.isoWeek(date)?.isMultiple(of: 2) == true { return [] }
         let overrides = section.exceptions.filter {
             ($0.kind == nil || $0.kind == group.kind) && ($0.label == nil || $0.label == group.label)
                 && dateInRange(date, from: $0.from, to: $0.to)
         }
         if overrides.contains(where: { $0.unconfirmed == true }) { return nil }
         let exact = overrides.compactMap(\.intervals).last
+        if exact == nil, group.closedOnEvenWeekday == weekday, SwimTime.isoWeek(date)?.isMultiple(of: 2) == true { return [] }
         let regular = exact ?? (group.applies(on: date) ? group.week[weekday] : nil)
         let year = Int(date.prefix(4)) ?? 2026
         let rules = exact == nil ? section.holidays.filter { holidayDate($0.name, in: year) == date } : []
@@ -184,9 +200,10 @@ public struct ScheduleClock: Sendable {
         let earliest = max(0, limits.compactMap(\.start).max() ?? 0, overrides.compactMap(\.floor).max() ?? 0)
         let latest = min(1440, limits.compactMap(\.end).min() ?? 1440, overrides.compactMap(\.cap).min() ?? 1440)
         return regular?.compactMap { interval in
-            let start = max(interval.start, earliest)
-            let end = min(interval.end, latest)
-            return start < end ? Interval(start: start, end: end, restricted: interval.restricted, note: interval.note) : nil
+            var clipped = interval
+            clipped.start = max(interval.start, earliest)
+            clipped.end = min(interval.end, latest)
+            return clipped.start < clipped.end ? clipped : nil
         }
     }
 
@@ -194,13 +211,24 @@ public struct ScheduleClock: Sendable {
         publicWindows(group, section: section, on: date, checked: false)?.map(\.interval)
     }
 
+    private func admissionGroups(_ section: PoolSection, on date: String) -> [Hours] {
+        let groups = section.hours.filter { $0.kind == .entry }
+        return groups.filter { group in
+            group.applies(on: date) || !groups.contains { other in
+                other.applies(on: date) && sameProgramme(group, other)
+            }
+        }
+    }
+
     private func publicWindows(_ group: Hours, section: PoolSection, on date: String, checked: Bool) -> [PublicWindow]? {
         guard let swimming = hours(group, section: section, on: date) else { return nil }
-        let entry = section.hours.filter { $0.kind == .entry }
+        if group.kind == .swim && section.nonPublicAccess != nil { return [] }
+        let entry = admissionGroups(section, on: date)
         guard group.kind == .swim, !swimming.isEmpty, !entry.isEmpty else {
             return swimming.map { PublicWindow(interval: $0) }
         }
         let availability = entry.map { (group: $0, intervals: hours($0, section: section, on: date)) }
+        if checked && availability.contains(where: { $0.intervals != nil && !$0.group.source.isFresh(at: now) }) { return nil }
         let gates = availability.flatMap { item in (item.intervals ?? []).map { ($0, item.group) } }
         if gates.isEmpty && availability.contains(where: { $0.intervals == nil }) { return nil }
         return swimming.flatMap { interval in
@@ -218,8 +246,35 @@ public struct ScheduleClock: Sendable {
         }
     }
 
+    // A published end to ticket sales can be followed by water time for
+    // swimmers already admitted. Require an unmodified, adjacent pair.
+    private func swimEnd(_ session: Interval, group: Hours, section: PoolSection,
+                         on day: String, swimming: [Interval]) -> Int {
+        guard swimming.contains(where: { $0.ticketSalesClosed == true }),
+              !section.hours.contains(where: { $0.kind == .entry }),
+              !section.exceptions.contains(where: {
+                  ($0.kind == nil || $0.kind == .swim) && ($0.label == nil || $0.label == group.label)
+                      && dateInRange(day, from: $0.from, to: $0.to)
+              }), let weekday = SwimTime.weekday(day), group.week.indices.contains(weekday),
+              let regular = group.week[weekday],
+              let index = regular.firstIndex(where: { $0.start == session.start && $0.end == session.end && $0.restricted != true }),
+              regular.indices.contains(index + 1) else { return session.end }
+        let tail = regular[index + 1]
+        guard tail.ticketSalesClosed == true, tail.restricted == true,
+              tail.note?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false,
+              tail.start == session.end, tail.end > tail.start, tail.end < 1440,
+              swimming.contains(regular[index]), swimming.contains(tail),
+              !regular.enumerated().contains(where: { i, other in
+                  i != index && i != index + 1 && other.start < tail.end && other.end > session.start
+              }) else { return session.end }
+        return tail.end
+    }
+
     public func plannedWindows(_ group: Hours, section: PoolSection, plan: SwimPlan) -> [SwimWindow] {
-        let sessions = merge((hours(group, section: section, on: plan.time.date) ?? []).filter { $0.restricted != true }
+        guard online, group.kind == .swim, group.source.isFresh(at: now), section.reservationOnly != true,
+              plan.time.minute / 60 != SwimTime.skippedHour(plan.time.date) else { return [] }
+        let swimming = hours(group, section: section, on: plan.time.date) ?? []
+        let sessions = merge(swimming.filter { $0.restricted != true }
             .map { PublicWindow(interval: $0) })
         return (publicWindows(group, section: section, on: plan.time.date, checked: true) ?? []).compactMap { window in
             let minute = plan.time.minute
@@ -227,50 +282,114 @@ public struct ScheduleClock: Sendable {
             let starts = window.swimStart ?? window.interval.start
             guard let session = sessions.first(where: { $0.interval.start <= starts && starts < $0.interval.end })?.interval else { return nil }
             let swimFrom = max(starts, minute)
-            guard swimFrom + (plan.duration ?? 0) <= session.end else { return nil }
+            let end = swimEnd(session, group: group, section: section, on: plan.time.date, swimming: swimming)
+            guard SwimTime.swimmingMinutes(plan.time.date, from: swimFrom, to: end) >= (plan.duration ?? 0) else { return nil }
             let lastEntry = window.gateEnd.flatMap { $0 < session.end ? $0 : nil }
-            return SwimWindow(start: session.start, end: session.end, swimFrom: swimFrom, lastEntry: lastEntry)
+            return SwimWindow(start: session.start, end: end, swimFrom: swimFrom, lastEntry: lastEntry)
         }
     }
 
-    public func availability(_ sections: [PoolSection], at requested: SwimTime? = nil,
+    private func timetable(_ groups: [(PoolSection, Hours)], on date: String) -> [Interval] {
+        var ordinary = [PublicWindow]()
+        var separate = Set<Interval>()
+        for (section, group) in groups {
+            for interval in hours(group, section: section, on: date) ?? [] {
+                guard section.reservationOnly == true ? interval.generallyBookable : interval.restricted != true else { continue }
+                if group.bookingSlots == true || group.weeklyBookingSlots == true {
+                    separate.insert(Interval(start: interval.start, end: interval.end))
+                } else {
+                    ordinary.append(PublicWindow(interval: interval))
+                }
+            }
+        }
+        let windows = merge(ordinary).map(\.interval)
+        if separate.isEmpty { return windows }
+        return separate.union(windows).sorted { ($0.start, $0.end) < ($1.start, $1.end) }
+    }
+
+    private func closureVerified(_ section: PoolSection, on date: String) -> Bool {
+        guard let closure = section.closure, closure.applies(on: date) else { return false }
+        if ["hours", "status", "directory", "details"].contains(where: { key in
+            section.sources[key].map { $0.url == closure.url && $0.isFresh(at: now) } ?? false
+        }) { return true }
+        let dated = section.hours.filter {
+            $0.kind == .swim && $0.validFrom != nil && $0.validTo != nil && $0.applies(on: date)
+        }
+        return section.sources["hours"]?.isFresh(at: now) == true && !dated.isEmpty && dated.allSatisfy {
+            $0.source.isFresh(at: now) && $0.week.allSatisfy { $0?.isEmpty == true }
+        }
+    }
+
+    public func availability(_ sections: [PoolSection], at requested: SwimTime? = nil, upcoming: Bool = false,
                              include: (PoolSection, Hours) -> Bool = { _, _ in true }) -> Availability {
         let time = requested ?? today
+        func programmes(_ section: PoolSection) -> [(PoolSection, Hours)] {
+            section.hours.filter { $0.kind == .swim && include(section, $0) }.map { (section, $0) }
+        }
+        // Display the published water times even when the reception closes earlier.
+        let published = timetable(sections.flatMap(programmes), on: time.date)
+        let unknown = Availability(kind: .unconfirmed, today: published)
+        guard online, !upcoming, !sections.isEmpty else { return unknown }
         let eligible = sections.filter { section in
             let needsStatus = section.statusRequired == true || section.outdoorStatusRequired == true
-            return (section.reservationOnly != true || section.closure?.applies(on: time.date) == true)
+            return (section.nonPublicAccess == nil || section.reservationOnly == true)
                 && section.sources["hours"]?.isFresh(at: now) == true
                 && (!needsStatus || section.sources["status"]?.isFresh(at: now) == true)
                 && (!(section.outdoorStatusRequired == true && section.statusRequired != true)
                     || section.sources["directory"]?.isFresh(at: now) == true)
         }
-        func at(_ date: String, in sections: [PoolSection], checked: Bool = false) -> [PublicWindow] {
-            merge(sections.flatMap { section in
-                guard section.reservationOnly != true else { return [PublicWindow]() }
-                return section.hours.filter { $0.kind == .swim && include(section, $0) }.flatMap { group in
-                    (publicWindows(group, section: section, on: date, checked: checked) ?? []).filter { $0.interval.restricted != true }
-                }
+        let fresh = eligible.flatMap(programmes).filter { $0.1.source.isFresh(at: now) }
+        let publicGroups = fresh.filter { $0.0.reservationOnly != true }
+        let reservations = fresh.filter { $0.0.reservationOnly == true }
+        func newSeason(_ group: Hours, on date: String) -> Bool {
+            guard let from = group.validFrom else { return false }
+            return from > time.date && group.applies(on: date)
+        }
+        func walkIn(_ day: String, dated: Bool = false) -> [PublicWindow] {
+            merge(publicGroups.flatMap { section, group -> [PublicWindow] in
+                if dated && !newSeason(group, on: day) { return [] }
+                return (publicWindows(group, section: section, on: day, checked: true) ?? []).filter { $0.interval.restricted != true }
             })
         }
-        let tonight = at(time.date, in: sections).map(\.interval)
-        guard online, !sections.isEmpty else { return Availability(kind: .unconfirmed, today: tonight) }
-        let verified = at(time.date, in: eligible, checked: true)
+        func booking(_ day: String, dated: Bool = false) -> Availability? {
+            guard !reservations.isEmpty else { return nil }
+            let groups = dated ? reservations.filter { newSeason($0.1, on: day) } : reservations
+            let windows = timetable(groups, on: day)
+            guard let next = windows.first(where: { day != time.date || $0.end > time.minute }) else { return nil }
+            return Availability(kind: .booking, start: next.start, end: next.end, date: day,
+                                today: published, bookingWindows: windows)
+        }
+        let verified = walkIn(time.date)
         if let current = verified.first(where: { $0.interval.start <= time.minute && time.minute < $0.interval.end }) {
             return Availability(kind: .open, start: current.interval.start, end: current.interval.end,
-                                lastEntry: current.lastEntry, today: verified.map(\.interval))
+                                lastEntry: current.lastEntry, today: published)
         }
-        let eligibleIDs = Set(eligible.map(\.id))
-        let missing = sections.contains { section in
-            guard !eligibleIDs.contains(section.id) else { return false }
-            guard let closure = section.closure, closure.applies(on: time.date) else { return true }
-            return !["hours", "status", "directory", "details"].contains { key in
-                section.sources[key].map { $0.url == closure.url && $0.isFresh(at: now) } ?? false
+        if let next = verified.first(where: { $0.interval.start > time.minute }) {
+            return Availability(kind: .opens, start: next.interval.start, date: time.date, today: published)
+        }
+        // An unknown gate may still have a published swim programme today.
+        // Never use this as a verified arrival time for a future plan.
+        if time.date == today.date {
+            let unchecked = publicGroups.filter { section, _ in
+                admissionGroups(section, on: time.date).contains {
+                    !$0.source.isFresh(at: now) || hours($0, section: section, on: time.date) == nil
+                }
+            }
+            if let next = timetable(unchecked, on: time.date).first(where: { $0.start > time.minute }) {
+                return Availability(kind: .opens, start: next.start, date: time.date, today: published, entryUnknown: true)
             }
         }
+        let presentBooking = booking(time.date)
+        let eligibleIDs = Set(eligible.map(\.id))
+        let missing = sections.contains { !eligibleIDs.contains($0.id) && !closureVerified($0, on: time.date) }
         let unknownSchedules = eligible.contains { section in
             if section.closure?.applies(on: time.date) == true { return false }
-            let groups = section.hours.filter { $0.kind == .swim && include(section, $0) }
-            return groups.isEmpty || groups.contains { group in
+            let groups = programmes(section).map { $0.1 }
+            if groups.isEmpty || groups.contains(where: { $0.applies(on: time.date) && !$0.source.isFresh(at: now) }) { return true }
+            if section.reservationOnly != true && admissionGroups(section, on: time.date).contains(where: {
+                !$0.source.isFresh(at: now) && hours($0, section: section, on: time.date) != nil
+            }) { return true }
+            return groups.contains { group in
                 guard publicHours(group, section: section, on: time.date) == nil else { return false }
                 let intervals = group.week.compactMap { $0 }.joined()
                 let potentiallyPublic = group.week.contains(where: { $0 == nil })
@@ -280,14 +399,26 @@ public struct ScheduleClock: Sendable {
                 })
             }
         }
-        if missing || unknownSchedules { return Availability(kind: .unconfirmed, today: tonight) }
-        for offset in 0...7 {
+        // An unresolved day may only be superseded by a separate dated season.
+        let dated = presentBooking == nil && (missing || unknownSchedules)
+        for offset in 1...7 {
             let date = SwimTime.addDays(offset, to: time.date)
-            if let next = at(date, in: eligible).first(where: { offset > 0 || $0.interval.start > time.minute }) {
-                return Availability(kind: .opens, start: next.interval.start, date: date, today: tonight)
+            if let next = walkIn(date, dated: dated).first {
+                return Availability(kind: .opens, start: next.interval.start, date: date, today: published)
             }
+            if dated, let next = booking(date, dated: true) { return next }
         }
-        return Availability(kind: .closed, today: tonight)
+        if dated { return unknown }
+        if let presentBooking { return presentBooking }
+        if !reservations.isEmpty {
+            for offset in 1...7 {
+                if let next = booking(SwimTime.addDays(offset, to: time.date)) { return next }
+            }
+            if reservations.contains(where: { section, group in
+                (hours(group, section: section, on: time.date) ?? []).contains { !$0.generallyBookable }
+            }) { return unknown }
+        }
+        return Availability(kind: .closed, today: published)
     }
 
     private func sameProgramme(_ left: Hours, _ right: Hours) -> Bool {

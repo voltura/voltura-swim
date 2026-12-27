@@ -297,18 +297,6 @@ struct DirectoryScreen: View {
     }
 }
 
-extension DirectoryResult {
-    func route(area: String? = nil, swedish: Bool = false) -> FacilityRoute {
-        let section = area ?? sections.first?.id
-        let match = section.flatMap { planMatches[$0] }
-        let plan = planned.map {
-            SwimPlan(time: $0.time, duration: $0.duration, length: $0.length, temperature: $0.temperature,
-                     programme: match?.hours.programmeKey ?? $0.programme)
-        }
-        return FacilityRoute(id: id, area: section, plan: plan, swedish: swedish)
-    }
-}
-
 private struct DirectoryRow: View {
     @Environment(SwimState.self) private var state
     let result: DirectoryResult
@@ -363,6 +351,7 @@ struct StatusLabel: View {
         let icon = switch status.kind {
         case .open: "checkmark.circle"
         case .opens: "clock"
+        case .booking: "calendar"
         case .closed: "xmark.circle"
         case .unconfirmed: "questionmark.circle"
         }

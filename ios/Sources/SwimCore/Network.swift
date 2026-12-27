@@ -127,6 +127,14 @@ public actor CatalogueRepository {
         let dictionary = try JSONDecoder().decode(SourceDictionary.self, from: bytes)
         guard dictionary.version == 1, dictionary.locale == locale else { throw CatalogueError.invalidData }
         try Task.checkCancellation()
+        // The actor can accept another release while the network request
+        // is suspended. Preserve the most recent usable offline dictionary.
+        if let latest = try? Data(contentsOf: file),
+           let saved = try? JSONDecoder().decode(SavedDictionary.self, from: latest),
+           saved.dictionary.locale == locale, saved.dictionary.version == 1,
+           ReleasePointer.validReleaseID(saved.release), saved.release > release {
+            return dictionary.texts
+        }
         try? persist(SavedDictionary(release: release, dictionary: dictionary), at: file)
         return dictionary.texts
     }
@@ -171,12 +179,56 @@ public struct PoolReport: Encodable, Sendable {
         self.details = details
     }
 
-    public var valid: Bool {
-        let nonempty = [name, municipality].allSatisfy { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
-        return nonempty && name.unicodeScalars.count <= 120 && municipality.unicodeScalars.count <= 90
-            && (type == .correction ? !details.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-                && details.utf16.count <= 1000 : details.unicodeScalars.count <= 1200)
+    // Match the web form's 500-character input and encode Unicode before
+    // sending the URL to the PHP handler.
+    private var websiteValue: String? {
+        let value = website.trimmingCharacters(in: .whitespacesAndNewlines)
+        if value.isEmpty { return "" }
+        guard value.utf16.count <= 500, !Self.invalidCharacters(value, multiline: false),
+              let url = URL(string: value), let scheme = url.scheme?.lowercased(), ["https", "http"].contains(scheme),
+              let host = url.host, !host.isEmpty, url.user == nil, url.password == nil, !host.contains("%"),
+              (url.port.map { (0...65535).contains($0) } ?? true), url.absoluteString.utf8.count <= 4600 else { return nil }
+        return url.absoluteString
     }
+
+    private static func invalidCharacters(_ value: String, multiline: Bool) -> Bool {
+        value.unicodeScalars.contains {
+            ($0.value < 32 && !(multiline && ($0.value == 9 || $0.value == 10))) || $0.value == 127
+        }
+    }
+
+    private var normalizedDetails: String {
+        details.replacingOccurrences(of: "\r\n", with: "\n").replacingOccurrences(of: "\r", with: "\n")
+    }
+
+    public var validWebsite: Bool { websiteValue != nil }
+
+    public var valid: Bool {
+        let fields = [name, municipality].map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+        guard fields.allSatisfy({ !$0.isEmpty && !Self.invalidCharacters($0, multiline: false) }),
+              fields[0].unicodeScalars.count <= 120, fields[1].unicodeScalars.count <= 90, validWebsite else { return false }
+        let message = normalizedDetails
+        let trimmed = message.trimmingCharacters(in: .whitespacesAndNewlines)
+        if type == .correction {
+            return !trimmed.isEmpty && message.utf16.count <= 1000 && !Self.invalidCharacters(message, multiline: true)
+        }
+        return trimmed.unicodeScalars.count <= 1200 && !Self.invalidCharacters(trimmed, multiline: true)
+    }
+
+    public var remainingCharacters: Int { max(0, 1000 - normalizedDetails.utf16.count) }
+
+    public func encode(to encoder: Encoder) throws {
+        guard valid, let websiteValue else { throw CatalogueError.invalidData }
+        enum Keys: CodingKey { case type, name, municipality, website, details, company }
+        var values = encoder.container(keyedBy: Keys.self)
+        try values.encode(type, forKey: .type)
+        try values.encode(name.trimmingCharacters(in: .whitespacesAndNewlines), forKey: .name)
+        try values.encode(municipality.trimmingCharacters(in: .whitespacesAndNewlines), forKey: .municipality)
+        try values.encode(websiteValue, forKey: .website)
+        try values.encode(normalizedDetails.trimmingCharacters(in: .whitespacesAndNewlines), forKey: .details)
+        try values.encode(company, forKey: .company)
+    }
+
 }
 
 public struct SwimCommunity: Sendable {

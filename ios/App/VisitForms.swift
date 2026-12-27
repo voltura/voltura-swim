@@ -200,11 +200,15 @@ struct ReportScreen: View {
                 TextField(t(correction ? "reportCorrectionSource" : "reportWebsite"), text: $report.website)
                     .keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
                     .onChange(of: report.website) { dirty = true }
+                if !report.validWebsite {
+                    Label("https://example.org/…", systemImage: "exclamationmark.triangle")
+                        .font(.footnote).foregroundStyle(.secondary)
+                }
                 TextField(t(correction ? "reportCorrectionDetails" : "reportDetails"), text: $report.details, axis: .vertical)
                     .lineLimit(4...8)
                     .onChange(of: report.details) { dirty = true }
                 if correction {
-                    Text(t("reportCharactersLeft", ["remaining": t.number(max(0, 1000 - report.details.utf16.count)), "limit": t.number(1000)]))
+                    Text(t("reportCharactersLeft", ["remaining": t.number(report.remainingCharacters), "limit": t.number(1000)]))
                         .font(.caption).foregroundStyle(.secondary)
                 }
                 if let response { Text(response).accessibilityAddTraits(.updatesFrequently) }

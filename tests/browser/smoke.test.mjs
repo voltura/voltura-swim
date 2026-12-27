@@ -2134,7 +2134,9 @@ function holdLocation() {
   };
 }
 
-test("country location never redirects away from statistics on a late reply", async t => {
+test("country location never redirects away from statistics on a late reply", {
+  skip: !process.env.VITE_SWIM_PUBLISHED_MARKETS,
+}, async t => {
   const page = await openPage(t);
   await page.addInitScript(holdLocation);
   await page.goto(origin + "/?choose=1");
@@ -2149,7 +2151,9 @@ test("country location never redirects away from statistics on a late reply", as
   assert.equal(await page.locator("#suggest-market").getAttribute("aria-disabled"), "false");
 });
 
-test("country location works when optional permission queries throw", async t => {
+test("country location works when optional permission queries throw", {
+  skip: !process.env.VITE_SWIM_PUBLISHED_MARKETS,
+}, async t => {
   const page = await openPage(t);
   await page.addInitScript(() => {
     navigator.permissions.query = () => { throw new TypeError("Permissions unsupported"); };
@@ -2166,7 +2170,9 @@ function disableLocation() {
   Object.defineProperty(navigator, "geolocation", { get() { throw new DOMException("Unavailable", "SecurityError"); } });
 }
 
-test("country location recovers if the browser blocks geolocation access", async t => {
+test("country location recovers if the browser blocks geolocation access", {
+  skip: !process.env.VITE_SWIM_PUBLISHED_MARKETS,
+}, async t => {
   const page = await openPage(t);
   await page.addInitScript(disableLocation);
   await page.goto(origin + "/?choose=1");

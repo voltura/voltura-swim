@@ -74,6 +74,7 @@ public enum SwimDirectory {
         let testsAvailability = filters.opening == .now || filters.plan != nil
         let openingWithin = filters.plan == nil ? max(0, filters.opening.rawValue) : 0
         let terms = searchText(filters.query).split(whereSeparator: \.isWhitespace)
+        let municipality = terms.last == "kommun" ? terms.dropLast().joined(separator: " ") : ""
         let length = filters.plan?.length ?? filters.length
         let temperature = filters.plan?.temperature ?? filters.temperature
 
@@ -84,35 +85,65 @@ public enum SwimDirectory {
             }
         }
 
-        func datedWindows(_ section: PoolSection) -> [(length: Double?, window: LaneWindow)] {
-            guard testsAvailability else { return [] }
+        func datedWindows(_ section: PoolSection, on day: String) -> [(length: Double?, window: LaneWindow)] {
             return section.schedules.flatMap { schedule -> [(length: Double?, window: LaneWindow)] in
                 guard let checkedAt = schedule.checkedAt, let from = schedule.from, let to = schedule.to,
                       Source(url: schedule.url, checkedAt: checkedAt).isFresh(at: now),
-                      dateInRange(visit.date, from: from, to: to) else { return [] }
-                return (schedule.windows ?? []).filter { $0.date == visit.date && $0.publicLanes != nil }.map { (schedule.length, $0) }
+                      dateInRange(day, from: from, to: to) else { return [] }
+                return (schedule.windows ?? []).filter { $0.date == day && $0.publicLanes != nil }.map { (schedule.length, $0) }
             }
-        }
-
-        func currentWindows(_ section: PoolSection) -> [(length: Double?, window: LaneWindow)] {
-            datedWindows(section).filter { $0.window.start <= visit.minute && visit.minute < $0.window.end }
         }
 
         func poolCount(_ section: PoolSection, length: Double?) -> Int {
             section.pools.filter { $0.restricted != true && $0.swimmingLength == length }.reduce(0) { $0 + ($1.quantity ?? 1) }
         }
 
+        func matches(_ group: Hours, in section: PoolSection, pool: Pool) -> Bool {
+            func basin(_ candidate: Pool) -> Bool {
+                (group.poolName == nil || group.poolName == candidate.name)
+                    && (group.poolLength == nil || group.poolLength == candidate.swimmingLength)
+            }
+            guard basin(pool) else { return false }
+            guard let kind = group.poolKind, pool.kind != kind else { return true }
+            // Some venues describe the activity rather than the physical
+            // basin. Use kind to disambiguate only when such a basin exists.
+            return (group.poolName != nil || group.poolLength != nil)
+                && !section.pools.contains { basin($0) && $0.kind == kind }
+        }
+
         func includeHours(_ section: PoolSection, _ group: Hours) -> Bool {
-            if let programme = filters.plan?.programme, programme != group.programmeKey { return false }
+            if let programme = filters.plan?.programme, !programme.isEmpty, programme != group.programmeKey { return false }
             if length == nil && temperature == nil { return true }
+            guard group.facilityOnly != true else { return false }
             let matching = pools(section)
-            if let name = group.poolName { return matching.contains { $0.name == name } }
-            if let length = group.poolLength { return matching.contains { $0.swimmingLength == length } }
-            if let kind = group.poolKind { return matching.contains { $0.kind == kind } }
+            func specific(_ hours: Hours) -> Bool {
+                hours.poolName != nil || hours.poolLength != nil || hours.poolKind != nil
+            }
+            if specific(group) { return matching.contains { matches(group, in: section, pool: $0) } }
             return !section.hours.contains { hours in
-                hours.kind == .swim && matching.contains { pool in
-                    hours.poolName == pool.name || (hours.poolLength != nil && hours.poolLength == pool.swimmingLength)
-                        || (pool.kind != nil && hours.poolKind == pool.kind)
+                hours.kind == .swim && specific(hours) && matching.contains { matches(hours, in: section, pool: $0) }
+            }
+        }
+
+        func swimMatches(_ section: PoolSection, _ arrival: SwimPlan) -> [DirectoryResult.Match] {
+            let day = arrival.time.date
+            let closures = datedWindows(section, on: day).filter { $0.window.publicLanes == 0 }
+            return section.hours.filter { $0.kind == .swim && includeHours(section, $0) }.flatMap { hours in
+                let programmePools = pools(section).filter { matches(hours, in: section, pool: $0) }
+                let lengths: [Double?] = hours.facilityOnly == true ? [] : (hours.poolLength ?? length).map { [$0] }
+                    ?? Array(Set(programmePools.map(\.swimmingLength)))
+                return clock.plannedWindows(hours, section: section, plan: arrival).compactMap { window -> DirectoryResult.Match? in
+                    // Admission can end before swimming begins. Even an
+                    // untimed plan needs an available first minute.
+                    if !lengths.isEmpty, !lengths.contains(where: { length in
+                        length == nil || (hours.poolName == nil && poolCount(section, length: length) > 1)
+                            || !closures.contains { item in
+                                item.length == length && window.swimFrom < item.window.end
+                                    && SwimTime.swimmingMinutes(day, from: window.swimFrom, to: item.window.start) < (arrival.duration ?? 1)
+                                    && SwimTime.swimmingMinutes(day, from: item.window.start, to: item.window.end) > 0
+                            }
+                    }) { return nil }
+                    return DirectoryResult.Match(hours: hours, window: window)
                 }
             }
         }
@@ -134,47 +165,25 @@ public enum SwimDirectory {
                       filters.booking == .any || (section.reservationOnly == true) == (filters.booking == .bookingRequired) else { return false }
                 if let radius = filters.radius, let location,
                    section.location.map({ location.distance(to: $0) <= radius }) != true { return false }
-                guard length != nil || temperature != nil else { return true }
-                let blocked = filters.plan?.duration != nil && !includeOutsideHours ? [] : currentWindows(section)
-                    .filter { $0.window.publicLanes == 0 }.compactMap(\.length)
-                return pools(section).contains { pool in
-                    !blocked.contains(pool.swimmingLength ?? 0) || poolCount(section, length: pool.swimmingLength) > 1
-                }
+                return length == nil && temperature == nil || !pools(section).isEmpty
             }
             guard !sections.isEmpty else { return nil }
             if !terms.isEmpty {
-                let fields = [facility.name, facility.municipality, geography.countyName(String(code.prefix(2))),
-                              facility.operatorName, facility.hotel ?? ""] + sections.flatMap {
-                    [$0.name, $0.spaName ?? "", $0.address ?? "", $0.district ?? ""]
-                }
+                let area = geography.municipalityName(code)
+                let place = [facility.name, facility.municipality, area, geography.countyName(String(code.prefix(2))),
+                             facility.operatorName, facility.hotel ?? ""] + (facility.aliases ?? [])
+                let fields = place + sections.flatMap { [$0.name, $0.spaName ?? "", $0.address ?? "", $0.district ?? ""] }
                 let searchable = searchText(fields.joined(separator: " "))
-                if !terms.allSatisfy({ searchable.contains($0) }) { return nil }
+                if (municipality.isEmpty || searchText(area) != municipality)
+                    && !terms.allSatisfy({ searchable.contains($0) }) { return nil }
             }
             let status = Dictionary(uniqueKeysWithValues: sections.map { section in
-                (section.id, clock.availability([section], at: visit, include: includeHours))
+                (section.id, clock.availability([section], at: visit, upcoming: facility.upcoming == true, include: includeHours))
             })
             var matches = [String: DirectoryResult.Match]()
             if let plan = filters.plan, !includeOutsideHours {
                 for section in sections where status[section.id]?.kind == .open {
-                    let closures = plan.duration == nil ? [] : datedWindows(section).filter { $0.window.publicLanes == 0 }
-                    let options = section.hours.filter { $0.kind == .swim && includeHours(section, $0) }.flatMap { hours in
-                        let programmePools = pools(section).filter {
-                            (hours.poolName == nil || $0.name == hours.poolName)
-                                && (hours.poolLength == nil || $0.swimmingLength == hours.poolLength)
-                                && (hours.poolKind == nil || $0.kind == hours.poolKind)
-                        }
-                        let lengths = (hours.poolLength ?? length).map { [Optional($0)] }
-                            ?? Array(Set(programmePools.map(\.swimmingLength)))
-                        return clock.plannedWindows(hours, section: section, plan: plan).compactMap { window -> DirectoryResult.Match? in
-                            if let duration = plan.duration, !lengths.isEmpty, !lengths.contains(where: { length in
-                                length == nil || (hours.poolName == nil && poolCount(section, length: length) > 1)
-                                    || !closures.contains { $0.length == length && $0.window.start < window.swimFrom + duration
-                                        && window.swimFrom < $0.window.end }
-                            }) { return nil }
-                            return DirectoryResult.Match(hours: hours, window: window)
-                        }
-                    }
-                    matches[section.id] = options.min {
+                    matches[section.id] = swimMatches(section, plan).min {
                         $0.window.swimFrom == $1.window.swimFrom ? $0.window.end > $1.window.end : $0.window.swimFrom < $1.window.swimFrom
                     }
                 }
@@ -183,28 +192,40 @@ public enum SwimDirectory {
                 if includeOutsideHours || (filters.opening == .any && filters.plan == nil) { return true }
                 if filters.plan != nil { return matches[section.id] != nil }
                 guard let availability = status[section.id] else { return false }
-                if availability.kind == .open { return true }
-                guard openingWithin > 0, availability.kind == .opens, let date = availability.date, let start = availability.start else { return false }
-                return SwimTime.minutesUntil(now, date: date, minute: start, includeTomorrow: true).map { $0 <= openingWithin } ?? false
+                let checkLanes = (length != nil || temperature != nil) && !section.schedules.isEmpty
+                if availability.kind == .open { return !checkLanes || !swimMatches(section, SwimPlan(time: visit)).isEmpty }
+                guard openingWithin > 0, availability.kind == .opens, !availability.entryUnknown,
+                      let date = availability.date, let start = availability.start,
+                      let until = SwimTime.minutesUntil(now, date: date, minute: start, includeTomorrow: true),
+                      until <= openingWithin else { return false }
+                return !checkLanes || !swimMatches(section, SwimPlan(time: SwimTime(date: date, minute: start))).isEmpty
             }
             guard !included.isEmpty else { return nil }
-            let statusSections = !includeOutsideHours && (openingWithin > 0 || filters.plan != nil) ? included : sections
-            let combined = statusSections.count == 1
-                ? status[statusSections[0].id]! : clock.availability(statusSections, at: visit, include: includeHours)
+            let combined = included.count == 1
+                ? status[included[0].id]! : clock.availability(included, at: visit, upcoming: facility.upcoming == true, include: includeHours)
             if !includeOutsideHours && testsAvailability && combined.kind != .open { return nil }
             let entrances = included.compactMap { section -> (id: String, km: Double)? in
                 guard status[section.id]?.kind == combined.kind, let point = section.location, let location else { return nil }
                 return (section.id, location.distance(to: point))
             }
             let nearest = entrances.min { $0.km < $1.km }
-            let laneInfo = filters.plan == nil ? [] : included.flatMap { section in
-                currentWindows(section).compactMap { item -> DirectoryResult.LaneInfo? in
-                    guard length == nil || length == item.length, let count = item.window.publicLanes else { return nil }
+            let target = nearest.flatMap { best in included.first { $0.id == best.id } }
+                ?? included.first { $0.address != nil } ?? included[0]
+            var laneInfo = [DirectoryResult.LaneInfo]()
+            if let plan = filters.plan, let chosen = matches[target.id], chosen.hours.facilityOnly != true {
+                let laneLength = length ?? chosen.hours.poolLength
+                let start = chosen.window.swimFrom
+                laneInfo = datedWindows(target, on: plan.time.date).compactMap { item in
+                    guard item.window.start <= start, start < item.window.end, laneLength == nil || laneLength == item.length,
+                          let count = item.window.publicLanes else { return nil }
                     return .init(length: item.length, count: count)
                 }
             }
+            let planned = filters.plan.map {
+                SwimPlan(time: $0.time, duration: $0.duration, length: length, temperature: temperature, programme: $0.programme)
+            }
             return DirectoryResult(facility: facility, sections: included, sectionStatuses: status, status: combined,
-                                   distance: nearest?.km, nearestSection: nearest?.id, planned: filters.plan,
+                                   distance: nearest?.km, nearestSection: nearest?.id, planned: planned,
                                    planMatches: matches, laneInfo: laneInfo)
         }
 
@@ -236,6 +257,9 @@ public enum SwimDirectory {
 
     public static func searchText(_ value: String) -> String {
         value.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Locale(identifier: "sv"))
+            .replacingOccurrences(of: "\u{ad}", with: "")
+            .replacingOccurrences(of: "ø", with: "o").replacingOccurrences(of: "æ", with: "ae")
+            .replacingOccurrences(of: "þ", with: "th").replacingOccurrences(of: "ð", with: "d")
     }
 }
 

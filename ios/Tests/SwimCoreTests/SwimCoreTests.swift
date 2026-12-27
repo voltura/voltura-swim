@@ -68,19 +68,23 @@ final class SwimCoreTests: XCTestCase {
     }
 
     func testDirectoryMatchesWebFixture() throws {
-        let file = root.appendingPathComponent("ios/App/Generated/parity.json")
+        let custom = ProcessInfo.processInfo.environment["SWIM_PARITY_CATALOGUE"].flatMap { $0.isEmpty ? nil : $0 }
+        let name = custom == nil ? "parity.json" : "parity-local.json"
+        let file = root.appendingPathComponent("ios/App/Generated").appendingPathComponent(name)
         guard FileManager.default.fileExists(atPath: file.path) else {
             throw XCTSkip("Generate the current web fixture with node ios/prepare-parity-fixture.mjs.")
         }
         let fixture = try JSONDecoder().decode(ParityFixture.self, from: Data(contentsOf: file))
-        let catalogue = try Catalogue.validated(Data(contentsOf: root.appendingPathComponent("public/data/catalog.v1.json")),
-                                                generatedAt: fixture.generatedAt)
+        let source = custom.map { URL(fileURLWithPath: $0) } ?? root.appendingPathComponent("public/data/catalog.v1.json")
+        let catalogue = try Catalogue.validated(Data(contentsOf: source), generatedAt: fixture.generatedAt)
         let geography = try JSONDecoder().decode(Geography.self, from: Data(contentsOf: root.appendingPathComponent("data/sweden-geography.json")))
         let now = try XCTUnwrap(catalogueTimestamp(fixture.generatedAt))
         for test in fixture.cases {
             let results = SwimDirectory.search(catalogue.facilities, geography: geography, filters: test.filters.native,
                                                sort: .name, location: test.location, now: now, online: test.online ?? true)
-            XCTAssertEqual(Set(results.map(\.id)), Set(test.expected.keys), test.label)
+            let actualIDs = Set(results.map(\.id))
+            let expectedIDs = Set(test.expected.keys)
+            XCTAssertTrue(actualIDs == expectedIDs, "\(test.label), missing \(expectedIDs.subtracting(actualIDs).sorted()), extra \(actualIDs.subtracting(expectedIDs).sorted())")
             for result in results {
                 let expected = try XCTUnwrap(test.expected[result.id])
                 XCTAssertEqual(String(describing: result.status.kind), expected.kind, "\(test.label), \(result.id)")
@@ -88,6 +92,11 @@ final class SwimCoreTests: XCTestCase {
                 XCTAssertEqual(result.status.end, expected.end, "\(test.label), \(result.id)")
                 XCTAssertEqual(result.status.date, expected.date, "\(test.label), \(result.id)")
                 XCTAssertEqual(result.sections.map(\.id), expected.sections, "\(test.label), \(result.id)")
+                XCTAssertEqual(result.status.today.map { [$0.start, $0.end] }, expected.today, "\(test.label), \(result.id)")
+                XCTAssertEqual(result.status.lastEntry, expected.lastEntry, "\(test.label), \(result.id)")
+                XCTAssertEqual(result.status.entryUnknown, expected.entryUnknown, "\(test.label), \(result.id)")
+                XCTAssertEqual((result.status.bookingWindows ?? []).map { [$0.start, $0.end] }, expected.bookingWindows,
+                               "\(test.label), \(result.id)")
             }
         }
     }
@@ -192,6 +201,10 @@ private struct ParityFixture: Decodable {
         let end: Int?
         let date: String?
         let sections: [String]
+        let today: [[Int]]
+        let lastEntry: Bool
+        let entryUnknown: Bool
+        let bookingWindows: [[Int]]
 
         init(from decoder: Decoder) throws {
             var parts = try decoder.unkeyedContainer()
@@ -200,6 +213,10 @@ private struct ParityFixture: Decodable {
             end = try parts.decodeIfPresent(Int.self)
             date = try parts.decodeIfPresent(String.self)
             sections = try parts.decode([String].self)
+            today = try parts.decode([[Int]].self)
+            lastEntry = try parts.decode(Bool.self)
+            entryUnknown = try parts.decode(Bool.self)
+            bookingWindows = try parts.decode([[Int]].self)
         }
     }
 

@@ -1,0 +1,496 @@
+import Foundation
+import XCTest
+@testable import SwimCore
+
+final class VisitorRegressionTests: XCTestCase {
+    let date = "2026-12-28"
+    let stamp = "2026-12-28T09:00:00.000Z" // Monday at 10.00 in Stockholm
+    let stale = "2026-12-27T09:00:00.000Z"
+    var now: Date { catalogueTimestamp(stamp)! }
+    var clock: ScheduleClock { ScheduleClock(now: now, online: true) }
+
+    typealias Fields = [String: Any]
+    func source(_ checked: String? = nil) -> Fields {
+        ["url": "https://example.org/hours", "checkedAt": checked ?? stamp]
+    }
+
+    func slot(_ start: Int, _ end: Int, _ extra: Fields = [:]) -> Fields {
+        extra.merging(["start": start, "end": end], uniquingKeysWith: { first, _ in first })
+    }
+
+    func programme(_ slots: [Fields], _ extra: Fields = [:]) -> Fields {
+        let row: Fields = ["kind": "swim", "label": "Lap", "week": Array(repeating: slots, count: 7), "notes": [], "source": source()]
+        return row.merging(extra) { _, value in value }
+    }
+
+    func entry(_ slots: [Fields], _ extra: Fields = [:]) -> Fields {
+        programme(slots, extra.merging(["kind": "entry", "label": "Tickets"]) { first, _ in first })
+    }
+
+    func section(_ extra: Fields = [:]) -> Fields {
+        let row: Fields = ["id": "main", "name": "Main", "environment": "indoor", "hours": [programme([slot(480, 900)])],
+          "sources": ["hours": source(), "facts": source()], "holidays": [], "notices": [], "exceptions": [], "booking": [],
+          "pools": [["name": "Lap", "length": 25, "kind": "lap"]], "amenities": [:], "schedules": []]
+        return row.merging(extra) { _, value in value }
+    }
+
+    func venue(_ sections: [Fields], _ extra: Fields = [:]) -> Fields {
+        let value: Fields = ["id": "pool", "name": "Pool", "operator": "Operator", "municipality": "Stockholm",
+                             "directory": "https://example.org/", "sections": sections]
+        return value.merging(extra) { _, next in next }
+    }
+
+    func decode<T: Decodable>(_ row: Fields) throws -> T {
+        try JSONDecoder().decode(T.self, from: JSONSerialization.data(withJSONObject: row))
+    }
+
+    func status(_ extra: Fields) throws -> Availability {
+        clock.availability([try decode(section(extra))])
+    }
+
+    func testExpiredSwimmingEvidenceDoesNotConfirmWalkIn() throws {
+        let old = programme([slot(480, 900)], ["source": source(stale)])
+        let one: PoolSection = try decode(section(["hours": [old]]))
+        XCTAssertEqual(clock.availability([one]).kind, .unconfirmed)
+        XCTAssertTrue(clock.plannedWindows(one.hours[0], section: one, plan: .init(time: clock.today)).isEmpty)
+    }
+
+    func testStaleReceptionCannotConfirmArrival() throws {
+        let old = entry([slot(510, 840)], ["source": source(stale)])
+        let s: PoolSection = try decode(section(["hours": [programme([slot(480, 900)]), old]]))
+        XCTAssertEqual(clock.availability([s]).kind, .unconfirmed)
+        XCTAssertTrue(clock.plannedWindows(s.hours[0], section: s, plan: .init(time: clock.today)).isEmpty)
+    }
+
+    func testCurrentWaterTimetableSurvivesEarlierLastEntry() throws {
+        let value = try status(["hours": [programme([slot(480, 900)]), entry([slot(525, 780)])]])
+        XCTAssertTrue(value.lastEntry)
+        XCTAssertEqual(value.end, 780)
+        XCTAssertEqual(value.today.map(\.end), [900])
+        XCTAssertEqual(value.today.map(\.start), [480])
+    }
+
+    func testUnknownGateStillShowsPublishedFutureWaterTime() throws {
+        let unknown = entry([], ["week": Array(repeating: NSNull(), count: 7)])
+        let value = try status(["hours": [programme([slot(660, 840)]), unknown]])
+        XCTAssertEqual(value.kind, .opens)
+        XCTAssertEqual(value.start, 660)
+        XCTAssertEqual(value.today.map(\.start), [660])
+    }
+
+    func testPrivateSessionCannotOpenToWalkInSwimmers() throws {
+        XCTAssertNotEqual(try status(["nonPublicAccess": "privateHire"]).kind, .open)
+    }
+
+    func testGuaranteedLaterOpeningSurvivesAnUnverifiedNeighbour() throws {
+        let valid: PoolSection = try decode(section(["hours": [programme([slot(690, 810)])]]))
+        let missing: PoolSection = try decode(section(["id": "other", "sources": ["hours": source(stale)]]))
+        let value = clock.availability([valid, missing])
+        XCTAssertEqual(value.kind, .opens)
+        XCTAssertEqual(value.start, 690)
+    }
+
+    func testAnExplicitNewSeasonCanStartAfterAnUnknownDay() throws {
+        let next = programme([slot(690, 810)], ["validFrom": "2026-12-30", "validTo": "2027-01-03"])
+        let value = try status(["hours": [next]])
+        XCTAssertEqual(value.kind, .opens)
+        XCTAssertEqual(value.date, "2026-12-30")
+    }
+
+    func testExplicitAlternatingWeekExceptionWins() throws {
+        let day = "2027-01-11"
+        let exact: Fields = ["from": day, "to": day, "intervals": [slot(670, 750)]]
+        let hours = programme([slot(480, 900)], ["closedOnEvenWeekday": 0])
+        let s: PoolSection = try decode(section(["hours": [hours], "exceptions": [exact]]))
+        XCTAssertEqual(clock.hours(s.hours[0], section: s, on: day)?.first?.start, 670)
+        XCTAssertEqual(clock.hours(s.hours[0], section: s, on: "2027-01-25"), [])
+    }
+
+    func testUnrelatedReceptionSeasonDoesNotInvalidateClosedDesk() throws {
+        let active = entry([], ["validFrom": date, "validTo": date])
+        let later = entry([slot(480, 900)], ["validFrom": "2027-03-01", "validTo": "2027-05-01"])
+        let row: PoolSection = try decode(section(["hours": [programme([slot(480, 900)]), active, later]]))
+        XCTAssertEqual(clock.publicHours(row.hours[0], section: row, on: date), [])
+    }
+
+    func testVerifiedBookingHasTimesAndCannotBecomeWalkIn() throws {
+        let bookable: Fields = ["restricted": true, "publicBookable": true]
+        let row = programme([slot(540, 660, bookable)])
+        let value = try status(["reservationOnly": true, "hours": [row]])
+        XCTAssertEqual(String(describing: value.kind), "booking")
+        XCTAssertEqual(value.start, 540)
+        XCTAssertEqual(value.end, 660)
+        XCTAssertEqual(value.date, date)
+        XCTAssertEqual(try status(["reservationOnly": true]).kind, .unconfirmed)
+    }
+
+    func testBookingOnlyDayWithNoPublishedSessionsIsClosed() throws {
+        let value = try status(["reservationOnly": true, "hours": [programme([])]])
+        XCTAssertEqual(value.kind, .closed)
+    }
+
+    func testSeparateBookingSlotsStaySeparateAndSkipPastSlots() throws {
+        let booked: Fields = ["restricted": true, "publicBookable": true]
+        let slots = programme([slot(480, 600, booked), slot(600, 720, booked), slot(720, 840, booked)], ["weeklyBookingSlots": true])
+        let value = try status(["reservationOnly": true, "hours": [slots]])
+        XCTAssertEqual(value.start, 600)
+        XCTAssertEqual(value.end, 720)
+        XCTAssertEqual(value.today.map(\.start), [480, 600, 720])
+    }
+
+    func testDSTArrivalAndDurationUseStockholmTime() throws {
+        let row: PoolSection = try decode(section(["hours": [programme([slot(60, 195)])]]))
+        let day = "2027-03-28"
+        func windows(_ minute: Int, _ duration: Int) -> [SwimWindow] {
+            clock.plannedWindows(row.hours[0], section: row, plan: .init(time: .init(date: day, minute: minute), duration: duration))
+        }
+        XCTAssertEqual(windows(105, 30).count, 1)
+        XCTAssertTrue(windows(105, 45).isEmpty)
+        XCTAssertTrue(windows(130, 30).isEmpty)
+    }
+
+    func search(_ facility: Fields, at instant: Date? = nil, _ configure: (inout DirectoryFilters) -> Void) throws -> [DirectoryResult] {
+        let areas: Geography = try decode(["municipalities": [["0180", "Stockholm"]], "counties": [["01", "Stockholms län"]]])
+        var filters = DirectoryFilters()
+        configure(&filters)
+        return SwimDirectory.search([try decode(facility)], geography: areas, filters: filters, sort: .availability,
+                                    location: nil, now: instant ?? now, online: true)
+    }
+
+    func lanes(_ count: Int, _ start: Int, _ end: Int, length: Double = 25, on day: String? = nil) -> Fields {
+        let day = day ?? date
+        return ["url": "https://example.org/lanes", "checkedAt": stamp, "from": day, "to": day, "length": length,
+                "windows": [slot(start, end, ["date": day, "publicLanes": count, "activities": []])]]
+    }
+
+    func testDirectoryUpcomingCannotConfirmSwimming() throws {
+        let upcoming = venue([section()], ["upcoming": true])
+        XCTAssertEqual(try search(upcoming) { _ in }.first?.status.kind, .unconfirmed)
+        XCTAssertTrue(try search(upcoming) { $0.opening = .now }.isEmpty)
+    }
+
+    func testDirectoryOfficialMunicipalitySearch() throws {
+        let place = venue([section()], ["municipality": "Bromma", "municipalityCode": "0180"])
+        XCTAssertEqual(try search(place) { $0.query = "Stockholm   kommun" }.count, 1)
+        XCTAssertTrue(try search(place) { $0.query = "Holm kommun" }.isEmpty)
+    }
+
+    func testDirectoryFormerNameSearch() throws {
+        let place = venue([section()], ["aliases": ["Gamla Simhallen"]])
+        XCTAssertEqual(try search(place) { $0.query = "gamla" }.count, 1)
+    }
+
+    func testDirectoryNordicSearch() throws {
+        XCTAssertEqual(SwimDirectory.searchText("Sønder\u{ad}jylland Þór Eldhæð"), "sonderjylland thor eldhaed")
+    }
+
+    func testDirectoryUnverifiedEntryCannotPassWithinHour() throws {
+        let unknown = entry([], ["week": Array(repeating: NSNull(), count: 7)])
+        let place = venue([section(["hours": [programme([slot(630, 690)]), unknown]])])
+        XCTAssertTrue(try search(place) { $0.opening = .withinHour }.isEmpty)
+        XCTAssertTrue(try search(place) { _ in }.first?.status.entryUnknown == true)
+    }
+
+    func testDirectoryBuildingHoursCannotVerifyPoolLength() throws {
+        let hours = programme([slot(480, 900)], ["facilityOnly": true])
+        let place = venue([section(["hours": [hours]])])
+        XCTAssertTrue(try search(place) { $0.length = 25; $0.opening = .now }.isEmpty)
+        XCTAssertEqual(try search(place) { $0.opening = .now }.count, 1)
+    }
+
+    func testDirectoryPoolNameAndLengthMustMatchTogether() throws {
+        let hours = programme([slot(480, 900)], ["poolName": "Lap", "poolLength": 50])
+        let place = venue([section(["hours": [hours]])])
+        XCTAssertTrue(try search(place) { $0.length = 25; $0.opening = .now }.isEmpty)
+    }
+
+    func testDirectoryWarmPoolCannotBorrowOtherKindHours() throws {
+        let pools: [Fields] = [["name": "Lap", "length": 25, "kind": "lap", "temperature": [26, 28]],
+                               ["name": "Family", "length": 25, "kind": "leisure", "temperature": [32, 34]]]
+        let hours = programme([slot(480, 900)], ["poolKind": "lap", "poolLength": 25])
+        let place = venue([section(["pools": pools, "hours": [hours]])])
+        XCTAssertTrue(try search(place) { $0.temperature = 30; $0.opening = .now }.isEmpty)
+    }
+
+    func testDirectoryUnrelatedKindDoesNotSuppressGeneralHours() throws {
+        let wrongLength = programme([], ["poolLength": 50, "poolKind": "lap"])
+        let place = venue([section(["hours": [wrongLength, programme([slot(500, 780)])]])])
+        XCTAssertEqual(try search(place) { $0.length = 25; $0.opening = .now }.count, 1)
+    }
+
+    func testDirectoryLaneClosureAtNextOpening() throws {
+        let place = venue([section(["hours": [programme([slot(640, 740)])], "schedules": [lanes(0, 630, 690)]])])
+        XCTAssertTrue(try search(place) { $0.length = 25; $0.opening = .withinHour }.isEmpty)
+    }
+
+    func testDirectoryUntimedPlanStillNeedsAFirstMinute() throws {
+        let place = venue([section(["schedules": [lanes(0, 600, 660)]])])
+        XCTAssertTrue(try search(place) { $0.plan = .init(time: clock.today) }.isEmpty)
+    }
+
+    func testDirectoryEarlyAdmissionUsesWaterTime() throws {
+        let early = entry([slot(590, 615)], ["entryBeforeSwim": true])
+        let place = venue([section(["hours": [programme([slot(615, 730)]), early], "schedules": [lanes(0, 560, 615), lanes(3, 615, 730)]])])
+        let results = try search(place) { $0.length = 25; $0.plan = .init(time: clock.today) }
+        XCTAssertEqual(results.first?.laneInfo.map(\.count), [3])
+    }
+
+    func testDirectoryLanesReferToSelectedEntrance() throws {
+        let other = section(["id": "second", "address": "Street 1", "schedules": [lanes(3, 590, 660)]])
+        let place = venue([section(["schedules": [lanes(1, 590, 660)]]), other])
+        let results = try search(place) { $0.plan = .init(time: clock.today, duration: 30) }
+        XCTAssertEqual(results.first?.laneInfo.map(\.count), [3])
+    }
+
+    func testDirectoryLanesReferToChosenProgramme() throws {
+        let selected = programme([slot(480, 850)], ["poolLength": 25])
+        let place = venue([section(["hours": [selected], "schedules": [lanes(3, 590, 660), lanes(5, 590, 660, length: 50)]])])
+        let results = try search(place) { $0.plan = .init(time: clock.today, duration: 30) }
+        XCTAssertEqual(results.first?.laneInfo.map(\.count), [3])
+    }
+
+    func testDirectoryClosedLanesDoNotRemoveBuildingHours() throws {
+        let place = venue([section(["hours": [programme([slot(480, 850)], ["facilityOnly": true])],
+                                    "schedules": [lanes(0, 590, 660)]])])
+        let results = try search(place) { $0.plan = .init(time: clock.today, duration: 30) }
+        XCTAssertEqual(results.count, 1)
+        XCTAssertTrue(results.first?.laneInfo.isEmpty == true)
+    }
+
+    func testDirectorySpringLaneClosureUsesRealDuration() throws {
+        let day = "2027-03-28"
+        let place = venue([section(["hours": [programme([slot(60, 300)])], "schedules": [lanes(0, 190, 235, on: day)]])])
+        XCTAssertTrue(try search(place) { $0.plan = .init(time: .init(date: day, minute: 105), duration: 45) }.isEmpty)
+    }
+
+    func testDirectoryAfterTicketSalesStopSwimmersCanFinish() throws {
+        let tail = slot(615, 660, ["ticketSalesClosed": true, "restricted": true, "note": "Kassan stängd"])
+        let place = venue([section(["hours": [programme([slot(480, 615), tail])]])])
+        let results = try search(place) { $0.plan = .init(time: clock.today, duration: 45) }
+        XCTAssertEqual(results.first?.planMatches["main"]?.window.end, 660)
+        XCTAssertTrue(try search(place) { $0.plan = .init(time: .init(date: date, minute: 620)) }.isEmpty)
+    }
+
+    func testSharedFormEncodedProgramme() throws {
+        let url = try XCTUnwrap(URL(string: "https://swim.voltura.se/bad/pool/?area=main&when=2026-12-28T10%3A30&programme=Family+%2B+Swim"))
+        XCTAssertEqual(FacilityRoute(url: url)?.plan?.programme, "Family + Swim")
+    }
+
+    func testSharedSwedishLinkOrigin() throws {
+        let valid = try XCTUnwrap(URL(string: "HTTPS://SWIM.VOLTURA.SE/sv/bad/pool/"))
+        XCTAssertEqual(FacilityRoute(url: valid), FacilityRoute(id: "pool", swedish: true))
+        let invalid = try XCTUnwrap(URL(string: "https://guest@swim.voltura.se/sv/bad/pool/"))
+        XCTAssertNil(FacilityRoute(url: invalid))
+    }
+
+    func testSharedMissingHourCannotBecomePlan() throws {
+        let skipped = try XCTUnwrap(URL(string: "https://swim.voltura.se/bad/pool/?when=2027-03-28T02:25"))
+        XCTAssertNil(FacilityRoute(url: skipped)?.plan)
+        XCTAssertEqual(FacilityRoute(url: skipped)?.id, "pool")
+    }
+
+    func testSharedDurationMatchesWebChoices() throws {
+        let url = try XCTUnwrap(URL(string: "https://swim.voltura.se/bad/pool/?when=2026-12-28T10:30&duration=030"))
+        XCTAssertNil(FacilityRoute(url: url)?.plan?.duration)
+    }
+
+    func testSharedEmptyFieldsAreAbsent() throws {
+        let url = try XCTUnwrap(URL(string: "https://swim.voltura.se/bad/pool/?area=&when=2026-12-28T10:30&programme="))
+        let route = try XCTUnwrap(FacilityRoute(url: url))
+        XCTAssertNil(route.area)
+        XCTAssertNil(route.plan?.programme)
+    }
+
+    func recovery(_ sections: [Fields], _ configure: (inout DirectoryFilters) -> Void) throws -> DirectoryRecovery {
+        let areas: Geography = try decode(["municipalities": [["0180", "Stockholm"]], "counties": [["01", "Stockholms län"]]])
+        var filters = DirectoryFilters()
+        configure(&filters)
+        let facility: Facility = try decode(venue(sections))
+        return DirectoryRecovery.suggest(facilities: [facility], geography: areas, filters: filters, point: nil, now: now, online: true)
+    }
+
+    func testSharedRecoveryFindsLaneReopening() throws {
+        let place = section(["schedules": [lanes(0, 550, 630)]])
+        let result = try recovery([place]) { $0.plan = .init(time: clock.today, duration: 45, length: 25) }
+        guard case .time(let plan) = result else { return XCTFail("No suggestion after lane closure") }
+        XCTAssertEqual(plan.time.minute, 630)
+        XCTAssertEqual(plan.length, 25)
+        XCTAssertEqual(plan.duration, 45)
+    }
+
+    func testSharedRecoveryFindsSecondAdmission() throws {
+        let place = section(["hours": [programme([slot(620, 640), slot(660, 840)]), entry([slot(620, 630), slot(680, 790)])]])
+        let result = try recovery([place]) { $0.plan = .init(time: clock.today, duration: 45) }
+        guard case .time(let plan) = result else { return XCTFail("Second admission was missed") }
+        XCTAssertEqual(plan.time.minute, 680)
+    }
+
+    func testSharedRecoveryKeepsDurationAndPoolConstraints() throws {
+        let place = section(["hours": [programme([slot(620, 840)])], "pools": [["name": "Lap", "length": 25, "temperature": [30, 31]]]])
+        let result = try recovery([place]) { $0.plan = .init(time: clock.today, duration: 30, length: 25, temperature: 29) }
+        guard case .time(let plan) = result else { return XCTFail("Missing later option") }
+        XCTAssertEqual(plan.length, 25)
+        XCTAssertEqual(plan.temperature, 29)
+    }
+
+    func testSharedRecoveryRespectsProgramme() throws {
+        let other = programme([slot(625, 690)], ["label": "Family"])
+        let wanted = programme([slot(660, 810)], ["label": "Lap"])
+        let group: Hours = try decode(wanted)
+        let result = try recovery([section(["hours": [other, wanted]])]) { $0.plan = .init(time: clock.today, duration: 60, programme: group.programmeKey) }
+        guard case .time(let plan) = result else { return XCTFail("Missing Lap programme") }
+        XCTAssertEqual(plan.programme, group.programmeKey)
+        XCTAssertEqual(plan.time.minute, 660)
+    }
+
+    func testSharedRecoverySkipsMembersAndPrivateSessions() throws {
+        for extra in [["memberSwimming": true] as Fields, ["nonPublicAccess": "schoolClubOnly"]] {
+            let item = section(extra.merging(["sources": ["hours": source(stale)]]) { first, _ in first })
+            if case .unconfirmed = try recovery([item], { $0.opening = .now }) {
+                XCTFail("Restricted sessions must not be suggested for public walk-in")
+            }
+        }
+    }
+
+    func testSharedRecoveryCanRemoveAccessFilter() throws {
+        let result = try recovery([section()]) { $0.access = .memberSwimming }
+        guard case .remove(let title, let revised) = result else { return XCTFail("No membership filter alternative") }
+        XCTAssertEqual(title, "swimAccess")
+        XCTAssertEqual(revised.access, .any)
+    }
+
+    func testSharedRecoveryCanRemoveBookingFilter() throws {
+        let result = try recovery([section()]) { $0.booking = .bookingRequired }
+        guard case .remove(let title, let revised) = result else { return XCTFail("No booking filter alternative") }
+        XCTAssertEqual(title, "swimBooking")
+        XCTAssertEqual(revised.booking, .any)
+    }
+
+    func testFeedSummaryAndLinkChooseSameEntrance() throws {
+        let other = section(["id": "second", "address": "Street 1", "schedules": [lanes(3, 590, 660)]])
+        let place = venue([section(["schedules": [lanes(1, 590, 660)]]), other])
+        let result = try XCTUnwrap(search(place) { $0.plan = .init(time: clock.today, duration: 30) }.first)
+        XCTAssertEqual(result.route().area, "second")
+        XCTAssertEqual(result.route(area: "main").area, "main")
+    }
+
+    func testFeedPlanSharesActivePoolFilters() throws {
+        let place = venue([section(["pools": [["name": "Lap", "length": 25, "temperature": [30, 31]]]])])
+        let result = try XCTUnwrap(search(place) {
+            $0.length = 25
+            $0.temperature = 29
+            $0.plan = .init(time: clock.today, duration: 30)
+        }.first)
+        XCTAssertEqual(result.route().plan?.length, 25)
+        XCTAssertEqual(result.route().plan?.temperature, 29)
+    }
+
+    func testFeedReportRejectsUnusableWebsite() throws {
+        var report = PoolReport(type: .missing, name: "Pool", municipality: "Stockholm")
+        XCTAssertTrue(report.valid)
+        for website in ["text", "https:///pool", "https://name@example.org/", "ftp://example.org/", "https://example.org/" + String(repeating: "a", count: 490)] {
+            report.website = website
+            XCTAssertFalse(report.valid, website)
+        }
+        report.website = "https://example.org/badhus/Örebro"
+        XCTAssertTrue(report.valid)
+        let json = try JSONSerialization.jsonObject(with: JSONEncoder().encode(report)) as? Fields
+        XCTAssertEqual(json?["website"] as? String, "https://example.org/badhus/%C3%96rebro")
+    }
+
+    func testFeedReportUsesHandlerTextLimits() throws {
+        var report = PoolReport(type: .correction, name: "Pool\nInvalid", municipality: "Stockholm", details: "Hours")
+        XCTAssertFalse(report.valid)
+        report.name = "Pool"
+        report.details = String(repeating: "x\r\n", count: 500)
+        XCTAssertTrue(report.valid)
+        report.details += "x"
+        XCTAssertFalse(report.valid)
+    }
+
+    func testFeedRejectsEmptyOperatorHost() {
+        XCTAssertNil(operatorURL("https:///entry"))
+        XCTAssertNotNil(operatorURL("https://example.org/entry"))
+    }
+
+    func testFeedStampCannotNormalizeOrIgnoreText() {
+        XCTAssertNil(catalogueTimestamp(stamp + " extra"))
+        XCTAssertNil(catalogueTimestamp("2026-02-31T12:00:00Z"))
+        XCTAssertNotNil(catalogueTimestamp("2026-12-28T10:00:00+01:00"))
+    }
+
+    func readFeed(_ extra: Fields = [:], facility: Fields = [:]) throws -> Catalogue {
+        let object: Fields = ["version": 1, "generatedAt": stamp, "directories": [], "facilities": [venue([section(extra)], facility)]]
+        return try Catalogue.validated(JSONSerialization.data(withJSONObject: object))
+    }
+
+    func testFeedRejectsSeasonEndingBeforeItStarts() throws {
+        let invalid = programme([], ["validFrom": "2027-01-05", "validTo": date])
+        XCTAssertThrowsError(try readFeed(["hours": [invalid]]))
+        XCTAssertNoThrow(try readFeed())
+    }
+
+    func testFeedRejectsBrokenHolidayRules() {
+        XCTAssertThrowsError(try readFeed(["holidays": [["name": "Julafton", "kind": "cap", "start": 900, "end": 480]]]))
+        XCTAssertThrowsError(try readFeed(["exceptions": [["from": date, "to": date, "floor": 900, "cap": 480]]]))
+    }
+
+    func testFeedRejectsImpossibleClosureDates() {
+        let notice: Fields = ["url": "https://example.org/", "text": "Closed", "from": "2027-02-29", "to": "2027-03-05"]
+        XCTAssertThrowsError(try readFeed(["closure": notice]))
+    }
+
+    func testFeedRejectsBrokenLaneWindows() {
+        var schedule = lanes(-3, 550, 630)
+        schedule["title"] = "Lanes"
+        XCTAssertThrowsError(try readFeed(["schedules": [schedule]]))
+        schedule["windows"] = [slot(620, 590, ["date": date, "publicLanes": 3, "activities": []])]
+        XCTAssertThrowsError(try readFeed(["schedules": [schedule]]))
+        schedule["windows"] = [slot(590, 620, ["date": date, "publicLanes": 3, "activities": []])]
+        XCTAssertNoThrow(try readFeed(["schedules": [schedule]]))
+    }
+
+    func testFeedRejectsInvalidPoolValues() {
+        XCTAssertThrowsError(try readFeed(["pools": [["name": "Lap", "length": -25]]]))
+        XCTAssertThrowsError(try readFeed(["pools": [["name": "Lap", "quantity": 0]]]))
+        XCTAssertThrowsError(try readFeed(["pools": [["name": "Lap", "temperature": [31, 310]]]]))
+        XCTAssertNoThrow(try readFeed(["pools": [["name": "Sea", "temperature": [0, 22]]]]))
+    }
+
+    func testFeedRejectsContradictoryBookingEvidence() {
+        let invalid = programme([slot(600, 700, ["publicBookable": true])])
+        XCTAssertThrowsError(try readFeed(["hours": [invalid]]))
+        let invalidGate = programme([slot(600, 700, ["ticketSalesClosed": true, "restricted": true])])
+        XCTAssertThrowsError(try readFeed(["hours": [invalidGate]]))
+    }
+
+    func testFeedRejectsBadSourceReferences() {
+        XCTAssertThrowsError(try readFeed(["sources": ["hours": source("no timestamp"), "facts": source()]]))
+        XCTAssertThrowsError(try readFeed(["sources": ["hours": source(), "facts": ["url": "", "checkedAt": stamp]]]))
+        XCTAssertNoThrow(try readFeed(["sources": ["hours": source(""), "facts": source()]]))
+        XCTAssertNoThrow(try readFeed(["pools": [["name": "Lap", "lanes": 8, "lanesSource": source("2026-12-04")]]]))
+        XCTAssertFalse(Source(url: "https://example.org/", checkedAt: date).isFresh(at: now))
+    }
+
+    func testFeedRejectsInvalidClassTimes() {
+        let sessions: [Fields] = [slot(980, 970, ["name": "Yoga"])]
+        XCTAssertThrowsError(try readFeed(facility: ["classes": ["date": date, "source": source(), "sessions": sessions]]))
+    }
+
+    func testFeedRetainsNewestTranslationsForOfflineUse() async throws {
+        let storage = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: storage) }
+        let older = "20261228T080000000Z"
+        let current = "20261228T090000000Z"
+        let transport = SwimTransport { request in
+            let name = request.url?.path.contains(current) == true ? "new" : "old"
+            return (Data("{\"version\":1,\"locale\":\"en\",\"texts\":{\"pool\":\"\(name)\"}}".utf8), 200)
+        }
+        let repo = CatalogueRepository(storage: storage, transport: transport)
+        _ = try await repo.translations(release: current, locale: "en")
+        _ = try await repo.translations(release: older, locale: "en")
+        let offline = CatalogueRepository(storage: storage, transport: .init { _ in throw URLError(.notConnectedToInternet) })
+        let dictionary = try await offline.translations(release: current, locale: "en")
+        XCTAssertEqual(dictionary["pool"], "new")
+    }
+}

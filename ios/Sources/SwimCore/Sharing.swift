@@ -14,14 +14,20 @@ public struct FacilityRoute: Hashable, Sendable {
     }
 
     public init?(url: URL) {
-        guard url.scheme == "https", url.host == "swim.voltura.se", url.port == nil,
-              url.user == nil, url.password == nil, let components = URLComponents(url: url, resolvingAgainstBaseURL: false) else { return nil }
+        guard url.scheme?.lowercased() == "https", url.host?.lowercased() == "swim.voltura.se", url.port == nil,
+              url.user == nil, url.password == nil, var components = URLComponents(url: url, resolvingAgainstBaseURL: false) else { return nil }
         let path = components.path.split(separator: "/")
         let isSwedish = path.first == "sv"
         let route = isSwedish ? path.dropFirst() : path[...]
         guard route.count == 2, route.first == "bad", let id = route.last, isFacilityID(String(id)) else { return nil }
+        // Web links use application/x-www-form-urlencoded. Decode a raw +
+        // as a space while leaving the encoded literal %2B intact.
+        components.percentEncodedQuery = components.percentEncodedQuery?.replacingOccurrences(of: "+", with: "%20")
         let items = components.queryItems ?? []
-        func field(_ key: String) -> String? { items.first(where: { $0.name == key })?.value }
+        func field(_ key: String) -> String? {
+            guard let text = items.first(where: { $0.name == key })?.value, !text.isEmpty else { return nil }
+            return text
+        }
         func number(_ key: String) -> Double? {
             guard let value = field(key).flatMap(Double.init), value.isFinite, value > 0 else { return nil }
             return value
@@ -30,8 +36,8 @@ public struct FacilityRoute: Hashable, Sendable {
         if let when = field("when"), when.wholeMatch(of: #/[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}/#) != nil {
             let date = String(when.prefix(10))
             let times = when.suffix(5).split(separator: ":").compactMap { Int($0) }
-            if times.count == 2, times[0] < 24, times[1] < 60, SwimTime.isValidDate(date) {
-                let duration = field("duration").flatMap(Int.init).flatMap { SwimTime.durations.contains($0) ? $0 : nil }
+            if times.count == 2, times[0] < 24, times[1] < 60, SwimTime.isValidDate(date), times[0] != SwimTime.skippedHour(date) {
+                let duration = SwimTime.durations.first { String($0) == field("duration") }
                 plan = SwimPlan(time: SwimTime(date: date, minute: times[0] * 60 + times[1]), duration: duration,
                                 length: number("length"), temperature: number("temperature"), programme: field("programme"))
             }
@@ -58,5 +64,17 @@ public struct FacilityRoute: Hashable, Sendable {
         // URLSearchParams treats '+' as a space.
         components.percentEncodedQuery = components.percentEncodedQuery?.replacingOccurrences(of: "+", with: "%2B")
         return components.url
+    }
+}
+
+public extension DirectoryResult {
+    func route(area: String? = nil, swedish: Bool = false) -> FacilityRoute {
+        let section = area ?? nearestSection ?? sections.first(where: { $0.address != nil })?.id ?? sections.first?.id
+        let match = section.flatMap { planMatches[$0] }
+        let plan = planned.map {
+            SwimPlan(time: $0.time, duration: $0.duration, length: $0.length, temperature: $0.temperature,
+                     programme: match?.hours.programmeKey ?? $0.programme)
+        }
+        return FacilityRoute(id: id, area: section, plan: plan, swedish: swedish)
     }
 }
