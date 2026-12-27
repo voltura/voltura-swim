@@ -1,17 +1,12 @@
-"""Read one public photo and encode a 400 px card thumbnail."""
+"""Download one bounded public HTTPS photo for the isolated thumbnail encoder."""
 import http.client
-import io
 import ipaddress
 import socket
 import ssl
 import sys
 from urllib.parse import urljoin, urlsplit
 
-from PIL import Image, ImageOps
-
 MAX_BYTES = 12 * 1024 * 1024
-MAX_DECODED_PIXELS = 24_000_000
-Image.MAX_IMAGE_PIXELS = 40_000_000
 
 
 class PublicHTTPSConnection(http.client.HTTPSConnection):
@@ -62,27 +57,8 @@ def download(url):
     raise ValueError(f"Too many photo redirects: {url}")
 
 
-def encode(raw):
-    with Image.open(io.BytesIO(raw), formats=("JPEG", "PNG", "WEBP", "AVIF", "GIF")) as source:
-        pixels = source.width * source.height
-        if source.format == "JPEG" and MAX_DECODED_PIXELS < pixels <= Image.MAX_IMAGE_PIXELS:
-            source.draft(source.mode, (800, 800))
-        if source.width * source.height > MAX_DECODED_PIXELS:
-            raise ValueError("Photo exceeds the pixel limit")
-        oriented = ImageOps.exif_transpose(source)
-        mode = "RGBA" if "A" in oriented.getbands() or "transparency" in oriented.info else "RGB"
-        image = oriented.convert(mode)
-    thumb = ImageOps.fit(image, (400, 300), method=Image.Resampling.LANCZOS)
-    output = io.BytesIO()
-    thumb.save(output, "WEBP", quality=78, method=4)
-    return output.getvalue()
-
-
 if __name__ == "__main__":
     try:
-        raw = sys.stdin.buffer.read(MAX_BYTES + 1) if sys.argv[1] == "-" else download(sys.argv[1])
-        if len(raw) > MAX_BYTES:
-            raise ValueError(f"Photo exceeds {MAX_BYTES} bytes")
-        sys.stdout.buffer.write(encode(raw))
-    except (OSError, ValueError, Image.DecompressionBombError) as error:
+        sys.stdout.buffer.write(download(sys.argv[1]))
+    except (OSError, ValueError, http.client.HTTPException) as error:
         sys.exit(str(error))

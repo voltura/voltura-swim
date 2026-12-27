@@ -52,6 +52,7 @@ cp -- "$source_dir"/deploy/lenovo-refresh/*.{mjs,py,sh} app/deploy/lenovo-refres
 cd app
 npm ci --ignore-scripts --include=dev --no-fund
 npm audit --audit-level=low
+node --input-type=module -e 'import sharp from "sharp"; import { load } from "cheerio"; if (!sharp.format.webp.output.buffer || load("<p>pool</p>")("p").text() !== "pool") process.exit(1)'
 if [[ ${1:-} != --use-installed-system-deps ]]; then
   export DEBIAN_FRONTEND=noninteractive
   apt-get update
@@ -59,10 +60,10 @@ if [[ ${1:-} != --use-installed-system-deps ]]; then
   node node_modules/playwright/cli.js install-deps chromium
 fi
 python3.14 -m venv "$runtime/python"
-"$runtime/python/bin/python" -m pip install --only-binary=:all: --upgrade 'pip==26.3'
-"$runtime/python/bin/pip" install --only-binary=:all: -r scripts/translation-requirements.txt -r scripts/thumbnail-requirements.txt
+"$runtime/python/bin/python" -m pip install --only-binary=:all: --upgrade 'pip==26.3.1'
+"$runtime/python/bin/pip" install --only-binary=:all: -r scripts/translation-requirements.txt
 "$runtime/python/bin/python" -m pip check
-"$runtime/python/bin/python" -c 'import ctranslate2, sentencepiece; from PIL import features; assert features.check("webp"); from opencc import OpenCC; assert OpenCC("s2twp").convert("游泳课程") == "游泳課程"'
+"$runtime/python/bin/python" -c 'import ctranslate2, sentencepiece; from opencc import OpenCC; assert OpenCC("s2twp").convert("游泳课程") == "游泳課程"'
 if ! id "$account" >/dev/null 2>&1; then
   useradd --system --user-group --home-dir "$state" --no-create-home --shell /usr/sbin/nologin "$account"
 fi

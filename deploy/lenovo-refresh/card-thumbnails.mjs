@@ -7,7 +7,9 @@ import { promisify } from "node:util";
 import { facilityThumbnails } from "../../src/photos.ts";
 
 const exec = promisify(execFile);
-const encoder = fileURLToPath(new URL("./encode-thumbnail.py", import.meta.url));
+const downloader = fileURLToPath(new URL("./download-thumbnail.py", import.meta.url));
+const encoder = fileURLToPath(new URL("./encode-thumbnail.mjs", import.meta.url));
+const maxPhotoBytes = 12 * 1024 * 1024;
 const kotkaPhotos = new Set([
   "https://www.kotka.fi/wp-content/uploads/2026/09/P1111719-1-scaled.jpg",
   "https://www.kotka.fi/wp-content/uploads/2026/09/image00004-scaled.jpg",
@@ -29,9 +31,15 @@ const cacheRules = Buffer.from([
 ].join("\n"));
 
 async function encode(python, url, signal) {
-  const options = { encoding: "buffer", timeout: 14_000, signal, maxBuffer: 512_000 };
+  const encodeBytes = async bytes => {
+    const encoding = exec(process.execPath, [encoder], { encoding: "buffer", timeout: 14_000, signal, maxBuffer: 512_000 });
+    encoding.child.stdin.on("error", () => {});
+    encoding.child.stdin.end(bytes);
+    return (await encoding).stdout;
+  };
   try {
-    return (await exec(python, [encoder, url], options)).stdout;
+    const result = await exec(python, [downloader, url], { encoding: "buffer", timeout: 14_000, signal, maxBuffer: maxPhotoBytes });
+    return encodeBytes(result.stdout);
   } catch (error) {
     if (signal.aborted || !kotkaPhotos.has(url)
       || !error.stderr?.toString().includes("CERTIFICATE_VERIFY_FAILED")) throw error;
@@ -51,15 +59,13 @@ async function encode(python, url, signal) {
     const headers = response?.headers() ?? {};
     const size = Number(headers["content-length"]);
     if (response?.status() !== 200 || response.url() !== url || response.request().redirectedFrom()
-      || !/^image\/jpeg\b/iu.test(headers["content-type"] ?? "") || !(size > 0 && size <= 12 * 1024 * 1024)) {
+      || !/^image\/jpeg\b/iu.test(headers["content-type"] ?? "") || !(size > 0 && size <= maxPhotoBytes)) {
       throw new Error("Unexpected Kotka browser response for " + url);
     }
     const download = await response.body();
     signal.throwIfAborted();
-    const encoding = exec(python, [encoder, "-"], options);
-    encoding.child.stdin.on("error", () => {});
-    encoding.child.stdin.end(download);
-    return (await encoding).stdout;
+    if (download.length > maxPhotoBytes) throw new Error("Kotka photo exceeds the size limit");
+    return await encodeBytes(download);
   } finally {
     await browser.close();
   }

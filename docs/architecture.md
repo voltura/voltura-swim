@@ -52,7 +52,7 @@ The pool catalogue and translation dictionaries are JSON files. Missing-pool rep
 3. The publisher uploads to a new release directory, checks the public HTTPS bytes of the catalogue, facility index and included dictionaries, then replaces the pointer in one operation. This activates a complete release without a GitHub build.
 4. The browser revalidates the pointer and fetches files from the same release. The pointer must be revalidated, while successfully served release files can be cached as immutable. The data host allows the app’s origin to read the files across domains.
 
-The publisher creates a 400 pixel WebP for each photo selected by directory cards and uploads it to the shared one.com data directory under `thumbs/`. A thumbnail enters the catalogue after its SFTP upload succeeds. Identical thumbnails keep their URL. Each refresh processes the outstanding photos within the service's time budget. The original source URL and attribution appear in the facility photo gallery.
+The publisher downloads selected card photos over HTTPS, limits each download to 12 MiB and encodes a centred 400 × 300 WebP in a separate process. The encoder reads the first frame of JPEG, PNG, GIF, WebP or AVIF input, applies the camera orientation and strips metadata. It accepts up to 24 million pixels, with a 40 million pixel ceiling for JPEG sources that can shrink during decoding. The publisher uploads the result to the shared one.com data directory under `thumbs/`. A thumbnail enters the catalogue after its SFTP upload succeeds. Identical thumbnails keep their URL. Each refresh processes the outstanding photos within the service's time budget. The original source URL and attribution appear in the facility photo gallery.
 
 ## Delays, cleanup and recovery
 

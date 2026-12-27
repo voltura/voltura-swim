@@ -34,7 +34,7 @@ npm ci
 npm run dev
 ```
 
-When updating the runtime, check the current Node 26 LTS release, run `npm outdated` and `npm audit`, and check the publisher's installed pip and translation packages against PyPI advisories. Review deprecations in the clean install output. Cheerio 1.2.0 uses an older HTML decoder, so Swim pins the encoding-sniffer version already adopted by Cheerio upstream. Revisit the override when upgrading Cheerio. The optional ssh2 native builds are disabled. The staging upload exercises its JavaScript implementation.
+When updating the runtime, check the current Node 26 LTS release, run `npm outdated`, `npm ls --all` and `npm audit`, and check the publisher's installed pip and translation packages against PyPI advisories. Review deprecations in the clean install output. The [runtime checks](docs/verification.md#publisher-runtime) cover the HTML parser, photo encoder and SFTP client. The app ships Leaflet. The collector and build dependencies stay out of the web bundle.
 
 On an existing publisher installation, pass `--use-installed-system-deps` to `prepare-runtime.sh` to build a new private runtime using the installed Ubuntu packages. The script checks Python, Chromium and a live Medley timetable. Publish from that runtime in staging before switching the production runtime. Check Ubuntu's installed and candidate versions for host-package warnings.
 

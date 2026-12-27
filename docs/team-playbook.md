@@ -62,7 +62,7 @@ node --version
 npm --version
 ~~~
 
-The initial Ubuntu 26.04 LTS setup uses Node 26.14.0 and npm 12.2.3 under `/opt/node-v26.14.0-linux-x64` with commands in `/usr/local/bin`. Python 3, PHP CLI with SQLite and mbstring, and the Playwright Chromium headless shell are available. No Cloud PATH export is needed here.
+The initial Ubuntu 26.04 LTS setup installed Node 26.14.0 under `/opt/node-v26.14.0-linux-x64`. Check the active Node and npm versions against `.node-version` and the `packageManager` field in `package.json` before installing dependencies. Python 3, PHP CLI with SQLite and mbstring, and the Playwright Chromium headless shell are available. No Cloud PATH export is needed here.
 
 The WSL clone has separate Git refs and dependencies. Windows-only changes are invisible to it until transferred. Agree on checkout ownership, verify the expected full SHA and preserve unfinished work. Avoid running Linux npm or Git writes against the Windows tree under `/mnt/c`. Rerun `npm ci` when dependencies change. After a Playwright upgrade, run `npx playwright install --only-shell chromium`.
 
@@ -77,7 +77,7 @@ Use the designated thread on host `durable`. Read recent work with `read_thread`
 Kim authorized direct briefs and follow-ups via `send_message_to_thread`. Use `wait_threads` with the previous poll cursor and check the returned task ID and SHA with `read_thread`. An initial wait can return an earlier completion. Review the result before integrating it. Existing approvals for pushes, deployments, production changes and destructive operations still apply.
 
 1. Include the owner, branch, expected commit SHA, task scope, acceptance criteria and who will push. The saved source is `main`, but the Cloud checkout can be named `work`. Compare the full SHA and confirm that the candidate is available through Git before requesting verification of local work.
-2. Select the installed project runtime in each new Cloud shell. The default shell used Node 24.22.3 during setup. Expect Node 26.14.0 and npm 12.2.3 after the PATH change. Confirm the checkout matches the brief before editing or testing.
+2. Select the installed project runtime in each new Cloud shell. The default shell used Node 24.22.3 during setup. Compare the versions after the PATH change with `.node-version` and `package.json` on the branch under test. Confirm the checkout matches the brief before editing or testing.
 
 ~~~sh
 cd /workspace/voltura-swim || exit 1

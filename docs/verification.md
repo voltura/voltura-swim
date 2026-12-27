@@ -20,3 +20,23 @@ The [pull request workflow](../.github/workflows/check.yml) runs the normal suit
 ## Collection monitoring
 
 Use the [collection review guide](collection-review.md) for the private dashboard, source assignments and worker handoff. Run `node --test tests/collection-health.test.mjs tests/nordic-refresh-budget.test.mjs` for the registry, history, cursor and market count checks.
+
+## Publisher runtime
+
+Use the repository’s Node and npm versions. Start from a clean installation in the Linux checkout.
+
+```sh
+npm ci
+npm ls --all
+npm audit --audit-level=low
+npm outdated
+node --test tests/publisher-runtime.test.mjs tests/card-thumbnails.test.mjs tests/publication.test.mjs
+node --test --test-name-pattern="dated municipal calendars" tests/swim.test.mjs
+python3 -B -m unittest discover -s deploy/collector-release
+```
+
+Cheerio 1.2 still requests older versions of the HTML decoder, CSS parser, parse5 and domutils. The overrides in `package.json` keep these parsers current. The [DOM adapter](../scripts/cheerio-dom-adapter/index.mjs) forwards to the upstream domutils package and re-exports `isTag` from domhandler for the current selectors. Keep the adapter directory in any runtime package. When upgrading Cheerio, check whether its selectors still need the adapter and run the full importer suite before removing it.
+
+The publisher uses prebuilt Sharp binaries for thumbnail encoding. Include the optional platform packages when installing with `npm ci --ignore-scripts`. The SFTP client runs with its optional native builds disabled. The focused tests exercise the image encoder, HTML selection, SFTP client initialization and simulated uploads. Verify a staged publication separately when updating the remote runtime.
+
+On the publisher, check `python/bin/python -m pip check` and `python/bin/python -m pip list --outdated` inside the active runtime. Check each installed version against PyPI advisories. Use the [collector release instructions](../deploy/collector-release/README.md) to switch runtimes. A Pages release updates the site and leaves the publisher’s private runtime unchanged.
