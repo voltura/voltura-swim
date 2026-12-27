@@ -19,7 +19,7 @@ import { imageCredits, municipalityGuideTitle, spaCountLabel, spaGuideText } fro
 import { base, browseAreaParam, escape as e, facilityId, filteredResultsHash, href, httpsUrl, ordinalOptions, pagePath, plannedVisit, poolMapPath, routedPath } from "./html";
 import { icon } from "./icons";
 import { languages, resolveLanguage, translate, type Language, type LanguagePreference, type Message } from "./i18n";
-import { acquireLocation, locationRefreshAge, refineLocation, type LocationFix, type Point } from "./location";
+import { acquireLocation, browserLocation, locationRefreshAge, refineLocation, type LocationFix, type Point } from "./location";
 import { updateLocationStatus } from "./location-status";
 import { amenityKeys, normalizeCatalogueTemperatures, type AmenityKey, type Catalog, type Facility } from "./model";
 import { liveCatalogue, offlineCatalogue } from "./live-catalogue";
@@ -116,6 +116,7 @@ let settings = restoreSettings();
 const venueWarmup = createVenueWarmup();
 let warmupVenue: Facility | undefined, warmupPlan: VenueWarmupPlan | undefined;
 let marketLocationStatus: MarketLocationStatus = "idle";
+let marketLookup: AbortController | undefined;
 const setPointerLightEnabled = installPointerLight();
 let favorites = restoreFavorites();
 let favoritesCollapsed = restoreFavoritesCollapsed();
@@ -774,6 +775,9 @@ function render({ restoreSearchFocus = true } = {}) {
   }
   if (isMarketChooser()) {
     if (isStatistics()) {
+      marketLookup?.abort();
+      marketLookup = undefined;
+      marketLocationStatus = "idle";
       document.title = `${t("poolStatistics")} · Voltura Swim`;
       root.innerHTML = shell(statisticsView(locale));
       void showStatistics(root.querySelector<HTMLElement>("#nordic-results")!, locale);
@@ -2364,7 +2368,7 @@ function syncGuideLocationButton() {
   if (!button) return;
   const focused = document.activeElement === button;
   button.hidden = view === "map" || !needsLocationRequest() ||
-    (guideDirectoryScope()?.spa === true && (!locationPermissionChecked || locationPending || locationPermission?.state === "granted"));
+    (guideDirectoryScope()?.spa === true && (!locationPermissionChecked || locationPending));
   button.setAttribute("aria-disabled", String(locationPending));
   if (focused && button.hidden) root.querySelector<HTMLElement>('[data-view="list"]')?.focus({ preventScroll: true });
 }
@@ -2387,7 +2391,7 @@ function rememberLocationUse(state: "used" | "denied") {
 
 function useLocation(complete?: (found: boolean) => void, showCoverageFeedback = false, restoringAccess = false) {
   if (locationPending) return;
-  const geo = navigator.geolocation;
+  const geo = browserLocation();
   const request = ++locationRequest;
   const isCurrent = () => request === locationRequest;
   const showFeedback = () => scopedNearestSort() || showCoverageFeedback && Boolean(guideDirectoryScope());
@@ -2423,8 +2427,14 @@ function useLocation(complete?: (found: boolean) => void, showCoverageFeedback =
   };
   locationPending = true;
   if (complete || showFeedback()) renderLocationResults();
-  stopLocationAcquisition = acquireLocation(geo, receive, rememberFailure,
+  const stop = acquireLocation(geo, receive, rememberFailure,
     locationFix ? undefined : () => locationPermission?.state, { stopOnDenial: restoringAccess });
+  if (locationPending && isCurrent()) {
+    stopLocationAcquisition = () => {
+      stop();
+      complete?.(false);
+    };
+  }
 }
 
 function locationNeedsRefresh() {
@@ -2460,16 +2470,13 @@ async function observeLocationPermission() {
   try {
     const permission = await navigator.permissions?.query({ name: "geolocation" });
     locationPermission = permission;
-    let previousState = permission?.state;
     permission?.addEventListener("change", () => {
       const state = permission.state;
-      const revoked = previousState === "granted" && state === "denied";
-      previousState = state;
       if (state === "denied") rememberLocationUse("denied");
       syncGuideLocationButton();
       if (state === "granted") refreshGrantedLocation();
       // A prompt status can coexist with a successful one-time location result.
-      else if (state === "denied" && (locationFix || revoked && locationPending)) {
+      else if (state === "denied" && (locationFix || locationPending)) {
         ++locationRequest;
         stopLocationAcquisition?.();
         stopLocationAcquisition = undefined;
@@ -2882,7 +2889,10 @@ document.addEventListener("click", event => {
   if (action === "suggest-market" && marketLocationStatus !== "locating") {
     marketLocationStatus = "locating";
     updateMarketLocationStatus(root, locale, marketLocationStatus);
-    void locateMarket().then(state => {
+    const lookup = marketLookup = new AbortController();
+    void locateMarket(lookup.signal).then(state => {
+      if (lookup.signal.aborted) return;
+      marketLookup = undefined;
       if (isMarket(state)) {
         marketLocationStatus = "idle";
         if (isMarketChooser()) {

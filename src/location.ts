@@ -22,6 +22,11 @@ export function distance(a: Point, b: Point) {
   return 12_742 * Math.asin(Math.min(1, Math.sqrt(half)));
 }
 
+export function browserLocation() {
+  try { return navigator.geolocation; }
+  catch { return undefined; }
+}
+
 export type LocationFix = { point: Point; accuracy: number; timestamp: number };
 export const locationRefreshAge = 15_000;
 const targetAccuracy = 10;

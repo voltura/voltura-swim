@@ -64,12 +64,6 @@ function createClusters(map: L.Map, markers: L.LayerGroup, label: (count: number
     const popup = L.popup({ maxWidth: 280 }).setLatLng(cluster.marker.getLatLng()).setContent(clusterList(cluster.locations)).openOn(map);
     openList = { key, popup };
     const element = popup.getElement();
-    element?.addEventListener("keydown", event => {
-      if (event.key !== "Escape") return;
-      event.preventDefault();
-      event.stopPropagation();
-      popup.remove();
-    });
     if (document.activeElement === cluster.marker.getElement()) {
       element?.querySelector<HTMLAnchorElement>(".pool-cluster-list a")?.focus({ preventScroll: true });
     }
@@ -236,6 +230,11 @@ function fitPopupCover(popup: L.Popup, size: L.Point) {
   const frame = popup.getElement();
   const link = frame?.querySelector<HTMLAnchorElement>(".pool-popup-title[data-cover]");
   if (!frame || !link || !link.dataset.cover) return;
+  const updateLayout = () => {
+    const focused = document.activeElement;
+    popup.update();
+    if (focused instanceof HTMLElement && frame.contains(focused)) focused.focus({ preventScroll: true });
+  };
   const previous = link.querySelector<HTMLImageElement>("img");
   const image = previous ?? document.createElement("img");
   image.alt = "";
@@ -249,20 +248,18 @@ function fitPopupCover(popup: L.Popup, size: L.Point) {
   if (!fits()) image.classList.remove("landscape");
   if (!fits() || (!image.classList.contains("landscape") && link.scrollWidth > link.clientWidth + 1)) {
     image.remove();
-    if (previous) popup.update();
+    if (previous) updateLayout();
     return;
   }
   if (!previous) {
     image.onerror = () => {
       image.remove();
       delete link.dataset.cover;
-      if (frame.contains(link)) popup.update();
+      if (frame.contains(link)) updateLayout();
     };
     image.src = link.dataset.cover;
   }
-  const focused = document.activeElement;
-  popup.update();
-  if (focused instanceof HTMLElement && frame.contains(focused)) focused.focus({ preventScroll: true });
+  updateLayout();
 }
 
 function updatePoolMarker(point: L.Marker, popup: HTMLElement, location: Point, label: string, kind: string, priorKind: string, nearby: boolean) {
@@ -353,6 +350,40 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
     fitPopupCover(popup, map.getSize());
     popup.getElement()?.querySelector(".leaflet-popup-close-button")?.setAttribute("aria-label", controls.closePopup);
   });
+  // The marker and popup controls have button roles. Leaflet handles Enter
+  // on keypress but leaves Space to scroll the page.
+  container.addEventListener("keydown", event => {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.key === "Escape") {
+      // Leaflet also listens on document and may consume Escape after a
+      // popup has closed. Leave the second press for the native dialog.
+      if (currentPopup || surface.matches(":modal")) event.stopPropagation();
+      if (currentPopup) {
+        event.preventDefault();
+        currentPopup.remove();
+      }
+      return;
+    }
+    const target = event.target;
+    if (!(target instanceof HTMLElement) || event.key !== " " && event.key !== "Enter") return;
+    if (target.matches(".leaflet-popup-close-button") && event.key === " ") {
+      event.preventDefault();
+      target.click();
+      return;
+    }
+    if (!target.matches(".pool-marker, .user-location-marker")) return;
+    event.preventDefault();
+    target.click();
+    currentPopup?.getElement()?.querySelector<HTMLElement>(".pool-popup-title, .leaflet-popup-close-button")
+      ?.focus({ preventScroll: true });
+  });
+  const restorePinFocus = (point: L.Marker) => {
+    point.on("popupclose", ({ popup }) => {
+      if (popup.getElement()?.contains(document.activeElement) || document.activeElement === document.body) {
+        point.getElement()?.focus({ preventScroll: true });
+      }
+    });
+  };
   addFullscreenToggle(map, surface, controls.fullscreen);
   const attribution = '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
   const base = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -389,9 +420,9 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
   locateControl.append(locate, locateMessage);
   L.DomEvent.disableClickPropagation(locateControl);
   function syncLocationControl() {
-    const positionVisible = Boolean(userLocation && (!primarySectionId || map.getBounds().contains(userLocation.getLatLng())));
+    const positionVisible = Boolean(userLocation && map.getBounds().contains(userLocation.getLatLng()));
     const marker = userLocation?.getElement();
-    if (primarySectionId && marker) marker.tabIndex = positionVisible ? 0 : -1;
+    if (marker) marker.tabIndex = positionVisible ? 0 : -1;
     locate.hidden = positionVisible;
   }
   const fitPadding = L.point(28, 28);
@@ -450,6 +481,7 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
             icon: L.divIcon({ className: "user-location-marker", iconSize: [18, 18], iconAnchor: [9, 9] }) }).addTo(map);
           const description = document.createElement("span");
           description.textContent = positionLabel;
+          restorePinFocus(userLocation);
           userLocation.bindTooltip(description).bindPopup(description.cloneNode(true) as HTMLElement);
           userLocation.getElement()?.setAttribute("aria-label", positionLabel);
         } else userLocation.setLatLng(position);
@@ -492,6 +524,7 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
           if (currentPopup && point.getPopup() === currentPopup) fitPopupCover(currentPopup, map.getSize());
         }
         else {
+          restorePinFocus(point);
           point.on("add", () => {
             const element = point.getElement();
             if (!element) return;

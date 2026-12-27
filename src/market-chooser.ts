@@ -2,7 +2,7 @@ import { listedPoolCountLabel } from "./coverage-list.ts";
 import { escape as e } from "./html.ts";
 import { icon } from "./icons.ts";
 import { translate, type Language } from "./i18n.ts";
-import { acquireLocation, refineLocation, type LocationFix } from "./location.ts";
+import { acquireLocation, browserLocation, refineLocation, type LocationFix } from "./location.ts";
 import { updateLocationStatus } from "./location-status.ts";
 import { marketCountLoader } from "./market-count-loader.ts";
 import { liveListedPoolCount } from "./live-catalogue";
@@ -63,17 +63,24 @@ export function updateMarketLocationStatus(root: HTMLElement, locale: Language, 
   updateLocationStatus(status, message, tone);
 }
 
-export async function locateMarket(): Promise<Market | "failed" | "unavailable"> {
-  const geo = navigator.geolocation;
+export async function locateMarket(signal: AbortSignal): Promise<Market | "failed" | "unavailable"> {
+  const geo = browserLocation();
   if (!geo) return "unavailable";
   let permission: PermissionStatus | undefined;
-  void navigator.permissions?.query({ name: "geolocation" }).then(value => { permission = value; }, () => {});
+  try {
+    void navigator.permissions?.query({ name: "geolocation" }).then(value => { permission = value; }, () => {});
+  } catch {
+    // A browser can provide location even without Permissions API support.
+  }
   try {
     const [fix, { suggestMarket }] = await Promise.all([
-      new Promise<LocationFix | undefined>(resolve => acquireLocation(geo, resolve, () => resolve(undefined), () => permission?.state)),
+      new Promise<LocationFix | undefined>(resolve => {
+        const stop = acquireLocation(geo, resolve, () => resolve(undefined), () => permission?.state);
+        signal.addEventListener("abort", () => { stop(); resolve(undefined); }, { once: true });
+      }),
       import("./market-location.ts"),
     ]);
-    if (!fix) return "unavailable";
+    if (!fix || signal.aborted || permission?.state === "denied") return "unavailable";
     const identify = ({ point: [latitude, longitude], accuracy }: LocationFix) =>
       suggestMarket({ latitude, longitude, accuracy });
     const market = identify(fix);
@@ -89,6 +96,7 @@ export async function locateMarket(): Promise<Market | "failed" | "unavailable">
         stop?.();
       }, () => resolve("failed"));
       if (found) stop?.();
+      else if (stop) signal.addEventListener("abort", stop, { once: true });
     });
   } catch {
     return "failed";

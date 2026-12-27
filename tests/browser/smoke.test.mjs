@@ -73,7 +73,7 @@ async function openPage(t, options = {}) {
 }
 
 async function openDirectory(page) {
-  await page.goto(origin, { waitUntil: "domcontentloaded" });
+  await page.goto(process.env.SWIM_HOSTED_SWEDEN === "1" ? origin + "/se/" : origin, { waitUntil: "domcontentloaded" });
   await page.locator("#filtered-cards .card").first().waitFor();
 }
 
@@ -2120,4 +2120,199 @@ test("installed app does not pass off the directory as an unknown venue offline"
   await page.goto(origin + "/bad/unknown-offline-fixture/");
   await page.locator(".empty[role=status]").first().waitFor();
   assert.equal(await page.locator("main h1").count(), 0);
+});
+
+function holdLocation() {
+  const permission = Object.assign(new EventTarget(), { state: "prompt" });
+  navigator.permissions.query = async () => permission;
+  Geolocation.prototype.getCurrentPosition = success => {
+    window.returnPosition = () => success({ coords: { latitude: 59.33, longitude: 18.06, accuracy: 3 }, timestamp: Date.now() });
+  };
+  window.denyPosition = () => {
+    permission.state = "denied";
+    permission.dispatchEvent(new Event("change"));
+  };
+}
+
+test("country location never redirects away from statistics on a late reply", async t => {
+  const page = await openPage(t);
+  await page.addInitScript(holdLocation);
+  await page.goto(origin + "/?choose=1");
+  await page.locator("#suggest-market").click();
+  await page.waitForFunction(() => window.returnPosition);
+  await page.locator('a[data-chooser-view][href*="statistics"]').first().click();
+  await page.locator("#statistics-heading").waitFor();
+  await page.evaluate(() => window.returnPosition());
+  await page.waitForLoadState("networkidle");
+  assert.equal(new URL(page.url()).searchParams.get("view"), "statistics");
+  await page.goBack();
+  assert.equal(await page.locator("#suggest-market").getAttribute("aria-disabled"), "false");
+});
+
+test("country location works when optional permission queries throw", async t => {
+  const page = await openPage(t);
+  await page.addInitScript(() => {
+    navigator.permissions.query = () => { throw new TypeError("Permissions unsupported"); };
+    Geolocation.prototype.getCurrentPosition = success => {
+      success({ coords: { latitude: 59.33, longitude: 18.06, accuracy: 3 }, timestamp: Date.now() });
+    };
+  });
+  await page.goto(origin + "/?choose=1");
+  await page.locator("#suggest-market").click();
+  await page.waitForURL(origin + "/se/");
+});
+
+function disableLocation() {
+  Object.defineProperty(navigator, "geolocation", { get() { throw new DOMException("Unavailable", "SecurityError"); } });
+}
+
+test("country location recovers if the browser blocks geolocation access", async t => {
+  const page = await openPage(t);
+  await page.addInitScript(disableLocation);
+  await page.goto(origin + "/?choose=1");
+  await page.locator("#suggest-market").click();
+  assert.equal(await page.locator("#suggest-market").getAttribute("aria-disabled"), "false");
+  assert.ok(await page.locator("#market-status").textContent());
+});
+
+test("directory location restores the sort when the browser blocks geolocation access", async t => {
+  const page = await openPage(t);
+  await page.addInitScript(disableLocation);
+  await page.goto(origin + "/se/");
+  await page.locator("#filtered-cards .card").first().waitFor();
+  await page.getByRole("button", { name: "Nearest", exact: true }).click();
+  assert.equal(await page.locator("#sort").inputValue(), "availability");
+  assert.equal(await page.locator("#location-state").isVisible(), true);
+});
+
+test("directory location leaves the spa retry control available after acquisition fails", async t => {
+  const page = await openPage(t, { permissions: ["geolocation"] });
+  await page.addInitScript(() => {
+    Geolocation.prototype.getCurrentPosition = () => { throw new Error("GPS unavailable"); };
+  });
+  await page.goto(origin + "/sv/spas/");
+  await page.locator("#filtered-cards .card").first().waitFor();
+  assert.equal(await page.locator('[data-action="coverage-location"]').isVisible(), true);
+});
+
+test("directory location cancels a pending map request when permission changes to denied", async t => {
+  const page = await openPage(t);
+  await page.addInitScript(holdLocation);
+  await serveSearchFixture(page);
+  await page.goto(origin + "/map/");
+  const button = page.locator(".map-location-toggle");
+  await button.click();
+  await page.waitForFunction(() => window.returnPosition);
+  await page.evaluate(() => window.denyPosition());
+  assert.equal(await button.isDisabled(), false);
+  assert.match(await page.locator(".map-location-message").textContent(), /unavailable|could not|couldn.t|unable/i);
+  await page.evaluate(() => window.returnPosition());
+  assert.equal(await page.locator(".user-location-marker").count(), 0);
+});
+
+test("directory location can recenter after filtering the map away from the visitor", async t => {
+  const page = await openPage(t, { permissions: ["geolocation"], geolocation: { latitude: 55.6, longitude: 13, accuracy: 5 } });
+  await page.goto(origin + "/map/");
+  const visitor = page.locator(".user-location-marker");
+  await visitor.waitFor();
+  await page.locator("#query").fill(poolName);
+  await page.waitForFunction(() => {
+    const marker = document.querySelector(".user-location-marker").getBoundingClientRect();
+    const map = document.querySelector(".leaflet-container").getBoundingClientRect();
+    return marker.top > map.bottom || marker.right < map.left;
+  });
+  assert.equal(await visitor.evaluate(node => node.tabIndex), -1);
+  const control = page.locator(".map-location-toggle");
+  await control.click();
+  assert.equal(await visitor.evaluate(node => node.tabIndex), 0);
+  assert.equal(await control.isVisible(), false);
+});
+
+async function keyboardMap(t) {
+  const page = await openPage(t);
+  await serveSearchFixture(page);
+  await page.goto(origin + "/map/");
+  const marker = page.locator(".pool-marker");
+  await marker.waitFor();
+  await page.locator(".map-fullscreen-toggle").click();
+  await marker.focus();
+  return { page, marker, title: page.locator(".pool-popup-title") };
+}
+
+test("keyboard map opens a single pool with Space", async t => {
+  const { page, title } = await keyboardMap(t);
+  await page.keyboard.press("Space");
+  assert.equal(await title.isVisible(), true);
+});
+
+test("keyboard map puts a pool link within reach when pressing Enter", async t => {
+  const { page, title } = await keyboardMap(t);
+  await page.keyboard.press("Enter");
+  await title.waitFor();
+  assert.ok(await title.evaluate(node => node === document.activeElement));
+});
+
+test("keyboard map closes the pool before leaving fullscreen with Escape", async t => {
+  const { page, marker, title } = await keyboardMap(t);
+  await page.keyboard.press("Enter");
+  await title.focus();
+  await page.keyboard.press("Escape");
+  assert.ok(await page.locator(".map-surface").evaluate(dialog => dialog.matches(":modal")));
+  await title.waitFor({ state: "hidden" });
+  assert.ok(await marker.evaluate(node => node === document.activeElement));
+  // Returning focus to the marker can reveal its keyboard tooltip.
+  if (await page.locator("#app-tooltip").isVisible()) await page.keyboard.press("Escape");
+  await page.keyboard.press("Escape");
+  await page.locator(".map-surface:modal").waitFor({ state: "detached" });
+});
+
+test("keyboard map returns focus to the pool after activating the popup close control", async t => {
+  const { page, marker, title } = await keyboardMap(t);
+  await page.keyboard.press("Enter");
+  await title.waitFor();
+  await page.locator(".leaflet-popup-close-button").press("Enter");
+  await title.waitFor({ state: "hidden" });
+  assert.ok(await marker.evaluate(node => node === document.activeElement));
+});
+
+test("keyboard map supports Space on the popup close button", async t => {
+  const { page, marker, title } = await keyboardMap(t);
+  await marker.click();
+  await title.waitFor();
+  await page.locator(".leaflet-popup-close-button").press("Space");
+  await title.waitFor({ state: "hidden", timeout: 1500 });
+  assert.ok(await marker.evaluate(node => node === document.activeElement));
+});
+
+test("keyboard map supports Space on the current location marker", async t => {
+  const page = await openPage(t, { permissions: ["geolocation"], geolocation: { latitude: 59.31, longitude: 18.06, accuracy: 5 } });
+  await serveSearchFixture(page);
+  await page.goto(origin + "/map/");
+  const marker = page.locator(".user-location-marker");
+  await marker.press("Space");
+  assert.ok(await page.locator(".leaflet-popup-content").isVisible());
+});
+
+test("keyboard map keeps the focused title when its cover fails after opening", async t => {
+  const page = await openPage(t);
+  const data = JSON.parse(await readFile(catalogueFile, "utf8"));
+  const venue = data.facilities.find(item => item.id === poolId);
+  const [section] = venue.sections;
+  venue.sections = [section];
+  const stem = dataHost + "data/thumbs/" + "f".repeat(64);
+  data.cardThumbnails = Object.fromEntries(section.photos.map(photo => [photo.url, stem]));
+  await page.route(dataHost + "data/releases/" + catalogue.release + "/catalog.v1.json",
+    route => reply(route, { ...data, facilities: [venue] }));
+  const { promise: waitForFocus, resolve: resume } = Promise.withResolvers();
+  await page.route(stem + "-400.webp", async route => { await waitForFocus; await route.abort(); });
+  await page.goto(origin + "/map/");
+  await page.locator(".pool-marker").click();
+  const cover = page.locator(".pool-popup-cover");
+  const title = page.locator(".pool-popup-title");
+  try {
+    await cover.waitFor();
+    await title.focus();
+  } finally { resume(); }
+  await cover.waitFor({ state: "detached" });
+  assert.equal(await title.evaluate(node => node === document.activeElement), true);
 });
