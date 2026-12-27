@@ -40,5 +40,5 @@ export function municipalityForPath(path: string) {
   if (name) return { code, name };
 }
 
-export const facilityPageTitle = (name: string, area: string, swedish: boolean) =>
-  swedish ? `${name} i ${area}` : `${name} in ${area}`;
+export const facilityPageTitle = (name: string, area: string, locale: string) =>
+  !area || name === area ? name : locale === "sv" ? `${name} i ${area}` : locale === "en" ? `${name} in ${area}` : `${name} · ${area}`;

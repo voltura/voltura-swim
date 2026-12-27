@@ -203,6 +203,14 @@ test("Nordic venue initial markup includes only sourced visitor information", as
     base: "/", site: "https://swim.voltura.se", revision: "test", catalogue: { facilities: [] }, locations: [],
     production: true, now, catalogues: [{ market: "fi", snapshot: fi, pilot: false }, { market: "no", snapshot: no, pilot: false }] });
   const main = async path => (await readFile(new URL(path + "index.html", dist), "utf8")).match(/<main[^>]*>[^]*?<\/main>/u)[0];
+  const venue = fi.facilities.find(item => item.id === "fi-wintterin-uimahalli");
+  for (const [prefix, separator] of [["", " in "], ["fi/", " · "], ["sv/", " i "]]) {
+    const page = await readFile(new URL("fi/" + prefix + "bad/wintterin-uimahalli/index.html", dist), "utf8");
+    const title = venue.name + separator + venue.municipality + " · Voltura Swim";
+    assert.ok(page.includes("<title>" + title + "</title>"));
+    assert.ok(page.includes('property="og:title" content="' + title + '"'));
+    assert.ok(page.includes("<h1>" + venue.name + "</h1>"));
+  }
   const wintterin = await main("fi/bad/wintterin-uimahalli/");
   assert.ok(wintterin.includes(section.visit.notes[0]));
   assert.match(wintterin, /href="tel:\+358504205203"/u);

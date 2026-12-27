@@ -617,7 +617,7 @@ function guideResultsView() {
   const guide = guideDirectoryScope();
   const nationalSpaGuide = guide?.spa && !guide.county;
   const options = nationalSpaGuide ? coverageSortOptions(t) : [["name", t("name")], ["nearest", t("nearest")]] satisfies [string, string][];
-  return `<div class="guide-directory directory">
+  return `<div class="guide-directory directory"${guide?.municipality ? ' id="municipality-results" tabindex="-1"' : ""}>
     <div class="controls"><div class="result-summary"><p id="result-count" role="status"></p>
       ${coverageLocationButton(t("mapLocate"), true)}
     </div>${directoryViewControls()}</div>
@@ -777,20 +777,23 @@ function render({ restoreSearchFocus = true } = {}) {
   const guide = browse && guideDirectoryScope();
   let content = browse ? coverageMarkup(browse) : catalogueView();
   if (guide) content += guideResultsView();
-  if (venue) document.title = `${facilityPageTitle(venue.name, venue.municipality, locale === "sv")} · Voltura Swim`;
+  if (venue) document.title = `${facilityPageTitle(venue.name, venue.municipality, locale)} · Voltura Swim`;
   else if (!selectedFacility && !browse) document.title = directoryTitle();
+  const country = activeMarket === "se" ? "" : ` · ${localizedMarketName(activeMarket, locale)}`;
   if (browse === "stockholm-50m") {
     document.title = `${stockholmGuideText(locale).title} · Voltura Swim`;
   } else if (browse === "municipality") {
     const municipality = municipalityForPath(routedPath());
-    if (municipality) document.title = `${municipalityGuideTitle(locale, municipality.name)} · Voltura Swim`;
+    if (municipality) document.title = `${municipalityGuideTitle(locale, municipality.name)}${country} · Voltura Swim`;
   } else if (browse === "spa") {
     document.title = `${spaGuideText(locale, spaCountyForPath(routedPath())).title} · Voltura Swim`;
   } else if (browse === "spa-counties") {
-    document.title = `${spaGuideText(locale).counties} · Voltura Swim`;
+    document.title = `${spaGuideText(locale).counties}${country} · Voltura Swim`;
   } else if (browse) {
     const region = browse === "counties" ? countyName(readDirectoryArea().county) : "";
-    document.title = `${region ? municipalityGuideTitle(locale, region) : t(browse === "statistics" ? "poolStatistics" : "browseCounties")} · Voltura Swim`;
+    const heading = region ? municipalityGuideTitle(locale, region) : t(browse === "statistics" ? "poolStatistics" : "browseCounties");
+    const level = region && country ? ` · ${t("county")}` : "";
+    document.title = `${heading}${level}${country} · Voltura Swim`;
   }
   if (selectedFacility) {
     content = venue ? detailMarkup(venue)
@@ -810,7 +813,10 @@ function render({ restoreSearchFocus = true } = {}) {
       <button class="button" data-action="retry">${tHtml("retry")}</button>`;
   }
   lastDetailMarkup = selectedFacility ? content : "";
+  const restoreMunicipalityLink = location.hash === "#municipality-results" && root.contains(document.activeElement)
+    && document.activeElement?.id === "municipality-results";
   root.innerHTML = shell(content);
+  if (restoreMunicipalityLink) root.querySelector<HTMLElement>("#municipality-results")?.focus();
   revealCoverageMap();
   scheduleScrollUpdate();
   if (!selectedFacility && (!browse || guide)) {
@@ -999,7 +1005,7 @@ function updateDetail() {
   const main = root.querySelector<HTMLElement>("#main");
   if (!venue || !main) return;
   syncVenueWarmup(venue);
-  document.title = `${facilityPageTitle(venue.name, venue.municipality, locale === "sv")} · Voltura Swim`;
+  document.title = `${facilityPageTitle(venue.name, venue.municipality, locale)} · Voltura Swim`;
   if (detailTab === "map" && map) {
     renderDetailMap(venue);
     if (main.querySelector(".map-surface.is-fullscreen[open]")) return;

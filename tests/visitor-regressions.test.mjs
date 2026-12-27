@@ -437,3 +437,11 @@ test("requested swimming durations and lane closures use elapsed time across the
   assert.equal(result(105, 30).length, 0);
   assert.equal(result(100, 30).length, 1);
 });
+
+test("gallery labels preserve the city, water play and handrail in the source captions", () => {
+  assert.equal(reviewedCatalogueEnglish("Ådalshallens bassäng med vattenlek"), "Water play in the pool at Ådalshallen");
+  assert.equal(reviewedCatalogueEnglish("Clarion Hotel Sea U vid hamnen i Helsingborg (exteriör)"),
+    "Exterior of Clarion Hotel Sea U by the harbour in Helsingborg");
+  assert.equal(reviewedCatalogueEnglish("Trappan med ledstång ner i simbassängen på Sigtuna Fritidscenter · Foto: Tapani Röyttä"),
+    "The steps and handrail into the pool at Sigtuna Fritidscenter. Photo by Tapani Röyttä");
+});

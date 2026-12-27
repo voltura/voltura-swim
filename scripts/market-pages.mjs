@@ -1,5 +1,6 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { listedPoolCountLabel } from "../src/coverage-list.ts";
+import { facilityPageTitle } from "../src/geography.ts";
 import { municipalityGuideTitle, spaCountLabel, spaGuideText } from "../src/guide-copy.ts";
 import { geographyForMarket } from "../src/market-geography.ts";
 import { escape as e, href, sectionWebsite } from "../src/html.ts";
@@ -17,7 +18,7 @@ import { withAppRevision } from "./search-pages.mjs";
 export async function publishMarketPages({ dist, template, base, site, revision, catalogue, catalogues, locations, production, now = new Date() }) {
   const link = (path, name) => `<a href="${e(base + path)}">${e(name)}</a>`;
   const list = entries => `<ul>${entries.map(entry => `<li>${entry}</li>`).join("")}</ul>`;
-  const publish = async ({ path, locale = "en", title, description = title, body, alternates, canonicalPath = path, index = true }) => {
+  const publish = async ({ path, locale = "en", title, heading = title, description = title, body, alternates, canonicalPath = path, index = true }) => {
     const url = site + "/" + canonicalPath;
     const fullTitle = e(`${title} · Voltura Swim`);
     // The country chooser keeps the site-wide sharing copy from index.html.
@@ -32,7 +33,7 @@ export async function publishMarketPages({ dist, template, base, site, revision,
         ${production && !path ? '<meta name="google-site-verification" content="IgaWcUJSeCeBDPc2B6g16qNweuWu149sjShGiNw_Cks">' : ""}
         ${Object.entries(index ? alternates ?? {} : {}).map(([lang, other]) => `<link rel="alternate" hreflang="${lang}" href="${e(site + "/" + other)}">`).join("")}
       </head>`)
-      .replace('<div id="app"></div>', () => `<div id="app"><main class="page" data-published-page><div class="title"><h1>${e(title)}</h1></div>${body}</main></div>`);
+      .replace('<div id="app"></div>', () => `<div id="app"><main class="page" data-published-page><div class="title"><h1>${e(heading)}</h1></div>${body}</main></div>`);
     const directory = new URL(path, dist);
     await mkdir(directory, { recursive: true });
     await writeFile(new URL("index.html", directory), withAppRevision(markup, revision));
@@ -67,11 +68,11 @@ export async function publishMarketPages({ dist, template, base, site, revision,
     for (const locale of marketLanguages) {
       const prefix = lang => market + "/" + (lang === "en" ? "" : lang + "/");
       const t = (message, values) => translate(locale, message, values);
-      const page = (relative, title, body, index = !pilot, description = title) => {
+      const page = (relative, title, body, index = !pilot, description = title, heading = title) => {
         const alternates = Object.fromEntries(marketLanguages.map(lang => [lang, prefix(lang) + relative]));
         const languageLinks = marketLanguages.filter(lang => lang !== locale).map(lang =>
           `<a lang="${lang}" hreflang="${lang}" href="${e(base + alternates[lang])}">${e(languages[lang])}</a>`).join(" · ");
-        return publish({ path: prefix(locale) + relative, locale, title, description, body: body + `<p>${languageLinks}</p>`, index,
+        return publish({ path: prefix(locale) + relative, locale, title, heading, description, body: body + `<p>${languageLinks}</p>`, index,
           alternates: { ...alternates, "x-default": alternates.en } });
       };
       const venueUrl = facility => prefix(locale) + "bad/" + facility.id.slice(market.length + 1) + "/";
@@ -110,8 +111,10 @@ export async function publishMarketPages({ dist, template, base, site, revision,
         await page(spaPagePath(), spaCopy.title,
           `<p>${e(spaCopy.intro)}</p><p>${home}${spaIndex ? " · " + spaIndex : ""}</p>` + spaList(spas), !pilot, spaCopy.intro);
         if (spaIndex) {
-          await page(indexPath, spaCopy.counties, `<p>${spaHome}</p>` + list(geo.regions.map(([code, name]) =>
-            link(prefix(locale) + spaPagePath(code), `${name} · ${spaCountLabel(locale, spasByRegion.get(code)?.length ?? 0)}`))));
+          const title = `${spaCopy.counties} · ${marketName}`;
+          const links = geo.regions.map(([code, name]) =>
+            link(prefix(locale) + spaPagePath(code), `${name} · ${spaCountLabel(locale, spasByRegion.get(code)?.length ?? 0)}`));
+          await page(indexPath, title, `<p>${spaHome}</p>` + list(links), !pilot, title, spaCopy.counties);
           for (const [code] of geo.regions) {
             const copy = spaGuideText(locale, code, market);
             const regionalSpas = spasByRegion.get(code) ?? [];
@@ -124,21 +127,24 @@ export async function publishMarketPages({ dist, template, base, site, revision,
       await page("regions/", `${t("browseRegions")} · ${marketName}`, `<p>${home}</p>` + guide + regions);
       for (const [region, name] of geo.regions) {
         const municipalities = geo.municipalities.filter(([, , code]) => code === region);
-        await page(`regions/${region}/`, municipalityGuideTitle(locale, name), `<p>${regionsHome}</p>` +
+        const heading = municipalityGuideTitle(locale, name);
+        const title = `${heading} · ${locale === info.language ? info.region : t("region")} · ${marketName}`;
+        await page(`regions/${region}/`, title, `<p>${regionsHome}</p>` +
           list(municipalities.map(([code, label]) => {
             const venues = byMunicipality.get(code) ?? [];
             return link(prefix(locale) + `municipalities/${code}/`, label) + " · " +
               e(listedPoolCountLabel(locale, venues.length)) + (venues.length ? list(venues.map(venueSummary)) : "");
           })),
-        !pilot && municipalities.some(([code]) => byMunicipality.has(code)));
+        !pilot && municipalities.some(([code]) => byMunicipality.has(code)), title, heading);
       }
       for (const [code, name] of geo.municipalities) {
         const facilities = byMunicipality.get(code) ?? [];
         const path = `municipalities/${code}/`;
         const map = link(prefix(locale) + path + "?view=map", t("map"));
         const count = listedPoolCountLabel(locale, facilities.length);
-        await page(path, municipalityGuideTitle(locale, name), `<p>${home} · ${regionLink(code)} · ${map}</p><p>${e(count)}</p>` +
-          list(facilities.map(venueSummary)), !pilot && facilities.length > 0, `${municipalityGuideTitle(locale, name)} · ${count} · ${marketName}`);
+        const heading = municipalityGuideTitle(locale, name);
+        await page(path, `${heading} · ${marketName}`, `<p>${home} · ${regionLink(code)} · ${map}</p><p>${e(count)}</p>` +
+          list(facilities.map(venueSummary)), !pilot && facilities.length > 0, `${heading} · ${count} · ${marketName}`, heading);
       }
       for (const facility of snapshot.facilities) {
         const city = link(prefix(locale) + `municipalities/${facility.municipalityCode}/`, facility.municipality);
@@ -173,10 +179,10 @@ export async function publishMarketPages({ dist, template, base, site, revision,
             ${references.length ? list(references.map(item => `<a href="${href(item.url)}">${e(item.title ?? item.label)}</a>`)) : ""}
             ${links.length ? `<p>${links.join(" · ")}</p>` : ""}</section>`;
         }).join("");
-        await page(venueUrl(facility).slice(prefix(locale).length), facility.name, `<p>${city} · ${regionLink(facility.municipalityCode)} · ${home}</p>
+        await page(venueUrl(facility).slice(prefix(locale).length), facilityPageTitle(facility.name, facility.municipality, locale), `<p>${city} · ${regionLink(facility.municipalityCode)} · ${home}</p>
           ${facility.operator ? `<p>${e(t("operator"))} · ${e(facility.operator)}</p>` : ""}
           ${lengths.length ? `<p>${e(t("length"))} · ${e(lengths.join(", "))}</p>` : ""}
-          ${details}`, !pilot, `${title} · ${marketName} · ${t("pools")} · ${t("officialHours")}`);
+          ${details}`, !pilot, `${title} · ${marketName} · ${t("pools")} · ${t("officialHours")}`, facility.name);
       }
     }
   }

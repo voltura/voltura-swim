@@ -133,6 +133,12 @@ test("facility pages carry hours, photo, directions, contact and structured data
     catalogue, production: false, createRevision: () => "test-revision", now,
   });
 
+  for (const prefix of ["", "sv/"]) {
+    const city = await readFile(join(dist, prefix, "cities/stockholm/index.html"), "utf8");
+    assert.ok(city.includes('href="#municipality-results"'));
+    const matches = city.match(/<div id="municipality-results"[^>]*>([^]*?)<\/div>/u)?.[1];
+    assert.ok(matches?.includes("Full Pool") && !matches.includes("Bare Pool"));
+  }
   const full = await readFile(join(dist, "bad/full-pool/index.html"), "utf8");
   assert.match(full, /<table>[\s\S]*Monday[\s\S]*09:00–12:45[\s\S]*Sunday[\s\S]*Closed/);
   assert.match(full, /<img src="https:\/\/pool\.example\/photos\/pool-preview\.jpg" alt="The pool hall"/);

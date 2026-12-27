@@ -3,7 +3,7 @@ import { addDays, hoursFor, hoursInPeriod, localClock, noticeApplies, sameHoursP
 import { coverageRow } from "../src/coverage-list.ts";
 import { cities, counties, countyName, facilityPageTitle, municipalities, municipalityCode, municipalityName, municipalityPagePath } from "../src/geography.ts";
 import { municipalityGuideTitle, spaCountLabel, spaGuideText } from "../src/guide-copy.ts";
-import { browseAreaParam, countyPagePath, escape as html, facilityPagePath, filteredResultsHash, href, poolMapPath, sectionWebsite, swedishPagePath } from "../src/html.ts";
+import { countyPagePath, escape as html, facilityPagePath, href, poolMapPath, sectionWebsite, swedishPagePath } from "../src/html.ts";
 import { applyReviewedAbsences, amenityKeys, backfillReviewedSpas, publicLapLengths, sectionAmenity, swimmingLength } from "../src/model.ts";
 import { directions } from "../src/location.ts";
 import { phoneContacts } from "../src/phone.ts";
@@ -199,15 +199,14 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
     for (const { code, name } of sortedMunicipalities) {
       const county = code.slice(0, 2);
       const countyLink = link(countyPagePath(county), countyName(county));
-      const filtered = `${pathFor("")}?${new URLSearchParams({ county, municipality: code, [browseAreaParam]: "1" })}${filteredResultsHash}`;
       const venues = (byMunicipality.get(code) ?? []).map(venue => {
         const lapLengths = publicLapLengths(venue);
         return link(facilityPagePath(venue.id), venue.name) + (lapLengths.length ? ` · ${lengths(lapLengths)}` : "");
       });
       const summary = words.citySummary(name);
       await publish(municipalityPagePath(code), municipalityGuideTitle(language, name), summary,
-        `<p>${html(summary)}</p><p><a href="${html(filtered)}">${html(words.allCityPools(name))}</a></p>
-        ${county === stockholmCountyCode ? longCourseLink : ""}${venues.length ? list(venues) : `<p>${words.emptyCounty}</p>`}<p>${countyLink}</p>`,
+        `<p>${html(summary)}</p><p><a href="#municipality-results">${html(words.allCityPools(name))}</a></p>
+        ${county === stockholmCountyCode ? longCourseLink : ""}<div id="municipality-results" tabindex="-1">${venues.length ? list(venues) : `<p>${words.emptyCounty}</p>`}</div><p>${countyLink}</p>`,
         { index: venues.length > 0 });
     }
 
@@ -431,7 +430,7 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
         ${list([...(municipality ? [municipalityLink({ code, name: municipality })] : []),
           county ? link(countyPagePath(county.code), words.county(county.name)) : countyDirectory])}`,
       {
-        title: facilityPageTitle(facility.name, facility.municipality, swedish),
+        title: facilityPageTitle(facility.name, facility.municipality, language),
         image,
         structuredData: structuredData(facility, photo),
       });
