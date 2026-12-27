@@ -1998,3 +1998,84 @@ test("a sending report cannot lose edits made while the server is replying", asy
     assert.equal(await text.inputValue(), "Correction");
   } finally { release(); }
 });
+
+test("route metadata follows nearby venues and restores structured data on Back", async t => {
+  const page = await openPage(t);
+  await page.goto(origin + "/bad/eriksdalsbadet/");
+  const original = await page.locator('head script[type="application/ld+json"]').first().textContent();
+  assert.ok(original.includes(poolName));
+  const other = page.locator(".nearby-pools h2 a").first();
+  const next = (await other.innerText()).trim();
+  await other.click();
+  await page.locator("main h1").filter({ hasText: next }).waitFor();
+  const stale = await page.locator('head script[type="application/ld+json"]').allTextContents();
+  assert.equal(stale.some(value => value.includes(poolName)), false);
+  await page.goBack();
+  await page.locator("main h1").filter({ hasText: poolName }).waitFor();
+  assert.equal(await page.locator('head script[type="application/ld+json"]').first().textContent(), original);
+});
+
+test("route metadata never describes a previous pool on the directory or its map", async t => {
+  const page = await openPage(t);
+  await page.goto(origin + "/bad/eriksdalsbadet/");
+  await page.locator("a[data-nav=home].back").click();
+  await page.locator("#query").waitFor();
+  for (const view of ["list", "map"]) {
+    if (view === "map") await page.locator('button[data-view="map"]').first().click();
+    assert.equal(await page.locator('meta[property="og:title"]').getAttribute("content"), await page.title());
+    for (const selector of ['meta[property="og:description"]', 'meta[name="description"]', 'meta[property^="og:image"]', 'meta[name^="twitter:image"]']) {
+      const values = await page.locator(selector).evaluateAll(items => items.map(item => item.content));
+      assert.ok(values.length, selector);
+      assert.equal(values.some(value => /eriksdal/iu.test(value)), false, selector);
+    }
+    assert.equal(new URL(await page.locator('link[rel="canonical"]').getAttribute("href")).pathname, new URL(page.url()).pathname);
+  }
+});
+
+test("route metadata drops the noindex directive on leaving the Swedish home alias", {
+  skip: !process.env.VITE_SWIM_PUBLISHED_MARKETS,
+}, async t => {
+  const page = await openPage(t);
+  await page.goto(origin + "/se/sv/");
+  await page.locator("#filtered-cards h2 a").first().waitFor();
+  assert.equal(await page.locator('meta[name=robots][content=noindex]').count(), 1);
+  await page.locator("#filtered-cards h2 a").first().click();
+  await page.locator(".detail-tabs").waitFor();
+  assert.equal(await page.locator('meta[name=robots][content=noindex]').count(), 0);
+  assert.equal(await page.locator('link[rel=alternate][hreflang="en"]').count(), 1);
+  await page.goBack();
+  assert.equal(await page.locator('meta[name=robots][content=noindex]').count(), 1);
+});
+
+test("route recovery ignores a malformed expanded-list URL at startup", async t => {
+  const page = await openPage(t);
+  await page.addInitScript(() => sessionStorage.setItem("voltura-swim-expanded-list", JSON.stringify({ url: "//[", top: 100 })));
+  await page.goto(origin + "/sv/");
+  await page.locator("#query").waitFor();
+  await page.locator("#filtered-cards h2 a").first().waitFor({ state: "visible" });
+});
+
+test("route recovery ignores a stale invalid return guide and still opens the venue", async t => {
+  const page = await openPage(t);
+  await page.addInitScript(() => history.replaceState({ returnGuide: "invalid" }, ""));
+  await page.goto(origin + "/bad/eriksdalsbadet/");
+  await page.locator(".detail-tabs").waitFor();
+  const back = await page.locator("a[data-nav=home].back").getAttribute("href");
+  assert.ok(["/", "/se/"].includes(back));
+});
+
+test("route recovery rejects an unsupported historical language on a saved venue", async t => {
+  const page = await openPage(t);
+  await page.addInitScript(() => history.replaceState({ detailLanguage: "zz-unknown-removed" }, ""));
+  await page.goto(origin + "/bad/eriksdalsbadet/");
+  await page.locator(".detail-tabs").waitFor();
+  assert.equal(await page.locator("html").getAttribute("lang"), "en");
+});
+
+test("route recovery ignores a saved language array instead of assigning an unsupported locale", async t => {
+  const page = await openPage(t);
+  await page.addInitScript(() => localStorage.setItem("voltura-swim-settings", JSON.stringify({ language: ["sv"] })));
+  await page.goto(origin + "/bad/eriksdalsbadet/");
+  await page.locator(".detail-tabs").waitFor();
+  assert.equal(await page.locator("html").getAttribute("lang"), "en");
+});

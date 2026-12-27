@@ -1,6 +1,7 @@
 import { statisticsView, showStatistics, isStatistics } from "./nordic-statistics";
 import { activeMarket, availableMarkets, isMarket, isMarketChooser, localizedMarketName, publishedMarkets, marketChooser, marketFlag, marketHome, marketInfo, marketLanguage, marketRoute, markets, preferredMarket, saveMarketPreference } from "./markets";
 import { locateMarket, marketChooserView, updateMarketCounts, updateMarketLocationStatus, type MarketLocationStatus } from "./market-chooser";
+import { syncPageMetadata } from "./page-metadata";
 import { catalogueIntro } from "./market-translations";
 import { addDays, lengthFilters, localClock, planDateCount, skippedHour, swimDurations, temperatureFilters, time } from "./availability";
 import { detailedTimetable } from "./status-timetable";
@@ -55,7 +56,21 @@ const directoryPickerWords = {
   county: { all: "allCounties", search: "searchCounties" },
   municipality: { all: "allMunicipalities", search: "searchMunicipalities" },
 } satisfies Record<DirectoryPicker, { all: Message; search: Message }>;
-const detailHistory = (): DetailHistory | null => history.state;
+function detailHistory(): DetailHistory {
+  const saved = history.state as DetailHistory | null;
+  let returnGuide: string | undefined;
+  if (typeof saved?.returnGuide === "string") {
+    try {
+      const url = new URL(saved.returnGuide);
+      if (url.origin === location.origin && url.pathname.startsWith(base) && marketRoute(url.pathname).market === activeMarket) {
+        returnGuide = url.href;
+      }
+    } catch { /* Older history can contain incomplete guide URLs. */ }
+  }
+  const detailLanguage = typeof saved?.detailLanguage === "string" && Object.hasOwn(languages, saved.detailLanguage)
+    ? saved.detailLanguage : undefined;
+  return { returnGuide, detailLanguage, detailTab: saved?.detailTab };
+}
 const isDetailTab = (tab: unknown): tab is DetailTab =>
   tab === "hours" || tab === "pools" || tab === "photos" || tab === "classes" || tab === "map";
 function savedDetailTab(): DetailTab {
@@ -280,7 +295,12 @@ function sameListUrl(left: string, right: string) {
 function restoreExpandedList(): ExpandedListState | undefined {
   try {
     const saved = JSON.parse(sessionStorage.getItem(expandedListKey) || "null");
-    if (typeof saved?.url === "string" && saved.url.startsWith("/") && Number.isFinite(saved.top) && saved.top >= 0) return saved;
+    if (typeof saved?.url !== "string" || !saved.url.startsWith("/") || !Number.isFinite(saved.top) || saved.top < 0) return;
+    const url = new URL(saved.url, location.origin);
+    if (url.origin !== location.origin || !url.pathname.startsWith(base) || marketRoute(url.pathname).market !== activeMarket) return;
+    return { url: url.pathname + url.search, top: saved.top,
+      facility: typeof saved.facility === "string" ? saved.facility : undefined,
+      offset: Number.isFinite(saved.offset) ? saved.offset : undefined };
   } catch {}
 }
 
@@ -359,7 +379,7 @@ function restoreSettings(): Settings {
   try {
     const stored = JSON.parse(localStorage.getItem(settingsPreferenceKey) || "{}") as Partial<Settings>;
     return {
-      language: stored.language && (stored.language === "auto" || Object.hasOwn(languages, stored.language)) ? stored.language : "auto",
+      language: typeof stored.language === "string" && (stored.language === "auto" || Object.hasOwn(languages, stored.language)) ? stored.language : "auto",
       mode: stored.mode === "dark" || stored.mode === "light" ? stored.mode : fallbackSettings.mode,
       theme: isTheme(stored.theme) ? stored.theme : fallbackSettings.theme,
       uiWeight: stored.uiWeight === "light" ? "light" : fallbackSettings.uiWeight,
@@ -392,6 +412,12 @@ function syncPageLinks() {
     }
     if (alternate.hreflang === "x-default") alternate.href = new URL(pagePath(routedPath(), "en"), canonical.href).href;
   }
+}
+
+function updatePageMetadata(venue?: Facility) {
+  const photo = venue?.sections.map(section => thumbnails.get(section.id)).find(Boolean);
+  syncPageMetadata({ photo, locale, trialCatalogue, description: venue ? document.title
+    : !selectedFacility && !coveragePage() ? catalogueIntro(locale, activeMarket) : document.title });
 }
 
 function applySettings(language = locale) {
@@ -812,6 +838,7 @@ function render({ restoreSearchFocus = true } = {}) {
     if (fetchFailed) content += `<p class="empty" role="status">${tHtml("failed")}</p>
       <button class="button" data-action="retry">${tHtml("retry")}</button>`;
   }
+  updatePageMetadata(venue);
   lastDetailMarkup = selectedFacility ? content : "";
   const restoreMunicipalityLink = location.hash === "#municipality-results" && root.contains(document.activeElement)
     && document.activeElement?.id === "municipality-results";
@@ -1006,6 +1033,7 @@ function updateDetail() {
   if (!venue || !main) return;
   syncVenueWarmup(venue);
   document.title = `${facilityPageTitle(venue.name, venue.municipality, locale)} · Voltura Swim`;
+  updatePageMetadata(venue);
   if (detailTab === "map" && map) {
     renderDetailMap(venue);
     if (main.querySelector(".map-surface.is-fullscreen[open]")) return;
@@ -1420,7 +1448,10 @@ function renderResults(listPosition = view === "list" ? expandedListPosition() :
   if (url.href !== location.href) {
     const pageChanged = url.pathname !== location.pathname;
     history.replaceState(history.state, "", url);
-    if (pageChanged) syncPageLinks();
+    if (pageChanged) {
+      syncPageLinks();
+      updatePageMetadata();
+    }
   }
   resetCardObservers();
   const { now, online } = ctx();
