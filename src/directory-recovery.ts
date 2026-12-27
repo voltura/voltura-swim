@@ -1,6 +1,7 @@
 import { addDays, localClock, planDateCount, type SwimPlan } from "./availability";
 import { findFacilities, foldSearchText, initialFilters, radiusOptions, type DirectoryResult, type Filters, type Point } from "./directory";
-import { municipalities, municipalityCode } from "./geography";
+import { countyForMunicipality, municipalities, municipalityCode } from "./geography";
+import { marketInfo } from "./markets";
 import type { Facility } from "./model";
 
 const optionalFilters = { operator: "", environment: "", length: 0, temperature: 0, spa: false } as const;
@@ -54,12 +55,17 @@ export function directoryRecovery(facilities: Facility[], filters: Filters, poin
   }
   const query = foldSearchText(filters.query.trim());
   if (query || filters.municipality || filters.county) {
-    const namedMunicipality = query && municipalities.find(({ code, name }) => {
-      const folded = foldSearchText(name);
-      return (!filters.county || code.startsWith(filters.county)) && (query === folded || query === folded + " kommun");
+    const suffixes = foldSearchText(marketInfo.municipality).split(" / ");
+    const namedMunicipality = query && municipalities.find(({ code, name, alias }) => {
+      if (filters.county && countyForMunicipality(code) !== filters.county) return false;
+      return [name, alias].some(label => {
+        if (!label) return false;
+        const folded = foldSearchText(label);
+        return query === folded || suffixes.some(suffix => query === folded + " " + suffix);
+      });
     });
     const municipality = filters.municipality || (namedMunicipality ? namedMunicipality.code : "");
-    const county = filters.county || municipality.slice(0, 2);
+    const county = filters.county || countyForMunicipality(municipality);
     const listings = municipality && (!query || namedMunicipality && namedMunicipality.code === municipality)
       ? facilities.some(facility => municipalityCode(facility) === municipality)
       : search({ ...initialFilters(), query: filters.query, county, municipality: filters.municipality }).length > 0;

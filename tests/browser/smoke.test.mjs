@@ -1702,3 +1702,76 @@ test("map popups load a cover only on open and keep directions visible across si
   assert.equal(requests, 2);
   assert.ok(await button.isVisible());
 });
+
+test("a favourite keeps the same pool entrance as its length-filtered result", async t => {
+  const page = await openPage(t, { ...devices["iPhone 13"] });
+  const data = JSON.parse(await readFile(catalogueFile, "utf8"));
+  const venue = data.facilities.find(facility => facility.id === poolId);
+  const [inside, outside] = venue.sections;
+  inside.pools = [{ name: "Indoor", length: 25, kind: "lap" }];
+  outside.pools = [{ name: "Outdoor", length: 50, kind: "lap" }];
+  await page.route(dataHost + "data/releases/" + catalogue.release + "/catalog.v1.json",
+    route => reply(route, { ...data, facilities: [venue] }));
+  await openDirectory(page);
+  await page.locator('[data-action="filters"]').tap();
+  await page.locator('[name="length"]').selectOption("50");
+  assert.equal(await page.locator("#filtered-cards .directions").getAttribute("data-area"), outside.id);
+  await page.locator('#filtered-cards [data-action="favorite"]').tap();
+  assert.equal(await page.locator(".favorite-cards .directions").getAttribute("data-area"), outside.id);
+  await page.locator('[name="length"]').selectOption("25");
+  assert.equal(await page.locator(".favorite-cards .directions").getAttribute("data-area"), inside.id);
+});
+
+test("nearby favourites reflect another tab saving and removing a venue", async t => {
+  const page = await openPage(t);
+  await page.goto(origin + "/bad/" + poolId + "/");
+  const button = page.locator('.nearby-pools [data-action="favorite"]').first();
+  await button.waitFor();
+  const id = await button.evaluate(element => element.closest("[data-facility]").dataset.facility);
+  const other = await page.context().newPage();
+  await other.goto(origin + "/manifest.webmanifest");
+  const save = ids => other.evaluate(values => localStorage.setItem("voltura-swim-favorites", JSON.stringify(values)), ids);
+  await save([id]);
+  await page.locator('.nearby-pools [data-action="favorite"][aria-pressed="true"]').waitFor();
+  assert.equal(await button.getAttribute("aria-pressed"), "true");
+  await save([]);
+  await page.locator('.nearby-pools [data-action="favorite"][aria-pressed="true"]').waitFor({ state: "detached" });
+  assert.equal(await button.getAttribute("aria-pressed"), "false");
+  await button.click();
+  await save([]);
+  await page.locator('.nearby-pools [data-action="favorite"][aria-pressed="true"]').waitFor({ state: "detached" });
+});
+
+test("the planner discards an impossible restored date inside the 32-day range", async t => {
+  const page = await openPage(t);
+  await page.clock.setFixedTime(new Date("2027-02-14T09:30:00Z"));
+  await page.addInitScript(() => sessionStorage.setItem("voltura-swim-directory-filters", JSON.stringify({
+    query: "Eriksdalsbadet", plan: { date: "2027-02-31", minute: 660 },
+  })));
+  await openDirectory(page);
+  assert.equal(await page.locator("#query").inputValue(), poolName);
+  assert.equal(await page.locator('[data-action="plan"]').getAttribute("aria-expanded"), "false");
+});
+
+test("Finnish alias search and recovery use the municipality's registered region", {
+  skip: !process.env.VITE_SWIM_PUBLISHED_MARKETS?.split(",").includes("fi"),
+}, async t => {
+  const page = await openPage(t, { ...devices["iPhone 13"] });
+  const seed = JSON.parse(await readFile(new URL("public/pilots/fi/catalog.v1.json", root), "utf8"));
+  seed.facilities = seed.facilities.filter(facility => facility.municipalityCode !== "049");
+  const release = seed.generatedAt.replace(/[-:.]/gu, "");
+  await page.route(dataHost + "data/fi/current.v1.json",
+    route => reply(route, { version: 1, release, generatedAt: seed.generatedAt, publishedAt: seed.generatedAt }));
+  await page.route(dataHost + "data/fi/releases/" + release + "/catalog.v1.json", route => reply(route, seed));
+  await page.goto(origin + "/fi/");
+  await page.locator("#filtered-cards .card").first().waitFor();
+  await page.locator("#query").fill("Esbo");
+  const report = page.locator('[data-recovery-focus="report"]');
+  assert.equal(await report.getAttribute("data-municipality"), "049");
+  assert.equal(await page.locator('[data-recovery-focus="coverage"]').getAttribute("href"), "/fi/regions/01/");
+  await page.locator('[data-action="filters"]').tap();
+  await page.locator('[data-picker="municipality"]').first().tap();
+  await page.locator("#directory-picker-query").fill("Esbo");
+  await page.locator('[data-picker="municipality"][data-value="049"]').tap();
+  assert.equal(await report.getAttribute("data-municipality"), "049");
+});

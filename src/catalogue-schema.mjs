@@ -2,6 +2,9 @@
 export function isCatalogue(data, minimumFacilities = 1) {
   const object = value => Boolean(value && typeof value === "object" && !Array.isArray(value));
   const text = value => typeof value === "string";
+  const flag = value => typeof value === "boolean";
+  const length = value => Number.isFinite(value) && value > 0;
+  const count = value => Number.isSafeInteger(value) && value >= 0;
   const list = (value, check) => Array.isArray(value) && value.every(check);
   const optional = (value, check) => value === undefined || check(value);
   const id = value => text(value) && /^[a-z0-9-]+$/u.test(value);
@@ -21,7 +24,7 @@ export function isCatalogue(data, minimumFacilities = 1) {
   const source = value => url(value?.url) && (value.checkedAt === "" || timestamp(value.checkedAt)) && optional(value.referenceDate, date);
   const bounds = value => Number.isInteger(value?.start) && Number.isInteger(value.end)
     && value.start >= 0 && value.start < value.end && value.end <= 1440;
-  const interval = value => bounds(value) && optional(value.note, text) && optional(value.restricted, flag => typeof flag === "boolean");
+  const interval = value => bounds(value) && optional(value.note, text) && optional(value.restricted, flag);
   const publicBookingProof = (value, isSwim) => optional(value.publicBookable, flag =>
     flag === true && isSwim && value.restricted === true && value.ticketSalesClosed === undefined);
   const ordinaryIntervals = (entries, isSwim) => list(entries, interval) && entries.every((item, index) => {
@@ -45,23 +48,29 @@ export function isCatalogue(data, minimumFacilities = 1) {
   const holiday = value => text(value) || text(value?.name) &&
     (["closed", "regular"].includes(value.kind) || value.kind === "cap" && minute(value.end)
       && optional(value.start, start => minute(start) && start < value.end));
-  const schedule = value => link(value) && validDates(value) && optional(value.checkedAt, stamp => stamp === "" || timestamp(stamp))
+  const schedule = value => link(value) && validDates(value) && optional(value.length, length) && optional(value.checkedAt, stamp => stamp === "" || timestamp(stamp))
     && optional(value.windows, windows => list(windows, window => bounds(window) && date(window.date)
       && (window.publicLanes === null || Number.isInteger(window.publicLanes) && window.publicLanes >= 0) && list(window.activities, text)));
-  const amenity = value => (typeof value?.available === "boolean" || value?.available === null) && optional(value.source, source);
+  const amenity = value => (flag(value?.available) || value?.available === null)
+    && optional(value.count, count) && optional(value.source, source);
   const sectionIds = new Set();
 
   function isSection(section) {
     if (!id(section?.id) || sectionIds.has(section.id)) return false;
     sectionIds.add(section.id);
     return text(section.name) && ["indoor", "outdoor", "mixed"].includes(section.environment)
-      && optional(section.spaSource, url)
+      && optional(section.spaSource, url) && optional(section.website, address => url(address, true))
+      && optional(section.reservationOnly, value => value === null || flag(value))
+      && optional(section.statusRequired, flag) && optional(section.outdoorStatusRequired, flag)
+      && optional(section.poolCount, count)
       && optional(section.spaName, name => text(name) && Boolean(section.spaSource))
       && optional(section.address, text) && optional(section.district, text) && optional(section.location, point)
       && object(section.sources) && source(section.sources.hours) && source(section.sources.facts)
       && Object.values(section.sources).every(source)
       && list(section.hours, group => text(group?.label) && kind(group.kind) && source(group.source) && list(group.notes, text)
         && validDates({ from: group.validFrom, to: group.validTo })
+        && optional(group.poolName, text) && optional(group.poolKind, text) && optional(group.poolLength, length)
+        && optional(group.closedOnEvenWeekday, day => Number.isInteger(day) && day >= 0 && day < 7)
         && optional(group.facilityOnly, flag => flag === true && group.kind === "swim"
           && group.poolKind === undefined && group.poolLength === undefined && group.poolName === undefined)
         && optional(group.bookingSlots, flag => flag === true && group.kind === "swim" && section.reservationOnly === true
@@ -82,7 +91,8 @@ export function isCatalogue(data, minimumFacilities = 1) {
           && publicBookingProof(entry, value.kind === "swim"))))
       && optional(section.closure, notice) && list(section.notices, notice)
       && list(section.pools, pool => text(pool?.name) && optional(pool.temperature, temperature)
-        && optional(pool.swimLength, value => Number.isFinite(value) && value > 0)
+        && optional(pool.length, length) && optional(pool.swimLength, length) && optional(pool.kind, text)
+        && optional(pool.quantity, value => count(value) && value > 0) && optional(pool.lanes, count)
         && optional(pool.temperatureApproximate, value => Number.isFinite(value) && value > 0 && value <= 45)
         && optional(pool.temperatureMinimum, value => Number.isFinite(value) && value > 0 && value <= 45)
         && optional(pool.temperatureMinimumSource, source)
@@ -94,11 +104,12 @@ export function isCatalogue(data, minimumFacilities = 1) {
       && optional(section.admission, entries => list(entries, entry => source(entry) && timestamp(entry.checkedAt)
         && text(entry.title) && optional(entry.scope, text) && list(entry.prices, text) && list(entry.terms, text)))
       && optional(section.photos, photos => list(photos, photo => url(photo?.url) && url(photo.source) && text(photo.caption)
+        && optional(photo.publisher, text) && optional(photo.cover, flag)
         && optional(photo.preview, url) && optional(photo.license, license =>
           text(license?.name) && Boolean(license.name.trim()) && url(license.url) &&
           text(photo.publisher) && Boolean(photo.publisher.trim()) && Boolean(photo.caption.trim()))))
       && optional(section.contact, contact => object(contact) && optional(contact.phone, text)
-        && optional(contact.email, text) && optional(contact.phoneSource, url) && optional(contact.emailSource, url))
+        && optional(contact.facebook, url) && optional(contact.email, text) && optional(contact.phoneSource, url) && optional(contact.emailSource, url))
       && object(section.amenities) && ["sauna", "hotTub", "gym", "classes"].every(key => amenity(section.amenities[key]))
       && Object.values(section.amenities).every(amenity);
   }
@@ -116,6 +127,7 @@ export function isCatalogue(data, minimumFacilities = 1) {
     && new Set(data.facilities.map(facility => facility?.id)).size === data.facilities.length
     && data.facilities.every(facility => id(facility?.id) && text(facility.name) && text(facility.municipality)
       && text(facility.operator) && optional(facility.aliases, aliases => list(aliases, text)) && optional(facility.hotel, text) && optional(facility.municipalityCode, text)
+      && optional(facility.upcoming, flag)
       && optional(facility.babysim, value => source(value) && optional(value.validTo, date))
       && Array.isArray(facility.sections) && facility.sections.length > 0 && facility.sections.every(isSection)
       && optional(facility.classes, classes => source(classes?.source) && date(classes.date)

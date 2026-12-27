@@ -229,6 +229,8 @@ function normalize(name: string) {
 
 register(["=Prosecco", "pools", "out"], "Proseccopooler, utomhus");
 register(["springs", "out"], "Varma källor, utomhus");
+register(["springs", "in"], "Varma källor inomhus");
+register(["massage", "out"], "Massagepool utomhus");
 register(["woodTubs"], "Vedeldade badtunnor");
 register(["=Tårtan"], "Tårtan");
 register(["=Champagne", "pool"], "Champagnepoolen");
@@ -851,6 +853,16 @@ register(["=Österåsbadets", "outdoor"], "Österåsbadets utebad");
 register(["=Øbro-Hallen", "spa"], "Øbro-Hallens Kurbad");
 register(["=Þvottapollur", "laundry", "=~1890"], "Þvottapollur (Laundry pool, c.1890)");
 
+// Swedish attractions use these names on site. Keep them out of automatic
+// translation even if a cached dictionary supplies a literal translation.
+const attractionNames = new Set([
+  "Miniäventyret", "Drakpool", "Piratvika", "Croco Island", "Salongsbadet", "Lilla Havet", "Knattelandet",
+  "Trollbassängen", "Ägget", "Trollgölen", "Simmet", "Baltiska havet", "Nordsjön", "Bottenviken", "Plaskan",
+  "Mareldspoolen", "Karamellstranden", "Pluppbassängen", "Mjörn", "Färgen", "Stjärnlagunen", "Delfinen",
+  "Sälen", "Krabban", "Pigges lagun", "Tossepoolen", "Stranden", "Stora och Lilla Tjärn", "Kupolbassängen",
+  "Safarifloden", "Örnagrottan", "Flötet", "Vågen", "Vassen", "Märlan", "Uttern", "Lilla Viken",
+].map(normalize));
+
 // English labels also occur in Icelandic, Swedish, Finnish and Norwegian feeds.
 const importedEnglish = new Set([
   "Wellness Pool",
@@ -896,6 +908,7 @@ const importedEnglish = new Set([
 export function poolLabel(name: string, locale: Language, source: Language) {
   const key = normalize(name);
   if (locale === source && !importedEnglish.has(key)) return;
+  if (source === "sv" && attractionNames.has(key)) return name;
   const parts = labels.get(key);
   if (!parts) {
     // Support new lengths and numbered pools without stripping qualifications.

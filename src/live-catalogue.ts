@@ -19,7 +19,8 @@ async function cache() {
   try { return await caches.open(cacheName); } catch { return undefined; }
 }
 function pointer(value: Pointer): Pointer {
-  if (value?.version !== 1 || !/^\d{8}T\d{9}Z$/u.test(value.release)
+  if (value?.version !== 1 || typeof value.release !== "string" || !/^\d{8}T\d{9}Z$/u.test(value.release)
+    || typeof value.generatedAt !== "string" || typeof value.publishedAt !== "string"
     || !Number.isFinite(Date.parse(value.generatedAt)) || !Number.isFinite(Date.parse(value.publishedAt))) throw new Error("Invalid release pointer");
   return value;
 }
@@ -59,8 +60,9 @@ export async function marketStatistics(market: Market) {
 async function parseCatalogue(response: Response, p?: Pointer, market = activeMarket) {
   if (!response.ok) throw new Error("Unavailable catalogue");
   const data: unknown = await response.json();
-  if (!isCatalogue(data) || market !== "se" && (!("market" in data) || data.market !== market ||
-    data.facilities.some(facility => !facility.id.startsWith(market + "-"))) || p && data.generatedAt !== p.generatedAt) throw new Error("Invalid release catalogue");
+  if (!isCatalogue(data) || (data.market ?? "se") !== market ||
+    market !== "se" && data.facilities.some(facility => !facility.id.startsWith(market + "-")) ||
+    p && data.generatedAt !== p.generatedAt) throw new Error("Invalid release catalogue");
   backfillReviewedSpas(data.facilities);
   applyReviewedAbsences(data.facilities);
   return { data, release: p?.release ?? data.generatedAt };
@@ -98,12 +100,18 @@ export async function sourceDictionary(release: string, locale: Language, change
   const url = releaseUrl(release) + "source-text/" + locale + ".v1.json";
   const storage = await cache();
   const saved = import.meta.env.DEV ? undefined : await storage?.match(url).catch(() => undefined);
-  const response = saved ?? await get(url);
+  const decode = async (response: Response) => {
+    if (!response.ok) return;
+    const data = await response.json().catch(() => undefined);
+    if (data?.version !== 1 || data.locale !== locale || !data.texts || typeof data.texts !== "object"
+      || Array.isArray(data.texts) || !Object.values(data.texts).every(v => typeof v === "string" && v.trim())) return;
+    return new Map(Object.entries(data.texts) as [string, string][]);
+  };
+  const existing = saved && await decode(saved);
+  if (existing) return existing;
+  const response = await get(url);
   if (response.status === 404 && !import.meta.env.DEV && (await active()).release !== release) changed();
-  if (!response.ok) return;
-  const data = await response.clone().json();
-  if (data?.version !== 1 || data.locale !== locale || !data.texts || typeof data.texts !== "object"
-    || Array.isArray(data.texts) || !Object.values(data.texts).every(v => typeof v === "string" && v.length)) return;
-  if (!saved && !import.meta.env.DEV) await storage?.put(url, response).catch(() => {});
-  return new Map(Object.entries(data.texts) as [string, string][]);
+  const dictionary = await decode(response.clone());
+  if (dictionary && !import.meta.env.DEV) await storage?.put(url, response).catch(() => {});
+  return dictionary;
 }

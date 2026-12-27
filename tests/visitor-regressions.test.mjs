@@ -1,0 +1,413 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { registerHooks } from "node:module";
+import test from "node:test";
+import { load } from "cheerio";
+import { translate } from "../src/i18n.ts";
+import { availability, hoursFor, addDays } from "../src/availability.ts";
+import { reviewedCatalogueEnglish } from "../src/catalogue-phrases.ts";
+import { poolLabel } from "../src/pool-labels.ts";
+
+registerHooks({
+  resolve(specifier, context, next) {
+    return next(context.parentURL?.includes("/src/") && /^\.\/[a-z0-9-]+$/u.test(specifier) ? specifier + ".ts" : specifier, context);
+  },
+  load(url, context, next) {
+    if (url.endsWith(".svg")) return { format: "module", source: "export default " + JSON.stringify(url), shortCircuit: true };
+    if (url.endsWith("/src/live-catalogue.ts")) return { format: "module-typescript",
+      source: "import.meta.env = {};\n" + readFileSync(new URL(url), "utf8"), shortCircuit: true };
+    return next(url, context);
+  },
+});
+const { facilityDetail, facilityCard } = await import("../src/views.ts");
+const { findFacilities, initialFilters } = await import("../src/directory.ts");
+const ctx = { t: (key, values) => translate("en", key, values), locale: "en", online: true,
+  now: new Date("2026-12-28T09:00:00Z"), units: "metric" };
+const date = "2026-12-28";
+const source = { url: "https://pool.example/", checkedAt: ctx.now.toISOString() };
+const hours = (start, end, extra = {}) => ({ label: "Lap", kind: "swim", notes: [], source,
+  week: Array.from({ length: 7 }, () => [{ start, end }]), ...extra });
+function fixture(fields = {}) {
+  const section = { id: "main", name: "Main", environment: "indoor", sources: { hours: source, facts: source },
+    hours: [hours(480, 900)], pools: [{ name: "Lap", kind: "lap", length: 25 }], amenities: {}, holidays: [],
+    exceptions: [], notices: [], booking: [], schedules: [], ...fields };
+  return { id: "pool", name: "Pool", municipality: "Stockholm", operator: "Pool", sections: [section] };
+}
+const detail = (f, tab = "hours", plan) => load(facilityDetail(f, [f], tab, ctx, undefined, false, plan));
+const search = (f, options = {}, point) => findFacilities([f], { ...initialFilters(), ...options }, "name", point, ctx.now, true);
+const card = result => load(facilityCard(result, ctx, new Map(), new Set(), { index: 0, failedThumbnails: new Map() }));
+
+test("reviewed labels preserve admission terms, holidays, access rules and amenities", () => {
+  for (const [label, expected] of [
+    ["Kontantfri entré på Gullmarsborg", "Cashless admission at Gullmarsborg"],
+    ["Paloma på nyårsafton 2026", "Paloma on New Year’s Eve 2026"],
+    ["Tillgänglig entré", "Accessible entrance"],
+    ["Mat och fika på Metropoolen", "Food and refreshments at Metropoolen"],
+    ["Regler för barn som badar själva", "Rules for children swimming on their own"],
+    ["Relaxavdelningens avvikande tider", "Changes to relaxation area hours"],
+    ["Värnamo simhall: bastuns jullovstider", "Christmas break sauna hours at Värnamo simhall"],
+    ["Boka morgonspa med frukost", "Book a morning spa session with breakfast"],
+    ["Kontantfri kassa och badblöjor", "Cashless ticket desk and swim nappies"],
+  ]) assert.equal(reviewedCatalogueEnglish(label), expected);
+  assert.equal(reviewedCatalogueEnglish("Kontantfri entré på Gullmarsborg från 2028"), undefined);
+  for (const name of ["Knattelandet", "Tossepoolen", "Uttern", "Plaskan", "Flötet"]) {
+    assert.equal(poolLabel(name, "en", "sv"), name);
+  }
+  assert.equal(poolLabel("Varma källor inomhus", "en", "sv"), "Hot springs · Indoor");
+});
+
+test("Stenungsbaden’s optional Swedish trunk prefix is not dialled", () => {
+  const page = detail(fixture({ contact: { phone: "46 (0)303-72 68 00" } }));
+  assert.equal(page(".contact-list a").attr("href"), "tel:+46303726800");
+});
+
+test("non-HTTPS website falls back to the official source instead of a dead hash", () => {
+  const page = detail(fixture({ website: "http://pool.example/old" }));
+  assert.equal(page(".detail-links a").first().attr("href"), source.url);
+  const website = "http://www.hyvinkaa.fi/kulttuuri-ja-vapaa-aika/liikunta/virkistys-ja-ulkoilu1/uimarannat/";
+  assert.equal(detail(fixture({ website }))(".detail-links a").first().attr("href"), website.replace("http:", "https:"));
+});
+
+test("official sources include basin temperatures and independently dated programmes", () => {
+  const f = fixture({ pools: [{ name: "Spa", temperature: [28, 29], temperatureSource: { ...source, url: source.url + "water" } }],
+    hours: [hours(540, 960, { source: { ...source, url: source.url + "holiday" } })] });
+  const page = detail(f);
+  assert.deepEqual(page(".sources a").toArray().map(a => a.attribs.href).sort(), [source.url, source.url + "holiday", source.url + "water"]);
+});
+
+test("future-dated price checks cannot make prices current", () => {
+  const page = detail(fixture({ admission: [{ ...source, title: "Fees", checkedAt: "2027-01-30T00:00Z", prices: ["99 kr"], terms: [] }] }));
+  assert.doesNotMatch(page.text(), /99 kr/u);
+  assert.match(page.text(), /Fees/u);
+});
+
+test("restricted basins do not advertise a public lap length on the card", () => {
+  const f = fixture({ pools: [{ name: "Private", length: 50, restricted: true }, { name: "Lap", length: 25 }] });
+  assert.equal(card(search(f)[0])(".length").text().trim(), "25 m");
+});
+
+test("repeated basins and restricted pools keep their qualifiers in pool details", () => {
+  const page = detail(fixture({ pools: [{ name: "Jacuzzi", quantity: 2 }, { name: "Uttern", restricted: true }] }), "pools");
+  assert.match(page(".pool-list li").first().text(), /×2/u);
+  assert.match(page(".pool-list li").last().text(), /Restricted access/u);
+});
+
+test("the 32-day shared planner includes day 31 but excludes day 32", () => {
+  const f = fixture();
+  for (const offset of [31, 32]) {
+    const page = detail(f, "hours", { date: addDays(date, offset), minute: 600 });
+    assert.equal(page(".planned-summary").length, offset === 31 ? 1 : 0);
+  }
+});
+
+test("an ongoing holiday range never lists its past start as an upcoming day", () => {
+  const page = detail(fixture({ exceptions: [{ from: "2026-12-24", to: "2026-12-30", intervals: [] }] }));
+  assert.doesNotMatch(page(".holiday").text(), /Dec 24/u);
+  assert.match(page(".holiday").text(), /Dec 28/u);
+});
+
+test("a gym-only exception does not invent an upcoming swimming holiday", () => {
+  const page = detail(fixture({ exceptions: [{ kind: "gym", from: date, to: date, intervals: [] }] }));
+  assert.equal(page(".holiday").length, 0);
+});
+
+test("arrival with unknown ticket desk hours is not a verified opening within an hour", () => {
+  const f = fixture({ hours: [hours(630, 900), hours(480, 900, { kind: "entry", week: Array(7).fill(null) })] });
+  assert.equal(availability(f, ctx.now, true).entryUnknown, true);
+  assert.equal(search(f, { open: 60 }).length, 0);
+});
+
+test("a named Nordic holiday override wins over a generic timetable in either order", () => {
+  const named = { from: date, to: date, label: "Lap", intervals: [] };
+  const broad = { from: date, to: date, intervals: [{ start: 480, end: 900 }] };
+  for (const exceptions of [[named, broad], [broad, named]]) {
+    const [s] = fixture({ exceptions }).sections;
+    assert.deepEqual(hoursFor(s, s.hours[0], date, "dk"), []);
+  }
+});
+
+test("conflicting Nordic overrides are unknown while Swedish corrections retain source order", () => {
+  const f = fixture({ exceptions: [{ from: date, to: date, intervals: [] }, { from: date, to: date, intervals: [{ start: 480, end: 900 }] }] });
+  const [s] = f.sections;
+  assert.equal(hoursFor(s, s.hours[0], date, "dk"), null);
+  s.exceptions.reverse();
+  assert.deepEqual(hoursFor(s, s.hours[0], date), []);
+});
+
+test("a one-day Nordic exception has priority over the holiday range", () => {
+  const [s] = fixture({ exceptions: [{ from: date, to: date, intervals: [] },
+    { from: date, to: addDays(date, 3), intervals: [{ start: 420, end: 800 }] }] }).sections;
+  assert.deepEqual(hoursFor(s, s.hours[0], date, "dk"), []);
+});
+
+test("call links use the venue country, keep reception labels and never combine desks", async () => {
+  const { phoneContacts } = await import("../src/phone.ts");
+  const calls = (text, market) => phoneContacts(text, market).map(contact => contact.number);
+  assert.deepEqual(calls("044 780 1714, 044 780 1484", "fi"), ["+358447801714", "+358447801484"]);
+  assert.deepEqual(calls("0400 135 061 / 0407518262", "fi"), ["+358400135061", "+358407518262"]);
+  assert.deepEqual(calls("(06) 4513 680, 044 7826 221", "fi"), ["+35864513680", "+358447826221"]);
+  assert.deepEqual(calls("550 2350", "is"), ["+3545502350"]);
+  assert.deepEqual(calls("32 51 51 35", "dk"), ["+4532515135"]);
+  assert.deepEqual(calls("47 67 47 86", "no"), ["+4747674786"]);
+  assert.deepEqual(calls("+35818531650", "ax"), ["+35818531650"]);
+  for (const phone of ["08 123 456", "0046(0)8 123 456", "+46 (0)8 123 456"]) {
+    assert.deepEqual(calls(phone, "se"), ["+468123456"]);
+  }
+  assert.deepEqual(phoneContacts("Myynti: 044 4793 355, Uinninvalvonta: 044 4793 354", "fi"), [
+    { label: "Myynti: 044 4793 355", number: "+358444793355" },
+    { label: "Uinninvalvonta: 044 4793 354", number: "+358444793354" },
+  ]);
+});
+
+test("Hylliebadet’s divided Simmet pool displays the same usable length as its filter", () => {
+  const f = fixture({ pools: [{ name: "Simmet", length: 50, swimLength: 25 }] });
+  const result = search(f, { length: 25 })[0];
+  assert.equal(card(result)(".length").text().trim(), "25 m");
+  assert.match(detail(f, "pools")(".pool-list").text(), /25 m/u);
+});
+
+test("Nordic keyboard spellings match venue names without losing canonical spellings", () => {
+  for (const [name, query] of [["København", "kobenhavn"], ["Tromsø", "Tromso"], ["Árbæjarlaug", "Arbaejarlaug"],
+    ["Þórshöfn", "Thorshofn"], ["Sundlaug Sauðárkróks", "Saudarkroks"], ["Uima\u00adhalli", "uimahalli"]]) {
+    const f = { ...fixture(), name };
+    assert.equal(search(f, { query }).length, 1, name);
+    assert.equal(search(f, { query: name }).length, 1, name);
+  }
+  assert.equal(search({ ...fixture(), municipalityCode: "0180", municipality: "Tukholma" }, { query: "Stockholm" }).length, 1);
+});
+
+test("directions use a municipality once and prefer an exact pin", async () => {
+  const { directions } = await import("../src/location.ts");
+  for (const provider of ["google", "apple"]) {
+    const destination = (point, address) => new URL(directions(provider, point, address, "Espoo")).searchParams.get("destination");
+    assert.equal(destination(undefined, "Merituulentie 35, 02200 Espoo"), "Merituulentie 35, 02200 Espoo");
+    assert.equal(destination(undefined, "Merituulentie 35"), "Merituulentie 35, Espoo");
+    assert.equal(destination([60.17, 24.81], "Merituulentie 35"), "60.17,24.81");
+    assert.equal(directions(provider, undefined, " ", "Espoo"), "");
+  }
+});
+
+test("a section with no address or pin cannot open an empty route dialog", () => {
+  const f = fixture();
+  f.sections.push({ ...f.sections[0], id: "other", name: "Other", environment: "outdoor", address: "Street 1" });
+  assert.equal(card(search(f, { environment: "indoor" })[0])(".directions:disabled").length, 1);
+  assert.equal(card(search(f, { environment: "outdoor" })[0])(".directions").attr("data-area"), "other");
+});
+
+test("published booking and schedule links using the legacy label field remain usable", () => {
+  const f = fixture({ reservationOnly: true, booking: [{ label: "Reserve", url: source.url + "book" }],
+    schedules: [{ label: "Timetable", url: source.url + "lanes" }] });
+  const page = detail(f);
+  assert.equal(page('a[href$="/book"]').text(), "Reserve");
+  assert.equal(page('a[href$="/lanes"]').text(), "Timetable");
+});
+
+test("same-name static pool rows retain published limits and quantities", async () => {
+  const { staticVisitorFacts } = await import("../scripts/static-visitor-facts.mjs");
+  const section = fixture({ pools: [{ name: "Main", quantity: 2, restricted: true }] }).sections[0];
+  const html = staticVisitorFacts(section, { locale: "en", market: "se", now: ctx.now });
+  assert.match(html, /2 × Main/u);
+  assert.match(html, /Restricted access/u);
+});
+
+test("dated lane details use chronological order and exclude windows outside the published period", () => {
+  const next = addDays(date, 1);
+  const win = (day, start) => ({ date: day, start, end: start + 60, publicLanes: 1, activities: [] });
+  const page = detail(fixture({ schedules: [{ ...source, title: "Timetable", from: date, to: next,
+    windows: [win(next, 1000), win(date, 900), win(date, 600), win(addDays(date, 2), 500)] }] }));
+  assert.deepEqual(page("[data-schedule] option").toArray().map(a => a.attribs.value), [date, next]);
+  assert.match(page(".lane-grid").text(), /10:00.*15:00/su);
+});
+
+test("malformed holiday cutoff minutes cannot close a normal swimming day", async () => {
+  const { normalizeHolidayRules } = await import("../src/availability.ts");
+  for (const end of [-1, 1500, 900.5]) {
+    assert.deepEqual(normalizeHolidayRules([{ name: "nyårsdagen", kind: "cap", end }]), []);
+  }
+});
+
+test("explicit holiday opening does not also appear as a regular holiday closure", () => {
+  const d = "2027-01-01";
+  const page = detail(fixture({ holidays: ["nyårsdagen"], exceptions: [{ from: d, to: d, kind: "swim", intervals: [{ start: 510, end: 600 }] }] }));
+  assert.match(page(".holiday").text(), /08:30/u);
+  assert.equal(page(".holiday dt").filter((_, el) => page(el).text().includes("2027") && page(el).text().includes("Jan 1")).length, 1);
+});
+
+test("a bookable holiday swim cannot be advertised as closed or as walk-in", () => {
+  const page = detail(fixture({ reservationOnly: true, exceptions: [{ from: date, to: date, kind: "swim",
+    intervals: [{ start: 600, end: 700, restricted: true, publicBookable: true }] }] }));
+  assert.match(page(".holiday dd").text(), /10:00/u);
+  assert.match(page(".holiday dd").text(), /book/iu);
+});
+
+test("length and kind selectors must describe the same pool for an opening to match", () => {
+  const f = fixture({ pools: [{ name: "Lap", kind: "lap", length: 25 }, { name: "School", kind: "teaching", length: 25, temperature: [31, 32] }],
+    hours: [hours(480, 900, { poolLength: 25, poolKind: "lap" })] });
+  assert.equal(search(f, { length: 25, temperature: 30, open: true }).length, 0);
+  assert.equal(search(f, { length: 25, temperature: 30, plan: { date, minute: 600, duration: 30 } }).length, 0);
+});
+
+test("an opening within an hour cannot match a lane closure already in effect", () => {
+  const f = fixture({ schedules: [{ ...source, length: 25, title: "Lane schedule", from: date, to: date,
+    windows: [{ date, start: 540, end: 900, publicLanes: 0, activities: [] }] }] });
+  assert.equal(search(f, { length: 25, open: true }).length, 0);
+  assert.equal(search(f, { length: 25, open: 60 }).length, 0);
+});
+
+function snapshot(fields = {}) {
+  const amenities = Object.fromEntries(["sauna", "gym", "hotTub", "classes"].map(key => [key, { available: null }]));
+  return { version: 1, directories: [source], generatedAt: source.checkedAt, facilities: [fixture({ amenities, ...fields })] };
+}
+
+test("invalid display and access fields cannot replace a usable catalogue", async () => {
+  const { isCatalogue } = await import("../src/catalogue-schema.mjs");
+  assert.ok(isCatalogue(snapshot()));
+  assert.ok(isCatalogue(snapshot({ reservationOnly: null, contact: { phone: "08 555 55", facebook: "https://www.facebook.com/example" } })));
+  for (const fields of [
+    { contact: { facebook: {} } }, { contact: { facebook: "http://pool.example/social" } }, { website: 4 },
+    { reservationOnly: "false" }, { statusRequired: "false" }, { outdoorStatusRequired: 3 },
+    { poolCount: -1 }, { pools: [{ name: "Lane pool", quantity: 0 }] },
+    { pools: [{ name: "Lane pool", length: "25 metres" }] }, { pools: [{ name: "Lap", lanes: 2.5 }] },
+    { schedules: [{ ...source, title: "Lanes", length: "25" }] }, { hours: [hours(480, 900, { poolLength: "25" })] },
+    { hours: [hours(480, 900, { closedOnEvenWeekday: 7 })] }, { photos: [{ url: source.url, source: source.url, caption: "Pool", publisher: {} }] },
+  ]) assert.equal(isCatalogue(snapshot(fields)), false, JSON.stringify(fields));
+  const data = snapshot();
+  data.facilities[0].sections[0].amenities.sauna = { available: true, count: "many" };
+  assert.equal(isCatalogue(data), false);
+  assert.equal(isCatalogue({ ...snapshot(), facilities: [{ ...snapshot().facilities[0], upcoming: "false" }] }), false);
+});
+
+const release = "20261228T090000000Z";
+const pointer = { version: 1, release, generatedAt: source.checkedAt, publishedAt: source.checkedAt };
+
+function mockStorage(t, methods) {
+  const old = Object.getOwnPropertyDescriptor(globalThis, "caches");
+  Object.defineProperty(globalThis, "caches", { configurable: true, value: { open: async () => methods, match: async () => undefined } });
+  t.after(() => old ? Object.defineProperty(globalThis, "caches", old) : Reflect.deleteProperty(globalThis, "caches"));
+}
+
+test("the Swedish directory rejects another market's download before updating its cache", async t => {
+  const { liveCatalogue } = await import("../src/live-catalogue.ts");
+  const puts = [];
+  mockStorage(t, { put: async url => puts.push(url), keys: async () => [] });
+  const data = { ...snapshot(), market: "fi" };
+  data.facilities[0].id = "fi-pool";
+  t.mock.method(globalThis, "fetch", async url => Response.json(url.endsWith("current.v1.json") ? pointer : data));
+  await assert.rejects(liveCatalogue(""), /Invalid release catalogue/u);
+  assert.deepEqual(puts, []);
+});
+
+test("offline startup skips a cross-market entry and reads the last valid release", async t => {
+  const { offlineCatalogue } = await import("../src/live-catalogue.ts");
+  const previous = "20261228T080000000Z";
+  const prefix = "https://voltura.se/swim/data/releases/";
+  mockStorage(t, { keys: async () => [release, previous].map(id => ({ url: prefix + id + "/catalog.v1.json" })),
+    match: async url => Response.json(url.includes(release) ? { ...snapshot(), market: "fi" } : snapshot()) });
+  assert.equal((await offlineCatalogue())?.release, previous);
+});
+
+test("a release identifier must be text even if a one-item array would stringify to it", async t => {
+  const { liveCatalogue } = await import("../src/live-catalogue.ts");
+  const calls = t.mock.method(globalThis, "fetch", async url => Response.json(
+    url.endsWith("current.v1.json") ? { ...pointer, release: [release] } : snapshot()));
+  await assert.rejects(liveCatalogue(""), /Invalid release pointer/u);
+  assert.equal(calls.mock.callCount(), 1);
+});
+
+test("both malformed and wrong-language dictionary cache entries recover on the next read", async t => {
+  const { sourceDictionary } = await import("../src/live-catalogue.ts");
+  const correct = { version: 1, locale: "en", texts: { Boka: "Book" } };
+  const fetch = t.mock.method(globalThis, "fetch", async () => Response.json(correct));
+  let saved;
+  mockStorage(t, { match: async () => saved.clone(), put: async (_, response) => { saved = response; } });
+  for (const broken of [new Response("{"), Response.json({ ...correct, locale: "fr" })]) {
+    saved = broken;
+    assert.equal((await sourceDictionary(release, "en", () => {}))?.get("Boka"), "Book");
+    assert.deepEqual(await saved.clone().json(), correct);
+    assert.equal((await sourceDictionary(release, "en", () => {}))?.get("Boka"), "Book");
+  }
+  assert.equal(fetch.mock.callCount(), 2);
+});
+
+test("Karlskrona family swimming can use the only named length even when the activity is leisure", () => {
+  const f = fixture({ hours: [hours(480, 900, { label: "Familjebad", poolLength: 25, poolKind: "leisure" })] });
+  assert.equal(search(f, { length: 25, open: true }).length, 1);
+  assert.equal(search(f, { length: 25, plan: { date, minute: 600, duration: 30 } }).length, 1);
+});
+
+test("Opening within uses the actual opening minute for a dated lane schedule", () => {
+  const f = fixture({ hours: [hours(630, 900)], schedules: [{ ...source, length: 25, title: "Lane schedule", from: date, to: date,
+    windows: [{ date, start: 625, end: 900, publicLanes: 0, activities: [] }] }] });
+  assert.equal(search(f, { length: 25, open: 60 }).length, 0);
+  f.sections[0].schedules[0].windows[0] = { date, start: 500, end: 630, publicLanes: 0, activities: [] };
+  assert.equal(search(f, { length: 25, open: 60 }).length, 1);
+});
+
+test("Almunge’s recurring event links and future dates survive a matching active notice", () => {
+  const dates = [date, "2027-01-17", "2027-02-07"];
+  const notices = dates.map(day => ({ from: day, to: day, url: source.url + day, text: "Public event" }));
+  const page = detail(fixture({ notices }));
+  assert.deepEqual(page(".notices time").toArray().map(a => a.attribs.datetime), dates);
+  assert.deepEqual(page(".notices a").toArray().map(a => a.attribs.href), notices.map(n => n.url));
+});
+
+test("Rosenlundsbadet’s same-source closures show each range once in date order", () => {
+  const closure = (from, to) => ({ from, to, url: source.url, text: "Diving pool closed" });
+  const a = closure("2027-01-21", "2027-01-21"), b = closure("2027-01-11", "2027-01-12");
+  const page = detail(fixture({ notices: [a, b, a] }));
+  assert.equal(page(".notices li").length, 1);
+  assert.deepEqual(page(".notices time").toArray().map(el => el.attribs.datetime), [b.from, b.to, a.from]);
+});
+
+test("official source links distinguish PDF pages and query variants", () => {
+  const f = fixture({ sources: { facts: { ...source, url: source.url + "rules.pdf#page=24" },
+    hours: { ...source, url: source.url + "rules.pdf#page=20" },
+    details: { ...source, url: source.url + "info?side=14" }, directory: { ...source, url: source.url + "info?side=25" } } });
+  const page = detail(f);
+  assert.match(page(".sources").text(), /#page=20/u);
+  assert.match(page(".sources").text(), /\?side=25/u);
+});
+
+test("an older timestamp with a different offset cannot replace a newer check of the same source", () => {
+  const older = { ...source, checkedAt: "2026-12-28T10:00:00+02:00" };
+  const page = detail(fixture({ sources: { hours: source, facts: older } }));
+  assert.match(page(".sources").text(), /10:00/u);
+});
+
+test("different images served by one archive endpoint can each be used for their venue", async () => {
+  const { facilityThumbnails } = await import("../src/photos.ts");
+  const venues = ["north", "south"].map(id => ({ id, sections: [{ id, photos: [
+    { url: source.url + "GetImage.ashx?Image=" + id + ".jpg&Width=1200", caption: "Simhall", source: source.url }] }] }));
+  assert.equal(facilityThumbnails(venues).size, 2);
+  venues[1].sections[0].photos[0].url = venues[0].sections[0].photos[0].url.replace("1200", "800");
+  assert.equal(facilityThumbnails(venues).size, 0);
+});
+
+test("the day printed beside prices and hours is the day at the venue", async () => {
+  const { staticVisitorFacts, staticNordicHours } = await import("../scripts/static-visitor-facts.mjs");
+  const checkedAt = "2026-12-27T22:30:00Z";
+  const s = fixture({ hours: [hours(480, 900, { source: { ...source, checkedAt } })],
+    admission: [{ ...source, checkedAt, title: "Fees", prices: ["10 €"], terms: [] }] }).sections[0];
+  const options = { locale: "en", market: "fi", now: new Date("2026-12-27T22:45:00Z") };
+  for (const render of [staticVisitorFacts, staticNordicHours]) {
+    assert.match(render(s, options), /Last checked Dec 28, 2026/u);
+    assert.match(render(s, { ...options, market: "is" }), /Last checked Dec 27, 2026/u);
+  }
+});
+
+test("a withheld Nordic edition cannot leak its notes or date into a current timetable", async () => {
+  const { staticNordicHours } = await import("../scripts/static-visitor-facts.mjs");
+  const stale = hours(420, 660, { validFrom: date, validTo: date, notes: ["Retired hours"], source: { ...source, checkedAt: "2026-01-11T09:00:00Z" } });
+  const upcoming = hours(510, 990, { validFrom: addDays(date, 1), validTo: addDays(date, 6), notes: ["Current hours"] });
+  const page = staticNordicHours(fixture({ hours: [stale, upcoming],
+    exceptions: [{ from: date, to: date, unconfirmed: true }] }).sections[0], { market: "dk", locale: "en", now: ctx.now });
+  assert.match(page, /Current hours/u);
+  assert.doesNotMatch(page, /Retired hours|Jan 11, 2026/u);
+});
+
+test("a single-day event on the generated page prints its date once", async () => {
+  const { staticNordicHours } = await import("../scripts/static-visitor-facts.mjs");
+  const s = fixture({ notices: [{ from: date, to: date, url: source.url, text: "Competition" }] }).sections[0];
+  const page = load(staticNordicHours(s, { market: "fi", locale: "en", now: ctx.now }));
+  assert.equal(page("li").text().match(/Dec 28, 2026/gu)?.length, 1);
+});

@@ -1,5 +1,19 @@
 export type Point = [number, number];
 
+export function directions(provider: "google" | "apple", point: Point | undefined, address: string | undefined, municipality = "") {
+  const street = address?.trim();
+  const town = municipality.trim();
+  const lower = street?.toLowerCase();
+  const includeTown = street && town && ![", ", " ", "\n"].some(separator => lower?.endsWith(separator + town.toLowerCase()))
+    && lower !== town.toLowerCase();
+  const destination = point?.join(",") || (includeTown ? street + ", " + town : street);
+  if (!destination) return "";
+  const encoded = encodeURIComponent(destination);
+  return provider === "apple"
+    ? `https://maps.apple.com/directions?destination=${encoded}`
+    : `https://www.google.com/maps/dir/?api=1&destination=${encoded}&dir_action=navigate`;
+}
+
 const radians = (value: number) => value * Math.PI / 180;
 export function distance(a: Point, b: Point) {
   const dLat = radians(b[0] - a[0]);

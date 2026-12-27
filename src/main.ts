@@ -13,7 +13,7 @@ import { coveragePage, coveragePath, coverageSortOptions, coverageView, featured
 import { directionDestinations, directions, findFacilities, foldSearchText, initialFilters, radiusOptions, type Filters, type Sort } from "./directory";
 import { directoryRecovery } from "./directory-recovery";
 import { bindFavoriteReorder } from "./favorite-order";
-import { countyForMunicipality, counties, countyName, facilityPageTitle, municipalities, municipalityCode, municipalityForPath, municipalityName, municipalityPagePath } from "./geography";
+import { countyForMunicipality, counties, countyName, facilityPageTitle, municipalities, municipalityAlias, municipalityCode, municipalityForPath, municipalityName, municipalityPagePath } from "./geography";
 import { imageCredits, municipalityGuideTitle, spaCountLabel, spaGuideText } from "./guide-copy";
 import { base, browseAreaParam, escape as e, facilityId, filteredResultsHash, href, httpsUrl, ordinalOptions, pagePath, plannedVisit, poolMapPath, routedPath } from "./html";
 import { icon } from "./icons";
@@ -323,7 +323,7 @@ function restoreDirectoryState(): { filters: Filters; sortPreference?: Sort } {
       radius: !defaults.county ? radiusOptions.find(radius => radius === saved.radius) ?? defaults.radius : defaults.radius,
       exclude: typeof saved.exclude === "string" ? saved.exclude : undefined,
       plan: !open && plan && /^\d{4}-\d{2}-\d{2}$/u.test(plan.date) && plan.date >= today && plan.date <= addDays(today, planDateCount - 1)
-        && Number.isInteger(plan.minute) && plan.minute >= 0 && plan.minute < 1440
+        && addDays(plan.date, 0) === plan.date && Number.isInteger(plan.minute) && plan.minute >= 0 && plan.minute < 1440
         ? { date: plan.date, minute: plan.minute, ...(duration && { duration }) } : undefined,
     } satisfies Filters;
     // Older versions saved Open first even when the user had made no choice.
@@ -1430,13 +1430,13 @@ function renderResults(listPosition = view === "list" ? expandedListPosition() :
       groups.set(code, group);
     }
     results.splice(0, results.length, ...[...groups].sort(([first, a], [second, b]) =>
-      b.length - a.length || countyName(first).localeCompare(countyName(second), "sv")).flatMap(([, group]) => group));
+      b.length - a.length || countyName(first).localeCompare(countyName(second), marketInfo.language)).flatMap(([, group]) => group));
   }
   const favoriteResults = !guide && view === "list" && favorites.size
     ? findFacilities(facilities.filter(facility => favorites.has(facility.id)), initialFilters(), "name", point, now, online)
     : [];
   const pinnedById = new Map(favoriteResults.map(result => [result.facility.id, result]));
-  if (filters.environment || filters.booking || filters.spa || filters.plan) for (const result of results) {
+  if (pinnedById.size) for (const result of results) {
     if (pinnedById.has(result.facility.id)) pinnedById.set(result.facility.id, result);
   }
   const pinned = [...favorites].flatMap(id => pinnedById.get(id) ?? []);
@@ -1752,7 +1752,7 @@ function modalContent(kind: typeof modal, title: string, content: string, closeL
 function showReportForm(correction?: Facility, reportMunicipality?: string) {
   const suggested = correction ? municipalityCode(correction) : reportMunicipality || guideDirectoryScope()?.municipality || filters.municipality
     || municipalityCode(catalogue?.facilities.find(facility => facility.id === selectedFacility) ?? { municipality: "" });
-  const areas = municipalities.map(({ name }): [string, string] => [name, name]).sort((a, b) => a[1].localeCompare(b[1], "sv"));
+  const areas = municipalities.map(({ name }): [string, string] => [name, name]).sort((a, b) => a[1].localeCompare(b[1], marketInfo.language));
   const details = correction ? `<label><span id="correction-label">${tHtml("reportCorrectionDetails")}</span>
     <span class="report-counted-field"><textarea name="details" maxlength="${correctionMaxLength}" rows="4" required aria-labelledby="correction-label" aria-describedby="correction-count"></textarea>
     <span class="report-character-count" id="correction-count">${tHtml("reportCharactersLeft", { remaining: String(correctionMaxLength), limit: String(correctionMaxLength) })}</span></span></label>`
@@ -1926,7 +1926,7 @@ function showDirectoryPicker(key: DirectoryPicker, trigger: HTMLElement) {
     const prefix = !code ? "" : key === "operator" ? operatorLogo(name, true, true)
       : activeMarket === "se" ? `<img class="picker-arm" src="${base}arms/${code}.png" width="26" height="30" loading="lazy" decoding="async" alt="">` : "";
     const selected = code === filters[key];
-    return `<li data-picker-name="${e(code ? foldSearchText(name) : "")}"><button type="button" data-action="choose-directory-option" data-picker="${key}" data-value="${e(code)}"${selected ? ' aria-current="true"' : ""}>
+    return `<li data-picker-name="${e(code ? foldSearchText(key === "municipality" ? name + " " + municipalityAlias(code) : name) : "")}"><button type="button" data-action="choose-directory-option" data-picker="${key}" data-value="${e(code)}"${selected ? ' aria-current="true"' : ""}>
       ${prefix}<span>${e(name)}</span>${selected ? icon("check", 18) : ""}</button></li>`;
   }).join("");
   modalContent("directory-picker", t(key), `<div class="search directory-picker-search">${icon("search", 25)}
@@ -2072,12 +2072,11 @@ function showDirections(venue: Facility, area?: string) {
   modalContent("directions", t("directions"), `<label class="direction-mode">${tHtml("travelMode")}<select class="select-preview" name="travel-mode"><button><selectedcontent></selectedcontent></button>${travelModeOptions(settings.travelMode)}</select></label>
     <div class="directions-options">${destinations.map(({ sections, location, address }) => {
       const label = destinations.length === 1 && !area ? venue.name : sections.map(section => localizedPoolLabel(section.name, locale).text).join(" / ");
-      const routeAddress = address && [address, venue.municipality].filter(Boolean).join(", ");
       return `<section><h3>${e(label)}</h3>
         ${address ? `<p>${e(address)}</p>` : ""}
         <div class="direction-providers">
-          <a class="button" data-provider="apple" href="${href(directions("apple", location, routeAddress))}" target="_blank" rel="noopener"><img src="${e(appleMapsIcon)}" width="22" height="22" alt="">Apple Maps</a>
-          <a class="button" data-provider="google" href="${href(directions("google", location, routeAddress))}" target="_blank" rel="noopener"><img src="${e(googleMapsIcon)}" width="22" height="22" alt="">Google Maps</a>
+          <a class="button" data-provider="apple" href="${href(directions("apple", location, address, venue.municipality))}" target="_blank" rel="noopener"><img src="${e(appleMapsIcon)}" width="22" height="22" alt="">Apple Maps</a>
+          <a class="button" data-provider="google" href="${href(directions("google", location, address, venue.municipality))}" target="_blank" rel="noopener"><img src="${e(googleMapsIcon)}" width="22" height="22" alt="">Google Maps</a>
         </div></section>`;
     }).join("")}</div>`);
   if (settings.travelMode) setDirectionsMode(settings.travelMode);
@@ -2484,11 +2483,22 @@ async function share() {
   }
 }
 
+function syncNearbyFavorites() {
+  for (const button of root.querySelectorAll<HTMLButtonElement>('.nearby-pools [data-action="favorite"]')) {
+    const id = button.closest<HTMLElement>("[data-facility]")?.dataset.facility;
+    if (!id) continue;
+    const saved = favorites.has(id);
+    button.setAttribute("aria-pressed", String(saved));
+    button.title = t(saved ? "favoriteRemove" : "favoriteAdd");
+  }
+}
+
 window.addEventListener("storage", event => {
   if (event.key !== favoritesKey && event.key !== favoritesCollapsedKey && event.key !== null) return;
   if (event.key !== favoritesCollapsedKey) favorites = restoreFavorites();
   if (event.key !== favoritesKey) favoritesCollapsed = restoreFavoritesCollapsed();
-  renderResults();
+  if (selectedFacility) syncNearbyFavorites();
+  else renderResults();
 });
 
 root.addEventListener("mousedown", event => {
@@ -2682,10 +2692,8 @@ document.addEventListener("click", event => {
     const wasSaved = favorites.delete(id);
     if (!wasSaved) favorites.add(id);
     saveFavorites();
-    if (selectedFacility) {
-      clicked.setAttribute("aria-pressed", String(!wasSaved));
-      clicked.title = t(wasSaved ? "favoriteAdd" : "favoriteRemove");
-    } else renderResults();
+    if (selectedFacility) syncNearbyFavorites();
+    else renderResults();
     toast(wasSaved ? "favoriteRemoved" : "favoriteAdded");
   }
   if (action === "more-features") {

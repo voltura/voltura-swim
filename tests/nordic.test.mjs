@@ -205,6 +205,8 @@ test("Nordic venue initial markup includes only sourced visitor information", as
   const main = async path => (await readFile(new URL(path + "index.html", dist), "utf8")).match(/<main[^>]*>[^]*?<\/main>/u)[0];
   const wintterin = await main("fi/bad/wintterin-uimahalli/");
   assert.ok(wintterin.includes(section.visit.notes[0]));
+  assert.match(wintterin, /href="tel:\+358504205203"/u);
+  assert.ok(wintterin.includes('href="mailto:' + section.contact.email + '"'));
   assert.match(wintterin, /maps[.]google|www[.]google[.]com\/maps\/dir/u);
   const city = await main(`fi/municipalities/${fi.facilities[0].municipalityCode}/`);
   assert.match(city, /Wintterin uimahalli.*Indoor/u);

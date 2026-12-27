@@ -67,6 +67,14 @@ test("facility pages carry hours, photo, directions, contact and structured data
         url: "https://pool.example/admission", checkedAt: new Date(+now - 3_600_000).toISOString(),
         title: "Pool tickets", scope: "Single visit", prices: ["Adults 80 kr"], terms: [],
       }] })]),
+      facility("licensed-pool", "Licensed Pool", [section({
+        id: "section-licensed",
+        photos: [{ ...section().photos[0], url: "https://pool.example/licensed.jpg", preview: undefined,
+          license: { name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/" } }],
+        pools: [{ name: "Members", restricted: true, length: 50 }, { name: "Lap", length: 25 }],
+        hours: [{ ...section().hours[0], source: { ...source, checkedAt: now.toISOString() } }],
+        contact: { phone: "46 (0)303-72 68 00" },
+      })]),
       facility("bare-pool", "Bare Pool", [section({
         id: "section-2", name: "Bare Pool", hours: [], photos: [], contact: undefined,
         location: undefined, address: undefined, amenities: {},
@@ -147,6 +155,14 @@ test("facility pages carry hours, photo, directions, contact and structured data
   assert.equal(jsonLd.openingHoursSpecification[0].validFrom, isoDate(-30));
   assert.match(full, /Valid .* – .* · Checked/);
 
+  const licensed = await readFile(join(dist, "bad/licensed-pool/index.html"), "utf8");
+  assert.match(licensed, /<figcaption>[^]*?<a href="https:\/\/creativecommons.org\/licenses\/by\/4.0\/" rel="license">CC BY 4.0<\/a><\/figcaption>/u);
+  assert.match(licensed, /tel:\+46303726800/u);
+  assert.match(licensed, /"telephone":"\+46303726800"/u);
+  assert.match(licensed, /Checked Dec 21, 2026/u);
+  assert.doesNotMatch(licensed, /25 m · 50 m/u);
+  assert.match(licensed, /Members · 50 m · Restricted access/u);
+
   const bare = await readFile(join(dist, "bad/bare-pool/index.html"), "utf8");
   assert.doesNotMatch(bare, /<table>/);
   assert.doesNotMatch(bare, /<img /);
@@ -166,7 +182,7 @@ test("facility pages carry hours, photo, directions, contact and structured data
 
   const unchecked = await readFile(join(dist, "bad/unchecked-pool/index.html"), "utf8");
   assert.match(unchecked, /<table>/);
-  assert.doesNotMatch(unchecked, /Checked/);
+  assert.doesNotMatch(unchecked, /Checked|OpeningHoursSpecification/);
 
   const expired = await readFile(join(dist, "bad/expired-hours/index.html"), "utf8");
   assert.doesNotMatch(expired, /<table>|OpeningHoursSpecification/);

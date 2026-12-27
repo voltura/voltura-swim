@@ -1,6 +1,6 @@
-import type { Facility, HolidayRule, Hours, Interval, Section, Source } from "./model";
+import type { DateOverride, Facility, HolidayRule, Hours, Interval, Section, Source } from "./model";
 
-import { marketInfo } from "./markets.ts";
+import { activeMarket, marketInfo, type Market } from "./markets.ts";
 
 export const zone = marketInfo.zone;
 export const staleMs = 3 * 60 * 60 * 1000;
@@ -76,7 +76,7 @@ export function normalizeHolidayRules(rules: readonly unknown[]): HolidayRule[] 
       !rule.name.trim() || !("kind" in rule)) return [];
     const name = rule.name.trim();
     if (rule.kind === "closed" || rule.kind === "regular") return [{ name, kind: rule.kind }];
-    if (rule.kind === "cap" && "end" in rule && typeof rule.end === "number" && Number.isFinite(rule.end)) {
+    if (rule.kind === "cap" && "end" in rule && typeof rule.end === "number" && Number.isInteger(rule.end) && rule.end >= 0 && rule.end <= 1440) {
       const start = "start" in rule ? rule.start : undefined;
       if (start !== undefined && (typeof start !== "number" || !Number.isInteger(start) || start < 0 || start >= rule.end)) return [];
       return [{ name, kind: "cap", end: rule.end, ...(start !== undefined && { start }) }];
@@ -122,7 +122,24 @@ export function sameHoursProgramme(left: Hours, right: Hours) {
     && left.poolKind === right.poolKind && left.poolLength === right.poolLength && left.poolName === right.poolName);
 }
 
-export function hoursFor(section: Section, hours: Hours, date: string): Interval[] | null {
+// Apply the same precedence in the live directory, planner and generated pages.
+function replacementHours(rules: DateOverride[], market: Market) {
+  const exact = rules.filter(rule => rule.intervals);
+  // Swedish importers append corrections, including multi-day competition
+  // closures that supersede shorter opening exceptions.
+  if (market === "se" || exact.length < 2) return exact.at(-1)?.intervals;
+  const span = (rule: DateOverride) => Date.parse(rule.to) - Date.parse(rule.from);
+  const compare = (a: DateOverride, b: DateOverride) =>
+    Number(Boolean(b.label)) - Number(Boolean(a.label)) || Number(Boolean(b.kind)) - Number(Boolean(a.kind)) || span(a) - span(b);
+  exact.sort(compare);
+  const first = exact[0];
+  const signature = (rule: DateOverride) => JSON.stringify(rule.intervals?.map(interval =>
+    [interval.start, interval.end, Boolean(interval.restricted), interval.note ?? "", Boolean(interval.publicBookable)]));
+  const expected = signature(first);
+  return exact.some(rule => compare(rule, first) === 0 && signature(rule) !== expected) ? null : first.intervals;
+}
+
+export function hoursFor(section: Section, hours: Hours, date: string, market: Market = activeMarket): Interval[] | null {
   if (section.closure && noticeApplies(section.closure, date)) return [];
   const day = weekday(date);
   if (hours.closedOnEvenWeekday === day) {
@@ -135,7 +152,8 @@ export function hoursFor(section: Section, hours: Hours, date: string): Interval
   const published = section.exceptions.filter(override =>
     (!override.kind || override.kind === hours.kind) && (!override.label || override.label === hours.label) && noticeApplies(override, date));
   if (published.some(override => override.unconfirmed)) return null;
-  const exact = published.filter(override => override.intervals).at(-1)?.intervals;
+  const exact = replacementHours(published, market);
+  if (exact === null) return null;
   const regular = exact ?? (hoursInPeriod(hours, date) ? hours.week[day] : null);
   const year = Number(date.slice(0, 4));
   if (scheduleHolidayYear !== year) {

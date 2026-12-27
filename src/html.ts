@@ -1,3 +1,4 @@
+import type { Section } from "./model.ts";
 import { activeMarket, availableMarkets, base, marketLanguage, marketRoute } from "./markets.ts";
 import { swimDurations, type SharedSwimPlan } from "./availability.ts";
 
@@ -13,6 +14,14 @@ export function ordinalOptions(items: [string | number, string][], active: strin
 export function httpsUrl(value: string) {
   try { return new URL(value).protocol === "https:" ? value : "#"; }
   catch { return "#"; }
+}
+
+// LIPAS supplies the HTTP URL for Kaupunkisillan maauimala. The same
+// municipal page is verified on HTTPS. Keep other unverified URLs out.
+const hyvinkaaBeaches = "http://www.hyvinkaa.fi/kulttuuri-ja-vapaa-aika/liikunta/virkistys-ja-ulkoilu1/uimarannat/";
+export function sectionWebsite({ website, sources }: Pick<Section, "website" | "sources">) {
+  if (website === hyvinkaaBeaches) return website.replace("http:", "https:");
+  return website && httpsUrl(website) !== "#" ? website : sources.hours.url;
 }
 
 export function href(value: string) {

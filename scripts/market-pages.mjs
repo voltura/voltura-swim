@@ -2,11 +2,13 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { listedPoolCountLabel } from "../src/coverage-list.ts";
 import { municipalityGuideTitle, spaCountLabel, spaGuideText } from "../src/guide-copy.ts";
 import { geographyForMarket } from "../src/market-geography.ts";
-import { escape as e, href } from "../src/html.ts";
+import { escape as e, href, sectionWebsite } from "../src/html.ts";
 import { languages, translate } from "../src/i18n.ts";
 import { localizedMarketName, marketFlag, markets } from "../src/markets.ts";
 import { catalogueIntro } from "../src/market-translations.ts";
 import { amenityKeys, publicLapLengths, sectionAmenity } from "../src/model.ts";
+import { directions } from "../src/location.ts";
+import { phoneContacts } from "../src/phone.ts";
 import { featuredNordicCities } from "../src/nordic-cities.ts";
 import { spaFacilities, spaPagePath, spaRegionIndexPath } from "../src/spa-guides.ts";
 import { localBuildDate, staticNordicHours, staticVisitorFacts } from "./static-visitor-facts.mjs";
@@ -55,7 +57,7 @@ export async function publishMarketPages({ dist, template, base, site, revision,
   for (const { market, snapshot, pilot } of catalogues) {
     const info = markets[market];
     const today = localBuildDate(now, market);
-    const geo = geographyForMarket(market);
+    const geo = geographyForMarket(market, now);
     const marketLanguages = market === "fi" ? ["en", "fi", "sv"] : ["en", info.language];
     const byMunicipality = Map.groupBy(snapshot.facilities, facility => facility.municipalityCode);
     const cities = featuredNordicCities(market);
@@ -143,7 +145,8 @@ export async function publishMarketPages({ dist, template, base, site, revision,
         const lengths = publicLapLengths(facility).map(length => `${new Intl.NumberFormat(locale).format(length)} m`);
         const title = `${facility.name} · ${municipalityGuideTitle(locale, facility.municipality)}`;
         const details = facility.sections.map(section => {
-          const { address, website, sources, contact } = section;
+          const { address, sources, contact } = section;
+          const website = sectionWebsite(section);
           const setting = t(section.environment);
           const amenities = amenityKeys.filter(key => sectionAmenity(section, key, today).available === true).map(key => t(key));
           const heading = facility.sections.length > 1 ? `${section.name} · ${setting}` : setting;
@@ -151,9 +154,8 @@ export async function publishMarketPages({ dist, template, base, site, revision,
           const links = [[website, t("website")], [sources.hours.url, t("officialHours")]]
             .filter(([url], i) => url && href(url) !== "#" && (i === 1 || url !== sources.hours.url))
             .map(([url, label]) => `<a href="${href(url)}">${e(label)}</a>`);
-          const destination = section.location?.join(",") || address;
-          if (destination) {
-            const url = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(destination) + "&dir_action=navigate";
+          const url = directions("google", section.location, address, facility.municipality);
+          if (url) {
             links.push(`<a href="${href(url)}">${e(t("directions"))}</a>`);
           }
           const notes = [...new Set(section.visit?.notes ?? [])];
@@ -165,8 +167,10 @@ export async function publishMarketPages({ dist, template, base, site, revision,
             ${section.memberSwimming ? `<p>${e(t("memberSwimming"))}</p>` : ""}
             ${staticNordicHours(section, facts)}${staticVisitorFacts(section, facts)}
             ${amenities.length ? `<h3>${e(t("amenity"))}</h3>${list(amenities.map(e))}` : ""}
-            ${contact?.phone ? `<p>${e(t("phone"))} · ${e(contact.phone)}</p>` : ""}
-            ${references.length ? list(references.map(item => `<a href="${href(item.url)}">${e(item.title)}</a>`)) : ""}
+            ${phoneContacts(contact?.phone, market).map(({ number, label }) =>
+              `<p>${e(t("phone"))} · <a href="tel:${number}">${e(label)}</a></p>`).join("")}
+            ${contact?.email ? `<p>${e(t("email"))} · <a href="mailto:${e(contact.email)}">${e(contact.email)}</a></p>` : ""}
+            ${references.length ? list(references.map(item => `<a href="${href(item.url)}">${e(item.title ?? item.label)}</a>`)) : ""}
             ${links.length ? `<p>${links.join(" · ")}</p>` : ""}</section>`;
         }).join("");
         await page(venueUrl(facility).slice(prefix(locale).length), facility.name, `<p>${city} · ${regionLink(facility.municipalityCode)} · ${home}</p>

@@ -6,7 +6,14 @@ function photoIdentity(photo: Photo) {
   const url = new URL(photo.url);
   const path = url.pathname.replace(/^.*?(?=\/(?:siteassets|filer|uploads)\/)/u, "")
     .replace(/__[a-f0-9]+(?=\.[a-z]+$)/iu, "");
-  return url.origin + path;
+  // The Odense and Høje-Taastrup image endpoints select the original by
+  // query string. Resizing the same original still counts as a shared cover.
+  const identity = new URLSearchParams();
+  for (const [key, value] of url.searchParams) {
+    if (/^(?:id|image|filename|folderPath)$/iu.test(key)) identity.append(key, value);
+  }
+  identity.sort();
+  return url.origin + path + (identity.size ? "?" + identity : "");
 }
 
 const aminnePhotoOrigin = "https://www.aminnefritid.se/";

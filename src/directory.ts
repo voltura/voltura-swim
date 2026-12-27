@@ -1,11 +1,11 @@
-import { countyForMunicipality, municipalityAlias } from "./geography.ts";
+import { marketInfo } from "./markets.ts";
 import { availability, fresh, localClock, minutesUntilLocalTime, plannedSwimWindows, swimProgrammeKey, type SharedSwimPlan } from "./availability";
-import { countyName, municipalityCode } from "./geography";
-import { facilityAmenity, swimmingLength, type AmenityKey, type Facility, type Hours, type Section } from "./model";
+import { countyForMunicipality, countyName, municipalityAlias, municipalityCode, municipalityName } from "./geography";
+import { facilityAmenity, swimmingLength, type AmenityKey, type Facility, type Hours, type Pool, type Section } from "./model";
 import { distance, type Point } from "./location";
 import type { PoolRatings } from "./ratings";
 
-export { distance, type Point } from "./location";
+export { directions, distance, type Point } from "./location";
 export type Filters = {
   query: string; open: boolean | 60 | 90 | 120; spa: boolean; environment: "" | Exclude<Section["environment"], "mixed">;
   access: "" | "withoutMembership" | "memberSwimming";
@@ -19,8 +19,19 @@ export const radiusOptions = [10, 25, 50, 100] as const;
 export type Sort = "availability" | "name" | "nearest" | "nearest-open" | "popular";
 type SwimMatch = ReturnType<typeof plannedSwimWindows>[number] & { hours: Hours };
 
-export const foldSearchText = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
-const compareName = new Intl.Collator("sv").compare;
+export const foldSearchText = (text: string) => text.normalize("NFD").replace(/[\p{M}\u00ad]/gu, "").toLowerCase()
+  .replaceAll("ø", "o").replaceAll("æ", "ae").replaceAll("þ", "th").replaceAll("ð", "d");
+function matchesProgramme(section: Section, group: Hours, pool: Pool) {
+  const matchesBasin = (candidate: Pool) => (!group.poolName || candidate.name === group.poolName)
+    && (!group.poolLength || swimmingLength(candidate) === group.poolLength);
+  if (!matchesBasin(pool)) return false;
+  if (!group.poolKind || pool.kind === group.poolKind) return true;
+  // A programme can describe the activity, e.g. family swimming in
+  // Karlskrona's 25 m lap pool. Disambiguate by kind only where possible.
+  return Boolean(group.poolName || group.poolLength)
+    && !section.pools.some(candidate => matchesBasin(candidate) && candidate.kind === group.poolKind);
+}
+const compareName = new Intl.Collator(marketInfo.language).compare;
 export function findFacilities(facilities: Facility[], filters: Filters, sort: Sort, location: Point | undefined, now: Date, online: boolean,
   ratings?: PoolRatings, { includeSection, includeOutsideHours = false }: {
     includeSection?: (section: Section) => boolean; includeOutsideHours?: boolean;
@@ -39,16 +50,21 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
     if (!candidateSections.length || amenities.some(key => facilityAmenity(facility, key, visitTime.date, candidateSections).available !== true)) return [];
     const matchingPools = (section: Section) => section.pools.filter(pool => !pool.restricted && (!filters.length || swimmingLength(pool) === filters.length)
       && (!filters.temperature || (pool.temperature?.[0] ?? pool.temperatureMinimum ?? -Infinity) >= filters.temperature));
-    const datedWindows = (section: Section) => !at ? [] : section.schedules.flatMap(schedule => {
+    const datedWindows = (section: Section, date = visitTime.date) => section.schedules.flatMap(schedule => {
       if (!schedule.checkedAt || !fresh({ url: schedule.url, checkedAt: schedule.checkedAt }, now)
-        || !schedule.from || !schedule.to || at.date < schedule.from || at.date > schedule.to) return [];
-      return (schedule.windows ?? []).filter(window => window.date === at.date && window.publicLanes !== null)
+        || !schedule.from || !schedule.to || date < schedule.from || date > schedule.to) return [];
+      return (schedule.windows ?? []).filter(window => window.date === date && window.publicLanes !== null)
         .map(window => ({ length: schedule.length, window }));
     });
-    const currentWindows = (section: Section) => at ? datedWindows(section)
-      .filter(({ window }) => window.start <= at.minute && at.minute < window.end) : [];
+    const currentWindows = (section: Section, time = visitTime) => datedWindows(section, time.date)
+      .filter(({ window }) => window.start <= time.minute && time.minute < window.end);
     const swimmingPoolCount = (section: Section, length: number | undefined) => section.pools.reduce((count, entry) =>
       count + (!entry.restricted && swimmingLength(entry) === length ? entry.quantity ?? 1 : 0), 0);
+    const hasAvailablePool = (section: Section, time?: typeof visitTime) => {
+      const blocked = time ? currentWindows(section, time).filter(item => item.length && item.window.publicLanes === 0)
+        .map(item => item.length) : [];
+      return matchingPools(section).some(pool => !blocked.includes(swimmingLength(pool)) || swimmingPoolCount(section, swimmingLength(pool)) > 1);
+    };
     const sections = candidateSections.filter(section => {
       if (includeSection && !includeSection(section)) return false;
       if (filters.radius && location && (!section.location || distance(location, section.location) > filters.radius)) return false;
@@ -56,17 +72,13 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
       if (filters.access && Boolean(section.memberSwimming) !== (filters.access === "memberSwimming")) return false;
       if (filters.booking && Boolean(section.reservationOnly) !== (filters.booking === "bookingRequired")) return false;
       if (filters.length || filters.temperature) {
-        const pools = matchingPools(section);
-        const blocked = (filters.plan?.duration && !includeOutsideHours ? [] : currentWindows(section))
-          .filter(item => item.length && item.window.publicLanes === 0)
-          .map(item => item.length);
-        return pools.some(pool => !blocked.includes(swimmingLength(pool)) || swimmingPoolCount(section, swimmingLength(pool)) > 1);
+        return hasAvailablePool(section, filters.plan?.duration && !includeOutsideHours ? undefined : at);
       }
       return true;
     });
     if (!sections.length) return [];
     if (terms.length) {
-      const searchable = foldSearchText([facility.name, ...(facility.aliases ?? []), facility.municipality, municipalityAlias(code), countyName(countyForMunicipality(code)), facility.operator, facility.hotel,
+      const searchable = foldSearchText([facility.name, ...(facility.aliases ?? []), facility.municipality, municipalityName(code), municipalityAlias(code), countyName(countyForMunicipality(code)), facility.operator, facility.hotel,
         ...sections.flatMap(section => [section.name, section.spaName, section.address, section.district])].join(" "));
       if (!terms.every(term => searchable.includes(term))) return [];
     }
@@ -75,13 +87,10 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
       if (group.facilityOnly && (filters.length || filters.temperature || filters.plan?.length || filters.plan?.temperature)) return false;
       if (!filters.length && !filters.temperature) return true;
       const pools = matchingPools(section);
-      if (group.poolName) return pools.some(pool => pool.name === group.poolName);
-      if (group.poolLength) return pools.some(pool => swimmingLength(pool) === group.poolLength);
-      if (group.poolKind) return pools.some(pool => pool.kind === group.poolKind);
+      if (group.poolName || group.poolLength || group.poolKind) return pools.some(pool => matchesProgramme(section, group, pool));
       // When dedicated pool hours exist, broad hours cannot extend them.
-      return !section.hours.some(hours => hours.kind === "swim" &&
-        pools.some(pool => hours.poolName === pool.name ||
-          hours.poolLength === swimmingLength(pool) && Boolean(hours.poolLength) || hours.poolKind === pool.kind && Boolean(pool.kind)));
+      return !section.hours.some(hours => hours.kind === "swim" && (hours.poolName || hours.poolLength || hours.poolKind)
+        && pools.some(pool => matchesProgramme(section, hours, pool)));
     };
     const sectionStatuses = new Map(sections.map(section => [section.id, availability(facility, now, online, [section], visitTime, includeHours)]));
     const planMatches = new Map<string, SwimMatch>();
@@ -92,8 +101,7 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
       const laneClosures = duration ? datedWindows(section).filter(({ window }) => window.publicLanes === 0) : [];
       const matches = section.hours.flatMap(hours => {
         if (hours.kind !== "swim" || !includeHours(section, hours)) return [];
-        const pools = matchingPools(section).filter(pool => (!hours.poolName || pool.name === hours.poolName)
-          && (!hours.poolLength || swimmingLength(pool) === hours.poolLength) && (!hours.poolKind || pool.kind === hours.poolKind));
+        const pools = matchingPools(section).filter(pool => matchesProgramme(section, hours, pool));
         const lengths = hours.facilityOnly ? [] : hours.poolLength ? [hours.poolLength] : filters.length ? [filters.length]
           : [...new Set(pools.map(swimmingLength))];
         return plannedSwimWindows(section, hours, now, plan).filter(({ swimFrom }) => !duration || !lengths.length
@@ -108,9 +116,11 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
       ? sections.filter(section => {
         if (plan) return planMatches.has(section.id);
         const status = sectionStatuses.get(section.id)!;
-        if (status.kind === "open") return true;
-        if (!openingWithin || status.kind !== "opens" || status.date === undefined || status.start === undefined) return false;
-        return (minutesUntilLocalTime(now, status.date, status.start, true) ?? Infinity) <= openingWithin;
+        const checkLanes = openingWithin && (filters.length || filters.temperature);
+        if (status.kind === "open") return !checkLanes || hasAvailablePool(section, visitTime);
+        if (!openingWithin || status.kind !== "opens" || status.entryUnknown || status.date === undefined || status.start === undefined) return false;
+        return (minutesUntilLocalTime(now, status.date, status.start, true) ?? Infinity) <= openingWithin
+          && (!checkLanes || hasAvailablePool(section, { date: status.date, minute: status.start }));
       })
       : sections;
     if (!availableSections.length) return [];
@@ -189,13 +199,4 @@ export function directionDestinations(sections: Section[]) {
       ? pins[0] : undefined;
     return { sections: group, address, location };
   });
-}
-
-export function directions(provider: "google" | "apple", point: Point | undefined, address: string | undefined) {
-  const destination = point?.join(",") || address;
-  if (!destination) return "";
-  const encoded = encodeURIComponent(destination);
-  return provider === "apple"
-    ? `https://maps.apple.com/directions?destination=${encoded}`
-    : `https://www.google.com/maps/dir/?api=1&destination=${encoded}&dir_action=navigate`;
 }

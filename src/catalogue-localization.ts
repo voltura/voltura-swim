@@ -30,7 +30,7 @@ export function localizedSource(text: string, locale: Language, reviewedOnly = f
   if (locale === marketInfo.language || sourceTextIsOriginal()) return { text, lang: marketInfo.language };
   const phrase = phrases?.reviewedCatalogueEnglish(text);
   const translation = locale === "en" ? phrase : reviewedSource(phrase, locale);
-  return translation ? { text: translation, lang: locale } : localizedBaseSource(text, locale, reviewedOnly);
+  return translation ? { text: translation, lang: locale } : localizedBaseSource(text, locale, reviewedOnly || loading);
 }
 
 export function localizedPoolLabel(text: string, locale: Language, reviewedOnly = false) {

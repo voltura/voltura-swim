@@ -1,5 +1,5 @@
-import { countyForMunicipality } from "./geography.ts";
-import { municipalityCode } from "./geography.ts";
+import { countyForMunicipality, municipalityCode } from "./geography.ts";
+import { marketInfo } from "./markets.ts";
 import { distance, type Point } from "./location.ts";
 import type { Facility } from "./model.ts";
 import type { PoolRatings } from "./ratings.ts";
@@ -8,7 +8,7 @@ export type CoverageSort = "name" | "count" | "popular" | "nearest";
 type Area = { code: string; name: string };
 type AreaTotals = { count: number; rated: number; totalRating: number; nearest: number };
 
-const byName = new Intl.Collator("sv").compare;
+const byName = new Intl.Collator(marketInfo.language).compare;
 
 export function summarizeCoverage(facilities: readonly Facility[], ratings: PoolRatings, point?: Point, spaOnly = false) {
   const totals = new Map<string, AreaTotals>();

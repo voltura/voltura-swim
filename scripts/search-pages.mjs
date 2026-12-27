@@ -3,8 +3,10 @@ import { addDays, hoursFor, hoursInPeriod, localClock, noticeApplies, sameHoursP
 import { coverageRow } from "../src/coverage-list.ts";
 import { cities, counties, countyName, facilityPageTitle, municipalities, municipalityCode, municipalityName, municipalityPagePath } from "../src/geography.ts";
 import { municipalityGuideTitle, spaCountLabel, spaGuideText } from "../src/guide-copy.ts";
-import { browseAreaParam, countyPagePath, escape as html, facilityPagePath, filteredResultsHash, href, poolMapPath, swedishPagePath } from "../src/html.ts";
+import { browseAreaParam, countyPagePath, escape as html, facilityPagePath, filteredResultsHash, href, poolMapPath, sectionWebsite, swedishPagePath } from "../src/html.ts";
 import { applyReviewedAbsences, amenityKeys, backfillReviewedSpas, publicLapLengths, sectionAmenity, swimmingLength } from "../src/model.ts";
+import { directions } from "../src/location.ts";
+import { phoneContacts } from "../src/phone.ts";
 import { facilityThumbnails } from "../src/photos.ts";
 import { spaCountyIndexPath, spaFacilities, spaGuideCopy, spaPagePath } from "../src/spa-guides.ts";
 import { matchesSwedishPages } from "./swedish-pages.mjs";
@@ -242,7 +244,7 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
     }
 
     const weekdayFormat = new Intl.DateTimeFormat(language, { weekday: "long", timeZone: "UTC" });
-    const dateFormat = new Intl.DateTimeFormat(language, { timeZone: "UTC", year: "numeric", month: "short", day: "numeric" });
+    const dateFormat = new Intl.DateTimeFormat(language, { timeZone: "Europe/Stockholm", year: "numeric", month: "short", day: "numeric" });
     const formatDay = index => weekdayFormat.format(new Date(Date.UTC(2026, 0, 5 + index)));
     const formatDate = value => {
       const date = new Date(`${value}T00:00:00Z`);
@@ -251,12 +253,6 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
     const formatChecked = value => {
       const date = new Date(value);
       return Number.isNaN(date.getTime()) ? "" : dateFormat.format(date);
-    };
-    // src/directory.ts cannot be imported from a Node script (extensionless
-    // imports), so the directions URL mirrors its Google Maps link exactly.
-    const directionsUrl = (point, address) => {
-      const destination = point?.join(",") || address;
-      return destination ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}&dir_action=navigate` : "";
     };
     const hoursTable = (section, programme) => `<table><caption>${html(words.validRange(formatDate(week[0]), formatDate(week[6])))}</caption><tbody>${week.map((date, index) => {
       const hours = programme.find(item => hoursInPeriod(item, date)) ?? programme[0];
@@ -282,7 +278,7 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
         : hours.validTo ? words.validUntil(formatDate(hours.validTo)) : "";
       return [validity, checked ? words.checked(checked) : ""].filter(Boolean).join(" · ");
     };
-    const sectionDetails = (section, heading = "h2") => {
+    const sectionDetails = (section, municipality, heading) => {
       const parts = [];
       const dateRange = (from, to) => from && to ? words.validRange(formatDate(from), formatDate(to))
         : from ? words.validFrom(formatDate(from)) : to ? words.validUntil(formatDate(to)) : "";
@@ -334,12 +330,12 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
       const contact = section.contact;
       if (contact?.phone || contact?.email) {
         const ways = [
-          contact.phone ? `<a href="tel:${html(contact.phone.replace(/\s/gu, ""))}">${html(contact.phone)}</a>` : "",
+          ...phoneContacts(contact.phone, "se").map(({ number, label }) => `<a href="tel:${number}">${html(label)}</a>`),
           contact.email ? `<a href="mailto:${html(contact.email)}">${html(contact.email)}</a>` : "",
         ].filter(Boolean);
         parts.push(`<p>${html(words.contact)}: ${ways.join(" · ")}</p>`);
       }
-      const url = directionsUrl(section.location, section.address);
+      const url = directions("google", section.location, section.address, municipality);
       if (url) parts.push(`<p><a href="${href(url)}">${html(words.directions)}</a></p>`);
       return parts.join("\n        ");
     };
@@ -349,9 +345,9 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
       // Only emit a single regular unrestricted timetable with no other rules.
       if (facility.upcoming || facility.sections.length !== 1 || section.hours.length !== 1 ||
         section.closure || section.notices.length || section.holidays.length || section.exceptions.length ||
-        section.reservationOnly || section.memberSwimming || section.statusRequired || section.outdoorStatusRequired) return [];
+        section.reservationOnly || section.memberSwimming || section.nonPublicAccess || section.statusRequired || section.outdoorStatusRequired) return [];
       const [hours] = section.hours;
-      if (hours.kind !== "swim" || !hoursInPeriod(hours, today) || hours.poolKind || hours.poolLength || hours.poolName ||
+      if (hours.kind !== "swim" || !(Date.parse(hours.source.checkedAt) <= +now) || !hoursInPeriod(hours, today) || hours.poolKind || hours.poolLength || hours.poolName ||
         hours.closedOnEvenWeekday !== undefined || hours.notes.length ||
         hours.week.some(intervals => intervals === null || intervals.some(interval => interval.restricted || interval.note || interval.end >= 1440))) return [];
       return hours.week.flatMap((intervals, index) => intervals.map(interval => ({
@@ -381,7 +377,7 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
         },
         ...(first?.location ? { geo: { "@type": "GeoCoordinates", latitude: first.location[0], longitude: first.location[1] } } : {}),
         ...(photo ? { image: photo.preview ?? photo.url } : {}),
-        ...(contact?.phone ? { telephone: contact.phone } : {}),
+        ...(contact?.phone ? { telephone: phoneContacts(contact.phone, "se")[0]?.number } : {}),
         ...(contact?.email ? { email: contact.email } : {}),
       };
       const hours = openingHours(facility);
@@ -394,13 +390,13 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
       const county = counties.find(item => item.code === code.slice(0, 2));
       const municipality = municipalityName(code);
       const addresses = [...new Set(facility.sections.map(section => section.address).filter(Boolean))];
-      const sizes = [...new Set(facility.sections.flatMap(section => section.pools)
+      const sizes = [...new Set(facility.sections.flatMap(section => section.pools).filter(pool => !pool.restricted)
         .map(swimmingLength).filter(Boolean))].sort((a, b) => a - b);
       const description = words.facilitySummary(facility.name, facility.municipality);
       const sources = new Map();
       const sectionLabel = section => facility.sections.length > 1 ? ` · ${section.name}` : "";
       for (const section of facility.sections) {
-        const operatorUrl = href(section.website ?? section.sources.hours.url);
+        const operatorUrl = href(sectionWebsite(section));
         if (operatorUrl !== "#" && !sources.has(operatorUrl)) {
           sources.set(operatorUrl, words.operator(facility.operator) + sectionLabel(section));
         }
@@ -419,9 +415,11 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
       // same cover-photo choice the app makes for this facility.
       const photo = facility.sections.map(section => thumbnails.get(section.id)).find(Boolean);
       const image = photo ? { url: photo.preview ?? photo.url, alt: photo.caption || facility.name } : undefined;
-      const figure = photo ? `<figure><img src="${href(image.url)}" alt="${html(image.alt)}" loading="lazy">${photo.caption || photo.publisher ? `<figcaption>${photo.caption ? `${html(photo.caption)} · ` : ""}<a href="${href(photo.source)}">${html(words.photoBy)}${photo.publisher ? ` ${html(photo.publisher)}` : ""}</a></figcaption>` : ""}</figure>` : "";
+      const licenseLink = photo?.license && href(photo.license.url) !== "#"
+        ? ` · <a href="${href(photo.license.url)}" rel="license">${html(photo.license.name)}</a>` : "";
+      const figure = photo ? `<figure><img src="${href(image.url)}" alt="${html(image.alt)}" loading="lazy">${photo.caption || photo.publisher ? `<figcaption>${photo.caption ? `${html(photo.caption)} · ` : ""}<a href="${href(photo.source)}">${html(words.photoBy)}${photo.publisher ? ` ${html(photo.publisher)}` : ""}</a>${licenseLink}</figcaption>` : ""}</figure>` : "";
       const sections = facility.sections.map(section => facility.sections.length > 1
-        ? `<h2>${html(section.name)}</h2>\n        ${sectionDetails(section, "h3")}` : sectionDetails(section, "h2")).join("\n        ");
+        ? `<h2>${html(section.name)}</h2>\n        ${sectionDetails(section, facility.municipality, "h3")}` : sectionDetails(section, facility.municipality, "h2")).join("\n        ");
       await publish(facilityPagePath(facility.id), facility.name, description, `
         <p>${html(description)}</p>
         ${figure}
