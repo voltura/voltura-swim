@@ -33,6 +33,10 @@ To find a release file, take the exact `release` value from the pointer. Under `
 | `facility-ids.v1.json` | Facility IDs from that catalogue, used to validate ratings. |
 | `source-text/<locale>.v1.json` | A dictionary for one language when available. For example, `source-text/nb.v1.json` contains Norwegian Bokmål translations of source excerpts. |
 
+For Åland, Denmark, Finland, Iceland and Norway, insert the market code (`ax`, `dk`, `fi`, `is` or `no`) after `data/`. The same layout applies to the current pointer and release directories. The Swedish release includes source dictionaries. Nordic releases use their own facility catalogues and ID indexes.
+
+`cardThumbnails` maps source photo URLs to content-addressed paths under each market’s `thumbs/` directory. Append `-400.webp` to the stored path for the 400 × 300 card image. The hosted thumbnails stay available across catalogue releases while clients update.
+
 ## Ratings and the database
 
 The public PHP handlers live alongside the data directory under `/swim/`. The shared website routes requests from older app installations to the same handlers, preserving their HTTP method and body. The company website repository maintains the root rewrite rule.

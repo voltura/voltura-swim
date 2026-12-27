@@ -13,14 +13,16 @@ Find swimming pools, day spas and saunas across Sweden, Norway, Denmark, Iceland
 | Finland | [Pools in Finland](https://swim.voltura.se/fi/) | [Day spas in Finland](https://swim.voltura.se/fi/spas/) |
 | Åland Islands | [Pools in Åland](https://swim.voltura.se/ax/) | [Day spas in Åland](https://swim.voltura.se/ax/spas/) |
 
+[What changed in 1.0.1](docs/releases/1.0.1.md) covers admission times, lane availability, search, offline browsing, the iPhone app and reviewed translations.
+
 ## Plan a swim or a spa day
 
 - **Find a day spa.** Browse spas that welcome day guests, narrow the list by region and follow the operator’s link for booking details.
 - **Find a pool with a sauna.** Under **Filters**, choose a sauna, hot tub, relaxation area or spa. You can also filter by pool length, water temperature, indoor or outdoor setting, operator and accessibility adaptations.
 - **Explore nearby.** Browse the list or map, choose a region and municipality, or use **Near me** to search within a straight-line radius. Sort by **Nearest** and open directions in Apple Maps or Google Maps.
-- **Check when you can get in.** Use **Open now** or choose a date and arrival time in **Plan a swim**. Check last entry, swimming times, holiday hours and disruptions where published. You can hide booking-only options.
+- **Check when you can get in.** Use **Open now** or choose a date and arrival time in **Plan a swim**. Check last entry, swimming times, holiday hours and disruptions where published. Choose **Booking required** to find public sessions that need a reservation. The operator confirms whether places remain. **Open now** only includes confirmed walk-in hours.
 - **Look inside.** Open a facility page for pool details, photos and official sources. Where available, check lane schedules and today’s group classes, then book on the operator’s site.
-- **Save and rate places.** Tap the heart to pin favorites to the top of the list and drag to reorder them. Rate a visit from one to five stars or sort by **Popularity** to see the highest-rated places first.
+- **Save and rate places.** Tap the heart to pin favorites to the top of the list. Drag a favorite to reorder it or focus its handle and use the arrow keys. Rate a visit from one to five stars or sort by **Popularity** to see the highest-rated places first.
 - **Help improve the catalogue.** Suggest a correction on a facility page or report a missing pool from the directory.
 
 Settings include 16 languages, 14 themes, light and dark modes, metric or imperial units, and a guided tour. You can browse the last saved catalogue offline. Live availability requires a connection.
@@ -36,9 +38,7 @@ npm run dev
 
 When updating the runtime, check the current Node 26 LTS release, run `npm outdated`, `npm ls --all` and `npm audit`, and check the publisher's installed pip and translation packages against PyPI advisories. Review deprecations in the clean install output. The [runtime checks](docs/verification.md#publisher-runtime) cover the HTML parser, photo encoder and SFTP client. The app ships Leaflet. The collector and build dependencies stay out of the web bundle.
 
-On an existing publisher installation, pass `--use-installed-system-deps` to `prepare-runtime.sh` to build a new private runtime using the installed Ubuntu packages. The script checks Python, Chromium and a live Medley timetable. Publish from that runtime in staging before switching the production runtime. Check Ubuntu's installed and candidate versions for host-package warnings.
-
-See [Lenovo collector releases](deploy/collector-release/README.md) for the one-time setup, password-free routine releases and rollback.
+For an installed publisher, follow [Lenovo collector releases](deploy/collector-release/README.md) to choose between a routine collector deployment and a protected runtime upgrade. The installer checks the package set, file access as the publisher and a live Medley timetable. Verify the active runtime and compare the public release pointers and venue indexes with the service results. Use the publisher’s SFTP results to verify thumbnail transfers.
 
 Run `npm run lint` for JavaScript and TypeScript checks and `npm test` for the Node test suite. To refresh the checked-in Swedish catalogue with current hours, photos and class timetables, install Chromium and run the importer.
 

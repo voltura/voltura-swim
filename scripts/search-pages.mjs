@@ -437,5 +437,11 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
     }
   }
   if (!matchesSwedishPages(catalogue, locations, site)) throw new Error("Missing Swedish facility pages");
+  // Vite copies these standalone pages from public/ios with production canonicals.
+  if (production) {
+    for (const prefix of ["ios/", "ios/sv/"]) {
+      locations.push(site + "/" + prefix + "privacy/", site + "/" + prefix + "support/");
+    }
+  }
   return { revision, locations };
 }

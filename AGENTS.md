@@ -30,7 +30,9 @@ Before asking the user to run a command on Lenovo, read `reports/lenovo-ssh-loca
 
 For a protected publisher runtime change, stage a clean checkout of the reviewed upstream commit on Lenovo. Keep the staging root private. Before handing over `sudo`, run `bash deploy/lenovo-refresh/stage-runtime-app.sh "$fresh_directory/app"` in a disposable directory and check that the copied directories have mode `0755` and the public source files `0644`, even when the checkout uses `umask 077`. The publisher and release accounts must be able to traverse the runtime and read `check-medley.mjs`, the manifests, scripts, registries and sources. Never relax permissions on credentials, service state or the private checkout. The installer checks access as the actual publisher before activation.
 
-After activation, confirm the active runtime and file hashes, the service results, and the public one.com release pointers, indexes and thumbnails for the affected markets. A running job can still be using the previous runtime.
+After activation, confirm the active runtime and file hashes, the service results, and the public one.com release pointers and facility indexes for the affected markets. A running job can still be using the previous runtime.
+
+For thumbnails, use only the publisher’s SFTP results. Check for transfer errors, the number of new uploads and coverage including reused files. Zero uploads is valid when every selected cover has a stored thumbnail. Do not fetch public thumbnail URLs to validate a release. one.com can return HTTP 429 even after a successful SFTP transfer.
 
 ## Browser fallback for public sources
 

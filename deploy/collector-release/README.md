@@ -29,6 +29,23 @@ Routine releases cover source collection modules, data registries, the catalogue
 
 Add reviewed English catalogue phrases in `data/catalogue-english.json`. The app uses that dictionary for source notes and labels, and ordinary collector releases can carry it without modifying the protected translation modules.
 
+## Verify a protected runtime upgrade
+
+Use a private working directory for the reviewed source. The [staging helper](../lenovo-refresh/stage-runtime-app.sh) takes a new destination directory. It extracts tracked publisher files and sets modes on that copy before installing dependencies. The checkout can retain private permissions. To check a candidate without administrative access, run these commands in the reviewed checkout on Lenovo.
+
+```sh
+fresh_directory=$(mktemp -d)
+bash deploy/lenovo-refresh/stage-runtime-app.sh "$fresh_directory/app"
+find "$fresh_directory/app" \( -type f ! -perm 0644 -o -type d ! -perm 0755 \) -print
+cmp deploy/lenovo-refresh/check-medley.mjs "$fresh_directory/app/deploy/lenovo-refresh/check-medley.mjs"
+```
+
+The mode check should print no paths. The installer repeats the copy in the new runtime and loads the parser and photo encoder as the publisher account. If it fails, check `readlink -e /opt/voltura-swim/current` before retrying. Keep the previous runtime in service until activation succeeds.
+
+After activation, compare `package-lock.json`, `src/photos.ts` and `data/catalogue-english.json` with the copies under the active runtime’s `app/` directory. Confirm a fresh start and exit status for each affected service. A refresh already under way can complete with the old code. Match the journal’s publication ID to the public `current.v1.json` and verify the catalogue and sorted facility IDs share its timestamp.
+
+Verify thumbnails from the SFTP publisher log alone. Check for upload errors and compare `New uploads` with `Catalogue coverage`. Unchanged photos can reuse existing files, so full coverage with zero new uploads is a successful result. Skip HTTP requests for thumbnails. one.com can rate-limit public downloads after a successful transfer.
+
 ## Roll back
 
 Use the full SHA of the currently active collector. The helper verifies it and restores that runtime's immediate predecessor. Existing publisher snapshots follow their normal publication lifecycle.

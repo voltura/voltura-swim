@@ -17,6 +17,20 @@ The compiled app exercises directory and map navigation, header input and focus,
 
 The [pull request workflow](../.github/workflows/check.yml) runs the normal suites and build. It adds Chromium and collector release tests when the corresponding code, data, or tooling changes. `npm test` remains the Node suite. The [deployment guide](architecture.md) covers the Pages app and the independently published catalogue.
 
+The country chooser and Nordic links require a published-market build. Run the following in a subshell on Linux to keep the default build settings unchanged.
+
+```sh
+(
+  export VITE_SWIM_PUBLISHED_MARKETS=ax,dk,fi,is,no SWIM_HOSTED_SWEDEN=1
+  export SWIM_BASE=/ SWIM_SITE_URL=https://swim.voltura.se
+  node scripts/check-nordic-publication.mjs &&
+  npm run build &&
+  node --test --test-name-pattern='Back to pools opens|Finnish alias|route metadata|country location' tests/browser/smoke.test.mjs
+)
+```
+
+For the [native iPhone core](../ios/iOS.md#build-and-update-the-app), prepare the language resources and the web comparison fixture before running the Swift tests. The baseline uses the checked-in catalogue. A saved published catalogue exercises venues and schedules that arrived later.
+
 ## Collection monitoring
 
 Use the [collection review guide](collection-review.md) for the private dashboard, source assignments and worker handoff. Run `node --test tests/collection-health.test.mjs tests/nordic-refresh-budget.test.mjs` for the registry, history, cursor and market count checks.
@@ -38,5 +52,7 @@ python3 -B -m unittest discover -s deploy/collector-release
 Cheerio 1.2 still requests older versions of the HTML decoder, CSS parser, parse5 and domutils. The overrides in `package.json` keep these parsers current. The [DOM adapter](../scripts/cheerio-dom-adapter/index.mjs) forwards to the upstream domutils package and re-exports `isTag` from domhandler for the current selectors. Keep the adapter directory in any runtime package. When upgrading Cheerio, check whether its selectors still need the adapter and run the full importer suite before removing it.
 
 The publisher uses prebuilt Sharp binaries for thumbnail encoding. Include the optional platform packages when installing with `npm ci --ignore-scripts`. The SFTP client runs with its optional native builds disabled. The focused tests exercise the image encoder, HTML selection, SFTP client initialization and simulated uploads. Verify a staged publication separately when updating the remote runtime.
+
+On Lenovo, use `journalctl -u voltura-swim-refresh.service -o cat` for Sweden or the corresponding `voltura-swim-nordic-refresh@<market>.service` for another market. Review the current run’s SFTP errors, `New uploads`, `Catalogue coverage` and exit status. Reused files count toward coverage. Do not download public thumbnails as a release check. The host can return HTTP 429 independently of the SFTP result.
 
 On the publisher, check `python/bin/python -m pip check` and `python/bin/python -m pip list --outdated` inside the active runtime. Check each installed version against PyPI advisories. Use the [collector release instructions](../deploy/collector-release/README.md) to switch runtimes. A Pages release updates the site and leaves the publisher’s private runtime unchanged.

@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import test from "node:test";
+import { load } from "cheerio";
 import { publishSearchPages } from "../scripts/search-pages.mjs";
 
 const repo = fileURLToPath(new URL("..", import.meta.url));
@@ -241,4 +242,35 @@ test("preview pages preserve the configured default sharing image", async t => {
   const doc = await readFile(join(dist, "counties/index.html"), "utf8");
   assert.match(doc, /property="og:image" content="https:\/\/preview\.example\/social\.png\?v=nordics"/);
   assert.match(doc, /name="twitter:image" content="https:\/\/preview\.example\/social\.png\?v=nordics"/);
+});
+
+test("iPhone help pages share their own language, topic and canonical location", async t => {
+  const dist = await mkdtemp(join(tmpdir(), "swim-iphone-pages-"));
+  t.after(() => rm(dist, { recursive: true, force: true }));
+  const site = "https://swim.voltura.se";
+  const { locations } = await publishSearchPages({
+    dist: pathToFileURL(dist + "/"), template, base: "/", site,
+    catalogue: { facilities: [], generatedAt: now.toISOString() }, production: true, createRevision: () => "test-revision", now,
+  });
+  const descriptions = new Set();
+  for (const topic of ["privacy", "support"]) {
+    const url = lang => `${site}/ios/${lang === "sv" ? "sv/" : ""}${topic}/`;
+    for (const lang of ["en", "sv"]) {
+      const path = new URL(url(lang)).pathname;
+      const $ = load(await readFile(join(repo, "public", path, "index.html"), "utf8"));
+      assert.equal($("html").attr("lang"), lang);
+      assert.equal($('link[rel="canonical"]').attr("href"), url(lang));
+      assert.equal($('meta[property="og:url"]').attr("content"), url(lang));
+      assert.equal($('meta[property="og:title"]').attr("content"), $("title").text());
+      const description = $('meta[name="description"]').attr("content");
+      assert.ok(description);
+      descriptions.add(description);
+      assert.equal($('meta[property="og:description"]').attr("content"), description);
+      for (const alternate of ["en", "sv", "x-default"]) {
+        assert.equal($(`link[rel="alternate"][hreflang="${alternate}"]`).attr("href"), url(alternate));
+      }
+      assert.equal(locations.filter(location => location === url(lang)).length, 1);
+    }
+  }
+  assert.equal(descriptions.size, 4);
 });
