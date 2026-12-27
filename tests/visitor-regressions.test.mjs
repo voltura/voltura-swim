@@ -445,3 +445,86 @@ test("gallery labels preserve the city, water play and handrail in the source ca
   assert.equal(reviewedCatalogueEnglish("Trappan med ledstång ner i simbassängen på Sigtuna Fritidscenter · Foto: Tapani Röyttä"),
     "The steps and handrail into the pool at Sigtuna Fritidscenter. Photo by Tapani Röyttä");
 });
+
+test("Visit planning highlights the repair for the chosen day on the card and in the notice panel", () => {
+  const plan = { date: addDays(date, 1), minute: 600 };
+  const repairs = { text: "Sauna unavailable", url: source.url, from: plan.date, to: plan.date };
+  const f = fixture({ notices: [repairs] });
+  assert.equal(card(search(f)[0])(".notice-link").length, 0);
+  assert.equal(card(search(f, { plan })[0])(".notice-link").length, 1);
+  assert.match(detail(f, "hours", plan)(".notices-active").text(), /Sauna unavailable/u);
+  assert.equal(detail(f, "hours", { ...plan, date: addDays(date, 45) })(".notices-active").length, 0);
+  const old = fixture({ notices: [{ ...repairs, from: date, to: date }] });
+  assert.equal(card(search(old, { plan })[0])(".notice-link").length, 0);
+});
+
+test("Visit cards retain the actual swim end during the last-entry countdown", () => {
+  const f = fixture({ hours: [hours(480, 960), hours(480, 720, { kind: "entry" })] });
+  const result = card(search(f)[0]);
+  assert.match(result(".badge").text(), /Last entry in/u);
+  assert.match(result(".today-line").text(), /08:00–16:00/u);
+  assert.match(result(".status-clock").text(), /12:00/u);
+});
+
+test("Visit booking recognizes the Vattenhuset lesson URL without requiring a final slash", () => {
+  const url = "https://vattenhuset.com/registrera/simskola";
+  const f = fixture({ booking: [{ title: "Lessons", url }, { title: "Other", url: source.url + "?page=/simskola/" }] });
+  const links = detail(f, "classes")(".classes-panel a");
+  assert.deepEqual(links.toArray().map(a => a.attribs.href), [url]);
+});
+
+test("Visit class booking remains available alongside a separate published timetable", () => {
+  const url = source.url + "boka-pass/";
+  const f = fixture({ booking: [{ title: "Book a class", url }] });
+  f.classes = { date, source, sessions: [] };
+  assert.deepEqual(detail(f, "classes")(".classes-panel a").toArray().map(a => a.attribs.href), [source.url, url]);
+});
+
+test("Visit classes present the next session first even with out-of-order input", () => {
+  const f = fixture();
+  f.classes = { date, source, sessions: [
+    { start: 850, end: 900, name: "Afternoon" }, { start: 620, end: 660, name: "Morning" },
+    { start: 590, end: 600, name: "Ended" },
+  ] };
+  const page = detail(f, "classes");
+  assert.deepEqual(page(".class-sessions strong").toArray().map(n => page(n).text()), ["Morning", "Afternoon"]);
+});
+
+test("Visit weekly notes cannot be taken from an expired edition when a new one starts midweek", () => {
+  const f = fixture({ hours: [
+    hours(480, 900, { validFrom: "2026-11-01", validTo: "2026-11-30", notes: ["Old notice"] }),
+    hours(540, 780, { validFrom: "2026-12-30", validTo: "2027-01-03", notes: ["New notice"] }),
+  ] });
+  const page = detail(f);
+  assert.equal(page(".hours-group .plain-notes").text(), "New notice");
+});
+
+test("Visit entry timetables merge consecutive editions into one week without double headings", () => {
+  const f = fixture({ hours: [hours(480, 900),
+    hours(480, 840, { kind: "entry", validFrom: date, validTo: "2026-12-30" }),
+    hours(540, 780, { kind: "entry", validFrom: "2026-12-31", validTo: "2027-01-03" }),
+  ] });
+  const page = detail(f);
+  assert.equal(page(".entry .hours-group").length, 1);
+  assert.equal(page(".entry .hours-grid dt").length, 7);
+  assert.match(page(".entry").text(), /08:00–14:00/u);
+  assert.match(page(".entry").text(), /09:00–13:00/u);
+});
+
+test("Visit exceptions belonging to another admission desk do not generate a regular swim holiday", () => {
+  const f = fixture({ hours: [hours(480, 900), hours(480, 810, { kind: "entry", label: "Tickets" })],
+    exceptions: [{ kind: "entry", label: "Private", from: date, to: date, intervals: [] }] });
+  assert.equal(detail(f)(".holiday").length, 0);
+});
+
+test("Visit holiday entry exceptions do not turn a closed swim day into an opening", () => {
+  const christmas = "2026-12-25";
+  const f = fixture({ hours: [hours(480, 900), hours(480, 810, { kind: "entry" })], holidays: [{ name: "juldagen", kind: "closed" }],
+    exceptions: [{ kind: "entry", from: christmas, to: christmas, intervals: [{ start: 480, end: 700 }] }] });
+  assert.deepEqual(hoursFor(f.sections[0], f.sections[0].hours[0], christmas), []);
+});
+
+test("Visit music notices still warn when the operator explicitly withdraws an amenity", () => {
+  const f = fixture({ notices: [{ text: "Musik vid bassängen", url: source.url, from: date, unavailableAmenities: ["sauna"] }] });
+  assert.equal(card(search(f)[0])(".notice-link").length, 1);
+});
