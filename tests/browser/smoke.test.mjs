@@ -1775,3 +1775,226 @@ test("Finnish alias search and recovery use the municipality's registered region
   await page.locator('[data-picker="municipality"][data-value="049"]').tap();
   assert.equal(await report.getAttribute("data-municipality"), "049");
 });
+
+test("long controls, booking notes and dates stay inside a 320 px mobile layout", async t => {
+  const page = await openPage(t, { viewport: { width: 320, height: 680 } });
+  await page.addInitScript(() => {
+    const language = new URLSearchParams(location.search).get("locale");
+    localStorage.setItem("voltura-swim-settings", JSON.stringify({ language }));
+  });
+  async function check(selector) {
+    await page.locator(selector).first().waitFor();
+    assert.deepEqual(await page.locator(selector).evaluateAll(els =>
+      els.filter(el => el.clientWidth && el.scrollWidth > el.clientWidth + 1).map(el => el.innerText.slice(0, 40))), []);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+  }
+  await page.goto(origin + "/?locale=es");
+  await page.locator('[data-action="settings"]').first().click();
+  await check('dialog[open] [name="preference-ui-weight"]');
+  for (const language of ["nl", "de"]) {
+    await page.goto(origin + "/?locale=" + language);
+    await page.locator('[data-action="filters"]').click();
+    await check("#extra-filters .field-selects label, .amenity-choices");
+  }
+  await page.goto(origin + "/bad/" + poolId + "/?locale=da");
+  await page.locator(".hours-grid").first().waitFor({ state: "attached" });
+  await page.evaluate(() => document.querySelectorAll("details").forEach(element => element.open = true));
+  await check(".hours-grid dt, .plain-notes li");
+});
+
+test("venue headings, city landmarks and failed photo buttons have distinct accessible labels", async t => {
+  const page = await openPage(t);
+  await page.goto(origin + "/counties/");
+  const cityLink = page.locator("nav.coverage-note");
+  assert.notEqual(await cityLink.getAttribute("aria-label"), await page.locator(".coverage-nav").getAttribute("aria-label"));
+  await page.goto(origin + "/bad/" + poolId + "/");
+  await page.locator(".hours-group h3").first().waitFor({ state: "attached" });
+  assert.equal(await page.locator(".notice-group h3").count(), 0);
+  await page.locator('[data-tab="photos"]').click();
+  const button = page.locator("button.photo").first();
+  const fallback = button.locator(".photo-error");
+  await fallback.waitFor();
+  const label = await button.getAttribute("aria-label");
+  assert.ok(label.includes(await fallback.innerText()));
+  assert.ok(label.includes(await button.locator("img").getAttribute("alt")));
+});
+
+test("the planner skips the missing local hour when opened, restored and moved to another day", async t => {
+  const page = await openPage(t);
+  await page.clock.setFixedTime(new Date("2027-03-28T00:45:00Z"));
+  await page.addInitScript(() => sessionStorage.setItem("voltura-swim-directory-filters", JSON.stringify({
+    length: 26, plan: { date: "2027-03-28", minute: 135 },
+  })));
+  await openDirectory(page);
+  assert.equal(await page.locator('[name="length"]').inputValue(), "0");
+  const button = page.locator('[data-action="plan"]');
+  assert.equal(await button.getAttribute("aria-expanded"), "false");
+  await button.click();
+  const day = page.locator('[name="plan-date"]');
+  const hour = page.locator('[name="plan-hour"]');
+  assert.equal(await hour.inputValue(), "3");
+  assert.equal(await hour.locator("option").count(), 23);
+  await day.selectOption("2027-03-29");
+  assert.equal(await hour.locator("option").count(), 24);
+  await hour.selectOption("2");
+  await day.selectOption("2027-03-28");
+  assert.equal(await hour.inputValue(), "3");
+});
+
+test("venue history closes the old gallery, respects browser shortcuts and restores keyboard focus", async t => {
+  const page = await openPage(t);
+  await openDirectory(page);
+  await page.locator("#query").fill(poolName);
+  await page.locator("#filtered-cards h2 a").first().click();
+  await page.locator('[data-tab="photos"]').click();
+  await page.locator('[data-photo="1"]').click();
+  const viewer = page.locator("dialog[open]");
+  await viewer.waitFor();
+  await page.keyboard.press("ArrowRight");
+  const count = viewer.locator(".photo-nav [role=status]");
+  assert.match(await count.innerText(), /^3 \/ /u);
+  const consumed = await viewer.evaluate(dialog => !dialog.dispatchEvent(new KeyboardEvent("keydown", {
+    key: "ArrowLeft", altKey: true, cancelable: true, bubbles: true,
+  })));
+  await page.goBack();
+  await page.locator("#filtered-cards .card").first().waitFor();
+  assert.equal(await viewer.count(), 0);
+  assert.equal(consumed, false);
+  assert.equal(await page.locator(":focus").getAttribute("href"), "/bad/" + poolId + "/");
+  await page.goForward();
+  await page.locator(".detail-tabs").waitFor();
+  assert.equal(await page.locator(":focus").getAttribute("id"), "main");
+});
+
+test("reselecting the current tab and connectivity changes preserve venue disclosures and focus", async t => {
+  const page = await openPage(t);
+  await page.goto(origin + "/bad/" + poolId + "/");
+  const sources = page.locator(".sources > summary");
+  await sources.click();
+  const open = page.locator(".sources[open]");
+  await page.locator('[data-tab="hours"]').click();
+  assert.equal(await open.count(), 1);
+  await sources.focus();
+  for (const offline of [true, false]) {
+    await page.context().setOffline(offline);
+    await page.waitForFunction(value => navigator.onLine !== value, offline);
+    await page.waitForFunction(value => document.querySelector(".rating-star")?.hasAttribute("aria-disabled") === value, offline);
+    assert.equal(await open.count(), 1);
+    assert.equal(await page.locator(".sources > summary:focus").count(), 1);
+  }
+});
+
+test("a rating saved or removed in another tab refreshes stars and totals", async t => {
+  const page = await openPage(t);
+  let aggregate = { average: 2, count: 1 };
+  await page.context().route(ratingsUrl, route => reply(route, { ratings: { [poolId]: aggregate } }));
+  await page.goto(origin + "/bad/" + poolId + "/");
+  await page.locator(".rating-trigger.rated").click();
+  const summary = page.locator(".rating-summary");
+  const other = await page.context().newPage();
+  await other.goto(origin + "/manifest.webmanifest");
+  aggregate = { average: 3, count: 2 };
+  await other.evaluate(id => {
+    localStorage.setItem("voltura-swim-rating-voter", "a".repeat(64));
+    localStorage.setItem("voltura-swim-rating:" + id, "4");
+  }, poolId);
+  const pressed = page.locator('.rating-star[aria-pressed="true"]');
+  await pressed.waitFor();
+  assert.equal(await pressed.getAttribute("data-rating"), "4");
+  await summary.filter({ hasText: "3/5 · Votes: 2" }).waitFor();
+  aggregate = { average: 2, count: 1 };
+  await other.evaluate(id => localStorage.removeItem("voltura-swim-rating:" + id), poolId);
+  await pressed.waitFor({ state: "detached" });
+  await summary.filter({ hasText: "2/5 · Votes: 1" }).waitFor();
+});
+
+test("changing venues during an in-flight vote leaves a usable rating form for the new venue", async t => {
+  const page = await openPage(t);
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  try {
+    await page.context().route(ratingsUrl, async route => {
+      if (route.request().method() === "GET") return reply(route, { ratings: {} });
+      await gate;
+      return reply(route, { average: 4, count: 1 });
+    });
+    await page.goto(origin + "/bad/" + poolId + "/");
+    await page.locator(".rating-trigger").click();
+    await page.locator('[data-rating="4"]').click();
+    await page.locator(".nearby-pools h2 a").first().click();
+    await page.locator(".rating-trigger").click();
+    assert.equal(await page.locator('[data-rating="4"]').getAttribute("aria-disabled"), null);
+  } finally { release(); }
+});
+
+test("a delayed ratings response cannot leave unrelated venues stuck loading after a vote", async t => {
+  const page = await openPage(t);
+  let release, reads = 0;
+  const gate = new Promise(resolve => { release = resolve; });
+  try {
+    await page.context().route(ratingsUrl, async route => {
+      if (route.request().method() !== "GET") return reply(route, { count: 1, average: 5 });
+      if (++reads === 1) await gate;
+      return reply(route, { ratings: reads > 1 ? { [poolId]: { count: 1, average: 5 } } : {} });
+    });
+    await page.goto(origin + "/bad/" + poolId + "/", { waitUntil: "domcontentloaded" });
+    await page.locator(".rating-trigger").click();
+    await page.locator('[data-rating="5"]').click();
+    await page.getByText("Rating saved", { exact: true }).waitFor();
+    await page.locator(".nearby-pools h2 a").first().click();
+    await page.locator(".rating-trigger").click();
+    release();
+    await page.locator(".rating-summary").filter({ hasText: "No ratings yet" }).waitFor();
+    assert.equal(reads, 2);
+  } finally { release(); }
+});
+
+test("reports reject empty text and accept a valid uppercase URL scheme", async t => {
+  const page = await openPage(t);
+  const reports = [];
+  await page.context().route(reportUrl, route => {
+    reports.push(route.request().postDataJSON());
+    return reply(route, { ok: false }, 503);
+  });
+  await page.goto(origin + "/bad/" + poolId + "/");
+  await page.locator('[data-action="suggest-correction"]').click();
+  const form = page.locator("#pool-report");
+  const submit = form.locator('[type="submit"]');
+  await form.locator("textarea").fill("   \n  ");
+  await submit.click();
+  assert.equal(await form.locator("textarea").evaluate(el => el.matches(":invalid")), true);
+  await form.locator("textarea").fill("Earlier closing");
+  await form.locator('[name="website"]').fill("HTTPS://EXAMPLE.ORG/pool");
+  await submit.click();
+  await form.locator(".report-response[data-error]").waitFor();
+  assert.equal(reports.length, 1);
+  assert.equal(reports[0].website, "https://example.org/pool");
+  await page.keyboard.press("Escape");
+  await page.locator('[value="discard"]').click();
+  await page.locator('[data-action="report"]').last().click();
+  await form.locator('[name="name"]').fill("   ");
+  assert.equal(await form.locator('[name="name"]').evaluate(el => el.matches(":invalid")), true);
+});
+
+test("a sending report cannot lose edits made while the server is replying", async t => {
+  const page = await openPage(t);
+  let release;
+  const response = new Promise(resolve => { release = resolve; });
+  try {
+    await page.context().route(reportUrl, async route => {
+      await response;
+      return reply(route, {}, 503);
+    });
+    await page.goto(origin + "/bad/" + poolId + "/");
+    await page.locator('[data-action="suggest-correction"]').click();
+    const form = page.locator("#pool-report");
+    const text = form.locator("textarea");
+    await text.fill("Correction");
+    await form.locator('[type="submit"]').click();
+    assert.equal(await text.isEditable(), false);
+    release();
+    await form.locator(".report-response[data-error]").waitFor();
+    assert.equal(await text.isEditable(), true);
+    assert.equal(await text.inputValue(), "Correction");
+  } finally { release(); }
+});

@@ -396,7 +396,7 @@ function programmeHours(programme: Hours[], date: string) {
   return programme.find(hours => hoursInPeriod(hours, date)) ?? programme[0];
 }
 
-function weekly(section: Section, programme: Hours[], ctx: ViewContext, heading: "h3" | "h4" | false = "h4") {
+function weekly(section: Section, programme: Hours[], ctx: ViewContext, heading = true) {
   const { t, locale, now } = ctx;
   const { date } = localClock(now);
   const todayIndex = weekday(date);
@@ -407,7 +407,7 @@ function weekly(section: Section, programme: Hours[], ctx: ViewContext, heading:
   const daily = week.map(day => hoursFor(section, programmeHours(programme, day), day));
   if (hours.kind === "entry" && !notes.length && daily.every(day => !day)) return "";
   return `<div class="hours-group">
-    ${heading ? `<${heading}>${hours.label ? poolSpan(hours.label, locale, hoursLabelNeedsReview(hours.label)) : e(t(hours.kind === "swim" ? "hours" : "publicHours"))}</${heading}>` : ""}
+    ${heading ? `<h3>${hours.label ? poolSpan(hours.label, locale, hoursLabelNeedsReview(hours.label)) : e(t(hours.kind === "swim" ? "hours" : "publicHours"))}</h3>` : ""}
     <dl class="hours-grid">${week.map((day, index) => {
       if (hours.kind === "entry" && !daily[index]) return "";
       const dayLabel = days.format(new Date(day));
@@ -426,7 +426,7 @@ function holidayRows(section: Section, ctx: ViewContext, dated: string[]) {
       noticeApplies(rule, day.date) && section.hours.some(group => group.kind === "swim" && (!rule.label || rule.label === group.label))))
     .slice(0, 7);
   if (!next.length) return "";
-  return `<details class="holiday"><summary>${e(t("holiday"))}</summary><dl class="hours-grid">
+  return `<details class="holiday" data-disclosure="rules"><summary>${e(t("holiday"))}</summary><dl class="hours-grid">
       ${next.map(day => {
     const hours = day.kind === "cap"
       ? day.start === undefined ? t("cap", { time: time(day.end ?? 0) }) : `${time(day.start)}–${time(day.end ?? 0)}`
@@ -464,7 +464,7 @@ function facilityNotices(facility: Facility, ctx: ViewContext, expanded: boolean
     return `<details class="panel notices${alert ? " notices-active" : ""}" id="${id}"${open ? " open" : ""}>
       <summary>${icon(alert ? "warning" : "info", 18)} ${e(ctx.t(alert ? "notices" : "otherNotices"))} · ${unique.length}${preview}</summary>
       ${environments.map(environment => `<div class="notice-group">
-        ${facility.sections.length > 1 ? `<h3>${e(ctx.t(environment))}</h3>` : ""}
+        ${facility.sections.length > 1 ? `<h2>${e(ctx.t(environment))}</h2>` : ""}
         <ul>${unique.filter(({ section }) => section.environment === environment).map(({ notice, group }) =>
           `<li>${periods(group)}${sourceSpan(notice.text, ctx.locale, true)} <a href="${href(notice.url)}" target="_blank" rel="noopener">${e(ctx.t("sourceNotice", { operator: facility.operator || facility.name }))}${icon("external", 13)}</a></li>`).join("")}</ul>
       </div>`).join("")}</details>`;
@@ -489,7 +489,7 @@ function scheduleRows(section: Section, ctx: ViewContext) {
       && (schedule.length || /simhoppsbassäng/iu.test(linkTitle(schedule)))
       ? `${schedule.length ? `${schedule.length} m pool schedule` : "Diving pool schedule"} · ${formattedDate(schedule.from, locale)}–${formattedDate(schedule.to, locale)} (PDF)` : "";
     return `<div class="schedule-source"><a href="${href(schedule.url)}" target="_blank" rel="noopener">${datedTitle ? e(datedTitle) : sourceSpan(linkTitle(schedule), locale)}</a>
-      ${dates.length ? `<details class="schedule"><summary>${e(t("viewTimes"))}</summary>
+      ${dates.length ? `<details class="schedule" data-disclosure="${e(JSON.stringify([schedule.url, schedule.length, schedule.title]))}"><summary>${e(t("viewTimes"))}</summary>
         <label>${e(t("date"))} <select data-schedule="${e(section.id)}:${index}">
         ${dates.map(date => `<option value="${date}">${e(formattedDate(date, locale, { weekday: "short", day: "numeric", month: "short" }))}</option>`).join("")}
         </select></label>
@@ -550,7 +550,7 @@ function sectionHours(section: Section, facility: Facility, ctx: ViewContext, sh
     : statusBadge(status, ctx, options).markup;
   const sectionStatus = (badge === summaryStatus ? "" : badge) +
     (section.memberSwimming ? `<span class="feature member-access">${e(t("memberSwimming"))}</span>` : "");
-  return `<section class="panel"><div class="panel-title">${sectionHeading(section, facility, ctx)}
+  return `<section class="panel" data-detail-section="${e(section.id)}"><div class="panel-title">${sectionHeading(section, facility, ctx)}
     ${sectionStatus ? `<div class="status-stack">${sectionStatus}</div>` : ""}</div>
     ${section.address && section.address !== mainAddress ? `<p class="muted">${e(section.address)}</p>` : ""}
     ${reservationOnly ? (booking.length ? `<ul class="links">${booking.map(link =>
@@ -582,7 +582,7 @@ function poolDetails(section: Section, facility: Facility, ctx: ViewContext, sum
   const badge = sectionStatus && sectionStatus !== summaryStatus ? `<div class="status-stack">${sectionStatus}</div>` : "";
   const count = section.poolCount === undefined ? "" : `<span class="feature length">${e(t("poolCount", { count: section.poolCount }))}</span>`;
   const format = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
-  return `<section class="panel"><div class="panel-title">${sectionHeading(section, facility, ctx)}
+  return `<section class="panel" data-detail-section="${e(section.id)}"><div class="panel-title">${sectionHeading(section, facility, ctx)}
     ${badge || count ? `<div class="tags">${count}${badge}</div>` : ""}</div>
     ${section.pools.length ? `<ul class="pool-list">${section.pools.map(pool => {
       const metres = swimmingLength(pool);
@@ -619,7 +619,7 @@ function amenitiesDetails(facility: Facility, ctx: ViewContext) {
 
 function gymDetails(facility: Facility, ctx: ViewContext) {
   const groups = facility.sections.flatMap(section => section.hours.filter(group => group.kind === "gym")
-    .map(group => weekly(section, [group], ctx, group.label && !/^gym(?:met)?$/iu.test(group.label.trim()) ? "h3" : false)));
+    .map(group => weekly(section, [group], ctx, !!group.label && !/^gym(?:met)?$/iu.test(group.label.trim()))));
   return groups.length ? `<section class="panel"><h2>${icon("gym")} ${e(ctx.t("gym"))}</h2>${groups.join("")}</section>` : "";
 }
 
@@ -730,7 +730,7 @@ function visitInformation(sections: Section[], { t, locale, now }: ViewContext) 
     } else admission.set(key, { source, areas: new Set([section.name]), values });
   }
   if (!notes.length && !links.length && !admission.size) return "";
-  return `<details class="panel"><summary class="detail-section-toggle">${e(t("beforeYouGo"))}</summary>
+  return `<details class="panel" data-disclosure="visit"><summary class="detail-section-toggle">${e(t("beforeYouGo"))}</summary>
     ${notes.length ? `<ul class="plain-notes">${notes.map(note => `<li>${sourceSpan(note, locale, true)}</li>`).join("")}</ul>` : ""}
     ${checkedLinks([...admission.values()], item => item.source, ({ source, areas, values }, stamp) => `<li>
       <a href="${href(source.url)}" target="_blank" rel="noopener">${sourceSpan(source.title, locale)}</a>
@@ -776,7 +776,7 @@ function contactInformation(sections: Section[], t: Translate) {
   }
   const label = (area: Section) => entries.filter(({ section }) => section.environment === area.environment).length > 1
     ? area.name : t(area.environment);
-  return `<details class="panel"><summary class="detail-section-toggle">${e(t("contact"))}</summary>
+  return `<details class="panel" data-disclosure="contact"><summary class="detail-section-toggle">${e(t("contact"))}</summary>
     ${[...groups.values()].sort((a, b) => b.areas.length - a.areas.length).map(({ areas, rows }) =>
       `<div class="contact-section">
         ${areas.length < entries.length ? `<h3>${e(areas.map(label).join(" · "))}</h3>` : ""}

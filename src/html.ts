@@ -1,6 +1,6 @@
 import type { Section } from "./model.ts";
 import { activeMarket, availableMarkets, base, marketLanguage, marketRoute } from "./markets.ts";
-import { swimDurations, type SharedSwimPlan } from "./availability.ts";
+import { skippedHour, swimDurations, type SharedSwimPlan } from "./availability.ts";
 
 export function escape(value: unknown) {
   return String(value ?? "").replace(/[&<>"']/gu, character =>
@@ -71,7 +71,7 @@ export function plannedVisit(params = new URLSearchParams(location.search)): Sha
   const entry = field?.match(/^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})$/u);
   if (!entry || Number(entry[2]) > 23 || Number(entry[3]) > 59) return undefined;
   const date = new Date(entry[1]);
-  if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== entry[1]) return undefined;
+  if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== entry[1] || Number(entry[2]) === skippedHour(entry[1])) return undefined;
   const duration = swimDurations.find(value => String(value) === params.get("duration"));
   const length = Number(params.get("length"));
   const temperature = Number(params.get("temperature"));

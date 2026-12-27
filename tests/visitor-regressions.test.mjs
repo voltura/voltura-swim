@@ -411,3 +411,29 @@ test("a single-day event on the generated page prints its date once", async () =
   const page = load(staticNordicHours(s, { market: "fi", locale: "en", now: ctx.now }));
   assert.equal(page("li").text().match(/Dec 28, 2026/gu)?.length, 1);
 });
+
+test("deep links cannot specify a skipped Nordic hour", async () => {
+  const { plannedVisit } = await import("../src/html.ts");
+  const read = when => plannedVisit(new URLSearchParams({ when }));
+  assert.equal(read("2027-03-28T02:15"), undefined);
+  assert.equal(read("2027-03-28T03:15").minute, 195);
+  assert.equal(read("2027-03-29T02:15").minute, 135);
+  assert.equal(read("2027-10-31T02:15").minute, 135);
+});
+
+test("requested swimming durations and lane closures use elapsed time across the spring gap", () => {
+  const date = "2027-03-28";
+  const now = new Date("2027-03-28T00:00:00Z");
+  const stamp = { ...source, checkedAt: now.toISOString() };
+  const f = fixture({ sources: { hours: stamp, facts: stamp }, hours: [hours(60, 195, { source: stamp })] });
+  const result = (minute, duration) => findFacilities([f], {
+    ...initialFilters(), length: 25, plan: { date, minute, duration },
+  }, "name", undefined, now, true);
+  assert.equal(result(130, 30).length, 0);
+  assert.equal(result(105, 45).length, 0);
+  assert.equal(result(105, 30).length, 1);
+  f.sections[0].schedules = [{ ...stamp, length: 25, title: "Lanes", from: date, to: date,
+    windows: [{ date, start: 190, end: 220, publicLanes: 0, activities: [] }] }];
+  assert.equal(result(105, 30).length, 0);
+  assert.equal(result(100, 30).length, 1);
+});

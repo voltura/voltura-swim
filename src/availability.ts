@@ -6,6 +6,8 @@ export const zone = marketInfo.zone;
 export const staleMs = 3 * 60 * 60 * 1000;
 export const swimDurations = [30, 45, 60] as const;
 export const planDateCount = 32;
+export const lengthFilters = [25, 50];
+export const temperatureFilters = [27, 28, 29, 30, 32];
 export type SwimPlan = { date: string; minute: number; duration?: (typeof swimDurations)[number] };
 export type SharedSwimPlan = SwimPlan & { length?: number; temperature?: number; programme?: string };
 const dayMs = 86_400_000;
@@ -24,6 +26,34 @@ export function localClock(now: Date) {
 
 export function addDays(date: string, offset: number) {
   return new Date(Date.parse(date) + offset * dayMs).toISOString().slice(0, 10);
+}
+
+// The supported Nordic time zones can skip a whole local hour in spring.
+// Query the market clock, including Iceland where there is no transition.
+let checkedDate: string | undefined;
+let missingHour: number | undefined;
+export function skippedHour(date: string) {
+  if (date !== checkedDate) {
+    const start = Date.parse(date + "T00:00:00Z");
+    const first = localClock(new Date(start)).minute;
+    missingHour = undefined;
+    if (localClock(new Date(start + 4 * 3_600_000)).minute > first + 240) {
+      for (let hour = 1; hour <= 4; hour++) {
+        if (localClock(new Date(start + hour * 3_600_000)).minute > first + hour * 60) {
+          missingHour = first / 60 + hour;
+          break;
+        }
+      }
+    }
+    checkedDate = date;
+  }
+  return missingHour;
+}
+
+export function swimmingMinutes(date: string, start: number, end: number) {
+  const hour = skippedHour(date);
+  const gap = hour === undefined ? 0 : Math.max(0, Math.min(end, (hour + 1) * 60) - Math.max(start, hour * 60));
+  return end - start - gap;
 }
 
 export function weekday(date: string) {
@@ -266,7 +296,7 @@ function ordinaryTicketTail(section: Section, hours: Hours, date: string, now: D
 export function plannedSwimWindows(section: Section, hours: Hours, now: Date, plan: SwimPlan) {
   // A programme whose own source is stale contributes no plan match, even
   // when the section stamp is fresh: the plan must rest on verified hours.
-  if (!fresh(hours.source, now)) return [];
+  if (!fresh(hours.source, now) || Math.floor(plan.minute / 60) === skippedHour(plan.date)) return [];
   const swimming = hoursFor(section, hours, plan.date);
   const sessions = merge((swimming ?? []).filter(interval => !interval.restricted));
   return (publicWindowsFor(section, hours, plan.date, now, swimming) ?? []).flatMap(window => {
@@ -276,7 +306,7 @@ export function plannedSwimWindows(section: Section, hours: Hours, now: Date, pl
     if (!session) return [];
     const swimFrom = Math.max(starts, plan.minute);
     const swimEnd = ordinaryTicketTail(section, hours, plan.date, now, swimming, session)?.end ?? session.end;
-    if (swimFrom + (plan.duration ?? 0) > swimEnd) return [];
+    if (swimmingMinutes(plan.date, swimFrom, swimEnd) < (plan.duration ?? 0)) return [];
     return [{ start: session.start, end: swimEnd, swimFrom,
       lastEntry: window.gateEnd !== undefined && window.gateEnd < session.end ? window.gateEnd : undefined }];
   });

@@ -1,5 +1,5 @@
 import { marketInfo } from "./markets.ts";
-import { availability, fresh, localClock, minutesUntilLocalTime, plannedSwimWindows, swimProgrammeKey, type SharedSwimPlan } from "./availability";
+import { availability, fresh, localClock, minutesUntilLocalTime, plannedSwimWindows, swimmingMinutes, swimProgrammeKey, type SharedSwimPlan } from "./availability";
 import { countyForMunicipality, countyName, municipalityAlias, municipalityCode, municipalityName } from "./geography";
 import { facilityAmenity, swimmingLength, type AmenityKey, type Facility, type Hours, type Pool, type Section } from "./model";
 import { distance, type Point } from "./location";
@@ -106,7 +106,9 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
           : [...new Set(pools.map(swimmingLength))];
         return plannedSwimWindows(section, hours, now, plan).filter(({ swimFrom }) => !duration || !lengths.length
           || lengths.some(length => !length || !hours.poolName && swimmingPoolCount(section, length) > 1 || !laneClosures.some(closure =>
-            closure.length === length && closure.window.start < swimFrom + duration && swimFrom < closure.window.end)))
+            closure.length === length && swimFrom < closure.window.end
+            && swimmingMinutes(plan.date, swimFrom, closure.window.start) < duration
+            && swimmingMinutes(plan.date, closure.window.start, closure.window.end) > 0)))
           .map(window => ({ ...window, hours }));
       });
       matches.sort((a, b) => a.swimFrom - b.swimFrom || b.end - a.end);

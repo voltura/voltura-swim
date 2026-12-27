@@ -3,7 +3,9 @@ export type PoolRatings = ReadonlyMap<string, PoolRating>;
 
 const endpoint = "https://voltura.se/swim/swim-ratings.php";
 const voterKey = "voltura-swim-rating-voter";
-const voteKey = (id: string) => "voltura-swim-rating:" + id;
+const votePrefix = "voltura-swim-rating:";
+const voteKey = (id: string) => votePrefix + id;
+export const isRatingChange = (key: string | null) => key === null || key.startsWith(votePrefix);
 
 function isRating(value: unknown): value is PoolRating {
   if (!value || typeof value !== "object") return false;

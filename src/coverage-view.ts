@@ -170,7 +170,7 @@ export function coverageView(page: NonNullable<ReturnType<typeof coveragePage>>,
   const links = `<nav class="coverage-nav${spaDirectory ? " spa-header-nav" : ""}" aria-label="${e(t("location"))}"><a class="back" href="${back}">${icon("back", 18)}${e(spaDirectory ? spaWords.title : t("back"))}</a>
     ${page === "statistics" || region ? `<a href="${e(countyPath("", map))}">${e(t("browseCounties"))}</a>` : ""}
     ${page === "counties" ? `<a href="${coveragePath("statistics")}">${e(t("poolStatistics"))}</a>` : ""}</nav>`;
-  const cityLinks = page === "counties" && !region ? featuredCityNavigation(t("location")) : "";
+  const cityLinks = page === "counties" && !region ? featuredCityNavigation(t("municipality")) : "";
   const header = links + coverageHeading(title, region?.code, cityLinks, true);
   let viewSwitch = "";
   if (countyDirectory && activeMarket === "se") {

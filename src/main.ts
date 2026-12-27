@@ -2,7 +2,7 @@ import { statisticsView, showStatistics, isStatistics } from "./nordic-statistic
 import { activeMarket, availableMarkets, isMarket, isMarketChooser, localizedMarketName, publishedMarkets, marketChooser, marketFlag, marketHome, marketInfo, marketLanguage, marketRoute, markets, preferredMarket, saveMarketPreference } from "./markets";
 import { locateMarket, marketChooserView, updateMarketCounts, updateMarketLocationStatus, type MarketLocationStatus } from "./market-chooser";
 import { catalogueIntro } from "./market-translations";
-import { addDays, localClock, planDateCount, swimDurations, time } from "./availability";
+import { addDays, lengthFilters, localClock, planDateCount, skippedHour, swimDurations, temperatureFilters, time } from "./availability";
 import { detailedTimetable } from "./status-timetable";
 import { applyPalette, defaultTheme, isTheme, themeIds, themeSwatchStyle, type Theme } from "./appearance";
 import appleMapsIcon from "./assets/apple-maps.svg";
@@ -32,7 +32,7 @@ import { stockholmGuideText } from "./stockholm-50m-translations";
 import { longCourseOfficialLinks, stockholmLongCourseNote, stockholmLongCoursePath } from "./stockholm-long-course";
 import { spaCountyForPath, spaFacilities, spaPagePath, spaRegionIndexPath } from "./spa-guides";
 import { privacyNotice } from "./privacy-copy";
-import { fetchPoolRatings, myPoolRating, savePoolRating, type PoolRatings } from "./ratings";
+import { fetchPoolRatings, isRatingChange, myPoolRating, savePoolRating, type PoolRatings } from "./ratings";
 import { loadCataloguePhrases, localizedPoolLabel, localizedSource } from "./catalogue-localization";
 import { refreshSourceText, toggleSourceOriginal } from "./source-text";
 import { replayTourLabel } from "./tour-menu";
@@ -121,7 +121,8 @@ let catalogue: Catalog | undefined;
 let fetchingCatalogue = false;
 let ratings: PoolRatings = new Map();
 let ratingsChecked = 0, ratingsLoading = false, ratingsFailed = trialCatalogue;
-let savingRating = false, ratingRevision = 0;
+const savingRatings = new Set<string>();
+let ratingRevision = 0;
 let ratingsNeedRevalidation = false;
 let thumbnails = new Map<string, Photo>();
 let loading = true, locationPending = false, locationError = false, fetchFailed = false;
@@ -316,14 +317,15 @@ function restoreDirectoryState(): { filters: Filters; sortPreference?: Sort } {
       environment: saved.environment === "indoor" || saved.environment === "outdoor" ? saved.environment : defaults.environment,
       access: saved.access === "memberSwimming" || saved.access === "withoutMembership" ? saved.access : defaults.access,
       booking: saved.booking === "bookingRequired" || saved.booking === "hideBookingOnly" ? saved.booking : defaults.booking,
-      length: Number.isFinite(saved.length) && saved.length! > 0 ? saved.length! : defaults.length,
-      temperature: [27, 28, 29, 30, 32].includes(saved.temperature ?? 0) ? saved.temperature! : defaults.temperature,
+      length: lengthFilters.find(value => value === saved.length) ?? defaults.length,
+      temperature: temperatureFilters.find(value => value === saved.temperature) ?? defaults.temperature,
       amenities: new Set(Array.isArray(saved.amenities) ? saved.amenities.filter(key => amenityKeys.includes(key)) : []),
       operator: typeof saved.operator === "string" ? saved.operator : defaults.operator,
       radius: !defaults.county ? radiusOptions.find(radius => radius === saved.radius) ?? defaults.radius : defaults.radius,
       exclude: typeof saved.exclude === "string" ? saved.exclude : undefined,
       plan: !open && plan && /^\d{4}-\d{2}-\d{2}$/u.test(plan.date) && plan.date >= today && plan.date <= addDays(today, planDateCount - 1)
         && addDays(plan.date, 0) === plan.date && Number.isInteger(plan.minute) && plan.minute >= 0 && plan.minute < 1440
+        && Math.floor(plan.minute / 60) !== skippedHour(plan.date)
         ? { date: plan.date, minute: plan.minute, ...(duration && { duration }) } : undefined,
     } satisfies Filters;
     // Older versions saved Open first even when the user had made no choice.
@@ -473,7 +475,7 @@ function catalogueAge() {
 }
 
 function lengthOptions() {
-  return ordinalOptions([[0, t("any")], ...[25, 50].map(length =>
+  return ordinalOptions([[0, t("any")], ...lengthFilters.map(length =>
     [length, formatLengths([length], locale, settings.units)] as [number, string])], filters.length);
 }
 
@@ -517,7 +519,7 @@ function filtersForm() {
       ${ordinalOptions([["", t("any")], ["indoor", t("indoor")], ["outdoor", t("outdoor")]], filters.environment)}
       </select></label>
       <label>${tHtml("length")}<select name="length">${lengthOptions()}</select></label>
-      <label>${tHtml("temperature")}<select name="temperature">${ordinalOptions([[0, t("any")], ...[27, 28, 29, 30, 32].map(value => [value, `≥ ${value} °C`] as [number, string])], filters.temperature)}</select></label>
+      <label>${tHtml("temperature")}<select name="temperature">${ordinalOptions([[0, t("any")], ...temperatureFilters.map(value => [value, `≥ ${value} °C`] as [number, string])], filters.temperature)}</select></label>
       ${directoryPickerField("operator")}
       <label>${tHtml("swimAccess")}<select name="access">
       ${ordinalOptions([["", t("any")], ["withoutMembership", t("withoutMembership")], ["memberSwimming", t("memberSwimming")]], filters.access)}
@@ -555,8 +557,10 @@ function planDateOptions(today: string, selected: string) {
   }), selected);
 }
 
-function clockOptions(count: number, selected: number) {
-  return ordinalOptions(Array.from({ length: count }, (_, value) => [value, String(value).padStart(2, "0")]), selected);
+function clockOptions(date: string, selected: number) {
+  const skipped = skippedHour(date);
+  const hours = Array.from({ length: 24 }, (_, hour): [number, string] => [hour, String(hour).padStart(2, "0")]);
+  return ordinalOptions(hours.filter(([hour]) => hour !== skipped), selected);
 }
 
 function minuteOptions(selected: number) {
@@ -573,7 +577,7 @@ function planner() {
     <div class="field-selects"><label>${tHtml("date")}<select name="plan-date" required>${planDateOptions(today, date)}</select></label>
     <div class="plan-clock" role="group" aria-labelledby="arrival-label"><span id="arrival-label">${tHtml("arrival")}</span>
       <div class="clock-selects">
-        <select name="plan-hour" aria-label="${tHtml("hour")}">${clockOptions(24, Math.floor(minute / 60))}</select>
+        <select name="plan-hour" aria-label="${tHtml("hour")}">${clockOptions(date, Math.floor(minute / 60))}</select>
         <span aria-hidden="true">:</span>
         <select name="plan-minute" aria-label="${tHtml("minute")}">${minuteOptions(minute % 60)}</select>
       </div>
@@ -906,7 +910,7 @@ function detailMarkup(venue: Facility) {
   const returnUrl = returnGuide && new URL(returnGuide);
   const back = returnUrl ? pagePath(routedPath(returnUrl.pathname)) + returnUrl.search : pagePath();
   const detail = facilityDetail(venue, facilities, detailTab, context, area, location.hash === "#notices", plannedVisit(), {
-    summary, vote: myPoolRating(venue.id), pending: savingRating, unavailable: ratingsFailed,
+    summary, vote: myPoolRating(venue.id), pending: savingRatings.has(venue.id), unavailable: ratingsFailed,
   }, back);
   const point = detailMapSection(venue, area)?.location;
   if (!point) return detail;
@@ -931,7 +935,7 @@ function detailMarkup(venue: Facility) {
 }
 
 async function loadRatings() {
-  if (trialCatalogue || !navigator.onLine || ratingsLoading || savingRating || Date.now() - ratingsChecked < 60_000) return;
+  if (trialCatalogue || !navigator.onLine || ratingsLoading || savingRatings.size || Date.now() - ratingsChecked < 60_000) return;
   ratingsLoading = true;
   const revision = ratingRevision;
   try {
@@ -946,6 +950,9 @@ async function loadRatings() {
     ratingsFailed = true;
   } finally {
     ratingsLoading = false;
+    // A vote made during the first GET invalidates the response. A save that
+    // finished first could not start a replacement while that GET was active.
+    if (revision !== ratingRevision && (selectedFacility || popularDirectory() || popularCoverage())) void loadRatings();
   }
   if (selectedFacility) updateDetail();
   else if (popularCoverage()) updateCoverage();
@@ -954,8 +961,8 @@ async function loadRatings() {
 }
 
 async function updateRating(id: string, stars: number | null) {
-  if (!navigator.onLine || savingRating) return;
-  savingRating = true;
+  if (!navigator.onLine || savingRatings.has(id)) return;
+  savingRatings.add(id);
   ++ratingRevision;
   updateDetail();
   let feedback: Message;
@@ -967,13 +974,24 @@ async function updateRating(id: string, stars: number | null) {
   } catch {
     feedback = "ratingFailed";
   } finally {
-    savingRating = false;
+    savingRatings.delete(id);
   }
   updateDetail();
   if (selectedFacility === id) toast(feedback);
   else if (popularCoverage()) updateCoverage();
   else if (!selectedFacility && popularDirectory() && view === "list") renderResults();
   if (selectedFacility || popularDirectory() || popularCoverage()) void loadRatings();
+}
+
+// Incoming status, source text or ratings can add or remove controls before the
+// visitor's position. Identify the section and action instead of using DOM order.
+function detailControlKey(item: HTMLElement) {
+  const panel = item.closest("details");
+  const owner = item.closest<HTMLElement>("[data-detail-section], [data-facility]");
+  return JSON.stringify([owner?.dataset.detailSection, owner?.dataset.facility,
+    panel?.dataset.disclosure ?? (panel?.id || panel?.className), item.tagName,
+    item.getAttribute("href"), item.dataset.action, item.dataset.tab, item.dataset.photo,
+    item.dataset.rating, item.getAttribute("popovertarget"), item.getAttribute("popovertargetaction")]);
 }
 
 function updateDetail() {
@@ -989,10 +1007,10 @@ function updateDetail() {
   const markup = detailMarkup(venue);
   if (markup === lastDetailMarkup) return;
   lastDetailMarkup = markup;
-  const oldDetails = [...main.querySelectorAll("details")].map(item => item.open);
-  const selection = new Map([...main.querySelectorAll<HTMLSelectElement>("[data-schedule]")].map(item => [item.dataset.schedule!, item.value]));
-  const controls = [...main.querySelectorAll<HTMLElement>("a, button, summary, select")];
-  const focus = controls.indexOf(document.activeElement as HTMLElement);
+  const oldDetails = new Map([...main.querySelectorAll("details")].map(item => [detailControlKey(item), item.open]));
+  const selection = new Map([...main.querySelectorAll<HTMLSelectElement>("[data-schedule]")].map(item => [detailControlKey(item), item.value]));
+  const focused = document.activeElement;
+  const focus = focused instanceof HTMLElement && focused !== main && main.contains(focused) ? detailControlKey(focused) : undefined;
   const ratingOpen = main.querySelector("#pool-rating")?.matches(":popover-open");
   const before = scrollY;
   const viewport = detailTab === "map" ? map?.viewport() : undefined;
@@ -1008,18 +1026,19 @@ function updateDetail() {
     main.querySelector<HTMLElement>("#pool-rating")?.showPopover({ source: trigger ?? undefined });
   }
   if (detailTab === "map") renderDetailMap(venue, viewport);
-  main.querySelectorAll("details").forEach((item, index) => {
-    if (index < oldDetails.length) item.open = oldDetails[index];
+  main.querySelectorAll("details").forEach(item => {
+    const open = oldDetails.get(detailControlKey(item));
+    if (open !== undefined) item.open = open;
   });
   main.querySelectorAll<HTMLSelectElement>("[data-schedule]").forEach(item => {
-    const saved = selection.get(item.dataset.schedule!);
+    const saved = selection.get(detailControlKey(item));
     if (saved && [...item.options].some(option => option.value === saved)) {
       item.value = saved;
       item.dispatchEvent(new Event("change", { bubbles: true }));
     }
   });
-  if (focus >= 0) {
-    const control = main.querySelectorAll<HTMLElement>("a, button, summary, select")[focus];
+  if (focus) {
+    const control = [...main.querySelectorAll<HTMLElement>("a, button, summary, select")].find(item => detailControlKey(item) === focus);
     const next = control?.matches('[data-rating="remove"][hidden]')
       ? main.querySelector<HTMLElement>(".rating-star") : control;
     next?.focus({ preventScroll: true });
@@ -1759,11 +1778,11 @@ function showReportForm(correction?: Facility, reportMunicipality?: string) {
     : `<label>${tHtml("reportDetails")}<textarea name="details" maxlength="1200" rows="3"></textarea></label>`;
   modalContent("report", t(correction ? "reportCorrection" : "reportMissing"), `<form id="pool-report" class="report-form"${correction ? " data-correction" : ""}>
     ${correction ? '<input type="hidden" name="type" value="correction">' : ""}
-    <label>${tHtml("reportName")}<input name="name" required maxlength="120" autocomplete="off"${correction ? ` value="${e(correction.name)}" readonly` : ""}></label>
+    <label>${tHtml("reportName")}<input name="name" required pattern=".*\\S.*" maxlength="120" autocomplete="off"${correction ? ` value="${e(correction.name)}" readonly` : ""}></label>
     <label>${tHtml("municipality")}${correction
       ? `<input name="municipality" value="${e(municipalityName(suggested) || correction.municipality)}" readonly>`
       : `<select name="municipality" required><option value="" disabled${suggested ? "" : " selected"}>${tHtml("reportChooseMunicipality")}</option>${ordinalOptions(areas, municipalityName(suggested))}</select>`}</label>
-    <label>${tHtml(correction ? "reportCorrectionSource" : "reportWebsite")}<input name="website" type="url" pattern="https?://.+" maxlength="500" inputmode="url" autocomplete="url"></label>
+    <label>${tHtml(correction ? "reportCorrectionSource" : "reportWebsite")}<input name="website" type="url" pattern="[Hh][Tt][Tt][Pp][Ss]?://.+" maxlength="500" inputmode="url" autocomplete="url"></label>
     ${details}
     <label class="report-company" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
     <div class="report-response" role="status" tabindex="-1" hidden></div>
@@ -1828,12 +1847,14 @@ async function submitReport(form: HTMLFormElement) {
   const response = form.querySelector<HTMLElement>(".report-response")!;
   if (submit.disabled) return;
   const correction = form.hasAttribute("data-correction");
+  const data = Object.fromEntries(new FormData(form));
+  const fields = form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>("input, textarea, select");
+  for (const field of fields) field.disabled = true;
   submit.disabled = true;
   submit.textContent = t("reportSending");
   response.hidden = true;
   delete response.dataset.error;
   try {
-    const data = Object.fromEntries(new FormData(form));
     if (activeMarket !== "se") data.market = activeMarket;
     if (typeof data.website === "string" && data.website) data.website = new URL(data.website).href;
     const reply = await fetch(reportUrl, {
@@ -1851,6 +1872,7 @@ async function submitReport(form: HTMLFormElement) {
     response.textContent = t("reportFailed");
   }
   response.dataset.error = "";
+  for (const field of fields) field.disabled = false;
   submit.disabled = false;
   submit.textContent = t(correction ? "reportSuggestionSend" : "reportSend");
 }
@@ -1975,7 +1997,7 @@ function showSettings(showInstall = false) {
   ).join("");
   const weights = [["default", "uiWeightDefault"], ["light", "uiWeightLight"]] as const;
   const weightOptions = weights.map(([weight, label]) =>
-    `<option value="${weight}"${weight === settings.uiWeight ? " selected" : ""}>${tHtml(label)}</option>`).join("");
+    `<option value="${weight}"${weight === settings.uiWeight ? " selected" : ""}><span>${tHtml(label)}</span></option>`).join("");
   const units = [["metric", "metric"], ["imperial", "footprint"]] as const;
   const unitOptions = units.map(([unit, glyph]) =>
     `<option value="${unit}"${unit === settings.units ? " selected" : ""}>${icon(glyph)}<span>${tHtml(unit)}</span></option>`).join("");
@@ -1992,7 +2014,7 @@ function showSettings(showInstall = false) {
     <div class="preference-group">
       <label><span>${tHtml("appearance")}</span><select class="select-preview" name="preference-mode"><button><selectedcontent></selectedcontent></button>${modeOptions}</select></label>
       <label><span>${tHtml("theme")}</span><select class="select-preview" name="preference-theme"><button><selectedcontent></selectedcontent></button>${themeOptions}</select></label>
-      <label><span>${tHtml("uiWeight")}</span><select name="preference-ui-weight">${weightOptions}</select></label>
+      <label><span>${tHtml("uiWeight")}</span><select class="select-preview" name="preference-ui-weight"><button><selectedcontent></selectedcontent></button>${weightOptions}</select></label>
       <label><span>${tHtml("language")}</span><select class="language-select" name="preference-language"><button><selectedcontent></selectedcontent></button>${languageOptions}</select></label>
       <label><span>${tHtml("distanceUnits")}</span><select class="select-preview" name="preference-units"><button><selectedcontent></selectedcontent></button>${unitOptions}</select></label>
       <label><span>${tHtml("travelMode")}</span><select class="select-preview" name="preference-travel-mode"><button><selectedcontent></selectedcontent></button>${travelModeOptions(settings.travelMode)}</select></label>
@@ -2259,6 +2281,7 @@ function togglePlanner() {
 }
 
 function setSwimPlan(plan: NonNullable<Filters["plan"]>, today: string) {
+  if (Math.floor(plan.minute / 60) === skippedHour(plan.date)) plan = { ...plan, minute: plan.minute + 60 };
   filters.open = false;
   filters.plan = plan;
   plannerOpen = true;
@@ -2268,7 +2291,7 @@ function setSwimPlan(plan: NonNullable<Filters["plan"]>, today: string) {
   const minuteField = panel?.querySelector<HTMLSelectElement>('[name="plan-minute"]');
   const durationField = panel?.querySelector<HTMLSelectElement>('[name="plan-duration"]');
   if (dateField) dateField.innerHTML = planDateOptions(today, plan.date);
-  if (hourField) hourField.value = String(Math.floor(plan.minute / 60));
+  if (hourField) hourField.innerHTML = clockOptions(plan.date, Math.floor(plan.minute / 60));
   if (minuteField) minuteField.value = String(plan.minute % 60);
   if (durationField) durationField.value = String(plan.duration ?? 0);
   syncFilters();
@@ -2494,6 +2517,13 @@ function syncNearbyFavorites() {
 }
 
 window.addEventListener("storage", event => {
+  if (isRatingChange(event.key)) {
+    ++ratingRevision;
+    ratingsChecked = 0;
+    ratingsNeedRevalidation = true;
+    if (selectedFacility) updateDetail();
+    if (selectedFacility || popularDirectory() || popularCoverage()) void loadRatings();
+  }
   if (event.key !== favoritesKey && event.key !== favoritesCollapsedKey && event.key !== null) return;
   if (event.key !== favoritesCollapsedKey) favorites = restoreFavorites();
   if (event.key !== favoritesKey) favoritesCollapsed = restoreFavoritesCollapsed();
@@ -2642,10 +2672,12 @@ document.addEventListener("click", event => {
   const venue = catalogue?.facilities.find(item => item.id === (destination || selectedFacility));
   if (destination && venue) showDirections(venue, clicked.dataset.area);
   if (isDetailTab(tab)) {
-    history.replaceState({ ...detailHistory(), detailTab: tab }, "");
-    detailTab = tab;
-    revealMapOnMount = tab === "map";
-    render();
+    if (tab !== detailTab) {
+      history.replaceState({ ...detailHistory(), detailTab: tab }, "");
+      detailTab = tab;
+      revealMapOnMount = tab === "map";
+      render();
+    }
     const selectedTab = root.querySelector<HTMLElement>(`.detail-tabs [data-tab="${tab}"]`);
     selectedTab?.focus({ preventScroll: true });
     // Align the navigation with the sticky header so the selected content is
@@ -2892,7 +2924,9 @@ function updatePlanInputs() {
   if (!date || !hour || !minute) return;
   const value = Number(hour) * 60 + Number(minute);
   if (filters.plan?.date === date && filters.plan.minute === value && filters.plan.duration === duration) return;
-  filters.plan = { date, minute: value, ...(duration && { duration }) };
+  const plan = { date, minute: value, ...(duration && { duration }) };
+  if (filters.plan?.date !== date) setSwimPlan(plan, localClock(new Date()).date);
+  else filters.plan = plan;
   renderResults();
 }
 
@@ -2953,7 +2987,7 @@ document.addEventListener("change", event => {
     const [sectionId, index] = control.dataset.schedule.split(":");
     const venue = catalogue?.facilities.find(item => item.id === selectedFacility);
     const data = venue?.sections.find(section => section.id === sectionId)?.schedules[Number(index)];
-    const output = root.querySelector<HTMLElement>(`[data-windows="${control.dataset.schedule}"]`);
+    const output = control.closest(".schedule")?.querySelector<HTMLElement>("[data-windows]");
     if (data?.windows && output) output.innerHTML = laneRows(control.value, data.windows, ctx());
   }
 });
@@ -2982,6 +3016,11 @@ document.addEventListener("error", event => {
   if (fallback instanceof HTMLElement && fallback.classList.contains("photo-error")) {
     img.hidden = true;
     fallback.hidden = false;
+    const button = img.closest<HTMLButtonElement>("button.photo");
+    if (button) {
+      button.lang = locale;
+      button.setAttribute("aria-label", `${t("photoError")} · ${img.alt}`);
+    }
   }
 }, true);
 
@@ -3029,6 +3068,7 @@ dialog.addEventListener("submit", event => {
 dialog.addEventListener("input", event => {
   const field = event.target;
   if (!(field instanceof HTMLTextAreaElement) || field.name !== "details" || !field.form?.hasAttribute("data-correction")) return;
+  field.setCustomValidity(field.value && !field.value.trim() ? t("reportCorrectionDetails") : "");
   const remaining = Math.max(0, field.maxLength - field.value.length);
   const count = field.form.querySelector<HTMLElement>("#correction-count");
   if (count) count.textContent = t("reportCharactersLeft", { remaining: String(remaining), limit: String(field.maxLength) });
@@ -3067,7 +3107,8 @@ dialog.addEventListener("keydown", event => {
     const first = dialog.querySelector<HTMLButtonElement>("#directory-picker-choices li:not([hidden]) button");
     if (first) { event.preventDefault(); first.focus(); }
   }
-  if (modal === "photo" && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
+  if (modal === "photo" && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.isComposing
+    && (event.key === "ArrowLeft" || event.key === "ArrowRight") && dialog.querySelector(".photo-nav")) {
     event.preventDefault();
     const previous = event.key === "ArrowLeft";
     navigatePhoto(previous ? -1 : 1, previous ? "photo-prev" : "photo-next");
@@ -3078,6 +3119,10 @@ window.addEventListener("popstate", () => {
   revealMapOnMount = false;
   const previous = selectedFacility;
   selectedFacility = facilityId();
+  if (dialog.open && (modal === "photo" || modal === "directions" || modal === "directory-picker")) {
+    restoreFocus = null;
+    dialog.close();
+  }
   applySettings(pageLanguage());
   if (!selectedFacility && guideDirectoryScope()) {
     view = isGuideMap() ? "map" : "list";
@@ -3102,10 +3147,18 @@ window.addEventListener("popstate", () => {
   if (!selectedFacility) {
     if (!restore) scrollTo(0, returnScroll);
     if (previous) focusDirectoryReturn();
+  } else if (previous !== selectedFacility) {
+    root.querySelector<HTMLElement>("#main")?.focus({ preventScroll: true });
   }
 });
-window.addEventListener("online", () => { failedThumbnails.clear(); render(); void loadCatalogue(false); });
-window.addEventListener("offline", () => render());
+function refreshConnectionState() {
+  if (selectedFacility && detailTab !== "map" && catalogue?.facilities.some(venue => venue.id === selectedFacility)) {
+    updateDetail();
+    if (navigator.onLine) void loadRatings();
+  } else render();
+}
+window.addEventListener("online", () => { failedThumbnails.clear(); refreshConnectionState(); void loadCatalogue(false); });
+window.addEventListener("offline", refreshConnectionState);
 window.addEventListener("beforeinstallprompt", event => { event.preventDefault(); installEvent = event as InstallEvent; });
 window.addEventListener("appinstalled", () => {
   installedHere = true;
