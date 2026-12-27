@@ -620,6 +620,7 @@ test("Release validation rejects impossible pool temperatures that would pass ev
     assert.equal(isCatalogue(snapshot({ pools: [{ name: "Temperature", temperature }] })), false);
   }
   assert.equal(isCatalogue(snapshot({ pools: [{ name: "Cold", temperature: [4, 4] }] })), true);
+  assert.equal(isCatalogue(snapshot({ pools: [{ name: "Merivesiallas", temperature: [0, 22] }] })), true);
 });
 
 test("Release validation rejects inverted exception limits instead of announcing an accidental closure", async () => {

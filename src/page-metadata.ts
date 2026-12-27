@@ -2,7 +2,12 @@ import { base, pagePath, routedPath } from "./html";
 import { activeMarket, marketInfo, publishedMarkets } from "./markets";
 import type { Photo } from "./photos";
 
-const originalPath = location.pathname;
+// A service worker may serve the cached home document for any unvisited URL.
+// Capture that mismatch before the app updates the canonical link.
+const initialCanonical = new URL(document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href ?? location.href).pathname;
+export const homeFallback = initialCanonical === base && location.pathname !== base &&
+  !document.head.querySelector('meta[name="robots"]');
+const originalPath = homeFallback ? base : location.pathname;
 const originalLocale = document.documentElement.lang;
 const structured = [...document.head.querySelectorAll('script[type="application/ld+json"]')];
 const robots = document.head.querySelector('meta[name="robots"]');

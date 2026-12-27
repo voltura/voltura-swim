@@ -8,6 +8,7 @@ const assets = __ASSETS__;
 const optionalAssets = new Set(__OPTIONAL_ASSETS__);
 const shellAssets = assets.filter(asset => asset.includes("/assets/index-"));
 const revisionTag = `<meta name="voltura-swim-revision" content="${revision}">`;
+const isHtml = response => /^text\/html(?:\s*;|$)/iu.test(response.headers.get("content-type")?.trim() ?? "");
 const matchesShell = html => html.includes(revisionTag) && shellAssets.every(asset => html.includes(asset));
 let updateRequests = new AbortController();
 
@@ -44,6 +45,11 @@ self.addEventListener("install", event => {
     const cache = await caches.open(cacheName);
     const signal = AbortSignal.timeout(installTimeout);
     await cache.addAll(assets.map(asset => new Request(asset, { cache: "reload", signal })));
+    // A hosting error page may return 200 even for a missing module.
+    await Promise.all(assets.filter(asset => /\.(?:js|css)$/u.test(asset)).map(async asset => {
+      const file = await cache.match(asset, { ignoreVary: true });
+      if (!file || isHtml(file)) throw new Error("Missing or invalid app asset " + asset);
+    }));
     const root = await cache.match(base, { ignoreVary: true });
     if (!root || !matchesShell(await root.text())) throw new Error("App shell and update files do not match");
   })());
@@ -85,6 +91,8 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   const url = new URL(event.request.url);
   if (event.request.method !== "GET" || url.origin !== self.location.origin || !url.pathname.startsWith(base)) return;
+  // These are standalone documents without an app revision or a directory fallback.
+  if (url.pathname.startsWith(base + "ios/")) return;
   const navigation = event.request.mode === "navigate";
   if (navigation) {
     // Visit dates and area selections are interpreted by the client and share one static document.
@@ -96,12 +104,13 @@ self.addEventListener("fetch", event => {
         await cachedResponse(cache, base);
       try {
         const response = await fetch(event.request, { signal });
+        if (response.type === "opaqueredirect") return response;
         if (response.status === 404) {
           if (/^(?:(?:ax|no|fi|dk|is)\/)?(?:(?:sv|nb|fi|da|is)\/)?bad\/[a-z0-9-]+\/?$/u.test(url.pathname.slice(base.length))) return await cachedResponse(cache, base) ?? response;
           return response;
         }
         if (!response.ok) return await fallback() ?? response;
-        if (response.headers.get("content-type")?.includes("text/html")) {
+        if (isHtml(response)) {
           const html = await response.clone().text();
           if (!matchesShell(html)) return await fallback() ?? response;
           await cacheResponse(cache, cacheKey, response);
@@ -120,7 +129,7 @@ self.addEventListener("fetch", event => {
       if (cached) return cached;
       // A pending fetch can hold up activation of a waiting service worker.
       const response = await fetch(event.request, { signal });
-      if (response.ok && optionalAssets.has(url.pathname)) await cacheResponse(cache, url.pathname, response);
+      if (response.ok && !isHtml(response) && !response.redirected) await cacheResponse(cache, url.pathname, response);
       return response;
     })());
   }

@@ -44,7 +44,9 @@ export function isCatalogue(data, minimumFacilities = 1) {
   const point = value => Array.isArray(value) && value.length === 2 && value.every(Number.isFinite)
     && Math.abs(value[0]) <= 90 && Math.abs(value[1]) <= 180;
   const waterTemperature = value => Number.isFinite(value) && value > 0 && value <= 45;
-  const temperature = value => waterTemperature(value) || Array.isArray(value) && value.length === 2 && value.every(waterTemperature) && value[0] <= value[1];
+  // The Helsinki sea pool includes freezing water in its published 0–22 °C range.
+  const measuredTemperature = value => value === 0 || waterTemperature(value);
+  const temperature = value => measuredTemperature(value) || Array.isArray(value) && value.length === 2 && value.every(measuredTemperature) && value[0] <= value[1];
   const minute = value => Number.isInteger(value) && value >= 0 && value <= 1440;
   const holiday = value => text(value) || text(value?.name) &&
     (["closed", "regular"].includes(value.kind) || value.kind === "cap" && minute(value.end)

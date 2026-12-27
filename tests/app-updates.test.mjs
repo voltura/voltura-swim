@@ -9,15 +9,15 @@ const source = (await readFile(new URL("../src/updates.ts", import.meta.url), "u
 const { code } = await transformWithOxc(source.replace("export function", "function"), "updates.ts");
 const script = code + "\nwatchForAppUpdates;";
 
-function updatesInTab(controller = null, { readyState = "complete", revision, active = controller, waiting = null } = {}) {
+function updatesInTab(controller = null, { readyState = "complete", revision, active = controller, waiting = null, failFirst = false, online = false } = {}) {
   const registration = Object.assign(new EventTarget(), { active, waiting, async update() {} });
   let registrations = 0;
-  const workers = Object.assign(new EventTarget(), { controller, async register() { registrations++; return registration; } });
+  const workers = Object.assign(new EventTarget(), { controller, async register() { registrations++; if (failFirst && registrations === 1) throw Error("offline"); return registration; } });
   let blocked = false;
   let reloads = 0;
   const prompts = [];
   const watch = runInNewContext(script, {
-    navigator: { serviceWorker: workers, onLine: false },
+    navigator: { serviceWorker: workers, onLine: online }, performance,
     document: Object.assign(new EventTarget(), { readyState, visibilityState: "visible",
       querySelector: () => revision ? { content: revision } : null }),
     window: Object.assign(new EventTarget(), { setInterval() {}, setTimeout, clearTimeout }),
@@ -26,6 +26,8 @@ function updatesInTab(controller = null, { readyState = "complete", revision, ac
   });
   const updates = watch("/sw.js", worker => prompts.push(worker), () => !blocked);
   return {
+    check: updates.check,
+    registration,
     apply: updates.apply,
     prompts,
     activate(next) {
@@ -131,4 +133,45 @@ test("a discarded update reports the failure and leaves the current page open", 
   worker.setState("redundant");
   assert.equal(failures, 1);
   assert.equal(tab.reloads(), 0);
+});
+
+test("an older controller handing off the page’s existing revision leaves form state intact", async () => {
+  const worker = waitingWorker("new");
+  const tab = updatesInTab({}, { revision: "new", waiting: worker });
+  await worker.skipRequested;
+  worker.setState("activated");
+  tab.activate(worker);
+  assert.equal(tab.reloads(), 0);
+});
+
+test("Settings can apply an already downloaded update while offline", async () => {
+  const worker = waitingWorker("new");
+  const tab = updatesInTab({}, { revision: "old", waiting: worker });
+  assert.equal(await tab.check(), "ready");
+  assert.deepEqual(tab.prompts, [worker]);
+});
+
+test("a failed initial registration can recover on the next update check", async () => {
+  const tab = updatesInTab({}, { failFirst: true, online: true });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(await tab.check(), "current");
+  assert.equal(tab.registrations(), 2);
+});
+
+test("a redundant waiting worker is no longer offered on the next check", async () => {
+  const worker = waitingWorker("next");
+  const tab = updatesInTab({}, { waiting: worker, online: true });
+  assert.equal(await tab.check(), "ready");
+  worker.setState("redundant");
+  assert.equal(await tab.check(), "current");
+});
+
+test("a replaced installer cannot let a late revision response prompt for the wrong update", async () => {
+  const worker = waitingWorker("one");
+  const tab = updatesInTab({}, { waiting: worker, online: true, revision: "old" });
+  await Promise.resolve();
+  const next = waitingWorker("two");
+  tab.registration.waiting = next;
+  assert.equal(await tab.check(), "ready");
+  assert.deepEqual(tab.prompts, [next]);
 });

@@ -16,6 +16,7 @@ export function watchForAppUpdates(path: string, onReady: (worker: ServiceWorker
     reloadPending = true;
     resumeReload();
   };
+  const matchingRevision = new WeakSet<ServiceWorker>();
   const activationListeners = new WeakMap<ServiceWorker, { failed?: () => void }>();
   const reloadAfterActivation = (worker: ServiceWorker, failed?: () => void) => {
     if (worker.state === "activated") {
@@ -44,7 +45,7 @@ export function watchForAppUpdates(path: string, onReady: (worker: ServiceWorker
     if (!next) return;
     const changed = controller && controller !== next;
     controller = next;
-    if (changed) reloadAfterActivation(next);
+    if (changed && !matchingRevision.has(next)) reloadAfterActivation(next);
   });
 
   async function register() {
@@ -55,13 +56,14 @@ export function watchForAppUpdates(path: string, onReady: (worker: ServiceWorker
     let pending: Promise<UpdateState> | undefined;
     const announce = () => {
       const { waiting } = registration;
-      if (!registration.active || !waiting) return false;
+      if (!registration.active || !waiting || waiting.state === "redundant") return false;
       if (offered?.worker !== waiting) {
         const available = (async () => {
           const waitingRevision = revision ? await readWorkerRevision(waiting) : undefined;
-          if (registration.waiting !== waiting) return false;
+          if (registration.waiting !== waiting || waiting.state === "redundant") return false;
           if (revision && revision === waitingRevision) {
             // A hard reload already opened this release. Bring its offline worker along.
+            matchingRevision.add(waiting);
             try { requestActivation(waiting, registration.active); } catch { /* The worker may have changed. */ }
             return false;
           }
@@ -121,11 +123,19 @@ export function watchForAppUpdates(path: string, onReady: (worker: ServiceWorker
   }
 
   // The app module already has its DOM. A slow external photo should not delay registration.
-  const ready = register();
-  void ready.catch(() => {});
+  let ready: ReturnType<typeof register> | undefined;
+  const registration = () => {
+    if (!ready) {
+      ready = register();
+      void ready.catch(() => { ready = undefined; });
+    }
+    return ready;
+  };
+  void registration();
+  window.addEventListener("online", () => { if (!ready) void registration(); });
   return {
-    check: async (): Promise<UpdateState> => navigator.onLine ? (await ready).check(true) : "offline",
-    apply: async (worker: ServiceWorker, failed?: () => void) => (await ready).apply(worker, failed),
+    check: async (): Promise<UpdateState> => !ready && !navigator.onLine ? "offline" : (await registration()).check(true),
+    apply: async (worker: ServiceWorker, failed?: () => void) => (await registration()).apply(worker, failed),
     resumeReload,
   };
 }

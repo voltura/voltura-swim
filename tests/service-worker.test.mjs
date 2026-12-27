@@ -219,3 +219,50 @@ test("planned visits reuse the stored facility page without a new cache entry", 
   const offline = worker(() => { throw new Error("Offline"); }, stored);
   assert.equal(await (await offline.fetch(detail + "?when=2026-12-04T15%3A00", "navigate")).text(), shell);
 });
+
+test("standalone iPhone privacy and support pages bypass the app shell", () => {
+  const app = worker(() => new Response("Privacy"), new Map([["/", new Response(shell)]]));
+  for (const path of ["/ios/privacy/", "/ios/support/", "/ios/sv/privacy/", "/ios/sv/support/"]) {
+    assert.equal(app.fetch(path, "navigate"), undefined);
+  }
+});
+
+test("the installer refuses an HTML error page in place of its JavaScript entry", async () => {
+  const app = worker(path => path === "/" ? new Response(shell)
+    : new Response("<!doctype html><title>Error</title>", { headers: { "content-type": "text/html" } }));
+  await assert.rejects(app.install(), /asset|script/iu);
+});
+
+test("a temporary HTML response for an optional logo cannot poison later cache hits", async () => {
+  const items = new Map();
+  let first = true;
+  const app = worker(() => first ? new Response("<html>", { headers: { "content-type": "text/html" } })
+    : new Response("<svg/>", { headers: { "content-type": "image/svg+xml" } }), items);
+  await app.fetch(logo);
+  first = false;
+  assert.equal(await (await app.fetch(logo)).text(), "<svg/>");
+});
+
+test("HTML content types are case-insensitive during the release handoff", async () => {
+  const old = new Map([["/", new Response(shell)]]);
+  const app = worker(() => new Response("different revision", { headers: { "content-type": "Text/HTML; charset=utf-8" } }), old);
+  assert.equal(await (await app.fetch("/bad/visited/", "navigate")).text(), shell);
+});
+
+test("canonical redirects are followed by the browser instead of returning the directory", async () => {
+  const redirect = { type: "opaqueredirect", status: 0, ok: false };
+  const app = worker(() => redirect, new Map([["/", new Response(shell)]]));
+  assert.equal(await app.fetch("/bad/visited", "navigate"), redirect);
+});
+
+test("reloading a previously cached offline app asset repairs it if the entry was evicted", async () => {
+  const items = new Map();
+  let online = true;
+  const app = worker(() => {
+    if (!online) throw Error("offline");
+    return new Response("export {};", { headers: { "content-type": "text/javascript" } });
+  }, items);
+  await app.fetch(entry);
+  online = false;
+  assert.equal(await (await app.fetch(entry)).text(), "export {};");
+});

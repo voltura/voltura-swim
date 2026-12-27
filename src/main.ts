@@ -1,7 +1,7 @@
 import { statisticsView, showStatistics, isStatistics } from "./nordic-statistics";
 import { activeMarket, availableMarkets, isMarket, isMarketChooser, localizedMarketName, publishedMarkets, marketChooser, marketFlag, marketHome, marketInfo, marketLanguage, marketRoute, markets, preferredMarket, saveMarketPreference } from "./markets";
 import { locateMarket, marketChooserView, updateMarketCounts, updateMarketLocationStatus, type MarketLocationStatus } from "./market-chooser";
-import { syncPageMetadata } from "./page-metadata";
+import { homeFallback, syncPageMetadata } from "./page-metadata";
 import { catalogueIntro } from "./market-translations";
 import { addDays, lengthFilters, localClock, planDateCount, skippedHour, swimDurations, temperatureFilters, time } from "./availability";
 import { detailedTimetable } from "./status-timetable";
@@ -87,7 +87,7 @@ const directoryFiltersKey = "voltura-swim-directory-filters" + (activeMarket ===
 const locationUseKey = "voltura-swim-location-use";
 const expandedListKey = "voltura-swim-expanded-list";
 const root = document.querySelector<HTMLElement>("#app")!;
-const publishedContent = root.querySelector<HTMLElement>("[data-published-page]")?.innerHTML;
+const publishedContent = homeFallback ? undefined : root.querySelector<HTMLElement>("[data-published-page]")?.innerHTML;
 const publishedPath = routedPath();
 const publishedLanguage = document.documentElement.lang;
 let jumpToFilteredResults = location.hash === filteredResultsHash;
@@ -804,7 +804,9 @@ function render({ restoreSearchFocus = true } = {}) {
   let content = browse ? coverageMarkup(browse) : catalogueView();
   if (guide) content += guideResultsView();
   if (venue) document.title = `${facilityPageTitle(venue.name, venue.municipality, locale)} · Voltura Swim`;
-  else if (!selectedFacility && !browse) document.title = directoryTitle();
+  else if (selectedFacility && (!publishedContent || routedPath() !== publishedPath)) {
+    document.title = `${t(loading ? "loading" : fetchFailed ? "failed" : "unknownFacility")} · Voltura Swim`;
+  } else if (!selectedFacility && !browse) document.title = directoryTitle();
   const country = activeMarket === "se" ? "" : ` · ${localizedMarketName(activeMarket, locale)}`;
   if (browse === "stockholm-50m") {
     document.title = `${stockholmGuideText(locale).title} · Voltura Swim`;

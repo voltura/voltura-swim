@@ -102,7 +102,12 @@ async function serveSearchFixture(page, updateSection) {
 
 test("the country selector uses its snapshot count until a valid live index is available", async t => {
   const { facilities } = JSON.parse(await readFile(catalogueFile, "utf8"));
-  const snapshotCount = new Set(facilities.map(({ id }) => id)).size;
+  // Hosted builds generate the chooser from the published release. Count its
+  // distinct English facility pages without refetching a later live pointer.
+  const snapshotCount = process.env.SWIM_HOSTED_SWEDEN === "1"
+    ? new Set((await readFile(new URL("dist/sitemap.xml", root), "utf8")).match(/<loc>https?:\/\/[^/]+\/bad\/[a-z0-9-]+\/<\/loc>/gu)).size
+    : new Set(facilities.map(({ id }) => id)).size;
+  assert.ok(snapshotCount > 0);
   const indexUrl = `${dataHost}data/releases/${catalogue.release}/facility-ids.v1.json`;
   const page = await openPage(t, { ...devices["iPhone 13"] });
   const url = origin + "/?choose=1";
@@ -2078,4 +2083,41 @@ test("route recovery ignores a saved language array instead of assigning an unsu
   await page.goto(origin + "/bad/eriksdalsbadet/");
   await page.locator(".detail-tabs").waitFor();
   assert.equal(await page.locator("html").getAttribute("lang"), "en");
+});
+
+test("installed app leaves standalone iPhone support and privacy documents readable", async t => {
+  const page = await openPage(t, { serviceWorkers: "allow" });
+  await page.goto(origin + "/sv/");
+  await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 20000 });
+  for (const path of ["/ios/privacy/", "/ios/support/", "/ios/sv/support/", "/ios/sv/privacy/"]) {
+    await page.goto(origin + path);
+    assert.match(await page.locator("main h1").first().innerText(), /iPhone|support|integritet|privacy/iu);
+    assert.equal(await page.locator(".topbar").count(), 0);
+  }
+});
+
+test("installed app uses the requested venue metadata on an unvisited offline route", async t => {
+  const page = await openPage(t, { serviceWorkers: "allow" });
+  await page.goto(origin + "/sv/");
+  await page.locator("#filtered-cards h2 a").first().waitFor();
+  await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 20000 });
+  await page.context().route(dataHost + "data/**", route => route.abort("internetdisconnected"));
+  await page.context().setOffline(true);
+  await page.goto(origin + "/bad/eriksdalsbadet/");
+  await page.locator(".detail-tabs").waitFor();
+  assert.match(await page.locator('meta[property="og:title"]').getAttribute("content"), /Eriksdalsbadet/u);
+  assert.match(await page.locator('link[rel="canonical"]').getAttribute("href"), /bad\/eriksdalsbadet/u);
+  assert.equal(await page.locator('head link[hreflang="sv"]').count(), 1);
+});
+
+test("installed app does not pass off the directory as an unknown venue offline", async t => {
+  const page = await openPage(t, { serviceWorkers: "allow" });
+  await page.goto(origin + "/sv/");
+  await page.locator("#filtered-cards h2 a").first().waitFor();
+  await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 20000 });
+  await page.context().route(dataHost + "data/**", route => route.abort("internetdisconnected"));
+  await page.context().setOffline(true);
+  await page.goto(origin + "/bad/unknown-offline-fixture/");
+  await page.locator(".empty[role=status]").first().waitFor();
+  assert.equal(await page.locator("main h1").count(), 0);
 });
