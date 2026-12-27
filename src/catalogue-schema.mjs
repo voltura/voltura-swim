@@ -38,12 +38,13 @@ export function isCatalogue(data, minimumFacilities = 1) {
   const link = value => url(value?.url) && text(value.title ?? value.label);
   const validDates = value => optional(value.from, date) && optional(value.to, date) && (!value.from || !value.to || value.from <= value.to);
   const amenityKeys = ["sauna", "hotTub", "gym", "classes", "babysim", "divingTower", "cafe", "accessible", "relaxArea"];
-  const notice = value => url(value?.url) && text(value.text) && validDates(value)
+  const notice = value => url(value?.url) && text(value.text) && validDates(value) && optional(value.ongoing, flag)
     && optional(value.unavailableAmenities, keys => list(keys, key => amenityKeys.includes(key)) && keys.length > 0);
   const kind = value => ["swim", "gym", "entry"].includes(value);
   const point = value => Array.isArray(value) && value.length === 2 && value.every(Number.isFinite)
     && Math.abs(value[0]) <= 90 && Math.abs(value[1]) <= 180;
-  const temperature = value => Number.isFinite(value) || Array.isArray(value) && value.length === 2 && value.every(Number.isFinite) && value[0] <= value[1];
+  const waterTemperature = value => Number.isFinite(value) && value > 0 && value <= 45;
+  const temperature = value => waterTemperature(value) || Array.isArray(value) && value.length === 2 && value.every(waterTemperature) && value[0] <= value[1];
   const minute = value => Number.isInteger(value) && value >= 0 && value <= 1440;
   const holiday = value => text(value) || text(value?.name) &&
     (["closed", "regular"].includes(value.kind) || value.kind === "cap" && minute(value.end)
@@ -86,6 +87,7 @@ export function isCatalogue(data, minimumFacilities = 1) {
       && list(section.holidays, holiday)
       && list(section.exceptions, value => date(value?.from) && date(value.to) && validDates(value)
         && optional(value.label, text) && optional(value.kind, kind) && optional(value.floor, minute) && optional(value.cap, minute)
+        && (value.floor === undefined || value.cap === undefined || value.floor <= value.cap)
         && optional(value.unconfirmed, flag => flag === true)
         && optional(value.intervals, entries => list(entries, entry => interval(entry) && entry.ticketSalesClosed === undefined
           && publicBookingProof(entry, value.kind === "swim"))))
@@ -93,8 +95,8 @@ export function isCatalogue(data, minimumFacilities = 1) {
       && list(section.pools, pool => text(pool?.name) && optional(pool.temperature, temperature)
         && optional(pool.length, length) && optional(pool.swimLength, length) && optional(pool.kind, text)
         && optional(pool.quantity, value => count(value) && value > 0) && optional(pool.lanes, count)
-        && optional(pool.temperatureApproximate, value => Number.isFinite(value) && value > 0 && value <= 45)
-        && optional(pool.temperatureMinimum, value => Number.isFinite(value) && value > 0 && value <= 45)
+        && optional(pool.temperatureApproximate, waterTemperature)
+        && optional(pool.temperatureMinimum, waterTemperature)
         && optional(pool.temperatureMinimumSource, source)
         && optional(pool.lanesSource, source) && optional(pool.temperatureSource, source) && optional(pool.restricted, flag => flag === true))
       && list(section.schedules, schedule) && list(section.booking, link)

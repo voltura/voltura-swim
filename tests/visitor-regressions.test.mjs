@@ -528,3 +528,106 @@ test("Visit music notices still warn when the operator explicitly withdraws an a
   const f = fixture({ notices: [{ text: "Musik vid bassängen", url: source.url, from: date, unavailableAmenities: ["sauna"] }] });
   assert.equal(card(search(f)[0])(".notice-link").length, 1);
 });
+
+test("Release IDs must name possible days before an invalid future ID can lock out all updates", async t => {
+  const { liveCatalogue } = await import("../src/live-catalogue.ts");
+  const calls = t.mock.method(globalThis, "fetch", async url => Response.json(
+    url.endsWith("current.v1.json") ? { ...pointer, release: "20261350T090000000Z" } : snapshot()));
+  await assert.rejects(liveCatalogue(""), /Invalid release pointer/u);
+  assert.equal(calls.mock.callCount(), 1);
+});
+
+test("Release counts keep the snapshot when an empty or duplicate facility index arrives", async t => {
+  const { liveListedPoolCount } = await import("../src/live-catalogue.ts");
+  let ids = [];
+  t.mock.method(globalThis, "fetch", async url => Response.json(
+    url.endsWith("current.v1.json") ? pointer : { version: 1, generatedAt: source.checkedAt, ids }));
+  assert.equal(await liveListedPoolCount("se"), undefined);
+  ids = ["pool", "pool"];
+  assert.equal(await liveListedPoolCount("se"), undefined);
+  ids = ["pool", "second"];
+  assert.equal(await liveListedPoolCount("se"), 2);
+});
+
+test("Release Sweden counts and catalogues exclude reserved Nordic IDs even if the market field is absent", async t => {
+  const { liveListedPoolCount, liveCatalogue } = await import("../src/live-catalogue.ts");
+  const nordic = snapshot();
+  nordic.facilities[0].id = "dk-pool";
+  t.mock.method(globalThis, "fetch", async url => Response.json(url.endsWith("current.v1.json") ? pointer
+    : url.endsWith("catalog.v1.json") ? nordic : { version: 1, generatedAt: source.checkedAt, ids: ["dk-pool"] }));
+  assert.equal(await liveListedPoolCount("se"), undefined);
+  await assert.rejects(liveCatalogue(""), /Invalid release catalogue/u);
+});
+
+test("Release statistics can read the referenced catalogue when the small index is missing", async t => {
+  const { marketStatistics } = await import("../src/live-catalogue.ts");
+  const data = snapshot();
+  data.facilities[0].municipalityCode = "0180";
+  const urls = [];
+  t.mock.method(globalThis, "fetch", async url => {
+    urls.push(url);
+    if (url.endsWith("current.v1.json")) return Response.json(pointer);
+    return url.endsWith("facility-ids.v1.json") ? new Response("", { status: 404 }) : Response.json(data);
+  });
+  assert.equal((await marketStatistics("se"))["0180"].listedPools, 1);
+  assert.equal(urls.at(-1), "https://voltura.se/swim/data/releases/" + release + "/catalog.v1.json");
+});
+
+test("Release statistics recover from totals assigned to an unknown municipality", async t => {
+  const { marketStatistics } = await import("../src/live-catalogue.ts");
+  const data = snapshot();
+  data.facilities[0].municipalityCode = "0180";
+  const statistics = { "9999": { listedPools: 1, spa: 0, sauna: 0, hotTub: 0 } };
+  t.mock.method(globalThis, "fetch", async url => Response.json(url.endsWith("current.v1.json") ? pointer
+    : url.endsWith("catalog.v1.json") ? data : { version: 1, generatedAt: source.checkedAt, ids: ["pool"], statistics }));
+  assert.equal((await marketStatistics("se"))["0180"]?.listedPools, 1);
+});
+
+test("Release cache cleanup retains the live copy if a damaged newer response was already stored", async t => {
+  const { liveCatalogue, offlineCatalogue } = await import("../src/live-catalogue.ts");
+  const root = "https://voltura.se/swim/data/releases/";
+  const bad = root + "20261228T093000000Z/catalog.v1.json";
+  const saved = new Map([[bad, new Response("broken")]]);
+  mockStorage(t, { match: async url => saved.get(url)?.clone(), keys: async () => [...saved.keys()].map(url => new Request(url)),
+    put: async (url, response) => saved.set(url, response), delete: async request => saved.delete(typeof request === "string" ? request : request.url) });
+  t.mock.method(globalThis, "fetch", async url => Response.json(url.endsWith("current.v1.json") ? pointer : snapshot()));
+  assert.equal((await liveCatalogue("")).release, release);
+  assert.equal((await offlineCatalogue())?.release, release);
+});
+
+test("Release dictionaries arriving late cannot recreate a retired release after cleanup", async t => {
+  const { sourceDictionary } = await import("../src/live-catalogue.ts");
+  const root = "https://voltura.se/swim/data/releases/";
+  const saved = new Map([[root + "20261228T093000000Z/catalog.v1.json", Response.json(snapshot())]]);
+  mockStorage(t, { match: async url => saved.get(url)?.clone(), keys: async () => [...saved.keys()].map(url => new Request(url)),
+    put: async (url, response) => saved.set(url, response), delete: async request => saved.delete(typeof request === "string" ? request : request.url) });
+  t.mock.method(globalThis, "fetch", async () => Response.json({ version: 1, locale: "en", texts: { Boka: "Book" } }));
+  assert.equal((await sourceDictionary(release, "en", () => {})).get("Boka"), "Book");
+  assert.equal(saved.size, 1);
+});
+
+test("Release admission restrictions cannot advertise private hire or school access as open walk-in", () => {
+  for (const nonPublicAccess of ["schoolClubOnly", "privateHire", "bookingRequired"]) {
+    const f = fixture({ nonPublicAccess });
+    assert.equal(search(f, { open: true }).length, 0);
+    assert.equal(search(f, { plan: { date, minute: 600, duration: 30 } }).length, 0);
+  }
+});
+
+test("Release validation rejects impossible pool temperatures that would pass every warmth filter", async () => {
+  const { isCatalogue } = await import("../src/catalogue-schema.mjs");
+  for (const temperature of [[60, 90], [4, 99], 72, -10]) {
+    assert.equal(isCatalogue(snapshot({ pools: [{ name: "Temperature", temperature }] })), false);
+  }
+  assert.equal(isCatalogue(snapshot({ pools: [{ name: "Cold", temperature: [4, 4] }] })), true);
+});
+
+test("Release validation rejects inverted exception limits instead of announcing an accidental closure", async () => {
+  const { isCatalogue } = await import("../src/catalogue-schema.mjs");
+  assert.equal(isCatalogue(snapshot({ exceptions: [{ from: date, to: date, floor: 880, cap: 860 }] })), false);
+});
+
+test("Release validation refuses a string-valued ongoing flag that otherwise creates a permanent warning", async () => {
+  const { isCatalogue } = await import("../src/catalogue-schema.mjs");
+  assert.equal(isCatalogue(snapshot({ notices: [{ url: source.url, text: "Old job", ongoing: "false" }] })), false);
+});

@@ -225,6 +225,7 @@ export function generallyBookable(interval: Interval): boolean {
 function publicWindowsFor(section: Section, hours: Hours, date: string, now?: Date,
   swimming = hoursFor(section, hours, date)): PublicWindow[] | null {
   if (hours.kind !== "swim" || !swimming?.length) return swimming;
+  if (section.nonPublicAccess) return [];
   const entry = section.hours.filter(group => group.kind === "entry").map(group => ({
     intervals: hoursFor(section, group, date),
     source: group.source,
@@ -374,7 +375,7 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
   // separate "booking" kind, never "open" or "opens". Web-only: the native
   // iOS availability has no "booking" kind (see the note on the
   // Availability type above).
-  const eligible = sections.filter(section => fresh(section.sources.hours, now)
+  const eligible = sections.filter(section => (!section.nonPublicAccess || section.reservationOnly) && fresh(section.sources.hours, now)
     && (!(section.statusRequired || section.outdoorStatusRequired) || fresh(section.sources.status, now))
     && (!(section.outdoorStatusRequired && !section.statusRequired) || fresh(section.sources.directory, now)));
   // A programme contributes walk-in windows only when its own source is
