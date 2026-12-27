@@ -632,3 +632,73 @@ test("Release validation refuses a string-valued ongoing flag that otherwise cre
   const { isCatalogue } = await import("../src/catalogue-schema.mjs");
   assert.equal(isCatalogue(snapshot({ notices: [{ url: source.url, text: "Old job", ongoing: "false" }] })), false);
 });
+
+const { publicHoursFor } = await import("../src/availability.ts");
+const lanes = (start, end, publicLanes = 0, length = 25) => ({ ...source, length, title: "Lanes", from: date, to: date,
+  windows: [{ date, start, end, publicLanes, activities: [] }] });
+const earlyAdmission = () => [hours(630, 780, { poolLength: 25 }), hours(585, 630, { label: "Admission", kind: "entry", entryBeforeSwim: true })];
+
+test("Timetable allows early entry while the swimming lanes are still closed", () => {
+  const f = fixture({ hours: earlyAdmission(), schedules: [lanes(540, 630)] });
+  assert.equal(search(f, { plan: { date, minute: 600 }, length: 25 }).length, 1);
+});
+
+test("Timetable checks lanes when swimming begins even without a minimum duration", () => {
+  const f = fixture({ hours: earlyAdmission(), schedules: [lanes(630, 720)] });
+  assert.equal(search(f, { plan: { date, minute: 600 }, length: 25 }).length, 0);
+});
+
+test("Timetable shows the number of lanes for the swim and not the earlier check-in", () => {
+  const f = fixture({ hours: earlyAdmission(), schedules: [lanes(585, 630, 1), lanes(630, 780, 4)] });
+  assert.deepEqual(search(f, { plan: { date, minute: 600, duration: 30 }, length: 25 })[0].laneInfo, [{ length: 25, count: 4 }]);
+});
+
+test("Timetable omits lane totals at the wrong entrance from the chosen plan", () => {
+  const f = fixture({ location: [56, 13], schedules: [lanes(540, 720, 1)] });
+  f.sections.push(fixture({ id: "east", name: "East", location: [59, 18], schedules: [lanes(540, 720, 4)] }).sections[0]);
+  const [result] = search(f, { plan: { date, minute: 600 }, length: 25 }, [59, 18]);
+  assert.equal(result.nearestSection.id, "east");
+  assert.deepEqual(result.laneInfo, [{ length: 25, count: 4 }]);
+});
+
+test("Timetable does not assign the other basin’s lanes to a named programme", () => {
+  const f = fixture({ hours: [hours(540, 720, { poolLength: 50 })], pools: [
+    { name: "Long", kind: "lap", length: 50 }, { name: "Short", kind: "lap", length: 25 },
+  ], schedules: [lanes(540, 720, 2), lanes(540, 720, 4, 50)] });
+  assert.deepEqual(search(f, { plan: { date, minute: 600 } })[0].laneInfo, [{ length: 50, count: 4 }]);
+});
+
+test("Timetable blocks a warm-water programme with no public lanes even when a colder pool is free", () => {
+  const f = fixture({ hours: [hours(480, 900, { poolName: "Warm", poolLength: 25 })],
+    pools: [{ name: "Warm", kind: "lap", length: 25, temperature: [31, 32] }, { name: "Cold", kind: "lap", length: 50, temperature: [29, 30] }],
+    schedules: [lanes(540, 720)] });
+  assert.equal(search(f, { temperature: 29, plan: { date, minute: 600 } }).length, 0);
+  assert.equal(search(f, { temperature: 29, open: true }).length, 0);
+  assert.equal(search(f, { temperature: 29, open: 60 }).length, 0);
+});
+
+test("Timetable keeps a facility awaiting its opening out of walk-in and arrival matches", () => {
+  const f = { ...fixture(), upcoming: true };
+  for (const filter of [{ open: true }, { open: 60 }, { plan: { date, minute: 600 } }]) assert.equal(search(f, filter).length, 0);
+  assert.equal(search(f).length, 1);
+  assert.equal(detail(f, "hours", { date, minute: 600 })(".planned-summary .badge.open").length, 0);
+});
+
+test("Timetable excludes off-season reception editions from confirmed closure checks", () => {
+  const gate = { kind: "entry", label: "Reception" };
+  const closed = hours(480, 900, { ...gate, validFrom: date, validTo: date, week: Array.from({ length: 7 }, () => []) });
+  const future = hours(480, 900, { ...gate, validFrom: "2027-03-01", validTo: "2027-05-01" });
+  const f = fixture({ hours: [hours(660, 840), closed, future] });
+  const status = availability(f, ctx.now, true);
+  assert.notEqual(status.kind, "opens");
+  assert.deepEqual(publicHoursFor(f.sections[0], f.sections[0].hours[0], date), []);
+});
+
+test("Timetable gives an explicit opening precedence over alternating weekly hours", () => {
+  const day = "2027-01-11";
+  const f = fixture({ hours: [hours(480, 900, { closedOnEvenWeekday: 0 })],
+    exceptions: [{ kind: "swim", label: "Lap", from: day, to: day, intervals: [{ start: 600, end: 720 }] }] });
+  const [s] = f.sections;
+  assert.deepEqual(hoursFor(s, s.hours[0], day), [{ start: 600, end: 720 }]);
+  assert.deepEqual(hoursFor(s, s.hours[0], "2027-01-25"), []);
+});

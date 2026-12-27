@@ -172,18 +172,18 @@ function replacementHours(rules: DateOverride[], market: Market) {
 export function hoursFor(section: Section, hours: Hours, date: string, market: Market = activeMarket): Interval[] | null {
   if (section.closure && noticeApplies(section.closure, date)) return [];
   const day = weekday(date);
-  if (hours.closedOnEvenWeekday === day) {
+  const published = section.exceptions.filter(override =>
+    (!override.kind || override.kind === hours.kind) && (!override.label || override.label === hours.label) && noticeApplies(override, date));
+  if (published.some(override => override.unconfirmed)) return null;
+  const exact = replacementHours(published, market);
+  if (exact === null) return null;
+  if (!exact && hours.closedOnEvenWeekday === day) {
     // The Thursday determines the ISO year and the first Thursday is in week one.
     const thursday = addDays(date, 3 - day);
     const yearStart = Date.UTC(Number(thursday.slice(0, 4)), 0, 1);
     const isoWeek = 1 + Math.floor((Date.parse(thursday) - yearStart) / (7 * dayMs));
     if (isoWeek % 2 === 0) return [];
   }
-  const published = section.exceptions.filter(override =>
-    (!override.kind || override.kind === hours.kind) && (!override.label || override.label === hours.label) && noticeApplies(override, date));
-  if (published.some(override => override.unconfirmed)) return null;
-  const exact = replacementHours(published, market);
-  if (exact === null) return null;
   const regular = exact ?? (hoursInPeriod(hours, date) ? hours.week[day] : null);
   const year = Number(date.slice(0, 4));
   if (scheduleHolidayYear !== year) {
@@ -222,11 +222,19 @@ export function generallyBookable(interval: Interval): boolean {
   return interval.restricted === true && interval.publicBookable === true && !interval.ticketSalesClosed;
 }
 
+// An expired or not-yet-active edition of the same ticket office is
+// not an unknown second gate. Keep a gap unknown if no edition applies.
+function admissionGroups(section: Section, date: string) {
+  const groups = section.hours.filter(group => group.kind === "entry");
+  return groups.filter(group => hoursInPeriod(group, date) ||
+    !groups.some(other => hoursInPeriod(other, date) && sameHoursProgramme(group, other)));
+}
+
 function publicWindowsFor(section: Section, hours: Hours, date: string, now?: Date,
   swimming = hoursFor(section, hours, date)): PublicWindow[] | null {
   if (hours.kind !== "swim" || !swimming?.length) return swimming;
   if (section.nonPublicAccess) return [];
-  const entry = section.hours.filter(group => group.kind === "entry").map(group => ({
+  const entry = admissionGroups(section, date).map(group => ({
     intervals: hoursFor(section, group, date),
     source: group.source,
     checked: now !== undefined && fresh(group.source, now),
@@ -413,9 +421,8 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
         return { ...interval, ...((group.bookingSlots || group.weeklyBookingSlots) && { separate: true as const }),
           ...(gateEnd !== Infinity && gateEnd < interval.end && { gateEnd }) };
       }))));
-  const entryUnknown = (section: Section, day: string, checkedAt?: Date) => section.hours
+  const entryUnknown = (section: Section, day: string, checkedAt?: Date) => admissionGroups(section, day)
     .some(group => {
-      if (group.kind !== "entry") return false;
       const gate = hoursFor(section, group, day);
       // No gate published for the day, or the gate's source is stale: the
       // arrival gate for that day is unverified (case 4a). A source-less
@@ -462,7 +469,7 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
     else if (windows.length > 1) status.bookingWindows = intervals(windows);
     return status;
   };
-  if (!online || !sections.length) return { kind: "unconfirmed", today: intervals(today) };
+  if (facility.upcoming || !online || !sections.length) return { kind: "unconfirmed", today: intervals(today) };
   const verified = at(date, eligible, now);
   const current = verified.find(interval => minute >= interval.start && minute < interval.end);
   // The today line is the published water timetable, not the walk-in

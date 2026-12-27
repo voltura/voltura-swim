@@ -60,11 +60,6 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
       .filter(({ window }) => window.start <= time.minute && time.minute < window.end);
     const swimmingPoolCount = (section: Section, length: number | undefined) => section.pools.reduce((count, entry) =>
       count + (!entry.restricted && swimmingLength(entry) === length ? entry.quantity ?? 1 : 0), 0);
-    const hasAvailablePool = (section: Section, time?: typeof visitTime) => {
-      const blocked = time ? currentWindows(section, time).filter(item => item.length && item.window.publicLanes === 0)
-        .map(item => item.length) : [];
-      return matchingPools(section).some(pool => !blocked.includes(swimmingLength(pool)) || swimmingPoolCount(section, swimmingLength(pool)) > 1);
-    };
     const sections = candidateSections.filter(section => {
       if (includeSection && !includeSection(section)) return false;
       if (filters.radius && location && (!section.location || distance(location, section.location) > filters.radius)) return false;
@@ -72,7 +67,7 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
       if (filters.access && Boolean(section.memberSwimming) !== (filters.access === "memberSwimming")) return false;
       if (filters.booking && Boolean(section.reservationOnly) !== (filters.booking === "bookingRequired")) return false;
       if (filters.length || filters.temperature) {
-        return hasAvailablePool(section, filters.plan?.duration && !includeOutsideHours ? undefined : at);
+        return matchingPools(section).length > 0;
       }
       return true;
     });
@@ -95,22 +90,26 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
     const sectionStatuses = new Map(sections.map(section => [section.id, availability(facility, now, online, [section], visitTime, includeHours)]));
     const planMatches = new Map<string, SwimMatch>();
     const plan = filters.plan;
-    if (plan && !includeOutsideHours) for (const section of sections) {
-      if (sectionStatuses.get(section.id)?.kind !== "open") continue;
-      const duration = plan.duration;
-      const laneClosures = duration ? datedWindows(section).filter(({ window }) => window.publicLanes === 0) : [];
-      const matches = section.hours.flatMap(hours => {
+    const swimMatches = (section: Section, arrival: SharedSwimPlan) => {
+      const laneClosures = datedWindows(section, arrival.date).filter(({ window }) => window.publicLanes === 0);
+      return section.hours.flatMap(hours => {
         if (hours.kind !== "swim" || !includeHours(section, hours)) return [];
         const pools = matchingPools(section).filter(pool => matchesProgramme(section, hours, pool));
         const lengths = hours.facilityOnly ? [] : hours.poolLength ? [hours.poolLength] : filters.length ? [filters.length]
           : [...new Set(pools.map(swimmingLength))];
-        return plannedSwimWindows(section, hours, now, plan).filter(({ swimFrom }) => !duration || !lengths.length
+        // An early admission gate can close just as the swim starts. Check
+        // the water time, including the first minute of an untimed visit.
+        return plannedSwimWindows(section, hours, now, arrival).filter(({ swimFrom }) => !lengths.length
           || lengths.some(length => !length || !hours.poolName && swimmingPoolCount(section, length) > 1 || !laneClosures.some(closure =>
             closure.length === length && swimFrom < closure.window.end
-            && swimmingMinutes(plan.date, swimFrom, closure.window.start) < duration
-            && swimmingMinutes(plan.date, closure.window.start, closure.window.end) > 0)))
+            && swimmingMinutes(arrival.date, swimFrom, closure.window.start) < (arrival.duration ?? 1)
+            && swimmingMinutes(arrival.date, closure.window.start, closure.window.end) > 0)))
           .map(window => ({ ...window, hours }));
       });
+    };
+    if (plan && !includeOutsideHours) for (const section of sections) {
+      if (sectionStatuses.get(section.id)?.kind !== "open") continue;
+      const matches = swimMatches(section, plan);
       matches.sort((a, b) => a.swimFrom - b.swimFrom || b.end - a.end);
       if (matches[0]) planMatches.set(section.id, matches[0]);
     }
@@ -118,27 +117,32 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
       ? sections.filter(section => {
         if (plan) return planMatches.has(section.id);
         const status = sectionStatuses.get(section.id)!;
-        const checkLanes = openingWithin && (filters.length || filters.temperature);
-        if (status.kind === "open") return !checkLanes || hasAvailablePool(section, visitTime);
+        const checkLanes = (filters.length || filters.temperature) && section.schedules.length;
+        if (status.kind === "open") return !checkLanes || swimMatches(section, visitTime).length > 0;
         if (!openingWithin || status.kind !== "opens" || status.entryUnknown || status.date === undefined || status.start === undefined) return false;
         return (minutesUntilLocalTime(now, status.date, status.start, true) ?? Infinity) <= openingWithin
-          && (!checkLanes || hasAvailablePool(section, { date: status.date, minute: status.start }));
+          && (!checkLanes || swimMatches(section, { date: status.date, minute: status.start }).length > 0);
       })
       : sections;
     if (!availableSections.length) return [];
-    const statusSections = !includeOutsideHours && (openingWithin || plan) ? availableSections : sections;
+    const statusSections = availableSections;
     const status = statusSections.length === 1 ? sectionStatuses.get(statusSections[0].id)!
       : availability(facility, now, online, statusSections, visitTime, includeHours);
     if (!includeOutsideHours && at && status.kind !== "open") return [];
-    const laneInfo = filters.plan ? availableSections.flatMap(section => currentWindows(section).flatMap(({ length, window }) =>
-      (!filters.length || length === filters.length) && window.publicLanes !== null ? [{ length, count: window.publicLanes }] : [])) : [];
     const entrances = location ? availableSections.filter(section => sectionStatuses.get(section.id)?.kind === status.kind).map(section => ({
       section, km: section.location ? distance(location, section.location) : Infinity,
     })).sort((a, b) => a.km - b.km) : [];
     const closest = entrances[0];
+    const nearestSection = closest && Number.isFinite(closest.km) ? closest.section : undefined;
+    const target = nearestSection ?? availableSections.find(section => section.address) ?? availableSections[0];
+    const chosen = planMatches.get(target.id);
+    const laneLength = filters.length || chosen?.hours.poolLength;
+    const laneInfo = plan && chosen && !chosen.hours.facilityOnly
+      ? currentWindows(target, { date: plan.date, minute: chosen.swimFrom }).flatMap(({ length, window }) =>
+        (!laneLength || length === laneLength) && window.publicLanes !== null ? [{ length, count: window.publicLanes }] : []) : [];
     return [{ facility, sections: availableSections, sectionStatuses, status, poolSetting: filters.environment, km: closest?.km ?? Infinity,
       showStatusTimetables: !plan && !filters.open && !filters.length && !filters.temperature,
-      nearestSection: closest && Number.isFinite(closest.km) ? closest.section : undefined, planned: plan, planMatches, laneInfo,
+      nearestSection, planned: plan, planMatches, laneInfo,
       plannedLength: plan ? filters.length : 0, plannedTemperature: plan ? filters.temperature : 0 }];
   });
   const rank = { open: 0, opens: 1, booking: 2, closed: 3, unconfirmed: 4 };
