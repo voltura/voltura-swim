@@ -702,3 +702,49 @@ test("Timetable gives an explicit opening precedence over alternating weekly hou
   assert.deepEqual(hoursFor(s, s.hours[0], day), [{ start: 600, end: 720 }]);
   assert.deepEqual(hoursFor(s, s.hours[0], "2027-01-25"), []);
 });
+
+const { directoryRecovery } = await import("../src/directory-recovery.ts");
+const recover = (venue, criteria) => directoryRecovery([venue], { ...initialFilters(), ...criteria }, undefined, ctx.now, true);
+const checker = period => hours(480, 900, { week: Array.from({ length: 7 }, () => period) });
+
+test("Suggestions recheck all sessions when the first is too short for the requested swim", () => {
+  const f = fixture({ hours: [checker([{ start: 630, end: 650 }, { start: 720, end: 780 }])] });
+  assert.deepEqual(recover(f, { plan: { date, minute: 600, duration: 45 } }), { kind: "time", plan: { date, minute: 720, duration: 45 } });
+});
+
+test("Suggestions use the end of a lane closure when an open pool has no public lanes yet", () => {
+  const f = fixture({ schedules: [lanes(580, 665)] });
+  assert.deepEqual(recover(f, { open: true, length: 25 }), { kind: "time", plan: { date, minute: 665 } });
+  assert.notEqual(recover(fixture({ schedules: [lanes(580, 900)] }), { open: true, length: 25 }).kind, "time");
+});
+
+test("Suggestions check later ticket sales when swimming itself is continuous", () => {
+  const f = fixture({ hours: [hours(480, 900), { ...checker([{ start: 630, end: 645 }, { start: 690, end: 775 }]),
+    kind: "entry", label: "Tickets" }], schedules: [lanes(580, 660)] });
+  assert.deepEqual(recover(f, { plan: { date, minute: 600 }, length: 25 }), { kind: "time", plan: { date, minute: 690 } });
+});
+
+test("Suggestions never move the visitor backwards from a later planned arrival", () => {
+  const f = fixture({ schedules: [lanes(580, 665), lanes(700, 740)] });
+  assert.deepEqual(recover(f, { plan: { date, minute: 705, duration: 30 }, length: 25 }),
+    { kind: "time", plan: { date, minute: 740, duration: 30 } });
+});
+
+test("Suggestions point out the membership setting when it alone excludes a result", () => {
+  assert.deepEqual(recover(fixture(), { access: "memberSwimming" }), { kind: "remove", filter: "access", count: 1 });
+});
+
+test("Suggestions can identify a booking requirement filter without dropping accessibility", () => {
+  const f = fixture({ amenities: { accessible: { available: true } } });
+  const criteria = { booking: "bookingRequired", amenities: new Set(["accessible"]) };
+  assert.deepEqual(recover(f, criteria), { kind: "remove", filter: "booking", count: 1 });
+  assert.deepEqual(recover(fixture(), criteria), { kind: "filters" });
+});
+
+test("Suggestions use the same municipality suffix as a normal directory query", () => {
+  const f = { ...fixture(), municipalityCode: "0180" };
+  assert.equal(search(f, { query: "Stockholm kommun" }).length, 1);
+  assert.equal(search(f, { query: "kommun" }).length, 0);
+  assert.equal(search(f, { query: "Danderyd kommun" }).length, 0);
+  assert.deepEqual(recover(f, { query: "Stockholm kommun", length: 50 }), { kind: "remove", filter: "length", count: 1 });
+});

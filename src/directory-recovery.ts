@@ -1,10 +1,10 @@
-import { addDays, localClock, planDateCount, type SwimPlan } from "./availability";
+import { addDays, fresh, localClock, planDateCount, publicHoursFor, type SwimPlan } from "./availability";
 import { findFacilities, foldSearchText, initialFilters, radiusOptions, type DirectoryResult, type Filters, type Point } from "./directory";
 import { countyForMunicipality, municipalities, municipalityCode } from "./geography";
 import { marketInfo } from "./markets";
 import type { Facility } from "./model";
 
-const optionalFilters = { operator: "", environment: "", length: 0, temperature: 0, spa: false } as const;
+const optionalFilters = { operator: "", environment: "", length: 0, temperature: 0, spa: false, access: "", booking: "" } as const;
 type Recovery =
   | { kind: "time"; plan: SwimPlan }
   | { kind: "radius"; radius: number; count: number }
@@ -24,14 +24,31 @@ export function directoryRecovery(facilities: Facility[], filters: Filters, poin
     const reference = filters.plan ?? today;
     const candidateTime = (date: string, minute: number): SwimPlan => ({ date, minute,
       ...(filters.plan?.duration && { duration: filters.plan.duration }) });
-    const openings = candidates.flatMap(({ facility, sectionStatuses }) => facility.upcoming ? [] :
-      [...sectionStatuses.values()].flatMap(status => {
-        const times = status.kind === "opens" && status.date && status.start !== undefined ? [candidateTime(status.date, status.start)] : [];
-        if (filters.plan?.duration && status.kind === "open") {
-          times.push(...status.today.filter(window => window.start > reference.minute).map(window => candidateTime(reference.date, window.start)));
+    const openings = candidates.flatMap(({ facility, sections, sectionStatuses }) => facility.upcoming ? [] :
+      sections.flatMap(section => {
+        const status = sectionStatuses.get(section.id);
+        if (!status || status.kind !== "open" && status.kind !== "opens") return [];
+        const date = status.date ?? reference.date;
+        if (date > lastDate || date < today.date || date < reference.date) return [];
+        // Check real admission starts and lane reopenings. Merged programme
+        // hours alone can hide a second sales window or a later long swim.
+        const times = new Set<number>();
+        if (status.start !== undefined) times.add(status.start);
+        for (const group of section.hours) {
+          if (group.kind !== "swim" || !fresh(group.source, now)) continue;
+          for (const window of publicHoursFor(section, group, date) ?? []) {
+            if (!window.restricted) times.add(window.start);
+          }
         }
-        return times.filter(({ date, minute }) => date <= lastDate && (date > today.date || date === today.date && minute > today.minute))
-          .map(plan => ({ facility, plan }));
+        for (const schedule of section.schedules) {
+          if (!schedule.checkedAt || !schedule.from || !schedule.to || date < schedule.from || date > schedule.to
+            || !fresh({ url: schedule.url, checkedAt: schedule.checkedAt }, now)) continue;
+          for (const window of schedule.windows ?? []) {
+            if (window.date === date && window.publicLanes === 0) times.add(window.end);
+          }
+        }
+        return [...times].filter(minute => minute < 1440 && (date > today.date || minute > today.minute)
+          && (date > reference.date || minute > reference.minute)).map(minute => ({ facility, plan: candidateTime(date, minute) }));
       }));
     openings.sort((a, b) => a.plan.date.localeCompare(b.plan.date) || a.plan.minute - b.plan.minute);
     // Recheck the proposed time through the planner, including dated lane and amenity rules.

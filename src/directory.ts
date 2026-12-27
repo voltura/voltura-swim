@@ -36,7 +36,10 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
   ratings?: PoolRatings, { includeSection, includeOutsideHours = false }: {
     includeSection?: (section: Section) => boolean; includeOutsideHours?: boolean;
   } = {}) {
-  const terms = foldSearchText(filters.query).split(/\s+/u).filter(Boolean);
+  const query = foldSearchText(filters.query).trim().replace(/\s+/gu, " ");
+  const terms = query.split(" ").filter(Boolean);
+  const suffix = foldSearchText(marketInfo.municipality).split(" / ").find(name => query.endsWith(" " + name));
+  const namedArea = suffix ? query.slice(0, -suffix.length - 1) : "";
   const amenities = [...filters.amenities];
   const visitTime = filters.plan ?? localClock(now);
   const at = filters.open === true || filters.plan ? visitTime : undefined;
@@ -75,7 +78,9 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
     if (terms.length) {
       const searchable = foldSearchText([facility.name, ...(facility.aliases ?? []), facility.municipality, municipalityName(code), municipalityAlias(code), countyName(countyForMunicipality(code)), facility.operator, facility.hotel,
         ...sections.flatMap(section => [section.name, section.spaName, section.address, section.district])].join(" "));
-      if (!terms.every(term => searchable.includes(term))) return [];
+      const municipalityMatch = namedArea && [municipalityName(code), municipalityAlias(code)]
+        .some(name => foldSearchText(name) === namedArea);
+      if (!municipalityMatch && !terms.every(term => searchable.includes(term))) return [];
     }
     const includeHours = (section: Section, group: Hours) => {
       if (filters.plan?.programme && swimProgrammeKey(group) !== filters.plan.programme) return false;
