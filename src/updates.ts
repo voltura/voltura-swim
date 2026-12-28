@@ -1,7 +1,10 @@
 export function watchForAppUpdates(path: string, onReady: (worker: ServiceWorker) => void, canReload = () => true) {
   if (!import.meta.env.PROD || !("serviceWorker" in navigator)) return;
   type UpdateState = "ready" | "applying" | "current" | "checking" | "offline";
-  const workers = navigator.serviceWorker;
+  let workers: ServiceWorkerContainer;
+  try { workers = navigator.serviceWorker; }
+  catch { return; } // Some privacy settings expose the property but deny access.
+  if (!workers) return;
   const revision = document.querySelector<HTMLMetaElement>('meta[name="voltura-swim-revision"]')?.content;
   let controller = workers.controller;
   let reloadPending = false;
@@ -16,7 +19,7 @@ export function watchForAppUpdates(path: string, onReady: (worker: ServiceWorker
     reloadPending = true;
     resumeReload();
   };
-  const matchingRevision = new WeakSet<ServiceWorker>();
+  const revisions = new WeakMap<ServiceWorker, Promise<string | undefined>>();
   const activationListeners = new WeakMap<ServiceWorker, { failed?: () => void }>();
   const reloadAfterActivation = (worker: ServiceWorker, failed?: () => void) => {
     if (worker.state === "activated") {
@@ -45,7 +48,15 @@ export function watchForAppUpdates(path: string, onReady: (worker: ServiceWorker
     if (!next) return;
     const changed = controller && controller !== next;
     controller = next;
-    if (changed && !matchingRevision.has(next)) reloadAfterActivation(next);
+    if (!changed) return;
+    const inspection = revisions.get(next);
+    if (!inspection) reloadAfterActivation(next);
+    else {
+      // Another tab can activate this worker before its version reply arrives.
+      void inspection.then(value => {
+        if (next === workers.controller && value !== revision) reloadAfterActivation(next);
+      });
+    }
   });
 
   async function register() {
@@ -56,15 +67,19 @@ export function watchForAppUpdates(path: string, onReady: (worker: ServiceWorker
     let pending: Promise<UpdateState> | undefined;
     const announce = () => {
       const { waiting } = registration;
-      if (!registration.active || !waiting || waiting.state === "redundant") return false;
+      if (!registration.active || waiting?.state !== "installed") return false;
       if (offered?.worker !== waiting) {
         const available = (async () => {
-          const waitingRevision = revision ? await readWorkerRevision(waiting) : undefined;
-          if (registration.waiting !== waiting || waiting.state === "redundant") return false;
+          const inspection = revision ? readWorkerRevision(waiting) : undefined;
+          if (inspection) revisions.set(waiting, inspection);
+          const waitingRevision = inspection ? await inspection : undefined;
+          if (registration.waiting !== waiting || waiting.state !== "installed") return false;
           if (revision && revision === waitingRevision) {
             // A hard reload already opened this release. Bring its offline worker along.
-            matchingRevision.add(waiting);
-            try { requestActivation(waiting, registration.active); } catch { /* The worker may have changed. */ }
+            try { requestActivation(waiting, registration.active); }
+            catch {
+              if (offered?.worker === waiting) offered = undefined;
+            }
             return false;
           }
           onReady(waiting);
@@ -84,6 +99,7 @@ export function watchForAppUpdates(path: string, onReady: (worker: ServiceWorker
     };
     const check = async (force = false): Promise<UpdateState> => {
       if (await trackInstallation()) return "ready";
+      if (reloading) return "applying";
       if (force && reloadPending && registration.active?.state === "activated") {
         onReady(registration.active);
         return "ready";
@@ -132,7 +148,9 @@ export function watchForAppUpdates(path: string, onReady: (worker: ServiceWorker
     return ready;
   };
   void registration();
-  window.addEventListener("online", () => { if (!ready) void registration(); });
+  const retryRegistration = () => { if (!ready && navigator.onLine) void registration(); };
+  window.addEventListener("online", retryRegistration);
+  window.addEventListener("focus", retryRegistration);
   return {
     check: async (): Promise<UpdateState> => !ready && !navigator.onLine ? "offline" : (await registration()).check(true),
     apply: async (worker: ServiceWorker, failed?: () => void) => (await registration()).apply(worker, failed),

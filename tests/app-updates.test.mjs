@@ -9,23 +9,29 @@ const source = (await readFile(new URL("../src/updates.ts", import.meta.url), "u
 const { code } = await transformWithOxc(source.replace("export function", "function"), "updates.ts");
 const script = code + "\nwatchForAppUpdates;";
 
-function updatesInTab(controller = null, { readyState = "complete", revision, active = controller, waiting = null, failFirst = false, online = false } = {}) {
+function updatesInTab(controller = null, { readyState = "complete", revision, active = controller, waiting = null, failFirst = false, online = false, blockedStorage = false } = {}) {
   const registration = Object.assign(new EventTarget(), { active, waiting, async update() {} });
   let registrations = 0;
   const workers = Object.assign(new EventTarget(), { controller, async register() { registrations++; if (failFirst && registrations === 1) throw Error("offline"); return registration; } });
   let blocked = false;
   let reloads = 0;
   const prompts = [];
+  const page = Object.assign(new EventTarget(), { setInterval() {}, setTimeout, clearTimeout });
   const watch = runInNewContext(script, {
-    navigator: { serviceWorker: workers, onLine: online }, performance,
+    navigator: { get serviceWorker() {
+      if (blockedStorage) throw new DOMException("Storage blocked", "SecurityError");
+      return workers;
+    }, onLine: online }, performance,
     document: Object.assign(new EventTarget(), { readyState, visibilityState: "visible",
       querySelector: () => revision ? { content: revision } : null }),
-    window: Object.assign(new EventTarget(), { setInterval() {}, setTimeout, clearTimeout }),
+    window: page,
     MessageChannel,
     location: { reload() { reloads++; } },
   });
   const updates = watch("/sw.js", worker => prompts.push(worker), () => !blocked);
+  if (!updates) return undefined;
   return {
+    focus() { page.dispatchEvent(new Event("focus")); },
     check: updates.check,
     registration,
     apply: updates.apply,
@@ -174,4 +180,74 @@ test("a replaced installer cannot let a late revision response prompt for the wr
   tab.registration.waiting = next;
   assert.equal(await tab.check(), "ready");
   assert.deepEqual(tab.prompts, [next]);
+});
+
+test("blocked site storage does not prevent startup in a non-installable tab", () => {
+  assert.equal(updatesInTab(null, { blockedStorage: true }), undefined);
+});
+
+test("focus retries a transient registration failure without another online event", async () => {
+  const tab = updatesInTab({}, { failFirst: true, online: true });
+  await new Promise(resolve => setImmediate(resolve));
+  tab.focus();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(tab.registrations(), 2);
+  tab.focus();
+  assert.equal(tab.registrations(), 2);
+});
+
+async function handoffDuringInspection(revision) {
+  const worker = waitingWorker("current");
+  const ready = Promise.withResolvers();
+  let reply;
+  worker.postMessage = ({ type }, ports) => {
+    if (type !== "GET_APP_REVISION") return;
+    reply = () => { ports[0].postMessage("current"); ports[0].close(); };
+    ready.resolve();
+  };
+  const tab = updatesInTab({}, { waiting: worker, revision });
+  const result = tab.check();
+  await ready.promise;
+  // Let both the foreground check and the manual check subscribe to the pending reply.
+  await new Promise(resolve => setImmediate(resolve));
+  tab.registration.waiting = null;
+  tab.registration.active = worker;
+  worker.setState("activated");
+  tab.activate(worker);
+  reply();
+  await result;
+  assert.deepEqual(tab.prompts, []);
+  return tab.reloads();
+}
+
+test("a handoff from another tab reloads only a different version while awaiting its revision", async () => {
+  assert.equal(await handoffDuringInspection("current"), 0);
+  assert.equal(await handoffDuringInspection("older"), 1);
+});
+
+test("a failed request to activate the already loaded revision can be retried", async () => {
+  const worker = waitingWorker("current");
+  const send = worker.postMessage;
+  let attempts = 0;
+  worker.postMessage = (data, ports) => {
+    if (data.type === "SKIP_WAITING" && ++attempts === 1) throw Error("not ready");
+    send(data, ports);
+  };
+  const tab = updatesInTab({}, { waiting: worker, revision: "current" });
+  await tab.check();
+  await tab.check();
+  assert.equal(attempts, 2);
+  assert.deepEqual(tab.prompts, []);
+});
+
+test("a manually requested update never prompts to apply a worker already activating", async () => {
+  const worker = waitingWorker("next");
+  const tab = updatesInTab({}, { waiting: worker, revision: "old" });
+  const result = tab.check();
+  // The waiting reference is still visible until the registration's next task.
+  await Promise.resolve();
+  worker.setState("activating");
+  tab.registration.active = worker;
+  assert.equal(await result, "applying");
+  assert.deepEqual(tab.prompts, []);
 });
