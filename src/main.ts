@@ -1109,6 +1109,30 @@ function detailControlKey(item: HTMLElement) {
     item.dataset.rating, item.getAttribute("popovertarget"), item.getAttribute("popovertargetaction")]);
 }
 
+// Leaflet owns the active dialog, its markers and keyboard focus. A status
+// change can update both sides of that panel without detaching the map.
+function refreshAroundDetailMap(main: HTMLElement, markup: string) {
+  const panel = main.querySelector<HTMLElement>("#detail-map");
+  const current = panel?.parentElement;
+  if (!panel || !current || current.parentElement !== main) return false;
+  const template = document.createElement("template");
+  template.innerHTML = markup;
+  const nextPanel = template.content.querySelector<HTMLElement>("#detail-map");
+  const next = nextPanel?.parentElement;
+  if (!nextPanel || !next || next.parentNode !== template.content) return false;
+  const replaceNeighbors = (anchor: Element, replacement: Element) => {
+    const nodes = [...replacement.parentNode!.childNodes];
+    const index = nodes.indexOf(replacement);
+    while (anchor.previousSibling) anchor.previousSibling.remove();
+    while (anchor.nextSibling) anchor.nextSibling.remove();
+    anchor.before(...nodes.slice(0, index));
+    anchor.after(...nodes.slice(index + 1));
+  };
+  replaceNeighbors(panel, nextPanel);
+  replaceNeighbors(current, next);
+  return true;
+}
+
 function updateDetail() {
   const venue = catalogue?.facilities.find(facility => facility.id === selectedFacility);
   const main = root.querySelector<HTMLElement>("#main");
@@ -1116,12 +1140,11 @@ function updateDetail() {
   syncVenueWarmup(venue);
   document.title = `${facilityPageTitle(venue.name, venue.municipality, locale)} · Voltura Swim`;
   updatePageMetadata(venue);
-  if (detailTab === "map" && map) {
-    renderDetailMap(venue);
-    if (main.querySelector(".map-surface.is-fullscreen[open]")) return;
-  }
+  const sameMap = detailTab === "map" && map && navigator.onLine &&
+    map.primarySectionId === detailMapSection(venue, selectedArea())?.id;
+  if (sameMap) renderDetailMap(venue);
   const markup = detailMarkup(venue);
-  if (markup === lastDetailMarkup) {
+  if (markup === lastDetailMarkup && !(detailTab === "map" && map && !sameMap)) {
     syncPhotoViewer(venue);
     return;
   }
@@ -1132,20 +1155,21 @@ function updateDetail() {
   const focus = focused instanceof HTMLElement && focused !== main && main.contains(focused) ? detailControlKey(focused) : undefined;
   const ratingOpen = main.querySelector("#pool-rating")?.matches(":popover-open");
   const before = scrollY;
-  const viewport = detailTab === "map" ? map?.viewport() : undefined;
-  if (detailTab === "map") {
+  const keptMap = sameMap && refreshAroundDetailMap(main, markup);
+  const viewport = detailTab === "map" && !keptMap ? map?.viewport() : undefined;
+  if (detailTab === "map" && !keptMap) {
     ++mapSequence;
     map?.destroy();
     map = undefined;
   }
-  main.innerHTML = markup;
+  if (!keptMap) main.innerHTML = markup;
   syncPhotoViewer(venue);
   if (ratingOpen) {
     const trigger = main.querySelector<HTMLButtonElement>(".rating-trigger");
     trigger?.focus({ preventScroll: true });
     main.querySelector<HTMLElement>("#pool-rating")?.showPopover({ source: trigger ?? undefined });
   }
-  if (detailTab === "map") renderDetailMap(venue, viewport);
+  if (detailTab === "map" && !keptMap) renderDetailMap(venue, viewport);
   main.querySelectorAll("details").forEach(item => {
     const open = oldDetails.get(detailControlKey(item));
     if (open !== undefined) item.open = open;
@@ -1157,7 +1181,7 @@ function updateDetail() {
       item.dispatchEvent(new Event("change", { bubbles: true }));
     }
   });
-  if (focus) {
+  if (focus && !focused?.isConnected) {
     const control = [...main.querySelectorAll<HTMLElement>("a, button, summary, select")].find(item => detailControlKey(item) === focus);
     const next = control?.matches('[data-rating="remove"][hidden]')
       ? main.querySelector<HTMLElement>(".rating-star") : control;
@@ -3528,16 +3552,19 @@ installTooltips();
 installMunicipalityHighlight(root);
 if (!isMarketChooser()) void observeLocationPermission();
 void loadCatalogue(false);
-window.setInterval(() => {
+// A suspended tab can skip many timer ticks. The same catalogue can have
+// different opening status, open-now matches or planning dates on return.
+function refreshClock() {
   if (document.visibilityState !== "visible" || isMarketChooser()) return;
   refreshRegionalGuide();
-  if (selectedFacility) {
-    if (detailTab === "map" && map) {
-      refreshGrantedLocation();
-      renderLocationResults();
-    } else updateDetail();
-  } else if (nearestCoverageArea()) refreshGrantedLocation();
-  else if (root.querySelector("#results") && !refreshGrantedLocation()) renderBackgroundResults();
+  if (selectedFacility) updateDetail();
+  else if (root.querySelector("#results")) renderBackgroundResults();
+}
+
+window.setInterval(() => {
+  if (document.visibilityState !== "visible" || isMarketChooser()) return;
+  refreshClock();
+  if (selectedFacility ? detailTab === "map" : nearestCoverageArea() || root.querySelector("#results")) refreshGrantedLocation();
   if (selectedFacility || popularDirectory() || popularCoverage()) void loadRatings();
 }, 60_000);
 window.setInterval(() => { if (document.visibilityState === "visible") void loadCatalogue(false); }, 5 * 60_000);
@@ -3546,7 +3573,11 @@ window.addEventListener("pagehide", () => {
   saveExpandedListPosition();
   stopLocationRefinement?.();
 });
-window.addEventListener("pageshow", event => { if (event.persisted) syncVenueWarmup(); });
+window.addEventListener("pageshow", event => {
+  if (!event.persisted) return;
+  syncVenueWarmup();
+  refreshClock();
+});
 document.addEventListener("visibilitychange", () => {
   syncVenueWarmup();
   if (document.visibilityState !== "visible") {
@@ -3554,7 +3585,7 @@ document.addEventListener("visibilitychange", () => {
     stopLocationRefinement?.();
     return;
   }
-  refreshRegionalGuide();
+  refreshClock();
   if (!isMarketChooser()) refreshGrantedLocation();
   void loadCatalogue(false);
 });

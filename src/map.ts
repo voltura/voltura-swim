@@ -471,6 +471,7 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
   control.onAdd = () => locateControl;
   control.addTo(map);
   return {
+    primarySectionId,
     update(results: DirectoryResult[], position: Point | undefined, positionLabel: string, link: (result: DirectoryResult, section: Section) => string, directions: string,
       describe: (result: DirectoryResult, section: Section) => MarkerStatus, locating = false, framingSections?: ReadonlySet<string>,
       displayName: (name: string) => string = name => name) {

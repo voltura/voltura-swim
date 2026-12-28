@@ -3349,3 +3349,106 @@ test("sharing a saved plan drops a withdrawn area but preserves working entrance
     assert.equal(shared.hash, "#notices");
   }
 });
+
+async function nearClosing(t) {
+  const page = await openPage(t);
+  await page.clock.setFixedTime(new Date("2026-12-07T15:35:00Z"));
+  await serveSearchFixture(page);
+  await openDirectory(page);
+  await page.locator("#filtered-cards .badge.open").first().waitFor();
+  return page;
+}
+
+test("a foreground directory rechecks closing times even when the pointer stays unchanged", async t => {
+  const page = await nearClosing(t);
+  const search = page.locator("#query");
+  await search.fill(poolName);
+  await page.clock.setFixedTime(new Date("2026-12-07T15:41:00Z"));
+  const current = page.waitForResponse(dataHost + "data/current.v1.json");
+  await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+  await current;
+  assert.equal(await page.locator("#filtered-cards .badge.open").count(), 0);
+  assert.equal(await page.locator("#filtered-cards .card").count(), 1);
+  assert.equal(await search.inputValue(), poolName);
+  assert.equal(await search.evaluate(element => element === document.activeElement), true);
+});
+
+test("a page restored from browser history cannot show an expired open-now match", async t => {
+  const page = await nearClosing(t);
+  await page.locator('[data-action="open-filter"]').click();
+  assert.equal(await page.locator("#filtered-cards .card").count(), 1);
+  await page.evaluate(() => dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true })));
+  await page.clock.setFixedTime(new Date("2026-12-07T15:41:00Z"));
+  await page.evaluate(() => dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })));
+  assert.equal(await page.locator("#filtered-cards .card").count(), 0);
+  assert.equal(await page.locator('[data-action="open-filter"]').getAttribute("aria-pressed"), "true");
+});
+
+test("a foreground planner rolls over at Stockholm midnight even without a new catalogue", async t => {
+  const page = await openPage(t);
+  await page.clock.setFixedTime(new Date("2026-12-07T22:10:00Z"));
+  await serveSearchFixture(page);
+  await openDirectory(page);
+  const plan = page.locator('[data-action="plan"]');
+  await plan.click();
+  const day = page.locator('[name="plan-date"]');
+  assert.equal(await day.inputValue(), "2026-12-07");
+  await page.clock.setFixedTime(new Date("2026-12-07T23:10:00Z"));
+  await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+  assert.equal(await plan.getAttribute("aria-expanded"), "false");
+  await plan.click();
+  assert.equal(await day.inputValue(), "2026-12-08");
+  assert.equal(await day.locator("option").first().getAttribute("value"), "2026-12-08");
+});
+
+test("an inline facility map updates the header when the swimming session ends", async t => {
+  const page = await openPage(t);
+  await page.clock.install({ time: new Date("2026-12-07T15:39:20Z") });
+  await serveSearchFixture(page);
+  await page.goto(origin + "/bad/" + poolId + "/");
+  await page.locator('[data-tab="map"]').click();
+  await page.locator("#detail-map .leaflet-container").waitFor();
+  const badge = page.locator(".detail-action .badge.open");
+  assert.equal(await badge.count(), 1);
+  await page.clock.fastForward(61_000);
+  assert.equal(await badge.count(), 0);
+  await page.locator("#detail-map .leaflet-container").waitFor();
+});
+
+test("a fullscreen facility map keeps focus and shows the latest opening on exit", async t => {
+  const page = await openPage(t);
+  await page.clock.install({ time: new Date("2026-12-07T15:39:20Z") });
+  await serveSearchFixture(page);
+  await page.goto(origin + "/bad/" + poolId + "/");
+  await page.locator('[data-tab="map"]').click();
+  const toggle = page.locator(".map-fullscreen-toggle");
+  await toggle.click();
+  const frame = page.locator("#map-surface");
+  await frame.evaluate(dialog => { window.initialDialog = dialog; });
+  assert.equal(await frame.evaluate(dialog => dialog.matches(":modal")), true);
+  await page.clock.fastForward(61_000);
+  assert.equal(await frame.evaluate(dialog => dialog === window.initialDialog && dialog.matches(":modal")), true);
+  await page.keyboard.press("Escape");
+  assert.equal(await toggle.evaluate(node => node === document.activeElement), true);
+  assert.equal(await page.locator(".detail-action .badge.open").count(), 0);
+});
+
+test("a facility map keeps its active control while a new catalogue changes an address", async t => {
+  const page = await openPage(t);
+  const old = await serveSearchFixture(page);
+  const fresh = JSON.parse(await readFile(catalogueFile, "utf8"));
+  const venue = fresh.facilities.find(entry => entry.id === poolId);
+  fresh.facilities = [{ ...venue, sections: [{ ...old, address: "East gate, number 18" }] }];
+  fresh.generatedAt = new Date(Date.parse(catalogue.generatedAt) + 60_000).toISOString();
+  const next = { ...catalogue, release: fresh.generatedAt.replace(/[-:.]/gu, ""), generatedAt: fresh.generatedAt, publishedAt: fresh.generatedAt };
+  await page.goto(origin + "/bad/" + poolId + "/");
+  await page.locator('[data-tab="map"]').click();
+  const control = page.locator(".map-fullscreen-toggle");
+  await control.focus();
+  await control.evaluate(node => { window.previousToggle = node; });
+  await page.route(dataHost + "data/current.v1.json", route => reply(route, next));
+  await page.route(dataHost + "data/releases/" + next.release + "/catalog.v1.json", route => reply(route, fresh));
+  await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+  await page.locator(".detail-identity").getByText("East gate, number 18").waitFor();
+  assert.equal(await control.evaluate(node => node === window.previousToggle && node === document.activeElement), true);
+});
