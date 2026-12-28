@@ -770,3 +770,61 @@ extension VisitorRegressionTests {
         XCTAssertEqual(allowed.today.map(\.end), [780])
     }
 }
+
+extension VisitorRegressionTests {
+    func testNativeFactsDialSwedishPhoneNumbers() throws {
+        for (original, international) in [
+            ("+46(0)18101660", "+4618101660"),
+            ("46 (0)303-72 68 00", "+46303726800"),
+            ("0046 278 621500", "+46278621500"),
+            ("08-123 456 78", "+46812345678"),
+            ("+46 8 123 456 78", "+46812345678")
+        ] {
+            let contact: Contact = try decode(["phone": original])
+            XCTAssertEqual(contact.phoneLinks.map(\.label), [original])
+            XCTAssertEqual(contact.phoneLinks.map { $0.url.absoluteString }, ["tel:" + international])
+        }
+    }
+
+    func testNativeFactsSeparateDesksHaveIndependentCalls() throws {
+        let contact: Contact = try decode(["phone": "Desk 08-123 456 78 / Spa +46(0)303 72 68 00; +, 23"])
+        XCTAssertEqual(contact.phoneLinks.map(\.label), ["Desk 08-123 456 78", "Spa +46(0)303 72 68 00"])
+        XCTAssertEqual(contact.phoneLinks.map { $0.url.absoluteString }, ["tel:+46812345678", "tel:+46303726800"])
+    }
+
+    func testNativeFactsShowActualRestrictionInsteadOfGenericBooking() throws {
+        let bookable = Interval(start: 450, end: 630, restricted: true, publicBookable: true)
+        for key in ["schoolClubOnly", "privateHire", "bookingRequired"] {
+            let item: PoolSection = try decode(section(["nonPublicAccess": key, "reservationOnly": true]))
+            XCTAssertEqual(item.accessLabel, key)
+            XCTAssertEqual(item.restrictionLabel(bookable), key == "bookingRequired" ? key : "limited")
+        }
+        let item: PoolSection = try decode(section())
+        XCTAssertNil(item.accessLabel)
+        XCTAssertNil(item.restrictionLabel(Interval(start: 450, end: 630)))
+    }
+
+    func testNativeFactsKeepIndependentSourcesAndMostRecentEffectiveTimes() throws {
+        let price = "https://example.org/admission", desk = "https://example.org/desk"
+        let water = "https://example.org/water", lanes = "https://example.org/lanes"
+        let hours = "https://example.org/swimming", sourceURL = "https://example.org/hours"
+        let item: PoolSection = try decode(section([
+            "sources": ["facts": source(stale), "hours": source()],
+            "contact": ["phone": "08 123 456", "phoneSource": desk, "source": sourceURL],
+            "pools": [["name": "Training", "temperatureSource": ["url": water, "checkedAt": stamp]]],
+            "schedules": [["url": lanes, "checkedAt": stamp]],
+            "hours": [programme([], ["source": ["url": hours, "checkedAt": stamp]])],
+            "admission": [["title": "Pass", "url": price, "checkedAt": stamp, "prices": ["50 kr"], "terms": []]],
+            "amenities": ["sauna": ["available": true, "source": ["url": price, "checkedAt": stale]]],
+            "notices": [["text": "No children", "url": price]]
+        ]))
+        let rows = item.orderedSources
+        XCTAssertEqual(rows.map(\.url).sorted(), [price, desk, water, lanes, hours, sourceURL].sorted())
+        XCTAssertEqual(rows.first(where: { $0.url == desk })?.checkedAt, "")
+        XCTAssertEqual(rows.first(where: { $0.url == price })?.displayAddress, "example.org/admission")
+        XCTAssertEqual(Set(rows.map(\.displayAddress)).count, rows.count)
+        for url in [price, water, lanes, hours, sourceURL] {
+            XCTAssertEqual(rows.first(where: { $0.url == url })?.checkedAt, stamp, url)
+        }
+    }
+}

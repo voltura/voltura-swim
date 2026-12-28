@@ -251,7 +251,9 @@ private struct FacilityHours: View {
         let title = planned ? t("plannedHours", ["day": activeDate]) : t("todayHours")
         let active = section.hours.filter { $0.applies(on: activeDate) || !(clock.hours($0, section: section, on: activeDate)?.isEmpty ?? true) }
         Section(section.displayName + " · " + title) {
-            if section.reservationOnly == true { Label(t("bookingRequired"), systemImage: "calendar") }
+            if let access = section.accessLabel {
+                Label(t(access), systemImage: access == "bookingRequired" ? "calendar" : "lock")
+            }
             if section.memberSwimming == true { Label(t("memberSwimming"), systemImage: "person.crop.circle.badge.checkmark") }
             if active.isEmpty { Text(t("unconfirmed")) }
             ForEach(Array(active.enumerated()), id: \.offset) { _, group in
@@ -305,7 +307,9 @@ private struct FacilityHours: View {
         let t = state.copy
         return VStack(alignment: .leading, spacing: 3) {
             Text(SwimTime.timeString(value.start) + "–" + SwimTime.timeString(value.end)).monospacedDigit()
-            if value.restricted == true { Text(t(value.generallyBookable ? "bookingRequired" : "limited")).font(.caption).foregroundStyle(.secondary) }
+            if let label = section.restrictionLabel(value) {
+                Text(t(label)).font(.caption).foregroundStyle(.secondary)
+            }
             if let note = value.note { Text(state.source(note, reviewedOnly: true)).font(.caption).foregroundStyle(.secondary) }
         }
     }
@@ -442,9 +446,8 @@ private struct FacilityFacts: View {
         if section.address != nil || section.contact != nil || section.website != nil {
             Section(t("contact")) {
                 if let address = section.address { Text(address) }
-                if let phone = section.contact?.phone {
-                    let digits = phone.filter { $0.isASCII && ($0.isNumber || $0 == "+") }
-                    if !digits.isEmpty, let url = URL(string: "tel:" + digits) { Link(phone, destination: url) }
+                ForEach(Array((section.contact?.phoneLinks ?? []).enumerated()), id: \.offset) { _, number in
+                    Link(number.label, destination: number.url)
                 }
                 if let email = section.contact?.email, let url = URL(string: "mailto:" + email) { Link(email, destination: url) }
                 if let facebook = section.contact?.facebook.flatMap(operatorURL) { Link("Facebook", destination: facebook) }
@@ -468,11 +471,11 @@ private struct FacilityFacts: View {
             }
         }
         Section(t("sources")) {
-            ForEach(orderedSources, id: \.url) { source in
+            ForEach(section.orderedSources, id: \.url) { source in
                 if let url = operatorURL(source.url) {
                     Link(destination: url) {
                         VStack(alignment: .leading) {
-                            Text(url.host() ?? t("website"))
+                            Text(source.displayAddress)
                             if let checked = catalogueTimestamp(source.checkedAt) {
                                 Text(t("checked", ["date": t.date(checked)])).font(.caption).foregroundStyle(.secondary)
                             }
@@ -481,11 +484,6 @@ private struct FacilityFacts: View {
                 }
             }
         }
-    }
-
-    private var orderedSources: [Source] {
-        var seen = Set<String>()
-        return section.sources.keys.sorted().compactMap { section.sources[$0] }.filter { seen.insert($0.url).inserted }
     }
 }
 
