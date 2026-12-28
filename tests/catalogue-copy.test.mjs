@@ -34,6 +34,25 @@ test("an ordinary caption cannot opt an admission condition into machine transla
 test("reviewed translations preserve named classes, numeric facts and supported languages", async () => {
   const localized = JSON.parse(await readFile(new URL("../data/catalogue-localized.json", import.meta.url)));
   const digits = s => (s.match(/[0-9]+/gu) ?? []).sort();
+  const swedishMonths = Array.from({ length: 12 }, (_, i) =>
+    new Intl.DateTimeFormat("sv", { month: "long", timeZone: "UTC" }).format(Date.UTC(2026, i, 1)));
+  function numericFacts(text, language) {
+    if (language !== "ja" && language !== "zh-TW") return digits(text);
+    // Keep day and month paired even when their written order changes.
+    const dated = text.replace(/\b(\d{1,2}) (\p{L}+)\b/gu, (phrase, day, month) => {
+      const index = swedishMonths.indexOf(month);
+      return index === -1 ? phrase : `${index + 1}月${day}日`;
+    });
+    const dates = [];
+    const other = dated.replace(/(\d{1,2})\s*月\s*(\d{1,2})\s*日/gu, (_, month, day) => {
+      dates.push([Number(month), Number(day)]);
+      return " ";
+    });
+    return { dates, other: digits(other) };
+  }
+  assert.deepEqual(numericFacts("29 december", "ja"), numericFacts("12月29日", "ja"));
+  assert.notDeepEqual(numericFacts("29 december", "zh-TW"), numericFacts("11 月 29 日", "zh-TW"));
+  assert.notDeepEqual(numericFacts("5 mars", "ja"), numericFacts("5月3日", "ja"));
   const normalized = new Map();
   for (const [source, translations] of Object.entries(localized)) {
     assert.ok(source.trim() && Object.keys(translations).length);
@@ -43,7 +62,7 @@ test("reviewed translations preserve named classes, numeric facts and supported 
         assert.equal(Object.keys(translations).length, 1);
       } else {
         assert.ok(Object.hasOwn(languages, language) && !["sv", "en"].includes(language), language);
-        assert.deepEqual(digits(translated), digits(source), source + " " + language);
+        assert.deepEqual(numericFacts(translated, language), numericFacts(source, language), source + " " + language);
       }
       assert.equal(translated.trim(), translated);
       assert.ok(translated.length);
