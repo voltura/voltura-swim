@@ -292,7 +292,8 @@ test("the HTML available before hydration keeps visit conditions, credits and pr
       week: [[{ start: 540, end: 765, restricted: true, publicBookable: true, note: "Motionssim" }], [], [], [], [], [], []] }],
     photos: [{ ...section().photos[0], caption: "Tornkällan på Villa Foresta, foto Chatarina Lundin" }],
   });
-  const forHire = section({ id: "hire", nonPublicAccess: "privateHire" });
+  const forHire = section({ id: "hire", nonPublicAccess: "privateHire", reservationOnly: true,
+    booking: [{ title: "Hire pool", url: "https://pool.example/hire" }] });
   const sole = section().hours[0];
   const bookable = section({ id: "slots", hours: [{ ...sole, bookingSlots: true }] });
   const second = section({ id: "contacts2", contact: { email: "outside@example.se" } });
@@ -353,7 +354,10 @@ test("the HTML available before hydration keeps visit conditions, credits and pr
     assert.match(en("td").text(), /Advance booking required/u);
   });
   await t.test("private hire is identified even when the ordinary times have no restriction flag", async () => {
-    assert.match(text(await page("hires")), /Private hire only/u);
+    const hire = await page("hires");
+    assert.match(text(hire), /Private hire only/u);
+    assert.doesNotMatch(text(hire), /Advance booking required/u);
+    assert.ok(hire('main a[href$="/hire"]').length);
   });
   const ld = $ => JSON.parse($('script[type="application/ld+json"]').first().text());
   await t.test("separate bookings do not advertise walk-in business hours", async () => {

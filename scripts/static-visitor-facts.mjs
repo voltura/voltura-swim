@@ -58,7 +58,7 @@ export function staticVisitorFacts(section, { locale, market, now, operator, hea
     const date = dayFormat(locale, market).format(new Date(source.checkedAt));
     return `${link} <small>${e(t("asOf", { date }))}</small>${source.scope ? `<p>${e(copy(source.scope))}</p>` : ""}${list(rows.map(e))}`;
   }));
-  const booking = section.reservationOnly && (!section.nonPublicAccess || section.nonPublicAccess === "bookingRequired")
+  const booking = section.reservationOnly
     ? distinct((section.booking ?? []).filter(({ url }) => operator !== "Medley" || url === section.sources.booking?.url)
       .map(({ url, title, label }) => sourceLink(url, copy(title || label || url)))) : [];
   return [

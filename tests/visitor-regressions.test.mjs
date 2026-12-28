@@ -199,7 +199,7 @@ test("published booking and schedule links using the legacy label field remain u
     schedules: [{ label: "Timetable", url: source.url + "lanes" }] });
   const page = detail(f);
   assert.equal(page('a[href$="/book"]').text(), "Reserve");
-  assert.equal(page('a[href$="/lanes"]').text(), "Timetable");
+  assert.equal(page('.schedule-source a[href$="/lanes"]').text(), "Timetable");
 });
 
 test("same-name static pool rows retain published limits and quantities", async () => {
@@ -929,4 +929,151 @@ test("a shared visit honors a selected basin length and minimum temperature", ()
     assert.equal(search(f, { plan: { date, minute: 600, ...chosen } }).length, 0);
   }
   assert.equal(search(f, { plan: { date, minute: 600, length: 25, temperature: 27 } }).length, 1);
+});
+
+test("each area has its own official timetable link when the pool uses different sources", () => {
+  const f = fixture();
+  f.sections.push(fixture({ id: "play", name: "Play", sources: {
+    hours: { ...source, url: source.url + "play" }, facts: source } }).sections[0]);
+  const page = detail(f);
+  assert.equal(page('[data-detail-section="play"] .hours-source a').attr("href"), source.url + "play");
+});
+
+test("dates for identical notices in two indoor areas are not combined under one heading", () => {
+  const event = { from: date, to: date, url: source.url, text: "Service" };
+  const f = fixture({ notices: [event] });
+  f.sections.push(fixture({ id: "play", name: "Play", notices: [{ ...event, to: addDays(date, 1) }] }).sections[0]);
+  const page = detail(f);
+  assert.deepEqual(page(".notice-group h2").map((_, el) => page(el).text()).get(), ["Main", "Play"]);
+  assert.equal(page(".notice-group").first().find("time").length, 1);
+  assert.match(page(".notice-preview").text(), /Main/u);
+});
+
+test("the contact for one section is identified even if the other has no contact details", () => {
+  const f = fixture({ contact: { phone: "08 555 55" } });
+  f.sections.push(fixture({ id: "play", name: "Play" }).sections[0]);
+  const page = detail(f);
+  assert.equal(page(".contact-section h3").text(), "Main");
+});
+
+test("the same phone repeated by one area cannot be attributed to both", () => {
+  const f = fixture({ contact: { phone: "08-555 55 / +46 8 555 55" } });
+  f.sections.push(fixture({ id: "play", name: "Play", contact: { email: "play@example.org" } }).sections[0]);
+  const page = detail(f);
+  assert.equal(page('a[href^="tel:"]').closest(".contact-section").find("h3").text(), "Main");
+  assert.equal(page('a[href^="tel:"]').length, 1);
+});
+
+test("documents with different legacy labels preserve their own date selector when details refresh", () => {
+  const file = { ...source, url: source.url + "lanes", from: date, to: date, windows: [
+    { date, start: 540, end: 600, publicLanes: 3, activities: [] }] };
+  const page = detail(fixture({ schedules: [{ ...file, label: "Short" }, { ...file, label: "Long" }] }));
+  assert.equal(new Set(page("details.schedule").map((_, el) => page(el).attr("data-disclosure")).get()).size, 2);
+});
+
+test("two dated issues of one lane document have independent disclosure state", () => {
+  const file = { ...source, title: "Lanes", url: source.url + "weekly", from: date, to: date, windows: [
+    { date, start: 540, end: 600, publicLanes: 3, activities: [] }] };
+  const page = detail(fixture({ schedules: [file, { ...file, to: addDays(date, 2) }] }));
+  assert.equal(new Set(page("details.schedule").map((_, el) => page(el).attr("data-disclosure")).get()).size, 2);
+});
+
+test("one-day PDF links never repeat the same date as a range", () => {
+  const file = { ...source, title: "Schema", url: source.url + "schedule.pdf", length: 25, from: date, to: date };
+  const page = detail(fixture({ schedules: [file] }));
+  assert.equal(page(".schedule-source a").text().match(/Dec 28, 2026/gu)?.length, 1);
+});
+
+test("a named lane document without a timestamp stays in sources without a fabricated date", () => {
+  const page = detail(fixture({ schedules: [{ title: "Short pool", url: source.url + "short" }] }));
+  const link = page('.sources a[href$="/short"]');
+  assert.equal(link.length, 1);
+  assert.equal(link.closest("li").find("small").length, 0);
+});
+
+test("weekly swim conditions include both current editions but not the retired one", () => {
+  const rule = (days, note) => hours(480, 900, { validFrom: addDays(date, -2), validTo: addDays(date, days), notes: [note] });
+  const page = detail(fixture({ hours: [rule(4, "Main rule"), rule(1, "Additional rule"), rule(-1, "Old")] }));
+  assert.deepEqual(page(".hours-group li").map((_, el) => page(el).text()).get(), ["Main rule", "Additional rule"]);
+});
+
+test("a verified bookable interval is labelled even outside the booking-only section header", () => {
+  const page = detail(fixture({ reservationOnly: true, hours: [checker([
+    { start: 540, end: 600, publicBookable: true, restricted: true },
+    { start: 610, end: 700, restricted: true, note: "Swim team" }])] }));
+  assert.match(page(".hours-grid .is-today dd").text(), /Booking required/u);
+  assert.match(page(".hours-grid .is-today dd").text(), /Swim team/u);
+});
+
+test("a multi-day schedule change includes the holiday in its middle", () => {
+  const page = detail(fixture({ holidays: ["nyårsdagen"], exceptions: [
+    { kind: "swim", from: "2026-12-31", to: "2027-01-02", intervals: [{ start: 600, end: 740 }] }] }));
+  const row = page(".holiday dt").filter((_, el) => /Jan 1, 2027/u.test(page(el).text()));
+  assert.equal(row.length, 1);
+  assert.match(row.next().text(), /10:00–12:20/u);
+});
+
+test("a zero closing cap is a full-day closure", () => {
+  const page = detail(fixture({ holidays: [{ name: "nyårsdagen", kind: "cap", end: 0 }] }));
+  assert.equal(page(".holiday dd").first().text(), "Closed");
+});
+
+test("the holiday summary cannot simultaneously promise regular hours and closure", () => {
+  const page = detail(fixture({ holidays: [{ name: "nyårsdagen", kind: "regular" }, "Nyårsdagen"] }));
+  const rows = page(".holiday dt").filter((_, el) => /Jan 1, 2027/u.test(page(el).text()));
+  assert.equal(rows.length, 1);
+  assert.equal(rows.next().text(), "Closed");
+});
+
+test("a public area with missing hours cannot borrow a private programme for its status", async () => {
+  const { statusTimetables, detailedTimetable } = await import("../src/status-timetable.ts");
+  const f = fixture({ hours: [] });
+  f.sections.push(fixture({ id: "hire", nonPublicAccess: "privateHire" }).sections[0]);
+  assert.deepEqual(statusTimetables(f, f.sections, ctx.now, true), []);
+  assert.equal(detailedTimetable(f, f.sections, ctx.now, true), undefined);
+});
+
+
+test("a future date cannot promote a restricted basin or one without a matching basin", async () => {
+  const { poolAccessSummary } = await import("../src/status-timetable.ts");
+  for (const poolName of ["Members", "Unlisted"]) {
+    const f = fixture({ hours: [hours(540, 780, { validFrom: addDays(date, 1), poolName })],
+      pools: [{ name: "Members", restricted: true }] });
+    assert.equal(poolAccessSummary(f, f.sections, ctx.now, true), undefined);
+  }
+});
+
+test("qualified future sessions do not appear in the unqualified next-swim badge", async () => {
+  const { poolAccessSummary } = await import("../src/status-timetable.ts");
+  const f = fixture({ hours: [hours(540, 780, { validFrom: addDays(date, 1),
+    week: Array.from({ length: 7 }, () => [{ start: 540, end: 780, note: "Hotel guests only" }]) })] });
+  assert.equal(poolAccessSummary(f, f.sections, ctx.now, true), undefined);
+});
+
+test("a later future edition cannot borrow an exception from an expired edition without a current check", async () => {
+  const { poolAccessSummary } = await import("../src/status-timetable.ts");
+  const then = addDays(date, 1);
+  const old = hours(540, 780, { validFrom: addDays(date, -7), validTo: date });
+  const upcoming = { ...old, validFrom: then, validTo: addDays(date, 7), source: { ...source, checkedAt: "" } };
+  const f = fixture({ hours: [old, upcoming], exceptions: [{ from: then, to: then, intervals: [{ start: 560, end: 660 }] }] });
+  assert.equal(poolAccessSummary(f, f.sections, ctx.now, true), undefined);
+});
+
+test("future badges recognise the same Nordic qualification words as current timetable summaries", async () => {
+  const { poolAccessSummary } = await import("../src/status-timetable.ts");
+  for (const label of ["Kun 18+", "Vain naisille", "Bare voksne", "Forening"]) {
+    const f = fixture({ hours: [hours(540, 780, { validFrom: addDays(date, 1), label })] });
+    assert.equal(poolAccessSummary(f, f.sections, ctx.now, true), undefined, label);
+  }
+});
+
+test("family swim notes and multiple usable pools do not suppress a published date", async () => {
+  const { poolAccessSummary } = await import("../src/status-timetable.ts");
+  const tomorrow = addDays(date, 1);
+  for (const note of ["Familjebad och en bana för motionssim", "Morgenbad", "Endast motionssim", "Skollov", "Kun banesvømning"]) {
+    const f = fixture({ hours: [hours(540, 780, { validFrom: tomorrow, poolKind: "leisure",
+      week: Array.from({ length: 7 }, () => [{ start: 540, end: 780, note }]) })],
+      pools: [{ name: "Lap", kind: "lap", quantity: 2, length: 25 }] });
+    assert.deepEqual(poolAccessSummary(f, f.sections, ctx.now, true), { kind: "publishedFutureSwim", date: tomorrow, start: 540 });
+  }
 });

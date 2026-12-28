@@ -124,11 +124,24 @@ function holidayKey(name: string) {
 
 export function upcomingHolidays(rules: HolidayRule[], date: string) {
   const year = Number(date.slice(0, 4));
-  return [year, year + 1].flatMap(value => {
+  const byDate = new Map<string, HolidayRule & { date: string }>();
+  for (const value of [year, year + 1]) {
     const dates = holidayDates(value);
-    return normalizeHolidayRules(rules).map(rule => ({ ...rule, date: dates[holidayKey(rule.name)] }))
-      .filter(rule => rule.date && rule.date >= date);
-  }).sort((a, b) => a.date.localeCompare(b.date));
+    for (const rule of normalizeHolidayRules(rules)) {
+      const day = dates[holidayKey(rule.name)];
+      if (typeof day !== "string" || day < date) continue;
+      const previous = byDate.get(day);
+      if (previous?.kind === "closed" || previous && rule.kind === "regular") continue;
+      // The summary must reflect the same intersection as the timetable.
+      if (rule.kind === "cap") {
+        const start = Math.max(previous?.start ?? 0, rule.start ?? 0);
+        const end = Math.min(previous?.end ?? 1440, rule.end ?? 1440);
+        byDate.set(day, start >= end ? { name: rule.name, date: day, kind: "closed" }
+          : { ...rule, date: day, end, ...(previous?.start !== undefined || rule.start !== undefined ? { start } : {}) });
+      } else byDate.set(day, { ...rule, date: day });
+    }
+  }
+  return [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));
 }
 
 // Directory rendering evaluates many schedules against the same few dates.
