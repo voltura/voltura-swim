@@ -2493,3 +2493,97 @@ test("active settings return keyboard focus to the trigger after a network chang
   await page.locator("#dialog").waitFor({ state: "hidden" });
   assert.equal(await button.evaluate(el => el === document.activeElement), true);
 });
+
+test("restoring filters keeps the search when the planner date cannot be parsed", async t => {
+  const page = await openPage(t, { ...devices["iPhone 13"] });
+  await page.clock.setFixedTime(new Date("2026-12-28T09:30:00Z"));
+  await page.addInitScript(() => sessionStorage.setItem("voltura-swim-directory-filters", JSON.stringify({
+    query: "Eriksdalsbadet", plan: { date: "2027-01-00", minute: 660 },
+  })));
+  await openDirectory(page);
+  assert.equal(await page.locator("#query").inputValue(), poolName);
+  assert.equal(await page.locator('[data-action="plan"]').getAttribute("aria-expanded"), "false");
+});
+
+test("paging options return to the opener after a favorites refresh", async t => {
+  const page = await openPage(t);
+  await openDirectory(page);
+  const other = await page.context().newPage();
+  await other.goto(origin + "/?choose=1");
+  await page.locator("#more-results-toggle").click();
+  await page.locator('#more-results-menu [role="menuitem"]').waitFor();
+  await other.evaluate(id => localStorage.setItem("voltura-swim-favorites", JSON.stringify([id])), poolId);
+  await page.locator(".favorites").waitFor();
+  assert.equal(await page.evaluate(() => document.activeElement.id), "more-results-toggle");
+});
+
+test("paging options stay by their toggle while it is still on screen", async t => {
+  const page = await openPage(t);
+  await openDirectory(page);
+  const toggle = page.locator("#more-results-toggle");
+  await toggle.click();
+  const menu = page.locator("#more-results-menu");
+  await menu.waitFor();
+  await page.evaluate(() => {
+    const top = document.getElementById("more-results-toggle").getBoundingClientRect().top;
+    scrollBy({ top: Math.max(-180, top - innerHeight + 92), behavior: "instant" });
+    return new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+  });
+  const button = await toggle.boundingBox();
+  const box = await menu.boundingBox();
+  assert.ok(button && box && Math.min(Math.abs(box.y - button.y - button.height), Math.abs(button.y - box.y - box.height)) <= 10,
+    JSON.stringify({ button, box }));
+});
+
+async function startPinDrag(t) {
+  const { page, ids } = await favoritesPage(t);
+  const grip = page.locator(`#favorite-cards [data-facility="${ids[0]}"] .favorite-grip`);
+  await grip.focus();
+  await grip.evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }));
+  const box = await grip.boundingBox();
+  const x = box.x + box.width / 2;
+  const y = box.y + box.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  const row = await page.locator("#favorite-cards .card").first().boundingBox();
+  return { page, ids, grip, x, y: y + row.height + 5 };
+}
+
+test("pin drag Escape restores focus as well as order", async t => {
+  const { page, grip, ids, x, y } = await startPinDrag(t);
+  await page.mouse.move(x, y);
+  assert.ok(await page.locator(".favorite-drag-ghost").isVisible());
+  await page.keyboard.press("Escape");
+  await page.mouse.up();
+  assert.deepEqual(await page.locator("#favorite-cards > .card").evaluateAll(nodes => nodes.map(n => n.dataset.facility)), ids);
+  assert.equal(await grip.evaluate(el => document.activeElement === el), true);
+});
+
+test("pin drag cannot be committed by arrow keys during a pointer gesture", async t => {
+  const { page, ids } = await startPinDrag(t);
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Escape");
+  await page.mouse.up();
+  assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem("voltura-swim-favorites"))), ids);
+});
+
+test("pin drag cancels if the release is outside after the last in-list move", async t => {
+  const { page, ids, x, y } = await startPinDrag(t);
+  await page.mouse.move(x, y);
+  assert.ok(await page.locator(".favorite-drag-ghost").isVisible());
+  await page.evaluate(() => window.dispatchEvent(new PointerEvent("pointerup", {
+    pointerId: 1, pointerType: "mouse", clientX: -50, clientY: 0,
+  })));
+  await page.mouse.up();
+  assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem("voltura-swim-favorites"))), ids);
+});
+
+
+test("pin drag takes its destination from the release and persists it", async t => {
+  const { page, ids, x, y } = await startPinDrag(t);
+  await page.mouse.move(x, y);
+  await page.mouse.up();
+  const expected = [ids[1], ids[0], ...ids.slice(2)];
+  assert.deepEqual(await page.locator("#favorite-cards > .card").evaluateAll(nodes => nodes.map(n => n.dataset.facility)), expected);
+  assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem("voltura-swim-favorites"))), expected);
+});

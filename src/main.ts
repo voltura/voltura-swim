@@ -344,8 +344,8 @@ function restoreDirectoryState(): { filters: Filters; sortPreference?: Sort } {
       operator: typeof saved.operator === "string" ? saved.operator : defaults.operator,
       radius: !defaults.county ? radiusOptions.find(radius => radius === saved.radius) ?? defaults.radius : defaults.radius,
       exclude: typeof saved.exclude === "string" ? saved.exclude : undefined,
-      plan: !open && plan && /^\d{4}-\d{2}-\d{2}$/u.test(plan.date) && plan.date >= today && plan.date <= addDays(today, planDateCount - 1)
-        && addDays(plan.date, 0) === plan.date && Number.isInteger(plan.minute) && plan.minute >= 0 && plan.minute < 1440
+      plan: !open && typeof plan?.date === "string" && /^\d{4}-\d{2}-\d{2}$/u.test(plan.date) && plan.date >= today && plan.date <= addDays(today, planDateCount - 1)
+        && Number.isFinite(Date.parse(plan.date)) && addDays(plan.date, 0) === plan.date && Number.isInteger(plan.minute) && plan.minute >= 0 && plan.minute < 1440
         && Math.floor(plan.minute / 60) !== skippedHour(plan.date)
         ? { date: plan.date, minute: plan.minute, ...(duration && { duration }) } : undefined,
     } satisfies Filters;
@@ -636,7 +636,10 @@ function scheduleScrollUpdate() {
         if (restore) trigger?.focus({ preventScroll: true });
       } else {
         const box = menu.getBoundingClientRect();
-        if (box.right > innerWidth || box.bottom > innerHeight) showResultsMenu(trigger);
+        if (box.right > innerWidth || box.bottom > innerHeight
+          || Math.abs(rect.top - Number(menu.dataset.triggerY)) > 1 || Math.abs(rect.right - Number(menu.dataset.triggerX)) > 1) {
+          showResultsMenu(trigger);
+        }
       }
     }
     const floating = root.querySelector("#floating-back-to-top");
@@ -1583,7 +1586,9 @@ function renderResults(listPosition = view === "list" ? expandedListPosition() :
     const focusFavorite = focused?.matches(".favorite-button");
     const focusGrip = focused?.matches(".favorite-grip");
     const focusOperator = focused?.matches(".operator-filter");
-    const pagingAction = focused?.matches(".more-results button") ? focused.dataset.action : undefined;
+    const menuOpener = focused?.closest<HTMLElement>("#more-results-menu")?.dataset.trigger;
+    const pagingAction = menuOpener ? document.getElementById(menuOpener)?.dataset.action
+      : focused?.matches(".more-results button") ? focused.dataset.action : undefined;
     const recoveryFocus = focused?.dataset.recoveryFocus;
     const resultNavigation = focused?.matches('[data-action="toggle-favorites"], [data-action="jump-to-results"], #matching-results-heading') ? focused : undefined;
     const cardClass = settings.compact ? "cards compact-list" : "cards";
@@ -2625,7 +2630,10 @@ function showResultsMenu(trigger: HTMLElement, point?: { x: number; y: number })
   const menu = group?.querySelector<HTMLElement>("#more-results-menu");
   if (!group?.querySelector("#more-results-toggle:enabled") || !menu) return false;
   const anchor = group.getBoundingClientRect();
+  const triggerBox = trigger.getBoundingClientRect();
   menu.dataset.trigger = trigger.id;
+  menu.dataset.triggerY = String(triggerBox.top);
+  menu.dataset.triggerX = String(triggerBox.right);
   menu.hidden = false;
   root.querySelector("#more-results-toggle")?.setAttribute("aria-expanded", "true");
   const { clientWidth, clientHeight } = document.documentElement;

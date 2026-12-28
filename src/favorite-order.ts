@@ -10,6 +10,7 @@ type Drag = {
   rect: DOMRect;
   centers: number[];
   ghost?: HTMLElement;
+  focus?: HTMLElement;
   frame?: number;
 };
 
@@ -33,8 +34,11 @@ export function bindFavoriteReorder(list: HTMLElement, changed: (ids: string[]) 
     const bounds = list.getBoundingClientRect();
     const inside = current.x >= bounds.left - 16 && current.x <= bounds.right + 16
       && current.y >= bounds.top - 16 && current.y <= bounds.bottom + 16;
-    if (commit && inside && current.origin !== current.destination) changed(ids(cards()));
-    else list.append(...current.cards);
+    const moved = current.origin !== current.destination;
+    const save = commit && inside && moved;
+    if (moved && !save) list.insertBefore(current.card, current.cards[current.origin + 1] ?? null);
+    if (document.activeElement === document.body) current.focus?.focus({ preventScroll: true });
+    if (save) changed(ids(cards()));
   }
 
   function place(current: Drag) {
@@ -45,6 +49,9 @@ export function bindFavoriteReorder(list: HTMLElement, changed: (ids: string[]) 
     const destination = centers.reduce((nearest, value, index) =>
       Math.abs(value - center) < Math.abs(centers[nearest] - center) ? index : nearest, current.destination);
     if (destination === current.destination) return;
+    if (document.activeElement instanceof HTMLElement && card.contains(document.activeElement)) {
+      current.focus = document.activeElement;
+    }
     current.destination = destination;
     const other = cards().filter(item => item !== card);
     list.insertBefore(card, other[destination] ?? null);
@@ -109,7 +116,13 @@ export function bindFavoriteReorder(list: HTMLElement, changed: (ids: string[]) 
     listeners = new AbortController();
     const options = { signal: listeners.signal };
     window.addEventListener("pointermove", move, { ...options, passive: false });
-    window.addEventListener("pointerup", event => { if (drag?.pointer === event.pointerId) finish(true); }, options);
+    window.addEventListener("pointerup", event => {
+      if (drag?.pointer !== event.pointerId) return;
+      drag.x = event.clientX;
+      drag.y = event.clientY;
+      place(drag);
+      finish(true);
+    }, options);
     window.addEventListener("pointercancel", event => { if (drag?.pointer === event.pointerId) finish(); }, options);
     window.addEventListener("blur", () => finish(), options);
     window.addEventListener("keydown", event => {
@@ -125,6 +138,7 @@ export function bindFavoriteReorder(list: HTMLElement, changed: (ids: string[]) 
     const card = handle?.closest<HTMLElement>("[data-facility]");
     if (!card || !["ArrowUp", "ArrowDown"].includes(event.key) || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     event.preventDefault();
+    if (drag) return;
     const items = cards();
     const from = items.indexOf(card);
     const to = from + (event.key === "ArrowUp" ? -1 : 1);
