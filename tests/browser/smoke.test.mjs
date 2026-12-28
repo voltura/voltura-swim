@@ -2929,3 +2929,36 @@ test("a delayed tooltip checks refreshed or removed text and preserves existing 
   assert.deepEqual({ refreshed, cleared: await box.allTextContents() }, { refreshed: ["Updated label"], cleared: [] });
   assert.equal(await control.getAttribute("aria-describedby"), "existing");
 });
+
+test("a catalogue coordinate correction keeps the only result in the map", async t => {
+  const singleVenue = location => data => {
+    const venue = data.facilities.find(item => item.id === poolId);
+    return [{ ...venue, sections: [{ ...venue.sections[0], location }] }];
+  };
+  const { page, publish } = await changingCoverage(t, "/map/", singleVenue([59.31, 18.07]));
+  const marker = page.locator(".pool-marker");
+  await marker.waitFor();
+  const placement = () => marker.evaluate(node => {
+    const pin = node.getBoundingClientRect();
+    const map = node.closest(".leaflet-container").getBoundingClientRect();
+    return pin.bottom > map.top && pin.top < map.bottom && pin.right > map.left && pin.left < map.right;
+  });
+  assert.equal(await placement(), true);
+  await publish(singleVenue([59.48, 18.26]));
+  assert.equal(await placement(), true);
+});
+
+test("a late map location result leaves keyboard focus in the search box", async t => {
+  const page = await openPage(t);
+  await page.addInitScript(holdLocation);
+  await serveSearchFixture(page);
+  await page.goto(origin + "/map/");
+  const button = page.locator(".map-location-toggle");
+  const field = page.locator("#query");
+  await button.press("Enter");
+  await page.waitForFunction(() => window.returnPosition);
+  await field.focus();
+  await page.evaluate(() => window.returnPosition());
+  await page.locator(".user-location-marker").waitFor();
+  assert.ok(await field.evaluate(el => document.activeElement === el));
+});

@@ -400,7 +400,7 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
   let primaryPulseStartedAt: number | undefined;
   let primaryPinObserver: IntersectionObserver | undefined;
   let userLocation: L.Marker | undefined;
-  let lastFramingIds = "";
+  let lastFramingKey = "";
   let openingZoom: number | undefined;
   let markerSignature = "";
   const locateControl = document.createElement("div");
@@ -444,10 +444,12 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
     const restoreFocus = document.activeElement === locate;
     const showLocation = (found: boolean) => {
       if (!locateControl.isConnected) return;
+      // The control can lose focus when disabled during acquisition.
+      const returnFocus = restoreFocus && (document.activeElement === locate || document.activeElement === document.body);
       if (!found || !userLocation) {
         updateLocationStatus(locateMessage, controls.locateError, "warning");
         locateMessage.hidden = false;
-        if (restoreFocus) locate.focus({ preventScroll: true });
+        if (returnFocus) locate.focus({ preventScroll: true });
         return;
       }
       const pool = primarySectionId && markerBySection.get(primarySectionId)?.point;
@@ -456,7 +458,7 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
       } else {
         map.setView(userLocation.getLatLng(), Math.max(map.getZoom(), 12), { animate: false });
       }
-      if (restoreFocus) userLocation.getElement()?.focus({ preventScroll: true });
+      if (returnFocus) userLocation.getElement()?.focus({ preventScroll: true });
     };
     if (userLocation) showLocation(true);
     else {
@@ -501,9 +503,9 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
         return [{ facility, section: { ...section, name }, location, status, detailUrl, payload }];
       })).sort((a, b) => a.section.id.localeCompare(b.section.id));
       const framing = framingSections ? items.filter(item => framingSections.has(item.section.id)) : items;
-      const framingIds = framing.map(item => item.section.id).join("|");
+      const framingKey = JSON.stringify(framing.map(item => [item.section.id, item.location]));
       const signature = JSON.stringify(items.map(item => item.payload));
-      if (signature === markerSignature && framingIds === lastFramingIds && (primarySectionId || !positionChanged)) return;
+      if (signature === markerSignature && framingKey === lastFramingKey && (primarySectionId || !positionChanged)) return;
       markerSignature = signature;
       const visibleIds = new Set(items.map(item => item.section.id));
       for (const [id, { point }] of markerBySection) {
@@ -543,7 +545,7 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
       }
       const bounds = L.latLngBounds(framing.map(item => item.location));
       if (!primarySectionId && position && (!bounds.isValid() || bounds.pad(0.35).contains(position))) bounds.extend(position);
-      const needsFit = (framingIds !== lastFramingIds || !primarySectionId && positionChanged) && bounds.isValid();
+      const needsFit = (framingKey !== lastFramingKey || !primarySectionId && positionChanged) && bounds.isValid();
       if (primarySectionId && needsFit) {
         openingZoom = Math.min(maxFitZoom, map.getBoundsZoom(bounds, false, fitPadding.multiplyBy(2)));
       }
@@ -553,7 +555,7 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
         clusters.update(otherPins, openingZoom);
       }
       if (needsFit) fit(bounds);
-      lastFramingIds = framingIds;
+      lastFramingKey = framingKey;
       if (primarySectionId && !clusters) syncDetailMarkers();
     },
     revealOnPage() {
