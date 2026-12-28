@@ -1248,3 +1248,76 @@ extension VisitorRegressionTests {
                        .center(first.point, meters: 3_000))
     }
 }
+
+extension VisitorRegressionTests {
+    func testNativeVisitKeepsTheWholeLastDayAcrossBothClockChanges() throws {
+        for first in ["2026-03-01", "2026-10-01", "2026-12-28"] {
+            let start = try XCTUnwrap(catalogueTimestamp(first + "T12:00:00Z"))
+            let bounds = SwimPlan.dateRange(at: start)
+            let last = SwimTime(date: SwimTime.addDays(31, to: first), minute: 1439)
+            XCTAssertEqual(SwimTime(bounds.upperBound), last)
+            XCTAssertEqual(SwimTime(bounds.lowerBound), SwimTime(date: first, minute: 0))
+            XCTAssertNotNil(SwimPlan(time: last).active(at: start))
+            XCTAssertNil(SwimPlan(time: .init(date: SwimTime.addDays(32, to: first), minute: 0)).active(at: start))
+            XCTAssertNil(SwimPlan(time: .init(date: SwimTime.addDays(-1, to: first), minute: 1439)).active(at: start))
+        }
+        let spring = try XCTUnwrap(catalogueTimestamp("2026-03-01T10:00:00Z"))
+        XCTAssertNil(SwimPlan(time: .init(date: "2026-03-29", minute: 150)).active(at: spring))
+    }
+
+    func testNativeVisitEditingPreservesSharedProgrammeAndBasin() {
+        let plan = SwimPlan(time: clock.today, duration: 30, length: 25, temperature: 28, programme: "Lap")
+        let updated = plan.rescheduled(to: now.addingTimeInterval(900), duration: 45)
+        XCTAssertEqual(updated, SwimPlan(time: .init(date: date, minute: 615), duration: 45,
+                                        length: 25, temperature: 28, programme: "Lap"))
+        var filters = DirectoryFilters()
+        filters.plan = updated
+        filters.temperature = 30
+        filters.applyPoolFilters(at: now)
+        XCTAssertEqual(filters.plan, SwimPlan(time: updated.time, duration: 45, temperature: 30, programme: "Lap"))
+        filters.applyPoolFilters(at: now.addingTimeInterval(86_400))
+        XCTAssertNil(filters.plan)
+    }
+
+    func testNativeVisitFutureSwimDoesNotChangeLiveOpeningOrHoliday() throws {
+        let pool: Facility = try decode(venue([section(["hours": [programme([slot(675, 900)])]])]))
+        let plan = SwimPlan(time: .init(date: "2027-01-04", minute: 700))
+        let visit = FacilityVisit(facility: pool, sections: pool.sections, plan: plan, now: now, online: true)
+        XCTAssertEqual(visit.activeDate, "2027-01-04")
+        XCTAssertEqual(visit.clock.availability(pool.sections, at: plan.time).kind, .open)
+        XCTAssertEqual(visit.status.kind, .opens)
+        XCTAssertEqual(visit.status.start, 675)
+        let expired = FacilityVisit(facility: pool, sections: pool.sections,
+                                    plan: .init(time: .init(date: "2026-12-27", minute: 700)), now: now, online: true)
+        XCTAssertNil(expired.plan)
+        XCTAssertEqual(expired.activeDate, date)
+    }
+
+    func testNativeVisitSeparatesBookingUnknownAndScheduleMismatch() throws {
+        let geography: Geography = try decode(["municipalities": [["0180", "Stockholm"]], "counties": [["01", "Stockholm"]]])
+        func result(_ row: Fields = [:], online: Bool = true, length: Double? = nil, duration: Int? = nil) throws -> PlanAssessment {
+            let pool: Facility = try decode(venue([section(row)]))
+            return PlanAssessment.assess(.init(time: clock.today, duration: duration, length: length), at: pool,
+                                         sections: pool.sections, geography: geography, now: now, online: online)
+        }
+        guard case .matches = try result() else { return XCTFail("Expected a swim window") }
+        guard case .unconfirmed = try result(online: false) else { return XCTFail("Offline schedule") }
+        guard case .unconfirmed = try result(["sources": ["hours": source(stale)]]) else { return XCTFail("Expired evidence") }
+        guard case .noMatchingPool = try result(length: 50) else { return XCTFail("No long course pool") }
+        let reserved = programme([slot(540, 660, ["restricted": true, "publicBookable": true])])
+        guard case .booking = try result(["reservationOnly": true, "hours": [reserved]]) else { return XCTFail("Booking required") }
+        let short = programme([slot(590, 615)])
+        guard case .unavailable = try result(["hours": [short]], duration: 45) else { return XCTFail("Not enough time") }
+    }
+
+    func testNativeVisitLaneCountsBelongToTheirOwnAreaAndLength() throws {
+        let other = section(["id": "second", "address": "Street 1", "schedules": [lanes(3, 590, 660)]])
+        let first = section(["schedules": [lanes(1, 590, 660), lanes(5, 590, 660, length: 50)],
+                             "pools": [["name": "A", "kind": "lap", "length": 25], ["name": "B", "kind": "lap", "length": 50]]])
+        let result = try XCTUnwrap(search(venue([first, other])) { $0.plan = .init(time: clock.today, duration: 30) }.first)
+        XCTAssertEqual(result.laneInfo.map(\.count), [3])
+        XCTAssertEqual(result.planMatches["second"]?.lanes.map(\.count), [3])
+        XCTAssertEqual(result.planMatches["main"]?.lanes.map(\.count), [1, 5])
+        XCTAssertEqual(result.planMatches["main"]?.lanes.map(\.length), [25, 50])
+    }
+}

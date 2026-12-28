@@ -106,6 +106,9 @@ struct DirectoryScreen: View {
                 ReportScreen(report: .init(type: .missing, municipality: reportMunicipality))
             }
         }
+        .onChange(of: request.minute.date, initial: true) {
+            if let plan = filters.plan, plan.active(at: state.now) == nil { filters.plan = nil }
+        }
         .onChange(of: location.point) {
             if location.point == nil {
                 resetDistanceFilters()

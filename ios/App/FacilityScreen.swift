@@ -26,9 +26,10 @@ struct FacilityScreen: View {
         let t = state.copy
         if let facility = state.facilitiesByID[route.id] {
             let sections = area.flatMap { selected in facility.sections.first { $0.id == selected }.map { [$0] } } ?? facility.sections
-            let activeDate = plan?.time.date ?? SwimTime(state.now).date
-            let clock = ScheduleClock(now: state.now, online: state.online, for: activeDate)
-            let availability = clock.availability(sections, at: plan?.time, upcoming: facility.upcoming == true)
+            let visit = FacilityVisit(facility: facility, sections: sections, plan: self.plan, now: state.now, online: state.online)
+            let plan = visit.plan
+            let activeDate = visit.activeDate
+            let clock = visit.clock
             let share = FacilityRoute(id: facility.id, area: area, plan: plan, swedish: t.localeID == "sv")
             List {
                 Section {
@@ -36,7 +37,7 @@ struct FacilityScreen: View {
                         Text(facility.name).font(.largeTitle.bold()).accessibilityAddTraits(.isHeader)
                         Text([facility.municipality, facility.operatorName, facility.hotel].compactMap { $0 }.joined(separator: " · "))
                             .foregroundStyle(.secondary)
-                        if facility.upcoming != true { StatusLabel(status: availability) }
+                        if facility.upcoming != true { StatusLabel(status: visit.status) }
                         if facility.upcoming == true { Label(t("comingSoon"), systemImage: "calendar.badge.clock") }
                         if facility.sections.count > 1 {
                             Picker(t("section"), selection: $area) {
@@ -53,6 +54,9 @@ struct FacilityScreen: View {
                     }
                     if let plan {
                         Text(plan.time.date + " · " + SwimTime.timeString(plan.time.minute)).font(.subheadline.monospacedDigit())
+                        if let duration = plan.duration {
+                            LabeledContent(t("timeToSwim"), value: t.number(duration) + " min")
+                        }
                         planSummary(facility: facility, sections: sections, plan: plan)
                     }
                 }
@@ -94,7 +98,7 @@ struct FacilityScreen: View {
                 case .correction:
                     ReportScreen(report: .init(type: .correction, name: facility.name, municipality: facility.municipality))
                 case .planner:
-                    PlannerScreen(plan: plan) { plan = $0 }
+                    PlannerScreen(plan: plan) { self.plan = $0 }
                 case .directions:
                     DirectionsScreen(sections: sections, mode: state.preferences.travelMode ?? .routeDefault)
                 case .photos:
@@ -114,10 +118,9 @@ struct FacilityScreen: View {
     private func planSummary(facility: Facility, sections: [PoolSection], plan: SwimPlan) -> some View {
         let t = state.copy
         if let geography = state.geography {
-            let ids = Set(sections.map(\.id))
-            let result = SwimDirectory.search([facility], geography: geography, filters: planFilter(plan), sort: .availability,
-                                              location: nil, now: state.now, online: state.online, includeSection: { ids.contains($0.id) }).first
-            if let result {
+            switch PlanAssessment.assess(plan, at: facility, sections: sections, geography: geography,
+                                         now: state.now, online: state.online) {
+            case .matches(let result):
                 ForEach(result.sections) { section in
                     if let match = result.planMatches[section.id] {
                         VStack(alignment: .leading, spacing: 4) {
@@ -127,23 +130,20 @@ struct FacilityScreen: View {
                             if let entry = match.window.lastEntry {
                                 Text(t("lastEntryAt", ["time": SwimTime.timeString(entry)]))
                             }
+                            ForEach(Array(match.lanes.enumerated()), id: \.offset) { _, lanes in
+                                let count = t("publicLanes", ["count": t.number(lanes.count)])
+                                Text(lanes.length.map { state.length($0) + " · " + count } ?? count)
+                            }
                         }
                         .font(.subheadline)
                     }
                 }
-                ForEach(Array(result.laneInfo.enumerated()), id: \.offset) { _, lanes in
-                    Text(t("publicLanes", ["count": t.number(lanes.count)]))
-                }
-            } else {
-                Text(t("swimPlanUnavailable")).foregroundStyle(.secondary)
+            case .booking: Text(t("bookingRequired")).foregroundStyle(.secondary)
+            case .unconfirmed: Text(t("unconfirmed")).foregroundStyle(.secondary)
+            case .noMatchingPool: Text(t("timetableNoMatch")).foregroundStyle(.secondary)
+            case .unavailable: Text(t("swimPlanUnavailable")).foregroundStyle(.secondary)
             }
         }
-    }
-
-    private func planFilter(_ plan: SwimPlan) -> DirectoryFilters {
-        var filters = DirectoryFilters()
-        filters.plan = plan
-        return filters
     }
 
     @ViewBuilder

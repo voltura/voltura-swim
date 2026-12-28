@@ -54,6 +54,7 @@ public struct DirectoryResult: Identifiable, Sendable {
     public struct Match: Sendable {
         public let hours: Hours
         public let window: SwimWindow
+        public fileprivate(set) var lanes: [LaneInfo] = []
     }
     public struct LaneInfo: Sendable {
         public let length: Double?
@@ -230,8 +231,9 @@ public enum SwimDirectory {
             }
             let target = nearest.flatMap { best in included.first { $0.id == best.id } }
                 ?? included.first { $0.address != nil } ?? included[0]
-            var laneInfo = [DirectoryResult.LaneInfo]()
-            if let plan = filters.plan, let chosen = matches[target.id], chosen.hours.facilityOnly != true, !target.schedules.isEmpty {
+            func lanes(for target: PoolSection, match chosen: DirectoryResult.Match) -> [DirectoryResult.LaneInfo] {
+                guard let plan = filters.plan, chosen.hours.facilityOnly != true, !target.schedules.isEmpty else { return [] }
+                var laneInfo = [DirectoryResult.LaneInfo]()
                 let laneLength = length ?? chosen.hours.poolLength
                 let start = chosen.window.swimFrom
                 // A length alone cannot assign lanes to a different or ambiguous basin.
@@ -258,7 +260,15 @@ public enum SwimDirectory {
                         laneInfo.append(.init(length: item.length, count: count))
                     }
                 }
+                return laneInfo
             }
+            if !matches.isEmpty {
+                for area in included {
+                    guard let chosen = matches[area.id] else { continue }
+                    matches[area.id]?.lanes = lanes(for: area, match: chosen)
+                }
+            }
+            let laneInfo = matches[target.id]?.lanes ?? []
             let planned = filters.plan.map {
                 SwimPlan(time: $0.time, duration: $0.duration, length: length, temperature: temperature, programme: $0.programme)
             }

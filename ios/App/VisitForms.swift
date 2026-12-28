@@ -92,9 +92,7 @@ struct FiltersScreen: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(t("done")) {
                         if draft.radius != nil && location.point == nil { location.request() }
-                        if let plan = draft.plan {
-                            draft.plan = SwimPlan(time: plan.time, duration: plan.duration, length: draft.length, temperature: draft.temperature)
-                        }
+                        draft.applyPoolFilters(at: state.now)
                         apply(draft)
                         dismiss()
                     }
@@ -122,26 +120,21 @@ struct PlannerScreen: View {
     init(plan: SwimPlan?, apply: @escaping (SwimPlan?) -> Void) {
         self.plan = plan
         self.apply = apply
-        let initial = plan.flatMap { value -> Date? in
-            let parts = value.time.date.split(separator: "-").compactMap { Int($0) }
-            guard parts.count == 3 else { return nil }
-            return SwimTime.stockholm.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2],
-                                                               hour: value.time.minute / 60, minute: value.time.minute % 60))
-        }
-        _date = State(initialValue: initial ?? Date())
+        let now = Date()
+        _date = State(initialValue: plan?.arrival(at: now) ?? now)
         _duration = State(initialValue: plan?.duration)
     }
 
     var body: some View {
         let t = state.copy
         let calendar = SwimTime.stockholm
-        let start = calendar.startOfDay(for: state.now)
-        let end = calendar.date(byAdding: .day, value: SwimTime.planningDays - 1, to: start) ?? start
+        let bounds = SwimPlan.dateRange(at: state.now)
+        let selection = Binding(get: { bounds.contains(date) ? date : state.now }, set: { date = $0 })
         NavigationStack {
             Form {
                 Section {
-                    DatePicker(t("date"), selection: $date, in: start...max(end, date), displayedComponents: .date)
-                    DatePicker(t("arrival"), selection: $date, displayedComponents: .hourAndMinute)
+                    DatePicker(t("date"), selection: selection, in: bounds, displayedComponents: .date)
+                    DatePicker(t("arrival"), selection: selection, displayedComponents: .hourAndMinute)
                     Picker(t("timeToSwim"), selection: $duration) {
                         Text(t("any")).tag(nil as Int?)
                         ForEach(SwimTime.durations, id: \.self) { Text(t.number($0) + " min").tag(Optional($0)) }
@@ -164,7 +157,9 @@ struct PlannerScreen: View {
                 ToolbarItem(placement: .cancellationAction) { Button(t("close")) { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(t("done")) {
-                        apply(SwimPlan(time: SwimTime(date), duration: duration, length: plan?.length, temperature: plan?.temperature))
+                        let arrival = selection.wrappedValue
+                        apply(plan?.rescheduled(to: arrival, duration: duration)
+                              ?? SwimPlan(time: SwimTime(arrival), duration: duration))
                         dismiss()
                     }
                 }
