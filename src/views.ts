@@ -895,7 +895,7 @@ export function facilityDetail(facility: Facility, catalog: Facility[], requeste
       <div class="detail-links"><a class="button subtle" href="${href(website)}" target="_blank" rel="noopener">${icon("external", 16)}${e(t("website"))}</a>
         ${directionsButton(facility, t, area?.id)}
         ${[...spaLinks].map(([url, name]) => `<a class="button subtle spa-link" href="${href(url)}" target="_blank" rel="noopener">${icon("relaxArea", 16)}${e(name)}</a>`).join("")}</div></div>
-    ${planned ? plannedSummary(facility, areaId, planned, ctx) : ""}
+    ${planned ? plannedSummary(facility, area?.id, planned, ctx) : ""}
     <nav class="tabs detail-tabs" aria-label="${e(t("section"))}">${tabs.map(value =>
       `<button data-tab="${value}" aria-label="${e(t(value))}" aria-pressed="${tab === value}">${value === "photos" ? icon("photo", 17) : value === "map" ? icon("map", 17) : ""}<span>${e(t(value))}</span></button>`).join("")}</nav>
     ${tab === "hours" ? `${notices.active}${shown.map(section => sectionHours(section, facility, ctx, showSource(section),

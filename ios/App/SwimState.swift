@@ -28,10 +28,6 @@ struct NativeContent: Decodable {
     }
 }
 
-enum TravelMode: String, Codable, Hashable, CaseIterable {
-    case routeDefault, driving, transit, walking, cycling
-}
-
 struct SwimPreferences: Codable {
     var language = "auto"
     var theme = "modern-blue"

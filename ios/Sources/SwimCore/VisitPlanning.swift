@@ -42,6 +42,12 @@ public struct FacilityVisit: Sendable {
     public let clock: ScheduleClock
     public let status: Availability
 
+    /// Resolve against the current edition. Shared links can outlive an entrance.
+    public static func selectedArea(_ id: String?, at facility: Facility) -> PoolSection? {
+        guard let id else { return nil }
+        return facility.sections.first { $0.id == id }
+    }
+
     public init(facility: Facility, sections: [PoolSection], plan: SwimPlan?, now: Date, online: Bool) {
         let today = ScheduleClock(now: now, online: online)
         self.plan = plan?.active(at: now)

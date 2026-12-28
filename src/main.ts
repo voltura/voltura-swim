@@ -2698,11 +2698,14 @@ function toggleListDensity() {
   }
 }
 
-async function share() {
+async function share(venue: Facility) {
   try {
-    if (navigator.share) await navigator.share({ title: document.title, url: location.href });
+    const url = new URL(location.href);
+    const area = url.searchParams.get("area");
+    if (area !== null && !venue.sections.some(section => section.id === area)) url.searchParams.delete("area");
+    if (navigator.share) await navigator.share({ title: document.title, url: url.href });
     else {
-      await navigator.clipboard.writeText(location.href);
+      await navigator.clipboard.writeText(url.href);
       toast("copied");
     }
   } catch (error) {
@@ -3135,7 +3138,7 @@ document.addEventListener("click", event => {
     } catch { toast("installFailed"); }
   }
   if (action === "retry") void loadCatalogue();
-  if (action === "share") void share();
+  if (action === "share" && venue) void share(venue);
   if (action === "source-original") {
     toggleSourceOriginal();
     updateDetail();

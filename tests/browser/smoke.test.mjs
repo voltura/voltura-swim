@@ -3318,3 +3318,34 @@ test("report websites never silently reinterpret a missing host as the first pat
   await field.fill("https://example.org/pool");
   assert.equal(await field.evaluate(node => node.checkValidity()), true);
 });
+
+test("a retired entrance cannot hide another swim when the visitor opens a saved plan", async t => {
+  const page = await openPage(t);
+  await page.clock.setFixedTime(new Date("2026-12-07T08:00:00Z"));
+  await serveSearchFixture(page);
+  await page.goto(origin + "/bad/" + poolId + "/?area=old-entrance&when=2026-12-07T12%3A15&duration=60");
+  const plan = page.locator(".planned-summary");
+  await plan.waitFor();
+  assert.match(await plan.innerText(), /Public swimming.*11:17–16:40/u);
+});
+
+test("sharing a saved plan drops a withdrawn area but preserves working entrances and visit details", async t => {
+  const page = await openPage(t);
+  await page.addInitScript(() => Object.defineProperty(navigator, "share", {
+    value: async data => sessionStorage.setItem("shared", data.url),
+  }));
+  await page.clock.setFixedTime(new Date("2026-12-07T08:00:00Z"));
+  const section = await serveSearchFixture(page);
+  for (const area of [section.id, "old-entrance"]) {
+    const url = new URL("/bad/" + poolId + "/?when=2026-12-07T12%3A15&duration=60#notices", origin);
+    url.searchParams.set("area", area);
+    await page.goto(url.href);
+    await page.locator(".planned-summary").waitFor();
+    await page.locator('[data-action="share"]').click();
+    const shared = new URL(await page.evaluate(() => sessionStorage.getItem("shared")));
+    assert.equal(shared.searchParams.get("area"), area === section.id ? area : null);
+    assert.equal(shared.searchParams.get("when"), "2026-12-07T12:15");
+    assert.equal(shared.searchParams.get("duration"), "60");
+    assert.equal(shared.hash, "#notices");
+  }
+});

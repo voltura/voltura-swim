@@ -25,13 +25,15 @@ struct FacilityScreen: View {
     var body: some View {
         let t = state.copy
         if let facility = state.facilitiesByID[route.id] {
-            let sections = area.flatMap { selected in facility.sections.first { $0.id == selected }.map { [$0] } } ?? facility.sections
+            let selected = FacilityVisit.selectedArea(area, at: facility)
+            let sections = selected.map { [$0] } ?? facility.sections
+            let destinations = SwimDestination.routes(for: sections, municipality: facility.municipality)
             let photos = Photo.gallery(in: sections)
             let visit = FacilityVisit(facility: facility, sections: sections, plan: self.plan, now: state.now, online: state.online)
             let plan = visit.plan
             let activeDate = visit.activeDate
             let clock = visit.clock
-            let share = FacilityRoute(id: facility.id, area: area, plan: plan, swedish: t.localeID == "sv")
+            let share = FacilityRoute(id: facility.id, area: selected?.id, plan: plan, swedish: t.localeID == "sv")
             List {
                 Section {
                     VStack(alignment: .leading, spacing: 8) {
@@ -41,7 +43,7 @@ struct FacilityScreen: View {
                         if facility.upcoming != true { StatusLabel(status: visit.status) }
                         if facility.upcoming == true { Label(t("comingSoon"), systemImage: "calendar.badge.clock") }
                         if facility.sections.count > 1 {
-                            Picker(t("section"), selection: $area) {
+                            Picker(t("section"), selection: Binding(get: { selected?.id }, set: { area = $0 })) {
                                 Text(t("all")).tag(nil as String?)
                                 ForEach(facility.sections) { Text($0.displayName).tag(Optional($0.id)) }
                             }
@@ -50,7 +52,7 @@ struct FacilityScreen: View {
                     }
                     .padding(.vertical, 8)
                     Button(t("plan"), systemImage: "calendar") { sheet = .planner }
-                    if sections.contains(where: { $0.address != nil || $0.location != nil }) {
+                    if !destinations.isEmpty {
                         Button(t("directions"), systemImage: "arrow.triangle.turn.up.right.diamond") { sheet = .directions }
                     }
                     if let plan {
@@ -101,7 +103,7 @@ struct FacilityScreen: View {
                 case .planner:
                     PlannerScreen(plan: plan) { self.plan = $0 }
                 case .directions:
-                    DirectionsScreen(sections: sections, mode: state.preferences.travelMode ?? .routeDefault)
+                    DirectionsScreen(destinations: destinations, mode: state.preferences.travelMode ?? .routeDefault)
                 case .photos:
                     PhotoViewer(photos: photos, venue: facility.name, selection: $selectedPhoto)
                 }
@@ -559,10 +561,10 @@ private struct DirectionsScreen: View {
     @Environment(SwimState.self) private var state
     @Environment(\.dismiss) private var dismiss
     @State private var mode: TravelMode
-    let sections: [PoolSection]
+    let destinations: [SwimDestination]
 
-    init(sections: [PoolSection], mode: TravelMode) {
-        self.sections = sections
+    init(destinations: [SwimDestination], mode: TravelMode) {
+        self.destinations = destinations
         _mode = State(initialValue: mode)
     }
 
@@ -573,33 +575,16 @@ private struct DirectionsScreen: View {
                 Picker(t("travelMode"), selection: $mode) {
                     ForEach(TravelMode.allCases, id: \.self) { Text(t($0.rawValue)).tag($0) }
                 }
-                ForEach(sections) { section in
-                    if let target = section.location.map({ "\($0.latitude),\($0.longitude)" }) ?? section.address {
-                        Section(section.displayName) {
-                            if let url = directions(target, apple: true) { Link("Apple Maps", destination: url) }
-                            if let url = directions(target, apple: false) { Link("Google Maps", destination: url) }
-                        }
+                ForEach(destinations) { route in
+                    Section(route.names.joined(separator: " / ")) {
+                        if let url = route.url(apple: true, mode: mode) { Link("Apple Maps", destination: url) }
+                        if let url = route.url(apple: false, mode: mode) { Link("Google Maps", destination: url) }
                     }
                 }
             }
             .navigationTitle(t("directions"))
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(t("done")) { dismiss() } } }
         }
-    }
-
-    private func directions(_ target: String, apple: Bool) -> URL? {
-        var result = URLComponents()
-        result.scheme = "https"
-        result.host = apple ? "maps.apple.com" : "www.google.com"
-        result.path = apple ? "/" : "/maps/dir/"
-        let flags: [TravelMode: String] = [.driving: "d", .walking: "w", .transit: "r", .cycling: "c"]
-        var items = apple ? [URLQueryItem(name: "daddr", value: target)]
-            : [URLQueryItem(name: "api", value: "1"), URLQueryItem(name: "destination", value: target)]
-        if let flag = flags[mode] {
-            items.append(.init(name: apple ? "dirflg" : "travelmode", value: apple ? flag : (mode == .cycling ? "bicycling" : mode.rawValue)))
-        }
-        result.queryItems = items
-        return result.url
     }
 }
 

@@ -1470,3 +1470,52 @@ extension VisitorRegressionTests {
         XCTAssertTrue(RatingSnapshot.personalVotes(saved, hasVoter: false).isEmpty)
     }
 }
+
+extension VisitorRegressionTests {
+    func testNativeDirectionsGroupOnlyTheSameDestinationAndKeepAreaNames() throws {
+        let west = section(["location": [59, 18], "address": "Allén 1"])
+        let indoor = section(["id": "second", "name": "Indoor", "location": [59, 18], "address": "Allén 1"])
+        let east = section(["id": "east", "name": "East", "location": [59.1, 18], "address": "Allén 1"])
+        let facility: Facility = try decode(venue([west, indoor, east]))
+        let options = SwimDestination.routes(for: facility.sections, municipality: facility.municipality)
+        XCTAssertEqual(options.map(\.names), [["Main", "Indoor"], ["East"]])
+        XCTAssertEqual(options.map(\.target), ["59.0,18.0", "59.1,18.0"])
+        XCTAssertTrue(SwimDestination.routes(for: [try decode(section())], municipality: "Stockholm").isEmpty)
+    }
+
+    func testNativeDirectionsKeepTownOnAddressFallbackWithoutRepeatingIt() throws {
+        let first = section(["address": "Storgatan 1"])
+        let other = section(["address": "Storgatan 2, Stockholm"])
+        let areas: [PoolSection] = try [first, other].map { try decode($0) }
+        let options = SwimDestination.routes(for: areas, municipality: "Stockholm")
+        XCTAssertEqual(options.map(\.target), ["Storgatan 1, Stockholm", "Storgatan 2, Stockholm"])
+    }
+
+    func testNativeDirectionsProtectLiteralPlusAndPreserveModes() throws {
+        let area: PoolSection = try decode(section(["address": "7GXG+P3"]))
+        let target = try XCTUnwrap(SwimDestination.routes(for: [area], municipality: "Stockholm").first)
+        for apple in [true, false] {
+            for mode in TravelMode.allCases {
+                let url = try XCTUnwrap(target.url(apple: apple, mode: mode))
+                XCTAssertTrue(url.absoluteString.contains("7GXG%2BP3"))
+                let items = try XCTUnwrap(URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems)
+                let flag = items.first { $0.name == (apple ? "dirflg" : "travelmode") }?.value
+                XCTAssertEqual(flag == nil, mode == .routeDefault)
+                if mode == .cycling { XCTAssertEqual(flag, apple ? "c" : "bicycling") }
+                XCTAssertEqual(items.first { $0.name == (apple ? "daddr" : "destination") }?.value, "7GXG+P3, Stockholm")
+            }
+        }
+    }
+
+    func testNativeDirectionsRetireStaleSelectionAndReshareOnlyAvailableAreas() throws {
+        let facility: Facility = try decode(venue([section(), section(["id": "spa"])]))
+        for id in ["main", "spa", "old"] {
+            let selected = FacilityVisit.selectedArea(id, at: facility)
+            let share = FacilityRoute(id: facility.id, area: selected?.id, plan: SwimPlan(time: clock.today))
+            let restored = try XCTUnwrap(FacilityRoute(url: XCTUnwrap(share.url)))
+            XCTAssertEqual(restored.area, id == "old" ? nil : id)
+            XCTAssertEqual(restored.plan?.time, clock.today)
+            XCTAssertEqual((selected.map { [$0] } ?? facility.sections).count, id == "old" ? 2 : 1)
+        }
+    }
+}
