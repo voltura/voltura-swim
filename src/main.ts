@@ -432,6 +432,16 @@ function hasLanguageVersion(path: string) {
     Boolean(municipalityForPath(path)) || spaCountyForPath(path) !== undefined || path === spaRegionIndexPath();
 }
 
+function alternatePath(path: string, language: string) {
+  if (activeMarket === "se" && !path && publishedMarkets.length) return base + (language === "sv" ? "sv/" : "se/");
+  return pagePath(path, language);
+}
+
+function syncFooterLanguage() {
+  const alternate = root.querySelector<HTMLAnchorElement>("footer a[hreflang]");
+  if (alternate) alternate.href = alternatePath(routedPath(), alternate.hreflang) + location.search + location.hash;
+}
+
 function syncPageLinks() {
   const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
   if (!canonical) return;
@@ -441,8 +451,7 @@ function syncPageLinks() {
   document.querySelector('meta[property="og:url"]')?.setAttribute("content", canonical.href);
   for (const alternate of document.querySelectorAll<HTMLLinkElement>('link[rel="alternate"][hreflang]')) {
     if (alternate.hreflang === "sv" || alternate.hreflang === "en" || alternate.hreflang === marketInfo.language) {
-      const path = swedishCatalogueHome ? alternate.hreflang === "sv" ? swedishHome : base + "se/"
-        : pagePath(routedPath(), alternate.hreflang);
+      const path = alternatePath(routedPath(), alternate.hreflang);
       alternate.href = new URL(path, canonical.href).href;
     }
     if (alternate.hreflang === "x-default") alternate.href = new URL(pagePath(routedPath(), "en"), canonical.href).href;
@@ -505,7 +514,7 @@ function shell(content: string) {
   const chooser = isMarketChooser();
   const local = routedPath();
   const alternate = marketLanguage(marketRoute(location.pathname).path, activeMarket) ? "en" : marketInfo.language;
-  const translatedUrl = pagePath(local, alternate) + location.search + location.hash;
+  const translatedUrl = alternatePath(local, alternate) + location.search + location.hash;
   const translatedLink = !chooser && hasLanguageVersion(local) ? `<a href="${e(translatedUrl)}" hreflang="${alternate}" lang="${alternate}"${alternate === "en" ? ' data-english-page' : ""}>${e(languages[alternate])}</a>` : "";
   const languageLabel = t("language");
   const languageTooltip = locale === "en" ? languageLabel : `${translate("en", "language")} · ${languageLabel}`;
@@ -829,6 +838,7 @@ function render({ restoreSearchFocus = true } = {}) {
   if (isArmsCreditsPage()) {
     const title = imageCredits(locale);
     document.title = `${title} · Voltura Swim`;
+    syncPageMetadata({ locale, trialCatalogue, description: document.title });
     root.innerHTML = shell(`<div class="title"><h1>${e(title)}</h1></div><div id="arms-credits"></div>`);
     loadArmsCredits(root.querySelector<HTMLElement>("#arms-credits")!, location.hash.slice(1));
     return;
@@ -1417,7 +1427,7 @@ function directoryTitle() {
   }
   const heading = locale === "sv"
     ? view === "map" ? "Karta över simhallar och bassängbad i Sverige" : "Simhallar och bassängbad i Sverige"
-    : locale === "en" && view === "map" ? "Swimming pool map of Sweden" : t("intro");
+    : view !== "map" ? t("intro") : locale === "en" ? "Swimming pool map of Sweden" : `${t("map")} · ${t("intro")}`;
   return `${heading} · Voltura Swim`;
 }
 
@@ -1517,6 +1527,7 @@ function renderResults(listPosition = view === "list" ? expandedListPosition() :
   if (url.href !== location.href) {
     const pageChanged = url.pathname !== location.pathname;
     history.replaceState(history.state, "", url);
+    syncFooterLanguage();
     if (pageChanged) {
       syncPageLinks();
       updatePageMetadata();
@@ -2605,6 +2616,7 @@ function selectScopedSort(choice: string, isGuide: boolean) {
   if (!isGuide) saveCoverageSort(next);
   if (next === "name" && (!isGuide || !guideDirectoryScope()?.spa)) url.searchParams.delete("sort");
   history.replaceState(history.state, "", url);
+  syncFooterLanguage();
   locationError = false;
   if (isGuide) renderResults();
   else updateCoverage();
@@ -2961,6 +2973,7 @@ document.addEventListener("click", event => {
     if (url.searchParams.get(listedAreasParam) === "1") url.searchParams.delete(listedAreasParam);
     else url.searchParams.set(listedAreasParam, "1");
     history.replaceState(history.state, "", url);
+    syncFooterLanguage();
     updateCoverage(undefined, true);
   }
   if (action === "nearest-sort") selectSort(sort === "nearest" ? defaultSort : "nearest");
@@ -3333,6 +3346,7 @@ function refreshConnectionState() {
     if (navigator.onLine) void loadRatings();
   } else render();
 }
+window.addEventListener("hashchange", syncFooterLanguage);
 window.addEventListener("online", () => { failedThumbnails.clear(); refreshConnectionState(); void loadCatalogue(false); });
 window.addEventListener("offline", refreshConnectionState);
 window.addEventListener("beforeinstallprompt", event => { event.preventDefault(); setInstallEvent(event as InstallEvent); });

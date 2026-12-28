@@ -61,6 +61,9 @@ await publishMarketPages({ dist, template, base, site, revision, catalogue, cata
 const fallback = template.replace("</head>", '<meta name="robots" content="noindex">\n  </head>');
 await writeFile(new URL("404.html", dist), withAppRevision(fallback, revision));
 const creditsPage = fallback.replace("<title>Voltura Swim</title>", "<title>Image credits · Voltura Swim</title>")
+  .replace('property="og:title" content="Voltura Swim"', 'property="og:title" content="Image credits · Voltura Swim"')
+  .replace(/((?:name|property)="(?:description|og:description)" content=")[^"]+/gu,
+    (_match, prefix) => prefix + "Image credits, sources and licences for the coats of arms and seals in Voltura Swim.")
   .replaceAll(site + '/"', site + '/arms/credits.html"');
 await writeFile(new URL("arms/credits.html", dist), withAppRevision(creditsPage, revision));
 await writeFile(new URL("sitemap.xml", dist), `<?xml version="1.0" encoding="UTF-8"?>

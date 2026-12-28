@@ -2991,3 +2991,87 @@ test("the first viewed language keeps corrected booking labels offline without c
   await page.reload({ waitUntil: "domcontentloaded" });
   await corrected.waitFor({ state: "attached" });
 });
+
+test("expanded Dutch amenity labels stay inside a phone card", async t => {
+  const page = await openPage(t, { locale: "nl-NL", viewport: { width: 320, height: 660 } });
+  await serveSearchFixture(page, section => {
+    section.amenities.accessible = { available: true };
+  });
+  await openDirectory(page);
+  const row = page.locator("#filtered-cards .card-features").first();
+  await row.locator(".more-features").click();
+  await row.getByText("Toegankelijkheidsvoorzieningen", { exact: true }).waitFor();
+  assert.ok(await row.evaluate(node => node.scrollWidth <= node.clientWidth + 1));
+  assert.ok(await row.evaluate(node => [...node.children].every(child =>
+    child.hidden || child.getBoundingClientRect().right <= node.getBoundingClientRect().right + 1)));
+});
+
+test("the Swedish footer follows the published alternate with the search intact", {
+  skip: !process.env.VITE_SWIM_PUBLISHED_MARKETS,
+}, async t => {
+  const page = await openPage(t);
+  await page.goto(origin + "/se/?county=01");
+  await page.locator("#filtered-cards .card").first().waitFor();
+  const swedish = page.locator('footer a[hreflang="sv"]');
+  const alternate = await page.locator('head link[hreflang="sv"]').getAttribute("href");
+  assert.equal(new URL(await swedish.getAttribute("href"), origin).pathname, new URL(alternate).pathname);
+  await swedish.click();
+  await page.waitForURL(url => url.pathname === "/sv/");
+  assert.equal(new URL(page.url()).searchParams.get("county"), "01");
+  assert.equal(await page.locator('meta[name=robots][content=noindex]').count(), 0);
+});
+
+test("localized Swedish maps have a different page title from the list", async t => {
+  const page = await openPage(t, { locale: "de-DE" });
+  await openDirectory(page);
+  const before = await page.title();
+  const map = page.locator('button[data-view="map"]').first();
+  const label = (await map.innerText()).trim();
+  assert.ok(label);
+  await map.click();
+  assert.notEqual(await page.title(), before);
+  assert.ok((await page.title()).includes(label));
+  assert.equal(await page.locator('meta[property="og:title"]').getAttribute("content"), await page.title());
+});
+
+test("the image credits page identifies itself in the shared preview", async t => {
+  const page = await openPage(t);
+  await page.goto(origin + "/arms/credits.html");
+  await page.locator("#arms-credits").waitFor();
+  assert.equal(await page.locator('meta[property="og:title"]').getAttribute("content"), await page.title());
+  assert.match(await page.locator('meta[name=description]').getAttribute("content"), /credits/iu);
+  assert.equal(await page.locator('meta[name=robots][content=noindex]').count(), 1);
+});
+
+
+test("changing language from the footer follows the current map instead of the previous directory", async t => {
+  const page = await openPage(t);
+  await openDirectory(page);
+  await page.locator('button[data-view="map"]').first().click();
+  await page.waitForURL(url => url.pathname === "/map/");
+  const switcher = page.locator('footer a[hreflang="sv"]');
+  assert.equal(await switcher.getAttribute("href"), "/sv/map/");
+  await switcher.click();
+  await page.locator(".map-surface").waitFor();
+  assert.equal(new URL(page.url()).pathname, "/sv/map/");
+});
+
+test("spa footer preserves the latest sort and map choice when switching to Swedish", async t => {
+  const page = await openPage(t);
+  await page.goto(origin + "/spas/");
+  await page.locator('select[name="guide-sort"]').selectOption("popular");
+  await page.locator('button[data-view="map"]').first().click();
+  await page.waitForURL(url => url.searchParams.get("view") === "map");
+  const target = new URL(await page.locator('footer a[hreflang="sv"]').getAttribute("href"), origin);
+  assert.equal(target.searchParams.get("sort"), "popular");
+  assert.equal(target.searchParams.get("view"), "map");
+});
+
+test("coverage footer retains the updated list of municipalities with pools", async t => {
+  const page = await openPage(t);
+  await page.goto(origin + "/counties/01/");
+  await page.locator('[data-action="coverage-listed"]').click();
+  assert.equal(new URL(page.url()).searchParams.get("listed"), "1");
+  const target = new URL(await page.locator('footer a[hreflang="sv"]').getAttribute("href"), origin);
+  assert.equal(target.searchParams.get("listed"), "1");
+});

@@ -586,6 +586,7 @@ legend { padding:0; font-weight:680; }
 .feature.length { border-color:transparent; background:var(--tint); color:var(--accent-strong); font-weight:740; border-radius:8px; }
 .feature.member-access { width:fit-content; color:var(--accent-strong); background:var(--tint); font-weight:700; }
 .card-features { min-width:0; }
+.card-features[data-expanded] > .feature { max-width:100%; overflow-wrap:anywhere; hyphens:auto; }
 .card-features:not([data-expanded]) > .feature { flex:none; white-space:nowrap; }
 .more-features { position:relative; z-index:2; flex:none; width:2.2rem; min-height:32px; border:1px solid var(--ui-outline-color); border-radius:14px; padding:0; background:var(--tint); color:var(--accent-strong); font-size:.8rem; font-weight:720; }
 .more-features:hover { border-color:var(--accent); }
