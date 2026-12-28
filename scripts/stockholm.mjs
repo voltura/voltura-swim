@@ -1197,6 +1197,10 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   }
   const divingTower = facts.find(line => /^Hopptorn på \d+(?:[,.]\d+)? meter\.?$/iu.test(line));
   if (divingTower) amenities.divingTower = { available: true, source };
+  // GIH's tower is independently documented. The city only specifies springboard heights.
+  if (item.id === "gih-badet" && item.environment === "indoor" && item.url === city + "/trana-gymma-simma/gih-badet/") {
+    amenities.divingTower ??= { available: true, source: fieldSource("https://thatsup.se/stockholm/aktivitet/gih-badet", "2026-12-28T00:29:08Z") };
+  }
   const swimmingFloorAccess = item.id === "vastertorps-simhall" && visitorInfo.find(line =>
     /^Simhallen ligger på ett helt separat plan, utan hiss eller ramp\./iu.test(line));
   if (swimmingFloorAccess) amenities.accessible = { available: false, source };

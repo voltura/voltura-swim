@@ -3439,10 +3439,15 @@ test("Stockholm visitor facts distinguish springboards and stairs-only swimming 
   assert.ok(parsed.visit.notes.includes(towerHours));
   assert.equal(parseSection(html.replace("utan hiss eller ramp", "med hiss"), vastertorp, checkedAt).amenities.accessible.available, true);
 
-  const gih = parseSection(`<main><h1>GIH-badet</h1>${hours}</div>
-    <h2>Fakta om anläggningen</h2><ul><li>Sviktbrädor, på en och tre meters höjd.</li></ul></main>`,
-    { ...vastertorp, id: "gih-badet", name: "GIH-badet" }, checkedAt);
-  assert.equal(gih.amenities.divingTower, undefined);
+  const boards = `<main><h1>GIH-badet</h1>${hours}</div>
+    <h2>Fakta om anläggningen</h2><ul><li>Sviktbrädor, på en och tre meters höjd.</li></ul></main>`;
+  const gih = parseSection(boards, {
+    id: "gih-badet", name: "GIH-badet", environment: "indoor", url: "https://motionera.stockholm/trana-gymma-simma/gih-badet/",
+  }, checkedAt);
+  assert.deepEqual(gih.amenities.divingTower, {
+    available: true, source: { url: "https://thatsup.se/stockholm/aktivitet/gih-badet", checkedAt: "2026-12-28T00:29:08Z" },
+  });
+  assert.equal(parseSection(boards.replace("GIH-badet", vastertorp.name), vastertorp, checkedAt).amenities.divingTower, undefined);
   assert.ok(gih.visit.notes.includes("Sviktbrädor, på en och tre meters höjd."));
 });
 
