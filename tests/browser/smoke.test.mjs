@@ -3075,3 +3075,94 @@ test("coverage footer retains the updated list of municipalities with pools", as
   const target = new URL(await page.locator('footer a[hreflang="sv"]').getAttribute("href"), origin);
   assert.equal(target.searchParams.get("listed"), "1");
 });
+
+async function startReplay(page) {
+  await page.locator('[data-action="settings"]').click();
+  await page.locator('[data-action="replay-tour"]').click();
+  await page.locator(".welcome-tour[open] [data-tour=next]").waitFor();
+}
+
+test("replay tour leaves highlighted controls visible in portrait and landscape", async t => {
+  const page = await openPage(t, { locale: "de-DE", viewport: { width: 320, height: 568 } });
+  await openDirectory(page);
+  await startReplay(page);
+  const next = page.locator("[data-tour=next]");
+  for (let step = 0; step < 6; step++) {
+    if (step === 4) await page.setViewportSize({ width: 568, height: 320 });
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+    const { visible, overlap, fits } = await page.locator(".welcome-tour").evaluate(dialog => {
+      const spot = dialog.querySelector(".tour-spotlight").getBoundingClientRect();
+      const panel = dialog.getBoundingClientRect();
+      return {
+        visible: spot.width > 0 && spot.height > 0 && spot.top >= 0 && spot.bottom <= innerHeight,
+        overlap: Math.min(panel.bottom, spot.bottom) - Math.max(panel.top, spot.top),
+        fits: panel.top >= 0 && panel.bottom <= innerHeight,
+      };
+    });
+    assert.ok(visible && fits && overlap <= 0, "Tour obscures step " + (step + 1));
+    await next.click();
+  }
+  await page.locator(".tour-demo-row").first().waitFor();
+  await next.click();
+  assert.equal(await page.locator('[data-action="settings"]:focus').count(), 1);
+});
+
+test("replay tour becomes available if the directory finishes loading inside settings", async t => {
+  const page = await openPage(t);
+  const ready = Promise.withResolvers();
+  await page.route(dataHost + "data/current.v1.json", async route => {
+    await ready.promise;
+    await reply(route, catalogue);
+  });
+  await page.goto(process.env.SWIM_HOSTED_SWEDEN === "1" ? origin + "/se/" : origin, { waitUntil: "domcontentloaded" });
+  await page.locator('[data-action="settings"]').click();
+  const control = page.locator('[name="preference-units"]');
+  await control.focus();
+  const replay = page.locator('[data-action="replay-tour"]');
+  assert.equal(await replay.isVisible(), false);
+  ready.resolve();
+  await page.locator("#filtered-cards .card").first().waitFor();
+  assert.equal(await replay.isVisible(), true);
+  assert.equal(await control.evaluate(node => node === document.activeElement), true);
+});
+
+test("browser Back during the tour restores the directory card and its keyboard focus", async t => {
+  const page = await openPage(t);
+  await openDirectory(page);
+  const first = page.locator("#filtered-cards .card h2 a").first();
+  const name = await first.innerText();
+  await first.click();
+  await page.locator(".detail-tabs").waitFor();
+  await startReplay(page);
+  await page.goBack();
+  await page.locator(".welcome-tour").waitFor({ state: "detached" });
+  await first.waitFor();
+  assert.equal(await first.innerText(), name);
+  assert.equal(await first.evaluate(el => el === document.activeElement), true);
+});
+
+test("closing and reopening settings cancels a delayed tour replay", async t => {
+  const page = await openPage(t);
+  const started = Promise.withResolvers(), proceed = Promise.withResolvers();
+  await page.route("**/assets/welcome-tour-*.js", async route => {
+    started.resolve();
+    await proceed.promise;
+    await route.continue();
+  });
+  await openDirectory(page);
+  const settings = page.locator('[data-action="settings"]');
+  await settings.click();
+  const script = page.waitForResponse(/\/assets\/welcome-tour-.*\.js$/u);
+  await page.locator('[data-action="replay-tour"]').click();
+  await started.promise;
+  await page.keyboard.press("Escape");
+  await page.locator("#dialog").waitFor({ state: "hidden" });
+  await settings.click();
+  proceed.resolve();
+  await (await script).finished();
+  await page.waitForLoadState("networkidle");
+  assert.equal(await page.locator(".welcome-tour[open]").count(), 0);
+  assert.equal(await page.locator("#dialog[open]").count(), 1);
+  await page.locator('[data-action="replay-tour"]').click();
+  await page.locator(".welcome-tour[open]").waitFor();
+});

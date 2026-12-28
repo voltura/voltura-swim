@@ -46,16 +46,24 @@ export function showWelcomeTour({ app, locale, replay, renderPage, onClose }: {
     const rect = target()?.getBoundingClientRect();
     const width = document.documentElement.clientWidth;
     const height = document.documentElement.clientHeight;
-    const visible = rect && rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < height;
+    const above = rect ? rect.top - 28 : 0;
+    const below = rect ? height - rect.bottom - 28 : 0;
+    const visible = rect && rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < height
+      && rect.right > 0 && rect.left < width && Math.max(above, below) >= 80;
     dialog.classList.toggle("tour-anchored", Boolean(visible));
-    if (!rect || !visible) return;
+    if (!rect || !visible) {
+      dialog.style.removeProperty("--tour-room");
+      return;
+    }
 
+    // Leave the highlighted control exposed even on a short landscape screen.
+    dialog.style.setProperty("--tour-room", `${Math.floor(Math.max(above, below)) - 2}px`);
     const bubble = dialog.getBoundingClientRect();
     const center = rect.left + rect.width / 2;
     const left = Math.max(12, Math.min(center - bubble.width / 2, width - bubble.width - 12));
-    const below = rect.bottom + 16 + bubble.height <= height - 12 || rect.top < bubble.height + 28;
-    const top = Math.max(12, Math.min(below ? rect.bottom + 16 : rect.top - bubble.height - 16, height - bubble.height - 12));
-    dialog.classList.toggle("tour-below", below);
+    const useBelow = below >= bubble.height || below >= above;
+    const top = useBelow ? rect.bottom + 16 : rect.top - bubble.height - 16;
+    dialog.classList.toggle("tour-below", useBelow);
     dialog.style.setProperty("--tour-left", `${left}px`);
     dialog.style.setProperty("--tour-top", `${top}px`);
     dialog.style.setProperty("--tour-arrow", `${Math.max(14, Math.min(center - left, bubble.width - 14))}px`);
@@ -75,7 +83,19 @@ export function showWelcomeTour({ app, locale, replay, renderPage, onClose }: {
   const observer = new ResizeObserver(schedulePosition);
   observer.observe(surface);
   window.addEventListener("scroll", schedulePosition, { signal, passive: true });
-  window.addEventListener("resize", schedulePosition, { signal });
+  function revealTarget() {
+    const control = target();
+    if (control) {
+      control.scrollIntoView({ block: "center", behavior: "instant" });
+      const rect = control.getBoundingClientRect();
+      if (Math.max(rect.top, document.documentElement.clientHeight - rect.bottom) < dialog.querySelector(".tour-card")!.scrollHeight + 30) {
+        control.scrollIntoView({ block: "start", behavior: "instant" });
+      }
+    }
+    position();
+    schedulePosition();
+  }
+  window.addEventListener("resize", revealTarget, { signal });
 
   const markSeen = () => {
     try { localStorage.setItem(welcomeSeenKey, "1"); } catch {}
@@ -134,13 +154,10 @@ export function showWelcomeTour({ app, locale, replay, renderPage, onClose }: {
       }, dialog);
     }
     dialog.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true });
-    target()?.scrollIntoView({ block: "center", behavior: "instant" });
-    position();
-    schedulePosition();
+    revealTarget();
   }
 
   dialog.addEventListener("cancel", event => { event.preventDefault(); finish(); });
-  window.addEventListener("popstate", finish, { signal });
   dialog.addEventListener("click", event => {
     const action = (event.target as Element).closest<HTMLElement>("[data-tour]")?.dataset.tour;
     if (action === "start") { markSeen(); showStep(0); }
@@ -161,4 +178,5 @@ export function showWelcomeTour({ app, locale, replay, renderPage, onClose }: {
     </div></div>`;
   dialog.showModal();
   if (replay) { markSeen(); showStep(0); }
+  return finish;
 }

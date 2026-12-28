@@ -12,7 +12,7 @@
   border:solid var(--edge); border-width:0 1px 1px 0;
 }
 .tour-anchored.tour-below::before { top:-7px; bottom:auto; border-width:1px 0 0 1px; }
-.tour-card { padding:18px; max-height:calc(100dvh - 26px); overflow:auto; }
+.tour-card { padding:18px; max-height:min(calc(100dvh - 26px), var(--tour-room, 100dvh)); overflow:auto; overscroll-behavior:contain; }
 .tour-card h2 { font-size:1.26rem; margin:0 0 6px; }
 .tour-card > p, .tour-welcome p { margin:0; color:var(--subtle); }
 .tour-card .tour-hint { margin-top:8px; font-size:.875rem; }

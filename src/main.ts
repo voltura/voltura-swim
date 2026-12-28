@@ -195,7 +195,7 @@ let waitingUpdate: ServiceWorker | undefined;
 let deferredUpdate: ServiceWorker | undefined;
 let checkingForAppUpdate = false;
 let tourOffered = false;
-let tourOpen = false;
+let tourOpen: { button?: Element | null; close?: () => void } | undefined;
 let activePhotoFacility: Facility | undefined;
 let selectedFacility = facilityId();
 let extraOpen = false;
@@ -959,14 +959,16 @@ function maybeOfferWelcome() {
 async function openWelcomeTour(replay: boolean) {
   const data = catalogue;
   const example = data?.facilities.find(facility => facility.id === "eriksdalsbadet") ?? data?.facilities[0];
-  if (tourOpen || !data || !example) return;
-  tourOpen = true;
-  let started = false;
+  const button = replay ? dialog.querySelector('[data-action="replay-tour"]') : null;
+  if (!data || !example || (tourOpen && (tourOpen.close || !replay || button === tourOpen.button))) return;
+  const request: NonNullable<typeof tourOpen> = { button };
+  tourOpen = request;
   try {
     const { showWelcomeTour } = await import("./welcome-tour");
-    if (replay ? !dialog.open || modal !== "settings" : dialog.open || selectedFacility || coveragePage()) return;
+    if (tourOpen !== request || (replay ? !button?.isConnected || !dialog.open || modal !== "settings"
+      : dialog.open || selectedFacility || coveragePage())) return;
     if (replay) dialog.close();
-    showWelcomeTour({
+    request.close = showWelcomeTour({
       app: root, locale, replay,
       renderPage: sample => {
         const context = ctx();
@@ -980,7 +982,7 @@ async function openWelcomeTour(replay: boolean) {
         return shell(catalogueView("list", card));
       },
       onClose: () => {
-        tourOpen = false;
+        tourOpen = undefined;
         if (map) map.resize();
         else if (selectedFacility && detailTab === "map") {
           const facility = catalogue?.facilities.find(venue => venue.id === selectedFacility);
@@ -989,11 +991,11 @@ async function openWelcomeTour(replay: boolean) {
         if (!appUpdates?.resumeReload()) showWaitingUpdate();
       },
     });
-    started = tourOffered = true;
+    tourOffered = true;
   } catch (error) {
     console.warn("Voltura Swim tour unavailable", error);
   } finally {
-    if (!started) tourOpen = false;
+    if (tourOpen === request && !request.close) tourOpen = undefined;
   }
 }
 
@@ -2165,7 +2167,7 @@ function showSettings(showInstall = false) {
       <label class="tabs-on-demand-preference"><span>${tHtml("tabsOnDemand")}</span><input type="checkbox" name="preference-tabs-on-demand"${settings.tabsOnDemand ? " checked" : ""}></label>
       <label class="pointer-light-preference"><span>${tHtml("pointerLight")}</span><input type="checkbox" name="preference-pointer-light"${settings.pointerLight ? " checked" : ""}></label>
     </div>${installation}
-    ${catalogue?.facilities.length ? `<button class="button" data-action="replay-tour">${icon("route")}${e(replayTourLabel[locale])}</button>` : ""}
+    <button class="button" data-action="replay-tour"${catalogue?.facilities.length ? "" : " hidden"}>${icon("route")}${e(replayTourLabel[locale])}</button>
     ${appUpdates ? `<button class="button" data-action="check-update">${icon("refresh")}${tHtml("checkUpdates")}</button>` : ""}
     <div class="settings-links">
       ${privacyLink(true)}
@@ -3304,6 +3306,9 @@ dialog.addEventListener("keydown", event => {
 });
 
 window.addEventListener("popstate", () => {
+  // The tour temporarily detaches the app. Restore it before focusing a history destination.
+  tourOpen?.close?.();
+  tourOpen = undefined;
   restoreRegionalLink();
   revealMapOnMount = false;
   const previous = selectedFacility;
@@ -3383,6 +3388,8 @@ async function loadCatalogue(showBusy = true) {
   clearTimeout(retryTimer);
   // The county map can be used while the catalogue loads. Keep its active link focused.
   const renderCatalogueState = () => {
+    const replay = dialog.querySelector<HTMLButtonElement>('[data-action="replay-tour"]');
+    if (replay) replay.hidden = !catalogue?.facilities.length;
     if (root.querySelector(".county-map")) {
       root.querySelector("#catalogue-age")!.textContent = catalogueAge();
       updateCoverage();
