@@ -12,7 +12,7 @@ import { directions } from "../src/location.ts";
 import { phoneContacts } from "../src/phone.ts";
 import { featuredNordicCities } from "../src/nordic-cities.ts";
 import { spaFacilities, spaPagePath, spaRegionIndexPath } from "../src/spa-guides.ts";
-import { localBuildDate, staticNordicHours, staticVisitorFacts } from "./static-visitor-facts.mjs";
+import { localBuildDate, staticNordicHours, staticText, staticVisitorFacts } from "./static-visitor-facts.mjs";
 import { withAppRevision } from "./search-pages.mjs";
 
 export async function publishMarketPages({ dist, template, base, site, revision, catalogue, catalogues, locations, production, now = new Date() }) {
@@ -156,7 +156,8 @@ export async function publishMarketPages({ dist, template, base, site, revision,
           const setting = t(section.environment);
           const amenities = amenityKeys.filter(key => sectionAmenity(section, key, today).available === true).map(key => t(key));
           const heading = facility.sections.length > 1 ? `${section.name} · ${setting}` : setting;
-          const facts = { locale, market, now, heading: "h3" };
+          const facts = { locale, market, now, operator: facility.operator, heading: "h3" };
+          const copy = text => staticText(text, locale, market);
           const links = [[website, t("website")], [sources.hours.url, t("officialHours")]]
             .filter(([url], i) => url && href(url) !== "#" && (i === 1 || url !== sources.hours.url))
             .map(([url, label]) => `<a href="${href(url)}">${e(label)}</a>`);
@@ -164,7 +165,7 @@ export async function publishMarketPages({ dist, template, base, site, revision,
           if (url) {
             links.push(`<a href="${href(url)}">${e(t("directions"))}</a>`);
           }
-          const notes = [...new Set(section.visit?.notes ?? [])];
+          const notes = [...new Set((section.visit?.notes ?? []).map(copy))];
           const references = (section.visit?.links ?? []).filter(({ url }) =>
             url !== website && url !== sources.hours.url && href(url) !== "#");
           return `<section><h2>${e(heading)}</h2><p>${e(address || facility.municipality)}</p>
@@ -176,7 +177,7 @@ export async function publishMarketPages({ dist, template, base, site, revision,
             ${phoneContacts(contact?.phone, market).map(({ number, label }) =>
               `<p>${e(t("phone"))} · <a href="tel:${number}">${e(label)}</a></p>`).join("")}
             ${contact?.email ? `<p>${e(t("email"))} · <a href="mailto:${e(contact.email)}">${e(contact.email)}</a></p>` : ""}
-            ${references.length ? list(references.map(item => `<a href="${href(item.url)}">${e(item.title ?? item.label)}</a>`)) : ""}
+            ${references.length ? list(references.map(item => `<a href="${href(item.url)}">${e(copy(item.title ?? item.label))}</a>`)) : ""}
             ${links.length ? `<p>${links.join(" · ")}</p>` : ""}</section>`;
         }).join("");
         await page(venueUrl(facility).slice(prefix(locale).length), facilityPageTitle(facility.name, facility.municipality, locale), `<p>${city} · ${regionLink(facility.municipalityCode)} · ${home}</p>

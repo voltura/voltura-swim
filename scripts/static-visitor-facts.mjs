@@ -1,4 +1,7 @@
-import { addDays, fresh, hoursFor, hoursInPeriod, noticeApplies, sameHoursProgramme, time, visitDisruption } from "../src/availability.ts";
+import { addDays, fresh, generallyBookable, hoursFor, hoursInPeriod, noticeApplies, sameHoursProgramme, time, visitDisruption } from "../src/availability.ts";
+import { reviewedCatalogueEnglish } from "../src/catalogue-phrases.ts";
+import { danishListingCopy } from "../src/danish-listing-copy.ts";
+import { englishForSource } from "../src/source-english.ts";
 import { escape as e, href } from "../src/html.ts";
 import { translate } from "../src/i18n.ts";
 import { markets } from "../src/markets.ts";
@@ -11,11 +14,24 @@ const dayFormat = (locale, market) => new Intl.DateTimeFormat(locale, { dateStyl
 const header = (tag, text) => `<${tag}>${e(text)}</${tag}>`;
 const sourceLink = (url, label) => href(url) === "#" ? "" : `<a href="${href(url)}">${e(label)}</a>`;
 
+// Build-time pages have no live dictionary. Use only a reviewed phrase
+// available to the app and leave unknown operator wording intact.
+export function staticText(text, locale, market) {
+  if (!text || locale === markets[market].language) return text;
+  if (market === "dk") {
+    const danish = danishListingCopy(text, locale);
+    if (danish) return danish;
+  }
+  if (locale !== "en") return text;
+  return reviewedCatalogueEnglish(text) ?? (markets[market].language === "sv" ? englishForSource(text) : undefined) ?? text;
+}
+
 export function localBuildDate(now, market) {
   return new Intl.DateTimeFormat("en-CA", { timeZone: markets[market].zone, year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
 }
 
-export function staticVisitorFacts(section, { locale, market, now, heading = "h2" }) {
+export function staticVisitorFacts(section, { locale, market, now, operator, heading = "h2" }) {
+  const copy = text => staticText(text, locale, market);
   const format = new Intl.NumberFormat(locale);
   const t = (message, values) => translate(locale, message, values);
   const pools = distinct((section.pools ?? []).map(pool => {
@@ -28,7 +44,7 @@ export function staticVisitorFacts(section, { locale, market, now, heading = "h2
     return [count + name, size, lanes, pool.restricted && t("limited")].filter(Boolean).map(e).join(" · ");
   }));
   const admission = distinct((section.admission ?? []).map(source => {
-    const link = sourceLink(source.url, source.title);
+    const link = sourceLink(source.url, copy(source.title));
     if (!link) return "";
     const age = +now - Date.parse(source.checkedAt);
     // Keep the app's one-day price freshness limit at publication; date-stamp
@@ -36,13 +52,15 @@ export function staticVisitorFacts(section, { locale, market, now, heading = "h2
     if (!(age >= 0 && age <= 86_400_000)) return link;
     const currency = markets[market].currency;
     const explicitCurrency = price => currency === "EUR" ? price : price.replace(/(\d)\s*kr(?=$|[\s.;,)–—])/giu, `$1 ${currency}`);
-    const rows = distinct([...source.prices.map(explicitCurrency), ...source.terms]).slice(0, 5);
+    // A condition after a long tariff table may limit the advertised fares.
+    const rows = distinct([...source.prices.map(price => explicitCurrency(copy(price))), ...source.terms.map(copy)]);
     if (!rows.length) return link;
     const date = dayFormat(locale, market).format(new Date(source.checkedAt));
-    return `${link} <small>${e(t("asOf", { date }))}</small>${source.scope ? `<p>${e(source.scope)}</p>` : ""}${list(rows.map(e))}`;
+    return `${link} <small>${e(t("asOf", { date }))}</small>${source.scope ? `<p>${e(copy(source.scope))}</p>` : ""}${list(rows.map(e))}`;
   }));
-  const booking = section.reservationOnly
-    ? distinct((section.booking ?? []).map(({ url, title, label }) => sourceLink(url, title ?? label ?? url))).slice(0, 3) : [];
+  const booking = section.reservationOnly && (!section.nonPublicAccess || section.nonPublicAccess === "bookingRequired")
+    ? distinct((section.booking ?? []).filter(({ url }) => operator !== "Medley" || url === section.sources.booking?.url)
+      .map(({ url, title, label }) => sourceLink(url, copy(title || label || url)))) : [];
   return [
     pools.length ? header(heading, t("pools")) + list(pools) : "",
     admission.length || booking.length ? header(heading, t("beforeYouGo")) + list([...booking, ...admission]) : "",
@@ -50,18 +68,21 @@ export function staticVisitorFacts(section, { locale, market, now, heading = "h2
 }
 
 export function staticNordicHours(section, { locale, market, now, heading = "h3" }) {
+  const copy = text => staticText(text, locale, market);
   const today = localBuildDate(now, market);
   const dates = Array.from({ length: 7 }, (_, index) => addDays(today, index));
   const formatter = dayFormat(locale, market);
   const formatDate = date => formatter.format(new Date(date));
   const t = (message, values) => translate(locale, message, values);
+  const privateOnly = section.nonPublicAccess === "privateHire" || section.nonPublicAccess === "schoolClubOnly";
   const sub = heading === "h2" ? "h3" : "h4";
   const notices = [
     ...(section.closure && dates.some(date => noticeApplies(section.closure, date)) ? [section.closure] : []),
     ...(section.notices ?? []).filter(notice => dates.some(date => visitDisruption(section, notice, date))),
   ];
   const noticeRows = distinct(notices.map(notice => {
-    const text = sourceLink(notice.url, notice.text) || e(notice.text);
+    const reason = copy(notice.text);
+    const text = sourceLink(notice.url, reason) || e(reason);
     return [text, ...distinct([notice.from, notice.to]).map(formatDate).map(e)].join(" · ");
   }));
   const programmes = [];
@@ -87,12 +108,13 @@ export function staticNordicHours(section, { locale, market, now, heading = "h3"
       if (!intervals || variants.some(variant => JSON.stringify(variant) !== JSON.stringify(intervals))) return [];
       for (const edition of current) shown.add(edition);
       const times = intervals.length ? intervals.map(interval =>
-        `${time(interval.start)}–${time(interval.end)}${interval.restricted ? ` (${e(t("limited"))})` : ""}${interval.note ? ` (${e(interval.note)})` : ""}`).join(" · ")
+        `${time(interval.start)}–${time(interval.end)}${interval.restricted ? ` (${e(t(generallyBookable(interval) && !privateOnly ? "bookingRequired" : "limited"))})` : ""}${interval.note ? ` (${e(copy(interval.note))})` : ""}`).join(" · ")
         : e(t("closed"));
       return [`<tr><th scope="row"><time datetime="${date}">${e(formatDate(date))}</time></th><td>${times}</td></tr>`];
     });
     if (!rows.length) return [];
-    const scope = section.reservationOnly || first.bookingSlots || first.weeklyBookingSlots ? t("swimBooking")
+    const scope = privateOnly ? t(section.nonPublicAccess)
+      : section.reservationOnly || section.nonPublicAccess === "bookingRequired" || first.bookingSlots || first.weeklyBookingSlots ? t("swimBooking")
       : section.memberSwimming ? t("memberSwimming") : t("hours");
     const official = sourceLink(first.source.url, t("officialHours"));
     const size = first.poolLength ? `${new Intl.NumberFormat(locale).format(first.poolLength)} m` : "";
@@ -102,13 +124,13 @@ export function staticNordicHours(section, { locale, market, now, heading = "h3"
     const poolName = first.poolName && (!first.label || key(first.label) !== key(first.poolName))
       ? poolLabel(first.poolName, locale, native) || first.poolName : "";
     const poolType = !first.poolName && genericPool && (poolLabel(genericPool, locale, "en") || genericPool);
-    const labels = [scope, first.kind === "entry" ? t("swimAccess") : "", first.label, poolName || poolType].filter(Boolean);
+    const labels = [scope, first.kind === "entry" ? t("swimAccess") : "", copy(first.label), poolName || poolType].filter(Boolean);
     if (size && !labels.some(label => key(label).includes(key(size)))) labels.push(size);
     const programmeTitle = [...new Map(labels.map(label => [key(label), label])).values()].join(" · ");
     const checkedDates = distinct([...shown].map(hours => hours.source.checkedAt)).sort((a, b) => Date.parse(a) - Date.parse(b));
     const checked = checkedDates.find(stamp => Date.parse(stamp) <= +now);
     const recorded = [official, checked && e(t("asOf", { date: formatter.format(new Date(checked)) }))].filter(Boolean);
-    const notes = distinct([...shown].flatMap(hours => hours.notes));
+    const notes = distinct([...shown].flatMap(hours => hours.notes).map(copy));
     return [header(sub, programmeTitle) + (recorded.length ? `<p>${recorded.join(" · ")}</p>` : "")
       + `<table><caption>${e(formatDate(dates[0]))} – ${e(formatDate(dates.at(-1)))}</caption><tbody>${rows.join("")}</tbody></table>`
       + (notes.length ? list(notes.map(e)) : "")];

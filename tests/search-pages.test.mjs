@@ -274,3 +274,100 @@ test("iPhone help pages share their own language, topic and canonical location",
   }
   assert.equal(descriptions.size, 4);
 });
+
+test("the HTML available before hydration keeps visit conditions, credits and programme boundaries", async t => {
+  const dist = await mkdtemp(join(tmpdir(), "swim-search-facts-"));
+  t.after(() => rm(dist, { recursive: true, force: true }));
+  const current = { url: "https://pool.example/admission", checkedAt: now.toISOString() };
+  const main = section({
+    reservationOnly: true, sources: { ...section().sources, booking: { ...source, url: "https://pool.example/book" } },
+    booking: [{ title: "Boka tre timmars spaentré", url: "https://pool.example/book" },
+      { title: "Staff sessions", url: "https://pool.example/staff" }],
+    admission: [{ ...current, title: "Dagspa utan övernattning", scope: "Priser",
+      prices: ["Adults 80 kr", "Youth 60 kr", "Child 50 kr", "Family 200 kr", "Groups 150 kr", "Students 55 kr"],
+      terms: ["Entréavgift till badet gäller även om du inte ska bada."] }],
+    notices: [{ from: "2026-12-22", to: "2026-12-22", text: "Stängt för säsongen", url: source.url }],
+    hours: [{ ...section().hours[0], label: "Bad", notes: ["Öppettiderna anger receptionens öppettider."],
+      source: { ...source, url: "https://pool.example/weekly" },
+      week: [[{ start: 540, end: 765, restricted: true, publicBookable: true, note: "Motionssim" }], [], [], [], [], [], []] }],
+    photos: [{ ...section().photos[0], caption: "Tornkällan på Villa Foresta, foto Chatarina Lundin" }],
+  });
+  const forHire = section({ id: "hire", nonPublicAccess: "privateHire" });
+  const sole = section().hours[0];
+  const bookable = section({ id: "slots", hours: [{ ...sole, bookingSlots: true }] });
+  const second = section({ id: "contacts2", contact: { email: "outside@example.se" } });
+  const first = section({ id: "contacts1", contact: { phone: "+46 70 000 00 00" } });
+  const secondEdition = section({ id: "editions", hours: [
+    { ...sole, validTo: "2026-12-26", notes: ["First rule"] },
+    { ...sole, validTo: "2026-12-22", notes: ["Second rule"] },
+    { ...sole, validTo: "2026-12-18", notes: ["Expired rule"] },
+  ] });
+  const catalogue = { generatedAt: now.toISOString(), facilities: [
+    { ...facility("test-medley", "Test Medley", [main]), operator: "Medley" },
+    facility("hires", "For hire", [forHire]), facility("separate", "Separate sessions", [bookable]),
+    facility("contacts", "Two sections", [first, second]), facility("editions", "Two editions", [secondEdition]),
+  ] };
+  await publishSearchPages({ dist: pathToFileURL(dist + "/"), template, base: "/", site: "https://swim.voltura.se",
+    catalogue, production: false, createRevision: () => "test-facts", now });
+  const page = async (id, prefix = "") => load(await readFile(join(dist, prefix, "bad", id, "index.html"), "utf8"));
+  const text = $ => $("main").text();
+  const en = await page("test-medley");
+  const sv = await page("test-medley", "sv");
+  await t.test("the sixth fare and the eligibility terms survive", () => {
+    assert.match(text(sv), /Students 55 SEK/u);
+    assert.match(text(sv), /även om du inte ska bada/u);
+  });
+  await t.test("only the verified Medley reservation URL is offered", () => {
+    assert.equal(en('main a[href$="/staff"]').length, 0);
+    assert.ok(en('main a[href$="/book"]').length);
+  });
+  await t.test("booking instructions and admission scope use reviewed English", () => {
+    assert.match(text(en), /Book three hours of spa access/u);
+    assert.match(text(en), /Day spa without an overnight stay/u);
+    assert.match(text(en), /Prices/u);
+    assert.match(text(en), /Admission applies even if you are accompanying someone/u);
+    assert.match(text(sv), /Dagspa utan övernattning/u);
+  });
+  await t.test("weekly programme labels, interval notes and conditions are readable in English", () => {
+    assert.match(en("main h3").text(), /Swimming/u);
+    assert.match(en("td").text(), /Lap swimming/u);
+    assert.match(text(en), /The opening times shown are reception hours/u);
+    assert.match(text(sv), /Motionssim/u);
+  });
+  await t.test("single-day notices give one date and the reviewed reason", () => {
+    assert.match(text(en), /Closed for the season/u);
+    assert.equal(sv("li").filter((_, el) => sv(el).text().includes("Stängt för säsongen")).text().match(/22 dec/gu)?.length, 1);
+  });
+  await t.test("the cover and its social descriptions include the English photo credit", () => {
+    const expected = "Tornkällan at Villa Foresta. Photo by Chatarina Lundin";
+    assert.equal(en("figure img").attr("alt"), expected);
+    assert.ok(en("figcaption").text().includes(expected));
+    assert.equal(en('meta[property="og:image:alt"]').attr("content"), expected);
+    assert.equal(en('meta[name="twitter:image:alt"]').attr("content"), expected);
+    assert.match(sv("figcaption").text(), /foto Chatarina Lundin/u);
+  });
+  await t.test("a separately sourced weekly programme has its own official link", () => {
+    assert.ok(en('main a[href$="/weekly"]').length);
+  });
+  await t.test("the verified session shows the booking condition in its own row", () => {
+    assert.match(en("td").text(), /Advance booking required/u);
+  });
+  await t.test("private hire is identified even when the ordinary times have no restriction flag", async () => {
+    assert.match(text(await page("hires")), /Private hire only/u);
+  });
+  const ld = $ => JSON.parse($('script[type="application/ld+json"]').first().text());
+  await t.test("separate bookings do not advertise walk-in business hours", async () => {
+    assert.equal(ld(await page("separate")).openingHoursSpecification, undefined);
+  });
+  await t.test("a phone in one section does not hide the email from another", async () => {
+    const contact = ld(await page("contacts"));
+    assert.equal(contact.telephone, "+46700000000");
+    assert.equal(contact.email, "outside@example.se");
+  });
+  await t.test("identical overlapping time spans retain conditions from both current editions", async () => {
+    const html = text(await page("editions"));
+    assert.match(html, /First rule/u);
+    assert.match(html, /Second rule/u);
+    assert.doesNotMatch(html, /Expired rule/u);
+  });
+});
