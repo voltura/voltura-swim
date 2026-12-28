@@ -55,8 +55,9 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
     if (filters.county && countyForMunicipality(code) !== filters.county || filters.municipality && code !== filters.municipality) return [];
     const candidateSections = filters.spa ? facility.sections.filter(section => section.spaSource) : facility.sections;
     if (!candidateSections.length || amenities.some(key => facilityAmenity(facility, key, visitTime.date, candidateSections).available !== true)) return [];
-    const matchingPools = (section: Section) => section.pools.filter(pool => !pool.restricted && (!filters.length || swimmingLength(pool) === filters.length)
-      && (!filters.temperature || (pool.temperature?.[0] ?? pool.temperatureMinimum ?? -Infinity) >= filters.temperature));
+    const eligiblePool = (pool: Pool) => !pool.restricted && (!filters.length || swimmingLength(pool) === filters.length)
+      && (!filters.temperature || (pool.temperature?.[0] ?? pool.temperatureMinimum ?? -Infinity) >= filters.temperature);
+    const matchingPools = (section: Section) => section.pools.filter(eligiblePool);
     const datedWindows = (section: Section, date = visitTime.date) => section.schedules.flatMap(schedule => {
       if (!schedule.checkedAt || !fresh({ url: schedule.url, checkedAt: schedule.checkedAt }, now)
         || !schedule.from || !schedule.to || date < schedule.from || date > schedule.to) return [];
@@ -148,12 +149,21 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
     const chosen = planMatches.get(target.id);
     const laneLength = filters.length || chosen?.hours.poolLength;
     const laneInfo: { length: number | undefined; count: number }[] = [];
-    if (plan && chosen && !chosen.hours.facilityOnly) {
-      // The card identifies a lane count only by length. Avoid duplicates
-      // and leave disagreement to the separately linked schedules.
+    if (plan && chosen && !chosen.hours.facilityOnly && target.schedules.length) {
+      // A schedule identifies lanes by length only. For a particular basin,
+      // activity or minimum temperature, every possible pool of that length
+      // must match. Keep unrelated counts on the separately linked schedules.
+      const specific = chosen.hours.poolName || chosen.hours.poolKind || filters.temperature;
+      const canAssign = (length?: number) => {
+        if (!specific) return true;
+        if (!length) return false;
+        const possible = target.pools.filter(pool => !pool.restricted && swimmingLength(pool) === length);
+        return possible.length > 0 && possible.every(pool => eligiblePool(pool) && matchesProgramme(target, chosen.hours, pool));
+      };
       const counts = new Map<number | undefined, number | null>();
       for (const { length, window } of currentWindows(target, { date: plan.date, minute: chosen.swimFrom })) {
         if (laneLength && length !== laneLength || window.publicLanes === null) continue;
+        if (!canAssign(length)) continue;
         const previous = counts.get(length);
         counts.set(length, previous === undefined || previous === window.publicLanes ? window.publicLanes : null);
       }

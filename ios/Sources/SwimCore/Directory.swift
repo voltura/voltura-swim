@@ -78,11 +78,13 @@ public enum SwimDirectory {
         let length = filters.plan?.length ?? filters.length
         let temperature = filters.plan?.temperature ?? filters.temperature
 
+        func eligiblePool(_ pool: Pool) -> Bool {
+            pool.restricted != true && (length == nil || pool.swimmingLength == length)
+                && (temperature.map { (pool.temperature?.low ?? pool.temperatureMinimum ?? -.infinity) >= $0 } ?? true)
+        }
+
         func pools(_ section: PoolSection) -> [Pool] {
-            section.pools.filter { pool in
-                pool.restricted != true && (length == nil || pool.swimmingLength == length)
-                    && (temperature.map { (pool.temperature?.low ?? pool.temperatureMinimum ?? -.infinity) >= $0 } ?? true)
-            }
+            section.pools.filter(eligiblePool)
         }
 
         func datedWindows(_ section: PoolSection, on day: String) -> [(length: Double?, window: LaneWindow)] {
@@ -98,7 +100,7 @@ public enum SwimDirectory {
             section.pools.filter { $0.restricted != true && $0.swimmingLength == length }.reduce(0) { $0 + ($1.quantity ?? 1) }
         }
 
-        func matches(_ group: Hours, in section: PoolSection, pool: Pool) -> Bool {
+        func matchesProgramme(_ group: Hours, in section: PoolSection, pool: Pool) -> Bool {
             func basin(_ candidate: Pool) -> Bool {
                 (group.poolName == nil || group.poolName == candidate.name)
                     && (group.poolLength == nil || group.poolLength == candidate.swimmingLength)
@@ -119,9 +121,9 @@ public enum SwimDirectory {
             func specific(_ hours: Hours) -> Bool {
                 hours.poolName != nil || hours.poolLength != nil || hours.poolKind != nil
             }
-            if specific(group) { return matching.contains { matches(group, in: section, pool: $0) } }
+            if specific(group) { return matching.contains { matchesProgramme(group, in: section, pool: $0) } }
             return !section.hours.contains { hours in
-                hours.kind == .swim && specific(hours) && matching.contains { matches(hours, in: section, pool: $0) }
+                hours.kind == .swim && specific(hours) && matching.contains { matchesProgramme(hours, in: section, pool: $0) }
             }
         }
 
@@ -129,7 +131,7 @@ public enum SwimDirectory {
             let day = arrival.time.date
             let closures = datedWindows(section, on: day).filter { $0.window.publicLanes == 0 }
             return section.hours.filter { $0.kind == .swim && includeHours(section, $0) }.flatMap { hours in
-                let programmePools = pools(section).filter { matches(hours, in: section, pool: $0) }
+                let programmePools = pools(section).filter { matchesProgramme(hours, in: section, pool: $0) }
                 let lengths: [Double?] = hours.facilityOnly == true ? [] : (hours.poolLength ?? length).map { [$0] }
                     ?? Array(Set(programmePools.map(\.swimmingLength)))
                 return clock.plannedWindows(hours, section: section, plan: arrival).compactMap { window -> DirectoryResult.Match? in
@@ -212,15 +214,24 @@ public enum SwimDirectory {
             let target = nearest.flatMap { best in included.first { $0.id == best.id } }
                 ?? included.first { $0.address != nil } ?? included[0]
             var laneInfo = [DirectoryResult.LaneInfo]()
-            if let plan = filters.plan, let chosen = matches[target.id], chosen.hours.facilityOnly != true {
+            if let plan = filters.plan, let chosen = matches[target.id], chosen.hours.facilityOnly != true, !target.schedules.isEmpty {
                 let laneLength = length ?? chosen.hours.poolLength
                 let start = chosen.window.swimFrom
-                // The card identifies a count only by pool length. Keep one
-                // consistent count per length and leave conflicts to the schedules.
+                // A length alone cannot assign lanes to a different or ambiguous basin.
+                let scoped = chosen.hours.poolKind != nil || chosen.hours.poolName != nil || temperature != nil
+                func canAssign(_ length: Double?) -> Bool {
+                    guard scoped else { return true }
+                    guard let length else { return false }
+                    let possible = target.pools.filter { $0.restricted != true && $0.swimmingLength == length }
+                    return !possible.isEmpty && possible.allSatisfy {
+                        eligiblePool($0) && matchesProgramme(chosen.hours, in: target, pool: $0)
+                    }
+                }
                 var conflicts = Set<Double?>()
                 for item in datedWindows(target, on: plan.time.date) {
                     guard item.window.start <= start, start < item.window.end, laneLength == nil || laneLength == item.length,
                           let count = item.window.publicLanes, !conflicts.contains(item.length) else { continue }
+                    if !canAssign(item.length) { continue }
                     if let existing = laneInfo.firstIndex(where: { $0.length == item.length }) {
                         if laneInfo[existing].count != count {
                             conflicts.insert(item.length)

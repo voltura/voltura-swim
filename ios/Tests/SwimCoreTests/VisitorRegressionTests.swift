@@ -954,3 +954,35 @@ extension VisitorRegressionTests {
         XCTAssertTrue(saved?.complete == true)
     }
 }
+
+extension VisitorRegressionTests {
+    private var mixedPools: [Fields] {
+        [["name": "Lap", "kind": "lap", "length": 25, "temperature": [26, 27]],
+         ["name": "Play", "kind": "leisure", "temperature": [30, 32]]]
+    }
+
+    func testNativeLanesStayWithTheNamedBasinOrActivity() throws {
+        for selector in [["poolKind": "leisure"], ["poolName": "Play"], ["poolKind": "lap"]] {
+            let group = programme([slot(480, 900)], selector)
+            let place = venue([section(["pools": mixedPools, "hours": [group], "schedules": [lanes(7, 540, 720)]])])
+            let results = try search(place) { $0.plan = .init(time: clock.today, duration: 30) }
+            XCTAssertEqual(results.first?.laneInfo.map(\.count), selector["poolKind"] == "lap" ? [7] : [])
+        }
+    }
+
+    func testNativeLanesRequireTheSelectedWaterTemperature() throws {
+        let place = venue([section(["pools": mixedPools, "schedules": [lanes(3, 540, 720)]])])
+        let results = try search(place) { $0.plan = .init(time: clock.today, duration: 30, temperature: 30) }
+        XCTAssertEqual(results.first?.laneInfo.count, 0)
+        let all = try search(place) { $0.plan = .init(time: clock.today, duration: 30) }
+        XCTAssertEqual(all.first?.laneInfo.map(\.count), [3])
+    }
+
+    func testNativeLanesRequireUnambiguousPoolWhenTwoHaveSameLength() throws {
+        let pools = [mixedPools[0], mixedPools[0].merging(["name": "Other"]) { _, next in next }]
+        let group = programme([slot(480, 900)], ["poolName": "Lap"])
+        let place = venue([section(["pools": pools, "hours": [group], "schedules": [lanes(4, 540, 720)]])])
+        let results = try search(place) { $0.length = 25; $0.plan = .init(time: clock.today) }
+        XCTAssertEqual(results.first?.laneInfo.count, 0)
+    }
+}

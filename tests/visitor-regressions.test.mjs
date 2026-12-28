@@ -1270,3 +1270,31 @@ test("older dictionaries cannot expose leftover model tokens or unreadable chara
   assert.deepEqual(entries, new Map([["Bastu", "Gufubað"], ["Hvar?", "Hvar?"]]));
   assert.equal(network.mock.callCount(), 0, "A new copy of this immutable release would contain the same markers");
 });
+
+const planAtTen = { date, minute: 600, duration: 30 };
+const lapAndPlay = [
+  { name: "Lap", kind: "lap", length: 25, temperature: [26, 27] },
+  { name: "Play", kind: "leisure", temperature: [30, 32] },
+];
+
+test("a leisure programme cannot borrow the lap pool’s lanes from a different basin", () => {
+  const pools = lapAndPlay, schedules = [lanes(540, 720, 7)];
+  for (const selector of [{ poolKind: "leisure" }, { poolName: "Play" }]) {
+    const f = fixture({ hours: [hours(540, 720, selector)], pools, schedules });
+    assert.deepEqual(search(f, { plan: planAtTen })[0].laneInfo, []);
+  }
+  const lap = fixture({ hours: [hours(540, 720, { poolKind: "lap" })], pools, schedules });
+  assert.deepEqual(search(lap, { plan: planAtTen })[0].laneInfo, [{ length: 25, count: 7 }]);
+});
+
+test("a temperature-only visit displays lanes only for pools warm enough for the plan", () => {
+  const f = fixture({ pools: lapAndPlay, schedules: [lanes(540, 720, 3)] });
+  assert.deepEqual(search(f, { plan: { ...planAtTen, temperature: 30 } })[0].laneInfo, []);
+  assert.deepEqual(search(f, { plan: planAtTen })[0].laneInfo, [{ length: 25, count: 3 }]);
+});
+
+test("one of two equal-length pools cannot claim a count that identifies only the length", () => {
+  const f = fixture({ pools: [lapAndPlay[0], { ...lapAndPlay[0], name: "Other" }],
+    hours: [hours(540, 720, { poolName: "Lap" })], schedules: [lanes(540, 720, 4)] });
+  assert.deepEqual(search(f, { length: 25, plan: planAtTen })[0].laneInfo, []);
+});
