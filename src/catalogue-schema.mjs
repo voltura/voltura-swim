@@ -123,7 +123,7 @@ export function isCatalogue(data, minimumFacilities = 1) {
       && optional(section.admission, entries => list(entries, entry => source(entry) && timestamp(entry.checkedAt)
         && text(entry.title) && optional(entry.scope, text) && list(entry.prices, text) && list(entry.terms, text)))
       && optional(section.photos, photos => list(photos, photo => url(photo?.url) && url(photo.source) && text(photo.caption)
-        && optional(photo.publisher, text) && optional(photo.cover, flag)
+        && optional(photo.publisher, text) && optional(photo.credit, text) && optional(photo.cover, flag)
         && optional(photo.preview, url) && optional(photo.license, license =>
           text(license?.name) && Boolean(license.name.trim()) && url(license.url) &&
           text(photo.publisher) && Boolean(photo.publisher.trim()) && Boolean(photo.caption.trim()))))

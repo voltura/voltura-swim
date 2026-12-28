@@ -13,7 +13,7 @@ struct FacilityScreen: View {
     @State private var area: String?
     @State private var plan: SwimPlan?
     @State private var sheet: Sheet?
-    @State private var photoIndex = 0
+    @State private var selectedPhoto = ""
     let route: FacilityRoute
 
     init(route: FacilityRoute) {
@@ -26,6 +26,7 @@ struct FacilityScreen: View {
         let t = state.copy
         if let facility = state.facilitiesByID[route.id] {
             let sections = area.flatMap { selected in facility.sections.first { $0.id == selected }.map { [$0] } } ?? facility.sections
+            let photos = Photo.gallery(in: sections)
             let visit = FacilityVisit(facility: facility, sections: sections, plan: self.plan, now: state.now, online: state.online)
             let plan = visit.plan
             let activeDate = visit.activeDate
@@ -71,7 +72,7 @@ struct FacilityScreen: View {
                    let url = operatorURL(babysim.url) {
                     Section(t("babysim")) { Link(t("website"), destination: url) }
                 }
-                photoGallery(sections)
+                photoGallery(photos, venue: facility.name)
                 RatingSection(facility: facility)
                 surrounding(facility: facility, sections: sections)
                 Section {
@@ -102,7 +103,7 @@ struct FacilityScreen: View {
                 case .directions:
                     DirectionsScreen(sections: sections, mode: state.preferences.travelMode ?? .routeDefault)
                 case .photos:
-                    PhotoViewer(photos: sections.flatMap { $0.photos ?? [] }, index: photoIndex)
+                    PhotoViewer(photos: photos, venue: facility.name, selection: $selectedPhoto)
                 }
             }
         } else {
@@ -164,18 +165,17 @@ struct FacilityScreen: View {
     }
 
     @ViewBuilder
-    private func photoGallery(_ sections: [PoolSection]) -> some View {
+    private func photoGallery(_ photos: [Photo], venue: String) -> some View {
         let t = state.copy
-        let photos = sections.flatMap { $0.photos ?? [] }
         if !photos.isEmpty {
             Section(t("photos")) {
                 ScrollView(.horizontal) {
                     HStack(alignment: .top, spacing: 12) {
-                        ForEach(Array(photos.enumerated()), id: \.offset) { index, photo in
+                        ForEach(Array(photos.enumerated()), id: \.element.galleryID) { index, photo in
                             VStack(alignment: .leading, spacing: 6) {
                                 if let url = operatorURL(photo.preview ?? photo.url) {
                                     Button {
-                                        photoIndex = index
+                                        selectedPhoto = photo.galleryID
                                         sheet = .photos
                                     } label: {
                                         AsyncImage(url: url) { phase in
@@ -192,11 +192,12 @@ struct FacilityScreen: View {
                                         .clipShape(RoundedRectangle(cornerRadius: 12))
                                     }
                                     .buttonStyle(.plain)
-                                    .accessibilityLabel(state.source(photo.caption))
+                                    .accessibilityLabel(photo.accessibleDescription(venue: venue,
+                                        position: t.number(index + 1) + " / " + t.number(photos.count)) { state.source($0) })
                                 }
                                 if !photo.caption.isEmpty { Text(state.source(photo.caption)).font(.caption) }
                                 if let url = operatorURL(photo.source) {
-                                    Link(photo.publisher ?? t("photoBy"), destination: url).font(.caption2)
+                                    Link(photo.attribution ?? t("photoBy"), destination: url).font(.caption2)
                                 }
                                 if let license = photo.license, let url = operatorURL(license.url) {
                                     Link(license.name, destination: url).font(.caption2)
@@ -603,56 +604,61 @@ private struct DirectionsScreen: View {
 private struct PhotoViewer: View {
     @Environment(SwimState.self) private var state
     @Environment(\.dismiss) private var dismiss
-    @State private var index: Int
     let photos: [Photo]
+    let venue: String
+    @Binding var selection: String
 
-    init(photos: [Photo], index: Int) {
-        self.photos = photos
-        _index = State(initialValue: index)
+    private func move(_ step: Int) {
+        if let next = photos.photoIndex(for: selection, offset: step) { selection = photos[next].galleryID }
     }
 
     var body: some View {
         let t = state.copy
-        NavigationStack {
-            TabView(selection: $index) {
-                ForEach(photos.indices, id: \.self) { index in
-                    let photo = photos[index]
-                    VStack(spacing: 10) {
-                        if let url = operatorURL(photo.url) {
-                            AsyncImage(url: url) { phase in
-                                if let image = phase.image { image.resizable().scaledToFit() }
-                                else if phase.error != nil { ContentUnavailableView(t("photoError"), systemImage: "photo") }
-                                else { ProgressView() }
+        if let current = photos.photoIndex(for: selection) {
+            NavigationStack {
+                TabView(selection: $selection) {
+                    ForEach(Array(photos.enumerated()), id: \.element.galleryID) { index, photo in
+                        VStack(spacing: 10) {
+                            if let url = operatorURL(photo.url) {
+                                AsyncImage(url: url) { phase in
+                                    if let image = phase.image { image.resizable().scaledToFit() }
+                                    else if phase.error != nil { ContentUnavailableView(t("photoError"), systemImage: "photo") }
+                                    else { ProgressView() }
+                                }
+                                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                .accessibilityLabel(photo.accessibleDescription(venue: venue,
+                                    position: t.number(index + 1) + " / " + t.number(photos.count)) { state.source($0) })
                             }
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
-                            .accessibilityLabel(state.source(photo.caption))
+                            if !photo.caption.isEmpty { Text(state.source(photo.caption)).font(.subheadline) }
+                            if let url = operatorURL(photo.source) {
+                                Link(photo.attribution ?? t("photoBy"), destination: url).font(.footnote)
+                            }
+                            if let license = photo.license, let url = operatorURL(license.url) {
+                                Link(license.name, destination: url).font(.footnote)
+                            }
                         }
-                        if !photo.caption.isEmpty { Text(state.source(photo.caption)).font(.subheadline) }
-                        if let url = operatorURL(photo.source) {
-                            Link(photo.publisher ?? t("photoBy"), destination: url).font(.footnote)
-                        }
-                        if let license = photo.license, let url = operatorURL(license.url) {
-                            Link(license.name, destination: url).font(.footnote)
-                        }
+                        .padding()
+                        .tag(photo.galleryID)
+                    }
+                }
+                .tabViewStyle(.page(indexDisplayMode: .never))
+                .safeAreaInset(edge: .bottom) {
+                    HStack {
+                        Button(t("previous"), systemImage: "chevron.left") { move(-1) }.disabled(current == 0)
+                        Spacer()
+                        Text(t.number(current + 1) + " / " + t.number(photos.count)).font(.footnote.monospacedDigit())
+                        Spacer()
+                        Button(t("next"), systemImage: "chevron.right") { move(1) }.disabled(current == photos.count - 1)
                     }
                     .padding()
-                    .tag(index)
                 }
+                .navigationTitle(t("photos"))
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar { ToolbarItem(placement: .confirmationAction) { Button(t("done")) { dismiss() } } }
             }
-            .tabViewStyle(.page(indexDisplayMode: .never))
-            .safeAreaInset(edge: .bottom) {
-                HStack {
-                    Button(t("previous"), systemImage: "chevron.left") { index -= 1 }.disabled(index <= 0)
-                    Spacer()
-                    Text(t.number(index + 1) + " / " + t.number(photos.count)).font(.footnote.monospacedDigit())
-                    Spacer()
-                    Button(t("next"), systemImage: "chevron.right") { index += 1 }.disabled(index >= photos.count - 1)
-                }
-                .padding()
-            }
-            .navigationTitle(t("photos"))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button(t("done")) { dismiss() } } }
+        } else {
+            // The operator withdrew the selected photo while the sheet was open.
+            Color.clear.onAppear { dismiss() }
         }
     }
 }

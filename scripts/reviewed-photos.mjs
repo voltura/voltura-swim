@@ -89,9 +89,10 @@ export function applyReviewedPhotos(facilities, sources = reviewedPhotos, destin
       if (!photo.preview && preview) changes.preview = preview;
       if (review && (photo.license?.name !== review.license.name || photo.license?.url !== review.license.url ||
           photo.caption !== review.caption || photo.publisher !== review.publisher || photo.source !== review.source ||
+          review.credit && photo.credit !== review.credit ||
           review.cover === false && photo.cover !== false)) {
         Object.assign(changes, { license: review.license, caption: review.caption, publisher: review.publisher, source: review.source,
-          ...(review.cover === false && { cover: false }) });
+          ...(review.credit && { credit: review.credit }), ...(review.cover === false && { cover: false }) });
       }
       if (!Object.keys(changes).length) return photo;
       attributionChanged = true;

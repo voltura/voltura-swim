@@ -7,7 +7,7 @@ import { countyPagePath, escape as html, facilityPagePath, href, poolMapPath, se
 import { applyReviewedAbsences, amenityKeys, backfillReviewedSpas, publicLapLengths, sectionAmenity, swimmingLength } from "../src/model.ts";
 import { directions } from "../src/location.ts";
 import { phoneContacts } from "../src/phone.ts";
-import { facilityThumbnails } from "../src/photos.ts";
+import { facilityThumbnails, photoAttribution } from "../src/photos.ts";
 import { spaCountyIndexPath, spaFacilities, spaGuideCopy, spaPagePath } from "../src/spa-guides.ts";
 import { matchesSwedishPages } from "./swedish-pages.mjs";
 import { translate } from "../src/i18n.ts";
@@ -426,7 +426,8 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
       const image = photo ? { url: photo.preview ?? photo.url, alt: caption || facility.name } : undefined;
       const licenseLink = photo?.license && href(photo.license.url) !== "#"
         ? ` · <a href="${href(photo.license.url)}" rel="license">${html(photo.license.name)}</a>` : "";
-      const figure = photo ? `<figure><img src="${href(image.url)}" alt="${html(image.alt)}" loading="lazy">${photo.caption || photo.publisher ? `<figcaption>${photo.caption ? `${html(caption)} · ` : ""}<a href="${href(photo.source)}">${html(words.photoBy)}${photo.publisher ? ` ${html(photo.publisher)}` : ""}</a>${licenseLink}</figcaption>` : ""}</figure>` : "";
+      const attribution = photo && photoAttribution(photo);
+      const figure = photo ? `<figure><img src="${href(image.url)}" alt="${html(image.alt)}" loading="lazy">${photo.caption || attribution ? `<figcaption>${photo.caption ? `${html(caption)} · ` : ""}<a href="${href(photo.source)}">${html(words.photoBy)}${attribution ? ` ${html(attribution)}` : ""}</a>${licenseLink}</figcaption>` : ""}</figure>` : "";
       const sections = facility.sections.map(section => facility.sections.length > 1
         ? `<h2>${html(section.name)}</h2>\n        ${sectionDetails(section, facility, "h3")}` : sectionDetails(section, facility, "h2")).join("\n        ");
       await publish(facilityPagePath(facility.id), facility.name, description, `

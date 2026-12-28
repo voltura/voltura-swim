@@ -12,7 +12,7 @@ import type { PoolRating } from "./ratings";
 import { localizedPoolLabel, localizedSource } from "./catalogue-localization";
 import { sourceTextIsOriginal } from "./source-text";
 import { accessWording, hoursLabelNeedsReview } from "./source-policy";
-import { gallery, galleryIdentity, type Photo } from "./photos";
+import { gallery, galleryIdentity, photoAttribution, type Photo } from "./photos";
 import { detailedTimetable, poolAccessSummary, statusTimetables, type PoolAccessSummary, type StatusTimetable } from "./status-timetable";
 
 export type Translate = (key: Message, values?: Record<string, string | number>) => string;
@@ -685,7 +685,7 @@ function photosView(facility: Facility, ctx: ViewContext) {
       <img src="${href(photo.url)}" data-preview="${photo.preview ? href(photo.preview) : ""}" loading="lazy" decoding="async" alt="${e(copy.text)}" referrerpolicy="no-referrer">
       <span class="photo-error" hidden>${icon("photo")}${e(t("photoError"))}</span></button>
       <figcaption>${photo.caption ? sourceSpan(photo.caption, locale) : ""}
-        <a href="${href(photo.source)}" target="_blank" rel="noopener">${e(t("photoBy"))} · ${e(photo.publisher ?? facility.operator)}</a>
+        <a href="${href(photo.source)}" target="_blank" rel="noopener">${e(t("photoBy"))} · ${e(photoAttribution(photo, facility.operator))}</a>
         ${photo.license ? `<a href="${href(photo.license.url)}" target="_blank" rel="license noopener">${e(photo.license.name)}</a>` : ""}</figcaption></figure>`; }).join("")}
     </div></section>`;
 }

@@ -70,7 +70,7 @@ test("facility pages carry hours, photo, directions, contact and structured data
       }] })]),
       facility("licensed-pool", "Licensed Pool", [section({
         id: "section-licensed",
-        photos: [{ ...section().photos[0], url: "https://pool.example/licensed.jpg", preview: undefined,
+        photos: [{ ...section().photos[0], url: "https://pool.example/licensed.jpg", preview: undefined, credit: "Photographer & Co",
           license: { name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/" } }],
         pools: [{ name: "Members", restricted: true, length: 50 }, { name: "Lap", length: 25 }],
         hours: [{ ...section().hours[0], source: { ...source, checkedAt: now.toISOString() } }],
@@ -163,6 +163,7 @@ test("facility pages carry hours, photo, directions, contact and structured data
   assert.match(full, /Valid .* – .* · Checked/);
 
   const licensed = await readFile(join(dist, "bad/licensed-pool/index.html"), "utf8");
+  assert.match(licensed, /Photographer &amp; Co/u);
   assert.match(licensed, /<figcaption>[^]*?<a href="https:\/\/creativecommons.org\/licenses\/by\/4.0\/" rel="license">CC BY 4.0<\/a><\/figcaption>/u);
   assert.match(licensed, /tel:\+46303726800/u);
   assert.match(licensed, /"telephone":"\+46303726800"/u);

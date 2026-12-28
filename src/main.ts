@@ -41,7 +41,7 @@ import { replayTourLabel } from "./tour-menu";
 import { installTooltips } from "./tooltips";
 import { watchForAppUpdates } from "./updates";
 import { backToTopButton, cardThumbnail, coverageLocationButton, facilityCard, facilityCardRoute, facilityDetail, formattedDate, laneRows, mapAvailabilitySummary, type DetailTab, type ViewContext } from "./views";
-import { facilityThumbnails, gallery, galleryIdentity, type Photo } from "./photos";
+import { facilityThumbnails, gallery, galleryIdentity, photoAttribution, type Photo } from "./photos";
 import { createVenueWarmup, type VenueWarmupPlan } from "./venue-warmup";
 
 const travelModes = [["", "routeDefault", "directions"], ["driving", "driving", "car"], ["transit", "transit", "train"],
@@ -2342,7 +2342,7 @@ function renderPhoto(index: number, previous?: Photo) {
   }
   original.href = httpsUrl(item.url);
   credit.href = httpsUrl(item.source);
-  credit.textContent = `${t("photoBy")} · ${item.publisher ?? activePhotoFacility.operator}`;
+  credit.textContent = `${t("photoBy")} · ${photoAttribution(item, activePhotoFacility.operator)}`;
   dialog.querySelector(".lightbox")?.classList.toggle("photo-licensed", Boolean(item.license));
   license.hidden = !item.license;
   license.textContent = item.license?.name ?? "";

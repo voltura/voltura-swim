@@ -120,3 +120,33 @@ test("venue galleries collapse reviewed image variations without changing their 
   assert.equal(gallery(twoSections).length,1);
   assert.equal(facilityThumbnails([twoSections]).get("second-pool").url,tourism("cbis_product_large").url);
 });
+
+test("artist credits survive an attribution-only review and appear alongside the publisher", () => {
+  const data = fixture([{ ...archive, credit: "Old" }]);
+  const [venue] = data.facilities;
+  const [section] = venue.sections;
+  const reviewed = { [section.id]: [{ ...archive, credit: "Åsa & Bo" }] };
+  assert.ok(applyReviewedPhotos(data.facilities, reviewed));
+  assert.equal(applyReviewedPhotos(data.facilities, reviewed), 0);
+  assert.equal(section.photos[0].credit, "Åsa & Bo");
+  const $ = load(facilityDetail(venue, [venue], "photos", {
+    now: new Date("2026-12-10T23:10:00Z"), online: true, units: "metric", locale: "en", t: key => key,
+  }));
+  assert.equal($(".photo-grid figcaption a").first().text(), "photoBy · Åsa & Bo · Archive Photographer");
+});
+
+test("photo creator metadata must be text", () => {
+  assert.equal(isCatalogue(fixture([{ ...archive, credit: ["A"] }])), false);
+  assert.equal(isCatalogue(fixture([{ ...archive, credit: "A" }])), true);
+});
+
+test("gallery keeps a supplied credit during a cover change and avoids double credit lines", async () => {
+  const { photoAttribution } = await import("../src/photos.ts");
+  const [venue] = fixture([{ ...archive, credit: "Artist" }, { ...archive, cover: true }]).facilities;
+  const [photo] = gallery(venue);
+  assert.equal(photo.credit, "Artist");
+  assert.equal(photoAttribution(photo), "Artist · Archive Photographer");
+  assert.equal(photoAttribution({ ...photo, publisher: "Artist / Archive" }), "Artist / Archive");
+  assert.equal(photoAttribution({ ...photo, publisher: "Artist" }), "Artist");
+  assert.equal(photoAttribution({ ...photo, publisher: "Archive", credit: "Artist / Archive" }), "Artist / Archive");
+});

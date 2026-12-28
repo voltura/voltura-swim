@@ -1352,3 +1352,57 @@ extension VisitorRegressionTests {
         XCTAssertEqual(try listed([]).remainingClasses(clock), [])
     }
 }
+
+extension VisitorRegressionTests {
+    private func galleryPhoto(_ url: String, _ extra: Fields = [:]) -> Fields {
+        extra.merging(["url": url, "caption": "", "source": "https://example.org"]) { current, _ in current }
+    }
+
+    func testNativeGalleryMergesKnownResizesAndPreservesLicense() throws {
+        let first = galleryPhoto("https://motionera.stockholm/optimized/small/siteassets/pool.jpg?format=webp",
+                                 ["cover": true, "caption": "Pool"])
+        let license = ["name": "CC BY", "url": "https://example.org/cc"]
+        let credited = galleryPhoto("https://motionera.stockholm/siteassets/pool.jpg", ["publisher": "Town", "credit": "Local artist", "license": license])
+        for photos in [[first, credited], [credited, first]] {
+            let area: PoolSection = try decode(section(["photos": photos]))
+            let merged = Photo.gallery(in: [area])
+            XCTAssertEqual(merged.count, 1)
+            XCTAssertEqual(merged.first?.license?.name, "CC BY")
+            XCTAssertEqual(merged.first?.publisher, "Town")
+            XCTAssertEqual(merged.first?.attribution, "Local artist · Town")
+            XCTAssertEqual(merged.first?.caption, "Pool")
+        }
+    }
+
+    func testNativeGalleryRetainsArchiveQueriesAndDistinctLabels() throws {
+        let url = "https://archive.example.org/photo?id="
+        let photos = [galleryPhoto(url + "1"), galleryPhoto(url + "2"), galleryPhoto(url + "1")]
+        let area: PoolSection = try decode(section(["photos": photos]))
+        let gallery = Photo.gallery(in: [area])
+        XCTAssertEqual(gallery.map(\.url), [url + "1", url + "2"])
+        XCTAssertEqual(gallery.enumerated().map { index, photo in
+            photo.accessibleDescription(venue: "Town pool", position: String(index + 1)) { _ in "" }
+        }, ["Town pool · 1", "Town pool · 2"])
+    }
+
+    func testNativeGalleryTracksAnImageAcrossReorderAndWithdrawal() throws {
+        let first: Photo = try decode(galleryPhoto("https://example.org/1"))
+        let second: Photo = try decode(galleryPhoto("https://example.org/2"))
+        let updated: Photo = try decode(galleryPhoto("https://example.org/2", ["caption": "New"]))
+        let key = second.galleryID
+        XCTAssertEqual([first, second].photoIndex(for: key), 1)
+        XCTAssertEqual([updated, first].photoIndex(for: key), 0)
+        XCTAssertEqual([updated, first].photoIndex(for: key, offset: 1), 1)
+        XCTAssertNil([updated].photoIndex(for: key, offset: 1))
+        XCTAssertNil([updated].photoIndex(for: key, offset: -1))
+        XCTAssertNil([first].photoIndex(for: key))
+    }
+
+    func testNativeGalleryMigratesTheReviewedLegacyAminneImage() throws {
+        let legacy = "https://www.aminnefritid.se/images/gallery/"
+        let area: PoolSection = try decode(section(["photos": [galleryPhoto(legacy + "pool3.jpg"), galleryPhoto(legacy + "old.jpg")]]))
+        let gallery = Photo.gallery(in: [area])
+        XCTAssertEqual(gallery.map(\.url), ["https://swim.voltura.se/photos/aminne-bassang.jpg"])
+        XCTAssertEqual(gallery.first?.preview, "https://swim.voltura.se/photos/aminne-bassang-thumb.jpg")
+    }
+}

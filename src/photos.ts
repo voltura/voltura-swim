@@ -2,6 +2,16 @@ import { stockholmOperator, type Facility, type Section } from "./model.ts";
 
 export type Photo = NonNullable<Section["photos"]>[number];
 
+// A publisher can be an archive or host, with a different credited creator.
+// Preserve the full wording when the field already includes both.
+export function photoAttribution(photo: Photo, fallback = "") {
+  const creator = photo.credit?.trim();
+  const publisher = photo.publisher?.trim() || fallback;
+  if (!creator || publisher.split(/\s+[·/]\s+/u).includes(creator)) return publisher;
+  if (!publisher || creator.split(/\s+[·/]\s+/u).includes(publisher)) return creator;
+  return creator + " · " + publisher;
+}
+
 function photoIdentity(photo: Photo) {
   const url = new URL(photo.url);
   const path = url.pathname.replace(/^.*?(?=\/(?:siteassets|filer|uploads)\/)/u, "")
@@ -91,6 +101,7 @@ export function gallery(facility: Facility) {
     photos.set(key, {
       ...keeper,
       caption: keeper.caption || duplicate.caption,
+      ...(keeper.credit || !duplicate.credit ? {} : { credit: duplicate.credit }),
       ...(keeper.publisher || !duplicate.publisher ? {} : { publisher: duplicate.publisher }),
     });
   }

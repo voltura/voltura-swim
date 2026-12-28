@@ -113,7 +113,7 @@ export type Section = {
   amenities: Record<Exclude<AmenityKey, "babysim" | VisitorAmenityKey>, Amenity> & Partial<Record<"babysim" | VisitorAmenityKey, Amenity>>;
   schedules: Schedule[];
   booking: { title: string; url: string }[];
-  photos?: { url: string; preview?: string; source: string; caption: string; publisher?: string; cover?: boolean;
+  photos?: { url: string; preview?: string; source: string; caption: string; publisher?: string; credit?: string; cover?: boolean;
     license?: { name: string; url: string } }[];
   visit?: { notes: string[]; links: { title: string; url: string }[] };
   admission?: (Source & { title: string; scope?: string; prices: string[]; terms: string[] })[];

@@ -3196,7 +3196,7 @@ async function openChangingGallery(page, first, next) {
 test("photo credits and licence in the open viewer follow a corrected image record", async t => {
   const page = await openPage(t);
   const old = galleryPhoto("pool"), licence = "https://creativecommons.org/licenses/by-sa/3.0/";
-  const newPhoto = { ...old, publisher: "Archive", caption: "New caption",
+  const newPhoto = { ...old, publisher: "Archive", credit: "Artist & Co", caption: "New caption",
     source: "https://gallery.example/archive", license: { url: licence, name: "CC BY-SA 3.0" } };
   const refresh = await openChangingGallery(page, [old], [newPhoto]);
   await page.locator('[data-photo="0"]').click();
@@ -3204,6 +3204,8 @@ test("photo credits and licence in the open viewer follow a corrected image reco
   await refresh();
   assert.equal(await page.locator(".photo-license").getAttribute("href"), licence);
   assert.equal(await page.locator(".photo-credit").getAttribute("href"), newPhoto.source);
+  assert.match(await page.locator(".photo-credit").textContent(), /Artist & Co · Archive/u);
+  assert.match(await page.locator(".photo-grid figcaption").first().textContent(), /Artist & Co · Archive/u);
   assert.equal(await page.locator(".photo-credit").isVisible(), true);
   assert.equal(await page.locator(".photo-stage img").getAttribute("alt"), newPhoto.caption);
 });

@@ -290,6 +290,7 @@ public struct Photo: Codable, Hashable, Sendable {
     public let source: String
     public let caption: String
     public let publisher: String?
+    public let credit: String?
     public let cover: Bool?
     public let license: License?
 }
