@@ -47,27 +47,40 @@ for (const { code } of municipalities) {
 
 function countyTooltips(t: ViewContext["t"], catalog?: Catalog) {
   const totals = catalog && summarizeCoverage(catalog.facilities, new Map()).totals;
-  return new Map(counties.map(({ code, name }) => {
+  const listed = new Set<string>();
+  const labels = new Map(counties.map(({ code, name }) => {
     const municipalities = municipalityCounts.get(code) ?? 0;
     const details = [name, t(municipalities === 1 ? "oneMunicipality" : "municipalityCount", { count: municipalities })];
     if (totals) {
       const count = totals.get(code)?.count ?? 0;
+      if (count) listed.add(code);
       details.push(t(count === 1 ? "oneListedPool" : "listedPoolsCount", { count }));
     }
     return [code, details.join(" · ")];
   }));
+  return { labels, listed };
 }
 
-export function updateCountyMapTooltips(map: Element, t: ViewContext["t"], catalog?: Catalog) {
-  const tooltips = countyTooltips(t, catalog);
-  for (const link of map.querySelectorAll("[data-county-code]")) {
-    const label = tooltips.get(link.getAttribute("data-county-code") ?? "");
-    if (label && label !== link.getAttribute("data-tooltip")) link.setAttribute("data-tooltip", label);
+// Retain the focused SVG and its open tooltip only while the same links
+// and listed-only control still apply. Otherwise the caller rebuilds both.
+export function updateCountyMapTooltips(map: Element, t: ViewContext["t"], catalog: Catalog | undefined,
+  onlyListed: boolean, hasToggle: boolean) {
+  const { labels, listed } = countyTooltips(t, catalog);
+  if (hasToggle !== (listed.size !== counties.length)) return false;
+  const links = map.querySelectorAll("[data-county-code]");
+  if (onlyListed && links.length !== listed.size) return false;
+  for (const link of links) {
+    const code = link.getAttribute("data-county-code") ?? "";
+    if (onlyListed && !listed.has(code)) return false;
+    const label = labels.get(code);
+    if (!label) return false;
+    if (label !== link.getAttribute("data-tooltip")) link.setAttribute("data-tooltip", label);
   }
+  return true;
 }
 
 export function countyMap(title: string, countyPath: (code: string) => string | undefined, t: ViewContext["t"], catalog?: Catalog,
-  tooltips = countyTooltips(t, catalog)) {
+  tooltips = countyTooltips(t, catalog).labels) {
   const shape = (code: string) => `href="${e(boundaries)}#county-${code}"`;
   const land = counties.map(({ code }) =>
     `<use class="county-color-${labels[code].color}" ${shape(code)}/>`).join("");

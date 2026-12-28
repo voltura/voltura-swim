@@ -2819,3 +2819,67 @@ test("Danish regions update a spa guide kept open across midnight without losing
   assert.equal(await page.locator('.spa-header-nav a[href$="/regions/086/"]').count(), 1);
   assert.equal(await page.locator(".guide-directory .card").count() > 0, true);
 });
+
+async function changingCoverage(t, path, reduce = data => data.facilities) {
+  const page = await openPage(t, { locale: "en-US" });
+  const seed = JSON.parse(await readFile(catalogueFile, "utf8"));
+  let pointer = catalogue;
+  const url = id => dataHost + "data/releases/" + id + "/catalog.v1.json";
+  await page.route(dataHost + "data/current.v1.json", route => reply(route, pointer));
+  await page.route(url(catalogue.release), route => reply(route, { ...seed, facilities: reduce(seed) }));
+  await page.goto(origin + path);
+  await page.waitForFunction(() => document.getElementById("catalogue-age")?.textContent);
+  return { page, publish: async select => {
+    const before = await page.locator("#catalogue-age").textContent();
+    const generatedAt = new Date(Date.parse(pointer.generatedAt) + 60_000).toISOString();
+    pointer = { ...pointer, generatedAt, publishedAt: generatedAt, release: generatedAt.replace(/[-:.]/gu, "") };
+    await page.route(url(pointer.release), route => reply(route, { ...seed, generatedAt, facilities: select(seed) }));
+    await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+    await page.waitForFunction(value => document.getElementById("catalogue-age").textContent !== value, before);
+  } };
+}
+
+const withoutGotland = data => data.facilities.filter(item => !item.municipalityCode?.startsWith("09"));
+
+test("coverage updates the set of linked counties while the map is open", async t => {
+  const { page, publish } = await changingCoverage(t, "/counties/?view=map&listed=1", withoutGotland);
+  const links = page.locator(".county-map [data-county-code]");
+  const gotland = page.locator('.county-map [data-county-code="09"]');
+  assert.equal(await gotland.count(), 0);
+  await links.first().focus();
+  const focusedCode = await page.evaluate(() => document.activeElement.dataset.countyCode);
+  await publish(data => data.facilities);
+  assert.equal(await gotland.count(), 1);
+  assert.equal(await page.evaluate(() => document.activeElement.dataset.countyCode), focusedCode);
+  await gotland.focus();
+  await publish(withoutGotland);
+  assert.equal(await gotland.count(), 0);
+  assert.equal(await page.locator('[data-action="coverage-listed"]:focus').count(), 1);
+});
+
+test("coverage updates the listed-only switch when the last unlisted county appears", async t => {
+  const { page, publish } = await changingCoverage(t, "/counties/?view=map", withoutGotland);
+  const button = page.locator('[data-action="coverage-listed"]');
+  await button.focus();
+  await publish(data => data.facilities);
+  assert.equal(await button.count(), 0);
+  assert.equal(await page.locator(".county-switch a[aria-current]:focus").count(), 1);
+  await publish(withoutGotland);
+  await button.waitFor();
+});
+
+test("coverage keeps the municipality legend focused instead of its duplicate map shape", async t => {
+  const { page, publish } = await changingCoverage(t, "/counties/01/?view=map");
+  const entry = page.locator('.municipality-legend [data-municipality="0180"]');
+  await entry.focus();
+  await publish(withoutGotland);
+  assert.equal(await entry.evaluate(link => link === document.activeElement), true);
+});
+
+test("coverage keeps the heading focused across a fresh count and a keyboard return to the top", async t => {
+  const { page, publish } = await changingCoverage(t, "/counties/01/");
+  const heading = page.locator("#directory-heading");
+  await heading.focus();
+  await publish(withoutGotland);
+  assert.equal(await heading.evaluate(item => item === document.activeElement), true);
+});

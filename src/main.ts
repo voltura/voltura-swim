@@ -765,8 +765,8 @@ function updateCoverage(page: BrowsePage | undefined = coveragePage(), refreshMa
   if (!main || !page) return;
   const countyMap = main.querySelector(".county-map");
   if (countyMap && page === "counties" && !refreshMap) {
-    updateCountyMapTooltips(countyMap, t, catalogue);
-    return;
+    const onlyListed = new URLSearchParams(location.search).get(listedAreasParam) === "1";
+    if (updateCountyMapTooltips(countyMap, t, catalogue, onlyListed, !!main.querySelector(".coverage-listed-toggle"))) return;
   }
   const focused = main.contains(document.activeElement) ? document.activeElement : null;
   main.innerHTML = coverageMarkup(page);
@@ -778,12 +778,18 @@ function updateCoverage(page: BrowsePage | undefined = coveragePage(), refreshMa
     return;
   }
   const sortControl = main.querySelector<HTMLSelectElement>('select[name="coverage-sort"]');
+  const toggle = main.querySelector<HTMLElement>('[data-action="coverage-listed"]');
+  const currentView = main.querySelector<HTMLElement>(".county-switch a[aria-current]");
+  const heading = main.querySelector<HTMLElement>("#directory-heading");
+  const legend = !!focused.closest(".municipality-legend");
   const control = focused.matches('[data-action="coverage-location"]')
     ? main.querySelector<HTMLElement>('[data-action="coverage-location"]:not([hidden])') ?? sortControl
     : focused.matches('select[name="coverage-sort"]') ? sortControl
-    : focused.matches('[data-action="coverage-listed"]') ? main.querySelector<HTMLElement>('[data-action="coverage-listed"]')
-    : focused.matches("a[href]") ? [...main.querySelectorAll<HTMLElement | SVGElement>("a[href]")].find(link => link.getAttribute("href") === focused.getAttribute("href")) : undefined;
-  control?.focus({ preventScroll: true });
+    : focused.matches('[data-action="coverage-listed"]') ? toggle
+    : focused.matches("a[href]") ? [...main.querySelectorAll<HTMLElement | SVGElement>("a[href]")].find(link =>
+      link.getAttribute("href") === focused.getAttribute("href") && !!link.closest(".municipality-legend") === legend) ?? toggle
+    : heading;
+  (control ?? currentView ?? sortControl ?? heading)?.focus({ preventScroll: true });
 }
 
 function revealCoverageMap() {
