@@ -9,6 +9,14 @@ const optionalAssets = new Set(__OPTIONAL_ASSETS__);
 const shellAssets = assets.filter(asset => asset.includes("/assets/index-"));
 const revisionTag = `<meta name="voltura-swim-revision" content="${revision}">`;
 const isHtml = response => /^text\/html(?:\s*;|$)/iu.test(response.headers.get("content-type")?.trim() ?? "");
+function usableAsset(path, response) {
+  if (!response?.ok || response.redirected || isHtml(response)) return false;
+  const type = response.headers.get("content-type")?.split(";", 1)[0].trim().toLowerCase() ?? "";
+  if (path.endsWith(".js")) return /^(?:(?:application|text)\/(?:x-)?(?:java|ecma)script|text\/(?:javascript1\.[0-5]|jscript|livescript))$/u.test(type);
+  if (path.endsWith(".css")) return type === "text/css";
+  if (/\.(?:svg|png|jpe?g|avif|webp)$/iu.test(path)) return type.startsWith("image/");
+  return true;
+}
 const matchesShell = html => html.includes(revisionTag) && shellAssets.every(asset => html.includes(asset));
 let updateRequests = new AbortController();
 
@@ -48,10 +56,10 @@ self.addEventListener("install", event => {
     // A hosting error page may return 200 even for a missing module.
     await Promise.all(assets.filter(asset => /\.(?:js|css)$/u.test(asset)).map(async asset => {
       const file = await cache.match(asset, { ignoreVary: true });
-      if (!file || isHtml(file)) throw new Error("Missing or invalid app asset " + asset);
+      if (!usableAsset(asset, file)) throw new Error("Missing or invalid app asset " + asset);
     }));
     const root = await cache.match(base, { ignoreVary: true });
-    if (!root || !matchesShell(await root.text())) throw new Error("App shell and update files do not match");
+    if (!root?.ok || !isHtml(root) || !matchesShell(await root.text())) throw new Error("App shell and update files do not match");
   })());
 });
 
@@ -114,6 +122,9 @@ self.addEventListener("fetch", event => {
           const html = await response.clone().text();
           if (!matchesShell(html)) return await fallback() ?? response;
           await cacheResponse(cache, cacheKey, response);
+        } else if (url.pathname.endsWith("/") || url.pathname.endsWith("/index.html")) {
+          // A temporary diagnostics response is not a navigable app page.
+          return await fallback() ?? response;
         }
         return response;
       } catch {
@@ -126,10 +137,10 @@ self.addEventListener("fetch", event => {
     event.respondWith((async () => {
       const cache = await openRuntimeCache(cacheName);
       const cached = await cachedResponse(cache, url.pathname);
-      if (cached) return cached;
+      if (usableAsset(url.pathname, cached)) return cached;
       // A pending fetch can hold up activation of a waiting service worker.
       const response = await fetch(event.request, { signal });
-      if (response.ok && !isHtml(response) && !response.redirected) await cacheResponse(cache, url.pathname, response);
+      if (usableAsset(url.pathname, response)) await cacheResponse(cache, url.pathname, response);
       return response;
     })());
   }

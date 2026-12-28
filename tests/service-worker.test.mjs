@@ -5,13 +5,19 @@ import { runInNewContext } from "node:vm";
 
 const origin = "https://example.test";
 const entry = "/assets/index-test.js";
+const style = "/assets/index-test.css";
 const icon = "/icons/test/icon-192.png";
 const logo = "/operators/municipality.svg";
-const shell = '<meta name="voltura-swim-revision" content="test"><script src="' + entry + '"></script>';
+const shell = '<meta name="voltura-swim-revision" content="test"><script src="' + entry + '"></script><link href="' + style + '">';
+function asset(path) {
+  if (path === "/") return new Response(shell, { headers: { "content-type": "text/html; charset=utf-8" } });
+  if (path === style) return new Response("html {}", { headers: { "content-type": "text/css" } });
+  return new Response("export {};", { headers: { "content-type": "application/javascript; charset=utf-8" } });
+}
 const script = (await readFile(new URL("../scripts/sw.template.js", import.meta.url), "utf8"))
   .replace("__BASE__", JSON.stringify("/"))
   .replace("__REVISION__", "test")
-  .replace("__ASSETS__", JSON.stringify(["/", entry]))
+  .replace("__ASSETS__", JSON.stringify(["/", entry, style]))
   .replace("__OPTIONAL_ASSETS__", JSON.stringify([icon, logo]));
 
 function worker(network, stored = new Map(), failure, timeout = AbortSignal.timeout, any = AbortSignal.any) {
@@ -121,7 +127,7 @@ test("operator logos are cached on demand and a missing logo cannot prevent inst
       if (!logoAvailable) throw new Error("Cannot fetch operator logo");
       return new Response("<svg/>", { headers: { "Content-Type": "image/svg+xml" } });
     }
-    return new Response(shell);
+    return asset(path);
   }, stored);
   await app.install();
   assert.ok(stored.has("/"));
@@ -228,7 +234,7 @@ test("standalone iPhone privacy and support pages bypass the app shell", () => {
 });
 
 test("the installer refuses an HTML error page in place of its JavaScript entry", async () => {
-  const app = worker(path => path === "/" ? new Response(shell)
+  const app = worker(path => path !== entry ? asset(path)
     : new Response("<!doctype html><title>Error</title>", { headers: { "content-type": "text/html" } }));
   await assert.rejects(app.install(), /asset|script/iu);
 });
@@ -265,4 +271,40 @@ test("reloading a previously cached offline app asset repairs it if the entry wa
   await app.fetch(entry);
   online = false;
   assert.equal(await (await app.fetch(entry)).text(), "export {};");
+});
+
+test("a worker cannot activate with a plain text start page or invalid module and stylesheet types", async () => {
+  for (const [path, contentType] of [["/", "text/plain"], [entry, "application/json"], [style, "text/plain"]]) {
+    const app = worker(url => url === path ? new Response(shell, { headers: { "content-type": contentType } }) : asset(url));
+    await assert.rejects(app.install(), /shell|asset/iu, path);
+  }
+  await worker(asset).install();
+});
+
+test("optional images and repaired scripts cannot cache a temporary diagnostics response", async () => {
+  for (const path of [logo, entry, style]) {
+    const stored = new Map();
+    let failed = true;
+    const app = worker(() => failed ? Response.json({ retry: true })
+      : path === logo ? new Response("<svg/>", { headers: { "content-type": "image/svg+xml" } }) : asset(path), stored);
+    await app.fetch(path);
+    failed = false;
+    assert.equal(stored.has(path), false, path);
+    await app.fetch(path);
+    assert.ok(stored.has(path), path);
+  }
+});
+
+test("a repaired app asset replaces a cached response the browser cannot execute", async () => {
+  const stored = new Map([[entry, new Response("temporarily unavailable")]]);
+  const app = worker(asset, stored);
+  assert.equal(await (await app.fetch(entry)).text(), "export {};");
+  assert.equal(await stored.get(entry).text(), "export {};");
+});
+
+test("a public app page falls back when a proxy serves a non-document with a successful status", async () => {
+  const stored = new Map([["/", asset("/")]]);
+  const app = worker(() => Response.json({ retry: true }), stored);
+  assert.equal(await (await app.fetch("/bad/visited/", "navigate")).text(), shell);
+  assert.deepEqual(await (await app.fetch("/manifest.webmanifest", "navigate")).json(), { retry: true });
 });
