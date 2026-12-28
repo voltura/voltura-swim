@@ -256,7 +256,7 @@ Inomhuspool med klart vatten, kaklat område runt poolen, en blå rutschkana, le
 En inomhuspool med klart vatten, omgiven av kaklat golv, stora fönster och grå tegelväggar. Det finns stegar i två av poolens hörn och en fördragen gardin på ena sidan.|An indoor pool with a tiled deck, grey brick walls and ladders in two corners.
 A group doing water aerobics.|A group doing water aerobics.
 Bild på tjej som gör hantelpress liggandes på en bänk|A woman doing a dumbbell press on a bench.
-Bild på gymmet som är utan fönster men har spegelvägg och ett stort urval av styrketräningsmaskiner och fria vikter|A gym with strength machines, free weights and a wall mirror.
+Bild på gymmet som är utan fönster men har spegelvägg och ett stort urval av styrketräningsmaskiner och fria vikter|A windowless gym with a mirrored wall and a wide range of strength machines and free weights.
 Bild på gummiband , kettlebells och medicinbollar i olika färger och vikter|Resistance bands, kettlebells and medicine balls in different colours and weights.
 En simbassäng i Tensta simhall.|A swimming pool at Tensta simhall.
 Vällingby simhall fotograferad från utsidan.|The exterior of Vällingby simhall.
