@@ -109,7 +109,7 @@ const strings = Object.fromEntries(Object.keys(table.en).map(key => [key, {
 // Published venues can be newer than the bundled snapshot. Include every
 // reviewed phrase and keep pool-specific vocabulary in its own namespace.
 const phrases = JSON.parse(await read("data/catalogue-english.json"));
-const localized = await reviewedLabels();
+const localized = await reviewedLabels(catalogue);
 const originals = new Set([...Object.keys(phrases), ...Object.keys(localized), ...sourceTexts(catalogue).map(([text]) => text)]);
 const phraseKey = text => text.normalize("NFC").trim().replace(/\s+/gu, " ").toLocaleLowerCase("sv");
 const reviewed = Object.fromEntries(locales.filter(locale => locale !== "sv").map(locale => [locale, Object.fromEntries(

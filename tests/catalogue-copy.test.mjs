@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { sourceTexts, reviewedLabels } from "../scripts/source-text.mjs";
 import { languages } from "../src/i18n.ts";
+import { reviewedBooking, reviewedCatalogueEnglish } from "../src/catalogue-phrases.ts";
 
 function labels(fields) {
   const section = { hours: [], exceptions: [], schedules: [], notices: [], booking: [], pools: [], holidays: [], ...fields };
@@ -79,4 +80,27 @@ test("reviewed translations preserve named classes, numeric facts and supported 
       normalized.set(key, translated);
     }
   }
+});
+
+test("municipal pool booking translations preserve the operator’s current contact details", async () => {
+  const name = "Bokning av simhallen: Kultur- och fritidsavdelningen, ";
+  const contacts = ["0670- 111 22 sim@example.org", "0670-111 22, nytt+sim@example.org"];
+  const links = contacts.map(value => ({ title: name + value }));
+  const section = { hours: [], exceptions: [], schedules: [], notices: [], booking: [], pools: [], holidays: [], visit: { links } };
+  const reviewed = await reviewedLabels({ facilities: [{ sections: [section] }] });
+  for (const contact of contacts) {
+    const source = name + contact;
+    assert.equal(reviewedCatalogueEnglish(source), "Swimming pool bookings · Department of Culture and Leisure · " + contact);
+    for (const locale of Object.keys(languages)) {
+      if (locale === "en" || locale === "sv") continue;
+      assert.ok(reviewed[source][locale].endsWith(" · " + contact));
+      assert.equal(reviewed[source][locale], reviewedBooking(source, locale));
+    }
+  }
+  assert.equal(reviewedBooking(name + contacts[0], "sv"), undefined);
+  assert.equal(reviewedBooking("Bokning av simhallen: Hammerdals IF, 0644-111 22", "de"),
+    "Hallenbad buchen · Hammerdals IF · 0644-111 22");
+  assert.equal(reviewedBooking(name + "Ring först", "de"), undefined);
+  assert.equal(reviewedBooking("Bokning av simhallen: Annan förening, 0644-111 22", "en"), undefined);
+  assert.equal(reviewedBooking(name + contacts[0] + " endast för skolor", "de"), undefined);
 });

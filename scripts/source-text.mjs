@@ -1,18 +1,22 @@
 import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { languages } from "../src/i18n.ts";
-import { reviewedCatalogueEnglish } from "../src/catalogue-phrases.ts";
+import { reviewedBooking, reviewedCatalogueEnglish } from "../src/catalogue-phrases.ts";
 import { englishForSource } from "../src/source-english.ts";
 import { accessWording, hoursLabelNeedsReview } from "../src/source-policy.ts";
 
 // Combine the per-language app assets for the publisher and iPhone bundle.
-export async function reviewedLabels() {
+export async function reviewedLabels(catalogue) {
   const localized = Object.create(null);
+  const contacts = catalogue ? sourceTexts(catalogue).filter(([text]) => reviewedBooking(text, "en")) : [];
   for (const locale of ["*", ...Object.keys(languages).filter(key => key !== "sv" && key !== "en")]) {
     const file = locale === "*" ? "common" : "label-" + locale;
     const url = new URL(`../data/catalogue-localized/${file}.json`, import.meta.url);
     for (const [source, copy] of Object.entries(JSON.parse(await readFile(url, "utf8")))) {
       (localized[source] ??= {})[locale] = copy;
+    }
+    if (locale !== "*") for (const [source] of contacts) {
+      (localized[source] ??= {})[locale] = reviewedBooking(source, locale);
     }
   }
   return localized;
@@ -64,7 +68,7 @@ if (process.argv[2] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const catalogue = JSON.parse(await readFile(process.argv[2], "utf8"));
   const names = new Set(catalogue.facilities.flatMap(facility =>
     [facility.name, ...facility.sections.map(section => section.name)]));
-  const localized = await reviewedLabels();
+  const localized = await reviewedLabels(catalogue);
   const foldedNames = [...names].map(name => [name, name.toLowerCase()]);
   const items = sourceTexts(catalogue).filter(([text]) => !names.has(text)).map(([text, operational]) => {
     const folded = text.toLowerCase();

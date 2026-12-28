@@ -40,6 +40,7 @@ export function localizedSource(text: string, locale: Language, reviewedOnly = f
   if (locale === marketInfo.language || sourceTextIsOriginal()) return { text, lang: marketInfo.language };
   const phrase = phrases?.reviewedCatalogueEnglish(text);
   const translation = labels.get(locale)?.get(text)
+    ?? (activeMarket === "se" && locale !== "en" ? phrases?.reviewedBooking(text, locale) : undefined)
     ?? (locale === "en" ? phrase : reviewedSource(phrase, locale))
     ?? (activeMarket === "se" ? phrases?.reviewedCatalogueName(text) : undefined);
   return translation ? { text: translation, lang: locale } : localizedBaseSource(text, locale, reviewedOnly || loading.has(locale));
