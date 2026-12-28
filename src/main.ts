@@ -1911,6 +1911,23 @@ function modalContent(kind: typeof modal, title: string, content: string, closeL
   else if (kind === "update") dialog.querySelector<HTMLElement>('[data-action="update-now"]')?.focus();
 }
 
+// URL() accepts empty authorities and host labels that the report handler
+// rejects. Check what will be submitted, after internationalized host conversion.
+function validReportWebsite(value: string) {
+  if (!value) return true;
+  if (!/^https?:\/\/[^/\\?#\s]/iu.test(value) || !URL.canParse(value)) return false;
+  const url = new URL(value);
+  if (url.username || url.password) return false;
+  if (url.hostname.startsWith("[")) return true;
+  const host = url.hostname.replace(/\.$/u, "");
+  return host.length <= 253 && host.split(".").every(part =>
+    /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/iu.test(part));
+}
+
+function validateReportWebsite(field: HTMLInputElement) {
+  field.setCustomValidity(validReportWebsite(field.value) ? "" : "https://example.org/…");
+}
+
 function showReportForm(correction?: Facility, reportMunicipality?: string) {
   const suggested = correction ? municipalityCode(correction) : reportMunicipality || guideDirectoryScope()?.municipality || filters.municipality
     || municipalityCode(catalogue?.facilities.find(facility => facility.id === selectedFacility) ?? { municipality: "" });
@@ -3269,6 +3286,9 @@ dialog.addEventListener("close", () => {
   if (modal === "report" && !restoreFocus?.isConnected && restoreFocus?.dataset.recoveryFocus === "report") {
     restoreFocus = root.querySelector<HTMLElement>('[data-recovery-focus="report"]') ?? root.querySelector<HTMLElement>("#result-count");
   }
+  if (modal === "report" && !restoreFocus?.isConnected && restoreFocus?.dataset.action === "report") {
+    restoreFocus = root.querySelector<HTMLElement>('footer [data-action="report"]');
+  }
   dialog.removeAttribute("aria-describedby");
   dialog.classList.remove("photo-fullscreen");
   modal = "";
@@ -3283,6 +3303,9 @@ dialog.addEventListener("submit", event => {
   const form = event.target;
   if (form instanceof HTMLFormElement && form.id === "pool-report") {
     event.preventDefault();
+    const website = form.querySelector<HTMLInputElement>('[name="website"]')!;
+    validateReportWebsite(website);
+    if (!website.reportValidity()) return;
     if (trialCatalogue) {
       const response = form.querySelector<HTMLElement>(".report-response")!;
       response.hidden = false;
@@ -3294,6 +3317,10 @@ dialog.addEventListener("submit", event => {
 });
 dialog.addEventListener("input", event => {
   const field = event.target;
+  if (field instanceof HTMLInputElement && field.form?.id === "pool-report" && field.name === "website") {
+    validateReportWebsite(field);
+    return;
+  }
   if (!(field instanceof HTMLTextAreaElement) || field.name !== "details" || !field.form?.hasAttribute("data-correction")) return;
   field.setCustomValidity(field.value && !field.value.trim() ? t("reportCorrectionDetails") : "");
   const remaining = Math.max(0, field.maxLength - field.value.length);

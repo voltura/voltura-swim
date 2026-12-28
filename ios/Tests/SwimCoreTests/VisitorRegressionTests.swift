@@ -1063,3 +1063,20 @@ extension VisitorRegressionTests {
         }
     }
 }
+
+extension VisitorRegressionTests {
+    func testNativeReportHostMatchesReportHandler() throws {
+        var report = PoolReport(type: .missing, name: "Pool", municipality: "Stockholm")
+        for value in ["https://bad..example.org/", "https://pool_bad.example.org/", "https://-pool.example.org/"] {
+            report.website = value
+            XCTAssertFalse(report.validWebsite, value)
+            XCTAssertThrowsError(try JSONEncoder().encode(report))
+        }
+        for value in ["", "http://example.org:9000/", "https://pool.example.org./", "https://[::1]/",
+                      "https://bad-hus.example.org/@pool", "HTTPS://ÖREBRO.example.org/Örebro"] {
+            report.website = value
+            XCTAssertTrue(report.validWebsite, value)
+            XCTAssertNoThrow(try JSONEncoder().encode(report))
+        }
+    }
+}

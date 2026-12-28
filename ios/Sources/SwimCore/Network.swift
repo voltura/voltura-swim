@@ -233,6 +233,15 @@ public struct PoolReport: Encodable, Sendable {
               let url = URL(string: value), let scheme = url.scheme?.lowercased(), ["https", "http"].contains(scheme),
               let host = url.host, !host.isEmpty, url.user == nil, url.password == nil, !host.contains("%"),
               (url.port.map { (0...65535).contains($0) } ?? true), url.absoluteString.utf8.count <= 4600 else { return nil }
+        // The handler validates every DNS label in the encoded host.
+        // URL has already parsed IPv6 literals and encoded Unicode names.
+        if !host.contains(":") {
+            let name = host.hasSuffix(".") ? host.dropLast() : host[...]
+            guard name.utf8.count <= 253,
+                  name.split(separator: ".", omittingEmptySubsequences: false).allSatisfy({
+                      $0.wholeMatch(of: #/[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?/#) != nil
+                  }) else { return nil }
+        }
         return url.absoluteString
     }
 

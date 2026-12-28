@@ -3264,3 +3264,55 @@ test("closing the photo viewer after gallery refresh returns to the original ima
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
   assert.equal(await page.locator('[data-photo="1"]:focus').count(), 1);
 });
+
+test("missing-pool report restores its footer button after an offline refresh", async t => {
+  const page = await openPage(t);
+  await openDirectory(page);
+  const trigger = page.locator('footer [data-action="report"]');
+  await trigger.click();
+  const original = await trigger.elementHandle();
+  await page.context().setOffline(true);
+  await page.waitForFunction(button => !button.isConnected, original);
+  await page.keyboard.press("Escape");
+  await page.locator("#pool-report").waitFor({ state: "hidden" });
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  assert.equal(await trigger.evaluate(button => button === document.activeElement), true);
+});
+
+test("report websites reject invalid host labels before a failed delivery attempt", async t => {
+  const page = await openPage(t);
+  const reports = [];
+  await page.context().route(reportUrl, route => {
+    reports.push(route.request().postDataJSON());
+    return reply(route, { ok: true });
+  });
+  await page.goto(origin + "/bad/" + poolId + "/");
+  await page.locator('[data-action="suggest-correction"]').click();
+  const form = page.locator("#pool-report");
+  const field = form.locator('[name="website"]');
+  await form.locator("textarea").fill("Revised hours");
+  for (const value of ["https://bad..example.org/", "https://pool_bad.example.org/", "https://-pool.example.org/"]) {
+    await field.fill(value);
+    assert.equal(await field.evaluate(node => node.checkValidity()), false, value);
+  }
+  for (const value of ["", "http://example.org:9000/", "https://pool.example.org./", "https://[::1]/", "https://bad-hus.example.org/@pool",
+    "HTTPS://ÖREBRO.example.org/Örebro"]) {
+    await field.fill(value);
+    assert.equal(await field.evaluate(node => node.checkValidity()), true, value);
+  }
+  await form.locator('[type="submit"]').click();
+  await form.locator(".report-response:not([hidden])").waitFor();
+  assert.equal(reports.length, 1);
+  assert.equal(reports[0].website, new URL("https://örebro.example.org/Örebro").href);
+});
+
+test("report websites never silently reinterpret a missing host as the first path segment", async t => {
+  const page = await openPage(t);
+  await openDirectory(page);
+  await page.locator('footer [data-action="report"]').click();
+  const field = page.locator('#pool-report [name="website"]');
+  await field.fill("https:///pool");
+  assert.equal(await field.evaluate(node => node.checkValidity()), false);
+  await field.fill("https://example.org/pool");
+  assert.equal(await field.evaluate(node => node.checkValidity()), true);
+});
