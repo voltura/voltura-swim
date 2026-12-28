@@ -129,10 +129,17 @@ export async function sourceDictionary(release: string, locale: Language, change
       || Array.isArray(data.texts)) return;
     const entries = Object.entries(data.texts);
     const texts = new Map<string, string>();
+    let complete = true;
     for (const [source, copy] of entries) {
-      if (source.trim() && typeof copy === "string" && copy.trim()) texts.set(source, copy);
+      if (!source.trim() || typeof copy !== "string" || !copy.trim()) {
+        complete = false;
+        continue;
+      }
+      // Older immutable dictionaries can contain decoder or name placeholders.
+      // Their original source is preferable. Retrying the same file cannot repair these.
+      if (!/⁇|�|zxq(?:place|\b)/iu.test(copy)) texts.set(source, copy);
     }
-    return { texts, complete: texts.size === entries.length };
+    return { texts, complete };
   };
   const existing = saved && await decode(saved);
   if (existing?.complete) return existing.texts;

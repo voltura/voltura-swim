@@ -939,3 +939,18 @@ extension VisitorRegressionTests {
         XCTAssertFalse(try rates("2026-12-28T09:00:01Z").pricesAreCurrent(at: now))
     }
 }
+
+extension VisitorRegressionTests {
+    func testNativeRecoveryOlderDictionariesDoNotShowTranslationTokens() async throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let reply = #"{"version":1,"locale":"is","texts":{"Brålandabadets utomhusbassäng":"Brålandabadet útilaugar ZXQ","Bad":"Klarälvsbadet zxqplaceazq","Babyplask":"嬰兒 ⁇","Pool":"�","Bastu":"Gufubað"}}"#
+        let online = CatalogueRepository(storage: directory, transport: .init { _ in (Data(reply.utf8), 200) })
+        let usable = try await online.translations(release: currentID, locale: "is")
+        XCTAssertEqual(usable, ["Bastu": "Gufubað"])
+        let offline = CatalogueRepository(storage: directory, transport: .init { _ in throw URLError(.notConnectedToInternet) })
+        let saved = try await offline.translationSnapshot(release: currentID, locale: "is", cachedOnly: true)
+        XCTAssertEqual(saved?.texts, ["Bastu": "Gufubað"])
+        XCTAssertTrue(saved?.complete == true)
+    }
+}

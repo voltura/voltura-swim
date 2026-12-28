@@ -36,6 +36,11 @@ class TranslatorTests(unittest.TestCase):
         self.assertFalse(accepts("Boka bad", "Book ZXQPLACEAZXQ"))
         self.assertFalse(accepts("Boka bad", "Book zxqplaceazxq"))
 
+    def test_split_placeholder_suffix_is_not_a_venue_name(self):
+        for suffix in ("ZXQ", "zxq", "ZxQ,"):
+            self.assertFalse(accepts("Brålandabadets utomhusbassäng", "Brålandabadet útilaug " + suffix))
+        self.assertTrue(accepts("Brålandabadets utomhusbassäng", "Brålandabadet útilaug"))
+
     def test_does_not_invent_hours_by_reusing_numbers(self):
         self.assertFalse(accepts("10 och 15 meter", "10:15 metres"))
         self.assertFalse(accepts("23.00–24.00", "23:00–24 00"))

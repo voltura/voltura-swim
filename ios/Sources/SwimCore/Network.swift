@@ -85,11 +85,14 @@ public actor CatalogueRepository {
             version = try fields.decode(Int.self, forKey: .version)
             locale = try fields.decode(String.self, forKey: .locale)
             let entries = try fields.decode([String: Readable<String>].self, forKey: .texts)
-            texts = entries.compactMapValues(\.value).filter { source, copy in
+            let readable = entries.compactMapValues(\.value).filter { source, copy in
                 !source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
                 !copy.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
             }
-            complete = entries.count == texts.count
+            complete = entries.count == readable.count
+            // A complete, immutable release can still contain an old decoder placeholder.
+            let marker = #/(?i)⁇|�|zxq(?:place|\b)/#
+            texts = readable.filter { _, copy in copy.firstMatch(of: marker) == nil }
         }
     }
 

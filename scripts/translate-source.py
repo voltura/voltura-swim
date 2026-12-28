@@ -41,7 +41,7 @@ TIME = re.compile(r"(?<!\d)([01]?\d|2[0-3]|24(?=[:.]00))([:.])([0-5]\d)(?!\d)")
 # Some untranslated tokens and dictionary annotations survive model decoding.
 # Do not promote them to the next immutable release via the reuse cache.
 MODEL_ARTIFACT = re.compile(
-    r"⁇|�|(?i:zxqplace)|\.\s*kgm\b|\w(?:Name|Comment|star name|City (?:name|in))\b"
+    r"⁇|�|(?i:zxq(?:place|\b))|\.\s*kgm\b|\w(?:Name|Comment|star name|City (?:name|in))\b"
 )
 
 

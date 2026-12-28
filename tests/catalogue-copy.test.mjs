@@ -72,7 +72,8 @@ test("reviewed translations preserve named classes, numeric facts and supported 
       }
       assert.equal(translated.trim(), translated);
       assert.ok(translated.length);
-      assert.doesNotMatch(translated, /⁇|�|ZXQPLACE|\.\s*kgm\b|\w(?:Name|Comment|star name|City (?:name|in))\b/u);
+      assert.doesNotMatch(translated, /⁇|�|zxq(?:place|\b)/iu);
+      assert.doesNotMatch(translated, /\.\s*kgm\b|\w(?:Name|Comment|star name|City (?:name|in))\b/u);
       const key = language + " " + source.normalize("NFC").trim().replace(/\s+/gu, " ").toLocaleLowerCase("sv");
       if (normalized.has(key)) assert.equal(translated, normalized.get(key), key);
       normalized.set(key, translated);

@@ -1258,3 +1258,15 @@ test("admission titles and area restrictions reject stale machine translations i
   assert.ok(admission.includes("Fotos del jardín"));
   assert.doesNotMatch(admission, /Entrada gratuita|Todas las piscinas/u);
 });
+
+test("older dictionaries cannot expose leftover model tokens or unreadable characters", async t => {
+  const { sourceDictionary } = await import("../src/live-catalogue.ts");
+  const texts = { "Brålandabadets utomhusbassäng": "Brålandabadet útilaugar ZXQ",
+    "Klarälvsbadet": "Klarälvsbadet zxqplaceazq", "Babyplask": "嬰兒 ⁇", "Pool": "�",
+    "Bastu": "Gufubað", "Hvar?": "Hvar?" };
+  mockStorage(t, { match: async () => Response.json({ version: 1, locale: "is", texts }) });
+  const network = t.mock.method(globalThis, "fetch", async () => { throw Error("offline"); });
+  const entries = await sourceDictionary(release, "is", () => {});
+  assert.deepEqual(entries, new Map([["Bastu", "Gufubað"], ["Hvar?", "Hvar?"]]));
+  assert.equal(network.mock.callCount(), 0, "A new copy of this immutable release would contain the same markers");
+});
