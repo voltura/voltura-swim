@@ -190,3 +190,23 @@ public extension Admission {
         return (0...86_400).contains(now.timeIntervalSince(check))
     }
 }
+
+public extension Facility {
+    func babySwimming(on date: String) -> BabySwim? {
+        guard let babysim, babysim.validTo.map({ $0 >= date }) ?? true,
+              sections.contains(where: { !$0.hasAmenityOutage(.babysim, on: date) }) else { return nil }
+        return babysim
+    }
+
+    /// An empty published schedule and a schedule that cannot be confirmed
+    /// are distinct. Keep the official timetable link available for both.
+    func remainingClasses(_ clock: ScheduleClock) -> [SwimClasses.Session]? {
+        guard let classes, classes.date == clock.today.date, clock.online,
+              classes.source.isFresh(at: clock.now),
+              sections.contains(where: { !$0.hasAmenityOutage(.classes, on: clock.today.date) }) else { return nil }
+        return classes.sessions.filter { $0.end > clock.today.minute }.sorted {
+            if $0.start != $1.start { return $0.start < $1.start }
+            return $0.end < $1.end
+        }
+    }
+}

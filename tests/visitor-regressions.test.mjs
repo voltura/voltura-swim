@@ -1383,3 +1383,44 @@ test("availability sorts by the time shown for the nearest qualifying entrance",
   assert.equal(visible.find(row => row.facility.id === "pool").nearestSection.id, "west");
   assert.deepEqual(visible.map(row => row.facility.id), ["mid", "pool"]);
 });
+
+test("Visit amenities use the planned day for dated closures and reopening", () => {
+  const tomorrow = addDays(date, 1);
+  const notices = [{ from: date, to: date, url: source.url, text: "Reparation", unavailableAmenities: ["relaxArea"] },
+    { from: tomorrow, to: tomorrow, url: source.url, text: "Stängt", unavailableAmenities: ["cafe"] }];
+  const f = fixture({ notices, amenities: { cafe: { available: true }, relaxArea: { available: true } } });
+  const marked = plan => {
+    const page = detail(f, "pools", plan);
+    return page(".amenities div:has(.available-mark) dt").toArray().map(node => page(node).text().trim());
+  };
+  assert.deepEqual(marked(), ["Café"]);
+  assert.deepEqual(marked({ date: tomorrow, minute: 660 }), ["Relaxation area"]);
+  assert.deepEqual(marked({ date: addDays(date, 32), minute: 660 }), ["Café"]);
+});
+
+test("Visit expired baby swimming links disappear from the plan and the booking list", () => {
+  const f = fixture();
+  f.babysim = { ...source, url: source.url + "baby", validTo: date };
+  const plan = { date: addDays(date, 1), minute: 660 };
+  assert.equal(detail(f, "pools")(".amenities a").length, 1);
+  assert.equal(detail(f, "pools", plan)(".amenities a").length, 0);
+  assert.equal(detail(f, "classes", plan)(".classes-panel a").length, 0);
+  assert.equal(detail(f, "classes", plan)('[data-tab="classes"]').length, 0);
+});
+
+test("Visit classes respect explicit outages while retaining the official timetable", () => {
+  const f = fixture({ closure: { from: date, text: "Stängt", url: source.url, unavailableAmenities: ["classes"] } });
+  f.classes = { date, source, sessions: [{ name: "Yoga", start: 670, end: 715 }] };
+  const page = detail(f, "classes");
+  assert.equal(page(".class-sessions li").length, 0);
+  assert.equal(page(".classes-panel a").attr("href"), source.url);
+  f.sections.push({ ...fixture().sections[0], id: "other" });
+  assert.equal(detail(f, "classes")(".class-sessions li").length, 1);
+});
+
+test("Visit classes do not duplicate the baby swimming page when it also lists lessons", () => {
+  const url = source.url + "simskola/";
+  const f = fixture({ booking: [{ title: "Lessons", url }] });
+  f.babysim = { ...source, url };
+  assert.deepEqual(detail(f, "classes")(".classes-panel a").toArray().map(node => node.attribs.href), [url]);
+});

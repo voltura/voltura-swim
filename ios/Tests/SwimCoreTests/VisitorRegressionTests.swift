@@ -1321,3 +1321,34 @@ extension VisitorRegressionTests {
         XCTAssertEqual(result.planMatches["main"]?.lanes.map(\.length), [25, 50])
     }
 }
+
+extension VisitorRegressionTests {
+    func testNativeActivitiesRespectFullButNotPartialOutages() throws {
+        let notice: Fields = ["from": date, "to": date, "text": "Stängt", "url": "https://example.org",
+                                "unavailableAmenities": ["babysim", "classes"]]
+        let classes: Fields = ["date": date, "source": source(), "sessions": [slot(670, 720, ["name": "Yoga"])]]
+        var baby = source()
+        baby["validTo"] = "2026-12-29"
+        var venue: Facility = try decode(self.venue([section(["closure": notice])], ["classes": classes, "babysim": baby]))
+        XCTAssertNil(venue.babySwimming(on: date))
+        XCTAssertNotNil(venue.babySwimming(on: "2026-12-29"))
+        XCTAssertNil(venue.babySwimming(on: "2026-12-30"))
+        XCTAssertNil(venue.remainingClasses(clock))
+        venue.sections.append(try decode(section(["id": "second"])))
+        XCTAssertNotNil(venue.babySwimming(on: date))
+        XCTAssertEqual(venue.remainingClasses(clock)?.map(\.name), ["Yoga"])
+    }
+
+    func testNativeActivitiesOrderClassesAndKeepOfficialEmptySchedules() throws {
+        let sessions = [slot(700, 740, ["name": "Yoga"]), slot(590, 600, ["name": "Ended"]),
+                        slot(630, 680, ["name": "Long"]), slot(630, 660, ["name": "Short"])]
+        func listed(_ items: [Fields]) throws -> Facility {
+            let group: Fields = ["date": date, "source": source(), "sessions": items]
+            return try decode(venue([section()], ["classes": group]))
+        }
+        let facility = try listed(sessions)
+        XCTAssertEqual(facility.remainingClasses(clock)?.map(\.name), ["Short", "Long", "Yoga"])
+        XCTAssertNil(facility.remainingClasses(.init(now: now, online: false)))
+        XCTAssertEqual(try listed([]).remainingClasses(clock), [])
+    }
+}

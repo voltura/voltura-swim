@@ -619,9 +619,8 @@ function poolDetails(section: Section, facility: Facility, ctx: ViewContext, sum
       : `<p class="muted">${e(t("unpublished"))}</p>`}</section>`;
 }
 
-function amenitiesDetails(facility: Facility, ctx: ViewContext) {
+function amenitiesDetails(facility: Facility, ctx: ViewContext, date: string) {
   const { t, locale } = ctx;
-  const { date } = localClock(ctx.now);
   const format = new Intl.NumberFormat(locale);
   return `<section class="panel"><h2>${e(t("amenity"))}</h2>
     <dl class="hours-grid amenities">${amenityKeys.map(key => [key, facilityAmenity(facility, key, date)] as const)
@@ -657,7 +656,8 @@ function classLinks(facility: Facility) {
 function classesDetails(facility: Facility, links: ReturnType<typeof classLinks>, { t, locale, now, online }: ViewContext) {
   const { date, minute } = localClock(now);
   const schedule = facility.classes;
-  const published = schedule && schedule.date === date && online && fresh(schedule.source, now);
+  const published = schedule && schedule.date === date && online && fresh(schedule.source, now) &&
+    (!schedule.sessions.length || facilityAmenity(facility, "classes", date).available === true);
   const sessions = schedule?.sessions.filter(session => session.end > minute).sort((a, b) => a.start - b.start || a.end - b.end) ?? [];
   const bookingLink = links.find(link => classLinkKind(link.url) === "booking");
   const official = schedule?.source.url ?? (bookingLink && facility.operator === stockholmOperator
@@ -855,9 +855,11 @@ export function facilityDetail(facility: Facility, catalog: Facility[], requeste
   const status = availability(facility, now, online, area ? [area] : facility.sections);
   const today = localClock(now).date;
   const tabs: DetailTab[] = gallery(facility).length ? ["hours", "pools", "photos"] : ["hours", "pools"];
+  const visitDate = planned && planned.date >= today && planned.date < addDays(today, planDateCount) ? planned.date : today;
   const booking = classLinks(facility);
-  const babysim = facilityAmenity(facility, "babysim", today);
-  if (babysim.available && babysim.source) booking.unshift({ title: t("babysim"), url: babysim.source.url });
+  const babysim = facilityAmenity(facility, "babysim", visitDate);
+  const babyUrl = babysim.available && babysim.source?.url;
+  if (babyUrl && !booking.some(link => link.url === babyUrl)) booking.unshift({ title: t("babysim"), url: babyUrl });
   if (booking.length || facility.classes || facilityAmenity(facility, "classes", today).available === true) tabs.splice(2, 0, "classes");
   if (facility.sections.some(section => section.location)) tabs.push("map");
   const tab = tabs.includes(requestedTab) ? requestedTab : "hours";
@@ -868,7 +870,6 @@ export function facilityDetail(facility: Facility, catalog: Facility[], requeste
     hoursSources.add(url);
     return true;
   };
-  const visitDate = planned && planned.date >= today && planned.date < addDays(today, planDateCount) ? planned.date : today;
   const notices = facilityNotices(facility, ctx, noticeOpen, visitDate);
   const website = sectionWebsite(main);
   const spaLinks = new Map((area ? [area] : facility.sections).flatMap(section =>
@@ -902,7 +903,7 @@ export function facilityDetail(facility: Facility, catalog: Facility[], requeste
       ${facility.operator === stockholmOperator && (area ? area.environment === "indoor" : shown.some(section => section.environment === "indoor"))
         ? `<aside class="panel crowd"><h2>${e(t("peak"))}</h2><p>${e(t("peakText", { operator: stockholmOperator }))}</p>
         <a href="https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/idrottsnamnden/mote-2024-06-18/agenda/godkand-r-1-svar-pa-skrivelse-om-belaggningen-pa-stadens-simhallarpdf-16711?downloadMode=open#page=3" target="_blank" rel="noopener">${e(t("sourceNotice", { operator: stockholmOperator }))}</a></aside>` : ""}`
-      : tab === "pools" ? shown.map(section => poolDetails(section, facility, ctx, scope.includes(section) ? comparableSummary : undefined)).join("") + amenitiesDetails(facility, ctx) + gymDetails(facility, ctx)
+      : tab === "pools" ? shown.map(section => poolDetails(section, facility, ctx, scope.includes(section) ? comparableSummary : undefined)).join("") + amenitiesDetails(facility, ctx, visitDate) + gymDetails(facility, ctx)
       : tab === "classes" ? classesDetails(facility, booking, ctx)
       : tab === "map" ? '<div id="detail-map"></div>' : photosView(facility, ctx)}
       ${rating ? poolRating(rating, ctx) : ""}

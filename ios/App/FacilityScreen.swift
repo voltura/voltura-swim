@@ -65,9 +65,9 @@ struct FacilityScreen: View {
                     FacilityFacts(section: section, clock: clock, activeDate: activeDate)
                 }
                 if let classes = facility.classes {
-                    classSchedule(classes, clock: clock)
+                    classSchedule(classes, upcoming: facility.remainingClasses(clock))
                 }
-                if let babysim = facility.babysim, babysim.validTo.map({ $0 >= activeDate }) ?? true,
+                if let babysim = facility.babySwimming(on: activeDate),
                    let url = operatorURL(babysim.url) {
                     Section(t("babysim")) { Link(t("website"), destination: url) }
                 }
@@ -147,11 +147,10 @@ struct FacilityScreen: View {
     }
 
     @ViewBuilder
-    private func classSchedule(_ classes: SwimClasses, clock: ScheduleClock) -> some View {
+    private func classSchedule(_ classes: SwimClasses, upcoming: [SwimClasses.Session]?) -> some View {
         let t = state.copy
         Section(t("todayClasses")) {
-            let upcoming = classes.sessions.filter { $0.end > clock.today.minute }
-            if classes.date == clock.today.date && clock.online && classes.source.isFresh(at: clock.now) {
+            if let upcoming {
                 if upcoming.isEmpty { Text(t("noClassesToday")) }
                 ForEach(upcoming, id: \.self) { session in
                     LabeledContent(state.source(session.name),
