@@ -221,7 +221,7 @@ Ett stort öppet område med en utomhuspool i mitten och många människor som s
 En interiörbild av Farsta simhall som visar en simbassäng.|The indoor pool at Farsta simhall.
 En interiörbild av Forsgrénska badet som visar badets simbassäng.|The indoor pool at Forsgrénska badet.
 En av GIH-badets bassänger.|One of the pools at GIH-badet.
-En person som hänger på en bassängkant med ett stort härligt leeende.|A person smiling at the edge of a swimming pool.
+En person som hänger på en bassängkant med ett stort härligt leeende.|A person holding on to the edge of a swimming pool with a big smile.
 Foto: Ludde Minton|Photo by Ludde Minton
 Högdalens simhalls stora bassäng.|The main pool at Högdalens simhall.
 Simbassängen utomhus|Outdoor swimming pool
@@ -234,7 +234,7 @@ Människor som använder en inomhuspool, där en person hoppar i från ett start
 En inomhusbarnpool med en rutschkana, fontäner och människor som leker i vattnet.|A children’s indoor pool with a slide, fountains and people playing in the water.
 Vissa simmar längder i en inomhuspool med flera banor, medan andra står på det kaklade golvet.|People swim laps in an indoor pool while others stand on the tiled pool deck.
 Två barn simmar i en simbassäng-bana inomhus. Den ena personen har simglasögon på sig.|Two children swimming in an indoor lane. One is wearing goggles.
-En inomhuspool med klart blått vatten, stora fönster från golv till tak och utsikt över en sjö och träd utanför. Solljuset strömmar in och speglas i vattnet. En röd livboj hänger på väggen bredvid fönstret.|An indoor pool with tall windows overlooking a lake and trees. A red lifebuoy hangs by the windows.
+En inomhuspool med klart blått vatten, stora fönster från golv till tak och utsikt över en sjö och träd utanför. Solljuset strömmar in och speglas i vattnet. En röd livboj hänger på väggen bredvid fönstret.|Sunlight from floor-to-ceiling windows reflects in the clear blue water of an indoor pool. The windows overlook a lake and trees. A red lifebuoy hangs on the wall beside a window.
 Inomhuspoolområde med turkosa kakelplattor, en bubblande jacuzzi, flera små vattenfontäner och solljus som strömmar in genom stora fönster och speglas i vattnet. Utanför fönstren syns tennisbanor.|An indoor pool area with turquoise tiles, a hot tub and small fountains. Tennis courts are visible through the windows.
 Inomhuspoolområde med en liten spapool, bubblande vatten, en grön rutschkana, stora fönster som släpper in naturligt ljus och utsikt över tennisbanor och träd utanför. Inredningen präglas av en guldfärgad trädkonstruktion i imiterat material.|An indoor pool area with a spa pool, a green slide and a gold-coloured tree decoration. The windows overlook tennis courts and trees.
 Inomhuspool med klart blått vatten, banavgränsningar, startblock och en livräddningsstol. Poolområdet är väl upplyst av naturligt ljus som strömmar in genom stora fönster till höger. I förgrunden syns en trappa som leder ner i poolen.|An indoor lap pool with starting blocks, a lifeguard chair and steps into the water.
@@ -242,7 +242,7 @@ Nälstabadets stora bassäng, i tältet.|The main pool at Nälstabadet beneath i
 Nälstabadets stora bassäng, under tälttaket.|The main pool at Nälstabadet beneath its covered roof.
 En instruktör och deltagare i ett vattengympapass i Sandsborgsbadet.|An instructor and participants in a water aerobics class at Sandsborgsbadet.
 En simbassäng i Skärholmen simhall.|A swimming pool at Skärholmen simhall.
-En inomhuspool med startblock, klart blått vatten, stora fönster som släpper in solljus och trappsteg vid poolen. Utrymmet är tomt, rent och modernt.|An empty indoor pool with starting blocks, wide windows and steps into the water.
+En inomhuspool med startblock, klart blått vatten, stora fönster som släpper in solljus och trappsteg vid poolen. Utrymmet är tomt, rent och modernt.|An indoor pool with starting blocks, clear blue water and poolside steps. Sunlight pours through large windows into the clean, modern hall. No one is there.
 Ett tomt gym med styrketräningsställ, skivstänger och viktskivor uppradade längs en spegelvägg; träningsmaskiner och bänkar syns i bakgrunden.|An empty gym with racks, barbells and weight plates along a mirror wall.
 Ett gym med rader av hantlar på ställningar, ett vertikalt ställ med mindre vikter, bänkar och stora fönster som släpper in naturligt ljus.|A gym with dumbbell racks, benches and large windows.
 Stor inomhuspool med klart blått vatten, omgiven av fönster från golv till tak som släpper in naturligt ljus. Utanför fönstren syns träd och grönska. Poolområdet ger ett rent och modernt intryck.|A large indoor pool with floor-to-ceiling windows overlooking trees.
@@ -253,7 +253,7 @@ Inomhuspool med flera banor, banavdelare i rött, blått och vitt, en hopptorn, 
 En liten inomhuspool med en röd rutschkana, bord och stolar i närheten samt en större simbassäng som syns i bakgrunden genom glasrutorna.|A small indoor pool with a red slide and seating. A larger pool is visible through the glass.
 Bild på löpband och träningscyklar i träningslokal.|Treadmills and exercise bikes in the gym.
 Inomhuspool med klart vatten, kaklat område runt poolen, en blå rutschkana, ledstänger, stora fönster med tunna gardiner samt en väggmonterad TV och en digital klocka som visar 1:25. Det finns inga människor i bild.|An empty indoor pool with a blue slide, handrails, large windows and a wall clock.
-En inomhuspool med klart vatten, omgiven av kaklat golv, stora fönster och grå tegelväggar. Det finns stegar i två av poolens hörn och en fördragen gardin på ena sidan.|An indoor pool with a tiled deck, grey brick walls and ladders in two corners.
+En inomhuspool med klart vatten, omgiven av kaklat golv, stora fönster och grå tegelväggar. Det finns stegar i två av poolens hörn och en fördragen gardin på ena sidan.|An indoor pool with clear water, a tiled deck, large windows and grey brick walls. There are ladders in two corners and a curtain drawn across one side.
 A group doing water aerobics.|A group doing water aerobics.
 Bild på tjej som gör hantelpress liggandes på en bänk|A woman doing a dumbbell press on a bench.
 Bild på gymmet som är utan fönster men har spegelvägg och ett stort urval av styrketräningsmaskiner och fria vikter|A windowless gym with a mirrored wall and a wide range of strength machines and free weights.
