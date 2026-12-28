@@ -7,14 +7,15 @@ public enum CatalogueError: Error, Equatable {
 
 public func catalogueTimestamp(_ value: String) -> Date? {
     // Foundation accepts trailing text and normalizes some invalid dates.
-    guard value.wholeMatch(of: #/[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\.[0-9]+)?(?:Z|[+-][0-9]{2}:[0-9]{2})/#) != nil,
+    guard value.wholeMatch(of: #/[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9](?::[0-5][0-9](?:\.[0-9]+)?)?(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])/#) != nil,
           SwimTime.isValidDate(String(value.prefix(10))) else { return nil }
-    return (try? Date.ISO8601FormatStyle(includingFractionalSeconds: true).parse(value))
-        ?? (try? Date.ISO8601FormatStyle().parse(value))
+    let timestamp = value.dropFirst(16).first == ":" ? value : String(value.prefix(16)) + ":00" + value.dropFirst(16)
+    return (try? Date.ISO8601FormatStyle(includingFractionalSeconds: true).parse(String(timestamp)))
+        ?? (try? Date.ISO8601FormatStyle().parse(String(timestamp)))
 }
 
 public func isFacilityID(_ value: String) -> Bool {
-    value.wholeMatch(of: #/[a-z0-9-]+/#) != nil
+    value.wholeMatch(of: #/[a-z0-9][a-z0-9-]{0,99}/#) != nil
 }
 
 public func operatorURL(_ value: String) -> URL? {
@@ -273,7 +274,7 @@ public struct Contact: Codable, Sendable {
     public let phone: String?
     public let email: String?
     public let facebook: String?
-    public let source: String
+    public let source: String?
     public let phoneSource: String?
     public let emailSource: String?
 }
@@ -296,6 +297,12 @@ public struct Photo: Codable, Hashable, Sendable {
 public struct Visit: Codable, Sendable {
     public let notes: [String]
     public let links: [Link]
+
+    public init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        notes = try values.decodeIfPresent([String].self, forKey: .notes) ?? []
+        links = try values.decodeIfPresent([Link].self, forKey: .links) ?? []
+    }
 }
 
 public struct Admission: Codable, Sendable {
@@ -366,6 +373,14 @@ public struct PoolSection: Codable, Identifiable, Sendable {
               nonPublicAccess.map({ ["schoolClubOnly", "privateHire", "bookingRequired"].contains($0) }) ?? true,
               poolCount.map({ $0 >= 0 }) ?? true,
               closure?.valid != false, notices.allSatisfy(\.valid) else { return false }
+        guard spaSource.map({ operatorURL($0) != nil }) ?? (spaName == nil),
+              (booking + (visit?.links ?? [])).allSatisfy({ ($0.title ?? $0.label) != nil && operatorURL($0.url) != nil }),
+              (admission ?? []).allSatisfy({ !$0.checkedAt.isEmpty && Source(url: $0.url, checkedAt: $0.checkedAt).valid }),
+              (photos ?? []).allSatisfy(\.valid) else { return false }
+        if let contact {
+            let links = [contact.source, contact.phoneSource, contact.emailSource, contact.facebook]
+            if links.compactMap({ $0 }).contains(where: { operatorURL($0) == nil }) { return false }
+        }
         for rule in holidays where rule.kind == .cap {
             guard let end = rule.end, (0...1440).contains(end) else { return false }
             if let start = rule.start, start < 0 || start >= end { return false }
@@ -387,7 +402,7 @@ public struct PoolSection: Codable, Identifiable, Sendable {
         }
         for schedule in schedules {
             guard operatorURL(schedule.url) != nil, validRange(schedule.from, schedule.to), (schedule.length ?? 1) > 0 else { return false }
-            if let stamp = schedule.checkedAt, !stamp.isEmpty && catalogueTimestamp(stamp) == nil { return false }
+            if let stamp = schedule.checkedAt, !Source(url: schedule.url, checkedAt: stamp).valid { return false }
             for window in schedule.windows ?? [] {
                 guard SwimTime.isValidDate(window.date), Interval(start: window.start, end: window.end).valid,
                       (window.publicLanes ?? 0) >= 0 else { return false }
@@ -464,6 +479,7 @@ public struct ReviewedSpa: Codable, Sendable {
 }
 
 public struct Catalogue: Codable, Sendable {
+    public let market: String?
     public let version: Int
     public let generatedAt: String
     public let directories: [Source]
@@ -483,7 +499,7 @@ public struct Catalogue: Codable, Sendable {
 
     public static func validated(_ bytes: Data, generatedAt: String? = nil) throws -> Self {
         let value = try JSONDecoder().decode(Self.self, from: bytes)
-        guard value.version == 1, catalogueTimestamp(value.generatedAt) != nil,
+        guard value.version == 1, (value.market ?? "se") == "se", catalogueTimestamp(value.generatedAt) != nil,
               generatedAt == nil || value.generatedAt == generatedAt, !value.facilities.isEmpty else {
             throw CatalogueError.invalidData
         }
@@ -491,8 +507,13 @@ public struct Catalogue: Codable, Sendable {
         var facilityIDs = Set<String>()
         var sectionIDs = Set<String>()
         for facility in value.facilities {
-            guard isFacilityID(facility.id), facilityIDs.insert(facility.id).inserted, !facility.sections.isEmpty else {
+            guard isFacilityID(facility.id), facility.id.firstMatch(of: #/^(?:ax|dk|fi|is|no)-/#) == nil,
+                  facilityIDs.insert(facility.id).inserted, !facility.sections.isEmpty else {
                 throw CatalogueError.invalidData
+            }
+            if let course = facility.babysim {
+                guard Source(url: course.url, checkedAt: course.checkedAt).valid,
+                      course.validTo.map(SwimTime.isValidDate) ?? true else { throw CatalogueError.invalidData }
             }
             if let classes = facility.classes {
                 guard classes.source.valid, SwimTime.isValidDate(classes.date),
@@ -501,7 +522,7 @@ public struct Catalogue: Codable, Sendable {
                 }
             }
             for section in facility.sections {
-                guard isFacilityID(section.id), sectionIDs.insert(section.id).inserted, section.valid else {
+                guard section.id.wholeMatch(of: #/[a-z0-9-]+/#) != nil, sectionIDs.insert(section.id).inserted, section.valid else {
                     throw CatalogueError.invalidData
                 }
             }
@@ -566,6 +587,17 @@ private extension Source {
         // isFresh still requires a timestamp before confirming live hours.
         operatorURL(url) != nil && (checkedAt.isEmpty || catalogueTimestamp(checkedAt) != nil || SwimTime.isValidDate(checkedAt))
             && (referenceDate.map(SwimTime.isValidDate) ?? true)
+    }
+}
+
+private extension Photo {
+    var valid: Bool {
+        guard operatorURL(url) != nil, operatorURL(source) != nil,
+              preview.map({ operatorURL($0) != nil }) ?? true else { return false }
+        guard let license else { return true }
+        return operatorURL(license.url) != nil && [license.name, publisher ?? "", caption].allSatisfy {
+            !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        }
     }
 }
 

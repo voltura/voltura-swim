@@ -179,7 +179,9 @@ public struct ScheduleClock: Sendable {
     }
 
     public func holidayDate(_ name: String, in year: Int) -> String? {
-        (holidays[year] ?? SwimTime.holidayDates(year))[name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()]
+        let key = name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        let canonical = key == "kristi himmelsfärdsdag" ? "kristi himmelsfärd" : key
+        return (holidays[year] ?? SwimTime.holidayDates(year))[canonical]
     }
 
     public func hours(_ group: Hours, section: PoolSection, on date: String) -> [Interval]? {

@@ -19,7 +19,9 @@ public struct ReleasePointer: Codable, Equatable, Sendable {
     }
 
     static func validReleaseID(_ text: String) -> Bool {
-        text.wholeMatch(of: #/[0-9]{8}T[0-9]{9}Z/#) != nil
+        guard text.wholeMatch(of: #/[0-9]{8}T(?:[01][0-9]|2[0-3])[0-5][0-9][0-5][0-9][0-9]{3}Z/#) != nil else { return false }
+        let date = text.prefix(4) + "-" + text.dropFirst(4).prefix(2) + "-" + text.dropFirst(6).prefix(2)
+        return SwimTime.isValidDate(String(date))
     }
 }
 

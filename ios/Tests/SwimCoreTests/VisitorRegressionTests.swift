@@ -494,3 +494,109 @@ final class VisitorRegressionTests: XCTestCase {
         XCTAssertEqual(dictionary["pool"], "new")
     }
 }
+
+extension VisitorRegressionTests {
+    func testNativeReleaseIDMustBeARealUTCInstant() {
+        for invalid in ["20260229T090000000Z", "20261228T240000000Z", "20261228T103060000Z", "99999999T999999999Z"] {
+            XCTAssertFalse(ReleasePointer.validReleaseID(invalid), invalid)
+        }
+        XCTAssertTrue(ReleasePointer.validReleaseID("20280229T235959999Z"))
+    }
+
+    func testNativeMinuteTimestampsMatchThePublisher() {
+        XCTAssertEqual(catalogueTimestamp("2026-12-28T10:00+01:00"), now)
+        XCTAssertEqual(catalogueTimestamp("2026-12-28T09:00Z"), now)
+        XCTAssertNil(catalogueTimestamp("2026-12-28T09:00"))
+    }
+
+    func testNativeTimezoneOffsetsMustBeValid() {
+        XCTAssertNil(catalogueTimestamp("2026-12-28T09:00:00+24:00"))
+        XCTAssertNil(catalogueTimestamp("2026-12-28T09:00:00-03:60"))
+    }
+
+    func testNativeIDsFitTheRatingEndpointAndPublishedIndex() {
+        XCTAssertFalse(isFacilityID("-pool"))
+        XCTAssertFalse(isFacilityID(String(repeating: "a", count: 101)))
+        XCTAssertTrue(isFacilityID("2-" + String(repeating: "b", count: 98)))
+    }
+
+    func testNativeSwedishCatalogueCannotInstallAnotherMarket() throws {
+        let data: Fields = ["version": 1, "market": "fi", "generatedAt": stamp, "directories": [], "facilities": [venue([section()])]]
+        let bytes = try JSONSerialization.data(withJSONObject: data)
+        XCTAssertThrowsError(try Catalogue.validated(bytes))
+        XCTAssertThrowsError(try readFeed(facility: ["id": "dk-pool"]))
+        XCTAssertNoThrow(try readFeed(facility: ["id": "sodra-badet"]))
+    }
+
+    func testNativeScheduleAcceptsDateOnlyProvenanceWithoutInventingFreshness() {
+        var schedule = lanes(4, 540, 610)
+        schedule["title"] = "Lanes"
+        schedule["checkedAt"] = date
+        XCTAssertNoThrow(try readFeed(["schedules": [schedule]]))
+        schedule["checkedAt"] = "2026-02-31"
+        XCTAssertThrowsError(try readFeed(["schedules": [schedule]]))
+    }
+
+    func testNativeContactCanHaveSpecificSourcesOnly() {
+        XCTAssertNoThrow(try readFeed(["contact": ["phone": "08 555 55", "phoneSource": "https://example.org/phone"]]))
+        XCTAssertThrowsError(try readFeed(["contact": ["source": "https://example.org", "emailSource": "not a link"]]))
+    }
+
+    func testNativeVisitCanContainOnlyNotesOrOnlyLinks() throws {
+        let notes = try readFeed(["visit": ["notes": ["Bring a towel"]]])
+        XCTAssertEqual(notes.facilities[0].sections[0].visit?.links.count, 0)
+        let links = try readFeed(["visit": ["links": [["label": "Directions", "url": "https://example.org/map"]]]])
+        XCTAssertEqual(links.facilities[0].sections[0].visit?.notes.count, 0)
+    }
+
+    func testNativeVenueRetainsTheLastWorkingBookingRouteOnBadInput() {
+        XCTAssertThrowsError(try readFeed(["booking": [["title": "Book", "url": "http://example.org"]]]))
+        XCTAssertThrowsError(try readFeed(["booking": [["url": "https://example.org"]]]))
+        XCTAssertNoThrow(try readFeed(["booking": [["label": "Book", "url": "https://example.org"]]]))
+    }
+
+    func testNativeAdmissionRequiresAnActualCheckAndAWorkingSource() {
+        let item: Fields = ["url": "https://example.org", "checkedAt": date, "title": "Ticket", "prices": ["100 kr"], "terms": []]
+        XCTAssertNoThrow(try readFeed(["admission": [item]]))
+        for bad in [["url": "no link"], ["checkedAt": "2027-02-29"], ["checkedAt": ""]] {
+            XCTAssertThrowsError(try readFeed(["admission": [item.merging(bad) { _, value in value }]]))
+        }
+    }
+
+    func testNativeLicensedPhotosRetainAttribution() {
+        let license = ["name": "CC BY 4.0", "url": "https://example.org/license"]
+        var photo: Fields = ["url": "https://example.org/photo", "source": "https://example.org", "caption": "Pool", "license": license]
+        XCTAssertThrowsError(try readFeed(["photos": [photo]]))
+        photo["publisher"] = "Town"
+        XCTAssertNoThrow(try readFeed(["photos": [photo]]))
+        photo["license"] = ["name": " ", "url": "https://example.org/license"]
+        XCTAssertThrowsError(try readFeed(["photos": [photo]]))
+    }
+
+    func testNativeBabySwimmingValidityMustBePossible() {
+        let info: Fields = ["url": "https://example.org", "checkedAt": stamp, "validTo": "2027-02-29"]
+        XCTAssertThrowsError(try readFeed(facility: ["babysim": info]))
+        XCTAssertNoThrow(try readFeed(facility: ["babysim": source()]))
+    }
+
+    func testNativePublicPhotoAndPreviewMustLoadFromHTTPS() {
+        var photo: Fields = ["url": "http://example.org/photo", "source": "https://example.org", "caption": "Pool"]
+        XCTAssertThrowsError(try readFeed(["photos": [photo]]))
+        photo["url"] = "https://example.org/photo"
+        photo["preview"] = "broken"
+        XCTAssertThrowsError(try readFeed(["photos": [photo]]))
+    }
+
+    func testNativeSpaNeedsItsPublishedSource() {
+        XCTAssertThrowsError(try readFeed(["spaName": "The spa"]))
+        XCTAssertThrowsError(try readFeed(["spaSource": "no link"]))
+        XCTAssertNoThrow(try readFeed(["spaName": "The spa", "spaSource": "https://example.org/spa"]))
+    }
+
+    func testNativeAscensionClosureAtKlippan() throws {
+        let field = ["holidays": [["name": "Kristi himmelsfärdsdag", "kind": "closed"]]]
+        let hall: PoolSection = try decode(section(field))
+        XCTAssertEqual(clock.hours(hall.hours[0], section: hall, on: "2027-05-06")?.count, 0)
+        XCTAssertEqual(clock.hours(hall.hours[0], section: hall, on: "2027-05-13")?.count, 1)
+    }
+}
