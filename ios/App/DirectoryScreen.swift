@@ -17,7 +17,7 @@ struct DirectoryScreen: View {
     @State private var loaded = false
     @State private var didRequestNearby = false
     @State private var map = false
-    @State private var selectedPin: SwimMapPin?
+    @State private var selectedPinID: String?
     @State private var sheet: Sheet?
     @State private var collapsedFavorites = false
     @State private var recovery: DirectoryRecovery?
@@ -225,6 +225,15 @@ struct DirectoryScreen: View {
         .refreshable { await state.refresh() }
     }
 
+    private func pinLink(_ pin: SwimMapPin) -> some View {
+        NavigationLink(value: pin.route) {
+            Label(pin.title, systemImage: "mappin.circle.fill")
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding()
+        }
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+    }
+
     private var mapResults: some View {
         let t = state.copy
         let pins = results.flatMap { result in
@@ -239,17 +248,20 @@ struct DirectoryScreen: View {
             if pins.isEmpty {
                 ContentUnavailableView(t("mapNoPins"), systemImage: "mappin.slash")
             } else {
-                PoolMap(pins: pins, userPoint: location.point) { selectedPin = $0 }
+                PoolMap(pins: pins, userPoint: location.point) { selectedPinID = $0.id }
                     .accessibilityLabel(t("mapLabel"))
                     .safeAreaInset(edge: .bottom) {
-                        if let selectedPin, pins.contains(where: { $0.id == selectedPin.id }) {
-                            NavigationLink(value: selectedPin.route) {
-                                Label(selectedPin.title, systemImage: "mappin.circle.fill")
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                    .padding()
+                        let choices = SwimMapPin.choices(id: selectedPinID, in: pins)
+                        if choices.count == 1, let pin = choices.first {
+                            pinLink(pin).padding()
+                        } else if choices.count > 1 {
+                            ScrollView(.horizontal) {
+                                HStack {
+                                    ForEach(choices) { pin in pinLink(pin) }
+                                }
+                                .padding()
                             }
-                            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
-                            .padding()
+                            .fixedSize(horizontal: false, vertical: true)
                         }
                     }
             }

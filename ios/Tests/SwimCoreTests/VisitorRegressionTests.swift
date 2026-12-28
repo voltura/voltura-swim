@@ -1198,3 +1198,53 @@ extension VisitorRegressionTests {
         XCTAssertTrue(location.failed)
     }
 }
+
+extension VisitorRegressionTests {
+    private func mapPin(_ id: String, _ latitude: Double, _ plan: SwimPlan? = nil, title: String = "Pool") -> SwimMapPin {
+        .init(id: id, title: title, point: .init(latitude: latitude, longitude: 15), open: plan == nil,
+              route: .init(id: "venue", area: id, plan: plan))
+    }
+
+    func testNativeMapOffersEachAreaAtAnInseparableMarker() {
+        let pins = [mapPin("lap", 58), mapPin("other", 59), mapPin("spa", 58), mapPin("kids", 58), mapPin("dive", 58)]
+        let choices = SwimMapPin.choices(id: "spa", in: pins)
+        XCTAssertEqual(choices.map { $0.route.area }, ["lap", "spa", "kids", "dive"])
+        XCTAssertNil(SwimMapPin.sharedPoint(pins))
+        XCTAssertEqual(SwimMapPin.sharedPoint(choices), pins[0].point)
+        XCTAssertEqual(SwimMapPin.choices(id: "other", in: pins), [pins[1]])
+    }
+
+    func testNativeMapResolvesSelectedRouteAndTitleFromCurrentPlan() {
+        let plan = SwimPlan(time: .init(date: date, minute: 660), duration: 30)
+        let previous = mapPin("spa", 59)
+        let current = mapPin("spa", 58, plan, title: "Spa")
+        XCTAssertEqual(SwimMapPin.choices(id: previous.id, in: [current]), [current])
+        XCTAssertTrue(SwimMapPin.choices(id: previous.id, in: [mapPin("other", 59)]).isEmpty)
+    }
+
+    func testNativeMapFitsChangedCoordinatesOnlyWhenNeeded() {
+        let first = mapPin("spa", 58)
+        let moved = mapPin("spa", 59)
+        func frame(_ pins: [SwimMapPin]) -> SwimMapPin.Framing {
+            SwimMapPin.framing(previous: [first.id: first], current: Dictionary(uniqueKeysWithValues: pins.map { ($0.id, $0) }),
+                               previousUser: nil, user: nil)
+        }
+        XCTAssertEqual(frame([moved]), .center(moved.point, meters: 3_000))
+        XCTAssertEqual(frame([moved, mapPin("lap", 59)]), .center(moved.point, meters: 3_000))
+        XCTAssertEqual(frame([moved, mapPin("lap", 60)]), .fitPins)
+        XCTAssertEqual(frame([mapPin("spa", 58, title: "New")]), .keep)
+    }
+
+    func testNativeMapDoesNotHideTheOnlyMatchBehindADistantUserPosition() {
+        let first = mapPin("lap", 58)
+        let far = mapPin("visitor", 60).point
+        let near = mapPin("visitor", 58.04).point
+        let pins = [first.id: first]
+        XCTAssertEqual(SwimMapPin.framing(previous: [:], current: pins, previousUser: nil, user: far),
+                       .center(first.point, meters: 3_000))
+        XCTAssertEqual(SwimMapPin.framing(previous: pins, current: pins, previousUser: nil, user: near),
+                       .center(near, meters: 35_000))
+        XCTAssertEqual(SwimMapPin.framing(previous: pins, current: pins, previousUser: near, user: nil),
+                       .center(first.point, meters: 3_000))
+    }
+}
