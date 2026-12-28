@@ -1130,3 +1130,71 @@ extension VisitorRegressionTests {
         XCTAssertFalse(draft.hasChanges)
     }
 }
+
+extension VisitorRegressionTests {
+    func testNativeRevocationAfterLocationCompletesClearsMapPosition() {
+        let home = Point(latitude: 59.33, longitude: 18.06)
+        var location = LocationRequest()
+        location.revoke()
+        XCTAssertFalse(location.failed)
+        XCTAssertTrue(location.begin())
+        XCTAssertFalse(location.begin())
+        location.receive(home, accuracy: 10, recordedAt: now, now: now, authorized: true)
+        XCTAssertEqual(location.point, home)
+        XCTAssertFalse(location.loading)
+        location.revoke()
+        XCTAssertNil(location.point)
+        XCTAssertTrue(location.failed)
+    }
+
+    func testNativeLocationRejectsDelayedCallbacksAfterRevocation() {
+        let home = Point(latitude: 59.33, longitude: 18.06)
+        var location = LocationRequest()
+        XCTAssertTrue(location.begin())
+        location.revoke()
+        location.receive(home, accuracy: 20, recordedAt: now, now: now, authorized: true)
+        XCTAssertNil(location.point)
+        XCTAssertTrue(location.begin())
+        location.receive(home, accuracy: 20, recordedAt: now, now: now, authorized: false)
+        XCTAssertNil(location.point)
+        XCTAssertFalse(location.loading)
+        XCTAssertTrue(location.failed)
+        XCTAssertTrue(location.begin())
+        location.receive(home, accuracy: 20, recordedAt: now, now: now, authorized: true)
+        XCTAssertEqual(location.point, home)
+        XCTAssertFalse(location.failed)
+        location.fail()
+        XCTAssertFalse(location.failed)
+    }
+
+    func testNativeLocationRejectsStalePositionsAndClockErrors() {
+        let home = Point(latitude: 59.33, longitude: 18.06)
+        var location = LocationRequest()
+        for delta in [-17, 6, 0, -16, 5] {
+            XCTAssertTrue(location.begin())
+            location.receive(home, accuracy: 15, recordedAt: now.addingTimeInterval(Double(delta)), now: now, authorized: true)
+            XCTAssertEqual(location.point, (-16...5).contains(delta) ? home : nil)
+            XCTAssertFalse(location.loading)
+        }
+    }
+
+    func testNativeLocationNeverUsesInvalidCoordinatesForDistance() {
+        for (lat, lon, accuracy) in [(91.0, 18.0, 4.0), (59, -200, 1), (.nan, 18, 1), (59, 18, .infinity), (59, 18, -1)] {
+            var location = LocationRequest()
+            XCTAssertTrue(location.begin())
+            location.receive(Point(latitude: lat, longitude: lon), accuracy: accuracy, recordedAt: now, now: now, authorized: true)
+            XCTAssertNil(location.point)
+            XCTAssertTrue(location.failed)
+        }
+    }
+
+    func testNativeFailedRefreshCannotKeepMeasuringFromOldFix() {
+        var location = LocationRequest()
+        XCTAssertTrue(location.begin())
+        location.receive(Point(latitude: 59, longitude: 18), accuracy: 20, recordedAt: now, now: now, authorized: true)
+        XCTAssertTrue(location.begin())
+        location.fail()
+        XCTAssertNil(location.point)
+        XCTAssertTrue(location.failed)
+    }
+}

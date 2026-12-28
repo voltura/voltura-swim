@@ -334,9 +334,10 @@ final class SwimState {
 @Observable
 final class SwimLocation: NSObject, CLLocationManagerDelegate {
     private let manager = CLLocationManager()
-    private(set) var point: Point?
-    private(set) var loading = false
-    private(set) var failed = false
+    private var lookup = LocationRequest()
+    var point: Point? { lookup.point }
+    var loading: Bool { lookup.loading }
+    var failed: Bool { lookup.failed }
 
     override init() {
         super.init()
@@ -345,40 +346,34 @@ final class SwimLocation: NSObject, CLLocationManagerDelegate {
     }
 
     func request() {
-        failed = false
-        loading = true
+        guard lookup.begin() else { return }
         locationManagerDidChangeAuthorization(manager)
     }
 
     func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
-        guard loading else { return }
         switch manager.authorizationStatus {
         case .notDetermined:
-            manager.requestWhenInUseAuthorization()
+            if point != nil { lookup.revoke() }
+            else if loading { manager.requestWhenInUseAuthorization() }
         case .authorizedAlways, .authorizedWhenInUse:
-            manager.requestLocation()
+            if loading { manager.requestLocation() }
         case .denied, .restricted:
-            loading = false
-            failed = true
-            point = nil
+            lookup.revoke()
         @unknown default:
-            loading = false
-            failed = true
+            lookup.revoke()
         }
     }
 
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
-        loading = false
-        guard let position = locations.last, position.horizontalAccuracy >= 0 else {
-            failed = true
-            return
-        }
-        point = Point(latitude: position.coordinate.latitude, longitude: position.coordinate.longitude)
+        guard let position = locations.last else { lookup.fail(); return }
+        let status = manager.authorizationStatus
+        lookup.receive(Point(latitude: position.coordinate.latitude, longitude: position.coordinate.longitude),
+                       accuracy: position.horizontalAccuracy, recordedAt: position.timestamp, now: Date(),
+                       authorized: status == .authorizedAlways || status == .authorizedWhenInUse)
     }
 
     func locationManager(_ manager: CLLocationManager, didFailWithError error: any Error) {
-        loading = false
-        failed = true
+        lookup.fail()
     }
 }
 

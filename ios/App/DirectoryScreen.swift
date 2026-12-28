@@ -92,7 +92,11 @@ struct DirectoryScreen: View {
         .sheet(item: $sheet) { sheet in
             switch sheet {
             case .filters:
-                FiltersScreen(initial: filters, defaults: planScope) { filters = $0 }
+                FiltersScreen(initial: filters, defaults: planScope) {
+                    didRequestNearby = false
+                    filters = $0
+                    if location.failed && location.point == nil { resetDistanceFilters() }
+                }
             case .plan:
                 PlannerScreen(plan: filters.plan) {
                     filters.plan = $0
@@ -103,15 +107,31 @@ struct DirectoryScreen: View {
             }
         }
         .onChange(of: location.point) {
-            if didRequestNearby && location.point != nil {
+            if location.point == nil {
+                resetDistanceFilters()
+            } else if didRequestNearby {
+                didRequestNearby = false
                 filters.radius = filters.radius ?? 25
                 sort = .nearest
             }
         }
+        .onChange(of: location.failed) {
+            if location.failed && location.point == nil { resetDistanceFilters() }
+        }
         .onChange(of: sort) {
-            if (sort == .nearest || sort == .nearestOpen) && location.point == nil { location.request() }
+            didRequestNearby = false
+            if (sort == .nearest || sort == .nearestOpen) && location.point == nil {
+                location.request()
+                if location.failed { resetDistanceFilters() }
+            }
         }
         .task(id: request) { await search(request) }
+    }
+
+    private func resetDistanceFilters() {
+        didRequestNearby = false
+        filters.radius = nil
+        if sort == .nearest || sort == .nearestOpen { sort = .availability }
     }
 
     private var controls: some View {
@@ -121,8 +141,8 @@ struct DirectoryScreen: View {
                 Button(t("filters"), systemImage: "line.3.horizontal.decrease") { sheet = .filters }
                 Button(t("plan"), systemImage: filters.plan == nil ? "calendar" : "calendar.badge.checkmark") { sheet = .plan }
                 Button(t("nearMe"), systemImage: filters.radius == nil ? "location" : "location.fill") {
-                    didRequestNearby = true
                     location.request()
+                    didRequestNearby = location.loading && location.point == nil
                     if location.point != nil {
                         filters.radius = filters.radius ?? 25
                         sort = .nearest
