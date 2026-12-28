@@ -37,7 +37,12 @@ ICELANDIC_FILES = {
     "target.spm": ("sha256", "3ef9559dfe62e807d53f9c8505d9b4d530a32c15f28959bc11518d8930b70366"),
 }
 ENGINE = "small100-3c5af8e+opus-is-37d8c68.3"
-TIME = re.compile(r"(?<!\d)([01]?\d|2[0-3])([:.])([0-5]\d)(?!\d)")
+TIME = re.compile(r"(?<!\d)([01]?\d|2[0-3]|24(?=[:.]00))([:.])([0-5]\d)(?!\d)")
+# Some untranslated tokens and dictionary annotations survive model decoding.
+# Do not promote them to the next immutable release via the reuse cache.
+MODEL_ARTIFACT = re.compile(
+    r"⁇|�|(?i:zxqplace)|\.\s*kgm\b|\w(?:Name|Comment|star name|City (?:name|in))\b"
+)
 
 
 def verify(path, algorithm, expected):
@@ -70,18 +75,20 @@ def model_files(name, origin, files):
 
 def number_facts(text):
     text = unicodedata.normalize("NFKC", text)
-    return Counter(int(number) for number in re.findall(r"\d+", text))
+    # Avoid converting an unbounded digit run from a source to a Python int.
+    return Counter("".join(str(unicodedata.decimal(c)) for c in number).lstrip("0") or "0"
+                   for number in re.findall(r"\d+", text))
 
 
 def validates(item, copy):
     original = item["text"]
-    if not copy or len(copy) > max(160, len(original) * 4):
+    if not copy.strip() or len(copy) > max(160, len(original) * 4) or MODEL_ARTIFACT.search(copy):
         return False
     if number_facts(copy) != number_facts(original):
         return False
     expected_times = Counter((int(hr), int(minute)) for hr, _, minute in TIME.findall(original))
     actual_times = Counter((int(hr), int(minute)) for hr, _, minute in TIME.findall(copy))
-    if expected_times and expected_times != actual_times:
+    if expected_times != actual_times:
         return False
     if any(name.casefold() not in copy.casefold() for name in item["names"]):
         return False
@@ -90,7 +97,7 @@ def validates(item, copy):
 
 def protect_facts(item, text):
     terms = [*sorted(set(item["names"]), key=len, reverse=True), *[match[0] for match in
-             re.finditer(r"https?://[^\s]+|(?<!\d)(?:[01]?\d|2[0-3])[:.][0-5]\d(?!\d)", text)]]
+             re.finditer(r"https?://[^\s]+|" + TIME.pattern, text)]]
     if not terms:
         return text, {}
     pattern = re.compile("|".join(re.escape(term) for term in dict.fromkeys(terms)), re.IGNORECASE)
@@ -156,7 +163,7 @@ def postprocess(copy, locale, traditional):
     return traditional.convert(copy) if locale == "zh-TW" else copy
 
 
-def translate_items(items, previous, reviewed_english):
+def translate_items(items, previous, reviewed):
     import ctranslate2
     import sentencepiece
     from opencc import OpenCC
@@ -170,9 +177,8 @@ def translate_items(items, previous, reviewed_english):
 
     for locale, model_language in LANGUAGES.items():
         cache, ignored = previous[locale]
-        texts = {item["text"]: cache[item["text"]] for item in items
-                 if isinstance(cache.get(item["text"]), str) and validates(item, cache[item["text"]])}
-        rejected = {item["text"] for item in items if item["text"] in ignored and item["text"] not in texts}
+        # main() has already validated reused copies and applied every review.
+        texts, rejected = dict(cache), set(ignored)
         pending = [item for item in items if item["text"] not in texts and item["text"] not in rejected]
         if locale == "is":
             rejected.update(item["text"] for item in pending if item["text"] not in pivot)
@@ -213,8 +219,9 @@ def translate_items(items, previous, reviewed_english):
                         rejected.add(item["text"])
         if locale == "en":
             pivot.update({text: copy for text, copy in texts.items() if text not in pivot})
-        write_catalogue(locale, texts | reviewed_english if locale == "en" else texts, rejected)
-        print(f"{locale}: {len(texts)}/{len(items)} translations, {len(pending)} newly processed", flush=True)
+        write_catalogue(locale, texts, rejected)
+        print(f"{locale}: {len(texts)} translations including {len(reviewed[locale])} reviewed, "
+              f"{len(pending)} newly processed", flush=True)
 
 
 def main():
@@ -224,22 +231,29 @@ def main():
     # Structured opening/access facts and reviewed translations stay authoritative.
     # Keep any other operational prose in the source language rather than using unreviewed output.
     automatic = [item for item in rows if not item["operational"]]
-    reviewed_english = {item["text"]: item["english"] for item in rows if item.get("english")}
+    reviewed = {locale: {} for locale in LANGUAGES}
+    for item in rows:
+        labels = item.get("reviewed", {})
+        for locale, copies in reviewed.items():
+            translation = item.get("english") if locale == "en" else labels.get(locale)
+            if translation or "*" in labels:
+                copies[item["text"]] = translation or labels["*"]
     with ThreadPoolExecutor(max_workers=8) as executor:
         previous = dict(zip(LANGUAGES, executor.map(read_prior, LANGUAGES), strict=True))
     # Write reusable copies first so a model or network outage never strips existing translations.
     for locale, (cached, rejected) in previous.items():
         translated = {item["text"]: cached[item["text"]] for item in automatic
                       if isinstance(cached.get(item["text"]), str) and validates(item, cached[item["text"]])}
-        if locale == "en":
-            translated.update(reviewed_english)
-        rejected = {item["text"] for item in automatic if item["text"] in rejected}
+        # Apply exact matches even when the previous model rejected a phrase.
+        # A later edit to the source cannot inherit a review for different wording.
+        translated.update(reviewed[locale])
+        rejected = {item["text"] for item in automatic if item["text"] in rejected and item["text"] not in translated}
         previous[locale] = translated, rejected
         write_catalogue(locale, translated, rejected)
     if os.environ.get("SWIM_TRANSLATIONS_REUSE_ONLY") == "1":
         return
     if any(item["text"] not in copies and item["text"] not in rejected for copies, rejected in previous.values() for item in automatic):
-        translate_items(automatic, previous, reviewed_english)
+        translate_items(automatic, previous, reviewed)
     else:
         print(f"Reused translations for {len(rows)} unchanged source excerpts")
 

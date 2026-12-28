@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-for (const file of ["registered-venues.json", "catalogue-english.json", "babysim.json"]) {
+for (const file of ["registered-venues.json", "catalogue-english.json", "catalogue-localized.json", "babysim.json"]) {
   test(file + " has unique keys within each JSON object", async () => {
     const text = await readFile(new URL("../data/" + file, import.meta.url), "utf8");
     JSON.parse(text);
