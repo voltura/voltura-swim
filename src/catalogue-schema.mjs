@@ -1,4 +1,16 @@
-// This validator also runs inside the generated service worker. Keep its checks self-contained.
+// Keep validation self-contained so the publisher and offline app can use the same schema.
+function date(value) {
+  return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/u.test(value) && Number.isFinite(Date.parse(value))
+    && new Date(value).toISOString().slice(0, 10) === value;
+}
+
+export function validInstant(value) {
+  // Date.parse alone accepts e.g. February 30 and interprets local times differently on each device.
+  return typeof value === "string" && date(value.slice(0, 10)) &&
+    /^.{10}T(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|[+-]\d\d:\d\d)$/u.test(value) &&
+    Number.isFinite(Date.parse(value));
+}
+
 export function isCatalogue(data, minimumFacilities = 1) {
   const object = value => Boolean(value && typeof value === "object" && !Array.isArray(value));
   const text = value => typeof value === "string";
@@ -8,9 +20,12 @@ export function isCatalogue(data, minimumFacilities = 1) {
   const list = (value, check) => Array.isArray(value) && value.every(check);
   const optional = (value, check) => value === undefined || check(value);
   const id = value => text(value) && /^[a-z0-9-]+$/u.test(value);
-  const timestamp = value => text(value) && Number.isFinite(Date.parse(value));
-  const date = value => /^\d{4}-\d{2}-\d{2}$/u.test(value) && timestamp(value)
-    && new Date(value).toISOString().slice(0, 10) === value;
+  const timestamps = new Map();
+  const timestamp = value => {
+    if (!text(value)) return false;
+    if (!timestamps.has(value)) timestamps.set(value, date(value) || validInstant(value));
+    return timestamps.get(value);
+  };
   const protocols = new Map();
   const url = (value, allowHttp = false) => {
     if (!text(value)) return false;
@@ -113,12 +128,12 @@ export function isCatalogue(data, minimumFacilities = 1) {
           text(license?.name) && Boolean(license.name.trim()) && url(license.url) &&
           text(photo.publisher) && Boolean(photo.publisher.trim()) && Boolean(photo.caption.trim()))))
       && optional(section.contact, contact => object(contact) && optional(contact.phone, text)
-        && optional(contact.facebook, url) && optional(contact.email, text) && optional(contact.phoneSource, url) && optional(contact.emailSource, url))
+        && optional(contact.source, url) && optional(contact.facebook, url) && optional(contact.email, text) && optional(contact.phoneSource, url) && optional(contact.emailSource, url))
       && object(section.amenities) && ["sauna", "hotTub", "gym", "classes"].every(key => amenity(section.amenities[key]))
       && Object.values(section.amenities).every(amenity);
   }
 
-  return data?.version === 1 && timestamp(data.generatedAt) && list(data.directories, source)
+  return data?.version === 1 && validInstant(data.generatedAt) && list(data.directories, source)
     && optional(data.cardThumbnails, thumbnails => object(thumbnails) && Object.entries(thumbnails).every(([original, stem]) => {
       if (!url(original) || !text(stem)) return false;
       const match = /^https:\/\/voltura\.se\/swim\/(?:staging\/)?data\/(?:(ax|dk|fi|is|no)\/)?thumbs\/[a-f0-9]{64}$/u.exec(stem);
@@ -129,7 +144,8 @@ export function isCatalogue(data, minimumFacilities = 1) {
       && list(entry.sources, address => url(address, true))))
     && Array.isArray(data.facilities) && data.facilities.length >= minimumFacilities
     && new Set(data.facilities.map(facility => facility?.id)).size === data.facilities.length
-    && data.facilities.every(facility => id(facility?.id) && text(facility.name) && text(facility.municipality)
+    && data.facilities.every(facility => id(facility?.id) && /^[a-z0-9][a-z0-9-]{0,99}$/u.test(facility.id)
+      && text(facility.name) && text(facility.municipality)
       && text(facility.operator) && optional(facility.aliases, aliases => list(aliases, text)) && optional(facility.hotel, text) && optional(facility.municipalityCode, text)
       && optional(facility.upcoming, flag)
       && optional(facility.babysim, value => source(value) && optional(value.validTo, date))

@@ -26,11 +26,15 @@ function catalogueId(url: string, prefix: string) {
   return validReleaseId(id) ? id : undefined;
 }
 
-export async function saveDictionary(storage: Cache, root: string, id: string, url: string, response: Response) {
+export async function saveDictionary(storage: Cache, root: string, id: string, url: string, response: Response,
+  decode: (response: Response) => Promise<unknown>) {
   await storage.put(url, response);
   // A slower translation request can finish after a different tab has retired its catalogue.
   const keys = await storage.keys();
-  if (keys.some(key => (catalogueId(key.url, root + "releases/") ?? "") > id)) await storage.delete(url);
+  if (!keys.some(key => (catalogueId(key.url, root + "releases/") ?? "") > id)) return;
+  // A damaged successor can leave this release as the only usable offline copy.
+  const newest = await cachedRelease(storage, root, decode);
+  if (newest && newest.id > id) await storage.delete(url);
 }
 
 export async function cachedRelease<T>(storage: Cache, root: string, decode: (response: Response) => Promise<T>) {

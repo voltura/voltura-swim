@@ -687,7 +687,9 @@ function checkedLinks<T>(items: T[], sourceOf: (item: T) => Source, render: (ite
     const heading = shared ? `<small>${e(t("checked", { date: formattedDate(date, locale) }))}</small>` : "";
     const links = entries.map(item => {
       const { checkedAt } = sourceOf(item);
-      const stamp = !checkedAt ? "" : shared ? formattedDate(checkedAt, locale, { timeStyle: "short" })
+      const stamp = !checkedAt ? "" : checkedAt.length === 10
+        ? shared ? "" : t("checked", { date: formattedDate(checkedAt, locale) })
+        : shared ? formattedDate(checkedAt, locale, { timeStyle: "short" })
         : t("checked", { date: formattedDate(checkedAt, locale, { dateStyle: "medium", timeStyle: "short" }) });
       return render(item, stamp ? `<small>${e(stamp)}</small>` : "");
     }).join("");
@@ -708,6 +710,10 @@ function sources(facility: Facility, ctx: ViewContext) {
   for (const section of facility.sections) for (const source of [
     ...Object.values(section.sources), ...section.admission ?? [],
     ...section.hours.map(group => group.source),
+    ...section.schedules.map(({ url, checkedAt }) => checkedAt ? { url, checkedAt } : undefined),
+    ...[section.closure?.url, ...section.notices.map(notice => notice.url),
+      section.contact?.source, section.contact?.phoneSource, section.contact?.emailSource]
+      .map(url => url ? { url, checkedAt: "" } : undefined),
     ...section.pools.flatMap(pool => [pool.lanesSource, pool.temperatureSource, pool.temperatureMinimumSource]),
     ...Object.values(section.amenities).map(amenity => amenity?.source),
     section.spaSource ? { url: section.spaSource, checkedAt: "" } : undefined,
@@ -737,7 +743,7 @@ function visitInformation(sections: Section[], { t, locale, now }: ViewContext) 
     const rule = admission.get(key);
     if (rule) {
       rule.areas.add(section.name);
-      if (rule.source.checkedAt < source.checkedAt) rule.source = source;
+      if (Date.parse(rule.source.checkedAt) < Date.parse(source.checkedAt)) rule.source = source;
     } else admission.set(key, { source, areas: new Set([section.name]), values });
   }
   if (!notes.length && !links.length && !admission.size) return "";

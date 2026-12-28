@@ -1,5 +1,5 @@
 import { activeMarket, publishedMarkets, type Market } from "./markets.ts";
-import { isCatalogue } from "./catalogue-schema.mjs";
+import { isCatalogue, validInstant } from "./catalogue-schema.mjs";
 import { base } from "./html";
 import { cachedRelease, saveDictionary, saveRelease, validReleaseId } from "./release-cache";
 import { geographyForMarket } from "./market-geography";
@@ -21,8 +21,7 @@ async function cache() {
 }
 function pointer(value: Pointer): Pointer {
   if (value?.version !== 1 || !validReleaseId(value.release)
-    || typeof value.generatedAt !== "string" || typeof value.publishedAt !== "string"
-    || !Number.isFinite(Date.parse(value.generatedAt)) || !Number.isFinite(Date.parse(value.publishedAt))) throw new Error("Invalid release pointer");
+    || !validInstant(value.generatedAt) || !validInstant(value.publishedAt)) throw new Error("Invalid release pointer");
   return value;
 }
 async function active(directory = root) {
@@ -112,14 +111,26 @@ export async function sourceDictionary(release: string, locale: Language, change
     if (!response.ok) return;
     const data = await response.json().catch(() => undefined);
     if (data?.version !== 1 || data.locale !== locale || !data.texts || typeof data.texts !== "object"
-      || Array.isArray(data.texts) || !Object.values(data.texts).every(v => typeof v === "string" && v.trim())) return;
-    return new Map(Object.entries(data.texts) as [string, string][]);
+      || Array.isArray(data.texts)) return;
+    const entries = Object.entries(data.texts);
+    const texts = new Map<string, string>();
+    for (const [source, copy] of entries) {
+      if (source.trim() && typeof copy === "string" && copy.trim()) texts.set(source, copy);
+    }
+    return { texts, complete: texts.size === entries.length };
   };
   const existing = saved && await decode(saved);
-  if (existing) return existing;
-  const response = await get(url);
-  if (response.status === 404 && !import.meta.env.DEV && (await active()).release !== release) changed();
+  if (existing?.complete) return existing.texts;
+  // Retry a damaged file when online. Keep its readable entries if the request fails.
+  const response = await get(url).catch(() => undefined);
+  if (!response) return existing?.texts;
+  if (response.status === 404 && !import.meta.env.DEV) {
+    const current = await active().catch(() => undefined);
+    if (current && current.release !== release) changed();
+  }
   const dictionary = await decode(response.clone());
-  if (dictionary && storage && !import.meta.env.DEV) await saveDictionary(storage, root, release, url, response).catch(() => {});
-  return dictionary;
+  if (dictionary?.complete && storage && !import.meta.env.DEV) {
+    await saveDictionary(storage, root, release, url, response, parseCatalogue).catch(() => {});
+  }
+  return dictionary?.texts ?? existing?.texts;
 }

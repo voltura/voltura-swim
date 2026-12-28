@@ -748,3 +748,106 @@ test("Suggestions use the same municipality suffix as a normal directory query",
   assert.equal(search(f, { query: "Danderyd kommun" }).length, 0);
   assert.deepEqual(recover(f, { query: "Stockholm kommun", length: 50 }), { kind: "remove", filter: "length", count: 1 });
 });
+
+test("a broken newer offline catalogue cannot evict a usable translation", async t => {
+  const { sourceDictionary } = await import("../src/live-catalogue.ts");
+  const root = "https://voltura.se/swim/data/releases/";
+  const saved = new Map([[root + "20261228T093000000Z/catalog.v1.json", new Response("broken")],
+    [root + release + "/catalog.v1.json", Response.json(snapshot())]]);
+  mockStorage(t, { match: async url => saved.get(url)?.clone(), keys: async () => [...saved.keys()].map(url => new Request(url)),
+    put: async (url, response) => saved.set(url, response), delete: async request => saved.delete(typeof request === "string" ? request : request.url) });
+  const network = t.mock.method(globalThis, "fetch", async () => Response.json({ version: 1, locale: "en", texts: { Boka: "Book" } }));
+  assert.equal((await sourceDictionary(release, "en", () => {})).get("Boka"), "Book");
+  network.mock.mockImplementation(async () => { throw Error("offline"); });
+  assert.equal((await sourceDictionary(release, "en", () => {})).get("Boka"), "Book");
+  assert.equal(network.mock.callCount(), 1);
+});
+
+test("one malformed translation leaves the rest of the language available", async t => {
+  const { sourceDictionary } = await import("../src/live-catalogue.ts");
+  mockStorage(t, { match: async () => undefined });
+  t.mock.method(globalThis, "fetch", async () => Response.json({
+    version: 1, locale: "en", texts: { Boka: "Book", " ": "No source", Bastu: " ", Bad: null },
+  }));
+  assert.deepEqual(await sourceDictionary(release, "en", () => {}), new Map([["Boka", "Book"]]));
+});
+
+test("offline visitors retain valid entries in a partially corrupt language file", async t => {
+  const { sourceDictionary } = await import("../src/live-catalogue.ts");
+  mockStorage(t, { match: async () => Response.json({ version: 1, locale: "en", texts: { Boka: "Book", Bastu: false } }) });
+  const fetch = t.mock.method(globalThis, "fetch", async () => { throw Error("offline"); });
+  assert.deepEqual(await sourceDictionary(release, "en", () => {}), new Map([["Boka", "Book"]]));
+  assert.equal(fetch.mock.callCount(), 1);
+});
+
+test("publisher dates cannot roll over to a different day or depend on the visitor’s time zone", async t => {
+  const { liveCatalogue } = await import("../src/live-catalogue.ts");
+  const { isCatalogue } = await import("../src/catalogue-schema.mjs");
+  let value;
+  const calls = t.mock.method(globalThis, "fetch", async url => Response.json(
+    url.endsWith("current.v1.json") ? { ...pointer, publishedAt: value } : snapshot()));
+  for (value of ["2026-02-29T11:00:00Z", "2026-12-28T24:00:00Z", "2026-12-28T12:15:00", "12", "2026-12-28"]) {
+    calls.mock.resetCalls();
+    await assert.rejects(liveCatalogue(""), /Invalid release pointer/u);
+    assert.equal(calls.mock.callCount(), 1);
+    assert.equal(isCatalogue({ ...snapshot(), generatedAt: value }), false);
+  }
+  assert.ok(isCatalogue({ ...snapshot(), generatedAt: "2028-02-29T22:30:12+01:00" }));
+});
+
+test("impossible source dates cannot renew an expired schedule or price", async () => {
+  const { isCatalogue } = await import("../src/catalogue-schema.mjs");
+  for (const checkedAt of ["2026-11-31", "2026-02-30T12:00Z", "15 December 2026"]) {
+    assert.equal(isCatalogue(snapshot({ schedules: [{ ...source, checkedAt, title: "Lanes" }] })), false);
+    assert.equal(isCatalogue(snapshot({ admission: [{ ...source, title: "Prices", checkedAt, prices: [], terms: [] }] })), false);
+  }
+  assert.ok(isCatalogue(snapshot({ schedules: [{ ...source, checkedAt: "2026-11-30", title: "Lanes" }] })));
+});
+
+test("a venue cannot be cached under an ID that the public index would discard", async () => {
+  const { isCatalogue } = await import("../src/catalogue-schema.mjs");
+  for (const id of ["-invalid", "a".repeat(101)]) {
+    const data = snapshot();
+    data.facilities[0].id = id;
+    assert.equal(isCatalogue(data), false);
+  }
+});
+
+test("dated lane schedules keep their own source link and check time", () => {
+  const page = detail(fixture({ schedules: [{ ...source, title: "Lanes", url: source.url + "lanes", checkedAt: "2026-12-27T18:20:00Z" }] }));
+  assert.match(page('.sources a[href$="/lanes"]').parent().text(), /7:20|19:20/u);
+});
+
+test("a closure notice keeps the direct evidence in the official source list", () => {
+  const page = detail(fixture({ closure: { url: source.url + "closure", text: "Closed", from: date, to: date } }));
+  assert.equal(page('.sources a[href$="/closure"]').length, 1);
+});
+
+test("visitor contact evidence includes separate phone and email sources without invented checks", async () => {
+  const { isCatalogue } = await import("../src/catalogue-schema.mjs");
+  const contact = { phone: "08 555 55", email: "hello@pool.example", source: source.url + "contact",
+    phoneSource: source.url + "phone", emailSource: source.url + "email" };
+  const page = detail(fixture({ contact }));
+  for (const link of [contact.source, contact.phoneSource, contact.emailSource]) {
+    const item = page('.sources a[href="' + link + '"]');
+    assert.equal(item.length, 1);
+    assert.doesNotMatch(item.parent().text(), /checked/iu);
+  }
+  assert.equal(isCatalogue(snapshot({ contact: { ...contact, source: "invalid" } })), false);
+});
+
+test("date-only evidence cannot display the formatting anchor as the time of check", () => {
+  const page = detail(fixture({ pools: [{ name: "Lap", lanes: 4, lanesSource: { url: source.url + "lanes", checkedAt: "2026-12-23" } }] }));
+  const proof = page('.sources a[href$="/lanes"]').parent().text();
+  assert.match(proof, /Dec 23/u);
+  assert.doesNotMatch(proof, /\d:\d\d/u);
+});
+
+test("merged admission checks compare instants including offsets", () => {
+  const entry = { ...source, title: "Fees", prices: ["99 kr"], terms: [] };
+  const f = fixture({ admission: [{ ...entry, checkedAt: "2026-12-28T10:00:00+02:00" }] });
+  f.sections.push({ ...f.sections[0], id: "other", name: "Other", admission: [{ ...entry, checkedAt: "2026-12-28T08:30:00Z" }] });
+  const fees = detail(f)('[data-disclosure="visit"]');
+  assert.match(fees.text(), /9:30/u);
+  assert.equal(fees.find("a").length, 1);
+});
