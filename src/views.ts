@@ -12,7 +12,7 @@ import type { PoolRating } from "./ratings";
 import { localizedPoolLabel, localizedSource } from "./catalogue-localization";
 import { sourceTextIsOriginal } from "./source-text";
 import { accessWording, hoursLabelNeedsReview } from "./source-policy";
-import { gallery, type Photo } from "./photos";
+import { gallery, galleryIdentity, type Photo } from "./photos";
 import { detailedTimetable, poolAccessSummary, statusTimetables, type PoolAccessSummary, type StatusTimetable } from "./status-timetable";
 
 export type Translate = (key: Message, values?: Record<string, string | number>) => string;
@@ -679,7 +679,7 @@ function photosView(facility: Facility, ctx: ViewContext) {
   const photos = gallery(facility);
   const { t, locale } = ctx;
   return `<section class="panel"><h2>${icon("photo")}${e(t("photos"))}</h2><div class="photo-grid">
-    ${photos.map((photo, index) => { const copy = localizedSource(photo.caption || facility.name, locale); return `<figure><button class="photo" data-photo="${index}" lang="${copy.lang}" aria-label="${e(copy.text)}">
+    ${photos.map((photo, index) => { const copy = localizedSource(photo.caption || facility.name, locale); return `<figure><button class="photo" data-photo="${index}" data-photo-key="${e(galleryIdentity(photo))}" lang="${copy.lang}" aria-label="${e(copy.text)}">
       <img src="${href(photo.url)}" data-preview="${photo.preview ? href(photo.preview) : ""}" loading="lazy" decoding="async" alt="${e(copy.text)}" referrerpolicy="no-referrer">
       <span class="photo-error" hidden>${icon("photo")}${e(t("photoError"))}</span></button>
       <figcaption>${photo.caption ? sourceSpan(photo.caption, locale) : ""}

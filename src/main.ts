@@ -41,7 +41,7 @@ import { replayTourLabel } from "./tour-menu";
 import { installTooltips } from "./tooltips";
 import { watchForAppUpdates } from "./updates";
 import { backToTopButton, cardThumbnail, coverageLocationButton, facilityCard, facilityCardRoute, facilityDetail, formattedDate, laneRows, mapAvailabilitySummary, type DetailTab, type ViewContext } from "./views";
-import { facilityThumbnails, gallery, type Photo } from "./photos";
+import { facilityThumbnails, gallery, galleryIdentity, type Photo } from "./photos";
 import { createVenueWarmup, type VenueWarmupPlan } from "./venue-warmup";
 
 const travelModes = [["", "routeDefault", "directions"], ["driving", "driving", "car"], ["transit", "transit", "train"],
@@ -919,6 +919,7 @@ function render({ restoreSearchFocus = true } = {}) {
   const restoreMunicipalityLink = location.hash === "#municipality-results" && root.contains(document.activeElement)
     && document.activeElement?.id === "municipality-results";
   root.innerHTML = shell(content);
+  syncPhotoViewer(venue);
   if (restoreMunicipalityLink) root.querySelector<HTMLElement>("#municipality-results")?.focus();
   revealCoverageMap();
   scheduleScrollUpdate();
@@ -1104,7 +1105,7 @@ function detailControlKey(item: HTMLElement) {
   const owner = item.closest<HTMLElement>("[data-detail-section], [data-facility]");
   return JSON.stringify([owner?.dataset.detailSection, owner?.dataset.facility,
     panel?.dataset.disclosure ?? (panel?.id || panel?.className), item.tagName,
-    item.getAttribute("href"), item.dataset.action, item.dataset.tab, item.dataset.photo,
+    item.getAttribute("href"), item.dataset.action, item.dataset.tab, item.dataset.photoKey,
     item.dataset.rating, item.getAttribute("popovertarget"), item.getAttribute("popovertargetaction")]);
 }
 
@@ -1120,7 +1121,10 @@ function updateDetail() {
     if (main.querySelector(".map-surface.is-fullscreen[open]")) return;
   }
   const markup = detailMarkup(venue);
-  if (markup === lastDetailMarkup) return;
+  if (markup === lastDetailMarkup) {
+    syncPhotoViewer(venue);
+    return;
+  }
   lastDetailMarkup = markup;
   const oldDetails = new Map([...main.querySelectorAll("details")].map(item => [detailControlKey(item), item.open]));
   const selection = new Map([...main.querySelectorAll<HTMLSelectElement>("[data-schedule]")].map(item => [detailControlKey(item), item.value]));
@@ -1135,6 +1139,7 @@ function updateDetail() {
     map = undefined;
   }
   main.innerHTML = markup;
+  syncPhotoViewer(venue);
   if (ratingOpen) {
     const trigger = main.querySelector<HTMLButtonElement>(".rating-trigger");
     trigger?.focus({ preventScroll: true });
@@ -1156,7 +1161,8 @@ function updateDetail() {
     const control = [...main.querySelectorAll<HTMLElement>("a, button, summary, select")].find(item => detailControlKey(item) === focus);
     const next = control?.matches('[data-rating="remove"][hidden]')
       ? main.querySelector<HTMLElement>(".rating-star") : control;
-    next?.focus({ preventScroll: true });
+    const fallback = focused instanceof HTMLElement && focused.dataset.photoKey ? photoReturnControl(focused) : undefined;
+    (next ?? fallback)?.focus({ preventScroll: true });
   }
   scrollTo(0, before);
 }
@@ -2250,6 +2256,31 @@ function showDirections(venue: Facility, area?: string) {
   if (settings.travelMode) setDirectionsMode(settings.travelMode);
 }
 
+function photoReturnControl(opener: HTMLElement) {
+  const buttons = [...root.querySelectorAll<HTMLButtonElement>(".photo-grid [data-photo-key]")];
+  const same = buttons.find(button => button.dataset.photoKey === opener.dataset.photoKey);
+  return same ?? buttons[Math.min(Number(opener.dataset.photo), buttons.length - 1)]
+    ?? root.querySelector<HTMLElement>('.detail-tabs [aria-pressed="true"]') ?? root.querySelector<HTMLElement>("#main .back");
+}
+
+// A catalogue or language refresh can replace the grid behind a still-open dialog.
+// Keep the original opener and the currently viewed image independent of their old positions.
+function syncPhotoViewer(venue?: Facility) {
+  if (modal !== "photo" || !dialog.open || !activePhotoFacility) return;
+  if (restoreFocus?.dataset.photoKey && !restoreFocus.isConnected) restoreFocus = photoReturnControl(restoreFocus);
+  if (venue === activePhotoFacility) return;
+  const previous = gallery(activePhotoFacility)[activePhoto];
+  const index = venue && previous && venue.id === activePhotoFacility.id
+    ? gallery(venue).findIndex(photo => galleryIdentity(photo) === galleryIdentity(previous)) : -1;
+  if (!venue || index < 0) {
+    dialog.close();
+    return;
+  }
+  photoSwipeStart = undefined;
+  activePhotoFacility = venue;
+  renderPhoto(index, previous);
+}
+
 function showPhoto(venue: Facility, index: number) {
   const items = gallery(venue);
   if (!items.length) return;
@@ -2264,14 +2295,14 @@ function showPhoto(venue: Facility, index: number) {
     <div class="photo-links"><a class="photo-credit" target="_blank" rel="noopener"></a>
     <a class="photo-license" target="_blank" rel="license noopener" hidden></a>
     <a class="photo-original" target="_blank" rel="noopener">${tHtml("original")}</a></div>
-    ${items.length > 1 ? `<div class="photo-nav"><button class="button" data-action="photo-prev">${tHtml("previous")}</button>
-       <span role="status"></span><button class="button" data-action="photo-next">${tHtml("next")}</button></div>` : ""}
+    <div class="photo-nav"><button class="button" data-action="photo-prev">${tHtml("previous")}</button>
+       <span role="status"></span><button class="button" data-action="photo-next">${tHtml("next")}</button></div>
   </div>`);
   setPhotoFullscreen(false);
   renderPhoto(index);
 }
 
-function renderPhoto(index: number) {
+function renderPhoto(index: number, previous?: Photo) {
   if (!activePhotoFacility) return;
   const items = gallery(activePhotoFacility);
   activePhoto = (index + items.length) % items.length;
@@ -2281,11 +2312,17 @@ function renderPhoto(index: number) {
   const credit = dialog.querySelector<HTMLAnchorElement>(".photo-credit")!;
   const license = dialog.querySelector<HTMLAnchorElement>(".photo-license")!;
   const original = dialog.querySelector<HTMLAnchorElement>(".photo-original")!;
-  const count = dialog.querySelector<HTMLElement>(".photo-nav [role=status]");
-  image.hidden = false;
-  dialog.querySelector<HTMLElement>(".photo-stage .photo-error")!.hidden = true;
-  image.dataset.preview = item.preview ?? "";
-  image.src = httpsUrl(item.url);
+  const nav = dialog.querySelector<HTMLElement>(".photo-nav")!;
+  if (items.length < 2 && nav.contains(document.activeElement)) {
+    dialog.querySelector<HTMLButtonElement>('[data-action="photo-fullscreen"]')?.focus({ preventScroll: true });
+  }
+  nav.hidden = items.length < 2;
+  if (item.url !== previous?.url || item.preview !== previous.preview) {
+    image.hidden = false;
+    dialog.querySelector<HTMLElement>(".photo-stage .photo-error")!.hidden = true;
+    image.dataset.preview = item.preview ?? "";
+    image.src = httpsUrl(item.url);
+  }
   original.href = httpsUrl(item.url);
   credit.href = httpsUrl(item.source);
   credit.textContent = `${t("photoBy")} · ${item.publisher ?? activePhotoFacility.operator}`;
@@ -2294,7 +2331,7 @@ function renderPhoto(index: number) {
   license.textContent = item.license?.name ?? "";
   if (item.license) license.href = httpsUrl(item.license.url);
   else license.removeAttribute("href");
-  if (count) count.textContent = `${activePhoto + 1} / ${items.length}`;
+  nav.querySelector<HTMLElement>("[role=status]")!.textContent = `${activePhoto + 1} / ${items.length}`;
   updatePhotoCaption();
 }
 
@@ -2312,7 +2349,7 @@ function setPhotoFullscreen(expanded: boolean, focus = false) {
 }
 
 function navigatePhoto(step: -1 | 1, focus?: string) {
-  if (modal === "photo" && activePhotoFacility && dialog.querySelector(".photo-nav")) {
+  if (modal === "photo" && activePhotoFacility && dialog.querySelector(".photo-nav:not([hidden])")) {
     renderPhoto(activePhoto + step);
     if (focus) dialog.querySelector<HTMLElement>(`[data-action="${focus}"]`)?.focus({ preventScroll: true });
   }
@@ -3298,7 +3335,7 @@ dialog.addEventListener("keydown", event => {
     if (first) { event.preventDefault(); first.focus(); }
   }
   if (modal === "photo" && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.isComposing
-    && (event.key === "ArrowLeft" || event.key === "ArrowRight") && dialog.querySelector(".photo-nav")) {
+    && (event.key === "ArrowLeft" || event.key === "ArrowRight") && dialog.querySelector(".photo-nav:not([hidden])")) {
     event.preventDefault();
     const previous = event.key === "ArrowLeft";
     navigatePhoto(previous ? -1 : 1, previous ? "photo-prev" : "photo-next");

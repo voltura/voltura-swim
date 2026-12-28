@@ -3166,3 +3166,101 @@ test("closing and reopening settings cancels a delayed tour replay", async t => 
   await page.locator('[data-action="replay-tour"]').click();
   await page.locator(".welcome-tour[open]").waitFor();
 });
+
+function galleryPhoto(name, overrides = {}) {
+  return { url: "https://gallery.example/" + name + ".gif", caption: name,
+    source: "https://gallery.example/source", cover: false, ...overrides };
+}
+
+async function openChangingGallery(page, first, next) {
+  const section = await serveSearchFixture(page, section => { section.photos = first; });
+  const image = Buffer.from("R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7", "base64");
+  await page.route("https://gallery.example/**", route => route.fulfill({ contentType: "image/gif", body: image }));
+  await page.goto(origin + "/bad/" + poolId + "/");
+  await page.locator('[data-tab="photos"]').click();
+  await page.locator('[data-photo="0"]').waitFor();
+  return async () => {
+    const data = JSON.parse(await readFile(catalogueFile, "utf8"));
+    const venue = data.facilities.find(facility => facility.id === poolId);
+    data.facilities = [{ ...venue, name: "Updated gallery", sections: [{ ...section, photos: next }] }];
+    data.generatedAt = new Date(Date.parse(catalogue.generatedAt) + 60_000).toISOString();
+    const pointer = { ...catalogue, release: data.generatedAt.replace(/[-:.]/gu, ""),
+      generatedAt: data.generatedAt, publishedAt: data.generatedAt };
+    await page.route(dataHost + "data/current.v1.json", route => reply(route, pointer));
+    await page.route(dataHost + "data/releases/" + pointer.release + "/catalog.v1.json", route => reply(route, data));
+    await page.evaluate(() => dispatchEvent(new Event("online")));
+    await page.locator(".detail h1").filter({ hasText: "Updated gallery" }).waitFor();
+  };
+}
+
+test("photo credits and licence in the open viewer follow a corrected image record", async t => {
+  const page = await openPage(t);
+  const old = galleryPhoto("pool"), licence = "https://creativecommons.org/licenses/by-sa/3.0/";
+  const newPhoto = { ...old, publisher: "Archive", caption: "New caption",
+    source: "https://gallery.example/archive", license: { url: licence, name: "CC BY-SA 3.0" } };
+  const refresh = await openChangingGallery(page, [old], [newPhoto]);
+  await page.locator('[data-photo="0"]').click();
+  await page.locator('[data-action="photo-fullscreen"]').click();
+  await refresh();
+  assert.equal(await page.locator(".photo-license").getAttribute("href"), licence);
+  assert.equal(await page.locator(".photo-credit").getAttribute("href"), newPhoto.source);
+  assert.equal(await page.locator(".photo-credit").isVisible(), true);
+  assert.equal(await page.locator(".photo-stage img").getAttribute("alt"), newPhoto.caption);
+});
+
+test("photo viewer navigation includes additions and follows a moved image after gallery refresh", async t => {
+  const page = await openPage(t);
+  const first = galleryPhoto("first"), last = galleryPhoto("last");
+  const refresh = await openChangingGallery(page, [first], [last, first]);
+  await page.locator('[data-photo="0"]').click();
+  await refresh();
+  const status = page.locator(".photo-nav [role=status]");
+  assert.equal(await status.isVisible(), true);
+  assert.equal(await status.textContent(), "2 / 2");
+  await page.keyboard.press("ArrowRight");
+  assert.equal(await page.locator(".photo-stage img").getAttribute("src"), last.url);
+});
+
+test("gallery refresh removes withdrawn images from navigation and leaves one-photo controls usable", async t => {
+  const page = await openPage(t);
+  const item = galleryPhoto("kept");
+  const refresh = await openChangingGallery(page, [galleryPhoto("removed"), item], [item]);
+  await page.locator('[data-photo="0"]').click();
+  await page.locator('[data-action="photo-next"]').click();
+  await refresh();
+  assert.equal(await page.locator(".photo-nav").isVisible(), false);
+  assert.equal(await page.locator('#dialog [data-action="photo-fullscreen"]:focus').count(), 1);
+  await page.keyboard.press("ArrowRight");
+  assert.equal(await page.locator(".photo-stage img").getAttribute("src"), item.url);
+});
+
+test("withdrawing an open image closes the photo viewer and returns to a remaining photo", async t => {
+  const page = await openPage(t);
+  const kept = galleryPhoto("kept");
+  const refresh = await openChangingGallery(page, [kept, galleryPhoto("withdrawn")], [kept]);
+  await page.locator('[data-photo="1"]').click();
+  await refresh();
+  assert.equal(await page.locator("#dialog[open]").count(), 0);
+  await page.locator('[data-photo="0"]:focus').waitFor();
+});
+
+test("photo grid keeps the same image focused after the operator reorders photos", async t => {
+  const page = await openPage(t);
+  const old = galleryPhoto("old"), added = galleryPhoto("added");
+  const refresh = await openChangingGallery(page, [old], [added, old]);
+  await page.locator('[data-photo="0"]').focus();
+  await refresh();
+  assert.equal(await page.locator("button.photo:focus img").getAttribute("src"), old.url);
+});
+
+test("closing the photo viewer after gallery refresh returns to the original image button", async t => {
+  const page = await openPage(t);
+  const old = galleryPhoto("old");
+  const refresh = await openChangingGallery(page, [old, galleryPhoto("last")], [galleryPhoto("added"), old]);
+  await page.locator('[data-photo="0"]').click();
+  await refresh();
+  await page.keyboard.press("Escape");
+  await page.locator("#dialog").waitFor({ state: "hidden" });
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+  assert.equal(await page.locator('[data-photo="1"]:focus').count(), 1);
+});
