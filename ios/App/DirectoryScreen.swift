@@ -171,16 +171,21 @@ struct DirectoryScreen: View {
         let t = state.copy
         let palette = state.palette(scheme)
         let favorites = title == nil ? state.favoriteIDs.compactMap { state.facilitiesByID[$0] } : []
-        let favoriteSet = Set(favorites.map(\.id))
+        let rows = DirectoryRows(results, favorites: Set(favorites.map(\.id)), collapsed: collapsedFavorites, planning: filters.plan != nil)
         return List {
             if !favorites.isEmpty {
                 SwiftUI.Section {
                     if !collapsedFavorites {
                         ForEach(favorites) { facility in
-                            NavigationLink(value: FacilityRoute(id: facility.id, swedish: t.localeID == "sv")) {
-                                Label(facility.name, systemImage: "heart.fill")
+                            if let match = rows.pinned[facility.id] {
+                                DirectoryRow(result: match)
+                                    .listRowBackground(palette.surface)
+                            } else {
+                                NavigationLink(value: FacilityRoute(id: facility.id, swedish: t.localeID == "sv")) {
+                                    Label(facility.name, systemImage: "heart.fill")
+                                }
+                                .listRowBackground(palette.surface)
                             }
-                            .listRowBackground(palette.surface)
                         }
                     }
                 } header: {
@@ -209,9 +214,9 @@ struct DirectoryScreen: View {
                 if showingUnconfirmed, case .unconfirmed(let candidates) = recovery {
                     ForEach(candidates) { DirectoryRow(result: $0).listRowBackground(palette.surface) }
                 }
-            } else {
-                SwiftUI.Section(t(results.count == 1 ? "oneResult" : "results", ["count": t.number(results.count)])) {
-                    ForEach(results.filter { !favoriteSet.contains($0.id) || collapsedFavorites || filters.plan != nil }) { result in
+            } else if !rows.results.isEmpty {
+                SwiftUI.Section(t(rows.results.count == 1 ? "oneResult" : "results", ["count": t.number(rows.results.count)])) {
+                    ForEach(rows.results) { result in
                         DirectoryRow(result: result)
                             .listRowBackground(palette.surface)
                     }

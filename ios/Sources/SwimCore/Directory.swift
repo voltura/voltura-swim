@@ -81,6 +81,22 @@ public struct DirectoryResult: Identifiable, Sendable {
     public let laneInfo: [LaneInfo]
 }
 
+/// Expanded favorites take the place of their normal search rows. They
+/// must carry the same status, matching entrance and distance. Planned
+/// visits have a dedicated results section, even for saved facilities.
+public struct DirectoryRows: Sendable {
+    public private(set) var pinned: [String: DirectoryResult] = [:]
+    public private(set) var results: [DirectoryResult] = []
+
+    public init(_ matches: [DirectoryResult], favorites: Set<String>, collapsed: Bool, planning: Bool) {
+        guard !collapsed, !planning, !favorites.isEmpty else { results = matches; return }
+        for match in matches {
+            if favorites.contains(match.id), match.planned == nil { pinned[match.id] = match }
+            else { results.append(match) }
+        }
+    }
+}
+
 public enum SwimDirectory {
     public static let radii: [Double] = [10, 25, 50, 100]
 

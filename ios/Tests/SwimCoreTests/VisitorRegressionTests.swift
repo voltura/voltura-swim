@@ -1519,3 +1519,33 @@ extension VisitorRegressionTests {
         }
     }
 }
+
+extension VisitorRegressionTests {
+    func testNativeFavoriteCarriesTheCurrentMatchAndEntranceAcrossCollapse() throws {
+        let match = try entrances(["hours": [programme([slot(420, 540)])]],
+                                  ["hours": [programme([slot(630, 900)])]])
+        let rows = DirectoryRows([match], favorites: [match.id, "absent"], collapsed: false, planning: false)
+        XCTAssertTrue(rows.results.isEmpty)
+        let saved = try XCTUnwrap(rows.pinned[match.id])
+        XCTAssertNil(rows.pinned["absent"])
+        XCTAssertEqual(saved.status.start, 630)
+        XCTAssertEqual(saved.route().area, "east")
+        XCTAssertEqual(saved.distance, match.distance)
+        let collapsed = DirectoryRows([match], favorites: [match.id], collapsed: true, planning: false)
+        XCTAssertTrue(collapsed.pinned.isEmpty)
+        XCTAssertEqual(collapsed.results.map { $0.route() }, [saved.route()])
+    }
+
+    func testNativeFavoriteSeparatesMatchingRowsAndRetainsPlannedVisits() throws {
+        let first = try XCTUnwrap(search(venue([section()])) { _ in }.first)
+        let other = try XCTUnwrap(search(venue([section()], ["id": "second"])) { _ in }.first)
+        let saved = DirectoryRows([first, other], favorites: [first.id], collapsed: false, planning: false)
+        XCTAssertEqual(saved.results.map(\.id), ["second"])
+        let planned = try XCTUnwrap(search(venue([section()])) { $0.plan = SwimPlan(time: clock.today) }.first)
+        for planning in [true, false] {
+            let rows = DirectoryRows([planned], favorites: [planned.id], collapsed: false, planning: planning)
+            XCTAssertTrue(rows.pinned.isEmpty)
+            XCTAssertEqual(rows.results.first?.route().plan?.time, clock.today)
+        }
+    }
+}
