@@ -1329,3 +1329,57 @@ test("restricted areas cannot turn the next public opening or a known closure in
     assert.equal(availability(f, ctx.now, true).kind, "unconfirmed");
   }
 });
+
+function entrancesForCard(first, other) {
+  const section = (id, fields) => fixture({ id, name: id, location: [58, 13], address: id + " entrance", ...fields }).sections[0];
+  return { ...fixture(), sections: [section("west", first), section("east", other)] };
+}
+
+test("a shared map pin keeps the earliest verified opening when location is enabled", () => {
+  const f = entrancesForCard({ hours: [hours(720, 900)] }, { hours: [hours(630, 780)] });
+  for (const sections of [f.sections, [...f.sections].reverse()]) {
+    const [result] = search({ ...f, sections }, {}, [58.1, 13]);
+    assert.equal(result.status.start, 630);
+    assert.equal(result.nearestSection.id, "east");
+    const page = card(result);
+    assert.match(page(".card-status").text(), /10:30/u);
+    assert.equal(page("button.directions").attr("data-area"), "east");
+  }
+});
+
+test("a nearby unverified gate cannot replace a known opening shown for a different area", () => {
+  const gate = hours(0, 0, { kind: "entry", label: "Tickets", week: Array(7).fill(null) });
+  const f = entrancesForCard({ hours: [hours(630, 900), gate] },
+    { hours: [hours(680, 780)], location: [58.1, 13] });
+  const [result] = search(f, {}, [58, 13]);
+  assert.equal(result.nearestSection.id, "east");
+  assert.match(card(result)(".card-status").text(), /11:20/u);
+  assert.ok(result.km > 10);
+});
+
+test("a shared pin preserves the closing time of an available area after another’s entry cutoff", () => {
+  const desk = hours(480, 720, { kind: "entry", label: "Tickets" });
+  const f = entrancesForCard({ hours: [hours(480, 960), desk] }, { hours: [hours(480, 840)] });
+  const [result] = search(f, {}, [58, 13]);
+  assert.equal(result.nearestSection.id, "east");
+  assert.match(card(result)(".card-status").text(), /14:00/u);
+  assert.doesNotMatch(card(result)(".card-status").text(), /Last entry/iu);
+});
+
+test("without a location the card address belongs to an area offering the displayed opening", () => {
+  const f = entrancesForCard({ hours: [hours(420, 540)] }, { hours: [hours(630, 900)] });
+  const [result] = search(f);
+  assert.equal(result.nearestSection, undefined);
+  assert.match(card(result)(".address-line").text(), /east entrance/u);
+  assert.match(card(result)(".card-status").text(), /10:30/u);
+});
+
+test("availability sorts by the time shown for the nearest qualifying entrance", () => {
+  const f = entrancesForCard({ hours: [hours(720, 900)] }, { hours: [hours(630, 780)], location: [58.1, 13] });
+  const g = { ...fixture({ location: [58.04, 13], hours: [hours(660, 840)] }), id: "mid", name: "Mid" };
+  const ordered = point => findFacilities([f, g], initialFilters(), "availability", point, ctx.now, true);
+  assert.deepEqual(ordered(undefined).map(row => row.facility.id), ["pool", "mid"]);
+  const visible = ordered([58, 13]);
+  assert.equal(visible.find(row => row.facility.id === "pool").nearestSection.id, "west");
+  assert.deepEqual(visible.map(row => row.facility.id), ["mid", "pool"]);
+});

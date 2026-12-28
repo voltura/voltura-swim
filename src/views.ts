@@ -1,6 +1,6 @@
 import { activeMarket, marketInfo, publishedMarkets } from "./markets";
 import { addDays, availability, fresh, generallyBookable, hoursFor, hoursInPeriod, localClock, minutesUntilLocalTime, noticeApplies, planDateCount, publicHoursFor, sameHoursProgramme, swimProgrammeKey, time, upcomingHolidays, visitDisruption, weekday, zone, type SharedSwimPlan } from "./availability";
-import { findFacilities, initialFilters, type DirectoryResult } from "./directory";
+import { findFacilities, initialFilters, matchesOpening, type DirectoryResult } from "./directory";
 import { areaPath, escape as e, facilityPath, href, pagePath, sectionWebsite } from "./html";
 import { icon } from "./icons";
 import type { Language, Message } from "./i18n";
@@ -293,7 +293,9 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
   const { facility, status, sections, km, nearestSection: nearest, planned, laneInfo, poolSetting } = result;
   const { t, locale, now, units } = ctx;
   const today = localClock(now).date;
-  const found = nearest ?? sections.find(section => section.address) ?? sections[0];
+  const candidates = nearest || planned ? sections
+    : sections.filter(section => matchesOpening(result.sectionStatuses.get(section.id), status));
+  const found = nearest ?? candidates.find(section => section.address) ?? candidates[0] ?? sections[0];
   const entry = nearest ? result.sectionStatuses.get(nearest.id) ?? status : status;
   const measuredPools = sections.flatMap(section => section.pools.flatMap(pool => {
     const length = swimmingLength(pool);

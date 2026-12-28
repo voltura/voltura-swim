@@ -39,6 +39,17 @@ public struct PoolRating: Codable, Hashable, Sendable {
     }
 }
 
+extension Availability {
+    func matchesOpening(_ summary: Availability) -> Bool {
+        guard kind == summary.kind, entryUnknown == summary.entryUnknown else { return false }
+        switch kind {
+        case .open: return end == summary.end && lastEntry == summary.lastEntry
+        case .opens, .booking: return date == summary.date && start == summary.start
+        default: return true
+        }
+    }
+}
+
 public struct DirectoryResult: Identifiable, Sendable {
     public struct Match: Sendable {
         public let hours: Hours
@@ -186,7 +197,10 @@ public enum SwimDirectory {
             if let plan = filters.plan, !includeOutsideHours {
                 for section in sections where status[section.id]?.kind == .open {
                     matches[section.id] = swimMatches(section, plan).min {
-                        $0.window.swimFrom == $1.window.swimFrom ? $0.window.end > $1.window.end : $0.window.swimFrom < $1.window.swimFrom
+                        let a = $0.window, b = $1.window
+                        if a.swimFrom != b.swimFrom { return a.swimFrom < b.swimFrom }
+                        if a.end != b.end { return a.end > b.end }
+                        return (a.lastEntry ?? a.end) > (b.lastEntry ?? b.end)
                     }
                 }
             }
@@ -206,11 +220,14 @@ public enum SwimDirectory {
             let combined = included.count == 1
                 ? status[included[0].id]! : clock.availability(included, at: visit, upcoming: facility.upcoming == true, include: includeHours)
             if !includeOutsideHours && testsAvailability && combined.kind != .open { return nil }
-            let entrances = included.compactMap { section -> (id: String, km: Double)? in
-                guard status[section.id]?.kind == combined.kind, let point = section.location, let location else { return nil }
-                return (section.id, location.distance(to: point))
+            let entrances = included.compactMap { section -> (id: String, km: Double, preferred: Bool)? in
+                guard let area = status[section.id], area.kind == combined.kind,
+                      area.entryUnknown == combined.entryUnknown, let point = section.location, let location else { return nil }
+                return (section.id, location.distance(to: point), filters.plan == nil && area.matchesOpening(combined))
             }
-            let nearest = entrances.min { $0.km < $1.km }
+            let nearest = entrances.min { a, b in
+                a.km == b.km ? a.preferred && !b.preferred : a.km < b.km
+            }
             let target = nearest.flatMap { best in included.first { $0.id == best.id } }
                 ?? included.first { $0.address != nil } ?? included[0]
             var laneInfo = [DirectoryResult.LaneInfo]()
@@ -245,7 +262,8 @@ public enum SwimDirectory {
             let planned = filters.plan.map {
                 SwimPlan(time: $0.time, duration: $0.duration, length: length, temperature: temperature, programme: $0.programme)
             }
-            return DirectoryResult(facility: facility, sections: included, sectionStatuses: status, status: combined,
+            let shown = planned == nil ? nearest.flatMap { status[$0.id] } ?? combined : combined
+            return DirectoryResult(facility: facility, sections: included, sectionStatuses: status, status: shown,
                                    distance: nearest?.km, nearestSection: nearest?.id, planned: planned,
                                    planMatches: matches, laneInfo: laneInfo)
         }

@@ -31,6 +31,17 @@ function matchesProgramme(section: Section, group: Hours, pool: Pool) {
   return Boolean(group.poolName || group.poolLength)
     && !section.pools.some(candidate => matchesBasin(candidate) && candidate.kind === group.poolKind);
 }
+type Opening = ReturnType<typeof availability>;
+
+// A common entrance can serve pools on different schedules. Prefer the
+// area responsible for the public opening when the pin cannot distinguish them.
+export function matchesOpening(area: Opening | undefined, summary: Opening) {
+  if (!area || area.kind !== summary.kind || area.entryUnknown !== summary.entryUnknown) return false;
+  if (area.kind === "open") return area.end === summary.end && area.lastEntry === summary.lastEntry;
+  if (area.kind === "opens" || area.kind === "booking") return area.date === summary.date && area.start === summary.start;
+  return true;
+}
+
 const compareName = new Intl.Collator(marketInfo.language).compare;
 export function findFacilities(facilities: Facility[], filters: Filters, sort: Sort, location: Point | undefined, now: Date, online: boolean,
   ratings?: PoolRatings, { includeSection, includeOutsideHours = false }: {
@@ -140,11 +151,13 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
     const status = statusSections.length === 1 ? sectionStatuses.get(statusSections[0].id)!
       : availability(facility, now, online, statusSections, visitTime, includeHours);
     if (!includeOutsideHours && at && status.kind !== "open") return [];
-    const entrances = location ? availableSections.filter(section => sectionStatuses.get(section.id)?.kind === status.kind).map(section => ({
-      section, km: section.location ? distance(location, section.location) : Infinity,
-    })).sort((a, b) => a.km - b.km) : [];
+    const entrances = location ? availableSections.flatMap(section => {
+      const area = sectionStatuses.get(section.id);
+      if (!section.location || area?.kind !== status.kind || area.entryUnknown !== status.entryUnknown) return [];
+      return [{ section, km: distance(location, section.location), preferred: !plan && matchesOpening(area, status) }];
+    }).sort((a, b) => a.km - b.km || Number(b.preferred) - Number(a.preferred)) : [];
     const closest = entrances[0];
-    const nearestSection = closest && Number.isFinite(closest.km) ? closest.section : undefined;
+    const nearestSection = closest?.section;
     const target = nearestSection ?? availableSections.find(section => section.address) ?? availableSections[0];
     const chosen = planMatches.get(target.id);
     const laneLength = filters.length || chosen?.hours.poolLength;
@@ -169,7 +182,9 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
       }
       for (const [length, count] of counts) if (count !== null) laneInfo.push({ length, count });
     }
-    return [{ facility, sections: availableSections, sectionStatuses, status, poolSetting: filters.environment, km: closest?.km ?? Infinity,
+    // Sort by the very same entrance time the visitor sees on the card.
+    const shown = nearestSection && !plan ? sectionStatuses.get(nearestSection.id)! : status;
+    return [{ facility, sections: availableSections, sectionStatuses, status: shown, poolSetting: filters.environment, km: closest?.km ?? Infinity,
       showStatusTimetables: !plan && !filters.open && !filters.length && !filters.temperature,
       nearestSection, planned: plan, planMatches, laneInfo,
       plannedLength: plan ? filters.length : 0, plannedTemperature: plan ? filters.temperature : 0 }];

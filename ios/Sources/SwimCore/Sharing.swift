@@ -69,7 +69,8 @@ public struct FacilityRoute: Hashable, Sendable {
 
 public extension DirectoryResult {
     func route(area: String? = nil, swedish: Bool = false) -> FacilityRoute {
-        let section = area ?? nearestSection ?? sections.first(where: { $0.address != nil })?.id ?? sections.first?.id
+        let candidates = planned == nil ? sections.filter { sectionStatuses[$0.id]?.matchesOpening(status) == true } : sections
+        let section = area ?? nearestSection ?? candidates.first(where: { $0.address != nil })?.id ?? candidates.first?.id
         let match = section.flatMap { planMatches[$0] }
         let plan = planned.map {
             SwimPlan(time: $0.time, duration: $0.duration, length: $0.length, temperature: $0.temperature,

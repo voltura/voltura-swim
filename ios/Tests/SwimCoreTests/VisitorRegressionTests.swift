@@ -1004,3 +1004,62 @@ extension VisitorRegressionTests {
         }
     }
 }
+
+extension VisitorRegressionTests {
+    func entrances(_ first: Fields, _ other: Fields, point: Point? = Point(latitude: 58, longitude: 13)) throws -> DirectoryResult {
+        func area(_ id: String, _ extra: Fields) -> Fields {
+            section(extra.merging(["id": id, "address": id + " entrance", "location": [58.0, 13.0]]) { existing, _ in existing })
+        }
+        let place = venue([area("west", first), area("east", other)])
+        let areas: Geography = try decode(["municipalities": [["0180", "Stockholm"]], "counties": [["01", "Stockholms län"]]])
+        return try XCTUnwrap(SwimDirectory.search([try decode(place)], geography: areas, filters: DirectoryFilters(),
+                             sort: .availability, location: point, now: now, online: true).first)
+    }
+
+    func testNativeCardLinkAtSharedPinKeepsNextPublicOpening() throws {
+        let result = try entrances(["hours": [programme([slot(720, 900)])]], ["hours": [programme([slot(630, 780)])]])
+        XCTAssertEqual(result.status.start, 630)
+        XCTAssertEqual(result.nearestSection, "east")
+        XCTAssertEqual(result.route().area, "east")
+        XCTAssertEqual(result.route(area: "west").area, "west")
+    }
+
+    func testNativeCardLinkKeepsVerifiedEntranceWhenCloserOneIsUnknown() throws {
+        let gate = entry([], ["week": Array(repeating: NSNull(), count: 7)])
+        let result = try entrances(["hours": [programme([slot(630, 900)]), gate]],
+                                   ["hours": [programme([slot(680, 780)])], "location": [58.1, 13]])
+        XCTAssertEqual(result.status.start, 680)
+        XCTAssertEqual(result.route().area, "east")
+        XCTAssertGreaterThan(result.distance ?? 0, 10)
+    }
+
+    func testNativeCardLinkUsesOpenAreaPastEarlierEntryCutoffAtSamePin() throws {
+        let result = try entrances(["hours": [programme([slot(480, 960)]), entry([slot(480, 720)])]],
+                                   ["hours": [programme([slot(480, 840)])]])
+        XCTAssertEqual(result.status.end, 840)
+        XCTAssertEqual(result.route().area, "east")
+    }
+
+    func testNativeCardLinkWithoutLocationAvoidsClosedArea() throws {
+        let result = try entrances(["hours": [programme([slot(420, 540)])]],
+                                   ["hours": [programme([slot(630, 900)])]], point: nil)
+        XCTAssertNil(result.nearestSection)
+        XCTAssertEqual(result.route().area, "east")
+        XCTAssertEqual(result.route(area: "west").area, "west")
+    }
+
+    func testNativeCardTimeMatchesTheNearestEntrance() throws {
+        let result = try entrances(["hours": [programme([slot(720, 900)])]],
+                                   ["hours": [programme([slot(630, 780)])], "location": [58.1, 13]])
+        XCTAssertEqual(result.route().area, "west")
+        XCTAssertEqual(result.status.start, 720)
+    }
+
+    func testNativePlannerPicksLatestGateForEquivalentSwimWindows() throws {
+        for gates in [[slot(500, 645), slot(590, 800)], [slot(590, 800), slot(500, 645)]] {
+            let item = venue([section(["hours": [programme([slot(540, 900)]), entry(gates)]])])
+            let result = try XCTUnwrap(search(item) { $0.plan = .init(time: clock.today, duration: 60) }.first)
+            XCTAssertEqual(result.planMatches["main"]?.window.lastEntry, 800)
+        }
+    }
+}
