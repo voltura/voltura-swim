@@ -242,7 +242,7 @@ export function publicHoursFor(section: Section, hours: Hours, date: string): In
   return publicWindowsFor(section, hours, date);
 }
 
-type PublicWindow = Interval & { lastEntry?: true; swimStart?: number; gateEnd?: number; entryUnknown?: true };
+type PublicWindow = Interval & { lastEntry?: true; swimStart?: number; gateEnd?: number };
 
 export function timetableHoursFor(section: Section, hours: Hours, date: string): Interval[] {
   // The swim programme as published, ignoring any arrival/entry gate: the
@@ -385,12 +385,10 @@ function merge(intervals: PublicWindow[]) {
     const last = merged.at(-1);
     if (!last || last.end < interval.start) {
       merged.push({ start: interval.start, end: interval.end, lastEntry: interval.lastEntry,
-        ...(interval.entryUnknown ? { entryUnknown: true as const } : {}),
         ...(interval.gateEnd !== undefined ? { gateEnd: interval.gateEnd } : {}) });
     } else if (interval.end > last.end) {
       last.end = interval.end;
       last.lastEntry = interval.lastEntry;
-      if (interval.entryUnknown) last.entryUnknown = true;
       if (interval.gateEnd !== undefined) last.gateEnd = interval.gateEnd;
     } else if (interval.end === last.end && !interval.lastEntry) {
       last.lastEntry = undefined;
@@ -433,7 +431,7 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
   const at = (day: string, included: Section[], checkedAt?: Date) => merge(included.flatMap(section => section.reservationOnly ? [] : section.hours
     .filter(group => group.kind === "swim" && includeHours(section, group) && fresh(group.source, checkedAt ?? now))
     .flatMap(group => (publicWindowsFor(section, group, day, checkedAt) ?? [])
-      .filter(interval => !interval.restricted && !interval.entryUnknown))));
+      .filter(interval => !interval.restricted))));
   // Bookable windows are the swim programme itself, not the reception
   // cutoff: a booked guest's session is the published swim window, and a
   // known entry gate that ends before it stays as a gateEnd annotation on
@@ -472,14 +470,14 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
       if (gate === null) return true;
       return checkedAt !== undefined && group.source !== undefined && !fresh(group.source, checkedAt);
     });
-  // Next swim windows from the timetable alone, for the "opens" fallback
-  // when walk-in entry is unverified: fresh, unrestricted, and marked
-  // entry-unknown where the gate for that day is unknown.
-  const timetable = (day: string, included: Section[], checkedAt?: Date) => merge(included.flatMap(section => section.reservationOnly ? [] : section.hours
-    .filter(group => group.kind === "swim" && includeHours(section, group) && fresh(group.source, checkedAt ?? now))
-    .filter(group => !superseded(section, group, day))
-    .flatMap(group => (hoursFor(section, group, day) ?? []).filter(interval => !interval.restricted)
-      .map(interval => ({ ...interval, ...(entryUnknown(section, day, checkedAt) ? { entryUnknown: true as const } : {}) })))));
+  // Keep the fallback separate from public timetables with known gates.
+  // Merging the two can move a swim to a time when its entrance is shut.
+  const nextUnverifiedEntry = () => merge(eligible.flatMap(section =>
+    section.reservationOnly || !entryUnknown(section, date, now) ? [] : section.hours
+      .filter(group => group.kind === "swim" && includeHours(section, group) && fresh(group.source, now)
+        && !superseded(section, group, date))
+      .flatMap(group => timetableHoursFor(section, group, date).filter(interval => !interval.restricted))))
+    .find(interval => interval.start > minute);
   // Verified walk-in windows from explicitly dated evidence only: a swim
   // programme that *begins after* the queried day — a separately known
   // alternative to the programme governing today. A programme whose
@@ -495,7 +493,7 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
     .filter(group => group.kind === "swim" && includeHours(section, group) && fresh(group.source, checkedAt ?? now)
       && group.validFrom !== undefined && group.validFrom > date && hoursInPeriod(group, day))
     .flatMap(group => (publicWindowsFor(section, group, day, checkedAt) ?? [])
-      .filter(interval => !interval.restricted && !interval.entryUnknown))));
+      .filter(interval => !interval.restricted))));
   const intervals = (windows: PublicWindow[]) => windows.map(({ start, end }) => ({ start, end }));
   // The today line is the published timetable (unclipped swim windows;
   // bookable windows for booking-only sections), not the walk-in
@@ -532,10 +530,16 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
   // An unknown admission label is for actual today's swim programme, not
   // a positive result for a future Planner date.
   const isActualToday = date === (atTime?.localToday ?? localClock(now).date);
-  const aheadToday = verified.some(interval => interval.start > minute)
-    || isActualToday && timetable(date, eligible, now).some(interval => interval.start > minute && interval.entryUnknown)
+  const verifiedAhead = verified.some(interval => interval.start > minute);
+  const unknown = isActualToday && !verifiedAhead ? nextUnverifiedEntry() : undefined;
+  const aheadToday = verifiedAhead || unknown !== undefined
     || bookable(date, eligible, now).some(interval => interval.end > minute);
-  if (!aheadToday && (eligible.length < sections.length && sections.some(section => !eligible.includes(section) && !closureVerified(section)) ||
+  // Private-only facilities still get their access label. Where a public
+  // area exists, a private area is not a missing public timetable.
+  const hasPublic = sections.some(publicSection);
+  if (!aheadToday && (eligible.length < sections.length && sections.some(section =>
+      (!hasPublic || section.nonPublicAccess !== "privateHire" && section.nonPublicAccess !== "schoolClubOnly")
+      && !eligible.includes(section) && !closureVerified(section)) ||
     eligible.some(section => {
       if (section.closure && noticeApplies(section.closure, date)) return false;
       const groups = section.hours.filter(group => group.kind === "swim" && includeHours(section, group));
@@ -576,11 +580,7 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
     // is unknown (case 1a), but a known-closed today must not be papered
     // over with a later date's window (Porvoo's Christmas Eve stays
     // "closed" even though 26 December has verified swim hours).
-    if (offset === 0 && isActualToday) {
-      const unknown = timetable(day, eligible, now)
-        .find(interval => interval.start > minute && interval.entryUnknown);
-      if (unknown) return { kind: "opens", start: unknown.start, date: day, entryUnknown: true, today: intervals(today) };
-    }
+    if (offset === 0 && unknown) return { kind: "opens", start: unknown.start, date: day, entryUnknown: true, today: intervals(today) };
   }
   // No walk-in window in the next seven days, but a verified bookable window
   // exists: the hours are confirmed, entry is by booking only. The window is

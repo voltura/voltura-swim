@@ -986,3 +986,21 @@ extension VisitorRegressionTests {
         XCTAssertEqual(results.first?.laneInfo.count, 0)
     }
 }
+
+extension VisitorRegressionTests {
+    func testRestrictedAreaDoesNotMaskTheNextPublicOpening() throws {
+        for access in ["privateHire", "schoolClubOnly"] {
+            let restricted: PoolSection = try decode(section(["id": "club", "nonPublicAccess": access]))
+            let walkIn: PoolSection = try decode(section(["hours": [programme([slot(420, 540)])]]))
+            let status = clock.availability([walkIn, restricted])
+            XCTAssertEqual(status.kind, .opens)
+            XCTAssertEqual(status.date, "2026-12-29")
+            XCTAssertEqual(status.start, 420)
+            let closed: PoolSection = try decode(section(["hours": [programme([])]]))
+            XCTAssertEqual(clock.availability([closed, restricted]).kind, .closed)
+            XCTAssertEqual(clock.availability([restricted]).kind, .unconfirmed)
+            let unchecked: PoolSection = try decode(section(["id": "other", "hours": []]))
+            XCTAssertEqual(clock.availability([closed, restricted, unchecked]).kind, .unconfirmed)
+        }
+    }
+}

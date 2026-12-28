@@ -1298,3 +1298,34 @@ test("one of two equal-length pools cannot claim a count that identifies only th
     hours: [hours(540, 720, { poolName: "Lap" })], schedules: [lanes(540, 720, 4)] });
   assert.deepEqual(search(f, { length: 25, plan: planAtTen })[0].laneInfo, []);
 });
+
+test("a confirmed shut entrance cannot supply or hide the next swim at a different unchecked entrance", () => {
+  for (const end of [780, 960]) {
+    const f = fixture({ hours: [hours(660, end), hours(0, 0,
+      { kind: "entry", label: "Tickets", week: Array.from({ length: 7 }, () => []) })] });
+    f.sections.push(fixture({ id: "other", hours: [hours(720, 840),
+      hours(0, 0, { kind: "entry", label: "Reception", week: Array(7).fill(null) })] }).sections[0]);
+    const status = availability(f, ctx.now, true);
+    assert.deepEqual({ kind: status.kind, date: status.date, start: status.start, entryUnknown: status.entryUnknown },
+      { kind: "opens", date, start: 720, entryUnknown: true });
+    assert.deepEqual(status.today, [{ start: 660, end: Math.max(840, end) }]);
+    assert.deepEqual(search(f, { open: true }, undefined), []);
+  }
+});
+
+test("restricted areas cannot turn the next public opening or a known closure into an unknown day", () => {
+  for (const nonPublicAccess of ["privateHire", "schoolClubOnly"]) {
+    const f = fixture({ hours: [hours(420, 540)] });
+    const restricted = fixture({ id: "club", nonPublicAccess }).sections[0];
+    f.sections.push(restricted);
+    const status = availability(f, ctx.now, true);
+    assert.equal(status.kind, "opens");
+    assert.equal(status.date, addDays(date, 1));
+    assert.equal(status.start, 420);
+    f.sections[0].hours = [checker([])];
+    assert.equal(availability(f, ctx.now, true).kind, "closed");
+    assert.equal(availability(f, ctx.now, true, [restricted]).kind, "unconfirmed");
+    f.sections.push(fixture({ id: "other", hours: [] }).sections[0]);
+    assert.equal(availability(f, ctx.now, true).kind, "unconfirmed");
+  }
+});

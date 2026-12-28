@@ -406,7 +406,12 @@ public struct ScheduleClock: Sendable {
         }
         let presentBooking = booking(time.date)
         let eligibleIDs = Set(eligible.map(\.id))
-        let missing = sections.contains { !eligibleIDs.contains($0.id) && !closureVerified($0, on: time.date) }
+        // An explicitly private area is not a missing public timetable.
+        let hasPublic = sections.contains(where: publiclyAvailable)
+        let missing = sections.contains { section in
+            if hasPublic && (section.nonPublicAccess == "privateHire" || section.nonPublicAccess == "schoolClubOnly") { return false }
+            return !eligibleIDs.contains(section.id) && !closureVerified(section, on: time.date)
+        }
         let unknownSchedules = eligible.contains { section in
             if section.closure?.applies(on: time.date) == true { return false }
             let groups = programmes(section).map { $0.1 }
