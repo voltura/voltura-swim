@@ -18,7 +18,7 @@ const script = (await readFile(new URL("../scripts/sw.template.js", import.meta.
   .replace("__BASE__", JSON.stringify("/"))
   .replace("__REVISION__", "test")
   .replace("__ASSETS__", JSON.stringify(["/", entry, style]))
-  .replace("__OPTIONAL_ASSETS__", JSON.stringify([icon, logo]));
+  .replace("__OPTIONAL_ASSETS__", JSON.stringify([icon, logo, "/assets/label-de-fr42.js"]));
 
 function worker(network, stored = new Map(), failure, timeout = AbortSignal.timeout, any = AbortSignal.any) {
   const handlers = new Map();
@@ -61,6 +61,11 @@ function worker(network, stored = new Map(), failure, timeout = AbortSignal.time
       let installation;
       handlers.get("install")({ waitUntil: pending => { installation = pending; } });
       return installation;
+    },
+    cacheLanguage(locale) {
+      let result;
+      handlers.get("message")({ data: { type: "CACHE_LANGUAGE", locale }, waitUntil: pending => { result = pending; } });
+      return result;
     },
     finishAppRequests() {
       handlers.get("message")({ data: { type: "FINISH_APP_REQUESTS" } });
@@ -307,4 +312,18 @@ test("a public app page falls back when a proxy serves a non-document with a suc
   const app = worker(() => Response.json({ retry: true }), stored);
   assert.equal(await (await app.fetch("/bad/visited/", "navigate")).text(), shell);
   assert.deepEqual(await (await app.fetch("/manifest.webmanifest", "navigate")).json(), { retry: true });
+});
+
+test("language warmup is limited to the requested reviewed asset and reuses a complete copy", async () => {
+  const calls = [];
+  const app = worker(async path => {
+    calls.push(path);
+    return asset(path);
+  });
+  for (const other of ["en", null, ".", "../index", "de-fr42", ["de"]]) await app.cacheLanguage(other);
+  assert.deepEqual(calls, []);
+  await app.cacheLanguage("de");
+  await app.cacheLanguage("de");
+  await app.fetch("/assets/label-de-fr42.js");
+  assert.deepEqual(calls, ["/assets/label-de-fr42.js"]);
 });

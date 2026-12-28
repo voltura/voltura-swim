@@ -1217,3 +1217,26 @@ test("an unresolved booking day cannot be replaced with tomorrow’s recurring h
   f.sections[0].hours.push({ ...booking, label: "New season", validFrom: known, validTo: addDays(known, 7) });
   assert.equal(availability(f, ctx.now, true).date, known);
 });
+
+test("a cached machine translation cannot override a reviewed holiday in a newer app", async t => {
+  const { refreshSourceText, toggleSourceOriginal } = await import("../src/source-text.ts");
+  const { loadCataloguePhrases, localizedSource } = await import("../src/catalogue-localization.ts");
+  mockStorage(t, { match: async () => sourceResponse({ "annandag jul": "Día del boxeo", "Ny text": "Texto nuevo" }) });
+  t.mock.method(globalThis, "fetch", async () => { throw Error("offline"); });
+  await refreshSourceText("es", "20261228T093700000Z", () => {});
+  await loadCataloguePhrases("es", () => {});
+  assert.deepEqual(localizedSource("annandag jul", "es"), { text: "Segundo día de Navidad", lang: "es" });
+  assert.equal(localizedSource("Ny text", "es").text, "Texto nuevo");
+  toggleSourceOriginal();
+  try { assert.deepEqual(localizedSource("annandag jul", "es"), { text: "annandag jul", lang: "sv" }); }
+  finally { toggleSourceOriginal(); }
+});
+
+test("reviewed event names work in a language with no published dictionary", async () => {
+  const { loadCataloguePhrases, localizedSource } = await import("../src/catalogue-localization.ts");
+  await Promise.all(["de", "fi"].map(locale => loadCataloguePhrases(locale, () => {})));
+  assert.equal(localizedSource("midsommarafton", "fi", true).text, "Juhannusaatto");
+  assert.equal(localizedSource("Dag före nyårsafton", "de", true).text, "Tag vor Silvester");
+  assert.equal(localizedSource("Dag före nyårsafton 2027", "de", true).lang, "sv");
+  assert.equal(localizedSource("GymCage 45 min", "de").lang, "de");
+});

@@ -48,6 +48,17 @@ async function cacheResponse(cache, key, response) {
   catch { /* The current response is still available if storage is unavailable or full. */ }
 }
 
+async function appAsset(path, request) {
+  const signal = networkSignal(request);
+  const cache = await openRuntimeCache(cacheName);
+  const cached = await cachedResponse(cache, path);
+  if (usableAsset(path, cached)) return cached;
+  // A pending fetch can hold up activation of a waiting service worker.
+  const response = await fetch(request, { signal });
+  if (usableAsset(path, response)) await cacheResponse(cache, path, response);
+  return response;
+}
+
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(cacheName);
@@ -64,6 +75,13 @@ self.addEventListener("install", event => {
 });
 
 self.addEventListener("message", event => {
+  if (event.data?.type === "CACHE_LANGUAGE") {
+    const locale = event.data.locale;
+    if (typeof locale !== "string" || !/^[a-z]{2}(?:-[A-Z]{2})?$/u.test(locale)) return;
+    const prefix = base + "assets/label-" + locale + "-";
+    const path = [...optionalAssets].find(asset => asset.startsWith(prefix) && asset.endsWith(".js"));
+    if (path) event.waitUntil(appAsset(path, new Request(path, { cache: "force-cache" })).catch(() => {}));
+  }
   if (event.data?.type === "SKIP_WAITING") event.waitUntil(self.skipWaiting());
   if (event.data?.type === "GET_APP_REVISION") event.ports[0]?.postMessage(revision);
   if (event.data?.type === "FINISH_APP_REQUESTS") {
@@ -133,15 +151,6 @@ self.addEventListener("fetch", event => {
     };
     event.respondWith(preserve());
   } else if (assets.includes(url.pathname) || optionalAssets.has(url.pathname)) {
-    const signal = networkSignal(event.request);
-    event.respondWith((async () => {
-      const cache = await openRuntimeCache(cacheName);
-      const cached = await cachedResponse(cache, url.pathname);
-      if (usableAsset(url.pathname, cached)) return cached;
-      // A pending fetch can hold up activation of a waiting service worker.
-      const response = await fetch(event.request, { signal });
-      if (usableAsset(url.pathname, response)) await cacheResponse(cache, url.pathname, response);
-      return response;
-    })());
+    event.respondWith(appAsset(url.pathname, event.request));
   }
 });

@@ -73,10 +73,10 @@ if (site === canonical) {
   const indexNowKey = "9bad4704811443f6a759271f2929ab5b";
   await writeFile(new URL(`${indexNowKey}.txt`, dist), indexNowKey);
 }
-const locationAssets = assets.filter(path => /\/(?:market-location|nordic-boundaries)-/u.test(path));
-const initialAssets = ["", ...branding, ...flags, ...assets.filter(path => !locationAssets.includes(path)), ...pilotAssets].map(path => base + path);
+const onDemandAssets = assets.filter(path => /\/(?:market-location|nordic-boundaries|label-[a-z]{2}(?:-[A-Z]{2})?)-/u.test(path));
+const initialAssets = ["", ...branding, ...flags, ...assets.filter(path => !onDemandAssets.includes(path)), ...pilotAssets].map(path => base + path);
 await writeFile(new URL("sw.js", dist), worker
   .replace("__REVISION__", revision)
   .replace("__ASSETS__", JSON.stringify(initialAssets))
-  .replace("__OPTIONAL_ASSETS__", JSON.stringify([...optionalIcons, ...operatorAssets, ...coatsOfArms, ...municipalityMaps, ...locationAssets].map(path => base + path)))
+  .replace("__OPTIONAL_ASSETS__", JSON.stringify([...optionalIcons, ...operatorAssets, ...coatsOfArms, ...municipalityMaps, ...onDemandAssets].map(path => base + path)))
   .replace("__BASE__", JSON.stringify(base)));

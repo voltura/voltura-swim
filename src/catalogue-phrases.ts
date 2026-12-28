@@ -1,7 +1,12 @@
+import names from "../data/catalogue-localized/common.json" with { type: "json" };
 import phrases from "../data/catalogue-english.json" with { type: "json" };
 
 const phraseKey = (text: string) => text.normalize("NFC").trim().replace(/\s+/gu, " ").toLocaleLowerCase("sv");
 const english = new Map(Object.entries(phrases).map(([original, translation]) => [phraseKey(original), translation]));
+
+export function reviewedCatalogueName(text: string) {
+  return Object.hasOwn(names, text) ? text : undefined;
+}
 
 export function reviewedCatalogueEnglish(text: string) {
   const key = phraseKey(text);

@@ -2962,3 +2962,32 @@ test("a late map location result leaves keyboard focus in the search box", async
   await page.locator(".user-location-marker").waitFor();
   assert.ok(await field.evaluate(el => document.activeElement === el));
 });
+
+test("the first viewed language keeps corrected booking labels offline without caching every language", async t => {
+  const page = await openPage(t, { serviceWorkers: "allow", locale: "de-DE" });
+  await page.addInitScript(() => localStorage.setItem("voltura-swim-settings", JSON.stringify({ language: "de" })));
+  await page.route("**/source-text/de.v1.json", route => reply(route, {
+    version: 1, locale: "de", texts: { "Badentré och poolregler": "Badezimmer und Pool Regeln" },
+  }));
+  await page.goto(origin + "/bad/toftagarden-pool/", { waitUntil: "domcontentloaded" });
+  const corrected = page.getByText("Eintritt und Baderegeln", { exact: true }).first();
+  await corrected.waitFor({ state: "attached" });
+  await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 10000 });
+  await page.evaluate(async () => {
+    const limit = performance.now() + 5000;
+    while (performance.now() < limit) {
+      for (const name of await caches.keys()) {
+        if ((await (await caches.open(name)).keys()).some(r => r.url.includes("/assets/label-de-"))) return;
+      }
+      await new Promise(resolve => setTimeout(resolve, 50));
+    }
+  });
+  const assets = await page.evaluate(async () => {
+    const requests = await Promise.all((await caches.keys()).map(async name => (await caches.open(name)).keys()));
+    return requests.flat().filter(r => r.url.includes("/assets/label-")).map(r => r.url);
+  });
+  assert.equal(assets.length, 1);
+  await page.context().setOffline(true);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await corrected.waitFor({ state: "attached" });
+});

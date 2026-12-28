@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import test from "node:test";
 
-for (const file of ["registered-venues.json", "catalogue-english.json", "catalogue-localized.json", "babysim.json"]) {
+const copy = await readdir(new URL("../data/catalogue-localized/", import.meta.url));
+for (const file of ["registered-venues.json", "catalogue-english.json", "babysim.json", ...copy.map(name => "catalogue-localized/" + name)]) {
   test(file + " has unique keys within each JSON object", async () => {
     const text = await readFile(new URL("../data/" + file, import.meta.url), "utf8");
     JSON.parse(text);

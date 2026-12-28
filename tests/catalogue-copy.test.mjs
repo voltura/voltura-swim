@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { readFile } from "node:fs/promises";
-import { sourceTexts } from "../scripts/source-text.mjs";
+import { sourceTexts, reviewedLabels } from "../scripts/source-text.mjs";
 import { languages } from "../src/i18n.ts";
 
 function labels(fields) {
@@ -32,7 +31,7 @@ test("an ordinary caption cannot opt an admission condition into machine transla
 });
 
 test("reviewed translations preserve named classes, numeric facts and supported languages", async () => {
-  const localized = JSON.parse(await readFile(new URL("../data/catalogue-localized.json", import.meta.url)));
+  const localized = await reviewedLabels();
   const digits = s => (s.match(/[0-9]+/gu) ?? []).sort();
   const swedishMonths = Array.from({ length: 12 }, (_, i) =>
     new Intl.DateTimeFormat("sv", { month: "long", timeZone: "UTC" }).format(Date.UTC(2026, i, 1)));
