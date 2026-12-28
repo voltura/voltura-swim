@@ -37,6 +37,7 @@ function belongsTo(id: string, market: Market) {
 async function facilityIndex(market: Market, release: Pointer) {
   const directory = hostedRoot(market);
   const response = await get(releaseDirectory(directory, release.release) + "facility-ids.v1.json");
+  if (response.status === 404) return null;
   if (!response.ok) return;
   const index = await response.json();
   if (index?.version !== 1 || index.generatedAt !== release.generatedAt || !Array.isArray(index.ids) || !index.ids.length ||
@@ -47,12 +48,21 @@ async function facilityIndex(market: Market, release: Pointer) {
 }
 
 export async function liveListedPoolCount(market: Market) {
-  return (await facilityIndex(market, await active(hostedRoot(market))))?.count;
+  const directory = hostedRoot(market);
+  const release = await active(directory);
+  const index = await facilityIndex(market, release);
+  if (index !== null) return index?.count;
+  const next = await active(directory);
+  if (next.release > release.release) return (await facilityIndex(market, next))?.count;
 }
 
 export async function marketStatistics(market: Market) {
   const localMarket = import.meta.env.DEV || market !== "se" && !publishedMarkets.includes(market);
   const release = localMarket ? undefined : await active(hostedRoot(market));
+  return readStatistics(market, release, true);
+}
+
+async function readStatistics(market: Market, release: Pointer | undefined, retry: boolean): Promise<ReturnType<typeof poolStatistics>> {
   const index = release && await facilityIndex(market, release).catch(() => undefined);
   if (index && validStatistics(index.statistics, index.count)) {
     const places = new Set(geographyForMarket(market).municipalities.map(([code]) => code));
@@ -61,7 +71,12 @@ export async function marketStatistics(market: Market) {
   // An absent or damaged index need not hide a valid catalogue at the same pointer.
   const directory = release ? releaseDirectory(hostedRoot(market), release.release)
     : base + (market === "se" ? "data/" : "pilots/" + market + "/");
-  const { data } = await parseCatalogue(await get(directory + "catalog.v1.json"), release, market);
+  const response = await get(directory + "catalog.v1.json");
+  if (retry && release && response.status === 404) {
+    const next = await active(hostedRoot(market));
+    if (next.release > release.release) return readStatistics(market, next, false);
+  }
+  const { data } = await parseCatalogue(response, release, market);
   return poolStatistics(data.facilities);
 }
 async function parseCatalogue(response: Response, p?: Pointer, market = activeMarket) {
@@ -101,7 +116,7 @@ export async function liveCatalogue(previous: string) {
     return result;
   }
 }
-export async function sourceDictionary(release: string, locale: Language, changed: () => void) {
+export async function sourceDictionary(release: string, locale: Language, changed: () => void, partial?: () => void) {
   // Only the Swedish publisher generates release-level source dictionaries.
   if (activeMarket !== "se") return;
   const url = releaseUrl(release) + "source-text/" + locale + ".v1.json";
@@ -123,14 +138,21 @@ export async function sourceDictionary(release: string, locale: Language, change
   if (existing?.complete) return existing.texts;
   // Retry a damaged file when online. Keep its readable entries if the request fails.
   const response = await get(url).catch(() => undefined);
-  if (!response) return existing?.texts;
+  if (!response) {
+    if (existing) partial?.();
+    return existing?.texts;
+  }
   if (response.status === 404 && !import.meta.env.DEV) {
     const current = await active().catch(() => undefined);
-    if (current && current.release !== release) changed();
+    if (current && current.release > release) changed();
   }
   const dictionary = await decode(response.clone());
   if (dictionary?.complete && storage && !import.meta.env.DEV) {
     await saveDictionary(storage, root, release, url, response, parseCatalogue).catch(() => {});
   }
-  return dictionary?.texts ?? existing?.texts;
+  if (dictionary?.complete) return dictionary.texts;
+  if (!dictionary && !existing) return;
+  // Both sources describe this exact release. A valid network entry wins.
+  partial?.();
+  return new Map([...(existing?.texts ?? []), ...(dictionary?.texts ?? [])]);
 }

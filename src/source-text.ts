@@ -15,17 +15,36 @@ export function toggleSourceOriginal() {
   original = !original;
 }
 
+const incomplete = new Set<Language>();
 let sequence = 0, currentRelease = "";
+let pending: { locale: Language; promise: Promise<void> } | undefined;
+
 export async function refreshSourceText(locale: Language, release: string, changed: () => void) {
+  if (release === currentRelease && pending?.locale === locale) return pending.promise;
   const request = ++sequence;
-  if (release !== currentRelease) { sourceTexts.clear(); currentRelease = release; }
-  if (!release || locale === marketInfo.language || sourceTexts.has(locale)) return;
-  try {
-    const entries = await sourceDictionary(release, locale, () => { if (request === sequence) changed(); });
-    if (request === sequence && entries) sourceTexts.set(locale, entries);
-  } catch {
-    // Keep the last locale catalogue while offline or when the translation refresh fails.
+  pending = undefined;
+  if (release !== currentRelease) {
+    sourceTexts.clear();
+    incomplete.clear();
+    currentRelease = release;
   }
+  if (!release || locale === marketInfo.language || sourceTexts.has(locale) && !incomplete.has(locale)) return;
+  let partial = false;
+  const promise = sourceDictionary(release, locale, () => {
+    if (request === sequence) changed();
+  }, () => { partial = true; }).then(entries => {
+    if (request !== sequence || !entries) return;
+    if (partial) {
+      incomplete.add(locale);
+      sourceTexts.set(locale, new Map([...(sourceTexts.get(locale) ?? []), ...entries]));
+    } else {
+      incomplete.delete(locale);
+      sourceTexts.set(locale, entries);
+    }
+  }).catch(() => { /* Keep the last readable entries until the next catalogue check. */ });
+  pending = { locale, promise };
+  try { await promise; }
+  finally { if (request === sequence) pending = undefined; }
 }
 
 export function localizedSource(text: string, locale: Language, reviewedOnly = false) {

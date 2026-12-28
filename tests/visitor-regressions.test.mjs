@@ -1077,3 +1077,127 @@ test("family swim notes and multiple usable pools do not suppress a published da
     assert.deepEqual(poolAccessSummary(f, f.sections, ctx.now, true), { kind: "publishedFutureSwim", date: tomorrow, start: 540 });
   }
 });
+
+const sourceResponse = texts => Response.json({ version: 1, locale: "es", texts });
+
+test("language recovery combines usable entries when the cache and download have different damage", async t => {
+  const { sourceDictionary } = await import("../src/live-catalogue.ts");
+  mockStorage(t, { match: async () => sourceResponse({ Första: "Primera", Andra: null }) });
+  t.mock.method(globalThis, "fetch", async () => sourceResponse({ Första: " ", Andra: "Segunda" }));
+  const copy = await sourceDictionary(release, "es", () => {});
+  assert.equal(copy.get("Första"), "Primera");
+  assert.equal(copy.get("Andra"), "Segunda");
+});
+
+test("language recovery repairs the active translation after reconnecting to the same release", async t => {
+  const { refreshSourceText, localizedSource } = await import("../src/source-text.ts");
+  const id = "20261228T093100000Z";
+  const label = "Försök på nytt efter avbrottet";
+  const other = "En annan sida";
+  mockStorage(t, { match: async () => undefined });
+  let calls = 0;
+  t.mock.method(globalThis, "fetch", async () => sourceResponse({
+    [label]: ++calls === 1 ? null : "Vuelve a intentarlo después de la interrupción", [other]: "Otra página",
+  }));
+  await refreshSourceText("es", id, () => {});
+  assert.equal(localizedSource(other, "es").text, "Otra página");
+  assert.equal(localizedSource(label, "es").lang, "sv");
+  await refreshSourceText("es", id, () => {});
+  assert.equal(localizedSource(label, "es").lang, "es");
+  await refreshSourceText("es", id, () => {});
+  assert.equal(calls, 2);
+});
+
+test("language recovery keeps prior good entries across two different incomplete downloads", async t => {
+  const { refreshSourceText, localizedSource } = await import("../src/source-text.ts");
+  const id = "20261228T093200000Z";
+  mockStorage(t, { match: async () => undefined });
+  let calls = 0;
+  t.mock.method(globalThis, "fetch", async () => sourceResponse(++calls === 1
+    ? { Landgång: "Pasarela", Bryggan: null } : { Landgång: null, Bryggan: "El muelle" }));
+  await refreshSourceText("es", id, () => {});
+  await refreshSourceText("es", id, () => {});
+  assert.equal(localizedSource("Landgång", "es").text, "Pasarela");
+  assert.equal(localizedSource("Bryggan", "es").text, "El muelle");
+});
+
+test("language recovery shares a pending dictionary read across catalogue checks", async t => {
+  const { refreshSourceText, localizedSource } = await import("../src/source-text.ts");
+  const id = "20261228T093300000Z";
+  mockStorage(t, { match: async () => undefined });
+  const reply = Promise.withResolvers();
+  let calls = 0;
+  t.mock.method(globalThis, "fetch", async () => {
+    if (++calls === 1) return reply.promise;
+    throw Error("offline");
+  });
+  const first = refreshSourceText("es", id, () => {});
+  const second = refreshSourceText("es", id, () => {});
+  reply.resolve(sourceResponse({ Huvudsida: "Página principal" }));
+  await Promise.all([first, second]);
+  assert.equal(localizedSource("Huvudsida", "es").text, "Página principal");
+  assert.equal(calls, 1);
+});
+
+test("language recovery cannot send an offline catalogue into a retry loop on an older pointer", async t => {
+  const { sourceDictionary } = await import("../src/live-catalogue.ts");
+  mockStorage(t, { match: async () => undefined });
+  t.mock.method(globalThis, "fetch", async url => url.endsWith("current.v1.json") ? Response.json(pointer)
+    : new Response("", { status: 404 }));
+  let changes = 0;
+  await sourceDictionary("20261228T110000000Z", "es", () => ++changes);
+  assert.equal(changes, 0);
+  await sourceDictionary("20261228T070000000Z", "es", () => ++changes);
+  assert.equal(changes, 1);
+});
+
+test("release turnover recovers country counts if the referenced facility index was retired", async t => {
+  const { liveListedPoolCount } = await import("../src/live-catalogue.ts");
+  const next = { ...pointer, release: "20261228T094000000Z" };
+  let reads = 0;
+  t.mock.method(globalThis, "fetch", async url => {
+    if (url.endsWith("current.v1.json")) return Response.json(++reads > 1 ? next : pointer);
+    if (url.includes(release)) return new Response("", { status: 404 });
+    return Response.json({ version: 1, generatedAt: source.checkedAt, ids: ["pool", "other"] });
+  });
+  assert.equal(await liveListedPoolCount("se"), 2);
+  assert.equal(reads, 2);
+});
+
+test("release turnover recovers statistics if the fallback catalogue disappears after an unusable index", async t => {
+  const { marketStatistics } = await import("../src/live-catalogue.ts");
+  const next = { ...pointer, release: "20261228T095000000Z" };
+  let reads = 0;
+  const statistics = { "0180": { listedPools: 1, spa: 0, sauna: 0, hotTub: 0 } };
+  t.mock.method(globalThis, "fetch", async url => {
+    if (url.endsWith("current.v1.json")) return Response.json(++reads > 1 ? next : pointer);
+    if (!url.includes(release)) return Response.json({ version: 1, generatedAt: source.checkedAt, ids: ["pool"], statistics });
+    return url.endsWith("facility-ids.v1.json") ? new Response("{") : new Response("", { status: 404 });
+  });
+  assert.deepEqual(await marketStatistics("se"), statistics);
+  assert.equal(reads, 2);
+});
+
+test("language recovery never combines partial translations from different releases", async t => {
+  const { refreshSourceText, localizedSource } = await import("../src/source-text.ts");
+  mockStorage(t, { match: async () => undefined });
+  const reply = Promise.withResolvers();
+  let calls = 0;
+  t.mock.method(globalThis, "fetch", async () => ++calls === 1 ? reply.promise :
+    sourceResponse({ Huvudsida: null, Betalsida: "Pago" }));
+  const stale = refreshSourceText("es", "20261228T093500000Z", () => {});
+  await refreshSourceText("es", "20261228T093600000Z", () => {});
+  reply.resolve(sourceResponse({ Huvudsida: "Página principal", Betalsida: null }));
+  await stale;
+  assert.equal(localizedSource("Huvudsida", "es").lang, "sv");
+  assert.equal(localizedSource("Betalsida", "es").text, "Pago");
+});
+
+test("release turnover limits retries even when every facility index is missing", async t => {
+  const { liveListedPoolCount } = await import("../src/live-catalogue.ts");
+  let reads = 0;
+  t.mock.method(globalThis, "fetch", async url => url.endsWith("current.v1.json")
+    ? Response.json({ ...pointer, release: `20261228T09${10 + ++reads}00000Z` }) : new Response("", { status: 404 }));
+  assert.equal(await liveListedPoolCount("se"), undefined);
+  assert.equal(reads, 2);
+});
