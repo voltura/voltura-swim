@@ -98,6 +98,8 @@ export function installTooltips() {
     const related = event.relatedTarget;
     if (related instanceof Node && (anchor?.contains(related) || box.contains(related))) return;
     if (anchor?.matches(":focus-visible")) return;
+    // The grace period is for reaching a visible tooltip, not a pending hover.
+    if (box.hidden) { hide(); return; }
     clearTimeout(hideTimer);
     hideTimer = window.setTimeout(hide, 160);
   });
@@ -110,9 +112,11 @@ export function installTooltips() {
   });
   document.addEventListener("pointerdown", hide);
   document.addEventListener("keydown", event => {
-    if (event.key !== "Escape" || box.hidden) return;
-    event.preventDefault();
-    event.stopPropagation();
+    if (event.key !== "Escape" || !anchor) return;
+    if (!box.hidden) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
     hide();
   }, true);
   window.addEventListener("resize", position);

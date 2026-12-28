@@ -1424,7 +1424,9 @@ test("the header is sticky on desktop and its color control works by keyboard an
   assert.equal(await page.getByRole("tooltip").textContent(), "Dark mode");
   await page.mouse.move(10, 250);
   await page.keyboard.press("Tab");
+  if (await header.locator(".market-switch").count()) await page.keyboard.press("Tab");
   await page.keyboard.press("Tab");
+  assert.ok(await header.locator('[data-action="language"]').evaluate(button => button === document.activeElement));
   await page.keyboard.press("Tab");
   assert.equal(await mode.evaluate(button => button.matches(":focus-visible")), true);
   assert.notEqual(await background(mode), transparent);
@@ -2882,4 +2884,48 @@ test("coverage keeps the heading focused across a fresh count and a keyboard ret
   await heading.focus();
   await publish(withoutGotland);
   assert.equal(await heading.evaluate(item => item === document.activeElement), true);
+});
+
+test("a delayed tooltip respects Escape and a pointer leaving before it opens", async t => {
+  const page = await openPage(t);
+  await openDirectory(page);
+  const control = page.locator('.topbar [data-action="language"]');
+  const box = page.getByRole("tooltip");
+  await page.clock.install();
+  await page.clock.pauseAt(new Date(Date.now() + 1000));
+  await control.dispatchEvent("pointerover", { pointerType: "mouse" });
+  await page.keyboard.press("Escape");
+  await page.clock.runFor(360);
+  const afterEscape = await box.count();
+  await page.keyboard.press("Escape");
+  await control.dispatchEvent("pointerover", { pointerType: "mouse" });
+  await page.clock.runFor(300);
+  await control.dispatchEvent("pointerout", { pointerType: "mouse" });
+  await page.clock.runFor(60);
+  assert.deepEqual({ afterEscape, afterLeave: await box.count() }, { afterEscape: 0, afterLeave: 0 });
+});
+
+test("a delayed tooltip checks refreshed or removed text and preserves existing descriptions", async t => {
+  const page = await openPage(t);
+  await openDirectory(page);
+  const control = page.locator('.topbar [data-action="language"]');
+  const box = page.getByRole("tooltip");
+  await page.clock.install();
+  await page.clock.pauseAt(new Date(Date.now() + 1000));
+  await control.evaluate(el => el.setAttribute("aria-describedby", "existing"));
+  await control.dispatchEvent("pointerover", { pointerType: "mouse" });
+  await control.evaluate(el => { el.title = "Updated label"; });
+  await page.clock.runFor(360);
+  const refreshed = await box.allTextContents();
+  assert.equal(await control.getAttribute("aria-describedby"), "existing app-tooltip");
+  await page.keyboard.press("Escape");
+  assert.equal(await control.getAttribute("aria-describedby"), "existing");
+  await control.dispatchEvent("pointerover", { pointerType: "mouse" });
+  await control.evaluate(el => {
+    el.removeAttribute("title");
+    el.removeAttribute("data-tooltip");
+  });
+  await page.clock.runFor(360);
+  assert.deepEqual({ refreshed, cleared: await box.allTextContents() }, { refreshed: ["Updated label"], cleared: [] });
+  assert.equal(await control.getAttribute("aria-describedby"), "existing");
 });
