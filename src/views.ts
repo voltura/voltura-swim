@@ -763,10 +763,10 @@ function visitInformation(sections: Section[], { t, locale, now }: ViewContext) 
   return `<details class="panel" data-disclosure="visit"><summary class="detail-section-toggle">${e(t("beforeYouGo"))}</summary>
     ${notes.length ? `<ul class="plain-notes">${notes.map(note => `<li>${sourceSpan(note, locale, true)}</li>`).join("")}</ul>` : ""}
     ${checkedLinks([...admission.values()], item => item.source, ({ source, areas, values }, stamp) => `<li>
-      <a href="${href(source.url)}" target="_blank" rel="noopener">${sourceSpan(source.title, locale)}</a>
+      <a href="${href(source.url)}" target="_blank" rel="noopener">${sourceSpan(source.title, locale, true)}</a>
       ${sections.length > 1 ? `<small> · ${e(new Intl.ListFormat(locale).format([...areas].map(name => localizedPoolLabel(name, locale).text)))}</small>` : ""}
       ${stamp}
-      ${values.length ? `${source.scope ? `<div class="muted">${poolSpan(source.scope, locale)}</div>` : ""}
+      ${values.length ? `${source.scope ? `<div class="muted">${poolSpan(source.scope, locale, true)}</div>` : ""}
         <ul class="plain-notes">${values.map(value => `<li>${sourceSpan(value, locale, true)}</li>`).join("")}</ul>` : ""}</li>`, t, locale)}
     ${links.length ? `<ul class="links">${links.map(link => {
       const title = linkTitle(link);

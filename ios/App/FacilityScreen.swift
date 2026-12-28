@@ -278,7 +278,7 @@ private struct FacilityHours: View {
                     let weekdays = state.copy.locale.calendar.weekdaySymbols
                     ForEach(Array(section.hours.enumerated()), id: \.offset) { _, group in
                         Text(state.source(group.label, reviewedOnly: true)).font(.headline)
-                        if let from = group.validFrom, let to = group.validTo { Text(from + " – " + to).font(.caption) }
+                        if let period = group.period { Text(period).font(.caption) }
                         ForEach(group.week.indices, id: \.self) { index in
                             let day = weekdays[(index + 1) % 7]
                             LabeledContent(day) {
@@ -296,8 +296,9 @@ private struct FacilityHours: View {
             holidayHours
             if let source = section.sources["hours"], let url = operatorURL(source.url) {
                 Link(t("officialHours"), destination: url)
-                if let checked = catalogueTimestamp(source.checkedAt) {
-                    Text(t("checked", ["date": t.date(checked)])).font(.caption).foregroundStyle(.secondary)
+                if !source.checkedAt.isEmpty {
+                    let stamp = catalogueTimestamp(source.checkedAt).map(t.date) ?? source.checkedAt
+                    Text(t("checked", ["date": stamp])).font(.caption).foregroundStyle(.secondary)
                 }
             }
         }
@@ -315,38 +316,43 @@ private struct FacilityHours: View {
     }
 
     @ViewBuilder
+    private func publishedHours(_ hours: PublishedHours) -> some View {
+        let t = state.copy
+        switch hours {
+        case .closed: Text(t("closed"))
+        case .regular: Text(t("regular"))
+        case .closesBy(let end): Text(t("cap", ["time": SwimTime.timeString(end)]))
+        case .startsAt(let start): Text(SwimTime.timeString(start) + "–…")
+        case .range(let start, let end): Text(SwimTime.timeString(start) + "–" + SwimTime.timeString(end))
+        }
+    }
+
+    @ViewBuilder
     private var holidayHours: some View {
         let t = state.copy
-        let year = Int(activeDate.prefix(4)) ?? 2026
-        let holidays = [year, year + 1].flatMap { year in
-            section.holidays.compactMap { rule -> (String, HolidayRule)? in
-                clock.holidayDate(rule.name, in: year).flatMap { $0 >= activeDate ? ($0, rule) : nil }
-            }
-        }.sorted { $0.0 < $1.0 }
+        let holidays = clock.visitorHolidays(in: section, from: activeDate)
         let overrides = section.exceptions.filter { $0.to >= activeDate }.sorted { $0.from < $1.from }
         if !holidays.isEmpty || !overrides.isEmpty {
             DisclosureGroup(t("holiday")) {
                 ForEach(Array(holidays.enumerated()), id: \.offset) { _, holiday in
                     VStack(alignment: .leading) {
-                        Text(state.source(holiday.1.name)).font(.headline)
-                        Text(holiday.0)
-                        switch holiday.1.kind {
-                        case .closed: Text(t("closed"))
-                        case .regular: Text(t("regular"))
-                        case .cap:
-                            if let end = holiday.1.end { Text(t("cap", ["time": SwimTime.timeString(end)])) }
-                        }
+                        Text(state.source(holiday.name)).font(.headline)
+                        Text(holiday.date)
+                        publishedHours(holiday.hours)
                     }
                 }
                 ForEach(Array(overrides.enumerated()), id: \.offset) { _, override in
                     VStack(alignment: .leading) {
                         Text(override.from == override.to ? override.from : override.from + " – " + override.to)
                         if let label = override.label { Text(state.source(label, reviewedOnly: true)) }
-                        if override.unconfirmed == true { Text(t("unconfirmed")) }
-                        if let intervals = override.intervals {
+                        if override.unconfirmed == true {
+                            Text(t("unconfirmed"))
+                        } else if let intervals = override.intervals {
                             if intervals.isEmpty { Text(t("closed")) }
                             ForEach(intervals.indices, id: \.self) { interval(intervals[$0]) }
-                        } else if let cap = override.cap { Text(t("cap", ["time": SwimTime.timeString(cap)])) }
+                        } else if override.cap != nil || override.floor != nil {
+                            publishedHours(override.limits)
+                        }
                     }
                 }
             }
@@ -362,23 +368,29 @@ private struct FacilityFacts: View {
 
     var body: some View {
         let t = state.copy
-        let notices = (section.closure.map { [$0] } ?? []) + section.notices
+        let notices = section.visitorNotices(from: activeDate)
         if !notices.isEmpty {
             Section(t("notices")) {
-                ForEach(Array(notices.filter { $0.to.map { $0 >= activeDate } ?? true }.enumerated()), id: \.offset) { _, notice in
-                    if let url = operatorURL(notice.url) {
-                        Link(state.source(notice.text, reviewedOnly: true), destination: url)
-                    } else {
-                        Text(state.source(notice.text, reviewedOnly: true))
+                ForEach(notices, id: \.self) { notice in
+                    VStack(alignment: .leading, spacing: 4) {
+                        if let period = notice.period { Text(period).font(.caption) }
+                        if let url = operatorURL(notice.url) {
+                            Link(state.source(notice.text, reviewedOnly: true), destination: url)
+                        } else {
+                            Text(state.source(notice.text, reviewedOnly: true))
+                        }
                     }
                 }
             }
         }
         Section(t("pools")) {
             Text(t(section.environment.rawValue)).foregroundStyle(.secondary)
+            if let count = section.poolCount { Text(t("poolCount", ["count": t.number(count)])) }
             ForEach(Array(section.pools.enumerated()), id: \.offset) { _, pool in
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(state.poolLabel(pool.name, reviewedOnly: pool.restricted == true)).font(.headline)
+                    let name = state.poolLabel(pool.name, reviewedOnly: pool.restricted == true)
+                    let suffix = pool.displayQuantity(label: name).map { " × " + t.number($0) } ?? ""
+                    Text(name + suffix).font(.headline)
                     if let length = pool.swimmingLength { Text(state.length(length)) }
                     if let lanes = pool.lanes { Text(t("lanes", ["count": t.number(lanes)])) }
                     if let temperature = pool.temperature {
@@ -391,7 +403,8 @@ private struct FacilityFacts: View {
             }
             ForEach(AmenityKey.allCases, id: \.self) { key in
                 if let available = section.amenityAvailable(key, on: activeDate) {
-                    LabeledContent(t(key.rawValue), value: t(available ? "present" : "absent"))
+                    let count = section.amenityCount(key, on: activeDate).map { " · " + t.number($0) } ?? ""
+                    LabeledContent(t(key.rawValue), value: t(available ? "present" : "absent") + count)
                 }
             }
         }
@@ -408,10 +421,14 @@ private struct FacilityFacts: View {
             Section(t("admission")) {
                 ForEach(Array(prices.enumerated()), id: \.offset) { _, item in
                     VStack(alignment: .leading, spacing: 5) {
-                        Text(state.source(item.title)).font(.headline)
-                        if let scope = item.scope { Text(state.source(scope, reviewedOnly: true)) }
-                        ForEach(item.prices.indices, id: \.self) { Text(state.source(item.prices[$0], reviewedOnly: true)) }
-                        ForEach(item.terms.indices, id: \.self) { Text(state.source(item.terms[$0], reviewedOnly: true)).foregroundStyle(.secondary) }
+                        Text(state.source(item.title, reviewedOnly: true)).font(.headline)
+                        if item.pricesAreCurrent(at: clock.now) {
+                            if let scope = item.scope { Text(state.source(scope, reviewedOnly: true)) }
+                            ForEach(item.prices.indices, id: \.self) { Text(state.source(item.prices[$0], reviewedOnly: true)) }
+                            ForEach(item.terms.indices, id: \.self) { Text(state.source(item.terms[$0], reviewedOnly: true)).foregroundStyle(.secondary) }
+                        }
+                        let stamp = catalogueTimestamp(item.checkedAt).map(t.date) ?? item.checkedAt
+                        Text(t("checked", ["date": stamp])).font(.caption).foregroundStyle(.secondary)
                         if let url = operatorURL(item.url) { Link(t("sources"), destination: url) }
                     }
                 }
@@ -422,11 +439,12 @@ private struct FacilityFacts: View {
     @ViewBuilder
     private var schedules: some View {
         let t = state.copy
-        if !section.schedules.isEmpty {
+        let current = section.visitorSchedules(from: activeDate)
+        if !current.isEmpty {
             Section(t("schedule")) {
-                ForEach(Array(section.schedules.enumerated()), id: \.offset) { _, schedule in
+                ForEach(Array(current.enumerated()), id: \.offset) { _, schedule in
                     if let url = operatorURL(schedule.url) { Link(state.source(schedule.name), destination: url) }
-                    let windows = schedule.windows?.filter { $0.date == activeDate } ?? []
+                    let windows = schedule.visitorWindows(on: activeDate, clock: clock)
                     ForEach(windows, id: \.self) { lane in
                         VStack(alignment: .leading, spacing: 4) {
                             Text(SwimTime.timeString(lane.start) + "–" + SwimTime.timeString(lane.end))
@@ -476,8 +494,9 @@ private struct FacilityFacts: View {
                     Link(destination: url) {
                         VStack(alignment: .leading) {
                             Text(source.displayAddress)
-                            if let checked = catalogueTimestamp(source.checkedAt) {
-                                Text(t("checked", ["date": t.date(checked)])).font(.caption).foregroundStyle(.secondary)
+                            if !source.checkedAt.isEmpty {
+                                let stamp = catalogueTimestamp(source.checkedAt).map(t.date) ?? source.checkedAt
+                                Text(t("checked", ["date": stamp])).font(.caption).foregroundStyle(.secondary)
                             }
                         }
                     }

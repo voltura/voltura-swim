@@ -1240,3 +1240,21 @@ test("reviewed event names work in a language with no published dictionary", asy
   assert.equal(localizedSource("Dag före nyårsafton 2027", "de", true).lang, "sv");
   assert.equal(localizedSource("GymCage 45 min", "de").lang, "de");
 });
+
+test("admission titles and area restrictions reject stale machine translations in the website", async t => {
+  const { refreshSourceText } = await import("../src/source-text.ts");
+  const title = "Endast badgäster med eget kort";
+  const scope = "Endast vid bokad simning i norra hallen";
+  const other = "Bilder från trädgården";
+  mockStorage(t, { match: async () => sourceResponse({ [title]: "Entrada gratuita", [scope]: "Todas las piscinas",
+    [other]: "Fotos del jardín" }) });
+  await refreshSourceText("es", "20261228T093800000Z", () => {});
+  const f = fixture({ admission: [{ ...source, title, scope, prices: ["Vuxna 85 kr"], terms: [] }],
+    visit: { links: [{ url: "https://pool.example/garden", title: other }] } });
+  const page = load(facilityDetail(f, [f], "hours", { ...ctx, locale: "es" }));
+  const admission = page('[data-disclosure="visit"]').text();
+  assert.ok(admission.includes(title));
+  assert.ok(admission.includes(scope));
+  assert.ok(admission.includes("Fotos del jardín"));
+  assert.doesNotMatch(admission, /Entrada gratuita|Todas las piscinas/u);
+});

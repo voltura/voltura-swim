@@ -82,3 +82,111 @@ public extension PoolSection {
         return order.compactMap { evidence[$0] }
     }
 }
+
+private func periodLabel(_ start: String?, _ end: String?) -> String? {
+    guard start != end else { return start }
+    return (start ?? "…") + " – " + (end ?? "…")
+}
+
+public extension Hours {
+    var period: String? { periodLabel(validFrom, validTo) }
+}
+
+public extension Notice {
+    var period: String? { periodLabel(from, to) }
+}
+
+public extension Schedule {
+    func visitorWindows(on date: String, clock: ScheduleClock) -> [LaneWindow] {
+        guard clock.online, let checkedAt, let to, dateInRange(date, from: from, to: to),
+              Source(url: url, checkedAt: checkedAt).isFresh(at: clock.now) else { return [] }
+        return (windows ?? []).filter { $0.date == date }
+    }
+}
+
+public extension PoolSection {
+    func visitorSchedules(from date: String) -> [Schedule] {
+        schedules.filter { $0.to.map { $0 >= date } ?? true }
+    }
+
+    func visitorNotices(from date: String) -> [Notice] {
+        var seen = Set<Notice>()
+        return ((closure.map { [$0] } ?? []) + notices).filter { row in
+            (row.to.map { $0 >= date } ?? true) && seen.insert(row).inserted
+        }
+    }
+
+    func amenityCount(_ key: AmenityKey, on day: String) -> Int? {
+        guard amenityAvailable(key, on: day) == true else { return nil }
+        return amenities[key.rawValue]?.count
+    }
+}
+
+public extension Pool {
+    func displayQuantity(label: String) -> Int? {
+        guard let quantity, quantity > 1, !label.contains(#/×\s*\d+|^\d+\s*×/#) else { return nil }
+        return quantity
+    }
+}
+
+public enum PublishedHours: Sendable, Equatable {
+    case regular, closed, startsAt(Int), closesBy(Int), range(Int, Int)
+
+    fileprivate static func limits(start: Int?, end: Int?) -> Self {
+        if (start ?? 0) >= (end ?? 1440) { return .closed }
+        if let start, let end { return .range(start, end) }
+        if let start { return .startsAt(start) }
+        if let end { return .closesBy(end) }
+        return .regular
+    }
+}
+
+public extension DateOverride {
+    var limits: PublishedHours { .limits(start: floor, end: cap) }
+}
+
+public struct PublishedHoliday: Sendable {
+    public let name: String
+    public let date: String
+    public let hours: PublishedHours
+}
+
+public extension ScheduleClock {
+    func visitorHolidays(in section: PoolSection, from date: String) -> [PublishedHoliday] {
+        guard let year = Int(date.prefix(4)) else { return [] }
+        var dates = [String: [HolidayRule]]()
+        for value in [year, year + 1] {
+            for rule in section.holidays {
+                guard let day = holidayDate(rule.name, in: value), day >= date else { continue }
+                dates[day, default: []].append(rule)
+            }
+        }
+        // Dated swimming instructions take precedence over a recurring rule.
+        // Match the timetable's intersection when two rules share a day.
+        return dates.keys.sorted().compactMap { day in
+            guard let rules = dates[day], let name = rules.first?.name else { return nil }
+            let replaced = section.exceptions.contains { exception in
+                (exception.intervals != nil || exception.unconfirmed == true)
+                    && (exception.kind == nil || exception.kind == .swim)
+                    && dateInRange(day, from: exception.from, to: exception.to)
+                    && section.hours.contains { $0.kind == .swim && (exception.label == nil || $0.label == exception.label) }
+            }
+            if replaced { return nil }
+            let caps = rules.filter { $0.kind == .cap }
+            let hours: PublishedHours = rules.contains { $0.kind == .closed } ? .closed
+                : .limits(start: caps.compactMap(\.start).max(), end: caps.compactMap(\.end).min())
+            return PublishedHoliday(name: name, date: day, hours: hours)
+        }
+    }
+}
+
+
+public extension Admission {
+    // Match the catalogue website. Keep the official page available when
+    // the tariff is older than one day or dated in the future.
+    func pricesAreCurrent(at now: Date) -> Bool {
+        let stamp = SwimTime.isValidDate(checkedAt) ? checkedAt + "T00:00:00Z" : checkedAt
+        guard let check = catalogueTimestamp(stamp) else { return false }
+        return (0...86_400).contains(now.timeIntervalSince(check))
+    }
+}

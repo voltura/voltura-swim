@@ -828,3 +828,114 @@ extension VisitorRegressionTests {
         }
     }
 }
+
+extension VisitorRegressionTests {
+    func testVisitorNoticesKeepDatesAndDropExpiredOrDuplicateEntries() throws {
+        let closure = ["text": "Underhåll", "from": date, "to": date, "url": "https://example.org/hours"]
+        let later = closure.merging(["from": "2027-01-02", "to": "2027-01-03"]) { _, new in new }
+        let expired = closure.merging(["from": "2026-12-27", "to": "2026-12-27"]) { _, new in new }
+        let entry: PoolSection = try decode(section(["closure": closure, "notices": [expired, closure, later]]))
+        let rows = entry.visitorNotices(from: date)
+        XCTAssertEqual(rows.map(\.period), [date, "2027-01-02 – 2027-01-03"])
+        XCTAssertTrue(entry.visitorNotices(from: "2027-01-04").isEmpty)
+    }
+
+    func testVisitorDatesShowOneSidedValidity() throws {
+        let starts: Hours = try decode(programme([], ["validFrom": date]))
+        let ends: Hours = try decode(programme([], ["validTo": date]))
+        let all: Hours = try decode(programme([]))
+        XCTAssertEqual(starts.period, date + " – …")
+        XCTAssertEqual(ends.period, "… – " + date)
+        XCTAssertNil(all.period)
+        let notice: Notice = try decode(["from": date, "text": "Ny säsong", "url": "https://example.org"])
+        XCTAssertEqual(notice.period, starts.period)
+    }
+
+    func testVisitorSchedulesOmitSupersededLinks() throws {
+        let current = lanes(3, 600, 720)
+        let expired = lanes(5, 600, 720, on: "2026-12-27")
+        let page = ["url": "https://example.org/plan", "title": "Banschema"]
+        let entry: PoolSection = try decode(section(["schedules": [expired, current, page]]))
+        XCTAssertEqual(entry.visitorSchedules(from: date).map(\.url), ["https://example.org/lanes", "https://example.org/plan"])
+        XCTAssertEqual(entry.visitorSchedules(from: "2026-12-29").map(\.url), ["https://example.org/plan"])
+    }
+
+    func testVisitorLaneTimesRequireAnOnlineFreshCheck() throws {
+        let fresh: Schedule = try decode(lanes(3, 660, 720))
+        let old: Schedule = try decode(lanes(3, 660, 720).merging(["checkedAt": stale]) { _, new in new })
+        let dateOnly: Schedule = try decode(lanes(3, 660, 720).merging(["checkedAt": date]) { _, new in new })
+        XCTAssertEqual(fresh.visitorWindows(on: date, clock: clock).first?.publicLanes, 3)
+        XCTAssertTrue(fresh.visitorWindows(on: date, clock: ScheduleClock(now: now, online: false)).isEmpty)
+        XCTAssertTrue(old.visitorWindows(on: date, clock: clock).isEmpty)
+        XCTAssertTrue(dateOnly.visitorWindows(on: date, clock: clock).isEmpty)
+    }
+
+    func testVisitorLaneTimesCannotEscapeThePublishedDateRange() throws {
+        for bounds in [["from": "2026-12-29", "to": "2026-12-30"], ["from": "2026-12-26", "to": "2026-12-27"]] {
+            let item: Schedule = try decode(lanes(3, 660, 720).merging(bounds) { _, new in new })
+            XCTAssertTrue(item.visitorWindows(on: date, clock: clock).isEmpty)
+        }
+        var missingEnd = lanes(2, 600, 680)
+        missingEnd["to"] = nil
+        let unbounded: Schedule = try decode(missingEnd)
+        XCTAssertTrue(unbounded.visitorWindows(on: date, clock: clock).isEmpty)
+    }
+
+    func testVisitorHolidaysIntersectBothBoundsAndShowTheStart() throws {
+        let rules: [Fields] = [["name": "nyårsdagen", "kind": "cap", "start": 540, "end": 1200],
+                               ["name": "Nyårsdagen", "kind": "cap", "end": 1080]]
+        let entry: PoolSection = try decode(section(["holidays": rules]))
+        let rows = clock.visitorHolidays(in: entry, from: date)
+        XCTAssertEqual(rows.map(\.date), ["2027-01-01"])
+        XCTAssertEqual(rows.first?.hours, .range(540, 1080))
+        let ending: DateOverride = try decode(["from": date, "to": date, "floor": 375, "cap": 960])
+        XCTAssertEqual(ending.limits, .range(375, 960))
+    }
+
+    func testVisitorHolidaysUseTheEffectiveClosedRule() throws {
+        let regular: Fields = ["name": "nyårsdagen", "kind": "regular"]
+        let cap: Fields = ["name": "nyårsdagen", "kind": "cap", "end": 0]
+        for rules: [Any] in [[regular, "Nyårsdagen"], ["nyårsdagen", regular], [cap]] {
+            let entry: PoolSection = try decode(section(["holidays": rules]))
+            XCTAssertEqual(clock.visitorHolidays(in: entry, from: date).map(\.hours), [.closed])
+        }
+    }
+
+    func testVisitorHolidaysYieldToSwimDatesAndKeepUnrelatedRules() throws {
+        let day = "2027-01-01"
+        let special: Fields = ["from": day, "to": day, "label": "Lap", "intervals": [slot(600, 720)]]
+        for kind in ["swim", "gym", "entry"] {
+            let fields: Fields = ["holidays": ["nyårsdagen"], "exceptions": [special.merging(["kind": kind]) { _, value in value }]]
+            let entry: PoolSection = try decode(section(fields))
+            XCTAssertEqual(clock.visitorHolidays(in: entry, from: date).isEmpty, kind == "swim", kind)
+        }
+    }
+
+    func testVisitorPoolCountsAndAmenityOutages() throws {
+        let maintenance: Fields = ["from": date, "to": date, "text": "Reparation", "url": "https://example.org",
+                                   "unavailableAmenities": ["sauna"]]
+        let fields: Fields = ["poolCount": 4, "pools": [["name": "Hot tubs", "quantity": 4]],
+                              "amenities": ["sauna": ["available": true, "count": 2]], "notices": [maintenance]]
+        let entry: PoolSection = try decode(section(fields))
+        XCTAssertEqual(entry.pools[0].displayQuantity(label: "Hot tubs"), 4)
+        XCTAssertNil(entry.pools[0].displayQuantity(label: "4 × Hot tubs"))
+        XCTAssertNil(entry.pools[0].displayQuantity(label: "Hot tubs ×4"))
+        XCTAssertNil(entry.amenityCount(.sauna, on: date))
+        XCTAssertEqual(entry.amenityCount(.sauna, on: "2026-12-29"), 2)
+    }
+}
+
+
+extension VisitorRegressionTests {
+    func testVisitorAdmissionDoesNotPublishOldOrFutureTariffs() throws {
+        func rates(_ date: String) throws -> Admission {
+            try decode(["checkedAt": date, "url": "https://example.org/admission", "title": "Priser",
+                        "prices": ["Vuxna 75 kr"], "terms": ["Vardagar"]])
+        }
+        XCTAssertTrue(try rates(stamp).pricesAreCurrent(at: now))
+        XCTAssertTrue(try rates(stale).pricesAreCurrent(at: now))
+        XCTAssertTrue(try rates(date).pricesAreCurrent(at: now))
+        XCTAssertFalse(try rates("2026-12-27T08:59:59Z").pricesAreCurrent(at: now))
+        XCTAssertFalse(try rates("2026-12-28T09:00:01Z").pricesAreCurrent(at: now))
+    }
+}
