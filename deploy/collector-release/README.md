@@ -27,7 +27,7 @@ The helper checks the SHA against the official GitHub main reference. It validat
 
 Routine releases cover source collection modules, data registries, the catalogue schema, photo selection, availability and facility models, and the offline seed. UI changes are handled by Pages. To update the publisher, dependencies or release policy on an existing installation, run `sudo bash deploy/collector-release/install-thumbnail-runtime.sh "$SHA"` on the Lenovo from a clean checkout of the reviewed upstream commit. The installer verifies the new runtime and updates the collector helper with its baseline.
 
-Add reviewed English catalogue phrases in `data/catalogue-english.json`. The app uses that dictionary for source notes and labels, and ordinary collector releases can carry it without modifying the protected translation modules.
+Add reviewed English catalogue phrases in `data/catalogue-english.json`. The app uses that dictionary for source notes and labels, and ordinary collector releases can carry it without modifying the protected translation modules. [Other reviewed languages](../../data/catalogue-localized/) use a separate directory. Changes in that directory require the protected runtime upgrade described below.
 
 ## Verify a protected runtime upgrade
 

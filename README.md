@@ -13,7 +13,7 @@ Find swimming pools, day spas and saunas across Sweden, Norway, Denmark, Iceland
 | Finland | [Pools in Finland](https://swim.voltura.se/fi/) | [Day spas in Finland](https://swim.voltura.se/fi/spas/) |
 | Åland Islands | [Pools in Åland](https://swim.voltura.se/ax/) | [Day spas in Åland](https://swim.voltura.se/ax/spas/) |
 
-[What changed in 1.0.1](docs/releases/1.0.1.md) covers admission times, lane availability, search, offline browsing, the iPhone app and reviewed translations.
+[What changed in 1.0.2](docs/releases/1.0.2.md) covers opening times, map results, offline browsing, the iPhone app and corrected translations. See also the [1.0.1 release record](docs/releases/1.0.1.md).
 
 ## Plan a swim or a spa day
 
@@ -64,7 +64,7 @@ Rehearse publishing and rollback in staging before a cutover. Seed and verify pu
 <details>
 <summary>Source translations and offline data</summary>
 
-Opening hours, dates and lane counts come from the structured catalogue. Descriptions and labels can use machine translation. Access rules use reviewed translations where available and retain the original wording when review is pending. **Official sources** lets you view the original wording.
+Opening hours, dates and lane counts come from the structured catalogue. Descriptions and labels can use machine translation. The website and iPhone app apply [reviewed translations](data/catalogue-localized/) and [English phrases](data/catalogue-english.json) even when a downloaded dictionary still has older wording. Access rules use reviewed translations where available and retain the original wording when review is pending. **Official sources** lets you view the original wording.
 
 To generate source translations locally, use Python 3.14, install the dependencies, and run `python scripts/translate-source.py` after importing. It writes versioned files to `public/data/source-text/`. The installed app can cache viewed languages, app files and the last catalogue for offline browsing. [Dependencies](scripts/translation-requirements.txt) · [SMaLL-100](https://huggingface.co/alirezamsh/small100) · [OPUS-MT English–Icelandic](https://huggingface.co/Helsinki-NLP/opus-mt-en-is)
 

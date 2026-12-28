@@ -6,6 +6,7 @@ Run the checks for the behavior you changed. Use the checked-in catalogue to dev
 | --- | --- |
 | Site copy or contained styling | `npm run lint`, `npm run build`, and a focused check of the affected view. |
 | Shared navigation, input, ratings, reporting, or offline behavior | `npm run lint`, `npm run build`, `npm run test:browser`, and the focused Node or PHP tests for changed logic. |
+| Catalogue translations | Run `node --test tests/catalogue-copy.test.mjs tests/catalogue-input-json.test.mjs` and `python3 -B -m unittest discover -s deploy/collector-release -p test_source_translations.py`. Check the same facility and tab in the selected language and in the original Swedish. |
 | Importer or parser | Follow the [source rules](sweden-rollout.md#discovery-and-publishing). Run the affected Node fixture tests with a fixed Stockholm date. Use a full import when live source coverage or the candidate catalogue needs review. |
 | Collector activation, rollback, or retention | Run the [collector tests](../deploy/collector-release/README.md#test-locally) on Linux. |
 
