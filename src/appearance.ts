@@ -80,8 +80,6 @@ export const themePalettes: Record<PlacesTheme | "modern-blue", Record<ColorMode
   },
 };
 
-const paletteProperties = Object.keys(themePalettes.forest.light) as (keyof ReturnType<typeof colors>)[];
-
 function paletteForTheme(theme: Theme) {
   return Object.hasOwn(themePalettes, theme) ? themePalettes[theme as keyof typeof themePalettes] : undefined;
 }
@@ -96,10 +94,5 @@ export function themeSwatchStyle(theme: Theme) {
 export function applyPalette(root: HTMLElement, theme: Theme, mode: ColorMode) {
   root.dataset.theme = theme;
   root.dataset.mode = mode;
-  const palette = paletteForTheme(theme)?.[mode];
   root.toggleAttribute("data-places-theme", Object.hasOwn(placesThemeNames, theme));
-  for (const property of paletteProperties) {
-    if (palette) root.style.setProperty(property, palette[property]);
-    else root.style.removeProperty(property);
-  }
 }

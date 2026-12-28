@@ -1,6 +1,6 @@
 import { statisticsView, showStatistics, isStatistics } from "./nordic-statistics";
 import { activeMarket, availableMarkets, isMarket, isMarketChooser, localizedMarketName, publishedMarkets, marketChooser, marketFlag, marketHome, marketInfo, marketLanguage, marketRoute, markets, preferredMarket, saveMarketPreference } from "./markets";
-import { locateMarket, marketChooserView, updateMarketCounts, updateMarketLocationStatus, type MarketLocationStatus } from "./market-chooser";
+import { locateMarket, marketChooserView, snapshotMarketCount, updateMarketCounts, updateMarketLocationStatus, type MarketLocationStatus } from "./market-chooser";
 import { homeFallback, syncPageMetadata } from "./page-metadata";
 import { catalogueIntro } from "./market-translations";
 import { alternativeRegionRoutes } from "./market-geography";
@@ -16,7 +16,7 @@ import { directionDestinations, directions, findFacilities, foldSearchText, init
 import { directoryRecovery } from "./directory-recovery";
 import { bindFavoriteReorder } from "./favorite-order";
 import { countyForMunicipality, counties, countyName, refreshRegions, facilityPageTitle, municipalities, municipalityAlias, municipalityCode, municipalityForPath, municipalityName, municipalityPagePath } from "./geography";
-import { imageCredits, municipalityGuideTitle, spaCountLabel, spaGuideText } from "./guide-copy";
+import { imageCredits, loadingSpas, municipalityGuideTitle, spaCountLabel, spaGuideText } from "./guide-copy";
 import { base, browseAreaParam, escape as e, facilityId, filteredResultsHash, href, httpsUrl, ordinalOptions, pagePath, plannedVisit, poolMapPath, routedPath } from "./html";
 import { icon } from "./icons";
 import { languages, resolveLanguage, translate, type Language, type LanguagePreference, type Message } from "./i18n";
@@ -88,9 +88,21 @@ const directoryFiltersKey = "voltura-swim-directory-filters" + (activeMarket ===
 const locationUseKey = "voltura-swim-location-use";
 const expandedListKey = "voltura-swim-expanded-list";
 const root = document.querySelector<HTMLElement>("#app")!;
-const publishedContent = homeFallback ? undefined : root.querySelector<HTMLElement>("[data-published-page]")?.innerHTML;
-const publishedPath = routedPath();
-const publishedLanguage = document.documentElement.lang;
+const publishedPage = readPublishedPage();
+function readPublishedPage() {
+  const page = !homeFallback && root.querySelector<HTMLElement>("[data-published-page]");
+  if (page) return { path: routedPath(), language: document.documentElement.lang,
+    heading: page.querySelector("h1")?.textContent, content: page.innerHTML,
+    hasDaySpas: Boolean(page.querySelector('a[href$="/spas/"]')),
+    listingCount: page.querySelector(":scope > ul, #municipality-results > ul")?.childElementCount };
+}
+
+function currentPublishedPage() {
+  if (publishedPage && publishedPage.path === routedPath() && marketRoute(location.pathname).market === activeMarket) {
+    return publishedPage;
+  }
+}
+
 let regionRoutes = alternativeRegionRoutes(activeMarket);
 function currentRegion(code?: string) {
   const destinations = code && regionRoutes.get(code);
@@ -703,6 +715,10 @@ function directoryViewControls(activeView = view) {
     </div><button class="button density-toggle" data-action="density" aria-controls="results" aria-pressed="${settings.compact}"${activeView === "map" ? " hidden" : ""}>${icon("compact", 17)}${tHtml("compactList")}</button></div>`;
 }
 
+function resultCountLabel(count: number, spa = false) {
+  return spa ? spaCountLabel(locale, count) : t(count === 1 ? "oneResult" : "results", { count });
+}
+
 function guideResultsView() {
   const guide = guideDirectoryScope();
   const nationalSpaGuide = guide?.spa && !guide.county;
@@ -722,7 +738,7 @@ function guideResultsView() {
 
 function catalogueView(activeView = view, sampleCard?: string) {
   const example = sampleCard !== undefined;
-  const hasDaySpas = activeMarket === "se" || Boolean(catalogue && spaFacilities(catalogue.facilities).length);
+  const hasDaySpas = activeMarket === "se" || (catalogue ? spaFacilities(catalogue.facilities).length > 0 : currentPublishedPage()?.hasDaySpas);
   return `<div class="directory">
     <div class="title"><div class="directory-heading-line">
       <h1 id="directory-heading" tabindex="-1">${tHtml("heading")}</h1>
@@ -877,8 +893,9 @@ function render({ restoreSearchFocus = true } = {}) {
   const guide = browse && guideDirectoryScope();
   let content = browse ? coverageMarkup(browse) : catalogueView();
   if (guide) content += guideResultsView();
+  const published = currentPublishedPage();
   if (venue) document.title = `${facilityPageTitle(venue.name, venue.municipality, locale)} · Voltura Swim`;
-  else if (selectedFacility && (!publishedContent || routedPath() !== publishedPath)) {
+  else if (selectedFacility && !published) {
     document.title = `${t(loading ? "loading" : fetchFailed ? "failed" : "unknownFacility")} · Voltura Swim`;
   } else if (!selectedFacility && !browse) document.title = directoryTitle();
   const country = activeMarket === "se" ? "" : ` · ${localizedMarketName(activeMarket, locale)}`;
@@ -899,18 +916,20 @@ function render({ restoreSearchFocus = true } = {}) {
   }
   if (selectedFacility) {
     content = venue ? detailMarkup(venue)
-      : `<a class="back" data-nav="home" href="${pagePath()}">${icon("back", 18)}${tHtml("back")}</a>
+      : `<div class="detail">
+        <div class="detail-tools"><a class="back" data-nav="home" href="${pagePath()}">${icon("back", 18)}${tHtml("back")}</a></div>
+        ${published?.heading ? `<div class="detail-identity"><h1>${e(published.heading)}</h1></div>` : ""}
         <p class="empty" role="status">${tHtml(loading ? "loading" : fetchFailed ? "failed" : "unknownFacility")}</p>
-        ${fetchFailed ? `<button class="button" data-action="retry">${tHtml("retry")}</button>` : ""}`;
+        ${fetchFailed ? `<button class="button" data-action="retry">${tHtml("retry")}</button>` : ""}
+      </div>`;
   }
   const publishedGuide = (browse === "municipality" || browse === "spa" || browse === "spa-counties" || routedPath().startsWith("counties/") || routedPath().startsWith("regions/")) &&
     new URLSearchParams(location.search).get("view") !== "map";
-  // The offline snapshot may predate this venue. Keep the actual page until its
-  // detail arrives, even if the visitor prefers another language.
-  if (publishedContent && marketRoute(location.pathname).market === activeMarket && routedPath() === publishedPath &&
-    (selectedFacility ? !venue : !catalogue && publishedGuide)) {
-    content = locale === publishedLanguage ? publishedContent
-      : `<article lang="${e(publishedLanguage)}">${publishedContent}</article>`;
+  // Show the normal controls while waiting. The published article is a fallback
+  // for a failed download or a catalogue that predates this venue.
+  if (!loading && published && (selectedFacility ? !venue : !catalogue && publishedGuide)) {
+    content = locale === published.language ? published.content
+      : `<article lang="${e(published.language)}">${published.content}</article>`;
     if (fetchFailed) content += `<p class="empty" role="status">${tHtml("failed")}</p>
       <button class="button" data-action="retry">${tHtml("retry")}</button>`;
   }
@@ -1644,14 +1663,17 @@ function renderResults(listPosition = view === "list" ? expandedListPosition() :
       show ? locationPending ? "info" : "warning" : undefined);
   }
   renderRatingsState();
-  const resultCount = !catalogue || waitingForLocation ? "" : guide?.spa ? spaCountLabel(locale, results.length)
-    : t(results.length === 1 ? "oneResult" : "results", { count: results.length });
+  const resultCount = !catalogue || waitingForLocation ? "" : resultCountLabel(results.length, guide?.spa);
   if (count.textContent !== resultCount) count.textContent = resultCount;
   const filterTotal = root.querySelector(".filter-results span");
   if (filterTotal) filterTotal.textContent = resultCount || t("jumpToResults");
   const filtering = renderChips(guide ? { ...initialFilters(), operator: guideOperator } : filters);
   if (!catalogue) {
-    target.innerHTML = `<div class="empty"><p class="empty-message" role="status">${icon(loading ? "swim" : "info", 22)}${e(t(loading ? "loading" : "failed"))}</p>${loading ? "" : `<button class="button" data-action="retry">${tHtml("retry")}</button>`}</div>`;
+    // Reserve room beside the location button without announcing a snapshot as a live result.
+    const listed = guide ? currentPublishedPage()?.listingCount : snapshotMarketCount(activeMarket);
+    if (loading && listed) count.dataset.pendingCount = resultCountLabel(listed, guide?.spa);
+    const message = loading && guide?.spa ? loadingSpas[locale] : t(loading ? "loading" : "failed");
+    target.innerHTML = `<div class="empty"><p class="empty-message" role="status">${icon(loading ? "swim" : "info", 22)}${e(message)}</p>${loading ? "" : `<button class="button" data-action="retry">${tHtml("retry")}</button>`}</div>`;
     return;
   }
   if (view === "list" || !results.length) {
@@ -3499,17 +3521,20 @@ async function loadCatalogue(showBusy = true) {
         catalogue = saved.data;
         release = saved.release;
         thumbnails = facilityThumbnails(catalogue.facilities);
-        loading = false;
+        // The cached directory is still useful if the network fails. When it
+        // predates the requested venue, keep its heading until the live check.
+        loading = Boolean(navigator.onLine && selectedFacility && currentPublishedPage() &&
+          !catalogue.facilities.some(facility => facility.id === selectedFacility));
         void loadSourceCopy();
-        renderCatalogueState();
+        if (!loading) renderCatalogueState();
       }
     }
     const result = await liveCatalogue(release);
     if (!result) { fetchFailed = false; void loadSourceCopy(); return; }
     const { data } = result;
+    const first = !catalogue || loading;
     loading = false;
     normalizeCatalogueTemperatures(data);
-    const first = !catalogue;
     const changed = release !== result.release;
     release = result.release;
     catalogue = data;
@@ -3543,6 +3568,11 @@ async function loadCatalogue(showBusy = true) {
     }
   } finally {
     fetchingCatalogue = false;
+    // A failed or unchanged live check leaves the older cached catalogue in place.
+    if (catalogue && loading) {
+      loading = false;
+      renderCatalogueState();
+    }
   }
 }
 

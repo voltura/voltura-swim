@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { Resvg } from "@resvg/resvg-js";
-import { colorModes, defaultTheme, themePalettes } from "../src/appearance.ts";
+import { colorModes, defaultTheme, themeIds, themePalettes } from "../src/appearance.ts";
 
 const svg = content => `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">${content}</svg>`;
 const png = (markup, size) => new Resvg(markup, {
@@ -37,15 +37,26 @@ async function createAssets() {
 }
 
 export function themeAssets() {
+  // Include all palettes in the blocking stylesheet so a saved theme is ready
+  // before the app loads. The same rules handle later changes in Settings.
+  const themeCSS = Object.entries(themePalettes).flatMap(([theme, modes]) => colorModes.map(mode => {
+    const properties = Object.entries(modes[mode]).map(([key, value]) => `${key}:${value}`);
+    return `:root[data-theme="${theme}"][data-mode="${mode}"]{${properties.join(";")}}`;
+  })).join("\n");
   let generated;
   const load = () => generated ??= createAssets();
   return {
     name: "voltura-swim-theme-assets",
+    enforce: "pre",
+    transform(source, id) {
+      if (id.split("?", 1)[0].endsWith("/src/style.css")) return source + "\n" + themeCSS;
+    },
     transformIndexHtml: {
       order: "pre",
       handler(html) {
         const { light, dark } = themePalettes[defaultTheme];
         return html.replaceAll("%SWIM_DEFAULT_THEME%", defaultTheme)
+          .replaceAll("%SWIM_THEME_IDS%", themeIds.join(" "))
           .replaceAll("%SWIM_LIGHT_BACKGROUND%", light["--background"])
           .replaceAll("%SWIM_DARK_BACKGROUND%", dark["--background"]);
       },

@@ -159,6 +159,15 @@ const copy = {
   },
 } satisfies Record<Language, GuideCopy>;
 
+export const loadingSpas = {
+  en: "Loading day spas…", sv: "Laddar dagspa…", da: "Indlæser dagspaer…", de: "Tages-Spas werden geladen…",
+  es: "Cargando spas de día…", fr: "Chargement des spas à la journée…", is: "Sæki heilsulindir með dagsaðgangi…",
+  it: "Caricamento delle spa con ingresso giornaliero…", ja: "日帰りスパを読み込み中…", nl: "Dagspa’s laden…",
+  nb: "Laster inn dagspa…", pl: "Wczytywanie obiektów spa…", fi: "Ladataan päiväkylpylöitä…",
+  "pt-BR": "Carregando spas com acesso diário…", "pt-PT": "A carregar spas com acesso diário…",
+  "zh-TW": "正在載入一日水療場所…",
+} satisfies Record<Language, string>;
+
 const spaCounts: Record<Language, Partial<Record<Intl.LDMLPluralRule, string>> & { other: string }> = {
   en: { one: "{count} spa", other: "{count} spas" },
   sv: { one: "{count} spa", other: "{count} span" },

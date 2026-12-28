@@ -14,6 +14,10 @@ const liveCount = marketCountLoader(market => isMarket(market) ? liveListedPoolC
 
 export type MarketLocationStatus = "idle" | "locating" | "unavailable" | "failed";
 
+export function snapshotMarketCount(market: Market) {
+  return __SWIM_MARKET_COUNTS__[market];
+}
+
 export function marketChooserView(locale: Language) {
   const map = new URLSearchParams(location.search).get("view") === "map";
   return `<div class="market-chooser">
@@ -31,7 +35,7 @@ export function marketChooserView(locale: Language) {
       const { native, language } = markets[market];
       const name = localizedMarketName(market, locale);
       const localName = name === native ? "" : ` · <span lang="${language}">${e(native)}</span>`;
-      const count = listedPoolCountLabel(locale, __SWIM_MARKET_COUNTS__[market]);
+      const count = listedPoolCountLabel(locale, snapshotMarketCount(market));
       return `<li><a href="${marketHome(market)}" data-market="${market}">
         <span class="coverage-place market-place">${marketFlag(market)}<span>${e(name)}${localName}</span></span>
         <span class="coverage-count">${e(count)}</span>

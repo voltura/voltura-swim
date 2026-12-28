@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-mode="light" data-theme="%SWIM_DEFAULT_THEME%" style="--background:%SWIM_LIGHT_BACKGROUND%">
+<html lang="en" data-mode="light" data-theme="%SWIM_DEFAULT_THEME%">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -36,11 +36,19 @@
         const dark = mode === "dark" || (mode !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
         const colorScheme = dark ? "dark" : "light";
         const root = document.documentElement;
+        // Deferred modules run before DOMContentLoaded. If the entry script
+        // never runs, leave the original document available.
+        root.dataset.swimStarting = "entry";
+        document.addEventListener("DOMContentLoaded", () => {
+          if (root.dataset.swimStarting === "entry") delete root.dataset.swimStarting;
+          const background = getComputedStyle(root).getPropertyValue("--background").trim();
+          if (background) document.querySelector('meta[name="theme-color"]').content = background;
+        }, { once: true });
+        if ("%SWIM_THEME_IDS%".split(" ").includes(settings?.theme)) root.dataset.theme = settings.theme;
         root.dataset.mode = colorScheme;
         root.dataset.uiWeight = settings?.uiWeight === "light" ? "light" : "default";
         document.querySelector('meta[name="color-scheme"]').content = colorScheme;
         if (dark) {
-          root.style.setProperty("--background", "%SWIM_DARK_BACKGROUND%");
           document.querySelector('meta[name="theme-color"]').content = "%SWIM_DARK_BACKGROUND%";
           for (const link of document.querySelectorAll("link[data-dark-href]")) link.href = link.dataset.darkHref;
         }
@@ -48,6 +56,7 @@
     </script>
   </head>
   <body>
+    <progress id="swim-start" aria-label="Voltura Swim"></progress>
     <div id="app"></div>
     <dialog id="dialog"></dialog>
     <noscript><p class="topbar-inner">Enable JavaScript for live opening hours, filters and directions.</p></noscript>

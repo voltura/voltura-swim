@@ -147,6 +147,156 @@ test("the published document is styled before the app module runs", async t => {
   }
 });
 
+test("a slow main module never exposes the static list before the app starts", async t => {
+  const page = await openPage(t, { ...devices["iPhone 13"], reducedMotion: "reduce" });
+  await page.addInitScript(() => localStorage.setItem("voltura-swim-settings", JSON.stringify({ theme: "forest", mode: "dark" })));
+  const palette = () => page.evaluate(() => {
+    const root = document.documentElement;
+    const style = getComputedStyle(root);
+    return [root.dataset.theme, root.dataset.mode, style.backgroundColor, style.color,
+      style.getPropertyValue("--accent"), document.querySelector('meta[name="theme-color"]').content];
+  });
+  const held = Promise.withResolvers();
+  let initial;
+  await page.route("**/assets/main-*.js", async route => {
+    await held.promise;
+    await route.continue();
+  });
+  try {
+    await page.goto(origin + "/spas/", { waitUntil: "domcontentloaded" });
+    await page.locator("[data-published-page] li").first().waitFor({ state: "attached" });
+    // The old first-paint rule exposed the plain list after 250 ms.
+    await page.locator("#swim-start").waitFor();
+    initial = await palette();
+    assert.deepEqual(initial.slice(0, 2), ["forest", "dark"]);
+    assert.equal(await page.locator("[data-published-page]").isVisible(), false);
+  } finally { held.resolve(); }
+  await page.locator("#results .card").first().waitFor();
+  assert.equal(await page.locator("[data-published-page]").count(), 0);
+  assert.equal(await page.locator("#swim-start").isVisible(), false);
+  assert.deepEqual(await palette(), initial);
+});
+
+test("a failed main module leaves the published spa list readable", async t => {
+  const page = await openPage(t);
+  await page.route("**/assets/main-*.js", route => route.abort());
+  await page.goto(origin + "/spas/");
+  await page.locator("[data-published-page] li a").first().waitFor();
+  assert.match(await page.locator("main h1").textContent(), /Day spas in Sweden/u);
+});
+
+test("guides and facilities show the app layout throughout a pending catalogue request", async t => {
+  const paths = [
+    "/spas/", "/sv/spas/", "/spas/01/", "/spas/counties/", "/counties/", "/counties/01/",
+    "/cities/stockholm/", "/bad/eriksdalsbadet/",
+  ];
+  if (process.env.VITE_SWIM_PUBLISHED_MARKETS?.split(",").includes("dk")) {
+    paths.push("/dk/spas/", "/dk/regions/", "/dk/da/spas/regions/");
+  }
+  if (process.env.VITE_SWIM_PUBLISHED_MARKETS?.split(",").includes("is")) paths.push("/is/is/", "/is/is/municipalities/6601/");
+  for (const path of paths) {
+    const page = await openPage(t, { ...devices["iPhone 13"] });
+    const held = Promise.withResolvers();
+    await page.route(/\/data\/(?:[a-z]{2}\/)?current\.v1\.json$/u, async route => {
+      await held.promise;
+      await route.abort();
+    });
+    try {
+      await page.goto(origin + path, { waitUntil: "domcontentloaded" });
+      await page.locator("#main").waitFor();
+      assert.equal(await page.locator("#main .empty").count(), 1, path);
+      assert.equal(await page.locator("#main [data-action=retry]").count(), 0, path);
+      assert.equal(await page.locator("#main h1").count(), 1, path);
+      await page.evaluate(() => document.fonts.ready);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), true, path);
+      if (path === "/is/is/") assert.equal(await page.locator('.coverage-note a[href$="/spas/"]').isVisible(), true);
+      if (path.startsWith("/spas/")) assert.match(await page.locator("#main .empty").textContent(), /Loading day spas/u);
+      if (path === "/sv/spas/") assert.match(await page.locator("#main .empty").textContent(), /Laddar dagspa/u);
+      if (path.includes("/spas/") && !/\/(counties|regions)\/$/u.test(path)) {
+        assert.equal(await page.locator("#main .spa-visit-info").isVisible(), true, path);
+        assert.equal(await page.locator("#main .guide-directory").isVisible(), true, path);
+      }
+    } finally { held.resolve(); }
+    await page.close();
+  }
+});
+
+test("the directory and spa guide reserve room for the count while loading", async t => {
+  for (const [path, action] of [["/spas/", "coverage-location"], ["/se/", "nearest-sort"]]) {
+    const page = await openPage(t, { ...devices["iPhone 13"], viewport: { width: 320, height: 680 } });
+    const held = Promise.withResolvers();
+    await page.route(dataHost + "data/current.v1.json", async route => {
+      await held.promise;
+      await reply(route, catalogue);
+    });
+    const button = page.locator(`[data-action="${action}"]`);
+    let before;
+    try {
+      await page.goto(origin + path, { waitUntil: "domcontentloaded" });
+      await page.locator("#results .empty").waitFor();
+      await page.evaluate(() => document.fonts.ready);
+      before = await button.boundingBox();
+      assert.equal(await page.locator("#result-count").textContent(), "");
+    } finally { held.resolve(); }
+    await page.locator("#results .card").first().waitFor();
+    const after = await button.boundingBox();
+    // The local fixture and the published list may have slightly different totals.
+    assert.ok(Math.abs(before.x - after.x) < 6 && before.y === after.y, JSON.stringify({ path, before, after }));
+    await page.close();
+  }
+});
+
+test("the spa fallback returns on failure and the layout recovers after retry", async t => {
+  const page = await openPage(t);
+  const pointer = dataHost + "data/current.v1.json";
+  let failed = true;
+  await page.route(pointer, route => failed ? reply(route, {}, 503) : reply(route, catalogue));
+  await page.goto(origin + "/spas/");
+  const retry = page.locator('[data-action="retry"]');
+  await retry.waitFor();
+  const link = page.locator('#main a[href*="/bad/"]').first();
+  assert.equal(await link.isVisible(), true);
+  failed = false;
+  await retry.click();
+  await page.locator("#results .card").first().waitFor();
+  assert.equal(await retry.count(), 0);
+  assert.equal(await page.locator("#main > ul").count(), 0);
+});
+
+test("a cached catalogue missing the requested venue cannot flash the static page before the fresh release", async t => {
+  const page = await openPage(t);
+  const old = JSON.parse(await readFile(catalogueFile, "utf8"));
+  old.facilities = old.facilities.filter(facility => facility.id !== poolId);
+  old.generatedAt = new Date(Date.parse(old.generatedAt) - 60_000).toISOString();
+  const previous = { ...catalogue, generatedAt: old.generatedAt, publishedAt: old.generatedAt,
+    release: old.generatedAt.replace(/[-:.]/gu, "") };
+  const pointer = dataHost + "data/current.v1.json";
+  const held = Promise.withResolvers();
+  let first = true;
+  await page.route(pointer, async route => {
+    if (first) return reply(route, previous);
+    await held.promise;
+    await reply(route, catalogue);
+  });
+  await page.route(dataHost + "data/releases/" + previous.release + "/catalog.v1.json", route => reply(route, old));
+  await page.goto(origin + "/bad/eriksdalsbadet/");
+  await page.waitForFunction(() => document.getElementById("catalogue-age")?.textContent);
+  // An unchanged release must still leave the article available after the check.
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.getElementById("catalogue-age")?.textContent);
+  await page.locator("#main > ul").first().waitFor();
+  first = false;
+  const checking = page.waitForRequest(pointer);
+  try {
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await checking;
+    assert.equal(await page.locator("#main .empty").count(), 1);
+    assert.equal(await page.locator("#main h1").textContent(), poolName);
+    assert.equal(await page.locator("#main > ul").count(), 0);
+  } finally { held.resolve(); }
+  await page.locator(".detail-tabs").waitFor();
+});
+
 test("published Swedish facility details survive an unavailable catalogue and recover on retry", async t => {
   const page = await openPage(t);
   const pointer = dataHost + "data/current.v1.json";

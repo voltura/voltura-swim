@@ -112,12 +112,14 @@ dialog { --scroll-track: var(--surface); }
 }
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-/* Quick reloads go straight to the app. A slow or failed script still leaves
-   the styled document available, and no-script visitors see it immediately. */
-@media (scripting: enabled) {
-  [data-published-page] { animation: wait-for-swim 250ms; }
-  @keyframes wait-for-swim { from, to { visibility: hidden; } }
+/* Only show progress for a slow start. The static article stays readable
+   without JavaScript or if either module fails to load. */
+#swim-start, [data-swim-starting] [data-published-page] { display:none; }
+[data-swim-starting] #swim-start {
+  display:block; position:fixed; inset:0; margin:auto; width:min(140px,40vw); height:4px;
+  accent-color:var(--accent); animation:wait-for-swim 250ms;
 }
+@keyframes wait-for-swim { from, to { visibility: hidden; } }
 body { margin: 0; min-width: 280px; min-height: 100vh; }
 button, select, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
@@ -194,6 +196,7 @@ h1,h2,h3,h4,p { margin: 0; }
   from { transform:translateY(-3%) skewY(-1deg) scaleX(.90); }
   to { transform:translateY(4%) skewY(1.7deg); }
 }
+.title h1, .detail-identity h1 { overflow-wrap:anywhere; }
 .title h1, .card .identity h2 { font-family: "Satoshi", var(--ui-font); }
 .title h1 { font-size: clamp(2.12rem, 5vw, 3.65rem); line-height:1.04; letter-spacing:-.052em; font-weight:770; }
 .title p { font-size:clamp(1.05rem,2.1vw,1.55rem); margin-top:7px; color:var(--subtle); letter-spacing:-.025em; }
@@ -469,6 +472,7 @@ legend { padding:0; font-weight:680; }
 #filtered-cards .card-features:not([data-expanded]):focus-within { overflow:visible; }
 .guide-directory .controls { margin-bottom:12px; }
 .guide-directory .result-summary { margin:0; }
+[data-pending-count]:empty::before { content:attr(data-pending-count); visibility:hidden; }
 [data-action="coverage-location"][aria-disabled="true"] { cursor:progress; opacity:.65; }
 .card-source-links { display:flex; flex-wrap:wrap; gap:4px 12px; font-size:.875rem; }
 .card-source-links a { position:relative; z-index:2; display:inline-flex; align-items:center; min-height:28px; }

@@ -2,7 +2,7 @@ import { poolStatistics, sumCounts } from "./model.ts";
 import { activeMarket } from "./markets.ts";
 import { localClock } from "./availability";
 import { cities, countyForMunicipality, counties, countyName, municipalities, municipalityForPath, municipalityPagePath } from "./geography";
-import { municipalityGuideTitle, onlyListedAreasLabel, spaCountLabel, spaGuideText } from "./guide-copy";
+import { loadingSpas, municipalityGuideTitle, onlyListedAreasLabel, spaCountLabel, spaGuideText } from "./guide-copy";
 import { countyMap } from "./county-map";
 import { coverageRow, listedPoolCountLabel } from "./coverage-list";
 import { areaAverage, sortCoverageAreas, summarizeCoverage, type CoverageSort } from "./coverage-sort";
@@ -179,7 +179,7 @@ export function coverageView(page: NonNullable<ReturnType<typeof coveragePage>>,
       <a class="button" href="${e(countyPath(region?.code, true))}"${map ? ' aria-current="page"' : ""}>${icon("map", 20)}${e(t("map"))}</a>
     </nav>`;
   }
-  if (!catalog) return `${header}${viewSwitch}<p class="empty" role="status">${e(t(failed ? "failed" : "loading"))}</p>
+  if (!catalog) return `${header}${viewSwitch}<p class="empty" role="status">${e(spaDirectory && !failed ? loadingSpas[locale] : t(failed ? "failed" : "loading"))}</p>
     ${failed ? `<button class="button" data-action="retry">${e(t("retry"))}</button>` : ""}`;
 
   const point = countyDirectory && !map && sort === "nearest" ? state.point : undefined;
