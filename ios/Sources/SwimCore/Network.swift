@@ -336,11 +336,17 @@ public struct SwimCommunity: Sendable {
     }
 
     public func ratings() async throws -> [String: PoolRating] {
+        try await ratingSnapshot().values
+    }
+
+    public func ratingSnapshot(revalidate: Bool = false) async throws -> RatingSnapshot {
         struct Summary: Decodable { let ratings: [String: Readable<PoolRating>] }
-        let request = URLRequest(url: root.appendingPathComponent("swim-ratings.php"), timeoutInterval: 9)
+        let request = URLRequest(url: root.appendingPathComponent("swim-ratings.php"),
+                                 cachePolicy: revalidate ? .reloadIgnoringLocalCacheData : .useProtocolCachePolicy,
+                                 timeoutInterval: 9)
         let bytes = try await transport.read(request, maximum: 1_048_576)
-        return try JSONDecoder().decode(Summary.self, from: bytes).ratings.compactMapValues(\.value)
-            .filter { isFacilityID($0.key) && $0.value.valid }
+        let rows = try JSONDecoder().decode(Summary.self, from: bytes).ratings
+        return RatingSnapshot(entries: rows.mapValues(\.value))
     }
 
     public func rate(facility: String, voter: String, stars: Int?) async throws -> PoolRating {
@@ -360,7 +366,7 @@ public struct SwimCommunity: Sendable {
               stars.map({ (1...5).contains($0) }) ?? true else { throw CatalogueError.invalidData }
         let bytes = try await post("swim-ratings.php", payload: Vote(facility: facility, voter: voter, stars: stars))
         let rating = try JSONDecoder().decode(PoolRating.self, from: bytes)
-        guard rating.valid else { throw CatalogueError.invalidData }
+        guard rating.valid, stars.map(rating.canInclude) ?? true else { throw CatalogueError.invalidData }
         return rating
     }
 

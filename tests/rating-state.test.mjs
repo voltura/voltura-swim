@@ -82,3 +82,15 @@ test("a saved vote is still editable in the current tab if its local receipt can
   values.clear();
   assert.equal(myPoolRating(fixtureId), null);
 });
+
+test("rating averages must add up to whole stars even if they fall within the displayed range", async t => {
+  const valid = { count: 11, average: 49 / 11 };
+  const broken = { count: 2, average: 3.25 };
+  const messages = [{ ratings: { good: valid, broken } }, broken, valid];
+  fixture(t, () => messages.shift());
+  const result = await fetchPoolRatings();
+  assert.deepEqual(result.ratings, new Map([["good", valid]]));
+  assert.deepEqual([...result.unavailable], ["broken"]);
+  await assert.rejects(savePoolRating("pool", 4), /rating/i);
+  assert.deepEqual(await savePoolRating("pool", 5), valid);
+});

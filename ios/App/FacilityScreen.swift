@@ -508,18 +508,21 @@ private struct FacilityFacts: View {
 
 private struct RatingSection: View {
     @Environment(SwimState.self) private var state
-    @State private var sending = false
     @State private var feedback: String?
     let facility: Facility
+
+    private var sending: Bool { state.pendingVotes.contains(facility.id) }
 
     var body: some View {
         let t = state.copy
         let vote = state.ownVotes[facility.id] ?? 0
         Section(t("ratePool")) {
-            if let rating = state.ratings[facility.id], rating.count > 0 {
+            switch state.ratingSnapshot.summary(for: facility.id, loading: state.refreshing && state.online) {
+            case .rated(let rating):
                 Text(t("ratingSummary", ["average": t.number(rating.average), "count": t.number(rating.count)]))
-            } else {
-                Text(t("ratingNone")).foregroundStyle(.secondary)
+            case .noVotes: Text(t("ratingNone")).foregroundStyle(.secondary)
+            case .unavailable: Text(t("ratingsUnavailable")).foregroundStyle(.secondary)
+            case .loading: Text(t("ratingsLoading")).foregroundStyle(.secondary)
             }
             HStack(spacing: 0) {
                 ForEach(1...5, id: \.self) { stars in
@@ -544,8 +547,7 @@ private struct RatingSection: View {
 
     private func rate(_ stars: Int?) async {
         guard !sending else { return }
-        sending = true
-        defer { sending = false }
+        feedback = nil
         do {
             try await state.vote(stars, facility: facility.id)
             feedback = state.copy(stars == nil ? "ratingRemoved" : "ratingSaved")

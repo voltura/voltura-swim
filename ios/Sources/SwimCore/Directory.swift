@@ -35,7 +35,15 @@ public struct PoolRating: Codable, Hashable, Sendable {
     public let count: Int
 
     public var valid: Bool {
-        count >= 0 && (count == 0 ? average == 0 : (1...5).contains(average))
+        guard count > 0 else { return count == 0 && average == 0 }
+        let points = average * Double(count)
+        return (1...5).contains(average) && abs(points - points.rounded()) <= 8 * Double.ulpOfOne * Double(count)
+    }
+
+    func canInclude(_ stars: Int) -> Bool {
+        guard count > 0 else { return false }
+        let remainder = (average * Double(count)).rounded() - Double(stars)
+        return (Double(count - 1)...(5 * Double(count - 1))).contains(remainder)
     }
 }
 

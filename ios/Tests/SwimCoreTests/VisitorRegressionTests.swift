@@ -1406,3 +1406,67 @@ extension VisitorRegressionTests {
         XCTAssertEqual(gallery.first?.preview, "https://swim.voltura.se/photos/aminne-bassang-thumb.jpg")
     }
 }
+
+extension VisitorRegressionTests {
+    func testNativeVotesRejectImpossibleResponsesAndRetainValidRounding() async throws {
+        let voter = String(repeating: "a", count: 64)
+        for reply in [#"{"count":0,"average":0}"#, #"{"count":1,"average":1}"#,
+                      #"{"count":3,"average":1.5}"#, #"{"count":2,"average":3.25}"#] {
+            let client = SwimCommunity(transport: .init { _ in (Data(reply.utf8), 200) })
+            do {
+                _ = try await client.rate(facility: "pool", voter: voter, stars: 5)
+                XCTFail("Accepted invalid rating receipt " + reply)
+            } catch CatalogueError.invalidData {}
+        }
+        let rounded = #"{"count":11,"average":4.454545454545454}"#
+        let client = SwimCommunity(transport: .init { _ in (Data(rounded.utf8), 200) })
+        let result = try await client.rate(facility: "pool", voter: voter, stars: 5)
+        XCTAssertEqual(result.average, 49.0 / 11.0, accuracy: 1e-13)
+        let removed = SwimCommunity(transport: .init { _ in (Data(#"{"count":0,"average":0}"#.utf8), 200) })
+        let none = try await removed.rate(facility: "pool", voter: voter, stars: nil)
+        XCTAssertEqual(none.count, 0)
+    }
+}
+
+
+extension VisitorRegressionTests {
+    func testNativeVotesSeparateDamagedRowsMissingRatingsAndOfflineFailure() async throws {
+        let reply = #"{"ratings":{"pool":{"average":4,"count":3},"other":false,"broken":{"average":3.25,"count":2}}}"#
+        let service = SwimCommunity(transport: .init { request in
+            XCTAssertEqual(request.cachePolicy, .reloadIgnoringLocalCacheData)
+            return (Data(reply.utf8), 200)
+        })
+        var snapshot = RatingSnapshot()
+        XCTAssertEqual(snapshot.summary(for: "pool", loading: true), .loading)
+        XCTAssertEqual(snapshot.summary(for: "pool", loading: false), .unavailable)
+        snapshot = try await service.ratingSnapshot(revalidate: true)
+        XCTAssertEqual(snapshot.summary(for: "pool", loading: false), .rated(.init(average: 4, count: 3)))
+        XCTAssertEqual(snapshot.summary(for: "missing", loading: false), .noVotes)
+        XCTAssertEqual(snapshot.summary(for: "other", loading: false), .unavailable)
+        XCTAssertEqual(snapshot.summary(for: "broken", loading: false), .unavailable)
+        snapshot.record(.init(average: 4, count: 1), for: "other")
+        XCTAssertEqual(snapshot.summary(for: "other", loading: false), .rated(.init(average: 4, count: 1)))
+        XCTAssertEqual(snapshot.summary(for: "broken", loading: false), .unavailable)
+    }
+
+    func testNativeVotesAllowEveryPossibleSingleVoteAndIntegerTally() {
+        for count in 1...31 {
+            for points in count...(count * 5) {
+                let rating = PoolRating(average: Double(points) / Double(count), count: count)
+                XCTAssertTrue(rating.valid)
+                for stars in 1...5 {
+                    let others = points - stars
+                    XCTAssertEqual(rating.canInclude(stars), others >= count - 1 && others <= 5 * (count - 1))
+                }
+            }
+        }
+    }
+}
+
+extension VisitorRegressionTests {
+    func testNativeVotesDiscardUnusableReceiptsIndependentlyAndRequireTheVoter() {
+        let saved: Fields = ["pool": 4, "town": 1, "other": 6, "empty": 0, "text": "4", "flag": true, " ": 5]
+        XCTAssertEqual(RatingSnapshot.personalVotes(saved, hasVoter: true), ["pool": 4, "town": 1])
+        XCTAssertTrue(RatingSnapshot.personalVotes(saved, hasVoter: false).isEmpty)
+    }
+}

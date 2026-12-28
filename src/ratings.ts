@@ -24,8 +24,11 @@ export function ratingStorageChange({ key, oldValue }: Pick<StorageEvent, "key" 
 function isRating(value: unknown): value is PoolRating {
   if (!value || typeof value !== "object") return false;
   const { count, average } = value as Partial<PoolRating>;
-  return typeof count === "number" && Number.isSafeInteger(count) && count >= 0 &&
-    typeof average === "number" && (count === 0 ? average === 0 : average >= 1 && average <= 5);
+  if (typeof count !== "number" || !Number.isSafeInteger(count) || count < 0 || typeof average !== "number") return false;
+  if (count === 0) return average === 0;
+  // The endpoint divides an integer star total by the number of votes.
+  const points = average * count;
+  return average >= 1 && average <= 5 && Math.abs(points - Math.round(points)) <= 8 * Number.EPSILON * count;
 }
 
 export async function fetchPoolRatings(revalidate = false) {

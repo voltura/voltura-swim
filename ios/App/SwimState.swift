@@ -113,7 +113,10 @@ final class SwimState {
     private(set) var facilitiesByID = [String: Facility]()
     private(set) var release: String?
     private(set) var revision = 0
-    private(set) var ratings = [String: PoolRating]()
+    private(set) var ratingSnapshot = RatingSnapshot()
+    private var revalidateRatings = false
+    private(set) var pendingVotes = Set<String>()
+    var ratings: [String: PoolRating] { ratingSnapshot.values }
     private(set) var ratingsRevision = 0
     private(set) var ownVotes: [String: Int]
     private(set) var online = false
@@ -137,7 +140,8 @@ final class SwimState {
         community = SwimCommunity(root: root)
         favoriteIDs = defaults.stringArray(forKey: "swim-favorites") ?? []
         preferences = defaults.data(forKey: "swim-preferences").flatMap { try? JSONDecoder().decode(SwimPreferences.self, from: $0) } ?? .init()
-        ownVotes = defaults.dictionary(forKey: "swim-ratings") as? [String: Int] ?? [:]
+        let stored = defaults.dictionary(forKey: "swim-ratings") ?? [:]
+        ownVotes = RatingSnapshot.personalVotes(stored, hasVoter: !stored.isEmpty && (try? VoterKeychain.value(create: false)) != nil)
         content = NativeContent.decode("native-content", as: NativeContent.self) ?? .empty
         geography = NativeContent.decode("geography", as: Geography.self)
     }
@@ -206,12 +210,24 @@ final class SwimState {
             return
         }
         await refreshTranslations()
-        let before = ratingsRevision
-        if let newRatings = try? await community.ratings(), before == ratingsRevision, !Task.isCancelled {
-            if newRatings != ratings {
-                ratings = newRatings
+        await refreshRatings()
+    }
+
+    private func refreshRatings() async {
+        // A vote can finish during the first fetch. Retry with a fresh summary
+        // so the older response neither rolls it back nor hides other venues.
+        for _ in 0..<2 {
+            guard online, !Task.isCancelled else { return }
+            let before = ratingsRevision
+            guard let next = try? await community.ratingSnapshot(revalidate: revalidateRatings),
+                  !Task.isCancelled else { return }
+            if before != ratingsRevision { continue }
+            revalidateRatings = false
+            if next != ratingSnapshot {
+                ratingSnapshot = next
                 ratingsRevision += 1
             }
+            return
         }
     }
 
@@ -279,8 +295,15 @@ final class SwimState {
     }
 
     func vote(_ stars: Int?, facility: String) async throws {
-        let rating = try await community.rate(facility: facility, voter: VoterKeychain.value(), stars: stars)
-        ratings[facility] = rating
+        guard pendingVotes.insert(facility).inserted else { throw CatalogueError.invalidData }
+        defer { pendingVotes.remove(facility) }
+        guard let voter = try VoterKeychain.value(create: stars != nil) else {
+            ownVotes = [:]
+            throw CatalogueError.invalidData
+        }
+        let rating = try await community.rate(facility: facility, voter: voter, stars: stars)
+        ratingSnapshot.record(rating, for: facility)
+        revalidateRatings = true
         ratingsRevision += 1
         ownVotes[facility] = stars
         defaults.set(ownVotes, forKey: "swim-ratings")
@@ -378,7 +401,7 @@ final class SwimLocation: NSObject, CLLocationManagerDelegate {
 }
 
 private enum VoterKeychain {
-    static func value() throws -> String {
+    static func value(create: Bool) throws -> String? {
         let base: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: "se.voltura.swim.rating",
@@ -390,6 +413,7 @@ private enum VoterKeychain {
         let read = SecItemCopyMatching(query as CFDictionary, &found)
         if read == errSecSuccess, let bytes = found as? Data, let value = String(data: bytes, encoding: .utf8) { return value }
         guard read == errSecItemNotFound else { throw CatalogueError.invalidData }
+        guard create else { return nil }
         var bytes = [UInt8](repeating: 0, count: 32)
         guard SecRandomCopyBytes(kSecRandomDefault, bytes.count, &bytes) == errSecSuccess else { throw CatalogueError.invalidData }
         let value = bytes.map { String(format: "%02x", $0) }.joined()
