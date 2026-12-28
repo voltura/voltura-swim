@@ -33,7 +33,7 @@ import { stockholmGuideText } from "./stockholm-50m-translations";
 import { longCourseOfficialLinks, stockholmLongCourseNote, stockholmLongCoursePath } from "./stockholm-long-course";
 import { spaCountyForPath, spaFacilities, spaPagePath, spaRegionIndexPath } from "./spa-guides";
 import { privacyNotice } from "./privacy-copy";
-import { fetchPoolRatings, isRatingChange, myPoolRating, savePoolRating, type PoolRatings } from "./ratings";
+import { fetchPoolRatings, ratingStorageChange, myPoolRating, savePoolRating, type PoolRatings } from "./ratings";
 import { loadCataloguePhrases, localizedPoolLabel, localizedSource } from "./catalogue-localization";
 import { refreshSourceText, toggleSourceOriginal } from "./source-text";
 import { replayTourLabel } from "./tour-menu";
@@ -136,6 +136,7 @@ let locale = pageLanguage();
 let catalogue: Catalog | undefined;
 let fetchingCatalogue = false;
 let ratings: PoolRatings = new Map();
+let unreadableRatings = new Set<string>();
 let ratingsChecked = 0, ratingsLoading = false, ratingsFailed = trialCatalogue;
 const savingRatings = new Set<string>();
 let ratingRevision = 0;
@@ -964,7 +965,8 @@ function findNearbyPools(venue: Facility, point: Point, context: ViewContext) {
 }
 
 function detailMarkup(venue: Facility) {
-  const summary = ratings.get(venue.id) ?? (ratingsChecked ? { count: 0, average: 0 } : undefined);
+  const unreadable = unreadableRatings.has(venue.id);
+  const summary = ratings.get(venue.id) ?? (ratingsChecked && !unreadable ? { count: 0, average: 0 } : undefined);
   const context = ctx();
   const area = selectedArea();
   const facilities = catalogue!.facilities;
@@ -972,7 +974,7 @@ function detailMarkup(venue: Facility) {
   const returnUrl = returnGuide && new URL(returnGuide);
   const back = returnUrl ? pagePath(routedPath(returnUrl.pathname)) + returnUrl.search : pagePath();
   const detail = facilityDetail(venue, facilities, detailTab, context, area, location.hash === "#notices", plannedVisit(), {
-    summary, vote: myPoolRating(venue.id), pending: savingRatings.has(venue.id), unavailable: ratingsFailed,
+    summary, vote: myPoolRating(venue.id), pending: savingRatings.has(venue.id), unavailable: ratingsFailed || unreadable,
   }, back);
   const point = detailMapSection(venue, area)?.location;
   if (!point) return detail;
@@ -1003,7 +1005,8 @@ async function loadRatings() {
   try {
     const updated = await fetchPoolRatings(ratingsNeedRevalidation);
     if (revision !== ratingRevision) return;
-    ratings = updated;
+    ratings = updated.ratings;
+    unreadableRatings = updated.unavailable;
     ratingsChecked = Date.now();
     ratingsNeedRevalidation = false;
     ratingsFailed = false;
@@ -1031,6 +1034,7 @@ async function updateRating(id: string, stars: number | null) {
   try {
     const saved = await savePoolRating(id, stars);
     ratings = new Map(ratings).set(id, saved);
+    unreadableRatings.delete(id);
     ratingsNeedRevalidation = true;
     feedback = stars === null ? "ratingRemoved" : "ratingSaved";
   } catch {
@@ -2613,7 +2617,17 @@ function syncNearbyFavorites() {
 }
 
 window.addEventListener("storage", event => {
-  if (isRatingChange(event.key)) {
+  const changedRating = ratingStorageChange(event);
+  if (changedRating !== undefined) {
+    if (changedRating === null) {
+      ratings = new Map();
+      unreadableRatings.clear();
+    } else {
+      const current = new Map(ratings);
+      current.delete(changedRating);
+      ratings = current;
+      unreadableRatings.delete(changedRating);
+    }
     ++ratingRevision;
     ratingsChecked = 0;
     ratingsNeedRevalidation = true;

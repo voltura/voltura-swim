@@ -5,7 +5,21 @@ const endpoint = "https://voltura.se/swim/swim-ratings.php";
 const voterKey = "voltura-swim-rating-voter";
 const votePrefix = "voltura-swim-rating:";
 const voteKey = (id: string) => votePrefix + id;
-export const isRatingChange = (key: string | null) => key === null || key.startsWith(votePrefix);
+const validVoter = (key: string | null): key is string => key !== null && /^[a-f0-9]{64}$/u.test(key);
+const receipts = new Map<string, { voter: string; stars: number | null }>();
+
+// A missing key means the whole storage area was cleared. A new voter alone
+// does not change totals until the first vote has been acknowledged.
+export function ratingStorageChange({ key, oldValue }: Pick<StorageEvent, "key" | "oldValue">) {
+  if (key === null || key === voterKey && oldValue !== null) {
+    receipts.clear();
+    return null;
+  }
+  if (!key.startsWith(votePrefix)) return;
+  const id = key.slice(votePrefix.length);
+  receipts.delete(id);
+  return id;
+}
 
 function isRating(value: unknown): value is PoolRating {
   if (!value || typeof value !== "object") return false;
@@ -14,26 +28,36 @@ function isRating(value: unknown): value is PoolRating {
     typeof average === "number" && (count === 0 ? average === 0 : average >= 1 && average <= 5);
 }
 
-export async function fetchPoolRatings(revalidate = false): Promise<PoolRatings> {
+export async function fetchPoolRatings(revalidate = false) {
   const response = await fetch(endpoint, { cache: revalidate ? "reload" : "default", signal: AbortSignal.timeout(9000) });
   if (!response.ok) throw new Error("Ratings unavailable");
   const { ratings } = await response.json() as { ratings?: unknown };
   if (!ratings || typeof ratings !== "object" || Array.isArray(ratings)) throw new Error("Invalid ratings");
-  const entries = Object.entries(ratings).filter((entry): entry is [string, PoolRating] => isRating(entry[1]));
-  return new Map(entries);
+  const usable = new Map<string, PoolRating>();
+  const unavailable = new Set<string>();
+  for (const [id, rating] of Object.entries(ratings)) {
+    if (isRating(rating)) usable.set(id, rating);
+    else unavailable.add(id);
+  }
+  return { ratings: usable, unavailable };
 }
 
 export function myPoolRating(id: string) {
   try {
-    const stored = Number(localStorage.getItem(voteKey(id)));
-    if (Number.isInteger(stored) && stored >= 1 && stored <= 5) return stored;
+    const voter = localStorage.getItem(voterKey);
+    if (!validVoter(voter)) return null;
+    const receipt = receipts.get(id);
+    if (receipt?.voter === voter) return receipt.stars;
+    const stored = localStorage.getItem(voteKey(id));
+    if (stored && /^[1-5]$/u.test(stored)) return Number(stored);
   } catch {}
   return null;
 }
 
 export async function savePoolRating(id: string, stars: number | null): Promise<PoolRating> {
   let voter = localStorage.getItem(voterKey);
-  if (!voter || !/^[a-f0-9]{64}$/u.test(voter)) {
+  if (!validVoter(voter)) {
+    if (stars === null) throw new Error("Missing voter for rating removal");
     voter = Array.from(crypto.getRandomValues(new Uint8Array(32)), byte => byte.toString(16).padStart(2, "0")).join("");
     localStorage.setItem(voterKey, voter);
   }
@@ -46,9 +70,22 @@ export async function savePoolRating(id: string, stars: number | null): Promise<
   if (!response.ok) throw new Error("Could not save rating");
   const rating: unknown = await response.json();
   if (!isRating(rating)) throw new Error("Invalid rating response");
+  if (stars !== null) {
+    // All remaining votes must fit between one and five stars.
+    const rest = rating.average * rating.count - stars;
+    const tolerance = 8 * Number.EPSILON * rating.count;
+    if (!rating.count || rest < rating.count - 1 - tolerance || rest > 5 * (rating.count - 1) + tolerance) {
+      throw new Error("Rating response excludes this vote");
+    }
+  }
   try {
+    if (localStorage.getItem(voterKey) !== voter) return rating;
     if (stars === null) localStorage.removeItem(voteKey(id));
     else localStorage.setItem(voteKey(id), String(stars));
-  } catch {}
+    receipts.delete(id);
+  } catch {
+    // The server accepted the vote. Keep it editable when the local quota is full.
+    receipts.set(id, { voter, stars });
+  }
   return rating;
 }

@@ -2722,3 +2722,41 @@ test("country location discards refinement after permission is withdrawn", {
   assert.equal(await page.locator("#suggest-market").getAttribute("aria-disabled"), "false");
 });
 
+
+test("rating feedback distinguishes an unreadable total from no votes and recovers after a vote", async t => {
+  const page = await openPage(t);
+  await page.context().route(ratingsUrl, route => route.request().method() === "GET"
+    ? reply(route, { ratings: { [poolId]: { count: 2, average: "missing" } } })
+    : reply(route, { count: 3, average: 4 }));
+  await page.goto(origin + "/bad/" + poolId + "/");
+  await page.locator(".rating-trigger").click();
+  const summary = page.locator(".rating-summary");
+  await summary.filter({ hasText: /\S/u }).waitFor();
+  assert.match(await summary.textContent(), /unavailable/i);
+  await page.locator('[data-rating="4"]').click();
+  await summary.filter({ hasText: "4/5 · Votes: 3" }).waitFor();
+});
+
+test("rating feedback does not keep an invalidated total when the other tab's refresh fails", async t => {
+  const page = await openPage(t);
+  let available = true;
+  await page.context().route(ratingsUrl, route => available
+    ? reply(route, { ratings: { [poolId]: { count: 1, average: 1 } } })
+    : reply(route, {}, 503));
+  await page.goto(origin + "/bad/" + poolId + "/");
+  await page.locator(".rating-trigger.rated").click();
+  const other = await page.context().newPage();
+  await other.goto(origin + "/manifest.webmanifest");
+  available = false;
+  const refreshed = page.waitForResponse(r => r.url() === ratingsUrl && r.status() === 503);
+  await other.evaluate(id => {
+    localStorage.setItem("voltura-swim-rating-voter", "d".repeat(64));
+    localStorage.setItem("voltura-swim-rating:" + id, "5");
+  }, poolId);
+  await refreshed;
+  await page.locator('[data-rating="5"][aria-pressed=true]').waitFor();
+  await page.waitForLoadState("networkidle");
+  assert.match(await page.locator(".rating-summary").textContent(), /unavailable/i);
+  assert.equal(await page.locator(".rating-trigger.rated").count(), 0);
+});
+
