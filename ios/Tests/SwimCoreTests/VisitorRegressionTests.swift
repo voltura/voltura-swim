@@ -600,3 +600,93 @@ extension VisitorRegressionTests {
         XCTAssertEqual(clock.hours(hall.hours[0], section: hall, on: "2027-05-13")?.count, 1)
     }
 }
+
+extension VisitorRegressionTests {
+    private var currentID: String { "20261228T090000000Z" }
+
+    func testNativeRecoveryRatingRowDamageDoesNotHideOtherVenues() async throws {
+        let reply = #"{"ratings":{"pool":{"average":4,"count":3},"other":{"average":"broken","count":1},"bad":null}}"#
+        let service = SwimCommunity(transport: .init { _ in (Data(reply.utf8), 200) })
+        let ratings = try await service.ratings()
+        XCTAssertEqual(ratings.keys.sorted(), ["pool"])
+        XCTAssertEqual(ratings["pool"]?.average, 4)
+    }
+
+    func testNativeRecoveryUsableStringsSurviveANonTextValue() async throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let reply = #"{"version":1,"locale":"en","texts":{"Trappa":"Stairs","Dusch":false,"Bad":null}}"#
+        let repository = CatalogueRepository(storage: directory, transport: .init { _ in (Data(reply.utf8), 200) })
+        let texts = try await repository.translations(release: currentID, locale: "en")
+        XCTAssertEqual(texts, ["Trappa": "Stairs"])
+    }
+
+    func testNativeRecoveryBlankCopyCannotReplaceTheOriginalOrBlockAnUpdate() async throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let bad = #"{"version":1,"locale":"en","texts":{"Hiss":"Lift","Trappa":"   "}}"#
+        let good = #"{"version":1,"locale":"en","texts":{"Hiss":"Lift","Trappa":"Stairs"}}"#
+        let first = CatalogueRepository(storage: directory, transport: .init { _ in (Data(bad.utf8), 200) })
+        let partial = try await first.translations(release: currentID, locale: "en")
+        XCTAssertNil(partial["Trappa"])
+        let second = CatalogueRepository(storage: directory, transport: .init { _ in (Data(good.utf8), 200) })
+        let repaired = try await second.translations(release: currentID, locale: "en")
+        XCTAssertEqual(repaired["Trappa"], "Stairs")
+    }
+
+    func testNativeRecoveryOfflineCopyKeepsReadableEntriesAfterPartialCorruption() async throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let damaged = #"{"release":"20261228T090000000Z","dictionary":{"version":1,"locale":"en","texts":{"Dusch":"Shower","Trappa":false}}}"#
+        try Data(damaged.utf8).write(to: directory.appendingPathComponent("source-en.json"))
+        let offline = CatalogueRepository(storage: directory, transport: .init { _ in throw URLError(.notConnectedToInternet) })
+        let entries = try await offline.translations(release: currentID, locale: "en")
+        XCTAssertEqual(entries, ["Dusch": "Shower"])
+    }
+
+    func testNativeRecoveryInvalidSavedPublicationCannotBlockNewerData() async throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let pointer: Fields = ["version": 1, "release": currentID, "publishedAt": "not a date", "generatedAt": stamp]
+        let payload = try JSONSerialization.data(withJSONObject: ["pointer": pointer, "bytes": JSONEncoder().encode(readFeed()).base64EncodedString()])
+        try payload.write(to: directory.appendingPathComponent("current-catalogue.json"))
+        let saved = await CatalogueRepository(storage: directory).saved()
+        XCTAssertNil(saved?.release)
+    }
+
+    func testNativeRecoveryLaneSummaryDoesNotRepeatAnOverlappingReport() throws {
+        let sheet = lanes(3, 560, 650)
+        let current = venue([section(["schedules": [sheet, sheet]])])
+        let results = try search(current) { $0.plan = .init(time: clock.today) }
+        XCTAssertEqual(results.first?.laneInfo.map(\.count), [3])
+    }
+
+    func testNativeRecoveryLaneSummaryDoesNotPromiseTwoCountsForOnePool() throws {
+        let current = venue([section(["schedules": [lanes(3, 560, 650), lanes(5, 550, 630), lanes(3, 560, 610)]])])
+        let results = try search(current) { $0.plan = .init(time: clock.today) }
+        XCTAssertEqual(results.first?.laneInfo.count, 0)
+    }
+}
+
+extension VisitorRegressionTests {
+    func testNativeRecoveryOfflineStartupUsesOnlyTheMatchingReleaseWithoutAnyRequests() async throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let good = #"{"version":1,"locale":"en","texts":{"Hiss":"Lift"}}"#
+        let online = CatalogueRepository(storage: directory, transport: .init { _ in (Data(good.utf8), 200) })
+        _ = try await online.translations(release: currentID, locale: "en")
+        let offline = CatalogueRepository(storage: directory, transport: .init { _ in
+            XCTFail("Startup must not issue a request for a stored translation")
+            throw URLError(.notConnectedToInternet)
+        })
+        let current = try await offline.translationSnapshot(release: currentID, locale: "en", cachedOnly: true)
+        XCTAssertEqual(current?.texts["Hiss"], "Lift")
+        XCTAssertTrue(current?.complete == true)
+        let stale = try await offline.translationSnapshot(release: "20261228T093000000Z", locale: "en", cachedOnly: true)
+        XCTAssertNil(stale)
+        let other = try await offline.translationSnapshot(release: currentID, locale: "de", cachedOnly: true)
+        XCTAssertNil(other)
+    }
+}

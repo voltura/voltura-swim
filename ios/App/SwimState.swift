@@ -121,6 +121,7 @@ final class SwimState {
     private(set) var now = Date()
     private var sourceDictionary = [String: String]()
     private var sourceContext: String?
+    private var sourceComplete = false
     var favoriteIDs: [String] {
         didSet { defaults.set(favoriteIDs, forKey: "swim-favorites") }
     }
@@ -166,6 +167,7 @@ final class SwimState {
         didStart = true
         if let saved = await repository.saved() {
             replace(saved)
+            await refreshTranslations(cachedOnly: true)
         } else if let file = NativeContent.resource("catalog.v1"),
                   let bundled = await Task.detached(operation: {
                       (try? Data(contentsOf: file)).flatMap { try? Catalogue.validated($0) }
@@ -225,19 +227,26 @@ final class SwimState {
         revision += 1
     }
 
-    func refreshTranslations() async {
+    func refreshTranslations(cachedOnly: Bool = false) async {
         let locale = copy.localeID
         guard let release, locale != "sv" else {
             sourceDictionary = [:]
             sourceContext = nil
+            sourceComplete = false
             return
         }
         let context = release + "/" + locale
-        if sourceContext == context { return }
-        if let dictionary = try? await repository.translations(release: release, locale: locale),
+        if sourceContext == context && sourceComplete { return }
+        if let snapshot = try? await repository.translationSnapshot(release: release, locale: locale, cachedOnly: cachedOnly),
            release == self.release, locale == copy.localeID, !Task.isCancelled {
-            sourceDictionary = dictionary
+            if sourceContext == context && !snapshot.complete {
+                if sourceComplete { return }
+                sourceDictionary.merge(snapshot.texts) { _, newer in newer }
+            } else {
+                sourceDictionary = snapshot.texts
+            }
             sourceContext = context
+            sourceComplete = snapshot.complete
         }
     }
 

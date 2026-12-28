@@ -215,10 +215,20 @@ public enum SwimDirectory {
             if let plan = filters.plan, let chosen = matches[target.id], chosen.hours.facilityOnly != true {
                 let laneLength = length ?? chosen.hours.poolLength
                 let start = chosen.window.swimFrom
-                laneInfo = datedWindows(target, on: plan.time.date).compactMap { item in
+                // The card identifies a count only by pool length. Keep one
+                // consistent count per length and leave conflicts to the schedules.
+                var conflicts = Set<Double?>()
+                for item in datedWindows(target, on: plan.time.date) {
                     guard item.window.start <= start, start < item.window.end, laneLength == nil || laneLength == item.length,
-                          let count = item.window.publicLanes else { return nil }
-                    return .init(length: item.length, count: count)
+                          let count = item.window.publicLanes, !conflicts.contains(item.length) else { continue }
+                    if let existing = laneInfo.firstIndex(where: { $0.length == item.length }) {
+                        if laneInfo[existing].count != count {
+                            conflicts.insert(item.length)
+                            laneInfo.remove(at: existing)
+                        }
+                    } else {
+                        laneInfo.append(.init(length: item.length, count: count))
+                    }
                 }
             }
             let planned = filters.plan.map {

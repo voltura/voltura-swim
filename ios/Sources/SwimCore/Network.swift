@@ -55,6 +55,13 @@ public struct SwimTransport: Sendable {
     }
 }
 
+// Decode independent dictionary entries separately so that one damaged value
+// cannot make an entire locale or the ratings of unrelated venues unreadable.
+private struct Readable<Value: Decodable>: Decodable {
+    let value: Value?
+    init(from decoder: Decoder) throws { value = try? Value(from: decoder) }
+}
+
 public actor CatalogueRepository {
     public static let production = URL(string: "https://voltura.se/swim/")!
     private let root: URL
@@ -70,6 +77,20 @@ public actor CatalogueRepository {
         let version: Int
         let locale: String
         let texts: [String: String]
+        let complete: Bool
+        private enum CodingKeys: CodingKey { case version, locale, texts }
+
+        init(from decoder: Decoder) throws {
+            let fields = try decoder.container(keyedBy: CodingKeys.self)
+            version = try fields.decode(Int.self, forKey: .version)
+            locale = try fields.decode(String.self, forKey: .locale)
+            let entries = try fields.decode([String: Readable<String>].self, forKey: .texts)
+            texts = entries.compactMapValues(\.value).filter { source, copy in
+                !source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
+                !copy.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            }
+            complete = entries.count == texts.count
+        }
     }
 
     private struct SavedDictionary: Codable {
@@ -89,6 +110,7 @@ public actor CatalogueRepository {
         guard let bytes = try? Data(contentsOf: catalogueFile),
               let saved = try? JSONDecoder().decode(SavedCatalogue.self, from: bytes),
               saved.pointer.version == 1, ReleasePointer.validReleaseID(saved.pointer.release),
+              catalogueTimestamp(saved.pointer.publishedAt) != nil,
               let catalogue = try? Catalogue.validated(saved.bytes, generatedAt: saved.pointer.generatedAt) else { return nil }
         return PublishedCatalogue(catalogue: catalogue, release: saved.pointer.release)
     }
@@ -116,29 +138,47 @@ public actor CatalogueRepository {
     }
 
     public func translations(release: String, locale: String) async throws -> [String: String] {
+        try await translationSnapshot(release: release, locale: locale)?.texts ?? [:]
+    }
+
+    public func translationSnapshot(release: String, locale: String, cachedOnly: Bool = false) async throws
+        -> (texts: [String: String], complete: Bool)? {
         guard ReleasePointer.validReleaseID(release),
-              locale.wholeMatch(of: #/[a-z]{2}(?:-[A-Z]{2})?/#) != nil, locale != "sv" else { return [:] }
+              locale.wholeMatch(of: #/[a-z]{2}(?:-[A-Z]{2})?/#) != nil, locale != "sv" else { return nil }
         let file = directory.appendingPathComponent("source-\(locale).json")
-        if let cached = try? Data(contentsOf: file),
-           let saved = try? JSONDecoder().decode(SavedDictionary.self, from: cached),
-           saved.release == release, saved.dictionary.locale == locale, saved.dictionary.version == 1 {
-            return saved.dictionary.texts
+        func saved() -> SavedDictionary? {
+            guard let data = try? Data(contentsOf: file),
+                  let saved = try? JSONDecoder().decode(SavedDictionary.self, from: data),
+                  saved.dictionary.locale == locale, saved.dictionary.version == 1,
+                  ReleasePointer.validReleaseID(saved.release) else { return nil }
+            return saved
         }
+        let stored = saved()
+        let cached = stored?.release == release ? stored?.dictionary : nil
+        if let cached, cached.complete || cachedOnly { return (cached.texts, cached.complete) }
+        if cachedOnly { return nil }
         let url = releaseURL(release).appendingPathComponent("source-text/\(locale).v1.json")
-        let bytes = try await transport.read(URLRequest(url: url, timeoutInterval: 12), maximum: 8 * 1024 * 1024)
-        let dictionary = try JSONDecoder().decode(SourceDictionary.self, from: bytes)
-        guard dictionary.version == 1, dictionary.locale == locale else { throw CatalogueError.invalidData }
-        try Task.checkCancellation()
-        // The actor can accept another release while the network request
-        // is suspended. Preserve the most recent usable offline dictionary.
-        if let latest = try? Data(contentsOf: file),
-           let saved = try? JSONDecoder().decode(SavedDictionary.self, from: latest),
-           saved.dictionary.locale == locale, saved.dictionary.version == 1,
-           ReleasePointer.validReleaseID(saved.release), saved.release > release {
-            return dictionary.texts
+        let dictionary: SourceDictionary
+        do {
+            let bytes = try await transport.read(URLRequest(url: url, timeoutInterval: 12), maximum: 8 * 1024 * 1024)
+            dictionary = try JSONDecoder().decode(SourceDictionary.self, from: bytes)
+            guard dictionary.version == 1, dictionary.locale == locale else { throw CatalogueError.invalidData }
+        } catch {
+            try Task.checkCancellation()
+            if let cached { return (cached.texts, false) }
+            throw error
         }
-        try? persist(SavedDictionary(release: release, dictionary: dictionary), at: file)
-        return dictionary.texts
+        try Task.checkCancellation()
+        // The actor can accept another release while the network request is suspended.
+        let latest = saved()
+        if let latest, latest.release == release, latest.dictionary.complete { return (latest.dictionary.texts, true) }
+        if !dictionary.complete {
+            return ((cached?.texts ?? [:]).merging(dictionary.texts) { _, value in value }, false)
+        }
+        if (latest?.release ?? "") <= release {
+            try? persist(SavedDictionary(release: release, dictionary: dictionary), at: file)
+        }
+        return (dictionary.texts, true)
     }
 
     private func active() async throws -> ReleasePointer {
@@ -243,10 +283,11 @@ public struct SwimCommunity: Sendable {
     }
 
     public func ratings() async throws -> [String: PoolRating] {
-        struct Summary: Decodable { let ratings: [String: PoolRating] }
+        struct Summary: Decodable { let ratings: [String: Readable<PoolRating>] }
         let request = URLRequest(url: root.appendingPathComponent("swim-ratings.php"), timeoutInterval: 9)
         let bytes = try await transport.read(request, maximum: 1_048_576)
-        return try JSONDecoder().decode(Summary.self, from: bytes).ratings.filter { isFacilityID($0.key) && $0.value.valid }
+        return try JSONDecoder().decode(Summary.self, from: bytes).ratings.compactMapValues(\.value)
+            .filter { isFacilityID($0.key) && $0.value.valid }
     }
 
     public func rate(facility: String, voter: String, stars: Int?) async throws -> PoolRating {
