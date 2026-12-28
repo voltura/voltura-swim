@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { acquireLocation, readLocationFix } from "../src/location.ts";
+import { acquireLocation, readLocationFix, refineLocation } from "../src/location.ts";
 
 const reading = (timestamp = Date.now()) => ({ coords: { latitude: 59.32, longitude: 18.07, accuracy: 10 }, timestamp });
 const denied = { code: 1 };
@@ -86,3 +86,71 @@ test("an explicit denial ends a first location request without another lookup", 
   assert.deepEqual(errors, [denied]);
   assert.equal(attempts.length, 1);
 });
+
+test("an unreadable cached position requests a fresh fix instead of leaving the map pending", () => {
+  for (const bad of [null, {}, { get coords() { throw new Error("No sensor"); } }]) {
+    const attempts = [], fixes = [];
+    acquireLocation({ getCurrentPosition: (...args) => attempts.push(args) },
+      fix => fixes.push(fix), () => assert.fail("Should recover"));
+    attempts[0][0](bad);
+    assert.equal(attempts[1][2].maximumAge, 0);
+    attempts[1][0](reading());
+    assert.equal(fixes.length, 1);
+  }
+  const now = Date.now();
+  assert.equal(readLocationFix(reading(String(now * 1000)), now), undefined);
+});
+
+test("revoked permission beats delayed fixes and pending permission retries", t => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  for (const outcome of ["success", "retry"]) {
+    const attempts = [], fixes = [], errors = [];
+    let state = "prompt";
+    acquireLocation({ getCurrentPosition: (...args) => attempts.push(args) },
+      fix => fixes.push(fix), error => errors.push(error), () => state);
+    if (outcome === "retry") attempts[0][1](denied);
+    state = "denied";
+    attempts[0][0](reading());
+    t.mock.timers.tick(1000);
+    assert.equal(fixes.length, 0);
+    assert.equal(errors.length, 1);
+    assert.equal(attempts.length, 1);
+  }
+});
+
+test("a stale callback cannot bypass the retry limit or displace a fresh location", () => {
+  const attempts = [], fixes = [], errors = [];
+  acquireLocation({ getCurrentPosition: (...args) => attempts.push(args) },
+    fix => fixes.push(fix), error => errors.push(error));
+  attempts[0][1]({ code: 2 });
+  attempts[0][0](reading());
+  attempts[0][1](denied);
+  attempts[1][0]({ ...reading(), coords: { ...reading().coords, latitude: 60 } });
+  assert.equal(attempts.length, 2);
+  assert.deepEqual(errors, []);
+  assert.deepEqual(fixes.map(fix => fix.point), [[60, 18.07]]);
+});
+
+const coarseFix = () => readLocationFix({ ...reading(), coords: { ...reading().coords, accuracy: 80 } });
+
+test("optional position tracking can be inaccessible after a usable initial fix", () => {
+  let finished = 0;
+  refineLocation({ get watchPosition() { throw new Error("Watch unavailable"); } },
+    coarseFix(), () => assert.fail("No watch"), () => finished++);
+  assert.equal(finished, 1);
+});
+
+test("location refinement finishes once when a browser refuses to clear an existing watch", () => {
+  let finished = 0, send, reject;
+  const fixes = [];
+  const stop = refineLocation({
+    watchPosition(next, fail) { send = next; reject = fail; return 0; },
+    clearWatch() { throw new Error("Watch inaccessible"); },
+  }, coarseFix(), fix => fixes.push(fix), () => finished++);
+  reject(denied);
+  send(reading());
+  stop();
+  assert.equal(finished, 1);
+  assert.deepEqual(fixes, []);
+});
+

@@ -33,12 +33,18 @@ const targetAccuracy = 10;
 const refinementDuration = 15_000;
 
 export function readLocationFix(position: GeolocationPosition, now = Date.now()): LocationFix | undefined {
-  const { latitude, longitude, accuracy } = position.coords;
-  // WebKit can supply epoch microseconds instead of milliseconds.
-  const timestamp = position.timestamp >= 1e14 ? position.timestamp / 1_000 : position.timestamp;
-  if (![latitude, longitude, accuracy, timestamp].every(Number.isFinite) || Math.abs(latitude) > 90
-    || Math.abs(longitude) > 180 || accuracy < 0 || timestamp < now - locationRefreshAge - 1_000 || timestamp > now + 5_000) return;
-  return { point: [latitude, longitude], accuracy, timestamp };
+  try {
+    const { coords: { latitude, longitude, accuracy }, timestamp: raw } = position;
+    if (![latitude, longitude, accuracy, raw].every(Number.isFinite) || Math.abs(latitude) > 90
+      || Math.abs(longitude) > 180 || accuracy < 0) return;
+    // WebKit can supply epoch microseconds instead of milliseconds.
+    const timestamp = raw >= 1e14 ? raw / 1_000 : raw;
+    if (timestamp < now - locationRefreshAge - 1_000 || timestamp > now + 5_000) return;
+    return { point: [latitude, longitude], accuracy, timestamp };
+  } catch {
+    // A native position can become unreadable before the callback runs.
+    return undefined;
+  }
 }
 
 export function acquireLocation(geo: Pick<Geolocation, "getCurrentPosition">, received: (fix: LocationFix) => void,
@@ -54,9 +60,14 @@ export function acquireLocation(geo: Pick<Geolocation, "getCurrentPosition">, re
     clearTimeout(retry);
   }
 
+  function denied() {
+    try { return firstFixPermission?.() === "denied"; }
+    catch { return false; }
+  }
+
   function retryOrFail(error?: GeolocationPositionError) {
     if (!active) return;
-    const permissionDenied = () => firstFixPermission?.() === "denied" || stopOnDenial && error?.code === 1;
+    const permissionDenied = () => denied() || stopOnDenial && error?.code === 1;
     if (attempts < maxAttempts && !permissionDenied()) {
       // The first location grant and the device's first usable fix can arrive on separate attempts.
       const delay = attempts > 1 ? 2000 : error?.code === 1 ? 1000 : 0;
@@ -74,18 +85,25 @@ export function acquireLocation(geo: Pick<Geolocation, "getCurrentPosition">, re
   function acquire() {
     if (!active) return;
     const fresh = attempts++ > 0;
+    let settled = false;
     try {
       geo.getCurrentPosition(position => {
-        if (!active) return;
+        if (!active || settled) return;
+        settled = true;
+        if (denied()) { stop(); failed(); return; }
         const fix = readLocationFix(position);
         if (!fix) { retryOrFail(); return; }
         stop();
         received(fix);
-      }, retryOrFail, fresh
+      }, error => {
+        if (!active || settled) return;
+        settled = true;
+        retryOrFail(error);
+      }, fresh
         ? { enableHighAccuracy: true, maximumAge: 0, timeout: 12_000 }
         : { maximumAge: locationRefreshAge, timeout: 8_000 });
     } catch {
-      if (active) { stop(); failed(); }
+      if (active && !settled) { stop(); failed(); }
     }
   }
 
@@ -95,7 +113,7 @@ export function acquireLocation(geo: Pick<Geolocation, "getCurrentPosition">, re
 
 export function refineLocation(geo: Pick<Geolocation, "watchPosition" | "clearWatch">, initial: LocationFix,
   improved: (fix: LocationFix) => void, finished?: () => void) {
-  if (initial.accuracy <= targetAccuracy || typeof geo.watchPosition !== "function") { finished?.(); return; }
+  if (initial.accuracy <= targetAccuracy) { finished?.(); return; }
   let active = true;
   let watch: number | undefined;
   let best = initial;
@@ -104,10 +122,14 @@ export function refineLocation(geo: Pick<Geolocation, "watchPosition" | "clearWa
     if (!active) return;
     active = false;
     globalThis.clearTimeout(timer);
-    if (watch !== undefined) geo.clearWatch(watch);
+    if (watch !== undefined) {
+      try { geo.clearWatch(watch); }
+      catch { /* Permission can disappear while a watch is active. */ }
+    }
     finished?.();
   }
   try {
+    if (typeof geo.watchPosition !== "function") { stop(); return; }
     const id = geo.watchPosition(position => {
       if (!active) return;
       const fix = readLocationFix(position);
@@ -116,7 +138,7 @@ export function refineLocation(geo: Pick<Geolocation, "watchPosition" | "clearWa
       improved(fix);
       if (best.accuracy <= targetAccuracy) stop();
     }, error => {
-      if (error.code === 1) stop();
+      if (error?.code === 1) stop();
     }, { enableHighAccuracy: true, maximumAge: 0, timeout: refinementDuration });
     if (active) watch = id;
     else geo.clearWatch(id);

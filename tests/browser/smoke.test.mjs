@@ -2679,3 +2679,46 @@ test("amenity overflow hands focus to the revealed feature when the row widens",
   await more.waitFor();
   assert.equal(await more.evaluate(n => n === document.activeElement), true);
 });
+
+test("country location releases the button when permission is withdrawn before any position arrives", {
+  skip: !process.env.VITE_SWIM_PUBLISHED_MARKETS,
+}, async t => {
+  const page = await openPage(t);
+  await page.addInitScript(holdLocation);
+  await page.goto(origin + "/?choose=1");
+  await page.locator("#suggest-market").click();
+  await page.waitForFunction(() => window.returnPosition);
+  await page.evaluate(() => window.denyPosition());
+  await page.locator('#suggest-market[aria-disabled=false]').waitFor({ timeout: 2000 });
+  assert.match(await page.locator("#market-status").textContent(), /unavailable/i);
+  await page.evaluate(() => window.returnPosition());
+  await page.waitForLoadState("networkidle");
+  assert.equal(new URL(page.url()).searchParams.get("choose"), "1");
+});
+
+test("country location discards refinement after permission is withdrawn", {
+  skip: !process.env.VITE_SWIM_PUBLISHED_MARKETS,
+}, async t => {
+  const page = await openPage(t);
+  await page.addInitScript(holdLocation);
+  await page.goto(origin + "/?choose=1");
+  await page.evaluate(() => {
+    Geolocation.prototype.getCurrentPosition = success => {
+      success({ coords: { latitude: 59.33, longitude: 18.06, accuracy: 600_000 }, timestamp: Date.now() });
+    };
+    Geolocation.prototype.watchPosition = success => {
+      window.improve = () => success({ coords: { latitude: 59.33, longitude: 18.06, accuracy: 3 }, timestamp: Date.now() });
+      return 4;
+    };
+    Geolocation.prototype.clearWatch = id => { window.stopped = id; };
+  });
+  await page.locator("#suggest-market").click();
+  await page.waitForFunction(() => window.improve);
+  await page.evaluate(() => { window.denyPosition(); window.improve(); });
+  await page.waitForLoadState("networkidle");
+  assert.equal(new URL(page.url()).searchParams.get("choose"), "1");
+  assert.equal(await page.evaluate(() => window.stopped), 4);
+  assert.match(await page.locator("#market-status").textContent(), /unavailable/i);
+  assert.equal(await page.locator("#suggest-market").getAttribute("aria-disabled"), "false");
+});
+

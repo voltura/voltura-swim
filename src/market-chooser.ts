@@ -65,10 +65,21 @@ export function updateMarketLocationStatus(root: HTMLElement, locale: Language, 
 
 export async function locateMarket(signal: AbortSignal): Promise<Market | "failed" | "unavailable"> {
   const geo = browserLocation();
-  if (!geo) return "unavailable";
+  if (!geo || signal.aborted) return "unavailable";
+  const request = new AbortController();
+  const cancel = () => request.abort();
+  signal.addEventListener("abort", cancel, { once: true });
   let permission: PermissionStatus | undefined;
+  const checkPermission = () => {
+    if (permission?.state === "denied") cancel();
+  };
   try {
-    void navigator.permissions?.query({ name: "geolocation" }).then(value => { permission = value; }, () => {});
+    void navigator.permissions?.query({ name: "geolocation" }).then(value => {
+      if (request.signal.aborted) return;
+      permission = value;
+      checkPermission();
+      if (!request.signal.aborted) permission.addEventListener("change", checkPermission, { signal: request.signal });
+    }).catch(() => {});
   } catch {
     // A browser can provide location even without Permissions API support.
   }
@@ -76,16 +87,16 @@ export async function locateMarket(signal: AbortSignal): Promise<Market | "faile
     const [fix, { suggestMarket }] = await Promise.all([
       new Promise<LocationFix | undefined>(resolve => {
         const stop = acquireLocation(geo, resolve, () => resolve(undefined), () => permission?.state);
-        signal.addEventListener("abort", () => { stop(); resolve(undefined); }, { once: true });
+        request.signal.addEventListener("abort", () => { stop(); resolve(undefined); }, { once: true });
       }),
       import("./market-location.ts"),
     ]);
-    if (!fix || signal.aborted || permission?.state === "denied") return "unavailable";
+    if (!fix || request.signal.aborted || permission?.state === "denied") return "unavailable";
     const identify = ({ point: [latitude, longitude], accuracy }: LocationFix) =>
       suggestMarket({ latitude, longitude, accuracy });
     const market = identify(fix);
     if (market) return availableMarkets.includes(market) ? market : "failed";
-    return await new Promise(resolve => {
+    const result = await new Promise<Market | "failed">(resolve => {
       let stop: (() => void) | undefined;
       let found = false;
       stop = refineLocation(geo, fix, improved => {
@@ -96,9 +107,14 @@ export async function locateMarket(signal: AbortSignal): Promise<Market | "faile
         stop?.();
       }, () => resolve("failed"));
       if (found) stop?.();
-      else if (stop) signal.addEventListener("abort", stop, { once: true });
+      else if (stop) request.signal.addEventListener("abort", stop, { once: true });
     });
+    checkPermission();
+    return request.signal.aborted ? "unavailable" : result;
   } catch {
     return "failed";
+  } finally {
+    signal.removeEventListener("abort", cancel);
+    cancel();
   }
 }
