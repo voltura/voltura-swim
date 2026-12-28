@@ -1201,3 +1201,19 @@ test("release turnover limits retries even when every facility index is missing"
   assert.equal(await liveListedPoolCount("se"), undefined);
   assert.equal(reads, 2);
 });
+
+test("conflicting dated booking editions do not certify a closure", () => {
+  const booked = start => ({ ...checker([{ start, end: start + 75, restricted: true, publicBookable: true }]),
+    validFrom: date, validTo: addDays(date, 9) });
+  const f = fixture({ reservationOnly: true, hours: [booked(570), booked(810)] });
+  assert.deepEqual(availability(f, ctx.now, true), { kind: "unconfirmed", today: [] });
+});
+
+test("an unresolved booking day cannot be replaced with tomorrow’s recurring hours", () => {
+  const booking = checker([{ start: 540, end: 810, restricted: true, publicBookable: true }]);
+  const f = fixture({ reservationOnly: true, hours: [booking], exceptions: [{ from: date, to: date, unconfirmed: true }] });
+  assert.deepEqual(availability(f, ctx.now, true), { kind: "unconfirmed", today: [] });
+  const known = addDays(date, 2);
+  f.sections[0].hours.push({ ...booking, label: "New season", validFrom: known, validTo: addDays(known, 7) });
+  assert.equal(availability(f, ctx.now, true).date, known);
+});

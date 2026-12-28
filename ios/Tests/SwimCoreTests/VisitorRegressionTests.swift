@@ -690,3 +690,83 @@ extension VisitorRegressionTests {
         XCTAssertNil(other)
     }
 }
+
+extension VisitorRegressionTests {
+    var currentPeriod: Fields { ["validFrom": date, "validTo": "2027-01-05"] }
+    var oldPeriod: Fields { ["validFrom": "2026-11-01", "validTo": "2026-12-27"] }
+    func exception(_ slots: [Fields]) -> Fields { ["from": date, "to": date, "intervals": slots] }
+
+    func testNativeEditionConflictNeedsIndependentEvidence() throws {
+        let early = programme([slot(480, 780)], currentPeriod)
+        let late = programme([slot(900, 1020)], currentPeriod)
+        let s: PoolSection = try decode(section(["hours": [early, late]]))
+        XCTAssertEqual(clock.availability([s]).kind, .unconfirmed)
+        XCTAssertTrue(clock.availability([s]).today.isEmpty)
+        XCTAssertNil(clock.hours(s.hours[0], section: s, on: date))
+        XCTAssertTrue(clock.plannedWindows(s.hours[0], section: s, plan: .init(time: clock.today)).isEmpty)
+        XCTAssertEqual(try status(["hours": [early, early]]).kind, .open)
+        XCTAssertEqual(try status(["hours": [early, late], "exceptions": [exception([slot(555, 690)])]]).kind, .open)
+        var building = late
+        building["facilityOnly"] = true
+        XCTAssertEqual(try status(["hours": [early, building]]).kind, .open)
+    }
+
+    func testNativeEditionCannotBorrowExpiredCheckOnException() throws {
+        let old = programme([slot(480, 780)], oldPeriod)
+        var current = programme([slot(480, 780)], currentPeriod)
+        current["source"] = source(stale)
+        let s: PoolSection = try decode(section(["hours": [old, current], "exceptions": [exception([slot(580, 820)])]]))
+        XCTAssertEqual(clock.availability([s]).kind, .unconfirmed)
+        XCTAssertTrue(clock.plannedWindows(s.hours[0], section: s, plan: .init(time: clock.today)).isEmpty)
+        XCTAssertNil(clock.hours(s.hours[0], section: s, on: date))
+        XCTAssertEqual(clock.availability([s]).today.map(\.start), [580])
+        XCTAssertEqual(try status(["hours": [old], "exceptions": [exception([slot(580, 820)])]]).kind, .open)
+    }
+
+    func testNativeEditionConflictAtTicketDeskCannotAdmit() throws {
+        let day = programme([slot(480, 780)])
+        let open = entry([slot(490, 720)], currentPeriod)
+        let closed = entry([], currentPeriod)
+        let value = try status(["hours": [day, open, closed]])
+        XCTAssertEqual(value.kind, .unconfirmed)
+        XCTAssertEqual(value.today.map(\.end), [780])
+    }
+
+    func testNativeEditionConflictDoesNotPublishBookingChoices() throws {
+        let publicSlot: Fields = ["restricted": true, "publicBookable": true]
+        let early = programme([slot(480, 780, publicSlot)], currentPeriod)
+        let late = programme([slot(900, 1020, publicSlot)], currentPeriod)
+        let value = try status(["reservationOnly": true, "hours": [early, late]])
+        XCTAssertEqual(value.kind, .unconfirmed)
+        XCTAssertTrue(value.today.isEmpty)
+        XCTAssertNil(value.bookingWindows)
+    }
+
+    func testNativeEditionUnknownBookingDayIsNotATomorrowPromise() throws {
+        let row = programme([slot(480, 780, ["restricted": true, "publicBookable": true])])
+        let unknown: Fields = ["from": date, "to": date, "unconfirmed": true]
+        let value = try status(["hours": [row], "reservationOnly": true, "exceptions": [unknown]])
+        XCTAssertEqual(value.kind, .unconfirmed)
+        XCTAssertNil(value.date)
+    }
+
+    func testNativeEditionPrivateSessionsStayOutOfPublicSummary() throws {
+        let regular: PoolSection = try decode(section(["hours": [programme([slot(480, 780)])]]))
+        let school: PoolSection = try decode(section(["id": "school", "nonPublicAccess": "schoolClubOnly",
+                                                    "hours": [programme([slot(780, 1140)])]]))
+        XCTAssertEqual(clock.availability([regular, school]).today.map(\.end), [780])
+        XCTAssertTrue(clock.availability([school]).today.isEmpty)
+    }
+
+    func testNativeEditionNoBookingForHireOrClubOnlyArea() throws {
+        let row = programme([slot(480, 780, ["restricted": true, "publicBookable": true])])
+        for access in ["schoolClubOnly", "privateHire"] {
+            let value = try status(["nonPublicAccess": access, "reservationOnly": true, "hours": [row]])
+            XCTAssertEqual(value.kind, .unconfirmed)
+            XCTAssertTrue(value.today.isEmpty)
+        }
+        let allowed = try status(["nonPublicAccess": "bookingRequired", "reservationOnly": true, "hours": [row]])
+        XCTAssertEqual(allowed.kind, .booking)
+        XCTAssertEqual(allowed.today.map(\.end), [780])
+    }
+}

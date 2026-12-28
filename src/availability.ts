@@ -399,9 +399,10 @@ function merge(intervals: PublicWindow[]) {
   return merged;
 }
 
-function mayHavePublicHours(group: Hours) {
+function mayHavePublicHours(group: Hours, booking: boolean | undefined) {
   const intervals = group.week.flatMap(day => day ?? []);
-  return group.week.includes(null) || !intervals.length || intervals.some(interval => !interval.restricted);
+  return group.week.includes(null) || !intervals.length ||
+    intervals.some(interval => !interval.restricted || (booking && generallyBookable(interval)));
 }
 
 export function availability(facility: Facility, now: Date, online: boolean, sections = facility.sections,
@@ -548,7 +549,7 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
       // walk-ins, so their entry gate cannot erase a booking window.
       if (!section.reservationOnly && admissionGroups(section, date).some(group =>
         hoursFor(section, group, date) !== null && group.source !== undefined && !fresh(group.source, now))) return true;
-      return groups.some(group => publicHoursFor(section, group, date) === null && mayHavePublicHours(group)
+      return groups.some(group => publicHoursFor(section, group, date) === null && mayHavePublicHours(group, section.reservationOnly)
         && (hoursInPeriod(group, date) || !groups.some(other => hoursInPeriod(other, date) && sameHoursProgramme(group, other))));
     }))) {
     // An unconfirmed today must not mask a confirmed future dated

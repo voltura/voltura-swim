@@ -186,6 +186,26 @@ public struct ScheduleClock: Sendable {
 
     public func hours(_ group: Hours, section: PoolSection, on date: String) -> [Interval]? {
         if section.closure?.applies(on: date) == true { return [] }
+        guard group.validFrom != nil, group.validTo != nil else {
+            return editionHours(group, section: section, on: date)
+        }
+        let current = section.hours.filter { $0.applies(on: date) && sameProgramme(group, $0) }
+        // Outside a season an explicit exception can still apply, but its
+        // evidence belongs to the current edition whenever one exists.
+        if !group.applies(on: date) && !current.isEmpty { return nil }
+        guard let result = editionHours(group, section: section, on: date) else { return nil }
+        for other in current where other != group {
+            guard let alternative = editionHours(other, section: section, on: date),
+                  result.elementsEqual(alternative, by: { a, b in
+                      a.start == b.start && a.end == b.end && (a.restricted == true) == (b.restricted == true)
+                          && a.publicBookable == b.publicBookable && a.ticketSalesClosed == b.ticketSalesClosed
+                          && a.note == b.note
+                  }) else { return nil }
+        }
+        return result
+    }
+
+    private func editionHours(_ group: Hours, section: PoolSection, on date: String) -> [Interval]? {
         guard let weekday = SwimTime.weekday(date), group.week.indices.contains(weekday) else { return nil }
         let overrides = section.exceptions.filter {
             ($0.kind == nil || $0.kind == group.kind) && ($0.label == nil || $0.label == group.label)
@@ -328,13 +348,16 @@ public struct ScheduleClock: Sendable {
         func programmes(_ section: PoolSection) -> [(PoolSection, Hours)] {
             section.hours.filter { $0.kind == .swim && include(section, $0) }.map { (section, $0) }
         }
+        func publiclyAvailable(_ section: PoolSection) -> Bool {
+            section.nonPublicAccess == nil || (section.nonPublicAccess == "bookingRequired" && section.reservationOnly == true)
+        }
         // Display the published water times even when the reception closes earlier.
-        let published = timetable(sections.flatMap(programmes), on: time.date)
+        let published = timetable(sections.filter(publiclyAvailable).flatMap(programmes), on: time.date)
         let unknown = Availability(kind: .unconfirmed, today: published)
         guard online, !upcoming, !sections.isEmpty else { return unknown }
         let eligible = sections.filter { section in
             let needsStatus = section.statusRequired == true || section.outdoorStatusRequired == true
-            return (section.nonPublicAccess == nil || section.reservationOnly == true)
+            return publiclyAvailable(section)
                 && section.sources["hours"]?.isFresh(at: now) == true
                 && (!needsStatus || section.sources["status"]?.isFresh(at: now) == true)
                 && (!(section.outdoorStatusRequired == true && section.statusRequired != true)
@@ -395,7 +418,9 @@ public struct ScheduleClock: Sendable {
                 guard publicHours(group, section: section, on: time.date) == nil else { return false }
                 let intervals = group.week.compactMap { $0 }.joined()
                 let potentiallyPublic = group.week.contains(where: { $0 == nil })
-                    || intervals.isEmpty || intervals.contains { $0.restricted != true }
+                    || intervals.isEmpty || intervals.contains {
+                        $0.restricted != true || (section.reservationOnly == true && $0.generallyBookable)
+                    }
                 return potentiallyPublic && (group.applies(on: time.date) || !groups.contains { other in
                     other.applies(on: time.date) && sameProgramme(group, other)
                 })
@@ -426,6 +451,8 @@ public struct ScheduleClock: Sendable {
     private func sameProgramme(_ left: Hours, _ right: Hours) -> Bool {
         left.validFrom != nil && left.validTo != nil && right.validFrom != nil && right.validTo != nil
             && left.label == right.label && left.kind == right.kind && left.source.url == right.source.url
+            && left.facilityOnly == right.facilityOnly && left.bookingSlots == right.bookingSlots
+            && left.weeklyBookingSlots == right.weeklyBookingSlots
             && left.poolKind == right.poolKind && left.poolLength == right.poolLength && left.poolName == right.poolName
     }
 
