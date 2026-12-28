@@ -153,4 +153,3 @@ test("location refinement finishes once when a browser refuses to clear an exist
   assert.equal(finished, 1);
   assert.deepEqual(fixes, []);
 });
-

@@ -2760,3 +2760,62 @@ test("rating feedback does not keep an invalidated total when the other tab's re
   assert.equal(await page.locator(".rating-trigger.rated").count(), 0);
 });
 
+
+const danishRelease = { skip: !process.env.VITE_SWIM_PUBLISHED_MARKETS?.split(",").includes("dk") };
+async function openDanishGuide(t, path, time = "2026-12-31T23:00:00Z") {
+  const page = await openPage(t);
+  await page.clock.setFixedTime(new Date(time));
+  const seed = JSON.parse(await readFile(new URL("public/pilots/dk/catalog.v1.json", root), "utf8"));
+  const release = seed.generatedAt.replace(/[-:.]/gu, "");
+  await page.route(dataHost + "data/dk/current.v1.json",
+    route => reply(route, { version: 1, release, generatedAt: seed.generatedAt, publishedAt: seed.generatedAt }));
+  await page.route(dataHost + "data/dk/releases/" + release + "/catalog.v1.json", route => reply(route, seed));
+  const response = await page.goto(origin + "/dk/" + path);
+  assert.equal(response.status(), 200);
+  await page.waitForLoadState("networkidle");
+  return page;
+}
+
+test("Danish regions retain links to both parts of the merged region", danishRelease, async t => {
+  const page = await openDanishGuide(t, "da/regions/084/?sort=count&listed=1");
+  const url = new URL(page.url());
+  assert.equal(url.pathname, "/dk/da/regions/086/");
+  assert.equal(url.searchParams.get("sort"), "count");
+  assert.equal(url.searchParams.get("listed"), "1");
+  assert.match(await page.locator("main h1").textContent(), /Region Østdanmark/u);
+  for (const id of ["101", "265"]) assert.equal(await page.locator('.coverage-list a[href$="/municipalities/' + id + '/"]').count(), 1);
+  assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), "https://swim.voltura.se/dk/da/regions/086/");
+});
+
+test("Danish spa bookmarks retain their scope after the region changes", danishRelease, async t => {
+  const page = await openDanishGuide(t, "spas/085/?sort=name");
+  assert.equal(new URL(page.url()).pathname, "/dk/spas/086/");
+  assert.match(await page.locator("main h1").textContent(), /Region Østdanmark/u);
+  assert.equal(await page.locator(".guide-directory .card").count() > 0, true);
+  assert.equal(await page.locator('.spa-header-nav a[href$="/regions/086/"]').count(), 1);
+});
+
+test("Danish directory filters retain regional scope across the January cutover", danishRelease, async t => {
+  const page = await openDanishGuide(t, "?county=085&browseArea=1");
+  assert.equal(new URL(page.url()).searchParams.get("county"), "086");
+  assert.match(await page.locator("#county-value").textContent(), /Region Østdanmark/u);
+  await page.clock.setFixedTime(new Date("2026-12-31T22:59:59Z"));
+  await page.goto(origin + "/dk/?county=085&browseArea=1");
+  await page.locator("#filtered-cards .card").first().waitFor();
+  assert.equal(new URL(page.url()).searchParams.get("county"), "085");
+  assert.match(await page.locator("#county-value").textContent(), /Region Sjælland/u);
+});
+
+
+test("Danish regions update a spa guide kept open across midnight without losing its view", danishRelease, async t => {
+  const page = await openDanishGuide(t, "da/spas/084/?sort=name", "2026-12-31T22:59:59Z");
+  assert.match(await page.locator("main h1").textContent(), /Region Hovedstaden/u);
+  await page.clock.setFixedTime(new Date("2026-12-31T23:00:02Z"));
+  await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+  await page.waitForLoadState("networkidle");
+  assert.equal(new URL(page.url()).pathname, "/dk/da/spas/086/");
+  assert.equal(new URL(page.url()).searchParams.get("sort"), "name");
+  assert.match(await page.locator("main h1").textContent(), /Region Østdanmark/u);
+  assert.equal(await page.locator('.spa-header-nav a[href$="/regions/086/"]').count(), 1);
+  assert.equal(await page.locator(".guide-directory .card").count() > 0, true);
+});

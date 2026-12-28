@@ -214,18 +214,18 @@ const regionalSpaLabels: Partial<Record<Language, string>> = {
   nl: "Spa’s voor dagbezoek per regio", fi: "Päiväkylpylät alueittain", "zh-TW": "按地區瀏覽一日水療",
 };
 
-export function spaGuideArea(county: string, locale: Language, market = activeMarket) {
+export function spaGuideArea(county: string, locale: Language, market = activeMarket, at?: Date) {
   if (!county) {
     const name = localizedMarketName(market, locale);
     return market === "ax" && locale === "en" ? `the ${name}` : name;
   }
-  const name = geographyForMarket(market).regions.find(([code]) => code === county)?.[1] ?? "";
+  const name = geographyForMarket(market, at).regions.find(([code]) => code === county)?.[1] ?? "";
   return market === "se" && locale === "en" ? name.replace(/s? län$/u, " County") : name;
 }
 
-export function spaGuideText(locale: Language, county = "", market = activeMarket) {
+export function spaGuideText(locale: Language, county = "", market = activeMarket, at?: Date) {
   const words = copy[locale];
-  const place = spaGuideArea(county, locale, market);
+  const place = spaGuideArea(county, locale, market, at);
   const title = market !== "se" && !county && locale === "sv" ? `Dagspa ${market === "ax" ? "på" : "i"} ${place}`
     : county || market !== "se" ? words.countySpas.replace("{name}", () => place) : words.nationalSpas;
   return {

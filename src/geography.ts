@@ -1,16 +1,32 @@
 import { geographyForMarket } from "./market-geography.ts";
 import { activeMarket } from "./markets.ts";
 
-const geography = geographyForMarket(activeMarket);
-export const counties = geography.regions.map(([code, name]) => ({ code, name }));
-export const municipalities = geography.municipalities.map(([code, name, region, alias]) => ({ code, name, region, alias }));
-const municipalityRegions = new Map(municipalities.map(({ code, region }) => [code, region]));
+let geography = geographyForMarket(activeMarket);
+const regionsFor = (data: typeof geography) => data.regions.map(([code, name]) => ({ code, name }));
+const townsFor = (data: typeof geography) => data.municipalities.map(([code, name, region, alias]) => ({ code, name, region, alias }));
+export let counties = regionsFor(geography);
+export let municipalities = townsFor(geography);
+let municipalityRegions = new Map(municipalities.map(({ code, region }) => [code, region]));
 const municipalityAliases = new Map(municipalities.map(({ code, alias }) => [code, alias]));
 export const countyForMunicipality = (code: string) => municipalityRegions.get(code) ?? (activeMarket === "se" ? code.slice(0, 2) : "");
 export const municipalityAlias = (code: string) => municipalityAliases.get(code) ?? "";
 export const municipalityNames = new Map(municipalities.map(({ code, name }) => [code, name]));
 const municipalityCodes = new Map(municipalities.map(({ code, name }) => [name, code]));
-const countyNames = new Map(counties.map(({ code, name }) => [code, name]));
+let countyNames = new Map(counties.map(({ code, name }) => [code, name]));
+
+// Denmark's regional merger changes region assignments only. Municipality
+// codes, names and aliases remain valid for tabs opened before the change.
+export function refreshRegions() {
+  if (activeMarket !== "dk") return false;
+  const next = geographyForMarket(activeMarket);
+  if (next === geography) return false;
+  geography = next;
+  counties = regionsFor(next);
+  municipalities = townsFor(next);
+  municipalityRegions = new Map(municipalities.map(({ code, region }) => [code, region]));
+  countyNames = new Map(counties.map(({ code, name }) => [code, name]));
+  return true;
+}
 
 export function municipalityCode(facility: { municipalityCode?: string; municipality: string }) {
   return facility.municipalityCode ?? municipalityCodes.get(facility.municipality) ?? "";

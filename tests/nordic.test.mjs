@@ -1726,3 +1726,51 @@ test("Finnish reviewed admission fills only a missing, matching section and pres
     assert.equal((await refresh(seed)).facilities[0].sections[1].admission, undefined);
   }
 });
+
+async function danishRegionPages(t, at) {
+  const directory = await mkdtemp(join(tmpdir(), "swim-danish-regions-"));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const dist = pathToFileURL(directory + "/");
+  const locations = [];
+  const snapshot = await pilot("dk");
+  snapshot.facilities = snapshot.facilities.filter(facility => facility.sections.some(section => section.spaSource));
+  await publishMarketPages({ dist, template: await readFile(new URL("../index.html", import.meta.url), "utf8"),
+    base: "/", site: "https://swim.voltura.se", revision: "test", catalogue: { facilities: [] }, locations,
+    production: true, now: new Date(at), catalogues: [{ market: "dk", snapshot, pilot: false }] });
+  return { read: path => readFile(new URL(path + "index.html", dist), "utf8"), locations };
+}
+
+test("Danish spa headings use the requested Copenhagen build date for each regional name", async t => {
+  for (const [at, region, name] of [["2026-12-31T22:59Z", "084", "Region Hovedstaden"], ["2026-12-31T23:00Z", "086", "Region Østdanmark"]]) {
+    const { read, locations } = await danishRegionPages(t, at);
+    for (const prefix of ["dk/", "dk/da/"]) {
+      const path = prefix + "spas/" + region + "/";
+      const html = await read(path);
+      assert.ok(html.match(/<h1>(.*)<\/h1>/u)[1].includes(name), path);
+      assert.ok(html.match(/<title>(.*)<\/title>/u)[1].includes(name), path);
+      assert.ok(locations.includes("https://swim.voltura.se/" + path));
+    }
+  }
+});
+
+test("Danish builds keep region and spa links reachable on either side of the Copenhagen change", async t => {
+  for (const [at, inactive, active] of [["2026-12-31T22:59Z", ["086"], ["084", "085"]],
+    ["2026-12-31T23:00Z", ["084", "085"], ["086"]]]) {
+    const { read, locations } = await danishRegionPages(t, at);
+    for (const prefix of ["dk/", "dk/da/"]) for (const kind of ["regions/", "spas/"]) {
+      const index = await read(prefix + kind + (kind === "spas/" ? "regions/" : ""));
+      for (const obsolete of inactive) {
+        const path = prefix + kind + obsolete + "/";
+        const html = await read(path);
+        assert.ok(html.includes('name="robots" content="noindex"'));
+        assert.ok(!locations.includes("https://swim.voltura.se/" + path));
+        assert.ok(!index.includes('href="/' + path + '"'));
+        for (const id of active) {
+          const link = 'href="/' + prefix + kind + id + '/"';
+          assert.ok(index.includes(link));
+          assert.ok(html.includes(link));
+        }
+      }
+    }
+  }
+});

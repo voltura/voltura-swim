@@ -2,7 +2,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { listedPoolCountLabel } from "../src/coverage-list.ts";
 import { facilityPageTitle } from "../src/geography.ts";
 import { municipalityGuideTitle, spaCountLabel, spaGuideText } from "../src/guide-copy.ts";
-import { geographyForMarket } from "../src/market-geography.ts";
+import { alternativeRegionRoutes, geographyForMarket } from "../src/market-geography.ts";
 import { escape as e, href, sectionWebsite } from "../src/html.ts";
 import { languages, translate } from "../src/i18n.ts";
 import { localizedMarketName, marketFlag, markets } from "../src/markets.ts";
@@ -116,11 +116,25 @@ export async function publishMarketPages({ dist, template, base, site, revision,
             link(prefix(locale) + spaPagePath(code), `${name} · ${spaCountLabel(locale, spasByRegion.get(code)?.length ?? 0)}`));
           await page(indexPath, title, `<p>${spaHome}</p>` + list(links), !pilot, title, spaCopy.counties);
           for (const [code] of geo.regions) {
-            const copy = spaGuideText(locale, code, market);
+            const copy = spaGuideText(locale, code, market, now);
             const regionalSpas = spasByRegion.get(code) ?? [];
             await page(spaPagePath(code), copy.title, `<p>${e(copy.intro)}</p><p>${spaHome} · ${spaIndex}</p>` +
               spaList(regionalSpas), !pilot && regionalSpas.length > 0, copy.intro);
           }
+        }
+      }
+      // The visitor's date can cross a regional change between two deployments.
+      // Keep direct links routable without indexing duplicate or future guides.
+      for (const [other, current] of alternativeRegionRoutes(market, now)) {
+        const paths = spas.length ? ["regions/", "spas/"] : ["regions/"];
+        for (const path of paths) {
+          const label = path === "regions/" ? t("browseRegions") : spaCopy.counties;
+          const links = current.map(id => link(prefix(locale) + path + id + "/",
+            geo.regions.find(([code]) => code === id)[1]));
+          await publish({ path: prefix(locale) + path + other + "/", locale, title: label + " · " + marketName,
+            body: list(links), index: false,
+            canonicalPath: prefix(locale) + (current.length === 1 ? path + current[0] + "/"
+              : path === "regions/" ? path : spaRegionIndexPath(market)) });
         }
       }
       await page("map/", `${t("map")} · ${municipalityGuideTitle(locale, marketName)}`, `<p>${home}</p>` + venues);

@@ -3,6 +3,7 @@ import { activeMarket, availableMarkets, isMarket, isMarketChooser, localizedMar
 import { locateMarket, marketChooserView, updateMarketCounts, updateMarketLocationStatus, type MarketLocationStatus } from "./market-chooser";
 import { homeFallback, syncPageMetadata } from "./page-metadata";
 import { catalogueIntro } from "./market-translations";
+import { alternativeRegionRoutes } from "./market-geography";
 import { addDays, lengthFilters, localClock, planDateCount, skippedHour, swimDurations, temperatureFilters, time } from "./availability";
 import { detailedTimetable } from "./status-timetable";
 import { applyPalette, defaultTheme, isTheme, themeIds, themeSwatchStyle, type Theme } from "./appearance";
@@ -14,7 +15,7 @@ import { coveragePage, coveragePath, coverageSortOptions, coverageView, featured
 import { directionDestinations, directions, findFacilities, foldSearchText, initialFilters, radiusOptions, type Filters, type Sort } from "./directory";
 import { directoryRecovery } from "./directory-recovery";
 import { bindFavoriteReorder } from "./favorite-order";
-import { countyForMunicipality, counties, countyName, facilityPageTitle, municipalities, municipalityAlias, municipalityCode, municipalityForPath, municipalityName, municipalityPagePath } from "./geography";
+import { countyForMunicipality, counties, countyName, refreshRegions, facilityPageTitle, municipalities, municipalityAlias, municipalityCode, municipalityForPath, municipalityName, municipalityPagePath } from "./geography";
 import { imageCredits, municipalityGuideTitle, spaCountLabel, spaGuideText } from "./guide-copy";
 import { base, browseAreaParam, escape as e, facilityId, filteredResultsHash, href, httpsUrl, ordinalOptions, pagePath, plannedVisit, poolMapPath, routedPath } from "./html";
 import { icon } from "./icons";
@@ -90,6 +91,35 @@ const root = document.querySelector<HTMLElement>("#app")!;
 const publishedContent = homeFallback ? undefined : root.querySelector<HTMLElement>("[data-published-page]")?.innerHTML;
 const publishedPath = routedPath();
 const publishedLanguage = document.documentElement.lang;
+let regionRoutes = alternativeRegionRoutes(activeMarket);
+function currentRegion(code?: string) {
+  const destinations = code && regionRoutes.get(code);
+  return destinations && destinations.length === 1 ? destinations[0] : code;
+}
+
+function restoreRegionalLink() {
+  if (!regionRoutes.size) return;
+  const url = new URL(location.href);
+  const route = /^(regions|spas)\/(\d+)\/$/u.exec(routedPath());
+  if (route && currentRegion(route[2]) !== route[2]) {
+    url.pathname = pagePath(`${route[1]}/${currentRegion(route[2])}/`);
+  }
+  const county = url.searchParams.get("county");
+  const region = currentRegion(county ?? undefined);
+  if (region && region !== county) url.searchParams.set("county", region);
+  if (url.href !== location.href) history.replaceState(history.state, "", url);
+}
+restoreRegionalLink();
+
+function refreshRegionalGuide() {
+  if (!refreshRegions()) return;
+  regionRoutes = alternativeRegionRoutes(activeMarket);
+  restoreRegionalLink();
+  filters.county = currentRegion(filters.county) ?? "";
+  syncPageLinks();
+  render();
+}
+
 let jumpToFilteredResults = location.hash === filteredResultsHash;
 const dialog = document.querySelector<HTMLDialogElement>("#dialog")!;
 const dark = matchMedia("(prefers-color-scheme: dark)");
@@ -353,7 +383,7 @@ function restoreDirectoryState(): { filters: Filters; sortPreference?: Sort } {
     // Older versions saved Open first even when the user had made no choice.
     const restoredSort = usesDistanceSort(saved.sort) || saved.sort === "name" || saved.sort === "popular"
       || saved.sort === defaultSort && saved.sortExplicit === true ? saved.sort : undefined;
-    const savedCounty = saved.municipality ? countyForMunicipality(saved.municipality) : saved.county;
+    const savedCounty = saved.municipality ? countyForMunicipality(saved.municipality) : currentRegion(saved.county);
     const newArea = defaults.county && (defaults.county !== savedCounty || defaults.municipality !== (saved.municipality ?? ""));
     const browseArea = defaults.county && new URLSearchParams(location.search).get(browseAreaParam) === "1";
     return { filters: newArea || browseArea ? defaults : restoredFilters, sortPreference: restoredSort };
@@ -3255,6 +3285,7 @@ dialog.addEventListener("keydown", event => {
 });
 
 window.addEventListener("popstate", () => {
+  restoreRegionalLink();
   revealMapOnMount = false;
   const previous = selectedFacility;
   selectedFacility = facilityId();
@@ -3405,6 +3436,7 @@ if (!isMarketChooser()) void observeLocationPermission();
 void loadCatalogue(false);
 window.setInterval(() => {
   if (document.visibilityState !== "visible" || isMarketChooser()) return;
+  refreshRegionalGuide();
   if (selectedFacility) {
     if (detailTab === "map" && map) {
       refreshGrantedLocation();
@@ -3428,6 +3460,7 @@ document.addEventListener("visibilitychange", () => {
     stopLocationRefinement?.();
     return;
   }
+  refreshRegionalGuide();
   if (!isMarketChooser()) refreshGrantedLocation();
   void loadCatalogue(false);
 });

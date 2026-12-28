@@ -82,4 +82,3 @@ test("a saved vote is still editable in the current tab if its local receipt can
   values.clear();
   assert.equal(myPoolRating(fixtureId), null);
 });
-
