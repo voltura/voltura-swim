@@ -1,4 +1,4 @@
-import { addDays, fresh, localClock, planDateCount, publicHoursFor, type SwimPlan } from "./availability";
+import { addDays, fresh, localClock, planDateCount, publicHoursFor, type SharedSwimPlan } from "./availability";
 import { findFacilities, foldSearchText, initialFilters, radiusOptions, type DirectoryResult, type Filters, type Point } from "./directory";
 import { countyForMunicipality, municipalities, municipalityCode } from "./geography";
 import { marketInfo } from "./markets";
@@ -6,7 +6,7 @@ import type { Facility } from "./model";
 
 const optionalFilters = { operator: "", environment: "", length: 0, temperature: 0, spa: false, access: "", booking: "" } as const;
 type Recovery =
-  | { kind: "time"; plan: SwimPlan }
+  | { kind: "time"; plan: SharedSwimPlan }
   | { kind: "radius"; radius: number; count: number }
   | { kind: "unconfirmed"; pools: { facility: Facility; sections: DirectoryResult["sections"] }[] }
   | { kind: "coverage"; municipality: string; county: string }
@@ -22,8 +22,7 @@ export function directoryRecovery(facilities: Facility[], filters: Filters, poin
     const today = localClock(now);
     const lastDate = addDays(today.date, planDateCount - 1);
     const reference = filters.plan ?? today;
-    const candidateTime = (date: string, minute: number): SwimPlan => ({ date, minute,
-      ...(filters.plan?.duration && { duration: filters.plan.duration }) });
+    const candidateTime = (date: string, minute: number): SharedSwimPlan => ({ ...filters.plan, date, minute });
     const openings = candidates.flatMap(({ facility, sections, sectionStatuses }) => facility.upcoming ? [] :
       sections.flatMap(section => {
         const status = sectionStatuses.get(section.id);
@@ -70,7 +69,7 @@ export function directoryRecovery(facilities: Facility[], filters: Filters, poin
     });
     if (pools.length) return { kind: "unconfirmed", pools };
   }
-  const query = foldSearchText(filters.query.trim());
+  const query = foldSearchText(filters.query).trim().replace(/\s+/gu, " ");
   if (query || filters.municipality || filters.county) {
     const suffixes = foldSearchText(marketInfo.municipality).split(" / ");
     const namedMunicipality = query && municipalities.find(({ code, name, alias }) => {

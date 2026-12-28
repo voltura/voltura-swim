@@ -64,3 +64,19 @@ test("Klippan keeps the last verified scoped edition during holiday-only outage,
   const expired = read(undefined,first,"2027-01-11");
   assert.ok(!expired.notices.some(n=>n.url===venue.factsUrl));
 });
+
+test("Klippan’s published Ascension Day spelling closes swimming and reception", () => {
+  const section = read(holiday, undefined, day, opening.replace("Trettondag jul 09:00-15:00", "Kristi himmelsfärdsdag stängt"));
+  assert.ok(section.holidays.some(rule => rule.name === "kristi himmelsfärd" && rule.kind === "closed"));
+  for (const group of section.hours) {
+    assert.ok(hoursFor(section, group, "2027-04-29").length);
+    assert.deepEqual(hoursFor(section, group, "2027-05-06"), []);
+    const older = { ...section, holidays: [{ name: "kristi himmelsfärdsdag", kind: "closed" }] };
+    assert.deepEqual(hoursFor(older, group, "2027-05-06"), []);
+  }
+});
+
+test("Klippan’s Ascension Day times can replace a regular Thursday", () => {
+  const section = read(holiday, undefined, day, opening.replace("Trettondag jul 09:00-15:00", "Kristi himmelsfärdsdag 10:00–13:00"));
+  for (const group of section.hours) assert.deepEqual(hoursFor(section, group, "2027-05-06"), [{ start: 600, end: 780 }]);
+});

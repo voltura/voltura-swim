@@ -115,11 +115,18 @@ export function normalizeHolidayRules(rules: readonly unknown[]): HolidayRule[] 
   });
 }
 
+// The older Klippan catalogue uses the full holiday name. Retain the
+// operator's spelling for display, including when reading an offline copy.
+function holidayKey(name: string) {
+  const lower = name.toLowerCase();
+  return lower === "kristi himmelsfärdsdag" ? "kristi himmelsfärd" : lower;
+}
+
 export function upcomingHolidays(rules: HolidayRule[], date: string) {
   const year = Number(date.slice(0, 4));
   return [year, year + 1].flatMap(value => {
     const dates = holidayDates(value);
-    return normalizeHolidayRules(rules).map(rule => ({ ...rule, date: dates[rule.name.toLowerCase()] }))
+    return normalizeHolidayRules(rules).map(rule => ({ ...rule, date: dates[holidayKey(rule.name)] }))
       .filter(rule => rule.date && rule.date >= date);
   }).sort((a, b) => a.date.localeCompare(b.date));
 }
@@ -171,6 +178,23 @@ function replacementHours(rules: DateOverride[], market: Market) {
 
 export function hoursFor(section: Section, hours: Hours, date: string, market: Market = activeMarket): Interval[] | null {
   if (section.closure && noticeApplies(section.closure, date)) return [];
+  const result = editionHours(section, hours, date, market);
+  if (!hours.validFrom || !hours.validTo || result === null || !hoursInPeriod(hours, date)) return result;
+  // Do not select a convenient result from two contradictory current editions.
+  // Importers may also check one edition in isolation.
+  for (const other of section.hours ?? []) {
+    if (other === hours || !hoursInPeriod(other, date) || !sameHoursProgramme(hours, other)) continue;
+    const variant = editionHours(section, other, date, market);
+    if (!variant || variant.length !== result.length || result.some((a, i) => {
+      const b = variant[i];
+      return a.start !== b.start || a.end !== b.end || Boolean(a.restricted) !== Boolean(b.restricted) ||
+        a.ticketSalesClosed !== b.ticketSalesClosed || a.publicBookable !== b.publicBookable || a.note !== b.note;
+    })) return null;
+  }
+  return result;
+}
+
+function editionHours(section: Section, hours: Hours, date: string, market: Market): Interval[] | null {
   const day = weekday(date);
   const published = section.exceptions.filter(override =>
     (!override.kind || override.kind === hours.kind) && (!override.label || override.label === hours.label) && noticeApplies(override, date));
@@ -190,7 +214,7 @@ export function hoursFor(section: Section, hours: Hours, date: string, market: M
     scheduleHolidayDates = holidayDates(year);
     scheduleHolidayYear = year;
   }
-  const rules = normalizeHolidayRules(section.holidays).filter(rule => scheduleHolidayDates[rule.name.toLowerCase()] === date);
+  const rules = normalizeHolidayRules(section.holidays).filter(rule => scheduleHolidayDates[holidayKey(rule.name)] === date);
   if (!exact && rules.some(rule => rule.kind === "closed")) return [];
   const limits = rules.filter(rule => !exact && rule.kind === "cap");
   const latestFloor = Math.max(0, ...limits.flatMap(rule => rule.start ?? []),
@@ -222,18 +246,25 @@ export function generallyBookable(interval: Interval): boolean {
   return interval.restricted === true && interval.publicBookable === true && !interval.ticketSalesClosed;
 }
 
+// A dated exception can be valid outside the ordinary season. Read its
+// hours, but never borrow the timestamp of a superseded edition for it.
+function superseded(section: Section, group: Hours, date: string) {
+  return !hoursInPeriod(group, date) && section.hours.some(other =>
+    hoursInPeriod(other, date) && sameHoursProgramme(group, other));
+}
+
 // An expired or not-yet-active edition of the same ticket office is
 // not an unknown second gate. Keep a gap unknown if no edition applies.
 function admissionGroups(section: Section, date: string) {
   const groups = section.hours.filter(group => group.kind === "entry");
-  return groups.filter(group => hoursInPeriod(group, date) ||
-    !groups.some(other => hoursInPeriod(other, date) && sameHoursProgramme(group, other)));
+  return groups.filter(group => !superseded(section, group, date));
 }
 
 function publicWindowsFor(section: Section, hours: Hours, date: string, now?: Date,
   swimming = hoursFor(section, hours, date)): PublicWindow[] | null {
   if (hours.kind !== "swim" || !swimming?.length) return swimming;
   if (section.nonPublicAccess) return [];
+  if (now && superseded(section, hours, date)) return null;
   const entry = admissionGroups(section, date).map(group => ({
     intervals: hoursFor(section, group, date),
     source: group.source,
@@ -377,7 +408,9 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
   // coverage: its hours are known, so the venue is not "unconfirmed". It
   // still never contributes a walk-in window below, and its status is the
   // separate "booking" kind, never "open" or "opens".
-  const eligible = sections.filter(section => (!section.nonPublicAccess || section.reservationOnly) && fresh(section.sources.hours, now)
+  const publicSection = (section: Section) => !section.nonPublicAccess ||
+    section.nonPublicAccess === "bookingRequired" && section.reservationOnly;
+  const eligible = sections.filter(section => publicSection(section) && fresh(section.sources.hours, now)
     && (!(section.statusRequired || section.outdoorStatusRequired) || fresh(section.sources.status, now))
     && (!(section.outdoorStatusRequired && !section.statusRequired) || fresh(section.sources.directory, now)));
   // A programme contributes walk-in windows only when its own source is
@@ -406,6 +439,7 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
   const bookable = (day: string, included: Section[], checkedAt?: Date, independentlyDated = false) =>
     combineBookings(included.flatMap(section => !section.reservationOnly ? [] : section.hours
     .filter(group => group.kind === "swim" && includeHours(section, group) && fresh(group.source, checkedAt ?? now)
+      && !superseded(section, group, day)
       && (!independentlyDated || group.validFrom !== undefined && group.validFrom > date && hoursInPeriod(group, day)))
     .flatMap(group => timetableHoursFor(section, group, day).filter(generallyBookable)
       .map(interval => {
@@ -429,6 +463,7 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
   // entry-unknown where the gate for that day is unknown.
   const timetable = (day: string, included: Section[], checkedAt?: Date) => merge(included.flatMap(section => section.reservationOnly ? [] : section.hours
     .filter(group => group.kind === "swim" && includeHours(section, group) && fresh(group.source, checkedAt ?? now))
+    .filter(group => !superseded(section, group, day))
     .flatMap(group => (hoursFor(section, group, day) ?? []).filter(interval => !interval.restricted)
       .map(interval => ({ ...interval, ...(entryUnknown(section, day, checkedAt) ? { entryUnknown: true as const } : {}) })))));
   // Verified walk-in windows from explicitly dated evidence only: a swim
@@ -452,7 +487,7 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
   // bookable windows for booking-only sections), not the walk-in
   // intersection: a reception cutoff or an unknown gate must not erase it.
   // It is display evidence and, as before, is not freshness-filtered.
-  const today = combineBookings(sections.flatMap(section => section.hours
+  const today = combineBookings(sections.filter(publicSection).flatMap(section => section.hours
     .filter(group => group.kind === "swim" && includeHours(section, group))
     .flatMap(group => (hoursFor(section, group, date) ?? [])
       .filter(interval => section.reservationOnly ? generallyBookable(interval) : !interval.restricted)
@@ -498,8 +533,8 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
       // when the swim programme itself is fresh: the gate it certifies is
       // not verified (case 4a). Booking-only sections do not admit
       // walk-ins, so their entry gate cannot erase a booking window.
-      if (!section.reservationOnly && section.hours.some(group => group.kind === "entry"
-        && hoursFor(section, group, date) !== null && group.source !== undefined && !fresh(group.source, now))) return true;
+      if (!section.reservationOnly && admissionGroups(section, date).some(group =>
+        hoursFor(section, group, date) !== null && group.source !== undefined && !fresh(group.source, now))) return true;
       return groups.some(group => publicHoursFor(section, group, date) === null && mayHavePublicHours(group)
         && (hoursInPeriod(group, date) || !groups.some(other => hoursInPeriod(other, date) && sameHoursProgramme(group, other))));
     }))) {

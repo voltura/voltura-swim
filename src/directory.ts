@@ -36,6 +36,10 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
   ratings?: PoolRatings, { includeSection, includeOutsideHours = false }: {
     includeSection?: (section: Section) => boolean; includeOutsideHours?: boolean;
   } = {}) {
+  if (filters.plan?.length && !filters.length || filters.plan?.temperature && !filters.temperature) {
+    filters = { ...filters, length: filters.length || filters.plan?.length || 0,
+      temperature: filters.temperature || filters.plan?.temperature || 0 };
+  }
   const query = foldSearchText(filters.query).trim().replace(/\s+/gu, " ");
   const terms = query.split(" ").filter(Boolean);
   const suffix = foldSearchText(marketInfo.municipality).split(" / ").find(name => query.endsWith(" " + name));
@@ -115,7 +119,8 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
     if (plan && !includeOutsideHours) for (const section of sections) {
       if (sectionStatuses.get(section.id)?.kind !== "open") continue;
       const matches = swimMatches(section, plan);
-      matches.sort((a, b) => a.swimFrom - b.swimFrom || b.end - a.end);
+      matches.sort((a, b) => a.swimFrom - b.swimFrom || b.end - a.end
+        || (b.lastEntry ?? b.end) - (a.lastEntry ?? a.end));
       if (matches[0]) planMatches.set(section.id, matches[0]);
     }
     const availableSections = !includeOutsideHours && (filters.open || filters.plan)
@@ -142,9 +147,18 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
     const target = nearestSection ?? availableSections.find(section => section.address) ?? availableSections[0];
     const chosen = planMatches.get(target.id);
     const laneLength = filters.length || chosen?.hours.poolLength;
-    const laneInfo = plan && chosen && !chosen.hours.facilityOnly
-      ? currentWindows(target, { date: plan.date, minute: chosen.swimFrom }).flatMap(({ length, window }) =>
-        (!laneLength || length === laneLength) && window.publicLanes !== null ? [{ length, count: window.publicLanes }] : []) : [];
+    const laneInfo: { length: number | undefined; count: number }[] = [];
+    if (plan && chosen && !chosen.hours.facilityOnly) {
+      // The card identifies a lane count only by length. Avoid duplicates
+      // and leave disagreement to the separately linked schedules.
+      const counts = new Map<number | undefined, number | null>();
+      for (const { length, window } of currentWindows(target, { date: plan.date, minute: chosen.swimFrom })) {
+        if (laneLength && length !== laneLength || window.publicLanes === null) continue;
+        const previous = counts.get(length);
+        counts.set(length, previous === undefined || previous === window.publicLanes ? window.publicLanes : null);
+      }
+      for (const [length, count] of counts) if (count !== null) laneInfo.push({ length, count });
+    }
     return [{ facility, sections: availableSections, sectionStatuses, status, poolSetting: filters.environment, km: closest?.km ?? Infinity,
       showStatusTimetables: !plan && !filters.open && !filters.length && !filters.temperature,
       nearestSection, planned: plan, planMatches, laneInfo,

@@ -2907,7 +2907,7 @@ document.addEventListener("click", event => {
     if (action === "recover-search-time") {
       const { date, minute } = clicked.dataset;
       if (!date || minute === undefined) return;
-      setSwimPlan({ date, minute: Number(minute), duration: filters.plan?.duration }, localClock(new Date()).date);
+      setSwimPlan({ ...filters.plan, date, minute: Number(minute) }, localClock(new Date()).date);
     } else {
       filters.radius = Number(clicked.dataset.radius);
       syncFilters();

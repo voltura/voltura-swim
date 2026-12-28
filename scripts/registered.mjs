@@ -16671,6 +16671,7 @@ function gislavedHolidayName(name) {
     "6 juni": "nationaldagen",
     "nationaldag": "nationaldagen",
     "kristihimmelfärdsdag": "kristi himmelsfärd",
+    "kristi himmelsfärdsdag": "kristi himmelsfärd",
     "pingsafton": "pingstafton",
     "alla helgonsdag": "alla helgons dag",
   };

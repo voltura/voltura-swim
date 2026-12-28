@@ -851,3 +851,82 @@ test("merged admission checks compare instants including offsets", () => {
   assert.match(fees.text(), /9:30/u);
   assert.equal(fees.find("a").length, 1);
 });
+
+test("overlapping revisions of a dated programme cannot offer conflicting visits", () => {
+  const period = { validFrom: date, validTo: addDays(date, 1) };
+  const morning = hours(480, 720, period), afternoon = hours(780, 960, period);
+  for (const entries of [[morning, afternoon], [afternoon, morning]]) {
+    const f = fixture({ hours: entries });
+    assert.equal(hoursFor(f.sections[0], morning, date), null);
+    assert.equal(availability(f, ctx.now, true).kind, "unconfirmed");
+    assert.equal(search(f, { plan: { date, minute: 600 } }).length, 0);
+    assert.equal(detail(f)(".hours-group .is-today .interval").length, 0);
+  }
+  const repeated = fixture({ hours: [morning, { ...morning }] });
+  assert.equal(availability(repeated, ctx.now, true).kind, "open");
+  const corrected = fixture({ hours: [morning, afternoon], exceptions: [{ from: date, to: date, intervals: [{ start: 590, end: 750 }] }] });
+  assert.equal(availability(corrected, ctx.now, true).kind, "open");
+});
+
+test("an exception for a current stale edition cannot borrow last month’s fresh check", () => {
+  const past = hours(540, 780, { validFrom: "2026-11-01", validTo: "2026-11-30" });
+  const active = hours(540, 780, { validFrom: date, validTo: date, source: { ...source, checkedAt: "2026-12-19T10:00Z" } });
+  const f = fixture({ hours: [past, active], exceptions: [{ from: date, to: date, intervals: [{ start: 480, end: 720 }] }] });
+  assert.equal(search(f, { open: true }).length, 0);
+  assert.equal(availability(f, ctx.now, true).kind, "unconfirmed");
+});
+
+test("a private timetable cannot leak into a public area’s today line", () => {
+  const f = fixture({ hours: [hours(540, 690)] });
+  f.sections.push(fixture({ id: "club", nonPublicAccess: "schoolClubOnly", hours: [hours(690, 990)] }).sections[0]);
+  assert.deepEqual(availability(f, ctx.now, true).today, [{ start: 540, end: 690 }]);
+});
+
+test("private hire and school-only controls take precedence over a stale public booking marker", () => {
+  for (const nonPublicAccess of ["privateHire", "schoolClubOnly"]) {
+    const f = fixture({ nonPublicAccess, reservationOnly: true, hours: [checker([{ start: 600, end: 800, restricted: true, publicBookable: true }])] });
+    assert.equal(availability(f, ctx.now, true).kind, "unconfirmed");
+    assert.deepEqual(availability(f, ctx.now, true).today, []);
+  }
+});
+
+test("a selected programme survives a search for the next usable arrival", async () => {
+  const { swimProgrammeKey } = await import("../src/availability.ts");
+  const chosen = hours(720, 840, { label: "Lap" });
+  const f = fixture({ hours: [hours(620, 710, { label: "Play" }), chosen] });
+  const programme = swimProgrammeKey(chosen);
+  assert.deepEqual(recover(f, { plan: { date, minute: 600, programme, duration: 30 } }),
+    { kind: "time", plan: { date, minute: 720, programme, duration: 30 } });
+});
+
+test("municipality recovery normalizes pasted spacing the same way as the directory", () => {
+  const f = { ...fixture(), municipalityCode: "0180" };
+  const query = "Danderyd  \t kommun";
+  assert.deepEqual(recover(f, { query }), recover(f, { query: "Danderyd kommun" }));
+});
+
+test("a duration search keeps a confirmed later cutoff when admission windows overlap", () => {
+  const f = fixture({ hours: [hours(540, 900), { ...checker([{ start: 500, end: 645 }, { start: 590, end: 800 }]),
+    kind: "entry", label: "Tickets" }] });
+  const [match] = search(f, { plan: { date, minute: 600, duration: 60 } });
+  assert.equal(match.status.end, 800);
+  assert.equal(match.planMatches.get("main").lastEntry, 800);
+});
+
+test("public lane information does not repeat the same count from duplicated documents", () => {
+  const f = fixture({ schedules: [lanes(500, 720, 4), lanes(500, 720, 4)] });
+  assert.deepEqual(search(f, { plan: { date, minute: 600 }, length: 25 })[0].laneInfo, [{ length: 25, count: 4 }]);
+});
+
+test("lane counts from overlapping schedules cannot contradict each other on a card", () => {
+  const f = fixture({ schedules: [lanes(500, 720, 4), lanes(540, 690, 2)] });
+  assert.deepEqual(search(f, { plan: { date, minute: 600 }, length: 25 })[0].laneInfo, []);
+});
+
+test("a shared visit honors a selected basin length and minimum temperature", () => {
+  const f = fixture({ pools: [{ name: "Lap", kind: "lap", length: 25, temperature: [27, 28] }] });
+  for (const chosen of [{ length: 50 }, { temperature: 30 }]) {
+    assert.equal(search(f, { plan: { date, minute: 600, ...chosen } }).length, 0);
+  }
+  assert.equal(search(f, { plan: { date, minute: 600, length: 25, temperature: 27 } }).length, 1);
+});
