@@ -207,7 +207,7 @@ public actor CatalogueRepository {
     }
 }
 
-public struct PoolReport: Encodable, Sendable {
+public struct PoolReport: Encodable, Equatable, Sendable {
     public enum Kind: String, Encodable, Sendable { case missing, correction }
     public let type: Kind
     public var name: String
@@ -282,7 +282,48 @@ public struct PoolReport: Encodable, Sendable {
         try values.encode(normalizedDetails.trimmingCharacters(in: .whitespacesAndNewlines), forKey: .details)
         try values.encode(company, forKey: .company)
     }
+}
 
+// Keep the form and the submitted value identical until delivery finishes.
+// Failed attempts resume editing the same draft.
+public struct PoolReportDraft: Sendable {
+    private let original: PoolReport
+    private var value: PoolReport
+    public private(set) var sending = false
+    public private(set) var sent = false
+
+    public init(_ report: PoolReport) {
+        original = report
+        value = report
+    }
+
+    public var report: PoolReport {
+        get { value }
+        set {
+            guard editable, newValue.type == original.type else { return }
+            value = newValue
+            // A correction identifies its venue by name and municipality.
+            if original.type == .correction {
+                value.name = original.name
+                value.municipality = original.municipality
+            }
+        }
+    }
+
+    public var editable: Bool { !sending && !sent }
+    public var hasChanges: Bool { !sent && value != original }
+
+    public mutating func beginSubmission() -> PoolReport? {
+        guard editable && value.valid else { return nil }
+        sending = true
+        return value
+    }
+
+    public mutating func finishSubmission(success: Bool) {
+        guard sending else { return }
+        sent = success
+        sending = false
+    }
 }
 
 public struct SwimCommunity: Sendable {

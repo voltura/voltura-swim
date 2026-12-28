@@ -1080,3 +1080,53 @@ extension VisitorRegressionTests {
         }
     }
 }
+
+extension VisitorRegressionTests {
+    func testNativeReportOnlyShowsSubmittedValuesWhileWaitingAndAfterSuccess() throws {
+        var draft = PoolReportDraft(.init(type: .missing, name: "Pool", municipality: "Stockholm"))
+        draft.report.details = "Check gym hours"
+        let first = try XCTUnwrap(draft.beginSubmission())
+        XCTAssertFalse(draft.editable)
+        XCTAssertNil(draft.beginSubmission())
+        draft.report.details = "This was never submitted"
+        XCTAssertEqual(draft.report, first)
+        draft.finishSubmission(success: false)
+        XCTAssertTrue(draft.editable)
+        XCTAssertTrue(draft.hasChanges)
+        XCTAssertEqual(draft.report.details, "Check gym hours")
+        draft.report.details = "Check pool hours"
+        let retry = try XCTUnwrap(draft.beginSubmission())
+        XCTAssertEqual(retry.details, "Check pool hours")
+        draft.finishSubmission(success: true)
+        XCTAssertFalse(draft.editable)
+        XCTAssertFalse(draft.hasChanges)
+        draft.report.details = "Unsent"
+        XCTAssertEqual(draft.report, retry)
+        XCTAssertNil(draft.beginSubmission())
+    }
+
+    func testNativeCorrectionAlwaysIdentifiesTheSelectedPool() throws {
+        var draft = PoolReportDraft(.init(type: .correction, name: "Selected", municipality: "Stockholm"))
+        draft.report.name = "Other venue"
+        draft.report.municipality = "Uppsala"
+        XCTAssertFalse(draft.hasChanges)
+        XCTAssertNil(draft.beginSubmission())
+        draft.report.details = "The name on the sign has changed"
+        let payload = try XCTUnwrap(draft.beginSubmission())
+        XCTAssertEqual(payload.name, "Selected")
+        XCTAssertEqual(payload.municipality, "Stockholm")
+        XCTAssertEqual(payload.details, "The name on the sign has changed")
+    }
+
+    func testNativeReportDoesNotAskToDiscardRevertedEdits() {
+        var draft = PoolReportDraft(.init(type: .missing, municipality: "Stockholm"))
+        XCTAssertFalse(draft.hasChanges)
+        draft.report.name = "Pool"
+        draft.report.municipality = "Uppsala"
+        XCTAssertTrue(draft.hasChanges)
+        draft.report.name = ""
+        XCTAssertTrue(draft.hasChanges)
+        draft.report.municipality = "Stockholm"
+        XCTAssertFalse(draft.hasChanges)
+    }
+}

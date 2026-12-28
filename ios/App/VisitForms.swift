@@ -176,77 +176,77 @@ struct PlannerScreen: View {
 struct ReportScreen: View {
     @Environment(SwimState.self) private var state
     @Environment(\.dismiss) private var dismiss
-    @State var report: PoolReport
+    @State private var draft: PoolReportDraft
     @State private var response: String?
-    @State private var sending = false
-    @State private var sent = false
     @State private var discard = false
-    @State private var dirty = false
 
-    init(report: PoolReport) { _report = State(initialValue: report) }
+    init(report: PoolReport) { _draft = State(initialValue: PoolReportDraft(report)) }
 
     var body: some View {
         let t = state.copy
+        let report = draft.report
         let correction = report.type == .correction
         NavigationStack {
             Form {
-                TextField(t("reportName"), text: $report.name)
-                    .onChange(of: report.name) { dirty = true }
-                Picker(t("municipality"), selection: $report.municipality) {
-                    Text(t("reportChooseMunicipality")).tag("")
-                    ForEach(state.geography?.municipalities ?? []) { Text($0.name).tag($0.name) }
+                Group {
+                    TextField(t("reportName"), text: $draft.report.name)
+                    Picker(t("municipality"), selection: $draft.report.municipality) {
+                        Text(t("reportChooseMunicipality")).tag("")
+                        ForEach(state.geography?.municipalities ?? []) { Text($0.name).tag($0.name) }
+                    }
                 }
-                .onChange(of: report.municipality) { dirty = true }
-                TextField(t(correction ? "reportCorrectionSource" : "reportWebsite"), text: $report.website)
+                .disabled(correction || !draft.editable)
+                TextField(t(correction ? "reportCorrectionSource" : "reportWebsite"), text: $draft.report.website)
                     .keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
-                    .onChange(of: report.website) { dirty = true }
+                    .disabled(!draft.editable)
                 if !report.validWebsite {
                     Label("https://example.org/…", systemImage: "exclamationmark.triangle")
                         .font(.footnote).foregroundStyle(.secondary)
                 }
-                TextField(t(correction ? "reportCorrectionDetails" : "reportDetails"), text: $report.details, axis: .vertical)
+                TextField(t(correction ? "reportCorrectionDetails" : "reportDetails"), text: $draft.report.details, axis: .vertical)
                     .lineLimit(4...8)
-                    .onChange(of: report.details) { dirty = true }
+                    .disabled(!draft.editable)
                 if correction {
                     Text(t("reportCharactersLeft", ["remaining": t.number(report.remainingCharacters), "limit": t.number(1000)]))
                         .font(.caption).foregroundStyle(.secondary)
                 }
                 if let response { Text(response).accessibilityAddTraits(.updatesFrequently) }
-                Button(sending ? t("reportSending") : t(correction ? "reportSuggestionSend" : "reportSend")) {
-                    Task { await send() }
+                Button(draft.sending ? t("reportSending") : t(correction ? "reportSuggestionSend" : "reportSend")) {
+                    guard let submission = draft.beginSubmission() else { return }
+                    response = nil
+                    Task { await send(submission) }
                 }
-                .disabled(sending || sent || !report.valid)
+                .disabled(!draft.editable || !report.valid)
             }
             .navigationTitle(t(correction ? "reportCorrection" : "reportMissing"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(t(sent ? "done" : "close")) {
-                        if dirty && !sent { discard = true } else { dismiss() }
+                    Button(t(draft.sent ? "done" : "close")) {
+                        if draft.hasChanges { discard = true } else { dismiss() }
                     }
-                    .disabled(sending)
+                    .disabled(draft.sending)
                 }
             }
             .confirmationDialog(t("reportDiscardTitle"), isPresented: $discard, titleVisibility: .visible) {
                 Button(t("reportDiscard"), role: .destructive) { dismiss() }
                 Button(t("reportKeepEditing"), role: .cancel) {}
             } message: { Text(t("reportDiscardBody")) }
-            .interactiveDismissDisabled((dirty && !sent) || sending)
+            .interactiveDismissDisabled(draft.hasChanges || draft.sending)
         }
     }
 
-    private func send() async {
-        guard !sending else { return }
-        sending = true
-        defer { sending = false }
+    private func send(_ report: PoolReport) async {
         do {
             try await state.report(report)
             response = state.copy(report.type == .correction ? "reportSuggestionSent" : "reportSent")
-            sent = true
+            draft.finishSubmission(success: true)
+            return
         } catch CatalogueError.httpStatus(429) {
             response = state.copy("reportRateLimit")
         } catch {
             response = state.copy("reportFailed")
         }
+        draft.finishSubmission(success: false)
     }
 }
