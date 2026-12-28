@@ -37,14 +37,17 @@ test("reviewed translations preserve named classes, numeric facts and supported 
     new Intl.DateTimeFormat("sv", { month: "long", timeZone: "UTC" }).format(Date.UTC(2026, i, 1)));
   function numericFacts(text, language) {
     if (language !== "ja" && language !== "zh-TW") return digits(text);
-    // Keep day and month paired even when their written order changes.
-    const dated = text.replace(/\b(\d{1,2}) (\p{L}+)\b/gu, (phrase, day, month) => {
+    // Compare each calendar fact together. A month name may become a
+    // number, but cannot trade places with a day, a year or a pool length.
+    const dated = text.replace(/\b(?:(\d{1,2}) )?(\p{L}+)(?: (\d{4}))?\b/gu, (phrase, day, month, year) => {
       const index = swedishMonths.indexOf(month);
-      return index === -1 ? phrase : `${index + 1}月${day}日`;
+      if (index === -1 || !(day || year)) return phrase;
+      return (year ? year + "年" : "") + (index + 1) + "月" + (day ? day + "日" : "");
     });
     const dates = [];
-    const other = dated.replace(/(\d{1,2})\s*月\s*(\d{1,2})\s*日/gu, (_, month, day) => {
-      dates.push([Number(month), Number(day)]);
+    const other = dated.replace(/(?:(\d{4})\s*年\s*)?(\d{1,2})\s*月(?:\s*(\d{1,2})\s*日)?/gu, (phrase, year, month, day) => {
+      if (!(day || year)) return phrase;
+      dates.push([year || "", Number(month), day ? Number(day) : null]);
       return " ";
     });
     return { dates, other: digits(other) };
@@ -52,6 +55,10 @@ test("reviewed translations preserve named classes, numeric facts and supported 
   assert.deepEqual(numericFacts("29 december", "ja"), numericFacts("12月29日", "ja"));
   assert.notDeepEqual(numericFacts("29 december", "zh-TW"), numericFacts("11 月 29 日", "zh-TW"));
   assert.notDeepEqual(numericFacts("5 mars", "ja"), numericFacts("5月3日", "ja"));
+  assert.deepEqual(numericFacts("25 m, november 2020", "ja"), numericFacts("25 m · 2020年11月", "ja"));
+  assert.deepEqual(numericFacts("6 juni 2016", "zh-TW"), numericFacts("2016年6月6日", "zh-TW"));
+  assert.notDeepEqual(numericFacts("juni 2016", "ja"), numericFacts("2016年7月", "ja"));
+  assert.notDeepEqual(numericFacts("6 m, juni 2016", "ja"), numericFacts("2016年6月6日", "ja"));
   const normalized = new Map();
   for (const [source, translations] of Object.entries(localized)) {
     assert.ok(source.trim() && Object.keys(translations).length);
