@@ -38,6 +38,12 @@ ICELANDIC_FILES = {
 }
 ENGINE = "small100-3c5af8e+opus-is-37d8c68.3"
 TIME = re.compile(r"(?<!\d)([01]?\d|2[0-3]|24(?=[:.]00))([:.])([0-5]\d)(?!\d)")
+# A pool depth expressed as 12.50 m is a decimal, not an opening time.
+METRIC = re.compile(r"(?<!\d)(\d+)\.(\d+)(?=[ \t-]*(?:m(?:eter|etre|etro)?s?\b|米|公尺|メートル))", re.IGNORECASE)
+DECIMAL = re.compile(r"(?<!\d)(\d+)[.,](\d+)")
+WEB_LINK = re.compile(r"https?://[^\s<>\"]+", re.IGNORECASE)
+EMAIL = re.compile(r"(?<![\w.%+'-])[\w.%+'-]+@[\w-]+(?:\.[\w-]+)+")
+PHONE = re.compile(r"(?<![\d:.])0\d{1,3}[ \u00a0\u202f]*[-–][ \u00a0\u202f]*\d(?:[ \u00a0\u202f]?\d){4,7}(?!\d)")
 # Some untranslated tokens and dictionary annotations survive model decoding.
 # Do not promote them to the next immutable release via the reuse cache.
 MODEL_ARTIFACT = re.compile(
@@ -80,31 +86,60 @@ def number_facts(text):
                    for number in re.findall(r"\d+", text))
 
 
+def measurements(text):
+    text = unicodedata.normalize("NFKC", text)
+    text = METRIC.sub(r"\1,\2", text)
+    # Reordering a start and end can change admission even when every digit
+    # survives. Fractions also need their original leading zeroes.
+    times = [(int(hr), int(minute)) for hr, _, minute in TIME.findall(text)]
+    decimals = Counter(DECIMAL.findall(TIME.sub(" ", text)))
+    return times, decimals
+
+
+def digits(phone):
+    return "".join(char for char in phone if char.isdecimal())
+
+
+def contacts(text):
+    links = [url.rstrip(".,;:!?。！？") for url in WEB_LINK.findall(text)]
+    emails = EMAIL.findall(text) if "@" in text else []
+    phones = PHONE.findall(text)
+    return links, emails, phones
+
+
 def validates(item, copy):
     original = item["text"]
     if not copy.strip() or len(copy) > max(160, len(original) * 4) or MODEL_ARTIFACT.search(copy):
         return False
     if number_facts(copy) != number_facts(original):
         return False
-    expected_times = Counter((int(hr), int(minute)) for hr, _, minute in TIME.findall(original))
-    actual_times = Counter((int(hr), int(minute)) for hr, _, minute in TIME.findall(copy))
-    if expected_times != actual_times:
+    if measurements(original) != measurements(copy):
         return False
     if any(name.casefold() not in copy.casefold() for name in item["names"]):
         return False
-    return all(link in copy for link in re.findall(r"https?://[^\s]+", original))
+    links, emails, phones = contacts(original)
+    new_links, new_emails, new_phones = contacts(copy)
+    return (Counter(links) == Counter(new_links) and Counter(emails) == Counter(new_emails)
+            and Counter(digits(phone) for phone in phones) == Counter(digits(phone) for phone in new_phones))
 
 
 def protect_facts(item, text):
-    terms = [*sorted(set(item["names"]), key=len, reverse=True), *[match[0] for match in
-             re.finditer(r"https?://[^\s]+|" + TIME.pattern, text)]]
+    links, emails, phones = contacts(text)
+    terms = sorted({*item["names"], *links, *emails, *phones, *(match[0] for match in TIME.finditer(text))},
+                   key=len, reverse=True)
     if not terms:
         return text, {}
-    pattern = re.compile("|".join(re.escape(term) for term in dict.fromkeys(terms)), re.IGNORECASE)
+    pattern = re.compile("|".join(re.escape(term) for term in terms), re.IGNORECASE)
     values = {}
 
     def replace(match):
-        token = f"ZXQPLACE{chr(65 + len(values))}ZXQ"
+        # Restoration is case-insensitive, so the token after Z must be
+        # AA. Incrementing a code point eventually reuses A as lowercase a.
+        index, suffix = len(values) + 1, ""
+        while index:
+            index, letter = divmod(index - 1, 26)
+            suffix = chr(ord("A") + letter) + suffix
+        token = f"ZXQPLACE{suffix}ZXQ"
         values[token] = match[0]
         return token
 
