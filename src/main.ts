@@ -1583,6 +1583,8 @@ function renderResults(listPosition = view === "list" ? expandedListPosition() :
     const focusUrl = focused instanceof HTMLAnchorElement ? focused.getAttribute("href") : null;
     const focusDirections = Boolean(focused?.dataset.directions);
     const focusFeatures = focused?.matches(".more-features, [data-pill]");
+    const featureText = focused?.matches("[data-pill]") ? focused.textContent : undefined;
+    const collapsedWhileFocused = favoritesCollapsed && focused?.closest("#favorite-cards");
     const focusFavorite = focused?.matches(".favorite-button");
     const focusGrip = focused?.matches(".favorite-grip");
     const focusOperator = focused?.matches(".operator-filter");
@@ -1640,11 +1642,18 @@ function renderResults(listPosition = view === "list" ? expandedListPosition() :
     if (favoriteList && pinned.length > 1) cancelFavoriteReorder = bindFavoriteReorder(favoriteList, reorderFavorites);
     if (focusFacility) {
       const card = target.querySelector<HTMLElement>(`[data-facility="${focusFacility}"]`);
-      if (card) directoryWindow?.reveal(card);
-      const next = focusGrip ? card?.querySelector<HTMLElement>(".favorite-grip")
+      if (card && card.parentElement === matchingList) directoryWindow?.reveal(card);
+      const featureRow = focusFeatures && card?.querySelector<HTMLElement>(".card-features");
+      if (featureRow) fitFeatures([featureRow]);
+      const feature = featureRow && featureText
+        ? [...featureRow.querySelectorAll<HTMLElement>("[data-pill]:not([hidden])")].find(node => node.textContent === featureText)
+        : undefined;
+      if (feature) feature.tabIndex = -1;
+      const next = collapsedWhileFocused ? target.querySelector<HTMLElement>(".favorites-toggle")
+        : focusGrip ? card?.querySelector<HTMLElement>(".favorite-grip")
         : focusFavorite ? card?.querySelector<HTMLElement>(".favorite-button")
         : focusDirections ? card?.querySelector<HTMLElement>("[data-directions]")
-        : focusFeatures ? card?.querySelector<HTMLElement>(".more-features:not([hidden])")
+        : focusFeatures ? feature ?? card?.querySelector<HTMLElement>(".more-features:not([hidden])")
         : focusOperator ? card?.querySelector<HTMLElement>(".operator-filter")
         : [...(card?.querySelectorAll<HTMLAnchorElement>("a") ?? [])].find(link => link.getAttribute("href") === focusUrl);
       (next ?? card?.querySelector<HTMLElement>("h2 a") ?? directoryFocusTarget())?.focus({ preventScroll: true });
@@ -1773,8 +1782,10 @@ function fitFeatures(rows: HTMLElement[]) {
     const available = row.clientWidth;
     if (row.hasAttribute("data-expanded") || !available || featureWidths.get(row) === available) return [];
     featureWidths.set(row, available);
-    return [{ row, available, pills: [...row.querySelectorAll<HTMLElement>("[data-pill]")],
-      more: row.querySelector<HTMLButtonElement>(".more-features")! }];
+    const more = row.querySelector<HTMLButtonElement>(".more-features")!;
+    const pills = [...row.querySelectorAll<HTMLElement>("[data-pill]")];
+    const transfer = more === document.activeElement ? pills.find(pill => pill.hidden) : undefined;
+    return [{ row, available, pills, more, transfer }];
   });
   // Reveal and measure across the whole batch before writing the final layout.
   for (const { pills, more } of measuredRows) {
@@ -1794,13 +1805,18 @@ function fitFeatures(rows: HTMLElement[]) {
     }
     return visible;
   });
-  for (const [index, { pills, more }] of measuredRows.entries()) {
+  for (const [index, { pills, more, transfer }] of measuredRows.entries()) {
     const hidden = pills.slice(visibleCounts[index]);
+    const hidesFocus = hidden.some(pill => document.activeElement === pill);
     more.hidden = hidden.length === 0;
     for (const pill of hidden) pill.hidden = true;
     if (hidden.length) {
       more.textContent = `+${hidden.length}`;
       more.setAttribute("aria-label", t("moreAmenities", { count: hidden.length }));
+      if (hidesFocus) more.focus({ preventScroll: true });
+    } else if (transfer) {
+      transfer.tabIndex = -1;
+      transfer.focus({ preventScroll: true });
     }
   }
 }
@@ -2660,6 +2676,12 @@ root.addEventListener("keydown", event => {
       closeResultsMenu(menu);
       document.getElementById(menu.dataset.trigger ?? "")?.focus({ preventScroll: true });
     }
+    return;
+  }
+  if (!event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey
+    && ["ArrowUp", "ArrowDown", "Home", "End"].includes(event.key) && openResultsMenu()?.contains(event.target as Node)) {
+    // The only menu item is already selected. Keep navigation keys inside the menu.
+    event.preventDefault();
     return;
   }
   if (event.key !== "ContextMenu" && !(event.shiftKey && event.key === "F10")) return;

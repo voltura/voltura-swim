@@ -2587,3 +2587,95 @@ test("pin drag takes its destination from the release and persists it", async t 
   assert.deepEqual(await page.locator("#favorite-cards > .card").evaluateAll(nodes => nodes.map(n => n.dataset.facility)), expected);
   assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem("voltura-swim-favorites"))), expected);
 });
+
+async function changePinsInAnotherTab(page, key, value) {
+  const other = await page.context().newPage();
+  await other.goto(origin + "/?choose=1");
+  await other.evaluate(([k, v]) => localStorage.setItem(k, JSON.stringify(v)), [key, value]);
+  await other.close();
+}
+
+test("refresh takes focus to the pinned toggle when a second tab collapses pinned cards", async t => {
+  const { page } = await favoritesPage(t);
+  await page.locator("#favorite-cards .favorite-grip").first().focus();
+  await changePinsInAnotherTab(page, "voltura-swim-favorites-collapsed", true);
+  await page.locator("#favorite-cards").waitFor({ state: "hidden" });
+  assert.equal(await page.locator(".favorites-toggle").evaluate(n => n === document.activeElement), true);
+});
+
+async function amenityOverflowPage(t) {
+  const page = await openPage(t, { viewport: { width: 350, height: 650 } });
+  await openDirectory(page);
+  await page.locator("#query").fill(poolName);
+  const more = page.locator(`#filtered-cards [data-facility="${poolId}"] .more-features`);
+  await more.waitFor();
+  await more.focus();
+  return { page, more };
+}
+
+test("refresh preserves the amenity overflow button when features still overflow", async t => {
+  const { page, more } = await amenityOverflowPage(t);
+  await changePinsInAnotherTab(page, "voltura-swim-favorites", ["abborrtrask-utebad"]);
+  await page.locator(".favorites").waitFor();
+  await more.waitFor();
+  assert.equal(await more.evaluate(n => n === document.activeElement), true);
+});
+
+test("refresh preserves the first newly revealed feature in expanded amenities", async t => {
+  const { page, more } = await amenityOverflowPage(t);
+  await more.press("Enter");
+  const target = page.locator("#filtered-cards [data-pill]:focus");
+  const text = await target.innerText();
+  await changePinsInAnotherTab(page, "voltura-swim-favorites", ["abborrtrask-utebad"]);
+  await page.locator(".favorites").waitFor();
+  assert.equal(await target.count(), 1);
+  assert.equal(await target.innerText(), text);
+});
+
+test("paging option keys stay in the open menu instead of scrolling away", async t => {
+  const page = await openPage(t);
+  await openDirectory(page);
+  await page.locator("#more-results-toggle").click();
+  const menu = page.locator("#more-results-menu");
+  await menu.waitFor();
+  const y = await page.evaluate(() => scrollY);
+  await page.keyboard.press("Home");
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+  assert.equal(await menu.isVisible(), true);
+  assert.equal(await page.evaluate(() => scrollY), y);
+});
+
+test("touch paging keeps the first result after Show all visible and focused", async t => {
+  const page = await openPage(t, { ...devices["iPhone 13"] });
+  await openDirectory(page);
+  const cards = page.locator("#filtered-cards > .card");
+  const first = await cards.count();
+  await page.locator("#more-results-toggle").tap();
+  await page.locator('#more-results-menu [role="menuitem"]').tap();
+  const target = cards.nth(first).locator("h2 a");
+  await target.waitFor();
+  assert.equal(await target.evaluate(n => n === document.activeElement), true);
+  assert.equal(await target.evaluate(n => n.getBoundingClientRect().top >= 0 && n.getBoundingClientRect().bottom <= innerHeight), true);
+});
+
+test("amenity overflow hands focus to the revealed feature when the row widens", async t => {
+  const page = await openPage(t, { viewport: { width: 320, height: 660 } });
+  await serveSearchFixture(page, section => {
+    for (const key of Object.keys(section.amenities)) section.amenities[key] = { available: key === "accessible" || key === "divingTower" };
+  });
+  await openDirectory(page);
+  const option = page.locator("#filtered-cards .card-features").first();
+  const more = option.locator(".more-features");
+  await more.waitFor();
+  await more.focus();
+  const id = await more.evaluate(n => n.closest("[data-facility]").dataset.facility);
+  const firstHidden = await option.locator("[data-pill][hidden]").first().textContent();
+  await page.setViewportSize({ width: 1400, height: 900 });
+  const row = page.locator(`#filtered-cards [data-facility="${id}"] .card-features`);
+  await row.locator(".more-features").waitFor({ state: "hidden" });
+  assert.equal(await row.locator("[data-pill]:focus").count(), 1);
+  assert.equal(await row.locator("[data-pill]:focus").textContent(), firstHidden);
+  await page.setViewportSize({ width: 320, height: 660 });
+  await more.waitFor();
+  assert.equal(await more.evaluate(n => n === document.activeElement), true);
+});
