@@ -113,9 +113,25 @@ export async function offlineCatalogue() {
   const legacy = await caches.match(base + "data/catalog.v1.json");
   if (legacy) return { ...await parseCatalogue(legacy), release: "" };
 }
+
+// Begin both lookups while the main module loads. The cached copy is
+// immediately usable even if the pointer is slow or the visitor is offline.
+export function prepareCatalogue() {
+  if (local) return;
+  const cached = offlineCatalogue().catch(() => undefined);
+  const fresh = Promise.all([cached, active()]).then(([saved, release]) => readRelease(saved?.release ?? "", release));
+  // The main module may attach its normal retry handler after a fast failure.
+  void fresh.catch(() => {});
+  return { cached, fresh };
+}
+export type InitialCatalogue = ReturnType<typeof prepareCatalogue>;
+
 export async function liveCatalogue(previous: string) {
   if (local) return parseCatalogue(await get(root + "catalog.v1.json"));
-  let p = await active();
+  return readRelease(previous, await active());
+}
+
+async function readRelease(previous: string, p: Pointer) {
   for (let attempt = 0; attempt < 2; attempt++) {
     if (previous && p.release <= previous) return;
     const download = await downloadCatalogue(releaseUrl(p.release), p, activeMarket, true);

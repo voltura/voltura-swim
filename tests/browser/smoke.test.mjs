@@ -157,6 +157,12 @@ test("a slow main module never exposes the static list before the app starts", a
       style.getPropertyValue("--accent"), document.querySelector('meta[name="theme-color"]').content];
   });
   const held = Promise.withResolvers();
+  const catalogueUrl = dataHost + "data/releases/" + catalogue.release + "/catalog.v1.json";
+  const downloads = [];
+  page.on("request", request => {
+    if (request.url() === catalogueUrl) downloads.push(request.url());
+  });
+  const requested = page.waitForRequest(catalogueUrl);
   let initial;
   await page.route("**/assets/main-*.js", async route => {
     await held.promise;
@@ -167,6 +173,8 @@ test("a slow main module never exposes the static list before the app starts", a
     await page.locator("[data-published-page] li").first().waitFor({ state: "attached" });
     // The old first-paint rule exposed the plain list after 250 ms.
     await page.locator("#swim-start").waitFor();
+    // The data request can proceed while the UI code is still in flight.
+    await requested;
     initial = await palette();
     assert.deepEqual(initial.slice(0, 2), ["forest", "dark"]);
     assert.equal(await page.locator("[data-published-page]").isVisible(), false);
@@ -175,6 +183,7 @@ test("a slow main module never exposes the static list before the app starts", a
   assert.equal(await page.locator("[data-published-page]").count(), 0);
   assert.equal(await page.locator("#swim-start").isVisible(), false);
   assert.deepEqual(await palette(), initial);
+  assert.deepEqual(downloads, [catalogueUrl]);
 });
 
 test("a failed main module leaves the published spa list readable", async t => {
@@ -263,6 +272,45 @@ test("the spa fallback returns on failure and the layout recovers after retry", 
   assert.equal(await page.locator("#main > ul").count(), 0);
 });
 
+test("touch gives feedback before lift and a cancelled press never opens settings", async t => {
+  const page = await openPage(t, { ...devices["iPhone 13"], colorScheme: "dark" });
+  await openDirectory(page);
+  const control = page.locator("header button.settings");
+  const shadow = () => control.evaluate(button => getComputedStyle(button).boxShadow);
+  const before = await shadow();
+  const { x, y, width, height } = await control.boundingBox();
+  const session = await page.context().newCDPSession(page);
+  const point = { x: x + width / 2, y: y + height / 2 };
+  await session.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [point] });
+  assert.notEqual(await shadow(), before);
+  assert.equal(await page.locator("dialog[open]").count(), 0);
+  await session.send("Input.dispatchTouchEvent", { type: "touchCancel", touchPoints: [] });
+  assert.equal(await shadow(), before);
+  assert.equal(await page.locator("dialog[open]").count(), 0);
+  await control.tap();
+  await page.locator("dialog[open] .settings-fields").waitFor();
+  assert.equal(await page.locator("[data-swim-pressed]").count(), 0);
+});
+
+test("a returning visitor can use the cached directory before the live pointer responds", async t => {
+  const page = await openPage(t, { ...devices["iPhone 13"] });
+  await openDirectory(page);
+  const held = Promise.withResolvers();
+  let requests = 0;
+  await page.route(dataHost + "data/current.v1.json", async route => {
+    requests++;
+    await held.promise;
+    await reply(route, catalogue);
+  });
+  try {
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.getByRole("searchbox").fill(poolName);
+    await page.locator("#filtered-cards").getByRole("link", { name: poolName, exact: true }).waitFor();
+    assert.equal(requests, 1);
+    assert.equal(await page.locator("[data-published-page]").count(), 0);
+  } finally { held.resolve(); }
+});
+
 test("a cached catalogue missing the requested venue cannot flash the static page before the fresh release", async t => {
   const page = await openPage(t);
   const old = JSON.parse(await readFile(catalogueFile, "utf8"));
@@ -286,15 +334,28 @@ test("a cached catalogue missing the requested venue cannot flash the static pag
   await page.waitForFunction(() => document.getElementById("catalogue-age")?.textContent);
   await page.locator("#main > ul").first().waitFor();
   first = false;
+  // The pointer can now start before the app module. Check every intervening
+  // frame, including those before the normal loading layout is mounted.
+  await page.addInitScript(() => {
+    window.exposedArticle = false;
+    function inspect() {
+      const article = document.querySelector("[data-published-page] ul, #main > ul");
+      if (article?.getClientRects().length && getComputedStyle(article).visibility === "visible") window.exposedArticle = true;
+      if (!document.querySelector(".detail-tabs")) requestAnimationFrame(inspect);
+    }
+    requestAnimationFrame(inspect);
+  });
   const checking = page.waitForRequest(pointer);
   try {
     await page.reload({ waitUntil: "domcontentloaded" });
     await checking;
+    await page.locator("#main").waitFor();
     assert.equal(await page.locator("#main .empty").count(), 1);
     assert.equal(await page.locator("#main h1").textContent(), poolName);
     assert.equal(await page.locator("#main > ul").count(), 0);
   } finally { held.resolve(); }
   await page.locator(".detail-tabs").waitFor();
+  assert.equal(await page.evaluate(() => window.exposedArticle), false);
 });
 
 test("published Swedish facility details survive an unavailable catalogue and recover on retry", async t => {

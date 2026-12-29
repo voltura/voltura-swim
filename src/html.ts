@@ -29,6 +29,10 @@ export function href(value: string) {
 }
 
 export { base };
+
+export function isArmsCreditsPage() {
+  return location.pathname === base + "arms/credits.html";
+}
 export const swedishPagePath = (path = "") => "sv/" + path;
 export const isSwedishPage = (pathname = globalThis.location?.pathname ?? base) => marketLanguage(marketRoute(pathname).path, marketRoute(pathname).market) === "sv";
 export function routedPath(pathname = location.pathname) {

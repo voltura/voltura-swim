@@ -17,13 +17,13 @@ import { directoryRecovery } from "./directory-recovery";
 import { bindFavoriteReorder } from "./favorite-order";
 import { countyForMunicipality, counties, countyName, refreshRegions, facilityPageTitle, municipalities, municipalityAlias, municipalityCode, municipalityForPath, municipalityName, municipalityPagePath } from "./geography";
 import { imageCredits, loadingSpas, municipalityGuideTitle, spaCountLabel, spaGuideText } from "./guide-copy";
-import { base, browseAreaParam, escape as e, facilityId, filteredResultsHash, href, httpsUrl, ordinalOptions, pagePath, plannedVisit, poolMapPath, routedPath } from "./html";
+import { base, browseAreaParam, escape as e, facilityId, filteredResultsHash, href, httpsUrl, isArmsCreditsPage, ordinalOptions, pagePath, plannedVisit, poolMapPath, routedPath } from "./html";
 import { icon } from "./icons";
 import { languages, resolveLanguage, translate, type Language, type LanguagePreference, type Message } from "./i18n";
 import { acquireLocation, browserLocation, locationRefreshAge, refineLocation, type LocationFix, type Point } from "./location";
 import { updateLocationStatus } from "./location-status";
 import { amenityKeys, normalizeCatalogueTemperatures, type AmenityKey, type Catalog, type Facility } from "./model";
-import { liveCatalogue, offlineCatalogue } from "./live-catalogue";
+import { liveCatalogue, offlineCatalogue, type InitialCatalogue } from "./live-catalogue";
 import { arrivingFromMapLink, rememberMapNavigation, revealMapSurface } from "./map-scroll";
 import type { SwimMap } from "./map";
 import { installMunicipalityHighlight } from "./municipality-map";
@@ -283,7 +283,27 @@ const nearbyCards = typeof IntersectionObserver === "function" ? new Intersectio
   fitFeatures(rows);
 }, { rootMargin: "200px 0px 550px" }) : undefined;
 
-window.addEventListener("pointerdown", () => { document.documentElement.dataset.input = "pointer"; }, { capture: true, passive: true });
+// A tap can turn into a scroll. Show contact immediately, but leave activation
+// to the normal click and clear the feedback when the browser takes over.
+let pressed: { id: number; control: Element } | undefined;
+function releasePress(event?: PointerEvent) {
+  if (!pressed || event && event.pointerId !== pressed.id) return;
+  pressed.control.removeAttribute("data-swim-pressed");
+  pressed = undefined;
+}
+window.addEventListener("pointerdown", event => {
+  document.documentElement.dataset.input = "pointer";
+  if (!event.isPrimary || event.pointerType === "mouse" || event.button !== 0) return;
+  releasePress();
+  const control = event.target instanceof Element && event.target.closest('button, a[href], summary, select, [role="button"]');
+  if (!control || control.matches(':disabled, [aria-disabled="true"]')) return;
+  pressed = { id: event.pointerId, control };
+  control.setAttribute("data-swim-pressed", "");
+}, { capture: true, passive: true });
+window.addEventListener("pointerup", releasePress, true);
+window.addEventListener("pointercancel", releasePress, true);
+window.addEventListener("blur", () => releasePress());
+window.addEventListener("pagehide", () => releasePress());
 window.addEventListener("keydown", event => {
   if (event.key === "Tab" || event.key.startsWith("Arrow")) delete document.documentElement.dataset.input;
 }, { capture: true });
@@ -2249,10 +2269,6 @@ function privacyLink(inSettings = false) {
   return `<button type="button" class="text-button info-link" data-action="privacy" aria-haspopup="dialog">${inSettings ? icon("shield", 18) : ""}${e(privacyNotice[locale].title)}</button>`;
 }
 
-function isArmsCreditsPage() {
-  return location.pathname === base + "arms/credits.html";
-}
-
 function showArmsCredits() {
   modalContent("settings-credits", imageCredits(locale), '<div id="settings-arms-credits"></div>', t("back"));
   dialog.querySelector<HTMLElement>('[data-action="close"]')?.focus({ preventScroll: true });
@@ -3495,7 +3511,7 @@ async function loadSourceCopy() {
   }
 }
 
-async function loadCatalogue(showBusy = true) {
+async function loadCatalogue(showBusy = true, initial?: InitialCatalogue) {
   if (isMarketChooser() || isArmsCreditsPage() || fetchingCatalogue) return;
   fetchingCatalogue = true;
   clearTimeout(retryTimer);
@@ -3515,7 +3531,7 @@ async function loadCatalogue(showBusy = true) {
   }
   try {
     if (!catalogue && !import.meta.env.DEV) {
-      const saved = await offlineCatalogue().catch(() => undefined);
+      const saved = await (initial?.cached ?? offlineCatalogue().catch(() => undefined));
       if (saved) {
         normalizeCatalogueTemperatures(saved.data);
         catalogue = saved.data;
@@ -3529,7 +3545,7 @@ async function loadCatalogue(showBusy = true) {
         if (!loading) renderCatalogueState();
       }
     }
-    const result = await liveCatalogue(release);
+    const result = await (initial?.fresh ?? liveCatalogue(release));
     if (!result) { fetchFailed = false; void loadSourceCopy(); return; }
     const { data } = result;
     const first = !catalogue || loading;
@@ -3576,12 +3592,15 @@ async function loadCatalogue(showBusy = true) {
   }
 }
 
-applySettings();
-render();
-installTooltips();
-installMunicipalityHighlight(root);
-if (!isMarketChooser()) void observeLocationPermission();
-void loadCatalogue(false);
+export function start(initial: InitialCatalogue) {
+  applySettings();
+  render();
+  installTooltips();
+  installMunicipalityHighlight(root);
+  if (!isMarketChooser()) void observeLocationPermission();
+  void loadCatalogue(false, initial);
+}
+
 // A suspended tab can skip many timer ticks. The same catalogue can have
 // different opening status, open-now matches or planning dates on return.
 function refreshClock() {
