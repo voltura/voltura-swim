@@ -286,6 +286,46 @@ function mockStorage(t, methods) {
   t.after(() => old ? Object.defineProperty(globalThis, "caches", old) : Reflect.deleteProperty(globalThis, "caches"));
 }
 
+test("Brotli catalogues use the same validated offline entry and fall back inside the release", async t => {
+  const { liveCatalogue, offlineCatalogue } = await import("../src/live-catalogue.ts");
+  const base = "https://voltura.se/swim/data/";
+  const url = base + "releases/" + release + "/catalog.v1.json";
+  const saved = new Map(), requests = [];
+  mockStorage(t, { match: async key => saved.get(key)?.clone(), keys: async () => [...saved.keys()].map(key => new Request(key)),
+    put: async (key, response) => saved.set(key, response) });
+  let catalogueEncoding = "br", compressed;
+  t.mock.method(globalThis, "fetch", async address => {
+    requests.push(address);
+    if (address === base + "current.v1.json") return Response.json({ ...pointer, catalogueEncoding });
+    if (address === url + ".br") return compressed();
+    return Response.json(snapshot());
+  });
+  const pointerUrl = base + "current.v1.json";
+  for (const [encoding, response, expected] of [
+    ["br", () => Response.json(snapshot()), [pointerUrl, url + ".br"]],
+    ["br", () => new Response(null, { status: 404 }), [pointerUrl, url + ".br", url]],
+    ["br", () => { throw Error("Decoder unavailable"); }, [pointerUrl, url + ".br", url]],
+    ["br", () => new Response("broken"), [pointerUrl, url + ".br", url]],
+    ["br", () => Response.json({ ...snapshot(), market: "fi" }), [pointerUrl, url + ".br", url]],
+    ["br", () => Response.json({ ...snapshot(), generatedAt: "2026-01-03T00:00:00Z" }), [pointerUrl, url + ".br", url]],
+    [undefined, null, [pointerUrl, url]],
+    ["https://example.com/other", null, [pointerUrl, url]],
+  ]) {
+    saved.clear();
+    requests.length = 0;
+    catalogueEncoding = encoding;
+    compressed = response;
+    assert.equal((await liveCatalogue("")).release, release);
+    assert.deepEqual(requests, expected);
+    assert.deepEqual([...saved.keys()], [url]);
+    assert.equal((await offlineCatalogue()).data.facilities[0].id, "pool");
+  }
+  requests.length = 0;
+  catalogueEncoding = "br";
+  assert.equal(await liveCatalogue(release), undefined);
+  assert.deepEqual(requests, [pointerUrl]);
+});
+
 test("the Swedish directory rejects another market's download before updating its cache", async t => {
   const { liveCatalogue } = await import("../src/live-catalogue.ts");
   const puts = [];

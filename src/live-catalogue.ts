@@ -12,7 +12,7 @@ const hostedRoot = (market: Market) => "https://voltura.se/swim/data/" + (market
 const root = activeMarket !== "se" && local ? base + "pilots/" + activeMarket + "/" : import.meta.env.DEV ? base + "data/" :
   hostedRoot(activeMarket);
 const cacheName = "voltura-swim-live-v1:" + base + (activeMarket === "se" ? "" : activeMarket + "/");
-type Pointer = { version: 1; release: string; publishedAt: string; generatedAt: string };
+type Pointer = { version: 1; release: string; publishedAt: string; generatedAt: string; catalogueEncoding?: "br" };
 const releaseDirectory = (root: string, id: string) => root + "releases/" + id + "/";
 const releaseUrl = (id: string) => import.meta.env.DEV ? root : releaseDirectory(root, id);
 const get = (url: string) => fetch(url, { cache: "no-cache", signal: AbortSignal.timeout(12000) });
@@ -71,13 +71,13 @@ async function readStatistics(market: Market, release: Pointer | undefined, retr
   // An absent or damaged index need not hide a valid catalogue at the same pointer.
   const directory = release ? releaseDirectory(hostedRoot(market), release.release)
     : base + (market === "se" ? "data/" : "pilots/" + market + "/");
-  const response = await get(directory + "catalog.v1.json");
-  if (retry && release && response.status === 404) {
+  const download = await downloadCatalogue(directory, release, market, false);
+  if (!download && retry && release) {
     const next = await active(hostedRoot(market));
     if (next.release > release.release) return readStatistics(market, next, false);
   }
-  const { data } = await parseCatalogue(response, release, market);
-  return poolStatistics(data.facilities);
+  if (!download) throw new Error("Unavailable catalogue");
+  return poolStatistics(download.result.data.facilities);
 }
 async function parseCatalogue(response: Response, p?: Pointer, market = activeMarket) {
   if (!response.ok) throw new Error("Unavailable catalogue");
@@ -89,6 +89,22 @@ async function parseCatalogue(response: Response, p?: Pointer, market = activeMa
   applyReviewedAbsences(data.facilities);
   return { data, release: p?.release ?? data.generatedAt };
 }
+
+async function downloadCatalogue(directory: string, release: Pointer | undefined, market: Market, keepResponse: boolean) {
+  const url = directory + "catalog.v1.json";
+  const decode = async (response: Response) => ({
+    response, result: await parseCatalogue(keepResponse ? response.clone() : response, release, market),
+  });
+  // Only try the fixed sibling advertised for this release. A missing, damaged
+  // or undecodable copy must not displace a usable ordinary catalogue.
+  if (release?.catalogueEncoding === "br") {
+    try { return await decode(await get(url + ".br")); }
+    catch { /* Retry the same release through its original URL. */ }
+  }
+  const response = await get(url);
+  if (response.status !== 404) return decode(response);
+}
+
 export async function offlineCatalogue() {
   const storage = await cache();
   const saved = storage && await cachedRelease(storage, root, parseCatalogue).catch(() => undefined);
@@ -102,13 +118,15 @@ export async function liveCatalogue(previous: string) {
   let p = await active();
   for (let attempt = 0; attempt < 2; attempt++) {
     if (previous && p.release <= previous) return;
-    const url = releaseUrl(p.release) + "catalog.v1.json";
-    const response = await get(url);
-    if (response.status === 404 && attempt === 0) {
-      const next = await active();
-      if (next.release !== p.release) { p = next; continue; }
+    const download = await downloadCatalogue(releaseUrl(p.release), p, activeMarket, true);
+    if (!download) {
+      if (attempt === 0) {
+        const next = await active();
+        if (next.release !== p.release) { p = next; continue; }
+      }
+      throw new Error("Unavailable catalogue");
     }
-    const result = await parseCatalogue(response.clone(), p);
+    const { response, result } = download;
     try {
       const storage = await cache();
       if (storage) await saveRelease(storage, root, p.release, response, parseCatalogue);

@@ -3,6 +3,7 @@ import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promis
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
+import { brotliDecompressSync } from "node:zlib";
 import { expired, inspectRelease, nextRelease, publish, publishWithRetry, sftpRequest, verifyHttps } from "../deploy/lenovo-refresh/publish-release.mjs";
 import { verifyHostedMarket } from "../scripts/check-nordic-publication.mjs";
 import { facilityThumbnails } from "../src/photos.ts";
@@ -76,6 +77,18 @@ test("Pages requires the hosted market, venue index, and cache headers to match 
   await assert.rejects(verifyHostedMarket("ax", expected, { staging: true, request: request() }), /inventory differs/u);
   await assert.rejects(verifyHostedMarket("ax", catalogue, { staging: true,
     request: request({}, { "content-type": "text/html" }) }), /unexpected content type/u);
+});
+
+test("the Brotli catalogue must have the right encoding, MIME type and decoded bytes", async () => {
+  const headers = { "access-control-allow-origin": "https://swim.voltura.se", "cache-control": "public, immutable",
+    "content-type": "application/json", "content-encoding": "br" };
+  const expected = Buffer.from('{"version":1}');
+  const verify = (overrides = {}, decoded = expected) => verifyHttps("https://example.test/", "releases/id/catalog.v1.json.br",
+    expected, async () => new Response(decoded, { headers: { ...headers, ...overrides } }), async () => {});
+  await verify();
+  await assert.rejects(verify({ "content-encoding": "gzip" }), /Brotli JSON headers/u);
+  await assert.rejects(verify({ "content-type": "application/octet-stream" }), /Brotli JSON headers/u);
+  await assert.rejects(verify({}, "{}"), /HTTPS content mismatch/u);
 });
 
 test("a newly uploaded dictionary waits, retries a delayed 404, and still requires matching bytes", async () => {
@@ -182,7 +195,8 @@ test("failed uploads retry on a new connection and uncertain activation reconcil
         throw Object.assign(new Error("temporary upload outage"), { code: "PUBLICATION_TRANSPORT" });
       }
       if (mode === "uncertain" && path === "current.v1.json") throw Error("activation uncertain");
-      assert.deepEqual(bytes, files.get(path));
+      if (mode === "unencoded" && path.endsWith(".br")) throw Error("Host has no Brotli rule");
+      assert.deepEqual(bytes, path.endsWith(".br") ? brotliDecompressSync(files.get(path)) : files.get(path));
     },
     async activate(temp) {
       if (mode === "before-rename") throw Error("connection lost before rename");
@@ -213,6 +227,9 @@ test("failed uploads retry on a new connection and uncertain activation reconcil
   await publish(remote, state, candidate);
   const confirmed = (await ledger()).active.release;
   assert.ok(pruned.includes(abandoned));
+  assert.equal((await ledger()).active.catalogueEncoding, "br");
+  const original = "releases/" + confirmed + "/catalog.v1.json";
+  assert.deepEqual(brotliDecompressSync(files.get(original + ".br")), files.get(original));
   assert.deepEqual(await readdir(join(state, "snapshots")), [confirmed]);
   await build();
   mode = "uncertain";
@@ -250,6 +267,14 @@ test("failed uploads retry on a new connection and uncertain activation reconcil
   assert.deepEqual([opened, closed, waits], [2, 2, [15_000]]);
   assert.equal((await ledger()).uploading, undefined);
   assert.equal(JSON.parse(files.get("current.v1.json")).release, (await ledger()).active.release);
+
+  // The host can still serve the ordinary file while the new rule rolls out.
+  mode = "unencoded";
+  await build();
+  await publish(remote, state, candidate);
+  const ordinary = JSON.parse(files.get("current.v1.json"));
+  assert.equal(ordinary.catalogueEncoding, undefined);
+  assert.deepEqual(files.get("releases/" + ordinary.release + "/catalog.v1.json"), catalogue);
 });
 
 test("refresh carries forward eligible confirmed thumbnails when the local index is corrupt or the budget runs out", async t => {
@@ -266,7 +291,7 @@ test("refresh carries forward eligible confirmed thumbnails when the local index
     exists: path => folders.has(path) || files.has(path),
     mkdir: path => folders.add(path),
     put: (path, bytes) => files.set(path, bytes),
-    verify: (path, bytes) => assert.deepEqual(files.get(path), bytes),
+    verify: (path, bytes) => assert.deepEqual(path.endsWith(".br") ? brotliDecompressSync(files.get(path)) : files.get(path), bytes),
     activate: path => files.set("current.v1.json", files.get(path)),
   };
   const [photo] = facilityThumbnails(data.facilities).values();

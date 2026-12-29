@@ -5,6 +5,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { join, posix, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
+import { brotliCompress, constants } from "node:zlib";
 import ssh2 from "ssh2";
 import { isInternationalVenueId, validateMarketCatalogue } from "../../scripts/market-catalogue.mjs";
 import { isCatalogSnapshot } from "../../scripts/catalog-snapshot.mjs";
@@ -13,6 +14,16 @@ import { publishCardThumbnails } from "./card-thumbnails.mjs";
 const releasePattern = /^\d{8}T\d{9}Z$/u;
 const dictionary = /^source-text\/(?:en|da|de|es|fi|fr|is|it|ja|nb|nl|pl|pt-BR|pt-PT|zh-TW)\.v1\.json$/u;
 const required = ["catalog.v1.json", "facility-ids.v1.json"];
+const compressedCatalogue = "catalog.v1.json.br";
+const compress = promisify(brotliCompress);
+
+export function compressCatalogue(bytes) {
+  return compress(bytes, { params: {
+    [constants.BROTLI_PARAM_MODE]: constants.BROTLI_MODE_TEXT,
+    [constants.BROTLI_PARAM_QUALITY]: 9,
+  } });
+}
+
 const transientVerificationErrors = new Set(["EAI_AGAIN", "ECONNRESET", "ECONNREFUSED", "ETIMEDOUT", "UND_ERR_CONNECT_TIMEOUT", "UND_ERR_SOCKET"]);
 const transportError = (message, cause, retryAfter = 0) =>
   Object.assign(new Error(message, { cause }), { code: "PUBLICATION_TRANSPORT", retryAfter });
@@ -66,6 +77,12 @@ export async function verifyHttps(url, name, bytes, request = fetch, wait = slee
       await response.body?.cancel();
       throw new Error(`HTTPS headers for ${address}: HTTP ${response.status}, allow-origin=${origin}, cache-control=${cache}`);
     }
+    if (name.endsWith(".br") && (response.headers.get("content-encoding") !== "br" ||
+        !/^application\/json(?:;|$)/iu.test(response.headers.get("content-type") ?? ""))) {
+      await response.body?.cancel();
+      throw new Error("Missing Brotli JSON headers for " + address);
+    }
+    // Fetch decodes Content-Encoding. Verify both representations against the original JSON.
     return { response, actual: Buffer.from(await response.arrayBuffer()) };
   };
   const retry = async (reason, delay) => {
@@ -286,7 +303,7 @@ export async function connectPublisher(staging, market, credentials) {
               if (!dictionary.test(file) || !nested.attrs.isFile()) throw new Error("Unexpected entry in translations");
               files.push(file);
             }
-          } else if (required.includes(item.filename) && item.attrs.isFile()) files.push(item.filename);
+          } else if ((required.includes(item.filename) || item.filename === compressedCatalogue) && item.attrs.isFile()) files.push(item.filename);
           else throw new Error("Unexpected entry in release");
         }
         for (const file of files) await call("unlink", path(folder + "/" + file));
@@ -450,12 +467,28 @@ export async function publish(remote, state, candidate, thumbnailOptions) {
     console.log("Uploading catalogue release:", release);
     await remote.mkdir(prefix);
     if (files.length > required.length) await remote.mkdir(prefix + "/source-text");
+    let hasBrotli = false;
     for (const file of files) {
       const content = await readFile(join(snapshot, file));
       await remote.put(prefix + "/" + file, content);
       await remote.verify(prefix + "/" + file, content);
+      if (file === "catalog.v1.json") {
+        // Old clients always read the ordinary URL. A host without the new
+        // encoding rule can continue publishing that same verified release.
+        const name = prefix + "/" + compressedCatalogue;
+        try {
+          const compressed = await compressCatalogue(content);
+          await remote.put(name, compressed);
+          await remote.verify(name, content);
+          hasBrotli = true;
+          console.log("Verified Brotli catalogue:", compressed.length, "bytes");
+        } catch (error) {
+          console.warn("Publishing with the ordinary catalogue only:", error.message);
+        }
+      }
     }
     pointer = { version: 1, release, publishedAt: new Date().toISOString(), generatedAt };
+    if (hasBrotli) pointer.catalogueEncoding = "br";
     await remote.put(temp, Buffer.from(JSON.stringify(pointer)));
   } catch (error) {
     try { await cleanUnpublished(remote, state, ledger, journal); }
