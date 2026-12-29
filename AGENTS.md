@@ -24,6 +24,13 @@ Keep requested animations and visual effects enabled when the operating system o
 - Run Git, dependency installs, builds, and tests in WSL's native Linux filesystem (for example, in the existing Linux checkout or a separate Linux worktree). Never run those tools against a checkout or Git bundle under /mnt/c or another Windows-mounted drive.
 - Fetch published commits directly into the Linux checkout. For Windows-only commits, copy a Git bundle to the Linux filesystem first, then import it from that Linux path. Keep the Windows checkout for native Windows tools.
 
+### Keep Windows and Ubuntu in sync
+
+- Check both checkouts against GitHub's `main` before starting and after each push. Ubuntu and Windows have separate Git histories and working files. Testing in Ubuntu does not update Windows.
+- Inspect a copy of the Windows checkout, including its Git metadata, on the native Linux filesystem. Match the Windows line-ending settings. Check for staged, unstaged and untracked work before fast-forwarding the copy. Preserve any unique work and stop on conflicting edits.
+- Bring the Windows checkout up to the reviewed commit, including the Git index and refs. Recheck for concurrent edits before copying changes back. Preserve local settings, credentials and ignored files. Verify the actual Windows files and index, the Ubuntu checkout and the GitHub commit match before reporting completion. Report any remaining differences.
+- Run builds and verification locally. Unless the user explicitly requests GitHub Actions, include `[skip actions]` in any authorized push to this repository. A skipped push does not deploy Pages.
+
 ## Lenovo SSH
 
 Before asking the user to run a command on Lenovo, read `reports/lenovo-ssh-local.md` and try the documented SSH connection. If the user still needs to act, explain why their SSH session or interactive `sudo` is required.
