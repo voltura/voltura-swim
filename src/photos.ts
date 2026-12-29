@@ -18,6 +18,7 @@ function photoIdentity(photo: Photo) {
     .replace(/__[a-f0-9]+(?=\.[a-z]+$)/iu, "");
   // The Odense and Høje-Taastrup image endpoints select the original by
   // query string. Resizing the same original still counts as a shared cover.
+  if (!url.search) return url.origin + path;
   const identity = new URLSearchParams();
   for (const [key, value] of url.searchParams) {
     if (/^(?:id|image|filename|folderPath)$/iu.test(key)) identity.append(key, value);
@@ -41,24 +42,29 @@ function displayablePhotos(section: Section) {
 }
 
 export function facilityThumbnails(facilities: Facility[]) {
-  const owners = new Map<string, Set<string>>();
-  // Gallery display may combine multiple URLs, but section covers retain
-  // their original image URLs and ownership.
-  for (const facility of facilities) for (const photo of facility.sections.flatMap(displayablePhotos)) {
-    const key = photoIdentity(photo);
-    const existing = owners.get(key) ?? new Set<string>();
-    existing.add(facility.id);
-    owners.set(key, existing);
+  // Even gallery-only images count towards ownership. Normalize each URL
+  // once and keep null for images belonging to more than one facility.
+  const owners = new Map<string, string | null>();
+  const sections = [];
+  for (const facility of facilities) for (const section of facility.sections) {
+    const photos = [];
+    for (const photo of displayablePhotos(section)) {
+      const key = photoIdentity(photo);
+      const owner = owners.get(key);
+      owners.set(key, owner === undefined || owner === facility.id ? facility.id : null);
+      if (photo.cover !== false && !/rendering|ritning|illustration|grafik|illustrat|reklam/iu.test(photo.caption)) {
+        photos.push({ photo, key });
+      }
+    }
+    if (photos.length) sections.push({ id: section.id, operator: facility.operator, photos });
   }
   const bySection = new Map<string, Photo>();
-  for (const facility of facilities) for (const section of facility.sections) {
-    const photos = displayablePhotos(section).filter(photo => photo.cover !== false
-      && !/rendering|ritning|illustration|grafik|illustrat|reklam/iu.test(photo.caption));
-    const candidates = photos.filter(photo => owners.get(photoIdentity(photo))?.size === 1);
+  for (const { id, operator, photos } of sections) {
+    const candidates = photos.filter(({ key }) => owners.get(key) !== null).map(({ photo }) => photo);
     const photo = candidates.find(photo => photo.cover) ?? candidates.find(photo => /simbassäng|simhall|inomhuspool|utomhusbad|utomhuspool|fasad|entré|anläggning|byggnad/iu.test(photo.caption))
-      ?? candidates.find(photo => !photo.caption || facility.operator === stockholmOperator)
-      ?? photos.find(photo => photo.cover);
-    if (photo) bySection.set(section.id, photo);
+      ?? candidates.find(photo => !photo.caption || operator === stockholmOperator)
+      ?? photos.find(({ photo }) => photo.cover)?.photo;
+    if (photo) bySection.set(id, photo);
   }
   return bySection;
 }

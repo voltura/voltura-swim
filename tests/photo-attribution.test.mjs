@@ -93,6 +93,25 @@ test("Täby's two reviewed photos keep the existing gallery and cover", async ()
   assert.equal(isCatalogue(seed), true);
 });
 
+test("gallery-only copies count as shared covers across facilities and keep distinct image IDs", () => {
+  const photo = (id, width) => ({ ...existingCover, url: `https://example.com/image?id=${id}&width=${width}` });
+  const first = photo(1, 800);
+  const second = photo(2, 800);
+  const [venue] = fixture([first, second]).facilities;
+  const [section] = venue.sections;
+  const other = { ...venue, id: "another-pool", sections: [
+    { ...section, id: "other-area", photos: [{ ...photo(1, 400), cover: false }] },
+  ] };
+  venue.sections.push({ ...section, id: "same-owner", photos: [first] });
+  assert.deepEqual(facilityThumbnails([venue]).get(section.id), first);
+  for (const venues of [[venue, other], [other, venue]]) {
+    const covers = facilityThumbnails(venues);
+    assert.deepEqual(covers.get(section.id), second);
+    assert.deepEqual(covers.get("same-owner"), first);
+    assert.equal(covers.has("other-area"), false);
+  }
+});
+
 test("venue galleries collapse reviewed image variations without changing their card cover", () => {
   const stockholm = "https://motionera.stockholm";
   const asset = "/siteassets/motionera-simma-och-trana/simhallar/farstasimhall.jpg";

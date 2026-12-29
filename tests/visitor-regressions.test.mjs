@@ -795,6 +795,25 @@ test("publisher dates cannot roll over to a different day or depend on the visit
   assert.ok(isCatalogue({ ...snapshot(), generatedAt: "2028-02-29T22:30:12+01:00" }));
 });
 
+test("repeated timetable days stay distinct from validated source timestamps", async () => {
+  const { isCatalogue } = await import("../src/catalogue-schema.mjs");
+  const leapDay = "2028-02-29";
+  const data = snapshot({ exceptions: [
+    { from: leapDay, to: leapDay },
+    { from: leapDay, to: "2028-03-01" },
+  ] });
+  assert.ok(isCatalogue(data));
+  const [first, second] = data.facilities[0].sections[0].exceptions;
+  // The same instant has already been accepted for directories[].checkedAt.
+  second.to = source.checkedAt;
+  second.from = source.checkedAt;
+  assert.equal(isCatalogue(data), false);
+  second.from = second.to = "2027-02-29";
+  assert.equal(isCatalogue(data), false);
+  second.from = second.to = first.from;
+  assert.ok(isCatalogue(data));
+});
+
 test("impossible source dates cannot renew an expired schedule or price", async () => {
   const { isCatalogue } = await import("../src/catalogue-schema.mjs");
   for (const checkedAt of ["2026-11-31", "2026-02-30T12:00Z", "15 December 2026"]) {

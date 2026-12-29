@@ -1,12 +1,12 @@
 // Keep validation self-contained so the publisher and offline app can use the same schema.
-function date(value) {
+function calendarDate(value) {
   return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/u.test(value) && Number.isFinite(Date.parse(value))
     && new Date(value).toISOString().slice(0, 10) === value;
 }
 
 export function validInstant(value) {
   // Date.parse alone accepts e.g. February 30 and interprets local times differently on each device.
-  return typeof value === "string" && date(value.slice(0, 10)) &&
+  return typeof value === "string" && calendarDate(value.slice(0, 10)) &&
     /^.{10}T(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|[+-]\d\d:\d\d)$/u.test(value) &&
     Number.isFinite(Date.parse(value));
 }
@@ -20,6 +20,15 @@ export function isCatalogue(data, minimumFacilities = 1) {
   const list = (value, check) => Array.isArray(value) && value.every(check);
   const optional = (value, check) => value === undefined || check(value);
   const id = value => text(value) && /^[a-z0-9-]+$/u.test(value);
+  // Thousands of timetable entries share calendar days. Keep this release's
+  // validated dates separate from timestamps, which may also contain a time.
+  const dates = new Set();
+  const date = value => {
+    if (dates.has(value)) return true;
+    if (!calendarDate(value)) return false;
+    dates.add(value);
+    return true;
+  };
   const timestamps = new Map();
   const timestamp = value => {
     if (!text(value)) return false;
