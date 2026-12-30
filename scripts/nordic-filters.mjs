@@ -1,3 +1,4 @@
+import { slagelsePricePage, applySlagelsePrice } from "./danish-slagelse-source.mjs";
 import { createUunisaunaReader } from "./fi-uunisauna-tickets.mjs";
 import { puikkariFilterReader } from "./puikkari-source.mjs";
 import { fetchNorwegianArticle } from "./nordic-html-source.mjs";
@@ -67,6 +68,9 @@ export async function refreshNordicFilters({ independentOnly = false, candidate,
   for (const page of oppkokTicketPages(market, facility, checkedAt, Boolean(plan), canStartSource)) {
     filterSources.push({ url: page.url, page, apply: applyOppkokTicket, adapter: "oppkokTicket", independent: true });
   }
+  const slagelsePrice = slagelsePricePage(market, facility, checkedAt, Boolean(plan));
+  if (slagelsePrice) filterSources.push({ url: slagelsePrice.url, page: slagelsePrice, apply: applySlagelsePrice,
+    adapter: "slagelsePrice", independent: true });
   const admission = danishAdmissionPage(market, facility, checkedAt, Boolean(plan), canStartSource);
   if (admission) filterSources.push({ url: admission.url, page: admission, apply: applyDanishAdmissionPage,
     adapter: "danishAdmission", independent: true });
