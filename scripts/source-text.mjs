@@ -57,6 +57,7 @@ export function sourceTexts(catalogue) {
         admission.prices.forEach(addOperational);
         admission.terms.forEach(addOperational);
       }
+      addOperational(section.amenities?.classes?.guidance);
       section.visit?.notes?.forEach(addOperational);
       section.photos?.forEach(photo => add(photo.caption));
     }

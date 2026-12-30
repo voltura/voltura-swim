@@ -1,5 +1,13 @@
+import { saunaDocument, saunaTimetableKey } from "./fi-sauna-hours.mjs";
+import { createHash } from "node:crypto";
 import { load } from "cheerio";
 import { asDate, assertEdition, dateIn, finHolidayDays, hoursEntry, normalized, parseInterval, parseClock, weekdayOf } from "./finnish-pool-hours-shared.mjs";
+
+const renewal = "2026-12-30";
+const current = source => dateIn(source) >= renewal;
+const kruunuNotice = "https://www.kruunupuisto.fi/poikkeavat-aukioloaikamme-4/";
+const pending = (...days) => days.map(from => ({from,to:from,kind:"swim",unconfirmed:true}));
+const newYearHolidays = () => pending("2026-12-31","2027-01-01","2027-01-06");
 
 const waterPark = "fi-flamingo-spa-vesipuisto";
 const christmas = "https://xocenter.fi/%f0%9f%8e%84-poikkeavat-aukioloajat-asiakaspalvelu-spa-%f0%9f%8e%84/";
@@ -58,13 +66,28 @@ function xo({ body }, extraHtml, source) {
         .map(from => ({ from, to: from, kind: "swim", unconfirmed: true }))] };
 }
 
-function flamingo({ body, $ }) {
+function flamingo({ body, $ }, _extra, source) {
   requireOne(body, /uinti-ja saunomisaika päättyy 30 min ennen sulkemista\./u);
   requireOne(body, /Spa & saunamaailma: 24\.12\.2026-6\.1\.2027/u);
   function panel(name) {
     const node = $("h3.js-accordion-toggle[role=button]").filter((_, el) => text($(el)) === name).next(".js-accordion-content");
     if (node.length !== 1) throw new Error("Missing or repeated Flamingo schedule");
     return text(node);
+  }
+  if (current(source)) {
+    const [ordinary, late, short] = requireOne(panel("Spa & saunamaailma"),
+      /^ma-to, su klo ([\d.-]+) pe-la klo ([\d.-]+) Poikkeukset: 28\.1\. klo ([\d.-]+) Katso hinnat ja osta lippu Varaa aika hoitoon$/u);
+    const park = panel("Vesipuisto");
+    const [daily] = requireOne(park, /^ma-su klo ([\d.-]+) 🤫 Arkiaamuisin \(ma-to klo 9-10\.00\)/u);
+    requireOne(park, /hyppytasanteet, vastavirta-allas, vesiputous sekä rengasliukumäki ovat poissa käytöstä\. Kaikki altaat ovat normaalisti avoinna/u);
+    requireOne(park, /joka tiistai \(pl\. koulujen loma-ajat\), jonka johdosta hyppytasanteet aukeavat klo 11\.00\./u);
+    if (/poikkeus|\d{1,2}\.(?:1[0-2]|[1-9])\.(?!\d)/iu.test(park)) throw Error("New water park exception");
+    const label = "Uinti- ja saunomisaika";
+    return { label, validFrom:renewal, week:[...repeat(4,ordinary,30),...repeat(2,late,30),day(ordinary,30)],
+      exceptions:[...pending("2027-01-01","2027-01-06"),exception("2027-01-28",day(short,30))],
+      water:{label,validFrom:renewal,week:repeat(7,daily,30),exceptions:pending("2027-01-01","2027-01-06"),
+        notes:["Ma–to klo 9–10 hyppytasanteet, vastavirta-allas, vesiputous ja rengasliukumäki eivät ole käytössä.",
+          "Tiistaisin koulujen loma-aikojen ulkopuolella hyppytasanteet avataan klo 11."]} };
   }
   const [ordinary, late, eve] = requireOne(panel("Spa & saunamaailma"), /^ma-to, su klo ([\d.-]+) pe-la klo ([\d.-]+) Poikkeukset: 24\.12\. klo ([\d.-]+) Katso hinnat ja osta lippu Varaa aika hoitoon$/u);
   const park = panel("Vesipuisto");
@@ -79,13 +102,21 @@ function flamingo({ body, $ }) {
     water: { label, week: repeat(7, daily, 30), exceptions: exceptions(waterEve) } };
 }
 
-function caribia({ body }) {
+function caribia({ body }, _extra, source) {
+  const notes = [];
+  if (current(source)) {
+    requireOne(body, /Kylpylän huolto Musta-aukko vesiliukumäki suljettu huollon vuoksi\./u);
+    requireOne(body, /Kylpylän vastaanotto 28\.12\.2026-10\.1\.2027: ma-su 11-20 8\.-10\.1\. pe-su 12-20 Kylpylän vastaanotto 11\.1\.2027 alkaen: ma-to suljettu pe 14-20 la 10-20 su 12-20/u);
+    notes.push("Musta-aukko-liukumäki on suljettu huollon vuoksi.",
+      "Kun kylpylän vastaanotto on kiinni, liput ja kulku hotellin vastaanotosta.");
+    body = body.replace("Kylpylän vastaanotto 28.12.2026-", "Kylpylän vastaanotto: 28.12.2026-");
+  }
   const [range, close] = requireOne(body, /Kylpylän aukioloajat Aukioloajat Kylpylä on avoinna joka päivä klo ([\d.-]+)\. Allasosasto suljetaan klo (\d+\.\d\d) Kylpylän vastaanotto:/u);
   requireOne(body, /Kylpylän vastaanoton ollessa suljettuna kylpylän liput ja kulku hotellin vastaanotosta\./u);
   const { start, end } = parseInterval(range);
   const poolExit = parseClock(close);
   if (poolExit > end || poolExit <= start || /(?:Kylpylä|Allasosasto) (?:on )?suljettu\b/iu.test(body)) throw new Error("Check Caribia pool access");
-  return { label: "Yleisöuinti", week: Array.from({ length: 7 }, () => [{ start, end: poolExit }]),
+  return { label: "Yleisöuinti", notes, week: Array.from({ length: 7 }, () => [{ start, end: poolExit }]),
     exceptions: finHolidayDays.map(from => ({ from, to: from, kind: "swim", unconfirmed: true })) };
 }
 
@@ -143,14 +174,24 @@ const holidaysIn = ({ validFrom, validTo }) => finHolidayDays
 function naantali({ body }, extraHtml, source) {
   const valid = sunbornWeek(body, source);
   const [mt, fl, su] = requireOne(body, /Saunat ja altaat Pe-la klo 20-22 ikäraja 18 vuotta Ma-To ([\d.-]+) Pe-La ([\d.-]+) Su ([\d.-]+)/u);
-  // Last entry (kassa) Ma-To 8-19.45, Pe-La 8-20.45, Su 8-19.45: anchored as a
-  // guard, not emitted (spa adapter is swim-only). K18 Fri-Sat 20-22 noted;
-  // pools still close 21.45, never extend to 22.
+  // The K18 limit is a restriction on entry and bathing, not an
+  // extension of pool hours to the sauna's closing time.
   requireOne(body, /Kassa ja info: Spa & Wellness Center Ma-To 8-19\.45 Pe-La 8-20\.45 Su 8-19\.45/u);
   const extra = spaPage(extraHtml, "https://www.naantalispa.fi/kylpylan-altaat/",
     "Kylpylän altaat - saunat ja altaat | Naantalin Kylpylä - Naantali Spa & Hotel").body;
   for (const [, notice] of extra.matchAll(/(huoltotöitä \d{1,2}\.-\d{1,2}\.\d{1,2}\.\d{4}\.)/gu))
     if (notice !== "huoltotöitä 7.-21.12.2026.") throw new Error("Naantali maintenance notice changed");
+  if (current(source) && (!extra.includes("huoltotöitä 7.-21.12.2026.") || extra.includes("Kassa ja info:"))) {
+    const pool = /Saunat ja altaat Pe-la klo 20-22 ikäraja 18 vuotta Ma-To 8-20\.45 Pe-La 8-21\.45 Su 8-20\.45/u;
+    requireOne(body,pool);
+    requireOne(extra,pool);
+    requireOne(extra,/Kassa ja info: Spa & Wellness Center Ma-To 8-19\.45 Pe-La 8-20\.45 Su 8-19\.45/u);
+    const limited = end => [{start:480,end:1200},{start:1200,end,restricted:true,note:"Vain 18 vuotta täyttäneille."}];
+    return { label:"Saunat ja altaat", ...valid, exceptions:holidaysIn(valid),
+      week:[...repeat(4,mt),limited(1305),limited(1305),day(su)],
+      entry:[...repeat(4,"8-19.45"),limited(1245),limited(1245),day("8-19.45")],
+      notes:["Perjantaisin ja lauantaisin klo 20 alkaen vain 18 vuotta täyttäneille."] };
+  }
   return { label: "Saunat ja altaat", ...valid,
     week: [...repeat(4, mt), ...repeat(2, fl), day(su)], exceptions: holidaysIn(valid) };
 }
@@ -161,7 +202,14 @@ function ruissalo({ body }, _extra, source) {
     week: [...repeat(6, ms), day(su)], exceptions: holidaysIn(valid) };
 }
 
-function kasnas({ body }) {
+function kasnas({ body }, _extra, source) {
+  if (current(source)) {
+    const [ordinary,sunday] = requireOne(body,
+      /SPA Maanantai-Lauantai ([\d.-]+) Sunnuntai ([\d.-]+) Uimisaika päättyy 30 min\. ennen sulkemisaikaa\./u);
+    requireOne(body, /info@kasnas\.com/u);
+    if (/sulje(?:ttu|mme|taan)|kiinni|poikkeu|huolto|remont|peruttu/iu.test(body)) throw Error("Kasnäs operating notice");
+    return {label:"Kylpylän uintiaika",validFrom:renewal,week:[...repeat(6,ordinary,30),day(sunday,30)],exceptions:newYearHolidays()};
+  }
   const [ms, su] = requireOne(body, /JOULUTAUKO 7\.12-27\.12 Maanantai-Lauantai ([\d.-]+) Sunnuntai ([\d.-]+) Uimisaika päättyy 30 min\. ennen sulkemisaikaa\./u);
   requireOne(body, /Joulutauko 7\.12-27\.12\.2026 Hotelli, kylpylä ja caravan-alue suljetaan maanantaina 7\.12 ja avataan jälleen maanantaina 28\.12\./u);
   requireOne(body, /Suljemme sunnuntaina 6\.12\. klo 12\.00 ja avaamme jälleen maanantaina 28\.12\. klo 9\.00\./u);
@@ -212,7 +260,15 @@ function kunnonlahde({ body }) {
     week: [...repeat(4, mt), ...repeat(3, fs)],
     exceptions: finHolidayDays.map(from => ({ from, to: from, kind: "swim", unconfirmed: true })) };
 }
-function kehraamo({ body }) {
+function kehraamo({ body }, _extra, source) {
+  if (current(source)) {
+    const [mt,pe,la,su,xmas,sunday,holiday] = requireOne(body,
+      /Olet myös tervetullut kylpylään päiväkäynnille vaikket majoittuisikaan hotellissa\. Aukioloajat Ma-to klo ([\d.-]+) Pe klo ([\d.-]+) La klo ([\d.-]+) Su klo ([\d.-]+) Poikkeukset 24\.-26\.12\. kylpylä avoinna klo ([\d.-]+) 27\.12\. kylpylä avoinna ([\d.-]+) 28\.12\.-9\.1\. kylpylä avoinna klo ([\d.-]+) Katso virtuaalikierros/u);
+    if (/suljettu|poikkeus/iu.test(body.replace("Poikkeukset 24.-26.12.", ""))) throw Error("Check Kehräämö exceptions");
+    return {label:"Kylpylä",validFrom:"2026-12-24",week:[...repeat(4,mt),day(pe),day(la),day(su)],
+      exceptions:[exception("2026-12-24",day(xmas),"2026-12-26"),exception("2026-12-27",day(sunday)),
+        exception("2026-12-28",day(holiday),"2027-01-09")]};
+  }
   // Day-visit sentence anchors the timetable as public, not guest-only.
   // No entry/pool cutoff and no Christmas exception on the page
   // (verified live 2026-12-12); swim = printed range, holidays
@@ -224,7 +280,16 @@ function kehraamo({ body }) {
     week: [...repeat(4, mt), day(pe), day(la), day(su)],
     exceptions: finHolidayDays.map(from => ({ from, to: from, kind: "swim", unconfirmed: true })) };
 }
-function vierumaki({ body }) {
+function vierumaki({ body }, _extra, source) {
+  const notes = [];
+  if (current(source)) {
+    requireOne(body,/Kylpylän allasnostin on tilapäisesti poissa käytöstä teknisen vian vuoksi\. Savusaunaa huolletaan maanantaina 11\.1\.2027, jolloin sauna ei lämpene\. Muilta osin kylpylä palvelee normaalisti/u);
+    requireOne(body,/Osta kylpylälippu Aukioloajat Kylpylä on avoinna/u);
+    body = body.replace("Osta kylpylälippu Aukioloajat Kylpylä", "Aukioloajat Kylpylä");
+    notes.push("Allasnostin on tilapäisesti poissa käytöstä teknisen vian vuoksi.",
+      "Savusauna ei lämpene 11.1.2027 huollon vuoksi. Muut tilat ovat käytössä.",
+      "Lauantaisin ja sunnuntaisin klo 9–10 vain majoittuville vieraille ja omistajille.");
+  }
   // Public swim daily 10-20:30 (pools -30 min); Sat/Sun 9-10 is
   // guest/owner-only and must stay excluded. Christmas sentence
   // confirms 24/25/26/31.12 normal (25.12 public from 10:00);
@@ -232,7 +297,7 @@ function vierumaki({ body }) {
   const [range, guest] = requireOne(body,
     /Olet myös tervetullut kylpylään päiväkäynnille vaikket majoittuisikaan hotellissa\. Aukioloajat Kylpylä on avoinna joka päivä klo ([\d.–-]+)\. Lauantaisin ja sunnuntaisin kylpylä on majoittuville vieraille sekä omistajille auki myös klo ([\d.–-]+)\. Lauantaisin kylpylässä on yleensä vilkkainta klo [\d.–-]+\. Allasosasto suljetaan 30 minuuttia ennen kylpylän sulkeutumisaikaa\. Jouluna ja välipäivinä kylpylä on auki normaalien aukioloaikojen mukaan, paitsi 25\.12\.2026 majoittujille klo 9-21 ja muille vierailijoille klo 10-21\./u);
   if (!/^9[-–]10$/u.test(guest)) throw new Error("Check Vierumäki guest-only hour");
-  return { label: "Kylpylä", validFrom: "2026-12-12", validTo: "2027-01-31",
+  return { label: "Kylpylä", notes, validFrom: "2026-12-12", validTo: "2027-01-31",
     week: repeat(7, range, 30),
     exceptions: ["2026-12-23", "2027-01-01", "2027-01-06"]
       .map(from => ({ from, to: from, kind: "swim", unconfirmed: true })) };
@@ -279,7 +344,24 @@ function keurusselka({ body }) {
       exception("2027-01-06", []), exception("2027-01-09", []),
       exception("2027-01-16", day(sat))] };
 }
-function kruunupuisto({ body }) {
+function kruunupuisto({ body, $ }, extraHtml, source) {
+  if (current(source)) {
+    // The operator now separates pre-maintenance opening from the
+    // programme starting on 11 January. New Year and the entire closure
+    // period below override the weekly hours in either edition.
+    const reopens = body.includes("Aukioloajat 3.1.2027 saakka");
+    const [mf,sa,su] = requireOne(body, reopens
+      ? /Aukioloajat 3\.1\.2027 saakka Ma-pe: 15\.00-20\.00 La: 12\.00-20\.00 Su: 12\.00-19\.00 👉 Klikkaa tästä ja katso poikkeavat aukioloajat 20\.12\.-10\.1\. HUOM\. Kylpylässä on huoltotauko 4\.-10\.1\.2027\. Kylpylä on tällöin kokonaan suljettu! 11\.1\.2027 alkaen Ma-to: ([\d.-]+) Pe,la: ([\d.-]+) Su: ([\d.-]+) Pääsyliput Aikuinen 19 €/u
+      : /Aukioloajat Ma-pe: ([\d.-]+) La: ([\d.-]+) Su: ([\d.-]+) 👉 Klikkaa tästä ja katso poikkeavat aukioloajat 20\.12\.-10\.1\. HUOM\. Kylpylässä on huoltotauko 4\.-10\.1\.2027\. Kylpylä on tällöin kokonaan suljettu! Pääsyliput Aikuinen 19 €/u);
+    if (!$('a[href]').toArray().some(el => $(el).attr("href") === kruunuNotice)) throw Error("Kruunupuisto holiday link changed");
+    const notice = spaPage(extraHtml, kruunuNotice, "Poikkeavat aukioloaikamme - Kruunupuisto");
+    const [range] = requireOne(notice.body,
+      /KYLPYLÄ 21\.-22\.12\. klo 15\.00-20\.00 23\.12\. klo 12\.00-20\.00 24\.12\. klo 7\.00-12\.00 25\.-26\.12\. klo 10\.00-18\.00 27\.12\.2026-3\.1\.2027 päivittäin klo ([\d.-]+) HUOM! KYLPYLÄN HUOLTOTAUKO 4\.-10\.1\.2027 Kylpylämme on suljettu huoltotöiden vuoksi\./u);
+    const week = reopens ? [...repeat(4,mf),...repeat(2,sa),day(su)] : [...repeat(5,mf),day(sa),day(su)];
+    return {label:"Kylpylä",validFrom:"2026-12-27",week,
+      exceptions:[exception("2026-12-27",day(range),"2027-01-03"),exception("2027-01-04",[],"2027-01-10")],
+      hoursSupplement:{url:kruunuNotice,checkedAt:source.checkedAt}};
+  }
   // Pääsyliput price list on the same page proves public day access.
   // No pool-exit rule and no Christmas programme published; holidays
   // before the maintenance closure stay unconfirmed.
@@ -297,19 +379,35 @@ function kruunupuisto({ body }) {
         .map(from => ({ from, to: from, kind: "swim", unconfirmed: true })),
       exception("2027-01-04", [], "2027-01-10")] };
 }
-function runni({ body }) {
+function runni({ body }, _extra, source) {
   // Public programme is the savusauna sessions: the päivälippu sentence
   // sits in that block. Spa saunas Tue-Wed/Sun and the pools are worded
   // for hotel guests, so they are not claimed as public swim hours.
   const [th, fs] = requireOne(body,
     /Kylpylä savusauna Nauti aidon suomalaisen savusaunan pehmeistä ja tunnelmallisista löylyistä\. Torstai klo ([\d.-]+) Perjantai-lauantai klo ([\d.-]+) Huomioithan, että yksityistilaisuudet voivat vaikuttaa aukioloaikoihin\. Päivälippu 20 € \/ henkilö, sisältää pääsyn spa-osastolle\./u);
   requireOne(body, /Altaat ovat hotellivieraiden käytettävissä päivittäin vastaanoton aukioloaikojen mukaisesti\./u);
+  if (current(source)) {
+    requireOne(body,/Spa Hotel Runni hiljentyy vuodenvaihteen ajaksi ja avaa ovensa jälleen torstaina 14\.1\.2027\./u);
+    // No published start to the break. Do not invent a closure date.
+    return {label:"Savusauna ja spa-osasto (päivälippu)",validFrom:renewal,
+      week:[null,null,null,day(th),day(fs),day(fs),null],
+      notes:["Hotelli avaa ovensa jälleen 14.1.2027. Päivälipulla pääsee savusaunaan ja spa-osastolle. Yksityistilaisuudet voivat vaikuttaa aukioloon."],
+      exceptions:[{from:renewal,to:"2027-01-13",kind:"swim",unconfirmed:true}]};
+  }
   return { label: "Savusauna ja spa-osasto (päivälippu)",
     validFrom: "2026-12-11", validTo: "2027-01-31",
     week: [[], [], [], day(th), day(fs), day(fs), []],
     exceptions: finHolidayDays.map(from => ({ from, to: from, kind: "swim", unconfirmed: true })) };
 }
-function tahko({ body }) {
+function tahko({ body }, _extra, source) {
+  if (current(source)) {
+    const [regular, sunday, january, januarySunday] = requireOne(body,
+      /Aukioloajat \(3\.1\. asti\) \(24\.12\. olemme auki 10-16, allasosasto 10-15\) Vastaanotto, keilaus, kuntosali, kahvio, Shop, hohtominigolf\. Allasosastolla erilliset aukioloajat\. Ma-La Klo [\d-]+ Su Klo [\d-]+ Allasosasto Ma-La ([\d-]+) Su ([\d-]+) Huom! Allasosasto tyhjennetään puoli tuntia ennen sulkemista\. Saunat pysyvät auki\. Tulevat aukioloajat: 4\.1\. eteenpäin Tahko Spa Hotel Ma-La [\d-]+ Su [\d-]+ Allasosaston aukioloajat Ma-La ([\d-]+) Su ([\d-]+) Pidätämme oikeuden muutoksiin/u);
+    if (regular !== sunday) throw new Error("Tahko Christmas days differ");
+    return {label:"Allasosasto",validFrom:renewal,
+      week:[...repeat(6,january,30),day(januarySunday,30)],
+      exceptions:[exception(renewal,day(regular,30),"2027-01-03")]};
+  }
   // Three regimes on one page; pool cleared 30 min before closing
   // (hinnasto: "Uinti päättyy puoli tuntia ennen sulkemista").
   const [ms, su, eve, season, janMs, janSu] = requireOne(body,
@@ -323,12 +421,13 @@ function tahko({ body }) {
         .map(d => exception(d, day(janSu, 30)))] };
 }
 
-function imatra({ body }, extraHtml) {
+function imatra({ body }, extraHtml, source) {
   const faq = spaPage(extraHtml, "https://www.imatrankylpyla.fi/ukk-faq",
     "Usein kysytyt kysymykset - Imatran Kylpylä", { canonicalOptional: true }).body;
   requireOne(faq, /Voiko kylpylään tulla päiväkävijänä ilman majoitusta\? Voi\. Kylpylä Taikametsään pääsee myös ilman majoitusta ostamalla päivälipun kylpylän kassalta tai verkkokaupasta\./u);
   const maintenance = "HUOM! Allasosastolla suoritetaan altaiden laatoitustöitä, joiden vuoksi osa altaista joudutaan sulkemaan 30.11.-3.12.2026. Työn ajaksi suljettavat alueet: Koko Taikajoen alue (myös liukumäki). Terapia-allas: Kuntouintialtaan yhteydessä oleva pienempi allas. Huoltotöiden ajan 30.11.-3.12. kylpyläliput päiväkävijöille-50 % Pahoittelemme huoltotöistä aiheutuvaa haittaa ja kiitämme ymmärryksestä.";
-  requireOne(body, /osa altaista joudutaan sulkemaan 30\.11\.-3\.12\.2026\./u);
+  if (!current(source)) requireOne(body, /osa altaista joudutaan sulkemaan 30\.11\.-3\.12\.2026\./u);
+  else if (/osa altaista|töiden vuoksi|sulkemaan/iu.test(body)) throw Error("Check Imatra maintenance notice");
   const [range, entry, poolClose] = requireOne(body,
     /Kylpyläosasto on avoinna klo ([\d-]+) päivittäin\. Sisäänpääsy päättyy tuntia ennen sulkemisaikaa eli klo ([\d.]+) Altaat, liukumäet ja höyrysaunat sulkeutuvat klo ([\d.]+) Saunat ja pesutilat sulkeutuvat [\d:]+ Pukuhuoneet sulkeutuvat klo [\d]+/u);
   const { start, end } = parseInterval(range);
@@ -338,13 +437,30 @@ function imatra({ body }, extraHtml) {
     .replace(/Altaat, liukumäet ja höyrysaunat sulkeutuvat klo [\d.]+ Saunat ja pesutilat sulkeutuvat [\d:]+ Pukuhuoneet sulkeutuvat klo [\d]+/u, "");
   if (/suljettu|suljetaan|poikkeus/iu.test(residual)) throw new Error("Check Imatra closure notice");
   return { label: "Taikametsä-kylpylä", validFrom: "2026-12-11", validTo: "2027-01-31",
+    ...(current(source) && {entry:Array.from({length:7}, () => [{start,end:parseClock(entry)}])}),
     week: Array.from({ length: 7 }, () => [{ start, end: parseClock(poolClose) }]),
     exceptions: finHolidayDays.map(from => ({ from, to: from, kind: "swim", unconfirmed: true })) };
 }
 
-function lahde({ body }) {
+function lahde({ body }, _extra, source) {
   requireOne(body, /suorittaa maksun kylpylän kassalle saapuessasi\./u);
   requireOne(body, /allasosasto suljetaan puoli tuntia ennen sulkemisaikaa\./u);
+  if (current(source)) {
+    const [mt,fl,su,ny] = requireOne(body,
+      /Kylpylä on avoinna ma-to klo ([\d-]+), pe-la ([\d-]+), su ([\d-]+)\. Uudenvuoden aatto to 31\.12\. 10-01, pe 1\.1\. ([\d-]+)/u);
+    requireOne(body,/Kylpylän ikäraja päivittäin klo 18 jälkeen on 18-vuotta\./u);
+    requireOne(body,/Kylpylävuoro kestää max\. 2 tuntia kerrallaan/u);
+    const restricted = (start,end) => ({start,end,restricted:true,note:"Vain 18 vuotta täyttäneille."});
+    const split = range => {
+      const {start,end} = swim(range,30);
+      if (start >= 1080 || end <= 1080) throw Error("Lähde adult session changed");
+      return [{start,end:1080},restricted(1080,end)];
+    };
+    return {label:"Kylpylä",validFrom:renewal,week:[mt,mt,mt,mt,fl,fl,su].map(split),
+      notes:["Kylpylävuoro kestää enintään kaksi tuntia. Klo 18 jälkeen ikäraja on 18 vuotta."],
+      exceptions:[exception("2026-12-31",[{start:600,end:1080},restricted(1080,1440)]),
+        exception("2027-01-01",[restricted(0,30),...split(ny)]),...pending("2027-01-06")]};
+  }
   const [mt, fl, su, xmas, nyEve, ny] = requireOne(body,
     /Kylpylä on avoinna ma-to klo ([\d-]+), pe-la ([\d-]+), su ([\d-]+)\. Joulun poikkeusaukioloajat: to 24\.12\. suljettu, pe-la 25\.-26\.12\. ([\d-]+)\. Uudenvuoden aatto to 31\.12\. ([\d-]+), pe 1\.1\. ([\d-]+)/u);
   if (nyEve !== "10-01") throw new Error("Check Lähde New Year overnight hours");
@@ -357,7 +473,15 @@ function lahde({ body }) {
       { from: "2027-01-06", to: "2027-01-06", kind: "swim", unconfirmed: true }] };
 }
 
-function aisti({ body }) {
+function aisti({ body }, _extra, source) {
+  if (current(source)) {
+    const [wed,thu,fri,sat] = requireOne(body,
+      /Aukioloajat 30\.-31\.12\.2026 Uudenvuodenaaton aatto klo ([\d-]+) Uudenvuodenaatto klo ([\d-]+) 30\.10\.2026-30\.4\.2027 Perjantaisin klo ([\d-]+) Lauantaisin klo ([\d-]+) Varaathan spa-aikasi ennakkoon Poikkeukset aukioloissa: Spa on suljettuna pe 25\.12\. pe 1\.1\., pe 8\.1\., pe 15\.1\. ja la 16\.1\. Varaa oma spa-aikasi/u);
+    requireOne(body, /Hinnasto Spa-lippu päivä 39 € Spa-lippu ilta 49 €/u);
+    return {label:"AISTI Sauna & Spa (varaus)",validFrom:renewal,week:[[],[],[],[],day(fri),day(sat),[]],
+      exceptions:[exception("2026-12-30",day(wed)),exception("2026-12-31",day(thu)),exception("2027-01-01",[]),
+        ...pending("2027-01-06"),exception("2027-01-08",[]),exception("2027-01-15",[],"2027-01-16")]};
+  }
   // Plain day/evening ticket proves public access; booking required.
   // 30.-31.12. open but times unpublished -> unconfirmed, never guessed.
   const [fri, sat] = requireOne(body,
@@ -377,11 +501,58 @@ function simpukka({ body }) {
     /Yleiset saunavuorot talvikaudella joka sunnuntai 20\.12 lähtien! Sauna lämpimänä klo ([\d:-]+), vastaanotto auki klo 20:00 saakka\./u);
   requireOne(body, /Saunavuoro on 2 tuntia ja sen hinta on 9 euroa, alle 3-vuotiaat maksutta\./u);
   requireOne(body, /Avantokausi päättyy 07\.03\.2027\./u);
-  return { label: "Yleinen saunavuoro", validFrom: "2026-12-11", validTo: "2027-01-31",
+  return { label: "Yleinen saunavuoro", validFrom: "2026-12-11", validTo: "2027-03-07",
     week: [[], [], [], [], [], [], day(sun)],
     exceptions: [exception("2026-12-13", []), ...finHolidayDays.map(from => ({ from, to: from, kind: "swim", unconfirmed: true })),
       { from: "2026-12-27", to: "2026-12-27", kind: "swim", unconfirmed: true }] };
 }
+
+// The published blank timetable still points to an old English-language
+// edition. The checked-in catalogue instead carries the Finnish entry-only
+// period. Retire only those exact two states and our own subsequent checks.
+function simpukkaPool() {
+  const id = "fi-simpukka-sauna-tuuri";
+  const url = "https://www.tuuriresorts.fi/about-1";
+  const earlier = "https://en.tuuriresorts.fi/about-1";
+  const base = adapter(id, url, "Avantosauna | Tuuri Resorts", "2027-03-07", simpukka);
+  return {
+    ...base,
+    matches(facility, section) {
+      return facility.id === id && facility.municipalityCode === "010" && facility.sections.length === 1 &&
+        section.id === id && section.name === "Simpukka-sauna" && section.environment === "mixed" &&
+        !section.closure && !section.nonPublicAccess && !section.reservationOnly && !section.memberSwimming &&
+        !section.sources.hoursSupplement && [url, earlier].includes(section.website) &&
+        (section.sources.hours?.url === url || section.sources.hours?.url === earlier &&
+          section.website === earlier && !section.sources.hours.checkedAt && !section.hours.length && !section.exceptions.length);
+    },
+    ownsPrevious(section, replacement, now) {
+      if (!now || !current({ checkedAt: now })) return base.ownsPrevious(section, replacement, now);
+      const previous = section.sources.hours;
+      if (!previous.checkedAt && !section.hours.length && !section.exceptions.length) return true;
+      if (previous.url !== url || [previous, ...section.hours.map(h => h.source)]
+        .some(s => s?.checkedAt && !(Date.parse(s.checkedAt) <= +new Date(now)))) return false;
+      const key = saunaTimetableKey(section);
+      return key === saunaTimetableKey(replacement) || !previous.checkedAt &&
+        key === "3ec3effc9cd951b8740d7898f253d479cb3e13958cbd8850d5afd28e5e8084ef";
+    },
+    parse(html, source, key) {
+      const result = base.parse(html, source, key);
+      if (!current(source)) return result;
+      if (saunaDocument(html).digest !== "2c8991d3551a6d43f0b070b66b3ca37ad607860d14b74bfcaf131ac55ce3dabc")
+        throw Error("Simpukka Sunday programme or visitor conditions changed");
+      const [session] = result.hours;
+      session.validFrom = renewal;
+      result.exceptions = result.exceptions.filter(rule => rule.to >= renewal);
+      session.facilityOnly = true;
+      session.notes = ["Saunavuoro kestää kaksi tuntia. Vastaanotto on auki klo 20 asti."];
+      result.hours.push({ kind: "entry", label: "Viimeistä sisäänpääsyä ei ole vahvistettu",
+        validFrom: session.validFrom, validTo: session.validTo, week: Array(7).fill(null), notes: [], source });
+      return result;
+    },
+  };
+}
+
+
 function saaga({ body }) {
   // Season-stated daily hours; pool exit 20.30 is the swim end, building
   // closes 21. No entry cutoff / Christmas programme published.
@@ -410,33 +581,43 @@ function pohjanranta({ body }) {
     week: repeat(7, range),
     exceptions: finHolidayDays.map(from => ({ from, to: from, kind: "swim", unconfirmed: true })) };
 }
-function harma({ body }) {
+function harma({ body }, _extra, source) {
   // FI page supersedes stale EN page (Sun 8-20 not 8-18, adult 17 €).
   // Day visitors explicit; no entry cutoff, changing rooms close
   // 30 min after the spa -> swim = printed range. Arkipyhät follow
   // normal hours (stated twice); 23/24/31.12 are not arkipyhät and
   // no Christmas programme is published -> unconfirmed.
-  // Maintenance is pool-specific (other pools in use): pinned as a
-  // guard, never encoded as a closure. Page typo "höyrysayna" literal.
+  // Partial maintenance does not close the whole spa. The operator
+  // corrected the spelling of höyrysauna in the renewed notice.
   requireOne(body, /Härmän Kylpylän allasosasto palvelee kaikkia, niin hotellin asukkaita kuin päiväkävijöitäkin!/u);
   const [mt, pe, la, su] = requireOne(body,
     /Kylpylän aukioloajat Maanantai-torstai ([\d.-]+) Perjantai ([\d.-]+) Lauantai ([\d.-]+) Sunnuntai ([\d.-]+) Arkipyhät arki-aukioloaikojen mukaan\. Pukuhuoneet suljetaan 30 min kylpylän sulkeutumisen jälkeen/u);
   requireOne(body, /Arkipyhät kylpylässä normaalien aukioloaikojen mukaisesti\./u);
-  requireOne(body, /Kylpylän vuosihuolto:-14\.-20\.12\.2026 huollamme 25m altaan ja lastenaltaan\. Muut altaat käytössä\.-16\.12\.2026 kylpylän höyrysayna \(poissa käytöstä yhden päivän\)-4\.-10\.1\.2027 huollamme keidasaltaan ja sen lastenaltaan\. Muut altaat käytössä\.-18\.-24\.1\.2027 huollamme 16m altaan\. Muut altaat käytössä\./u);
-  if (/suljettu|poikkeus/iu.test(body)) throw new Error("Check Härmä closure/exception notice");
+  requireOne(body, /Kylpylän vuosihuolto:-14\.-20\.12\.2026 huollamme 25m altaan ja lastenaltaan\. Muut altaat käytössä\.-16\.12\.2026 kylpylän höyrysa[yu]na \(poissa käytöstä yhden päivän\)-4\.-10\.1\.2027 huollamme keidasaltaan ja sen lastenaltaan\. Muut altaat käytössä\.-18\.-24\.1\.2027 huollamme 16m altaan\. Muut altaat käytössä\./u);
+  const notice = "Poikkeusaukioloajat: Lauantaina 16.1.2027 kylpylä avoinna klo 16.00 saakka. Klo 18.00 alkaen ysäribileet K18.";
+  if (current(source) && (!body.includes(notice) || la !== "8.00-22.00") ||
+      /suljettu|poikkeus/iu.test(current(source) ? body.replace(notice,"") : body)) throw new Error("Check Härmä closure/exception notice");
   const normal = { "2026-12-25": pe, "2026-12-26": la, "2027-01-01": pe, "2027-01-06": mt };
   return { label: "Kylpylä", validFrom: "2026-12-11", validTo: "2027-01-31",
     week: [...repeat(4, mt), day(pe), day(la), day(su)],
-    exceptions: finHolidayDays.map(from => normal[from]
+    ...(current(source) && {notes:["Keidasallas ja sen lastenallas ovat huollossa 4.–10.1.2027.",
+      "16 metrin allas on huollossa 18.–24.1.2027. Muut altaat ovat käytössä."]}),
+    exceptions: [...finHolidayDays.map(from => normal[from]
       ? exception(from, day(normal[from]))
-      : { from, to: from, kind: "swim", unconfirmed: true }) };
+      : { from, to: from, kind: "swim", unconfirmed: true }),
+      ...(current(source) ? [exception("2027-01-16",day("8-16"))] : [])] };
 }
-function regatta({ body }) {
+function regatta({ body }, _extra, source) {
   // Public hours; Sat 14-20 and summer season are hotel/shareholder only.
   const [mt, fri, sat, sun] = requireOne(body,
     /Maanantai klo ([\d-]+) Tiistai klo [\d-]+ Keskiviikko [\d-]+ Torstai klo [\d-]+ Perjantai klo ([\d-]+) Lauantai klo ([\d-]+)\*\(Klo [\d-]+ auki hotellivieraille ja osakkeen omistajille\.\) Su klo ([\d-]+)/u);
   requireOne(body, /Kylpylä on lauantaisin auki yleisölle klo 10-14/u);
   requireOne(body, /Kesäkautena kylpylä on vain osakkaiden ja hotellivieraiden käytössä\./u);
+  if (current(source)) {
+    requireOne(body,/Maanantai klo 11-19 Tiistai klo 11-19 Keskiviikko 11-19 Torstai klo 11-19/u);
+    if (sat !== "10-14" || /joulupyhinä|poikkeu|suljettu|huolto|31\.12\.|1\.1\./iu.test(body)) throw Error("New Regatta exception");
+    return {label:"Regatta Spa",validFrom:renewal,week:[...repeat(4,mt),day(fri),day(sat),day(sun)],exceptions:newYearHolidays()};
+  }
   const [xmas] = requireOne(body, /Joulupyhinä 24\.12\.-26\.12\. SPA on auki klo ([\d-]+)\./u);
   return { label: "Regatta Spa", validFrom: "2026-12-11", validTo: "2027-01-31",
     week: [...repeat(4, mt), day(fri), day(sat), day(sun)],
@@ -456,8 +637,24 @@ function kumpeli({ body }) {
 }
 
 function adapter(id, url, title, through, read, options = {}) {
-  const owns = section => section?.sources?.hours?.url === url &&
-    section.hours.every(h => h.kind === "swim" && (!h.source || h.source.url === url) && (!h.validTo || h.validTo <= through));
+  const owns = section => {
+    const old = section?.sources?.hours;
+    if (id === "fi-runnin-kylpyla" && old?.url === "https://spahotelrunni.fi/" && !old.checkedAt &&
+        section.website === old.url && section.name === "Runnin kylpylä" && !section.closure &&
+        !section.hours.length && !section.exceptions.length) return true;
+    // The December Tahko seed included two unrelated 06:00 public pools
+    // and their sales desks. Only migrate those exact six groups and dated
+    // rows. A later manual timetable, even at this URL, needs review.
+    if (id === "fi-tahko-spa" && old?.url === url && old.checkedAt === "2026-12-11T23:44:00.000Z" &&
+        section.website === "https://tahkospa.fi/allasosasto/" && section.name === "Tahko Spa" &&
+        !section.closure && createHash("sha256").update(JSON.stringify([section.hours,section.exceptions])).digest("hex") ===
+          "54d0bac3a69a195560475ec696e99cf8bdd9ac75246cd57666a5706573fc5fb4") return true;
+    return old?.url === url && section.hours.every(h => (h.kind === "swim" ||
+      h.kind === "entry" && (id === "fi-naantalin-kylpyla" && ["Kassa ja info","Sisäänpääsy"].includes(h.label) ||
+        id === "fi-imatran-kylpyla" && h.label === "Sisäänpääsy" ||
+        id === "fi-pohjanrannan-kylpyla" && h.validTo === "2026-12-22" && h.label === "Kylpylän aukiolo")) &&
+      (!h.source || h.source.url === url) && (!h.validTo || h.validTo <= through));
+  };
   return { id, url, title, through, ...options,
     matches: (facility, section) => facility.id === id && section.id === id && owns(section) &&
       (!options.additionalHours || facility.sections.some(s => s.id === waterPark && owns(s) &&
@@ -467,18 +664,59 @@ function adapter(id, url, title, through, read, options = {}) {
     // discard it just because the regular hours were parsed successfully.
     ownsPrevious(section, result, now) {
       const today = now ? dateIn({ checkedAt: now }) : "";
+      if (now && Date.parse(section.sources?.hours?.checkedAt) > +new Date(now)) return false;
+      if (id === "fi-tahko-spa" && section.hours?.some(h => h.kind === "entry"))
+        return today >= renewal && owns(section);
+      if (id === "fi-naantalin-kylpyla" && section.hours?.some(h => h.kind === "entry") &&
+          !result.hours.some(h => h.kind === "entry")) return false;
+      if (today >= renewal && section.sources?.hours?.url === url &&
+          (id === "fi-ruissalon-kylpyla" || id === "fi-naantalin-kylpyla")) {
+        // The weekly page only confirms this week's ordinary opening.
+        // Keep reviewed holiday hours and the pending Epiphany question.
+        for (const prior of section.exceptions ?? []) {
+          if (prior.from !== prior.to || prior.to < today || !["entry","swim"].includes(prior.kind)) continue;
+          if (prior.from === "2027-01-06" && prior.unconfirmed && prior.from > result.hours[0].validTo)
+            result.exceptions.push({...prior});
+          const end = {"2026-12-31":1260,"2027-01-01":1320}[prior.from];
+          if (id !== "fi-naantalin-kylpyla" || !end || prior.kind !== "swim" ||
+              JSON.stringify(prior.intervals) !== JSON.stringify([{start:480,end}])) continue;
+          const i = result.exceptions.findIndex(e => e.from === prior.from && e.kind === prior.kind && e.unconfirmed);
+          const proof = prior.source ?? section.hours.find(h => h.kind === prior.kind)?.source;
+          if (i !== -1 && proof?.url === url && proof.checkedAt)
+            result.exceptions[i] = {...prior,source:proof};
+        }
+        const note = "Käynti enintään 3 tuntia. Alle 14-vuotiaat vain aikuisen seurassa.";
+        if (id === "fi-ruissalon-kylpyla" && section.hours.some(h => h.notes?.includes(note)))
+          result.hours[0].notes.push(note);
+      }
+      if (today >= renewal && id === "fi-holiday-club-vierumaen-kylpyla") {
+        // Keep only already verified January visits with their original
+        // proof. The weekly page alone does not establish a holiday visit.
+        for (const prior of section.exceptions ?? []) {
+          if (prior.kind !== "swim" || prior.unconfirmed || prior.from !== prior.to ||
+              !["2027-01-01","2027-01-06"].includes(prior.from) ||
+              JSON.stringify(prior.intervals) !== JSON.stringify(result.hours[0].week[weekdayOf(prior.from)])) continue;
+          const i = result.exceptions.findIndex(e => e.from === prior.from && e.unconfirmed);
+          if (i !== -1) result.exceptions[i] = {...prior,source:prior.source ?? section.sources.hours};
+        }
+      }
       return (section.exceptions ?? []).every(e => e.to < today ||
-        ((!e.kind || e.kind === "swim") &&
-         result.exceptions.some(next => next.from <= e.from && next.to >= e.to && (!next.unconfirmed || e.unconfirmed))));
+        result.exceptions.some(next => (!e.kind || e.kind === next.kind) && next.from <= e.from && next.to >= e.to &&
+          (!next.unconfirmed || e.unconfirmed) && (e.intervals?.length !== 0 || next.intervals?.length === 0)));
     },
     parse(html, source, facilityId, extraHtml) {
       assertEdition(source, through);
       if (dateIn(source) < "2026-12-11" || source.url !== url || facilityId !== id) throw new Error("Unexpected spa source or date");
       const schedule = read(spaPage(html, url, title, options.pageOptions), extraHtml, source);
-      const result = ({ label, week, exceptions, validFrom = "2026-12-11", validTo = through }) => {
+      const result = ({ label, week, exceptions, notes = [], entry, validFrom = "2026-12-11", validTo = through }) => {
         if (validFrom > dateIn(source) || dateIn(source) > validTo || validTo > through)
           throw new Error("Spa schedule outside its stated validity");
-        return { hours: [hoursEntry(label, "swim", week, validFrom, validTo, source)], exceptions };
+        const groups = [{...hoursEntry(label,"swim",week,validFrom,validTo,source),notes}];
+        if (entry) {
+          groups.push(hoursEntry("Sisäänpääsy","entry",entry,validFrom,validTo,source));
+          exceptions = [...exceptions, ...exceptions.map(e => ({...e,kind:"entry"}))];
+        }
+        return {hours:groups,exceptions};
       };
       return { ...result(schedule), ...(schedule.water && { water: result(schedule.water) }),
         ...(schedule.hoursSupplement && { hoursSupplement: schedule.hoursSupplement }) };
@@ -521,7 +759,7 @@ adapter("fi-kylpylahotelli-rauhalahti",
   adapter("fi-keurusselan-kylpyla", "https://www.keurusselkaresort.fi/yhteys/",
     "Yhteys - Keurusselkä Resort", "2027-01-17", keurusselka),
   adapter("fi-kruunupuiston-kylpyla", "https://www.kruunupuisto.fi/kruunupuisto-spa/",
-    "Kruunupuisto Spa - Kruunupuisto", "2027-01-31", kruunupuisto),
+    "Kruunupuisto Spa - Kruunupuisto", "2027-01-31", kruunupuisto, {extraUrl:kruunuNotice}),
   adapter("fi-runnin-kylpyla", "https://spahotelrunni.fi/etusivu/aukioloajat/",
     "Aukioloajat – Spa Hotel Runni", "2027-01-31", runni),
   adapter("fi-tahko-spa", "https://tahkospa.fi/aukioloajat/",
@@ -533,8 +771,7 @@ adapter("fi-kylpylahotelli-rauhalahti",
     "Kylpylä | Hotelli Lähde | Lappeenranta", "2027-01-31", lahde),
   adapter("fi-aisti-sauna-spa", "https://lehmonkarkiresort.fi/aisti-sauna-spa/",
     "AISTI Sauna & Spa Päijänteellä - Lehmonkärki Resort - Sauna, Spa ja hyvinvointi", "2027-01-31", aisti),
-  adapter("fi-simpukka-sauna-tuuri", "https://www.tuuriresorts.fi/about-1",
-    "Avantosauna | Tuuri Resorts", "2027-01-31", simpukka),
+  simpukkaPool(),
   adapter("fi-lapland-hotels-saagan-kylpyla",
   "https://www.laplandhotels.com/fi/hotellit-ja-kohteet/yllas/lapland-hotels-saaga/kylpyla",
   "Kylpylä Ylläksellä - Lapland Hotels Saaga", "2027-01-31", saaga),

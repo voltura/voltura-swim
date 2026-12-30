@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import { nordicReviewedArticles } from "../scripts/nordic-reviewed-articles.mjs";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 import { availability, hoursFor, plannedSwimWindows } from "../src/availability.ts";
 import { applyPolarHoliday, polarId as id, polarUrl as url } from "../scripts/norwegian-polarbadet-holiday.mjs";
@@ -90,18 +91,46 @@ test("Polarbadet shares its verified homepage while independent filters outlast 
     [courses, "<title>Kurs og aktiviteter | Polarbadet</title><main><h1>Lær å svømme trygt med profesjonelle instruktører</h1>" +
       "<p>Svømmekurs for alle aldre</p><h2>Babysvømming</h2><p>Gi babyen din en fantastisk start</p></main>"],
   ]);
-  for (const expired of [false, true]) {
-    const now = expired ? new Date("2027-01-01T23:00:00Z") : at;
+  const measurements = url + "badelandet";
+  const facility = seed().facilities[0];
+  const first = Date.parse("2027-01-01T23:00:00Z");
+  const dates = Array.from({ length: 336 }, (_, i) => new Date(first + i * 1_800_000));
+  const scheduled = dates.filter(now => nordicReviewedArticles("no", facility, now.toISOString())
+    .some(page => page.url === measurements));
+  assert.equal(scheduled.length, 1);
+  // The replacement pool article now supplies both amenities and the
+  // weekly measurement check. Its incomplete measurements must keep their
+  // prior evidence even when its visible amenities can be confirmed.
+  const current = new Map([
+    [measurements, "<title>Badelandet | Polarbadet</title><main><h1>Opplev badelandet</h1>" +
+      "<p>Svøm i 25-metersbassenget eller prøv stupetårnet.</p><p>boblebad inne og ute, tyrkisk dampbad og tradisjonell badstue</p>" +
+      "<p>universelt utformet, med HC-garderobe</p></main>"],
+    [url + "kafe", "<title>Bølgen Kafé | Polarbadet</title><main><h1>Bølgen Kafé</h1><p>Ta en pause i kafeen ved resepsjonen</p></main>"],
+    [url + "kurs-og-aktiviteter", "<title>Kurs og aktiviteter | Polarbadet</title><main><h1>Kurs og aktiviteter</h1>" +
+      "<p>Bli trygg i vannVoksne · 7 kursdager</p><p>Babysvømming0–6 måneder · 10 kursdager</p></main>"],
+  ]);
+  for (const now of [at, new Date(scheduled[0].getTime() + 1_800_000), scheduled[0]]) {
+    const expired = now !== at;
+    const articles = expired ? current : pages;
+    const [pool, food, training] = articles.keys();
     const base = seed(), calls = [], plan = [];
-    await refreshNordicCatalogue(base, { now, plan: (_id, field, adapter) => plan.push([field,adapter]) });
-    assert.equal(plan.filter(([,a]) => a === "polar").length, expired ? 0 : 1);
-    assert.equal(plan.filter(([field]) => field === "filters").length, 3);
+    await refreshNordicCatalogue(base, { now, plan: (...args) => plan.push(args) });
+    assert.equal(plan.filter(([, , a]) => a === "polar").length, expired ? 0 : 1);
+    const filters = [
+      [id, "filters", "amenityPage", pool, ["sauna", "hotTub", "accessible", "divingTower"]],
+      [id, "filters", "amenityPage", food, ["cafe"]],
+      [id, "filters", "amenityPage", training, ["classes", "babysim"]],
+    ];
+    if (expired) filters.push([id, "filters", "nordicReviewedArticle", measurements, ["temperature"]]);
+    assert.deepEqual(plan.filter(([, field]) => field === "filters"), filters);
     const result = await refreshNordicCatalogue(base, { now, report() {}, fetchImpl: async input => {
       calls.push(input);
-      return new Response(pages.get(input));
+      return new Response(articles.get(input));
     } });
-    assert.deepEqual(calls.sort(), [...pages.keys()].sort());
-    for (const [source, keys] of [[url, ["sauna","hotTub","accessible","divingTower"]], [cafe, ["cafe"]], [courses, ["classes","babysim"]]]) {
+    const expected = [...articles.keys()];
+    assert.deepEqual(calls.sort(), expected.sort());
+    assert.deepEqual(s(result).pools, s(base).pools);
+    for (const [source, keys] of [[pool, ["sauna","hotTub","accessible","divingTower"]], [food, ["cafe"]], [training, ["classes","babysim"]]]) {
       for (const key of keys) assert.deepEqual(s(result).amenities[key],
         { available:true, source:{ url:source, checkedAt:now.toISOString() } }, key);
     }

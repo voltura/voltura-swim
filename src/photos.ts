@@ -16,12 +16,12 @@ function photoIdentity(photo: Photo) {
   const url = new URL(photo.url);
   const path = url.pathname.replace(/^.*?(?=\/(?:siteassets|filer|uploads)\/)/u, "")
     .replace(/__[a-f0-9]+(?=\.[a-z]+$)/iu, "");
-  // The Odense and Høje-Taastrup image endpoints select the original by
+  // Several image endpoints select the original by
   // query string. Resizing the same original still counts as a shared cover.
   if (!url.search) return url.origin + path;
   const identity = new URLSearchParams();
   for (const [key, value] of url.searchParams) {
-    if (/^(?:id|image|filename|folderPath)$/iu.test(key)) identity.append(key, value);
+    if (/^(?:id|image|imageId|bildnummer|filename|folderPath|url)$/iu.test(key)) identity.append(key, value);
   }
   identity.sort();
   return url.origin + path + (identity.size ? "?" + identity : "");
@@ -107,6 +107,7 @@ export function gallery(facility: Facility) {
     photos.set(key, {
       ...keeper,
       caption: keeper.caption || duplicate.caption,
+      ...(keeper.preview || !duplicate.preview ? {} : { preview: duplicate.preview }),
       ...(keeper.credit || !duplicate.credit ? {} : { credit: duplicate.credit }),
       ...(keeper.publisher || !duplicate.publisher ? {} : { publisher: duplicate.publisher }),
     });

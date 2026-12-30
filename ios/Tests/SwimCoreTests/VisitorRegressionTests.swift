@@ -457,6 +457,26 @@ final class VisitorRegressionTests: XCTestCase {
         XCTAssertNoThrow(try readFeed(["pools": [["name": "Sea", "temperature": [0, 22]]]]))
     }
 
+    func testTypicalTemperatureRangesAreValidatedButDoNotGuaranteeWarmWater() throws {
+        let pool: Fields = ["name": "Outdoor", "temperatureRangeApproximate": [27.5, 29]]
+        let feed = try readFeed(["pools": [pool]])
+        let range = feed.facilities[0].sections[0].pools[0].temperatureRangeApproximate
+        XCTAssertEqual(range?.low, 27.5)
+        XCTAssertEqual(range?.high, 29)
+        let place = venue([section(["pools": [pool]])])
+        XCTAssertEqual(try search(place) { _ in }.count, 1)
+        XCTAssertTrue(try search(place) { $0.temperature = 27 }.isEmpty)
+        let malformed: [Any] = [27, [27], [28, 27], [27, 27], [-1, 25], [22, 46], [27, 28, 29]]
+        for value in malformed {
+            XCTAssertThrowsError(try readFeed(["pools": [["name": "Outdoor", "temperatureRangeApproximate": value]]]))
+        }
+        let conflicts: [Fields] = [["temperature": [27, 29]], ["temperatureApproximate": 28], ["temperatureMinimum": 27]]
+        for conflict in conflicts {
+            let item = pool.merging(conflict) { _, value in value }
+            XCTAssertThrowsError(try readFeed(["pools": [item]]))
+        }
+    }
+
     func testFeedRejectsContradictoryBookingEvidence() {
         let invalid = programme([slot(600, 700, ["publicBookable": true])])
         XCTAssertThrowsError(try readFeed(["hours": [invalid]]))
@@ -571,6 +591,39 @@ extension VisitorRegressionTests {
         XCTAssertNoThrow(try readFeed(["photos": [photo]]))
         photo["license"] = ["name": " ", "url": "https://example.org/license"]
         XCTAssertThrowsError(try readFeed(["photos": [photo]]))
+    }
+
+    func testSectionCourseGuidanceNeedsAValidSourceAndExpiresWithTheProgramme() throws {
+        var info: Fields = ["available": true, "source": source(), "validTo": date, "guidance": "On demand"]
+        let entry: PoolSection = try decode(section(["amenities": ["classes": info]]))
+        XCTAssertEqual(entry.amenities["classes"]?.guidance, "On demand")
+        XCTAssertEqual(entry.amenityAvailable(.classes, on: date), true)
+        XCTAssertNil(entry.amenityAvailable(.classes, on: "2026-12-29"))
+        XCTAssertNoThrow(try readFeed(["amenities": ["classes": info]]))
+        info["validTo"] = "2027-02-29"
+        XCTAssertThrowsError(try readFeed(["amenities": ["classes": info]]))
+        info["validTo"] = date
+        info["source"] = nil
+        XCTAssertThrowsError(try readFeed(["amenities": ["classes": info]]))
+    }
+
+    func testVisitorGuidancePreservesRestrictionsAndIgnoresExpiredOrUnavailableNotes() throws {
+        let downtime: Fields = ["from": date, "to": date, "text": "Repair", "url": "https://example.org",
+                                "unavailableAmenities": ["sauna"]]
+        let amenities: Fields = [
+            "sauna": ["available": true, "source": source(), "guidance": "Book the sauna"],
+            "accessible": ["available": true, "source": source(), "guidance": "Lift", "validTo": date],
+            "babysim": ["available": false, "source": source(), "guidance": "Minimum age 15"],
+            "classes": ["available": true, "source": source(), "guidance": "See timetable"],
+            "cafe": ["available": true, "source": source(), "guidance": "Card only"]
+        ]
+        let fields: Fields = ["amenities": amenities, "notices": [downtime], "visit": ["notes": ["Card only"]]]
+        XCTAssertNoThrow(try readFeed(fields))
+        let entry: PoolSection = try decode(section(fields))
+        XCTAssertEqual(entry.visitorAdvice(on: date), ["Card only", "Minimum age 15", "Lift"])
+        XCTAssertEqual(entry.visitorAdvice(on: "2026-12-29"), ["Card only", "Book the sauna", "Minimum age 15"])
+        let unknown: Fields = ["source": source(), "guidance": "Unknown"]
+        XCTAssertThrowsError(try readFeed(["amenities": ["sauna": unknown]]))
     }
 
     func testNativeBabySwimmingValidityMustBePossible() {

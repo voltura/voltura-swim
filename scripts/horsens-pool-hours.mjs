@@ -39,6 +39,24 @@ const slots = (rows, closing) => rows.filter(Boolean).map(row => {
 const closing = rows => new Set(slots(rows,new Set()).map(interval => interval.end));
 const iso = date => { const [d,m,y] = date.split("."); return "20"+y+"-"+m+"-"+d; };
 
+// https://forumhorsens.dk/aqua-forum/faciliteter/ distinguishes the 25 m
+// motionsbassin from the separate 50 m pool (which can also be divided).
+// Join only the two reviewed names, never an arbitrary pool of that length.
+export function bindHorsensProgrammes(facility, section) {
+  if (facility.id !== horsensId || facility.municipalityCode !== "615" || section.id !== horsensId ||
+    section.website !== "https://forumhorsens.dk/aqua-forum/") return;
+  for (const [label, original, name, length] of [
+    ["Aqua Forum", mainName, "Motionsbassin 25m", 25],
+    ["50m bassin", longName, "50 meter bassin", 50],
+  ]) {
+    const matches = section.pools.filter(pool => pool.name === name || pool.name === original);
+    if (matches.length !== 1 || matches[0].length !== length || matches[0].kind !== "lap") continue;
+    const programme = section.hours.find(group => group.kind === "swim" && group.label === label &&
+      group.poolName === original && group.source.url === horsensUrl);
+    if (programme) programme.poolName = matches[0].name;
+  }
+}
+
 export function parseHorsensPool(html, source, id) {
   const date = new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Copenhagen"}).format(new Date(source.checkedAt));
   if (id !== horsensId || source.url !== horsensUrl || date < from || date > until) throw new Error("Aqua Forum edition needs review");

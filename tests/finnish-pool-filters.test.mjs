@@ -655,3 +655,29 @@ test("2026-12-12 website repoints dual-accept old and new catalogue websites", (
     assert.equal(finnishPoolFilterSource("fi", facility, facility.sections[0]), undefined, id + " third");
   }
 });
+
+test("Kotka's seed and previously published marina use the same sourced sauna and café filters", () => {
+  const facility = structuredClone(venue("fi-caf-laiturin-sauna-kotka"));
+  const old = structuredClone(facility);
+  old.name = old.sections[0].name = "Café Laiturin sauna";
+  old.operator = "";
+  delete old.sections[0].address;
+  for (const f of [facility, old]) {
+    const s = f.sections[0];
+    const route = finnishPoolFilterSource("fi", f, s);
+    assert.equal(route.url, "https://marinacafelaituri.fi/kylmavesiuinti/");
+    s.amenities = {};
+    const headings = ["Kylmävesiuinti", "HUOM!", "Hinnasto", "Myynnissä myös sarjalippuja", "Aikataulut"];
+    const html = headings.map(title => "<h1>" + title + "</h1>").join("") +
+      "<p>Saunan saunat ovat sekasaunoja. Vuoro maksetaan kahvilan kassalle.</p>";
+    applyFinnishPoolFilters(route, s, html, checkedAt);
+    assert.ok(s.amenities.sauna.available && s.amenities.cafe.available);
+  }
+  for (const alter of [f => { f.name = facility.name; }, f => { f.sections[0].name = facility.name; },
+    f => { f.operator = facility.operator; }, f => { f.operator = "Other marina"; },
+    f => { f.municipalityCode = "000"; }, f => { f.sections[0].website += "other"; }]) {
+    const f = structuredClone(old);
+    alter(f);
+    assert.equal(finnishPoolFilterSource("fi", f, f.sections[0]), undefined);
+  }
+});

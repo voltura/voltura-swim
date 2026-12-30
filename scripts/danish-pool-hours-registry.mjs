@@ -6,7 +6,7 @@ import { bornholmPools } from "./bornholm-pool-hours.mjs";
 import { holbaekGriffenPools } from "./holbaek-griffen-hours.mjs";
 import { hoersholmPool } from "./hoersholm-pool.mjs";
 import { hjortespringbadetPool } from "./hjortespringbadet-hours.mjs";
-import { horsensId, horsensUrl, parseHorsensPool } from "./horsens-pool-hours.mjs";
+import { bindHorsensProgrammes, horsensId, horsensUrl, parseHorsensPool } from "./horsens-pool-hours.mjs";
 import { faaborgPool } from "./faaborg-pool-hours.mjs";
 import { danishLocalSwimPools } from "./danish-local-swim-hours.mjs";
 import { winterPublicPools } from "./danish-winter-public-hours.mjs";
@@ -154,7 +154,7 @@ export const danishPools = [
     ...winterPublicPools,
   faaborgPool,
   hjortespringbadetPool,
-  { id: horsensId, url: horsensUrl, parse: parseHorsensPool },
+  { id: horsensId, url: horsensUrl, parse: parseHorsensPool, applyDetails: bindHorsensProgrammes },
   hoersholmPool,
   lyngbyPool,
   solroedPool,

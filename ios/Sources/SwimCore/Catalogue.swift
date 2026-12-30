@@ -242,6 +242,7 @@ public struct Pool: Codable, Sendable {
     public let swimLength: Double?
     public let temperature: Temperature?
     public let temperatureApproximate: Double?
+    public let temperatureRangeApproximate: Temperature?
     public let temperatureSource: Source?
     public let temperatureMinimum: Double?
     public let temperatureMinimumSource: Source?
@@ -261,6 +262,17 @@ public struct Amenity: Codable, Sendable {
     public let available: Bool?
     public let count: Int?
     public let source: Source?
+    public let validTo: String?
+    public let guidance: String?
+
+    var valid: Bool {
+        guard (count ?? 0) >= 0, source?.valid != false, validTo.map(SwimTime.isValidDate) ?? true else { return false }
+        if let guidance {
+            return available != nil && source != nil && guidance.utf16.count <= 500 &&
+                !guidance.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        }
+        return true
+    }
 }
 
 public struct Link: Codable, Hashable, Sendable {
@@ -396,6 +408,10 @@ public struct PoolSection: Codable, Identifiable, Sendable {
         for pool in pools {
             if (pool.quantity ?? 1) <= 0 || (pool.lanes ?? 0) < 0 || (pool.length ?? 1) <= 0 || (pool.swimLength ?? 1) <= 0 { return false }
             if let water = pool.temperature, water.low < 0 || water.high > 45 { return false }
+            if let range = pool.temperatureRangeApproximate {
+                guard range.low > 0, range.low < range.high, range.high <= 45,
+                      pool.temperature == nil, pool.temperatureApproximate == nil, pool.temperatureMinimum == nil else { return false }
+            }
             for value in [pool.temperatureMinimum, pool.temperatureApproximate].compactMap({ $0 }) where value <= 0 || value > 45 {
                 return false
             }
@@ -409,16 +425,31 @@ public struct PoolSection: Codable, Identifiable, Sendable {
                       (window.publicLanes ?? 0) >= 0 else { return false }
             }
         }
-        return amenities.values.allSatisfy { ($0.count ?? 0) >= 0 && $0.source?.valid != false }
+        return amenities.values.allSatisfy { $0.valid }
     }
 
     public func hasAmenityOutage(_ key: AmenityKey, on date: String) -> Bool {
         ((closure.map { [$0] } ?? []) + notices).contains { $0.applies(on: date) && $0.unavailableAmenities?.contains(key) == true }
     }
 
+    public func visitorAdvice(on date: String) -> [String] {
+        var seen = Set<String>()
+        var notes = (visit?.notes ?? []).filter { seen.insert($0).inserted }
+        for key in AmenityKey.allCases where key != .classes {
+            guard let item = amenities[key.rawValue], item.valid,
+                  let guidance = item.guidance, !hasAmenityOutage(key, on: date),
+                  amenityAvailable(key, on: date) != nil, seen.insert(guidance).inserted else { continue }
+            notes.append(guidance)
+        }
+        return notes
+    }
+
     public func amenityAvailable(_ key: AmenityKey, on date: String) -> Bool? {
         if hasAmenityOutage(key, on: date) { return false }
-        if let amenity = amenities[key.rawValue] { return amenity.available }
+        if let amenity = amenities[key.rawValue] {
+            if let lastDay = amenity.validTo, date > lastDay { return nil }
+            return amenity.available
+        }
         if key == .divingTower, pools.contains(where: {
             $0.name.range(of: #"\bhopptorn(?:et|s\p{L}+)?\b"#, options: [.regularExpression, .caseInsensitive]) != nil
         }) {

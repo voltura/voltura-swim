@@ -123,9 +123,11 @@ export function parseGeoSeaHours(icelandic, english, source) {
     "desember - 28. febrúar", "16:00 - 22:00 (mán-fimmt)", "10:00 - 22:00 (föst-sun)",
     "Gestir geta notið baðanna til 21:45",
   ]);
-  assertCapturedLines(pageLines(load(english)), [
+  const lines = pageLines(load(english)).map(line => line === "Gests are able to enjoy the baths"
+    ? "Guests are able to enjoy the baths" : line);
+  assertCapturedLines(lines, [
     "December 1st - February 28th", "16:00 - 22:00 (Monday - Thursday)", "12:00 - 22:00 (Friday - Sunday)",
-    "Gests are able to enjoy the baths", "until 21:45",
+    "Guests are able to enjoy the baths", "until 21:45",
   ]);
   // Both operator pages agree on Monday–Thursday. The Friday–Sunday start and all festive dates are unresolved.
   const winterWeek = Array.from({ length: 7 }, (_, day) => day < 4 ? [interval("16:00-21:45")] : null);

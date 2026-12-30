@@ -1,0 +1,63 @@
+import { finnishAccordionArticle } from "./fi-visitor-accordion.mjs";
+import { applySkyPoolPage, skyPoolPage } from "./fi-sky-pool.mjs";
+import { finnishTariffFallback } from "./fi-browser-source.mjs";
+import { createHash } from "node:crypto";
+import { readNordicVisitorDocument } from "./nordic-visitor-document.mjs";
+import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
+import { reviewSlot, weeklyReviewSlots } from "./nordic-review-slots.mjs";
+import { finnishVisitorReviews } from "./fi-reviewed-visitor-facts.mjs";
+import { matchesFinnishVisitorReview, matchesFinnishVisitorSite, recordFinnishVisitorFacts } from "./fi-visitor-facts.mjs";
+
+const byFacility = Map.groupBy(finnishVisitorReviews, r => r.facility ?? r.section);
+const pages = finnishVisitorReviews.flatMap(r => r.entries.filter(e => e.digest));
+const slots = weeklyReviewSlots(pages.map(e => e.url));
+const tariffs = weeklyReviewSlots(pages.filter(e => e.admission).map(e => e.url));
+
+function scheduled(entry, checkedAt) {
+  // Published prices are hidden after 24 hours. Reserve a half-hour slot
+  // twice a day per tariff, leaving time to recover after a missed run.
+  const slot = reviewSlot(checkedAt);
+  return tariffs.has(entry.url) ? slot % 24 === tariffs.get(entry.url) % 24 : slot === slots.get(entry.url);
+}
+
+function visitorDocument(url, fetchImpl) {
+  return readNordicVisitorDocument(url, fetchImpl, { label: "Finnish", fallback: finnishTariffFallback });
+}
+
+export function finnishVisitorPages(market, facility, checkedAt, planning = false) {
+  if (market !== "fi") return [];
+  const sky = facility.id === "fi-hype-sky-pool" && skyPoolPage(facility, checkedAt);
+  const result = sky ? [sky] : [];
+  for (const review of byFacility.get(facility.id) ?? []) {
+    const section = facility.sections.find(s => s.id === review.section);
+    if (!section || !matchesFinnishVisitorReview(review, facility, section)) continue;
+    for (const entry of review.entries) {
+      if (!entry.digest || !(Date.parse(entry.checkedAt) <= Date.parse(checkedAt)) ||
+          (entry.lastAdmission && Date.parse(checkedAt) >= Date.parse(entry.lastAdmission)) ||
+          (!planning && !scheduled(entry, checkedAt))) continue;
+      const keys = Object.keys(entry.amenities ?? {});
+      if (entry.note) keys.push("visitor");
+      if (entry.admission) keys.push("admission");
+      if (entry.newPool) keys.push("dimensions");
+      if (entry.pools?.some(p => p.temperature)) keys.push("temperature");
+      result.push({ sectionId: section.id, url: entry.url, keys, review, entry,
+        ...(entry.pdf && { readDocument: visitorDocument }) });
+    }
+  }
+  return result;
+}
+
+export function applyFinnishVisitorPage(page, section, data, checkedAt) {
+  if (page.skyPool) return applySkyPoolPage(section, data, checkedAt);
+  const { entry, review } = page;
+  const digest = entry.pdf ? createHash("sha256").update(data).digest("hex") :
+    entry.panel ? finnishAccordionArticle(data, page.url, entry.panel).digest :
+    nordicPageFingerprint(data, page.url).digest;
+  if (page.sectionId !== section.id || !matchesFinnishVisitorSite(review, section) || page.url !== entry.url ||
+      !(Date.parse(entry.checkedAt) <= Date.parse(checkedAt)) ||
+      (entry.lastAdmission && Date.parse(checkedAt) >= Date.parse(entry.lastAdmission)) ||
+      digest !== entry.digest) {
+    throw new Error("Finnish visitor article changed. Check the current venue and terms before renewing its evidence.");
+  }
+  recordFinnishVisitorFacts(section, entry, checkedAt, true);
+}

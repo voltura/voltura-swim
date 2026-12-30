@@ -34,16 +34,27 @@ export function parseLaugarasLagoonHours(html, faq, source) {
 }
 
 export function parseSecretLagoonHours(html, faq, source) {
-  assertCapturedLines(pageLines(load(html)), [
+  const lines = pageLines(load(html));
+  const previous = "*on 24rd and 31st of December open from 10:00 to 18:00";
+  const updated = "*on 24rd of December open from 10:00 to 18:00";
+  const current = lines.includes(updated);
+  if (current && (checkEdition(source) < "2026-12-30" ||
+      lines.some(line => /31st of December|new year/iu.test(line)))) throw Error("Conflicting Secret Lagoon holiday notices");
+  assertCapturedLines(lines, [
     "Winter season", "1st of October to 31st of May", "Open daily: 10:00 to 19:00",
-    "*on 24rd and 31st of December open from 10:00 to 18:00",
+    current ? updated : previous,
   ]);
   const $ = load(faq);
   const text = normalized($("body").text());
   if (!/How long can guests swim in the pool after purchasing a ticket\?[^?]{1,600}Our regular closing time is a natural limit\./u.test(text)) {
     throw new Error("Missing Secret Lagoon statement about when bathing ends: " + secretFaqUrl);
   }
-  return lagoonHours(source, "10:00–19:00", [["2026-12-24", "10:00–18:00"], ["2026-12-31", "10:00–18:00"]]);
+  const dates = [["2026-12-24", "10:00–18:00"]];
+  if (!current) dates.push(["2026-12-31", "10:00–18:00"]);
+  const result = lagoonHours(source, "10:00–19:00", dates);
+  // A formerly explicit short day disappeared. Do not promise later bathing on that date.
+  if (current) result.exceptions.push({from: "2026-12-31", to: "2026-12-31", kind: "swim", unconfirmed: true});
+  return result;
 }
 
 export function parseFontanaLagoonHours(html, source) {
@@ -56,16 +67,23 @@ export function parseFontanaLagoonHours(html, source) {
 
 export function parseHrunalaugHours(html, source) {
   const lines = pageLines(load(html));
+  const current = lines.includes("New Year’s Eve and New Year’s Day opening");
+  if (current && (checkEdition(source) < "2026-12-28" || lines.includes("Opening hours during Christmas"))) {
+    throw Error("Conflicting Hrunalaug holiday notices");
+  }
   assertCapturedLines(lines, [
-    "Opening hours during Christmas",
-    "December 24th & 31st: Open from 10:00 to 16:00",
-    "December 27th: Open from 11:30 to 20:00",
+    ...(current ? ["New Year’s Eve and New Year’s Day opening",
+      "December 31st: Open from 10:00 to 16:00", "January 1st: Open from 11:00 to 20:00"] :
+      ["Opening hours during Christmas", "December 24th & 31st: Open from 10:00 to 16:00",
+        "December 27th: Open from 11:30 to 20:00"]),
     "All other days: Open from 10:00 to 20:00",
     "Winter season November 1st - March 14th",
     "10:00 - 20:00",
     "Access outside opening hours is not permitted",
   ]);
-  return lagoonHours(source, "10:00–20:00", [
+  return lagoonHours(source, "10:00–20:00", current ? [
+    ["2026-12-31", "10:00–16:00"], ["2027-01-01", "11:00–20:00"],
+  ] : [
     ["2026-12-24", "10:00–16:00"], ["2026-12-27", "11:30–20:00"], ["2026-12-31", "10:00–16:00"],
   ]);
 }

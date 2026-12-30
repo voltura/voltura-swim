@@ -16,6 +16,8 @@ export function isCatalogue(data, minimumFacilities = 1) {
   const text = value => typeof value === "string";
   const flag = value => typeof value === "boolean";
   const length = value => Number.isFinite(value) && value > 0;
+  const depth = value => Array.isArray(value) && value.length === 2 && Number.isFinite(value[0]) &&
+    value[0] >= 0 && length(value[1]) && value[0] <= value[1];
   const count = value => Number.isSafeInteger(value) && value >= 0;
   const list = (value, check) => Array.isArray(value) && value.every(check);
   const optional = (value, check) => value === undefined || check(value);
@@ -78,8 +80,11 @@ export function isCatalogue(data, minimumFacilities = 1) {
   const schedule = value => link(value) && validDates(value) && optional(value.length, length) && optional(value.checkedAt, stamp => stamp === "" || timestamp(stamp))
     && optional(value.windows, windows => list(windows, window => bounds(window) && date(window.date)
       && (window.publicLanes === null || Number.isInteger(window.publicLanes) && window.publicLanes >= 0) && list(window.activities, text)));
-  const amenity = value => (flag(value?.available) || value?.available === null)
-    && optional(value.count, count) && optional(value.source, source);
+  const amenity = (value, key) => (flag(value?.available) || value?.available === null)
+    && optional(value.count, count) && optional(value.source, source) && optional(value.validTo, date)
+    && optional(value.guidance, note => text(note) && note.trim().length > 0 && note.length <= 500
+      && amenityKeys.includes(key) && flag(value.available) && (key !== "classes" || value.available)
+      && timestamp(value.source?.checkedAt));
   const sectionIds = new Set();
 
   function isSection(section) {
@@ -120,8 +125,14 @@ export function isCatalogue(data, minimumFacilities = 1) {
       && optional(section.closure, notice) && list(section.notices, notice)
       && list(section.pools, pool => text(pool?.name) && optional(pool.temperature, temperature)
         && optional(pool.length, length) && optional(pool.swimLength, length) && optional(pool.kind, text)
+        && optional(pool.width, length) && optional(pool.depth, depth)
+        && optional(pool.depthMaximum, value => length(value) && pool.depth === undefined && pool.depthApproximate === undefined)
+        && optional(pool.depthApproximate, value => length(value) && pool.depth === undefined)
         && optional(pool.quantity, value => count(value) && value > 0) && optional(pool.lanes, count)
         && optional(pool.temperatureApproximate, waterTemperature)
+        && optional(pool.temperatureRangeApproximate, range => Array.isArray(range) && range.length === 2
+          && waterTemperature(range[0]) && waterTemperature(range[1]) && range[0] < range[1]
+          && pool.temperature === undefined && pool.temperatureApproximate === undefined && pool.temperatureMinimum === undefined)
         && optional(pool.temperatureMinimum, waterTemperature)
         && optional(pool.temperatureMinimumSource, source)
         && optional(pool.lanesSource, source) && optional(pool.temperatureSource, source) && optional(pool.restricted, flag => flag === true))
@@ -138,8 +149,8 @@ export function isCatalogue(data, minimumFacilities = 1) {
           text(photo.publisher) && Boolean(photo.publisher.trim()) && Boolean(photo.caption.trim()))))
       && optional(section.contact, contact => object(contact) && optional(contact.phone, text)
         && optional(contact.source, url) && optional(contact.facebook, url) && optional(contact.email, text) && optional(contact.phoneSource, url) && optional(contact.emailSource, url))
-      && object(section.amenities) && ["sauna", "hotTub", "gym", "classes"].every(key => amenity(section.amenities[key]))
-      && Object.values(section.amenities).every(amenity);
+      && object(section.amenities) && ["sauna", "hotTub", "gym", "classes"].every(key => key in section.amenities)
+      && Object.entries(section.amenities).every(([key, value]) => amenity(value, key));
   }
 
   return data?.version === 1 && validInstant(data.generatedAt) && list(data.directories, source)

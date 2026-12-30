@@ -1,4 +1,5 @@
 import { load } from "cheerio";
+import { hogbyDaySpaService } from "./hogby-day-spa-services.mjs";
 import { hotelSpaBrowserSource } from "./hotel-spa-browser-source.mjs";
 
 const patterns = {
@@ -132,6 +133,11 @@ export async function refreshSpaAmenities(section, prior, venue, fetchOfficial, 
     ...page,
     offers: await trySource(venue.name + " amenities " + page.url, async () => {
       const html = await fetchOfficial(page.url);
+      if (page.hogbyService) {
+        const { description } = hogbyDaySpaService(html, page.hogbyService);
+        const lines = description.split(/\n/u).map(normalize).filter(Boolean);
+        return reviewedAmenityOffers(lines, venue.name, page);
+      }
       const rendered = hotelSpaBrowserSource(page.url, html);
       return spaAmenityOffers(rendered ? await rendered : html, venue.name, page);
     }),

@@ -198,6 +198,7 @@ export function hoursFor(section: Section, hours: Hours, date: string, market: M
   for (const other of section.hours ?? []) {
     if (other === hours || !hoursInPeriod(other, date) || !sameHoursProgramme(hours, other)) continue;
     const variant = editionHours(section, other, date, market);
+    if (hours.kind === "entry" && result.length && hours.entryBeforeSwim !== other.entryBeforeSwim) return null;
     if (!variant || variant.length !== result.length || result.some((a, i) => {
       const b = variant[i];
       return a.start !== b.start || a.end !== b.end || Boolean(a.restricted) !== Boolean(b.restricted) ||
@@ -499,24 +500,27 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
   // bookable windows for booking-only sections), not the walk-in
   // intersection: a reception cutoff or an unknown gate must not erase it.
   // It is display evidence and, as before, is not freshness-filtered.
-  const today = combineBookings(sections.filter(publicSection).flatMap(section => section.hours
+  // A separate reservation-only area must not lengthen the public timetable
+  // on a walk-in card, or inherit the pool's drop-in hours on a booking card.
+  const today = (booking?: boolean) => intervals(combineBookings(sections.filter(section => publicSection(section) &&
+    (booking === undefined || Boolean(section.reservationOnly) === booking)).flatMap(section => section.hours
     .filter(group => group.kind === "swim" && includeHours(section, group))
     .flatMap(group => (hoursFor(section, group, date) ?? [])
       .filter(interval => section.reservationOnly ? generallyBookable(interval) : !interval.restricted)
-      .map(interval => (group.bookingSlots || group.weeklyBookingSlots) ? { ...interval, separate: true as const } : interval))));
+      .map(interval => (group.bookingSlots || group.weeklyBookingSlots) ? { ...interval, separate: true as const } : interval)))));
   const bookingStatus = (day: string, window: TimedBooking, windows: TimedBooking[]): Availability => {
-    const status: Availability = { kind: "booking", start: window.start, end: window.end, date: day, today: intervals(today) };
+    const status: Availability = { kind: "booking", start: window.start, end: window.end, date: day, today: today(true) };
     if (windows.some(value => value.separate)) status.bookingSlots = intervals(windows);
     else if (windows.length > 1) status.bookingWindows = intervals(windows);
     return status;
   };
-  if (facility.upcoming || !online || !sections.length) return { kind: "unconfirmed", today: intervals(today) };
+  if (facility.upcoming || !online || !sections.length) return { kind: "unconfirmed", today: today() };
   const verified = at(date, eligible, now);
   const current = verified.find(interval => minute >= interval.start && minute < interval.end);
   // The today line is the published water timetable, not the walk-in
   // intersection: a reception gate that ends before the water closes is a
   // separate gate (carried by end/lastEntry), never a shorter swim day.
-  if (current) return { kind: "open", start: current.start, end: current.end, today: intervals(today),
+  if (current) return { kind: "open", start: current.start, end: current.end, today: today(false),
     ...(current.lastEntry && { lastEntry: true }) };
   // The unconfirmed guard is about the queried date: it fires when today's
   // evidence is unresolved and today holds no verified window still ahead
@@ -565,22 +569,22 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
     for (let offset = 1; offset <= 7; offset++) {
       const day = addDays(date, offset);
       const next = dated(day, eligible, now)[0];
-      if (next) return { kind: "opens", start: next.start, date: day, today: intervals(today) };
+      if (next) return { kind: "opens", start: next.start, date: day, today: today(false) };
       const windows = bookable(day, eligible, now, true);
       if (windows.length) return bookingStatus(day, windows[0], windows);
     }
-    return { kind: "unconfirmed", today: intervals(today) };
+    return { kind: "unconfirmed", today: today() };
   }
   for (let offset = 0; offset <= 7; offset++) {
     const day = addDays(date, offset);
     const next = at(day, eligible, now).find(interval => offset > 0 || interval.start > minute);
-    if (next) return { kind: "opens", start: next.start, date: day, today: intervals(today) };
+    if (next) return { kind: "opens", start: next.start, date: day, today: today(false) };
     // The entry-unknown timetable fallback applies only to the queried date:
     // a verified swim window later today still yields "opens" when the gate
     // is unknown (case 1a), but a known-closed today must not be papered
     // over with a later date's window (Porvoo's Christmas Eve stays
     // "closed" even though 26 December has verified swim hours).
-    if (offset === 0 && unknown) return { kind: "opens", start: unknown.start, date: day, entryUnknown: true, today: intervals(today) };
+    if (offset === 0 && unknown) return { kind: "opens", start: unknown.start, date: day, entryUnknown: true, today: today(false) };
   }
   // No walk-in window in the next seven days, but a verified bookable window
   // exists: the hours are confirmed, entry is by booking only. The window is
@@ -597,7 +601,7 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
   const unprovedBooking = eligible.some(section => section.reservationOnly && section.hours.some(group =>
     group.kind === "swim" && includeHours(section, group) && fresh(group.source, now)
     && (hoursFor(section, group, date) ?? []).some(interval => !generallyBookable(interval))));
-  return { kind: unprovedBooking ? "unconfirmed" : "closed", today: intervals(today) };
+  return { kind: unprovedBooking ? "unconfirmed" : "closed", today: today() };
 }
 
 export function time(minute: number) {

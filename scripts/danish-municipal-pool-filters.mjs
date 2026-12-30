@@ -1,3 +1,4 @@
+import { retireDanishBoardClaim } from "./danish-diving-reviews.mjs";
 import { load } from "cheerio";
 
 const odense = "https://odense-idraetspark.dk/aabningstider-og-info/svoemmehallen-";
@@ -74,6 +75,7 @@ const venues = new Map([
   }],
   ["dk-skansen-svoemmehal", {
     code: "851", operator: "Nørresundby Idrætscenter", name: "Skansen Svømmehal", title: "Svømmehal med 50 meter bassin og Fun for børn", titleSelector: "h1",
+    updatedTitle: "Svømmehal til længder, leg og ro",
     url: "https://oplevskansen.dk/Svoemmehal.aspx", website: "https://oplevskansen.dk/", read: readSkansen,
   }],
   ["dk-fredericia-idraetscenter", {
@@ -121,7 +123,8 @@ function readOdense($, venue) {
     return { name, kind, length, temperature: waterTemperature(values, /^(\d{2}(?:,\d)?)° C$/u) };
   });
   const amenities = {
-    divingTower: cards.some(card => /^- med (?:1 meter vippe|1 og 3 meter vipper)/u.test(card.subtitle ?? "")),
+    divingTower: cards.some(card => card.heading === "Konkurrencebassin" &&
+      card.subtitle === "- med 1 og 3 meter vipper, samt 5 meter udspringsplatform"),
     accessible: cards.some(card => card.heading === room && card.values.some(value => /^Lift(?:e ved bassinerne| ved bassin placeret)/u.test(value))),
     gym: cards.some(card => card.heading === "Motionsrum" && /fri afbenyttelse|svømmebillet for adgang/u.test(card.subtitle ?? "")),
     relaxArea: cards.some(card => card.heading === "Relax Balkon" && card.subtitle === "- en sand wellness oase"),
@@ -145,7 +148,6 @@ function readMaglegaardsbadet($) {
     amenities: {
       accessible: lines.some(line => line.includes("lift til at assistere i og op af vandet")),
       sauna: lines.some(line => line.includes("omklædningsfaciliteter med saunaer")),
-      divingTower: lines.some(line => line.includes("1 og 3 meters vippe")),
     },
   };
 }
@@ -169,7 +171,6 @@ function readRoskildebadet($) {
   });
   return { pools, amenities: {
     accessible: cards.some(card => card.heading === "Terapi bassin" && card.lines.includes("Mulighed for lift")),
-    divingTower: cards.some(card => card.heading === "50 meter bassin" && card.lines.includes("3 meter vippe")),
   } };
 }
 
@@ -192,7 +193,6 @@ function readNyborg($) {
   }));
   return { pools, amenities: {
     accessible: lines.includes("Mobile handicaplifte ved bassinområder"),
-    divingTower: lines.includes("1 og 3 meter vippe"),
     sauna: lines.includes("Sauna i hhv. herre- og dame omklædningsrum"),
     hotTub: lines.includes("Spabad"),
   } };
@@ -215,7 +215,6 @@ function readSlotsoebadet($) {
   });
   return { pools, amenities: {
     hotTub: true,
-    divingTower: lines.some(line => line.startsWith("Konkurrencebassinet: ") && line.includes("1-meter og 3-meter vipper")),
   } };
 }
 
@@ -262,7 +261,34 @@ function readBirkerød($) {
   } };
 }
 
-function readSkansen($) {
+function readSkansen($, venue) {
+  if (normalize($("h1").text()) === venue.updatedTitle) {
+    $("style,script,noscript,svg,header,footer,nav,template,[hidden],[inert],[aria-hidden=true i]").remove();
+    $("[style]").filter((_, node) => /display\s*:\s*none|visibility\s*:\s*hidden/iu.test($(node).attr("style"))).remove();
+    // Each activity group owns its own list. Require the exact labelled
+    // basin before associating the cold-water range or an age limit with it.
+    const group = (heading, expected) => {
+      const card = $("li > h3").filter((_, node) => normalize($(node).text()) === heading);
+      const list = card.next("ul").children("li").toArray().map(node => normalize($(node).text()));
+      if (card.length !== 1 || !expected.every(name => list.filter(item => item === name).length === 1)) {
+        throw new Error("Missing Skansen basin details for " + heading);
+      }
+    };
+    const family = ["Familiebassin", "Strømbassin", "Småbørns- og babybassin"];
+    group("Fun: leg for hele familien", family);
+    group("Relax: ro for voksne fra 18 år", ["Varmtvandsbassin", "”Svends Kar” (13 til 14 grader)",
+      "Biosauna", "Udendørs varmtvandsbassin (åbner kl. 14.00 på hverdage)"]);
+    group("50-meterbassin: motion og vipper", ["8 svømmebaner"]);
+    group("Terapibassin: 35 grader til de mindste", ["35 grader varmt vand"]);
+    return { pools: [
+      { name: "50 m bassin", kind: "lap", length: 50, lanes: 8 },
+      { name: "Terapibassin", kind: "leisure", temperature: 35 },
+      ...family.map(name => ({ name, kind: "leisure" })),
+      { name: "Varmtvandsbassin (18+)", kind: "leisure" },
+      { name: "Svends Kar (18+)", kind: "leisure", temperature: [13, 14] },
+      { name: "Udendørs varmtvandsbassin (18+, hverdage fra kl. 14)", kind: "leisure" },
+    ], amenities: { sauna: true, relaxArea: true } };
+  }
   const lines = articleLines($, "h3, h4, p, li");
   if (!lines.some(line => line.startsWith("50 meter bassin: motion og vipper")) ||
       !lines.some(line => line.startsWith("Terapibassin: 35 grader til de mindste"))) {
@@ -271,7 +297,6 @@ function readSkansen($) {
   return { pools: [
     { name: "50 m bassin", kind: "lap", length: 50 }, { name: "Terapibassin", kind: "leisure", temperature: 35 },
   ], amenities: {
-    divingTower: lines.includes("1 meter vippe + 3 meter vippe"),
     sauna: lines.includes("Biosauna"),
     relaxArea: lines.some(line => line.startsWith("Relax: ro for voksne fra 18 år")),
   } };
@@ -284,7 +309,6 @@ function readFredericia($) {
   }
   return { pools: [{ name: lap25.name, kind: lap25.kind, length: 25 }], amenities: {
     sauna: lines.some(line => line.includes("vores saunaområde med både dampbad og biosauna")),
-    divingTower: lines.some(line => line.startsWith("Springbassin med 1, 3 og 5 meter vipper")),
     cafe: lines.some(line => line.includes("byder vores café Klubhuset på")),
   } };
 }
@@ -376,7 +400,8 @@ export function applyMunicipalPoolFilters(venue, section, html, checkedAt) {
   const $ = load(html);
   const canonicals = $('link[rel="canonical"]');
   const canonical = canonicals.attr("href");
-  const titles = $(venue.titleSelector ?? "main h1").filter((_, node) => normalize($(node).text()) === venue.title);
+  const titles = $(venue.titleSelector ?? "main h1").filter((_, node) =>
+    [venue.title, venue.updatedTitle].includes(normalize($(node).text())));
   if (titles.length !== 1 || canonicals.length > 1 ||
       (venue.code !== "461" && !venue.allowMissingCanonical || canonical) && canonical !== venue.url) {
     throw new Error("Municipal pool filter source identity changed");
@@ -422,4 +447,6 @@ export function applyMunicipalPoolFilters(venue, section, html, checkedAt) {
     section.sources.membership = source;
   }
   recordAmenities(section,amenities,source,canUpdate);
+  const area = venue.read === readOdense ? "main " : "";
+  retireDanishBoardClaim(section, source, articleLines($, area + ":is(p, li, h2, h3, h4)").join(" "));
 }

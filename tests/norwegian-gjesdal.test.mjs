@@ -47,9 +47,10 @@ test("Gjesdal refresh retains the last valid closure without refreshing timestam
 
 test("Ålgård's expired municipal edition is not fetched or used as a 2027 closure", async () => {
   const next = new Date("2027-01-01T10:00:00Z");
-  let fetched = false;
-  const result = await refreshNordicCatalogue(seed, { now: next,
-    fetchImpl: async () => { fetched = true; return new Response(fixture); } });
-  assert.equal(fetched, false);
+  const urls = [];
+  const result = await refreshNordicCatalogue(seed, { now: next, report() {},
+    fetchImpl: async url => { urls.push(url); return new Response(fixture); } });
+  assert.deepEqual(urls, ["https://www.gjesdal.kommune.no/aktuelt/status-algard-svommehall.534530.aspx"]);
+  assert.deepEqual(result.facilities[0].sections[0].sources.status, seed.facilities[0].sections[0].sources.status);
   assert.equal(availability(result.facilities[0], next, true).kind, "unconfirmed");
 });

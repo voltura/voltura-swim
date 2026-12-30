@@ -41,7 +41,7 @@ test("Åland directory matches the new facilities without lending a pool or a cl
       gym: ["ax-alands-idrottscenter", folkhalsan, resort],
       accessible: [...publicHalls, "ax-eckero-camping-stugor"],
       babysim: ["ax-mariebad", folkhalsan], hotTub: [...mixed, hotel, resort],
-      relaxArea: [hotel, "ax-hotell-adlon", "ax-hotell-savoy", "ax-mariebad"],
+      relaxArea: [hotel, "ax-hotell-adlon", "ax-hotell-savoy", "ax-mariebad", "ax-eckero-camping-stugor"],
     };
     for (const [key, ids] of Object.entries(expected)) assert.deepEqual(amenity(key).sort(), ids.sort(), key);
     assert.deepEqual(matches({ spa: true }).sort(), [...mixed, "ax-mariebad", hotel].sort());

@@ -1483,3 +1483,10 @@ test("Vierumäki printed hours are swim hours; entry ends 30 min earlier; mainte
     vierumakiHtml.replace("14.–17.12.2026", "14.–16.12.2026"), source, "fi-vierumaen-uimahalli"),
     /Vierumäki maintenance closure/);
 });
+
+test("Louhi accepts only the matching repeated public holiday hours in the footer", () => {
+  const page = louhiHtml.replace("Louhi sulkeutuu klo 18", "Arkipyhinä klo 11-18</p><p>Louhi sulkeutuu klo 18");
+  const id = "fi-vesimaailma-louhi";
+  assert.deepEqual(parseLouhiPool(page,source,id),parseLouhiPool(louhiHtml,source,id));
+  assert.throws(()=>parseLouhiPool(page.replace("Arkipyhinä klo 11-18","Arkipyhinä klo 11-19"),source,id));
+});

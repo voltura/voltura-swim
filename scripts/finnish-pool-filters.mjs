@@ -1,4 +1,5 @@
 import { load } from "cheerio";
+import { helsinkiFilterProof } from "./fi-helsinki-filters.mjs";
 import { publicFilters } from "./fi-public-filters.mjs";
 import { municipalFilters } from "./fi-municipal-filters.mjs";
 
@@ -331,9 +332,16 @@ export function finnishPoolFilterSource(market, facility, section) {
   // reviewed seed already carries the official page (venue.url), and may
   // name the previous operator (venue.operatorAlias) after an operator
   // change. Either snapshot generation then passes; a third value fails.
-  if (!venue || market !== "fi" || facility.id !== section.id || facility.name !== venue.name ||
-      (facility.operator !== venue.operator && facility.operator !== venue.operatorAlias &&
-        !(facility.id === "fi-kuntolaakson-uimahalli" && facility.operator === "")) ||
+  if (!venue || market !== "fi" || facility.id !== section.id) return;
+  // The old Kotka catalogue used both a different name and an empty
+  // operator. Match that pair together and only for the same sauna.
+  const prior = venue.previousIdentity;
+  const previous = prior && facility.name === prior.name && section.name === prior.name &&
+    facility.operator === prior.operator && section.website === venue.url && facility.sections.length === 1;
+  const current = facility.name === venue.name && (!prior || section.name === venue.name) &&
+    (facility.operator === venue.operator || facility.operator === venue.operatorAlias ||
+      (facility.id === "fi-kuntolaakson-uimahalli" && facility.operator === ""));
+  if ((!previous && !current) ||
       facility.municipalityCode !== venue.code ||
       facility.sections[0] !== section || section.environment !== (venue.environment ?? "indoor") ||
       (section.reservationOnly && !venue.allowReservationOnly) || !section.website ||
@@ -348,7 +356,8 @@ export function finnishPoolFilterSource(market, facility, section) {
 export function finnishPoolFilterSources(market, facility, section) {
   const venue = finnishPoolFilterSource(market, facility, section);
   if (!venue?.extraSources) return [];
-  const { extraSources, headings: _headings, canonical: _canonical, absent: _absent, amenities: _amenities, ...base } = venue;
+  const { extraSources, headings: _headings, canonical: _canonical, revisedIdentity: _identity,
+    formerUrl: _former, sourceTitle: _title, amenityNotes: _notes, absent: _absent, amenities: _amenities, ...base } = venue;
   return extraSources.map(extra => {
     const descriptor = { ...base, amenities: {}, ...extra, absent: extra.absent ?? {}, sectionId: section.id };
     descriptor.keys = Object.keys({ ...descriptor.amenities, ...descriptor.absent });
@@ -360,8 +369,7 @@ const normalize = text => text.replace(/\s+/gu, " ").trim();
 const matches = (evidence, text) => (Array.isArray(evidence) ? evidence : [evidence])
   .every(pattern => pattern.test(text));
 
-export function applyFinnishPoolFilters(venue, section, html, checkedAt) {
-  const $ = load(html);
+function visiblePoolText($, venue) {
   // Valkeakoski's amenity proof sits in collapsed accordion panels
   // (aria-hidden until expanded, verified live 2026-12-12); expose only
   // those reviewed panels, mirroring the Flamingo spa precedent.
@@ -380,13 +388,45 @@ export function applyFinnishPoolFilters(venue, section, html, checkedAt) {
   }
   $("script,style,noscript,template,nav,footer,[hidden],[inert],[aria-hidden=true i]").remove();
   $("[style]").filter((_, node) => /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\b/iu.test($(node).attr("style"))).remove();
-  const canonical = $('head link[rel="canonical"]').attr("href");
-  const headings = venue.headings ?? [venue.h1];
-  if ($('head link[rel="canonical"]').length > 1 || (canonical && new URL(canonical,venue.url).href !== (venue.canonical ?? venue.url)) ||
-      $("h1").length !== headings.length || headings.some((expected,i)=>normalize($("h1").eq(i).text()) !== expected)) {
+  const links = $('head link[rel="canonical"]');
+  const canonical = links.length ? new URL(links.attr("href"), venue.url).href : "";
+  const headings = $("h1").map((_, h1) => normalize($(h1).text())).get();
+  const matchesHeadings = expected => expected.length === headings.length &&
+    expected.every((heading, i) => heading === headings[i]);
+  const original = (!canonical || canonical === (venue.canonical ?? venue.url)) &&
+    matchesHeadings(venue.headings ?? [venue.h1]);
+  // The replacement layouts have the same scoped facility and proof, but
+  // changed their canonical language, headline or heading count. Check the
+  // exact new title as well. A different page at the same host fails closed.
+  const layout = venue.revisedIdentity;
+  const hasTitle = (title, count = 1) => {
+    const titles = $("head > title");
+    return titles.length === count && titles.toArray().every(t => normalize($(t).text()) === title);
+  };
+  if (venue.sourceTitle && (canonical !== venue.url || !hasTitle(venue.sourceTitle))) {
+    throw Error("Finnish pool filter source identity changed: " + venue.name);
+  }
+  const revised = layout && canonical === (layout.noCanonical ? "" : venue.url) &&
+    hasTitle(layout.title, layout.titleCopies) && matchesHeadings(layout.headings);
+  if (links.length > 1 || $("meta[http-equiv=refresh i]").length || (!original && !revised)) {
     throw new Error("Finnish pool filter source identity changed: " + venue.name);
   }
-  const text = normalize(($("main").length ? $("main") : $("body")).text());
+  let body = $("main").length ? $("main") : $("body");
+  if (revised && layout.scope) {
+    // Salo moved the spring programme into a sibling of its empty main.
+    body = $(layout.scope).has("h1");
+    if (body.length !== 1 || normalize(body.find("h1").text()) !== layout.headings.at(-1)) {
+      throw Error("Unexpected municipal pool programme layout");
+    }
+  }
+  // VesPeli now inserts soft hyphens inside each word, including pool names.
+  return normalize(revised && layout.softHyphens ? body.text().replace(/\u00ad/gu, "") : body.text());
+}
+
+export function applyFinnishPoolFilters(venue, section, html, checkedAt) {
+  const $ = load(html);
+  const proof = helsinkiFilterProof($, venue, section, checkedAt);
+  const text = proof?.text ?? visiblePoolText($, venue);
   if (!text) throw new Error("Finnish pool filter source has no readable content: " + venue.name);
   // Withdraw only this legacy directory attribution. The venue advertises
   // a springboard, which establishes neither presence nor absence of a tower.
@@ -400,15 +440,27 @@ export function applyFinnishPoolFilters(venue, section, html, checkedAt) {
   const source = { url: venue.url, checkedAt };
   // A newer reviewed source from another official page is never clobbered;
   // this page only refreshes its own proof or fills an unknown.
-  const canUpdate = previous => !previous?.source || previous.source.url === venue.url &&
+  const canUpdate = previous => !previous?.source ||
+    (previous.source.url === venue.url || venue.formerUrl && previous.source.url === venue.formerUrl) &&
     Date.parse(previous.source.checkedAt) <= Date.parse(checkedAt);
   for (const [key, evidence] of Object.entries(venue.amenities)) {
     const previous = section.amenities[key];
     if (previous?.available === false || !canUpdate(previous) || !matches(evidence, text)) continue;
     // Unchanged value from the same page keeps its original proof stamp:
     // a withheld/failed hours refresh must leave the venue byte-identical.
-    if (previous?.available === true && previous.source?.url === venue.url) continue;
-    section.amenities[key] = { ...previous, available: true, source };
+    const validTo = key === "classes" && proof?.validTo;
+    if (previous?.available === true && previous.source?.url === venue.url) {
+      // The earlier Jakomäki proof named the term but omitted its last
+      // swim lesson. Only add the date to that exact undated city record.
+      if (validTo && !previous.validTo && !previous.guidance &&
+          previous.note === "Kevätkauden 2027 kuntosalikurssit ja uimakoulut Jakomäen uimahallissa." &&
+          previous.source.checkedAt === "2026-12-12T12:25:00.000Z") {
+        section.amenities[key] = { ...previous, source, validTo };
+      }
+      continue;
+    }
+    const note = previous?.note ?? venue.amenityNotes?.[key];
+    section.amenities[key] = { ...previous, available: true, source, ...(note && { note }), ...(validTo && { validTo }) };
   }
   for (const [key, evidence] of Object.entries(venue.absent ?? {})) {
     const previous = section.amenities[key];

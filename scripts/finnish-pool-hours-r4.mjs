@@ -150,7 +150,10 @@ export function isSupersededKinnulaClosure(closure) {
 export function parseKinnulaR4Pool(html, source, id) {
   if (!kinnulaR4PoolUrl(id)) throw new Error(`Not a Kinnula pool: ${id}`);
   assertEdition(source);
-  const lines = mainLines(html);
+  // The municipality added the abbreviation "klo." between the date
+  // and clock in its six special-opening rows. Keep the clocks pinned.
+  const lines = mainLines(html).map(line => line.replace(
+    /((?:21|22|26|28|29|30)\.12\.2026) klo\. (?=\d{2}\.\d{2}-\d{2}\.\d{2}$)/u, "$1 "));
   requireText(lines, "JOULUN JA VUODENVAIHTEEN AUKIOLOAJAT", "Kinnula Christmas heading");
   requireText(lines, "Parillisina viikkoina (Vko 44, 46, 48, 50)", "Kinnula even-week rule");
   requireText(lines, "Lauantai 10.00-18.00", "Kinnula Saturday hours");

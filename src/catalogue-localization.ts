@@ -14,8 +14,14 @@ export async function loadCataloguePhrases(locale: Language, onReady: () => void
   const additional = activeMarket === "se" && locale !== "en" && !labels.has(locale);
   if (phrases && !additional) return;
   loading.add(locale);
-  const workers = additional && import.meta.env?.PROD && navigator.serviceWorker;
-  const firstVisit = workers && !workers.controller;
+  let firstVisit: ServiceWorkerContainer | undefined;
+  if (additional && import.meta.env?.PROD) {
+    // Denied worker storage must not block importing the requested language.
+    try {
+      const workers = navigator.serviceWorker;
+      if (workers && !workers.controller) firstVisit = workers;
+    } catch { /* Continue without the optional offline cache hint. */ }
+  }
   // Load only the requested language. A previous release may have cached an
   // incorrect automatic translation. Either asset can still work offline.
   await Promise.allSettled([
@@ -26,7 +32,7 @@ export async function loadCataloguePhrases(locale: Language, onReady: () => void
   loading.delete(locale);
   if (firstVisit && labels.has(locale)) {
     // The module may have loaded before the first worker could intercept it.
-    void workers.ready.then(registration => registration.active?.postMessage({ type: "CACHE_LANGUAGE", locale }))
+    void firstVisit.ready.then(registration => registration.active?.postMessage({ type: "CACHE_LANGUAGE", locale }))
       .catch(() => {});
   }
   onReady();

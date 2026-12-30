@@ -1,7 +1,9 @@
+import { mariebad, previousMariebad } from "./mariebad.mjs";
+
 // Reviewed operator and local association pages. Keep the original proof date on replay.
 const sites = new Map([
   ["ax-mariebad", {
-    website: "https://www.mariehamn.ax/idrott-och-fritid/badhuset-mariebad",
+    website: mariebad, alternateWebsite: previousMariebad,
     operator: "Mariehamns stad", municipality: "478", address: "Österleden 68, 22100 Mariehamn", environment: "indoor",
   }],
   ["ax-alands-idrottscenter", {
@@ -49,30 +51,31 @@ export function matchesAlandSite(facility) {
   const site = sites.get(facility.id);
   return !!site && facility.sections.length === 1 && section.id === facility.id &&
     facility.operator === site.operator && facility.municipalityCode === site.municipality &&
-    section.website === site.website && section.address === site.address && section.environment === site.environment;
+    (section.website === site.website || Boolean(site.alternateWebsite && section.website === site.alternateWebsite)) &&
+    section.address === site.address && section.environment === site.environment;
 }
 
 const pages = [
   ["ax-mariebad", {
-    url: "https://www.mariehamn.ax/idrott-och-fritid/mariebad/rekreationsbad-och-bassanger",
-    title: "Rekreationsbad och bassänger | Mariehamns stad", heading: "Rekreationsbad och bassänger",
+    url: mariebad + "/bad-bassanger-och-sandstrand",
+    title: "Bad, bassänger och sandstrand | Mariehamns stad", heading: "Bad, bassänger och sandstrand",
     proof: {
-      sauna: "Här finns bland annat bastu, omklädningsrum",
-      hotTub: "rekreationsbassängen med separat småbarnsbassäng samt bubbelpool",
+      sauna: "badhusets bassänger, bastu, ångbastu",
+      hotTub: "Här finns massagestrålar, bubbelpool",
     },
   }],
   ["ax-mariebad", {
-    url: "https://www.mariehamn.ax/idrott-och-fritid/mariebad/cafe-och-restaurang",
-    title: "Café och restaurang | Mariehamns stad", heading: "Café och restaurang",
+    url: mariebad,
+    title: "Badhuset Mariebad | Mariehamns stad", heading: "Badhuset Mariebad",
     proof: {
       cafe: "Thai Orchid Restaurang & Café finns inne i Mariebad.",
     },
   }],
   ["ax-mariebad", {
-    url: "https://www.mariehamn.ax/idrott-och-fritid/mariebad/relaxavdelning",
+    url: mariebad + "/relaxavdelning",
     title: "Relaxavdelning | Mariehamns stad", heading: "Relaxavdelning",
     proof: {
-      relaxArea: "I relaxavdelningen finns bubbelpool, bastu och ångbastu.",
+      relaxArea: "På relaxavdelningen finns bubbelpool, bastu, ångbastu",
     },
   }],
   ["ax-alands-idrottscenter", {
@@ -192,6 +195,7 @@ const pages = [
     proof: {
       sauna: "Bastu stugby (El bastu) och Bastu Camping (El bastu)",
       hotTub: "Badtunnan bokas minst 4h innan.",
+      relaxArea: "Ni kan även njuta på solterrassen i lugn och vacker omgivning.",
     },
     checks: [
       "Boka Badtunna StugbyBokningstider 12.00-14.00 14.15-16.15 16.30-18.30 18.45-20.45 21.00-23.00",
@@ -230,4 +234,4 @@ const pages = [
 ];
 
 export const alandFilterPages = pages.map(([id, page]) =>
-  [id, { ...page, website: sites.get(id).website }]);
+  [id, { ...page, website: sites.get(id).website, alternateWebsite: sites.get(id).alternateWebsite }]);

@@ -72,8 +72,12 @@ export function hagabadetHours($, venue, source, today, faq) {
   const group = { ...makeGroup({ label: "Spa", kind: "swim" }, week, source), facilityOnly: true };
   const published = readRows(tabs[1]);
   const edition = exceptions2026[id];
-  if (published.length !== Object.keys(edition).length ||
-      Object.keys(edition).some(label => published.filter(([current]) => current === label).length !== 1)) {
+  // Hagabadet removes expired rows from each site's tab. Keep the two weekday anchors
+  // that identify the year and require every remaining date for this venue.
+  const posted = new Set(published.map(([label]) => label));
+  if (posted.size !== published.length || [...posted].some(label => !Object.hasOwn(edition, label)) ||
+      Object.entries(edition).some(([label, date]) => date >= today && !posted.has(label)) ||
+      !posted.has("Onsdag 6/1:") || !posted.has("Lördag 23 jan:")) {
     throw new Error("Unreviewed Hagabadet holiday edition");
   }
   const exceptions = [];

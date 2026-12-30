@@ -3,11 +3,12 @@ import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { isMarket } from "../src/markets.ts";
 import { amenityKeys } from "../src/model.ts";
+import { marketClock, recordedAmenity } from "./collection-health.mjs";
 import { facilityThumbnails } from "../src/photos.ts";
 
 // Retain coverage bits only. Changed addresses, prose and proof timestamps
 // should not count as additional coverage or enter this private baseline.
-function snapshot(catalogue) {
+function snapshot(catalogue, date) {
   const covers = facilityThumbnails(catalogue.facilities);
   return catalogue.facilities.map(f => ({
     id: f.id,
@@ -18,7 +19,7 @@ function snapshot(catalogue) {
     sections: f.sections.map(s => ({
       id: s.id,
       hours: s.hours.some(group => group.kind === "swim"),
-      filters: amenityKeys.filter(key => typeof s.amenities[key]?.available === "boolean")
+      filters: amenityKeys.filter(key => typeof recordedAmenity(f, s, key, date).available === "boolean")
     }))
   }));
 }
@@ -73,7 +74,7 @@ export async function publishedOutcomes(catalogues, dir, now = new Date()) {
       results.push(previous.result);
       continue;
     }
-    const facilities = snapshot(catalogue);
+    const facilities = snapshot(catalogue, marketClock(market, now).date);
     const result = compare(market, previous, release, facilities);
     const temp = file + "." + randomUUID() + ".tmp";
     try {

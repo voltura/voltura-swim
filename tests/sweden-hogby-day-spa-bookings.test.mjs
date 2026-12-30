@@ -97,26 +97,45 @@ test("registered Högby collection exposes only live dated choices and preserves
   const old = catalog.facilities.find(item => item.sections.some(section => section.id === "hogby-spa"));
   assert.ok(old);
   const stamp = date + "T08:00:00Z";
-  const operator = '<link rel="canonical" href="' + hogbyPackagePage + '"><h1>Badpaket</h1>' +
-    '<article id="post-362"><div class="entry-content"><p>Badpaket, 3 timmar, tisdag-fredag.</p>' +
-    '<p>Förmiddag 09.30-13.00<br>Eftermiddag 13.00-16.30<br>Kväll 17.00-20.30</p>' +
-    '<p>Badpaket, 3 timmar, lördag 09.30-13.00</p><p>Söndagar, 09.30-13.00</p></div></article>' +
-    '<a href="' + hogbyCalendarUrl + '">Boka direkt!</a>';
-  const access = '<article id="post-165"><div class="entry-content"><p><em>Alla besök förbokas.</em></p></div></article>';
+  const origin = "https://hogbygard.bokamera.se";
+  const path = "/book/services/badpaket-123418/availabletimes";
+  const provider = origin + path;
+  const page = "https://www.hogbygard.se/spadag/boka";
+  const operator = '<link rel=canonical href="' + page + '"><main><h1>Boka spadag</h1>' +
+    "<p>Välj spadag eller behandling och se lediga tider och priser. Vid bokning samma dag - ring eller mejla.</p></main>";
+  const schema = data => '<script type="application/ld+json">' + JSON.stringify(data) + "</script>";
+  const product = '<link rel=canonical href="' + origin + "/sv" + path + '"><title>Boka Badpaket | Högby Spa och Konferens</title>' +
+    schema({ "@type": "DaySpa", "@id": origin + "/#business", name: "Högby Spa och Konferens",
+      address: { streetAddress: "Högby Gård 312", addressLocality: "Borensberg" }, sameAs: ["https://www.hogbygard.se"] }) +
+    schema({ "@type": "Service", "@id": origin + "/#service-123418", url: origin + "/sv" + path,
+      provider: { "@id": origin + "/#business" }, name: "Badpaket", description: "Tillgång till vår fina spaavdelning. Åldersgräns 15 år.",
+      offers: [{ "@type": "Offer", url: origin + "/sv" + path, priceCurrency: "SEK", price: 590 }] });
   const scope = async (label, run) => {
-    if (!/Högby|hogby|timecenter/u.test(label)) return;
+    if (!/Högby|hogby/u.test(label)) return;
     try { return await run(); } catch { return; }
   };
-  const read = async url => url === hogbyCalendarUrl ? calendar() : calendar("2026-12-21");
+  const id = "e88abf60-5239-4159-9fb2-61c04f9ed6b1";
   const check = (prior, checkedAt, mode) => importRegistered(async url => {
     if (mode === "outage") throw Error("offline");
-    if (url === hogbyPackagePage) return mode === "withdrawn" ? operator.replace("Boka direkt!","Kontakta oss") : operator;
-    if (url === "https://spa.hogbygard.se/spa/dagspa/") return access;
+    if (url === page) return mode === "withdrawn" ? operator.replace("Boka spadag", "Kontakta oss") : operator;
+    if (url === provider) return product;
+    if (url === "https://www.hogbygard.se/spadag") return "<main>Dagspa</main>";
     throw Error("outside fixture");
   }, scope, { facilities: [prior] }, checkedAt, date, undefined, {
-    readHogbyCalendar: mode === "empty" ? async url => (await read(url)).replaceAll('class="slot fourrows"', 'class="slot fourrows closed"') : read,
-  })
-    .then(items => items.find(item => item.sections[0].id === "hogby-spa"));
+    readHogbyCalendar: async url => {
+      assert.equal(url, provider);
+      const seats = mode === "empty" ? 0 : 4;
+      return [["2026-12-13", "2026-12-20", "2026-12-15"], ["2026-12-20", "2027-01-17", "2026-12-22"]]
+        .map(([from, to, day]) => ({
+          url: "https://api.bookmore.com/services/123418/availabletimes?" + new URLSearchParams({
+            CompanyId: id, From: from + "T23:00:00.000Z", To: to + "T22:59:59.999Z", Duration: "210",
+          }), status: 200, data: { CompanyId: id, ServiceId: 123418, TimesFreeTextSingle: "plats kvar", TimesFreeTextMultiple: "platser kvar",
+            Times: [["09:30", "13:00"], ["12:00", "15:30"]].map(([a,b]) => ({
+              From: day + "T" + a + ":00", To: day + "T" + b + ":00", Free: seats, FreeSpots: seats, ExceptionTexts: [],
+            })) },
+        }));
+    },
+  }).then(items => items.find(item => item.sections[0].id === "hogby-spa"));
   const scanned = await check(old, stamp);
   assert.ok(isCatalogue({ version: 1, generatedAt: stamp, directories: [], facilities: [scanned] }));
   const section = scanned.sections[0];

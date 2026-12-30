@@ -1,5 +1,5 @@
-import { addDays, fresh, localClock, planDateCount, publicHoursFor, type SharedSwimPlan } from "./availability";
-import { findFacilities, foldSearchText, initialFilters, radiusOptions, type DirectoryResult, type Filters, type Point } from "./directory";
+import { addDays, localClock, planDateCount, type SharedSwimPlan } from "./availability";
+import { candidateArrivalMinutes, findFacilities, foldSearchText, initialFilters, radiusOptions, type DirectoryResult, type Filters, type Point } from "./directory";
 import { countyForMunicipality, municipalities, municipalityCode } from "./geography";
 import { marketInfo } from "./markets";
 import type { Facility } from "./model";
@@ -29,23 +29,8 @@ export function directoryRecovery(facilities: Facility[], filters: Filters, poin
         if (!status || status.kind !== "open" && status.kind !== "opens") return [];
         const date = status.date ?? reference.date;
         if (date > lastDate || date < today.date || date < reference.date) return [];
-        // Check real admission starts and lane reopenings. Merged programme
-        // hours alone can hide a second sales window or a later long swim.
-        const times = new Set<number>();
+        const times = candidateArrivalMinutes(section, date, now);
         if (status.start !== undefined) times.add(status.start);
-        for (const group of section.hours) {
-          if (group.kind !== "swim" || !fresh(group.source, now)) continue;
-          for (const window of publicHoursFor(section, group, date) ?? []) {
-            if (!window.restricted) times.add(window.start);
-          }
-        }
-        for (const schedule of section.schedules) {
-          if (!schedule.checkedAt || !schedule.from || !schedule.to || date < schedule.from || date > schedule.to
-            || !fresh({ url: schedule.url, checkedAt: schedule.checkedAt }, now)) continue;
-          for (const window of schedule.windows ?? []) {
-            if (window.date === date && window.publicLanes === 0) times.add(window.end);
-          }
-        }
         return [...times].filter(minute => minute < 1440 && (date > today.date || minute > today.minute)
           && (date > reference.date || minute > reference.minute)).map(minute => ({ facility, plan: candidateTime(date, minute) }));
       }));

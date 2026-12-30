@@ -104,3 +104,18 @@ test("municipal pool booking translations preserve the operator’s current cont
   assert.equal(reviewedBooking("Bokning av simhallen: Annan förening, 0644-111 22", "en"), undefined);
   assert.equal(reviewedBooking(name + contacts[0] + " endast för skolor", "de"), undefined);
 });
+
+test("course instructions use only reviewed text even when the same words label an image", () => {
+  const guidance = "Boka vattengympa i förväg";
+  const values = labels({ amenities: { classes: { guidance } }, photos: [{ caption: guidance }] });
+  assert.equal(values.get(guidance), true);
+});
+
+test("photo translations preserve venue names, the kind of pool and its location", async () => {
+  const reviewed = await reviewedLabels();
+  assert.equal(reviewed["Utomhusbadet i Rätan"].pl, "Rätan · Kąpielisko na świeżym powietrzu");
+  assert.equal(reviewed["Vattenhuset i Tyresö"]["pt-BR"], "Vattenhuset · Tyresö");
+  assert.equal(reviewed["Takpoolen på Cloud Spa"].fi, "Cloud Spa · Kattoallas");
+  assert.equal(reviewed["Utomhuspoolen på Hotell Havsbaden"]["zh-TW"], "Hotell Havsbaden · 戶外泳池");
+  assert.equal(reviewed["Utomhuspoolen på terrassen vid Smögens Hafvsbad"].es, "Smögens Hafvsbad · Piscina al aire libre en la terraza");
+});

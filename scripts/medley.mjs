@@ -355,8 +355,8 @@ const outdoorSections = {
   },
   logarangsbadet: {
     pools: [
-      { name: "Stora bassängen", kind: "leisure", length: 40, temperature: [26, 26] },
-      { name: "Mindre bassäng och splashområde", kind: "leisure", temperature: [26, 26] },
+      { name: "Stora bassängen", kind: "leisure", length: 40 },
+      { name: "Mindre bassäng och splashområde", kind: "leisure" },
     ],
   },
   tinnerbacksbadet: {
@@ -862,6 +862,17 @@ export function medleyRoster(html) {
   return entries;
 }
 
+function simstadionPools($, source) {
+  if (!source || normal($("main h1").text()) !== "Bad & upplevelser i Varberg") return simstadion.pools;
+  const rows = $("main article > p").toArray().map(node => normal($(node).text()))
+    .map(line => line.match(/^På härliga Simstadion .*motionsbassäng om 50-meter med 8 banor, hoppbassäng med trampolin och svikter, undervisningsbassäng och plaskbassäng för de yngsta barnen\. Vattnet är klorerat och tempererat havsvatten som håller (\d{2})[-–](\d{2})°C\./u))
+    .filter(Boolean);
+  if (rows.length !== 1) return simstadion.pools;
+  const [low, high] = rows[0].slice(1).map(Number);
+  if (!(low > 0 && low <= high && high <= 45)) return simstadion.pools;
+  return simstadion.pools.map(pool => ({ ...pool, temperature: [low, high], temperatureSource: source }));
+}
+
 function medleyPools($, hours) {
   const text = $("main p, main li").toArray().map(item => normal($(item).text())).filter(line => line && line.length <= 550);
   const candidates = text.flatMap(line => {
@@ -925,14 +936,15 @@ async function fetchMedleyFacts(venue, url, fetchOfficial) {
   return html;
 }
 
-function measuredPool(name, kind, value, length) {
+function measuredPool(name, kind, value, length, source) {
   const temperature = Number(value?.replace(",", "."));
   return { name, ...(kind && { kind }), ...(length && { length }),
-    ...(temperature > 0 && temperature < 45 && { temperature: [temperature, temperature] }) };
+    ...(temperature > 0 && temperature < 45 && { temperature: [temperature, temperature], ...(source && { temperatureSource: source }) }) };
 }
 
-function localMedleyPools(venue, $, details) {
+function localMedleyPools(venue, $, details, source) {
   if (!poolFactsPaths[venue.id]) return;
+  const measure = (name, kind, value, length) => measuredPool(name, kind, value, length, source);
   const text = details.text.join(" ");
   const count = details.text.find(line => /^\d+ bassänger$/iu.test(line));
   if (venue.id === "pingvinen") {
@@ -942,9 +954,9 @@ function localMedleyPools(venue, $, details) {
       const row = /^(.*?)\s*:\s*(\d{1,2}(?:[.,]\d+)?)\s*grader$/iu.exec(line.trim());
       if (!row) return [];
       const label = row[1];
-      if (label === "50:an" && /\b50-meters\s*bassäng/iu.test(text)) return [measuredPool("50-metersbassäng", "lap", row[2], 50)];
-      if (/^Multi\s*\d+$/iu.test(label)) return [measuredPool(label.replace(/^Multi\s*/iu, "Multibassäng "), "teaching", row[2])];
-      return [measuredPool(label, /^(?:Plaskbassäng|Aktivitetsbassäng|Varmpool)$/iu.test(label) ? "leisure" : undefined, row[2])];
+      if (label === "50:an" && /\b50-meters\s*bassäng/iu.test(text)) return [measure("50-metersbassäng", "lap", row[2], 50)];
+      if (/^Multi\s*\d+$/iu.test(label)) return [measure(label.replace(/^Multi\s*/iu, "Multibassäng "), "teaching", row[2])];
+      return [measure(label, /^(?:Plaskbassäng|Aktivitetsbassäng|Varmpool)$/iu.test(label) ? "leisure" : undefined, row[2])];
     });
     if (pools.length) details.pools = pools;
   } else if (venue.id === "ramdalens-sportcenter") {
@@ -952,14 +964,14 @@ function localMedleyPools(venue, $, details) {
     const shared = details.text.find(line => /^Vattentemperatur .*?\(3 pooler\)$/iu.test(line))?.match(/(\d{1,2}(?:[.,]\d+)?)\s*°C/iu)?.[1];
     const cold = text.match(/\bKallpool (\d{1,2}(?:[.,]\d+)?)\s*°C/iu);
     const pools = [];
-    if (lap) pools.push(measuredPool(lap[1] + "-metersbassäng", "lap", shared, Number(lap[1])));
-    if (/\bundervisningsbassäng\b/iu.test(text)) pools.push(measuredPool("Undervisningsbassäng", "teaching", shared));
-    if (/\bplaskbassäng\b/iu.test(text)) pools.push(measuredPool("Plaskbassäng", "leisure", shared));
-    if (cold) pools.push(measuredPool("Kallpool", "leisure", cold[1]));
+    if (lap) pools.push(measure(lap[1] + "-metersbassäng", "lap", shared, Number(lap[1])));
+    if (/\bundervisningsbassäng\b/iu.test(text)) pools.push(measure("Undervisningsbassäng", "teaching", shared));
+    if (/\bplaskbassäng\b/iu.test(text)) pools.push(measure("Plaskbassäng", "leisure", shared));
+    if (cold) pools.push(measure("Kallpool", "leisure", cold[1]));
     if (pools.length) details.pools = pools;
   } else if (venue.id === "abybadet") {
     const rehab = text.match(/Vattentemperaturen i rehabbassängen är (?:härliga )?(\d{1,2}(?:[.,]\d+)?) grader/iu);
-    if (rehab) details.pools = [measuredPool("Rehabbassäng", "teaching", rehab[1])];
+    if (rehab) details.pools = [measure("Rehabbassäng", "teaching", rehab[1])];
   } else if (venue.id === "rasslabadet") {
     const basin = text.match(/Här finns en (\d{1,2})-metersbassäng/iu);
     if (basin) details.pools = [{ name: basin[1] + "-metersbassäng", length: Number(basin[1]) }];
@@ -977,19 +989,20 @@ function localMedleyPools(venue, $, details) {
   if (count && ["pingvinen", "ramdalens-sportcenter"].includes(venue.id)) details.count = Number.parseInt(count);
 }
 
-async function collectMedleyOpenSwim(venue, section, previous, fetchOfficial, trySource, checkedAt) {
+export async function collectMedleyOpenSwim(venue, section, previous, fetchOfficial, trySource, checkedAt) {
   const url = openSwimUrl(venue.url);
   const page = await trySource(url, async () => {
     const $ = load(await fetchOfficial(url));
     if ($("link[rel=canonical]").attr("href") !== url) throw new Error("Unexpected Medley open swim page");
     return $;
   });
+  page?.("main [hidden],main [aria-hidden=true i],main [inert],main template,main noscript").remove();
   const lines = page ? visitorInfoLines(page) : [];
   if (venue.id === "solskiftesbadet") {
     const text = lines.find(line => /Vattentemperaturen i bassängen på Solskiftesbadet/iu.test(line)) ?? "";
     const warm = text.match(/Vattentemperaturen i bassängen på Solskiftesbadet är (?:sköna )?(\d{1,2}(?:[.,]\d+)?) grader/iu);
     const tub = text.match(/bubbelpoolen,? som är (?:cirka )?(\d{1,2}(?:[.,]\d+)?) grader/iu);
-    const pools = [...(warm ? [measuredPool("Varmbassäng", "teaching", warm[1])] : []),
+    const pools = [...(warm ? [measuredPool("Varmbassäng", "teaching", warm[1], undefined, { url, checkedAt })] : []),
       ...(tub ? [measuredPool("Bubbelpool", "leisure", tub[1])] : [])];
     if (pools.length) {
       section.pools = pools;
@@ -1119,10 +1132,20 @@ function medleyOutdoorSection(section, config, opening, outdoorHtml, prior, toda
   const website = section.website + "utomhusbad/";
   const page = outdoorHtml ? load(outdoorHtml) : null;
   const photos = page ? photosFor(page, website, "main img") : prior?.photos ?? [];
+  page?.("main [hidden],main [aria-hidden=true i],main [inert],main template,main noscript").remove();
   const pageSource = { url: website, checkedAt };
   const lines = page ? visitorInfoLines(page) : [];
   const amenities = page ? visitorAmenities(lines) : prior?.amenities;
-  const officialPage = page?.("link[rel=canonical]").attr("href") === website;
+  const officialPage = page?.("link[rel=canonical]").length === 1 && page("link[rel=canonical]").attr("href") === website;
+  const outdoorReadings = officialPage && config === outdoorSections.logarangsbadet
+    ? [...new Set(lines)].map(line => line.match(/^(\d{2}) grader varmt i poolerna$/iu)).filter(Boolean) : [];
+  const water = outdoorReadings.length === 1 && Number(outdoorReadings[0][1]);
+  const pools = config.pools.map(pool => {
+    if (water > 0 && water <= 45) return { ...pool, temperature: [water, water], temperatureSource: pageSource };
+    const previous = prior?.pools.find(p => p.name === pool.name && p.temperatureSource?.url === website && p.temperature);
+    return config === outdoorSections.logarangsbadet && previous
+      ? { ...pool, temperature: previous.temperature, temperatureSource: previous.temperatureSource } : pool;
+  });
   const outdoorDimensions = config === outdoorSections.logarangsbadet && officialPage
     ? lines.find(line => /^Stor bassäng på \d+\s*[x×]\s*\d+ meter$/iu.test(line))
       ?.match(/(\d+)\s*[x×]\s*(\d+)/u) : undefined;
@@ -1149,8 +1172,8 @@ function medleyOutdoorSection(section, config, opening, outdoorHtml, prior, toda
     exceptions: retained?.exceptions ?? opening.exceptions.filter(exception => outdoorHoursPattern.test(exception.label)),
     notices: retained?.notices ?? opening.notices.filter(notice => outdoorHoursPattern.test(notice.text)),
     holidays: [],
-    pools: config.pools,
-    poolCount: config.pools.length,
+    pools,
+    poolCount: pools.length,
     amenities: { ...amenities,
       sauna: { available: null }, hotTub: { available: null }, gym: { available: config.gym ?? null }, classes: { available: null } },
     booking: [], schedules: [],
@@ -1235,6 +1258,7 @@ function appendGoCoPoolDetails(venue, page, visit, prior) {
 export function parseMedley(venue, home, opening, swimming, today, checkedAt, contactHtml, outdoorHtml, priorOutdoor) {
   const $ = load(home), hoursPage = load(opening);
   const factsPage = load(swimming ?? "");
+  factsPage("main [hidden],main [aria-hidden=true i],main [inert],main template,main noscript").remove();
   const jsonLd = $("script[type='application/ld+json']").toArray().flatMap(element => {
     try { return [JSON.parse($(element).text())]; } catch { return []; }
   }).find(item => item.geo && item.address);
@@ -1272,9 +1296,28 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
     if (bookingText) notices.push({ text: bookingText, url: poolFactsUrl(venue) });
   }
   if (!hasSwim && !upcoming && !offSeason && !reservationOnly) throw new Error("Medley swimming hours missing");
+  const canonical = factsPage("link[rel=canonical]");
+  const factsUrl = poolFactsUrl(venue);
+  const poolSource = canonical.length === 1 && canonical.attr("href") === factsUrl ? { url: factsUrl, checkedAt } : undefined;
   const details = medleyPools(factsPage, hours);
-  localMedleyPools(venue, factsPage, details);
+  localMedleyPools(venue, factsPage, details, poolSource);
   refreshMedleyPoolTemperatures(venue, factsPage, details);
+  if (poolSource) {
+    // The named profiles reset the preliminary values and re-read each basin.
+    // On the other pages require the children's own area or the lap pool text.
+    for (const pool of details.pools) {
+      if (!pool.temperature || pool.temperatureSource) continue;
+      const splash = /^(?:Barnplask|Barnbassäng)$/iu.test(pool.name) && details.text.some(line => {
+        const match = line.match(/^Plaska och lek med de (?:mindre|yngre) barnen i vårt leklandskap med (\d{2}) graders värme\.$/iu);
+        return match && Number(match[1]) === pool.temperature[0] && pool.temperature[0] === pool.temperature[1];
+      });
+      const lap = pool.kind === "lap" && pool.length === 25 && venue.id === "fjaras-simhall" && details.text.some(line => {
+        const match = line.match(/^I familjevänliga Fjärås Simhall & Gym finns en 25-metersbassäng med \d+ banor\. Temperaturen ligger på behagliga (\d{2})°C\./iu);
+        return match && Number(match[1]) === pool.temperature[0] && pool.temperature[0] === pool.temperature[1];
+      });
+      if (hasNamedTemperatureSource(venue.id) || splash || lap) pool.temperatureSource = poolSource;
+    }
+  }
   applyStockholmMedleyPoolLengths(venue, factsPage, details);
   const groupedTeaching = groupedTeachingPools.get(venue.id);
   if (groupedTeaching && factsPage("link[rel=canonical]").attr("href") === poolFactsUrl(venue)
@@ -1346,7 +1389,7 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
     hours: reservationOnly ? hours.filter(group => group.kind !== "swim") : hours,
     exceptions: reservationOnly ? exceptions.filter(exception => exception.kind !== "swim") : exceptions,
     notices, holidays: [], amenities,
-    pools: isSimstadion ? simstadion.pools : outdoorConfig?.outdoorOnlyLength
+    pools: isSimstadion ? simstadionPools(factsPage, poolSource) : outdoorConfig?.outdoorOnlyLength
       ? details.pools.filter(pool => pool.length !== outdoorConfig.outdoorOnlyLength) : details.pools,
     poolCount: isSimstadion ? simstadion.pools.length : details.count,
     ...(myrsjoPending ? { closure: { to: addDays(myrsjoOpening, -1), url: venue.url, text: "Badhuset har inte öppnat än." } }

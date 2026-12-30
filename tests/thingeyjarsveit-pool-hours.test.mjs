@@ -78,7 +78,22 @@ test("Changed primary or shared municipality keeps per-venue last-good hours and
   assert.equal(get(retry, laugum).sections[0].sources.hours.checkedAt, at.toISOString());
   const expired = await collect(first, { at: new Date("2027-02-01T10:00:00Z") });
   for (const id of [laugum, storutjornum]) {
-    assert.deepEqual(get(expired, id), get(first, id));
+    const expected = structuredClone(get(first, id));
+    // The later North Iceland article supplies measurements independently.
+    // It must not extend or re-date either municipal timetable.
+    if (id === laugum) {
+      const temperatureSource = {
+        url: "https://www.northiceland.is/en/experiences/bathing-wellness/swimming-pools/laugar-swimming-pool",
+        checkedAt: "2026-12-30T05:53:47.684Z",
+      };
+      const pools = expected.sections[0].pools;
+      Object.assign(pools[0], { temperatureApproximate: 30, temperatureSource });
+      pools.push(
+        { name: "Heitur pottur 40 °C", kind: "leisure", temperature: [40, 40], temperatureSource },
+        { name: "Annar heitur pottur", kind: "leisure", temperatureApproximate: 37, temperatureSource },
+      );
+    }
+    assert.deepEqual(get(expired, id), expected);
     assert.equal(water(get(expired, id).sections[0], "2027-02-01"), null);
   }
 });

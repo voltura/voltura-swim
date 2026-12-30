@@ -112,7 +112,7 @@ function parkmollanLapSessions(rows, roster, checked) {
 }
 
 /** Parses a full anonymous UI response. No course dates, entry rules or prices are seeded. */
-export function parseTrampoolinSessions(schedule, facilities, stamp) {
+export function parseTrampoolinSessions(schedule, facilities, stamp, { independentVenues = false } = {}) {
   const personalClock = clock(stamp instanceof Date ? stamp.toISOString() : stamp);
   if(!personalClock) fail("invalid check time");
   const roster = facilityWitness(facilities);
@@ -124,6 +124,7 @@ export function parseTrampoolinSessions(schedule, facilities, stamp) {
 
   const result = new Map(Object.keys(trampoolinVenues).map(value=>[Number(value),{sourceUrl:"https://trampoolin.on-courze.app/sv/schedule?facilities="+value,sessions:[]}]));
   const represented = new Set(), timed = new Set(), familyInventory = new Set(), courseIds = new Set(), emitted = new Set();
+  const offered = new Set();
   for(const row of schedule[0]) {
     if(!object(row)||!Number.isSafeInteger(row.course_no)||row.course_no<=0||
       typeof row.course!=="string"||!Number.isSafeInteger(row.group_no)||typeof row.group!=="string"||
@@ -136,6 +137,7 @@ export function parseTrampoolinSessions(schedule, facilities, stamp) {
     }
     const venue = trampoolinVenues[id];
     if(!venue||plain(row.course)!==familyTitle) continue;
+    offered.add(id);
     if(courseIds.has(row.course_no)) fail("duplicate family activity identifier");
     courseIds.add(row.course_no);
     if(row.facility!==venue.name||row.facility_city!==venue.city) fail("reviewed activity venue identity changed");
@@ -185,10 +187,20 @@ export function parseTrampoolinSessions(schedule, facilities, stamp) {
   // dated inventory and broad representation of the requested roster.
   // A healthy snapshot can still have zero *bookable family* sessions.
   if(represented.size<8||[...result.keys()].some(id=>!timed.has(id))) fail("requested schedules missing from inventory");
-  if([...result.keys()].some(id=>!familyInventory.has(id))) fail("reviewed family activities missing from venue inventory");
+  const missing = [...result.keys()].filter(id => !familyInventory.has(id));
+  if (missing.length) {
+    // A venue can still list courses after its last single-entry swim is gone.
+    // Only the collector can consume a result that omits an entire venue. Never
+    // clear that venue's saved schedule, or infer an empty programme elsewhere.
+    if (!independentVenues || missing.some(id => offered.has(id)) ||
+        ![...result.values()].some(entry => entry.sessions.length)) {
+      fail("reviewed family activities missing from venue inventory");
+    }
+    for (const id of missing) result.delete(id);
+  }
   for(const {sessions} of result.values()) sessions.sort((a,b)=>a.date.localeCompare(b.date)||a.start-b.start||a.id-b.id);
   const lapSessions = parkmollanLapSessions(schedule[0], roster, personalClock);
-  if (lapSessions !== undefined) result.get(49).lapSessions = lapSessions;
+  if (lapSessions !== undefined && result.has(49)) result.get(49).lapSessions = lapSessions;
   return result;
 }
 
@@ -199,5 +211,5 @@ export async function collectTrampoolinSessions(fetchOfficial, stamp) {
     method:"POST",headers:{"Content-Type":"application/json"},
     body:JSON.stringify({database:"trampoolin",facilities:facilityNumbers}),
   });
-  return parseTrampoolinSessions(schedule,facilities,stamp);
+  return parseTrampoolinSessions(schedule,facilities,stamp,{ independentVenues: true });
 }

@@ -20,7 +20,7 @@ The [LIPAS sports venue register](https://api.lipas.fi/) returned 341 records in
 
 The review used the 416 mainland sauna leads on [Pulahda](https://www.pulahda.fi/saunat/) for discovery, then checked operator, municipal and regional tourism pages for public sessions. The app records bookable public visits and seasonal access. A public sauna with natural-water access has no constructed-pool entry unless a separate built basin is documented.
 
-Venue identity, physical municipality, coordinates and available pool measurements from the LIPAS register are adapted from the University of Jyväskylä’s [LIPAS open data](https://www.jyu.fi/fi/liikunta/yhteistyo/lipas-liikunnan-paikkatietojarjestelma/avoimet-rajapinnat-ja-ladattavat-lipas-aineistot) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The catalogue links to individual source records. [Statistics Finland](https://stat.fi/en/luokitukset/tupa) supplies the geographic classifications.
+Venue identity, physical municipality, coordinates, reviewed facilities and pool measurements from the LIPAS register are adapted from the University of Jyväskylä’s [LIPAS open data](https://www.jyu.fi/fi/liikunta/yhteistyo/lipas-liikunnan-paikkatietojarjestelma/avoimet-rajapinnat-ja-ladattavat-lipas-aineistot) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The catalogue links to individual source records. [Statistics Finland](https://stat.fi/en/luokitukset/tupa) supplies the geographic classifications.
 
 ## Visitor access
 

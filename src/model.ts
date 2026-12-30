@@ -5,6 +5,11 @@ import { noticeApplies } from "./availability.ts";
 export const stockholmOperator = "Stockholms stad";
 
 export type Source = { url: string; checkedAt: string; referenceDate?: string };
+export function admissionVisible(source: Source, now: Date) {
+  const age = now.getTime() - Date.parse(source.checkedAt);
+  return age >= 0 && age <= 24 * 60 * 60_000;
+}
+
 export type Interval = {
   start: number;
   end: number;
@@ -44,8 +49,14 @@ export type Pool = {
   quantity?: number;
   length?: number;
   swimLength?: number;
+  width?: number;
+  depth?: [number, number];
+  depthMaximum?: number;
+  depthApproximate?: number;
   temperature?: [number, number];
   temperatureApproximate?: number;
+  // A weather-dependent range describes typical conditions, not a guaranteed minimum.
+  temperatureRangeApproximate?: [number, number];
   temperatureSource?: Source;
   temperatureMinimum?: number;
   temperatureMinimumSource?: Source;
@@ -56,6 +67,20 @@ export type Pool = {
 };
 export const swimmingLength = (pool: Pool) => pool.swimLength ?? pool.length;
 
+export function poolDepth(section: Section, pool: Pool): Pick<Pool, "depth" | "depthMaximum" | "depthApproximate"> {
+  // Qualify only the exact old measurements in cached catalogues. Björndammen's
+  // 0.7 m refers to the adjacent children's area, not the main basin.
+  const [low, high] = pool.depth ?? [];
+  if (section.id === "bjorndammens-simhall" && pool.name === "Simbassäng" && low === 0.7 && high === 1.4) {
+    return { depthMaximum: high };
+  }
+  if (low === high && (
+    section.id === "fagerstahallen" && pool.name === "Undervisningsbassängen" && high === 0.8 ||
+    section.id === "ratansbadet" && pool.name === "Lilla bassängen" && high === 0.9
+  )) return { depthApproximate: high };
+  return pool;
+}
+
 export function publicLapLengths(facility: Facility) {
   const lengths = facility.sections.flatMap(section => section.pools
     .filter(pool => pool.kind === "lap" && !pool.restricted)
@@ -63,7 +88,7 @@ export function publicLapLengths(facility: Facility) {
     .filter((length): length is number => typeof length === "number" && length > 0));
   return [...new Set(lengths)].sort((a, b) => a - b);
 }
-export type Amenity = { available: boolean | null; count?: number; source?: Source };
+export type Amenity = { available: boolean | null; count?: number; source?: Source; validTo?: string; guidance?: string };
 export const visitorAmenityKeys = ["divingTower", "cafe", "accessible", "relaxArea"] as const;
 type VisitorAmenityKey = (typeof visitorAmenityKeys)[number];
 export const amenityKeys = ["sauna", "hotTub", "gym", "classes", "babysim", ...visitorAmenityKeys] as const;
@@ -204,7 +229,15 @@ function activeAmenityOutage(section: Section, key: AmenityKey, date: string) {
 
 export function sectionAmenity(section: Section, key: AmenityKey, date?: string): Amenity {
   if (date && activeAmenityOutage(section, key, date)) return { available: false };
-  return section.amenities[key] ?? {
+  return documentedAmenity(section, key, date);
+}
+
+// A dated course stops being evidence after its final day. A temporary outage,
+// by contrast, affects visitors on that date but does not erase the evidence.
+export function documentedAmenity(section: Section, key: AmenityKey, date?: string): Amenity {
+  const entry = section.amenities[key];
+  if (date && entry?.validTo && date > entry.validTo) return { available: null };
+  return entry ?? {
     available: key === "divingTower" && section.pools.some(pool => /\bhopptorn(?:et|s\p{L}+)?\b/iu.test(pool.name)) ? true : null,
   };
 }
@@ -216,18 +249,22 @@ export function confirmedAmenitySetting(facility: Facility, key: AmenityKey, dat
   return settings.size === 1 && setting !== "mixed" ? setting : undefined;
 }
 
+export function facilityProgrammeSource(facility: Facility, key: AmenityKey, date?: string) {
+  if (key === "babysim" && facility.babysim && (!date || !facility.babysim.validTo || date <= facility.babysim.validTo)) {
+    return facility.babysim;
+  }
+  if (key === "classes" && facility.classes?.sessions.length && (!date || facility.classes.date === date)) {
+    return facility.classes.source;
+  }
+}
+
 export function facilityAmenity(facility: Facility, key: AmenityKey, date?: string, sections = facility.sections): Amenity {
   const allSectionsAffected = date && sections.length > 0 &&
     (key === "babysim" || key === "classes") &&
     sections.every(section => activeAmenityOutage(section, key, date));
   if (!allSectionsAffected && sections.length === facility.sections.length) {
-    if (key === "babysim" && facility.babysim &&
-        (!date || !facility.babysim.validTo || date <= facility.babysim.validTo)) {
-      return { available: true, source: facility.babysim };
-    }
-    if (key === "classes" && facility.classes?.sessions.length && (!date || facility.classes.date === date)) {
-      return { available: true };
-    }
+    const source = facilityProgrammeSource(facility, key, date);
+    if (source) return key === "babysim" ? { available: true, source } : { available: true };
   }
   const reports = sections.map(section => sectionAmenity(section, key, date));
   const confirmed = reports.filter(item => item.available === true);

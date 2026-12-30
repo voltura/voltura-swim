@@ -106,7 +106,7 @@ export const icelandDecemberPages = [
   ["is-jadarsbakkalaug", {
     website: "https://www.akranes.is/thjonusta/fristund/sundlaugar",
     url: "https://sundlaugar.is/sundlaugasafn/jadarsbakkalaug-2/",
-    title: "Jaðarsbakkalaug, Akranesi - sundlaugar.is", heading: "Jaðarsbakkalaug, Akranesi",
+    title: "Jaðarsbakkalaug – opnunartímar og verð | sundlaugar.is", heading: "Jaðarsbakkalaug",
     proof: { accessible: "tveir sérklefar, sem henta meðal annars fyrir fólk í hjólastól." },
   }],
   ["is-klebergslaug", {

@@ -1,6 +1,6 @@
 import { load } from "cheerio";
 import { normal } from "./stockholm.mjs";
-import { clockRanges, lines, weekdays } from "./swedish-timetable.mjs";
+import { addOverride, clockRanges, lines, weekdays } from "./swedish-timetable.mjs";
 import { weekday } from "../src/availability.ts";
 
 export const gallivareDirectory = "https://gallivare.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar-och-badhus";
@@ -17,6 +17,26 @@ const holidayPrefix = "Motionssimning i stora bassängen";
 const legacyHolidayPrefix = "Endast motionssimning i stora bassängen";
 const epiphanyPage = "https://gallivare.se/arkiv/evenemang/2026/2026-12-23-jul-och-nyarsoppet-pa-sjoparksbadet";
 const epiphanyDate = "2027-01-06";
+
+export function hakkasChristmas($, title, source, today, group) {
+  const expected = ["21/12", "23/12", "24/12", "25/12", "28/12", "30/12", "1/1", "4/1", "6/1", "8/1"];
+  const modified = $("meta[name='rek:moddate']");
+  const rows = lines($, title.nextUntil("h2,h3", "p,li"));
+  if (source.url !== gallivareDirectory || title.length !== 1 || modified.length !== 1 ||
+      !modified.attr("content")?.startsWith("2026-12-29T") || today < "2026-12-29" || rows.length !== expected.length) {
+    throw Error("Incomplete Hakkas Christmas board");
+  }
+  const exceptions = [];
+  for (const [i, row] of rows.entries()) {
+    const match = row.match(/^(\p{L}+) (\d{1,2}\/\d{1,2}) (stängt|\d{1,2}[.:]\d\d[-–]\d{1,2}[.:]\d\d)$/iu);
+    const day = date(expected[i], 2026);
+    if (!match || match[2] !== expected[i] || match[1].toLowerCase() !== weekdays[weekday(day)]) {
+      throw Error("Invalid Hakkas Christmas day");
+    }
+    addOverride(exceptions, group, day, clockRanges(match[3]));
+  }
+  return exceptions;
+}
 
 function publishedHoliday($, source, today) {
   const canonical = $('link[rel="canonical"]');

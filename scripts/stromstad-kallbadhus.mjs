@@ -1,6 +1,78 @@
 
-import { lines, makeGroup } from "./swedish-timetable.mjs";
+import { normal } from "./stockholm.mjs";
+import { addOverride, bookingHidden, clockRanges, lines, makeGroup } from "./swedish-timetable.mjs";
 const official = "https://www.stromstad-bad.se/kallbadhus/";
+
+const holidayUrl = "https://stromstad-bad.se/kontakt-oppettider";
+const holidayDates = [
+  ["2026-12-23", "Onsdag 23 december"],
+  ["2026-12-24", "Julafton Torsdag 24 december"],
+  ["2026-12-25", "Juldagen Fredag 25 december"],
+  ["2026-12-26", "Annandag jul Lördag 26 december"],
+  ["2026-12-31", "Nyårsafton Torsdag 31 december"],
+  ["2027-01-01", "Nyårsdagen Fredag 1 januari"],
+  ["2027-01-05", "Tisdag 5 januari"],
+  ["2027-01-06", "Trettondedag jul Onsdag 6 januari"],
+];
+function slot(cell) {
+  const value = normal(cell.text());
+  if (cell.length !== 1 || cell.closest(bookingHidden).length || cell.find(bookingHidden).length ||
+      (value === "–" ? cell.find('span[aria-label="Stängt"]').length !== 1
+        : !/^\d\d[.]\d\d\s*[-–]\s*\d\d[.]\d\d$/u.test(value) || cell.find("[aria-label]").length)) {
+    throw Error("Invalid Strömstad holiday slot");
+  }
+  return value;
+}
+
+// The public Bad and Kallbadhus columns share a table with training.
+// Rehab has its own six dated rows and retains restricted access.
+export function applyStromstadHolidays(venue, page, calendar, today, checkedAt, timetable) {
+  const cold = venue.id === "stromstads-kallbadhus";
+  const rehab = venue.id === "stromstads-rehabbassang";
+  if ((!cold && !rehab && venue.id !== "stromstads-badanstalt") || today < "2026-12-23" || today > "2027-01-06") return;
+  const $ = rehab ? page : calendar;
+  const group = timetable.hours[cold ? 1 : 0];
+  const canonical = rehab ? "https://stromstad-bad.se/rehabbassang" : holidayUrl;
+  if (!$ || (!rehab && venue.hoursCalendarUrl !== holidayUrl) || $("link[rel=canonical]").length !== 1 ||
+      $("link[rel=canonical]").attr("href") !== canonical || !group ||
+      normal($("main h1").text()) !== (rehab ? "Rehabbassäng" : "Kontakta oss") ||
+      !lines($, $("main p")).some(text => text.startsWith("Övriga dagar öppet som vanligt."))) {
+    throw Error("Missing Strömstad holiday timetable");
+  }
+  const header = rehab ? $("main") : $("main section#oppettider h3#jul-och-nyar").parent();
+  const heading = rehab ? "Jul & nyår" : cold ? "Kallbadhus" : "Bad";
+  const column = header.find("h4").filter((_, node) => normal($(node).text()) === heading);
+  const mobile = column.next("dl").children("div");
+  const dates = rehab ? holidayDates.filter((_, i) => i !== 0 && i !== 3) : holidayDates;
+  const table = header.find("table");
+  const desktop = table.children("tbody").children("tr");
+  if (column.length !== 1 || column.closest(bookingHidden).length || mobile.length !== dates.length ||
+      !rehab && (table.length !== 1 || desktop.length !== dates.length ||
+      normal(table.find("caption").text()) !== "Öppettider jul & nyår: Bad, Träning och Kallbadhus" ||
+      lines($, table.find("thead th")).join("|") !== "Dag|Bad|Träning|Kallbadhus")) {
+    throw Error("Incomplete Strömstad holiday board");
+  }
+  const exceptions = [];
+  for (const [i, [date, text]] of dates.entries()) {
+    const row = mobile.eq(i);
+    const value = slot(row.children("dd"));
+    const wide = desktop.eq(i);
+    if (normal(row.children("dt").text()) !== text || !rehab && (row.attr("data-date") !== date ||
+        wide.attr("data-date") !== date || normal(wide.children("th").text()) !== text ||
+        wide.children("td").length !== 3 || slot(wide.children("td").eq(cold ? 2 : 0)) !== value)) {
+      throw Error("Conflicting Strömstad holiday rows");
+    }
+    const intervals = value === "–" ? [] : clockRanges(value);
+    if (rehab && intervals.length) {
+      const [ordinary] = group.week[1];
+      if (!ordinary?.restricted || !ordinary.note) throw Error("Missing Strömstad rehab restrictions");
+      Object.assign(intervals[0], { restricted: true, note: ordinary.note });
+    }
+    addOverride(exceptions, group, date, intervals);
+  }
+  timetable.exceptions = exceptions;
+  if (!rehab) timetable.hoursSource = { url: holidayUrl, checkedAt };
+}
 
 function card($, title, modern) {
   const match = $("h3").filter((_, node) => $(node).text().trim() === title);

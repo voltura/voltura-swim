@@ -167,7 +167,7 @@ function parseChristmasRow(fragment) {
     throw new Error(`Ísafjörður Christmas weekday mismatch: ${fragment} (${iso} is ${icelandicWeekday(iso)})`);
   }
   const value = normalized(rawValue).replace(/\s*\(\s*frítt í sund\s*\)$/iu, "");
-  const slots = /^lokað$/iu.test(value) ? [] : splitIntervals(value);
+  const slots = /^lokað(?: vegna námskeiðishalds)?$/iu.test(value) ? [] : splitIntervals(value);
   return { iso, slots };
 }
 
@@ -212,7 +212,27 @@ export function parseIsafjardarbaerPool(html, source, slug) {
   if (!isIsafjardarbaerPool(slug)) throw new Error("Unknown Ísafjörður pool: " + slug);
   const { heading, winterFrom } = isafjardarbaerPools[slug];
   const $ = load(html);
+  // The municipality moved the dated block ahead of the weekly tables.
+  // Keep the footer out of the last table, whichever season comes last.
+  $("script,style,noscript,template").remove();
   const lines = hoursLines($, heading);
+  const notices = "Breytingar á opnunartíma og aðrar tilkynningar eru settar inn á Facebook-síðu sundlaugarinnar.";
+  if (lines.at(-1) === notices) lines.pop();
+  const saunaAt = lines.indexOf("Sánabað:");
+  const sauna = saunaAt < 0 ? [] : lines.splice(saunaAt);
+  const rotation = [
+    "Kvennaklefi", "þriðjudagar", "fimmtudagar", "sunnudagar",
+    "föstudagar í vikum með sléttri tölu (t.d. vika 2, 4, 6 o.s.frv.)",
+    "Karlaklefi", "mánudagar", "miðvikudagar", "laugardagar",
+    "föstudagar í oddavikum (t.d. vika 1, 3, 5 o.s.frv.)",
+    "Vikunúmerum má fletta upp á www.vikunúmer.is.",
+  ];
+  const currentSauna = sauna.length === rotation.length + 2 && rotation.every((line, i) => line === sauna[i + 2]);
+  if (sauna.length && (slug !== "sundholl-isafjardar" ||
+      !sauna[1]?.startsWith("Aðgangur að sánabaðinu í Sundhöll Ísafjarðar er takmarkaður við annan búningsklefann") ||
+      !currentSauna && sauna.slice(2).join("|") !== rotation.filter((_, i) => ![4, 9, 10].includes(i)).join("|"))) {
+    throw Error("Unexpected Ísafjörður sauna timetable");
+  }
   const winterBlock = blockLines(lines, /^Vetraropnun,/iu, [/^Sumaropnun,/iu, /^Jólaopnun /iu]);
   const summerBlock = blockLines(lines, /^Sumaropnun,/iu, [/^Vetraropnun,/iu, /^Jólaopnun /iu]);
   const christmasBlock = blockLines(lines, /^Jólaopnun /iu, [/^Vetraropnun,/iu, /^Sumaropnun,/iu]);
@@ -228,6 +248,9 @@ export function parseIsafjardarbaerPool(html, source, slug) {
   const hours = [
     regularHours("Vetraropnun", "swim", week, winterStart, fridayChanges ? "2026-12-31" : "2027-05-31", source),
   ];
+  if (currentSauna) {
+    hours[0].notes.push("Sánan er við kvennaklefann á þriðjudögum, fimmtudögum, sunnudögum og föstudögum í sléttum vikum. Hún er við karlaklefann á mánudögum, miðvikudögum, laugardögum og föstudögum í oddavikum.");
+  }
   if (fridayChanges) {
     // The council confirms four more hours starting 1 January, without
     // exact times. Retain the other weekdays and leave Friday unknown.

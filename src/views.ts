@@ -4,7 +4,7 @@ import { findFacilities, initialFilters, matchesOpening, type DirectoryResult } 
 import { areaPath, escape as e, facilityPath, href, pagePath, sectionWebsite } from "./html";
 import { icon } from "./icons";
 import type { Language, Message } from "./i18n";
-import { amenityKeys, visitorAmenityKeys, confirmedAmenitySetting, facilityAmenity, stockholmOperator, swimmingLength, type AmenityKey, type Facility, type Hours, type Interval, type Section, type Source } from "./model";
+import { admissionVisible, amenityKeys, visitorAmenityKeys, confirmedAmenitySetting, facilityAmenity, sectionAmenity, poolDepth, stockholmOperator, swimmingLength, type AmenityKey, type Facility, type Hours, type Interval, type Section, type Source } from "./model";
 import { facilityOperatorLogo } from "./operator-branding";
 import { phoneContacts } from "./phone";
 import { formatDistance, formatLengths, type DistanceUnits } from "./preferences";
@@ -154,7 +154,7 @@ export function statusText(status: DirectoryResult["status"], ctx: ViewContext,
     const label = t("bookingRequired");
     if (status.bookingSlots) return `${timetable} · ${label}`;
     if (status.date && status.date !== localClock(now).date && status.start !== undefined && status.end !== undefined) {
-      return `${label} · ${formattedDate(status.date, locale, { weekday: "short", day: "numeric", month: "short" })} ${time(status.start)}–${time(status.end)}`;
+      return `${label} · ${timetable}`;
     }
     return label;
   }
@@ -256,10 +256,22 @@ function statusBadge(status: DirectoryResult["status"], ctx: ViewContext,
 
 export function mapAvailabilitySummary(result: DirectoryResult, section: Section, ctx: ViewContext) {
   const status = result.sectionStatuses.get(section.id) ?? result.status, match = result.planMatches.get(section.id);
-  return { kind: status.kind, label: statusText(status, ctx, { planned: Boolean(result.planned), upcoming: result.facility.upcoming,
-    ...timetableOptions(result.facility, [section], status, ctx, result.showStatusTimetables === false) }),
-  hours: match ? time(match.start) + "-" + time(match.end)
-    : needsTimetable(status) ? "" : status.today.map(window => time(window.start) + "-" + time(window.end)).join(" · ") };
+  const label = statusText(status, ctx, { planned: Boolean(result.planned), upcoming: result.facility.upcoming,
+    ...timetableOptions(result.facility, [section], status, ctx, result.showStatusTimetables === false) });
+  let hours = "";
+  if (match && result.planned) {
+    const day = formattedDate(result.planned.date, ctx.locale, { day: "numeric", month: "short" });
+    const programme = localizedPoolLabel(match.hours.label, ctx.locale, hoursLabelNeedsReview(match.hours.label)).text;
+    hours = [ctx.t("plannedHours", { day }), programme, time(match.start) + "-" + time(match.end)].filter(Boolean).join(" · ");
+  } else if (!needsTimetable(status) && status.today.length) {
+    // The label may give a later day's opening or already list today's exact booking slots.
+    const future = status.date && status.date !== localClock(ctx.now).date;
+    if (future || !status.bookingSlots) {
+      const windows = status.today.map(window => time(window.start) + "-" + time(window.end)).join(" · ");
+      hours = future ? `${ctx.t("todayHours")} · ${windows}` : windows;
+    }
+  }
+  return { kind: status.kind, label, hours };
 }
 
 function directionsButton(facility: Facility, t: Translate, area?: string) {
@@ -292,7 +304,7 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
     sources?: { url: string; label: string }[] }) {
   const { facility, status, sections, km, nearestSection: nearest, planned, laneInfo, poolSetting } = result;
   const { t, locale, now, units } = ctx;
-  const today = localClock(now).date;
+  const visitDate = result.visitDate ?? planned?.date ?? localClock(now).date;
   const candidates = nearest || planned ? sections
     : sections.filter(section => matchesOpening(result.sectionStatuses.get(section.id), status));
   const found = nearest ?? candidates.find(section => section.address) ?? candidates[0] ?? sections[0];
@@ -306,7 +318,7 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
     : measuredPools.length ? [Math.max(...measuredPools.map(pool => pool.length))] : [];
   const settings = [...new Set(sections.map(section => section.environment))];
   const disruption = sections.some(section => [section.closure, ...section.notices]
-    .some(notice => notice && visitDisruption(section, notice, planned?.date ?? today)));
+    .some(notice => notice && visitDisruption(section, notice, visitDate)));
   const distance = nearest ? formatDistance(km, locale, units) : "";
   const distancePill = distance ? `<span class="distance">${e(distance)}</span>` : "";
   const { area, link } = facilityCardRoute(result);
@@ -333,16 +345,15 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
     ? `<span class="feature member-access">${e(t("memberSwimming"))}</span>` : "";
   const rated = rating?.count ? `<span class="feature card-rating">${icon("star", 15)}${e(ratingLabel(rating, ctx))}</span>` : "";
   const matchBadge = matchesFilters ? `<span class="feature filter-match">${icon("check", 14)}${e(t("matchesFilters"))}</span>` : "";
-  const amenityDate = planned?.date ?? today;
   const amenitySections = spa ? facility.sections.filter(section => section.spaSource) : facility.sections;
-  const availableAmenities = amenityKeys.filter(key => facilityAmenity(facility, key, amenityDate, amenitySections).available === true);
+  const availableAmenities = amenityKeys.filter(key => facilityAmenity(facility, key, visitDate, amenitySections).available === true);
   const compactAmenities = availableAmenities.filter(key =>
     visitorAmenityKeys.some(visitorKey => visitorKey === key) || poolSetting && selectedAmenities.has(key));
   const orderedAmenities = (keys: AmenityKey[]) =>
     [...keys.filter(key => selectedAmenities.has(key)), ...keys.filter(key => !selectedAmenities.has(key))];
   const amenityLabel = (key: AmenityKey) => {
     if (!poolSetting || !selectedAmenities.has(key)) return t(key);
-    const setting = confirmedAmenitySetting(facility, key, amenityDate, amenitySections);
+    const setting = confirmedAmenitySetting(facility, key, visitDate, amenitySections);
     return setting && setting !== poolSetting ? `${t(key)} · ${t(setting)}` : t(key);
   };
   const sourceLinks = sources?.length ? `<div class="card-source-links">${sources.map(({ url, label }) =>
@@ -410,13 +421,14 @@ function programmeHours(programme: Hours[], date: string) {
   return programme.find(hours => hoursInPeriod(hours, date)) ?? programme[0];
 }
 
-function weekly(section: Section, programme: Hours[], ctx: ViewContext, heading = true) {
+function weekly(section: Section, programme: Hours[], ctx: ViewContext, visitDate: string, heading = true) {
   const { t, locale, now } = ctx;
   const { date } = localClock(now);
-  const todayIndex = weekday(date);
-  const days = new Intl.DateTimeFormat(locale, { weekday: "long", timeZone: "UTC" });
-  const hours = programmeHours(programme, date);
-  const week = hours.week.map((_, index) => addDays(date, index - todayIndex));
+  const first = addDays(visitDate, -weekday(visitDate));
+  const hours = programmeHours(programme, visitDate);
+  const week = hours.week.map((_, index) => addDays(first, index));
+  const days = new Intl.DateTimeFormat(locale, week.includes(date) ? { weekday: "long", timeZone: "UTC" }
+    : { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
   const notes = [...new Set(programme.filter(group => week.some(day => hoursInPeriod(group, day))).flatMap(group => group.notes))];
   const allowBookings = section.nonPublicAccess !== "privateHire" && section.nonPublicAccess !== "schoolClubOnly";
   const daily = week.map(day => hoursFor(section, programmeHours(programme, day), day));
@@ -424,32 +436,76 @@ function weekly(section: Section, programme: Hours[], ctx: ViewContext, heading 
   return `<div class="hours-group">
     ${heading ? `<h3>${hours.label ? poolSpan(hours.label, locale, hoursLabelNeedsReview(hours.label)) : e(t(hours.kind === "swim" ? "hours" : "publicHours"))}</h3>` : ""}
     <dl class="hours-grid">${week.map((day, index) => {
-      if (hours.kind === "entry" && !daily[index]) return "";
       const dayLabel = days.format(new Date(day));
-      return `<div class="${index === todayIndex ? "is-today" : ""}"><dt>${e(dayLabel)}</dt>
+      return `<div class="${day === date ? "is-today" : ""}"><dt>${e(dayLabel)}</dt>
         <dd>${intervals(daily[index], t, locale, allowBookings)}</dd></div>`;
     }).join("")}</dl>
     ${notes.length ? `<ul class="plain-notes">${notes.map(note => `<li>${sourceSpan(note, locale, true)}</li>`).join("")}</ul>` : ""}
   </div>`;
 }
 
-function holidayRows(section: Section, ctx: ViewContext, dated: string[]) {
+function uniqueIntervals(entries: Interval[]) {
+  const unique = new Map(entries.map(entry => [JSON.stringify([entry.start, entry.end, entry.note]), entry]));
+  return [...unique.values()].sort((a, b) => a.start - b.start || a.end - b.end);
+}
+
+function exceptionSummary(section: Section, programmes: Hours[][], day: string, { t, locale }: ViewContext) {
+  const readHours = section.reservationOnly ? hoursFor : publicHoursFor;
+  const groups = programmes.map(programme => programmeHours(programme, day));
+  const windows = groups.map(group => readHours(section, group, day));
+  const rows = windows.flatMap(window => window ?? []);
+  const allowBookings = section.nonPublicAccess !== "privateHire" && section.nonPublicAccess !== "schoolClubOnly";
+  const published = uniqueIntervals(rows.filter(entry => section.reservationOnly ? allowBookings && generallyBookable(entry) : !entry.restricted));
+  if (!published.length) return rows.length ? e(t("limited")) : intervals(windows.includes(null) ? null : [], t);
+  if (!section.reservationOnly && section.hours.some(group => group.kind === "entry")) {
+    // Preserve the published water time for sessions with public admission.
+    // A gate can close before the water does, even just as the swim starts.
+    const early = section.hours.filter(group => group.kind === "entry" && group.entryBeforeSwim)
+      .flatMap(group => hoursFor(section, group, day) ?? []).filter(entry => !entry.restricted);
+    const swimming = uniqueIntervals(groups.flatMap((group, index) => {
+      const arrivals = windows[index]?.filter(entry => !entry.restricted);
+      if (!arrivals?.length) return [];
+      return (hoursFor(section, group, day) ?? []).filter(swim => !swim.restricted &&
+        arrivals.some(entry => entry.start < swim.end && (entry.end > swim.start ||
+          entry.end === swim.start && early.some(gate => gate.start === entry.start && gate.end === entry.end))));
+    }));
+    const ranges = (entries: Interval[]) => [...new Set(entries.map(entry => `${time(entry.start)}–${time(entry.end)}`))].join(", ");
+    if (swimming.length && ranges(swimming) !== ranges(published)) {
+      const conditions = [...new Set(published.flatMap(item => item.note && !swimming.some(swim => swim.note === item.note) ? [item.note] : []))];
+      const entry = [e(t("openWindow", { hours: ranges(published) })), ...conditions.map(note => sourceSpan(note, locale, true))];
+      return `${intervals(swimming, t, locale)} <small>${entry.join(" · ")}</small>`;
+    }
+  }
+  return intervals(published, t, locale, allowBookings);
+}
+
+function holidayRows(section: Section, ctx: ViewContext, programmes: Hours[][], visitDate: string) {
   const { t, locale, now } = ctx;
   const { date } = localClock(now);
-  const next = upcomingHolidays(section.holidays, date)
-    .filter(day => !dated.includes(day.date) && !section.exceptions.some(rule => rule.intervals && rule.kind !== "gym" &&
-      noticeApplies(rule, day.date) && section.hours.some(group => group.kind === "swim" && (!rule.label || rule.label === group.label))))
-    .slice(0, 7);
-  if (!next.length) return "";
-  return `<details class="holiday" data-disclosure="rules"><summary>${e(t("holiday"))}</summary><dl class="hours-grid">
-      ${next.map(day => {
-    const hours = day.kind === "cap"
+  const changes = section.exceptions.filter(item => item.to >= date && item.kind !== "gym" &&
+    section.hours.some(group => group.kind !== "gym" && (!item.kind || item.kind === group.kind) && (!item.label || group.label === item.label)));
+  const dated = [...new Set(changes.flatMap(item => {
+    const first = item.from < date ? date : item.from;
+    const days = [first];
+    while (days.length < 7 && days[days.length - 1] < item.to) days.push(addDays(first, days.length));
+    return days;
+  }))].sort().slice(0, 7);
+  if (!dated.includes(visitDate) && changes.some(rule => noticeApplies(rule, visitDate))) dated.push(visitDate);
+  const rows = new Map<string, { name?: string; hours: string }>();
+  if (programmes.length) for (const day of dated) rows.set(day, { hours: exceptionSummary(section, programmes, day, ctx) });
+  const upcoming = upcomingHolidays(section.holidays, date).filter(day => !rows.has(day.date) && !changes.some(rule =>
+    rule.intervals && rule.kind !== "entry" && noticeApplies(rule, day.date))).slice(0, 7);
+  for (const day of upcoming) {
+    const hours = section.closure && noticeApplies(section.closure, day.date) ? t("closed") : day.kind === "cap"
       ? day.start === undefined ? t("cap", { time: time(day.end ?? 0) }) : `${time(day.start)}–${time(day.end ?? 0)}`
       : t(day.kind === "closed" ? "closed" : "regular");
-    return `<div><dt>${e(formattedDate(day.date, locale))} <small>${sourceSpan(day.name, locale)}</small></dt>
-        <dd>${e(hours)}</dd></div>`;
-  }).join("")}
-    </dl></details>`;
+    rows.set(day.date, { name: day.name, hours: e(hours) });
+  }
+  if (!rows.size) return "";
+  return `<details class="holiday" data-disclosure="rules"><summary>${e(t("holiday"))}</summary><dl class="hours-grid">
+    ${[...rows].sort(([a], [b]) => a.localeCompare(b)).map(([day, { name, hours }]) =>
+      `<div><dt>${e(formattedDate(day, locale))}${name ? ` <small>${sourceSpan(name, locale)}</small>` : ""}</dt><dd>${hours}</dd></div>`).join("")}
+  </dl></details>`;
 }
 
 function facilityNotices(facility: Facility, ctx: ViewContext, expanded: boolean, date: string) {
@@ -494,7 +550,7 @@ function linkTitle(link: { title?: string; label?: string; url: string }) {
   return link.title ?? link.label ?? link.url;
 }
 
-function scheduleRows(section: Section, ctx: ViewContext) {
+function scheduleRows(section: Section, ctx: ViewContext, visitDate: string) {
   const { t, now, locale, online } = ctx;
   const today = localClock(now).date;
   const rows = section.schedules.map((schedule, index) => {
@@ -502,15 +558,17 @@ function scheduleRows(section: Section, ctx: ViewContext) {
     const active = online && schedule.to && schedule.checkedAt && fresh({ url: schedule.url, checkedAt: schedule.checkedAt }, now)
       ? schedule.windows?.filter(window => window.date >= today && (!schedule.from || window.date >= schedule.from) && window.date <= schedule.to!) ?? [] : [];
     const dates = [...new Set(active.map(window => window.date))].sort();
+    const selected = dates.includes(visitDate) ? visitDate : dates[0];
     const datedTitle = !sourceTextIsOriginal() && locale === "en" && schedule.from && schedule.to && /\.pdf(?:[?#]|$)/iu.test(schedule.url)
       && (schedule.length || /simhoppsbassäng/iu.test(linkTitle(schedule)))
-      ? `${schedule.length ? `${schedule.length} m pool schedule` : "Diving pool schedule"} · ${formattedDate(schedule.from, locale)}${schedule.to === schedule.from ? "" : "–" + formattedDate(schedule.to, locale)} (PDF)` : "";
+      ? `${schedule.length ? `${formatLengths([schedule.length], locale, ctx.units)} pool schedule` : "Diving pool schedule"} · ${formattedDate(schedule.from, locale)}${schedule.to === schedule.from ? "" : "–" + formattedDate(schedule.to, locale)} (PDF)` : "";
+    const title = datedTitle || localizedSource(linkTitle(schedule), locale).text;
     return `<div class="schedule-source"><a href="${href(schedule.url)}" target="_blank" rel="noopener">${datedTitle ? e(datedTitle) : sourceSpan(linkTitle(schedule), locale)}</a>
-      ${dates.length ? `<details class="schedule" data-disclosure="${e(JSON.stringify([schedule.url, schedule.length, linkTitle(schedule), schedule.from, schedule.to]))}"><summary>${e(t("viewTimes"))}</summary>
-        <label>${e(t("date"))} <select data-schedule="${e(section.id)}:${index}">
-        ${dates.map(date => `<option value="${date}">${e(formattedDate(date, locale, { weekday: "short", day: "numeric", month: "short" }))}</option>`).join("")}
+      ${dates.length ? `<details class="schedule" data-disclosure="${e(JSON.stringify([schedule.url, schedule.length, linkTitle(schedule), schedule.from, schedule.to]))}"><summary aria-label="${e(t("viewTimes"))} · ${e(title)}">${e(t("viewTimes"))}</summary>
+        <label>${e(t("date"))} <select aria-label="${e(t("date"))} · ${e(title)}" data-schedule="${e(section.id)}:${index}">
+        ${dates.map(date => `<option value="${date}"${date === selected ? " selected" : ""}>${e(formattedDate(date, locale, { weekday: "short", day: "numeric", month: "short" }))}</option>`).join("")}
         </select></label>
-        <dl class="hours-grid lane-grid" data-windows="${e(section.id)}:${index}">${laneRows(dates[0], active, ctx)}</dl>
+        <dl class="hours-grid lane-grid" data-windows="${e(section.id)}:${index}">${laneRows(selected, active, ctx)}</dl>
       </details>` : ""}</div>`;
   }).join("");
   return rows ? `<h3>${e(t("schedule"))}</h3>${rows}` : "";
@@ -523,46 +581,50 @@ export function laneRows(date: string, windows: NonNullable<Section["schedules"]
 }
 
 function sectionHeading(section: Section, facility: Facility, { t, locale }: ViewContext) {
-  const name = facility.sections.some(other => other !== section && other.environment === section.environment)
-    ? poolSpan(section.name, locale) : e(t(section.environment));
-  return `<h2>${icon(section.environment)}${name}</h2>`;
+  const byName = facility.sections.some(other => other !== section && other.environment === section.environment);
+  const title = byName ? poolSpan(section.name, locale) : e(t(section.environment));
+  const heading = `<h2>${icon(section.environment)}${title}</h2>`;
+  if (byName || section.name === facility.name || localizedPoolLabel(section.name, locale).text === t(section.environment)) return heading;
+  return `<div>${heading}<small class="muted">${poolSpan(section.name, locale)}</small></div>`;
+}
+
+function bookingLinks(facility: Facility, section: Section) {
+  return (section.booking ?? []).filter(link => href(link.url) !== "#" &&
+    (facility.operator !== "Medley" || link.url === section.sources.booking?.url));
 }
 
 function reservationLinks(facility: Facility, section: Section) {
-  return section.reservationOnly ? (section.booking ?? []).filter(link => href(link.url) !== "#" &&
-    (facility.operator !== "Medley" || link.url === section.sources.booking?.url)) : [];
+  return section.reservationOnly ? bookingLinks(facility, section) : [];
 }
 
-function sectionHours(section: Section, facility: Facility, ctx: ViewContext, showHoursNote: boolean, summaryStatus?: string,
-  summarizedSections?: Set<string>, mainAddress?: string) {
+function sectionHours(section: Section, facility: Facility, ctx: ViewContext,
+  { showHoursNote, summaryStatus, summarizedSections, main, visitDate, spaLinks }: {
+    showHoursNote: boolean; summaryStatus?: string; summarizedSections?: Set<string>; main: Section; visitDate: string; spaLinks: ReadonlyMap<string, string>;
+  }) {
   const { t, locale, now, online } = ctx;
   const status = availability(facility, now, online, [section]);
-  const reservationOnly = section.reservationOnly && (status.kind === "unconfirmed" || status.kind === "booking");
   const booking = reservationLinks(facility, section);
   const publicToday = needsTimetable(status) ? null : status.today;
   const date = localClock(now).date;
-  const weekStart = addDays(date, -weekday(date));
+  const weekStart = addDays(visitDate, -weekday(visitDate));
   const closedThisWeek = section.closure && noticeApplies(section.closure, weekStart) && noticeApplies(section.closure, addDays(weekStart, 6));
+  const futureClosure = closedThisWeek && date < weekStart && online && fresh(section.sources.hours, now);
   const swimHours = section.hours.filter(group => group.kind === "swim");
   const swimProgrammes = groupProgrammes(swimHours);
   const gates = section.hours.filter(group => group.kind === "entry" && (!closedThisWeek || !swimHours.length || group.notes.length));
-  const entryHours = groupProgrammes(gates).map(programme => weekly(section, programme, ctx)).join("");
+  const entryHours = groupProgrammes(gates).map(programme => weekly(section, programme, ctx, visitDate)).join("");
   const showToday = !closedThisWeek || status.kind !== "closed";
   const { url, referenceDate } = section.sources.hours;
   const sourceUrl = href(url);
   const checked = referenceDate ? e(t("checked", { date: formattedDate(referenceDate, locale) })) : "";
   const officialHours = sourceUrl === "#" ? "" : `<a href="${sourceUrl}" target="_blank" rel="noopener">${e(t("officialHours"))}</a>`;
-  const sourceDetails = showHoursNote || checked || (closedThisWeek && status.kind === "unconfirmed") ? [checked, officialHours].filter(Boolean).join(" · ") : "";
-  const overrides = [...new Set(section.exceptions.filter(item => item.to >= date && item.kind !== "gym" &&
-    section.hours.some(group => group.kind !== "gym" && (!item.kind || item.kind === group.kind) && (!item.label || group.label === item.label)))
-    .flatMap(item => {
-      // Only the first seven dates can enter the summary. Include the
-      // intervening days of closures and changed holiday hours.
-      const first = item.from < date ? date : item.from;
-      const days = [first];
-      while (days.length < 7 && days[days.length - 1] < item.to) days.push(addDays(first, days.length));
-      return days;
-    }))].sort().slice(0, 7);
+  const showHours = showHoursNote || checked || (closedThisWeek && status.kind === "unconfirmed");
+  const website = sectionWebsite(section);
+  const areaLink = section !== main && website !== sectionWebsite(main) && website !== url && website !== section.spaSource && href(website) !== "#"
+    ? `<a href="${href(website)}" target="_blank" rel="noopener">${e(t("website"))}</a>` : "";
+  const spaLink = section.spaSource && section.spaSource !== sectionWebsite(main) && section.spaSource !== url && !spaLinks.has(section.spaSource)
+    ? `<a href="${href(section.spaSource)}" target="_blank" rel="noopener">${e(section.spaName ?? t("spa"))}</a>` : "";
+  const sourceDetails = [checked, showHours && officialHours, areaLink, spaLink].filter(Boolean).join(" · ");
   const options = timetableOptions(facility, [section], status, ctx);
   const useBookingLink = status.kind === "unconfirmed" && booking.length && !options.access && !options.timetables && !options.detailed;
   const badge = useBookingLink || (needsTimetable(status) && summarizedSections?.has(section.id)) ? ""
@@ -571,26 +633,16 @@ function sectionHours(section: Section, facility: Facility, ctx: ViewContext, sh
     (section.memberSwimming ? `<span class="feature member-access">${e(t("memberSwimming"))}</span>` : "");
   return `<section class="panel" data-detail-section="${e(section.id)}"><div class="panel-title">${sectionHeading(section, facility, ctx)}
     ${sectionStatus ? `<div class="status-stack">${sectionStatus}</div>` : ""}</div>
-    ${section.address && section.address !== mainAddress ? `<p class="muted">${e(section.address)}</p>` : ""}
-    ${reservationOnly ? (booking.length ? `<ul class="links">${booking.map(link =>
-      `<li><a href="${href(link.url)}" target="_blank" rel="noopener">${sourceSpan(linkTitle(link), locale)}</a></li>`).join("")}</ul>` : "")
-      : showToday && publicToday ? `<div class="section-today"><strong>${e(t("todayHours"))}</strong>${intervals(publicToday, t)}</div>` : ""}
+    ${section.address && section.address !== main.address ? `<p class="muted">${e(section.address)}</p>` : ""}
+    ${booking.length ? `<ul class="links">${booking.map(link =>
+      `<li><a href="${href(link.url)}" target="_blank" rel="noopener">${sourceSpan(linkTitle(link), locale)}</a></li>`).join("")}</ul>` : ""}
+    ${!section.reservationOnly && showToday && publicToday ? `<div class="section-today"><strong>${e(t("todayHours"))}</strong>${intervals(publicToday, t)}</div>` : ""}
     ${sourceDetails ? `<p class="muted hours-source">${sourceDetails}</p>` : ""}
     ${entryHours.length ? `<details class="entry"><summary>${e(t("publicHours"))}</summary>${entryHours}</details>` : ""}
     ${closedThisWeek && swimProgrammes.length && !swimHours.some(group => group.notes.length)
-      ? status.kind !== "closed" ? "" : `<p class="week-closed">${e(t("closed"))} · ${e(formattedDate(weekStart, locale))} – ${e(formattedDate(addDays(weekStart, 6), locale))}</p>`
-      : swimProgrammes.map(programme => weekly(section, programme, ctx)).join("")}
-    ${holidayRows(section, ctx, overrides)}${overrides.length && swimHours.length ? `<details class="holiday"><summary>${e(t("holiday"))}</summary><dl class="hours-grid">${overrides.map(day => {
-      const readHours = section.reservationOnly ? hoursFor : publicHoursFor;
-      const windows = swimProgrammes.map(programme => readHours(section, programmeHours(programme, day), day));
-      const rows = windows.flatMap(window => window ?? []);
-      const entries = rows.filter(entry => section.reservationOnly ? generallyBookable(entry) : !entry.restricted);
-      const unique = [...new Map(entries.map(entry => [`${entry.start}:${entry.end}`, entry])).values()];
-      const published = unique.sort((a, b) => a.start - b.start || a.end - b.end);
-      const label = published.length ? intervals(published, t) + (section.reservationOnly ? ` <small>${e(t("bookingRequired"))}</small>` : "")
-        : rows.length ? e(t("limited")) : intervals(windows.includes(null) ? null : [], t);
-      return `<div><dt>${e(formattedDate(day, ctx.locale))}</dt><dd>${label}</dd></div>`;
-    }).join("")}</dl></details>` : ""}${scheduleRows(section, ctx)}
+      ? status.kind !== "closed" && !futureClosure ? "" : `<p class="week-closed">${e(t("closed"))} · ${e(formattedDate(weekStart, locale))} – ${e(formattedDate(addDays(weekStart, 6), locale))}</p>`
+      : swimProgrammes.map(programme => weekly(section, programme, ctx, visitDate)).join("")}
+    ${holidayRows(section, ctx, swimProgrammes, visitDate)}${scheduleRows(section, ctx, visitDate)}
   </section>`;
 }
 
@@ -601,18 +653,34 @@ function poolDetails(section: Section, facility: Facility, ctx: ViewContext, sum
   const badge = sectionStatus && sectionStatus !== summaryStatus ? `<div class="status-stack">${sectionStatus}</div>` : "";
   const count = section.poolCount === undefined ? "" : `<span class="feature length">${e(t("poolCount", { count: section.poolCount }))}</span>`;
   const format = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
+  // Small depths such as 0.17 m must not round to zero in imperial units.
+  const measurement = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
+  const dimensions = (...values: number[]) => [...new Set(values)]
+    .map(value => measurement.format(units === "imperial" ? value / 0.3048 : value)).join("–") + (units === "imperial" ? " ft" : " m");
   return `<section class="panel" data-detail-section="${e(section.id)}"><div class="panel-title">${sectionHeading(section, facility, ctx)}
     ${badge || count ? `<div class="tags">${count}${badge}</div>` : ""}</div>
     ${section.pools.length ? `<ul class="pool-list">${section.pools.map(pool => {
       const metres = swimmingLength(pool);
-      const length = metres ? formatLengths([metres], locale, units) : "";
+      const temperature = pool.temperature ?? pool.temperatureRangeApproximate;
+      const temperatureText = temperature && [...new Set(temperature)].map(value => format.format(value)).join("–");
+      const { depth, depthMaximum, depthApproximate } = poolDepth(section, pool);
+      const waterDepth = depth ? dimensions(...depth)
+        : depthMaximum ? "≤ " + dimensions(depthMaximum)
+          : depthApproximate ? "≈ " + dimensions(depthApproximate) : "";
+      // In an unusually wide basin the shorter side may be the swimming direction.
+      // Keep the measurements together without inferring which side is the length.
+      const sides = pool.width && pool.length && pool.width > pool.length && !pool.swimLength
+        ? dimensions(pool.length) + " × " + dimensions(pool.width) : "";
+      const length = sides || (metres ? formatLengths([metres], locale, units) : "");
       const name = localizedPoolLabel(pool.name, locale, accessWording(pool.name)).text;
       const repeatsLength = length && name.split(" · ").some(part => part.replaceAll("\u00a0", " ") === length.replaceAll("\u00a0", " "));
       return `<li><strong>${poolSpan(pool.name, locale, accessWording(pool.name))}</strong>
       <div class="tags">${pool.quantity && pool.quantity > 1 && !/(?:×\s*\d+|^\d+\s*×)/u.test(name) ? `<span class="feature">×${format.format(pool.quantity)}</span>` : ""}
       ${pool.restricted ? `<span class="feature">${e(t("limited"))}</span>` : ""}
       ${length && !repeatsLength ? `<span class="feature length">${icon("length", 16)}${e(length)}</span>` : ""}
-      ${pool.temperature ? `<span class="feature">${e(pool.temperature.filter((value, i, range) => i === 0 || value !== range[0]).map(value => format.format(value)).join("–"))} °C</span>`
+      ${pool.width && !sides ? `<span class="feature">${e(t("poolWidth"))} ${e(dimensions(pool.width))}</span>` : ""}
+      ${waterDepth ? `<span class="feature">${e(t("poolDepth"))} ${e(waterDepth)}</span>` : ""}
+      ${temperatureText ? `<span class="feature">${pool.temperatureRangeApproximate ? "≈ " : ""}${e(temperatureText)} °C</span>`
         : pool.temperatureMinimum === undefined ? "" : `<span class="feature">≥ ${e(format.format(pool.temperatureMinimum))} °C</span>`}
       ${pool.temperatureApproximate === undefined ? "" : `<span class="feature">≈ ${e(format.format(pool.temperatureApproximate))} °C</span>`}
       ${pool.lanes ? `<span class="feature">${e(t("lanes", { count: pool.lanes }))}</span>` : ""}</div></li>`; }).join("")}</ul>`
@@ -635,9 +703,9 @@ function amenitiesDetails(facility: Facility, ctx: ViewContext, date: string) {
   </section>`;
 }
 
-function gymDetails(facility: Facility, ctx: ViewContext) {
+function gymDetails(facility: Facility, ctx: ViewContext, visitDate: string) {
   const groups = facility.sections.flatMap(section => groupProgrammes(section.hours.filter(group => group.kind === "gym"))
-    .map(groups => weekly(section, groups, ctx, !!groups[0].label && !/^gym(?:met)?$/iu.test(groups[0].label.trim()))));
+    .map(groups => weekly(section, groups, ctx, visitDate, !!groups[0].label && !/^gym(?:met)?$/iu.test(groups[0].label.trim()))));
   return groups.length ? `<section class="panel"><h2>${icon("gym")} ${e(ctx.t("gym"))}</h2>${groups.join("")}</section>` : "";
 }
 
@@ -653,7 +721,16 @@ function classLinks(facility: Facility) {
   return [...new Map(links.map(link => [link.url, link])).values()];
 }
 
-function classesDetails(facility: Facility, links: ReturnType<typeof classLinks>, { t, locale, now, online }: ViewContext) {
+function courseSources(facility: Facility, visitDate: string) {
+  return facility.sections.flatMap(section => (["classes", "babysim"] as const).flatMap(key => {
+    const { available, source, guidance } = sectionAmenity(section, key, visitDate);
+    if (!available || !source) return [];
+    return [{ section, key, url: source.url, guidance: key === "classes" ? guidance : undefined }];
+  }));
+}
+
+function classesDetails(facility: Facility, links: ReturnType<typeof classLinks>, courses: ReturnType<typeof courseSources>,
+  { t, locale, now, online }: ViewContext) {
   const { date, minute } = localClock(now);
   const schedule = facility.classes;
   const published = schedule && schedule.date === date && online && fresh(schedule.source, now) &&
@@ -664,6 +741,18 @@ function classesDetails(facility: Facility, links: ReturnType<typeof classLinks>
     ? "https://etjanster.stockholm.se/Aktivitetsbokningen/exercise" : bookingLink?.url);
   const otherLinks = links.filter(link => link.url !== official &&
     !(link === bookingLink && facility.operator === stockholmOperator && official === "https://etjanster.stockholm.se/Aktivitetsbokningen/exercise"));
+  // An article about a term or an on-demand class is useful to visitors.
+  // It does not establish a session on today's timetable.
+  const providers = groupByLabel(courses, course => course.url).map(([url, items]) => {
+    const names = [...new Set(items.map(item => t(item.key)))];
+    const scopes = [...new Set(items.map(item => item.section))];
+    const where = scopes.length === facility.sections.length ? "" : scopes.map(section => poolSpan(section.name, locale)).join(" · ") + " · ";
+    const listed = url === official || otherLinks.some(link => link.url === url);
+    const link = listed ? "" : `<a href="${href(url)}" target="_blank" rel="noopener">${e(names.join(" · "))}</a>`;
+    const notes = [...new Set(items.map(item => item.guidance).filter((note): note is string => !!note))];
+    const details = [link, ...notes.map(note => sourceSpan(note, locale, true))].filter(Boolean).join(" · ");
+    return details ? `<li>${where}${details}</li>` : "";
+  }).join("");
   return `<section class="panel classes-panel"><h2>${icon("classes")} ${e(t("todayClasses"))}</h2>
     ${official ? `<a class="button subtle class-booking" href="${href(official)}" target="_blank" rel="noopener">
       ${icon("external", 16)}${e(t("viewClassSchedule"))}</a>` : ""}
@@ -672,7 +761,7 @@ function classesDetails(facility: Facility, links: ReturnType<typeof classLinks>
         <strong>${sourceSpan(session.name, locale, accessWording(session.name))}</strong></li>`).join("")}</ul>`
       : `<p>${e(t("noClassesToday"))}</p>`
       : `<p class="muted">${e(t("classesUnconfirmed"))}</p>`}
-    ${otherLinks.length ? `<ul class="links">${otherLinks.map(link =>
+    ${otherLinks.length || providers ? `<ul class="links">${providers}${otherLinks.map(link =>
       `<li><a href="${href(link.url)}" target="_blank" rel="noopener">${sourceSpan(linkTitle(link), locale)}</a></li>`).join("")}</ul>` : ""}
   </section>`;
 }
@@ -680,9 +769,15 @@ function classesDetails(facility: Facility, links: ReturnType<typeof classLinks>
 function photosView(facility: Facility, ctx: ViewContext) {
   const photos = gallery(facility);
   const { t, locale } = ctx;
+  const captions = photos.map(photo => localizedSource(photo.caption || facility.name, locale));
+  const counts = new Map<string, number>();
+  for (const { text } of captions) counts.set(text, (counts.get(text) ?? 0) + 1);
   return `<section class="panel"><h2>${icon("photo")}${e(t("photos"))}</h2><div class="photo-grid">
-    ${photos.map((photo, index) => { const copy = localizedSource(photo.caption || facility.name, locale); return `<figure><button class="photo" data-photo="${index}" data-photo-key="${e(galleryIdentity(photo))}" lang="${copy.lang}" aria-label="${e(copy.text)}">
-      <img src="${href(photo.url)}" data-preview="${photo.preview ? href(photo.preview) : ""}" loading="lazy" decoding="async" alt="${e(copy.text)}" referrerpolicy="no-referrer">
+    ${photos.map((photo, index) => {
+      const { text, lang } = captions[index];
+      const label = counts.get(text) === 1 ? text : `${text} · ${index + 1} / ${photos.length}`;
+      return `<figure><button class="photo" data-photo="${index}" data-photo-key="${e(galleryIdentity(photo))}" lang="${lang}" aria-label="${e(label)}">
+      <img src="${href(photo.url)}" data-preview="${photo.preview ? href(photo.preview) : ""}" loading="lazy" decoding="async" alt="${e(label)}" referrerpolicy="no-referrer">
       <span class="photo-error" hidden>${icon("photo")}${e(t("photoError"))}</span></button>
       <figcaption>${photo.caption ? sourceSpan(photo.caption, locale) : ""}
         <a href="${href(photo.source)}" target="_blank" rel="noopener">${e(t("photoBy"))} · ${e(photoAttribution(photo, facility.operator))}</a>
@@ -745,15 +840,45 @@ function sources(facility: Facility, ctx: ViewContext) {
       `<li><a href="${href(source.url)}" target="_blank" rel="noopener">${e(labels.get(new URL(source.url).href) ?? source.url)}</a> ${stamp}</li>`, t, locale)}</details>`;
 }
 
-function visitInformation(sections: Section[], { t, locale, now }: ViewContext) {
-  const notes = [...new Set(sections.flatMap(section => section.visit?.notes ?? []))];
-  const admissionUrls = new Set(sections.flatMap(section => (section.admission ?? []).map(source => source.url)));
-  const links = [...new Map(sections.flatMap(section => section.visit?.links ?? [])
-    .filter(link => !admissionUrls.has(link.url)).map(link => [link.url, link])).values()];
+function visitInformation(facility: Facility, sections: Section[], { t, locale, now }: ViewContext, visitDate: string) {
+  const scope = (areas: Section[]) => areas.length === sections.length ? "" : `<strong>${areas.map(area =>
+    poolSpan(area.name, locale)).join(" · ")}</strong> · `;
+  const notes = groupByLabel(sections.flatMap(section => {
+    const advice = new Set(section.visit?.notes);
+    for (const key of amenityKeys) {
+      // Class instructions accompany the course link. Visitor restrictions
+      // belong here, including explicit age limits and booking conditions.
+      if (key === "classes") continue;
+      const { available, source, guidance } = sectionAmenity(section, key, visitDate);
+      if (typeof available === "boolean" && guidance && source?.url && Number.isFinite(Date.parse(source.checkedAt))) {
+        advice.add(guidance);
+      }
+    }
+    return [...advice].map(note => ({ section, note }));
+  }), item => item.note);
+  const destinations = groupByLabel(sections.flatMap(section => {
+    // Drop-in pools may still offer advance tickets or optional day passes.
+    const extra = section.reservationOnly ? [] : bookingLinks(facility, section).filter(link => !classLinkKind(link.url));
+    return [...section.visit?.links ?? [], ...extra].map(link => ({ section, link }));
+  }), item => item.link.url);
+  // A single page can document admission fees, accessibility and visitor rules.
+  // Keep the descriptions together without repeating the destination.
+  const linkTitles = (items: (typeof destinations)[number][1], title?: string) => {
+    const captions = groupByLabel(items, item => linkTitle(item.link))
+      .filter(([label]) => !title?.toLocaleLowerCase(locale).includes(label.toLocaleLowerCase(locale)))
+      .map(([label, entries]) => scope([...new Set(entries.map(({ section }) => section))]) + sourceSpan(label, locale));
+    return [title && sourceSpan(title, locale, true), ...captions].filter(Boolean).join(" · ");
+  };
+  const shared = new Map<string, (typeof destinations)[number][1]>();
+  const links = destinations.flatMap(([url, items]) => {
+    const priced = items.filter(({ section }) => section.admission?.some(item => item.url === url));
+    if (priced.length) shared.set(url, priced);
+    const other = items.filter(item => !priced.includes(item));
+    return other.length ? [[url, other] as const] : [];
+  });
   const admission = new Map<string, { source: NonNullable<Section["admission"]>[number]; areas: Set<string>; values: string[] }>();
   for (const section of sections) for (const source of section.admission ?? []) {
-    const age = now.getTime() - Date.parse(source.checkedAt);
-    const values = age >= 0 && age <= 24 * 60 * 60_000 ? [...source.prices, ...source.terms] : [];
+    const values = admissionVisible(source, now) ? [...source.prices, ...source.terms] : [];
     const key = JSON.stringify([source.url, source.title, source.scope, values]);
     const rule = admission.get(key);
     if (rule) {
@@ -763,24 +888,24 @@ function visitInformation(sections: Section[], { t, locale, now }: ViewContext) 
   }
   if (!notes.length && !links.length && !admission.size) return "";
   return `<details class="panel" data-disclosure="visit"><summary class="detail-section-toggle">${e(t("beforeYouGo"))}</summary>
-    ${notes.length ? `<ul class="plain-notes">${notes.map(note => `<li>${sourceSpan(note, locale, true)}</li>`).join("")}</ul>` : ""}
+    ${notes.length ? `<ul class="plain-notes">${notes.map(([note, items]) =>
+      `<li>${scope(items.map(({ section }) => section))}${sourceSpan(note, locale, true)}</li>`).join("")}</ul>` : ""}
     ${checkedLinks([...admission.values()], item => item.source, ({ source, areas, values }, stamp) => `<li>
-      <a href="${href(source.url)}" target="_blank" rel="noopener">${sourceSpan(source.title, locale, true)}</a>
+      <a href="${href(source.url)}" target="_blank" rel="noopener">${linkTitles(shared.get(source.url)?.filter(item => areas.has(item.section.name)) ?? [], source.title)}</a>
       ${sections.length > 1 ? `<small> · ${e(new Intl.ListFormat(locale).format([...areas].map(name => localizedPoolLabel(name, locale).text)))}</small>` : ""}
       ${stamp}
       ${values.length ? `${source.scope ? `<div class="muted">${poolSpan(source.scope, locale, true)}</div>` : ""}
         <ul class="plain-notes">${values.map(value => `<li>${sourceSpan(value, locale, true)}</li>`).join("")}</ul>` : ""}</li>`, t, locale)}
-    ${links.length ? `<ul class="links">${links.map(link => {
-      const title = linkTitle(link);
-      return `<li><a href="${href(link.url)}" target="_blank" rel="noopener">${sourceSpan(title, locale)}</a></li>`;
-    }).join("")}</ul>` : ""}
+    ${links.length ? `<ul class="links">${links.map(([url, items]) =>
+      `<li><a href="${href(url)}" target="_blank" rel="noopener">${linkTitles(items)}</a></li>`).join("")}</ul>` : ""}
     </details>`;
 }
 
 function contactInformation(sections: Section[], t: Translate) {
-  const entries = sections.flatMap(section => section.contact ? [{ section, contact: section.contact }] : []);
+  if (!sections.some(section => section.contact)) return "";
   const details = new Map<string, { areas: Section[]; row: string }>();
-  for (const { section, contact } of entries) {
+  for (const section of sections) {
+    const { contact } = section;
     const add = (key: string, row: string) => {
       const existing = details.get(key);
       if (existing) {
@@ -788,11 +913,11 @@ function contactInformation(sections: Section[], t: Translate) {
       } else details.set(key, { areas: [section], row });
     };
     const address = section.address?.trim();
-    const email = contact.email?.trim();
-    const facebook = contact.facebook?.trim();
+    const email = contact?.email?.trim();
+    const facebook = contact?.facebook?.trim();
     if (address) add(`address:${address.normalize("NFC").replace(/\s+/gu, " ").toLocaleLowerCase("sv")}`,
       `<li>${icon("map", 17)}<span>${e(address)}</span></li>`);
-    for (const { number, label } of phoneContacts(contact.phone, activeMarket)) add(`phone:${number}`,
+    for (const { number, label } of phoneContacts(contact?.phone, activeMarket)) add(`phone:${number}`,
       `<li>${icon("phone", 17)}<span><a href="tel:${e(number)}" data-tooltip="${e(t("phone"))}">${e(label)}</a></span></li>`);
     if (email) add(`email:${email}`,
       `<li>${icon("envelope", 17)}<span><a href="mailto:${e(email)}" data-tooltip="${e(t("email"))}">${e(email)}</a></span></li>`);
@@ -817,17 +942,18 @@ function contactInformation(sections: Section[], t: Translate) {
       </div>`).join("")}</details>`;
 }
 
-function plannedSummary(facility: Facility, areaId: string | undefined, plan: SharedSwimPlan, { t, now, online, locale }: ViewContext) {
+function plannedSummary(facility: Facility, areaId: string | undefined, plan: SharedSwimPlan, { t, now, online, locale, units }: ViewContext) {
   const today = localClock(now).date;
   if (plan.date < today || plan.date >= addDays(today, planDateCount)) return "";
   const filters = { ...initialFilters(), length: plan.length ?? 0, temperature: plan.temperature ?? 0, plan };
   const includeSection = (section: Section) => !areaId || section.id === areaId;
   const [result] = findFacilities([facility], filters, "name", undefined, now, online, undefined, { includeSection });
-  const section = result?.sections[0];
+  const section = result?.sections.find(area => area.address) ?? result?.sections[0];
   const match = section && result.planMatches.get(section.id);
   const unavailable = !match && findFacilities([facility], filters, "name", undefined, now, online, undefined,
     { includeSection, includeOutsideHours: true })[0];
   const programmes = facility.sections.filter(includeSection);
+  const selected = section ?? (areaId ? programmes[0] : undefined);
   const detailed = !match && detailedTimetable(facility, programmes, now, online, plan.date);
   const status = match ? "plannedEntry" : unavailable && unavailable.status.kind !== "unconfirmed" && unavailable.status.kind !== "booking" ? "swimPlanUnavailable"
     : unavailable && unavailable.status.kind === "booking" ? "bookingRequired"
@@ -839,8 +965,12 @@ function plannedSummary(facility: Facility, areaId: string | undefined, plan: Sh
       <span class="badge ${badge}">${icon(match ? "check" : "info", 15)}${e(t(status))}</span></div>
     <dl>
       <div><dt>${e(t("arrival"))}</dt><dd>${e(formattedDate(plan.date, locale))} · ${time(plan.minute)}</dd></div>
+      ${selected && facility.sections.length > 1 ? `<div><dt>${e(t("section"))}</dt><dd>${poolSpan(selected.name, locale)}</dd></div>` : ""}
+      ${plan.length ? `<div><dt>${e(t("length"))}</dt><dd>${e(formatLengths([plan.length], locale, units))}</dd></div>` : ""}
+      ${plan.temperature ? `<div><dt>${e(t("temperature"))}</dt><dd>≥ ${e(new Intl.NumberFormat(locale).format(plan.temperature))} °C</dd></div>` : ""}
       ${match ? `<div><dt>${e(t("swimmingSession"))}</dt><dd>${poolSpan(match.hours.label, locale, hoursLabelNeedsReview(match.hours.label))} · <span class="interval">${time(match.start)}–${time(match.end)}</span></dd>
-        ${match.lastEntry === undefined ? "" : `<dd class="muted">${e(t("lastEntryAt", { time: time(match.lastEntry) }))}</dd>`}</div>` : ""}
+        ${match.lastEntry === undefined ? "" : `<dd class="muted">${e(t("lastEntryAt", { time: time(match.lastEntry) }))}</dd>`}
+        ${result.laneInfo.map(item => `<dd class="muted">${item.length ? e(formatLengths([item.length], locale, units)) + " · " : ""}${e(t("publicLanes", { count: item.count }))}</dd>`).join("")}</div>` : ""}
       ${plan.duration ? `<div><dt>${e(t("timeToSwim"))}</dt><dd>${e(new Intl.NumberFormat(locale, { style: "unit", unit: "minute" }).format(plan.duration))}</dd></div>` : ""}
     </dl></section>`;
 }
@@ -857,10 +987,11 @@ export function facilityDetail(facility: Facility, catalog: Facility[], requeste
   const tabs: DetailTab[] = gallery(facility).length ? ["hours", "pools", "photos"] : ["hours", "pools"];
   const visitDate = planned && planned.date >= today && planned.date < addDays(today, planDateCount) ? planned.date : today;
   const booking = classLinks(facility);
+  const courses = courseSources(facility, visitDate);
   const babysim = facilityAmenity(facility, "babysim", visitDate);
   const babyUrl = babysim.available && babysim.source?.url;
   if (babyUrl && !booking.some(link => link.url === babyUrl)) booking.unshift({ title: t("babysim"), url: babyUrl });
-  if (booking.length || facility.classes || facilityAmenity(facility, "classes", today).available === true) tabs.splice(2, 0, "classes");
+  if (booking.length || courses.length || facility.classes || facilityAmenity(facility, "classes", visitDate).available === true) tabs.splice(2, 0, "classes");
   if (facility.sections.some(section => section.location)) tabs.push("map");
   const tab = tabs.includes(requestedTab) ? requestedTab : "hours";
   const hoursSources = new Set<string>();
@@ -872,9 +1003,12 @@ export function facilityDetail(facility: Facility, catalog: Facility[], requeste
   };
   const notices = facilityNotices(facility, ctx, noticeOpen, visitDate);
   const website = sectionWebsite(main);
-  const spaLinks = new Map((area ? [area] : facility.sections).flatMap(section =>
-    section.spaSource && section.spaSource !== website ? [[section.spaSource, section.spaName ?? t("spa")]] : []));
+  const hotel = facility.hotel && !facility.name.includes(facility.hotel) && !facility.operator.includes(facility.hotel) ? facility.hotel : undefined;
   const scope = area ? [area] : facility.sections;
+  const spaLinks = new Map(scope.flatMap(section =>
+    section.spaSource && section.spaSource !== website ? [[section.spaSource, section.spaName ?? t("spa")]] : []));
+  const sharedSpaNames = [...new Set(scope.flatMap(section => section.spaSource === website && section.spaName &&
+    section.spaName !== facility.name ? [section.spaName] : []))];
   const summaryTimetable = timetableOptions(facility, scope, status, ctx);
   const useBookingLinks = !facility.upcoming && status.kind === "unconfirmed" &&
     !summaryTimetable.access && !summaryTimetable.timetables && !summaryTimetable.detailed && scope.every(section => reservationLinks(facility, section).length);
@@ -888,28 +1022,30 @@ export function facilityDetail(facility: Facility, catalog: Facility[], requeste
       <button class="button subtle" data-action="share">${icon("share", 17)}${e(t("share"))}</button></div>
     <div class="detail-identity"><h1>${e(facility.name)}</h1>
       ${main.address ? `<p>${icon("map", 17)} ${e(main.address)}</p>` : ""}
-      <p class="detail-operator">${icon("district", 17)} <span>${e([...new Set([main.district, facility.municipality].filter(Boolean))].join(" · "))}</span>${facilityOperatorLogo(facility)}</p>
+      <p class="detail-operator">${icon("district", 17)} <span>${e([...new Set([hotel, main.district, facility.municipality].filter(Boolean))].join(" · "))}</span>${facilityOperatorLogo(facility)}</p>
 
     </div>
     <div class="detail-action">${summaryStatus ? `<div class="status-stack">${summaryStatus}</div>` : ""}
-      <div class="detail-links"><a class="button subtle" href="${href(website)}" target="_blank" rel="noopener">${icon("external", 16)}${e(t("website"))}</a>
+      <div class="detail-links"><a class="button subtle" href="${href(website)}" target="_blank" rel="noopener">${icon("external", 16)}${e([t("website"), ...sharedSpaNames].join(" · "))}</a>
         ${directionsButton(facility, t, area?.id)}
         ${[...spaLinks].map(([url, name]) => `<a class="button subtle spa-link" href="${href(url)}" target="_blank" rel="noopener">${icon("relaxArea", 16)}${e(name)}</a>`).join("")}</div></div>
     ${planned ? plannedSummary(facility, area?.id, planned, ctx) : ""}
     <nav class="tabs detail-tabs" aria-label="${e(t("section"))}">${tabs.map(value =>
       `<button data-tab="${value}" aria-label="${e(t(value))}" aria-pressed="${tab === value}">${value === "photos" ? icon("photo", 17) : value === "map" ? icon("map", 17) : ""}<span>${e(t(value))}</span></button>`).join("")}</nav>
-    ${tab === "hours" ? `${notices.active}${shown.map(section => sectionHours(section, facility, ctx, showSource(section),
-      scope.includes(section) ? comparableSummary : undefined, summarizedSections, main.address)).join("")}${notices.other}
+    ${tab === "hours" ? `${notices.active}${shown.map(section => sectionHours(section, facility, ctx, {
+      showHoursNote: showSource(section), summaryStatus: scope.includes(section) ? comparableSummary : undefined,
+      summarizedSections, main, visitDate, spaLinks,
+    })).join("")}${notices.other}
       ${facility.operator === stockholmOperator && (area ? area.environment === "indoor" : shown.some(section => section.environment === "indoor"))
         ? `<aside class="panel crowd"><h2>${e(t("peak"))}</h2><p>${e(t("peakText", { operator: stockholmOperator }))}</p>
         <a href="https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/idrottsnamnden/mote-2024-06-18/agenda/godkand-r-1-svar-pa-skrivelse-om-belaggningen-pa-stadens-simhallarpdf-16711?downloadMode=open#page=3" target="_blank" rel="noopener">${e(t("sourceNotice", { operator: stockholmOperator }))}</a></aside>` : ""}`
-      : tab === "pools" ? shown.map(section => poolDetails(section, facility, ctx, scope.includes(section) ? comparableSummary : undefined)).join("") + amenitiesDetails(facility, ctx, visitDate) + gymDetails(facility, ctx)
-      : tab === "classes" ? classesDetails(facility, booking, ctx)
+      : tab === "pools" ? shown.map(section => poolDetails(section, facility, ctx, scope.includes(section) ? comparableSummary : undefined)).join("") + amenitiesDetails(facility, ctx, visitDate) + gymDetails(facility, ctx, visitDate)
+      : tab === "classes" ? classesDetails(facility, booking, courses, ctx)
       : tab === "map" ? '<div id="detail-map"></div>' : photosView(facility, ctx)}
       ${rating ? poolRating(rating, ctx) : ""}
     ${alternate ? `<p class="alternative">${e(t("alternative"))} <a href="${facilityPath(alternate.id)}" data-nav="detail">${e(alternate.name)} ${icon("chevron", 16)}</a></p>` : ""}
     ${!alternate && online && status.kind !== "open" ? `<button class="text-button fallback" data-action="alternative">${e(t("findAlternative"))} ${icon("chevron", 16)}</button>` : ""}
-    ${visitInformation(shown, ctx)}${contactInformation(shown, t)}${sources(facility, ctx)}
+    ${visitInformation(facility, shown, ctx, visitDate)}${contactInformation(shown, t)}${sources(facility, ctx)}
     <button type="button" class="text-button correction-trigger" data-action="suggest-correction">${icon("pencil", 16)}<span>${e(t("reportCorrection"))}</span></button>
   </div>`;
 }

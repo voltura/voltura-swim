@@ -1,3 +1,6 @@
+import { saunaReviews } from "./fi-reviewed-sauna-hours.mjs";
+import { applyFinnishVisitorFacts } from "./fi-visitor-facts.mjs";
+
 // Migrate the December review into existing snapshots. Values stay in the
 // reviewed catalogue. A later source or a different destination wins.
 const operators = new Set([
@@ -78,7 +81,7 @@ export function applyDecemberReview(candidate, seed, checkedAt) {
       !(Date.parse(checkedAt) >= Date.parse("2026-12-14T00:00:00Z"))) return false;
   const byId = new Map(seed.facilities.map(f => [f.id, f]));
   const today = new Date(checkedAt).toLocaleDateString("sv-SE", { timeZone: "Europe/Helsinki" });
-  let changed = false;
+  let changed = applyFinnishVisitorFacts(candidate, checkedAt);
   for (const f of candidate.facilities) {
     const source = byId.get(f.id);
     if (!source || source.name !== f.name || source.municipalityCode !== f.municipalityCode) continue;
@@ -114,6 +117,11 @@ export function applyDecemberReview(candidate, seed, checkedAt) {
         }
       }
       if (!holidays.has(s.id) || today > "2027-01-06") continue;
+      // Never restore old entry-only holidays over newer public sessions.
+      // In particular, Rantala publishes opening hours without a gate time.
+      if (saunaReviews.some(r => r.id === s.id && r.url === s.sources.hours?.url) &&
+          s.hours.some(h => h.kind === "swim" && h.facilityOnly && h.source?.url === s.sources.hours.url &&
+            Date.parse(h.source.checkedAt) > (Date.parse(row.sources.hours?.checkedAt) || 0))) continue;
       for (const e of row.exceptions) {
         if (e.from !== e.to || e.from < "2026-12-24" || e.from < today || e.to > "2027-01-06") continue;
         if (e.intervals?.length && !s.hours.some(h => h.kind === e.kind)) continue;

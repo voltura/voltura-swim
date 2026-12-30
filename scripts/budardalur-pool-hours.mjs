@@ -30,8 +30,16 @@ export function ownsThreeIcelandHours(section,source,url,initialStamp,make,legac
   if (!Number.isFinite(Date.parse(old.checkedAt)) || Date.parse(old.checkedAt) > Date.parse(source.checkedAt)) return false;
   try {
     const expected = [make(old), ...(old.checkedAt === initialStamp ? [legacy(old)] : [])];
+    // The catalogue merge preserves unconfirmed holiday dates that the
+    // rolling schedule stops emitting. Recognize only those exact, past,
+    // unlabeled placeholders. A closure, changed date or extra rule must
+    // still block automatic replacement.
+    const today = checkEdition(old);
+    const previous = section.exceptions.filter(row => !(row.from < today && CHRISTMAS_DATES.includes(row.from) &&
+      same(row, { from: row.from, to: row.from, unconfirmed: true })));
     return expected.some(item => same(section.hours,JSON.parse(JSON.stringify(item.hours))) &&
-      same(canonical(section.exceptions),canonical(item.exceptions)));
+      (same(canonical(section.exceptions),canonical(item.exceptions)) ||
+        same(canonical(previous),canonical(item.exceptions))));
   } catch {
     return false;
   }

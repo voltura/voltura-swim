@@ -202,7 +202,6 @@ export const danishDecemberPages = [
     proof: {
       sauna: "Sauna - beliggende i svømmehallen med udkig til bassinerne",
       accessible: "Svømmehallen er meget børne- og handicapvenlig. Mulighed for kørestol.",
-      divingTower: "1+3 m. vipper samt rutschebane",
     },
   }],
   ["dk-kokkedal-slot-spa", {
@@ -395,7 +394,6 @@ export const danishDecemberPages = [
     title: "Fjerritslev svømmehal -",
     proof: {
       sauna: "Der er sauna i hvert omklædningsrum.",
-      divingTower: "12,5 x 25 meter med 1 meter og 3 meter vippe.",
     },
   }],
   ["dk-fredericia-idraetscenter", {
@@ -446,13 +444,15 @@ export const danishDecemberPages = [
     },
   }],
   ["dk-jetsmark-svoemmehal", {
-    url: "https://jic.dk/aabningstid/",
-    title: "ÅBNINGSTID – Jetsmark Idrætscenter",
-    heading: "ÅBNINGSTID",
+    website: "https://jic.dk/svoemmehal.html",
+    alternateWebsite: "https://jic.dk/aabningstid/",
+    url: "https://jic.dk/faciliteter.html",
+    from: "2026-12-30T00:00:00.000Z",
+    replaces: "https://jic.dk/aabningstid/",
+    title: "Faciliteter & mødelokaler | Jetsmark Idrætscenter", heading: "Faciliteter &mødelokaler.",
     proof: {
-      cafe: "Café Norma Mad, kolde drikke og lidt til den søde",
-      gym: "Fitnesscenter i Jetsmark Idrætscenter",
-      divingTower: "Hele svømmehallen er åben – inklusive vipper.",
+      cafe: "Café Norma Mad & forplejning Cafémad, mødeforplejning og mad til grupper og selskaber.",
+      gym: "Fitnesscenter 1. sal · PGU Fitness Træningscenter med maskiner og hold.",
     },
   }],
   ["dk-jyllinge-svoemmehal", {
@@ -493,7 +493,6 @@ export const danishDecemberPages = [
     proof: {
       sauna: "Sauna og baderum med vippespand",
       accessible: "I svømmehallen er der trinløs adgang hele vejen fra indgangen",
-      divingTower: "4 meter høj klatrevæg og vipper.",
     },
   }],
   ["dk-ringkoebing-svoemmehal", {
@@ -777,7 +776,6 @@ export const danishDecemberPages = [
     heading: "Svømmehallens faciliteter",
     proof: {
       accessible: "Handicap-lift ved Varmtvandsbassin.",
-      divingTower: "1 og 3 meter vippe.",
     },
   }],
   ["dk-lalandia-sondervig", {
@@ -1041,7 +1039,7 @@ export const danishDecemberPages = [
   ["dk-herning-svoemmehal", {
     website: "https://herningbad.dk/",
     url: "https://herningbad.dk/babysvoemning",
-    title: "Babysvømning i Herning – Tryg Start for Din Baby | Book Nu",
+    title: "Babysvømning i Herning | Baby Aqua uden tilmelding",
     heading: "Babysvømning i Herning Svømmehal",
     proof: {
       babysim: "Kom til babysvømning i Herning Svømmehal",
@@ -1152,13 +1150,12 @@ export const danishDecemberPages = [
     proof: {
       hotTub: "boblebad, dampbad, sauna og motionsrum",
       gym: "boblebad, dampbad, sauna og motionsrum",
-      divingTower: "en 1 meter og 3 meter vippe.",
     },
   }],
   ["dk-feriecenter-samso", {
     website: "https://feriecentersamso.dk/aktiviteter/",
     url: "https://feriecentersamso.dk/restaurant/",
-    title: "Restaurant på samsø | Morgenbuffet, frokost og aftensmad",
+    title: "Restaurant på Samsø | Morgenbuffet, frokost og aftensmad",
     heading: "Restaurant",
     proof: {
       cafe: "Hyggelig restaurant der serverer mad både morgen, middag og aften",
@@ -1180,7 +1177,6 @@ export const danishDecemberPages = [
     proof: {
       accessible: "loftslift direkte fra handicapomklædning",
       sauna: "dampbad, koldtvandskar og sauna.",
-      divingTower: "en 1-meter- og en 3-metervippe",
     },
   }],
   ["dk-glamsbjerg-friluftsbad", {
@@ -1377,7 +1373,6 @@ export const danishDecemberPages = [
     proof: {
       sauna: "mønt depositum), sauna, pusleplads til babyer.",
       accessible: "handicaplift med stol eller sejl.",
-      divingTower: "med 1- og 3-meter vippe",
     },
   }],
   ["dk-svendborg-svoemmeland", {
@@ -1614,7 +1609,6 @@ export const danishDecemberPages = [
     proof: {
       accessible: "Vi har både mobil lift og en brugervenlig “lang trappe”",
       sauna: "traditionel sauna, infrarød sauna, tyrkisk bad",
-      divingTower: "Hop fra 1 eller 3 meter vippen",
     },
   }],
   ["dk-svommecenter-falster", {
@@ -1652,7 +1646,6 @@ export const danishDecemberPages = [
     title: "Vand & Wellness – Gigantium",
     heading: "Faciliteter",
     proof: {
-      divingTower: "Du kan hoppe fra fem-meter-vippen",
       classes: "tilmelde dig en af vores mange træningshold, som består af alt fra hyggelig babysvømning til benhård intervaltræning i vand",
     },
   }],
@@ -1665,56 +1658,14 @@ export const danishDecemberPages = [
       divingTower: "I 25 meter-hallen er der en 1 meter-vippe, en 3 meter-vippe og en 5 meter-platform.",
     },
   }],
-  ["dk-koege-svoemmeland", {
-    website: "https://svoemmeland.dk/",
-    url: "https://svoemmeland.dk/springbassin.6544.aspx",
-    title: "Springbassin",
-    proof: {
-      divingTower: "prøve vores 1, 3, eller 5 m vipper.",
-    },
-  }],
-  ["dk-saeby-svoemmebad", {
-    website: "https://saebysvoemmebad.dk/",
-    url: "https://saebysvoemmebad.dk/svoemning-og-familie-bassin/",
-    title: "Svømning og Familie bassin - Sæby Svømmebad & Wellness",
-    proof: {
-      divingTower: "kaster dig ud i vipperne",
-    },
-  }],
-  ["dk-herning-svoemmehal", {
-    website: "https://herningbad.dk/",
-    url: "https://herningbad.dk/bassiner",
-    title: "Bassiner | Herning Bad og Svømmehal - Vand i lange baner",
-    heading: "Bassiner",
-    proof: {
-      divingTower: "finder du en 1 m vippe og en 3 m vippe.",
-    },
-  }],
   ["dk-skanderborg-svoemmehal", {
     website: "https://vandvirke.dk/information/reglement/",
     url: "https://vandvirke.dk/faciliteter/",
     title: "Faciliteter",
     heading: "Faciliteter",
     proof: {
-      divingTower: "med baner og to vipper på 1 og 3 meter",
       accessible: "handicapvenlig adgang, så alle kan få glæde af svømmehallen.",
       hotTub: "Der er boblebad og modstrømsanlæg i den ene ende af bassinet",
-    },
-  }],
-  ["dk-aars-svoemmehal", {
-    website: "https://www.svommecenter.vesthimmerland.dk/aabningstider-og-priser",
-    url: "https://www.svommecenter.vesthimmerland.dk/bassiner-og-faciliteter",
-    title: "Bassiner og faciliteter",
-    proof: {
-      divingTower: "Der er en 3-metervippe og en 1-metervippe.",
-    },
-  }],
-  ["dk-svoemmehallen-i-gudenaacenteret", {
-    url: "https://gudenaacenteret.dk/svoemmehal/",
-    title: "Svømmehal | Gudenåcenteret",
-    heading: "Svømmehallen",
-    proof: {
-      divingTower: "Bassinet har to et meter vipper og én tre meter vippe.",
     },
   }],
   ["dk-aarhus-svoemmestadion", {

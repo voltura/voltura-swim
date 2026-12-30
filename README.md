@@ -13,7 +13,7 @@ Find swimming pools, day spas and saunas across Sweden, Norway, Denmark, Iceland
 | Finland | [Pools in Finland](https://swim.voltura.se/fi/) | [Day spas in Finland](https://swim.voltura.se/fi/spas/) |
 | Åland Islands | [Pools in Åland](https://swim.voltura.se/ax/) | [Day spas in Åland](https://swim.voltura.se/ax/spas/) |
 
-[What changed in 1.0.2](docs/releases/1.0.2.md) covers opening times, map results, offline browsing, the iPhone app and corrected translations. See also the [1.0.1 release record](docs/releases/1.0.1.md).
+[What changed in 1.0.3](docs/releases/1.0.3.md) covers verified facilities, revised timetables, visitor information and catalogue checks. Earlier releases include [1.0.2](docs/releases/1.0.2.md) and [1.0.1](docs/releases/1.0.1.md).
 
 ## Plan a swim or a spa day
 

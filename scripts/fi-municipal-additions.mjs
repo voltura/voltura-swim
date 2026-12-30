@@ -320,23 +320,38 @@ const imatra=pool({
       if(a<0||b<0||text.indexOf(from,a+1)>=0) throw Error("Imatra timetable segment changed: "+from);
       return text.slice(a,b).trim();
     };
-    if(segment("Uimahallin aukioloajat (allasajat)","Lasten uimakoulut")!==
-      "Uimahallin aukioloajat (allasajat) 31.8.2026-25.4.2027 maanantai klo 8.00-19.45 tiistai klo 10.00-19.45 keskiviikko klo 8.00-19.45 torstai klo 8.00-19.45 perjantai klo 8.00-18.45 lauantai klo 10.00-15.30 sunnuntai klo 10.00-15.30 Huom! Miesten höyrysauna on suljettu vian takia. Portit sulkeutuvat 45 min ennen sulkemisaikaa, jonka jälkeen uimahalliin ei pääse. Poikkeavat aukioloajat uimahalli keskiviikko 23.12 klo 7.00-15.00 (allasaika) torstai-lauantai 24.12-26.12 suljettu torstai 31.12 8.00-15.00 (allasaika) perjantai 1.1.2027 suljettu tiistai-keskiviikko 5.1.-6.1.2027 suljettu")
+    const revised = dateIn(source) >= "2026-12-30";
+    const swimming = "Uimahallin aukioloajat (allasajat) 31.8.2026-25.4.2027 maanantai klo 8.00-19.45 tiistai klo 10.00-19.45 keskiviikko klo 8.00-19.45 torstai klo 8.00-19.45 perjantai klo 8.00-18.45 lauantai klo 10.00-15.30 sunnuntai klo 10.00-15.30 Huom! Miesten höyrysauna on suljettu vian takia. Portit sulkeutuvat 45 min ennen sulkemisaikaa, jonka jälkeen uimahalliin ei pääse. Poikkeavat aukioloajat uimahalli keskiviikko 23.12 klo 7.00-15.00 (allasaika) torstai-lauantai 24.12-26.12 suljettu torstai 31.12 8.00-15.00 (allasaika) perjantai 1.1.2027 suljettu tiistai-keskiviikko 5.1.-6.1.2027 suljettu";
+    const gym = "Urheilutalo ja kuntosali aukioloajat 31.8.2026-25.4.2027 maanantai-torstai klo 8.00-21.30 perjantai klo 8.00-20.00 lauantai klo 10.00-17.30 sunnuntai klo 10.00-17.30 Suorituspaikat suljetaan 1/2 h ennen sulkemisaikaa. Poikkeavat aukioloajat urheilutalo keskiviikko 23.12 klo 7.00-16.00 torstai-lauantai 24.12-26.12 suljettu torstai 31.12 8.00-16.00 perjantai 1.1.2027 suljettu tiistai-keskiviikko 5.1.-6.1.2027 suljettu Suorituspaikat suljetaan 1/2 h ennen sulkemisaikaa.";
+    // The operator now distinguishes a two-week pool renovation from
+    // the brief sports hall closure. The cashier is not the turnstile.
+    const expectedSwimming = revised ? swimming
+      .replace("keskiviikko 23.12 klo 7.00-15.00 (allasaika) torstai-lauantai 24.12-26.12 suljettu ", "")
+      .replace("tiistai-keskiviikko 5.1.-6.1.2027 suljettu", "4.1.-17.1.2027 suljettu remontin takia") : swimming;
+    const expectedGym = revised ? gym.replace("keskiviikko 23.12 klo 7.00-16.00 torstai-lauantai 24.12-26.12 suljettu ", "") : gym;
+    if (segment("Uimahallin aukioloajat (allasajat)", "Lasten uimakoulut") !== expectedSwimming)
       throw Error("Imatra swim timetable changed");
-    if(segment("Urheilutalo ja kuntosali aukioloajat","Kuntosalissa ryhmiä")!==
-      "Urheilutalo ja kuntosali aukioloajat 31.8.2026-25.4.2027 maanantai-torstai klo 8.00-21.30 perjantai klo 8.00-20.00 lauantai klo 10.00-17.30 sunnuntai klo 10.00-17.30 Suorituspaikat suljetaan 1/2 h ennen sulkemisaikaa. Poikkeavat aukioloajat urheilutalo keskiviikko 23.12 klo 7.00-16.00 torstai-lauantai 24.12-26.12 suljettu torstai 31.12 8.00-16.00 perjantai 1.1.2027 suljettu tiistai-keskiviikko 5.1.-6.1.2027 suljettu Suorituspaikat suljetaan 1/2 h ennen sulkemisaikaa.")
+    if (segment("Urheilutalo ja kuntosali aukioloajat", "Kuntosalissa ryhmiä") !== expectedGym)
       throw Error("Imatra gym timetable changed");
     const result=programme(source,through,
       ["8-19.45","10-19.45","8-19.45","8-19.45","8-18.45","10-15.30","10-15.30"],
       range=>[periods(range),earlier(periods(range),45)],
       [[23,23,"7-15"],[24,26],[31,31,"8-15"],[1,1],[5,6]]);
+    if (revised) {
+      result.hours[0].notes.push("Uimahalli on suljettu remontin vuoksi 4.–17.1.2027.", "Miesten höyrysauna on suljettu vian vuoksi.");
+      result.exceptions = result.exceptions.filter(row => row.from >= "2026-12-30").map(row =>
+        row.from === "2027-01-05" ? { ...row, from: "2027-01-04", to: "2027-01-17" } : row);
+    }
     result.hours[1].label="Sisäänpääsy"; // gate cutoff, not kassa hours
     result.hours.push({kind:"gym",label:"Kuntosali",source,validFrom:"2026-12-11",validTo:through,
       week:["8-21.30","8-21.30","8-21.30","8-21.30","8-20","10-17.30","10-17.30"]
         .map(range=>earlier(periods(range),30)),notes:[]});
-    for(const [start,end,range] of [[23,23,"7-16"],[24,26],[31,31,"8-16"],[1,1],[5,6]])
+    const gymChanges = [[31,31,"8-16"],[1,1],[5,6]];
+    if (!revised) gymChanges.unshift([23,23,"7-16"],[24,26]);
+    for(const [start,end,range] of gymChanges)
       result.exceptions.push({from:day(start),to:day(end),kind:"gym",
         intervals:range?earlier(periods(range),30):[]});
+    if (revised) for (const window of result.hours) window.validFrom = "2026-12-30";
     return result;
   },
 });

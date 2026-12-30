@@ -41,6 +41,7 @@
 // against both pages, failing closed when the extra page is missing.
 import { createHash } from "node:crypto";
 import { load } from "cheerio";
+import { sportiumHoliday, winterEditions, winterFrom, revisedDanishTimetable, winterWaterTime, retainRegularDanishWeek } from "./danish-42-winter-hours.mjs";
 import { fetchSourceResponse, readSourceResponse } from "./source-response.mjs";
 const editionStart = "2026-12-11";
 const editionUntil = "2027-02-28";
@@ -598,7 +599,7 @@ const editionAttrs = ["id", "class", "role", "aria-label", "aria-live", "aria-hi
 const semantic = "h1,h2,h3,h4,h5,h6,article,aside,main,footer,header,nav,table,tr,td,th,p,li,dt,dd,details,summary,img,picture,source,video,iframe,object,embed,[role],[aria-live],[hidden],[aria-hidden],[inert],[style],[background]";
 const normalizeEvidenceText = value => String(value ?? "").replace(/\s+/gu, " ").trim().normalize("NFC");
 const evidenceHash = val => createHash("sha256").update(JSON.stringify(val)).digest("hex");
-export function danish42Edition(html, address) {
+export function danish42Edition(html, address, winter = false) {
   const $ = load(String(html ?? ""));
   const head = $("head").first();
   const redirectsPage = $("meta[http-equiv]").toArray().some(node =>
@@ -613,10 +614,18 @@ export function danish42Edition(html, address) {
   // stylesheet, visible notice, and canonical identity in the comparison.
   const optionalSkalsConsentStyle = address === "https://www.skalsidraetscenter.dk/svommehal/abningstider"
     ? "/media/plg_n3tcookieconsent/css/n3tconsentmanager.min.css?c7f9c2" : "";
+  // Billund regenerates the same five Elementor stylesheet URLs with a
+  // Unix timestamp. Keep the path, order and all other styles and markup.
+  const stylesheet = node => {
+    const href = $(node).attr("href") ?? "";
+    return winter && address === "https://billund-bad.dk/aabningstider/" && node.name === "link"
+      ? href.replace(/^(https:\/\/billund-bad\.dk\/wp-content\/uploads\/elementor\/css\/post-(?:29|99|68|71|54)\.css\?ver=)\d{10}$/u, "$1revision")
+      : href;
+  };
   const styles = $("style,link[rel~=stylesheet i]").toArray()
     .filter(node => node.name !== "link" || !optionalSkalsConsentStyle ||
       $(node).attr("href") !== optionalSkalsConsentStyle)
-    .map(node => [node.name, $(node).attr("href") ?? "",
+    .map(node => [node.name, stylesheet(node),
       normalizeEvidenceText($(node).text().replace(/\*wp_block_styles_on_demand_placeholder:[a-f0-9]+\*\//giu, ""))]);
   $("script,style").remove();
   // WordPress optimization toggles transparent placeholders and image-only
@@ -664,9 +673,10 @@ export function danish42Edition(html, address) {
   });
   return { digest: evidenceHash([identity, styles, normalizeEvidenceText(body.text()), tags, links]), links, redirectsPage };
 }
-function verifyEdition(entry, html, address, index) {
-  const edition = danish42Edition(html, address);
-  if (edition.redirectsPage || edition.digest !== editionEvidence[entry.id]?.[index]) {
+function verifyEdition(entry, html, address, index, proof) {
+  const edition = danish42Edition(html, address, proof === winterEditions[entry.id]);
+  const approved = proof?.[index];
+  if (edition.redirectsPage || !(Array.isArray(approved) ? approved.includes(edition.digest) : edition.digest === approved)) {
     throw new Error(`${entry.id}: reviewed source edition or visible notice changed; re-review`);
   }
   return edition;
@@ -832,10 +842,26 @@ function makeParser(entry) {
     const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Copenhagen" }).format(new Date(source.checkedAt));
     if (today < editionStart || today > editionUntil) throw new Error(`${entry.id}: Danish 42 timetable needs review for the next edition`);
     if (source.url !== entry.url || id !== entry.id) throw new Error(`${entry.id}: source identity changed; re-review`);
-    const primaryEdition = verifyEdition(entry, html, entry.url, 0);
+    const winter = today >= winterFrom && winterEditions[entry.id];
+    const approved = winter || editionEvidence[entry.id];
+    const primaryEdition = verifyEdition(entry, html, entry.url, 0, approved);
     const text = tidy(String(html ?? ""));
     const identity = entry.name.toLowerCase().split(" ")[0];
     if (!text.includes(identity) && !text.replace(/ /gu, "").includes(identity)) throw new Error(`${entry.id}: venue identity not found on source page; re-review`);
+    const extraUrl = winter && id === "dk-sportium-svoemmehal" ? sportiumHoliday : entry.extraUrl;
+    if (extraUrl) {
+      if (typeof extraHtml !== "string" || !extraHtml) throw new Error(`${entry.id}: holiday programme page ${extraUrl} unavailable; re-review`);
+      if (!primaryEdition.links.includes(new URL(extraUrl).href)) throw new Error(`${entry.id}: official holiday programme no longer linked; re-review`);
+      verifyEdition(entry, extraHtml, extraUrl, 1, approved);
+      const name = id === "dk-sportium-svoemmehal" ? "varde svømmehal" : identity;
+      if (!tidy(extraHtml).includes(name) && !tidy(extraHtml).replace(/ /gu,"").includes(name))
+        throw new Error(`${entry.id}: venue identity not found on holiday programme page; re-review`);
+    }
+    const supplement = extraUrl ? {hoursSupplement:{url:extraUrl,checkedAt:source.checkedAt}} : {};
+    if (winter) {
+      const current = revisedDanishTimetable(entry, source, text, extraUrl && tidy(extraHtml), today);
+      if (current) return {...current,...supplement};
+    }
     for (const phrase of entry.phrases) {
       if (!text.includes(phrase)) throw new Error(`${entry.id}: reviewed timetable phrase "${phrase}" no longer on source page; re-review`);
     }
@@ -843,25 +869,14 @@ function makeParser(entry) {
     verifyWeeklyHours(entry, sections);
     const texts = [text];
     if (entry.extraUrl) {
-      // The dated holiday programme lives on a second official page;
-      // without it the exceptions cannot be re-verified, so fail closed.
-      if (typeof extraHtml !== "string" || !extraHtml) {
-        throw new Error(`${entry.id}: holiday programme page ${entry.extraUrl} unavailable; re-review`);
-      }
-      if (!primaryEdition.links.includes(new URL(entry.extraUrl).href)) {
-        throw new Error(`${entry.id}: official holiday programme no longer linked; re-review`);
-      }
-      verifyEdition(entry, extraHtml, entry.extraUrl, 1);
-      const extraText = tidy(extraHtml);
-      if (!extraText.includes(identity) && !extraText.replace(/ /gu, "").includes(identity)) {
-        throw new Error(`${entry.id}: venue identity not found on holiday programme page; re-review`);
-      }
-      texts.push(extraText);
+      texts.push(tidy(extraHtml));
       verifyNoConflictingClosure(entry, programmeSections(extraHtml), today);
     }
     verifyExceptionHours(entry, texts);
     verifyNoConflictingClosure(entry, sections, today);
-    return projectEdition(entry, source);
+    const result = projectEdition(entry, source);
+    if (!winter) return result;
+    return {...winterWaterTime(id,result,source,text,extraUrl && tidy(extraHtml)),...supplement};
   };
 }
 function fetchExtraPage(entry) {
@@ -5084,4 +5099,10 @@ const entries = [
 export const danish42Pools = entries.map(entry => ({
   id: entry.id, url: entry.url, parse: makeParser(entry),
   ...(entry.extraUrl ? { extraUrl: entry.extraUrl, extra: fetchExtraPage(entry) } : {}),
+  ...(["dk-grindsted-svoemmehal","dk-vinderup-svoemmehal"].includes(entry.id) && {
+    retainRegular: (section, result) => retainRegularDanishWeek(entry,section,result),
+  }),
+  ...(entry.id === "dk-sportium-svoemmehal" && {
+    extraUrl: sportiumHoliday, extra: fetchExtraPage({...entry,extraUrl:sportiumHoliday}),
+  }),
 }));

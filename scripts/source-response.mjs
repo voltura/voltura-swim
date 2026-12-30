@@ -1,4 +1,5 @@
 import { channel } from "node:diagnostics_channel";
+import { setTimeout as delay } from "node:timers/promises";
 const redirectStatuses = new Set([301, 302, 303, 307, 308]);
 const sourceHost = url => url.hostname.replace(/^www\./u, "");
 const officialUrl = url => url.protocol === "https:" && !url.port && !url.username && !url.password;
@@ -7,25 +8,35 @@ export const bookVisitHost = "online.bookvisit.com";
 const bookVisitAliases = new Set([
   "boka.astadvingard.se",
   "boka.elisefarm.se",
+  "boka.farnaherrgard.se",
   "boka.gastis.se",
   "boka.granso.se",
+  "boka.grinda.se",
   "boka.himmelsbyspa.se",
   "boka.hogberga.se",
+  "boka.hogbobrukshotell.se",
+  "boka.hooksherrgard.se",
   "boka.lokabrunn.se",
+  "boka.lovik.se",
   "boka.lundsbrunn.se",
+  "boka.mossbylund.se",
   "boka.naasfabriker.se",
   "boka.ripan.se",
   "boka.ronnebybrunn.se",
   "boka.skepparholmen.se",
   "boka.starbyhotell.se",
   "boka.thewineryhotel.se",
+  "boka.trosastadshotell.se",
   "boka.varbergskusthotell.se",
   "boka.varbergsstadshotell.com",
+  "boka.villaforesta.se",
   "boka.welcomehotel.se",
+  "bokning.badhotellet.com",
   "bokning.djuronaset.com",
   "bokning.kallanhotel.com",
   "book.hotel1622.se",
   "book.hotellkust.se",
+  "book.slottsholmen.com",
   "book.storhogna.se",
   "booking.carlia.com",
   "booking.ellerybeachhouse.com",
@@ -37,12 +48,49 @@ const bookVisitAliases = new Set([
   "booking.seasonhotel.se",
   "booking.steamhotel.se",
   "booking.strandbaden.se",
+  "booking.willowhotel.se",
   "booking.ysb.se",
+  "staying.hotelrivierastrand.se",
 ]);
 
 export function sourceDownloadGroup(url) {
   const host = sourceHost(url);
   return bookVisitAliases.has(host) ? bookVisitHost : host;
+}
+
+// The Swedish publisher serializes BookVisit downloads. Its branded domains
+// share a cooldown. Keep server-requested pauses separate from ordinary
+// request spacing so a 429 cannot drain the remaining queue in milliseconds.
+// The 15-minute Swedish import also needs time for its non-booking sources.
+export function bookVisitPacing(now = Date.now, pause = delay) {
+  const cutoff = now() + 720_000;
+  let extraPauseBudget = 180_000;
+  let nextStart = 0, retryAt = 0;
+  let scheduled = Promise.resolve();
+  return {
+    throttle(retryAfter) {
+      retryAt = Math.max(retryAt, now() + (retryAfter ?? 30_000));
+    },
+    beforeRequest(url) {
+      // The public date picker can ask for two months concurrently while the
+      // HTML queue is active. Reserve each start in order and recheck any
+      // new Retry-After received during a spacing delay.
+      const start = scheduled.then(async () => {
+        while (now() < Math.max(nextStart, retryAt)) {
+          const current = now();
+          const extra = Math.max(0, retryAt - Math.max(current, nextStart));
+          if (extra > extraPauseBudget || extra && retryAt > cutoff) {
+            throw Error("BookVisit requested a later retry for " + url);
+          }
+          extraPauseBudget -= extra;
+          await pause(Math.max(nextStart, retryAt) - current);
+        }
+        nextStart = now() + 3_250;
+      });
+      scheduled = start.catch(() => {});
+      return start;
+    },
+  };
 }
 
 export function retryAfterMilliseconds(value, now = Date.now()) {
@@ -104,8 +152,18 @@ async function requestSource(url, options, request) {
   throw new Error("Too many redirects for the official source");
 }
 
+// The municipal guidance for Landbadet (11,428,573 bytes) and Norsjö
+// (11,943,264 bytes) appears in these long public documents.
+// Bound them by the existing text limit, with the normal PDF cap elsewhere.
+const largeVisitorDocuments = new Set([
+  "https://www.uddevalla.se/download/18.41021bd81a04241005f6093/1788504836960/Kultur%20och%20fritidsn%C3%A4mndens%20kallelse%2010%20september%202026.pdf",
+  "https://norsjo.se/wp-content/uploads/2022/10/samtalsunderlag-om-simning-och-bad-a5-folder.pdf",
+]);
+
 export async function readSourceResponse(response, format) {
-  const limit = format === "bytes" ? 10_000_000 : 12_000_000;
+  const municipalPdf = format === "bytes" && response.status === 200 && largeVisitorDocuments.has(response.url)
+    && /^application\/pdf(?:;|$)/iu.test(response.headers.get("content-type") ?? "");
+  const limit = format === "bytes" && !municipalPdf ? 10_000_000 : 12_000_000;
   const reader = response.body?.getReader();
   const chunks = [];
   let total = 0;

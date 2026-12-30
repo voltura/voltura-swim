@@ -1,4 +1,7 @@
 import { load } from "cheerio";
+import { municipalAccordionRows } from "./municipal-accordion.mjs";
+import { bookVisitProductRows } from "./swedish-day-pass-hours.mjs";
+import { collectVerifiedWater } from "./swedish-verified-water.mjs";
 import { normal } from "./stockholm.mjs";
 import { facilityPageText } from "./visitor-amenities.mjs";
 
@@ -13,7 +16,426 @@ const varvetClosure = {
   unavailableAmenities: ["cafe"],
 };
 const kungalvOasen = "https://www.kungalv.se/kultur--fritid/idrottsanlaggningar/oasen-sim-och-ishall/";
+// These seven public pool areas are operated by First Camp. Their companion
+// policy covers day visitors as well as people staying on the campsite.
+const firstCampPools = [
+  ["arcusbadet", "arcus-lulea"],
+  ["bjorknas-utebad", "bjorknas-boden"],
+  ["first-camp-molle-utebad", "molle-hoganas"],
+  ["first-camp-orsa-utomhusbad", "orsa-dalarna"],
+  ["first-camp-sommarvik-utomhusbad", "sommarvik-arjang"],
+  ["raa-vallar", "raa-vallar-helsingborg"],
+  ["rostanga-friluftsbad", "rostanga-soderasen"],
+].map(([id, destination]) => [id, [{
+  destination, url: "https://firstcamp.se/tillganglighet",
+  region: 'div:has(> button:contains("Behöver ledsagare eller personliga assistenter"))',
+  pageTitle: "Tillgänglighet på våra destinationer - First Camp", identitySelector: "button", directProofTags: "div",
+  title: "Behöver ledsagare eller personliga assistenter betala entré till poolområdet?",
+  proof: [/^Nej\. Ledsagare eller personliga assistenter har fri entré till våra poolområden i samband med besök tillsammans med den person som har behov av ledsagning, även där ordinarie entréavgift gäller\./u,
+    /Detta gäller både för boende och icke-boende gäster\.\s*Vid behov kan ledsagarintyg visas upp vid entrén\./u],
+  note: "Ledsagare och personliga assistenter går in gratis i poolområdet tillsammans med den som behöver ledsagning. Det gäller även dagsgäster. Ledsagarintyg kan visas vid entrén vid behov.",
+  linkTitle: "First Camps villkor för ledsagare",
+}]]);
+const vocoSpa = {
+  url: "https://stockholmkistahotel.com/spas", canonicalOptional: true, region: "body",
+  pageTitle: "Spa, Pool & Sauna in Kista, Stockholm | voco Stockholm - Kista", title: "SPA & Gym",
+};
 const reviewed = new Map([
+  ["hogby-spa", [
+    { key: "babysim", available: false, url: "https://www.hogbygard.se/kontakt", title: "Hör av dig",
+      rowSelector: 'dt:contains("Vilken åldersgräns gäller i spat?") + dd',
+      proof: [/^15 år\. Under juli och augusti är åldersgränsen 12 år\.$/u] },
+  ]],
+  ["ulricehamns-kallbadhus", [
+    { key: "cafe", url: "https://riddargranden.se/", region: "body", title: "Riddargränden", rowSelector: "p",
+      proof: [/^Riddargränden ligger numera Mitt i sjön, i samma byggnad som Kallbadhuset i Ulricehamn\.$/u,
+        /nymalet kaffe med nybakade bullar och kakor/u, /^Under sommaren håller vi dörrarna öppna för drop-in/u],
+      note: "Riddargränden i samma byggnad serverar kaffe och fika. Restaurangen drivs separat och anger drop-in under sommaren.",
+      linkTitle: "Riddargrändens öppettider och servering" },
+  ]],
+  ...firstCampPools,
+  ["brahogsbadet-friluftsbad", [
+    { url: "https://brahogsbadet.staffanstorp.se/om-brahogsbadet/vanliga-fragor-och-svar/",
+      title: "Vanliga frågor och svar", sectionId: "brahogsbadet-friluftsbad",
+      accordion: "Om jag köper ett årskort på hösten eller våren, får jag då tillträde till utomhus badet på sommaren och på inomhusbadet?",
+      proof: [/^Årskortet gäller i ett år från inköpsdatum, både inomhus \(ej på sommaren\) och utomhus \(endast på sommaren\)[.]/u],
+      note: "Bråhögsbadets årskort gäller ett år från inköpsdatum. Det gäller på utomhusbadet under sommaren och inomhus under övriga året.",
+      linkTitle: "Årskortets giltighet på Bråhögsbadet" },
+  ]],
+  ["djupadalsbadet-utomhus", [
+    { url: "https://www.djupadalsbadet.se/bra-att-veta/vanliga-fragor.html",
+      sectionId: "djupadalsbadet-utomhus",
+      title: "Vanliga frågor", heading: "Vanliga frågor",
+      proof: [/^När du besöker oss på Djupadalsbadet får du ett armband med ett chip som används för att låsa ditt skåp[.] Armbandet fungerar även som passerkort för att komma in i de delar av anläggningen som du har betalat entré till[.]$/u],
+      note: "På Djupadalsbadet får du ett chiparmband som låser ditt skåp och ger tillträde till de delar du har betalat för.", linkTitle: "Djupadalsbadets armband och skåp" },
+  ]],
+  ["varnamobadet", [
+    { url: "https://varnamobadet.se/faq/",
+      title: "FAQ", heading: "Finns det parkeringsmöjligheter vid anläggningen?",
+      proof: [/^Ja, gratis parkering finns vid sjukhusets norra och södra entréer[.]/u],
+      note: "Enligt Värnamobadet finns gratis parkering vid sjukhusets norra och södra entréer.", linkTitle: "Parkering vid Värnamobadet" },
+  ]],
+  ["forshedabadet", [
+    { url: "https://forshedabadet.se/badet/",
+      region: "body", identitySelector: "h3",
+      title: "FORSHEDABADET", heading: "Inför ditt besök",
+      proof: [/^Minst en bana är alltid öppen för motionssim[.]$/u],
+      note: "Under badets öppettider finns alltid minst en bana för motionssim.", linkTitle: "Inför besöket på Forshedabadet" },
+  ]],
+  ["skogs-simhall", [
+    { url: "https://www.kramfors.se/se--gora/idrott-och-motion/sim--och-idrottshallar/skogs-simhall.html",
+      title: "Skogs simhall", heading: "Skogs simhall",
+      proof: [/^Simhallen i skog drivs av Skogs IF, för ändringar i öppettider och kursverksamhet besök deras facebook sida Skogs IF\b/u],
+      note: "Skogs IF driver simhallen. Föreningen meddelar ändringar av öppettider och kurser på sin Facebooksida.", linkTitle: "Information från Kramfors kommun" },
+  ]],
+  ["skogas-simhall", [
+    { url: "https://www.sodertornsim.se/start/?ID=495740",
+      region: "body",
+      title: "Södertörns Simsällskap", heading: "Skogåshallen",
+      proof: [/Under öppettiderna finns det alltid banor avsatta för motionssim, och på helgerna och onsdag kväll är bassängen öppen även för lek och familjebad[.]$/u],
+      note: "Under öppettiderna finns alltid banor för motionssim. På helger och onsdagskvällar finns det även plats för lek och familjebad.", linkTitle: "Motionssim och familjebad i Skogåshallen" },
+  ]],
+  ["sannabadet", [
+    { url: "https://sannabadet.se/priser",
+      region: "body", identitySelector: "h3",
+      title: "Entré", heading: "Entré",
+      proof: [/^Betalning sker via kort eller Swish, ej kontant[.]$/u],
+      note: "Betala med kort eller Swish. Sannabadet tar inte emot kontanter.", linkTitle: "Betalning och entré på Sannabadet" },
+  ]],
+  ["akerbobadet", [
+    { url: "https://www.borgholm.se/akerbobadet/", sectionId: "akerbobadet",
+      region: ".page-content:has(h1)", title: "Åkerbobadet", rowSelector: "p",
+      proof: [/^Inomhusbassängen är 12,5 meter och vattnet är \d{2} grader varmt[.] Den är öppen under skolåret och vi öppnar efter sommaren, vecka 36[.]$/u],
+      note: "Inomhusbassängen är öppen under skolåret. Kommunen anger vecka 36 för öppning efter sommaruppehållet.",
+      linkTitle: "Inomhusbassängens säsong på Åkerbobadet" },
+  ]],
+  ["orno-batvarvs-bastu", [
+    { key: "cafe", url: "https://www.stockholmarchipelagotrail.com/sv/section/etapp-orno/",
+      title: "Ornö", rowSelector: "p",
+      proof: [/Ornö Båtvarv där det finns små campingstugor, gästhamn, en Microbutik och ett litet café[.] Dessutom finns bastu och cyklar att hyra[.]$/u],
+      note: "Vid Ornö Båtvarvs gästhamn finns ett mindre kafé och en liten butik.",
+      linkTitle: "Kafé och bastu vid Ornö Båtvarv" },
+  ]],
+  ["grinda-sea-lodge-bastu", [
+    { key: "gym", url: "https://grinda.se/aktiviteter/",
+      title: "Aktiviteter", heading: "Våra aktiviteter",
+      proof: [/^I underbar utomhusmiljö vid vårt Grinda Sea Lodge har vi ett utegym fullt av fria vikter, kettlebells och pullup-räcken[.] Du betalar enkelt för tillgång till gymmet på plats via Swish[.]$/u],
+      note: "Vid Grinda Sea Lodge finns ett utegym. Tillgång betalas på plats med Swish.", linkTitle: "Mat och utegym vid Grinda Sea Lodge" },
+    { key: "cafe", url: "https://grinda.se/aktiviteter/",
+      title: "Aktiviteter", heading: "Äta och dricka",
+      proof: [/^I vårt nya pensionat Grinda Sea Lodge finner du vår BBQ grill på kvällarna & enklare lunchrätter samt glass & fika[.]$/u],
+      note: "På Grinda Sea Lodge finns enklare lunchrätter, glass och fika samt kvällsgrill. Kontrollera serveringens öppettider inför besöket.", linkTitle: "Mat och utegym vid Grinda Sea Lodge" },
+  ]],
+  ["heby-arena", [
+    { url: "https://www.heby.se/kultur-och-fritid/idrott-motion-och-lek/heby-arena",
+      title: "Heby Arena", heading: "Inför besöket",
+      proof: [/^För värdesaker ansvaras ej, hänglås finns att köpa i kassan\.$/u],
+      note: "Hänglås kan köpas i kassan.", linkTitle: "Inför besöket på Heby Arena" },
+  ]],
+  ["halledals-sport-och-simhall", [
+    { url: "https://harnosand.se/kultur--fritid/sport-fritid--friluftsliv/simhallar-och-badplatser/halledals-sport--och-simhall.html",
+      title: "Hälledals sport- och simhall", heading: "Barn och ungdomar utan sällskap av vuxen",
+      proof: [/^Barn och ungdomar som besöker Simhallen Hälledal utan sällskap av vuxen, ska ha fyllt sju år och kunna simma 200 meter bröstsim\.$/u],
+      note: "För att besöka simhallen utan vuxen måste barn och ungdomar ha fyllt sju år och kunna simma 200 meter bröstsim.", linkTitle: "Besök utan vuxen" },
+  ]],
+  ["toreboda-simhall", [
+    { url: "https://toreboda.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bada-i-toreboda-kommun/simhallen/om-simhallen",
+      title: "Om simhallen", heading: "Utrustning",
+      proof: [/^I simhallen finns simdynor, armkuddar och flytleksaker att låna utan kostnad\./u],
+      note: "Simdynor, armkuddar och flytleksaker kan lånas gratis.", linkTitle: "Utrustning att låna" },
+  ]],
+  ["storviksbadet", [
+    { url: "https://sandviken.se/storviksbadet",
+      identitySelector: "h1", canonical: "https://sandviken.se/kulturochfritid/idrotttraningochbad/storviksbadet.17123.html",
+      title: "Storviksbadet", heading: "Viktigt att veta när du badar med barn",
+      proof: [/^Barn under 12 år måste ha sällskap av simkunnig vuxen \(minst 18 år\)$/u, /^Icke simkunniga – oavsett ålder – måste ha sällskap i vattnet av simkunnig vuxen$/u, /^Simkunnig = kunna simma 200 meter bröstsim på djupt vatten$/u],
+      note: "Barn under tolv år behöver en simkunnig vuxen som är minst 18 år. Den som inte är simkunnig behöver en simkunnig vuxen i vattnet oavsett ålder. Badets krav för simkunnighet är 200 meter bröstsim på djupt vatten.", linkTitle: "Simkunnighet och vuxensällskap" },
+  ]],
+  ["storumans-simhall", [
+    { url: "https://www.storuman.se/kommun/kultur-fritid/idrott-friluftsliv-och-motion/simhallen-i-storuman/",
+      region: "body", canonicalOptional: true,
+      title: "Simhallen i Storuman", heading: "Bada utan vuxen",
+      proof: [/^För att få bada utan förälder eller annan ansvarig vuxen måste du kunna simma 25 meter bröstsim och visa att du är vattenvan på djupt vatten\. Detta ska du kunna visa för badpersonalen\./u],
+      note: "För att bada utan en ansvarig vuxen måste du kunna visa personalen att du klarar 25 meter bröstsim och är vattenvan på djupt vatten.", linkTitle: "Bada utan vuxen" },
+  ]],
+  ["storhogna-pool", [
+    { url: "https://storhogna.se/att-gora/spa-och-pool/",
+      title: "Spa & Pool", heading: "Ordinarie öppettider",
+      proof: [/^Barn under 12 år får vara i poolområdet 09\.00-18\.00 alla dagar \(i målsmans sällskap\)/u, /Alla dagar 10\.00-20\.00 \(externa gäster\)/u],
+      note: "Barn under tolv år behöver målsmans sällskap och får vara i poolområdet kl. 09–18. För dagsgäster öppnar poolen kl. 10.", linkTitle: "Pooltider för barn och dagsgäster" },
+  ]],
+  ["sorredsbadet", [
+    { url: "https://www.slsgoteborg.se/sorredsbadet/",
+      title: "Sörredsbadet – vår simhall", heading: "Allmänna",
+      proof: [/^Du behöver ett hänglås till ditt skåp\. Lås finns att köpa hos badvärden\.$/u],
+      note: "Du behöver hänglås till skåpet. Badvärden säljer lås.", linkTitle: "Skåp på Sörredsbadet" },
+  ]],
+  ["ockelbo-simhall", [
+    { url: "https://ockelbo.se/kultur--fritid/ockelbo-simhall",
+      title: "Ockelbo simhall", heading: "Trivselregler",
+      proof: [/^Barn under 12 år får bara besöka simhallen i vuxet sällskap\..*var med i vattnet om barnen inte är simkunniga\.$/u],
+      note: "Barn under tolv år behöver vuxet sällskap i simhallen. Den vuxne ska också vara i vattnet om barnet inte kan simma.", linkTitle: "Trivselregler för simhallen" },
+  ]],
+  ["kristinehamn-arena", [
+    { url: "https://kristinehamnarena.se/bad/",
+      region: "body", identitySelector: "h1",
+      title: "Bra att veta!", heading: "Bra att veta!",
+      proof: [/^För att låsa våra omklädningsskåp behöver du ha med dig ett eget hänglås\..*Hänglås finns att köpa i receptionen\.$/u],
+      note: "Ta med hänglås till omklädningsskåpet eller köp ett i receptionen.", linkTitle: "Hänglås och skåp" },
+  ]],
+  ["jarpens-badhus", [
+    { url: "https://www.are.se/kultur-och-fritid/idrott-motion-och-friluftsliv/bada-och-simma/jarpens-badhus",
+      title: "Järpens badhus", heading: "Järpens badhus",
+      proof: [/Icke simkunniga barn och ungdomar ska alltid vistas i målsmans sällskap\.$/u],
+      note: "Barn och ungdomar som inte kan simma måste alltid ha målsman med sig.", linkTitle: "Villkor för barn och ungdomar" },
+  ]],
+  ["horsjobadet", [
+    { url: "https://www.gislaved.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar-badhus/utomhusbad-horsjobadet",
+      title: "Utomhusbad, Hörsjöbadet", heading: "Att tänka på inför besöket",
+      proof: [/^Barn under 10 år och barn som inte är simkunniga, måste ha en badande vuxen i sällskap\.$/u],
+      note: "Barn under tio år och barn som inte kan simma behöver ha en vuxen som badar med dem.", linkTitle: "Regler för barn på Hörsjöbadet" },
+  ]],
+  ["gislebadet", [
+    { url: "https://www.gislaved.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar-badhus/simhall-gislebadet",
+      title: "Simhall, Gislebadet", heading: "Att tänka på inför besöket i simhallen",
+      proof: [/^Det finns låsbara skåp i omklädningsrummen, hänglås finns att köpa i kassan\.$/u],
+      note: "I omklädningsrummen finns låsbara skåp. Hänglås säljs i kassan.", linkTitle: "Skåp och hänglås" },
+  ]],
+  ["rodeby-utebad", [
+    { key: "cafe", url: "https://www.visitkarlskrona.se/sv/rodeby-simhall",
+      sectionId: "rodeby-utebad", rowSelector: "div.col-12.mb-4",
+      title: "Rödeby Simhall", heading: "Rödeby Simhall",
+      proof: [/^Det finns både tempererat utebad under sommaren och simhall\. Övriga faciliteter är, gym, bordtennis, café, idrottshall,/u],
+      note: "Anläggningen med simhall och utebad har ett café.", linkTitle: "Rödeby simhall och utebad" },
+  ]],
+  ["tanumstrand-spa-horisont", [
+    { key: "cafe", url: "https://tanumstrand.se/dagspa/",
+      sectionId: "tanumstrand-spa-horisont",
+      title: "SPA för dagsutflykten!", heading: "Välj bland flera dagsSPA-paket:",
+      proof: [/^Boka dagspa med lunch →$/u],
+      note: "Det finns ett dagspapaket med lunch.", linkTitle: "Dagspa med lunch" },
+  ]],
+  ["fagelbro-sateri", [
+    { key: "cafe", url: "https://www.fagelbrosateri.se/spa/besok-oss-med-barn/",
+      title: "Spa och kvalitetstid för hela familjen", heading: "Dagspapaket, en rolig aktivitet för barn",
+      proof: [/^I vårt dagspaket ingår 2 timmar entré till vårt spa samt frukost eller lunch\./u],
+      note: "Dagspapaketet för barnfamiljer inkluderar frukost eller lunch och två timmar i spaet.", linkTitle: "Dagspa för barnfamiljer" },
+  ]],
+  ["kockum-fritid-simhall", [
+    { key: "cafe", url: "https://kockumfritid.se/ovrig-verksamhet/restaurang/",
+      region: "body",
+      title: "RESTAURANG", heading: "Restaurang FreDa49",
+      proof: [/^Är du ute efter den perfekta lunchen\? Välkommen till FreDa@Kockum Fritid,/u],
+      note: "Restaurang FreDa på Kockum Fritid serverar lunch.", linkTitle: "Restaurangen på Kockum Fritid" },
+  ]],
+  ["vallabadet", [
+    { key: "cafe", url: "https://www.umea.se/vallabadet",
+      canonical: "https://www.umea.se/upplevaochgora/idrottmotionochfriluftsliv/simhallarbadhusutebassanger/vallabadethornefors.4.27a2de8b172da059ace1b3c.html",
+      title: "Vallabadet, Hörnefors", heading: "Vallabadet, Hörnefors",
+      proof: [/^I kiosken säljer vi glass, varma chips, läsk, kaffe samt varmkorv med bröd eller mos, toast, pizza och pannkaka med sylt\./u],
+      note: "Kiosken säljer bland annat kaffe, glass, varmkorv och pizza.", linkTitle: "Kiosk på Vallabadet" },
+  ]],
+  ["gyllene-hornet-pool", [
+    { key: "cafe", url: "https://www.gyllenehornet.se/sv/relaxavdelning",
+      identitySelector: "h1",
+      title: "Pool, bastu och relax i Tällberg", heading: "Stor inomhuspool på Gyllene Hornet",
+      proof: [/Poolbaren håller öppet vid utvalda tillfällen med dryck och enklare tilltugg\./u],
+      note: "Vid utvalda tillfällen serverar poolbaren dryck och enklare tilltugg.", linkTitle: "Poolbaren på Gyllene Hornet" },
+  ]],
+  ["asele-simhall", [
+    { key: "cafe", url: "https://www.asele.se/fritid-turism-och-kultur/idrott-och-motion/simhall/",
+      title: "Simhall", heading: "Simhall",
+      proof: [/Kafeteria finns i anslutning till simhallen\.$/u],
+      note: "Det finns en kafeteria intill simhallen.", linkTitle: "Kafeteria vid simhallen" },
+  ]],
+  ["mullsjo-simhall", [
+    { key: "accessible", url: "https://www.mullsjo.se/arkiv/nyhetsarkiv/nyheter/2026-09-04-snart-oppnar-simhallen-i-mullsjo-igen",
+      region: "body", identitySelector: "h1", title: "Snart öppnar simhallen i Mullsjö igen!", rowSelector: "p.env-text-caption-01",
+      proof: [/I entrén finns nu även bland annat en tillgänglighetsanpassad toalett\.$/u] },
+  ]],
+  ["varbergs-kallbadhus", [
+    { key: "accessible", url: "https://varbergsfastighets.se/fastigheter/fastighetsbestand/kallbadhuset",
+      title: "Kallbadhuset", heading: "Fakta",
+      proof: [/^Tillgänglighet$/u, /^Anpassade parkeringsplatser vid Tullhusets baksida, ramp till brygga samt HWC\.$/u] },
+  ]],
+  ["stodehuset-utebad", [
+    { key: "cafe", url: "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badstrander",
+      title: "Badstränder", heading: "Vången, Stöde",
+      proof: [/^Vången i Stöde .*Intill badet ligger Stödehuset med bland annat tempererad utebassäng, kiosk,/u] },
+  ]],
+  ["sikfors-utomhuspool", [
+    { keys: ["sauna", "hotTub"], url: "https://www.destinationsikfors.se/spa-i-pitea/", region: "body",
+      title: "Spa och bastu vid Piteå älv", heading: "Hela spahuset för er själv",
+      proof: [/^Ni bokar spahuset i ett pass på tre timmar .* och det gäller sällskapet, inte personen\./u,
+        /I huset finns två jacuzzis, bastun och ett sällskapsutrymme/u],
+      note: "Spahuset med två jacuzzier och bastu bokas separat för ett sällskap i tre timmar.",
+      linkTitle: "Boka spahuset i Sikfors" },
+  ]],
+  ["overkalix-camping-utebad", [
+    { keys: ["sauna", "hotTub"], url: "https://explorethenorth.se/lodges/grand-arctic-resort", canonicalOptional: true,
+      title: "Grand Arctic Resort", pageTitle: "Grand Arctic Resort in Överkalix", heading: "Grand Arctic Resort",
+      proof: [/^The indoor relaxation area has two saunas, an indoor jacuzzi and comfortable seating,/u,
+        /The relax area is free for our hotel guests but can also be booked by non-guests\./u],
+      note: "Även dagsgäster kan boka hotellets relaxavdelning med två bastur och jacuzzi inomhus mot separat avgift.",
+      linkTitle: "Bokning av hotellets relaxavdelning" },
+  ]],
+  ["dafto-resort-poolomrade", [
+    { keys: ["sauna", "hotTub"], url: "https://www.dafto.se/gora/wellness-spa",
+      title: "Wellness & Spa", heading: "Wellnessavdelning",
+      proof: [/^Wellnessavdelningen bokas i sin helhet, så att du och ditt sällskap får njuta av jacuzzi, bastu och loungeavdelning själva\./u,
+        /Du bokar wellnessavdelningen under 2 timmar/u],
+      note: "Wellnessavdelningen med jacuzzi, bastu och lounge bokas separat för det egna sällskapet i två timmar.",
+      linkTitle: "Boka Daftös wellnessavdelning" },
+  ]],
+  ["ramsele-tempererade-bad", [
+    { key: "hotTub", url: "https://www.ramselecamping.net/",
+      title: "Bo naturnära vid Faxälven", heading: "Mer än en sovplats",
+      proof: [/^Pooler, badtunna, minigolf och öppna ytor för hela familjen\.$/u],
+      note: "På campingen finns en badtunna. Fråga campingen om bokning och avgift för dagsgäster.",
+      linkTitle: "Badtunna på Ramsele Camping" },
+  ]],
+  ["sonjas-camping-pool", [
+    { key: "hotTub", url: "https://sonjascamping.se/", region: "body", identitySelector: "h1",
+      title: "Något för alla", rowSelector: '.list_item a[href="https://sonjascamping.se/bad/"] .list_right',
+      proof: [/^Bada\s*Poolområde med två pooler, varav en är en liten babypool \+ jacuzzi$/u],
+      note: "Campingen anger att det finns en jacuzzi i poolområdet.",
+      linkTitle: "Sonjas Campings poolområde" },
+  ]],
+  ["farna-herrgard-spa", [
+    { key: "hotTub", available: false, url: "https://farnaherrgard.se/spa/spasviten/",
+      title: "Spasviten", heading: "Spasviten",
+      proof: [/^Här väntar en jacuzzi, ångbastu, avkopplande relaxavdelning och en uppvärmd stenhäll\./u],
+      closedWhile: /^OBS! Spasviten är (?:fortfarande )?stängd på grund av renovering/u,
+      note: "Spasviten med jacuzzi är stängd för renovering. Övriga spautrymmen har egna villkor.",
+      linkTitle: "Aktuellt om Färnas spasvit" },
+  ]],
+  ["slite-strand-resort-pool", [
+    { key: "sauna", url: "https://www.slitestrand.se/aeta/slite-strandbar/",
+      title: "Slite Strandbar", region: "main article:has(> header > h1)", directProofTags: "p",
+      proof: [/^Öns skönaste strandhäng! .*uppvärmd pool, solsängar, badbrygga, bastu och beachbar/u],
+      note: "Vid Strandbarens poolområde finns en bastu. Fråga om villkoren vid bokning.",
+      linkTitle: "Bastu vid Slite Strandbar" },
+  ]],
+  ["kopings-bad-och-sport-utebad", [
+    { url: "https://koping.se/kultur-fritid--natur/simma-och-bada/kopings-bad--sport/varje-dag-i-badhuset/utebadet-sommartid.html",
+      region: "body", sectionId: "kopings-bad-och-sport-utebad", rowSelector: "li",
+      title: "Utebadet sommartid", heading: "Utebadet sommartid",
+      proof: [/^Max tre barn under 12 år \(eller icke-simkunniga\) per vuxen\.$/u],
+      note: "På utebadet får varje vuxen ha högst tre barn under tolv år eller barn som inte kan simma i sitt sällskap.", linkTitle: "Utebadets regler för barn" },
+    { key: "sauna", url: "https://koping.se/kultur-fritid--natur/simma-och-bada/kopings-bad--sport/varje-dag-i-badhuset/utebadet-sommartid.html",
+      region: "body", title: "Utebadet sommartid", heading: "Välj att bada ute – eller både ute och inne",
+      proof: [/^Du väljer i kassan om du vill köpa biljett till utebadet eller både inne- och utebadet\. Det är olika priser som gäller\.$/u,
+        /^Väljer du att bada både inne och ute har ni tillgång till vanliga omklädningsrummen, bastu, skåp och rutschkana/u],
+      note: "För tillgång till bastun väljer du biljetten som gäller både inne och ute.",
+      linkTitle: "Biljetter med bastu i Köping" },
+  ]],
+  ["nossebrobadet-utebad", [
+    { key: "sauna", url: "https://essunga.se/uppleva--gora/nossebro-bad-och-camping/bad.html",
+      canonical: "http://www.essunga.se/uppleva--gora/nossebro-bad-och-camping/bad.html",
+      identitySelector: "h2", title: "Nossebrobadet", heading: "Nossebrobadet",
+      proof: [/Den stora utomhuspoolen på 25 meter/u, /Här finns både herr- och dambastu som alltid är igång\.$/u],
+      note: "Nossebrobadet har både herr- och dambastu.", linkTitle: "Bastu på Nossebrobadet" },
+  ]],
+  ["vendelbadet-utomhus", [
+    { key: "sauna", url: "https://www.tierp.se/underwebbar/badhus-och-utebad/vendelbadet.html",
+      title: "Vendelbadet", heading: "Vendelbadet",
+      proof: [/Sommartid är Vendelbadet ett utomhusbad med stor simbassäng och hopptorn\./u, /Bastu finns i omklädningsrummen\.$/u],
+      note: "Vendelbadet har bastu i omklädningsrummen.", linkTitle: "Omklädningsrum på Vendelbadet" },
+  ]],
+  ["stora-bla-tanumstrand-utomhus", [
+    { key: "sauna", url: "https://tanumstrand.se/storabla/",
+      title: "Familjebadet Stora Blå", heading: "Familjebadet Stora Blå",
+      proof: [/Under sommarhalvåret finns även en utomhuspool\.$/u, /^I omklädningsrummen finns bastu, duschar och låsbara skåp\./u],
+      note: "Bastun finns i familjebadets omklädningsrum.", linkTitle: "Omklädningsrum på Stora Blå" },
+  ]],
+  ["badhuset-vastra-ingelstad", [
+    { key: "sauna", available: false, url: "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/badhuset-vastra-ingelstad",
+      title: "Badhuset Västra Ingelstad", heading: "Aktuellt på badhuset",
+      proof: [/^Aktuellt på badhuset$/u],
+      closedWhile: /^Bastun är stängd tills\s*vidare på grund av teknisk orsak\.$/u,
+      note: "Bastun är stängd tills vidare på grund av ett tekniskt fel.",
+      linkTitle: "Aktuellt på badhuset" },
+  ]],
+  ["jorns-badhus", [
+    { key: "accessible", url: "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/jorns-badhus",
+      title: "Välkommen till Jörns badhus", heading: "Välkommen till Jörns badhus",
+      proof: [/^Tillgänglighetsanpassat$/u, /^Delvis$/u, /^Tillgänglighet i lokalerna$/u,
+        /^Stort omklädningsrum och stor dusch\. Bassängen har trappa längst hela långsidan ner i poolen\.$/u] },
+  ]],
+  ["arvika-simhall", [
+    { key: "cafe", url: "https://www.arvika.se/upplevaochgora/idrottmotionochfriluftsliv/simhallbadhus.2692.html",
+      title: "Simhall, badhus", heading: "Öppettider",
+      proof: [/^I simhallens cafédel hittar du 24SJU:s obemannade automater .*smörgåsar, sallader och drycker .* till kaffe och enklare fika\.$/u],
+      note: "I cafédelen finns obemannade automater med bland annat smörgåsar, sallader, kaffe och fika.",
+      linkTitle: "Simhallens café" },
+  ]],
+  ["solviken-gamleby", [
+    { key: "cafe", url: "https://www.campa.se/kustcamp-gamleby/solviken/", identitySelector: "h1",
+      title: "Solviken - charterkänsla i småland", heading: "Mat och café",
+      proof: [/^Pizza, churros och glass – utan att lämna poolkanten\.$/u],
+      note: "Vid poolen finns pizza, churros och glass.", linkTitle: "Mat och café vid Solviken" },
+  ]],
+  ["solvikens-barnbassang", [
+    { key: "cafe", url: "https://www.hoganas.se/besok--upplev/badplatser-och-strander/har-kan-du-bada.html#SolvikeniMolle",
+      canonical: "https://www.hoganas.se/besok--upplev/badplatser-och-strander/har-kan-du-bada.html",
+      title: "Här kan du bada", heading: "Solviken i Mölle",
+      proof: [/^Solvikens badstrand är en härlig klippstrand .*Det finns klippor, solgropar, toalett, lekutrustning och kiosk\..*För de små barnen finns en ouppvärmd utomhusbassäng/u],
+      note: "Det finns en kiosk på Solvikens badstrand.", linkTitle: "Solviken i Mölle" },
+  ]],
+  ["badholmarna-bovallstrand", [
+    { key: "cafe", url: "https://www.badholmarna.se/pa-holmarna/",
+      title: "På holmarna", heading: "Kiosken",
+      proof: [/^Kiosken på Badholmarna är öppen när det är sommar och vackert väder\. Här finns bl\.a\. godis, glass, kakor, kaffe,/u],
+      note: "Kiosken är öppen vid fint väder på sommaren och säljer bland annat kaffe och glass.",
+      linkTitle: "Kiosk och bad på Badholmarna" },
+    { key: "divingTower", url: "https://www.badholmarna.se/pa-holmarna/",
+      title: "På holmarna", heading: "Badholmen",
+      proof: [/På västra sidan finns trampolin, badstegar och hopptorn\./u],
+      note: "Hopptornet finns på Badholmens västra sida.", linkTitle: "Kiosk och bad på Badholmarna" },
+  ]],
+  ["voco-stockholm-kista-spa", [
+    { ...vocoSpa, key: "sauna", heading: "Welcome",
+      proof: [/^Enjoy access to the gym and our spa facilities, including the swimming pool, hydromassage bath, steam room, and sauna,/u] },
+    { ...vocoSpa, key: "gym", heading: "Spa Visit",
+      proof: [/^Escape to our serene spa zone .*Plus, enjoy full access to our fully-equipped gym to stay active and energized\./u],
+      note: "I spabesöket ingår tillgång till gymmet.", linkTitle: "Gym vid spabesök" },
+  ]],
+  ["stromstads-kallbadhus", [
+    { key: "sauna", url: "https://www.stromstad-bad.se/kallbadhus/", canonical: "https://stromstad-bad.se/kallbadhus",
+      title: "Kallbadhus", heading: "Vinterbad med bastu",
+      proof: [/^Uppehåll under juni-juli-augusti$/u, /^Bastu med salta bad!/u],
+      note: "Vinterbad med bastu har uppehåll från juni till augusti.", linkTitle: "Vinterbad med bastu" },
+  ]],
+  ["frost-spa-hundfjallet", [
+    { key: "cafe", url: "https://www.skistar.com/sv/boende/hotel-lodge/skistar-lodge-hundfjallet/frost-pool-sauna/",
+      title: "Frost Spa", heading: "Frost Spa",
+      proof: [/^Här hittar du inom- och utomhuspool, .*I vår bar serverar vi kylda drycker och lättare tilltugg\./u],
+      note: "Spabaren serverar kalla drycker och lättare tilltugg.", linkTitle: "Bar på Frost Spa" },
+  ]],
+  ["brosarps-gastgifveri-spa", [
+    { key: "cafe", url: "https://www.gastis.se/spa", identitySelector: "h4",
+      title: "En oas mitt i Skånska Brösarp", heading: "En oas mitt i Skånska Brösarp",
+      proof: [/^12\.00 Dagens Husman i restaurangen på Gästgifveriet 13\.00-16\.00 Tillgång till SPA$/u],
+      note: "Det finns ett dagspapaket med lunch i Gästgifveriets restaurang.", linkTitle: "Dagspa med lunch" },
+  ]],
+  ["hotell-hogland-wellness", [
+    { key: "cafe", url: "https://www.hogland.se/spa/spa-paket/", region: "body",
+      title: "SPA PAKET", heading: "Vardagsmys med lunch",
+      proof: [/^Entré till Wellnessavdelningen$/u, /^Lunch i Vitan$/u],
+      note: "Paketet Vardagsmys med lunch inkluderar lunch i Vitan.", linkTitle: "Wellness med lunch" },
+  ]],
+  ["hotel-strana-ocean-spa", [
+    { key: "cafe", url: "https://www.hotelstrana.com/dagspa",
+      title: "Upplev Strana Ocean Spa – på ditt sätt", heading: "The Nordic Morning",
+      proof: [/I vårt morgonpaket ingår tillgång till Strana Ocean Spa och en generös frukostbuffé i restaurangen\./u],
+      note: "Dagspapaketet The Nordic Morning inkluderar frukostbuffé i restaurangen.", linkTitle: "Dagspa med frukost" },
+  ]],
+  ["kusthotellet-styrso-havskuren", [
+    { key: "cafe", url: "https://kusthotelletstyrso.se/fragor-och-svar/", region: "body",
+      title: "Vanliga frågor", heading: "Kan man besöka hotellet även utan att övernatta?",
+      proof: [/^Självklart! .*oavsett om du önskar övernatta eller inte\. Du är välkommen till vår restaurang .*entré till Havskuren Spa\.$/u],
+      note: "Restaurangen tar också emot gäster som inte bor på hotellet.", linkTitle: "Restaurang och dagspa" },
+  ]],
   ["lunnevibadet", [
     { url: "https://www.grastorp.se/uppleva-och-gora/lunnevibadet/tillganglighet-pa-lunnevibadet.html",
       title: "Tillgänglighet på Lunnevibadet", heading: "Tillgänglighet på Lunnevibadet",
@@ -221,6 +643,12 @@ const reviewed = new Map([
         /^Babysim \(från 3 månader\) – måndagar$/u,
         /^Anmälan sker genom besök i kassan eller via telefon: 010-234 7110$/u] },
   ]],
+  ["jacyz-pachanga-pool-club", [
+    { key: "gym", url: "https://booking.jacyzhotel.com/sv/extras/6284b530-e785-4dab-a132-881302f71faa",
+      bookVisitTitle: /^ENTRÉ POOL CLUB & SPA – från \d+ ?kr$/u,
+      proof: [/Välkommen till Pachanga Pool Club & Spa[.]/u, /^Lån av badrock, tofflor och handduk ingår[.] Tillgång till gym[.]$/u],
+      note: "Gym ingår när du bokar Pool Club & Spa.", linkTitle: "Entré till Pachanga Pool Club & Spa" },
+  ]],
   ["vanningen", [
     { key: "babysim", url: vellinge + "simskola-babysim-och-minisim",
       title: "Simskola, babysim och minisim", heading: "Babysim – för barn 3–24 månader",
@@ -229,8 +657,35 @@ const reviewed = new Map([
   ]],
 ]);
 
+// Keep each temperature attached to its own table row. Sitevision often
+// wraps each cell in a paragraph, which otherwise produces duplicate values.
+function reviewedTableRows($, scope, headers) {
+  const tables = scope.find("table").toArray().map(table =>
+    $(table).find("tr").toArray().map(row => $(row).children("th,td").toArray().map(cell => normal($(cell).text()))));
+  const matching = tables.filter(([labels]) => labels?.length === headers.length &&
+    labels.every((label, index) => label.toLocaleLowerCase("sv") === headers[index]));
+  if (matching.length !== 1) throw new Error("Missing unique reviewed pool inventory");
+  return matching[0].slice(1).filter(row => row.length === headers.length).map(row => row.join(" | "));
+}
+
 function confirmed(html, rule) {
   const page = load(html);
+  if (rule.accordion) {
+    const rows = municipalAccordionRows(page, rule.url, rule.title, rule.accordion);
+    if (!rows.length || !rule.proof.every(proof => rows.some(line => proof.test(line)))) {
+      throw new Error("Missing named municipal accordion section");
+    }
+    return rows;
+  }
+  if (rule.bookVisitTitle) {
+    // BookVisit streams the canonical link outside the head on some days.
+    // Read only the published product, including its validated reveal.
+    const title = normal(page("h1").first().text());
+    if (!rule.bookVisitTitle.test(title)) throw new Error("Missing BookVisit day-pass title");
+    const rows = bookVisitProductRows(page, rule.url, title);
+    if (!rule.proof.every(proof => rows.some(line => proof.test(line)))) throw new Error("Missing BookVisit day-pass terms");
+    return rows;
+  }
   const canon = page("link[rel=canonical]");
   const href = canon.attr("href");
   if (!(rule.canonicalOptional && canon.length === 0) &&
@@ -243,10 +698,13 @@ function confirmed(html, rule) {
   }
   scope.find(hidden).remove();
   const headings = scope.find(rule.identitySelector ?? "h1");
-  const heading = rule.identitySelector ? headings.filter((_, node) => normal(page(node).text()) === rule.title) : headings;
-  if (heading.length !== 1 || normal(heading.text()) !== rule.title) throw new Error("Missing reviewed visitor filter title");
+  const titleOf = node => normal(page(node).text().replace(/\u200b/gu, ""));
+  const heading = rule.identitySelector ? headings.filter((_, node) => titleOf(node) === rule.title) : headings;
+  if (heading.length !== 1 || titleOf(heading[0]) !== rule.title) throw new Error("Missing reviewed visitor filter title");
   const scopedPage = page("main").length && !rule.identitySelector ? page : load("<main>" + scope.html() + "</main>");
-  const content = rule.directProofTags ? scope.children(rule.directProofTags).toArray().map(node => normal(page(node).text()))
+  const content = rule.tableHeaders ? reviewedTableRows(page, scope, rule.tableHeaders)
+    : rule.rowSelector ? scope.find(rule.rowSelector).toArray().map(node => normal(page(node).text()))
+    : rule.directProofTags ? scope.children(rule.directProofTags).toArray().map(node => normal(page(node).text()))
     : facilityPageText(scopedPage, rule.heading);
   if (!rule.proof.every(proof => content.some(value => proof.test(value))) ||
       rule.booking && !scope.find("a[href]").toArray().some(node => page(node).attr("href") === rule.booking)) {
@@ -269,26 +727,49 @@ function applyVarvetRestaurantClosure(section, previous, content, today) {
   section.notices = [...(section.notices ?? []).filter(item => !owns(item)), ...(notice ? [notice] : [])];
 }
 
+// A failed optional source must not discard the independently parsed hours,
+// amenities or location, even when a caller propagates parser errors.
+async function optionalEvidence(trySource, url, read) {
+  try { return await trySource(url, read); }
+  catch { return undefined; }
+}
+
 export async function collectVerifiedSwedishFilters(facility, previous, stamp, fetchOfficial, trySource, today = stamp.slice(0, 10)) {
+  const tryOptional = (url, read) => optionalEvidence(trySource, url, read);
+  facility = await collectVerifiedWater(facility, previous, stamp, fetchOfficial, tryOptional, confirmed);
   const rules = reviewed.get(facility.id);
   if (!rules) return facility;
   const base = facility.sections.find(section => section.id === facility.id);
   if (!base || facility.sections.length !== 1 && !rules.every(rule => rule.sectionId === base.id)) return facility;
   let section = base;
   for (const rule of rules) {
-    const checked = await trySource(rule.url, async () => confirmed(await fetchOfficial(rule.url), rule));
-    const old = rule.key && previous?.id === base.id ? previous.amenities[rule.key] : undefined;
+    if (rule.destination && (facility.operator !== "First Camp" ||
+        !base.website?.startsWith("https://firstcamp.se/destinationer/" + rule.destination + "/"))) continue;
+    const checked = await tryOptional(rule.url, async () => confirmed(await fetchOfficial(rule.url), rule));
+    // Remove a temporary override when the operator clears the status.
+    // On download failure, preserve the last verified status and its timestamp.
+    if (checked && rule.closedWhile && !checked.some(line => rule.closedWhile.test(line))) continue;
+    const keys = rule.keys ?? (rule.key ? [rule.key] : []);
     const available = rule.available ?? true;
-    const value = !rule.key ? undefined : checked ? { available, source: { url: rule.url, checkedAt: stamp } }
-      : old?.available === available && old.source?.url === rule.url && old.source?.checkedAt ? old : undefined;
+    const values = keys.flatMap(key => {
+      const old = previous?.id === base.id ? previous.amenities?.[key] : undefined;
+      const value = checked ? { available, source: { url: rule.url, checkedAt: stamp } }
+        : old?.available === available && old.source?.url === rule.url && old.source?.checkedAt ? old : undefined;
+      return value ? [[key, value]] : [];
+    });
     const retainedNote = rule.note && previous?.id === base.id && previous.visit?.notes.includes(rule.note) &&
       previous.visit.links.some(link => link.url === rule.url);
-    if (!value && !rule.varvetClosure && (rule.key || !rule.note || !checked && !retainedNote)) continue;
+    if (!values.length && !rule.varvetClosure && (keys.length || !rule.note || !checked && !retainedNote)) continue;
     if (section === base) section = { ...base, amenities: { ...base.amenities } };
-    if (value) section.amenities[rule.key] = value;
+    for (const [key, value] of values) section.amenities[key] = value;
     if (rule.varvetClosure) applyVarvetRestaurantClosure(section, previous, checked, today);
     if (rule.note && (checked || retainedNote)) {
       const visit = section.visit ?? { notes: [], links: [] };
+      const visitSource = checked ? { url: rule.url, checkedAt: stamp }
+        : previous?.sources?.visit?.url === rule.url ? previous.sources.visit : undefined;
+      if (visitSource && (!section.sources?.visit || section.sources.visit.url === rule.url)) {
+        section.sources = { ...section.sources, visit: visitSource };
+      }
       section.visit = {
         notes: [...new Set([...visit.notes, rule.note])],
         links: visit.links.some(link => link.url === rule.url) ? visit.links

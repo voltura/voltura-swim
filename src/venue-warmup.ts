@@ -47,7 +47,8 @@ export type VenueWarmupPlan = { venueId: string; photos: () => string[]; map: bo
 
 function prefetchMapAssets(pending: Map<string, () => void>, completed: Set<string>) {
   // An installed service worker already caches these same-origin chunks.
-  if (navigator.serviceWorker?.controller) return;
+  try { if (navigator.serviceWorker?.controller) return; }
+  catch { return; } // Storage access can be blocked. Continue the separate gallery queue.
   for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="voltura-swim-map-asset"]')) {
     const url = new URL(meta.content, location.href);
     if (url.origin !== location.origin || pending.has(url.href) || completed.has(url.href)) continue;

@@ -12,9 +12,9 @@ function evidenceMatches(lines, patterns) {
   });
 }
 
-async function reviewedGuide({ url, heading, selector, pdfPage, inventory, evidence, summary, available = true }, fetchOfficial) {
+async function reviewedGuide({ url, heading, selector, pdfPage, inventory, evidence, summary, available = true }, fetchOfficial, readInventory) {
   if (inventory) {
-    const texts = await readTdAccessibilityPanels(url, await fetchOfficial(url), inventory.map(check => check.path));
+    const texts = await readInventory(url, await fetchOfficial(url), inventory.map(check => check.path));
     const confirmed = inventory.length > 0 && inventory.every((check, index) => evidenceMatches([normal(texts[index])], check.evidence));
     return { description: confirmed ? summary : "", available };
   }
@@ -41,14 +41,14 @@ async function reviewedGuide({ url, heading, selector, pdfPage, inventory, evide
   return { description: confirmed ? summary : "", available };
 }
 
-export async function refreshReviewedAccessibility(facilities, rules, previousSections, fetchOfficial, trySource, stamp) {
+export async function refreshReviewedAccessibility(facilities, rules, previousSections, fetchOfficial, trySource, stamp, readInventory = readTdAccessibilityPanels) {
   await Promise.all(facilities.flatMap(facility => facility.sections.map(async section => {
     const rule = rules[section.id];
     if (!rule) return;
     const currentAvailability = section.amenities.accessible?.available;
     const { url, summary, available = true } = rule;
     if (available === null && currentAvailability != null) return;
-    const guide = await trySource(facility.name + " accessibility · " + url, () => reviewedGuide(rule, fetchOfficial));
+    const guide = await trySource(facility.name + " accessibility · " + url, () => reviewedGuide(rule, fetchOfficial, readInventory));
     const previous = previousSections.get(section.id);
     const matchesRule = entry => entry?.amenities.accessible?.source?.url === url
       && entry.amenities.accessible.available === available

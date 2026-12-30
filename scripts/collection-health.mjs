@@ -1,10 +1,12 @@
 import admissions from "../data/admission-sources.json" with { type: "json" };
 import accessibility from "../data/accessibility-sources.json" with { type: "json" };
+import { swedishAmenityPages } from "./swedish-amenity-article.mjs";
+import { swimOrganiserPages } from "./swim-organisers.mjs";
 import { trampoolinSource } from "./trampoolin-application.mjs";
 import { registeredSources } from "./registered-sources.mjs";
 import { availability, fresh, hoursInPeriod, noticeApplies } from "../src/availability.ts";
 import { markets } from "../src/markets.ts";
-import { amenityKeys } from "../src/model.ts";
+import { admissionVisible, amenityKeys, documentedAmenity, facilityProgrammeSource } from "../src/model.ts";
 import venues from "../data/registered-venues.json" with { type: "json" };
 import reviews from "../data/collection-reviews.json" with { type: "json" };
 
@@ -34,6 +36,12 @@ export async function collectionRoutes(catalogue, now, refresh) {
     for (const f of catalogue.facilities) for (const s of f.sections) {
       for (const offer of admissions[s.id] ?? []) plan(s.id, "admission", "admission", offer.advertisedAt ?? offer.url);
       if (accessibility[s.id]) plan(s.id, "accessible", "reviewedAccessibility", accessibility[s.id].url);
+      for (const page of swimOrganiserPages(f, s, today)) {
+        plan(s.id, "filters", "swimOrganisers", page.url, page.keys, page.validTo);
+      }
+      for (const page of swedishAmenityPages(f, s, today)) {
+        plan(s.id, "filters", "swedishAmenities", page.url, page.keys);
+      }
       const v = registered.get(s.id);
       if (v) {
         const {hours:url, facts} = registeredSources(v);
@@ -77,21 +85,39 @@ function gap(s, now, date) {
   return s.reservationOnly ? "verify-public-booking" : "review-access-and-exceptions";
 }
 
-function fields(s) {
+// Count documented features, independent of temporary closures. An activity
+// covering the whole venue identifies a section only at a single-section venue.
+export function recordedAmenity(f, s, key, date) {
+  const programme = f.sections.length === 1 && facilityProgrammeSource(f, key, date);
+  if (programme) return { available: true, source: programme };
+  const entry = documentedAmenity(s, key, date);
+  if (entry.source) return entry;
+  if (key === "divingTower" && !s.amenities[key] && entry.available) {
+    return { ...entry, source: s.sources?.facts };
+  }
+  if (key === "accessible" && s.sources?.accessibility) return { ...entry, source: s.sources.accessibility };
+  return entry;
+}
+
+function fields(f, s, date, now) {
   const values = {};
   const add = (key, known, source) => {
     values[key] = { known, url: source?.url, checkedAt: source?.checkedAt };
   };
   add("hours", s.hours.some(g => g.kind === "swim"), s.sources.hours);
   add("status", Boolean(s.sources.status?.checkedAt), s.sources.status);
-  add("admission", Boolean(s.admission?.some(a => a.prices?.length)), s.admission?.find(a => a.prices?.length));
+  const prices = s.admission?.filter(a => a.prices?.length);
+  const visible = prices?.find(source => admissionVisible(source, now));
+  add("admission", Boolean(prices?.length), visible ?? prices?.[0]);
+  values.admission.visible = Boolean(visible);
   add("dimensions", s.pools.some(p => (p.swimLength ?? p.length) > 0), s.sources.poolMeasurements ?? s.sources.facts);
   const pool = s.pools.find(p => p.temperatureSource || p.temperatureMinimumSource);
   add("temperature", Boolean(pool), pool?.temperatureSource ?? pool?.temperatureMinimumSource);
   add("visitor", Boolean(s.visit?.notes?.length), s.sources.visit);
-  add("spa", Boolean(s.spaSource), s.sources.spa);
+  add("spa", Boolean(s.spaSource), s.spaSource && s.sources.spa?.url !== s.spaSource
+    ? { url:s.spaSource } : s.sources.spa);
   for (const key of amenityKeys) {
-    const a = s.amenities[key];
+    const a = recordedAmenity(f, s, key, date);
     add(key, typeof a?.available === "boolean", a?.source ?? s.sources.amenities);
     values[key].available = a?.available ?? null;
   }
@@ -136,10 +162,11 @@ export async function collectionHealth(catalogue, now = new Date(), previous, re
       const route = sources.find(r => ["hours","venue"].includes(r.field));
       const result = status(f, [s], now, clock);
       const reason = result === "unconfirmed" ? gap(s, now, clock.date) : undefined;
-      const evidence = fields(s);
+      const evidence = fields(f, s, clock.date, now);
       for (const [field, value] of Object.entries(evidence)) {
         const manual = reviews.find(r => r.market === market && r.section === s.id && r.field === field && r.url === value.url);
-        const handler = sources.find(r => r.field === field || r.keys?.includes(field));
+        const handles = r => r.field === field || r.keys?.includes(field);
+        const handler = sources.find(r => r.url === value.url && handles(r)) ?? sources.find(handles);
         if (handler) {
           value.mode = "scheduled";
           value.adapter = handler.adapter;
@@ -157,7 +184,7 @@ export async function collectionHealth(catalogue, now = new Date(), previous, re
         const answer = evidence[key].available;
         counts[answer === null ? "unknown" : answer ? "yes" : "no"]++;
         if (!previousSection) continue;
-        const before = previousSection.amenities[key]?.available ?? null;
+        const before = recordedAmenity(old, previousSection, key, clock.date).available;
         if (before !== answer) counts[before === null ? "gained" : answer === null ? "lost" : "changed"]++;
       }
       if (!route && evidence.hours.known && evidence.hours.reason) {
@@ -188,6 +215,9 @@ export async function collectionHealth(catalogue, now = new Date(), previous, re
         const priority = evidence.hours.reviewBy < clock.date ? 1 : reason === "stale-evidence" ? (route ? 1 : 2) :
           !route && evidence.hours.known ? 2 : row.reservationOnly || row.outdoor ? 4 : 3;
         add(priority, "hours", action, route?.url ?? s.sources.hours.url);
+      }
+      if (evidence.admission.known && !evidence.admission.visible) {
+        add(2, "admission", "stale-evidence", evidence.admission.url);
       }
       for (const key of ["admission", "dimensions", "temperature", "visitor", ...amenityKeys]) {
         if (!evidence[key].known) {

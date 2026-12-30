@@ -5,6 +5,10 @@ const salaPages = new Set([
 ]);
 
 const gnosjoPages = new Set([
+  "https://gnosjo.se/uppleva-och-gora/tillganglighetsguide",
+  "https://www.gnosjo.se/uppleva-och-gora/tollstorpshallen",
+  "https://www.gnosjo.se/uppleva-och-gora/pluspolare/ansok-om-pluspolarekort",
+  "https://www.gnosjo.se/uppleva-och-gora/pluspolare/anslutna-verksamheter",
   "https://www.gnosjo.se/uppleva-och-gora/tollstorpshallen/simhall",
   "https://www.gnosjo.se/uppleva-och-gora/tollstorpshallen/simhall/simkurser",
 ]);

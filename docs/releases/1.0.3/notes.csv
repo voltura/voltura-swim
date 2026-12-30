@@ -1,0 +1,151 @@
+Number,Record,Venue or example,Field,Correction or issue,Implementation or check
+4086,visit-copy-dk-4,dk-agerskov-ungdomsskoles-svoemmehal,visitor.note.4,Agerskov Ungdomsskoles Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4087,visit-copy-dk-5,dk-agerskov-ungdomsskoles-svoemmehal,visitor.note.5,Agerskov Ungdomsskoles Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4088,visit-copy-dk-6,dk-agerskov-ungdomsskoles-svoemmehal,visitor.note.6,Agerskov Ungdomsskoles Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4089,visit-copy-dk-7,dk-agerskov-ungdomsskoles-svoemmehal,visitor.note.7,Agerskov Ungdomsskoles Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4090,visit-copy-dk-11,dk-aqua-forum,visitor.note.11,Aqua Forum · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4091,visit-copy-dk-12,dk-aqua-forum,visitor.note.12,Aqua Forum · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4092,visit-copy-dk-13,dk-aqua-forum,visitor.note.13,Aqua Forum · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4093,visit-copy-dk-16,dk-aqua-forum,visitor.note.16,Aqua Forum · Retire an obsolete or duplicate visitor note,scripts/nordic-visitor-copy.mjs
+4094,visit-copy-dk-17,dk-aqua-forum,visitor.note.17,Aqua Forum · Retire an obsolete or duplicate visitor note,scripts/nordic-visitor-copy.mjs
+4095,visit-copy-dk-23,dk-arrild-svoemmehal,visitor.note.23,Arrild Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4096,visit-copy-dk-24,dk-arrild-svoemmehal,visitor.note.24,Arrild Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4097,visit-copy-dk-25,dk-arrild-svoemmehal,visitor.note.25,Arrild Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4098,visit-copy-dk-39,dk-billund-bad,visitor.note.39,Billund Bad · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4099,visit-copy-dk-40,dk-billund-bad,visitor.note.40,Billund Bad · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4100,visit-copy-dk-41,dk-billund-bad,visitor.note.41,Billund Bad · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4101,visit-copy-dk-42,dk-billund-bad,visitor.note.42,Billund Bad · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4102,visit-copy-dk-45,dk-bjerringbro-svoemmehal,visitor.note.45,Bjerringbro Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4103,visit-copy-dk-46,dk-bjerringbro-svoemmehal,visitor.note.46,Bjerringbro Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4104,visit-copy-dk-52,dk-braedstrup-svoemmehal,visitor.note.52,Brædstrup Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4105,visit-copy-dk-54,dk-braedstrup-svoemmehal,visitor.note.54,Brædstrup Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4106,visit-copy-dk-57,dk-bramming-svoemmehal,visitor.note.57,Bramming Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4107,visit-copy-dk-58,dk-bramming-svoemmehal,visitor.note.58,Bramming Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4108,visit-copy-dk-59,dk-bramming-svoemmehal,visitor.note.59,Bramming Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4109,visit-copy-dk-60,dk-bramming-svoemmehal,visitor.note.60,Bramming Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4110,visit-copy-dk-61,dk-bramming-svoemmehal,visitor.note.61,Bramming Svømmehal · Retire an obsolete or duplicate visitor note,scripts/nordic-visitor-copy.mjs
+4111,visit-copy-dk-62,dk-brande-svoemmecenter,visitor.note.62,Brande Svømmecenter · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4112,visit-copy-dk-63,dk-brande-svoemmecenter,visitor.note.63,Brande Svømmecenter · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4113,visit-copy-dk-64,dk-brande-svoemmecenter,visitor.note.64,Brande Svømmecenter · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4114,visit-copy-dk-87,dk-egelund-svoemmehal,visitor.note.87,Egelund Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4115,visit-copy-dk-101,dk-floeng-svoemmehal,visitor.note.101,Fløng Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4116,visit-copy-dk-102,dk-floeng-svoemmehal,visitor.note.102,Fløng Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4117,visit-copy-dk-103,dk-floeng-svoemmehal,visitor.note.103,Fløng Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4118,visit-copy-dk-104,dk-floeng-svoemmehal,visitor.note.104,Fløng Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4119,visit-copy-dk-105,dk-floeng-svoemmehal,visitor.note.105,Fløng Svømmehal · Retire an obsolete or duplicate visitor note,scripts/nordic-visitor-copy.mjs
+4120,visit-copy-dk-106,dk-floeng-svoemmehal,visitor.note.106,Fløng Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4121,visit-copy-dk-128,dk-grindsted-svoemmehal,visitor.note.128,Grindsted Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4122,visit-copy-dk-129,dk-grindsted-svoemmehal,visitor.note.129,Grindsted Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4123,visit-copy-dk-130,dk-grindsted-svoemmehal,visitor.note.130,Grindsted Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4124,visit-copy-dk-142,dk-hammel-svoemmehal,visitor.note.142,Hammel Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4125,visit-copy-dk-146,dk-helle-hallen,visitor.note.146,Helle Hallen · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4126,visit-copy-dk-147,dk-helle-hallen,visitor.note.147,Helle Hallen · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4127,visit-copy-dk-154,dk-herning-svoemmehal,visitor.note.154,Herning Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4128,visit-copy-dk-162,dk-hinnerupbadet,visitor.note.162,Hinnerupbadet · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4129,visit-copy-dk-163,dk-hinnerupbadet,visitor.note.163,Hinnerupbadet · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4130,visit-copy-dk-177,dk-holstebro-svoemmecenter,visitor.note.177,Holstebro Svømmecenter · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4131,visit-copy-dk-178,dk-holstebro-svoemmecenter,visitor.note.178,Holstebro Svømmecenter · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4132,visit-copy-dk-181,dk-ikast-svoemmecenter,visitor.note.181,Ikast Svømmecenter · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4133,visit-copy-dk-182,dk-ikast-svoemmecenter,visitor.note.182,Ikast Svømmecenter · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4134,visit-copy-dk-183,dk-ikast-svoemmecenter,visitor.note.183,Ikast Svømmecenter · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4135,visit-copy-dk-210,dk-kjellerup-svoemmehal,visitor.note.210,Kjellerup Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4136,visit-copy-dk-211,dk-kjellerup-svoemmehal,visitor.note.211,Kjellerup Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4137,visit-copy-dk-212,dk-kjellerup-svoemmehal,visitor.note.212,Kjellerup Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4138,visit-copy-dk-213,dk-kjellerup-svoemmehal,visitor.note.213,Kjellerup Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4139,visit-copy-dk-214,dk-kjellerup-svoemmehal,visitor.note.214,Kjellerup Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4140,visit-copy-dk-249,dk-lemvig-idraets-kulturcenter,visitor.note.249,Lemvig Idræts & Kulturcenter · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4141,visit-copy-dk-250,dk-lemvig-idraets-kulturcenter,visitor.note.250,Lemvig Idræts & Kulturcenter · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4142,visit-copy-dk-260,dk-lystrup-svoemmehal,visitor.note.260,Lystrup Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4143,visit-copy-dk-284,dk-noerre-nebel-svoemmehal,visitor.note.284,Nørre Nebel Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4144,visit-copy-dk-285,dk-noerre-nebel-svoemmehal,visitor.note.285,Nørre Nebel Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4145,visit-copy-dk-295,dk-oelgod-svoemmehal,visitor.note.295,Ølgod Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4146,visit-copy-dk-296,dk-oelgod-svoemmehal,visitor.note.296,Ølgod Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4147,visit-copy-dk-297,dk-oelgod-svoemmehal,visitor.note.297,Ølgod Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4148,visit-copy-dk-301,dk-ribe-fritidscenter,visitor.note.301,Ribe Fritidscenter · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4149,visit-copy-dk-302,dk-ribe-fritidscenter,visitor.note.302,Ribe Fritidscenter · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4150,visit-copy-dk-304,dk-roedding-centret,visitor.note.304,Rødding Centret · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4151,visit-copy-dk-305,dk-roedding-centret,visitor.note.305,Rødding Centret · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4152,visit-copy-dk-306,dk-roedding-centret,visitor.note.306,Rødding Centret · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4153,visit-copy-dk-307,dk-roedding-centret,visitor.note.307,Rødding Centret · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4154,visit-copy-dk-308,dk-roedding-centret,visitor.note.308,Rødding Centret · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4155,visit-copy-dk-323,dk-skaerbaekcentret-svoemmehal,visitor.note.323,Skærbækcentret Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4156,visit-copy-dk-324,dk-skaerbaekcentret-svoemmehal,visitor.note.324,Skærbækcentret Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4157,visit-copy-dk-325,dk-skaerbaekcentret-svoemmehal,visitor.note.325,Skærbækcentret Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4158,visit-copy-dk-326,dk-skaerbaekcentret-svoemmehal,visitor.note.326,Skærbækcentret Svømmehal · Retire an obsolete or duplicate visitor note,scripts/nordic-visitor-copy.mjs
+4159,visit-copy-dk-327,dk-skaerbaekcentret-svoemmehal,visitor.note.327,Skærbækcentret Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4160,visit-copy-dk-330,dk-skals-idraetscenter,visitor.note.330,Skals Idrætscenter · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4161,visit-copy-dk-344,dk-snedsted-hallen,visitor.note.344,Snedsted Hallen · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4162,visit-copy-dk-348,dk-snejbjerg-svoemmehal,visitor.note.348,Snejbjerg Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4163,visit-copy-dk-358,dk-sportium-svoemmehal,visitor.note.358,Sportium Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4164,visit-copy-dk-360,dk-sportium-svoemmehal,visitor.note.360,Sportium Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4165,visit-copy-dk-361,dk-sportium-svoemmehal,visitor.note.361,Sportium Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4166,visit-copy-dk-362,dk-sportium-svoemmehal,visitor.note.362,Sportium Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4167,visit-copy-dk-368,dk-sportscenter-danmark,visitor.note.368,Sportscenter Danmark · Retire an obsolete or duplicate visitor note,scripts/nordic-visitor-copy.mjs
+4168,visit-copy-dk-369,dk-sportscenter-danmark,visitor.note.369,Sportscenter Danmark · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4169,visit-copy-dk-370,dk-sportscenter-danmark,visitor.note.370,Sportscenter Danmark · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4170,visit-copy-dk-371,dk-sportscenter-danmark,visitor.note.371,Sportscenter Danmark · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4171,visit-copy-dk-372,dk-sportspark-blaavandshuk,visitor.note.372,Sportspark Blåvandshuk · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4172,visit-copy-dk-373,dk-sportspark-blaavandshuk,visitor.note.373,Sportspark Blåvandshuk · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4173,visit-copy-dk-374,dk-sportspark-blaavandshuk,visitor.note.374,Sportspark Blåvandshuk · Retire an obsolete or duplicate visitor note,scripts/nordic-visitor-copy.mjs
+4174,visit-copy-dk-375,dk-sportspark-blaavandshuk,visitor.note.375,Sportspark Blåvandshuk · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4175,visit-copy-dk-378,dk-struer-svoemmehal,visitor.note.378,Struer Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4176,visit-copy-dk-387,dk-sydthy-svoemmebad,visitor.note.387,Sydthy Svømmebad · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4177,visit-copy-dk-394,dk-taastrup-svoemmehal,visitor.note.394,Taastrup Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4178,visit-copy-dk-395,dk-taastrup-svoemmehal,visitor.note.395,Taastrup Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4179,visit-copy-dk-396,dk-taastrup-svoemmehal,visitor.note.396,Taastrup Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4180,visit-copy-dk-397,dk-taastrup-svoemmehal,visitor.note.397,Taastrup Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4181,visit-copy-dk-400,dk-them-svoemmehal,visitor.note.400,Them Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4182,visit-copy-dk-401,dk-them-svoemmehal,visitor.note.401,Them Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4183,visit-copy-dk-404,dk-thyhallens-svoemmecenter,visitor.note.404,Thyhallens Svømmecenter · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4184,visit-copy-dk-405,dk-thyhallens-svoemmecenter,visitor.note.405,Thyhallens Svømmecenter · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4185,visit-copy-dk-409,dk-tilst-skole-svoemmehal,visitor.note.409,Tilst Skole Svømmehal · Retire an obsolete or duplicate visitor note,scripts/nordic-visitor-copy.mjs
+4186,visit-copy-dk-413,dk-toender-svoemmehal,visitor.note.413,Tønder Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4187,visit-copy-dk-414,dk-toender-svoemmehal,visitor.note.414,Tønder Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4188,visit-copy-dk-415,dk-toender-svoemmehal,visitor.note.415,Tønder Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4189,visit-copy-dk-416,dk-toender-svoemmehal,visitor.note.416,Tønder Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4190,visit-copy-dk-421,dk-ulfborg-svoemmehal,visitor.note.421,Ulfborg Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4191,visit-copy-dk-422,dk-ulfborg-svoemmehal,visitor.note.422,Ulfborg Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4192,visit-copy-dk-443,dk-vildbjerg-sports-og-kulturcenter,visitor.note.443,Vildbjerg Sports- og Kulturcenter · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4193,visit-copy-dk-444,dk-vildbjerg-sports-og-kulturcenter,visitor.note.444,Vildbjerg Sports- og Kulturcenter · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4194,visit-copy-dk-446,dk-vinderup-svoemmehal,visitor.note.446,Vinderup Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4195,visit-copy-dk-450,dk-vorbasse-svoemmehal,visitor.note.450,Vorbasse Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4196,visit-copy-dk-451,dk-vorbasse-svoemmehal,visitor.note.451,Vorbasse Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4197,visit-copy-dk-365,dk-sportium-svoemmehal,visitor.note.365,Sportium Svømmehal · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4198,visit-copy-fi-537,fi-pereensaaren-sauna-pirkkala,visitor.note.537,Pereensaaren sauna · Retire an obsolete or duplicate visitor note,scripts/nordic-visitor-copy.mjs
+4199,visit-copy-fi-545,fi-halkoniemen-sauna-nokia,visitor.note.545,Halkoniemen sauna · Retire an obsolete or duplicate visitor note,scripts/nordic-visitor-copy.mjs
+4200,visit-copy-fi-592,fi-rusutjarven-talviuintipaikka-tuusula,visitor.note.592,Rusutjärven talviuintipaikka · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4201,visit-copy-fi-593,fi-lamminjarven-talviuintipaikka-kirkkonummi,visitor.note.593,Lamminjärven talviuintipaikka · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4202,visit-copy-fi-594,fi-syvajarven-talviuintipaikka-kirkkonummi,visitor.note.594,Syväjärven talviuintipaikka · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4203,visit-copy-fi-595,fi-veikkolan-kylasauna-kirkkonummi,visitor.note.595,Veikkolan Kyläsauna · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4204,visit-copy-fi-596,fi-merry-camping-avantosauna-merikarvia,visitor.note.596,Merry Camping avantosauna · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4205,visit-copy-fi-597,fi-valkjarven-talviuinti-hausjarvi,visitor.note.597,Valkjärven talviuinti · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4206,visit-copy-fi-598,fi-ykslammin-talviuimapaikka-hausjarvi,visitor.note.598,Ykslammin talviuimapaikka · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4207,visit-copy-fi-599,fi-veteraanimajan-sauna-iitti,visitor.note.599,Veteraanimajan sauna · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4208,visit-copy-fi-600,fi-rantasaunan-talviuintipaikka-hollola,visitor.note.600,Rantasaunan talviuintipaikka · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4209,visit-copy-fi-601,fi-ohrasaaren-sauna-sysma,visitor.note.601,Ohrasaaren sauna · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4210,visit-copy-fi-602,fi-strandis-talviuintisauna-luoto,visitor.note.602,Strandis talviuintisauna · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4211,visit-copy-fi-603,fi-hellnas-marina-sauna-voyri,visitor.note.603,Hellnäs Marina sauna · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4212,visit-copy-fi-604,fi-kirikeskuksen-avantosauna-posio,visitor.note.604,Kirikeskuksen avantosauna · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4213,visit-copy-fi-605,fi-ritavalkean-talviuintipaikka-pello,visitor.note.605,Ritavalkean talviuintipaikka · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4214,visit-copy-fi-606,fi-satamakonttorin-sauna-kemi,visitor.note.606,Satamakonttorin sauna · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4215,visit-copy-fi-607,fi-saunakeskus-lempea-sulkava,visitor.note.607,Saunakeskus Lempeä · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4216,visit-copy-fi-608,fi-tuusniemen-uimalan-avantosauna,visitor.note.608,Tuusniemen uimalan avantosauna · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4217,visit-copy-fi-41,fi-hervannan-uimahalli,visitor.note.41,Hervannan uimahalli · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4218,visit-copy-fi-370,fi-ulvilan-uimahalli,visitor.note.370,Ulvilan uimahalli · Retire an obsolete or duplicate visitor note,scripts/nordic-visitor-copy.mjs
+4219,visit-copy-is-284,is-neslaug,visitor.note.284,Neslaug · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4220,visit-copy-is-285,is-neslaug,visitor.note.285,Neslaug · Retire an obsolete or duplicate visitor note,scripts/nordic-visitor-copy.mjs
+4221,visit-copy-is-415,is-sundholl-isafjardar,visitor.note.415,Sundhöll Ísafjarðar · Retire an obsolete or duplicate visitor note,scripts/nordic-visitor-copy.mjs
+4222,visit-copy-is-46,is-bylta,visitor.note.46,Bylta Bíldudal · Retire an obsolete or duplicate visitor note,scripts/nordic-visitor-copy.mjs
+4223,visit-copy-is-293,is-pollurinn,visitor.note.293,Pollurinn við Tálknafjörð · Retire an obsolete or duplicate visitor note,scripts/nordic-visitor-copy.mjs
+4224,visit-copy-is-334,is-salalaug,visitor.note.334,Salalaug · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4225,visit-copy-is-336,is-salalaug,visitor.note.336,Salalaug · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4226,visit-copy-is-488,is-sundlaug-kopavogs,visitor.note.488,Kópavogslaug · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4227,visit-copy-is-490,is-sundlaug-kopavogs,visitor.note.490,Kópavogslaug · Retire an obsolete or duplicate visitor note,scripts/nordic-visitor-copy.mjs
+4228,visit-copy-is-513,is-sundlaug-patreksfjardar,visitor.note.513,Sundlaug Patreksfjarðar · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4229,visit-copy-is-516,is-sundlaug-patreksfjardar,visitor.note.516,Sundlaug Patreksfjarðar · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4230,visit-copy-is-521,is-sundlaug-sandgerdis,visitor.note.521,Sundlaug Sandgerðis · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4231,visit-copy-is-522,is-sundlaug-sandgerdis,visitor.note.522,Sundlaug Sandgerðis · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4232,visit-copy-is-523,is-sundlaug-sandgerdis,visitor.note.523,Sundlaug Sandgerðis · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4233,visit-copy-is-524,is-sundlaug-sandgerdis,visitor.note.524,Sundlaug Sandgerðis · Retire an obsolete or duplicate visitor note,scripts/nordic-visitor-copy.mjs
+4234,visit-copy-is-621,is-sundlaugin-gardi,visitor.note.621,Sundlaugin Garði · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs
+4235,visit-copy-is-623,is-sundlaugin-gardi,visitor.note.623,Sundlaugin Garði · Local visitor guidance instead of a mislabelled or internal note,scripts/nordic-visitor-copy.mjs

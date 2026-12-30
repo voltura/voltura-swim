@@ -1,3 +1,4 @@
+import { retireDanishBoardClaim } from "./danish-diving-reviews.mjs";
 import { load } from "cheerio";
 
 const root = "https://vigirbyenpuls.dk/svoemmehaller/";
@@ -41,8 +42,7 @@ const entries = new Map([
       ["Børnebassin", "leisure", 12.5, /12,5 m, dybde 0,90 meter, vandtemperatur (\d{2}) grader/u],
       ["Springbassin", "diving", undefined, /Rundt bassin med en diameter på 12 m, dybde 4,20 m, vandtemperatur (\d{2}) grader/u],
     ],
-    amenities: { sauna: /sauna i både herre- og dameomklædningen/u,
-      divingTower: /I springbassinet er der tre vipper på henholdsvis 1, 3, og 5 meter/u },
+    amenities: { sauna: /sauna i både herre- og dameomklædningen/u },
   }],
 ]);
 
@@ -84,6 +84,7 @@ export function applyAarhusPoolFilters(entry, section, html, checkedAt) {
   const federation = section.pools.find(pool => pool.kind === "lap")?.lanesSource;
   if (canUpdate(prior) || prior?.url === federation?.url && federation?.url.startsWith("https://svomning.dk/haller/haller_info.php?") &&
       Date.parse(prior.checkedAt) <= Date.parse(checkedAt)) section.sources.poolMeasurements = source;
+  retireDanishBoardClaim(section, source, text);
   for (const [key, pattern] of Object.entries(entry.amenities)) {
     const previous = section.amenities[key];
     if (previous?.available !== false && canUpdate(previous?.source) && pattern.test(text)) {

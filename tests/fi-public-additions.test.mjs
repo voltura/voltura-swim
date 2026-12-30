@@ -135,6 +135,15 @@ test("Eura emits each dated exception once per kind, not once per programme",()=
   assert.ok(result.exceptions.filter(e=>!e.unconfirmed)
     .every(e=>e.intervals.length===0));
   assert.ok(route.ownsPrevious({...result,sources:{hours:source}},result,new Date(checkedAt)));
+  const later={url:route.url,checkedAt:"2026-12-30T06:00:00.000Z"};
+  const current=html.replace("24.-26.12.2026, ","");
+  const revised=route.parse(current,later,route.id);
+  assert.ok(route.ownsPrevious({...result,sources:{hours:source}},revised,new Date(later.checkedAt)));
+  assert.equal(revised.exceptions.length,6);
+  assert.ok(revised.hours.every(g=>g.validFrom==="2026-12-30"));
+  assert.ok(revised.exceptions.every(row=>row.from>="2026-12-30"));
+  assert.throws(()=>route.parse(current.replace("6.1.2027","7.1.2027"),later,route.id));
+  assert.throws(()=>route.parse(current,source,route.id));
   assert.throws(()=>route.parse(html.replace("24.-26.12.2026","24.-27.12.2026"),source,route.id),/review/);
 });
 

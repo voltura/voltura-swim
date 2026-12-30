@@ -2,6 +2,8 @@ import { skellefteaDaySpa } from "./vana-skelleftea-day-spa.mjs";
 import { borlangeDaySpa } from "./vana-borlange-day-spa.mjs";
 import { kirunaDaySpa } from "./vana-kiruna-day-spa.mjs";
 import { normal, parseWeek } from "./stockholm.mjs";
+import { shownBookVisitNode } from "./swedish-day-pass-hours.mjs";
+import { spaEdition } from "./swedish-spa-editions.mjs";
 import { addDays, holidayDates, weekday } from "../src/availability.ts";
 import { bookingHidden, weekdays, minutes, clockRanges, dateOf, lines, heading, addOverride, publicHolidays, emptyWeek, makeGroup, poolHoursWithin, fullClock, isoWeekStart, eslovClock } from "./swedish-timetable.mjs";
 
@@ -126,7 +128,8 @@ function hasKostaFullDayBooking($, venue, source, channel) {
     !oneText($, "main h1", "Dagspa i Småland på " + kostaName)) return false;
   const onlineBooking = $("main a[href]").filter((_, node) => normal($(node).text()) === "Boka dagsspa online");
   if (onlineBooking.length !== 1 || onlineBooking.attr("href") !== kostaBookingChannel ||
-    !oneText(channel, "title", "Boka servicetjänster – " + kostaName)) return false;
+    !["Boka servicetjänster", "Upplevelse utan övernattning"].some(name =>
+      oneText(channel, "title", name + " – " + kostaName))) return false;
   const canonical = channel("link[rel=canonical]");
   if (canonical.length && (canonical.length !== 1 || canonical.attr("href") !== kostaBookingChannel)) return false;
   const businesses = channel("script[type='application/ld+json']").toArray().flatMap(node => {
@@ -137,24 +140,11 @@ function hasKostaFullDayBooking($, venue, source, channel) {
   });
   if (businesses.length !== 1 || businesses[0].name !== kostaName ||
     businesses[0].url !== "https://online.bookvisit.com/extras") return false;
-  // BookVisit streams the published list in a React segment. Accept an identified segment only if the page
-  // contains its matching template and the exact reveal instruction. No JavaScript is executed.
-  const shown = link => {
-    if (link.closest("[aria-hidden=true i],script,template,noscript,[style*='display:none' i],[style*='display: none' i]").length) return false;
-    const hidden = link.closest("[hidden]");
-    if (!hidden.length) return true;
-    const id = hidden.attr("id");
-    const segment = id?.match(/^S:(\d+)$/u)?.[1];
-    return Boolean(segment && hidden.parents("[hidden]").length === 0 && channel("template[id]").toArray()
-      .filter(node => channel(node).attr("id") === "B:" + segment).length === 1 &&
-      channel("script").toArray().some(node => channel(node).text().trim() ===
-        '$RC("B:' + segment + '","S:' + segment + '")'));
-  };
-  const offer = channel('main#outer_div [role=listitem] a[href]').filter((_, node) => {
+  const offer = channel('main#outer_div [role=listitem] a[href], main div#outer_div #main_content_container [role=list] [role=listitem] a[href]').filter((_, node) => {
     const link = channel(node);
     const title = link.find("h2,h3,h4");
     return title.length === 1 && normal(title.text()) === "Dagspa heldag" &&
-      shown(link);
+      shownBookVisitNode(channel, link, true);
   });
   const href = offer.attr("href");
   return offer.length === 1 && URL.canParse(href, kostaBookingChannel) &&
@@ -184,6 +174,8 @@ export function removeObsoleteMartenslundHours(fallback) {
 }
 
 function parseSpaDayHours($, venue, source, today, accessPage) {
+  const edition = spaEdition($, venue, source, today, accessPage);
+  if (edition) return edition;
   if (venue.id === "kosta-boda-art-hotel-spa" && venue.spaDayHours.publicBooking &&
     !hasKostaFullDayBooking($, venue, source, accessPage)) {
     throw new Error("Missing Kosta Boda full-day public booking offer");
@@ -447,7 +439,17 @@ function parseVanaSpa($, venue, source, today, _supportingPage, previousSection)
       const prior = previousSection?.sources?.hours?.url === source.url &&
         previousSection.exceptions.some(item => item.from === rule.from && item.to === rule.to &&
           item.kind === group.kind && item.label === group.label && Array.isArray(item.intervals));
-      if (prior) throw new Error("Missing previously confirmed Vana Spa exception for " + venue.name + " on " + rule.from);
+      // In the corrected Eskilstuna notice the previously isolated 31/1
+      // window is explicitly published as 31/12. Retire that particular
+      // January claim only on a complete replacement notice. Keep the
+      // disputed January date unknown until it is independently confirmed.
+      const corrected = venue.id === "vana-spa-eskilstuna" && rule.from === "2027-01-31" &&
+        previousSection?.exceptions.some(item => item.from === rule.from &&
+          item.intervals?.length === 1 && item.intervals[0].start === 540 && item.intervals[0].end === 1290) &&
+        lines($, $("main #spaSectionFour p:contains('Avvikande öppettider')").filter((_, node) =>
+          !$(node).closest(bookingHidden).length).clone().find(bookingHidden).remove().end()).join("|") ===
+          "Avvikande öppettider|23/12: 09.00-19.00|24/12: 09.00-14.00|25/12: 11.30-21.30|31/12: 09.00-21.30|1/1: Stängt";
+      if (prior && !corrected) throw new Error("Missing previously confirmed Vana Spa exception for " + venue.name + " on " + rule.from);
       exceptions.push({ from: rule.from, to: rule.to, label: group.label, kind: group.kind, unconfirmed: true });
       continue;
     }

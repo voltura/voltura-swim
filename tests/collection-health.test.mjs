@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { collectionHealth, marketClock } from "../scripts/collection-health.mjs";
 import { history, storeRun } from "../scripts/collection-history.mjs";
 import { proposeCursor, readCursor, resumeCursor } from "../scripts/refresh-cursor.mjs";
+import { sectionAmenity, facilityAmenity } from "../src/model.ts";
 import { marketCountLoader } from "../src/market-count-loader.ts";
 import fixture from "./fixtures/booking-parity.json" with { type: "json" };
 
@@ -181,4 +182,97 @@ test("maintenance window uses the final programme or an earlier source review", 
   assert.equal(check(["2026-12-10"]),undefined);
   assert.equal(check(["2027-01-10"]).date,"2027-01-10");
   assert.deepEqual(check(["2027-05-01"],"2027-01-02"),{date:"2027-01-02",reason:"Source review"});
+});
+
+test("coverage uses current facility programmes only when they identify a single section", async () => {
+  const cat = structuredClone(sample);
+  const f = cat.facilities[0];
+  const evidence = {url:"https://example.org/baby", checkedAt:fixture.now, validTo:"2026-12-11"};
+  f.babysim = evidence;
+  f.classes = {date:"2026-12-11", sessions:[{name:"Aqua",start:780,end:810}],source:{url:"https://example.org/classes",checkedAt:fixture.now}};
+  const report = await collectionHealth(cat, now);
+  const record = report.registry[0].evidence;
+  assert.equal(record.babysim.url, evidence.url);
+  assert.equal(record.babysim.checkedAt, fixture.now);
+  assert.equal(record.classes.url, f.classes.source.url);
+  for (const key of ["babysim","classes"]) {
+    assert.equal(record[key].available, true);
+    assert.equal(report.summary.filters[key].yes, 1);
+    assert.ok(!report.queue.some(t => t.field === key));
+    assert.equal((await collectionHealth(cat, new Date("2026-12-12T00:01Z"))).summary.filters[key].unknown, 1);
+  }
+  f.sections.push({...structuredClone(f.sections[0]),id:"other"});
+  const multi = await collectionHealth(cat, now);
+  for (const key of ["babysim","classes"]) assert.equal(multi.summary.filters[key].unknown, 2);
+});
+
+test("filter evidence and change counts agree on derived answers, including a diving tower pool", async () => {
+  const cat = structuredClone(sample);
+  const f = cat.facilities[0], s = f.sections[0];
+  f.babysim = {url:"https://example.org/baby",checkedAt:fixture.now};
+  s.pools.push({name:"Hopptornsbassängen"});
+  s.sources.facts = {url:"https://example.org/pools",checkedAt:fixture.now};
+  s.amenities.sauna = { available:true };
+  s.notices.push({text:"Temporary closure",from:"2026-12-11",to:"2026-12-11",unavailableAmenities:["sauna"]});
+  const same = await collectionHealth(cat, now, cat);
+  assert.equal(same.registry[0].evidence.divingTower.url, s.sources.facts.url);
+  assert.equal(same.summary.filters.sauna.yes, 1);
+  const added = await collectionHealth(cat, now, sample);
+  const removed = await collectionHealth(sample, now, cat);
+  for (const key of ["divingTower","babysim"]) {
+    assert.equal(same.summary.filters[key].yes, 1);
+    assert.equal(same.summary.filters[key].gained, 0);
+    assert.equal(added.summary.filters[key].gained, 1);
+    assert.equal(removed.summary.filters[key].lost, 1);
+  }
+  s.amenities.divingTower = {available:false};
+  assert.equal((await collectionHealth(cat, now)).summary.filters.divingTower.no, 1);
+});
+
+test("spa and accessibility coverage keep their actual sources without borrowing a timestamp", async () => {
+  const cat = structuredClone(sample), s = cat.facilities[0].sections[0];
+  s.spaSource = "https://example.org/spa";
+  s.amenities.accessible = { available:true };
+  s.sources.accessibility = { url:"https://example.org/access", checkedAt:fixture.now };
+  s.sources.amenities = { url:"https://example.org/amenities", checkedAt:fixture.now };
+  const entry = (await collectionHealth(cat, now)).registry[0].evidence;
+  assert.equal(entry.spa.url,s.spaSource);
+  assert.equal(entry.spa.checkedAt, undefined);
+  assert.equal(entry.accessible.url,s.sources.accessibility.url);
+  assert.equal(entry.accessible.checkedAt,fixture.now);
+});
+
+test("admission evidence distinguishes stored prices from ones visible to visitors", async () => {
+  const draft = structuredClone(sample);
+  const section = draft.facilities[0].sections[0];
+  const offer = (path, age) => ({ url: "https://example.org/" + path,
+    title: "Day ticket", prices: ["Adult 10 €"], terms: [], checkedAt: new Date(+now - age).toISOString() });
+  const day = 86_400_000;
+  section.admission = [offer("stale", day + 1), offer("future", -1)];
+  const stale = await collectionHealth(draft, now);
+  const admission = stale.registry[0].evidence.admission;
+  assert.equal(admission.known, true);
+  assert.equal(admission.visible, false);
+  assert.deepEqual(stale.queue.filter(q => q.field === "admission").map(q => [q.action,q.url]),
+    [["stale-evidence","https://example.org/stale"]]);
+  section.admission.push(offer("valid", day));
+  const recent = await collectionHealth(draft, now);
+  assert.equal(recent.registry[0].evidence.admission.visible, true);
+  assert.equal(recent.registry[0].evidence.admission.url, "https://example.org/valid");
+  assert.equal(recent.queue.some(q => q.field === "admission"), false);
+  section.admission = [{ ...offer("conditions", 0), prices: [], terms: ["Call to book"] }];
+  const terms = await collectionHealth(draft, now);
+  assert.deepEqual(terms.queue.filter(q => q.field === "admission").map(q => q.action), ["research"]);
+});
+
+test("dated section activities expire after the last local day, even for cached catalogues", async () => {
+  const cat = structuredClone(sample);
+  const f = cat.facilities[0], s = f.sections[0];
+  const source = {url:"https://example.org/courses",checkedAt:fixture.now};
+  s.amenities.babysim = {available:true,source,validTo:"2026-12-11"};
+  assert.equal(facilityAmenity(f,"babysim","2026-12-11").available, true);
+  assert.equal(sectionAmenity(s,"babysim","2026-12-12").available, null);
+  assert.equal(facilityAmenity(f,"babysim","2026-12-12").available, null);
+  assert.equal((await collectionHealth(cat,new Date("2026-12-11T22:59Z"))).summary.filters.babysim.yes, 1);
+  assert.equal((await collectionHealth(cat,new Date("2026-12-11T23:00Z"))).summary.filters.babysim.unknown, 1);
 });

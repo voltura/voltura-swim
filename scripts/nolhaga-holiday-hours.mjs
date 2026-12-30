@@ -37,7 +37,14 @@ function scopedWindows(rows) {
   };
   let passEntry, countedPass = 0, requiresBooking = 0, bookingTerms = 0;
   let minAge;
+  let classList = false;
   for (const row of rows) {
+    if (/^Träningspass i kombibassängen Färgen:$/iu.test(row)) {
+      classList = true;
+      continue;
+    }
+    if (classList && /^kl[.] [\d.:]+[-–][\d.:]+ (?:Vattenträning med\/utan instruktör \(se bokning\)|Hydrohex)[.]?$/iu.test(row)) continue;
+    classList = false;
     if (/^Motionssim och egen träning från 5 år$/iu.test(row)) minAge = "Från 5 år";
     if (/^Vattenpolo:|^Upplevelsebad/iu.test(row)) minAge = undefined;
     if (bookedRow.test(row)) bookingTerms++;
@@ -107,11 +114,17 @@ export function nolhagaChristmas($, source, today, hours, prior) {
       continue;
     }
     const day = (month.toLowerCase() === "dec" ? "2026-12-" : "2027-01-") + date.padStart(2, "0");
-    if (day !== addDays(first, dates.length) || day > last || weekdays[weekday(day)] !== name.toLowerCase()) {
+    if (day !== addDays(first, dates.length) || day > "2027-01-10" || weekdays[weekday(day)] !== name.toLowerCase()) {
       throw Error("Invalid Nolhaga holiday dates or weekday");
     }
     current = { day, rows: [] };
     dates.push(current);
+  }
+  // Alingsås added two headings pointing back to regular weekend hours.
+  const ordinaryWeekend = dates.splice(19);
+  if (ordinaryWeekend.length && (ordinaryWeekend.length !== 2 || ordinaryWeekend.some(({ rows }) =>
+    rows.length !== 1 || rows[0] !== "Öppet som vanligt, se ordinarie öppettider"))) {
+    throw Error("Unconfirmed Nolhaga weekend timetable");
   }
   if (dates.length !== 19 || dates.at(-1)?.day !== last) throw Error("Incomplete 19-date Nolhaga holiday timetable");
   const overrides = [];

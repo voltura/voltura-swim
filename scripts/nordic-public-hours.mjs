@@ -32,6 +32,39 @@ const bergenHalls = {
 };
 export const isBergenPool = id => Object.hasOwn(bergenHalls, id);
 
+// Bergen lists the winter break in a separate accordion shared by all five
+// pools. Each return date belongs to its own heading, not to the next venue.
+const bergenBreaks = {
+  "no-garnes": [29, 8, "10.00–14.00", "19. desember: Kl. 10.00–14.00"],
+  "no-ortun": [22, 1, "09.00–14.30", "21. desember: Kl. 14.30–17.30"],
+  "no-slatthaughallen": [23, 1, "10.00–14.30", "22. desember: Kl. 18.00–21.30"],
+  "no-stemmemyren-svommehall": [23, 5, "08.30–13.00"],
+  "no-astveit-svommehall": [21, 4, "10.00–14.30"],
+};
+function bergenWinterBreak($, id, today) {
+  const holidayTitle = "Åpningstider jul og nyttår";
+  const block = $("h2").filter((_, node) => text($(node).text()) === holidayTitle).closest(".accordion__item");
+  if (block.length === 0 && today <= "2026-12-22") return { until: "2026-12-22", exceptions: [] };
+  const names = block.find("h3").filter((_, node) =>
+    text($(node).text()).replace(" – ", " - ") === bergenHalls[id] + " - " + holidayTitle);
+  const items = names.next("ul").children("li").toArray().map(node => text($(node).text()));
+  const [dec, jan, opening, preceding] = bergenBreaks[id];
+  const expected = [
+    ...(preceding ? [preceding] : []),
+    dec + ". desember–" + jan + ". januar: Stengt",
+    "Fra " + (jan + 1) + ". januar: Kl. " + opening + " (ordinære åpningstider)",
+  ];
+  if (block.length !== 1 || names.length !== 1 || items.join("\n") !== expected.join("\n")) {
+    throw new Error("Bergen holiday or next season timetable requires review");
+  }
+  const exceptions = [{ from: "2026-12-" + dec, to: "2027-01-0" + jan, kind: "swim", intervals: [] }];
+  // Garnes jumps from the 19th to the 29th. Åstveit lists a Tuesday
+  // reopening time which contradicts its own ordinary Tuesday evening.
+  if (id === "no-garnes") exceptions.push({ from: "2026-12-26", to: "2026-12-26", kind: "swim", unconfirmed: true });
+  if (id === "no-astveit-svommehall") exceptions.push({ from: "2027-01-05", to: "2027-01-05", kind: "swim", unconfirmed: true });
+  return { until: "2027-01-31", exceptions };
+}
+
 export function parseBergenPool(html, source, id) {
   const $ = load(html);
   $("br").replaceWith("\n");
@@ -44,8 +77,8 @@ export function parseBergenPool(html, source, id) {
   }
   const day = dateIn(source, "Europe/Oslo");
   const from = "2026-12-07";
-  const until = "2026-12-22";
-  if (day < from || day > until) throw new Error("Bergen holiday or next season timetable requires review");
+  if (day < from || day > "2027-01-31") throw new Error("Bergen holiday or next season timetable requires review");
+  const { until, exceptions } = bergenWinterBreak($, id, day);
   const weekFor = (lines, expected) => {
     const result = Array.from({ length: 7 }, () => []);
     const matchDays = /^(?:åpent\s+|åpningstid for badegjester:\s*)?(mandag|tirsdag|onsdag|torsdag|fredag|lørdag(?:er)?|søndag)(?: og (mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag))?\s*:?\s*klokken\s+/iu;
@@ -70,7 +103,7 @@ export function parseBergenPool(html, source, id) {
     if (alerts.some(line => !/^Torsdag 17\. desember starter publikumsbadingen i Slåtthaughallen kl\. 19\.00 i stedet for kl\. 18\.00\.$/u.test(line))) {
       throw new Error("New Bergen exception requires review");
     }
-    const exceptions = alerts.length ? [{ from: "2026-12-17", to: "2026-12-17", kind: "swim", floor: 1140 }] : [];
+    if (alerts.length) exceptions.push({ from: "2026-12-17", to: "2026-12-17", kind: "swim", floor: 1140 });
     return { hours: [timetable("Publikumsbading", "swim", weekFor(rows, [1, 3, 5, 6]), from, until, source)], exceptions };
   }
   if (id === "no-ortun") {
@@ -80,10 +113,10 @@ export function parseBergenPool(html, source, id) {
     return { hours: [
       timetable("Treningsbasseng", "swim", weekFor(rows.slice(training + 1, teaching), [2, 5, 6]), from, until, source, { poolLength: 25, poolKind: "lap" }),
       timetable("Opplæringsbasseng", "swim", weekFor(rows.slice(teaching + 1), [0, 5, 6]), from, until, source, { poolLength: 16.75, poolKind: "teaching" }),
-    ], exceptions: [] };
+    ], exceptions };
   }
   const expected = id === "no-garnes" ? [5] : id === "no-stemmemyren-svommehall" ? [2] : [1, 3, 5, 6];
-  return { hours: [timetable("Publikumsbading", "swim", weekFor(rows, expected), from, until, source)], exceptions: [] };
+  return { hours: [timetable("Publikumsbading", "swim", weekFor(rows, expected), from, until, source)], exceptions };
 }
 
 const stavangerPaths = {
@@ -113,7 +146,22 @@ export function parseStavangerPool(html, source, id) {
   if (!/30 minutter før (?:hallen stenger|stengetid)/iu.test(mainText)) throw new Error("Stavanger pool exit rule needs review");
   const day = dateIn(source, "Europe/Oslo");
   const monday = dateAt(day, -weekday(day));
-  return weeks.flatMap((week, index) => {
+  // At the ISO week-53 rollover Stavanger published weeks 53, 2, 3.
+  // The latter IDs conflict with their "next week" labels. Only the active
+  // tab has unambiguous dates. Never move a week onto a different date.
+  const rollover = weeks.every((week, index) =>
+    $(week).attr("id") === "openinghours-week-" + [53, 2, 3][index] &&
+    $(week).attr("aria-label") === ["Denne uken", "Neste uke", "Om to uker"][index] &&
+    $(week).hasClass("active") === (index === 0));
+  const notes = [];
+  if (/Billetten er gyldig i 1,5 time, og alle må ut av bassenget/u.test(mainText)) {
+    notes.push("Billetten gjelder i 90 minutter.");
+  }
+  if (id === "no-kvernevik-svommehall" && text(block.find(".openinghours__after").text()).includes(
+    "På onsdager mellom klokken 17.00 - 20.00 og på torsdag morgen så er det organisert svømmetrening i deler av bassenget.")) {
+    notes.push("Deler av bassenget brukes til svømmetrening onsdager kl. 17–20 og torsdag morgen.");
+  }
+  return (rollover ? weeks.slice(0, 1) : weeks).flatMap((week, index) => {
     const from = dateAt(monday, index * 7);
     const thursday = dateAt(from, 3);
     const weekYear = thursday.slice(0, 4);
@@ -135,7 +183,7 @@ export function parseStavangerPool(html, source, id) {
     const deadlines = offset => regular.map(slots => slots.map(({ start, end }) => ({ start, end: end - offset })).filter(slot => slot.start < slot.end));
     const to = dateAt(from, 6);
     return [
-      timetable("Publikumsbading", "swim", deadlines(30), from, to, source),
+      timetable("Publikumsbading", "swim", deadlines(30), from, to, source, { notes }),
       timetable("Siste innslipp", "entry", deadlines(60), from, to, source),
       ...(id === "no-stavanger-svommehall" && /I helgene sperres bassenget på midten/u.test(mainText)
         ? [timetable("25 m banesvømming", "swim", deadlines(30).map((slots, index) => index < 5 ? slots : []),

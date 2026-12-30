@@ -270,8 +270,9 @@ test("Skanderborg confirms each facility independently and keeps the original pr
   for (const key of ["divingTower", "accessible", "hotTub"]) section.amenities[key] = { available: null };
   applyAmenityPage(page, section, html, checkedAt);
   applyAmenityPage(page, section, html, "2026-12-12T13:06:00.000Z");
-  for (const key of ["divingTower", "accessible"])
-    assert.deepEqual(section.amenities[key], { available: true, source: { url, checkedAt } });
+  assert.deepEqual(section.amenities.accessible, { available: true, source: { url, checkedAt } });
+  // Two springboards do not establish that the venue also has a tower.
+  assert.deepEqual(section.amenities.divingTower, { available: null });
   assert.deepEqual(section.amenities.hotTub, { available: null });
 });
 

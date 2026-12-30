@@ -141,12 +141,15 @@ function parseOsthammar(venue, page, bulletin, today, edition) {
       if (!date || rows.has(date)) fail(edition.label);
       rows.set(date, lines(page, page(value)));
     }
-    completeDates(rows, edition.first, edition.last, edition.label);
+    // Östhammar removes elapsed days from both copies each morning.
+    // Only the leading archive may disappear. Every date from today
+    // through the end of the bulletin must still be present.
+    completeDates(rows, today > edition.first ? today : edition.first, edition.last, edition.label);
     return rows;
   };
   const maps = tables.map(readRows);
   const rows = maps[0];
-  if (maps[1] && [...rows].some(([date, data]) => JSON.stringify(data) !== JSON.stringify(maps[1].get(date)))) fail(edition.label);
+  if (maps[1] && (maps[1].size !== rows.size || [...rows].some(([date, data]) => JSON.stringify(data) !== JSON.stringify(maps[1].get(date))))) fail(edition.label);
   const result = new Map();
   for (const [date, events] of rows) {
     const row = { lap: [], teaching: [], general: [], closed: events.length === 1 && events[0] === "Stängt" };

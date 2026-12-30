@@ -8,7 +8,7 @@ export const maserhallenRelaxHolidayUrl = regular + "/oppettider-under-lov-i-bor
 const title = "Relax: jullov och helgdagar";
 const dayNames = ["måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag", "söndag"];
 const namedDays = new Map([["julafton","12-24"],["annandag jul","12-26"],["nyårsafton","12-31"],
-  ["nårsaftonafton","12-31"],["trettondedag jul","01-06"],["juldagen","12-25"],["nyårsdagen","01-01"]]);
+  ["nårsaftonafton","12-31"],["trettondagsafton","01-05"],["trettondedag jul","01-06"],["juldagen","12-25"],["nyårsdagen","01-01"]]);
 
 function identity(page, url) {
   const canonical = page("link[rel=canonical]").attr("href");
@@ -26,6 +26,12 @@ export function parseMaserhallenRelaxHoliday(html, today) {
   const rows = new Map();
   for (const line of lines) {
     const row = /^(\d{1,2})\/(12|1)\s+([\p{L} ]+?)\s*:?\s+((?:\d{1,2}[.:]\d\d|stängt).*)$/iu.exec(line);
+    // The shortened edition omits the weekday on the first closure only.
+    // The remaining named weekdays still establish the year on both sides.
+    if (!rows.size && line === "29/12 STÄNGT") {
+      rows.set("12-29", { ordinary: -1, windows: [] });
+      continue;
+    }
     if (!row) throw new Error("Unreadable Maserhallen Relax holiday row");
     const [, day, month, raw, hours] = row;
     const label = raw.toLowerCase(), suffix = (month === "12" ? "12-" : "01-") + day.padStart(2, "0");

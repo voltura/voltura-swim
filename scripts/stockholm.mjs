@@ -798,7 +798,7 @@ export async function refreshStockholmFacilityAmenities(section, previous, fetch
   }
 }
 
-export function parsePools(entries) {
+export function parsePools(entries, source) {
   const numbers = { två: 2, tre: 3, fyra: 4, fem: 5 };
   return entries.flatMap(text => {
     if (/bubbelpool|bubbelbad|plaskdamm/iu.test(text) && !/plaskdamm/iu.test(text)) return [];
@@ -809,12 +809,21 @@ export function parsePools(entries) {
     const length = text.match(/(?<![\d.,x×])(\d{1,2})\s*(?:[-–]\s*meters?\s*bassäng|meter lång|m(?:eters)?\b)/iu)
       ?? name.match(/(?<![\d.,])(\d{1,2})\s+meter$/iu);
     const temperature = text.match(/(?<![\d.,])(\d{2})(?:\s*[-–]\s*(\d{2}))?\s*(?:°\s*C|grader)/iu);
+    const low = Number(temperature?.[1]), high = Number(temperature?.[2] ?? temperature?.[1]);
+    // Only the city's pool-specific inventory can date a reading. Other callers
+    // also use parsePools for fragments of free-form facility descriptions.
+    const reading = source && text.match(/(?:\b(?:vatten)?temperatur(?: på)?|meter djup,)\s+(cirka )?(\d{2})(?:\s*[-–]\s*(\d{2}))?\s+grader(?: \(\d{2} grader på torsdagar\))?\.?$/iu);
+    const verified = reading && Number(reading[2]) === low && Number(reading[3] ?? reading[2]) === high &&
+      !/bastu|lufttemperatur|tidigare|normalt inte/iu.test(text);
+    const water = low > 0 && low <= high && high <= 45
+      ? { ...(verified && reading[1] && low === high ? { temperatureApproximate: low } : { temperature: [low, high] }),
+        ...(verified && { temperatureSource: source }) } : {};
     const lanes = text.match(/\b(\d+)\s+simbanor\b/iu);
     const quantity = numbers[text.toLowerCase().split(" ")[0]];
     const kind = /undervisning|terapi|varm(?:vatten|bassäng)/iu.test(name) ? "teaching" : /hopp/iu.test(name) ? "diving"
       : /äventyr|barn|lek|plask/iu.test(name) ? "leisure" : "lap";
     return [{ name, kind, ...(quantity ? { quantity } : {}), ...(length ? { length: Number(length[1]) } : {}),
-      ...(temperature ? { temperature: [Number(temperature[1]), Number(temperature[2] ?? temperature[1])] } : {}),
+      ...water,
       ...(lanes ? { lanes: Number(lanes[1]) } : {}) }];
   });
 }
@@ -1071,9 +1080,12 @@ export function parseSection(html, item, checkedAt, extras = {}) {
     }
     return [];
   })];
-  const facts = main.find("h2").filter((_index, element) => normal($(element).text()) === "Fakta om anläggningen").first()
-    .nextUntil("h2").toArray().flatMap(element => element.name === "ul"
-      ? $(element).children("li").toArray().map(node => normal($(node).text())) : lines($, element));
+  const inventory = main.find("h2").filter((_index, element) => normal($(element).text()) === "Fakta om anläggningen").first();
+  const hiddenFacts = "[hidden],[aria-hidden=true i],[inert],template,noscript";
+  const visible = inventory.nextUntil("h2").not(hiddenFacts).clone();
+  visible.find(hiddenFacts).remove();
+  const facts = visible.toArray().flatMap(element => element.name === "ul"
+    ? $(element).children("li").toArray().map(node => normal($(node).text())) : lines($, element));
   const detail = extras.poolsHtml ? load(extras.poolsHtml) : null;
   const poolSections = detail ? detail("main h2").toArray().flatMap(element => {
     const title = normal(detail(element).text());
@@ -1081,7 +1093,10 @@ export function parseSection(html, item, checkedAt, extras = {}) {
     return [{ title, contents: detail(element).nextUntil("h2") }];
   }) : [];
   const poolDetails = poolSections.map(({ title, contents }) => normal(title + ". " + contents.text()));
-  const pools = parsePools([...facts, ...poolDetails]);
+  const canonical = $("link[rel=canonical]");
+  const poolSource = canonical.length === 1 && canonical.attr("href") === item.url &&
+    item.url === city + "/trana-gymma-simma/" + item.id + "/" && !inventory.closest(hiddenFacts).length ? source : undefined;
+  const pools = [...parsePools(facts, poolSource), ...parsePools(poolDetails)];
   const whirlpoolSite = { "farsta-simhall": "Farsta simhall", "skarholmens-simhall": "Skärholmens simhall" }[item.id];
   if (whirlpoolSite && heading === whirlpoolSite && item.environment === "indoor" &&
       item.url === city + "/trana-gymma-simma/" + item.id + "/" &&

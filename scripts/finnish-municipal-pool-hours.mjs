@@ -28,6 +28,13 @@ const normalized = value => value.replace(/\u00ad/gu, "").replace(/\s+/gu, " ").
 const dateIn = (source, timeZone) => new Intl.DateTimeFormat("en-CA", { timeZone }).format(new Date(source.checkedAt));
 const asDate = (d, m, y) => `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
 
+// Municipal pages rolled their finished Christmas sections off the
+// front of the list. Only a complete, exact suffix is an acceptable
+// replacement after the rollover. Missing future dates still fail.
+const renewalStart = "2026-12-30";
+const hasRolledOver = source => dateIn(source, "Europe/Helsinki") >= renewalStart;
+const currentRows = (dates, rolled) => rolled ? dates.filter(date => date >= renewalStart) : dates;
+
 function assertEdition(source, until = editionUntil) {
   const today = dateIn(source, "Europe/Helsinki");
   if (today < editionStart || today > until) throw new Error("Finnish municipal timetable needs review for the next edition");
@@ -216,7 +223,9 @@ export function parseLahtiPool(html, source, id) {
   // Full Dec-May list pinned by exact date in page order, spring rows
   // included: a new February row (in-window now) or a moved spring
   // row throws instead of being skipped.
-  if (JSON.stringify(listed) !== JSON.stringify(lahtiListed[id])) {
+  const rolled = hasRolledOver(source) && listed[0] === "2026-12-31";
+  const first = rolled ? renewalStart : editionStart;
+  if (rolled && source.url !== lahtiPoolUrl(id) || JSON.stringify(listed) !== JSON.stringify(currentRows(lahtiListed[id], rolled))) {
     throw new Error(`Lahti exceptions changed for ${id}: ${listed.join(",")}`);
   }
   // No February date anywhere after the exceptions heading either —
@@ -233,17 +242,17 @@ export function parseLahtiPool(html, source, id) {
     "fi-nastolan-uimahalli": ["2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01", "2027-01-06"],
     "fi-saksalan-uimahalli": ["2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01", "2027-01-06"],
   }[id];
-  if (JSON.stringify([...dated.keys()].sort()) !== JSON.stringify(expected)) {
+  if (JSON.stringify([...dated.keys()].sort()) !== JSON.stringify(currentRows(expected, rolled))) {
     throw new Error(`Lahti exceptions changed for ${id}: ${[...dated.keys()].sort().join(",")}`);
   }
   return {
     hours: [
-      regularHours("Yleisöuinti", "swim", swimWeek, editionStart, until, source),
-      regularHours("Sisäänpääsy", "entry", entryWeek, editionStart, until, source),
+      regularHours("Yleisöuinti", "swim", swimWeek, first, until, source),
+      regularHours("Sisäänpääsy", "entry", entryWeek, first, until, source),
     ],
     exceptions: [
-      ...exceptionListForKind(dated, finHolidayDays, editionStart, until, "swim"),
-      ...exceptionListForKind(entryDated, finHolidayDays, editionStart, until, "entry"),
+      ...exceptionListForKind(dated, finHolidayDays, first, until, "swim"),
+      ...exceptionListForKind(entryDated, finHolidayDays, first, until, "entry"),
     ],
   };
 }
@@ -335,34 +344,47 @@ export function parseKuopioPool(html, source, id) {
   // 23.12 / 26.12 / 31.12 / 6.1 open with explicit times; 24-25.12 closed;
   // 1.1 closed. Weekday + label wording differs slightly per venue, so the
   // label part is matched loosely and the times strictly.
-  addOpen("2026-12-23", kuopioException(joined, openPattern("23", "12", "2026", "jouluaaton aatto"), "23.12"));
-  if (!rangeClosedPattern.test(joined)) throw new Error("Kuopio exception changed: 24-25.12");
-  addClosed("2026-12-24");
-  addClosed("2026-12-25");
-  addOpen("2026-12-26", kuopioException(joined, openPattern("26", "12", "2026", "tapaninpäivä"), "26.12"));
+  const rolled = hasRolledOver(source) && /Poikkeusaukioloajat:?\s+To 31\.12\.2026,/u.test(joined);
+  if (rolled) {
+    const start = lines.findIndex(line => /^Poikkeusaukioloajat:?$/u.test(line));
+    const lippumaki = id === "fi-lippumaen-uimahalli";
+    const dates = ["To 31.12.2026,", "Pe 1.1.2027,", "Ke 6.1.2027,"];
+    if (source.url !== kuopioPoolUrl(id) || start < 0 ||
+        !dates.every((prefix,i) => lines[start + i + 1]?.startsWith(prefix)) ||
+        (lippumaki ? lines[start + 5] !== "Liikuntahalli" : lines[start + 4] !== "Hinnasto")) {
+      throw Error("Kuopio New Year schedule changed");
+    }
+  } else {
+    addOpen("2026-12-23", kuopioException(joined, openPattern("23", "12", "2026", "jouluaaton aatto"), "23.12"));
+    if (!rangeClosedPattern.test(joined)) throw new Error("Kuopio exception changed: 24-25.12");
+    addClosed("2026-12-24");
+    addClosed("2026-12-25");
+    addOpen("2026-12-26", kuopioException(joined, openPattern("26", "12", "2026", "tapaninpäivä"), "26.12"));
+  }
   addOpen("2026-12-31", kuopioException(joined, openPattern("31", "12", "2026", "uudenvuoden aatto"), "31.12"));
   kuopioException(joined, closedPattern("1", "1", "2027", "uudenvuodenpäivä"), "1.1");
   addClosed("2027-01-01");
   addOpen("2027-01-06", kuopioException(joined, openPattern("6", "1", "2027", "loppiainen"), "6.1"));
   if (id === "fi-lippumaen-uimahalli") {
-    requireText(lines, "uimahalli suljetaan remontin ajaksi viikolla 3 (2027)", "Lippumäki renovation closure");
+    const confirmed = rolled && joined.includes("Uimahalli suljetaan remontin ajaksi viikolla 3 (18.1.2027 alkaen)");
+    if (!confirmed) requireText(lines, "uimahalli suljetaan remontin ajaksi viikolla 3 (2027)", "Lippumäki renovation closure");
     requireText(lines, "avautuu asiakkaille viimeistään 1.7.2027", "Lippumäki reopening");
-    // Week 3/2027 = 18.–24.1: exact closure day unpublished, so those
-    // dates are unconfirmed; 25.–31.1 is after week 3 and closed.
-    for (let day = 18; day <= 24; day += 1) {
+    // The later notice names 18 January. Earlier editions only name the week.
+    for (let day = 18; !confirmed && day <= 24; day += 1) {
       swimDated.set(asDate(day, 1, 2027), "unconfirmed");
       entryDated.set(asDate(day, 1, 2027), "unconfirmed");
     }
-    for (let day = 25; day <= 31; day += 1) addClosed(asDate(day, 1, 2027));
+    for (let day = confirmed ? 18 : 25; day <= 31; day += 1) addClosed(asDate(day, 1, 2027));
   }
+  const first = rolled ? renewalStart : editionStart;
   return {
     hours: [
-      regularHours("Yleisöuinti", "swim", swimWeek, editionStart, editionUntil, source),
-      regularHours("Kassa", "entry", entryWeek, editionStart, editionUntil, source),
+      regularHours("Yleisöuinti", "swim", swimWeek, first, editionUntil, source),
+      regularHours("Kassa", "entry", entryWeek, first, editionUntil, source),
     ],
     exceptions: [
-      ...exceptionListForKind(swimDated, finHolidayDays, editionStart, editionUntil, "swim"),
-      ...exceptionListForKind(entryDated, finHolidayDays, editionStart, editionUntil, "entry"),
+      ...exceptionListForKind(swimDated, finHolidayDays, first, editionUntil, "swim"),
+      ...exceptionListForKind(entryDated, finHolidayDays, first, editionUntil, "entry"),
     ],
   };
 }
@@ -451,11 +473,11 @@ export const tampereChristmasMemoUrl =
   "https://www.tampere.fi/en/current/christmas-season-memo-2026";
 export function parseTamperePool(html, source, id, extraHtml) {
   if (!tamperePoolUrl(id)) throw new Error(`Not a Tampere pool: ${id}`);
-  // Both regular weeks shown for Hervanta end in December. January holiday
-  // notices alone cannot establish the regular January schedule.
-  const through = id === "fi-hervannan-uimahalli" ? "2026-12-31" : editionUntil;
-  assertEdition(source, through);
   const lines = linesOf(html);
+  const hervanta = id === "fi-hervannan-uimahalli";
+  const nextWeek = hervanta && hasRolledOver(source) && lines.includes("Aukioloajat 10.1. saakka:");
+  const through = hervanta && !nextWeek ? "2026-12-31" : editionUntil;
+  assertEdition(source, through);
   requireText(lines, "sisäänpääsy loppuu", "Tampere entry rule");
   requireText(lines, "1 tunti 15 minuuttia", "Tampere entry cutoff");
   requireText(lines, "30 minuuttia ennen", "Tampere swim exit rule");
@@ -480,7 +502,31 @@ export function parseTamperePool(html, source, id, extraHtml) {
   const swimDated = new Map();
   const entryDated = new Map();
   // Hervanta dated week override, 14.12–31.12.2026 (Mondays + Saturday 19.12).
-  if (id === "fi-hervannan-uimahalli") {
+  const later = [];
+  if (nextWeek) {
+    // The extended January timetable changes the normal Monday and
+    // Saturday times, and adds a separately restricted Monday session.
+    const extra = lines.slice(head + 8, head + 15);
+    const notice = "Naisten uinnit kevätkaudella 11.1.–10.5.2027 maanantaisin klo 18.30–21. Ei vuoroa 1.3. " +
+      "• ikäraja 17 v • sisäänpääsy klo 18.30 alkaen, ovet suljetaan ja lipunmyynti päättyy klo 19 " +
+      "• uimahallin yleinen vuoro päättyy ma klo 17 (sisäänpääsy päättyy klo 15.45).";
+    if (lines[head - 1] !== "Aukioloajat 10.1. saakka:" || lines[head + 7] !== "Aukioloajat 11.1.–10.5.2027:" ||
+        lines[head + 15] !== "Poikkeusaukioloajat" || !lines.join(" ").includes(notice)) {
+      throw Error("Hervanta January week or restricted session changed");
+    }
+    const spring = extra.map((line,i) => {
+      const match = weekPattern.exec(line.toLowerCase());
+      if (match?.[1] !== finWeekdaysLong[i]) throw Error("Incomplete Hervanta spring week");
+      return [interval(match[2])];
+    });
+    if (spring[0][0].end !== 1020) throw Error("Conflicting Hervanta Monday end");
+    for (const [label,kind,offset] of [["Yleisöuinti","swim",30],["Sisäänpääsy","entry",75]]) {
+      const rows = spring.map(slots => applyOffset(slots,-offset));
+      rows[0].push({start:1110,end:kind === "entry" ? 1140 : 1230,
+        restricted:true,note:"Naisten uinti 17 vuotta täyttäneille. Sisäänpääsy klo 18.30–19."});
+      later.push(regularHours(label,kind,rows,"2027-01-11",editionUntil,source));
+    }
+  } else if (hervanta) {
     const overrideHead = lines.findIndex(line => /^aukiolo(?:t|ajat) 14\.12\. - 31\.12\.2026:$/iu.test(line));
     if (overrideHead < head + 7 || !/^aukiolo(?:t|ajat)(?: 7\.12\. - 13\.12\.2026)?:$/iu.test(lines[head - 1]))
       throw new Error("Hervanta Christmas week override not found");
@@ -526,6 +572,9 @@ export function parseTamperePool(html, source, id, extraHtml) {
       entryDated.set(iso, [{ start: hall[0].start, end: hall[0].end - 75 }]);
     }
   }
+  const rolled = hasRolledOver(source) && [...swimDated.keys()][0] === "2026-12-31";
+  const first = rolled ? renewalStart : editionStart;
+  if (rolled && source.url !== tamperePoolUrl(id)) throw Error("Tampere pool source changed");
   if (id === "fi-tampereen-uintikeskus") {
     if (!extraHtml) throw new Error("Tampere Christmas memo missing");
     const memo = linesOf(extraHtml);
@@ -533,13 +582,26 @@ export function parseTamperePool(html, source, id, extraHtml) {
     requireText(memo, "On Christmas 24–25 December all swimming pools are closed", "Tampere memo 24-25.12");
     requireText(memo, "On 26 December only Tampere Swimming Centre is open from 10-18", "Tampere memo 26.12");
     requireText(memo, "On 31 December all swimming pools are open: Tampere Swimming Centre from 10-18", "Tampere memo 31.12");
-    requireText(memo, "Updated 11.12.2026", "Tampere memo edition");
+    requireText(memo, rolled ? "Updated 18.12.2026" : "Updated 11.12.2026", "Tampere memo edition");
+    if (rolled) {
+      requireText(memo, "On 1 January 2027, only Tampere Swimming Centre are open from 10-18.", "Tampere memo 1.1");
+      requireText(memo, "On 6 January 2027 all swimming pools are open from 10-18.", "Tampere memo 6.1");
+    }
     const memoSwim = [{ start: 600, end: 1050 }], memoEntry = [{ start: 600, end: 1005 }];
     if (swimDated.has("2026-12-26") &&
         JSON.stringify(swimDated.get("2026-12-26")) !== JSON.stringify(memoSwim))
       throw new Error("Tampere 26.12 venue page conflicts with Christmas memo");
-    swimDated.set("2026-12-26", memoSwim);
-    entryDated.set("2026-12-26", memoEntry);
+    if (rolled) {
+      for (const day of ["2026-12-31","2027-01-01","2027-01-06"]) {
+        if (JSON.stringify(swimDated.get(day)) !== JSON.stringify(memoSwim) ||
+            JSON.stringify(entryDated.get(day)) !== JSON.stringify(memoEntry)) {
+          throw Error("Tampere New Year hours conflict with the municipal memo");
+        }
+      }
+    } else {
+      swimDated.set("2026-12-26", memoSwim);
+      entryDated.set("2026-12-26", memoEntry);
+    }
   }
   const expected = {
     "fi-tampereen-uintikeskus": ["2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01", "2027-01-06"],
@@ -547,17 +609,23 @@ export function parseTamperePool(html, source, id, extraHtml) {
     "fi-hervannan-uimahalli": ["2026-12-14", "2026-12-19", "2026-12-21", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-28", "2026-12-31", "2027-01-01", "2027-01-06"],
     "fi-tesoman-uimahalli": ["2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01", "2027-01-06"],
   }[id];
-  if (JSON.stringify([...swimDated.keys()].sort()) !== JSON.stringify(expected)) {
+  if (nextWeek && !rolled || JSON.stringify([...swimDated.keys()].sort()) !== JSON.stringify(currentRows(expected, rolled))) {
     throw new Error(`Tampere exceptions changed for ${id}: ${[...swimDated.keys()].sort().join(",")}`);
+  }
+  const swim = regularHours("Yleisöuinti", "swim", swimWeek, first, nextWeek ? "2027-01-10" : through, source);
+  if (rolled && id === "fi-tesoman-uimahalli") {
+    requireText(lines, "Uimahallissa on lukukausien aikana koululaisten uinteja maanantaisin, keskiviikkoisin, torstaisin ja perjantaisin pääsääntöisesti aamupäivällä.", "Tesoma school hours");
+    swim.notes.push("Koulujen lukukausina koululaisuintia on ma, ke, to ja pe yleensä aamupäivisin.");
   }
   return {
     hours: [
-      regularHours("Yleisöuinti", "swim", swimWeek, editionStart, through, source),
-      regularHours("Sisäänpääsy", "entry", entryWeek, editionStart, through, source),
+      swim,
+      regularHours("Sisäänpääsy", "entry", entryWeek, first, nextWeek ? "2027-01-10" : through, source),
+      ...later,
     ],
     exceptions: [
-      ...exceptionListForKind(swimDated, finHolidayDays, editionStart, editionUntil, "swim"),
-      ...exceptionListForKind(entryDated, finHolidayDays, editionStart, editionUntil, "entry"),
+      ...exceptionListForKind(swimDated, finHolidayDays, first, editionUntil, "swim"),
+      ...exceptionListForKind(entryDated, finHolidayDays, first, editionUntil, "entry"),
     ],
     ...(id === "fi-tampereen-uintikeskus" &&
       { hoursSupplement: { url: tampereChristmasMemoUrl, checkedAt: source.checkedAt } }),

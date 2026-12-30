@@ -1,6 +1,6 @@
 import { normal } from "./stockholm.mjs";
 import { addDays, holidayDates, weekday } from "../src/availability.ts";
-import { clockRanges, dateOf, fullClock, lines, minutes, weekdays } from "./swedish-timetable.mjs";
+import { bookingHidden, clockRanges, dateOf, fullClock, lines, minutes, weekdays } from "./swedish-timetable.mjs";
 
 const url = "https://www.ulricehamn.se/uppleva-och-gora/idrott-motion-och-friluftsliv/sim--och-sporthallen/jullovet";
 const start = "2026-12-20";
@@ -19,7 +19,13 @@ export function ulricehamnChristmas($, supplemental, expected, today) {
   if (today > end || expected !== url) return new Map();
   const announced = $("#h-Oppettider31augustitill31maj + div .sv-text-portlet-content > p:first-child")
     .filter((_, x) => normal($(x).children("strong").text()) === "OBS! Avvikande öppettider 20 december 2026 till 8 januari 2027");
-  const source = announced.find("a[href]").toArray().some(x => new URL($(x).attr("href"), url).href === url);
+  const revised = $("#h-Oppettider31augustitill31maj + div .sv-text-portlet-content > h3")
+    .filter((_, x) => normal($(x).text()) === "Avvikande öppettider 20 december 2026 till 8 januari 2027");
+  const links = revised.length === 1 && announced.length === 0
+    ? revised.nextUntil("h2,h3", "p").find("a[href]").filter((_, x) => normal($(x).text()) === "Öppettider och aktiviteter under jullovet")
+    : announced.find("a[href]");
+  const source = links.length === 1 && !links.closest(bookingHidden).length &&
+    URL.canParse(links.attr("href"), url) && new URL(links.attr("href"), url).href === url;
   const currentEdition = page => {
     const text = published(page);
     if (!/^\d{1,2} (?:december 2026|januari 2027)$/iu.test(text)) return false;

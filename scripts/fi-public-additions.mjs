@@ -1,6 +1,6 @@
 import { isDeepStrictEqual } from "node:util";
 import { load } from "cheerio";
-import { assertEdition, normalized, parseInterval, applyOffset, exceptionListForKind, finHolidayDays } from "./finnish-pool-hours-shared.mjs";
+import { assertEdition, dateIn, normalized, parseInterval, applyOffset, exceptionListForKind, finHolidayDays } from "./finnish-pool-hours-shared.mjs";
 import { fetchFinnishPage, petrelius } from "./fi-browser-source.mjs";
 const day = value => value ? value.split(",").map(parseInterval) : [];
 const from = "2026-12-11";
@@ -50,7 +50,11 @@ function programme(id, url, title, through, read, options = {}) {
             isDeepStrictEqual(next.week,old.week) &&
             (isDeepStrictEqual(next.notes ?? [],old.notes ?? []) ||
              (options.previousNotes ?? []).some(notes => isDeepStrictEqual(notes,old.notes ?? []))))) &&
-        (section.exceptions ?? []).every(row => retainsException(row, parsed.exceptions));
+        (section.exceptions ?? []).every(row => retainsException(row, parsed.exceptions) ||
+          id === "fi-euran-uimahalli" && dateIn({checkedAt:now}) >= "2026-12-30" &&
+          row.from === row.to && ["swim","entry"].includes(row.kind) &&
+          (row.from === "2026-12-23" && row.unconfirmed ||
+            ["2026-12-24","2026-12-25","2026-12-26"].includes(row.from) && row.intervals?.length === 0));
     },
     parse(html, source, venue, extraHtml) {
       assertEdition(source, through);
@@ -98,7 +102,7 @@ function programme(id, url, title, through, read, options = {}) {
         verify(week.flat().every(slot => slot.start < slot.end && slot.end <= 1440));
         return { label, kind, week, validFrom: from, validTo: through, notes: [], source };
       };
-      return { exceptions: [], ...read({text, footer, extraText, verify, group, modal, $}) };
+      return { exceptions: [], ...read({text, footer, extraText, verify, group, modal, $, source}) };
     },
   };
 }
@@ -633,14 +637,16 @@ const forumSauna = programme("fi-forum-sauna-turku", "https://forumsauna.fi/",
 
 const eura = programme("fi-euran-uimahalli",
   "https://www.euranurheilutalo.fi/uimahalli/aukiolo", "Uimahalli",
-  epiphany, ({text, verify, group}) => {
+  epiphany, ({text, verify, group, source}) => {
     // Public swim ma-pe + la; morning swim ma/ke/pe is card-only with
     // the desk closed, encoded separately. Desk closes -30.
     verify(text.includes("MA-PE 11.30-20.00") &&
       text.includes("LA: 11.00-16.00") && text.includes("SU: SULJETTU") &&
       text.includes("Lippukassa suljetaan puoli tuntia ennen uintiajan päättymistä.") &&
       text.includes("Aamu-uinnit MA, KE, PE klo 6.00-8.00 Huom! Aamu-uintiin tulee ostaa kortti etukäteen. Lippukassa ei ole avoinna aamuisin.") &&
-      text.includes("Poikkeuspäivät Uimahallin poikkeavat kiinniolot: 24.-26.12.2026, 1.1.2027, 6.1.2027") &&
+      (text.includes("Poikkeuspäivät Uimahallin poikkeavat kiinniolot: 24.-26.12.2026, 1.1.2027, 6.1.2027") ||
+        dateIn(source) >= "2026-12-30" &&
+          /Poikkeuspäivät Uimahallin poikkeavat kiinniolot: 1\.1\.2027, 6\.1\.2027(?=\s+\u200d?\s*UIMAHALLI|$)/u.test(text)) &&
       !/peruttu|poikkeus(?!päivät)/iu.test(text));
     const week = ["11.30-20","11.30-20","11.30-20","11.30-20","11.30-20","11-16",""];
     const morning = ["6-8","","6-8","","6-8","",""];
@@ -655,11 +661,13 @@ const eura = programme("fi-euran-uimahalli",
     // Two programmes per kind (public + morning swim) share the same
     // dated closures; emit each exception once per kind, not per
     // programme, so refresh output matches the deduped seed exactly.
+    const start = dateIn(source) >= "2026-12-30" ? "2026-12-30" : from;
+    for (const h of hours) h.validFrom = start;
     return {hours,exceptions:[...new Set(hours.map(({kind}) => kind))].flatMap(kind =>
       exceptionListForKind(new Map([
         ["2026-12-24",[]],["2026-12-25",[]],["2026-12-26",[]],
         ["2027-01-01",[]],["2027-01-06",[]],
-      ]),finHolidayDays,from,epiphany,kind))};
+      ]),finHolidayDays,start,epiphany,kind))};
   }, {bareIdentity:true});
 
 // Paimio Maauimalan sauna city open sessions (worker-c r103, raw

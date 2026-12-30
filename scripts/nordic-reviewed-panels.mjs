@@ -1,0 +1,64 @@
+// Only the operator's named, openable answers belong to the review.
+// Nearby hidden answers can describe another pool in the municipality.
+const dysjaland = "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/dysjalandshallen/";
+const moa = "https://alesund.kommune.no/kultur-idrett-og-fritid/idrett-friluftsliv-og-fysisk-aktivitet/svommehallar/";
+const tonsberg = "https://www.tonsberg.kommune.no/tjenester/kultur-idrett-og-fritid/svommehall/tonsberg-svommehall/";
+const tomrefjord = "https://www.vestnes.kommune.no/tenester/kultur-idrett-og-fritid/idrett/idretts-og-narmiljoanlegg/";
+const karasjok = "https://www.karasjok.kommune.no/tjenester/sprak-kultur-idrett-og-fritid/idrett/";
+const jessheim = "https://www.jessheimbadet.no/faq/";
+const hvidovre = "https://friluftsbadet.hvidovre.dk/friluftsbadet";
+const avedoere = "https://aic.hvidovre.dk/svoemmehallen";
+
+const names = new Map([
+  [dysjaland, ["Ordensregler"]],
+  [moa, ["Moa svømmehall"]],
+  [tonsberg, ["Om nedre basseng", "Om øvre basseng", "Garderobeskap", "Trimrom", "Klippekort"]],
+  [tomrefjord, ["Idrettshallar"]],
+  [karasjok, ["Svømmehallen"]],
+  [jessheim, ["Kan jeg låne rullestol?", "Hvordan garderober har dere?"]],
+  [hvidovre, ["Bassiner", "Vandtempertatur", "Tilgængelighed"]],
+  [avedoere, ["Billetpriser", "Bassiner, saunaer, spa, dampkabine mm", "Ordensregler i svømmehallen"]],
+]);
+
+export function hasReviewedPanels(url) {
+  return names.has(url);
+}
+
+function controlledPanel($, url, title) {
+  const tabs = url === avedoere || url === hvidovre;
+  const selector = url === jessheim ? "main .accordion-section > .accordion-header[role=button]" :
+    tabs ? ".accordion-and-tabs .section-header [role=button]" :
+      "article.artikkel .faqWrapper.js-faq > .faq > .divFaqSporsmal button.js-toggle-faq-button";
+  const control = $(selector).filter((_, node) => $(node).text().trim() === title);
+  const target = control.attr("aria-controls");
+  const answer = url === jessheim ? control.siblings(".accordion-content") :
+    tabs ? control.closest(".section").children(".section-body") :
+      control.closest(".faq").children(".divFaqSvar");
+  if (control.length !== 1 || !target || answer.length !== 1 || answer.attr("id") !== target ||
+      control.closest('[hidden], [inert], [disabled], [aria-hidden=true i], [aria-disabled=true i]').length ||
+      !answer.text().trim()) throw new Error("Missing or changed public panel for " + title);
+  if (!tabs) return answer;
+  const labels = url === hvidovre ? ["Bassin", "Vandtempertatur", "Tilgængelighed"] : ["Priser", "Bassiner mm", "Praktiske oplysninger"];
+  const index = names.get(url).indexOf(title);
+  const panels = answer.find('[role="tabpanel"]');
+  if (panels.length !== (url === avedoere && index === 0 ? 8 : 1) || panels.toArray().some(node => $(node).attr("aria-label") !== labels[index])) {
+    throw new Error("Changed Hvidovre swimming facility panels");
+  }
+  return panels;
+}
+
+export function includeReviewedPanels($, url) {
+  for (const title of names.get(url) ?? []) {
+    if (url === karasjok) {
+      // The municipality's older template turns the question div itself
+      // into a toggle. The swimming hall is distinct from the ski area.
+      const card = $('article.artikkel .faqWrapper.js-faq > .faq[data-id="faqsporsmal-117"]');
+      const answer = card.children(".divFaqSvar");
+      if (card.length !== 1 || card.children(".divFaqSporsmal").text().trim() !== title || answer.length !== 1 ||
+          !answer.text().trim().startsWith("Karasjok Svømmehall åpnet")) throw new Error("Missing Karasjok swimming hall");
+      answer.removeAttr("aria-hidden");
+    } else {
+      controlledPanel($, url, title).removeAttr("aria-hidden");
+    }
+  }
+}

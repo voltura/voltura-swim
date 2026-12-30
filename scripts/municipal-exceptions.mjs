@@ -1,7 +1,7 @@
 import { load } from "cheerio";
 import { normal } from "./stockholm.mjs";
 import { addDays, weekday } from "../src/availability.ts";
-import { weekdays, weekdayStart, bookingHidden, minutes, clockRanges, dateOf, lines, heading, addOverride, combineSwimWindows, weeklyCell } from "./swedish-timetable.mjs";
+import { weekdays, weekdayStart, bookingHidden, minutes, clockRanges, dateOf, lines, heading, addOverride, combineSwimWindows, weeklyCell, isoWeekStart } from "./swedish-timetable.mjs";
 
 export function listedAdmission(windows, lead, cutoff = 1440) {
   const staffed = windows.filter(window => !listedMemberHours(window))
@@ -14,16 +14,85 @@ function listedMemberHours(window) {
   return /meröppet/iu.test(window.note ?? "");
 }
 
+// A year is printed in a different heading on each operator page. Anchor
+// all adjacent seasonal lists to that edition, including dates more than
+// six months away, without rolling the programme forward next winter.
+function municipalEdition($, venue) {
+  const pattern = venue === "rimbo-badhus" ? /^Hösten (20\d\d)$/u : /^Påsk (20\d\d)$/u;
+  const titles = $("main h2").filter((_, node) => pattern.test(normal($(node).text())));
+  if (titles.length !== 1) return;
+  const year = Number(normal(titles.text()).match(pattern)[1]);
+  return { year, children: titles.parent().children() };
+}
+
+function municipalSummer($, venue, edition, swimming, entry, lead, today, exceptions) {
+  const { year, children } = edition;
+  const closing = children.filter(venue === "rimbo-badhus" ? "h3" : "h2").toArray().flatMap(node => {
+    const row = normal($(node).text());
+    if (!row.startsWith(venue === "rimbo-badhus" ? "Rimbo badhus " : "Hallstavik badhus ")) return [];
+    const dates = row.match(/ badhus håller helt stängt mellan (\d{1,2} \p{L}+)[–-](\d{1,2} \p{L}+)(?:[.] Besök oss gärna på Hallstavik utomhusbad[.])?$/u);
+    return dates ? [{ from: dateOf(dates[1], today, year), to: dateOf(dates[2], today, year) }] : [];
+  });
+  const closure = closing[0];
+  if (closure) {
+    if (closing.length !== 1 || !closure.from || !closure.to || closure.from > closure.to ||
+        closure.from.slice(5) < "05-01" || closure.to.slice(5) > "09-30") throw Error("Invalid municipal summer closure");
+    if (closure.to >= today) exceptions.push({ ...closure, intervals: [] });
+  }
+  if (venue !== "rimbo-badhus") return;
+  const title = children.filter("h3").filter((_, node) => normal($(node).text()).endsWith("gäller sommaröppettider på Rimbo badhus"));
+  if (!title.length) return;
+  const dates = normal(title.text()).match(/^Under perioden (\d\d? \p{L}+)[–-](\d\d? \p{L}+) samt (\d\d?)[–-](\d\d?) (augusti) gäller sommaröppettider på Rimbo badhus$/u);
+  const blocks = dates && [[dates[1], dates[2]], [dates[3] + " " + dates[5], dates[4] + " " + dates[5]]]
+    .map(pair => pair.map(value => dateOf(value, today, year)));
+  if (!blocks || !closure || !blocks.every(([from, to]) => from && to && from < to &&
+      from.slice(5) >= "05-01" && to.slice(5) <= "09-30" && weekday(from) === 0 && weekday(to) === 6) ||
+      addDays(blocks[0][1], 1) !== closure.from || addDays(closure.to, 1) !== blocks[1][0]) {
+    throw Error("Invalid Rimbo summer schedule boundaries");
+  }
+  const midsummer = normal(title.nextAll("h3").first().text()).match(/^Fredag (\d\d? juni), midsommarafton: stängt$/u);
+  const closed = midsummer && dateOf(midsummer[1], today, year);
+  const rows = lines($, title.nextUntil("h2,h3", "p"));
+  if (!closed || weekday(closed) !== 4 || closed < blocks[0][0] || closed > blocks[0][1] ||
+      rows.length !== 7 || swimming.length !== 1 || !entry || !Number.isFinite(lead)) throw Error("Incomplete Rimbo summer timetable");
+  const week = rows.map((row, i) => {
+    if (!row.toLowerCase().startsWith(weekdays[i] + ": ")) throw Error("Unrecognized Rimbo summer weekday");
+    const value = row.slice(row.indexOf(":") + 2);
+    const adult = value.match(/^\d\d[.:]\d\d[–-]\d\d[.:]\d\d vuxensim \(Obs! Utgår ([\d/, ]+)\), \d\d[.:]\d\d[–-]\d\d[.:]\d\d$/u);
+    const skips = adult ? adult[1].split(", ").map(d => dateOf(d, today, year)) : [];
+    const intervals = clockRanges(value);
+    if (!intervals || (adult ? intervals.length !== 2 || skips.some(date => !date || weekday(date) !== i ||
+        date < blocks[0][0] || date > blocks[0][1]) : !/^(?:stängt|\d\d[.:]\d\d[–-]\d\d[.:]\d\d)$/u.test(value))) {
+      throw Error("Invalid Rimbo summer sessions");
+    }
+    if (adult) intervals[0] = { ...intervals[0], restricted: true, note: "Vuxensim" };
+    return { skips, intervals };
+  });
+  for (const [from, to] of blocks) {
+    for (let date = today > from ? today : from; date <= to; date = addDays(date, 1)) {
+      const row = week[weekday(date)];
+      const intervals = date === closed ? [] : row.skips.includes(date) ? row.intervals.slice(1) : row.intervals;
+      addOverride(exceptions, swimming[0], date, intervals);
+      addOverride(exceptions, entry, date, listedAdmission(intervals, lead));
+    }
+  }
+}
+
 function listedExceptions(html, url, today, hours, admissionLead, holidayMemberVenue) {
   const $ = load(html);
   const notices = [];
   const exceptions = [];
   const swimming = hours.filter(group => group.kind === "swim");
   const entry = hours.find(group => group.kind === "entry");
+  const edition = holidayMemberVenue && municipalEdition($, holidayMemberVenue);
   for (const node of $("main li").toArray()) {
     const line = normal($(node).text());
     if (!weekdayStart.test(line)) continue;
-    const date = dateOf(line, today);
+    const list = $(node).parent();
+    const season = normal(list.prev().text());
+    const anchored = edition && edition.children.is(list) &&
+      /^(?:Sportlov vecka \d+|Påsk(?: 20\d\d)?|Våren|Hösten 20\d\d|Höstlov vecka \d+)$/u.test(season);
+    const date = dateOf(anchored ? line.replace(/^Lördag 1maj:/u, "Lördag 1 maj:") : line, today, anchored && edition.year);
     const weekday = weekdays.indexOf(line.match(weekdayStart)?.[0].toLowerCase());
     if (!date || (new Date(date).getUTCDay() + 6) % 7 !== weekday) continue;
     if (date < today) continue;
@@ -58,7 +127,19 @@ function listedExceptions(html, url, today, hours, admissionLead, holidayMemberV
           ...window, start: Math.max(window.start, regular.start), end: Math.min(window.end, regular.end),
         })).filter(({ start, end }) => start < end));
       }
-      if (first && !hasExactHours && windows?.length) {
+      if (holidayMemberVenue === "rimbo-badhus" && memberHoursCancelled && first && windows?.length &&
+          (!hasExactHours || /bollskoj mellan .+, därefter allmänt bad[.]$/iu.test(line))) {
+        // Only the afternoon public swim moves earlier. A separate morning
+        // swim remains in place and the cancelled pass-holder block drops out.
+        const ordinary = group.week[weekday]?.filter(window => !listedMemberHours(window)) ?? [];
+        const start = minutes(first[1], first[2]);
+        const afternoon = ordinary.at(-1);
+        const event = hasExactHours && intervals[0];
+        if (!afternoon || start >= afternoon.start || start < (ordinary.at(-2)?.end ?? 0) ||
+            event && (event.start !== start || event.end > afternoon.start)) throw Error("Invalid Rimbo early opening");
+        const changed = event ? [{ ...event, note: "Bollskoj" }, { ...afternoon, start: event.end }] : [{ ...afternoon, start }];
+        windows = [...ordinary.slice(0, -1), ...changed];
+      } else if (first && !hasExactHours && windows?.length) {
         const [regular, ...rest] = windows;
         const start = minutes(first[1], first[2]);
         if (start < regular.end) windows = [{ ...regular, start }, ...rest];
@@ -75,6 +156,28 @@ function listedExceptions(html, url, today, hours, admissionLead, holidayMemberV
       exceptions.push({ from: date, to: date, label: entry.label, kind: entry.kind, cap: entryEnd });
     }
     if (!intervals && !close && !gate && !first) notices.push({ text: line, url, from: date, to: date });
+  }
+  if (edition) {
+    municipalSummer($, holidayMemberVenue, edition, swimming, entry, admissionLead, today, exceptions);
+    // A named school week can cancel member access even if Saturday has
+    // no dated replacement of its own.
+    for (const title of edition.children.filter("h2").toArray()) {
+      const week = normal($(title).text()).match(/^(?:Sportlov|Höstlov) vecka (\d\d?)$/u);
+      const rows = lines($, $(title).next("ul").children("li"));
+      if (!week || !rows.some(row => /^Meröppet utgår(?: hela veckan)?[.]?$/u.test(row))) continue;
+      const monday = isoWeekStart(edition.year, Number(week[1]));
+      if (dateOf(rows[0], today, edition.year) !== monday) continue;
+      for (let day = 0; day < 7; day++) {
+        const date = addDays(monday, day);
+        for (const group of swimming) {
+          const regular = group.week[day];
+          if (date >= today && regular?.some(listedMemberHours) &&
+              !exceptions.some(item => item.from === date && item.label === group.label && item.kind === group.kind)) {
+            addOverride(exceptions, group, date, regular.filter(window => !listedMemberHours(window)));
+          }
+        }
+      }
+    }
   }
   // The explicitly cancelled pass-holder swim is independent from public hours.
   // Some ordinarily affected weekdays do not have their own holiday row.

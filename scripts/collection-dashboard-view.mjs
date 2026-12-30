@@ -1,9 +1,12 @@
 import { markets } from "../src/markets.ts";
 export function dashboard(results, {live, db, server, research}) {
 const html = value => String(value ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
-const table = rows => !rows.length ? "<p>No records</p>" :
-  "<table><thead><tr>" + Object.keys(rows[0]).map(k => "<th>" + html(k) + "</th>").join("") +
-  "</tr></thead><tbody>" + rows.map(row => "<tr>" + Object.values(row).map(v => "<td>" + html(v) + "</td>").join("") + "</tr>").join("") + "</tbody></table>";
+const table = rows => {
+  if (!rows.length) return "<p>No records</p>";
+  const columns = [...new Set(rows.flatMap(row => Object.keys(row)))];
+  return "<table><thead><tr>" + columns.map(k => "<th>" + html(k) + "</th>").join("") +
+    "</tr></thead><tbody>" + rows.map(row => "<tr>" + columns.map(k => "<td>" + html(row[k]) + "</td>").join("") + "</tr>").join("") + "</tbody></table>";
+};
 function researchView() {
   if (!research) return "";
   const batches = research.markets.flatMap(m=>m.assignments);
@@ -43,6 +46,8 @@ const total = results.reduce((n,r) => n+r.summary.facilities,0);
 function timetables(registry = []) {
   return new Set(registry.filter(row => row.evidence.hours.known).map(row => row.facility)).size;
 }
+const prices = results.flatMap(r => (r.registry ?? []).map(row => row.evidence?.admission)).filter(a => a?.known);
+const shown = prices.filter(a => a.visible).length;
 const recorded = results.reduce((n,r) => n + timetables(r.registry), 0);
 function snapshot(reports) {
   const count = key => reports.reduce((n,r) => n + (r.summary.statuses[key] ?? 0), 0);
@@ -71,6 +76,10 @@ const blocks = results.map(({summary:s,queue:tasks,repeated,runs,downloads,recei
   const recordedHere = timetables(registry);
   const unassigned = new Set(s.hoursWithoutRoute);
   const latest = receipts?.[0];
+  const deferred = tasks.filter(t => t.deferredUntil).length;
+  const filters = Object.keys(s.filters ?? {});
+  const fields = [...new Set(tasks.map(t => t.field))].filter(k => k && k !== "hours" && !filters.includes(k)).sort();
+  const options = keys => keys.map(k => "<option>" + html(k) + "</option>").join("");
   return `<section id="${s.market}"><a class="top" href="#">Overview ↑</a><h2>${markets[s.market].name} · ${recordedHere} of ${s.facilities} with swimming hours on file</h2>
   <p>${s.release ? "Release " + html(s.release) + " · Published " + html(s.publishedAt) : "Catalogue " + html(s.generatedAt)}</p>
   ${latest ? `<p>SQLite run ${latest.run} · ${html(latest.at)} · ${latest.attempted} downloads · ${latest.failed} failed · ${latest.recovered} recovered<br>
@@ -98,12 +107,12 @@ const blocks = results.map(({summary:s,queue:tasks,repeated,runs,downloads,recei
     <script type="application/json">${JSON.stringify(discovery).replaceAll("<", "\\u003c")}</script></details>` : ""}
   <details><summary>Fields with evidence across ${s.sections} sections</summary>${table(Object.entries(s.knownFields).map(([field,count])=>({field,count})))}</details>
   ${runs ? "<details><summary>Recent candidates and diagnostics</summary>"+table(runs.map(r=>({at:r.at,unknown:r.statuses.unconfirmed??0,gained:r.gained.length,lost:r.lost.length})))+table(downloads.filter(d => d.consecutive_failures > 0))+table(repeated)+"</details>" : ""}
-  <details><summary>Review queue · ${tasks.length} tasks${server ? " · " + tasks.filter(t=>t.deferredUntil).length + " deferred" : ""}</summary>
-  ${server ? '<label><input type="checkbox"> Include deferred</label>' : ""}
+  <details><summary>Review queue · ${tasks.length} tasks${server || deferred ? " · " + deferred + " deferred" : ""}</summary>
+  ${server || deferred ? '<label><input type="checkbox"> Include deferred</label>' : ""}
   <label>Search <input type="search" placeholder="Venue, field, source"></label>
   <label>Priority <select><option value="">All</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
   <label>Field <select class="field"><option value="">All</option><option value="hours">Hours</option>
-    <optgroup label="Filters">${Object.keys(s.filters ?? {}).map(key=>"<option>"+html(key)+"</option>").join("")}</optgroup></select></label>
+    ${options(fields)}<optgroup label="Filters">${options(filters)}</optgroup></select></label>
   <button type="button" class="back">Previous</button> <button type="button" class="next">Next</button>
   <p aria-live="polite"></p>
   <script type="application/json">${JSON.stringify(tasks).replaceAll("<", "\\u003c")}</script>
@@ -120,6 +129,7 @@ ${server ? '<button id="refresh">Refresh report</button><span role="status"></sp
 <h2>${recorded} of ${total} venues have swimming hours on file</h2>
 <p><b>${total-recorded} without a timetable.</b> We count each venue once, including seasonal and older timetables. This total stays the same as the clock advances.</p>
 ${snapshot(results)}
+<p><b>${shown.toLocaleString("en")} sections show prices.</b> ${(prices.length - shown).toLocaleString("en")} more have prices on file that need a fresh check. Visitors see amounts checked in the last 24 hours.</p>
 <p><b>${filterTotals(results)}</b> filter values known across all sections · Includes verified yes and no answers.</p>
 <style>.discovery select{max-width:95%}.discovery a{overflow-wrap:anywhere}</style>
 <nav>${cards}</nav><p>Agent data · <a href="summary.json">Summary</a> · <a href="queue.json">Queue</a> · <a href="registry.json">Registry</a>${db ? "" : ' · <a href="discovery.json">Discovery</a>'}${server||db ? ' · <a href="history.json">History</a>' : ""}</p>
@@ -173,7 +183,7 @@ function renderQueues() {
       input.oninput = () => {
         list.replaceChildren();
         tasks.forEach((item,i) => {
-          if ([item.name,item.operator,item.municipality,item.section].join(" ").toLowerCase().includes(input.value.toLowerCase()))
+          if ([item.name,item.operator,item.municipality,item.section].join(" ").toLowerCase().includes(input.value.trim().toLowerCase()))
             list.add(new Option(item.name + " · " + item.section,String(i)));
         });
         show();
@@ -190,7 +200,7 @@ function renderQueues() {
     const sources = task => pages.get(task.market + "|" + task.section) ?? [];
     let page = 0;
     function render() {
-      const term = search.value.toLowerCase();
+      const term = search.value.trim().toLowerCase();
       const rows = tasks.filter(t => (!t.deferredUntil || deferred?.checked) &&
         (!field.value || field.value === t.field) && (!priority.value || String(t.priority) === priority.value) &&
         ([t.name,t.section,t.field,t.action,t.url,t.diagnostic,t.id].join(" ").toLowerCase().includes(term) ||

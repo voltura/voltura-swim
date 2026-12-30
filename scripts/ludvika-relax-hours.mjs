@@ -39,7 +39,7 @@ export function parseLudvikaRelax(html, today) {
   if (rows[0].join("|") !== "Dag|Tid|Damer/Herrar/Mix" || rows.length < 5 || rows.length > 23) {
     throw new Error("Incomplete Ludvika Relax holiday schedule");
   }
-  const revised = published === "2026-12-17";
+  const revised = published === "2026-12-17" || published === "2026-12-21";
   const dated = new Map(), closures = new Set(), reserved = new Set();
   for (const [label, clocks, audience, ...extra] of rows.slice(1)) {
     // The operator misspells December in this specific reviewed row.

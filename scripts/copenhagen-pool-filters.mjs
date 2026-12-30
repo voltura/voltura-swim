@@ -1,3 +1,4 @@
+import { retireDanishBoardClaim } from "./danish-diving-reviews.mjs";
 import { load } from "cheerio";
 
 const root = "https://svoemkbh.kk.dk/";
@@ -42,7 +43,11 @@ export function copenhagenPoolFilterSource(market, facility, section) {
 export function applyCopenhagenPoolFilters(venue, section, html, checkedAt) {
   const $ = load(html);
   const canonical = $('head link[rel="canonical"]');
-  if (canonical.length !== 1 || canonical.attr("href") !== venue.canonical ||
+  // Three swimming centres have moved their canonical to the Danish path.
+  // Keep the older URL valid for the same registered centre only.
+  const sourceUrl = canonical.attr("href");
+  if (canonical.length !== 1 || !(sourceUrl === venue.canonical ||
+      venue.path === older && sourceUrl === venue.allowed[1]) ||
       $("main h1").length !== 1 || normalize($("main h1").text()) !== venue.title) {
     throw new Error("Copenhagen pool filter source identity changed");
   }
@@ -55,7 +60,7 @@ export function applyCopenhagenPoolFilters(venue, section, html, checkedAt) {
       rows.some(row => row.length !== header.length) || new Set(rows.map(row => row[0])).size !== rows.length) {
     throw new Error("Copenhagen basin table or catalogue layout needs review");
   }
-  const source = { url: venue.canonical, checkedAt };
+  const source = { url: sourceUrl, checkedAt };
   const canUpdate = previous => !previous || venue.allowed.includes(previous.url) &&
     Date.parse(previous.checkedAt) <= Date.parse(checkedAt);
   const measured = new Map(venue.rows.map(([label, name]) => {
@@ -80,9 +85,10 @@ export function applyCopenhagenPoolFilters(venue, section, html, checkedAt) {
     pool.temperatureSource = source;
   }
   const details = $("main li").toArray().map(node => normalize($(node).text()));
+  retireDanishBoardClaim(section, source, details.join(" "));
   const supported = {
     sauna: /^(?:sauna (?:i|på) dame-|infrarød sauna|finsk sauna|fællessauna)/iu,
-    divingTower: /^(?:\d(?:\s*,\s*\d)?(?:,? og \d)?\s*m vippe(?:r)?|\d\s*m vippe og \d\s*m springtårn)$/iu,
+    divingTower: /^\d\s*m vippe og \d\s*m springtårn$/iu,
     accessible: /^personlift(?:e)? til niveauskift(?: til begge bassiner)?$/iu,
   };
   for (const [key, pattern] of Object.entries(supported)) {

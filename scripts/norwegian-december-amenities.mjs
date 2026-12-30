@@ -59,11 +59,15 @@ export const norwegianDecemberPages = [
     }
   }],
   ["no-barduhallen-svommehall", {
-    url: "https://www.bardu.kommune.no/barduhallen.533378.no.html",
-    title: "Barduhallen - Bardu kommune",
+    website: "https://www.bardu.kommune.no/tjenester/kultur-idrett-og-fritid/barduhallen/",
+    alternateWebsite: "https://www.bardu.kommune.no/barduhallen.533378.no.html",
+    url: "https://www.bardu.kommune.no/tjenester/kultur-idrett-og-fritid/barduhallen/",
+    replaces: "https://www.bardu.kommune.no/barduhallen.533378.no.html",
+    title: "Barduhallen - Bardu kommune", heading: "Barduhallen",
+    checks: ["Barduhallen idretts- og svømmehall"],
     proof: {
-      gym: "svømmehall, styrketreningsrom, spinningrom"
-    }
+      gym: "svømmehall, styrketreningsrom, spinningrom",
+    },
   }],
   ["no-barentsbadet", {
     url: "https://sor-varanger.kommune.no/tjenester/kommunale-foretak/barentshallene-kf/anlegg-og-haller/barentsbadet/",
@@ -117,7 +121,7 @@ export const norwegianDecemberPages = [
   }],
   ["no-fron-badeland", {
     url: "https://fronbadeland.no/",
-    title: "Fron Badeland - Fron BadelandMange glade barn rundt bordet som feirer badebursdagSeks personer i bassenget som ser på en tv-skjerm og trenerEt basseng med flagg over og startplasseringerStoler og bord i en kafeBadetøy som henger på et stativ",
+    title: "Fron Badeland - Fron Badeland",
     heading: "Velkommen tilFron Badeland",
     proof: {
       cafe: "Kafé Å svømme er fysisk krevende",
@@ -136,7 +140,7 @@ export const norwegianDecemberPages = [
   }],
   ["no-gaustadbadet", {
     url: "https://www.fredrikstad.kommune.no/tjenester/idrett-aktivitet-og-friluftsliv/svoemmehaller/gaustadbadet-svoemmehall/",
-    title: "Fredrikstad kommune - Gaustadbadet svømmehallGaustadbadet svømmehall",
+    title: "Fredrikstad kommune - Gaustadbadet svømmehall",
     heading: "Gaustadbadet svømmehall",
     proof: {
       sauna: "Fasiliteter Stellebord Badstu Bassengheis",
@@ -534,13 +538,18 @@ export const norwegianDecemberPages = [
     }
   }],
   ["no-barduhallen-svommehall", {
-    website: "https://www.bardu.kommune.no/barduhallen.533378.no.html",
-    url: "https://www.bardu.kommune.no/offentlig-bading.543611.no.html",
-    title: "Offentlig bading - Bardu kommune",
+    website: "https://www.bardu.kommune.no/tjenester/kultur-idrett-og-fritid/barduhallen/",
+    alternateWebsite: "https://www.bardu.kommune.no/barduhallen.533378.no.html",
+    url: "https://www.bardu.kommune.no/tjenester/kultur-idrett-og-fritid/barduhallen/fasiliteter/",
+    replaces: "https://www.bardu.kommune.no/offentlig-bading.543611.no.html",
+    title: "Fasiliteter - Bardu kommune", heading: "Fasiliteter",
+    checks: ["Barduhallen ligger 2 km nord for Setermoen sentrum", "Hovedbasseng:25 meter x 12,5 meter"],
     proof: {
-      sauna: "Badstu pr person 80,-",
-      babysim: "Babysvømming 70,- KontaktBarduhallen"
-    }
+      sauna: "3 basseng, garderober, HC-toaletter, badstuer, billettkontor",
+      accessible: "4 dusjer, 4 toaletter, god adkomst til svømmehall",
+      divingTower: "Stupetårn:3 meter, 5 meter",
+      cafe: "KafeteriaAreal:Lengde: 19 meter, bredde: 10 meterSitteplasser:50 stk",
+    },
   }],
   ["no-hotel-norge-pool-spa", {
     url: "https://www.scandichotels.com/en/hotels/hotel-norge-by-scandic/the-pool-spa",
@@ -555,7 +564,7 @@ export const norwegianDecemberPages = [
   ["no-vannkanten-badeland", {
     website: "https://vestkantenopplevelser.no/badeland",
     url: "https://vestkantenopplevelser.no/svommekurs",
-    title: "Svømmekurs | Vestkanten Opplevelser",
+    title: "Svømmekurs i Bergen for barn og voksne | Vestkanten Opplevelser",
     heading: "Svømmekurs",
     proof: {
       classes: "svømmekurs for barn og voksne på ulike nivåer",
@@ -585,12 +594,12 @@ export const norwegianDecemberPages = [
   }],
   ["no-nordlandsbadet", {
     website: "https://bodospektrum.no/nordlandsbadet/",
-    url: "https://bodospektrum.no/nordlandsbadet/bassengoversikt/terapibassenget/",
-    title: "Terapibassenget - Bodø Spektrum",
-    heading: "Terapibassenget",
+    url: "https://bodospektrum.no/nordlandsbadet/basseng-og-fasiliteter/bassengoversikt/terapibassenget/",
+    replaces: "https://bodospektrum.no/nordlandsbadet/bassengoversikt/terapibassenget/",
+    title: "Terapibassenget - Bodø spektrum", heading: "Terapibassenget",
     proof: {
-      accessible: "Vi har handikapheis som kan løfte personer med behov ut i bassenget."
-    }
+      accessible: "Bassenget har en bassengheis som gjør det enklere for personer med nedsatt bevegelsesevne",
+    },
   }],
   // Municipality audit, Drammen through Grimstad.
   ["no-bolgen-badebyen-drobak", {
@@ -599,7 +608,8 @@ export const norwegianDecemberPages = [
     title: "Bølgen bad - bad for alle | Bølgen bad & aktivitetssenter | Drøbak",
     heading: "Bad og basseng på Bølgen",
     proof: {
-      accessible: "rampe og heis for rullestol."
+      accessible: "rampe og heis for rullestol.",
+      relaxArea: "Badet har behagelige velværeområder"
     }
   }],
   ["no-drammensbadet", {
@@ -631,7 +641,7 @@ export const norwegianDecemberPages = [
   }],
   ["no-kongstenbadet", {
     url: "https://www.fredrikstad.kommune.no/tjenester/idrett-aktivitet-og-friluftsliv/svoemmehaller/kongstenbadet-svoemmehall/",
-    title: "Fredrikstad kommune - Kongstenbadet svømmehallKongstenbadet svømmehall",
+    title: "Fredrikstad kommune - Kongstenbadet svømmehall",
     heading: "Kongstenbadet svømmehall",
     proof: {
       classes: "Aquagym i den grunne delen av lekebanen"
@@ -711,7 +721,8 @@ export const norwegianDecemberPages = [
   }],
   ["no-fyri-pool-club", {
     url: "https://fyrinorway.com/pool-club/",
-    title: "Fýri Resort Pool Club",
+    title: "Pool Club in Hemsedal | Fýri Resort",
+    verifyProof: true,
     heading: "Fýri Resort Pool Club",
     proof: {
       sauna: "Heated pools, sauna, and 35°C water",
@@ -1207,33 +1218,35 @@ export const norwegianDecemberPages = [
     }
   }],
   ["no-polarbadet", {
-    url: "https://www.polarbadet.no/",
-    title: "Polarbadet - Bardufoss Badeland | Norges Mest Moderne Badeland",
+    website: "https://www.polarbadet.no/",
+    url: "https://www.polarbadet.no/badelandet",
+    replaces: "https://www.polarbadet.no/",
+    title: "Badelandet | Polarbadet", heading: "Opplev badelandet",
     proof: {
-      sauna: "tyrkisk dampbadstue og tradisjonell badstue",
-      hotTub: "boblebad både inne og ute",
-      accessible: "universelt utformet, med både HC-garderobe",
-      divingTower: "stupetårn, idrettsbasseng, terapibasseng"
-    }
+      sauna: "tyrkisk dampbad og tradisjonell badstue",
+      hotTub: "boblebad inne og ute",
+      accessible: "universelt utformet, med HC-garderobe",
+      divingTower: "Svøm i 25-metersbassenget eller prøv stupetårnet.",
+    },
   }],
   ["no-polarbadet", {
     website: "https://www.polarbadet.no/",
-    url: "https://www.polarbadet.no/kafe/",
-    title: "Bølgen Kafé | Polarbadet",
-    heading: "Mat og drikke i koselige omgivelser",
+    url: "https://www.polarbadet.no/kafe",
+    replaces: "https://www.polarbadet.no/kafe/",
+    title: "Bølgen Kafé | Polarbadet", heading: "Bølgen Kafé",
     proof: {
-      cafe: "Kafeens åpningstider"
-    }
+      cafe: "Ta en pause i kafeen ved resepsjonen",
+    },
   }],
   ["no-polarbadet", {
     website: "https://www.polarbadet.no/",
-    url: "https://www.polarbadet.no/kurs-og-aktiviteter/",
-    title: "Kurs og aktiviteter | Polarbadet",
-    heading: "Lær å svømme trygt med profesjonelle instruktører",
+    url: "https://www.polarbadet.no/kurs-og-aktiviteter",
+    replaces: "https://www.polarbadet.no/kurs-og-aktiviteter/",
+    title: "Kurs og aktiviteter | Polarbadet", heading: "Kurs og aktiviteter",
     proof: {
-      classes: "Svømmekurs for alle aldre",
-      babysim: "BabysvømmingGi babyen din en fantastisk start"
-    }
+      classes: "Bli trygg i vannVoksne · 7 kursdager",
+      babysim: "Babysvømming0–6 måneder · 10 kursdager",
+    },
   }],
   ["no-oasen-svomme-og-miljosenter", {
     website: "https://namsos.kommune.no/oasen-namsos/",
@@ -1430,4 +1443,38 @@ export const norwegianDecemberPages = [
       gym: "VestkantbadetGym Vår 400 m2 store gym"
     }
   }],
+];
+
+// Before the December redesign, the dated holiday programme and pool
+// amenities shared the homepage. Preserve its exact historical edition.
+export const polarPreviousPages = [
+  {
+    url: "https://www.polarbadet.no/",
+    title: "Polarbadet - Bardufoss Badeland | Norges Mest Moderne Badeland",
+    proof: {
+      sauna: "tyrkisk dampbadstue og tradisjonell badstue",
+      hotTub: "boblebad både inne og ute",
+      accessible: "universelt utformet, med både HC-garderobe",
+      divingTower: "stupetårn, idrettsbasseng, terapibasseng"
+    }
+  },
+  {
+    website: "https://www.polarbadet.no/",
+    url: "https://www.polarbadet.no/kafe/",
+    title: "Bølgen Kafé | Polarbadet",
+    heading: "Mat og drikke i koselige omgivelser",
+    proof: {
+      cafe: "Kafeens åpningstider"
+    }
+  },
+  {
+    website: "https://www.polarbadet.no/",
+    url: "https://www.polarbadet.no/kurs-og-aktiviteter/",
+    title: "Kurs og aktiviteter | Polarbadet",
+    heading: "Lær å svømme trygt med profesjonelle instruktører",
+    proof: {
+      classes: "Svømmekurs for alle aldre",
+      babysim: "BabysvømmingGi babyen din en fantastisk start"
+    }
+  },
 ];

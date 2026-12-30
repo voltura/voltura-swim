@@ -13,20 +13,25 @@ export function strangnasWinterHours($, venueId, source, today, hours, takeRows,
   const centre = lars ? "Larslunda simhall" : "Åkersbadet";
   const sourceUrl = lars ? venue + "/oppettider-i-larslunda-simhall" :
     "https://www.strangnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/akersbadet";
-  const first = "2026-12-21", last = lars ? "2027-01-08" : "2027-01-09";
-  const beforeRegular = lars ? last : "2027-01-10";
+  const meta = $('meta[name="Last-Modified"]');
+  const stamp = /^(\d{4}-\d\d-\d\d)T/u.exec(meta.attr("content"))?.[1];
+  const updated = stamp === (lars ? "2026-12-23" : "2026-12-20");
+  const first = "2026-12-21", last = lars ? "2027-01-08" : updated ? "2027-01-07" : "2027-01-09";
+  const beforeRegular = lars || updated ? last : "2027-01-10";
   if (today < "2026-12-14" || today > beforeRegular) return [];
-  const caption = "Öppettider " + centre + (lars ? " från 21 december till 8 januari" : " 21 december till 9 januari");
+  const caption = "Öppettider " + centre + (lars ? " från 21 december till 8 januari" :
+    updated ? " 21 december till 7 januari" : " 21 december till 9 januari");
   const tables = $("table").filter((_, node) => norm($(node).children("caption").text()) === caption);
   if (!tables.length && today < first) return [];
-  const meta = $('meta[name="Last-Modified"]');
   if (source.url !== sourceUrl || !isPage($, sourceUrl, lars ? "Öppettider i Larslunda simhall" : centre) ||
-    meta.length !== 1 || !meta.attr("content")?.startsWith("2026-12-14T") || tables.length !== 1 ||
+    meta.length !== 1 || (!updated && stamp !== "2026-12-14") || stamp > today || tables.length !== 1 ||
+    (updated && !lars && !norm($("body").text()).includes("Från 8 januari är det ordinarie öppettider.")) ||
     hours.length !== 3 || hours[2].kind !== "entry") {
     throw new Error("Unverified " + centre + " holiday edition");
   }
   const [header, ...data] = takeRows($, tables);
-  if (header?.join("|") !== (lars ? "Dag|Datum|Motionssim|Allmänbad" : "Dag|Datum|Typ av bad|Öppettider")) {
+  const obstacle = updated && lars ? "|Hinderbana *avvikelser kan förekomma" : "";
+  if (header?.join("|") !== (lars ? "Dag|Datum|Motionssim|Allmänbad" + obstacle : "Dag|Datum|Typ av bad|Öppettider")) {
     throw new Error("Changed " + centre + " holiday columns");
   }
   const parsed = new Map();
@@ -48,7 +53,10 @@ export function strangnasWinterHours($, venueId, source, today, hours, takeRows,
       parsed.set(date, entries);
     }
   }
-  if (lars ? parsed.size !== 19 : parsed.size < 14 || !parsed.has(first) || !parsed.has(last)) {
+  const akersDates = [0, 1, 2, 5, 7, 8, 9, 12, 14, 15, 16, 17];
+  if (lars ? parsed.size !== 19 : updated
+    ? parsed.size !== akersDates.length || akersDates.some(day => !parsed.has(addDays(first, day)))
+    : parsed.size < 14 || !parsed.has(first) || !parsed.has(last)) {
     throw new Error("Incomplete " + centre + " holiday edition");
   }
   const exceptions = [];

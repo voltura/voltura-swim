@@ -1453,7 +1453,7 @@ test("municipal pool pages separate basin notices, venues and treatment water", 
   assert.equal(botkyrkaPoolDetails(section("Storvretsbadet"), botkyrka).pools[0].lanes, 7);
   const outdoor = midgardsbadetOutdoorDetails(load(`<main><h2>Bassänger</h2><ul><li>en hoppbassäng om cirka 650 kvadratmeter</li>
     <li>en reningsbassäng om cirka 2 000 kvadratmeter</li></ul><p>Temperaturen i utomhusbassängerna är omkring 22-24 grader.</p></main>`));
-  assert.deepEqual(outdoor.pools, [{ name: "Hoppbassäng", kind: "diving", temperature: [22, 24] }]);
+  assert.deepEqual(outdoor.pools, [{ name: "Hoppbassäng", kind: "diving", temperatureRangeApproximate: [22, 24] }]);
   const towerAccess = "Hopptornet, svikten och klätterväggen är öppna när personal finns på plats, främst på lördagar och söndagar mellan klockan 11.00 - 16.00.";
   const source = `<main><h2>Rekreationsbassängen stängd även den 3/12</h2><time datetime="2026-12-02"></time>
     <h4>25-metersbassängen</h4><p>Temperaturen är cirka 27 grader.</p><p>${towerAccess}</p><div><h3>Bassängschema</h3>
@@ -4916,7 +4916,7 @@ test("Pontusbadet and Nordpoolen scope small-pool temperatures to the published 
     <h3>Vattentemperatur</h3><p>Våra bassänger håller en temperatur på omkring 27–28 grader.
     När det står att lilla bassängen är uppvärmd ligger temperaturen runt 32–33 grader.</p></main>`, pontusSource);
   assert.deepEqual(pontusSection.pools, pontus.pools.map(pool =>
-    ({ ...pool, temperature: [27, 28], temperatureSource: pontusSource })));
+    ({ ...pool, temperatureRangeApproximate: [27, 28], temperatureSource: pontusSource })));
 
   const nord = registry.find(venue => venue.id === "nordpoolen");
   const nordSection = { pools: nord.pools };

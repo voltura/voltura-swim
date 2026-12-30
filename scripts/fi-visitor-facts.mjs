@@ -1,0 +1,149 @@
+import { isDeepStrictEqual } from "node:util";
+import { finnishPlaces } from "./finnish-places.mjs";
+import { finnishVisitorReviews } from "./fi-reviewed-visitor-facts.mjs";
+import { recordNordicPoolReview } from "./nordic-reviewed-pools.mjs";
+
+function sameAddress(section, review) {
+  if ((section.address ?? null) === review.address) return true;
+  if (review.address === null) {
+    // The place migration runs before this review in a full refresh.
+    const place = finnishPlaces[section.id];
+    return place?.website === section.website && place.address === section.address;
+  }
+  return review.entries.some(e => e.correctedAddress && e.correctedAddress === section.address &&
+    section.sources.address?.url === e.url && section.sources.address.checkedAt === e.checkedAt);
+}
+
+export function matchesFinnishVisitorSite(review, section) {
+  return section.website === review.website ||
+    review.entries.some(e => e.priorListing && section.website === e.url);
+}
+
+export function matchesFinnishVisitorReview(review, facility, section) {
+  return facility.id === (review.facility ?? review.section) && facility.municipalityCode === review.code &&
+    section.id === review.section && section.name === review.name && section.environment === review.environment &&
+    Boolean(section.reservationOnly) === Boolean(review.reservationOnly) &&
+    matchesFinnishVisitorSite(review, section) && sameAddress(section, review);
+}
+
+// A timetable URL alone cannot establish the provenance of a facility's
+// visitor notes. Fill gaps from dated, venue-specific reviews independently.
+export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked = false) {
+  if (!(Date.parse(entry.checkedAt) <= Date.parse(checkedAt))) return false;
+  const source = { url: entry.url, checkedAt: rechecked ? checkedAt : entry.checkedAt };
+  const renewing = prior => rechecked && prior?.url === entry.url &&
+    Date.parse(prior.checkedAt) >= Date.parse(entry.checkedAt) && Date.parse(prior.checkedAt) < Date.parse(checkedAt);
+  let changed = false;
+  // A dated review such as Katinkulta must match its original source.
+  // Some older saunas have no review date. Require their exact timetable
+  // link and no newer evidence before withdrawing expired announcements.
+  const priorVisit = section.sources.visit;
+  if (entry.retireNotes && section.visit?.notes?.length && (entry.priorVisitDate
+    ? priorVisit?.url === entry.url && priorVisit.checkedAt === entry.priorVisitDate
+    : !priorVisit && section.visit.links?.some(link => link.url === entry.url))) {
+    const notes = section.visit.notes.filter(note => !entry.retireNotes.includes(note));
+    if (notes.length !== section.visit.notes.length) {
+      section.visit.notes = notes;
+      changed = true;
+    }
+  }
+  if (entry.admission) {
+    const [previous] = section.admission ?? [];
+    const matchingOffer = previous && isDeepStrictEqual(previous,
+      { ...entry.admission, url: entry.url, checkedAt: previous.checkedAt });
+    if (entry.lastAdmission && Date.parse(checkedAt) >= Date.parse(entry.lastAdmission)) {
+      // Expire only this dated event. Keep the regular visitor conditions
+      // and the independent source timestamps of any newer offers.
+      if (matchingOffer && Date.parse(previous.checkedAt) >= Date.parse(entry.checkedAt) &&
+          Date.parse(previous.checkedAt) < Date.parse(entry.lastAdmission)) {
+        section.admission.shift();
+        changed = true;
+      }
+    } else if (!previous || (entry.priorAdmission && isDeepStrictEqual(section.admission, [entry.priorAdmission]))) {
+      section.admission = [{ ...structuredClone(entry.admission), ...source }];
+      // Keep still-valid conditions under the original proof and timestamp.
+      if (previous && entry.retainTerms) section.admission.push({ ...previous, terms: [...entry.retainTerms] });
+      changed = true;
+    } else if (renewing(previous) && matchingOffer) {
+      previous.checkedAt = checkedAt;
+      changed = true;
+    }
+  }
+  const replaceNote = entry.priorNote && section.visit?.notes?.length === 1 &&
+    section.visit.notes[0] === entry.priorNote;
+  if (entry.note && (replaceNote || !section.visit?.notes?.length) && !section.sources.visit) {
+    const links = [...(section.visit?.links ?? [])];
+    if (!links.some(link => link.url === entry.url)) links.push({ title: "Käyntitiedot", url: entry.url });
+    section.visit = { ...section.visit, notes: [entry.note], links };
+    section.sources.visit = source;
+    changed = true;
+  } else if (entry.note && renewing(section.sources.visit) &&
+      isDeepStrictEqual(section.visit?.notes, [entry.note])) {
+    section.sources.visit = source;
+    changed = true;
+  }
+  for (const [key, available] of Object.entries(entry.amenities ?? {})) {
+    const prior = section.amenities[key];
+    const note = entry.amenityNotes?.[key];
+    const guidance = key === "classes" ? entry.classGuidance : note;
+    // Older class proofs often omitted that visitors follow the exercise
+    // on screen. Only annotate the same operator's untimed class record.
+    const addGuidance = guidance && prior?.available === available && !prior.validTo && prior.note === note &&
+      !prior.guidance && prior.source?.url === entry.url &&
+      Date.parse(prior.source.checkedAt) <= Date.parse(entry.checkedAt);
+    const missing = prior?.available == null && !prior?.source && !prior?.note && !prior?.guidance &&
+      !prior?.validTo && !(key === "accessible" && section.sources.accessibility);
+    const sameProof = prior?.available === available && prior.note === note && !prior.validTo &&
+      prior.guidance === guidance && renewing(prior.source);
+    if (missing || addGuidance || sameProof) {
+      section.amenities[key] = { ...prior, available, source, ...(note && { note }), ...(guidance && { guidance }) };
+      changed = true;
+    }
+  }
+  const pool = entry.newPool;
+  if (pool && !section.pools.length && section.poolCount === undefined && !section.sources.poolMeasurements) {
+    section.pools.push({ ...pool });
+    section.sources.poolMeasurements = source;
+    changed = true;
+  } else if (pool && renewing(section.sources.poolMeasurements) &&
+      section.pools.some(p => p.name === pool.name && p.kind === pool.kind && p.length === pool.length)) {
+    section.sources.poolMeasurements = source;
+    changed = true;
+  }
+  if (entry.pools && recordNordicPoolReview(section, entry, source, rechecked)) changed = true;
+  return changed;
+}
+
+export function applyFinnishVisitorFacts(catalogue, checkedAt) {
+  if (catalogue.market !== "fi") return false;
+  const byId = new Map(catalogue.facilities.map(f => [f.id, f]));
+  let changed = false;
+  for (const review of finnishVisitorReviews) {
+    const facility = byId.get(review.facility ?? review.section);
+    const section = facility?.sections.find(s => s.id === review.section);
+    if (!section || !matchesFinnishVisitorReview(review, facility, section)) continue;
+    for (const entry of review.entries) {
+      if (!(Date.parse(entry.checkedAt) <= Date.parse(checkedAt))) continue;
+      // An expired event may still be linked as the venue's homepage.
+      // Keep other links and the proof dates of unrelated fields intact.
+      if (entry.priorListing && section.website === review.website &&
+          isDeepStrictEqual(section.sources.facts, entry.priorListing)) {
+        section.website = entry.url;
+        const links = section.visit?.links;
+        const old = links?.find(l => l.url === review.website && l.title === "Saunavuorot ja sisäänpääsy");
+        if (old) {
+          if (links.some(l => l.url === entry.url)) section.visit.links = links.filter(l => l !== old);
+          else old.url = entry.url;
+        }
+        changed = true;
+      }
+      if (entry.correctedAddress && review.address && section.address === review.address && !section.sources.address) {
+        section.address = entry.correctedAddress;
+        section.sources.address = { url: entry.url, checkedAt: entry.checkedAt };
+        changed = true;
+      }
+      if (recordFinnishVisitorFacts(section, entry, checkedAt)) changed = true;
+    }
+  }
+  return changed;
+}

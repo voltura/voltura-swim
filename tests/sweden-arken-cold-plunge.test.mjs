@@ -14,7 +14,7 @@ test("Arken Kallkar uses only its own water temperature, including last-good on 
   const fresh = section();
   refreshNamedPoolTemperatures(fresh, undefined, config,
     wrap("Naturstensbastu", "45") + wrap("Kallkar", "4–7"), source);
-  assert.deepEqual(fresh.pools.find(p => p.name === "Kallkar").temperature, [4,7]);
+  assert.deepEqual(fresh.pools.find(p => p.name === "Kallkar").temperatureRangeApproximate, [4,7]);
   assert.ok(fresh.pools.filter(p => p.name !== "Kallkar").every(p => p.temperature === undefined));
 
   const fallback = section();
@@ -23,5 +23,5 @@ test("Arken Kallkar uses only its own water temperature, including last-good on 
 
   const unrelated = section();
   refreshNamedPoolTemperatures(unrelated, undefined, config, wrap("Naturstensbastu", "45"), source);
-  assert.equal(unrelated.pools.find(p => p.name === "Kallkar").temperature, undefined);
+  assert.equal(unrelated.pools.find(p => p.name === "Kallkar").temperatureRangeApproximate, undefined);
 });

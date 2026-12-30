@@ -1,5 +1,5 @@
 import { marketInfo } from "./markets.ts";
-import { availability, fresh, localClock, minutesUntilLocalTime, plannedSwimWindows, swimmingMinutes, swimProgrammeKey, type SharedSwimPlan } from "./availability";
+import { availability, fresh, localClock, minutesUntilLocalTime, plannedSwimWindows, publicHoursFor, swimmingMinutes, swimProgrammeKey, type SharedSwimPlan } from "./availability";
 import { countyForMunicipality, countyName, municipalityAlias, municipalityCode, municipalityName } from "./geography";
 import { facilityAmenity, swimmingLength, type AmenityKey, type Facility, type Hours, type Pool, type Section } from "./model";
 import { distance, type Point } from "./location";
@@ -42,6 +42,26 @@ export function matchesOpening(area: Opening | undefined, summary: Opening) {
   return true;
 }
 
+export function candidateArrivalMinutes(section: Section, date: string, now: Date) {
+  // Check real admission starts and lane reopenings. Merged programme
+  // hours alone can hide a second sales window or a later long swim.
+  const times = new Set<number>();
+  for (const group of section.hours) {
+    if (group.kind !== "swim" || !fresh(group.source, now)) continue;
+    for (const window of publicHoursFor(section, group, date) ?? []) {
+      if (!window.restricted) times.add(window.start);
+    }
+  }
+  for (const schedule of section.schedules) {
+    if (!schedule.checkedAt || !schedule.from || !schedule.to || date < schedule.from || date > schedule.to
+      || !fresh({ url: schedule.url, checkedAt: schedule.checkedAt }, now)) continue;
+    for (const window of schedule.windows ?? []) {
+      if (window.date === date && window.publicLanes === 0) times.add(window.end);
+    }
+  }
+  return times;
+}
+
 const compareName = new Intl.Collator(marketInfo.language).compare;
 export function findFacilities(facilities: Facility[], filters: Filters, sort: Sort, location: Point | undefined, now: Date, online: boolean,
   ratings?: PoolRatings, { includeSection, includeOutsideHours = false }: {
@@ -65,7 +85,9 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
     const code = municipalityCode(facility);
     if (filters.county && countyForMunicipality(code) !== filters.county || filters.municipality && code !== filters.municipality) return [];
     const candidateSections = filters.spa ? facility.sections.filter(section => section.spaSource) : facility.sections;
-    if (!candidateSections.length || amenities.some(key => facilityAmenity(facility, key, visitTime.date, candidateSections).available !== true)) return [];
+    const offersAmenities = (date: string) => amenities.every(key =>
+      facilityAmenity(facility, key, date, candidateSections).available === true);
+    if (!candidateSections.length || (!openingWithin || includeOutsideHours) && !offersAmenities(visitTime.date)) return [];
     const eligiblePool = (pool: Pool) => !pool.restricted && (!filters.length || swimmingLength(pool) === filters.length)
       && (!filters.temperature || (pool.temperature?.[0] ?? pool.temperatureMinimum ?? -Infinity) >= filters.temperature);
     const matchingPools = (section: Section) => section.pools.filter(eligiblePool);
@@ -95,8 +117,9 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
       const searchable = foldSearchText([facility.name, ...(facility.aliases ?? []), facility.municipality, municipalityName(code), municipalityAlias(code), countyName(countyForMunicipality(code)), facility.operator, facility.hotel,
         ...sections.flatMap(section => [section.name, section.spaName, section.address, section.district])].join(" "));
       const municipalityMatch = namedArea && [municipalityName(code), municipalityAlias(code)]
-        .some(name => foldSearchText(name) === namedArea);
-      if (!municipalityMatch && !terms.every(term => searchable.includes(term))) return [];
+        .some(name => name && (foldSearchText(name) === namedArea || namedArea.endsWith(" " + foldSearchText(name))));
+      const requiredTerms = municipalityMatch ? terms.slice(0, -1) : terms;
+      if (!requiredTerms.every(term => searchable.includes(term))) return [];
     }
     const includeHours = (section: Section, group: Hours) => {
       if (filters.plan?.programme && swimProgrammeKey(group) !== filters.plan.programme) return false;
@@ -135,21 +158,43 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
         || (b.lastEntry ?? b.end) - (a.lastEntry ?? a.end));
       if (matches[0]) planMatches.set(section.id, matches[0]);
     }
+    let shiftedOpening = false;
     const availableSections = !includeOutsideHours && (filters.open || filters.plan)
       ? sections.filter(section => {
         if (plan) return planMatches.has(section.id);
         const status = sectionStatuses.get(section.id)!;
+        // A short opening window can cross midnight into a different outage day.
+        if (openingWithin && !offersAmenities(status.date ?? visitTime.date)) return false;
         const checkLanes = (filters.length || filters.temperature) && section.schedules.length;
-        if (status.kind === "open") return !checkLanes || swimMatches(section, visitTime).length > 0;
-        if (!openingWithin || status.kind !== "opens" || status.entryUnknown || status.date === undefined || status.start === undefined) return false;
-        return (minutesUntilLocalTime(now, status.date, status.start, true) ?? Infinity) <= openingWithin
-          && (!checkLanes || swimMatches(section, { date: status.date, minute: status.start }).length > 0);
+        const date = status.date ?? visitTime.date;
+        const within = (minute: number) => (minutesUntilLocalTime(now, date, minute, true) ?? Infinity) <= openingWithin;
+        if (status.kind !== "open" && (!openingWithin || status.kind !== "opens" || status.entryUnknown
+          || status.date === undefined || status.start === undefined || !within(status.start))) return false;
+        if (!checkLanes) return true;
+        const arrival = status.kind === "open" ? visitTime : { date, minute: status.start! };
+        if (swimMatches(section, arrival).length) return true;
+        if (!openingWithin) return false;
+        // A verified lane closure can end before the requested deadline.
+        // Recheck admission as well as lanes, including later sales windows.
+        const start = [...candidateArrivalMinutes(section, date, now)].sort((a, b) => a - b)
+          .find(minute => minute > arrival.minute && minute < 1440 && within(minute) && swimMatches(section, { date, minute }).length);
+        if (start === undefined) return false;
+        shiftedOpening = true;
+        sectionStatuses.set(section.id, { kind: "opens", date, start, today: status.today });
+        return true;
       })
       : sections;
     if (!availableSections.length) return [];
     const statusSections = availableSections;
-    const status = statusSections.length === 1 ? sectionStatuses.get(statusSections[0].id)!
+    let status = statusSections.length === 1 ? sectionStatuses.get(statusSections[0].id)!
       : availability(facility, now, online, statusSections, visitTime, includeHours);
+    if (shiftedOpening && statusSections.length > 1) {
+      // The unadjusted entrance summary may include a time when no lanes were available.
+      const areas = statusSections.map(section => sectionStatuses.get(section.id)!);
+      const open = areas.filter(area => area.kind === "open").sort((a, b) => (b.end ?? 0) - (a.end ?? 0))[0];
+      const next = open ?? areas.sort((a, b) => a.date!.localeCompare(b.date!) || a.start! - b.start!)[0];
+      status = { ...next, today: status.today };
+    }
     if (!includeOutsideHours && at && status.kind !== "open") return [];
     const entrances = location ? availableSections.flatMap(section => {
       const area = sectionStatuses.get(section.id);
@@ -187,6 +232,7 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
     return [{ facility, sections: availableSections, sectionStatuses, status: shown, poolSetting: filters.environment, km: closest?.km ?? Infinity,
       showStatusTimetables: !plan && !filters.open && !filters.length && !filters.temperature,
       nearestSection, planned: plan, planMatches, laneInfo,
+      visitDate: openingWithin && shown.date ? shown.date : visitTime.date,
       plannedLength: plan ? filters.length : 0, plannedTemperature: plan ? filters.temperature : 0 }];
   });
   const rank = { open: 0, opens: 1, booking: 2, closed: 3, unconfirmed: 4 };

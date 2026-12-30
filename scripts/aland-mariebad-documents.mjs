@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { fetchSourceResponse, readSourceResponse } from "./source-response.mjs";
+import { fetchSourceResponse, readSourceResponse, sourceChecks } from "./source-response.mjs";
 import { matchesAlandSite } from "./aland-filter-pages.mjs";
 
 // These editions establish physical details and activities, never opening times.
@@ -28,7 +28,12 @@ export async function verifyMariebadDocument(document, fetchImpl) {
     signal: AbortSignal.timeout(16000),
   }, fetchImpl);
   if (response.url === url && !response.headers.has("refresh")) {
-    if (response.status === 304 && response.headers.get("etag") === etag) return;
+    if (response.status === 304 && response.headers.get("etag") === etag) {
+      // Response.ok excludes 304. Only a matching strong validator at the
+      // exact URL confirms that this conditional document check succeeded.
+      sourceChecks.publish({ key: url, status: 304, ok: true });
+      return;
+    }
     if (response.status === 200 && /^application\/pdf\b/i.test(response.headers.get("content-type") ?? "")) {
       const bytes = await readSourceResponse(response, "bytes");
       if (createHash("sha256").update(bytes).digest("hex") === digest) return;

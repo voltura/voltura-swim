@@ -182,3 +182,49 @@ test("Exceptions-only seed beyond the edition still blocks Pirkanmaa replacement
   // 5.1 eve follows normal schedules per the anchored holiday rule.
   assert.ok(!valkeSection.exceptions.some(e=>e.from==="2027-01-05"));
 });
+
+test("Nokia renews the published Epiphany edition only with the same prior hours and verified event restrictions", () => {
+  const prior = {url:nokia.url,checkedAt:"2026-12-12T08:15:17.339Z"};
+  const current = {url:nokia.url,checkedAt:"2026-12-30T06:00:00.000Z"};
+  const parsed = nokia.parse(markup[0],prior,nokia.id,markup[1]);
+  const section = {
+    id:nokia.id, sources:{hours:prior,hoursSupplement:parsed.hoursSupplement}, exceptions:parsed.exceptions,
+    hours:parsed.hours.map(h=>({...h,validTo:"2027-01-06"})),
+  };
+  const page = markup[1]
+    .replace("<p>Uimahalli on avoinna", "<strong>Maanantai 28.12. – keskiviikko 30.12.</strong><p>Uimahalli on avoinna")
+    .replace("<h2>Loppiainen:", "<p>Huom! uimareille ja vesijuoksijoille vain 3 rataa käytössä klo 13-18.</p><h2>Loppiainen:")
+    .replace("<h2>Sini Karsa", "<p>Huom! Kuntoaltaan matala pääty on 120cm syvä ja allas syvenee toiseen päätyyn (neljään metriin asti), joten jalat eivät suurimmaksi osin yletä pohjaan. Tämän vuoksi altaaseen menevien tulee olla uimataitoisia, tai uimataitoisen henkilön välittömässä läheisyydessä. Esimerkiksi kellukkeellinen lapsi on altaassa vanhemman vastuulla.</p><h2>Sini Karsa");
+  const next = nokia.parse(markup[0],current,nokia.id,page);
+  assert.equal(nokia.canReplace(section,next,current),true);
+  assert.equal(next.hours[0].validTo,"2027-01-31");
+  assert.match(next.hours[0].notes.join(" "),/kolme rataa/u);
+  assert.match(next.hours[0].notes.join(" "),/välittömässä läheisyydessä/u);
+  assert.throws(()=>nokia.parse(markup[0],current,nokia.id,page.replace("vain 3","vain 2")));
+  assert.throws(()=>nokia.parse(markup[0],current,nokia.id,page.replace("välittömässä","turvallisessa")));
+  assert.equal(nokia.canReplace({...section,exceptions:[]},next,current),false);
+  section.hours[0].week[0][0].start++;
+  assert.equal(nokia.canReplace(section,next,current),false);
+});
+
+test("Valkeakoski renews only the shorter edition with the matching unknown holiday-eve pair", () => {
+  const prior = {url:valke.url,checkedAt:"2026-12-12T08:15:17.339Z"};
+  const current = {url:valke.url,checkedAt:"2026-12-30T06:00:00.000Z"};
+  const parsed = valke.parse(markup[3],current,valke.id);
+  const section = {
+    id:valke.id, sources:{hours:prior},
+    hours:structuredClone(parsed.hours.map(h=>({...h,source:prior,validTo:"2027-01-06"}))),
+    exceptions:[...parsed.exceptions,...parsed.hours.map(({kind,label})=>({
+      from:"2027-01-05",to:"2027-01-05",kind,label,unconfirmed:true,
+    }))],
+  };
+  assert.equal(valke.canReplace(section,parsed,current),true);
+  const refreshed = {...section, ...parsed, holidays:[]};
+  const get = kind => hoursFor(refreshed,refreshed.hours.find(h=>h.kind===kind),"2027-01-05","fi");
+  assert.deepEqual(get("swim"),[{start:360,end:1215}]);
+  assert.deepEqual(get("entry"),[{start:360,end:1170}]);
+  assert.equal(valke.canReplace({...section,exceptions:section.exceptions.slice(0,-1)},parsed,current),false);
+  assert.equal(valke.canReplace({...section,hours:section.hours.slice(1)},parsed,current),false);
+  section.hours[1].week[1][0].start++;
+  assert.equal(valke.canReplace(section,parsed,current),false);
+});

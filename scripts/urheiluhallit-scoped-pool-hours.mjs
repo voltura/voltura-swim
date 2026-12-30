@@ -192,9 +192,36 @@ const offers = [
     swimNote:"Uimahallikohtainen sivu ilmoittaa uintiajan päättyvän 30 min ennen sulkua, yleinen poikkeuspäiväohje 15 min ennen. Tähän on merkitty aikaisempi 30 min raja; viimeistä sisäänpääsyä ei ole vahvistettu.",
     adult:"6,50", reduced:"3,70" },
 ];
+// These two editions are distinct. Only the 30 December Uimahalli
+// block (not Kuntosali) confirms Siltamäki from 11 January. Bind each
+// edition to its own opening-hours, venue and tariff pages.
+function edition(spec, local) {
+  if (local < d(30)) return spec;
+  if (spec.slug === "siltamaki") return {
+    ...spec,
+    regularProof:[4506, "SILTAMÄEN AUKIOLOAJAT", "5fb0c34ac5baa8cabc7227fe7edf3a8ee05ed83f633c8ec07fa993063c025e27"],
+    hallProof:[4024, "URHEILUHALLIT SILTAMÄKI", "f65a9e2c66e908f5380743153e3cbca17e4be16549ec9eb8a3b8f08e0e38714c"],
+    weeks:[siltEarly, siltLate, siltEarly],
+    labels:[...spec.labels, "Yleisöuinti"],
+    extraNotes:[[], [spec.extraNotes[1][0]], ["Koululaisuintien aikana uimahalli ja yläkerran pukuhuoneet on suljettu muilta asiakkailta."]],
+    // Tuesday 5.1 is still in the school break. The 7.1 school
+    // restriction resumes on Thursday, before the next regular week.
+    dates:[...spec.dates.filter(([day]) => day < j(11)), [j("05"), row([390,690], [780,1230])]],
+  };
+  return {
+    ...spec,
+    regularProof:[4531, "VUOSAAREN AUKIOLOAJAT", "48b37f1c54cea1509cf569d64271a4b5e34dc3c23d61d148780cee07f66d70d9"],
+    extraNotes:[spec.extraNotes[0], [spec.extraNotes[1][0],
+      "Hyppytorni on 25.1.2027 alkaen avoinna noin 20 min kerrallaan: ma klo 16.20 ja 19, ti ja to klo 17.45, ke klo 17 ja 19.30, pe klo 19, la ja su klo 12, 16.30 ja 19.",
+      "Monitoimiallas on varattu 20.2.2027 alkaen la–su klo 8–10.30 Folkhälsanin vauvauinteihin.",
+      "Allasalue 1 on 3.3.2027 alkaen koululaisuintien käytössä ke klo 14 asti ja pe klo 8.30–14. Allasalue 2 on avoinna normaalisti.",
+      "Torstaisin 3.3.2027 alkaen allasalueet avataan klo 6.15, mutta allasalueen 2 puku- ja pesutilat sekä höyrysauna vasta klo 8.",
+    ]],
+  };
+}
 function programme(spec, source) {
-  const starts = spec.slug === "siltamaki" ? [from, d(21)] : [from, j(25)];
-  const ends = [spec.firstEnd, spec.secondEnd];
+  const starts = spec.slug === "siltamaki" ? [from, d(21), j(11)] : [from, j(25)];
+  const ends = [spec.firstEnd, spec.secondEnd, spec.editionEnd];
   const groups = spec.weeks.flatMap((week,i) => {
     const base = { source, validFrom:starts[i], validTo:ends[i] };
     return [
@@ -224,7 +251,7 @@ function programme(spec, source) {
 export function urheiluhallitScopedProgramme(id, source) {
   const spec = offers.find(offer => offer.id === id);
   if (!spec) fail("programme id");
-  return programme(spec, source);
+  return programme(edition(spec, clock.format(new Date(source.checkedAt))), source);
 }
 function visitor(spec, section, source) {
   const fields = {}, sources = {};
@@ -261,12 +288,13 @@ export const scopedUrheiluhallitPools = offers.map(spec => {
       const at = new Date(source?.checkedAt ?? "");
       const local = Number.isFinite(at.getTime()) ? clock.format(at) : "";
       if (id !== spec.id || source?.url !== url || local < from || local > (spec.editionEnd ?? spec.secondEnd)) fail("edition");
-      check(url,html,spec.regularProof);
-      check(spec.hall,extra?.[0],spec.hallProof);
+      const current = edition(spec, local);
+      check(url,html,current.regularProof);
+      check(spec.hall,extra?.[0],current.hallProof);
       check(tariff,extra?.[1],priceProof);
-      return programme(spec,source);
+      return programme(current,source);
     },
-    ownsPrevious(section,parsed,now) {
+    ownsPrevious(section,current,now) {
       const proof = section.sources.hours, stamp = "2026-12-07T18:34:10.479Z";
       if (section.holidays.length || section.sources.hoursSupplement || Date.parse(proof.checkedAt) > now.getTime()) return false;
       const legacy = { label:"Yleisöuinti",kind:"swim",week:spec.weeks[0],validFrom:d("07"),validTo:spec.seedThrough,
@@ -295,6 +323,9 @@ export const scopedUrheiluhallitPools = offers.map(spec => {
       // with no 23.12/Easter rows; Siltamäki still carrying the copied
       // 11.–31.1 programme and no 23.12/unconfirmed-January rows).
       // Compared stamp-blind; every row must carry the proof stamp.
+      // Keep older migrations anchored to the pre-January edition.
+      // Compare current output independently to retain any unowned edits.
+      const parsed = programme(spec, proof);
       const comparison = rows => rows.map(h => ({...h,source:{...h.source,checkedAt:""}}));
       const previous = {
         hours:parsed.hours.map(h => h.kind === "swim"
@@ -316,7 +347,7 @@ export const scopedUrheiluhallitPools = offers.map(spec => {
         exceptions:parsed.exceptions.map(e => e.from === d(23) && e.kind === "swim"
           ? {from:d(23),to:d(23),kind:"swim",unconfirmed:true} : e),
       };
-      const candidates = [parsed,previous,labelled];
+      const candidates = [current,parsed,previous,labelled];
       // The deployed plain-label edition ended both entry and swim on 19 February.
       if (spec.slug === "vuosaari") candidates.push({...previous,
         hours:previous.hours.map(h => h.kind === "entry" && h.validFrom === j(25)

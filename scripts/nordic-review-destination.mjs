@@ -1,0 +1,40 @@
+import { correctedJessheimDestination } from "./norwegian-reviewed-location.mjs";
+import { exactReviewedDanish42Destination } from "./danish-42-identity.mjs";
+
+// A seed and its cloned draft can both point to the wrong venue. Compare
+// them with the operator identity captured by the original article review.
+export function matchesNordicReviewPin(facility, section, destination) {
+  const actual = [facility.name, facility.operator ?? "", facility.municipalityCode, section.name, section.address ?? null,
+    section.environment, Boolean(section.reservationOnly)];
+  if (!Array.isArray(destination) || destination.length !== actual.length ||
+      !actual.every((value, i) => i === 4 || value === destination[i])) return false;
+  if (actual[4] === destination[4] || correctedJessheimDestination(facility, section, destination[4])) return true;
+  // A handful of Danish entrance/postal address pairs already have exact
+  // witnesses, including the street numbers, website and coordinates.
+  return section.id.startsWith("dk-") && exactReviewedDanish42Destination(facility, section, facility,
+    { ...section, address: destination[4] });
+}
+
+// Two older destination articles still identify Jetsmark by its retired
+// opening-hours page. Only the same pinned pool has this replacement.
+export function matchesReviewWebsite(section, expected) {
+  return section.website === expected || section.id === "dk-jetsmark-svoemmehal" &&
+    expected === "https://jic.dk/aabningstid/" && section.website === "https://jic.dk/svoemmehal.html";
+}
+
+// A reviewed fact belongs to one site and can only reach the same operator,
+// physical venue and section. Keep the existing pinned-address exceptions.
+export function isNordicReviewDestination(market, facility, section, entry, review, checkedAt) {
+  const owner = entry?.facility;
+  const seed = entry?.section;
+  return Boolean(review && seed && owner && section.id.startsWith(market + "-") &&
+    (!review.sectionId || review.sectionId === section.id) &&
+    facility.id === (review.facilityId ?? section.id) && matchesReviewWebsite(section, review.website ?? review.url) &&
+    (review.destination === undefined && !review.digest || matchesNordicReviewPin(facility, section, review.destination)) &&
+    facility.id === owner.id && facility.name === owner.name && facility.operator === owner.operator &&
+    facility.municipalityCode === owner.municipalityCode && section.id === seed.id &&
+    matchesReviewWebsite(section, seed.website) && section.name === seed.name && section.environment === seed.environment &&
+    (section.address === seed.address || market === "no" && correctedJessheimDestination(facility, section, seed.address) ||
+      market === "dk" && exactReviewedDanish42Destination(owner, seed, facility, section)) &&
+    Date.parse(review.checkedAt) <= Date.parse(checkedAt));
+}

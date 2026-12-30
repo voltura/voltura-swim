@@ -69,11 +69,15 @@ export function journalReceipts(text) {
       const kind = /redirect|destination/iu.test(match[2]) ? "redirect" :
         /fetch failed|timeout|timed out|HTTP [45]\d\d/iu.test(match[2]) ? "download" :
         /exception|christmas|holiday|notice/iu.test(match[2]) ? "notice" : "source-review";
+      // Only a collector's explicit label scopes a parser failure. Older
+      // or unlabelled source diagnostics still apply to the whole path.
+      const field = match.index === undefined ? undefined :
+        / · (hours|filters|admission|facts|status)$/u.exec(message.slice(0, match.index))?.[1];
       if (!issues.has(id)) issues.set(id,new Map());
-      issues.get(id).set(key,kind);
+      issues.get(id).set(key + "|" + (field ?? ""), field ? [key, kind, field] : [key, kind]);
     } catch { /* Skip malformed journal records. */ }
   }
-  return [...entries].map(([id,row]) => ({...row, issues:[...issues.get(id) ?? []]}))
+  return [...entries].map(([id,row]) => ({...row, issues:[...issues.get(id)?.values() ?? []]}))
     .sort((a,b) => b.at.localeCompare(a.at));
 }
 
@@ -86,17 +90,18 @@ export function matchReceipts(report, receipts) {
   summary.matchedRun = matching?.run;
   if (!latest) return [];
   const failed = new Map(latest.held.map(([key,status,streak]) => [key, { status, streak }]));
-  const issues = new Map(latest.issues);
+  const issues = new Map((latest.issues ?? []).map(([id, kind, field]) => [id + "|" + (field ?? ""), kind]));
   const existing = new Map(queue.map(t => [t.section + "|" + t.field + "|" + pathId(t.url), t]));
   for (const row of registry) {
     for (const source of row.sources) {
       const id = pathId(source.url);
+      const field = source.field === "venue" ? "hours" : source.field;
+      // Transport failures affect every use of a shared download.
       const incident = failed.get(id);
-      const diagnostic = issues.get(id);
+      const diagnostic = issues.get(id + "|" + field) ?? issues.get(id + "|");
       if (!incident && !diagnostic) continue;
       if (diagnostic) source.diagnostic = diagnostic;
       source.lastDownloadFailure = incident;
-      const field = source.field === "venue" ? "hours" : source.field;
       const key = row.section + "|" + field + "|" + id;
       const task = existing.get(key);
       if (task) {

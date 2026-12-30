@@ -8,22 +8,34 @@ const recurring = "Vuxensim och morgonsim fortsätter som vanligt under ordinari
 const wall = "Längre ner hittar du tider som gäller utanför dessa datum.";
 export const vanningenHolidayNotice = "Träningsbassängen och undervisningsbassängen har separata jultider.";
 
+const shorterCaption = "Tabellen visar öppettider under jul och nyår för det allmänna badet på Vanningen.";
+const datedFrom = "2026-12-29";
+export const vanningenDatedOnly = ($, table) => lines($, table.children("caption"))[0] === shorterCaption;
+
 export function vanningenChristmasTable($, source, today, prior) {
   const expect = today <= to && prior?.notices?.some(item => item.url === url &&
-    item.from === from && item.to === to && item.text === vanningenHolidayNotice);
-  const tables = $("main table").filter((_, node) => lines($, $(node).children("caption"))[0] === caption);
+    (item.from === from || item.from >= datedFrom && item.from <= to) && item.to === to && item.text === vanningenHolidayNotice);
   const fromPage = $("main time[datetime]").first().attr("datetime")?.slice(0, 10);
-  if (!tables.length && !(today <= to && (expect || fromPage === "2026-12-17"))) return tables;
+  // The municipality removes elapsed dates each morning. The page timestamp
+  // must still match the start of the complete remaining holiday board.
+  const revised = fromPage >= datedFrom && fromPage <= to;
+  const tables = $("main table").filter((_, node) => lines($, $(node).children("caption"))[0] === (revised ? shorterCaption : caption));
+  if (!tables.length && !(today <= to && (expect || revised || fromPage === "2026-12-17"))) return tables;
   const canonical = $("link[rel=canonical]").attr("href");
   const proof = lines($, tables.children("caption"));
-  if (tables.length !== 1 || source.url !== url || !canonical || new URL(canonical, url).href !== url ||
-      fromPage !== "2026-12-17" || !proof.includes(wall) || !proof.includes(recurring)) {
+  const supported = revised ? today >= fromPage && today <= to && Number.isFinite(Date.parse(fromPage)) &&
+    new Date(fromPage).toISOString().slice(0, 10) === fromPage && lines($, $("main p")).includes(
+    "Under jul och nyår gäller andra öppettider för badhuset. Endast träningsbassängen är öppen.") :
+    fromPage === "2026-12-17" && proof.includes(wall) && proof.includes(recurring);
+  if (tables.length !== 1 || source.url !== url || !canonical || new URL(canonical, url).href !== url || !supported) {
     throw new Error("Missing or incomplete reviewed Vanningen Christmas edition");
   }
   return tables;
 }
 
 export function vanningenChristmas($, table, swim, entry, recurringSwim, recurringEntry) {
+  const revised = vanningenDatedOnly($, table);
+  const firstDay = revised ? $("main time[datetime]").first().attr("datetime").slice(0, 10) : from;
   const parsed = new Map();
   for (const tr of table.find("tr").toArray()) {
     const cols = $(tr).children("th,td");
@@ -34,12 +46,22 @@ export function vanningenChristmas($, table, swim, entry, recurringSwim, recurri
     const [, first, last, month] = match;
     const iso = day => (month === "12" ? "2026-12-" : "2027-01-") + day.padStart(2, "0");
     const start = iso(first ?? last), end = iso(last);
-    if (start < from || end > to || start > end ||
+    if (start < firstDay || end > to || start > end ||
         [start, end].some(date => !Number.isFinite(Date.parse(date)) || new Date(date).toISOString().slice(0, 10) !== date)) {
       throw new Error("Invalid Vanningen Christmas date");
     }
     const closed = slots.length === 1 && slots[0] === "Stängt";
+    // The later board puts morning and adult sessions in the dated rows,
+    // with an explicit gap before adult swimming and no adjacent weekly table.
+    const extra = [];
+    if (revised && (start === "2026-12-30" || start === "2027-01-04")) {
+      if (start !== end || slots.shift() !== "07.00-08.30 Morgonsim" || slots.shift() !== "10.00-12.00 Vuxensim") {
+        throw Error("Incomplete Vanningen morning programme");
+      }
+      extra.push({ start: 420, end: 510, note: "Motionssim" }, { start: 600, end: 720, note: "18-årsgräns", restricted: true });
+    }
     const windows = closed ? [] : slots.slice(0, 2).map((text, i) => {
+      if (revised) text = text.replace(/ Motionssim$/u, " Motionssimning");
       const match = /^(\d{1,2}[.:]\d{2}[-–]\d{1,2}[.:]\d{2})\s+(Lek och bad|Motionssimning)$/iu.exec(text);
       if (!match || match[2].toLowerCase() !== (i === 0 ? "lek och bad" : "motionssimning")) {
         throw new Error("Unexpected Vanningen holiday activity");
@@ -49,11 +71,18 @@ export function vanningenChristmas($, table, swim, entry, recurringSwim, recurri
     const limit = /^(?:Kassan stänger kl[.] )(\d{1,2})[.:](\d{2})[.]?$/iu.exec(slots[2] ?? "");
     const gateEnd = limit && minutes(limit[1], limit[2]);
     if (!closed && (slots.length !== 3 || windows.length !== 2 || windows[0].end !== windows[1].start ||
+      extra.length && extra[1].end !== windows[0].start ||
       !Number.isFinite(gateEnd) || !(gateEnd > windows[1].start && gateEnd <= windows[1].end))) {
       throw new Error("Incomplete Vanningen holiday water or gate times");
     }
     for (let date = start; date <= end; date = addDays(date, 1)) {
       if (parsed.has(date)) throw new Error("Overlapping Vanningen holiday dates");
+      if (revised) {
+        const gate = closed ? [] : extra.length ? [{ start: extra[0].start, end: extra[0].end },
+          { start: extra[1].start, end: gateEnd }] : [{ start: windows[0].start, end: gateEnd }];
+        parsed.set(date, [[...extra, ...windows], gate]);
+        continue;
+      }
       const day = weekday(date);
       const extras = !closed && !["2026-12-23", "2027-01-06"].includes(date);
       // Explicit morning/adult sessions are excluded when they touch the
@@ -65,23 +94,24 @@ export function vanningenChristmas($, table, swim, entry, recurringSwim, recurri
     }
   }
   const exceptions = [];
-  for (let date = from; date <= to; date = addDays(date, 1)) {
+  for (let date = firstDay; date <= to; date = addDays(date, 1)) {
     const windows = parsed.get(date);
     if (!windows) throw new Error("Incomplete Vanningen Christmas date range");
     addOverride(exceptions, swim, date, windows[0]);
     addOverride(exceptions, entry, date, windows[1]);
   }
-  return { exceptions, notice: { from, to, url, text: vanningenHolidayNotice } };
+  return { exceptions, notice: { from: firstDay, to, url, text: vanningenHolidayNotice } };
 }
 
 export function vanningenTeachingChristmas($, table, source, today) {
   const teachingUrl = "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/vanningen/bassanger-bubbelpool-och-bastu";
-  const first = "2026-12-19";
-  if (today > to || source.url !== teachingUrl || !/Måndag 21\/12/u.test(table.text())) return;
+  const revised = /Måndag 28\/12/u.test(table.text());
+  const first = revised ? "2026-12-28" : "2026-12-19";
+  if (today > to || source.url !== teachingUrl || !revised && !/Måndag 21\/12/u.test(table.text())) return;
   const canonical = $("link[rel=canonical]").attr("href");
   const edition = $("main time[datetime]").first().attr("datetime")?.slice(0, 10);
   const proof = "Under jul och nyår har vi undervisningsbassängen öppen 12-16 under ordinarie öpettider och när vi har öppet som helg gäller tiden 10-15 (23/12 och 6/1).";
-  if (!canonical || new URL(canonical, teachingUrl).href !== teachingUrl || edition !== "2026-12-17" ||
+  if (!canonical || new URL(canonical, teachingUrl).href !== teachingUrl || edition !== (revised ? "2026-12-27" : "2026-12-17") || edition > today ||
     !lines($, table.closest(".sv-collapsible-content").find("p")).some(row => row.startsWith(proof))) {
     throw new Error("Unrecognized Vanningen teaching-pool holiday edition");
   }
@@ -94,9 +124,9 @@ export function vanningenTeachingChristmas($, table, source, today) {
     const cols = $(tr).children("th,td");
     const [label] = lines($, cols.eq(0));
     const cells = lines($, cols.eq(1));
-    const match = /^(\p{L}+) (\d{1,2})\/12$/u.exec(label ?? "");
-    const date = match && "2026-12-" + match[2].padStart(2, "0");
-    if (cols.length !== 2 || !date || date < first || date > "2026-12-25" ||
+    const match = /^(\p{L}+) (\d{1,2})\/(12|1)$/u.exec(label ?? "");
+    const date = match && (match[3] === "12" ? "2026-12-" : "2027-01-") + match[2].padStart(2, "0");
+    if (cols.length !== 2 || !date || date < first || date > addDays(first, 6) ||
        match[1] !== weekdays[weekday(date)] || dated.has(date) || cells.length !== 1) {
       throw new Error("Invalid Vanningen teaching-pool holiday day");
     }

@@ -1,6 +1,6 @@
 import { addDays, weekday } from "../src/availability.ts";
 import { normal } from "./stockholm.mjs";
-import { clockRanges, weekdays } from "./swedish-timetable.mjs";
+import { clockRanges, lines, weekdays } from "./swedish-timetable.mjs";
 
 const url = "https://nybrosimhall.se/oppettider/";
 const booking = "https://nybrosimhall.goactivebooking.com/service-categories/3";
@@ -16,6 +16,35 @@ const holidays = new Map([
   ["2027-01-05", "trettondagsafton tisdag"], ["2027-01-06", "trettondedag jul onsdag"],
 ]);
 
+// During the holiday-only edition the regular programmes explicitly send
+// every weekday to the dated board. A partly missing regular table without
+// those references must still fail the previous-programme check.
+export function nybroHolidayOnly($, answer) {
+  const fullWeek = nodes => {
+    const days = lines($, nodes).flatMap(row => {
+      const match = row.match(/^(\p{L}+): Se jullovs öppettider$/u);
+      return match ? [match[1].toLowerCase().replace(/ar$/u, "")] : [];
+    });
+    return days.join("|") === weekdays.join("|");
+  };
+  const mainPool = answer("Stora bassängen").children("h3");
+  return ["Motionssim", "Frisim"].every(label => fullWeek(mainPool.filter((_, node) =>
+    normal($(node).text()) === label).nextUntil("h3,blockquote", "p"))) &&
+    fullWeek(answer("Familjebad").children("p"));
+}
+
+export function nybroReception($, panel, date) {
+  const i = weeks[Math.floor((Date.parse(date) - Date.parse(start)) / 604800000)];
+  const title = panel.children("h2").filter((_, node) => normal($(node).text()).toLowerCase() === "vecka " + i);
+  if (!title.length) return;
+  const name = (holidays.get(date)?.split(" ")[0] ?? weekdays[weekday(date)]) + ":";
+  const values = lines($, title.nextUntil("h2", "p")).filter(row => row.toLowerCase().startsWith(name));
+  if (title.length !== 1 || values.length !== 1 || !/^[^:]+:\s*\d\d:\d\d\s*[-–]\s*\d\d:\d\d$/u.test(values[0])) {
+    throw Error("Incomplete Nybro reception shift on " + date);
+  }
+  return clockRanges(values[0]);
+}
+
 export function nybroChristmas($, source, today, { detailed, generic }) {
   // This is a reviewed edition, not a calendar that may roll forward on the same weekday pattern.
   if (source.url !== url || today < "2026-12-12" || today > end) return;
@@ -24,7 +53,12 @@ export function nybroChristmas($, source, today, { detailed, generic }) {
     detailed.length !== 1 || generic.children("h2").filter((_, node) => normal($(node).text()) === "2027").length !== 1) {
     throw new Error("Missing reviewed Nybro holiday timetable");
   }
-  let week = -1;
+  // A completed week may disappear as a whole. A missing weekday in a
+  // retained week, or a gap before today, remains a collection failure.
+  const first = normal(detailed.children("h2").filter((_, node) => normal($(node).text())).first().text()).match(/^Vecka (\d{1,2})$/iu);
+  const offset = first ? weeks.indexOf(first[1]) : -1;
+  if (offset < 0 || offset > 0 && today < addDays(start, offset * 7)) throw Error("Unexpected Nybro holiday week");
+  let week = offset - 1;
   const days = new Map();
   let day;
   const finish = () => {
@@ -42,7 +76,7 @@ export function nybroChristmas($, source, today, { detailed, generic }) {
     if (node.tagName === "h2") {
       finish();
       const heading = text.match(/^Vecka (\d{1,2})$/iu);
-      if (!heading || heading[1] !== weeks[++week] || days.size !== week * 7) throw new Error("Unexpected Nybro holiday week");
+      if (!heading || heading[1] !== weeks[++week] || days.size !== (week - offset) * 7) throw new Error("Unexpected Nybro holiday week");
       continue;
     }
     if (node.tagName === "hr") { finish(); continue; }
@@ -50,9 +84,9 @@ export function nybroChristmas($, source, today, { detailed, generic }) {
     const dateRow = text.match(/^(.+) (\d{1,2})\/(12|1)$/u);
     if (dateRow) {
       finish();
-      const date = addDays(start, days.size);
+      const date = addDays(start, offset * 7 + days.size);
       const label = holidays.get(date) ?? weekdays[weekday(date)];
-      if (week !== Math.floor(days.size / 7) || date > end || Number(dateRow[2]) !== Number(date.slice(8, 10)) ||
+      if (week !== offset + Math.floor(days.size / 7) || date > end || Number(dateRow[2]) !== Number(date.slice(8, 10)) ||
         Number(dateRow[3]) !== Number(date.slice(5, 7)) || dateRow[1].toLowerCase() !== label) {
         throw new Error("Unexpected Nybro holiday date: " + text);
       }
@@ -66,12 +100,13 @@ export function nybroChristmas($, source, today, { detailed, generic }) {
     else if (drop) day.drop.push(clockRanges(drop[1])[0]);
     else if (day.date === "2026-12-22" && text === "Motionssim/frisim från kl. 10:00" && !day.earlyLap) day.earlyLap = true;
     else if (day.date === "2026-12-22" && text === "Familjebad öppnar 12:30 pga Babysim" && !day.lateFamily) day.lateFamily = true;
+    else if (text === "Bubbelpoolen är i dag avstängd." && !day.whirlpool) day.whirlpool = text;
     else if (gap && !day.break) day.break = clockRanges(gap[1])[0];
     else if (/^Boka badpass$/iu.test(text) && !day.link && row.find("a[href]").length === 1 &&
       row.find("a[href]").attr("href") === booking) day.link = true;
     else throw new Error("Unrecognized Nybro holiday row: " + text);
   }
   finish();
-  if (days.size !== 21 || week !== 2) throw new Error("Incomplete Nybro holiday timetable");
+  if (days.size !== (3 - offset) * 7 || week !== 2) throw new Error("Incomplete Nybro holiday timetable");
   return days;
 }

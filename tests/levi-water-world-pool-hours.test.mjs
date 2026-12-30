@@ -54,3 +54,20 @@ test("Water World Levi keeps the complete last-good record on missing or changed
     [new Date("2027-01-31T22:00:00Z"), operator, tourism, 200],
   ]) assert.deepEqual((await collect(prior, at, official, extra, status)).facilities[0], prior.facilities[0]);
 });
+
+test("Levi retires only the matching Christmas rows from both websites after the holiday", async () => {
+  const prior = await collect(await seed());
+  const current = new Date("2026-12-30T12:00:00Z");
+  const hotel = operator.replace("<p>Jouluaattona 24.12. avoinna klo 10–16</p>", "");
+  const guide = tourism.replace("On Christmas eve 24.12. from 10.00 to 16.00. ", "");
+  const next = (await collect(prior,current,hotel,guide)).facilities[0].sections[0];
+  const old = prior.facilities[0].sections[0];
+  assert.equal(next.sources.hours.checkedAt,current.toISOString());
+  assert.deepEqual(next.exceptions,old.exceptions);
+  assert.deepEqual(next.hours,old.hours.map(group=>({...group,source:next.sources.hours})));
+  for (const [at, first, second] of [
+    [now,hotel,guide], [current,operator,guide], [current,hotel,tourism],
+    [current,hotel.replace("klo 11 asti", "klo 10 asti"),guide],
+    [current,hotel,guide.replace("half-hour", "quarter-hour")],
+  ]) assert.deepEqual((await collect(prior,at,first,second)).facilities[0].sections[0],old);
+});

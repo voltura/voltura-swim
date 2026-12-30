@@ -1,8 +1,10 @@
 import { load } from "cheerio";
-import { checkEdition, EDITION_START, EDITION_END, interval, normalized, regularHours } from "./iceland-pool-hours-shared.mjs";
+import { checkEdition, EDITION_START, EDITION_END, interval, normalized, pageTables, regularHours } from "./iceland-pool-hours-shared.mjs";
 
 export const grundarfjordurUrl = "https://www.grundarfjordur.is/is/thjonusta/ithrottir-og-tomstundir/ithrottamidstod";
 export const grundarfjordurEnglishUrl = "https://www.grundarfjordur.is/is/eng/sports-leisure-activities/grundarfjordur-sports-center";
+import { isVisibleIcelandEvidence } from "./iceland-operating-notices.mjs";
+
 const slug = "grundarfjordur";
 
 // Only scan visible pool-page content, not regular table cells or unrelated linked cards.
@@ -19,7 +21,9 @@ function assertNoPoolNotice($, lang, labels) {
   const isSwimTable = node => {
     if (!node.is("table")) return false;
     const columns = node.find("tr").first().children("th,td").toArray().map(cell => normalized($(cell).text()));
-    return columns.length === 3 && columns[0] === "" && columns[1] === labels[0] && columns[2] === labels[1];
+    return columns.length === 3 && ((columns[0] === "" && columns[1] === labels[0] && columns[2] === labels[1]) ||
+      (columns[0] === "Dagur" && columns[1].startsWith("Vetur") && columns[2].startsWith("Sumar")) ||
+      (columns[0] === "Day" && columns[1].startsWith("Winter") && columns[2].startsWith("Summer")));
   };
   const exactChange = value => value.split(/[.!?;]\s+/u).some(clause => pool.test(clause) && change.test(clause));
   const blocks = box.find("h2, h3, h4, h5, p, li, [role='alert'], .notice, .alert, .announcement");
@@ -42,6 +46,31 @@ function assertNoPoolNotice($, lang, labels) {
   }
 }
 
+// Both revised language editions put winter first and include explicit
+// season boundaries in the column headers. A single older translation
+// cannot establish Saturday opening.
+function seasonalTable($, lang) {
+  const local = lang === "is";
+  const headers = local ? ["Dagur", "Vetur 1. okt – 30. apríl", "Sumar 1. maí – 30. sept."] :
+    ["Day", "Winter 1 Oct – 30 Apr", "Summer 1 May – 30 Sep"];
+  const days = local ? ["Mánudagar til föstudaga", "Laugardagar", "Sunnudagar"] : ["Monday to Friday", "Saturday", "Sunday"];
+  const caption = local ? "Opnunartími eftir árstíð" : "Swimming pool opening hours by season";
+  const narrative = normalized($(".entryContent").text());
+  const tables = pageTables($).filter(rows => rows[0]?.[0] === headers[0]);
+  const rows = tables[0];
+  if ($(".entryContent").length !== 1 || !isVisibleIcelandEvidence($, $("h1")[0]) ||
+      $(".entryContent table caption").toArray().filter(node => normalized($(node).text()) === caption).length !== 1 ||
+      tables.length !== 1 || rows.length !== 4 || rows[0].join("|") !== headers.join("|") ||
+      rows.slice(1).some((row,i) => row.length !== 3 || row[0] !== days[i]) ||
+      rows[3][1] !== (local ? "Lokað" : "Closed") ||
+      (local ? !narrative.includes("Opnunartími sundlaugar") : !narrative.includes("The pool is open all year."))) {
+    throw Error("Grundarfjörður seasonal pool table changed or ambiguous");
+  }
+  const weekday = rows[1][1].split(local ? " og " : " and ").map(interval);
+  if (weekday.length !== 2 || weekday[0].end >= weekday[1].start) throw Error("Invalid Grundarfjörður weekday split");
+  return { weekday, saturday:[interval(rows[2][1])], summer:rows.slice(1).map(row => interval(row[2])) };
+}
+
 function scopedTable(html, lang) {
   const $ = load(html);
   const title = lang === "is" ? "Íþróttamiðstöð (sundlaug og íþróttahús)" :
@@ -49,6 +78,11 @@ function scopedTable(html, lang) {
   const heads = $("h1").toArray().map(node => normalized($(node).text()));
   const labels = lang === "is" ? ["Sumaropnun", "Vetraropnun", "Mánudaga til föstudaga:", "Laugardaga:", "Sunnudaga:"] :
     ["Summer opening", "Winter opening", "Monday to Friday", "Saturday", "Sunday"];
+  const newTitle = lang === "is" ? "Sundlaug og íþróttamiðstöð Grundarfjarðar" : "Swimming Pool and Sports Center in Grundarfjörður";
+  if (heads.length === 1 && heads[0] === newTitle) {
+    assertNoPoolNotice($, lang, labels);
+    return seasonalTable($, lang);
+  }
   if (heads.length !== 1 || heads[0] !== title) throw new Error("Grundarfjörður source does not identify the pool");
   assertNoPoolNotice($, lang, labels);
   const narrative = normalized($(".entryContent").first().text());
@@ -90,10 +124,11 @@ export function parseGrundarfjordur(native, source, venueSlug, english) {
   if (JSON.stringify(is.weekday) !== JSON.stringify(en.weekday) || JSON.stringify(is.summer) !== JSON.stringify(en.summer)) {
     throw new Error("Grundarfjörður translations disagree beyond the unresolved Saturday scope");
   }
-  const week = [...Array.from({ length: 5 }, () => is.weekday), null, []];
+  if (JSON.stringify(is.saturday) !== JSON.stringify(en.saturday)) throw Error("Grundarfjörður Saturday translations disagree");
+  const week = [...Array.from({ length: 5 }, () => is.weekday), is.saturday ?? null, []];
   const hours = regularHours("Sundlaug og heitir pottar", "swim", week, EDITION_START, EDITION_END, source);
   hours.facilityOnly = true;
-  hours.notes = ["Vetrartími á laugardögum er óstaðfestur. Opnunartímar á frídögum geta verið aðrir."];
+  hours.notes = is.saturday ? ["Opnunartímar á frídögum geta verið aðrir."] : ["Vetrartími á laugardögum er óstaðfestur. Opnunartímar á frídögum geta verið aðrir."];
   const admission = regularHours("Innganga · óstaðfest", "entry", Array(7).fill(null), EDITION_START, EDITION_END, source);
   admission.notes = ["Síðasti inngöngutími er ekki staðfestur."];
   return { hours: [hours, admission], preserveExistingExceptions: true };

@@ -47,7 +47,7 @@ export const english = {
   travelMode: "Travel mode", routeDefault: "Maps default", driving: "Driving", walking: "Walking", transit: "Public transport", cycling: "Cycling",
   settings: "Settings", clear: "Clear filters", close: "Close", remove: "Remove {filter}",
   indoor: "Indoor", outdoor: "Outdoor", mixed: "Indoor and outdoor", environment: "Pool setting", any: "Any",
-  length: "Pool length", temperature: "Water temperature", limited: "Restricted access",
+  length: "Pool length", poolWidth: "Width", poolDepth: "Depth", temperature: "Water temperature", limited: "Restricted access",
   sauna: "Sauna", hotTub: "Hot tub", gym: "Gym", classes: "Classes", babysim: "Baby swimming", present: "Available",
   divingTower: "Diving tower", cafe: "Café", accessible: "Accessibility adaptations", relaxArea: "Relaxation area",
   spa: "Spa",
@@ -191,6 +191,13 @@ const clearSearchLabels: Record<Language, string> = {
   sv: "Rensa sökning", "zh-TW": "清除搜尋",
 };
 
+const poolMeasurements: Record<Exclude<Language, "en">, readonly [width: string, depth: string]> = {
+  sv: ["Bredd", "Djup"], da: ["Bredde", "Dybde"], nb: ["Bredde", "Dybde"], de: ["Breite", "Tiefe"],
+  es: ["Anchura", "Profundidad"], fr: ["Largeur", "Profondeur"], is: ["Breidd", "Dýpt"], it: ["Larghezza", "Profondità"],
+  ja: ["幅", "水深"], nl: ["Breedte", "Diepte"], pl: ["Szerokość", "Głębokość"], fi: ["Leveys", "Syvyys"],
+  "pt-BR": ["Largura", "Profundidade"], "pt-PT": ["Largura", "Profundidade"], "zh-TW": ["寬度", "水深"],
+};
+
 const photoFullscreenLabels: Record<Exclude<Language, "en">, readonly [open: string, exit: string]> = {
   da: ["Vis billedet i fuld skærm", "Afslut fuldskærmsvisning"],
   de: ["Foto im Vollbild öffnen", "Vollbildansicht verlassen"],
@@ -235,6 +242,9 @@ const directoryExtraTranslations = Object.fromEntries(Object.entries(directoryEx
 
 export function translate(locale: Language, message: Message, values: Record<string, string | number> = {}): string {
   if (message === "clearSearch") return clearSearchLabels[locale];
+  if (locale !== "en" && (message === "poolWidth" || message === "poolDepth")) {
+    return poolMeasurements[locale][message === "poolWidth" ? 0 : 1];
+  }
   if (locale !== "en" && (message === "fullscreenPhoto" || message === "exitFullscreenPhoto")) {
     return photoFullscreenLabels[locale][message === "fullscreenPhoto" ? 0 : 1];
   }

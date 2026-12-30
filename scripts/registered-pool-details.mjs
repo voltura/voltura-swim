@@ -235,13 +235,24 @@ export function sorredsbadetPoolDetails($) {
   return { pools, schedules: [], notes: [] };
 }
 
-function temperatures(text, valueOnly = false) {
-  const value = valueOnly ? text.trim().replace(/^(?:cirka|ca\.?)\s+/iu, "").replace(/\.$/u, "") : text;
+function temperatures(text, valueOnly = false, prefix) {
+  const original = valueOnly ? text.trim().replace(/\.$/u, "") : text;
+  const value = valueOnly ? original.replace(/^(?:cirka|ca\.?)\s+/iu, "") : original;
   const range = value.replace(/\bmellan\s+(\d{1,2}(?:[.,]\d+)?)\s+och\s+(\d{1,2}(?:[.,]\d+)?)/giu, "$1–$2");
   const match = range.match(/(\d{1,2}(?:[.,]\d+)?)(?:(?:\s*[-–]\s*|\s+till\s+)(\d{1,2}(?:[.,]\d+)?))?\s*(?:[°º]\s*C\b|[°º](?!\p{L}|\s*F(?!\p{L}))|(?:- ?|varma\s+)?grad(?:er|ig[at])\b)/iu);
   if (!match || (valueOnly && match[0] !== range)) return {};
   const min = number(match[1]), max = number(match[2] ?? match[1]);
-  return min > 0 && min <= max && max <= 45 ? { temperature: [min, max] } : {};
+  if (!(min > 0 && min <= max && max <= 45)) return {};
+  if (prefix !== undefined) {
+    // At some named sources the qualifier belongs to the reviewed prefix;
+    // at others it sits in the value. Only a qualifier directly before the
+    // selected degrees counts. "Cirka 65 kvadratmeter" is about floor area.
+    const before = prefix + original.slice(0, original.length - value.length) + range.slice(0, match.index);
+    if (/(?:^|\s)(?:cirka|ca\.?|omkring|kring|runt|ungefär)\s*$/iu.test(before)) {
+      return min === max ? { temperatureApproximate: min } : { temperatureRangeApproximate: [min, max] };
+    }
+  }
+  return { temperature: [min, max] };
 }
 
 export function hagabadetPoolDetails($, url, venue, checkedAt) {
@@ -293,6 +304,14 @@ export async function collectActicPoolTemperature(venue, section, prior, fetchOf
 
 function refreshPoolReadings(section, prior, config, html, source, field, read, sourceField = field + "Source") {
   const { heading, headings = {}, prefixes = {}, allPoolsPrefix, suffixes = {}, selector, selectors = {}, splitLineBreaks, splitSentences, splitOn } = config;
+  const qualified = field === "temperature" && config.preserveApproximation;
+  const fields = qualified ? ["temperature", "temperatureApproximate", "temperatureRangeApproximate"] : [field];
+  const apply = (pool, values, evidence) => {
+    if (qualified && (pool.temperatureMinimum || pool.temperatureSource && pool.temperatureSource.url !== evidence.url)) return pool;
+    const updated = { ...pool };
+    for (const key of fields) delete updated[key];
+    return { ...updated, ...values, [sourceField]: evidence };
+  };
   const $ = html === undefined ? undefined : load(html);
   const selectedLines = selection => $(selection).toArray().flatMap(node => {
     if (!splitLineBreaks) return [normal($(node).text())];
@@ -312,7 +331,8 @@ function refreshPoolReadings(section, prior, config, html, source, field, read, 
       if (pool[sourceField]?.checkedAt === source.checkedAt) return pool;
       const last = prior?.pools?.find(item => item.name === pool.name && item.kind === pool.kind
         && item[sourceField]?.url === source.url);
-      return last?.[field] ? { ...pool, [field]: last[field], [sourceField]: last[sourceField] } : pool;
+      const saved = fields.find(key => last?.[key] !== undefined);
+      return saved ? apply(pool, { [saved]: last[saved] }, last[sourceField]) : pool;
     }
     const scopedLines = poolSelector ? selectedLines(poolSelector) : poolHeading ? facilityPageText($, poolHeading) : lines;
     const groups = splitOn ? scopedLines.flatMap(line => line.split(splitOn)) : scopedLines;
@@ -321,12 +341,12 @@ function refreshPoolReadings(section, prior, config, html, source, field, read, 
       const lower = line.toLocaleLowerCase("sv");
       return (!prefix || lower.startsWith(prefix)) && (!suffix || lower.endsWith(suffix));
     }).map(line => read(line, prefix?.length ?? 0)).filter(Boolean);
-    if (readings.length && readings.every(value => String(value) === String(readings[0]))) {
-      return { ...pool, [field]: readings[0], [sourceField]: source };
+    if (readings.length && readings.every(value => JSON.stringify(value) === JSON.stringify(readings[0]))) {
+      return apply(pool, qualified ? readings[0] : { [field]: readings[0] }, source);
     }
-    if (!pool[field] || pool[sourceField]?.url !== source.url) return pool;
+    if (!fields.some(key => pool[key] !== undefined) || pool[sourceField]?.url !== source.url) return pool;
     const updated = { ...pool };
-    delete updated[field];
+    for (const key of fields) delete updated[key];
     delete updated[sourceField];
     return updated;
   });
@@ -340,6 +360,11 @@ export function refreshNamedPoolTemperatures(section, prior, config, html, sourc
     const [water] = text.split(config.valueBefore, 1);
     // This source separates its seasonal water temperatures with a slash.
     const reading = config.seasonalRange ? water.replace(/(?<=\d)\s*\/\s*(?=\d)/gu, "–") : water;
+    if (config.preserveApproximation) {
+      const prefix = config.valueOnly ? line.slice(0, prefixLength) : "";
+      const result = temperatures(reading, config.valueOnly, prefix);
+      return Object.keys(result).length ? result : undefined;
+    }
     const temperature = temperatures(reading, config.valueOnly).temperature;
     if (!config.approximate) return temperature;
     return temperature && temperature[0] === temperature[1] ? temperature[0] : undefined;
@@ -528,17 +553,38 @@ export function ekeroPoolDetails($, source) {
   return { pools, schedules, notes };
 }
 
-export function midgardsbadetOutdoorDetails($) {
-  const heading = $("main h2").filter((_, node) => normal($(node).text()) === "Bassänger").first();
+export function midgardsbadetOutdoorDetails($, url, venue, checkedAt, previous) {
+  const main = $("main").clone();
+  main.find("[hidden],[aria-hidden=true i],[inert],template,noscript,script,style").remove();
+  const heading = main.find("h2").filter((_, node) => normal($(node).text()) === "Bassänger");
+  if (heading.length !== 1) return;
   const block = heading.nextUntil("h2,h3");
-  const note = block.filter("p").toArray().map(node => normal($(node).text())).find(text => /^Temperaturen i utomhusbassängerna/iu.test(text));
-  const sharedTemperature = temperatures(note ?? "");
+  const notes = block.filter("p").toArray().map(node => normal($(node).text()))
+    .filter(text => /^Temperaturen i utomhusbassängerna/iu.test(text));
+  const note = notes.length === 1 ? notes[0] : "";
+  const reading = /^Temperaturen i utomhusbassängerna är (omkring |cirka |ungefär )?(\d{1,2}(?:[.,]\d+)?)\s*[-–]\s*(\d{1,2}(?:[.,]\d+)?) grader(?: lite beroende på väder och temperatur i luften)?\.$/iu.exec(note);
+  const low = reading && number(reading[2]), high = reading && number(reading[3]);
   const types = new Map([["hoppbassäng", "diving"], ["simbassängsdel", "lap"], ["baddel", "leisure"], ["liten pool för de minsta barnen", "leisure"]]);
   const pools = [];
   for (const node of block.filter("ul").find("li").toArray()) {
     const name = normal($(node).text()).match(/^en (.+?) om cirka /iu)?.[1];
-    if (types.has(name)) pools.push({ name: name[0].toLocaleUpperCase("sv") + name.slice(1), kind: types.get(name), ...sharedTemperature });
+    if (!types.has(name)) continue;
+    const pool = { name: name[0].toLocaleUpperCase("sv") + name.slice(1), kind: types.get(name) };
+    if (low > 0 && low < high && high <= 45) {
+      pool[reading[1] ? "temperatureRangeApproximate" : "temperature"] = [low, high];
+      if (url && checkedAt) pool.temperatureSource = { url, checkedAt };
+    } else if (previous?.id === venue?.id && url) {
+      const old = previous?.pools?.find(p => p.name === pool.name && p.kind === pool.kind
+        && p.temperatureSource?.url === url && p.temperatureSource.checkedAt);
+      if (old?.temperatureRangeApproximate || old?.temperature) {
+        const field = old.temperatureRangeApproximate ? "temperatureRangeApproximate" : "temperature";
+        pool[field] = old[field];
+        pool.temperatureSource = old.temperatureSource;
+      }
+    }
+    pools.push(pool);
   }
+  if (!pools.length) return;
   return { pools, schedules: [], notes: note ? [note] : [] };
 }
 

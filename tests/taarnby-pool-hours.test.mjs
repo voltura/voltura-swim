@@ -140,7 +140,21 @@ test("changed weeks, venue mix-ups, missing holiday/cashier pages, and altered i
     assert.deepEqual(facility(output, entry), facility(prior, entry));
     assert.equal(section(output, entry === vest ? kas : vest).sources.hours.checkedAt, next.toISOString());
   }
+  // The municipal timetable expires before this check. KVIK's independent
+  // course schedule was verified between the two collection dates.
+  for (const entry of [kas, vest]) {
+    assert.deepEqual(section(prior, entry).amenities.classes, { available: null });
+    assert.equal(section(prior, entry).amenities.babysim, undefined);
+  }
+  const expected = structuredClone(prior);
+  const source = {
+    url: "https://kvikkastrup.dk/cms/TeamOverviewProgramList.aspx",
+    checkedAt: "2026-12-30T06:30:26.875Z",
+  };
+  section(expected, kas).amenities.babysim = { available: true, source, validTo: "2027-06-15" };
+  section(expected, kas).amenities.classes = { available: true, source, validTo: "2027-06-14" };
+  section(expected, vest).amenities.classes = { available: true, source, validTo: "2027-06-15" };
   const expired = await collect(prior, { at: new Date("2027-01-18T10:00:00Z") });
   assert.equal(expired.warnings.length, 2);
-  assert.deepEqual(expired.output.facilities, prior.facilities);
+  assert.deepEqual(expired.output.facilities, expected.facilities);
 });

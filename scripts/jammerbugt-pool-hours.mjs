@@ -1,3 +1,5 @@
+import { isDeepStrictEqual as same } from "node:util";
+import { winterDocument } from "./nordic-winter-document.mjs";
 import { load } from "cheerio";
 import { fetchNordicSource } from "./nordic-source-resilience.mjs";
 
@@ -129,6 +131,10 @@ export function parseJetsmark(html, source, id) {
         const button = $(tr).find("td:last-child button[data-tooltip]");
         return button.length === 1 && jetsTooltips[jetsRows[i][2]].test(normalize(button.attr("data-tooltip")));
       })) fail("Jetsmark public, shared, or member-only scope");
+  return jetsWeek(rows, source);
+}
+
+function jetsWeek(rows, source) {
   const hours = [];
   for (const [label, notes, shape] of [
     [openLabel, ["25 m er normalt åbent og deles med klubben. Varmtvandsbassinet kan være reserveret. Vipperne er lukket."],
@@ -154,3 +160,115 @@ export const jammerbugtPools = [
   { ...fj, parse: parseFjerritslev },
   { ...jets, parse: parseJetsmark },
 ];
+
+// The new page displays the pool section of the centre's public weekly
+// calendar. Do not mix in the café, fitness or gymnastics centre. The
+// reviewed script version describes the morning subscription restriction.
+const jetsNew = "https://jic.dk/svoemmehal.html";
+const jetsPage = "https://jic.dk/aabningstider.html";
+const jetsCalendar = "https://jic.dk/data/opening-hours.json";
+const jetsFrom = "2026-12-30", jetsHolidayEnd = "2027-01-03", jetsRegular = "2027-01-04";
+const jetsPublic = "Offentlig svømning";
+const jetsCutoff = "Der kaldes op af vandet 15 minutter før lukketid.";
+const jetsSubscription = "Morgensvømning kan kræve abonnement.";
+const jetsTime = source => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Copenhagen" })
+  .format(new Date(source.checkedAt));
+
+function jetsDestination(facility, section) {
+  return facility.id === jets.id && facility.municipalityCode === "849" && facility.operator === "Jetsmark Idrætscenter" &&
+    facility.name === "Jetsmark Svømmehal" && facility.sections.length === 1 && section.id === jets.id &&
+    section.name === facility.name && section.address === "Bredgade 140, 9490 Pandrup" &&
+    section.environment === "indoor" && [jets.url, jetsNew].includes(section.website) &&
+    section.pools.some(p => p.name === "25 m bassin" && p.kind === "lap" && p.length === 25) &&
+    !facility.upcoming && !section.closure && !section.nonPublicAccess && !section.memberSwimming && !section.reservationOnly;
+}
+
+const jetsFields = (row, fields) => row && same(Object.keys(row).sort(), fields.split(" ").sort());
+function jetsIntervals(row, labels) {
+  const values = row?.ranges;
+  if (!Array.isArray(values) || values.length !== labels.length ||
+      row.detail !== (labels.join(" · ") || "Ingen offentlig svømning")) fail("Jetsmark session type");
+  const clock = hour => String(hour).padStart(2, "0") + ":00";
+  const display = values.map(([a, b]) => clock(a) + " – " + clock(b)).join(" / ") || "Lukket";
+  if (row.display !== display) fail("Jetsmark displayed hours");
+  return values.map((pair, i) => {
+    const [a, b] = pair;
+    if (pair.length !== 2 || !Number.isInteger(a) || !Number.isInteger(b) || a < 0 ||
+        b > 24 || b <= a || i && values[i - 1][1] > a) fail("Jetsmark range");
+    return { start: a * 60, end: b * 60 - 15, ...(labels[i] === morningLabel &&
+      { restricted: true, note: jetsSubscription }) };
+  });
+}
+
+// Read only JSON. The operator's app is never executed by the collector.
+export function parseJetsmarkCalendar(calendar, source, id) {
+  const data = JSON.parse(calendar);
+  const pool = data.facilities?.pool;
+  const [holidays] = data.dateSchedules ?? [];
+  if (!jetsFields(data, "updated timezone facilities specialPeriods dateSchedules") ||
+    !jetsFields(pool, "name shortName note icon days facts noteText page") ||
+    !jetsFields(holidays, "facility title showFrom start end entries") ||
+    id !== jets.id || source.url !== jetsPage || jetsTime(source) < jetsFrom || jetsTime(source) > end ||
+    data.timezone !== "Europe/Copenhagen" || data.updated !== "2026-12-21" || !same(data.specialPeriods, []) ||
+    pool?.name !== "Svømmehal" || pool.page !== "svoemmehal.html" || pool.note !== "25-meter bassin" ||
+    pool.noteText !== "Åbningstiderne har forskellige typer: Åben svømning, Morgensvømning og Svøm & Leg. Hold musen over eller tryk på typen i ugeplanen for at se, hvad den enkelte åbning betyder. Vi kalder op 15 minutter før luk." ||
+    pool.days?.length !== 7 || data.dateSchedules.length !== 1 || holidays.facility !== "pool" ||
+    holidays.title !== "Jul og nytår" || holidays.showFrom !== "2026-12-17" ||
+    holidays.start !== "2026-12-21" || holidays.end !== jetsHolidayEnd) fail("Jetsmark pool calendar");
+  const labels = [[], [openLabel], [morningLabel, playLabel], [], [morningLabel], [playLabel], [playLabel]];
+  if (!pool.days.every(row => jetsFields(row, "display ranges detail")) ||
+      !holidays.entries.every(row => jetsFields(row, "date display ranges detail"))) fail("Jetsmark session notices");
+  const days = pool.days.map((row, i) => jetsIntervals(row, labels[i]));
+  const hours = [openLabel, playLabel, morningLabel].map(label => {
+    const week = days.map((ranges, i) => ranges.filter((_, n) => labels[i][n] === label));
+    const morning = label === morningLabel;
+    return { ...group(source, label, week, morning
+      ? { facilityOnly: true } : { poolName: "25 m bassin", poolLength: 25, poolKind: "lap" }),
+      validFrom: jetsRegular, notes: morning ? [jetsSubscription, jetsCutoff] : [jetsCutoff] };
+  });
+  const holidayDates = stampDays(jetsFrom, jetsHolidayEnd);
+  const entries = holidays.entries.filter(row => row.date >= jetsFrom);
+  if (!same(entries.map(row => row.date), holidayDates)) fail("Jetsmark year-end dates");
+  const exceptions = entries.map(row => ({
+    from: row.date, to: row.date, kind: "swim", label: jetsPublic,
+    intervals: jetsIntervals(row, row.ranges?.length ? [jetsPublic] : []),
+  }));
+  hours.push({ ...group(source, jetsPublic, Array(7).fill(null)), validFrom: jetsFrom,
+    validTo: jetsHolidayEnd, notes: [jetsCutoff] });
+  return { hours, exceptions, hoursSupplement: { url: jetsCalendar, checkedAt: source.checkedAt } };
+}
+
+function jetsKeep(section, next) {
+  const prior = section.sources?.hours, extra = section.sources?.hoursSupplement;
+  if (section.holidays.length || section.sources.specialHours || !prior) fail("Jetsmark prior calendar");
+  if (!section.hours.length && !section.exceptions.length && !prior.checkedAt &&
+      [jets.url, jetsNew, jetsPage].includes(prior.url) && !extra) return next;
+  if (!(Date.parse(prior.checkedAt) <= Date.parse(next.hoursSupplement.checkedAt))) fail("Jetsmark prior date");
+  const previous = prior.url === jets.url && !extra ? jetsWeek(jetsRows, prior) : undefined;
+  const current = prior.url === jetsPage && same(extra, { url: jetsCalendar, checkedAt: prior.checkedAt });
+  const expected = previous ?? (current && { ...next, hours: next.hours.map(h => ({ ...h, source: prior })) });
+  if (!expected || !same(section.hours, expected.hours) || !same(section.exceptions, expected.exceptions))
+    fail("Jetsmark prior hours or restrictions");
+  return next;
+}
+
+const newJetsmark = {
+  id: jets.id, url: jetsPage, extraUrl: jetsCalendar,
+  matches: jetsDestination,
+  extra({ fetchImpl, html, section, facility }) {
+    const $ = load(html);
+    if (!jetsDestination(facility, section) || $("script").length !== 1 ||
+        $("script").attr("src") !== "assets/app.js?v=ecca6495" || $("body[data-page=hours] #pool").length !== 1 ||
+        winterDocument(html).digest !== "50165a668d989e1698962344c1d0fee3e35df4ffe9a49c5df68a9f5046d34d9a")
+      fail("Jetsmark current hours page");
+    return fetchNordicSource(jetsCalendar, { fetchImpl });
+  },
+  parse(_html, source, id, calendar) {
+    return parseJetsmarkCalendar(calendar, source, id);
+  },
+  retainRegular: jetsKeep,
+};
+
+export function jetsmarkRoute(entry, now) {
+  return entry?.id === jets.id && jetsTime({ checkedAt: now }) >= jetsFrom ? newJetsmark : entry;
+}

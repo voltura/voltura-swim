@@ -5,7 +5,8 @@ import { load } from "cheerio";
 export const sodraKajenWellnessUrl = "https://www.scandichotels.com/sv/hotell/scandic-sodra-kajen/wellness";
 
 export const nestWellnessEn = "https://www.scandichotels.com/en/hotels/downtown-camper-by-scandic/wellness";
-export const nestWellnessSv = "https://www.scandichotels.com/sv/hotell/downtown-camper-by-scandic/wellness";
+const nestHotelSv = "https://www.scandichotels.com/sv/hotell/downtown-camper-by-scandic";
+export const nestWellnessSv = nestHotelSv + "/wellness";
 
 async function recoverScandicWellness(url, run, signal) {
   const args = [
@@ -34,13 +35,36 @@ async function recoverScandicWellness(url, run, signal) {
       !/^text\/html(?:;|$)/iu.test(type)) throw Error("Scandic wellness fallback rejected response");
   const html = stdout.slice(0, split);
   const $ = load(html);
-  $("script,style,noscript,template,nav,footer,[hidden],[inert],[aria-hidden=true i]").remove();
+  $("script,style,noscript,template,nav,footer,[hidden],[aria-hidden=true i]").remove();
+  // The hotel exposes the details of its two public dialogs in matching
+  // server-rendered blocks. Verify both visible links and their section
+  // headings before considering these particular dialog contents.
+  const panel = (key, title) => {
+    const links = $('main a[href="?s=' + key + '"]').filter((_, node) => !$(node).parents("[inert]").length);
+    const blocks = $("main div.sr-only[inert]").filter((_, node) =>
+      !$(node).parents("[inert]").length && $(node).children("h2").first().text().trim() === title);
+    if (links.length !== 1 || blocks.length !== 1) throw Error("Downtown Camper visitor panel changed");
+    const result = blocks.clone();
+    result.find("[inert]").remove();
+    return result;
+  };
+  const amenities = url === nestHotelSv && panel("amenities", "Bekvämligheter");
+  const wellness = url === nestHotelSv && panel("wellness", "Gym & Wellness");
+  $("[inert]").remove();
   const h1 = $("main h1");
   const body = $("main").text().replace(/\s+/gu, " ");
   if ($("meta[http-equiv=refresh i]").length || h1.length !== 1) throw Error("Scandic wellness identity changed");
   if (url === sodraKajenWellnessUrl) {
     if (h1.text().trim() !== "Wellness" || !body.includes("Uppe på Scandic Södra Kajens wellness")) {
       throw Error("Södra Kajen wellness identity changed");
+    }
+  } else if (url === nestHotelSv) {
+    const canonical = $('link[rel="canonical"]');
+    const pool = amenities.find("details > summary").filter((_, node) => $(node).text().trim() === "Utomhuspool");
+    if (canonical.length !== 1 || canonical.attr("href") !== url || h1.text().trim() !== "Downtown Camper by Scandic"
+      || pool.length !== 1 || !pool.parent().text().includes("Poolens längd:")
+      || !wellness.find("li").toArray().some(node => $(node).text().trim() === "Könsneutral bastu")) {
+      throw Error("Downtown Camper pool identity changed");
     }
   } else {
     const english = url === nestWellnessEn;
@@ -71,10 +95,10 @@ export async function recoverSodraKajen403(target, response, format, options, ru
   return recoverScandicWellness(target, run, options.signal ? AbortSignal.any([options.signal, timeout]) : timeout);
 }
 
-// The two The Nest pages are publicly readable and were verified on Lenovo
+// The two wellness pages and Swedish hotel amenities were verified on Lenovo
 // after direct 403. Do not retry other destinations or formats here.
 export async function recoverNest403(target, response, format, options, run = promisify(execFile)) {
-  if ((target !== nestWellnessEn && target !== nestWellnessSv) || format !== "text" || response.status !== 403 ||
+  if ((target !== nestWellnessEn && target !== nestWellnessSv && target !== nestHotelSv) || format !== "text" || response.status !== 403 ||
       response.url !== target || response.redirected || (options.method ?? "GET") !== "GET") return undefined;
   await response.body?.cancel();
   const timeout = AbortSignal.timeout(10_000);

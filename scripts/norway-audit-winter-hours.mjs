@@ -272,11 +272,22 @@ function mjosbadet() {
     notes: ["Billettsalget slutter 30 minutter før bassenget stenger. Garderobene er åpne 15 minutter lenger."] };
 }
 
+export function norwayAuditProgramme(values, source, name, validFrom, through) {
+  const { week, entry, exceptions, notes = [], closed } = values;
+  if (closed) return { closure: { from: validFrom, to: through, text: closed, url: source.url } };
+  const period = { validFrom, validTo: through, notes, source };
+  const hours = [{ kind: "swim", label: name, facilityOnly: true, week, ...period }];
+  if (entry) hours.push({ kind: "entry", label: "Billettsalg", week: entry, ...period });
+  return { hours, exceptions };
+}
+
 function edition(id, code, name, website, title, hash, through, schedule, page = website) {
   return {
-    id, through, schedule, url: key => key === id ? page : undefined,
+    id, from, through, name, schedule, url: key => key === id ? page : undefined,
     matches: (facility, section) => facility.id === id && facility.municipalityCode === code &&
-      facility.sections.length === 1 && section.id === id && section.name === name && section.website === website,
+      facility.sections.length === 1 && section.id === id && section.name === name &&
+      (section.website === website || id === "no-barduhallen-svommehall" && facility.operator === "Bardu kommune" &&
+        section.website === "https://www.bardu.kommune.no/tjenester/kultur-idrett-og-fritid/barduhallen/"),
     parse(html, source, key) {
       const stamp = oslo.format(new Date(source.checkedAt));
       const $ = load(html);
@@ -289,12 +300,7 @@ function edition(id, code, name, website, title, hash, through, schedule, page =
         createHash("sha256").update(body).digest("hex") !== hash) {
         throw Error(id + " winter timetable or identity needs review");
       }
-      const { week, entry, exceptions, notes = [], closed } = schedule();
-      if (closed) return { closure: { from, to: through, text: closed, url: page } };
-      const period = { validFrom: from, validTo: through, notes, source };
-      const hours = [{ kind: "swim", label: name, facilityOnly: true, week, ...period }];
-      if (entry) hours.push({ kind: "entry", label: "Billettsalg", week: entry, ...period });
-      return { hours, exceptions };
+      return norwayAuditProgramme(schedule(), source, name, from, through);
     },
   };
 }

@@ -13,7 +13,7 @@ import { city, indoorDirectory, outdoorDirectory, indoorStatus, outdoorStatus, o
 import { refreshHogdalenDiving } from "./stockholm-hogdalen-diving.mjs";
 import { parseDivingPdf, parseLanePdf } from "./lanes.mjs";
 import { assertOpeningHoursCoverage, isCatalogSnapshot, openingHoursChecked } from "./catalog-snapshot.mjs";
-import { bookVisitHost, fetchSourceResponse, readSourceResponse, retryAfterMilliseconds,
+import { bookVisitHost, bookVisitPacing, fetchSourceResponse, readSourceResponse, retryAfterMilliseconds,
   sourceDiagnostic, sourceDownloadGroup, SourceWriteRedirect } from "./source-response.mjs";
 import { sollefteaBrowserSource } from "./solleftea-browser-source.mjs";
 import { gnosjoBrowserSource, salaBrowserSource } from "./sala-browser-source.mjs";
@@ -27,6 +27,8 @@ import coverage from "../data/coverage.json" with { type: "json" };
 import babysim from "../data/babysim.json" with { type: "json" };
 import { importRegistered } from "./registered.mjs";
 import { applyReviewedPhotos } from "./reviewed-photos.mjs";
+import { refreshSwedishAmenities } from "./swedish-amenity-article.mjs";
+import { refreshSwimOrganisers } from "./swim-organisers.mjs";
 import { applyTrampoolinSessions } from "./trampoolin-application.mjs";
 import { collectTrampoolinSessions } from "./trampoolin-sessions.mjs";
 import { refreshBabysim } from "./babysim.mjs";
@@ -38,7 +40,7 @@ import admissionSources from "../data/admission-sources.json" with { type: "json
 import { refreshAdmission } from "./admission.mjs";
 import accessibilitySources from "../data/accessibility-sources.json" with { type: "json" };
 import { refreshReviewedAccessibility } from "./reviewed-accessibility.mjs";
-import { hotelSpaBrowserSource, kallanRelaxUrl } from "./hotel-spa-browser-source.mjs";
+import { hotelSpaBrowserSource, kallanRelaxUrl, vidaSpaUrl } from "./hotel-spa-browser-source.mjs";
 
 const checkedIn = new URL("../public/data/catalog.v1.json", import.meta.url);
 const target = process.env.SWIM_DATA_DIR
@@ -72,8 +74,7 @@ const requests = new Map();
 const hostDownloads = new Map();
 const pendingDownloads = [];
 let activeDownloads = 0;
-let nextBookVisitRequest = 0;
-const bookVisitRequestSpacing = 1_500;
+const bookingPace = bookVisitPacing();
 const maxSourceRetryDelay = 15_000;
 const sourceFailures = new Map();
 const localInput = await priorLocal();
@@ -98,7 +99,9 @@ const medleyImport = trySource("Medley catalogue", () => importMedley(fetchOffic
 const registeredPrevious = preferPublished && previous !== local
   ? { facilities: [...local?.facilities ?? [], ...previous?.facilities ?? []] }
   : previous;
-const registeredImport = importRegistered(fetchOfficial, trySource, registeredPrevious, stamp, today, baseline);
+const registeredImport = importRegistered(fetchOfficial, trySource, registeredPrevious, stamp, today, baseline, {
+  bookVisitPace: bookingPace,
+});
 const trampoolinImport = trySource("Trampoolin public family swimming", () => collectTrampoolinSessions(fetchOfficial, stamp));
 const previousBabysim = new Map(previous?.facilities.map(facility => [facility.id, facility.babysim]));
 const babysimImport = Promise.all(Object.entries(babysim).map(async ([id, source]) => [
@@ -156,12 +159,7 @@ async function downloadOfficial(url, format, init, bookVisit) {
   const temporary = new Set(["EAI_AGAIN", "ECONNRESET", "ECONNREFUSED", "ETIMEDOUT", "UND_ERR_CONNECT_TIMEOUT", "UND_ERR_SOCKET"]);
   const request = async (attempt = 0) => {
     try {
-      if (bookVisit) {
-        const wait = nextBookVisitRequest - Date.now();
-        if (wait > maxSourceRetryDelay) throw new Error("BookVisit requested a later retry for " + url);
-        if (wait > 0) await delay(wait);
-        nextBookVisitRequest = Date.now() + bookVisitRequestSpacing;
-      }
+      if (bookVisit) await bookingPace.beforeRequest(url);
       const response = await fetchSourceResponse(url, { ...options, signal: AbortSignal.timeout(16_000) });
       const recovery = await recoverSodraKajen403(url, response, format, options)
         ?? await recoverNest403(url, response, format, options);
@@ -171,8 +169,10 @@ async function downloadOfficial(url, format, init, bookVisit) {
         const retryAfter = retryAfterMilliseconds(response.headers.get("retry-after"));
         const rateLimited = response.status === 429;
         const backoff = retryAfter ?? (rateLimited ? 2_000 : 500) * (attempt + 1);
-        if (bookVisit && rateLimited) nextBookVisitRequest = Math.max(nextBookVisitRequest, Date.now() + backoff);
-        if (attempt < 2 && [408, 429, 500, 502, 503, 504].includes(response.status) && backoff <= maxSourceRetryDelay) {
+        if (bookVisit && (rateLimited || response.status === 503 && retryAfter !== undefined)) {
+          bookingPace.throttle(retryAfter);
+          if (attempt < 2) return request(attempt + 1);
+        } else if (attempt < 2 && [408, 429, 500, 502, 503, 504].includes(response.status) && backoff <= maxSourceRetryDelay) {
           await delay(backoff);
           return request(attempt + 1);
         }
@@ -189,7 +189,7 @@ async function downloadOfficial(url, format, init, bookVisit) {
   };
   try {
     const value = await request();
-    if (url !== kallanRelaxUrl || format !== "text" || options.method && options.method !== "GET") return value;
+    if ((url !== kallanRelaxUrl && url !== vidaSpaUrl) || format !== "text" || options.method && options.method !== "GET") return value;
     return await (hotelSpaBrowserSource(url, value) ?? value);
   } catch (error) {
     if (error instanceof SourceWriteRedirect) throw error;
@@ -381,6 +381,8 @@ const [cityClasses, medleyClasses] = await Promise.all([
 ]);
 applyClassTimetables(facilities, previous?.facilities ?? [], today, cityClasses, medleyClasses);
 applyTrampoolinSessions(facilities, previous?.facilities ?? [], trampoolinSessions, stamp);
+await refreshSwimOrganisers(facilities, previousSections, fetchOfficial, trySource, stamp, today);
+await refreshSwedishAmenities(facilities, previousSections, fetchOfficial, trySource, stamp, today);
 const directories = [[indoorDirectory, indoor], [outdoorDirectory, outdoor], [indoorStatus, statusIndoor], [outdoorStatus, status]].flatMap(([url, success]) =>
   success ? [{ url, checkedAt: stamp }] : previous?.directories.filter(source => source.url === url) ?? []);
 if (medley.source) directories.push(medley.source);

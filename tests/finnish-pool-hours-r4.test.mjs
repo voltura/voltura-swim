@@ -201,3 +201,10 @@ test("Kinnula's verified hours retire only the superseded open-ended closure", a
   const { facilities: [withNewClosure] } = await refreshNordicCatalogue(snapshot, options);
   assert.deepEqual(withNewClosure.sections[0].closure, snapshot.facilities[0].sections[0].closure);
 });
+
+test("Kinnula accepts its dated Christmas rows with the new time abbreviation and rejects a different interval", () => {
+  const updated = kinnulaHtml.replace(/, (?=[A-Z][a-z]+ \d\d\.12)/gu,"</p><p>").replaceAll(".12.2026 ", ".12.2026 klo. ");
+  const id = "fi-uimahalli-heikinhalli";
+  assert.deepEqual(parseKinnulaR4Pool(updated,source,id),parseKinnulaR4Pool(kinnulaHtml,source,id));
+  assert.throws(()=>parseKinnulaR4Pool(updated.replace("30.12.2026 klo. 14","30.12.2026 klo. 15"),source,id));
+});

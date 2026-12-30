@@ -193,3 +193,16 @@ test("Kotka + Tammisaari wired exactly once in the Finnish registry", () => {
     assert.ok(entries[0].url.startsWith("https://"), id);
   }
 });
+
+test("Tammisaari keeps the February cutoff when the operator corrects Ascension Day", () => {
+  const id = "fi-tammisaaren-uimahalli";
+  const evidence = {url:tammisaariPoolUrl(id),checkedAt:"2026-12-30T06:00:00.000Z"};
+  const updated = tammisaariHtml.replace("Helatorstai 14.5.", "Helatorstai 6.5")
+    .replace("Kassa ja uimahallin", "Yksi vierailu oikeuttaa kahden tunnin oleskeluun uimahallissa. Kassa ja uimahallin");
+  const {hours,exceptions} = parseTammisaariPool(updated,evidence,id);
+  assert.match(hours[0].notes[0],/kaksi tuntia/u);
+  assert.ok(hours.every(h=>h.validTo==="2027-02-28"));
+  assert.deepEqual(exceptions,parseTammisaariPool(tammisaariHtml,evidence,id).exceptions);
+  assert.throws(()=>parseTammisaariPool(updated.replace("Helatorstai 6.5","Helatorstai 7.5"),evidence,id));
+  assert.throws(()=>parseTammisaariPool(updated.replace("kahden","kolmen"),evidence,id));
+});

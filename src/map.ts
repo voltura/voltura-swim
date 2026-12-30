@@ -495,9 +495,12 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
       syncLocationControl();
       const items = results.flatMap(result => result.sections.flatMap(section => {
         const { id, address, location } = section;
-        const name = displayName(section.name);
         if (!location) return [];
         const { facility } = result;
+        const area = displayName(section.name);
+        // An area such as “Motionssim” cannot identify its venue on a map.
+        const name = facility.sections.length > 1 && !area.toLowerCase().includes(facility.name.toLowerCase())
+          ? facility.name + " · " + area : area;
         const status = describe(result, section);
         const detailUrl = link(result, section);
         const payload = JSON.stringify([id, name, address, location, status, facility.operator, detailUrl, directions]);

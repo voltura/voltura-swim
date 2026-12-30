@@ -1,5 +1,6 @@
+import { normalizeFredrikstadTitles } from "./nordic-review-article-source.mjs";
 import { alandFilterPages, matchesAlandSite } from "./aland-filter-pages.mjs";
-import { norwegianDecemberPages } from "./norwegian-december-amenities.mjs";
+import { norwegianDecemberPages, polarPreviousPages } from "./norwegian-december-amenities.mjs";
 import { alandDecemberPages } from "./aland-december-amenities.mjs";
 import { icelandDecemberPages } from "./iceland-december-amenities.mjs";
 import { danishDecemberPages } from "./danish-december-amenities.mjs";
@@ -8,7 +9,6 @@ import { load } from "cheerio";
 // Each rule belongs to one identified public page. A changed or absent
 // statement never turns into a negative answer or replaces contrary proof.
 const bolgen = "https://bolgenbad.no/";
-const nordlandsbadet = "https://bodospektrum.no/nordlandsbadet/";
 const pages = [
   ...norwegianDecemberPages,
   ...alandDecemberPages,
@@ -40,13 +40,41 @@ const pages = [
     proof: { classes: "Kurs i vann for barn - våren 2027", babysim: "babysvømming og småbarnsvømming for barn mellom 3 måneder og 8 år" },
   }],
   ["no-nordlandsbadet", {
-    url: nordlandsbadet, title: "Nordlandsbadet - Bodø Spektrum", heading: "Nordlandsbadet - alltid sommer",
-    proof: { relaxArea: "Nordlandsbadet, med spa- og velværeavdeling", cafe: "Tur Kafe Spektrum",
-      babysim: "Babysvømming drop-in", classes: "Svømmekurs vår 2027" },
+    website: "https://bodospektrum.no/nordlandsbadet/",
+    url: "https://bodospektrum.no/nordlandsbadet/svommekurs/",
+    replaces: "https://bodospektrum.no/nordlandsbadet/",
+    title: "Svømmekurs - Bodø spektrum", heading: "Svømmekurs",
+    proof: {
+      classes: "Bli tryggere i vannet med svømmekurs i Nordlandsbadet!",
+      babysim: "Oversikt over svømmekursBabysvømming",
+    },
   }],
   ["no-nordlandsbadet", {
-    website: nordlandsbadet, url: nordlandsbadet + "bassengoversikt/", title: "Bassengoversikt - Bodø Spektrum",
-    heading: "Bassengoversikt", proof: { hotTub: "Boblebadet" },
+    website: "https://bodospektrum.no/nordlandsbadet/",
+    url: "https://bodospektrum.no/nordlandsbadet/basseng-og-fasiliteter/tur-cafe/",
+    replaces: "https://bodospektrum.no/nordlandsbadet/",
+    title: "TUR Kafé - Bodø spektrum", heading: "TUR Kafé",
+    proof: {
+      cafe: "Du finner TUR Kafé både inne i Nordlandsbadet og rett innenfor hovedinngangen",
+    },
+  }],
+  ["no-nordlandsbadet", {
+    website: "https://bodospektrum.no/nordlandsbadet/",
+    url: "https://bodospektrum.no/velvare/priser-og-apningstider/",
+    replaces: "https://bodospektrum.no/nordlandsbadet/",
+    title: "Priser og åpningstider Velvære - Bodø spektrum", heading: "Priser og åpningstider Velvære",
+    proof: {
+      relaxArea: "Billett til Spektrum Velvære gir også tilgang til Nordlandsbadet i Nordlandsbadets åpningstider.",
+    },
+  }],
+  ["no-nordlandsbadet", {
+    website: "https://bodospektrum.no/nordlandsbadet/",
+    url: "https://bodospektrum.no/nordlandsbadet/basseng-og-fasiliteter/bassengoversikt/boblebadet/",
+    replaces: "https://bodospektrum.no/nordlandsbadet/bassengoversikt/",
+    title: "Boblebadet - Bodø spektrum", heading: "Boblebadet",
+    proof: {
+      hotTub: "nyt de varme boblene i boblebadet.",
+    },
   }],
   ["no-lambertseter-bad", {
     url:"https://www.lsvk.no/publikumsbading-2/", title:"Publikum – LAMBERTSETER SVØMMEKLUBB",
@@ -66,17 +94,20 @@ const pages = [
   }],
 ];
 
-export function amenityPages(market, facility) {
+export function amenityPages(market, facility, checkedAt) {
   const section = facility.sections[0];
   if (!facility.id.startsWith(market + "-") || section.id !== facility.id) return [];
   if (market === "ax" && !matchesAlandSite(facility)) return [];
-  return pages.filter(([id, page]) => id === facility.id && (section.website === (page.website ?? page.url) ||
+  const editions = facility.id === "no-polarbadet" && Date.parse(checkedAt) < Date.parse("2026-12-30T00:00:00Z")
+    ? polarPreviousPages.map(page => [facility.id, page]) : pages;
+  return editions.filter(([id, page]) => id === facility.id && (section.website === (page.website ?? page.url) ||
       (page.alternateWebsite && section.website === page.alternateWebsite)))
     .map(([, page]) => ({ ...page, sectionId: section.id, keys: Object.keys(page.proof) }));
 }
 
 export function applyAmenityPage(page, section, html, checkedAt) {
   const $ = load(html);
+  normalizeFredrikstadTitles($, page.url);
   // Check adjacency before pruning so a hidden heading cannot shift another
   // venue's list under the target heading.
   const text = node => node.text().replace(/\s+/gu," ").trim();
@@ -89,7 +120,7 @@ export function applyAmenityPage(page, section, html, checkedAt) {
   // Inline icon labels are neither document titles nor visible facility evidence.
   $("svg title, svg desc").remove();
   if (section.id !== page.sectionId || $("title").length !== 1 || text($("title")) !== page.title || $("meta[http-equiv=refresh i]").length ||
-      (page.heading && ($("h1").length !== 1 || text($("h1")) !== page.heading))) throw Error("Amenity page identity changed");
+      (page.heading && ($("h1").length !== 1 || ![page.heading, page.alternateHeading].includes(text($("h1")))))) throw Error("Amenity page identity changed");
   let area = $("main").length ? $("main") : $("body");
   if (page.betweenHeadings) {
     const [from, to] = page.betweenHeadings;
@@ -107,8 +138,8 @@ export function applyAmenityPage(page, section, html, checkedAt) {
   }
   const content = text(area);
   if (page.checks?.some(statement => !content.includes(statement))) throw Error("Reviewed facility details changed");
-  if (page.verifyProof) {
-    const missing = Object.entries(page.proof).filter(([, phrase]) => !content.includes(phrase));
+  if (page.verifyProof || page.replaces) {
+    const missing = Object.entries(page.proof).filter(([, phrase]) => !content.includes(typeof phrase === "string" ? phrase : phrase.absent));
     if (missing.length) throw Error("Missing visible proof for " + missing.map(([key]) => key).join(", "));
   }
   for (const [key, proof] of Object.entries(page.proof)) {
@@ -117,8 +148,16 @@ export function applyAmenityPage(page, section, html, checkedAt) {
     const phrase = available ? proof : proof?.absent;
     if (typeof phrase !== "string" || !phrase.trim() || !content.includes(phrase)) continue;
     const old = section.amenities[key];
-    if (old?.available != null) continue;
     if (page.checkOnly?.includes(key)) continue;
+    // A documented move can carry the same answer to the new page. Do
+    // not replace a more recent observation, a new owner or a contrary fact.
+    if (page.replaces && old?.source && old.source.url === page.replaces &&
+        (old.available === available || old.available === null) &&
+        Date.parse(old.source.checkedAt) <= Date.parse(checkedAt)) {
+      section.amenities[key] = { ...old, available, source: { url: page.url, checkedAt } };
+      continue;
+    }
+    if (old?.available != null) continue;
     if (old?.source && old.source.url !== page.url) {
       // Only a reviewed field and exact prior URL may replace another source's explicit unknown.
       const prior = page.priorUnknownSource?.[key];

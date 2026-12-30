@@ -185,6 +185,70 @@ function summerWeek(weekdays) {
   ]);
 }
 
+// Both towns now print the 2027 calendar. Garður uses separate elements
+// for Easter, Sandgerði combines the first six dates into one paragraph.
+const observances = [
+  ["03-25","Skírdagur 25. mars. Opið í Garði 10:00 -16:00. Lokað í Sandgerði","10-16",null],
+  ["03-26","26. mars. Föstudagurinn langi Lokað",null,null],
+  ["03-27","Laugardagur 27. mars. Lokað í Garði . Opið í Sandgerði 10:00 - 16:00",null,"10-16"],
+  ["03-28","28. mars. Páskadagur Lokað",null,null],
+  ["03-29","29. mars. Annar í páskum Opið í Garði 10:00 -16:00. Lokað í Sandgerði","10-16",null],
+  ["04-22","22. apríl Sumardagurinn fyrsti Lokað í Garði . Opið í Sandgerði 10:00 - 16:00",null,"10-16"],
+  ["05-01","1.Maí Lokað",null,null],
+  ["05-06","6. maí Uppstigningardagur Opið í Garði 10:00 -16:00. Lokað í Sandgerði","10-16",null],
+  ["05-16","16. maí Hvítasunnudagur Lokað",null,null],
+  ["05-17","17. maí Annar í Hvítasunnu mánudagur Lokað í Garði. Opið í Sandgerði 10:00 - 16:00",null,"10-16"],
+  ["06-17","17.júní Lokað",null,null],
+  ["08-02","2. ágúst Frídagur Verslunnarmanna Opið í Garði 13:00 - 20:00. Lokað í Sandgerði","13-20",null],
+];
+
+function revisedSchedule(lines, source, slug) {
+  const gardur = slug === "gardur";
+  const updated = gardur ? GARDUR_WINTER_LINE.replace("14:30-20:30","14:30-21:00") :
+    "Sandgerði 2027 Mánudaga- föstudaga 06:30 - 21:00 Laugardaga og sunnudaga 10:00 - 16:00";
+  const header = "Páskar 2027 Íþróttamiðstöðvar Suðurnesjabæjar";
+  assertCapturedLines(lines, [updated, header, "Jólin 2027", ...(gardur ? GARDUR_SUMMER_LINES : [])]);
+  const start = lines.indexOf(header), end = lines.indexOf("Jólin 2027");
+  const calendar = lines.slice(start + 1, end)
+    .map(line => line.replace("27. mars .", "27. mars.").replace("ágústFrídagur","ágúst Frídagur"));
+  const body = calendar.filter((line,i) => line !== calendar[i-1]).join(" ");
+  if (source.url !== sudurnesjabaerHoursUrls[slug] || dateIn(source) < "2026-12-30" ||
+      start !== lines.lastIndexOf(header) || end !== lines.lastIndexOf("Jólin 2027") ||
+      body !== observances.map(row => row[1]).join(" ") || lines.includes(WINTER[slug].winterLine) ||
+      lines.includes("Jólin 2026")) throw Error("Conflicting Suðurnesjabær calendars");
+  const winter = gardur ? buildWeek(parseGardurWinterWeekday(updated)) : summerWeek("06:30-21:00");
+  const hours = [
+    regularHours("Vetraropnun","swim",winter,"2027-01-01","2027-05-31",source),
+    regularHours("Sumaropnun","swim",summerWeek(gardur ? "06:00-21:00" : "06:30-21:00"),
+      "2027-06-01", gardur ? "2027-08-22" : "2027-08-31",source),
+  ];
+  if (gardur) hours.push(regularHours("Sumaropnun","swim",summerWeek("06:00-08:00 og 14:30-21:00"),
+    "2027-08-23","2027-08-31",source));
+  const exceptions = observances.map(row => {
+    const date = "2027-" + row[0];
+    const value = row[gardur ? 2 : 3];
+    return {from:date,to:date,kind:"swim",intervals:value ? [interval(value)] : []};
+  });
+  return {hours,exceptions};
+}
+
+// Preserve the previous source and the actual 2026 exceptions, particularly
+// 31 December when the 2027 open/closed decisions reverse between towns.
+function keepPreviousDecember(section, source, parsed) {
+  if (parsed.hours[0].validFrom !== "2027-01-01") return true;
+  if (section.hours.some(g => g.kind !== "swim" || g.source?.url !== source.url ||
+      !["Vetraropnun","Sumaropnun"].includes(g.label))) return false;
+  const previous = section.hours.filter(g => g.validFrom === "2026-09-01" && g.validTo >= "2026-12-31");
+  if (previous.length > 1 || !previous.length && dateIn(source) < "2027-01-01") return false;
+  if (previous.length) parsed.hours.unshift({...previous[0], validTo:"2026-12-31"});
+  const retained = section.exceptions.filter(e => e.to <= "2027-01-01");
+  if (!retained.some(e => e.from === "2027-01-01" && e.kind === "swim" && e.intervals?.length === 0)) {
+    parsed.exceptions.unshift({from:"2027-01-01",to:"2027-01-01",kind:"swim",unconfirmed:true});
+  }
+  parsed.exceptions.unshift(...retained);
+  return true;
+}
+
 export function parseSudurnesjabaerPool(html, source, slug) {
   if (!isSudurnesjabaerPool(slug)) throw new Error("Unknown Suðurnesjabær pool: " + slug);
   const today = dateIn(source);
@@ -194,6 +258,7 @@ export function parseSudurnesjabaerPool(html, source, slug) {
   const config = WINTER[slug];
   const $ = load(html);
   const lines = pageLines($);
+  if (lines.includes("Jólin 2027")) return revisedSchedule(lines, source, slug);
   assertCapturedLines(lines, [config.winterLine, ...config.summerLines]);
   const week = buildWeek(config.parse(config.winterLine));
   const isGardur = slug === "gardur";
@@ -216,6 +281,6 @@ export function parseSudurnesjabaerPool(html, source, slug) {
 // Descriptors for refreshNordicVenues() (see nordic-source-resilience.mjs).
 export function sudurnesjabaerVenuesForRefresh() {
   return Object.entries(sudurnesjabaerPools).map(([slug, { url }]) => ({
-    slug, url, parse: (html, source, id) => parseSudurnesjabaerPool(html, source, id),
+    slug, url, parse: (html, source, id) => parseSudurnesjabaerPool(html, source, id), owns: keepPreviousDecember,
   }));
 }

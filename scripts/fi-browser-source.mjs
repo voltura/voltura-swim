@@ -1,3 +1,4 @@
+import { readNordicHtml } from "./nordic-html-source.mjs";
 import { sourceChecks } from "./source-response.mjs";
 import { fetchNordicSource } from "./nordic-source-resilience.mjs";
 import { vesihiisiUrl, vesihiisiEventUrl } from "./rovaniemi-vesihiisi-pool-hours.mjs";
@@ -6,6 +7,7 @@ export const petrelius = "https://www.turku.fi/petreliuksen-uimahalli";
 
 const turkuPages = new Set([
   "https://www.turku.fi/en/samppalinna-outdoor-swimming-stadium/pools-facilities-and-services-samppalinna",
+  "https://www.turku.fi/en/impivaara-swimming-centre/pools-water-games-and-diving-times-impivaara",
   "https://www.turku.fi/impivaaran-uimahalli",
   "https://www.turku.fi/impivaaran-uimahalli/impivaaran-uimahallin-muut-palvelut",
   "https://www.turku.fi/impivaaran-uimahalli/uimakoulut-ja-vauvauinti-impivaarassa",
@@ -18,19 +20,52 @@ const turkuPages = new Set([
   "https://www.turku.fi/vesijumpat-turun-maauimaloissa",
 ]);
 
+// Lenovo, 30 Dec 2026. Node cannot complete the issuer chain on these
+// three Kotka URLs. Chromium verifies TLS and returns each exact document.
+const kotkaPages = new Set([
+  "https://www.kotka.fi/vapaa-aika/liikunta/uimahallit/karhulan-uimahalli/",
+  "https://www.kotka.fi/vapaa-aika/liikunta/uimahallit/kotkan-uimala-katariina/",
+]);
+const kotkaTariff = "https://www.kotka.fi/wp-content/uploads/2026/09/Liikuntapalveluiden-harjoitusvuoromaksut-tilavuokrat-ja-palvelumaksut-1.9.2026.pdf";
+
+export function finnishTariffFallback(url, error, read = readPoolPage) {
+  if (url === kotkaTariff && error.cause?.code === "UNABLE_TO_VERIFY_LEAF_SIGNATURE") return read(url);
+}
+
 // Lenovo, 12 Dec 2026. These Turku pages time out. Both Vesihiisi documents
 // need Chromium's certificate chain handling and a Swedish browser profile.
 export function finnishBrowserFallback(url, error, read = readPoolPage) {
+  if (kotkaPages.has(url) && error.cause?.code === "UNABLE_TO_VERIFY_LEAF_SIGNATURE") return read(url);
   if (turkuPages.has(url) && error.name === "TimeoutError") return read(url);
   if ((url === vesihiisiUrl || url === vesihiisiEventUrl) &&
       (error.status === 403 || error.cause?.code === "UNABLE_TO_VERIFY_LEAF_SIGNATURE")) return read(url);
 }
+
+// These three spa pages reject the default request with HTTP 403. The
+// publisher verified ordinary HTTPS requests with Finnish HTML headers on
+// 30 December 2026. Other status codes and destinations must stay failures.
+const scandicPages = new Set([
+  "https://www.scandichotels.com/fi/hotellit/scandic-aulanko/kylpyla",
+  "https://www.scandichotels.com/fi/hotellit/scandic-eden-nokia/kylpyla",
+  "https://www.scandichotels.com/fi/hotellit/scandic-laajavuori/kylpyla",
+]);
+
+// Only these municipal pages returned HTTP 500 for an ordinary request
+// and HTTP 200 on the same HTTPS URL with Finnish HTML headers on Lenovo.
+const municipalPages = new Set([
+  "https://www.riihimaki.fi/ela-ja-voi-hyvin/liikunta/ulkoliikuntapaikat/maauimala/",
+  "https://www.riihimaki.fi/ela-ja-voi-hyvin/liikunta/sisaliikuntapaikat/uimahalli/",
+  "https://www.riihimaki.fi/asukaslehti/10-saunaa-ja-yhdeksan-muuta-faktaa-riihimaen-uimahallista/",
+  "https://www.valkeakoski.fi/kulttuuri-ja-liikunta/liikunta/liikuntapaikat/uimahalli/",
+]);
 
 export async function fetchFinnishPage(url, options) {
   try {
     const timeoutMs = turkuPages.has(url) ? 3000 : undefined;
     return await fetchNordicSource(url, { timeoutMs, ...options });
   } catch (error) {
+    if (error.status === 403 && scandicPages.has(url)) return readNordicHtml(url, options, "Scandic spa");
+    if (error.status === 500 && municipalPages.has(url)) return readNordicHtml(url, options, "municipal pool");
     if (options.fetchImpl === globalThis.fetch) {
       const fallback = finnishBrowserFallback(url, error);
       if (fallback) return fallback;
@@ -44,7 +79,7 @@ async function readPoolPage(url) {
   const browser = await chromium.launch({timeout:15000});
   try {
     const page = await browser.newPage({
-      serviceWorkers: "block", locale: "sv-SE",
+      serviceWorkers: "block", locale: "sv-SE", acceptDownloads: url === kotkaTariff,
       userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
       extraHTTPHeaders: { "Accept-Language": "sv-SE,sv;q=0.9,en;q=0.8" },
     });
@@ -53,6 +88,7 @@ async function readPoolPage(url) {
       return req.method() === "GET" && req.isNavigationRequest() && req.frame() === page.mainFrame() &&
         req.url() === url ? route.continue() : route.abort();
     });
+    if (url === kotkaTariff) return await readKotkaTariff(page);
     const res = await page.goto(url,{waitUntil:"domcontentloaded",timeout:16000});
     if (res?.status() !== 200 || res.url() !== url || page.url() !== url ||
         res.request().redirectedFrom() || !/^text\/html\b/iu.test(res.headers()["content-type"] ?? "") ||
@@ -63,4 +99,36 @@ async function readPoolPage(url) {
     sourceChecks.publish({key:url,status:200,ok:true});
     return html;
   } finally { await browser.close(); }
+}
+
+// A PDF navigation emits a download instead of a rendered page in the
+// publisher's headless Chromium. Its exact edition is verified by the caller.
+async function readKotkaTariff(page) {
+  const [file, response] = await Promise.all([
+    page.waitForEvent("download", { timeout: 16000 }),
+    page.waitForResponse(r => r.url() === kotkaTariff, { timeout: 16000 }),
+    page.goto(kotkaTariff, { timeout: 16000, waitUntil: "domcontentloaded" }).catch(error => {
+      if (!error.message.includes("Download is starting")) throw error;
+    }),
+  ]);
+  if (file.url() !== kotkaTariff || response.url() !== kotkaTariff || response.status() !== 200 ||
+      response.request().redirectedFrom() || response.headers().refresh !== undefined ||
+      !/^application\/pdf\b/iu.test(response.headers()["content-type"] ?? "") ||
+      Number(response.headers()["content-length"]) > 10_000_000) {
+    throw new Error("Unexpected Kotka tariff response");
+  }
+  const timer = setTimeout(() => { void file.cancel().catch(() => {}); }, 16000);
+  try {
+    const stream = await file.createReadStream();
+    const chunks = [];
+    let size = 0;
+    for await (const chunk of stream) {
+      size += chunk.length;
+      if (size > 10_000_000) throw new Error("Kotka tariff exceeded its size limit");
+      chunks.push(chunk);
+    }
+    if (!size || await file.failure()) throw new Error("Incomplete Kotka tariff");
+    sourceChecks.publish({ key: kotkaTariff, status: 200, ok: true });
+    return Buffer.concat(chunks, size);
+  } finally { clearTimeout(timer); }
 }

@@ -39,7 +39,7 @@
 import { load } from "cheerio";
 import {
   assertCapturedLines, assertCapturedTableRows, buildWeek, checkEdition,
-  CHRISTMAS_DATES, dateIn, EDITION_END, EDITION_START, pageLines, pageTables,
+  CHRISTMAS_DATES, dateIn, EDITION_END, EDITION_START, interval, normalized, pageLines, pageTables,
   parseWeekdayLine, regularHours, unconfirmedExceptions,
 } from "./iceland-pool-hours-shared.mjs";
 
@@ -93,6 +93,80 @@ function weekFromTableRows(rows) {
   return buildWeek(rows.map(([label, value]) => parseWeekdayLine(`${label} ${value}`)));
 }
 
+// The new municipal edition separates annual hours from the holiday
+// block. A dated closure must also stop the independent ticket programme.
+function municipalWinter($, source, slug) {
+  checkEdition(source);
+  const nes = slug === "neslaug";
+  const title = nes ? "Neslaug í Árnesi" : "Skeiðalaug í Brautarholti";
+  const lines = pageLines($);
+  const tables = pageTables($);
+  const body = $(".entryContent");
+  if (source.url !== skeidgnupHoursUrls[slug] || $("h1").length !== 1 || !lines.includes(title) ||
+      body.length !== 1 || !lines.includes(TICKET_CUTOFF)) throw Error("Unexpected Skeiða pool identity or cutoff");
+  const content = normalized(body.text());
+  const ticket = day => day?.map(({start,end}) => {
+    if (end - start <= 30) throw Error("Invalid Skeiða ticket window");
+    return {start,end:end - 30};
+  }) ?? null;
+  const hours = [], exceptions = [];
+  const season = (label,from,to,week) => hours.push(
+    regularHours(label,"swim",week,from,to,source),
+    regularHours("Miðasala","entry",week.map(ticket),from,to,source));
+  const special = (from, slots) => {
+    for (const kind of ["swim","entry"]) exceptions.push({from,to:from,kind,
+      ...(slots === null ? {unconfirmed:true} : {intervals:kind === "entry" ? ticket(slots) : slots})});
+  };
+  if (nes) {
+    const year = ["Nýr opnunartími í Neslaug 2027", "1.janúar - 31.mars: Lokað",
+      "1.apríl - 31.maí: Laugardaga 10:00-16:00", "1.júní - 31.ágúst: Alla daga 11:00 -18:00",
+      "1.sept -31.okt: Laugardaga 10:00-16:00", "1.nóv -31.des: Lokað"];
+    assertCapturedLines(lines, year);
+    if (!content.includes(year.join(" ")) || tables.filter(t => t[0]?.[0] === "Jól & áramót 2026").length !== 1) {
+      throw Error("Unexpected Neslaug annual schedule");
+    }
+    const rows = tables.find(t => t[0]?.[0] === "Jól & áramót 2026");
+    if (rows.length !== 4 || rows[1].join("|") !== "23. - 26. desember|Lokað" ||
+        rows[2].join("|") !== "27. desember|10:00-17:00" || rows[3].join("|") !== "28.- 31. mars 2027|Lokað") {
+      throw Error("Unexpected Neslaug holiday table");
+    }
+    // The final row says March, not December. Do not guess its intended
+    // dates. In the spring and autumn only Saturday hours are explicit.
+    const closed = Array.from({length:7}, () => []);
+    const saturday = Array.from({length:7}, (_,i) => i === 5 ? [interval("10-16")] : null);
+    season("Vetrarlokun","2027-01-01","2027-03-31",closed);
+    season("Voropnun","2027-04-01","2027-05-31",saturday);
+    season("Sumaropnun","2027-06-01","2027-08-31",Array.from({length:7}, () => [interval("11-18")]));
+    season("Haustopnun","2027-09-01","2027-10-31",saturday);
+    season("Vetrarlokun","2027-11-01","2027-12-31",closed);
+    for (const day of [23,24,25,26]) special("2026-12-" + day, []);
+    special("2026-12-27", [interval("10-17")]);
+    for (const day of [28,29,30,31]) special("2026-12-" + day, null);
+    special("2027-01-01", []);
+  } else {
+    const blocks = tables.filter(t => t[0]?.[0].startsWith("Opnunartímar"));
+    const headings = ["Opnunartímar 1. janúar - 31. maí", "Opnunartímar 1. júní - 31. ágúst",
+      "Opnunartímar 1. september - 31. desember"];
+    if (blocks.length !== 3 || blocks.some((t,i) => t[0][0] !== headings[i] || t.length !== (i === 1 ? 3 : 2)) ||
+        blocks[0][1].join("|") !== "Alla daga vikunnar|16:00-22:00" ||
+        blocks[2][1].join("|") !== "Alla daga vikunnar|16:00-22:00" ||
+        blocks[1][1].join("|") !== "Alla virka daga|16:00-22:00" ||
+        blocks[1][2].join("|") !== "Laugardaga & Sunnudaga|10:00-22:00") throw Error("Skeiðalaug seasons changed");
+    const festive = ["Opnunartímar yfir jól og áramót 2026:", "23 Desember: 16:00–22:00", "24 Desember: 10:00–14:00",
+      "25-26 Desember: Lokað", "27 Desember: 10:00–22:00", "28–30 Desember: 16:00–22:00",
+      "31 Desember: 10:00–14:00", "1 Janúar: 16:00–22:00"];
+    assertCapturedLines(lines, festive);
+    if (!content.includes(festive.join(" "))) throw Error("Skeiðalaug holiday dates changed");
+    season("Sundlaug","2026-12-23",EDITION_END,Array.from({length:7}, () => [interval(blocks[0][1][1])]));
+    for (const day of [23,24,25,26,27,28,29,30,31]) {
+      special("2026-12-" + day, day === 25 || day === 26 ? [] :
+        [interval(day === 24 || day === 31 ? "10-14" : day === 27 ? "10-22" : "16-22")]);
+    }
+    special("2027-01-01", [interval("16-22")]);
+  }
+  return {hours, exceptions};
+}
+
 export function parseSkeidgnupPool(html, source, slug) {
   if (!isSkeidgnupPool(slug)) throw new Error("Unknown Skeiða- og Gnúpverjahreppur pool: " + slug);
   const isWinterSchedule = slug === "neslaug";
@@ -107,6 +181,9 @@ export function parseSkeidgnupPool(html, source, slug) {
   const $ = load(html);
   const lines = pageLines($);
   const tables = pageTables($);
+  if (lines.includes("Nýr opnunartími í Neslaug 2027") || lines.includes("Opnunartímar yfir jól og áramót 2026:")) {
+    return municipalWinter($, source, slug);
+  }
   assertCapturedTableRows(tables, TABLE_ROWS[slug]);
   assertCapturedLines(lines, [TICKET_CUTOFF]);
   let week;

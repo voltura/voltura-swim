@@ -1,4 +1,35 @@
 {
+  "stodehuset-utebad": {
+    "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/stodehuset",
+    "heading": "Tillgänglighet och trivselregler",
+    "evidence": [
+      "^Alla är välkomna till Stödehuset",
+      "^Tillgänglighetsanpassade toaletter$",
+      "^Dörröppnare till samtliga dörrar i omklädningsrum och simhall$",
+      "^Duschstolar i duscharna[.]$"
+    ],
+    "summary": "Stödehuset har anpassade toaletter, duschstolar och dörröppnare i omklädningsrummen. Tillträdet till själva utomhusbassängen är inte beskrivet."
+  },
+  "parkenbadet": {
+    "url": "https://parkenzoo.se/infor-besoket/fragor-svar/",
+    "selector": "body p",
+    "evidence": [
+      "^Vad ingår i en dagsentré[?] .*Parkenbadet och konserter!",
+      "^Är Parken Zoo handikappvänligt[?] .*Handikappanpassade toaletter finns vid alla ställen där vi har toaletter[.]$",
+      "^Kan man låna rullstol[?] .*transportrullstolar .* utan extra kostnad .*Rullstolarna lämnas ut hos Gästservice[.]"
+    ],
+    "summary": "På Parken Zoo finns anpassade toaletter vid alla toalettplatser. Gästservice lånar ut ett begränsat antal transportrullstolar utan extra kostnad. Bassänglift är inte bekräftad."
+  },
+  "kallis-helsingborg": {
+    "url": "https://helsingborg.se/uppleva-och-gora/kallbadhus/kallis-helsingborgs-kallbadhus/",
+    "heading": "Information om Kallis",
+    "evidence": [
+      "^Parkering och entré Anpassad parkeringsplats och angöringsplats finns mindre än 25 meter från entrén[.] .*entrédörren har automatisk dörröppnare[.]$",
+      "^Framkomlighet Inomhus kan du ta dig runt utan trappsteg eller andra hinder[.] .*Trappan till bryggan saknar kontrastmarkering och det finns ingen lyftanordning för att komma i och ur vattnet[.]$",
+      "^Toalett, omklädning och dusch Anpassad toalett finns på både dam- och herravdelningen[.] Omklädningsrum och duschar är utan trösklar[.] .*Besöksduschrullstol finns inte[.] Det finns inte möjlighet att byta om eller duscha avskilt[.]$"
+    ],
+    "summary": "Entrén har automatisk dörröppnare och anpassad parkering inom 25 meter. Båda avdelningarna har anpassad toalett samt omklädning och dusch utan trösklar. Det saknas duschrullstol och avskild omklädning. Trappan till bryggan saknar kontrastmarkering och det finns ingen lift ner i vattnet."
+  },
   "akersberg-andrum-spa": {
     "url": "https://akersberg.se/andrum/",
     "evidence": ["hiss ner till behandlings- och relaxytorna", "både lift och duschstol att låna", "anpassad dusch och anpassad toalett", "höra av dig i förväg"],
@@ -59,6 +90,14 @@
     ],
     "summary": "Den tillgängliga toaletten har 86 cm fri dörrbredd, ingen tröskel och uppfällbara armstöd. 50-metersbassängen har sex trappsteg till vilplanet, med ledstänger på båda sidor. De tre bassängerna saknar personlift enligt inventeringen."
   },
+  "bralandabadet": {
+    "url": "https://www.t-d.se/sv/TD4/Avtal/Vanersborgs-kommun/Bralandabadet/",
+    "inventory": [
+      { "path": ["Rullstolstoalett (RWC)"], "evidence": ["Fri dörrbredd: 90 cm", "Armstöd: vänster och höger sida"] },
+      { "path": ["Bassäng"], "evidence": ["Trappa för att komma i och ur bassäng: ja", "Personlyft: saknas"] }
+    ],
+    "summary": "Enligt inventeringen i december 2026 har rullstolstoaletten 90 cm fri dörrbredd och armstöd på båda sidor. Bassängen har trappa och saknar personlyft."
+  },
   "camp-ripan-aurora-spa": {
     "url": "https://ripan.se/boende/hotellstuga-handikappanpassad/",
     "heading": "Aurora Spa",
@@ -86,6 +125,16 @@
     "url": "https://goteborg.se/wps/portal/enheter/lundbybadet/infor-ditt-besok/omkladning-och-bastu",
     "evidence": ["könsneutralt omklädningsrum eller ett omklädningsrum med utrymme för rullstol och duschbrits finns kombiomklädningsrummet", "mobil lift invid varmbassängen", "Du som ledsagare ansvarar för att hantera liften, personal finns tillgänglig vid frågor", "För tillgång till kombirummet prata med oss i receptionen"],
     "summary": "Varmbassängen har en mobil lift som ledsagaren hanterar; personal finns tillgänglig vid frågor. Det könsneutrala kombiomklädningsrummet har plats för rullstol och en duschbrits. Fråga i receptionen för att få tillgång till kombirummet."
+  },
+  "lundbybadet-utomhus": {
+    "url": "https://www.t-d.se/sv/TD3/Avtal/Goteborgs-stad/Lundbybadet/Lundby-utomhusbad/",
+    "inventory": [
+      { "path": ["Bassängrum", "Bassäng"], "evidence": ["Högsta vattendjup: 190 cm", "Lägsta vattendjup: 120 cm"] },
+      { "path": ["Bassängrum", "Ramp"], "evidence": ["Förankring: permanent", "Bredd: 88 cm", "En ledstång vänster sida", "En ledstång höger sida"] },
+      { "path": ["Bassängrum", "Personlyft"], "evidence": ["Typ av personlyft: saknas"] },
+      { "path": ["Bassängrum - Barn", "Personlyft"], "evidence": ["Typ av personlyft: saknas"] }
+    ],
+    "summary": "I stadens inventering av utebadet från oktober 2021 beskrivs en 88 cm bred fast ramp med ledstänger på båda sidor vid den stora bassängen. Båda bassängerna saknade personlyft vid inventeringen. Kontrollera aktuella förhållanden med utebadet före besöket."
   },
   "strannegarden-pool": {
     "url": "https://neuro.se/forening/foereningar-a-oe/goeteborg/d-j-strannegaarden/",

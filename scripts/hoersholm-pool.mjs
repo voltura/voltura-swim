@@ -1,3 +1,4 @@
+import { retireDanishBoardClaim } from "./danish-diving-reviews.mjs";
 import { load } from "cheerio";
 import { fetchNordicSource } from "./nordic-source-resilience.mjs";
 
@@ -100,16 +101,15 @@ function parseFacts(poolsHtml, guideHtml, checkedAt) {
     sauna: { available: /\bsauna\b/iu.test(guideText), source: guideSource },
     cafe: { available: /restaurant Hallernes Spisested/iu.test(guideText), source: guideSource },
     classes: { available: /står for svømmeundervisningen/iu.test(guideText), source: guideSource },
-    divingTower: { available: descriptions.some(text => /^Udspringsbassin:.*\b5-meter-vippe\b/iu.test(text)),
-      source: poolsSource },
   };
   // Missing wording can indicate a site edit. Preserve previous facts until
   // the changed source has been reviewed.
-  if (Object.values(amenities).some(fact => !fact.available)) {
+  const diving = descriptions.find(text => /^Udspringsbassin:.*\b5-meter-vippe\b/iu.test(text));
+  if (!diving || Object.values(amenities).some(fact => !fact.available)) {
     throw new Error(`Changed Hørsholm amenities: ${poolsUrl}, ${guideUrl}`);
   }
   return {
-    poolsSource, guideSource, amenities,
+    poolsSource, guideSource, amenities, diving,
     pools: [
       { name: "25-meterbassin", length: 25, kind: "lap", ...temperature("25-meterbassin") },
       { name: "50-meterbassin", length: 50, kind: "lap" },
@@ -152,6 +152,7 @@ export const hoersholmPool = {
       !text.startsWith("50 m-baner er normalt tilgængelige på hverdage fra åbningstid til kl. "));
     const otherLinks = (section.visit?.links ?? []).filter(link => link.url !== previousWebsite &&
       !links.some(current => current.url === link.url));
+    retireDanishBoardClaim(section, poolsSource, facts.diving);
     facility.directory = hoersholmWebsite;
     Object.assign(section, {
       website: hoersholmWebsite, pools, amenities: { ...section.amenities, ...amenities },

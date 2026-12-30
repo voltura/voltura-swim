@@ -63,6 +63,29 @@ function pirkanmaaCanReplace(section,parsed,source) {
   // Labels/URLs are shared with other source owners. Only the exact prior
   // programme and reviewed exception set from this edition may be restamped.
   // A separately verified closure, even under the same label, stays intact.
+  // The earlier Valkeakoski edition stopped at Epiphany and left both
+  // Jan 5 clocks unknown. The explicit holiday-eve rule now confirms
+  // Tuesday's regular timetable. Keep any independently changed row.
+  if (section.id === valkeakoskiId && source.url === valkeakoskiUrl &&
+      prior.checkedAt === "2026-12-12T08:15:17.339Z" && parsed.hours.length === 2 &&
+      ymd.format(new Date(source.checkedAt)) >= "2026-12-30") {
+    const original = parsed.hours.map(h => ({ ...h, source: prior, validTo: "2027-01-06" }));
+    const unknown = original.map(({kind,label}) => ({
+      from: "2027-01-05", to: "2027-01-05", kind, label, unconfirmed: true,
+    }));
+    if (isDeepStrictEqual(section.hours,original) &&
+      isDeepStrictEqual(section.exceptions,[...parsed.exceptions,...unknown])) return true;
+  }
+  // The published Nokia timetable ended on Epiphany, while the
+  // current parser covers January. Migrate just that exact earlier pair,
+  // including its specific recorded time and complete holiday exceptions.
+  if (section.id === "fi-nokian-uimahalli" && source.url === nokiaUrl &&
+      prior.checkedAt === "2026-12-12T08:15:17.339Z" && parsed.hours.length === 2 &&
+      ymd.format(new Date(source.checkedAt)) >= "2026-12-30") {
+    const original = parsed.hours.map(h => ({ ...h, source: prior, validTo: "2027-01-06",
+      notes: h.notes.filter(note => !nokiaWinterNotes.includes(note)) }));
+    if (isDeepStrictEqual(section.hours,original) && isDeepStrictEqual(section.exceptions,parsed.exceptions)) return true;
+  }
   return section.hours.every(group=>group.source?.url===prior.url && group.source.checkedAt===prior.checkedAt) &&
     isDeepStrictEqual(section.hours.map(group=>({...group,source})),parsed.hours) &&
     isDeepStrictEqual(section.exceptions,parsed.exceptions);
@@ -107,6 +130,22 @@ const nokiaExit = "Allas- ja liikuntatilat sulkeutuvat 30 minuuttia ja saunat 15
 const nokiaSundayEvent = "Uimahalli on auki klo 10-17. Tällöin järjestetään normaalisti 45 min sporttivesijumppa klo 14-14:45. Ilmoittautuminen jumppaan Lyytin kautta alkaa 24.12. klo 14. Kts. vesijumppaan ilmoittautuminen";
 const nokiaBetweenDaysEvent = "Uimahalli on avoinna klo 12-20. Vesijumppia ei järjestetä välipäivinä. Kuntoaltaan 1-3 radoille kasataan kelluva vesiesterata, tutummin wibit-rata. Rata on asiakkaiden käytössä klo 13-18 välisen ajan. Rata on tarkoitettu uimataitoisille lapsille ja aikuisille. Osallistuminen uintimaksulla.";
 const nokiaJanuaryEvent = "Keskiviikkona 6.1.2027 uimahalli on auki klo 12-20. Uimahallin kuntoaltaassa järjestetään peuhupäivä, jonka vuoksi KOKO kuntoallas on varattu klo 12-15 välisen ajan. Peuhupäivä on uimataitoisille lapsille ja aikuisille tarkoitettu tapahtuma, jossa kuntoaltaaseen ladataan uimahallin kelluvia vesileikkivälineitä (patjat, pötköt, lautat ym.), joiden kanssa saa omatoimisesti peuhata kolmen tunnin ajan! Osallistuminen uintimaksulla.";
+const nokiaWinterNotes = [
+  "28.–30.12.2026 klo 13–18 uimareille ja vesijuoksijoille on käytössä kolme rataa. Wibit-vesiesterata on uimataitoisille.",
+  "Loppiaisen peuhupäivänä kuntoaltaaseen voi mennä vain uimataitoisena tai uimataitoisen henkilön välittömässä läheisyydessä.",
+];
+function nokiaProgrammeNotices(supplement) {
+  const { $, main } = supplement;
+  const event = text => main.find("p").filter((_, node) => normalize($(node).text()) === normalize(text));
+  const december = event(nokiaBetweenDaysEvent), january = event(nokiaJanuaryEvent);
+  if (december.length !== 1 || january.length !== 1 ||
+      normalize(december.prev().text()) !== "maanantai 28.12. - keskiviikko 30.12." ||
+      normalize(december.next().text()) !== "huom! uimareille ja vesijuoksijoille vain 3 rataa käytössä klo 13-18." ||
+      normalize(january.next().text()) !== normalize("Huom! Kuntoaltaan matala pääty on 120cm syvä ja allas syvenee toiseen päätyyn (neljään metriin asti), joten jalat eivät suurimmaksi osin yletä pohjaan. Tämän vuoksi altaaseen menevien tulee olla uimataitoisia, tai uimataitoisen henkilön välittömässä läheisyydessä. Esimerkiksi kellukkeellinen lapsi on altaassa vanhemman vastuulla.")) {
+    throw Error("Nokia event restrictions changed");
+  }
+  return nokiaWinterNotes;
+}
 const nokiaHolidayRows = [
   "6.12. suljettu", "23.12. auki klo 6-16", "24.12.-26.12. suljettu", "27.12. auki klo 10-17",
   "28.12.-30.12. auki klo 12-20", "31.12.-1.1. suljettu", "6.1. auki klo 12-20",
@@ -222,7 +261,9 @@ export const pirkanmaaPools = [
       [["2026-12-23",[420,960]], ...closedDays.map(d=>[d,[]]), ["2026-12-27",[600,1020]],
        ...["2026-12-28","2026-12-29","2026-12-30"].map(d=>[d,[720,1200]]), ["2027-01-05",null], ["2027-01-06",[720,1200]]],
       75,["Yleisuinti ei vahvista yhden altaan tai radan saatavuutta. Ti, ke ja pe klo 6–7 vain voimassa olevalla sarja- tai kausikortilla.",
-        "6.1.2027 koko kuntoallas on varattu vesileikkeihin klo 12–15."], {url:nokiaHoliday,checkedAt:source.checkedAt});
+        "6.1.2027 koko kuntoallas on varattu vesileikkeihin klo 12–15.",
+        ...(ymd.format(new Date(source.checkedAt)) >= "2026-12-30" ? nokiaProgrammeNotices(supplement) : [])],
+      {url:nokiaHoliday,checkedAt:source.checkedAt});
   } },
   { id:"fi-oriveden-uimahalli",url:orivesiUrl,destination:pirkanmaaDestination,canReplace:pirkanmaaCanReplace,parse(html,source,id) {
     verified(source,id,"fi-oriveden-uimahalli",orivesiUrl);

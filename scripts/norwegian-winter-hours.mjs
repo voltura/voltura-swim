@@ -1,0 +1,829 @@
+import { isDeepStrictEqual as same } from "node:util";
+import { load } from "cheerio";
+import { parseInterval } from "./finnish-pool-hours-shared.mjs";
+import { winterDocument } from "./nordic-winter-document.mjs";
+
+const oslo = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Oslo" });
+const from = "2026-12-30", through = "2027-01-31";
+const eve = "2026-12-31", newYear = "2027-01-01", saturday = "2027-01-02", sunday = "2027-01-03";
+
+// null means unconfirmed. An empty string is reserved for an explicit closure
+// or a day outside the published weekly public session list.
+const day = value => value == null ? null : value === "" ? [] :
+  value.split("+").map(part => {
+    const [range, note] = part.split(/[|~]/u);
+    return { ...parseInterval(range), ...(note && { note }), ...(part.includes("|") && { restricted: true }) };
+  });
+const week = (...values) => values.map(day);
+const period = (first, last, value) => ({ from: first, to: last,
+  ...(value === null ? { unconfirmed: true } : { intervals: day(value) }) });
+const special = (date, value) => period(date, date, value);
+const closed = (a, b) => period(a, b, "");
+const newYearBreak = () => closed(eve, newYear);
+const holiday = value => [special(from, value), newYearBreak()];
+
+function programme(spec, source) {
+  const { swim, notes = [], entry, entryNotes = [], changes = [], entryChanges } = spec.schedule();
+  const base = { source, validFrom: from, validTo: spec.through ?? through };
+  const hours = [{ ...base, kind: "swim", label: spec.label ?? "Publikumsbading", week: swim, facilityOnly: true, notes }];
+  const exceptions = changes.map(change => ({ ...change, kind: "swim" }));
+  if (entry) {
+    hours.push({ ...base, kind: "entry", label: "Siste innslipp", week: entry, notes: entryNotes });
+    for (const change of entryChanges ?? changes) {
+      // A holiday opening must never silently inherit a normal last entry.
+      if (!entryChanges && change.intervals?.length) throw Error("Missing holiday entry evidence");
+      exceptions.push({ ...change, kind: "entry" });
+    }
+  }
+  if (hours.some(h => h.week.length !== 7)) throw Error("Incomplete Norwegian swimming week");
+  return { hours, exceptions, ...(spec.visitNoteReplacement && { visitNoteReplacement: spec.visitNoteReplacement }),
+    ...(spec.extraUrl && { hoursSupplement: { url: spec.extraUrl, checkedAt: source.checkedAt } }) };
+}
+
+// This route replaces an expired edition only. Retain independently published
+// dates and any more recent manual programme, even from the same authority.
+function owns(spec, section, now) {
+  const source = section.sources.hours;
+  if (spec.previousClosure) {
+    // The municipal status article changed. This does not recheck the
+    // separate timetable page or authorise replacing a later reopening.
+    return source?.url === spec.website && source.checkedAt === "" &&
+      !section.hours.length && !section.holidays.length && !section.exceptions.length &&
+      [spec.previousClosure, spec.closure].some(notice => same(section.closure, notice) &&
+        section.sources.status?.url === notice.url && Date.parse(section.sources.status.checkedAt) <= +now);
+  }
+  // A new checked-in venue starts with a blank website source. Let
+  // its first collection run only when no schedule or other evidence
+  // could be displaced. Amenity planning also uses this identity.
+  if (!spec.closure && source?.checkedAt === "" && source.url === section.website &&
+      !section.hours.length && !section.holidays.length && !section.exceptions.length &&
+      !section.closure && !section.sources.hoursSupplement && !section.sources.specialHours) return true;
+  if (section.holidays.length || source?.url !== spec.url || !(Date.parse(source.checkedAt) <= +now)) return false;
+  if (spec.closure) return (!section.closure || same(section.closure, spec.closure)) &&
+    (!section.sources.status || section.sources.status.url === spec.url && Date.parse(section.sources.status.checkedAt) <= +now);
+  if (section.closure || section.sources.hoursSupplement && section.sources.hoursSupplement.url !== spec.extraUrl) return false;
+  if (section.hours.every(h => h.validTo && h.validTo < from && h.source?.url === spec.url) &&
+      section.exceptions.every(ex => ex.to < from || ex.unconfirmed && ex.to <= newYear)) return true;
+  const next = programme(spec, source);
+  return same(section.hours, next.hours) && same(section.exceptions, next.exceptions);
+}
+
+// These municipalities publish timetables inside expandable FAQ panels.
+// Only include the selected paired headings, never arbitrary hidden markup.
+// The digest covers labels, ordering and content after expanding them.
+export function norwegianScheduleDocument(html, spec) {
+  if (!spec.panels && !spec.skien) return winterDocument(html);
+  const $ = load(html);
+  if (spec.panels) {
+    for (const label of spec.panels) {
+      const control = $(".faq > .divFaqSporsmal").filter((_, node) => $(node).text().trim() === label);
+      const region = control.next("div.divFaqSvar[aria-hidden=true]");
+      const button = control.find("button.js-toggle-faq-button");
+      if (control.length !== 1 || region.length !== 1 || !/^faq_[a-f0-9-]+_svar_\d+$/u.test(region.attr("id")) ||
+        (button.length ? button.length !== 1 || button.attr("aria-controls") !== region.attr("id") ||
+          button.attr("aria-expanded") !== "false" : spec.id !== "no-sivdammen-helsebasseng")) {
+        throw Error("Municipal swim panel needs review");
+      }
+      region.removeAttr("aria-hidden");
+    }
+  }
+  if (spec.skien) {
+    // All three rolling date selectors must agree with the posted week and
+    // holiday table. Exclude only their daily navigation from that proof.
+    const building = new Map([
+      [from, "10:00-21:00"], [eve, "Stengt"], [newYear, "12:00-18:00"],
+      [saturday, "10:00-19:00"], [sunday, "10:00-19:00"],
+    ]);
+    const widgets = $(".openingHoursWidget");
+    const dates = new Set();
+    for (const widget of widgets) {
+      const date = $(widget).find(".openingHoursWidget__day").attr("data-date");
+      dates.add(date);
+      if (!building.has(date) || $(widget).find(".openingHoursWidget__activity").text().trim() !== "Bad" ||
+          $(widget).find(".openingHoursWidget__activityTime").text().trim() !== building.get(date) ||
+          $(widget).find("[role=alert]").length) throw Error("Skien daily hours need review");
+    }
+    if (widgets.length !== 3 || dates.size !== 1) throw Error("Skien date selectors need review");
+    widgets.remove();
+  }
+  return winterDocument($.html());
+}
+
+export function winterNorwegianPool(spec, now) {
+  const { id, code, name, url, website = url, proof, extraUrl, extraProof } = spec;
+  return {
+    id, through: spec.through ?? through, url: key => key === id ? url : undefined,
+    ...(extraUrl && { extraUrl }), ...(spec.closure && { statusOnly: true }),
+    matches(facility, section) {
+      return facility.id === id && facility.name === name && facility.municipalityCode === code &&
+        facility.sections.length === 1 && section.name === name && section.id === id && section.website === website &&
+        section.environment === (spec.environment ?? "indoor") && (!spec.address || section.address === spec.address) &&
+        !facility.upcoming && !section.reservationOnly && !section.memberSwimming &&
+        !section.nonPublicAccess && owns(spec, section, now);
+    },
+    parse(html, source, key, extraHtml) {
+      const today = oslo.format(new Date(source.checkedAt));
+      if (key !== id || source.url !== url || today < from || today > (spec.through ?? through) ||
+        ![proof, spec.alternate].includes(norwegianScheduleDocument(html, spec).digest) ||
+        extraUrl && (!extraHtml || norwegianScheduleDocument(extraHtml, spec).digest !== extraProof)) {
+        throw Error(id + " winter opening hours or published notices need review");
+      }
+      return spec.closure ? { closure: { ...spec.closure } } : programme(spec, source);
+    },
+  };
+}
+
+function narvik() {
+  const evening = "17-19:30";
+  return {
+    swim: week(evening, "7-8:30", evening, "7-8:30", evening, "", ""),
+    changes: [special(from, "9-14"), closed(eve, sunday)],
+    notes: [
+      "Badetiden er én time. I juleukene gjelder åpningstidene fellesbad for alle aldersgrupper.",
+      "Ordinære tider viser fellesbad og morgenbad. Voksensvømming, lekedag og babybad har egne tider.",
+    ],
+  };
+}
+
+function bjerkvik() {
+  return {
+    swim: week("", "17-19", "", "17-19", "", "", ""),
+    changes: [special(from, "9-14"), closed(eve, sunday)],
+    notes: [
+      "Badetiden er én time. I juleukene gjelder åpningstidene fellesbad for alle aldersgrupper.",
+      "Ordinær voksensvømming fra 16 år foregår separat tirsdag og torsdag kl. 19–21.",
+    ],
+  };
+}
+
+function raholt() {
+  const long = "6:30-8:30~Morgensvømming+11-20", short = "14-20";
+  const swim = week(long, short, long, short, long, "9-17", "9-17");
+  const early = rows => rows.map(slot => ({ ...slot, end: slot.end - 30 }));
+  return {
+    swim, entry: swim.map(early),
+    changes: [...holiday("6:30-8:30~Morgensvømming+10-20"), period(saturday, sunday, "9-17")],
+    entryChanges: [...holiday("6:30-8+10-19:30"), period(saturday, sunday, "9-16:30")],
+    entryNotes: ["Billettsalg og innslipp stenger 30 minutter før hver oppgitt sluttid."],
+  };
+}
+
+function frolandia() {
+  return {
+    swim: week("16-20|Kun voksne", "6:30-11+15-17+17-20|Fra 17 år", "9-11+15-20", "8:30-11+15-20", "15-20", "11-17", "11-17"),
+    changes: [...holiday("11-17"), period(saturday, sunday, "11-17"), special("2027-01-04", "")],
+    notes: [
+      "Ved ordinær åpning er terapibassenget stengt mandag kveld. Badstua er åpen.",
+      "Varmtvannsbassenget er opptatt tirsdag, onsdag og torsdag kl. 10–11 og onsdag kl. 15–15.30. Dette gjelder ikke babybassenget.",
+    ],
+  };
+}
+
+function leknes() {
+  const evening = "16-19~Familiebading+19-21|Kun svømmere", morning = "6:30-8~Morgensvømming+";
+  return {
+    swim: week(evening, "14-15:30|Honnør- og pensjonistsvømming+" + evening, morning + evening,
+      evening, morning + evening, "10-17~Familiebading", "11-17~Familiebading"),
+    changes: holiday("11-17"),
+    notes: ["Billettluken og kafeen stenger én time før badeanlegget. Onsdag kl. 19–20 er det også vannaerobic."],
+  };
+}
+
+function osbadet() {
+  const weekday = "8:30-20:45";
+  return {
+    swim: week(weekday, weekday, "6:30-20:45", weekday, "8:30-19:45", "10-16:45", "10-16:45"),
+    changes: holiday("10-16:45"),
+    notes: [
+      "Badetida sluttar 15 minutt før stengetid. Sjå kalenderen for utleige av hovudbassenget og terapibassenget.",
+      "Stupebrettet er stengt under babysymjing.",
+    ],
+  };
+}
+
+function vennesla() {
+  const normal = "15-20:30";
+  return {
+    swim: week("", normal, normal, "6-7:45+15-20:30", normal, "11-17:30", "11-17:30"),
+    changes: [...holiday("11-17:30"), period(saturday, sunday, "11-17:30")],
+    notes: [
+      "Svømmeklubben bruker to baner i 25-metersbassenget tirsdag kl. 19.30–21, onsdag kl. 18.30–20 og torsdag kl. 18–19.30.",
+      "Stupetårnene på 3 og 5 meter er stengt under klubbtreningen.",
+    ],
+  };
+}
+
+function sanitetsbadet() {
+  const open = "17-18:15+18:15-19:30|Voksne over 16 år", entry = "17-18:15+18:15-18:30|Voksne over 16 år";
+  return {
+    swim: week("", open, "", open, "", "", ""), entry: week("", entry, "", entry, "", "", ""),
+    changes: [closed(from, "2027-01-04")], notes: ["Siste innslipp kl. 18.30."],
+  };
+}
+
+function atlanterhavsbadet() {
+  const early = "6:30-8+10-20:30";
+  return {
+    swim: week("14-20:30", early, "10-20:30", early, "10-20:30", "10-17:30", "10-17:30"),
+    changes: [...holiday("10-17:30"), period(saturday, sunday, "10-17:30")],
+    notes: ["Badetiden slutter 30 minutter før stengetid. Ingen morgenbading i romjulen."],
+  };
+}
+
+function fjellhamar() {
+  const wednesday = "19-22|Fra 16 år";
+  return {
+    swim: week("", "", wednesday, "", "", "11-16", "11-16"),
+    changes: [special(from, wednesday), period(eve, newYear, null)],
+    notes: ["Kjenn folkebad har et annet billettsystem."],
+  };
+}
+
+function andalsnes() {
+  const regular = "16-18|Barn og ungdom+18-20:30|Voksne";
+  return {
+    swim: week(regular, regular, "17-18|Barn og ungdom+18-20:30|Voksne", regular,
+      "16-20~Familiebading", "9-10~Rolig time+10-15~Familiebading, minst én voksen", ""),
+    changes: [closed(from, sunday)],
+    notes: ["Badstua er for damer tirsdag, torsdag, fredag og lørdag og for herrer mandag, onsdag, fredag og lørdag."],
+  };
+}
+
+function sunnmore() {
+  const morning = "6:30-8:30+", all = "15-20", late = all + "+20-21|Vaksenbading";
+  return {
+    swim: week(morning + all + "+20-22|Damebading", all + "+20-22|Vaksenbading", morning + late,
+      morning + "12:30-14|Seniorbading+" + late, late, "10-18", "10-18"),
+    changes: [special(from, "10-18"), special(eve, "10-14"), period(newYear, sunday, "10-18")],
+    notes: [
+      "Vassgymnastikk er ikkje med i opningstidene.",
+      "Stupetårna er stengde når hinderløypa er i bruk 30. desember og 1. januar kl. 12–14. Deltakarane må vere minst 6 år og symjedyktige.",
+    ],
+  };
+}
+
+function kvinabadet() {
+  // The operator shows just the current week. No January extrapolation.
+  return { swim: Array(7).fill(null), changes: [special(from, "12-17"), special(eve, ""), period(newYear, sunday, "12-17")] };
+}
+
+function kulturbadet() {
+  return {
+    swim: week("", "15-20", "15-20", "14-19", "14-20", "10-16", "12-18"),
+    changes: [special(from, null), newYearBreak()],
+    notes: [
+      "Folkebad. Gruppeaktiviteter har egne tider. På dager med mange besøkende kan det bli puljebading.",
+      "Actiontårn og volleyballbane er i vannet de første tre timene lørdag og søndag og ved utvidet åpningstid i skoleferiene.",
+    ],
+  };
+}
+
+function muritunet() {
+  return {
+    swim: week("", "", "17:30-19", "", "", "14-15:30+16-17:30", ""),
+    // «til 6.januar» leaves that Wednesday ambiguous.
+    changes: [closed(from, "2027-01-05"), special("2027-01-06", null)],
+    notes: ["Onsdag kl. 16–17.15 er det helsebading før den offentlege badinga."],
+  };
+}
+
+function hitra() {
+  return {
+    swim: week("", "", "16-20", "16-20", "16-20", "11-17", "11-17"),
+    changes: [period(from, sunday, null)],
+  };
+}
+
+export const norwegianWinterEditions = [
+  { id: "no-ballangen-svommehall", code: "1806", name: "Ballangen svømmehall",
+    url: "https://www.narvik.kommune.no/innbygger/tjenester/kultur-idrett-og-fritid/idrett-og-fritid/svommehaller/ballangen-svommehall/",
+    proof: "ff3b2e6f50f57bb25ca03c1f01f9ec84e99992910be84b68e30a1275fa07ef9f",
+    closure: { from: "2026-12-15", url: "https://www.narvik.kommune.no/innbygger/tjenester/kultur-idrett-og-fritid/idrett-og-fritid/svommehaller/ballangen-svommehall/",
+      text: "Ballangen svømmehall er stengt inntil videre. Kommunen har ikke meldt noen gjenåpningsdato." } },
+  { id: "no-bjerkvik-svommehall", code: "1806", name: "Bjerkvik svømmehall",
+    url: "https://www.narvik.kommune.no/innbygger/tjenester/kultur-idrett-og-fritid/idrett-og-fritid/svommehaller/bjerkvik-svommehall/",
+    proof: "3a889e26d692f31c27c02fab56457361052d757c45024185ffa1f5bf09ae076b",
+    extraUrl: "https://www.narvik.kommune.no/nyheter/juleapent-i-narvik-og-bjerkvik-svommehall-fellesbad-for-hele-familien.12252.aspx",
+    extraProof: "09409f9b539d84554b2766af911aa6aefd66e3d9c2a3db9c38c66c541239ffb5",
+    schedule: bjerkvik },
+  { id: "no-narvik-svommehall", code: "1806", name: "Narvik svømmehall",
+    url: "https://www.narvik.kommune.no/innbygger/tjenester/kultur-idrett-og-fritid/idrett-og-fritid/svommehaller/narvik-svommehall/",
+    proof: "16d546130d0bdb90a167bd24c196415a2d687c1bfa29d90047fb301bcc3c35ca",
+    extraUrl: "https://www.narvik.kommune.no/nyheter/juleapent-i-narvik-og-bjerkvik-svommehall-fellesbad-for-hele-familien.12252.aspx",
+    extraProof: "09409f9b539d84554b2766af911aa6aefd66e3d9c2a3db9c38c66c541239ffb5",
+    schedule: narvik },
+  { id: "no-raholt-bad", code: "3240", name: "Råholt Bad",
+    url: "https://www.eidsvoll.kommune.no/tjenester/Kultur-idrett-og-fritid/raholt-bad/",
+    proof: "bf9557f6ae4b7035e773e58d8c7a49b0ed5fe34abca273518d213860b640786c",
+    extraUrl: "https://www.eidsvoll.kommune.no/tjenester/Kultur-idrett-og-fritid/raholt-bad/julen-pa-raholt-bad/",
+    extraProof: "9d4263feb8cdf0cf1e77289a5de2ca002ad4c4d1f192ba71519e007aa0d57c8a",
+    schedule: raholt },
+  { id: "no-frolandia-bad", code: "4214", name: "Frolandia bad",
+    website: "https://www.froland.kommune.no/frolandia/",
+    url: "https://www.froland.kommune.no/frolandia/bad/apningstider/",
+    proof: "4b5f4066185ac70fef618164186ed69acf27438fed94be2096f5617fc7cc9d3f",
+    schedule: frolandia },
+  { id: "no-leknes-svommehall", code: "1860", name: "Lofoten Arena svømmehall",
+    website: "https://www.vestvagoy.kommune.no/samfunn-og-fritid/fritid-frivillighet/svommehall-lofoten-arena/",
+    url: "https://www.lofotenarena.com/apningstider",
+    proof: "4be7827844a0d89ebb3522d2482795f6fcfddbc85d85731f6bb40289dd323d77",
+    schedule: leknes },
+  { id: "no-osbadet", code: "4624", name: "Osbadet",
+    website: "https://www.osbadet.no/",
+    url: "https://www.osbadet.no/opningstider",
+    proof: "2c7d4dfa109bb4877db5029436ae872a986cacfd6b69945f3c7cebff009c120d",
+    schedule: osbadet },
+  { id: "no-vennesla-svommehall", code: "4223", name: "Vennesla Svømmehall",
+    website: "https://www.vennesla.kommune.no/kulturhuset/tjenester/svommehall-og-idrettsanlegg/svommehall/",
+    url: "https://www.vennesla.kommune.no/kulturhuset/tjenester/svommehall-og-idrettsanlegg/svommehall/apningstider-og-priser/",
+    proof: "9d9065dff8c28f86e564eff1ed25c400a07a4ca752aa82811d82128ad38db3bb",
+    schedule: vennesla },
+  { id: "no-sanitetsbadet-hammerfest", code: "5603", name: "Sanitetsbadet",
+    website: "https://hammerfest.kommune.no/tjenester/kultur-fritid-friluftsliv/kff/svommehaller/",
+    url: "https://hammerfest.kommune.no/tjenester/kultur-fritid-friluftsliv/kff/svommehaller/sanitetsbadet/",
+    proof: "fa97a76b8b721d8cafc593440b0a08e6365234e70a384f0d1c3200918d882f3d",
+    label: "Sanitetsbadet", schedule: sanitetsbadet },
+  { id: "no-atlanterhavsbadet", code: "1505", name: "Atlanterhavsbadet",
+    website: "https://www.atlanterhavsbadet.no/",
+    url: "https://www.atlanterhavsbadet.no/apningstider/",
+    proof: "6bf818dacb27bd9e8b29e6eaf3312bf54c2ab27ef2bf75d9eeb5d6a145e77ce4",
+    extraUrl: "https://www.atlanterhavsbadet.no/apningstider/ferier-i-atlanterhavsbadet/juleferie-2026-27/",
+    extraProof: "b4324203f00368593b0595fa9bf2f1bf002cdd9b0f02f2f652ef101bfd41a7e7",
+    label: "Atlanterhavsbadet", schedule: atlanterhavsbadet },
+  { id: "no-fjellhamar", code: "3222", name: "Fjellhamar",
+    website: "https://www.lorenskog.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-fritidsaktiviteter/idrett/idrettsanlegg/fjellhamar-arena-svommehall/",
+    url: "https://www.lorenskog.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-fritidsaktiviteter/idrett/idrettsanlegg/fjellhamar-arena-svommehall/apningstider-og-priser/",
+    proof: "3fb5894b46182431cdcd34a72b6fa376928f5f5d6d45442bc11da3e3109f8c87",
+    label: "Fjellhamar", schedule: fjellhamar },
+  { id: "no-andalsnes-svommehall", code: "1539", name: "Åndalsnes svømmehall",
+    url: "https://www.rauma.kommune.no/tjenester/kultur-fritid-og-friluftsliv/fritid-idrett-og-friluftsliv/idrett/svommehall/",
+    proof: "a163e67f81880428e7979fbeb1a7426b21f1eea109c7420ef3d16386d94cde3a",
+    schedule: andalsnes },
+  { id: "no-sunnmorsbadet-fosnavag-as", code: "1515", name: "Sunnmørsbadet Fosnavåg",
+    website: "https://www.sunnmorsbadet.no/",
+    url: "https://www.sunnmorsbadet.no/opningstider",
+    proof: "691d77dc740fb07b4790f6e12bd63afe254b27409c29032ed2b127c2c1107152",
+    extraUrl: "https://www.sunnmorsbadet.no/opningstider-i-feriar",
+    extraProof: "d70c04ae40733c462666ee9f0c8371a486f1533a390c9479f6e205fab3e800db",
+    label: "Sunnmørsbadet Fosnavåg", schedule: sunnmore },
+  { id: "no-kvinabadet", code: "4227", name: "Kvinabadet",
+    website: "https://kvinabadet.no/",
+    url: "https://kvinabadet.no/informasjon/apningstider/",
+    proof: "cba50451f179cd647380d7c5ce0a57b018593962437ca600b27cd6d1f47a6163",
+    // On the morning of 30 December the operator replaced the previous
+    // Tuesday row. The remaining five dated rows through Sunday are unchanged.
+    alternate: "0bd7d9bbea23388a36aafc47eb537e2a24b6a6e7198d4e7d7b1d6f5640960d1d",
+    label: "Kvinabadet", through: sunday, schedule: kvinabadet },
+  { id: "no-kulturbadet-sandnessjoen", code: "1820", name: "Kulturbadet Sandnessjøen",
+    website: "https://www.kulturbadet.no/basseng",
+    url: "https://www.kulturbadet.no/apningstider-badeanlegg",
+    proof: "ec14e5cffb59803c7b08f2f4abe8060a8062f2bc5dd13bdc9772fd78080e47d4",
+    schedule: kulturbadet },
+  { id: "no-muritunet-svommebasseng", code: "1578", name: "Muritunet symjebasseng",
+    url: "https://www.muritunet.no/offentleg-bading",
+    proof: "912fde6616e3d4f722e18e63195077d953cfb5b61fa970f8f9854e71e862b3f5",
+    label: "Offentleg bading", schedule: muritunet },
+  { id: "no-hitrahallen-svommebasseng", code: "5056", name: "Hitrahallen svømmehall",
+    website: "https://www.hitrahallen.com/svommehall/",
+    url: "https://www.hitrahallen.com/apningstider/",
+    proof: "919612438a82bc71e20f63f0d9294c02ca7fb1e78513cc12af1cce2e84104878",
+    schedule: hitra },
+];
+
+// First verified programmes for venues registered without any hours.
+// Activity labels do not imply that individual lanes or attractions are open.
+function nordlandsbadet() {
+  const training = "6:30-8:30~Morgentrening+8:30-21";
+  return {
+    swim: week("15-21", training, "15-21", "15-21", training, "10-18", "10-18"),
+    changes: [...holiday("11-18"), special(saturday, "11-18")],
+    notes: ["Velvære og Flytsonen har egne ordinære åpningstider."],
+  };
+}
+
+function bybadet() {
+  const early = "6:30-20:30", late = "10-20:30", weekend = "10-17:30";
+  const ticket = "6:30-19:45", dayTicket = "10-19:45", weekendTicket = "10-16:45";
+  return {
+    swim: week(early, late, early, late, early, weekend, weekend),
+    changes: [special(from, "10-17:30"), special(eve, "9-12:30"), special(newYear, "")],
+    notes: [
+      "Badetiden slutter 30 minutter før anlegget stenger. Skliene starter kl. 10 mandag, onsdag og fredag.",
+      "I 50-metersbassenget brukes tre baner mandag kl. 16.45–19.45 og fredag kl. 17–18.15. To baner brukes tirsdag kl. 18–20, onsdag kl. 17–20 og torsdag kl. 16.45–20. Tidene kan variere.",
+      "Deler av terapibassenget brukes til barnehage- og babysvømming på hverdager.",
+    ],
+    entry: week(ticket, dayTicket, ticket, dayTicket, ticket, weekendTicket, weekendTicket),
+    entryChanges: [period(from, eve, null), special(newYear, "")],
+  };
+}
+
+function fordehuset() {
+  const morning = "7-8:45|Morgonsymjing med billett kjøpt på førehand",
+    evening = "18-20~Familiebading+20-21|Vaksensymjing";
+  return {
+    swim: week(morning, evening, morning + "+" + evening, evening, morning + "+" + evening,
+      "10-16~Familiebading", "12-16~Familiebading"),
+    changes: [...holiday("12-16"), special(saturday, "12-16"), special(sunday, "14-18")],
+    notes: ["Ingen billettsal om morgonen. Bruk sesongkort, klippekort eller enkeltbillett kjøpt på førehand."],
+  };
+}
+
+function fronBadeland() {
+  return {
+    swim: week("", "16-20:30", "7-15", "16-20:30", "16-20", "12-18", "12-18"),
+    changes: [...holiday("14-20"), period(saturday, sunday, "12-18")],
+  };
+}
+
+function stord() {
+  const evening = "17-19~Ope for alle+19-20~Symjing";
+  return {
+    swim: week("10-12~Symjing", evening, evening, "10-12~Symjing+" + evening, evening,
+      "10-11~Symjing+11-14~Ope for alle", ""),
+    changes: [special(from, "11-12~Symjing+12-15"), period(eve, sunday, null)],
+    notes: [
+      "Frå januar 2027 er symjinga måndag og torsdag flytta til kl. 10–12.",
+      "Stupetårnet og vassklia er mellombels stengde.",
+    ],
+  };
+}
+
+function vannkanten() {
+  return {
+    swim: week("16-20", "10-20", "10-20", "10-20", "10-20", "10-18", "10-18"),
+    changes: [newYearBreak()],
+    notes: ["Voksensvømming kl. 20–21 har 18-årsgrense. Sjekk med badelandet hvilke dager den tilbys."],
+  };
+}
+
+function ankerskogen() {
+  return {
+    swim: Array(7).fill(null), changes: holiday("10-16:30"),
+    notes: [
+      "30. desember avsluttes badingen kl. 16.30 og anlegget stenger kl. 17. Sjekk timeplanen for 25-metersbassenget før besøket.",
+      "50-metersbassenget med stupetårn og stor blå sklie og varmebassenget er stengt under rehabiliteringen.",
+    ],
+  };
+}
+
+function beitostolen() {
+  return {
+    swim: week("", "", "18-21", "", "", "14-16:30", ""),
+    changes: [closed(from, "2027-01-05")],
+  };
+}
+
+function elverum() {
+  const evening = "16-20:30", morning = "6:30-8~Morgenbad";
+  return {
+    swim: week(evening, morning, evening, morning, evening, "12-15:30", "12-16:30"),
+    changes: holiday(evening),
+    notes: ["Tidene viser når du må gå ut av bassenget. Hallen stenger 15 minutter senere ved morgenbad og 30 minutter senere ellers."],
+  };
+}
+
+function nannestad() {
+  const morning = "6:15-8";
+  return {
+    swim: week(morning, morning, "15-20", morning, "14-20", "10-16", "10-16"),
+    changes: [special(from, "14-20"), special(eve, "8:30-15"), special(newYear, ""), period(saturday, sunday, "10-16")],
+    notes: [
+      "Sklien stenger 30 minutter før bassengene. På fredager prioriteres dypt vann i opplæringsbassenget kl. 14–15.",
+      "Hinderløypa ligger ute på søndager og som en prøveordning på onsdager.",
+    ],
+  };
+}
+
+function brekstad() {
+  const late = "16-19:30+19:30-21|Voksensvømming fra 16 år";
+  return {
+    swim: week("6-8:30", "16-21", late, "", late, "9-13", ""),
+    changes: [closed(from, eve), special(newYear, null)],
+  };
+}
+
+function tonsberg() {
+  const morning = "6:15-8:30~Morgensvømming", common = "15-20:30~Fellesbad",
+    weekend = "11-15~Fellesbad", entryMorning = "6:15-8", entryCommon = "15-20", entryWeekend = "11-14:30";
+  return {
+    swim: week(morning, common, morning + "+15-17|Damebad fra 16 år, nedre basseng+17-20:30~Fellesbad i nedre basseng",
+      common, morning + "+" + common, "9-11|Herrebad fra 16 år, nedre basseng+" + weekend, weekend),
+    changes: holiday("10-14"),
+    notes: [
+      "Øvre basseng stenger kl. 08 ved morgensvømming og kl. 19.30 ved fellesbad på hverdager. Onsdag kveld er kun nedre basseng åpent.",
+      "Badstua stenger kl. 08.40 ved morgensvømming, kl. 20.40 ved fellesbad på hverdager og kl. 15.10 ved fellesbad i helgene.",
+    ],
+    entry: week(entryMorning, entryCommon, entryMorning + "+17-20", entryCommon, entryMorning + "+" + entryCommon,
+      entryWeekend, entryWeekend),
+    entryChanges: [special(from, null), newYearBreak()],
+    entryNotes: ["Billettluka ved morgensvømming og fellesbad. Sjekk innslipp til herre- og damebad separat."],
+  };
+}
+
+function totenbadet() {
+  const early = "6-16|Fra 16 år+16-20:30", weekend = "11-18:30";
+  return {
+    swim: week("9-16|Fra 16 år+16-20:30", early, early, early, early, weekend, weekend),
+    changes: holiday("11-19"),
+    notes: [
+      "På vanlige hverdager er det 16-årsgrense før kl. 16. Badelandet åpner kl. 16 på vanlige hverdager og kl. 11 i helgene.",
+      "Stupetårn og stupebrett er stengt under svømmetrening på hverdager kl. 16–18, til kl. 18.30 på tirsdager.",
+      "Garderobene holder åpent i 30 minutter etter at bassengene stenger.",
+    ],
+  };
+}
+
+function skien() {
+  return {
+    swim: Array(7).fill(null),
+    changes: [special(from, "10-20:30"), special(eve, ""), special(newYear, "12-17:30"), period(saturday, sunday, "10-18:30")],
+    notes: ["Uke 53. Alle må opp av vannet 30 minutter før stengetid. Ingen morgensvømming i skoleferien."],
+  };
+}
+
+function barentsbadet() {
+  return {
+    swim: Array(7).fill(null), changes: holiday("13-19"),
+    notes: ["Anlegget stenger en halvtime etter at badetiden er slutt."],
+  };
+}
+
+function ardalshallen() {
+  const ordinary = "17-18:45~Barn og familie+19-21|Vaksne";
+  return {
+    swim: week("", "", ordinary, ordinary, ordinary, "12-16", ""),
+    changes: [special(from, "15-18~Alle+18-19|Vaksne"), closed(eve, saturday)],
+  };
+}
+
+function asnes() {
+  return {
+    swim: week("", "18-20", "", "", "18-20", "11-14", ""),
+    changes: [closed(from, newYear), special(saturday, null)],
+    notes: ["Stengt i skolens ferier. På mandager er det bare vannaerobic."],
+  };
+}
+
+function smia() {
+  return {
+    swim: week("", "", "", "", "", "", "12-15"),
+    changes: [special(sunday, null)],
+    notes: ["Leksvik IL arrangerer folkebad. Sjekk eventuelle endringer hos idrettslaget."],
+  };
+}
+
+function solaSpa() {
+  const session = "7-11|Familiebading for overnattingsgjester+11-22|Spa fra 16 år, sjekk ledige tider";
+  return {
+    swim: week(session, session, session, session, session, session, session),
+    changes: [period(from, sunday, null)],
+    notes: ["Spa-inngang gjelder i to timer. Familiebading kl. 07–11 er bare for overnattingsgjester."],
+  };
+}
+
+function sorAurdal() {
+  const publicSwim = "18-19~Innslipp kun kl. 18+19-20~Innslipp kun kl. 19";
+  return {
+    swim: week("", publicSwim, "", publicSwim, "", "", ""),
+    // Entry is at two exact instants. Do not manufacture a continuous
+    // arrival window (or a fictitious minute of grace) between those.
+    entry: week("", null, "", null, "", "", ""),
+    changes: [period(from, sunday, null)],
+    entryNotes: ["Innslipp bare kl. 18 og kl. 19. Ingen påmelding."],
+    notes: ["Én time per besøk, inkludert badstue. Stengt i skoleferiene."],
+  };
+}
+
+function sorOdal() {
+  return {
+    swim: week("", "", "17-21", "", "17-21", "", ""),
+    changes: [closed(from, "2027-01-05")],
+    notes: ["Bassenget er åpent for alle. Badstua er for damer onsdag og for menn fredag."],
+  };
+}
+
+function sortlandshallen() {
+  return {
+    swim: week("17-21", "", "17-21", "", "17-21", null, ""),
+    changes: [closed(from, sunday)],
+    notes: ["Stengt i skolens juleferie. Lørdager i 2027 er ikke bekreftet."],
+  };
+}
+
+function eid() {
+  const evening = "17-20+20-21|Vaksne";
+  return {
+    swim: week("", evening, "", evening, evening, "", ""),
+    changes: [closed(from, "2027-01-04")],
+  };
+}
+
+function stryn() {
+  return { swim: Array(7).fill(null), changes: holiday("12-16") };
+}
+
+function sykkylven() {
+  const family = "17:30-19:15~Familiebading";
+  return {
+    swim: week("", family + "+19:15-21|Damebading", "", "", family + "+19:15-21|Herrebading", "", ""),
+    changes: [closed(from, sunday)],
+    notes: ["Sauna under damebading tysdag og herrebading fredag. Måndag kveld brukar revmatikarforeininga hallen."],
+  };
+}
+
+function sivdammen() {
+  return {
+    swim: week("18-19:30|Over 50 år", "", "18:30-20:30~Familiebading",
+      "18-19:30|Tilrettelagt bading med påmelding+19:30-21|Vaksne over 16 år", "",
+      "12-17~Familiebading", "13-17~Familiebading"),
+    changes: [closed(from, sunday)],
+    entry: week(null, "", null, null, "", null, null),
+    entryNotes: ["Nye badeøkter startar kvar heile time. Sjekk starttid på billetten for kveldsøktene."],
+    notes: [
+      "Maks éin time i bassenget. Du kan betala med kort i døra eller kjøpa billett på førehand.",
+      "Billettar til familiebading onsdag, laurdag og sundag vert lagde ut kvar måndag kl. 12 for ei veke om gongen.",
+    ],
+  };
+}
+
+function tynset() {
+  return {
+    swim: week("", "18-21", "", "17-20:30", "17-20:30", "", ""),
+    changes: [closed(from, sunday)],
+    notes: ["Badstua er for menn tirsdag og kvinner torsdag. Fredag er den for kvinner i partallsuker og menn i oddetallsuker."],
+  };
+}
+
+function grevlingen() {
+  return {
+    swim: week("", "16-21", "", "", "16-20", "10-15", "11-17"),
+    changes: [period(from, sunday, null)],
+    notes: ["Folkebadet holder stengt i forbindelse med jul og nyttår. Sjekk datoene med kommunen."],
+  };
+}
+
+export const norwegianFirstProgrammes = [
+  { id: "no-nordlandsbadet", code: "1804", name: "Nordlandsbadet",
+    environment: "mixed",
+    website: "https://bodospektrum.no/nordlandsbadet/",
+    url: "https://bodospektrum.no/nordlandsbadet/priser-og-apningstider/",
+    proof: "414f88e346824c968d5a30211feab2a7bfce03fb5e2f8fdb0226dd65b5fe9bc4",
+    label: "Nordlandsbadet", schedule: nordlandsbadet },
+  { id: "no-bybadet", code: "1508", name: "Bybadet",
+    website: "https://bybadet.no/",
+    url: "https://bybadet.no/apningstider",
+    proof: "6baf27e8a8399936c0d1381d2bf3ef89b1d41239a3f2dc5fa6d62f7131e73f82",
+    label: "Bybadet", schedule: bybadet },
+  { id: "no-fordehuset-svommehall", code: "4647", name: "Førdehuset svømmehall",
+    url: "https://fordehuset.no/symjehallen",
+    proof: "33190ed1c105ac795e84fbee8d835617728e95d4d7968d76ccd760ee65222c3a",
+    label: "Offentleg symjing", schedule: fordehuset },
+  { id: "no-fron-badeland", code: "3438", name: "Fron Badeland",
+    website: "https://fronbadeland.no/",
+    url: "https://fronbadeland.no/apningstider/",
+    proof: "08f7454ba0ffa206a2e307c9e2abffa9957582777f764e80bfe5b6f5a24ad399",
+    label: "Fron Badeland", schedule: fronBadeland },
+  { id: "no-stord-svommehall", code: "4614", name: "Stord Svømmehall",
+    url: "https://stord.kulturhus.no/symjehallen",
+    proof: "4d98007ed616b608f195f47924b71af1e1f858cbc8579841c9d716dc98f35ffc",
+    label: "Offentleg bading", schedule: stord },
+  { id: "no-vannkanten-badeland", code: "4601", name: "Vannkanten badeland",
+    website: "https://vestkantenopplevelser.no/badeland",
+    url: "https://vestkantenopplevelser.no/apningstider",
+    proof: "8f496b8339baf615ef45006f7d178061db25de8a29d7b7582342d36ea0cd8299",
+    label: "Badeland", schedule: vannkanten },
+  { id: "no-ankerskogen-svommehall-og-idrettspark", code: "3403", name: "Ankerskogen svømmehall",
+    website: "https://www.ankerskogen.no/",
+    url: "https://www.ankerskogen.no/avvikende-apningstider/",
+    proof: "81c0db27cd1ab0379be25f5624135fc30c1cf533d8e8d383a20b054598be4c2f",
+    through: newYear,
+    visitNoteReplacement: {
+      before: "50-metersbassenget og stup er stengt for rehabilitering. Familiebadet og 25-metersbassenget er åpne.",
+      after: "I juleprogrammet for 2026 melder Ankerskogen at 50-metersbassenget og varmebassenget er stengt under rehabilitering. Familieavdelingen stenger 4. januar 2027 for vedlikehold. Sjekk dagens tilbud før besøket.",
+    },
+    label: "Familieavdeling og 25-metersbasseng", schedule: ankerskogen },
+  { id: "no-beitostolen-helsesportsenter", code: "3453", name: "Beitostølen helsesportsenter",
+    url: "https://www.bhss.no/utleie/offentlig-bading",
+    proof: "6e23fed9050fba93727696cb41a6be7b906c56a1e55177f53f316b14af6cabcd",
+    label: "Offentlig bading", schedule: beitostolen },
+  { id: "no-elverum-svommehall", code: "3420", name: "Elverum svømmehall",
+    url: "https://www.elverum.kommune.no/vare-tjenester/kultur-idrett-og-fritid/svommehallen/",
+    proof: "028e067ea650c0cb744ace047ccefe0631cc74a5d2ada13566cf91a76b140ef7",
+    label: "Svømmehallen", schedule: elverum },
+  { id: "no-nannestad-svommehall", code: "3238", name: "Nannestad svømmehall",
+    url: "https://www.nannestad.kommune.no/tjenester/kultur-og-aktivitet/kultur-fritid-og-idrett/svommehallen/",
+    proof: "9187837425971bdc84041515bb3f937a9cc567ae51a1db77472323f84e98eb00",
+    label: "Nannestad svømmehall", schedule: nannestad },
+  { id: "no-orland-svommehall", code: "5057", name: "Ørland svømmehall",
+    address: "Kirkeveien 3A",
+    url: "https://www.orland.no/idrett-og-aktiviteter/svomming",
+    proof: "0d6a0b41cf9fdc96c2251c458e60f187a088b867c6226bb6736417ba315f0513",
+    label: "Brekstad svømmehall", schedule: brekstad },
+  { id: "no-tonsberg-svommehall", code: "3905", name: "Tønsberg svømmehall",
+    url: "https://www.tonsberg.kommune.no/tjenester/kultur-idrett-og-fritid/svommehall/tonsberg-svommehall/",
+    proof: "3415aee21bc5b66fa3af807bab1be65680dda0eb9eb4337789809702b257f6a8",
+    label: "Morgensvømming og publikumsbad", schedule: tonsberg },
+  { id: "no-totenbadet", code: "3443", name: "Totenbadet",
+    website: "https://www.totenbadet.no/",
+    url: "https://www.totenbadet.no/%C3%A5pningstider",
+    proof: "acb59cf176e0014bcd43700ed2e1873d2236eb275dfb325c0fe25341bb726a89",
+    label: "Svømmehall og Relax", schedule: totenbadet },
+  { id: "no-skien-fritidspark", code: "4003", name: "Skien fritidspark",
+    website: "https://skienfritidspark.no/",
+    url: "https://skienfritidspark.no/aktiviteter/bad",
+    proof: "9c56b821c7c84818804df354e7e8c103281ec11ea7b82b95ab7c7c634aa2c30c",
+    skien: true, through: sunday,
+    extraUrl: "https://skienfritidspark.no/om-oss/apningstider-ferie",
+    extraProof: "55e3071fb66cd4e16f422369cdd40f324346c34c856685b5ef429d40fb34186a",
+    label: "Badeland", schedule: skien },
+  { id: "no-barentsbadet", code: "5605", name: "Barentsbadet",
+    url: "https://sor-varanger.kommune.no/tjenester/kommunale-foretak/barentshallene-kf/anlegg-og-haller/barentsbadet/",
+    proof: "efc77173b61a3d0d85c77ee6563597b9a94e7f976e753368b8a0abd075d99d2c",
+    panels: ["Åpningstider"],
+    through: newYear,
+    label: "Barentsbadet", schedule: barentsbadet },
+  { id: "no-ardalshallen", code: "4643", name: "Årdalshallen svømmebasseng",
+    url: "https://www.ardal.kommune.no/tenester/kultur-idrett-og-fritid/idrett/idrett-og-fritid/idrettsanlegg/basseng/ardalshallen/",
+    proof: "3b9fc6c3025feb663e6a5f430c8d550cabccd4201e67b46b70d8e854214ed279",
+    extraUrl: "https://www.ardal.kommune.no/aktuelt/juleferien-2026-innebassenget-i-ardalshallen.11269.aspx",
+    extraProof: "a2474c56473559018b98448a2477b1f0593550943163d2073c0af0babc3ed5f9",
+    label: "Symjehallen", schedule: ardalshallen },
+  { id: "no-asnes-svommehall", code: "3418", name: "Åsnes svømmehall",
+    url: "https://www.asnes.kommune.no/tjenester/kultur-idrett-og-fritid/asnes-svommehall/",
+    proof: "7607802db83b6a433590b2cf53daf823bd3c177aa8d8521e51c9eac40978e08a",
+    extraUrl: "https://www.asnes.kommune.no/tjenester/barn-og-utdanning/skoler/skoleruten-ferie-og-fridager/skolerute-2026-2027/",
+    extraProof: "b995d8520116fdf4b6921f2484172bb3d5e751ef75251673aa2ba2cdb7245c84",
+    label: "Offentlig bading", schedule: asnes },
+  { id: "no-smia-svommehall", code: "5054", name: "Smia svømmehall",
+    url: "https://www.indrefosen.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/",
+    proof: "178c18b57ca5c48d46dfdfaa4c3dd8daf1089abef38c8457fb726d514af2709c",
+    panels: ["Svømmehallen i Smia"],
+    label: "Folkebad i Smia", schedule: smia },
+  { id: "no-sola-strand-spa", code: "1124", name: "Sola Strand Spa",
+    url: "https://www.solastrandhotel.no/sola-strand-spa",
+    proof: "51918d6581ff56924922c70cb7221feb466733598b377aa499f74711884e0383",
+    label: "Sola Strand Spa", schedule: solaSpa },
+  { id: "no-sor-aurdal-folkebad", code: "3449", name: "Sør-Aurdal folkebad",
+    url: "https://www.sor-aurdal.kommune.no/tjenester/kultur-idrett-og-fritid/sor-aurdal-folkebad-svommehallen/",
+    proof: "eacd39c7498a033186635f941de0345b9ab1e58df2563865e4c47a1439552b74",
+    label: "Folkebad", schedule: sorAurdal },
+  { id: "no-sor-odal-svommehall", code: "3415", name: "Sør-Odal svømmehall",
+    url: "https://www.sor-odal.kommune.no/kultur-idrett-fritid/idrett-og-aktivitetstilbud/svommehallen/",
+    proof: "af7440bbbbcdf93ad1cccd14b75c8ac79e9acbdbf677aa93640aca728ca7f205",
+    label: "Offentlig bading", schedule: sorOdal },
+  { id: "no-sortlandshallen-svommehall", code: "1870", name: "Sortlandshallen svømmehall",
+    url: "https://www.sortland.kommune.no/tjenester/kultur-idrett-og-fritid/idrett-og-friluftsliv/svommehall/",
+    proof: "06ef0de2bb51cd92d13005e7bb4470fbcd677d480175255fce6524d4d23da69c",
+    extraUrl: "https://www.sortland.kommune.no/tjenester/barn-og-skole/grunnskole/skolerute/",
+    extraProof: "9ee23d98ee437a46805bee452c3b32e6c093fd424b4a051f4e8af31186f6eea9",
+    label: "Offentlig bading i Sortlandshallen", schedule: sortlandshallen },
+  { id: "no-eid-svommehall", code: "4649", name: "Eid Svømmehall",
+    url: "https://www.stad.kommune.no/tenester/kultur-idrett-og-fritid/svommehall/",
+    proof: "85a73c903ac56d3f3c658bcec06f1f643c7f38b54ec388392fb753bbe0aa7472",
+    label: "Offentleg bading", schedule: eid },
+  { id: "no-stryn-symjehall", code: "4651", name: "Stryn symjehall",
+    url: "https://www.strynkulturhus.no/informasjon/om-symjehallen",
+    proof: "9cd0d4bce8a5415cd13a49906321aef5ff2ddb2d8a5866a4af5d8a4223acabfc",
+    through: newYear,
+    label: "Julebading", schedule: stryn },
+  { id: "no-sykkylven-svommehall", code: "1528", name: "Sykkylven Svømmehall",
+    url: "https://www.sykkylven.kommune.no/tenester/kultur-idrett-og-friluftsliv/idrett-og-friluftsliv/idrettsanlegg/sykkylven-symjehall/",
+    proof: "b94c1893d26fef2602346f085e70cf7fc01f011cee61635cba5ecbdd8a47ab52",
+    label: "Offentleg bading", schedule: sykkylven },
+  { id: "no-sivdammen-helsebasseng", code: "1121", name: "Sivdammen helsebasseng",
+    url: "https://www.time.kommune.no/tenester/kultur/symjehallar/sivdammen-helsebasseng/",
+    proof: "cb0026505623e3059d9ee1a7055c6ef9b22700503450210c371150419d5e9bbc",
+    panels: ["Opningstider", "Kjøp billett"],
+    label: "Sivdammen helsebasseng", schedule: sivdammen },
+  { id: "no-tynset-svommehall", code: "3427", name: "Tynset svømmehall",
+    url: "https://www.tynset.kommune.no/tjenester/kultur-fritid-og-turistinformasjon/idrett-og-mosjon/svommehallen/",
+    proof: "46ba989eadb2fd2ec99c3dbcc254a805592f60216e1077ba2c3c87f30fb3c4a4",
+    extraUrl: "https://www.tynset.kommune.no/aktuelt/apningstider-jul-og-nyttar-2026.33976.aspx",
+    extraProof: "6834a79fa4e4fb1482e494a3ce5ffe17d622123b21900801b9ad1a8fbfa60aea",
+    label: "Offentlig bading", schedule: tynset },
+  { id: "no-grevlingen-svommehall", code: "3216", name: "Grevlingen svømmehall ",
+    url: "https://www.vestby.kommune.no/tjenester/kultur-og-idrett/svommehall",
+    proof: "c25cd5d56c4466bde43521f75d7ae02f6c78dea094a572c2b2c9d9802163a9db",
+    label: "Folkebad", schedule: grevlingen },
+];
+
+const algardStatus = "https://www.gjesdal.kommune.no/aktuelt/status-algard-svommehall.534530.aspx";
+// "Ingen svømmeaktivitet i hallen våren 2027" gives no reopening date.
+// The end of April is a review deadline, not a date on the visitor notice.
+export const algardWinter = {
+  id: "no-algard-svommehall", code: "1122", name: "Ålgård svømmehall", address: "Solåsveien 27",
+  website: "https://www.gjesdal.kommune.no/tjenester/kultur-og-fritid/fritid/svommehall/",
+  url: algardStatus, through: "2027-04-30",
+  proof: "207bc5be13520a00b8e92d0b1b4cea9e2bc3e4c95cd24ba911923999276d742a",
+  previousClosure: { from: "2026-04-13", to: "2026-12-31",
+    url: "https://www.gjesdal.kommune.no/aktuelt/algard-svommehall-pusses-opp-slik-at-innbyggere-vil-far-mye-bedre-svommeopplevelser.534265.aspx",
+    text: "Stengt for rehabilitering ut 2026. Offentlig bading er flyttet til Oltedal. Gjenåpningsdato er ikke fastsatt." },
+  closure: { from: "2026-04-13", url: algardStatus,
+    text: "Fortsatt stengt for rehabilitering. Det blir ingen svømming i Ålgård svømmehall våren 2027. Kommunen viser til et alternativt tilbud ved Oltedal skole." },
+};
+
+export function norwegianWinterRoute(id, now) {
+  const spec = id === algardWinter.id ? algardWinter :
+    norwegianWinterEditions.find(row => row.id === id) ?? norwegianFirstProgrammes.find(row => row.id === id);
+  return spec && oslo.format(now) >= from ? winterNorwegianPool(spec, now) : undefined;
+}

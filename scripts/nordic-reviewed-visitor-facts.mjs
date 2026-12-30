@@ -1,0 +1,78 @@
+import { isDeepStrictEqual } from "node:util";
+import { norwegianSupplementAmenities } from "./norwegian-supplement-reviews.mjs";
+import { danishDestinationAmenities } from "./danish-destination-reviews.mjs";
+import { icelandOperatorAmenities } from "./iceland-operator-reviews.mjs";
+import { applyNordicTicketReview } from "./nordic-reviewed-tickets.mjs";
+import { applyNordicPoolReview } from "./nordic-reviewed-pools.mjs";
+import { danishBoardReviews } from "./danish-diving-reviews.mjs";
+import { isNordicReviewDestination } from "./nordic-review-destination.mjs";
+import { danishVisitorReviews } from "./danish-visitor-reviews.mjs";
+import { norwegianVisitorReviews } from "./norwegian-visitor-reviews.mjs";
+import { icelandVisitorReviews } from "./iceland-visitor-reviews.mjs";
+
+export const nordicVisitorReviews = Map.groupBy([...danishVisitorReviews, ...danishDestinationAmenities, ...norwegianVisitorReviews,
+  ...norwegianSupplementAmenities, ...icelandVisitorReviews, ...icelandOperatorAmenities],
+  review => review.sectionId);
+
+// These are individual, dated observations. A timetable refresh cannot
+// reconfirm them, replace contrary evidence, or infer anything from silence.
+export function applyNordicVisitorReview(market, facility, section, entry, checkedAt) {
+  let changed = applyNordicPoolReview(market, facility, section, entry, checkedAt);
+  if (applyNordicTicketReview(market, facility, section, entry, checkedAt)) changed = true;
+  const board = danishBoardReviews[section.id];
+  const tower = section.amenities.divingTower;
+  if (market === "dk" && tower?.available === true && board && tower.source?.url === board.url &&
+      tower.source.checkedAt === board.prior && isNordicReviewDestination(market, facility, section, entry, board, checkedAt)) {
+    // The operator names springboards only. This does not establish absence.
+    section.amenities.divingTower = { available: null, source: { url: board.url, checkedAt: board.checkedAt } };
+    changed = true;
+  }
+  for (const review of nordicVisitorReviews.get(section.id) ?? []) {
+    if (!isNordicReviewDestination(market, facility, section, entry, review, checkedAt)) continue;
+    const source = { url: review.url, checkedAt: review.checkedAt };
+    if (recordNordicVisitorFacts(section, review, source)) changed = true;
+  }
+  return changed;
+}
+
+export function recordNordicVisitorFacts(section, review, source, rechecked = false) {
+  let changed = false;
+  const replaceable = old => !old || old.url === source.url && Date.parse(old.checkedAt) <= Date.parse(source.checkedAt);
+  const same = old => rechecked && old?.url === source.url && Date.parse(old.checkedAt) >= Date.parse(review.checkedAt);
+  const visit = section.sources.visit;
+  const notes = section.visit?.notes ?? [];
+  // A second operator article can explain a specific activity. Publish its
+  // link independently so the accessibility note keeps its own source.
+  const links = section.visit?.links;
+  if (review.visitLinkTitle && review.visitProof && source.url === review.url &&
+      Array.isArray(links) && !links.some(link => link.url === review.url)) {
+    section.visit.links = [...links, { title: review.visitLinkTitle, url: review.url }];
+    changed = true;
+  }
+  // Some sections had only a timetable and booking link. An operator's
+  // detailed access rules can fill the empty note without replacing those
+  // links or taking precedence over new or independently verified guidance.
+  const priorVisit = review.emptyVisit;
+  const emptyVisit = priorVisit && !notes.length && isDeepStrictEqual(priorVisit.source, visit) &&
+    isDeepStrictEqual(priorVisit.links, links) && Date.parse(visit?.checkedAt) <= Date.parse(source.checkedAt);
+  if (review.note && review.visitProof && (replaceable(visit) || emptyVisit) &&
+      (!notes.length || same(visit) && notes.length === 1 && notes[0] === review.note)) {
+    section.visit = { ...section.visit, notes: [review.note] };
+    section.sources.visit = source;
+    changed = true;
+  }
+  for (const [key, proof] of Object.entries(review.amenities ?? {})) {
+    const current = section.amenities[key];
+    const available = !review.absent?.includes(key);
+    // A previous page can explicitly leave this filter unanswered. A
+    // different article may complete only that pinned, still-unknown slot.
+    const prior = review.unknownPrior?.[key];
+    const sameUnknown = prior && current?.available === null && current.source?.url === prior.url &&
+      current.source?.checkedAt === prior.checkedAt && Date.parse(prior.checkedAt) <= Date.parse(source.checkedAt);
+    if (!proof || (!replaceable(current?.source) && !sameUnknown) || current?.available != null &&
+        !(same(current.source) && current.available === available)) continue;
+    section.amenities[key] = { ...current, available, source };
+    changed = true;
+  }
+  return changed;
+}

@@ -29,7 +29,7 @@ Keep requested animations and visual effects enabled when the operating system o
 - Check both checkouts against GitHub's `main` before starting and after each push. Ubuntu and Windows have separate Git histories and working files. Testing in Ubuntu does not update Windows.
 - Inspect a copy of the Windows checkout, including its Git metadata, on the native Linux filesystem. Match the Windows line-ending settings. Check for staged, unstaged and untracked work before fast-forwarding the copy. Preserve any unique work and stop on conflicting edits.
 - Bring the Windows checkout up to the reviewed commit, including the Git index and refs. Recheck for concurrent edits before copying changes back. Preserve local settings, credentials and ignored files. Verify the actual Windows files and index, the Ubuntu checkout and the GitHub commit match before reporting completion. Report any remaining differences.
-- Run builds and verification locally. Unless the user explicitly requests GitHub Actions, include `[skip actions]` in any authorized push to this repository. A skipped push does not deploy Pages.
+- Run builds and verification locally. For an authorized release of this public repository, run GitHub Actions to deploy Pages and verify the workflow and live site. For other pushes, include `[skip actions]` unless the user explicitly requests Actions. A skipped push does not deploy Pages.
 
 ## Lenovo SSH
 

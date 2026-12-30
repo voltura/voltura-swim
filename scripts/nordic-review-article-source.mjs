@@ -1,0 +1,149 @@
+import { laugarasFaq, laugarasFaqFingerprint } from "./laugaras-faq.mjs";
+import { load } from "cheerio";
+import { hasReviewedPanels, includeReviewedPanels } from "./nordic-reviewed-panels.mjs";
+import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
+
+const smia = "https://www.indrefosen.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/";
+const farsoe = "https://farsoehallerne.dk/dronning-ingrid-hallerne/svoemmehallen";
+const fredericia = "https://www.fic.dk/da/svoem-leg/priser";
+const gaustad = "https://www.fredrikstad.kommune.no/tjenester/idrett-aktivitet-og-friluftsliv/svoemmehaller/gaustadbadet-svoemmehall/";
+const kongsten = "https://www.fredrikstad.kommune.no/tjenester/idrett-aktivitet-og-friluftsliv/svoemmehaller/kongstenbadet-svoemmehall/";
+const stord = "https://stord.kulturhus.no/symjehallen";
+const jorekstad = "https://jorekstad.no/";
+const dampsaga = "https://badelandene.no/badeland/dampsaga-bad-gym/";
+const reykjavikEdition = "https://www.marriott.com/en-us/hotels/rekeb-the-reykjavik-edition/experiences/";
+const odenseHarbour = "https://odense-idraetspark.dk/aabningstider-og-info/odense-havnebad";
+const ebeltoft = "https://www.ebic.dk/faciliteter/svoemmehallen/";
+
+export function normalizeFredrikstadTitles($, url) {
+  if (url !== gaustad && url !== kongsten) return;
+  // The municipal template publishes the same hall name twice.
+  const titles = $("head > title");
+  const hall = url === gaustad ? "Gaustadbadet svømmehall" : "Kongstenbadet svømmehall";
+  if (titles.length !== 2 || titles.first().text().trim() !== "Fredrikstad kommune - " + hall ||
+      titles.last().text().trim() !== hall || $("main h1").text().trim() !== hall ||
+      $('link[rel="canonical"]').attr("href") !== url) {
+    throw new Error("Changed Fredrikstad swimming hall identity");
+  }
+  titles.last().remove();
+}
+
+// These operator templates keep their title, visible content or public FAQ
+// outside the usual article. Scope each exception to its documented structure.
+export function reviewedArticleFingerprint(html, url) {
+  if (url === laugarasFaq) return laugarasFaqFingerprint(html);
+  if (url === reykjavikEdition) {
+    // Marriott embeds a corporate footer inside the spa article. Keep its
+    // wording and every service condition in the fingerprint. Only a new
+    // year in the exact copyright line can match the December 2026 review.
+    const $ = load(html);
+    const line = $("main#main div.footer div.mt-copyright-component__copyright-text > p");
+    if (line.length === 1 && !line.children().length &&
+        /^© 1996 – 20\d{2} Marriott International, Inc\. All rights reserved\. Marriott Proprietary Information$/u.test(line.text())) {
+      line.text(line.text().replace(/– 20\d{2}/u, "– 2026"));
+    }
+    return nordicPageFingerprint($.html(), url);
+  }
+  if (url === odenseHarbour) {
+    // The harbour updates its water thermometer in the ticket article.
+    // Normalize only this live number. Changed wording or prices still fail.
+    const $ = load(html);
+    const label = $("div.col-sm-4 > small").filter((_, node) => $(node).text().trim() === "Vandtemperaturen lige nu");
+    const reading = label.next("h3");
+    if (label.length !== 1 || reading.length !== 1 || reading.children().length ||
+        !/^\d{1,2}(?:,\d)?° C$/u.test(reading.text().trim())) {
+      throw new Error("Changed Odense Havnebad temperature panel");
+    }
+    reading.text("° C");
+    // Its rolling 12-week timetable is independent of the tariff. Only
+    // canonical dates and hours are variable. Preserve any additional terms.
+    const weeks = $("#week-carousel > .carousel-inner > .item");
+    weeks.children("h3").filter((_, node) => /^Uge: \d{1,2}$/u.test($(node).text().trim())).text("Uge");
+    weeks.children("ul.opening-hours").children("li.open-hours-day").each((_, node) => {
+      const row = $(node).text().trim().replace(/\s+/gu, " ");
+      if (/^(?:man|tirs|ons|tors|fre|lør|søn)dag \(\d{2}\/\d{2}\) (?:Lukket|\d{2}:\d{2} - \d{2}:\d{2})$/u.test(row)) {
+        $(node).text("Åbningstid");
+      }
+    });
+    return nordicPageFingerprint($.html(), url);
+  }
+  if (hasReviewedPanels(url)) {
+    const $ = load(html);
+    includeReviewedPanels($, url);
+    return nordicPageFingerprint($.html(), url);
+  }
+  if (![smia, farsoe, ebeltoft, fredericia, gaustad, kongsten, stord, dampsaga, jorekstad].includes(url)) {
+    return nordicPageFingerprint(html, url);
+  }
+  const $ = load(html);
+  if (url === smia) {
+    const button = $("article.artikkel .faq .divFaqSporsmal button.js-toggle-faq-button[aria-controls]")
+      .filter((_, node) => $(node).text().trim() === "Svømmehallen i Smia");
+    const panel = button.closest(".faq").children(".divFaqSvar");
+    if (button.length !== 1 || panel.length !== 1 || button.attr("aria-controls") !== panel.attr("id") ||
+        !panel.find('img[alt="Svømmehallen i Smia, Leksvik - Klikk for stort bilde"]').length) {
+      throw new Error("Missing Smia FAQ or changed section identity");
+    }
+    // This is the named, openable answer only. Other hidden answers stay hidden.
+    panel.removeAttr("aria-hidden");
+  } else if (url === jorekstad) {
+    // The operator publishes its facility list next to the named contact card.
+    const facts = $("footer.ast-custom-footer");
+    if (facts.length !== 1 || $("main").length !== 1 || $("h1").text().trim() !== "Jorekstad Bad" ||
+        facts.find("h3").filter((_, el) => $(el).text().trim() === "Korte fakta").length !== 1 ||
+        !facts.text().includes("Jørstadmoveien 690") || $('link[rel="canonical"]').attr("href") !== url) {
+      throw new Error("Changed Jorekstad facility card");
+    }
+    facts[0].name = "section";
+    $("main")[0].name = "section";
+  } else if (url === dampsaga) {
+    // The operator's industry association puts the venue description
+    // above the contact card. Keep both in the same fingerprint.
+    const card = $("body.content-name-dampsaga-bad-gym > .container-main");
+    const lead = card.children("header");
+    if (card.length !== 1 || lead.length !== 1 || lead.children("p.lead").length !== 1 ||
+        lead.children("h1").text().trim() !== "Dampsaga Bad & Gym" ||
+        card.find('a[href="http://dampsaga-bad.no/"]').length !== 1 || $("main").length) {
+      throw new Error("Changed Dampsaga association listing");
+    }
+    lead[0].name = "section";
+  } else if (url === farsoe) {
+    const title = $("body > title");
+    if (title.length !== 1 || $("head title").length || $("h1").first().text().trim() !== "Svømmehallen") {
+      throw new Error("Changed Dronning Ingrid pool page");
+    }
+    $("head").append(title);
+  } else if (url === stord) {
+    // The operator's lead article is a <header> inside <main>. Keep its
+    // conditions and notices, while still excluding the site navigation.
+    const lead = $("main .content-container > header");
+    if (lead.length !== 1 || $("main h1").text().trim() !== "Symjehallen / Billettar" ||
+        $("head title").text().trim() !== "Stord kulturhus | Symjehallen" ||
+        $('link[rel="canonical"]').attr("href") !== "https://www.stord.kulturhus.no/symjehallen") {
+      throw new Error("Changed Stord swimming hall identity");
+    }
+    lead[0].name = "section";
+  } else if (url === gaustad || url === kongsten) {
+    normalizeFredrikstadTitles($, url);
+  } else if (url === fredericia) {
+    const rates = $("#block-fds-fic-theme-paragraph-wide");
+    if (rates.length !== 1 || !rates.find("table").length || $("main").length !== 1 ||
+        $("main").text().trim() !== "Priser") {
+      throw new Error("Changed Fredericia swimming hall price tables");
+    }
+    // The municipal theme puts its ticket tables below the main heading.
+    // Preserve the entire page so later exclusions outside those tables count.
+    $("main").wrapInner("<article></article>").children().unwrap();
+  } else {
+    const root = $("#main");
+    const empty = $("main");
+    if (root.length !== 1 || empty.length !== 1 || empty.text().trim() ||
+        !root.find(".avia_textblock").length || !root.find("h1").length) {
+      throw new Error("Changed Ebeltoft swimming hall article");
+    }
+    // The theme emits an empty <main> and puts the actual article in #main.
+    empty.remove();
+    root.wrapInner("<main></main>");
+  }
+  return nordicPageFingerprint($.html(), url);
+}

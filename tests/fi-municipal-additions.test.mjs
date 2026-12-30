@@ -138,6 +138,19 @@ test("Imatra pins both timetable segments and derives gate/gym cutoffs",()=>{
   assert.deepEqual(swim23.intervals,[{start:420,end:900}]);
   const closed=result.exceptions.find(e=>e.from==="2026-12-24"&&e.kind==="swim");
   assert.deepEqual(closed.intervals,[]);
+  const at={url:imatra.url,checkedAt:"2026-12-30T06:00:00Z"};
+  const current = html.replace("keskiviikko 23.12 klo 7.00-15.00 (allasaika) torstai-lauantai 24.12-26.12 suljettu ","")
+    .replace("tiistai-keskiviikko 5.1.-6.1.2027 suljettu","4.1.-17.1.2027 suljettu remontin takia")
+    .replace("keskiviikko 23.12 klo 7.00-16.00 torstai-lauantai 24.12-26.12 suljettu ","");
+  const revised = imatra.parse(current,at,imatra.id);
+  assert.match(revised.hours[0].notes.join(" "),/Miesten höyrysauna/u);
+  for (const kind of ["swim","entry","gym"]) {
+    const row=revised.exceptions.find(e=>e.kind===kind&&e.from==="2027-01-0"+(kind==="gym"?"5":"4"));
+    assert.deepEqual(row.intervals,[]);
+    assert.equal(row.to,kind==="gym"?"2027-01-06":"2027-01-17");
+  }
+  assert.throws(()=>imatra.parse(current.replace("17.1.2027","18.1.2027"),at,imatra.id));
+  assert.throws(()=>imatra.parse(current.replace("Miesten höyrysauna","Naisten höyrysauna"),at,imatra.id));
   for(const changed of [html.replace("lauantai klo 10.00-15.30","lauantai klo 10.00-17.30"),
     html.replace("45 min ennen","30 min ennen"),
     html.replace("5.1.-6.1.2027 suljettu","6.1.2027 suljettu"),

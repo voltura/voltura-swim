@@ -26,6 +26,26 @@ function withEntry(group) {
   return [group, {...group, kind:"entry", label:"Síðasti aðgangur", week}];
 }
 
+function grenivikChristmas(text) {
+  // The ten consecutive entries precede the winter 2026 timetable. Require
+  // every date and parse its entire value, including explicit closures.
+  const title = "Opnunartímar um jól og áramót:";
+  const start = text.indexOf(title);
+  if (start === -1) return;
+  let remaining = text.slice(start + title.length).trim();
+  const exceptions = [];
+  for (const day of [23,24,25,26,27,28,29,30,31,1]) {
+    const date = day === 1 ? "2027-01-01" : "2026-12-" + day;
+    const label = day === 1 ? "1. janúar, " : day + ". desember, ";
+    const value = /^(lokað|\d\d:\d\d-\d\d:\d\d)\. /u.exec(remaining.slice(label.length));
+    if (!remaining.startsWith(label) || !value) throw Error("Incomplete Grenivík Christmas timetable");
+    exceptions.push({from:date, to:date, intervals:value[1] === "lokað" ? [] : splitIntervals(value[1])});
+    remaining = remaining.slice(label.length + value[0].length);
+  }
+  if (!remaining.startsWith("Vetraropnun frá 1. nóvember 2026:")) throw Error("Unexpected Grenivík Christmas season");
+  return {exceptions, notice:text.slice(start, text.length - remaining.length)};
+}
+
 function venue(slug, url, title, pattern, read, root = "main,#main") {
   const website = ({
     "hilton-reykjavik-spa":"https://www.hiltonreykjavikspa.is/en/spa",
@@ -42,7 +62,9 @@ function venue(slug, url, title, pattern, read, root = "main,#main") {
       const text = documentText(html, title, root);
       const match = pattern.exec(text);
       if (!match || pattern.test(text.slice(match.index + match[0].length))) throw Error(slug + " timetable format changed");
+      const festive = slug === "sundlaugin-grenivik" ? grenivikChristmas(text) : undefined;
       let rest = text.replace(pattern, "");
+      if (festive) rest = rest.replace(festive.notice, "");
       if (slug === "hilton-reykjavik-spa") {
         const entryRule = "Aðgangur að staðnum lokar 30 mínútum fyrir auglýstan lokunartíma.";
         const closeRule = "Spaið lokar klukkan 20:00 á virkum dögum, 18:00 á laugardögum og 17:00 á sunnudögum.";
@@ -55,7 +77,7 @@ function venue(slug, url, title, pattern, read, root = "main,#main") {
       }
       // These prior municipal records use all-programme exceptions. Keep
       // the same scope so entry gates and swim hours stay in sync.
-      const exceptions = CHRISTMAS_DATES.map(from => ({from,to:from,unconfirmed:true}));
+      const exceptions = festive?.exceptions ?? CHRISTMAS_DATES.map(from => ({from,to:from,unconfirmed:true}));
       return {exceptions, ...read(source, ...match.slice(1))};
     },
   };

@@ -109,3 +109,31 @@ test("discovery links related venues without transferring proof or retaining tem
   assert.equal(rows[0].candidates[0],"https://example.org/venues/0/");
   assert.doesNotMatch(JSON.stringify(rows),/signature|javascript/u);
 });
+
+test("the queue field picker includes research topics and collector diagnostics once", () => {
+  const summary = { market:"fi", facilities:1, sections:1, hoursWithoutRoute:[], statuses:{}, maintenance:{},reasons:{}, knownFields:{},
+    filters:{sauna:{yes:0,no:0,unknown:1}} };
+  const fields = ["admission","visitor","temperature","dimensions","contact","sauna","sauna","hours","a<b"];
+  const output = dashboard([{summary, queue:fields.map(field => ({field}))}], {server:true});
+  const picker = output.split('<select class="field">')[1].split("</select>")[0];
+  const options = [...picker.matchAll(/<option(?: value="([^"]*)")?>([^<]*)<\/option>/gu)].map(match => match[1] ?? match[2]);
+  assert.deepEqual(options, ["", "hours", "a&lt;b", "admission", "contact", "dimensions", "temperature", "visitor", "sauna"]);
+  assert.ok(!picker.includes("a<b"));
+});
+
+test("a static audit can reveal deferred reviews even without the refresh server", () => {
+  const summary = { market:"se", facilities:1, sections:1, hoursWithoutRoute:[], statuses:{}, maintenance:{},reasons:{}, knownFields:{} };
+  const queue = [{name:"Pool",field:"admission",deferredUntil:"2030-01-01T00:00:00.000Z"}];
+  const output = dashboard([{summary,queue}], {});
+  assert.match(output,/1 deferred/u);
+  assert.match(output,/Include deferred/u);
+  assert.ok(!output.includes('id="refresh"'));
+});
+
+test("manual review tables keep each value under its own heading when a date is absent", () => {
+  const summary = {market:"se",facilities:1,sections:1,hoursWithoutRoute:[],statuses:{},maintenance:{},reasons:{},knownFields:{},
+    manualHours:[{section:"a",reason:"First"}, {section:"b",reviewBy:"2027-01-01",reason:"Second"}]};
+  const output = dashboard([{summary,queue:[]}],{});
+  assert.match(output,/<th>section<\/th><th>reason<\/th><th>reviewBy<\/th>/u);
+  assert.ok(output.includes("<td>b</td><td>Second</td><td>2027-01-01</td>"));
+});

@@ -1,4 +1,5 @@
 import { load } from "cheerio";
+import { isVisibleIcelandEvidence } from "./iceland-operating-notices.mjs";
 import { addDays, holidayDates } from "../src/availability.ts";
 import {
   buildWeek, dateIn, ICELAND_TZ, normalized, parseDayValuePairs,
@@ -40,11 +41,21 @@ export function parseBolungarvikPool(html, source, requested) {
   const hours = info.children(".openingHours");
   const address = normalized(info.children(".address").text());
   const candidates = hours.children("p");
-  const rows = candidates.html()?.replace(/<br\s*\/?>/giu, " ") ?? "";
-  if (cards.length !== 1 || info.length !== 1 || hours.length !== 1 || candidates.length !== 1 ||
+  const rows = candidates.toArray().map(node => {
+    const row = $(node).clone();
+    row.find("br").replaceWith(" ");
+    return normalized(row.text());
+  });
+  const holidayLine = "Jólaopnun Þorláksmessa 06:00-21:00 Aðfangadagur 10:00-12:00 Jóladagur Lokað " +
+    "Annar í jólum 10:00-18:00 Gamlársdagur 10:00-12:00 Nýársdagur Lokað";
+  // This card adds an undated second paragraph. Validate it separately.
+  // Leave the actual dates unconfirmed unless the municipality also supplies a year.
+  if (cards.length !== 1 || info.length !== 1 || hours.length !== 1 ||
+      hours.children().length !== rows.length || rows.length > 2 || rows.length === 2 && rows[1] !== holidayLine ||
+      hours.find("*").toArray().some(node => !isVisibleIcelandEvidence($, node)) ||
       address !== "Höfðastígur 1, 415 Bolungarvík" ||
       info.find(".email a").attr("href") !== "mailto:sundlaug@bolungarvik.is" ||
-      normalized(load(rows).text()) !== scheduleLine) {
+      rows[0] !== scheduleLine) {
     throw new Error("Bolungarvík pool identity or ordinary timetable changed; re-review");
   }
   const pairs = parseDayValuePairs(scheduleLine);

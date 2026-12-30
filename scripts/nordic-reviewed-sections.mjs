@@ -1,3 +1,10 @@
+import { migrateNordicSite } from "./nordic-site-moves.mjs";
+import { applyJessheimLocation } from "./norwegian-reviewed-location.mjs";
+import { allowMariebadAmenityReview } from "./mariebad.mjs";
+import { isSupersededNordicTicket } from "./nordic-reviewed-tickets.mjs";
+import { applyNordicVisitorReview } from "./nordic-reviewed-visitor-facts.mjs";
+import { applyFinnishPlace } from "./finnish-places.mjs";
+import { applyNordicContactReview } from "./nordic-reviewed-contacts.mjs";
 import { fenceKildeskovVisitorReview } from "./kildeskovshallen-visitor-facts.mjs";
 import { createHash } from "node:crypto";
 import { validateMarketCatalogue } from "./market-catalogue.mjs";
@@ -97,6 +104,7 @@ function applyReviewedDanishAdmission(section, reviewed, checkedAt) {
   const offers = [...previous];
   let changed = false;
   for (const entry of reviewed ?? []) {
+    if (isSupersededNordicTicket(section, entry)) continue;
     const stamp = Date.parse(entry.checkedAt);
     if (!entry.prices?.length || !Number.isFinite(stamp) || stamp > Date.parse(checkedAt)) continue;
     const matches = offers.flatMap((old,i) => offerKey(old) === offerKey(entry) ? [i] : []);
@@ -255,6 +263,7 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
   for (const facility of candidate.facilities) for (const section of facility.sections) {
     if (candidate.market === "dk" && facility.id === aarsId && !isAarsSuccessor(facility)) continue;
     const reviewedEntry = sections.get(section.id);
+    if (candidate.market === seed.market && migrateNordicSite(candidate.market, facility, section, reviewedEntry, checkedAt)) changed = true;
     const reviewed = fenceKildeskovVisitorReview(candidate.market, facility, section, reviewedEntry?.section, checkedAt);
     if (candidate.market === "fi" && seed.market === "fi" &&
         migrateScandicWaterOut(facility, section, reviewedEntry, reviewed)) changed = true;
@@ -355,6 +364,12 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
         changed = true;
       }
     }
+    if (candidate.market === "no" && seed.market === "no" &&
+        applyJessheimLocation(facility, section, reviewedEntry, checkedAt)) changed = true;
+    if (candidate.market === "fi" && seed.market === "fi" &&
+        applyFinnishPlace(facility, section, reviewedEntry, checkedAt)) changed = true;
+    if (candidate.market === seed.market &&
+        applyNordicContactReview(candidate.market, facility, section, reviewedEntry, checkedAt)) changed = true;
     const grundarfjordur = candidate.market === "is" && facility.id === "is-sundlaug-grundarfjardar" && section.id === facility.id;
     const keepReviewedClosures = candidate.market === "is" || isDanish42(candidate.market, facility, section);
     if (!grundarfjordur && reviewed?.hours?.length && validReview(reviewed.sources?.hours, section.sources?.hours)) {
@@ -407,6 +422,7 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
       const admissionKey = ({ url, scope }) => JSON.stringify([url, scope]);
       const admission = new Map((section.admission ?? []).map(item => [admissionKey(item), item]));
       for (const item of reviewed.admission) {
+        if (isSupersededNordicTicket(section, item)) continue;
         const key = admissionKey(item);
         if (!validReview(item, admission.get(key))) continue;
         admission.set(key, item);
@@ -574,7 +590,11 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
     if (applyOdensePoolAccessReview(candidate.market, facility, section, reviewed, checkedAt)) changed = true;
     if (retireLandalBookingPlaceholder(candidate.market, facility, section, reviewed, checkedAt)) changed = true;
     if (correctSondervigBookingLink(candidate.market, facility, section, reviewed, checkedAt)) changed = true;
+    if (candidate.market === seed.market &&
+        applyNordicVisitorReview(candidate.market, facility, section, reviewedEntry, checkedAt)) changed = true;
     for (const [key, amenity] of Object.entries(reviewed?.amenities ?? {})) {
+      if (candidate.market === "ax" && section.id === "ax-mariebad" &&
+          !allowMariebadAmenityReview(alandSite, section, key, amenity, checkedAt)) continue;
       if ((candidate.market === "ax" && section.id === "ax-mariebad" && key === "babysim" ||
            eckeroReview && key === "accessible") &&
           (!alandSite || section.amenities[key]?.available != null ||

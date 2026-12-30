@@ -1,12 +1,46 @@
 import { normal } from "./stockholm.mjs";
 import { holidayDates } from "../src/availability.ts";
-import { addOverride, clockRanges, fullClock, lines, makeGroup, publicHolidays, weekdays } from "./swedish-timetable.mjs";
+import { addOverride, bookingHidden, clockRanges, emptyWeek, fullClock, lines, makeGroup, publicHolidays, weekdays } from "./swedish-timetable.mjs";
 
 const lysekil = "https://lysekilkallbadhus.se/bastu/";
 const ulricehamn = "https://www.ulricehamnskallbad.se/bad/";
 const canonical = ($, source, url) => source.url === url && $('link[rel="canonical"]').attr("href") === url;
 const named = ($, title) => $("h4.et_pb_toggle_title").filter((_, x) => normal($(x).text()) === title)
   .parent().children(".et_pb_toggle_content");
+
+// The operator defines "summer and major holidays" without boundary dates.
+// Only the Wednesday column is identical in both programmes. The second
+// column includes a truncated time, so leave all Sunday times unknown.
+export function burgsvikPublicSauna($, _venue, source) {
+  const block = $("p:contains('Lågsäsong')").filter((_, node) => !$(node).closest(bookingHidden).length).parent();
+  const prices = $("table:contains('Vuxna')").filter((_, table) => !$(table).closest(bookingHidden).length);
+  const fees = prices.toArray().map(table => lines($, $(table).find("tr").eq(1).children("td")).join(" "));
+  const board = lines($, block.clone().find(bookingHidden).remove().end());
+  const low = board.indexOf("Lågsäsong");
+  const high = board.indexOf("Högsäsong (sommar + storhelger)");
+  if (!canonical($, source, "https://burgsvikshavsbastu.se/") || $('link[rel=canonical]').length !== 1 ||
+      block.length !== 1 || !fees.length || fees.some(row => !/^Vuxna \d{1,3} kr$/u.test(row)) ||
+      board[low - 1] !== "Nya allmänna bastutider gäller från 10/5" || high !== low + 5 ||
+      board[low + 1] !== "Onsdag Söndag" || board[high + 1] !== "Onsdag Söndag" ||
+      !board[high + 5]?.startsWith("Dam 20") || !board[high + 6]?.startsWith("Familjetid")) {
+    throw Error("Missing Burgsvik public sauna programmes");
+  }
+  let end = 0;
+  const labels = [["Dam", "Dambastu"], ["Mix", "Mixbastu"], ["Herr", "Herrbastu"]];
+  const hours = labels.map(([key, label], index) => {
+    const read = row => /^(\p{L}+) (\d\d(?:\.\d\d)?-\d\d(?:\.\d\d)?) (?:Dam|Mix|Herr|Familj) \d/u.exec(row);
+    const winter = read(board[low + 2 + index]);
+    const summer = read(board[high + 2 + index]);
+    if (winter?.[1] !== key || summer?.[1] !== key || winter[2] !== summer[2]) throw Error("Conflicting Burgsvik Wednesday sessions");
+    const [slot] = clockRanges(fullClock(winter[2]));
+    if (slot.start < end) throw Error("Overlapping Burgsvik public sessions");
+    end = slot.end;
+    const week = emptyWeek();
+    week[2] = [key === "Mix" ? slot : { ...slot, note: label }];
+    return { ...makeGroup({ label, kind: "swim" }, week, source), facilityOnly: true };
+  });
+  return { hours };
+}
 
 export function lysekilPublicSauna($, _venue, source, today) {
   const block = named($, "Bastutider");
@@ -53,6 +87,20 @@ export function lysekilPublicSauna($, _venue, source, today) {
 }
 
 export function ulricehamnPublicSauna($, _venue, source) {
+  const page = "https://ulricehamnskallbad.se/kallbadhuset/";
+  if (source.url === page) {
+    const article = $("main article .entry-content").filter((_, node) => !$(node).closest(bookingHidden).length);
+    const rows = lines($, article.clone().find(bookingHidden).remove().end().find("h1,p"));
+    const text = rows.filter(row => row.startsWith("Kallbadhuset är öppet för alla, året runt, varje dag kl. "));
+    const match = /kl\. (\d\d\.\d\d[-–]\d\d\.\d\d)\.$/u.exec(text[0]);
+    if (article.length !== 1 || !canonical($, source, page) || $("link[rel=canonical]").length !== 1 ||
+        rows[0] !== "Välkommen till kallbadhuset" || text.length !== 1 || !match ||
+        !rows.includes("Alla dagar, året runt. Kl. " + match[1] + ".") ||
+        !rows.some(row => row.startsWith("Du behöver inte vara medlem för att besöka oss.") &&
+          row.endsWith("eller vanligt betalkort."))) throw Error("Missing Ulricehamn public hours or day access");
+    const windows = clockRanges(match[1]);
+    return { hours: [makeGroup({ label: "Kallbad med bastu", kind: "swim" }, weekdays.map(() => windows), source)] };
+  }
   const info = lines($, $("main p, article p"));
   const opening = info.flatMap(row => row.match(
     /Därför är Ulricehamns Kallbadhus öppet varje dag mellan (\d{1,2}:\d\d\s*[–-]\s*\d{1,2}:\d\d), året om [–-] utan undantag[.]$/iu)?.[1] ?? []);

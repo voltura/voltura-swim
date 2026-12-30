@@ -1,4 +1,7 @@
 import { load } from "cheerio";
+import { hogbyDaySpaService } from "./hogby-day-spa-services.mjs";
+import { municipalAccordionRows } from "./municipal-accordion.mjs";
+import { bookVisitProductRows, shownBookVisitNode, canonical, only } from "./swedish-day-pass-hours.mjs";
 import { readAdmissionPdf } from "./admission-pdf.mjs";
 import { normal } from "./stockholm.mjs";
 
@@ -42,8 +45,67 @@ function loadAdmissionPage(html) {
   return $;
 }
 
+// Published day offers can be streamed in a React segment. The booking
+// helper verifies its canonical address, sole product title and reveal
+// instruction; never read prices out of arbitrary hidden DOM or scripts.
+function bookVisitAdmission(html, rule) {
+  const $ = load(html);
+  const name = normal($("h1").first().text());
+  const rows = bookVisitProductRows($, rule.canonical ?? rule.url, name);
+  if (!rows.length || rule.product && name !== rule.product ||
+      !rows.some(row => row.includes(rule.match))) throw new Error("Missing named BookVisit day pass");
+  const price = new RegExp(rule.priceRows, "u");
+  let candidates = rule.priceInTitle ? [name.replace(/(\d)kr$/u, "$1 kr")] : rows;
+  if (rule.fromPricePrefix) {
+    // The operator writes only “Från 545” by the title. Require the
+    // currency declaration on that same booking page before adding SEK.
+    const currency = $("p").filter((_, node) => normal($(node).text()) === "Priser visas i SEK");
+    const amount = rows[0].startsWith(name) && /^Från (\d{2,5}) \| /u.exec(rows[0].slice(name.length).trim());
+    if (!amount || !shownBookVisitNode($, currency, true)) throw new Error("Missing BookVisit starting price or currency");
+    candidates = ["Från " + amount[1] + " SEK"];
+  }
+  const prices = candidates.filter(line => price.test(line) && line.match(money));
+  const terms = rule.conditions.map(condition => {
+    const matches = rows.filter(line => line === condition);
+    if (matches.length !== 1) throw new Error("Missing BookVisit day-pass conditions");
+    return matches[0].replace(/^• /u, "");
+  });
+  return { prices, terms };
+}
+
+// BookVisit may quote a fee only after visitors pick a date. Validate
+// the named product or linked offer without turning it into a fixed price.
+function bookVisitLink(html, rule) {
+  const $ = load(html);
+  if (!canonical($, rule.canonical) || !only($("title"), rule.pageTitle)) {
+    throw Error("Unexpected BookVisit reservation page");
+  }
+  if (rule.card) {
+    const offer = $("a[href]").filter((_, node) => $(node).attr("href") === rule.card);
+    const heading = offer.find("h2");
+    if (offer.length !== 1 || !only(heading, rule.product) || !shownBookVisitNode($, heading, true) ||
+        heading.closest("[inert],nav,footer").length || heading.children().length) {
+      throw Error("Missing BookVisit day-pass link");
+    }
+  } else {
+    const rows = bookVisitProductRows($, rule.canonical, rule.product);
+    if (!rows.some(line => line.includes(rule.match))) throw Error("Missing BookVisit day-pass description");
+  }
+  return { prices: [], terms: [] };
+}
+
 function htmlAdmission(html, rule, today) {
   const $ = loadAdmissionPage(html);
+  if (rule.accordionLabels) {
+    const pattern = new RegExp(rule.priceRows, "u");
+    const prices = rule.accordionLabels.map(label => {
+      const rows = municipalAccordionRows($, rule.url, rule.pageTitle, label);
+      const fees = rows.filter(line => pattern.test(line) && line.match(money));
+      if (fees.length !== 1) throw new Error("Missing municipal season ticket for " + label);
+      return label + " – " + fees[0];
+    });
+    return { prices, terms: [] };
+  }
   const medley = rule.format === "medley";
   const main = $(rule.selector ?? (medley ? ".toggle-wrapper" : "main"));
   const scope = !main.length && !rule.selector && !medley ? $("body") : main;
@@ -89,10 +151,18 @@ function htmlAdmission(html, rule, today) {
     .flatMap(node => {
       const element = $(node).clone();
       if (medley && element.is(".price-item")) {
-        const label = normal(element.children(".price-label").text());
+        const label = normal(element.children(".price-label").text()).replace(/,$/u, "");
         const value = normal(element.children(".price-value").text());
         if (!label || !value) return "";
         const charge = /^\d+(?: \d{3})*(?:[.,]\d{1,2})?$/u.test(value) ? value + " kr" : value;
+        return label + " – " + charge;
+      }
+      if (rule.pairedPriceLabels && element.is("li")) {
+        const pair = element.children("span");
+        const label = normal(pair.first().text());
+        const charge = normal(pair.last().text());
+        if (pair.length !== 2 || element.children().length !== 2 ||
+            !rule.pairedPriceLabels.includes(label) || !charge.match(money)) return "";
         return label + " – " + charge;
       }
       if (!element.is("tr") && rule.lineBreakRows) {
@@ -105,7 +175,20 @@ function htmlAdmission(html, rule, today) {
         return lines.map(line => audiences[0] + " – " + line);
       }
       element.find("br").replaceWith(" ");
-      if (!element.is("tr")) return normal(element.text());
+      if (!element.is("tr")) {
+        const text = normal(element.text());
+        if (rule.includeNextParenthesis && text.match(money)) {
+          const note = normal($(node).next(rows).text());
+          if (/^\([^()]+\)$/u.test(note)) return text + " " + note;
+        }
+        // Split a long paragraph only at a reviewed sentence boundary. The
+        // booking conditions stay visible even when the row exceeds 280 chars.
+        if (rule.termsStart || rule.priceStart) {
+          const boundary = text.indexOf(". " + (rule.termsStart ?? rule.priceStart));
+          if (boundary >= 0) return [text.slice(0, boundary + 1), text.slice(boundary + 2)];
+        }
+        return text;
+      }
       const cells = element.children("th,td").toArray().map(cell => admissionCell($, cell));
       if (priceColumns.length) return priceColumns.map(column => amountColumnRow($, node, cells, column, rule.labelColumn));
       return cells.filter(cell => cell.match(money)).length <= 1 ? [...new Set(cells.filter(Boolean))].join(" – ") : "";
@@ -117,7 +200,7 @@ function htmlAdmission(html, rule, today) {
   let audienceLevel = 0;
   const priceLines = rule.audienceHeading ? entries.flatMap(node => {
     if ($(node).is(rule.audienceHeading)) {
-      audience = normal($(node).text());
+      audience = normal($(node).text()).replace(/(\d+) år —$/u, "$1 år och äldre");
       audienceLevel = $(node).is(headings) ? Number(node.tagName.slice(1)) : Infinity;
       return [];
     }
@@ -132,7 +215,31 @@ function htmlAdmission(html, rule, today) {
     });
   }) : readRows(entries, true);
   const normalizedPrice = text => {
-    const value = text.replace(/(\d\s+)konor\b/giu, "$1kronor");
+    // Native booking pages can put the currency before the amount. Keep the
+    // "from" qualifier when moving it into the Swedish display order.
+    if (rule.sekFirst) return text.replace(/^(From )?SEK (\d+(?:[.,]\d{2})?)$/u, (_, from, fee) =>
+      (from ? "Från " : "Pris ") + fee.replace(".", ",") + " SEK");
+    if (rule.priceChangeOn) {
+      // The reviewed tariff prints next year's fee in parentheses on
+      // the same line. Read both prices under the dated heading.
+      const offer = /^(.*: (?:[^:]+ år )?)(\d+)\s*kr -\s*(ingår [^()]+) \(\*(\d+) kr\)$/u.exec(text);
+      if (!offer) return "";
+      const [, guest, current, included, next] = offer;
+      return guest + (today < rule.priceChangeOn ? current : next) + " kr – " + included;
+    }
+    if (rule.timedChildPrices) {
+      const match = /^(\d{2}[.]\d{2}-\d{2}[.]\d{2}) (\d+ kr) (\d+ kr|–)$/u.exec(text);
+      if (!match) return "";
+      return match[1] + " – Vuxen " + match[2] + ", barn " + rule.timedChildPrices + " " + match[3];
+    }
+    // Match the complete reviewed answer, including the response to a FAQ. A mention
+    // of free entry alone can also refer to a concession or a different attraction.
+    if (rule.freeAdmissionRow) return text === rule.freeAdmissionRow ? "Fri entré" : "";
+    const value = text.replace(/(\d\s+)konor\b/giu, "$1kronor")
+      .replace(/^(Provbad|Gästbiljett) \1: /u, "$1: ")
+      .replace(/(\d{3,4}),-\/p (?=\()/u, "$1 kr/p ")
+      .replace(/^Undgom, (?=12-18 år )/u, "Ungdom, ");
+    if (rule.dottedLeaders) return value.replace(/(?:[.] ){1,16}(?=\d+:-$)/u, "").replace(/^- /u, "");
     return rule.swedishBarePricePerPerson ? value.replace(/(\d+)\s*-(?=\s*\/person$)/iu, "$1:-") : value;
   };
   const prices = rule.prices ? [...new Set(priceLines.map(normalizedPrice).filter(text => {
@@ -142,6 +249,14 @@ function htmlAdmission(html, rule, today) {
   }))].slice(0, 12) : [];
   const termNodes = medley && rule.heading ? $(nodes[first - 1]).siblings("p").toArray() : candidates;
   const terms = termsPattern ? [...new Set(readRows(termNodes).filter(text => !prices.includes(text) && termsPattern.test(text)))].slice(0, 6) : [];
+  if (rule.pairedPriceLabels && !rule.pairedPriceLabels.every(label =>
+    prices.filter(text => text.startsWith(label + " – ")).length === 1)) {
+    throw new Error("Missing named admission tier");
+  }
+  if (prices.length && ((rule.requireTerms && !terms.length) || (rule.termsStart && !terms.some(line => line.startsWith(rule.termsStart))) ||
+      (rule.priceStart && terms.length === 0))) {
+    throw new Error("Missing reviewed admission conditions");
+  }
   return { prices, terms };
 }
 
@@ -167,6 +282,13 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
     if (rule.pdfTable && active) {
       values.prices = await readAdmissionPdf(bytes, rule.pdfTable);
     }
+  } else if (active && rule.format === "hogbyDaySpa") {
+    const { from } = hogbyDaySpaService(await fetchOfficial(rule.url), "badpaket");
+    values = { prices: ["Från " + from + " kr"], terms: [] };
+  } else if (active && rule.format === "bookVisitLink") {
+    values = bookVisitLink(await fetchOfficial(rule.url), rule);
+  } else if (active && rule.format === "bookVisit") {
+    values = bookVisitAdmission(await fetchOfficial(rule.url), rule);
   } else if (!rule.advertisedAt) {
     values = htmlAdmission(await fetchOfficial(rule.url), rule, today);
   }
@@ -176,6 +298,17 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
   const scope = rule.caption ?? rule.heading;
   return { title: rule.title, url: rule.url, checkedAt: stamp,
     ...(scope && values.prices.length && { scope }), ...values };
+}
+
+function sameTariffPeriod(rule, previous, today) {
+  if (!previous || rule.validFrom && today < rule.validFrom || rule.validTo && today > rule.validTo) return false;
+  const headingYear = (rule.caption ?? rule.heading)?.match(/\b20\d{2}\b/u)?.[0];
+  if (headingYear && !rule.validFrom && !rule.validTo && headingYear !== today.slice(0, 4)) return false;
+  if (!rule.priceChangeOn && !rule.editionHeading) return true;
+  if (!Number.isFinite(Date.parse(previous.checkedAt))) return false;
+  const checked = new Date(previous.checkedAt).toLocaleDateString("sv-SE", { timeZone: "Europe/Stockholm" });
+  if (rule.editionHeading && checked.slice(0, 4) !== today.slice(0, 4)) return false;
+  return !rule.priceChangeOn || (checked < rule.priceChangeOn) === (today < rule.priceChangeOn);
 }
 
 export async function refreshAdmission(facilities, rules, previousSections, fetchOfficial, trySource, stamp, today) {
@@ -191,7 +324,11 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
       const matching = previousSections.get(section.id)?.admission?.filter(source => source.url === rule.url) ?? [];
       const previous = matching.find(source => source.title === rule.title)
         ?? (matching.length === 1 && sources.filter(other => other.url === rule.url).length === 1 ? matching[0] : undefined);
-      if (rule.retainLastGoodOnFailure && previous?.prices.length === rule.requiredPriceRows) return previous;
+      // Older snapshots stored some verified fees only in terms. On a
+      // failed first refresh retain their original scope and check time.
+      const legacyTerms = previous && previous.title === rule.title && previous.prices.length === 0 && previous.terms?.length;
+      if (rule.retainLastGoodOnFailure && sameTariffPeriod(rule, previous, today) &&
+          (previous.prices.length === rule.requiredPriceRows || legacyTerms)) return previous;
       return previous && { ...previous, title: rule.title, prices: [], terms: [] };
     }));
     section.admission = checked.some(Boolean) ? checked.filter(Boolean) : undefined;

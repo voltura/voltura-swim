@@ -3,6 +3,9 @@ import { load } from "cheerio";
 const origin = "https://www.t-d.se";
 const inventoryOrigin = "https://td.azure-api.net";
 const facilities = new Map([
+  // The issuer's displayed spelling in this inventory is "Vänerborgs".
+  ["/sv/TD4/Avtal/Vanersborgs-kommun/Bralandabadet/", { record: "2011/3299", name: "Brålandabadet", address: "Skolgatan 1", issuer: "Vänerborgs kommun", published: "18 december 2026" }],
+  ["/sv/TD3/Avtal/Goteborgs-stad/Lundbybadet/Lundby-utomhusbad/", { record: "1003/8912", name: "Lundby utomhusbad", address: "Lantmannagatan 5", issuer: "Göteborgs stad", published: "12 oktober 2021" }],
   ["/sv/TD4/Avtal/Ale-kommun/Skepplanda-Simhall/", { record: "2041/3724", name: "Skepplanda Simhall", address: "Albotorget 9", issuer: "Ale kommun", detailed: true }],
   ["/sv/TD3/Avtal/Boras-Stad/Boras-Simarena/", { record: "1014/8057", name: "Borås Simarena", address: "Alidelundsgatan 12", issuer: "Borås Stad" }],
   ["/sv/TD3/Avtal/Boras-Stad/Sandaredsbadet-Boras-Stad/", { record: "1014/14091", name: "Sandaredsbadet Borås Stad", address: "Alingsåsvägen 9", issuer: "Borås Stad" }],
@@ -91,7 +94,7 @@ async function renderInventory(url, facility, read = defaultInventoryGuide) {
       throw new Error("Unexpected inventory page response (HTTP " + (response?.status() ?? "unknown") + ")");
     }
     await page.getByRole("heading", { name: facility.name, exact: true }).first().waitFor({ timeout: 8_000 });
-    const issuer = new RegExp("^Publicerad .+ av " + facility.issuer + "$", "iu");
+    const issuer = new RegExp("^Publicerad " + (facility.published ?? ".+") + " av " + facility.issuer + "$", "iu");
     if (!await page.getByText(facility.address, { exact: true }).first().isVisible() ||
         !await page.getByText(issuer).first().isVisible()) {
       throw new Error("Unexpected facility or authority in the inventory");

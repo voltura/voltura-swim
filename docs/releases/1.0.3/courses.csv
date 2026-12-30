@@ -1,0 +1,265 @@
+Number,Record,Venue or example,Field,Correction or issue,Implementation or check
+3822,organiser-dk-aeroe-svoemmehal-classes,dk-aeroe-svoemmehal,classes,Ærø Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3823,organiser-dk-albertslund-svoem-og-fitness-babysim,dk-albertslund-svoem-og-fitness,babysim,Albertslund Svøm & Fitness · baby swimming filter,scripts/swim-organisers.mjs
+3824,organiser-dk-albertslund-svoem-og-fitness-classes,dk-albertslund-svoem-og-fitness,classes,Albertslund Svøm & Fitness · group classes filter,scripts/swim-organisers.mjs
+3825,organiser-dk-alsik-classes,dk-alsik,classes,Alsik Spa · group classes filter,scripts/swim-organisers.mjs
+3826,organiser-dk-asnaes-svoemmehal-classes,dk-asnaes-svoemmehal,classes,Asnæs Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3827,organiser-dk-bellahoej-svoemmestadion-classes,dk-bellahoej-svoemmestadion,classes,Bellahøj Svømmestadion · group classes filter,scripts/swim-organisers.mjs
+3828,organiser-dk-blovstroed-svoemmehal-classes,dk-blovstroed-svoemmehal,classes,Blovstrød Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3829,organiser-dk-bolbro-svoemmehal-babysim,dk-bolbro-svoemmehal,babysim,Bolbro Svømmehal · baby swimming filter,scripts/swim-organisers.mjs
+3830,organiser-dk-bolbro-svoemmehal-classes,dk-bolbro-svoemmehal,classes,Bolbro Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3831,organiser-dk-broenderslev-svoemmehal-babysim,dk-broenderslev-svoemmehal,babysim,Brønderslev Svømmehal · baby swimming filter,scripts/swim-organisers.mjs
+3832,organiser-dk-broenderslev-svoemmehal-classes,dk-broenderslev-svoemmehal,classes,Brønderslev Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3833,organiser-dk-dgi-huset-vejle-babysim,dk-dgi-huset-vejle,babysim,DGI Huset Vejle Svømmehal · baby swimming filter,scripts/swim-organisers.mjs
+3834,organiser-dk-dgi-huset-vejle-classes,dk-dgi-huset-vejle,classes,DGI Huset Vejle Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3835,organiser-dk-dragoer-svoemmehal-classes,dk-dragoer-svoemmehal,classes,Dragør Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3836,organiser-dk-dronning-ingrid-hallerne-babysim,dk-dronning-ingrid-hallerne,babysim,Dronning Ingrid Hallerne · baby swimming filter,scripts/swim-organisers.mjs
+3837,organiser-dk-dronning-ingrid-hallerne-classes,dk-dronning-ingrid-hallerne,classes,Dronning Ingrid Hallerne · group classes filter,scripts/swim-organisers.mjs
+3838,organiser-dk-durup-svoemmehal-babysim,dk-durup-svoemmehal,babysim,Durup Svømmehal · baby swimming filter,scripts/swim-organisers.mjs
+3839,organiser-dk-durup-svoemmehal-classes,dk-durup-svoemmehal,classes,Durup Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3840,organiser-dk-emdrup-bad-classes,dk-emdrup-bad,classes,Emdrup Bad · group classes filter,scripts/swim-organisers.mjs
+3841,organiser-dk-engholm-svoemmehal-classes,dk-engholm-svoemmehal,classes,Engholm Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3842,organiser-dk-farum-svoemmehal-babysim,dk-farum-svoemmehal,babysim,Farum Svømmehal · baby swimming filter,scripts/swim-organisers.mjs
+3843,organiser-dk-farum-svoemmehal-classes,dk-farum-svoemmehal,classes,Farum Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3844,organiser-dk-faxe-svoemmehal-babysim,dk-faxe-svoemmehal,babysim,Faxe Svømmehal · baby swimming filter,scripts/swim-organisers.mjs
+3845,organiser-dk-faxe-svoemmehal-classes,dk-faxe-svoemmehal,classes,Faxe Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3846,organiser-dk-flintholm-svoemmehal-classes,dk-flintholm-svoemmehal,classes,Flintholm Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3847,organiser-dk-frankrigsgade-classes,dk-frankrigsgade,classes,Frankrigsgade Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3848,organiser-dk-fredericia-idraetscenter-babysim,dk-fredericia-idraetscenter,babysim,Fredericia Idrætscenter · baby swimming filter,scripts/swim-organisers.mjs
+3849,organiser-dk-fredericia-idraetscenter-classes,dk-fredericia-idraetscenter,classes,Fredericia Idrætscenter · group classes filter,scripts/swim-organisers.mjs
+3850,organiser-dk-frederiksberg-svoemmehal-classes,dk-frederiksberg-svoemmehal,classes,Frederiksberg Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3851,organiser-dk-frederiksvaerk-svoemmehal-classes,dk-frederiksvaerk-svoemmehal,classes,Frederiksværk Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3852,organiser-dk-gellerupbadet-classes,dk-gellerupbadet,classes,Gellerupbadet · group classes filter,scripts/swim-organisers.mjs
+3853,organiser-dk-gladsaxe-svoemmehal-babysim,dk-gladsaxe-svoemmehal,babysim,Gladsaxe Svømmehal · baby swimming filter,scripts/swim-organisers.mjs
+3854,organiser-dk-glamsbjerg-svoemmehal-babysim,dk-glamsbjerg-svoemmehal,babysim,Glamsbjerg Svømmehal · baby swimming filter,scripts/swim-organisers.mjs
+3855,organiser-dk-glamsbjerg-svoemmehal-classes,dk-glamsbjerg-svoemmehal,classes,Glamsbjerg Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3856,organiser-dk-great-northern-classes,dk-great-northern,classes,Great Northern Aqua Spa · group classes filter,scripts/swim-organisers.mjs
+3857,organiser-dk-gudhjem-svoemmehal-classes,dk-gudhjem-svoemmehal,classes,Gudhjem Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3858,organiser-dk-haarby-svoemmehal-classes,dk-haarby-svoemmehal,classes,Haarby Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3859,organiser-dk-haslev-svoemmehal-babysim,dk-haslev-svoemmehal,babysim,Haslev Svømmehal · baby swimming filter,scripts/swim-organisers.mjs
+3860,organiser-dk-haslev-svoemmehal-classes,dk-haslev-svoemmehal,classes,Haslev Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3861,organiser-dk-herfoelge-svoemmehal-classes,dk-herfoelge-svoemmehal,classes,Herfølge Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3862,organiser-dk-hilleroedgade-classes,dk-hilleroedgade,classes,Hillerødgade Bad og Hal · group classes filter,scripts/swim-organisers.mjs
+3863,organiser-dk-hirtshals-svoemmehal-babysim,dk-hirtshals-svoemmehal,babysim,Hirtshals Svømmehal · baby swimming filter,scripts/swim-organisers.mjs
+3864,organiser-dk-hirtshals-svoemmehal-classes,dk-hirtshals-svoemmehal,classes,Hirtshals Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3865,organiser-dk-hjortespringbadet-babysim,dk-hjortespringbadet,babysim,Hjortespringbadet · baby swimming filter,scripts/swim-organisers.mjs
+3866,organiser-dk-hjortespringbadet-classes,dk-hjortespringbadet,classes,Hjortespringbadet · group classes filter,scripts/swim-organisers.mjs
+3867,organiser-dk-hoejme-svoemmehal-babysim,dk-hoejme-svoemmehal,babysim,Højme Svømmehal · baby swimming filter,scripts/swim-organisers.mjs
+3868,organiser-dk-hoejme-svoemmehal-classes,dk-hoejme-svoemmehal,classes,Højme Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3869,organiser-dk-hornslet-svoemmehal-classes,dk-hornslet-svoemmehal,classes,Hornslet Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3870,organiser-dk-idraetscenter-midtfyn-svoemmehal-babysim,dk-idraetscenter-midtfyn-svoemmehal,babysim,Idrætscenter Midtfyn Svømmehal · baby swimming filter,scripts/swim-organisers.mjs
+3871,organiser-dk-idraetscenter-midtfyn-svoemmehal-classes,dk-idraetscenter-midtfyn-svoemmehal,classes,Idrætscenter Midtfyn Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3872,organiser-dk-ishoej-svoemmehal-classes,dk-ishoej-svoemmehal,classes,Ishøj Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3873,organiser-dk-islevbadet-classes,dk-islevbadet,classes,Islevbadet · group classes filter,scripts/swim-organisers.mjs
+3874,organiser-dk-kalundborg-svoemmehal-classes,dk-kalundborg-svoemmehal,classes,Kalundborg Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3875,organiser-dk-kastrup-svoemmehal-babysim,dk-kastrup-svoemmehal,babysim,Kastrup Svømmehal · baby swimming filter,scripts/swim-organisers.mjs
+3876,organiser-dk-kastrup-svoemmehal-classes,dk-kastrup-svoemmehal,classes,Kastrup Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3877,organiser-dk-kildeskovshallen-babysim,dk-kildeskovshallen,babysim,Kildeskovshallen · baby swimming filter,scripts/swim-organisers.mjs
+3878,organiser-dk-kildeskovshallen-classes,dk-kildeskovshallen,classes,Kildeskovshallen · group classes filter,scripts/swim-organisers.mjs
+3879,organiser-dk-klosterbakken-svoemmehal-classes,dk-klosterbakken-svoemmehal,classes,Klosterbakken Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3880,organiser-dk-koege-svoemmeland-babysim,dk-koege-svoemmeland,babysim,Køge Svømmeland · baby swimming filter,scripts/swim-organisers.mjs
+3881,organiser-dk-korsoer-svoemmehal-classes,dk-korsoer-svoemmehal,classes,Korsør Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3882,organiser-dk-lem-svoemmebad-babysim,dk-lem-svoemmebad,babysim,Lem Svømmebad · baby swimming filter,scripts/swim-organisers.mjs
+3883,organiser-dk-lem-svoemmebad-classes,dk-lem-svoemmebad,classes,Lem Svømmebad · group classes filter,scripts/swim-organisers.mjs
+3884,organiser-dk-maglegaardsbadet-classes,dk-maglegaardsbadet,classes,Maglegårdsbadet · group classes filter,scripts/swim-organisers.mjs
+3885,organiser-dk-naeshoejskolens-svoemmehal-classes,dk-naeshoejskolens-svoemmehal,classes,Næshøjskolens Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3886,organiser-dk-nakskov-svoemmecenter-babysim,dk-nakskov-svoemmecenter,babysim,Nakskov Svømmecenter · baby swimming filter,scripts/swim-organisers.mjs
+3887,organiser-dk-nakskov-svoemmecenter-classes,dk-nakskov-svoemmecenter,classes,Nakskov Svømmecenter · group classes filter,scripts/swim-organisers.mjs
+3888,organiser-dk-nord-als-idraetscenter-babysim,dk-nord-als-idraetscenter,babysim,Nord-Als Idrætscenter · baby swimming filter,scripts/swim-organisers.mjs
+3889,organiser-dk-nord-als-idraetscenter-classes,dk-nord-als-idraetscenter,classes,Nord-Als Idrætscenter · group classes filter,scripts/swim-organisers.mjs
+3890,organiser-dk-nyborg-svoemme-og-badeland-babysim,dk-nyborg-svoemme-og-badeland,babysim,Nyborg Svømme- og Badeland · baby swimming filter,scripts/swim-organisers.mjs
+3891,organiser-dk-nyborg-svoemme-og-badeland-classes,dk-nyborg-svoemme-og-badeland,classes,Nyborg Svømme- og Badeland · group classes filter,scripts/swim-organisers.mjs
+3892,organiser-dk-oebro-hallen-classes,dk-oebro-hallen,classes,Øbro-Hallen · group classes filter,scripts/swim-organisers.mjs
+3893,organiser-dk-oelstykke-svoemmehal-babysim,dk-oelstykke-svoemmehal,babysim,Ølstykke Svømmehal · baby swimming filter,scripts/swim-organisers.mjs
+3894,organiser-dk-oelstykke-svoemmehal-classes,dk-oelstykke-svoemmehal,classes,Ølstykke Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3895,organiser-dk-oerestad-svoemmehal-classes,dk-oerestad-svoemmehal,classes,Ørestad Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3896,organiser-dk-oestervraa-svoemmehal-classes,dk-oestervraa-svoemmehal,classes,Østervrå Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3897,organiser-dk-ringkoebing-svoemmehal-classes,dk-ringkoebing-svoemmehal,classes,Ringkøbing Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3898,organiser-dk-ruds-vedby-friluftsbad-classes,dk-ruds-vedby-friluftsbad,classes,Ruds Vedby Friluftsbad · group classes filter,scripts/swim-organisers.mjs
+3899,organiser-dk-sakskoebing-svoemmehal-classes,dk-sakskoebing-svoemmehal,classes,Sakskøbing Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3900,organiser-dk-sindal-svoemmehal-classes,dk-sindal-svoemmehal,classes,Sindal Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3901,organiser-dk-skanderborg-svoemmehal-babysim,dk-skanderborg-svoemmehal,babysim,Vandvirke Skanderborg Svømmehal · baby swimming filter,scripts/swim-organisers.mjs
+3902,organiser-dk-skanderborg-svoemmehal-classes,dk-skanderborg-svoemmehal,classes,Vandvirke Skanderborg Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3903,organiser-dk-skodsborg-babysim,dk-skodsborg,babysim,Kurhotel Skodsborg Spa · baby swimming filter,scripts/swim-organisers.mjs
+3904,organiser-dk-slagelse-svoemmehal-babysim,dk-slagelse-svoemmehal,babysim,Slagelse Svømmehal · baby swimming filter,scripts/swim-organisers.mjs
+3905,organiser-dk-slagelse-svoemmehal-classes,dk-slagelse-svoemmehal,classes,Slagelse Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3906,organiser-dk-sofiebadet-classes,dk-sofiebadet,classes,Sofiebadet · group classes filter,scripts/swim-organisers.mjs
+3907,organiser-dk-solbjerg-svoemmehal-classes,dk-solbjerg-svoemmehal,classes,Solbjerg Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3908,organiser-dk-solroed-svoemmehal-classes,dk-solroed-svoemmehal,classes,Solrød Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3909,organiser-dk-stoevring-svoemmehal-babysim,dk-stoevring-svoemmehal,babysim,Støvring Svømmehal · baby swimming filter,scripts/swim-organisers.mjs
+3910,organiser-dk-stoevring-svoemmehal-classes,dk-stoevring-svoemmehal,classes,Støvring Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3911,organiser-dk-strib-svoemme-og-motionscenter-babysim,dk-strib-svoemme-og-motionscenter,babysim,Strib Svømme- og Motionscenter · baby swimming filter,scripts/swim-organisers.mjs
+3912,organiser-dk-strib-svoemme-og-motionscenter-classes,dk-strib-svoemme-og-motionscenter,classes,Strib Svømme- og Motionscenter · group classes filter,scripts/swim-organisers.mjs
+3913,organiser-dk-sundby-bad-classes,dk-sundby-bad,classes,Sundby Bad · group classes filter,scripts/swim-organisers.mjs
+3914,organiser-dk-svendborg-svoemmeland-babysim,dk-svendborg-svoemmeland,babysim,Svendborg Svømmeland · baby swimming filter,scripts/swim-organisers.mjs
+3915,organiser-dk-svoemmecenter-nordvest-babysim,dk-svoemmecenter-nordvest,babysim,Svømmecenter Nordvest · baby swimming filter,scripts/swim-organisers.mjs
+3916,organiser-dk-svoemmecenter-nordvest-classes,dk-svoemmecenter-nordvest,classes,Svømmecenter Nordvest · group classes filter,scripts/swim-organisers.mjs
+3917,organiser-dk-svoemmecenter-terndrup-babysim,dk-svoemmecenter-terndrup,babysim,Svømmecenter Terndrup · baby swimming filter,scripts/swim-organisers.mjs
+3918,organiser-dk-svoemmecenter-terndrup-classes,dk-svoemmecenter-terndrup,classes,Svømmecenter Terndrup · group classes filter,scripts/swim-organisers.mjs
+3919,organiser-dk-svoemmehallen-paa-centrumpladsen-classes,dk-svoemmehallen-paa-centrumpladsen,classes,Svømmehallen på Centrumpladsen · group classes filter,scripts/swim-organisers.mjs
+3920,organiser-dk-tarm-svoemmehal-babysim,dk-tarm-svoemmehal,babysim,Tarm Svømmehal · baby swimming filter,scripts/swim-organisers.mjs
+3921,organiser-dk-tarm-svoemmehal-classes,dk-tarm-svoemmehal,classes,Tarm Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3922,organiser-dk-tingbjerg-classes,dk-tingbjerg,classes,Tingbjerg Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3923,organiser-dk-universitetet-svoemmehal-classes,dk-universitetet-svoemmehal,classes,Universitetets Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3924,organiser-dk-vadum-svoemmehal-classes,dk-vadum-svoemmehal,classes,Vadum Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3925,organiser-dk-vaerloese-svoemmehal-babysim,dk-vaerloese-svoemmehal,babysim,Værløse Svømmehal · baby swimming filter,scripts/swim-organisers.mjs
+3926,organiser-dk-vaerloese-svoemmehal-classes,dk-vaerloese-svoemmehal,classes,Værløse Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3927,organiser-dk-valby-babysim,dk-valby,babysim,Valby Vandkulturhus · baby swimming filter,scripts/swim-organisers.mjs
+3928,organiser-dk-valby-classes,dk-valby,classes,Valby Vandkulturhus · group classes filter,scripts/swim-organisers.mjs
+3929,organiser-dk-vallensbaek-vand-og-idraetsby-babysim,dk-vallensbaek-vand-og-idraetsby,babysim,Vallensbæk Vand- og Idrætsby · baby swimming filter,scripts/swim-organisers.mjs
+3930,organiser-dk-vestamager-svoemmehal-classes,dk-vestamager-svoemmehal,classes,Vestamager Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3931,organiser-dk-viborg-svoemmehal-babysim,dk-viborg-svoemmehal,babysim,Viborg Svømmehal · baby swimming filter,scripts/swim-organisers.mjs
+3932,organiser-dk-vig-svoemmehal-babysim,dk-vig-svoemmehal,babysim,Vig Svømmehal · baby swimming filter,scripts/swim-organisers.mjs
+3933,organiser-dk-vig-svoemmehal-classes,dk-vig-svoemmehal,classes,Vig Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3934,organiser-dk-virum-svoemmehal-classes,dk-virum-svoemmehal,classes,Virum Svømmehal · group classes filter,scripts/swim-organisers.mjs
+3935,organiser-dk-water-wellness-randers-babysim,dk-water-wellness-randers,babysim,Water&Wellness Randers · baby swimming filter,scripts/swim-organisers.mjs
+3936,organiser-fi-euran-uimahalli-babysim,fi-euran-uimahalli,babysim,Euran uimahalli · baby swimming filter,scripts/swim-organisers.mjs
+3937,organiser-fi-flamingo-spa-vesipuisto-babysim,fi-flamingo-spa-vesipuisto,babysim,Flamingo Spa · Vesipuisto · baby swimming filter,scripts/swim-organisers.mjs
+3938,organiser-fi-heinolan-uimahalli-babysim,fi-heinolan-uimahalli,babysim,Heinolan uimahalli · baby swimming filter,scripts/swim-organisers.mjs
+3939,organiser-fi-helsingin-suomalaisen-yhteiskoulun-uimahalli-classes,fi-helsingin-suomalaisen-yhteiskoulun-uimahalli,classes,Helsingin Suomalaisen Yhteiskoulun uimahalli · group classes filter,scripts/swim-organisers.mjs
+3940,organiser-fi-hollolan-uimahalli-babysim,fi-hollolan-uimahalli,babysim,Hollolan uimahalli · baby swimming filter,scripts/swim-organisers.mjs
+3941,organiser-fi-huittisten-uimahalli-babysim,fi-huittisten-uimahalli,babysim,Huittisten uimahalli · baby swimming filter,scripts/swim-organisers.mjs
+3942,organiser-fi-ikaalisten-kylpyla-babysim,fi-ikaalisten-kylpyla,babysim,Ikaalisten kylpylä · baby swimming filter,scripts/swim-organisers.mjs
+3943,organiser-fi-kankaan-sauna-jyvaskyla-classes,fi-kankaan-sauna-jyvaskyla,classes,Kankaan sauna · group classes filter,scripts/swim-organisers.mjs
+3944,organiser-fi-keravan-uimahalli-babysim,fi-keravan-uimahalli,babysim,Keravan uimahalli · baby swimming filter,scripts/swim-organisers.mjs
+3945,organiser-fi-kirkkonummen-uimahalli-babysim,fi-kirkkonummen-uimahalli,babysim,Kirkkonummen uimahalli · baby swimming filter,scripts/swim-organisers.mjs
+3946,organiser-fi-kitinvaparin-uimahalli-babysim,fi-kitinvaparin-uimahalli,babysim,KitinVaparin uimahalli · baby swimming filter,scripts/swim-organisers.mjs
+3947,organiser-fi-kurikan-uimahalli-molskis-babysim,fi-kurikan-uimahalli-molskis,babysim,Kurikan uimahalli Molskis · baby swimming filter,scripts/swim-organisers.mjs
+3948,organiser-fi-kuusankosken-uimahalli-babysim,fi-kuusankosken-uimahalli,babysim,Kuusankosken uimahalli · baby swimming filter,scripts/swim-organisers.mjs
+3949,organiser-fi-laitakarin-merihelmi-eurajoki-classes,fi-laitakarin-merihelmi-eurajoki,classes,Laitakarin Merihelmi · group classes filter,scripts/swim-organisers.mjs
+3950,organiser-fi-loviisan-esplanadin-uimahalli-babysim,fi-loviisan-esplanadin-uimahalli,babysim,Loviisan Esplanadin uimahalli · baby swimming filter,scripts/swim-organisers.mjs
+3951,organiser-fi-meri-porin-uimahalli-babysim,fi-meri-porin-uimahalli,babysim,Meri-Porin uimahalli · baby swimming filter,scripts/swim-organisers.mjs
+3952,organiser-fi-muuramen-uimahalli-babysim,fi-muuramen-uimahalli,babysim,Muuramen uimahalli · baby swimming filter,scripts/swim-organisers.mjs
+3953,organiser-fi-nivalan-uimahalli-uikko-babysim,fi-nivalan-uimahalli-uikko,babysim,Nivalan uimahalli Uikko · baby swimming filter,scripts/swim-organisers.mjs
+3954,organiser-fi-nokian-uimahalli-babysim,fi-nokian-uimahalli,babysim,Nokian uimahalli · baby swimming filter,scripts/swim-organisers.mjs
+3955,organiser-fi-norrvallan-uimahalli-classes,fi-norrvallan-uimahalli,classes,Norrvallan uimahalli · group classes filter,scripts/swim-organisers.mjs
+3956,organiser-fi-orimattilan-uimahalli-babysim,fi-orimattilan-uimahalli,babysim,Orimattilan uimahalli · baby swimming filter,scripts/swim-organisers.mjs
+3957,organiser-fi-pajulahden-uimahalli-classes,fi-pajulahden-uimahalli,classes,Pajulahden uimahalli · group classes filter,scripts/swim-organisers.mjs
+3958,organiser-fi-porin-keskustan-uimahalli-babysim,fi-porin-keskustan-uimahalli,babysim,Porin keskustan uimahalli · baby swimming filter,scripts/swim-organisers.mjs
+3959,organiser-fi-ruissalon-kylpyla-classes,fi-ruissalon-kylpyla,classes,Ruissalon kylpylä · group classes filter,scripts/swim-organisers.mjs
+3960,organiser-fi-saksalan-uimahalli-babysim,fi-saksalan-uimahalli,babysim,Saksalan uimahalli · baby swimming filter,scripts/swim-organisers.mjs
+3961,organiser-fi-tammisaaren-uimahalli-babysim,fi-tammisaaren-uimahalli,babysim,Tammisaaren uimahalli · baby swimming filter,scripts/swim-organisers.mjs
+3962,organiser-fi-teivaan-hehku-lahti-classes,fi-teivaan-hehku-lahti,classes,Teivaan Hehku · group classes filter,scripts/swim-organisers.mjs
+3963,organiser-fi-tikkurilan-uimahalli-babysim,fi-tikkurilan-uimahalli,babysim,Tikkurilan uimahalli · baby swimming filter,scripts/swim-organisers.mjs
+3964,organiser-fi-tuusulan-uimahalli-babysim,fi-tuusulan-uimahalli,babysim,Tuusulan uimahalli · baby swimming filter,scripts/swim-organisers.mjs
+3965,organiser-fi-valkeakosken-uimahalli-babysim,fi-valkeakosken-uimahalli,babysim,Valkeakosken uimahalli · baby swimming filter,scripts/swim-organisers.mjs
+3966,organiser-is-alftaneslaug-classes,is-alftaneslaug,classes,Álftaneslaug · group classes filter,scripts/swim-organisers.mjs
+3967,organiser-is-asgardslaug-classes,is-asgardslaug,classes,Ásgarðslaug Garðabæ · group classes filter,scripts/swim-organisers.mjs
+3968,organiser-is-glerarlaug-classes,is-glerarlaug,classes,Glerárlaug · group classes filter,scripts/swim-organisers.mjs
+3969,organiser-is-heidarborg-classes,is-heidarborg,classes,Heiðarborg · group classes filter,scripts/swim-organisers.mjs
+3970,organiser-is-hilton-reykjavik-spa-classes,is-hilton-reykjavik-spa,classes,Hilton Reykjavík Spa · group classes filter,scripts/swim-organisers.mjs
+3971,organiser-is-stapalaug-classes,is-stapalaug,classes,Stapalaug · group classes filter,scripts/swim-organisers.mjs
+3972,organiser-is-sundholl-seydisfjardar-classes,is-sundholl-seydisfjardar,classes,Sundhöll Seyðisfjarðar · group classes filter,scripts/swim-organisers.mjs
+3973,organiser-is-sundlaug-egilsstada-classes,is-sundlaug-egilsstada,classes,Sundlaug Egilsstaða · group classes filter,scripts/swim-organisers.mjs
+3974,organiser-is-sundlaug-njardvikur-classes,is-sundlaug-njardvikur,classes,Sundlaug Njarðvíkur · group classes filter,scripts/swim-organisers.mjs
+3975,organiser-is-sundlaug-olafsfjardar-classes,is-sundlaug-olafsfjardar,classes,Sundlaug Ólafsfjarðar · group classes filter,scripts/swim-organisers.mjs
+3976,organiser-is-sundlaug-siglufjardar-classes,is-sundlaug-siglufjardar,classes,Sundlaug Siglufjarðar · group classes filter,scripts/swim-organisers.mjs
+3977,organiser-is-sundlaugin-djupavogi-classes,is-sundlaugin-djupavogi,classes,Sundlaugin Djúpavogi · group classes filter,scripts/swim-organisers.mjs
+3978,organiser-is-sundlaugin-hrafnagili-classes,is-sundlaugin-hrafnagili,classes,Sundlaugin Hrafnagili · group classes filter,scripts/swim-organisers.mjs
+3979,organiser-is-urridaholtslaug-classes,is-urridaholtslaug,classes,Urriðaholtslaug · group classes filter,scripts/swim-organisers.mjs
+3980,organiser-is-vatnaverold-reykjanesbae-classes,is-vatnaverold-reykjanesbae,classes,Vatnaveröld Reykjanesbæ · group classes filter,scripts/swim-organisers.mjs
+3981,organiser-is-vesturbaejarlaug-classes,is-vesturbaejarlaug,classes,Vesturbæjarlaug · group classes filter,scripts/swim-organisers.mjs
+3982,organiser-no-agotnes-classes,no-agotnes,classes,Ågotnes · group classes filter,scripts/swim-organisers.mjs
+3983,organiser-no-astveit-svommehall-classes,no-astveit-svommehall,classes,Åstveit svømmehall · group classes filter,scripts/swim-organisers.mjs
+3984,organiser-no-atlanterhavsbadet-babysim,no-atlanterhavsbadet,babysim,Atlanterhavsbadet · baby swimming filter,scripts/swim-organisers.mjs
+3985,organiser-no-austratt-svommehall-babysim,no-austratt-svommehall,babysim,Austrått svømmehall · baby swimming filter,scripts/swim-organisers.mjs
+3986,organiser-no-austratt-svommehall-classes,no-austratt-svommehall,classes,Austrått svømmehall · group classes filter,scripts/swim-organisers.mjs
+3987,organiser-no-baerum-idrettspark-svommehall-babysim,no-baerum-idrettspark-svommehall,babysim,Bærum idrettspark svømmehall · baby swimming filter,scripts/swim-organisers.mjs
+3988,organiser-no-baerum-idrettspark-svommehall-classes,no-baerum-idrettspark-svommehall,classes,Bærum idrettspark svømmehall · group classes filter,scripts/swim-organisers.mjs
+3989,organiser-no-bjerkvik-svommehall-classes,no-bjerkvik-svommehall,classes,Bjerkvik svømmehall · group classes filter,scripts/swim-organisers.mjs
+3990,organiser-no-dalen-svommehall-classes,no-dalen-svommehall,classes,Dalen svømmehall · group classes filter,scripts/swim-organisers.mjs
+3991,organiser-no-drammensbadet-babysim,no-drammensbadet,babysim,Drammensbadet · baby swimming filter,scripts/swim-organisers.mjs
+3992,organiser-no-dysjaland-svommehall-classes,no-dysjaland-svommehall,classes,Dysjaland svømmehall · group classes filter,scripts/swim-organisers.mjs
+3993,organiser-no-farris-bad-classes,no-farris-bad,classes,Farris Bad Spa · group classes filter,scripts/swim-organisers.mjs
+3994,organiser-no-farrishallen-classes,no-farrishallen,classes,Farrishallen · group classes filter,scripts/swim-organisers.mjs
+3995,organiser-no-fauskebadet-classes,no-fauskebadet,classes,Fauskebadet · group classes filter,scripts/swim-organisers.mjs
+3996,organiser-no-fjellhamar-classes,no-fjellhamar,classes,Fjellhamar · group classes filter,scripts/swim-organisers.mjs
+3997,organiser-no-fordehuset-svommehall-classes,no-fordehuset-svommehall,classes,Førdehuset svømmehall · group classes filter,scripts/swim-organisers.mjs
+3998,organiser-no-furuset-bad-classes,no-furuset-bad,classes,Furuset bad · group classes filter,scripts/swim-organisers.mjs
+3999,organiser-no-garnes-classes,no-garnes,classes,Garnes svømmehall · group classes filter,scripts/swim-organisers.mjs
+4000,organiser-no-giskehallen-svommehall-classes,no-giskehallen-svommehall,classes,Giskehallen svømmehall · group classes filter,scripts/swim-organisers.mjs
+4001,organiser-no-gullbringbadet-babysim,no-gullbringbadet,babysim,Gullbringbadet · baby swimming filter,scripts/swim-organisers.mjs
+4002,organiser-no-gullbringbadet-classes,no-gullbringbadet,classes,Gullbringbadet · group classes filter,scripts/swim-organisers.mjs
+4003,organiser-no-gulset-svommehall-classes,no-gulset-svommehall,classes,Gulset svømmehall · group classes filter,scripts/swim-organisers.mjs
+4004,organiser-no-hardangerbadet-babysim,no-hardangerbadet,babysim,Hardangerbadet · baby swimming filter,scripts/swim-organisers.mjs
+4005,organiser-no-hardangerbadet-classes,no-hardangerbadet,classes,Hardangerbadet · group classes filter,scripts/swim-organisers.mjs
+4006,organiser-no-hedrum-svommehall-classes,no-hedrum-svommehall,classes,Hedrum svømmehall · group classes filter,scripts/swim-organisers.mjs
+4007,organiser-no-hjeltefjorden-arena-svommehall-classes,no-hjeltefjorden-arena-svommehall,classes,Hjeltefjorden Arena svømmehall · group classes filter,scripts/swim-organisers.mjs
+4008,organiser-no-hokksund-svommehall-classes,no-hokksund-svommehall,classes,Nye Hokksund svømmehall · group classes filter,scripts/swim-organisers.mjs
+4009,organiser-no-horten-svommehall-classes,no-horten-svommehall,classes,Horten svømmehall · group classes filter,scripts/swim-organisers.mjs
+4010,organiser-no-hundvag-svommehall-classes,no-hundvag-svommehall,classes,Hundvåg Svømmehall · group classes filter,scripts/swim-organisers.mjs
+4011,organiser-no-isbjornhallen-classes,no-isbjornhallen,classes,Isbjørnhallen · group classes filter,scripts/swim-organisers.mjs
+4012,organiser-no-jessheimbadet-classes,no-jessheimbadet,classes,Jessheimbadet · group classes filter,scripts/swim-organisers.mjs
+4013,organiser-no-karmoyhallen-babysim,no-karmoyhallen,babysim,Karmøyhallen · baby swimming filter,scripts/swim-organisers.mjs
+4014,organiser-no-kippermoen-idrettssenter-classes,no-kippermoen-idrettssenter,classes,Kippermoen folkebad · group classes filter,scripts/swim-organisers.mjs
+4015,organiser-no-kvernevik-svommehall-classes,no-kvernevik-svommehall,classes,Kvernevik svømmehall · group classes filter,scripts/swim-organisers.mjs
+4016,organiser-no-lier-svommehall-classes,no-lier-svommehall,classes,Lier svømmehall · group classes filter,scripts/swim-organisers.mjs
+4017,organiser-no-lustrabadet-babysim,no-lustrabadet,babysim,Lustrabadet · baby swimming filter,scripts/swim-organisers.mjs
+4018,organiser-no-melvold-svommehall-classes,no-melvold-svommehall,classes,Melvold svømmehall · group classes filter,scripts/swim-organisers.mjs
+4019,organiser-no-meretes-garden-badehus-classes,no-meretes-garden-badehus,classes,Meretes Garden · Gullåna badehus · group classes filter,scripts/swim-organisers.mjs
+4020,organiser-no-nadderudhallen-classes,no-nadderudhallen,classes,Nadderudhallen · group classes filter,scripts/swim-organisers.mjs
+4021,organiser-no-nannestad-svommehall-babysim,no-nannestad-svommehall,babysim,Nannestad svømmehall · baby swimming filter,scripts/swim-organisers.mjs
+4022,organiser-no-nannestad-svommehall-classes,no-nannestad-svommehall,classes,Nannestad svømmehall · group classes filter,scripts/swim-organisers.mjs
+4023,organiser-no-nes-svommehall-babysim,no-nes-svommehall,babysim,Nes svømmehall · baby swimming filter,scripts/swim-organisers.mjs
+4024,organiser-no-nes-svommehall-classes,no-nes-svommehall,classes,Nes svømmehall · group classes filter,scripts/swim-organisers.mjs
+4025,organiser-no-nordlysbadet-classes,no-nordlysbadet,classes,Nordlysbadet · group classes filter,scripts/swim-organisers.mjs
+4026,organiser-no-oasen-svomme-og-miljosenter-classes,no-oasen-svomme-og-miljosenter,classes,Oasen svømme- og miljøsenter · group classes filter,scripts/swim-organisers.mjs
+4027,organiser-no-ortun-babysim,no-ortun,babysim,Ortun svømmehall · baby swimming filter,scripts/swim-organisers.mjs
+4028,organiser-no-ortun-classes,no-ortun,classes,Ortun svømmehall · group classes filter,scripts/swim-organisers.mjs
+4029,organiser-no-remmen-svommehall-classes,no-remmen-svommehall,classes,Remmen svømmehall · group classes filter,scripts/swim-organisers.mjs
+4030,organiser-no-rennesoyhallen-classes,no-rennesoyhallen,classes,Rennesøyhallen · group classes filter,scripts/swim-organisers.mjs
+4031,organiser-no-riska-svommehall-classes,no-riska-svommehall,classes,Riska svømmehall · group classes filter,scripts/swim-organisers.mjs
+4032,organiser-no-romsas-bad-classes,no-romsas-bad,classes,Romsås bad · group classes filter,scripts/swim-organisers.mjs
+4033,organiser-no-sarpsborg-svommehall-classes,no-sarpsborg-svommehall,classes,Sarpsborg svømmehall · group classes filter,scripts/swim-organisers.mjs
+4034,organiser-no-sivdammen-helsebasseng-classes,no-sivdammen-helsebasseng,classes,Sivdammen helsebasseng · group classes filter,scripts/swim-organisers.mjs
+4035,organiser-no-skjetten-svommehall-classes,no-skjetten-svommehall,classes,Skjetten svømmehall · group classes filter,scripts/swim-organisers.mjs
+4036,organiser-no-slatthaughallen-classes,no-slatthaughallen,classes,Slåtthaughallen · group classes filter,scripts/swim-organisers.mjs
+4037,organiser-no-solabadet-babysim,no-solabadet,babysim,Solabadet · baby swimming filter,scripts/swim-organisers.mjs
+4038,organiser-no-solabadet-classes,no-solabadet,classes,Solabadet · group classes filter,scripts/swim-organisers.mjs
+4039,organiser-no-son-spa-classes,no-son-spa,classes,Son Spa · group classes filter,scripts/swim-organisers.mjs
+4040,organiser-no-stavanger-svommehall-classes,no-stavanger-svommehall,classes,Stavanger svømmehall · group classes filter,scripts/swim-organisers.mjs
+4041,organiser-no-stinta-svommehall-classes,no-stinta-svommehall,classes,Stinta svømmehall · group classes filter,scripts/swim-organisers.mjs
+4042,organiser-no-stovner-bad-classes,no-stovner-bad,classes,Stovner bad · group classes filter,scripts/swim-organisers.mjs
+4043,organiser-no-straume-terapibad-classes,no-straume-terapibad,classes,Straume Terapibad · group classes filter,scripts/swim-organisers.mjs
+4044,organiser-no-sykkylven-svommehall-classes,no-sykkylven-svommehall,classes,Sykkylven Svømmehall · group classes filter,scripts/swim-organisers.mjs
+4045,organiser-no-tananger-svommehall-classes,no-tananger-svommehall,classes,Tananger svømmehall · group classes filter,scripts/swim-organisers.mjs
+4046,organiser-no-tastahallen-classes,no-tastahallen,classes,Tastahallen · group classes filter,scripts/swim-organisers.mjs
+4047,organiser-no-the-well-classes,no-the-well,classes,The Well · group classes filter,scripts/swim-organisers.mjs
+4048,organiser-no-toyenbadet-classes,no-toyenbadet,classes,Tøyenbadet · group classes filter,scripts/swim-organisers.mjs
+4049,organiser-no-ulsteinbadet-classes,no-ulsteinbadet,classes,Ulsteinbadet · group classes filter,scripts/swim-organisers.mjs
+4050,organiser-no-vadso-svommehall-classes,no-vadso-svommehall,classes,Vadsø svømmehall · group classes filter,scripts/swim-organisers.mjs
+4051,organiser-no-vennesla-svommehall-babysim,no-vennesla-svommehall,babysim,Vennesla Svømmehall · baby swimming filter,scripts/swim-organisers.mjs
+4052,organiser-no-vennesla-svommehall-classes,no-vennesla-svommehall,classes,Vennesla Svømmehall · group classes filter,scripts/swim-organisers.mjs
+4053,organiser-no-voldabadet-babysim,no-voldabadet,babysim,Voldabadet · baby swimming filter,scripts/swim-organisers.mjs
+4054,organiser-no-voldabadet-classes,no-voldabadet,classes,Voldabadet · group classes filter,scripts/swim-organisers.mjs
+4055,organiser-arena-alvhogsborg-babysim,arena-alvhogsborg,babysim,Arena Älvhögsborg · baby swimming filter,scripts/swim-organisers.mjs
+4056,organiser-badhotellet-tranas-spa-classes,badhotellet-tranas-spa,classes,Badhotellet Spa · group classes filter,scripts/swim-organisers.mjs
+4057,organiser-billesholms-simhall-classes,billesholms-simhall,classes,Billesholms simhall · group classes filter,scripts/swim-organisers.mjs
+4058,organiser-brahogsbadet-babysim,brahogsbadet,babysim,Bråhögsbadet · baby swimming filter,scripts/swim-organisers.mjs
+4059,organiser-brunflobadet-classes,brunflobadet,classes,Brunflobadet · group classes filter,scripts/swim-organisers.mjs
+4060,organiser-djupadalsbadet-babysim,djupadalsbadet,babysim,Djupadalsbadet · baby swimming filter,scripts/swim-organisers.mjs
+4061,organiser-ekbacksbadet-babysim,ekbacksbadet,babysim,Ekbacksbadet · baby swimming filter,scripts/swim-organisers.mjs
+4062,organiser-fjarran-hojderbadet-babysim,fjarran-hojderbadet,babysim,Fjärran Höjderbadet · baby swimming filter,scripts/swim-organisers.mjs
+4063,organiser-gammelstads-badhus-classes,gammelstads-badhus,classes,Gammelstads badhus · group classes filter,scripts/swim-organisers.mjs
+4064,organiser-hassela-badpalatset-classes,hassela-badpalatset,classes,Badpalatset Hassela · group classes filter,scripts/swim-organisers.mjs
+4065,organiser-kallis-helsingborg-classes,kallis-helsingborg,classes,Kallis · group classes filter,scripts/swim-organisers.mjs
+4066,organiser-korsavads-simhall-classes,korsavads-simhall,classes,Korsavads simhall · group classes filter,scripts/swim-organisers.mjs
+4067,organiser-lagedammsbadet-babysim,lagedammsbadet,babysim,Lågedammsbadet · baby swimming filter,scripts/swim-organisers.mjs
+4068,organiser-litsbadet-classes,litsbadet,classes,Litsbadet · group classes filter,scripts/swim-organisers.mjs
+4069,organiser-ljusne-inomhusbad-classes,ljusne-inomhusbad,classes,Ljusne inomhusbad · group classes filter,scripts/swim-organisers.mjs
+4070,organiser-lundbybadet-mjolby-babysim,lundbybadet-mjolby,babysim,Lundbybadet · baby swimming filter,scripts/swim-organisers.mjs
+4071,organiser-midnattssolsbadet-babysim,midnattssolsbadet,babysim,Midnattssolsbadet · baby swimming filter,scripts/swim-organisers.mjs
+4072,organiser-nossebrobadet-babysim,nossebrobadet,babysim,Nossebrobadet · baby swimming filter,scripts/swim-organisers.mjs
+4073,organiser-ostbergsbadet-classes,ostbergsbadet,classes,Östbergsbadet · group classes filter,scripts/swim-organisers.mjs
+4074,organiser-palsjobaden-classes,palsjobaden,classes,Pålsjöbaden · group classes filter,scripts/swim-organisers.mjs
+4075,organiser-ranea-badhus-classes,ranea-badhus,classes,Råneå badhus · group classes filter,scripts/swim-organisers.mjs
+4076,organiser-sandhamn-seglarhotell-spa-classes,sandhamn-seglarhotell-spa,classes,Sandhamn Seglarhotell Spa · group classes filter,scripts/swim-organisers.mjs
+4077,organiser-simhallsbadet-malmo-classes,simhallsbadet-malmo,classes,Simhallsbadet · group classes filter,scripts/swim-organisers.mjs
+4078,organiser-spangabadet-classes,spangabadet,classes,Spångabadet · group classes filter,scripts/swim-organisers.mjs
+4079,organiser-storsjobadet-babysim,storsjobadet,babysim,Storsjöbadet · baby swimming filter,scripts/swim-organisers.mjs
+4080,organiser-styrso-simhall-classes,styrso-simhall,classes,Styrsö simhall · group classes filter,scripts/swim-organisers.mjs
+4081,organiser-tanumstrand-spa-horisont-classes,tanumstrand-spa-horisont,classes,Stora Blå · Spa Horisont · group classes filter,scripts/swim-organisers.mjs
+4082,organiser-ugglebadet-babysim,ugglebadet,babysim,Ugglebadet · baby swimming filter,scripts/swim-organisers.mjs
+4083,organiser-valbobadet-babysim,valbobadet,babysim,Valbobadet · baby swimming filter,scripts/swim-organisers.mjs
+4084,organiser-valhallabadet-varmbadet-babysim,valhallabadet-varmbadet,babysim,Valhallabadet · Varmbadet · baby swimming filter,scripts/swim-organisers.mjs
+4085,organiser-vana-spa-karlstad-classes,vana-spa-karlstad,classes,Vana Spa Karlstad · group classes filter,scripts/swim-organisers.mjs

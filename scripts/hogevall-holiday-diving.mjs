@@ -17,19 +17,29 @@ const dates = new Map([
   ["2–6 januari 2027",["2027-01-02","2027-01-06"]],
   ["9–10 januari 2027",["2027-01-09","2027-01-10"]],
 ]);
+const splitDates = new Map([
+  ["21 december", ["2026-12-21", "2026-12-21"]],
+  ["22 december", ["2026-12-22", "2026-12-22"]],
+  ["23 december", ["2026-12-23", "2026-12-23"]],
+  ...[...dates].slice(1),
+]);
 const hm = minute => String(Math.floor(minute/60)).padStart(2,"0")+"."+String(minute%60).padStart(2,"0");
 
 function validEdition($) {
   const canonical=$('link[rel="canonical"]'), href=canonical.attr("href");
-  return canonical.length===1 && href && URL.parse(href,url)?.href===url &&
-    $("h1#h-OppettiderpaHogevall").length===1 &&
-    $("h2[id^='h-Oppettiderjulochnyar2026']").filter((_, node) =>
-      normal($(node).text())==="Öppettider jul och nyår 2026 (21 dec – 10 jan)").length===1;
+  const title = $("h2[id^='h-Oppettiderjulochnyar2026']");
+  if (canonical.length !== 1 || !href || URL.parse(href, url)?.href !== url ||
+      $("h1#h-OppettiderpaHogevall").length !== 1 || title.length !== 1 ||
+      title.closest("[hidden],[aria-hidden=true i],template").length) return;
+  if (normal(title.text()) === "Öppettider jul och nyår 2026 (21 dec – 10 jan)") return dates;
+  if (title.attr("id") === "h-Oppettiderjulochnyar202621decembertill10januari" &&
+      normal(title.text()) === "Öppettider jul och nyår 2026 (21 december till 10 januari)") return splitDates;
 }
 
 export function parseHogevallHolidayDiving(html,today) {
   const $=load(html);
-  if(!validEdition($)||
+  const published = validEdition($);
+  if(!published||
       normal($("h3#h-Oppettiderforhopptornet + p").text())!==
         "Hopptornet finns vid tävlingsbassängen. Hopptornet och bassängen är öppen för allmänheten på tiderna nedan."||
       $("h3#h-Hopptornet").length!==1||normal($("h3#h-Hopptornet").text())!=="Hopptornet") {
@@ -37,10 +47,10 @@ export function parseHogevallHolidayDiving(html,today) {
   }
   const rows=$("h3#h-Hopptornet + table > tbody > tr").toArray();
   const seen=new Set(), notices=[];
-  if(rows.length!==dates.size) throw new Error("Incomplete Högevall diving dates");
+  if(rows.length!==published.size) throw new Error("Incomplete Högevall diving dates");
   for(const entry of rows){
     const row=$(entry), cells=row.children("td");
-    const heading=normal(cells.first().text()), span=dates.get(heading);
+    const heading=normal(cells.first().text()), span=published.get(heading);
     if(cells.length!==2||!span||seen.has(heading)) throw new Error("Unverified Högevall diving date");
     seen.add(heading);
     const clocks=cells.eq(1).children("p").map((_,x)=>normal($(x).text())).get();

@@ -1,0 +1,190 @@
+import { danishDestinationPools } from "./danish-destination-reviews.mjs";
+import { icelandOperatorPools } from "./iceland-operator-reviews.mjs";
+import { isDeepStrictEqual } from "node:util";
+import { isNordicReviewDestination } from "./nordic-review-destination.mjs";
+import { danishPoolReviews } from "./danish-pool-reviews.mjs";
+import { norwegianPoolReviews } from "./norwegian-pool-reviews.mjs";
+import { icelandPoolReviews } from "./iceland-pool-reviews.mjs";
+
+export const nordicPoolReviews = Map.groupBy([...danishPoolReviews, ...danishDestinationPools, ...norwegianPoolReviews, ...icelandPoolReviews, ...icelandOperatorPools],
+  review => review.sectionId);
+
+function sameBasin(pool, rule) {
+  return pool.name === rule.name && pool.kind === rule.kind && pool.length === (rule.measuredLength ?? rule.length) &&
+    pool.swimLength === undefined && pool.restricted === rule.restricted && !pool.quantity;
+}
+
+function measuredPool(rule, source) {
+  const pool = { name: rule.name };
+  if (rule.measuredLength !== undefined) pool.length = rule.measuredLength;
+  for (const key of ["kind", "quantity", "width", "depth", "depthMaximum", "swimLength", "lanes", "temperature", "temperatureApproximate", "temperatureRangeApproximate", "temperatureMinimum"]) {
+    if (rule[key] !== undefined) pool[key] = structuredClone(rule[key]);
+  }
+  if (pool.lanes !== undefined) pool.lanesSource = source;
+  if (pool.temperature || pool.temperatureRangeApproximate || pool.temperatureApproximate !== undefined) pool.temperatureSource = source;
+  if (pool.temperatureMinimum !== undefined) pool.temperatureMinimumSource = source;
+  return pool;
+}
+
+// These nominal temperatures share their source with the weekly filter
+// cleaning and booking limits. Never redate independent visitor guidance.
+function recordOebroConditions(section, review, source) {
+  if (section.id !== "dk-oebro-hallen-kurbad" ||
+      source.url !== "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/oebro-hallen/kurbad" ||
+      review.digest !== "e1b3a086b61c0376ef1b163419cc4477f8f0a46a018eb004ff6c12687a560e92") return;
+  const old = "Særskilt adgang til kurbadet. Tjek billetregler og ledige tider hos operatøren.";
+  const notice = "Særskilt adgang fra 15 år. Om mandagen er spabassinet køligere end 38 °C indtil ca. kl. 16. " +
+    "Relaxbassinet kan være køligere end 33 °C tirsdag formiddag og er kun tilgængeligt i udvalgte tidsrum. Tjek tiderne før booking.";
+  const current = section.sources.visit;
+  const links = section.visit?.links;
+  if (!Array.isArray(links) || !(current
+    ? current.url === source.url && Date.parse(current.checkedAt) <= Date.parse(source.checkedAt) &&
+      isDeepStrictEqual(section.visit.notes, [notice])
+    : isDeepStrictEqual(section.visit.notes, [old]))) return;
+  section.visit.notes = [notice];
+  if (!links.some(link => link.url === source.url)) links.push({ title: "Temperaturer og adgangstider", url: source.url });
+  section.sources.visit = source;
+}
+
+// The first measured inventory is a single operator observation. Recheck
+// it as a unit so a changed depth, extra lane or renamed basin cannot
+// silently acquire the date of the former measurements.
+function recordFirstLayout(section, review, source, rechecked) {
+  const current = section.sources.poolMeasurements;
+  if (!review.pools.length || section.poolCount !== undefined ||
+      section.id !== review.sectionId || source.url !== review.url ||
+      !(Date.parse(source.checkedAt) >= Date.parse(review.checkedAt)) ||
+      !review.pools.every(rule => rule.add && rule.name) ||
+      new Set(review.pools.map(rule => rule.name)).size !== review.pools.length) return false;
+  // Vesthimmerland already lists a warm pool with its own temperature
+  // source but no dimensions. Never transfer that date to the new basins,
+  // or replace the separate warm-pool evidence when the layout is updated.
+  const prior = review.preservedTemperature;
+  const preserved = prior ? section.pools[0] : undefined;
+  if (prior) {
+    const evidence = preserved?.temperatureSource;
+    if (!evidence || evidence.url !== prior.source.url || !(Date.parse(evidence.checkedAt) >= Date.parse(prior.checkedAt)) ||
+        !isDeepStrictEqual(preserved, { ...prior.basin, temperatureSource: evidence }) ||
+        review.pools.some(pool => pool.name === preserved.name)) return false;
+  }
+  const layout = prior ? section.pools.slice(1) : section.pools;
+  if (layout.length || (prior ? !isDeepStrictEqual(current, prior.source) : current)) {
+    if (!rechecked || current?.url !== source.url ||
+        !(Date.parse(current.checkedAt) >= Date.parse(review.checkedAt)) ||
+        !(Date.parse(current.checkedAt) <= Date.parse(source.checkedAt)) ||
+        !isDeepStrictEqual(layout, review.pools.map(rule => measuredPool(rule, current)))) return false;
+  }
+  section.pools = review.pools.map(rule => measuredPool(rule, source));
+  if (preserved) section.pools.unshift(preserved);
+  section.sources.poolMeasurements = source;
+  recordOebroConditions(section, review, source);
+  return true;
+}
+
+export function recordNordicPoolReview(section, review, source, rechecked = false) {
+  if (review.inventory?.length === 0) return recordFirstLayout(section, review, source, rechecked);
+  // A new basin may be appended only to the reviewed layout. A renamed or
+  // expanded inventory needs a fresh review to avoid counting the same pool twice.
+  const current = section.sources.poolMeasurements;
+  const extend = review.inventory && section.poolCount === undefined &&
+    (!current || Date.parse(current.checkedAt) <= Date.parse(source.checkedAt)) &&
+    section.pools.length === review.inventory.length &&
+    section.pools.every((pool, n) => pool.name === review.inventory[n]);
+  const same = old => rechecked && old?.url === source.url && Date.parse(old.checkedAt) >= Date.parse(review.checkedAt) &&
+    Date.parse(old.checkedAt) <= Date.parse(source.checkedAt);
+  let changed = false;
+  // A summer heating target is not a year-round water temperature.
+  // Limit this retirement to the one unqualified, dated legacy value.
+  const seasonal = review.seasonal;
+  if (seasonal && extend && section.id === review.sectionId && source.url === review.url &&
+      Date.parse(source.checkedAt) >= Date.parse(review.checkedAt) &&
+      isDeepStrictEqual(current, seasonal.source) && isDeepStrictEqual(section.pools[seasonal.index], seasonal.basin)) {
+    delete section.pools[seasonal.index].temperature;
+    changed = true;
+  }
+  for (const rule of review.pools) {
+    const matches = section.pools.filter(pool => pool.name === rule.name);
+    if (!matches.length && rule.add && extend) {
+      // The original lap-pool and lane-count references are independent of
+      // this additional basin and its operator-published temperature.
+      const addition = { name: rule.name, kind: rule.kind };
+      matches.push(addition);
+      section.pools.push(matches[0]);
+    }
+    const [pool] = matches;
+    if (matches.length !== 1) continue;
+    // A name alone is not a measurement. Accept a different source
+    // only for the one unchanged unmeasured basin, never for a layout
+    // whose other measurements would inherit the new page's date.
+    const blank = review.measurementPlaceholder;
+    const unmeasured = blank && section.pools.length === 1 && section.poolCount === undefined &&
+      isDeepStrictEqual(current, blank) && isDeepStrictEqual(pool, { name: rule.name, kind: rule.kind });
+    if (rule.measuredLength !== undefined && pool.length === undefined &&
+        (current?.url === source.url || unmeasured) && Date.parse(current.checkedAt) <= Date.parse(source.checkedAt) &&
+        sameBasin({ ...pool, length: rule.measuredLength }, rule)) {
+      pool.length = rule.measuredLength;
+      section.sources.poolMeasurements = source;
+      changed = true;
+    }
+    if (!sameBasin(pool, rule)) continue;
+    if (rule.measuredLength !== undefined && same(current)) {
+      section.sources.poolMeasurements = source;
+      changed = true;
+    }
+    if (rule.lanes !== undefined && (pool.lanes === undefined && !pool.lanesSource ||
+        pool.lanes === rule.lanes && same(pool.lanesSource))) {
+      pool.lanes = rule.lanes;
+      pool.lanesSource = source;
+      changed = true;
+    }
+    const field = ["temperature", "temperatureApproximate", "temperatureRangeApproximate", "temperatureMinimum"].find(key => rule[key] !== undefined);
+    if (!field) continue;
+    const sourceKey = field === "temperatureMinimum" ? "temperatureMinimumSource" : "temperatureSource";
+    if (same(pool[sourceKey]) && JSON.stringify(pool[field]) === JSON.stringify(rule[field])) {
+      pool[sourceKey] = source;
+      changed = true;
+      continue;
+    }
+    // A few inventories recorded an operator's estimate or lower limit as
+    // exact. Only correct the same number on the reviewed, unproven basin.
+    const estimate = rule[field];
+    if (rule.qualifiedPrior && (field === "temperatureApproximate" || field === "temperatureMinimum") &&
+        section.id === review.sectionId &&
+        source.url === review.url && Date.parse(source.checkedAt) >= Date.parse(review.checkedAt) &&
+        Number.isFinite(estimate) && isDeepStrictEqual(pool.temperature, [estimate, estimate]) &&
+        !pool.temperatureSource && !pool.temperatureMinimumSource && pool.temperatureMinimum == null &&
+        pool.temperatureApproximate == null && !pool.temperatureRangeApproximate &&
+        (!current || Date.parse(current.checkedAt) <= Date.parse(source.checkedAt))) {
+      delete pool.temperature;
+      pool[field] = estimate;
+      pool[sourceKey] = source;
+      changed = true;
+      continue;
+    }
+    // Some original inventories carry a temperature but no per-basin
+    // evidence. Only a separate, identical, dated observation can supply it.
+    if (rule.documentedTemperature && !pool.temperatureSource && !pool.temperatureMinimumSource &&
+        isDeepStrictEqual(pool[field], rule[field]) &&
+        ["temperature", "temperatureMinimum", "temperatureApproximate", "temperatureRangeApproximate"].every(k => k === field || pool[k] == null) &&
+        (!current || Date.parse(current.checkedAt) <= Date.parse(source.checkedAt))) {
+      pool[sourceKey] = source;
+      changed = true;
+      continue;
+    }
+    if (pool.temperatureSource || pool.temperatureMinimumSource || pool.temperature ||
+        pool.temperatureApproximate !== undefined || pool.temperatureRangeApproximate || pool.temperatureMinimum !== undefined) continue;
+    pool[field] = structuredClone(rule[field]);
+    pool[sourceKey] = source;
+    changed = true;
+  }
+  return changed;
+}
+
+export function applyNordicPoolReview(market, facility, section, entry, checkedAt) {
+  let changed = false;
+  for (const review of nordicPoolReviews.get(section.id) ?? []) {
+    if (!isNordicReviewDestination(market, facility, section, entry, review, checkedAt)) continue;
+    if (recordNordicPoolReview(section, review, { url: review.url, checkedAt: review.checkedAt })) changed = true;
+  }
+  return changed;
+}

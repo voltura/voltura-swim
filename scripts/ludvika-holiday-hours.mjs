@@ -16,8 +16,8 @@ export function ludvikaChristmas($, source, today, hours, prior) {
     return empty;
   }
   const link = $('link[rel="canonical"]').attr("href");
-  const edition = lines($, $("p,span,time")).find(row => /^Sidan uppdaterades: 2026-12-(?:10|17)$/u.test(row));
-  const revised = edition === "Sidan uppdaterades: 2026-12-17";
+  const edition = lines($, $("p,span,time")).find(row => /^Sidan uppdaterades: 2026-12-(?:10|17|21)$/u.test(row));
+  const revised = edition === "Sidan uppdaterades: 2026-12-17" || edition === "Sidan uppdaterades: 2026-12-21";
   if (title.length !== 1 || normal(title.text()) !== "Sporthallen Jul & Nyår 21 december-6 januari" ||
       !link || new URL(link, source.url).href !== url || source.url !== url || !edition) throw Error("Unrecognized Ludvika holiday edition");
   const table = title.closest(".sv-text-portlet").nextAll().find("table").first();

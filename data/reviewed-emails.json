@@ -204,7 +204,7 @@
   "hogby-spa": {
     "hogby-spa": {
       "email": "bokning@hogbygard.se",
-      "source": "https://spa.hogbygard.se/kontakta-oss/"
+      "source": "https://www.hogbygard.se/kontakt"
     }
   },
   "hotel-strana-ocean-spa": {
@@ -601,6 +601,12 @@
     "tjornbro-arena-pool": {
       "email": "info@tjornbroarena.se",
       "source": "https://tjornbroarena.se/kontaktpersoner/"
+    }
+  },
+  "ulricehamns-kallbadhus": {
+    "ulricehamns-kallbadhus": {
+      "email": "info@ulricehamnskallbad.se",
+      "source": "https://ulricehamnskallbad.se/medlemskap/"
     }
   },
   "upper-house-spa": {

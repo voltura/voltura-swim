@@ -12,7 +12,7 @@ async function temporary(t) {
 
 const photo = { url: "https://pool.test/cover.jpg", publisher: "Municipality", source: "https://pool.test/" };
 const venue = (id, amenities = {}, swim = false, cover = false) => ({
-  id, sections: [{ id, amenities, hours: [{kind: swim ? "swim" : "class"}], photos: cover ? [photo] : [] }]
+  id, sections: [{ id, amenities, pools: [], hours: [{kind: swim ? "swim" : "class"}], photos: cover ? [photo] : [] }]
 });
 const known = { available: true };
 const denied = { available: false };
@@ -54,4 +54,16 @@ test("markets have independent histories and broken baselines are never silently
   await assert.rejects(publishedOutcomes([no], dir), SyntaxError);
   assert.equal(await readFile(join(dir, "published-no.json"), "utf8"), "{");
   await assert.rejects(publishedOutcomes([{ ...se, release: null }], dir), /published/u);
+});
+
+test("published coverage tracks dated courses and documented pools on the market's calendar", async t => {
+  const dir = await temporary(t);
+  const f = venue("pool", { classes: { available:true, validTo:"2026-12-30" } });
+  f.babysim = { url:"https://pool.test/courses", checkedAt:"2026-12-22T11:00Z", validTo:"2026-12-30" };
+  const catalogue = { market:"fi", facilities:[f] };
+  await publishedOutcomes([{catalogue,release:"first"}], dir, new Date("2026-12-30T21:59Z"));
+  f.sections[0].pools.push({name:"Hopptornsbassängen"});
+  const [next] = await publishedOutcomes([{catalogue,release:"second"}], dir, new Date("2026-12-30T22:00Z"));
+  assert.equal(next.filtersLost, 2);
+  assert.equal(next.filtersGained, 1);
 });

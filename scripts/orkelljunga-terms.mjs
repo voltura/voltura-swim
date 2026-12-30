@@ -56,6 +56,10 @@ function holidayRows(html, venue, source, today, exitLead) {
   const elements = $("h1,h2,h3,table").toArray().filter(node => !$(node).parents("table").length);
   const title = elements.findIndex(node => node.name === "h1" && normal($(node).text()) === "Öppettider Jul & Nyår 2026/2027");
   if (title < 0 || elements.filter(node => node.name === "h1" && normal($(node).text()) === "Öppettider Jul & Nyår 2026/2027").length !== 1) return;
+  // The gym's access-tag window is a separate heading between the
+  // public facility list and the holiday period, never pool time.
+  const gym = elements[title + 2];
+  if (gym?.name === "h1" && normal($(gym).text()) === "Träning med tagg alla dagar kl 05-24") elements.splice(title + 2, 1);
   const expected = ["Simhall/Bowling/Sol/Gym (utan tagg)", "21 dec - 9 jan"];
   if (!expected.every((text, index) => elements[title + 1 + index]?.name === "h1" &&
     normal($(elements[title + 1 + index]).text()) === text)) return;

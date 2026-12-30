@@ -1,3 +1,5 @@
+import { mariebad, previousMariebad } from "./mariebad.mjs";
+
 // The Havsvidden hot tub is
 // separately reserved with the smoke sauna, as explained in the venue's
 // visit notes. The operator's guest schedules do not establish public hours.
@@ -6,11 +8,11 @@ export const alandDecemberPages = [
   ["ax-karingsund-resort", {
     website: "https://www.karingsund.ax/aktiviteter/bastu-bad-chillax",
     url: "https://www.karingsund.ax/grupp-konferens/skol-sportgrupper/sportgrupper",
-    title: "Sportgrupper | Käringsund Resort & Conference", heading: "Sportgrupper",
+    title: "Sportgrupper | Käringsund Resort & Conference", heading: "Sportgrupper", alternateHeading: "Hitta din sport hos oss!",
     proof: { gym: "Njut av vårt eget gym som ligger i receptionsbyggnaden." },
   }],
   ["ax-mariebad", {
-    website: "https://www.mariehamn.ax/idrott-och-fritid/badhuset-mariebad",
+    website: mariebad, alternateWebsite: previousMariebad,
     url: "https://www.motion.ax/grupptraning/vattengymnastik",
     title: "Vattengymnastik | Ålands Motionsförening", heading: "Vattengymnastik",
     proof: { classes: "Vattenpilates ordnas i terapibassängen på Mariebad" },

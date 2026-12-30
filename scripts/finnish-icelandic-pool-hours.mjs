@@ -1,4 +1,5 @@
 import { load } from "cheerio";
+import { assertVisibleIcelandHoursDocument, isVisibleIcelandEvidence } from "./iceland-operating-notices.mjs";
 
 const normalized = value => value.replace(/\s+/gu, " ").trim();
 const dateIn = (source, timeZone) => new Intl.DateTimeFormat("en-CA", { timeZone }).format(new Date(source.checkedAt));
@@ -223,9 +224,78 @@ const hafnarfjordurPools = {
 export const hafnarfjordurPoolUrl = id => Object.hasOwn(hafnarfjordurPools, id) ?
   "https://hafnarfjordur.is/sundlaug/" + hafnarfjordurPools[id] + "/" : undefined;
 
-export function parseHafnarfjordurPool(html, source, id) {
+export const hafnarfjordurHolidayUrl = "https://hafnarfjordur.is/opnunartimi-sundlauganna-um-jol-og-aramot/";
+
+function hafnarfjordur2026(html, source, id, dated) {
+  const title = {
+    "is-asvallalaug": "Ásvallalaug", "is-sudurbaejarlaug": "Suðurbæjarlaug",
+    "is-sundholl-hafnarfjardar": "Sundhöll Hafnarfjarðar",
+  }[id];
+  const $ = load(html);
+  // This municipality embeds the timetable itself in an aside. Exclude
+  // only its clock icon and day/time cells from the separate competing-notice scan.
+  const scan = $.root().clone();
+  scan.find("main aside .days, main aside .days ~ .time, main aside img[alt=Opnunartími]").remove();
+  assertVisibleIcelandHoursDocument(scan.html());
+  const notice = load(assertVisibleIcelandHoursDocument(dated));
+  const scope = $("main .days").toArray();
+  const marker = scope.filter(node => normalized($(node).text()) === "Almennur opnunartími");
+  const index = scope.indexOf(marker[0]);
+  if (!title || source.url !== hafnarfjordurPoolUrl(id) || normalized($("main h1").text()) !== title ||
+      marker.length !== 1 || !scope.every(node => isVisibleIcelandEvidence($, node)) ||
+      normalized(notice("main h1").text()) !== "Opnunartími sundlauganna um jól og áramót" ||
+      notice("main table,main th,main td").toArray().some(node => !isVisibleIcelandEvidence(notice, node))) {
+    throw Error("Hafnarfjörður weekly pool or dated notice changed");
+  }
+  // The undated holiday list ahead of the regular week disagrees with
+  // the municipality's explicit 2026–27 notice. Do not mix its values
+  // into this year's six dates. January 2 is absent from the dated table.
+  const prior = scope.slice(0, index).map(node => normalized($(node).text()));
+  const labels = ["Þorláksmessa, 23. desember", "Aðfangadagur, 24. desember", "Jóladagur, 25. desember",
+    "Annar í jólum, 26. desember", "27. og 28. desember", "29. og 30. desember",
+    "Gamlársdagur, 31. desember", "Nýársdagur, 1. janúar", "2. janúar"];
+  if (prior.length && (!/^Hátíðar opnunar[t]?ími$/u.test(prior[0]) ||
+      prior.length !== 10 || !labels.every((text, i) => text === prior[i + 1]))) {
+    throw Error("Hafnarfjörður undated holiday list changed");
+  }
+  const short = id === "is-sundholl-hafnarfjardar";
+  const groups = short ? [["Mánudaga–föstudaga", 5], ["Laugardag–sunnudag", 2]] :
+    [["Mánudaga–fimmtudaga", 4], ["Föstudaga", 1], ["Laugardaga", 1], ["Sunnudaga", 1]];
+  const rows = scope.slice(index + 1);
+  if (rows.length !== groups.length) throw Error("Incomplete Hafnarfjörður week");
+  const week = groups.flatMap(([label, count], i) => {
+    const day = $(rows[i]);
+    const time = day.siblings(".time");
+    if (normalized(day.text()).replace(/\s*[-–]\s*/gu, "–") !== label ||
+        time.length !== 1 || !isVisibleIcelandEvidence($, time[0])) throw Error("Invalid Hafnarfjörður weekdays");
+    return Array(count).fill(icelandInterval(normalized(time.text())));
+  });
+  const tables = readTables(notice);
+  const datedLabels = ["Þorláksmessa Mið. 23. des.", "Aðfangadagur Fim. 24. des.", "Jóladagur Fös. 25. des.",
+    "Annar í jólum Lau. 26. des.", "Gamlársdagur Fim. 31. des.", "Nýársdagur Fös. 1. jan. 2027"];
+  if (tables.length !== 1 || tables[0].length !== 7 ||
+      tables[0][0].join("|") !== "Dagur|Ásvallalaug og Suðurbæjarlaug|Sundhöll Hafnarfjarðar") {
+    throw Error("Missing dated Hafnarfjörður holiday columns");
+  }
+  const specialHours = { url: hafnarfjordurHolidayUrl, checkedAt: source.checkedAt };
+  const exceptions = reykjavikHolidays.map(([, date], i) => {
+    const row = tables[0][i + 1];
+    if (row.length !== 3 || row[0] !== datedLabels[i]) throw Error("Unexpected Hafnarfjörður holiday or calendar year");
+    const slots = row.slice(1).map(icelandInterval);
+    return { from: date, to: date, kind: "swim", intervals: slots[short ? 1 : 0], source: specialHours };
+  });
+  if (prior.length) exceptions.push({ from: "2027-01-02", to: "2027-01-02", kind: "swim", unconfirmed: true });
+  const swim = regularHours("Almennur opnunartími", "swim", week, editionStart, "2027-01-31", source);
+  return { hours: [{ ...swim, facilityOnly: true }], exceptions, specialHours };
+}
+
+export function parseHafnarfjordurPool(html, source, id, dated) {
   const $ = load(html);
   const today = dateIn(source, "Atlantic/Reykjavik");
+  if (today >= "2026-12-30") {
+    if (today > "2027-01-31") throw Error("Hafnarfjörður timetable needs review");
+    return hafnarfjordur2026(html, source, id, dated);
+  }
   const until = "2027-01-06";
   const weekly = $("main .days").toArray().map(node =>
     [normalized($(node).text()).replace(/\s*[-–]\s*/gu, "–"), normalized($(node).siblings(".time").text())])

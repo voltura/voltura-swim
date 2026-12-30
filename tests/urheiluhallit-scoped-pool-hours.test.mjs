@@ -25,7 +25,7 @@ test("current immutable FI, five authorities, scoped dates, independent sources 
   const pi=await (await fetch(canonical+"current.v1.json")).json();
   const original=await (await fetch(canonical+"releases/"+pi.release+"/catalog.v1.json")).json();
   // The downloaded snapshot can already contain proof newer than the original fixture clock.
-  const firstTime=new Date(Math.max(Date.parse("2026-12-14T06:00:00Z"),
+  const firstTime=new Date(Math.max(Date.parse("2026-12-30T06:00:00Z"),
     ...adapters.map(e=>Date.parse(section(original,e).sources.hours.checkedAt)||0))+1000);
   const nextTime=new Date(firstTime.getTime()+60000);
   const urls=[...adapters.flatMap(e=>[e.url,hall(e)]),tariff];
@@ -63,8 +63,10 @@ test("current immutable FI, five authorities, scoped dates, independent sources 
   assert.deepEqual(windows(a,"2026-12-31"),ranges([390,990]));
   assert.deepEqual(windows(a,"2027-01-06"),ranges([780,1230]));
   assert.deepEqual(windows(a,"2027-01-07"),ranges([390,510],[750,1230]));
-  assert.equal(windows(a,"2027-01-11"),null); // swim programme unpublished from 11.1, not a copied week
-  assert.equal(windows(a,"2027-01-12"),null);
+  assert.deepEqual(windows(a,"2027-01-05"),ranges([390,690],[780,1230]));
+  assert.deepEqual(windows(a,"2027-01-11"),ranges([780,1230]));
+  assert.deepEqual(windows(a,"2027-01-12"),ranges([390,510],[780,1230]));
+  assert.equal(windows(a,"2027-02-01"),null);
   assert.match(b.admission[0].prices[0],/6,50/u);
   assert.deepEqual(windows(b,"2026-12-19"),ranges([600,1230]));
   assert.deepEqual(windows(b,"2026-12-26"),ranges([480,1230]));

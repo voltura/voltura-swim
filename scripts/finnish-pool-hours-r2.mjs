@@ -17,6 +17,7 @@
 // path. The shared module in this directory is a verbatim copy of the
 // round-1 file (same content, 2026-12-08) so this directory is
 // self-contained; do not merge two copies into scripts/.
+import { parseKotkaWinter } from "./finnish-pool-hours-kotka-tammisaari.mjs";
 import {
   editionStart, editionUntil, finHolidayDays, finWeekdaysShort, finWeekdaysLong,
   asDate, weekdayOf, assertEdition, dateIn, parseClock, parseInterval,
@@ -63,6 +64,7 @@ export function katariinaPoolUrl(id) {
 export function parseKatariinaPool(html, source, id) {
   if (!katariinaPoolUrl(id)) throw new Error(`Not a Katariina pool: ${id}`);
   assertEdition(source);
+  if (dateIn(source) >= "2026-12-30") return parseKotkaWinter(html, source, id);
   const lines = mainLines(html);
   requireText(lines, "Kassa ja ulko-ovi menevät kiinni tuntia ennen ja uintiaika päättyy 30 min ennen uimahallin sulkeutumista.", "Katariina exit rule");
   requireText(lines, "Kuntosali suljetaan 45 min ennen uimahallin sulkeutumista.", "Katariina gym cutoff");
@@ -3375,10 +3377,14 @@ export function parseLouhiPool(html, source, id) {
     "ma, ke, to ja pe klo 6-20", "ti klo 10-20", "la-su ja arkipyhinä klo 11-18.",
   ])) throw new Error("Louhi body week changed");
   const foot = lines.lastIndexOf("Aukioloajat");
-  if (foot < 0 || JSON.stringify(lines.slice(foot + 1, foot + 16)) !== JSON.stringify([
+  // The footer now restates the exact weekday-holiday hours in the
+  // main calendar. A different restatement must still stop publication.
+  const restated = lines[foot + 6] === "Arkipyhinä klo 11-18";
+  if (foot < 0 || JSON.stringify(lines.slice(foot + 1, foot + (restated ? 17 : 16))) !== JSON.stringify([
     "Ma, ke, to, pe klo 6–20", "Ti klo 10–20", "La–su klo 11–18",
     "Lipun myynti päättyy 1 h ennen Louhen sulkeutumista.",
     "Altaat sulkeutuvat 30 min ennen Louhen sulkeutumista.",
+    ...(restated ? ["Arkipyhinä klo 11-18"] : []),
     "Louhi sulkeutuu klo 18 seuraavina päivinä:",
     "Uudenvuoden aattona", "Juhannusaaton aattona", "Jouluaaton aattona",
     "Suljettu:", "Juhannusaattona", "Juhannuspäivänä", "Jouluaattona",

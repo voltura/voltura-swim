@@ -128,6 +128,7 @@ function refreshRegionalGuide() {
   regionRoutes = alternativeRegionRoutes(activeMarket);
   restoreRegionalLink();
   filters.county = currentRegion(filters.county) ?? "";
+  refreshDirectoryPicker();
   syncPageLinks();
   render();
 }
@@ -1224,7 +1225,8 @@ function updateDetail() {
     const control = [...main.querySelectorAll<HTMLElement>("a, button, summary, select")].find(item => detailControlKey(item) === focus);
     const next = control?.matches('[data-rating="remove"][hidden]')
       ? main.querySelector<HTMLElement>(".rating-star") : control;
-    const fallback = focused instanceof HTMLElement && focused.dataset.photoKey ? photoReturnControl(focused) : undefined;
+    const fallback = focused instanceof HTMLElement && focused.dataset.photoKey ? photoReturnControl(focused)
+      : focused instanceof HTMLElement && focused.dataset.tab ? main.querySelector<HTMLElement>('.detail-tabs [aria-pressed="true"]') : undefined;
     (next ?? fallback)?.focus({ preventScroll: true });
   }
   scrollTo(0, before);
@@ -2165,19 +2167,23 @@ function showLanguagePicker(trigger: HTMLElement) {
   restoreFocus = trigger;
 }
 
-function showDirectoryPicker(key: DirectoryPicker, trigger: HTMLElement) {
+function directoryPickerOptions(key: DirectoryPicker) {
   const options = key === "operator"
     ? [...new Set(catalogue?.facilities.map(facility => facility.operator).filter(Boolean))].map(name => ({ code: name, name }))
     : key === "county" ? [...counties] : municipalities.filter(({ code }) => (!filters.county || countyForMunicipality(code) === filters.county));
   options.sort((a, b) => a.name.localeCompare(b.name, marketInfo.language));
-  const { all, search } = directoryPickerWords[key];
-  const choices = [{ code: "", name: t(all) }, ...options].map(({ code, name }) => {
+  return [{ code: "", name: t(directoryPickerWords[key].all) }, ...options].map(({ code, name }) => {
     const prefix = !code ? "" : key === "operator" ? operatorLogo(name, true, true)
       : activeMarket === "se" ? `<img class="picker-arm" src="${base}arms/${code}.png" width="26" height="30" loading="lazy" decoding="async" alt="">` : "";
     const selected = code === filters[key];
     return `<li data-picker-name="${e(code ? foldSearchText(key === "municipality" ? name + " " + municipalityAlias(code) : name) : "")}"><button type="button" data-action="choose-directory-option" data-picker="${key}" data-value="${e(code)}"${selected ? ' aria-current="true"' : ""}>
       ${prefix}<span>${e(name)}</span>${selected ? icon("check", 18) : ""}</button></li>`;
   }).join("");
+}
+
+function showDirectoryPicker(key: DirectoryPicker, trigger: HTMLElement) {
+  const { search } = directoryPickerWords[key];
+  const choices = directoryPickerOptions(key);
   modalContent("directory-picker", t(key), `<div class="search directory-picker-search">${icon("search", 25)}
     <input type="search" id="directory-picker-query" autocomplete="off" autocapitalize="off" aria-controls="directory-picker-choices" placeholder="${tHtml(search)}" aria-label="${tHtml(search)}">
     <button type="button" class="icon-button search-clear" data-action="clear-picker-search" aria-label="${tHtml("clearSearch")}" hidden>${icon("close", 19)}</button>
@@ -2187,10 +2193,29 @@ function showDirectoryPicker(key: DirectoryPicker, trigger: HTMLElement) {
   dialog.querySelector<HTMLInputElement>("#directory-picker-query")?.focus({ preventScroll: true });
 }
 
-function filterDirectoryPicker(query: string) {
-  const terms = foldSearchText(query).split(/\s+/u).filter(Boolean);
-  let matches = 0;
+function refreshDirectoryPicker() {
+  if (modal !== "directory-picker" || !dialog.open) return;
   const list = dialog.querySelector<HTMLElement>("#directory-picker-choices")!;
+  const key = list.querySelector<HTMLElement>("[data-picker]")!.dataset.picker as DirectoryPicker;
+  const input = dialog.querySelector<HTMLInputElement>("#directory-picker-query")!;
+  const value = list.contains(document.activeElement) ? (document.activeElement as HTMLElement).dataset.value : undefined;
+  const top = list.scrollTop;
+  list.innerHTML = directoryPickerOptions(key);
+  filterDirectoryPicker(input.value);
+  list.scrollTop = top;
+  if (value !== undefined) {
+    const option = [...list.querySelectorAll<HTMLButtonElement>("li:not([hidden]) button")].find(button => button.dataset.value === value);
+    (option ?? input).focus({ preventScroll: true });
+  }
+}
+
+function filterDirectoryPicker(query: string) {
+  const list = dialog.querySelector<HTMLElement>("#directory-picker-choices")!;
+  const text = foldSearchText(query).trim().replace(/\s+/gu, " ");
+  const suffix = list.querySelector('[data-picker="municipality"]') &&
+    foldSearchText(marketInfo.municipality).split(" / ").find(name => text.endsWith(" " + name));
+  const terms = (suffix ? text.slice(0, -suffix.length - 1) : text).split(" ").filter(Boolean);
+  let matches = 0;
   for (const item of list.querySelectorAll<HTMLElement>("[data-picker-name]")) {
     const name = item.dataset.pickerName ?? "";
     item.hidden = !terms.every(term => name.includes(term));
@@ -2319,20 +2344,45 @@ function setDirectionsMode(mode: TravelMode) {
   }
 }
 
-function showDirections(venue: Facility, area?: string) {
+function directionOptions(venue: Facility, area?: string) {
   const areas = area ? venue.sections.filter(section => section.id === area) : venue.sections;
   const destinations = directionDestinations(areas);
+  return destinations.map(({ sections, location, address }) => {
+    const label = destinations.length === 1 && !area ? venue.name : sections.map(section => localizedPoolLabel(section.name, locale).text).join(" / ");
+    return `<section data-destination="${e(sections[0].id)}"><h3>${e(label)}</h3>
+      ${address ? `<p>${e(address)}</p>` : ""}
+      <div class="direction-providers">
+        <a class="button" data-provider="apple" href="${href(directions("apple", location, address, venue.municipality))}" target="_blank" rel="noopener"><img src="${e(appleMapsIcon)}" width="22" height="22" alt="">Apple Maps</a>
+        <a class="button" data-provider="google" href="${href(directions("google", location, address, venue.municipality))}" target="_blank" rel="noopener"><img src="${e(googleMapsIcon)}" width="22" height="22" alt="">Google Maps</a>
+      </div></section>`;
+  }).join("");
+}
+
+function showDirections(venue: Facility, area?: string) {
   modalContent("directions", t("directions"), `<label class="direction-mode">${tHtml("travelMode")}<select class="select-preview" name="travel-mode"><button><selectedcontent></selectedcontent></button>${travelModeOptions(settings.travelMode)}</select></label>
-    <div class="directions-options">${destinations.map(({ sections, location, address }) => {
-      const label = destinations.length === 1 && !area ? venue.name : sections.map(section => localizedPoolLabel(section.name, locale).text).join(" / ");
-      return `<section><h3>${e(label)}</h3>
-        ${address ? `<p>${e(address)}</p>` : ""}
-        <div class="direction-providers">
-          <a class="button" data-provider="apple" href="${href(directions("apple", location, address, venue.municipality))}" target="_blank" rel="noopener"><img src="${e(appleMapsIcon)}" width="22" height="22" alt="">Apple Maps</a>
-          <a class="button" data-provider="google" href="${href(directions("google", location, address, venue.municipality))}" target="_blank" rel="noopener"><img src="${e(googleMapsIcon)}" width="22" height="22" alt="">Google Maps</a>
-        </div></section>`;
-    }).join("")}</div>`);
+    <div class="directions-options" data-venue="${e(venue.id)}" data-area="${e(area)}">${directionOptions(venue, area)}</div>`);
   if (settings.travelMode) setDirectionsMode(settings.travelMode);
+}
+
+function refreshDirections() {
+  if (modal !== "directions" || !dialog.open) return;
+  const options = dialog.querySelector<HTMLElement>(".directions-options")!;
+  const venue = catalogue?.facilities.find(entry => entry.id === options.dataset.venue);
+  const links = venue && directionOptions(venue, options.dataset.area || undefined);
+  if (!links) {
+    dialog.close();
+    return;
+  }
+  const link = options.querySelector<HTMLAnchorElement>("a:focus");
+  const destination = link?.closest<HTMLElement>("[data-destination]")?.dataset.destination;
+  options.innerHTML = links;
+  const mode = dialog.querySelector<HTMLSelectElement>('[name="travel-mode"]')!;
+  setDirectionsMode(parseTravelMode(mode.value));
+  if (link) {
+    const replacement = [...options.querySelectorAll<HTMLAnchorElement>("a")].find(candidate =>
+      candidate.dataset.provider === link.dataset.provider && candidate.closest<HTMLElement>("[data-destination]")?.dataset.destination === destination);
+    (replacement ?? mode).focus({ preventScroll: true });
+  }
 }
 
 function photoReturnControl(opener: HTMLElement) {
@@ -2392,9 +2442,11 @@ function renderPhoto(index: number, previous?: Photo) {
   const license = dialog.querySelector<HTMLAnchorElement>(".photo-license")!;
   const original = dialog.querySelector<HTMLAnchorElement>(".photo-original")!;
   const nav = dialog.querySelector<HTMLElement>(".photo-nav")!;
-  if (items.length < 2 && nav.contains(document.activeElement)) {
+  const fullscreen = dialog.classList.contains("photo-fullscreen");
+  const hidesLinks = fullscreen && !item.license && dialog.querySelector(".photo-links")?.contains(document.activeElement);
+  if (hidesLinks || items.length < 2 && nav.contains(document.activeElement)) {
     dialog.querySelector<HTMLButtonElement>('[data-action="photo-fullscreen"]')?.focus({ preventScroll: true });
-  }
+  } else if (!item.license && document.activeElement === license) credit.focus({ preventScroll: true });
   nav.hidden = items.length < 2;
   if (item.url !== previous?.url || item.preview !== previous.preview) {
     image.hidden = false;
@@ -3335,6 +3387,15 @@ dialog.addEventListener("close", () => {
     const key = restoreFocus?.dataset.picker;
     restoreFocus = root.querySelector<HTMLElement>(`[data-action="directory-picker"][data-picker="${key}"]`);
   }
+  if (modal === "privacy" && !restoreFocus?.isConnected) {
+    restoreFocus = root.querySelector<HTMLElement>('footer [data-action="privacy"]');
+  }
+  if (modal === "directions" && restoreFocus && !restoreFocus.isConnected) {
+    const { directions, area } = restoreFocus.dataset;
+    restoreFocus = [...root.querySelectorAll<HTMLElement>("[data-directions]")].find(button =>
+      button.dataset.directions === directions && button.dataset.area === area)
+      ?? root.querySelector<HTMLElement>(".detail-links .directions:enabled, .detail-tools .back, #result-count");
+  }
   if (modal === "language" && !restoreFocus?.isConnected) {
     restoreFocus = root.querySelector<HTMLElement>('[data-action="language"]');
   }
@@ -3481,7 +3542,14 @@ function refreshConnectionState() {
   } else render();
 }
 window.addEventListener("hashchange", syncFooterLanguage);
-window.addEventListener("online", () => { failedThumbnails.clear(); refreshConnectionState(); void loadCatalogue(false); });
+window.addEventListener("online", () => {
+  failedThumbnails.clear();
+  // An unchanged catalogue would otherwise leave failed photos hidden on this tab.
+  if (detailTab === "photos" && root.querySelector(".photo-grid img[hidden]")) lastDetailMarkup = "";
+  refreshConnectionState();
+  if (modal === "photo" && dialog.querySelector(".photo-stage img[hidden]")) renderPhoto(activePhoto);
+  void loadCatalogue(false);
+});
 window.addEventListener("offline", refreshConnectionState);
 window.addEventListener("beforeinstallprompt", event => { event.preventDefault(); setInstallEvent(event as InstallEvent); });
 window.addEventListener("appinstalled", () => {
@@ -3556,7 +3624,11 @@ async function loadCatalogue(showBusy = true, initial?: InitialCatalogue) {
     catalogue = data;
     retryCount = 0;
     void loadSourceCopy();
-    if (changed) thumbnails = facilityThumbnails(data.facilities);
+    if (changed) {
+      thumbnails = facilityThumbnails(data.facilities);
+      refreshDirections();
+      refreshDirectoryPicker();
+    }
     fetchFailed = false;
     if (first) renderCatalogueState();
     else if (changed) {

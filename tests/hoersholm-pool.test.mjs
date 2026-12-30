@@ -38,7 +38,9 @@ const pages = new Map([
 ]);
 
 test("Hørsholm refresh uses the hall's official hours and filter evidence", async () => {
-  const refreshed = await refreshNordicCatalogue(snapshot, { now,
+  const input = structuredClone(snapshot);
+  delete input.facilities[0].sections[0].amenities.divingTower;
+  const refreshed = await refreshNordicCatalogue(input, { now,
     fetchImpl: async url => new Response(pages.get(url), { status: pages.has(url) ? 200 : 404 }),
     report: assert.fail,
   });
@@ -56,7 +58,8 @@ test("Hørsholm refresh uses the hall's official hours and filter evidence", asy
   assert.deepEqual(section.pools.filter(pool => pool.kind === "lap").map(pool => pool.length), [25, 50]);
   assert.equal(section.pools.find(pool => pool.name === "Babybassin").temperature[0], 33);
   assert.match(section.visit.notes.join(" "), /hverdage.*8\.50/u);
-  for (const key of ["sauna", "cafe", "classes", "divingTower"]) assert.equal(section.amenities[key].available, true);
+  for (const key of ["sauna", "cafe", "classes"]) assert.equal(section.amenities[key].available, true);
+  assert.equal(section.amenities.divingTower, undefined);
   assert.equal(section.amenities.babysim?.available, undefined);
 });
 

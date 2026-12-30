@@ -1,0 +1,760 @@
+Number,Record,Venue or example,Field,Correction or issue,Implementation or check
+3063,a06a605aa4d634ee48de7c03,fi-bomba-spa,visitor,Bomba Spa · Missing visitor guidance,scripts/fi-december-review.mjs
+3064,8c042b3f5d12e65df03af0c2,fi-euran-uimahalli,visitor,Euran uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3065,53c6a88bdc22219ec5017610,fi-fontanella-kylpyla,visitor,Fontanella kylpylä · Missing visitor guidance,scripts/fi-december-review.mjs
+3066,881cfc41a7c699179d63fbbb,fi-harjavallan-uimahalli,visitor,Harjavallan uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3067,ced19a415b563f10821c1d81,fi-harman-kylpyla,visitor,Härmän kylpylä · Missing visitor guidance,scripts/fi-december-review.mjs
+3068,597e1fed4b9e1f48ceafa2cf,fi-heinolan-uimahalli,visitor,Heinolan uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3069,aec347d5af7b2fd85eea620e,fi-hollolan-uimahalli,visitor,Hollolan uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3070,b82dbfb0f2b68b8dcc60c463,fi-huittisten-uimahalli,visitor,Huittisten uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3071,9b65b3384df83d8aab0f81bb,fi-hyvinkaan-sveitsin-uimala,visitor,Hyvinkään Sveitsin uimala · Missing visitor guidance,scripts/fi-december-review.mjs
+3072,c3ca57415c41563a7925187e,fi-imatran-kylpyla,visitor,Imatran Kylpylä · Missing visitor guidance,scripts/fi-december-review.mjs
+3073,db5484d146d6b51033dd6f72,fi-jamsan-uimahalli-koskikara,visitor,Jämsän uimahalli Koskikara · Missing visitor guidance,scripts/fi-december-review.mjs
+3074,b2f179a4886836bc31267f34,fi-kangasalan-uimahalli-kuohu,visitor,Kangasalan uimahalli Kuohu · Missing visitor guidance,scripts/fi-december-review.mjs
+3075,3d3a3322d69c97a6e4683bb9,fi-kemin-uimahalli,visitor,Kemin uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3076,13199aae00d0b105a533aaff,fi-keravan-uimahalli,visitor,Keravan uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3077,362141d2030c7220ba243e16,fi-keravan-uimahalli,visitor,Keravan maauimala · Missing visitor guidance,scripts/fi-december-review.mjs
+3078,831659456dde48e85175c1f4,fi-kirkkonummen-uimahalli,visitor,Kirkkonummen uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3079,64550a82b96f2a6837bd3650,fi-kitinvaparin-uimahalli,visitor,KitinVaparin uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3080,f34e4e9bdb01bdea049a8a65,fi-kotkan-uimala-katariina,visitor,Kotkan uimala Katariina · Missing visitor guidance,scripts/fi-december-review.mjs
+3081,f23c03ba7432f3bdce28dcd0,fi-espoonlahden-uimahalli,visitor,Espoonlahden uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3082,28b44c03ec5d9580ab0705e5,fi-forever-toolo-uima-allas,visitor,Forever Töölö / Uima-allas · Missing visitor guidance,scripts/fi-december-review.mjs
+3083,c1d0bd6a38ca076c354ca04d,fi-helsingin-suomalaisen-yhteiskoulun-uimahalli,visitor,Helsingin Suomalaisen Yhteiskoulun uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3084,bab4be9a9835d995fb325e3e,fi-hotelli-lahteen-kylpyla,visitor,Hotelli Lähteen kylpylä · Missing visitor guidance,scripts/fi-december-review.mjs
+3085,9d48cd6a19858d84752d9178,fi-hyvinvointikeskus-onnin-uima-allas,visitor,Hyvinvointikeskus Onnin uima-allas · Missing visitor guidance,scripts/fi-december-review.mjs
+3086,62ba67fba2112cfc50343bd9,fi-jarvisydamen-jarvikylpyla,visitor,Järvisydämen Järvikylpylä · Missing visitor guidance,scripts/fi-december-review.mjs
+3087,c8361f3051cdd221804737c9,fi-kaarinan-uimahalli,visitor,Kaarinan uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3088,c1e879945348b9c6866f5738,fi-keski-espoon-uimahalli,visitor,Keski-Espoon uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3089,69881b2184a08e91ff0e8848,fi-keurusselan-kylpyla,visitor,Keurusselän kylpylä · Missing visitor guidance,scripts/fi-december-review.mjs
+3090,ce5a37db2aaa5726c19c563b,fi-kokemaen-uimahalli,visitor,Kokemäen uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3091,27abf56388fb5a48f50cd1d8,fi-koli-relax-spa,visitor,Koli Relax Spa · Missing visitor guidance,scripts/fi-december-review.mjs
+3092,192399391503a80eb951d693,fi-kruunupuiston-kylpyla,visitor,Kruunupuiston kylpylä · Missing visitor guidance,scripts/fi-december-review.mjs
+3093,c9032d1ff7a2e3cd21ff3fe1,fi-kumpeli-spa,visitor,Kumpeli Spa · Missing visitor guidance,scripts/fi-december-review.mjs
+3094,5b3a3ac762b42e5c312cd98f,fi-kunnonlahde-uimahalli,visitor,Kunnonlähde uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3095,a0124ec455836e9fbd1a59bd,fi-kuntolaakson-uimahalli,visitor,Kuntolaakson uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3096,07342338d463dfca18383914,fi-kuortaneen-uintikeskus-oy,visitor,Kuortaneen Uintikeskus Oy · Missing visitor guidance,scripts/fi-december-review.mjs
+3097,f50b706092468042ab6744ef,fi-kylpyla-sanifani,visitor,Kylpylä SaniFani · Missing visitor guidance,scripts/fi-december-review.mjs
+3098,d2babccab150deaab621fc41,fi-kylpyla-vesileppis,visitor,Kylpylä Vesileppis · Missing visitor guidance,scripts/fi-december-review.mjs
+3099,b3746513b1ba1a85af670fea,fi-kylpylahotelli-kunnonpaikka,visitor,Kylpylähotelli Kunnonpaikka · Missing visitor guidance,scripts/fi-december-review.mjs
+3100,8d92a6a9f5169cb706c3f319,fi-kylpylahotelli-rauhalahti,visitor,Kylpylähotelli Rauhalahti · Missing visitor guidance,scripts/fi-december-review.mjs
+3101,a2213a00c50ca76c5eed0346,fi-laihian-uimahalli,visitor,Laihian uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3102,0d29c3b043ac0b372e297c94,fi-leppavaaran-uimahalli,visitor,Leppävaaran uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3103,00296ffabb78c5aabca9dea5,fi-matinkylan-uimahalli,visitor,Matinkylän uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3104,5690178fd217945c6aa3db37,fi-leivonmaen-uimahalli,visitor,Leivonmäen uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3105,180daebce34f0f6c047e8b1b,fi-linnanmaan-uimahalli,visitor,Linnanmaan uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3106,c8f07273dbb0a3157006061a,fi-liperin-uimahalli-liprakka,visitor,Liperin uimahalli Liprakka · Missing visitor guidance,scripts/fi-december-review.mjs
+3107,adb6741e4c01fbcd210a298f,fi-lohja-spa,visitor,Lohja Spa · Missing visitor guidance,scripts/fi-december-review.mjs
+3108,615278ac2c4c69b414963a63,fi-loimaan-virkistysuimala-vesihovi,visitor,Loimaan virkistysuimala Vesihovi · Missing visitor guidance,scripts/fi-december-review.mjs
+3109,8cfe2f31e39651b7d87bbe55,fi-martinlaakson-uimahalli,visitor,Martinlaakson uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3110,45159889cab42239249ee2b7,fi-meri-porin-uimahalli,visitor,Meri-Porin uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3111,600bc3c514bddced6c06e566,fi-mustasaaren-uimahalli,visitor,Mustasaaren uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3112,58bc2ad33a5cd2794051abc6,fi-myyrmaen-uimahalli,visitor,Myyrmäen uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3113,89543d0d6dccecf4039569ed,fi-naantalin-kylpyla,visitor,Naantalin kylpylä · Missing visitor guidance,scripts/fi-december-review.mjs
+3114,41f62c951dbec5a8fe0dedcd,fi-nivalan-uimahalli-uikko,visitor,Nivalan uimahalli Uikko · Missing visitor guidance,scripts/fi-december-review.mjs
+3115,f2ac661b207008fdf5ad92b4,fi-norrvallan-uimahalli,visitor,Norrvallan uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3116,6e1d4094b0d703be17781615,fi-olarin-uimahalli,visitor,Olarin uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3117,1d3b3afcb0369137178dd0f2,fi-outokummun-uimahalli,visitor,Outokummun uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3118,25b4a99457f69590315ccf0a,fi-pajulahden-uimahalli,visitor,Pajulahden uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3119,fb66df14256fd2165b26812e,fi-peurungan-kylpyla,visitor,Peurungan kylpylä · Missing visitor guidance,scripts/fi-december-review.mjs
+3120,bd039b44cc550ff19a1dc5d2,fi-pieksamaen-uimahalli,visitor,Pieksämäen uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3121,05f1c9e5a139fe90ec32dcfd,fi-porin-keskustan-uimahalli,visitor,Porin keskustan uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3122,c81ee327835c1224f786670f,fi-pyynikin-uimahalli,visitor,Pyynikin uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3123,510ec2bf5c9ebd256becf15e,fi-rajamaen-uimahalli,visitor,Rajamäen uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3124,028fec15ddb91c31bae77c89,fi-rauman-uimahalli,visitor,Rauman uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3125,3d7f41ea840627e7a26d56f7,fi-regatta-spa,visitor,Regatta Spa · Missing visitor guidance,scripts/fi-december-review.mjs
+3126,d8b5266fe7f6003d31330f78,fi-ruissalon-kylpyla,visitor,Ruissalon kylpylä · Missing visitor guidance,scripts/fi-december-review.mjs
+3127,094a910d4221d0699f8ae1db,fi-saaristokylpyla-kasnas,visitor,Saaristokylpylä Kasnäs · Missing visitor guidance,scripts/fi-december-review.mjs
+3128,74912b5fcb6c5e77e8515742,fi-salon-uimahalli,visitor,Salon uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3129,c865be1981d7599958b40178,fi-santasportin-kylpyla,visitor,Santasportin kylpylä · Missing visitor guidance,scripts/fi-december-review.mjs
+3130,714d975078c71b9be1552e1e,fi-saukko-iisalmen-uimahalli,visitor,Saukko Iisalmen uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3131,dbe5dcffd84aaf11a5545050,fi-savitaipaleen-uimahalli,visitor,Savitaipaleen uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3132,4091cbaf10c9824b01d3d329,fi-seinajoen-uimahalli,visitor,Seinäjoen uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3133,9cd10c004c92cd4172c5c767,fi-siuntion-uimahalli,visitor,Siuntion uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3134,3a2c7f2fa6d7d625dd5b1fed,fi-someron-uimahalli-loiske,visitor,Someron uimahalli Loiske · Missing visitor guidance,scripts/fi-december-review.mjs
+3135,1cc8bdaeec9b087d92e84bd7,fi-suonenjoen-uimahalli,visitor,Suonenjoen uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3136,8818a31033fecf66bd2099c6,fi-sysman-uimahalli,visitor,Sysmän uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3137,1cf5f1a1f84b9b6f0968e07b,fi-tahko-spa,visitor,Tahko Spa · Missing visitor guidance,scripts/fi-december-review.mjs
+3138,11af944ba2233d781bba85b9,fi-tammisaaren-uimahalli,visitor,Tammisaaren uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3139,3f60baaab7180eecf7f0ffa5,fi-tampereen-uintikeskus,visitor,Tampereen uintikeskus · Missing visitor guidance,scripts/fi-december-review.mjs
+3140,1ccc9744ce6f918f6c85a74d,fi-tikkurilan-uimahalli,visitor,Tikkurilan uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3141,f0ede46073ea36cc7c028c1a,fi-tornion-uimahalli-kylpyla,visitor,Tornion uimahalli-kylpylä · Missing visitor guidance,scripts/fi-december-review.mjs
+3142,367dd01c587c8a8b71163e43,fi-tropiclandia,visitor,Tropiclandia · Missing visitor guidance,scripts/fi-december-review.mjs
+3143,fd58026e79ee618719ad3d9d,fi-tuusulan-uimahalli,visitor,Tuusulan uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3144,8e0061342428abbf105bf92b,fi-uimahalli-lahde,visitor,Uimahalli Lähde · Missing visitor guidance,scripts/fi-december-review.mjs
+3145,b7983e98553c12f38e3e18ee,fi-uintikeskus-vesiveijari,visitor,Uintikeskus VesiVeijari · Missing visitor guidance,scripts/fi-december-review.mjs
+3146,5a458dba0916342f135ce44e,fi-utsjoen-uimahalli,visitor,Utsjoen uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3147,f2a01e972f89773c931bc280,fi-ametistikylpyla,visitor,Ametistikylpylä · Missing visitor guidance,scripts/fi-december-review.mjs
+3148,059e7dab4ffa2a2452d3839b,fi-fressi-clubhouse-uima-allas,visitor,Fressi Clubhouse / Uima-allas · Missing visitor guidance,scripts/fi-december-review.mjs
+3149,b8e80d501ea3b5d1ddf5a434,fi-haikon-kylpyla,visitor,Haikon kylpylä · Missing visitor guidance,scripts/fi-december-review.mjs
+3150,42fd69ed79318ee0679253b7,fi-kylpyla-scandic-laajavuori,visitor,Kylpylä Scandic Laajavuori · Missing visitor guidance,scripts/fi-december-review.mjs
+3151,9aa1b88c8fb5b9a5ded90482,fi-lapland-hotels-saagan-kylpyla,visitor,Lapland Hotels Saagan kylpylä · Missing visitor guidance,scripts/fi-december-review.mjs
+3152,d3b61bb402bf90f2d16bc9fb,fi-lauttasaaren-uimahalli-lauttasaaren-yhteiskoulu,visitor,Lauttasaaren uimahalli (Lauttasaaren yhteiskoulu) · Missing visitor guidance,scripts/fi-december-review.mjs
+3153,39a69fea89b2229040759983,fi-nokian-kylpylahotelli-eden,visitor,Nokian kylpylähotelli Eden · Missing visitor guidance,scripts/fi-december-review.mjs
+3154,970f98d5880785fe233b3070,fi-runnin-kylpyla,visitor,Runnin kylpylä · Missing visitor guidance,scripts/fi-december-review.mjs
+3155,1e086fa8542b34a0cc915c91,fi-scandic-aulangon-kylpyla,visitor,Scandic Aulangon kylpylä · Missing visitor guidance,scripts/fi-december-review.mjs
+3156,f42aeeaf7e5e494c49159787,fi-tanhuvaara-sport-spa,visitor,Tanhuvaara Sport Spa · Missing visitor guidance,scripts/fi-december-review.mjs
+3157,fe5bcc362dfe10b6dcbec8a3,fi-vaasan-uimahalli,visitor,Vaasan uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3158,64779cd0778718d41164e467,fi-vapaa-aikakeskus-rysan-uimahalli,visitor,Vapaa-aikakeskus Rysän uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3159,85ff3007fb07c174fdca39c8,fi-varkauden-uimahalli-ilopisara,visitor,Varkauden uimahalli Ilopisara · Missing visitor guidance,scripts/fi-december-review.mjs
+3160,ab985cee8377415d875e62a1,fi-vesiliikuntakeskus-sampola,visitor,Vesiliikuntakeskus Sampola · Missing visitor guidance,scripts/fi-december-review.mjs
+3161,7579b085d6c1d9d4ca0aaa64,fi-vesimaailma-louhi,visitor,Vesimaailma Louhi · Missing visitor guidance,scripts/fi-december-review.mjs
+3162,1fa3f7103cc0250fedde3363,fi-vesipuisto-serena,visitor,Vesipuisto Serena · Missing visitor guidance,scripts/fi-december-review.mjs
+3163,7c629667663d82052ab3ee0e,fi-vierumaen-uimahalli,visitor,Vierumäen uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3164,fcb2f787160b800c3de9b470,fi-viihdeuimala-rantakeidas,visitor,Viihdeuimala Rantakeidas · Missing visitor guidance,scripts/fi-december-review.mjs
+3165,b1c93a25cb0fd227f3fc1fe6,fi-virkistyskylpyla-kiannon-kuohut,visitor,Virkistyskylpylä Kiannon Kuohut · Missing visitor guidance,scripts/fi-december-review.mjs
+3166,9a24fbcbd763e79345d26f78,fi-virkistysuimala-neidonkeidas,visitor,Virkistysuimala Neidonkeidas · Missing visitor guidance,scripts/fi-december-review.mjs
+3167,53c37ae882dfe8144abb2d92,fi-ylivieskan-liikuntakeskuksen-uimahalli,visitor,Ylivieskan Liikuntakeskuksen uimahalli · Missing visitor guidance,scripts/fi-december-review.mjs
+3168,a8a0cd7cc78398e283b3c0f0,fi-tervanokan-sauna,visitor,Tervanokan sauna · Missing visitor guidance,scripts/fi-december-review.mjs
+3169,fi-alavuden-uimahalli-address,fi-alavuden-uimahalli,address,Alavuden uimahalli · Incorrect or incomplete visitor address,scripts/fi-december-review.mjs
+3170,fi-allas-pool-address,fi-allas-pool,address,Allas Pool · Incorrect or incomplete visitor address,scripts/fi-december-review.mjs
+3171,fi-ivalon-uimahalli-address,fi-ivalon-uimahalli,address,Ivalon uimahalli · Incorrect or incomplete visitor address,scripts/fi-december-review.mjs
+3172,fi-jalasjarven-uimahalli-address,fi-jalasjarven-uimahalli,address,Jalasjärven uimahalli · Incorrect or incomplete visitor address,scripts/fi-december-review.mjs
+3173,fi-jatkankampan-savusauna-address,fi-jatkankampan-savusauna,address,Jätkänkämpän savusauna · Incorrect or incomplete visitor address,scripts/fi-december-review.mjs
+3174,fi-keinonkankaan-maauimala-address,fi-keinonkankaan-maauimala,address,Keinonkankaan maauimala · Incorrect or incomplete visitor address,scripts/fi-december-review.mjs
+3175,fi-kokemaen-uimahalli-address,fi-kokemaen-uimahalli,address,Kokemäen uimahalli · Incorrect or incomplete visitor address,scripts/fi-december-review.mjs
+3176,fi-lainesauna-address,fi-lainesauna,address,Lainesauna · Incorrect or incomplete visitor address,scripts/fi-december-review.mjs
+3177,fi-lauteet-hameenlinna-address,fi-lauteet-hameenlinna,address,Lauteet Hämeenlinna · Incorrect or incomplete visitor address,scripts/fi-december-review.mjs
+3178,fi-loyly-helsinki-address,fi-loyly-helsinki,address,Löyly · Incorrect or incomplete visitor address,scripts/fi-december-review.mjs
+3179,fi-luoto-kuopio-address,fi-luoto-kuopio,address,Luoto Kuopio · Incorrect or incomplete visitor address,scripts/fi-december-review.mjs
+3180,fi-mantan-uimahalli-address,fi-mantan-uimahalli,address,Mäntän uimahalli · Incorrect or incomplete visitor address,scripts/fi-december-review.mjs
+3181,fi-niemenkylan-maauimala-address,fi-niemenkylan-maauimala,address,Niemenkylän maauimala · Incorrect or incomplete visitor address,scripts/fi-december-review.mjs
+3182,fi-nivalan-uimahalli-uikko-address,fi-nivalan-uimahalli-uikko,address,Nivalan uimahalli Uikko · Incorrect or incomplete visitor address,scripts/fi-december-review.mjs
+3183,fi-olosauna-address,fi-olosauna,address,Olosauna · Incorrect or incomplete visitor address,scripts/fi-december-review.mjs
+3184,fi-oulun-saunalautta-hehku-address,fi-oulun-saunalautta-hehku,address,Oulun Saunalautta Hehku · Incorrect or incomplete visitor address,scripts/fi-december-review.mjs
+3185,fi-rauman-maauimala-makis-address,fi-rauman-maauimala-makis,address,Rauman maauimala Makis · Incorrect or incomplete visitor address,scripts/fi-december-review.mjs
+3186,fi-tuusulan-uimahalli-address,fi-tuusulan-uimahalli,address,Tuusulan uimahalli · Incorrect or incomplete visitor address,scripts/fi-december-review.mjs
+3187,fi-ouluntullin-avantosaunat-address,fi-ouluntullin-avantosaunat,address,Ouluntullin Avantosaunat · Incorrect or incomplete visitor address,scripts/fi-december-review.mjs
+3188,fi-kylpylanrannan-sauna-heinola-address,fi-kylpylanrannan-sauna-heinola,address,Kylpylänrannan sauna · Incorrect or incomplete visitor address,scripts/fi-december-review.mjs
+3189,fi-tupaswillan-savusauna-laukaa-address,fi-tupaswillan-savusauna-laukaa,address,Tupaswillan savusauna · Incorrect or incomplete visitor address,scripts/fi-december-review.mjs
+3190,fi-valkjarven-talviuinti-hausjarvi-address,fi-valkjarven-talviuinti-hausjarvi,address,Valkjärven talviuinti · Incorrect or incomplete visitor address,scripts/fi-december-review.mjs
+3191,fi-nummilammen-sauna-rusko-address,fi-nummilammen-sauna-rusko,address,Nummilammen sauna · Incorrect or incomplete visitor address,scripts/fi-december-review.mjs
+3192,fi-katinkullan-kylpyla-visit.notes.christmas,fi-katinkullan-kylpyla,visit.notes.christmas,Katinkullan kylpylä · Spurious Christmas Eve timetable disagreement,scripts/fi-december-review.mjs
+3193,fi-katinkullan-kylpyla-visit.notes.closure,fi-katinkullan-kylpyla,visit.notes.closure,Katinkullan kylpylä · Incorrect indefinite closure of the outdoor facilities and children’s pool,scripts/fi-december-review.mjs
+3194,486e0ce11fb9d9b72f26a815,fi-kruunupuiston-kylpyla,admission,Kruunupuiston kylpylä · Missing admission price,scripts/fi-december-review.mjs
+3195,340108a38c2bb80986126d50,fi-lohja-spa,admission,Lohja Spa · Missing admission price,scripts/fi-december-review.mjs
+3196,6744eb038d729da24fb4f709,fi-paasauna-ahtari,admission,Pääsauna · Missing admission price,scripts/fi-december-review.mjs
+3197,f2532194659c087c6c66d19d,fi-rukatonttu-kuusamo,admission,Rukatonttu · Missing admission price,scripts/fi-december-review.mjs
+3198,40db0d017db3a4c528e29c6b,fi-satamosaaren-sauna-lappeenranta,admission,Satamosaaren sauna · Missing admission price,scripts/fi-december-review.mjs
+3199,3785fccd67c040bd4a8a025a,fi-kylpylanrannan-sauna-heinola,admission,Kylpylänrannan sauna · Missing admission price,scripts/fi-december-review.mjs
+3200,90bcc283164c6d3317f65049,fi-pappilanniemen-avantouintipaikka-hattula,admission,Pappilanniemen avantouintipaikka · Missing admission price,scripts/fi-december-review.mjs
+3201,d78c1471b770033c6844dd93,fi-veteraanimajan-sauna-iitti,admission,Veteraanimajan sauna · Missing admission price,scripts/fi-december-review.mjs
+3202,457c48e70717243ecbc62aae,fi-pielaveden-rantasauna-pielavesi,admission,Pielaveden rantasauna · Missing admission price,scripts/fi-december-review.mjs
+3203,7b69b0746b72e8b4c3a6d40e,fi-saariselan-sauna,admission,Saariselän Sauna · Missing admission price,scripts/fi-december-review.mjs
+3204,ca83f8e501283f1276124cf7,fi-uimahalli-heikinhalli,admission,Uimahalli Heikinhalli · Missing admission price,scripts/fi-december-review.mjs
+3205,fi-uimahalli-heikinhalli-visit.indefiniteClosure,fi-uimahalli-heikinhalli,visit.indefiniteClosure,Uimahalli Heikinhalli · False indefinite closure despite the current municipal timetable,scripts/fi-december-review.mjs
+3206,1290f66aa2959ed3fd5ab395,fi-karhulan-uimahalli,admission,Karhulan uimahalli · Missing admission price,scripts/fi-december-review.mjs
+3207,be8cddadd5e317a2db7eac1c,fi-kotkan-uimala-katariina,admission,Kotkan uimala Katariina · Missing admission price,scripts/fi-december-review.mjs
+3208,cacca44e2adc07d856acfdbd,fi-kotkan-uimala-katariina,admission,Katariinan maauimala · Missing admission price,scripts/fi-december-review.mjs
+3209,517ed760a717a7eeef058379,fi-kemijarven-uimahalli-poukama,admission,Kemijärven uimahalli Poukama · Missing admission price,scripts/fi-december-review.mjs
+3210,f003e6fd9f395de03ee7a5ac,fi-flamingo-spa,temperature,Vesipuisto · Missing water temperature,scripts/fi-december-review.mjs
+3211,5de2a66c4f619241eba9ccc0,fi-harman-kylpyla,temperature,Härmän kylpylä · Missing water temperature,scripts/fi-december-review.mjs
+3212,5ecedf62b002e3f686685924,fi-holiday-club-salla,dimensions,Holiday Club Salla · Missing pool dimensions,scripts/fi-december-review.mjs
+3213,f129e9b6bf42ef954fa9a02a,fi-kauniaisten-uimahalli,temperature,Kauniaisten uimahalli · Missing water temperature,scripts/fi-december-review.mjs
+3214,915624cae2a9145409b65a68,fi-kuopion-saana,temperature,Kuopion Saana · Missing water temperature,scripts/fi-december-review.mjs
+3215,45685a31d44b496b0d92092b,fi-linnanmaan-uimahalli,temperature,Linnanmaan uimahalli · Missing water temperature,scripts/fi-december-review.mjs
+3216,e1df925bdbcce3ed0fc61654,fi-matinkylan-uimahalli,temperature,Matinkylän uimahalli · Missing water temperature,scripts/fi-december-review.mjs
+3217,727aae9761ba764acc284f07,fi-monitoimikeskus-virtaalan-uima-allas,temperature,Monitoimikeskus Virtaalan uima-allas · Missing water temperature,scripts/fi-december-review.mjs
+3218,f7b611ab0028d4a6aa807b5c,fi-olarin-uimahalli,dimensions,Olarin uimahalli · Missing pool dimensions,scripts/fi-december-review.mjs
+3219,9e752e0f1469522a39c27aef,fi-olarin-uimahalli,temperature,Olarin uimahalli · Missing water temperature,scripts/fi-december-review.mjs
+3220,86f895962de33241440e6f6f,fi-solbackan-uima-allas,temperature,Solbackan uima-allas · Missing water temperature,scripts/fi-december-review.mjs
+3221,3098911801baf75ff7ab25ec,fi-taivalkosken-uimahalli,dimensions,Taivalkosken uimahalli · Missing pool dimensions,scripts/fi-december-review.mjs
+3222,258e9de75764e3b907c5f0d2,fi-teivaan-hehku-lahti,temperature,Teivaan Hehku · Missing water temperature,scripts/fi-december-review.mjs
+3223,62373626e1e1a4b894afbd23,fi-kankaan-sauna-jyvaskyla,temperature,Kankaan sauna · Missing water temperature,scripts/fi-december-review.mjs
+3224,217ed2ed15a4a346e72a3e55,fi-aanekosken-uimahalli-vesivelho,hotTub,Äänekosken uimahalli VesiVelho · Missing hotTub information,scripts/fi-december-review.mjs
+3225,3237ecaa0b9f884539c2d47c,fi-fontanella-kylpyla,hotTub,Fontanella kylpylä · Missing hotTub information,scripts/fi-december-review.mjs
+3226,d0720afb4ebc2e4a2eb8505f,fi-merimaskun-rantamakasiini-naantali,cafe,Merimaskun Rantamakasiini · Missing cafe information,scripts/fi-december-review.mjs
+3227,ce972e61ef87343ff6d837b2,fi-norrvallan-uimahalli,cafe,Norrvallan uimahalli · Missing cafe information,scripts/fi-december-review.mjs
+3228,f889d83dfc16389655284df6,fi-villa-wuorion-rantasauna-helsinki,cafe,Villa Wuorion rantasauna · Missing cafe information,scripts/fi-december-review.mjs
+3229,60d8f30d4673468d690fcd0a,fi-apparan-rantasauna-hameenlinna,cafe,Apparan rantasauna · Missing cafe information,scripts/fi-december-review.mjs
+3230,45e11590cc21ac0cbf082bdd,fi-haikusauna-muurame,cafe,Haikusauna · Missing cafe information,scripts/fi-december-review.mjs
+3231,a4ec0db43daaaddddcb12f03,fi-elonkierron-savusauna-jokioinen,cafe,Elonkierron savusauna · Missing cafe information,scripts/fi-december-review.mjs
+3232,c203681e8f5e813fdc22c2e3,fi-mustajarven-rantasauna,cafe,Mustajärven rantasauna · Missing cafe information,scripts/fi-december-review.mjs
+3233,0e793dd8587ab6906e6feb57,fi-kolpan-talviuintipaikka,cafe,Kolpan talviuintipaikka · Missing cafe information,scripts/fi-december-review.mjs
+3234,fi-muuramen-uimahalli-address,fi-muuramen-uimahalli,address,Muuramen uimahalli · Incorrect or incomplete visitor address,scripts/fi-december-review.mjs
+3235,59a3a18d0a336b7f7f23adcb,fi-fressi-clubhouse-uima-allas,relaxArea,Fressi Clubhouse / Uima-allas · Missing relaxArea information,scripts/fi-december-review.mjs
+3236,b3b9ddc720e803eac586ab47,fi-kihnion-terapia-allas,relaxArea,Kihniön terapia-allas · Missing relaxArea information,scripts/fi-december-review.mjs
+3237,d134c1cdeedbd1b9aa22a2fb,fi-koivurannan-saunalautta-oulu,relaxArea,Koivurannan saunalautta · Missing relaxArea information,scripts/fi-december-review.mjs
+3238,8196afd8e8ee6b530b3fe294,fi-kontiolahden-avantouimarit,relaxArea,Kontiolahden Avantouimarit · Missing relaxArea information,scripts/fi-december-review.mjs
+3239,72d4e685ffdfc986965a103d,fi-kyron-maauimala,relaxArea,Kyrön maauimala · Missing relaxArea information,scripts/fi-december-review.mjs
+3240,0af1a5bdff4bf25880d5fe16,fi-lappeenrannan-uimahalli,relaxArea,Lappeenrannan uimahalli · Missing relaxArea information,scripts/fi-december-review.mjs
+3241,f8ec9480aa1cc7c5e8c9fbb1,fi-merimaskun-rantamakasiini-naantali,relaxArea,Merimaskun Rantamakasiini · Missing relaxArea information,scripts/fi-december-review.mjs
+3242,dbfd7761d04951b8a60618aa,fi-syvajarven-talviuintipaikka-kirkkonummi,relaxArea,Syväjärven talviuintipaikka · Missing relaxArea information,scripts/fi-december-review.mjs
+3243,b68fc14abe0cb60c71f6a8f4,fi-vieresniemen-sauna-vimpeli,relaxArea,Vieresniemen sauna · Missing relaxArea information,scripts/fi-december-review.mjs
+3244,76789f7e81aff3eb1a1b4fb6,fi-vallisaari-seaside-sauna-helsinki,relaxArea,Vallisaari Seaside Sauna · Missing relaxArea information,scripts/fi-december-review.mjs
+3245,a08116865802dd8eeba15b76,fi-rantasauna-iitti,accessible,Rantasauna · Missing accessible information,scripts/fi-december-review.mjs
+3246,df43a6a8735499d1115a4737,fi-rantalan-sauna-lempaala,accessible,Rantalan Sauna · Missing accessible information,scripts/fi-december-review.mjs
+3247,91b289414ef68831cc8bdabe,fi-inra-majan-sauna-hausjarvi,accessible,INRA-majan sauna · Missing accessible information,scripts/fi-december-review.mjs
+3248,51cbd39e96d2cf4266bb0ede,fi-inra-majan-sauna-hausjarvi,cafe,INRA-majan sauna · Missing cafe information,scripts/fi-december-review.mjs
+3249,dddbccda7c6272b2649cfc4d,fi-kiilopaan-savusauna-inari,accessible,Kiilopään savusauna · Missing accessible information,scripts/fi-december-review.mjs
+3250,013c81787bce95e1e90031db,fi-savusauna-alavieska,hotTub,Savusauna · Missing hotTub information,scripts/fi-december-review.mjs
+3251,bf5f827254aa28c82e16b48f,fi-yrjonkatu,hotTub,Yrjönkadun uimahalli · Missing hotTub information,scripts/fi-december-review.mjs
+3252,9bb508a95007fea7b04c3084,fi-villa-wuorion-rantasauna-helsinki,hotTub,Villa Wuorion rantasauna · Missing hotTub information,scripts/fi-december-review.mjs
+3253,292c77137fb4a53c61b3d9bf,fi-tervon-avantouintipaikka,sauna,Tervon avantouintipaikka · Missing sauna information,scripts/fi-december-review.mjs
+3254,785830e4eb877d71e7ca5f64,fi-visulahden-vesipuisto,sauna,Visulahden vesipuisto · Missing sauna information,scripts/fi-december-review.mjs
+3255,326af205a5af5977e7a29580,fi-visulahden-vesipuisto,temperature,Visulahden vesipuisto · Missing water temperature,scripts/fi-december-review.mjs
+3256,6459698bcca35068984557eb,fi-ametistikylpyla,temperature,Ametistikylpylä · Missing water temperature,scripts/fi-december-review.mjs
+3257,374a2931079ea2cc0e4805c0,fi-ruissalon-kylpyla,accessible,Ruissalon kylpylä · Missing accessible information,scripts/fi-december-review.mjs
+3258,2d8c53805d977c6753d33469,fi-satamakonttorin-sauna-kemi,relaxArea,Satamakonttorin sauna · Missing relaxArea information,scripts/fi-december-review.mjs
+3259,1a2cd400deab33770f03642c,fi-allas-pool,divingTower,Allas Pool · Missing divingTower information,scripts/fi-december-review.mjs
+3260,b030a930eb7d0a936e42dea3,fi-vesipuisto-serena,divingTower,Vesipuisto Serena · Missing divingTower information,scripts/fi-december-review.mjs
+3261,9fe10c79a69b91ed4491458d,fi-joensuun-jaakarhut-joensuu,relaxArea,Joensuun Jääkarhut · Missing relaxArea information,scripts/fi-december-review.mjs
+3262,58d788f4a4d296aac4dacd06,fi-juurikkasaari-jyvaskyla,hotTub,Juurikkasaari · Missing hotTub information,scripts/fi-december-review.mjs
+3263,b3d9d00dc8d7a927d2819bee,fi-sinetan-saunahuone-rovaniemi,temperature,Sinetän Saunahuone · Missing water temperature,scripts/fi-december-review.mjs
+3264,1afd7d53742565f40c431c46,fi-tohlopin-tynnyrisauna-tampere,accessible,Tohlopin tynnyrisauna · Missing accessible information,scripts/fi-december-review.mjs
+3265,fi-tohlopin-tynnyrisauna-tampere-visit.notes.sauna,fi-tohlopin-tynnyrisauna-tampere,visit.notes.sauna,Tohlopin tynnyrisauna · Retired Saturday shift incorrectly shown in weekly visitor guidance,scripts/fi-december-review.mjs
+3266,fi-myllysaaren-sauna-lappeenranta-visit.notes.expired,fi-myllysaaren-sauna-lappeenranta,visit.notes.expired,Myllysaaren sauna · Obsolete December sauna times and registration notices,scripts/fi-december-review.mjs
+3267,174b842d0e7705431a7e6d22,fi-kruunupuiston-kylpyla,accessible,Kruunupuiston kylpylä · Missing accessible information,scripts/fi-december-review.mjs
+3268,0892b4ed0e22e02c25159c28,fi-ylojarven-urheilutalon-uimahalli,accessible,Ylöjärven urheilutalon uimahalli · Missing accessible information,scripts/fi-december-review.mjs
+3269,8da2b5ae7aa12f90724eb671,fi-padasjoen-uimahalli-jokihelmi,sauna,Padasjoen uimahalli Jokihelmi · Missing sauna information,scripts/fi-december-review.mjs
+3270,fbb642b437cf571bb1988859,fi-hype-sky-pool,accessible,Hype Sky Pool · Missing accessible information,scripts/fi-december-review.mjs
+3271,eede012a1f2399233b1cb7b5,fi-hyvinkaan-sveitsin-uimala,cafe,Hyvinkään Sveitsin ulkouimala · Missing cafe information,scripts/fi-december-review.mjs
+3272,199c191d0f285253409b3f80,fi-isonkyron-uimahalli,sauna,Uimahalli Pärske · Missing sauna information,scripts/fi-december-review.mjs
+3273,33cbb09c0f28cafc2cffbbbe,fi-kaenkosken-sauna,relaxArea,Käenkosken sauna · Missing relaxArea information,scripts/fi-december-review.mjs
+3274,bbfb5f36b088524bf58e3067,fi-niihaman-sauna-tampere,accessible,Niihaman sauna · Missing accessible information,scripts/fi-december-review.mjs
+3275,2c8d379e85af7cf74c4b9767,fi-sataman-viilu-sauna-jyvaskyla,accessible,Sataman Viilu - Sauna · Missing accessible information,scripts/fi-december-review.mjs
+3276,2466abe7d7f365593a23f994,fi-st-george-care,divingTower,St. George Care · Missing divingTower information,scripts/fi-december-review.mjs
+3277,5f0a60892075363a0eb6d8ca,fi-villa-vihta-ikaalinen,hotTub,Villa Vihta · Missing hotTub information,scripts/fi-december-review.mjs
+3278,9034599a47c191830d971e50,fi-paljakka-saunapiha,admission,Paljakka Saunapiha · Missing admission price,scripts/fi-december-review.mjs
+3279,1702335e3c8d1404f3a265ae,fi-harjavallan-uimahalli,admission,Harjavallan uimahalli · Missing admission price,scripts/fi-december-review.mjs
+3280,ecde77214a1868413d726ddb,fi-pietarsaaren-uimahalli,admission,Pietarsaaren Uimahalli · Missing admission price,scripts/fi-december-review.mjs
+3281,b4dd67f6d65a8a393995779a,fi-piispalan-uimahalli,admission,Piispalan uimahalli · Missing admission price,scripts/fi-december-review.mjs
+3282,6351167bfed867391df6286a,fi-kylpyla-scandic-laajavuori,admission,Kylpylä Scandic Laajavuori · Missing admission price,scripts/fi-december-review.mjs
+3283,1afddca5949149b7e14bdbec,fi-nokian-kylpylahotelli-eden,admission,Nokian kylpylähotelli Eden · Missing admission price,scripts/fi-december-review.mjs
+3284,bab263e9ba5b6caf416e8ce5,fi-scandic-aulangon-kylpyla,admission,Scandic Aulangon kylpylä · Missing admission price,scripts/fi-december-review.mjs
+3285,fi-hellnas-marina-sauna-voyri-address,fi-hellnas-marina-sauna-voyri,address,Hellnäs Marina sauna · Incorrect or incomplete visitor address,scripts/fi-december-review.mjs
+3286,a0c1f26a88465a9db45bc020,fi-vammalan-rantasauna-sastamala,admission,Vammalan rantasauna · Missing admission price,scripts/fi-december-review.mjs
+3287,4de4d38b1292f2efbd624989,fi-nokian-kylpylahotelli-eden,babysim,Nokian kylpylähotelli Eden · Missing babysim information,scripts/fi-december-review.mjs
+3288,c2ebfce1952e986ddaf18feb,fi-scandic-aulangon-kylpyla,babysim,Scandic Aulangon kylpylä · Missing babysim information,scripts/fi-december-review.mjs
+3289,b72c96e36cbc9a6261818c2e,fi-scandic-aulangon-kylpyla,classes,Scandic Aulangon kylpylä · Missing classes information,scripts/fi-december-review.mjs
+3290,6dc691e2d8d5316114c52a17,fi-nakkilan-verstaan-avantosauna,hotTub,Nakkilan Verstaan avantosauna · Missing hotTub information,scripts/fi-december-review.mjs
+3291,fi-nakkilan-verstaan-avantosauna-admission-stale,fi-nakkilan-verstaan-avantosauna,admission,Nakkilan Verstaan avantosauna · Restore expired admission and migrate dead event link,scripts/fi-december-review.mjs
+3292,fi-nakkilan-verstaan-avantosauna-visit.notes.verstas,fi-nakkilan-verstaan-avantosauna,visit.notes.verstas,Nakkilan Verstaan avantosauna · Remove obsolete conflict notice after publication of winter events,scripts/fi-december-review.mjs
+3293,2b97ee0b2bd1056b4e64d0a4,fi-kihnion-terapia-allas,sauna,Kihniön terapia-allas · Missing sauna information,scripts/fi-december-review.mjs
+3294,32d89201174b6f65eb6b9558,fi-veteraanimajan-sauna-iitti,accessible,Veteraanimajan sauna · Missing accessible information,scripts/fi-december-review.mjs
+3295,7b2f161e278a76327c332fe1,fi-laguuni-keilaniemi,babysim,Laguuni Keilaniemi · Missing babysim information,scripts/fi-december-review.mjs
+3296,fi-keitelen-avantouintipaikka-address,fi-keitelen-avantouintipaikka,address,Keiteleen avantouintipaikka · Incorrect or incomplete visitor address,scripts/fi-december-review.mjs
+3297,0f251c7ebd9f3574d46d8501,fi-keitelen-avantouintipaikka,sauna,Keiteleen avantouintipaikka · Missing sauna information,scripts/fi-december-review.mjs
+3298,4824c176cd6dd30af2f244da,fi-keitelen-avantouintipaikka,relaxArea,Keiteleen avantouintipaikka · Missing relaxArea information,scripts/fi-december-review.mjs
+3299,211e768d5c14f4e1d70a02f6,fi-sysman-leirintaalueen-talviuintipaikka,sauna,Sysmän leirintäalueen talviuintipaikka · Missing sauna information,scripts/fi-december-review.mjs
+3300,bcf305761e050898f58087cc,fi-sysman-leirintaalueen-talviuintipaikka,relaxArea,Sysmän leirintäalueen talviuintipaikka · Missing relaxArea information,scripts/fi-december-review.mjs
+3301,6ee95c954f61182a44a96a23,fi-sysman-leirintaalueen-talviuintipaikka,cafe,Sysmän leirintäalueen talviuintipaikka · Missing cafe information,scripts/fi-december-review.mjs
+3302,8996be6711f61c436a553e05,fi-st-george-care,admission,St. George Care · Missing admission price,scripts/fi-december-review.mjs
+3303,9d40e1d1887e4351e2e2f713,ax-mariebad,hours,Mariebad · hours,scripts/mariebad.mjs
+3304,87808d4211b2acc3b2a17786,ax-mariebad,admission,Mariebad · admission,scripts/aland-mariebad-tariff.mjs
+3305,eb5f54b0d2c915a16f486265,ax-mariebad,filters.sauna,Mariebad · filters.sauna,scripts/aland-filter-pages.mjs
+3306,3409a0b6d8f278b847e6eae6,ax-mariebad,filters.relaxArea,Mariebad · filters.relaxArea,scripts/aland-filter-pages.mjs
+3307,7c6099ff4f58b1a44712f456,ax-mariebad,filters.cafe,Mariebad · filters.cafe,scripts/aland-filter-pages.mjs
+3308,2e70a6433694f122369238c3,ax-karingsund-resort,filters.gym,Käringsund Resort – utepooler · filters.gym,scripts/aland-december-amenities.mjs
+3309,01c30bdd065c4083369cfdea,ax-eckero-camping-stugor,relaxArea,Eckerö Camping & Stugor – bastu och badtunnor · Missing sun terrace for relaxation,scripts/aland-filter-pages.mjs
+3310,e33c6cee1116efa2f0240484,ax-mariebad,filters.accessible,Mariebad · filters.accessible,scripts/aland-mariebad-documents.mjs
+3311,b5e58dbaf8b2ac4d4f529248,fi-hannukuru-sauna-enontekio,filters.sauna,Hannukuru Sauna · Finnish filter source changed,scripts/finnish-pool-filters.mjs
+3312,b44fca1e8376e9248adc2232,fi-kyron-maauimala,filters.sauna,Kyrön maauimala · Finnish filter source changed,scripts/finnish-pool-filters.mjs
+3313,f0c4cf1eba6068b6a34d40d6,fi-olkkolan-rantasauna-savitaipale,filters.sauna,Olkkolan rantasauna · Finnish filter source changed,scripts/finnish-pool-filters.mjs
+3314,227d8f1d3aa159f5769fbba3,fi-salon-uimahalli,filters.babysim,Salon uimahalli · Finnish filter source changed,scripts/finnish-pool-filters.mjs
+3315,7969dd55d5a6d7f9b145a55b,fi-sompasauna,filters.accessible,Sompasauna · Finnish filter source changed,scripts/finnish-pool-filters.mjs
+3316,eac35ab8254db2720abecd16,fi-tornion-uimahalli-kylpyla,filters.sauna,Tornion uimahalli-kylpylä · Finnish filter source changed,scripts/finnish-pool-filters.mjs
+3317,ce477159d36ac51068c78398,fi-uimahalli-pikkusaimaa,filters.sauna,Uimahalli PikkuSaimaa · Finnish filter source changed,scripts/finnish-pool-filters.mjs
+3318,f2039c82ba50ab96da7f7f92,fi-kopparon-saunat-raasepori,filters.sauna,Kopparön saunat · Finnish filter source changed,scripts/finnish-pool-filters.mjs
+3319,1f3f5bc67a7616cc97c806c5,fi-valvatin-sauna-perho,filters.sauna,Valvatin sauna · Finnish filter source changed,scripts/finnish-pool-filters.mjs
+3320,0817952ffed8aa382f980d77,fi-kiteen-uimahalli-vespeli,filters.hotTub,Kiteen uimahalli VesPeli · moved or renamed official filter page,scripts/finnish-pool-filters.mjs
+3321,e2b096cb60ac024d317caf7f,fi-harjun-portti-saunaranta-savonlinna,filters.hotTub,Harjun Portti Saunaranta · moved or renamed official filter page,scripts/finnish-pool-filters.mjs
+3322,2a1d78a82bc0f2083606a179,fi-tupaswillan-savusauna-laukaa,filters.sauna,Tupaswillan savusauna · moved or renamed official filter page,scripts/finnish-pool-filters.mjs
+3323,e311f7159691fbeb8f37c2d8,fi-herralan-kylasauna,filters.sauna,Herralan kyläsauna · moved or renamed official filter page,scripts/finnish-pool-filters.mjs
+3324,dc6c196a52033f298719acd5,fi-tupaswillan-savusauna-laukaa,filters.hotTub,Tupaswillan savusauna · moved or renamed official filter page,scripts/finnish-pool-filters.mjs
+3325,021006834a807adeaa57bc85,fi-ulvilan-uimahalli,filters.sauna,Ulvilan uimahalli · moved or renamed official filter page,scripts/finnish-pool-filters.mjs
+3326,73b9b22aa911389346cd6c7d,fi-nakkilan-verstaan-avantosauna,filters.sauna,"Nakkilan Verstaan avantosauna · retired event link in sauna, restaurant and lounge collector",scripts/finnish-pool-filters.mjs
+3327,fi-tarvolan-talviuintipaikka-stale-ticket,fi-tarvolan-talviuintipaikka,admission,Tarvolan talviuintipaikka · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3328,fi-ukkohallan-saunamaailma-hyrynsalmi-stale-ticket,fi-ukkohallan-saunamaailma-hyrynsalmi,admission,Ukkohallan Saunamaailma & Spa · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3329,fi-kakarlammen-talviuintipaikka-stale-ticket,fi-kakarlammen-talviuintipaikka,admission,Kakarlammen talviuintipaikka · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3330,fi-tuusniemen-uimalan-avantosauna-stale-ticket,fi-tuusniemen-uimalan-avantosauna,admission,Tuusniemen uimalan avantosauna · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3331,fi-kirikeskuksen-avantosauna-posio-stale-ticket,fi-kirikeskuksen-avantosauna-posio,admission,Kirikeskuksen avantosauna · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3332,fi-mustajarven-rantasauna-stale-ticket,fi-mustajarven-rantasauna,admission,Mustajärven rantasauna · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3333,fi-ritavalkean-talviuintipaikka-pello-stale-ticket,fi-ritavalkean-talviuintipaikka-pello,admission,Ritavalkean talviuintipaikka · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3334,fi-satamakonttorin-sauna-kemi-stale-ticket,fi-satamakonttorin-sauna-kemi,admission,Satamakonttorin sauna · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3335,fi-veneskosken-avantosauna-stale-ticket,fi-veneskosken-avantosauna,admission,Veneskosken avantosauna · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3336,fi-ohrasaaren-sauna-sysma-stale-ticket,fi-ohrasaaren-sauna-sysma,admission,Ohrasaaren sauna · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3337,fi-lykynlammen-saunamaailma-kontiolahti-stale-ticket,fi-lykynlammen-saunamaailma-kontiolahti,admission,Lykynlammen saunamaailma · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3338,fi-kaupinojan-sauna-tampere-stale-ticket,fi-kaupinojan-sauna-tampere,admission,Kaupinojan sauna · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3339,fi-valasrannan-talviuintipaikka-stale-ticket,fi-valasrannan-talviuintipaikka,admission,Valasrannan talviuintipaikka · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3340,fi-soitunlahden-talviuintipaikka-stale-ticket,fi-soitunlahden-talviuintipaikka,admission,Soitunlahden talviuintipaikka · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3341,fi-kalikan-talviuintipaikka-stale-ticket,fi-kalikan-talviuintipaikka,admission,Kalikan talviuintipaikka · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3342,fi-regatta-spa-stale-ticket,fi-regatta-spa,admission,Regatta Spa · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3343,fi-villa-wuorion-rantasauna-helsinki-stale-ticket,fi-villa-wuorion-rantasauna-helsinki,admission,Villa Wuorion rantasauna · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3344,fi-niihaman-sauna-tampere-stale-ticket,fi-niihaman-sauna-tampere,admission,Niihaman sauna · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3345,fi-hotel-kalevala-stale-ticket,fi-hotel-kalevala,admission,Hotel Kalevala · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3346,fi-vieresniemen-sauna-vimpeli-stale-ticket,fi-vieresniemen-sauna-vimpeli,admission,Vieresniemen sauna · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3347,ax-folkhalsans-allaktivitetshus-stale-ticket,ax-folkhalsans-allaktivitetshus,admission,Folkhälsans Allaktivitetshus · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3348,ax-hotell-adlon-stale-ticket,ax-hotell-adlon,admission,Hotell Adlon – bastu och pool · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3349,ax-hotell-savoy-stale-ticket,ax-hotell-savoy,admission,Hotell Savoy – bastu och pool · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3350,ax-karingsund-resort-stale-ticket,ax-karingsund-resort,admission,Käringsund Resort – utepooler · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3351,ax-brudhall-stale-ticket,ax-brudhall,admission,Brudhäll – bastu och jacuzzi · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3352,ax-eckero-camping-stugor-stale-ticket,ax-eckero-camping-stugor,admission,Eckerö Camping & Stugor – bastu och badtunnor · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3353,ac3e9184f76c39f7a8894891,fi-apian-sauna-valkeakoski,hours,Apian sauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3354,3c5735c714ad03596d71514b,fi-arajarven-sauna-akaa,hours,Arajärven sauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3355,cdd021c78d018eedda51f88c,fi-aulanko-ulkoilumajan-sauna,hours,Aulangon ulkoilumajan sauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3356,4e6eb42a4dc752740ac09f6a,fi-kauhtuan-sauna-hameenkyro,hours,Kauhtuan sauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3357,cc2c9a297e516723235da4a1,fi-kommatin-rantasauna-sodankyla,hours,Kommatin rantasauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3358,de26bb9f9f7b26d03fe04b36,fi-kuusijarven-saunat-vantaa,hours,Kuusijärven saunat · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3359,cd887425ced7563cf40315f5,fi-kuusjoen-sauna-salo,hours,Kuusjoen sauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3360,bc8dd397a3aecbfa2b7da78a,fi-laguuni-keilaniemi,hours,Laguuni Keilaniemi · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3361,7833d36d0662a81a2a9bd2ae,fi-palojarven-sauna-vihti,hours,Palojärven sauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3362,05b230f38d23547a61887a1e,fi-rantasauna-lohja,hours,Rantasauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3363,b070784a8f508b7ae9e16e91,fi-reipin-sauna-pirkkala,hours,Reipin sauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3364,ef6258ed3930eb983dd0fbf7,fi-saaronniemen-saukkojen-sauna-turku,hours,Saaronniemen Saukkojen Sauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3365,2ade9c9db22ba5687fd04d91,fi-simpukka-sauna-tuuri,hours,Simpukka-sauna · Missing public sauna or winter swimming programme,scripts/fi-spa-additions.mjs
+3366,089457cd10e5018838c6a0f1,fi-sompasauna,hours,Sompasauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3367,8cb29cad7f29ecd3a70c4c70,fi-toijalan-sataman-sauna-akaa,hours,Toijalan sataman sauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3368,3edcb0a762d7e8383a5f1473,fi-uunisauna-karkkila,hours,Uunisauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3369,b524b79fbb33b2ea9e9f2911,fi-uusi-sauna-helsinki,hours,Uusi Sauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3370,00ba4c6a1c6bc41ea3bacc12,fi-varvojarven-uimarannan-sauna-ja-kokoustila-salo,hours,Varvojärven uimarannan sauna- ja kokoustila · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3371,2e3f5ff8aaae68c48b5b23d6,fi-veittijarven-sauna-ylojarvi,hours,Veittijärven sauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3372,ebfc01830584e7f79143d915,fi-verkkorannan-rantasauna-eurajoki,hours,Verkkorannan rantasauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3373,4e409653612e940555b8b0c0,fi-tervanokan-sauna,hours,Tervanokan sauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3374,3df62a0a220f9a8e72c5ced2,fi-kaukajarven-sauna-tampere,hours,Kaukajärven sauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3375,221147b95c6b9dff9fff76f5,fi-suomensaaren-sauna-tampere,hours,Suomensaaren sauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3376,db1478457270a7658787484e,fi-tohlopin-tynnyrisauna-tampere,hours,Tohlopin tynnyrisauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3377,471972069357fbf27c42f60c,fi-tahmelan-huvilan-sauna-tampere,hours,Tahmelan Huvilan sauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3378,7f93c6a56880dacfb96b1d9c,fi-kankaan-sauna-jyvaskyla,hours,Kankaan sauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3379,ef3a9b30b524f24e5db931c7,fi-vainolanniemen-sauna-kuopio,hours,Väinölänniemen sauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3380,6ad799482e5241b14b70047b,fi-rauha-sauna-lounge-pori,hours,Rauha Sauna & Lounge · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3381,5ac421e02db2d7bfc24cdb30,fi-sauna-hermanni-helsinki,hours,Sauna Hermanni · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3382,f851b5ee62cad855466d20b5,fi-lakeuden-avantouimarit-seinajoki,hours,Lakeuden Avantouimarit · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3383,2c4547bf856e9b5bb8970cd5,fi-vaasan-pingviinit-hietasaari,hours,Vaasan Pingviinit Hietasaari · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3384,26dafd8c7bd23156fe37131a,fi-myllysaaren-sauna-lappeenranta,hours,Myllysaaren sauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3385,27e7026a627fc9736f32f47f,fi-harjun-portti-saunaranta-savonlinna,hours,Harjun Portti Saunaranta · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3386,db58970d269e2fd5355391dd,fi-joensuun-jaakarhut-joensuu,hours,Joensuun Jääkarhut · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3387,2822976a303a5691b80c37c3,fi-lampila-jyvaskyla,hours,Lampila · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3388,3701a52923ebfdba03e7b317,fi-koveron-nuorisoseuran-avantosauna-joensuu,hours,Koveron Nuorisoseuran avantosauna Löyly · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3389,3d1c61b372db39aeee9bf832,fi-ukonlinnan-saunakyla-imatra,hours,Ukonlinnan saunakylä · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3390,c95392a42785fc2488211142,fi-tykkimaen-sauna-kouvola,hours,Tykkimäen Sauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3391,fda22e025bc4af4b69f95d9c,fi-kopparon-saunat-raasepori,hours,Kopparön saunat · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3392,19982c83516bc4ef7c5a36b9,fi-aurlahden-sauna-lohja,hours,Aurlahden sauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3393,3fac2d9b90cc950fd3ceb86b,fi-pereensaaren-sauna-pirkkala,hours,Pereensaaren sauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3394,baa1e711d0f970ab7b306f1f,fi-lempee-sauna-lempaala,hours,Lempee Sauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3395,658e5414444f56a44b798804,fi-rantalan-sauna-lempaala,hours,Rantalan Sauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3396,da6718f01973f3a3fb12dbb9,fi-halkoniemen-sauna-nokia,hours,Halkoniemen sauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3397,d7700e1fb1d8517338a7a83a,fi-alisniemen-sauna-nokia,hours,Alisniemen sauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3398,a4d70a6312dcb85d65de9f66,fi-saunakeidas-joensuu,hours,Saunakeidas · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3399,107c19faaee4acb973ca5250,fi-lamminrannan-sauna-forssa,hours,Lamminrannan sauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3400,236e19a4794de31dd069150e,fi-inra-majan-sauna-hausjarvi,hours,INRA-majan sauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3401,f5b436e5172a4abd5c65ccde,fi-haikusauna-muurame,hours,Haikusauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3402,d5a90bce5f17b43280e4108c,fi-revontulen-saunamaailma-hankasalmi,hours,Revontulen Saunamaailma · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3403,ccb4f8cff7bdd1bb48cc7e4b,fi-jarvela-lieto,hours,Järvelä · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3404,3978196928f44d3ca2cf42de,fi-klipunkarin-sauna-kustavi,hours,Klipunkarin sauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3405,f9e0068b98f4281b0a290655,fi-valkjarven-talviuinti-hausjarvi,hours,Valkjärven talviuinti · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3406,133084a69d323b5f460b4081,fi-strandis-talviuintisauna-luoto,hours,Strandis talviuintisauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3407,2ed383bea210310cf530c1f8,fi-kirikeskuksen-avantosauna-posio,hours,Kirikeskuksen avantosauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3408,af4cf69410b28928eff467a3,fi-tuusniemen-uimalan-avantosauna,hours,Tuusniemen uimalan avantosauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3409,94209aa9b3fa27397a812240,fi-lykynlammen-saunamaailma-kontiolahti,hours,Lykynlammen saunamaailma · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3410,5da9fc800d20eb0bcef73bce,fi-paksuniemen-maauimala-raakkyla,hours,Paksuniemen maauimala · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3411,7d00274610be17565c6692a0,fi-vieresniemen-sauna-vimpeli,hours,Vieresniemen sauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3412,b9302c263774efccb101855f,fi-mustan-sauna-raahe,hours,Mustan Sauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3413,a964bb6d92e7fef31e341f23,fi-vammalan-rantasauna-sastamala,hours,Vammalan rantasauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3414,d2a15de0f82da9ff2a82b520,fi-vesaniemen-avantosauna-kangasala,hours,Vesaniemen avantosauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3415,bff2fd0b3c2352f3530e041e,fi-paljakka-saunapiha,hours,Paljakka Saunapiha · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3416,e43d8816c5817d389e66e34a,fi-ruuhijarven-talviuintipaikka,hours,Ruuhijärven talviuintipaikka · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3417,4d10f8f71b796360da313c83,fi-hietajarven-rantasauna,hours,Hietajärven rantasauna · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3418,a3aefe95427ce39e7ef041f0,fi-tarvolan-talviuintipaikka,hours,Tarvolan talviuintipaikka · Missing public sauna or winter swimming programme,scripts/fi-sauna-hours.mjs
+3419,ae1cdc362f09dd17d4a83d39,fi-hype-sky-pool,hours,"Hype Sky Pool · Outdated, unscheduled opening hours",scripts/fi-sky-pool.mjs
+3420,fab523cc9960c2ef72287f7c,fi-hype-sky-pool,dimensions,Hype Sky Pool · Pool size missing,scripts/fi-sky-pool.mjs
+3421,1830e42e3fb34397e9b59f0d,fi-hype-sky-pool,temperature,Hype Sky Pool · No water temperature,scripts/fi-sky-pool.mjs
+3422,9757a1cbb7458147f0854c02,fi-hype-sky-pool,babysim,Hype Sky Pool · Infant swimming access unknown,scripts/fi-sky-pool.mjs
+3423,b1de1b4a076c336a84ab6f7c,fi-hype-sky-pool,divingTower,Hype Sky Pool · Jumping access unknown,scripts/fi-sky-pool.mjs
+3424,fi-hype-sky-pool-stale-ticket,fi-hype-sky-pool,admission,Hype Sky Pool · Expired tariff with unassigned 10 visit pass rates,scripts/fi-sky-pool.mjs
+3425,b07213ee0b06c2266e8938a3,fi-itakeskuksen-uimahalli,filters.sauna,Itäkeskuksen uimahalli · Restore Helsinki sports venue filter evidence,scripts/finnish-pool-filters.mjs
+3426,dd3518bcd69907cd477ef406,fi-itakeskuksen-uimahalli,filters.relaxArea,Itäkeskuksen uimahalli · Restore Helsinki service map filter evidence,scripts/finnish-pool-filters.mjs
+3427,65d83ad7fab85db450007b90,fi-jakomaen-uimahalli,filters.sauna,Jakomäen uimahalli · Restore Helsinki sports venue filter evidence,scripts/finnish-pool-filters.mjs
+3428,3e974164620de307c72bb58d,fi-jakomaen-uimahalli,filters.classes,Jakomäen uimahalli · Restore Helsinki swimming lesson filter evidence,scripts/finnish-pool-filters.mjs
+3429,b08644307f9cd9478ef08ecb,fi-pirkkolan-uimahalli,filters.sauna,Pirkkolan uimahalli · Restore Helsinki sports venue filter evidence,scripts/finnish-pool-filters.mjs
+3430,08ad13deaa190629e440060a,fi-pirkkolan-uimahalli,filters.relaxArea,Pirkkolan uimahalli · Restore Helsinki service map filter evidence,scripts/finnish-pool-filters.mjs
+3431,67a15ba4339704c0c4a67acf,fi-riihimaen-maauimala,filters.cafe,Riihimäen maauimala · Restore municipal pool source,scripts/fi-browser-source.mjs
+3432,983381bc632cabd81bb93b9e,fi-riihimaen-uimahalli,filters.sauna,Riihimäen uimahalli · Restore municipal pool source,scripts/fi-browser-source.mjs
+3433,4f21ca96d530ba4a59294eed,fi-impivaaran-uimahalli,filters.relaxArea,Impivaaran uimahalli · Restore Turku pool inventory,scripts/fi-browser-source.mjs
+3434,b2bf0b2293a97f7b591b7672,fi-riihimaen-maauimala,filters.sauna,Riihimäen maauimala · Restore outdoor sauna article,scripts/fi-browser-source.mjs
+3435,08a1e928e0fa3af12996ca9c,fi-valkeakosken-uimahalli,filters.sauna,Valkeakosken uimahalli · Restore municipal pool source,scripts/fi-browser-source.mjs
+3436,collection-shared-timetable-receipt-field,collection-dashboard,filters.diagnostic,Shared timetable diagnostics incorrectly flag independent filter collectors,scripts/collection-receipts.mjs
+3437,fi-aisti-sauna-spa-contact.email,fi-aisti-sauna-spa,contact.email,AISTI Sauna & Spa · Lehmonkärki Resort general contact on the AISTI sauna page · email,scripts/finnish-contact-reviews.mjs
+3438,fi-aisti-sauna-spa-contact.phone,fi-aisti-sauna-spa,contact.phone,AISTI Sauna & Spa · Lehmonkärki Resort general contact on the AISTI sauna page · phone,scripts/finnish-contact-reviews.mjs
+3439,fi-alajarven-uimahalli-contact.email,fi-alajarven-uimahalli,contact.email,Alajärven uimahalli · Swimming hall mailbox · email,scripts/finnish-contact-reviews.mjs
+3440,fi-apian-sauna-valkeakoski-contact.email,fi-apian-sauna-valkeakoski,contact.email,Apian sauna · Apian Avantouimarit association contact in sauna footer · email,scripts/finnish-contact-reviews.mjs
+3441,fi-apian-sauna-valkeakoski-contact.phone,fi-apian-sauna-valkeakoski,contact.phone,Apian sauna · Apian Avantouimarit association contact in sauna footer · phone,scripts/finnish-contact-reviews.mjs
+3442,fi-aulanko-ulkoilumajan-sauna-contact.email,fi-aulanko-ulkoilumajan-sauna,contact.email,Aulangon ulkoilumajan sauna · Nature360 contact on the sauna session page · email,scripts/finnish-contact-reviews.mjs
+3443,fi-aulanko-ulkoilumajan-sauna-contact.phone,fi-aulanko-ulkoilumajan-sauna,contact.phone,Aulangon ulkoilumajan sauna · Nature360 contact on the sauna session page · phone,scripts/finnish-contact-reviews.mjs
+3444,fi-base-eat-heat-kuusamo-contact.email,fi-base-eat-heat-kuusamo,contact.email,BASE Eat & Heat · Sauna booking instructions · email,scripts/finnish-contact-reviews.mjs
+3445,fi-base-eat-heat-kuusamo-contact.phone,fi-base-eat-heat-kuusamo,contact.phone,BASE Eat & Heat · Sauna booking instructions · phone,scripts/finnish-contact-reviews.mjs
+3446,fi-forum-sauna-turku-contact.phone,fi-forum-sauna-turku,contact.phone,Forum Sauna · Forum Sauna appointment call link · phone,scripts/finnish-contact-reviews.mjs
+3447,fi-haapaveden-uimahalli-contact.email,fi-haapaveden-uimahalli,contact.email,Haapaveden uimahalli · Hall booking requests · email,scripts/finnish-contact-reviews.mjs
+3448,fi-hannukuru-sauna-enontekio-contact.phone,fi-hannukuru-sauna-enontekio,contact.phone,Hannukuru Sauna · Sauna reservation desk · phone,scripts/finnish-contact-reviews.mjs
+3449,fi-haukiputaan-uimahalli-vesi-jatuli-contact.phone,fi-haukiputaan-uimahalli-vesi-jatuli,contact.phone,Haukiputaan uimahalli Vesi-Jatuli · Jatuli service desk · phone,scripts/finnish-contact-reviews.mjs
+3450,fi-haukiputaan-uimahalli-vesi-jatuli-contact.email,fi-haukiputaan-uimahalli-vesi-jatuli,contact.email,Haukiputaan uimahalli Vesi-Jatuli · Jatuli service desk · email,scripts/finnish-contact-reviews.mjs
+3451,fi-himoisten-rantasauna-vehmaa-contact.phone,fi-himoisten-rantasauna-vehmaa,contact.phone,Himoisten rantasauna · Himoisten booking and enquiries before the Rautila heading · phone,scripts/finnish-contact-reviews.mjs
+3452,fi-hotelli-korpilampi-contact.email,fi-hotelli-korpilampi,contact.email,Hotelli Korpilampi · Hotel Korpilampi reception · email,scripts/finnish-contact-reviews.mjs
+3453,fi-hotelli-korpilampi-contact.phone,fi-hotelli-korpilampi,contact.phone,Hotelli Korpilampi · Hotel Korpilampi reception · phone,scripts/finnish-contact-reviews.mjs
+3454,fi-ilomantsin-uimahalli-contact.email,fi-ilomantsin-uimahalli,contact.email,Ilomantsin uimahalli · Ilomantsi pool ticket desk · email,scripts/finnish-contact-reviews.mjs
+3455,fi-iso-sauna-loppi-contact.email,fi-iso-sauna-loppi,contact.email,Iso sauna · Räyskälä winter swimming bookings and office · email,scripts/finnish-contact-reviews.mjs
+3456,fi-iso-sauna-loppi-contact.phone,fi-iso-sauna-loppi,contact.phone,Iso sauna · Räyskälä winter swimming bookings and office · phone,scripts/finnish-contact-reviews.mjs
+3457,fi-jyvaskylan-saunakyla-contact.email,fi-jyvaskylan-saunakyla,contact.email,Jämsän Saunakylä · Saunakylä office in Jämsä · email,scripts/finnish-contact-reviews.mjs
+3458,fi-jyvaskylan-saunakyla-contact.phone,fi-jyvaskylan-saunakyla,contact.phone,Jämsän Saunakylä · Saunakylä office in Jämsä · phone,scripts/finnish-contact-reviews.mjs
+3459,fi-kaenkosken-sauna-contact.phone,fi-kaenkosken-sauna,contact.phone,Käenkosken sauna · Parkanon Urheilijat sauna rental line · phone,scripts/finnish-contact-reviews.mjs
+3460,fi-kamp-spa-contact.email,fi-kamp-spa,contact.email,Kämp Spa · Kämp Spa contact · email,scripts/finnish-contact-reviews.mjs
+3461,fi-karhulan-uimahalli-contact.phone,fi-karhulan-uimahalli,contact.phone,Karhulan uimahalli · Karhula swimming hall LIPAS contact · phone,scripts/finnish-contact-reviews.mjs
+3462,fi-katismaan-saaren-sauna-sakyla-contact.email,fi-katismaan-saaren-sauna-sakyla,contact.email,Katismaan Saaren sauna · Katismaan Saari contact on the sauna page · email,scripts/finnish-contact-reviews.mjs
+3463,fi-katismaan-saaren-sauna-sakyla-contact.phone,fi-katismaan-saaren-sauna-sakyla,contact.phone,Katismaan Saaren sauna · Katismaan Saari contact on the sauna page · phone,scripts/finnish-contact-reviews.mjs
+3464,fi-kauhtuan-sauna-hameenkyro-contact.email,fi-kauhtuan-sauna-hameenkyro,contact.email,Kauhtuan sauna · Hämeenkyrön Talviuimarit at Kauhtuantie 6 · email,scripts/finnish-contact-reviews.mjs
+3465,fi-kauhtuan-sauna-hameenkyro-contact.phone,fi-kauhtuan-sauna-hameenkyro,contact.phone,Kauhtuan sauna · Hämeenkyrön Talviuimarit at Kauhtuantie 6 · phone,scripts/finnish-contact-reviews.mjs
+3466,fi-kiilopaan-savusauna-inari-contact.phone,fi-kiilopaan-savusauna-inari,contact.phone,Kiilopään savusauna · Smoke sauna booking line and email · phone,scripts/finnish-contact-reviews.mjs
+3467,fi-kiilopaan-savusauna-inari-contact.email,fi-kiilopaan-savusauna-inari,contact.email,Kiilopään savusauna · Smoke sauna booking line and email · email,scripts/finnish-contact-reviews.mjs
+3468,fi-kilon-uimahalli-contact.email,fi-kilon-uimahalli,contact.email,Kilon uimahalli · FitPit customer service for the Kilo pool · email,scripts/finnish-contact-reviews.mjs
+3469,fi-kitinvaparin-uimahalli-contact.email,fi-kitinvaparin-uimahalli,contact.email,KitinVaparin uimahalli · KitinVapari customer service · email,scripts/finnish-contact-reviews.mjs
+3470,fi-kiulu-rantasauna-vihti-contact.email,fi-kiulu-rantasauna-vihti,contact.email,Kiulu-rantasauna · Kiulu association reservations · email,scripts/finnish-contact-reviews.mjs
+3471,fi-koivurannan-saunalautta-oulu-contact.phone,fi-koivurannan-saunalautta-oulu,contact.phone,Koivurannan saunalautta · Contact on board and sauna raft reservations · phone,scripts/finnish-contact-reviews.mjs
+3472,fi-koivurannan-saunalautta-oulu-contact.email,fi-koivurannan-saunalautta-oulu,contact.email,Koivurannan saunalautta · Contact on board and sauna raft reservations · email,scripts/finnish-contact-reviews.mjs
+3473,fi-kontiolahden-avantouimarit-contact.email,fi-kontiolahden-avantouimarit,contact.email,Kontiolahden Avantouimarit · Kontiolahti winter swimmers association · email,scripts/finnish-contact-reviews.mjs
+3474,fi-kotiharjun-sauna-helsinki-contact.phone,fi-kotiharjun-sauna-helsinki,contact.phone,Kotiharjun sauna · Kotiharju sauna phone at Harjutorinkatu · phone,scripts/finnish-contact-reviews.mjs
+3475,fi-kuopion-saana-contact.phone,fi-kuopion-saana,contact.phone,Kuopion Saana · Restaurant and spa number at Siikaranta · phone,scripts/finnish-contact-reviews.mjs
+3476,fi-kuusijarven-saunat-vantaa-contact.phone,fi-kuusijarven-saunat-vantaa,contact.phone,Kuusijärven saunat · Kuusijärvi sauna page reception · phone,scripts/finnish-contact-reviews.mjs
+3477,fi-kuusijarven-saunat-vantaa-contact.email,fi-kuusijarven-saunat-vantaa,contact.email,Kuusijärven saunat · Kuusijärvi sauna page reception · email,scripts/finnish-contact-reviews.mjs
+3478,fi-laguuni-keilaniemi-contact.email,fi-laguuni-keilaniemi,contact.email,Laguuni Keilaniemi · Laguuni visitor contact for the water sports and sauna sites · email,scripts/finnish-contact-reviews.mjs
+3479,fi-laguuni-keilaniemi-contact.phone,fi-laguuni-keilaniemi,contact.phone,Laguuni Keilaniemi · Laguuni visitor contact for the water sports and sauna sites · phone,scripts/finnish-contact-reviews.mjs
+3480,fi-lapinlahden-sauna-helsinki-contact.phone,fi-lapinlahden-sauna-helsinki,contact.phone,Lapinlahden Sauna · Lähde café and sauna line · phone,scripts/finnish-contact-reviews.mjs
+3481,fi-lehtimaen-opiston-uimahalli-contact.email,fi-lehtimaen-opiston-uimahalli,contact.email,Lehtimäen Opiston uimahalli · Lehtimäki institute enquiries · email,scripts/finnish-contact-reviews.mjs
+3482,fi-loylykontti-espoo-contact.phone,fi-loylykontti-espoo,contact.phone,Löylykontti Kivenlahti · Löylykontti customer contact on the Kivenlahti page · phone,scripts/finnish-contact-reviews.mjs
+3483,fi-loylykontti-laaksolahti-contact.phone,fi-loylykontti-laaksolahti,contact.phone,Löylykontti Laaksolahti · Löylykontti customer contact on the Laaksolahti page · phone,scripts/finnish-contact-reviews.mjs
+3484,fi-loylykontti-matinkyla-espoo-contact.phone,fi-loylykontti-matinkyla-espoo,contact.phone,Löylykontti Matinkylä · Löylykontti customer contact on the Matinkylä page · phone,scripts/finnish-contact-reviews.mjs
+3485,fi-majvik-pools-sauna-contact.phone,fi-majvik-pools-sauna,contact.phone,Majvik Pools & Sauna · Majvik visitor contact · phone,scripts/finnish-contact-reviews.mjs
+3486,fi-majvik-pools-sauna-contact.email,fi-majvik-pools-sauna,contact.email,Majvik Pools & Sauna · Majvik visitor contact · email,scripts/finnish-contact-reviews.mjs
+3487,fi-makelanrinteen-uintikeskus-contact.phone,fi-makelanrinteen-uintikeskus,contact.phone,Mäkelänrinteen uintikeskus · Mäkelänkatu 49 venue desk · phone,scripts/finnish-contact-reviews.mjs
+3488,fi-malmin-uimahalli-contact.phone,fi-malmin-uimahalli,contact.phone,Malmin uimahalli · Pekanraitti 14 venue desk · phone,scripts/finnish-contact-reviews.mjs
+3489,fi-merimaskun-rantamakasiini-naantali-contact.email,fi-merimaskun-rantamakasiini-naantali,contact.email,Merimaskun Rantamakasiini · Rantamakasiini winter swimming enquiries · email,scripts/finnish-contact-reviews.mjs
+3490,fi-merimaskun-rantamakasiini-naantali-contact.phone,fi-merimaskun-rantamakasiini-naantali,contact.phone,Merimaskun Rantamakasiini · Rantamakasiini winter swimming enquiries · phone,scripts/finnish-contact-reviews.mjs
+3491,fi-muuramen-uimahalli-contact.phone,fi-muuramen-uimahalli,contact.phone,Muuramen uimahalli · Pool cashier and café · phone,scripts/finnish-contact-reviews.mjs
+3492,fi-nastolan-uimahalli-contact.phone,fi-nastolan-uimahalli,contact.phone,Nastolan uimahalli · Lahti municipal listing for Nastola at Urheilutie 4 · phone,scripts/finnish-contact-reviews.mjs
+3493,fi-niskalammen-rantasauna-puumala-contact.phone,fi-niskalammen-rantasauna-puumala,contact.phone,Niskalammen rantasauna · Sahanlahti Resort sauna day enquiries · phone,scripts/finnish-contact-reviews.mjs
+3494,fi-niskalammen-rantasauna-puumala-contact.email,fi-niskalammen-rantasauna-puumala,contact.email,Niskalammen rantasauna · Sahanlahti Resort sauna day enquiries · email,scripts/finnish-contact-reviews.mjs
+3495,fi-noitajarven-rantasauna-rauma-contact.email,fi-noitajarven-rantasauna-rauma,contact.email,Noitajärven rantasauna · Noitajärvi listing under the named beach · email,scripts/finnish-contact-reviews.mjs
+3496,fi-oittaan-saunat-contact.email,fi-oittaan-saunat,contact.email,Oittaan saunat · Restaurant desk for Oittaa sauna access during restaurant hours · email,scripts/finnish-contact-reviews.mjs
+3497,fi-oittaan-saunat-contact.phone,fi-oittaan-saunat,contact.phone,Oittaan saunat · Restaurant desk for Oittaa sauna access during restaurant hours · phone,scripts/finnish-contact-reviews.mjs
+3498,fi-oltermannikeskuksen-uima-allas-contact.email,fi-oltermannikeskuksen-uima-allas,contact.email,Oltermannikeskuksen uima-allas · Oltermanni centre enquiries · email,scripts/finnish-contact-reviews.mjs
+3499,fi-paasauna-ahtari-contact.email,fi-paasauna-ahtari,contact.email,Pääsauna · Kiulu visitor enquiries on the sauna page · email,scripts/finnish-contact-reviews.mjs
+3500,fi-pohjanrannan-kylpyla-contact.email,fi-pohjanrannan-kylpyla,contact.email,Pohjanrannan kylpylä · LIPAS spa record contact · email,scripts/finnish-contact-reviews.mjs
+3501,fi-rajaportin-sauna-tampere-contact.phone,fi-rajaportin-sauna-tampere,contact.phone,Rajaportin sauna · Rajaportti telephone at Pispalan valtatie 9 · phone,scripts/finnish-contact-reviews.mjs
+3502,fi-rantasauna-iitti-contact.phone,fi-rantasauna-iitti,contact.phone,Rantasauna · Radalla Resort reception · phone,scripts/finnish-contact-reviews.mjs
+3503,fi-rantasauna-iitti-contact.email,fi-rantasauna-iitti,contact.email,Rantasauna · Radalla Resort reception · email,scripts/finnish-contact-reviews.mjs
+3504,fi-ratevan-allasosasto-contact.email,fi-ratevan-allasosasto,contact.email,Ratevan allasosasto · Rateva pool booking contacts · email,scripts/finnish-contact-reviews.mjs
+3505,fi-ratevan-allasosasto-contact.phone,fi-ratevan-allasosasto,contact.phone,Ratevan allasosasto · Rateva pool booking contacts · phone,scripts/finnish-contact-reviews.mjs
+3506,fi-reipin-sauna-pirkkala-contact.email,fi-reipin-sauna-pirkkala,contact.email,Reipin sauna · Reippi sauna opening hours number and municipal reservations · email,scripts/finnish-contact-reviews.mjs
+3507,fi-reipin-sauna-pirkkala-contact.phone,fi-reipin-sauna-pirkkala,contact.phone,Reipin sauna · Reippi sauna opening hours number and municipal reservations · phone,scripts/finnish-contact-reviews.mjs
+3508,fi-rukatonttu-kuusamo-contact.email,fi-rukatonttu-kuusamo,contact.email,Rukatonttu · Rukatonttu sauna page contact · email,scripts/finnish-contact-reviews.mjs
+3509,fi-rukatonttu-kuusamo-contact.phone,fi-rukatonttu-kuusamo,contact.phone,Rukatonttu · Rukatonttu sauna page contact · phone,scripts/finnish-contact-reviews.mjs
+3510,fi-saaronniemen-saukkojen-sauna-turku-contact.email,fi-saaronniemen-saukkojen-sauna-turku,contact.email,Saaronniemen Saukkojen Sauna · Saaronniemi sauna enquiries during opening hours · email,scripts/finnish-contact-reviews.mjs
+3511,fi-saaronniemen-saukkojen-sauna-turku-contact.phone,fi-saaronniemen-saukkojen-sauna-turku,contact.phone,Saaronniemen Saukkojen Sauna · Saaronniemi sauna enquiries during opening hours · phone,scripts/finnish-contact-reviews.mjs
+3512,fi-sannan-sauna-helsinki-contact.email,fi-sannan-sauna-helsinki,contact.email,Sannan sauna · Sannan sauna bookings · email,scripts/finnish-contact-reviews.mjs
+3513,fi-sataman-viilu-sauna-jyvaskyla-contact.phone,fi-sataman-viilu-sauna-jyvaskyla,contact.phone,Sataman Viilu - Sauna · Viilu visitor telephone at Satamakatu 10 · phone,scripts/finnish-contact-reviews.mjs
+3514,fi-saukko-iisalmen-uimahalli-contact.phone,fi-saukko-iisalmen-uimahalli,contact.phone,Saukko Iisalmen uimahalli · Pool cashier during swimming hall hours · phone,scripts/finnish-contact-reviews.mjs
+3515,fi-saunaravintola-kuuma-tampere-contact.phone,fi-saunaravintola-kuuma-tampere,contact.phone,Saunaravintola Kuuma · Kuuma visitor info · phone,scripts/finnish-contact-reviews.mjs
+3516,fi-saunaravintola-kuuma-tampere-contact.email,fi-saunaravintola-kuuma-tampere,contact.email,Saunaravintola Kuuma · Kuuma visitor info · email,scripts/finnish-contact-reviews.mjs
+3517,fi-savusauna-alavieska-contact.phone,fi-savusauna-alavieska,contact.phone,Savusauna · Linnakallio smoke sauna contact · phone,scripts/finnish-contact-reviews.mjs
+3518,fi-savusauna-alavieska-contact.email,fi-savusauna-alavieska,contact.email,Savusauna · Linnakallio smoke sauna contact · email,scripts/finnish-contact-reviews.mjs
+3519,fi-siltamaen-uimahalli-contact.phone,fi-siltamaen-uimahalli,contact.phone,Siltamäen uimahalli · Siltamäki reception at Jousimiehentie 3 · phone,scripts/finnish-contact-reviews.mjs
+3520,fi-sinetan-saunahuone-rovaniemi-contact.phone,fi-sinetan-saunahuone-rovaniemi,contact.phone,Sinetän Saunahuone · Sinetän Saunahuone reservations · phone,scripts/finnish-contact-reviews.mjs
+3521,fi-sinetan-saunahuone-rovaniemi-contact.email,fi-sinetan-saunahuone-rovaniemi,contact.email,Sinetän Saunahuone · Sinetän Saunahuone reservations · email,scripts/finnish-contact-reviews.mjs
+3522,fi-sipoonjoen-perinnesauna-sipoo-contact.phone,fi-sipoonjoen-perinnesauna-sipoo,contact.phone,Sipoonjoen perinnesauna · Sipoo smoke sauna contact at Hindsbyntie 124 · phone,scripts/finnish-contact-reviews.mjs
+3523,fi-sipoonjoen-perinnesauna-sipoo-contact.email,fi-sipoonjoen-perinnesauna-sipoo,contact.email,Sipoonjoen perinnesauna · Sipoo smoke sauna contact at Hindsbyntie 124 · email,scripts/finnish-contact-reviews.mjs
+3524,fi-solbackan-uima-allas-contact.email,fi-solbackan-uima-allas,contact.email,Solbackan uima-allas · Solbacka LIPAS swimming pool contact · email,scripts/finnish-contact-reviews.mjs
+3525,fi-solvallan-rantasaunat-contact.phone,fi-solvallan-rantasaunat,contact.phone,Solvallan rantasaunat · Solvalla reception · phone,scripts/finnish-contact-reviews.mjs
+3526,fi-sotainvalidien-sauna-helsinki-contact.email,fi-sotainvalidien-sauna-helsinki,contact.email,Sotainvalidien sauna · Sotainvalidien sauna enquiries · email,scripts/finnish-contact-reviews.mjs
+3527,fi-st-george-care-contact.phone,fi-st-george-care,contact.phone,St. George Care · St George Care spa desk · phone,scripts/finnish-contact-reviews.mjs
+3528,fi-st-george-care-contact.email,fi-st-george-care,contact.email,St. George Care · St George Care spa desk · email,scripts/finnish-contact-reviews.mjs
+3529,fi-tapioland-contact.email,fi-tapioland,contact.email,Tapioland · Tapion Tupa visitor enquiries · email,scripts/finnish-contact-reviews.mjs
+3530,fi-teivaan-hehku-lahti-contact.email,fi-teivaan-hehku-lahti,contact.email,Teivaan Hehku · Teivaan Hehku contacts during opening hours · email,scripts/finnish-contact-reviews.mjs
+3531,fi-teivaan-hehku-lahti-contact.phone,fi-teivaan-hehku-lahti,contact.phone,Teivaan Hehku · Teivaan Hehku contacts during opening hours · phone,scripts/finnish-contact-reviews.mjs
+3532,fi-tenhonperan-rantasauna-rauma-contact.phone,fi-tenhonperan-rantasauna-rauma,contact.phone,Tenhonperän rantasauna · Municipal listing for Tenhonperän sauna · phone,scripts/finnish-contact-reviews.mjs
+3533,fi-toijalan-sataman-sauna-akaa-contact.email,fi-toijalan-sataman-sauna-akaa,contact.email,Toijalan sataman sauna · GoPark sauna and winter swimming · email,scripts/finnish-contact-reviews.mjs
+3534,fi-toijalan-sataman-sauna-akaa-contact.phone,fi-toijalan-sataman-sauna-akaa,contact.phone,Toijalan sataman sauna · GoPark sauna and winter swimming · phone,scripts/finnish-contact-reviews.mjs
+3535,fi-toolon-uimahalli-contact.phone,fi-toolon-uimahalli,contact.phone,Töölön uimahalli · Töölö hall at Topeliuksenkatu 41a · phone,scripts/finnish-contact-reviews.mjs
+3536,fi-tornion-uimahalli-kylpyla-contact.phone,fi-tornion-uimahalli-kylpyla,contact.phone,Tornion uimahalli-kylpylä · Tornio swimming hall cashier · phone,scripts/finnish-contact-reviews.mjs
+3537,fi-urheiluhallit-kallio-contact.phone,fi-urheiluhallit-kallio,contact.phone,Urheiluhallit Kallio · Kallio venue at Helsinginkatu 25 · phone,scripts/finnish-contact-reviews.mjs
+3538,fi-utsjoen-uimahalli-contact.email,fi-utsjoen-uimahalli,contact.email,Utsjoen uimahalli · Utsjoki swimming hall · email,scripts/finnish-contact-reviews.mjs
+3539,fi-uunisauna-karkkila-contact.email,fi-uunisauna-karkkila,contact.email,Uunisauna · Uunisauna office and opening hours contact · email,scripts/finnish-contact-reviews.mjs
+3540,fi-uunisauna-karkkila-contact.phone,fi-uunisauna-karkkila,contact.phone,Uunisauna · Uunisauna office and opening hours contact · phone,scripts/finnish-contact-reviews.mjs
+3541,fi-uusi-sauna-helsinki-contact.email,fi-uusi-sauna-helsinki,contact.email,Uusi Sauna · Uusi Sauna advance enquiries · email,scripts/finnish-contact-reviews.mjs
+3542,fi-uusi-sauna-helsinki-contact.phone,fi-uusi-sauna-helsinki,contact.phone,Uusi Sauna · Uusi Sauna advance enquiries · phone,scripts/finnish-contact-reviews.mjs
+3543,fi-valkealatalon-rantasauna-contact.phone,fi-valkealatalon-rantasauna,contact.phone,Valkealatalon uimahalli · Valkealatalo pool cashier · phone,scripts/finnish-contact-reviews.mjs
+3544,fi-valkealatalon-rantasauna-contact.email,fi-valkealatalon-rantasauna,contact.email,Valkealatalon uimahalli · Valkealatalo pool cashier · email,scripts/finnish-contact-reviews.mjs
+3545,fi-varvojarven-uimarannan-sauna-ja-kokoustila-salo-contact.email,fi-varvojarven-uimarannan-sauna-ja-kokoustila-salo,contact.email,Varvojärven uimarannan sauna- ja kokoustila · Varvojärvi association on municipal listing · email,scripts/finnish-contact-reviews.mjs
+3546,fi-veittijarven-sauna-ylojarvi-contact.email,fi-veittijarven-sauna-ylojarvi,contact.email,Veittijärven sauna · Veittijärvi club at Viljakkalantie 140 · email,scripts/finnish-contact-reviews.mjs
+3547,fi-veittijarven-sauna-ylojarvi-contact.phone,fi-veittijarven-sauna-ylojarvi,contact.phone,Veittijärven sauna · Veittijärvi club at Viljakkalantie 140 · phone,scripts/finnish-contact-reviews.mjs
+3548,fi-veteraanitalon-uima-allas-contact.email,fi-veteraanitalon-uima-allas,contact.email,Veteraanitalon uima-allas · Veteraanitalo enquiries · email,scripts/finnish-contact-reviews.mjs
+3549,fi-vierumaen-uimahalli-contact.email,fi-vierumaen-uimahalli,contact.email,Vierumäen uimahalli · Vierumäki customer service · email,scripts/finnish-contact-reviews.mjs
+3550,fi-viola-kodin-uima-allas-contact.email,fi-viola-kodin-uima-allas,contact.email,Viola-kodin uima-allas · Viola pool contact in LIPAS · email,scripts/finnish-contact-reviews.mjs
+3551,fi-vuosaaren-uimahalli-contact.phone,fi-vuosaaren-uimahalli,contact.phone,Vuosaaren uimahalli · Vuosaari hall at Tyynylaavantie 9 B · phone,scripts/finnish-contact-reviews.mjs
+3552,fi-puuhamaan-vesipuisto-contact.phone,fi-puuhamaan-vesipuisto,contact.phone,Puuhamaan vesipuisto · Puuhamaa desk during opening hours · phone,scripts/finnish-contact-reviews.mjs
+3553,fi-visulahden-vesipuisto-contact.phone,fi-visulahden-vesipuisto,contact.phone,Visulahden vesipuisto · Visulahti reception · phone,scripts/finnish-contact-reviews.mjs
+3554,fi-kaukajarven-sauna-tampere-contact.phone,fi-kaukajarven-sauna-tampere,contact.phone,Kaukajärven sauna · Kaukajärvi sauna · phone,scripts/finnish-contact-reviews.mjs
+3555,fi-suomensaaren-sauna-tampere-contact.phone,fi-suomensaaren-sauna-tampere,contact.phone,Suomensaaren sauna · Suomensaaren sauna enquiries and reservations · phone,scripts/finnish-contact-reviews.mjs
+3556,fi-saunaravintola-flou-tampere-contact.email,fi-saunaravintola-flou-tampere,contact.email,Saunaravintola FLOU · Flou contact on Rosendahlin waterfront page · email,scripts/finnish-contact-reviews.mjs
+3557,fi-saunaravintola-flou-tampere-contact.phone,fi-saunaravintola-flou-tampere,contact.phone,Saunaravintola FLOU · Flou contact on Rosendahlin waterfront page · phone,scripts/finnish-contact-reviews.mjs
+3558,fi-niemi-kapeen-savusauna-tampere-contact.phone,fi-niemi-kapeen-savusauna-tampere,contact.phone,Niemi-Kapeen savusauna · Niemi-Kapee reception · phone,scripts/finnish-contact-reviews.mjs
+3559,fi-niemi-kapeen-savusauna-tampere-contact.email,fi-niemi-kapeen-savusauna-tampere,contact.email,Niemi-Kapeen savusauna · Niemi-Kapee reception · email,scripts/finnish-contact-reviews.mjs
+3560,fi-kaunissaaren-niemen-sauna-helsinki-contact.email,fi-kaunissaaren-niemen-sauna-helsinki,contact.email,Niemen sauna (Kaunissaari) · Niemi sauna private event enquiries · email,scripts/finnish-contact-reviews.mjs
+3561,fi-kaunissaaren-perhesauna-helsinki-contact.email,fi-kaunissaaren-perhesauna-helsinki,contact.email,Perhesauna (Kaunissaari) · Perhesauna private event enquiries · email,scripts/finnish-contact-reviews.mjs
+3562,fi-uunisaaren-sauna-helsinki-contact.phone,fi-uunisaaren-sauna-helsinki,contact.phone,Uunisaaren sauna · Uunisaari customer service · phone,scripts/finnish-contact-reviews.mjs
+3563,fi-kakola-spa-contact.phone,fi-kakola-spa,contact.phone,Kakola Spa · Kakola spa contact desk · phone,scripts/finnish-contact-reviews.mjs
+3564,fi-kakola-spa-contact.email,fi-kakola-spa,contact.email,Kakola Spa · Kakola spa contact desk · email,scripts/finnish-contact-reviews.mjs
+3565,fi-mallassauna-oulu-contact.email,fi-mallassauna-oulu,contact.email,Mallassauna · Mallassauna at Pikisaarentie 15 · email,scripts/finnish-contact-reviews.mjs
+3566,fi-mallassauna-oulu-contact.phone,fi-mallassauna-oulu,contact.phone,Mallassauna · Mallassauna at Pikisaarentie 15 · phone,scripts/finnish-contact-reviews.mjs
+3567,fi-loylykontti-tuira-oulu-contact.phone,fi-loylykontti-tuira-oulu,contact.phone,Löylykontti Tuira · Löylykontti Tuira operator contact · phone,scripts/finnish-contact-reviews.mjs
+3568,fi-kankaan-sauna-jyvaskyla-contact.email,fi-kankaan-sauna-jyvaskyla,contact.email,Kankaan sauna · Kangas sauna reception and sales enquiries · email,scripts/finnish-contact-reviews.mjs
+3569,fi-kankaan-sauna-jyvaskyla-contact.phone,fi-kankaan-sauna-jyvaskyla,contact.phone,Kankaan sauna · Kangas sauna reception and sales enquiries · phone,scripts/finnish-contact-reviews.mjs
+3570,fi-lampila-jyvaskyla-contact.email,fi-lampila-jyvaskyla,contact.email,Lampila · Sauna Lampila · email,scripts/finnish-contact-reviews.mjs
+3571,fi-lampila-jyvaskyla-contact.phone,fi-lampila-jyvaskyla,contact.phone,Lampila · Sauna Lampila · phone,scripts/finnish-contact-reviews.mjs
+3572,fi-loylykontti-tahko-kuopio-contact.phone,fi-loylykontti-tahko-kuopio,contact.phone,Löylykontti Tahko · Löylykontti Tahko reception · phone,scripts/finnish-contact-reviews.mjs
+3573,fi-rauha-sauna-lounge-pori-contact.email,fi-rauha-sauna-lounge-pori,contact.email,Rauha Sauna & Lounge · Rauha Sauna contact · email,scripts/finnish-contact-reviews.mjs
+3574,fi-lahden-nosturi-contact.email,fi-lahden-nosturi,contact.email,Lahden Nosturi · Nosturi sauna email enquiries · email,scripts/finnish-contact-reviews.mjs
+3575,fi-mukkulan-kartanon-rantasaunat-contact.email,fi-mukkulan-kartanon-rantasaunat,contact.email,Mukkulan Kartanon rantasaunat · Mukkula reception and sauna rental desk · email,scripts/finnish-contact-reviews.mjs
+3576,fi-mukkulan-kartanon-rantasaunat-contact.phone,fi-mukkulan-kartanon-rantasaunat,contact.phone,Mukkulan Kartanon rantasaunat · Mukkula reception and sauna rental desk · phone,scripts/finnish-contact-reviews.mjs
+3577,fi-sauna-hermanni-helsinki-contact.email,fi-sauna-hermanni-helsinki,contact.email,Sauna Hermanni · Sauna Hermanni email and telephone · email,scripts/finnish-contact-reviews.mjs
+3578,fi-sauna-hermanni-helsinki-contact.phone,fi-sauna-hermanni-helsinki,contact.phone,Sauna Hermanni · Sauna Hermanni email and telephone · phone,scripts/finnish-contact-reviews.mjs
+3579,fi-loylykontti-sornainen-helsinki-contact.phone,fi-loylykontti-sornainen-helsinki,contact.phone,Löylykontti Sörnäinen · Löylykontti Sörnäinen customer phone · phone,scripts/finnish-contact-reviews.mjs
+3580,fi-furuvikin-rantasauna-helsinki-contact.phone,fi-furuvikin-rantasauna-helsinki,contact.phone,Furuvikin rantasauna · Furuvik beach sauna at Furuvikintie 5 · phone,scripts/finnish-contact-reviews.mjs
+3581,fi-villa-wuorion-rantasauna-helsinki-contact.phone,fi-villa-wuorion-rantasauna-helsinki,contact.phone,Villa Wuorion rantasauna · Wuorio sauna at Vuorilahdentie 5 · phone,scripts/finnish-contact-reviews.mjs
+3582,fi-usva-spa-helsinki-contact.phone,fi-usva-spa-helsinki,contact.phone,USVA Spa by Terhen · USVA spa contact at Mannerheimintie 5 · phone,scripts/finnish-contact-reviews.mjs
+3583,fi-usva-spa-helsinki-contact.email,fi-usva-spa-helsinki,contact.email,USVA Spa by Terhen · USVA spa contact at Mannerheimintie 5 · email,scripts/finnish-contact-reviews.mjs
+3584,fi-saunaravintola-kaihu-mikkeli-contact.email,fi-saunaravintola-kaihu-mikkeli,contact.email,Saunaravintola Kaihu · Kaihu sauna and lounge line and booking email · email,scripts/finnish-contact-reviews.mjs
+3585,fi-saunaravintola-kaihu-mikkeli-contact.phone,fi-saunaravintola-kaihu-mikkeli,contact.phone,Saunaravintola Kaihu · Kaihu sauna and lounge line and booking email · phone,scripts/finnish-contact-reviews.mjs
+3586,fi-rovaniemi-sauna-world-contact.email,fi-rovaniemi-sauna-world,contact.email,Rovaniemi Sauna World · Lapland Winter Park · email,scripts/finnish-contact-reviews.mjs
+3587,fi-rovaniemi-sauna-world-contact.phone,fi-rovaniemi-sauna-world,contact.phone,Rovaniemi Sauna World · Lapland Winter Park · phone,scripts/finnish-contact-reviews.mjs
+3588,fi-lakeuden-avantouimarit-seinajoki-contact.email,fi-lakeuden-avantouimarit-seinajoki,contact.email,Lakeuden Avantouimarit · Lakeus winter swimming reservation contacts · email,scripts/finnish-contact-reviews.mjs
+3589,fi-lakeuden-avantouimarit-seinajoki-contact.phone,fi-lakeuden-avantouimarit-seinajoki,contact.phone,Lakeuden Avantouimarit · Lakeus winter swimming reservation contacts · phone,scripts/finnish-contact-reviews.mjs
+3590,fi-hickaro-resort-kokkola-contact.email,fi-hickaro-resort-kokkola,contact.email,Hickarö Resort Sauna & Spa · Hickarö reception and enquiries · email,scripts/finnish-contact-reviews.mjs
+3591,fi-hickaro-resort-kokkola-contact.phone,fi-hickaro-resort-kokkola,contact.phone,Hickarö Resort Sauna & Spa · Hickarö reception and enquiries · phone,scripts/finnish-contact-reviews.mjs
+3592,fi-myllysaaren-sauna-lappeenranta-contact.email,fi-myllysaaren-sauna-lappeenranta,contact.email,Myllysaaren sauna · LiveLife sauna operator info · email,scripts/finnish-contact-reviews.mjs
+3593,fi-ukonlinnan-saunakyla-imatra-contact.phone,fi-ukonlinnan-saunakyla-imatra,contact.phone,Ukonlinnan saunakylä · Metsäterapiakeskus visitor contact · phone,scripts/finnish-contact-reviews.mjs
+3594,fi-tykkimaen-sauna-kouvola-contact.phone,fi-tykkimaen-sauna-kouvola,contact.phone,Tykkimäen Sauna · Tykkimäki sauna customer service · phone,scripts/finnish-contact-reviews.mjs
+3595,fi-tykkimaen-sauna-kouvola-contact.email,fi-tykkimaen-sauna-kouvola,contact.email,Tykkimäen Sauna · Tykkimäki sauna customer service · email,scripts/finnish-contact-reviews.mjs
+3596,fi-aurlahden-sauna-lohja-contact.email,fi-aurlahden-sauna-lohja,contact.email,Aurlahden sauna · Aurlahden sauna enquiries · email,scripts/finnish-contact-reviews.mjs
+3597,fi-pereensaaren-sauna-pirkkala-contact.email,fi-pereensaaren-sauna-pirkkala,contact.email,Pereensaaren sauna · Pereensaari sauna customer service · email,scripts/finnish-contact-reviews.mjs
+3598,fi-pereensaaren-sauna-pirkkala-contact.phone,fi-pereensaaren-sauna-pirkkala,contact.phone,Pereensaaren sauna · Pereensaari sauna customer service · phone,scripts/finnish-contact-reviews.mjs
+3599,fi-lempee-sauna-lempaala-contact.phone,fi-lempee-sauna-lempaala,contact.phone,Lempee Sauna · Lempee sauna operator telephone · phone,scripts/finnish-contact-reviews.mjs
+3600,fi-rantalan-sauna-lempaala-contact.email,fi-rantalan-sauna-lempaala,contact.email,Rantalan Sauna · Rantalan sauna contact desk · email,scripts/finnish-contact-reviews.mjs
+3601,fi-rantalan-sauna-lempaala-contact.phone,fi-rantalan-sauna-lempaala,contact.phone,Rantalan Sauna · Rantalan sauna contact desk · phone,scripts/finnish-contact-reviews.mjs
+3602,fi-alisniemen-sauna-nokia-contact.phone,fi-alisniemen-sauna-nokia,contact.phone,Alisniemen sauna · Alisniemi calls · phone,scripts/finnish-contact-reviews.mjs
+3603,fi-saunakeidas-joensuu-contact.email,fi-saunakeidas-joensuu,contact.email,Saunakeidas · Saunakeidas non-urgent enquiries · email,scripts/finnish-contact-reviews.mjs
+3604,fi-valvatin-sauna-perho-contact.phone,fi-valvatin-sauna-perho,contact.phone,Valvatin sauna · Valvatti sauna reservation phone · phone,scripts/finnish-contact-reviews.mjs
+3605,fi-inra-majan-sauna-hausjarvi-contact.email,fi-inra-majan-sauna-hausjarvi,contact.email,INRA-majan sauna · INRA-Maja at Uimalantie 27 · email,scripts/finnish-contact-reviews.mjs
+3606,fi-inra-majan-sauna-hausjarvi-contact.phone,fi-inra-majan-sauna-hausjarvi,contact.phone,INRA-majan sauna · INRA-Maja at Uimalantie 27 · phone,scripts/finnish-contact-reviews.mjs
+3607,fi-haikusauna-muurame-contact.phone,fi-haikusauna-muurame,contact.phone,Haikusauna · Haiku sauna telephone bookings · phone,scripts/finnish-contact-reviews.mjs
+3608,fi-revontulen-saunamaailma-hankasalmi-contact.phone,fi-revontulen-saunamaailma-hankasalmi,contact.phone,Revontulen Saunamaailma · Revontuli resort reception · phone,scripts/finnish-contact-reviews.mjs
+3609,fi-kinkamon-pirtin-savusauna-keuruu-contact.email,fi-kinkamon-pirtin-savusauna-keuruu,contact.email,Kinkamon pirtin savusauna · Kinkamon Pirtti visitor contact · email,scripts/finnish-contact-reviews.mjs
+3610,fi-kinkamon-pirtin-savusauna-keuruu-contact.phone,fi-kinkamon-pirtin-savusauna-keuruu,contact.phone,Kinkamon pirtin savusauna · Kinkamon Pirtti visitor contact · phone,scripts/finnish-contact-reviews.mjs
+3611,fi-pappilanniemen-avantouintipaikka-hattula-contact.email,fi-pappilanniemen-avantouintipaikka-hattula,contact.email,Pappilanniemen avantouintipaikka · Municipal information for Pappilanniemi · email,scripts/finnish-contact-reviews.mjs
+3612,fi-klipunkarin-sauna-kustavi-contact.phone,fi-klipunkarin-sauna-kustavi,contact.phone,Klipunkarin sauna · Klipunkari contact at Klipunkarintie 38 A · phone,scripts/finnish-contact-reviews.mjs
+3613,fi-lamminjarven-talviuintipaikka-kirkkonummi-contact.phone,fi-lamminjarven-talviuintipaikka-kirkkonummi,contact.phone,Lamminjärven talviuintipaikka · Kirkkonummi office for winter swimming keys · phone,scripts/finnish-contact-reviews.mjs
+3614,fi-syvajarven-talviuintipaikka-kirkkonummi-contact.phone,fi-syvajarven-talviuintipaikka-kirkkonummi,contact.phone,Syväjärven talviuintipaikka · Kirkkonummi office for winter swimming keys · phone,scripts/finnish-contact-reviews.mjs
+3615,fi-ykslammin-talviuimapaikka-hausjarvi-contact.email,fi-ykslammin-talviuimapaikka-hausjarvi,contact.email,Ykslammin talviuimapaikka · Ryttylä association mailbox for Ykslammi · email,scripts/finnish-contact-reviews.mjs
+3616,fi-strandis-talviuintisauna-luoto-contact.phone,fi-strandis-talviuintisauna-luoto,contact.phone,Strandis talviuintisauna · Strandis sauna information · phone,scripts/finnish-contact-reviews.mjs
+3617,fi-strandis-talviuintisauna-luoto-contact.email,fi-strandis-talviuintisauna-luoto,contact.email,Strandis talviuintisauna · Strandis sauna information · email,scripts/finnish-contact-reviews.mjs
+3618,fi-lykynlammen-saunamaailma-kontiolahti-contact.email,fi-lykynlammen-saunamaailma-kontiolahti,contact.email,Lykynlammen saunamaailma · Lykynlampi sauna world enquiries · email,scripts/finnish-contact-reviews.mjs
+3619,fi-lykynlammen-saunamaailma-kontiolahti-contact.phone,fi-lykynlammen-saunamaailma-kontiolahti,contact.phone,Lykynlammen saunamaailma · Lykynlampi sauna world enquiries · phone,scripts/finnish-contact-reviews.mjs
+3620,fi-ukkohallan-saunamaailma-hyrynsalmi-contact.phone,fi-ukkohallan-saunamaailma-hyrynsalmi,contact.phone,Ukkohallan Saunamaailma & Spa · Spa contact at Ukkohallantie 20 · phone,scripts/finnish-contact-reviews.mjs
+3621,fi-ukkohallan-saunamaailma-hyrynsalmi-contact.email,fi-ukkohallan-saunamaailma-hyrynsalmi,contact.email,Ukkohallan Saunamaailma & Spa · Spa contact at Ukkohallantie 20 · email,scripts/finnish-contact-reviews.mjs
+3622,fi-mustan-sauna-raahe-contact.email,fi-mustan-sauna-raahe,contact.email,Mustan Sauna · Mustan Sauna operator enquiries · email,scripts/finnish-contact-reviews.mjs
+3623,fi-urpolan-kartano-viikinkisauna-humppila-contact.email,fi-urpolan-kartano-viikinkisauna-humppila,contact.email,Urpolan kartano – Viikinkisaunan Saunamaailma · Urpola manor sauna · email,scripts/finnish-contact-reviews.mjs
+3624,fi-urpolan-kartano-viikinkisauna-humppila-contact.phone,fi-urpolan-kartano-viikinkisauna-humppila,contact.phone,Urpolan kartano – Viikinkisaunan Saunamaailma · Urpola manor sauna · phone,scripts/finnish-contact-reviews.mjs
+3625,fi-vesaniemen-avantosauna-kangasala-contact.email,fi-vesaniemen-avantosauna-kangasala,contact.email,Vesaniemen avantosauna · Vesaniemi winter swimming information desk · email,scripts/finnish-contact-reviews.mjs
+3626,fi-varjolan-savusauna-laukaa-contact.phone,fi-varjolan-savusauna-laukaa,contact.phone,Varjolan savusauna · Varjola visitor sales office · phone,scripts/finnish-contact-reviews.mjs
+3627,fi-varjolan-savusauna-laukaa-contact.email,fi-varjolan-savusauna-laukaa,contact.email,Varjolan savusauna · Varjola visitor sales office · email,scripts/finnish-contact-reviews.mjs
+3628,fi-avantosauna-lauteet-siilinjarvi-contact.email,fi-avantosauna-lauteet-siilinjarvi,contact.email,Avantosauna Lauteet · Lauteet at Jokisuuntie 16 · email,scripts/finnish-contact-reviews.mjs
+3629,fi-avantosauna-lauteet-siilinjarvi-contact.phone,fi-avantosauna-lauteet-siilinjarvi,contact.phone,Avantosauna Lauteet · Lauteet at Jokisuuntie 16 · phone,scripts/finnish-contact-reviews.mjs
+3630,fi-laitakarin-merihelmi-eurajoki-contact.phone,fi-laitakarin-merihelmi-eurajoki,contact.phone,Laitakarin Merihelmi · Merihelmi booking desk · phone,scripts/finnish-contact-reviews.mjs
+3631,fi-laitakarin-merihelmi-eurajoki-contact.email,fi-laitakarin-merihelmi-eurajoki,contact.email,Laitakarin Merihelmi · Merihelmi booking desk · email,scripts/finnish-contact-reviews.mjs
+3632,fi-saunaravintola-kaarna-kaarina-contact.email,fi-saunaravintola-kaarna-kaarina,contact.email,Saunaravintola Kaarna · Kaarna sales and enquiries · email,scripts/finnish-contact-reviews.mjs
+3633,fi-aisti-sauna-spa-place.operator,fi-aisti-sauna-spa,operator,AISTI Sauna & Spa · operator,scripts/finnish-places.mjs
+3634,fi-apian-sauna-valkeakoski-place.operator,fi-apian-sauna-valkeakoski,operator,Apian sauna · operator,scripts/finnish-places.mjs
+3635,fi-apian-sauna-valkeakoski-place.address,fi-apian-sauna-valkeakoski,address,Apian sauna · address,scripts/finnish-places.mjs
+3636,fi-arajarven-sauna-akaa-place.operator,fi-arajarven-sauna-akaa,operator,Arajärven sauna · operator,scripts/finnish-places.mjs
+3637,fi-base-eat-heat-kuusamo-place.operator,fi-base-eat-heat-kuusamo,operator,BASE Eat & Heat · operator,scripts/finnish-places.mjs
+3638,fi-base-eat-heat-kuusamo-place.address,fi-base-eat-heat-kuusamo,address,BASE Eat & Heat · address,scripts/finnish-places.mjs
+3639,fi-eloranta-eura-place.operator,fi-eloranta-eura,operator,Eloranta · operator,scripts/finnish-places.mjs
+3640,fi-eloranta-eura-place.address,fi-eloranta-eura,address,Eloranta · address,scripts/finnish-places.mjs
+3641,fi-forum-sauna-turku-place.operator,fi-forum-sauna-turku,operator,Forum Sauna · operator,scripts/finnish-places.mjs
+3642,fi-forum-sauna-turku-place.address,fi-forum-sauna-turku,address,Forum Sauna · address,scripts/finnish-places.mjs
+3643,fi-fressi-clubhouse-uima-allas-place.operator,fi-fressi-clubhouse-uima-allas,operator,Fressi Clubhouse / Uima-allas · operator,scripts/finnish-places.mjs
+3644,fi-hannukuru-sauna-enontekio-place.operator,fi-hannukuru-sauna-enontekio,operator,Hannukuru Sauna · operator,scripts/finnish-places.mjs
+3645,fi-hannukuru-sauna-enontekio-place.address,fi-hannukuru-sauna-enontekio,address,Hannukuru Sauna · address,scripts/finnish-places.mjs
+3646,fi-helsingin-suomalaisen-yhteiskoulun-uimahalli-place.operator,fi-helsingin-suomalaisen-yhteiskoulun-uimahalli,operator,Helsingin Suomalaisen Yhteiskoulun uimahalli · operator,scripts/finnish-places.mjs
+3647,fi-himoisten-rantasauna-vehmaa-place.operator,fi-himoisten-rantasauna-vehmaa,operator,Himoisten rantasauna · operator,scripts/finnish-places.mjs
+3648,fi-himoisten-rantasauna-vehmaa-place.address,fi-himoisten-rantasauna-vehmaa,address,Himoisten rantasauna · address,scripts/finnish-places.mjs
+3649,fi-iso-sauna-loppi-place.operator,fi-iso-sauna-loppi,operator,Iso sauna · operator,scripts/finnish-places.mjs
+3650,fi-iso-sauna-loppi-place.address,fi-iso-sauna-loppi,address,Iso sauna · address,scripts/finnish-places.mjs
+3651,fi-kairosmaja-sauna-pelkosenniemi-place.operator,fi-kairosmaja-sauna-pelkosenniemi,operator,Kairosmaja Sauna · operator,scripts/finnish-places.mjs
+3652,fi-kamp-spa-place.operator,fi-kamp-spa,operator,Kämp Spa · operator,scripts/finnish-places.mjs
+3653,fi-katismaan-saaren-sauna-sakyla-place.operator,fi-katismaan-saaren-sauna-sakyla,operator,Katismaan Saaren sauna · operator,scripts/finnish-places.mjs
+3654,fi-katismaan-saaren-sauna-sakyla-place.address,fi-katismaan-saaren-sauna-sakyla,address,Katismaan Saaren sauna · address,scripts/finnish-places.mjs
+3655,fi-kauhtuan-sauna-hameenkyro-place.operator,fi-kauhtuan-sauna-hameenkyro,operator,Kauhtuan sauna · operator,scripts/finnish-places.mjs
+3656,fi-kauhtuan-sauna-hameenkyro-place.address,fi-kauhtuan-sauna-hameenkyro,address,Kauhtuan sauna · address,scripts/finnish-places.mjs
+3657,fi-kaupinojan-sauna-tampere-place.operator,fi-kaupinojan-sauna-tampere,operator,Kaupinojan sauna · operator,scripts/finnish-places.mjs
+3658,fi-kesan-sauna-oulu-place.operator,fi-kesan-sauna-oulu,operator,Kesän Sauna · operator,scripts/finnish-places.mjs
+3659,fi-kiikoisten-rantasauna-sastamala-place.address,fi-kiikoisten-rantasauna-sastamala,address,Kiikoisten Rantasauna · address,scripts/finnish-places.mjs
+3660,fi-kiilopaan-savusauna-inari-place.operator,fi-kiilopaan-savusauna-inari,operator,Kiilopään savusauna · operator,scripts/finnish-places.mjs
+3661,fi-kiilopaan-savusauna-inari-place.address,fi-kiilopaan-savusauna-inari,address,Kiilopään savusauna · address,scripts/finnish-places.mjs
+3662,fi-kiulu-rantasauna-vihti-place.operator,fi-kiulu-rantasauna-vihti,operator,Kiulu-rantasauna · operator,scripts/finnish-places.mjs
+3663,fi-kiulu-rantasauna-vihti-place.address,fi-kiulu-rantasauna-vihti,address,Kiulu-rantasauna · address,scripts/finnish-places.mjs
+3664,fi-koivurannan-saunalautta-oulu-place.operator,fi-koivurannan-saunalautta-oulu,operator,Koivurannan saunalautta · operator,scripts/finnish-places.mjs
+3665,fi-koivurannan-saunalautta-oulu-place.address,fi-koivurannan-saunalautta-oulu,address,Koivurannan saunalautta · address,scripts/finnish-places.mjs
+3666,fi-kotiharjun-sauna-helsinki-place.operator,fi-kotiharjun-sauna-helsinki,operator,Kotiharjun sauna · operator,scripts/finnish-places.mjs
+3667,fi-kotiharjun-sauna-helsinki-place.address,fi-kotiharjun-sauna-helsinki,address,Kotiharjun sauna · address,scripts/finnish-places.mjs
+3668,fi-kulttuurisauna-helsinki-place.address,fi-kulttuurisauna-helsinki,address,Kulttuurisauna · address,scripts/finnish-places.mjs
+3669,fi-kuusijarven-saunat-vantaa-place.address,fi-kuusijarven-saunat-vantaa,address,Kuusijärven saunat · address,scripts/finnish-places.mjs
+3670,fi-kuusjoen-sauna-salo-place.address,fi-kuusjoen-sauna-salo,address,Kuusjoen sauna · address,scripts/finnish-places.mjs
+3671,fi-lapinlahden-sauna-helsinki-place.operator,fi-lapinlahden-sauna-helsinki,operator,Lapinlahden Sauna · operator,scripts/finnish-places.mjs
+3672,fi-lapinlahden-sauna-helsinki-place.address,fi-lapinlahden-sauna-helsinki,address,Lapinlahden Sauna · address,scripts/finnish-places.mjs
+3673,fi-loylykontti-espoo-place.operator,fi-loylykontti-espoo,operator,Löylykontti Kivenlahti · operator,scripts/finnish-places.mjs
+3674,fi-loylykontti-espoo-place.address,fi-loylykontti-espoo,address,Löylykontti Kivenlahti · address,scripts/finnish-places.mjs
+3675,fi-loylykontti-matinkyla-espoo-place.operator,fi-loylykontti-matinkyla-espoo,operator,Löylykontti Matinkylä · operator,scripts/finnish-places.mjs
+3676,fi-loylykontti-matinkyla-espoo-place.address,fi-loylykontti-matinkyla-espoo,address,Löylykontti Matinkylä · address,scripts/finnish-places.mjs
+3677,fi-marine-sauna-rauma-place.operator,fi-marine-sauna-rauma,operator,Marine Sauna · operator,scripts/finnish-places.mjs
+3678,fi-marine-sauna-rauma-place.address,fi-marine-sauna-rauma,address,Marine Sauna · address,scripts/finnish-places.mjs
+3679,fi-merimaskun-rantamakasiini-naantali-place.operator,fi-merimaskun-rantamakasiini-naantali,operator,Merimaskun Rantamakasiini · operator,scripts/finnish-places.mjs
+3680,fi-merimaskun-rantamakasiini-naantali-place.address,fi-merimaskun-rantamakasiini-naantali,address,Merimaskun Rantamakasiini · address,scripts/finnish-places.mjs
+3681,fi-naantalin-kylpyla-place.operator,fi-naantalin-kylpyla,operator,Naantalin kylpylä · operator,scripts/finnish-places.mjs
+3682,fi-niihaman-sauna-tampere-place.operator,fi-niihaman-sauna-tampere,operator,Niihaman sauna · operator,scripts/finnish-places.mjs
+3683,fi-niskalammen-rantasauna-puumala-place.operator,fi-niskalammen-rantasauna-puumala,operator,Niskalammen rantasauna · operator,scripts/finnish-places.mjs
+3684,fi-niskalammen-rantasauna-puumala-place.address,fi-niskalammen-rantasauna-puumala,address,Niskalammen rantasauna · address,scripts/finnish-places.mjs
+3685,fi-noitajarven-rantasauna-rauma-place.address,fi-noitajarven-rantasauna-rauma,address,Noitajärven rantasauna · address,scripts/finnish-places.mjs
+3686,fi-oltermannikeskuksen-uima-allas-place.operator,fi-oltermannikeskuksen-uima-allas,operator,Oltermannikeskuksen uima-allas · operator,scripts/finnish-places.mjs
+3687,fi-paasauna-ahtari-place.operator,fi-paasauna-ahtari,operator,Pääsauna · operator,scripts/finnish-places.mjs
+3688,fi-paasauna-ahtari-place.address,fi-paasauna-ahtari,address,Pääsauna · address,scripts/finnish-places.mjs
+3689,fi-palojarven-sauna-vihti-place.operator,fi-palojarven-sauna-vihti,operator,Palojärven sauna · operator,scripts/finnish-places.mjs
+3690,fi-pikisaaren-sauna-masku-place.address,fi-pikisaaren-sauna-masku,address,Pikisaaren sauna · address,scripts/finnish-places.mjs
+3691,fi-pitkajarven-rantasauna-rauma-place.address,fi-pitkajarven-rantasauna-rauma,address,Pitkäjärven rantasauna · address,scripts/finnish-places.mjs
+3692,fi-rajaportin-sauna-tampere-place.operator,fi-rajaportin-sauna-tampere,operator,Rajaportin sauna · operator,scripts/finnish-places.mjs
+3693,fi-rajaportin-sauna-tampere-place.address,fi-rajaportin-sauna-tampere,address,Rajaportin sauna · address,scripts/finnish-places.mjs
+3694,fi-rantasauna-iitti-place.operator,fi-rantasauna-iitti,operator,Rantasauna · operator,scripts/finnish-places.mjs
+3695,fi-rantasauna-iitti-place.address,fi-rantasauna-iitti,address,Rantasauna · address,scripts/finnish-places.mjs
+3696,fi-rantasauna-lohja-place.operator,fi-rantasauna-lohja,operator,Rantasauna · operator,scripts/finnish-places.mjs
+3697,fi-rantasauna-lohja-place.address,fi-rantasauna-lohja,address,Rantasauna · address,scripts/finnish-places.mjs
+3698,fi-reipin-sauna-pirkkala-place.address,fi-reipin-sauna-pirkkala,address,Reipin sauna · address,scripts/finnish-places.mjs
+3699,fi-rukatonttu-kuusamo-place.operator,fi-rukatonttu-kuusamo,operator,Rukatonttu · operator,scripts/finnish-places.mjs
+3700,fi-rukatonttu-kuusamo-place.address,fi-rukatonttu-kuusamo,address,Rukatonttu · address,scripts/finnish-places.mjs
+3701,fi-saaronniemen-saukkojen-sauna-turku-place.operator,fi-saaronniemen-saukkojen-sauna-turku,operator,Saaronniemen Saukkojen Sauna · operator,scripts/finnish-places.mjs
+3702,fi-saaronniemen-saukkojen-sauna-turku-place.address,fi-saaronniemen-saukkojen-sauna-turku,address,Saaronniemen Saukkojen Sauna · address,scripts/finnish-places.mjs
+3703,fi-sannan-sauna-helsinki-place.operator,fi-sannan-sauna-helsinki,operator,Sannan sauna · operator,scripts/finnish-places.mjs
+3704,fi-sannan-sauna-helsinki-place.address,fi-sannan-sauna-helsinki,address,Sannan sauna · address,scripts/finnish-places.mjs
+3705,fi-sataman-viilu-sauna-jyvaskyla-place.address,fi-sataman-viilu-sauna-jyvaskyla,address,Sataman Viilu - Sauna · address,scripts/finnish-places.mjs
+3706,fi-sauna-vitoren-parainen-place.address,fi-sauna-vitoren-parainen,address,Sauna Vitören · address,scripts/finnish-places.mjs
+3707,fi-saunaravintola-kuuma-tampere-place.address,fi-saunaravintola-kuuma-tampere,address,Saunaravintola Kuuma · address,scripts/finnish-places.mjs
+3708,fi-savusauna-alavieska-place.address,fi-savusauna-alavieska,address,Savusauna · address,scripts/finnish-places.mjs
+3709,fi-sinetan-saunahuone-rovaniemi-place.operator,fi-sinetan-saunahuone-rovaniemi,operator,Sinetän Saunahuone · operator,scripts/finnish-places.mjs
+3710,fi-sinetan-saunahuone-rovaniemi-place.address,fi-sinetan-saunahuone-rovaniemi,address,Sinetän Saunahuone · address,scripts/finnish-places.mjs
+3711,fi-sipoonjoen-perinnesauna-sipoo-place.address,fi-sipoonjoen-perinnesauna-sipoo,address,Sipoonjoen perinnesauna · address,scripts/finnish-places.mjs
+3712,fi-solbackan-uima-allas-place.operator,fi-solbackan-uima-allas,operator,Solbackan uima-allas · operator,scripts/finnish-places.mjs
+3713,fi-sotainvalidien-sauna-helsinki-place.operator,fi-sotainvalidien-sauna-helsinki,operator,Sotainvalidien sauna · operator,scripts/finnish-places.mjs
+3714,fi-sotainvalidien-sauna-helsinki-place.address,fi-sotainvalidien-sauna-helsinki,address,Sotainvalidien sauna · address,scripts/finnish-places.mjs
+3715,fi-suolijarven-sauna-tampere-place.address,fi-suolijarven-sauna-tampere,address,Suolijärven sauna · address,scripts/finnish-places.mjs
+3716,fi-teivaan-hehku-lahti-place.address,fi-teivaan-hehku-lahti,address,Teivaan Hehku · address,scripts/finnish-places.mjs
+3717,fi-tenhonperan-rantasauna-rauma-place.address,fi-tenhonperan-rantasauna-rauma,address,Tenhonperän rantasauna · address,scripts/finnish-places.mjs
+3718,fi-toijalan-sataman-sauna-akaa-place.operator,fi-toijalan-sataman-sauna-akaa,operator,Toijalan sataman sauna · operator,scripts/finnish-places.mjs
+3719,fi-toijalan-sataman-sauna-akaa-place.address,fi-toijalan-sataman-sauna-akaa,address,Toijalan sataman sauna · address,scripts/finnish-places.mjs
+3720,fi-uunisauna-karkkila-place.address,fi-uunisauna-karkkila,address,Uunisauna · address,scripts/finnish-places.mjs
+3721,fi-uusi-sauna-helsinki-place.address,fi-uusi-sauna-helsinki,address,Uusi Sauna · address,scripts/finnish-places.mjs
+3722,fi-varvojarven-uimarannan-sauna-ja-kokoustila-salo-place.operator,fi-varvojarven-uimarannan-sauna-ja-kokoustila-salo,operator,Varvojärven uimarannan sauna- ja kokoustila · operator,scripts/finnish-places.mjs
+3723,fi-varvojarven-uimarannan-sauna-ja-kokoustila-salo-place.address,fi-varvojarven-uimarannan-sauna-ja-kokoustila-salo,address,Varvojärven uimarannan sauna- ja kokoustila · address,scripts/finnish-places.mjs
+3724,fi-veittijarven-sauna-ylojarvi-place.operator,fi-veittijarven-sauna-ylojarvi,operator,Veittijärven sauna · operator,scripts/finnish-places.mjs
+3725,fi-veittijarven-sauna-ylojarvi-place.address,fi-veittijarven-sauna-ylojarvi,address,Veittijärven sauna · address,scripts/finnish-places.mjs
+3726,fi-verkkorannan-rantasauna-eurajoki-place.operator,fi-verkkorannan-rantasauna-eurajoki,operator,Verkkorannan rantasauna · operator,scripts/finnish-places.mjs
+3727,fi-verkkorannan-rantasauna-eurajoki-place.address,fi-verkkorannan-rantasauna-eurajoki,address,Verkkorannan rantasauna · address,scripts/finnish-places.mjs
+3728,fi-veteraanitalon-uima-allas-place.operator,fi-veteraanitalon-uima-allas,operator,Veteraanitalon uima-allas · operator,scripts/finnish-places.mjs
+3729,fi-viikinsaaren-rantasauna-tampere-place.address,fi-viikinsaaren-rantasauna-tampere,address,Viikinsaaren rantasauna · address,scripts/finnish-places.mjs
+3730,fi-villa-vihta-ikaalinen-place.operator,fi-villa-vihta-ikaalinen,operator,Villa Vihta · operator,scripts/finnish-places.mjs
+3731,fi-juurikkasaari-jyvaskyla-place.operator,fi-juurikkasaari-jyvaskyla,operator,Juurikkasaari · operator,scripts/finnish-places.mjs
+3732,fi-kankaan-sauna-jyvaskyla-place.operator,fi-kankaan-sauna-jyvaskyla,operator,Kankaan sauna · operator,scripts/finnish-places.mjs
+3733,fi-lampila-jyvaskyla-place.operator,fi-lampila-jyvaskyla,operator,Lampila · operator,scripts/finnish-places.mjs
+3734,lipas-fi-euran-uimahalli-divingTower,fi-euran-uimahalli,divingTower,Euran uimahalli · divingTower missing from register import,scripts/lipas-filters.mjs
+3735,lipas-fi-haapaveden-uimahalli-divingTower,fi-haapaveden-uimahalli,divingTower,Haapaveden uimahalli · divingTower missing from register import,scripts/lipas-filters.mjs
+3736,lipas-fi-hakunilan-uimahalli-cafe,fi-hakunilan-uimahalli,cafe,Hakunilan uimahalli · cafe missing from register import,scripts/lipas-filters.mjs
+3737,lipas-fi-helsingin-suomalaisen-yhteiskoulun-uimahalli-sauna,fi-helsingin-suomalaisen-yhteiskoulun-uimahalli,sauna,Helsingin Suomalaisen Yhteiskoulun uimahalli · sauna missing from register import,scripts/lipas-filters.mjs
+3738,lipas-fi-hervannan-uimahalli-divingTower,fi-hervannan-uimahalli,divingTower,Hervannan uimahalli · divingTower missing from register import,scripts/lipas-filters.mjs
+3739,lipas-fi-holiday-club-salla-temperature,fi-holiday-club-salla,temperature,Holiday Club Salla · temperature missing from register import,scripts/lipas-filters.mjs
+3740,lipas-fi-huittisten-uimahalli-divingTower,fi-huittisten-uimahalli,divingTower,Huittisten uimahalli · divingTower missing from register import,scripts/lipas-filters.mjs
+3741,lipas-fi-ilmajoen-uimahalli-divingTower,fi-ilmajoen-uimahalli,divingTower,Ilmajoen uimahalli · divingTower missing from register import,scripts/lipas-filters.mjs
+3742,lipas-fi-ilomantsin-uimahalli-divingTower,fi-ilomantsin-uimahalli,divingTower,Ilomantsin uimahalli · divingTower missing from register import,scripts/lipas-filters.mjs
+3743,lipas-fi-imatran-kylpyla-temperature,fi-imatran-kylpyla,temperature,Imatran Kylpylä · temperature missing from register import,scripts/lipas-filters.mjs
+3744,lipas-fi-inkeroisten-uimahalli-divingTower,fi-inkeroisten-uimahalli,divingTower,Inkeroisten uimahalli · divingTower missing from register import,scripts/lipas-filters.mjs
+3745,lipas-fi-jamsan-uimahalli-koskikara-divingTower,fi-jamsan-uimahalli-koskikara,divingTower,Jämsän uimahalli Koskikara · divingTower missing from register import,scripts/lipas-filters.mjs
+3746,lipas-fi-kaarinan-uimahalli-divingTower,fi-kaarinan-uimahalli,divingTower,Kaarinan uimahalli · divingTower missing from register import,scripts/lipas-filters.mjs
+3747,lipas-fi-karkolan-uimahalli-divingTower,fi-karkolan-uimahalli,divingTower,Kärkölän uimahalli · divingTower missing from register import,scripts/lipas-filters.mjs
+3748,lipas-fi-kemijarven-uimahalli-poukama-divingTower,fi-kemijarven-uimahalli-poukama,divingTower,Kemijärven uimahalli Poukama · divingTower missing from register import,scripts/lipas-filters.mjs
+3749,lipas-fi-kempeleen-uimahalli-zimmari-divingTower,fi-kempeleen-uimahalli-zimmari,divingTower,Kempeleen uimahalli Zimmari · divingTower missing from register import,scripts/lipas-filters.mjs
+3750,lipas-fi-kiteen-uimahalli-vespeli-divingTower,fi-kiteen-uimahalli-vespeli,divingTower,Kiteen uimahalli VesPeli · divingTower missing from register import,scripts/lipas-filters.mjs
+3751,lipas-fi-kitinvaparin-uimahalli-divingTower,fi-kitinvaparin-uimahalli,divingTower,KitinVaparin uimahalli · divingTower missing from register import,scripts/lipas-filters.mjs
+3752,lipas-fi-kiuruveden-uimahalli-cafe,fi-kiuruveden-uimahalli,cafe,Kiuruveden uimahalli · cafe missing from register import,scripts/lipas-filters.mjs
+3753,lipas-fi-kiuruveden-uimahalli-divingTower,fi-kiuruveden-uimahalli,divingTower,Kiuruveden uimahalli · divingTower missing from register import,scripts/lipas-filters.mjs
+3754,lipas-fi-kivimaan-uimahalli-divingTower,fi-kivimaan-uimahalli,divingTower,Kivimaan uimahalli · divingTower missing from register import,scripts/lipas-filters.mjs
+3755,lipas-fi-kontulan-uimahalli-hotTub,fi-kontulan-uimahalli,hotTub,Kontulan uimahalli · hotTub missing from register import,scripts/lipas-filters.mjs
+3756,lipas-fi-kristiinankaupungin-uimahalli-divingTower,fi-kristiinankaupungin-uimahalli,divingTower,Kristiinankaupungin uimahalli · divingTower missing from register import,scripts/lipas-filters.mjs
+3757,lipas-fi-kuhmon-uimahalli-divingTower,fi-kuhmon-uimahalli,divingTower,Kuhmon uimahalli · divingTower missing from register import,scripts/lipas-filters.mjs
+3758,lipas-fi-kurikan-uimahalli-molskis-divingTower,fi-kurikan-uimahalli-molskis,divingTower,Kurikan uimahalli Molskis · divingTower missing from register import,scripts/lipas-filters.mjs
+3759,lipas-fi-kuusamon-uimahalli-divingTower,fi-kuusamon-uimahalli,divingTower,Kuusamon uimahalli · divingTower missing from register import,scripts/lipas-filters.mjs
+3760,lipas-fi-kuusankosken-uimahalli-cafe,fi-kuusankosken-uimahalli,cafe,Kuusankosken uimahalli · cafe missing from register import,scripts/lipas-filters.mjs
+3761,lipas-fi-laitilan-uimahalli-sauna,fi-laitilan-uimahalli,sauna,Laitilan uimahalli · sauna missing from register import,scripts/lipas-filters.mjs
+3762,lipas-fi-laitilan-uimahalli-divingTower,fi-laitilan-uimahalli,divingTower,Laitilan uimahalli · divingTower missing from register import,scripts/lipas-filters.mjs
+3763,lipas-fi-lauritsalan-uimahalli-sauna,fi-lauritsalan-uimahalli,sauna,Lauritsalan uimahalli · sauna missing from register import,scripts/lipas-filters.mjs
+3764,lipas-fi-lauttasaaren-uimahalli-lauttasaaren-yhteiskoulu-sauna,fi-lauttasaaren-uimahalli-lauttasaaren-yhteiskoulu,sauna,Lauttasaaren uimahalli (Lauttasaaren yhteiskoulu) · sauna missing from register import,scripts/lipas-filters.mjs
+3765,lipas-fi-levi-hotel-spa-temperature,fi-levi-hotel-spa,temperature,Levi Hotel Spa · temperature missing from register import,scripts/lipas-filters.mjs
+3766,lipas-fi-lippumaen-uimahalli-divingTower,fi-lippumaen-uimahalli,divingTower,Lippumäen uimahalli · divingTower missing from register import,scripts/lipas-filters.mjs
+3767,lipas-fi-malmin-uimahalli-hotTub,fi-malmin-uimahalli,hotTub,Malmin uimahalli · hotTub missing from register import,scripts/lipas-filters.mjs
+3768,lipas-fi-martinlaakson-uimahalli-cafe,fi-martinlaakson-uimahalli,cafe,Martinlaakson uimahalli · cafe missing from register import,scripts/lipas-filters.mjs
+3769,lipas-fi-martinlaakson-uimahalli-divingTower,fi-martinlaakson-uimahalli,divingTower,Martinlaakson uimahalli · divingTower missing from register import,scripts/lipas-filters.mjs
+3770,lipas-fi-pietarsaaren-uimahalli-cafe,fi-pietarsaaren-uimahalli,cafe,Pietarsaaren Uimahalli · cafe missing from register import,scripts/lipas-filters.mjs
+3771,lipas-fi-pohjanrannan-kylpyla-temperature,fi-pohjanrannan-kylpyla,temperature,Pohjanrannan kylpylä · temperature missing from register import,scripts/lipas-filters.mjs
+3772,lipas-fi-pyhajarven-uimahalli-sauna,fi-pyhajarven-uimahalli,sauna,Pyhäjärven uimahalli · sauna missing from register import,scripts/lipas-filters.mjs
+3773,lipas-fi-rantakylan-uimahalli-divingTower,fi-rantakylan-uimahalli,divingTower,Rantakylän uimahalli · divingTower missing from register import,scripts/lipas-filters.mjs
+3774,lipas-fi-saksalan-uimahalli-divingTower,fi-saksalan-uimahalli,divingTower,Saksalan uimahalli · divingTower missing from register import,scripts/lipas-filters.mjs
+3775,lipas-fi-saukko-iisalmen-uimahalli-hotTub,fi-saukko-iisalmen-uimahalli,hotTub,Saukko Iisalmen uimahalli · hotTub missing from register import,scripts/lipas-filters.mjs
+3776,lipas-fi-siltamaen-uimahalli-cafe,fi-siltamaen-uimahalli,cafe,Siltamäen uimahalli · cafe missing from register import,scripts/lipas-filters.mjs
+3777,lipas-fi-tammisaaren-uimahalli-cafe,fi-tammisaaren-uimahalli,cafe,Tammisaaren uimahalli · cafe missing from register import,scripts/lipas-filters.mjs
+3778,lipas-fi-tikkurilan-uimahalli-cafe,fi-tikkurilan-uimahalli,cafe,Tikkurilan uimahalli · cafe missing from register import,scripts/lipas-filters.mjs
+3779,lipas-fi-uimahalli-heikinhalli-divingTower,fi-uimahalli-heikinhalli,divingTower,Uimahalli Heikinhalli · divingTower missing from register import,scripts/lipas-filters.mjs
+3780,lipas-fi-uimahalli-vesihiisi-divingTower,fi-uimahalli-vesihiisi,divingTower,Uimahalli Vesihiisi · divingTower missing from register import,scripts/lipas-filters.mjs
+3781,lipas-fi-urheiluhallit-kallio-cafe,fi-urheiluhallit-kallio,cafe,Urheiluhallit Kallio · cafe missing from register import,scripts/lipas-filters.mjs
+3782,lipas-fi-valkealatalon-uimahalli-cafe,fi-valkealatalon-uimahalli,cafe,Valkealatalon uimahalli · cafe missing from register import,scripts/lipas-filters.mjs
+3783,lipas-fi-valkealatalon-uimahalli-divingTower,fi-valkealatalon-uimahalli,divingTower,Valkealatalon uimahalli · divingTower missing from register import,scripts/lipas-filters.mjs
+3784,lipas-fi-vesiliikuntakeskus-sampola-divingTower,fi-vesiliikuntakeskus-sampola,divingTower,Vesiliikuntakeskus Sampola · divingTower missing from register import,scripts/lipas-filters.mjs
+3785,lipas-fi-vierumaen-uimahalli-sauna,fi-vierumaen-uimahalli,sauna,Vierumäen uimahalli · sauna missing from register import,scripts/lipas-filters.mjs
+3786,lipas-fi-isonkyron-uimahalli-cafe,fi-isonkyron-uimahalli,cafe,Uimahalli Pärske · cafe missing from register import,scripts/lipas-filters.mjs
+3787,lipas-fi-isonkyron-uimahalli-divingTower,fi-isonkyron-uimahalli,divingTower,Uimahalli Pärske · divingTower missing from register import,scripts/lipas-filters.mjs
+3788,lipas-fi-keravan-uimahalli-divingTower,fi-keravan-uimahalli,divingTower,Keravan uimahalli · divingTower missing from register import,scripts/lipas-filters.mjs
+3789,fi-espoonlahden-uimahalli-amenities.sauna,fi-espoonlahden-uimahalli,amenities.sauna,Espoonlahden uimahalli sauna municipal evidence,scripts/suomi-location-reviews.mjs
+3790,fi-porin-maauimala-amenities.accessible,fi-porin-maauimala,amenities.accessible,Porin maauimala accessible municipal evidence,scripts/suomi-location-reviews.mjs
+3791,fi-ouluntullin-avantosaunat-stale-ticket,fi-ouluntullin-avantosaunat,admission,Ouluntullin Avantosaunat · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3792,fi-keurusselan-kylpyla-stale-ticket,fi-keurusselan-kylpyla,admission,Keurusselän kylpylä · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3793,fi-ratevan-allasosasto-stale-ticket,fi-ratevan-allasosasto,admission,Ratevan allasosasto · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3794,fi-rajaportin-sauna-tampere-stale-ticket,fi-rajaportin-sauna-tampere,admission,Rajaportin sauna · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3795,fi-kumpulan-talviuintipaikka-stale-ticket,fi-kumpulan-talviuintipaikka,admission,Kumpulan rantasauna ja talviuintipaikka · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3796,fi-kallijarven-avantouintipaikka-stale-ticket,fi-kallijarven-avantouintipaikka,admission,Kallijärven avantouintipaikka · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3797,fi-muhoksen-uimahalli-stale-ticket,fi-muhoksen-uimahalli,admission,Muhoksen uimahalli · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3798,fi-xo-center-spa-stale-ticket,fi-xo-center-spa,admission,XO Center Spa · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3799,fi-sotkun-talviuintipaikka-stale-ticket,fi-sotkun-talviuintipaikka,admission,Sotkun talviuintipaikka · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3800,fi-sotkamon-talviuintipaikka-stale-ticket,fi-sotkamon-talviuintipaikka,admission,Sotkamon talviuintipaikka · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3801,fi-lylyn-pisara-stale-ticket,fi-lylyn-pisara,admission,Lylyn Pisara · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3802,fi-revontulen-saunamaailma-hankasalmi-stale-ticket,fi-revontulen-saunamaailma-hankasalmi,admission,Revontulen Saunamaailma · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3803,fi-sahanlammen-talviuintipaikka-stale-ticket,fi-sahanlammen-talviuintipaikka,admission,Sahanlammen talviuintipaikka · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3804,fi-pohjanrannan-kylpyla-stale-ticket,fi-pohjanrannan-kylpyla,admission,Pohjanrannan kylpylä · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3805,fi-valkealatalon-rantasauna-stale-ticket,fi-valkealatalon-uimahalli,admission,Valkealatalon rantasauna · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3806,fi-petajaveden-talviuintipaikka-stale-ticket,fi-petajaveden-talviuintipaikka,admission,Kirkonkylän rantauimalan talviuintipaikka · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3807,fi-hietajarven-rantasauna-stale-ticket,fi-hietajarven-rantasauna,admission,Hietajärven rantasauna · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3808,fi-hayrylan-avantouintipaikka-stale-ticket,fi-hayrylan-avantouintipaikka,admission,Häyrylän avantouintipaikka · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3809,fi-forum-sauna-turku-stale-ticket,fi-forum-sauna-turku,admission,Forum Sauna · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3810,fi-uusi-sauna-helsinki-stale-ticket,fi-uusi-sauna-helsinki,admission,Uusi Sauna · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3811,fi-kulttuurisauna-helsinki-stale-ticket,fi-kulttuurisauna-helsinki,admission,Kulttuurisauna · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3812,fi-vesannon-talviuintipaikka-stale-ticket,fi-vesannon-talviuintipaikka,admission,Kirkonkylän talviuintipaikka · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3813,fi-maskun-jaakarhut-stale-ticket,fi-maskun-jaakarhut,admission,Maskun Jääkarhujen talviuintipaikka · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3814,fi-storsvikin-talviuintipaikka-stale-ticket,fi-storsvikin-talviuintipaikka,admission,Störsvikin talviuintipaikka · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3815,fi-sysman-leirintaalueen-talviuintipaikka-stale-ticket,fi-sysman-leirintaalueen-talviuintipaikka,admission,Sysmän leirintäalueen talviuintipaikka · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3816,fi-haukiputaan-uimahalli-vesi-jatuli-stale-ticket,fi-haukiputaan-uimahalli-vesi-jatuli,admission,Haukiputaan uimahalli Vesi-Jatuli · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3817,fi-raatin-uimahalli-stale-ticket,fi-raatin-uimahalli,admission,Raatin uimahalli · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3818,fi-yrjonkatu-stale-ticket,fi-yrjonkatu,admission,Yrjönkadun uimahalli · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3819,fi-mynamaen-uimahalli-stale-ticket,fi-mynamaen-uimahalli,admission,Mynämäen uimahalli · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3820,fi-saunaravintola-kaarna-kaarina-stale-ticket,fi-saunaravintola-kaarna-kaarina,admission,Saunaravintola Kaarna · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs
+3821,fi-olosauna-stale-ticket,fi-olosauna,admission,Olosauna · Price hidden after its last check expired,scripts/fi-reviewed-tickets.mjs

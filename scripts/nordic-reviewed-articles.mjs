@@ -1,0 +1,89 @@
+import { createHash } from "node:crypto";
+import { readNordicVisitorDocument } from "./nordic-visitor-document.mjs";
+import { matchesNordicReviewPin, matchesReviewWebsite } from "./nordic-review-destination.mjs";
+import { nordicTicketReviews, recordNordicTicket } from "./nordic-reviewed-tickets.mjs";
+import { reviewSlot, ticketReviewSlots, weeklyReviewSlots } from "./nordic-review-slots.mjs";
+import { reviewedArticleFingerprint } from "./nordic-review-article-source.mjs";
+import { nordicVisitorReviews, recordNordicVisitorFacts } from "./nordic-reviewed-visitor-facts.mjs";
+import { nordicPoolReviews, recordNordicPoolReview } from "./nordic-reviewed-pools.mjs";
+
+// The Nordic publisher runs twice an hour. Spread these operator pages
+// across a week so a changed article never retries on every timetable run.
+const bySection = new Map();
+const pages = new Map();
+for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketReviews]) {
+  for (const [id, reviews] of collection) for (const rule of reviews) {
+    if (!rule.digest || !rule.destination) continue;
+    const token = id + "\n" + rule.url;
+    if (!pages.has(token)) {
+      const page = { sectionId: id, url: rule.url, rules: [], keys: [] };
+      pages.set(token, page);
+      if (!bySection.has(id)) bySection.set(id, []);
+      bySection.get(id).push(page);
+    }
+    const page = pages.get(token);
+    if (rule.pdfPage) page.readDocument = readNordicVisitorDocument;
+    page.rules.push(rule);
+    page.keys = [...new Set([...page.keys, ...articleKeys(rule)])];
+  }
+}
+for (const market of ["dk", "no", "is"]) {
+  const local = [...pages.values()].filter(page => page.sectionId.startsWith(market + "-"));
+  const prices = ticketReviewSlots(local.filter(page => page.keys.includes("admission")).map(page => page.url));
+  const other = weeklyReviewSlots(local.filter(page => !prices.has(page.url)).map(page => page.url));
+  for (const page of local) {
+    page.slot = prices.get(page.url) ?? other.get(page.url);
+    page.interval = prices.has(page.url) ? 24 : 336;
+  }
+}
+
+function articleKeys(rule) {
+  const keys = Object.keys(rule.amenities ?? {});
+  if (rule.note || rule.visitLinkTitle) keys.push("visitor");
+  if (rule.offer) keys.push("admission");
+  if (rule.pools?.some(pool => pool.measuredLength || pool.width || pool.depth || pool.depthMaximum)) keys.push("dimensions");
+  if (rule.pools?.some(pool => pool.temperature || pool.temperatureRangeApproximate || pool.temperatureMinimum != null ||
+      pool.temperatureApproximate != null)) keys.push("temperature");
+  return keys;
+}
+
+function matches(rule, facility, section, checkedAt) {
+  return facility.id === (rule.facilityId ?? rule.sectionId) && section.id === rule.sectionId &&
+    matchesReviewWebsite(section, rule.website ?? rule.url) && matchesNordicReviewPin(facility, section, rule.destination) &&
+    (!rule.from || Date.parse(checkedAt) >= Date.parse(rule.from)) &&
+    (!rule.until || Date.parse(checkedAt) < Date.parse(rule.until)) &&
+    Date.parse(rule.checkedAt) <= Date.parse(checkedAt);
+}
+
+export function nordicReviewedArticles(market, facility, checkedAt, planning = false) {
+  const slot = reviewSlot(checkedAt);
+  return facility.sections.flatMap(section => (bySection.get(section.id) ?? []).flatMap(page => {
+    if (!page.sectionId.startsWith(market + "-") || !planning && page.slot !== slot % page.interval) return [];
+    // An expired tariff must not disable measurements on the same page.
+    const rules = page.rules.filter(rule => matches(rule, facility, section, checkedAt));
+    if (!rules.length) return [];
+    if (rules.length === page.rules.length) return [page];
+    return [{ ...page, rules, keys: [...new Set(rules.flatMap(articleKeys))] }];
+  }));
+}
+
+export function applyNordicReviewedArticle(page, section, data, checkedAt) {
+  // A municipal facility inventory can cover multiple pool buildings. Only
+  // the exact edition reviewed for each named venue confirms its facts.
+  const digest = page.readDocument
+    ? createHash("sha256").update(data).digest("hex")
+    : reviewedArticleFingerprint(data, page.url).digest;
+  if (page.sectionId !== section.id || page.rules.some(rule => rule.sectionId !== section.id ||
+      rule.url !== page.url || digest !== rule.digest ||
+      rule.from && !(Date.parse(checkedAt) >= Date.parse(rule.from)) ||
+      rule.until && !(Date.parse(checkedAt) < Date.parse(rule.until)) ||
+      !matchesReviewWebsite(section, rule.website ?? rule.url) || !(Date.parse(rule.checkedAt) <= Date.parse(checkedAt)))) {
+    throw new Error("Operator article changed. Review the current wording before refreshing these facts.");
+  }
+  const source = { url: page.url, checkedAt };
+  for (const rule of page.rules) {
+    if (rule.pools) recordNordicPoolReview(section, rule, source, true);
+    else if (rule.offer) recordNordicTicket(section, rule, source, true);
+    else recordNordicVisitorFacts(section, rule, source, true);
+  }
+}

@@ -9,6 +9,11 @@ const farum = {
   edition: "2026-12-01 11.47",
   proof: "9ec61cee888c038df1fe10b4c338cbd9f89e594d49bc70bedf7d40572d36367f",
 };
+const farumWinter = {
+  ...farum,
+  edition: "2026-12-16 07.48",
+  proof: "4c59b60d416f25795f6c859d3af6ce655e9375aa78d8aea564671021f0934cc8",
+};
 const vaerloese = {
   id: "dk-vaerloese-svoemmehal",
   url: "https://vaerlosesvommehal.furesoe.dk/aabningstider-og-priser",
@@ -79,12 +84,35 @@ function vaerloeseSchedule(source) {
   ]};
 }
 
+// Only the checked municipal page proves these pools. The main-hall
+// programme remains facility-only because 50 m lanes switch to 25 m.
+function farumDetails(facility, section, parsed) {
+  const source = parsed.hours[0].source;
+  if (facility.id !== farum.id || facility.municipalityCode !== "190" || section.id !== farum.id ||
+    section.name !== "Farum Svømmehal" || source.url !== farum.url || !parsed.farumWinter) return;
+  if (!section.pools.length && !section.poolCount && !section.sources.poolMeasurements) {
+    section.pools = [
+      { name: "50 m bassin", kind: "lap", length: 50 },
+      { name: "Soppebassin", kind: "leisure", temperature: [32, 32], temperatureSource: source },
+      { name: "Varmtvandsbassinet", temperature: [34, 34], temperatureSource: source },
+    ];
+    section.sources.poolMeasurements = source;
+  }
+  if (section.amenities.hotTub?.available == null && !section.amenities.hotTub?.source) {
+    section.amenities.hotTub = { available: true, source };
+  }
+}
+
 export const furesoePools = [[farum,farumSchedule],[vaerloese,vaerloeseSchedule]].map(([spec,schedule]) => ({
   id:spec.id,url:spec.url,parse(html,source,candidate) {
     const now = new Date(source?.checkedAt ?? "");
     const day = Number.isFinite(now.getTime()) ? copenhagen.format(now) : "";
     if (candidate !== spec.id || source?.url !== spec.url || day < from || day > until) fail("venue or review window");
-    if (furesoeEdition(html,spec) !== spec.proof) fail("visible operational edition");
-    return schedule(source);
+    const reviewed = spec === farum && day >= "2026-12-16" ? farumWinter : spec;
+    if (furesoeEdition(html, reviewed) !== reviewed.proof) fail("visible operational edition");
+    const result = schedule(source);
+    if (reviewed === farumWinter) result.farumWinter = true;
+    return result;
   },
+  ...(spec === farum && { applyDetails: farumDetails }),
 }));

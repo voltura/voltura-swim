@@ -1,0 +1,61 @@
+Number,Record,Venue or example,Field,Correction or issue,Implementation or check
+1,app-001,camp-ripan-aurora-spa,section.booking,Optional day-pass reservations vanished on venues allowing drop-in visits,src/views.ts
+2,app-002,medley-munktellbadet,section.visit.links,Visitor links with the same destination lost earlier descriptions,src/views.ts
+3,app-003,arena-skovde,section.visit.notes,Area-specific visit conditions appeared to apply across the venue,src/views.ts
+4,app-004,dk-sportium-svoemmehal,section.spaName,Spa identity was hidden on a shared facility website,src/views.ts
+5,app-005,Two-area test venue,section.address,A shared address was incorrectly assigned to the area listing a phone,src/views.ts
+6,app-006,Private and school test venues,exceptions.intervals.publicBookable,Holiday overrides could offer private sessions as public bookings,src/views.ts
+7,app-007,Holiday test venue,exceptions.intervals.note,Dated swimming exceptions discarded session conditions,src/views.ts
+8,app-008,Shared plan test venue,SharedSwimPlan.length and temperature,Shared plans omitted the requested pool constraints,src/views.ts
+9,app-009,Two-area plan test venue,DirectoryResult.planMatches,A shared session did not identify its matched pool area,src/views.ts
+10,app-010,Lane-plan test venue,DirectoryResult.laneInfo,Shared plans lost the confirmed lane count shown on the matched card,src/views.ts
+11,app-011,eriksdalsbadet (simulated catalogue refresh),section.address and location,An open directions dialog retained routes to a corrected or withdrawn entrance,src/main.ts
+12,app-012,eriksdalsbadet (simulated offline event),directions button focus,Closing directions after a directory refresh stranded keyboard users,src/main.ts
+13,app-013,Swedish directory footer,privacy button focus,The privacy link lost keyboard focus after an offline refresh,src/main.ts
+14,app-014,eriksdalsbadet (simulated gallery update),detail tab focus,Withdrawing the selected detail tab left keyboard focus on the page body,src/main.ts
+15,app-015,Stockholm,municipality search,Municipality picker failed with the full municipal name,src/main.ts
+16,app-016,eriksdalsbadet (simulated operator change),directory picker options,Open operator choices missed catalogue changes,src/main.ts
+17,app-017,Mixed access test venue,availability.today,Reservation-only hours could extend a walk-in timetable,src/availability.ts
+18,app-018,Early admission test venue,Hours.entryBeforeSwim,Conflicting gate rules allowed early arrival,src/availability.ts
+19,app-019,Holiday test venue,holiday rules and section.closure,Holiday summaries advertised an opening during a full closure,src/views.ts
+20,app-020,Overnight test venue,Filters.open and amenities,An opening window across midnight used the previous day’s amenity outages,src/directory.ts
+21,app-021,vana-spa-vasastan,facility.hotel,Hotel searches led to spa pages without the hotel name,src/views.ts
+22,app-022,osterasbadet,section.website,A secondary swimming area lost its separate website,src/views.ts
+23,app-023,brahogsbadet,section.name,A published pool-area name was replaced by the setting alone,src/views.ts
+24,app-024,bassangen-pa-hedens-by,section.booking,Temporary closures removed the official reservation link for visits after reopening,src/views.ts
+25,app-025,alundabadet,section.visit.links with section.admission,A price listing hid a separate accessibility or visitor-rules label,src/views.ts
+26,app-026,Holiday admission fixture,dated entry overrides,A holiday entry cutoff looked like the end of swimming,src/views.ts
+27,app-027,Extended holiday fixture,planned visit and exceptions,The selected holiday vanished beyond the initial dates,src/views.ts
+28,app-028,Annual and dated holiday fixture,holiday disclosures,Two identical holiday controls split one calendar out of order,src/views.ts
+29,app-029,Weekly ticket-office fixture,entry.week,Unknown ticket-office days vanished from an otherwise published week,src/views.ts
+30,app-030,Future booking fixture,availability.bookingWindows,Separate booking windows disappeared after opening the card,src/views.ts
+31,app-031,Overnight test venue,mapAvailabilitySummary.hours,Expired map hours looked like the duration of tomorrow's opening,src/views.ts
+32,app-032,Future lap-swim test venue,mapAvailabilitySummary.planMatches,Planned map windows omitted the programme and date,src/views.ts
+33,app-033,medley-centralbadet,photosView.aria-label,Separate gallery buttons shared one accessible name,src/views.ts
+34,app-034,Duplicate gallery test venue,gallery.photo.preview,A licensed gallery entry could lose the working preview from its duplicate,src/photos.ts
+35,app-035,Image endpoint test venues,facilityThumbnails ownership,Distinct image IDs were treated as a shared thumbnail,src/photos.ts
+36,app-036,vana-spa-vasastan,findFacilities.query,Hotel searches stopped working when the municipality included its suffix,src/directory.ts
+37,app-037,Weekly booking test venue,mapAvailabilitySummary.bookingSlots,Map popups repeated same-day booking slots,src/views.ts
+38,app-038,arena-skovde,section.name on map,Map pins showed a generic pool area without its venue,src/map.ts
+39,app-039,eriksdalsbadet test gallery,photo viewer licence focus,Losing a licence link stranded keyboard focus in the photo viewer,src/main.ts
+40,app-040,eriksdalsbadet test gallery,reconnection and image fallback,Failed gallery photos remained hidden after a connection returned,src/main.ts
+41,app-041,eriksdalsbadet test gallery,venue-warmup.prefetchMapAssets,Blocked worker storage prevented venue images from warming,src/venue-warmup.ts
+42,app-042,toftagarden-pool,loadCataloguePhrases,Blocked worker storage prevented translated catalogue labels from loading,src/catalogue-localization.ts
+43,app-043,medley-centralbadet,scheduleRows.selected,Planned visits showed the wrong day's detailed lane count,src/views.ts
+44,app-044,eriksdalsbadet,scheduleRows.datedTitle,Generated schedule links ignored the selected distance units,src/views.ts
+45,app-045,medley-munktellbadet,scheduleRows.aria-label,Adjacent lane schedule controls shared identical accessible names,src/views.ts
+46,app-046,Next-week timetable test venue,weekly.visitDate,Shared swim plans showed the wrong weekly timetable outside the current week,src/views.ts
+47,app-047,dk-kai-vandkulturhuset-papiroeen,sectionHours.spaSource,Wellness links vanished when the visitor opened a different entrance directly,src/views.ts
+48,app-048,Timed lane closure test venue,findFacilities.open,Opening within ignored a lane reopening inside the chosen time window,src/directory.ts
+49,app-049,alnobadet,pool.width and pool.depth,Published pool widths and depths were absent from the Pools tab,src/model.ts
+50,app-050,bjorndammens-simhall,pools[0].depthMaximum,Björndammen attributed its children's depth to the main swimming basin,data/registered-venues.json
+51,app-051,"fagerstahallen, ratansbadet",pool.depthApproximate,Estimated pool depths were encoded as exact measurements,data/registered-venues.json
+52,dashboard-baby,aquasund-malmo,babysim,The queue requested baby swimming research despite a valid single-section programme.,scripts/collection-health.mjs
+53,dashboard-classes,single-section test,classes,The dashboard missed classes listed for the local day when the amenity field was unknown.,scripts/collection-health.mjs
+54,dashboard-tower,hoganas-sportcenter,divingTower,A named diving tower pool contributed to the public filter but the dashboard called it unknown.,scripts/collection-health.mjs
+55,dashboard-spa,villa-foresta-acqua-di-foresta,spa,The spa was known but the registry omitted its only source.,scripts/collection-health.mjs
+56,dashboard-access,medley-huvudstabadet,accessible,Accessibility used the general amenity source instead of its specific evidence.,scripts/collection-health.mjs
+57,dashboard-picker,collection dashboard,picker,"The field selector omitted admissions, temperatures, dimensions, visitor information and diagnostic fields.",scripts/collection-dashboard-view.mjs
+58,dashboard-deferred,collection dashboard,deferred,A static report excluded deferred reviews and had no way to reveal them.,scripts/collection-dashboard-view.mjs
+59,dashboard-columns,collection dashboard,columns,A missing or reordered property put a manual review value under the wrong column.,scripts/collection-dashboard-view.mjs
+60,dashboard-visible-prices,Six-market admission coverage,admission.visible,The dashboard treated stale admission amounts hidden from visitors as fully current.,scripts/collection-health.mjs

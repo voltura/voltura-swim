@@ -113,3 +113,41 @@ test("the reviewed Saltsjöqvarn pool correction survives stale snapshots and st
     assert.deepEqual(facilityAmenity(facility, "hotTub"), { available: false });
   }
 });
+
+test("an optional course end is a real calendar date and survives snapshot validation", () => {
+  const catalogue = structuredClone(checkedIn);
+  const s = catalogue.facilities[0].sections[0];
+  s.amenities.classes = {available:true, validTo:"2027-03-03", source:s.sources.hours};
+  assert.equal(isCatalogSnapshot(catalogue),true);
+  assert.equal(s.amenities.classes.validTo,"2027-03-03");
+  s.amenities.classes.validTo = "2027-02-29";
+  assert.equal(isCatalogSnapshot(catalogue),false);
+});
+
+test("course guidance must be brief and attached to a confirmed source", () => {
+  const catalogue = structuredClone(checkedIn);
+  const section = catalogue.facilities[0].sections[0];
+  const entry = { available: true, source: section.sources.hours, guidance: "Follow the exercise video in the pool" };
+  section.amenities.classes = entry;
+  assert.equal(isCatalogSnapshot(catalogue), true);
+  for (const change of [{ available: false }, { source: undefined }, { guidance: [] }, { guidance: " " }, { guidance: "X".repeat(501) }]) {
+    section.amenities.classes = { ...entry, ...change };
+    assert.equal(isCatalogSnapshot(catalogue), false);
+  }
+});
+
+test("visitor guidance can explain a confirmed restriction but cannot qualify an unknown or undated amenity", () => {
+  const catalogue = structuredClone(checkedIn);
+  const section = catalogue.facilities[0].sections[0];
+  const source = section.sources.hours;
+  const entry = { available: false, source, guidance: "This spa is reserved for adults." };
+  section.amenities.babysim = entry;
+  assert.equal(isCatalogSnapshot(catalogue), true);
+  section.amenities.babysim = { ...entry, available: true, guidance: "Reserve an infant session before arrival." };
+  assert.equal(isCatalogSnapshot(catalogue), true);
+  for (const change of [{ source: undefined }, { source: { ...source, checkedAt: "" } }, { available: null },
+    { guidance: "X".repeat(501) }, { guidance: " " }]) {
+    section.amenities.babysim = { ...entry, ...change };
+    assert.equal(isCatalogSnapshot(catalogue), false);
+  }
+});

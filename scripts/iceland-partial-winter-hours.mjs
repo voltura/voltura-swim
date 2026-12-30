@@ -9,7 +9,8 @@ function verify(html, url, title, proof) {
   const identity = $('meta[property="og:url"]');
   $("p,li,br,h1,div,span,strong,td,tr").each((_, node) => { $(node).before(" ").after(" "); });
   const body = normalized($("body").text());
-  const rest = body.replace(proof, "");
+  // "viðhalda unglegum ljóma" describes a facial treatment, not a maintenance closure.
+  const rest = body.replace(proof, "").replace("viðhalda unglegum ljóma.", "");
   if (identity.length !== 1 || identity.attr("content") !== url || normalized($("title").text()) !== title ||
     rest === body || /\d{1,2}:\d\d|lokað|lokuð|lokun|viðhald|breyttir|closed|maintenance|christmas|holiday|jól|áramót/iu.test(rest)) {
     throw Error("Iceland winter opening hours or identity changed: " + url);

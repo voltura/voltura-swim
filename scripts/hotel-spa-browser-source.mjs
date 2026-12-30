@@ -2,11 +2,18 @@ import { load } from "cheerio";
 
 export const kallanRelaxUrl = "https://kallanhotel.com/relax";
 
+const vidaContent = "https://c--aa9a80bc-45c7-4f47-a288-fd834462352f-prod.lovable.cloud/rest/v1/site_content";
+export const vidaSpaUrl = "https://www.sodraberget.se/spa/";
+
 const sources = new Map([
   ["https://www.hotellostersund.se/spa", { marker: "h1", title: "Cloud Spa" }],
   ["https://www.sodraberget.se/", {
     marker: "main section a[href='/spa']", title: "VIDA Spa",
-    contentApi: "https://bafxsbxviiqizretexrj.supabase.co/rest/v1/site_content",
+    contentApi: vidaContent,
+  }],
+  [vidaSpaUrl, {
+    marker: "main section h2", title: "Våra slottider på spa", contentApi: vidaContent,
+    shellTitle: "Hotell Södra Berget | Spa & Konferens i Sundsvall",
   }],
   [kallanRelaxUrl, { marker: "section p", title: "Daggäster är välkomna" }],
 ]);
@@ -16,6 +23,7 @@ export function hotelSpaBrowserSource(url, html, read = readHotelSpaPage) {
   if (!source) return;
   const $ = load(html);
   // These operators serve an empty application root and a same-origin module.
+  if (source.shellTitle && ($("title").length !== 1 || $("title").text() !== source.shellTitle)) return;
   const body = $("body").clone();
   body.children("noscript").remove();
   const root = body.children("#root");

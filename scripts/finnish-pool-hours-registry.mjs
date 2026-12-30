@@ -218,7 +218,19 @@ import { huovinrinnePool } from "./fi-huovinrinne-closure.mjs";
 import { renovationClosurePools } from "./fi-renovation-closures.mjs";
 import { tervakoskiPool } from "./fi-tervakoski-closure.mjs";
 
+import { publicSaunaHours } from "./fi-sauna-hours.mjs";
+import { winterSaunaHours, nakkilaPool } from "./fi-more-reviewed-sauna-hours.mjs";
+import { skyPool } from "./fi-sky-pool.mjs";
+import { winterAccessPools } from "./finnish-winter-access-hours.mjs";
+import { finnishYearEndEditions, finnishYearEndPool } from "./finnish-year-end-hours.mjs";
+
 export const finnishPools = [
+  ...winterAccessPools,
+  ...finnishYearEndEditions.filter(row => row.first).map(finnishYearEndPool),
+  ...publicSaunaHours,
+  ...winterSaunaHours,
+  nakkilaPool,
+  skyPool,
   ...municipalRefreshPools,
   ...municipalWinterPools,
   ...municipalAdditions, ...publicAdditions, ...spaAdditions, ...puuharyhmaPools, serenaPool,

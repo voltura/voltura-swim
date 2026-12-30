@@ -60,12 +60,18 @@ export function parseLappeenrantaPool(html, source, id, summaryHtml) {
   }
   const exceptionsList = $("h3#poikkeavat-aukioloajat").next("ul").children("li");
   const observed = exceptionsList.toArray().map(node => normalize($(node).text())).filter(row => row !== "6.12. suljettu");
-  if (observed.length !== descriptor.rows.length || descriptor.rows.some(row => observed.filter(value => value === row).length !== 1)) {
+  const archived = day >= "2026-12-30" && !observed.includes(commonRows[0]);
+  const remaining = descriptor === main ? "23.1. suljettu, uintikilpailut" :
+    "la 9.1., 6.2., 6.3., 3.4. uimahalli avautuu klo 13, lasten vesipeuhu klo 11-13";
+  const required = archived ? [...commonRows.slice(1),remaining] : descriptor.rows;
+  if (observed.length !== required.length || required.some(row => observed.filter(value => value === row).length !== 1)) {
     throw new Error("Lappeenranta dated exceptions need review");
   }
   const ends = [1200, 1200, 1200, 1200, 1200, 1140, 1080];
   const gatesUnknown = descriptor === lauritsala;
-  const makeHours = (label, kind, offset) => ({ label, kind, source, validFrom: from, validTo: descriptor.to, notes: [],
+  const first = archived ? "2026-12-30" : from;
+  const makeHours = (label, kind, offset) => ({ label, kind, source, validFrom: first, validTo: descriptor.to,
+    notes: [],
     week: descriptor.starts.map((start, i) => gatesUnknown && kind === "entry" ? null : [{ start, end: ends[i] - offset }]) });
   const result = {
     hours: [makeHours(gatesUnknown ? "Sisäänpääsy (viimeinen aika vahvistamatta)" : "Lipunmyynti", "entry", 45),
@@ -76,15 +82,16 @@ export function parseLappeenrantaPool(html, source, id, summaryHtml) {
   else for (const date of delayed) schedules[date] = [780, 1140];
   const add = (date, kind, value) => result.exceptions.push({ from: date, to: date, kind, ...value });
   for (const [date, interval] of Object.entries(schedules)) {
+    if (date < first) continue;
     for (const [kind, offset] of [["entry", 45], ["swim", 30]]) {
       add(date, kind, interval.length === 0 ? { intervals: [] } : kind === "entry" && gatesUnknown ?
         { unconfirmed: true } : { intervals: [{ start: interval[0], end: interval[1] - offset }] });
     }
   }
-  if (descriptor === main) {
+  if (descriptor === main && !archived) {
     add("2026-12-11", "entry", { unconfirmed: true });
     add("2026-12-11", "swim", { intervals: [{ start: 720, end: 870 }] });
-  } else {
+  } else if (descriptor === lauritsala) {
     for (const date of unverifiedHolidays) for (const kind of ["entry", "swim"]) add(date, kind, { unconfirmed: true });
   }
   return result;

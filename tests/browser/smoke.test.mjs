@@ -100,6 +100,27 @@ async function serveSearchFixture(page, updateSection) {
   return section;
 }
 
+test("approximate pool ranges use the selected language and remain distinct from guaranteed temperatures", async t => {
+  for (const [language, decimal] of [["sv", ","], ["en", "."]]) await t.test(language, async t => {
+    const page = await openPage(t);
+    await page.addInitScript(language => {
+      localStorage.setItem("voltura-swim-settings", JSON.stringify({ language, tabsOnDemand: true, units: "metric" }));
+    }, language);
+    await serveSearchFixture(page, section => {
+      section.pools = [
+        { name: "Sommarpool", temperatureRangeApproximate: [22.5, 24] },
+        { name: "Motionsbassäng", temperature: [27.5, 28] },
+        { name: "Varmbassäng", temperatureMinimum: 30 },
+      ];
+    });
+    await page.goto(origin + "/bad/" + poolId + "/");
+    await page.locator('.detail-tabs [data-tab="pools"]').click();
+    const badges = page.locator(".pool-list .feature");
+    await badges.first().waitFor();
+    assert.deepEqual(await badges.allTextContents(), ["≈ 22" + decimal + "5–24 °C", "27" + decimal + "5–28 °C", "≥ 30 °C"]);
+  });
+});
+
 test("the country selector uses its snapshot count until a valid live index is available", async t => {
   const { facilities } = JSON.parse(await readFile(catalogueFile, "utf8"));
   // Hosted builds generate the chooser from the published release. Count its
@@ -3662,4 +3683,192 @@ test("a facility map keeps its active control while a new catalogue changes an a
   await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
   await page.locator(".detail-identity").getByText("East gate, number 18").waitFor();
   assert.equal(await control.evaluate(node => node === window.previousToggle && node === document.activeElement), true);
+});
+
+async function reviseDisplayedVenue(page, venueChange) {
+  const data = JSON.parse(await readFile(catalogueFile, "utf8"));
+  const venue = data.facilities.find(entry => entry.id === poolId);
+  data.facilities = [{ ...venue, ...venueChange }];
+  data.generatedAt = new Date(Date.parse(catalogue.generatedAt) + 60_000).toISOString();
+  const next = { ...catalogue, release: data.generatedAt.replace(/[-:.]/gu, ""),
+    generatedAt: data.generatedAt, publishedAt: data.generatedAt };
+  await page.route(dataHost + "data/current.v1.json", route => reply(route, next));
+  await page.route(dataHost + "data/releases/" + next.release + "/catalog.v1.json", route => reply(route, data));
+  await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+}
+
+test("directions use the corrected entrance while retaining the selected mode and provider focus", async t => {
+  const page = await openPage(t);
+  const old = await serveSearchFixture(page);
+  await page.goto(origin + "/bad/" + poolId + "/");
+  await page.locator(".detail-links .directions").click();
+  await page.locator('[name="travel-mode"]').selectOption("cycling");
+  const google = page.locator('dialog [data-provider="google"]');
+  await google.focus();
+  const address = "Corrected entrance 19";
+  await reviseDisplayedVenue(page, { sections: [{ ...old, address, location: [59.33, 18.02] }] });
+  await page.locator(".detail-identity").getByText(address).waitFor();
+  assert.equal(await page.locator(".directions-options p").textContent(), address);
+  const href = new URL(await google.getAttribute("href"));
+  assert.equal(href.searchParams.get("destination"), "59.33,18.02");
+  assert.equal(href.searchParams.get("travelmode"), "bicycling");
+  assert.equal(await google.evaluate(node => node === document.activeElement), true);
+});
+
+test("directions stop offering a route when the catalogue withdraws that entrance", async t => {
+  const page = await openPage(t);
+  const old = await serveSearchFixture(page);
+  await page.goto(origin + "/bad/" + poolId + "/?area=" + old.id);
+  await page.locator(".detail-links .directions").click();
+  const address = "Replacement entrance";
+  await reviseDisplayedVenue(page, { sections: [{ ...old, id: "replacement", address }] });
+  await page.locator(".detail-identity").getByText(address).waitFor();
+  assert.equal(await page.locator("dialog[open] [data-provider]").count(), 0);
+});
+
+test("closing directions after background replacement returns to its directory button", async t => {
+  const page = await openPage(t);
+  await serveSearchFixture(page);
+  await openDirectory(page);
+  const trigger = page.locator('#filtered-cards .directions');
+  await trigger.click();
+  const old = await trigger.elementHandle();
+  await page.context().setOffline(true);
+  await page.waitForFunction(button => !button.isConnected, old);
+  await page.keyboard.press("Escape");
+  await page.locator("dialog[open]").waitFor({ state: "hidden" });
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  assert.equal(await trigger.evaluate(button => button === document.activeElement), true);
+});
+
+test("privacy opened from the footer returns to the same control after an offline refresh", async t => {
+  const page = await openPage(t);
+  await openDirectory(page);
+  const trigger = page.locator('footer [data-action="privacy"]');
+  await trigger.click();
+  const old = await trigger.elementHandle();
+  await page.context().setOffline(true);
+  await page.waitForFunction(button => !button.isConnected, old);
+  await page.keyboard.press("Escape");
+  await page.locator("dialog[open]").waitFor({ state: "hidden" });
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  assert.equal(await trigger.evaluate(button => button === document.activeElement), true);
+});
+
+test("a withdrawn detail tab restores keyboard focus to the visible fallback tab", async t => {
+  const page = await openPage(t);
+  const refresh = await openChangingGallery(page, [galleryPhoto("only-image")], []);
+  await page.locator('[data-tab="photos"]').focus();
+  await refresh();
+  assert.equal(await page.locator('[data-tab="photos"]').count(), 0);
+  assert.equal(await page.locator('[data-tab="hours"][aria-pressed="true"]:focus').count(), 1);
+});
+
+test("the municipality picker accepts the same official suffix as directory search", async t => {
+  const page = await openPage(t);
+  await openDirectory(page);
+  await page.locator('[data-action="filters"]').click();
+  await page.locator('[data-action="directory-picker"][data-picker="municipality"]').click();
+  await page.locator("#directory-picker-query").fill("Stockholm kommun");
+  assert.equal(await page.locator('#directory-picker-choices [data-value="0180"]:visible').count(), 1);
+  assert.equal(await page.locator('#directory-picker-choices [data-value="0160"]:visible').count(), 0);
+});
+
+test("an open operator picker incorporates catalogue changes without resetting the search", async t => {
+  const page = await openPage(t);
+  const section = await serveSearchFixture(page);
+  await openDirectory(page);
+  await page.locator('[data-action="filters"]').click();
+  await page.locator('[data-action="directory-picker"][data-picker="operator"]').click();
+  const query = page.locator("#directory-picker-query");
+  await query.fill("Corrected");
+  await reviseDisplayedVenue(page, { operator: "Corrected operator", sections: [section] });
+  await page.locator("#filtered-cards").getByText("Corrected operator", { exact: true }).waitFor();
+  assert.equal(await query.inputValue(), "Corrected");
+  assert.equal(await query.evaluate(node => node === document.activeElement), true);
+  assert.equal(await page.locator('#directory-picker-choices [data-value="Corrected operator"]:visible').count(), 1);
+});
+
+test("map pins and popups keep the venue name for a separately named swimming area", async t => {
+  const page = await openPage(t);
+  const section = await serveSearchFixture(page);
+  await page.goto(origin + "/map/");
+  const marker = page.locator(".pool-marker");
+  await marker.waitFor();
+  await reviseDisplayedVenue(page, { sections: [{ ...section, name: "Training pool" },
+    { ...section, id: "summer-pool", name: "Summer pool", location: undefined }] });
+  await page.locator('.pool-marker[aria-label*="Training pool"]').waitFor();
+  assert.ok((await marker.getAttribute("aria-label")).includes(poolName));
+  await marker.focus();
+  await page.keyboard.press("Space");
+  const title = await page.locator(".pool-popup-title").textContent();
+  assert.ok(title.includes(poolName));
+  assert.match(title, /Training pool/u);
+});
+
+test("photo viewer keeps keyboard focus when a new release removes a licence link", async t => {
+  const page = await openPage(t);
+  const image = galleryPhoto("pool");
+  const refresh = await openChangingGallery(page, [{ ...image, publisher: "Archive", license: {
+    name: "CC BY-SA 3.0", url: "https://creativecommons.org/licenses/by-sa/3.0/" } }], [image]);
+  await page.locator('[data-photo="0"]').click();
+  await page.locator(".photo-license").focus();
+  await refresh();
+  assert.equal(await page.locator(".photo-license").isVisible(), false);
+  assert.equal(await page.locator(".photo-credit:focus").count(), 1);
+});
+
+test("a failed gallery image in an open viewer recovers when connectivity returns", async t => {
+  const page = await openPage(t);
+  const photo = galleryPhoto("pool", { preview: "https://gallery.example/small.gif" });
+  await serveSearchFixture(page, section => { section.photos = [photo]; });
+  let blocked = true;
+  const image = Buffer.from("R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7", "base64");
+  await page.route("https://gallery.example/**", route => blocked ? route.abort("internetdisconnected")
+    : route.fulfill({ contentType: "image/gif", body: image }));
+  await page.goto(origin + "/bad/" + poolId + "/");
+  await page.locator('[data-tab="photos"]').click();
+  await page.locator(".photo-grid .photo-error").waitFor();
+  await page.locator('[data-photo="0"]').click();
+  await page.locator(".photo-stage .photo-error").waitFor();
+  blocked = false;
+  await page.evaluate(() => dispatchEvent(new Event("online")));
+  await page.waitForFunction(() => [".photo-grid img", ".photo-stage img"].every(selector => {
+    const img = document.querySelector(selector);
+    return img && !img.hidden && img.complete && img.naturalWidth;
+  }));
+  assert.equal(await page.locator(".photo-error:visible").count(), 0);
+  assert.equal(await page.locator('[data-photo="0"]').getAttribute("aria-label"), photo.caption);
+  assert.equal(await page.locator(".photo-stage img").getAttribute("src"), photo.url);
+});
+
+test("denied service worker access does not abort scheduled venue image loading", async t => {
+  const page = await openPage(t);
+  const photo = galleryPhoto("pool");
+  await serveSearchFixture(page, section => { section.photos = [photo]; });
+  await page.addInitScript(() => Object.defineProperty(navigator, "serviceWorker", {
+    get() { throw new DOMException("Worker access blocked", "SecurityError"); },
+  }));
+  const outcome = Promise.race([
+    page.waitForEvent("pageerror").then(error => error.message),
+    page.waitForRequest(photo.url).then(request => request.url()),
+  ]);
+  await page.goto(origin + "/bad/" + poolId + "/");
+  assert.equal(await outcome, photo.url);
+});
+
+
+test("denied service worker access still allows loading translated catalogue labels", async t => {
+  const page = await openPage(t, { locale: "de-DE" });
+  await page.addInitScript(() => {
+    localStorage.setItem("voltura-swim-settings", JSON.stringify({ language: "de" }));
+    Object.defineProperty(navigator, "serviceWorker", {
+      get() { throw new DOMException("Worker access blocked", "SecurityError"); },
+    });
+  });
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await page.goto(origin + "/bad/toftagarden-pool/", { waitUntil: "domcontentloaded" });
+  await page.getByText("Eintritt und Baderegeln", { exact: true }).first().waitFor({ state: "attached" });
+  assert.deepEqual(errors, []);
 });

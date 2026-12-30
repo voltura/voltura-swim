@@ -1,5 +1,5 @@
 import { normal } from "./stockholm.mjs";
-import { clockRanges } from "./swedish-timetable.mjs";
+import { bookingHidden, clockRanges, lines } from "./swedish-timetable.mjs";
 
 const sourceUrl = "https://lokabrunn.se/allman-gastinformation/";
 const rowsByDay = [
@@ -14,7 +14,7 @@ const clocks = /^\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2}$/u;
 // The lounge and the spa reception publish different clocks. Use only the
 // reception block, then subtract the published pool cutoff once. Visitor
 // admission still depends on the package or session they have booked.
-export function parseLokaBrunn($, venue, source) {
+export function parseLokaBrunn($, venue, source, today) {
   const canonicals = $("link[rel=canonical]");
   if (source.url !== sourceUrl || canonicals.length !== 1 || canonicals.attr("href") !== sourceUrl) {
     throw new Error("Wrong Loka Brunn spa reception source");
@@ -42,5 +42,25 @@ export function parseLokaBrunn($, venue, source) {
     for (const day of days) week[day] = [{start, end:end - 30}];
   }
   const spec = venue.groups[0];
-  return { hours: [{ label: spec.label, kind: spec.kind, week, source, notes: [] }] };
+  const group = { label: spec.label, kind: spec.kind, week, source, notes: [] };
+  const holiday = $("article h5").filter((_, node) => !$(node).closest(bookingHidden).length &&
+    normal($(node).text()) === "Spa – Vattensalongen");
+  if (today < "2026-12-01" || today > "2027-01-07" || !holiday.length) return { hours: [group] };
+  const listed = holiday.next("ul").clone().find(bookingHidden).remove().end();
+  if (holiday.length !== 1 || $('meta[property="article:modified_time"]').attr("content")?.slice(0, 10) !== "2026-12-18" ||
+      !lines($, holiday.parent()).some(line => line.endsWith("Från och med den 8 januari återgår vi till våra ordinarie öppettider.")) ||
+      lines($, listed).join("|") !== "22 december & 6 januari: Stängt.|27 december & 3 januari: Stänger kl. 16.00.|28 december & 4 januari: Öppnar kl. 12.00.") {
+    throw Error("Unverified Loka Brunn holiday hours");
+  }
+  const limits = [
+    ["2026-12-22", "2027-01-06", { intervals: [] }],
+    ["2026-12-27", "2027-01-03", { cap: 960 }],
+    ["2026-12-28", "2027-01-04", { floor: 720 }],
+  ];
+  // The holiday times already describe the spa, not reception. In
+  // particular do not subtract the reception lead a second time.
+  const exceptions = limits.flatMap(([a, b, rule]) => [a, b].map(date => ({
+    from: date, to: date, label: spec.label, kind: spec.kind, ...rule,
+  })));
+  return { hours: [group], exceptions };
 }

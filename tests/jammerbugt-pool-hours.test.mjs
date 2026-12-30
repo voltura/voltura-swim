@@ -50,9 +50,13 @@ test("Jammerbugt imports three public operator editions, preserving unrelated da
     const before = section(seed, v), s = section(output, v);
     assert.deepEqual(s.sources.hours, { url: v.url, checkedAt: now.toISOString() });
     for (const key of ["pools", "schedules", "photos", "booking", "environment"]) assert.deepEqual(s[key], before[key], key);
-    const expected = structuredClone(before.amenities);
-    if (v.id === jets.id) expected.divingTower = { available: true, source: { url: jets.url, checkedAt: now.toISOString() } };
-    assert.deepEqual(s.amenities, expected);
+    if (v.id === jets.id) {
+      // The programme mentions springboards only. It cannot verify a tower.
+      assert.match(fixtures[v.url], /vipperne kan benyttes/u);
+      assert.doesNotMatch(fixtures[v.url], /tårn|platform/iu);
+      assert.deepEqual(s.amenities.divingTower, before.amenities.divingTower);
+    }
+    assert.deepEqual(s.amenities, before.amenities);
   }
   const s = section(output, aaby), h = s.hours[0];
   assert.equal(h.facilityOnly, true);

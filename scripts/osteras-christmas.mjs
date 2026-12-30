@@ -1,23 +1,27 @@
 import { dateOf, clockRanges, lines, weekdays } from "./swedish-timetable.mjs";
 
-const first = "2026-12-21", last = "2027-01-03";
 const editions = new Map([
   ["Familjebadet", ["h-Vecka5253Familjebadet", "svid12_27cf874d1a230fb593014f1b"]],
   ["Motionsbassängen", ["h-Vecka5253Motionsbassangen", "svid12_27cf874d1a230fb5930152b2"]],
 ]);
-const dates = Array.from({ length: 14 }, (_, day) =>
-  new Date(Date.parse(first) + day * 86400000).toISOString().slice(0, 10));
 
 export function osterasChristmas($, today, label) {
   const anchors = editions.get(label);
+  const updated = lines($, $("main p")).find(row => /^Uppdaterad: (?:8|14|29) december 2026$/u.test(row));
+  // The council shifted both tables by a week without changing the 52–53 accordion IDs.
+  const revised = updated === "Uppdaterad: 29 december 2026";
+  const first = revised ? "2026-12-28" : "2026-12-21";
+  const last = revised ? "2027-01-10" : "2027-01-03";
   if (!anchors || today < "2026-12-08" || today > last) return [];
+  const dates = Array.from({ length: 14 }, (_, day) =>
+    new Date(Date.parse(first) + day * 86400000).toISOString().slice(0, 10));
   const [heading, container] = anchors;
   const title = $("#" + heading);
   const table = $("#" + container + " table");
   if (!title.length && !table.length) return [];
   if (title.length !== 1 || table.length !== 1 ||
       !/^Vecka 52\s*[−–-]\s*53:/u.test(title.text().trim()) ||
-      !lines($, $("main p")).some(row => /^Uppdaterad: (?:8|14) december 2026$/u.test(row))) {
+      !updated || revised && today < "2026-12-29") {
     throw Error("Unconfirmed Österåsbadet holiday edition");
   }
   const rows = table.find("tr").toArray();

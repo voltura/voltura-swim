@@ -176,7 +176,9 @@ export const publicFilters = [
   ["fi-sompasauna", { name:"Sompasauna", operator:"Sompasaunaseura ry", operatorAlias:"", code:"091", h1:"Sompasauna",
     url:"https://sompasauna.fi/home.html",
     amenities:{ sauna:[/Sompasauna is always open/u,/The sauna is free of charge/u] },
-    extraSources:[{ headings:["Arriving at the sauna"], url:"https://sompasauna.fi/arrival.html", amenities:{},
+    extraSources:[{ headings:["Arriving at the sauna"], url:"https://sompasauna.fi/arrival.html",
+    revisedIdentity: { title: "Sompasauna - Arrival",
+      headings: ["Sompasauna"], noCanonical: true }, amenities:{},
       absent:{ accessible:/The Sompasauna is not accessible, but there is a wheelchair ramp for the Temppeli sauna if needed/u } }] }],
   ["fi-saunatemppeli-tampere", { name:"Saunatemppeli", operator:"Saunatemppeli", code:"837", headings:[],
     url:"https://www.saunatemppeli.fi/",
@@ -220,8 +222,8 @@ export const publicFilters = [
     ],
   }],
   // Hype/Oltermanni verified raw official 2026-12-12 (worker-e r96).
-  // Hype hours/prices are embedded-JSON only — seed-only until a
-  // JSON-aware FI parser exists (Codex). Kämp Spa package-only, held.
+  // Hype hours and rates are in the embedded FAQ parsed by fi-sky-pool.mjs.
+  // Kämp Spa package-only, held.
   ["fi-hype-sky-pool", { name:"Hype Sky Pool", operator:"Hybridiarena Hype", code:"049", environment:"outdoor",
     h1:"SKY POOL SAUNA & SWIM", url:"https://hypeareena.fi/fi/hype-sun-deck/hype-sky-pool",
     amenities:{ sauna:/altaassa ja pihasaunan löylyissä/u },
@@ -367,8 +369,7 @@ export const publicFilters = [
   ["fi-merimaskun-rantamakasiini-naantali", { name:"Merimaskun Rantamakasiini", operator:"Merimaskun Rantamakasiini", operatorAlias:"", code:"529",
     headings:["Merimaskun Rantamakasiini","Ajankohtaista","Ravintola","Menu 2026","Satama","Rantamakasiinilla tapahtuu"],
     url:"https://www.rantamakasiini.fi/",
-    amenities:{ sauna:[/KYLMÄUINTI ALKAA MARRASKUUSSA 7\.11\.2026!/u,
-      /KAUSI 2026-2027 HINNAT 1 kerta 10 € 5 kertaa 45 € 10 kertaa 80 €/u] } }],
+    amenities:{ sauna:[/Satamassa wc, sauna, suihku/u, /erilliset saunat miehille ja naisille/u] } }],
   ["fi-palojarven-sauna-vihti", { name:"Palojärven sauna", operator:"Huhmarin Huurteiset ry", code:"927",
     h1:"Talviuinti",
     url:"https://www.vihti.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntatilatjapaikat/talviliikunta-alueet/talviuinti/",
@@ -425,6 +426,8 @@ export const publicFilters = [
   ["fi-olkkolan-rantasauna-savitaipale", { name:"Olkkolan rantasauna",
     operator:"", code:"739", h1:"Savusaunaan, juhlat vai kokoustamaan?",
     website:"https://olkkolanhovi.fi/", url:"https://olkkolanhovi.fi/",
+    revisedIdentity: { title: "Etusivu - Olkkolan Hovi",
+      headings: ["UUDEN VUODEN BUFFET 31.12. klo 16-20 ja VALOSHOW klo 20 ja 22.00"] },
     amenities:{ sauna:[/SAUNAMAAILMAT/u,
                        /AVANTOSAUNAN viikottainen saunavuoro keskiviikkoisin/u] },
     extraSources:[
@@ -765,7 +768,7 @@ export const publicFilters = [
    h1:"Molskiksen aukioloajat ja hinnasto",
    website:"https://api.lipas.fi/v1/sports-places/505871",
    url:"https://kurikka.fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/liikuntapaikat-kaikenikaisille/uimapaikat/uimahallit/kurikan-uimahalli-molskis/molskiksen-aukioloajat-ja-hinnasto/",
-   amenities:{classes:/Ohjatuissa jumpissa peritään uintimaksun lisäksi 1,50 euron ohjaus- tai välinemaksu/u},
+   amenities:{classes:/Ohjatuissa jumpissa peritään uintimaksun lisäksi 1,50 euron ohjaus- (?:tai|ja) välinemaksu/u},
    extraSources:[{h1:"Molskiksen järjestyssäännöt",
      url:"https://kurikka.fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/liikuntapaikat-kaikenikaisille/uimapaikat/uimahallit/kurikan-uimahalli-molskis/molskiksen-jarjestyssaannot/",
      amenities:{sauna:/Muista käyttää laudeliinaa saunoessasi/u}},
@@ -920,6 +923,8 @@ export const publicFilters = [
    url:"https://www.harjunportti.fi/saunaranta",
    amenities:{sauna:/Avanto ja kolme saunaa/u,cafe:/lunasta lippu kahvila-ravintolastamme/u},
    extraSources:[{h1:"Sauna Beach | Harjun Portti",url:"https://www.harjunportti.fi/en/saunabeach",
+     revisedIdentity: { title: "Sauna Beach | Harjun Portti", headings: [] },
+     amenityNotes: { hotTub: "Palju lämmitetään toisinaan yleisille vuoroille." },
      amenities:{hotTub:/there is a hot tub that is heated occasionally for public shifts/u}}]}],
   ["fi-joensuun-jaakarhut-joensuu",{name:"Joensuun Jääkarhut",operator:"Joensuun Jääkarhut ry",code:"167",environment:"mixed",h1:"Joensuun Jääkarhut",
    url:"https://www.joensuunjaakarhut.fi/in-english/",
@@ -960,6 +965,8 @@ export const publicFilters = [
      amenities:{cafe:/I direkt anslutning till Motellet finns vår restaurang/u}}]}],
   ["fi-kopparon-saunat-raasepori",{name:"Kopparön saunat",operator:"Tammisaaren Kopparö Oy",code:"710",environment:"mixed",headings:[],
    website:"https://kopparo.fi/",url:"https://kopparo.fi/en/services/rules-of-order-and-instructions/",
+    revisedIdentity: { title: "Rules of order and instructions | Tammisaaren Kopparö",
+      headings: ["Kopparön recreation area"] },
    amenities:{sauna:/General sauna hours are included in the fees/u}}],
   // r215 seed; headings replay-verified r224.
   ["fi-aurlahden-sauna-lohja",{name:"Aurlahden sauna",operator:"Aurlahden Sauna",code:"444",environment:"mixed",allowReservationOnly:true,h1:"Aurlahden Sauna Lohjalla",
@@ -992,6 +999,8 @@ export const publicFilters = [
   ["fi-valvatin-sauna-perho",{name:"Valvatin sauna",operator:"Metsähallitus",code:"584",environment:"mixed",
    h1:"Sauna",canonical:"https://www.eraluvat.fi/areas/valvatin-saunamaksu-1284/products/sauna-61",
    url:"https://www.eraluvat.fi/kohteet/valvatin-saunamaksu-1284/tuotteet/sauna-61",
+   revisedIdentity: { title: "Sauna, Valvatin saunamaksu | Eräluvat",
+     headings: ["Sauna"] },
    amenities:{sauna:/Sauna on kaikkien retkeilijöiden yhteiskäytössä/u}}],
   // r296: Lamminranta recovered (200, h1/canonical exact).
   ["fi-lamminrannan-sauna-forssa",{name:"Lamminrannan sauna",operator:"Forssan kaupunki",code:"061",environment:"mixed",
@@ -1002,12 +1011,17 @@ export const publicFilters = [
   // Neva-Lyly blocked (terminated/empty/403/PDF) — seed-only.
   ["fi-nakkilan-verstaan-avantosauna", { name:"Nakkilan Verstaan avantosauna",
     operator:"Nakkilan Verstas", code:"531", environment:"mixed",
-    h1:"Avanto ja savusauna", url:"https://nakkila.fi/tapahtuma/avanto-ja-savusauna-3/",
+    // The municipal event has expired. Use the venue's current sauna and
+    // winter swimming page, preserving prior snapshots during migration.
+    h1:"Verstaan päärakennuksen takana avautuu todellinen keidas, oma saunamaailma, jonka keskipisteenä on kokemuksen arvoinen maanalainen savusauna lammen rannalla.",
+    url:"https://www.nakkilanverstas.fi/savusauna", sourceTitle:"VERSTAS | Savusauna",
+    website:"https://nakkila.fi/tapahtuma/avanto-ja-savusauna-3/",
+    formerUrl:"https://nakkila.fi/tapahtuma/avanto-ja-savusauna-3/",
     amenities:{
-      sauna:[/Verstaalta löydät tunnelmallisen holvisaunan/u,
-             /Avantosaunavuoro 10 € \/ hlö ja kaikki vuorot ovat sekasaunavuoroja/u],
+      sauna:[/Verstaalta löydät tunnelmallisen maanalaisen holvisaunan/u,
+             /Järjestämme avantosaunavuoroja joulukuun alusta maaliskuun asti/u],
       cafe:/Verstas Ravintolamme palvelee avantosaunavuorojen aikana/u,
-      relaxArea:/viereisessä tilassa on tunnelmallinen takkatupa/u } }],
+      relaxArea:/Savusaunan läheisyydestä löydät tunnelmallisen takkatuvan/u } }],
   ["fi-ruostejarven-sauna-tammela", { name:"Ruostejärven sauna",
     operator:"Forssan kaupunki", code:"834", environment:"mixed",
     h1:"See and experience more at once",
@@ -1054,13 +1068,19 @@ export const publicFilters = [
     url:"https://www.suomi.fi/palvelut/avanto-ja-talviuinti-riihimaen-seudun-invalidit-ry/d15448e3-7f03-4788-9410-57090b12606f",
     amenities:{ sauna:[/Sauna- ja uintihinnat seuraavasti/u, /Uimalantie 27/u] } }],
   ["fi-tupaswillan-savusauna-laukaa",{name:"Tupaswillan savusauna",operator:"Tupaswilla",code:"410",environment:"mixed",
-   allowReservationOnly:true,headings:[],url:"https://www.tupaswilla.fi/en",
+   allowReservationOnly:true, website:"https://www.tupaswilla.fi/en",
+   formerUrl:"https://www.tupaswilla.fi/en", url:"https://tupaswilla.fi/en/",
+   h1:"The world’s largest smoke sauna – Tupaswilla in Laukaa",
+   sourceTitle:"Tupaswilla | The world’s largest smoke sauna",
+   amenityNotes:{ relaxArea:"Saunan kuistilla on nuotiopaikka ryhmille ja tapahtumiin." },
    amenities:{sauna:/PUBLIC EVENTS/u,
      relaxArea:/cozy campfire at the sauna porch/u},
    // FI /sauna page: kylpytynnyri belongs to the small smoke
    // sauna + takkatupa (max 15 hlö groups), not proven for the
    // mahtisavusauna public evenings; seed note carries the scope.
-   extraSources:[{h1:"Sauna",url:"https://www.tupaswilla.fi/sauna",
+   extraSources:[{h1:"Sauna",sourceTitle:"Maailman suurin savusauna Laukaassa | Tupaswilla",
+     formerUrl:"https://www.tupaswilla.fi/sauna", url:"https://tupaswilla.fi/sauna/",
+     amenityNotes:{ hotTub:"Kylpytynnyri kuuluu pienen savusaunan ja takkatuvan ryhmävarauksiin." },
      amenities:{hotTub:/Kylpytynnyri on mukava lisä takkatuvan edustalla/u}}]}],
   // Varjola (Laukaa) smoke sauna, raw-verified 2026-12-12: open
   // evenings are summer-season + dated winter events, not standing
@@ -1130,6 +1150,8 @@ export const publicFilters = [
    amenities:{},
    extraSources:[{h1:"Maauimala - Kyrön Seudun Kyläyhdistys ry",
      url:"https://kyronseudunkylayhdistys.yhdistysavain.fi/maauimala/",
+     revisedIdentity: { title: "Maauimala - Kyrön Seudun Kyläyhdistys ry",
+       headings: ["Maauimala"] },
      amenities:{sauna:/Päärakennuksesta löytyvät tupa sekä kahdet saunatilat \(pukuhuone, suihkut, wc ja sauna\)\./u}}]}],
   // Weakest-data round verified raw official 2026-12-12 (worker-2117
   // A2/B2/A3, integration G2). Pielavesi page has no h1; canonical +
@@ -1195,7 +1217,9 @@ export const publicFilters = [
   ["fi-herralan-kylasauna", { name:"Herralan kyläsauna",
     operator:"Ilmajoen Omakotiyhdistys", code:"145", environment:"outdoor",
     website:"https://kylmarinki.weebly.com/", url:"https://kylmarinki.weebly.com/",
-    amenities:{},
+    revisedIdentity: { title: "KYLMÄRINKI - kylmarinki", headings: [], noCanonical: true },
+    amenities:{sauna:[/Ilmajoen Omakotiyhdistyksen Herralan Kyläsaunalla ja katetulla ulkoaltaalla/u,
+      /Sauna on lämpimänä klo 17-21/u]},
     extraSources:[{ h1:"Herralan kyläsauna",
       url:"https://liiveri.net/juhlatalot/herralan-kylasauna/",
       amenities:{ accessible:/Pyörätuoliliuska sisäänkäynnissä[\s\S]{0,200}inva-wc/u } }] }],

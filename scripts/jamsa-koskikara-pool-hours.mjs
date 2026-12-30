@@ -70,19 +70,23 @@ export const jamsaKoskikaraPool = { id, url, parse(html,source,candidate) {
   const timetable=venue.find(".layout-textblock__text").filter((_i,e)=>$(e).children("p").toArray()
     .some(n=>lines($,n)[0]===expected[3][0]));
   const content=timetable.children().toArray().map(e=>[e.name,lines($,e)]);
-  if(timetable.length!==1 || JSON.stringify(content)!==JSON.stringify(expected.map(r=>["p",r])))fail("source text changed");
+  // The municipality retired just the Christmas rows. Accept that exact
+  // shorter block only once those dates have passed.
+  const current = expected.map((rows,index) => ["p",index === 7 ? rows.slice(-1) : rows]);
+  const trimmed = day >= "2026-12-27" && JSON.stringify(content) === JSON.stringify(current);
+  if(timetable.length!==1 || !trimmed && JSON.stringify(content)!==JSON.stringify(expected.map(r=>["p",r])))fail("source text changed");
   if(competing($,main,timetable.get(0)))fail("operational notice changed");
 
   const specs=[{kind:"swim",label:"Yleisuinti"},{kind:"entry",label:"Sisäänpääsy"}];
   const cashier = [
     "Kassan lipunmyynti: ti ja pe klo 6.30–19.30, ke ja to klo 13.30–19.30, la ja su klo 12–16.30. Maanantaisin suljettu.",
-    "26.12., 31.12. ja 6.1. kassan lipunmyynti klo 12–16.30; uinti päättyy klo 17.30.",
+    (trimmed ? "" : "26.12., ") + "31.12. ja 6.1. kassan lipunmyynti klo 12–16.30; uinti päättyy klo 17.30.",
     "Kassan sulkeutuminen ei vahvista kaikkia uimareita koskevaa viimeistä sisäänpääsyaikaa.",
   ];
   const windows=(periods,extra)=>periods.map(([start,end])=>({start,end:end+extra}));
   return {
     hours:specs.map(({kind,label})=>({
-      kind,label,source,validFrom,validTo,
+      kind,label,source,validFrom:trimmed ? "2026-12-27" : validFrom,validTo,
       week:kind==="swim" ? ticketWeek.map(p=>windows(p,60)) : ticketWeek.map(p=>p.length ? null : []),
       ...(kind==="swim" && {facilityOnly:true}),
       notes:kind==="swim" ? ["Lipunmyynti päättyy tuntia ennen uintiajan päättymistä. Uimahallista on poistuttava 30 minuuttia uintiajan päättymisen jälkeen. Ajat eivät vahvista yksittäisen altaan tai radan saatavuutta.",...cashier] : ["Viimeistä sisäänpääsyaikaa ei ole vahvistettu."],
@@ -91,6 +95,6 @@ export const jamsaKoskikaraPool = { id, url, parse(html,source,candidate) {
       ...closed.flatMap(d=>specs.map(({kind,label})=>({kind,label,from:d,to:d,intervals:[]}))),
       ...special.map(d=>({kind:"swim",label:"Yleisuinti",from:d,to:d,intervals:windows([[720,990]],60)})),
       ...uncertain.map(d=>({from:d,to:d,unconfirmed:true})),
-    ],
+    ].filter(row => !trimmed || row.from >= "2026-12-27"),
   };
 } };

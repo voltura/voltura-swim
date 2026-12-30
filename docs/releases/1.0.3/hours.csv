@@ -1,0 +1,655 @@
+Number,Record,Venue or example,Field,Correction or issue,Implementation or check
+61,swedish-hours-himlabadet-lap-split,himlabadet,hours,Himlabadet keeps both whole-hour lap sessions without opening through the break,scripts/registered.mjs
+62,swedish-hours-vendelbadet-season-start,vendelbadet,hours,Vendelbadet recognizes från13 januari and excludes the reserved swim school interval,scripts/registered.mjs
+63,swedish-hours-bjorkangsbadet-spring-dates,bjorkangsbadet,hours,Björkängsbadet starts the new Friday timetable on 8/1 and limits Saturday swimming to the listed dates,scripts/registered.mjs
+64,swedish-hours-aspenbadet-spring-limit,aspenbadet,hours,Aspenbadet does not project the spring week through summer and autumn,scripts/registered.mjs
+65,swedish-hours-aspenbadet-lap-only,aspenbadet,access,Aspenbadet retains the lap-only qualification of morning and Wednesday sessions,scripts/registered.mjs
+66,swedish-hours-osmo-simhall-winter-week,osmo-simhall,hours,Ösmo accepts punctuated closures and starts the new weekly programme in ISO week 2,scripts/registered.mjs
+67,swedish-hours-nassjo-simhall-holiday-coverage,nassjo-simhall,hours,Nässjö accepts expired holiday rows rolling off and still requires every upcoming date,scripts/registered.mjs
+68,swedish-hours-mala-simhall-holiday-revision,mala-simhall,exceptions,Malå accepts the December 22 revision without publishing private sessions as public swims,scripts/mala-winter-edition.mjs
+69,swedish-hours-nolhaga-parkbad-regular-weekend,nolhaga-parkbad,exceptions,Nolhaga accepts the added weekend references only when both days explicitly use regular hours,scripts/nolhaga-holiday-hours.mjs
+70,swedish-hours-nolhaga-parkbad-class-list,nolhaga-parkbad,access,Nolhaga class lists cannot add Hydrohex or water training to the public pool schedule,scripts/nolhaga-holiday-hours.mjs
+71,swedish-hours-gullmarsborgs-simhall-past-dates,gullmarsborgs-simhall,hours,Gullmarsborg keeps remaining days when the operator removes last week's rows,scripts/registered.mjs
+72,swedish-hours-gullmarsborgs-simhall-weekday,gullmarsborgs-simhall,exceptions,Gullmarsborg recognizes three-letter day names without accepting a mismatched weekday,scripts/registered.mjs
+73,swedish-hours-gullmarsborgs-simhall-obstacle,gullmarsborgs-simhall,notices,Gullmarsborg reads the obstacle course end date written with t.o.m.,scripts/registered.mjs
+74,swedish-hours-stadsgardsbadet-order,stadsgardsbadet,hours,Stadsgårdsbadet reads the current dated table before the ordinary week,scripts/registered.mjs
+75,swedish-hours-stadsgardsbadet-second-monday,stadsgardsbadet,exceptions,Stadsgårdsbadet does not discard the eighth holiday date on the second Monday,scripts/registered.mjs
+76,swedish-hours-stadsgardsbadet-training-access,stadsgardsbadet,access,Stadsgårdsbadet keeps the women-only evening restriction on the training column,scripts/registered.mjs
+77,swedish-hours-norrahammar-sportcenter-swimming-column,norrahammar-sportcenter,hours,Norrahammar maps the new Simning column to the swimming programme,scripts/registered.mjs
+78,swedish-hours-norrahammar-sportcenter-class-closures,norrahammar-sportcenter,exceptions,Norrahammar removes the posted water exercise classes only from lap swimming in weeks 3 to 17,scripts/registered.mjs
+79,swedish-hours-stadsgardsbadet-holiday-limits,stadsgardsbadet,exceptions,Jönköping holiday entry hours limit bathing without opening unlisted sessions,scripts/registered.mjs
+80,swedish-hours-stadsgardsbadet-summer,stadsgardsbadet,closure,Jönköping keeps ordinary weekly hours out of the announced summer shutdowns,scripts/registered.mjs
+81,swedish-hours-rosenlundsbadet-gate-boundary,rosenlundsbadet,hours,Rosenlundsbadet does not let the diving pool's weekend hours extend reception,scripts/registered.mjs
+82,swedish-hours-skogas-simhall-holiday-restriction,skogas-simhall,hours,Skogås separates women-only swim and admission from exercise classes despite a space in a clock,scripts/registered.mjs
+83,swedish-hours-varby-simhall-dated-weeks,varby-simhall,hours,Vårby uses each week of the published timetable instead of repeating December 21,scripts/registered.mjs
+84,swedish-hours-klaralvsbadet-holiday-only,klaralvsbadet,hours,Klarälvsbadet accepts a complete holiday-only edition without extending it into the regular term,scripts/registered.mjs
+85,swedish-hours-klaralvsbadet-restricted-sessions,klaralvsbadet,access,Klarälvsbadet retains the separately advertised senior and age-limited swim times during the break,scripts/registered.mjs
+86,swedish-hours-badhuset-vastra-ingelstad-water-gym-notice,badhuset-vastra-ingelstad,hours,Västra Ingelstad retains the six Christmas overrides when water gymnastics publishes its own restart,scripts/registered.mjs
+87,swedish-hours-skonvikshallen-revised-holiday-start,skonvikshallen,hours,Skönvikshallen accepts the revised holiday edition beginning on December 22,scripts/registered.mjs
+88,swedish-hours-ludvikabadet-dated-only,ludvikabadet,hours,Ludvika displays the dated pool board even after the operator removes the weekly table,scripts/registered.mjs
+89,swedish-hours-ludvikabadet-relax-booking,ludvikabadet,relax,Ludvika Relax preserves the private January 2 booking in the December 21 schedule,scripts/ludvika-relax-hours.mjs
+90,swedish-hours-larslunda-simhall-obstacle-column,larslunda-simhall,hours,Larslunda ignores the new obstacle column when reading the two holiday swim programmes,scripts/larslunda-holiday.mjs
+91,swedish-hours-akersbadet-return-to-weekly,akersbadet,hours,Åkersbadet ends its shortened winter timetable before ordinary hours resume January 8,scripts/larslunda-holiday.mjs
+92,swedish-hours-osterasbadet-shifted-calendar,osterasbadet,hours,Österåsbadet follows the December 29 replacement table through January 10 despite unchanged accordion IDs,scripts/osteras-christmas.mjs
+93,swedish-hours-sysslebacksbadet-regular-year,sysslebacksbadet,hours,Sysslebäcksbadet locates the regular 2027 table after the dated December board,scripts/registered.mjs
+94,swedish-hours-sysslebacksbadet-extra-school-holiday,sysslebacksbadet,exceptions,Sysslebäcksbadet applies the additional January holiday week and pool cutoff before ordinary hours,scripts/registered.mjs
+95,swedish-hours-ljungby-simhall-adventure-monday,ljungby-simhall,hours,Ljungby applies the new January 4 Monday opening only to the adventure pool,scripts/ljungby-winter-edition.mjs
+96,swedish-hours-ljungby-simhall-wibit-january,ljungby-simhall,activity,Ljungby keeps the January 2 Wibit session in the revised December activity list,scripts/ljungby-winter-edition.mjs
+97,swedish-hours-hagabadet-alvstranden-expired-rows,hagabadet-alvstranden,hours,Hagabadet accepts removal of past Christmas rows while requiring every future booking exception,scripts/hagabadet-hours.mjs
+98,swedish-hours-kockum-fritid-simhall-missing-new-year,kockum-fritid-simhall,hours,Kockum retains five verified days and the proven December 31 closure while January 1 is unlisted,scripts/registered.mjs
+99,swedish-hours-filborna-arena-service-expiry,filborna-arena,hours,Filborna restores ordinary multibasin hours after service even when its old notice is still visible,scripts/registered.mjs
+100,swedish-hours-filborna-arena-holiday-columns,filborna-arena,exceptions,Filborna reads the dated lap column independently from gym clocks and general bathing,scripts/registered.mjs
+101,swedish-hours-vanningen-late-christmas,vanningen,hours,"Vanningen uses the late dated-only board with morning, adult, play and lap sessions and no phantom weekly hours",scripts/registered.mjs
+102,swedish-hours-vanningen-teaching-dates,vanningen,teaching,Vanningen teaching pool reads the December 27 New Year table with child restrictions,scripts/vanningen-christmas.mjs
+103,swedish-hours-orsa-simhall-renovation,orsa-simhall,closure,Orsa replaces expired swimming dates with the municipal renovation closure through 2027,scripts/registered.mjs
+104,swedish-hours-hakkas-simhall-holiday-board,hakkas-simhall,hours,Hakkas keeps its holiday programme separate when both municipal timetables share a block,scripts/registered.mjs
+105,swedish-hours-oxievangsbadet-year-bound-table,oxievangsbadet,hours,Oxievångsbadet reads the year-specific opening table without extending swim and cashier hours into 2027,scripts/registered.mjs
+106,swedish-hours-badhuset-overkalix-withdrawn-january-5,badhuset-overkalix,hours,Överkalix withdraws the January 5 swim dropped in the December 21 holiday revision,scripts/registered.mjs
+107,swedish-hours-leksandshallen-dated-only,leksandshallen,hours,Leksand keeps the split swim and reception times when the holiday board replaces both ordinary pool tables,scripts/registered.mjs
+108,swedish-hours-halsans-hus-aseda-reception-holiday,halsans-hus-aseda,hours,Hälsans Hus uses both Reception and Simhall holiday tables and excludes overnight gym access,scripts/registered.mjs
+109,swedish-hours-malung-salens-simhall-dated-board,malung-salens-simhall,hours,Malung-Sälen reads the dated board through Epiphany without repeating relaxation or gymnastics as public swimming,scripts/registered.mjs
+110,swedish-hours-karlsrobadet-dated-accordions,karlsrobadet,hours,Karlsrobadet reads the holiday-only accordions and keeps unstaffed entry limited to prepaid passes,scripts/registered.mjs
+111,swedish-hours-vimmerby-stadshotell-spa-public-day-pass,vimmerby-stadshotell-spa,hours,Vimmerby associates its four priced day-spa offers with the corresponding three-hour sessions,scripts/registered.mjs
+112,swedish-hours-johannesbergs-slott-spa-public-day-pass,johannesbergs-slott-spa,hours,Johannesbergs Slott distinguishes advance day entrance from an overnight spa package,scripts/registered.mjs
+113,swedish-hours-soderkopings-brunn-spa-public-day-pass,soderkopings-brunn-spa,hours,Söderköpings Brunn verifies that the standalone admission tariff covers weekdays and weekends,scripts/registered.mjs
+114,swedish-hours-sense-spa-lulea-public-day-pass,sense-spa-lulea,hours,Luleå Sense Spa accepts external day visitors only on published operating days,scripts/registered.mjs
+115,swedish-hours-elements-spa-karlatornet-public-day-pass,elements-spa-karlatornet,hours,"Karlatornet qualifies the nonresident two-hour offer including its New Year change, leaving Monday on request",scripts/registered.mjs
+116,swedish-hours-villa-lovik-spa-public-day-pass,villa-lovik-spa,hours,Villa Lovik limits nonresident pool bookings to the named Friday afternoons,scripts/registered.mjs
+117,swedish-hours-skonviks-varmbad-public-day-pass,skonviks-varmbad,hours,Skönvik verifies individual warm-water sessions separately from baby swimming in its linked accordion,scripts/registered.mjs
+118,swedish-hours-varbergs-stadshotell-asia-spa-public-day-pass,varbergs-stadshotell-asia-spa,hours,Asia Spa checks the same four-hour Bara Vara product and all-week visitor tariff on both operator pages,scripts/registered.mjs
+119,swedish-hours-jarvsobaden-spa-public-day-pass,jarvsobaden-spa,hours,Järvsöbaden verifies the bookable indoor package for nonresidents independently of the hotel tariff,scripts/registered.mjs
+120,swedish-hours-viitalize-spa-ulriksdal-public-day-pass,viitalize-spa-ulriksdal,hours,Viitalize joins spa hours with public Spa and Gym entrance prices and terms from its own page,scripts/registered.mjs
+121,swedish-hours-rimbo-badhus-weekday-headings,rimbo-badhus,hours,Rimbo recognizes its captionless three-heading timetable and excludes pass-only time from staffed admission,scripts/registered.mjs
+122,swedish-hours-borgholms-badhus-holiday-days,borgholms-badhus,hours,Borgholm matches the widget's substituted weekday rows to dated holidays without repeating them next week,scripts/registered.mjs
+123,swedish-hours-arena-moliden-simhall-holiday-calendar,arena-moliden-simhall,hours,Arena Moliden uses the municipal Christmas calendar while the index contains only a link,scripts/registered.mjs
+124,swedish-hours-nossebrobadet-adjacent-weeks,nossebrobadet,hours,Nossebro keeps the two winter editions separate across the year and withholds contradictory Twelfth Night hours,scripts/registered.mjs
+125,swedish-hours-rimbo-badhus-early-afternoon,rimbo-badhus,exceptions,Rimbo moves afternoon public access earlier without losing the Tuesday morning session,scripts/municipal-exceptions.mjs
+126,swedish-hours-rimbo-badhus-ball-games,rimbo-badhus,exceptions,Rimbo keeps public swimming after the Thursday ball games and computes last entry from the final session,scripts/municipal-exceptions.mjs
+127,swedish-hours-rimbo-badhus-may-day,rimbo-badhus,exceptions,Rimbo matches the municipality’s joined 1maj date to its May Day exception,scripts/municipal-exceptions.mjs
+128,swedish-hours-rimbo-badhus-autumn-edition,rimbo-badhus,exceptions,Rimbo anchors the autumn event’s early closing to the explicit season year,scripts/municipal-exceptions.mjs
+129,swedish-hours-rimbo-badhus-summer-programme,rimbo-badhus,exceptions,Rimbo applies the summer programme inside both published periods and excludes the named adult-swim cancellations,scripts/municipal-exceptions.mjs
+130,swedish-hours-rimbo-badhus-annual-closure,rimbo-badhus,exceptions,Rimbo closes both swimming and admission during the separately published summer shutdown,scripts/municipal-exceptions.mjs
+131,swedish-hours-hallstavik-badhus-annual-closure,hallstavik-badhus,exceptions,Hallstavik keeps the indoor summer closure separate from the suggested outdoor alternative,scripts/municipal-exceptions.mjs
+132,swedish-hours-hallstavik-badhus-pass-cancellation,hallstavik-badhus,exceptions,Hallstavik suppresses Saturday pass-holder access throughout the named school-break week,scripts/municipal-exceptions.mjs
+133,swedish-hours-akerbobadet-repair-closure,akerbobadet,hours,Åkerbobadet gives the completed repair and dated reopening priority over the obsolete closure,scripts/registered.mjs
+134,swedish-hours-delphinenbadet-malformed-thursday,delphinenbadet,hours,Delphinen retains verifiable sessions and withholds the malformed Thursday pool row independently of gym staffing,scripts/registered.mjs
+135,swedish-hours-medley-balsta-simhall-reception-header,medley-balsta-simhall,hours,Bålsta reads the new combined entrance and reception header while keeping the admission cutoff,scripts/registered.mjs
+136,swedish-hours-medley-balsta-simhall-early-closure,medley-balsta-simhall,exceptions,Bålsta caps the smaller pools at the announced hall closing time independently of gym access,scripts/registered.mjs
+137,swedish-hours-vallmobadet-holiday-only,vallmobadet,hours,Vallmobadet keeps pool-specific Christmas hours when the ordinary schedule is explicitly awaiting republication,scripts/registered.mjs
+138,swedish-hours-nybro-simhall-rolling-programme,nybro-simhall,hours,Nybro accepts the two remaining complete weeks when all weekly programmes redirect to the holiday timetable,scripts/registered.mjs
+139,swedish-hours-nybro-simhall-dated-gate,nybro-simhall,entry,Nybro respects the reception’s published Friday cutoff when it precedes the standard one-hour rule,scripts/registered.mjs
+140,swedish-hours-nybro-simhall-whirlpool-closure,nybro-simhall,notices,Nybro records the dated whirlpool outage without withdrawing the hall’s separate programme,scripts/registered.mjs
+141,swedish-hours-vadstena-simhall-remaining-holidays,vadstena-simhall,hours,Vadstena accepts the remaining programme in the dated 28 December update and still rejects missing future days,scripts/registered.mjs
+142,swedish-hours-ulricehamns-simhall-linked-calendar,ulricehamns-simhall,hours,Ulricehamn follows the linked Christmas calendar from the municipality’s new heading layout,scripts/ulricehamn-christmas.mjs
+143,swedish-hours-varnamo-simhall-year-caption,varnamo-simhall,hours,Värnamo identifies its 2027 exceptions by their edition paragraph after the table caption became a placeholder,scripts/registered.mjs
+144,swedish-hours-varnamo-simhall-named-easter,varnamo-simhall,exceptions,Värnamo reads named Easter exceptions when the numeric dates are omitted,scripts/registered.mjs
+145,swedish-hours-varnamo-simhall-reception-scope,varnamo-simhall,entry,Värnamo distinguishes a summer water closure from the separately changed reception schedule,scripts/registered.mjs
+146,swedish-hours-kosta-boda-art-hotel-spa-bookvisit-day-listing,kosta-boda-art-hotel-spa,hours,Kosta recognises the current BookVisit product listing only with the full-day spa link,scripts/swedish-spa-season.mjs
+147,swedish-hours-orbaden-spa-day-spa-accordion,orbaden-spa,hours,Orbaden reads the current day-guest accordion before the separate children's hours,scripts/swedish-spa-season.mjs
+148,swedish-hours-hotel-strana-ocean-spa-ordinary-footer,hotel-strana-ocean-spa,hours,Strana restores the ordinary footer programme independently of expired restaurant hours,scripts/swedish-spa-season.mjs
+149,swedish-hours-hotel-strana-ocean-spa-christmas-holiday,hotel-strana-ocean-spa,exceptions,Strana applies its dated Christmas programme and shorter New Year's Eve to public day entrance,scripts/swedish-spa-season.mjs
+150,swedish-hours-vadstena-klosterspa-december-break,vadstena-klosterspa,hours,KlosterSPA keeps its December final week separate from the incoming January programme,scripts/swedish-spa-season.mjs
+151,swedish-hours-vadstena-klosterspa-spring,vadstena-klosterspa,hours,KlosterSPA uses the new 2027 spring weekday hours until the summer programme takes over,scripts/swedish-spa-season.mjs
+152,swedish-hours-vadstena-klosterspa-january-overrides,vadstena-klosterspa,exceptions,KlosterSPA preserves the two announced January departures from its recurring week,scripts/swedish-spa-season.mjs
+153,swedish-hours-frost-spa-hundfjallet-single-winter-column,frost-spa-hundfjallet,hours,Frost Spa accepts the still-current winter column when SkiStar removes its expired introduction,scripts/frost-spa.mjs
+154,swedish-hours-frost-spa-hundfjallet-day-access,frost-spa-hundfjallet,hours,Frost Spa labels the day pass separately from the adult-only evening,scripts/frost-spa.mjs
+155,swedish-hours-vana-spa-eskilstuna-corrected-year-end,vana-spa-eskilstuna,exceptions,Eskilstuna accepts the corrected New Year's Eve row without retaining the withdrawn January date,scripts/swedish-spa-season.mjs
+156,swedish-hours-vana-spa-eskilstuna-day-entry,vana-spa-eskilstuna,hours,Vana Eskilstuna links its non-resident entry product to both ordinary and exceptional booking windows,scripts/swedish-day-pass-hours.mjs
+157,swedish-hours-vana-spa-karlstad-day-entry,vana-spa-karlstad,hours,"Vana Karlstad requires a priced spa entrance behind a visible, correctly paired day-spa control",scripts/swedish-day-pass-hours.mjs
+158,swedish-hours-vana-spa-saltsjoqvarn-day-entry,vana-spa-saltsjoqvarn,hours,Saltsjöqvarn uses its separately sold spa and gym entry and excludes the hotel-only child product,scripts/swedish-day-pass-hours.mjs
+159,swedish-hours-vana-spa-snackviken-external-slots,vana-spa-snackviken,hours,Snäckviken uses the published visitor sessions and carries the late booking across midnight,scripts/swedish-day-pass-hours.mjs
+160,swedish-hours-kiviks-hotell-spa-day-spa-tariff,kiviks-hotell-spa,hours,Kiviks keeps its two three-hour spa admissions separate on both weekday and weekend tariffs,scripts/swedish-day-pass-hours.mjs
+161,swedish-hours-kiviks-hotell-spa-paid-swimming,kiviks-hotell-spa,hours,Kiviks identifies paid morning swimming independently of the later spa package,scripts/swedish-day-pass-hours.mjs
+162,swedish-hours-warmbadhuset-vastervik-day-pass,warmbadhuset-vastervik,hours,Warmbadhuset verifies the Tuesday to Sunday entrance against ordinary opening times,scripts/swedish-day-pass-hours.mjs
+163,swedish-hours-akersberg-andrum-spa-timed-booking,akersberg-andrum-spa,hours,Åkersberg uses four-hour entry slots and keeps conference priority and summer restrictions visible,scripts/swedish-day-pass-hours.mjs
+164,swedish-hours-hogbo-brukshotell-spa-visitors,hogbo-brukshotell-spa,hours,Högbo qualifies publicly sold spa entrance without using the bar's opening hours,scripts/swedish-day-pass-hours.mjs
+165,swedish-hours-hogbo-brukshotell-spa-holiday-opening,hogbo-brukshotell-spa,exceptions,Högbo opens an hour earlier during the advertised Christmas holiday,scripts/swedish-day-pass-hours.mjs
+166,swedish-hours-paloma-pool-club-spa-day-entry,paloma-pool-club-spa,hours,Paloma qualifies the public spa only with its external guest and pre-purchase terms,scripts/swedish-day-pass-hours.mjs
+167,swedish-hours-selma-city-spa-stockholm-external-tariffs,selma-city-spa-stockholm,hours,Selma City Spa requires adult external admission on both tariff bands for rooftop booking,scripts/swedish-day-pass-hours.mjs
+168,swedish-hours-stromstad-flow-spa-day-entry,stromstad-flow-spa,hours,Strömstad links FLOW Spa to the priced pool day product and keeps child hours distinct,scripts/swedish-day-pass-hours.mjs
+169,swedish-hours-the-lamp-spa-daylight,the-lamp-spa,hours,The Lamp limits its verified Day Light admission to the advertised package days and times,scripts/swedish-day-pass-hours.mjs
+170,swedish-hours-upper-house-spa-spa-admission,upper-house-spa,hours,Upper House pairs its two all-week entrance tariffs with spa hours independently of the gym,scripts/swedish-day-pass-hours.mjs
+171,swedish-hours-akerblads-spa-non-hotel-entry,akerblads-spa,hours,Åkerblads uses the all-days nonresident ticket independently of accommodation packages,scripts/swedish-day-pass-hours.mjs
+172,swedish-hours-hotel-1622-spa-daily-session-options,hotel-1622-spa,hours,Hotel 1622 uses the four nonresident slots published in both the BookVisit offer and its revealed segment,scripts/swedish-day-pass-hours.mjs
+173,swedish-hours-djuronaset-winter,djuronaset,hours,Djurönäset accepts the revised pool name and reads its separate winter passes,scripts/registered.mjs
+174,swedish-hours-djuronaset-sunday-brunch,djuronaset,hours,Djurönäset recovers the actual Sunday baths from the two streamed brunch products,scripts/registered.mjs
+175,swedish-hours-blommenhof-skogens-ro-daytime,blommenhof-skogens-ro,hours,Blommenhof separates breakfast from spa access and excludes the hotel timetable,scripts/registered.mjs
+176,swedish-hours-season-spa-ekero-family,season-spa-ekero,hours,Season Spa dates the holiday programme including the two evening closures and shorter family visit,scripts/registered.mjs
+177,swedish-hours-mossebergs-kurort-spa-day-entry,mossebergs-kurort-spa,hours,Mösseberg pairs separate day admission with the spa week without certifying the private pool,scripts/registered.mjs
+178,swedish-hours-marstrands-havshotell-kontrasternas-spa-day-entry,marstrands-havshotell-kontrasternas-spa,hours,Marstrand distinguishes the spa day programme from reception and requires the actual sale,scripts/registered.mjs
+179,swedish-hours-metropoolen-holiday-table,metropoolen,hours,Metropoolen accepts the holiday table that replaced the poster without opening the teaching pool,scripts/registered.mjs
+180,swedish-hours-hannabadet-poster-only,hannabadet,hours,Hannabadet accepts the poster-only revision and qualifies previously booked pool time,scripts/registered.mjs
+181,swedish-hours-asele-simhall-holiday,asele-simhall,hours,Åsele uses the verified Christmas poster without filling the unlisted January weekend,scripts/registered.mjs
+182,swedish-hours-asele-simhall-spring-term,asele-simhall,hours,Åsele starts its public term in ISO week two and preserves age and parent sessions,scripts/registered.mjs
+183,swedish-hours-gullringens-simhall-corrected-poster,gullringens-simhall,hours,Gullringen recognises the corrected week 52 poster and the week 3 reopening,scripts/gullringen-holiday-edition.mjs
+184,swedish-hours-gimo-simhall-rolling-bulletin,gimo-simhall,hours,Gimo accepts both rolling layouts after Christmas but still requires every remaining date,scripts/swedish-late-holiday.mjs
+185,swedish-hours-osterbybruks-simhall-rolling-bulletin,osterbybruks-simhall,hours,Österbybruk refreshes the rolling public swim separately from unstaffed lap time,scripts/swedish-late-holiday.mjs
+186,swedish-hours-orkelljunga-simhall-tag-gym,orkelljunga-simhall,hours,Örkelljunga tolerates the added gym tag heading without applying its 05–24 hours to swimming,scripts/orkelljunga-terms.mjs
+187,swedish-hours-loka-brunn-vattensalongen-epiphany,loka-brunn-vattensalongen,exceptions,Loka Brunn closes Vattensalongen on Epiphany even though hotel reception is staffed,scripts/loka-brunn.mjs
+188,swedish-hours-loka-brunn-vattensalongen-standalone-passes,loka-brunn-vattensalongen,hours,Loka Brunn reconciles the two separately sold meal-free tickets with the pool cutoff,scripts/registered.mjs
+189,swedish-hours-smogens-hafvsbad-day-admission,smogens-hafvsbad,hours,Smögen recognises the weekday and weekend public bath ticket separately from staying guests,scripts/registered.mjs
+190,swedish-hours-jacyz-pachanga-pool-club-published-passes,jacyz-pachanga-pool-club,hours,Pachanga preserves both publicly sold start times without treating the whole building as one pass,scripts/registered.mjs
+191,swedish-hours-starby-spa-all-times,starby-spa,hours,Starby links the All Times three-hour pass to the published spa FAQ with an active control,scripts/registered.mjs
+192,swedish-hours-carlia-spa-club-lagoon-weekday-weekend,carlia-spa-club-lagoon,hours,Carlia requires both a weekday and a weekend Lagoon daypass and ignores the overnight package,scripts/registered.mjs
+193,swedish-hours-falkenberg-strandbad-retreat-passes,falkenberg-strandbad,hours,Falkenberg Strandbad reads the actual weekday and weekend day passes through the evening cutoff,scripts/registered.mjs
+194,swedish-hours-hassela-badpalatset-winter-date-board,hassela-badpalatset,hours,Badpalatset Hassela reads the winter pool board after the numbered premiere weekends,scripts/registered.mjs
+195,swedish-hours-trampoolin-kungsholmstorg-separate-family-inventory,trampoolin-kungsholmstorg,hours,Kungsholmstorg keeps verified family bookings when Parkmöllan lists only courses,scripts/trampoolin-sessions.mjs
+196,swedish-hours-ystad-saltsjobad-creek-day-pass,ystad-saltsjobad,hours,Ystad accepts only the listed Creek package with explicit Monday to Sunday spa access,data/registered-venues.json
+197,swedish-hours-ystad-saltsjobad-new-year-product,ystad-saltsjobad,exceptions,Ystad keeps the 2026 New Year booking separate and disallows a new arrival after midnight,data/registered-venues.json
+198,swedish-hours-sodra-berget-vida-spa-spa-route,sodra-berget-vida-spa,hours,VIDA follows the current spa page and renders only the verified blank application shell,data/registered-venues.json
+199,swedish-hours-sodra-berget-vida-spa-public-slot-board,sodra-berget-vida-spa,hours,"VIDA separates three day-spa slots, the late Friday and Saturday finish and shorter Sundays",data/registered-venues.json
+200,swedish-hours-sodra-berget-vida-spa-new-year-overnight,sodra-berget-vida-spa,exceptions,VIDA checks both New Year notices before extending past midnight and reopening on Friday,data/registered-venues.json
+201,swedish-hours-burgsviks-havsbastu-common-sauna-column,burgsviks-havsbastu,hours,Burgsvik reads the three common Wednesday public sauna sessions without guessing the Sunday season,data/registered-venues.json
+202,swedish-hours-ulricehamns-kallbadhus-moved-seasons,ulricehamns-kallbadhus,hours,Ulricehamns Kallbadhus reads the association’s moved year-round bath and card-entry page,data/registered-venues.json
+203,swedish-hours-hogby-spa-replacement-booking-calendar,hogby-spa,hours,Högby imports the replacement Badpaket date picker and skips the full morning and holiday dates,data/registered-venues.json
+204,swedish-hours-grinda-sea-lodge-bastu-unmapped-booking-sites,grinda-sea-lodge-bastu,collection,Grinda and the other verified booking sites use the same BookVisit queue as Ystad,scripts/source-response.mjs
+205,swedish-hours-maryhill-estate-pool-club-provider-retry-cascade,maryhill-estate-pool-club,hours,An operator's longer Retry-After pauses Maryhill and its queued siblings within the Swedish import budget,scripts/source-response.mjs
+206,swedish-hours-hammarhallens-simhall-holiday-regular-programme,hammarhallens-simhall,hours,Hammarhallen reads the holiday board through January without repeating its ordinary Wednesday hours,scripts/registered.mjs
+207,swedish-hours-hammarhallens-simhall-holiday-lane-access,hammarhallens-simhall,exceptions,Hammarhallen retains the holiday adult-only lane and withdraws superseded lane and class times,scripts/registered.mjs
+208,swedish-hours-jorns-badhus-jorn-holiday-closures,jorns-badhus,exceptions,Jörn closes its three listed public swim dates without projecting an undated week into January,scripts/swedish-spa-editions.mjs
+209,swedish-hours-toreboda-simhall-holiday-break-and-play,toreboda-simhall,exceptions,"Töreboda reads the holiday closures, the single play session and its earlier admission deadline",scripts/registered.mjs
+210,swedish-hours-toreboda-simhall-pensioner-return,toreboda-simhall,hours,Töreboda preserves the pensioner restriction on the named restart without inferring the spring term,scripts/registered.mjs
+211,swedish-hours-stromstads-kallbadhus-holiday-cold-bath,stromstads-kallbadhus,exceptions,Strömstad cold bathing uses its own shortened January session and confirmed holiday closures,scripts/stromstad-kallbadhus.mjs
+212,swedish-hours-stromstads-badanstalt-holiday-main-pool,stromstads-badanstalt,exceptions,Strömstad main pool no longer promises its weekday schedule on New Year and Epiphany,scripts/stromstad-kallbadhus.mjs
+213,swedish-hours-stromstads-rehabbassang-holiday-rehab,stromstads-rehabbassang,exceptions,Strömstad rehab keeps its holiday morning restricted and suppresses regular swimming on closed dates,scripts/stromstad-kallbadhus.mjs
+214,swedish-hours-hjortviken-pool-club-day-pass-live-options,hjortviken-pool-club,hours,Hjortviken uses the offered date’s sessions instead of five generic marketing times,scripts/registered.mjs
+215,swedish-hours-hjortviken-pool-club-utomhus-special-event-age,hjortviken-pool-club-utomhus,access,Hjortviken separates the adult-only NYE product and counts its two morning meal options as one swim,scripts/registered.mjs
+216,swedish-hours-hogevall-diving-split,hogevall,notices,Högevall reads the revised diving days separately when 22 December only permits a late session,scripts/hogevall-holiday-diving.mjs
+217,swedish-hours-hogevall-family-edition,hogevall,notices,Högevall refreshes the 75–80 cm combination pool family board under its new full holiday heading,scripts/hogevall-holiday-diving.mjs
+218,swedish-hours-maserhallen-relax-shortened,maserhallen,relax,Maserhallen Relax refreshes from the shorter dated board with 29 December and Epiphany Eve closed,scripts/maserhallen-relax-hours.mjs
+219,swedish-hours-tanumstrand-spa-horisont-expired-package,tanumstrand-spa-horisont,exceptions,TanumStrand retires the removed Christmas URL while keeping the New Year and Nightspa programmes,data/registered-venues.json
+220,swedish-hours-bullsjons-bassang-operator-domain,bullsjons-bassang,facts,Bullsjön replaces the unavailable campsite domain without attributing another beach’s contact details to the pool,scripts/registered.mjs
+221,nordic-hours-no-algard-svommehall-status,no-algard-svommehall,status,Ålgård swimming closure incorrectly expired before spring works,scripts/norwegian-winter-hours.mjs
+222,nordic-hours-no-gamlingen-hours,no-gamlingen,hours,Gamlingen — active municipal calendar rejected during ISO week 53,scripts/nordic-public-hours.mjs
+223,nordic-hours-no-gamlingen-hours-ticketDuration,no-gamlingen,hours.ticketDuration,Gamlingen — missing time limit on swimming tickets,scripts/nordic-public-hours.mjs
+224,nordic-hours-no-finnoy-svommebasseng-hours,no-finnoy-svommebasseng,hours,Finnøy svømmebasseng — active municipal calendar rejected during ISO week 53,scripts/nordic-public-hours.mjs
+225,nordic-hours-no-finnoy-svommebasseng-hours-ticketDuration,no-finnoy-svommebasseng,hours.ticketDuration,Finnøy svømmebasseng — missing time limit on swimming tickets,scripts/nordic-public-hours.mjs
+226,nordic-hours-no-hetlandshallen-hours,no-hetlandshallen,hours,Hetlandshallen — active municipal calendar rejected during ISO week 53,scripts/nordic-public-hours.mjs
+227,nordic-hours-no-hetlandshallen-hours-ticketDuration,no-hetlandshallen,hours.ticketDuration,Hetlandshallen — missing time limit on swimming tickets,scripts/nordic-public-hours.mjs
+228,nordic-hours-no-hundvag-svommehall-hours,no-hundvag-svommehall,hours,Hundvåg Svømmehall — active municipal calendar rejected during ISO week 53,scripts/nordic-public-hours.mjs
+229,nordic-hours-no-hundvag-svommehall-hours-ticketDuration,no-hundvag-svommehall,hours.ticketDuration,Hundvåg Svømmehall — missing time limit on swimming tickets,scripts/nordic-public-hours.mjs
+230,nordic-hours-no-kvernevik-svommehall-hours,no-kvernevik-svommehall,hours,Kvernevik svømmehall — active municipal calendar rejected during ISO week 53,scripts/nordic-public-hours.mjs
+231,nordic-hours-no-kvernevik-svommehall-hours-ticketDuration,no-kvernevik-svommehall,hours.ticketDuration,Kvernevik svømmehall — missing time limit on swimming tickets,scripts/nordic-public-hours.mjs
+232,nordic-hours-no-kvernevik-svommehall-hours-training,no-kvernevik-svommehall,hours.training,Kvernevik svømmehall — missing partial lane restrictions,scripts/nordic-public-hours.mjs
+233,nordic-hours-no-rennesoyhallen-hours,no-rennesoyhallen,hours,Rennesøyhallen — active municipal calendar rejected during ISO week 53,scripts/nordic-public-hours.mjs
+234,nordic-hours-no-rennesoyhallen-hours-ticketDuration,no-rennesoyhallen,hours.ticketDuration,Rennesøyhallen — missing time limit on swimming tickets,scripts/nordic-public-hours.mjs
+235,nordic-hours-no-stavanger-svommehall-hours,no-stavanger-svommehall,hours,Stavanger svømmehall — active municipal calendar rejected during ISO week 53,scripts/nordic-public-hours.mjs
+236,nordic-hours-no-stavanger-svommehall-hours-ticketDuration,no-stavanger-svommehall,hours.ticketDuration,Stavanger svømmehall — missing time limit on swimming tickets,scripts/nordic-public-hours.mjs
+237,nordic-hours-no-tastahallen-hours,no-tastahallen,hours,Tastahallen — active municipal calendar rejected during ISO week 53,scripts/nordic-public-hours.mjs
+238,nordic-hours-no-tastahallen-hours-ticketDuration,no-tastahallen,hours.ticketDuration,Tastahallen — missing time limit on swimming tickets,scripts/nordic-public-hours.mjs
+239,nordic-hours-no-astveit-svommehall-hours,no-astveit-svommehall,hours,Åstveit svømmehall — municipal winter timetable expired,scripts/nordic-public-hours.mjs
+240,nordic-hours-no-garnes-hours,no-garnes,hours,Garnes svømmehall — municipal winter timetable expired,scripts/nordic-public-hours.mjs
+241,nordic-hours-no-ortun-hours,no-ortun,hours,Ortun svømmehall — municipal winter timetable expired,scripts/nordic-public-hours.mjs
+242,nordic-hours-no-slatthaughallen-hours,no-slatthaughallen,hours,Slåtthaughallen — municipal winter timetable expired,scripts/nordic-public-hours.mjs
+243,nordic-hours-no-stemmemyren-svommehall-hours,no-stemmemyren-svommehall,hours,Stemmemyren svømmehall — municipal winter timetable expired,scripts/nordic-public-hours.mjs
+244,nordic-hours-dk-aqua-forum-hours-poolName-25,dk-aqua-forum,hours.poolName.25,Aqua Forum — unresolved 25 m programme,scripts/horsens-pool-hours.mjs
+245,nordic-hours-dk-aqua-forum-hours-poolName-50,dk-aqua-forum,hours.poolName.50,Aqua Forum — unresolved 50 m programme,scripts/horsens-pool-hours.mjs
+246,nordic-hours-dk-forum-faaborg-svoemmehal-hours,dk-forum-faaborg-svoemmehal,hours,Forum Faaborg Svømmehal — active PDF timetable links rejected,scripts/faaborg-pool-hours.mjs
+247,nordic-hours-dk-forum-faaborg-svoemmehal-hours-januaryRental,dk-forum-faaborg-svoemmehal,hours.januaryRental,Forum Faaborg Svømmehal — 25 m rental on the wrong Tuesday,scripts/faaborg-pool-hours.mjs
+248,nordic-hours-dk-forum-faaborg-svoemmehal-hours-februaryRental,dk-forum-faaborg-svoemmehal,hours.februaryRental,Forum Faaborg Svømmehal — partial Saturday closure shown as all day,scripts/faaborg-pool-hours.mjs
+249,nordic-hours-dk-forum-faaborg-svoemmehal-hours-sessionRestrictions,dk-forum-faaborg-svoemmehal,hours.sessionRestrictions,Forum Faaborg Svømmehal — morning and evening session restrictions absent,scripts/faaborg-pool-hours.mjs
+250,nordic-hours-dk-forum-faaborg-svoemmehal-pools-0-temperature,dk-forum-faaborg-svoemmehal,pools.0.temperature,Forum Faaborg Svømmehal — 25 m bassin water temperature missing,scripts/faaborg-pool-hours.mjs
+251,nordic-hours-dk-forum-faaborg-svoemmehal-pools-1-name,dk-forum-faaborg-svoemmehal,pools.1.name,Forum Faaborg Svømmehal — missing Børnebassin pool record,scripts/faaborg-pool-hours.mjs
+252,nordic-hours-dk-forum-faaborg-svoemmehal-pools-1-temperature,dk-forum-faaborg-svoemmehal,pools.1.temperature,Forum Faaborg Svømmehal — Børnebassin water temperature missing,scripts/faaborg-pool-hours.mjs
+253,nordic-hours-dk-forum-faaborg-svoemmehal-pools-2-name,dk-forum-faaborg-svoemmehal,pools.2.name,Forum Faaborg Svømmehal — missing Varmtvandsbassin pool record,scripts/faaborg-pool-hours.mjs
+254,nordic-hours-dk-forum-faaborg-svoemmehal-pools-2-temperature,dk-forum-faaborg-svoemmehal,pools.2.temperature,Forum Faaborg Svømmehal — Varmtvandsbassin water temperature missing,scripts/faaborg-pool-hours.mjs
+255,nordic-hours-dk-farum-svoemmehal-hours,dk-farum-svoemmehal,hours,Farum Svømmehal — rejected current December edition,scripts/furesoe-pool-hours.mjs
+256,nordic-hours-dk-farum-svoemmehal-amenities-hotTub,dk-farum-svoemmehal,amenities.hotTub,Farum Svømmehal — connected hot tub omitted,scripts/furesoe-pool-hours.mjs
+257,nordic-hours-dk-farum-svoemmehal-pools-0-name,dk-farum-svoemmehal,pools.0.name,Farum Svømmehal — missing 50 m bassin pool record,scripts/furesoe-pool-hours.mjs
+258,nordic-hours-dk-farum-svoemmehal-pools-1-name,dk-farum-svoemmehal,pools.1.name,Farum Svømmehal — missing Soppebassin pool record,scripts/furesoe-pool-hours.mjs
+259,nordic-hours-dk-farum-svoemmehal-pools-1-temperature,dk-farum-svoemmehal,pools.1.temperature,Farum Svømmehal — Soppebassin water temperature missing,scripts/furesoe-pool-hours.mjs
+260,nordic-hours-dk-farum-svoemmehal-pools-2-name,dk-farum-svoemmehal,pools.2.name,Farum Svømmehal — missing Varmtvandsbassinet pool record,scripts/furesoe-pool-hours.mjs
+261,nordic-hours-dk-farum-svoemmehal-pools-2-temperature,dk-farum-svoemmehal,pools.2.temperature,Farum Svømmehal — Varmtvandsbassinet water temperature missing,scripts/furesoe-pool-hours.mjs
+262,nordic-hours-dk-arena-aabenraa-hours,dk-arena-aabenraa,hours,Arena Aabenraa — refresher could no longer read ordinary and holiday swimming,scripts/denmark-year-end-hours.mjs
+263,nordic-hours-dk-arena-aabenraa-hours-entry,dk-arena-aabenraa,hours.entry,Arena Aabenraa — no earlier ticket cutoff on confirmed holiday swims,scripts/denmark-year-end-hours.mjs
+264,nordic-hours-dk-oestervraa-svoemmehal-hours,dk-oestervraa-svoemmehal,hours,Østervrå Svømmehal — adult-only New Year event displayed ordinary family times,scripts/denmark-year-end-hours.mjs
+265,nordic-hours-dk-ringkoebing-svoemmehal-hours,dk-ringkoebing-svoemmehal,hours,Ringkøbing Svømmehal — holiday opening missed on normally closed days,scripts/denmark-year-end-hours.mjs
+266,nordic-hours-dk-nyborg-svoemme-og-badeland-hours,dk-nyborg-svoemme-og-badeland,hours,Nyborg Svømme- og Badeland — outdated race-day times suppressed a holiday morning,scripts/denmark-year-end-hours.mjs
+267,nordic-hours-dk-nord-als-idraetscenter-hours,dk-nord-als-idraetscenter,hours,Nord-Als Idrætscenter — closed days offered as ordinary public swims,scripts/denmark-year-end-hours.mjs
+268,nordic-hours-dk-hjallerup-svoemmehal-hours,dk-hjallerup-svoemmehal,hours,Hjallerup Svømmehal — cancelled public session on Jan 2 was still offered,scripts/denmark-year-end-hours.mjs
+269,nordic-hours-dk-svendborg-svoemmeland-hours,dk-svendborg-svoemmeland,hours,Svendborg Svømmeland — sports swimming hours ignored dated Christmas column,scripts/denmark-year-end-hours.mjs
+270,nordic-hours-dk-svendborg-svoemmeland-hours-activity,dk-svendborg-svoemmeland,hours.activity,Svendborg Svømmeland — activity pools lacked a separate schedule from early sports swim,scripts/denmark-year-end-hours.mjs
+271,nordic-hours-dk-skanderborg-svoemmehal-hours,dk-skanderborg-svoemmehal,hours,Vandvirke Skanderborg Svømmehal — holiday poster changed and outlasted the Christmas programme,scripts/denmark-year-end-hours.mjs
+272,nordic-hours-dk-skanderborg-svoemmehal-hours-pool25,dk-skanderborg-svoemmehal,hours.pool25,Vandvirke Skanderborg Svømmehal — new 25 m Friday opening and lane-only periods unpublished,scripts/denmark-year-end-hours.mjs
+273,nordic-hours-dk-skanderborg-svoemmehal-hours-baby,dk-skanderborg-svoemmehal,hours.baby,Vandvirke Skanderborg Svømmehal — baby pool had no named schedule,scripts/denmark-year-end-hours.mjs
+274,nordic-hours-dk-skanderborg-svoemmehal-hours-multi,dk-skanderborg-svoemmehal,hours.multi,Vandvirke Skanderborg Svømmehal — multi-pool programme missing for the new year,scripts/denmark-year-end-hours.mjs
+275,nordic-hours-dk-skanderborg-svoemmehal-hours-warm,dk-skanderborg-svoemmehal,hours.warm,Vandvirke Skanderborg Svømmehal — warm-water programme missing new daytime sessions,scripts/denmark-year-end-hours.mjs
+276,nordic-hours-dk-ringsted-svoemmeland-hours,dk-ringsted-svoemmeland,hours,Ringsted Svømmeland — confirmed holiday swimming times unavailable,scripts/denmark-year-end-hours.mjs
+277,nordic-hours-dk-ringsted-svoemmeland-hours-entry,dk-ringsted-svoemmeland,hours.entry,Ringsted Svømmeland — explicit early ticket deadline lost on holiday swims,scripts/denmark-year-end-hours.mjs
+278,nordic-hours-dk-ringsted-svoemmeland-hours-morning,dk-ringsted-svoemmeland,hours.morning,Ringsted Svømmeland — separate adult programme omitted,scripts/denmark-year-end-hours.mjs
+279,nordic-hours-dk-ringsted-svoemmeland-hours-therapy,dk-ringsted-svoemmeland,hours.therapy,Ringsted Svømmeland — morning warm pool exclusions missing,scripts/denmark-year-end-hours.mjs
+280,nordic-hours-dk-ebeltoft-svoemmehal-hours,dk-ebeltoft-svoemmehal,hours,Ebeltoft Svømmehal — café hours were presented as public swimming,scripts/denmark-year-end-hours.mjs
+281,nordic-hours-dk-sakskoebing-svoemmehal-hours,dk-sakskoebing-svoemmehal,hours,Sakskøbing Svømmehal — school holiday closure left unknown despite published return date,scripts/denmark-year-end-hours.mjs
+282,nordic-hours-dk-spektrum-odder-svoemmehal-hours-slide,dk-spektrum-odder-svoemmehal,hours.slide,Spektrum Odder Svømmehal — water slide operating window missing,scripts/denmark-year-end-hours.mjs
+283,nordic-hours-dk-spektrum-odder-svoemmehal-hours-divingBoard,dk-spektrum-odder-svoemmehal,hours.divingBoard,Spektrum Odder Svømmehal — regular board schedule missing,scripts/denmark-year-end-hours.mjs
+284,nordic-hours-dk-frederiksvaerk-svoemmehal-hours,dk-frederiksvaerk-svoemmehal,hours,Frederiksværk Svømmehal — holiday public swims hidden by obsolete unknown placeholder,scripts/denmark-year-end-hours.mjs
+285,nordic-hours-dk-frederiksvaerk-svoemmehal-hours-entry,dk-frederiksvaerk-svoemmehal,hours.entry,Frederiksværk Svømmehal — holiday admission gates unknown,scripts/denmark-year-end-hours.mjs
+286,nordic-hours-dk-frederiksvaerk-svoemmehal-hours-laneRestriction,dk-frederiksvaerk-svoemmehal,hours.laneRestriction,Frederiksværk Svømmehal — no holiday and weekend lane restrictions shown,scripts/denmark-year-end-hours.mjs
+287,nordic-hours-dk-helle-hallen-hours,dk-helle-hallen,hours,Helle Hallen — renewed operator calendar blocked by stale edition,scripts/danish-42-pool-hours.mjs
+288,nordic-hours-dk-sportium-svoemmehal-hours,dk-sportium-svoemmehal,hours,Sportium Svømmehal — renewed operator calendar blocked by stale edition,scripts/danish-42-pool-hours.mjs
+289,nordic-hours-dk-sportium-svoemmehal-hours-waterExit,dk-sportium-svoemmehal,hours.waterExit,Sportium Svømmehal — ordinary pool sessions extended to hall closing time,scripts/danish-42-pool-hours.mjs
+290,nordic-hours-dk-herning-svoemmehal-hours,dk-herning-svoemmehal,hours,Herning Svømmehal — renewed operator calendar blocked by stale edition,scripts/danish-42-pool-hours.mjs
+291,nordic-hours-dk-snejbjerg-svoemmehal-hours,dk-snejbjerg-svoemmehal,hours,Snejbjerg Svømmehal — renewed operator calendar blocked by stale edition,scripts/danish-42-pool-hours.mjs
+292,nordic-hours-dk-holstebro-svoemmecenter-hours,dk-holstebro-svoemmecenter,hours,Holstebro Svømmecenter — renewed operator calendar blocked by stale edition,scripts/danish-42-pool-hours.mjs
+293,nordic-hours-dk-ulfborg-svoemmehal-hours,dk-ulfborg-svoemmehal,hours,Ulfborg Svømmehal — renewed operator calendar blocked by stale edition,scripts/danish-42-pool-hours.mjs
+294,nordic-hours-dk-vinderup-svoemmehal-hours,dk-vinderup-svoemmehal,hours,Vinderup Svømmehal — renewed operator calendar blocked by stale edition,scripts/danish-42-pool-hours.mjs
+295,nordic-hours-dk-vinderup-svoemmehal-hours-waterExit,dk-vinderup-svoemmehal,hours.waterExit,Vinderup Svømmehal — ordinary swim extended past the last water call,scripts/danish-42-pool-hours.mjs
+296,nordic-hours-dk-ikast-svoemmecenter-hours,dk-ikast-svoemmecenter,hours,Ikast Svømmecenter — renewed operator calendar blocked by stale edition,scripts/danish-42-pool-hours.mjs
+297,nordic-hours-dk-sydthy-svoemmebad-hours,dk-sydthy-svoemmebad,hours,Sydthy Svømmebad — renewed operator calendar blocked by stale edition,scripts/danish-42-pool-hours.mjs
+298,nordic-hours-dk-thyhallens-svoemmecenter-hours,dk-thyhallens-svoemmecenter,hours,Thyhallens Svømmecenter — renewed operator calendar blocked by stale edition,scripts/danish-42-pool-hours.mjs
+299,nordic-hours-dk-thyhallens-svoemmecenter-hours-entry,dk-thyhallens-svoemmecenter,hours.entry,Thyhallens Svømmecenter — ticket office missing even though the operator publishes its offset,scripts/danish-42-pool-hours.mjs
+300,nordic-hours-dk-bjerringbro-svoemmehal-hours,dk-bjerringbro-svoemmehal,hours,Bjerringbro Svømmehal — renewed operator calendar blocked by stale edition,scripts/danish-42-pool-hours.mjs
+301,nordic-hours-dk-lystrup-svoemmehal-hours,dk-lystrup-svoemmehal,hours,Lystrup Svømmehal — renewed operator calendar blocked by stale edition,scripts/danish-42-pool-hours.mjs
+302,nordic-hours-dk-braedstrup-svoemmehal-hours,dk-braedstrup-svoemmehal,hours,Brædstrup Svømmehal — renewed operator calendar blocked by stale edition,scripts/danish-42-pool-hours.mjs
+303,nordic-hours-dk-roedding-centret-hours,dk-roedding-centret,hours,Rødding Centret — renewed operator calendar blocked by stale edition,scripts/danish-42-pool-hours.mjs
+304,nordic-hours-dk-sportscenter-danmark-hours,dk-sportscenter-danmark,hours,Sportscenter Danmark — renewed operator calendar blocked by stale edition,scripts/danish-42-pool-hours.mjs
+305,nordic-hours-dk-billund-bad-hours,dk-billund-bad,hours,Billund Bad — renewed operator calendar blocked by stale edition,scripts/danish-42-pool-hours.mjs
+306,nordic-hours-dk-grindsted-svoemmehal-hours,dk-grindsted-svoemmehal,hours,Grindsted Svømmehal — renewed operator calendar blocked by stale edition,scripts/danish-42-pool-hours.mjs
+307,nordic-hours-dk-grindsted-svoemmehal-hours-waterExit,dk-grindsted-svoemmehal,hours.waterExit,Grindsted Svømmehal — ordinary swim extended past the last water call,scripts/danish-42-pool-hours.mjs
+308,nordic-hours-dk-arrild-svoemmehal-hours,dk-arrild-svoemmehal,hours,Arrild Svømmehal — renewed operator calendar blocked by stale edition,scripts/danish-42-pool-hours.mjs
+309,nordic-hours-dk-skaerbaekcentret-svoemmehal-hours,dk-skaerbaekcentret-svoemmehal,hours,Skærbækcentret Svømmehal — renewed operator calendar blocked by stale edition,scripts/danish-42-pool-hours.mjs
+310,nordic-hours-dk-hammel-svoemmehal-hours,dk-hammel-svoemmehal,hours,Hammel Svømmehal — renewed operator calendar blocked by stale edition,scripts/danish-42-pool-hours.mjs
+311,nordic-hours-fi-imatran-uimahalli-hours,fi-imatran-uimahalli,hours,Imatran uimahalli — renovation closure missing outside January 5 and 6,scripts/fi-municipal-additions.mjs
+312,nordic-hours-fi-imatran-uimahalli-hours-steamRoom,fi-imatran-uimahalli,hours.steamRoom,Imatran uimahalli — men’s steam room outage absent,scripts/fi-municipal-additions.mjs
+313,nordic-hours-fi-euran-uimahalli-hours,fi-euran-uimahalli,hours,Euran uimahalli — expired Christmas rows blocked renewal of the two remaining programmes,scripts/fi-public-additions.mjs
+314,nordic-hours-fi-vesimaailma-louhi-hours,fi-vesimaailma-louhi,hours,Vesimaailma Louhi — duplicate footer holiday hours prevented timetable renewal,scripts/finnish-pool-hours-r2.mjs
+315,nordic-hours-fi-uimahalli-heikinhalli-hours,fi-uimahalli-heikinhalli,hours,Uimahalli Heikinhalli — municipal time abbreviation prevented calendar renewal,scripts/finnish-pool-hours-r4.mjs
+316,nordic-hours-fi-valkeakosken-uimahalli-hours,fi-valkeakosken-uimahalli,hours,Valkeakosken uimahalli — short edition could not be renewed despite explicit regular January 5 confirmation,scripts/pirkanmaa-pool-hours.mjs
+317,nordic-hours-fi-levi-hotel-spa-hours,fi-levi-hotel-spa,hours,Levi Hotel Spa — archived Christmas rows blocked renewal despite operator and tourism board agreement,scripts/levi-water-world-pool-hours.mjs
+318,nordic-hours-fi-kaarinan-uimahalli-hours,fi-kaarinan-uimahalli,hours,Kaarinan uimahalli — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+319,nordic-hours-fi-kaarinan-uimahalli-hours-entry,fi-kaarinan-uimahalli,hours.entry,Kaarinan uimahalli — delayed January 12 ticket opening absent,scripts/finnish-year-end-hours.mjs
+320,nordic-hours-fi-karkolan-uimahalli-hours,fi-karkolan-uimahalli,hours,Kärkölän uimahalli — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+321,nordic-hours-fi-kirkkonummen-uimahalli-hours,fi-kirkkonummen-uimahalli,hours,Kirkkonummen uimahalli — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+322,nordic-hours-fi-kirkkonummen-uimahalli-hours-visitLimit,fi-kirkkonummen-uimahalli,hours.visitLimit,Kirkkonummen uimahalli — session limit including changing time missing,scripts/finnish-year-end-hours.mjs
+323,nordic-hours-fi-kokemaen-uimahalli-hours,fi-kokemaen-uimahalli,hours,Kokemäen uimahalli — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+324,nordic-hours-fi-kokemaen-uimahalli-hours-restricted,fi-kokemaen-uimahalli,hours.restricted,Kokemäen uimahalli — Friday session for pensioners and mobility-impaired visitors missing,scripts/finnish-year-end-hours.mjs
+325,nordic-hours-fi-kokemaen-uimahalli-hours-visitLimit,fi-kokemaen-uimahalli,hours.visitLimit,Kokemäen uimahalli — 90-minute session limit missing,scripts/finnish-year-end-hours.mjs
+326,nordic-hours-fi-vapaa-aikakeskus-rysan-uimahalli-hours,fi-vapaa-aikakeskus-rysan-uimahalli,hours,Vapaa-aikakeskus Rysän uimahalli — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+327,nordic-hours-fi-suonenjoen-uimahalli-hours,fi-suonenjoen-uimahalli,hours,Suonenjoen uimahalli — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+328,nordic-hours-fi-suonenjoen-uimahalli-hours-saunaClosure,fi-suonenjoen-uimahalli,hours.saunaClosure,Suonenjoen uimahalli — men’s large sauna January 4 maintenance closure missing,scripts/finnish-year-end-hours.mjs
+329,nordic-hours-fi-suonenjoen-uimahalli-hours-quietSwim,fi-suonenjoen-uimahalli,hours.quietSwim,Suonenjoen uimahalli — quiet swimming evening missing,scripts/finnish-year-end-hours.mjs
+330,nordic-hours-fi-tanhuvaara-sport-spa-hours,fi-tanhuvaara-sport-spa,hours,Tanhuvaara Sport Spa — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+331,nordic-hours-fi-tanhuvaara-sport-spa-hours-laneRestriction,fi-tanhuvaara-sport-spa,hours.laneRestriction,Tanhuvaara Sport Spa — January lane reservations missing,scripts/finnish-year-end-hours.mjs
+332,nordic-hours-fi-wintterin-uimahalli-hours,fi-wintterin-uimahalli,hours,Wintterin uimahalli — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+333,nordic-hours-fi-wintterin-uimahalli-hours-visitLimit,fi-wintterin-uimahalli,hours.visitLimit,Wintterin uimahalli — maximum water time missing,scripts/finnish-year-end-hours.mjs
+334,nordic-hours-fi-linnoituksen-uimahalli-hours,fi-linnoituksen-uimahalli,hours,Linnoituksen uimahalli — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+335,nordic-hours-fi-linnoituksen-uimahalli-hours-entry,fi-linnoituksen-uimahalli,hours.entry,Linnoituksen uimahalli — cashier closes 75 minutes before hall from January 2,scripts/finnish-year-end-hours.mjs
+336,nordic-hours-fi-virkistysuimala-neidonkeidas-hours,fi-virkistysuimala-neidonkeidas,hours,Virkistysuimala Neidonkeidas — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+337,nordic-hours-fi-rajamaen-uimahalli-hours,fi-rajamaen-uimahalli,hours,Rajamäen uimahalli — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+338,nordic-hours-fi-rajamaen-uimahalli-hours-sauna,fi-rajamaen-uimahalli,hours.sauna,Rajamäen uimahalli — sauna availability was not distinguished from later building hours,scripts/finnish-year-end-hours.mjs
+339,nordic-hours-fi-virkistysuimala-virkku-hours,fi-virkistysuimala-virkku,hours,Virkistysuimala Virkku — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+340,nordic-hours-fi-kempeleen-uimahalli-zimmari-hours,fi-kempeleen-uimahalli-zimmari,hours,Kempeleen uimahalli Zimmari — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+341,nordic-hours-fi-kempeleen-uimahalli-zimmari-hours-laneRestriction,fi-kempeleen-uimahalli-zimmari,hours.laneRestriction,Kempeleen uimahalli Zimmari — winter obstacle course affects lanes 1–3 but was omitted,scripts/finnish-year-end-hours.mjs
+342,nordic-hours-fi-kurikan-uimahalli-molskis-hours,fi-kurikan-uimahalli-molskis,hours,Kurikan uimahalli Molskis — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+343,nordic-hours-fi-oriveden-uimahalli-hours,fi-oriveden-uimahalli,hours,Oriveden uimahalli — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+344,nordic-hours-fi-virkistyskylpyla-kiannon-kuohut-hours,fi-virkistyskylpyla-kiannon-kuohut,hours,Virkistyskylpylä Kiannon Kuohut — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+345,nordic-hours-fi-virkistyskylpyla-kiannon-kuohut-hours-entry,fi-virkistyskylpyla-kiannon-kuohut,hours.entry,Virkistyskylpylä Kiannon Kuohut — ticket counter January 5 now opens four hours earlier,scripts/finnish-year-end-hours.mjs
+346,nordic-hours-fi-tuusulan-uimahalli-hours,fi-tuusulan-uimahalli,hours,Tuusulan uimahalli — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+347,nordic-hours-fi-tuusulan-uimahalli-hours-entry,fi-tuusulan-uimahalli,hours.entry,Tuusulan uimahalli — Wednesday ticket times changed from January 13,scripts/finnish-year-end-hours.mjs
+348,nordic-hours-fi-vierumaen-uimahalli-hours,fi-vierumaen-uimahalli,hours,Vierumäen uimahalli — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+349,nordic-hours-fi-vierumaen-uimahalli-hours-laneRestriction,fi-vierumaen-uimahalli,hours.laneRestriction,Vierumäen uimahalli — water running lane missing,scripts/finnish-year-end-hours.mjs
+350,nordic-hours-fi-vierumaen-uimahalli-hours-leisureRestriction,fi-vierumaen-uimahalli,hours.leisureRestriction,Vierumäen uimahalli — partial leisure pool booking missing,scripts/finnish-year-end-hours.mjs
+351,nordic-hours-fi-vierumaen-uimahalli-hours-entryLocation,fi-vierumaen-uimahalli,hours.entryLocation,Vierumäen uimahalli — no wristband pickup point during café closure,scripts/finnish-year-end-hours.mjs
+352,nordic-hours-fi-loiske-ahtari-hours,fi-loiske-ahtari,hours,Loiske Ähtäri — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+353,nordic-hours-fi-alavuden-uimahalli-hours,fi-alavuden-uimahalli,hours,Alavuden uimahalli — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+354,nordic-hours-fi-alavuden-uimahalli-hours-attractions,fi-alavuden-uimahalli,hours.attractions,"Alavuden uimahalli — slide, jets and virtual exercise restrictions missing",scripts/finnish-year-end-hours.mjs
+355,nordic-hours-fi-jarvenpaan-uimahalli-hours,fi-jarvenpaan-uimahalli,hours,Järvenpään uimahalli — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+356,nordic-hours-fi-jarvenpaan-uimahalli-hours-slide,fi-jarvenpaan-uimahalli,hours.slide,Järvenpään uimahalli — damaged water slide closure missing,scripts/finnish-year-end-hours.mjs
+357,nordic-hours-fi-jarvenpaan-uimahalli-hours-sauna,fi-jarvenpaan-uimahalli,hours.sauna,Järvenpään uimahalli — earlier sauna shutoff windows missing,scripts/finnish-year-end-hours.mjs
+358,nordic-hours-fi-rantakylan-uimahalli-hours,fi-rantakylan-uimahalli,hours,Rantakylän uimahalli — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+359,nordic-hours-fi-virkistysuimala-vesikko-hours,fi-virkistysuimala-vesikko,hours,Virkistysuimala Vesikko — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+360,nordic-hours-fi-saukko-iisalmen-uimahalli-hours,fi-saukko-iisalmen-uimahalli,hours,Saukko Iisalmen uimahalli — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+361,nordic-hours-fi-saukko-iisalmen-uimahalli-hours-entry,fi-saukko-iisalmen-uimahalli,hours.entry,Saukko Iisalmen uimahalli — January 5 sales desk and doors open three hours earlier,scripts/finnish-year-end-hours.mjs
+362,nordic-hours-fi-kiuruveden-uimahalli-hours,fi-kiuruveden-uimahalli,hours,Kiuruveden uimahalli — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+363,nordic-hours-fi-kiuruveden-uimahalli-hours-morningSwim,fi-kiuruveden-uimahalli,hours.morningSwim,Kiuruveden uimahalli — spring morning programme absent,scripts/finnish-year-end-hours.mjs
+364,nordic-hours-fi-kiuruveden-uimahalli-hours-entry,fi-kiuruveden-uimahalli,hours.entry,Kiuruveden uimahalli — holiday cashier cutoff understated on non-holidays,scripts/finnish-year-end-hours.mjs
+365,nordic-hours-fi-jalasjarven-uimahalli-hours,fi-jalasjarven-uimahalli,hours,Jalasjärven uimahalli — expired pool programme despite newer published dates,scripts/finnish-year-end-hours.mjs
+366,nordic-hours-fi-muuramen-uimahalli-hours,fi-muuramen-uimahalli,hours,Muuramen uimahalli — public swimming timetable missing,scripts/finnish-year-end-hours.mjs
+367,nordic-hours-fi-kylpyla-vesileppis-hours,fi-kylpyla-vesileppis,hours,Kylpylä Vesileppis — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+368,nordic-hours-fi-kylpyla-vesileppis-hours-logSauna,fi-kylpyla-vesileppis,hours.logSauna,Kylpylä Vesileppis — separate cabin sauna schedule absent,scripts/finnish-year-end-hours.mjs
+369,nordic-hours-fi-nokian-kylpylahotelli-eden-hours,fi-nokian-kylpylahotelli-eden,hours,Nokian kylpylähotelli Eden — swimming calendar stale after HTTP 403,scripts/finnish-year-end-hours.mjs
+370,nordic-hours-fi-nokian-kylpylahotelli-eden-hours-aquaClass,fi-nokian-kylpylahotelli-eden,hours.aquaClass,Nokian kylpylähotelli Eden — January 1 cancellation missing,scripts/finnish-year-end-hours.mjs
+371,nordic-hours-fi-kylpyla-scandic-laajavuori-hours,fi-kylpyla-scandic-laajavuori,hours,Kylpylä Scandic Laajavuori — swimming calendar stale after HTTP 403,scripts/finnish-year-end-hours.mjs
+372,nordic-hours-fi-scandic-aulangon-kylpyla-hours,fi-scandic-aulangon-kylpyla,hours,Scandic Aulangon kylpylä — public swimming timetable missing,scripts/finnish-year-end-hours.mjs
+373,nordic-hours-fi-scandic-aulangon-kylpyla-hours-childAccess,fi-scandic-aulangon-kylpyla,hours.childAccess,Scandic Aulangon kylpylä — adult accompaniment restriction absent,scripts/finnish-year-end-hours.mjs
+374,nordic-hours-fi-vesiliikuntakeskus-aaltoalvari-hours,fi-vesiliikuntakeskus-aaltoalvari,hours,Vesiliikuntakeskus AaltoAlvari — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+375,nordic-hours-fi-vesiliikuntakeskus-aaltoalvari-hours-visitLimit,fi-vesiliikuntakeskus-aaltoalvari,hours.visitLimit,Vesiliikuntakeskus AaltoAlvari — three-hour limit absent from pool timetable,scripts/finnish-year-end-hours.mjs
+376,nordic-hours-fi-vesiliikuntakeskus-aaltoalvari-hours-poolRestriction,fi-vesiliikuntakeskus-aaltoalvari,hours.poolRestriction,Vesiliikuntakeskus AaltoAlvari — deep adjustable-floor pool transformed for the holiday obstacle course,scripts/finnish-year-end-hours.mjs
+377,nordic-hours-fi-vaajakosken-uimahalli-wellamo-hours,fi-vaajakosken-uimahalli-wellamo,hours,Vaajakosken uimahalli Wellamo — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+378,nordic-hours-fi-vaajakosken-uimahalli-wellamo-hours-visitLimit,fi-vaajakosken-uimahalli-wellamo,hours.visitLimit,Vaajakosken uimahalli Wellamo — three-hour limit absent from pool timetable,scripts/finnish-year-end-hours.mjs
+379,nordic-hours-fi-vaajakosken-uimahalli-wellamo-hours-restricted,fi-vaajakosken-uimahalli-wellamo,hours.restricted,Vaajakosken uimahalli Wellamo — women-only evening and early ticket cutoff for men missing,scripts/finnish-year-end-hours.mjs
+380,nordic-hours-fi-kauniaisten-uimahalli-hours,fi-kauniaisten-uimahalli,hours,Kauniaisten uimahalli — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+381,nordic-hours-fi-kemin-uimahalli-hours,fi-kemin-uimahalli,hours,Kemin uimahalli — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+382,nordic-hours-fi-kemin-uimahalli-hours-divingTower,fi-kemin-uimahalli,hours.divingTower,Kemin uimahalli — hours for separate diving equipment unavailable,scripts/finnish-year-end-hours.mjs
+383,nordic-hours-fi-kemin-uimahalli-hours-staffBreak,fi-kemin-uimahalli,hours.staffBreak,Kemin uimahalli — January 13 staff meeting interrupts swimming,scripts/finnish-year-end-hours.mjs
+384,nordic-hours-fi-keravan-uimahalli-hours,fi-keravan-uimahalli,hours,Keravan uimahalli — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+385,nordic-hours-fi-kristiinankaupungin-uimahalli-hours,fi-kristiinankaupungin-uimahalli,hours,Kristiinankaupungin uimahalli — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+386,nordic-hours-fi-kristiinankaupungin-uimahalli-hours-therapyPool,fi-kristiinankaupungin-uimahalli,hours.therapyPool,Kristiinankaupungin uimahalli — possible therapy pool bookings around public bathing missing,scripts/finnish-year-end-hours.mjs
+387,nordic-hours-fi-kuortaneen-uintikeskus-oy-hours,fi-kuortaneen-uintikeskus-oy,hours,Kuortaneen Uintikeskus Oy — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+388,nordic-hours-fi-kuortaneen-uintikeskus-oy-hours-visitLimit,fi-kuortaneen-uintikeskus-oy,hours.visitLimit,Kuortaneen Uintikeskus Oy — public visit limit missing,scripts/finnish-year-end-hours.mjs
+389,nordic-hours-fi-kylpylahotelli-kunnonpaikka-hours,fi-kylpylahotelli-kunnonpaikka,hours,Kylpylähotelli Kunnonpaikka — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+390,nordic-hours-fi-kylpylahotelli-kunnonpaikka-hours-entryLocation,fi-kylpylahotelli-kunnonpaikka,hours.entryLocation,Kylpylähotelli Kunnonpaikka — alternative ticket desk and entrance absent,scripts/finnish-year-end-hours.mjs
+391,nordic-hours-fi-kylpylahotelli-kunnonpaikka-hours-sauna,fi-kylpylahotelli-kunnonpaikka,hours.sauna,Kylpylähotelli Kunnonpaikka — saunas remain heated after the spa closes,scripts/finnish-year-end-hours.mjs
+392,nordic-hours-fi-lylyn-pisara-hours,fi-lylyn-pisara,hours,Lylyn Pisara — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+393,nordic-hours-fi-lammin-uimahalli-hours,fi-lammin-uimahalli,hours,Lammin uimahalli — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+394,nordic-hours-fi-saimaan-rauhan-kylpyla-hours,fi-saimaan-rauhan-kylpyla,hours,Saimaan Rauhan kylpylä — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+395,nordic-hours-fi-saimaan-rauhan-kylpyla-hours-sauna,fi-saimaan-rauhan-kylpyla,hours.sauna,Saimaan Rauhan kylpylä — separate sauna world schedule absent,scripts/finnish-year-end-hours.mjs
+396,nordic-hours-fi-saimaan-rauhan-kylpyla-hours-roofClosure,fi-saimaan-rauhan-kylpyla,hours.roofClosure,Saimaan Rauhan kylpylä — winter roof pools and sauna closure missing,scripts/finnish-year-end-hours.mjs
+397,nordic-hours-fi-leivonmaen-uimahalli-hours,fi-leivonmaen-uimahalli,hours,Leivonmäen uimahalli — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+398,nordic-hours-fi-leivonmaen-uimahalli-hours-aquaClass,fi-leivonmaen-uimahalli,hours.aquaClass,Leivonmäen uimahalli — group and transfer suspension extends past the public pool reopening,scripts/finnish-year-end-hours.mjs
+399,nordic-hours-fi-rauman-uimahalli-hours,fi-rauman-uimahalli,hours,Rauman uimahalli — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+400,nordic-hours-fi-rauman-uimahalli-hours-obstacleCourse,fi-rauman-uimahalli,hours.obstacleCourse,Rauman uimahalli — holiday water obstacle course dates missing,scripts/finnish-year-end-hours.mjs
+401,nordic-hours-fi-rauman-uimahalli-hours-afterHours,fi-rauman-uimahalli,hours.afterHours,Rauman uimahalli — separately ticketed January 8 water discos missing,scripts/finnish-year-end-hours.mjs
+402,nordic-hours-fi-rauman-uimahalli-hours-aquaClass,fi-rauman-uimahalli,hours.aquaClass,Rauman uimahalli — adapted water aerobics break absent,scripts/finnish-year-end-hours.mjs
+403,nordic-hours-fi-seinajoen-uimahalli-hours,fi-seinajoen-uimahalli,hours,Seinäjoen uimahalli — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+404,nordic-hours-fi-seinajoen-uimahalli-hours-visitLimit,fi-seinajoen-uimahalli,hours.visitLimit,Seinäjoen uimahalli — different time limits for swim and combined tickets absent,scripts/finnish-year-end-hours.mjs
+405,nordic-hours-fi-seinajoen-uimahalli-hours-laneRestriction,fi-seinajoen-uimahalli,hours.laneRestriction,Seinäjoen uimahalli — teaching lane bookings and reserved aqua jogging lane absent,scripts/finnish-year-end-hours.mjs
+406,nordic-hours-fi-seinajoen-uimahalli-hours-babySwim,fi-seinajoen-uimahalli,hours.babySwim,Seinäjoen uimahalli — Saturday pool-area restriction absent,scripts/finnish-year-end-hours.mjs
+407,nordic-hours-fi-siuntion-uimahalli-hours,fi-siuntion-uimahalli,hours,Siuntion uimahalli — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+408,nordic-hours-fi-vaasan-uimahalli-hours,fi-vaasan-uimahalli,hours,Vaasan uimahalli — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+409,nordic-hours-fi-vaasan-uimahalli-hours-visitLimit,fi-vaasan-uimahalli,hours.visitLimit,Vaasan uimahalli — three-hour swimming limit missing,scripts/finnish-year-end-hours.mjs
+410,nordic-hours-fi-ylivieskan-liikuntakeskuksen-uimahalli-hours,fi-ylivieskan-liikuntakeskuksen-uimahalli,hours,Ylivieskan Liikuntakeskuksen uimahalli — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+411,nordic-hours-fi-ylivieskan-liikuntakeskuksen-uimahalli-hours-schoolHoliday,fi-ylivieskan-liikuntakeskuksen-uimahalli,hours.schoolHoliday,Ylivieskan Liikuntakeskuksen uimahalli — suspended early morning swims and classes unexplained,scripts/finnish-year-end-hours.mjs
+412,nordic-hours-fi-ylivieskan-liikuntakeskuksen-uimahalli-hours-childAccess,fi-ylivieskan-liikuntakeskuksen-uimahalli,hours.childAccess,Ylivieskan Liikuntakeskuksen uimahalli — accompanying adult rule for preschoolers and non-swimming children missing,scripts/finnish-year-end-hours.mjs
+413,nordic-hours-fi-riihimaen-uimahalli-hours,fi-riihimaen-uimahalli,hours,Riihimäen uimahalli — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+414,nordic-hours-fi-ikaalisten-kylpyla-hours,fi-ikaalisten-kylpyla,hours,Ikaalisten kylpylä — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+415,nordic-hours-fi-ilomantsin-uimahalli-hours,fi-ilomantsin-uimahalli,hours,Ilomantsin uimahalli — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+416,nordic-hours-fi-kiteen-uimahalli-vespeli-hours,fi-kiteen-uimahalli-vespeli,hours,Kiteen uimahalli VesPeli — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+417,nordic-hours-fi-kuhmon-uimahalli-hours,fi-kuhmon-uimahalli,hours,Kuhmon uimahalli — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+418,nordic-hours-fi-liperin-uimahalli-liprakka-hours,fi-liperin-uimahalli-liprakka,hours,Liperin uimahalli Liprakka — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+419,nordic-hours-fi-outokummun-uimahalli-hours,fi-outokummun-uimahalli,hours,Outokummun uimahalli — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+420,nordic-hours-fi-siilashallin-uimahalli-hours,fi-siilashallin-uimahalli,hours,Siilashallin uimahalli — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+421,nordic-hours-fi-ulvilan-uimahalli-hours,fi-ulvilan-uimahalli,hours,Ulvilan uimahalli — year-end source changes blocked timetable collection,scripts/finnish-year-end-hours.mjs
+422,nordic-hours-fi-jamsan-uimahalli-koskikara-hours,fi-jamsan-uimahalli-koskikara,hours,Jämsän uimahalli Koskikara — year-end source changes blocked timetable collection,scripts/jamsa-koskikara-pool-hours.mjs
+423,nordic-hours-fi-nokian-uimahalli-hours,fi-nokian-uimahalli,hours,Nokian uimahalli — renewal erroneously rejected the operator’s own shorter edition,scripts/pirkanmaa-pool-hours.mjs
+424,nordic-hours-fi-nokian-uimahalli-hours-laneRestriction,fi-nokian-uimahalli,hours.laneRestriction,Nokian uimahalli — missing holiday restrictions on three lanes,scripts/pirkanmaa-pool-hours.mjs
+425,nordic-hours-fi-nokian-uimahalli-hours-safety,fi-nokian-uimahalli,hours.safety,Nokian uimahalli — Epiphany bathing supervision requirement missing,scripts/pirkanmaa-pool-hours.mjs
+426,nordic-hours-fi-tammisaaren-uimahalli-hours,fi-tammisaaren-uimahalli,hours,Tammisaaren uimahalli — May calendar correction blocked winter timetable renewal,scripts/finnish-pool-hours-kotka-tammisaari.mjs
+427,nordic-hours-fi-tammisaaren-uimahalli-hours-visitLimit,fi-tammisaaren-uimahalli,hours.visitLimit,Tammisaaren uimahalli — two-hour restriction missing,scripts/finnish-pool-hours-kotka-tammisaari.mjs
+428,nordic-hours-fi-kruunupuiston-kylpyla-hours-maintenanceReopening,fi-kruunupuiston-kylpyla,hours.maintenanceReopening,Kruunupuisto Spa — Friday and Saturday hours after the January maintenance period changed,scripts/fi-spa-additions.mjs
+429,nordic-hours-fi-rastilan-talviuintipaikka-helsinki-hours-entry,fi-rastilan-talviuintipaikka-helsinki,hours.entry,Rastilan talviuintipaikka — last sale ignored by planner,scripts/nordic-winter-document.mjs
+430,nordic-hours-fi-kakola-spa-hours-poolExit,fi-kakola-spa,hours.poolExit,Kakola Spa — swim times continued to building closure,scripts/nordic-winter-document.mjs
+431,nordic-hours-fi-kakola-spa-hours-adultRestriction,fi-kakola-spa,hours.adultRestriction,Kakola Spa — adult-only sessions offered as unrestricted,scripts/nordic-winter-document.mjs
+432,nordic-hours-fi-kuopion-saana-hours-adultRestriction,fi-kuopion-saana,hours.adultRestriction,Kuopion Saana — adult-only sessions offered as unrestricted,scripts/nordic-winter-document.mjs
+433,nordic-hours-fi-jarvisydamen-jarvikylpyla-hours-adultRestriction,fi-jarvisydamen-jarvikylpyla,hours.adultRestriction,Järvisydämen Järvikylpylä — adult-only sessions offered as unrestricted,scripts/nordic-winter-document.mjs
+434,nordic-hours-fi-ouluntullin-avantosaunat-hours-overnight,fi-ouluntullin-avantosaunat,hours.overnight,Ouluntullin Avantosaunat — midnight truncation,scripts/nordic-winter-document.mjs
+435,nordic-hours-fi-kimmel-spa-joensuu-hours-adultRestriction,fi-kimmel-spa-joensuu,hours.adultRestriction,Kimmel Spa — adult-only sessions offered as unrestricted,scripts/nordic-winter-document.mjs
+436,nordic-hours-fi-bomba-spa-hours-adultRestriction,fi-bomba-spa,hours.adultRestriction,Bomba Spa — adult-only sessions offered as unrestricted,scripts/nordic-winter-document.mjs
+437,nordic-hours-fi-bomba-spa-hours-morning,fi-bomba-spa,hours.morning,Bomba Spa — main-pool morning sessions omitted,scripts/nordic-winter-document.mjs
+438,nordic-hours-fi-kakarlammen-talviuintipaikka-hours,fi-kakarlammen-talviuintipaikka,hours,Kakarlammen talviuintipaikka — stale public hours had no renewal route,scripts/nordic-winter-document.mjs
+439,nordic-hours-fi-kalikan-talviuintipaikka-hours,fi-kalikan-talviuintipaikka,hours,Kalikan talviuintipaikka — stale public hours had no renewal route,scripts/nordic-winter-document.mjs
+440,nordic-hours-fi-valasrannan-talviuintipaikka-hours,fi-valasrannan-talviuintipaikka,hours,Valasrannan talviuintipaikka — stale public hours had no renewal route,scripts/nordic-winter-document.mjs
+441,nordic-hours-fi-black-sauna-kempele-hours,fi-black-sauna-kempele,hours,Black Sauna — stale public hours had no renewal route,scripts/nordic-winter-document.mjs
+442,nordic-hours-fi-rastilan-talviuintipaikka-helsinki-hours,fi-rastilan-talviuintipaikka-helsinki,hours,Rastilan talviuintipaikka — stale public hours had no renewal route,scripts/nordic-winter-document.mjs
+443,nordic-hours-fi-hotel-kalevala-hours,fi-hotel-kalevala,hours,Hotel Kalevala — stale public hours had no renewal route,scripts/nordic-winter-document.mjs
+444,nordic-hours-fi-kakola-spa-hours,fi-kakola-spa,hours,Kakola Spa — stale public hours had no renewal route,scripts/nordic-winter-document.mjs
+445,nordic-hours-fi-liipolanjarven-talviuintipaikka-hours,fi-liipolanjarven-talviuintipaikka,hours,Liipolanjärven talviuintipaikka — stale public hours had no renewal route,scripts/nordic-winter-document.mjs
+446,nordic-hours-fi-kuopion-saana-hours,fi-kuopion-saana,hours,Kuopion Saana — stale public hours had no renewal route,scripts/nordic-winter-document.mjs
+447,nordic-hours-fi-herralan-kylasauna-hours,fi-herralan-kylasauna,hours,Herralan kyläsauna — stale public hours had no renewal route,scripts/nordic-winter-document.mjs
+448,nordic-hours-fi-laitakarin-merihelmi-eurajoki-hours,fi-laitakarin-merihelmi-eurajoki,hours,Laitakarin Merihelmi — stale public hours had no renewal route,scripts/nordic-winter-document.mjs
+449,nordic-hours-fi-peurungan-kylpyla-hours,fi-peurungan-kylpyla,hours,Peurungan kylpylä — stale public hours had no renewal route,scripts/nordic-winter-document.mjs
+450,nordic-hours-fi-kumpulan-talviuintipaikka-hours,fi-kumpulan-talviuintipaikka,hours,Kumpulan rantasauna ja talviuintipaikka — stale public hours had no renewal route,scripts/nordic-winter-document.mjs
+451,nordic-hours-fi-taivalkosken-uimahalli-hours,fi-taivalkosken-uimahalli,hours,Taivalkosken uimahalli — stale public hours had no renewal route,scripts/nordic-winter-document.mjs
+452,nordic-hours-fi-veneskosken-avantosauna-hours,fi-veneskosken-avantosauna,hours,Veneskosken avantosauna — stale public hours had no renewal route,scripts/nordic-winter-document.mjs
+453,nordic-hours-fi-jarvisydamen-jarvikylpyla-hours,fi-jarvisydamen-jarvikylpyla,hours,Järvisydämen Järvikylpylä — stale public hours had no renewal route,scripts/nordic-winter-document.mjs
+454,nordic-hours-fi-mustajarven-rantasauna-hours,fi-mustajarven-rantasauna,hours,Mustajärven rantasauna — stale public hours had no renewal route,scripts/nordic-winter-document.mjs
+455,nordic-hours-fi-ouluntullin-avantosaunat-hours,fi-ouluntullin-avantosaunat,hours,Ouluntullin Avantosaunat — stale public hours had no renewal route,scripts/nordic-winter-document.mjs
+456,nordic-hours-fi-saariselan-sauna-hours,fi-saariselan-sauna,hours,Saariselän Sauna — stale public hours had no renewal route,scripts/nordic-winter-document.mjs
+457,nordic-hours-fi-kimmel-spa-joensuu-hours,fi-kimmel-spa-joensuu,hours,Kimmel Spa — stale public hours had no renewal route,scripts/nordic-winter-document.mjs
+458,nordic-hours-fi-bomba-spa-hours,fi-bomba-spa,hours,Bomba Spa — stale public hours had no renewal route,scripts/nordic-winter-document.mjs
+459,nordic-hours-fi-saaronniemen-talviuinti-turku-hours,fi-saaronniemen-talviuinti-turku,hours,Saaronniemen talviuinti — stale public hours had no renewal route,scripts/nordic-winter-document.mjs
+460,nordic-hours-fi-vaasan-sisasataman-avantouintipaikka-hours,fi-vaasan-sisasataman-avantouintipaikka,hours,Sisäsataman avantouintipaikka — stale public hours had no renewal route,scripts/nordic-winter-document.mjs
+461,nordic-hours-is-sundlaugin-gardi-hours,is-sundlaugin-gardi,hours,Sundlaugin Garði — weekday pool hours out of date for 2027,scripts/sudurnesjabaer-pool-hours.mjs
+462,nordic-hours-is-sundlaugin-gardi-hours-holidays,is-sundlaugin-gardi,hours.holidays,Sundlaugin Garði — 2027 municipal spring and summer holiday calendar missing,scripts/sudurnesjabaer-pool-hours.mjs
+463,nordic-hours-is-sundlaug-sandgerdis-hours,is-sundlaug-sandgerdis,hours,Sundlaug Sandgerðis — weekday pool hours out of date for 2027,scripts/sudurnesjabaer-pool-hours.mjs
+464,nordic-hours-is-sundlaug-sandgerdis-hours-holidays,is-sundlaug-sandgerdis,hours.holidays,Sundlaug Sandgerðis — 2027 municipal spring and summer holiday calendar missing,scripts/sudurnesjabaer-pool-hours.mjs
+465,nordic-hours-is-skeidalaug-hours,is-skeidalaug,hours,Skeiðalaug Brautarholti — summer weekend start leaked into the winter programme,scripts/skeidgnup-pool-hours.mjs
+466,nordic-hours-is-skeidalaug-hours-festive,is-skeidalaug,hours.festive,Skeiðalaug Brautarholti — published Christmas week missing,scripts/skeidgnup-pool-hours.mjs
+467,nordic-hours-is-neslaug-hours,is-neslaug,hours,Neslaug — old winter hours offered visits during the 2027 shutdown,scripts/skeidgnup-pool-hours.mjs
+468,nordic-hours-is-neslaug-hours-summer,is-neslaug,hours.summer,Neslaug — summer 2027 public programme missing,scripts/skeidgnup-pool-hours.mjs
+469,nordic-hours-is-sundholl-isafjardar-hours,is-sundholl-isafjardar,hours,Sundhöll Ísafjarðar — stale public programme after operator page change,scripts/isafjardarbaer-pool-hours.mjs
+470,nordic-hours-is-sundholl-isafjardar-hours-saunaRotation,is-sundholl-isafjardar,hours.saunaRotation,Sundhöll Ísafjarðar — sauna access rotation omitted,scripts/isafjardarbaer-pool-hours.mjs
+471,nordic-hours-is-sundlaugin-flateyri-hours,is-sundlaugin-flateyri,hours,Sundlaugin Flateyri — stale public programme after operator page change,scripts/isafjardarbaer-pool-hours.mjs
+472,nordic-hours-is-sundlaugin-sudureyri-hours,is-sundlaugin-sudureyri,hours,Sundlaugin Suðureyri — stale public programme after operator page change,scripts/isafjardarbaer-pool-hours.mjs
+473,nordic-hours-is-sundlaugin-thingeyri-hours,is-sundlaugin-thingeyri,hours,Sundlaugin Þingeyri — stale public programme after operator page change,scripts/isafjardarbaer-pool-hours.mjs
+474,nordic-hours-is-sundlaug-budardals-hours,is-sundlaug-budardals,hours,Sundlaugin í Búðardal — stale public programme after operator page change,scripts/budardalur-pool-hours.mjs
+475,nordic-hours-is-asvallalaug-hours,is-asvallalaug,hours,Ásvallalaug — stale public programme after operator page change,scripts/finnish-icelandic-pool-hours.mjs
+476,nordic-hours-is-asvallalaug-hours-newYearsEve,is-asvallalaug,hours.newYearsEve,Ásvallalaug — incorrect closing time from another pool column,scripts/finnish-icelandic-pool-hours.mjs
+477,nordic-hours-is-sudurbaejarlaug-hours,is-sudurbaejarlaug,hours,Suðurbæjarlaug — stale public programme after operator page change,scripts/finnish-icelandic-pool-hours.mjs
+478,nordic-hours-is-sundholl-hafnarfjardar-hours,is-sundholl-hafnarfjardar,hours,Sundhöll Hafnarfjarðar — stale public programme after operator page change,scripts/finnish-icelandic-pool-hours.mjs
+479,nordic-hours-is-hrunalaug-hours,is-hrunalaug,hours,Hrunalaug — stale public programme after operator page change,scripts/south-iceland-lagoon-hours.mjs
+480,nordic-hours-is-secret-lagoon-hours,is-secret-lagoon,hours,Secret Lagoon — stale public programme after operator page change,scripts/south-iceland-lagoon-hours.mjs
+481,nordic-hours-is-sundlaug-bolungarvikur-hours,is-sundlaug-bolungarvikur,hours,Sundlaug Bolungarvíkur — stale public programme after operator page change,scripts/bolungarvik-pool-hours.mjs
+482,nordic-hours-is-geosea-hours,is-geosea,hours,GeoSea Sjóböð — stale public programme after operator page change,scripts/north-iceland-pool-hours.mjs
+483,nordic-hours-is-sundlaugin-grenivik-hours,is-sundlaugin-grenivik,hours,Sundlaugin Grenivík — stale public programme after operator page change,scripts/iceland-winter-hours.mjs
+484,nordic-hours-is-sundlaug-grundarfjardar-hours,is-sundlaug-grundarfjardar,hours,Sundlaug Grundarfjarðar — stale public programme after operator page change,scripts/grundarfjordur-pool-hours.mjs
+485,nordic-hours-is-natura-spa-hours,is-natura-spa,hours,Natura Spa — stale public programme after operator page change,scripts/iceland-partial-winter-hours.mjs
+486,nordic-hours-dk-jetsmark-svoemmehal-hours,dk-jetsmark-svoemmehal,hours,Jetsmark Svømmehal — old public hours URL returned a stale Monday and Thursday schedule,scripts/jammerbugt-pool-hours.mjs
+487,nordic-hours-dk-jetsmark-svoemmehal-hours-holiday,dk-jetsmark-svoemmehal,hours.holiday,Jetsmark Svømmehal — published Christmas and New Year public timetable missing,scripts/jammerbugt-pool-hours.mjs
+488,nordic-hours-dk-jetsmark-svoemmehal-hours-waterExit,dk-jetsmark-svoemmehal,hours.waterExit,Jetsmark Svømmehal — 15-minute water cutoff missing,scripts/jammerbugt-pool-hours.mjs
+489,nordic-hours-dk-jetsmark-svoemmehal-hours-morning,dk-jetsmark-svoemmehal,hours.morning,Jetsmark Svømmehal — active subscription shown as a categorical requirement after the operator changed its wording,scripts/jammerbugt-pool-hours.mjs
+490,nordic-hours-fi-karhulan-uimahalli-hours,fi-karhulan-uimahalli,hours,Karhulan uimahalli — old December label blocked fresh public hours,scripts/finnish-pool-hours-kotka-tammisaari.mjs
+491,nordic-hours-fi-karhulan-uimahalli-hours-entry,fi-karhulan-uimahalli,hours.entry,Karhulan uimahalli — cash desk and door closing times omitted,scripts/finnish-pool-hours-kotka-tammisaari.mjs
+492,nordic-hours-fi-karhulan-uimahalli-hours-wristband,fi-karhulan-uimahalli,hours.wristband,Karhulan uimahalli — earlier entry by personal wristband missing,scripts/finnish-pool-hours-kotka-tammisaari.mjs
+493,nordic-hours-fi-karhulan-uimahalli-hours-epiphany,fi-karhulan-uimahalli,hours.epiphany,Karhulan uimahalli — Epiphany closure and eve rule missing,scripts/finnish-pool-hours-kotka-tammisaari.mjs
+494,nordic-hours-fi-kotkan-uimala-katariina-hours,fi-kotkan-uimala-katariina,hours,Kotkan uimala Katariina — old December label blocked fresh public hours,scripts/finnish-pool-hours-kotka-tammisaari.mjs
+495,nordic-hours-fi-kotkan-uimala-katariina-hours-entry,fi-kotkan-uimala-katariina,hours.entry,Kotkan uimala Katariina — cash desk and door closing times omitted,scripts/finnish-pool-hours-kotka-tammisaari.mjs
+496,nordic-hours-fi-kotkan-uimala-katariina-hours-wristband,fi-kotkan-uimala-katariina,hours.wristband,Kotkan uimala Katariina — earlier entry by personal wristband missing,scripts/finnish-pool-hours-kotka-tammisaari.mjs
+497,nordic-hours-fi-kotkan-uimala-katariina-hours-duration,fi-kotkan-uimala-katariina,hours.duration,Kotkan uimala Katariina — visit time limit missing,scripts/finnish-pool-hours-kotka-tammisaari.mjs
+498,nordic-hours-fi-lappeenrannan-uimahalli-hours,fi-lappeenrannan-uimahalli,hours,Lappeenrannan uimahalli — withdrawn Christmas rows blocked the current timetable,scripts/lappeenranta-pool-hours.mjs
+499,nordic-hours-fi-kuntolaakson-uimahalli-hours,fi-kuntolaakson-uimahalli,hours,Kuntolaakson uimahalli — withdrawn Christmas rows blocked the current timetable,scripts/finnish-municipal-pool-hours.mjs
+500,nordic-hours-fi-lippumaen-uimahalli-hours,fi-lippumaen-uimahalli,hours,Lippumäen uimahalli — withdrawn Christmas rows blocked the current timetable,scripts/finnish-municipal-pool-hours.mjs
+501,nordic-hours-fi-lippumaen-uimahalli-hours-renovation,fi-lippumaen-uimahalli,hours.renovation,Lippumäen uimahalli — announced closure start missing,scripts/finnish-municipal-pool-hours.mjs
+502,nordic-hours-fi-kivimaan-uimahalli-hours,fi-kivimaan-uimahalli,hours,Kivimaan uimahalli — withdrawn Christmas rows blocked the current timetable,scripts/finnish-municipal-pool-hours.mjs
+503,nordic-hours-fi-lahden-uimahalli-hours,fi-lahden-uimahalli,hours,Lahden uimahalli — withdrawn Christmas rows blocked the current timetable,scripts/finnish-municipal-pool-hours.mjs
+504,nordic-hours-fi-nastolan-uimahalli-hours,fi-nastolan-uimahalli,hours,Nastolan uimahalli — withdrawn Christmas rows blocked the current timetable,scripts/finnish-municipal-pool-hours.mjs
+505,nordic-hours-fi-saksalan-uimahalli-hours,fi-saksalan-uimahalli,hours,Saksalan uimahalli — withdrawn Christmas rows blocked the current timetable,scripts/finnish-municipal-pool-hours.mjs
+506,nordic-hours-fi-lauritsalan-uimahalli-hours,fi-lauritsalan-uimahalli,hours,Lauritsalan uimahalli — withdrawn Christmas rows blocked the current timetable,scripts/lappeenranta-pool-hours.mjs
+507,nordic-hours-fi-hervannan-uimahalli-hours,fi-hervannan-uimahalli,hours,Hervannan uimahalli — January school-season programme missing,scripts/finnish-municipal-pool-hours.mjs
+508,nordic-hours-fi-hervannan-uimahalli-hours-women,fi-hervannan-uimahalli,hours.women,Hervannan uimahalli — separate women’s admission and swim times missing,scripts/finnish-municipal-pool-hours.mjs
+509,nordic-hours-fi-pyynikin-uimahalli-hours,fi-pyynikin-uimahalli,hours,Pyynikin uimahalli — withdrawn Christmas rows blocked the current timetable,scripts/finnish-municipal-pool-hours.mjs
+510,nordic-hours-fi-tampereen-uintikeskus-hours,fi-tampereen-uintikeskus,hours,Tampereen uintikeskus — withdrawn Christmas rows blocked the current timetable,scripts/finnish-municipal-pool-hours.mjs
+511,nordic-hours-fi-tesoman-uimahalli-hours,fi-tesoman-uimahalli,hours,Tesoman uimahalli — withdrawn Christmas rows blocked the current timetable,scripts/finnish-municipal-pool-hours.mjs
+512,nordic-hours-fi-tesoman-uimahalli-hours-school,fi-tesoman-uimahalli,hours.school,Tesoman uimahalli — actual weekdays for school swimming omitted,scripts/finnish-municipal-pool-hours.mjs
+513,nordic-hours-fi-nakkilan-verstaan-avantosauna-hours,fi-nakkilan-verstaan-avantosauna,hours,Nakkilan Verstas — operator calendar absent from swim programme,scripts/fi-more-reviewed-sauna-hours.mjs
+514,nordic-hours-no-ueneshallen-hours,no-ueneshallen,hours,Ueneshallen — reviewed year-end pool hours absent or failed to refresh,scripts/norwegian-audit-renewals.mjs
+515,nordic-hours-no-tropicana-badeland-hours,no-tropicana-badeland,hours,Tropicana Badeland — reviewed year-end pool hours absent or failed to refresh,scripts/norwegian-audit-renewals.mjs
+516,nordic-hours-no-tropicana-badeland-hours-entry,no-tropicana-badeland,hours.entry,Tropicana Badeland — missing earlier ticket-sale deadline in the holiday period,scripts/norwegian-audit-renewals.mjs
+517,nordic-hours-no-remmen-svommehall-hours,no-remmen-svommehall,hours,Remmen svømmehall — reviewed year-end pool hours absent or failed to refresh,scripts/norwegian-audit-renewals.mjs
+518,nordic-hours-no-hardangerbadet-hours,no-hardangerbadet,hours,Hardangerbadet — reviewed year-end pool hours absent or failed to refresh,scripts/norwegian-audit-renewals.mjs
+519,nordic-hours-no-oyatun-svommehall-hours,no-oyatun-svommehall,hours,Øyatun svømmehall — shuffled related articles blocked hourly source checks,scripts/norwegian-audit-renewals.mjs
+520,nordic-hours-no-lier-svommehall-hours,no-lier-svommehall,hours,Lier svømmehall — reviewed year-end pool hours absent or failed to refresh,scripts/norwegian-audit-renewals.mjs
+521,nordic-hours-no-jorekstad-fritidsbad-hours,no-jorekstad-fritidsbad,hours,Jorekstad Fritidsbad — reviewed year-end pool hours absent or failed to refresh,scripts/norwegian-audit-renewals.mjs
+522,nordic-hours-no-sorlandsbadet-hours,no-sorlandsbadet,hours,Sørlandsbadet — reviewed year-end pool hours absent or failed to refresh,scripts/norwegian-audit-renewals.mjs
+523,nordic-hours-no-gullbringbadet-hours,no-gullbringbadet,hours,Gullbringbadet — reviewed year-end pool hours absent or failed to refresh,scripts/norwegian-audit-renewals.mjs
+524,nordic-hours-no-roa-bad-hours,no-roa-bad,hours,Røabadet — reviewed year-end pool hours absent or failed to refresh,scripts/norwegian-audit-renewals.mjs
+525,nordic-hours-no-roa-bad-memberSwimming,no-roa-bad,memberSwimming,Røabadet — public drop-in visitors filtered out as members only,scripts/norwegian-audit-renewals.mjs
+526,nordic-hours-no-roa-bad-visit-notes,no-roa-bad,visit.notes,Røabadet — visit instructions denied all ticket sales,scripts/norwegian-audit-renewals.mjs
+527,nordic-hours-no-roa-bad-admission,no-roa-bad,admission,Røabadet — missing drop-in prices,scripts/norwegian-audit-renewals.mjs
+528,nordic-hours-no-roa-bad-hours-wellnessAccess,no-roa-bad,hours.wellnessAccess,Røabadet — no separate child and adult wellness hours,scripts/norwegian-audit-renewals.mjs
+529,nordic-hours-no-nordlandsbadet-hours,no-nordlandsbadet,hours,Nordlandsbadet — no published programme for verified visitor sessions,scripts/norwegian-winter-hours.mjs
+530,nordic-hours-no-bybadet-hours,no-bybadet,hours,Bybadet — no published programme for verified visitor sessions,scripts/norwegian-winter-hours.mjs
+531,nordic-hours-no-bybadet-hours-entry,no-bybadet,hours.entry,Bybadet — last admission deadline missing,scripts/norwegian-winter-hours.mjs
+532,nordic-hours-no-bybadet-hours-laneRestriction,no-bybadet,hours.laneRestriction,Bybadet — no 50 m lane reservations shown,scripts/norwegian-winter-hours.mjs
+533,nordic-hours-no-bybadet-hours-slide,no-bybadet,hours.slide,Bybadet — early swimming misaligned with slide opening,scripts/norwegian-winter-hours.mjs
+534,nordic-hours-no-fordehuset-svommehall-hours,no-fordehuset-svommehall,hours,Førdehuset svømmehall — no published programme for verified visitor sessions,scripts/norwegian-winter-hours.mjs
+535,nordic-hours-no-fordehuset-svommehall-hours-ticketRestriction,no-fordehuset-svommehall,hours.ticketRestriction,Førdehuset svømmehall — morning ticket purchase requirement missing,scripts/norwegian-winter-hours.mjs
+536,nordic-hours-no-fron-badeland-hours,no-fron-badeland,hours,Fron Badeland — no published programme for verified visitor sessions,scripts/norwegian-winter-hours.mjs
+537,nordic-hours-no-stord-svommehall-hours,no-stord-svommehall,hours,Stord Svømmehall — no published programme for verified visitor sessions,scripts/norwegian-winter-hours.mjs
+538,nordic-hours-no-stord-svommehall-hours-attractions,no-stord-svommehall,hours.attractions,Stord Svømmehall — ongoing closure of tower and water slide missing,scripts/norwegian-winter-hours.mjs
+539,nordic-hours-no-vannkanten-badeland-hours,no-vannkanten-badeland,hours,Vannkanten badeland — no published programme for verified visitor sessions,scripts/norwegian-winter-hours.mjs
+540,nordic-hours-no-ankerskogen-svommehall-og-idrettspark-hours,no-ankerskogen-svommehall-og-idrettspark,hours,Ankerskogen svømmehall — no published programme for verified visitor sessions,scripts/norwegian-winter-hours.mjs
+541,nordic-hours-no-ankerskogen-svommehall-og-idrettspark-visit-notes-renovation,no-ankerskogen-svommehall-og-idrettspark,visit.notes.renovation,Ankerskogen svømmehall — outdated family swimming guidance during repairs,scripts/norwegian-winter-hours.mjs
+542,nordic-hours-no-beitostolen-helsesportsenter-hours,no-beitostolen-helsesportsenter,hours,Beitostølen helsesportsenter — no published programme for verified visitor sessions,scripts/norwegian-winter-hours.mjs
+543,nordic-hours-no-elverum-svommehall-hours,no-elverum-svommehall,hours,Elverum svømmehall — no published programme for verified visitor sessions,scripts/norwegian-winter-hours.mjs
+544,nordic-hours-no-nannestad-svommehall-hours,no-nannestad-svommehall,hours,Nannestad svømmehall — no published programme for verified visitor sessions,scripts/norwegian-winter-hours.mjs
+545,nordic-hours-no-nannestad-svommehall-hours-slide,no-nannestad-svommehall,hours.slide,Nannestad svømmehall — early water slide closure missing,scripts/norwegian-winter-hours.mjs
+546,nordic-hours-no-orland-svommehall-hours,no-orland-svommehall,hours,Ørland svømmehall — no published programme for verified visitor sessions,scripts/norwegian-winter-hours.mjs
+547,nordic-hours-no-tonsberg-svommehall-hours,no-tonsberg-svommehall,hours,Tønsberg svømmehall — no published programme for verified visitor sessions,scripts/norwegian-winter-hours.mjs
+548,nordic-hours-no-tonsberg-svommehall-hours-entry,no-tonsberg-svommehall,hours.entry,Tønsberg svømmehall — missing earlier ticket window,scripts/norwegian-winter-hours.mjs
+549,nordic-hours-no-tonsberg-svommehall-hours-upperPool,no-tonsberg-svommehall,hours.upperPool,Tønsberg svømmehall — upper pool weekday restrictions omitted,scripts/norwegian-winter-hours.mjs
+550,nordic-hours-no-tonsberg-svommehall-hours-sauna,no-tonsberg-svommehall,hours.sauna,Tønsberg svømmehall — no separate sauna closing times,scripts/norwegian-winter-hours.mjs
+551,nordic-hours-no-totenbadet-hours,no-totenbadet,hours,Totenbadet — no published programme for verified visitor sessions,scripts/norwegian-winter-hours.mjs
+552,nordic-hours-no-totenbadet-hours-divingTower,no-totenbadet,hours.divingTower,Totenbadet — daily diving closures during club training missing,scripts/norwegian-winter-hours.mjs
+553,nordic-hours-no-skien-fritidspark-hours,no-skien-fritidspark,hours,Skien fritidspark — no published programme for verified visitor sessions,scripts/norwegian-winter-hours.mjs
+554,nordic-hours-no-barentsbadet-hours,no-barentsbadet,hours,Barentsbadet — no published programme for verified visitor sessions,scripts/norwegian-winter-hours.mjs
+555,nordic-hours-no-ardalshallen-hours,no-ardalshallen,hours,Årdalshallen svømmebasseng — no published programme for verified visitor sessions,scripts/norwegian-winter-hours.mjs
+556,nordic-hours-no-asnes-svommehall-hours,no-asnes-svommehall,hours,Åsnes svømmehall — no published programme for verified visitor sessions,scripts/norwegian-winter-hours.mjs
+557,nordic-hours-no-smia-svommehall-hours,no-smia-svommehall,hours,Smia svømmehall — no published programme for verified visitor sessions,scripts/norwegian-winter-hours.mjs
+558,nordic-hours-no-sola-strand-spa-hours,no-sola-strand-spa,hours,Sola Strand Spa — no published programme for verified visitor sessions,scripts/norwegian-winter-hours.mjs
+559,nordic-hours-no-sor-aurdal-folkebad-hours,no-sor-aurdal-folkebad,hours,Sør-Aurdal folkebad — no published programme for verified visitor sessions,scripts/norwegian-winter-hours.mjs
+560,nordic-hours-no-sor-aurdal-folkebad-hours-entry,no-sor-aurdal-folkebad,hours.entry,Sør-Aurdal folkebad — fixed admission instants omitted,scripts/norwegian-winter-hours.mjs
+561,nordic-hours-no-sor-aurdal-folkebad-hours-visitLimit,no-sor-aurdal-folkebad,hours.visitLimit,Sør-Aurdal folkebad — bath and sauna duration missing,scripts/norwegian-winter-hours.mjs
+562,nordic-hours-no-sor-odal-svommehall-hours,no-sor-odal-svommehall,hours,Sør-Odal svømmehall — no published programme for verified visitor sessions,scripts/norwegian-winter-hours.mjs
+563,nordic-hours-no-sor-odal-svommehall-hours-sauna,no-sor-odal-svommehall,hours.sauna,Sør-Odal svømmehall — sauna access by day missing,scripts/norwegian-winter-hours.mjs
+564,nordic-hours-no-sortlandshallen-svommehall-hours,no-sortlandshallen-svommehall,hours,Sortlandshallen svømmehall — no published programme for verified visitor sessions,scripts/norwegian-winter-hours.mjs
+565,nordic-hours-no-eid-svommehall-hours,no-eid-svommehall,hours,Eid Svømmehall — no published programme for verified visitor sessions,scripts/norwegian-winter-hours.mjs
+566,nordic-hours-no-stryn-symjehall-hours,no-stryn-symjehall,hours,Stryn symjehall — no published programme for verified visitor sessions,scripts/norwegian-winter-hours.mjs
+567,nordic-hours-no-sykkylven-svommehall-hours,no-sykkylven-svommehall,hours,Sykkylven Svømmehall — no published programme for verified visitor sessions,scripts/norwegian-winter-hours.mjs
+568,nordic-hours-no-sivdammen-helsebasseng-hours,no-sivdammen-helsebasseng,hours,Sivdammen helsebasseng — no published programme for verified visitor sessions,scripts/norwegian-winter-hours.mjs
+569,nordic-hours-no-sivdammen-helsebasseng-hours-visitLimit,no-sivdammen-helsebasseng,hours.visitLimit,Sivdammen helsebasseng — one-hour visit limit missing,scripts/norwegian-winter-hours.mjs
+570,nordic-hours-no-sivdammen-helsebasseng-hours-ticketRelease,no-sivdammen-helsebasseng,hours.ticketRelease,Sivdammen helsebasseng — weekly family ticket release time missing,scripts/norwegian-winter-hours.mjs
+571,nordic-hours-no-tynset-svommehall-hours,no-tynset-svommehall,hours,Tynset svømmehall — no published programme for verified visitor sessions,scripts/norwegian-winter-hours.mjs
+572,nordic-hours-no-tynset-svommehall-hours-sauna,no-tynset-svommehall,hours.sauna,Tynset svømmehall — rotating sauna schedule missing,scripts/norwegian-winter-hours.mjs
+573,nordic-hours-no-grevlingen-svommehall-hours,no-grevlingen-svommehall,hours,Grevlingen svømmehall  — no published programme for verified visitor sessions,scripts/norwegian-winter-hours.mjs
+574,nordic-hours-no-ballangen-svommehall-closure,no-ballangen-svommehall,closure,Ballangen svømmehall — indefinite closure missing despite official notice,scripts/norwegian-winter-hours.mjs
+575,nordic-hours-no-bjerkvik-svommehall-hours,no-bjerkvik-svommehall,hours,Bjerkvik svømmehall — expired public swimming programme had no current edition,scripts/norwegian-winter-hours.mjs
+576,nordic-hours-no-narvik-svommehall-hours,no-narvik-svommehall,hours,Narvik svømmehall — expired public swimming programme had no current edition,scripts/norwegian-winter-hours.mjs
+577,nordic-hours-no-raholt-bad-hours,no-raholt-bad,hours,Råholt Bad — expired public swimming programme had no current edition,scripts/norwegian-winter-hours.mjs
+578,nordic-hours-no-raholt-bad-hours-entry,no-raholt-bad,hours.entry,Råholt Bad — missing last admission cutoff,scripts/norwegian-winter-hours.mjs
+579,nordic-hours-no-frolandia-bad-hours,no-frolandia-bad,hours,Frolandia bad — expired public swimming programme had no current edition,scripts/norwegian-winter-hours.mjs
+580,nordic-hours-no-frolandia-bad-hours-therapy,no-frolandia-bad,hours.therapy,Frolandia bad — warm-water pool reservations missing,scripts/norwegian-winter-hours.mjs
+581,nordic-hours-no-frolandia-bad-hours-adultAge,no-frolandia-bad,hours.adultAge,Frolandia bad — Tuesday admission threshold omitted,scripts/norwegian-winter-hours.mjs
+582,nordic-hours-no-leknes-svommehall-hours,no-leknes-svommehall,hours,Lofoten Arena svømmehall — expired public swimming programme had no current edition,scripts/norwegian-winter-hours.mjs
+583,nordic-hours-no-osbadet-hours,no-osbadet,hours,Osbadet — expired public swimming programme had no current edition,scripts/norwegian-winter-hours.mjs
+584,nordic-hours-no-osbadet-hours-divingBoard,no-osbadet,hours.divingBoard,Osbadet — springboard closure during baby swimming missing,scripts/norwegian-winter-hours.mjs
+585,nordic-hours-no-vennesla-svommehall-hours,no-vennesla-svommehall,hours,Vennesla Svømmehall — expired public swimming programme had no current edition,scripts/norwegian-winter-hours.mjs
+586,nordic-hours-no-vennesla-svommehall-hours-laneRestriction,no-vennesla-svommehall,hours.laneRestriction,Vennesla Svømmehall — swim club lane reservations missing,scripts/norwegian-winter-hours.mjs
+587,nordic-hours-no-vennesla-svommehall-hours-divingTower,no-vennesla-svommehall,hours.divingTower,Vennesla Svømmehall — high-board closures during training missing,scripts/norwegian-winter-hours.mjs
+588,nordic-hours-no-sanitetsbadet-hammerfest-hours,no-sanitetsbadet-hammerfest,hours,Sanitetsbadet — expired public swimming programme had no current edition,scripts/norwegian-winter-hours.mjs
+589,nordic-hours-no-atlanterhavsbadet-hours,no-atlanterhavsbadet,hours,Atlanterhavsbadet — expired public swimming programme had no current edition,scripts/norwegian-winter-hours.mjs
+590,nordic-hours-no-fjellhamar-hours,no-fjellhamar,hours,Fjellhamar — expired public swimming programme had no current edition,scripts/norwegian-winter-hours.mjs
+591,nordic-hours-no-andalsnes-svommehall-hours,no-andalsnes-svommehall,hours,Åndalsnes svømmehall — expired public swimming programme had no current edition,scripts/norwegian-winter-hours.mjs
+592,nordic-hours-no-andalsnes-svommehall-hours-sauna,no-andalsnes-svommehall,hours.sauna,Åndalsnes svømmehall — changing sauna use by weekday omitted,scripts/norwegian-winter-hours.mjs
+593,nordic-hours-no-sunnmorsbadet-fosnavag-as-hours,no-sunnmorsbadet-fosnavag-as,hours,Sunnmørsbadet Fosnavåg — expired public swimming programme had no current edition,scripts/norwegian-winter-hours.mjs
+594,nordic-hours-no-sunnmorsbadet-fosnavag-as-hours-divingTower,no-sunnmorsbadet-fosnavag-as,hours.divingTower,Sunnmørsbadet Fosnavåg — diving tower blocked by pool obstacle course,scripts/norwegian-winter-hours.mjs
+595,nordic-hours-no-kvinabadet-hours,no-kvinabadet,hours,Kvinabadet — expired public swimming programme had no current edition,scripts/norwegian-winter-hours.mjs
+596,nordic-hours-no-kulturbadet-sandnessjoen-hours,no-kulturbadet-sandnessjoen,hours,Kulturbadet Sandnessjøen — expired public swimming programme had no current edition,scripts/norwegian-winter-hours.mjs
+597,nordic-hours-no-muritunet-svommebasseng-hours,no-muritunet-svommebasseng,hours,Muritunet symjebasseng — expired public swimming programme had no current edition,scripts/norwegian-winter-hours.mjs
+598,nordic-hours-no-hitrahallen-svommebasseng-hours,no-hitrahallen-svommebasseng,hours,Hitrahallen svømmehall — expired public swimming programme had no current edition,scripts/norwegian-winter-hours.mjs
+599,nordic-hours-no-oppkok-elnesvagen-hours,no-oppkok-elnesvagen,hours,OPPKOK Elnesvågen — confirmed sauna operating hours absent,scripts/oppkok-sauna-hours.mjs
+600,nordic-hours-no-oppkok-elnesvagen-nonPublicAccess,no-oppkok-elnesvagen,nonPublicAccess,OPPKOK Elnesvågen — exclusive hire indistinguishable from shared booking,scripts/oppkok-sauna-hours.mjs
+601,nordic-hours-no-oppkok-valldal-hours,no-oppkok-valldal,hours,OPPKOK Valldal — confirmed sauna operating hours absent,scripts/oppkok-sauna-hours.mjs
+602,nordic-hours-no-oppkok-valldal-nonPublicAccess,no-oppkok-valldal,nonPublicAccess,OPPKOK Valldal — exclusive hire indistinguishable from shared booking,scripts/oppkok-sauna-hours.mjs
+603,nordic-hours-no-oppkok-drammen-hours,no-oppkok-drammen,hours,OPPKOK Drammen — confirmed sauna operating hours absent,scripts/oppkok-sauna-hours.mjs
+604,nordic-hours-no-oppkok-geiranger-hours,no-oppkok-geiranger,hours,OPPKOK Geiranger — confirmed sauna operating hours absent,scripts/oppkok-sauna-hours.mjs
+605,nordic-hours-no-oppkok-geiranger-nonPublicAccess,no-oppkok-geiranger,nonPublicAccess,OPPKOK Geiranger — exclusive hire indistinguishable from shared booking,scripts/oppkok-sauna-hours.mjs
+606,nordic-hours-no-oppkok-andalsnes-hours,no-oppkok-andalsnes,hours,OPPKOK Åndalsnes — confirmed sauna operating hours absent,scripts/oppkok-sauna-hours.mjs
+607,nordic-hours-no-oppkok-andalsnes-nonPublicAccess,no-oppkok-andalsnes,nonPublicAccess,OPPKOK Åndalsnes — exclusive hire indistinguishable from shared booking,scripts/oppkok-sauna-hours.mjs
+608,nordic-hours-no-oppkok-lubbenes-hours,no-oppkok-lubbenes,hours,OPPKOK Lubbenes — confirmed sauna operating hours absent,scripts/oppkok-sauna-hours.mjs
+609,nordic-hours-no-oppkok-lubbenes-nonPublicAccess,no-oppkok-lubbenes,nonPublicAccess,OPPKOK Lubbenes — exclusive hire indistinguishable from shared booking,scripts/oppkok-sauna-hours.mjs
+610,nordic-hours-no-oppkok-nordlandet-hours,no-oppkok-nordlandet,hours,OPPKOK Nordlandet — confirmed sauna operating hours absent,scripts/oppkok-sauna-hours.mjs
+611,nordic-hours-no-oppkok-nordlandet-nonPublicAccess,no-oppkok-nordlandet,nonPublicAccess,OPPKOK Nordlandet — exclusive hire indistinguishable from shared booking,scripts/oppkok-sauna-hours.mjs
+612,nordic-hours-no-oppkok-padelsenteret-hours,no-oppkok-padelsenteret,hours,OPPKOK Padelsenteret — confirmed sauna operating hours absent,scripts/oppkok-sauna-hours.mjs
+613,nordic-hours-no-oppkok-villsaugarden-hours,no-oppkok-villsaugarden,hours,OPPKOK Villsaugården — confirmed sauna operating hours absent,scripts/oppkok-sauna-hours.mjs
+614,nordic-hours-no-oppkok-villsaugarden-nonPublicAccess,no-oppkok-villsaugarden,nonPublicAccess,OPPKOK Villsaugården — exclusive hire indistinguishable from shared booking,scripts/oppkok-sauna-hours.mjs
+615,nordic-hours-no-oppkok-kviltorp-camping-hours,no-oppkok-kviltorp-camping,hours,OPPKOK Kviltorp camping — confirmed sauna operating hours absent,scripts/oppkok-sauna-hours.mjs
+616,nordic-hours-no-oppkok-kviltorp-camping-nonPublicAccess,no-oppkok-kviltorp-camping,nonPublicAccess,OPPKOK Kviltorp camping — exclusive hire indistinguishable from shared booking,scripts/oppkok-sauna-hours.mjs
+617,nordic-hours-no-oppkok-sagafjord-hours,no-oppkok-sagafjord,hours,OPPKOK Sagafjord — confirmed sauna operating hours absent,scripts/oppkok-sauna-hours.mjs
+618,nordic-hours-no-oppkok-sagafjord-nonPublicAccess,no-oppkok-sagafjord,nonPublicAccess,OPPKOK Sagafjord — exclusive hire indistinguishable from shared booking,scripts/oppkok-sauna-hours.mjs
+619,nordic-hours-fi-caf-laiturin-sauna-kotka-hours,fi-caf-laiturin-sauna-kotka,hours,Café Laiturin sauna — cold-water sessions absent from swimming timetable,scripts/fi-more-reviewed-sauna-hours.mjs
+620,nordic-hours-fi-kiikoisten-rantasauna-sastamala-hours,fi-kiikoisten-rantasauna-sastamala,hours,Kiikoisten Rantasauna — public session times missing from the timetable,scripts/fi-more-reviewed-sauna-hours.mjs
+621,nordic-hours-fi-harrin-uimarannan-sauna-hours,fi-harrin-uimarannan-sauna,hours,Harrin uimarannan sauna — public session times missing from the timetable,scripts/fi-more-reviewed-sauna-hours.mjs
+622,nordic-hours-fi-harrin-uimarannan-sauna-hours-publicAccess,fi-harrin-uimarannan-sauna,hours.publicAccess,Harrin uimarannan sauna — single-visit access was advertised through member closing,scripts/fi-more-reviewed-sauna-hours.mjs
+623,nordic-hours-fi-vetolan-sauna-hours,fi-vetolan-sauna,hours,Vetolan sauna — public session times missing from the timetable,scripts/fi-more-reviewed-sauna-hours.mjs
+624,nordic-hours-fi-iso-sauna-loppi-hours,fi-iso-sauna-loppi,hours,Iso sauna — public session times missing from the timetable,scripts/fi-more-reviewed-sauna-hours.mjs
+625,nordic-hours-fi-rayskalan-avantouintisauna-loppi-hours,fi-rayskalan-avantouintisauna-loppi,hours,Räyskälän avantouintisauna — public session times missing from the timetable,scripts/fi-more-reviewed-sauna-hours.mjs
+626,nordic-hours-fi-suolijarven-sauna-tampere-hours,fi-suolijarven-sauna-tampere,hours,Suolijärven sauna — public session times missing from the timetable,scripts/fi-more-reviewed-sauna-hours.mjs
+627,nordic-hours-fi-suolijarven-sauna-tampere-hours-visitLimit,fi-suolijarven-sauna-tampere,hours.visitLimit,Suolijärven sauna — one-hour seat reservation length not provided,scripts/fi-more-reviewed-sauna-hours.mjs
+628,nordic-hours-fi-sipoonjoen-perinnesauna-sipoo-hours,fi-sipoonjoen-perinnesauna-sipoo,hours,Sipoonjoen perinnesauna — public session times missing from the timetable,scripts/fi-more-reviewed-sauna-hours.mjs
+629,nordic-hours-fi-sipoonjoen-perinnesauna-sipoo-hours-quietSauna,fi-sipoonjoen-perinnesauna-sipoo,hours.quietSauna,Sipoonjoen perinnesauna — quiet-only Wednesday rule missing,scripts/fi-more-reviewed-sauna-hours.mjs
+630,nordic-hours-fi-usva-spa-helsinki-hours,fi-usva-spa-helsinki,hours,USVA Spa by Terhen — public session times missing from the timetable,scripts/fi-more-reviewed-sauna-hours.mjs
+631,nordic-hours-fi-hickaro-resort-kokkola-hours,fi-hickaro-resort-kokkola,hours,Hickarö Resort Sauna & Spa — public session times missing from the timetable,scripts/fi-more-reviewed-sauna-hours.mjs
+632,nordic-hours-fi-juurikkasaari-jyvaskyla-hours,fi-juurikkasaari-jyvaskyla,hours,Juurikkasaari — public session times missing from the timetable,scripts/fi-more-reviewed-sauna-hours.mjs
+633,nordic-hours-fi-kiilopaan-savusauna-inari-hours,fi-kiilopaan-savusauna-inari,hours,Kiilopään savusauna — public session times missing from the timetable,scripts/fi-more-reviewed-sauna-hours.mjs
+634,nordic-hours-fi-oittaan-saunat-hours,fi-oittaan-saunat,hours,Oittaan saunat — public session times missing from the timetable,scripts/fi-more-reviewed-sauna-hours.mjs
+635,nordic-hours-fi-pitkajarven-sauna-kokemaki-hours,fi-pitkajarven-sauna-kokemaki,hours,Pitkäjärven sauna — public session times missing from the timetable,scripts/fi-more-reviewed-sauna-hours.mjs
+636,nordic-hours-fi-marine-sauna-rauma-hours,fi-marine-sauna-rauma,hours,Marine Sauna — public session times missing from the timetable,scripts/fi-more-reviewed-sauna-hours.mjs
+637,nordic-hours-fi-marine-sauna-rauma-hours-lighthouseSauna,fi-marine-sauna-rauma,hours.lighthouseSauna,Marine Sauna — rotating lighthouse sauna programme missing,scripts/fi-more-reviewed-sauna-hours.mjs
+638,nordic-hours-fi-villa-vihta-ikaalinen-hours,fi-villa-vihta-ikaalinen,hours,Villa Vihta — public session times missing from the timetable,scripts/fi-more-reviewed-sauna-hours.mjs
+639,nordic-hours-fi-villa-vihta-ikaalinen-hours-entry,fi-villa-vihta-ikaalinen,hours.entry,Villa Vihta — cashier closes 30 minutes before exit,scripts/fi-more-reviewed-sauna-hours.mjs
+640,nordic-hours-fi-kolpan-talviuintipaikka-hours,fi-kolpan-talviuintipaikka,hours,Kolpan talviuintipaikka — public session times missing from the timetable,scripts/fi-more-reviewed-sauna-hours.mjs
+641,nordic-hours-fi-hellnas-marina-sauna-voyri-hours,fi-hellnas-marina-sauna-voyri,hours,Hellnäs Marina sauna — public session times missing from the timetable,scripts/fi-more-reviewed-sauna-hours.mjs
+642,nordic-hours-fi-forum-sauna-turku-hours,fi-forum-sauna-turku,hours,Forum Sauna — public session times missing from the timetable,scripts/fi-winter-sauna-renewals.mjs
+643,nordic-hours-fi-katismaan-saaren-sauna-sakyla-hours,fi-katismaan-saaren-sauna-sakyla,hours,Katismaan Saaren sauna — public session times missing from the timetable,scripts/fi-winter-sauna-renewals.mjs
+644,nordic-hours-fi-avantosauna-lauteet-siilinjarvi-hours,fi-avantosauna-lauteet-siilinjarvi,hours,Avantosauna Lauteet — public session times missing from the timetable,scripts/fi-winter-sauna-renewals.mjs
+645,nordic-hours-fi-rukatonttu-kuusamo-hours,fi-rukatonttu-kuusamo,hours,Rukatonttu — public session times missing from the timetable,scripts/fi-winter-sauna-renewals.mjs
+646,nordic-hours-fi-kaupinojan-sauna-tampere-hours,fi-kaupinojan-sauna-tampere,hours,Kaupinojan sauna — public session times missing from the timetable,scripts/fi-winter-sauna-renewals.mjs
+647,nordic-hours-fi-kaupinojan-sauna-tampere-hours-entry,fi-kaupinojan-sauna-tampere,hours.entry,Kaupinojan sauna — late entries offered past the stated cutoff,scripts/fi-winter-sauna-renewals.mjs
+648,nordic-hours-fi-teivaan-hehku-lahti-hours,fi-teivaan-hehku-lahti,hours,Teivaan Hehku — public session times missing from the timetable,scripts/fi-winter-sauna-renewals.mjs
+649,nordic-hours-fi-kotiharjun-sauna-helsinki-hours,fi-kotiharjun-sauna-helsinki,hours,Kotiharjun sauna — public session times missing from the timetable,scripts/fi-winter-sauna-renewals.mjs
+650,nordic-hours-fi-loyly-helsinki-hours,fi-loyly-helsinki,hours,Löyly — public session times missing from the timetable,scripts/fi-winter-sauna-renewals.mjs
+651,nordic-hours-fi-rajaportin-sauna-tampere-hours,fi-rajaportin-sauna-tampere,hours,Rajaportin sauna — public session times missing from the timetable,scripts/fi-winter-sauna-renewals.mjs
+652,nordic-hours-fi-kylpylanrannan-sauna-heinola-hours,fi-kylpylanrannan-sauna-heinola,hours,Kylpylänrannan sauna — public session times missing from the timetable,scripts/fi-winter-sauna-renewals.mjs
+653,nordic-hours-fi-kylpylanrannan-sauna-heinola-hours-entry,fi-kylpylanrannan-sauna-heinola,hours.entry,Kylpylänrannan sauna — cashier and last-entry cutoff not enforced,scripts/fi-winter-sauna-renewals.mjs
+654,nordic-hours-fi-kylpylanrannan-sauna-heinola-hours-privateHire,fi-kylpylanrannan-sauna-heinola,hours.privateHire,Kylpylänrannan sauna — January weekend private hire advertised as public,scripts/fi-winter-sauna-renewals.mjs
+655,nordic-hours-fi-merimaskun-rantamakasiini-naantali-hours,fi-merimaskun-rantamakasiini-naantali,hours,Merimaskun Rantamakasiini — public session times missing from the timetable,scripts/fi-winter-sauna-renewals.mjs
+656,nordic-hours-fi-saunaravintola-kuuma-tampere-hours,fi-saunaravintola-kuuma-tampere,hours,Saunaravintola Kuuma — public session times missing from the timetable,scripts/fi-winter-sauna-renewals.mjs
+657,nordic-hours-fi-kulttuurisauna-helsinki-hours,fi-kulttuurisauna-helsinki,hours,Kulttuurisauna — public session times missing from the timetable,scripts/fi-winter-sauna-renewals.mjs
+658,nordic-hours-fi-kulttuurisauna-helsinki-reservationOnly,fi-kulttuurisauna-helsinki,reservationOnly,Kulttuurisauna — blanket booking requirement hid walk-in mornings,scripts/fi-winter-sauna-renewals.mjs
+659,nordic-hours-fi-kulttuurisauna-helsinki-hours-entry,fi-kulttuurisauna-helsinki,hours.entry,"Kulttuurisauna — last admissions treated as shift ends, January revision missing",scripts/fi-winter-sauna-renewals.mjs
+660,nordic-hours-fi-olosauna-hours,fi-olosauna,hours,Olosauna — public session times missing from the timetable,scripts/fi-winter-sauna-renewals.mjs
+661,nordic-hours-fi-lenkkisauna-asikkala-hours,fi-lenkkisauna-asikkala,hours,Lenkkisauna — public session times missing from the timetable,scripts/fi-winter-sauna-renewals.mjs
+662,nordic-hours-fi-pappilanniemen-avantouintipaikka-hattula-hours,fi-pappilanniemen-avantouintipaikka-hattula,hours,Pappilanniemen avantouintipaikka — public session times missing from the timetable,scripts/fi-winter-sauna-renewals.mjs
+663,nordic-hours-fi-kontiolahden-avantouimarit-hours,fi-kontiolahden-avantouimarit,hours,Kontiolahden Avantouimarit — public session times missing from the timetable,scripts/fi-winter-sauna-renewals.mjs
+664,nordic-hours-fi-sataman-viilu-sauna-jyvaskyla-hours,fi-sataman-viilu-sauna-jyvaskyla,hours,Sataman Viilu - Sauna — public session times missing from the timetable,scripts/fi-winter-sauna-renewals.mjs
+665,nordic-hours-fi-veteraanimajan-sauna-iitti-hours,fi-veteraanimajan-sauna-iitti,hours,Veteraanimajan sauna — public session times missing from the timetable,scripts/fi-winter-sauna-renewals.mjs
+666,nordic-hours-fi-niihaman-sauna-tampere-hours,fi-niihaman-sauna-tampere,hours,Niihaman sauna — public session times missing from the timetable,scripts/fi-winter-sauna-renewals.mjs
+667,nordic-hours-fi-flamingo-spa-hours,fi-flamingo-spa,hours,Flamingo Spa — the current panel replaced its Christmas date,scripts/fi-spa-additions.mjs
+668,nordic-hours-fi-flamingo-spa-vesipuisto-sections-fi-flamingo-spa-vesipuisto-hours,fi-flamingo-spa,sections.fi-flamingo-spa-vesipuisto.hours,Flamingo Spa — water park page requires a retired Christmas heading,scripts/fi-spa-additions.mjs
+669,nordic-hours-fi-flamingo-spa-vesipuisto-hours-morningAttractions,fi-flamingo-spa,hours.morningAttractions,Flamingo Spa — morning attraction restrictions missing,scripts/fi-spa-additions.mjs
+670,nordic-hours-fi-flamingo-spa-vesipuisto-hours-divingPlatform,fi-flamingo-spa,hours.divingPlatform,Flamingo Spa — Tuesday diving-platform exception missing,scripts/fi-spa-additions.mjs
+671,nordic-hours-fi-harman-kylpyla-hours,fi-harman-kylpyla,hours,Härmän kylpylä — Saturday schedule showed full-day spa access,scripts/fi-spa-additions.mjs
+672,nordic-hours-fi-harman-kylpyla-hours-oasisPool,fi-harman-kylpyla,hours.oasisPool,Härmän kylpylä — oasis and children’s pool maintenance missing,scripts/fi-spa-additions.mjs
+673,nordic-hours-fi-harman-kylpyla-hours-pool16m,fi-harman-kylpyla,hours.pool16m,Härmän kylpylä — 16-metre pool maintenance missing,scripts/fi-spa-additions.mjs
+674,nordic-hours-fi-hotelli-lahteen-kylpyla-hours,fi-hotelli-lahteen-kylpyla,hours,Hotelli Lähteen kylpylä — midnight truncated the New Year swim,scripts/fi-spa-additions.mjs
+675,nordic-hours-fi-hotelli-lahteen-kylpyla-hours-adults,fi-hotelli-lahteen-kylpyla,hours.adults,Hotelli Lähteen kylpylä — evening age rule missing,scripts/fi-spa-additions.mjs
+676,nordic-hours-fi-hotelli-lahteen-kylpyla-hours-duration,fi-hotelli-lahteen-kylpyla,hours.duration,Hotelli Lähteen kylpylä — visit time limit missing,scripts/fi-spa-additions.mjs
+677,nordic-hours-fi-saaristokylpyla-kasnas-hours,fi-saaristokylpyla-kasnas,hours,Saaristokylpylä Kasnäs — retired Christmas rows prevented regular hours renewal,scripts/fi-spa-additions.mjs
+678,nordic-hours-fi-aisti-sauna-spa-hours,fi-aisti-sauna-spa,hours,AISTI Sauna & Spa — no New Year booking windows,scripts/fi-spa-additions.mjs
+679,nordic-hours-fi-regatta-spa-hours,fi-regatta-spa,hours,Regatta Spa — expired Christmas notice blocked weekly schedule renewal,scripts/fi-spa-additions.mjs
+680,nordic-hours-fi-ruissalon-kylpyla-hours,fi-ruissalon-kylpyla,hours,Ruissalon kylpylä — week 50 schedule extrapolated into January,scripts/fi-spa-additions.mjs
+681,nordic-hours-fi-tampereen-kehraamon-kylpyla-hours,fi-tampereen-kehraamon-kylpyla,hours,Tampereen Kehräämön kylpylä — new public holiday timetable blocked refresh,scripts/fi-spa-additions.mjs
+682,nordic-hours-fi-holiday-club-caribian-kylpyla-hours,fi-holiday-club-caribian-kylpyla,hours,Holiday Club Caribian kylpylä — new reception calendar blocked pool timetable,scripts/fi-spa-additions.mjs
+683,nordic-hours-fi-holiday-club-caribian-kylpyla-hours-slide,fi-holiday-club-caribian-kylpyla,hours.slide,Holiday Club Caribian kylpylä — Black Hole slide maintenance missing,scripts/fi-spa-additions.mjs
+684,nordic-hours-fi-holiday-club-vierumaen-kylpyla-hours,fi-holiday-club-vierumaen-kylpyla,hours,Holiday Club Vierumäen kylpylä — new public ticket link and maintenance status stopped refresh,scripts/fi-spa-additions.mjs
+685,nordic-hours-fi-holiday-club-vierumaen-kylpyla-hours-poolLift,fi-holiday-club-vierumaen-kylpyla,hours.poolLift,Holiday Club Vierumäen kylpylä — temporary lift outage missing,scripts/fi-spa-additions.mjs
+686,nordic-hours-fi-holiday-club-vierumaen-kylpyla-hours-smokeSauna,fi-holiday-club-vierumaen-kylpyla,hours.smokeSauna,Holiday Club Vierumäen kylpylä — January smoke sauna maintenance missing,scripts/fi-spa-additions.mjs
+687,nordic-hours-fi-imatran-kylpyla-hours,fi-imatran-kylpyla,hours,Imatran Kylpylä — withdrawn November maintenance prevented refresh,scripts/fi-spa-additions.mjs
+688,nordic-hours-fi-imatran-kylpyla-hours-entry,fi-imatran-kylpyla,hours.entry,Imatran Kylpylä — last admission absent,scripts/fi-spa-additions.mjs
+689,nordic-hours-fi-kruunupuiston-kylpyla-hours,fi-kruunupuiston-kylpyla,hours,Kruunupuiston kylpylä — no operating hours at New Year,scripts/fi-spa-additions.mjs
+690,nordic-hours-fi-tahko-spa-hours,fi-tahko-spa,hours,Tahko Spa — two unrelated 06:00 public programmes coexisted with spa pools,scripts/fi-spa-additions.mjs
+691,nordic-hours-fi-tahko-spa-hours-entry,fi-tahko-spa,hours.entry,Tahko Spa — unrelated admission desks published as spa entry,scripts/fi-spa-additions.mjs
+692,nordic-hours-fi-naantalin-kylpyla-hours,fi-naantalin-kylpyla,hours,Naantalin kylpylä — weekly spa hours projected beyond the printed period,scripts/fi-spa-additions.mjs
+693,nordic-hours-fi-pohjanrannan-kylpyla-hours,fi-pohjanrannan-kylpyla,hours,Pohjanrannan kylpylä — expired admission-only group prevented collection,scripts/fi-spa-additions.mjs
+694,nordic-hours-fi-runnin-kylpyla-hours,fi-runnin-kylpyla,hours,Runnin kylpylä — website-only source left all public spa visits unknown,scripts/fi-spa-additions.mjs
+695,nordic-hours-fi-urheiluhallit-kallio-hours,fi-urheiluhallit-kallio,hours,Urheiluhallit Kallio — archived Christmas block prevented winter refresh,scripts/urheiluhallit-pool-hours.mjs
+696,nordic-hours-fi-urheiluhallit-kallio-hours-schoolBreak,fi-urheiluhallit-kallio,hours.schoolBreak,Urheiluhallit Kallio — school gap applied to confirmed holiday swimming,scripts/urheiluhallit-pool-hours.mjs
+697,nordic-hours-fi-urheiluhallit-kallio-hours-childPool,fi-urheiluhallit-kallio,hours.childPool,Urheiluhallit Kallio — preschool reservation missing,scripts/urheiluhallit-pool-hours.mjs
+698,nordic-hours-fi-kontulan-uimahalli-hours,fi-kontulan-uimahalli,hours,Kontulan uimahalli — archived Christmas block prevented winter refresh,scripts/urheiluhallit-pool-hours.mjs
+699,nordic-hours-fi-kontulan-uimahalli-hours-laneRestriction,fi-kontulan-uimahalli,hours.laneRestriction,Kontulan uimahalli — school swim lane access unspecified,scripts/urheiluhallit-pool-hours.mjs
+700,nordic-hours-fi-kontulan-uimahalli-hours-childPool,fi-kontulan-uimahalli,hours.childPool,Kontulan uimahalli — children’s pool reservation missing,scripts/urheiluhallit-pool-hours.mjs
+701,nordic-hours-fi-malmin-uimahalli-hours,fi-malmin-uimahalli,hours,Malmin uimahalli — archived Christmas block prevented winter refresh,scripts/urheiluhallit-pool-hours.mjs
+702,nordic-hours-fi-malmin-uimahalli-hours-steamRoom,fi-malmin-uimahalli,hours.steamRoom,Malmin uimahalli — steam-room downtime missing,scripts/urheiluhallit-pool-hours.mjs
+703,nordic-hours-fi-makelanrinteen-uintikeskus-hours,fi-makelanrinteen-uintikeskus,hours,Mäkelänrinteen uintikeskus — archived Christmas block prevented winter refresh,scripts/urheiluhallit-pool-hours.mjs
+704,nordic-hours-fi-makelanrinteen-uintikeskus-hours-steamRoom,fi-makelanrinteen-uintikeskus,hours.steamRoom,Mäkelänrinteen uintikeskus — steam-room downtime missing,scripts/urheiluhallit-pool-hours.mjs
+705,nordic-hours-fi-toolon-uimahalli-hours,fi-toolon-uimahalli,hours,Töölön uimahalli — archived Christmas block prevented winter refresh,scripts/urheiluhallit-pool-hours.mjs
+706,nordic-hours-fi-siltamaen-uimahalli-hours,fi-siltamaen-uimahalli,hours,Siltamäen uimahalli — source update rejected by an expired edition,scripts/urheiluhallit-scoped-pool-hours.mjs
+707,nordic-hours-fi-siltamaen-uimahalli-hours-january,fi-siltamaen-uimahalli,hours.january,Siltamäen uimahalli — published school-term schedule still marked unknown,scripts/urheiluhallit-scoped-pool-hours.mjs
+708,nordic-hours-fi-siltamaen-uimahalli-hours-2027-01-05,fi-siltamaen-uimahalli,hours.2027-01-05,Siltamäen uimahalli — school holiday Tuesday stopped prematurely,scripts/urheiluhallit-scoped-pool-hours.mjs
+709,nordic-hours-fi-vuosaaren-uimahalli-hours,fi-vuosaaren-uimahalli,hours,Vuosaaren uimahalli — source update rejected by an expired edition,scripts/urheiluhallit-scoped-pool-hours.mjs
+710,nordic-hours-fi-vuosaaren-uimahalli-hours-divingTower,fi-vuosaaren-uimahalli,hours.divingTower,Vuosaaren uimahalli — scheduled diving access unavailable to visitors,scripts/urheiluhallit-scoped-pool-hours.mjs
+711,nordic-hours-fi-vuosaaren-uimahalli-hours-changingRooms,fi-vuosaaren-uimahalli,hours.changingRooms,Vuosaaren uimahalli — area 2 maintenance restriction missing,scripts/urheiluhallit-scoped-pool-hours.mjs
+712,nordic-hours-fi-vuosaaren-uimahalli-hours-schoolAccess,fi-vuosaaren-uimahalli,hours.schoolAccess,Vuosaaren uimahalli — weekly partial closure hours missing,scripts/urheiluhallit-scoped-pool-hours.mjs
+713,nordic-hours-fi-holiday-club-salla-hours,fi-holiday-club-salla,hours,Holiday Club Salla — spa programme stopped refreshing after the Christmas exception was published,scripts/holiday-club-pool-hours.mjs
+714,nordic-hours-fi-katinkullan-kylpyla-hours,fi-katinkullan-kylpyla,hours,Katinkullan kylpylä — spa programme stopped refreshing after the Christmas exception was published,scripts/holiday-club-pool-hours.mjs

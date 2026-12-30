@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { availability, plannedSwimWindows } from "../src/availability.ts";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
+import { nordicReviewedArticles } from "../scripts/nordic-reviewed-articles.mjs";
 import { husebyId, husebyUrl } from "../scripts/norwegian-husebybadet-hours.mjs";
 
 const page = `<h1>Svømmehall - Husebybadet</h1><div class="rich-text stopaccor">
@@ -68,7 +69,7 @@ test("Husebybadet confirms public and morning swimming without changing room, ad
   assert.equal(plan("2027-01-04", 900).length, 1);
 });
 
-test("Husebybadet preserves last-good programme and timestamp on changed sources and avoids fetching after expiry", async () => {
+test("Husebybadet preserves last-good programme and timestamp on changed sources and stops scheduling hours after expiry", async () => {
   const good = await collect(await getSeed());
   const later = new Date("2026-12-11T12:00:00Z");
   for (const [html, status] of [
@@ -77,7 +78,34 @@ test("Husebybadet preserves last-good programme and timestamp on changed sources
     [page.replace("Garderobe &aring;pner tidligst", "Bading starter"), 200],
     [page, 404],
   ]) assert.deepEqual(await collect(good, html, later, status), good);
-  assert.deepEqual(await refreshNordicCatalogue(good, { now: new Date("2027-01-31T23:00:00Z"),
-    fetchImpl: async () => assert.fail("Fetched expired Husebybadet edition"),
-    canStartSource: () => assert.fail("Scheduled an expired Husebybadet edition") }), good);
+  // The same municipal URL now supplies an independent filter review.
+  // Expiry must remove only the hours job, including from the network path.
+  const expired = new Date("2027-01-31T23:00:00Z");
+  const jobs = [], urls = [], reports = [];
+  await refreshNordicCatalogue(good, { now: expired,
+    plan: (id, field, adapter, url) => jobs.push({ id, field, adapter, url }),
+    fetchImpl: async () => assert.fail("Planning fetched a source") });
+  assert.deepEqual(jobs, [{ id: husebyId, field: "filters", adapter: "nordicReviewedArticle", url: husebyUrl }]);
+  // Tariff reviews run in one assigned half-hour slot per 12 hours. Its
+  // index can move when another operator is added to the review rotation.
+  const checks = Array.from({ length: 24 }, (_, i) => new Date(+expired + i * 30 * 60_000));
+  const due = checks.filter(stamp =>
+    nordicReviewedArticles("no", good.facilities[0], stamp.toISOString()).some(page => page.url === husebyUrl));
+  assert.equal(due.length, 1);
+  let starts = 0;
+  assert.deepEqual(await refreshNordicCatalogue(good, { now: checks.find(stamp => stamp !== due[0]),
+    canStartSource: () => { starts++; return false; },
+    fetchImpl: async url => { urls.push(url); return new Response(page); },
+    report: message => reports.push(message) }), good);
+  assert.equal(starts, 0);
+  assert.deepEqual(urls, []);
+  assert.deepEqual(reports, []);
+  assert.deepEqual(await refreshNordicCatalogue(good, { now: due[0],
+    canStartSource: () => ++starts === 1,
+    fetchImpl: async url => { urls.push(url); return new Response(page, { status: 404 }); },
+    report: message => reports.push(message) }), good);
+  assert.equal(starts, 1);
+  assert.deepEqual(urls, [husebyUrl]);
+  assert.equal(reports.length, 1);
+  assert.match(reports[0], /Husebybadet · filters · .*HTTP 404/u);
 });

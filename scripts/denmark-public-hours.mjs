@@ -1,3 +1,4 @@
+import { yearEndPool } from "./denmark-year-end-hours.mjs";
 import { createHash } from "node:crypto";
 import { load } from "cheerio";
 import { fetchNordicSource } from "./nordic-source-resilience.mjs";
@@ -71,7 +72,34 @@ function reviewedPool(venue) {
     poolLength, poolName, validTo, programmeLabel = label, additionalProgrammes = [], posters = [], unknownEntry = false,
   } = venue;
   const entryLabel = "Billetsalg";
-  return {
+  function project(source) {
+    return {
+      hours: [{
+        label: programmeLabel, kind: "swim", ...(poolLength || poolName ? { ...(poolLength && { poolLength }),
+          ...(poolName && { poolName }) } : { facilityOnly: true }),
+        week: week.map(row => intervals(row, cutoff)), source, notes, ...(validTo && { validTo }),
+      }, ...additionalProgrammes.map(({ label, poolName, week }) => ({
+        label, kind: "swim", ...(poolName ? { poolName } : { facilityOnly: true }),
+        week: week.map(row => intervals(row)), source, notes: [], ...(validTo && { validTo }),
+      })), ...(entryCutoff ? [{
+        label: entryLabel, kind: "entry", week: week.map(row => intervals(row, entryCutoff)),
+        source, notes: [], ...(validTo && { validTo }),
+      }] : []), ...(unknownEntry ? [{
+        label: "Sidste indgang ikke bekræftet", kind: "entry", week: Array(7).fill(null), source, notes: [],
+      }] : [])],
+      exceptions: [
+        ...exceptions.map(item => ({ label: programmeLabel, kind: "swim", ...item })),
+        ...(entryCutoff ? exceptions.map(({ from, to, intervals: slots }) => ({
+          from, to, label: entryLabel, kind: "entry",
+          ...(slots && (!slots.length || datedEntryOffset !== undefined) ? {
+            intervals: slots.map(slot => ({ ...slot, end: slot.end + datedEntryOffset })),
+          } : { unconfirmed: true }),
+        })) : []),
+      ],
+      ...((supplement || posters.length) && { hoursSupplement: { ...source, url: supplement?.url ?? posters[0].url } }),
+    };
+  }
+  return yearEndPool({
     id,
     url,
     ...((supplement || posters.length) && {
@@ -85,33 +113,9 @@ function reviewedPool(venue) {
       if (facilityId !== id || source.url !== url) throw new Error("Danish pool identity mismatch");
       verify(html, evidence, url);
       if (supplement) verify(extra, supplement.evidence, supplement.url);
-      return {
-        hours: [{
-          label: programmeLabel, kind: "swim", ...(poolLength || poolName ? { ...(poolLength && { poolLength }),
-            ...(poolName && { poolName }) } : { facilityOnly: true }),
-          week: week.map(row => intervals(row, cutoff)), source, notes, ...(validTo && { validTo }),
-        }, ...additionalProgrammes.map(({ label, poolName, week }) => ({
-          label, kind: "swim", ...(poolName ? { poolName } : { facilityOnly: true }),
-          week: week.map(row => intervals(row)), source, notes: [], ...(validTo && { validTo }),
-        })), ...(entryCutoff ? [{
-          label: entryLabel, kind: "entry", week: week.map(row => intervals(row, entryCutoff)),
-          source, notes: [], ...(validTo && { validTo }),
-        }] : []), ...(unknownEntry ? [{
-          label: "Sidste indgang ikke bekræftet", kind: "entry", week: Array(7).fill(null), source, notes: [],
-        }] : [])],
-        exceptions: [
-          ...exceptions.map(item => ({ label: programmeLabel, kind: "swim", ...item })),
-          ...(entryCutoff ? exceptions.map(({ from, to, intervals: slots }) => ({
-            from, to, label: entryLabel, kind: "entry",
-            ...(slots && (!slots.length || datedEntryOffset !== undefined) ? {
-              intervals: slots.map(slot => ({ ...slot, end: slot.end + datedEntryOffset })),
-            } : { unconfirmed: true }),
-          })) : []),
-        ],
-        ...((supplement || posters.length) && { hoursSupplement: { ...source, url: supplement?.url ?? posters[0].url } }),
-      };
+      return project(source);
     },
-  };
+  }, project, verifyPoster);
 }
 
 export const denmarkPublicHoursPools = [

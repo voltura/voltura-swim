@@ -115,11 +115,23 @@ test("Nordic refresh can publish approved additions from the seed", async () => 
   const snapshot = structuredClone(reviewedSeed);
   const additions = snapshot.facilities.splice(-3);
   const offline = () => { throw new Error("Offline fixture"); };
-  const candidate = await refreshNordicCatalogue(snapshot, { reviewedSeed,
+  // Compare the seed edition at its own publication time. Later observations
+  // are applied to a newly added venue on the same pass as the addition.
+  const refresh = now => refreshNordicCatalogue(snapshot, { reviewedSeed, now,
     download: offline, fetchImpl: offline, report: () => {} });
+  const candidate = await refresh(new Date(reviewedSeed.generatedAt));
   applyReviewedPhotos(additions);
   assert.deepEqual(candidate.facilities.slice(-3), additions);
   assert.doesNotThrow(() => validateMarketCatalogue("dk", candidate, true));
+
+  const updated = await refresh(new Date("2026-12-30T12:00:00Z"));
+  const arndal = updated.facilities.find(f => f.id === "dk-arndal-spa").sections[0];
+  assert.equal(arndal.contact.email, "info@arndalspa.dk");
+  assert.equal(arndal.contact.phone, "33 33 02 42");
+  assert.equal(arndal.contact.emailSource, arndal.website);
+  assert.equal(arndal.contact.phoneSource, arndal.website);
+  assert.equal(arndal.sources.contact.checkedAt, "2026-12-30T04:22:02.975Z");
+  assert.doesNotThrow(() => validateMarketCatalogue("dk", updated, true));
 
   snapshot.facilities[0].sections[0].id = "dk-changed-section";
   await assert.rejects(refreshNordicCatalogue(snapshot, { reviewedSeed }), /require a reseed/u);
@@ -1528,10 +1540,14 @@ test("Finnish wiring registry covers the validated venues", async () => {
   assert.deepEqual(finnishPools.filter(entry => entry.extraUrl).map(entry => entry.id).sort(), [
     "fi-aanekosken-uimahalli-vesivelho",
     "fi-alavuden-uimahalli",
+    "fi-apian-sauna-valkeakoski",
     "fi-hameenlinnan-uimahalli",
     "fi-imatran-kylpyla",
     "fi-inkeroisten-uimahalli",
+    "fi-iso-sauna-loppi",
     "fi-kaarinan-uimahalli",
+    "fi-kakarlammen-talviuintipaikka",
+    "fi-kakola-spa",
     "fi-kankaanpaan-uimahalli",
     "fi-katinkullan-kylpyla",
     "fi-kaupinojan-sauna-tampere",
@@ -1539,7 +1555,10 @@ test("Finnish wiring registry covers the validated venues", async () => {
     "fi-kiteen-uimahalli-vespeli",
     "fi-kontiolahden-avantouimarit",
     "fi-kristiinankaupungin-uimahalli",
+    "fi-kruunupuiston-kylpyla",
+    "fi-kuopion-saana",
     "fi-kuusankosken-uimahalli",
+    "fi-kuusijarven-saunat-vantaa",
     "fi-laihian-uimahalli",
     "fi-lammin-uimahalli",
     "fi-lappeenrannan-uimahalli",
@@ -1550,6 +1569,7 @@ test("Finnish wiring registry covers the validated venues", async () => {
     "fi-loimaan-virkistysuimala-vesihovi",
     "fi-lylyn-pisara",
     "fi-naantalin-kylpyla",
+    "fi-nakkilan-verstaan-avantosauna",
     "fi-nivalan-uimahalli-uikko",
     "fi-nokian-uimahalli",
     "fi-olosauna",
@@ -1558,6 +1578,7 @@ test("Finnish wiring registry covers the validated venues", async () => {
     "fi-puuhamaan-vesipuisto",
     "fi-rajaportin-sauna-tampere",
     "fi-rantasauna-iitti",
+    "fi-rayskalan-avantouintisauna-loppi",
     "fi-rukatonttu-kuusamo",
     "fi-saunaravintola-kuuma-tampere",
     "fi-seinajoen-uimahalli",
@@ -1565,7 +1586,9 @@ test("Finnish wiring registry covers the validated venues", async () => {
     "fi-suolahden-uimahalli",
     "fi-tampereen-uintikeskus",
     "fi-tropiclandia",
+    "fi-tykkimaen-sauna-kouvola",
     "fi-uimahalli-vesihiisi",
+    "fi-valasrannan-talviuintipaikka",
     "fi-valkealatalon-uimahalli",
     "fi-vesiliikuntakeskus-sampola",
     "fi-vesipuisto-serena",

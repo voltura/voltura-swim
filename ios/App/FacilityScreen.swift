@@ -398,6 +398,8 @@ private struct FacilityFacts: View {
                     if let temperature = pool.temperature {
                         Text(temperature.low == temperature.high ? state.temperature(temperature.low)
                             : state.temperature(temperature.low) + " – " + state.temperature(temperature.high))
+                    } else if let range = pool.temperatureRangeApproximate {
+                        Text("≈ " + state.temperature(range.low) + " – " + state.temperature(range.high))
                     } else if let approximate = pool.temperatureApproximate { Text("≈ " + state.temperature(approximate)) }
                     else if let minimum = pool.temperatureMinimum { Text("≥ " + state.temperature(minimum)) }
                     if pool.restricted == true { Text(t("limited")).foregroundStyle(.secondary) }
@@ -406,7 +408,15 @@ private struct FacilityFacts: View {
             ForEach(AmenityKey.allCases, id: \.self) { key in
                 if let available = section.amenityAvailable(key, on: activeDate) {
                     let count = section.amenityCount(key, on: activeDate).map { " · " + t.number($0) } ?? ""
-                    LabeledContent(t(key.rawValue), value: t(available ? "present" : "absent") + count)
+                    if available, (key == .classes || key == .babysim),
+                       let course = section.amenities[key.rawValue], let source = course.source, let url = operatorURL(source.url) {
+                        Link(t(key.rawValue), destination: url)
+                        if key == .classes, let guidance = course.guidance {
+                            Text(state.source(guidance, reviewedOnly: true)).font(.footnote)
+                        }
+                    } else {
+                        LabeledContent(t(key.rawValue), value: t(available ? "present" : "absent") + count)
+                    }
                 }
             }
         }
@@ -479,11 +489,10 @@ private struct FacilityFacts: View {
     @ViewBuilder
     private var links: some View {
         let t = state.copy
-        if !section.booking.isEmpty || section.visit != nil {
+        let advice = section.visitorAdvice(on: activeDate)
+        if !section.booking.isEmpty || !(section.visit?.links.isEmpty ?? true) || !advice.isEmpty {
             Section(t("beforeYouGo")) {
-                if let visit = section.visit {
-                    ForEach(visit.notes.indices, id: \.self) { Text(state.source(visit.notes[$0], reviewedOnly: true)) }
-                }
+                ForEach(advice, id: \.self) { Text(state.source($0, reviewedOnly: true)) }
                 let links = section.booking + (section.visit?.links ?? [])
                 ForEach(Array(links.enumerated()), id: \.offset) { _, link in
                     if let url = operatorURL(link.url) { Link(state.source(link.name), destination: url) }

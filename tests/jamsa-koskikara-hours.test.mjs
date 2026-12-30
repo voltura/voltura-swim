@@ -70,3 +70,13 @@ test("Koskikara catches a conflicting visible dated notice in main layout siblin
     assert.doesNotThrow(()=>get(fixture.replace("</main>",'<section class="related">'+wrapper+'</section></main>')));
   }
 });
+
+test("Koskikara retires exactly the past Christmas block and still checks future ticket rows", () => {
+  const page = fixture.replace(/Jouluaatto TO .*?<br>Uudenvuodenaatto/u, "Uudenvuodenaatto");
+  const parse = html => p.parse(html, { ...source, checkedAt: "2026-12-30T12:00:00Z" }, p.id);
+  assert.throws(() => get(page), /source text/u);
+  assert.deepEqual(span(parse(page), "2026-12-31"), [[720, 1050]]);
+  assert.equal(span(parse(page), "2027-01-06", 1), undefined);
+  assert.doesNotMatch(parse(page).hours[0].notes.join(" "), /26\.12/u);
+  assert.throws(() => parse(page.replace("6.1. klo 12", "6.1. klo 10")), /source text/u);
+});

@@ -22,10 +22,11 @@ export function parseLeviWaterWorld(html, source, id, tourismHtml) {
     exact($(node).children("strong"), waterWorld));
   const ordinary = heading.next("p");
   const christmas = ordinary.next("p");
-  const mornings = christmas.next("p");
+  const archived = !exact(christmas, "Jouluaattona 24.12. avoinna klo 10–16");
+  const mornings = archived ? christmas : christmas.next("p");
   if (heading.length !== 1 ||
       !exact(ordinary, "Avoinna joka päivä klo 12–20 Sisäänpääsy viimeistään klo 19") ||
-      !exact(christmas, "Jouluaattona 24.12. avoinna klo 10–16") ||
+      archived && day < "2026-12-30" ||
       !exact(mornings, "Aamu-uinti maanantaisin 18.1.–19.4.2027 klo 9–12. Sisäänpääsy klo 11 asti. Altailta poistuminen klo 12. Aamu-uinnin aikana käytössä kuntouintiallas, 2 lastenallasta, poreallas ja saunat.") ||
       !exact(mornings.next("p"), "Ailu Family Fun")) {
     throw new Error("Water World Levi operator schedule or venue scope needs review");
@@ -36,7 +37,8 @@ export function parseLeviWaterWorld(html, source, id, tourismHtml) {
   if (corroboration.length !== 1 ||
       corroboration.children("a").attr("href") !== "https://www.levi.fi/en/services/water-world-levi/" ||
       normalize(corroboration.next("p").text()) !==
-        "Open daily 12.00 - 20.00. On Christmas eve 24.12. from 10.00 to 16.00. With normal opening time last entry before 19.00, you'll need to leave the pool half-hour before closing time.") {
+        "Open daily 12.00 - 20.00. " + (archived ? "" : "On Christmas eve 24.12. from 10.00 to 16.00. ") +
+        "With normal opening time last entry before 19.00, you'll need to leave the pool half-hour before closing time.") {
     throw new Error("Water World Levi ordinary pool exit lacks Visit Levi corroboration");
   }
 

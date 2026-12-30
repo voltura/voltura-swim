@@ -1,0 +1,455 @@
+Number,Record,Venue or example,Field,Correction or issue,Implementation or check
+715,e821f3702592333ac4528225,vattenhuset-alvsjo,admission,Vattenhuset Älvsjö – Private pool rental with hourly amount and VAT terms,data/admission-sources.json
+716,7f98fec3f67a2fc2ef1abdd1,vattenhuset-bergshamra,admission,Vattenhuset Bergshamra – Private pool rental with hourly amount and VAT terms,data/admission-sources.json
+717,b87aebab1aa25645482fd3e1,vattenhuset-hammarby-sjostad,admission,Vattenhuset Hammarby Sjöstad – Private pool rental with hourly amount and VAT terms,data/admission-sources.json
+718,e9417645d37c4e6c86e625cc,vattenhuset-ostermalm,admission,Vattenhuset Östermalm – Private pool rental with hourly amount and VAT terms,data/admission-sources.json
+719,4594509d0d465e37785cafa8,vattenhuset-saltskog,admission,Vattenhuset Saltskog – Private pool rental with hourly amount and VAT terms,data/admission-sources.json
+720,05ddee72e086d6c2554a7cab,vattenhuset-sickla,admission,Vattenhuset Sickla – Private pool rental with hourly amount and VAT terms,data/admission-sources.json
+721,ceaf4092ccf30c1b25ff3605,vattenhuset-tyreso,admission,Vattenhuset Tyresö – Private pool rental with hourly amount and VAT terms,data/admission-sources.json
+722,0dd5ecbbbdaeff29082402b7,vattenhuset-vasastan,admission,Vattenhuset Vasastan – Private pool rental with hourly amount and VAT terms,data/admission-sources.json
+723,247b8bcb2520a813829eb680,vattenhuset-alvsjo,temperature,Vattenhuset Älvsjö – Operator-sourced pool temperature refresh,scripts/swedish-verified-visitor-filters.mjs
+724,cd34f0d7e9fb86091b010772,vattenhuset-hammarby-sjostad,temperature,Vattenhuset Hammarby Sjöstad – Operator-sourced pool temperature refresh,scripts/swedish-verified-visitor-filters.mjs
+725,991023b4bd96171c9d162086,vattenhuset-ostermalm,temperature,Vattenhuset Östermalm – Operator-sourced pool temperature refresh,scripts/swedish-verified-visitor-filters.mjs
+726,feb7b3e7259f5a3e209f4c0e,vattenhuset-saltskog,temperature,Vattenhuset Saltskog – Operator-sourced pool temperature refresh,scripts/swedish-verified-visitor-filters.mjs
+727,ed725bb16c6f781aeb61a50c,vattenhuset-sickla,temperature,Vattenhuset Sickla – Operator-sourced pool temperature refresh,scripts/swedish-verified-visitor-filters.mjs
+728,89de1e60d45317625ccf033d,vattenhuset-tyreso,temperature,Vattenhuset Tyresö – Operator-sourced pool temperature refresh,scripts/swedish-verified-visitor-filters.mjs
+729,408bc5c206c6d6add06efde1,vattenhuset-vasastan,temperature,Vattenhuset Vasastan – Operator-sourced pool temperature refresh,scripts/swedish-verified-visitor-filters.mjs
+730,54c776d5d01dd49b0d02b631,arkelstorpsbadet,admission,Arkelstorpsbadet – Municipal single and season tickets,data/admission-sources.json
+731,8fb5d7be7db2f51ae1f32541,forsakarsbadet,admission,Forsakarsbadet – Municipal single and season tickets,data/admission-sources.json
+732,ac7eca98f9e2a28af2c19ee8,kantarellbadet,admission,Kantarellbadet – Municipal single and season tickets,data/admission-sources.json
+733,567f8175b32c31959c8dd5f1,tollarpsbadet,admission,Tollarpsbadet – Municipal single and season tickets,data/admission-sources.json
+734,5d624d7614b0091cbc42db63,vabadet,admission,Väbadet – Municipal single and season tickets,data/admission-sources.json
+735,c94256c2309406eeac0293de,kvidinge-friluftsbad,admission,Kvidinge friluftsbad – Single entry by age and concession,data/admission-sources.json
+736,2f920fa4a7bd6d3e1b11f695,vitbergsbadet,admission,Vitbergsbadet – Entry prices separate from multi-facility passes,data/admission-sources.json
+737,d917c636b5039f4e6295ecfc,marieholmsbadet,admission,Marieholmsbadet – Day entry prices separate from season passes,data/admission-sources.json
+738,cdf58ca3a78959fc5b613e99,vara-utomhusbad,admission,"Vara utomhusbad – Adult, concession, youth and season tickets",data/admission-sources.json
+739,26c1c62fde6b1c649bf93e80,styrso-simhall,admission,Styrsö simhall – Hourly private or association pool hire,data/admission-sources.json
+740,2b09c3dae663286fcfee9fd9,stromstads-kallbadhus,admission,Strömstads Kallbadhus – Winter sauna access and free summer swimming,data/admission-sources.json
+741,17dfd0e436e93d1bc17dbc76,arcusbadet,admission,Arcusbadet – Published single and family tickets,data/admission-sources.json
+742,25ea058af1d7dc93e5453407,bjorknas-utebad,admission,Björknäs utebad – Day admission separate from late afternoon and passes,data/admission-sources.json
+743,feff07d5a0a43edac89bfea0,medley-svedenbadet,admission,Svedenbadet – Single and family entry prices including adult supervision,data/admission-sources.json
+744,b1cf14ed7048003743015090,medley-solskiftesbadet,admission,Solskiftesbadet – Term booking prices separate from party hire,data/admission-sources.json
+745,4414ed1da6dca68950a79023,ribersborgs-kallbadhus,admission,Ribersborgs kallbadhus – Single visit and child entry,data/admission-sources.json
+746,8c4daa289bdbaba031aaeb61,osby-simhall,temperature,Osby simhall – Operator-confirmed approximate water reading,scripts/swedish-verified-visitor-filters.mjs
+747,4891e76785705b859d09c603,varby-simhall,temperature,Vårby simhall – Operator-confirmed approximate water reading,scripts/swedish-verified-visitor-filters.mjs
+748,4d7fcb24a371b30a234cea53,bjorndammens-simhall,temperature,Björndammens simhall – Operator-confirmed approximate water reading,scripts/swedish-verified-visitor-filters.mjs
+749,5de5bad668f5bd6352d44e27,breviksbadet,temperature,Breviksbadet – Operator-confirmed approximate water reading,scripts/swedish-verified-visitor-filters.mjs
+750,0c69bbe06b39c8327a52e451,ekero-badhus,temperature,Ekerö badhus – Operator-confirmed approximate water reading,scripts/swedish-verified-visitor-filters.mjs
+751,0405aefc86610f0ef17e65bc,furuboda-simhall,temperature,Furuboda simhall – Operator-confirmed approximate water reading,scripts/swedish-verified-visitor-filters.mjs
+752,544e23ddfad97b7400159e73,heby-arena,temperature,Heby Arena – Operator-confirmed approximate water reading,scripts/swedish-verified-visitor-filters.mjs
+753,1243260d116f8518ec522490,halsohuset-knivsta,temperature,Hälsohuset – Operator-confirmed approximate water reading,scripts/swedish-verified-visitor-filters.mjs
+754,3e9294463c07921d470918d4,hoors-bad-och-sportcentrum,temperature,Höörs Bad och Sportcentrum – Operator-confirmed approximate water reading,scripts/swedish-verified-visitor-filters.mjs
+755,558f49b10aa48a4a45877e72,rockhammarsbadet,temperature,Rockhammarsbadet – Operator-confirmed approximate water reading,scripts/swedish-verified-visitor-filters.mjs
+756,82b9ba9be3b6c97a1c6f5aa5,sorsele-simhall,temperature,Sorsele simhall – Operator-confirmed approximate water reading,scripts/swedish-verified-visitor-filters.mjs
+757,0e94efbdc7f47a49008574d2,backefors-varmvattenbassang,temperature,Varmvattenbassängen i Bäckefors – Operator-confirmed approximate water reading,scripts/swedish-verified-visitor-filters.mjs
+758,71714373f1719abda9e67863,gullmarsborgs-simhall,temperature,Gullmarsborgs simhall – Temperature refresh for named pools,scripts/swedish-verified-visitor-filters.mjs
+759,c18a681ce142e25428c39f5d,brunflobadet,temperature,Brunflobadet – Temperature refresh for named pools,scripts/swedish-verified-visitor-filters.mjs
+760,3f7942b904e258932ca970dd,hallens-badhus,temperature,Hallens badhus – Temperature refresh for named pools,scripts/swedish-verified-visitor-filters.mjs
+761,65d9a0dac7821b4d35188348,morsils-badhus,temperature,Mörsils badhus – Temperature refresh for named pools,scripts/swedish-verified-visitor-filters.mjs
+762,0195f22a1cf1402ee2b5a7d3,linneabassangen-uppsala,temperature,Linnéabassängen – Temperature refresh for named pools,scripts/swedish-verified-visitor-filters.mjs
+763,c7d4eaa26857543b877a4628,solbergabadet,temperature,Solbergabadet – Temperature refresh for named pools,scripts/swedish-verified-visitor-filters.mjs
+764,da234a68b234cb8016572272,hemsebadet,temperature,Hemsebadet – Temperature refresh for named pools,scripts/swedish-verified-visitor-filters.mjs
+765,c662966162b0ae0419012eea,tibro-badhus,temperature,Tibro badhus – Water temperature refreshed from the reviewed pool description,scripts/swedish-verified-visitor-filters.mjs
+766,0736bd2ffc89f1e42790a8e4,tibro-varmbadhus,temperature,Varmbadhuset i Tibro – Water temperature refreshed from the reviewed pool description,scripts/swedish-verified-visitor-filters.mjs
+767,a41f10879861abfb346d3e56,pilangsbadet,temperature,Pilängsbadet – Water temperature refreshed from the reviewed pool description,scripts/swedish-verified-visitor-filters.mjs
+768,53f50603b9af282a0f64df65,vetlanda-badhus,temperature,Vetlanda badhus – Water temperature refreshed from the reviewed pool description,scripts/swedish-verified-visitor-filters.mjs
+769,ced3f0bd2e4cbfc27fcaf993,actic-friskvagen-varberg,temperature,Varmbadhuset Friskvågen – Water temperature refreshed from the reviewed pool description,scripts/swedish-verified-visitor-filters.mjs
+770,1628739cfb027326ca33145c,eddahallen,temperature,Eddahallen – Water temperature refreshed from the reviewed pool description,scripts/swedish-verified-visitor-filters.mjs
+771,0f5d7963b318c8ccc037a437,aspenbadet,temperature,Aspenbadet – Water temperature refreshed from the reviewed pool description,scripts/swedish-verified-visitor-filters.mjs
+772,5cdd19f1cb42b51925316b68,rimbo-badhus,temperature,Rimbo badhus – Water temperature refreshed from the reviewed pool description,scripts/swedish-verified-visitor-filters.mjs
+773,6255a521250da6d3b126472b,stromstads-rehabbassang,temperature,Strömstads rehabbassäng – Water temperature refreshed from the reviewed pool description,scripts/swedish-verified-visitor-filters.mjs
+774,dc04f0d70753da2dab6c30c5,trampoolin-kungsholmstorg,temperature,Trampoolin Kungsholmstorg – Water temperature refreshed from the reviewed pool description,scripts/swedish-verified-visitor-filters.mjs
+775,ba100b46cbb0b624f7c96921,trampoolin-parkmollan,temperature,Trampoolin Parkmöllan – Water temperature refreshed from the reviewed pool description,scripts/swedish-verified-visitor-filters.mjs
+776,c056e72be49e5ff8b6e065cb,mariestads-badhus,temperature,Mariestads badhus – Water temperature refreshed from the reviewed pool description,scripts/swedish-verified-visitor-filters.mjs
+777,ce216f987b97489e1c900421,skonviks-varmbad,temperature,Skönviks varmbad – Water temperature refreshed from the reviewed pool description,scripts/swedish-verified-visitor-filters.mjs
+778,19171b1647392ad610b85e68,strandvagens-varmvattenbassang,temperature,Strandvägens varmvattenbassäng – Water temperature refreshed from the reviewed pool description,scripts/swedish-verified-visitor-filters.mjs
+779,0ff21d1d4b3d8528aaa4b4c4,akersberg-andrum-spa,temperature,Andrum Spa – Stiftsgården Åkersberg – Water temperature refreshed from the reviewed pool description,scripts/swedish-verified-visitor-filters.mjs
+780,b701459fa6c53f06f6126c5e,arvika-simhall,temperature,Arvika simhall – Water temperature refreshed from the reviewed pool description,scripts/swedish-verified-visitor-filters.mjs
+781,4f99513b7a1340287a843cad,naas-fabriker-badhuset,temperature,Badhuset – Nääs Fabriker – Water temperature refreshed from the reviewed pool description,scripts/swedish-verified-visitor-filters.mjs
+782,28cfb6f4a52f30992573e66a,hogberga-gard-havsspa,temperature,Högberga Gård Havs-SPA – Water temperature refreshed from the reviewed pool description,scripts/swedish-verified-visitor-filters.mjs
+783,0405ee62630a9e61620f7715,the-lodge-honulele-spa,temperature,Honulele Spa – The Lodge – Water temperature refreshed from the reviewed pool description,scripts/swedish-verified-visitor-filters.mjs
+784,f97b25895afa439d23a85d5a,larkans-familjebad,temperature,Lärkans familjebad – Water temperature refreshed from the reviewed pool description,scripts/swedish-verified-visitor-filters.mjs
+785,aa574d313a88325c0480638d,kiviks-hotell-spa,temperature,Kiviks Hotell Spa – Water temperature refreshed from the reviewed pool description,scripts/swedish-verified-visitor-filters.mjs
+786,c65c63fee65a50a208d07aa8,warmbadhuset-vastervik,temperature,Warmbadhuset – Water temperature refreshed from the reviewed pool description,scripts/swedish-verified-visitor-filters.mjs
+787,004b0b3489a8e2d473e13945,ornahallens-halsocenter,temperature,Örnahallens Hälsocenter – Water temperature refreshed from the reviewed pool description,scripts/swedish-verified-visitor-filters.mjs
+788,a0ef4a937a4278b6c23c1f40,jorns-badhus,admission,Jörns badhus – Separately labelled private rental costs per hour and person,data/admission-sources.json
+789,ea494f0d8a9ae1e4afc643d3,jorns-badhus,accessible,Jörns badhus – Partial adaptations certified by the municipality,scripts/swedish-verified-visitor-filters.mjs
+790,37b33a8d3e8514fab38e8e63,kallis-helsingborg,accessible,Kallis – Accessible changing rooms with a specific warning about reaching the water,data/accessibility-sources.json
+791,se:badhuset-vastra-ingelstad:sauna,badhuset-vastra-ingelstad,sauna,Badhuset Västra Ingelstad – Municipal indefinite sauna closure supersedes generic amenity listing,scripts/swedish-verified-visitor-filters.mjs
+792,b5beb27c611433c3524e4f03,arvika-simhall,cafe,Arvika simhall – Self-service café food and coffee,scripts/swedish-verified-visitor-filters.mjs
+793,c10032c23fe8af74e58c081e,solviken-gamleby,cafe,Solviken – Food and café at the pool,scripts/swedish-verified-visitor-filters.mjs
+794,b93a71490fa6d09d8e38aabb,solvikens-barnbassang,cafe,Solvikens barnbassäng – Kiosk on the beach at the children’s pool,scripts/swedish-verified-visitor-filters.mjs
+795,53a9584d8ba004dcd5bbd7cf,badholmarna-bovallstrand,cafe,Badholmarna i Bovallstrand – Kiosk in fine summer weather,scripts/swedish-verified-visitor-filters.mjs
+796,ffd7112d3141789699338aa4,badholmarna-bovallstrand,divingTower,Badholmarna i Bovallstrand – Diving tower on Badholmen’s west side,scripts/swedish-verified-visitor-filters.mjs
+797,dd4f50d82956c5882373f579,voco-stockholm-kista-spa,sauna,voco Stockholm – Kista Spa – Pool spa sauna,scripts/swedish-verified-visitor-filters.mjs
+798,e78b94056753e360501d7ef9,voco-stockholm-kista-spa,gym,voco Stockholm – Kista Spa – Gym access included in the spa visit,scripts/swedish-verified-visitor-filters.mjs
+799,35c9cc0f6a77f3cd1b4f8a34,stromstads-kallbadhus,sauna,Strömstads Kallbadhus – Winter sauna with summer pause,scripts/swedish-verified-visitor-filters.mjs
+800,592b243d1f64a3707dd06d93,kusthotellet-styrso-havskuren,cafe,Havskuren – Kusthotellet Styrsö – Restaurant accessible to day guests,scripts/swedish-verified-visitor-filters.mjs
+801,se:first-camp:companionAdmission,"arcusbadet, bjorknas-utebad, first-camp-molle-utebad, first-camp-orsa-utomhusbad, first-camp-sommarvik-utomhusbad, raa-vallar, rostanga-friluftsbad",visitor.companionAdmission,First Camp – First Camp pool companion admission policy for day visitors,scripts/swedish-verified-visitor-filters.mjs
+802,21589a17f2f4b00a9ca3dacc,frost-spa-hundfjallet,cafe,Frost Spa Hundfjället – Drinks and snacks served by the spa bar,scripts/swedish-verified-visitor-filters.mjs
+803,79ec83ad258587cfa7b6ab7c,brosarps-gastgifveri-spa,cafe,Brösarps Gästgifveri & SPA – Restaurant lunch in day-spa package,scripts/swedish-verified-visitor-filters.mjs
+804,9eb84617eb856b43e8363c2a,hotell-hogland-wellness,cafe,Hotell Högland Wellness – Vitan lunch in the wellness package,scripts/swedish-verified-visitor-filters.mjs
+805,581fcb4727d164ced3df1235,hotel-strana-ocean-spa,cafe,Strana Ocean Spa – Restaurant breakfast served in morning spa package,scripts/swedish-verified-visitor-filters.mjs
+806,061d1b768a5d3b84f7cc43f8,akeshovs-simhall,temperature,Åkeshovs simhall – Pool-specific water temperature verification and source URL,scripts/stockholm.mjs
+807,d94f7951fa6d1fc238fe9b5c,beckomberga-simhall,temperature,Beckomberga simhall – Pool-specific water temperature verification and source URL,scripts/stockholm.mjs
+808,da15165c5a580aa7023833f9,farsta-simhall,temperature,Farsta simhall – Pool-specific water temperature verification and source URL,scripts/stockholm.mjs
+809,6eb5703a46103d255611c32b,forsgrenska-badet,temperature,Forsgrénska badet – Pool-specific water temperature verification and source URL,scripts/stockholm.mjs
+810,c32ef3811a4866230b9cbe83,gih-badet,temperature,GIH-badet – Pool-specific water temperature verification and source URL,scripts/stockholm.mjs
+811,79705b0657fba6f07237532c,hogdalens-simhall,temperature,Högdalens simhall – Pool-specific water temperature verification and source URL,scripts/stockholm.mjs
+812,bf56cd1f4e41481976972b41,husbybadet,temperature,Husbybadet – Pool-specific water temperature verification and source URL,scripts/stockholm.mjs
+813,6d6b57ab8460bb9545a2c2c9,medley-abybadet,temperature,Åbybadet – Pool-specific water temperature verification and source URL,scripts/medley.mjs
+814,e3064749e10042b9e54f8ca0,medley-fjaras-simhall,temperature,Fjärås Simhall – Pool-specific water temperature verification and source URL,scripts/medley.mjs
+815,abac9617a8640a4465736f65,medley-harjagersbadet,temperature,Harjagersbadet – Pool-specific water temperature verification and source URL,scripts/medley.mjs
+816,63e8bc173ebb2ec4115604e6,medley-lidingo-simhall,temperature,Lidingö Simhall – Pool-specific water temperature verification and source URL,scripts/medley.mjs
+817,cc3e255bfa104739a8b2875e,medley-logarangsbadet-utomhusbad,temperature,Lögarängsbadet – Pool-specific water temperature verification and source URL,scripts/medley.mjs
+818,42462ea23f6fbed8f74bcebb,medley-norskogsbadet,temperature,Norskogsbadet – Pool-specific water temperature verification and source URL,scripts/medley.mjs
+819,89246893993124487c053612,medley-pingvinen,temperature,Pingvinen – Pool-specific water temperature verification and source URL,scripts/medley.mjs
+820,c1baa305dead4d6ee820e855,medley-ramdalens-sportcenter,temperature,Ramdalens Simhall – Pool-specific water temperature verification and source URL,scripts/medley.mjs
+821,a62bd8fdca146a008bf11e97,medley-safiren,temperature,Safiren – Pool-specific water temperature verification and source URL,scripts/medley.mjs
+822,97e4bcb07c22ce762ec0c5bd,medley-solna-simhall,temperature,Solna Simhall – Pool-specific water temperature verification and source URL,scripts/medley.mjs
+823,67caef65ecc552ada12ada33,medley-solskiftesbadet,temperature,Solskiftesbadet – Pool-specific water temperature verification and source URL,scripts/medley.mjs
+824,c04c090d2f9a61699a2a73a8,medley-tinnerbacksbadet,temperature,Tinnerbäcksbadet – Pool-specific water temperature verification and source URL,scripts/medley.mjs
+825,a6df08a691d17906cfc4ffaf,nalstabadet,temperature,Nälstabadet – Pool-specific water temperature verification and source URL,scripts/stockholm.mjs
+826,22a67f2d525a6c3efb2c2448,sandsborgsbadet,temperature,Sandsborgsbadet – Pool-specific water temperature verification and source URL,scripts/stockholm.mjs
+827,c0890e60c1c9352b73f10024,skarholmens-simhall,temperature,Skärholmens simhall – Pool-specific water temperature verification and source URL,scripts/stockholm.mjs
+828,421b5f3c4181bd49bc9d9259,tensta-simhall,temperature,Tensta simhall – Pool-specific water temperature verification and source URL,scripts/stockholm.mjs
+829,f0beb5e9c7aee8d3ade090ae,vastertorps-simhall,temperature,Västertorps simhall – Pool-specific water temperature verification and source URL,scripts/stockholm.mjs
+830,b102eafaa4b94bdaaa6dcc4f,allegria-spa-retreat,temperature,Allegria Spa & Retreat – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+831,5c76494b31575496ad323794,allehallen,temperature,Alléhallen – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+832,50b4e533cf6a019c4c90e252,almunge-simhall,temperature,Almunge simhall – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+833,a6378e784064ba74d9ee48e5,alvdalens-simhall,temperature,Älvdalens simhall – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+834,0ea8d3da36fb8f794cc7d8b1,arbra-simhall,temperature,Arbrå simhall – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+835,613a79948ee7892a88fd8fd2,borgholms-badhus,temperature,Borgholms Badhus – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+836,bf3d6a9bdd79534ad8d5b2b4,bromolla-simhall,temperature,Bromölla simhall – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+837,7131ffa45cc4f8448b298845,copperhill-level-spa,temperature,Copperhill Level Spa – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+838,ea8c1d6d9fbe142a153bfbf1,djuronaset,temperature,Djurönäset – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+839,c150c5fe6773921a07264afb,duva-pool-motion,temperature,Duva Pool & Motion – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+840,7d16201efebd753231b317b3,ekbacksbadet,temperature,Ekbacksbadet – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+841,7ed8f0885868f0a3b7441295,flens-simhall,temperature,Flens simhall – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+842,e5016217dd5ae1cbe7013eaa,freja-bad-gym,temperature,Freja Bad & Gym – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+843,605c5be3941dec17f7a5727f,grums-bad-och-sport,temperature,Grums bad och sport – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+844,afb89cc6484056a7d4a8e700,guldkroksbadet,temperature,Guldkroksbadet – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+845,6d00a61dc81433d29392e88a,halleviksbadet,temperature,Hälleviksbadet – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+846,9e86bab7dbd2212cdd1932ba,hallstavik-badhus,temperature,Hallstavik badhus – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+847,260a57bb9afe116437bf2933,harnosands-simhall,temperature,Härnösands Simhall – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+848,2bf6033d8eef0c5fde7090fa,huddingehallen,temperature,Huddingehallen – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+849,9bc5d09f63c56958e71644ed,jarpens-badhus,temperature,Järpens badhus – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+850,a44528824d9b72c24f6dcda5,kalls-badhus,temperature,Kalls badhus – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+851,cce7c7503552c7277433d6ac,kopings-bad-och-sport,temperature,Köpings Bad & Sport – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+852,b0de2e379ca9345be857626a,kosta-bad-och-camping,temperature,Kosta Bad & Camping – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+853,38189f0ea7bb3c1d2bebcc3d,kosta-boda-art-hotel-spa,temperature,Kosta Boda Art Hotel Spa – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+854,707842bc2000b22cd6d527e8,kristinehamn-arena,temperature,Kristinehamn Arena simhall – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+855,42ec72d5a84483821297b851,kronoskogsbadet,temperature,Kronoskogsbadet – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+856,ced2f640e0fb785ffa319343,kusthotellet-styrso-havskuren,temperature,Havskuren – Kusthotellet Styrsö – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+857,7476938a12021f619301075b,leksand-sommarland,temperature,Leksand Sommarland – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+858,9d1990a7207bb909fab6288a,leksandshallen,temperature,Leksandshallen – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+859,3d41e364b70ce281311a6157,lundbybadet-mjolby,temperature,Lundbybadet – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+860,b152a40b1223f2490aad80aa,lundbybadet-mjolby-utomhus,temperature,Lundbybadet – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+861,b7b790359fc7c987064a6f28,maryhill-estate-pool-club,temperature,Maryhill Estate – Pool Club & Spa – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+862,398ece2c80626ba1c6ccc2ae,metropoolen,temperature,Metropoolen – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+863,2648a7ace590e70849062a31,mora-simhall,temperature,Mora simhall – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+864,dd35a74e0664b3ac5b2a811a,norrahammar-sportcenter,temperature,Norrahammar Sportcenter – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+865,54792beaf06730a317db4107,orbaden-spa,temperature,Orbaden Spa & Resort – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+866,c1665670d268f19a95f0331b,orkelljunga-simhall,temperature,Örkelljunga simhall – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+867,ce79a5abacdd1670be3fd950,osterasbadet-utebadet,temperature,Österåsbadet – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+868,c0d151b80f16f768c5bed8cb,osterlenbadet,temperature,Österlenbadet – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+869,e66c9859ded52978ebc493fc,rosenlundsbadet,temperature,Rosenlundsbadet – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+870,cb97dffbad3a9d7278bbe2fa,sarohus-saro-kalla-spa,temperature,Särö Källa Spa – Säröhus – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+871,396c343194f7240e38df72d6,satra-brunn-spa,temperature,Sätra Brunn – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+872,57aeda7c6526198a4fb24ff9,solviken-gamleby,temperature,Solviken – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+873,598eff49336cd495989fd9cd,spangbergshallen-bad,temperature,Spångbergshallen Bad – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+874,216330503b9c63c5e75ca11a,sports-club-vallentuna,temperature,Sports Club Vallentuna – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+875,f9b0cbb2068f901e0a242b1c,steam-hotel-voltage-lounge,temperature,The Steam Hotel – Voltage Lounge Pool Club – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+876,57c882a79762db77e8b2f8e0,stora-bla-tanumstrand,temperature,Stora Blå – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+877,612cd503916e10016a603196,strandbadet-karlskoga,temperature,Strandbadet – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+878,596fbb73b8f01bd7eb7524e0,stromstads-badanstalt,temperature,Strömstads Badanstalt – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+879,5c2a2234256035c8c3cac8ee,sundbybergs-simhall,temperature,Sundbybergs simhall – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+880,58fa1d9c344def8526042452,sundstabadet-aktivitetsbassangen,temperature,Sundstabadet – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+881,e48ae1dd4c7007067340733f,the-winery-hotel-rooftop-pool,temperature,The Winery Hotel Rooftop Pool – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+882,a4ae29d3fa35aecc0564bb66,tjornbro-arena-pool,temperature,Tjörnbro Arena utepool – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+883,498c3bee9027ebf78a3be33d,toftabadet,temperature,Toftabadet – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+884,1f1cfeb8660f6b5abd74b776,vaggabadet,temperature,Väggabadet – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+885,504c00789288446ed8dfa2c9,varnamo-simhall,temperature,Värnamo simhall – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+886,e8062e12c10232695bc390ac,vattenkompaniet-goteborg,temperature,Vattenkompaniet – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+887,89f05037a0083eb3d7ecf5bb,ystad-arena-bad,temperature,Ystad Arena Bad – Rechecked the named pool water reading directly against the operator’s inventory,scripts/swedish-verified-visitor-filters.mjs
+888,e259bb8d3eff5d9f51d59fe5,torsbybadet,temperature,TorsbyBadet – Temperatures matched by name in municipal pool inventory table,scripts/swedish-verified-visitor-filters.mjs
+889,0678575beeaf7b2d11e3556c,sysslebacksbadet,temperature,Sysslebäcksbadet – Temperatures matched by name in municipal pool inventory table,scripts/swedish-verified-visitor-filters.mjs
+890,7a9a5c0877840e0153339322,medley-simstadion,temperature,Simstadion – Operator temperature range for four named seawater pools,scripts/medley.mjs
+891,3a9450e581cdc9c7faaa6313,arctic-camp-utebad,admission,Arctic Camp utebad – Free public pool admission,data/admission-sources.json
+892,34dbb158f1ed4b39e11c5f35,aronsbadet,admission,Aronsbadet – Free public pool admission,data/admission-sources.json
+893,496fda4931f1aae8d433c1fc,ranepoolen,admission,Rånepoolen – Free public pool admission,data/admission-sources.json
+894,ecf3e26503b22d9acfbc0efe,gamlegardsbadet,admission,Gamlegårdsbadet – Free public pool admission,data/admission-sources.json
+895,c646025dd7cc6d14a1a2c3fa,guldkroksbadet,admission,Guldkroksbadet – Free public pool admission with optional contribution,data/admission-sources.json
+896,e62a3f9e1cda2369d7f5f337,glommerstrask-utebad,admission,Glommersträsk utebad – Free public pool admission with optional contribution,data/admission-sources.json
+897,d1582df10ee138999c6023ac,himmelstalundsbadet,admission,Himmelstalundsbadet – Free public pool admission,data/admission-sources.json
+898,43f3fd8493e16836a5530799,inre-hamnens-bassangbad,admission,Inre hamnens bassängbad – Free public pool admission,data/admission-sources.json
+899,9c612c72fb085e423a243524,kapelluddens-utomhuspooler,admission,Borgholms Badhus – Free public pool admission,data/admission-sources.json
+900,7c9c39661d20518559ec0321,plasket-vansbro,admission,Plasket – Free public pool admission,data/admission-sources.json
+901,337701c6555f306f3287c2df,ostra-simhall-jokkmokk,admission,Östra simhall – Public annual pass omitted from Östra Simhall tariffs,data/admission-sources.json
+902,aeeafe1f79d04964351232dd,sikfors-utomhuspool,sauna,Destination Sikfors utomhuspool – Separate booking for the on-site sauna,scripts/swedish-verified-visitor-filters.mjs
+903,5ceaebaa682009627dbab3a4,sikfors-utomhuspool,hotTub,Destination Sikfors utomhuspool – Separate booking for the on-site jacuzzi,scripts/swedish-verified-visitor-filters.mjs
+904,2eb7bee618b56da9971a9255,overkalix-camping-utebad,sauna,Överkalix Camping utebad – Separate booking for the on-site sauna,scripts/swedish-verified-visitor-filters.mjs
+905,1a8f9d9d27eb74975b1de0a4,overkalix-camping-utebad,hotTub,Överkalix Camping utebad – Separate booking for the on-site jacuzzi,scripts/swedish-verified-visitor-filters.mjs
+906,18f6e93911630622b2b0b585,dafto-resort-poolomrade,sauna,Daftö Resorts poolområde – Separate booking for the on-site sauna,scripts/swedish-verified-visitor-filters.mjs
+907,b2ace2f21e615c31b09ff637,dafto-resort-poolomrade,hotTub,Daftö Resorts poolområde – Separate booking for the on-site jacuzzi,scripts/swedish-verified-visitor-filters.mjs
+908,f5d5c6cd153b95d7ff94f241,ramsele-tempererade-bad,hotTub,Ramsele tempererade bad – Operator confirms on-site tub,scripts/swedish-verified-visitor-filters.mjs
+909,75a0fe1afe44695b7e429d6c,sonjas-camping-pool,hotTub,Sonjas Campings pool – Operator confirms on-site tub,scripts/swedish-verified-visitor-filters.mjs
+910,113b83c90e04ead25fa99bc1,farna-herrgard-spa,hotTub,Färna Herrgård & Spa – Jacuzzi in spa suite closed for renovation,scripts/swedish-verified-visitor-filters.mjs
+911,9755a86c3955ba44563a9375,slite-strand-resort-pool,sauna,Poolen på Strandbaren – Slite Strand Resort – On-site sauna with operator-specific location or ticket condition,scripts/swedish-verified-visitor-filters.mjs
+912,922b221e8cb42b36b301ef12,kopings-bad-och-sport-utebad,sauna,Köpings Bad & Sport – On-site sauna with operator-specific location or ticket condition,scripts/swedish-verified-visitor-filters.mjs
+913,954546718be83d6805a87622,nossebrobadet-utebad,sauna,Nossebrobadet – On-site sauna with operator-specific location or ticket condition,scripts/swedish-verified-visitor-filters.mjs
+914,8c7d7316aa4c2c4b7b4c9bc6,vendelbadet-utomhus,sauna,Vendelbadet – On-site sauna with operator-specific location or ticket condition,scripts/swedish-verified-visitor-filters.mjs
+915,7742d59e7caae91c219f1ae1,stora-bla-tanumstrand-utomhus,sauna,Stora Blå – On-site sauna with operator-specific location or ticket condition,scripts/swedish-verified-visitor-filters.mjs
+916,f5df02f340d036757e65dafd,"alsens-badhus, follinge-badhus",admission,Alsens badhus – Municipal day ticket prices omitted from Alsen and Föllinge,data/admission-sources.json
+917,7366e3daf51847e683176b04,asenbadet-alvdalen,admission,Åsenbadet – Day ticket prices kept separate from season passes,data/admission-sources.json
+918,7ef424cbefcc4a2a9b4bc870,fredriksbergsbadet,admission,"Fredriksbergsbadet – Child and adult outdoor entry, including member exception",data/admission-sources.json
+919,0f95386dc324342cdfa02a20,aminne-bassang,admission,Åminne utomhusbassäng – Non-resident pool fees by day and week,data/admission-sources.json
+920,92fe5e84a9103cad622be45e,clarion-sea-u-takpool,admission,Clarion Hotel Sea U – Takpool – Hourly rooftop swimming charge for outside visitors,data/admission-sources.json
+921,f8bad67bab7019b7e3ef13df,blommenhof-skogens-ro,admission,"Skogens Ro – Blommenhof Hotell – Day spa price missing from structured admission prices, excluding Saturdays",data/admission-sources.json
+922,87c2b700737d80d2ad04f20a,hagerstensbadet,admission,Hägerstensbadet – Stockholm city confirms a no-charge swim,data/admission-sources.json
+923,4f6dbf774dbe0b21ffdd4ce9,nytorpsbadet,admission,Nytorpsbadet – Stockholm city confirms a no-charge swim,data/admission-sources.json
+924,19b9f8f3032d6d8197c33699,marieviksbadet,admission,Marieviksbadet – Stockholm city confirms a no-charge swim,data/admission-sources.json
+925,7d0d87f60a41eef822995137,skantzobadet,admission,Skantzöbadet – Age-specific day tickets and free infant entry,data/admission-sources.json
+926,a0dfce36de30fe80a62f8dca,kosta-bad-och-camping,admission,Kosta Bad & Camping – Public day and season fees with free entry for the youngest children,data/admission-sources.json
+927,65dea86512310e425ee29b13,nossebrobadet-utebad,admission,"Nossebrobadet – Outdoor pool day, ten-entry and annual tickets",data/admission-sources.json
+928,39fd0dc29a029d9f1eb4717e,kust-hotell-spa,admission,KUST Hotell & Spa – Day-specific adult tariff and discounted spa rates,data/admission-sources.json
+929,d3b8d7de20411eb6c2fe6241,naas-fabriker-badhuset,admission,Badhuset – Nääs Fabriker – Drop-in charges separated from hotel guest prices,data/admission-sources.json
+930,fd0a2b786599b1ac887508ed,landsort-norrhamn-bastu,admission,Stora bastun vid Norrhamn – Private sauna bookings for visitors with no overnight stay,data/admission-sources.json
+931,62face7454aee02daf23d4bc,linneabassangen-uppsala,admission,Linnéabassängen – Hourly pool rental and VAT with changing-room time included,data/admission-sources.json
+932,ea3144f4e8042e8e4b2e09f2,kvarnparksbadet,admission,Kvarnparksbadet – Non-member trial and guest ticket conditions,data/admission-sources.json
+933,7486b9646b6aeddad55e08a8,bosons-simbassang,admission,Bosöns simbassäng – Verified ticket amounts missing from structured admission prices,data/admission-sources.json
+934,d2204a5162b9e266188abd0b,djuronaset,admission,Djurönäset – Verified ticket amounts missing from structured admission prices,data/admission-sources.json
+935,69a70de80cf0f05778cdcbc6,copperhill-level-spa,admission,Copperhill Level Spa – Verified ticket amounts missing from structured admission prices,data/admission-sources.json
+936,7a4f060b2acdc359d73fa143,kaitumbadet,admission,Kaitumbadet – Verified ticket amounts missing from structured admission prices,data/admission-sources.json
+937,65c7325f0d77545f267646e0,ostbergsbadet,admission,Östbergsbadet – Verified ticket amounts missing from structured admission prices,data/admission-sources.json
+938,e16249ef8b3beda84b8536ba,skytteholm-nordic-spa,admission,Nordic Spa – Skytteholm – Verified ticket amounts missing from structured admission prices,data/admission-sources.json
+939,c65945a1dd37eed72c75d4ca,vana-spa-karlstad,admission,Vana Spa Karlstad – Verified ticket amounts missing from structured admission prices,data/admission-sources.json
+940,e9b7226de16e1f6e8a86ade8,vana-spa-skelleftea,admission,Vana Spa Skellefteå – Verified ticket amounts missing from structured admission prices,data/admission-sources.json
+941,f53bd6796f4236a6c2d0e963,vana-spa-snackviken,admission,Vana Spa Snäckviken – Verified ticket amounts missing from structured admission prices,data/admission-sources.json
+942,d85957669e46e74cb4543705,vana-spa-vasastan,admission,Vana Spa Vasastan – Verified ticket amounts missing from structured admission prices,data/admission-sources.json
+943,e9ccddea2143f17429f81f5d,welcome-spa-barkarby,admission,Welcome Spa – Verified ticket amounts missing from structured admission prices,data/admission-sources.json
+944,1a1b0670af47ad916c0f3357,yasuragi,admission,Yasuragi – Verified ticket amounts missing from structured admission prices,data/admission-sources.json
+945,8cfeef73a70790b6cedf1062,storhogna-pool,admission,Storhogna Bad & Bastu – Verified ticket amounts missing from structured admission prices,data/admission-sources.json
+946,ff1ac7c159f884a4e093391a,lejondals-slott-spa,admission,Lejondals Slott Spa – Verified ticket amounts missing from structured admission prices,data/admission-sources.json
+947,254cb2e0d29633b1f9d729c4,the-wellbox-linkoping,admission,The Wellbox – Verified ticket amounts missing from structured admission prices,data/admission-sources.json
+948,e6839fc64c3a4b6e746201fb,ellery-beach-house,admission,Ellery Beach House – Coco Beach Club – Verified ticket amounts missing from structured admission prices,data/admission-sources.json
+949,dabc6de76b5566ae0f167581,mossebergs-kurort-spa,admission,Mössebergs Kurort – Verified ticket amounts missing from structured admission prices,data/admission-sources.json
+950,7d7e46033668aec1bd837088,riverton-serenity-spa,admission,Serenity Spa – Hotel Riverton – Verified ticket amounts missing from structured admission prices,data/admission-sources.json
+951,480c71d6987349a2baa4c287,warmbadhuset-vastervik,admission,Warmbadhuset – Verified ticket amounts missing from structured admission prices,data/admission-sources.json
+952,3a2daecc7b9be24e5c06273a,haga-slott-spa,admission,Haga Slott Spa – Verified ticket amounts missing from structured admission prices,data/admission-sources.json
+953,82048287966236db415dfb7b,umelagun,admission,Umelagun – Individual outdoor swimming fees by age,data/admission-sources.json
+954,c766edd3caab186d4d1b8898,vallabadet,admission,Vallabadet – Season-specific indoor and outdoor admission,data/admission-sources.json
+955,68415f6142ad5d61ccb42fba,stora-bla-tanumstrand-utomhus,admission,Stora Blå – Summer outdoor entry distinct from discounted hotel rates,data/admission-sources.json
+956,7b7e07462855cba236b2e265,utebadet-kungalv,admission,Utebadet i Kungälv – Age-specific entry and accompanying person conditions,data/admission-sources.json
+957,e88629c89c0fbe7b1f7d43cc,stromsnasbadet,admission,Strömsnäsbadet – Single swimming visit fees separated from private hire and season passes,data/admission-sources.json
+958,43f70454bd3475386ae32541,solviken-gamleby,admission,Solviken – Pool entry and passes separate from sunbed rental,data/admission-sources.json
+959,cc25480361a94aee20c05895,sjovikens-badanlaggning-atran,admission,Sjövikens badanläggning – Day and seasonal passes separated from private evening rental,data/admission-sources.json
+960,f958007f6cbb751f3040f8f3,vadstena-klosterspa,admission,Vadstena KlosterSPA – Day spa starting price separate from accommodation and treatments,data/admission-sources.json
+961,42d868bd719d405e3ba3bdd9,vann-spa,admission,VANN Spa – Summer outdoor-only visitor price and capacity restriction,data/admission-sources.json
+962,437a8d934ed9fc56d3e90470,sannabadet,admission,"Sannabadet – Child age conditions, adult wristband charge and pensioner rate",data/admission-sources.json
+963,ad40d9594b0dbd03b723e641,stodehuset-utebad,accessible,Stödehuset – Documented accessible facilities and limits for outdoor pool visitors,data/accessibility-sources.json
+964,9b4dc630d2e6bab7b5461cb9,parkenbadet,accessible,Parkenbadet – Documented accessible facilities and limits for outdoor pool visitors,data/accessibility-sources.json
+965,d26c5608f7132d94f5b370c8,varbergs-kallbadhus,accessible,Kallbadhuset i Varberg – Ramp to pier and accessible toilet missing from accessibility filter,scripts/swedish-verified-visitor-filters.mjs
+966,041c6d7e06a886781e11be61,stodehuset-utebad,cafe,Stödehuset – Kiosk beside the outdoor pool uncredited in visitor filters,scripts/swedish-verified-visitor-filters.mjs
+967,03bc64b9573cfe2178a69e0d,mullsjo-simhall,accessible,Mullsjö simhall – Adapted entrance toilet missing from accessibility filter,scripts/swedish-verified-visitor-filters.mjs
+968,e6f0144ff978eaf2d4f98ad6,solviken-gamleby,dimensions,Solviken – Roofed leisure pool dimensions,scripts/swedish-verified-visitor-filters.mjs
+969,5916798083b414eb301d0a9f,osterasbadet-utebadet,dimensions,Österåsbadet – Summer terrace pool dimensions kept separate from the year-round warm pool,scripts/swedish-verified-visitor-filters.mjs
+970,8b5f448cdf52a6596081d1e4,bralandabadet,accessible,Brålandabadet – Measured wheelchair WC and pool steps without a person lift,data/accessibility-sources.json
+971,a2b87507d2b7c869efdb4118,lundbybadet-utomhus,accessible,Lundbybadet – Dated outdoor pool ramp and lift inventory separate from Lundby indoor swimming,data/accessibility-sources.json
+972,b1cdadcd1fe9a70b90ea9c64,asele-simhall,cafe,Åsele simhall – Cafeteria next to the swimming hall,scripts/swedish-verified-visitor-filters.mjs
+973,5eb307d9847e5fca21b70997,gyllene-hornet-pool,cafe,Gyllene Hornets pool – Limited pool bar with snacks,scripts/swedish-verified-visitor-filters.mjs
+974,d001b2be1888238fe45192ca,vallabadet,cafe,Vallabadet – On-site food kiosk,scripts/swedish-verified-visitor-filters.mjs
+975,387163c01aaeb36860a444a6,kockum-fritid-simhall,cafe,Kockum Fritid simhall – Lunch restaurant at Kockum Fritid,scripts/swedish-verified-visitor-filters.mjs
+976,6b3258eb225d008793e5c6c1,fagelbro-sateri,cafe,Fågelbro Säteri – Family day spa includes breakfast or lunch,scripts/swedish-verified-visitor-filters.mjs
+977,df0971f59ab964b0afe1b118,tanumstrand-spa-horisont,cafe,Stora Blå – Separate day spa lunch package,scripts/swedish-verified-visitor-filters.mjs
+978,8d9bc48addf2adb9baa4a13d,rodeby-utebad,cafe,Rödeby simhall – Café at the shared outdoor and indoor bath complex,scripts/swedish-verified-visitor-filters.mjs
+979,fc31538499820bd6599e29b5,gislebadet,visitor,Gislebadet – Lockers and padlock sales at the pool desk,scripts/swedish-verified-visitor-filters.mjs
+980,64131eb8e619f18b5262c67b,horsjobadet,visitor,Hörsjöbadet – Adult accompaniment for young and non-swimming children,scripts/swedish-verified-visitor-filters.mjs
+981,0d39ddb6457930d19bac6e4d,jarpens-badhus,visitor,Järpens badhus – Guardian requirement for non-swimming children and teenagers,scripts/swedish-verified-visitor-filters.mjs
+982,cda3a9d9c77654301900723b,kopings-bad-och-sport-utebad,visitor,Köpings Bad & Sport – Outdoor child limits per accompanying adult,scripts/swedish-verified-visitor-filters.mjs
+983,0d457a94432fa1a858f8dc3c,kristinehamn-arena,visitor,Kristinehamn Arena simhall – Bring a padlock or purchase one in reception,scripts/swedish-verified-visitor-filters.mjs
+984,9ec0182e7125abe086e4b1d8,ockelbo-simhall,visitor,Ockelbo simhall – Under-12s need adult supervision in the swimming hall,scripts/swedish-verified-visitor-filters.mjs
+985,b2e87df47d0a306ad9902b2f,sorredsbadet,visitor,Sörredsbadet – Locker and padlock arrangements,scripts/swedish-verified-visitor-filters.mjs
+986,cdbd54095bc149b8bacaf0ff,storhogna-pool,visitor,Storhogna Bad & Bastu – Guardian and time restrictions for children visiting the pool,scripts/swedish-verified-visitor-filters.mjs
+987,1e8c1f376f7876dd813ab113,storumans-simhall,visitor,Storumans simhall – Swimming requirements for unaccompanied visits,scripts/swedish-verified-visitor-filters.mjs
+988,b6d549da423c492c56dbcb82,storviksbadet,visitor,Storviksbadet – Swim proficiency and in-water supervision,scripts/swedish-verified-visitor-filters.mjs
+989,b3ca581fa3b963a0a9ee1b7b,toreboda-simhall,visitor,Töreboda simhall – Free borrowing of swim aids,scripts/swedish-verified-visitor-filters.mjs
+990,ccbf9d25fa629e20de4fa098,halledals-sport-och-simhall,visitor,Hälledals sport- och simhall – Age and breaststroke requirement for independent visits,scripts/swedish-verified-visitor-filters.mjs
+991,8077f4fe0320a68627859856,heby-arena,visitor,Heby Arena – Padlocks available at the ticket counter,scripts/swedish-verified-visitor-filters.mjs
+992,e22c594c61ce201d6461c487,asele-simhall,temperature,Åsele simhall – Pool-specific temperatures sourced from the operator inventory,scripts/swedish-verified-visitor-filters.mjs
+993,1b22114518b2b953b62ee006,astad-vingard-sinnenas-spa,temperature,Sinnenas Spa – Ästad Vingård – Pool-specific temperatures sourced from the operator inventory,scripts/swedish-verified-visitor-filters.mjs
+994,cda5dd26a50923bdf866c76b,bassangen-pa-hedens-by,temperature,Bassängen på Hedens by – Pool-specific temperatures sourced from the operator inventory,scripts/swedish-verified-visitor-filters.mjs
+995,e73f72b4b4828ea4d320f66f,dalecarlia-spa,temperature,Dalecarlia Hotel & Spa – Pool-specific temperatures sourced from the operator inventory,scripts/swedish-verified-visitor-filters.mjs
+996,89540a68003cc371f367e9e8,gimo-simhall,temperature,Gimo simhall – Pool-specific temperatures sourced from the operator inventory,scripts/swedish-verified-visitor-filters.mjs
+997,efbc0cc68bbbdd5514283739,haggardsbadet,temperature,Haggårdsbadet – Pool-specific temperatures sourced from the operator inventory,scripts/swedish-verified-visitor-filters.mjs
+998,6e290109d79fd802162b89a4,hoganas-sportcenter,temperature,Höganäs Sportcenter – Pool-specific temperatures sourced from the operator inventory,scripts/swedish-verified-visitor-filters.mjs
+999,f29b7b28e5a35c5c16f65b37,sjobo-simanlaggning,temperature,Sjöbo Simanläggning – Pool-specific temperatures sourced from the operator inventory,scripts/swedish-verified-visitor-filters.mjs
+1000,163e792c31339567db1a30be,tanumstrand-spa-horisont,temperature,Stora Blå – Pool-specific temperatures sourced from the operator inventory,scripts/swedish-verified-visitor-filters.mjs
+1001,796f5719500c700ed23a8e0c,toreboda-simhall,temperature,Töreboda simhall – Pool-specific temperatures sourced from the operator inventory,scripts/swedish-verified-visitor-filters.mjs
+1002,6fbc953e86552655ac309200,trosa-stadshotell-spa,temperature,Trosa Stadshotell & Spa – Pool-specific temperatures sourced from the operator inventory,scripts/swedish-verified-visitor-filters.mjs
+1003,a36918e6511b6b2e8aec269e,ansia-badpark,temperature,Ansia Badpark – Pool-specific temperatures sourced from the operator inventory,scripts/swedish-verified-visitor-filters.mjs
+1004,01609f622424d5b1b46505ca,midgardsbadet-outdoor,temperature,Midgårdsbadet – Distinguished typical summer temperatures from a guaranteed swimming minimum,scripts/registered-pool-details.mjs
+1005,9de4f86086922405bc8a545d,falsterbo-utomhuspool,temperature,Falsterbo utomhuspool – Replaced the unconditional water temperature with the operator’s approximate range,scripts/swedish-verified-visitor-filters.mjs
+1006,2c6fd8c2ece17ba8939cd922,stuguns-inomhusbad,temperature,Inomhusbadet i Stugun – Replaced the unconditional water temperature with the operator’s approximate range,scripts/swedish-verified-visitor-filters.mjs
+1007,3625e13e6e527f1bd720bfbc,varvets-bad-ellos,temperature,Varvets Bad & Lounge – Replaced the unconditional water temperature with the operator’s approximate range,scripts/swedish-verified-visitor-filters.mjs
+1008,440cede5012ec03fb2ebc267,first-camp-sommarvik-utomhusbad,temperature,First Camp Sommarvik utomhusbad – Replaced the unconditional water temperature with the operator’s approximate range,scripts/swedish-verified-visitor-filters.mjs
+1009,ae3a1847a2b01d084345852c,utebadet-kungalv,temperature,Utebadet i Kungälv – Replaced the unconditional water temperature with the operator’s approximate range,scripts/swedish-verified-visitor-filters.mjs
+1010,82e3cdae8b6a0af618d47ea9,larslunda-simhall,temperature,"Larslunda simhall – Match main, teaching and warm pools to their separate activity temperatures",scripts/swedish-verified-visitor-filters.mjs
+1011,b623284570b1ddf9f82e23dc,garden-spa-ronneby-brunn,temperature,Garden Spa Ronneby Brunn – Attribute the warm-water temperature to the pool separately from the hotter jacuzzi,scripts/swedish-verified-visitor-filters.mjs
+1012,5f581b5d4c2890f221975f17,alundabadet,temperature,Alundabadet – Show weather-dependent solar warming as a typical range instead of fixed limits,scripts/swedish-verified-visitor-filters.mjs
+1013,cfbb246fad49d641fe16d671,vattenhuset-bergshamra,temperature,Vattenhuset Bergshamra – Use the operator’s stated minimum for its listed Bergshamra pool,scripts/swedish-verified-visitor-filters.mjs
+1014,ba6a135087ee5ceeab400658,garden-spa-ronneby-brunn,admission,Garden Spa Ronneby Brunn – Day guests and children get their own tariffs at the January price change,data/admission-sources.json
+1015,a407d8f7fdf0b989669cc457,aktiv-skargard-uto-bastu-badtunna,admission,Aktiv Skärgård – bastu och badtunna på Utö – Keep sauna per-person and hot-tub group charges with duration and party size,data/admission-sources.json
+1016,248c34960a8856365db7f0ca,bastad-hotel-skansen-spa,admission,"Hotel Skansen Spa, Båstad – Recognize the renamed day-guest heading and reject the separate cold-bath fee",data/admission-sources.json
+1017,fcfb0b0886f96dbe16392e00,grand-hotel-nordic-spa,admission,Grand Hôtel Nordic Spa & Fitness – Preserve the ritual price and the separate treatment supplement,data/admission-sources.json
+1018,1bf3a5df6419bfd8db6b5852,grinda-kallvikens-bastu,admission,Källvikens bastu på Grinda – Keep Källviken’s group capacity and duration with the actual sauna rental,data/admission-sources.json
+1019,f8ab6aca8822b5f2de667c8b,brosarps-gastgifveri-spa,admission,Brösarps Gästgifveri & SPA – Display daily weekend spa slots independently from dining or breakfast packages,data/admission-sources.json
+1020,b4b17add37528cad534fc7f5,hotel-1622-spa,admission,Hotel 1622 Spa – Index the two separate spa-and-meal starting prices without treating them as standalone tickets,data/admission-sources.json
+1021,2bc9869522b0ee42da17df38,hotel-tylosand-spa,admission,Hotel Tylösand – The Spa – Keep morning spa admission with the advertised weekday hours,data/admission-sources.json
+1022,75423fc4b0bd225717eb77ba,varbergs-stadshotell-asia-spa,admission,Asia Spa – Varbergs Stadshotell – Keep the two weekday and holiday day-pass ranges with age exceptions,data/admission-sources.json
+1023,7163e11050313edbb59e3a99,badhuset-overkalix,admission,Badhuset i Överkalix – Retain explicit free admission when the municipal source intermittently fails,data/admission-sources.json
+1024,0bafcf4c45cd2fd2d4cc9755,idre-fjalls-utomhusbad,admission,Idre Fjälls utomhusbad – Preserve the minimum day-pass price and the free but bookable child tickets,data/admission-sources.json
+1025,598f734b69a2d7b0d80807f2,trampoolin-kungsholmstorg,admission,Trampoolin Kungsholmstorg – Separate the hourly group rental from the supplementary guest and cancellation charges,data/admission-sources.json
+1026,a65d70e3e0f041587880fadd,trampoolin-parkmollan,admission,Trampoolin Parkmöllan – Separate the hourly group rental from the supplementary guest and cancellation charges,data/admission-sources.json
+1027,c8789605b4528aa2ae32fe44,skutbergets-motionscentral-bastu,admission,Bastu på Skutbergets motionscentral – Index public sauna admission separately from the municipal café description,data/admission-sources.json
+1028,d175c7f14d04676b17f4e63f,season-spa-ekero,admission,Season Spa på Season Hotel – Classify the weekday senior rate with its 65+ and photo-ID conditions,data/admission-sources.json
+1029,8c64a41b454e49a052d5beef,orbaden-spa,admission,"Orbaden Spa & Resort – Restore standard weekday and weekend admission after currency and heading changes, including child hours",data/admission-sources.json
+1030,2df6d9ac4f59dfde3b4cee2c,sysslebacksbadet,admission,Sysslebäcksbadet – Read the dated short-lived day card tariff separately from renewals and stop after December,data/admission-sources.json
+1031,15af7c252cb69d0ad56a3a76,sankt-jorgen-park-spa,admission,Sankt Jörgen Park Spa & Pool Club – Keep the Day Bliss package starting price with the selected meal,data/admission-sources.json
+1032,282d9c75c2ede18632939382,tibro-varmbadhus,admission,Varmbadhuset i Tibro – Keep hourly group rental with the ten-person limit and both sides of the January rate change,data/admission-sources.json
+1033,c6a00b3a36b74409cfc043c3,hamnbadet-jubileumsparken,admission,Hamnbadet i Jubileumsparken – Scope the municipal free-entry statement to the harbour bath,data/admission-sources.json
+1034,a98bd5c97ee2a4a3c58b6ae2,hydrotrim-eskilstuna,admission,Hydrotrim – Keep DUORELAX’s two-person booking with its 90-minute duration,data/admission-sources.json
+1035,c720aa6da12319db49b8bc16,obie-spa-goteborg,admission,Obie Spa – Read the day spa’s own offer ID while keeping the from-price qualifier,data/admission-sources.json
+1036,fffe33fd91ebff78a920c981,marholmen-spa,admission,Marholmen Spa – Do not turn Marholmen’s package for two into a per-person price,data/admission-sources.json
+1037,a88be83fe4932a6bfee58dc6,selma-spa-sunne,admission,Selma Spa – Keep full-day spa package prices separate from half-day visits and treatments,data/admission-sources.json
+1038,4d2f86486137ec2301513e1a,"hagabadet-alvstranden, hagabadet-drottningtorget, hagabadet-haga",admission,"Hagabadet Älvstranden – Use the common PureSpa starting price only for named sites, excluding branch-only promotions",data/admission-sources.json
+1039,a2545b2f5493c134d66cdac7,jacyz-pachanga-pool-club,gym,Pachanga Pool Club – Jacy’z – Restore gym access for day-pass holders after the operator moved canonical metadata out of the head,scripts/swedish-verified-visitor-filters.mjs
+1040,e8941114f420bfebf1d7721d,jacyz-pachanga-pool-club,admission,Pachanga Pool Club – Jacy’z – Read the advertised starting price and both accompanied-child conditions from the live public pass,data/admission-sources.json
+1041,9cd526cfa1f792859e2799ba,ystad-saltsjobad,admission,"Ystad Saltsjöbad – Lido Club & Spa – Preserve five day-pass prices and their distinct pool hours, age and availability limits",data/admission-sources.json
+1042,515ca2deaedf5a0c25ef5a9a,marstrands-havshotell-kontrasternas-spa,admission,Kontrasternas Spa – Marstrands Havshotell – Index four separately named spa packages only when the operator also shows the SEK currency,data/admission-sources.json
+1043,653b4632f3b3851f0d0a2169,grinda-sea-lodge-bastu,cafe,Sea Lodge-bastun på Grinda – Name the Sea Lodge lunch and coffee service separately from other venues on Grinda,scripts/swedish-verified-visitor-filters.mjs
+1044,50c12ccf0c41131273f3125a,grinda-sea-lodge-bastu,gym,Sea Lodge-bastun på Grinda – Clearly separate paid outdoor gym access from the Sea Lodge sauna rental,scripts/swedish-verified-visitor-filters.mjs
+1045,c6e6074abac02b6d8705c958,lundsbrunn-nova-spa,admission,Nova Spa – Lundsbrunn Resort & Spa – Use the public spa FAQ rather than the cheaper conference-only offer,data/admission-sources.json
+1046,220b32368425582b715f7f6e,sunne-sommarland,admission,"Sunne Sommarland – Separate the advertised 2027 park season from municipal lap swimming and retain age, height and date limitations",data/admission-sources.json
+1047,f2e4d419f52eb79a483686cd,sannabadet,visitor,Sannabadet – Show cashless admission options for outdoor visitors,scripts/swedish-verified-visitor-filters.mjs
+1048,f60c494ecd69004d228a04d5,skogas-simhall,visitor,Skogås simhall – Clarify the availability of lap lanes during family swim hours,scripts/swedish-verified-visitor-filters.mjs
+1049,0b059a672e3a9dc5e376dccb,skogs-simhall,visitor,Skogs simhall – Direct visitors to the operator’s own notice channel when course or opening times change,scripts/swedish-verified-visitor-filters.mjs
+1050,5c6d988872171ae8a1c369f0,forshedabadet,visitor,Forshedabadet – Document the lane reserved for lap swimming during the outdoor season,scripts/swedish-verified-visitor-filters.mjs
+1051,09f5a752e584adef850e39e4,varnamobadet,visitor,Värnamobadet – Identify the two parking areas named by the outdoor swimming operator,scripts/swedish-verified-visitor-filters.mjs
+1052,8937c933b9aa1ad2d57ada2b,djupadalsbadet-utomhus,visitor,Djupadalsbadet – Explain chip wristbands for lockers and paid access zones,scripts/swedish-verified-visitor-filters.mjs
+1053,1966cb7de3b695412955636a,brahogsbadet-friluftsbad,admission,Bråhögsbadet – Separate outdoor adult and youth season fees from indoor and year-round tickets,data/admission-sources.json
+1054,9a57944a69dab2ec035606e1,brahogsbadet,temperature,Bråhögsbadet – Read both weekday and weekend ranges for the indoor teaching pool,scripts/swedish-verified-visitor-filters.mjs
+1055,c10c1616826495337f2f3975,brahogsbadet-friluftsbad,temperature,Bråhögsbadet – Qualify the outdoor lap pool’s weather-dependent heating instead of assuming exactly 26 degrees,scripts/swedish-verified-visitor-filters.mjs
+1056,8e2e9de9ec5179ba1074076a,brahogsbadet-friluftsbad,visitor,"Bråhögsbadet – Explain when the annual pass covers the outdoor pool, independently of indoor hours",scripts/swedish-verified-visitor-filters.mjs
+1057,d1cf138ba86d09f4944cb541,sodra-berget-vida-spa,admission,"VIDA Spa Wellness – Hotell Södra Berget – Day-spa fees by weekday, Saturday slot and holiday condition",data/admission-sources.json
+1058,2174a4632914e1b8ddce6b58,hogby-spa,admission,Högby Spa & Konferens – Bookable pool day pass with published starting price,data/admission-sources.json
+1059,253690064c089dc734bbf77f,ulricehamns-kallbadhus,admission,Ulricehamns Kallbadhus – Active swimming and sauna pass fees by purchase period including youth rate,data/admission-sources.json
+1060,628431df7109b20accdfa137,hogby-spa,babysim,Högby Spa & Konferens – Spa minimum age applies throughout the year,scripts/swedish-verified-visitor-filters.mjs
+1061,a9f7f3cbf8d737311c012545,ulricehamns-kallbadhus,cafe,Ulricehamns Kallbadhus – Seasonal drop-in refreshments in the cold bathhouse building,scripts/swedish-verified-visitor-filters.mjs
+1062,09a0dfc0c38def6761e180b3,hogberga-gard-havsspa,admission,Högberga Gård Havs-SPA – Updated day-spa breakfast offer includes a per-person price,data/admission-sources.json
+1063,e59b73499b69ea06740a0058,loka-brunn-vattensalongen,admission,"Loka Brunn – Vattensalongen – Pool admission in named weekday, weekend and family packages",data/admission-sources.json
+1064,24b52493a8168e137bdbdedf,orno-batvarvs-bastu,cafe,Ornö Båtvarvs bastu – Marina sauna and café in the same harbour,scripts/swedish-verified-visitor-filters.mjs
+1065,7b848fc5c60af6f453a1563a,radahallen,temperature,Rådahallen – Current year-round rehabilitation pool temperature with its municipal source,scripts/swedish-verified-visitor-filters.mjs
+1066,ba425d46bb7ae486223d98a7,akerbobadet,temperature,Åkerbobadet – Municipal measurement for the 12.5 m school-year pool,scripts/swedish-verified-visitor-filters.mjs
+1067,ee657bac62a4b6122c64747b,akerbobadet,visitor,Åkerbobadet – Municipal school-year opening season and week 36 reopening,scripts/swedish-verified-visitor-filters.mjs
+1068,52c469054a952ad3a2cae5b3,akerbobadet,admission,Åkerbobadet – Under-12 free entry restricted to the final Friday through May 2027,data/admission-sources.json
+1069,4951d107eda4fef09b2c4382,radahallen,babysim,Rådahallen – Municipal listing confirms infant swimming in the named sports hall,data/registered-venues.json
+1070,f6c7ac5056853dcf8749b53c,hagabadet-yttermalung,admission,"Hagabadet – Club-published summer day and season cards, including distinct family and individual prices",data/admission-sources.json
+1071,f21652b0dadf50d9a238293a,hogby-spa,facts,"Högby Spa & Konferens – Visitor, booking and operator links failed after the new site replaced WordPress",data/registered-venues.json
+1072,se:ulricehamns-kallbadhus:emailSource,ulricehamns-kallbadhus,emailSource,Ulricehamns Kallbadhus – Previous contact page returned 404 and the new site lost its published email,data/reviewed-emails.json
+1073,se:ekobadet-overtornea:temperaturePrecision,ekobadet-overtornea,temperaturePrecision,Ekobadet – Approximate water temperature was treated as an exact minimum,scripts/registered-pool-details.mjs
+1074,se:skogas-simhall:temperaturePrecision,skogas-simhall,temperaturePrecision,Skogås simhall – Approximate water temperature was treated as an exact minimum,scripts/registered-pool-details.mjs
+1075,se:hagadal-simhall:temperaturePrecision,hagadal-simhall,temperaturePrecision,Hagadal sim- och sporthall – Approximate water temperature was treated as an exact minimum,scripts/registered-pool-details.mjs
+1076,se:korpilombolo-utebad:temperaturePrecision,korpilombolo-utebad,temperaturePrecision,Korpilombolo utebad – Approximate water temperature was treated as an exact minimum,scripts/registered-pool-details.mjs
+1077,se:pontusbadet:temperaturePrecision,pontusbadet,temperaturePrecision,Pontusbadet – Approximate water temperature was treated as an exact minimum,scripts/registered-pool-details.mjs
+1078,se:klitterbadet:temperaturePrecision,klitterbadet,temperaturePrecision,Klitterbadet – Approximate water temperature was treated as an exact minimum,scripts/registered-pool-details.mjs
+1079,se:sjovikens-badanlaggning-atran:temperaturePrecision,sjovikens-badanlaggning-atran,temperaturePrecision,Sjövikens badanläggning – Approximate water temperature was treated as an exact minimum,scripts/registered-pool-details.mjs
+1080,se:vanningen:temperaturePrecision,vanningen,temperaturePrecision,Vanningen – Approximate water temperature was treated as an exact minimum,scripts/registered-pool-details.mjs
+1081,se:vattenlekpark-grodis:temperaturePrecision,vattenlekpark-grodis,temperaturePrecision,Vattenlekpark Grodis – Approximate water temperature was treated as an exact minimum,scripts/registered-pool-details.mjs
+1082,se:citadellbadet:temperaturePrecision,citadellbadet,temperaturePrecision,Citadellbadet – Approximate water temperature was treated as an exact minimum,scripts/registered-pool-details.mjs
+1083,se:iksu-spa:temperaturePrecision,iksu-spa,temperaturePrecision,IKSU spa – Approximate water temperature was treated as an exact minimum,scripts/registered-pool-details.mjs
+1084,se:nastegardsbadet:temperaturePrecision,nastegardsbadet,temperaturePrecision,Nästegårdsbadet – Approximate water temperature was treated as an exact minimum,scripts/registered-pool-details.mjs
+1085,se:arken-art-garden-spa:temperaturePrecision,arken-art-garden-spa,temperaturePrecision,Arken Art Garden Spa – Approximate water temperature was treated as an exact minimum,scripts/registered-pool-details.mjs
+1086,se:brosarps-gastgifveri-spa:temperaturePrecision,brosarps-gastgifveri-spa,temperaturePrecision,Brösarps Gästgifveri & SPA – Approximate water temperature was treated as an exact minimum,scripts/registered-pool-details.mjs
+1087,se:varbergs-stadshotell-asia-spa:temperaturePrecision,varbergs-stadshotell-asia-spa,temperaturePrecision,Asia Spa – Varbergs Stadshotell – Approximate water temperature was treated as an exact minimum,scripts/registered-pool-details.mjs
+1088,se-filters-akersberg-andrum-spa-babysim,akersberg-andrum-spa,babysim,Andrum Spa – Stiftsgården Åkersberg · Infants below the minimum age for the spa or pool,scripts/swedish-amenity-reviews.mjs
+1089,se-filters-allegria-spa-retreat-babysim,allegria-spa-retreat,babysim,Allegria Spa & Retreat · Infants below the minimum age for the spa or pool,scripts/swedish-amenity-reviews.mjs
+1090,se-filters-allehallen-babysim,allehallen,babysim,Alléhallen · babysim confirmed,scripts/swedish-amenity-reviews.mjs
+1091,se-filters-arcusbadet-relaxArea,arcusbadet,relaxArea,Arcusbadet · relaxArea confirmed,scripts/swedish-amenity-reviews.mjs
+1092,se-filters-ardalabadet-accessible,ardalabadet,accessible,Ardalabadet · accessible confirmed,scripts/swedish-amenity-reviews.mjs
+1093,se-filters-arena-moliden-simhall-relaxArea,arena-moliden-simhall,relaxArea,Simhall Arena Moliden · relaxArea confirmed,scripts/swedish-amenity-reviews.mjs
+1094,se-filters-badhotellet-tranas-spa-babysim,badhotellet-tranas-spa,babysim,Badhotellet Spa · Infants below the minimum age for the spa or pool,scripts/swedish-amenity-reviews.mjs
+1095,se-filters-balingebadet-classes,balingebadet,classes,Bälingebadet · classes confirmed,scripts/swedish-amenity-reviews.mjs
+1096,se-filters-brosarps-gastgifveri-spa-gym,brosarps-gastgifveri-spa,gym,Brösarps Gästgifveri & SPA · gym explicitly excluded,scripts/swedish-amenity-reviews.mjs
+1097,se-filters-cape-east-utomhuspool-babysim,cape-east-utomhuspool,babysim,Cape East utomhuspool · Infants below the minimum age for the spa or pool,scripts/swedish-amenity-reviews.mjs
+1098,se-filters-carlia-spa-club-lagoon-gym,carlia-spa-club-lagoon,gym,Spa Club Lagoon · gym confirmed,scripts/swedish-amenity-reviews.mjs
+1099,se-filters-dufweholms-herrgard-rosenbadet-babysim,dufweholms-herrgard-rosenbadet,babysim,Rosenbadet – Dufweholms Herrgård · Infants below the minimum age for the spa or pool,scripts/swedish-amenity-reviews.mjs
+1100,se-filters-elisefarm-spa-babysim,elisefarm-spa,babysim,Elisefarm Spa · Infants below the minimum age for the spa or pool,scripts/swedish-amenity-reviews.mjs
+1101,se-filters-emmaboda-simhall-relaxArea,emmaboda-simhall,relaxArea,Emmaboda bad- och träningscenter · relaxArea confirmed,scripts/swedish-amenity-reviews.mjs
+1102,se-filters-fagelbro-sateri-babysim,fagelbro-sateri,babysim,Fågelbro Säteri · Infants below the minimum age for the spa or pool,scripts/swedish-amenity-reviews.mjs
+1103,se-filters-forshallen-cafe,forshallen,cafe,Badhuset Forshallen · cafe confirmed,scripts/swedish-amenity-reviews.mjs
+1104,se-filters-gasthamnspoolen-ulvohamn-gym,gasthamnspoolen-ulvohamn,gym,Gästhamnspoolen · gym confirmed,scripts/swedish-amenity-reviews.mjs
+1105,se-filters-grand-hotel-nordic-spa-babysim,grand-hotel-nordic-spa,babysim,Grand Hôtel Nordic Spa & Fitness · Infants below the minimum age for the spa or pool,scripts/swedish-amenity-reviews.mjs
+1106,se-filters-grums-bad-och-sport-babysim,grums-bad-och-sport,babysim,Grums bad och sport · babysim confirmed,scripts/swedish-amenity-reviews.mjs
+1107,se-filters-gustavsvik-gym,gustavsvik,gym,Gustavsvik · gym confirmed,scripts/swedish-amenity-reviews.mjs
+1108,se-filters-haga-slott-spa-babysim,haga-slott-spa,babysim,Haga Slott Spa · Infants below the minimum age for the spa or pool,scripts/swedish-amenity-reviews.mjs
+1109,se-filters-hagabadet-alvstranden-babysim,hagabadet-alvstranden,babysim,Hagabadet Älvstranden · Infants below the minimum age for the spa or pool,scripts/swedish-amenity-reviews.mjs
+1110,se-filters-hagabadet-drottningtorget-babysim,hagabadet-drottningtorget,babysim,Hagabadet Drottningtorget · Infants below the minimum age for the spa or pool,scripts/swedish-amenity-reviews.mjs
+1111,se-filters-hagabadet-haga-babysim,hagabadet-haga,babysim,Hagabadet Haga · Infants below the minimum age for the spa or pool,scripts/swedish-amenity-reviews.mjs
+1112,se-filters-hagastrand-spa-babysim,hagastrand-spa,babysim,Hagastrand Spa · Infants below the minimum age for the spa or pool,scripts/swedish-amenity-reviews.mjs
+1113,se-filters-hassela-badpalatset-gym,hassela-badpalatset,gym,Badpalatset Hassela · gym confirmed,scripts/swedish-amenity-reviews.mjs
+1114,se-filters-hestraviken-riverside-spa-babysim,hestraviken-riverside-spa,babysim,Hestraviken Riverside Spa · Infants below the minimum age for the spa or pool,scripts/swedish-amenity-reviews.mjs
+1115,se-filters-hoganas-sportcenter-babysim,hoganas-sportcenter,babysim,Höganäs Sportcenter · babysim confirmed,scripts/swedish-amenity-reviews.mjs
+1116,se-filters-hogberga-gard-havsspa-gym,hogberga-gard-havsspa,gym,Högberga Gård Havs-SPA · gym confirmed,scripts/swedish-amenity-reviews.mjs
+1117,se-filters-hooks-herrgard-spa-babysim,hooks-herrgard-spa,babysim,Hooks Herrgård Spa · Infants below the minimum age for the spa or pool,scripts/swedish-amenity-reviews.mjs
+1118,se-filters-hotel-strana-ocean-spa-babysim,hotel-strana-ocean-spa,babysim,Strana Ocean Spa · Infants below the minimum age for the spa or pool,scripts/swedish-amenity-reviews.mjs
+1119,se-filters-hotell-hogland-wellness-babysim,hotell-hogland-wellness,babysim,Hotell Högland Wellness · Infants below the minimum age for the spa or pool,scripts/swedish-amenity-reviews.mjs
+1120,se-filters-hylliebadet-babysim,hylliebadet,babysim,Hylliebadet · babysim confirmed,scripts/swedish-amenity-reviews.mjs
+1121,se-filters-iksu-spa-babysim,iksu-spa,babysim,IKSU spa · Infants below the minimum age for the spa or pool,scripts/swedish-amenity-reviews.mjs
+1122,se-filters-kalix-sportcity-babysim,kalix-sportcity,babysim,Kalix SportCity · babysim confirmed,scripts/swedish-amenity-reviews.mjs
+1123,se-filters-kiviks-hotell-spa-babysim,kiviks-hotell-spa,babysim,Kiviks Hotell Spa · Infants below the minimum age for the spa or pool,scripts/swedish-amenity-reviews.mjs
+1124,se-filters-kosta-lodge-poolomrade-relaxArea,kosta-lodge-poolomrade,relaxArea,Kosta Lodge poolområde · relaxArea confirmed,scripts/swedish-amenity-reviews.mjs
+1125,se-filters-kust-hotell-spa-babysim,kust-hotell-spa,babysim,KUST Hotell & Spa · Infants below the minimum age for the spa or pool,scripts/swedish-amenity-reviews.mjs
+1126,se-filters-lejondals-slott-spa-babysim,lejondals-slott-spa,babysim,Lejondals Slott Spa · Infants below the minimum age for the spa or pool,scripts/swedish-amenity-reviews.mjs
+1127,se-filters-ljungby-simhall-divingTower,ljungby-simhall,divingTower,Ljungby simhall och äventyrsbad · divingTower confirmed,scripts/swedish-amenity-reviews.mjs
+1128,se-filters-marholmen-spa-babysim,marholmen-spa,babysim,Marholmen Spa · Infants below the minimum age for the spa or pool,scripts/swedish-amenity-reviews.mjs
+1129,se-filters-mariestads-badhus-cafe,mariestads-badhus,cafe,Mariestads badhus · cafe confirmed,scripts/swedish-amenity-reviews.mjs
+1130,se-filters-marstrands-havshotell-kontrasternas-spa-babysim,marstrands-havshotell-kontrasternas-spa,babysim,Kontrasternas Spa – Marstrands Havshotell · Infants below the minimum age for the spa or pool,scripts/swedish-amenity-reviews.mjs
+1131,se-filters-medley-myrsjo-badhus-divingTower,medley-myrsjo-badhus,divingTower,Myrsjö Badhus · divingTower explicitly excluded,scripts/swedish-amenity-reviews.mjs
+1132,se-filters-mora-simhall-gym,mora-simhall,gym,Mora simhall · gym confirmed,scripts/swedish-amenity-reviews.mjs
+1133,se-filters-naas-fabriker-badhuset-babysim,naas-fabriker-badhuset,babysim,Badhuset – Nääs Fabriker · Infants below the minimum age for the spa or pool,scripts/swedish-amenity-reviews.mjs
+1134,se-filters-norsjo-simhall-babysim,norsjo-simhall,babysim,Norsjö simhall · babysim confirmed,scripts/swedish-amenity-reviews.mjs
+1135,se-filters-nossebrobadet-gym,nossebrobadet,gym,Nossebrobadet · gym confirmed,scripts/swedish-amenity-reviews.mjs
+1136,se-filters-nossebrobadet-utebad-cafe,nossebrobadet-utebad,cafe,Nossebrobadets utebad · cafe confirmed,scripts/swedish-amenity-reviews.mjs
+1137,se-filters-nossebrobadet-utebad-gym,nossebrobadet-utebad,gym,Nossebrobadets utebad · gym confirmed,scripts/swedish-amenity-reviews.mjs
+1138,se-filters-obie-spa-goteborg-babysim,obie-spa-goteborg,babysim,Obie Spa · Infants below the minimum age for the spa or pool,scripts/swedish-amenity-reviews.mjs
+1139,se-filters-ojeby-simhall-divingTower,ojeby-simhall,divingTower,Öjeby simhall · divingTower confirmed,scripts/swedish-amenity-reviews.mjs
+1140,se-filters-orbaden-spa-gym,orbaden-spa,gym,Orbaden Spa & Resort · gym confirmed,scripts/swedish-amenity-reviews.mjs
+1141,se-filters-overkalix-camping-utebad-relaxArea,overkalix-camping-utebad,relaxArea,Överkalix Camping utebad · relaxArea confirmed,scripts/swedish-amenity-reviews.mjs
+1142,se-filters-oxievangsbadet-gym,oxievangsbadet,gym,Oxievångsbadet · gym confirmed,scripts/swedish-amenity-reviews.mjs
+1143,se-filters-satra-brunn-spa-classes,satra-brunn-spa,classes,Sätra Brunn · classes confirmed,scripts/swedish-amenity-reviews.mjs
+1144,se-filters-season-spa-ekero-babysim,season-spa-ekero,babysim,Season Spa på Season Hotel · Infants below the minimum age for the spa or pool,scripts/swedish-amenity-reviews.mjs
+1145,se-filters-skonhetsfabriken-the-treat-babysim,skonhetsfabriken-the-treat,babysim,Skönhetsfabriken – The Treat Spa · Infants below the minimum age for the spa or pool,scripts/swedish-amenity-reviews.mjs
+1146,se-filters-skonhetsfabriken-the-treat-gym,skonhetsfabriken-the-treat,gym,Skönhetsfabriken – The Treat Spa · gym confirmed,scripts/swedish-amenity-reviews.mjs
+1147,se-filters-skytteholm-nordic-spa-babysim,skytteholm-nordic-spa,babysim,Nordic Spa – Skytteholm · Infants below the minimum age for the spa or pool,scripts/swedish-amenity-reviews.mjs
+1148,se-filters-smadalaro-gard-spa-babysim,smadalaro-gard-spa,babysim,Smådalarö Gård Spa · Infants below the minimum age for the spa or pool,scripts/swedish-amenity-reviews.mjs
+1149,se-filters-sporthallens-simhall-hallstahammar-divingTower,sporthallens-simhall-hallstahammar,divingTower,Sporthallens simhall · divingTower confirmed,scripts/swedish-amenity-reviews.mjs
+1150,se-filters-steam-hotel-voltage-lounge-babysim,steam-hotel-voltage-lounge,babysim,The Steam Hotel – Voltage Lounge Pool Club · Infants below the minimum age for the spa or pool,scripts/swedish-amenity-reviews.mjs
+1151,se-filters-storumans-simhall-babysim,storumans-simhall,babysim,Storumans simhall · babysim confirmed,scripts/swedish-amenity-reviews.mjs
+1152,se-filters-strand-oland-the-treat-club-babysim,strand-oland-the-treat-club,babysim,The Treat Club & Garden – Strand Öland · Infants below the minimum age for the spa or pool,scripts/swedish-amenity-reviews.mjs
+1153,se-filters-tanumstrand-spa-horisont-babysim,tanumstrand-spa-horisont,babysim,Spa Horisont · Infants below the minimum age for the spa or pool,scripts/swedish-amenity-reviews.mjs
+1154,se-filters-the-lodge-honulele-spa-babysim,the-lodge-honulele-spa,babysim,Honulele Spa – The Lodge · Infants below the minimum age for the spa or pool,scripts/swedish-amenity-reviews.mjs
+1155,se-filters-the-winery-hotel-rooftop-pool-gym,the-winery-hotel-rooftop-pool,gym,The Winery Hotel Rooftop Pool · gym confirmed,scripts/swedish-amenity-reviews.mjs
+1156,se-filters-tibro-varmbadhus-classes,tibro-varmbadhus,classes,Varmbadhuset i Tibro · classes confirmed,scripts/swedish-amenity-reviews.mjs
+1157,se-filters-upper-house-spa-babysim,upper-house-spa,babysim,Upper House Spa · Infants below the minimum age for the spa or pool,scripts/swedish-amenity-reviews.mjs
+1158,se-filters-ursands-poolomrade-relaxArea,ursands-poolomrade,relaxArea,Ursands poolområde · relaxArea confirmed,scripts/swedish-amenity-reviews.mjs
+1159,se-filters-vadstena-klosterspa-babysim,vadstena-klosterspa,babysim,Vadstena KlosterSPA · Infants below the minimum age for the spa or pool,scripts/swedish-amenity-reviews.mjs
+1160,se-filters-vana-spa-karlstad-babysim,vana-spa-karlstad,babysim,Vana Spa Karlstad · Infants below the minimum age for the spa or pool,scripts/swedish-amenity-reviews.mjs
+1161,se-filters-vana-spa-vasastan-babysim,vana-spa-vasastan,babysim,Vana Spa Vasastan · Infants below the minimum age for the spa or pool,scripts/swedish-amenity-reviews.mjs
+1162,se-filters-vattnets-hus-kalmar-babysim,vattnets-hus-kalmar,babysim,Vattnets Hus Kalmar · babysim confirmed,scripts/swedish-amenity-reviews.mjs
+1163,se-filters-vattufjall-stoten-relaxArea,vattufjall-stoten,relaxArea,Vattufjäll Stöten · relaxArea confirmed,scripts/swedish-amenity-reviews.mjs
+1164,se-filters-villa-lovik-spa-babysim,villa-lovik-spa,babysim,Villa Lovik Spa · Infants below the minimum age for the spa or pool,scripts/swedish-amenity-reviews.mjs
+1165,se-filters-warmbadhuset-vastervik-babysim,warmbadhuset-vastervik,babysim,Warmbadhuset · Infants below the minimum age for the spa or pool,scripts/swedish-amenity-reviews.mjs
+1166,se-filters-willow-noory-spa-babysim,willow-noory-spa,babysim,Noory Spa & Pool Club – Willow Hotel · Infants below the minimum age for the spa or pool,scripts/swedish-amenity-reviews.mjs
+1167,hogby-spa-credited-photo,hogby-spa,photos,Högby’s image source now shows a different outdoor pool photograph,data/registered-venues.json
+1168,visitor-programme-source,web,classes.source,Classes tab lost the course provider link for a verified section without a daily timetable,src/views.ts

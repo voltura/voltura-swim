@@ -81,7 +81,7 @@ export const narvikPools = Object.entries(venues).map(([slug, venue]) => {
     const publicDefinition = clean(list.text()).includes("Fellesbad refererer til åpne badetider hvor alle aldersgrupper");
     const oneHour = slug === "ballangen" || clean(main.text()).includes("Badetiden er 1 time.");
     const unexpectedDateNotice = main.find("p, li, h2, h3, aside, [role=alert]").toArray().some(node =>
-      /\b(?:juleåpningstider|juleferien|romjula|romjulen|julaften|nyttårsaften|midlertidig stengt|avvikende åpningstider)\b/iu.test(clean($(node).text())));
+      /\b(?:juleåpningstider|juleferien|romjula|romjulen|julaften|nyttårsaften|midlertidig stengt|stengt inntil videre|avvikende åpningstider)\b/iu.test(clean($(node).text())));
     if (main.length !== 1 || main.find("h1").length !== 1 || clean(main.find("h1").text()) !== venue.name ||
         headings.length !== 1 || list.length !== 1 || !publicDefinition || !oneHour || unexpectedDateNotice ||
         rows.length !== venue.rows.length || rows.some((row, i) => row !== venue.rows[i])) {
