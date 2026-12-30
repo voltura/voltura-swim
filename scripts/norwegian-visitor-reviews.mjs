@@ -719,6 +719,15 @@ export const norwegianVisitorReviews = [
   },
   {
     sectionId: "no-moa-svommehall",
+    website: "https://moasvommehall.no/",
+    destination: ["Moa svømmehall","Ålesund kommune","1508","Moa svømmehall","Moavegen 11, 6018 Ålesund","indoor",false],
+    digest: "274acc8f990b662cabd09924fcd5ad0534aa067f78caeba24c5d258a1da57602",
+    url: "https://moasvommehall.no/fasiliteter/",
+    checkedAt: "2026-12-30T23:44:00.000Z",
+    amenities: { divingTower: "Stupebasseng: 1m, 3m og 5m. I tillegg har vi sviktbrett på 1m og 3m" },
+  },
+  {
+    sectionId: "no-moa-svommehall",
     destination: ["Moa svømmehall","Ålesund kommune","1508","Moa svømmehall","Moavegen 11, 6018 Ålesund","indoor",false],
     digest: "9d980cb1240b9048acdad2d04ec6b86ba6c2bf84736f1ba0901d7ffae9f3c821",
     url: "https://moasvommehall.no/",
