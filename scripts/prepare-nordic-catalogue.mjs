@@ -48,6 +48,7 @@ import { applyFunenVisitorFacts } from "./funen-visitor-facts.mjs";
 import { applyMariagerfjordVisitorFacts } from "./mariagerfjord-visitor-facts.mjs";
 import { fetchDrammenProgramme } from "./norwegian-drammen-hours.mjs";
 import { applyBakkenteigenVisitorFacts } from "./norwegian-bakkenteigen-access.mjs";
+import { parseFauskebadetHours } from "./norwegian-fauskebadet-hours.mjs";
 import { applyFauskebadetFacts, parseFauskebadetFacts } from "./norwegian-fauskebadet-facts.mjs";
 import { isBrowserFallbackError, norwegianBrowserSource } from "./norwegian-browser-source.mjs";
 import { fetchIcelandOfficialClosure } from "./iceland-official-closure-status.mjs";
@@ -651,8 +652,28 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     }
     try {
       if (fauskebadet) {
-        const facts = parseFauskebadetFacts(await fetchNordicSource(url, { fetchImpl }));
-        if (!applyFauskebadetFacts(section, source, facts)) continue;
+        // One verified page, two independent adjudications. A changed hours
+        // panel must not undo new facts, nor may a facts failure block hours.
+        const html = await priorPage(url) ?? await fetchNordicSource(url, { fetchImpl });
+        for (const kind of ["facts","hours"]) {
+          if (kind === "hours" && !route.fauskebadetHours) continue;
+          try {
+            const next = structuredClone(candidate.facilities[index]);
+            const pool = next.sections[0];
+            if (kind === "facts") {
+              if (!applyFauskebadetFacts(pool,source,parseFauskebadetFacts(html))) continue;
+            } else {
+              if (pool.sources.hours.checkedAt && !newerSource(source,pool.sources.hours)) continue;
+              Object.assign(pool,parseFauskebadetHours(html,source,facility.id),{sources:{...pool.sources,hours:source}});
+            }
+            validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[next]});
+            candidate.facilities[index]=next;
+            candidate.generatedAt=checkedAt;
+          } catch(error) {
+            report(facility.id+" "+kind+": "+sourceDiagnostic(error.message));
+          }
+        }
+        continue;
       } else if (frederiksberg) {
         const parsed = await tryNordicSource(sourceName, async () => {
           // Both audited section pairs share one official edition, fetched once per run.

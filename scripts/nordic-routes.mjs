@@ -17,6 +17,7 @@ import { norwegianAuditRenewal } from "./norwegian-audit-renewals.mjs";
 import { oppkokRoute } from "./oppkok-sauna-hours.mjs";
 import { norwegianPools } from "./norwegian-municipal-pool-hours.mjs";
 import { isBakkenteigenIdentity } from "./norwegian-bakkenteigen-access.mjs";
+import { fauskebadetPool } from "./norwegian-fauskebadet-hours.mjs";
 import { fauskebadetUrl, isFauskebadet } from "./norwegian-fauskebadet-facts.mjs";
 import { icelandOfficialClosures } from "./iceland-official-closure-status.mjs";
 import { icelandPools } from "./iceland-pool-hours-registry.mjs";
@@ -86,6 +87,7 @@ export function nordicRoute(market, facility, now, frederiksbergInScope) {
   if (finnish?.destination && !finnish.destination(facility, section) ||
       danish && facility.id === aarsId && !isAarsSuccessor(facility)) return { filtersOnly: true };
   const fauskebadet = isFauskebadet(market, facility, section);
+  const fauskebadetHours = fauskebadet && fauskebadetPool.due(now) && fauskebadetPool.matches(facility,section);
   const shared = reykjavik ? reykjavikHoursUrl : "";
   if (!fauskebadet && !shared && !finnishCity && !oulu && !kopavogur && !hafnarfjordur && !bergen && !stavanger && !aarhus && !oslo && !kai && !copenhagen && !odense && !mariehamn && !finstrom && !savoy && !norwegian && !drammen && !officialClosure && !iceland && !danish && !finnish && !frederiksberg) return { filtersOnly: true };
   const url = mariehamn ? mariebad : fauskebadet ? fauskebadetUrl : drammen ? drammen.url : officialClosure ? officialClosure.url : norwegian ? norwegian.url(facility.id) : iceland ? iceland.url : danish ? danish.url : finnish ? finnish.url : kai ? kaiHoursUrl : frederiksberg ? frederiksbergHoursUrl : shared || finnishCity || oulu || kopavogur || hafnarfjordur || aarhus || stavanger || section.website;
@@ -93,7 +95,7 @@ export function nordicRoute(market, facility, now, frederiksbergInScope) {
   const outdoorPool = market === "dk" && facility.id === "dk-gladsaxe-svoemmehal" && facility.municipalityCode === "159" &&
     facility.sections.find(pool => pool.id === gladsaxeOutdoorId && pool.environment === "outdoor" && pool.website === gladsaxeOutdoorUrl);
   const spa = (copenhagen || odense) && facility.sections.find(pool => pool.id === oebroSpaId && pool.website === oebroSpaUrl);
-  return { outdoorPool, spa, finnishCity, oulu, reykjavik, kopavogur, hafnarfjordur, bergen, stavanger, aarhus, frederiksberg, kai, copenhagen, odense, savoy, mariehamn, finstrom, drammen, norwegian, officialClosure, iceland, danish, finnish, fauskebadet, shared, url, supplementaryUrl };
+  return { outdoorPool, spa, finnishCity, oulu, reykjavik, kopavogur, hafnarfjordur, bergen, stavanger, aarhus, frederiksberg, kai, copenhagen, odense, savoy, mariehamn, finstrom, drammen, norwegian, officialClosure, iceland, danish, finnish, fauskebadet, fauskebadetHours, shared, url, supplementaryUrl };
 }
 
 export function planNordicSections(route, facility, plan) {
@@ -110,7 +112,10 @@ export function planNordicSections(route, facility, plan) {
   if (outdoorPool) plan(outdoorPool.id, "status", "gladsaxeOutdoor", gladsaxeOutdoorUrl);
   if (spa) plan(spa.id, "hours", "oebroSpa", oebroSpaUrl);
   if (route.norwegian?.statusOnly) return plan(section.id, "status", "norwegian", url, undefined, route.norwegian.through);
-  if (route.fauskebadet) return plan(section.id, "facts", "fauskebadet", url);
+  if (route.fauskebadet) {
+    if (route.fauskebadetHours) plan(section.id, "hours", "fauskebadet", url, undefined, fauskebadetPool.through);
+    return plan(section.id, "facts", "fauskebadet", url);
+  }
   if (route.officialClosure || route.savoy) return plan(section.id, "status", "closure", route.supplementaryUrl || url);
   if (route.frederiksberg || route.kai) {
     for (const pool of facility.sections) {
