@@ -6,7 +6,9 @@ const city = "https://mikkeli.fi";
 const base = city + "/kulttuuri-ja-vapaa-aika/liikunta-2/sisaliikunta/";
 const files = city + "/wp-content/uploads/2026/06/";
 const from = "2026-12-10";
-const to = "2027-01-06";
+// The linked timetables cover winter, not just the dated Christmas exceptions.
+// Re-review before Naisvuori changes its Saturday programme in April.
+const to = "2027-03-31";
 const norm = value => value.replace(/[–—]/gu, "-").replace(/\s+/gu, " ").trim();
 const rows = [
   {
@@ -18,6 +20,8 @@ const rows = [
     week: [[795,1230],[795,1230],[795,1230],[795,1230],[795,1230],[660,1080],[660,1080]],
     dates: { "12-14": [], "12-23": [], "12-24": [], "12-25": [], "12-26": [660,1080], "12-27": [660,1080],
       "12-28": [660,1230], "12-29": [660,1230], "12-30": [660,1230], "12-31": [660,960], "01-01": [660, 1080], "01-06": [660,1080] },
+    // Spring school break (ISO weeks 8–9, Mon–Thu) and Easter.
+    spring: [["02-22", "02-25", [720,1230]], ["03-01", "03-04", [720,1230]], ["03-26", "03-29", [660,1080]]],
     note: "Aamu-uinti tiistaisin ja torstaisin vain kausi- ja sarjakorteilla. Lipunmyynti päättyy tuntia ennen hallin sulkemista.",
   },
   {
@@ -37,6 +41,8 @@ const rows = [
     dates: { "12-21": [780,1200], "12-22": [780,1200], "12-23": [720,1020],
       "12-24": [], "12-25": [], "12-26": [], "12-27": [], "12-28": [780,1200], "12-29": [780,1200],
       "12-30": [780,1200], "12-31": [720,1020], "01-01": [], "01-02": [], "01-06": [] },
+    // ISO weeks 10–11, Mon–Fri. Sundays are already closed.
+    spring: [["03-08", "03-12", [870,1200]], ["03-15", "03-19", [870,1200]], ["03-26", "03-27", []], ["03-29", "03-29", []]],
     note: "Lauantain naistenuinti on erillinen vuoro ennen yleisöuintia. Aamu-uinnit eivät sisälly näihin vahvistettuihin aikoihin. Kassa sulkeutuu tuntia ennen hallin sulkemista.",
   },
 ];
@@ -72,16 +78,17 @@ export const mikkeliPools = rows.map(row => {
         ...(ordinary && { ticketSalesClosed: true }),
         note: "Lipunmyynti on päättynyt. Altaat ovat vielä auki." },
     ];
-    const exceptions = Object.entries(row.dates).flatMap(([m, value]) => {
-      const day = (m.startsWith("01") ? "2027-" : "2026-") + m;
-      if (value === null) return [{ from: day, to: day, unconfirmed: true }];
+    const calendar = [...Object.entries(row.dates).map(([m, value]) => [m, m, value]), ...row.spring];
+    const dated = m => (m.startsWith("12") ? "2026-" : "2027-") + m;
+    const exceptions = calendar.flatMap(([first, last, value]) => {
+      const period = { from: dated(first), to: dated(last) };
       // Entry exceptions mirror the seeded Christmas rows (ticket sales end
       // 60 min before close, pinned in signals): without them a refresh
       // overwrote the seeded entry rows with swim-only exceptions and the
       // proven last-entry times were lost (Rantakeidas, 2026-12-12). No
       // entry programme: ordinary entry stays encoded in the swim tail.
-      return [{ from: day, to: day, kind: "swim", intervals: swim(value) },
-        { from: day, to: day, kind: "entry",
+      return [{ ...period, kind: "swim", intervals: swim(value) },
+        { ...period, kind: "entry",
           intervals: value.length ? [{ start: value[0], end: value[1] - 60 }] : [] }];
     });
     const window = { validFrom: from, validTo: to, source, notes: [row.note] };

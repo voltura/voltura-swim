@@ -185,7 +185,7 @@ const visitorNotes={
     "32 m vannsklie med bremsebasseng, Wibit-barnesklie og hinderløype i lengdebassenget i helger og ferier. Dette er ikke en garanti om ledige baner. Boblebad 33 °C, plass til seks.",
     "Badstue i både herre- og damegarderoben. Operatøren oppgir HC-garderober og personheiser, men angir ikke heis ned i et bestemt basseng.",
     "Kafé og badebutikk. Hydrohex-gruppetimer må bestilles på forhånd; dette er ikke et krav for ordinært svømmebesøk.",
-    "Publiserte enkeltpriser: 170 kr fra 18 år, 105 kr for 3–17 år, 60 kr for barn under 3 år med badebleie inkludert. Familie (inntil to voksne og tre barn) 425 kr. Se operatørens prisliste.",
+    // The operator’s single-ticket rates are checked separately in admission.
   ],
   g:[
     "Innendørs skolebasseng på 12,5 m, dybde 0,90–3,90 m. Skolesvømming på dagtid er ikke åpent for publikum.",

@@ -83,15 +83,22 @@ function parse(html, source, venueId) {
   if (venueId !== id || source.url !== url) throw Error("Wrong Strandpark source");
   const $ = load(html);
   strandparkPage($);
+  $("s,del,strike").remove();
+  $("[style]").filter((_, el) =>
+    /display\s*:\s*none|visibility\s*:\s*hidden|line-through/iu.test($(el).attr("style") ?? "")).remove();
   $("br").replaceWith(" ");
   const heading = $("main h5").filter((_, node) => text($(node)) === "Praktiske oplysninger og priser");
   const rows = heading.nextUntil("h2");
   const parts = rows.map((_, el) => text($(el))).get();
+  const access = rows.last().children("li").map((_, el) => text($(el))).get();
+  const ages = "Alle fra 16 år er velkomne i wellnessområdet - Børn fra 5 år er velkomne i særlige familie-wellness-tidsrum";
   if (heading.length !== 1 || rows.toArray().map(n => n.tagName).join() !== "p,p,p,ul" ||
       !parts[0].startsWith("Åbningstider: Mandag kl. ") || !parts[1].startsWith("Tirsdag - søndag kl. ") ||
-      !parts[3].includes("adgang til pool og termisk område") ||
-      !parts[3].includes("Alle fra 16 år er velkomne i wellnessområdet") ||
-      !parts[3].includes("Børn fra 5 år er velkomne i særlige familie-wellness-tidsrum")) throw Error("Strandpark access changed");
+      !(isDeepStrictEqual(access, ["adgang til pool og termisk område", ages]) || isDeepStrictEqual(access, [
+        "Adgang inkluderer håndklæde, badekåbe og skabsleje, samt adgang til pool og termisk område",
+        "Behandlinger er ikke inkluderet i prisen men kan tilkøbes separat",
+        ages, "Mulighed for parkering ved hotellet mod ekstra gebyr",
+      ]))) throw Error("Strandpark access changed");
   const week = [interval(parts[0].slice("Åbningstider: Mandag kl. ".length)),
     ...Array.from({ length: 6 }, () => interval(parts[1].slice("Tirsdag - søndag kl. ".length)))];
   // The wellness block omits the year. On 12 Dec the hotel page one level
@@ -119,7 +126,7 @@ function parse(html, source, venueId) {
 }
 
 export const strandparkPool = {
-  id, url, parse,
+  id, url, parse, fields: ["admission"],
   extra({ facility, section, source }) {
     if (!matches(facility, section) || section.website !== url || section.spaSource !== url ||
         section.hours.length !== 1 || section.hours[0].kind !== "swim" || section.hours[0].label !== "Wellness" ||
@@ -129,9 +136,15 @@ export const strandparkPool = {
   },
   applyDetails(_facility, section, { admission }) {
     const prior = section.admission?.[0];
-    if (!section.admission?.length || (section.admission.length === 1 && prior.url === url &&
-        prior.scope === admission.scope && Date.parse(prior.checkedAt) <= Date.parse(admission.checkedAt) &&
-        !isDeepStrictEqual(prior, { ...admission, checkedAt: prior.checkedAt }))) section.admission = [admission];
+    if (section.admission?.length) {
+      // Only our single external-guest rate is refreshed. Keep independently
+      // edited terms and additional tickets. A changed rate applies at once.
+      if (section.admission.length !== 1 || prior.prices?.length !== 1 || !/^Fra [1-9]\d{1,3} kr\.$/u.test(prior.prices[0]) ||
+          !isDeepStrictEqual(prior, { ...admission, checkedAt: prior.checkedAt, prices: prior.prices })) return;
+      const elapsed = Date.parse(admission.checkedAt) - Date.parse(prior.checkedAt);
+      if (!(elapsed >= (prior.prices[0] === admission.prices[0] ? 12 * 60 * 60_000 : 0))) return;
+    }
+    section.admission = [admission];
   },
 };
 

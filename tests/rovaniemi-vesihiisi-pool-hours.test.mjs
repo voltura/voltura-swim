@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { availability, plannedSwimWindows } from "../src/availability.ts";
+import { availability, hoursFor, plannedSwimWindows } from "../src/availability.ts";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 import { vesihiisiId, vesihiisiUrl, vesihiisiEventUrl } from "../scripts/rovaniemi-vesihiisi-pool-hours.mjs";
 
@@ -67,6 +67,34 @@ test("Vesihiisi keeps the entire last checked record on incomplete, changed, or 
     { at: later, eventStatus: 404 },
     { at: new Date("2027-01-06T22:00:00Z") },
   ]) assert.deepEqual((await collect(good, change)).facilities[0], good.facilities[0]);
+});
+
+test("Vesihiisi keeps New Year and Epiphany hours alongside the ordinary week after the candle article expires", async () => {
+  const page = `<meta property="og:url" content="${vesihiisiUrl}">` + hoursPage.split("\n")
+    .filter(line => !/Jouluaaton|2[4-7]\.12/u.test(line)).join("\n") + "</div>";
+  const at = new Date("2026-12-30T12:00:00Z");
+  const calls = [];
+  const good = await refreshNordicCatalogue(await seed(), {now:at, report(){}, fetchImpl:async url => {
+    calls.push(url);
+    return new Response(page);
+  }});
+  assert.ok(calls.includes(vesihiisiUrl));
+  assert.ok(!calls.includes(vesihiisiEventUrl));
+  const section = good.facilities[0].sections[0];
+  const windows = date => hoursFor(section, section.hours[0], date, "fi");
+  assert.deepEqual(windows("2026-12-31"), [{start:480,end:900}]);
+  assert.deepEqual(windows("2027-01-01"), []);
+  assert.deepEqual(windows("2027-01-06"), [{start:600,end:990}]);
+  assert.deepEqual(windows("2027-01-07"), [{start:390,end:1170}]);
+  assert.deepEqual(windows("2027-01-10"), [{start:660,end:990}]);
+  const ordinary = page.split("\n").filter(line => !/31\.12|\.1\.2027/u.test(line)).join("\n");
+  const conflict = await collect(good, {at:new Date("2026-12-31T12:00:00Z"), regular:ordinary});
+  assert.deepEqual(conflict.facilities[0].sections[0].sources.hours, section.sources.hours);
+  const later = await collect(good, {at:new Date("2027-01-07T08:00:00Z"), regular:ordinary, eventStatus:404});
+  const updated = later.facilities[0].sections[0];
+  assert.deepEqual(updated.exceptions, []);
+  assert.deepEqual(updated.hours[0].week, section.hours[0].week);
+  assert.equal(updated.hours[0].validFrom, "2027-01-07");
 });
 
 test("Finnish browser fallback only handles the reviewed URLs and failure modes", async () => {

@@ -1,3 +1,4 @@
+import { holbaekPage, needsDanishAdmission2026, recordDanishAdmission2026 } from "./danish-admission-pages.mjs";
 import { createHash } from "node:crypto";
 import { isDeepStrictEqual as same } from "node:util";
 import { load } from "cheerio";
@@ -37,7 +38,7 @@ async function fetchExact(url,mime,fetchImpl) {
     if (dest.href!==url) fail("source redirected");
     return fetchImpl(dest.href,options);
   });
-  if (x.status!==200 || x.url!==url || (x.headers.get("content-type")??"").split(";")[0].trim().toLowerCase()!==mime) {
+  if (x.status!==200 || x.url!==url || x.redirected || x.headers.has("refresh") || (x.headers.get("content-type")??"").split(";")[0].trim().toLowerCase()!==mime) {
     await x.body?.cancel(); fail("unexpected official source or response type");
   }
   return readSourceResponse(x,mime==="text/html"?"text":"bytes");
@@ -68,7 +69,68 @@ const ordinaryLabel="Offentlig svømning", holidayLabel="Juleferie – annoncere
 const period=(validFrom,validTo)=>({validFrom,validTo});
 const unknownWeek=()=>Array(7).fill(null);
 const group=(kind,label,source,range,week,notes)=>({kind,label,source,...range,week,notes,...(kind==="swim"?{facilityOnly:true}:{})});
+
+// The November calendar showed building times. The centre has since
+// published a swimming-specific poster with a half-hour pool call.
+const winterReview = Date.parse("2026-12-30T14:04:15.585Z");
+const winterEnd = "2027-01-31";
+const holidayPoster = "https://holbaeksportsby.dk/wp-content/uploads/2026/12/Aabningstider-jul-nytaar-2026.png";
+const holidayProof = "58cf84c5a8f4c5bb5095b5b0883d695a02f19ded56d8261c1bef765cfe8c57d6";
+const lastAdmission = "Sidste indgang én time før lukketid.";
+const poolCall = "Opkald fra bassinerne 30 minutter før lukketid.";
+
+export function holbaekWinterProgramme(source) {
+  const holiday = timezone.format(new Date(source.checkedAt)) <= holidayEnd;
+  const ordinary = period("2027-01-04", winterEnd);
+  const hours = [
+    group("swim", ordinaryLabel, source, ordinary, ordinaryEnd.map((end, i) => [slot(ordinaryStart[i], end - 30)]), [poolCall]),
+    group("entry", accessLabel, source, ordinary, ordinaryEnd.map((end, i) => [slot(ordinaryStart[i], end - 60)]),
+      ["Sidste indgang én time før ordinær lukketid. På hverdage kl. 06–08 sælges engangsbillet med MobilePay hos livredderen; receptionen er endnu ikke åben."]),
+  ];
+  if (holiday) {
+    // One dated Wednesday-to-Sunday period. Monday and Tuesday are
+    // outside the valid range. Keep morning swimming as a separate slot.
+    const dated = period("2026-12-30", holidayEnd);
+    const week = early => [null, null, rows([[360, 480], [480, 1140 - early]]),
+      [slot(480, 720 - early)], [slot(600, 960 - early)], [slot(480, 960 - early)], [slot(480, 960 - early)]];
+    hours.push(group("swim", holidayLabel, source, dated, week(30), [poolCall]),
+      group("entry", accessLabel, source, dated, week(60), [lastAdmission]));
+  }
+  return { hours, exceptions: [], hoursSupplement: { ...source, url: calendarPage } };
+}
+
+async function checkHolbaekWinter(day, fetchImpl) {
+  const html = await fetchExact(hol.url, "text/html", fetchImpl);
+  const { $ } = holbaekPage(html, hol.url);
+  const link = $("main a").filter((_, el) => norm($(el).text()) === "FERIE & HELLIGDAGE");
+  if (link.length !== 1 || link.attr("href") !== calendarPage)
+    fail("swimming hours or admission cutoffs changed");
+  const calendar = await fetchExact(calendarPage, "text/html", fetchImpl);
+  const { $: page, article: index } = holbaekPage(calendar, calendarPage, true);
+  const poster = page('main img[src="' + holidayPoster + '"]');
+  const currentHoliday = day <= holidayEnd;
+  // Removing the expired holiday banner after 3 January is harmless.
+  // Never ignore a replacement notice, another timetable or a hidden image.
+  const heading = "ændrede åbningstider mellem jul og nytår ";
+  if (index.canonical !== calendarPage || index.title !== sources.index[1] ||
+      !same(index.headings, ["Åbningstider"]) || page("main picture, main iframe").length ||
+      hash(index.text.replace(/^ændrede åbningstider mellem jul og nytår /u, "")) !==
+        "5f950fa35ec2de0f0b5793f4ae6bd288bb8b3f74a13303f53f70160dbb975c47" ||
+      page("main img").length !== 1 + poster.length || page('main img[src="' + calendarImage + '"]').length !== 1 ||
+      currentHoliday && (!index.text.startsWith(heading) || poster.length !== 1)) fail("calendar index changed");
+  if (currentHoliday) {
+    const hidden = "[hidden],[inert],[aria-hidden=true i]";
+    if (poster.attr("alt") !== "Åbningstider jul & nytår" || poster.closest(hidden).length ||
+        poster.parents().addBack().toArray().some(el => /display\s*:\s*none|visibility\s*:\s*hidden/iu.test(el.attribs.style)) ||
+        hash(poster.attr("srcset") ?? "") !== "1167b1e28fe0c52bb9096fd4342ec2b9f787da724b5a281acc55a48e1a1c423f")
+      fail("Christmas poster changed");
+    await checkBytes(holidayPoster, "image/png", holidayProof, fetchImpl);
+  }
+}
+
+
 function times(v,source) {
+  if(v===hol && Date.parse(source.checkedAt)>=winterReview) return holbaekWinterProgramme(source);
   if(v===spa)return {
     hours:[
       group("swim","Spa",source,period(from,spaEnd),
@@ -129,10 +191,6 @@ function verifyOwnership(v,section,source) {
     !same(previous.hoursSupplement,section.sources.hoursSupplement)) fail("independent hours, proof, or dated closure");
 }
 const factAt="2026-12-11T11:13:00.000Z";
-const priceNotes={
-  hol:["Voksen 18–64 år: 57 DKK på hverdage; 72 DKK i weekender og på helligdage.","Barn 3–17 år: 47 DKK på hverdage; 57 DKK i weekender og på helligdage."],
-  spa:["Ikke-overnattende gæster: 350 DKK pr. person for tre timer."],
-};
 function facts(v,s,checkedAt,{place,prices}) {
   if (Date.parse(checkedAt)<Date.parse(factAt)) return;
   const isHol=v===hol, url=isHol?hol.url:spaGallery, source={url,checkedAt:factAt};
@@ -162,25 +220,33 @@ function facts(v,s,checkedAt,{place,prices}) {
       s.sources.visit=source;
     }
   }
-  if(prices&&!s.admission?.length)s.admission=[{
-    title:isHol?"Entré til svømmecentret":"Griffen – dagsbesøg i spaen",scope:isHol?"Offentlig svømning":"Bestilt spaadgang uden overnatning",
-    url:isHol?holPrice:spa.directory,checkedAt:factAt,prices:isHol?priceNotes.hol:priceNotes.spa,
-    terms:isHol?["Armbånd kræver 50 DKK i depositum pr. person; beløbet refunderes ved returnering af armbåndet."]:
-      ["16 år eller ældre. Bestil en spatid direkte hos hotellet. Tiden gælder fra ankomst; spaadgang og behandlinger bestilles separat."],
+  if (prices && isHol) recordDanishAdmission2026(s, checkedAt);
+  if (prices && !isHol && !s.admission?.length) s.admission=[{
+    title:"Griffen – dagsbesøg i spaen",scope:"Bestilt spaadgang uden overnatning",
+    url:spa.directory,checkedAt:factAt,prices:["Ikke-overnattende gæster: 350 DKK pr. person for tre timer."],
+    terms:["16 år eller ældre. Bestil en spatid direkte hos hotellet. Tiden gælder fra ankomst; spaadgang og behandlinger bestilles separat."],
   }];
 }
-export const holbaekGriffenPools=[hol,spa].map(v=>({id:v.id,url:v.url,async collect(context) {
+export const holbaekGriffenPools=[hol,spa].map(v=>({id:v.id,url:v.url,
+  ...(v===hol && {through:winterEnd, extraUrl:calendarPage}),
+  async collect(context) {
   const {facility,section,source,fetchImpl}=context, stamp=Date.parse(source.checkedAt);
   const day=Number.isFinite(stamp)?timezone.format(stamp):"";
-  if(!identity(v,facility,section)||source.url!==v.url||day<from||day>(v===hol?holidayEnd:spaEnd)) fail("venue identity or calendar edition changed");
+  if(!identity(v,facility,section)||source.url!==v.url||day<from||day>(v===hol?winterEnd:spaEnd)) fail("venue identity or calendar edition changed");
   verifyOwnership(v,section,source);
-  if(v===hol){
+  if(v===hol && stamp>=winterReview){
+    await checkHolbaekWinter(day,fetchImpl);
+    const links=section.visit?.links ?? [];
+    const old=links.find(link=>link.title==="Offentlige bassin- og saunatider" &&
+      link.url==="https://holbaeksportsby.dk/bassin-og-saunatider/");
+    if (old && !links.some(link=>link.url===calendarPage)) Object.assign(old,{title:"Åbningstider – Sportsbyen",url:calendarPage});
+  } else if(v===hol){
     await Promise.all([checkHTML(sources.hol,fetchImpl,[holPrice]),checkHTML(sources.index,fetchImpl,[calendarPdf,calendarImage]),
       checkBytes(calendarPdf,"application/pdf","155964bb17e687372b8eb30fbbd8dba6970083278760ac027cbd2e39cde66913",fetchImpl),
       checkBytes(calendarImage,"image/png","3deaa23766407b7db153f2dfdda40d9bfaec9268ffab11c21875d35915b4f835",fetchImpl)]);
-    const prices=await Promise.allSettled([checkBytes(holPrice,"image/jpeg","563c43443d5606f2075b280f53dca9b7bcc187289cf4ffaf1d80532a0bcafaf3",fetchImpl),
+    const prices=needsDanishAdmission2026(section,source.checkedAt) && await Promise.allSettled([checkBytes(holPrice,"image/jpeg","563c43443d5606f2075b280f53dca9b7bcc187289cf4ffaf1d80532a0bcafaf3",fetchImpl),
       checkHTML(sources.holTerms,fetchImpl)]);
-    facts(v,section,source.checkedAt,{place:true,prices:prices.every(p=>p.status==="fulfilled")});
+    facts(v,section,source.checkedAt,{place:true,prices:prices && prices.every(p=>p.status==="fulfilled")});
   } else {
     await checkHTML(sources.spa,fetchImpl);
     const [experience,price]=await Promise.allSettled([checkHTML(sources.spaGallery,fetchImpl),checkHTML(sources.spaPrices,fetchImpl)]);

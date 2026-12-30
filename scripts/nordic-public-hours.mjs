@@ -203,14 +203,25 @@ export const aarhusHoursUrl = id => Object.hasOwn(aarhusSlugs, id)
 
 export function parseAarhusPool(html, source, id) {
   const $ = load(html);
+  const today = dateIn(source, "Europe/Copenhagen");
+  const revised = today >= "2026-12-30";
+  const stadium = id === "dk-aarhus-svoemmestadion";
+  if (revised) {
+    const canonical = $("head link[rel~=canonical i]");
+    if (!aarhusHoursUrl(id) || source.url !== aarhusHoursUrl(id) || canonical.length !== 1 ||
+        canonical.attr("href") !== source.url || $("main").length !== 1) throw new Error("Unrecognised Aarhus venue");
+    $("script,style,template,[hidden],[aria-hidden=true i],[style*='display:none' i],[style*='display: none' i]").remove();
+  }
   $("br").replaceWith("\n");
   const main = $("main");
   const headings = label => main.find("h2,h3,h4").filter((_, node) => text($(node).text()) === label);
   const title = id === "dk-aarhus-svoemmestadion" ? "Normale åbningstider" : "Åbningstider";
   const regular = headings(title).filter((_, node) => /^Mandag/iu.test(text($(node).next("p").text())));
-  const today = dateIn(source, "Europe/Copenhagen");
-  const startDate = "2026-12-07";
-  const endDate = "2027-01-03";
+  // Christmas dates are a separate layer over the weekly schedule. After
+  // 3 January the city can retire that list without retiring ordinary hours.
+  const christmasEnd = "2027-01-03";
+  const endDate = revised ? "2027-01-31" : christmasEnd;
+  let startDate = today > christmasEnd ? "2027-01-04" : revised && stadium ? "2026-12-22" : "2026-12-07";
   if (regular.length !== 1 || today < startDate || today > endDate) {
     throw new Error("Missing reviewed Aarhus winter edition");
   }
@@ -251,8 +262,11 @@ export function parseAarhusPool(html, source, id) {
     ];
     return [{ start, end: close, ...(restricted ? { restricted, note } : {}) }];
   });
-  const holidayList = headings("Juleåbningstider").first().next("ul").children("li");
-  if (holidayList.length < 5) throw new Error("Aarhus Christmas timetable is missing");
+  const christmas = headings("Juleåbningstider");
+  const holidayList = christmas.first().next("ul").children("li");
+  if (christmas.length > 1 || ((christmas.length || today <= christmasEnd) && holidayList.length < 5)) {
+    throw new Error("Aarhus Christmas timetable is missing");
+  }
   const holidayDays = new Map();
   for (const node of holidayList.toArray()) {
     const line = text($(node).text());
@@ -263,24 +277,59 @@ export function parseAarhusPool(html, source, id) {
     const dates = /[-–]/u.test(days) && values.length === 2
       ? Array.from({ length: values[1] - values[0] + 1 }, (_, i) => values[0] + i) : values;
     const slots = /^LUKKET$/iu.test(raw) ? [] : intervals(raw, true);
-    if (!slots.length && !/^LUKKET$/iu.test(raw)) throw new Error("Missing Aarhus holiday times");
+    const remaining = slots.reduce((acc, slot) => acc.replace(slot.all, ""), raw);
+    if (!dates.length || (!slots.length ? !/^LUKKET$/iu.test(raw) : remaining.replace(/kl\.|voksensvømning|\+|\s/gu, ""))) {
+      throw new Error("Missing Aarhus holiday times");
+    }
     for (const date of dates) {
       const key = (month === "januar" ? "2027-01-" : "2026-12-") + String(date).padStart(2, "0");
-      if (holidayDays.has(key) || key < "2026-12-21" || key > endDate) throw new Error("Aarhus holiday dates need review");
+      if (holidayDays.has(key) || key < "2026-12-21" || key > christmasEnd) throw new Error("Aarhus holiday dates need review");
       holidayDays.set(key, slots.map(({ start, end }, i) => ({
         start, end, ...(i > 0 && raw.includes("voksensvømning") ? { restricted: true, note: age } : {}),
       })));
     }
   }
   for (const key of ["2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01"]) {
-    if (!holidayDays.has(key)) throw new Error("Missing Aarhus holiday decision for " + key);
+    if (today <= christmasEnd && !holidayDays.has(key)) throw new Error("Missing Aarhus holiday decision for " + key);
   }
-  const stadium = id === "dk-aarhus-svoemmestadion";
-  if (stadium && !paragraphs.some(line => /16\., 17\. og 18\. samt 21\. december åbner svømmehallen først kl\. 15\.00/u.test(line))) {
-    throw new Error("Aarhus stadium exceptions need review");
-  }
-  if (stadium) for (const date of ["2026-12-16", "2026-12-17", "2026-12-18", "2026-12-21"]) {
-    holidayDays.set(date, schedule[weekday(date)].filter(slot => slot.start >= 900));
+  const shortDates = new Set();
+  if (revised) {
+    const changes = stadium ? [
+      ["22. december er svømmehallen åben fra 07-10 samt 15-21, da broen skal repareres", ["2026-12-22"], "repair"],
+      ["10. januar er svømmehallen lukket pga. Midt Øst Cup", ["2027-01-10"], "closed"],
+      ["15. og 16. januar er bassinet der omlagt til kortbaner pga. AGF klubmesterskaber.", ["2027-01-15", "2027-01-16"], "short"],
+    ] : [];
+    // A competing notice must not be hidden by the otherwise complete
+    // ordinary table, including notices outside the Christmas list.
+    const recognised = new Set([...holidayList.toArray().map(node => text($(node).text())), ...changes.map(([notice]) => notice)]);
+    const dated = main.find("p,h2,h3,h4,li:not(:has(p)),[role=alert]").toArray()
+      .map(node => text($(node).text())).filter(line => /\d\.\s*(?:jan(?:uar)?|dec(?:ember)?)\b/iu.test(line));
+    if (dated.some(line => !recognised.has(line))) throw new Error("Unexpected Aarhus winter notice");
+    if (stadium && !paragraphs.some(line => line.includes("Mandag samt torsdag-søndag svømmes der i bassinet fulde længde (langbane)") &&
+        line.includes("tirsdag og onsdag og dermed svømmes der på 25m (kortbane)"))) {
+      throw new Error("Changed Aarhus course lengths");
+    }
+    for (const [notice, dates, action] of changes) {
+      if (!dated.includes(notice)) {
+        if (dates.at(-1) >= today) throw new Error("Missing Aarhus stadium decision");
+        if (dates.at(-1) >= startDate) startDate = dateAt(dates.at(-1), 1);
+        continue;
+      }
+      for (const date of dates) {
+        if (holidayDays.has(date)) throw new Error("Conflicting Aarhus stadium dates");
+        if (action === "short") shortDates.add(date);
+        holidayDays.set(date, action === "closed" ? [] : action === "repair"
+          ? [{ start: 420, end: 600 }, { start: 900, end: 1260 }] : schedule[weekday(date)]);
+      }
+    }
+    for (const date of holidayDays.keys()) if (date < startDate) holidayDays.delete(date);
+  } else if (stadium) {
+    if (!paragraphs.some(line => /16\., 17\. og 18\. samt 21\. december åbner svømmehallen først kl\. 15\.00/u.test(line))) {
+      throw new Error("Aarhus stadium exceptions need review");
+    }
+    for (const date of ["2026-12-16", "2026-12-17", "2026-12-18", "2026-12-21"]) {
+      holidayDays.set(date, schedule[weekday(date)].filter(slot => slot.start >= 900));
+    }
   }
   const definitions = [["Offentlig svømning", "swim", 20], ["Sidste indgang", "entry", 45]];
   const hours = definitions.map(([label, kind, offset]) => timetable(label, kind,
@@ -290,10 +339,13 @@ export function parseAarhusPool(html, source, id) {
   })));
   if (!stadium) return { hours, exceptions };
 
-  const shortOnOpeningDay = paragraphs.some(line => line === "7. december er der kortbaner");
-  if (shortOnOpeningDay) holidayDays.set(startDate, schedule[0]);
+  const shortOnOpeningDay = !revised && paragraphs.some(line => line === "7. december er der kortbaner");
+  if (shortOnOpeningDay) {
+    holidayDays.set(startDate, schedule[0]);
+    shortDates.add(startDate);
+  }
   const lapSchedules = [25, 50].map(length => {
-    const isLength = date => ([1, 2].includes(weekday(date)) || shortOnOpeningDay && date === startDate ? 25 : 50) === length;
+    const isLength = date => ([1, 2].includes(weekday(date)) || shortDates.has(date) ? 25 : 50) === length;
     const label = length === 25 ? "Kortbane 25 m" : "Langbane 50 m";
     const week = schedule.map((slots, index) => ([1, 2].includes(index) ? 25 : 50) === length ? deadline(slots, 20) : []);
     return {

@@ -75,6 +75,33 @@ test("DGI Vejle holiday scope never assigns a hall-wide timetable or warm-water 
   assert.equal(find("2026-12-31", "Sportsbassin").unconfirmed, true);
 });
 
+test("DGI Vejle restores ordinary basin hours despite the misprinted reception time on New Year's Eve", () => {
+  const page = (url, html) => `<link rel="canonical" href="${url}">${html}`;
+  const swimming = page(dgiVejleHours, pool);
+  const reception = page(dgiVejleTickets, ticket.replace("8.00-11.00", "8-00-11.00"));
+  const source = {url:dgiVejleHours, checkedAt:"2026-12-30T14:00:00Z"};
+  const data = parseDgiVejle(swimming, source, dgiVejleId, reception);
+  const tabbed = swimming.replace("<div><h3>Fredag", `<button id="card" role="tab" data-opening-hours-toggle aria-controls="panel"
+    data-opening-hours-target="panel">Fredag</button><div hidden aria-hidden="true" id="panel" role="tabpanel"
+    data-opening-hours-panel aria-labelledby="card"><h3>Fredag`);
+  assert.deepEqual(parseDgiVejle(tabbed, source, dgiVejleId, reception), data);
+  assert.throws(() => parseDgiVejle(tabbed.replace('aria-controls="panel"', 'aria-controls="other"'), source, dgiVejleId, reception));
+  const read = (group, date) => hoursFor({...data, holidays:[]}, group, date, "dk");
+  const [sports,,teaching,,special,entry] = data.hours;
+  assert.equal(read(entry, "2026-12-31"), null);
+  assert.deepEqual(read(special, "2026-12-31"), [{start:480,end:720}]);
+  assert.deepEqual(read(sports, "2027-01-01"), []);
+  assert.equal(read(special, "2027-01-02"), null);
+  assert.deepEqual(read(sports, "2027-01-02"), [{start:420,end:1080}]);
+  assert.deepEqual(read(teaching, "2027-01-04"), [{start:420,end:840},{start:1020,end:1290}]);
+  const later = parseDgiVejle(swimming.replace(holiday(poolHoliday), ""), {...source,checkedAt:"2027-01-07T10:00:00Z"},
+    dgiVejleId, page(dgiVejleTickets, ticket.replace(holiday(saleHoliday), "")));
+  assert.deepEqual(later.exceptions, []);
+  assert.deepEqual(later.hours[2].week, teaching.week);
+  assert.throws(() => parseDgiVejle(swimming, source, dgiVejleId, reception.replace("8-00-11.00","8-00-12.00")), /invalid opening/u);
+  assert.throws(() => parseDgiVejle(swimming.replace("</main>","<p>10. januar lukket</p></main>"), source, dgiVejleId, reception), /notice/u);
+});
+
 test("DGI Vejle rejects changed scope, ambiguous rows and out-of-edition data", () => {
   assert.throws(() => parseDgiVejle(pool.replace("Sportsbassin", "Unclear basin"), inputs, dgiVejleId, ticket), /basin row/u);
   assert.throws(() => parseDgiVejle(pool, inputs, dgiVejleId, ticket.replace("Julen 2026", "Julen 2027")), /Julen 2026/u);

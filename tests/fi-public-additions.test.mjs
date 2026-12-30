@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { publicAdditions } from "../scripts/fi-public-additions.mjs";
+import { publicAdditions, publicJanuaryRoute } from "../scripts/fi-public-additions.mjs";
+import { hoursFor } from "../src/availability.ts";
 import { publicFilters } from "../scripts/fi-public-filters.mjs";
 import { applyFinnishPoolFilters } from "../scripts/finnish-pool-filters.mjs";
 
@@ -46,6 +47,42 @@ test("The public programme excludes Kihniö adults-only hours and private Loviis
     sources:{hours:{url:lovRoute.url,checkedAt:"2026-12-12T05:10:00.000Z"}}});
   assert.equal(lovRoute.ownsPrevious(lovSeed("2027-01-31"),loviisa,new Date("2026-12-12T12:00:00Z")),false);
   assert.equal(lovRoute.ownsPrevious(lovSeed("2026-12-22"),loviisa,new Date("2026-12-12T12:00:00Z")),true);
+});
+
+test("Weekly Finnish hours resume without inventing Christmas windows or dropping an operator closure", () => {
+  const cases = [
+    ["kihnion","Sisäliikuntapaikat - Kihniö", "Terveyskeskuksen terapia-allas Vuorot ovat kaikille avoimia. Vuorot ovat maanantaisin klo 14.30-18.30 ja keskiviikkoisin klo 15-19. Molempien vuorojen ensimmäinen tunti on vain aikuisten käytössä.",
+      "2027-01-11", [{start:930,end:1110}]],
+    ["loviisan","Palvelut - Loviisan seudun palvelutalosäätiö", "Esplanadin uima-allasosasto Uimahallin yleisövuorot: Ainoastaan käteismaksu. Ma 16-21 Ti 13-16 Pe 14-19 Su 10-15 Lisäksi on mahdollista varata yksityinen",
+      "2027-01-10", [{start:600,end:900}]],
+    ["ratevan","Allasosasto", "Palveluyhdistys Rateva ry Allasosaston kesätauko päättyy 21.9.26. Yleisten vuorojen aukioloajat: Keskiviikkoisin klo 17:30 - 19:30 Perjantaisin klo 18 - 20:30 Lippujen hinnat",
+      "2027-01-08", [{start:1080,end:1230}]],
+  ];
+  const now = new Date("2026-12-30T12:00:00Z");
+  const page = (url,title,text) => `<title>${title}</title><link rel="canonical" href="${url}"><main>${text}</main>`;
+  for (const [prefix,title,text,date,expected] of cases) {
+    const prior = publicAdditions.find(p => p.id.startsWith("fi-" + prefix + "-"));
+    const route = publicJanuaryRoute(prior, now);
+    const source = {url:prior.url, checkedAt:now.toISOString()};
+    const html = page(prior.url,title,text);
+    const extra = route.extraUrl && page(route.extraUrl,"Services",
+      "Palveluyhdistys Rateva ry Allasosasto on suljettu 31.12. - 1.1. ja loppiaisena 6.1.");
+    const changed = route.parse(html,source,route.id,extra);
+    const old = prior.parse(html,{url:prior.url,checkedAt},prior.id);
+    const previous = {...old,sources:{hours:{url:prior.url,checkedAt}}};
+    assert.ok(route.ownsPrevious(previous,changed,now));
+    assert.ok(!route.ownsPrevious({...previous,exceptions:[{kind:"swim",from:date,to:date,intervals:[]}]},changed,now));
+    const read = day => hoursFor(changed,changed.hours[0],day,"fi");
+    for (const holiday of ["2026-12-31","2027-01-01","2027-01-06"]) assert.deepEqual(read(holiday), extra ? [] : null);
+    assert.deepEqual(read(date), expected);
+    if (extra) {
+      assert.deepEqual(read("2026-12-30"),[{start:1050,end:1170}]);
+      assert.equal(changed.hoursSupplement.url,route.extraUrl);
+      assert.throws(() => route.parse(html,source,route.id,extra.replace("6.1.","7.1.")),/bulletin/u);
+      assert.throws(() => route.parse(html,source,route.id),/missing/u);
+    }
+    assert.throws(() => route.parse(html.replace("</main>"," suljettu</main>"),source,route.id,extra), /review/u);
+  }
 });
 
 test("Saari covers two terms, no public Tuesday and a closed Easter Monday",()=>{
@@ -140,7 +177,12 @@ test("Eura emits each dated exception once per kind, not once per programme",()=
   const revised=route.parse(current,later,route.id);
   assert.ok(route.ownsPrevious({...result,sources:{hours:source}},revised,new Date(later.checkedAt)));
   assert.equal(revised.exceptions.length,6);
-  assert.ok(revised.hours.every(g=>g.validFrom==="2026-12-30"));
+  assert.ok(revised.hours.every(g=>g.validFrom==="2026-12-30" && g.validTo==="2027-01-31"));
+  const windows = (group,date) => hoursFor(revised,revised.hours[group],date,"fi");
+  for (const i of [0,1,2,3]) assert.deepEqual(windows(i,"2027-01-06"),[]);
+  assert.deepEqual(windows(0,"2027-01-08"),[{start:690,end:1200}]);
+  assert.deepEqual(windows(1,"2027-01-08"),[{start:690,end:1170}]);
+  assert.deepEqual(windows(2,"2027-01-08"),[{start:360,end:480}]);
   assert.ok(revised.exceptions.every(row=>row.from>="2026-12-30"));
   assert.throws(()=>route.parse(current.replace("6.1.2027","7.1.2027"),later,route.id));
   assert.throws(()=>route.parse(current,source,route.id));

@@ -1,3 +1,5 @@
+import { icelandRenewableTickets } from "./iceland-renewable-tickets.mjs";
+
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const icelandTicketReviews = [
   {
@@ -264,4 +266,5 @@ export const icelandTicketReviews = [
       terms: [],
     },
   },
+  ...icelandRenewableTickets,
 ];

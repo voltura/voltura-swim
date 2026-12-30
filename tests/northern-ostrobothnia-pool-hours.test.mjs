@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { load } from "cheerio";
+import { readFileSync } from "node:fs";
+import { applyFinnishTicketPage } from "../scripts/fi-ticket-pages.mjs";
+import { puikkariTickets } from "../scripts/northern-ostrobothnia-pool-hours.mjs";
 import { northernEvidenceFingerprint, northernOstrobothniaPools } from "../scripts/northern-ostrobothnia-pool-hours.mjs";
 import { finnishPools } from "../scripts/finnish-pool-hours-registry.mjs";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
@@ -236,16 +239,25 @@ test("actual Finnish immutable replay updates only three venues with separately 
   assert.deepEqual(get(await run(replacement,next,sources),muhos),get(replacement,muhos));
 });
 
-test("Puikkari admission widening migrates only the exact previous offer",()=>{
-  const section=admission=>({visit:{notes:[],links:[]},sources:{},amenities:{},pools:[],admission});
-  const narrow={url:"https://www.pudasjarvi.fi/puikkari/puikkarin-hinnasto/",checkedAt:"2026-12-11T10:42:00.000Z",
-    title:"Uinnin kertaliput",scope:"Yleisöuinti",prices:["Aikuisten kertalippu 6,00 €"],
-    terms:["Viiden euron palautettava pantti koskee sarjakortteja."]};
-  const migrated=puikkari.visitor(section([narrow]),{url:puikkari.url,checkedAt:next.toISOString()}).fields.admission;
-  assert.equal(migrated[0].prices.length,3);
-  assert.equal(migrated[0].checkedAt,next.toISOString());
-  const independent={...narrow,prices:["Independent"]};
-  assert.equal(puikkari.visitor(section([independent]),{url:puikkari.url,checkedAt:next.toISOString()}).fields.admission,undefined);
+test("Puikkari renews admission only after independently verifying the exact tariff",()=>{
+  const [item] = puikkariTickets;
+  const section=admission=>({id:item.section,website:item.website,environment:item.environment,
+    name:item.name,address:item.address,visit:{notes:[],links:[]},sources:{},amenities:{},pools:[],admission});
+  const narrow={url:item.url,checkedAt:"2026-12-11T10:42:00.000Z",
+    ...item.offers[0]};
+  const updated=section([structuredClone(narrow)]);
+  const checkedAt="2026-12-30T15:00:00.000Z";
+  const page={item,url:item.url,sectionId:item.section};
+  const html=readFileSync(new URL("./fixtures/puikkari-tariff-2026-12-30.html",import.meta.url),"utf8");
+  assert.equal(puikkari.visitor(updated,{url:puikkari.url,checkedAt}).fields.admission,undefined);
+  assert.throws(()=>applyFinnishTicketPage(page,updated,"<html></html>",checkedAt));
+  assert.deepEqual(updated.admission,[narrow]);
+  assert.equal(applyFinnishTicketPage(page,updated,html,checkedAt),true);
+  assert.equal(updated.admission[0].prices.length,3);
+  assert.equal(updated.admission[0].checkedAt,checkedAt);
+  const independent=section([{...narrow,prices:["Independent"]}]);
+  assert.equal(applyFinnishTicketPage(page,independent,html,checkedAt),false);
+  assert.deepEqual(independent.admission[0].prices,["Independent"]);
 });
 
 test("Zimmari admission widening migrates only the exact previous offers",()=>{

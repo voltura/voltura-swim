@@ -11,7 +11,7 @@ const url = base + "normale-aabningstider-for-glostrup-fritidscenter-svoemmehal-
 const holidayUrl = base + "saerlige-aabningstider";
 const from = "2026-12-11";
 const to = "2026-12-31";
-const lastReview = "2027-01-01";
+const lastReview = "2027-01-31";
 const calendar = new Intl.DateTimeFormat("en-CA", {timeZone: "Europe/Copenhagen"});
 const norm = value => value.replace(/\s+/gu, " ").trim();
 
@@ -50,8 +50,8 @@ function verifyPage(at, html) {
 
 const span = (start, end) => ({ start, end });
 const age = (start, end, legacy) => ({ start, end, note: "Kun 16+", ...(!legacy && { restricted: true }) });
-const bounded = { validFrom: from, validTo: to };
-function programmes(source, legacy = false) {
+function programmes(source, legacy = false, through = to) {
+  const bounded = { validFrom: from, validTo: through };
   const swim = [[span(390,1080), age(1080,1290,legacy)], ...Array.from({length:4}, () => [span(390,1080)]),
     [span(480,930)], [span(480,930)]];
   const ticket = [[span(390,1080), age(1080,1230,true)], ...Array.from({length:4}, () => [span(390,1020)]),
@@ -100,7 +100,7 @@ function verifyRecord({ facility, section, source }) {
       !oldHoliday || oldHoliday.url !== holidayUrl || !Number.isFinite(Date.parse(oldHoliday.checkedAt)) ||
       Date.parse(oldHoliday.checkedAt) > Date.parse(old.checkedAt) ||
       !isDeepStrictEqual(normalizedRules(section.exceptions), normalizedRules(exceptions)) ||
-      ![false,true].some(legacy => isDeepStrictEqual(section.hours, programmes(old, legacy)) &&
+      ![[false, to], [false, lastReview], [true, to]].some(([legacy, through]) => isDeepStrictEqual(section.hours, programmes(old, legacy, through)) &&
         (legacy ? !supplement && oldHoliday.checkedAt === old.checkedAt :
           isDeepStrictEqual(supplement, {...old,url:holidayUrl})))) {
     throw Error("Glostrup catalogue identity, programme, or prior exceptions need review");
@@ -123,9 +123,18 @@ async function extra({ html, source, section, facility, fetchImpl }) {
   return true;
 }
 
+export function glostrupProgramme(source) {
+  const day = calendar.format(new Date(source.checkedAt));
+  if (source.url !== url || day < from || day > lastReview) throw Error("Glostrup timetable outside review window");
+  // The municipality lists the weekly hours separately from the annual
+  // closure chart. Its final exception is the closure on 1 January.
+  return { hours: programmes(source, false, day >= "2026-12-30" ? lastReview : to),
+    exceptions: structuredClone(exceptions), hoursSupplement: {...source,url:holidayUrl} };
+}
+
 function parse(html, source, requested, verified) {
   if (requested !== id || source.url !== url || verified !== true) throw Error("Glostrup combined evidence not verified");
   verifyPage(url,html);
-  return { hours: programmes(source), exceptions: structuredClone(exceptions), hoursSupplement: {...source,url:holidayUrl} };
+  return glostrupProgramme(source);
 }
 export const glostrupPool = { id, url, extra, parse };

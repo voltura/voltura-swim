@@ -52,8 +52,15 @@ export function lillestromEvidence(html) {
   return hash([head.find('link[rel="canonical" i]').attr("href"),clean(head.find("title").text()),styles,clean(body.text()),elements,links]);
 }
 const reviewed={d:"f1a59d2b135e03d868d07cf6c083e186587e72d55fc184cf06bb723bdf7d472f",dm:"612f37c21ef3ad70b183b82c9d3da72ebb8a42fe3ab07921e961bf1657ec8dd1",m:"f02fef0faf6536b40a9664095623dfbd9e85b2bf723c5f35bab7a60423667933",school:"59ab8e869d638eda53076ff74e45eaaa501aef5faf27fa873df3071afb3f1a3e",s:"72b9ac850f67015787e814c7085aab4bccc6cf20f474a82b9c9d673822d063d0",sm:"745461fb1f3c15bceba9abe9615f5c93dc510bbd464c3ec97337378c747d598b"};
-function inspected(key,body) {
-  if(lillestromEvidence(body)!==reviewed[key]) throw fail("reviewed visible page changed: "+key);
+// The two family swim venues share a page. Dalen resumes on Sunday 10
+// January, one day after Østersund. Check the municipal delegation as well.
+const dalenRecheck = {
+  d:"b6da32a5dfbfe8466c63ce82f4eb76e5c7f4ed1da93fa61408a572c424591df1",
+  dm:"e04d8c59ca8e162f742540f284422875e0c17d5543439c40e400205b72468b19",
+};
+const dalenWinter = (key,stamp) => key === "d" && Date.parse(stamp) >= Date.parse("2026-12-30T14:11:00Z");
+function inspected(key,body,renewed) {
+  if(lillestromEvidence(body)!==(renewed ? dalenRecheck : reviewed)[key]) throw fail("reviewed visible page changed: "+key);
 }
 function exactDelegation(key,body,operator) {
   const $=load(body);
@@ -65,13 +72,16 @@ export function lillestromVenue(market,facility,section) {
   const found=Object.entries(records).find(([,x])=>x.id===facility.id);
   if(!found)return undefined;
   const [key,r]=found;
+  const temperature = section.pools[0]?.temperatureSource;
+  const reviewedDalen = key === "d" && temperature?.url === src.d && Number.isFinite(Date.parse(temperature.checkedAt)) &&
+    same(section.pools,[{...r.pool, temperatureSource:temperature}]);
   const reviewedMelvold = key === "m" && same(section.pools, [{name:"Svømmebasseng",kind:"lap",length:25}]);
   if(facility.sections.length!==1||section.id!==r.id||section.name!==r.name||facility.name!==r.name||
     facility.operator!==r.operator||facility.municipality!=="Lillestrøm"||facility.municipalityCode!=="3205"||
     section.website!==src[key]||section.address!==r.address||!same(section.location,r.point)||section.environment!=="indoor"||
     facility.hotel||facility.upcoming||section.poolCount!==undefined||section.reservationOnly||section.memberSwimming||
     section.statusRequired||section.outdoorStatusRequired||section.closure||section.holidays.length||
-    !(section.pools.length===0||reviewedMelvold||r.pool&&same(section.pools,[r.pool]))) return undefined;
+    !(section.pools.length===0||reviewedDalen||reviewedMelvold||r.pool&&same(section.pools,[r.pool]))) return undefined;
   return key;
 }
 function slot(start,end,restricted=false) {return {start,end,...(restricted&&{restricted:true})};}
@@ -85,7 +95,8 @@ const labels={
 export function lillestromProgramme(key,checkedAt) {
   const source={url:src[key],checkedAt};
   const hours=[],exceptions=[];
-  const base={source,validFrom:from,validTo:records[key].through};
+  const winter = dalenWinter(key,checkedAt);
+  const base={source,validFrom:winter ? "2026-12-30" : from,validTo:winter ? "2027-01-31" : records[key].through};
   const programme=(label,kind,week,validTo=base.validTo,notes=[])=>({
     ...base,label,kind,week,validTo,notes,...(kind==="swim"&&{facilityOnly:true}),
   });
@@ -93,6 +104,9 @@ export function lillestromProgramme(key,checkedAt) {
   if(key==="d") {
     hours.push(programme(labels.d,"swim",points([6,[slot(705,990)]])));
     hours.push(programme("Ytterdøra stenger kl. 16.00","entry",points([6,[slot(705,960)]])));
+    if (winter) for (const {kind,label} of hours) {
+      exceptions.push({kind,label,from:"2026-12-30",to:"2027-01-09",intervals:[]});
+    }
   } else if(key==="m") {
     hours.push(programme(labels.m,"swim",points([0,[slot(1080,1230)]],[4,[slot(1080,1230)]])));
     hours.push(programme("Siste innslipp er ikke oppgitt","entry",points(),base.validTo,
@@ -166,7 +180,7 @@ function exactPrior(key,section,checkedAt) {
 export function lillestromInEdition(key,checkedAt) {
   if(!Number.isFinite(Date.parse(checkedAt)))return false;
   const day=oslo.format(new Date(checkedAt));
-  return day>=from&&day<=records[key].through;
+  return day>=from && day<=(dalenWinter(key,checkedAt) ? "2027-01-31" : records[key].through);
 }
 export async function collectLillestrom(key,section,checkedAt,fetchImpl) {
   if(!lillestromInEdition(key,checkedAt)||!exactPrior(key,section,checkedAt))return false;
@@ -182,13 +196,13 @@ export async function collectLillestrom(key,section,checkedAt,fetchImpl) {
       }
       return response;
     }});
-    inspected(part,page);
+    inspected(part,page,dalenWinter(key,checkedAt));
     if(part==="dm"||part==="sm")exactDelegation(part,page,src[key]);
   }
   const result=lillestromProgramme(key,checkedAt);
   section.hours=result.hours;
   section.exceptions=result.exceptions;
   section.sources={...section.sources,hours:result.source,hoursSupplement:result.supplement};
-  applyFacts(records[key],key,section,result.source,result.supplement);
+  if (!dalenWinter(key,checkedAt)) applyFacts(records[key],key,section,result.source,result.supplement);
   return true;
 }

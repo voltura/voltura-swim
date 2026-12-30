@@ -332,8 +332,109 @@ export const ouluPoolUrl = id => Object.hasOwn(ouluHalls, id) ?
 export const ouluDirectoryUrl = id => Object.hasOwn(ouluHalls, id) ?
   "https://www.suomi.fi/palvelut/palvelupiste/" + ouluHalls[id].join("-oulun-kaupunki/") : undefined;
 
+// Oulu removes the Christmas rows once those dates have passed. The venue
+// table still covers the ordinary week. Its third column can repeat a dated
+// override and is not an alternative set of times for the weekday.
+function januaryOulu($, directory, source, table, lines, today) {
+  const id = Object.keys(ouluHalls).find(key => ouluPoolUrl(key) === source.url);
+  const title = normalized($("main h1").text());
+  const directoryUrl = ouluDirectoryUrl(id);
+  const matches = (page, url) => page("head link[rel~=canonical i]").length === 1 &&
+    page("head link[rel~=canonical i]").attr("href") === url;
+  if (!id || !matches($, source.url) || !matches(directory, directoryUrl) || !title ||
+      normalized(directory("h1").text()) !== title) throw new Error("Unrecognised Oulu timetable destination");
+  const until = "2027-01-31";
+  const first = today > "2027-01-06" ? "2027-01-07" : today > "2027-01-01" ? "2027-01-02" : "2026-12-28";
+  const dated = new Map(), notes = [];
+  const linna = id === "fi-linnanmaan-uimahalli";
+  const raatin = id === "fi-raatin-uimahalli";
+  const sameSpan = (a, b) => a?.start === b?.start && a?.end === b?.end;
+  const fail = () => { throw new Error("Oulu dated timetable needs review"); };
+  const time = String.raw`\d{1,2}(?:\.\d{2})?`;
+  const row = new RegExp(`^(\\d{1,2})\\.(\\d{1,2})\\.(20\\d{2})? (suljettu|(?:avoinna )?(?:klo )?(${time})\\s*[-–]\\s*(${time}))(?:, kassa suljetaan klo (${time})| \\(palvelupiste suljetaan klo (${time})\\))?$`, "iu");
+  const clock = value => value.includes(".") ? value : value + ".00";
+  function override(line, dayIndex) {
+    const match = row.exec(line);
+    if (!match) fail();
+    const [, day, month, year, , start, end, kasa, service] = match;
+    const date = asDate(day, month, year ?? (month === "12" ? "2026" : "2027"));
+    const dayOfWeek = (new Date(date).getUTCDay() + 6) % 7;
+    if (dayOfWeek !== dayIndex || !["2026-12-31","2027-01-01","2027-01-06"].includes(date)) fail();
+    const spans = start ? [interval(clock(start) + "-" + clock(end))] : [];
+    if (kasa || service) {
+      const [hour, minute] = clock(kasa ?? service).split(".").map(Number);
+      if (!spans[0] || minute >= 60 || hour * 60 + minute !== spans[0].end - 60) fail();
+    }
+    if (dated.has(date) && !sameSpan(dated.get(date)[0], spans[0])) fail();
+    dated.set(date, spans);
+  }
+  const week = table.find("tr").toArray().map((tr, i) => {
+    const [day, span, note] = $(tr).children("td").toArray().map(cell => normalized($(cell).text()));
+    if (day !== finWeekdays[i] || !span?.startsWith("klo ")) throw new Error("Unexpected Oulu weekday row");
+    if (note && !(linna && i === 2 && note === "30.12. klo 11.30 vesivoimistelu virtuaalisena")) override(note, i);
+    return interval(span.slice(4));
+  });
+  if (week.length !== 7) throw new Error("Incomplete Oulu weekday timetable");
+  for (const line of lines) {
+    if (!/\d{1,2}\.\d{1,2}\./u.test(line)) continue;
+    const index = finWeekdays.indexOf(line.slice(0, 2));
+    if (index < 0 || line[2] !== " ") fail();
+    override(line.slice(3), index);
+  }
+  const serviceHours = directory(".service-hours-item");
+  const titleSelector = ".service-hours-item-title";
+  const weeklyDays = ["maanantai", "tiistai", "keskiviikko", "torstai", "perjantai", "lauantai", "sunnuntai"];
+  const compared = new Set();
+  for (const node of serviceHours.children("div").not(titleSelector).toArray()) {
+    const value = normalized(directory(node).text());
+    const parts = /^([a-z]+)(?:-([a-z]+))? (.+)$/u.exec(value);
+    if (!parts) continue;
+    const start = weeklyDays.indexOf(parts[1]), end = weeklyDays.indexOf(parts[2] ?? parts[1]);
+    if (start < 0 || end < start) fail();
+    const published = interval(parts[3]);
+    for (let i = start; i <= end; i++) {
+      if (compared.has(i)) fail();
+      compared.add(i);
+      if (sameSpan(week[i], published)) continue;
+      if (!linna || i !== 1 || week[i].start !== 375 || week[i].end !== 1260 || published.start !== 375 || published.end !== 1320) fail();
+      notes.push("Tiistaisin halli sulkeutuu uimahallin oman sivun mukaan klo 21. Suomi.fi ilmoittaa klo 22.");
+    }
+  }
+  if (compared.size !== 7) fail();
+  const known = new Set();
+  for (const node of serviceHours.toArray()) {
+    const item = directory(node);
+    const match = /^(\d{1,2})\.(\d{1,2})\.(20\d{2}) (.+)$/u.exec(normalized(item.children(titleSelector).text()));
+    if (!match) continue;
+    const date = asDate(match[1], match[2], match[3]);
+    if (date < first || date > until) continue;
+    const value = normalized(item.children("div").text());
+    const spans = value === "Suljettu" ? [] : [interval(value)];
+    if (known.has(date)) fail();
+    known.add(date);
+    if (date === "2027-01-06" && match[4] === "loppiainen" && !dated.has(date)) dated.set(date, spans);
+    if (!dated.has(date)) fail();
+    const primary = dated.get(date)[0], other = spans[0];
+    if (sameSpan(primary, other)) continue;
+    // The local timetable explicitly gives these two starts. The municipal
+    // service directory lists a different start but the same closing.
+    if (linna && date === "2026-12-31" && primary?.start === 375 && other?.start === 420 && primary.end === 900 && other.end === 900) {
+      notes.push("31.12. halli avautuu uimahallin oman sivun mukaan klo 6.15. Suomi.fi ilmoittaa klo 7.");
+    } else if (raatin && date === "2027-01-06" && primary?.start === 480 && other?.start === 420 && primary.end === 930 && other.end === 930) {
+      notes.push("Loppiaisena halli avautuu uimahallin oman sivun mukaan klo 8. Suomi.fi ilmoittaa klo 7.");
+    } else fail();
+  }
+  for (const date of ["2026-12-31","2027-01-01","2027-01-06"]) {
+    if (date >= first && !dated.has(date)) fail();
+  }
+  return ouluProgramme(source, week, dated, first, until, notes, { ...source, url: directoryUrl });
+}
+
 export function parseOuluPool(html, source, directoryHtml = "") {
   const $ = load(html);
+  const today = dateIn(source, "Europe/Helsinki");
+  const current = today >= "2026-12-30";
+  if (current) $("script,style,template,[hidden],[aria-hidden=true i],[style*='display:none' i],[style*='display: none' i]").remove();
   $("br").replaceWith("\n");
   const headings = $("h3").filter((_, node) => normalized($(node).text()) === "Aukioloajat:");
   const table = headings.next("table");
@@ -345,13 +446,13 @@ export function parseOuluPool(html, source, directoryHtml = "") {
     .filter(value => value.startsWith("lauantai-sunnuntai "));
   const epiphany = serviceHours.filter((_, node) =>
     normalized(directory(node).children(".service-hours-item-title").text()) === "6.1.2027 loppiainen");
-  if (directoryHtml && epiphany.length !== 1) throw new Error("Missing 6 January in the Oulu service directory");
-  const today = dateIn(source, "Europe/Helsinki");
-  const until = "2027-01-06";
+  if (!current && directoryHtml && epiphany.length !== 1) throw new Error("Missing 6 January in the Oulu service directory");
+  const until = current ? "2027-01-31" : "2027-01-06";
   if (headings.length !== 1 || table.length !== 1 ||
       !lines.some(line => line.includes("sisäänpääsy päättyy tuntia ennen hallin sulkeutumista.") &&
         line.includes("kuntoiluaika päättyy 30 minuuttia ennen hallin sulkemista.")) ||
       today < editionStart || today > until) throw new Error("Missing Oulu timetable or current holiday edition");
+  if (current) return januaryOulu($, directory, source, table, lines, today);
   const ambiguousDays = [];
   const week = table.find("tr").toArray().map((row, index) => {
     const [day, span, note] = $(row).children("td").toArray().map(cell => normalized($(cell).text()));
@@ -391,15 +492,22 @@ export function parseOuluPool(html, source, directoryHtml = "") {
     const day = date.toISOString().slice(0, 10);
     if (!dated.has(day) && (day === until || ambiguousDays.includes((date.getUTCDay() + 6) % 7))) dated.set(day, null);
   }
+  return ouluProgramme(source, week, dated, editionStart, until);
+}
+
+function ouluProgramme(source, week, dated, first, until, notes = [], hoursSupplement) {
   const kinds = [["Yleisöuinti", "swim", 30], ["Kassan aukiolo", "entry", 60]];
   const offsetEnd = ({ start, end }, offset) => {
     if (end - offset <= start) throw new Error("Invalid Oulu admission or swim window");
     return { start, end: end - offset };
   };
   return {
-    hours: kinds.map(([label, kind, offset]) =>
-      regularHours(label, kind, week.map(span => [offsetEnd(span, offset)]), editionStart, until, source)),
-    exceptions: [...dated].filter(([day]) => day >= editionStart && day <= until).flatMap(([day, spans]) => kinds.map(([, kind, offset]) =>
+    ...(hoursSupplement && { hoursSupplement }),
+    hours: kinds.map(([label, kind, offset]) => ({
+      ...regularHours(label, kind, week.map(span => [offsetEnd(span, offset)]), first, until, source),
+      ...(kind === "swim" && { notes }),
+    })),
+    exceptions: [...dated].filter(([day]) => day >= first && day <= until).flatMap(([day, spans]) => kinds.map(([, kind, offset]) =>
       ({ from: day, to: day, kind, ...(spans ? { intervals: spans.map(span => offsetEnd(span, offset)) } : { unconfirmed: true }) }))),
   };
 }

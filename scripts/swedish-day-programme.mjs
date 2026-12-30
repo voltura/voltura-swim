@@ -87,21 +87,33 @@ function blommenhof({ $, source }) {
 }
 
 function season({ $, venue, source, today }) {
-  if (today > "2027-01-10" || !canonical($, source.url) || !only(visible($, "h1"), "Season Spa") ||
+  if (!canonical($, source.url) || !only(visible($, "h1"), "Season Spa") ||
       !visible($, 'a[href="' + venue.booking[0].url + '"]').toArray().some(node => normal($(node).text()) === "Boka dagspa") ||
       !published($, "body").some(row => row.includes(venue.requiredText))) return;
+  const note = "Barn 4–13 år med förälder.";
+  // The recurring accompanied-child windows have their own age policy.
+  // Never turn this offer into opening hours for other guests or the hotel.
+  const family = '.sp-faq details:has(summary:contains("Vilka åldersgränser och familjetider gäller?"))';
+  const policy = published($, family + " .sp-answer p");
+  const regular = only(visible($, family + " summary"), "Vilka åldersgränser och familjetider gäller?") &&
+    policy[0] === "18-årsgräns gäller i spa. Gäster från 14 år är välkomna i målsmans sällskap." &&
+    policy[1] === "Barn 4–13 år är välkomna med förälder lördag och söndag kl. 08.00–11.00 samt söndag kl. 17.00–20.00. Under vissa skollov kan andra tider gälla. Kontakta oss inför besöket för aktuell information." &&
+    policy.at(-1) === "Behandlingar erbjuds från 16 år. Kontrollera familjetider och avvikelser inför besöket." &&
+    (policy.length === 3 || policy.length === 4 && policy[2].startsWith("Jul och nyår 2026/2027:"));
+  const ordinary = regular ? [group("Familjebad", weekOf(i => i === 6 ? [pass(480, 660, note), pass(1020, 1200, note)]
+    : i === 5 ? [pass(480, 660, note)] : null), source, [note], { validFrom: "2027-01-11" })] : [];
+  if (today > "2027-01-10") return ordinary.length ? { hours: ordinary } : undefined;
   const terms = published($, '.sp-faq details:has(p:contains("Jul och nyår 2026")) .sp-answer p');
   if (terms[0] !== "18-årsgräns gäller i spa. Gäster från 14 år är välkomna i målsmans sällskap." ||
       !terms[1]?.startsWith("Barn 4–13 år är välkomna med förälder ") ||
       terms[2] !== "Jul och nyår 2026/2027: Barn är välkomna kl. 08.00–17.00 den 14 december 2026–10 januari 2027. På nyårsafton gäller kl. 08.00–11.00 för barn. Under perioden är kvällstiden kl. 17.00–20.00 från 18 år." ||
       !published($, "body").includes("Season Spa är stängt den 24 & 25 december kl. 17.00–20.00 båda dagarna.")) return;
-  const note = "Barn 4–13 år med förälder.";
   const day = pass(480, 1020, note);
   const evening = pass(1020, 1200, "Endast från 18 år.");
   const times = group("Jul och nyår", weekOf(() => [day, evening]), source,
     ["Familje- och kvällstider. Välj en ledig tid i bokningen."], { validFrom: "2026-12-14", validTo: "2027-01-10" });
   // Do not infer the hours between the two reported New Year's Eve windows.
-  return { hours: [times], exceptions: [
+  return { hours: [times, ...ordinary], exceptions: [
     { from: "2026-12-24", to: "2026-12-25", kind: "swim", label: times.label, intervals: [day] },
     { from: "2026-12-31", to: "2026-12-31", kind: "swim", label: times.label, intervals: [pass(480, 660, note), evening] },
   ] };

@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 import { validateMarketCatalogue } from "../scripts/market-catalogue.mjs";
-import { glostrupPool as pool } from "../scripts/glostrup-pool-hours.mjs";
+import { glostrupPool as pool, glostrupProgramme } from "../scripts/glostrup-pool-hours.mjs";
 import { availability, hoursFor, plannedSwimWindows } from "../src/availability.ts";
 
 const sibling = "dk-oelstykke-svoemmehal";
@@ -116,3 +116,15 @@ test("Real Glostrup ordinary and Christmas sources replay from immutable DK with
     assert.equal(section(second).sources.hours.checkedAt,later.toISOString(),JSON.stringify(reports));
     console.log("Glostrup immutable release:",release);
   });
+
+test("Glostrup keeps the adult Monday session after the final New Year closure", () => {
+  const data = glostrupProgramme({url:pool.url,checkedAt:"2026-12-30T14:00:00Z"});
+  const [swim,entry] = data.hours;
+  const read = (group, date) => hoursFor({...data,holidays:[]},group,date,"dk");
+  assert.deepEqual(read(swim,"2026-12-31"),[{start:420,end:780}]);
+  assert.deepEqual(read(swim,"2027-01-01"),[]);
+  assert.deepEqual(read(swim,"2027-01-02"),[{start:480,end:930}]);
+  assert.equal(read(swim,"2027-01-04")[1].restricted,true);
+  assert.equal(read(entry,"2027-01-04"),null);
+  assert.equal(read(swim,"2027-02-01"),null);
+});

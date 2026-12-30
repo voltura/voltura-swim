@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { easternMunicipalPages, easternMunicipalPools, easternMunicipalFingerprint } from "../scripts/danish-eastern-municipal-hours.mjs";
+import { easternMunicipalPages, easternMunicipalPools, easternMunicipalProgramme, easternMunicipalFingerprint } from "../scripts/danish-eastern-municipal-hours.mjs";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 import { hoursFor, plannedSwimWindows } from "../src/availability.ts";
 import { statusTimetables } from "../src/status-timetable.ts";
@@ -9,6 +9,34 @@ const get=(c,v)=>c.facilities.find(f=>f.id===(v.id??v));
 const section=(c,v)=>get(c,v).sections[0];
 const time=(s,i,day)=>hoursFor(s,s.hours[i],day);
 const at=new Date("2026-12-11T11:25:00Z"), next=new Date("2026-12-11T11:27:00Z");
+
+test("Dragør and Kalundborg keep the normal week beneath Christmas and New Year overrides",()=>{
+  const checkedAt="2026-12-30T14:00:00Z";
+  const parts=v=>({holidays:[],...easternMunicipalProgramme(v.id,{url:v.url,checkedAt})});
+  const d=parts(dr),k=parts(ka);
+  for(const date of ["2026-12-21","2026-12-23","2026-12-30","2027-01-02","2027-01-03"]) {
+    assert.deepEqual(time(d,0,date),[{start:480,end:930}]);
+    assert.deepEqual(time(d,1,date),[{start:480,end:900}]);
+    assert.equal(time(d,2,date)[0].restricted,true);
+    assert.equal(time(d,2,date)[0].end,930);
+  }
+  for(const pool of [d,k]) for(const date of ["2026-12-24","2026-12-31","2027-01-01"]) {
+    for(const group of pool.hours) assert.deepEqual(hoursFor(pool,group,date,"dk"),[]);
+  }
+  assert.deepEqual(time(d,0,"2027-01-04"),[{start:420,end:870}]);
+  assert.deepEqual(time(d,1,"2027-01-05"),[{start:480,end:1200}]);
+  assert.equal(time(d,2,"2027-01-04").length,2);
+  assert.deepEqual(time(k,0,"2026-12-29"),[{start:540,end:885}]);
+  assert.deepEqual(time(k,1,"2026-12-29"),[]);
+  assert.deepEqual(time(k,2,"2026-12-29"),[]);
+  assert.equal(time(k,2,"2026-12-30")[0].restricted,true);
+  assert.equal(time(k,3,"2027-01-02"),null);
+  assert.deepEqual(time(k,0,"2027-01-05"),[{start:810,end:945}]);
+  assert.equal(time(k,1,"2027-01-05")[0].restricted,true);
+  assert.deepEqual(time(k,0,"2027-01-07"),[{start:810,end:945},{start:1110,end:1275}]);
+  assert.equal(time(k,0,"2027-02-01"),null);
+  assert.throws(()=>easternMunicipalProgramme(ka.id,{url:dr.url,checkedAt}),/unknown programme/u);
+});
 
 test("exact page identity rejects detached and competing visible markup",()=>{
   const url=easternMunicipalPages.d;

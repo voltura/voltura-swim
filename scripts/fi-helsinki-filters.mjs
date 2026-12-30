@@ -33,7 +33,7 @@ const review = (body, text = body) => ({
   text, digest: createHash("sha256").update(body).digest("hex"),
 });
 
-function pageData($) {
+export function helsinkiPageData($) {
   const script = $("body > script#__NEXT_DATA__[type='application/json']:not([src])");
   if (script.length !== 1 || $("#__NEXT_DATA__").length !== 1 || $("h1,main").length) {
     throw Error("Ambiguous Helsinki venue page");
@@ -97,7 +97,7 @@ export function helsinkiFilterDocument($, descriptor, section) {
     }
     return { ...review(normalize(pool.text())), expected: place.mapProof };
   }
-  const data = pageData($);
+  const data = helsinkiPageData($);
   if (url === courses && place.unit === "40838") {
     return { ...lessonPage(data, h1), expected: courseProof, validTo: "2027-04-20" };
   }

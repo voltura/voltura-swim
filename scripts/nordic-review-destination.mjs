@@ -18,6 +18,10 @@ export function matchesNordicReviewPin(facility, section, destination) {
 // Two older destination articles still identify Jetsmark by its retired
 // opening-hours page. Only the same pinned pool has this replacement.
 export function matchesReviewWebsite(section, expected) {
+  // The Skeiðalaug 2027 tariff is pinned to the same Brautarholt pool as
+  // the existing municipal and directory access records. No other slug.
+  if (section.id === "is-skeidalaug" && expected === "https://laug.is/laug/skeidalaug" &&
+      section.website === "https://www.skeidgnup.is/is/ithrottir-og-utivist/heilsueflandi-samfelag/skeidalaug-i-brautarholti") return true;
   return section.website === expected || section.id === "dk-jetsmark-svoemmehal" &&
     expected === "https://jic.dk/aabningstid/" && section.website === "https://jic.dk/svoemmehal.html";
 }

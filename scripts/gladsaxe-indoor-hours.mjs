@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
 import { load } from "cheerio";
+import { nordicPoolReviews, recordNordicPoolReview } from "./nordic-reviewed-pools.mjs";
 import { fetchNordicSource } from "./nordic-source-resilience.mjs";
 
 const base = "https://idraet.gladsaxe.dk/idraetsanlaeg/";
@@ -10,7 +11,8 @@ const sourceUrl = slug => base + slug + "-svoemmehal/aabningstider-for-" + slug 
 const calendar = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Copenhagen" });
 const from = "2026-12-11";
 const to = "2026-12-31";
-const lastReview = "2027-01-04";
+const lastReview = "2027-01-31";
+const winter = "2026-12-30";
 const norm = text => text.replace(/\s+/gu, " ").trim();
 
 export const gladsaxeOutdoorId = "dk-gladsaxe-friluftsbad";
@@ -90,6 +92,16 @@ function verifyPage(venue, url, html) {
   }
 }
 
+function knownLayout(section, source) {
+  if (!section.pools?.length) return section.pools?.length === 0;
+  // Validate exactly the independently measured layout against the original
+  // review. Never replace or redate basin measurements from a timetable.
+  const proof = section.sources?.poolMeasurements;
+  const review = nordicPoolReviews.get(section.id)?.find(row => row.url === proof?.url && row.inventory?.length === 0);
+  return Boolean(review && Date.parse(proof.checkedAt) <= Date.parse(source.checkedAt) &&
+    recordNordicPoolReview(structuredClone(section), review, proof, true));
+}
+
 function verifyCatalogue(venue, id, url, facility, section, source) {
   const d = calendar.format(new Date(source.checkedAt));
   const other = facility?.sections?.[1];
@@ -99,7 +111,7 @@ function verifyCatalogue(venue, id, url, facility, section, source) {
       facility.sections.length !== (venue.outdoors ? 2 : 1) || facility.sections[0] !== section ||
       (venue.outdoors && (other.id !== "dk-gladsaxe-friluftsbad" || other.website !== outdoor || other.environment !== "outdoor")) ||
       section.id !== id || section.name !== venue.name || section.address !== venue.address || section.website !== url ||
-      section.environment !== "indoor" || section.pools?.length !== 0 || section.location?.length !== 2 ||
+      section.environment !== "indoor" || !knownLayout(section, source) || section.location?.length !== 2 ||
       venue.point.some((coordinate, i) => section.location[i] !== coordinate) ||
       section.reservationOnly || section.memberSwimming || section.statusRequired || section.outdoorStatusRequired || section.closure ||
       section.holidays.length || !hasCompatibleProgramme(venue, section, source)) {
@@ -108,13 +120,28 @@ function verifyCatalogue(venue, id, url, facility, section, source) {
 }
 
 const intervals = ([start, close], kind) => [{ start, end: close - (kind === "entry" ? 60 : 30) }];
-function programmes(venue, source, legacy = false) {
+function programmes(venue, source, legacy = false, january = false) {
   return [["swim", swimLabel], ["entry", legacy ? "Sidste indgang" : entryLabel]].map(([kind, label]) => ({
-    kind, label, week: venue.week.map(item => intervals(item, kind)),
-    validFrom: legacy ? "2026-12-07" : from,
-    validTo: legacy && !venue.outdoors ? "2027-01-03" : to,
+    kind, label, week: venue.week.map((item, index) => {
+      if (january && venue.outdoors) {
+        // The renovation notice explicitly limits the Friday closing rule
+        // to the works scheduled through December. No new close is stated.
+        if (index === 4) return null;
+        if (index === 1 && kind === "swim") return [{start:item[0],end:495},{start:510,end:item[1]-30}];
+      }
+      return intervals(item, kind);
+    }),
+    validFrom: legacy ? "2026-12-07" : january && venue.outdoors ? "2026-12-21" : from,
+    validTo: january ? lastReview : legacy && !venue.outdoors ? "2027-01-03" : to,
     source,
-    notes: legacy ? [] : kind === "swim" ? venue.notes : ["Indgang og billetsalg lukker en time før svømmehallens lukketid."],
+    ...(january && kind === "swim" && { facilityOnly: true }),
+    notes: legacy ? [] : kind === "swim" ? [
+      ...venue.notes,
+      ...(january && venue.outdoors ? [
+        "Fredagenes lukketid efter nytår er ikke bekræftet. Den tidligere lukketid kl. 16 gælder under renoveringen i Mørkhøj Park.",
+        "Fredag 22. januar er der begrænset plads kl. 10.30–15.30.",
+      ] : []),
+    ] : ["Indgang og billetsalg lukker en time før svømmehallens lukketid."],
   }));
 }
 
@@ -143,11 +170,18 @@ function hasCompatibleProgramme(venue, section, source) {
   // A new override, an independently updated programme, or a differently
   // scoped schedule is evidence this adapter did not review. Decline the
   // entire replacement rather than losing that evidence or fresh-stamping it.
-  return [false, true].some(legacy =>
-    isDeepStrictEqual(section.hours, programmes(venue, prior, legacy)) &&
+  return [[false, true], [false, false], [true, false]].some(([legacy, january]) =>
+    isDeepStrictEqual(section.hours, programmes(venue, prior, legacy, january)) &&
     isDeepStrictEqual(actual, reviewedExceptions(venue, legacy)));
 }
 
+
+export function gladsaxeIndoorProgramme(source) {
+  const venue = venues.find(v => source.url === sourceUrl(v.slug));
+  const day = calendar.format(new Date(source.checkedAt));
+  if (!venue || day < from || day > lastReview) throw Error("Gladsaxe programme outside review window");
+  return { hours: programmes(venue, source, false, day >= winter), exceptions: reviewedExceptions(venue) };
+}
 
 export const gladsaxeIndoorPools = venues.map(venue => {
   const id = "dk-" + venue.slug + "-svoemmehal", url = sourceUrl(venue.slug);
@@ -161,7 +195,7 @@ export const gladsaxeIndoorPools = venues.map(venue => {
     parse(html, source, requested, verified) {
       if (requested !== id || source.url !== url || verified !== true) throw Error("Gladsaxe indoor venue not verified");
       verifyPage(venue, url, html);
-      return { hours: programmes(venue, source), exceptions: reviewedExceptions(venue) };
+      return gladsaxeIndoorProgramme(source);
     },
   };
 });

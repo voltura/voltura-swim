@@ -60,7 +60,7 @@ import {
   siuntioPoolUrl, parseSiuntioPool,
   suonenjokiPoolUrl, parseSuonenjokiPool,
   sysmaPoolUrl, parseSysmaPool,
-  tornioPoolUrl, parseTornioPool,
+  tornioPoolUrl, parseTornioPool, tornioExceptionsUrl,
 } from "./finnish-pool-hours-st.mjs";
 import {
   vaasaPoolUrl, parseVaasaPool,
@@ -222,10 +222,16 @@ import { publicSaunaHours } from "./fi-sauna-hours.mjs";
 import { winterSaunaHours, nakkilaPool } from "./fi-more-reviewed-sauna-hours.mjs";
 import { skyPool } from "./fi-sky-pool.mjs";
 import { winterAccessPools } from "./finnish-winter-access-hours.mjs";
+import { finnishWinterOperatorHours } from "./fi-winter-operator-hours.mjs";
+import { finnishSaunaVisitorHours } from "./fi-sauna-visitor-hours.mjs";
+import { apparaEntryDays, arcticSaunaHours } from "./fi-booking-hours.mjs";
 import { finnishYearEndEditions, finnishYearEndPool } from "./finnish-year-end-hours.mjs";
 
 export const finnishPools = [
   ...winterAccessPools,
+  ...finnishWinterOperatorHours,
+  ...finnishSaunaVisitorHours,
+  apparaEntryDays, arcticSaunaHours,
   ...finnishYearEndEditions.filter(row => row.first).map(finnishYearEndPool),
   ...publicSaunaHours,
   ...winterSaunaHours,
@@ -291,7 +297,7 @@ export const finnishPools = [
   single("fi-siuntion-uimahalli", siuntioPoolUrl("fi-siuntion-uimahalli"), parseSiuntioPool),
   single("fi-suonenjoen-uimahalli", suonenjokiPoolUrl("fi-suonenjoen-uimahalli"), parseSuonenjokiPool),
   single("fi-sysman-uimahalli", sysmaPoolUrl("fi-sysman-uimahalli"), parseSysmaPool),
-  single("fi-tornion-uimahalli-kylpyla", tornioPoolUrl("fi-tornion-uimahalli-kylpyla"), parseTornioPool),
+  extra("fi-tornion-uimahalli-kylpyla", tornioPoolUrl("fi-tornion-uimahalli-kylpyla"), tornioExceptionsUrl, parseTornioPool),
   noShorten("fi-vaasan-uimahalli", vaasaPoolUrl("fi-vaasan-uimahalli"), parseVaasaPool),
   single("fi-ylivieskan-liikuntakeskuksen-uimahalli", ylivieskaPoolUrl("fi-ylivieskan-liikuntakeskuksen-uimahalli"), parseYlivieskaPool),
   single("fi-ylojarven-urheilutalon-uimahalli", ylojarviPoolUrl("fi-ylojarven-urheilutalon-uimahalli"), parseYlojarviPool),

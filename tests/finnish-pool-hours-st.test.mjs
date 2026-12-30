@@ -6,7 +6,7 @@ import {
   siuntioPoolUrl, parseSiuntioPool,
   suonenjokiPoolUrl, parseSuonenjokiPool,
   sysmaPoolUrl, parseSysmaPool,
-  tornioPoolUrl, parseTornioPool,
+  tornioPoolUrl, parseTornioPool, tornioExceptionsUrl,
 } from "../scripts/finnish-pool-hours-st.mjs";
 
 const source = { url: "https://example.test/fi", checkedAt: "2026-12-08T17:00:00Z" };
@@ -264,4 +264,17 @@ test("Tornio Christmas week requires the whole notice and applies the two exit c
   assert.throws(() => parse(page.replace("1.1.2027 SULJETTU","1.1.2027 10-17")), /dated notice/u);
   assert.throws(() => parse(page.replace("</main>","<p>KE 6.1. SULJETTU</p></main>")), /dated notice/u);
   assert.throws(() => parse(page.replace("</main>","<p>Torstai 17.12. suljettu</p></main>")), /dated notice/u);
+});
+
+test("Tornio needs its current hall page and the approved city decision after the holiday banner disappears", () => {
+  const id = "fi-tornion-uimahalli-kylpyla";
+  const current = { url: tornioPoolUrl(id), checkedAt: "2026-12-30T14:03:19.802Z" };
+  const page = "<title>Uimahalli - Tornio</title><main>" + tornioHtml.slice(tornioHtml.indexOf("<p>Uimahallin"));
+  const proposal = "<title>Elämänlaatulautakunta</title><p>6.1.2027 Loppiainen suljettu</p>";
+  assert.equal(tornioExceptionsUrl,
+    "https://tornio.oncloudos.com/cgi/DREQUEST.PHP?page=meetingitem&id=F479F959XAB06X444EX9F14X3A69578DFA4C-7");
+  assert.throws(() => parseTornioPool(page, current, id), /Missing Tornio holiday decision/u);
+  assert.throws(() => parseTornioPool(page, current, id, proposal), /holiday decision changed/u);
+  assert.throws(() => parseTornioPool(page, current, id, '<meta http-equiv="refresh" content="0">' + proposal), /refresh/u);
+  assert.throws(() => parseTornioPool(page, { ...current, checkedAt: "2027-01-31T22:00:00Z" }, id, proposal), /edition/u);
 });

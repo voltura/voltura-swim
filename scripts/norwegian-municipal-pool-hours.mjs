@@ -2396,7 +2396,7 @@ export const norwegianPools = [
   { id: "no-hoyangerbadet", url: hoyangerbadetPoolUrl, parse: parseHoyangerbadetPool, browser: true },
   { id: "no-moldebadet", url: moldebadetPoolUrl, parse: parseMoldebadetPool },
   bakkenteigenPublicAdapter(parseBakkenteigenPool),
-  { id: "no-langevag-rode-kors-basseng", url: langevagPoolUrl, parse: parseLangevagPool },
+  { id: "no-langevag-rode-kors-basseng", url: langevagPoolUrl, parse: parseLangevagPool, browser: true },
   { id: "no-leknes-svommehall", url: lofotenArenaPoolUrl, parse: parseLofotenArenaPool },
   { id: "no-osbadet", url: osbadetPoolUrl, parse: parseOsbadetPool },
   { id: "no-voldabadet", url: voldabadetPoolUrl, parse: parseVoldabadetPool },

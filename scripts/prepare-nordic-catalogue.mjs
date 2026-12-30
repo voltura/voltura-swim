@@ -1,3 +1,4 @@
+import { applyReviewedFinnishTicketDocuments } from "./fi-ticket-documents.mjs";
 import { applyReviewedFinnishTickets } from "./fi-ticket-pages.mjs";
 import { refreshSuomiLocations } from "./suomi-service-locations.mjs";
 import { refreshNordicSwimOrganisers } from "./swim-organisers.mjs";
@@ -6,7 +7,7 @@ import { applyLipasReviews } from "./lipas-filters.mjs";
 import { applyDecemberReview } from "./fi-december-review.mjs";
 import { refreshRisengaEvidence, risengaEvidenceId } from "./norwegian-risenga-visitor-evidence.mjs";
 import { confirmHavsviddenHours } from "./aland-havsvidden.mjs";
-import { norwegianTariffRoute, verifyNorwegianTariff } from "./norwegian-reviewed-admission.mjs";
+import { applyVerifiedNorwegianTariff, norwegianTariffRoute, verifyNorwegianTariff } from "./norwegian-reviewed-admission.mjs";
 import { applyIcelandTariff, icelandTariff } from "./iceland-reviewed-admission.mjs";
 import { poolStatistics } from "../src/model.ts";
 import { monitorCandidate } from "./collection-history.mjs";
@@ -18,7 +19,7 @@ import { applyKarmoyBryneFacts, applyKarmoyBryneHours, fetchBryneSchoolDigest, k
 import { applyRandabergTysvaerFacts, applyRandabergTysvaerHours, randabergTysvaerParts, randabergTysvaerSources, randabergTysvaerVenue } from "./norwegian-randaberg-tysvaer.mjs";
 import { applyOvreEikerFacts, applyOvreEikerHours, fetchOvreEikerSchoolDigest, ovreEikerSources, ovreEikerThrough, ovreEikerVenue } from "./norwegian-ovre-eiker.mjs";
 import { collectTelemark, telemarkReader, telemarkSources, telemarkVenue } from "./norwegian-telemark-pool-hours.mjs";
-import { applyNaeroysund, naeroysundSources, naeroysundThrough, naeroysundVenue } from "./norwegian-naeroysund-pair.mjs";
+import { applyNaeroysund, naeroysundSources, naeroysundInEdition, naeroysundVenue } from "./norwegian-naeroysund-pair.mjs";
 import { applyHustadvika, fetchHustadvikaExact, hustadvikaSources, hustadvikaVenue } from "./norwegian-hustadvika-pool-hours.mjs";
 import { applyLyngenEdition, collectLyngenEvidence, identifyLyngenVenue } from "./lyngen-pool-hours.mjs";
 import { applyTrondelagFacts, applyTrondelagHours, trondelagParts, trondelagSources, trondelagVenue } from "./norwegian-trondelag-visit.mjs";
@@ -52,7 +53,7 @@ import { fetchIcelandOfficialClosure } from "./iceland-official-closure-status.m
 import { fetchLaugardalslaugAmenityNotice, laugardalslaugId, replaceLaugardalslaugAmenityNotice } from "./reykjavik-amenity-notice.mjs";
 import { icelandPools } from "./iceland-pool-hours-registry.mjs";
 import { assertVisibleIcelandHoursDocument } from "./iceland-operating-notices.mjs";
-import { refreshReykjavikAdmission, reykjavikAdmissionUrl } from "./reykjavik-admission.mjs";
+import { planReykjavikAdmission, refreshReykjavikAdmission, reykjavikAdmissionUrl } from "./reykjavik-admission.mjs";
 import { applyCopenhagenLiftFacts } from "./copenhagen-lift-access.mjs";
 import { migrateAarsSuccessor } from "./aars-successor.mjs";
 import { adapterVenueIdentityMatches, assertPageVenueIdentity, exactReviewedDanish42Destination } from "./danish-42-identity.mjs";
@@ -162,6 +163,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     const section = facility.sections[0];
     const hustadvika = hustadvikaVenue(snapshot.market, facility, section);
     if (hustadvika) {
+      if (!await refreshFilters(facility, index, true)) break;
       if (plan) { plan(section.id, "venue", "hustadvika", section.sources.hours.url); continue; }
       if (!canStartSource()) {
         onBudgetReached(facility.id);
@@ -226,7 +228,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           break;
         }
         if (verified) {
-          section.admission[0].checkedAt = checkedAt;
+          applyVerifiedNorwegianTariff(section, tariffs, checkedAt);
           candidate.facilities[index] = structuredClone(facility);
           candidate.generatedAt = checkedAt;
         }
@@ -501,7 +503,8 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     }
     const naeroysund=naeroysundVenue(snapshot.market,facility,section);
     if(naeroysund) {
-      if(new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(now)>naeroysundThrough) continue;
+      if (!await refreshFilters(facility, index, true)) break;
+      if (!naeroysundInEdition(checkedAt)) continue;
       if (plan) { plan(section.id, "venue", "naeroysund", section.sources.hours.url); continue; }
       if(!canStartSource()) {
         onBudgetReached(facility.id);
@@ -525,7 +528,9 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         naeroysundOperations??=page("ops");
         const ops=await naeroysundOperations;
         const info=naeroysund==="k"?await page("info"):undefined;
-        if(applyNaeroysund(naeroysund,{venue,ops,info},section,checkedAt)) {
+        const holiday = checkedAt >= "2026-12-30T14:13:40" && checkedAt < "2027-01-03T23:00:00"
+          ? await sharedDownload(naeroysundSources.holiday, () => page("holiday")) : undefined;
+        if(applyNaeroysund(naeroysund,{venue,ops,info,holiday},section,checkedAt)) {
           validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[facility]});
           candidate.facilities[index]=facility;
           candidate.generatedAt=checkedAt;
@@ -577,7 +582,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       continue;
     }
     if (snapshot.market === "is" && (reviewedSeed || plan)) {
-      const tariff = icelandTariff(facility, now, plan);
+      const tariff = icelandTariff(facility, now, plan, download === sourceHtml && fetchImpl === globalThis.fetch);
       if (tariff) {
         if (!canStartSource()) { onBudgetReached(facility.id); break; }
         const verified = await tryNordicSource(facility.name + " · admission · " + tariff.url,
@@ -676,8 +681,9 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         if (wellness && kaiWellnessBookingVerified(regular)) Object.assign(wellness.sources, { status: source, booking: source });
       } else if (oulu) {
         const [html, directory] = await Promise.all([requiredPage(url), requiredPage(supplementaryUrl)]);
-        const { hours, exceptions } = parseOuluPool(html, source, directory);
-        Object.assign(section, { hours, exceptions, sources: { ...section.sources, hours: source } });
+        const { hours, exceptions, hoursSupplement } = parseOuluPool(html, source, directory);
+        Object.assign(section, { hours, exceptions, sources: { ...section.sources, hours: source,
+          ...(hoursSupplement && { hoursSupplement }) } });
       } else if (shared || finnishCity || kopavogur || hafnarfjordur) {
         const html = await (shared ? sharedDownload(url) : requiredPage(url));
         const parse = reykjavik ? parseReykjavikPool : finnishCity ? parseFinnishCityPool
@@ -716,6 +722,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         // per-venue isolation as any other failure.
         let hallPage;
         const parsed = await tryNordicSource(sourceName, async () => {
+          if (norwegian.collectTimetable) return norwegian.collectTimetable(source, fetchImpl);
           const extraHtml = norwegian.sharedSupplement
             ? await sharedDownload(norwegian.extraUrl, address => fetchNordicSource(address, { fetchImpl }))
             : norwegian.extraUrl ? await priorPage(norwegian.extraUrl) ?? await fetchNordicSource(norwegian.extraUrl, { fetchImpl }) : undefined;
@@ -924,9 +931,15 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         // branches above run first for their venues, so no venue is
         // refreshed twice.
         const parsed = await tryNordicSource(sourceName, async () => {
-          const html = finnish.fetch ? await finnish.fetch({ fetchImpl }) : await fetchFinnishPage(url, { fetchImpl });
-          const extraHtml = finnish.extra ? await finnish.extra({ fetchImpl }) :
-            finnish.extraUrl ? await fetchFinnishPage(finnish.extraUrl, { fetchImpl }) : undefined;
+          const read = async address => {
+            const cached = await priorPage(address);
+            return typeof cached === "string" ? cached : fetchFinnishPage(address, { fetchImpl });
+          };
+          const [html, extraHtml] = finnish.readPages
+            ? await finnish.readPages({ fetchImpl, canStartSource, source, priorPage })
+            : [finnish.fetch ? await finnish.fetch({ fetchImpl }) : await read(url),
+              finnish.extra ? await finnish.extra({ fetchImpl }) :
+                finnish.extraUrl ? await read(finnish.extraUrl) : undefined];
           const hoursResult = finnish.parse(html, source, facility.id, extraHtml);
           if (finnish.ownsPrevious && !finnish.ownsPrevious(section, hoursResult, now)) throw new Error("Existing reviewed Finnish timetable differs; preserving previous proof");
           const visitor = finnish.visitor?.(section, source);
@@ -999,7 +1012,10 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     ordinaryDownload: download === sourceHtml, fetchImpl, report })) {
     candidate.generatedAt = checkedAt;
   }
-  if (plan) return candidate;
+  if (plan) {
+    if (snapshot.market === "is") planReykjavikAdmission(candidate, reviewedSeed, checkedAt, plan);
+    return candidate;
+  }
   if (snapshot.market === "is" && canStartSource()) {
     try {
       if (await refreshReykjavikAdmission(candidate, reviewedSeed, checkedAt, requiredPage)) candidate.generatedAt = checkedAt;
@@ -1034,6 +1050,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   })) candidate.generatedAt = checkedAt;
   if (applyDecemberReview(candidate, reviewedSeed, checkedAt)) candidate.generatedAt = checkedAt;
   if (reviewedSeed && applyReviewedFinnishTickets(candidate, checkedAt)) candidate.generatedAt = checkedAt;
+  if (reviewedSeed && applyReviewedFinnishTicketDocuments(candidate, checkedAt)) candidate.generatedAt = checkedAt;
   if (reviewedSeed && applyLipasReviews(candidate, checkedAt)) candidate.generatedAt = checkedAt;
   if (reviewedSeed && applyNordicVisitorCopy(candidate, reviewedSeed, checkedAt)) candidate.generatedAt = checkedAt;
   validateMarketCatalogue(candidate.market, candidate);

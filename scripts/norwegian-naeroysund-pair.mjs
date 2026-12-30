@@ -1,11 +1,13 @@
 import { createHash } from "node:crypto";
 import { isDeepStrictEqual as same } from "node:util";
+import { winterDocument } from "./nordic-winter-document.mjs";
 import { load } from "cheerio";
 
 const base="https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/";
 export const naeroysundSources={
   k:base+"svommehaller/naroysund-arena-kolvereid-svommehall/",
   r:base+"svommehaller/rorvik-svommehall/",
+  holiday:base+"driftsmeldinger-idrettsbygg/apningstider-i-svommehallene-i-jula-2026.29658.aspx",
   ops:base+"driftsmeldinger-idrettsbygg/",
   info:base+"idrettshaller/naroysund-arena/svommehall.19274.aspx",
 };
@@ -19,6 +21,14 @@ const places={
 const checkedFrom="2026-12-11";
 export const naeroysundThrough="2026-12-20";
 const local=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"});
+const januaryReview = "2026-12-30T14:13:40Z";
+export function naeroysundInEdition(checkedAt) {
+  const ms = Date.parse(checkedAt);
+  if (!Number.isFinite(ms)) return false;
+  const day = local.format(ms);
+  return day >= checkedFrom && (day <= naeroysundThrough ||
+    (ms >= Date.parse(januaryReview) && day <= "2027-01-31"));
+}
 const basePool=(id,pool)=>id==="k"&&pool?.name==="Hovedbasseng"&&pool.kind==="lap"&&pool.length===25&&pool.lanes===6&&
   pool.swimLength===undefined&&!pool.restricted&&pool.lanesSource?.url===src.k&&(pool.quantity===undefined||pool.quantity===1);
 const factsPool={
@@ -66,20 +76,26 @@ const rendering={
   ops:"fbbf03e702aff291c4b6b01b15d94fe6cd0569b828cbc27bb665ff147c2841be",
   info:"ef31e650566a5f64bfdbc410d4b8a6f5328bf8e27de4fbaf60284c11e4745356",
 };
-function renderingEvidence($,key) {
+const januaryRendering = {
+  k:"7a040500814cdf90c8205a176d38d443a558f3af035204df6e63cabedfceac7f",
+  r:"7a040500814cdf90c8205a176d38d443a558f3af035204df6e63cabedfceac7f",
+  ops:"d584346ffe1ddab95e502ac7546e4df9a371edb8cc0245cecde14817fe4961ab",
+  info:"d850f39ec56374cf010015fada42f29ea23cbdea32eb113e785880193979f462",
+};
+function renderingEvidence($,key,expected) {
   const elements=$("style,link[rel~=stylesheet i],meta[http-equiv],base").toArray();
   if(elements.some(node=>node.parent.name!=="head")) throw Error("Nærøysund rendering controls moved");
   const normalized=elements.map(node=>[node.name,Object.entries(node.attribs).sort(),
     node.name==="style"?hash($(node).text().replace(/\r\n/gu,"\n").trim()):null]);
-  if(hash(JSON.stringify(normalized))!==rendering[key]) throw Error("Nærøysund rendering controls changed");
+  if(hash(JSON.stringify(normalized))!==expected[key]) throw Error("Nærøysund rendering controls changed");
 }
 function exactly(set,label) {
   if(set.length!==1) throw Error("Nærøysund official "+label+" changed");
   return set;
 }
-export function naeroysundEvidence(html,key,id=key) {
+export function naeroysundEvidence(html,key,id=key,renewed=false) {
   const $=load(html??"");
-  renderingEvidence($,key);
+  renderingEvidence($,key,renewed ? januaryRendering : rendering);
   $("script,style,template,noscript,[hidden],[aria-hidden=true i],[inert]").remove();
   $("[style]").filter((_,x)=>/(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\b/iu.test($(x).attr("style")??"")).remove();
   $("br").replaceWith(" ");
@@ -139,9 +155,18 @@ const proof={
   opsr:"97592e74b9b5e074d769ba6d194a471679a8b0b37643743d72ef77b3ce911e5b",
   info:"fe0810bf67f87f4c2b9a8fdca1c9cb5490f4efebfdee45826ccc480fcb1b215b",
 };
-function check(html,key,id=key) {
+const januaryProof = {
+  ...proof, k:"b6b677374414eec161ace35284d4867c7c19162a20611a22a793e93ae98cca19",
+  opsk:"340a82d9d45ab64fabccbbe8e118f550a1874e15c9e234f484a5ea02b85a960b",
+  opsr:"340a82d9d45ab64fabccbbe8e118f550a1874e15c9e234f484a5ea02b85a960b",
+};
+function check(html,key,id,renewed,ordinary) {
   const checkKey=key==="ops"?key+id:key;
-  if(typeof html!=="string"||hash(naeroysundEvidence(html,key,id))!==proof[checkKey]) {
+  const expected = (renewed ? januaryProof : proof)[checkKey];
+  const digest = typeof html === "string" && hash(naeroysundEvidence(html,key,id,renewed));
+  // Once the seasonal article expires, its removal from the operations list
+  // is safe only when the exact previously reviewed empty list returns.
+  if(digest !== expected && !(ordinary && key === "ops" && digest === proof[checkKey])) {
     throw Error("Reviewed Nærøysund visible edition changed: "+checkKey);
   }
 }
@@ -158,14 +183,36 @@ const week={
 };
 const newer=(time,source)=>Number.isFinite(Date.parse(time))&&!(Date.parse(source?.checkedAt??"")>=Date.parse(time));
 function schedule(id,checkedAt) {
-  const source={url:src[id],checkedAt},base={source,validFrom:checkedFrom,validTo:naeroysundThrough,notes:[]};
+  const renewed = Date.parse(checkedAt) >= Date.parse(januaryReview);
+  const ordinary = local.format(new Date(checkedAt)) >= "2027-01-04";
+  const validFrom = ordinary ? "2027-01-04" : renewed ? "2026-12-23" : checkedFrom;
+  const source={url:src[id],checkedAt},base={source,validFrom,validTo:renewed ? "2027-01-31" : naeroysundThrough,notes:[]};
   return {source,hours:[
     {kind:"swim",label:labels[0],facilityOnly:true,week:week[id],...base},
     ...(id==="r"?[{kind:"swim",label:"Fellesbading",facilityOnly:true,week:common,...base}]:[]),
     {kind:"entry",label:labels[1],week:Array(7).fill(null),...base,notes:[
       "Billettsalget for barn (0-16 år) stenger kl. 18.40 og for voksne kl. 20.30. Salgstider er ikke oppgitte siste innslipp.",
     ]},
-  ],support:{url:src.ops,checkedAt}};
+  ],support:{url:renewed && !ordinary ? src.holiday : src.ops,checkedAt}};
+}
+
+// The operations list truncates “Ordinære ...”. Require the full linked
+// article until normal service resumes on Monday 4 January. Missing dates
+// in the article are not evidence of either opening or closure.
+function holidayExceptions(id, checkedAt) {
+  if (Date.parse(checkedAt) < Date.parse(januaryReview) ||
+      local.format(new Date(checkedAt)) >= "2027-01-04") return [];
+  const changes = [];
+  const days = id === "r" ? ["2026-12-23", "2026-12-28", "2026-12-30"] : ["2026-12-29"];
+  for (const [from, to] of [["2026-12-23","2026-12-23"],["2026-12-24","2026-12-27"],
+    ["2026-12-28","2026-12-28"],["2026-12-29","2026-12-29"],["2026-12-30","2026-12-30"],
+    ["2026-12-31","2027-01-03"]]) {
+    const rule = { kind:"swim", from, to };
+    if (days.includes(from)) changes.push({ ...rule, label:labels[0], intervals:[span(660,930)] });
+    else changes.push({ ...rule, ...(from === "2026-12-24" ? { intervals:[] } : { unconfirmed:true }) });
+    if (id === "r" && days.includes(from)) changes.push({ ...rule, label:"Fellesbading", unconfirmed:true });
+  }
+  return changes;
 }
 const notes={
   k:[
@@ -186,11 +233,16 @@ const commonNotes=[
 const officialPhoto="https://www.naroysund.kommune.no/handlers/bv.ashx/ic4d1aebf-ef10-4fbd-aa0b-9fbc08a720b6/w1200/q1549/kcb0f63c95de4/img_1158.JPG";
 
 export function applyNaeroysund(id,pages,section,checkedAt) {
-  const day=local.format(new Date(checkedAt));
-  if(day<checkedFrom||day>naeroysundThrough) return false;
-  check(pages.venue,id);
-  check(pages.ops,"ops",id);
-  if(id==="k") check(pages.info,"info");
+  if (!naeroysundInEdition(checkedAt)) return false;
+  const renewed = Date.parse(checkedAt) >= Date.parse(januaryReview);
+  const ordinary = local.format(new Date(checkedAt)) >= "2027-01-04";
+  check(pages.venue,id,id,renewed);
+  check(pages.ops,"ops",id,renewed,ordinary);
+  if(id==="k") check(pages.info,"info","info",renewed);
+  if (renewed && !ordinary && (!pages.holiday || winterDocument(pages.holiday).digest !==
+      "dced973e8bbb4ae7e413c211f31ccedb5beb9d7b21f05873af0b68ae5c71af9d")) {
+    throw Error("Nærøysund Christmas schedule changed");
+  }
   const previous=section.sources.hours;
   if(!newer(checkedAt,previous)||section.closure||section.holidays.length) return false;
   const hasPrior=section.hours.length||previous.checkedAt;
@@ -199,7 +251,11 @@ export function applyNaeroysund(id,pages,section,checkedAt) {
     const before=schedule(id,previous.checkedAt);
     if(!same(previous,before.source)||!same(section.hours,before.hours)||!same(section.sources.hoursSupplement,before.support)) return false;
   } else if(section.sources.hoursSupplement!==undefined||!same(previous,{url:src[id],checkedAt:""})) return false;
-  if(section.exceptions.some(rule=>rule.from<=naeroysundThrough&&rule.to>=checkedFrom&&(!rule.kind||["swim","entry"].includes(rule.kind)))) return false;
+  const until = renewed ? "2027-01-31" : naeroysundThrough;
+  const overlaps = rule => rule.from <= until && rule.to >= checkedFrom && (!rule.kind || ["swim","entry"].includes(rule.kind));
+  const previousChanges = hasPrior ? holidayExceptions(id,previous.checkedAt) : [];
+  if (!same(section.exceptions.filter(overlaps), previousChanges)) return false;
+  section.exceptions = [...section.exceptions.filter(rule => !overlaps(rule)),...holidayExceptions(id,checkedAt)];
   const next=schedule(id,checkedAt);
   section.hours=next.hours;
   section.sources={...section.sources,hours:next.source,hoursSupplement:next.support};
@@ -208,6 +264,7 @@ export function applyNaeroysund(id,pages,section,checkedAt) {
     section.location=rorvikPoint;
     section.sources.location=next.source;
   }
+  if (renewed) return true;
   const factSource={url:id==="k"?src.info:src.r,checkedAt};
   if(newer(checkedAt,section.sources.facts)) {
     if(id==="k"&&section.pools.length===1) {

@@ -40,7 +40,11 @@
 // Chromium on the publisher served the timetable on this exact URL.
 export const rjukanUrl = "https://rjukanbadet.no/besok-oss";
 export const rjukanShell = "Rjukanbadet returned the reviewed empty application shell";
+// An ordinary GET on the publisher timed out on 30 December. Chromium
+// returned the three public swim tables in the initial document.
+export const langevagUrl = "https://www.rodekors.no/lokalforeninger/more-og-romsdal/langevag/";
 const norwegianBrowserPages = new Map([
+  [langevagUrl, "Langevåg Røde Kors"],
   [rjukanUrl, "Rjukanbadet"],
   ["https://www.jessheimbadet.no/apningstider/", "Jessheimbadet"],
   ["https://www.nes.kommune.no/tjenester/kultur-og-aktivitet/nes-svommehall/", "Nes svømmehall"],
@@ -60,6 +64,8 @@ const norwegianWeekday = /(?:mandag|tirsdag|onsdag|torsdag|fredag|lørdag|sønda
 // edition. Every other failure (fetch error, or a parse that throws
 // because the raw HTML carries no timetable) may use the browser once.
 export function isBrowserFallbackError(error, url) {
+  if (url === langevagUrl) return error?.name === "TimeoutError" && error.code === 23 &&
+    error.message === "The operation was aborted due to timeout" && !error.cause;
   if (url === rjukanUrl) return error?.message === rjukanShell;
   return !/needs review for the next edition/u.test(error?.message ?? "");
 }
@@ -86,7 +92,7 @@ async function readNorwegianPage(url) {
       // for the timetable text.
       const allowed = type === "document"
         ? request.frame() === page.mainFrame() && request.url() === url && request.method() === "GET"
-        : ["script", "xhr", "fetch"].includes(type) &&
+        : url !== langevagUrl && ["script", "xhr", "fetch"].includes(type) &&
           (url !== rjukanUrl || (request.method() === "GET" && new URL(request.url()).origin === new URL(rjukanUrl).origin));
       return allowed ? route.continue() : route.abort();
     });
@@ -98,11 +104,16 @@ async function readNorwegianPage(url) {
     // carries the venue name and a weekday name, then return the
     // rendered document for the venue's parser.
     await page.waitForFunction(
-      ({ name, weekday }) => {
+      ({ name, weekday, accordion }) => {
+        if (accordion) {
+          const titles = document.querySelectorAll("main .expander__inner .expander__head");
+          return document.body.innerText.includes(name) && Array.from(titles).some(control =>
+            control.textContent.trim() === "Bading i bassenget" && control.nextElementSibling?.querySelectorAll("table caption").length === 4);
+        }
         const text = document.body?.innerText ?? "";
         return text.includes(name) && new RegExp(weekday, "iu").test(text);
       },
-      { name: anchor, weekday: norwegianWeekday.source },
+      { name: anchor, weekday: norwegianWeekday.source, accordion: url === langevagUrl },
       { timeout: 15_000 },
     );
     const html = await page.content();

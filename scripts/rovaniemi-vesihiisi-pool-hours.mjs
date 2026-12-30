@@ -4,7 +4,8 @@ export const vesihiisiId = "fi-uimahalli-vesihiisi";
 export const vesihiisiUrl = "https://www.rovaniemi.fi/Vapaa-aika/Liikuntapalvelut/Uimahalli";
 export const vesihiisiEventUrl = "https://www.rovaniemi.fi/news/Joulun-2026-kynttilauinnit-uimahalli-Vesihiidessa/uaovucjd/8dc6120b-9183-425d-82a4-62bf24e481ce";
 const from = "2026-12-10";
-const to = "2027-01-06";
+const winterFrom = "2026-12-30";
+const januaryTo = "2027-01-31";
 const tz = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Helsinki" });
 const normalize = value => value.replace(/\s+/gu, " ").trim();
 const required = ["2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-31", "2027-01-01", "2027-01-06"];
@@ -21,10 +22,16 @@ function window(row) {
 export function parseVesihiisiPool(html, source, id, eventHtml) {
   const checkedAt = new Date(source.checkedAt);
   const localDay = Number.isFinite(checkedAt.getTime()) ? tz.format(checkedAt) : "";
-  if (id !== vesihiisiId || source.url !== vesihiisiUrl || localDay < from || localDay > to) {
+  const winter = localDay >= winterFrom;
+  if (id !== vesihiisiId || source.url !== vesihiisiUrl || localDay < from || localDay > januaryTo) {
     throw new Error("Vesihiisi holiday edition needs review");
   }
   const $ = load(html);
+  if (winter) {
+    const og = $('head meta[property="og:url"]');
+    if (og.length !== 1 || og.attr("content") !== source.url) throw new Error("Unrecognised Vesihiisi source");
+    $("script,style,template,[hidden],[aria-hidden=true i],[style*='display:none' i],[style*='display: none' i]").remove();
+  }
   const exact = (label, nodes, selector) => nodes(selector).filter((_, node) => normalize(nodes(node).text()) === label);
   const openingHeading = exact("Aukioloajat", $, "h3");
   if (exact("Uimahalli Vesihiisi", $, "h1").length !== 1 || openingHeading.length !== 1) {
@@ -62,26 +69,37 @@ export function parseVesihiisiPool(html, source, id, eventHtml) {
     }
     dated.set(date, { intervals: closed ? [] : [window(rows[0])] });
   }
-  if (!required.every(day => dated.has(day))) throw new Error("Incomplete Vesihiisi holiday schedule");
-  const event = load(eventHtml ?? "");
-  if (exact("Joulun 2026 kynttiläuinnit uimahalli Vesihiidessä", event, "h1").length !== 1 ||
-      exact("Kynttiläuinti-iltoina allastilat suljetaan klo 17.30-18.00 tapahtuman valmistelua varten.", event, "p").length !== 1 ||
-      exact("PE 18.12. klo 18.00-19.30 (ei musiikkia)", event, ".iw_text li").length !== 1 ||
-      exact("MA 22.12. klo 6.30-10.00 & klo 16.00-19.30", event, ".iw_text li").length !== 1 ||
-      exact("Ti 22.12. klo 6.30-10.00 & klo 16.00-19.30", $, "li").length !== 1 ||
-      weekdays[0].start >= 1050 || weekdays[0].end !== 1170) {
-    throw new Error("Vesihiisi December candle event needs review");
+  // The municipality removes elapsed holiday rows. Its regular pool week
+  // is independent of the candle-swim article for 18 and 22 December.
+  const first = !winter ? from : localDay > "2027-01-06" ? "2027-01-07" :
+    localDay > "2027-01-01" ? "2027-01-02" : "2026-12-28";
+  if (required.some(day => day >= first && !dated.has(day))) throw new Error("Incomplete Vesihiisi holiday schedule");
+  if (!winter) {
+    const event = load(eventHtml ?? "");
+    if (exact("Joulun 2026 kynttiläuinnit uimahalli Vesihiidessä", event, "h1").length !== 1 ||
+        exact("Kynttiläuinti-iltoina allastilat suljetaan klo 17.30-18.00 tapahtuman valmistelua varten.", event, "p").length !== 1 ||
+        exact("PE 18.12. klo 18.00-19.30 (ei musiikkia)", event, ".iw_text li").length !== 1 ||
+        exact("MA 22.12. klo 6.30-10.00 & klo 16.00-19.30", event, ".iw_text li").length !== 1 ||
+        exact("Ti 22.12. klo 6.30-10.00 & klo 16.00-19.30", $, "li").length !== 1 ||
+        weekdays[0].start >= 1050 || weekdays[0].end !== 1170) {
+      throw new Error("Vesihiisi December candle event needs review");
+    }
+    dated.set("2026-12-18", { intervals: [{ start: weekdays[0].start, end: 1050 }, { start: 1080, end: 1170 }] });
+    // The event and venue pages disagree on the weekday, and an evening preparation
+    // break would overlap an advertised 16:00 candle session. Do not promise a window.
+    dated.set("2026-12-22", { unconfirmed: true });
   }
-  dated.set("2026-12-18", { intervals: [{ start: weekdays[0].start, end: 1050 }, { start: 1080, end: 1170 }] });
-  // The event and venue pages disagree on the weekday, and an evening preparation
-  // break would overlap an advertised 16:00 candle session. Do not promise a window.
-  dated.set("2026-12-22", { unconfirmed: true });
   return {
-    hours: [{ label: "Altaat", kind: "swim", source, validFrom: from, validTo: to, notes: [],
+    hours: [{ label: "Altaat", kind: "swim", source, validFrom: first, validTo: winter ? januaryTo : "2027-01-06", notes: [],
       week: [...Array(5).fill(weekdays), weekend, weekend] }],
-    exceptions: [...dated].sort(([a], [b]) => a.localeCompare(b))
+    exceptions: [...dated].filter(([date]) => date >= first).sort(([a], [b]) => a.localeCompare(b))
       .map(([date, value]) => ({ from: date, to: date, kind: "swim", ...value })),
   };
 }
 
 export const vesihiisiPool = { id: vesihiisiId, url: vesihiisiUrl, extraUrl: vesihiisiEventUrl, parse: parseVesihiisiPool };
+
+export function vesihiisiRoute(pool, now) {
+  if (pool?.id !== vesihiisiId || tz.format(new Date(now)) < winterFrom) return pool;
+  return { ...pool, extraUrl: undefined, through: januaryTo };
+}

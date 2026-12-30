@@ -184,7 +184,8 @@ export async function fetchNordicSource(url, {
       }
       await response.body?.cancel();
       const status = response.status;
-      const backoff = retryAfterMs(response.headers?.get?.("retry-after"))
+      const retryAfter = response.headers?.get?.("retry-after");
+      const backoff = retryAfterMs(retryAfter)
         ?? (status === 429 ? 2000 : 500) * (attempt + 1);
       if (attempt < retries && retryableStatuses.has(status) && backoff <= capMs) {
         await sleeper(Math.min(backoff, capMs));
@@ -192,6 +193,8 @@ export async function fetchNordicSource(url, {
       }
       const error = new Error(`HTTP ${status} for ${url}`);
       error.status = status;
+      // Preserve an explicit server cooldown for callers with a second reader.
+      if (status === 429 && retryAfter != null) error.retryAfter = retryAfter;
       throw error;
     } catch (error) {
       if (error.status) throw error;

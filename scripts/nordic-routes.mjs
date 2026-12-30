@@ -20,9 +20,12 @@ import { fauskebadetUrl, isFauskebadet } from "./norwegian-fauskebadet-facts.mjs
 import { icelandOfficialClosures } from "./iceland-official-closure-status.mjs";
 import { icelandPools } from "./iceland-pool-hours-registry.mjs";
 import { jetsmarkRoute } from "./jammerbugt-pool-hours.mjs";
+import { kildeskovRoute } from "./kildeskovshallen-holiday-hours.mjs";
 import { danishPools } from "./danish-pool-hours-registry.mjs";
 import { finnishPools } from "./finnish-pool-hours-registry.mjs";
 import { finnishYearEndRoute } from "./finnish-year-end-hours.mjs";
+import { publicJanuaryRoute } from "./fi-public-additions.mjs";
+import { vesihiisiRoute } from "./rovaniemi-vesihiisi-pool-hours.mjs";
 import { finnishSaunaRoute } from "./fi-winter-sauna-renewals.mjs";
 import { savoyId, savoyPoolUrl, savoyStatusUrl } from "./aland-savoy-status.mjs";
 
@@ -62,17 +65,21 @@ export function nordicRoute(market, facility, now, frederiksbergInScope) {
       norwegianAuditRenewal(facility.id, now) ?? norwegianPools.find(entry => entry.id === facility.id)
     : undefined;
   if (norwegian?.id === "no-bakkenteigen-svommehall" && !isBakkenteigenIdentity(facility, section)) return;
-  if (norwegian?.matches && !norwegian.matches(facility, section)) return;
   if (norwegian?.through && new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Oslo" }).format(now) > norwegian.through)
     return amenityPages(market, facility).length || nordicReviewedArticles(market, facility, now.toISOString(), true).length
       ? { filtersOnly: true } : undefined;
+  if (norwegian?.matches && !norwegian.matches(facility, section)) return;
   const officialClosure = market === "is" && icelandOfficialClosures.find(entry => entry.id === facility.id);
   const iceland = market === "is" ? icelandPools.find(entry => entry.id === facility.id) : undefined;
   if (iceland?.destination && !iceland.destination(facility,section)) return;
-  const danish = market === "dk" ? jetsmarkRoute(danishPools.find(entry => entry.id === facility.id), now) : undefined;
+  const danish = market === "dk"
+    ? kildeskovRoute(jetsmarkRoute(danishPools.find(entry => entry.id === facility.id), now), now)
+    : undefined;
   if (danish?.matches && !danish.matches(facility, section)) return { filtersOnly: true };
-  const finnish = market === "fi"
-    ? finnishSaunaRoute(finnishYearEndRoute(finnishPools.find(entry => entry.id === facility.id), now), now)
+  const finnishPool = market === "fi" ? finnishPools.find(entry => entry.id === facility.id) : undefined;
+  const localEdition = publicJanuaryRoute(vesihiisiRoute(finnishPool, now), now);
+  const finnish = localEdition
+    ? finnishSaunaRoute(finnishYearEndRoute(localEdition, now), now)
     : undefined;
   if (finnish?.matches && !finnish.matches(facility,section)) return;
   if (finnish?.destination && !finnish.destination(facility, section) ||
@@ -116,7 +123,7 @@ export function planNordicSections(route, facility, plan) {
     "stavanger", "aarhus", "drammen", "norwegian", "iceland", "danish", "finnish", "mariehamn",
     "finstrom", "havsvidden", "copenhagen", "odense"].find(key => route[key]) ?? "oslo";
   plan(section.id, "hours", adapter, url, undefined, route[adapter]?.through);
-  for (const field of route.norwegian?.fields ?? []) plan(section.id, field, adapter, url, undefined, route.norwegian.through);
+  for (const field of route[adapter]?.fields ?? []) plan(section.id, field, adapter, url, undefined, route[adapter].through);
   for (const id of route[adapter]?.additionalHours ?? []) {
     if (facility.sections.some(s => s.id === id)) plan(id, "hours", adapter, url, undefined, route[adapter].through);
   }

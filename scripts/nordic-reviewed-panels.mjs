@@ -10,6 +10,8 @@ const hvidovre = "https://friluftsbadet.hvidovre.dk/friluftsbadet";
 const avedoere = "https://aic.hvidovre.dk/svoemmehallen";
 
 const names = new Map([
+  ["https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/naroysund-arena-kolvereid-svommehall/", ["Ordensregler svømmehaller"]],
+  ["https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/rorvik-svommehall/", ["Ordensregler svømmehaller"]],
   [dysjaland, ["Ordensregler"]],
   [moa, ["Moa svømmehall"]],
   [tonsberg, ["Om nedre basseng", "Om øvre basseng", "Garderobeskap", "Trimrom", "Klippekort"]],

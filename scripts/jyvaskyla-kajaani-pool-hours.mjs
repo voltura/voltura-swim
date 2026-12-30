@@ -49,17 +49,39 @@ const parseTime = time => {
   return Number(hours) * 60 + Number(minutes);
 };
 
+// Kajaani's 50 m configuration starts on 12 January. The published pool
+// inventory lists separate 25 m basins. Describe the temporary lane setup
+// without asserting a permanent 50 m pool or extending Sunday swim time.
+function januaryLaneNotes(blocks) {
+  const title = normalize("50m aukioloajat (12.1.2027. eteenpäin)");
+  const index = blocks.findIndex(block => block.head && block.text === title);
+  const lines = ["Maanantai klo 6.00-7.30", "Tiistai klo 8.00–20.00", "Keskiviikko klo 6.00-7.30",
+    "Sunnuntai klo 14.00-19.00", "Hyppytorni",
+    "Hyppytorni avoinna kaikkina muina aikoina, paitsi kun 50 metrin radat ovat avoinna. Näinä aikoina ei pääse hyppimään.",
+    "Poikkeavista ajoista ilmoitamme netissä sekä somekanavillamme.", "Kuntosalin aukioloajat"];
+  if (index < 0 || blocks.filter(block => block.text === title).length !== 1 ||
+      !lines.every((line, i) => blocks[index + i + 1]?.text === normalize(line))) return;
+  return ["50 metrin radat 12.1.2027 alkaen ma ja ke klo 6–7.30, ti klo 8–20 ja su klo 14–19. Sunnuntaina uintiaika päättyy klo 18.30.",
+    "Hyppytorni on suljettu 50 metrin ratojen ollessa käytössä."];
+}
+
 export const jyvaskylaKajaaniPools = cities.map(row => ({ id: row.id, url: row.url, parse(html, source, id) {
   const day = localDate.format(new Date(source.checkedAt));
-  if (id !== row.id || source.url !== row.url || day < datesFrom || day > datesTo) throw new Error("Finnish city review expired or source mismatched");
+  const kajaani = row.id === "fi-vesiliikuntakeskus-kaukavesi";
   const $ = load(html);
+  const canonical = $('head link[rel="canonical"]');
+  const winter = kajaani && day >= "2026-12-30" && canonical.length === 1 && canonical.attr("href") === row.url;
+  const last = winter ? "2027-01-31" : datesTo;
+  if (id !== row.id || source.url !== row.url || day < datesFrom || day > last ||
+      (kajaani && day >= "2026-12-30" && canonical.length && !winter)) {
+    throw new Error("Finnish city review expired or source mismatched");
+  }
   $("main [hidden], main [aria-hidden=true], main template, main [style*='display:none'], main [style*='display: none']").remove();
   const main = $("main");
   const blocks = main.find("h2,h3,h4,p,li").toArray()
     .filter(el => !$(el).find("h2,h3,h4,p,li").length)
     .map(el => ({ head: /^h[234]$/u.test(el.name), text: normalize($(el).text()) }));
   const title = normalize($("h1").first().text());
-  const kajaani = row.id === "fi-vesiliikuntakeskus-kaukavesi";
   const region = heading => {
     const matches = blocks.flatMap((part, i) => part.head && part.text.replace(/:$/u, "") === normalize(heading) ? [i] : []);
     if (matches.length !== 1) throw new Error("Reviewed Finnish city schedule changed: missing or duplicate section");
@@ -68,7 +90,11 @@ export const jyvaskylaKajaaniPools = cities.map(row => ({ id: row.id, url: row.u
     return blocks.slice(start + 1, end === -1 ? undefined : end).map(part => part.text);
   };
   const regular = region(kajaani ? "Kaukaveden aukioloajat" : "Aukioloajat");
-  const holiday = region(kajaani ? "Poikkeavat aukioloajat" : "Ajankohtaista");
+  const heading = kajaani ? "Poikkeavat aukioloajat" : "Ajankohtaista";
+  const noHoliday = winter && day > datesTo && !blocks.some(b => b.head && b.text.startsWith(normalize(heading)));
+  const holiday = noHoliday ? [] : region(heading);
+  const first = !winter ? datesFrom : day > datesTo ? "2027-01-07" : day > "2027-01-01" ? "2027-01-02" : "2026-12-28";
+  const relevant = row.dates.filter(([date]) => date >= first);
   const regularRows = regular.filter(part => /^(?:maanantai|tiistai|keskiviikko|torstai|perjantai|lauantai|sunnuntai)\b/u.test(part));
   const reviewedRows = row.regular.map(normalize);
   const dates = new Set(row.dates.map(([, , proof]) => normalize(proof)));
@@ -86,7 +112,8 @@ export const jyvaskylaKajaaniPools = cities.map(row => ({ id: row.id, url: row.u
     !(row.guards ?? []).every(guard => regular.includes(normalize(guard))) ||
     regular.filter(part => rule.test(part)).length !== row.rules.length ||
     !row.rules.every(proof => regular.includes(normalize(proof))) ||
-    ![...dates].every(proof => holiday.filter(part => part === proof).length === 1) || ambiguousHoliday) {
+    !relevant.every(([, , proof]) => holiday.filter(part => part === normalize(proof)).length === 1) || ambiguousHoliday ||
+    (winter && regular.some(part => /suljettu|poikkeus|poikkeavat|kilpailu|kiinni/u.test(part)))) {
     throw new Error("Reviewed Finnish city schedule changed");
   }
   const matching = signal => blocks.some(part => part.text === normalize(signal));
@@ -95,12 +122,12 @@ export const jyvaskylaKajaaniPools = cities.map(row => ({ id: row.id, url: row.u
     { kind: "entry", label: "Sisäänpääsy", offset: row.gate }];
   const slots = (times, offset) => times.length ? [{ start: times[0], end: times[1] - offset }] : [];
   const week = (row.order ?? [0,1,2,3,4,5,6]).map(i => parsed[i]);
-  const notes = [...row.notes, ...(row.temporary && day <= "2026-12-18" && matching(row.temporary)
+  const notes = [...(winter && januaryLaneNotes(blocks) || row.notes), ...(row.temporary && day <= "2026-12-18" && matching(row.temporary)
     ? ["50 metrin allas on puolitettu 18.12.2026 asti."] : [])];
   return {
     hours: groups.map(({ kind, label, offset }) => ({ label, kind, ...(kind === "swim" && { facilityOnly: true }),
-      source, notes: kind === "swim" ? notes : [], validFrom: datesFrom, validTo: datesTo, week: week.map(times => slots(times, offset)) })),
-    exceptions: [...row.dates].sort(([a],[b]) => a.localeCompare(b)).flatMap(([date, times]) => groups.map(({kind,label,offset}) =>
+      source, notes: kind === "swim" ? notes : [], validFrom: first, validTo: last, week: week.map(times => slots(times, offset)) })),
+    exceptions: relevant.sort(([a],[b]) => a.localeCompare(b)).flatMap(([date, times]) => groups.map(({kind,label,offset}) =>
       ({ from: date, to: date, kind, label, intervals: slots(times, offset) }))),
   };
 } }));

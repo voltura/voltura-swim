@@ -1,13 +1,39 @@
 import { admissionVisible } from "../src/model.ts";
 import { isDeepStrictEqual } from "node:util";
-import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
+import { finnishTicketArticle } from "./fi-ticket-articles.mjs";
+import { retirePriceNote } from "./nordic-ticket-notes.mjs";
 import { reviewSlot, ticketReviewSlots } from "./nordic-review-slots.mjs";
 import { finnishTicketReviews } from "./fi-reviewed-tickets.mjs";
+import { finnishTicketTables } from "./fi-ticket-tables.mjs";
 
-const slots = ticketReviewSlots(finnishTicketReviews.map(item => item.url));
-const venues = Map.groupBy(finnishTicketReviews, item => item.facility ?? item.section);
+import { finnishSaunaVisitorTickets } from "./fi-sauna-visitor-tickets.mjs";
+
+import { finnishGeoparkTickets } from "./fi-geopark-ticket.mjs";
+
+import { finnishWinterTickets } from "./fi-winter-tickets.mjs";
+
+import { finnishBookingTickets } from "./fi-booking-tickets.mjs";
+
+import { puikkariTickets } from "./northern-ostrobothnia-pool-hours.mjs";
+import { uunisaunaTickets } from "./fi-uunisauna-tickets.mjs";
+
+// A replacement link or booking quote must be read successfully on the
+// publisher before it can supersede an earlier price, even on the first run.
+const liveChecks = new Set([
+  ...puikkariTickets,
+  ...uunisaunaTickets,
+  ...finnishBookingTickets,
+  ...finnishWinterTickets,
+  ...finnishGeoparkTickets,
+  ...finnishSaunaVisitorTickets,
+]);
+const reviews = [...finnishTicketReviews, ...finnishTicketTables, ...liveChecks];
+const slots = ticketReviewSlots(reviews.map(item => item.url));
+const venues = Map.groupBy(reviews, item => item.facility ?? item.section);
 const day = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Helsinki" });
 const current = (item, checkedAt) => Date.parse(checkedAt) >= Date.parse(item.checkedAt) &&
+  (!item.from || day.format(new Date(checkedAt)) >= item.from) &&
+  (!item.expiresAt || Date.parse(checkedAt) + 86_400_000 < Date.parse(item.expiresAt)) &&
   // Never let a full 24-hour price window extend beyond a seasonal tariff.
   (!item.through || day.format(new Date(Date.parse(checkedAt) + 86_400_000)) <= item.through);
 
@@ -23,6 +49,7 @@ export function finnishTicketPages(market, facility, checkedAt, planning = false
   for (const item of venues.get(facility.id) ?? []) {
     const section = facility.sections.find(s => s.id === item.section);
     if (facility.municipalityCode !== item.code || !matchesSection(item, section) || !current(item, checkedAt) ||
+        (item.owner && (facility.name !== item.owner || (facility.operator ?? null) !== item.operator)) ||
         (!planning && reviewSlot(checkedAt) % 24 !== slots.get(item.url))) continue;
     result.push({ sectionId: section.id, url: item.url, keys: ["admission"], item });
   }
@@ -33,12 +60,16 @@ export function applyFinnishTicketPage(page, section, html, checkedAt) {
   const { item } = page;
   if (page.url !== item.url || !matchesSection(item, section) || page.sectionId !== section.id ||
       !current(item, checkedAt)) throw Error("Unexpected Finnish ticket destination or date");
-  const article = nordicPageFingerprint(html, item.url);
-  if (article.digest !== item.digest || !item.evidence.every(phrase =>
-    article.text.toLowerCase().includes(phrase.toLowerCase()))) {
-    throw Error("Finnish entry price or ticket conditions changed");
+  if (item.verify) {
+    if (item.verify(html, checkedAt) !== true) throw Error("Finnish ticket evidence changed");
+  } else {
+    const article = finnishTicketArticle(html, item.url);
+    if (article.digest !== item.digest || !item.evidence.every(phrase =>
+      article.text.toLowerCase().includes(phrase.toLowerCase()))) {
+      throw Error("Finnish entry price or ticket conditions changed");
+    }
   }
-  updateOffers(item, section, checkedAt);
+  return updateOffers(item, section, checkedAt);
 }
 
 // First publication can precede this URL's next twelve-hour slot. Only
@@ -49,7 +80,8 @@ export function applyReviewedFinnishTickets(catalogue, checkedAt) {
   let changed = false;
   for (const facility of catalogue.facilities) {
     for (const { sectionId, item } of finnishTicketPages(catalogue.market, facility, checkedAt, true)) {
-      if (!admissionVisible(item, now)) continue;
+      // An announced price needs an actual check on or after its effective date.
+      if (liveChecks.has(item) || !current(item, item.checkedAt) || !admissionVisible(item, now)) continue;
       const section = facility.sections.find(s => s.id === sectionId);
       if (updateOffers(item, section, item.checkedAt)) changed = true;
     }
@@ -60,11 +92,30 @@ export function applyReviewedFinnishTickets(catalogue, checkedAt) {
 function updateOffers(item, section, checkedAt) {
   // Another page may cover a different service at the same site. Do not
   // re-date its ticket, a later decision, or an edited translation.
-  const offers = section.admission?.filter(row => row.url === item.url && row.prices?.length) ?? [];
-  if (!offers.length || !offers.every(row => Date.parse(row.checkedAt) < Date.parse(checkedAt))) return;
+  const offers = section.admission?.filter(row => row.prices?.length &&
+    (row.url === item.url || row.url === item.previousUrl)) ?? [];
+  if (!offers.length || !offers.every(row => Date.parse(row.checkedAt) < Date.parse(checkedAt))) return false;
   const values = offers.map(({ checkedAt: _at, url: _url, ...row }) => row);
   const updated = item.updated ?? item.offers;
-  if (!isDeepStrictEqual(values, item.offers) && !isDeepStrictEqual(values, updated)) return;
-  offers.forEach((offer, i) => Object.assign(offer, structuredClone(updated[i]), { checkedAt }));
+  if (!offers.every(row => row.url === offers[0].url)) return false;
+  const original = isDeepStrictEqual(values, item.offers) ||
+    (item.previousUrl === offers[0].url && item.seedOffers && isDeepStrictEqual(values, item.seedOffers));
+  const renewed = offers[0].url === item.url && isDeepStrictEqual(values, updated);
+  if ((!original && !renewed) || !updated.length) return false;
+  // A page may now list sauna admission separately from a changing-room
+  // key. Replace only this source's exact offers and retain all others.
+  section.admission = section.admission.flatMap(row => {
+    if (row === offers[0]) return updated.map(value => ({ ...structuredClone(value), url: item.url, checkedAt }));
+    return offers.includes(row) ? [] : [row];
+  });
+  // The shop can move its product and the associated booking link together.
+  // Leave independently edited links and newer booking checks alone.
+  if (item.previousBooking && isDeepStrictEqual(section.booking, [item.previousBooking]) &&
+      (!section.sources?.booking || (section.sources.booking.url === item.previousBooking.url &&
+        Date.parse(section.sources.booking.checkedAt) <= Date.parse(checkedAt)))) {
+    section.booking[0] = { ...item.previousBooking, url: item.url };
+    if (section.sources?.booking) section.sources.booking = { url: item.url, checkedAt };
+  }
+  retirePriceNote(section, item, checkedAt);
   return true;
 }

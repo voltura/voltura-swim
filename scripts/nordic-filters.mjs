@@ -1,5 +1,11 @@
+import { createUunisaunaReader } from "./fi-uunisauna-tickets.mjs";
+import { puikkariFilterReader } from "./puikkari-source.mjs";
 import { fetchNorwegianArticle } from "./nordic-html-source.mjs";
 import { fetchIcelandicArticle } from "./blue-lagoon-articles.mjs";
+import { oppkokTicketPages, applyOppkokTicket } from "./oppkok-tickets.mjs";
+import { danishAdmissionPage, applyDanishAdmissionPage } from "./danish-admission-pages.mjs";
+import { danishTicketPoster, applyDanishTicketPoster } from "./danish-ticket-poster.mjs";
+import { finnishTicketDocuments, applyFinnishTicketDocument } from "./fi-ticket-documents.mjs";
 import { finnishTicketPages, applyFinnishTicketPage } from "./fi-ticket-pages.mjs";
 import { mariebadTariffPage, applyMariebadTariff } from "./aland-mariebad-tariff.mjs";
 import { finnishVisitorPages, applyFinnishVisitorPage } from "./fi-visitor-pages.mjs";
@@ -22,7 +28,7 @@ import { fetchNordicSource, tryNordicSource } from "./nordic-source-resilience.m
 export async function refreshNordicFilters({ independentOnly = false, candidate, facility, index, checkedAt, plan, canStartSource,
   sharedDownload, ordinaryDownload, requiredPage, fetchImpl, finnishFailures, danishFailures, norwegianFailures, icelandFailures, report, onDanishFilterSource }) {
   const { market } = candidate;
-  const articleReader = { fi: fetchFinnishPage, is: fetchIcelandicArticle, no: fetchNorwegianArticle }[market] ?? fetchNordicSource;
+  let articleReader = { fi: fetchFinnishPage, is: fetchIcelandicArticle, no: fetchNorwegianArticle }[market] ?? fetchNordicSource;
   const section = facility.sections[0];
   const copenhagenFilters = copenhagenPoolFilterSource(market, facility, section);
   const aarhusFilters = aarhusPoolFilterSource(market, facility, section);
@@ -58,6 +64,18 @@ export async function refreshNordicFilters({ independentOnly = false, candidate,
   for (const page of nordicReviewedArticles(market, facility, checkedAt, Boolean(plan))) {
     filterSources.push({ url: page.url, page, apply: applyNordicReviewedArticle, independent: true, adapter: "nordicReviewedArticle" });
   }
+  for (const page of oppkokTicketPages(market, facility, checkedAt, Boolean(plan), canStartSource)) {
+    filterSources.push({ url: page.url, page, apply: applyOppkokTicket, adapter: "oppkokTicket", independent: true });
+  }
+  const admission = danishAdmissionPage(market, facility, checkedAt, Boolean(plan), canStartSource);
+  if (admission) filterSources.push({ url: admission.url, page: admission, apply: applyDanishAdmissionPage,
+    adapter: "danishAdmission", independent: true });
+  const poster = danishTicketPoster(market, facility, checkedAt, Boolean(plan), canStartSource);
+  if (poster) filterSources.push({ url: poster.url, page: poster, apply: applyDanishTicketPoster,
+    adapter: "danishTicketPoster", independent: true });
+  for (const page of finnishTicketDocuments(market, facility, checkedAt, Boolean(plan))) {
+    filterSources.push({ url: page.url, page, apply: applyFinnishTicketDocument, adapter: "finnishTicketDocument", independent: true });
+  }
   for (const page of finnishTicketPages(market, facility, checkedAt, Boolean(plan))) {
     // Åland reuses several pool pages for both amenities and prices. Keep
     // one planned download but validate each field independently at runtime.
@@ -65,6 +83,16 @@ export async function refreshNordicFilters({ independentOnly = false, candidate,
       source.url === page.url && source.page?.sectionId === page.sectionId);
     if (shared) shared.page.keys = [...new Set([...shared.page.keys, ...page.keys])];
     else filterSources.push({ url: page.url, page, apply: applyFinnishTicketPage, adapter: "finnishTicket", independent: true });
+  }
+  if (ordinaryDownload && market === "fi" && facility.id === "fi-uunisauna-karkkila") {
+    const ordinary = articleReader;
+    const reader = createUunisaunaReader({ fetchImpl, canStartSource,
+      ticketDue: filterSources.some(source => source.adapter === "finnishTicket" &&
+        source.url === "https://uunisauna.fi/collections/varaa-yleinen-saunavuoro") });
+    articleReader = (url, options) => reader.handles(url) ? reader.read(url) : ordinary(url, options);
+  }
+  if (ordinaryDownload && market === "fi" && facility.id === "fi-virkistysuimala-puikkari") {
+    articleReader = puikkariFilterReader(filterSources, { fetchImpl, canStartSource }, articleReader);
   }
   const failures = {no:norwegianFailures,is:icelandFailures,fi:finnishFailures,dk:danishFailures}[market];
   for (const { url: factsUrl, access, page, apply, adapter, document, independent } of filterSources) {
@@ -89,11 +117,17 @@ export async function refreshNordicFilters({ independentOnly = false, candidate,
     if (page?.readDocument && !ordinaryDownload && fetchImpl === globalThis.fetch) continue;
     const verified = await tryNordicSource(`${facility.name} · filters · ${factsUrl}`, async () => {
       const draft = structuredClone(facility);
-      const html = await sharedDownload(factsUrl, page?.readDocument
-        ? url => page.readDocument(url, fetchImpl)
-        : (page || finnishFilters || municipalFilters || spaFilters) && ordinaryDownload
-        ? url => articleReader(url, { fetchImpl, retries: 0 })
+      const readPage = url => sharedDownload(url, (page || finnishFilters || municipalFilters || spaFilters) && ordinaryDownload
+        ? address => articleReader(address, { fetchImpl, retries: 0 })
         : requiredPage);
+      let html = page?.readDocument
+        ? await sharedDownload(factsUrl, url => page.readDocument(url, fetchImpl))
+        : await readPage(factsUrl);
+      // A booking widget or second, linked venue page can supply the missing
+      // evidence. Keep that result separate from the shared original HTML.
+      if (apply === applyFinnishTicketPage && page.item.read) {
+        html = await page.item.read({ url: factsUrl, html, checkedAt, canStartSource, fetchImpl, ordinaryDownload, readPage });
+      }
       if (page) apply(page, draft.sections.find(s => s.id === page.sectionId), html, checkedAt);
       else if (access) applyMunicipalPoolAccess(access, draft.sections[0], html, checkedAt);
       else if (copenhagenFilters) applyCopenhagenPoolFilters(copenhagenFilters, draft.sections[0], html, checkedAt);

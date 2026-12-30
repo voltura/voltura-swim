@@ -1,6 +1,8 @@
+import { createHash } from "node:crypto";
 import { isDeepStrictEqual as same } from "node:util";
 import { load } from "cheerio";
 import { norwayAuditPools, norwayAuditProgramme } from "./norway-audit-winter-hours.mjs";
+import { fetchNordicSource } from "./nordic-source-resilience.mjs";
 import { winterDocument } from "./nordic-winter-document.mjs";
 import { applyRoaAccess, ownsRoaAccess, readRoaPrices } from "./roabadet-drop-in.mjs";
 
@@ -38,7 +40,35 @@ function roa() {
     change(31, 31, [early, ...hours(480, 720)]), change(1, 1)];
 }
 
+// Both Furumo timetable panels agree with the previously reviewed winter
+// edition for 30 Dec onward. The surrounding header contains unrelated
+// off-screen links. Never follow or publish them. Pin both *entire* pages,
+// except for WordPress's per-request style marker, including the header,
+// notices and every href. Only recheck a matching existing timetable.
+const furumo = "no-furumo-svommehall";
+function furumoDocument(html) {
+  const page = html.replace(/\/\*wp_block_styles_on_demand_placeholder:[a-f0-9]{13}\*\//u, "");
+  return { digest: createHash("sha256").update(page).digest("hex") };
+}
+
+function readFurumo(url, fetchImpl) {
+  return fetchNordicSource(url, { retries: 0, fetchImpl: async (target, options) => {
+    if (target !== url) throw Error("Furumo timetable redirect rejected");
+    const result = await fetchImpl(target, options);
+    if (result.status !== 200 || result.url !== url || result.redirected || result.headers.has("refresh") ||
+      !/^text\/html(?:;|$)/iu.test(result.headers.get("content-type"))) {
+      await result.body?.cancel();
+      throw Error("Unexpected Furumo response " + result.status + " for " + url);
+    }
+    return result;
+  } });
+}
+
 export const norwegianAuditRenewals = [
+  { id: furumo, proof: "97dc28cf0e869433f6c5a8781543a80b9f696b1f100d8f100330dd0b84933301",
+    extraUrl: "https://furumo-svommehall.no/apningstider/jul-2026/",
+    extraProof: "2646b77246102d0d3d68c82bb87657817181814816fb64d15e45387d43d93015",
+    changes: ({ week }) => [change(30, 30, week[5]), change(31, 31, hours(600, 900)), change(1, 1)] },
   { id: "no-ueneshallen", proof: "75d1fbfcb662aed973607ee1d6cc5f56799730481c5a45632d6350d2e2c07f44",
     changes: () => [newYear()] },
   { id: "no-tropicana-badeland", proof: "b55eeccfbe5eb530439188b34b2955eb8b6c94b592a0372aac6833f8c41b6ab7",
@@ -127,10 +157,18 @@ export function norwegianAuditPool(spec, now) {
   const url = previous.url(id);
   return {
     id, through, url: previous.url, extraUrl: spec.extraUrl,
+    ...(id === furumo && { async collectTimetable(source, fetchImpl) {
+      const html = await readFurumo(url, fetchImpl);
+      const extraHtml = await readFurumo(spec.extraUrl, fetchImpl);
+      return this.parse(html, source, id, extraHtml);
+    } }),
     ...(spec.dropIn && { applyAccess: applyRoaAccess, fields: ["visitor", "admission"] }),
     matches(facility, section) {
       // The former route checks the original members-only identity. Establish
       // the verified transition separately before reusing its venue checks.
+      if (id === furumo && (!section.hours.length || section.notices?.length || section.sources.status ||
+        facility.operator !== previous.name || section.address !== "Furumoveien, 3360 Geithus" ||
+        !same(section.location, [59.939, 9.963]))) return false;
       if (spec.dropIn ? !ownsRoaAccess(section, now) : section.memberSwimming) return false;
       return !facility.upcoming && facility.name === previous.name && section.environment === "indoor" &&
         !section.reservationOnly && !section.nonPublicAccess &&
@@ -139,10 +177,11 @@ export function norwegianAuditPool(spec, now) {
     },
     parse(html, source, key, extraHtml) {
       const today = oslo.format(new Date(source.checkedAt));
-      const { digest } = id === "no-oyatun-svommehall" ? oyatunDocument(html) : winterDocument(html);
+      const document = id === furumo ? furumoDocument : winterDocument;
+      const { digest } = id === "no-oyatun-svommehall" ? oyatunDocument(html) : document(html);
       if (id !== key || url !== source.url || today < from || today > through ||
         digest !== spec.proof && !spec.expiredRows?.some(([day, proof]) => day < today && digest === proof) ||
-        spec.extraUrl && (!extraHtml || winterDocument(extraHtml).digest !== spec.extraProof)) {
+        spec.extraUrl && (!extraHtml || document(extraHtml).digest !== spec.extraProof)) {
         throw Error(id + " winter opening hours or admission needs review");
       }
       return { ...programme(spec, previous, source),

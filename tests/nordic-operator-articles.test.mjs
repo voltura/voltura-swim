@@ -29,11 +29,17 @@ test("Iceland operator articles stay pinned to the original venue and actual wee
     assert.ok(article, review.sectionId);
     const next = new Date(Date.parse(at) + ((article.slot + article.interval - reviewSlot(at) % article.interval) %
       article.interval) * 1_800_000).toISOString();
-    assert.ok(nordicReviewedArticles("is", facility, next).includes(article));
-    assert.equal(nordicReviewedArticles("is", facility, new Date(Date.parse(next) + 1_800_000).toISOString())
-      .includes(article), false);
+    // A page shared with a future tariff gets a fresh list of active rules
+    // on every call. The same venue and exact reviewed rule must be scheduled.
+    const scheduled = stamp => nordicReviewedArticles("is", facility, stamp).filter(page =>
+      page.sectionId === review.sectionId && page.url === review.url && page.rules.includes(review));
+    const active = scheduled(next);
+    assert.equal(active.length, 1, review.sectionId);
+    assert.equal(active[0].slot, article.slot);
+    assert.equal(active[0].interval, article.interval);
+    assert.equal(scheduled(new Date(Date.parse(next) + 1_800_000).toISOString()).length, 0);
     section.name += " (different site)";
-    assert.ok(!nordicReviewedArticles("is", facility, next).includes(article));
+    assert.equal(scheduled(next).length, 0);
     const prior = structuredClone(section);
     applyNordicVisitorReview("is", facility, section, { facility, section }, at);
     for (const key of Object.keys(review.amenities ?? {})) assert.deepEqual(section.amenities[key], prior.amenities[key]);

@@ -1,4 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
+import { retirePriceNote } from "./nordic-ticket-notes.mjs";
 import { isNordicReviewDestination } from "./nordic-review-destination.mjs";
 import { danishTicketReviews } from "./danish-ticket-reviews.mjs";
 import { norwegianTicketReviews } from "./norwegian-ticket-reviews.mjs";
@@ -41,6 +42,7 @@ export function recordNordicTicket(section, review, source, rechecked = false) {
         !(Date.parse(active.checkedAt) <= Date.parse(source.checkedAt)))) return false;
   }
   section.admission = [{ ...source, ...structuredClone(review.offer) }];
+  if (rechecked) retirePriceNote(section, review, source.checkedAt);
   return true;
 }
 

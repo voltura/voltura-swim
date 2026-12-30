@@ -418,6 +418,24 @@ const rules = {
   },
   "warmbadhuset-vastervik": {
     url: "https://slottsholmen.com/spa/",
+    // This weekly table is undated. The January–December envelope belongs
+    // to the seasonal reader, not to the public spa entrance terms.
+    continuous({ $, group }) {
+      const area = visible($, 'main .o-gutter-bottom-md:has(h2:contains("Öppettider & parkering"))');
+      const table = area.find(".o-wysiwyg-content table.c-table");
+      if (area.length !== 1 || table.length !== 1 || !only(area.find("h2"), "Öppettider & parkering") ||
+          !normal(table.prev("p").text()).startsWith("Receptionen är bemannad tisdag-söndag ") ||
+          normal(table.next("p").text()) !== "*Observera att ändringar kan förekomma. Se avvikande öppettider.") return false;
+      const labels = ["Tisdag till torsdag", "Fredag till Lördag", "Söndag"];
+      const rows = table.find("tr").toArray();
+      return rows.length === 3 && rows.every((row, i) => {
+        const [label, time, extra] = lines($, $(row).children("td"));
+        if (extra || label !== labels[i] || !/^\d{2}:\d{2}\s*[-–]\s*\d{2}:\d{2}\*$/u.test(time)) return false;
+        const [interval] = clockRanges(time);
+        const [from, to] = [[1, 4], [4, 6], [6, 7]][i];
+        return group.week.slice(from, to).every(([day]) => day.start === interval.start && day.end === interval.end);
+      });
+    },
     check({ $, group }) {
       const rows = published($, "main .o-wysiwyg-content");
       return group.week[0]?.length === 0 && group.week.slice(1).every(day => day?.length === 1) &&
@@ -623,6 +641,10 @@ function applyOffer(rule, venue, $, facts, calendar, source, table, today) {
   group.week = group.week.map(rule.book ?? ((day, i) => rule.weekday !== undefined && i !== rule.weekday ? day : day?.map(qualify) ?? null));
   if (rule.prebooked) delete group.poolKind;
   group.facilityOnly = true;
+  if (rule.continuous?.({ $, group })) {
+    delete group.validFrom;
+    delete group.validTo;
+  }
   if (rule.slots) group.weeklyBookingSlots = true;
   if (rule.proof) table.bookingSource = { url: rule.proof, checkedAt: source.checkedAt };
   if (rule.includeExceptions) {

@@ -12,6 +12,7 @@ const turkuPages = new Set([
   "https://www.turku.fi/impivaaran-uimahalli/impivaaran-uimahallin-muut-palvelut",
   "https://www.turku.fi/impivaaran-uimahalli/uimakoulut-ja-vauvauinti-impivaarassa",
   "https://www.turku.fi/impivaaran-uimahalli/vesijumppa-ja-vesijuoksu-impivaaran-uimahallissa",
+  "https://www.turku.fi/liikunta/liikuntapalveluiden-hinnasto",
   "https://www.turku.fi/kupittaan-maauimala",
   "https://www.turku.fi/kupittaan-maauimala/kupittaan-maauimalan-altaat-tilat-ja-palvelut",
   petrelius,
@@ -26,16 +27,26 @@ const kotkaPages = new Set([
   "https://www.kotka.fi/vapaa-aika/liikunta/uimahallit/karhulan-uimahalli/",
   "https://www.kotka.fi/vapaa-aika/liikunta/uimahallit/kotkan-uimala-katariina/",
 ]);
+const vesihiisiTariff = "https://www.rovaniemi.fi/Vapaa-aika/Liikuntapalvelut/Uimahalli-Vesihiiden-Hinnasto--price-list";
 const kotkaTariff = "https://www.kotka.fi/wp-content/uploads/2026/09/Liikuntapalveluiden-harjoitusvuoromaksut-tilavuokrat-ja-palvelumaksut-1.9.2026.pdf";
 
 export function finnishTariffFallback(url, error, read = readPoolPage) {
   if (url === kotkaTariff && error.cause?.code === "UNABLE_TO_VERIFY_LEAF_SIGNATURE") return read(url);
 }
 
+// Lenovo, 30 Dec 2026. These two public spa articles return HTTP 429
+// without a cooldown to Node, but HTTP 200 on the exact URL in Chromium.
+// A Retry-After response always defers the check to a future run.
+const laplandSpaPages = new Set([
+  "https://www.laplandhotels.com/fi/hotellit-ja-kohteet/luosto/lapland-hotels-luostotunturi/kylpyla",
+  "https://www.laplandhotels.com/fi/hotellit-ja-kohteet/yllas/lapland-hotels-saaga/kylpyla",
+]);
+
 // Lenovo, 12 Dec 2026. These Turku pages time out. Both Vesihiisi documents
 // need Chromium's certificate chain handling and a Swedish browser profile.
 export function finnishBrowserFallback(url, error, read = readPoolPage) {
-  if (kotkaPages.has(url) && error.cause?.code === "UNABLE_TO_VERIFY_LEAF_SIGNATURE") return read(url);
+  if (laplandSpaPages.has(url) && error.status === 429 && error.retryAfter === undefined) return read(url);
+  if ((kotkaPages.has(url) || url === vesihiisiTariff) && error.cause?.code === "UNABLE_TO_VERIFY_LEAF_SIGNATURE") return read(url);
   if (turkuPages.has(url) && error.name === "TimeoutError") return read(url);
   if ((url === vesihiisiUrl || url === vesihiisiEventUrl) &&
       (error.status === 403 || error.cause?.code === "UNABLE_TO_VERIFY_LEAF_SIGNATURE")) return read(url);
@@ -53,6 +64,10 @@ const scandicPages = new Set([
 // Only these municipal pages returned HTTP 500 for an ordinary request
 // and HTTP 200 on the same HTTPS URL with Finnish HTML headers on Lenovo.
 const municipalPages = new Set([
+  "https://www.paimio.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/uimahalli-solina/hinnasto/",
+  "https://www.valkeakoski.fi/kulttuuri-ja-liikunta/liikunta/liikuntapaikat/uimahalli/",
+  "https://www.kuusamo.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntakeskus/liikuntakeskuksen-hinnasto/",
+  "https://www.paimio.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/ulkoliikunta/uimarannat/maauimalan-sauna/",
   "https://www.riihimaki.fi/ela-ja-voi-hyvin/liikunta/ulkoliikuntapaikat/maauimala/",
   "https://www.riihimaki.fi/ela-ja-voi-hyvin/liikunta/sisaliikuntapaikat/uimahalli/",
   "https://www.riihimaki.fi/asukaslehti/10-saunaa-ja-yhdeksan-muuta-faktaa-riihimaen-uimahallista/",

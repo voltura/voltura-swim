@@ -13,8 +13,9 @@
 // Edition window: 2026-12-08 → 2027-01-31. Re-review before 2027-01-31.
 // Pool facts, contacts, amenities and spa are NOT returned here (except where
 // noted). Those go via the reviewed seed.
+import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
 import {
-  editionStart, editionUntil, finHolidayDays, finWeekdaysLong,
+  editionStart, editionUntil, finHolidayDays, finWeekdaysLong, dateIn,
   asDate, weekdayOf, assertEdition, parseClock, parseInterval,
   parseDayGroup, hoursEntry, mainLines, findTable, requireText, checkWeekday,
   exceptionListForKind, applyOffset,
@@ -457,7 +458,23 @@ export function tornioPoolUrl(id) {
     ? "https://www.tornio.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/"
     : undefined;
 }
-export function parseTornioPool(html, source, id) {
+export const tornioExceptionsUrl =
+  "https://tornio.oncloudos.com/cgi/DREQUEST.PHP?page=meetingitem&id=F479F959XAB06X444EX9F14X3A69578DFA4C-7";
+
+// On 30 December the hall removed the holiday banner. The city's approved
+// 18 August decision (§81) still gives the exceptions. Pin both sources.
+// Only the five course-sale reminders may disappear without a new review.
+function checkTornioWinter(html, source, id, decisionHtml) {
+  if (source.url !== tornioPoolUrl(id) || !decisionHtml) throw Error("Missing Tornio holiday decision");
+  const decision = nordicPageFingerprint(decisionHtml, tornioExceptionsUrl);
+  const pool = nordicPageFingerprint(html.replaceAll("(myynti alkaa 4.1 kl0 13)", ""), source.url);
+  if (decision.digest !== "6d897220c46c235cddaa6977a2b5e071985abaa8edc9f93f8f05c1a09313994f" ||
+      pool.digest !== "417a5ca63fda510ca203edafc03dfa9014b708bdcf65ca92d36706c33fa7b88e") {
+    throw Error("Tornio timetable or approved holiday decision changed");
+  }
+}
+
+export function parseTornioPool(html, source, id, decisionHtml) {
   if (!tornioPoolUrl(id)) throw new Error(`Not a Tornio pool: ${id}`);
   assertEdition(source);
   const lines = mainLines(html);
@@ -473,8 +490,9 @@ export function parseTornioPool(html, source, id) {
   }
   if (!weekIsFull(week)) throw new Error("Incomplete Tornio weekday timetable");
   const overridePattern = /^(ma|ti|ke|to|pe|la|su)\s+(\d{1,2})\.(\d{1,2})\.?\s*(?:klo\s*)?(.+)$/u;
+  const winter = dateIn(source) >= "2026-12-30";
   const christmas = lines.includes("*Muina aikoina normaalit aukioloajat");
-  const allowed = christmas ? new Map([
+  const allowed = winter || christmas ? new Map([
     ["2026-12-21", [parseInterval("10-21")]], ["2026-12-22", [parseInterval("7-21")]],
     ["2026-12-23", [parseInterval("7-15")]], ["2026-12-24", []], ["2026-12-25", []],
     ["2026-12-26", []], ["2026-12-27", []], ["2026-12-31", [parseInterval("7-15")]],
@@ -482,6 +500,16 @@ export function parseTornioPool(html, source, id) {
   ]) : new Map([["2026-12-09", [parseInterval("10-21")]]]);
   const swimDated = new Map();
   const entryDated = new Map();
+  if (winter) {
+    checkTornioWinter(html, source, id, decisionHtml);
+    // The minutes mislabel the weekday for 1 January. The dated closure
+    // agrees with the hall's earlier explicit notice. Epiphany is closed.
+    allowed.set("2027-01-06", []);
+    for (const [iso, slots] of allowed) {
+      swimDated.set(iso, applyOffset(slots, -30));
+      entryDated.set(iso, applyOffset(slots, -60));
+    }
+  }
   for (const line of lines) {
     const match = overridePattern.exec(line.toLowerCase());
     const qualified = /^(\d{1,2})\.(\d{1,2})\.(20\d\d) (.+)$/u.exec(line.toLowerCase());
@@ -513,6 +541,7 @@ export function parseTornioPool(html, source, id) {
   }
   if (swimDated.size !== allowed.size) throw new Error("Tornio dated notice incomplete");
   return {
+    ...(winter && { hoursSupplement: { url: tornioExceptionsUrl, checkedAt: source.checkedAt } }),
     hours: [
       hoursEntry("Yleisöuinti", "swim", week.map(slots => applyOffset(slots, -30)), editionStart, editionUntil, source),
       hoursEntry("Kassa", "entry", week.map(slots => applyOffset(slots, -60)), editionStart, editionUntil, source),

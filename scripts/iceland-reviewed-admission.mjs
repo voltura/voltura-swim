@@ -1,3 +1,4 @@
+import { applyIcelandTicketEdition, icelandTicketEdition } from "./iceland-ticket-editions.mjs";
 import { load } from "cheerio";
 import { createHash } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
@@ -41,7 +42,7 @@ const tariffs = new Map([
   ["is-hrunalaug", {
     name: "Hrunalaug", municipality: "Hrunamannahreppur",
     url: "https://hrunalaug.is/",
-    digest: "95e462dea9e0c18743aa39f62662811c6ef91e8b3860c24f8d84a0f60a88175c",
+    digest: "d8533a499fda6e0406bc5404ed145f716cfae3a60f2190a5f352728b62fb29e6",
     title: "Admission", scope: "90 minutes maximum",
     prices: ["Adult 3,000 ISK before 14:00, 3,500 ISK after 14:00",
       "Ages 11–15 2,000 ISK before 14:00, 2,500 ISK after 14:00",
@@ -60,7 +61,7 @@ const tariffs = new Map([
   ["is-secret-lagoon", {
     name: "Secret Lagoon", municipality: "Hrunamannahreppur",
     url: "https://secretlagoon.is/",
-    digest: "917bbbd9ebb40536fb341896a41a3eb8ab3e0d6827c211cd2e91cd552ef05b83",
+    digest: "6647c35fec1a7fbf56e5a896b70601e7a004b73e26b20440c513b6f4a737fea1",
     title: "Admission", scope: "Secret Lagoon",
     prices: ["Ages 15 and older 4,500 ISK", "Ages 14 and younger 260 ISK",
       "Seniors 67+ and people with disabilities 3,300 ISK with current ID"],
@@ -85,6 +86,7 @@ const legacyNotes = new Map([
 ]);
 
 export function applyIcelandTariff(section, offer) {
+  if (!tariffs.has(section.id)) return applyIcelandTicketEdition(section, offer);
   section.admission = [offer];
   const [url, stamp, original, replacement] = legacyNotes.get(section.id);
   const notes = section.visit?.notes;
@@ -92,9 +94,10 @@ export function applyIcelandTariff(section, offer) {
   section.visit.notes = notes.flatMap(note => note === original ? (replacement ? [replacement] : []) : [note]);
 }
 
-export function icelandTariff(facility, now, plan) {
+export function icelandTariff(facility, now, plan, allowBrowser = false) {
   const rule = tariffs.get(facility.id);
-  if (!rule || facility.sections.length !== 1) return;
+  if (!rule) return icelandTicketEdition(facility, now, plan, allowBrowser);
+  if (facility.sections.length !== 1) return;
   const [section] = facility.sections;
   const { name, municipality, digest, ...offer } = rule;
   if (facility.name !== name || facility.municipality !== municipality || section.id !== facility.id ||

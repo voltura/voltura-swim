@@ -42,7 +42,16 @@ test("Mikkeli publishes only supported facility swimming and exact 2026–27 dat
   assert.deepEqual(hoursFor(nais, nais.hours[0], "2026-12-26"), []);
   assert.deepEqual(spans(nais, "2026-12-31"), [[720,960],[960,990]]);
   assert.deepEqual(hoursFor(nais, nais.hours[0], "2027-01-01"), []);
-  assert.equal(hoursFor(nais, nais.hours[0], "2027-01-07"), null);
+  assert.deepEqual(spans(nais, "2027-01-07"), [[855,1140],[1140,1170]]);
+  assert.deepEqual(spans(rant, "2027-01-07"), [[795,1170],[1170,1200]]);
+  assert.deepEqual(spans(nais, "2027-01-09"), [[720,780],[780,1020],[1020,1050]]);
+  assert.deepEqual(spans(rant, "2027-02-22"), [[720,1170],[1170,1200]]);
+  assert.deepEqual(spans(rant, "2027-02-26"), [[795,1170],[1170,1200]]);
+  assert.deepEqual(spans(nais, "2027-03-12"), [[870,1140],[1140,1170]]);
+  assert.deepEqual(spans(nais, "2027-03-13"), [[720,780],[780,1020],[1020,1050]]);
+  assert.deepEqual(spans(nais, "2027-03-27"), []);
+  assert.deepEqual(spans(rant, "2027-03-29"), [[660,1020],[1020,1050]]);
+  assert.equal(hoursFor(nais, nais.hours[0], "2027-04-01"), null);
   assert.ok([rant, nais].every(data => !data.hours.some(group => group.kind === "entry")));
   // Entry exceptions mirror the seeded Christmas rows so refresh cannot
   // erase proven last-entry times (ticket sales end close-60).

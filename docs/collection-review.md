@@ -8,6 +8,16 @@ The headline counts each facility with at least one swimming timetable once, inc
 
 Unassigned counts stored swim programmes without a collector or documented review. Manual reviews have a dated reason and remain visible after their deadline. Sections without any programme are a separate gap.
 
+### Admission prices
+
+A section counts as current while it has a published price checked in the last 24 hours. A scheduled check describes what the collector can verify. The timestamp shows what it actually verified. Compare the same market, section and field in `/research.json` before and after a release. Count new and resolved questions separately because older answers can expire during the comparison.
+
+The Nordic collector distributes recurring price checks across 24 half-hour slots and repeats the cycle twice a day. Facilities that share a tariff can use one download. A reviewed price may appear with the exact time of its original check until its first scheduled renewal. A future tariff requires a check after it takes effect. Where an end date is known, the full display period must fit within that tariff.
+
+For a changed Finnish price, review the complete operator article or the official link and its PDF or poster. Match the destination, old ticket, service, prices and conditions before updating the relevant entry in `scripts/fi-ticket-tables.mjs` or `scripts/fi-ticket-documents-reviewed.mjs`. Verify the next scheduled check, an altered price and a failed download. The latter two must leave the previous time intact. The equivalent checks for other markets live in the Norwegian and Icelandic ticket reviews and the Danish operator readers.
+
+For OPPKOK, a normal download of each of the six Periode booking links returned the same empty application page on Lenovo. The reader in `scripts/oppkok-tickets.mjs` opens Chromium only for those exact links and that response. Check the visible service, conditions and prices for each link separately. Nausta has both shared and private bookings. The reader ignores changes to calendar dates, times and remaining capacity and stops if any other text changes.
+
 ## Windows dashboard
 
 Start `node scripts/collection-dashboard.mjs` from the repository root with Node 26 and open [the local report](http://127.0.0.1:5187/). Only the computer running the server can connect directly. Keep the report out of public hosting and tunnels. Any local process with access to this port can read it. The server never starts jobs or writes to the publisher.

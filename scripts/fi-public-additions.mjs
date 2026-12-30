@@ -6,6 +6,8 @@ const day = value => value ? value.split(",").map(parseInterval) : [];
 const from = "2026-12-11";
 const firstHoliday = "2026-12-22";
 const epiphany = "2027-01-06";
+const january = "2027-01-31";
+const reviewed = "2026-12-30";
 
 // A previous multi-day closure may now appear as separate dated entries.
 // Require exact proof for every day, including kind and any prior metadata.
@@ -107,45 +109,71 @@ function programme(id, url, title, through, read, options = {}) {
   };
 }
 
-const kihnio = programme("fi-kihnion-terapia-allas",
+// Reuse the same source, public-only windows and ownership checks on both
+// sides of Christmas. Only Rateva publishes a New Year bulletin. Do not
+// fill the other two venues' Christmas break with ordinary weekday hours.
+function weeklyProgramme(id, url, title, read, {notes = [], legacyNotes = [], ...options}) {
+  const ordinary = programme(id, url, title, firstHoliday, input => {
+    const result = read(input);
+    result.hours[0].notes = legacyNotes;
+    return result;
+  });
+  const winter = programme(id, url, title, january, input => {
+    const {source, extraText, verify} = input;
+    verify(dateIn(source) >= reviewed, "winter edition");
+    const {hours} = read(input);
+    const group = hours[0];
+    if (options.extraUrl) {
+      const notice = "Allasosasto on suljettu 31.12. - 1.1. ja loppiaisena 6.1.";
+      verify(extraText.includes("Palveluyhdistys Rateva ry") && extraText.includes(notice) &&
+        !/suljettu|poikkeus|peruttu|kiinni|tauolla/iu.test(extraText.replace(notice,"")), "New Year bulletin");
+      const closed = ["2026-12-31","2027-01-01","2027-01-06"];
+      return {hours:[{...group,validFrom:reviewed}],
+        hoursSupplement:{url:options.extraUrl,checkedAt:source.checkedAt},
+        exceptions:closed.map(date => ({from:date,to:date,kind:"swim",intervals:[]}))};
+    }
+    return {hours:[{...group,notes}],
+      exceptions:[{kind:"swim",from:"2026-12-23",to:epiphany,unconfirmed:true}]};
+  }, {...options, previousNotes:[[], legacyNotes]});
+  return {...ordinary, winter};
+}
+
+export function publicJanuaryRoute(pool, now) {
+  return pool?.winter && dateIn({checkedAt:now}) >= reviewed ? pool.winter : pool;
+}
+
+const kihnio = weeklyProgramme("fi-kihnion-terapia-allas",
   "https://www.kihnio.fi/fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/sisaliikuntapaikat",
-  "Sisäliikuntapaikat - Kihniö", firstHoliday, ({text,verify,group}) => {
+  "Sisäliikuntapaikat - Kihniö", ({text,verify,group}) => {
     verify(text.includes("Terveyskeskuksen terapia-allas") && text.includes("Vuorot ovat kaikille avoimia") &&
       text.includes("Vuorot ovat maanantaisin klo 14.30-18.30 ja keskiviikkoisin klo 15-19. Molempien vuorojen ensimmäinen tunti on vain aikuisten käytössä.") &&
       !/suljettu|joulutauko|peruttu|perutaan|poikkeus|kiinni/iu.test(text));
     // Public family hours exclude the first adults-only hour on both days.
-    // Seed notes verbatim (ownsPrevious notes deep-equal); refresh still
-    // blocked until the seed week/validTo/exceptions match this edition.
-    return {hours:[{...group(["15.30-18.30","","16-19","","","",""]),
-      notes:["Molempien vuorojen ensimmäinen tunti vain aikuisille.",
-             "Mahdollisista peruutuksista tiedotetaan kunnan nettisivuilla; joulunajan poikkeuksia ei ole julkaistu — tarkista ennen joulua.",
-             "Kauden päättymistä ei ole julkaistu — tarkista tammikuussa."]}]};
+    return {hours:[group(["15.30-18.30","","16-19","","","",""])]};
+  }, {
+    notes:["Molempien vuorojen ensimmäinen tunti vain aikuisille."],
+    legacyNotes:["Molempien vuorojen ensimmäinen tunti vain aikuisille.",
+      "Mahdollisista peruutuksista tiedotetaan kunnan nettisivuilla; joulunajan poikkeuksia ei ole julkaistu — tarkista ennen joulua.",
+      "Kauden päättymistä ei ole julkaistu — tarkista tammikuussa."],
   });
 
-const loviisa = programme("fi-loviisan-esplanadin-uimahalli",
+const loviisa = weeklyProgramme("fi-loviisan-esplanadin-uimahalli",
   "https://loviisanseudunpalvelutalosaatio.fi/palvelut/",
-  "Palvelut - Loviisan seudun palvelutalosäätiö", firstHoliday, ({text,verify,group}) => {
+  "Palvelut - Loviisan seudun palvelutalosäätiö", ({text,verify,group}) => {
     verify(text.includes("Esplanadin uima-allasosasto Uimahallin yleisövuorot:") &&
       text.includes("Ainoastaan käteismaksu. Ma 16-21 Ti 13-16 Pe 14-19 Su 10-15 Lisäksi on mahdollista varata yksityinen") &&
       !/suljettu|joulu|poikkeus|peruttu|kiinni|tauolla/iu.test(text));
-    // No Christmas programme, cutoff or season end is published (page
-    // re-read 2026-12-12: weekly sessions only, no dates at all): the
-    // whole 23.12-6.1 window stays unconfirmed, never weekly-normal,
-    // and validity caps at firstHoliday. The seed note is emitted
-    // verbatim so ownsPrevious compares like with like; a seed
-    // validTo past 2026-12-22 still blocks refresh (overclaim).
-    return {hours:[{...group(["16-21","13-16","","","14-19","","10-15"]),
-      notes:["Kauden päättymistä ei ole julkaistu — tarkista tammikuussa."]}],
+    return {hours:[group(["16-21","13-16","","","14-19","","10-15"])],
       exceptions:[{kind:"swim",from:"2026-12-23",to:epiphany,unconfirmed:true}]};
-  });
+  }, {legacyNotes:["Kauden päättymistä ei ole julkaistu — tarkista tammikuussa."]});
 
-const rateva = programme("fi-ratevan-allasosasto",
-  "https://www.rateva.fi/Allasosasto-k%C3%A4yt%C3%B6ss%C3%A4/", "Allasosasto", firstHoliday, ({text,verify,group}) => {
+const rateva = weeklyProgramme("fi-ratevan-allasosasto",
+  "https://www.rateva.fi/Allasosasto-k%C3%A4yt%C3%B6ss%C3%A4/", "Allasosasto", ({text,verify,group}) => {
     verify(text.includes("Palveluyhdistys Rateva ry") && text.includes("Allasosaston kesätauko päättyy 21.9.26.") &&
       text.includes("Yleisten vuorojen aukioloajat: Keskiviikkoisin klo 17:30 - 19:30 Perjantaisin klo 18 - 20:30 Lippujen hinnat") &&
       !/suljettu|joulu|peruttu|kiinni|tauolla/iu.test(text.replace("tiistaisin ja sunnuntaisin, jolloin allasosasto on suljettu.","")));
     return {hours:[group(["","","17.30-19.30","","18-20.30","",""])]};
-  });
+  }, {extraUrl:"https://www.rateva.fi/Ajankohtaista/", extraTitle:"Services"});
 
 const saari = programme("fi-saaren-uimahalli",
   "https://parikkala.fi/vapaa-aika/liikunta-ja-hyvinvointipalvelut/liikuntapaikat/saaren-uimahalli-ja-kuntosali/",
@@ -637,7 +665,7 @@ const forumSauna = programme("fi-forum-sauna-turku", "https://forumsauna.fi/",
 
 const eura = programme("fi-euran-uimahalli",
   "https://www.euranurheilutalo.fi/uimahalli/aukiolo", "Uimahalli",
-  epiphany, ({text, verify, group, source}) => {
+  january, ({text, verify, group, source}) => {
     // Public swim ma-pe + la; morning swim ma/ke/pe is card-only with
     // the desk closed, encoded separately. Desk closes -30.
     verify(text.includes("MA-PE 11.30-20.00") &&
@@ -662,7 +690,10 @@ const eura = programme("fi-euran-uimahalli",
     // dated closures; emit each exception once per kind, not per
     // programme, so refresh output matches the deduped seed exactly.
     const start = dateIn(source) >= "2026-12-30" ? "2026-12-30" : from;
-    for (const h of hours) h.validFrom = start;
+    for (const h of hours) {
+      h.validFrom = start;
+      if (start === from) h.validTo = epiphany;
+    }
     return {hours,exceptions:[...new Set(hours.map(({kind}) => kind))].flatMap(kind =>
       exceptionListForKind(new Map([
         ["2026-12-24",[]],["2026-12-25",[]],["2026-12-26",[]],

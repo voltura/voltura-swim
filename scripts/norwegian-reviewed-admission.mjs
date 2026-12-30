@@ -1,10 +1,60 @@
 import { createHash } from "node:crypto";
+import { isDeepStrictEqual } from "node:util";
 import { load } from "cheerio";
+import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
+import { matchesNordicReviewPin } from "./nordic-review-destination.mjs";
 import { fetchSourceResponse, readSourceResponse } from "./source-response.mjs";
 
 const hash = value => createHash("sha256").update(value).digest("hex");
 const oslo = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Oslo" });
 const halfDay = 12 * 60 * 60_000;
+
+// The retired Barduhallen visitor page was split in two. The municipal
+// fee register supplies both ticket durations, the public swimming page
+// the payment conditions. Neither is sufficient to renew the offer alone.
+const bardu = {
+  id: "no-barduhallen-svommehall",
+  reviewed: Date.parse("2026-12-30T13:11:37.367Z"),
+  website: "https://www.bardu.kommune.no/tjenester/kultur-idrett-og-fritid/barduhallen/",
+  oldWebsite: "https://www.bardu.kommune.no/barduhallen.533378.no.html",
+  previous: "https://www.bardu.kommune.no/offentlig-bading.543611.no.html",
+  fees: "https://www.bardu.kommune.no/priser-og-gebyrer/",
+  destination: ["Barduhallen svømmehall", "Bardu kommune", "5520", "Barduhallen svømmehall", "Altevannsveien 16", "indoor", false],
+};
+const barduUrls = [bardu.fees, bardu.website + "offentlig-bading/"];
+
+function matchesBardu(section) {
+  const prior = section.admission?.[0];
+  return section.id === bardu.id && !section.memberSwimming && !section.closure && !section.reservationOnly &&
+    [bardu.oldWebsite, bardu.website].includes(section.website) && section.admission?.length === 1 &&
+    [bardu.previous, bardu.fees].includes(prior.url) && isDeepStrictEqual(prior, {
+      url: prior.url, checkedAt: prior.checkedAt, title: "Priser og billetter",
+      scope: "Offentlig bading 2026 · per time / fri badetid",
+      prices: ["Voksen 97 / 130 kr · barn og pensjonist 70 / 100 kr", "Familie (2 voksne og 2 barn) 235 / 335 kr"],
+      terms: ["Betal på stedet med Vipps eller Visa."],
+    });
+}
+
+function barduPage(html, url) {
+  if (url !== bardu.fees) return nordicPageFingerprint(html, url).digest;
+  const $ = load(html);
+  const group = $('main article.artikkel .faqWrapper[data-id="faqkategori-314"]');
+  const row = group.children('.faq[data-id="faqsporsmal-1395"]');
+  const button = row.children(".divFaqSporsmal").children("button.js-toggle-faq-button");
+  const answer = row.children(".divFaqSvar");
+  const table = answer.children('[data-id="tabell-288"]').children("table");
+  if (group.length !== 1 || group.prevAll("h2").first().text().trim() !== "Barduhallen" ||
+      row.length !== 1 || button.length !== 1 || button.text().trim() !== "Leiepriser svømmehall" ||
+      button.attr("aria-expanded") !== "false" || !button.attr("aria-controls") ||
+      answer.length !== 1 || answer.attr("id") !== button.attr("aria-controls") ||
+      answer.attr("aria-hidden") !== "true" || table.length !== 1 ||
+      table.find("thead th").map((_, cell) => $(cell).text().trim()).get().join("|") !== "Offentlig bading|Pris i 2025|Pris i 2026" ||
+      table.find("tbody tr").length !== 8 || table.find("tbody tr").toArray().some(row => $(row).children("td").length !== 3))
+    throw Error("Barduhallen price panel changed: " + url);
+  // Only the controlled swimming tariff panel is opened for comparison.
+  answer.removeAttr("aria-hidden");
+  return nordicPageFingerprint($.html(), url).digest;
+}
 
 // Compare the entire offer (except its proof time) and the physical venue.
 // A shared municipal page never qualifies another venue by URL alone.
@@ -23,7 +73,14 @@ const priceAccordions = new Map([
 ]);
 const sorlandsbadet = "https://sorlandsbadet.no/priser";
 
+const copyrightLines = new Map([
+  ["https://thewell.no/spa/ditt-spabesoek/priser-og-aapningstider/", [".rich-text p > span", "© 2026 The Well"]],
+  ["https://drammensbadet.no/billetter-og-priser/", ["#footer-outer #copyright p", "© 2026 Drammensbadet."]],
+  ["https://farrisbad.no/en/day-packages", ["#footer-no-wrap #text-844 p", "Copyright © 2026 Farris Bad"]],
+]);
+
 function visiblePage(html, url, poster) {
+  if (barduUrls.includes(url)) return barduPage(html, url);
   const $ = load(html);
   if ($("meta[http-equiv=refresh i]").length) throw Error("Tariff page redirected");
   // Match each Lørenskog hall's own ticket button to the table it reveals.
@@ -106,10 +163,23 @@ function visiblePage(html, url, poster) {
       throw Error("Fet retired prices changed");
     content.find("del").remove();
   }
+  // Crossed-out prices are not active, even if a replacement has not yet
+  // appeared. Fet’s known historical entries were checked separately above.
+  content.find("s,del,strike").remove();
+  content.find("[style]").filter((_, node) => /line-through/iu.test($(node).attr("style"))).remove();
+  // These sites include a copyright year inside the ticket article.
+  // Ignore only a 2027 rollover of that exact line, never any tariff year.
+  const copyright = copyrightLines.get(url);
+  if (copyright) {
+    const [selector, label] = copyright;
+    const line = content.find(selector).filter((_, node) =>
+      !$(node).children().length && clean($(node)) === label.replace("2026", "2027"));
+    if (line.length === 1) line.text(label);
+  }
   let body = clean(content) + productData;
   // Only ignore live counters, thermometers and the optional footer language switch.
   if (url.startsWith("https://adoarena.no/") || url.startsWith("https://nordnessjobad.no/")) {
-    body = body.replace(/Besøkende \d+ (?:(?:Hovedbasseng|Kulp|Opplæringsbasseng|Ute|Basseng|Sjøvann) -?\d+(?:[,.]\d+)?°C ?)+(?:English )?/u, "");
+    body = body.replace(/Besøkende (?:\d+|-) (?:(?:Hovedbasseng|Kulp|Opplæringsbasseng|Ute|Basseng|Sjøvann) -?\d+(?:[,.]\d+)?°C ?)+(?:English )?/u, "");
   }
   // Bergen updates five timetables on the same page. Its two separate
   // ticket and age-policy accordions name the eligible halls and exceptions.
@@ -134,6 +204,9 @@ function visiblePage(html, url, poster) {
 // The offer hash pins venue identity, URL, prices and terms. The page hash
 // pins the operator's title and visible text. Review both before changing.
 const offers = {
+  // Additional tickets checked 30 December 2026.
+  "no-polarbadet": "58797178d4654329d1f99271db5441e0b2490b8056a9fe76d565534395351a6d",
+  "no-the-well": "25c57d5b5faa69effce803992d24162e33af8ca59dcc84f1c06a41ca9e3ca9a5",
   // Batch 5, Lillehammer through Namsos.
   "no-dalen-svommehall": "b7c0114a45cea48f36e6138475092769b940f0caf2518c61e137adc9c05a2529",
   "no-fjellhamar": "a04f0e0b99574121715e840c09d9befe3408cede091f3537a4a42397cbfedde9",
@@ -229,7 +302,24 @@ const offers = {
   "no-astveit-svommehall": "7e76024c55afdf6758d40e14f3fc3594eac1adb5bc525b33e90309ae34589436"
 };
 
+// Lustrabadet published its 2027 poster on a separate announcement page.
+// Both editions are pinned so an independent price or site edit survives.
+const luster2027 = {
+  url: "https://www.lustrabadet.no/heim/nye-prisar-fr-1-januar-2027",
+  offer: "f20a5196153359348e083b30971c9fd4dfd1f5a0d93c4b858fac47bcaf57cebf",
+  title: "Prisar og billettar",
+  scope: "Einskildbillett 2027",
+  prices: ["Vaksen frå 18 år 215 kr · barn 2–10 år og ungdom 10–17 år 180 kr", "Student og honnør 180 kr · baby 0–2 år 95 kr"],
+  terms: ["10 % rabatt ved kjøp av tre eller fleire einskildbillettar. Avklar billettype for toåringar med resepsjonen."],
+};
+
 const pages = {
+  [bardu.fees]: "cd7af388fc6e0a15e8d1b4f0228b22106348b8e6e28d34816e2b4afd2a9cdecd",
+  [barduUrls[1]]: "8c2fc4081dfd3e76246f75188683acaa9fa17b04e1b79bdc3abb1bb6e1f05d84",
+  [luster2027.url]: "a11c7ddf5a3e12a23d3596173911ab14c0e39320572e6be35745150a6716cbe1",
+  // Additional tickets checked 30 December 2026.
+  "https://www.polarbadet.no/priser/": "cc8b494e3be16512be7fcffc2932eeb635134f73c4481599341e5a0331d0c4cd",
+  "https://thewell.no/spa/ditt-spabesoek/priser-og-aapningstider/": "2a85fd69541981ed1b2fb3c2d67b7ac35f9e6b13a1af6a3827ee6d71b650410c",
   // Batch 5, Lillehammer through Namsos.
   "https://www.fetsk.no/folkebad/": "6d4c40ff4deca7aac13e6562fc8ad54ad8fcb1dbbb290d095fb554ae960c5120",
   "https://www.lorenskog.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-fritidsaktiviteter/idrett/idrettsanlegg/fjellhamar-arena-svommehall/apningstider-og-priser/": "48d526fe66b547fe071fb1a1479b22c60f9f1c6e62a47eaa263fc67e0ba5cfeb",
@@ -239,7 +329,7 @@ const pages = {
   "https://www.lorenskog.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-fritidsaktiviteter/idrett/idrettsanlegg/kjenn-folkebad/nar-har-vi-apent-og-hva-koster-det/": "05694f394963af46953aaae257e4be3712d3c6494f3aa94ac10b30f5889c23ac",
   "https://www.lustrabadet.no/prisar": "02e0a5898bf7f83051c11d6cba9f9cea22aab27a9f13e2f0f065958d3eba43d5",
   "https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/folkebadet-pa-frogner---melvold-svommehall/": "a372f95bed58eadc94607ed08b6e1069eea3c91a04abd82318718f646aa9c4b8",
-  "https://www.meloy.kommune.no/fritidsbad": "843e12b31e376d8ec2e722c33beb2a87401e46415f4c61b14a12fe551c5474ff",
+  "https://www.meloy.kommune.no/fritidsbad": "8965ae0aab79e53faa2f57cdf0edbf201c58dda7d3bafcf4b07dfbcdb1d08fc1",
   "https://www.moldebadet.no/priser/": "ea6539828614c7d9aa388b40a4221982dd23918b7332cb7624f8f0ba8ef2eeab",
   "https://www.molde.kommune.no/kultur-idrett-og-fritid/fritid/svommehall-eidsvag/": "55f476849f056e25ecb3058ef104ca814af04d5ccdd267bac5a90f33311c2696",
   "https://www.tritonlillestrom.no/folkebad": "ad9a8be5d0e3bb7d064412d08f56722aaf8e98196e63adbe4853c9873f2de090",
@@ -277,7 +367,7 @@ const pages = {
   "https://www.halden.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/idrettsanlegg/remmen-svommehall/": "6fb6334b7114e6450adfed02088b83498fb466c5153548ea459ef8cb5763a371",
   "https://ringeriksbadet.no/priser/": "3c03d41eab30856bdf2e230abcd0cc15a0c6c33d485d1b0644c72beca3fa6913",
   "https://hammerfest.kommune.no/tjenester/kultur-fritid-friluftsliv/kff/svommehaller/sanitetsbadet/": "6065c365689f37091c2161acf93795b2620c19f0d485c873948973e0ff000628",
-  "https://www.sunnmorsbadet.no/prisar": "d5f50376c7755ee6f3a28faba670dcc8d259d711328ad802ca57717aa734d253",
+  "https://www.sunnmorsbadet.no/prisar": "761ef2982ac7d56dcb3116aa216c3e98110a71ddd7f47389719f5e1a76ea3ff7",
   // Batch 2, Drammen through Grimstad.
   "https://bolgenbad.no/priser/": "522b699de8997c4317bd17b1cf1879f5d85e842b5b7a2f3770fc4ae57b8acd15",
   "https://drammensbadet.no/billetter-og-priser/": "287c76e621258063e43c0d2709c77e46d1220d6f7a7a373d2a702d8c0ddb2ded",
@@ -289,10 +379,10 @@ const pages = {
   "https://www.fyresdal.kommune.no/tenester/kultur-idrett-og-fritid/symjehall": "57f35463eff8fe83c934356572c020127334de93ce029d24a180ac9d1859cddc",
   "https://www.fredrikstad.kommune.no/tjenester/idrett-aktivitet-og-friluftsliv/svoemmehaller/gaustadbadet-svoemmehall/": "efda99c207e76d3db6ff1312d62f09499f4c648d73c6884f398f3be736528661",
   "https://www.grimstad.kommune.no/tjenester/kultur-idrett-og-fritid/svommehall/": "fd848f5d5b89583ce99b62bf9b659b4f583718a5935780e07832fe11b8e3ca49",
-  "https://www.fredrikstad.kommune.no/tjenester/idrett-aktivitet-og-friluftsliv/svoemmehaller/kongstenbadet-svoemmehall/": "0614df2083819eca69f732c5b4080eb9ff239f0cabac7775718a499233a3ecfd",
+  "https://www.fredrikstad.kommune.no/tjenester/idrett-aktivitet-og-friluftsliv/svoemmehaller/kongstenbadet-svoemmehall/": "e2cf1c9ffca5d28cade3bbd8ebcc3fde888833a8072801b480d6f8ec113ecea5",
   "https://www.gjesdal.kommune.no/tjenester/kultur-og-fritid/fritid/svommehall/": "9a8e5d0cb2a83bb13290c816299ebe82d473686567293c18401e91b8789fc4b5",
   "https://gol.kommune.no/meny/kultur-fritid-og-aktivitet/offentleg-bading/": "2ccad6c11292ba7acf314d12a7045f16aab74f8a966d67766a82df151af88d59",
-  "https://pers.no/tropicana-badeland/": "9be0fc46edeb7ce7bdb2d24726b87e3117e7b1b65d8ca123c3bcd36e61017605",
+  "https://pers.no/tropicana-badeland/": "f7fda1872450cf47d40b4f207e4b54d06575af692873d5cf6a4e22d301052659",
   "https://www.flekkefjord.kommune.no/tjenester/kultur-idrett-og-fritid/idrett-og-friluftsliv/idrettsanlegg/svommehall/": "9d06b069c87448e5f61f0f5d258bea7270ec0c63b1fd09150eea07dac241f7e6",
   "https://www.muritunet.no/offentleg-bading": "b2e21e29056f827ecaaf42fc6194e755f0b487f2e0452553975f94b13e4ea44a",
   "https://www.fjord.kommune.no/sjolvbetening/betalingssatsar/barnehage-og-skule/stordal-skule-leigeprisar.64991.aspx": "17b7d207aea4989e60684491359000e6717bae67c01c504813d97bd425aaa500",
@@ -300,22 +390,22 @@ const pages = {
   "https://oppkokbadstue.no/badstuer/drammen": "3f2d87d376615131c358f272b1562c38b1db2c4f11a17c6adf4397b803fa5508",
   // Batch 1, Alstahaug through Bærum.
   "https://adoarena.no/billetter/": "e4803d1f4d4a03d54c7a249af83d45de5bfced50caca854f8e3ccff6c7582870",
-  "https://www.austevollbadet.no/opningstider/prisar": "e03a9b7f55bb8e3d7dca2aec9224e1e3f8af89e7749c217315f870b129ada2b8",
+  "https://www.austevollbadet.no/opningstider/prisar": "6d9c5e2dc5b5b2d453e867a58b41d8d202ae320c68f0c26638b81ba4c0f03416",
   "https://badeparken.no/apningstider-og-priser": "167b1fc38a33f807627b8798de9b42a8c3309e2c77d1d5cbd76e7d976a5a0a26",
   "https://www.bardu.kommune.no/offentlig-bading.543611.no.html": "376e3bc347fdff8aea40441d046f4cbba1249156f34e95e63bae88c2f9fb23dd",
-  "https://www.baerum.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/svommehallene/barum-idrettspark-svommehall/": "6832d498612c226fde8c1a49ffb77f170e54aeddf553ee5945fa14711e1b53dd",
+  "https://www.baerum.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/svommehallene/barum-idrettspark-svommehall/": "344daa3c5b9b25f4d7cec37a5d27898f85c85940b81840d29546d9d1f7a17dad",
   "https://www.aukra.kommune.no/tenester/kultur-fritid-og-frivilligheit/fritid/svommebasseng/": "77878bf57b6d730b61185d5029b6d0f820f4dc8d0de0f0c82739981bf1bbfa05",
   "https://www.shiul.no/folkebadet": "22b0a92d149d64d87f23c10fdcf9e81f63df9a3368544ca6a109ec0bc54f741a",
   "https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller": "d9e6d46043fdf749e48fe06f1c038337276ccbc76ba0acc93de137285bedcde9",
   "https://www.asker.kommune.no/kultur-idrett-og-fritid/idrett/svommehaller/holmen-svommehall/": "8683131820f21eff2b2f4447d99087230825920ad1d6ad49ae801283744917c2",
   "https://hovden.com/hovden-fjellbad/priser-og-medlemskap": "afd3ec7cebb496b1e06eaeb2841bffcb70715534a2ef6ea52351a08a5f697519",
   "https://www.kulturbadet.no/priser": "8348aced5695c558a17ab9b048c2c81b8a88e7558a2583ab456765581ec03c60",
-  "https://www.baerum.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/svommehallene/nadderudhallen/": "6e0c3d9879cde881e7656275b5df771f1adae5d67faeba2c2c946e890000d4de",
+  "https://www.baerum.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/svommehallene/nadderudhallen/": "7ba042e46884b85b7c0af183ae975434f783d0e9869c5fd3da8980d6e4f5a3e7",
   "https://bodospektrum.no/nordlandsbadet/priser-og-apningstider/": "87dd7fd9020e1fc9e12cb7f36a41607ac873c031a8f9b2234e048abd145bd8a9",
   "https://www.nordlysbadet.no/priser/": "aba744f2a558e94569866b83331c9e7406f49e541e7018ecc37f32a059536828",
   "https://nordnessjobad.no/billetter/": "47ba35908fb8b251c2ebe8c20b9fc479ce3bb6ff54f6f296fb9c58bb19cc2dff",
   "https://www.osbadet.no/priser": "49c0d8abbe395d697f6d8e5e1c45981ab8c9628e4329fbd78c92ecf6d50314d3",
-  "https://www.asker.kommune.no/kultur-idrett-og-fritid/idrett/svommehaller/risenga-svommehall/": "e948aa18161901309fb2baed11a884827de46452243df683b0059a8b62a42ed3",
+  "https://www.asker.kommune.no/kultur-idrett-og-fritid/idrett/svommehaller/risenga-svommehall/": "bd56b705c00dce8b380c18ed43a8659f2104610267ec1d25d67c987a34bd3bc9",
   "https://romskogspa.no/dagspa/": "af3f21285c87f7c30d2c8e1da0ebb6220ebe43a44efc0b83cc611eba9844adb3",
   "https://www.roykenbadet.no/priser": "d7e2560028c965974d22085a81acad31686067c0bf918a392a9823444d8a70c2",
   "https://www.arendal.kommune.no/tjenester/kultur-og-fritid/idrettsanlegg/svommehaller-og-basseng/stinta-svommehall/": "aa6e50d7adf3bc4a64fdc3a884396237e745255da00373852f20e6c24dfa4a3e",
@@ -324,6 +414,12 @@ const pages = {
 };
 
 const posters = {
+  [luster2027.url]: {
+    url: "https://images.squarespace-cdn.com/content/v1/61f93be8ad75195f57fbe332/2513ea67-9d94-495e-84b8-9055208e68f3/Prisliste+2027.jpg",
+    sha256: "f0d0831506b2b9e083d4830e48521608d23e741bcab02d88a0c92d22d91fc15a",
+    srcset: "378668814becbb7776ce871aacc950a0834b25eb0fc153489de964b54cd6d4c6",
+    webp: true,
+  },
   "https://www.lustrabadet.no/prisar": {
     "url": "https://images.squarespace-cdn.com/content/v1/61f93be8ad75195f57fbe332/470e98da-fed2-44f5-9bf6-47109b1796eb/Prisar+2026.jpg",
     "sha256": "6e5f39f709bbab2ff54038cd947a9cfa542976d2a96e460540644c70a69c5f32",
@@ -356,12 +452,72 @@ const lastChecks = new Map([
   ["no-bakkenteigen-svommehall", "2026-12-13"],
   ["no-hedrum-svommehall", "2026-12-16"],
   ["no-holmestrand-svommehall", "2026-12-18"],
+  // The next operator editions have independent live article checks, with
+  // separate start dates for the January prices and Muritunet reopening.
+  ["no-aquarama", "2026-12-29"],
+  ["no-atlanterhavsbadet", "2026-12-29"],
+  ["no-djupet-aukra-kulturhus", "2026-12-29"],
+  ["no-horten-svommehall", "2026-12-29"],
+  ["no-muritunet-svommebasseng", "2026-12-18"],
+  ["no-nordlandsbadet", "2026-12-29"],
+  ["no-tronderhallen", "2026-12-29"],
+  ["no-ueneshallen", "2026-12-29"],
+  // 30 December recheck. Keep the 2026 default below for annual tariffs.
+  // Only these unchanged, undated or explicitly cross-year offers continue
+  // after New Year. Stop a day before the next season or tariff boundary.
+  ["no-ankerskogen-svommehall-og-idrettspark", "2027-12-30"],
+  ["no-austevollbadet", "2027-12-30"],
+  ["no-badeparken-i-langesund", "2027-12-30"],
+  ["no-drag-svommebasseng", "2027-04-29"],
+  ["no-drammensbadet", "2027-12-30"],
+  ["no-farris-bad", "2027-12-30"],
+  ["no-farrishallen", "2027-06-12"],
+  ["no-fjellhamar", "2027-12-30"],
+  ["no-fla-svommehall", "2027-12-30"],
+  ["no-folkebadet-hemnes", "2027-12-30"],
+  ["no-frolandia-bad", "2027-12-30"],
+  ["no-fyresdal-symjehall", "2027-04-29"],
+  ["no-gimse-svommehall", "2027-04-29"],
+  ["no-grottebadet", "2027-12-30"],
+  ["no-hardangerbadet", "2027-12-30"],
+  ["no-hitrahallen-svommebasseng", "2027-12-30"],
+  ["no-hovden-badeland", "2027-12-30"],
+  ["no-hoyangerbadet", "2027-12-30"],
+  ["no-jorekstad-fritidsbad", "2027-12-30"],
+  ["no-karmoyhallen", "2027-03-30"],
+  ["no-kjenn-folkebad", "2027-12-30"],
+  ["no-knapstad-svommehall", "2027-04-29"],
+  ["no-kongsbadet", "2027-12-30"],
+  ["no-kragero-resort-spa", "2027-12-30"],
+  ["no-kragero-svommehall", "2027-12-30"],
+  ["no-kulturbadet-sandnessjoen", "2027-12-30"],
+  ["no-lier-svommehall", "2027-12-30"],
+  ["no-melvold-svommehall", "2027-05-30"],
+  ["no-meretes-garden-badehus", "2027-12-30"],
+  ["no-nesset-folkebad", "2027-03-18"],
+  ["no-nordlysbadet", "2027-12-30"],
+  ["no-norefjell-velvaere-spa", "2027-12-30"],
+  ["no-oltedal-svommehall", "2027-12-30"],
+  ["no-oppkok-drammen", "2027-12-30"],
+  ["no-osbadet", "2027-12-30"],
+  ["no-polarbadet", "2027-12-30"],
+  ["no-remmen-svommehall", "2027-05-30"],
+  ["no-ringeriksbadet", "2027-12-30"],
+  ["no-risenga-svommehall", "2027-12-30"],
+  ["no-sorlandsbadet", "2027-12-30"],
+  ["no-stinta-svommehall", "2027-12-30"],
+  ["no-stordal-skule-symjebasseng", "2027-12-30"],
+  ["no-sunnmorsbadet-fosnavag-as", "2027-12-30"],
+  ["no-svommehallen-gol", "2027-03-19"],
+  ["no-the-well", "2027-12-30"],
+  ["no-tropicana-badeland", "2027-06-12"],
 ]);
 
 // Review tooling only. Fingerprint a locally captured official page without
 // writing the manifest, changing the catalogue or advancing any timestamp.
 export function norwegianTariffFingerprint(facility, html, url = facility.sections[0].admission[0].url) {
-  if (url !== facility.sections[0].admission[0].url && url !== supplements.get(facility.id))
+  if (url !== facility.sections[0].admission[0].url && url !== supplements.get(facility.id) &&
+      !(facility.id === bardu.id && barduUrls.includes(url)))
     throw Error("Unreviewed tariff supplement");
   return { id: facility.id, offer: offerProof(facility), url, page: visiblePage(html, url, posters[url]) };
 }
@@ -370,12 +526,22 @@ export function norwegianTariffRoute(facility, now, plan) {
   const section = facility.sections[0];
   const day = oslo.format(now);
   // Stop a day early. A successful check is displayed for another 24 h.
-  const through = lastChecks.get(facility.id) ?? "2026-12-30";
+  const newLuster = facility.id === "no-lustrabadet" && day >= "2027-01-01";
+  const through = newLuster ? "2027-12-30" : lastChecks.get(facility.id) ?? "2026-12-30";
+  if ((facility.id === "no-polarbadet" || facility.id === "no-the-well") &&
+      (!(now >= new Date("2026-12-30T09:32:04Z")) || section.reservationOnly)) return;
   if (day < "2026-12-12" || day > through || facility.sections.length !== 1 ||
       section.admission?.length !== 1 || !Object.hasOwn(offers, facility.id) ||
-      offers[facility.id] !== offerProof(facility)) return;
+      (newLuster && section.reservationOnly)) return;
+  const newBardu = facility.id === bardu.id && now.getTime() >= bardu.reviewed;
+  if (newBardu) {
+    if (!matchesBardu(section) || !matchesNordicReviewPin(facility, section, bardu.destination)) return;
+  } else {
+    const proof = offerProof(facility);
+    if (proof !== offers[facility.id] && !(newLuster && proof === luster2027.offer)) return;
+  }
   const [offer] = section.admission;
-  const urls = [offer.url];
+  const urls = newBardu ? [...barduUrls] : [newLuster ? luster2027.url : offer.url];
   if (supplements.has(facility.id)) urls.push(supplements.get(facility.id));
   if (plan) {
     for (const url of urls) {
@@ -385,6 +551,25 @@ export function norwegianTariffRoute(facility, now, plan) {
     return;
   }
   if (now.getTime() - Date.parse(offer.checkedAt) >= halfDay) return urls;
+}
+
+// Called on the isolated draft only after every planned page and poster
+// matched. The ordinary route advances just the verification timestamp.
+export function applyVerifiedNorwegianTariff(section, urls, checkedAt) {
+  if (urls[0] === bardu.fees) {
+    const time = Date.parse(checkedAt);
+    if (!isDeepStrictEqual(urls, barduUrls) || !matchesBardu(section) ||
+        !(time >= bardu.reviewed && time < Date.parse("2026-12-30T23:00:00Z")) ||
+        !(time - Date.parse(section.admission[0].checkedAt) >= halfDay)) return;
+    section.admission = [{ ...section.admission[0], url: bardu.fees, checkedAt }];
+  } else if (urls[0] === luster2027.url) {
+    const day = oslo.format(new Date(checkedAt));
+    if (section.id !== "no-lustrabadet" || day < "2027-01-01" || day > "2027-12-30") return;
+    const { url, title, scope, prices, terms } = luster2027;
+    section.admission = [{ url, checkedAt, title, scope, prices: [...prices], terms: [...terms] }];
+  } else if (section.admission[0].url === urls[0]) {
+    section.admission[0].checkedAt = checkedAt;
+  }
 }
 
 async function verifyPoster(poster, fetchImpl) {

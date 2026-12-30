@@ -4,11 +4,9 @@ import { load } from "cheerio";
 import { fetchNordicSource } from "./nordic-source-resilience.mjs";
 import { swimmingLength } from "../src/model.ts";
 
-const puikkari = "https://www.pudasjarvi.fi/puikkari/";
-const puikkariHoliday = "https://www.pudasjarvi.fi/puikkarin-aukioloajat-jouluna-ja-vuodenvaihteessa/";
-const puikkariCity = "https://www.pudasjarvi.fi/kaupungin-toimipisteiden-aukioloaikojen-poikkeukset-jouluna-ja-vuoden-vaihteessa/";
-const puikkariPools = puikkari + "puikkarin-tilat/";
-const puikkariTariff = puikkari + "puikkarin-hinnasto/";
+import { puikkari, puikkariHoliday, puikkariCity, puikkariPools, puikkariTariff, readPuikkariPages } from "./puikkari-source.mjs";
+
+const lastHoliday = "2027-01-06";
 const muhos = "https://muhos.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntapaikat/uimahalli/";
 const muhosHoliday = "https://muhos.fi/ajankohtaista/kunnan-palvelut-vuodenvaihteessa-2/";
 const zimmari = "https://kempele.fi/virkistysuimala-zimmari/";
@@ -28,6 +26,8 @@ const posts = ".elementor-posts-container article.elementor-post, .kempele-post-
 const knownHeadlines = new Set([
   "Kaupungin toimipisteiden aukioloaikojen poikkeukset jouluna ja vuoden vaihteessa",
   "Puikkarin aukioloajat jouluna ja vuodenvaihteessa",
+  // Pudasjärvi lists closed ice rinks in the news cards beside the pool bulletin.
+  "Jääkentät ovat suljettu",
   "Wibit -rata rakennetaan Zimmariin maanantaina 21.12. isoon altaaseen radoille 1-3",
   "Joulukuun kuntatiedote on ilmestynyt",
   "Syyskuun kuntatiedote on ilmestynyt",
@@ -100,8 +100,21 @@ export function northernEvidenceFingerprint(url, html) {
   return sha(JSON.stringify(leaves));
 }
 
-const requireProof = (url, html) => {
-  if (northernEvidenceFingerprint(url, html) !== scopes.get(url)[1]) fail(url);
+// Muhos trimmed only elapsed Christmas dates from the pool article. The
+// standing week, prices and the entire municipal holiday notice still agree.
+const muhosDecember = "2813f2d9cedc6028f3ee8eb758e1bbe469238525d6a36964946accc48e2515dc";
+// Only the removal of the expired bulletin link (Puikkari) or the
+// holiday paragraph, with or without its heading (Muhos), may differ.
+const withoutHolidayNotice = new Map([
+  [puikkari, ["e2f8d4c85ad3aac3544a9416de424aefa43e920ffe8ba84fe7051844580add4f"]],
+  [muhos, ["726b6a6dbdee27a9941f58822b19cc8938186ed0534401f9076e3c63774ce4e3",
+    "8656a4be51bab733a7a2a52e0bdbab8341981aa3f929d7d8bb1ad490da0bc084"]],
+]);
+const requireProof = (url, html, day) => {
+  const digest = northernEvidenceFingerprint(url, html);
+  if (digest === scopes.get(url)[1] || url === muhos && day >= "2026-12-30" && digest === muhosDecember) return;
+  if (day > lastHoliday && withoutHolidayNotice.get(url)?.includes(digest)) return;
+  fail(url);
 };
 
 const asMin = value => {
@@ -165,15 +178,7 @@ const specs = [
     ], physicalNotes:[
       "Kaupungin allaskuvaus: pääallas 28 °C, opetusallas 29 °C sekä lasten kahluuallas ja monitoimiallas 30 °C. Lisäksi liukuallas ja -mäki, kylmäallas ja erillinen poreallas.",
     ], links:[link("Puikkarin altaat ja tilat",puikkariPools),link("Puikkarin kuvat ja aukioloajat",puikkari),link("Puikkarin hinnasto",puikkariTariff)],
-    amenities:{hotTub:proof(puikkariPools,at)},admission:adult(puikkariTariff,at,
-      ["Aikuisten kertalippu 6,00 €",
-       "Alennettu kertalippu (5–16-vuotiaat, opiskelijat, eläkeläiset, työttömät ja varusmiehet) 4,00 €",
-       "Perhelippu (2+3 tai 1+5) 20,00 €"],
-      ["Alle 5-vuotiaat maksutta.","Viiden euron palautettava pantti koskee sarjakortteja."])}; },
-    // Exact offer emitted before the 2026-12-12 widening; the admission
-    // guard migrates only this, never an independently recorded offer.
-    legacyAdmission:{prices:["Aikuisten kertalippu 6,00 €"],
-      terms:["Viiden euron palautettava pantti koskee sarjakortteja."]} },
+    amenities:{hotTub:proof(puikkariPools,at)}}; } },
   { id:"fi-muhoksen-uimahalli", municipality:"Muhos", name:"Muhoksen uimahalli", code:"494", lipas:505909,
     addresses:["Veturitie 7, 91500 Muhos","Veturitie 9, 91500 Muhos"], location:[64.8029687413037,26.0088207124956],
     topology:[["Pääallas",16.6],["Allas 2",8],["Allas 3",5]], url:muhos, secondary:[muhosHoliday], week:mWeek,days:mDays,gate:false,
@@ -261,6 +266,7 @@ function visitorFields(section, {visitUrl,notes,physicalNotes,physicalAmenityKey
     if (old?.available != null && (old.available !== true || old.source?.url !== source.url || Date.parse(old.source.checkedAt) > Date.parse(checkedAt))) continue;
     result.amenities[key] = {available:true,source};
   }
+  if (!admission) return {fields:result,sources};
   const oldAdmission = section.admission ?? [];
   const legacies = (Array.isArray(legacyAdmission) ? legacyAdmission : legacyAdmission ? [legacyAdmission] : [])
     .map(legacy => ({url:legacy.url ?? admission.url,checkedAt,
@@ -288,6 +294,22 @@ export const northernOstrobothniaPools = specs.map(spec=>({
       section.sources.facts?.url===lipas && (!section.closure || section.closure.url===spec.url) && [lipas,spec.original,spec.url].filter(Boolean).includes(section.website) &&
       [lipas,spec.original,spec.url].filter(Boolean).includes(section.sources.hours?.url);
   },
+  // After Epiphany the weekly timetable stands on its own. In particular,
+  // archiving a Christmas bulletin cannot prevent the next ordinary check.
+  ...([puikkari, muhos].includes(spec.url) && {
+    async readPages({ fetchImpl, canStartSource, source, priorPage }) {
+      const after = helsinki.format(new Date(source.checkedAt)) > lastHoliday;
+      if (spec.url === puikkari) {
+        const urls = after ? [puikkari, puikkariPools] : [puikkari, puikkariHoliday, puikkariCity, puikkariPools];
+        const [main, ...extra] = await readPuikkariPages(urls, { fetchImpl, canStartSource, priorPage });
+        return [main, extra];
+      }
+      const main = await priorPage?.(muhos) ?? await fetchNordicSource(muhos, { fetchImpl });
+      if (after) return [main, []];
+      if (!canStartSource()) throw Error("Muhos holiday check deferred");
+      return [main, [await fetchNordicSource(muhosHoliday, { fetchImpl })]];
+    },
+  }),
   extra({fetchImpl}) {
     return Promise.all(spec.secondary.map(url=>fetchNordicSource(url,{fetchImpl})));
   },
@@ -295,10 +317,17 @@ export const northernOstrobothniaPools = specs.map(spec=>({
     const when = new Date(source?.checkedAt ?? "");
     const checked = Number.isFinite(when.getTime()) ? helsinki.format(when) : "";
     if (candidate!==spec.id || source?.url!==spec.url || checked<editionFrom || checked>editionTo) fail("edition");
-    requireProof(spec.url,html);
-    if (!Array.isArray(supplement) || supplement.length!==spec.secondary.length) fail("missing supplementary evidence");
-    for (const [i,url] of spec.secondary.entries()) requireProof(url,supplement[i]);
-    return {...hoursAndDays({source,...spec}), hoursSupplement: spec.secondary[0]===zimmariTariff ? undefined : proof(spec.secondary[0],source.checkedAt)};
+    requireProof(spec.url,html,checked);
+    const after = checked > lastHoliday;
+    const pages = spec.url === puikkari ? (after ? [puikkariPools] : [puikkariHoliday,puikkariCity,puikkariPools])
+      : spec.url === muhos && after ? [] : spec.secondary;
+    // The full earlier form also includes the ticket document. Its checks
+    // are now independent of the timetable and run on the price schedule.
+    const expected = supplement?.length === spec.secondary.length ? spec.secondary : pages;
+    if (!Array.isArray(supplement) || supplement.length!==expected.length) fail("missing supplementary evidence");
+    for (const [i,url] of expected.entries()) requireProof(url,supplement[i],checked);
+    return {...hoursAndDays({source,...spec}),
+      hoursSupplement: after || spec.secondary[0]===zimmariTariff ? undefined : proof(spec.secondary[0],source.checkedAt)};
   },
   ownsPrevious(section,parsed,now) {
     // Blank live LIPAS seeds may be initialized. A populated timetable is
@@ -308,10 +337,43 @@ export const northernOstrobothniaPools = specs.map(spec=>({
     const proofs = [section.sources.hours, section.sources.hoursSupplement, ...section.hours.map(group=>group.source)];
     if (proofs.some(proof=>Date.parse(proof?.checkedAt)>now.getTime())) return false;
     const semanticHours = hours => hours.map(group => ({...group, source: {...group.source,checkedAt:""}}));
-    return section.sources.hours.url===spec.url &&
-      section.sources.hoursSupplement?.url===parsed.hoursSupplement?.url &&
-      isDeepStrictEqual(semanticHours(section.hours),semanticHours(parsed.hours)) &&
-      isDeepStrictEqual(section.exceptions,parsed.exceptions);
+    const supplementary = section.sources.hoursSupplement?.url;
+    const expectedSupplement = spec.secondary[0] === zimmariTariff ? undefined : spec.secondary[0];
+    if (section.sources.hours.url !== spec.url ||
+        (supplementary !== expectedSupplement && (supplementary || parsed.hoursSupplement)) ||
+        !isDeepStrictEqual(section.exceptions,parsed.exceptions)) return false;
+    const active = semanticHours(section.hours);
+    const renewed = semanticHours(parsed.hours);
+    if (isDeepStrictEqual(active,renewed)) return true;
+    // Both earlier records ended on Jan 10. Only migrate the identical
+    // edition, including the complete dated gate and water overrides.
+    return (spec.url === puikkari || spec.url === muhos) &&
+      isDeepStrictEqual(active,renewed.map(group => ({...group,validTo:"2027-01-10"})));
   },
-  visitor(section,source) {return visitorFields(section,spec.facts(source.checkedAt),source.checkedAt,matchesTopology(section,spec.topology),spec.legacyAdmission);},
+  visitor(section,source) {
+    return visitorFields(section,spec.facts(source.checkedAt),source.checkedAt,matchesTopology(section,spec.topology),spec.legacyAdmission);
+  },
 }));
+
+// Puikkari lists tickets on a different document. A successful timetable
+// or pool description alone says nothing about the current admission fee.
+const originalTicket = {
+  title: "Uinnin kertaliput", scope: "Yleisöuinti",
+  prices: ["Aikuisten kertalippu 6,00 €"],
+  terms: ["Viiden euron palautettava pantti koskee sarjakortteja."],
+};
+const pool = specs.find(spec => spec.url === puikkari);
+export const puikkariTickets = [{
+  code: pool.code, section: pool.id, name: pool.name, owner: pool.name, operator: pool.municipality,
+  environment: "indoor", address: pool.addresses[0], website: pool.original, url: puikkariTariff,
+  checkedAt: "2026-12-30T13:59:07.927Z",
+  verify: html => northernEvidenceFingerprint(puikkariTariff, html) === scopes.get(puikkariTariff)[1],
+  offers: [originalTicket],
+  updated: [{
+    ...originalTicket,
+    prices: [...originalTicket.prices,
+      "Alennettu kertalippu (5–16-vuotiaat, opiskelijat, varusmiehet, eläkeläiset, työttömät ja kriisinhallintaveteraanit) 4,00 €",
+      "Perhelippu (2+3 tai 1+5) 20,00 €"],
+    terms: ["Alle 5-vuotiaat maksutta.", ...originalTicket.terms],
+  }],
+}];

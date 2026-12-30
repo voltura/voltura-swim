@@ -32,6 +32,27 @@ export function normalizeFredrikstadTitles($, url) {
 // outside the usual article. Scope each exception to its documented structure.
 export function reviewedArticleFingerprint(html, url) {
   if (url === laugarasFaq) return laugarasFaqFingerprint(html);
+  if (url === "https://www.vogar.is/is/stjornsysla/gjaldskrar_og_talnaefni/gjaldskra-2026") {
+    // The municipal navigation displays a live weather forecast. Only the
+    // three measurements in the named station may differ between checks.
+    const $ = load(html);
+    const station = $('div#qn.qn > div#weatherData-1473.weatherData.type-forec[data-title="Straumsvík"]');
+    if (station.length !== 1 || station.children("span.weather__windunit").text().trim() !== "m/s") {
+      throw new Error("Changed Vogar weather station");
+    }
+    for (const [selector, pattern] of [
+      ["span.weather__temperature > span", /^-?\d{1,2}$/u],
+      ["span.weather__winddirection", /^(?:N|NNA|NA|ANA|A|ASA|SA|SSA|S|SSV|SV|VSV|V|VNV|NV|NNV)$/u],
+      ["span.weather__windspeed", /^\d{1,2}$/u],
+    ]) {
+      const reading = station.find(":scope > " + selector);
+      if (reading.length !== 1 || reading.children().length || !pattern.test(reading.text().trim())) {
+        throw new Error("Changed Vogar weather reading");
+      }
+      reading.text("–");
+    }
+    return nordicPageFingerprint($.html(), url);
+  }
   if (url === reykjavikEdition) {
     // Marriott embeds a corporate footer inside the spa article. Keep its
     // wording and every service condition in the fingerprint. Only a new

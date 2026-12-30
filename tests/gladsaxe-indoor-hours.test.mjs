@@ -4,7 +4,7 @@ import test from "node:test";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 import { validateMarketCatalogue } from "../scripts/market-catalogue.mjs";
 import { danishPools } from "../scripts/danish-pool-hours-registry.mjs";
-import { gladsaxeIndoorPools } from "../scripts/gladsaxe-indoor-hours.mjs";
+import { gladsaxeIndoorPools, gladsaxeIndoorProgramme } from "../scripts/gladsaxe-indoor-hours.mjs";
 import { availability, hoursFor, plannedSwimWindows } from "../src/availability.ts";
 const [glad, bags] = gladsaxeIndoorPools;
 const sibling = "dk-kildeskovshallen";
@@ -126,3 +126,21 @@ test("actual Gladsaxe/Bagsværd and an independently healthy Danish sibling repl
     }
     console.log("Gladsaxe / Bagsværd immutable release:",release);
   });
+
+test("Gladsaxe and Bagsværd keep normal January hours separate from the closures and unknown Friday cutoffs", () => {
+  const checkedAt = "2026-12-30T14:00:00Z";
+  const read = (venue, date, index = 0) => {
+    const data = gladsaxeIndoorProgramme({url:venue.url, checkedAt});
+    return hoursFor({...data, holidays:[]}, data.hours[index], date, "dk");
+  };
+  assert.deepEqual(read(bags, "2027-01-01"), []);
+  assert.deepEqual(read(bags, "2027-01-02"), [{start:480,end:990}]);
+  assert.deepEqual(read(bags, "2027-01-05"), [{start:780,end:1170}]);
+  assert.deepEqual(read(glad, "2027-01-02", 1), [{start:480,end:840}]);
+  assert.deepEqual(read(glad, "2027-01-04"), []);
+  assert.deepEqual(read(glad, "2027-01-05"), [{start:420,end:495},{start:510,end:930}]);
+  assert.deepEqual(read(glad, "2027-01-05", 1), [{start:420,end:900}]);
+  assert.equal(read(glad, "2027-01-08"), null);
+  assert.equal(read(glad, "2027-01-08", 1), null);
+  assert.equal(read(glad, "2027-02-01"), null);
+});

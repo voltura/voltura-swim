@@ -13,14 +13,14 @@ const effective = "Gjaldskrá var samþykkt í borgarstjórn 1. desember 2026 og
 const notices = {
   tariff: {
     canonical: reykjavikAdmissionUrl, heading: "Gjaldskrá sundlauga",
-    edition: "e3c9fdf6a05082992f7b2d4063c4587265c4035316408c2d49e6632c4ac05dda",
+    edition: "1936b370413ffded563c28233c550ee4cc8fdadbc04f5138ed95df8d89c0f99e",
     styles: "df355dc018126f507b40d968e7988b2afef8f462f3630f8859beb12fe54fbdd0",
     body: "node-gjaldskra-sundlauga node-page",
   },
   decision: {
     canonical: reykjavikTariffNotice.replace("://www.", "://"),
     heading: "Breytt gjaldskrá sundlauga, Ylstrandar og Menningarkorts fyrir eldri borgara",
-    edition: "b37e75174d1d0d57fdd8f5851d5a173c555939925bce23bc1c72e8f1b98e886d",
+    edition: "5433592b69de9a3a9c280d8a5566f0214a002f923a0f1c56b0c2c69cb2bb5c17",
     styles: "8c03dfd3ffb23641524b97422cdd6934265d400f2da4133bcfb3cb55c35cab21",
     body: "node-breytt-gjaldskra-sundlauga-ylstrandar-og-menningarkorts-fyrir-eldri-borgara node-news",
   },
@@ -81,22 +81,49 @@ export function parseReykjavikAdmission(html, notice, checkedAt) {
   };
 }
 
+// Dry planning has no reviewed seed. Pin the same eight venues for planning
+// and collection so a moved or renamed pool cannot inherit this price list.
+const destinations = new Map([
+  ["is-arbaejarlaug", ["Árbæjarlaug", "Fylkisvegi 9, 110 Reykjavík", [64.112203, -21.7948271], "mixed"]],
+  ["is-breidholtslaug", ["Breiðholtslaug", "Austurbergi 3, 111 Reykjavík", [64.1047911, -21.8188147], "mixed"]],
+  ["is-dalslaug", ["Dalslaug", "Úlfarsbraut 128, 113 Reykjavík", [64.1322451, -21.7368917], "mixed"]],
+  ["is-grafarvogslaug", ["Grafarvogslaug", "Dalhúsum 2, 112 Reykjavík", [64.1380828, -21.7864836], "mixed"]],
+  ["is-klebergslaug", ["Klébergslaug", "Kollagrund 4, 116 Reykjavík", [64.2375729, -21.8274951], "outdoor"]],
+  ["is-laugardalslaug", ["Laugardalslaug", "Sundlaugavegi 30, 105 Reykjavík", [64.1461121, -21.8800558], "mixed"]],
+  ["is-sundholl-reykjavikur", ["Sundhöll Reykjavíkur", "Barónsstígur 45a, Reykjavík", [64.141664, -21.920344], "mixed"]],
+  ["is-vesturbaejarlaug", ["Vesturbæjarlaug", "Hofsvallagötu 54 Vesturbæjarlaug, 107 Reykjavík", [64.1445796, -21.9625328], "outdoor"]],
+]);
+
 function exactDestination(facility, reviewed) {
   const section = facility.sections[0], old = reviewed?.sections[0];
   return reviewed?.sections.length === 1 && facility.sections.length === 1 && section.id === facility.id && old.id === section.id &&
-    isReykjavikPool(facility.id) && facility.operator === "Reykjavíkurborg" && facility.municipality === "Reykjavík" &&
+    isReykjavikPool(facility.id) && facility.municipalityCode === "0000" && facility.name === section.name &&
+    same(destinations.get(facility.id), [facility.name, section.address, section.location, section.environment]) &&
+    facility.operator === "Reykjavíkurborg" && facility.municipality === "Reykjavík" &&
     facility.name === reviewed.name && facility.municipalityCode === reviewed.municipalityCode && !facility.hotel && !facility.upcoming &&
     section.name === old.name && section.address === old.address && same(section.location, old.location) &&
     section.environment === old.environment && !section.memberSwimming && !section.reservationOnly &&
     section.website === old.website && section.website === "https://reykjavik.is/" + facility.id.slice(3);
 }
 
-export async function refreshReykjavikAdmission(candidate, seed, checkedAt, download) {
-  if (candidate.market !== "is") return false;
+function participatingPools(candidate, seed) {
+  if (candidate.market !== "is") return [];
   const reviewedPools = new Map((seed?.facilities ?? []).filter(facility =>
     facility.sections.some(section => section.admission?.some(item => item.url === reykjavikAdmissionUrl && item.scope === scope)))
     .map(facility => [facility.id, facility]));
-  const pools = candidate.facilities.filter(facility => exactDestination(facility, reviewedPools.get(facility.id)));
+  return candidate.facilities.filter(facility => exactDestination(facility, reviewedPools.get(facility.id)));
+}
+
+export function planReykjavikAdmission(candidate, seed, checkedAt, plan) {
+  if (!(Date.parse(checkedAt) >= Date.parse("2026-12-08T00:00:00Z"))) return;
+  for (const facility of participatingPools(candidate, seed ?? candidate)) {
+    plan(facility.id, "admission", "reykjavikAdmission", reykjavikAdmissionUrl);
+    plan(facility.id, "admissionSupplement", "reykjavikAdmission", reykjavikTariffNotice);
+  }
+}
+
+export async function refreshReykjavikAdmission(candidate, seed, checkedAt, download) {
+  const pools = participatingPools(candidate, seed);
   if (!pools.length) return false;
   const [html, notice] = await Promise.all([reykjavikAdmissionUrl, reykjavikTariffNotice].map(download));
   const tariff = parseReykjavikAdmission(html, notice, checkedAt);

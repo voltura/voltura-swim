@@ -5,7 +5,8 @@ export const dgiVejleId = "dk-dgi-huset-vejle";
 export const dgiVejleHours = "https://dgihusetvejle.dk/om-os/aabningstider/aabningstider-svoemmehallen";
 export const dgiVejleTickets = "https://dgihusetvejle.dk/om-os/aabningstider/aabningstider-receptionen";
 const editionStart = "2026-12-10";
-const editionEnd = "2027-01-01";
+const christmasEnd = "2027-01-01";
+const januaryEnd = "2027-01-31";
 const norm = text => text.replace(/\s+/gu, " ").trim();
 const dayInDenmark = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Copenhagen" });
 const days = ["Mandag - torsdag", "Fredag", "Lørdag", "Søndag og helligdage"];
@@ -78,9 +79,33 @@ function removeReserved(intervals, reserved) {
 
 export function parseDgiVejle(html, source, id, ticketsHtml) {
   const date = dayInDenmark.format(new Date(source.checkedAt));
+  const winter = date >= "2026-12-30";
+  const editionEnd = winter ? januaryEnd : christmasEnd;
   if (id !== dgiVejleId || source.url !== dgiVejleHours || date < editionStart || date > editionEnd ||
       typeof ticketsHtml !== "string") throw Error("DGI Vejle source or edition changed");
   const $ = load(html);
+  const ticket$ = load(ticketsHtml);
+  if (winter) for (const [page, url] of [[$, dgiVejleHours], [ticket$, dgiVejleTickets]]) {
+    const canonical = page("head link[rel~=canonical i]");
+    if (canonical.length !== 1 || canonical.attr("href") !== url || page("main").length !== 1)
+      throw Error("DGI Vejle page identity or edition changed");
+    // The operator uses one selected tab per weekday group. Only follow
+    // hidden panels that have a matching visible timetable button.
+    page("main section.openinghours-block [role=tabpanel][data-opening-hours-panel]").each((_, node) => {
+      const panel = page(node);
+      const button = panel.closest("section.openinghours-block").find("button[role=tab][data-opening-hours-toggle]")
+        .filter((_, tab) => tab.attribs.id === panel.attr("aria-labelledby") && tab.attribs["aria-controls"] === panel.attr("id") &&
+          tab.attribs["data-opening-hours-target"] === panel.attr("id"));
+      const label = norm(button.text()).replace(/^Man - tor$/u, "Mandag - torsdag").replace(/^Søn- og/u, "Søndag og");
+      if (panel.attr("id") && button.length === 1 && !button.is("[disabled],[hidden],[aria-hidden=true i]") &&
+          label === norm(panel.find("h3").text())) panel.removeAttr("hidden").removeAttr("aria-hidden");
+    });
+    page("script,style,template,[hidden],[aria-hidden=true i],[style*='display:none' i],[style*='display: none' i]").remove();
+    const january = page("main p,main h1,main h2,main h3,main h4,main li,[role=alert]").toArray()
+      .filter(node => url !== dgiVejleTickets || norm(page(node).parent("ul").prev("h3").text()) !== "Telefonen er åben")
+      .map(node => norm(page(node).text())).filter(line => /\b\d{1,2}\.\s*januar\b/iu.test(line));
+    if (january.some(line => !/^Fredag d\. 1\. januar\s*Lukket$/u.test(line))) throw Error("DGI Vejle January notice changed");
+  }
   title($, "main section.openinghours-block h2", "Åbningstider svømmehallen");
   const weekly = days.map(day => {
     const heading = title($, "main section.openinghours-block h3", day);
@@ -93,7 +118,6 @@ export function parseDgiVejle(html, source, id, ticketsHtml) {
     });
   });
   const reservations = teachingReservations($);
-  const ticket$ = load(ticketsHtml);
   title(ticket$, "main section.openinghours-block h2", "Åbningstider receptionen");
   const sales = title(ticket$, "main section.openinghours-block h3", ticketsLabel);
   const salesRows = rowEntries(ticket$, sales.nextAll("ul").first().children("li"));
@@ -103,7 +127,7 @@ export function parseDgiVejle(html, source, id, ticketsHtml) {
   // Staffed ticket sales are evidence about reception, not a universal entry cutoff.
   for (const [, value] of salesRows) range(value);
   const make = (label, kind, week, evidence, extra = {}) => ({
-    label, kind, week, validFrom: editionStart, validTo: editionEnd, notes: [], source: evidence, ...extra,
+    label, kind, week, validFrom: date > christmasEnd ? "2027-01-02" : editionStart, validTo: editionEnd, notes: [], source: evidence, ...extra,
   });
   const hours = groups.map(([, name], i) => {
     const week = allDays(weekly.map(period => period[i]));
@@ -114,10 +138,17 @@ export function parseDgiVejle(html, source, id, ticketsHtml) {
     // Generic sports hours do not confirm a given lane configuration.
     return make(name, "swim", week, source, { poolName: name });
   });
-  hours.push(make(publicLabel, "swim", Array.from({ length: 7 }, () => []), source, { facilityOnly: true }));
+  if (date <= christmasEnd) hours.push(make(publicLabel, "swim", Array.from({ length: 7 }, () => []), source,
+    { facilityOnly: true, validTo: christmasEnd }));
   hours.push(make("Sidste indgang ikke bekr\u00e6ftet", "entry", Array(7).fill(null), source));
+  if (date > christmasEnd) return { hours, exceptions: [] };
   const pools = holidayRows($);
-  const gates = holidayRows(ticket$).map(closedOrWindow);
+  const gates = holidayRows(ticket$).map((text, i) => {
+    // The operator prints "8-00-11.00" on 31 December. Only the pool
+    // hours are usable. Do not repair the misprint or infer a gate time.
+    if (winter && holidayDates[i] === "2026-12-31" && text === "8-00-11.00") return [];
+    return closedOrWindow(text);
+  });
   const exceptions = [];
   holidayDates.forEach((day, i) => {
     const interval = { from: day, to: day };

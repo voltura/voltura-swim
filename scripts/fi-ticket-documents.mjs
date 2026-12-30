@@ -1,0 +1,114 @@
+import { createHash } from "node:crypto";
+import { isDeepStrictEqual } from "node:util";
+import { admissionVisible } from "../src/model.ts";
+import { reviewSlot, ticketReviewSlots } from "./nordic-review-slots.mjs";
+import { finnishTariffArticle, readFinnishTicketDocument } from "./fi-ticket-documents-proof.mjs";
+import { finnishTicketDocumentReviews } from "./fi-ticket-documents-reviewed.mjs";
+
+const slots = ticketReviewSlots(finnishTicketDocumentReviews.map(item => item.url));
+const venues = Map.groupBy(finnishTicketDocumentReviews, item => item.facility ?? item.section);
+const day = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Helsinki" });
+const digest = value => createHash("sha256").update(value).digest("hex");
+
+function validWindow(item, checkedAt) {
+  const ms = Date.parse(checkedAt);
+  // A ticket remains visible for 24 hours, including across local midnight.
+  // Never publish the next year's tariff early or carry the old rate over.
+  return Number.isFinite(ms) &&
+    (!item.from || day.format(new Date(ms)) >= item.from) &&
+    (!item.through || day.format(new Date(ms + 86_400_000)) <= item.through);
+}
+
+function current(item, checkedAt) {
+  // The oldest observation controls expiry. Every supporting request
+  // must already have completed.
+  return Date.parse(checkedAt) >= Date.parse(item.verifiedAt ?? item.checkedAt) && validWindow(item, checkedAt);
+}
+
+function matches(item, section) {
+  return section?.id === item.section && section.name === item.name &&
+    section.website === item.website && (section.address ?? null) === item.address &&
+    section.environment === item.environment && Boolean(section.reservationOnly) === Boolean(item.reservationOnly);
+}
+
+// The old edition may have been a PDF, a price poster or a superseded
+// municipality decision. Its complete archived row (including the old URL
+// and timestamp) is pinned so later operator corrections always take priority.
+function matchOffer(item, section) {
+  // Tammisaari's old row concerns lane hire. Add the public entrance
+  // separately only when that exact rental is still the sole known rate.
+  // Either service can reach its scheduled slot first.
+  const rentOnly = item.separate && section.admission?.length === 1;
+  const entries = section.admission?.filter(row => row.url === item.url ||
+    ((!item.separate || rentOnly) && row.url === item.formerUrl));
+  if (entries?.length !== 1) return;
+  const [entry] = entries;
+  const { checkedAt: _at, url, ...terms } = entry;
+  if (url === item.url && isDeepStrictEqual(item.offer, terms)) return entry;
+  if (rentOnly && url === item.formerUrl) {
+    const rental = venues.get(item.facility ?? item.section)?.find(row =>
+      row.section === item.section && row.url === url && !row.separate);
+    if (rental && isDeepStrictEqual(terms, rental.offer)) return entry;
+  }
+  if (url === item.formerUrl && digest(JSON.stringify(entry, Object.keys(entry).sort())) === item.formerDigest) {
+    return entry;
+  }
+}
+
+export function finnishTicketDocuments(market, facility, checkedAt, planning = false) {
+  if (!["fi", "ax"].includes(market)) return [];
+  const result = [];
+  for (const item of venues.get(facility.id) ?? []) {
+    const section = facility.sections.find(s => s.id === item.section);
+    if (item.market !== market || item.code !== facility.municipalityCode || !matches(item, section) ||
+        (item.owner && (facility.name !== item.owner || facility.operator !== item.operator)) ||
+        !current(item, checkedAt) || !matchOffer(item, section) ||
+        (!planning && reviewSlot(checkedAt) % 24 !== slots.get(item.url))) continue;
+    result.push({ sectionId: section.id, url: item.url, keys: ["admission"], item,
+      ...(item.listing && { readDocument: (url, fetchImpl) => readFinnishTicketDocument(item, url, fetchImpl) }) });
+  }
+  return result;
+}
+
+function install(item, section, checkedAt) {
+  const entry = matchOffer(item, section);
+  if (!entry) return false;
+  const adding = item.separate && entry.url === item.formerUrl;
+  if (!adding && !(Date.parse(entry.checkedAt) < Date.parse(checkedAt))) return false;
+  const updated = { ...structuredClone(item.offer), url: item.url, checkedAt };
+  if (adding) section.admission.unshift(updated);
+  else section.admission[section.admission.indexOf(entry)] = updated;
+  return true;
+}
+
+export function applyFinnishTicketDocument(page, section, data, checkedAt) {
+  const { item } = page;
+  if (page.url !== item.url || page.sectionId !== item.section || !matches(item, section) || !current(item, checkedAt)) {
+    throw Error("Unexpected Finnish tariff destination or validity period");
+  }
+  if (item.listing && (!(data?.bytes instanceof Uint8Array) || digest(data.bytes) !== item.sha256)) {
+    throw Error("Finnish ticket document changed");
+  }
+  const article = finnishTariffArticle(item.listing ? data.html : data, item, data?.decisions);
+  if (article.digest !== item.digest || !item.evidence.every(phrase => article.text.includes(phrase))) {
+    throw Error("Finnish tariff or official document listing changed");
+  }
+  return install(item, section, checkedAt);
+}
+
+// The first release may precede the next twelve-hour slot. Keep the
+// earlier of the two reviewed fetch times and never advance it offline.
+export function applyReviewedFinnishTicketDocuments(catalogue, checkedAt) {
+  if (!["fi", "ax"].includes(catalogue.market)) return false;
+  let changed = false;
+  const now = new Date(checkedAt);
+  for (const facility of catalogue.facilities) {
+    for (const { sectionId, item } of finnishTicketDocuments(catalogue.market, facility, checkedAt, true)) {
+      // A replacement based on multiple council decisions needs a live check.
+      if (item.decisions || !validWindow(item, item.checkedAt) || !admissionVisible(item, now)) continue;
+      const section = facility.sections.find(s => s.id === sectionId);
+      if (install(item, section, item.checkedAt)) changed = true;
+    }
+  }
+  return changed;
+}
