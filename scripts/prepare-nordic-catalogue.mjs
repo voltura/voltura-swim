@@ -6,7 +6,7 @@ import { applyNordicVisitorCopy } from "./nordic-visitor-copy.mjs";
 import { applyLipasReviews } from "./lipas-filters.mjs";
 import { applyDecemberReview } from "./fi-december-review.mjs";
 import { refreshRisengaEvidence, risengaEvidenceId } from "./norwegian-risenga-visitor-evidence.mjs";
-import { confirmHavsviddenHours } from "./aland-havsvidden.mjs";
+import { confirmHavsviddenHours, confirmHavsvidden2027 } from "./aland-havsvidden.mjs";
 import { applyVerifiedNorwegianTariff, norwegianTariffRoute, verifyNorwegianTariff } from "./norwegian-reviewed-admission.mjs";
 import { applyIcelandTariff, icelandTariff } from "./iceland-reviewed-admission.mjs";
 import { poolStatistics } from "../src/model.ts";
@@ -959,8 +959,12 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         }
       } else if (route.havsvidden) {
         const [english, swedish] = await Promise.all([requiredPage(url), requiredPage(supplementaryUrl)]);
-        confirmHavsviddenHours(english, swedish);
-        section.hours[0].source = source;
+        if (route.havsvidden.edition === 2027) {
+          section.hours = confirmHavsvidden2027(english, swedish, source);
+        } else {
+          confirmHavsviddenHours(english, swedish);
+          section.hours[0].source = source;
+        }
         section.sources.hours = source;
       } else if (savoy) {
         const [pool, hotel] = await Promise.all([requiredPage(savoyPoolUrl), requiredPage(savoyStatusUrl)]);

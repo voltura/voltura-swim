@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { mariebadDocuments, verifyMariebadDocument } from "../scripts/aland-mariebad-documents.mjs";
 import { amenityPages, applyAmenityPage } from "../scripts/nordic-amenity-pages.mjs";
-import { havsviddenRoute, confirmHavsviddenHours } from "../scripts/aland-havsvidden.mjs";
+import { havsviddenRoute, confirmHavsviddenHours, confirmHavsvidden2027 } from "../scripts/aland-havsvidden.mjs";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 import { fetchSourceResponse, readSourceResponse } from "../scripts/source-response.mjs";
 
@@ -77,6 +77,46 @@ test("Havsvidden only renews owned booking hours through the final Åland Sunday
   assert.throws(() => confirmHavsviddenHours("Friday 15:00-20:00", "Öppettider Poolhus"));
   facility.sections[0].hours[0].week[5][0].end++;
   assert.ok(havsviddenRoute(facility, now).filtersOnly);
+});
+
+test("Havsvidden renews the announced 2027 low-season entry periods, never summer guest-only access", async () => {
+  const facility = structuredClone(get(seed, "havsvidden-poolhus"));
+  const time = new Date("2026-12-30T23:20:00Z");
+  const source = { url: "https://www.havsvidden.com/en/information", checkedAt: time.toISOString() };
+  const [english, swedish] = JSON.parse(await readFile(new URL("./fixtures/havsvidden-2027.json", import.meta.url), "utf8"));
+  const route = havsviddenRoute(facility, time);
+  assert.equal(route.havsvidden.edition, 2027);
+  const expected = confirmHavsvidden2027(english, swedish, source);
+  assert.deepEqual(expected.map(({ kind, validFrom, validTo }) => [kind, validFrom, validTo]), [
+    ["entry", "2027-04-02", "2027-06-03"], ["entry", "2027-08-27", "2027-12-19"],
+  ]);
+  assert.deepEqual(expected[0].week, [[], [], [], [],
+    [{ start: 900, end: 1260 }], [{ start: 540, end: 1260 }], [{ start: 540, end: 660 }]]);
+  const snapshot = { ...seed, facilities: [facility], cardThumbnails: undefined };
+  const run = async (data, sv = swedish, en = english, at = time) => refreshNordicCatalogue(data, {
+    now: at, download: async address => {
+      if (address === route.url) return en;
+      if (address === route.supplementaryUrl) return sv;
+      throw new Error("Unrelated source unavailable in fixture");
+    }, fetchImpl: async () => { throw new Error("No external traffic in replay"); }, report: () => {},
+  });
+  const result = await run(snapshot);
+  const section = result.facilities[0].sections[0];
+  assert.deepEqual(section.hours, expected);
+  assert.deepEqual(section.sources.hours, source);
+  assert.equal(section.reservationOnly, true);
+  assert.deepEqual((await run(result)).facilities, result.facilities);
+  const later = new Date("2026-12-31T00:20:00Z");
+  for (const [sv, en] of [[swedish, ""], ["", english],
+    [swedish.replace("2 april 2027", "9 april 2027"), english],
+    [swedish, english.replace("21:00", "23:00")]]) {
+    const failed = await run(result, sv, en, later);
+    assert.deepEqual(failed.facilities[0].sections[0].hours, expected);
+    assert.deepEqual(failed.facilities[0].sections[0].sources.hours, source);
+  }
+  assert.ok(havsviddenRoute(result.facilities[0], new Date("2027-12-20T00:00:00Z")).filtersOnly);
+  section.hours[1].week[5][0].end++;
+  assert.ok(havsviddenRoute(result.facilities[0], later).filtersOnly);
 });
 
 test("Åland operator replay, changed evidence, independent recovery and Mariebad document editions",
