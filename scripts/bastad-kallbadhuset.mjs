@@ -24,7 +24,10 @@ export function parseBastadKallbadhuset($, venue, source, today, support, previo
       [...workdays, ...weekend].some(r => r.start >= r.end)) throw new Error("Invalid Kallbadhuset opening hours");
   const group = makeGroup(venue.groups[0], [...Array(5).fill(workdays), weekend, weekend], source);
   const exceptions = [];
-  const edition = $('meta[property="article:modified_time"]').attr("content")?.match(/^(20\d{2})-12-(\d{2})T/u);
+  const modified = $('meta[property="article:modified_time"]').attr("content")?.match(/^(20\d{2}-\d{2}-\d{2})T/u)?.[1];
+  const edition = modified?.match(/^(20\d{2})-12-(\d{2})$/u);
+  const lateEdition = Boolean(modified && modified >= "2026-12-30" && modified <= "2027-01-31");
+  const reviewedWinter = edition?.[1] === "2026" || lateEdition;
   const options = [["En liten paus före jul:", editionRules.pause], ["Jul och nyår:", editionRules.holiday]];
   for (const [head, days] of options) {
     const p = paragraphs.filter((_, el) => normal($(el).find("strong").first().text()).toLowerCase() === head.toLowerCase());
@@ -32,15 +35,20 @@ export function parseBastadKallbadhuset($, venue, source, today, support, previo
     const rows = lines($, p);
     // This reviewed edition is dated by the source metadata and exact December 2026 calendar.
     // Unknown future editions fail closed rather than treating a repeat of these rows as annual.
-    if (!edition || edition[1] !== "2026" || p.length !== 1 ||
+    if (!reviewedWinter || p.length !== 1 ||
       head === "Jul och nyår:" && !rows.some(row =>
         /gäller för externa gäster, inte övernattande hotellgäster/iu.test(row) ||
         /^Ovanstående tider gäller för gäster som besöker oss över dagen[.]$/iu.test(row))) {
-      if (today > "2027-01-01" && edition?.[1] === "2026") continue;
+      if (today > "2027-01-01" && reviewedWinter) continue;
       throw new Error("Unverified Kallbadhuset holiday edition");
     }
     const found = new Set();
     for (const row of rows.filter(line => /^\d/u.test(line))) {
+      // The late-December edition additionally advertises a separate sauna
+      // event outside the published hours for day visitors. It is not a
+      // statement of generally available public opening hours.
+      if (lateEdition && head === "Jul och nyår:" &&
+          row === "2/1 är det gemensam bastu på kallbadhuset mellan 17.30-19.00") continue;
       const match = row.match(dated);
       const spans = match && /^stängt[.]?$/iu.test(match[4]) ? [] : match && clockRanges(match[4]);
       if (!match || !spans || spans.length > 1 || spans.some(r => r.start >= r.end)) throw new Error("Invalid Kallbadhuset holiday row");
@@ -54,7 +62,39 @@ export function parseBastadKallbadhuset($, venue, source, today, support, previo
         if (date >= today) addOverride(exceptions, group, date, spans);
       }
     }
-    if (found.size !== days.length) throw new Error("Incomplete Kallbadhuset holiday schedule");
+    // The operator removes elapsed dates. Do not lose or infer any
+    // unelapsed date, even if a partial table happens to include today.
+    const remaining = days.filter(d => (d === 1 ? "2027-01-01" : "2026-12-" + String(d).padStart(2, "0")) >= today);
+    if (remaining.some(d => !found.has(d))) throw new Error("Incomplete Kallbadhuset holiday schedule");
+  }
+  // The directly dated December 30 operator update lists two exact
+  // January private reservations. Clip only the public (not hotel) window.
+  const reservations = paragraphs.add(nested).filter((_, node) => lines($, $(node))[0] === "Avvikande öppettider:");
+  const januaryReservations = reservations.toArray().flatMap(node => lines($, $(node))).filter(row => /^\d{1,2} januari: Abonnerat/u.test(row));
+  if (januaryReservations.length) {
+    if (!lateEdition || reservations.length !== 1 ||
+        !januaryReservations.every(row => ["14 januari: Abonnerat 16.00-19.00", "18 januari: Abonnerat 12.00-14.00"].includes(row)) ||
+        new Set(januaryReservations).size !== januaryReservations.length)
+      throw Error("Unverified January Kallbadhuset reservation");
+    for (const row of januaryReservations) {
+      const date = row.startsWith("14") ? "2027-01-14" : "2027-01-18";
+      if (date < today) continue;
+      const [cut] = clockRanges(row);
+      const [opening] = workdays;
+      const windows = [{ start: opening.start, end: Math.min(opening.end, cut.start) },
+        { start: Math.max(opening.start, cut.end), end: opening.end }].filter(window => window.start < window.end);
+      if (cut.start < opening.end && cut.end > opening.start) addOverride(exceptions, group, date, windows);
+    }
+  }
+  const notices = [];
+  if (lateEdition) {
+    const notes = lines($, paragraphs);
+    if (today <= "2026-12-31" && notes.includes("På nyårsafton den 31/12 så kostar entré till kallbadhuset 175:-.")) {
+      notices.push({ from: "2026-12-31", to: "2026-12-31", url: source.url, text: "Nyårsafton: Entré 175 kr." });
+    }
+    if (today <= "2027-01-06" && notes.includes("Onsdagen den 6/1 är det inga barntider på kallbadhuset.")) {
+      notices.push({ from: "2027-01-06", to: "2027-01-06", url: source.url, text: "Den 6 januari är det inga barntider på kallbadhuset." });
+    }
   }
   if (today <= privateDate) {
     const privateRows = paragraphs.add(nested).filter((_, node) =>
@@ -87,5 +127,5 @@ export function parseBastadKallbadhuset($, venue, source, today, support, previo
   if (previous?.exceptions?.some(old => old.to >= today && !exceptions.some(row => row.from === old.from))) {
     throw new Error("Could not reverify current Kallbadhuset holiday hours");
   }
-  return { hours: [group], exceptions };
+  return { hours: [group], exceptions, notices };
 }

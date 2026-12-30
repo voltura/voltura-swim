@@ -55,10 +55,15 @@ export function vanningenChristmas($, table, swim, entry, recurringSwim, recurri
     // with an explicit gap before adult swimming and no adjacent weekly table.
     const extra = [];
     if (revised && (start === "2026-12-30" || start === "2027-01-04")) {
-      if (start !== end || slots.shift() !== "07.00-08.30 Morgonsim" || slots.shift() !== "10.00-12.00 Vuxensim") {
-        throw Error("Incomplete Vanningen morning programme");
+      if (start !== end || slots.shift() !== "07.00-08.30 Morgonsim") throw Error("Incomplete Vanningen morning programme");
+      extra.push({ start: 420, end: 510, note: "Motionssim" });
+      // The 30 December update explicitly removed adult swimming from
+      // Wednesday's dated row. Monday 4 January still has that session.
+      const edition = $("main time[datetime]").first().attr("datetime").slice(0, 10);
+      if (start === "2027-01-04" || edition === "2026-12-29" || slots[0] === "10.00-12.00 Vuxensim") {
+        if (slots.shift() !== "10.00-12.00 Vuxensim") throw Error("Incomplete Vanningen adult programme");
+        extra.push({ start: 600, end: 720, note: "18-årsgräns", restricted: true });
       }
-      extra.push({ start: 420, end: 510, note: "Motionssim" }, { start: 600, end: 720, note: "18-årsgräns", restricted: true });
     }
     const windows = closed ? [] : slots.slice(0, 2).map((text, i) => {
       if (revised) text = text.replace(/ Motionssim$/u, " Motionssimning");
@@ -71,15 +76,18 @@ export function vanningenChristmas($, table, swim, entry, recurringSwim, recurri
     const limit = /^(?:Kassan stänger kl[.] )(\d{1,2})[.:](\d{2})[.]?$/iu.exec(slots[2] ?? "");
     const gateEnd = limit && minutes(limit[1], limit[2]);
     if (!closed && (slots.length !== 3 || windows.length !== 2 || windows[0].end !== windows[1].start ||
-      extra.length && extra[1].end !== windows[0].start ||
+      extra.length && extra.at(-1).end > windows[0].start ||
       !Number.isFinite(gateEnd) || !(gateEnd > windows[1].start && gateEnd <= windows[1].end))) {
       throw new Error("Incomplete Vanningen holiday water or gate times");
     }
     for (let date = start; date <= end; date = addDays(date, 1)) {
       if (parsed.has(date)) throw new Error("Overlapping Vanningen holiday dates");
       if (revised) {
-        const gate = closed ? [] : extra.length ? [{ start: extra[0].start, end: extra[0].end },
-          { start: extra[1].start, end: gateEnd }] : [{ start: windows[0].start, end: gateEnd }];
+        const gate = closed ? [] : extra.map(({ start, end }) => ({ start, end }));
+        if (!closed) {
+          if (gate.at(-1)?.end === windows[0].start) gate.at(-1).end = gateEnd;
+          else gate.push({ start: windows[0].start, end: gateEnd });
+        }
         parsed.set(date, [[...extra, ...windows], gate]);
         continue;
       }

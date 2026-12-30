@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import venues from "../data/registered-venues.json" with { type: "json" };
 import {importRegistered} from "../scripts/registered.mjs";
 
@@ -25,7 +26,7 @@ const children='<link rel="canonical" href="'+v.secondaryPoolHoursUrl+'"><main><
   + [["Måndag 21/12","12.00-16.00"],["Tisdag 22/12","12.00-16.00"],["Onsdag 23/12","10.00-15.00"],
     ["Torsdag 24/12","Stängt"],["Fredag 25/12","Stängt"],["Lördag 19/12","10.00-12.00"],["Söndag 20/12","10.00-12.00"]]
     .map(x=>row(...x)).join("")+'</table></div></main>';
-const get=async (primary, secondary, stamp, prior)=>{
+const get=async (primary, secondary, stamp, prior, today = day)=>{
   const fetch=async url=>{
     if(url===v.url||url===v.hoursUrl) return primary;
     if(url===v.secondaryPoolHoursUrl && secondary) return secondary;
@@ -35,7 +36,7 @@ const get=async (primary, secondary, stamp, prior)=>{
     if(![v.name,v.secondaryPoolHoursUrl].includes(name)) return;
     try{return await run();} catch{return undefined;}
   };
-  return (await importRegistered(fetch,scope,{facilities:prior?[prior]:[]},stamp,day)).find(x=>x.id===v.id);
+  return (await importRegistered(fetch,scope,{facilities:prior?[prior]:[]},stamp,today)).find(x=>x.id===v.id);
 };
 const evidence=(s,date,label)=>s.exceptions.find(x=>x.from===date&&x.label===label);
 
@@ -68,4 +69,28 @@ test("Vanningen retains confirmed scoped data on missing dates or independent te
     assert.equal(teaching.source.checkedAt,before);
     assert.deepEqual(evidence(replay,"2026-12-22","Undervisningsbassängen"),evidence(s,"2026-12-22","Undervisningsbassängen"));
   }
+});
+
+
+test("Vanningen's 30 December rolling board removes past days and Wednesday adult swimming only", async () => {
+  const revised = readFileSync(new URL("./fixtures/vanningen-2026-12-30.html", import.meta.url), "utf8");
+  const stamp = "2026-12-30T23:35:00.000Z";
+  const prior = await get(page, children, before);
+  const [s] = (await get(revised, undefined, stamp, prior, "2026-12-31")).sections;
+  assert.equal(s.sources.hours.checkedAt, stamp);
+  assert.equal(s.hours[0].validFrom, "2026-12-30");
+  assert.deepEqual(evidence(s, "2026-12-30", "25-metersbassängen").intervals, [
+    {start:420,end:510,note:"Motionssim"}, {start:720,end:960,note:"Lek och bad"},
+    {start:960,end:1230,note:"Motionssim"},
+  ]);
+  assert.deepEqual(evidence(s, "2026-12-30", "Kassan").intervals, [{start:420,end:510},{start:720,end:1170}]);
+  assert.deepEqual(evidence(s, "2027-01-04", "25-metersbassängen").intervals.slice(0,2), [
+    {start:420,end:510,note:"Motionssim"},{start:600,end:720,note:"18-årsgräns",restricted:true},
+  ]);
+  assert.deepEqual(evidence(s, "2027-01-04", "Kassan").intervals, [{start:420,end:510},{start:600,end:1170}]);
+  assert.equal(s.hours.find(g=>g.poolKind==="teaching").source.checkedAt,before);
+  const failed = revised.replace("10.00-12.00 Vuxensim", "10.30-12.00 Vuxensim");
+  const [kept] = (await get(failed, undefined, "2026-12-31T12:00:00Z", { ...prior, sections:[s] }, "2026-12-31")).sections;
+  assert.deepEqual(kept.sources.hours,s.sources.hours);
+  assert.deepEqual(kept.exceptions,s.exceptions);
 });
