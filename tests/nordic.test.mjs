@@ -748,7 +748,7 @@ test("Norwegian wiring registry covers reviewed venues with scoped browser fallb
   }
   // JavaScript-only venues and the reviewed Langevåg timeout have
   // browser fallbacks. Other venues refresh by ordinary fetch only.
-  const browserIds = ["no-jessheimbadet", "no-nes-svommehall", "no-orklandbadet", "no-ringeriksbadet", "no-hoyangerbadet", "no-rjukanbadet", "no-langevag-rode-kors-basseng"];
+  const browserIds = ["no-jessheimbadet", "no-orklandbadet", "no-ringeriksbadet", "no-hoyangerbadet", "no-rjukanbadet", "no-langevag-rode-kors-basseng"];
   for (const id of browserIds) {
     const entry = norwegianPools.find(item => item.id === id);
     assert.ok(entry, id);
@@ -892,17 +892,17 @@ const norwegianJessheimRendered = `<table><tr><th>Standard åpningstider</th><th
 <tr><td>Romjul Fra: 27. desember 2026 Til: 31. desember 2026</td><td>09:00 - 17:00</td></tr>
 <tr><td>Nyttår 1. januar 2027</td><td>STENGT</td></tr></table>`;
 
-test("Norwegian browser source renders only the seven verified pages", async () => {
+test("Norwegian browser source renders only the six verified pages", async () => {
   let reads = 0;
   const read = async url => { reads += 1; return `rendered ${url}`; };
   for (const url of norwegianBrowserUrls) {
     assert.equal(await norwegianBrowserSource(url, "text", "GET", read), `rendered ${url}`);
   }
-  assert.equal(reads, 7);
+  assert.equal(reads, 6);
   assert.equal(await norwegianBrowserSource("https://www.jessheimbadet.no/", "text", "GET", read), undefined);
   assert.equal(await norwegianBrowserSource(norwegianBrowserUrls[0], "json", "GET", read), undefined);
   assert.equal(await norwegianBrowserSource(norwegianBrowserUrls[0], "text", "POST", read), undefined);
-  assert.equal(reads, 7);
+  assert.equal(reads, 6);
 });
 
 test("Norwegian browser fallback refuses edition expiry and allows other failures", () => {

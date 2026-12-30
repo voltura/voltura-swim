@@ -86,6 +86,7 @@ import { publicProgrammes } from "./norwegian-public-programmes.mjs";
 //   parseKippermoenPool and README.md. Do not wire it as a week parser.
 // See README.md for the full per-venue validation status.
 import { load } from "cheerio";
+import { isDeepStrictEqual } from "node:util";
 import { bakkenteigenPublicAdapter } from "./norwegian-bakkenteigen-access.mjs";
 import { askerPublicPool } from "./norwegian-asker-public-hours.mjs";
 import { larvikPools } from "./norwegian-larvik-pool-hours.mjs";
@@ -918,29 +919,73 @@ export function parseVoldabadetPool(html, source, id) {
 }
 
 // --- Nes svømmehall ----------------------------------------------------------
-// Hours verified 2026-12-08 (nes.kommune.no/.../nes-svommehall/): Mon/Wed
-// 06:00–21:00, Tue/Thu 09:00–21:00, Fri 06:00–19:00, Sat–Sun 09:00–17:00.
-// Christmas: 21/12 06–21, 22/12 09–21, 23/12 06–17, 24+25 closed, 26–30/12
-// 09–17, 31/12+1/1 closed.
-export const nesPoolUrl = id => id === "no-nes-svommehall" ? "https://www.nes.kommune.no/tjenester/kultur-og-aktivitet/nes-svommehall/" : undefined;
+// The public hours moved to a real, server-rendered child page. It also
+// specifies two different cutoffs: ticket desk -45 and water time -30.
+const nesWebsite = "https://www.nes.kommune.no/tjenester/kultur-og-aktivitet/nes-svommehall/";
+const nesId = "no-nes-svommehall";
+export const nesPoolUrl = id => id === nesId ? nesWebsite + "apningstider/" : undefined;
+const nesDates = [
+  ["Mandag 21/12: 06:00–21:00", "2026-12-21", 360, 1260], ["Tirsdag 22/12: 09:00–21:00", "2026-12-22", 540, 1260],
+  ["Onsdag 23/12: 06:00-17:00", "2026-12-23", 360, 1020], ["Torsdag 24/12: STENGT", "2026-12-24"],
+  ["Fredag 25/12: STENGT", "2026-12-25"], ["Lørdag 26/12: 09:00–17:00", "2026-12-26", 540, 1020],
+  ["Søndag 27/12: 09:00–17:00", "2026-12-27", 540, 1020], ["Mandag 28/12: 09:00–17:00", "2026-12-28", 540, 1020],
+  ["Tirsdag 29/12: 09:00–17:00", "2026-12-29", 540, 1020], ["Onsdag 30/12: 09:00-17:00", "2026-12-30", 540, 1020],
+  ["Torsdag 31/12: STENGT", "2026-12-31"], ["Fredag 1/1: STENGT", "2027-01-01"],
+];
+const nesRegular = [
+  "Mandag: 06:00-21:00", "Tirsdag: 09:00-21:00", "Onsdag: 06:00-21:00", "Torsdag: 09:00-21:00",
+  "Fredag: 06:00-19:00", "Lørdag : 09:00-17:00", "Søndag : 09:00-17:00",
+];
+const nesWeek = [[360,1260],[540,1260],[360,1260],[540,1260],[360,1140],[540,1020],[540,1020]];
+const nesHours = source => [
+  timetable("Publikumsbading", "swim", nesWeek.map(([start,end]) => [{start,end:end-30}]), "2026-12-08", "2027-01-31", source, {facilityOnly:true}),
+  timetable("Billettsalg", "entry", nesWeek.map(([start,end]) => [{start,end:end-45}]), "2026-12-08", "2027-01-31", source),
+];
+const nesExceptions = () => nesDates.flatMap(([,date,start,end]) => [
+  exceptionDay(date, start === undefined ? [] : [{start,end:end-30}], "swim"),
+  exceptionDay(date, start === undefined ? [] : [{start,end:end-45}], "entry"),
+]);
+const nesMatches = (facility, section) => facility.id === nesId && facility.name === "Nes svømmehall" &&
+  facility.operator === "Nes kommune" && facility.municipalityCode === "3228" && facility.sections.length === 1 &&
+  section.id === nesId && section.name === facility.name && section.address === "Kjuushagen 9, 2150 Årnes" &&
+  section.environment === "indoor" && section.website === nesWebsite && !section.closure && !section.reservationOnly &&
+  (!section.hours.length && !section.exceptions.length && !section.sources.hours.checkedAt && section.sources.hours.url === nesWebsite ||
+    section.sources.hours.url === nesPoolUrl(nesId) && isDeepStrictEqual(section.hours, nesHours(section.sources.hours)) &&
+    section.exceptions.every(rule => nesExceptions().some(expected => isDeepStrictEqual(rule, expected))));
+
 export function parseNesPool(html, source, id) {
-  const from = "2026-12-08";
-  const until = "2027-01-31";
-  const week = parseNorwegianWeek(html, source, { anchor: "Nes svømmehall", venueId: "no-nes-svommehall", id, edition: [from, until] });
-  const christmas = {
-    "2026-12-21": [{ start: 360, end: 1260 }],
-    "2026-12-22": [{ start: 540, end: 1260 }],
-    "2026-12-23": [{ start: 360, end: 1020 }],
-    "2026-12-24": [], "2026-12-25": [],
-    "2026-12-26": [{ start: 540, end: 1020 }], "2026-12-27": [{ start: 540, end: 1020 }],
-    "2026-12-28": [{ start: 540, end: 1020 }], "2026-12-29": [{ start: 540, end: 1020 }],
-    "2026-12-30": [{ start: 540, end: 1020 }],
-    "2026-12-31": [], "2027-01-01": [],
-  };
-  return {
-    hours: [timetable("Publikumsbading", "swim", week, from, until, source)],
-    exceptions: christmasExceptions(christmas, { from: "2026-12-21", to: "2027-01-01", requireCoverage: true }),
-  };
+  const from = "2026-12-08", until = "2027-01-31";
+  assertEdition(source, from, until);
+  if (id !== nesId || source.url !== nesPoolUrl(id)) throw Error("Wrong Nes svømmehall source");
+  const $ = load(html);
+  if ($("meta[http-equiv=refresh i],base").length) throw Error("Nes redirect");
+  $("script,style,noscript,template,footer,svg,s,del,strike,[hidden],[inert],[aria-hidden=true i]").remove();
+  $("[style]").filter((_, node) => /display\s*:\s*none|visibility\s*:\s*hidden|line-through/iu.test(node.attribs.style)).remove();
+  const article = $("main article#maincontent");
+  if (article.length !== 1 || normalized($("title").text()) !== "Åpningstider - nes kommune" ||
+      normalized(article.children("h1").text()) !== "Åpningstider" ||
+      !$("main a[href]").toArray().some(a => normalized($(a).text()) === "Nes svømmehall" &&
+        new URL($(a).attr("href"), nesWebsite).href === nesWebsite)) throw Error("Nes swimming hall identity changed");
+  const paragraphs = article.children("p").toArray().map(node => normalized($(node).text())).filter(Boolean);
+  const mark = paragraphs.indexOf("Ordinær åpningstid:");
+  const after = "Merk at det vil være avvik i åpningstider ved jul, påske og på sommeren. Det blir oppdatert og publisert her:";
+  if (mark !== 0 || !isDeepStrictEqual(paragraphs.slice(1,8), nesRegular) || paragraphs[8] !== after)
+    throw Error("Nes ordinary timetable changed");
+  const rules = article.children("h4").filter((_,node) => normalized($(node).text()) === "Viktig å vite:");
+  const list = rules.next("ul").children("li").toArray().map(node => normalized($(node).text()));
+  if (rules.length !== 1 || !list.includes("Billettsalget stenger 45 minutter før stengetid") ||
+      !list.includes("Besøkende må ut av bassenget 30 minutter før stengetid") ||
+      list.length !== 5) throw Error("Nes ticket/water cutoffs changed");
+  const heading = article.children("p").filter((_,node) => normalized($(node).text()) === "Åpningstider julen 2026");
+  const day = dateIn(source,"Europe/Oslo");
+  let exceptions = [];
+  if (heading.length === 1) {
+    const rows = heading.next("p").clone().find("br").replaceWith("\n").end().text().split("\n").map(normalized).filter(Boolean);
+    if (!isDeepStrictEqual(rows, nesDates.map(row => row[0])) || paragraphs.length !== 11)
+      throw Error("Nes holiday timetable changed");
+    exceptions = nesExceptions();
+  } else if (heading.length || day <= "2027-01-01" || paragraphs.length !== 9) throw Error("Missing Nes holiday or unexplained notice");
+  return { hours: nesHours(source), exceptions };
 }
 
 // --- Orklandbadet ------------------------------------------------------------
@@ -2390,7 +2435,7 @@ export const norwegianPools = [
   { id: "no-tromsobadet", url: tromsobadetPoolUrl, extraUrl: tromsoHolidayUrl,
     parse: (html, source, id, christmas) => ({...parseTromsobadetPool(html, source, id), ...tromsoChristmasProgramme(html, christmas, source)}) },
   { id: "no-jessheimbadet", url: jessheimbadetPoolUrl, parse: parseJessheimbadetPool, browser: true },
-  { id: "no-nes-svommehall", url: nesPoolUrl, parse: parseNesPool, browser: true },
+  { id: "no-nes-svommehall", url: nesPoolUrl, parse: parseNesPool, matches: nesMatches, through: "2027-01-31" },
   { id: "no-orklandbadet", url: orklandbadetPoolUrl, parse: parseOrklandbadetPool, browser: true },
   { id: "no-ringeriksbadet", url: ringeriksbadetPoolUrl, parse: parseRingeriksbadetPool, browser: true },
   { id: "no-hoyangerbadet", url: hoyangerbadetPoolUrl, parse: parseHoyangerbadetPool, browser: true },

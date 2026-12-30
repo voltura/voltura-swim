@@ -142,7 +142,7 @@ const osbadetHtml = `<main><h2>Osbadet</h2>
 const voldabadetHtml = `<main><h2>Voldabadet</h2>
 <h2>Opningstider 2026</h2>
 <p><br><strong>MÅNDAG</strong><br><strong>STENGT. </strong>⛔<br><strong>TYSDAG:</strong><br>06.30 – 08.00: Morgonsymjing (symjing i hovudbasseng - 3 baner)<br>17.00 – 20.30: Publikumstid <br>17.00 – 18.30: Roleg <br>18.30 – 20.30: Action <br><strong>ONSDAG:</strong><br>15.30 – 17.30: Publikumstid <br>20.00 – 21.30: Damesymjing (kun for kvinner over 18 år)<br><strong>TORSDAG:</strong><br>06.30 – 08.00: Morgonsymjing (symjing i hovudbasseng - 3 baner)<br>20.30 – 21.45: Karasymjing (kun for menn over 18 år)<br><strong>FREDAG:</strong><br>16.00 – 20.00: Publikumstid<br>16.00 - 18.00: Roleg<br>18.00 – 20.00: Action<br><strong>LAURDAG:</strong><br>11.00 – 15.00: Publikumstid<br>11.00 – 13.00: Roleg<br>13.00 – 15.00: Action<br><strong>SØNDAG</strong><br>11.00 – 17.00: Publikumstid<br>11.00 – 13.00: Roleg<br>13.00 -17.00: Action </p></main>`;
-const nesHtml = `<main><h2>Nes svømmehall</h2><p>Mandag og onsdag 06.00–21.00<br>Tirsdag og torsdag 09.00–21.00<br>Fredag 06.00–19.00<br>Lørdag - søndag 09.00–17.00</p></main>`;
+const nesHtml = (await import("node:fs")).readFileSync(new URL("./fixtures/nes-svommehall-2026-12-30.html", import.meta.url), "utf8");
 // Orklandbadet fixture: the real rendered shape of the /apningstider
 // sub-page — Wix rich-text divs with day-line/time-line <p> pairs. The
 // pool block is the one with the "Morgensvømming 06:30 - 08:00" line;
@@ -475,7 +475,7 @@ test("Norwegian URL helpers map the twenty-seven reviewed venues", () => {
   assert.equal(lofotenArenaPoolUrl("no-leknes-svommehall"), "https://www.lofotenarena.com/apningstider");
   assert.equal(osbadetPoolUrl("no-osbadet"), "https://www.osbadet.no/opningstider");
   assert.equal(voldabadetPoolUrl("no-voldabadet"), "https://www.volda.kommune.no/voldabadet/aktuelt/opningstider-2026.202677.aspx");
-  assert.equal(nesPoolUrl("no-nes-svommehall"), "https://www.nes.kommune.no/tjenester/kultur-og-aktivitet/nes-svommehall/");
+  assert.equal(nesPoolUrl("no-nes-svommehall"), "https://www.nes.kommune.no/tjenester/kultur-og-aktivitet/nes-svommehall/apningstider/");
   assert.equal(orklandbadetPoolUrl("no-orklandbadet"), "https://www.orklandbadet.no/apningstider");
   assert.equal(ringeriksbadetPoolUrl("no-ringeriksbadet"), "https://ringeriksbadet.no/");
   assert.equal(langhusbadetPoolUrl("no-langhusbadet"), "https://www.nordrefollo.kommune.no/langhusbad");
@@ -625,16 +625,26 @@ test("Voldabadet parser returns the restricted ladies/men evenings and the full 
   assert.deepEqual(exceptions.at(-1), { from: "2027-01-03", to: "2027-01-03", kind: "swim", intervals: [{ start: 660, end: 1020 }] });
 });
 
-test("Nes parser returns the week and the full 21 Dec–1 Jan Christmas schedule", () => {
-  const { hours: [swim], exceptions } = parseNesPool(nesHtml, source, "no-nes-svommehall");
-  assert.deepEqual(swim.week[0], [{ start: 360, end: 1260 }]);
-  assert.deepEqual(swim.week[1], [{ start: 540, end: 1260 }]);
-  assert.deepEqual(swim.week[4], [{ start: 360, end: 1140 }]);
-  assert.deepEqual(swim.week[6], [{ start: 540, end: 1020 }]);
-  assert.equal(exceptions.length, 12);
-  assert.deepEqual(exceptions[0], { from: "2026-12-21", to: "2026-12-21", kind: "swim", intervals: [{ start: 360, end: 1260 }] });
-  assert.deepEqual(exceptions[2], { from: "2026-12-23", to: "2026-12-23", kind: "swim", intervals: [{ start: 360, end: 1020 }] });
-  assert.deepEqual(exceptions.at(-1), { from: "2027-01-01", to: "2027-01-01", kind: "swim", intervals: [] });
+test("Nes reads the actual ordinary and holiday programme with independent water and ticket cutoffs", () => {
+  const id = "no-nes-svommehall", evidence = { ...source, url: nesPoolUrl(id) };
+  const { hours: [swim, entry], exceptions } = parseNesPool(nesHtml, evidence, id);
+  assert.deepEqual(swim.week[0], [{ start: 360, end: 1230 }]);
+  assert.deepEqual(swim.week[1], [{ start: 540, end: 1230 }]);
+  assert.deepEqual(swim.week[4], [{ start: 360, end: 1110 }]);
+  assert.deepEqual(swim.week[6], [{ start: 540, end: 990 }]);
+  assert.deepEqual(entry.week[0], [{ start: 360, end: 1215 }]);
+  assert.equal(exceptions.length, 24);
+  assert.deepEqual(exceptions[0], { from: "2026-12-21", to: "2026-12-21", kind: "swim", intervals: [{ start: 360, end: 1230 }] });
+  assert.deepEqual(exceptions[4], { from: "2026-12-23", to: "2026-12-23", kind: "swim", intervals: [{ start: 360, end: 990 }] });
+  assert.deepEqual(exceptions[5], { from: "2026-12-23", to: "2026-12-23", kind: "entry", intervals: [{ start: 360, end: 975 }] });
+  assert.deepEqual(exceptions.at(-1), { from: "2027-01-01", to: "2027-01-01", kind: "entry", intervals: [] });
+  assert.throws(() => parseNesPool(nesHtml.replace("45 minutter", "60 minutter"), evidence, id), /cutoffs changed/u);
+  assert.throws(() => parseNesPool(nesHtml.replace("Fredag 1/1: STENGT", ""), evidence, id), /holiday timetable changed/u);
+  assert.throws(() => parseNesPool(nesHtml.replace("Nes svømmehall</a>", "Other pool</a>"), evidence, id), /identity changed/u);
+  const postHoliday = nesHtml.replace(/<p><strong>&nbsp;Åpningstider julen 2026<\/strong><\/p>\s*<p>Mandag 21\/12:[\s\S]*?<\/p>/u, "");
+  const january = parseNesPool(postHoliday, {...evidence,checkedAt:"2027-01-04T10:00:00Z"}, id);
+  assert.deepEqual(january.exceptions, []);
+  assert.deepEqual(january.hours[0].week, swim.week);
 });
 
 test("Orklandbadet parser keeps the Tue/Thu morning swim and the 23 Dec–1 Jan Christmas schedule", () => {

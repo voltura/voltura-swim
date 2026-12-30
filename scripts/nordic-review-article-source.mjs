@@ -31,6 +31,26 @@ export function normalizeFredrikstadTitles($, url) {
 // These operator templates keep their title, visible content or public FAQ
 // outside the usual article. Scope each exception to its documented structure.
 export function reviewedArticleFingerprint(html, url) {
+  if (url === "https://feel24.no/treningssentre/treningssenter-harstad/harstad-grottebadet") {
+    // The gym's own page names the swimming hall, the combined membership,
+    // and the exact address. Its holiday timetable and trainer bios are
+    // unrelated to the gym filter and can change independently.
+    const $ = load(html);
+    const plain = node => node.text().replace(/\s+/gu, " ").trim();
+    $("script,style,noscript,template,nav,footer,svg,s,del,strike,[hidden],[inert],[aria-hidden=true i]").remove();
+    $("[style]").filter((_, node) => /display\s*:\s*none|visibility\s*:\s*hidden|line-through/iu.test(node.attribs.style)).remove();
+    const title = $("body h1").filter((_, node) => plain($(node)) === "Feel24 Grottebadet");
+    const membership = $("body h1").filter((_, node) => plain($(node)) === "Velkommen til Feel24 Grottebadet");
+    const address = $("body h3").filter((_, node) => plain($(node)) === "Besøksadresse");
+    if ($("body").length !== 1 || $("link[rel=canonical]").length !== 1 || $("link[rel=canonical]").attr("href") !== url ||
+        title.length !== 1 || membership.length !== 1 || address.length !== 1 ||
+        plain(address.next("address")) !== "Håkons gate 7, 9405 Harstad" ||
+        !plain(membership.parent()).includes("fri adgang til svømmehallen i Grottebadet"))
+      throw Error("Grottebadet gym identity or membership changed");
+    const scoped = $("<main>").append(title.clone(), membership.parent().clone(), address.parent().clone());
+    $("body").empty().append(scoped);
+    return nordicPageFingerprint($.html(), url);
+  }
   if (url === laugarasFaq) return laugarasFaqFingerprint(html);
   if (url === "https://www.vogar.is/is/stjornsysla/gjaldskrar_og_talnaefni/gjaldskra-2026") {
     // The municipal navigation displays a live weather forecast. Only the

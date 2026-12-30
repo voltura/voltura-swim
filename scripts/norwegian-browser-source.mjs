@@ -47,7 +47,6 @@ const norwegianBrowserPages = new Map([
   [langevagUrl, "Langevåg Røde Kors"],
   [rjukanUrl, "Rjukanbadet"],
   ["https://www.jessheimbadet.no/apningstider/", "Jessheimbadet"],
-  ["https://www.nes.kommune.no/tjenester/kultur-og-aktivitet/nes-svommehall/", "Nes svømmehall"],
   ["https://www.orklandbadet.no/apningstider", "Orklandbadet"],
   ["https://ringeriksbadet.no/", "Ringeriksbadet"],
   ["https://www.hoyanger.kommune.no/hoyangerbadet/opningstider/", "Høyangerbadet"],
