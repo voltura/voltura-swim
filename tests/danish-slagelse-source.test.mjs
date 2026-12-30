@@ -51,3 +51,48 @@ test("desktop recovery is exact URL, 403 only, bounded, and shared across repeat
   assert.equal((await read(slagelsePricesUrl+"?elsewhere")).status,403);
   assert.equal(runs,1);
 });
+
+test("the two named halls have distinct dated Christmas holiday schedules, not regular hours", async () => {
+  const { slagelseHolidayRoute, slagelseHolidayUrl, parseSlagelseHoliday } = await import("../scripts/danish-slagelse-source.mjs");
+  const { hoursFor } = await import("../src/availability.ts");
+  const holiday = readFileSync(new URL("./fixtures/slagelse-holidays-2026-12-30.html", import.meta.url), "utf8");
+  const snapshot = { ...seed, facilities: structuredClone(selected), cardThumbnails: undefined };
+  let reads = 0;
+  const run = (data, input, now) => refreshNordicCatalogue(data, { now, report: () => {},
+    download: async address => {
+      if (address === slagelseHolidayUrl) { reads++; return input; }
+      if (address === slagelsePricesUrl) return html;
+      throw Error("unrelated source");
+    }, fetchImpl: async address => {
+      if (address !== slagelseHolidayUrl) throw Error("fixture only");
+      reads++; return Object.defineProperty(new Response(input, {headers:{"content-type":"text/html"}}), "url", {value:address});
+    } });
+  // Real catalogue runs route the dated parser; no generic weekly schedule.
+  const result = await run(snapshot, holiday, time);
+  assert.ok(reads > 0);
+  for (const f of result.facilities) {
+    const s = f.sections[0], group = s.hours[0];
+    assert.equal(s.sources.hours.url, slagelseHolidayUrl);
+    assert.deepEqual(group.week, Array(7).fill(null));
+    assert.deepEqual(hoursFor(s, group, "2026-12-25", "dk"), f.id.includes("slagelse") ? [{start:540,end:780}] : []);
+    assert.deepEqual(hoursFor(s, group, "2026-12-31", "dk"), []);
+    assert.deepEqual(hoursFor(s, group, "2027-01-02", "dk"), [{start:420,end:930}]);
+    assert.equal(hoursFor(s, group, "2027-01-04", "dk"), null);
+    assert.equal(slagelseHolidayRoute(f, new Date("2027-01-03T23:00:00Z")), undefined);
+    const unrelated = structuredClone(f);
+    unrelated.sections[0].exceptions.push({from:"2027-01-02",to:"2027-01-02",kind:"swim",intervals:[]});
+    assert.equal(slagelseHolidayRoute(unrelated, time), undefined);
+  }
+  const later = new Date("2026-12-31T12:25:00Z");
+  for (const changed of [holiday.replace("07.00–15.30", "08.00–15.30"),
+    holiday.replace("<table", "<table hidden"), "", holiday.replace("Korsør</p>", "Slagelse</p>")]) {
+    const failed = await run(result, changed, later);
+    for (let i=0;i<2;i++) {
+      const expected = result.facilities[i].sections[0], actual = failed.facilities[i].sections[0];
+      assert.deepEqual(actual.hours, expected.hours);
+      assert.deepEqual(actual.exceptions, expected.exceptions);
+      assert.deepEqual(actual.sources.hours, expected.sources.hours);
+    }
+  }
+  assert.throws(() => parseSlagelseHoliday(holiday, {url:slagelseHolidayUrl,checkedAt:"2027-01-04T00:00:00Z"}, selected[0].id));
+});

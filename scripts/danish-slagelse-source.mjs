@@ -110,3 +110,72 @@ export function applySlagelsePrice(page, section, html, checkedAt) {
     throw Error("Slagelse/Korsør ticket edition changed");
   section.admission = [{ ...structuredClone(ticket), checkedAt }];
 }
+
+const holidayStart = "2026-12-19";
+const holidayEnd = "2027-01-03";
+const holidayRows = [
+  ["19.–20. dec.", "07.00–15.30", "07.00–15.30", "2026-12-19", "2026-12-20"],
+  ["21.–23. dec.", "05.30–16.30", "05.30–16.30", "2026-12-21", "2026-12-23"],
+  ["24. dec.", "Lukket", "Lukket", "2026-12-24", "2026-12-24"],
+  ["25.–26. dec.", "09.00–13.00", "Lukket", "2026-12-25", "2026-12-26"],
+  ["27. dec.", "07.00–15.30", "07.00–15.30", "2026-12-27", "2026-12-27"],
+  ["28.–30. dec.", "05.30–16.30", "05.30–16.30", "2026-12-28", "2026-12-30"],
+  ["31. dec.", "Lukket", "Lukket", "2026-12-31", "2026-12-31"],
+  ["1. jan.", "Lukket", "Lukket", "2027-01-01", "2027-01-01"],
+  ["2.–3. jan.", "07.00–15.30", "07.00–15.30", "2027-01-02", "2027-01-03"],
+];
+const holidayTitle = "Åbningstider i juleferien 2026/2027";
+const holidayLead = "Fra lørdag den 19. december 2026 til og med søndag den 3. januar 2027 har Slagelse og Korsør Svømmehal ændrede åbningstider.";
+const holidayNotes = ["Alle bassiner og faciliteter er åbne med undtagelse af 3-metervippen, som midlertidigt er ude af drift.",
+  "Den 21.–23. og 28.–30. december kl. 08.30–12.30 er tre baner reserveret til svømmeklubbens ferietræning. De resterende tre baner er forbeholdt motionssvømning."];
+const visible = $ => {
+  $("script,style,noscript,template,nav,footer,svg,s,del,strike,[hidden],[inert],[aria-hidden=true i]").remove();
+  $("[style]").filter((_, node) => /display\s*:\s*none|visibility\s*:\s*hidden|line-through/iu.test(node.attribs.style)).remove();
+};
+function holidayProgramme(id, source) {
+  const column = id === "dk-slagelse-svoemmehal" ? 1 : 2;
+  const minute = value => { const [hour, min] = value.split(".").map(Number); return hour * 60 + min; };
+  const hours = [{ label: "Offentlig svømning", kind: "swim", facilityOnly: true, week: Array(7).fill(null), notes: [],
+    source, validFrom: holidayStart, validTo: holidayEnd }];
+  const exceptions = holidayRows.map(row => {
+    const [start, end] = row[column].split("–");
+    return { from: row[3], to: row[4], kind: "swim", intervals: row[column] === "Lukket" ? [] : [{ start: minute(start), end: minute(end) }] };
+  });
+  return { hours, exceptions };
+}
+function holidayOwned(section, now) {
+  const previous = section.sources.hours;
+  if (section.closure || section.memberSwimming || section.reservationOnly || section.notices?.length ||
+      section.holidays?.length || section.sources.hoursSupplement) return false;
+  if (!section.hours.length && !section.exceptions.length) return !previous.checkedAt && previous.url === section.website;
+  if (previous.url !== slagelseHolidayUrl || !(Date.parse(previous.checkedAt) <= now.getTime())) return false;
+  const expected = holidayProgramme(section.id, previous);
+  return isDeepStrictEqual(section.hours, expected.hours) && isDeepStrictEqual(section.exceptions, expected.exceptions);
+}
+
+// The school-year and normal timetable were not available from the live
+// operator. Do not extrapolate these holiday opening times into January.
+export function slagelseHolidayRoute(facility, now) {
+  const section = facility.sections[0];
+  const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Copenhagen" }).format(now);
+  if (!destinations.has(facility.id) || !matches(facility, section) || !holidayOwned(section, now) ||
+      day < holidayStart || day > holidayEnd) return;
+  return { id: facility.id, url: slagelseHolidayUrl, through: holidayEnd, shareEvidence: true,
+    matches: (f, s) => matches(f, s) && holidayOwned(s, now),
+    parse: parseSlagelseHoliday };
+}
+
+export function parseSlagelseHoliday(html, source, id) {
+  if (!destinations.has(id) || source.url !== slagelseHolidayUrl) throw Error("Wrong Slagelse/Korsør holiday venue");
+  const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Copenhagen" }).format(new Date(source.checkedAt));
+  if (day < holidayStart || day > holidayEnd) throw Error("Outside verified Slagelse/Korsør holiday period");
+  const $ = identity(html, source.url, holidayTitle);
+  visible($);
+  const table = $("main table");
+  const rows = table.find("tr").toArray().map(row => $(row).children("th,td").toArray().map(cell => normal($(cell).text())));
+  const paragraphs = $("main p").toArray().map(node => normal($(node).text()));
+  if (table.length !== 1 || !isDeepStrictEqual(rows, [["Dato", "Slagelse", "Korsør"], ...holidayRows.map(row => row.slice(0, 3))]) ||
+      ![holidayLead, ...holidayNotes].every(text => paragraphs.includes(text)))
+    throw Error("Slagelse/Korsør holiday table or notice changed");
+  return holidayProgramme(id, source);
+}
