@@ -1,0 +1,91 @@
+{
+  "opening_hours": [
+    {
+      "day_of_week": 0,
+      "open_time": "08:00",
+      "close_time": "13:00",
+      "is_closed": false
+    },
+    {
+      "day_of_week": 1,
+      "open_time": null,
+      "close_time": null,
+      "is_closed": true
+    },
+    {
+      "day_of_week": 2,
+      "open_time": "10:00",
+      "close_time": "12:00",
+      "is_closed": false
+    },
+    {
+      "day_of_week": 3,
+      "open_time": "16:00",
+      "close_time": "20:00",
+      "is_closed": false
+    },
+    {
+      "day_of_week": 4,
+      "open_time": "06:30",
+      "close_time": "08:00",
+      "is_closed": false
+    },
+    {
+      "day_of_week": 5,
+      "open_time": "15:00",
+      "close_time": "19:00",
+      "is_closed": false
+    },
+    {
+      "day_of_week": 6,
+      "open_time": null,
+      "close_time": null,
+      "is_closed": true
+    }
+  ],
+  "holiday_hours": [
+    {
+      "holiday_date": "2026-12-24",
+      "open_time": null,
+      "close_time": null,
+      "is_closed": true
+    },
+    {
+      "holiday_date": "2026-12-25",
+      "open_time": null,
+      "close_time": null,
+      "is_closed": true
+    },
+    {
+      "holiday_date": "2026-12-26",
+      "open_time": null,
+      "close_time": null,
+      "is_closed": true
+    },
+    {
+      "holiday_date": "2026-12-31",
+      "open_time": null,
+      "close_time": null,
+      "is_closed": true
+    },
+    {
+      "holiday_date": "2027-01-01",
+      "open_time": null,
+      "close_time": null,
+      "is_closed": true
+    }
+  ],
+  "closure_periods": [
+    {
+      "start_date": "2026-12-21",
+      "end_date": "2027-01-03"
+    }
+  ],
+  "pool_status": [
+    {
+      "is_manually_overridden": false,
+      "manual_status": null,
+      "updated_at": "2026-01-28T10:15:00.582+00:00"
+    }
+  ]
+}
