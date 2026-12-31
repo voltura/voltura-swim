@@ -1,0 +1,34 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import { finnishTicketTables } from "../scripts/fi-ticket-tables.mjs";
+import { finnishTicketDocumentReviews as reviews } from "../scripts/fi-ticket-documents-reviewed.mjs";
+import { finnishTicketDocuments,applyFinnishTicketDocument } from "../scripts/fi-ticket-documents.mjs";
+import { finnishTicketPages } from "../scripts/fi-ticket-pages.mjs";
+import { finnishTariffArticle } from "../scripts/fi-ticket-documents-proof.mjs";
+import { stableFinnishTariffSlots } from "../scripts/fi-stable-tariff-slots.mjs";
+test("Kuopio final decision appendix supplies a single canonical current 2027 tariff, and holds the closed other hall",()=>{
+ const id="fi-kuntolaakson-uimahalli",old=finnishTicketTables.find(x=>x.section===id),item=reviews.find(x=>x.section===id&&x.from==="2027-01-01");
+ assert.equal(finnishTicketTables.filter(x=>x.section===id).length,1);
+ assert.equal(old.through,"2026-12-31");
+ assert.equal(reviews.filter(x=>x.section==="fi-lippumaen-uimahalli"&&x.url===item.url).length,0);
+ const s={id,name:item.name,website:item.website,address:item.address,environment:item.environment,
+ admission:[{...structuredClone(old.updated[0]),url:old.url,checkedAt:"2026-12-30T09:23:21.412Z"}]};
+ const f={id,name:item.owner,operator:item.operator,municipalityCode:item.code,sections:[s]};
+ const before=structuredClone(s.admission);
+ assert.equal(finnishTicketDocuments("fi",f,"2026-12-31T21:59:59Z",true).length,0);
+ const at="2026-12-31T22:00:00Z",pages=finnishTicketDocuments("fi",f,at,true);
+ assert.equal(pages.length,1);assert.equal(finnishTicketPages("fi",f,at,true).length,0);
+ const [p]=pages;
+ assert.throws(()=>applyFinnishTicketDocument(p,s,{html:"<main>changed</main>",bytes:new Uint8Array([1])},at));
+ assert.deepEqual(s.admission,before);
+ const bytes=new Uint8Array([1,2,3]),html='<title>Tariff</title><main><h1>Viranhaltijapäätös 24/2026</h1><p>Liikuntapaikkapalveluiden hinnoittelu vuodelle 2027 liikuntapaikkapalveluiden päällikkö</p><a href="'+item.url+'">Uimahallien hinnasto</a></main>';
+ const proof={...p,item:{...item,sha256:createHash("sha256").update(bytes).digest("hex"),digest:finnishTariffArticle(html,item).digest}};
+ assert.equal(applyFinnishTicketDocument(proof,s,{html,bytes},at),true);
+ assert.equal(s.admission.length,1);
+ assert.ok(s.admission[0].prices.includes("Uintisarjakortti 25 kertaa: aikuiset 160 €, aleryhmät 120 €, alle 18 v. 110 €"));
+ assert.ok(s.admission[0].prices.some(x=>x.includes("Vauvauinti")&&x.includes("166 €")));
+ const current=structuredClone(s.admission);assert.throws(()=>applyFinnishTicketDocument(p,s,{html:"<main>changed</main>",bytes:new Uint8Array([1])},"2027-01-01T10:00:00Z"));
+ assert.deepEqual(s.admission,current);
+ assert.equal(stableFinnishTariffSlots(reviews.map(x=>x.url),"document").get(item.url),21);
+});

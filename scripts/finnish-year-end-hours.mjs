@@ -136,7 +136,36 @@ export function finnishYearEndPool(spec) {
   };
 }
 
+// Louhi's own updated atmosphere-swim article now independently agrees
+// with its footer: New Year's Eve closes at 18, not the former Ideapark
+// promotion's 20. Retain the exact old public swim/entry week and apply
+// the existing pool and ticket offsets, not the restaurant clock.
+export function louhiCurrentHolidayRoute(legacy, proofs={main:"526a4f9874cd3eac907c3c1fd9421db9d9f401bfb8174322ba6c5c216c59538f",article:"568b149179d693dd125e959219b3cdd65466a5f491e7b6d95c80e6c95d5ad706"}) {
+  const id="fi-vesimaailma-louhi",url="https://vesimaailmalouhi.fi/",extraUrl=url+"tunnelmauinteja-joulukuussa/";
+  return {...legacy,id,url,extraUrl,reviewedFrom:"2026-12-31",through,
+    matches(f,s){return f.id===id&&f.name==="Vesimaailma Louhi"&&f.operator==="Lempäälä"&&f.municipalityCode==="418"&&f.sections.length===1&&
+      s.id===id&&s.name===f.name&&s.website===url&&s.address==="Ideaparkinkatu 4, 37570 Lempäälä"&&s.environment==="indoor"&&!f.upcoming&&!s.memberSwimming&&!s.reservationOnly&&!s.nonPublicAccess&&!s.closure&&s.sources.hours?.url===url;},
+    parse(html,source,key,article){
+      if(key!==id||source.url!==url||dateIn(source)<"2026-12-31"||dateIn(source)>through||
+        winterDocument(html).digest!==proofs.main||!article||winterDocument(article).digest!==proofs.article)
+        throw Error("Louhi current holiday publication changed");
+      const result=legacy.parse(html,source,key);
+      result.exceptions=result.exceptions.filter(e=>e.from!=="2026-12-31");
+      for(const [kind,end] of [["swim",1050],["entry",1020]])result.exceptions.push({from:"2026-12-31",to:"2026-12-31",kind,intervals:[{start:360,end}],source:{url:extraUrl,checkedAt:source.checkedAt}});
+      return {...result,hoursSupplement:{url:extraUrl,checkedAt:source.checkedAt}};
+    },
+    ownsPrevious(s,result,now){
+      const src=s.sources?.hours,supp=s.sources?.hoursSupplement;
+      if(s.closure||s.holidays?.length||s.sources?.specialHours||src?.url!==url||!Number.isFinite(Date.parse(src.checkedAt))||Date.parse(src.checkedAt)>+new Date(now)||
+        s.hours.some(h=>h.source?.url!==url||h.source?.checkedAt!==src.checkedAt))return false;
+      const previous=finnishPreviousProgramme(s);
+      return previous==="ada1ada2525a5ee91d2d384adad0d55a6542b0b541b7994bf5f0f21410304e06"&&!supp||
+        supp?.url===extraUrl&&supp.checkedAt===src.checkedAt&&previous===finnishPreviousProgramme({...result,exceptions:result.exceptions.map(e=>e.source?{...e,source:{url:e.source.url,checkedAt:src.checkedAt}}:e)});
+    },
+  };
+}
 export function finnishYearEndRoute(legacy, now) {
+  if(legacy?.id==="fi-vesimaailma-louhi"&&dateIn({checkedAt:now})>="2026-12-31")return louhiCurrentHolidayRoute(legacy);
   const spec = legacy && finnishYearEndEditions.find(row => row.id === legacy.id);
   if (!spec || spec.first || dateIn({ checkedAt: now }) < (spec.from ?? from)) return legacy;
   const pool = finnishYearEndPool(spec);

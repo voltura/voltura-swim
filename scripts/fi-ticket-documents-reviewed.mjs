@@ -119,6 +119,45 @@ const vantaa = {
 };
 
 export const finnishTicketDocumentReviews = [
+  {
+    section:"fi-kuntolaakson-uimahalli",
+    market:"fi",
+    owner:"Kuntolaakson uimahalli",operator:"",
+    name:"Kuntolaakson uimahalli",website:"https://www.kuopio.fi/kohteet/kuntolaakson-uimahalli/",
+    code:"297",environment:"indoor",address:"Hannes Kolehmaisen katu 4, 70110 Kuopio",
+    url:"https://kuopio.oncloudos.com/vhp/3C0A6976X5DEFX4439X9538XD9BD3F5DCFDF.270061.PDF",
+    listing:"https://kuopio.oncloudos.com/cgi/DREQUEST.PHP?page=official_decision&id=3C0A6976X5DEFX4439X9538XD9BD3F5DCFDF",
+    type:"application/pdf",
+    sha256:"f406e0664e8c8a0485316ee86bd8fc856d0a64eacbc5a3a0676ed9e7a68ae17e",
+    checkedAt:"2026-12-31T14:17:24.436Z",
+    verifiedAt:"2026-12-31T14:17:24.436Z",
+    digest:"ffbfdb945a56e723363f0fff217e18ca6ad14f9dcfde56841f1087f7e7dd0e90",
+    evidence:["Viranhaltijapäätös 24/2026","Liikuntapaikkapalveluiden hinnoittelu vuodelle 2027","Uimahallien hinnasto SwimTicketDocumentLink","liikuntapaikkapalveluiden päällikkö"],
+    from:"2027-01-01",through:"2027-12-31",
+    formerUrl:"https://www.kuopio.fi/kohteet/kuntolaakson-uimahalli/",
+    formerDigest:"d6da2d10a32398f1683b9de6af34859614bd493810015bda4dc4ad3a3607cfb9",
+    offer:{
+      title:"Kuntolaakson uimahallin hinnasto 1.1.2027 alkaen",
+      prices:[
+        "Uinti yli 18-vuotiaat 8 €, aleryhmät 6 €, alle 18-vuotiaat 5,50 €",
+        "Kuntosali ja uinti yli 18-vuotiaat 11 €, aleryhmät 8 €, alle 18-vuotiaat 7 €",
+        "Uintisarjakortti 10 kertaa: aikuiset 72 €, aleryhmät 54 €, alle 18 v. 49,50 €",
+        "Uintisarjakortti 25 kertaa: aikuiset 160 €, aleryhmät 120 €, alle 18 v. 110 €",
+        "Kuntosali ja uinti 10 kertaa: aikuiset 99 €, aleryhmät 72 €, alle 18 v. 63 €",
+        "Kuntosali ja uinti 25 kertaa: aikuiset 220 €, aleryhmät 160 €, alle 18 v. 140 €",
+        "Liikkuva Kuopio -ranneke sarjatuotteille 8 €",
+        "Eläkeläisten hyvinvointiranneke 1 v. 129 €, 6 kk 84,50 €; pitkäaikaissairaiden kausiranneke 109 € (myöntämisehdot kaupungilta)",
+        "Vauvauinti 8 kertaa (2 aikuista + 1 lapsi) 166 €, kaksoskurssi 199 € (2 aikuista + 2 lasta), kuvaus kurssin yhteydessä 20,20 €",
+        "Ohjausmaksu vesi- ja kuivajumpat 2 € + uimahallin käyttöön oikeuttava maksu tai aikarajallinen tuote",
+      ],
+      terms:[
+        "Hinnasto voimassa 1.1.2027 alkaen, liikuntapaikkapalveluiden päällikön päätös 16.12.2026 §24/2026.",
+        "Alle 5-vuotiaat maksutta maksavan aikuisen seurassa. Alle 10-vuotiaalla tulee olla yli 15-vuotias vastuuhenkilö mukana hallissa.",
+        "Käyttöaika 2,5 h sisääntulon ja poistumisen leimauksista; käyttöajan ylityksestä veloitetaan toinen käyntikerta. Kuntosalimaksuun sisältyy uinti saman 2,5 h puitteissa.",
+        "Sarjakortit henkilökohtaisia; aleryhmän sarjakortteja voi ostaa yhden kerrallaan. Aleryhmät eläkeläiset, opiskelijat, varusmiehet ja siviilipalveluksessa olevat, invalidit ja työttömät; todistus vaaditaan.",
+      ],
+    },
+  },
 
   {
     "section": "fi-saarijarven-uimahalli",

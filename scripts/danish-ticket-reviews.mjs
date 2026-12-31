@@ -1669,15 +1669,16 @@ export const danishTicketReviews = [
   {
     sectionId: "dk-haderslev-svoemmehal",
     url: "https://www.haderslevic.dk/faciliteter/haderslev-svoemmehal",
-    checkedAt: "2026-12-30T04:21:56.577Z",
-    proofs: ["Priser Enkelt billet barn 20 kr. Enkelt billet voksen 30 kr."],
+    checkedAt: "2026-12-31T14:11:11.257Z",
+    proofs: ["Priser Enkelt billet barn 20 kr. Enkelt billet voksen 30 kr. 10 turs kort barn 150 kr. 10 turs kort voksen 250 kr.", "I skolernes ferieperioder er der ikke offentlig svømning i Haderslev Svømmehal.", "Lejeprisen for Haderslev Svømmehal er 1133 kr. pr. time."],
     destination: ["Haderslev Svømmehal","Haderslev Idrætscenter","510","Haderslev Svømmehal","Clausensvej 1, 6100 Haderslev","indoor",false],
     digest: "ac8a48ce58ad9fdf20bbab41e4ebdc89e7b127ca9a87f27b06dc498a4e4b25af",
+    previous: {url:"https://www.haderslevic.dk/faciliteter/haderslev-svoemmehal",checkedAt:"2026-12-30T18:16:03.404Z",title:"Entré",scope:"Enkeltbillet",prices:["Voksen 30 kr.","Barn 20 kr."],terms:[]},
     offer: {
       title: "Entré",
       scope: "Enkeltbillet",
-      prices: ["Voksen 30 kr.","Barn 20 kr."],
-      terms: [],
+      prices: ["Voksen 30 kr.","Barn 20 kr.","10 ture voksen 250 kr., barn 150 kr."],
+      terms: ["Billetter købes ved indgangen i kælderen på sydsiden; ingen offentlig svømning i skolernes ferier. Privat virksomhed/institution kan efter aftale leje hallen ved overkapacitet (1.133 kr./time), særskilt fra offentlig svømning."],
     },
   },
   {

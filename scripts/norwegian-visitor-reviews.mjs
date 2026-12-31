@@ -1,5 +1,13 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  { sectionId:"no-oppdal-kulturhus-badeanlegg",
+    website:"https://oppdalkulturhus.no/badeanlegget",
+    destination:["Oppdal kulturhus badeanlegg","Oppdal kommune","5021","Oppdal kulturhus badeanlegg","Inge Krokanns veg 2, 7340 Oppdal","indoor",false],
+    url:"https://oppdalkulturhus.no/kurstilbud",
+    checkedAt:"2026-12-31T14:11:26.959Z",digest:"7dd2fb5176aeb7e706a41897b69f4b2954c7b6e07bb3f76a268c23182786671a",
+    amenities:{classes:"SVØMMEKURS FOR BARN FRA 1. KLASSE Kurset går over 10 ganger. Pris kr. 1.820,-. Kr. 400 i søskenmoderasjon. Kurset går på tirsdager mellom kl. 16:00 - 17:00. Det er max 15 deltakere pr. kurs. Nytt kurs starter opp tirsdag 2. mars 2027."},
+    visitLinkTitle:"Svømmekurs fra 1. klasse – Oppdal kulturhus",
+    visitProof:"Nytt kurs starter opp tirsdag 2. mars 2027. Påmelding til dette kurset er nå åpent." },
   // NLS Romerike names the exact facilities and their course offerings
   // separately from the municipal public access. No future enrolment date or
   // advertised availability is inferred from this current venue directory.

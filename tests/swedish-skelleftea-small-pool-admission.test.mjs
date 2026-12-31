@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {refreshAdmission} from "../scripts/admission.mjs";
+import rules from "../data/admission-sources.json" with {type:"json"};
+const ids=["bolidens-badhus","burea-badhus","burtrask-badhus","byske-badhus"];
+const stamp="2026-12-31T14:14:10Z";
+const rows=[["Engångsbad",25,35,55],["12-kort",250,350,550],["3-mån kort",350,450,650],["6-mån kort",500,600,900],["Årskort",700,800,1250]];
+const page=(rows)=>`<main><h1>Priser småbadhus</h1><p>Kommunens småbadhus har samma priser, du hittar dem här nedan.</p><table><caption>Badpriser</caption><thead><tr><th>Bad</th><th>3-9 år</th><th>10-17 år/CSN-kort</th><th>Vuxen</th></tr></thead><tbody>${rows.map(([name,...amounts])=>`<tr><td>${name}</td>${amounts.map(n=>`<td>${n} kr</td>`).join("")}</tr>`).join("")}</tbody></table><table><caption>Priser landträning, badpris tillkommer vid bad</caption><thead><tr><th>Landträning</th><th>Ungdom och studerande</th><th>Vuxen</th></tr></thead><tbody><tr><td>12-kort</td><td>550 kr</td><td>750 kr</td></tr></tbody></table></main>`;
+async function collect(html){const venues=ids.map(id=>({name:id,sections:[{id}]}));await refreshAdmission(venues,rules,new Map(),()=>Promise.resolve(html),async(_l,f)=>{try{return await f()}catch{return undefined}},stamp,"2026-12-31");return venues.map(v=>v.sections[0].admission??[])}
+test("four municipal small pools preserve primary entry and collect exact shared youth and swimming card rates, not land training",async()=>{const entries=await collect(page(rows));assert(entries.every(a=>a.length===3));for(const a of entries){assert.equal(a[0].title,"Priser och badentré");assert.deepEqual(a[0].prices,["Engångsbad (Vuxen) – 55 kr"]);assert.deepEqual(a[1].prices,["Engångsbad (3-9 år) – 25 kr","Engångsbad (10-17 år/CSN-kort) – 35 kr"]);assert.equal(a[2].prices.length,12);assert.equal(a[2].prices[0],"12-kort (3-9 år) – 250 kr");assert.equal(a[2].prices.at(-1),"Årskort (Vuxen) – 1250 kr");assert(a[2].prices.every(p=>!p.includes("750 kr")));}});
+test("incomplete swimming cards cannot overwrite or borrow values from adjacent tariffs",async()=>{for(const a of await collect(page(rows.slice(0,-1)))){assert.equal(a.length,2);assert.equal(a[0].title,"Priser och badentré");assert.equal(a[1].prices.length,2);}});

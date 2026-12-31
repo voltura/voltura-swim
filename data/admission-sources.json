@@ -653,6 +653,41 @@
       "priceRows": "^(?:Vuxen|Barn|Pensionär)"
     },
     {
+      "url": "https://goteborg.se/wps/portal/enheter/angered-arena/priser/vara-olika-kort",
+      "title": "Badkort – vuxen och reducerat pris",
+      "caption": "Badkort",
+      "rows": "tr",
+      "priceColumns": [
+        "Vuxen",
+        "Pensionärer, FaR, studenter, arbetslösa och personer med sjuk- eller aktivitetsersättning"
+      ],
+      "prices": true,
+      "requiredPriceRows": 11
+    },
+    {
+      "url": "https://goteborg.se/wps/portal/enheter/angered-arena/priser/vara-olika-kort",
+      "title": "Badkort – barn 12–17 år",
+      "caption": "Badkort för barn 12-17 år",
+      "rows": "tr",
+      "priceColumn": "Pris",
+      "prices": true,
+      "requiredPriceRows": 5
+    },
+    {
+      "url": "https://goteborg.se/wps/portal/enheter/angered-arena/priser/vara-olika-kort",
+      "title": "Deposition för bad- och träningskort",
+      "heading": "Depositionsavgift på bad- och träningskort",
+      "rows": "p",
+      "terms": "^Köper du periodkort, månadsabonnemang eller klippkort betalar du en depositionsavgift på \\d+ kronor"
+    },
+    {
+      "url": "https://goteborg.se/wps/portal/enheter/angered-arena/priser/vara-olika-kort",
+      "title": "Fri badentré – barn och pensionärer",
+      "heading": "Fri entré i simhallen",
+      "rows": "li",
+      "terms": "^(?:Barn upp till det år de fyller 12 år går in gratis|Pensionärer har fri entré)"
+    },
+    {
       "title": "Aqua Barn – kurspriser Krabban – Angered Arena AA - Varmbassäng",
       "url": "https://boka.aquabarn.se/bokning/kurstyper/4",
       "format": "aquaBarnCourse",
@@ -1003,6 +1038,41 @@
       "priceColumn": "Pris",
       "rows": "tr",
       "prices": true
+    },
+    {
+      "url": "https://goteborg.se/wps/portal/enheter/askims-simhall/priser/vara-olika-kort",
+      "title": "Badkort – vuxen och reducerat pris",
+      "caption": "Badkort",
+      "rows": "tr",
+      "priceColumns": [
+        "Vuxen",
+        "Pensionärer, FaR, studenter, arbetslösa och personer med sjuk- eller aktivitetsersättning"
+      ],
+      "prices": true,
+      "requiredPriceRows": 11
+    },
+    {
+      "url": "https://goteborg.se/wps/portal/enheter/askims-simhall/priser/vara-olika-kort",
+      "title": "Badkort – barn 12–17 år",
+      "caption": "Badkort för barn 12-17 år",
+      "rows": "tr",
+      "priceColumn": "Pris",
+      "prices": true,
+      "requiredPriceRows": 5
+    },
+    {
+      "url": "https://goteborg.se/wps/portal/enheter/askims-simhall/priser/vara-olika-kort",
+      "title": "Deposition för bad- och träningskort",
+      "heading": "Depositionsavgift på bad- och träningskort",
+      "rows": "p",
+      "terms": "^Köper du periodkort, månadsabonnemang eller klippkort betalar du en depositionsavgift på \\d+ kronor"
+    },
+    {
+      "url": "https://goteborg.se/wps/portal/enheter/askims-simhall/priser/vara-olika-kort",
+      "title": "Fri badentré – barn och pensionärer",
+      "heading": "Fri entré",
+      "rows": "li",
+      "terms": "^(?:Fri entré gäller|Upp till det år barn fyller|Pensionärer har fri entré|Du betalar \\d+ kronor i deposition)"
     },
     {
       "title": "Aqua Barn – kurspriser Krabban – Askim simhall ASK - Varmbassäng",
@@ -1363,6 +1433,33 @@
       "priceColumn": "Vuxen",
       "priceRows": "^Engångsbad",
       "prices": true
+    },
+    {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/priser-smabadhus",
+      "title": "Barn, ungdom och CSN-kort – engångsbad",
+      "caption": "Badpriser",
+      "rows": "tr",
+      "priceColumns": [
+        "3-9 år",
+        "10-17 år/CSN-kort"
+      ],
+      "priceRows": "^Engångsbad",
+      "prices": true,
+      "requiredPriceRows": 2
+    },
+    {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/priser-smabadhus",
+      "title": "Badkort – 12 besök, 3/6 månader och årskort",
+      "caption": "Badpriser",
+      "rows": "tr",
+      "priceColumns": [
+        "3-9 år",
+        "10-17 år/CSN-kort",
+        "Vuxen"
+      ],
+      "priceRows": "^(?:12-kort|3-mån kort|6-mån kort|Årskort)",
+      "prices": true,
+      "requiredPriceRows": 12
     }
   ],
   "bollnas-simhall": [
@@ -1599,6 +1696,33 @@
       "priceColumn": "Vuxen",
       "priceRows": "^Engångsbad",
       "prices": true
+    },
+    {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/priser-smabadhus",
+      "title": "Barn, ungdom och CSN-kort – engångsbad",
+      "caption": "Badpriser",
+      "rows": "tr",
+      "priceColumns": [
+        "3-9 år",
+        "10-17 år/CSN-kort"
+      ],
+      "priceRows": "^Engångsbad",
+      "prices": true,
+      "requiredPriceRows": 2
+    },
+    {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/priser-smabadhus",
+      "title": "Badkort – 12 besök, 3/6 månader och årskort",
+      "caption": "Badpriser",
+      "rows": "tr",
+      "priceColumns": [
+        "3-9 år",
+        "10-17 år/CSN-kort",
+        "Vuxen"
+      ],
+      "priceRows": "^(?:12-kort|3-mån kort|6-mån kort|Årskort)",
+      "prices": true,
+      "requiredPriceRows": 12
     }
   ],
   "burlovsbadet": [
@@ -1624,6 +1748,33 @@
       "priceColumn": "Vuxen",
       "priceRows": "^Engångsbad",
       "prices": true
+    },
+    {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/priser-smabadhus",
+      "title": "Barn, ungdom och CSN-kort – engångsbad",
+      "caption": "Badpriser",
+      "rows": "tr",
+      "priceColumns": [
+        "3-9 år",
+        "10-17 år/CSN-kort"
+      ],
+      "priceRows": "^Engångsbad",
+      "prices": true,
+      "requiredPriceRows": 2
+    },
+    {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/priser-smabadhus",
+      "title": "Badkort – 12 besök, 3/6 månader och årskort",
+      "caption": "Badpriser",
+      "rows": "tr",
+      "priceColumns": [
+        "3-9 år",
+        "10-17 år/CSN-kort",
+        "Vuxen"
+      ],
+      "priceRows": "^(?:12-kort|3-mån kort|6-mån kort|Årskort)",
+      "prices": true,
+      "requiredPriceRows": 12
     }
   ],
   "byske-badhus": [
@@ -1635,6 +1786,33 @@
       "priceColumn": "Vuxen",
       "priceRows": "^Engångsbad",
       "prices": true
+    },
+    {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/priser-smabadhus",
+      "title": "Barn, ungdom och CSN-kort – engångsbad",
+      "caption": "Badpriser",
+      "rows": "tr",
+      "priceColumns": [
+        "3-9 år",
+        "10-17 år/CSN-kort"
+      ],
+      "priceRows": "^Engångsbad",
+      "prices": true,
+      "requiredPriceRows": 2
+    },
+    {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/priser-smabadhus",
+      "title": "Badkort – 12 besök, 3/6 månader och årskort",
+      "caption": "Badpriser",
+      "rows": "tr",
+      "priceColumns": [
+        "3-9 år",
+        "10-17 år/CSN-kort",
+        "Vuxen"
+      ],
+      "priceRows": "^(?:12-kort|3-mån kort|6-mån kort|Årskort)",
+      "prices": true,
+      "requiredPriceRows": 12
     }
   ],
   "byske-utebad": [
@@ -3252,6 +3430,41 @@
       "title": "Priser och badentré",
       "heading": "Bad",
       "prices": true
+    },
+    {
+      "url": "https://goteborg.se/wps/portal/enheter/hammarbadet/priser/vara-olika-kort",
+      "title": "Badkort – vuxen och reducerat pris",
+      "caption": "Badkort",
+      "rows": "tr",
+      "priceColumns": [
+        "Vuxen",
+        "Pensionärer, FaR, studenter, arbetslösa och personer med sjuk- eller aktivitetsersättning"
+      ],
+      "prices": true,
+      "requiredPriceRows": 11
+    },
+    {
+      "url": "https://goteborg.se/wps/portal/enheter/hammarbadet/priser/vara-olika-kort",
+      "title": "Badkort – barn 12–17 år",
+      "caption": "Badkort för barn 12-17 år",
+      "rows": "tr",
+      "priceColumn": "Pris",
+      "prices": true,
+      "requiredPriceRows": 5
+    },
+    {
+      "url": "https://goteborg.se/wps/portal/enheter/hammarbadet/priser/vara-olika-kort",
+      "title": "Deposition för bad- och träningskort",
+      "heading": "Depositionsavgift på bad- och träningskort",
+      "rows": "p",
+      "terms": "^Köper du periodkort, månadsabonnemang eller klippkort betalar du en depositionsavgift på \\d+ kronor"
+    },
+    {
+      "url": "https://goteborg.se/wps/portal/enheter/hammarbadet/priser/vara-olika-kort",
+      "title": "Fri badentré – barn och pensionärer",
+      "heading": "Fri entré",
+      "rows": "li",
+      "terms": "^(?:Fri entré gäller|Upp till det år barn fyller|Pensionärer har fri entré|Du betalar \\d+ kronor i deposition)"
     }
   ],
   "hammarhallens-simhall": [
@@ -4608,6 +4821,41 @@
       "title": "Priser och badentré",
       "heading": "Bad",
       "prices": true
+    },
+    {
+      "url": "https://goteborg.se/wps/portal/enheter/karra-simhall/priser/vara-olika-kort",
+      "title": "Badkort – vuxen och reducerat pris",
+      "caption": "Badkort",
+      "rows": "tr",
+      "priceColumns": [
+        "Vuxen",
+        "Pensionärer, FaR, studenter, arbetslösa och personer med sjuk- eller aktivitetsersättning"
+      ],
+      "prices": true,
+      "requiredPriceRows": 11
+    },
+    {
+      "url": "https://goteborg.se/wps/portal/enheter/karra-simhall/priser/vara-olika-kort",
+      "title": "Badkort – barn 12–17 år",
+      "caption": "Badkort för barn 12-17 år",
+      "rows": "tr",
+      "priceColumn": "Pris",
+      "prices": true,
+      "requiredPriceRows": 5
+    },
+    {
+      "url": "https://goteborg.se/wps/portal/enheter/karra-simhall/priser/vara-olika-kort",
+      "title": "Deposition för bad- och träningskort",
+      "heading": "Depositionsavgift på bad- och träningskort",
+      "rows": "p",
+      "terms": "^Köper du periodkort, månadsabonnemang eller klippkort betalar du en depositionsavgift på \\d+ kronor"
+    },
+    {
+      "url": "https://goteborg.se/wps/portal/enheter/karra-simhall/priser/vara-olika-kort",
+      "title": "Fri badentré – barn och pensionärer",
+      "heading": "Fri entré",
+      "rows": "li",
+      "terms": "^(?:Fri entré gäller|Upp till det år barn fyller|Pensionärer har fri entré|Du betalar \\d+ kronor i deposition)"
     }
   ],
   "kilafors-simhall": [
@@ -5457,6 +5705,42 @@
       "title": "Priser och badentré",
       "heading": "Bad",
       "prices": true
+    },
+    {
+      "url": "https://goteborg.se/wps/portal/enheter/lundbybadet/priser/vara-olika-kort",
+      "title": "Badkort – vuxen och reducerat pris",
+      "caption": "Badkort",
+      "rows": "tr",
+      "priceColumns": [
+        "Vuxen",
+        "Pensionärer, FaR, studenter, arbetslösa och personer med sjuk- eller aktivitetsersättning"
+      ],
+      "prices": true,
+      "requiredPriceRows": 11
+    },
+    {
+      "url": "https://goteborg.se/wps/portal/enheter/lundbybadet/priser/vara-olika-kort",
+      "title": "Badkort – barn 12–17 år",
+      "caption": "Badkort för barn 12-17 år",
+      "rows": "tr",
+      "priceColumn": "Pris",
+      "prices": true,
+      "requiredPriceRows": 5
+    },
+    {
+      "url": "https://goteborg.se/wps/portal/enheter/lundbybadet/priser/vara-olika-kort",
+      "title": "Deposition för bad- och träningskort",
+      "heading": "Depositionsavgift på bad- och träningskort",
+      "rows": "p",
+      "terms": "^Köper du periodkort, månadsabonnemang eller klippkort betalar du en depositionsavgift på \\d+ kronor"
+    },
+    {
+      "url": "https://goteborg.se/wps/portal/enheter/lundbybadet/priser/vara-olika-kort",
+      "title": "Fri badentré – barn och pensionärer",
+      "heading": "Fri entré",
+      "rows": "li",
+      "terms": "^(?:Fri entré gäller|Upp till det år barn fyller|Pensionärer har fri entré|Du betalar \\d+ kronor i deposition)",
+      "termsStart": "Fri entré gäller bara"
     }
   ],
   "lundbybadet-mjolby": [

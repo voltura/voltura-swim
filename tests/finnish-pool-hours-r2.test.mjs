@@ -1495,3 +1495,23 @@ test("Louhi accepts only the matching repeated public holiday hours in the foote
   assert.deepEqual(parseLouhiPool(page,source,id),parseLouhiPool(louhiHtml,source,id));
   assert.throws(()=>parseLouhiPool(page.replace("Arkipyhinä klo 11-18","Arkipyhinä klo 11-19"),source,id));
 });
+
+import {louhiCurrentHolidayRoute,finnishPreviousProgramme} from "../scripts/finnish-year-end-hours.mjs";
+import {winterDocument} from "../scripts/nordic-winter-document.mjs";
+test("Louhi updated official article resolves New Year's Eve conflict without borrowing the mood-swim clock for water or ticket closing",()=>{
+  const id="fi-vesimaailma-louhi",url=louhiPoolUrl(id),source={url,checkedAt:"2026-12-31T12:00:00Z"};
+  const main="<title>Louhi</title>"+louhiHtml,article="<title>Holiday update</title><article>31.12. 6–18</article>";
+  const route=louhiCurrentHolidayRoute({id,url,parse:parseLouhiPool},{main:winterDocument(main).digest,article:winterDocument(article).digest});
+  const result=route.parse(main,source,id,article);
+  assert.deepEqual(findException(result.exceptions,"2026-12-31","swim").intervals,[{start:360,end:1050}]);
+  assert.deepEqual(findException(result.exceptions,"2026-12-31","entry").intervals,[{start:360,end:1020}]);
+  assert.equal(findException(result.exceptions,"2026-12-23","swim").unconfirmed,true);
+  assert.equal(result.hoursSupplement.url,route.extraUrl);
+  const prior={...parseLouhiPool(main,source,id),sources:{hours:source}};
+  assert.equal(finnishPreviousProgramme(prior),"ada1ada2525a5ee91d2d384adad0d55a6542b0b541b7994bf5f0f21410304e06");
+  assert.ok(route.ownsPrevious(prior,result,new Date(source.checkedAt)));
+  const current={...result,sources:{hours:source,hoursSupplement:result.hoursSupplement}};
+  assert.ok(route.ownsPrevious(current,result,new Date(source.checkedAt)));
+  assert.throws(()=>route.parse(main,source,id,article.replace("6–18","6–20")));
+  assert.throws(()=>route.parse(main.replace("Lipun myynti","Kahvila"),source,id,article));
+});
