@@ -1,3 +1,4 @@
+import { reviewedVantaaStatusUrl } from "./fi-vantaa-current-calendar.mjs";
 import { danishBraendesgaardSeasonRoute } from "./danish-braendesgaard-season.mjs";
 import { danishKattegatSeasonRoute } from "./danish-kattegat-season.mjs";
 import { danishHvidovreSeasonRoute } from "./danish-hvidovre-season.mjs";
@@ -173,6 +174,8 @@ export function planNordicSections(route, facility, plan) {
   const { url, outdoorPool, spa } = route;
   const section = facility.sections[0];
   if (route.karingsund) return plan(section.id, "status", "karingsund", url, undefined, route.karingsund.through);
+  const vantaaStatus = route.finnishCity && reviewedVantaaStatusUrl(facility,section);
+  if(vantaaStatus)plan(section.id,"status","finnishCity",vantaaStatus);
   if (route.supplementaryUrl && !route.savoy) {
     plan(section.id, "hoursSupplement", route.havsvidden ? "havsvidden" : route.kai ? "kai" : route.oulu ? "oulu" : "exceptions", route.supplementaryUrl);
   }

@@ -27,7 +27,8 @@ test("Borkenes is a distinct public destination registered at the Kvæfjordhalle
   assert.deepEqual(s.admission[0].prices.slice(0,3),["Voksen 76 kr","Barn 54 kr","Barn under skolealder gratis i følge med foresatt"]);
   assert.match(s.admission[0].scope,/inntil to timer/);
   const pages=nordicReviewedArticles("no",f,now.toISOString(),true);
-  assert.equal(pages.length,1);assert.equal(pages[0].rules.length,2);
+  assert.equal(pages.length,2);assert.equal(pages.find(page=>page.url===s.website).rules.length,2);
+  assert.ok(pages.some(page=>page.keys.includes("dimensions")));
 });
 test("Borkenes public reopening is Jan 5; sauna hours and pool dimensions are not an inference",()=>{
   const {sections:[s]}=get(),read=d=>hoursFor(s,s.hours[0],d)?.map(x=>[x.start,x.end]);

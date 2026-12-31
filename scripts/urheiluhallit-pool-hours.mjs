@@ -42,11 +42,11 @@ const expectedHolidayRows = [
 const holidayRule = /^Juhlapyhät ja poikkeuspäivät: asiakaspalvelu sulkeutuu puoli tuntia ennen hallin sulkemista\. (?:Uintiaika(?: ja harjoitteluaika salilla)?|Uinti- ja harjoitteluaika salilla) päättyy 30 min\.? ennen hallin sulkeutumista\.(?: harjoitteluaika salilla päättyy 15 min\.? ennen hallin sulkeutumista\.)?$/iu;
 const afterWaterOut = (start, close) => ({ start, end: close - 30 });
 
-export function parseUrheiluhallitPool(html, source, id) {
+export function parseUrheiluhallitPool(html, source, id, reviewedUntil = to) {
   const descriptor = venues.get(id);
   const instant = new Date(source?.checkedAt);
   const date = Number.isFinite(instant.getTime()) ? dayInFinland.format(instant) : "";
-  if (!descriptor || source.url !== descriptor.url || date < from || date > to) {
+  if (!descriptor || source.url !== descriptor.url || date < from || date > reviewedUntil) {
     throw new Error("Urheiluhallit winter edition needs review");
   }
   const $ = load(html);

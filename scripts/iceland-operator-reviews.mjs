@@ -1,6 +1,7 @@
 // Dated, section-specific observations. The recurring check requires the same
 // operator, venue and complete visible article before updating its date.
 export const icelandOperatorAmenities = [
+  {"sectionId":"is-sundlaugin-grenivik","destination":["Sundlaugin Grenivík","","6602","Sundlaugin Grenivík","Grenivík, 610 Grenivík","outdoor",false],"website":"https://www.grenivik.is/is/thjonusta/ithrottir-tomstundir/sundlaug","url":"https://www.grenivik.is/is/thjonusta/ithrottir-tomstundir/hreyfing-eldri-borgarar","checkedAt":"2026-12-31T13:22:37.992Z","digest":"690503f6647926764d220dd1fae21760466b51286d3fc8a6fcd8d665548db5ad","unknownPrior":{"classes":{"url":"https://www.grenivik.is/is/thjonusta/ithrottir-tomstundir/sundlaug","checkedAt":"2026-12-10T21:30:00.000Z"}},"amenities":{"classes":"Sundleikfimi er á mánudögum frá kl 16:00-17:00, þriðjudögum frá 08:45-09:45 og á fimmtudögum frá kl. 17:00-18:00"},"visitLinkTitle":"Sundleikfimi – hreyfing eldri borgara","visitProof":"Sundleikfimi er á mánudögum frá kl 16:00-17:00, þriðjudögum frá 08:45-09:45 og á fimmtudögum frá kl. 17:00-18:00"},
   // Primary municipality pages corroborate steam only; the old tourism-
   // source positives literally relied on steam text. Generic sauna tags
   // and translation ambiguities do not establish separate dry facilities.

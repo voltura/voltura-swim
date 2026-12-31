@@ -211,3 +211,28 @@ test("a booking app can be linked after its official operator confirms the exact
   assert.deepEqual(unavailable.failures, ["Simhallen admission · " + operator]);
   assert.deepEqual(errorPage, unavailable);
 });
+
+test("an adopted inline tariff list keeps exact audience and family qualifiers, excludes kayak rental and refuses loss", () => {
+  const table={page:1, requiredText:"Pool tariff",requiredTexts:["Reviewed 2026","Family terms"],
+    start:"Daily admission",end:"Equipment hire",labelX:[107,109],inlineAmount:true,labels:"^(Adult|Child|Family)$",
+    labelSuffixes:{Family:" (one adult and child)"},count:3};
+  const item=(text,y,x=108)=>({text,x,y});
+  const rows=[item("Pool tariff",700),item("Reviewed 2026",690),item("Daily admission",660),item("Adult: 60 kr",640),
+    item("Child: 0 kr",620),item("Family: 660 kr",600),item("Family terms",580),item("Equipment hire",550),item("Adult: 75 kr",530)];
+  assert.deepEqual(admissionTableRows(rows,table),["Adult – 60 kr","Child – 0 kr","Family (one adult and child) – 660 kr"]);
+  assert.throws(()=>admissionTableRows(rows.filter(x=>x.text!=="Family terms"),table),/facility scope/);
+  assert.throws(()=>admissionTableRows(rows.filter(x=>x.text!=="Child: 0 kr"),table),/Incomplete inline/);
+  assert.throws(()=>admissionTableRows([...rows,item("Adult: 65 kr",630)],table),/Ambiguous inline/);
+});
+
+test("an adopted compact tariff isolates the year immediately above the right facility table", () => {
+  const item=(text,x,y)=>({text,x,y});
+  const table={page:4,start:"Entrance",end:"Rental",requiredText:"Outdoor pool",requiredTextX:[233,235],
+    columnHeading:"2027",columnHeadingMaxGap:25,labelX:[104,106],amountX:[450,486],labels:"^(Adult|Child)$",count:2};
+  const rows=[item("Outdoor pool",105,500),item("2027",462,480),item("Outdoor pool",234,310),
+    item("2027",462,274),item("Entrance",105,250),item("Adult",105,236),item("60",485,236),
+    item("Child",105,222),item("Gratis",450,222),item("Rental",105,136)];
+  assert.deepEqual(admissionTableRows(rows,table),["Adult – 60 kr","Child – Gratis"]);
+  assert.throws(()=>admissionTableRows(rows.filter(r=>r.y!==274),table),/tariff column/);
+  assert.throws(()=>admissionTableRows(rows.filter(r=>r.x!==234),table),/facility scope/);
+});

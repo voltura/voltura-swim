@@ -111,6 +111,20 @@ export function arjeplogConsolidatedWeek(page, venue, source, today, calendar, p
   ordinary(exactParagraph(rows,"Barn under 10 år, tillsammans med vårdnadshavare:"),[5],childrenWeek,
     "Barn under 10 år med målsman");
   const hours = venue.groups.map((group,i)=>makeGroup(group,(i===0?lapWeek:childrenWeek).map(slots=>slots??[]),source));
+  const gyms = rows.filter(([label]) => label === "Gym");
+  let gym;
+  if (gyms.length === 1 && gyms[0].length === 3) {
+    const weekdaysRow = /^Måndag[–-]fredag: (.+)$/u.exec(gyms[0][1]);
+    const saturdayRow = /^Lördag: (.+)$/u.exec(gyms[0][2]);
+    if (weekdaysRow && saturdayRow) {
+      const weekdayHours = clockList(weekdaysRow[1]), saturdayHours = clockList(saturdayRow[1]);
+      if (weekdayHours.length === 1 && saturdayHours.length === 1) {
+        gym = makeGroup({ label:"Gym", kind:"gym" }, [0,1,2,3,4,5,6].map(day =>
+          day < 5 ? weekdayHours.map(window=>({...window})) : day === 5 ? saturdayHours : []), source);
+        hours.push(gym);
+      }
+    }
+  }
   const exceptions = [];
   if (today < firstEditionCheck || today > holidayTo) return {hours,exceptions};
   const contacts = calendar && accordions(calendar,"Sport- och simhall");
@@ -119,7 +133,11 @@ export function arjeplogConsolidatedWeek(page, venue, source, today, calendar, p
     throw new Error("Unconfirmed Arjeplog Christmas edition");
   }
   const slots = holidayBlock(rows);
-  if (JSON.stringify(slots) !== JSON.stringify(holidayBlock(paragraphs(calendar,contacts[0]))) ||
+  const contactRows = paragraphs(calendar,contacts[0]);
+  const holidayGymRule = "Gymmet är öppet 06.00–21.00 under jullovet.";
+  const holidayGym = gym && rows.flat().filter(line=>line===holidayGymRule).length === 1 &&
+    contactRows.flat().filter(line=>line===holidayGymRule).length === 1;
+  if (JSON.stringify(slots) !== JSON.stringify(holidayBlock(contactRows)) ||
       slots.some((slot,i)=>i && slot.start < slots[i-1].end)) throw new Error("Conflicting Arjeplog Christmas swim programmes");
   const listed = new Set();
   for (const [, from, to] of editions) {
@@ -130,6 +148,8 @@ export function arjeplogConsolidatedWeek(page, venue, source, today, calendar, p
     if (listed.has(date)) {
       addOverride(exceptions,hours[0],date,[slots[0]]);
       addOverride(exceptions,hours[1],date,[{...slots[1],note:category[1],restricted:true},slots[2]]);
+      if (holidayGym) addOverride(exceptions,gym,date,[{start:360,end:1260}]);
+      else if (gym) exceptions.push({from:date,to:date,label:gym.label,kind:gym.kind,unconfirmed:true});
     } else {
       for (const {label,kind} of hours) exceptions.push({from:date,to:date,label,kind,unconfirmed:true});
     }

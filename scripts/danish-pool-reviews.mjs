@@ -2,6 +2,7 @@ import { danishFederationPoolReviews } from "./danish-federation-pool-reviews.mj
 
 // Individual basin details as shown on the operator page at the listed review date.
 export const danishPoolReviews = [
+
   ...danishFederationPoolReviews,
   {
     sectionId:"dk-fisketorvet",website:"https://svoemkbh.kk.dk/swimming-facilities/harbour/harbour-pools/fisketorvet",
@@ -1562,4 +1563,39 @@ export const danishPoolReviews = [
       }
     ]
   },
+  {
+    sectionId:"dk-spektrum-odder-svoemmehal",url:"https://spektrumodder.dk/svoemmehallen/",checkedAt:"2026-12-31T13:16:23.077Z",
+    destination:["Spektrum Odder Svømmehal","Spektrum Odder","727","Spektrum Odder Svømmehal","Nølevvej 6, 8300 Odder","indoor",false],
+    digest:"b765d1d60583f4c839c4e978b4f0d4a3c3ca37d66f05d0bf255a4160c17cf2f1",
+    geometryPriorSource:{url:"https://svomning.dk/haller/haller_info.php?id=13&tilf=111",checkedAt:"2026-12-07T16:03:28.976Z"},
+    geometryPrior:[{name:"25 m bassin",kind:"lap",length:25},{name:"Legebassin",kind:"leisure"},
+      {name:"Terapibassin",kind:"leisure"},{name:"Baby- og småbørnsbassin",kind:"leisure"}],
+    pools:[
+      {name:"25 m bassin",kind:"lap",measuredLength:25,width:12.5,depth:[2,2],proof:"25×12,5 meter svømmebassin. Vanddybe: 2 meter over alt."},
+      {name:"Legebassin",kind:"leisure",measuredLength:25,width:12.5,depth:[0.9,4],proof:"25×12,5 meter legebassin. Vanddybde 0,9 – 4 meter."},
+      {name:"Terapibassin",kind:"leisure",measuredLength:9,width:10,depth:[1,1.6],proof:"9×10 meter teapibassin. Vanddybde 1-1,6 meter."},
+      {name:"Baby- og småbørnsbassin",kind:"leisure",measuredLength:9,width:4,depth:[0.6,0.6],proof:"9×4 meter baby- og småbørnsbassin. Vanddybde 0,6 meter over alt."}
+    ],
+  },
+  {
+    sectionId:"dk-hirtshals-svoemmehal",url:"https://hiric.dk/faciliteter/svoemmehallen/",checkedAt:"2026-12-31T13:16:22.294Z",
+    destination:["Hirtshals Svømmehal","","860","Hirtshals Svømmehal","Halvejen 4, 9850 Hirtshals","indoor",false],
+    digest:"c18376e3ab0f4ab2b8c14ee6f9815caac75d16f32e0cf6e0a94184d0bfaad134",
+    geometryPriorSource:{url:"https://hiric.dk/faciliteter/svoemmehallen/",checkedAt:"2026-12-11T15:23:08.721Z"},
+    geometryPrior:[{name:"25 m bassin",kind:"lap",length:25}],
+    pools:[{name:"25 m bassin",kind:"lap",measuredLength:25,width:12.5,depth:[0.9,4],
+      proof:"25 x 12,5 m bassin med en dybde fra 90 cm til 4 m."}],
+  },
+  {
+    // Same owner temperature observations on the now measured inventory.
+    sectionId:"dk-spektrum-odder-svoemmehal",url:"https://spektrumodder.dk/svoemmehallen/",checkedAt:"2026-12-30T04:22:00.584Z",
+    destination:["Spektrum Odder Svømmehal","Spektrum Odder","727","Spektrum Odder Svømmehal","Nølevvej 6, 8300 Odder","indoor",false],
+    digest:"b765d1d60583f4c839c4e978b4f0d4a3c3ca37d66f05d0bf255a4160c17cf2f1",
+    pools:[
+      {name:"Legebassin",kind:"leisure",length:25,temperature:[28,28],proof:"25×12,5 meter legebassin. Vanddybde 0,9 – 4 meter.",temperatureProof:"Vandet er 28 grader og luften 30 grader."},
+      {name:"Terapibassin",kind:"leisure",length:9,temperature:[34,34],proof:"9×10 meter teapibassin. Vanddybde 1-1,6 meter.",temperatureProof:"Vandet er 34 grader og luften 36 grader."},
+      {name:"Baby- og småbørnsbassin",kind:"leisure",length:9,temperature:[34,34],proof:"9×4 meter baby- og småbørnsbassin. Vanddybde 0,6 meter over alt. Vandet er 34 grader og luften 36 grader."}
+    ]
+  },
+
 ];

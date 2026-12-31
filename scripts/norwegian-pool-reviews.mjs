@@ -1,5 +1,20 @@
 // Individual basin details as shown on the operator page at the listed review date.
 export const norwegianPoolReviews = [
+  // The November 2026 federation event specifies 25 m; the club's
+  // invitation independently pins its venue to Gulsetringen 165.
+  { sectionId:"no-gulset-svommehall",website:"https://skienfritidspark.no/aktiviteter/haller-og-utleie/kommunale-haller",
+    destination:["Gulset svømmehall","Gulset svømmehall","4003","Gulset svømmehall","Gulsetringen 165, 3727 Skien, Norge","indoor",false],
+    url:"https://www.medley.no/stevne.aspx?stevneid=6214",
+    checkedAt:"2026-12-31T13:18:04.247Z",digest:"c9a1dadc9e2ebddc5c3434914afc62f91fd09ec9b686184733816b59a90d8043",
+    inventory:[],pools:[{name:"Svømmebasseng",kind:"lap",add:true,measuredLength:25,proof:"Stevnested: Gulsethallen Stevnedata Gren: Svømming Antall baner: 6 Bassenglengde: 25m"}] },
+  // The federation's 14 February 2026 meet names Borkenes, confirmed
+  // independently by its official Kvæfjordhallen invitation. The number
+  // of competition lanes is not necessarily the total physical inventory.
+  { sectionId:"no-borkenes-svommehall",website:"https://www.kvafjord.kommune.no/tjenester/kultur-og-fritid/borkenes-svommehall",
+    destination:["Borkenes svømmehall","Kvæfjord kommune","5510","Borkenes svømmehall","Husbyveien 3, 9475 Borkenes","indoor",false],
+    url:"https://www.medley.no/stevne.aspx?stevneid=5868",
+    checkedAt:"2026-12-31T13:17:09.256Z",digest:"f18a68e516b7102d16ec08959b921b4380d51df082627754ef6c4a8cda82e329",
+    inventory:[],pools:[{name:"Svømmebasseng",kind:"lap",add:true,measuredLength:25,proof:"Bassengnavn: Borkenes svømmehall Stevnedata Gren: Svømming Antall baner: 6 Bassenglengde: 25m"}] },
   // The as-built basin in the adopted municipal plan is distinct from
   // the proposed new basin. The 3 December 2026 federation event again
   // confirms 25 m in the existing hall; its three competition lanes are

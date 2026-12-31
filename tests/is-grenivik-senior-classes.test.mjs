@@ -1,0 +1,35 @@
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import test from "node:test";
+import {nordicReviewedArticles,applyNordicReviewedArticle} from "../scripts/nordic-reviewed-articles.mjs";
+import {refreshNordicCatalogue} from "../scripts/prepare-nordic-catalogue.mjs";
+import {fetchNordicSource} from "../scripts/nordic-source-resilience.mjs";
+import {reviewedArticleFingerprint} from "../scripts/nordic-review-article-source.mjs";
+const seed=JSON.parse(await readFile(new URL("../public/pilots/is/catalog.v1.json",import.meta.url),"utf8"));
+const id="is-sundlaugin-grenivik",now="2026-12-31T13:22:40Z";
+const get=d=>d.facilities.find(f=>f.id===id);
+const page=f=>nordicReviewedArticles("is",f,now,true).find(p=>p.keys.includes("classes"));
+test("Grenivík municipal senior water exercise fills only the exact unknown class slot",async()=>{
+ const f=get(seed),p=page(f);
+ const next=await refreshNordicCatalogue(seed,{reviewedSeed:seed,now:new Date(now),canStartSource:()=>false,report:()=>{}});
+ const s=get(next).sections[0];
+ assert.equal(s.amenities.classes.available,true);
+ assert.equal(s.amenities.classes.source.url,p.url);
+ assert.ok(s.visit.links.some(l=>l.url===p.url&&l.title.includes("eldri borgara")));
+ assert.deepEqual(s.hours,f.sections[0].hours);
+ assert.deepEqual(s.amenities.babysim,f.sections[0].amenities.babysim);
+ const wrong=structuredClone(f);wrong.sections[0].address="other site";assert.equal(page(wrong),undefined);
+});
+test("Official Grenivík senior exercise page confirms current named class schedule",{skip:process.env.IS_GRENIVIK_CLASSES_LIVE!=="1"},async()=>{
+ const f=get(seed),s=structuredClone(f.sections[0]),p=page(f);
+ const body=await fetchNordicSource(p.url);
+ const visible=reviewedArticleFingerprint(body,p.url);
+ assert.match(visible.title,/Eldri borgarar/);
+ assert.ok(visible.text.includes("sundlaugina á Grenivík")&&visible.text.includes("Sundleikfimi er á mánudögum frá kl 16:00-17:00, þriðjudögum frá 08:45-09:45"));
+ applyNordicReviewedArticle(p,s,body,now);
+ assert.equal(s.amenities.classes.available,true);
+ assert.deepEqual(s.hours,f.sections[0].hours);
+ const newer=structuredClone(f.sections[0]);newer.amenities.classes={available:false,source:{url:"https://example.org/independent",checkedAt:"2026-12-31T13:22:39Z"}};
+ applyNordicReviewedArticle(p,newer,body,now);
+ assert.equal(newer.amenities.classes.available,false);
+});

@@ -1,3 +1,4 @@
+import { reviewedVantaaCurrentCalendar, applyVantaaCurrentDetails } from "./fi-vantaa-current-calendar.mjs";
 import { reviewedEspooCurrentCalendar } from "./fi-espoo-current-calendar.mjs";
 import { refreshNorefjellBoseter } from "./norwegian-norefjell-boseter.mjs";
 import { parseKaringsundSeason } from "./aland-karingsund-season.mjs";
@@ -810,9 +811,11 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         const parse = reykjavik ? parseReykjavikPool : finnishCity ? parseFinnishCityPool
           : hafnarfjordur ? parseHafnarfjordurPool : parseKopavogurPool;
         const holidays = hafnarfjordur && supplementaryUrl ? await sharedDownload(supplementaryUrl) : undefined;
-        const { hours, exceptions, specialHours } = (finnishCity && reviewedEspooCurrentCalendar(facility,section,html,source)) || parse(html, source, facility.id, holidays);
+        const vantaaCurrent = finnishCity && await reviewedVantaaCurrentCalendar(facility,section,html,source,requiredPage,canStartSource);
+        const { hours, exceptions, specialHours } = vantaaCurrent || (finnishCity && reviewedEspooCurrentCalendar(facility,section,html,source)) || parse(html, source, facility.id, holidays);
         Object.assign(section, { hours, exceptions, sources: { ...section.sources, hours: source,
           ...(specialHours && { specialHours }) } });
+        if (vantaaCurrent) applyVantaaCurrentDetails(section,facility.id,vantaaCurrent);
       } else if (bergen || stavanger || aarhus) {
         const html = await (bergen ? bergenPage ??= (sharedPages.get(url)?.catch(() => requiredPage(url)) ?? requiredPage(url)) : requiredPage(url));
         if (bergen || stavanger) reuseFetchedAdmission(facility,index,url,html);

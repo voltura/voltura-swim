@@ -163,7 +163,14 @@ function recordGeometryEdition(section, review, source, rechecked) {
     current.checkedAt === "2026-12-12T10:55:57.111Z" &&
     source.url === "https://www.medley.no/dokumenter/innbydelser/2026/April/20260425HarstadSKGrottestevnetI.pdf" &&
     review.digest === "97bab466dbc45aad73674976bfd6c2b98c61504890a90e578da7f6dbf00a9c2e";
-  const sameSourceExpansion = review.geometryPriorSource && (current?.url === source.url || vesturbaerTechnicalPage || hofnMunicipalPage || grottebadetFederationPage) &&
+  // The exact incumbent Odder directory length remains unchanged; the
+  // operator names all four basins and their additional dimensions.
+  const odderOperatorPage = section.id === "dk-spektrum-odder-svoemmehal" &&
+    current?.url === "https://svomning.dk/haller/haller_info.php?id=13&tilf=111" &&
+    current.checkedAt === "2026-12-07T16:03:28.976Z" &&
+    source.url === "https://spektrumodder.dk/svoemmehallen/" &&
+    review.digest === "b765d1d60583f4c839c4e978b4f0d4a3c3ca37d66f05d0bf255a4160c17cf2f1";
+  const sameSourceExpansion = review.geometryPriorSource && (current?.url === source.url || vesturbaerTechnicalPage || hofnMunicipalPage || grottebadetFederationPage || odderOperatorPage) &&
     isDeepStrictEqual(current, review.geometryPriorSource) &&
     Date.parse(current.checkedAt) <= Date.parse(source.checkedAt) && isDeepStrictEqual(before, prior) &&
     prior.every((pool,i) => Object.entries(pool).every(([key,value]) => isDeepStrictEqual(next[i][key],value)));

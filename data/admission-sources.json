@@ -4680,7 +4680,29 @@
     {
       "url": "https://www.vallentuna.se/download/18.63572f8619eeecafce08355/1782478376599/4.4.8%20Avgifter%20Kvarnbadet.pdf",
       "title": "Dagsbiljetter och avgifter för Kvarnbadet",
-      "format": "pdf"
+      "format": "pdf",
+      "prices": true,
+      "advertisedAt": "https://www.vallentuna.se/kommun-och-politik/styrning-mal-och-kvalitet/styrdokument?svmapp=19.63572f8619eeecafce082db",
+      "pdfTable": {
+        "page": 1,
+        "requiredText": "Avgifter Kvarnbadet",
+        "requiredTexts": [
+          "Granskad av fritidsnämnden 2026-04-16 §21",
+          "Familjekortet gäller för maximalt två vuxna, gifta eller sammanboende, med",
+          "hemmaboende barn (3-17 år)",
+          "Lilla familjekortet gäller för en vuxen med hemmaboende barn (3-17 år)."
+        ],
+        "start": "Dagsbiljetter",
+        "end": "Avgifter kanotuthyrning",
+        "labelX": [107,109],
+        "inlineAmount": true,
+        "labels": "^(?:Vuxen|Pensionär/student|Ungdom 3-17 år|Barn 0-2 år|Säsongskort vuxen|Säsongskort pensionär/student|Säsongskort ungdom 3-17 år|Familjekort|Lilla familjekortet)$",
+        "labelSuffixes": {
+          "Familjekort": " (högst två gifta/sammanboende vuxna med hemmaboende barn 3–17 år)",
+          "Lilla familjekortet": " (en vuxen med hemmaboende barn 3–17 år)"
+        },
+        "count": 9
+      }
     },
     {
       "url": "https://www.vallentuna.se/kommun-och-politik/styrning-mal-och-kvalitet/styrdokument?svmapp=19.63572f8619eeecafce082db",
@@ -7715,8 +7737,47 @@
   "soderkopings-friluftsbad": [
     {
       "url": "https://www.soderkoping.se/globalassets/documents/06-kommun-och-politik/06-styrande-dokument/taxor-och-avgifter/ks-2026-exkl-va-och-renh-beslutade-taxor.pdf#page=4",
-      "title": "Priser och badentré",
-      "format": "pdf"
+      "title": "Priser och badentré 2026",
+      "format": "pdf",
+      "prices": true,
+      "advertisedAt": "https://www.soderkoping.se/kommun-politik/styrande-dokument/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31",
+      "pdfTable": {
+        "page": 4,
+        "start": "Entréavgift",
+        "end": "Bana i stora bassängen; hyra/timma",
+        "requiredText": "Friluftsbadet",
+        "requiredTextX": [237,239],
+        "columnHeading": "2026",
+        "columnHeadingMaxGap": 25,
+        "labelX": [97,99],
+        "amountX": [421,451],
+        "labels": "^(?:0-6 år|7-17 år, student, pensionär|Vuxen|Säsongskort 7-17 år/student/pensionär|Säsongskort vuxen|Familjekort [(][12] vux(?:en|na) [+] 2 barn[)])$",
+        "count": 7
+      }
+    },
+    {
+      "url": "https://www.soderkoping.se/globalassets/taxor-och-avgifter-2027-kommunstyrelsen-exkl-va-och-renh.pdf#page=4",
+      "title": "Priser och badentré 2027",
+      "format": "pdf",
+      "prices": true,
+      "advertisedAt": "https://www.soderkoping.se/kommun-politik/styrande-dokument/",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "pdfTable": {
+        "page": 4,
+        "start": "Entréavgift",
+        "end": "Bana i stora bassängen; hyra/timma",
+        "requiredText": "Friluftsbadet",
+        "requiredTextX": [233,235],
+        "columnHeading": "2027",
+        "columnHeadingMaxGap": 25,
+        "labelX": [104,106],
+        "amountX": [450,486],
+        "labels": "^(?:0-6 år|7-17 år, student, pensionär|Vuxen|Säsongskort 7-17 år/student/pensionär|Säsongskort vuxen|Familjekort [(][12] vux(?:en|na) [+] 2 barn[)])$",
+        "count": 7
+      }
     }
   ],
   "sodra-berget-vida-spa": [

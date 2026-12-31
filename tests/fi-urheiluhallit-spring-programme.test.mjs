@@ -1,0 +1,24 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {urheiluhallitSpringRoute} from "../scripts/fi-urheiluhallit-spring-programme.mjs";
+import {saunaDocument} from "../scripts/fi-sauna-hours.mjs";
+import {hoursFor} from "../src/availability.ts";
+const now=new Date("2026-12-31T15:50:00Z");
+const doc="<title>Hall</title><article>Reviewed Easter calendar</article>";
+for(const [id,sundayOpen] of [["fi-malmin-uimahalli",false],["fi-kontulan-uimahalli",false],["fi-makelanrinteen-uintikeskus",true],["fi-toolon-uimahalli",true],["fi-urheiluhallit-kallio",false]])test(id+" exact named spring exceptions preserve generic pool scope",()=>{
+  const url="https://example.invalid/"+id,source={url,checkedAt:now.toISOString()},sat=[{start:420,end:1230}],sun=[{start:480,end:1230}];
+  const base={hours:[{label:"Yleisuinti",kind:"swim",facilityOnly:true,validFrom:"2026-12-10",validTo:"2027-01-31",week:[...Array(5).fill([{start:375,end:1290}]),sat,sun],source,notes:[]}],exceptions:[]};
+  const r=urheiluhallitSpringRoute({id,url,parse:(_html,_source,_id,reviewedUntil)=>{assert.equal(reviewedUntil,"2027-03-29");return structuredClone(base);}},now,saunaDocument(doc).digest);
+  const p=r.parse(doc,source,id),s={...p,holidays:[],notices:[],sources:{hours:source}};
+  assert.equal(r.ownsPrevious(s,p,now),true);
+  assert.equal(p.hours[0].validTo,"2027-03-29");
+  assert.equal(p.hours[0].facilityOnly,true);
+  assert.deepEqual(hoursFor(s,p.hours[0],"2027-03-26","fi"),[]);
+  assert.deepEqual(hoursFor(s,p.hours[0],"2027-03-27","fi"),sat);
+  assert.deepEqual(hoursFor(s,p.hours[0],"2027-03-28","fi"),sundayOpen?sun:[]);
+  assert.deepEqual(hoursFor(s,p.hours[0],"2027-03-29","fi"),sun);
+  assert.equal(hoursFor(s,p.hours[0],"2027-03-30","fi"),null);
+  assert.throws(()=>r.parse(doc+"<p>New closure</p>",source,id));
+  r.applyDetails({},s,p);r.applyDetails({},s,p);
+  assert.deepEqual(s.notices.map(n=>n.from),id==="fi-makelanrinteen-uintikeskus"?["2027-05-29","2027-11-21"]:[]);
+});

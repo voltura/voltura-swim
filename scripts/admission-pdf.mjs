@@ -20,7 +20,9 @@ export async function readAdmissionPdf(bytes, table) {
 }
 
 export function admissionTableRows(items, table) {
-  if (table.requiredText && items.filter(item => item.text === table.requiredText).length !== 1) {
+  if ([...(table.requiredText ? [table.requiredText] : []), ...(table.requiredTexts ?? [])].some(text =>
+    items.filter(item => item.text === text && (text !== table.requiredText || !table.requiredTextX ||
+      item.x >= table.requiredTextX[0] && item.x <= table.requiredTextX[1])).length !== 1)) {
     throw new Error("Missing unique admission PDF facility scope");
   }
   const starts = table.start ? items.filter(item => item.text === table.start) : [];
@@ -33,10 +35,26 @@ export function admissionTableRows(items, table) {
   const context = table.context && new RegExp(table.context, "iu");
   const inRange = (x, [left, right]) => x >= left && x <= right;
   if (table.columnHeading && items.filter(item => item.text === table.columnHeading &&
-      inRange(item.x, table.amountX) && item.y > top).length !== 1) {
+      inRange(item.x, table.amountX) && item.y > top &&
+      (!table.columnHeadingMaxGap || item.y - top <= table.columnHeadingMaxGap)).length !== 1) {
     throw new Error("Missing unique admission PDF tariff column: " + table.columnHeading);
   }
   const labelCells = items.filter(item => item.y < top && item.y > bottom && inRange(item.x, table.labelX));
+  // Some adopted tariffs are a list, not a tabular amount column: each
+  // amount is printed on the same PDF text item as its exact audience.
+  if (table.inlineAmount) {
+    const prices = new Map();
+    for (const cell of labelCells.sort((a,b)=>b.y-a.y)) {
+      const row = /^(.+?): (\d+(?: \d{3})*(?:[.,]\d{1,2})?) (?:kr|kronor)$/u.exec(cell.text);
+      if (!row || !labelPattern.test(row[1])) continue;
+      const [, label, value] = row;
+      if (prices.has(label)) throw new Error("Ambiguous inline admission PDF row: " + label);
+      prices.set(label, label + (table.labelSuffixes?.[label] ?? "") + " – " + value.replace(/[.,]00$/u, "") + " kr");
+    }
+    if (prices.size !== table.count) throw new Error("Incomplete inline admission PDF table");
+    return [...prices.values()];
+  }
+
   const labels = (table.joinLabelFragments ? labelCells
     .filter(item => !labelCells.some(other => other.x < item.x && Math.abs(other.y - item.y) <= 2))
     .map(item => ({ ...item, text: labelCells.filter(other => Math.abs(other.y - item.y) <= 2)

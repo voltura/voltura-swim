@@ -87,3 +87,16 @@ test("Arjeplog retains exact prior data on fetch and parser failures while anoth
     assert.equal(find(next,sibling).sections[0].sources.hours.checkedAt,after);
   }
 });
+
+test("Arjeplog gym opening is a separate programme, not an inference from swim or desk hours", () => {
+  const withGym=ordinary+paragraphs(["Gym","Måndag–fredag: 16.00–21.00","Lördag: 09.00–16.00"]);
+  const s=read(main(holiday+withGym),contact());
+  const gym=s.hours.find(group=>group.kind==="gym");
+  assert.deepEqual(gym.week[0],[{start:960,end:1260}]);
+  assert.deepEqual(gym.week[5],[{start:540,end:960}]);
+  assert.deepEqual(on(s,"2027-01-04","Gym").intervals,[{start:360,end:1260}]);
+  assert.equal(on(s,"2026-12-31","Gym").unconfirmed,true);
+  assert.deepEqual(on(s,"2027-01-04","Motionssim").intervals,[{start:540,end:660}]);
+  const uncertain=read(main(holiday+withGym),contact(holiday.replace("Gymmet är öppet 06.00–21.00 under jullovet.","")));
+  assert.equal(on(uncertain,"2027-01-04","Gym").unconfirmed,true);
+});
