@@ -23,7 +23,7 @@ Keep requested animations and visual effects enabled when the operating system o
 
 - Never commit, push or publish API keys, access tokens, private keys or other credentials, including values embedded in public operator pages, downloaded HTML, source maps, scripts, fixtures and test recordings. Publicly visible does not mean permitted to redistribute.
 - Prefer minimal source fixtures: retain only the necessary visible evidence and identity, strip unrelated scripts/attributes and provider credentials, and verify sanitization does not change the parser proof. A secret-like match must be reviewed and removed before publication; do not print the value.
-- Enable the versioned Git hooks in every checkout with `git config core.hooksPath .githooks` and never bypass them. Run `npm run check:secrets` before pushing; the pre-push hook checks every outgoing commit, including secrets removed by a later commit.
+- Enable the versioned Git hooks in every checkout with `git config core.hooksPath .githooks` and never bypass them. Run `node scripts/check-secret-material.mjs --staged` before pushing; the pre-push hook checks every outgoing commit, including secrets removed by a later commit.
 
 ## WSL filesystem
 
