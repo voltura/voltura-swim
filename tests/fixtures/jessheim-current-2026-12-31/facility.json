@@ -1,0 +1,408 @@
+{
+  "id": "no-jessheimbadet",
+  "name": "Jessheimbadet",
+  "municipality": "Ullensaker",
+  "municipalityCode": "3209",
+  "operator": "Jessheimbadet",
+  "directory": "https://badelandene.no/badeland/",
+  "sections": [
+    {
+      "id": "no-jessheimbadet",
+      "name": "Jessheimbadet",
+      "website": "https://www.jessheimbadet.no/",
+      "environment": "indoor",
+      "address": "Kanalvegen 100, 2069 Jessheim",
+      "location": [
+        60.1483297,
+        11.1912798
+      ],
+      "hours": [
+        {
+          "label": "Publikumsbading",
+          "kind": "swim",
+          "week": [
+            [
+              {
+                "start": 360,
+                "end": 1230
+              }
+            ],
+            [
+              {
+                "start": 360,
+                "end": 1230
+              }
+            ],
+            [
+              {
+                "start": 360,
+                "end": 1230
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 1290
+              }
+            ],
+            [
+              {
+                "start": 360,
+                "end": 1230
+              }
+            ],
+            [
+              {
+                "start": 540,
+                "end": 990
+              }
+            ],
+            [
+              {
+                "start": 540,
+                "end": 990
+              }
+            ]
+          ],
+          "validFrom": "2026-12-08",
+          "validTo": "2027-01-31",
+          "source": {
+            "url": "https://www.jessheimbadet.no/apningstider/",
+            "checkedAt": "2026-12-26T22:45:01.759Z"
+          },
+          "notes": []
+        }
+      ],
+      "holidays": [],
+      "exceptions": [
+        {
+          "from": "2026-12-24",
+          "to": "2026-12-24",
+          "kind": "swim",
+          "intervals": []
+        },
+        {
+          "from": "2026-12-25",
+          "to": "2026-12-25",
+          "kind": "swim",
+          "intervals": []
+        },
+        {
+          "from": "2026-12-26",
+          "to": "2026-12-26",
+          "kind": "swim",
+          "intervals": []
+        },
+        {
+          "from": "2026-12-27",
+          "to": "2026-12-27",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 540,
+              "end": 1020
+            }
+          ]
+        },
+        {
+          "from": "2026-12-28",
+          "to": "2026-12-28",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 540,
+              "end": 1020
+            }
+          ]
+        },
+        {
+          "from": "2026-12-29",
+          "to": "2026-12-29",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 540,
+              "end": 1020
+            }
+          ]
+        },
+        {
+          "from": "2026-12-30",
+          "to": "2026-12-30",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 540,
+              "end": 1020
+            }
+          ]
+        },
+        {
+          "from": "2026-12-31",
+          "to": "2026-12-31",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 540,
+              "end": 1020
+            }
+          ]
+        },
+        {
+          "from": "2027-01-01",
+          "to": "2027-01-01",
+          "kind": "swim",
+          "intervals": []
+        }
+      ],
+      "notices": [],
+      "pools": [
+        {
+          "name": "Idrettsbassenget",
+          "length": 25,
+          "kind": "lap",
+          "width": 21,
+          "depth": [
+            1.85,
+            1.85
+          ],
+          "lanes": 8,
+          "temperature": [
+            27,
+            28
+          ],
+          "lanesSource": {
+            "url": "https://www.jessheimbadet.no/fasiliteter/",
+            "checkedAt": "2026-12-30T04:34:33.138Z"
+          },
+          "temperatureSource": {
+            "url": "https://www.jessheimbadet.no/fasiliteter/",
+            "checkedAt": "2026-12-30T04:34:33.138Z"
+          }
+        },
+        {
+          "name": "Stupebasseng",
+          "length": 12.1,
+          "kind": "diving",
+          "width": 11.55,
+          "depth": [
+            3.9,
+            3.9
+          ],
+          "temperature": [
+            27,
+            28
+          ],
+          "temperatureSource": {
+            "url": "https://www.jessheimbadet.no/fasiliteter/",
+            "checkedAt": "2026-12-30T04:34:33.138Z"
+          }
+        },
+        {
+          "name": "Opplæringsbasseng",
+          "length": 12.5,
+          "kind": "teaching",
+          "width": 9.6,
+          "depth": [
+            0,
+            1.6
+          ],
+          "temperature": [
+            32,
+            34
+          ],
+          "temperatureSource": {
+            "url": "https://www.jessheimbadet.no/fasiliteter/",
+            "checkedAt": "2026-12-30T04:34:33.138Z"
+          }
+        },
+        {
+          "name": "Terapibasseng",
+          "length": 12.5,
+          "kind": "leisure",
+          "width": 9.6,
+          "depth": [
+            0.9,
+            1.6
+          ],
+          "temperature": [
+            32,
+            34
+          ],
+          "temperatureSource": {
+            "url": "https://www.jessheimbadet.no/fasiliteter/",
+            "checkedAt": "2026-12-30T04:34:33.138Z"
+          }
+        },
+        {
+          "name": "Velværebasseng",
+          "length": 10.37,
+          "kind": "leisure",
+          "width": 3.495,
+          "depth": [
+            1.2,
+            1.2
+          ],
+          "temperature": [
+            32,
+            34
+          ],
+          "temperatureSource": {
+            "url": "https://www.jessheimbadet.no/fasiliteter/",
+            "checkedAt": "2026-12-30T04:34:33.138Z"
+          }
+        },
+        {
+          "name": "Barnebasseng",
+          "kind": "leisure",
+          "depth": [
+            0,
+            0.3
+          ],
+          "temperature": [
+            32,
+            34
+          ],
+          "temperatureSource": {
+            "url": "https://www.jessheimbadet.no/fasiliteter/",
+            "checkedAt": "2026-12-30T04:34:33.138Z"
+          }
+        },
+        {
+          "name": "Boblebad",
+          "kind": "leisure",
+          "temperature": [
+            37,
+            39
+          ],
+          "temperatureSource": {
+            "url": "https://www.jessheimbadet.no/fasiliteter/",
+            "checkedAt": "2026-12-30T04:34:33.138Z"
+          }
+        }
+      ],
+      "amenities": {
+        "sauna": {
+          "available": true,
+          "source": {
+            "url": "https://www.jessheimbadet.no/om-jessheimbadet/",
+            "checkedAt": "2026-12-30T04:34:31.428Z"
+          }
+        },
+        "hotTub": {
+          "available": true,
+          "source": {
+            "url": "https://www.jessheimbadet.no/om-jessheimbadet/",
+            "checkedAt": "2026-12-30T04:34:31.428Z"
+          }
+        },
+        "gym": {
+          "available": null
+        },
+        "classes": {
+          "available": true,
+          "source": {
+            "url": "https://www.jessheimbadet.no/arrangementer/Crawl-nybegynner/",
+            "checkedAt": "2026-12-30T05:52:42.646Z"
+          },
+          "validTo": "2027-03-03"
+        },
+        "accessible": {
+          "available": true,
+          "source": {
+            "url": "https://www.jessheimbadet.no/faq/",
+            "checkedAt": "2026-12-30T15:46:36.138Z"
+          }
+        },
+        "divingTower": {
+          "available": true,
+          "source": {
+            "url": "https://www.jessheimbadet.no/om-jessheimbadet/",
+            "checkedAt": "2026-12-30T04:34:31.428Z"
+          }
+        },
+        "cafe": {
+          "available": true,
+          "source": {
+            "url": "https://www.jessheimbadet.no/om-jessheimbadet/",
+            "checkedAt": "2026-12-30T04:34:31.428Z"
+          }
+        }
+      },
+      "schedules": [],
+      "booking": [],
+      "sources": {
+        "hours": {
+          "url": "https://www.jessheimbadet.no/apningstider/",
+          "checkedAt": "2026-12-26T22:45:01.759Z"
+        },
+        "facts": {
+          "url": "https://www.jessheimbadet.no/",
+          "checkedAt": "2026-12-07T16:28:21.617Z"
+        },
+        "directory": {
+          "url": "https://badelandene.no/badeland/jessheimbadet/",
+          "checkedAt": "2026-12-07T16:28:21.617Z"
+        },
+        "location": {
+          "url": "https://www.jessheimbadet.no/faq/",
+          "checkedAt": "2026-12-30T04:34:27.812Z"
+        },
+        "contact": {
+          "url": "https://www.jessheimbadet.no/apningstider/",
+          "checkedAt": "2026-12-30T04:24:33.453Z"
+        },
+        "poolMeasurements": {
+          "url": "https://www.jessheimbadet.no/fasiliteter/",
+          "checkedAt": "2026-12-30T04:34:33.138Z"
+        },
+        "visit": {
+          "url": "https://www.jessheimbadet.no/priser/",
+          "checkedAt": "2026-12-30T21:16:49.879Z"
+        }
+      },
+      "visit": {
+        "notes": [
+          "Vis gyldig ledsagerbevis ved hvert besøk. Ledsageren får gratis inngang."
+        ],
+        "links": [
+          {
+            "title": "Se åpningstider og adgang",
+            "url": "https://www.jessheimbadet.no/"
+          }
+        ]
+      },
+      "photos": [
+        {
+          "url": "https://jessheimbadet-no.s3.amazonaws.com/images/frontpage_hinderloype_qmLxIqv.2e16d0ba.fill-1200x630.jpg",
+          "source": "https://www.jessheimbadet.no/",
+          "publisher": "Jessheimbadet",
+          "caption": "Simbassäng",
+          "cover": true
+        }
+      ],
+      "contact": {
+        "source": "https://www.jessheimbadet.no/apningstider/",
+        "phone": "47 48 16 16",
+        "phoneSource": "https://www.jessheimbadet.no/apningstider/",
+        "email": "post@jessheimbadet.no",
+        "emailSource": "https://www.jessheimbadet.no/apningstider/"
+      },
+      "admission": [
+        {
+          "url": "https://www.jessheimbadet.no/priser/",
+          "checkedAt": "2026-12-30T21:16:49.879Z",
+          "title": "Priser",
+          "scope": "Enkeltbillett",
+          "prices": [
+            "Hverdager 155 kr for voksne, 110 kr for barn 3–17 år og gratis for barn 0–2 år",
+            "Helg og helligdager 185 kr for voksne, 120 kr for barn 3–17 år og 75 kr for barn 0–2 år"
+          ],
+          "terms": [
+            "På hverdager kl. 10–14 utenom ferier og helligdager er prisen 130 kr for voksne og 95 kr for barn 3–17 år."
+          ]
+        }
+      ]
+    }
+  ]
+}
