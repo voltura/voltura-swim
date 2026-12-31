@@ -20266,7 +20266,7 @@ export function parseFagerstaHours($, venue, source, today) {
   ].map(group => ({ ...group, ...validity })), ...(christmas && { exceptions: christmas }) };
 }
 
-function parseBergPoolHours($, venue, source, today) {
+function parseBergPoolHours($, venue, source, today, _supportingPage, previousSection) {
   const title = heading($, "^Öppettider i simhallarna$");
   const table = title.closest(".sv-layout").find("table").first();
   const header = table.find("tr").first().children("th,td");
@@ -20311,13 +20311,36 @@ function parseBergPoolHours($, venue, source, today) {
     }
   }
   if (!week.some(day => day.length)) throw new Error("Missing Bergs kommun public swim times");
-  const pool = makeGroup({ label: "Bassäng", kind: "swim", poolKind: "lap", poolLength: 16 }, week, source);
+  // The municipality explicitly gives evening closing times for the changing
+  // rooms. Shorten only the evening programme, not its internal handover to
+  // adult swimming or the separate daytime holiday sessions.
+  const eveningGuidance = $("main p").filter((_, node) =>
+    lines($, $(node))[0] === "Information gällande hålltider för kvällsbadet i simhallarna");
+  let waterCutoff = 0;
+  if (eveningGuidance.length) {
+    const statement = lines($, eveningGuidance).slice(1).join(" ").match(/^(\d{1,2}) minuter innan stängning kliver man upp ur vattnet\. Omklädningsrummen lämnas senast stängning\.$/iu);
+    if (eveningGuidance.length !== 1 || !statement || Number(statement[1]) < 1 || Number(statement[1]) > 60) {
+      throw new Error("Unclear Berg evening swimming cutoff");
+    }
+    waterCutoff = Number(statement[1]);
+  } else if (previousSection?.hours?.some(group => group.source?.url === source.url &&
+      group.notes?.some(note => /^Vid kvällsbad ska man upp ur vattnet \d+ minuter före stängning\./u.test(note)))) {
+    throw new Error("Missing previously verified Berg evening swimming cutoff");
+  }
+  const waterWindows = windows => {
+    if (!waterCutoff || !windows.length || windows[0].start < 15 * 60 || windows.at(-1).end < 18 * 60) return windows;
+    const end = windows.at(-1).end - waterCutoff;
+    return windows.map(window => ({ ...window, end: Math.min(window.end, end) }))
+      .filter(window => window.start < window.end);
+  };
+  const pool = makeGroup({ label: "Bassäng", kind: "swim", poolKind: "lap", poolLength: 16 }, week.map(waterWindows), source);
+  if (waterCutoff) pool.notes.push("Vid kvällsbad ska man upp ur vattnet " + waterCutoff + " minuter före stängning. Tiderna visar badtid.");
   const statusHeading = heading($, "^Avvikande öppettider$");
   const status = statusHeading.closest("table");
   const notes = lines($, status).filter(line => !/^(?:Avvikande öppettider|Inget avvikande just nu)$/iu.test(line));
   const notices = notes.map(text => ({ text, url: source.url }));
   const exceptions = [];
-  for (const {date,times} of datedWeekRows) addOverride(exceptions, pool, date, times);
+  for (const {date,times} of datedWeekRows) addOverride(exceptions, pool, date, waterWindows(times));
   const christmasHeading = $("main table th p").filter((_, node) => normal($(node).text()) === "Avvikande öppettider");
   const christmas = lines($, christmasHeading.closest("table").find("td"));
   const anchors = christmas.findIndex(row => /^Jullovet[.]?$/iu.test(row));

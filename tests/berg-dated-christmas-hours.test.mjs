@@ -31,3 +31,19 @@ test("Berg keeps dated Friday and Christmas exceptions within the exact venue an
  assert(!m.exceptions.some(r=>r.from==="2027-12-28"));
  assert.throws(()=>parse("svenstaviks-simhall",html.replace("21/12 - 10/1","21/12 - 20/1x")),/Unclear Svenstavik/);
 });
+
+test("Berg publishes water time, not evening changing-room closing time",()=>{
+ const guidance="<p><strong>Information gällande hålltider för kvällsbadet i simhallarna</strong><br>15 minuter innan stängning kliver man upp ur vattnet. Omklädningsrummen lämnas senast stängning.</p>";
+ const body=html.replace("</main>",guidance+"</main>");
+ const m=parse("myrvikens-simhall",body),s=parse("svenstaviks-simhall",body);
+ assert.deepEqual(windows(m,"2026-12-11"),[[900,1185]]);
+ assert.deepEqual(windows(m,"2026-12-15"),[[960,1080],[1080,1185]]);
+ assert.deepEqual(windows(s,"2027-01-11"),[[1020,1140],[1140,1185]]);
+ assert.deepEqual(windows(m,"2026-12-28"),[[660,780],[780,900]]);
+ assert.deepEqual(windows(m,"2027-01-04"),[[660,780],[780,900]]);
+ assert.equal(hoursFor(m,m.hours[0],"2026-12-15")[1].restricted,true);
+ assert.match(m.hours[0].notes.join(" "),/15 minuter/);
+ assert.throws(()=>parse("svenstaviks-simhall",body.replace("15 minuter","en stund")),/Unclear Berg evening swimming cutoff/);
+ assert.throws(()=>parseRegistered(get("svenstaviks-simhall"),html,html,"2026-12-13","2026-12-13T10:00:00Z",undefined,s),
+  /Missing previously verified Berg evening swimming cutoff/);
+});
