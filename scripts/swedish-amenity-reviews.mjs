@@ -475,4 +475,10 @@ export const swedishAmenityReviews = [
     url: "https://www.willowhotel.se/spa-pages/spa",
     checkedAt: "2026-12-30T04:22:34.323Z", proof: "Åldersgränsen är 16 år",
     digest: "8c2a57d0a514c56ce01d97aa83528d098b38c3c071d33cf885030d9bb6801c71" },
+  { market: "se", sectionId: "parydsbadet", facilityId: "parydsbadet", key: "cafe", available: true,
+    destination: ["Pårydsbadet","IFK Påryd","0880","Pårydsbadet","Järnvägen 5","outdoor",false],
+    website: "https://www.svenskalag.se/ifkparyd/sida/3229/parydsbadet",
+    url: "https://www.svenskalag.se/ifkparyd/sida/3229/parydsbadet",
+    checkedAt: "2026-12-31T04:25:00.000Z", proof: "Stora grönområden att vara på samt gungställning och kiosk.",
+    digest: "f7bdabc860a9dfe7b8f08fbbb7b183c086b88719494637e5aea3a5c414214e17" },
 ];

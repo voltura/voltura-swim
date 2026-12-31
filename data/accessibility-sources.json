@@ -219,7 +219,7 @@
   },
   "parydsbadet": {
     "url": "https://www.svenskalag.se/ifkparyd/sida/3229/parydsbadet",
-    "selector": "#contentContainer .section-content.published p:contains('ramp som går ner')",
+    "selector": "#contentContainer .section-content.published p:contains('ramp som går ner'), #siteCol .section-content.published .template-text p:contains('ramp som går ner')",
     "evidence": ["Denna 25-meters utomhusbassäng är tempererad med en ramp som går ner i den grundare delen"],
     "summary": "En ramp leder ner i den grunda delen av utomhusbassängen på 25 meter."
   },

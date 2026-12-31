@@ -39,3 +39,30 @@ test("Pårydsbadet does not project an undated 2026 edition or course into 2027"
   assert.ok(unavailable.exceptions.every(item=>item.to<newDay));
   assert.equal(unavailable.sources.hours.checkedAt,summerDate+"T08:00:00Z");
 });
+
+test("the current Pårydsbadet layout confirms the physical ramp and kiosk, not a future programme", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const { refreshReviewedAccessibility } = await import("../scripts/reviewed-accessibility.mjs");
+  const { refreshSwedishAmenities, swedishAmenityArticle } = await import("../scripts/swedish-amenity-article.mjs");
+  const { swedishAmenityReviews } = await import("../scripts/swedish-amenity-reviews.mjs");
+  const { default: rules } = await import("../data/accessibility-sources.json", { with: { type: "json" } });
+  const html = await readFile(new URL("./fixtures/paryd-current-2026-12-31/operator.html", import.meta.url), "utf8");
+  const review = swedishAmenityReviews.find(r => r.sectionId === venue.id && r.key === "cafe");
+  assert.equal(swedishAmenityArticle(html, venue.url).digest, review.digest);
+  const stamp = "2026-12-31T04:38:00Z";
+  const fresh = () => ({ id: venue.id, name: "Pårydsbadet", operator: "IFK Påryd", municipalityCode: "0880",
+    sections: [{ id: venue.id, name: "Pårydsbadet", address: "Järnvägen 5", environment: "outdoor",
+      website: venue.url, amenities: { classes: { available: null } }, visit: { notes: [], links: [] } }] });
+  const f = fresh();
+  const read = async url => { assert.equal(url, venue.url); return html; };
+  const run = async (_, fn) => fn();
+  await refreshReviewedAccessibility([f], rules, new Map(), read, run, stamp);
+  await refreshSwedishAmenities([f], new Map(), read, run, stamp, stamp.slice(0,10));
+  assert.deepEqual(f.sections[0].amenities.accessible, { available: true, source: { url: venue.url, checkedAt: stamp } });
+  assert.equal(f.sections[0].amenities.cafe.available, true);
+  assert.equal(f.sections[0].amenities.classes.available, null);
+  const changed = fresh();
+  await refreshReviewedAccessibility([changed], rules, new Map(), async () =>
+    html.replace("en ramp som går ner", "en trappa som går ner"), run, stamp);
+  assert.equal(changed.sections[0].amenities.accessible, undefined);
+});
