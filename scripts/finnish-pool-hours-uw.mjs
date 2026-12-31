@@ -17,8 +17,9 @@
 // parser). Re-review before the window ends.
 // Pool facts, contacts, amenities and spa are NOT returned here (except where
 // noted). Those go via the reviewed seed.
+import { load } from "cheerio";
 import {
-  editionStart, editionUntil, finHolidayDays, finWeekdaysShort, finWeekdaysLong,
+  editionStart, editionUntil, finHolidayDays, finWeekdaysShort, finWeekdaysLong, dateIn, normalized,
   asDate, weekdayOf, assertEdition, parseClock, parseInterval,
   parseDayGroup, hoursEntry, mainLines, tableAfterHeading,
   requireText, checkWeekday, exceptionListForKind, applyOffset,
@@ -438,6 +439,48 @@ const kouvolaSections = {
   "fi-kuusankosken-uimahalli": "Kuusankosken uimahalli",
   "fi-valkealatalon-uimahalli": "Valkealan uimahalli ja rantasauna",
 };
+// The municipality removes elapsed holiday rows and unrelated booking-office
+// notices. Require the exact adjacent named public-pool table and every still
+// relevant reviewed holiday date. An omitted or hidden future row is not a
+// normal opening day, and the next venue's table must never be substituted.
+function kouvolaRows(html, id, source) {
+  const page = load(html);
+  const title = page("main h2").filter((_, node) => normalized(page(node).text()) === kouvolaSections[id]);
+  const next = title.next();
+  const table = next.is("table") ? next : next.is("figure") ? next.children("table") : page();
+  const hidden = "[hidden],[inert],[aria-hidden=true i]";
+  const hiddenStyle = node => /display\s*:\s*none|visibility\s*:\s*hidden/iu.test(page(node).attr("style") ?? "");
+  const invisible = selection => selection.closest(hidden).length ||
+    selection.add(selection.parents("[style]")).toArray().some(hiddenStyle);
+  if (title.length !== 1 || table.length !== 1 || invisible(title) ||
+      invisible(table) || table.find(hidden).length ||
+      table.find("[style]").toArray().some(hiddenStyle)) {
+    throw new Error("Kouvola exceptions table changed for " + id);
+  }
+  table.find("br").replaceWith(" ");
+  const rows = table.find("tr").toArray().map(tr =>
+    page(tr).children("th, td").toArray().map(td => normalized(page(td).text())));
+  const expectedHeader = id === "fi-valkealatalon-uimahalli" ? ["Päivä","Uimahalli","Rantasauna"] : ["Päivä","Avoinna/suljettu"];
+  if (JSON.stringify(rows[0]) !== JSON.stringify(expectedHeader)) throw new Error("Kouvola exceptions table heading changed");
+  const valid = new Set(["2026-12-06", ...finHolidayDays]);
+  const required = finHolidayDays.filter(day => day >= dateIn(source));
+  const seen = new Set();
+  const records = [];
+  let previous = "";
+  for (const [dateCell, ...values] of rows.slice(1)) {
+    const m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/u.exec(dateCell);
+    const iso = m && asDate(m[1],m[2],m[3]);
+    if (!iso || !valid.has(iso) || iso <= previous || seen.has(iso) ||
+        values.length !== expectedHeader.length - 1 || values.some(value => !value))
+      throw new Error("Kouvola exceptions table changed: " + dateCell);
+    seen.add(iso);
+    previous = iso;
+    if (iso >= editionStart && iso <= editionUntil) records.push([iso,...values]);
+  }
+  if (!required.length || required.some(day => !seen.has(day))) throw new Error("Incomplete Kouvola exceptions for " + id);
+  return records;
+}
+
 export function parseKouvolaPool(hallHtml, exceptionsHtml, source, id) {
   if (!kouvolaPoolUrl(id)) throw new Error(`Not a Kouvola pool: ${id}`);
   assertEdition(source);
@@ -460,20 +503,14 @@ export function parseKouvolaPool(hallHtml, exceptionsHtml, source, id) {
   }
   if (!weekIsFull(week)) throw new Error("Incomplete Kouvola weekday timetable");
   const excLines = mainLines(exceptionsHtml);
-  requireText(excLines, "Tilavarausyksikkö on suljettu 21.-27.12.2026", "Kouvola booking-office notice");
   requireText(excLines, "Vuosittain toistuvat käyttöaikarajoitukset", "Kouvola recurring rules");
   requireText(excLines, "loppiainen: sunnuntaiaukioloajat", "Kouvola Epiphany rule");
   requireText(excLines, "uudenvuodenaatto: kaikki tilat suljetaan viimeistään klo 16", "Kouvola New Year eve rule");
-  const rows = tableAfterHeading(exceptionsHtml, kouvolaSections[id], `Kouvola ${id}`);
-  if (rows.length !== 9) throw new Error(`Kouvola exceptions table changed for ${id}`);
+  requireText(excLines, "uudenvuodenpäivä: kaikki tilat suljettu", "Kouvola New Year day rule");
+  const rows = kouvolaRows(exceptionsHtml, id, source);
   const swimDated = new Map();
   const entryDated = new Map();
-  for (let row = 1; row < rows.length; row += 1) {
-    const [dateCell, value] = rows[row];
-    const dateMatch = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/u.exec(dateCell);
-    if (!dateMatch) throw new Error(`Kouvola exceptions table changed: ${dateCell}`);
-    const iso = asDate(dateMatch[1], dateMatch[2], dateMatch[3]);
-    if (iso < editionStart || iso > editionUntil) continue;
+  for (const [iso, value] of rows) {
     if (value.toLowerCase() === "suljettu") {
       swimDated.set(iso, []);
       entryDated.set(iso, []);
@@ -483,13 +520,13 @@ export function parseKouvolaPool(hallHtml, exceptionsHtml, source, id) {
     swimDated.set(iso, applyOffset([hall], -30));
     entryDated.set(iso, applyOffset([hall], -60));
   }
-  if (swimDated.size !== 7) throw new Error(`Incomplete Kouvola exceptions for ${id}`);
   // Cross-checks against the recurring rules on the same page.
   const epiphany = swimDated.get("2027-01-06");
   const sundaySwim = applyOffset(week[6], -30);
   if (JSON.stringify(epiphany) !== JSON.stringify(sundaySwim)) throw new Error("Kouvola Epiphany hours disagree with Sunday hours");
+  if (swimDated.get("2027-01-01")?.length) throw new Error("Kouvola New Year day hours disagree with closure rule");
   const newYearsEve = swimDated.get("2026-12-31");
-  if (newYearsEve.length && newYearsEve[0].end + 30 > 16 * 60) throw new Error("Kouvola New Year eve closes after 16.00");
+  if (newYearsEve?.length && newYearsEve[0].end + 30 > 16 * 60) throw new Error("Kouvola New Year eve closes after 16.00");
   return {
     hours: [
       hoursEntry("Yleisöuinti", "swim", week.map(slots => applyOffset(slots, -30)), editionStart, editionUntil, source),
@@ -535,16 +572,9 @@ export function parseValkealaRantasauna(hallHtml, exceptionsHtml, source) {
     }
   }
   if (weekLines !== 3 || !weekIsFull(week)) throw new Error("Incomplete Valkeala rantasauna timetable");
-  const rows = tableAfterHeading(exceptionsHtml, "Valkealan uimahalli ja rantasauna", "Valkeala rantasauna");
-  if (rows.length !== 9) throw new Error("Valkeala rantasauna exceptions table changed");
+  const rows = kouvolaRows(exceptionsHtml, "fi-valkealatalon-uimahalli", source);
   const dated = new Map();
-  for (let row = 1; row < rows.length; row += 1) {
-    const [dateCell, , sauna] = rows[row];
-    const dateMatch = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/u.exec(dateCell);
-    if (!dateMatch) throw new Error(`Valkeala rantasauna exceptions changed: ${dateCell}`);
-    const iso = asDate(dateMatch[1], dateMatch[2], dateMatch[3]);
-    if (iso < editionStart || iso > editionUntil) continue;
-    if (sauna === undefined) throw new Error("Valkeala rantasauna exceptions table changed");
+  for (const [iso, , sauna] of rows) {
     if (sauna.toLowerCase() === "suljettu") {
       dated.set(iso, []);
       continue;
@@ -554,7 +584,6 @@ export function parseValkealaRantasauna(hallHtml, exceptionsHtml, source) {
     if (sauna.endsWith('(18-20.30)')) slots.push({ start: 18 * 60, end: 20 * 60 + 30 });
     dated.set(iso, slots);
   }
-  if (dated.size !== 7) throw new Error("Incomplete Valkeala rantasauna exceptions");
   return {
     hours: [hoursEntry("Rantasauna", "sauna", week, editionStart, editionUntil, source)],
     exceptions: exceptionListForKind(dated, finHolidayDays, editionStart, editionUntil, "sauna"),

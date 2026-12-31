@@ -32,6 +32,35 @@ export function saunaDocument(html, review) {
     counters.remove();
     html = $.html();
   }
+  // Tahmela's own Facebook captions may announce restricted or changed
+  // public shifts. Preserve the post identity, absolute publication timestamp
+  // and all captions, but normalize the renderer's changing relative age and
+  // numeric engagement counters for exactly the named operator feed.
+  if (review?.id === "fi-tahmelan-huvilan-sauna-tampere") {
+    const posts = $(".cff-posts-wrap > .cff-item");
+    if (posts.length !== 5) throw Error("Changed Tahmela sauna post inventory");
+    posts.each((_, el) => {
+      const post = $(el);
+      const id = post.attr("id") ?? "";
+      const stamp = post.attr("data-cff-timestamp") ?? "";
+      const date = post.children(".cff-date");
+      const counts = post.find("span.cff-count");
+      const hidden = "[hidden],[inert],[aria-hidden=true i]";
+      if (!post.hasClass("author-tahmelan-huvilan-sauna") ||
+          post.attr("data-page-id") !== "100680352254729" || post.attr("data-cff-from") !== "100680352254729" ||
+          !/^cff_(?:100680352254729_)?[0-9]{10,20}$/u.test(id) || !/^[1-9]\d{9}$/u.test(stamp) ||
+          date.length !== 1 || date.children().length || !/^\d+ (?:minute|hour|day|week|month)s? ago$/u.test(date.text().trim()) ||
+          post.closest(hidden).length || date.closest(hidden).length ||
+          counts.length !== 3 || ![".cff-likes", ".cff-shares", ".cff-comments"].every(kind =>
+            post.find(kind + " > span.cff-count").length === 1) ||
+          counts.toArray().some(count => !/^\d{1,9}$/u.test($(count).text().trim()))) {
+        throw Error("Unexpected Tahmela sauna post metadata");
+      }
+      date.text(id + " " + stamp);
+      counts.text("0");
+    });
+    html = $.html();
+  }
   // The identical Lappajärvi page can be delivered with or without the
   // consent dialog. Do not ignore a notice whose wording has changed.
   if (review?.id === "fi-tarvolan-talviuintipaikka" && $("#cookie-notice").length) {
@@ -216,7 +245,7 @@ export function saunaHours(review) {
       const stamps = [section.sources.hours, section.sources.hoursSupplement, ...section.hours.map(h => h.source)];
       if (stamps.some(source => source?.checkedAt && !(Date.parse(source.checkedAt) <= +new Date(now)))) return false;
       const key = saunaTimetableKey(section);
-      return key === review.prior && section.sources.hours.url === previous ||
+      return [review.prior, ...(review.additionalPrior ?? [])].includes(key) && section.sources.hours.url === previous ||
         key === saunaTimetableKey(replacement) && section.sources.hours.url === url;
     },
   };

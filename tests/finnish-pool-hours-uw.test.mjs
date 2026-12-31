@@ -352,3 +352,21 @@ test("Vaasa candlelight event preserves the separate public closing times", () =
   assert.throws(() => parse(page.replace("06.30-8.", "06.00-8.")), /exception changed/u);
   assert.throws(() => parse(page.replace("Kynttiläuinti", "Suljettu")), /exception changed/u);
 });
+
+test("Kouvola renewal permits expired rows to disappear but never a future holiday or adjacent pool", () => {
+  const old = kouvolaExceptionsHtml;
+  const current = old.replace(/<p>Tilavarausyksikkö[^<]*<\/p>/u, "")
+    .replace(/<tr><td>(?:6|23|24|25|26)\.12\.2026<\/td>[\s\S]*?<\/tr>/gu, "");
+  const today = {...source,checkedAt:"2026-12-31T08:30:00Z"};
+  const result = parseKouvolaPool(inkeroinenHallHtml,current,today,"fi-inkeroisten-uimahalli");
+  assert.deepEqual(findException(result.exceptions,"2026-12-31","swim").intervals,[{start:360,end:930}]);
+  assert.deepEqual(findException(result.exceptions,"2027-01-01","swim").intervals,[]);
+  assert.equal(findException(result.exceptions,"2026-12-23","swim").unconfirmed,true);
+  assert.throws(() => parseKouvolaPool(inkeroinenHallHtml,current,source,"fi-inkeroisten-uimahalli"),/Incomplete Kouvola exceptions/u);
+  const missing = current.replace(/<tr><td>1\.1\.2027<\/td><td>suljettu<\/td><\/tr>/u,"");
+  assert.throws(() => parseKouvolaPool(inkeroinenHallHtml,missing,today,"fi-inkeroisten-uimahalli"),/Incomplete Kouvola exceptions/u);
+  const adjacent = current.replace(/(<h2>Inkeroisten uimahalli<\/h2>)<table>[\s\S]*?<\/table>/u,"$1");
+  assert.throws(() => parseKouvolaPool(inkeroinenHallHtml,adjacent,today,"fi-inkeroisten-uimahalli"),/exceptions table changed/u);
+  const hidden = current.replace("<tr><td>31.12.2026","<tr hidden><td>31.12.2026");
+  assert.throws(() => parseKouvolaPool(inkeroinenHallHtml,hidden,today,"fi-inkeroisten-uimahalli"),/exceptions table changed/u);
+});

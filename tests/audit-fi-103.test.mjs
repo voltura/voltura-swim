@@ -1232,3 +1232,21 @@ test("St. George's 18+ Moonlight Swim offer stays separate and expires at the la
   applyDecemberReview(catalogue, fi, end);
   assert.deepEqual(section.admission, [custom, usual]);
 });
+
+test("Tahmela preserves caption identity and absolute timestamp despite relative date and engagement changes", () => {
+  const review = saunaReviews.find(r => r.id === "fi-tahmelan-huvilan-sauna-tampere");
+  const posts = Array.from({length:5}, (_, i) =>
+    '<div class="cff-item author-tahmelan-huvilan-sauna" id="cff_100680352254729_151351679763817' + i +
+    '" data-page-id="100680352254729" data-cff-from="100680352254729" data-cff-timestamp="179864280' + i +
+    '"><div class="cff-date">14 hours ago</div><p>31.12. saunat auki normaalisti.</p>' +
+    '<span class="cff-likes"><span class="cff-count">1</span></span>' +
+    '<span class="cff-shares"><span class="cff-count">2</span></span>' +
+    '<span class="cff-comments"><span class="cff-count">3</span></span></div>').join("");
+  const html = '<title>Sauna</title><main><div class="cff-posts-wrap">' + posts + "</div></main>";
+  const digest = saunaDocument(html, review).digest;
+  assert.equal(saunaDocument(html.replaceAll("14 hours ago","1 day ago").replaceAll(">1<",">101<"),review).digest,digest);
+  assert.notEqual(saunaDocument(html.replace("1798642800","1798642900"),review).digest,digest);
+  assert.notEqual(saunaDocument(html.replace("31.12. saunat auki normaalisti.","31.12. sauna suljettu."),review).digest,digest);
+  assert.throws(() => saunaDocument(html.replace("data-page-id=\"100680352254729\"","data-page-id=\"100680352254728\""),review));
+  assert.throws(() => saunaDocument(html.replace(">1<",">closed<"),review));
+});

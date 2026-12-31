@@ -121,3 +121,16 @@ test("Itäkeskus reviewed facts reach an existing live section even when refresh
   assert.ok(section.visit.notes.includes("Preserve a previous visit note."));
   assert.equal(section.sources.hours.checkedAt, old.sources.hours.checkedAt);
 });
+
+test("Itäkeskus renews the remaining official holidays without guessing Epiphany swim cutoffs", () => {
+  const current = html.replace(/Day before Christmas Eve: Dec\. 23, 2026 - 6\.15-15\.00\nChristmas Eve: Dec\. 24, 2026 closed\nChristmas Day: Dec\. 25, 2026 closed\n/u,"")
+    .replace("Date period: Jan. 1, 2027 closed","Date period: Jan. 1, 2027 closed\nEpiphany: Jan. 6, 2027 - 8.00-20.30");
+  const source = {url:itakeskusHoursUrl,checkedAt:"2026-12-31T08:30:00Z"};
+  const result = parseItakeskusPool(current,source);
+  for (const kind of ["swim","entry"]) {
+    assert.deepEqual(result.exceptions.find(e=>e.kind===kind&&e.from==="2026-12-31").intervals,[]);
+    assert.equal(result.exceptions.find(e=>e.kind===kind&&e.from==="2027-01-06").unconfirmed,true);
+  }
+  assert.throws(() => parseItakeskusPool(current.replace("Epiphany: Jan. 6, 2027 - 8.00-20.30",""),source));
+  assert.throws(() => parseItakeskusPool(current.replace("Date period: Dec. 31, 2026 closed",""),source));
+});

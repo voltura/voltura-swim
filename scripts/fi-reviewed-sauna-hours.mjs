@@ -341,8 +341,10 @@ export const saunaReviews = [
     name: "Tahmelan Huvilan sauna",
     environment: "indoor",
     url: "https://www.tahmelanhuvila.fi/sauna/",
-    proof: "9bb0d3432dceccc617a6688ee41e46d16c3944a8172364026fc0dc5a68beac7d",
+    proof: "29f5bab5b5bf388687928b5a4beb561f3447bd695c4de64f55e2209289897368",
     prior: "db34ee9fa614d7f6c8e494fd53d36e3f1f264c37bf60f88ab16531d75ca766c1",
+    additionalPrior: ["1e3aeaadd950dfab98f27c090afb42e35814208b1eebf80a0394bbf1348d0f85"],
+    normal: ["2026-12-31"],
     through: "2027-01-31",
     sessions: [
       { label: "Yleinen saunavuoro", times: "- 15-21 - 15-19+19-21/women - - 14-21", notes: ["Sauna-aika 1,5 tuntia sisältää pukuhuoneajan. Miesten on poistuttava pukuhuoneesta torstaisin ennen klo 19. Ota uimapuku mukaan."] },
@@ -553,7 +555,7 @@ export const saunaReviews = [
     environment: "mixed",
     booking: true,
     url: "https://aurlahdensauna.fi/",
-    proof: "d78b951958609e280feec47bcf1c186f33733652a97edaf22175a44f3c9af099",
+    proof: "eb3f957b5f9d9232e8781cd067646ee56138a7948ee882c112928e758097086d",
     prior: "14ce8a674635daa1ec090b43f5345c14bfee825bbe8389c1817adee2f0b4bae7",
     through: "2027-01-31",
     sessions: [
@@ -566,7 +568,7 @@ export const saunaReviews = [
     name: "Pereensaaren sauna",
     environment: "mixed",
     url: "https://pereensaarensauna.fi/",
-    proof: "a500cdaf0abeba50b29e17bba0aefb1f1e4abac74de4ee9b65ba91c886f689f4",
+    proof: "163e16a667199b177035e88a541c4d3c2fefff838a724cc9b368bfeb572c1490",
     prior: "ac5c4fdf0ad5b1d85b14a1a1b16fc0dd0447d13797ffd235f8b2dd488b7fb8f9",
     through: "2027-01-31",
     sessions: [
@@ -581,7 +583,7 @@ export const saunaReviews = [
     name: "Lempee Sauna",
     environment: "mixed",
     url: "https://lempeesauna.fi/sauna/",
-    proof: "f58a5f0770e79f76a90e6431eaaab2eb343b759f52936248987156590547d1d1",
+    proof: "68dcacb82879ad112ac823bad067e2406375bdf382a3e514b38ffd270ed6731a",
     prior: "4a2dbdf525099746e733d851945220c32aeeb88fbc7ce2e0c3aa0cdfe12377c2",
     through: "2027-01-31",
     sessions: [
@@ -755,7 +757,7 @@ export const saunaReviews = [
     name: "Strandis talviuintisauna",
     environment: "mixed",
     url: "https://strandis.fi/experience/winter-bath",
-    proof: "1495150f1bdddc04762677b6294b9feee24d4c8bb46d7695a888bfbd750ef77c",
+    proof: "00c3883214d92386034d3ee2189706c87e066cff7e8b991061f2c6cc16d42120",
     prior: "f6a4580133e485c2308cbfaeb9e476f2b2857e8675a476cffc5ca63296a08895",
     through: "2027-01-31",
     sessions: [
@@ -868,11 +870,12 @@ export const saunaReviews = [
     name: "Vesaniemen avantosauna",
     environment: "mixed",
     url: "https://www.uintiseura.fi/Vesaniemen-sauna/",
-    proof: "b8a3d120a3c9ebbd88ad26fae194ada0842757b59537a76c4fc54a5cbeb0f117",
+    proof: "972cc6ddd15b467c2c63f58f2c5967b628be88b14806b0569da36e6c72328350",
     prior: "f6a4580133e485c2308cbfaeb9e476f2b2857e8675a476cffc5ca63296a08895",
+    additionalPrior: ["bf3db6f40d5bd250a6f027753774bc99620da264bd80ab77fd7f85b8fcb96c75"],
     through: "2027-01-31",
     sessions: [
-      { label: "Avantosauna", times: "17-21 - 17-21 17-21 17-21 - -", notes: ["Miehille ja naisille on erilliset saunat."] },
+      { label: "Avantosauna", times: "17-21 - 17-21 17-21 17-21 - 16-19", notes: ["Miehille ja naisille on erilliset saunat. Tammikuusta maaliskuuhun myös sunnuntaisin klo 16–19."] },
     ],
   },
   {

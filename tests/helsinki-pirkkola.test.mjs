@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
-import { pirkkolaId, pirkkolaUrl } from "../scripts/helsinki-pirkkola-pool-hours.mjs";
+import { pirkkolaId, pirkkolaUrl, parsePirkkolaPool } from "../scripts/helsinki-pirkkola-pool-hours.mjs";
 import { plannedSwimWindows } from "../src/availability.ts";
 
 const html = `<h3>Pirkkolan liikuntapuisto / Uimahalli</h3>
@@ -69,4 +69,15 @@ test("Pirkkola publishes supported amenities but does not advertise club-only di
   assert.equal(active.poolCount, 3);
   assert.deepEqual(active.pools[0].temperature, [26, 26]);
   assert.ok(active.visit.notes.some(note => note.includes("vain seurojen")));
+});
+
+test("Pirkkola applies new named date-period admissions and the independent half-hour cutoff", () => {
+  const current = html.replace("Uudenvuodenpäivä: 1.1.2027 suljettu","Uudenvuodenpäivä: 1.1.2027 suljettu\nAikajakso: 2.1.2027 - 9.00-14.30\nAikajakso: 3.1.2027 - 9.00-14.30\nAikajakso: 4.1.2027 - 7.00-14.30");
+  const source = {url:pirkkolaUrl,checkedAt:"2026-12-31T08:30:00Z"};
+  const result = parsePirkkolaPool(current,source);
+  assert.deepEqual(result.exceptions.find(e=>e.kind==="entry"&&e.from==="2027-01-04").intervals,[{start:420,end:870}]);
+  assert.deepEqual(result.exceptions.find(e=>e.kind==="swim"&&e.from==="2027-01-04").intervals,[{start:420,end:900}]);
+  const missing = parsePirkkolaPool(current.replace("Aikajakso: 2.1.2027 - 9.00-14.30",""),source);
+  assert.equal(missing.exceptions.find(e=>e.kind==="swim"&&e.from==="2027-01-02").unconfirmed,true);
+  assert.throws(()=>parsePirkkolaPool(current.replace("Aikajakso: 2.1.2027","Aikajakso: 31.12.2026"),source));
 });

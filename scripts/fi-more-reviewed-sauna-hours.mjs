@@ -73,8 +73,10 @@ export const winterSaunaReviews = [
     url: "https://www.rayskala.fi/palvelut/talviuinti-avantouinti/",
     proof: "0bb661b5e8c386838a14d8ed20bb850788f45cd8ea93796317cae7343cfc302c",
     prior: "3f76c9caad35e03407b193a2dd49578f4ccab1e52cc3b2903e788736d7a0a9cd",
+    additionalPrior: ["92afcf882fdb4310181e5575c9eee259bf15e41dcdfae003f256578ebecd9db8"],
+    changes: { "2026-12-31": "17-19/women+19-21/men" },
     through: "2027-03-31",
-    supplement: { url: "https://www.rayskala.fi/", proof: "0ab3ec426c3a1b664868dc80705b71dad2e0c516a0da830f37bc271e9c6ba7a9" },
+    supplement: { url: "https://www.rayskala.fi/", proof: "a5dc537681bccd8236b8fbe8a50af9bb3d1b47de714b9bf060880ebd64dd9235" },
     sessions: [
       { label: "Iso sauna", times: "- - - - 17-19/women+19-21/men 17-19/women+19-21/men -",
         notes: ["Löylyhuoneessa ei käytetä uima-asua. Tarkista vuorojen muutokset Räyskälän etusivulta."] },
@@ -89,7 +91,7 @@ export const winterSaunaReviews = [
     proof: "0bb661b5e8c386838a14d8ed20bb850788f45cd8ea93796317cae7343cfc302c",
     prior: "cd95e184ae427048593c4d88562d97bac1f6824374269ee45fee85695cf5d8f2",
     through: "2027-03-31",
-    supplement: { url: "https://www.rayskala.fi/", proof: "0ab3ec426c3a1b664868dc80705b71dad2e0c516a0da830f37bc271e9c6ba7a9" },
+    supplement: { url: "https://www.rayskala.fi/", proof: "a5dc537681bccd8236b8fbe8a50af9bb3d1b47de714b9bf060880ebd64dd9235" },
     sessions: [
       { label: "Avantouintisauna", times: "17-21 - 17-21 - - - -",
         notes: ["Sekasauna, uimapuku pakollinen. Poistu klo 21 mennessä.",

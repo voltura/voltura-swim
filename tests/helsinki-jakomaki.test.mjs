@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
-import { jakomakiId, jakomakiUrl } from "../scripts/helsinki-jakomaki-pool-hours.mjs";
+import { jakomakiId, jakomakiUrl, parseJakomakiPool } from "../scripts/helsinki-jakomaki-pool-hours.mjs";
 import { plannedSwimWindows } from "../src/availability.ts";
 
 const html = `<h3>Jakomäen uimahalli</h3>
@@ -70,4 +70,16 @@ test("Jakomäki retains the last verified schedule when booked-session rules cha
   const changed = html.replace('17.45-19.30 Varattu "uimaseurat"', '17.15-19.30 Varattu "uimaseurat"');
   const result = await refresh(prior, changed, new Date("2026-12-11T21:15:40Z"));
   assert.deepEqual(result.facilities[0].sections[0], prior.facilities[0].sections[0]);
+});
+
+test("Jakomäki accepts an elapsed festive row being removed but not a future closure", () => {
+  const current = html.replace(/Jouluaaton aatto: 23\.12\.2026 suljettu\nJouluaatto: 24\.12\.2026 suljettu\nJoulupäivä: 25\.12\.2026 suljettu\nTapaninpäivä \(toinen joulupäivä\): 26\.12\.2026 suljettu\n/u,"");
+  const source = {url:jakomakiUrl,checkedAt:"2026-12-31T08:30:00Z"};
+  const result = parseJakomakiPool(current,source);
+  const swim = date => result.exceptions.find(e => e.kind === "swim" && e.from === date);
+  assert.deepEqual(swim("2026-12-31").intervals,[]);
+  assert.deepEqual(swim("2027-01-06").intervals,[{start:840,end:1200}]);
+  assert.equal(swim("2026-12-24").unconfirmed,true);
+  assert.throws(() => parseJakomakiPool(current.replace("Uudenvuodenpäivä: 1.1.2027 suljettu",""),source));
+  assert.throws(() => parseJakomakiPool(current.replace("<p>Syys-","<p hidden>Syys-"),source));
 });

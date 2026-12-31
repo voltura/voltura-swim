@@ -1,4 +1,4 @@
-import { load } from "cheerio";
+import { visibleServiceMap, normalizeServiceMap as normalize } from "./helsinki-service-map-dates.mjs";
 
 export const pirkkolaId = "fi-pirkkolan-uimahalli";
 export const pirkkolaUrl = "https://palvelukartta.hel.fi/fi/unit/40774";
@@ -8,18 +8,17 @@ const header = "Talvikauden sisäänpääsyajat: 31.8.2026 - 30.5.2027";
 const weekLines = ["– ma, ke-pe 7.00-20.00", "– ti 7.00-17.30", "– la-su 9.00-16.30"];
 const unverifiedSpecialDates = [
   "2026-12-06", "2026-12-12", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31",
-  "2027-01-01", "2027-01-05", "2027-01-06", "2027-03-26", "2027-03-27", "2027-03-28", "2027-03-29",
+  "2027-01-01", "2027-01-02", "2027-01-03", "2027-01-04", "2027-01-05", "2027-01-06", "2027-03-26", "2027-03-27", "2027-03-28", "2027-03-29",
   "2027-04-30", "2027-05-01", "2027-05-06", "2027-05-16",
 ];
-const normalize = value => value.replace(/\s+/gu, " ").trim();
 
 export function parsePirkkolaPool(html, source) {
-  const $ = load(html);
+  const $ = visibleServiceMap(html);
   const localDay = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Helsinki" }).format(new Date(source.checkedAt));
   const title = $("h3").filter((_, node) => normalize($(node).text()) === "Pirkkolan liikuntapuisto / Uimahalli");
   const paragraphs = $("p").toArray().map(node => $(node).text());
   const candidates = paragraphs.filter(value => normalize(value).startsWith("Talvikauden sisäänpääsyajat:"));
-  if (localDay < from || localDay > to || title.length !== 1 || candidates.length !== 1 ||
+  if (source.url !== pirkkolaUrl || localDay < from || localDay > to || title.length !== 1 || candidates.length !== 1 ||
       !paragraphs.some(value => normalize(value) === "Uinti- ja harjoitteluaikaa on 30 minuuttia sisäänpääsyn loppumisesta.")) {
     throw new Error("Pirkkola timetable or swim cutoff requires review");
   }
@@ -30,7 +29,7 @@ export function parsePirkkolaPool(html, source) {
   const dated = new Map(unverifiedSpecialDates.map(day => [day, null]));
   const explicit = new Set();
   for (const line of lines.slice(4)) {
-    const match = /^(?:Uimakilpailut|Itsenäisyyspäivä|Jouluaaton aatto|Jouluaatto|Joulupäivä|Tapaninpäivä \(toinen joulupäivä\)|Uudenvuodenaatto|Uudenvuodenpäivä|Loppiainen|Pitkäperjantai|Pääsiäispäivä|Toinen pääsiäispäivä|Vappu|Helatorstai|Helluntai): (\d{1,2})\.(\d{1,2})\.(20\d\d) (suljettu|- (\d{1,2})\.([0-5]\d)-(\d{1,2})\.([0-5]\d))$/u.exec(line);
+    const match = /^(?:Aikajakso|Uimakilpailut|Itsenäisyyspäivä|Jouluaaton aatto|Jouluaatto|Joulupäivä|Tapaninpäivä \(toinen joulupäivä\)|Uudenvuodenaatto|Uudenvuodenpäivä|Loppiainen|Pitkäperjantai|Pääsiäispäivä|Toinen pääsiäispäivä|Vappu|Helatorstai|Helluntai): (\d{1,2})\.(\d{1,2})\.(20\d\d) (suljettu|- (\d{1,2})\.([0-5]\d)-(\d{1,2})\.([0-5]\d))$/u.exec(line);
     if (!match) throw new Error("Pirkkola date exception requires review");
     const [, d, m, year, status, sh, sm, eh, em] = match;
     const day = [year, m.padStart(2, "0"), d.padStart(2, "0")].join("-");

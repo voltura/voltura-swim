@@ -1996,3 +1996,13 @@ test("Sportium emergency closure is confined to the dated Wednesday row", () => 
     extra.replace(wednesday,"onsdag 30. december 05.30-08.00: stillesvømning & wellness"));
   assert.equal(historical.exceptions.find(e => e.from==="2026-12-30").intervals.length,2);
 });
+
+test("Räyskälä New Year's Eve is a named gender-specific extra shift, not mixed sauna", () => {
+  const large = saunaSession("fi-iso-sauna-loppi").result;
+  const winter = saunaSession("fi-rayskalan-avantouintisauna-loppi").result;
+  assert.deepEqual(large.exceptions.find(row => row.from === "2026-12-31").intervals,
+    [{start:1020,end:1140,restricted:true,note:"Naisten vuoro"},
+      {start:1140,end:1260,restricted:true,note:"Miesten vuoro"}]);
+  assert.ok(!winter.exceptions.some(row => row.from === "2026-12-31" && row.intervals?.length));
+  assert.ok(large.exceptions.some(row => row.from === "2027-01-01" && row.unconfirmed));
+});
