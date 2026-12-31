@@ -2652,3 +2652,20 @@ test("Bullsjön replaces the unavailable campsite domain without attributing ano
   const changed = await collect(footer.replace("Bullsjövägen 1", "Annan camping"), [verified]);
   assert.equal(changed.sections[0].contact?.email, undefined);
 });
+
+test("KlosterSPA's newly published NYE sell-out and distinct 2027 summer/autumn programmes remain scoped",()=>{
+  const updated=klosterWinter.replace("<p>Tisdag till torsdag 11.00 till 19.00</p>",
+    "<p>Torsdag 31 december, nyårsafton, har vi öppet 10.00 till 00.00. Dagen är fullbokad, och kvar att boka är midnattsspat 19.00 till 00.00.</p><p>Tisdag till torsdag 11.00 till 19.00</p>")
+    .replace("<p>1 juni till 5 oktober</p><p>Alla dagar 14.00 till 19.00</p>","<p>1 juni till 29 augusti</p><p>Alla dagar 14.00 till 19.00</p>"+
+      "<p>30 augusti till 23 september</p><p>Måndag till torsdag 14.00 till 19.00</p><p>Fredag till söndag 10.00 till 19.00</p>"+
+      "<p>Från 24 september</p><p>Måndag 14.00 till 18.00 (ingen lunchservering)</p><p>Tisdag till torsdag 11.00 till 18.00</p>"+
+      "<p>Fredag 11.00 till 22.00</p><p>Lördag 09.00 till 22.00</p><p>Söndag 10.00 till 17.00</p>")
+    .replace("<p>Vill du hellre komma spontant","<p>Kommer ni som konferens eller med ett eget sällskap har vi öppet för er också efter ordinarie stängning. Konferensgäster har vanligtvis spat kl. 17.30 till 19.00, och det är alltid tiden i er bokning som gäller.</p><p>Har du bokat ett paket står din spatid i bekräftelsen. Vi rekommenderar alltid att du bokar din plats i förväg, eftersom tiden du önskar kan bli fullbokad. Vill du hellre komma spontant");
+  const section=parse(kloster,updated,{today:"2026-12-31"});
+  const nyt=on(section,"2026-12-31");assert.equal(nyt[0].ticketSalesClosed,true);
+  assert.deepEqual([nyt[1].start,nyt[1].end,nyt[1].restricted,nyt[1].publicBookable],[1140,1440,true,true]);
+  assert.deepEqual(section.hours.map(g=>[g.validFrom,g.validTo]),[["2026-12-28","2026-12-31"],["2027-01-01","2027-05-31"],["2027-06-01","2027-08-29"],["2027-08-30","2027-09-23"],["2027-09-24","2027-12-31"]]);
+  assert.deepEqual(spans(section,"2027-09-03",3),[[600,1140]]);
+  assert.deepEqual(spans(section,"2027-09-24",4),[[660,1320]]);
+  assert.throws(()=>parse(kloster,updated.replace("23 september","24 september"),{today:"2026-12-31"}),/Unrecognized KlosterSPA/u);
+});

@@ -69,25 +69,51 @@ function kloster($, venue, source, today) {
   const region = visible($, venue.spaDayHours.selector);
   const rows = lines($, region);
   if (!rows.some(line => line.includes("31 maj 2027"))) return;
+  const revised = rows[11] === "Torsdag 31 december, nyårsafton, har vi öppet 10.00 till 00.00. Dagen är fullbokad, och kvar att boka är midnattsspat 19.00 till 00.00.";
+  const old = rows[12] === "1 juni till 5 oktober" && rows[14] === "Konferenser och bokade sällskap";
   if (!current($, source.url) || region.length !== 1 || !one($, "main h1", "Spa i Vadstena vid Vättern") ||
       rows[0] !== "Öppettider" || rows[1] !== "Från 1 januari till 31 maj 2027" ||
-      rows[9] !== "Till och med 31 december 2026" || rows[12] !== "1 juni till 5 oktober" ||
-      rows[14] !== "Konferenser och bokade sällskap" || today > "2027-10-05") {
+      rows[9] !== "Till och med 31 december 2026" ||
+      (revised ? rows.length !== 27 || rows[13] !== "1 juni till 29 augusti" ||
+        rows[15] !== "30 augusti till 23 september" || rows[18] !== "Från 24 september" ||
+        rows[24] !== "Konferenser och bokade sällskap" ||
+        rows[25] !== "Kommer ni som konferens eller med ett eget sällskap har vi öppet för er också efter ordinarie stängning. Konferensgäster har vanligtvis spat kl. 17.30 till 19.00, och det är alltid tiden i er bokning som gäller." ||
+        rows[26] !== "Har du bokat ett paket står din spatid i bekräftelsen. Vi rekommenderar alltid att du bokar din plats i förväg, eftersom tiden du önskar kan bli fullbokad. Vill du hellre komma spontant erbjuder vi alltid drop-in samma dag, i mån av plats." : !old) ||
+      today > (revised ? "2027-12-31" : "2027-10-05")) {
     throw Error("Unrecognized KlosterSPA season");
   }
   const spec = venue.groups[0];
   const season = (validFrom, validTo, week) => ({ ...makeGroup(spec, week, source), validFrom, validTo });
-  const holiday = span(rows[11], "Tisdag till torsdag ");
+  const holiday = span(rows[revised ? 12 : 11], "Tisdag till torsdag ");
   const midweek = span(rows[3], "Tisdag till torsdag ");
   const december = season("2026-12-28", "2026-12-31", [span(rows[10], "Måndag 28 december har vi öppet ", "."),
     holiday, holiday, holiday, null, null, null]);
   const spring = season("2027-01-01", "2027-05-31", [span(rows[2], "Måndag ", " (ingen lunchservering)"),
     midweek, midweek, midweek, span(rows[4], "Fredag "), span(rows[5], "Lördag "), span(rows[6], "Söndag ")]);
-  const summer = season("2027-06-01", "2027-10-05", Array(7).fill(span(rows[13], "Alla dagar ")));
+  const summer = season("2027-06-01", revised ? "2027-08-29" : "2027-10-05", Array(7).fill(span(rows[revised ? 14 : 13], "Alla dagar ")));
   const exceptions = [];
+  if (revised) {
+    // At the time of this operator edition only the separately booked
+    // midnight spa remains. Never advertise the full daytime entry.
+    addOverride(exceptions, december, "2026-12-31", [
+      { start: 600, end: 1140, restricted: true, ticketSalesClosed: true, note: "Dagen är fullbokad." },
+      { start: 1140, end: 1440, restricted: true, publicBookable: true, note: "Midnattsspa. Förboka och kontrollera lediga platser." },
+    ]);
+  }
   addOverride(exceptions, spring, "2027-01-02", span(rows[7], "Lördag 2 januari har vi öppet ", "."));
   addOverride(exceptions, spring, "2027-01-04", span(rows[8], "Måndag 4 januari har vi öppet ", "."));
-  return { hours: [december, spring, summer].filter(group => group.validTo >= today), datedOnly: true,
+  const editions = [december, spring, summer];
+  if (revised) {
+    editions.push(season("2027-08-30", "2027-09-23", [
+      ...Array(4).fill(span(rows[16], "Måndag till torsdag ")), ...Array(3).fill(span(rows[17], "Fredag till söndag ")),
+    ]));
+    const fallMidweek = span(rows[20], "Tisdag till torsdag ");
+    editions.push(season("2027-09-24", "2027-12-31", [
+      span(rows[19], "Måndag ", " (ingen lunchservering)"), fallMidweek, fallMidweek, fallMidweek,
+      span(rows[21], "Fredag "), span(rows[22], "Lördag "), span(rows[23], "Söndag "),
+    ]));
+  }
+  return { hours: editions.filter(group => group.validTo >= today), datedOnly: true,
     exceptions: exceptions.filter(item => item.to >= today),
     reservationOnly: !rows.some(line => line.includes("erbjuder vi alltid drop-in samma dag, i mån av plats")) };
 }
