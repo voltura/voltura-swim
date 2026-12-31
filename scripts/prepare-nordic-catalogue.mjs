@@ -35,7 +35,7 @@ import { validateMarketCatalogue } from "./market-catalogue.mjs";
 import { godby, godbyExceptions, parseGodby } from "./godby-pool.mjs";
 import { mariebad, mariebadExceptions, parseMariebad, updateMariebadLinks } from "./mariebad.mjs";
 import { parseOsloPool } from "./oslo-pool.mjs";
-import { kaiPoolId, kaiStatusUrl, kaiWellnessBookingVerified, oebroSpaUrl, parseCopenhagenPool, parseKaiPool, parseOebroSpa } from "./copenhagen-pool.mjs";
+import { kaiPoolId, kaiStatusUrl, kaiWellnessBookingVerified, oebroSpaUrl, oerestadConfirmedWeekExceptions, parseCopenhagenPool, parseKaiPool, parseOebroSpa } from "./copenhagen-pool.mjs";
 import { parseOdensePool } from "./odense-pool.mjs";
 import { frederiksbergHoursUrl, frederiksbergHolidayUrl, frederiksbergThrough, parseFrederiksbergBadene } from "./frederiksberg-badene-hours.mjs";
 import { parseAarhusPool, parseBergenPool, parseStavangerPool } from "./nordic-public-hours.mjs";
@@ -1009,7 +1009,9 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       } else if (copenhagen || odense) {
         const html = await sharedDownload(url);
         const hours = (copenhagen ? parseCopenhagenPool : parseOdensePool)(html, source);
-        Object.assign(section, { hours, sources: { ...section.sources, hours: source } });
+        const exceptions = facility.id === "dk-oerestad-svoemmehal"
+          ? oerestadConfirmedWeekExceptions(section, hours) : section.exceptions;
+        Object.assign(section, { hours, exceptions, sources: { ...section.sources, hours: source } });
         const { spa } = route;
         if (spa) {
           const spaSource = { url: oebroSpaUrl, checkedAt };

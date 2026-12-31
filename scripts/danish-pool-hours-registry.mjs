@@ -35,9 +35,8 @@ import { lyngbyPool } from "./danish-gapfill-round5-pool-hours.mjs";
 // wrong hours.
 //
 // NOT wired:
-// - dk-oerestad-svoemmehal (Ørestad): date-gated — the parser throws
-//   until the 14 Dec 2026 public opening by design. Re-wire on/after
-//   14 Dec 2026.
+// - dk-oerestad-svoemmehal (Ørestad): uses the municipal current-week
+//   Copenhagen route from 31 Dec 2026, not the pre-opening English table.
 // - dk-soro-svoemmehal (Sorø): PROVISIONAL id, no catalogue entry exists
 //   yet — the gapfill module itself says it must not be wired until the
 //   venue is added. Do not invent a catalogue entry.

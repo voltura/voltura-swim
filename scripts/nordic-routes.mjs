@@ -35,10 +35,10 @@ import { vesihiisiRoute } from "./rovaniemi-vesihiisi-pool-hours.mjs";
 import { finnishSaunaRoute } from "./fi-winter-sauna-renewals.mjs";
 import { savoyId, savoyPoolUrl, savoyStatusUrl } from "./aland-savoy-status.mjs";
 
-// KAI has pool-specific exceptions. Ørestad and the outdoor pools have separate formats.
+// KAI has pool-specific exceptions; outdoor pools have separate formats. Ørestad uses its current municipal week.
 const copenhagenPools = new Set([
   "dk-bellahoej-svoemmestadion", "dk-emdrup-bad", "dk-frankrigsgade", "dk-hilleroedgade",
-  "dk-sundby-bad", "dk-valby", "dk-vesterbro", "dk-oebro-hallen", "dk-tingbjerg",
+  "dk-sundby-bad", "dk-valby", "dk-vesterbro", "dk-oebro-hallen", "dk-tingbjerg", "dk-oerestad-svoemmehal",
 ]);
 
 // This function resolves identities only. Both dry planning and real collection
@@ -59,7 +59,13 @@ export function nordicRoute(market, facility, now, frederiksbergInScope) {
   const oslo = market === "no" && /^https:\/\/www\.oslo\.kommune\.no\/natur-kultur-og-fritid\/svommehaller-i-oslo\/[a-z0-9-]+\/$/u.test(section.website);
   const kai = market === "dk" && facility.id === kaiPoolId;
   const copenhagen = market === "dk" && copenhagenPools.has(facility.id)
-    && /^https:\/\/svoemkbh\.kk\.dk\/(?:swimming-facilities\/swimming-centres|svoemmeanlaeg\/svoemmehaller)\/[a-z-]+$/u.test(section.website);
+    && /^https:\/\/svoemkbh\.kk\.dk\/(?:swimming-facilities\/swimming-centres|svoemmeanlaeg\/svoemmehaller)\/[a-z-]+$/u.test(section.website)
+    && (facility.id !== "dk-oerestad-svoemmehal" || (
+      now >= new Date("2026-12-30T23:00:00Z") &&
+      facility.name === "Ørestad Svømmehal" && facility.operator === "Københavns Kommune" &&
+      facility.municipalityCode === "101" && facility.sections.length === 1 &&
+      section.id === facility.id && section.name === facility.name && section.environment === "indoor" &&
+      section.website === "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/oerestad-svoemmehal"));
   const odense = market === "dk" && facility.municipalityCode === "461"
     && /^https:\/\/odense-idraetspark\.dk\/aabningstider-og-info\/svoemmehallen-(?:bolbro|hoejme|klosterbakken|universitetet)$/u.test(section.website);
   const savoy = market === "ax" && facility.id === savoyId && section.website === savoyPoolUrl;

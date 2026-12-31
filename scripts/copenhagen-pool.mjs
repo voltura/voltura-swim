@@ -7,11 +7,24 @@ const asMinutes = (hour, minute) => Number(hour) * 60 + Number(minute);
 
 export function parseCopenhagenPool(html, source) {
   const $ = load(html);
+  const oerestadUrl = "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/oerestad-svoemmehal";
+  const oerestad = source.url === oerestadUrl;
+  if (oerestad && ($("link[rel=canonical]").attr("href") !== oerestadUrl ||
+      $("title").text().trim() !== "Ørestad Svømmehal | SvømKBH" ||
+      $("main h1").text().trim() !== "Ørestad Svømmehal" || $("meta[http-equiv=refresh i]").length)) {
+    throw new Error("Ørestad week identity changed");
+  }
   const tables = $("main table").filter((_, table) => {
     const header = $(table).find("tr").first().find("th").last();
     return header.text().trim() === "Åbningstider";
   });
   if (tables.length !== 1) throw new Error("Expected one regular Copenhagen opening-hours table");
+  if (oerestad && tables.find("*").addBack().toArray().some(node =>
+      $(node).closest("[hidden],[inert],[aria-hidden=true i],s,del,strike,template").length ||
+      $(node).parents().addBack().filter("[style]").toArray().some(el =>
+        /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\b/iu.test($(el).attr("style"))))) {
+    throw new Error("Ørestad opening-hours table is hidden");
+  }
   const week = Array(7).fill(null);
   for (const row of tables.find("tr").toArray().slice(1)) {
     const cells = $(row).find("th, td").toArray();
@@ -49,7 +62,19 @@ export function parseCopenhagenPool(html, source) {
   const today = localDate.format(new Date(source.checkedAt));
   const validFrom = addDays(today, -weekday(today));
   const validTo = addDays(validFrom, 6);
-  return [{ label: "Offentlig svømning", kind: "swim", week, validFrom, validTo, notes: [], source }];
+  return [{ label: "Offentlig svømning", kind: "swim", week, validFrom, validTo, source,
+    ...(oerestad && { facilityOnly: true }),
+    notes: oerestad ? ["Kommunens offentliggjorte åbningstider. Særskilt sluttid i vandet og ledige baner er ikke oplyst i ugeplanen."] : [] }];
+}
+
+// Before opening, five dated holiday rows were explicitly unknown. Replace
+// only the same unconfirmed swim-day records that this selected week proves.
+export function oerestadConfirmedWeekExceptions(section, hours) {
+  const unknownDates = new Set(["2026-12-24","2026-12-25","2026-12-26","2026-12-31","2027-01-01"]);
+  const group = hours[0];
+  return section.exceptions.filter(row => !(row.unconfirmed === true && row.kind === "swim" &&
+    !row.label && row.from === row.to && unknownDates.has(row.from) &&
+    group.validFrom <= row.from && row.from <= group.validTo));
 }
 
 export const kaiPoolId = "dk-kai-vandkulturhuset-papiroeen";
