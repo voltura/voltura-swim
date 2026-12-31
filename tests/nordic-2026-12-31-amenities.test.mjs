@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { nordicReviewedArticles, applyNordicReviewedArticle } from "../scripts/nordic-reviewed-articles.mjs";
+import { danishFederationPoolReviews } from "../scripts/danish-federation-pool-reviews.mjs";
 import { applyNordicVisitorReview } from "../scripts/nordic-reviewed-visitor-facts.mjs";
 const time="2026-12-31T01:05:00Z";
 const seed=market=>JSON.parse(readFileSync(new URL("../public/pilots/"+market+"/catalog.v1.json",import.meta.url),"utf8"));
@@ -118,4 +119,27 @@ test("Nibe federation popup proves 25 metres and six physical lanes, not timed a
   }
   const different=structuredClone(f);different.sections[0].address="Skovbrynet 35, 9240 Nibe";
   assert.equal(nordicReviewedArticles("dk",different,t,true).some(p=>p.url===url),false);
+});
+
+test("seven additional federation records provide physical lane counts, separate from venue hours",()=>{
+  const t="2026-12-31T02:16:00Z";
+  for(const rule of danishFederationPoolReviews.filter(r=>r.sectionId!=="dk-nibe-svoemmebad")){
+    const f=current("dk",rule.sectionId),s=f.sections[0],before=structuredClone(s);
+    const page=nordicReviewedArticles("dk",f,t,true).find(p=>p.url===rule.url);
+    assert.ok(page,rule.sectionId);
+    applyNordicVisitorReview("dk",f,s,{facility:structuredClone(f),section:before},t);
+    assert.deepEqual(s.pools,[{name:"25 m bassin",kind:"lap",length:25,lanes:rule.pools[0].lanes,lanesSource:{url:rule.url,checkedAt:rule.checkedAt}}]);
+    for(const key of ["hours","exceptions","holidays","admission"])assert.deepEqual(s[key],before[key],rule.sectionId);
+    const html=fixture("danish-federation-"+new URL(rule.url).searchParams.get("id")+"-2026-12-31");
+    applyNordicReviewedArticle(page,s,html,t);
+    assert.deepEqual(s.sources.poolMeasurements,{url:rule.url,checkedAt:t});
+    const retained=structuredClone(s);
+    assert.throws(()=>applyNordicReviewedArticle(page,s,html.replace("Offentlig åbning: Ja","Offentlig åbning: Nej"),t));
+    assert.deepEqual(s,retained);
+    const conflicting=structuredClone(before);
+    conflicting.pools=[{name:"25 m bassin",kind:"lap",length:25,lanes:8}];
+    const other=structuredClone(f);other.sections[0]=conflicting;
+    applyNordicVisitorReview("dk",other,conflicting,{facility:structuredClone(other),section:structuredClone(conflicting)},t);
+    assert.equal(conflicting.pools[0].lanes,8);
+  }
 });

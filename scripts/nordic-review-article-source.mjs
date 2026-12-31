@@ -1,5 +1,6 @@
 import { laugarasFaq, laugarasFaqFingerprint } from "./laugaras-faq.mjs";
 import { load } from "cheerio";
+import { isReviewedDanishFederationPopup } from "./danish-federation-pool-reviews.mjs";
 import { hasReviewedPanels, includeReviewedPanels } from "./nordic-reviewed-panels.mjs";
 import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
 
@@ -31,7 +32,7 @@ export function normalizeFredrikstadTitles($, url) {
 // These operator templates keep their title, visible content or public FAQ
 // outside the usual article. Scope each exception to its documented structure.
 export function reviewedArticleFingerprint(html, url) {
-  if (url === "https://svomning.dk/haller/haller_info.php?id=196") {
+  if (isReviewedDanishFederationPopup(url)) {
     // The federation publishes a titleless venue-specific map popup.
     // Its complete visible name, address, dimensions and access wording
     // are pinned; the exception must not apply to other directory IDs.
