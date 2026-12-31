@@ -42678,6 +42678,534 @@
           }
         }
       ]
+    },
+    {
+      "id": "no-hatlestrand-svommehall",
+      "name": "Hatlestrand symjehall",
+      "municipality": "Kvinnherad",
+      "municipalityCode": "4617",
+      "operator": "Kvinnherad kommune",
+      "directory": "https://www.kvinnherad.kommune.no/tenester/kultur-og-fritid/symjehallar-og-offentleg-bading/symjehallar",
+      "sections": [
+        {
+          "id": "no-hatlestrand-svommehall",
+          "name": "Hatlestrand symjehall",
+          "website": "https://www.kvinnherad.kommune.no/tenester/kultur-og-fritid/symjehallar-og-offentleg-bading/symjehallar",
+          "environment": "indoor",
+          "address": "Tongavegen 20, 5635 Hatlestrand",
+          "location": [
+            60.05827286866517,
+            5.917926325373733
+          ],
+          "hours": [
+            {
+              "source": {
+                "url": "https://www.kvinnherad.kommune.no/tenester/kultur-og-fritid/symjehallar-og-offentleg-bading/symjehallar",
+                "checkedAt": "2026-12-31T14:24:05.554Z"
+              },
+              "validFrom": "2026-12-30",
+              "validTo": "2027-01-31",
+              "kind": "swim",
+              "label": "Publikumsbading",
+              "week": [
+                [],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1080,
+                    "note": "Familiebading",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1080,
+                    "end": 1140,
+                    "note": "Familiebading",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1200,
+                    "note": "Over 12 år",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1200,
+                    "end": 1260,
+                    "note": "Over 12 år",
+                    "restricted": true
+                  }
+                ],
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "facilityOnly": true,
+              "notes": [
+                "Påmelding tysdag kl. 15–16 med SMS til kommunen sitt oppgitte nummer. Ei badestund varer 45 minutt; dei oppgitte timane er øktvindauge, ikkje stadfesta opp-av-vatnet-tider. Opning i skuleferiar og på heilagdagar krev særskild kunngjering."
+              ]
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2026-12-30",
+              "to": "2027-01-01",
+              "intervals": [],
+              "kind": "swim"
+            },
+            {
+              "from": "2027-01-02",
+              "to": "2027-01-03",
+              "unconfirmed": true,
+              "kind": "swim"
+            }
+          ],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": null
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            },
+            "accessible": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [
+            {
+              "title": "Påmelding med SMS – sjå kommunens informasjon",
+              "url": "https://www.kvinnherad.kommune.no/tenester/kultur-og-fritid/symjehallar-og-offentleg-bading/symjehallar"
+            }
+          ],
+          "reservationOnly": true,
+          "nonPublicAccess": "bookingRequired",
+          "sources": {
+            "facts": {
+              "url": "https://www.kvinnherad.kommune.no/tenester/kultur-og-fritid/symjehallar-og-offentleg-bading/symjehallar",
+              "checkedAt": "2026-12-31T14:24:05.554Z"
+            },
+            "directory": {
+              "url": "https://www.kvinnherad.kommune.no/tenester/barnehage-og-skule/grunnskule/kommunale-skular/hatlestrand-barne--og-ungdomsskule",
+              "checkedAt": "2026-12-31T14:20:16.561Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Tongavegen%2020&kommunenummer=4617&treffPerSide=10",
+              "checkedAt": "2026-12-31T14:20:34.056Z"
+            },
+            "hours": {
+              "url": "https://www.kvinnherad.kommune.no/tenester/kultur-og-fritid/symjehallar-og-offentleg-bading/symjehallar",
+              "checkedAt": "2026-12-31T14:24:05.554Z"
+            },
+            "visit": {
+              "url": "https://www.kvinnherad.kommune.no/tenester/kultur-og-fritid/symjehallar-og-offentleg-bading/symjehallar",
+              "checkedAt": "2026-12-31T14:24:05.554Z"
+            },
+            "booking": {
+              "url": "https://www.kvinnherad.kommune.no/tenester/kultur-og-fritid/symjehallar-og-offentleg-bading/symjehallar",
+              "checkedAt": "2026-12-31T14:24:05.554Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Påmelding tysdag kl. 15–16 med SMS til kommunen sitt oppgitte nummer. Ei badestund varer 45 minutt; dei oppgitte timane er øktvindauge, ikkje stadfesta opp-av-vatnet-tider. Opning i skuleferiar og på heilagdagar krev særskild kunngjering.",
+              "Kommunen oppgir sesong 1. september 2026 til 1. mai 2027. Påmelding tysdag kl. 15–16 med SMS til 48 25 41 64."
+            ],
+            "links": [
+              {
+                "title": "Kommunale opningstider, påmelding og prislenkjer",
+                "url": "https://www.kvinnherad.kommune.no/tenester/kultur-og-fritid/symjehallar-og-offentleg-bading/symjehallar"
+              },
+              {
+                "title": "Kommunal adresse for bassenganlegget ved skulen",
+                "url": "https://www.kvinnherad.kommune.no/tenester/barnehage-og-skule/grunnskule/kommunale-skular/hatlestrand-barne--og-ungdomsskule"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "no-rosendal-svommehall",
+      "name": "Rosendal symjehall",
+      "municipality": "Kvinnherad",
+      "municipalityCode": "4617",
+      "operator": "Kvinnherad kommune",
+      "directory": "https://www.kvinnherad.kommune.no/tenester/kultur-og-fritid/symjehallar-og-offentleg-bading/symjehallar",
+      "sections": [
+        {
+          "id": "no-rosendal-svommehall",
+          "name": "Rosendal symjehall",
+          "website": "https://www.kvinnherad.kommune.no/tenester/kultur-og-fritid/symjehallar-og-offentleg-bading/symjehallar",
+          "environment": "indoor",
+          "address": "Øyro 20, 5470 Rosendal",
+          "location": [
+            59.98321689756353,
+            6.009012382413539
+          ],
+          "hours": [
+            {
+              "source": {
+                "url": "https://www.kvinnherad.kommune.no/tenester/kultur-og-fritid/symjehallar-og-offentleg-bading/symjehallar",
+                "checkedAt": "2026-12-31T14:24:05.554Z"
+              },
+              "validFrom": "2026-12-30",
+              "validTo": "2027-01-31",
+              "kind": "swim",
+              "label": "Publikumsbading",
+              "week": [
+                [],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1080,
+                    "note": "Familie med born opp til 12 år",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1080,
+                    "end": 1140,
+                    "note": "Familie med born under 16 år",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1200,
+                    "note": "Over 16 år",
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 1080,
+                    "end": 1140,
+                    "note": "Familie med born opp til 12 år",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1200
+                  },
+                  {
+                    "start": 1200,
+                    "end": 1260,
+                    "note": "Over 16 år",
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 1080,
+                    "end": 1140,
+                    "note": "Familie med born opp til 12 år",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1200
+                  },
+                  {
+                    "start": 1200,
+                    "end": 1260,
+                    "note": "Kvinner over 16 år",
+                    "restricted": true
+                  }
+                ],
+                [],
+                [],
+                []
+              ],
+              "facilityOnly": true,
+              "notes": [
+                "Born under 12 år må ha vaksen tilsynsperson; born som ikkje kan symje må ha ein vaksen i vatnet. Kvar badetime varer 45 minutt; dei oppgitte timane er øktvindauge, ikkje stadfesta opp-av-vatnet-tider. Opning i skuleferiar og på heilagdagar krev særskild kunngjering."
+              ]
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2026-12-30",
+              "to": "2027-01-01",
+              "intervals": [],
+              "kind": "swim"
+            },
+            {
+              "from": "2027-01-02",
+              "to": "2027-01-03",
+              "unconfirmed": true,
+              "kind": "swim"
+            }
+          ],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": null
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            },
+            "accessible": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://www.kvinnherad.kommune.no/tenester/kultur-og-fritid/symjehallar-og-offentleg-bading/symjehallar",
+              "checkedAt": "2026-12-31T14:24:05.554Z"
+            },
+            "directory": {
+              "url": "https://www.kvinnherad.kommune.no/tenester/barnehage-og-skule/grunnskule/kommunale-skular/rosendal-ungdomsskule",
+              "checkedAt": "2026-12-31T14:20:16.809Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=%C3%98yro%2020&kommunenummer=4617&treffPerSide=10",
+              "checkedAt": "2026-12-31T14:20:34.149Z"
+            },
+            "hours": {
+              "url": "https://www.kvinnherad.kommune.no/tenester/kultur-og-fritid/symjehallar-og-offentleg-bading/symjehallar",
+              "checkedAt": "2026-12-31T14:24:05.554Z"
+            },
+            "visit": {
+              "url": "https://www.kvinnherad.kommune.no/tenester/kultur-og-fritid/symjehallar-og-offentleg-bading/symjehallar",
+              "checkedAt": "2026-12-31T14:24:05.554Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Born under 12 år må ha vaksen tilsynsperson; born som ikkje kan symje må ha ein vaksen i vatnet. Kvar badetime varer 45 minutt; dei oppgitte timane er øktvindauge, ikkje stadfesta opp-av-vatnet-tider. Opning i skuleferiar og på heilagdagar krev særskild kunngjering.",
+              "Kommunen oppgir sesong 1. september 2026 til 30. april 2027."
+            ],
+            "links": [
+              {
+                "title": "Kommunale opningstider, påmelding og prislenkjer",
+                "url": "https://www.kvinnherad.kommune.no/tenester/kultur-og-fritid/symjehallar-og-offentleg-bading/symjehallar"
+              },
+              {
+                "title": "Kommunal adresse for bassenganlegget ved skulen",
+                "url": "https://www.kvinnherad.kommune.no/tenester/barnehage-og-skule/grunnskule/kommunale-skular/rosendal-ungdomsskule"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "no-undarheim-svommehall",
+      "name": "Undarheim symjehall",
+      "municipality": "Kvinnherad",
+      "municipalityCode": "4617",
+      "operator": "Kvinnherad kommune",
+      "directory": "https://www.kvinnherad.kommune.no/tenester/kultur-og-fritid/symjehallar-og-offentleg-bading/symjehallar",
+      "sections": [
+        {
+          "id": "no-undarheim-svommehall",
+          "name": "Undarheim symjehall",
+          "website": "https://www.kvinnherad.kommune.no/tenester/kultur-og-fritid/symjehallar-og-offentleg-bading/symjehallar",
+          "environment": "indoor",
+          "address": "Røsslandsvegen 5, 5460 Husnes",
+          "location": [
+            59.85361828257312,
+            5.7472190016578475
+          ],
+          "hours": [
+            {
+              "source": {
+                "url": "https://www.kvinnherad.kommune.no/tenester/kultur-og-fritid/symjehallar-og-offentleg-bading/symjehallar",
+                "checkedAt": "2026-12-31T14:24:05.554Z"
+              },
+              "validFrom": "2026-12-30",
+              "validTo": "2027-01-31",
+              "kind": "swim",
+              "label": "Publikumsbading",
+              "week": [
+                [],
+                [
+                  {
+                    "start": 1140,
+                    "end": 1260,
+                    "note": "Over 16 år",
+                    "restricted": true
+                  }
+                ],
+                [],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1080,
+                    "note": "Familiebad",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1080,
+                    "end": 1140,
+                    "note": "Familiebad",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1260,
+                    "note": "Over 16 år",
+                    "restricted": true
+                  }
+                ],
+                [],
+                [
+                  {
+                    "start": 630,
+                    "end": 690,
+                    "note": "Familiebad",
+                    "restricted": true
+                  },
+                  {
+                    "start": 690,
+                    "end": 750,
+                    "note": "Familiebad",
+                    "restricted": true
+                  },
+                  {
+                    "start": 750,
+                    "end": 810
+                  }
+                ],
+                [
+                  {
+                    "start": 840,
+                    "end": 1020
+                  }
+                ]
+              ],
+              "facilityOnly": true,
+              "notes": [
+                "Badstove for menn tysdag og damer torsdag; laurdag og sundag for menn i partalsveker og damer i oddetalsveker. Kvar badetime varer 45 minutt; dei oppgitte tidene er øktvindauge, ikkje stadfesta opp-av-vatnet-tider. Opning i skuleferiar og på heilagdagar krev særskild kunngjering."
+              ]
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2026-12-30",
+              "to": "2027-01-01",
+              "intervals": [],
+              "kind": "swim"
+            },
+            {
+              "from": "2027-01-02",
+              "to": "2027-01-03",
+              "unconfirmed": true,
+              "kind": "swim"
+            }
+          ],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.kvinnherad.kommune.no/tenester/kultur-og-fritid/symjehallar-og-offentleg-bading/symjehallar",
+                "checkedAt": "2026-12-31T14:24:05.554Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            },
+            "accessible": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://www.kvinnherad.kommune.no/tenester/kultur-og-fritid/symjehallar-og-offentleg-bading/symjehallar",
+              "checkedAt": "2026-12-31T14:24:05.554Z"
+            },
+            "directory": {
+              "url": "https://www.kvinnherad.kommune.no/tenester/vakt-og-beredskap/kommunal-beredskap",
+              "checkedAt": "2026-12-31T14:20:33.898Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=R%C3%B8sslandsvegen%205&kommunenummer=4617&treffPerSide=10",
+              "checkedAt": "2026-12-31T14:20:34.200Z"
+            },
+            "hours": {
+              "url": "https://www.kvinnherad.kommune.no/tenester/kultur-og-fritid/symjehallar-og-offentleg-bading/symjehallar",
+              "checkedAt": "2026-12-31T14:24:05.554Z"
+            },
+            "visit": {
+              "url": "https://www.kvinnherad.kommune.no/tenester/kultur-og-fritid/symjehallar-og-offentleg-bading/symjehallar",
+              "checkedAt": "2026-12-31T14:24:05.554Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Badstove for menn tysdag og damer torsdag; laurdag og sundag for menn i partalsveker og damer i oddetalsveker. Kvar badetime varer 45 minutt; dei oppgitte tidene er øktvindauge, ikkje stadfesta opp-av-vatnet-tider. Opning i skuleferiar og på heilagdagar krev særskild kunngjering.",
+              "Kommunen oppgir sesong 8. september 2026 til 30. mai 2027. Tysdag startar billettsal 18.50; torsdag familiebading billettsal 16.50 og 17.50."
+            ],
+            "links": [
+              {
+                "title": "Kommunale opningstider, påmelding og prislenkjer",
+                "url": "https://www.kvinnherad.kommune.no/tenester/kultur-og-fritid/symjehallar-og-offentleg-bading/symjehallar"
+              },
+              {
+                "title": "Kommunal adresse for bassenganlegget ved skulen",
+                "url": "https://www.kvinnherad.kommune.no/tenester/vakt-og-beredskap/kommunal-beredskap"
+              }
+            ]
+          }
+        }
+      ]
     }
   ],
   "coverage": [

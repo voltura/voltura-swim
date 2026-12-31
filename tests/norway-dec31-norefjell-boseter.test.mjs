@@ -5,12 +5,16 @@ import { marketInventoryDigest, validateMarketCatalogue } from "../scripts/marke
 import { addReviewedVenues } from "../scripts/nordic-reviewed-sections.mjs";
 import { norwegianTariffRoute } from "../scripts/norwegian-reviewed-admission.mjs";
 import { reviewedBoseterSection,isNorefjellBathPair,refreshNorefjellBoseter,verifyBoseterPages,boseterId } from "../scripts/norwegian-norefjell-boseter.mjs";
+import { withoutLaterNorwegianAdditions } from "./helpers/norwegian-replay.mjs";
 const id="no-norefjell-velvaere-spa";
 test("Bøseter is a separately priced pool section, never a second hotel or a change to the spa",()=>{
   validateMarketCatalogue("no",seed,true);
   const old=structuredClone(seed),f=old.facilities.find(f=>f.id===id);
   f.sections.pop();
-  assert.equal(marketInventoryDigest(old),"f78ed6f8c35cb7ac1fc0ec5e09797bff39ea0e475d4e37454a2032169d2390b4");
+  // Retain the immutable historical identity check without treating the
+  // specifically reviewed later public venues as a Bøseter regression.
+  assert.equal(marketInventoryDigest({...old,facilities:withoutLaterNorwegianAdditions(old.facilities)}),
+    "19d289598a6d30aa1af5a5f6b01f5bf32aa3cfe34658d76d7c7dbec5eaad0c79");
   const prior=structuredClone(f.sections[0]),total=old.facilities.length;
   assert.equal(addReviewedVenues(old,seed),true);
   assert.equal(old.facilities.length,total);

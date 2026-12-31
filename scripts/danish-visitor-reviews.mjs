@@ -1,6 +1,16 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const danishVisitorReviews = [
   {
+    sectionId:"dk-oebro-hallen",website:"https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/oebro-hallen",
+    url:"https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/oebro-hallen/babybassin",checkedAt:"2026-12-31T14:23:05.408Z",
+    destination:["Øbro-Hallen","Københavns Kommune","101","Øbro-Hallen","Gunnar Nu Hansens Plads 3, 2100 København Ø","indoor",false],
+    digest:"a13e9034437177d0e97b8e405ff075832c41456d61e0fa996bd2438961636850",
+    amenities:{babysim:"Babysvømning på egen hånd Babybassinet kræver særskilt billet"},
+    visitProof:"For adgang til bassinet kræves pladsbooking.",
+    visitLinkTitle:"Babysvømning på egen hånd – 30 minutter for én baby under 3 år og én voksen, særskilt billet og booking",
+  },
+
+  {
     sectionId:"dk-gladsaxe-svoemmehal",website:"https://idraet.gladsaxe.dk/idraetsanlaeg/gladsaxe-svoemmehal/aabningstider-for-gladsaxe-svoemmehal",
     url:"https://idraet.gladsaxe.dk/praktisk/cafer",checkedAt:"2026-12-31T13:32:57.512Z",
     destination:["Gladsaxe Svømmehal","Gladsaxe Idrætsanlæg","159","Gladsaxe Svømmehal","Vandtårnsvej 55, 2860 Søborg","indoor",false],

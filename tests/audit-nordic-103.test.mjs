@@ -550,7 +550,10 @@ for (const seed of [denmark, norway, iceland]) {
         section.website += "?replaced";
         assert.equal(apply(after), false);
         section.website = entry.section.website;
-        const at = rule.from ?? after;
+        // A superseded edition can end before the common test clock.
+        // Test the historical rule while it was valid, not after its cutoff.
+        const at = rule.from ?? (rule.until && Date.parse(rule.until) <= Date.parse(after)
+          ? new Date(Date.parse(rule.until) - 1).toISOString() : after);
         if (rule.from) {
           const early = new Date(Date.parse(rule.from) - 1).toISOString();
           const planned = date => nordicReviewedArticles(seed.market, draft, date, true)
@@ -1079,4 +1082,22 @@ test("Laugaskarði needs a fresh matching 2027 fee document before replacing the
   assert.deepEqual(section.admission, [{ url: page.url, checkedAt: valid, ...rule.offer }]);
   assert.match(section.admission[0].prices.join(" "), /1\.540 ISK.*18 ára aldurs frítt.*67 ára og eldri frítt/);
   assert.equal(planned(rule.until), undefined);
+});
+
+test("Copenhagen 2026/27 green-time, cards, and separate baby rates stay venue-specific", () => {
+  const lookup = id => nordicTicketReviews.get(id).find(rule => rule.url.endsWith("nye-priser-i-2027"));
+  const ordinary = lookup("dk-emdrup-bad"), weekend = lookup("dk-oebro-hallen"), tingbjerg = lookup("dk-tingbjerg");
+  const section = { id: ordinary.sectionId, admission: [structuredClone(ordinary.previous)] };
+  assert.equal(recordNordicTicket(section, ordinary, { url: ordinary.url, checkedAt: after }, true), true);
+  assert.match(section.admission[0].prices.join(" "), /12 klip voksen 592 kr.*609 kr/);
+  assert.match(section.admission[0].prices.join(" "), /Årskort grøn tid voksen 1.202 kr.*1.236 kr/);
+  assert.ok(ordinary.offer.terms.some(term => term.includes("første morgentime")));
+  assert.ok(!weekend.offer.prices.some(price => price.startsWith("12 klip voksen")));
+  assert.ok(weekend.offer.terms.some(term => term.includes("Særskilt billet til babybassinet")));
+  assert.ok(!tingbjerg.offer.prices.some(price => price.includes("Grøn tid")));
+  assert.ok(tingbjerg.offer.terms.some(term => term.includes("gælder ikke i weekenden")));
+  assert.ok(!lookup("dk-sundby-bad").offer.prices.some(price => price.includes("12 klip")));
+  const baby = danishVisitorReviews.find(rule => rule.sectionId === weekend.sectionId && rule.amenities?.babysim);
+  assert.match(baby.visitLinkTitle, /30 minutter.*under 3 år.*booking/);
+  assert.equal(baby.amenities.babysim, "Babysvømning på egen hånd Babybassinet kræver særskilt billet");
 });

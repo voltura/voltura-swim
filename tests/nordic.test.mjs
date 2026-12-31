@@ -1681,6 +1681,7 @@ test("Finnish wiring registry covers the validated venues", async () => {
     "fi-savusauna-alavieska",
     "fi-seinajoen-uimahalli",
     "fi-someron-uimahalli-loiske",
+    "fi-st-george-care",
     "fi-stansvikin-kartanon-rantasauna-helsinki",
     "fi-suolahden-uimahalli",
     "fi-tampereen-uintikeskus",

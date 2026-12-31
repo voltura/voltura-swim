@@ -5,6 +5,7 @@ import { isDeepStrictEqual as same } from "node:util";
 import { load } from "cheerio";
 import { parseInterval } from "./finnish-pool-hours-shared.mjs";
 import { winterDocument } from "./nordic-winter-document.mjs";
+import { kvinnheradDocument } from "./norwegian-kvinnherad-document.mjs";
 import { nesoddenEventUrl, nesoddenEventDocument } from "./norwegian-nesodden-event.mjs";
 
 const oslo = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Oslo" });
@@ -106,6 +107,7 @@ export function norwegianScheduleDocument(html, spec, today) {
     body.empty();
     return winterDocument($.html());
   }
+  if (spec.kvinnherad) return kvinnheradDocument(html);
   if (spec.url === nesoddenEventUrl) return winterDocument(nesoddenEventDocument(html));
   if (!spec.panels && !spec.skien) return winterDocument(html);
   const $ = load(html);
@@ -980,6 +982,28 @@ const ostersundPool=()=>({
   entryNotes:["Ytterdøra stenger kl. 15.15."],
 });
 export const norwegianFirstProgrammes = [
+  { id:"no-hatlestrand-svommehall",code:"4617",name:"Hatlestrand symjehall",operator:"Kvinnherad kommune",
+    address:"Tongavegen 20, 5635 Hatlestrand",location:[60.05827286866517,5.917926325373733],
+    url:"https://www.kvinnherad.kommune.no/tenester/kultur-og-fritid/symjehallar-og-offentleg-bading/symjehallar",
+    proof:"79a1fb122a9d7543ccd65ef576862d5a1e711202406bffd08eb22702338908d4",kvinnherad:true,
+    publicBooking:"https://www.kvinnherad.kommune.no/tenester/kultur-og-fritid/symjehallar-og-offentleg-bading/symjehallar",
+    schedule:()=>({swim:week("","17-18|Familiebading+18-19|Familiebading+19-20|Over 12 år+20-21|Over 12 år","","","","",""),
+      changes:[closed(from,newYear),period(saturday,sunday,null)],
+      notes:["Påmelding tysdag kl. 15–16 med SMS til kommunen sitt oppgitte nummer. Ei badestund varer 45 minutt; dei oppgitte timane er øktvindauge, ikkje stadfesta opp-av-vatnet-tider. Opning i skuleferiar og på heilagdagar krev særskild kunngjering."]}) },
+  { id:"no-rosendal-svommehall",code:"4617",name:"Rosendal symjehall",operator:"Kvinnherad kommune",
+    address:"Øyro 20, 5470 Rosendal",location:[59.98321689756353,6.009012382413539],
+    url:"https://www.kvinnherad.kommune.no/tenester/kultur-og-fritid/symjehallar-og-offentleg-bading/symjehallar",
+    proof:"79a1fb122a9d7543ccd65ef576862d5a1e711202406bffd08eb22702338908d4",kvinnherad:true,
+    schedule:()=>({swim:week("","17-18|Familie med born opp til 12 år+18-19|Familie med born under 16 år+19-20|Over 16 år","18-19|Familie med born opp til 12 år+19-20+20-21|Over 16 år","18-19|Familie med born opp til 12 år+19-20+20-21|Kvinner over 16 år","","",""),
+      changes:[closed(from,newYear),period(saturday,sunday,null)],
+      notes:["Born under 12 år må ha vaksen tilsynsperson; born som ikkje kan symje må ha ein vaksen i vatnet. Kvar badetime varer 45 minutt; dei oppgitte timane er øktvindauge, ikkje stadfesta opp-av-vatnet-tider. Opning i skuleferiar og på heilagdagar krev særskild kunngjering."]}) },
+  { id:"no-undarheim-svommehall",code:"4617",name:"Undarheim symjehall",operator:"Kvinnherad kommune",
+    address:"Røsslandsvegen 5, 5460 Husnes",location:[59.85361828257312,5.7472190016578475],
+    url:"https://www.kvinnherad.kommune.no/tenester/kultur-og-fritid/symjehallar-og-offentleg-bading/symjehallar",
+    proof:"79a1fb122a9d7543ccd65ef576862d5a1e711202406bffd08eb22702338908d4",kvinnherad:true,
+    schedule:()=>({swim:week("","19-21|Over 16 år","","17-18|Familiebad+18-19|Familiebad+19-21|Over 16 år","","10:30-11:30|Familiebad+11:30-12:30|Familiebad+12:30-13:30","14-17"),
+      changes:[closed(from,newYear),period(saturday,sunday,null)],
+      notes:["Badstove for menn tysdag og damer torsdag; laurdag og sundag for menn i partalsveker og damer i oddetalsveker. Kvar badetime varer 45 minutt; dei oppgitte tidene er øktvindauge, ikkje stadfesta opp-av-vatnet-tider. Opning i skuleferiar og på heilagdagar krev særskild kunngjering."]}) },
   { id:"no-bykle-samfunnshus-symjehall",code:"4222",name:"Bykle samfunnshus symjehall",operator:"Bykle kommune",
     address:"Sarvsvegen 18, 4754 Bykle",location:[59.35707471579063,7.35819694998139],
     url:"https://bykle.friskus.com/events/54d6bded-d2ac-4f73-b6c5-de7e23529513",

@@ -368,7 +368,17 @@ const skienSelectors = `<div class="openingHoursWidget">
 
 function norwayWinterSample(id) {
   const spec = norwegianWinterEditions.find(entry => entry.id === id) ?? norwegianFirstProgrammes.find(entry => entry.id === id);
-  const pageFor = text => text && text + (spec.panels ?? []).map(municipalPanel).join("") + (spec.skien ? skienSelectors : "");
+  // The actual Kvinnherad source contains a known rotating five-link list;
+  // synthesize that exact structure so all generic identity, changed-source,
+  // and date-boundary assertions still exercise its real normalizer.
+  const related = spec.kvinnherad ? '<ul class="normal">' + [
+    "/prisregulativ-2026/kultur-og-fritid/symjehall",
+    "/prisregulativ-2026/helse-og-omsorg/varmebasseng",
+    "/prisregulativ/kultur-og-fritid/symjehall",
+    "/prisregulativ/helse-og-omsorg/varmebasseng",
+    "/tenester/kultur-og-fritid/symjehallar-og-offentleg-bading/varmebasseng",
+  ].map(url => '<li><a href="' + url + '">Related link</a></li>').join("") + '</ul>' : "";
+  const pageFor = text => text && text + (spec.panels ?? []).map(municipalPanel).join("") + (spec.skien ? skienSelectors : "") + related;
   const supplementalPage = text => spec.extraPlain ? text : pageFor(text);
   const pool = winterNorwegianPool({
     ...spec, proof: norwegianScheduleDocument(pageFor(winterFixture), spec).digest,

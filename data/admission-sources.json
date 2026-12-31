@@ -731,6 +731,50 @@
       "requiredPriceRows": 5,
       "retainLastGoodOnFailure": true,
       "priceRows": "^Enkelbiljett"
+    },
+    {
+      "url": "https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/arbra-simhall",
+      "title": "Familjebiljetter för bad och bastu",
+      "caption": "Priser för bad och bastu",
+      "priceRows": "^(?:Minifamilj\\*\\*|Familjebiljett\\*\\*\\*)",
+      "prices": true,
+      "requiredPriceRows": 2
+    },
+    {
+      "url": "https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/arbra-simhall",
+      "title": "Månads- och årskort för bad och bastu",
+      "caption": "Priser för bad och bastu",
+      "priceColumns": [
+        "Vuxen",
+        "Student /pensionär",
+        "Ungdom (8-17)",
+        "Barn 4-7"
+      ],
+      "priceRows": "^(?:Månadskort|Årskort)",
+      "prices": true,
+      "requiredPriceRows": 8
+    },
+    {
+      "url": "https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/arbra-simhall",
+      "title": "Bad- och bastu-abonnemang samt 10-gångerskort",
+      "caption": "Priser för bad och bastu",
+      "priceColumns": [
+        "Vuxen",
+        "Student /pensionär",
+        "Ungdom (8-17)",
+        "Barn 4-7"
+      ],
+      "priceRows": "^(?:Abonnemang \\(per månad\\)\\*|10-gångers kort)",
+      "prices": true,
+      "requiredPriceRows": 7
+    },
+    {
+      "url": "https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/arbra-simhall",
+      "title": "Villkor för familjebiljetter, barn och abonnemang",
+      "heading": "Priser",
+      "rows": "p",
+      "lineBreakRows": true,
+      "terms": "^(?:Barn 0-3 år badar gratis|\\* Startavgift|\\*\\* 1 vuxen|\\*\\*\\* 2 vuxna)"
     }
   ],
   "arctic-camp-utebad": [
@@ -1478,6 +1522,50 @@
       "requiredPriceRows": 5,
       "retainLastGoodOnFailure": true,
       "priceRows": "^Enkelbiljett"
+    },
+    {
+      "url": "https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/bollnas-simhall",
+      "title": "Familjebiljetter för bad och bastu",
+      "caption": "Priser för bad och bastu",
+      "priceRows": "^(?:Minifamilj\\*\\*|Familjebiljett\\*\\*\\*)",
+      "prices": true,
+      "requiredPriceRows": 2
+    },
+    {
+      "url": "https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/bollnas-simhall",
+      "title": "Månads- och årskort för bad och bastu",
+      "caption": "Priser för bad och bastu",
+      "priceColumns": [
+        "Vuxen",
+        "Student /pensionär",
+        "Ungdom (8-17)",
+        "Barn 4-7"
+      ],
+      "priceRows": "^(?:Månadskort|Årskort)",
+      "prices": true,
+      "requiredPriceRows": 8
+    },
+    {
+      "url": "https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/bollnas-simhall",
+      "title": "Bad- och bastu-abonnemang samt 10-gångerskort",
+      "caption": "Priser för bad och bastu",
+      "priceColumns": [
+        "Vuxen",
+        "Student /pensionär",
+        "Ungdom (8-17)",
+        "Barn 4-7"
+      ],
+      "priceRows": "^(?:Abonnemang \\(per månad\\)\\*|10-gångers kort)",
+      "prices": true,
+      "requiredPriceRows": 7
+    },
+    {
+      "url": "https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/bollnas-simhall",
+      "title": "Villkor för familjebiljetter, barn och abonnemang",
+      "heading": "Priser",
+      "rows": "p",
+      "lineBreakRows": true,
+      "terms": "^(?:Barn 0-3 år badar gratis|\\* Startavgift|\\*\\* 1 vuxen|\\*\\*\\* 2 vuxna)"
     }
   ],
   "bollstahallen-simhall": [
@@ -1586,6 +1674,15 @@
       "caption": "Prislista allmänhets bad",
       "title": "Familjebiljett för allmänhetens bad",
       "terms": "^Familj - Gäller max 2 vuxna och 3 egna barn – [0-9 ]+ kr$"
+    },
+    {
+      "url": "https://www.ornskoldsvik.se/fritid-och-kultur/idrott-och-motion/bada-och-simma",
+      "title": "Terminskort för allmänhetens bad",
+      "caption": "Prislista allmänhets bad",
+      "priceColumn": "Termin",
+      "priceRows": "^(?:Barn 0–6 år|Ungdomar 7–17 år|Vuxna och pensionärer)",
+      "prices": true,
+      "requiredPriceRows": 3
     }
   ],
   "brickebackens-bad": [
@@ -4436,6 +4533,15 @@
       "caption": "Prislista allmänhets bad",
       "title": "Familjebiljett för allmänhetens bad",
       "terms": "^Familj - Gäller max 2 vuxna och 3 egna barn – [0-9 ]+ kr$"
+    },
+    {
+      "url": "https://www.ornskoldsvik.se/fritid-och-kultur/idrott-och-motion/bada-och-simma",
+      "title": "Terminskort för allmänhetens bad",
+      "caption": "Prislista allmänhets bad",
+      "priceColumn": "Termin",
+      "priceRows": "^(?:Barn 0–6 år|Ungdomar 7–17 år|Vuxna och pensionärer)",
+      "prices": true,
+      "requiredPriceRows": 3
     }
   ],
   "hydrotrim-eskilstuna": [
@@ -4867,6 +4973,64 @@
       "priceRows": "^Enkelbiljett",
       "rows": "tr",
       "prices": true
+    },
+    {
+      "url": "https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/kilafors-simhall",
+      "title": "Enkelbiljett – student, pensionär, ungdom och barn",
+      "caption": "Priser för bad och bastu",
+      "priceColumns": [
+        "Student /pensionär",
+        "Ungdom (8-17)",
+        "Barn 4-7",
+        "Barn 0-3"
+      ],
+      "priceRows": "^Enkelbiljett",
+      "prices": true,
+      "requiredPriceRows": 4
+    },
+    {
+      "url": "https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/kilafors-simhall",
+      "title": "Familjebiljetter för bad och bastu",
+      "caption": "Priser för bad och bastu",
+      "priceRows": "^(?:Minifamilj\\*\\*|Familjebiljett\\*\\*\\*)",
+      "prices": true,
+      "requiredPriceRows": 2
+    },
+    {
+      "url": "https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/kilafors-simhall",
+      "title": "Månads- och årskort för bad och bastu",
+      "caption": "Priser för bad och bastu",
+      "priceColumns": [
+        "Vuxen",
+        "Student /pensionär",
+        "Ungdom (8-17)",
+        "Barn 4-7"
+      ],
+      "priceRows": "^(?:Månadskort|Årskort)",
+      "prices": true,
+      "requiredPriceRows": 8
+    },
+    {
+      "url": "https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/kilafors-simhall",
+      "title": "Bad- och bastu-abonnemang samt 10-gångerskort",
+      "caption": "Priser för bad och bastu",
+      "priceColumns": [
+        "Vuxen",
+        "Student /pensionär",
+        "Ungdom (8-17)",
+        "Barn 4-7"
+      ],
+      "priceRows": "^(?:Abonnemang \\(per månad\\)\\*|10-gångers kort)",
+      "prices": true,
+      "requiredPriceRows": 7
+    },
+    {
+      "url": "https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/kilafors-simhall",
+      "title": "Villkor för familjebiljetter, barn och abonnemang",
+      "heading": "Priser",
+      "rows": "p",
+      "lineBreakRows": true,
+      "terms": "^(?:Barn 0-3 år badar gratis|\\* Startavgift|\\*\\* 1 vuxen|\\*\\*\\* 2 vuxna)"
     }
   ],
   "klaralvsbadet": [
@@ -4972,6 +5136,15 @@
       "caption": "Prislista allmänhets bad",
       "title": "Familjebiljett för allmänhetens bad",
       "terms": "^Familj - Gäller max 2 vuxna och 3 egna barn – [0-9 ]+ kr$"
+    },
+    {
+      "url": "https://www.ornskoldsvik.se/fritid-och-kultur/idrott-och-motion/bada-och-simma",
+      "title": "Terminskort för allmänhetens bad",
+      "caption": "Prislista allmänhets bad",
+      "priceColumn": "Termin",
+      "priceRows": "^(?:Barn 0–6 år|Ungdomar 7–17 år|Vuxna och pensionärer)",
+      "prices": true,
+      "requiredPriceRows": 3
     }
   ],
   "korsavads-simhall": [

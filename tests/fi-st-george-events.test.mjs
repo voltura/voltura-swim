@@ -1,0 +1,36 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {hoursFor} from "../src/availability.ts";
+import {reviewedArticleFingerprint} from "../scripts/nordic-review-article-source.mjs";
+import {stGeorgeEventFingerprint,stGeorgeEventPool,stGeorgeEventUrl} from "../scripts/fi-st-george-events.mjs";
+const site="https://www.stgeorgehelsinki.com/care/spa-and-gym";
+const title="Moonlight Swim at St. George Care on 15 Jan, 19 Feb, 19 Mar & 16 Apr";
+const event='<html><head><title>'+title+'</title><link rel="canonical" href="'+stGeorgeEventUrl+'"></head><body><div class="header journal"><div class="time">31 December, 2026</div></div><h1>'+title+'</h1><p>Four spring dates, 21.15–22.45, adults, ticket required.</p><a href="https://example.com/booking">REGISTER</a></body></html>';
+const primary='<html><head><title>St George Care</title><link rel="canonical" href="'+site+'"></head><body><h1>St George Care</h1><p>Treatment guests and members.</p></body></html>';
+const r=stGeorgeEventPool({event:stGeorgeEventFingerprint(event).digest,primary:reviewedArticleFingerprint(primary,site).digest});
+const src={url:r.url,checkedAt:"2026-12-31T12:00:00Z"};
+test("St George event fingerprint ignores only one visible date header, not dates, booking or restrictions",()=>{
+  assert.equal(stGeorgeEventFingerprint(event).digest,stGeorgeEventFingerprint(event.replace("31 December, 2026","1 January, 2027")).digest);
+  assert.notEqual(stGeorgeEventFingerprint(event).digest,stGeorgeEventFingerprint(event.replace("adults","families")).digest);
+  assert.notEqual(stGeorgeEventFingerprint(event).digest,stGeorgeEventFingerprint(event.replace("example.com/booking","example.com/other")).digest);
+  assert.throws(()=>stGeorgeEventFingerprint(event.replace('class="time"','class="time" hidden')));
+  assert.throws(()=>stGeorgeEventFingerprint(event.replace("31 December, 2026","Event cancelled")));
+  assert.throws(()=>stGeorgeEventFingerprint(event.replaceAll("19 Feb","20 Feb")));
+});
+test("Four public bookable adults-only Moonlight swims are not ordinary spa or treatment hours",()=>{
+  const p=r.parse(event,src,r.id,primary);
+  assert.equal(p.hours.length,2);
+  assert.equal(p.hours[0].facilityOnly,undefined);
+  assert.ok(p.hours[0].week.every(d=>d===null));
+  assert.ok(p.hours[1].week.every(d=>d===null));
+  assert.deepEqual(p.exceptions.map(x=>x.from),["2027-01-15","2027-02-19","2027-03-19","2027-04-16"]);
+  assert.deepEqual(hoursFor(p,p.hours[0],"2027-01-15","fi"),[{start:1275,end:1365,restricted:true,note:"Varaus vaaditaan; vain aikuisille",publicBookable:true}]);
+  assert.equal(hoursFor(p,p.hours[0],"2027-02-22","fi"),null);
+  assert.equal(hoursFor(p,p.hours[0],"2027-01-22","fi"),null);
+  assert.throws(()=>r.parse(event,src,r.id,primary.replace("members","all visitors")));
+  const section={hours:[],exceptions:[],sources:{hours:{url:site,checkedAt:""}}};
+  assert.ok(r.ownsPrevious(section,p,new Date(src.checkedAt)));
+  section.exceptions.push({from:"2027-01-22",to:"2027-01-22",intervals:[]});
+  assert.equal(r.ownsPrevious(section,p,new Date(src.checkedAt)),false);
+  assert.ok(r.ownsPrevious({...p,sources:{hours:src,hoursSupplement:p.hoursSupplement}},p,new Date(src.checkedAt)));
+});

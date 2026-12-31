@@ -1,3 +1,4 @@
+import { meisaunaBookingUrl, meisaunaBookingFingerprint } from "./meisauna-booking-fingerprint.mjs";
 import { forestLagoonFaq, forestLagoonFaqFingerprint } from "./forest-lagoon-faq.mjs";
 import { createHash } from "node:crypto";
 import { federationCoursePages, federationCourseFingerprint } from "./norwegian-federation-courses.mjs";
@@ -161,6 +162,7 @@ function dgiVejleSwimTariffArticle(html,url) {
 }
 
 export function reviewedArticleFingerprint(html, url) {
+  if (url === meisaunaBookingUrl) return meisaunaBookingFingerprint(html,url);
   if (url === forestLagoonFaq) return forestLagoonFaqFingerprint(html,url);
   if (federationCoursePages.has(url)) return federationCourseFingerprint(html,url);
   if (url === vestfoldCourses || url === vestfoldBabyCourses) return vestfoldCourseFingerprint(html,url);

@@ -2036,9 +2036,10 @@ export const finnishVisitorReviews = [
         amenities: { divingTower: false } },
       { url: "https://www.stgeorgehelsinki.com/journal/moonlight-swim",
         checkedAt: "2026-12-30T08:02:30.758Z",
-        // Same reviewed event, new current article fingerprint. Preserve original admission provenance.
-        digestCheckedAt: "2026-12-31T11:14:31.128Z",
-        digest: "dec9f91e5127d7ad0aaefca06e55bbaeba9e2e8111dbfe050a1a28f0b0ebc1cd",
+        // The visible header date changes daily; use the shared exact event
+        // proof, including the live registration target. Keep original provenance.
+        digestCheckedAt: "2026-12-31T14:24:23.806Z",
+        digest: "ed1fc426eb94268d7828b9d7c37ff10e11d184f01d8c835746d9c09940b8cbea",
         priorAdmission: {
           url: "https://www.stgeorgehelsinki.com/care/spa-and-gym",
           checkedAt: "2026-12-12T22:57:00.000Z",

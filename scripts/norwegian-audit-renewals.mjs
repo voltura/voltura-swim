@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { isDeepStrictEqual as same } from "node:util";
-import { load } from "cheerio";
+import { kvinnheradDocument } from "./norwegian-kvinnherad-document.mjs";
 import { norwayAuditPools, norwayAuditProgramme } from "./norway-audit-winter-hours.mjs";
 import { fetchNordicSource } from "./nordic-source-resilience.mjs";
 import { winterDocument } from "./nordic-winter-document.mjs";
@@ -105,25 +105,6 @@ export const norwegianAuditRenewals = [
     ] },
 ];
 
-// Kvinnherad shuffles these five related links on each request. Preserve
-// their labels and all other content, sorting only these exact list items.
-function oyatunDocument(html) {
-  const $ = load(html);
-  const links = [
-    "/prisregulativ-2026/kultur-og-fritid/symjehall",
-    "/prisregulativ-2026/helse-og-omsorg/varmebasseng",
-    "/prisregulativ/kultur-og-fritid/symjehall",
-    "/prisregulativ/helse-og-omsorg/varmebasseng",
-    "/tenester/kultur-og-fritid/symjehallar-og-offentleg-bading/varmebasseng",
-  ];
-  const list = $("ul.normal").filter((_, node) => $(node).find('a[href="' + links[0] + '"]').length);
-  const items = links.map(url => list.children("li").has('a[href="' + url + '"]'));
-  if (list.length !== 1 || list.children().length !== links.length || items.some(item => item.length !== 1) ||
-    new Set(items.map(item => item[0])).size !== links.length) throw Error("Øyatun related links changed");
-  for (const item of items) list.append(item);
-  return winterDocument($.html());
-}
-
 function programme(spec, previous, source) {
   const values = previous.schedule();
   values.exceptions = spec.changes(values);
@@ -178,7 +159,7 @@ export function norwegianAuditPool(spec, now) {
     parse(html, source, key, extraHtml) {
       const today = oslo.format(new Date(source.checkedAt));
       const document = id === furumo ? furumoDocument : winterDocument;
-      const { digest } = id === "no-oyatun-svommehall" ? oyatunDocument(html) : document(html);
+      const { digest } = id === "no-oyatun-svommehall" ? kvinnheradDocument(html) : document(html);
       if (id !== key || url !== source.url || today < from || today > through ||
         digest !== spec.proof && !spec.expiredRows?.some(([day, proof]) => day < today && digest === proof) ||
         spec.extraUrl && (!extraHtml || document(extraHtml).digest !== spec.extraProof)) {

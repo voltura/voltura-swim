@@ -3,6 +3,7 @@ import { applySkyPoolPage, skyPoolPage } from "./fi-sky-pool.mjs";
 import { finnishTariffFallback } from "./fi-browser-source.mjs";
 import { createHash } from "node:crypto";
 import { readNordicVisitorDocument } from "./nordic-visitor-document.mjs";
+import { stGeorgeEventFingerprint, stGeorgeEventUrl } from "./fi-st-george-events.mjs";
 import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
 import { reviewSlot, weeklyReviewSlots } from "./nordic-review-slots.mjs";
 import { stableFinnishTariffSlots } from "./fi-stable-tariff-slots.mjs";
@@ -53,6 +54,7 @@ export function applyFinnishVisitorPage(page, section, data, checkedAt) {
   const { entry, review } = page;
   const digest = entry.pdf ? createHash("sha256").update(data).digest("hex") :
     entry.panel ? finnishAccordionArticle(data, page.url, entry.panel).digest :
+    page.sectionId === "fi-st-george-care" && page.url === stGeorgeEventUrl ? stGeorgeEventFingerprint(data, page.url).digest :
     nordicPageFingerprint(data, page.url).digest;
   if (page.sectionId !== section.id || !matchesFinnishVisitorSite(review, section) || page.url !== entry.url ||
       !(Date.parse(entry.digestCheckedAt ?? entry.checkedAt) <= Date.parse(checkedAt)) ||

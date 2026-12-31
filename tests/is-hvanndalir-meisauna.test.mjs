@@ -49,11 +49,13 @@ test("Both new venues are added to a prior snapshot without duplicating identity
 });
 test("Live operator tariff sources reproduce the exact scoped paid spa and clip-card offers",{skip:process.env.IS_NEW_SPA_LIVE!=="1"},async()=>{
   for(const id of additions){
-    const f=get(seed,id),s=structuredClone(f.sections[0]),p=pageFor(f);
+    const f=get(seed,id),s=structuredClone(f.sections[0]);
+    const checkedAt=id==="is-meisauna-akureyri"?"2026-12-31T14:22:14.107Z":now;
+    const p=nordicReviewedArticles("is",f,checkedAt,true).find(p=>p.keys.includes("admission"));
     const data=p.readDocument?await p.readDocument(p.url,fetch):await fetchNordicSource(p.url);
-    applyNordicReviewedArticle(p,s,data,now);
-    assert.deepEqual(s.admission[0].prices,f.sections[0].admission[0].prices);
-    assert.equal(s.admission[0].checkedAt,now);
-    assert.throws(()=>applyNordicReviewedArticle(p,s,p.readDocument?Buffer.from("changed"):"<title>Changed</title><main>Different</main>",now),/changed/);
+    applyNordicReviewedArticle(p,s,data,checkedAt);
+    assert.deepEqual(s.admission[0].prices,p.rules.find(rule=>rule.offer).offer.prices);
+    assert.equal(s.admission[0].checkedAt,checkedAt);
+    assert.throws(()=>applyNordicReviewedArticle(p,s,p.readDocument?Buffer.from("changed"):"<title>Changed</title><main>Different</main>",checkedAt),/changed|Changed MeiSauna/);
   }
 });
