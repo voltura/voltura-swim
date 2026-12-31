@@ -1,0 +1,1376 @@
+[
+  {
+    "id": "dk-flintholm-svoemmehal",
+    "name": "Flintholm Svømmehal",
+    "municipality": "Frederiksberg",
+    "municipalityCode": "147",
+    "operator": "Frederiksberg Badene",
+    "directory": "https://frederiksbergbadene.frederiksberg.dk/aabningstider",
+    "sections": [
+      {
+        "id": "dk-flintholm-svoemmehal",
+        "name": "Flintholm Svømmehal",
+        "environment": "indoor",
+        "address": "Bernhard Bangs Alle 41, 2000 Frederiksberg",
+        "location": [
+          55.6851213,
+          12.5069797
+        ],
+        "website": "https://frederiksbergbadene.frederiksberg.dk/flintholm-svoemmehal",
+        "hours": [
+          {
+            "kind": "swim",
+            "label": "25 m bassin",
+            "source": {
+              "url": "https://frederiksbergbadene.frederiksberg.dk/aabningstider",
+              "checkedAt": "2026-12-31T02:46:25.451Z"
+            },
+            "validFrom": "2026-12-10",
+            "validTo": "2027-01-17",
+            "week": [
+              [
+                {
+                  "start": 375,
+                  "end": 1260
+                }
+              ],
+              [
+                {
+                  "start": 375,
+                  "end": 1260
+                }
+              ],
+              [
+                {
+                  "start": 375,
+                  "end": 1260
+                }
+              ],
+              [
+                {
+                  "start": 375,
+                  "end": 1260
+                }
+              ],
+              [
+                {
+                  "start": 375,
+                  "end": 1260
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 1080
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 1080
+                }
+              ]
+            ],
+            "poolLength": 25,
+            "poolName": "25 m bassin",
+            "notes": [
+              "Familieområdet: normalt hverdage 08:00–19:00, weekend og helligdage 08:30–17:30.",
+              "Familieområdet i julen 2026: 27., 29. og 30. december 08:30–17:30; 28. december 08:30–16:30. Lukket 24.–26. og 31. december samt 1. januar.",
+              "I Familieområdet i Flintholm Svømmehal er der 1-timesbegrænsning alle åbningsdage i skolernes juleferie og mulighed for at booke plads i bookingsystemet (21. december-4. januar, begge inkl.)",
+              "21. december 2026–4. januar 2027: 40 %-onlinebilletter og visse ældre klippekort gælder ikke. 15 %-onlinebillet til 25 m gælder kun i Flintholm."
+            ]
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "from": "2026-12-27",
+            "to": "2026-12-30",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 1080
+              }
+            ],
+            "kind": "swim",
+            "label": "25 m bassin"
+          },
+          {
+            "from": "2026-12-24",
+            "to": "2026-12-26",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-31",
+            "to": "2026-12-31",
+            "intervals": []
+          },
+          {
+            "from": "2027-01-01",
+            "to": "2027-01-01",
+            "intervals": []
+          }
+        ],
+        "notices": [],
+        "pools": [
+          {
+            "name": "25 m bassin",
+            "length": 25,
+            "kind": "lap",
+            "lanes": 8,
+            "lanesSource": {
+              "url": "https://oplev.frederiksberg.dk/oplev-byen/byliv/sevaerdigheder",
+              "checkedAt": "2026-12-07T23:51:53.445Z"
+            },
+            "temperature": 27,
+            "temperatureSource": {
+              "url": "https://oplev.frederiksberg.dk/oplev-byen/byliv/sevaerdigheder",
+              "checkedAt": "2026-12-07T23:51:53.445Z"
+            }
+          },
+          {
+            "name": "Familiebassin"
+          },
+          {
+            "name": "Soppebassin"
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": null
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": true,
+            "source": {
+              "url": "https://frederiksbergidraet.dk/svoemning-2/",
+              "checkedAt": "2026-12-30T12:46:10.424Z"
+            }
+          },
+          "babysim": {
+            "available": true,
+            "source": {
+              "url": "https://frederiksbergbadene.frederiksberg.dk/baby-og-holdsvoemning",
+              "checkedAt": "2026-12-12T09:49:51.264Z"
+            }
+          },
+          "cafe": {
+            "available": true,
+            "source": {
+              "url": "https://frederiksbergbadene.frederiksberg.dk/flintholm-svoemmehal/cafeer",
+              "checkedAt": "2026-12-12T10:53:14.812Z"
+            }
+          },
+          "accessible": {
+            "available": true,
+            "source": {
+              "url": "https://frederiksbergbadene.frederiksberg.dk/flintholm-svoemmehal/omklaedning",
+              "checkedAt": "2026-12-30T06:38:15.852Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://frederiksbergbadene.frederiksberg.dk/aabningstider",
+            "checkedAt": "2026-12-31T02:46:25.451Z"
+          },
+          "facts": {
+            "url": "https://frederiksbergbadene.frederiksberg.dk/flintholm-svoemmehal",
+            "checkedAt": "2026-12-07T15:38:04.198Z"
+          },
+          "directory": {
+            "url": "https://frederiksbergbadene.frederiksberg.dk/aabningstider",
+            "checkedAt": "2026-12-07T15:38:04.198Z"
+          },
+          "specialHours": {
+            "url": "https://frederiksbergbadene.frederiksberg.dk/om-os/nyheder/julens-aabningstider-2026",
+            "checkedAt": "2026-12-07T23:51:53.445Z"
+          },
+          "poolMeasurements": {
+            "url": "https://oplev.frederiksberg.dk/oplev-byen/byliv/sevaerdigheder",
+            "checkedAt": "2026-12-07T23:51:53.445Z"
+          },
+          "hoursSupplement": {
+            "url": "https://frederiksbergbadene.frederiksberg.dk/om-os/nyheder/julens-aabningstider-2026",
+            "checkedAt": "2026-12-31T02:46:25.451Z"
+          },
+          "visit": {
+            "url": "https://frederiksbergbadene.frederiksberg.dk/om-os/ofte-stillede-spoergsmaal",
+            "checkedAt": "2026-12-30T04:33:18.957Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Du skal være fyldt 9 år for at gå i svømmehallen alene."
+          ],
+          "links": [
+            {
+              "title": "Se åbningstider og adgang",
+              "url": "https://frederiksbergbadene.frederiksberg.dk/flintholm-svoemmehal"
+            },
+            {
+              "title": "Julens åbningstider",
+              "url": "https://frederiksbergbadene.frederiksberg.dk/om-os/nyheder/julens-aabningstider-2026"
+            }
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://frederiksbergbadene.frederiksberg.dk/media/ijzcaj4m/_dsf6214-flintholm.jpg?width=1200&height=630&quality=90&v=1dd57e006f19790",
+            "source": "https://frederiksbergbadene.frederiksberg.dk/flintholm-svoemmehal",
+            "publisher": "Frederiksberg Badene",
+            "caption": "Simbassäng",
+            "cover": true
+          }
+        ],
+        "admission": [
+          {
+            "url": "https://frederiksbergbadene.frederiksberg.dk/priser",
+            "checkedAt": "2026-12-30T19:46:17.387Z",
+            "title": "Entré",
+            "scope": "Enkeltbillet i receptionen",
+            "prices": [
+              "Voksen 72 kr. i 2026 og 74 kr. i 2027",
+              "Barn 0–15 år 41 kr. i 2026 og 42 kr. i 2027"
+            ],
+            "terms": [
+              "Svømmebilletten gælder i to timer."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dk-flintholm-svoemmehal-kurbad",
+        "name": "Flintholm Kurbad",
+        "environment": "indoor",
+        "address": "Bernhard Bangs Alle 41, 2000 Frederiksberg",
+        "location": [
+          55.6851213,
+          12.5069797
+        ],
+        "website": "https://frederiksbergbadene.frederiksberg.dk/aabningstider",
+        "hours": [
+          {
+            "kind": "swim",
+            "label": "Kurbad",
+            "source": {
+              "url": "https://frederiksbergbadene.frederiksberg.dk/aabningstider",
+              "checkedAt": "2026-12-31T02:46:25.451Z"
+            },
+            "validFrom": "2026-12-10",
+            "validTo": "2027-01-17",
+            "week": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "notes": [
+              "Ordinære åbningstider for kurbadet: Hverdage 13:00–20:50, weekend og helligdage 09:00–20:50.",
+              "Kurbadets juleåbningstider: 27.–30. december 2026 kl. 09:00–20:50; lukket 24.–26. og 31. december samt 1. januar.",
+              "Særskilt kurbadsbillet. Tjek ledige tider. De sene tider skal bookes online."
+            ]
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "from": "2026-12-27",
+            "to": "2026-12-30",
+            "intervals": [
+              {
+                "start": 540,
+                "end": 1250,
+                "restricted": true,
+                "note": "Særskilt kurbadsbillet. Tjek ledige tider. De sene tider skal bookes online."
+              }
+            ],
+            "kind": "swim",
+            "unconfirmed": true
+          },
+          {
+            "from": "2026-12-24",
+            "to": "2026-12-26",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-31",
+            "to": "2026-12-31",
+            "intervals": []
+          },
+          {
+            "from": "2027-01-01",
+            "to": "2027-01-01",
+            "intervals": []
+          }
+        ],
+        "notices": [],
+        "pools": [
+          {
+            "name": "Spa"
+          },
+          {
+            "name": "Varmtvandsbassin",
+            "temperatureApproximate": 33,
+            "restricted": true
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://frederiksbergbadene.frederiksberg.dk/wellness-og-saunagus-2",
+              "checkedAt": "2026-12-07T23:51:53.445Z"
+            }
+          },
+          "hotTub": {
+            "available": true,
+            "source": {
+              "url": "https://frederiksbergbadene.frederiksberg.dk/wellness-og-saunagus-2",
+              "checkedAt": "2026-12-07T23:51:53.445Z"
+            }
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": null
+          },
+          "relaxArea": {
+            "available": true,
+            "source": {
+              "url": "https://frederiksbergbadene.frederiksberg.dk/wellness-og-saunagus-2",
+              "checkedAt": "2026-12-07T23:51:53.445Z"
+            }
+          },
+          "cafe": {
+            "available": true,
+            "source": {
+              "url": "https://frederiksbergbadene.frederiksberg.dk/aabningstider",
+              "checkedAt": "2026-12-30T04:21:19.015Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [
+          {
+            "title": "Bestil kurbad",
+            "url": "https://frederiksbergbadene.halbooking.dk/"
+          }
+        ],
+        "sources": {
+          "hours": {
+            "url": "https://frederiksbergbadene.frederiksberg.dk/aabningstider",
+            "checkedAt": "2026-12-31T02:46:25.451Z"
+          },
+          "facts": {
+            "url": "https://frederiksbergbadene.frederiksberg.dk/wellness-og-saunagus-2",
+            "checkedAt": "2026-12-07T23:51:53.445Z"
+          },
+          "specialHours": {
+            "url": "https://frederiksbergbadene.frederiksberg.dk/om-os/nyheder/julens-aabningstider-2026",
+            "checkedAt": "2026-12-07T23:51:53.445Z"
+          },
+          "hoursSupplement": {
+            "url": "https://frederiksbergbadene.frederiksberg.dk/om-os/nyheder/julens-aabningstider-2026",
+            "checkedAt": "2026-12-31T02:46:25.451Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Særskilt adgang til kurbadet. Tjek billetregler og ledige tider hos operatøren."
+          ],
+          "links": [
+            {
+              "title": "Kurbad og adgang",
+              "url": "https://frederiksbergbadene.frederiksberg.dk/aabningstider"
+            },
+            {
+              "title": "Julens åbningstider",
+              "url": "https://frederiksbergbadene.frederiksberg.dk/om-os/nyheder/julens-aabningstider-2026"
+            }
+          ]
+        },
+        "spaSource": "https://frederiksbergbadene.frederiksberg.dk/wellness-og-saunagus-2",
+        "spaName": "Flintholm Kurbad",
+        "admission": [
+          {
+            "url": "https://frederiksbergbadene.frederiksberg.dk/priser",
+            "checkedAt": "2026-12-30T19:46:17.387Z",
+            "title": "Entré",
+            "scope": "Kurbad",
+            "prices": [
+              "Uden saltvands- eller varmtvandsbassin 214 kr. i 2026 og 221 kr. i 2027",
+              "Med saltvands- eller varmtvandsbassin 238 kr. i 2026 og 245 kr. i 2027"
+            ],
+            "terms": [
+              "Kurbadet er for gæster fra 16 år. Billetten gælder i 1 time og 50 minutter i kurbadet."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dk-kai-vandkulturhuset-papiroeen",
+    "name": "KAI Vandkulturhuset på Papirøen",
+    "municipality": "København",
+    "municipalityCode": "101",
+    "operator": "Københavns Kommune",
+    "directory": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller",
+    "sections": [
+      {
+        "id": "dk-kai-vandkulturhuset-papiroeen",
+        "name": "Motion og læring",
+        "environment": "indoor",
+        "address": "Papirøen 47, 1436 København K",
+        "location": [
+          55.6797054,
+          12.5980738
+        ],
+        "website": "https://kai.kk.dk/vand/bassiner-i-stueetagen",
+        "hours": [
+          {
+            "label": "Motionsbassin",
+            "kind": "swim",
+            "week": [
+              [
+                {
+                  "start": 360,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1230
+                }
+              ]
+            ],
+            "notes": [],
+            "source": {
+              "url": "https://kai.kk.dk/about-kai/good-to-know-before-your-visit?language=da",
+              "checkedAt": "2026-12-31T02:46:25.451Z"
+            },
+            "poolKind": "lap",
+            "poolName": "Motionsbassin",
+            "poolLength": 25
+          },
+          {
+            "label": "Læringsbassin",
+            "kind": "swim",
+            "week": [
+              [
+                {
+                  "start": 360,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1230
+                }
+              ]
+            ],
+            "notes": [],
+            "source": {
+              "url": "https://kai.kk.dk/about-kai/good-to-know-before-your-visit?language=da",
+              "checkedAt": "2026-12-31T02:46:25.451Z"
+            },
+            "poolKind": "teaching",
+            "poolName": "Læringsbassin",
+            "poolLength": 23
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "from": "2026-12-24",
+            "to": "2026-12-24",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 720
+              }
+            ]
+          },
+          {
+            "from": "2026-12-25",
+            "to": "2026-12-25",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 540,
+                "end": 900
+              }
+            ]
+          },
+          {
+            "from": "2026-12-26",
+            "to": "2026-12-26",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 540,
+                "end": 900
+              }
+            ]
+          },
+          {
+            "from": "2026-12-31",
+            "to": "2026-12-31",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 720
+              }
+            ]
+          },
+          {
+            "from": "2027-01-01",
+            "to": "2027-01-01",
+            "kind": "swim",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-31",
+            "to": "2026-12-31",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 600,
+                "end": 720
+              }
+            ],
+            "label": "Læringsbassin"
+          }
+        ],
+        "notices": [
+          {
+            "text": "Der forekommer ventetid på mere end 1 time for at komme ind i KAI og kø for at benytte de mest besøgte bassiner. Dette gælder særligt mellem kl. 9.30 til 19.00 i weekenden og ferieperioder.",
+            "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai",
+            "from": "2026-12-31",
+            "to": "2026-12-31"
+          },
+          {
+            "text": "Vådelevatoren er ude af drift.",
+            "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai",
+            "from": "2026-12-31",
+            "to": "2026-12-31"
+          }
+        ],
+        "pools": [
+          {
+            "name": "Motionsbassin",
+            "kind": "lap",
+            "length": 25,
+            "temperature": [
+              27,
+              27
+            ],
+            "temperatureSource": {
+              "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai-vandkulturhuset-papiroeen",
+              "checkedAt": "2026-12-07T15:38:53.639Z"
+            },
+            "lanes": 6,
+            "lanesSource": {
+              "url": "https://kai.kk.dk/forside/vand",
+              "checkedAt": "2026-12-07T22:48:28.115Z"
+            }
+          },
+          {
+            "name": "Læringsbassin",
+            "kind": "teaching",
+            "length": 23,
+            "temperature": [
+              29,
+              29
+            ],
+            "temperatureSource": {
+              "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai-vandkulturhuset-papiroeen",
+              "checkedAt": "2026-12-07T15:38:53.639Z"
+            }
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai-vandkulturhuset-papiroeen",
+              "checkedAt": "2026-12-08T05:29:33.679Z"
+            }
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": null
+          },
+          "accessible": {
+            "available": true,
+            "source": {
+              "url": "https://kai.kk.dk/about-kai/good-to-know-before-your-visit?language=da",
+              "checkedAt": "2026-12-30T04:24:11.696Z"
+            }
+          },
+          "cafe": {
+            "available": false,
+            "source": {
+              "url": "https://kai.kk.dk/about-kai/good-to-know-before-your-visit?language=da",
+              "checkedAt": "2026-12-30T04:24:11.696Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [
+          {
+            "title": "Køb billet",
+            "url": "https://computicket.dk/kbhswc"
+          }
+        ],
+        "sources": {
+          "hours": {
+            "url": "https://kai.kk.dk/about-kai/good-to-know-before-your-visit?language=da",
+            "checkedAt": "2026-12-31T02:46:25.451Z"
+          },
+          "facts": {
+            "url": "https://kai.kk.dk/vand/bassiner-i-stueetagen",
+            "checkedAt": "2026-12-07T15:38:53.639Z"
+          },
+          "status": {
+            "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai-vandkulturhuset-papiroeen",
+            "checkedAt": "2026-12-07T23:05:32.493Z"
+          },
+          "hoursSupplement": {
+            "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai",
+            "checkedAt": "2026-12-31T02:46:25.451Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Almindelig billet giver adgang til motions- og læringsbassinet. Tirsdag åbner motionsbassinet normalt kl. 08.00."
+          ],
+          "links": [
+            {
+              "title": "Billetter og adgang",
+              "url": "https://kai.kk.dk/vand"
+            },
+            {
+              "title": "Billetpriser",
+              "url": "https://svoemkbh.kk.dk/billetter/priser"
+            },
+            {
+              "title": "Driftsstatus",
+              "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai-vandkulturhuset-papiroeen"
+            }
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://kai.kk.dk/sites/default/files/styles/4_3_1392/public/2026-12/Rasmus_Hjortshoj__Vandkulturhuset_PRESS_WEB-10.jpg.avif?itok=a7iwg7Cc",
+            "source": "https://kai.kk.dk/forside/presse/pressepakke-05122026?language=da",
+            "publisher": "Rasmus Hjortshøj / Københavns Kommune",
+            "caption": "Simbassäng",
+            "cover": true
+          },
+          {
+            "url": "https://kai.kk.dk/sites/default/files/styles/4_3_1392/public/2026-12/Rasmus_Hjortshoj__Vandkulturhuset_PRESS_WEB-24.jpg.avif?itok=cMemD5iz",
+            "source": "https://kai.kk.dk/forside/presse/pressepakke-05122026?language=da",
+            "publisher": "Rasmus Hjortshøj / Københavns Kommune",
+            "caption": "Utomhuspool",
+            "cover": false
+          },
+          {
+            "url": "https://kai.kk.dk/sites/default/files/styles/4_3_1392/public/2026-12/Rasmus_Hjortshoj__Vandkulturhuset_PRESS_WEB-5.jpg.avif?itok=fY4-DFcM",
+            "source": "https://kai.kk.dk/forside/presse/pressepakke-05122026?language=da",
+            "publisher": "Rasmus Hjortshøj / Københavns Kommune",
+            "caption": "Exteriör",
+            "cover": false
+          },
+          {
+            "url": "https://kai.kk.dk/sites/default/files/styles/4_3_1392/public/2026-12/Rasmus_Hjortshoj__Vandkulturhuset_PRESS_WEB-18.jpg.avif?itok=iL3_fRBL",
+            "source": "https://kai.kk.dk/forside/presse/pressepakke-05122026?language=da",
+            "publisher": "Rasmus Hjortshøj / Københavns Kommune",
+            "caption": "Bastu",
+            "cover": false
+          }
+        ],
+        "admission": [
+          {
+            "url": "https://svoemkbh.kk.dk/nyheder/nye-priser-i-2027",
+            "checkedAt": "2026-12-30T17:16:41.395Z",
+            "title": "Entré",
+            "scope": "Enkeltbillet",
+            "prices": [
+              "Voksen 58 kr. i 2026 og 60 kr. i 2027",
+              "Barn 7–14 år 31 kr. i 2026 og 32 kr. i 2027",
+              "Weekend 2026 – voksen 72 kr., barn 40 kr.",
+              "Weekend 2027 – voksen 74 kr., barn 41 kr.",
+              "Børn under 7 år gratis"
+            ],
+            "terms": [
+              "Grøn tid på hverdage kl. 6–15 har lavere priser.",
+              "Tillæg for 30 minutter i varmtvandsbassinet er 40 kr. i 2026 og 41 kr. i 2027."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dk-kai-vandkulturhuset-papiroeen-varmtvand",
+        "name": "Opvarmede bassiner",
+        "environment": "mixed",
+        "address": "Papirøen 47, 1436 København K",
+        "location": [
+          55.6797054,
+          12.5980738
+        ],
+        "website": "https://kai.kk.dk/vand/opvarmede-udendoersbassiner",
+        "hours": [
+          {
+            "label": "Dalbassin",
+            "kind": "swim",
+            "week": [
+              [
+                {
+                  "start": 360,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 600
+                },
+                {
+                  "start": 840,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1230
+                }
+              ]
+            ],
+            "notes": [],
+            "source": {
+              "url": "https://kai.kk.dk/about-kai/good-to-know-before-your-visit?language=da",
+              "checkedAt": "2026-12-31T02:46:25.451Z"
+            },
+            "poolName": "Dalbassin"
+          },
+          {
+            "label": "Onsen-bad",
+            "kind": "swim",
+            "week": [
+              [
+                {
+                  "start": 360,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 600
+                },
+                {
+                  "start": 840,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1230
+                }
+              ]
+            ],
+            "notes": [],
+            "source": {
+              "url": "https://kai.kk.dk/about-kai/good-to-know-before-your-visit?language=da",
+              "checkedAt": "2026-12-31T02:46:25.451Z"
+            },
+            "poolName": "Onsen-bad"
+          },
+          {
+            "label": "Kaskadebassin",
+            "kind": "swim",
+            "week": [
+              [
+                {
+                  "start": 360,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1230
+                }
+              ]
+            ],
+            "notes": [],
+            "source": {
+              "url": "https://kai.kk.dk/about-kai/good-to-know-before-your-visit?language=da",
+              "checkedAt": "2026-12-31T02:46:25.451Z"
+            },
+            "poolKind": "leisure",
+            "poolName": "Kaskadebassin"
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "from": "2026-12-24",
+            "to": "2026-12-24",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 720
+              }
+            ]
+          },
+          {
+            "from": "2026-12-25",
+            "to": "2026-12-25",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 540,
+                "end": 900
+              }
+            ]
+          },
+          {
+            "from": "2026-12-26",
+            "to": "2026-12-26",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 540,
+                "end": 900
+              }
+            ]
+          },
+          {
+            "from": "2026-12-31",
+            "to": "2026-12-31",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 720
+              }
+            ]
+          },
+          {
+            "from": "2027-01-01",
+            "to": "2027-01-01",
+            "kind": "swim",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-31",
+            "to": "2026-12-31",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 600,
+                "end": 720
+              }
+            ],
+            "label": "Kaskadebassin"
+          }
+        ],
+        "notices": [
+          {
+            "text": "Der forekommer ventetid på mere end 1 time for at komme ind i KAI og kø for at benytte de mest besøgte bassiner. Dette gælder særligt mellem kl. 9.30 til 19.00 i weekenden og ferieperioder.",
+            "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai",
+            "from": "2026-12-31",
+            "to": "2026-12-31"
+          },
+          {
+            "text": "Vådelevatoren er ude af drift.",
+            "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai",
+            "from": "2026-12-31",
+            "to": "2026-12-31"
+          }
+        ],
+        "pools": [
+          {
+            "name": "Kaskadebassin",
+            "kind": "leisure",
+            "temperature": [
+              32,
+              32
+            ],
+            "temperatureSource": {
+              "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai-vandkulturhuset-papiroeen",
+              "checkedAt": "2026-12-07T15:38:53.639Z"
+            }
+          },
+          {
+            "name": "Dalbassin",
+            "kind": "leisure",
+            "length": 30,
+            "temperature": [
+              26,
+              26
+            ],
+            "temperatureSource": {
+              "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai-vandkulturhuset-papiroeen",
+              "checkedAt": "2026-12-07T15:38:53.639Z"
+            }
+          },
+          {
+            "name": "Onsen-bad",
+            "kind": "leisure",
+            "temperature": [
+              36,
+              36
+            ],
+            "temperatureSource": {
+              "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai-vandkulturhuset-papiroeen",
+              "checkedAt": "2026-12-07T15:38:53.639Z"
+            }
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": null
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": null
+          },
+          "accessible": {
+            "available": true,
+            "source": {
+              "url": "https://kai.kk.dk/about-kai/good-to-know-before-your-visit?language=da",
+              "checkedAt": "2026-12-30T04:24:11.696Z"
+            }
+          },
+          "cafe": {
+            "available": false,
+            "source": {
+              "url": "https://kai.kk.dk/about-kai/good-to-know-before-your-visit?language=da",
+              "checkedAt": "2026-12-30T04:24:11.696Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [
+          {
+            "title": "Køb billet",
+            "url": "https://computicket.dk/kbhswc"
+          }
+        ],
+        "sources": {
+          "hours": {
+            "url": "https://kai.kk.dk/about-kai/good-to-know-before-your-visit?language=da",
+            "checkedAt": "2026-12-31T02:46:25.451Z"
+          },
+          "facts": {
+            "url": "https://kai.kk.dk/vand/opvarmede-udendoersbassiner",
+            "checkedAt": "2026-12-07T15:38:53.639Z"
+          },
+          "status": {
+            "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai-vandkulturhuset-papiroeen",
+            "checkedAt": "2026-12-07T15:38:53.639Z"
+          },
+          "hoursSupplement": {
+            "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai",
+            "checkedAt": "2026-12-31T02:46:25.451Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Almindelig billet med varmtvandstillæg giver adgang. De to udendørsbassiner holder pause onsdag kl. 10–14."
+          ],
+          "links": [
+            {
+              "title": "Billetter og adgang",
+              "url": "https://kai.kk.dk/vand"
+            },
+            {
+              "title": "Billetpriser",
+              "url": "https://svoemkbh.kk.dk/billetter/priser"
+            },
+            {
+              "title": "Driftsstatus",
+              "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai-vandkulturhuset-papiroeen"
+            }
+          ]
+        },
+        "admission": [
+          {
+            "url": "https://svoemkbh.kk.dk/nyheder/nye-priser-i-2027",
+            "checkedAt": "2026-12-30T17:16:41.395Z",
+            "title": "Tillægsbillet",
+            "scope": "Varmtvandsbassin",
+            "prices": [
+              "30 minutter 40 kr. i 2026 og 41 kr. i 2027"
+            ],
+            "terms": [
+              "Tillægget betales ud over entréen."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dk-kai-vandkulturhuset-papiroeen-wellness",
+        "name": "KAI Wellness",
+        "environment": "indoor",
+        "address": "Papirøen 47, 1436 København K",
+        "location": [
+          55.6797054,
+          12.5980738
+        ],
+        "website": "https://kai.kk.dk/vand/kai-wellness",
+        "hours": [],
+        "holidays": [],
+        "exceptions": [],
+        "notices": [
+          {
+            "text": "Dampbadet er midlertidigt ude af drift ifølge SvømKBH.",
+            "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai-vandkulturhuset-papiroeen",
+            "from": "2026-12-08",
+            "to": "2026-12-08"
+          },
+          {
+            "text": "Der forekommer ventetid på mere end 1 time for at komme ind i KAI og kø for at benytte de mest besøgte bassiner. Dette gælder særligt mellem kl. 9.30 til 19.00 i weekenden og ferieperioder.",
+            "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai",
+            "from": "2026-12-31",
+            "to": "2026-12-31"
+          },
+          {
+            "text": "Vådelevatoren er ude af drift.",
+            "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai",
+            "from": "2026-12-31",
+            "to": "2026-12-31"
+          },
+          {
+            "text": "Temperaturen i Isbassinet er for høj.",
+            "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai",
+            "from": "2026-12-31",
+            "to": "2026-12-31"
+          },
+          {
+            "text": "Vedligeholdelse i KAI Wellness: Terapibassin og Ildbassin mandag kl. 10.00–14.00; Isbassin onsdag kl. 10.00–14.00.",
+            "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai",
+            "from": "2026-12-31",
+            "to": "2026-12-31"
+          }
+        ],
+        "pools": [
+          {
+            "name": "Terapibassin",
+            "kind": "leisure",
+            "temperature": [
+              36,
+              36
+            ],
+            "temperatureSource": {
+              "url": "https://kai.kk.dk/vand/kai-wellness",
+              "checkedAt": "2026-12-07T15:38:53.639Z"
+            }
+          },
+          {
+            "name": "Ildbassin",
+            "kind": "leisure",
+            "temperature": [
+              42,
+              42
+            ],
+            "temperatureSource": {
+              "url": "https://kai.kk.dk/vand/kai-wellness",
+              "checkedAt": "2026-12-07T15:38:53.639Z"
+            }
+          },
+          {
+            "name": "Isbassin",
+            "kind": "leisure",
+            "temperature": [
+              15,
+              15
+            ],
+            "temperatureSource": {
+              "url": "https://kai.kk.dk/vand/kai-wellness",
+              "checkedAt": "2026-12-07T15:38:53.639Z"
+            }
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://kai.kk.dk/vand/kai-wellness",
+              "checkedAt": "2026-12-07T15:38:53.639Z"
+            }
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": null
+          },
+          "relaxArea": {
+            "available": true,
+            "source": {
+              "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai-vandkulturhuset-papiroeen",
+              "checkedAt": "2026-12-08T05:29:33.679Z"
+            }
+          },
+          "accessible": {
+            "available": true,
+            "source": {
+              "url": "https://kai.kk.dk/about-kai/good-to-know-before-your-visit?language=da",
+              "checkedAt": "2026-12-30T04:24:11.696Z"
+            }
+          },
+          "cafe": {
+            "available": false,
+            "source": {
+              "url": "https://kai.kk.dk/about-kai/good-to-know-before-your-visit?language=da",
+              "checkedAt": "2026-12-30T04:24:11.696Z"
+            }
+          },
+          "babysim": {
+            "available": false,
+            "source": {
+              "url": "https://kai.kk.dk/vand",
+              "checkedAt": "2026-12-30T04:24:09.500Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [
+          {
+            "title": "Book KAI Wellness",
+            "url": "https://computicket.dk/kbhswc/booking?organizers=103829"
+          }
+        ],
+        "sources": {
+          "hours": {
+            "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai-vandkulturhuset-papiroeen",
+            "checkedAt": ""
+          },
+          "facts": {
+            "url": "https://kai.kk.dk/vand/kai-wellness",
+            "checkedAt": "2026-12-07T15:38:53.639Z"
+          },
+          "status": {
+            "url": "https://kai.kk.dk/about-kai/good-to-know-before-your-visit?language=da",
+            "checkedAt": "2026-12-31T02:46:25.451Z"
+          },
+          "booking": {
+            "url": "https://kai.kk.dk/about-kai/good-to-know-before-your-visit?language=da",
+            "checkedAt": "2026-12-31T02:46:25.451Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Kræver wellnessbillet og tidsbestilling. Minimumsalder 15 år. Wellnessbilletten giver også adgang til de øvrige bassiner."
+          ],
+          "links": [
+            {
+              "title": "Billetter og adgang",
+              "url": "https://kai.kk.dk/vand"
+            },
+            {
+              "title": "Billetpriser",
+              "url": "https://svoemkbh.kk.dk/billetter/priser"
+            },
+            {
+              "title": "Driftsstatus",
+              "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai-vandkulturhuset-papiroeen"
+            }
+          ]
+        },
+        "spaSource": "https://kai.kk.dk/vand/kai-wellness",
+        "spaName": "KAI Wellness",
+        "reservationOnly": true,
+        "photos": [
+          {
+            "url": "https://kai.kk.dk/sites/default/files/styles/hero_desktop_fallback/public/2026-11/ny%2019%20wellness.png?h=43a152fc&itok=zhoF2Obb",
+            "source": "https://kai.kk.dk/water/kai-wellness",
+            "publisher": "Københavns Kommune",
+            "caption": "KAI Wellness",
+            "cover": true
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      "KAI",
+      "Papirøen",
+      "Water Culture House",
+      "Paper Island"
+    ]
+  }
+]

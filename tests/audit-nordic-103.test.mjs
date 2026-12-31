@@ -296,6 +296,9 @@ for (const catalogue of [denmark, norway, iceland]) {
           const prior = rule.preservedTemperature;
           section.pools = [{ ...structuredClone(prior.basin), temperatureSource: { url: prior.source.url, checkedAt: prior.checkedAt } }];
           section.sources.poolMeasurements = structuredClone(prior.source);
+        } else if (rule.geometryPrior) {
+          section.pools = structuredClone(rule.geometryPrior);
+          delete section.sources.poolMeasurements;
         } else if (rule.inventory?.length === 0) delete section.sources.poolMeasurements;
         else section.sources.poolMeasurements = { url: rule.url, checkedAt: before };
         const apply = date => applyNordicPoolReview(market, facility, section, entry, date);
@@ -309,7 +312,11 @@ for (const catalogue of [denmark, norway, iceland]) {
         for (const observation of rule.pools) {
           const pool = section.pools.find(p => p.name === observation.name);
           assert.ok(pool, id + " " + observation.name);
-          assert.ok(observation.proof.length > 4);
+          // An unchanged sibling without geometry is deliberately retained,
+          // not represented as a new measurement from the reviewed page.
+          if (!rule.geometryPrior || ["measuredLength","width","depth","depthMaximum"].some(key => observation[key] !== undefined)) {
+            assert.ok(observation.proof.length > 4);
+          }
           if (observation.quantity) assert.equal(pool.quantity, observation.quantity);
           const source = { url: rule.url, checkedAt: rule.checkedAt };
           for (const field of ["temperature", "temperatureApproximate", "temperatureRangeApproximate", "temperatureMinimum", "lanes",

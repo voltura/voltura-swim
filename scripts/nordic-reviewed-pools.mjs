@@ -81,7 +81,37 @@ function recordFirstLayout(section, review, source, rechecked) {
   return true;
 }
 
+// Upgrade an exact, previously unproven geometry inventory as one
+// observation. Temperature and lane provenance are independent and stay
+// untouched; no other existing dimensions can acquire the new source.
+const geometryFields = ["name","kind","length","width","depth","depthMaximum","depthApproximate","swimLength","quantity","restricted"];
+const geometryOf = pool => Object.fromEntries(geometryFields.filter(field => pool[field] !== undefined)
+  .map(field => [field, pool[field]]));
+function recordGeometryEdition(section, review, source, rechecked) {
+  const prior = review.geometryPrior, current = section.sources.poolMeasurements;
+  if (section.id !== review.sectionId || source.url !== review.url ||
+      !(Date.parse(source.checkedAt) >= Date.parse(review.checkedAt)) ||
+      section.poolCount !== undefined || !Array.isArray(prior) ||
+      !prior.length || prior.length !== section.pools.length || review.pools.length !== prior.length ||
+      new Set(prior.map(p => p.name)).size !== prior.length ||
+      review.pools.some((p,i) => p.name !== prior[i].name || p.kind !== prior[i].kind)) return false;
+  const before = section.pools.map(geometryOf);
+  const next = review.pools.map(rule => geometryOf(measuredPool(rule, source)));
+  if (prior.some((pool,i) => Object.keys(pool).some(field => next[i][field] === undefined) ||
+      ["name","kind","quantity","restricted","swimLength"].some(field => pool[field] !== next[i][field]))) return false;
+  // A geometry-only edition never removes metadata or touches a basin
+  // with an independent, more recent proof.
+  if (!current ? !isDeepStrictEqual(before, prior) : !rechecked || current.url !== source.url ||
+      !(Date.parse(current.checkedAt) >= Date.parse(review.checkedAt)) ||
+      !(Date.parse(current.checkedAt) <= Date.parse(source.checkedAt)) ||
+      !isDeepStrictEqual(before, next)) return false;
+  for (const [i,pool] of section.pools.entries()) Object.assign(pool, structuredClone(next[i]));
+  section.sources.poolMeasurements = source;
+  return true;
+}
+
 export function recordNordicPoolReview(section, review, source, rechecked = false) {
+  if (review.geometryPrior) return recordGeometryEdition(section, review, source, rechecked);
   if (review.inventory?.length === 0) return recordFirstLayout(section, review, source, rechecked);
   // A new basin may be appended only to the reviewed layout. A renamed or
   // expanded inventory needs a fresh review to avoid counting the same pool twice.

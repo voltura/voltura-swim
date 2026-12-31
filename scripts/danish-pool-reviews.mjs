@@ -4,6 +4,66 @@ import { danishFederationPoolReviews } from "./danish-federation-pool-reviews.mj
 export const danishPoolReviews = [
   ...danishFederationPoolReviews,
   {
+    sectionId: "dk-flintholm-svoemmehal",
+    website: "https://frederiksbergbadene.frederiksberg.dk/flintholm-svoemmehal",
+    destination: ["Flintholm Svømmehal","Frederiksberg Badene","147","Flintholm Svømmehal","Bernhard Bangs Alle 41, 2000 Frederiksberg","indoor",false],
+    url: "https://frederiksbergbadene.frederiksberg.dk/flintholm-svoemmehal/familieomraadet",
+    checkedAt: "2026-12-31T03:09:00.000Z",
+    digest: "62f8a9e029f7ccbc756ba69cda22a87d1f06da0e741147745b83d2ce6052cc64",
+    pools: [
+      { name: "Familiebassin", temperature: [29,29], proof: "Familiebassinet er 90 cm dybt, og vandtemperaturen er 29 grader." },
+      { name: "Soppebassin", temperature: [33,33], proof: "Det babyvenlige soppebassin byder på 33 grader varmt vand" },
+    ],
+  },
+  {
+    sectionId: "dk-kai-vandkulturhuset-papiroeen",
+    website: "https://kai.kk.dk/vand/bassiner-i-stueetagen",
+    destination: ["KAI Vandkulturhuset på Papirøen","Københavns Kommune","101","Motion og læring","Papirøen 47, 1436 København K","indoor",false],
+    url: "https://kai.kk.dk/vand/bassiner-i-stueetagen",
+    checkedAt: "2026-12-31T03:09:00.000Z",
+    digest: "efb66e5763d54c2c6b81d1f9fb65a5c8388dbdc8835382db5c07d10c76cfbb49",
+    geometryPrior: [{name:"Motionsbassin",kind:"lap",length:25},{name:"Læringsbassin",kind:"teaching",length:23}],
+    pools: [
+      // The facility page says 15 m wide but the municipal overview says
+      // 14.4 m. Do not select either conflicting measurement.
+      { name: "Motionsbassin", kind: "lap", measuredLength: 25, depth:[1.1,2], proof:"Motionsbassin 25 x 15 meter 1,1-2 meter 27°C" },
+      { name: "Læringsbassin", kind: "teaching", measuredLength: 23, width:6.5, depth:[0.7,1.1], proof:"Læringsbassin 23 x 6,5 meter 0,7-1,1 meter 29°C" },
+    ],
+  },
+  {
+    sectionId: "dk-kai-vandkulturhuset-papiroeen-varmtvand",
+    facilityId: "dk-kai-vandkulturhuset-papiroeen",
+    website: "https://kai.kk.dk/vand/opvarmede-udendoersbassiner",
+    destination: ["KAI Vandkulturhuset på Papirøen","Københavns Kommune","101","Opvarmede bassiner","Papirøen 47, 1436 København K","mixed",false],
+    url: "https://kai.kk.dk/vand/opvarmede-udendoersbassiner",
+    checkedAt: "2026-12-31T03:09:00.000Z",
+    digest: "255b1b455a10097896c3cef03a5820f7943ba56a3c14fd810d047812938914ce",
+    geometryPrior: [{ name:"Kaskadebassin",kind:"leisure" },{ name:"Dalbassin",kind:"leisure",length:30 },{ name:"Onsen-bad",kind:"leisure" }],
+    pools: [
+      // The detail page does not identify the indoor play/kaskade layout;
+      // retain it, without assigning outdoor dimensions to that basin.
+      { name:"Kaskadebassin",kind:"leisure" },
+      { name:"Dalbassin",kind:"leisure",measuredLength:30.2,width:4.5,depth:[1.1,1.1],proof:"Dalbassinet 30,2 x 4,5 meter 1,1 meter 26°C" },
+      { name:"Onsen-bad",kind:"leisure",measuredLength:8,width:6.4,depth:[1.1,1.1],proof:"Onsen 6,4 x 8 meter 1,1 meter 36°C" },
+    ],
+  },
+  {
+    sectionId: "dk-kai-vandkulturhuset-papiroeen-wellness",
+    facilityId: "dk-kai-vandkulturhuset-papiroeen",
+    website: "https://kai.kk.dk/vand/kai-wellness",
+    destination: ["KAI Vandkulturhuset på Papirøen","Københavns Kommune","101","KAI Wellness","Papirøen 47, 1436 København K","indoor",true],
+    url: "https://kai.kk.dk/vand/kai-wellness",
+    checkedAt: "2026-12-31T03:09:00.000Z",
+    digest: "8a6c005a4f0a78c9df8b52cda39b1739c66ec71a6355f4b97b1f55c67799973a",
+    geometryPrior: [{name:"Terapibassin",kind:"leisure"},{name:"Ildbassin",kind:"leisure"},{name:"Isbassin",kind:"leisure"}],
+    pools: [
+      // Both official sources agree on these sizes, but give different depths.
+      { name:"Terapibassin",kind:"leisure",measuredLength:7.4,width:4.8,proof:"Terapibassin 7,4 x 4,8 meter 1,35 meter 36°C" },
+      { name:"Ildbassin",kind:"leisure",measuredLength:4.8,width:2.3,proof:"Ildbassin 4,8 x 2,3 meter 1,1 meter 42°C" },
+      { name:"Isbassin",kind:"leisure",measuredLength:2.5,width:1.4,proof:"Isbassin 2,5 x 1,4 meter 1 meter 15°C" },
+    ],
+  },
+  {
     sectionId: "dk-hornsyld-idraetscenter",
     website: "https://www.hicenter.dk/svoemmehal.aspx",
     destination: ["Hornsyld Idrætscenter","","766","Hornsyld Idrætscenter","Nørremarksvej 3, 8783 Hornsyld","indoor",false],
