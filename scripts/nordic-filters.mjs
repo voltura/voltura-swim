@@ -1,3 +1,4 @@
+import { vordingborgTicketPage, applyVordingborgTicket } from "./danish-vordingborg-ticket.mjs";
 import { slagelsePricePage, applySlagelsePrice } from "./danish-slagelse-source.mjs";
 import { createUunisaunaReader } from "./fi-uunisauna-tickets.mjs";
 import { puikkariFilterReader } from "./puikkari-source.mjs";
@@ -74,6 +75,9 @@ export async function refreshNordicFilters({ independentOnly = false, candidate,
   const admission = danishAdmissionPage(market, facility, checkedAt, Boolean(plan), canStartSource);
   if (admission) filterSources.push({ url: admission.url, page: admission, apply: applyDanishAdmissionPage,
     adapter: "danishAdmission", independent: true });
+  const vordingborg = vordingborgTicketPage(market, facility, checkedAt, Boolean(plan), canStartSource);
+  if (vordingborg) filterSources.push({ url: vordingborg.url, page: vordingborg, apply: applyVordingborgTicket,
+    adapter: "vordingborgTicket", independent: true });
   const poster = danishTicketPoster(market, facility, checkedAt, Boolean(plan), canStartSource);
   if (poster) filterSources.push({ url: poster.url, page: poster, apply: applyDanishTicketPoster,
     adapter: "danishTicketPoster", independent: true });
