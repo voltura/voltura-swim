@@ -2322,21 +2322,54 @@ export const danishTicketReviews = [
     },
   },
   {
-    sectionId: "dk-sydthy",
-    website: "https://www.sydthykurbad.dk/aabningstider-sydthy-kurbad",
-    url: "https://www.sydthykurbad.dk/priser-info-sydthy-kurbad",
-    checkedAt: "2026-12-30T04:58:29.027Z",
-    proofs: ["Priser fra 1. januar, 2027 Tirsdag og onsdag, torsdag, fredag, søndag: 245,- kr Lørdage: 295,- kr."],
-    from: "2026-12-31T23:00:00Z",
-    until: "2027-12-30T23:00:00Z",
-    destination: ["Sydthy Kurbad","Sydthy Kurbad","787","Sydthy Kurbad","Idrætsvej 5, 7760 Hurup Thy","mixed",false],
-    digest: "732405d0b5b563b67097029fd5f645047e3504099822c20733bd49ce43879960",
-    offer: {
-      title: "Entré",
-      scope: "Entré til kurbadet fra 1. januar 2027",
-      prices: ["Tirsdag til fredag og søndag 245 kr.","Lørdag 295 kr."],
-      terms: [],
+    "sectionId": "dk-sydthy",
+    "website": "https://www.sydthykurbad.dk/aabningstider-sydthy-kurbad",
+    "url": "https://www.sydthykurbad.dk/priser-info-sydthy-kurbad",
+    "checkedAt": "2026-12-31T10:30:46.953Z",
+    "destination": [
+      "Sydthy Kurbad",
+      "Sydthy Kurbad",
+      "787",
+      "Sydthy Kurbad",
+      "Idrætsvej 5, 7760 Hurup Thy",
+      "mixed",
+      false
+    ],
+    "digest": "732405d0b5b563b67097029fd5f645047e3504099822c20733bd49ce43879960",
+    "proofs": [
+      "Priser fra 1. januar, 2027 Tirsdag og onsdag, torsdag, fredag, søndag: 245,- kr Lørdage: 295,- kr.",
+      "Entrebilletten inkluderer Entre – inde og ude Badesko Frugt, te, kaffe og vand",
+      "Du har også mulighed for at leje et håndklæde for 25 kr. og en badekåbe for 40 kr.",
+      "Vi modtager officielle ledsagerkort, på alle hverdage i kurbadet. Kortet skal medbringes ved ankomst.",
+      "Vi har en aldersgrænse på 18 år. Dog er der hver tirsdag og onsdag “Teendagdage”, hvor børn fra 13 år må komme ind ifølge med en voksen.",
+      "Det er nødvendig at booke sit besøg i kurbadet."
+    ],
+    "offer": {
+      "title": "Entré",
+      "scope": "Entré til kurbadet fra 1. januar 2027",
+      "prices": [
+        "Tirsdag til fredag og søndag 245 kr.",
+        "Lørdag 295 kr."
+      ],
+      "terms": [
+        "Inde og ude, badesko, frugt, te, kaffe og vand inkluderet; medbring badetøj. Håndklæde kan lejes for 25 kr.; badekåbe 40 kr.",
+        "Book besøget. Aldersgrænse 18 år; tirsdag og onsdag teendage fra 13 år med voksen.",
+        "Officielle ledsagerkort accepteres på hverdage; medbring kortet."
+      ]
     },
+    "from": "2026-12-31T23:00:00Z",
+    "until": "2027-12-30T23:00:00Z",
+    "previous": {
+      "url": "https://www.sydthykurbad.dk/priser-info-sydthy-kurbad",
+      "checkedAt": "2026-12-30T04:58:29.027Z",
+      "title": "Entré",
+      "scope": "Entré til kurbadet fra 1. januar 2027",
+      "prices": [
+        "Tirsdag til fredag og søndag 245 kr.",
+        "Lørdag 295 kr."
+      ],
+      "terms": []
+    }
   },
   {
     sectionId: "dk-sydthy-svoemmebad",
@@ -3665,5 +3698,143 @@ export const danishTicketReviews = [
     "pdfPage": 1,
     "from": "2026-12-31T23:00:00Z",
     "until": "2027-12-31T23:00:00Z"
+  },
+  {
+    "sectionId": "dk-skodsborg",
+    "website": "https://skodsborg.dk/spaoplevelser-spa-day/",
+    "url": "https://skodsborg.dk/spaoplevelser-spa-day/",
+    "checkedAt": "2026-12-31T10:30:46.998Z",
+    "destination": [
+      "Kurhotel Skodsborg Spa",
+      "Kurhotel Skodsborg",
+      "230",
+      "Kurhotel Skodsborg Spa",
+      "Skodsborg Strandvej 139, 2942 Skodsborg",
+      "mixed",
+      false
+    ],
+    "digest": "f1cc24126685389ca7c77c45a571573f2931e236f3f5bed274214086cf0bc995",
+    "proofs": [
+      "Pakken inkluderer: Spa Minimum 15 år Badekåbe m.m. Badekåbe, håndklæde og slippers Privat strand",
+      "Spa Day Pris pr. dag 895 kr. Spa Day 10 x klippekort Pris for 10 klip 7.200 kr."
+    ],
+    "offer": {
+      "title": "Spa Day",
+      "scope": "Dagsspa",
+      "prices": [
+        "895 kr. pr. dag",
+        "10-klippekort 7.200 kr."
+      ],
+      "terms": [
+        "Spa Day er fra 15 år. Badekåbe, håndklæde, slippers og adgang til privat strand er inkluderet.",
+        "Tjek ledighed og book Spa Day hos hotellet."
+      ]
+    }
+  },
+  {
+    "sectionId": "dk-kurbad-limfjorden",
+    "website": "https://kurbadlimfjorden.dk/dagspa/dagspa-entre/",
+    "url": "https://kurbadlimfjorden.dk/dagspa/dagspa-entre/",
+    "checkedAt": "2026-12-31T10:30:46.838Z",
+    "destination": [
+      "Kurbad Limfjorden",
+      "Kurbad Limfjorden",
+      "671",
+      "Kurbad Limfjorden",
+      "Ved Fjorden 6A, 7600 Struer",
+      "mixed",
+      false
+    ],
+    "digest": "ea76d739c24e0be5b4473e2047d81df6526ee3da5605da39159c0f3b5d6dd4ad",
+    "proofs": [
+      "Pris pr. person Søndag: 249 kr. Tirsdag–torsdag: 299 kr. Fredag: 349 kr. Lørdag: 399 kr.",
+      "Alder Fra 18 år. Unge på 16–17 år er velkomne sammen med en voksen. Søndag er der familieåbent for alle aldre.",
+      "Medbring Badetøj og egne badesko eller slippers, gerne skridsikre.",
+      "Adgang til hele kurbadet: bassiner, udespa, saunaer og dampbad Badekåbe og håndklæde Kaffe, te, kakao og frugt i wellness lounge"
+    ],
+    "offer": {
+      "title": "Dagspa Entré",
+      "scope": "Dagsspa på booket tidspunkt",
+      "prices": [
+        "Tirsdag–torsdag 299 kr.",
+        "Fredag 349 kr.",
+        "Lørdag 399 kr.",
+        "Søndag 249 kr."
+      ],
+      "terms": [
+        "Almindelig adgang fra 18 år; 16–17-årige sammen med en voksen. Søndag familieåbent for alle aldre med et voksent familiemedlem.",
+        "Hele kurbadet, badekåbe, håndklæde og kaffe/te/kakao/frugt inkluderet; saunagus på udvalgte dage. Medbring badetøj og egne badesko/slippers.",
+        "Book et ledigt tidsrum; tjek særåbning og feriedage."
+      ]
+    }
+  },
+  {
+    "sectionId": "dk-himmerland",
+    "website": "https://himmerlandresort.dk/aktiviteter/spa/",
+    "url": "https://himmerlandresort.dk/aktiviteter/spa/",
+    "checkedAt": "2026-12-31T10:30:47.425Z",
+    "destination": [
+      "HimmerLand Spa & Wellness",
+      "HimmerLand",
+      "820",
+      "HimmerLand Spa & Wellness",
+      "Lars Larsens Vej 1, 9640 Farsø",
+      "mixed",
+      false
+    ],
+    "digest": "067e0d60f59b3888ffe593ed02dca14d7e2a6cba366b1d71e0bc2985784c9a1a",
+    "proofs": [
+      "Mandag – torsdag 445,- pr. person. Som overnattende gæst er prisen 400,- pr. person. Fredag, lørdag, søndag og helligdage 595,- pr. person.",
+      "Når I bestiller en spadag, får I 3 timers adgang til vores stemningsfulde spa- og wellnessområde samt lån af badekåbe, håndklæde og futter.",
+      "Aldersgrænse: 16 år – der findes på udvalgte datoer familiespadage – hvor der vil være adgang for børn fra 6 år.",
+      "Vi anbefaler, at du booker ønskede behandlinger og spaentré på forhånd, da vi ikke kan garantere ledige tider ved kort varsel."
+    ],
+    "offer": {
+      "title": "Spadag",
+      "scope": "3 timers dagsspa",
+      "prices": [
+        "Mandag–torsdag 445 kr. pr. person",
+        "Fredag, lørdag, søndag og helligdage 595 kr. pr. person"
+      ],
+      "terms": [
+        "3 timers adgang, lån af badekåbe, håndklæde og futter. Medbring badetøj.",
+        "Aldersgrænse 16 år; på udvalgte familiespadage adgang fra 6 år.",
+        "Forudbestilling anbefales – ledighed garanteres ikke ved kort varsel."
+      ]
+    }
+  },
+  {
+    "sectionId": "dk-vejlefjord",
+    "website": "https://www.hotelvejlefjord.dk/en/spa-and-treatments/spa-entrance",
+    "url": "https://www.hotelvejlefjord.dk/spa-behandlinger/spaentre",
+    "checkedAt": "2026-12-31T10:30:47.586Z",
+    "destination": [
+      "Hotel Vejlefjord Spa",
+      "Hotel Vejlefjord",
+      "766",
+      "Hotel Vejlefjord Spa",
+      "Sanatorievej 26, 7140 Stouby",
+      "mixed",
+      false
+    ],
+    "digest": "691a85815c482c275dfb9357b8cacaac2d7096afd4809fd9d7b5f8012d9dcc36",
+    "proofs": [
+      "Entré til De Termiske Bade - 4 timers varighed",
+      "Lån af badekåbe og håndklæder Medbring egne slippers",
+      "Priser og booking Mandag, tirsdag, onsdag, torsdag og fredag Fra 630 kr Lørdag, søndag + helligdage Fra 770 kr Udvalgte søndag aftener Fra 520 kr"
+    ],
+    "offer": {
+      "title": "Spaentré",
+      "scope": "4 timers adgang til De Termiske Bade",
+      "prices": [
+        "Mandag–fredag fra 630 kr.",
+        "Lørdag, søndag og helligdage fra 770 kr.",
+        "Udvalgte søndag aftener fra 520 kr."
+      ],
+      "terms": [
+        "Frisk frugt, vand, kaffe/te og lån af badekåbe og håndklæder inkluderet. Medbring egne slippers.",
+        "Priser er de annoncerede fra-priser; tjek den valgte dato og år i onlinebookingen."
+      ]
+    }
   },
 ];

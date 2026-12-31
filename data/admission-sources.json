@@ -2977,11 +2977,42 @@
   ],
   "heby-arena": [
     {
+      "url": "https://www.heby.se/download/18.f117e2619b7018caf4ab873/1795766979659/Taxor%20och%20avgifter%202026.pdf#page=8",
+      "advertisedAt": "https://www.heby.se/organisation-plats-och-politik/sammantraden-handlingar-och-styrande-dokument/styrande-dokument",
+      "title": "Priser och badentré 2026",
+      "format": "pdf",
+      "prices": true,
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31",
+      "pdfTable": {
+        "page": 8,
+        "start": "BAD",
+        "end": "Halvårskort, bad (3-17 år)",
+        "labels": "^Enkelbiljett, bad \\((?:3-17 år|18 år och över|pensionär/studerande)\\)$",
+        "labelX": [
+          70,
+          90
+        ],
+        "amountX": [
+          375,
+          415
+        ],
+        "columnHeading": "2026",
+        "count": 3
+      },
+      "requiredPriceRows": 3
+    },
+    {
       "url": "https://www.heby.se/hebyarena",
       "title": "Priser och badentré",
       "prices": true,
       "heading": "Priser bad",
-      "caption": "Priser enkelbiljett 2026"
+      "caption": "Priser enkelbiljett 2027",
+      "calendarYear": true,
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 3,
+      "priceRows": "^(?:Barn \\(3-17 år\\)|Vuxen|Pensionär eller studerande) – \\d+ kronor$"
     }
   ],
   "hede-camping-utomhusbad": [
@@ -8277,6 +8308,42 @@
       "priceRows": "^Öppen sommartid juni-augusti[.] Önskar man endast besöka utomhuspoolen kostar det \\d+ kr för vuxen och \\d+ kr för barn[.] Gäller i mån av plats[.]$",
       "requiredPriceRows": 1,
       "retainLastGoodOnFailure": true
+    },
+    {
+      "url": "https://www.vann.se/spa/dagspa/morgonspa/",
+      "title": "Morgonspa (spa med frukost och lunch)",
+      "selector": "html:has(head link[rel=canonical][href='https://www.vann.se/spa/dagspa/morgonspa/']):has(h1:contains('Morgonspa')):has(p:contains('Frukostbuffé')):has(p:contains('Lunch kl. 12.30')) .wpb_text_column.priset",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^PRIS (?:HELG|VARDAG) \\d+ KR PER PERSON$",
+      "requiredPriceRows": 2
+    },
+    {
+      "url": "https://www.vann.se/spa/dagspa/lunchspa/",
+      "title": "Lunchspa (spa med lunch)",
+      "selector": "html:has(head link[rel=canonical][href='https://www.vann.se/spa/dagspa/lunchspa/']):has(h1:contains('Lunchspa')):has(p:contains('Lunch kl. 13.30')) .wpb_text_column.priset",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^PRIS (?:HELG|VARDAG): \\d+ KR PER PERSON$",
+      "requiredPriceRows": 2
+    },
+    {
+      "url": "https://www.vann.se/spa/dagspa/vaskustlyx/",
+      "title": "Västkustlyx (spa med räkmacka)",
+      "selector": "html:has(head link[rel=canonical][href='https://www.vann.se/spa/dagspa/vaskustlyx/']):has(h1:contains('Västkustlyx')):has(p:contains('Klassisk västkusträkmacka')) .wpb_text_column.priset",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^PRIS \\d+ KR PER PERSON$",
+      "requiredPriceRows": 1
+    },
+    {
+      "url": "https://www.vann.se/spa/dagspa/aftonlyx/",
+      "title": "Aftonlyx – söndag till torsdag",
+      "selector": "html:has(head link[rel=canonical][href='https://www.vann.se/spa/dagspa/aftonlyx/']):has(h1:contains('Aftonlyx')) .wpb_text_column.priset",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^PRIS SÖNDAG-TORSDAG \\d+:- PER PERSON$",
+      "requiredPriceRows": 1
     }
   ],
   "vannasbadet": [
@@ -10258,6 +10325,83 @@
       "priceRows": "^(?:Pris (?:vardag|helg): \\d+ (?:kr|SEK)|Barn tom 13 år \\d+ (?:kr|SEK) \\(gäller under särskilda barntider\\))$",
       "requiredPriceRows": 3,
       "retainLastGoodOnFailure": true
+    }
+  ],
+  "lognas-gard-spa": [
+    {
+      "url": "https://www.lognasgard.se/spa/dagspa",
+      "prices": true,
+      "rows": "tr",
+      "selector": "html:has(h1:contains('DagSpa & KvällsSpa i Halland')) table:has(tr:first-child > td:first-child:contains('Spaentré')):not(:has(tr:first-child > td:first-child:contains('barn')))",
+      "labelColumn": "Spaentré",
+      "title": "Vuxna – dag- och kvällspaket (mån–tors)",
+      "priceColumns": [
+        "Mån–tors"
+      ],
+      "priceRows": "^(?:DagSpa & frukost(?:buffé|- och lunchbuffé)|DagSpa fm & lunchbuffé|DagSpa em & lunchbuffé.*|DagSpa em kl[.] 13-18 & ?3-rätters middag.*|Endast Spa kl[.] 18-22|KvällsSpa kl[.] 18-22 & ?3-rätters middag) \\(Mån–tors\\) – \\d+ kr$",
+      "requiredPriceRows": 7
+    },
+    {
+      "url": "https://www.lognasgard.se/spa/dagspa",
+      "prices": true,
+      "rows": "tr",
+      "selector": "html:has(h1:contains('DagSpa & KvällsSpa i Halland')) table:has(tr:first-child > td:first-child:contains('Spaentré')):not(:has(tr:first-child > td:first-child:contains('barn')))",
+      "labelColumn": "Spaentré",
+      "title": "Vuxna – dag- och kvällspaket (fre–sön)",
+      "priceColumns": [
+        "Fre–sön"
+      ],
+      "priceRows": "^(?:DagSpa & frukost(?:buffé|- och lunchbuffé)|DagSpa fm & lunchbuffé|DagSpa em & lunchbuffé.*|DagSpa em kl[.] 13-18 & ?3-rätters middag.*|Endast Spa kl[.] 18-22|KvällsSpa kl[.] 18-22 & ?3-rätters middag) \\(Fre–sön\\) – \\d+ kr$",
+      "requiredPriceRows": 7
+    },
+    {
+      "url": "https://www.lognasgard.se/spa/dagspa",
+      "prices": true,
+      "rows": "tr",
+      "selector": "html:has(h1:contains('DagSpa & KvällsSpa i Halland')) table:has(tr:first-child > td:first-child:contains('Spaentré barn 2-12 år'))",
+      "labelColumn": "Spaentré barn 2-12 år",
+      "title": "Barn 2–12 år – dagspapaket (kontrollera valda barntider)",
+      "priceColumns": [
+        "Mån–tors",
+        "Fre–sön"
+      ],
+      "priceRows": "^(?:DagSpa & frukost(?:buffé|- och lunchbuffé)|DagSpa fm & lunchbuffé|DagSpa em & lunchbuffé|DagSpa em kl[.] 13-18 & ?3-rätters middag) \\(Spaentré barn 2-12 år\\) \\((?:Mån–tors|Fre–sön)\\) – \\d+ kr$",
+      "requiredPriceRows": 10
+    }
+  ],
+  "the-lamp-spa": [
+    {
+      "url": "https://www.thelamphotel.se/spa/daylight",
+      "title": "Day Light – dagspa 08–16 med lunch",
+      "selector": "section:has(h3:contains('DAY LIGHT'):contains('08:00'):contains('16:00'))",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^Söndag till fredag \\d[\\d ]+ SEK/person$",
+      "requiredPriceRows": 1,
+      "terms": "^Lunch i Spa Lounge"
+    },
+    {
+      "url": "https://www.thelamphotel.se/spa/midlight",
+      "title": "Mid Light – dagspa 12–16 med lunch",
+      "selector": "section:has(h3:contains('MID LIGHT'):contains('12:00'):contains('16:00'))",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^Måndag — Torsdag \\d[\\d ]+ SEK/person Fredag — Söndag \\d[\\d ]+ SEK/person$",
+      "requiredPriceRows": 1,
+      "terms": "^Lunch serveras i vår spa lounge"
+    }
+  ],
+  "hooks-herrgard-spa": [
+    {
+      "url": "https://www.hooksherrgard.se/paket/dagspa-deluxe/",
+      "title": "Dagspa Deluxe – vardag 09–16, med frukost och pokebowl",
+      "selector": "html:has(h1:contains('Dagspa Deluxe')) div:has(>h2:contains('Dagspa Deluxe vardag')):has(li:contains('Spaentré 9.00-16.00')):has(li:contains('Pokebowl med kyckling eller lax i spabaren'))",
+      "rows": "p,li",
+      "prices": true,
+      "priceRows": "^Pris från: \\d+ kr, måndag-fredag$",
+      "requiredPriceRows": 1,
+      "terms": "^(?:Spaentré 9[.]00-16[.]00|Pokebowl med kyckling eller lax i spabaren)$",
+      "requireTerms": true
     }
   ]
 }

@@ -997,6 +997,21 @@ test("OPPKOK distinguishes exclusive hire from shared sauna without advertising 
 
 test("Norwegian first programmes start from exact blank venues and keep unverified holidays unknown", () => {
   for (const { id } of norwegianFirstProgrammes) {
+    // The municipal Friskus event has a dedicated structural fixture in
+    // norway-dec31-nesodden-venue.test.mjs. A generic article must fail;
+    // still require exact blank-record route registration here.
+    if (id === "no-nesodden-folkebad") {
+      const spec = norwegianFirstProgrammes.find(row => row.id === id);
+      const section = { id, name: spec.name, website: spec.url, environment: "indoor", address: spec.address,
+        location: spec.location, hours: [], exceptions: [], holidays: [], sources: { hours: { url: spec.url, checkedAt: "" } } };
+      const f = { id, name: spec.name, municipalityCode: spec.code, operator: spec.operator, sections: [section] };
+      const route = nordicRoute("no",f,new Date(checkedAt));
+      assert.equal(route.norwegian.id,id);
+      const plan=[];planNordicSections(route,f,(...item)=>plan.push(item));
+      assert.ok(plan.some(([key,field])=>key===id&&field==="hours"));
+      assert.throws(()=>route.norwegian.parse(winterFixture,{url:spec.url,checkedAt},id),/identity or visibility changed/u);
+      continue;
+    }
     const { spec, pool, result, parse, source } = norwayWinterSample(id);
     const website = spec.website ?? spec.url;
     const section = {

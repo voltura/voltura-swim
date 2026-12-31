@@ -2,6 +2,44 @@ import { icelandRenewableTickets } from "./iceland-renewable-tickets.mjs";
 
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const icelandTicketReviews = [
+  {"sectionId":"is-meisauna-akureyri","destination":["MeiSauna Akureyri","MeiSauna","6000","MeiSauna Akureyri","Við Menningarhúsið Hof, Akureyri","mixed",true],"website":"https://booksauna.is/","url":"https://booksauna.is/","checkedAt":"2026-12-31T10:38:33.103Z","digest":"e07d612643b051d044ed26eb06d24d7b3d8d405752340ff73f43fe14bc5d3f10","proofs":["Klippikort Komdu oftar og borgaðu minna. 5, 10, 15 eða 20 skipti í sameiginlega tíma með allt að 20% afslætti. Gildir í 4 ár","5 skipti – 9.975 kr. 10 skipti – 18.900 kr. 15 skipti – 26.775 kr. 20 skipti – 33.600 kr."],"offer":{"title":"Klippikort í sameiginlega saunu","scope":"Fjölskiptakort, ekki verð fyrir stakan tíma","prices":["5 skipti 9.975 ISK","10 skipti 18.900 ISK","15 skipti 26.775 ISK","20 skipti 33.600 ISK"],"terms":["Kort gilda í 4 ár fyrir sameiginlega tíma. Verð staks tíma og einkaleigu fæst við bókun; hér er aðeins birt verð klippikorta."]}},
+  {"sectionId":"is-hvanndalir-spa","destination":["Hvanndalir Lodge – heilsulind","Hvanndalir Lodge","6250","Hvanndalir Lodge – heilsulind","Aðalgata 14, 625 Ólafsfjörður","mixed",false],"website":"https://hvanndalir.is/is/","url":"https://hvanndalir.is/wp-content/uploads/2025/12/Spa-Menu-Icelandic.pdf","checkedAt":"2026-12-31T10:37:26.377Z","digest":"351adde1c1e068606981002ff5e497f784ac520c28d9998e38e5933ecfea723e","proofs":["Aðgangur í Spa Njóttu þess að slaka á í heilsulindinni og heita pottinum á útisvæðinu. *Innifalið fyrir hótelgesti 2 klukkutstundir 5.500.-","Spa & Búbblur Bættu glasi af freyðivíni við upplifunina. 2 klukkustundir 7.500.-"],"offer":{"title":"Verðskrá heilsulindar Hvanndala","scope":"Tveggja klukkustunda aðgangur","prices":["Aðgangur 5.500 ISK","Aðgangur með freyðivíni 7.500 ISK"],"terms":["Venjulegur aðgangur innifalinn fyrir hótelgesti."]},"pdfPage":1},
+  {
+    sectionId: "is-laugaras-lagoon",
+    destination: ["Laugarás Lagoon","Laugarás Lagoon","8721","Laugarás Lagoon","Skálholtsvegur 1, Laugarás","outdoor",false],
+    website: "https://www.laugaraslagoon.is/",
+    url: "https://www.laugaraslagoon.is/is/algengar-spurningar",
+    checkedAt: "2026-12-31T10:28:09.673Z",
+    digest: "cbd5d5f77dd8bb3062f1e0a320f28e408805043ee1df3ac70d9df06c78644335",
+    proofs: ["Verð fyrir aðgang í baðlónið er breytilegt og fer eftir tíma, dagsetningu og bókunarstöðu","Birki aðgangur er frá 6.900–9.900 kr., Lerki aðgangur frá 9.400–12.400 kr., Ösp frá 16.900–19.900 kr. og Björk frá 20.900–23.900 kr.","Börn og ungmenni á aldrinum 5–15 ára eru velkomin í baðlónið okkar í fylgd með fullorðnum.","Um hópa (15 einstaklingar eða fleiri) eru hins vegar föst hópaverð samkvæmt verðskrá"],
+    offer: {
+      title: "Birt verðbil í Laugarás Lagoon",
+      scope: "Birki, Lerki, Ösp og Björk",
+      prices: ["Birki 6.900–9.900 ISK","Lerki 9.400–12.400 ISK","Ösp 16.900–19.900 ISK","Björk 20.900–23.900 ISK"],
+      terms: ["Verð fer eftir dagsetningu, tíma og framboði. Staðfestið verð í bókunarvél. Hópar 15 eða fleiri hafa sérstök hópaverð.", "Börn 5–15 ára þurfa fylgd fullorðins; börnum yngri en 5 ára er ekki heimill aðgangur að lóninu."],
+    },
+  },
+  {
+    // September 4 council meeting 449 explicitly delayed the approved tariff
+    // until 2 January 2027; free use of the facility only until year-end:
+    // https://www.hvalfjardarsveit.is/is/stjornsysla/fundargerdir-og-skyrslur/allar-fundargerdir/sveitarstjorn/1605
+    sectionId: "is-heidarborg",
+    website: "https://laug.is/laug/heidarborg",
+    destination: ["Heiðarborg","","3511","Heiðarborg","Skólastíg, 301 Akranesi (dreifbýli)","indoor",false],
+    url: "https://www.hvalfjardarsveit.is/static/files/Gjaldskrar/verdskra-heidarborg.pdf",
+    checkedAt: "2026-12-31T10:26:19.564Z",
+    digest: "70d0e57d6909d8ba122dfe8e0dee3e14c038a9f3bdf13ff4380e51e362d27a5c",
+    pdfPage: 1,
+    proofs: ["Sund 13 - 18 ára Fullorðnir ** 67 ára og eldri ** * Stakt gjald * 400. - 900. - 400. -","Gjaldfrjálst er í sund fyrir 13 ára og yngri. Börn byrja að greiða 1. júní árið sem þau verða 14 ára.","Verðskrá fyrir 67 ára og eldri gildir einnig fyrir einstaklinga á endurhæfinga og örorkulífeyri gegn framvísun örorkuskírteini.","Gjaldskráin skal endurskoðuð eigi síðar en 6 mánuðum frá gildistöku hennar."],
+    from: "2027-01-02T00:00:00Z",
+    until: "2027-07-02T00:00:00Z",
+    offer: {
+      title: "Gjaldskrá Heiðarborgar",
+      scope: "Stakur sundmiði frá 2. janúar 2027",
+      prices: ["Fullorðnir 900 ISK","Börn og ungmenni 400 ISK samkvæmt aldursreglu","67 ára og eldri 400 ISK","Börn 13 ára og yngri frítt samkvæmt aldursreglu"],
+      terms: ["Börn byrja að greiða 1. júní árið sem þau verða 14 ára. Gjaldskrá merkir barna- og ungmennaverð 13–18 ára; staðfestið fullorðinsviðmið í afgreiðslu.", "400 ISK gildir einnig fyrir endurhæfinga- og örorkulífeyrisþega gegn örorkuskírteini.", "Fylgdarmaður barns fær frítt gegn framvísun umönnunarkorts vegna sérstakrar umönnunar."],
+    },
+  },
   {
     sectionId: "is-myvatn-nature-baths",
     destination: ["Earth Lagoon Mývatn","","6613","Earth Lagoon Mývatn","Jarðbaðshólum, 660 Mývatni","mixed",false],

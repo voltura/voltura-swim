@@ -2,6 +2,7 @@ import { isDeepStrictEqual as same } from "node:util";
 import { load } from "cheerio";
 import { parseInterval } from "./finnish-pool-hours-shared.mjs";
 import { winterDocument } from "./nordic-winter-document.mjs";
+import { nesoddenEventUrl, nesoddenEventDocument } from "./norwegian-nesodden-event.mjs";
 
 const oslo = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Oslo" });
 const from = "2026-12-30", through = "2027-01-31";
@@ -73,6 +74,7 @@ function owns(spec, section, now) {
 // Only include the selected paired headings, never arbitrary hidden markup.
 // The digest covers labels, ordering and content after expanding them.
 export function norwegianScheduleDocument(html, spec) {
+  if (spec.url === nesoddenEventUrl) return winterDocument(nesoddenEventDocument(html));
   if (!spec.panels && !spec.skien) return winterDocument(html);
   const $ = load(html);
   if (spec.panels) {
@@ -735,7 +737,39 @@ const stampen = () => ({
   changes:[period(from,sunday,null)],
   notes:["Alle må kjøpe billett på førehand. Tidene er dei publiserte programvindauga, ikkje eit løfte om ledig billett eller samanhengande badetid. Sjekk varigheita på billetten; garderobetid er inkludert.","Badstova er ikkje open under familiebading."],
 });
+const enebakk = () => ({
+  swim:week("","","","18-21","18-21","10-12|Voksne og personer med funksjonsnedsettelse (alle aldre)+12-14",""),
+  changes:[closed(from,newYear),special(saturday,null)],
+  notes:["Kommunalt folkebad torsdag og fredag. Lørdager arrangeres av Enebakk Lions med egne adgangsregler og priser. Lørdagen i skoleferien er ikke bekreftet.", "Torsdag og fredag følger skoleruta. Barn under 10 år må ha følge av voksen; på lørdag gjelder dette alle til og med 14 år. Siste innslipp er ikke oppgitt."],
+});
+const skiptvet = () => ({
+  swim:week("","","","17-21|Kvinner og jenter","17-21|Menn og gutter","","12-13|Eldre og personer med behov for rolige omgivelser+13-16"),
+  changes:[closed(from,newYear),special(sunday,null)],
+  notes:["Stengt i juleferien; gjenåpning søndag 3. januar er ikke bekreftet.", "Barn under 12 år må ha følge med foresatte. Fra kl. 19 torsdag og fredag må barn ha voksenfølge; barn av annet kjønn kan følge foresatt fram til sju år. Siste innslipp er ikke oppgitt."],
+});
+const nesodden = () => ({
+  swim:week("","16-21","","18-21","14:30-20","10-18","10-18"),
+  changes:[closed(eve,newYear),closed("2027-03-25","2027-03-28"),
+    special("2027-05-01",""),special("2027-05-06",""),closed("2027-06-01","2027-08-31")],
+  notes:["Tidene følger kommunens detaljerte programtekst, ikke Friskus' generelle gjentakende klokkeslett. Siste innslipp er ikke oppgitt. Sjekk arrangøren for eventuelle ekstra endringer."],
+});
 export const norwegianFirstProgrammes = [
+  { id:"no-nesodden-folkebad",code:"3212",name:"Nesodden folkebad",operator:"Nesodden kommune",
+    address:"Bjørnemyrveien 11, 1453 Bjørnemyr",location:[59.83454991921849,10.639865272811598],
+    url:nesoddenEventUrl,proof:"1e96a3ce46bc3b146dd580c116ff151a39a7aabbeda23594fe24942ca7eccc76",
+    through:"2027-08-31",label:"Folkebad",schedule:nesodden },
+  { id:"no-enebakk-folkebad",code:"3220",name:"Enebakk folkebad",operator:"Enebakk kommune",
+    address:"Lotterudveien 4, 1912 Kirkebygda",location:[59.7648890947867,11.149712793608028],
+    url:"https://www.enebakk.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-friluftsliv/idrettshaller-og-bad/folkebadet/",
+    proof:"b9bf4949a2af5cef6fb4cc9221cef343775cde2645362fb975a39138dc6f228e",
+    extraUrl:"https://www.enebakk.kommune.no/tjenester/barnehage-og-skole/skole/fridager-i-skolen/",
+    extraProof:"4d10542489e9bd54d9428221a717e6ae479f88c2ac9492677f09a3a25ca4865b",
+    label:"Folkebad",schedule:enebakk },
+  { id:"no-skiptvet-folkebad",code:"3116",name:"Skiptvet folkebad",operator:"Skiptvet kommune",
+    address:"Sundåsveien 9, 1816 Skiptvet",location:[59.47101696286118,11.171176248512097],
+    url:"https://www.skiptvet.kommune.no/tjenester/kultur-fritid-og-folkehelse/folkebadet",
+    proof:"5f2e4febf9060238cd72e84e707c1d282698800ad4b74ad31fd80d8203594e44",
+    label:"Folkebad",schedule:skiptvet },
   { id:"no-as-svommehall",code:"3218",name:"Ås svømmehall",operator:"Ås kommune",
     address:"Langbakken 45, 1434 Ås",location:[59.6699188,10.7989860],
     url:"https://www.as.kommune.no/tjenester/idrett-og-folkehelse/as-svommehall",

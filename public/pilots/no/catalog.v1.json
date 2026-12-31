@@ -1,7 +1,7 @@
 {
   "version": 1,
   "market": "no",
-  "generatedAt": "2026-12-31T10:15:00.000Z",
+  "generatedAt": "2026-12-31T10:32:41.446Z",
   "directories": [
     {
       "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo",
@@ -34591,6 +34591,539 @@
           ]
         }
       ]
+    },
+    {
+      "id": "no-enebakk-folkebad",
+      "name": "Enebakk folkebad",
+      "municipality": "Enebakk",
+      "municipalityCode": "3220",
+      "operator": "Enebakk kommune",
+      "directory": "https://www.enebakk.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-friluftsliv/idrettshaller-og-bad/folkebadet/",
+      "aliases": [
+        "Folkebadet",
+        "Enebakk barne- og ungdomsskole"
+      ],
+      "sections": [
+        {
+          "id": "no-enebakk-folkebad",
+          "name": "Enebakk folkebad",
+          "website": "https://www.enebakk.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-friluftsliv/idrettshaller-og-bad/folkebadet/",
+          "environment": "indoor",
+          "address": "Lotterudveien 4, 1912 Kirkebygda",
+          "location": [
+            59.7648890947867,
+            11.149712793608028
+          ],
+          "hours": [
+            {
+              "source": {
+                "url": "https://www.enebakk.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-friluftsliv/idrettshaller-og-bad/folkebadet/",
+                "checkedAt": "2026-12-31T10:29:11.084Z"
+              },
+              "validFrom": "2026-12-30",
+              "validTo": "2027-01-31",
+              "kind": "swim",
+              "label": "Folkebad",
+              "week": [
+                [],
+                [],
+                [],
+                [
+                  {
+                    "start": 1080,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 1080,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 720,
+                    "note": "Voksne og personer med funksjonsnedsettelse (alle aldre)",
+                    "restricted": true
+                  },
+                  {
+                    "start": 720,
+                    "end": 840
+                  }
+                ],
+                []
+              ],
+              "facilityOnly": true,
+              "notes": [
+                "Kommunalt folkebad torsdag og fredag. Lørdager arrangeres av Enebakk Lions med egne adgangsregler og priser. Lørdagen i skoleferien er ikke bekreftet.",
+                "Torsdag og fredag følger skoleruta. Barn under 10 år må ha følge av voksen; på lørdag gjelder dette alle til og med 14 år. Siste innslipp er ikke oppgitt."
+              ]
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2026-12-30",
+              "to": "2027-01-01",
+              "intervals": [],
+              "kind": "swim"
+            },
+            {
+              "from": "2027-01-02",
+              "to": "2027-01-02",
+              "unconfirmed": true,
+              "kind": "swim"
+            }
+          ],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Svømmebasseng",
+              "length": 12.5,
+              "kind": "leisure",
+              "depth": [
+                1,
+                1.5
+              ],
+              "temperature": [
+                29,
+                32
+              ],
+              "temperatureSource": {
+                "url": "https://www.enebakk.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-friluftsliv/idrettshaller-og-bad/folkebadet/",
+                "checkedAt": "2026-12-31T10:27:48.661Z"
+              }
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": null
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://www.enebakk.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-friluftsliv/idrettshaller-og-bad/folkebadet/",
+              "checkedAt": "2026-12-31T10:29:11.084Z"
+            },
+            "directory": {
+              "url": "https://www.enebakk.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-friluftsliv/idrettshaller-og-bad/folkebadet/",
+              "checkedAt": "2026-12-31T10:29:11.084Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Lotterudveien+4&kommunenummer=3220&treffPerSide=10",
+              "checkedAt": "2026-12-31T10:28:26.756Z"
+            },
+            "hours": {
+              "url": "https://www.enebakk.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-friluftsliv/idrettshaller-og-bad/folkebadet/",
+              "checkedAt": "2026-12-31T10:29:11.084Z"
+            },
+            "hoursSupplement": {
+              "url": "https://www.enebakk.kommune.no/tjenester/barnehage-og-skole/skole/fridager-i-skolen/",
+              "checkedAt": "2026-12-31T10:29:11.084Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.enebakk.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-friluftsliv/idrettshaller-og-bad/folkebadet/",
+              "checkedAt": "2026-12-31T10:27:48.661Z"
+            },
+            "visit": {
+              "url": "https://www.enebakk.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-friluftsliv/idrettshaller-og-bad/folkebadet/",
+              "checkedAt": "2026-12-31T10:27:48.661Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Barn under 10 år må ha følge av voksen på kommunalt folkebad, barn til og med 14 år på lørdag. Ta med hengelås og badebleie for barn under tre år. Hopping og stuping fra kanten er forbudt. Ved stor pågang kan badetiden reduseres til én time."
+            ],
+            "links": [
+              {
+                "title": "Åpningstider og adgang",
+                "url": "https://www.enebakk.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-friluftsliv/idrettshaller-og-bad/folkebadet/"
+              },
+              {
+                "title": "Kommunens skolerute",
+                "url": "https://www.enebakk.kommune.no/tjenester/barnehage-og-skole/skole/fridager-i-skolen/"
+              }
+            ]
+          },
+          "admission": [
+            {
+              "url": "https://www.enebakk.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-friluftsliv/idrettshaller-og-bad/folkebadet/",
+              "checkedAt": "2026-12-31T10:27:48.661Z",
+              "title": "Priser",
+              "scope": "Folkebad og lørdagsbading",
+              "prices": [
+                "Torsdag/fredag: voksen 40 kr",
+                "Torsdag/fredag: honnør 30 kr",
+                "Torsdag/fredag: barn til og med 15 år 20 kr",
+                "Lørdag (Enebakk Lions): voksen 50 kr",
+                "Lørdag (Enebakk Lions): barn til og med 14 år 20 kr"
+              ],
+              "terms": [
+                "Kommunalt folkebad torsdag og fredag: betal med Vipps eller kort. Lørdag har egne regler og priser."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-skiptvet-folkebad",
+      "name": "Skiptvet folkebad",
+      "municipality": "Skiptvet",
+      "municipalityCode": "3116",
+      "operator": "Skiptvet kommune",
+      "directory": "https://www.skiptvet.kommune.no/tjenester/kultur-fritid-og-folkehelse/folkebadet",
+      "aliases": [
+        "Folkebadet",
+        "Skiptvet svømmehall"
+      ],
+      "sections": [
+        {
+          "id": "no-skiptvet-folkebad",
+          "name": "Skiptvet folkebad",
+          "website": "https://www.skiptvet.kommune.no/tjenester/kultur-fritid-og-folkehelse/folkebadet",
+          "environment": "indoor",
+          "address": "Sundåsveien 9, 1816 Skiptvet",
+          "location": [
+            59.47101696286118,
+            11.171176248512097
+          ],
+          "hours": [
+            {
+              "source": {
+                "url": "https://www.skiptvet.kommune.no/tjenester/kultur-fritid-og-folkehelse/folkebadet",
+                "checkedAt": "2026-12-31T10:29:11.317Z"
+              },
+              "validFrom": "2026-12-30",
+              "validTo": "2027-01-31",
+              "kind": "swim",
+              "label": "Folkebad",
+              "week": [
+                [],
+                [],
+                [],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1260,
+                    "note": "Kvinner og jenter",
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1260,
+                    "note": "Menn og gutter",
+                    "restricted": true
+                  }
+                ],
+                [],
+                [
+                  {
+                    "start": 720,
+                    "end": 780,
+                    "note": "Eldre og personer med behov for rolige omgivelser",
+                    "restricted": true
+                  },
+                  {
+                    "start": 780,
+                    "end": 960
+                  }
+                ]
+              ],
+              "facilityOnly": true,
+              "notes": [
+                "Stengt i juleferien; gjenåpning søndag 3. januar er ikke bekreftet.",
+                "Barn under 12 år må ha følge med foresatte. Fra kl. 19 torsdag og fredag må barn ha voksenfølge; barn av annet kjønn kan følge foresatt fram til sju år. Siste innslipp er ikke oppgitt."
+              ]
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2026-12-30",
+              "to": "2027-01-01",
+              "intervals": [],
+              "kind": "swim"
+            },
+            {
+              "from": "2027-01-03",
+              "to": "2027-01-03",
+              "unconfirmed": true,
+              "kind": "swim"
+            }
+          ],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.skiptvet.kommune.no/tjenester/kultur-fritid-og-folkehelse/folkebadet",
+                "checkedAt": "2026-12-31T10:27:49.430Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://www.skiptvet.kommune.no/tjenester/kultur-fritid-og-folkehelse/folkebadet",
+              "checkedAt": "2026-12-31T10:29:11.317Z"
+            },
+            "directory": {
+              "url": "https://www.skiptvet.kommune.no/tjenester/kultur-fritid-og-folkehelse/folkebadet",
+              "checkedAt": "2026-12-31T10:29:11.317Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Sund%C3%A5sveien+9&kommunenummer=3116&treffPerSide=10",
+              "checkedAt": "2026-12-31T10:28:26.838Z"
+            },
+            "hours": {
+              "url": "https://www.skiptvet.kommune.no/tjenester/kultur-fritid-og-folkehelse/folkebadet",
+              "checkedAt": "2026-12-31T10:29:11.317Z"
+            },
+            "visit": {
+              "url": "https://www.skiptvet.kommune.no/tjenester/kultur-fritid-og-folkehelse/folkebadet",
+              "checkedAt": "2026-12-31T10:27:49.430Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Barn under 12 år må ha følge med foresatte, og barn under 2 år må bruke godkjent svømmebleie. Egne tider for kvinner, menn og rolig bading."
+            ],
+            "links": [
+              {
+                "title": "Åpningstider og adgang",
+                "url": "https://www.skiptvet.kommune.no/tjenester/kultur-fritid-og-folkehelse/folkebadet"
+              }
+            ]
+          },
+          "admission": [
+            {
+              "url": "https://www.skiptvet.kommune.no/tjenester/kultur-fritid-og-folkehelse/folkebadet",
+              "checkedAt": "2026-12-31T10:27:49.430Z",
+              "title": "Priser",
+              "scope": "Enkeltbillett folkebad",
+              "prices": [
+                "Barn 0–16 år gratis",
+                "Voksen 90 kr",
+                "Trygdede/pensjonister 60 kr"
+              ],
+              "terms": [
+                "Badstue inkludert. Betal med kort."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-nesodden-folkebad",
+      "name": "Nesodden folkebad",
+      "municipality": "Nesodden",
+      "municipalityCode": "3212",
+      "operator": "Nesodden kommune",
+      "directory": "https://www.nesodden.kommune.no/kultur-idrett-og-fritid/aktivitet-idrett-og-friluftsliv/",
+      "aliases": [
+        "Sunnaas svømmehall",
+        "Nesodden folkebad - Sunnaas"
+      ],
+      "sections": [
+        {
+          "id": "no-nesodden-folkebad",
+          "name": "Nesodden folkebad",
+          "website": "https://nesodden.friskus.com/events/2a14f6c6-f27c-466a-8043-37bf2d5416e4",
+          "environment": "indoor",
+          "address": "Bjørnemyrveien 11, 1453 Bjørnemyr",
+          "location": [
+            59.83454991921849,
+            10.639865272811598
+          ],
+          "hours": [
+            {
+              "source": {
+                "url": "https://nesodden.friskus.com/events/2a14f6c6-f27c-466a-8043-37bf2d5416e4",
+                "checkedAt": "2026-12-31T10:32:41.387Z"
+              },
+              "validFrom": "2026-12-30",
+              "validTo": "2027-08-31",
+              "kind": "swim",
+              "label": "Folkebad",
+              "week": [
+                [],
+                [
+                  {
+                    "start": 960,
+                    "end": 1260
+                  }
+                ],
+                [],
+                [
+                  {
+                    "start": 1080,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 870,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1080
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1080
+                  }
+                ]
+              ],
+              "facilityOnly": true,
+              "notes": [
+                "Tidene følger kommunens detaljerte programtekst, ikke Friskus' generelle gjentakende klokkeslett. Siste innslipp er ikke oppgitt. Sjekk arrangøren for eventuelle ekstra endringer."
+              ]
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2026-12-31",
+              "to": "2027-01-01",
+              "intervals": [],
+              "kind": "swim"
+            },
+            {
+              "from": "2027-03-25",
+              "to": "2027-03-28",
+              "intervals": [],
+              "kind": "swim"
+            },
+            {
+              "from": "2027-05-01",
+              "to": "2027-05-01",
+              "intervals": [],
+              "kind": "swim"
+            },
+            {
+              "from": "2027-05-06",
+              "to": "2027-05-06",
+              "intervals": [],
+              "kind": "swim"
+            },
+            {
+              "from": "2027-06-01",
+              "to": "2027-08-31",
+              "intervals": [],
+              "kind": "swim"
+            }
+          ],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Svømmebasseng",
+              "length": 25,
+              "kind": "lap",
+              "temperature": [
+                27,
+                27
+              ],
+              "temperatureSource": {
+                "url": "https://nesodden.friskus.com/events/2a14f6c6-f27c-466a-8043-37bf2d5416e4",
+                "checkedAt": "2026-12-31T10:32:05.408Z"
+              }
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://nesodden.friskus.com/events/2a14f6c6-f27c-466a-8043-37bf2d5416e4",
+                "checkedAt": "2026-12-31T10:32:05.408Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://nesodden.friskus.com/events/2a14f6c6-f27c-466a-8043-37bf2d5416e4",
+              "checkedAt": "2026-12-31T10:32:41.387Z"
+            },
+            "directory": {
+              "url": "https://www.nesodden.kommune.no/kultur-idrett-og-fritid/aktivitet-idrett-og-friluftsliv/",
+              "checkedAt": "2026-12-31T10:32:40.388Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Bj%C3%B8rnemyrveien+11&kommunenummer=3212&treffPerSide=10",
+              "checkedAt": "2026-12-31T10:30:54.188Z"
+            },
+            "hours": {
+              "url": "https://nesodden.friskus.com/events/2a14f6c6-f27c-466a-8043-37bf2d5416e4",
+              "checkedAt": "2026-12-31T10:32:41.387Z"
+            },
+            "poolMeasurements": {
+              "url": "https://nesodden.friskus.com/events/2a14f6c6-f27c-466a-8043-37bf2d5416e4",
+              "checkedAt": "2026-12-31T10:32:05.408Z"
+            },
+            "visit": {
+              "url": "https://nesodden.friskus.com/events/2a14f6c6-f27c-466a-8043-37bf2d5416e4",
+              "checkedAt": "2026-12-31T10:32:05.408Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Bruk inngangen i bygg H, forbi helikopterplassen. Adgang gjennom sykehusbygget er kun for badegjester med funksjonsnedsettelse. Låsbare skap og utlån av badebriller. Betal i kassen ved ankomst med norsk bankkort, Vipps eller kontant; kredittkort og utenlandske kort godtas ikke."
+            ],
+            "links": [
+              {
+                "title": "Åpningstider og adgang",
+                "url": "https://nesodden.friskus.com/events/2a14f6c6-f27c-466a-8043-37bf2d5416e4"
+              },
+              {
+                "title": "Nesodden kommunes oversikt",
+                "url": "https://www.nesodden.kommune.no/kultur-idrett-og-fritid/aktivitet-idrett-og-friluftsliv/"
+              }
+            ]
+          }
+        }
+      ]
     }
   ],
   "coverage": [
@@ -35359,7 +35892,10 @@
     {
       "municipalityCode": "3116",
       "status": "in review",
-      "sources": []
+      "sources": [
+        "https://www.skiptvet.kommune.no/tjenester/kultur-fritid-og-folkehelse/folkebadet"
+      ],
+      "reviewedAt": "2026-12-31"
     },
     {
       "municipalityCode": "3118",
@@ -35444,7 +35980,11 @@
     {
       "municipalityCode": "3212",
       "status": "in review",
-      "sources": []
+      "sources": [
+        "https://www.nesodden.kommune.no/kultur-idrett-og-fritid/aktivitet-idrett-og-friluftsliv/",
+        "https://nesodden.friskus.com/events/2a14f6c6-f27c-466a-8043-37bf2d5416e4"
+      ],
+      "reviewedAt": "2026-12-31"
     },
     {
       "municipalityCode": "3214",
@@ -35477,7 +36017,11 @@
     {
       "municipalityCode": "3220",
       "status": "in review",
-      "sources": []
+      "sources": [
+        "https://www.enebakk.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-friluftsliv/idrettshaller-og-bad/folkebadet/",
+        "https://www.enebakk.kommune.no/tjenester/barnehage-og-skole/skole/fridager-i-skolen/"
+      ],
+      "reviewedAt": "2026-12-31"
     },
     {
       "municipalityCode": "3222",

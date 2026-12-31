@@ -2,12 +2,16 @@ import { load } from "cheerio";
 import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
 
 export const laugarasFaq = "https://www.laugaraslagoon.is/faq";
+export const laugarasAdmissionFaq = "https://www.laugaraslagoon.is/is/algengar-spurningar";
 
 // The visitor can expand these two questions. Only include the panels
 // attached to the reviewed controls, never arbitrary hidden page content.
-export function laugarasFaqFingerprint(html) {
+export function laugarasFaqFingerprint(html, url = laugarasFaq) {
   const $ = load(html);
-  for (const question of ["Is there an age limit for entry?", "What is the water temperature of the lagoon?"]) {
+  const questions = url === laugarasAdmissionFaq
+    ? ["Hvað kostar aðgangur?", "Hvernig er verðlagning á aðgangi í Laugarás Lagoon?", "Er aldurstakmark fyrir aðgang?", "Þarf ég að bóka fyrir fram?"]
+    : ["Is there an age limit for entry?", "What is the water temperature of the lagoon?"];
+  for (const question of questions) {
     const button = $("main h3 > button[aria-expanded=false][id]:not([disabled])")
       .filter((_, node) => $(node).text().trim() === question);
     const id = button.attr("id");
@@ -20,5 +24,5 @@ export function laugarasFaqFingerprint(html) {
     }
     panel.removeAttr("hidden");
   }
-  return nordicPageFingerprint($.html(), laugarasFaq);
+  return nordicPageFingerprint($.html(), url);
 }

@@ -1,0 +1,69 @@
+import {saunaHours,saunaDocument,saunaTimetableKey} from "./fi-sauna-hours.mjs";
+import {hoursEntry,dateIn} from "./finnish-pool-hours-shared.mjs";
+const eura="https://www.eura.fi/kulttuuri-ja-vapaa-aika/luonto-ja-ulkoilu/rantasaunat-ja-uimarannat/";
+const euraProof="bc2b37e911189391c143cfba0290b914ebb96475c93e205dc92cdd3e6da63108";
+const emptyKey="f6a4580133e485c2308cbfaeb9e476f2b2857e8675a476cffc5ca63296a08895";
+const hoyry={
+  id:"fi-saunalaituri-hoyry-uusikaupunki",name:"Saunalaituri Höyry",code:"895",environment:"mixed",
+  url:"https://saunalaiturihoyry.fi/hinnasto/",proof:"f6a9bb81948aaeb4530a69f56314de724c788d1110107b305db679d0d28754a4",
+  supplement:{url:"https://visituusikaupunki.fi/fi/harrastukset-ja-liikunta/saunalaituri-hoyry",proof:"77fd21fc7a3467a29cd75a74d3c9b23c99b50854ac5ac8f35ab928277b18b422"},
+  prior:emptyKey,booking:true,bookablePublic:true,
+  through:"2027-01-31",
+  sessions:[{label:"Yleinen saunavuoro (1 h)",times:Array(7).fill("10-22/reserved").join(" "),waterOpen:true,
+    notes:["Varaa ja maksa tunnin yleisövuoro verkossa; vuorot alkavat porrastetusti puolen tunnin välein. Enimmäiskapasiteetti 15. Tarkista vapaa paikka – yksityisvaraukset voivat viedä yleisövuoron.",
+      "Sekasauna ja meriuinti ympäri vuoden. Kylmävesiallas käytössä avantokauden ulkopuolella."]}],
+  normal:["2026-12-31","2027-01-01","2027-01-06"],
+};
+const euraSpecs=[
+  {id:"fi-kiperin-talviuintipaikka-eura",name:"Kiperin talviuintipaikka",operator:"Euran Pallo ry",address:"Kiperintie 83, Eura",lipas:529934,point:[61.077483913791,22.1635628778202],
+    winter:{label:"Talviuinti ja sauna",times:"16.30-20 - 16.30-20 - 16.30-20 - -",end:"2027-01-31",waterOpen:true,
+      notes:["Kiperin talvikauden julkiset vuorot maanantaina, keskiviikkona ja perjantaina. Kauden tarkka päättymispäivä ja pyhien ajat tarkistettava ylläpitäjältä."]},summer:"14-20"},
+  {id:"fi-kotkaniemen-rantasauna-eura",name:"Kotkaniemen rantasauna",operator:"Kiukaisten Metsästäjät ry",address:"Rantatie 920, Säkylä",lipas:607794,point:[61.076689248799646,22.24448491762845],
+    winter:{label:"Talvikauden yleinen sauna",times:"- - - - - - -",end:"2027-05-31",
+      notes:["Saunakauden ulkopuolella 7.9.–31.5. alue saunoineen on vuokrattavissa yksityiskäyttöön. Yleinen kesäsaunavuoro erikseen."]},summer:"14-20"},
+  {id:"fi-turarannan-rantasauna-eura",name:"Turarannan rantasauna",operator:"Länsi-Euran Palloilijat ry",address:"Etelärannantie 239, Turajärvi",lipas:512521,point:[61.133997570829905,21.89963910701446],summer:"14-20"},
+  {id:"fi-vahajarven-rantasauna-eura",name:"Vähäjärven rantasauna",operator:"Honkilahden Vesat ry",address:"Äimäröntie 66, Honkilahti",lipas:99336,point:[60.960403385249904,22.194666648273195],summer:"16-20"},
+];
+function euraReview(spec){
+  return {...spec,code:"050",environment:"mixed",url:eura,proof:euraProof,prior:emptyKey,through:"2027-08-31",
+    sessions:[spec.winter??{label:"Talvikauden yleisövuorot",times:"? ? ? ? ? ? ?",end:"2027-05-31",
+      notes:["Tämän saunan talvikauden yleisövuoroja ei ole julkaistu. Kiperin vuoroja ei sovelleta tähän saunaan."]},
+      {label:"Kesän yleinen saunavuoro",times:"17-21 17-21 17-21 17-21 17-21 "+spec.summer+" "+spec.summer,start:"2027-06-01",
+        notes:["Kunnan kesäkausi 1.6.–31.8.; mahdolliset poikkeusajat tarkistettava ylläpitäjältä."]}]};
+}
+export const newEuraVenueSpecs=euraSpecs;
+export const newHöyryVenueSpec=hoyry;
+export const santtioUrl="https://uudenkaupunginvesi.fi/fi/kohteet/santtion-laiturin-avanto";
+const santtioExtra="https://visituusikaupunki.fi/fi/harrastukset-ja-liikunta/talviuinti";
+const santtioId="fi-santtion-talviuintipaikka-uusikaupunki";
+function santtioProject(source){
+  const window=[{start:480,end:1140}];
+  const hours=[hoursEntry("Lämmitetyt pukukopit","entry",[window,[],window,[],window,[],[]],"2026-12-31","2027-04-16",source)];
+  hours[0].notes=["Kaupunki ylläpitää lämmitettyjä pukutiloja ja kulkureittejä ma, ke ja pe klo 8–19. Pyhäpäivinä pukukopit suljettu. Tämä ei ole avannon varsinainen aukioloaika."];
+  return {hours,exceptions:["2027-01-01","2027-01-06","2027-03-26","2027-03-29"].map(from=>({from,to:from,kind:"entry",intervals:[]})),
+    hoursSupplement:{url:santtioExtra,checkedAt:source.checkedAt}};
+}
+export function santtioChangingPool(proofs={main:"634e2cd04fd26ad029760b7be7b72a9e0aa2a29d2849e8403009aa0095cb993f",extra:"16a0c387f9a2e81099853f9a6fb95d65f73edd968cde7718fd16988a25807eb8"}){
+  return {id:santtioId,url:santtioUrl,extraUrl:santtioExtra,through:"2027-04-16",
+    matches(f,s){return f.id===santtioId&&f.name==="Santtion talviuintipaikka"&&f.operator==="Uudenkaupungin kaupunki"&&f.municipalityCode==="895"&&
+      f.sections.length===1&&f.sections[0]===s&&s.id===santtioId&&s.name===f.name&&s.environment==="outdoor"&&s.address==="Kalalokkikuja 14, 23500 Uusikaupunki"&&s.website===santtioUrl&&
+      s.sources?.facts?.url==="https://api.lipas.fi/v2/sports-sites/612386"&&
+      s.location?.length===2&&s.location.every((n,i)=>Number.isFinite(n)&&Math.abs(n-[60.80919832012793,21.394659247908407][i])<0.0001)&&
+      !s.closure&&!s.reservationOnly&&!s.memberSwimming&&!s.nonPublicAccess&&!f.upcoming;},
+    parse(html,source,key,extra){if(key!==santtioId||source.url!==santtioUrl||dateIn(source)<"2026-12-31"||dateIn(source)>"2027-04-16"||
+      saunaDocument(html).digest!==proofs.main||saunaDocument(extra??"").digest!==proofs.extra)throw Error("Santtion changing-room schedule needs review");
+      return santtioProject(source);},
+    ownsPrevious(s,result,now){const source=s.sources?.hours,supp=s.sources?.hoursSupplement;
+      return source?.url===santtioUrl&&!s.closure&&!s.holidays.length&&!s.sources?.specialHours&&
+        (!source.checkedAt&&!s.hours.length&&!s.exceptions.length&&!supp||
+         [source,supp,...s.hours.map(h=>h.source)].every(stamp=>Number.isFinite(Date.parse(stamp?.checkedAt))&&Date.parse(stamp.checkedAt)<=+new Date(now))&&
+         supp?.url===santtioExtra&&saunaTimetableKey(s)===saunaTimetableKey(result));},
+  };
+}
+export const newVenueProgrammes=[
+  saunaHours(hoyry),
+  ...euraSpecs.map(spec=>{const base=saunaHours(euraReview(spec));return {...base,matches(f,s){
+    return base.matches(f,s)&&f.operator===spec.operator&&s.address===spec.address&&s.sources?.facts?.url==="https://api.lipas.fi/v2/sports-sites/"+spec.lipas&&
+      s.location?.length===2&&s.location.every((n,i)=>Number.isFinite(n)&&Math.abs(n-spec.point[i])<0.0001);}};}),
+  santtioChangingPool(),
+];

@@ -3,6 +3,55 @@
 export const finnishTicketTables = [
 
   {
+    section: "fi-saaronniemen-talviuinti-turku",
+    owner: "Saaronniemen talviuinti",
+    operator: "Turun kaupunki",
+    code: "853",
+    name: "Saaronniemen talviuinti",
+    website: "https://www.suomi.fi/palvelut/palvelupiste/saaronniemen-talviuinti-turun-kaupunki/fa32f333-eaa5-4e13-84be-4efedc42605c",
+    address: "Saarontie 59, 20100 Turku",
+    environment: "outdoor",
+    previousUrl: "https://www.suomi.fi/palvelut/uimarannat-ja-talviuinti-turun-kaupunki/da032039-01ba-4f79-88fc-f9f972c4b75d",
+    url: "https://www.turku.fi/toimipaikat/saaronniemen-talviuinti",
+    checkedAt: "2026-12-31T10:36:47.097Z",
+    digest: "e84d4788c6bf48f538aeb8fc7ff6ecd22508716c6ff476fb949230e06f6ef4be",
+    evidence: ["Saaronniemen talviuintipaikka sijaitsee Ruissalo Campingin alueella", "Kertalippu aikuinen 6,50€ (7,50 € 1.1.2027 alk.)", "Kertalippu lapsi (4–16 v.) 3,25€ (3,75 € 1.1.2027 alk.)", "Kertalippu kylmäuinti (ei saunaa) 3,25€", "sarjalataus 95 € ja ranneke 9 € 1.1.2027 alk."],
+    from: "2027-01-01",
+    through: "2027-04-30",
+    offers: [{ title: "Talviuinti", prices: ["Aikuinen 6,50 €", "Lapsi 4–16 v. 3,25 €", "Kylmäuinti 3,25 €", "Sarjalataus 84 € / 20 kpl, ranneke 8 €"], terms: ["Kertalippu ja sarjalataus maksetaan paikan päällä maksukortilla."] }],
+    seedOffers: [{ title: "Talviuinti", prices: ["Aikuinen 6,50 €", "Lapsi 4–16 v. 3,25 €", "Kylmäuinti 3,25 €", "Sarjalataus 84 € / 20 kpl, ranneke 8 €"], terms: ["Maksu paikan päällä vain kortilla tai Turun tyky-rannekkeella (kaupungin sivu)."] }],
+    updated: [{
+      title: "Talviuinti 1.1.2027 alkaen",
+      prices: ["Aikuiset 7,50 €", "Lapset 4–16 v. 3,75 €", "Kylmäuinti ilman saunaa 3,75 €", "20 käyntikerran sarjalataus 95 €, rannekemaksu 9 €"],
+      terms: ["Sisäänpääsymaksut paikan päällä maksukortilla tai Turun kaupungin tyky-rannekkeella.", "Sauna ja pukutilat ovat avoinna talvikaudella loka–huhtikuussa."],
+    }],
+  },
+
+  {
+    section: "fi-petreliuksen-uimahalli",
+    owner: "Petreliuksen uimahalli",
+    operator: "Turku",
+    code: "853",
+    name: "Petreliuksen uimahalli",
+    website: "https://www.turku.fi/petreliuksen-uimahalli",
+    address: "Ruiskatu 2, 20720 TURKU",
+    environment: "indoor",
+    previousUrl: "https://www.suomi.fi/palvelut/palvelupiste/petreliuksen-uimahalli-turun-kaupunki/172783d3-8388-4c7a-9f73-0733c4248a72",
+    url: "https://www.turku.fi/liikunta/liikuntapalveluiden-hinnasto",
+    checkedAt: "2026-12-31T10:38:19.597Z",
+    digest: "71ad73c4634cdeee6d8fbda79c59208c523a6b28e4765bb8f599ee5a7a495935",
+    evidence: ["Petreliuksen uimahalli ja kuntosali", "8,60 € 1.1.2027 alk.", "4,30 € 1.1.2027 alk.", "Perhelippu 17 €"],
+    from: "2027-01-01",
+    offers: [{ title: "Hinnasto", prices: ["Aikuiset 8,40 €", "Alennusryhmät 4,20 €", "Perhelippu (1 aikuinen + 1–4 lasta tai 2 aikuista + 1–3 lasta) 17 €", "Sarjalataus 10 kertaa: aikuiset 65 €, alennusryhmät 32,50 €", "Kausilataus 4 kk: aikuiset 84 €, alennusryhmät 42 €"], terms: ["Sisältää uinnin ja kuntosalin."] }],
+    seedOffers: [{ title: "Hinnasto", prices: ["Aikuiset 8,40 €", "Alennusryhmät 4,20 €", "Perhelippu (1 aikuinen + 1–4 lasta tai 2 aikuista + 1–3 lasta) 17 €", "Sarjalataus 10 kertaa: aikuiset 65 €, alennusryhmät 32,50 €", "Kausilataus 4 kk: aikuiset 84 €, alennusryhmät 42 €", "Senioriranneke yli 65-vuotiaille turkulaisille 4 kk 42 €", "Kimmoke-ranneke 6 kk 45 €"], terms: ["Sisältää uinnin ja kuntosalin.", "Senioriranneke on henkilökohtainen ja käytettävissä kerran päivässä; ensimmäisellä ostokerralla lisäksi 8 € rannekemaksu.", "Kimmoke-ranneke on 18–64-vuotiaille turkulaisille, jotka saavat tiettyjä Kelan etuisuuksia; henkilökohtainen, käytettävissä kerran päivässä."] }],
+    updated: [{
+      title: "Uimahallin hinnasto 1.1.2027 alkaen",
+      prices: ["Aikuiset 8,60 €", "Alennusryhmät 4,30 €", "Perhelippu 17 €"],
+      terms: ["Tarkista muiden lippujen hinnat ja ehdot kaupungin hinnastosta."],
+    }],
+  },
+
+  {
     section: "fi-linnoituksen-uimahalli",
     owner: "Linnoituksen uimahalli",
     operator: "Hamina",
@@ -2361,12 +2410,15 @@ export const finnishTicketTables = [
     website: "https://www.sahanlahtiresort.fi/aktiviteetit/saunapaeivaet",
     address: "Lietvedentie 830, 52200 Puumala",
     environment: "indoor",
-    url: "https://www.sahanlahtiresort.fi/aktiviteetit/saunapaeivaet",
-    checkedAt: "2026-12-30T09:23:34.818Z",
-    digest: "43bcc5c8bee75fc65ee766ffcd786a8c41b8b6913abc60fbf7b3e07e4397080a",
-    evidence: ["Lauantaisauna sisältyy majoituksen hintaan, muille hinta on 8 €/hlö."],
+    previousUrl: "https://www.sahanlahtiresort.fi/aktiviteetit/saunapaeivaet",
+    url: "https://puumala.fi/tapahtumat/niskalammen-avantosauna-lauantaisin/",
+    checkedAt: "2026-12-31T10:32:00.000Z",
+    digest: "cc8e6ee0b192ebe6045995e207339284cae8d506a8ba1624079f6cbac8ffb8b0",
+    evidence: ["Aikataulu lauantaisin alkaen 6.2.2027", "klo 15.00–16.30 Naiset klo 16.30–18.00 Miehet", "Saunalippu: 8 €/hlö Varaukset: vain ennakkoon verkkokaupasta.", "Ei erillistä avantosaunaa Koko Kansan Saunapäivinä", "Koko Kansan Saunapäivä 27.2. Koko Kansan Saunapäivä 27.3."],
     offers: [{ title: "Lauantaisauna Niskalammella", prices: ["Lauantaisauna 8 €/hlö"], terms: ["Sisältyy majoituksen hintaan; muille 8 €/hlö.", "Talvikauden lauantain avantosauna."] }],
-    through: "2027-02-28",
+    updated: [{ title: "Niskalammen avantosauna 6.2.2027 alkaen", prices: ["Saunalippu 8 €/henkilö"], terms: ["Vain ennakkovarauksella verkkokaupasta. Lauantaisin naisten vuoro klo 15–16.30 ja miesten vuoro klo 16.30–18.", "Ei erillistä avantosaunavuoroa 27.2. tai 27.3. Koko Kansan Saunapäivinä.", "Majoittujien saunapalvelut tarkistettava majoituksen järjestäjältä."] }],
+    from: "2027-02-06",
+    through: "2027-03-31",
   },
   {
     section: "fi-nokian-uimahalli",
@@ -2481,6 +2533,7 @@ export const finnishTicketTables = [
     evidence: ["Kertamaksu: aikuiset 8,40e / alennusryhmät 4,20e / perhelippu 17e", "aikuiset 65e / alennusryhmät 32,50e"],
     offers: [{ title: "Hinnasto", prices: ["Aikuiset 8,40 €", "Alennusryhmät 4,20 €", "Perhelippu (1 aikuinen + 1–4 lasta tai 2 aikuista + 1–3 lasta) 17 €", "Sarjalataus 10 kertaa: aikuiset 65 €, alennusryhmät 32,50 €", "Kausilataus 4 kk: aikuiset 84 €, alennusryhmät 42 €", "Senioriranneke yli 65-vuotiaille turkulaisille 4 kk 42 €", "Kimmoke-ranneke 6 kk 45 €"], terms: ["Sisältää uinnin ja kuntosalin.", "Senioriranneke on henkilökohtainen ja käytettävissä kerran päivässä; ensimmäisellä ostokerralla lisäksi 8 € rannekemaksu.", "Kimmoke-ranneke on 18–64-vuotiaille turkulaisille, jotka saavat tiettyjä Kelan etuisuuksia; henkilökohtainen, käytettävissä kerran päivässä."] }],
     updated: [{ title: "Hinnasto", prices: ["Aikuiset 8,40 €", "Alennusryhmät 4,20 €", "Perhelippu (1 aikuinen + 1–4 lasta tai 2 aikuista + 1–3 lasta) 17 €", "Sarjalataus 10 kertaa: aikuiset 65 €, alennusryhmät 32,50 €", "Kausilataus 4 kk: aikuiset 84 €, alennusryhmät 42 €"], terms: ["Sisältää uinnin ja kuntosalin."] }],
+    through: "2026-12-31",
   },
   {
     section: "fi-peurungan-kylpyla",
@@ -4066,7 +4119,7 @@ export const finnishTicketTables = [
     evidence: ["Saaronniemen talviuintipaikkaan", "Kertamaksu aikuinen 6,5 € Kertamaksu lapsi (4 - 16 v.) 3,25 € Kylmäuinti 3,25 €"],
     offers: [{ title: "Talviuinti", prices: ["Aikuinen 6,50 €", "Lapsi 4–16 v. 3,25 €", "Kylmäuinti 3,25 €", "Sarjalataus 84 € / 20 kpl, ranneke 8 €"], terms: ["Maksu paikan päällä vain kortilla tai Turun tyky-rannekkeella (kaupungin sivu)."] }],
     updated: [{ title: "Talviuinti", prices: ["Aikuinen 6,50 €", "Lapsi 4–16 v. 3,25 €", "Kylmäuinti 3,25 €", "Sarjalataus 84 € / 20 kpl, ranneke 8 €"], terms: ["Kertalippu ja sarjalataus maksetaan paikan päällä maksukortilla."] }],
-    through: "2027-03-31",
+    through: "2026-12-31",
   },
   {
     section: "fi-kakola-spa",
@@ -5420,3 +5473,54 @@ export const finnishTicketTables = [
     through: "2027-12-31",
   },
 ];
+
+// The four municipal halls share the same official article and review
+// slot. The February table is a separate edition: avoid re-dating January
+// after its expiry or assuming the advertised price is already effective.
+const lahtiSource = "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/";
+const lahtiSections = new Set(["fi-kivimaan-uimahalli", "fi-lahden-uimahalli", "fi-nastolan-uimahalli", "fi-saksalan-uimahalli"]);
+const lahtiFebruary = {
+  title: "Uimahallien hinnasto 1.2.2027 alkaen",
+  prices: [
+    "Aikuiset 7,10 €",
+    "Lapset, eläkeläiset, opiskelijat, työttömät, varusmiehet ja vanhempain- tai hoitovapaalla olevat 3,60 €",
+    "Alle 4-vuotiaat maksutta, ryhmissä 1,45 €",
+    "Perhelippu 2 aikuista + 2 lasta 17 €, 1 aikuinen + 2 lasta 10 €",
+    "Aikuiset 10 / 25 kerran kortti 61,90 / 130 €, 6 / 12 kk kortti 239 / 390 €",
+    "Lapset, eläkeläiset, opiskelijat, työttömät ja varusmiehet 10 / 25 kerran kortti 32 / 65 €, 6 / 12 kk kortti 120 / 195 €",
+  ],
+  terms: [
+    "Sarjakortin pantti 3 €. Kausikortit voimassa ostopäivästä.",
+    "Vanhempain- ja hoitovapaalla olevien alennus koskee kertamaksuja ja 10 kerran kortteja.",
+    "Alennusoikeus todistettava kassalla. Maksuja ja latauksia ei palauteta tai siirretä.",
+    "Käyntiaika enintään 2 tuntia.",
+  ],
+};
+finnishTicketTables.push(...finnishTicketTables.filter(item =>
+  lahtiSections.has(item.section) && item.url === lahtiSource && item.through === "2027-01-31").map(item => {
+  const nastola = item.section === "fi-nastolan-uimahalli";
+  return {
+    ...item,
+    previousUrl: lahtiSource,
+    from: "2027-02-01",
+    through: "2027-12-31",
+    checkedAt: "2026-12-31T10:26:00.000Z",
+    evidence: [
+      "1.2.2027 alkaen Kertamaksu Aikuiset 7,10 € Lapset 3,60 €",
+      "Alle 4–vuotiaat maksutta, ryhmissä 1,45 € Perhelippu ( 2 aikuista + 2 lasta) 17 € Perhelippu ( 1 aikuinen + 2 lasta) 10 €",
+      "Aikuiset 10 kortti 61,90 € 25 kortti 130 € 12 kk kortti 390 € 6 kk kortti 239 €",
+      "10 kerran kortti 32 € 25 kerran kortti 65 € 12 kk kortti 195 € 6 kk kortti 120 €",
+      "Vanhempain- ja hoitovapaalla olevat henkilöt alennus kertamaksuista ja 10 kerran korteista.",
+      nastola ? "Nastolan uimahalli Kuntosalin kertamaksuun ja sarjakortteihin ei sisälly uimahallin sisäänpääsyä. Kertamaksu kuntosalimaksu 5 € kuntosali (+uinti) aikuiset 8,90 €"
+        : "1.2.2027 alkaen Saksalan, Lahden ja Kivimaan uimahalli Kuntosalin kertamaksuun ja sarjakortteihin sisältyy uimahallin sisäänpääsymaksu. Kertahinnat aikuiset 8,90 €",
+    ],
+    offers: item.updated,
+    seedOffers: item.offers,
+    updated: [{
+      ...lahtiFebruary,
+      terms: [...lahtiFebruary.terms, nastola
+        ? "Nastolan kuntosalin kertamaksuun eikä sarjakortteihin sisälly uimahallin sisäänpääsy; yhdistelmälippu aikuiset 8,90 €, alennusryhmät 5,40 €."
+        : "Kuntosalin kertamaksuun ja sarjakortteihin sisältyy uimahallin sisäänpääsy; kertalippu aikuiset 8,90 €, alennusryhmät 5,40 €."],
+    }],
+  };
+}));

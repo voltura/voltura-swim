@@ -196,7 +196,7 @@ export function saunaDocument(html, review, source) {
 const day = value => value === "?" ? null : value === "-" ? [] :
   value.split("+").map(part => {
     const [range, qualification] = part.split("/");
-    const note = { women: "Naisten vuoro", men: "Miesten vuoro", residents: "Kuntalaisille",
+    const note = { women: "Naisten vuoro", men: "Miesten vuoro", residents: "Kuntalaisille", localWork: "Rovaniemellä tai lähikunnissa asuville tai työskenteleville",
       withMember: "Vain jäsenen seurassa", reserved: "Varaus vaaditaan", adults: "Vain aikuisille" }[qualification];
     if (qualification && !note) throw Error("Unknown sauna shift");
     return { ...parseInterval(range), ...(note && { restricted: true, note }) };

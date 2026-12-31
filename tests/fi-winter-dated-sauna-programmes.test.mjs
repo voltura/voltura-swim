@@ -1,0 +1,78 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {saunaHours,saunaDocument} from "../scripts/fi-sauna-hours.mjs";
+import {saunaReviews} from "../scripts/fi-reviewed-sauna-hours.mjs";
+import {satamakonttoriCurrentPool} from "../scripts/fi-satamakonttori-current-hours.mjs";
+const now="2026-12-31T10:00:00Z";
+const doc=copy=>`<html><head><title>Winter sauna</title></head><body><main>${copy}</main></body></html>`;
+const main=doc("<p>Reviewed public sauna</p>"),extra=doc("<p>Reviewed timetable</p>");
+const route=id=>{const r=saunaReviews.find(r=>r.id===id);assert.ok(r);return saunaHours({...r,proof:saunaDocument(main).digest,...(r.supplement&&{supplement:{...r.supplement,proof:saunaDocument(extra).digest}})});};
+const read=r=>r.parse(main,{url:r.url,checkedAt:now},r.id,extra);
+test("Sinetän winter break and residence/work restrictions remain separate from private hire",()=>{
+  const result=read(route("fi-sinetan-saunahuone-rovaniemi"));
+  assert.equal(result.hours[0].validTo,"2027-01-10");
+  assert.deepEqual(result.hours[0].week,Array.from({length:7},()=>[]));
+  assert.deepEqual(result.hours[1].week[0],[{start:1170,end:1260,restricted:true,note:"Rovaniemellä tai lähikunnissa asuville tai työskenteleville"}]);
+  assert.match(result.hours[1].label,/Miesten/);
+  assert.match(result.hours[2].label,/Naisten/);
+  assert.equal(result.hours[2].validTo,"2027-04-27");
+});
+test("Kiulu's public principal sauna is not falsely open during restaurant winter closure",()=>{
+  const result=read(route("fi-paasauna-ahtari"));
+  assert.deepEqual(result.hours[0].week,Array.from({length:7},()=>[]));
+  assert.equal(result.hours[0].validTo,"2027-02-28");
+  assert.match(result.hours[0].notes[0],/yksityistilaisuuksia voi tiedustella/);
+});
+test("Lempeä new winter hours and ski-holiday extension are sauna-specific and bounded",()=>{
+  const result=read(route("fi-saunakeskus-lempea-sulkava"));
+  assert.deepEqual(result.exceptions.find(e=>e.from==="2026-12-31").intervals,[{start:900,end:1140}]);
+  assert.equal(result.hours[1].validFrom,"2027-01-07");
+  assert.deepEqual(result.hours[1].week[3],[{start:900,end:1200}]);
+  assert.deepEqual(result.hours[1].week[1],[]);
+  assert.equal(result.hours[1].validTo,"2027-02-21");
+  assert.equal(result.hours[2].validFrom,"2027-02-22");
+  assert.deepEqual(result.hours[2].week[1],[{start:900,end:1200}]);
+  assert.equal(result.hours[2].validTo,"2027-03-14");
+});
+test("Kinkamon exact next monthly session is not an unverified repeating schedule",()=>{
+  const result=read(route("fi-kinkamon-pirtin-savusauna-keuruu"));
+  assert.deepEqual(result.hours[0].week,Array(7).fill(null));
+  assert.equal(result.hours[0].validTo,"2027-01-16");
+  assert.deepEqual(result.exceptions,[{from:"2027-01-16",to:"2027-01-16",kind:"swim",intervals:[{start:960,end:1200}]}]);
+});
+test("Satamakonttori's exact municipal dates require linked hidden rows and independent holiday proofs",()=>{
+  const home=doc('<aside class="single-event-page__infobox--upcoming-events"><ul><li class="is-extra" hidden>16.01.2027 kello 12:00 – 17:00</li><li class="is-extra" hidden>17.01.2027 kello 16:00 – 20:00</li></ul><button class="single-event-page__infobox-show-more" aria-expanded="false">Näytä lisää</button></aside>');
+  const candle=doc("Candle sauna"),epiphany=doc("Epiphany sauna");
+  const p={main:saunaDocument(home).digest,dec:saunaDocument(extra).digest,candle:saunaDocument(candle).digest,epiphany:saunaDocument(epiphany).digest};
+  const r=satamakonttoriCurrentPool(p),source={url:r.url,checkedAt:now};
+  const result=r.parse(home,source,r.id,{dec:extra,candle,epiphany});
+  assert.equal(result.exceptions.length,11);
+  assert.deepEqual(result.exceptions.find(e=>e.from==="2026-12-31").intervals,[{start:780,end:1020}]);
+  assert.deepEqual(result.exceptions.find(e=>e.from==="2027-01-16").intervals,[{start:720,end:1020}]);
+  assert.ok(result.exceptions.find(e=>e.from==="2027-01-03").source.url.includes("kynttilasauna"));
+  assert.throws(()=>r.parse(home.replace("17.01.2027 kello 16:00","17.01.2027 kello 15:00"),source,r.id,{dec:extra,candle,epiphany}));
+  assert.throws(()=>r.parse(home,source,r.id,{dec:extra,candle,epiphany:doc("Changed")}));
+});
+test("Rusutjärvi publishes changing-room hours, not unrestricted water access or adjacent rental sauna hours",()=>{
+  const result=read(route("fi-rusutjarven-talviuintipaikka-tuusula"));
+  assert.deepEqual(result.hours[0].week,Array.from({length:7},()=>[{start:480,end:1260}]));
+  assert.equal(result.hours[0].facilityOnly,true);
+  assert.equal(result.hours[0].validTo,"2027-04-30");
+  assert.match(result.hours[0].notes[0],/ei suihkua eikä saunaa/);
+  assert.deepEqual(result.exceptions,[]);
+});
+test("Ykslammi operator confirms a holiday break and one new-year organised event, not every subsequent Thursday",()=>{
+  const result=read(route("fi-ykslammin-talviuimapaikka-hausjarvi"));
+  assert.deepEqual(result.hours[0].week,Array.from({length:7},()=>[]));
+  assert.equal(result.hours[0].facilityOnly,true);
+  assert.equal(result.hours[0].validTo,"2027-01-06");
+  assert.equal(result.hours[1].validTo,"2027-01-07");
+  assert.deepEqual(result.exceptions,[{from:"2027-01-07",to:"2027-01-07",kind:"swim",intervals:[{start:1020,end:1200}]}]);
+});
+test("Hollola public winter water entry is twenty-four-hour, not a walk-in sauna timetable",()=>{
+  const result=read(route("fi-rantasaunan-talviuintipaikka-hollola"));
+  assert.deepEqual(result.hours[0].week,Array.from({length:7},()=>[{start:0,end:1440}]));
+  assert.equal(result.hours[0].facilityOnly,undefined);
+  assert.match(result.hours[0].notes[0],/sauna vain erillisellä varauksella/);
+  assert.deepEqual(result.exceptions,[]);
+});

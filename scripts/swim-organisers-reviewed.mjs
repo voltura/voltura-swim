@@ -3,6 +3,17 @@
 export const swimOrganiserReviews = [
 
   {
+    market: "fi", facilityId: "fi-lauttasaaren-uimahalli-lauttasaaren-yhteiskoulu", sectionId: "fi-lauttasaaren-uimahalli-lauttasaaren-yhteiskoulu", key: "classes",
+    destination: ["Lauttasaaren uimahalli (Lauttasaaren yhteiskoulu)", "", "091", "Lauttasaaren uimahalli (Lauttasaaren yhteiskoulu)", "Isokaari 19, 00200 Helsinki", "indoor", false],
+    website: "https://lauttasaarenyhteiskoulu.fi/uimahalli/",
+    url: "https://simmis.myclub.fi/flow/notifications/261413",
+    checkedAt: "2026-12-31T10:29:00.000Z", validTo: "2027-05-23",
+    proof: "Lauttasaaren Uimahallin kurssitarjonta: Kurssien kesto 8.11.2026-23.5. 2027",
+    digest: "8ccb935ee14c53992fb517ba4c02ee7013e71d83efbd28b02bda9edb4e420ca0",
+    guidance: "Helsingfors Simsällskap ry:n lasten ja aikuisten ohjatut uintikurssit 8.11.2026–23.5.2027. Ilmoittautuminen seuran kautta; tarkista kurssien vapaat paikat ja poikkeuspäivät.",
+  },
+
+  {
     market: "fi", facilityId: "fi-saaren-uimahalli", sectionId: "fi-saaren-uimahalli", key: "classes",
     destination: ["Saaren uimahalli", "Parikkala", "580", "Saaren uimahalli", "Akapohjantie 19, 59510 Saari", "indoor", false],
     website: "https://parikkala.fi/vapaa-aika/liikunta-ja-hyvinvointipalvelut/liikuntapaikat/saaren-uimahalli-ja-kuntosali/",

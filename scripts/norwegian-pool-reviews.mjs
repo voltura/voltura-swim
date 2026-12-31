@@ -1,5 +1,91 @@
 // Individual basin details as shown on the operator page at the listed review date.
 export const norwegianPoolReviews = [
+  // Physical basin measurements in club-published invitations hosted by
+  // Norges Svømmeforbund. Each dated document is corroborated by the
+  // current national facilities register and the named 2026 meet record.
+  // This is geometry, not a promise of lanes available during public swim.
+  {
+    sectionId:"no-eid-svommehall",
+    website:"https://www.stad.kommune.no/tenester/kultur-idrett-og-fritid/svommehall/",
+    destination:["Eid Svømmehall","Stad kommune","4649","Eid Svømmehall","Skulevegen 89, 6770 Nordfjordeid, Norge","indoor",false],
+    url:"https://www.medley.no/dokumenter/innbydelser/2026/Oktober/20261031EidSKHauststemneI.pdf",
+    checkedAt:"2026-12-31T10:36:54.917Z",digest:"61f9601fdf5579234ffa8e71ee8669333d5cee9f36a0f0cae8068e9246557d99",pdfPage:2,
+    inventory:[],pools:[{ name:"Hovedbasseng",kind:"lap",add:true,measuredLength:25,lanes:6,proof:"BASSENGET: 25 m med 6 baner" }],
+  },
+  {
+    sectionId:"no-vardo-svommehall",
+    website:"https://www.vardo.kommune.no/tjenester/kultur-idrett-og-fritid/idrettsanlegg/svommehall",
+    destination:["Vardø svømmehall","Vardø kommune","5634","Vardø svømmehall","Kirkegata 4, 9950 Vardø","indoor",false],
+    url:"https://www.medley.no/dokumenter/innbydelser/2026/September/20260912VardOSKHOstkapp2026I.pdf",
+    checkedAt:"2026-12-31T10:36:55.887Z",digest:"f1bc65c9ac52c1350497939c51640a13883b7e1c34967d2c46e4ad7359cf4f5b",pdfPage:2,
+    inventory:[],pools:[{ name:"Hovedbasseng",kind:"lap",add:true,measuredLength:25,lanes:6,proof:"Bassenget er 25m langt og har 6 baner." }],
+  },
+  {
+    sectionId:"no-ueneshallen",
+    website:"https://www.flekkefjord.kommune.no/tjenester/kultur-idrett-og-fritid/idrett-og-friluftsliv/idrettsanlegg/svommehall/",
+    destination:["Ueneshallen","Flekkefjord kommune","4207","Ueneshallen","Tunveien 18, 4400 Flekkefjord","indoor",false],
+    url:"https://www.medley.no/dokumenter/innbydelser/2026/November/20261122FlekkefjordSKListerstevnetI.pdf",
+    checkedAt:"2026-12-31T10:36:56.317Z",digest:"13a5debbc335db9c8c8b0d27309cc0eb87d93b84eeba262bd05d1e63fcd1207f",pdfPage:2,
+    inventory:[],pools:[{ name:"Hovedbasseng",kind:"lap",add:true,measuredLength:25,lanes:6,proof:"Bassenget: 25 meter, 6 baner med bølgebrytende baneskillere." }],
+  },
+  { sectionId:"no-nesodden-folkebad",
+    destination:["Nesodden folkebad","Nesodden kommune","3212","Nesodden folkebad","Bjørnemyrveien 11, 1453 Bjørnemyr","indoor",false],
+    url:"https://nesodden.friskus.com/events/2a14f6c6-f27c-466a-8043-37bf2d5416e4",
+    checkedAt:"2026-12-31T10:32:05.408Z",digest:"664f5c15ce21e09a05d527c43087641ab8c8a4279aee57091ac5d95fd3e97c7d",
+    inventory:[],pools:[{ name:"Svømmebasseng",kind:"lap",add:true,measuredLength:25,temperature:[27,27],
+      proof:"Bassenget er på 25 meter, og holder 27 grader i vannet." }] },
+  { sectionId:"no-enebakk-folkebad",
+    destination:["Enebakk folkebad","Enebakk kommune","3220","Enebakk folkebad","Lotterudveien 4, 1912 Kirkebygda","indoor",false],
+    url:"https://www.enebakk.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-friluftsliv/idrettshaller-og-bad/folkebadet/",
+    checkedAt:"2026-12-31T10:27:48.661Z",digest:"907a1877b438fd5ad70c0177d92d223595fce56a32160ff427d474148df12016",
+    inventory:[],pools:[{ name:"Svømmebasseng",kind:"leisure",add:true,measuredLength:12.5,depth:[1,1.5],temperature:[29,32],
+      proof:"Vanntemperatur: 29-32 grader Lengde på basseng: 12,5 m Dybde: 1-1,5 m" }] },
+  // The national facilities register rounds displayed basin dimensions to
+  // whole metres; the measurements below are corroborated independently by
+  // the named municipal operator or the architect who designed the facility.
+  {
+    sectionId: "no-sunndal-svommehall",
+    website: "https://www.sunndal.kommune.no/toppmeny/apningstider/sunndal-svommehall/",
+    destination: ["Sunndal svømmehall","Sunndal kommune","1563","Sunndal svømmehall",null,"indoor",false],
+    url: "https://www.sunndal.kommune.no/tjenester/kultur-idrett-og-fritid/svommehall-idrett-og-fritid/sunndal-svommehall/",
+    checkedAt: "2026-12-31T10:27:15.192Z",
+    digest: "06d09d1b85de38729ad9b9fea4d10bb665f7046909f09790802d3e00d13881b7",
+    inventory: [],
+    pools: [
+      { name:"Hovedbassenget", kind:"lap", add:true, measuredLength:25, lanes:6, temperature:[28,28],
+        proof:"Hovedbassenget 25 meter langt Inndelt i 6 baner Holder en temperatur på 28 grader" },
+      { name:"Varmtvannsbassenget", kind:"leisure", add:true, measuredLength:12.5, lanes:6, temperature:[34,34],
+        proof:"Varmtvannsbassenget 12,5 meter langt Inndelt i 6 baner Holder en temperatur på 34 grader" },
+    ],
+  },
+  {
+    sectionId: "no-gullbringbadet",
+    website: "https://www.gullbring.no/bad",
+    destination: ["Gullbringbadet","Gullbringbadet","4020","Gullbringbadet","Gullbringvegen 34, 3800 Bø","indoor",false],
+    url: "https://midt-telemark.kommune.no/vare-tjenester/kultur-fritid-og-frivillighet/frivillighet-aktivitet-og-idrett/idrettshaller/",
+    checkedAt: "2026-12-31T10:27:15.071Z",
+    digest: "02eaa3b4ef913977d0c873ed655de7d0333179d529f9f71a64c9dd4d5637d624",
+    inventory: [],
+    pools: [
+      { name:"Hovedbasseng", kind:"lap", add:true, measuredLength:25, proof:"Badet har 25 m svømmebasseng med stupetårn" },
+      { name:"Terapibasseng", kind:"leisure", add:true, proof:"varmt terapibad" },
+    ],
+  },
+  {
+    sectionId: "no-barentsbadet",
+    website: "https://sor-varanger.kommune.no/tjenester/kommunale-foretak/barentshallene-kf/anlegg-og-haller/barentsbadet/",
+    destination: ["Barentsbadet","Barentshallene KF","5605","Barentsbadet","Presteveien 30, 9900 Kirkenes","indoor",false],
+    url: "https://nilstveit.no/prosjekter/svommehall-og-idrett/barentsbadet/",
+    checkedAt: "2026-12-31T10:27:14.820Z",
+    digest: "5d980ab145f46f1d01bc62b76a5fbe952b6538d8fd1cf2837903cc2c153f64ea",
+    inventory: [],
+    pools: [
+      { name:"Idrettsbasseng", kind:"lap", add:true, measuredLength:25, proof:"25m idrettsbasseng" },
+      { name:"Terapibasseng", kind:"leisure", add:true, measuredLength:12.5, proof:"varmtvanns- og terapibasseng på 12,5 m" },
+      { name:"Barnebasseng", kind:"leisure", add:true, proof:"barnebasseng for de minste" },
+      { name:"Boblebad", kind:"leisure", add:true, proof:"boblebad" },
+    ],
+  },
   {
     sectionId: "no-eknes-svommehall",
     destination: ["Eknes svømmehall","Eknes svømmehall","3301","Eknes svømmehall","Gamle Riksvei 246 B, 3055 Krokstadelva","indoor",false],

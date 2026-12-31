@@ -1,3 +1,4 @@
+import {linnoitusJanuaryRoute} from "./fi-linnoitus-current-hours.mjs";
 import {missingSpaProgrammeRoute} from "./fi-missing-spa-programmes.mjs";
 import {isDeepStrictEqual as same} from "node:util";
 import {winterDocument} from "./nordic-winter-document.mjs";
@@ -41,7 +42,7 @@ function project(spec,source) {
 const checked=(s,now)=>Number.isFinite(Date.parse(s?.checkedAt))&&Date.parse(s.checkedAt)<=+new Date(now);
 export function spaReopeningRoute(legacy,now,proofs) {
   const spec=[majvik,korpilampi].find(row=>row.id===legacy?.id);
-  if(!spec||dateIn({checkedAt:now})<from)return missingSpaProgrammeRoute(legacy,now,proofs);
+  if(!spec||dateIn({checkedAt:now})<from)return linnoitusJanuaryRoute(missingSpaProgrammeRoute(legacy,now,proofs),now,proofs);
   return {...legacy,through,extraUrl:spec.extraUrl,reviewedFrom:from,
     matches(f,s) {
       return f.id===spec.id&&f.name===spec.name&&f.operator===spec.operator&&f.municipalityCode===spec.code&&

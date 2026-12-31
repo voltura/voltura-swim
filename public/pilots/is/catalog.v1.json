@@ -35840,6 +35840,248 @@
           ]
         }
       ]
+    },
+    {
+      "id": "is-hvanndalir-spa",
+      "name": "Hvanndalir Lodge – heilsulind",
+      "municipality": "Fjallabyggð",
+      "municipalityCode": "6250",
+      "operator": "Hvanndalir Lodge",
+      "directory": "https://hvanndalir.is/is/",
+      "sections": [
+        {
+          "id": "is-hvanndalir-spa",
+          "name": "Hvanndalir Lodge – heilsulind",
+          "website": "https://hvanndalir.is/is/",
+          "address": "Aðalgata 14, 625 Ólafsfjörður",
+          "location": [
+            66.07313138888888,
+            -18.64674
+          ],
+          "environment": "mixed",
+          "spaName": "Hvanndalir Lodge – heilsulind",
+          "spaSource": "https://hvanndalir.is/is/",
+          "hours": [],
+          "exceptions": [],
+          "holidays": [],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://hvanndalir.is/is/",
+                "checkedAt": "2026-12-31T10:38:32.824Z"
+              }
+            },
+            "hotTub": {
+              "available": true,
+              "source": {
+                "url": "https://hvanndalir.is/is/",
+                "checkedAt": "2026-12-31T10:38:32.824Z"
+              }
+            },
+            "relaxArea": {
+              "available": true,
+              "source": {
+                "url": "https://hvanndalir.is/is/",
+                "checkedAt": "2026-12-31T10:38:32.824Z"
+              }
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "hours": {
+              "url": "https://hvanndalir.is/is/",
+              "checkedAt": ""
+            },
+            "facts": {
+              "url": "https://hvanndalir.is/is/",
+              "checkedAt": "2026-12-31T10:38:32.824Z"
+            },
+            "visit": {
+              "url": "https://hvanndalir.is/is/",
+              "checkedAt": "2026-12-31T10:38:32.824Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Heilsulindin býður tveggja klukkustunda aðgang án gistingar. Venjulegur aðgangur er innifalinn fyrir hótelgesti.",
+              "Heitur pottur utandyra, sauna, innrauð sauna, kalt ker og slökunarsvæði. Bókanir hjá heilsulindinni. Almennur fastur opnunartími og vatnshiti eru óstaðfest."
+            ],
+            "links": [
+              {
+                "title": "Heilsulind og bókanir",
+                "url": "https://hvanndalir.is/is/"
+              },
+              {
+                "title": "Verðskrá",
+                "url": "https://hvanndalir.is/wp-content/uploads/2025/12/Spa-Menu-Icelandic.pdf"
+              },
+              {
+                "title": "Staðsetning",
+                "url": "https://www.northiceland.is/en/service/hvanndalir-lodge"
+              }
+            ]
+          },
+          "admission": [
+            {
+              "url": "https://hvanndalir.is/wp-content/uploads/2025/12/Spa-Menu-Icelandic.pdf",
+              "checkedAt": "2026-12-31T10:37:26.377Z",
+              "title": "Verðskrá heilsulindar Hvanndala",
+              "scope": "Tveggja klukkustunda aðgangur",
+              "prices": [
+                "Aðgangur 5.500 ISK",
+                "Aðgangur með freyðivíni 7.500 ISK"
+              ],
+              "terms": [
+                "Venjulegur aðgangur innifalinn fyrir hótelgesti."
+              ]
+            }
+          ],
+          "photos": [
+            {
+              "url": "https://hvanndalir.is/wp-content/uploads/2025/10/IMG_3251-1024x768.webp",
+              "source": "https://hvanndalir.is/is/",
+              "publisher": "Hvanndalir Lodge",
+              "caption": "Heilsulind með innrauðum klefa og köldu keri",
+              "cover": true
+            }
+          ],
+          "contact": {
+            "phone": "466 1003",
+            "phoneSource": "https://hvanndalir.is/is/",
+            "email": "spa@hvanndalir.is",
+            "emailSource": "https://hvanndalir.is/is/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "is-meisauna-akureyri",
+      "name": "MeiSauna Akureyri",
+      "municipality": "Akureyrarbær",
+      "municipalityCode": "6000",
+      "operator": "MeiSauna",
+      "directory": "https://booksauna.is/",
+      "sections": [
+        {
+          "id": "is-meisauna-akureyri",
+          "name": "MeiSauna Akureyri",
+          "website": "https://booksauna.is/",
+          "address": "Við Menningarhúsið Hof, Akureyri",
+          "location": [
+            65.68325,
+            -18.08647222222222
+          ],
+          "environment": "mixed",
+          "spaName": "MeiSauna Akureyri",
+          "spaSource": "https://booksauna.is/",
+          "hours": [],
+          "exceptions": [],
+          "holidays": [],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://booksauna.is/",
+                "checkedAt": "2026-12-31T10:38:33.103Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [
+            {
+              "title": "Bóka saunu",
+              "url": "https://booksauna.is/"
+            }
+          ],
+          "sources": {
+            "hours": {
+              "url": "https://booksauna.is/",
+              "checkedAt": ""
+            },
+            "facts": {
+              "url": "https://booksauna.is/",
+              "checkedAt": "2026-12-31T10:38:33.103Z"
+            },
+            "visit": {
+              "url": "https://booksauna.is/",
+              "checkedAt": "2026-12-31T10:38:33.103Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Fljótandi saunur við Hof með sameiginlegum bókanlegum tímum og einkaleigu. Kæling í sjó er náttúruleg, ekki sundlaug eða stjórnað kalt ker.",
+              "Bókið tíma á vefnum. Fastur almennur opnunartími og verð fyrir stakan tíma eru óstaðfest."
+            ],
+            "links": [
+              {
+                "title": "Bókanir og klippikort",
+                "url": "https://booksauna.is/"
+              },
+              {
+                "title": "Staðsetning við Hof",
+                "url": "https://booksauna.is/location/"
+              },
+              {
+                "title": "Hafðu samband",
+                "url": "https://booksauna.is/contact/"
+              }
+            ]
+          },
+          "admission": [
+            {
+              "url": "https://booksauna.is/",
+              "checkedAt": "2026-12-31T10:38:33.103Z",
+              "title": "Klippikort í sameiginlega saunu",
+              "scope": "Fjölskiptakort, ekki verð fyrir stakan tíma",
+              "prices": [
+                "5 skipti 9.975 ISK",
+                "10 skipti 18.900 ISK",
+                "15 skipti 26.775 ISK",
+                "20 skipti 33.600 ISK"
+              ],
+              "terms": [
+                "Kort gilda í 4 ár fyrir sameiginlega tíma. Verð staks tíma og einkaleigu fæst við bókun; hér er aðeins birt verð klippikorta."
+              ]
+            }
+          ],
+          "photos": [
+            {
+              "url": "https://booksauna.is/wp-content/uploads/2026/09/22.09.2026-Hof-BookSauna-5492_Original-scaled.webp",
+              "source": "https://booksauna.is/",
+              "publisher": "MeiSauna",
+              "caption": "Fljótandi sauna við Hof",
+              "cover": true
+            }
+          ],
+          "contact": {
+            "email": "booking@meisauna.com",
+            "emailSource": "https://booksauna.is/contact/"
+          },
+          "reservationOnly": true,
+          "nonPublicAccess": "bookingRequired"
+        }
+      ]
     }
   ],
   "coverage": [

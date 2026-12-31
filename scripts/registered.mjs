@@ -5635,7 +5635,41 @@ function parseSkantzoSummer($, _venue, source, today) {
     year, today, source);
 }
 
-function parseVallmobadetHours($, _venue, source, today) {
+const vallmobadetJanuaryFrom = "2027-01-11";
+const vallmobadetJanuaryUrl = "https://www.hallstahammar.se/kultur-och-fritid/bad/vallmobadet/aktuellt-pa-vallmobadet/aktualitetsarkiv---vallmobadet/2026-12-15-mer-tid-i-rehabbassangen-och-for-motionssimning";
+function vallmobadetJanuaryProgramme($, venue) {
+  if (!$ || venue.hoursCalendarUrl !== vallmobadetJanuaryUrl) return null;
+  const canonical = $("link[rel=canonical]").attr("href");
+  if (!canonical || new URL(canonical, vallmobadetJanuaryUrl).href !== vallmobadetJanuaryUrl ||
+      $("main h1").length !== 1 || normal($("main h1").text()) !== "Mer tid i rehabbassängen och för motionssimning") {
+    throw Error("Unexpected Vallmobadet January programme");
+  }
+  const paragraphs = lines($, $("main p"));
+  if (!paragraphs.some(row => row.startsWith("Från och med måndag 11 januari 2027 utökas tiderna för rehabbad")) ||
+      !paragraphs.some(row => /^Från och med måndag 11 januari är tiderna som anges de tider då du kan vara i bassängen[.] Efter passet har du 30 minuter på dig att duscha och byta om innan du lämnar badhuset[.]$/u.test(row)) ||
+      !paragraphs.some(row => /^De nya tiderna börjar gälla måndag 11 januari 2027[.]/u.test(row))) {
+    throw Error("Missing Vallmobadet January pool-time definition");
+  }
+  const title = heading($, "^Nya tider från och med 11 januari$");
+  if (title.length !== 1) throw Error("Missing Vallmobadet January weekly programme");
+  const week = emptyWeek();
+  const expected = new Set(["Rehabbad", "Allmänhetens bad", "Motionssim", "Motionssim och rehabbad"]);
+  for (const item of title.nextUntil("h2,h3").filter("ul,ol").children("li").toArray()) {
+    const [day, ...slots] = lines($, item);
+    const index = weekdays.indexOf(day?.toLowerCase().replace(/ar$/u, ""));
+    if (index < 0 || week[index] !== null || !slots.length) throw Error("Unclear Vallmobadet January weekday");
+    week[index] = slots.map(row => {
+      const match = row.match(/^(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})\s+(.+?)(?: \(nytt\))?$/u);
+      const intervals = match && clockRanges(match[1]);
+      if (intervals?.length !== 1 || !expected.has(match[2])) throw Error("Unclear Vallmobadet January pool programme");
+      return { ...intervals[0], note: match[2] };
+    });
+    if (week[index].some((slot, i, all) => i && slot.start < all[i-1].end)) throw Error("Overlapping Vallmobadet January programme");
+  }
+  if (week.some(day => day === null)) throw Error("Incomplete Vallmobadet January programme");
+  return week;
+}
+function parseVallmobadetHours($, venue, source, today, supporting) {
   const title = heading($, "^Ordinarie öppettider$");
   if (!title.length && /Vallmobadet är stängt för säsongen/iu.test(normal($("main").text()))) {
     return { closure: { text: "Stängt för säsongen", url: source.url } };
@@ -5668,7 +5702,9 @@ function parseVallmobadetHours($, _venue, source, today) {
     });
   }
   const ordinaryNotice = lines($, title.nextUntil("h2,h3", "p"));
-  const winterOnly = building.every(day => day === null) && today >= "2026-12-21" && today <= "2027-01-10" &&
+  let january;
+  try { january = vallmobadetJanuaryProgramme(supporting, venue); } catch { /* the ordinary/holiday source is independent */ }
+  const winterOnly = building.every(day => day === null) && today >= "2026-12-21" && (today <= "2027-01-10" || january) &&
     ordinaryNotice.some(row => /nya ordinarie tider att publiceras här på webben[.] Dessa tider kommer gälla från och med måndag 11 januari 2027[.]$/u.test(row)) &&
     lines($, $("main p")).some(row => /^Observera att bassängerna alltid stänger 30 minuter före stängningstid[.]$/u.test(row));
   if (winterOnly) building.fill([]);
@@ -5703,11 +5739,15 @@ function parseVallmobadetHours($, _venue, source, today) {
   const rehabOnly = windows => windows.filter(window => /rehab/iu.test(window.note) || scoped && openToAll(window));
   const mainOnly = windows => scoped ? windows.filter(window => scope(window.note) !== "rehabbad") : windows;
   const childOnly = windows => windows.filter(openToAll);
+  const sameJanuaryTimes = january && building.every((day, i) => JSON.stringify(day) === JSON.stringify(january[i]));
+  const regularPoolTimes = sameJanuaryTimes || today >= vallmobadetJanuaryFrom &&
+    lines($, $("main p")).some(row => /tiderna som anges de tider då du kan vara i bassängen[.]/iu.test(row));
+  const regularIntervals = day => regularPoolTimes ? day : trimPools(day);
   const swimming = makeGroup({ label: "Stora bassängen", kind: "swim", poolKind: "lap", poolLength: 16 },
-    building.map(day => mainOnly(trimPools(day))), source);
-  const rehab = makeGroup({ label: "Rehabbassäng", kind: "swim" }, building.map(day => rehabOnly(trimPools(day))), source);
+    building.map(day => mainOnly(regularIntervals(day))), source);
+  const rehab = makeGroup({ label: "Rehabbassäng", kind: "swim" }, building.map(day => rehabOnly(regularIntervals(day))), source);
   const child = scoped && makeGroup({ label: "Barnpool", kind: "swim", poolKind: "leisure", poolName: "Barnpool" },
-    building.map(day => childOnly(trimPools(day))), source);
+    building.map(day => childOnly(regularIntervals(day))), source);
   const addProgrammes = (date, windows) => {
     const corrected = trimPools(windows);
     addOverride(exceptions, swimming, date, mainOnly(corrected));
@@ -5775,7 +5815,17 @@ function parseVallmobadetHours($, _venue, source, today) {
     const validFrom = "2026-12-21", validTo = "2027-01-10";
     if (!child || exceptions.length !== 21 * hours.length || exceptions[0].from !== validFrom ||
         exceptions.at(-1).to !== validTo) throw Error("Incomplete Vallmobadet winter-only edition");
-    return { hours: hours.map(group => ({ ...group, week: emptyWeek(), validFrom, validTo })), exceptions, datedOnly: true };
+    const holidayHours = hours.map(group => ({ ...group, week: emptyWeek(), validFrom, validTo }));
+    const januarySource = { url: vallmobadetJanuaryUrl, checkedAt: source.checkedAt };
+    // Every holiday date has a scoped override for all three pools. Keep
+    // one programme per pool: the dated holiday exceptions take precedence
+    // through Jan 10, and the published ordinary swim windows start Jan 11.
+    const januaryHours = january ? hours.map((group, i) => ({ ...group,
+      week: january.map(day => [mainOnly, rehabOnly, childOnly][i](day)),
+      validFrom, source: januarySource,
+    })) : holidayHours;
+    return { hours: januaryHours, exceptions, datedOnly: true,
+      ...(january && today >= vallmobadetJanuaryFrom && { hoursSource: januarySource }) };
   }
   return { hours, exceptions };
 }

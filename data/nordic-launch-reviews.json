@@ -4,15 +4,15 @@
     "inventorySha256": "233b2249ee0514be6756c05441311231d8ae808a32f57088771818a4b2610afa"
   },
   "fi": {
-    "reviewedAt": "2026-12-13",
-    "inventorySha256": "8c55e647959d40eef4baebd703b8232e7693e4cb81d434eb7ee97b9613a0f8e8"
+    "reviewedAt": "2026-12-31",
+    "inventorySha256": "c9ed4c15d7dedda49ab894259301461f76d5b4f6a474f0505a659badaa3bb9b1"
   },
   "is": {
-    "reviewedAt": "2026-12-11",
-    "inventorySha256": "f0c2f43b59aeb85fd7feed0ec25a9082011ecf30b62b082303471664910b240f"
+    "reviewedAt": "2026-12-31",
+    "inventorySha256": "952b04886eef8b0230ab1e76fff3b5ccc6514e00e4bb5dfcae1611a4c575cb03"
   },
   "no": {
     "reviewedAt": "2026-12-31",
-    "inventorySha256": "1fcbbce3a2d124777e3d12c4fdbeba76f74eeb580fae7085d84bf6d607ec31ec"
+    "inventorySha256": "ca3f1b43bd05117123536a2848c6d63f0a7c96e724fc4df529a9dd8a4264f50f"
   }
 }

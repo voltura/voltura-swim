@@ -1,6 +1,7 @@
 import { kopavogurTicketUrl, kopavogurTicketFingerprint } from "./kopavogur-ticket-source.mjs";
-import { laugarasFaq, laugarasFaqFingerprint } from "./laugaras-faq.mjs";
+import { laugarasAdmissionFaq, laugarasFaq, laugarasFaqFingerprint } from "./laugaras-faq.mjs";
 import { load } from "cheerio";
+import { nesoddenEventUrl, nesoddenEventDocument } from "./norwegian-nesodden-event.mjs";
 import { isReviewedDanishFederationPopup } from "./danish-federation-pool-reviews.mjs";
 import { hasReviewedPanels, includeReviewedPanels } from "./nordic-reviewed-panels.mjs";
 import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
@@ -125,6 +126,7 @@ export function reviewedArticleFingerprint(html, url) {
   if (url === boerkopPrice) return boerkopPriceArticle(html,url);
   if (url === kopavogurTicketUrl) return kopavogurTicketFingerprint(html);
   if (url === "https://beaire.com/en/aire-ancient-baths-copenhagen") return aireAgeArticle(html, url);
+  if (url === nesoddenEventUrl) return nordicPageFingerprint(nesoddenEventDocument(html), url);
   if (isReviewedDanishFederationPopup(url)) {
     // The federation publishes a titleless venue-specific map popup.
     // Its complete visible name, address, dimensions and access wording
@@ -151,7 +153,7 @@ export function reviewedArticleFingerprint(html, url) {
     $("body").empty().append(scoped);
     return nordicPageFingerprint($.html(), url);
   }
-  if (url === laugarasFaq) return laugarasFaqFingerprint(html);
+  if (url === laugarasFaq || url === laugarasAdmissionFaq) return laugarasFaqFingerprint(html, url);
   if (url === "https://www.vogar.is/is/stjornsysla/gjaldskrar_og_talnaefni/gjaldskra-2026") {
     // The municipal navigation displays a live weather forecast. Only the
     // three measurements in the named station may differ between checks.

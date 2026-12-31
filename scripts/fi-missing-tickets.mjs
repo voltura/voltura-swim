@@ -167,7 +167,7 @@ const ykslammi = {
   checkedAt: "2026-12-31T10:19:00.000Z",
   // The club's Kuntoliikunta page explicitly identifies the Ykslammi
   // winter swim. It does not publish exact season end dates.
-  through: "2027-03-31",
+  through: "2026-12-31",
   initialAdmission: [],
   initialAdmissionMayBeAbsent: true,
   offers: [],
@@ -179,4 +179,41 @@ const ykslammi = {
   verify(html) { ykslammiTicketArticle(html); return true; },
 };
 
-export const finnishMissingTickets = [pajulahti, tervo, ykslammi];
+const ykslammi2027Url = "https://www.ryttylankiri.fi/uutiset.html?259322";
+export function ykslammi2027TicketArticle(html) {
+  const $ = load(html);
+  const title = $("head > title");
+  const canonical = $("head link[rel~=canonical i]");
+  const region = $(".ksk_middle_area#content .news_item").filter((_i, el) => $(el).find("h1").length === 1);
+  const hidden = "[hidden],[inert],[aria-hidden=true i],s,del,strike";
+  const hiddenStyle = /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden|text-decoration(?:-line)?\s*:[^;]*\bline-through)\b/iu;
+  if (title.length !== 1 || normalize(title.text()) !== "Avantokausi on käynnissä | Ryttylän Kiri" ||
+      canonical.length !== 1 || canonical.attr("href") !== "/uutiset.html?259322" ||
+      $("meta[http-equiv=refresh i]").length || region.length !== 1 ||
+      normalize(region.find("h1").text()) !== "Avantokausi on käynnissä" ||
+      region.closest(hidden).length || region.parents().addBack().toArray().some(el => hiddenStyle.test($(el).attr("style") ?? "")))
+    throw Error("Unexpected Ryttylän Kiri 2027 season announcement");
+  const article = nordicPageFingerprint("<title>Avantokausi on käynnissä | Ryttylän Kiri</title><main>" + $.html(region) + "</main>", ykslammi2027Url);
+  if (article.digest !== "429a23285251e325420c3e4ccc326e5b522eb5c55eac4b42b8fac51d2ecaa549" ||
+      !article.text.includes("vuonna 2027 avantouintihinnat nousevat: Kertamaksu 7€, 10-kortti 45€ (jäsenet), ja 60€ (ei jäsenet)") ||
+      !article.text.includes("Vuoden 2027 ensimmäiset avantouinnit on torstaina 7.1 klo 17-20."))
+    throw Error("Ryttylän Kiri 2027 entry prices or conditions changed");
+  return article;
+}
+const ykslammi2027 = {
+  ...ykslammi,
+  previousUrl: ykslammiUrl,
+  url: ykslammi2027Url,
+  checkedAt: "2026-12-31T10:41:16.608Z",
+  from: "2027-01-01",
+  through: "2027-03-31",
+  offers: ykslammi.updated,
+  updated: [{
+    title: "Avantouinti 2027",
+    prices: ["Kertamaksu 7 €/henkilö", "10 kerran kortti jäsenille 45 €", "10 kerran kortti muille 60 €"],
+    terms: ["Ryttylän Kirin talviuinti Ykslammella. Vuoden ensimmäinen uintivuoro 7.1.2027 klo 17–20; kausi jatkuu kysynnän mukaan. Tarkista uintivuorot järjestäjältä."],
+  }],
+  verify(html) { ykslammi2027TicketArticle(html); return true; },
+};
+
+export const finnishMissingTickets = [pajulahti, tervo, ykslammi, ykslammi2027];

@@ -1,3 +1,5 @@
+import { satamakonttoriCurrentPool } from "./fi-satamakonttori-current-hours.mjs";
+import { newVenueProgrammes } from "./fi-daytime-new-venue-programmes.mjs";
 import { ukkohallaSaunaPool } from "./fi-ukkohalla-current-hours.mjs";
 import { kaihuSaunaPool } from "./fi-kaihu-current-hours.mjs";
 // Wired registry — scripts/prepare-nordic-catalogue.mjs refreshes exactly
@@ -251,7 +253,7 @@ export const finnishPools = [
   ...finnishSaunaVisitorHours,
   apparaEntryDays, arcticSaunaHours,
   ...finnishYearEndEditions.filter(row => row.first).map(finnishYearEndPool),
-  maskuSaunaHours, haikkoCurrentPool, kaihuSaunaPool(), ukkohallaSaunaPool(), ...publicSaunaHours,
+  maskuSaunaHours, haikkoCurrentPool, kaihuSaunaPool(), ukkohallaSaunaPool(), satamakonttoriCurrentPool(), ...newVenueProgrammes, ...publicSaunaHours,
   ...winterSaunaHours,
   nakkilaPool,
   skyPool,

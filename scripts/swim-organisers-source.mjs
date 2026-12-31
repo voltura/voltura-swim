@@ -75,7 +75,31 @@ function norwegianCourseArticle(html, url, waitingList) {
   return article;
 }
 
+const lykNotice = "https://simmis.myclub.fi/flow/notifications/261413";
+
+// The public club bulletin is stable; MyClub's surrounding sign-in and
+// navigation text can change between requests. Retain the exact known
+// club/notice identity, date and all visible notice content.
+function lykArticle(html, url) {
+  const $ = load(html);
+  const whole = nordicPageFingerprint(html, url);
+  const notification = $("#notification .notification-body");
+  const rich = notification.find(".notification-content > .richtext");
+  const obscured = node => node.closest("[hidden],[inert],[aria-hidden=true i],s,del,strike").length ||
+    node.parents().addBack().toArray().some(el => /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden|text-decoration(?:-line)?\s*:[^;]*\bline-through)\b/iu.test($(el).attr("style") ?? ""));
+  if (whole.title !== "LYK:n kurssit" || whole.canonical ||
+      whole.headings.filter(h => h === "Helsingfors Simsällskap r.f. myClub").length !== 1 ||
+      whole.headings.filter(h => h === "LYK:n kurssit").length !== 1 ||
+      notification.length !== 1 || rich.length !== 1 || obscured(rich) ||
+      notification.find("h1").filter((_,el) => $(el).text().trim() === "LYK:n kurssit").length !== 1) {
+    throw Error("Unexpected public LYK swimming bulletin");
+  }
+  return nordicPageFingerprint("<title>LYK:n kurssit</title><main><h1>Helsingfors Simsällskap r.f. myClub</h1><h2>LYK:n kurssit</h2>" +
+    $.html(rich) + "</main>", url);
+}
+
 export function swimOrganiserArticle(html, url) {
+  if (url === lykNotice) return lykArticle(html,url);
   if (/^https:\/\/(?:www\.)?tryggivann\.no\/(?:kursinfo\.aspx\?kursid=\d+|ventelisteinfo\.aspx\?ventelisteid=-\d+)$/u.test(url)) {
     return norwegianCourseArticle(html, url, url.includes("/ventelisteinfo.aspx?"));
   }
