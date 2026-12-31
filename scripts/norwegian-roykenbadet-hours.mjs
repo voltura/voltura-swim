@@ -1,4 +1,5 @@
 import { load } from "cheerio";
+import { isDeepStrictEqual } from "node:util";
 
 const id = "no-roykenbadet";
 const url = "https://www.roykenbadet.no/apningstider";
@@ -48,10 +49,13 @@ const tidy = text => text.replace(/\s+/gu, " ").trim();
 const same = (left,right) => JSON.stringify(left) === JSON.stringify(right);
 const fail = part => { throw new Error("Røykenbadet " + part + " changed; re-review"); };
 
-function parse(html, source, candidate) {
+const oldEdition = { checkedFrom:editionFrom, validFrom:editionFrom, through:editionThrough };
+const januaryEdition = { checkedFrom:"2026-12-31", validFrom:"2027-01-02", through:"2027-01-31" };
+
+function parse(html, source, candidate, edition = oldEdition) {
   const now = new Date(source?.checkedAt ?? "");
   const day = Number.isFinite(now.getTime()) ? oslo.format(now) : "";
-  if (candidate !== id || source?.url !== url || day < editionFrom || day > editionThrough) fail("ordinary edition");
+  if (candidate !== id || source?.url !== url || day < edition.checkedFrom || day > edition.through) fail("ordinary edition");
   const $ = load(html);
   $("script,style,template,noscript,[hidden],[style*='display:none'],[style*='display: none']").remove();
   // Accordion content may be aria-hidden while collapsed, but visitors can
@@ -118,12 +122,16 @@ function parse(html, source, candidate) {
     }
   }
 
+  return programme(source, edition);
+}
+
+function programme(source, edition) {
   const minutes = value => Number(value.slice(0,2))*60 + Number(value.slice(3));
   const week = weekly.map(([,value])=>{
     const [start,end] = value.split(" - ").map(minutes);
     return [{start,end:end-15}];
   });
-  const group = { validFrom:editionFrom, validTo:editionThrough, source };
+  const group = { validFrom:edition.validFrom, validTo:edition.through, source };
   return {
     hours:[
       { ...group, label:"Publikumsbading", kind:"swim", facilityOnly:true, week, notes:[
@@ -140,5 +148,25 @@ function parse(html, source, candidate) {
 
 // A verified ordinary week must never clear prior separately verified dates.
 export const roykenbadetPool = {
-  id, url:candidate=>candidate===id?url:undefined, through:editionThrough, ordinaryOnly:true, parse,
+  id, url:candidate=>candidate===id?url:undefined, through:editionThrough, ordinaryOnly:true, parse:(html,source,key)=>parse(html,source,key),
 };
+
+// The current operator page still gives yearless festive dates. Leave those
+// days unknown and resume ordinary hours only after January 1. Do not
+// reinterpret any separate dated exceptions or another venue's timetable.
+export function roykenbadetJanuaryRoute(facility,now) {
+  if(facility.id!==id||oslo.format(now)<januaryEdition.checkedFrom)return;
+  return {id,url:key=>key===id?url:undefined,through:januaryEdition.through,filtersWhenUnmatched:true,ordinaryOnly:true,
+    matches(f,s) {
+      const prior=s.sources?.hours;
+      if(f.id!==id||f.name!=="Røykenbadet"||f.operator!=="Røykenbadet"||f.municipality!=="Asker"||f.municipalityCode!=="3203"||
+        f.directory!=="https://badelandene.no/badeland/"||f.sections.length!==1||s.id!==id||s.name!==f.name||
+        s.website!=="https://www.roykenbadet.no/"||s.address!=="Bassengveien 1, 3440 Røyken"||!isDeepStrictEqual(s.location,[59.742,10.389])||
+        s.environment!=="indoor"||f.upcoming||f.hotel||s.closure||s.reservationOnly||s.memberSwimming||s.nonPublicAccess||
+        s.statusRequired||s.outdoorStatusRequired||s.holidays?.length||s.notices?.length||s.sources?.specialHours||s.sources?.hoursSupplement||
+        prior?.url!==url||!(Date.parse(prior.checkedAt)<=+now))return false;
+      return [oldEdition,januaryEdition].some(edition=>isDeepStrictEqual(s.hours,programme(prior,edition).hours));
+    },
+    parse:(html,source,key)=>parse(html,source,key,januaryEdition),
+  };
+}

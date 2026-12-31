@@ -1,0 +1,434 @@
+[
+  {
+    "id": "no-hjeltefjorden-arena-svommehall",
+    "name": "Hjeltefjorden Arena svømmehall",
+    "municipality": "Øygarden",
+    "municipalityCode": "4626",
+    "operator": "Øygarden kommune",
+    "directory": "https://svom.no/svommehaller",
+    "sections": [
+      {
+        "id": "no-hjeltefjorden-arena-svommehall",
+        "name": "Hjeltefjorden Arena svømmehall",
+        "website": "https://www.oygarden.kommune.no/tjenester/kultur-idrett-og-fritid/fritid/offentleg-bading/",
+        "environment": "indoor",
+        "address": "Ternholmvegen 61",
+        "location": [
+          60.517621,
+          4.909129
+        ],
+        "hours": [
+          {
+            "label": "Publikumsbading",
+            "kind": "swim",
+            "week": [
+              [],
+              [],
+              [
+                {
+                  "start": 1020,
+                  "end": 1260
+                }
+              ],
+              [],
+              [],
+              [
+                {
+                  "start": 600,
+                  "end": 900
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 900
+                }
+              ]
+            ],
+            "validFrom": "2026-12-08",
+            "validTo": "2026-12-20",
+            "source": {
+              "url": "https://www.oygarden.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/offentleg-bading/",
+              "checkedAt": "2026-12-20T22:45:40.772Z"
+            },
+            "notes": []
+          }
+        ],
+        "holidays": [],
+        "exceptions": [],
+        "notices": [],
+        "pools": [
+          {
+            "name": "Hovudbasseng",
+            "length": 25
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://www.oygarden.kommune.no/_f/p1/i3a7338b4-c9bf-46c5-ba03-14ba490aa6cb/behovsanalyse-idrettsanlegg-i-oygarden.pdf",
+              "checkedAt": "2026-12-30T07:58:08.705Z"
+            }
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": true,
+            "source": {
+              "url": "https://tryggivann.no/ventelisteinfo.aspx?ventelisteid=-3196",
+              "checkedAt": "2026-12-30T07:14:24.679Z"
+            },
+            "guidance": "Øyane SK har venteliste for nye deltakere på svømmekurs."
+          },
+          "divingTower": {
+            "available": true,
+            "source": {
+              "url": "https://www.oygarden.kommune.no/_f/p1/i3a7338b4-c9bf-46c5-ba03-14ba490aa6cb/behovsanalyse-idrettsanlegg-i-oygarden.pdf",
+              "checkedAt": "2026-12-30T07:58:08.705Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://www.oygarden.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/offentleg-bading/",
+            "checkedAt": "2026-12-20T22:45:40.772Z"
+          },
+          "facts": {
+            "url": "https://www.oygarden.kommune.no/tjenester/kultur-idrett-og-fritid/fritid/offentleg-bading/",
+            "checkedAt": "2026-12-07T16:28:21.617Z"
+          },
+          "directory": {
+            "url": "https://svom.no/svommehall/hjeltefjorden-arena-svommehall",
+            "checkedAt": "2026-12-07T16:28:21.617Z"
+          },
+          "poolMeasurements": {
+            "url": "https://www.oygarden.kommune.no/_f/p1/i3a7338b4-c9bf-46c5-ba03-14ba490aa6cb/behovsanalyse-idrettsanlegg-i-oygarden.pdf",
+            "checkedAt": "2026-12-30T07:58:08.705Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Vel Hjeltefjorden Arena i kommunen si oversikt for å sjå dei gjeldande tidene."
+          ],
+          "links": [
+            {
+              "title": "Se åpningstider og adgang",
+              "url": "https://www.oygarden.kommune.no/tjenester/kultur-idrett-og-fritid/fritid/offentleg-bading/"
+            }
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://www.asplanviak.no/content/uploads/2024/10/Hjeltefjorden-arena_foto_Foto_Sindre-Ellingsen_1-1600x900.jpg",
+            "source": "https://www.asplanviak.no/prosjekter/hjeltefjorden-arena-symjehall/",
+            "publisher": "Sindre Ellingsen",
+            "caption": "Simbassäng",
+            "cover": true
+          }
+        ],
+        "admission": [
+          {
+            "url": "https://www.oygarden.kommune.no/tjenester/kultur-idrett-og-fritid/fritid/offentleg-bading/",
+            "checkedAt": "2026-12-31T01:45:18.209Z",
+            "title": "Priser",
+            "scope": "Éin time med offentleg bading",
+            "prices": [
+              "Vaksne 90 kr",
+              "Barn 50 kr"
+            ],
+            "terms": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "no-straume-terapibad",
+    "name": "Straume Terapibad",
+    "municipality": "Øygarden",
+    "municipalityCode": "4626",
+    "operator": "Øygarden kommune",
+    "directory": "https://svom.no/svommehaller",
+    "sections": [
+      {
+        "id": "no-straume-terapibad",
+        "name": "Straume Terapibad",
+        "website": "https://www.oygarden.kommune.no/tjenester/helse-omsorg-og-velferd/fysio-og-ergoterapi/terapibasseng/terapibasseng-straume/",
+        "environment": "indoor",
+        "address": "Blombakkane 7",
+        "location": [
+          60.364203,
+          5.118012
+        ],
+        "hours": [
+          {
+            "label": "Publikumsbading",
+            "kind": "swim",
+            "week": [
+              [],
+              [],
+              [],
+              [],
+              [
+                {
+                  "start": 960,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 900
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 900
+                }
+              ]
+            ],
+            "validFrom": "2026-12-08",
+            "validTo": "2026-12-20",
+            "source": {
+              "url": "https://www.oygarden.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/offentleg-bading/",
+              "checkedAt": "2026-12-20T22:45:40.772Z"
+            },
+            "notes": []
+          }
+        ],
+        "holidays": [],
+        "exceptions": [],
+        "notices": [],
+        "pools": [
+          {
+            "name": "Terapibasseng",
+            "length": 12.5
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://www.oygarden.kommune.no/tjenester/helse-omsorg-og-velferd/fysio-og-ergoterapi/terapibasseng/terapibasseng-straume/",
+              "checkedAt": "2026-12-30T10:45:04.123Z"
+            }
+          },
+          "hotTub": {
+            "available": true,
+            "source": {
+              "url": "https://www.oygarden.kommune.no/tjenester/helse-omsorg-og-velferd/fysio-og-ergoterapi/terapibasseng/terapibasseng-straume/",
+              "checkedAt": "2026-12-30T10:45:04.123Z"
+            }
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": true,
+            "source": {
+              "url": "https://www.tryggivann.no/kursinfo.aspx?kursid=212256",
+              "checkedAt": "2026-12-30T07:18:18.663Z"
+            },
+            "validTo": "2027-01-24"
+          },
+          "accessible": {
+            "available": true,
+            "source": {
+              "url": "https://www.oygarden.kommune.no/tjenester/helse-omsorg-og-velferd/fysio-og-ergoterapi/terapibasseng/terapibasseng-straume/",
+              "checkedAt": "2026-12-30T10:45:04.123Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://www.oygarden.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/offentleg-bading/",
+            "checkedAt": "2026-12-20T22:45:40.772Z"
+          },
+          "facts": {
+            "url": "https://www.oygarden.kommune.no/tjenester/helse-omsorg-og-velferd/fysio-og-ergoterapi/terapibasseng/terapibasseng-straume/",
+            "checkedAt": "2026-12-07T16:28:21.617Z"
+          },
+          "directory": {
+            "url": "https://svom.no/svommehall/straume-terapibad",
+            "checkedAt": "2026-12-07T16:28:21.617Z"
+          },
+          "poolMeasurements": {
+            "url": "https://www.oygarden.kommune.no/tjenester/helse-omsorg-og-velferd/fysio-og-ergoterapi/terapibasseng/terapibasseng-straume/",
+            "checkedAt": "2026-12-30T10:45:04.123Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Sjekk tidene for offentleg bading. Andre tider er satt av til organisert aktivitet."
+          ],
+          "links": [
+            {
+              "title": "Se åpningstider og adgang",
+              "url": "https://www.oygarden.kommune.no/tjenester/helse-omsorg-og-velferd/fysio-og-ergoterapi/terapibasseng/terapibasseng-straume/"
+            }
+          ]
+        },
+        "admission": [
+          {
+            "url": "https://www.oygarden.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/offentleg-bading/",
+            "checkedAt": "2026-12-31T05:16:32.962Z",
+            "title": "Priser",
+            "scope": "Éin time med offentleg bading",
+            "prices": [
+              "Vaksne 90 kr",
+              "Barn 50 kr"
+            ],
+            "terms": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "no-agotnes",
+    "name": "Ågotnes",
+    "municipality": "Øygarden",
+    "municipalityCode": "4626",
+    "operator": "Ågotnes",
+    "directory": "https://svom.no/svommehaller",
+    "sections": [
+      {
+        "id": "no-agotnes",
+        "name": "Ågotnes",
+        "website": "https://www.bvsk.no/publikumssvomming/",
+        "environment": "indoor",
+        "address": "Hamramyra 10, 5363 Ågotnes",
+        "location": [
+          60.4068821,
+          4.9954297
+        ],
+        "hours": [
+          {
+            "label": "Publikumsbading",
+            "kind": "swim",
+            "week": [
+              [],
+              [
+                {
+                  "start": 1050,
+                  "end": 1245
+                }
+              ],
+              [],
+              [
+                {
+                  "start": 1050,
+                  "end": 1245
+                }
+              ],
+              [],
+              [],
+              []
+            ],
+            "validFrom": "2026-12-08",
+            "validTo": "2026-12-20",
+            "source": {
+              "url": "https://www.oygarden.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/offentleg-bading/",
+              "checkedAt": "2026-12-20T22:45:40.772Z"
+            },
+            "notes": []
+          }
+        ],
+        "holidays": [],
+        "exceptions": [],
+        "notices": [],
+        "pools": [
+          {
+            "name": "Symjebasseng",
+            "length": 25
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": null
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": true,
+            "source": {
+              "url": "https://www.bvsk.no/ungdom-og-voksne/",
+              "checkedAt": "2026-12-30T05:51:59.657Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://www.oygarden.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/offentleg-bading/",
+            "checkedAt": "2026-12-20T22:45:40.772Z"
+          },
+          "facts": {
+            "url": "https://www.bvsk.no/publikumssvomming/",
+            "checkedAt": "2026-12-07T16:28:21.617Z"
+          },
+          "directory": {
+            "url": "https://svom.no/svommehall/agotnes",
+            "checkedAt": "2026-12-07T16:28:21.617Z"
+          },
+          "poolMeasurements": {
+            "url": "https://www.oygarden.kommune.no/_f/p1/i3a7338b4-c9bf-46c5-ba03-14ba490aa6cb/behovsanalyse-idrettsanlegg-i-oygarden.pdf",
+            "checkedAt": "2026-12-30T07:58:08.705Z"
+          },
+          "visit": {
+            "url": "https://www.bvsk.no/publikumssvomming/",
+            "checkedAt": "2026-12-31T01:45:18.209Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Alle som bader, må bruke badehette."
+          ],
+          "links": [
+            {
+              "title": "Se åpningstider og adgang",
+              "url": "https://www.bvsk.no/publikumssvomming/"
+            }
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://st-bergenvestsvoemmeklubb.nf.cdn.netflexapp.com/media/o/1733994255/20241124t120626-vestbo-pa3-1675.jpg",
+            "source": "https://www.bvsk.no/publikumssvomming/",
+            "publisher": "Ågotnes",
+            "caption": "Simbassäng",
+            "cover": true
+          }
+        ],
+        "admission": [
+          {
+            "url": "https://www.bvsk.no/publikumssvomming/",
+            "checkedAt": "2026-12-31T01:45:18.209Z",
+            "title": "Priser",
+            "scope": "Publikumsbading",
+            "prices": [
+              "Voksen 90 kr",
+              "Barn 50 kr"
+            ],
+            "terms": []
+          }
+        ]
+      }
+    ]
+  }
+]

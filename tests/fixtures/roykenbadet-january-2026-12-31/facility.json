@@ -1,0 +1,325 @@
+{
+  "id": "no-roykenbadet",
+  "name": "Røykenbadet",
+  "municipality": "Asker",
+  "municipalityCode": "3203",
+  "operator": "Røykenbadet",
+  "directory": "https://badelandene.no/badeland/",
+  "sections": [
+    {
+      "id": "no-roykenbadet",
+      "name": "Røykenbadet",
+      "website": "https://www.roykenbadet.no/",
+      "environment": "indoor",
+      "address": "Bassengveien 1, 3440 Røyken",
+      "location": [
+        59.742,
+        10.389
+      ],
+      "hours": [
+        {
+          "validFrom": "2026-12-11",
+          "validTo": "2026-12-22",
+          "source": {
+            "url": "https://www.roykenbadet.no/apningstider",
+            "checkedAt": "2026-12-22T22:46:39.065Z"
+          },
+          "label": "Publikumsbading",
+          "kind": "swim",
+          "facilityOnly": true,
+          "week": [
+            [
+              {
+                "start": 540,
+                "end": 1245
+              }
+            ],
+            [
+              {
+                "start": 390,
+                "end": 1245
+              }
+            ],
+            [
+              {
+                "start": 540,
+                "end": 1245
+              }
+            ],
+            [
+              {
+                "start": 390,
+                "end": 1245
+              }
+            ],
+            [
+              {
+                "start": 540,
+                "end": 1245
+              }
+            ],
+            [
+              {
+                "start": 540,
+                "end": 1065
+              }
+            ],
+            [
+              {
+                "start": 540,
+                "end": 1065
+              }
+            ]
+          ],
+          "notes": [
+            "Gjelder badeanlegget generelt, ikke et bestemt basseng eller en bestemt bane.",
+            "Alle må opp av bassengene 15 minutter før badeanlegget stenger."
+          ]
+        },
+        {
+          "validFrom": "2026-12-11",
+          "validTo": "2026-12-22",
+          "source": {
+            "url": "https://www.roykenbadet.no/apningstider",
+            "checkedAt": "2026-12-22T22:46:39.065Z"
+          },
+          "label": "Siste innslipp ikke bekreftet",
+          "kind": "entry",
+          "week": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "notes": [
+            "Billettsalget stenger en time før stengetid. Operatøren oppgir ikke en egen felles frist for innslipp."
+          ]
+        }
+      ],
+      "holidays": [],
+      "exceptions": [],
+      "notices": [],
+      "pools": [
+        {
+          "name": "25-metersbasseng",
+          "kind": "lap",
+          "length": 25,
+          "temperature": [
+            28,
+            28
+          ],
+          "temperatureSource": {
+            "url": "https://www.roykenbadet.no/info-om-bad-/-faq",
+            "checkedAt": "2026-12-12T09:56:32.749Z"
+          }
+        },
+        {
+          "name": "Terapibasseng med skråbunn",
+          "kind": "leisure",
+          "temperature": [
+            34,
+            34
+          ],
+          "temperatureSource": {
+            "url": "https://www.roykenbadet.no/info-om-bad-/-faq",
+            "checkedAt": "2026-12-12T09:56:32.749Z"
+          }
+        },
+        {
+          "name": "Terapibasseng med hev- og senkebunn",
+          "kind": "leisure",
+          "temperature": [
+            34,
+            34
+          ],
+          "temperatureSource": {
+            "url": "https://www.roykenbadet.no/info-om-bad-/-faq",
+            "checkedAt": "2026-12-12T09:56:32.749Z"
+          }
+        },
+        {
+          "name": "Barnebasseng",
+          "kind": "leisure",
+          "temperature": [
+            33,
+            33
+          ],
+          "temperatureSource": {
+            "url": "https://www.roykenbadet.no/info-om-bad-/-faq",
+            "checkedAt": "2026-12-12T09:56:32.749Z"
+          }
+        },
+        {
+          "name": "Stupebasseng",
+          "kind": "diving",
+          "temperature": [
+            28,
+            28
+          ],
+          "temperatureSource": {
+            "url": "https://www.roykenbadet.no/info-om-bad-/-faq",
+            "checkedAt": "2026-12-12T09:56:32.749Z"
+          }
+        },
+        {
+          "name": "Boblestamp ute",
+          "kind": "leisure",
+          "temperature": [
+            37,
+            37
+          ],
+          "temperatureSource": {
+            "url": "https://www.roykenbadet.no/info-om-bad-/-faq",
+            "checkedAt": "2026-12-12T09:56:32.749Z"
+          }
+        },
+        {
+          "name": "Kaldkulp ute",
+          "kind": "leisure",
+          "temperature": [
+            11,
+            11
+          ],
+          "temperatureSource": {
+            "url": "https://www.roykenbadet.no/info-om-bad-/-faq",
+            "checkedAt": "2026-12-12T09:56:32.749Z"
+          }
+        }
+      ],
+      "amenities": {
+        "sauna": {
+          "available": true,
+          "source": {
+            "url": "https://www.roykenbadet.no/bad",
+            "checkedAt": "2026-12-30T06:04:02.082Z"
+          }
+        },
+        "hotTub": {
+          "available": true,
+          "source": {
+            "url": "https://www.roykenbadet.no/bad",
+            "checkedAt": "2026-12-30T06:04:02.082Z"
+          }
+        },
+        "gym": {
+          "available": true,
+          "source": {
+            "url": "https://www.roykenbadet.no/trening",
+            "checkedAt": "2026-12-12T13:41:24.069Z"
+          }
+        },
+        "classes": {
+          "available": true,
+          "source": {
+            "url": "https://www.roykenbadet.no/",
+            "checkedAt": "2026-12-12T09:52:41.412Z"
+          }
+        },
+        "babysim": {
+          "available": true,
+          "source": {
+            "url": "https://www.roykenbadet.no/",
+            "checkedAt": "2026-12-12T09:52:41.412Z"
+          }
+        },
+        "cafe": {
+          "available": true,
+          "source": {
+            "url": "https://www.roykenbadet.no/kafeteria",
+            "checkedAt": "2026-12-12T13:41:24.069Z"
+          }
+        },
+        "relaxArea": {
+          "available": true,
+          "source": {
+            "url": "https://www.roykenbadet.no/bad",
+            "checkedAt": "2026-12-30T06:04:02.082Z"
+          }
+        },
+        "divingTower": {
+          "available": true,
+          "source": {
+            "url": "https://www.roykenbadet.no/bad",
+            "checkedAt": "2026-12-30T06:04:02.082Z"
+          }
+        }
+      },
+      "schedules": [],
+      "booking": [],
+      "sources": {
+        "hours": {
+          "url": "https://www.roykenbadet.no/apningstider",
+          "checkedAt": "2026-12-22T22:46:39.065Z"
+        },
+        "facts": {
+          "url": "https://www.roykenbadet.no/",
+          "checkedAt": "2026-12-07T16:28:21.617Z"
+        },
+        "directory": {
+          "url": "https://badelandene.no/badeland/roykenbadet/",
+          "checkedAt": "2026-12-07T16:28:21.617Z"
+        },
+        "poolMeasurements": {
+          "url": "https://www.roykenbadet.no/info-om-bad-/-faq",
+          "checkedAt": "2026-12-12T09:56:32.749Z"
+        },
+        "visit": {
+          "url": "https://www.roykenbadet.no/info-om-bad-/-faq",
+          "checkedAt": "2026-12-12T09:56:32.749Z"
+        },
+        "contact": {
+          "url": "https://www.roykenbadet.no/",
+          "checkedAt": "2026-12-30T04:22:07.095Z"
+        }
+      },
+      "visit": {
+        "notes": [
+          "Svømmedyktige barn kan bade alene fra året de fyller 12. Yngre barn og de som ikke kan svømme må ha en svømmedyktig voksen over 18 år med i vannet."
+        ],
+        "links": [
+          {
+            "title": "Se åpningstider og adgang",
+            "url": "https://www.roykenbadet.no/"
+          },
+          {
+            "title": "Praktisk informasjon",
+            "url": "https://www.roykenbadet.no/info-om-bad-/-faq"
+          }
+        ]
+      },
+      "photos": [
+        {
+          "url": "https://irp.cdn-website.com/12479e52/dms3rep/multi/opt/Aquafitness-anni-4mp-1017w.jpg",
+          "source": "https://www.roykenbadet.no/",
+          "publisher": "Røykenbadet",
+          "caption": "Simbassäng",
+          "cover": true
+        }
+      ],
+      "admission": [
+        {
+          "url": "https://www.roykenbadet.no/priser",
+          "checkedAt": "2026-12-30T11:16:28.142Z",
+          "title": "Priser og billetter",
+          "scope": "2026 · hverdag / helg",
+          "prices": [
+            "Voksen 185 / 200 kr · barn og student 135 / 155 kr · honnør 150 / 165 kr"
+          ],
+          "terms": [
+            "Helgepris på røde dager. Barn under 3 år bader gratis med påbudt badetruse eller badebleie."
+          ]
+        }
+      ],
+      "contact": {
+        "source": "https://www.roykenbadet.no/",
+        "phone": "31 29 33 90",
+        "phoneSource": "https://www.roykenbadet.no/",
+        "email": "post@roykenbadet.no",
+        "emailSource": "https://www.roykenbadet.no/"
+      }
+    }
+  ]
+}
