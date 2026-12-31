@@ -107,3 +107,11 @@ export const odsherredPools = editions.map(edition => {
     return { hours: programmes(edition, context.source), exceptions: [] };
   } };
 });
+
+// Only the specific previously reviewed December experiment may be replaced
+// by the new municipal edition, not arbitrary independently edited hours.
+export function previousOdsherredHours(section) {
+  const edition=editions.find(e=>e.id===section.id);
+  if(!edition||section.exceptions.length||section.sources.hours.url!==base+edition.path||!section.sources.hours.checkedAt)return false;
+  return [false,true].some(legacy=>isDeepStrictEqual(section.hours,programmes(edition,section.sources.hours,legacy)));
+}
