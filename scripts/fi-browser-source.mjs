@@ -87,13 +87,21 @@ export function finnishPlainAdmissionSource(url) {
 // These exact municipal pages already have a reviewed ordinary Finnish
 // HTML response. Recovery can use that representation directly, once;
 // never probe the failing default request or invoke browser/403 fallbacks.
+// Both Turku tariff pages have returned the exact reviewed digest using
+// an ordinary Finnish HTML request, but the upstream is intermittent.
+// Give recovery one short direct attempt; keep the normal schedule and
+// its original timeout/browser policy unchanged.
+const directTurkuTariffs=new Set([
+  "https://www.turku.fi/liikunta/liikuntapalveluiden-hinnasto",
+  "https://www.turku.fi/liikunta/liikuntarannekkeet-ja-kausituotteet/liikuntaranneke",
+]);
 export function finnishDirectMunicipalAdmissionSource(url) {
-  return municipalPages.has(url);
+  return municipalPages.has(url)||directTurkuTariffs.has(url);
 }
 
 export function fetchFinnishAdmissionRecoveryPage(url, options) {
   return finnishDirectMunicipalAdmissionSource(url)
-    ? readNordicHtml(url, { ...options, retries: 0 }, "municipal pool")
+    ? readNordicHtml(url, { ...(directTurkuTariffs.has(url)?{timeoutMs:3000}:{}), ...options, retries: 0 }, "municipal pool")
     : fetchNordicSource(url, { ...options, retries: 0 });
 }
 

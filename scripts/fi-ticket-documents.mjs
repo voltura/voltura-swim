@@ -87,6 +87,18 @@ export function finnishTicketDocuments(market, facility, checkedAt, planning = f
   return result;
 }
 
+// The normal planner already owns the precise archived row. Only a
+// still-uninstalled dated edition gets first-day activation priority.
+export function finnishTicketDocumentActivationAge(item, section, checkedAt) {
+  if (!item.from || !current(item,checkedAt) || day.format(new Date(checkedAt))!==item.from) return;
+  const entry=matchOffer(item,section,checkedAt);
+  if (!entry?.prices?.length || !Number.isFinite(Date.parse(entry.checkedAt)) ||
+      Date.parse(entry.checkedAt)>=Date.parse(checkedAt)) return;
+  const {url,checkedAt:_at,...values}=entry;
+  if (url===item.url && isDeepStrictEqual(values,item.offer) && day.format(new Date(entry.checkedAt))>=item.from) return;
+  return Date.parse(entry.checkedAt);
+}
+
 function install(item, section, checkedAt) {
   const entry = matchOffer(item, section, checkedAt);
   if (!entry) return false;

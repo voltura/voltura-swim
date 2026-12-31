@@ -2,6 +2,14 @@ import { load } from "cheerio";
 import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
 
 export const federationCoursePages = new Map([
+  ["https://tryggivann.no/finnkursklubb.aspx?arr=22&kurstype=10", {
+    club:"Kolbotn IL", venue:"Sofiemyrhallen",
+    courses:["217009","217022","217038"]
+  }],
+  ["https://tryggivann.no/finnkursklubb.aspx?arr=178&kurstype=10", {
+    club:"Stavanger Vannpoloklubb", venue:"Tasta varmtvann",
+    courses:["212812"]
+  }],
   ["https://tryggivann.no/finnkursklubb.aspx?arr=180&kurstype=-1", {
     club:"Lillesand IL", venue:"Møglestuhallen Lillesand",
     courses:["214653","214654","214657","214663"]

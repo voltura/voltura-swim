@@ -1,6 +1,7 @@
 import { isDeepStrictEqual } from "node:util";
-import { finnishTicketDocuments } from "./fi-ticket-documents.mjs";
-import { finnishTicketPages, finnishTicketMigrationAge } from "./fi-ticket-pages.mjs";
+import { finnishTicketDocumentActivationAge, finnishTicketDocuments } from "./fi-ticket-documents.mjs";
+import { finnishTicketDocumentReviews } from "./fi-ticket-documents-reviewed.mjs";
+import { finnishTicketActivationAge, finnishTicketPages, finnishTicketMigrationAge } from "./fi-ticket-pages.mjs";
 import { finnishDirectMunicipalAdmissionSource, finnishPlainAdmissionSource } from "./fi-browser-source.mjs";
 
 const halfHourMs = 30 * 60 * 1000;
@@ -30,6 +31,7 @@ export function finnishAdmissionRecoveryGroups(candidate, checkedAt, limit = FI_
   if (candidate.market !== "fi" || !Number.isFinite(Date.parse(checkedAt)) || limit <= 0) return [];
   const groups = new Map();
   const custom = new Map();
+  const activations = new Map();
   for (const [index, facility] of candidate.facilities.entries()) {
     if (specialReaders.has(facility.id)) continue;
     const pages = [
@@ -38,17 +40,32 @@ export function finnishAdmissionRecoveryGroups(candidate, checkedAt, limit = FI_
     ];
     for (const entry of pages) {
       const {adapter,page} = entry;
-      // Document bundles and other custom/browser readers keep their ordinary
-      // schedule. Only the explicitly reviewed direct migration is eligible.
-      if (page.readDocument || !(finnishPlainAdmissionSource(page.url) ||
-          adapter === "finnishTicket" && finnishDirectMunicipalAdmissionSource(page.url))) continue;
-      const customRead = page.item.read !== undefined;
-      if (customRead && (page.item.recoveryRead !== "direct" ||
-          page.sectionId !== "fi-apparan-rantasauna-hameenlinna")) continue;
       const section=facility.sections.find(s=>s.id===page.sectionId);
       if (!section || section.closure || section.nonPublicAccess || facility.upcoming) continue;
+      const directPage=finnishPlainAdmissionSource(page.url) ||
+        adapter==="finnishTicket"&&finnishDirectMunicipalAdmissionSource(page.url);
+      const customRead=page.item.read!==undefined;
+      const activationAt=adapter==="finnishTicketDocument"
+        ? finnishTicketDocumentActivationAge(page.item,section,checkedAt)
+        : finnishTicketActivationAge(page.item,section,checkedAt);
+      // A linked document is a two-request source, not a generic crawler.
+      // Permit only a newly effective exact old edition, fixed distinct
+      // listing/document URLs and no redirects, decisions or browser.
+      const bundle=!!page.readDocument && activationAt!==undefined &&
+        !!page.item.listing && page.item.listing!==page.url &&
+        !page.item.publishedLink && !page.item.decisions && !!page.item.sha256 &&
+        ["application/pdf","image/jpeg","image/png"].includes(page.item.type) &&
+        finnishPlainAdmissionSource(page.item.listing) && finnishPlainAdmissionSource(page.url);
+      if (activationAt!==undefined && !customRead && directPage && (!page.readDocument || bundle)) {
+        if(!activations.has(page.url))activations.set(page.url,[]);
+        activations.get(page.url).push({...entry,index,at:activationAt,bundle});
+      }
+      // Ordinary recovery remains exact existing plain/migration proof.
+      // Document bundles are never general renewal jobs.
+      if (page.readDocument || !directPage) continue;
+      if (customRead && (page.item.recoveryRead !== "direct" ||
+          page.sectionId !== "fi-apparan-rantasauna-hameenlinna")) continue;
       const migration = adapter === "finnishTicket" ? finnishTicketMigrationAge(page.item,section,checkedAt) : undefined;
-      // A multi-request reader is recoverable only during its exact old-source migration.
       const oldSource = page.item.previousUrl && page.item.previousUrl !== page.url &&
         section.admission?.some(row=>row.url===page.item.previousUrl);
       const at=customRead || oldSource ? migration : existingProof(section,adapter,page,checkedAt);
@@ -59,34 +76,60 @@ export function finnishAdmissionRecoveryGroups(candidate, checkedAt, limit = FI_
     }
   }
   const selected=[];
+  let used=0;
   // One Appara migration at most, every fourth hour; ordinary sources still
-  // receive at least seven slots, and every other run is ordinary-only.
+  // receive the same cadence. Effective-date activations share this budget.
   if (Math.floor(Date.parse(checkedAt)/halfHourMs)%8===0) {
     for (const [url,entries] of custom) {
       const due=entries.filter(entry=>Date.parse(checkedAt)-entry.at>=recoveryAgeMs);
-      if (due.length) { selected.push({url,entries:due,custom:true}); break; }
+      if (due.length) { selected.push({url,entries:due,custom:true});used++;break; }
     }
   }
-  const sorted=[...groups].sort(([a],[b])=>a.localeCompare(b));
-  if (!sorted.length) return selected;
-  // Rotate the complete registered, still-owned URL set on each half-hour.
-  // Undue or already refreshed URLs consume no recovery capacity. A
-  // permanently changed/failing page cannot monopolize the oldest-first
-  // queue: every stable registered source gets a turn in the cycle.
-  // A shortened recovery pass may process only its first source. Choose
-  // a stride coprime to the group count, so even that case rotates fairly.
-  const gcd = (a,b) => b === 0 ? a : gcd(b,a%b);
-  let stride = Math.max(1,Math.min(limit,sorted.length));
-  while (gcd(stride,sorted.length) !== 1) stride++;
-  const start = Math.floor(Date.parse(checkedAt)/halfHourMs)*stride%sorted.length;
-  for(let i=0;i<sorted.length&&selected.length<limit;i++){
-    const [url,entries]=sorted[(start+i)%sorted.length];
-    const due=entries.filter(entry=>Date.parse(checkedAt)-entry.at>=recoveryAgeMs);
-    if(due.length)selected.push({url,entries:due,...(finnishDirectMunicipalAdmissionSource(url)?{directMunicipal:true}:{})});
+  // Prefer broad identical public tariffs first, but rotate the first
+  // attempt every half-hour: a permanently unavailable activation cannot
+  // monopolize the lane. Spend at most three of the existing eight source
+  // units (a two-request document counts as two), leaving ordinary progress.
+  const activationBudget=Math.min(3,Math.max(0,limit-used-1));
+  let activationUsed=0;
+  const eligible=[...activations].filter(([,entries])=>{
+    if(!entries.some(x=>x.bundle))return true;
+    const a=entries[0].page.item;
+    return entries.every(x=>x.bundle&&x.page.item.listing===a.listing&&
+      x.page.item.type===a.type&&x.page.item.sha256===a.sha256);
+  }).sort(([u,a],[v,b])=>b.length-a.length||u.localeCompare(v));
+  const local=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Helsinki",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date(checkedAt));
+  const [hours,minutes]=local.split(":").map(Number);
+  const localSlot=hours*2+Math.floor(minutes/30);
+  const activationStart=eligible.length ? localSlot%eligible.length : 0;
+  for(let i=0;i<eligible.length&&activationUsed<activationBudget;i++){
+    const [url,entries]=eligible[(activationStart+i)%eligible.length],bundle=entries[0].bundle,cost=bundle?2:1;
+    if(activationUsed+cost>activationBudget||selected.some(g=>g.url===url))continue;
+    const due=bundle?[]:(groups.get(url)??[]).filter(entry=>Date.parse(checkedAt)-entry.at>=recoveryAgeMs);
+    const merged=[...entries,...due.filter(x=>!entries.some(y=>x.index===y.index&&x.page.sectionId===y.page.sectionId&&x.adapter===y.adapter))];
+    selected.push({url,entries:merged,effective:true,
+      ...(bundle?{bundle:true,listing:entries[0].page.item.listing}:finnishDirectMunicipalAdmissionSource(url)?{directMunicipal:true}:{})});
+    used+=cost;activationUsed+=cost;
   }
-  // A shortened pass still starts the same first ordinary source, even on a
-  // custom cadence; the custom migration must not starve its rotation.
-  if (selected[0]?.custom && selected.length>1) [selected[0],selected[1]]=[selected[1],selected[0]];
+  const sorted=[...groups].sort(([a],[b])=>a.localeCompare(b));
+  // Rotate the complete registered, still-owned URL set on each half-hour.
+  // Undue or already refreshed URLs consume no recovery capacity.
+  const gcd = (a,b) => b === 0 ? a : gcd(b,a%b);
+  if(sorted.length){
+    let stride = Math.max(1,Math.min(limit,sorted.length));
+    while (gcd(stride,sorted.length) !== 1) stride++;
+    const start = Math.floor(Date.parse(checkedAt)/halfHourMs)*stride%sorted.length;
+    for(let i=0;i<sorted.length&&used<limit;i++){
+      const [url,entries]=sorted[(start+i)%sorted.length];
+      if(selected.some(g=>g.url===url))continue;
+      const due=entries.filter(entry=>Date.parse(checkedAt)-entry.at>=recoveryAgeMs);
+      if(due.length){selected.push({url,entries:due,...(finnishDirectMunicipalAdmissionSource(url)?{directMunicipal:true}:{})});used++;}
+    }
+  }
+  // Even with custom or effective-date priority, a shortened pass should
+  // start its ordinary rotation on alternating half-hours.
+  const ordinary=selected.findIndex(g=>!g.effective&&!g.custom);
+  if(ordinary>0&&(selected[0]?.custom||Math.floor(Date.parse(checkedAt)/halfHourMs)%2===1))
+    [selected[0],selected[ordinary]]=[selected[ordinary],selected[0]];
   return selected;
 }
 
@@ -127,5 +170,33 @@ export function boundedMunicipalRecoveryFetch(fetchImpl, url, until, canStartSou
     signal.throwIfAborted();
     started=true;
     return fetchImpl(destination,{...options,signal:options.signal ? AbortSignal.any([signal,options.signal]) : signal});
+  };
+}
+
+
+// Exactly one public listing and its already reviewed PDF/poster. The
+// collector's shared source cache supplies the same proof to other venues.
+export function boundedDocumentActivationFetch(fetchImpl,url,listing,until,canStartSource){
+  if(url===listing||!finnishPlainAdmissionSource(url)||!finnishPlainAdmissionSource(listing)||
+    !finnishTicketDocumentReviews.some(item=>item.url===url&&item.listing===listing&&item.from&&
+      !item.publishedLink&&!item.decisions&&item.sha256&&["application/pdf","image/jpeg","image/png"].includes(item.type)))
+    throw Error("Unexpected Finnish document activation source");
+  return boundedExactActivationFetch(fetchImpl,new Set([listing,url]),until,canStartSource);
+}
+
+// A newly effective plain article also honors the absolute recovery deadline
+// through body consumption and may make only a single exact direct request.
+export function boundedPageActivationFetch(fetchImpl,url,until,canStartSource){
+  if(!finnishPlainAdmissionSource(url)&&!finnishDirectMunicipalAdmissionSource(url))
+    throw Error("Unexpected Finnish page activation source");
+  return boundedExactActivationFetch(fetchImpl,new Set([url]),until,canStartSource);
+}
+function boundedExactActivationFetch(fetchImpl,remaining,until,canStartSource){
+  const signal=AbortSignal.timeout(Math.max(0,Math.floor(until-performance.now())));
+  return (destination,options={})=>{
+    if(!remaining.has(String(destination))||options.method&&options.method!=="GET"||
+      options.body||performance.now()>=until||!canStartSource())throw Error("Finnish activation request budget reached");
+    signal.throwIfAborted();remaining.delete(String(destination));
+    return fetchImpl(destination,{...options,signal:options.signal?AbortSignal.any([signal,options.signal]):signal});
   };
 }

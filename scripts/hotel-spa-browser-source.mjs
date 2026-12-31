@@ -15,6 +15,10 @@ const sources = new Map([
     marker: "main section h2", title: "Våra slottider på spa", contentApi: vidaContent,
     shellTitle: "Hotell Södra Berget | Spa & Konferens i Sundsvall",
   }],
+  ["https://www.sodraberget.se/spa/spa-lounge", {
+    marker: "h1", title: "Spa Lounge", contentApi: vidaContent,
+    shellTitle: "Hotell Södra Berget | Spa & Konferens i Sundsvall",
+  }],
   [kallanRelaxUrl, { marker: "section p", title: "Daggäster är välkomna" }],
 ]);
 

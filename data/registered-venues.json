@@ -66935,6 +66935,19 @@
             "text": "Spaentrén är tillgänglig. Bassängerna och utomhusdelen kan inte nås med ramp."
           }
         ]
+      },
+      {
+        "url": "https://marstrands.se/traena",
+        "title": "Gym och gruppträning",
+        "selector": "html:has(head link[rel=canonical][href='https://marstrands.se/traena']) main h1",
+        "requiredText": "^Gymmet, bryggan eller klipporna$",
+        "rules": [
+          {
+            "selector": "main p:contains(\"GYM & GRUPPTRÄNING\")",
+            "pattern": "^I vårt gym gäller en åldersgräns på 16 år[.]$",
+            "text": "Hotellets gym och gruppträning har egna villkor; gymmet har 16-årsgräns. Kontrollera om träning ingår i ditt spapaket."
+          }
+        ]
       }
     ],
     "spaAmenityPages": [
@@ -66967,6 +66980,18 @@
         "selector": "[data-testid=\"standalone_addon_package\"]:has(h2:contains(\"Kontrasternas Dagspa & Räksmörgås\"))",
         "evidence": {
           "cafe": "\\bI Kontrasternas Spa finns en bar\\b"
+        }
+      },
+      {
+        "url": "https://marstrands.se/traena",
+        "selector": "html:has(head link[rel=canonical][href='https://marstrands.se/traena']):has(main h1:contains(\"Gymmet, bryggan eller klipporna\")) main p:contains(\"GYM & GRUPPTRÄNING\")",
+        "keys": [
+          "gym",
+          "classes"
+        ],
+        "evidence": {
+          "gym": "^(?:[|] )?GYM & GRUPPTRÄNING [|] Alla dagar: 05[.]00-23[.]00[*]",
+          "classes": "^(?:[|] )?GYM & GRUPPTRÄNING [|] Alla dagar: 05[.]00-23[.]00[*]"
         }
       }
     ],
@@ -68593,6 +68618,19 @@
   },
   {
     "id": "sodra-berget-vida-spa",
+    "visitPages": [
+      {
+        "url": "https://www.sodraberget.se/spa/",
+        "title": "Gym med VIDA-årskort",
+        "selector": "main section:has(h2:contains(\"Unna dig ett årskort på VIDA Spa\")) li:contains(\"Tillgång till vårt fina gym\")",
+        "rules": [
+          {
+            "pattern": "^Tillgång till vårt fina gym$",
+            "text": "VIDA Spa annonserar gymtillträde i sitt årskort. Kontrollera om gym ingår i en separat dagspaentré."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
       {
         "url": "https://www.sodraberget.se/",
@@ -68604,6 +68642,26 @@
         "evidence": {
           "sauna": "^Ångbastu, torrbastu\\b",
           "hotTub": "^Kall-?, varm-?, bubbel(?:pool)?\\b.*terrasspool\\b"
+        }
+      },
+      {
+        "url": "https://www.sodraberget.se/spa/",
+        "selector": "main section:has(h2:contains(\"Unna dig ett årskort på VIDA Spa\")) li:contains(\"Tillgång till vårt fina gym\")",
+        "keys": [
+          "gym"
+        ],
+        "evidence": {
+          "gym": "^Tillgång till vårt fina gym$"
+        }
+      },
+      {
+        "url": "https://www.sodraberget.se/spa/spa-lounge",
+        "selector": "body:has(h1:contains(\"Spa Lounge\")) p:contains(\"All mat och dryck konsumeras i loungen\")",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "All mat och dryck konsumeras i loungen, övre plan på VIDA Spa[.]"
         }
       }
     ],
@@ -74477,6 +74535,19 @@
   },
   {
     "id": "lundsbrunn-nova-spa",
+    "visitPages": [
+      {
+        "url": "https://www.lundsbrunn.se/aktiviteter/traning",
+        "title": "Gym i spabyggnaden Hedvigsdal",
+        "selector": "html:has(head link[rel=canonical][href='https://www.lundsbrunn.se/aktiviteter/traning']) p:contains(\"I vår spa-byggnad Hedvigsdal\")",
+        "rules": [
+          {
+            "pattern": "^I vår spa-byggnad Hedvigsdal finns ett välutrustat gym för kondition och styrka, med bland annat löpband, roddmaskin, konditionscykel, styrkemaskiner och fria vikter[.]",
+            "text": "I spabyggnaden Hedvigsdal finns gym för konditions- och styrketräning. Kontrollera vilka träningstillträden som ingår i din bokning."
+          }
+        ]
+      }
+    ],
     "name": "Nova Spa – Lundsbrunn Resort & Spa",
     "operator": "Lundsbrunn Resort & Spa",
     "municipalityCode": "1471",
@@ -74622,6 +74693,16 @@
         "keys": [
           "classes"
         ]
+      },
+      {
+        "url": "https://www.lundsbrunn.se/aktiviteter/traning",
+        "selector": "html:has(head link[rel=canonical][href='https://www.lundsbrunn.se/aktiviteter/traning']) p:contains(\"I vår spa-byggnad Hedvigsdal\")",
+        "keys": [
+          "gym"
+        ],
+        "evidence": {
+          "gym": "^I vår spa-byggnad Hedvigsdal finns ett välutrustat gym för kondition och styrka, med bland annat löpband, roddmaskin, konditionscykel, styrkemaskiner och fria vikter[.]"
+        }
       }
     ],
     "photoSources": [

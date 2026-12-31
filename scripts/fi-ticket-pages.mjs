@@ -152,6 +152,35 @@ export function finnishTicketMigrationAge(item, section, checkedAt) {
   return Math.min(...owned.offers.map(row => Date.parse(row.checkedAt)));
 }
 
+// Only the first local day of an explicitly reviewed effective edition
+// gets activation priority. Reuse exactly the same ownership predicates as
+// installation; a changed/user-edited offer never becomes an eligible job.
+export function finnishTicketActivationAge(item, section, checkedAt) {
+  if (!item.from || !current(item, checkedAt) || day.format(new Date(checkedAt)) !== item.from ||
+      item.read || item.correctAdmission) return;
+  const owned = ownedOffers(item, section, checkedAt);
+  if (owned) {
+    const {offers,updated}=owned;
+    const values=offers.map(({url:_url,checkedAt:_at,...row})=>row);
+    if (offers[0].url===item.url && isDeepStrictEqual(values,updated) &&
+        offers.every(row=>day.format(new Date(row.checkedAt))>=item.from)) return;
+    return Math.min(...offers.map(row=>Date.parse(row.checkedAt)));
+  }
+  const supplements = [item.supplementalAdmission, ...(item.alternateSupplementalAdmissions ?? [])].filter(Boolean);
+  if (item.offers?.length && Array.isArray(section.admission) && section.admission.length &&
+      supplements.some(supplement=>section.admission.every(row=>row.url===supplement.url&&
+        Number.isFinite(Date.parse(row.checkedAt))&&Date.parse(row.checkedAt)<=Date.parse(checkedAt))&&
+        isDeepStrictEqual(section.admission.map(({url:_url,checkedAt:_at,...row})=>row),supplement.offers))) {
+    return Math.min(...section.admission.map(row=>Date.parse(row.checkedAt)));
+  }
+  if (item.initialAdmission && (isDeepStrictEqual(section.admission,item.initialAdmission) ||
+      (item.initialAdmissionMayBeAbsent===true&&item.initialAdmission.length===0&&section.admission===undefined)) &&
+      item.initialAdmission.every(row=>!row.prices?.length&&Date.parse(row.checkedAt)<Date.parse(checkedAt)) &&
+      item.updated?.length&&item.updated.every(row=>row.prices?.length)) {
+    return item.initialAdmission.length ? Math.min(...item.initialAdmission.map(row=>Date.parse(row.checkedAt))) : Date.parse(item.checkedAt);
+  }
+}
+
 function updateOffers(item, section, checkedAt) {
   // A new independent product can accompany the exact reviewed ordinary
   // tariff, without re-dating or replacing it. Do not duplicate a separately

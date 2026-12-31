@@ -58,5 +58,7 @@ test("Cached success means zero new requests; changed/wrong documents and expire
   assert.equal(await recoverReviewedArticles(c,options(at,{canStartSource:()=>false,readPage:()=>{throw Error("budget");}})),0);
   assert.equal(await recoverReviewedArticles(c,options(at,{sourceDeadline:0,readPage:()=>{throw Error("budget");}})),0);
   assert.deepEqual(c,before);
+  assert.equal(await recoverReviewedArticles(c,options(at,{priorPage:async()=>{throw Error("Earlier source failed");},readPage:()=>{throw Error("unexpected retry");}})),0);
+  assert.deepEqual(c,before);
   assert.equal(await recoverReviewedArticles(c,options(at,{priorPage:async(address)=>{assert.equal(address,url);return html("k")},readPage:()=>{throw Error("cache miss");}})),1);
 });

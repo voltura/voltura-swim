@@ -1,5 +1,23 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  // NSF's dated public course rows identify the exact two pools. Tasta
+  // varmtvann is the separately used warm basin at Tastahallen, confirmed
+  // by Stavanger SK's venue guide and the municipal facility page.
+  { sectionId:"no-sofiemyrhallen",
+    website:"https://www.nordrefollo.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/Sofiemyr-svommehall/",
+    destination:["Sofiemyrhallen","Nordre Follo kommune","3207","Sofiemyrhallen","Holbergs vei 39, 1412 Sofiemyr","indoor",false],
+    url:"https://tryggivann.no/finnkursklubb.aspx?arr=22&kurstype=10",
+    checkedAt:"2026-12-31T16:45:57.057Z",digest:"a187ed39fb91529a80b52da0d166d2ebeaafe5e3331399b22ebe488ed66c1b7f",until:"2027-06-21T00:00:00Z",
+    amenities:{babysim:"217022 | Babysvømming, søndag kl. 08.30 | Sofiemyrhallen | 10.01.2027 - 20.06.2027 | Kolbotn IL"},
+    visitLinkTitle:"Babysvømming våren 2027 – Kolbotn IL, sjekk påmelding",visitProof:"217038 | Babysvømming, mandag kl. 14.00 | Sofiemyrhallen | 04.01.2027 - 14.06.2027 | Kolbotn IL" },
+  { sectionId:"no-tastahallen",
+    website:"https://www.stavanger.kommune.no/kultur-og-fritid/svommehaller/tastahallen/",
+    destination:["Tastahallen","Stavanger kommune","1103","Tastahallen","Fredtunveien 10","indoor",false],
+    url:"https://tryggivann.no/finnkursklubb.aspx?arr=178&kurstype=10",
+    checkedAt:"2026-12-31T16:45:57.516Z",digest:"2b65d07e7934548b3330b5f463a9937f39c6c3a543183df9c8738f144e835d2a",until:"2027-03-21T00:00:00Z",
+    amenities:{babysim:"212812 | Babysvømming til 12 mnd | Tasta varmtvann | 09.01.2027 - 20.03.2027 | Stavanger Vannpoloklubb"},
+    visitLinkTitle:"Babysvømming våren 2027 i varmtvannsbassenget – Stavanger Vannpoloklubb, sjekk påmelding",
+    visitProof:"212812 | Babysvømming til 12 mnd | Tasta varmtvann | 09.01.2027 - 20.03.2027 | Stavanger Vannpoloklubb" },
   { sectionId:"no-sivdammen-helsebasseng",
     destination:["Sivdammen helsebasseng","Time kommune","1121","Sivdammen helsebasseng","Røyrvika 10, 4340 Bryne, Norge","indoor",false],
     url:"https://www.time.kommune.no/tenester/kultur/symjehallar/sivdammen-helsebasseng/",checkedAt:"2026-12-31T16:33:48.644Z",digest:"d2fdaa73777fc166f3d8116edde2147bcb1fc382495b8e23ac0cd73243d60c7f",
