@@ -1,0 +1,521 @@
+{
+  "id": "no-tromsobadet",
+  "name": "Tromsøbadet",
+  "municipality": "Tromsø",
+  "municipalityCode": "5501",
+  "operator": "Tromsøbadet",
+  "directory": "https://svom.no/svommehaller",
+  "sections": [
+    {
+      "id": "no-tromsobadet",
+      "name": "Tromsøbadet",
+      "website": "https://www.tromsobadet.no/",
+      "environment": "indoor",
+      "address": "Templarheimvegen 35, 9010 Tromsø",
+      "location": [
+        69.6514362,
+        18.9552985
+      ],
+      "hours": [
+        {
+          "label": "Publikumsbading",
+          "kind": "swim",
+          "week": [
+            [
+              {
+                "start": 375,
+                "end": 1260
+              }
+            ],
+            [
+              {
+                "start": 375,
+                "end": 1260
+              }
+            ],
+            [
+              {
+                "start": 375,
+                "end": 1260
+              }
+            ],
+            [
+              {
+                "start": 375,
+                "end": 1260
+              }
+            ],
+            [
+              {
+                "start": 375,
+                "end": 1260
+              }
+            ],
+            [
+              {
+                "start": 540,
+                "end": 1080
+              }
+            ],
+            [
+              {
+                "start": 540,
+                "end": 1080
+              }
+            ]
+          ],
+          "validFrom": "2026-12-08",
+          "validTo": "2027-01-31",
+          "source": {
+            "url": "https://www.tromsobadet.no/apningstider",
+            "checkedAt": "2026-12-18T21:45:10.756Z"
+          },
+          "notes": []
+        },
+        {
+          "label": "Siste innslipp",
+          "kind": "entry",
+          "week": [
+            [
+              {
+                "start": 375,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 375,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 375,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 375,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 375,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 540,
+                "end": 1020
+              }
+            ],
+            [
+              {
+                "start": 540,
+                "end": 1020
+              }
+            ]
+          ],
+          "validFrom": "2026-12-08",
+          "validTo": "2027-01-31",
+          "source": {
+            "url": "https://www.tromsobadet.no/apningstider",
+            "checkedAt": "2026-12-18T21:45:10.756Z"
+          },
+          "notes": []
+        }
+      ],
+      "holidays": [],
+      "exceptions": [
+        {
+          "kind": "swim",
+          "from": "2026-12-21",
+          "to": "2026-12-21",
+          "intervals": [
+            {
+              "start": 600,
+              "end": 1200,
+              "note": "50-metersbanene er ikke åpne for publikum 21. desember–3. januar. Siste innslipp i juleperioden er ikke bekreftet."
+            }
+          ]
+        },
+        {
+          "kind": "entry",
+          "from": "2026-12-21",
+          "to": "2026-12-21",
+          "unconfirmed": true
+        },
+        {
+          "kind": "swim",
+          "from": "2026-12-22",
+          "to": "2026-12-22",
+          "intervals": [
+            {
+              "start": 600,
+              "end": 1200,
+              "note": "50-metersbanene er ikke åpne for publikum 21. desember–3. januar. Siste innslipp i juleperioden er ikke bekreftet."
+            }
+          ]
+        },
+        {
+          "kind": "entry",
+          "from": "2026-12-22",
+          "to": "2026-12-22",
+          "unconfirmed": true
+        },
+        {
+          "kind": "swim",
+          "from": "2026-12-23",
+          "to": "2026-12-23",
+          "intervals": [
+            {
+              "start": 600,
+              "end": 1200,
+              "note": "50-metersbanene er ikke åpne for publikum 21. desember–3. januar. Siste innslipp i juleperioden er ikke bekreftet."
+            }
+          ]
+        },
+        {
+          "kind": "entry",
+          "from": "2026-12-23",
+          "to": "2026-12-23",
+          "unconfirmed": true
+        },
+        {
+          "kind": "swim",
+          "from": "2026-12-24",
+          "to": "2026-12-24",
+          "intervals": []
+        },
+        {
+          "kind": "entry",
+          "from": "2026-12-24",
+          "to": "2026-12-24",
+          "intervals": []
+        },
+        {
+          "kind": "swim",
+          "from": "2026-12-25",
+          "to": "2026-12-25",
+          "intervals": []
+        },
+        {
+          "kind": "entry",
+          "from": "2026-12-25",
+          "to": "2026-12-25",
+          "intervals": []
+        },
+        {
+          "kind": "swim",
+          "from": "2026-12-26",
+          "to": "2026-12-30",
+          "intervals": [
+            {
+              "start": 600,
+              "end": 1200,
+              "note": "50-metersbanene er ikke åpne for publikum 21. desember–3. januar. Siste innslipp i juleperioden er ikke bekreftet."
+            }
+          ]
+        },
+        {
+          "kind": "entry",
+          "from": "2026-12-26",
+          "to": "2026-12-30",
+          "unconfirmed": true
+        },
+        {
+          "kind": "swim",
+          "from": "2026-12-31",
+          "to": "2026-12-31",
+          "intervals": [
+            {
+              "start": 540,
+              "end": 900,
+              "note": "50-metersbanene er ikke åpne for publikum 21. desember–3. januar. Siste innslipp i juleperioden er ikke bekreftet."
+            }
+          ]
+        },
+        {
+          "kind": "entry",
+          "from": "2026-12-31",
+          "to": "2026-12-31",
+          "unconfirmed": true
+        },
+        {
+          "kind": "swim",
+          "from": "2027-01-01",
+          "to": "2027-01-01",
+          "intervals": [
+            {
+              "start": 540,
+              "end": 1080,
+              "note": "50-metersbanene er ikke åpne for publikum 21. desember–3. januar. Siste innslipp i juleperioden er ikke bekreftet."
+            }
+          ]
+        },
+        {
+          "kind": "entry",
+          "from": "2027-01-01",
+          "to": "2027-01-01",
+          "unconfirmed": true
+        },
+        {
+          "kind": "swim",
+          "from": "2027-01-02",
+          "to": "2027-01-03",
+          "intervals": [
+            {
+              "start": 600,
+              "end": 1200,
+              "note": "50-metersbanene er ikke åpne for publikum 21. desember–3. januar. Siste innslipp i juleperioden er ikke bekreftet."
+            }
+          ]
+        },
+        {
+          "kind": "entry",
+          "from": "2027-01-02",
+          "to": "2027-01-03",
+          "unconfirmed": true
+        }
+      ],
+      "notices": [],
+      "pools": [
+        {
+          "name": "50 m basseng",
+          "length": 50,
+          "kind": "lap",
+          "lanes": 10,
+          "lanesSource": {
+            "url": "https://www.asplanviak.no/prosjekter/tromsobadet/",
+            "checkedAt": "2026-12-07T22:48:28.115Z"
+          },
+          "temperature": [
+            27,
+            27
+          ],
+          "temperatureSource": {
+            "url": "https://www.tromsobadet.no/en/pools-sauna-and-facilities",
+            "checkedAt": "2026-12-30T06:03:06.026Z"
+          }
+        },
+        {
+          "name": "Varmtvannsbasseng",
+          "kind": "leisure",
+          "temperature": [
+            34,
+            34
+          ],
+          "temperatureSource": {
+            "url": "https://www.tromsobadet.no/en/pools-sauna-and-facilities",
+            "checkedAt": "2026-12-30T06:03:06.026Z"
+          }
+        },
+        {
+          "name": "Opplæringsbasseng",
+          "kind": "teaching",
+          "temperature": [
+            34,
+            34
+          ],
+          "temperatureSource": {
+            "url": "https://www.tromsobadet.no/en/pools-sauna-and-facilities",
+            "checkedAt": "2026-12-30T06:03:06.026Z"
+          }
+        },
+        {
+          "name": "Plaskebasseng",
+          "kind": "leisure",
+          "temperature": [
+            34,
+            34
+          ],
+          "temperatureSource": {
+            "url": "https://www.tromsobadet.no/en/pools-sauna-and-facilities",
+            "checkedAt": "2026-12-30T06:03:06.026Z"
+          }
+        },
+        {
+          "name": "Bølgebasseng",
+          "kind": "leisure",
+          "temperature": [
+            31,
+            31
+          ],
+          "temperatureSource": {
+            "url": "https://www.tromsobadet.no/en/pools-sauna-and-facilities",
+            "checkedAt": "2026-12-30T06:03:06.026Z"
+          }
+        },
+        {
+          "name": "Kuldekulp",
+          "kind": "leisure",
+          "temperatureRangeApproximate": [
+            8,
+            10
+          ],
+          "temperatureSource": {
+            "url": "https://www.tromsobadet.no/en/pools-sauna-and-facilities",
+            "checkedAt": "2026-12-30T06:03:06.026Z"
+          }
+        },
+        {
+          "name": "Hetegrotte",
+          "kind": "leisure",
+          "temperature": [
+            38,
+            38
+          ],
+          "temperatureSource": {
+            "url": "https://www.tromsobadet.no/en/pools-sauna-and-facilities",
+            "checkedAt": "2026-12-30T06:03:06.026Z"
+          }
+        },
+        {
+          "name": "Utebasseng",
+          "kind": "leisure",
+          "temperature": [
+            34,
+            34
+          ],
+          "temperatureSource": {
+            "url": "https://www.tromsobadet.no/en/pools-sauna-and-facilities",
+            "checkedAt": "2026-12-30T06:03:06.026Z"
+          }
+        }
+      ],
+      "amenities": {
+        "sauna": {
+          "available": true,
+          "source": {
+            "url": "https://www.tromsobadet.no/informasjon/forste-gang-pa-tromsobadet",
+            "checkedAt": "2026-12-07T18:34:10.479Z"
+          }
+        },
+        "hotTub": {
+          "available": true,
+          "source": {
+            "url": "https://www.tromsobadet.no/en/pools-sauna-and-facilities",
+            "checkedAt": "2026-12-30T06:03:06.026Z"
+          }
+        },
+        "gym": {
+          "available": true,
+          "source": {
+            "url": "https://www.tromsobadet.no/apningstider",
+            "checkedAt": "2026-12-07T18:34:10.479Z"
+          }
+        },
+        "classes": {
+          "available": true,
+          "source": {
+            "url": "https://www.tromsobadet.no/",
+            "checkedAt": "2026-12-12T09:52:41.412Z"
+          }
+        },
+        "relaxArea": {
+          "available": true,
+          "source": {
+            "url": "https://www.tromsobadet.no/informasjon/forste-gang-pa-tromsobadet",
+            "checkedAt": "2026-12-07T18:34:10.479Z"
+          }
+        },
+        "cafe": {
+          "available": true,
+          "source": {
+            "url": "https://www.tromsobadet.no/informasjon/forste-gang-pa-tromsobadet",
+            "checkedAt": "2026-12-07T18:34:10.479Z"
+          }
+        },
+        "divingTower": {
+          "available": true,
+          "source": {
+            "url": "https://www.tromsobadet.no/informasjon/forste-gang-pa-tromsobadet",
+            "checkedAt": "2026-12-07T18:34:10.479Z"
+          }
+        },
+        "babysim": {
+          "available": true,
+          "source": {
+            "url": "https://www.tromsobadet.no/kurs/babysvomming",
+            "checkedAt": "2026-12-07T18:34:10.479Z"
+          }
+        },
+        "accessible": {
+          "available": true,
+          "source": {
+            "url": "https://www.tromsobadet.no/en/pools-sauna-and-facilities",
+            "checkedAt": "2026-12-30T06:03:06.026Z"
+          }
+        }
+      },
+      "schedules": [],
+      "booking": [],
+      "sources": {
+        "hours": {
+          "url": "https://www.tromsobadet.no/apningstider",
+          "checkedAt": "2026-12-18T21:45:10.756Z"
+        },
+        "facts": {
+          "url": "https://www.tromsobadet.no/",
+          "checkedAt": "2026-12-07T16:28:21.617Z"
+        },
+        "directory": {
+          "url": "https://svom.no/svommehall/tromsobadet",
+          "checkedAt": "2026-12-07T16:28:21.617Z"
+        },
+        "poolMeasurements": {
+          "url": "https://www.tromsobadet.no/apningstider-basseng",
+          "checkedAt": "2026-12-07T16:31:03.525Z"
+        },
+        "hoursSupplement": {
+          "url": "https://www.tromsobadet.no/hva-skjer/hoytid",
+          "checkedAt": "2026-12-18T21:45:10.756Z"
+        }
+      },
+      "visit": {
+        "notes": [
+          "I ordinære åpningstider er siste innslipp én time før anlegget stenger. 21. desember 2026–3. januar 2027 er siste innslipp ikke bekreftet på dager badet er åpent, og 50-metersbanene er ikke åpne for publikum. Sjekk egne tider for basseng og badstuer."
+        ],
+        "links": [
+          {
+            "title": "Se åpningstider og adgang",
+            "url": "https://www.tromsobadet.no/"
+          },
+          {
+            "url": "https://www.tromsobadet.no/apningstider",
+            "title": "Åpningstider og aktivitetskalender"
+          }
+        ]
+      },
+      "photos": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Troms%C3%B8badet_og_turnhallen_i_Templarheimveien_i_Troms%C3%B8.jpg/960px-Troms%C3%B8badet_og_turnhallen_i_Templarheimveien_i_Troms%C3%B8.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Troms%C3%B8badet_og_turnhallen_i_Templarheimveien_i_Troms%C3%B8.jpg",
+          "caption": "Tromsøbadet",
+          "publisher": "Harald Groven · CC BY-SA 4.0",
+          "cover": true
+        }
+      ],
+      "admission": [
+        {
+          "url": "https://www.tromsobadet.no/prices",
+          "checkedAt": "2026-12-30T16:15:05.369Z",
+          "title": "Admission",
+          "scope": "Single ticket",
+          "prices": [
+            "Adults 18+ NOK 213 on weekdays and NOK 250 on weekends",
+            "Ages 12–17 NOK 177 on weekdays and NOK 198 on weekends",
+            "Ages 4–11 NOK 172 on weekdays and NOK 193 on weekends",
+            "Ages 0–3 NOK 88 on weekdays and NOK 99 on weekends"
+          ],
+          "terms": [
+            "Weekend rates apply on Norwegian school holidays and public holidays."
+          ]
+        }
+      ]
+    }
+  ]
+}

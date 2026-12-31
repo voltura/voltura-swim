@@ -1,3 +1,4 @@
+import { tromsoCalendarRoute } from "./norwegian-tromso-calendar.mjs";
 import { solaCurrentRoute } from "./norwegian-sola-current.mjs";
 import { lambertseterCurrentRoute } from "./norwegian-lambertseter-current.mjs";
 import { kragero2027Route } from "./norwegian-kragero-2027.mjs";
@@ -91,14 +92,14 @@ export function nordicRoute(market, facility, now, frederiksbergInScope) {
   const finstrom = market === "ax" && facility.id === "ax-alands-idrottscenter" && section.website === godby;
   const drammen = market === "no" && drammenPools.get(facility.id);
   const norwegian = market === "no"
-    ? solaCurrentRoute(facility,now) ?? lambertseterCurrentRoute(facility,now) ?? kragero2027Route(facility,now) ?? vannkantenCurrentRoute(facility,now) ?? jessheimCurrentRoute(facility,now) ?? brattvagWinterRoute(facility,now) ?? theWellHolidayRoute(facility,now) ?? nordnesCurrentRoute(facility,now) ?? aquaramaWinterRoute(facility,now) ?? oppkokRoute(facility,section,now) ?? skienSeasonalRoute(facility,section,now) ?? norwegianWinterRoute(facility.id, now) ??
+    ? tromsoCalendarRoute(facility,now) ?? solaCurrentRoute(facility,now) ?? lambertseterCurrentRoute(facility,now) ?? kragero2027Route(facility,now) ?? vannkantenCurrentRoute(facility,now) ?? jessheimCurrentRoute(facility,now) ?? brattvagWinterRoute(facility,now) ?? theWellHolidayRoute(facility,now) ?? nordnesCurrentRoute(facility,now) ?? aquaramaWinterRoute(facility,now) ?? oppkokRoute(facility,section,now) ?? skienSeasonalRoute(facility,section,now) ?? norwegianWinterRoute(facility.id, now) ??
       norwegianAuditRenewal(facility.id, now) ?? norwegianPools.find(entry => entry.id === facility.id)
     : undefined;
   if (norwegian?.id === "no-bakkenteigen-svommehall" && !isBakkenteigenIdentity(facility, section)) return;
   if (norwegian?.through && new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Oslo" }).format(now) > norwegian.through)
     return amenityPages(market, facility).length || nordicReviewedArticles(market, facility, now.toISOString(), true).length
       ? { filtersOnly: true } : undefined;
-  if (norwegian?.matches && !norwegian.matches(facility, section)) return;
+  if (norwegian?.matches && !norwegian.matches(facility, section)) return norwegian.filtersWhenUnmatched ? { filtersOnly: true } : undefined;
   const officialClosure = market === "is" && icelandOfficialClosures.find(entry => entry.id === facility.id);
   const iceland = market === "is" ? icelandPools.find(entry => entry.id === facility.id) : undefined;
   if (iceland?.destination && !iceland.destination(facility,section)) return;
