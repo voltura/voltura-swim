@@ -1123,7 +1123,7 @@ test("Icelandic wiring registry covers the validated venues", async () => {
   // Supplemental evidence is restricted to the exact reviewed venues. The three municipal holiday families share their bulletin.
   assert.deepEqual(
     icelandPools.filter(entry => entry.extraUrl).map(entry => entry.slug).sort(),
-    ["alftaneslaug", "asgardslaug", "bardslaug", "eskifjordur", "faskrudsfjordur", "grettislaug", "grundarfjordur", "gvendarlaug", "husavik", "hvammsvik", "lindin", "natura-spa", "nautholsvik", "raufarhofn", "reykjabod", "riverside-spa-selfoss", "skogarbod", "stefanslaug-nordfjordur", "sundholl-selfoss", "sundlaug-stokkseyrar", "thorlakshofn", "urridaholtslaug", "vok-baths"],
+    ["alftaneslaug", "asgardslaug", "bardslaug", "eskifjordur", "faskrudsfjordur", "grettislaug", "grundarfjordur", "gvendarlaug", "hreyfing-spa", "husavik", "hvammsvik", "lindin", "natura-spa", "nautholsvik", "raufarhofn", "reykjabod", "riverside-spa-selfoss", "skogarbod", "stefanslaug-nordfjordur", "sundholl-selfoss", "sundlaug-stokkseyrar", "thorlakshofn", "urridaholtslaug", "vok-baths"],
   );
   for (const slugs of [
     ["eskifjordur", "faskrudsfjordur", "stefanslaug-nordfjordur"],
