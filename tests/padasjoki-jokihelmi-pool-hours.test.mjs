@@ -3,7 +3,7 @@ import { registerHooks } from "node:module";
 import assert from "node:assert/strict";
 import { load } from "cheerio";
 import { createHash } from "node:crypto";
-import { jokihelmiAccordionUrl, jokihelmiPool, jokihelmiId, jokihelmiUrl } from "../scripts/padasjoki-jokihelmi-pool-hours.mjs";
+import { isReviewedJokihelmiProjection, jokihelmiAccordionUrl, jokihelmiPool, jokihelmiId, jokihelmiUrl } from "../scripts/padasjoki-jokihelmi-pool-hours.mjs";
 import { finnishPools } from "../scripts/finnish-pool-hours-registry.mjs";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 import { hoursFor, plannedSwimWindows } from "../src/availability.ts";
@@ -16,6 +16,17 @@ const next=new Date("2026-12-11T12:41:00Z");
 const s=c=>c.facilities.find(f=>f.id===jokihelmiId).sections[0];
 const w=(x,date,kind="swim")=>hoursFor(x,x.hours.find(h=>h.kind===kind),date);
 const spans=(...rows)=>rows.map(([start,end])=>({start,end}));
+test("Jokihelmi accepts just both independently reviewed exact source editions",()=>{
+  for(const digest of [
+    "76faeda545b8e330fff393499e1238651de3f5a38ff88a937d7a44a61b187822",
+    "b9700ad53aec867ae7b8e9a6c45480e221bc9624f7909a2520f27a327268a438",
+  ]){
+    assert.equal(isReviewedJokihelmiProjection(digest),true);
+    assert.equal(isReviewedJokihelmiProjection("0"+digest.slice(1)),false);
+  }
+  assert.equal(isReviewedJokihelmiProjection(""),false);
+  assert.equal(isReviewedJokihelmiProjection(null),false);
+});
 test("one exact Jokihelmi adapter and bounded Helsinki civil edition",()=>{
   assert.equal(finnishPools.filter(x=>x.id===jokihelmiId).length,1);
   assert.throws(()=>jokihelmiPool.parse("",{url:jokihelmiUrl,checkedAt:"2027-01-31T22:00:00Z"},jokihelmiId),/tarkistusjakso/u);

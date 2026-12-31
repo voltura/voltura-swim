@@ -23,10 +23,15 @@ const shaBytes=data=>createHash("sha256").update(data).digest("hex");
 const sha=data=>shaBytes(JSON.stringify(data));
 const fail=scope=>{throw new Error("Jokihelmi: "+scope+" muuttunut; tarkista lähde uudelleen");};
 const cssRevision="7814bbf366ee8793a111355d28861025123450d0d0d30d1c705ec8112e0bd83e";
-// Re-reviewed 2026-12-31: the visible holiday dates, ordinary expandable
-// hours, prices and panel dependencies remain unchanged. Bind the new
-// complete projection; retain the exact CSS and accordion checks.
-const reviewedProjection="b9700ad53aec867ae7b8e9a6c45480e221bc9624f7909a2520f27a327268a438";
+// Both complete projections have been independently reviewed previously,
+// with identical public dates, hours, prices and panel dependencies. On
+// Dec 31 at 20:24 UTC the official page reverted to the earlier exact
+// projection. Accept these two known editions, never an arbitrary change.
+const reviewedProjections=new Set([
+  "76faeda545b8e330fff393499e1238651de3f5a38ff88a937d7a44a61b187822",
+  "b9700ad53aec867ae7b8e9a6c45480e221bc9624f7909a2520f27a327268a438",
+]);
+export const isReviewedJokihelmiProjection=digest=>reviewedProjections.has(digest);
 const closedUi = tag=>tag.is("script,style,noscript,template,iframe,[hidden],[inert],[aria-hidden=true i],.hidden,.d-none")||
   /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\s*(?:!important)?\s*(?:;|$)/iu.test(tag.attr("style")??"");
 export function jokihelmiProjection(html) {
@@ -132,7 +137,7 @@ async function exactResponse(url,accept,fetchImpl) {
 }
 async function exactPage({fetchImpl}) {
   const html=await exactResponse(jokihelmiUrl,"text/html",fetchImpl);
-  if(jokihelmiProjection(html)!==reviewedProjection)fail("kunnan ilmoitus");
+  if(!isReviewedJokihelmiProjection(jokihelmiProjection(html)))fail("kunnan ilmoitus");
   const accordion=await exactResponse(jokihelmiAccordionUrl,"application/javascript",fetchImpl);
   if(shaBytes(accordion)!==accordionDigest)fail("paneelien toiminnallisuus");
   return html;
@@ -212,7 +217,7 @@ export const jokihelmiPool={
   parse(html,source,id){
     const dt=new Date(source?.checkedAt??""), date=Number.isFinite(dt.getTime())?clock.format(dt):"";
     if(id!==jokihelmiId||source?.url!==jokihelmiUrl||date<from||date>through)fail("tarkistusjakso");
-    if(jokihelmiProjection(html)!==reviewedProjection)fail("kunnan ilmoitus");
+    if(!isReviewedJokihelmiProjection(jokihelmiProjection(html)))fail("kunnan ilmoitus");
     return schedule(source);
   },
   ownsPrevious(section,parsed,now){

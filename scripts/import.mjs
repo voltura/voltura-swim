@@ -14,7 +14,7 @@ import { refreshHogdalenDiving } from "./stockholm-hogdalen-diving.mjs";
 import { parseDivingPdf, parseLanePdf } from "./lanes.mjs";
 import { assertOpeningHoursCoverage, isCatalogSnapshot, openingHoursChecked } from "./catalog-snapshot.mjs";
 import { bookVisitHost, bookVisitPacing, fetchSourceResponse, readSourceResponse, retryAfterMilliseconds,
-  sourceDiagnostic, sourceDownloadGroup, SourceWriteRedirect } from "./source-response.mjs";
+  sourceDiagnostic, sourceDownloadGroup, sourceDownloadError, SourceWriteRedirect } from "./source-response.mjs";
 import { sollefteaBrowserSource } from "./solleftea-browser-source.mjs";
 import { gnosjoBrowserSource, salaBrowserSource } from "./sala-browser-source.mjs";
 import { karlskronaBrowserSource } from "./karlskrona-browser-source.mjs";
@@ -200,7 +200,7 @@ async function downloadOfficial(url, format, init, bookVisit) {
       ?? aminneBrowserSource(url, format, options.method, error);
     if (browserSource) return await browserSource;
     const reason = error.message.includes(url) ? error.message : error.message + " for " + url;
-    throw new Error(reason, { cause: error.cause });
+    throw sourceDownloadError(error, reason);
   }
 }
 

@@ -6,9 +6,9 @@ import {recordNordicVisitorFacts,applyNordicVisitorReview} from "../scripts/nord
 import {nordicReviewedArticles,applyNordicReviewedArticle} from "../scripts/nordic-reviewed-articles.mjs";
 import {reviewedArticleFingerprint} from "../scripts/nordic-review-article-source.mjs";
 import {collectionHealth} from "../scripts/collection-health.mjs";
-const now=new Date("2026-12-31T20:00:00Z");
-const ids=["is-hvammsvik","is-secret-lagoon","is-laugarvatn-fontana","is-vok-baths","is-laugaras-lagoon","is-geosea","is-kef-spa"];
-const rules=ids.map(id=>icelandOperatorAmenities.find(r=>r.sectionId===id&&r.checkedAt.startsWith("2026-12-31T19:")));
+const now=new Date("2026-12-31T20:01:00Z");
+const ids=["is-hvammsvik","is-secret-lagoon","is-laugarvatn-fontana","is-vok-baths","is-laugaras-lagoon","is-geosea","is-kef-spa","is-kria-fargufa","is-meisauna-akureyri"];
+const rules=ids.map(id=>icelandOperatorAmenities.find(r=>r.sectionId===id&&r.checkedAt>="2026-12-31T19:56:00Z"&&r.absent?.length));
 function fixture(rule){
  const facility=structuredClone(catalogue.facilities.find(f=>f.id===rule.sectionId));
  const section=facility.sections.find(s=>s.id===rule.sectionId);
@@ -38,7 +38,7 @@ test("Named public venue restrictions answer availability, not equipment existen
   assert.deepEqual(section.amenities[field],independent);
  }
 });
-test("Live named operator rules confirm all seven exact restrictions",{skip:process.env.IS_PUBLIC_SAFETY_LIVE!=="1"},async()=>{
+test("Live named operator rules confirm all nine exact restrictions",{skip:process.env.IS_PUBLIC_SAFETY_LIVE!=="1"},async()=>{
  for(const rule of rules){
   const {facility,section,field}=fixture(rule), checkedAt=new Date().toISOString();
   const response=await fetch(rule.url,{redirect:"error",cache:"no-store",signal:AbortSignal.timeout(10000)});

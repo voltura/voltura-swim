@@ -1123,7 +1123,8 @@
       "selector": "p:has(>br):contains('Ungdom 10-19 år'):contains('Månadskort')",
       "rows": "p",
       "lineBreakRows": true,
-      "priceRows": "^(?:Vuxen|Pensionär|Ungdom|Barn)\\b"
+      "priceRows": "^(?:Vuxen|Pensionär|Ungdom|Barn)\\b",
+      "transportLastGood": { "prices": 4, "terms": 0 }
     }
   ],
   "asele-simhall": [
@@ -3683,7 +3684,8 @@
       "lineBreakRows": true,
       "prices": true,
       "priceRows": "^Söndag\\s*[–-]\\s*Torsdag:\\s*\\d+\\s*kr/person$",
-      "terms": "^Entré till spa Ink[.] Hyra av handduk & badrock[.]$|^Fredagar: i mån av plats[.]$|^Lördagar: i mån av plats[.]$"
+      "terms": "^Entré till spa Ink[.] Hyra av handduk & badrock[.]$|^Fredagar: i mån av plats[.]$|^Lördagar: i mån av plats[.]$",
+      "transportLastGood": { "prices": 1, "terms": 3 }
     }
   ],
   "hallstavik-badhus": [
@@ -4154,7 +4156,8 @@
       "rows": "tr",
       "priceColumn": "Enkelentré",
       "priceRows": "^(?:Vuxen|Pensionär|Ungdom|Barn)\\b",
-      "prices": true
+      "prices": true,
+      "transportLastGood": { "prices": 4, "terms": 0 }
     },
     {
       "url": "https://www.herjedalen.se/uppleva-och-gora/idrott-badhus-och-motion/badhus-och-simhallar/simhallen-i-hede.html",
@@ -4163,7 +4166,8 @@
       "rows": "tr",
       "priceColumn": "Enkelentré",
       "priceRows": "^Babysim\\b",
-      "prices": true
+      "prices": true,
+      "transportLastGood": { "prices": 1, "terms": 0 }
     }
   ],
   "hedenaset-simhall": [
@@ -8294,7 +8298,8 @@
         ],
         "count": 7,
         "labels": "^(?:Barn (?:0-2|3-6|7-18) år|Student|Vuxen|Pensionär|Familjebiljett)$"
-      }
+      },
+      "transportLastGood": { "prices": 7, "terms": 0 }
     }
   ],
   "ramsele-badhus": [
@@ -9418,7 +9423,8 @@
       "heading": "Entréavgifter",
       "priceColumn": "Engångsavgift",
       "rows": "tr",
-      "prices": true
+      "prices": true,
+      "transportLastGood": { "prices": 6, "terms": 0 }
     }
   ],
   "sparbanken-nord-sport-och-simhall": [
@@ -10338,7 +10344,8 @@
       "rows": "tbody > tr:not(tr:has(> td:first-child:contains('Bad & Gym')) ~ tr)",
       "priceColumn": "Enkel",
       "priceRows": "^(?:Vuxen|Pensionär|Student|Ungdom|Barn)",
-      "validTo": "2026-12-31"
+      "validTo": "2026-12-31",
+      "transportLastGood": { "prices": 6, "terms": 0 }
     },
     {
       "url": "https://www.timra.se/download/18.7648ebea1a1f5ddcf6936c/1796242686895/Taxa%20f%C3%B6r%20fritid%20i%20Timr%C3%A5%20kommun%2C%20g%C3%A4ller%20fr%C3%A5n%202027-01-01.pdf#page=2",
@@ -10566,7 +10573,8 @@
       "rows": "p,li",
       "lineBreakRows": true,
       "priceRows": "^Barn under 6 år badar gratis|^(?:Barn 6 .* upp till 20 år|Vuxna|Pensionär): .* kronor/bad$",
-      "terms": "Alla besökare från 6 år betalar entréavgift"
+      "terms": "Alla besökare från 6 år betalar entréavgift",
+      "transportLastGood": { "prices": 4, "terms": 1 }
     }
   ],
   "trelleborgs-badhus": [
@@ -10782,7 +10790,8 @@
       "heading": "Priser",
       "rows": "p:contains('Bad'):contains('Pensionär:'):not(:contains('kort'))",
       "lineBreakRows": true,
-      "priceRows": "^(?:Vuxen|Ungdom|Pensionär)"
+      "priceRows": "^(?:Vuxen|Ungdom|Pensionär)",
+      "transportLastGood": { "prices": 3, "terms": 0 }
     }
   ],
   "kapelluddens-utomhuspooler": [
@@ -11927,7 +11936,8 @@
       "heading": "Priser (bad)",
       "rows": "tr",
       "priceColumn": "Entré",
-      "priceRows": "^(?:Vuxen|Barn|Familj)\\b"
+      "priceRows": "^(?:Vuxen|Barn|Familj)\\b",
+      "transportLastGood": { "prices": 3, "terms": 0 }
     }
   ],
   "vitbergsbadet": [

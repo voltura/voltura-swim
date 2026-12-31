@@ -107,6 +107,23 @@ export class SourceWriteRedirect extends Error {
   }
 }
 
+// Preserve the existing diagnostic/cause on download failure, while giving
+// narrowly reviewed callers a typed signal for a transient transport error.
+// A parser error, permanent HTTP response or unsafe redirect is never marked.
+const transientSourceError = Symbol("transient source transport");
+const temporaryNetworkCodes = new Set(["EAI_AGAIN", "ECONNRESET", "ECONNREFUSED", "ETIMEDOUT", "UND_ERR_CONNECT_TIMEOUT", "UND_ERR_SOCKET"]);
+export function sourceDownloadError(error, message) {
+  const wrapped = new Error(message, { cause: error.cause });
+  const transient = error.status !== undefined ? [408, 429, 500, 502, 503, 504].includes(error.status)
+    : error.name === "TimeoutError" || temporaryNetworkCodes.has(error.cause?.code);
+  if (transient) Object.defineProperty(wrapped, transientSourceError, { value: true });
+  return wrapped;
+}
+
+export function isTransientSourceError(error) {
+  return error?.[transientSourceError] === true;
+}
+
 export const sourceChecks = channel("voltura.swim.source");
 export const sourceBodies = channel("voltura.swim.source.body");
 const monitored = new WeakMap();

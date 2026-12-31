@@ -17,6 +17,8 @@ import { collectMedleyCourseAdmission } from "./medley-course-admission.mjs";
 import { collectAndrumRetreatAdmission } from "./andrum-retreat-admission.mjs";
 import { parseHavsbadenAdmission } from "./havsbaden-admission.mjs";
 import { parseStockholmSwimPasses } from "./stockholm-swim-pass-admission.mjs";
+import { isTransientSourceError } from "./source-response.mjs";
+import { admissionVisible } from "../src/model.ts";
 
 const headings = "h1,h2,h3,h4,h5,h6";
 const defaultRows = "tr,p,li";
@@ -378,6 +380,26 @@ function sameTariffPeriod(rule, previous, today) {
   return !rule.priceChangeOn || (checked < rule.priceChangeOn) === (today < rule.priceChangeOn);
 }
 
+// Only individually reviewed, complete ordinary tariff rows are eligible.
+// Keep the original day and timestamp: a transient request failure cannot
+// establish a new tariff edition, renew evidence, or override a successful
+// source that changed/withdrew its contents.
+function transportLastGood(rule, previous, stamp, today) {
+  const counts = rule.transportLastGood;
+  if (!counts || rule.format && rule.format !== "pdf" ||
+      !Number.isSafeInteger(counts.prices) || counts.prices < 1 ||
+      !Number.isSafeInteger(counts.terms) || counts.terms < 0 ||
+      !previous || previous.title !== rule.title || previous.url !== rule.url ||
+      previous.prices.length !== counts.prices || previous.terms.length !== counts.terms ||
+      new Set(previous.prices).size !== counts.prices || new Set(previous.terms).size !== counts.terms ||
+      rule.requiredPriceRows !== undefined && rule.requiredPriceRows !== counts.prices ||
+      rule.format === "pdf" && rule.pdfTable?.count !== counts.prices ||
+      !sameTariffPeriod(rule, previous, today) || !admissionVisible(previous, new Date(stamp))) return false;
+  const scoped = currentCalendarTariff(rule, today);
+  return previous.scope === (scoped.caption ?? scoped.heading) &&
+    new Date(previous.checkedAt).toLocaleDateString("sv-SE", { timeZone: "Europe/Stockholm" }) === today;
+}
+
 export async function refreshAdmission(facilities, rules, previousSections, fetchOfficial, trySource, stamp, today) {
   await Promise.all(facilities.flatMap(facility => facility.sections.map(async section => {
     const sources = rules[section.id];
@@ -386,11 +408,24 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
       return;
     }
     const checked = await Promise.all(sources.map(async rule => {
-      const current = await trySource(`${facility.name} admission · ${rule.advertisedAt ?? rule.url}`, () => verifiedAdmission(rule, fetchOfficial, stamp, today));
+      let firstReadFailed = false, reads = 0;
+      const read = rule.transportLastGood ? async (...args) => {
+        // Exact primary source only, before receiving any other current evidence.
+        reads++;
+        try { return await fetchOfficial(...args); }
+        catch (error) {
+          if (reads === 1 && args[0] === (rule.advertisedAt ?? rule.url) && isTransientSourceError(error)) firstReadFailed = true;
+          throw error;
+        }
+      } : fetchOfficial;
+      const current = await trySource(`${facility.name} admission · ${rule.advertisedAt ?? rule.url}`, () => verifiedAdmission(rule, read, stamp, today));
       if (current !== undefined) return current;
       const matching = previousSections.get(section.id)?.admission?.filter(source => source.url === rule.url) ?? [];
       const previous = matching.find(source => source.title === rule.title)
         ?? (matching.length === 1 && sources.filter(other => other.url === rule.url).length === 1 ? matching[0] : undefined);
+      if (firstReadFailed && matching.filter(source => source.title === rule.title).length === 1 &&
+          sources.filter(other => other.url === rule.url && other.title === rule.title).length === 1 &&
+          transportLastGood(rule, previous, stamp, today)) return previous;
       // Older snapshots stored some verified fees only in terms. On a
       // failed first refresh retain their original scope and check time.
       const legacyTerms = previous && previous.title === rule.title && previous.prices.length === 0 && previous.terms?.length;

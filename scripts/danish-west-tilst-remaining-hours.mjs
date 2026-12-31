@@ -219,7 +219,15 @@ function brandeWinterOwned(section,source){
   if(old?.url!==urls.brande||!Number.isFinite(Date.parse(old.checkedAt))||Date.parse(old.checkedAt)>Date.parse(source.checkedAt)||
     supplement?.url!==urls.poster||supplement.checkedAt!==old.checkedAt)return false;
   const previous=Date.parse(old.checkedAt)>=brandeWinterReview?brandeWinterProgramme(old):brandeProjection(old);
-  return same(previous.hours,section.hours)&&same(previous.exceptions,section.exceptions);
+  // The Danish cohort publisher preserves verified closed programme rows
+  // at the tail. Accept exactly that stable partition of our owned winter
+  // edition; do not accept arbitrary or changed/extra closures.
+  const publishedExceptions=[
+    ...previous.exceptions.filter(row=>row.intervals.length!==0),
+    ...previous.exceptions.filter(row=>row.intervals.length===0),
+  ];
+  return same(previous.hours,section.hours)&&(same(previous.exceptions,section.exceptions)||
+    Date.parse(old.checkedAt)>=brandeWinterReview&&same(publishedExceptions,section.exceptions));
 }
 async function collectBrandeWinter({facility,section,source,fetchImpl=globalThis.fetch}){
   const day=homeZone.format(new Date(source.checkedAt)),v=sites.brande;

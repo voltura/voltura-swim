@@ -281,6 +281,24 @@ export function norwayAuditProgramme(values, source, name, validFrom, through) {
   return { hours, exceptions };
 }
 
+// Only Fyresdal's twelve visible related-article labels move between
+// requests. The two forms and every other word remain in the full-page
+// proof. The two current operator reads on 2026-12-31 20:19 UTC normalize
+// to this one digest; no other page receives this equivalence.
+function matchesFyresdalRelatedArticles($, main, text) {
+  const lists = main.find(".sv-marketplace-sitevision-nkm-categories-list ul.normal");
+  if (lists.length !== 2) return false;
+  const forms = $(lists[0]), articles = $(lists[1]);
+  if (forms.children().length !== 2 || forms.children("li").length !== 2 ||
+      articles.children().length !== 12 || articles.children("li").length !== 12) return false;
+  const items = articles.children("li").toArray();
+  const labels = items.map(el => text($(el)));
+  if (labels.some(label => !label) || new Set(labels).size !== 12) return false;
+  articles.append(items.sort((a, b) => text($(a)) < text($(b)) ? -1 : text($(a)) > text($(b)) ? 1 : 0));
+  return createHash("sha256").update(text(main)).digest("hex") ===
+    "744605732792821cbd523138bafb3bcf779ba47c5cf323ae751ef8c9f2795ce2";
+}
+
 function edition(id, code, name, website, title, hash, through, schedule, page = website) {
   return {
     id, from, through, name, schedule, url: key => key === id ? page : undefined,
@@ -294,10 +312,13 @@ function edition(id, code, name, website, title, hash, through, schedule, page =
       const text = node => node.text().replace(/\s+/gu, " ").trim();
       $("script,style,noscript,template,nav,footer,[hidden],[inert],[aria-hidden=true i]").remove();
       $("[style]").filter((_, node) => /display\s*:\s*none|visibility\s*:\s*hidden/iu.test(node.attribs.style)).remove();
-      const body = text($("main").length ? $("main") : $("body"));
+      const main = $("main").length ? $("main") : $("body");
+      const body = text(main);
+      const digest = createHash("sha256").update(body).digest("hex");
       if (key !== id || source.url !== page || stamp < from || stamp > through || text($("title")) !== title ||
         $("meta[http-equiv=refresh i]").length || text($("[role=alert]")) ||
-        !(Array.isArray(hash) ? hash : [hash]).includes(createHash("sha256").update(body).digest("hex"))) {
+        (!(Array.isArray(hash) ? hash : [hash]).includes(digest) &&
+         !(id === "no-fyresdal-symjehall" && matchesFyresdalRelatedArticles($, main, text)))) {
         throw Error(id + " winter timetable or identity needs review");
       }
       return norwayAuditProgramme(schedule(), source, name, from, through);

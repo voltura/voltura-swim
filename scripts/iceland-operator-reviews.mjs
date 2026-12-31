@@ -51,6 +51,20 @@ export const icelandOperatorAmenities = [
     amenityGuidance:{divingTower:"Köfun og stökk eru bönnuð samkvæmt öryggisreglum KEF SPA."},
   },
   {
+    sectionId:"is-kria-fargufa",destination:["Kría fargufa","Kría fargufa","0000","Kría fargufa","Við bryggjuna í Gufunesi, 112 Reykjavík","mixed",true],
+    website:"https://www.kriafargufa.is/",url:"https://www.kriafargufa.is/bokunarskilmalar-og-reglur-kriu-fargufu",
+    checkedAt:"2026-12-31T20:00:54.021Z",digest:"ad42ca1c983d28cc3cc0bff146dd3110e4efd8ccc62ef90adb2a3563fdb12f4b",
+    amenities:{babysim:"Það er 18 ára aldurstakmark í Kríu fargufu."},absent:["babysim"],
+    amenityGuidance:{babysim:"Aldurstakmark fyrir alla gesti Kríu fargufu er 18 ár samkvæmt bókunarskilmálum."},
+  },
+  {
+    sectionId:"is-meisauna-akureyri",destination:["MeiSauna Akureyri","MeiSauna","6000","MeiSauna Akureyri","Við Menningarhúsið Hof, Akureyri","mixed",true],
+    website:"https://booksauna.is/",url:"https://booksauna.is/safety/",
+    checkedAt:"2026-12-31T20:00:55.241Z",digest:"47131dc9a98b3d2e598ca562f8ab927577c3dd04f4183854433c3d06e9b521d6",
+    amenities:{divingTower:"Hlaup, dýfingar, ærsl eða önnur hegðun sem getur stofnað þér eða öðrum í hættu er ekki leyfð á svæðinu."},absent:["divingTower"],
+    amenityGuidance:{divingTower:"Dýfingar eru ekki leyfðar á svæði MeiSauna samkvæmt húsreglum."},
+  },
+  {
     sectionId:"is-geosea",destination:["GeoSea Sjóböð","","6100","GeoSea Sjóböð","Vitaslóð 1, 640 Húsavík","indoor",false],
     website:"https://www.geosea.is/",url:"https://www.geosea.is/terms-and-conditions",
     checkedAt:"2026-12-31T19:57:49.470Z",digest:"c36b079db6a116426776b7e7ee878c96aa3521df06d85f49e6a6f86c13ce297c",
