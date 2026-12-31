@@ -78,3 +78,20 @@ test("Løkken refresh promotes verified pool measurements over the old live dire
   assert.deepEqual(section.pools.map(pool=>[pool.name,pool.temperatureApproximate]), [["25 m bassin",26.5],["Varmtvandsbassin",33]]);
   assert.deepEqual(section.photos,old.photos);
 });
+
+test("Løkken publishes the complete dated Christmas programme, not members or sauna hours", async()=>{
+  const holiday=await readFile(new URL("./fixtures/loekken-new-year-dec31.html",import.meta.url),"utf8");
+  const at=new Date("2026-12-31T02:41:00Z"),dateSource={url:loekkenUrl,checkedAt:at.toISOString()};
+  const x=parseLoekkenPool(holiday,dateSource,loekkenId);
+  assert.equal(x.exceptions.length,11);
+  const section={...seed.facilities[0].sections[0],...x};
+  for(const date of ["2026-12-22","2026-12-26","2026-12-31","2027-01-01"])assert.deepEqual(hoursFor(section,x.hours[0],date,"dk"),[]);
+  for(const date of ["2026-12-27","2026-12-28","2026-12-30","2027-01-02"])assert.deepEqual(hoursFor(section,x.hours[0],date,"dk"),[{start:780,end:900}]);
+  assert.deepEqual(hoursFor(section,x.hours[0],"2027-01-04","dk"),[{start:960,end:1080}]);
+  assert.throws(()=>parseLoekkenPool(holiday.replace("d. 22. december","d. 23. december"),dateSource,loekkenId));
+  assert.throws(()=>parseLoekkenPool(html,dateSource,loekkenId));
+  const result=await refreshNordicCatalogue(seed,{now:at,report:assert.fail,fetchImpl:async()=>new Response(holiday)});
+  const prior=result.facilities[0].sections[0];
+  const jan=await refreshNordicCatalogue(result,{now:new Date("2027-01-02T10:00:00Z"),report:assert.fail,fetchImpl:async()=>new Response(html)});
+  assert.deepEqual(jan.facilities[0].sections[0].exceptions,prior.exceptions);
+});
