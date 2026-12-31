@@ -1,3 +1,4 @@
+import { vardoPool } from "./norwegian-vardo-hours.mjs";
 import { grotteHolidayPool } from "./norwegian-grottebadet-holiday.mjs";
 import { kjennPool } from "./norwegian-kjenn-hours.mjs";
 import { moaPool } from "./norwegian-moa-hours.mjs";
@@ -2417,6 +2418,7 @@ function parseAlgardClosure(html, source) {
 import { bolgenPool } from "./bolgen-drobak-hours.mjs";
 
 export const norwegianPools = [
+  vardoPool,
   grotteHolidayPool,
   kjennPool,
   moaPool,
