@@ -8,6 +8,8 @@ import { finnishTicketReviews } from "./fi-reviewed-tickets.mjs";
 import { impivaaraClosureTicket } from "./fi-impivaara-admission-note.mjs";
 import { hellnasDayTicket } from "./fi-hellnas-day-ticket.mjs";
 import { oltermanniExerciseTicket } from "./fi-oltermanni-waterexercise-ticket.mjs";
+import { koivusaariFreeTicket } from "./fi-koivusaari-free-ticket.mjs";
+import { raumaSummerSaunaTickets } from "./fi-rauma-summer-sauna-tickets.mjs";
 import { finnishTicketTables } from "./fi-ticket-tables.mjs";
 
 import { finnishSaunaVisitorTickets } from "./fi-sauna-visitor-tickets.mjs";
@@ -40,6 +42,8 @@ const liveChecks = new Set([
   impivaaraClosureTicket,
   hellnasDayTicket,
   oltermanniExerciseTicket,
+  koivusaariFreeTicket,
+  ...raumaSummerSaunaTickets,
   ...finnishSaunaVisitorTickets,
   ...finnishMissingTickets,
   ...tampereChildPass,

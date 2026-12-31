@@ -120,6 +120,23 @@ const vantaa = {
 
 export const finnishTicketDocumentReviews = [
   {
+    section:"fi-lahdenperan-sauna-eurajoki",market:"fi",owner:"Lahdenperän sauna",operator:"Eurajoen kunta",code:"051",
+    name:"Lahdenperän sauna",website:"https://www.eurajoki.fi/en/asuminen-ymparisto/tilapalvelut/",environment:"mixed",
+    address:"Verkkokarintie 606, Eurajoki",
+    listing:"https://eurajoki.oncloudos.com/cgi/DREQUEST.PHP?id=E3A6E866XC8BFX4138X8B7EX40B307DEF6A9-11&page=meetingitem",
+    url:"https://eurajoki.oncloudos.com/kokous/E3A6E866XC8BFX4138X8B7EX40B307DEF6A9-11-28562.PDF",type:"application/pdf",
+    sha256:"a98575ae39e008f4f1a10d0623c2e9e27d28f42b7a517a0a3d8f686de8d3af4b",
+    digest:"f9b906995b3473466d047c14bf53804cf9dbe26f0f5429111b8f21c30e912f12",
+    checkedAt:"2026-12-31T15:54:00Z",verifiedAt:"2026-12-31T15:54:00Z",from:"2027-01-01",
+    evidence:["Teknltk 9.12.2026 § 186","Kunnan omistamien tilojen vuokrahinnat 1.1.2027 alkaen SwimTicketDocumentLink",
+      "Muutettu päätösehdotus hyväksyttiin.","Tekninen lautakunta päättää hyväksyä liitteenä olevat tilavuokrat 1.1.2027 alkaen"],
+    formerUrl:"https://www.eurajoki.fi/en/asuminen-ymparisto/tilapalvelut/",
+    formerDigest:"571948d1c8fe22c1d5f0c71b42755b1c03b5d0ddc0ee1aa4ec3948632f36f9d9",
+    offer:{title:"Lahdenperän tilaussaunan vuokra 1.1.2027 alkaen",scope:"Tilaussauna toimintakaudella toukokuun alusta lokakuun loppuun",
+      prices:["Tilaussauna 32,90 €/h"],terms:["Teknisen lautakunnan 9.12.2026 § 186 hyväksymä vuokraushinta. Eurajokelaiset seurat ja yhdistykset voivat käyttää Lahdenperää kerran kesässä korvauksetta.",
+        "Yleisövuoron hintaa ei ole vahvistettu; vuokraushinta koskee koko tilaussaunaa. Varmista saatavuus ja aukiolo ennen varausta."]},
+  },
+  {
     section:"fi-kuntolaakson-uimahalli",
     market:"fi",
     owner:"Kuntolaakson uimahalli",operator:"",

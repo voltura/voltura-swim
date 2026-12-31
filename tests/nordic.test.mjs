@@ -1615,6 +1615,7 @@ test("Finnish wiring registry covers the validated venues", async () => {
     "fi-keinonkankaan-maauimala",
     "fi-kemijarven-uimahalli-poukama",
     "fi-kemin-uimahalli",
+    "fi-kilon-uimahalli",
     "fi-kiteen-uimahalli-vespeli",
     "fi-kivenlahden-talviuintipaikka-espoo",
     "fi-kivirannan-sauna-punkalaidun",

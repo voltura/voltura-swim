@@ -1,5 +1,13 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const danishVisitorReviews = [
+  {
+    sectionId:"dk-islands-brygge",website:"https://svoemkbh.kk.dk/swimming-facilities/harbour/harbour-pools/islands-brygge",
+    url:"https://godadgang.dk/faktaark/havnebadet-islands-brygge-17227/data",checkedAt:"2026-12-31T15:51:58.863Z",
+    destination:["Havnebadet Islands Brygge","Københavns Kommune","101","Havnebadet Islands Brygge","Islands Brygge 14, 2300 København S","outdoor",false],
+    digest:"540abe1fc7c2a03dd0af4c0bb34e304877eea772edf1372bcb42c56825a7e60f",
+    visitProof:"Ved alle bassiner er der stiger ned i vandet og ikke trapper eller ramper.",
+    visitLinkTitle:"Adgangsregistrering – trin ved broen, stiger til vandet; aftal aktuelle forhold",
+  },
   ...[
     ["dk-korsoer-svoemmehal","Korsør Svømmehal","Nor Alleen 1, 4220 Korsør"],
     ["dk-slagelse-svoemmehal","Slagelse Svømmehal","Antvorskov Alle 133, 4200 Slagelse"],

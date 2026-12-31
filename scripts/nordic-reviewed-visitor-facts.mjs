@@ -1,3 +1,4 @@
+import {icelandCapitalVisitorReviews} from "./iceland-capital-pool-directory.mjs";
 import { icelandWorldClassGymReviews } from "./iceland-worldclass-gym.mjs";
 import { alandPoolVisitorReviews } from "./aland-pool-reviews.mjs";
 import { alandLappoReviews } from "./aland-lappo-review.mjs";
@@ -17,7 +18,7 @@ import { norwegianVisitorReviews } from "./norwegian-visitor-reviews.mjs";
 import { icelandVisitorReviews } from "./iceland-visitor-reviews.mjs";
 
 export const nordicVisitorReviews = Map.groupBy([...danishVisitorReviews, ...danishDestinationAmenities, ...norwegianVisitorReviews,
-  ...norwegianSupplementAmenities, ...icelandVisitorReviews, ...icelandOperatorAmenities, ...icelandWorldClassGymReviews, ...alandLappoReviews, ...alandPoolVisitorReviews],
+  ...norwegianSupplementAmenities, ...icelandVisitorReviews, ...icelandOperatorAmenities, ...icelandWorldClassGymReviews, ...alandLappoReviews, ...alandPoolVisitorReviews, ...icelandCapitalVisitorReviews],
   review => review.sectionId);
 
 // These are individual, dated observations. A timetable refresh cannot

@@ -2,6 +2,15 @@
 // A validTo limit keeps a term-specific offering from becoming a standing amenity.
 export const swimOrganiserReviews = [
   {
+    market:"dk",facilityId:"dk-vesterbro",sectionId:"dk-vesterbro",key:"classes",
+    destination:["Vesterbro Svømmehal","Københavns Kommune","101","Vesterbro Svømmehal","Angelgade 4, 1765 København V","indoor",false],
+    website:"https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/vesterbro",
+    url:"https://www.hsk.dk/login/offentlig-holdside/?id=20975",checkedAt:"2026-12-31T15:49:41.149Z",validTo:"2027-06-21",
+    proof:"Sted: Vesterbro Svømmehal, 25 m bassin Tid: 14:30 - 15:15 Periode: 05-10-2026 - 21-06-2027",
+    digest:"5cda55403c300f6a0452570dffa657e295eb9cd49ec38b431c3137462f7b2e66",
+    guidance:"HSK tilbyder voksenhold Let Øvet i Vesterbro til 21. juni 2027. Holdet kræver tilmelding hos klubben, ikke offentlig åbningstid; tjek ledige pladser og adgangsvilkår.",
+  },
+  {
     market:"dk",facilityId:"dk-boerkop-svoemmehal",sectionId:"dk-boerkop-svoemmehal",key:"classes",
     destination:["Børkop Svømmehal","Vejle Kommune","630","Børkop Svømmehal","Skolebakken 1, 7080 Børkop","indoor",false],
     website:"https://www.vejle.dk/da/fritid-og-faellesskaber/svoemmehaller-og-friluftsbade/boerkop-svoemmehal/",
@@ -1673,6 +1682,15 @@ export const swimOrganiserReviews = [
     checkedAt: "2026-12-30T07:14:13.798Z", validTo: "2027-06-07",
     proof: "Hvalmerket, mandag kl. 17.20",
     digest: "6c8780a9f2b609df609bb3b7f94ee87312f2002ce113458744db4e5f1847c98e",
+  },
+  {
+    market:"no",facilityId:"no-boler-bad",sectionId:"no-boler-bad",key:"babysim",
+    destination:["Bøler bad","Oslo kommune","0301","Bøler bad","Bølerlia 3D, 0691 OSLO","indoor",false],
+    website:"https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/boler-bad/",
+    url:"https://badenymfene.no/kurs/b%C3%B8ler-bad",checkedAt:"2026-12-31T15:50:21.756Z",validTo:"2027-05-13",
+    proof:"Badenymfene babysvømming – Bøler bad, Oslo | 2-12 mnd | Nybegynner | 2027-01-12 | 2027-03-09",
+    guidance:"Badenymfene har publiserte nybegynnerkurs for babyer i Bøler bad 12. januar–9. mars og 18. mars–13. mai 2027. Påmelding hos arrangøren; se arrangørens egne vilkår for inngang til kommunebadet. Sjekk alder, vilkår og tilgjengelighet hos arrangøren.",
+    digest:"ff31995f8cc6197e867956c383a93774754d486ef40dc61e7dd0edbad218702c",
   },
   {
     market: "no", facilityId: "no-furuset-bad", sectionId: "no-furuset-bad", key: "classes",

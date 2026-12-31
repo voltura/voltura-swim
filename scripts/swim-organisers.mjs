@@ -1,13 +1,15 @@
 import { reviewedFilterArticles } from "./reviewed-filter-articles.mjs";
 import { swimOrganiserArticle } from "./swim-organisers-source.mjs";
 import { fetchSuomisportSwimEvent, savonlinnaPublicEvent, suomisportSwimArticle } from "./suomisport-public-swim.mjs";
+import {badenymfeneBolerUrl,badenymfeneBolerArticle,fetchBadenymfeneBoler} from "./norwegian-badenymfene-public-swim.mjs";
 import { fetchSwimProgramme, swimProgrammeArticle } from "./swim-organisers-pdf.mjs";
 import { swimOrganiserReviews } from "./swim-organisers-reviewed.mjs";
 
 export function swimOrganiserCollector(reviews) {
   const documents = new Map(reviews.filter(r => r.market !== "se" && /\.pdf$/iu.test(r.url)).map(r => [r.url, r.digest]));
   const publicEvents = new Set(reviews.filter(r => r.url===savonlinnaPublicEvent && r.market==="fi").map(r=>r.url));
-  const inspect = (body, url) => documents.has(url) || publicEvents.has(url) ? body : swimOrganiserArticle(body, url);
+  const boler=reviews.some(r=>r.market==="no"&&r.url===badenymfeneBolerUrl);
+  const inspect = (body, url) => documents.has(url) || publicEvents.has(url) || boler&&url===badenymfeneBolerUrl ? body : swimOrganiserArticle(body, url);
   const { pages, refreshSweden, refreshNordic } = reviewedFilterArticles(reviews, inspect, "swimOrganisers");
 
   function refreshNordicSwimOrganisers(options) {
@@ -17,6 +19,9 @@ export function swimOrganiserCollector(reviews) {
       if (publicEvents.has(url)) return options.ordinaryDownload
         ? fetchSuomisportSwimEvent(url, options.fetchImpl)
         : suomisportSwimArticle(await options.sharedDownload(url),url);
+      if(boler&&url===badenymfeneBolerUrl)return options.ordinaryDownload
+        ? fetchBadenymfeneBoler(url,options.fetchImpl)
+        : badenymfeneBolerArticle(await options.sharedDownload(url),url);
       if (!documents.has(url)) return options.sharedDownload(url);
       const bytes = options.ordinaryDownload
         ? await fetchSwimProgramme(url, options.fetchImpl) : await options.sharedDownload(url);

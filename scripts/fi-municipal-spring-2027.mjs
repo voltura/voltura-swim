@@ -31,7 +31,10 @@ const tammisaari={
     notes:["Käyntiaika uimahallissa on kaksi tuntia. Pääsiäisen pitkänperjantain 26.3. aukiolo on ristiriitainen kaupungin taulukossa; varmista uimahallilta."]};}
 };
 const poriExceptions="https://www.pori.fi/vapaa-aika/liikunta/liikuntapaikat/poikkeavat-aukioloajat/";
-const poriExtraProof="873273bb5c79717b4364be7195881b84b4d9475a94e1fe6c74db7186db00d14d";
+// 31 Dec 2026: the shared sports-facility document changed. Re-verified both
+// named pool tables (Keskusta 31.12 10–17, 1.1 closed, 6.1 10–17; Meri-Pori
+// 31.12 6–14, 1.1/6.1 closed) and both unchanged primary venue pages.
+const poriExtraProof="08639def0df6f4b640e0c1abbafe444a3bfa3f5678cb39235f10c7838b62340b";
 const poriSpring=[
   {id:"fi-porin-keskustan-uimahalli",name:"Porin keskustan uimahalli",code:"609",
     url:"https://www.pori.fi/vapaa-aika/liikunta/liikuntapaikat/uimahallit-ja-rannat/keskustan-uimahalli/",
