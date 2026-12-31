@@ -118,7 +118,8 @@ test("Käringsund corrects only the obsolete wording in the immutable public AX 
       {signal:AbortSignal.timeout(14000)});
     assert.equal(response.status, 200);
     const before = await response.json();
-    assert.equal(before.facilities.length, 10);
+    assert.deepEqual(before.facilities.filter(f=>f.id!=="ax-saunax").map(f=>f.id).sort(),
+      seed.facilities.filter(f=>f.id!=="ax-saunax").map(f=>f.id).sort());
     const after = await refreshNordicCatalogue(before, seasonCheck());
     if (select(before, "karingsund-resort").closure.text === originalPoolClosure) {
       verifyPoolSeasons(before, after);

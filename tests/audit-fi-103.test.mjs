@@ -538,7 +538,7 @@ test("reviewed Åland and Finnish ticket articles only renew the exact service a
     const f = { id: item.facility ?? item.section, municipalityCode: item.code, sections: [section] };
     const market = item.section.slice(0, 2);
     const stamps = Array.from({ length: 48 }, (_, i) => new Date(Date.parse(now) + 1_800_000 * i).toISOString());
-    const due = stamps.filter(stamp => finnishTicketPages(market, f, stamp).length);
+    const due = stamps.filter(stamp => finnishTicketPages(market, f, stamp).some(page => page.item === item));
     assert.equal(due.length, 2, section.id);
     assert.equal(Date.parse(due[1]) - Date.parse(due[0]), 43_200_000);
     assert.deepEqual(finnishTicketPages(market, { ...f, municipalityCode: "wrong" }, due[0]), []);
@@ -546,7 +546,8 @@ test("reviewed Åland and Finnish ticket articles only renew the exact service a
       const after = new Date(Date.parse(item.through) + 86_400_000).toISOString();
       assert.deepEqual(finnishTicketPages(market, f, after, true), []);
     }
-    const [page] = finnishTicketPages(market, f, due[0]);
+    const page = finnishTicketPages(market, f, due[0]).find(candidate => candidate.item === item);
+    assert.ok(page);
     const html = "<title>Operator</title><main>" + item.evidence.join(" ") + "</main>";
     const testPage = { ...page, item: { ...item, digest: nordicPageFingerprint(html, item.url).digest } };
     const before = structuredClone(section);

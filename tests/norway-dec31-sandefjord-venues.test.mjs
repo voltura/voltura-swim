@@ -14,7 +14,7 @@ const date=new Date("2026-12-31T13:00:00Z");
 const get=id=>structuredClone(seed.facilities.find(f=>f.id===id));
 test("Three exact Sandefjord public pools preserve the prior review and pin separate site identities",()=>{
   validateMarketCatalogue("no",seed,true);
-  const old=structuredClone(seed);old.facilities=old.facilities.filter(f=>!ids.includes(f.id)&&f.id!=="no-moheia-bad");
+  const old=structuredClone(seed);old.facilities=old.facilities.filter(f=>!ids.includes(f.id)&&!["no-moheia-bad","no-libadet","no-elvetangenbadet","no-bjorkebadet","no-vossabadet","no-smola-svommehall","no-eid-melhus-svommehall","no-lundamo-svommehall","no-roros-hotell-badeanlegg","no-snasa-svommebasseng"].includes(f.id));
   assert.equal(marketInventoryDigest(old),"66a27f98bebce6276f118609846349597cbec9e3743a8e650a470fe447635722");
   assertNorwegianReplay(old);
   const previous=structuredClone(old.facilities);

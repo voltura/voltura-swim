@@ -68,7 +68,7 @@ import { parseSavoyClosure, savoyPoolUrl, savoyStatusUrl } from "./aland-savoy-s
 import { newerSource, isDanish42, preserveVerifiedClosures, retainsNamedVerifiedClosures, addReviewedVenues, matchesReviewedIcelandDestination, applyReviewedSections } from "./nordic-reviewed-sections.mjs";
 import { fetchFinnishPage } from "./fi-browser-source.mjs";
 import { refreshNordicFilters } from "./nordic-filters.mjs";
-import { finnishAdmissionRecoveryGroups, FI_ADMISSION_RECOVERY_MS } from "./fi-admission-recovery.mjs";
+import { finnishAdmissionRecoveryGroups, FI_ADMISSION_RECOVERY_MS, boundedApparaRecoveryFetch } from "./fi-admission-recovery.mjs";
 import { fetchedAdmissionChanges } from "./nordic-fetched-admission.mjs";
 import { nordicRoute, planNordicSections } from "./nordic-routes.mjs";
 
@@ -87,7 +87,7 @@ const norwegianHolidayProgramme = "Avvikende åpningstider";
 
 export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, now = new Date(), report = console.warn,
   reviewedSeed, fetchImpl = snapshot.market === "dk" ? withSlagelseFallback(withStrandparkFallback(globalThis.fetch)) : globalThis.fetch,
-  norwegianBrowser = norwegianBrowserSource, canStartSource = () => true,
+  norwegianBrowser = norwegianBrowserSource, canStartSource = () => true, sourceDeadline=Infinity,
   plan, resumeAt, onBudgetReached = () => {}, onDanishTimetableSource = () => {}, onDanishFilterSource = () => {},
   enableAdmissionRecovery = download === sourceHtml && fetchImpl === globalThis.fetch } = {}) {
   validateMarketCatalogue(snapshot.market, snapshot);
@@ -163,14 +163,18 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   // hours/filters pass. The overall publisher deadline still controls every
   // source start, including the recovery pass.
   if (enableAdmissionRecovery && reviewedSeed && !plan && snapshot.market === "fi") {
-    const until = performance.now() + FI_ADMISSION_RECOVERY_MS;
+    const until = Math.min(sourceDeadline, performance.now() + FI_ADMISSION_RECOVERY_MS);
     const mayRecover = () => performance.now() < until && canStartSource();
     recover: for (const group of finnishAdmissionRecoveryGroups(candidate,checkedAt)) {
       if (performance.now() >= until) break;
+      if (group.custom && download !== sourceHtml) continue;
+      const groupUntil = group.custom ? Math.min(until,performance.now()+24_000) : until;
+      const mayStartGroup = () => performance.now() < groupUntil && mayRecover();
+      const recoveryFetch = group.custom ? boundedApparaRecoveryFetch(fetchImpl,groupUntil,mayStartGroup) : fetchImpl;
       for (const [index, entries] of Map.groupBy(group.entries, entry => entry.index)) {
         const facility = structuredClone(candidate.facilities[index]);
         if (!await refreshNordicFilters({ candidate, facility, index, checkedAt,
-          canStartSource: mayRecover, sharedDownload, ordinaryDownload: download === sourceHtml, requiredPage, fetchImpl,
+          canStartSource: mayStartGroup, sharedDownload, ordinaryDownload: download === sourceHtml, requiredPage, fetchImpl: recoveryFetch,
           finnishFailures, danishFailures, norwegianFailures, icelandFailures, report, onDanishFilterSource,
           recoveryPages: entries, recoveryAttempted })) break recover;
       }
@@ -1186,7 +1190,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const now = new Date();
   const candidate = await refreshNordicCatalogue(snapshot, {
     now, report(message) { diagnostics.push(message); console.warn(message); },
-    reviewedSeed, canStartSource: () => performance.now() < sourceDeadline,
+    reviewedSeed, sourceDeadline, canStartSource: () => performance.now() < sourceDeadline,
     resumeAt, onBudgetReached: id => { next = id; },
   });
   const index = { version: 1, generatedAt: candidate.generatedAt, statistics: poolStatistics(candidate.facilities), ids: candidate.facilities.map(({ id }) => id).sort() };

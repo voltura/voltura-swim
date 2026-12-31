@@ -33,7 +33,7 @@ export function finnishVisitorPages(market, facility, checkedAt, planning = fals
     const section = facility.sections.find(s => s.id === review.section);
     if (!section || !matchesFinnishVisitorReview(review, facility, section)) continue;
     for (const entry of review.entries) {
-      if (!entry.digest || !(Date.parse(entry.checkedAt) <= Date.parse(checkedAt)) ||
+      if (!entry.digest || !(Date.parse(entry.digestCheckedAt ?? entry.checkedAt) <= Date.parse(checkedAt)) ||
           (entry.lastAdmission && Date.parse(checkedAt) >= Date.parse(entry.lastAdmission)) ||
           (!planning && !scheduled(entry, checkedAt))) continue;
       const keys = Object.keys(entry.amenities ?? {});
@@ -55,7 +55,7 @@ export function applyFinnishVisitorPage(page, section, data, checkedAt) {
     entry.panel ? finnishAccordionArticle(data, page.url, entry.panel).digest :
     nordicPageFingerprint(data, page.url).digest;
   if (page.sectionId !== section.id || !matchesFinnishVisitorSite(review, section) || page.url !== entry.url ||
-      !(Date.parse(entry.checkedAt) <= Date.parse(checkedAt)) ||
+      !(Date.parse(entry.digestCheckedAt ?? entry.checkedAt) <= Date.parse(checkedAt)) ||
       (entry.lastAdmission && Date.parse(checkedAt) >= Date.parse(entry.lastAdmission)) ||
       digest !== entry.digest) {
     throw new Error("Finnish visitor article changed. Check the current venue and terms before renewing its evidence.");

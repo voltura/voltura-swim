@@ -5,7 +5,9 @@ import { danishTicketReviews } from "./danish-ticket-reviews.mjs";
 import { norwegianTicketReviews } from "./norwegian-ticket-reviews.mjs";
 import { icelandTicketReviews } from "./iceland-ticket-reviews.mjs";
 
-export const nordicTicketReviews = Map.groupBy([...danishTicketReviews, ...norwegianTicketReviews, ...icelandTicketReviews],
+import { alandTicketReviews } from "./aland-ticket-reviews.mjs";
+
+export const nordicTicketReviews = Map.groupBy([...alandTicketReviews, ...danishTicketReviews, ...norwegianTicketReviews, ...icelandTicketReviews],
   review => review.sectionId);
 
 function sameOffer(active, review) {

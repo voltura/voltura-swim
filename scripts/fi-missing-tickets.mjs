@@ -2,6 +2,8 @@ import { createHash } from "node:crypto";
 import { isDeepStrictEqual as same } from "node:util";
 import { load } from "cheerio";
 import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
+import { helsinkiPageData } from "./fi-helsinki-filters.mjs";
+import { finnishTicketArticle } from "./fi-ticket-articles.mjs";
 
 const normalize = text => text.normalize("NFC").replace(/\s+/gu, " ").trim();
 const shop = "https://kauppa.kolmekampusta.fi/en/tuote/public-swimming-at-the-pajulahti-swimming-pool/";
@@ -279,4 +281,142 @@ const liminka = {
   verify(html) { liminkaTicketArticle(html); return true; },
 };
 
-export const finnishMissingTickets = [pajulahti, tervo, ykslammi, ykslammi2027, liminka];
+const kamppiUrl = "https://liikunta.hel.fi/fi/pages/ohjattu-liikunta/soveltavat-ryhmat";
+const kamppiTitle = "Aikuisten ja ikääntyneiden soveltavan liikunnan kurssit";
+
+// The city's public course article is rendered from its Next page content.
+// Verify only the named season introduction and aquatic-exercise section;
+// never infer a pool rate from other sports, venue tables or hidden modules.
+export function kamppiCourseTicketArticle(html) {
+  const $ = load(html);
+  const data = helsinkiPageData($);
+  const page = data.props?.pageProps?.page;
+  if ($("html").attr("lang") !== "fi" || $("link[rel~=canonical i],meta[http-equiv=refresh i]").length ||
+      data.page !== "/pages/[...slug]" || !same(data.query?.slug, ["ohjattu-liikunta","soveltavat-ryhmat"]) ||
+      page?.__typename !== "Page" || page.id !== "cG9zdDozOTE5" || page.title !== kamppiTitle ||
+      page.language?.locale !== "fi" || page.uri !== "/fi/pages/ohjattu-liikunta/soveltavat-ryhmat/" ||
+      page.lead || page.modules?.length !== 1 || typeof page.content !== "string") throw Error("Unexpected Helsinki course page");
+  const root = load(page.content);
+  const season = root("h2").filter((_, el) => normalize(root(el).text()) === "Kevätkauden 2027 aikuisten ja ikääntyneiden soveltava liikunta");
+  const aqua = root("h2").filter((_, el) => normalize(root(el).text()) === "Sovellettu vesiliikunta");
+  const intro = season.nextUntil("h2"), aquatic = aqua.nextUntil("h2");
+  if (season.length !== 1 || aqua.length !== 1 ||
+      !same(intro.toArray().map(el => el.name), ["p","p","p"]) ||
+      !same(aquatic.toArray().map(el => el.name), ["p","p"])) throw Error("Unexpected Helsinki aquatic course section");
+  const projection = root.html(season) + intro.toArray().map(el => root.html(el)).join("") +
+    root.html(aqua) + aquatic.toArray().map(el => root.html(el)).join("");
+  const article = nordicPageFingerprint("<title>" + kamppiTitle + "</title><main>" + projection + "</main>", kamppiUrl);
+  if (article.digest !== "e1204a2b8dfca4a10027b80a272f8851d912e9d0e1f53432b4dec63f6f636178" ||
+      !article.text.includes("Ilmoittautuminen kevätkauden 11.1.–14.5.2027 ryhmäliikuntatunneille, vesiliikuntaan ja kuntosalikursseille alkaa keskiviikkona 9.12.2026") ||
+      !article.text.includes("Sovellettu vesiliikunta Hinta 47 € (alennusryhmän hinta on huomioitu)") ||
+      !article.text.includes("Kampin liikuntakeskus, Malminkatu 3 D ma klo 12.45–13.15 ma klo 13.30–14.00") ||
+      !article.text.includes("Vesijumppa on tarkoitettu henkilöille, joilla on jokin pitkäaikaissairaus, vamma tai muu pysyvä tai väliaikainen toiminta- tai liikuntarajoite") ||
+      !article.text.includes("Tunteja ei järjestetä viikolla 8 eikä arkipyhinä.")) throw Error("Helsinki aquatic course evidence changed");
+  return article;
+}
+const kamppi = {
+  section: "fi-kampin-liikuntakeskuksen-uima-allas",
+  owner: "Kampin liikuntakeskuksen uima-allas",
+  operator: "Helsingin kaupunki",
+  code: "091",
+  name: "Kampin liikuntakeskuksen uima-allas",
+  website: "https://palvelukartta.hel.fi/fi/unit/45928",
+  address: "Malminkatu 3, 00100 Helsinki",
+  environment: "indoor",
+  reservationOnly: true,
+  url: kamppiUrl,
+  checkedAt: "2026-12-31T11:26:18.399Z",
+  from: "2026-12-09",
+  through: "2027-05-14",
+  initialAdmission: [{"url": "https://www.suomi.fi/palvelut/palvelupiste/kampin-liikuntakeskus-uima-allas-helsingin-kaupunki-kulttuurin-ja-vapaa-ajan-toimiala/27921436-39de-4561-bd3d-8eebc9ea2ef1", "checkedAt": "2026-12-12T10:34:00.000Z", "title": "Sisäänpääsy", "prices": [], "terms": ["Allasalue ei ole vapaassa käytössä — ainoastaan varattuja vuoroja; yksittäistä sisäänpääsyä tai vapaaharjoittelumahdollisuutta ei ole.", "Sauna käytettävissä liikuntakurssien aikana.", "Liikuntakeskuksessa vain varattuja vuoroja ma-su 8-21; joulu: 23.12 8-15 varauksella, 24.-26.12 suljettu, 31.12 8-15 varauksella, 1.1 suljettu (suomi.fi, paivitetty 29.11.2026)."]}],
+  offers: [],
+  updated: [{
+    title: "Sovellettu vesiliikunta – kevät 2027",
+    scope: "Vain ilmoittautumista edellyttävä Helsingin kaupungin ohjattu kurssi 11.1.–14.5.2027.",
+    prices: ["Kausimaksu 47 € (alennusryhmän hinta huomioitu)"],
+    terms: ["Kurssi on tarkoitettu henkilöille, joilla on pitkäaikaissairaus, vamma tai muu liikunta- tai toimintarajoite. Avustajan tai liikkumisen apuvälineen kanssa voi osallistua.",
+      "Ilmoittaudu kaupungin liikuntakaupassa. Tunteja ei järjestetä viikolla 8 eikä arkipyhinä.",
+      "Allasalue ei ole vapaassa käytössä; yksittäistä yleisöuintilippua ei myydä. Sauna on käytettävissä liikuntakurssien aikana."],
+  }],
+  verify(html) { kamppiCourseTicketArticle(html); return true; },
+};
+
+const violaBabyUrl = "https://tatu.fi/uimakoulut/lapsi-aikuinen/";
+export function violaBabyTicketArticle(html) {
+  const article = finnishTicketArticle(html, violaBabyUrl);
+  // The first (beginner baby swim) product explicitly states spring
+  // registration. Other adjacent product descriptions still say autumn,
+  // so do not use those prices as an independently confirmed spring fee.
+  if (article.digest !== "6bb165a992c8b5ba6b3f1b374479dfb3678803545a9ace3e00dbe711992b572f" ||
+      !article.text.includes("Vauvauinti on vauvaikäisen (3-9 kk) lapsen ja hänen vanhempiensa yhteinen leikki- ja touhuhetki lämpöisessä vedessä.") ||
+      !article.text.includes("Edellytys osallistumiselle on vauvan 3kk ikä sekä 5kg paino") ||
+      !article.text.includes("Vauvauinnista voi jatkaa ryhmään: Jatkavat vauvat Hinta: 255e Harjoituskertoja: 15 (1 per viikko) Uintikerran kesto: 30min Uintipaikka: Tampereen Portti ja Viola-Koti Kevään ryhmien ilmoittautuminen alkaa 23.11.2026 klo 17.00."))
+    throw Error("Viola-Koti beginner baby swim price or term changed");
+  return article;
+}
+const violaBaby = {
+  section: "fi-viola-kodin-uima-allas",
+  owner: "Viola-kodin uima-allas",
+  operator: "Viola-kotiyhdistys ry",
+  code: "837",
+  name: "Viola-kodin uima-allas",
+  website: "https://api.lipas.fi/v1/sports-places/525517",
+  address: "Juhlatalonkatu 4, 33100 Tampere",
+  environment: "indoor",
+  reservationOnly: true,
+  url: violaBabyUrl,
+  checkedAt: "2026-12-31T11:28:37.739Z",
+  from: "2026-11-23",
+  through: "2027-04-24",
+  initialAdmission: [],
+  initialAdmissionMayBeAbsent: true,
+  offers: [],
+  updated: [{
+    title: "TaTU Tampere – vauvauinti (kevät 2027)",
+    scope: "Vain ilmoittautumista edellyttävä 3–9 kuukauden ikäisten vauvojen ja vanhempien ohjattu vauvauintikurssi.",
+    prices: ["Kurssimaksu 255 € / 15 käyntikertaa"],
+    terms: ["Vauvan on oltava vähintään 3 kuukauden ikäinen ja painettava vähintään 5 kg ennen uintien aloittamista.",
+      "Uintikerta 30 minuuttia kerran viikossa. Tarkista vapaat paikat, kurssin ajankohdat ja ilmoittaudu TaTU Tampereen kautta.",
+      "Ei yksittäinen yleisöuintilippu."],
+  }],
+  verify(html) { violaBabyTicketArticle(html); return true; },
+};
+
+const kiikoinenUrl = "https://sastamala.fi/arki-ja-vapaa-aika/liikunta/rantasaunat/vammalan-ja-kiikoisten-rantasaunat/";
+export function kiikoinenRentalTicketArticle(html) {
+  const article = finnishTicketArticle(html, kiikoinenUrl);
+  if (article.digest !== "f75bee997f8c66d5e139bbad45755f46cb0dfc99498a1b41ff098725cd8ece1e" ||
+      !article.text.includes("Kiikoisten rantasauna sijaitsee osoitteessa Rajalahdentie 45, 38360 Sastamala.") ||
+      !article.text.includes("Tuote Alle 6 tuntia* Yli 6 tuntia Vuokra paikkakuntalaiselle 80 € 115 € Vuokra ulkopaikkakuntalaiselle 100 € 165 €") ||
+      !article.text.includes("Alle 6 tunnin vuokraan ei sisälly saunaa. Kaikki saunan käytön sisältävät varaukset hinnoitellaan yli 6 tunnin mukaan.") ||
+      !article.text.includes("Rantasaunoja vuokrataan ympäri vuoden, pois lukien juhannus, joulu ja uusivuosi sekä kesän yleisövuorot.") ||
+      !article.text.includes("Rantasaunan voi varata klo 10–24 välille tai lyhyemmäksi ajaksi.") ||
+      !article.text.includes("Kiikoisten rantasaunalla uimaranta on julkinen uimaranta, jota voi käyttää yksityisestä varauksesta huolimatta."))
+    throw Error("Kiikoisten municipal sauna rental or its terms changed");
+  return article;
+}
+const kiikoinen = {
+  section: "fi-kiikoisten-rantasauna-sastamala",
+  owner: "Kiikoisten Rantasauna",
+  operator: "",
+  code: "790",
+  name: "Kiikoisten Rantasauna",
+  website: "https://sastamala.fi/arki-ja-vapaa-aika/liikunta/rantasaunat/yleisovuorot/",
+  address: "Rajalahdentie 45, 38360 Sastamala",
+  environment: "indoor",
+  url: kiikoinenUrl,
+  checkedAt: "2026-12-31T11:32:20.760Z",
+  initialAdmission: [{"url": "https://sastamala.fi/arki-ja-vapaa-aika/liikunta/rantasaunat/yleisovuorot/", "checkedAt": "2026-12-12T06:20:00.000Z", "title": "Rantasaunojen yleisövuorot", "prices": [], "terms": ["Maksulliset yleisövuorot kesäisin ja talvella; talvikaudella 2026–2027 Kiikoisten avantouimarit ke, pe ja su klo 16–20.", "Hinnastot ja maksutavat yhdistyksen omilta tiedotuskanavilta — hintaa ei ole julkaistu kaupungin sivulla."]}],
+  offers: [],
+  updated: [{
+    title: "Kiikoisten rantasaunan yksityisvuokraus",
+    scope: "Yksityinen saunavaraus, ei yleisövuoron kertalippu.",
+    prices: ["Saunan sisältävä vuokra paikkakuntalaiselle 115 €", "Saunan sisältävä vuokra ulkopaikkakuntalaiselle 165 €"],
+    terms: ["Kaikki saunan sisältävät varaukset hinnoitellaan yli 6 tunnin hinnalla. Varaus ajalle klo 10–24; ei yöpymistä.",
+      "Yksityisvuokraus ympäri vuoden, paitsi juhannuksena, jouluna, uutenavuotena ja kesän yleisövuoroilla.",
+      "Maksulliset yleisövuorot ovat erillinen palvelu. Talvikauden 2026–2027 hinnat ja maksutavat tarkistetaan Kiikoisten avantouimareilta. Uimaranta on julkinen myös yksityisvarauksen aikana."],
+  }],
+  verify(html) { kiikoinenRentalTicketArticle(html); return true; },
+};
+
+export const finnishMissingTickets = [pajulahti, tervo, ykslammi, ykslammi2027, liminka, kamppi, violaBaby, kiikoinen];

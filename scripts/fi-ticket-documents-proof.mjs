@@ -151,7 +151,18 @@ export function finnishTariffArticle(html, item, decisions) {
     const location = base.length ? new URL(base.attr("href"), url) : url;
     const links = $("a[href],img[src]").filter((_, node) => {
       const ref = node.name === "img" ? node.attribs.src : node.attribs.href;
-      try { return new URL(ref, location).href === (item.publishedLink ?? item.url); } catch { return false; }
+      try {
+        if (new URL(ref, location).href === (item.publishedLink ?? item.url)) return true;
+        // This reviewed poster is linked via a visible responsive image.
+        // Match the exact fallback and full-resolution listed candidate;
+        // the normal poster digest below also pins every other alternative.
+        if (item.posterFallback && node.name === "img" && new URL(ref, location).href === item.posterFallback) {
+          const candidates = (node.attribs.srcset ?? "").split(",").map(value => value.trim().split(/\s+/u));
+          return candidates.filter(([candidate, width]) =>
+            candidate && width === item.posterWidth && new URL(candidate, location).href === item.url).length === 1;
+        }
+        return false;
+      } catch { return false; }
     });
     if (!links.length) throw Error("Finnish tariff is no longer linked");
     const marker = "SwimTicketDocumentLink";

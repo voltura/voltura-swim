@@ -245,6 +245,7 @@ export const finnishBookingTickets = [
     url: appara,
     checkedAt: apparaChecked,
     read: readAppara,
+    recoveryRead: "direct",
     verify: verifyAppara,
     offers: [originalAppara],
     seedOffers: [{ ...originalAppara, terms: [...originalAppara.terms,

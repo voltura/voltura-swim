@@ -25,7 +25,7 @@ const sample='<html><head><title>Friskus - Nesodden folkebad - Sunnaas - Arrange
 
 test("Nesodden is one exactly scoped public municipal event with no presumed water accessibility",()=>{
   validateMarketCatalogue("no",seed,true);
-  const old=structuredClone(seed);old.facilities=old.facilities.filter(f=>f.id!==id&&!["no-klepphallen-symjehall","no-rakkestad-folkebad","no-sandefjord-svommehall","no-andebu-svommehall","no-bokemoa-svommehall","no-moheia-bad"].includes(f.id));
+  const old=structuredClone(seed);old.facilities=old.facilities.filter(f=>f.id!==id&&!["no-klepphallen-symjehall","no-rakkestad-folkebad","no-sandefjord-svommehall","no-andebu-svommehall","no-bokemoa-svommehall","no-moheia-bad","no-libadet","no-elvetangenbadet","no-bjorkebadet","no-vossabadet","no-smola-svommehall","no-eid-melhus-svommehall","no-lundamo-svommehall","no-roros-hotell-badeanlegg","no-snasa-svommebasseng"].includes(f.id));
   assert.equal(marketInventoryDigest(old),"4666dc4490fd0d16c3515654be722403a6f5161bf329adb1f0bb2f24703eeddd");
   assertNorwegianReplay(old);
   const previous=structuredClone(old.facilities);

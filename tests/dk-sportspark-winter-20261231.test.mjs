@@ -1,0 +1,31 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import prior from "./fixtures/sportspark-winter-prior.json" with {type:"json"};
+import {sportsparkWinterRoute,sportsparkWinterProgramme,assertSportsparkTheme} from "../scripts/sportspark-winter-programme.mjs";
+import {sportsparkArticle,sportsparkUrl} from "../scripts/sportspark-article.mjs";
+const now=new Date("2026-12-31T11:11:00Z");
+test("Sportspark exact prior, Christmas calendar and winter scope",async()=>{
+  const f=structuredClone(prior),s=f.sections[0],route=sportsparkWinterRoute(f,now),source={url:route.url,checkedAt:now.toISOString()};
+  assert.equal(route.matches(f,s),true);
+  const p=sportsparkWinterProgramme(source,"https://sportspark.dk/wp-content/themes/sportspark-2026/assets/js/main.js?ver=1798715195");
+  assert.deepEqual(p.exceptions.find(x=>x.from==="2027-01-01").intervals,[]);
+  assert.deepEqual(p.exceptions.find(x=>x.from==="2027-01-02").intervals.map(({start,end})=>[start,end]),[[420,480],[780,960]]);
+  assert.ok(p.hours[0].week.flat().every(i=>i.note.includes("Kun svømmehallen")));
+  assert.equal(p.hours[0].facilityOnly,true);
+  const before=structuredClone(s);
+  await assert.rejects(route.collect({facility:f,section:s,source,fetchImpl:async()=>new Response("<html><head><title>Changed</title></head><main><h1>Changed</h1></main></html>")}));
+  assert.deepEqual(s,before);
+  Object.assign(s,{hours:p.hours,exceptions:p.exceptions,sources:{...s.sources,hours:source,hoursSupplement:p.hoursSupplement}});
+  assert.equal(route.matches(f,s),true);
+  s.exceptions.push({from:"2027-01-15",to:"2027-01-15",intervals:[]});
+  assert.equal(route.matches(f,s),false);
+  assert.throws(()=>assertSportsparkTheme("const OH_DATA = {};"));
+});
+const mock=(time,price,badge="",notice="Nedsat entré ved lukket badeland")=>`<html><head><title>Svømmehal &amp; Badeland i Oksbøl | Sportspark</title><link rel="canonical" href="${sportsparkUrl}"></head><body><main><h1>Pool</h1><p>${notice}: ${price} kr.</p><section class="fac-skema-section"><div class="fac-skema">${["Tirsdag","Onsdag","Torsdag","Fredag","Søndag"].map(name=>`<div class="fac-skema-dag"><div class="fac-skema-hd">${name}</div>${badge}<div class="fac-skema-tider"><span class="fac-skema-tid">${time}</span></div><div class="fac-skema-kilde">18.45*</div></div>`).join("")}</div></section></main></body></html>`;
+test("Sportspark only removes generated gus clock and day markers",()=>{
+  const d=sportsparkArticle(mock("15.00",50),sportsparkUrl).digest;
+  assert.equal(sportsparkArticle(mock("16.00",50,'<div class="fac-skema-idag">I dag</div>'),sportsparkUrl).digest,d);
+  assert.notEqual(sportsparkArticle(mock("15.00",55),sportsparkUrl).digest,d);
+  assert.notEqual(sportsparkArticle(mock("15.00",50,"","Svømmehal lukket"),sportsparkUrl).digest,d);
+  assert.throws(()=>sportsparkArticle(mock("Pool closed",50),sportsparkUrl));
+});

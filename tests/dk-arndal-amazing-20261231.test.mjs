@@ -1,0 +1,21 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import denmark from "../public/pilots/dk/catalog.v1.json" with {type:"json"};
+import {nordicPoolReviews,recordNordicPoolReview} from "../scripts/nordic-reviewed-pools.mjs";
+import {nordicTicketReviews,recordNordicTicket} from "../scripts/nordic-reviewed-tickets.mjs";
+test("Arndal booked day pass and saltwater tub, Amazing Space leisure dimensions only",()=>{
+  const a=structuredClone(denmark.facilities.find(f=>f.id==="dk-arndal-spa").sections[0]);
+  const ar=nordicTicketReviews.get(a.id).at(-1),source={url:ar.url,checkedAt:ar.checkedAt};
+  assert.equal(recordNordicTicket(a,ar,source),true);
+  assert.deepEqual(a.admission[0].prices,["Spa dagskort uden behandling 500 kr."]);
+  assert.equal(a.reservationOnly,true);
+  const ap=nordicPoolReviews.get(a.id).at(-1);
+  assert.equal(recordNordicPoolReview(a,ap,source),true);
+  assert.deepEqual(a.pools[0].temperature,[37,37]);
+  const z=structuredClone(denmark.facilities.find(f=>f.id==="dk-amazing-space-angleterre").sections[0]);
+  const zr=nordicPoolReviews.get(z.id).at(-1);
+  assert.equal(recordNordicPoolReview(z,zr,{url:zr.url,checkedAt:zr.checkedAt}),true);
+  assert.deepEqual(z.pools,[{name:"Indendørs pool",length:12,kind:"leisure",width:10}]);
+  assert.equal(z.reservationOnly,true);
+  assert.equal(nordicTicketReviews.has(z.id),false);
+});

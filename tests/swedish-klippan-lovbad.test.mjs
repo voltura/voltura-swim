@@ -80,3 +80,19 @@ test("Klippan’s Ascension Day times can replace a regular Thursday", () => {
   const section = read(holiday, undefined, day, opening.replace("Trettondag jul 09:00-15:00", "Kristi himmelsfärdsdag 10:00–13:00"));
   for (const group of section.hours) assert.deepEqual(hoursFor(section, group, "2027-05-06"), [{ start: 600, end: 780 }]);
 });
+
+test("Klippan source spacing correction restores the exact warm-pool lovbad windows", () => {
+  const section = read(holiday.replaceAll("70cm djup", "70 cm djup"));
+  for (const date of dates) assert.deepEqual(hoursFor(section,section.hours[1],date), [{start:660,end:960}], date);
+});
+
+test("Klippan baby visit is warm-pool only with ordinary admission, not a second adult lap session", () => {
+  const normalMonday = "<p><strong>Bad</strong><br>08:00–19:00 allmänt bad</p>";
+  const actualMonday = "<p><strong>Bad</strong><br>12:00-16:00 Allmänt bad<br>16:00-17:20 Bebismys, du med barn upp till 1 år får tillsammans med vuxen bada i varmvattenbassängen (130cm). Inga barn över 1 år! Ordinarie badentré. Obs! endast varmvattenbassängen gäller och övriga vuxna som är på relaxkvällen får även nyttja varmvattenbassängen under denna tiden.<br>16:00-20:30 Relaxkväll, åldersgräns 18 år</p>";
+  const warmMonday = "<p><strong>Varmvattenbassängen</strong><br>14:00–18:00</p>";
+  const actualWarm = "<p><strong>Varmvattenbassängen</strong><br>12:55-15:55 Varmvattenbassäng 70 centimeter<br>16:00-17:20 Varmvattenbassäng 130 centimeter<br>19:25-20:25 Varmvattenbassäng 128-148 centimeter</p>";
+  const section = read(holiday,undefined,day,opening.replace(normalMonday,actualMonday).replace(warmMonday,actualWarm));
+  const [lap,warm] = section.hours;
+  assert.deepEqual(lap.week[0],[{start:720,end:960},{start:960,end:1230,restricted:true,note:"18-årsgräns"}]);
+  assert.deepEqual(warm.week[0].map(x=>[x.start,x.end,x.note]),[[775,955,undefined],[960,1040,"Bebismys: barn upp till 1 år med vuxen, endast varmvattenbassängen. Ordinarie badentré. Även vuxna på relaxkväll."],[1165,1225,"Relaxkväll, 18-årsgräns"]]);
+});

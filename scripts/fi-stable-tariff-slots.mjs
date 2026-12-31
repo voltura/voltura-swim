@@ -2,6 +2,10 @@ import { createHash } from "node:crypto";
 import { finnishTariffBaseline } from "./fi-tariff-slot-baseline.mjs";
 
 const slotsPerHalfDay=24;
+// New reviewed poster's hash lands in the already full document slot 0.
+// Assign it once to the spare slot 2 before first release. The historical
+// baseline and every existing future hash assignment remain unchanged.
+const newDocumentSlots = new Map([["UPxfr2yfaT8LZ34c",2]]);
 const baselines=new Map(Object.entries(finnishTariffBaseline).map(([kind,groups])=>{
   if(groups.length!==slotsPerHalfDay)throw Error("Invalid Finnish tariff baseline");
   const map=new Map();
@@ -27,7 +31,7 @@ export function stableFinnishTariffSlots(urls,kind){
     const key=hash.subarray(0,12).toString("base64url");
     if(fingerprints.has(key)&&fingerprints.get(key)!==url)throw Error("Ambiguous Finnish tariff URL fingerprint");
     fingerprints.set(key,url);
-    slots.set(url,baseline.get(key)??(hash.readUInt32BE(12)%slotsPerHalfDay));
+    slots.set(url,baseline.get(key)??(kind==="document"?newDocumentSlots.get(key):undefined)??(hash.readUInt32BE(12)%slotsPerHalfDay));
   }
   return slots;
 }

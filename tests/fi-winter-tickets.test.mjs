@@ -174,9 +174,11 @@ test("Kuopio prices stop before the event ends, with Tuesday hours resuming on J
   const changed = html.replace("19.1. alkaen", "26.1. alkaen");
   assert.equal(item.verify(changed, at), false);
   assert.throws(() => parse(at, changed));
-  const standing = parse(at, html, extraHtml.replace("Holiday meal", "New meal"));
-  assert.match(standing.hours[0].notes.join(" "), /rannekkeella/u);
-  assert.match(standing.hours[0].notes.join(" "), /Omia juomia ei saa tuoda/u);
+  assert.throws(() => parse(at, html, extraHtml.replace("Holiday meal", "New meal")));
+  const standing = parse(at,html,extraHtml);
+  assert.match(standing.hours[1].notes.join(" "), /rannekkeella/u);
+  assert.match(standing.hours[1].notes.join(" "), /Omia juomia ei saa tuoda/u);
+  assert.equal(standing.hours[1].facilityOnly,undefined);
   for (const conditions of ["", extraHtml.replace("rannekkeella", "lipulla"),
     extraHtml.replace("16–21", "16–19"), extraHtml.replace("<p>Saunaan", "<p hidden>Saunaan"),
     extraHtml.replace("<p>Saunaan", "<p><del>Saunaan</del>"), extraHtml.replace("</div>", "<p>Closed</p></div>")]) {
@@ -184,14 +186,15 @@ test("Kuopio prices stop before the event ends, with Tuesday hours resuming on J
   }
   for (const checked of [at, "2027-01-20T08:00:00Z"]) {
     const result = parse(checked);
-    const sessions = date => hoursFor(result, result.hours[0], date, "fi");
+    const sessions = date => hoursFor(result, result.hours[1], date, "fi");
     assert.deepEqual(result.exceptions, ["2026-12-22", "2026-12-29", "2027-01-05"].map(date =>
       ({ from: date, to: date, kind: "entry", unconfirmed: true })));
     assert.equal(sessions("2027-01-05"), null);
     assert.equal(sessions("2027-01-12"), null);
+    assert.deepEqual(hoursFor(result,result.hours[0],"2027-01-12","fi"),[]);
     assert.deepEqual(sessions("2027-01-19"), [{ start: 960, end: 1260 }]);
     assert.deepEqual(sessions("2027-01-26"), [{ start: 960, end: 1260 }]);
-    assert.equal(sessions("2027-02-02"), null);
+    assert.deepEqual(sessions("2027-02-02"),[{start:960,end:1260}]);
   }
 });
 
@@ -211,7 +214,7 @@ test("Finnish winter routes preserve unrelated changes and keep regular sessions
     assert.throws(() => parse(hours.through + "T22:00:00Z"));
     assert.throws(() => parse(at, (location ?? html).replace("<title>", '<meta http-equiv="refresh" content="0"><title>')));
     const result = parse();
-    const [regular, entry] = result.hours;
+    const regular=result.hours[0],entry=result.hours.at(-1);
     assert.equal(regular.facilityOnly, true);
     assert.equal(regular.kind, "swim");
     assert.equal(entry.kind, "entry");
@@ -231,7 +234,7 @@ test("Finnish winter routes preserve unrelated changes and keep regular sessions
     assert.equal(registered.ownsPrevious(section, renewal, later), true);
     if (extraHtml) assert.equal(registered.matches(facility, { ...section, sources: { hours: regular.source } }), false);
     const changed = structuredClone(section);
-    changed.hours[0].week.flat()[0].end -= 60;
+    changed.hours.find(h=>h.week.flat().some(t=>t)).week.flat().find(t=>t).end -= 60;
     assert.equal(registered.ownsPrevious(changed, renewal, later), false);
     section.exceptions.push({ from: "2027-01-07", to: "2027-01-07", intervals: [] });
     assert.equal(registered.ownsPrevious(section, renewal, later), false);
@@ -249,7 +252,7 @@ test("Jätkänkämpän keeps the catalogue filter route without shortening the F
   assert.equal(route.matches({ ...facility, operator: "Another hotel" }, section), false);
   assert.equal(section.hours[0].validTo, "2027-02-28");
   const replacement = fixture(item).parse(at);
-  assert.equal(replacement.hours[0].validTo, "2027-01-31");
+  assert.equal(replacement.hours[1].validTo, "2027-02-28");
   assert.equal(route.ownsPrevious(section, replacement, new Date(at)), false);
   const edited = structuredClone(section);
   edited.hours[0].week[1][0].end -= 60;

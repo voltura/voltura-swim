@@ -28,8 +28,10 @@ function current(item, checkedAt) {
 
 function matches(item, section) {
   return section?.id === item.section && section.name === item.name &&
-    section.website === item.website && (section.address ?? null) === item.address &&
-    section.environment === item.environment && Boolean(section.reservationOnly) === Boolean(item.reservationOnly);
+    section.website === item.website && section.environment === item.environment &&
+    [item, ...(item.alternateIdentity ? [item.alternateIdentity] : [])].some(identity =>
+      (section.address ?? null) === identity.address &&
+      Boolean(section.reservationOnly) === Boolean(identity.reservationOnly));
 }
 
 // The old edition may have been a PDF, a price poster or a superseded

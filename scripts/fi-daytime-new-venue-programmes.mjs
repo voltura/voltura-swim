@@ -1,3 +1,4 @@
+import {tyyskaPool} from "./fi-tyyska-public-programme.mjs";
 import {stansvikCurrentPool} from "./fi-stansvik-public-programme.mjs";
 import {saunaHours,saunaDocument,saunaTimetableKey} from "./fi-sauna-hours.mjs";
 import {hoursEntry,dateIn} from "./finnish-pool-hours-shared.mjs";
@@ -83,7 +84,29 @@ const vasatokka={
   ],
   normal:["2027-03-28"],changes:{"2027-02-14":"-"},
 };
+export const stalloren={
+  id:"fi-stallorenin-avantouintipaikka-raasepori",name:"Stallörenin avantouintipaikka",code:"710",environment:"mixed",
+  operator:"Raaseporin kaupunki",address:"Rantapuistikko, 10600 Tammisaari",point:[59.976865087013685,23.429335401313303],
+  facts:"https://api.lipas.fi/v2/sports-sites/513284",
+  url:"https://www.raseborg.fi/fi/liikunta-ja-ulkoilu/talviuinti/",
+  proof:"50086e6dc6ec5711ad880e04dfb4c20489cdee592f50e9d4aa24aac7e9e64299",
+  prior:emptyKey,through:"2027-05-31",
+  sessions:[
+    {label:"Talviuinti ja sauna (rannekkeella)",times:"- 14-21 - - 14-21 - -",end:"2027-04-30",waterOpen:true,
+      notes:["Talviuintikausi 1.10.–30.4. Sauna lämpimänä tiistaisin ja perjantaisin. Osta henkilökohtainen talviuintiranneke Tammisaaren uimahallista; yksi käynti oikeuttaa 2 tunnin oleskeluun."]},
+    {label:"Talviuintirannekkeella pukutilat ja WC",times:"5-22 5-22 5-22 5-22 5-22 5-22 5-22",
+      notes:["Ranneke ohjelmoitu päivittäiseen tiloihin pääsyyn klo 5–22. Kylmän pukuhuoneen ja WC:n tuote 1.9.–31.5.; sauna & suihku -talvikausi 1.10.–30.4. Ei vahvistettua veden aukioloaikaa."]},
+  ],
+  normal:["2026-12-31","2027-01-01","2027-01-06","2027-03-26","2027-03-27","2027-03-28","2027-03-29","2027-04-30","2027-05-01","2027-05-06","2027-05-16"],
+  sessionChanges:{"2027-01-01":{"Talviuinti ja sauna (rannekkeella)":"?"},
+    "2027-03-26":{"Talviuinti ja sauna (rannekkeella)":"?"},
+    "2027-04-30":{"Talviuinti ja sauna (rannekkeella)":"?"}},
+};
+const stallorenBase=saunaHours(stalloren);
+const stallorenProgramme={...stallorenBase,matches(f,s){return stallorenBase.matches(f,s)&&f.operator===stalloren.operator&&s.address===stalloren.address&&
+  s.sources?.facts?.url===stalloren.facts&&s.location?.length===2&&s.location.every((n,i)=>Number.isFinite(n)&&Math.abs(n-stalloren.point[i])<0.000001);}};
 export const newVenueProgrammes=[
+  tyyskaPool(), stallorenProgramme,
   saunaHours(vasatokka),
   stansvikCurrentPool(),
   saunaHours(zoolandia),

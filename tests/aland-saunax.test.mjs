@@ -1,0 +1,33 @@
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import test from "node:test";
+import {validateMarketCatalogue} from "../scripts/market-catalogue.mjs";
+import {refreshNordicCatalogue} from "../scripts/prepare-nordic-catalogue.mjs";
+import {missingVenuePhotos} from "../scripts/check-new-venue-photos.mjs";
+import {nordicReviewedArticles,applyNordicReviewedArticle} from "../scripts/nordic-reviewed-articles.mjs";
+import {amenityPages,applyAmenityPage} from "../scripts/nordic-amenity-pages.mjs";
+import {fetchNordicSource} from "../scripts/nordic-source-resilience.mjs";
+const seed=JSON.parse(await readFile(new URL("../public/pilots/ax/catalog.v1.json",import.meta.url),"utf8"));
+const id="ax-saunax",f=seed.facilities.find(x=>x.id===id),s=f.sections[0],now="2026-12-31T11:37:15Z";
+const prior=structuredClone(seed);prior.facilities=prior.facilities.filter(f=>f.id!==id);
+const pageFor=f=>nordicReviewedArticles("ax",f,now,true).find(p=>p.keys.includes("admission"));
+test("Saunax is a private-hire sauna rather than walk-in, separate from the harbour sauna",async()=>{
+ assert.equal(seed.facilities.length,11);validateMarketCatalogue("ax",seed,true);
+ assert.deepEqual(missingVenuePhotos(prior.facilities,seed.facilities,{}),[]);
+ assert.deepEqual(s.location,[60.1030998,19.9455572]);assert.equal(s.reservationOnly,true);assert.equal(s.nonPublicAccess,"privateHire");
+ assert.deepEqual(s.hours,[]);assert.deepEqual(s.pools,[]);assert.equal(s.amenities.hotTub.available,null);
+ assert.ok(amenityPages("ax",f).length);assert.ok(pageFor(f));
+ const wrong=structuredClone(f);wrong.sections[0].address="Other berth";assert.equal(pageFor(wrong),undefined);assert.deepEqual(amenityPages("ax",wrong),[]);
+ const replay=d=>refreshNordicCatalogue(d,{reviewedSeed:seed,now:new Date(now),canStartSource:()=>false,report:()=>{}});
+ const first=await replay(prior),second=await replay(first);
+ assert.equal(first.facilities.length,11);assert.deepEqual(first.facilities.map(x=>x.id),second.facilities.map(x=>x.id));
+ assert.deepEqual(first.facilities.find(x=>x.id===id).sections[0].admission,s.admission);
+});
+test("Live operator proofs refresh the sauna, lounge and dock-only rent without opening public swim",{skip:process.env.AX_SAUNAX_LIVE!=="1"},async()=>{
+ const p=pageFor(f),copy=structuredClone(s);
+ applyNordicReviewedArticle(p,copy,await fetchNordicSource(p.url),now);
+ assert.deepEqual(copy.admission[0].prices,s.admission[0].prices);assert.equal(copy.admission[0].checkedAt,now);
+ for(const a of amenityPages("ax",f))applyAmenityPage({...a,verifyProof:true},copy,await fetchNordicSource(a.url),now);
+ assert.equal(copy.amenities.sauna.available,true);assert.equal(copy.amenities.relaxArea.available,true);
+ assert.deepEqual(copy.hours,[]);assert.deepEqual(copy.pools,[]);
+});

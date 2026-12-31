@@ -14,7 +14,7 @@ prior.facilities=prior.facilities.filter(f=>!additions.includes(f.id));
 const get=(d,id)=>d.facilities.find(f=>f.id===id);
 const pageFor=f=>nordicReviewedArticles("is",f,now,true).find(p=>p.keys.includes("admission"));
 test("Two exact new public bookable spa/sauna venues pass launch inventory, schema and attributed cover requirements",()=>{
-  assert.equal(seed.facilities.length,166);
+  assert.equal(seed.facilities.length,167);
   validateMarketCatalogue("is",seed,true);
   assert.deepEqual(missingVenuePhotos(prior.facilities,seed.facilities,{}),[]);
   for(const id of additions){
@@ -37,7 +37,7 @@ test("Two exact new public bookable spa/sauna venues pass launch inventory, sche
 test("Both new venues are added to a prior snapshot without duplicating identity or fabricating hours",async()=>{
   const refresh=d=>refreshNordicCatalogue(d,{reviewedSeed:seed,now:new Date(now),canStartSource:()=>false,report:()=>{}});
   const first=await refresh(prior),second=await refresh(first);
-  assert.equal(first.facilities.length,166);
+  assert.equal(first.facilities.length,167);
   assert.deepEqual(first.facilities.map(f=>f.id),second.facilities.map(f=>f.id));
   for(const id of additions){
     const a=get(first,id).sections[0],b=get(seed,id).sections[0];

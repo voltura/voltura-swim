@@ -1,5 +1,9 @@
+import { kastrupHarbourSaunaArticle, kastrupHarbourSaunaUrl } from "./kastrup-harbour-sauna-source.mjs";
+import { kjellerupMultikortArticle, kjellerupEnrolmentUrl } from "./kjellerup-multikort-source.mjs";
+import { sportsparkArticle, sportsparkUrl } from "./sportspark-article.mjs";
 import { kopavogurTicketUrl, kopavogurTicketFingerprint } from "./kopavogur-ticket-source.mjs";
 import { laugarasAdmissionFaq, laugarasFaq, laugarasFaqFingerprint } from "./laugaras-faq.mjs";
+import { isBjorkebadetArticle,bjorkebadetArticleFingerprint } from "./norwegian-bjorkebadet-article.mjs";
 import { load } from "cheerio";
 import { nesoddenEventUrl, nesoddenEventDocument } from "./norwegian-nesodden-event.mjs";
 import { isReviewedDanishFederationPopup } from "./danish-federation-pool-reviews.mjs";
@@ -145,6 +149,10 @@ function dgiVejleSwimTariffArticle(html,url) {
 }
 
 export function reviewedArticleFingerprint(html, url) {
+  if (url === kastrupHarbourSaunaUrl) return kastrupHarbourSaunaArticle(html, url);
+  if (url === kjellerupEnrolmentUrl) return kjellerupMultikortArticle(html, url);
+  if (url === sportsparkUrl) return sportsparkArticle(html, url);
+  if (isBjorkebadetArticle(url)) return bjorkebadetArticleFingerprint(html,url);
   if(url===dgiVejleSwimTariff)return dgiVejleSwimTariffArticle(html,url);
   if (url === egtvedPrice) return egtvedPriceArticle(html,url);
   if (url === vestamagerArticle) return vestamagerPublicArticle(html,url);

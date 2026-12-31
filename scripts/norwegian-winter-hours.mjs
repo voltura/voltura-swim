@@ -73,7 +73,33 @@ function owns(spec, section, now) {
 // These municipalities publish timetables inside expandable FAQ panels.
 // Only include the selected paired headings, never arbitrary hidden markup.
 // The digest covers labels, ordering and content after expanding them.
-export function norwegianScheduleDocument(html, spec) {
+export function norwegianScheduleDocument(html, spec, today) {
+  if (spec.voss) {
+    // The operator's rolling exception table removes dates after they pass.
+    // Normalize only this exact table; unknown or changed public closures
+    // must still trigger a fresh review rather than inherit ordinary hours.
+    const $=load(html), tables=$("table");
+    const table=tables.filter((_,n)=>$(n).find("th").first().text().trim()==="Avvikende opningstider");
+    const body=table.children("tbody"), seen=new Set();
+    const known=new Map([["Torsdag - 31.12.26Nyttårsafta",eve],["Fredag - 01.01.271 Januar",newYear]]);
+    const reject=()=>{throw Error("Vossabadet rolling holiday table needs review");};
+    if (tables.length!==2||table.length!==1||body.length!==1||!today||today<eve||today>through||
+      table.closest("[hidden],[inert],[aria-hidden=true i]").length||table.find("[hidden],[inert],[aria-hidden=true i]").length||
+      [...table.parents().toArray(),...table.find("[style]").toArray(),table[0]].some(n=>/(?:display\s*:\s*none|visibility\s*:\s*hidden)/iu.test($(n).attr("style")??"")))reject();
+    const rows=body.children("tr");
+    if (rows.length!==body.children().length||rows.length===0)reject();
+    for (const n of rows.toArray()) {
+      const cells=$(n).children("td"), content=cells.map((_,c)=>$(c).text().replace(/\s+/gu," ").trim()).get();
+      if (cells.length!==$(n).children().length)reject();
+      if (rows.length===1&&content.length===1&&content[0]==="Me har for tida ingen avvikande opningstider"&&today>newYear)continue;
+      const date=known.get(content[0]);
+      if (content.length!==2||content[1]!=="closed"||!date||seen.has(date))reject();
+      seen.add(date);
+    }
+    for (const date of known.values())if(date>=today&&!seen.has(date))reject();
+    body.empty();
+    return winterDocument($.html());
+  }
   if (spec.url === nesoddenEventUrl) return winterDocument(nesoddenEventDocument(html));
   if (!spec.panels && !spec.skien) return winterDocument(html);
   const $ = load(html);
@@ -131,7 +157,7 @@ export function winterNorwegianPool(spec, now) {
       const today = oslo.format(new Date(source.checkedAt));
       const edition = spec.latest && today >= spec.latest.from ? spec.latest : spec;
       if (key !== id || source.url !== url || today < from || today > (spec.through ?? through) ||
-        ![edition === spec ? proof : edition.proof, edition.alternate].includes(norwegianScheduleDocument(html, spec).digest) ||
+        ![edition === spec ? proof : edition.proof, edition.alternate].includes(norwegianScheduleDocument(html, spec, today).digest) ||
         extraUrl && (!extraHtml || (spec.extraPlain ? winterDocument(extraHtml) : norwegianScheduleDocument(extraHtml, spec)).digest !== extraProof)) {
         throw Error(id + " winter opening hours or published notices need review");
       }
@@ -794,7 +820,74 @@ const moheia = () => ({
   changes:[special(from,"11-15:15"),closed(eve,newYear),period(saturday,sunday,"11-15:15")],
   notes:["Publiserte badetider slutter 45 minutter før anleggets ordinære stengetid. Fredagens morgenbad er oppgitt kl. 06–08; alle må være ute av anlegget kl. 08.20.", "Mandag etter kl. 19 er badet kun for kvinner fra 16 år. Babytimen er egen bading med foreldre uten instruktør. Siste billettsalg er ikke oppgitt. Sjekk billettkalenderen for egne reservasjoner av varme-/terapibassenget."],
 });
+const vossabadet = () => ({
+  swim:week("6:30-20","7:30-20","6:30-20","7:30-20","7:30-20","11-17","11-17"),
+  changes:[special(from,null),newYearBreak()],
+  notes:["Vossabadet oppgir at alle må ut av bassenget 30 minutter før hallens stengetid. Badet har minst to baner for publikum ifølge operatøren. Siste billettsalg er ikke oppgitt."],
+});
+const smolaPool = () => ({
+  swim:week("","","18-19+19-20+20-21|Kun damer","","","","16-17+17-18+18-19|Kun herrer"),
+  changes:[closed(from,"2027-01-05")],
+  notes:["Offentlig bading i Vestsmøla samfunnshus. Kommunen oppgir egne badetimer med pris per time og egne tider for damer onsdag og herrer søndag. Første åpningsdag etter jul er 6. januar 2027. Badet er stengt i skoleferiene."],
+});
+const melhusSchoolCalendar="https://www.melhus.kommune.no/tjenester/barn-og-opplaering/skole/skoleruta-planleggingsdager-for-sfo-og-barnehager";
+const melhusPoolHolidays=()=>[closed(from,"2027-01-04"),closed("2027-02-22","2027-02-26"),closed("2027-03-22","2027-03-29")];
+const melhusPoolNotes=["Badetiden er én time per person inkludert garderobe, dusj og badstue; man må opp av vannet 15 minutter før puljen avsluttes. Tidene er publiserte programvinduer, ikke garantert tid i vannet."];
+const eidMelhus = () => ({
+  swim:week("17-17:45|Småbarnsparti+18-18:45|Småbarnsparti+19-19:45|Helsebad",
+    "17-17:45+18-18:45+19-19:45|Ikke adgang for barn","17-17:45+18-18:45+19-19:45|Ikke adgang for barn","","","",""),
+  entry:week(null,null,null,null,null,null,null),changes:melhusPoolHolidays(),notes:melhusPoolNotes,
+});
+const lundamoMelhus = () => ({
+  swim:week("16-18:15|Småbarnsparti+18:30-19:45|Vanntrim, over 16 år",
+    "16-16:45+17-17:45+18-18:45|Damebading, over 16 år+18:45-19:45|Damebading, over 16 år",
+    "16-16:45+17-17:45+18-18:45+18:45-19:45|Over 16 år","16-16:45+17-17:45+18-18:45+18:45-19:45|Over 16 år","","",""),
+  entry:week(null,null,null,null,null,null,null),changes:melhusPoolHolidays(),notes:[...melhusPoolNotes,"Mandag er det lengre programvinduer for småbarnsparti og vanntrim; samme oppgitte individuelle badetid gjelder."],
+});
+const rorosHotel = () => ({
+  swim:week("7-21","7-21","7-21","7-21","7-22","7-22","7-21"),
+  entry:week(null,null,null,null,null,null,null),
+  changes:[period(from,newYear,null)],
+  notes:["Publiserte tider for det innendørs badeanlegget, som er åpent for dagsgjester når hotellet er åpent. Avvik på høytidsdager kan forekomme; presise nyttårstider og siste innslipp er ikke bekreftet. Utendørsbasseng og boblebad ute er stengt i vintersesongen."],
+});
+const snasaPool=()=>({
+  swim:week("","17:30-19+19-20:30~Svømming/trening","17:30-19+19-20:30~Svømming/trening","","17:30-19+19-20:30~Svømming/trening","11-13~Familiebading",""),
+  changes:[period(from,sunday,null)],
+  notes:["Publisert ordinært program; første pulje er for alle, siste pulje tirsdag, onsdag og fredag for alle som vil svømme eller trene. Badstua følger egne kjønnsdelte tider. Nyttårsperiodens særskilte tider og siste innslipp er ikke bekreftet."],
+});
 export const norwegianFirstProgrammes = [
+  { id:"no-snasa-svommebasseng",code:"5041",name:"Snåsa svømmebasseng",operator:"Snåsa kommune",
+    address:"Ella Holm Bulls veg 4, 7760 Snåsa",location:[64.24747006035898,12.363970307569339],
+    url:"https://www.snasa.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng/",
+    proof:"223a43f6dfcd6849f11fddf95dc0a7e38e8637f74e3996d83eb39f64bd405192",
+    label:"Publikumsbading",schedule:snasaPool },
+  { id:"no-roros-hotell-badeanlegg",code:"5025",name:"Røros Hotell badeanlegg",operator:"Røros Hotell AS",
+    address:"An-Magritt-veien 120, 7374 Røros",location:[62.57941248944916,11.37920357854649],
+    url:"https://www.roroshotellene.no/roroshotell/basseng",
+    proof:"acf998998f735d788f437f2fcb0115e5828d78275d37c9157d070e0cc5d04e5e",
+    label:"Innendørs badeanlegg",schedule:rorosHotel },
+  { id:"no-eid-melhus-svommehall",code:"5028",name:"Eid svømmehall",operator:"Melhus kommune",
+    address:"Hølondvegen 1920, 7212 Korsvegen",location:[63.169601713639324,10.113280230587494],
+    url:"https://www.melhus.kommune.no/tjenester/kultur-og-fritidsaktiviteter/haller-og-samfunnshus/svommehaller/eid-svommehall",
+    proof:"4a8bf6d1cb98d06d3c9e67be22cee9d689630a3d168aee25fe0fd9536bfc1ed8",
+    extraUrl:melhusSchoolCalendar,extraProof:"65d2767a84afc6a1dc23972695b8136d6e64e9c2d9ab1679f5e8d61985914a50",
+    through:"2027-04-30",label:"Publikumsbad – publisert program",schedule:eidMelhus },
+  { id:"no-lundamo-svommehall",code:"5028",name:"Lundamo svømmehall",operator:"Melhus kommune",
+    address:"Horghallvegen 10, 7232 Lundamo",location:[63.15079342854047,10.284798384723679],
+    url:"https://www.melhus.kommune.no/tjenester/kultur-og-fritidsaktiviteter/haller-og-samfunnshus/svommehaller/lundamo-svommehall",
+    proof:"0ed21a071bc47da6ab8c6a543299c06ea274b8a3808da0fcf6f84d41778804d8",
+    extraUrl:melhusSchoolCalendar,extraProof:"65d2767a84afc6a1dc23972695b8136d6e64e9c2d9ab1679f5e8d61985914a50",
+    through:"2027-04-30",label:"Publikumsbad – publisert program",schedule:lundamoMelhus },
+  { id:"no-smola-svommehall",code:"1573",name:"Smøla svømmehall",operator:"Smøla kommune",
+    address:"Vestsideveien 2565, 6570 Smøla",location:[63.422799503174346,7.850165917030097],
+    url:"https://www.smola.kommune.no/tjenester/kultur-natur-og-fritid/idrett/idrettsanlegg/svommehallen-informasjon-og-apningstider/",
+    proof:"224c3ad23bfe8f534ca714dd52dbf7fd5aebc940150b3a283c30de383f509fbc",waterHours:true,
+    label:"Publikumssvømming",schedule:smolaPool },
+  { id:"no-vossabadet",code:"4621",name:"Vossabadet",operator:"Vossabadet og Voss Idrettshall KF",
+    address:"Idrottsvegen 14, 5700 Voss",location:[60.62605006718972,6.423933167009729],website:"https://vossabadet.no/",
+    url:"https://vossabadet.no/opningstider/",voss:true,proof:"ce66e7ec43e074a6ae2152d526598ccb2695a4b62cac3e5886044dfb691357e8",
+    extraUrl:"https://vossabadet.no/sporsmal-og-svar/",extraProof:"b334bb94e65976d931b9451ac47862e8477ffda162cf31626af8b9de0b88688d",extraPlain:true,
+    waterHours:true,label:"Publikumsbading",schedule:vossabadet },
   { id:"no-moheia-bad",code:"1833",name:"Moheia bad",operator:"Rana kommune",
     address:"Øvre Idrettsvei 4, Mo i Rana",location:[66.31135851869513,14.152802056768525],
     url:"https://www.rana.kommune.no/vare-tjenester/kultur-park-og-fritid/moheia-bad-og-fritidspark/moheia-bad/",

@@ -157271,6 +157271,446 @@
      ]
     }
    ]
+  },
+  {
+   "id":"fi-stallorenin-avantouintipaikka-raasepori",
+   "name":"Stallörenin avantouintipaikka",
+   "municipality":"Raasepori",
+   "municipalityCode":"710",
+   "operator":"Raaseporin kaupunki",
+   "directory":"https://api.lipas.fi/v2/sports-sites/513284",
+   "sections":[
+    {
+     "id":"fi-stallorenin-avantouintipaikka-raasepori",
+     "name":"Stallörenin avantouintipaikka",
+     "website":"https://www.raseborg.fi/fi/liikunta-ja-ulkoilu/talviuinti/",
+     "environment":"mixed",
+     "address":"Rantapuistikko, 10600 Tammisaari",
+     "location":[
+      59.976865087013685,
+      23.429335401313303
+     ],
+     "hours":[
+      {
+       "kind":"swim",
+       "label":"Talviuinti ja sauna (rannekkeella)",
+       "week":[
+        [],
+        [
+         {
+          "start":840,
+          "end":1260
+         }
+        ],
+        [],
+        [],
+        [
+         {
+          "start":840,
+          "end":1260
+         }
+        ],
+        [],
+        []
+       ],
+       "validFrom":"2026-12-30",
+       "validTo":"2027-04-30",
+       "notes":[
+        "Talviuintikausi 1.10.–30.4. Sauna lämpimänä tiistaisin ja perjantaisin. Osta henkilökohtainen talviuintiranneke Tammisaaren uimahallista; yksi käynti oikeuttaa 2 tunnin oleskeluun."
+       ],
+       "source":{
+        "url":"https://www.raseborg.fi/fi/liikunta-ja-ulkoilu/talviuinti/",
+        "checkedAt":"2026-12-31T11:05:08.474Z"
+       }
+      },
+      {
+       "kind":"swim",
+       "label":"Talviuintirannekkeella pukutilat ja WC",
+       "facilityOnly":true,
+       "week":[
+        [
+         {
+          "start":300,
+          "end":1320
+         }
+        ],
+        [
+         {
+          "start":300,
+          "end":1320
+         }
+        ],
+        [
+         {
+          "start":300,
+          "end":1320
+         }
+        ],
+        [
+         {
+          "start":300,
+          "end":1320
+         }
+        ],
+        [
+         {
+          "start":300,
+          "end":1320
+         }
+        ],
+        [
+         {
+          "start":300,
+          "end":1320
+         }
+        ],
+        [
+         {
+          "start":300,
+          "end":1320
+         }
+        ]
+       ],
+       "validFrom":"2026-12-30",
+       "validTo":"2027-05-31",
+       "notes":[
+        "Ranneke ohjelmoitu päivittäiseen tiloihin pääsyyn klo 5–22. Kylmän pukuhuoneen ja WC:n tuote 1.9.–31.5.; sauna & suihku -talvikausi 1.10.–30.4. Ei vahvistettua veden aukioloaikaa."
+       ],
+       "source":{
+        "url":"https://www.raseborg.fi/fi/liikunta-ja-ulkoilu/talviuinti/",
+        "checkedAt":"2026-12-31T11:05:08.474Z"
+       }
+      },
+      {
+       "kind":"entry",
+       "label":"Viimeistä sisäänpääsyä ei ole vahvistettu",
+       "week":[
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "validFrom":"2026-12-30",
+       "validTo":"2027-05-31",
+       "notes":[],
+       "source":{
+        "url":"https://www.raseborg.fi/fi/liikunta-ja-ulkoilu/talviuinti/",
+        "checkedAt":"2026-12-31T11:05:08.474Z"
+       }
+      }
+     ],
+     "exceptions":[
+      {
+       "from":"2027-01-01",
+       "to":"2027-01-01",
+       "kind":"swim",
+       "label":"Talviuinti ja sauna (rannekkeella)",
+       "unconfirmed":true
+      },
+      {
+       "from":"2027-03-26",
+       "to":"2027-03-26",
+       "kind":"swim",
+       "label":"Talviuinti ja sauna (rannekkeella)",
+       "unconfirmed":true
+      },
+      {
+       "from":"2027-04-30",
+       "to":"2027-04-30",
+       "kind":"swim",
+       "label":"Talviuinti ja sauna (rannekkeella)",
+       "unconfirmed":true
+      }
+     ],
+     "holidays":[],
+     "notices":[],
+     "pools":[],
+     "amenities":{
+      "sauna":{
+       "available":true,
+       "source":{
+        "url":"https://api.lipas.fi/v2/sports-sites/513284",
+        "checkedAt":"2026-12-31T11:05:08.474Z"
+       }
+      },
+      "hotTub":{
+       "available":null
+      },
+      "gym":{
+       "available":null
+      },
+      "classes":{
+       "available":null
+      },
+      "babysim":{
+       "available":null
+      },
+      "divingTower":{
+       "available":null
+      },
+      "cafe":{
+       "available":null
+      },
+      "accessible":{
+       "available":true,
+       "source":{
+        "url":"https://www.raseborg.fi/fi/liikunta-ja-ulkoilu/talviuinti/",
+        "checkedAt":"2026-12-31T11:05:08.474Z"
+       },
+       "note":"Esteetön unisex-pukuhuone, lämmitetty, WC ja suihku; oma hinnoiteltu tuote. Ei vahvistettua esteetöntä pääsyä veteen."
+      },
+      "relaxArea":{
+       "available":null
+      }
+     },
+     "schedules":[],
+     "booking":[],
+     "sources":{
+      "hours":{
+       "url":"https://www.raseborg.fi/fi/liikunta-ja-ulkoilu/talviuinti/",
+       "checkedAt":"2026-12-31T11:05:08.474Z"
+      },
+      "facts":{
+       "url":"https://api.lipas.fi/v2/sports-sites/513284",
+       "checkedAt":"2026-12-31T11:05:08.474Z"
+      },
+      "visit":{
+       "url":"https://www.raseborg.fi/fi/liikunta-ja-ulkoilu/talviuinti/",
+       "checkedAt":"2026-12-31T11:05:08.474Z"
+      }
+     },
+     "visit":{
+      "notes":[
+       "Ranneke ostetaan Tammisaaren uimahallin kassalta; henkilökohtainen, 2 h käyttö per käynti. Sijainti Stallörenin uimala, ei Tammisaaren uimahalli.",
+       "Lämmitetty esteetön unisex-pukutila, WC ja suihku erillisellä tuotteella. Kesäkauden esteettömyystuote vain henkilöille joilla on erityisiä esteettömyystarpeita."
+      ],
+      "links":[
+       {
+        "title":"Talviuinti, rannekkeet ja hinnasto",
+        "url":"https://www.raseborg.fi/fi/liikunta-ja-ulkoilu/talviuinti/"
+       }
+      ]
+     },
+     "admission":[
+      {
+       "title":"Talviuinti, sauna ja suihku",
+       "scope":"1.10.–30.4. sekä kertakäynnit",
+       "prices":[
+        "Kertakäynti 4 €, alennettu 3 €",
+        "10 kertaa 20 €, alennettu 15 €",
+        "Talvikausi 90 €, alennettu 65 €"
+       ],
+       "terms":[
+        "Henkilökohtaisen rannekkeen ensimmäinen ostohinta 6 €. Yksi käynti 2 h. Alennus: työttömät, opiskelijat, varusmiehet, eläkeläiset ja sotaveteraanit."
+       ],
+       "url":"https://www.raseborg.fi/fi/liikunta-ja-ulkoilu/talviuinti/",
+       "checkedAt":"2026-12-31T11:05:08.474Z"
+      },
+      {
+       "title":"Kylmä pukuhuone + WC",
+       "scope":"1.9.–31.5.",
+       "prices":[
+        "Kausi 20 €, alennettu 15 €"
+       ],
+       "terms":[
+        "Henkilökohtaisen rannekkeen ensimmäinen ostohinta 6 €."
+       ],
+       "url":"https://www.raseborg.fi/fi/liikunta-ja-ulkoilu/talviuinti/",
+       "checkedAt":"2026-12-31T11:05:08.474Z"
+      },
+      {
+       "title":"Esteetön lämmitetty unisex-pukuhuone, WC ja suihku",
+       "scope":"Talvikausi 1.10.–30.4. / kesäkausi 1.5.–30.9.",
+       "prices":[
+        "Talvikausi 70 €, alennettu 51 €",
+        "Kesäkausi 10 €, alennettu 8 €"
+       ],
+       "terms":[
+        "Kesäkauden tuote vain henkilöille joilla on erityisiä esteettömyystarpeita. Henkilökohtaisen rannekkeen ensimmäinen ostohinta 6 €."
+       ],
+       "url":"https://www.raseborg.fi/fi/liikunta-ja-ulkoilu/talviuinti/",
+       "checkedAt":"2026-12-31T11:05:08.474Z"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id":"fi-varkauden-avantouintipaikka",
+   "name":"Varkauden avantouintipaikka",
+   "municipality":"Varkaus",
+   "municipalityCode":"915",
+   "operator":"Varkauden Latu ry",
+   "directory":"https://api.lipas.fi/v2/sports-sites/518385",
+   "sections":[
+    {
+     "id":"fi-varkauden-avantouintipaikka",
+     "name":"Varkauden avantouintipaikka",
+     "website":"https://varkaus.fi/fi/sivu/lajiliikunta",
+     "environment":"outdoor",
+     "address":"Wredenkatu, 78250 Varkaus",
+     "location":[
+      62.3103674718902,
+      27.8892720759902
+     ],
+     "hours":[
+      {
+       "kind":"swim",
+       "label":"Talviuinti (kausimaksu)",
+       "week":[
+        [
+         {
+          "start":0,
+          "end":1440
+         }
+        ],
+        [
+         {
+          "start":0,
+          "end":1440
+         }
+        ],
+        [
+         {
+          "start":0,
+          "end":1440
+         }
+        ],
+        [
+         {
+          "start":0,
+          "end":1440
+         }
+        ],
+        [
+         {
+          "start":0,
+          "end":1440
+         }
+        ],
+        [
+         {
+          "start":0,
+          "end":1440
+         }
+        ],
+        [
+         {
+          "start":0,
+          "end":1440
+         }
+        ]
+       ],
+       "validFrom":"2026-12-30",
+       "validTo":"2027-01-31",
+       "notes":[
+        "Kunta ilmoittaa talviuintipaikan olevan avoinna koko vuorokauden. Varkauden Latu ry hoitaa talviuintipaikan ja luovuttaa pukukopin avaimen; kausimaksu myös yhdistykseen kuulumattomille. Pukukopin aukioloaikaa ei ole erikseen vahvistettu.",
+        "16.11.2026 tiedotteen mukaan viereinen erillinen saunatyömaa rajoittaa kulkua. Pysäköinti Navitaksen P-alueella, kulje rantareittiä ja noudata työmaan opasteita. Tarkista ajankohtainen väylä, avanto ja laiturin kunto ennen uintia; uuden pumpun asennusta ei ole vahvistettu. Yhdistyksen pukukoppiin ei kuulu kaupallinen sauna."
+       ],
+       "source":{
+        "url":"https://varkaus.fi/fi/sivu/lajiliikunta",
+        "checkedAt":"2026-12-31T11:25:46.610Z"
+       }
+      },
+      {
+       "kind":"entry",
+       "label":"Viimeistä sisäänpääsyä ei ole vahvistettu",
+       "week":[
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "validFrom":"2026-12-30",
+       "validTo":"2027-01-31",
+       "notes":[],
+       "source":{
+        "url":"https://varkaus.fi/fi/sivu/lajiliikunta",
+        "checkedAt":"2026-12-31T11:25:46.610Z"
+       }
+      }
+     ],
+     "exceptions":[],
+     "holidays":[],
+     "notices":[],
+     "pools":[],
+     "amenities":{
+      "sauna":{
+       "available":false,
+       "source":{
+        "url":"https://varkaudenlatu.fi/",
+        "checkedAt":"2026-12-31T11:25:46.610Z"
+       },
+       "note":"Varkauden Ladun talviuintipaikka ja pukukoppi, ei viereinen erillinen kaupallinen sauna."
+      },
+      "hotTub":{
+       "available":null
+      },
+      "gym":{
+       "available":null
+      },
+      "classes":{
+       "available":null
+      }
+     },
+     "schedules":[],
+     "booking":[],
+     "sources":{
+      "hours":{
+       "url":"https://varkaus.fi/fi/sivu/lajiliikunta",
+       "checkedAt":"2026-12-31T11:25:46.610Z"
+      },
+      "hoursSupplement":{
+       "url":"https://varkaudenlatu.fi/",
+       "checkedAt":"2026-12-31T11:25:46.610Z"
+      },
+      "facts":{
+       "url":"https://api.lipas.fi/v2/sports-sites/518385",
+       "checkedAt":"2026-12-31T11:25:46.610Z"
+      },
+      "visit":{
+       "url":"https://varkaus.fi/fi/sivu/lajiliikunta",
+       "checkedAt":"2026-12-31T11:25:46.610Z"
+      }
+     },
+     "visit":{
+      "notes":[
+       "Varkauden Ladun ylläpitämä talviuintipaikka Tyyskässä uimahalli Ilopisaran takana. Kausimaksu jäsenille ja muille, avain pukukoppiin Varkauden Ladulta.",
+       "16.11.2026 yhdistyksen tiedotteen mukaan viereinen saunatyömaa rajoittaa kulkua; pysäköinti Navitaksen alueella, kulje rantareittiä ja noudata työmaan ohjeita."
+      ],
+      "links":[
+       {
+        "title":"Talviuinti ja hinnasto",
+        "url":"https://varkaus.fi/fi/sivu/lajiliikunta"
+       },
+       {
+        "title":"Varkauden Latu – ajankohtaista",
+        "url":"https://varkaudenlatu.fi/"
+       }
+      ]
+     },
+     "admission":[
+      {
+       "title":"Talviuintikausi",
+       "prices":[
+        "Jäsen 50 €/kausi",
+        "Ei jäsen 80 €/kausi"
+       ],
+       "terms":[
+        "Pukukopin avaimen pantti 20 €, palautetaan avaimen palautuksen yhteydessä. Avaimen luovutus Varkauden Ladulta."
+       ],
+       "url":"https://varkaus.fi/fi/sivu/lajiliikunta",
+       "checkedAt":"2026-12-31T11:25:46.610Z"
+      }
+     ]
+    }
+   ]
   }
  ],
  "coverage":[
@@ -159057,7 +159497,8 @@
    "status":"in review",
    "reviewedAt":"2026-12-07",
    "sources":[
-    "https://api.lipas.fi/v1/sports-places/505787"
+    "https://api.lipas.fi/v1/sports-places/505787",
+    "https://api.lipas.fi/v2/sports-sites/513284"
    ]
   },
   {

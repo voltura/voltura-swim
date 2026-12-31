@@ -1000,17 +1000,19 @@ test("Norwegian first programmes start from exact blank venues and keep unverifi
   for (const { id } of norwegianFirstProgrammes) {
     // The municipal Friskus event has a dedicated structural fixture in
     // norway-dec31-nesodden-venue.test.mjs. A generic article must fail;
-    // still require exact blank-record route registration here.
-    if (id === "no-nesodden-folkebad") {
+    // still require exact blank-record route registration here. Voss uses its own
+    // two-table rolling holiday fixture in norway-dec31-vossabadet-venue.test.mjs.
+    if (id === "no-nesodden-folkebad" || id === "no-vossabadet") {
       const spec = norwegianFirstProgrammes.find(row => row.id === id);
-      const section = { id, name: spec.name, website: spec.url, environment: "indoor", address: spec.address,
-        location: spec.location, hours: [], exceptions: [], holidays: [], sources: { hours: { url: spec.url, checkedAt: "" } } };
+      const section = { id, name: spec.name, website: spec.website ?? spec.url, environment: "indoor", address: spec.address,
+        location: spec.location, hours: [], exceptions: [], holidays: [], sources: { hours: { url: spec.website ?? spec.url, checkedAt: "" } } };
       const f = { id, name: spec.name, municipalityCode: spec.code, operator: spec.operator, sections: [section] };
       const route = nordicRoute("no",f,new Date(checkedAt));
       assert.equal(route.norwegian.id,id);
       const plan=[];planNordicSections(route,f,(...item)=>plan.push(item));
       assert.ok(plan.some(([key,field])=>key===id&&field==="hours"));
-      assert.throws(()=>route.norwegian.parse(winterFixture,{url:spec.url,checkedAt},id),/identity or visibility changed/u);
+      assert.throws(()=>route.norwegian.parse(winterFixture,{url:spec.url,checkedAt},id),
+        spec.voss ? /rolling holiday table needs review/u : /identity or visibility changed/u);
       continue;
     }
     const { spec, pool, result, parse, source } = norwayWinterSample(id);
@@ -1718,6 +1720,8 @@ test("Kulttuurisauna allows walk-in mornings only and changes sessions and entry
   assert.equal(when("2027-01-16",690),"open");
   assert.notEqual(when("2027-01-16",795),"open");
   assert.deepEqual(result.hours[2].week[5],[{start:540,end:840}]);
+  assert.equal(result.hours[0].facilityOnly,undefined);
+  assert.equal(result.hours[2].week[2][1].publicBookable,true);
   assert.deepEqual(result.hours[3].week[2].map(t=>[t.end,Boolean(t.restricted)]),[[540,false],[1065,true]]);
   assert.deepEqual(hoursFor(result,result.hours[0],"2026-12-30","fi"),[]);
 });
@@ -1891,6 +1895,12 @@ test("Finnish city hours retain each pool's cutoff with specific 2027 ticket des
   assert.deepEqual(get("rauman")("2027-01-08", "entry"), [{ start: 480, end: 780 }]);
   assert.deepEqual(get("rauman")("2027-01-08"), [{ start: 480, end: 810 }]);
   assert.match(yearEndFinland("rauman").result.hours[0].notes.join(" "), /nuorisodisco/u);
+  assert.equal(yearEndFinland("rauman").result.hours[0].validTo,"2027-06-27");
+  assert.deepEqual(get("rauman")("2027-03-26"),[{start:600,end:1050}]);
+  assert.deepEqual(get("rauman")("2027-03-26","entry"),[{start:600,end:1020}]);
+  assert.equal(get("rauman")("2027-03-28"),null);
+  assert.deepEqual(get("rauman")("2027-06-25"),[]);
+  assert.deepEqual(get("rauman")("2027-06-27","entry"),[]);
   assert.deepEqual(get("seinajoen")("2027-01-05"), [{ start: 390, end: 1065 }]);
   assert.deepEqual(get("seinajoen")("2027-01-05", "entry"), [{ start: 390, end: 1035 }]);
   assert.match(yearEndFinland("seinajoen").result.hours[0].notes.join(" "), /vesijuoksuun/u);

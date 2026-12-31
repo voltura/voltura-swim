@@ -1,6 +1,7 @@
 import { satamakonttoriCurrentPool } from "./fi-satamakonttori-current-hours.mjs";
 import { newVenueProgrammes } from "./fi-daytime-new-venue-programmes.mjs";
 import { saloWinterProgrammes } from "./fi-salo-winter-public.mjs";
+import { wildernessSaunaPools } from "./fi-wilderness-sauna-hours.mjs";
 import { ukkohallaSaunaPool } from "./fi-ukkohalla-current-hours.mjs";
 import { kaihuSaunaPool } from "./fi-kaihu-current-hours.mjs";
 // Wired registry — scripts/prepare-nordic-catalogue.mjs refreshes exactly
@@ -51,6 +52,10 @@ import { kaihuSaunaPool } from "./fi-kaihu-current-hours.mjs";
 // exceptions URL and the two Äänekoski halls share one cashier URL, but each
 // is a distinct catalogue facility with its own hall page, so each is
 // wired separately with its own entry and extraUrl.
+import { jukuparkCurrentPool } from "./fi-jukupark-current-programme.mjs";
+import { niskalampiCurrentPool } from "./fi-niskalampi-current-programme.mjs";
+import { koivurantaCurrentPool } from "./fi-current-public-water-hours.mjs";
+import { falkinkoskiCurrentPool } from "./fi-falkinkoski-current-hours.mjs";
 import { maskuSaunaHours } from "./fi-masku-sauna-hours.mjs";
 import { haikkoCurrentPool } from "./fi-haikko-current-hours.mjs";
 import { valkealaRantasaunaRoute } from "./valkeala-rantasauna-current.mjs";
@@ -254,7 +259,7 @@ export const finnishPools = [
   ...finnishSaunaVisitorHours,
   apparaEntryDays, arcticSaunaHours,
   ...finnishYearEndEditions.filter(row => row.first).map(finnishYearEndPool),
-  maskuSaunaHours, haikkoCurrentPool, kaihuSaunaPool(), ukkohallaSaunaPool(), satamakonttoriCurrentPool(), ...saloWinterProgrammes, ...newVenueProgrammes, ...publicSaunaHours,
+  jukuparkCurrentPool(), niskalampiCurrentPool(), koivurantaCurrentPool(), falkinkoskiCurrentPool(), maskuSaunaHours, haikkoCurrentPool, kaihuSaunaPool(), ukkohallaSaunaPool(), satamakonttoriCurrentPool(), ...wildernessSaunaPools, ...saloWinterProgrammes, ...newVenueProgrammes, ...publicSaunaHours,
   ...winterSaunaHours,
   nakkilaPool,
   skyPool,

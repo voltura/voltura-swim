@@ -648,7 +648,7 @@ register(["pool", "=17,5 m"], "17,5-metersbassängen");
 register(["pool", "=2"], "Allas 2");
 register(["pool", "=20 m"], "20 m laug");
 register(["pool", "=21 m"], "21 m bassin");
-register(["pool", "=25 m"], "25 m basseng", "25-metersbasseng", "25 m allas", "25 metrin allas", "25 m bassin", "25 meter bassin", "25m bassin", "25-meterbassin", "25-meters bassin", "25 meters bassin", "25-meter bassin", "25 m laug", "25-metersbassäng", "25-metersbassängen", "En 25-metersbassäng", "25–metersbassäng", "25-meters bassäng");
+register(["pool", "=25 m"], "25 m basseng", "25-metersbasseng", "25-meters basseng", "25 m allas", "25 metrin allas", "25 m bassin", "25 meter bassin", "25m bassin", "25-meterbassin", "25-meters bassin", "25 meters bassin", "25-meter bassin", "25 m laug", "25-metersbassäng", "25-metersbassängen", "En 25-metersbassäng", "25–metersbassäng", "25-meters bassäng");
 register(["pool", "=25 m", "=1"], "25-metersbassäng 1");
 register(["pool", "=25 m", "=2"], "25-metersbassäng 2", "Andra 25-metersbassängen");
 register(["pool", "=25 m", "=25×12.5"], "25m bassin 25x12.5");

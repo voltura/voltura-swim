@@ -467,6 +467,12 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
         && links.has(reviewed.sources.visit.url);
       if (grundarfjordurReviewed) links.delete("https://www.grundarfjordur.is/is/frettir-og-tilkynningar/sundlaug-grundarfjardar-lokud-yfir-paskana");
       const reviewedNotes = reviewed.visit.notes ?? [];
+      const hellulaugAccessReviewed = candidate.market === "is" && facility.id === "is-hellulaug" && section.id === facility.id
+        && facility.municipalityCode === "4604" && section.website === "https://www.westfjords.is/en/place/hellulaug"
+        && section.address === "Vatnsfjörður við Flókalund, 451 Patreksfjörður"
+        && reviewed.sources.visit.url === "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/sumarid-i-vesturbyggd/"
+        && reviewedNotes.includes("Ferðavefir lýsa ókeypis baði með valfrjálsu framlagi. Sveitarfélagið segir að Hellulaug sé opin allan sólarhringinn að því gefnu að vegir séu opnir; athugið færð fyrir ferðina.");
+
       if (candidate.market === "is" && facility.id === "is-sundlaugin-solgordum" && section.id === facility.id
         && reviewed.sources.visit.url === "https://sotisummits.is/en/article/a-living-tradition-icelandic-pool-culture-at-soti-lodge/"
         && section.location?.[0] === 66.0525629 && section.location?.[1] === -19.1223727
@@ -543,6 +549,7 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
         }
       }
       const priorNotes = (section.visit?.notes ?? []).filter(note =>
+        !(hellulaugAccessReviewed && note === "Ferðavefir lýsa ókeypis baði með valfrjálsu framlagi. Enginn staðfestur fastur opnunartími liggur fyrir.") &&
         !(grundarfjordurReviewed && note === "Winter hours per the official table: Mon–Fri 07:00–08:00 & 15:00–21:00, Sat 13:00–17:00, Sun closed — resolves the earlier ambiguous table layout.") &&
         !(byltaGymPassReviewed && note === "Kort gilda einnig í Bröttuhlíð á Patreksfirði.") &&
         !(replacesNautholsvikPrice && note.startsWith("Public day access: adults 1,500 kr, children ")) &&

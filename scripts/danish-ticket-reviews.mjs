@@ -766,15 +766,25 @@ export const danishTicketReviews = [
     sectionId: "dk-frederikshavn-svoemmehal",
     website: "https://svommehal.frederikshavn.dk/",
     url: "https://svommehal.frederikshavn.dk/priser/",
-    checkedAt: "2026-12-30T04:57:30.258Z",
-    proofs: ["Voksen Enkeltbillet: 64,-","Barn (under 16 år) Enkeltbillet: 38,-","Børn under 1 år Enkeltbillet: Gratis"],
+    checkedAt: "2026-12-31T11:05:52.032Z",
+    proofs: ["Voksen Enkeltbillet: 66,-","Barn (under 16 år) Enkeltbillet: 40,-","Børn under 1 år Enkeltbillet: Gratis",
+      "Morgenbadning (ankomst før kl. 09:00) Enkeltbillet: 40,-",
+      "Barn Billigbillet* Enkeltbillet: 25,-","Voksen Billigbillet* Enkeltbillet: 45,-",
+      "Billigbilletten kan ikke benyttes i weekender, skoleferier eller på helligdage."],
+    previous: {url:"https://svommehal.frederikshavn.dk/priser/",checkedAt:"2026-12-30T09:46:15.320Z",
+      title:"Entré",scope:"Enkeltbillet",prices:["Voksen 64 kr.","Barn under 16 år 38 kr.","Børn under 1 år gratis"],terms:[]},
     destination: ["Frederikshavn Svømmehal","","813","Frederikshavn Svømmehal","Parallelvej 8, 9900 Frederikshavn","indoor",false],
-    digest: "4c767cd9753dce66593488417d663e78475ea1bdc732cddecee59f242f3634e2",
+    digest: "7b16b3f7f604f5b6a06944ee7a505c2be55c47f8ebe3c0290dc49d5333e14eef",
     offer: {
       title: "Entré",
-      scope: "Enkeltbillet",
-      prices: ["Voksen 64 kr.","Barn under 16 år 38 kr.","Børn under 1 år gratis"],
-      terms: [],
+      scope: "Enkeltbillet – aktuelt offentliggjorte priser",
+      prices: ["Voksen 66 kr.","Barn under 16 år 40 kr.","Børn under 1 år gratis",
+        "Morgenbadning (ankomst før kl. 9) 40 kr.","Billigbillet voksen 45 kr., barn 25 kr.",
+        "Tilskuerbillet (kun voksen i følge med børn) 40 kr."],
+      terms: ["Billigbillet 1. september–31. maj: hverdage kl. 9–14 samt tirsdag og torsdag kl. 9–21.",
+        "Billigbillet 1. juni–31. august: hverdage kl. 9–14; aldrig i weekender, skoleferier eller på helligdage.",
+        "Entré inkluderer svømmehal, fitness, sauna og dampbad. Saunagus/vandaerobic er tilkøb 15 kr.; infrarød sauna 30 min. 25 kr.",
+        "Tjek reservationer i bassinerne før besøg; nogle skabe kræver 20 kr. i pant."],
     },
   },
   {
@@ -910,15 +920,21 @@ export const danishTicketReviews = [
   {
     sectionId: "dk-great-northern",
     url: "https://greatnorthern.dk/en/spa/aqua-spa/",
-    checkedAt: "2026-12-30T04:21:56.199Z",
-    proofs: ["From DKK 525 per person Aqua Spa – 07:00–09:30"],
+    checkedAt: "2026-12-31T11:22:44.269Z",
+    proofs: ["From DKK 525per person Aqua Spa – 07:00–09:30","From DKK 525per person Aqua Spa – 10:00–12:30",
+      "From DKK 575per person Aqua Spa – 13:00–16:00","From DKK 575per person Aqua Spa – 16:30–19:30",
+      "From DKK 575per person Aqua Spa – 20:00–23:00","the age limit is min. 18 years"],
     destination: ["Great Northern Aqua Spa","Great Northern","440","Great Northern Aqua Spa","Great Northern Avenue 1, 5300 Kerteminde","indoor",false],
     digest: "f7dc6cd2720dde6beb71bbf96557be0c8f97aa627e7698284a56566d8cc8c68b",
+    previous: {url:"https://greatnorthern.dk/en/spa/aqua-spa/",checkedAt:"2026-12-31T05:45:05.691Z",
+      title:"Admission",scope:"Aqua Spa, 07:00–09:30",prices:["From DKK 525 per person"],terms:[]},
     offer: {
-      title: "Admission",
-      scope: "Aqua Spa, 07:00–09:30",
-      prices: ["From DKK 525 per person"],
-      terms: [],
+      title: "Entré",
+      scope: "Aqua Spa – booket tid, pris fra",
+      prices: ["07.00–09.30 fra 525 kr. pr. person","10.00–12.30 fra 525 kr. pr. person",
+        "13.00–16.00 fra 575 kr. pr. person","16.30–19.30 fra 575 kr. pr. person","20.00–23.00 fra 575 kr. pr. person"],
+      terms: ["Minimum 18 år, højst 30 gæster pr. tidsrum. Se ledige tider, datoer og aktuel pris ved booking.",
+        "Badekåbe, håndklæde, slippers og personlig daybed er inkluderet. Tidsrummene er tilbud, ikke garanterede daglige åbningstider."],
     },
   },
   {
@@ -1438,15 +1454,16 @@ export const danishTicketReviews = [
     sectionId: "dk-laeso",
     website: "https://saltkur.dk/booking/",
     url: "https://saltkur.dk/",
-    checkedAt: "2026-12-30T04:58:49.617Z",
+    checkedAt: "2026-12-31T11:27:07.457Z",
     proofs: ["Aldersgrænse: Minimum 16 år. Aldersgrænse ved FamilieKur: 5-15 år. Heldagsentré inkl. badekåbe og håndklæde 395,-"],
     destination: ["Læsø Kur","Læsø Kur","825","Læsø Kur","Vesterø Havnegade 28, 9940 Læsø","mixed",false],
     digest: "62e3afd026ca0ec3fed6f87e3e28c7e01603463e2429d19da1b9a8e07723b5a4",
+    previous: {url:"https://saltkur.dk/",checkedAt:"2026-12-31T07:46:17.990Z",title:"Entré",scope:"Heldagsentré til kurbadet",prices:["Gæster fra 16 år 395 kr."],terms:["Badekåbe og håndklæde er inkluderet."]},
     offer: {
       title: "Entré",
       scope: "Heldagsentré til kurbadet",
-      prices: ["Gæster fra 16 år 395 kr."],
-      terms: ["Badekåbe og håndklæde er inkluderet."],
+      prices: ["Heldagsentré fra 16 år 395 kr.","Entré ved køb af behandling 295 kr.","Familiekur (udvalgte dage) voksen 295 kr., barn 5–15 år 175 kr."],
+      terms: ["Badekåbe og håndklæde er inkluderet ved almindelig entré. Behandling inkluderer ikke entré til kurbadet.","Vinterlukket til 17. marts 2027. Priser ved sæsonstart 18. marts skal bekræftes hos operatøren."],
     },
   },
   {
@@ -2179,7 +2196,9 @@ export const danishTicketReviews = [
     proofs: ["Nedsat pris, mens badelandet er lukket — priser pr. person Voksne 50 kr.enkeltbillet Børn 3-12 år 30 kr.enkeltbillet Børn 0-2 år Gratisenkeltbillet","Morgensvømning · Voksne 45 kr.Hverdage kl. 06:00–08:00 Morgensvømning · 0–12 år 35 kr.Hverdage kl. 06:00–08:00"],
     previous: {"url":"https://sportspark.dk/svoemmehal-badeland/","checkedAt":"2026-12-11T09:00:00.000Z","title":"Entré","scope":"Reduced while badeland closed; child3-12 30,0-2 free, morning adult45/child35 weekdays06-08; saunagus +25","prices":["Voksen: 50 kr"],"terms":[]},
     destination: ["Sportspark Blåvandshuk","","573","Sportspark Blåvandshuk","Strandvejen 2, 6840 Oksbøl","indoor",false],
-    digest: "cbc65ea12c976b3241de853e0d8f7f35bfe3618da57f935b836e6518bf1fa433",
+    // Same observations; dynamic gus-clock projection re-reviewed 2026-12-31T11:09:29.435Z.
+    // Retain the original observation date until a successful collector refresh.
+    digest: "26d0bd149ea59c70b02ff3115e4a37855c57b4965b095abec62440e43902271e",
     offer: {
       title: "Entré",
       scope: "Nedsat pris, mens badelandet er lukket",
@@ -4230,6 +4249,230 @@ export const danishTicketReviews = [
         "Vælg mellem morgenbuffet 7.30–14.00, brunch eller burger 10.00–15.00, eller tapas 15.30–21.00 (ikke lørdag).",
         "Tillæg lørdag, søndag, helligdage og uge 29–31; tapas har i stedet tillæg fredag, søndag og helligdage. Se konkret oplevelse.",
         "Minimum 16 år; skal bookes på forhånd. Produktsiden og den generelle oversigt angiver forskellige gyldighedsperioder; bekræft gavebevisets vilkår ved køb."
+      ]
+    }
+  },
+  {
+    "sectionId": "dk-arndal-spa",
+    "website": "https://arndalspa.dk/",
+    "url": "https://arndalspa.dk/spa/produkter/",
+    "checkedAt": "2026-12-31T10:58:10.997Z",
+    "destination": [
+      "Arndal Spa",
+      "Arndal",
+      "101",
+      "Arndal Spa",
+      "Store Kongensgade 21, 1264 København K",
+      "indoor",
+      true
+    ],
+    "digest": "ee4523a4b00c8e8ed9a10c2d4a4dc034b322d2872e694a856e8d4ea5291faaee",
+    "proofs": [
+      "Spaen kan bookes i maks. 2 timer.",
+      "Uden bookning af behandling koster et dagskort til spaen 500 kr.",
+      "Vores spa kan frit benyttes, når du har booket en behandling.",
+      "Lørdag og søndag tager vi kun imod bookninger af minimum 55 minutters varighed."
+    ],
+    "offer": {
+      "title": "Spaadgang",
+      "scope": "Dagskort uden behandling",
+      "prices": [
+        "Spa dagskort uden behandling 500 kr."
+      ],
+      "terms": [
+        "Ved booket behandling er spaadgang inkluderet. Spaen kan bookes i højst 2 timer; reservér via receptionen.",
+        "Lørdag og søndag accepteres kun bookinger med mindst 55 minutters varighed."
+      ]
+    }
+  },
+  {
+    "sectionId": "dk-kjellerup-svoemmehal",
+    "website": "https://kjellerupsvommeklub.dk/motionssvoemning",
+    "url": "https://kjellerupsvommeklub.dk/cms/TeamEnrollmentAlt.aspx?TeamNameID=610",
+    "checkedAt": "2026-12-31T11:17:56.257Z",
+    "until": "2027-04-26T22:00:00Z",
+    "destination": [
+      "Kjellerup Svømmehal",
+      "Kjellerup Svømmeklub",
+      "740",
+      "Kjellerup Svømmehal",
+      "Skolevangen 8, 8620 Kjellerup",
+      "indoor",
+      false
+    ],
+    "digest": "71a814ebdd8c9a780820917a08b3c63a5cdd410b80c121318194625eaccef642",
+    "proofs": [
+      "Du kan frit benytte motionssvømning, og ønsker du at være med på hold skal du blot ind og booke dig en plads de datoer du ønsker at være med.",
+      "Holdnummer: 050 Periode: 14.09.2026 - 26.04.2027",
+      "Pris: 499,00 kr."
+    ],
+    "offer": {
+      "title": "MULTIKORT",
+      "scope": "Sæsonmedlemskab 2026/27 for voksne",
+      "prices": [
+        "MULTIKORT 499 kr. for hele sæsonen"
+      ],
+      "terms": [
+        "Sæson 14. september 2026–26. april 2027. Fri motionssvømning med MULTIKORT; kun holdtræning kræver pladsbooking.",
+        "Ingen almindelig enkeltbillet. Se særskilt medlemskab til familiesvømning."
+      ]
+    }
+  },
+  {
+    "sectionId": "dk-glamsbjerg-svoemmehal",
+    "website": "https://www.vestfynssvoemmeklub.dk/priser-info/",
+    "url": "https://www.vestfynssvoemmeklub.dk/priser-info/",
+    "checkedAt": "2026-12-31T11:15:52.720Z",
+    "until": "2027-02-28T23:00:00Z",
+    "destination": [
+      "Glamsbjerg Svømmehal",
+      "Vestfyns Svømmeklub",
+      "420",
+      "Glamsbjerg Svømmehal",
+      "Langbygårdsvej 10, 5620 Glamsbjerg",
+      "indoor",
+      false
+    ],
+    "digest": "971cf2bdf6d0b6bca7eb66271553544fe79f1c64f6922dc028dfa46a0b937993",
+    "proofs": [
+      "Priser pr. 2026/27 Kr. Betaling ved tilmelding for HELE sæsonen!",
+      "K-hold & Voksne Motion 900 1 times svømning 2 x pr. uge",
+      "Baby 0-1 år og 1-3 år, 30 min 425 1 barn 425 + 1 voksen 425 = 850 kr.",
+      "OBS! Ved tilmelding binder man sig for hele sæsonen fra september til marts."
+    ],
+    "offer": {
+      "title": "Sæsonkontingent",
+      "scope": "Medlemskab 2026/27, ikke enkeltbillet",
+      "prices": [
+        "Voksenmotion (1 time, 2 gange pr. uge) 900 kr.",
+        "Børnehold 0–15 år: 700 kr.",
+        "Babyhold 0–1/1–3 år, 30 min: barn og voksen 850 kr. i alt",
+        "Babyhold 0–3 år, 40 min eller Leg/Plask: barn og voksen 950 kr. i alt",
+        "Familiehold 475 kr. pr. person"
+      ],
+      "terms": [
+        "Tilmelding og betaling for hele sæsonen fra september til marts. Børn og voksne på baby- og leg/plask-hold tilmeldes særskilt.",
+        "Børn på familiehold ledsages af en voksen; tilbud, pladser og holddage skal bekræftes hos klubben."
+      ]
+    }
+  },
+  {
+    "sectionId": "dk-kastrup-lystbadehavns-sauna",
+    "website": "https://www.taarnby.dk/oplevelser-havnen/",
+    "url": "https://www.taarnby.dk/oplevelser-havnen/",
+    "checkedAt": "2026-12-31T11:30:18.944Z",
+    "until": "2027-04-30T22:00:00Z",
+    "destination": [
+      "Kastrup Lystbådehavns Sauna",
+      "Tårnby Kommune",
+      "185",
+      "Kastrup Lystbådehavns Sauna",
+      "Kastrup Lystbådehavn, 2770 Kastrup",
+      "mixed",
+      true
+    ],
+    "digest": "96ebc6cf147e266ea4dfae1f7faaba7738654d07455b345b895e2347c9ab452f",
+    "proofs": [
+      "Saunaen åbner den 3. november 2026, og lukker for sæsonen den 30. april 2027.",
+      "Dagsbillet: 75 kr.",
+      "Sæsonkort for borgere i Tårnby Kommune: 650 kr.",
+      "Sæsonkort for borgere uden for Tårnby Kommune: 850 kr.",
+      "Du vil få en kode tilsendt til din mail"
+    ],
+    "offer": {
+      "title": "Saunaadgang",
+      "scope": "Vintersæson 3. november 2026 – 30. april 2027",
+      "prices": [
+        "Dagsbillet 75 kr.",
+        "Sæsonkort for Tårnby-borgere 650 kr.",
+        "Sæsonkort for andre 850 kr."
+      ],
+      "terms": [
+        "Køb billet eller sæsonkort online. Adgangskoden sendes til din mail.",
+        "Begrænset antal sæsonkort; der er plads til 20 personer i saunaen. Se ordensregler og vilkår ved køb."
+      ]
+    }
+  },
+  {
+    "sectionId": "dk-la-banchina",
+    "website": "https://www.labanchina.dk/sauna",
+    "url": "https://www.labanchina.dk/drop-in-sauna-copenhagen",
+    "checkedAt": "2026-12-31T11:27:06.586Z",
+    "until": "2027-03-31T22:00:00Z",
+    "destination": [
+      "La Banchina Sauna",
+      "La Banchina",
+      "101",
+      "La Banchina Sauna",
+      "Refshalevej 141, 1432 København K",
+      "mixed",
+      false
+    ],
+    "digest": "303caa6636b9c4fa45a1db34904558aa5fe22242fbd4204eca71eb7f3367e8c6",
+    "proofs": [
+      "Every Sunday from October until April.",
+      "Price: 125 DKK per person.",
+      "One-hour sessions starting on the hour from 8.",
+      "Booking: Drop-in only. First come, first served."
+    ],
+    "offer": {
+      "title": "Fællessauna",
+      "scope": "Søndags-drop-in i vintersæsonen",
+      "prices": [
+        "1 time 125 kr. pr. person"
+      ],
+      "terms": [
+        "Kun drop-in søndag, pladser sælges i baren efter først til mølle. Maks. 8 personer; ingen garanti for en ledig plads.",
+        "Sidste hold starter kl. 15 eller 16 afhængigt af dagen. Mad og drikke er ikke inkluderet. Privat sauna mandag–lørdag bookes særskilt."
+      ]
+    }
+  },
+  {
+    "sectionId": "dk-copenhot-lille-sibirien",
+    "website": "https://copenhot.com/da/lille-sibirien",
+    "url": "https://copenhot.com/da/lille-sibirien",
+    "checkedAt": "2026-12-31T11:27:23.879Z",
+    "destination": [
+      "CopenHot Lille Sibirien",
+      "CopenHot",
+      "101",
+      "CopenHot Lille Sibirien",
+      "Refshalevej 195, 1432 København K",
+      "mixed",
+      true
+    ],
+    "digest": "6fb1a7a0a1f73b94ce044553b12894b0748a60737ea2fdfbe3373dcfc8a90326",
+    "proofs": [
+      "Pris (pr hot tub): 1.300 DKK",
+      "Pris (pr person): 350 DKK",
+      "Pris (pr panorama sauna): 1.300 DKK",
+      "Pris (pr drage sauna): 1.100 DKK",
+      "Pris (pr gudinde sauna): 700 DKK",
+      "Pris (pr timber sauna): 3.000 DKK",
+      "Pris (pr person): 195 DKK",
+      "Pris (pr Garm sauna): 1.000 DKK",
+      "Pris (pr barrel sauna): 800 DKK",
+      "Pris (pr sauna hytte): 700 DKK"
+    ],
+    "offer": {
+      "title": "Sauna og vildmarksbad",
+      "scope": "Navngivne bookbare oplevelser",
+      "prices": [
+        "Fælles SaunaGus 195 kr. pr. person (1 time)",
+        "Fælles HotDays 350 kr. pr. person (1,5 time)",
+        "Privat vildmarksbad 1.300 kr. pr. bad (1,5 time)",
+        "Privat Panorama sauna 1.300 kr.",
+        "Privat Drage sauna 1.100 kr.",
+        "Privat Freyja, Frigg eller Sif sauna 700 kr. pr. sauna",
+        "Privat Timber sauna 3.000 kr.",
+        "Privat Garm sauna 1.000 kr.",
+        "Privat Barrel sauna 800 kr.",
+        "Privat saunahytte 700 kr."
+      ],
+      "terms": [
+        "Privat booking: pris pr. bad eller sauna, ikke pr. gæst. Se den konkrete saunas kapacitet og ledige tider.",
+        "Fælles HotDays kræver mindst 5 deltagere, SaunaGus mindst 7. Reservation kan afvises, hvis der ikke er tilstrækkelig deltagelse.",
+        "Håndklæde, omklædning, brusefaciliteter og kolde kar er inkluderet."
       ]
     }
   },

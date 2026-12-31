@@ -1,0 +1,47 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import denmark from "../public/pilots/dk/catalog.v1.json" with {type:"json"};
+import {kjellerupMemberRoute,kjellerupProgramme} from "../scripts/kjellerup-member-programme.mjs";
+import {kjellerupMultikortArticle,kjellerupEnrolmentUrl} from "../scripts/kjellerup-multikort-source.mjs";
+import {nordicTicketReviews,recordNordicTicket} from "../scripts/nordic-reviewed-tickets.mjs";
+import {applyNordicVisitorCopy} from "../scripts/nordic-visitor-copy.mjs";
+const now=new Date("2026-12-31T11:20:00Z");
+test("Member fee and programme distinguish free member lanes from booked instructor classes",()=>{
+  const f=structuredClone(denmark.facilities.find(f=>f.id==="dk-kjellerup-svoemmehal")),s=f.sections[0];
+  s.memberSwimming=true;s.hours=[];s.exceptions=[];s.sources.hours={url:s.website,checkedAt:""};
+  const route=kjellerupMemberRoute(f,now),source={url:route.url,checkedAt:now.toISOString()},p=kjellerupProgramme(source);
+  assert.equal(route.matches(f,s),true);
+  assert.deepEqual(p.hours[0].week[0].map(({start,end})=>[start,end]),[[360,420]]);
+  assert.deepEqual(p.hours[0].week[3].map(({start,end})=>[start,end]),[[1080,1260]]);
+  assert.ok(p.hours[0].week.flat().every(x=>x.restricted));
+  assert.equal(p.hours[0].facilityOnly,true);
+  assert.match(p.hours[0].notes.join(" "),/Mandag kl. 18–20 er holdtræning, ikke motionssvømning/);
+  Object.assign(s,{hours:p.hours,exceptions:p.exceptions,sources:{...s.sources,hours:source,hoursSupplement:p.hoursSupplement}});
+  route.applyDetails(f,s);assert.match(s.visit.notes[0],/booking kræves kun til holdtræning/);
+  assert.equal(route.matches(f,s),true);
+  s.memberSwimming=false;assert.equal(route.matches(f,s),false);s.memberSwimming=true;
+  const r=nordicTicketReviews.get(s.id).at(-1);delete s.admission;
+  assert.equal(recordNordicTicket(s,r,{url:r.url,checkedAt:r.checkedAt}),true);
+  assert.equal(s.admission[0].prices[0],"MULTIKORT 499 kr. for hele sæsonen");
+  const g=structuredClone(denmark.facilities.find(f=>f.id==="dk-glamsbjerg-svoemmehal").sections[0]);
+  const gr=nordicTicketReviews.get(g.id).at(-1);delete g.admission;
+  assert.equal(recordNordicTicket(g,gr,{url:gr.url,checkedAt:gr.checkedAt}),true);
+  assert.match(g.admission[0].scope,/ikke enkeltbillet/);
+});
+test("Only occupancy changes ignored, preserve capacity and price",()=>{
+  const h=(count,capacity,price)=>`<html><head><title>Klubmodul.dk - Nem klubadministration</title></head><body><main><h1>Kjellerup Svømmeklub MULTIKORT</h1><div id="km-teaminfo"><div class="km-tilmeldtealt"><span class="bold">Holdnummer:</span><span class="teamname">050</span></div><div class="km-tilmeldtealt"><span class="bold">Tilmeldte:</span> ${count}/${capacity}</div><p>Pris: ${price}</p></div></main></body></html>`;
+  const base=kjellerupMultikortArticle(h(48,70,499),kjellerupEnrolmentUrl).digest;
+  assert.equal(kjellerupMultikortArticle(h(49,70,499),kjellerupEnrolmentUrl).digest,base);
+  assert.notEqual(kjellerupMultikortArticle(h(48,71,499),kjellerupEnrolmentUrl).digest,base);
+  assert.notEqual(kjellerupMultikortArticle(h(48,70,500),kjellerupEnrolmentUrl).digest,base);
+  assert.throws(()=>kjellerupMultikortArticle(h(48,70,499).replace("050","051"),kjellerupEnrolmentUrl));
+});
+test("Exact note correction is not applied to earlier replay",()=>{
+  const f=denmark.facilities.find(f=>f.id==="dk-kjellerup-svoemmehal");
+  const before={market:"dk",facilities:[structuredClone(f)]};
+  applyNordicVisitorCopy(before,denmark,"2026-12-31T11:15:00Z");
+  assert.ok(before.facilities[0].sections[0].visit.notes.includes("Motionssvømning kræver sæsonkort og booking af den enkelte tid."));
+  const after={market:"dk",facilities:[structuredClone(f)]};
+  applyNordicVisitorCopy(after,denmark,now.toISOString());
+  assert.ok(after.facilities[0].sections[0].visit.notes.some(n=>n.includes("booking kræves kun til holdtræning")));
+});

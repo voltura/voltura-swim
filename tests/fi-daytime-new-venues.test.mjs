@@ -9,9 +9,9 @@ const seed=JSON.parse(await readFile(new URL("../public/pilots/fi/catalog.v1.jso
 const ids=new Set(newVenueProgrammes.map(r=>r.id));
 const f=id=>seed.facilities.find(f=>f.id===id);
 const s=id=>f(id).sections[0];
-test("nine additional Finnish public venues replay idempotently; previous live venue evidence is not replaced",()=>{
+test("eleven additional Finnish public venues replay idempotently; previous live venue evidence is not replaced",()=>{
   validateMarketCatalogue("fi",seed,true);
-  assert.equal(ids.size,9);
+  assert.equal(ids.size,11);
   const old=structuredClone(seed);old.facilities=old.facilities.filter(f=>!ids.has(f.id));
   const previous=structuredClone(old.facilities[0]);
   assert.equal(addReviewedVenues(old,seed),true);
@@ -91,4 +91,34 @@ test("Vasatokka publicly bookable women's and men's sessions preserve distinct h
   assert.equal(section.hours[0].validTo,"2027-03-28");
   assert.deepEqual(section.exceptions,[{from:"2027-02-14",to:"2027-02-14",intervals:[]}]);
   assert.equal(section.admission[0].prices[0],"Kertakäynti 14 €");
+});
+test("Stallören exact municipal winter swim point has paid access and distinct sauna versus changing programme",()=>{
+  const section=s("fi-stallorenin-avantouintipaikka-raasepori");
+  assert.deepEqual(section.location,[59.976865087013685,23.429335401313303]);
+  assert.equal(section.sources.facts.url,"https://api.lipas.fi/v2/sports-sites/513284");
+  assert.equal(section.reservationOnly,undefined);
+  assert.deepEqual(section.hours[0].week,[[],[{start:840,end:1260}],[],[],[{start:840,end:1260}],[],[]]);
+  assert.equal(section.hours[0].validTo,"2027-04-30");
+  assert.equal(section.hours[1].facilityOnly,true);
+  assert.equal(section.hours[1].validTo,"2027-05-31");
+  assert.deepEqual(section.hours[1].week[0],[{start:300,end:1320}]);
+  assert.deepEqual(section.exceptions.map(e=>e.from),["2027-01-01","2027-03-26","2027-04-30"]);
+  assert.ok(section.exceptions.every(e=>e.label==="Talviuinti ja sauna (rannekkeella)"&&e.unconfirmed));
+  assert.equal(section.admission[0].prices[0],"Kertakäynti 4 €, alennettu 3 €");
+  assert.match(section.admission[0].terms[0],/6 €.*2 h/);
+  assert.match(section.amenities.accessible.note,/Ei vahvistettua esteetöntä pääsyä veteen/);
+});
+test("Tyyskä exact municipal water point is separate from Ilopisara and adjacent sauna construction",()=>{
+  const section=s("fi-varkauden-avantouintipaikka");
+  assert.deepEqual(section.location,[62.3103674718902,27.8892720759902]);
+  assert.equal(section.address,"Wredenkatu, 78250 Varkaus");
+  assert.equal(section.sources.facts.url,"https://api.lipas.fi/v2/sports-sites/518385");
+  assert.equal(section.amenities.sauna.available,false);
+  assert.deepEqual(section.hours[0].week,Array(7).fill([{start:0,end:1440}]));
+  assert.equal(section.hours[0].facilityOnly,undefined);
+  assert.equal(section.hours[0].validTo,"2027-01-31");
+  assert.match(section.hours[0].notes[1],/saunatyömaa rajoittaa kulkua/);
+  assert.deepEqual(section.hours[1].week,Array(7).fill(null));
+  assert.deepEqual(section.exceptions,[]);
+  assert.deepEqual(section.admission[0].prices,["Jäsen 50 €/kausi","Ei jäsen 80 €/kausi"]);
 });

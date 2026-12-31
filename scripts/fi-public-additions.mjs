@@ -570,38 +570,6 @@ const kaupinoja = programme("fi-kaupinojan-sauna-tampere", "https://talviuimarit
   }, {extraUrl:"https://talviuimarit.fi/2026/11/27/joulunajan-aukiolot-holiday-opening-hours/",
       extraTitle:"Joulunajan aukiolot/ Holiday opening hours – Tampereen Talviuimarit ry"});
 
-const jurttasauna = programme("fi-saunatemppeli-tampere", "https://www.saunatemppeli.fi/",
-  "SAUNATEMPPELI | Rauhallinen yleinen sauna Tampereella", "2027-01-31", ({text, verify, group}) => {
-    // Distinct product at Kaupinoja (own operator Saunatemppeli, own
-    // ticket), never merged into Kaupinoja hours. Operator page pins
-    // the week, Wed morning sauna, second-Tuesday maintenance closure
-    // and gentle-talking Mon-Wed (silent Thu-Sun). December holidays
-    // are an Instagram image ("Joulukuun pyhät … Muuten ollaan auki
-    // normaalisti!") with no extractable dates: every finHolidayDay
-    // stays unconfirmed, Kaupinoja holiday rows are never copied.
-    // Private turns (arkisin 15-17, la-su 12-15) are pinned as a trap
-    // and never emitted. Second Tuesday falls on 12.1.2027 inside
-    // this edition (to 2027-01-31) as a dated closure.
-    verify(text.includes("MON-FRI 17-21 SAT-SUN 15-21") &&
-      text.includes("MORNING SAUNA EVERY WEDNESDAY FROM 8 TO 10") &&
-      text.includes("No reservation needed, tickets from the Kaupinoja ticket office") &&
-      text.includes("Every second tuesday of the month, sauna closed for maintenance") &&
-      text.includes("Gentle talking is allowed MON-WED") &&
-      text.includes("KAUPINOJA, TAMPERE Kaupinpuistonkatu 1A, 33500 Tampere") &&
-      text.includes("Aamusauna keskiviikkoisin 8-10") &&
-      text.includes("10€ (mobile pay, korttimaksu, kymppikortti) Maksu Saunatemppelin lämmittäjälle, Kaupinojan sauna ei auki aamusaunan yhteydessä.") &&
-      text.includes("Joulukuun pyhät 🌝 Muuten ollaan auki normaalisti!") &&
-      text.includes("Yksityisvuorot arkisin 15-17 ja la-su 12-15."));
-    return {hours:[
-      {...group(["17-21","17-21","17-21","17-21","17-21","15-21","15-21"],"Yleinen saunavuoro","entry"),
-        notes:["Hiljainen sauna to–su. Käynnit maksetaan Kaupinojan kassalle.",
-               "Joka kuukauden toinen tiistai saunat suljettu huoltopäivän johdosta.",
-               "Kauden päättymistä ei ole julkaistu — tarkista tammikuussa. Joulukuun pyhien poikkeukset ilmoitettu operaattorin sivulla kuvana; tarkista ennen joulua."]},
-      {...group(["","","8-10","","","",""],"Aamusauna","entry"),
-        notes:["Keskiviikkoaamun sauna klo 8–10, oma maksu."]}],
-      exceptions:exceptionListForKind(new Map([["2027-01-12",[]]]),finHolidayDays,from,"2027-01-31","entry")};
-  });
-
 const loyly = programme("fi-loyly-helsinki", "https://www.loylyhelsinki.fi/info",
   "Aukioloajat ja yhteystiedot | Löyly Helsinki", epiphany, ({text, verify, group}) => {
     // Sauna block only; restaurant week/Christmas on the same page are
@@ -621,23 +589,6 @@ const loyly = programme("fi-loyly-helsinki", "https://www.loylyhelsinki.fi/info"
         ["2027-01-01",day("12-22")],
       ]),finHolidayDays,from,epiphany,"entry")};
   }, {bareIdentity:true});
-const baseEatHeat = programme("fi-base-eat-heat-kuusamo",
-  "https://www.baseeatheat.fi/sauna-x-heat", "SAUNA | Base Eat & Heat",
-  epiphany, ({text, verify, group}) => {
-    // No Christmas/New Year/Epiphany programme: every finHolidayDay
-    // stays unconfirmed; holiday/closure wording fails closed.
-    verify(text.includes("Sauna on avoinna päivittäin klo 12–22") &&
-      text.includes("Kahden tunnin yleinen saunavuoro: 25€") &&
-      text.includes("Saunavuoro tulee maksaa varauksen yhteydessä.") &&
-      text.includes("Klo 18 alkaen saunavuoro on vain täysi-ikäisille (K-18). Tämä tarkoittaa, että viimeinen saunavuoro lasten kanssa on varattava klo 16.") &&
-      text.includes("Muina aikoina yli 6-vuotiaat ovat tervetulleita saunomaan huoltajan seurassa.") &&
-      !/joulu|uudenvuod|loppiai|suljettu|poikkeus|peruttu|kiinni/iu.test(text));
-    return {hours:[{...group(["12-22","12-22","12-22","12-22","12-22","12-22","12-22"],
-        "Yleinen saunavuoro","entry"),
-        notes:["Kahden tunnin saunavuoro 25 €, maksetaan varauksen yhteydessä; peruutus maksutta 2 h ennen.",
-               "Klo 18 alkaen vain täysi-ikäisille (K-18); yli 6-vuotiaat huoltajan seurassa muina aikoina."]}],
-      exceptions:exceptionListForKind(new Map(),finHolidayDays,from,epiphany,"entry")};
-  });
 const rantamakasiini = programme("fi-merimaskun-rantamakasiini-naantali",
   "https://www.rantamakasiini.fi/",
   "Merimaskun Rantamakasiini | Ravintola | vierassvenesatama | Merimasku | Naantali",
@@ -1008,4 +959,4 @@ const lenkkisauna = programme("fi-lenkkisauna-asikkala",
       exceptions:["2026-12-23","2026-12-24","2026-12-31","2027-01-06"]
         .map(from=>({from,to:from,kind:"entry",unconfirmed:true}))};
   });
-export const publicAdditions = [ikaalinen,kihnio,loviisa,turku,rateva,saari,yrjo,lainesauna,olosauna,kotiharju,kulttuurisauna,kuuma,rajaportti,kaupinoja,jurttasauna,loyly,baseEatHeat,rantamakasiini,allas,forumSauna,eura,paimioSauna,pappilanniemi,lauteet,veteraanimaja,kontiolahti,kyro,rukatonttu,heinola,niihama,radalla,katismaa,lenkkisauna];
+export const publicAdditions = [ikaalinen,kihnio,loviisa,turku,rateva,saari,yrjo,lainesauna,olosauna,kotiharju,kulttuurisauna,kuuma,rajaportti,kaupinoja,loyly,rantamakasiini,allas,forumSauna,eura,paimioSauna,pappilanniemi,lauteet,veteraanimaja,kontiolahti,kyro,rukatonttu,heinola,niihama,radalla,katismaa,lenkkisauna];

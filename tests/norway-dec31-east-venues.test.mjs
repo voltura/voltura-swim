@@ -13,7 +13,7 @@ const get=id=>structuredClone(seed.facilities.find(f=>f.id===id));
 test("Two additional municipal folkebad carry exact pinned identity, preserve the prior inventory, and do not imply all local venues are reviewed",()=>{
   validateMarketCatalogue("no",seed,true);
   const old=structuredClone(seed);
-  old.facilities=old.facilities.filter(f=>!ids.includes(f.id)&&!["no-nesodden-folkebad","no-klepphallen-symjehall","no-rakkestad-folkebad","no-sandefjord-svommehall","no-andebu-svommehall","no-bokemoa-svommehall","no-moheia-bad"].includes(f.id));
+  old.facilities=old.facilities.filter(f=>!ids.includes(f.id)&&!["no-nesodden-folkebad","no-klepphallen-symjehall","no-rakkestad-folkebad","no-sandefjord-svommehall","no-andebu-svommehall","no-bokemoa-svommehall","no-moheia-bad","no-libadet","no-elvetangenbadet","no-bjorkebadet","no-vossabadet","no-smola-svommehall","no-eid-melhus-svommehall","no-lundamo-svommehall","no-roros-hotell-badeanlegg","no-snasa-svommebasseng"].includes(f.id));
   assert.equal(marketInventoryDigest(old),"1fcbbce3a2d124777e3d12c4fdbeba76f74eeb580fae7085d84bf6d607ec31ec");
   assertNorwegianReplay(old);
   const previous=structuredClone(old.facilities);

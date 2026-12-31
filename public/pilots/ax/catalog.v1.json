@@ -2442,6 +2442,133 @@
           ]
         }
       ]
+    },
+    {
+      "id": "ax-saunax",
+      "name": "Saunax – M/S Sauna Marin",
+      "municipality": "Mariehamn",
+      "municipalityCode": "478",
+      "operator": "Saunax",
+      "directory": "https://www.saunax.ax/",
+      "sections": [
+        {
+          "id": "ax-saunax",
+          "name": "Saunax – M/S Sauna Marin",
+          "environment": "mixed",
+          "website": "https://www.saunax.ax/",
+          "address": "Östra hamnen, 22100 Mariehamn",
+          "location": [
+            60.1030998,
+            19.9455572
+          ],
+          "reservationOnly": true,
+          "nonPublicAccess": "privateHire",
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [],
+          "schedules": [],
+          "sources": {
+            "hours": {
+              "url": "https://www.saunax.ax/",
+              "checkedAt": ""
+            },
+            "facts": {
+              "url": "https://www.saunax.ax/",
+              "checkedAt": "2026-12-31T11:34:57.165Z"
+            },
+            "visit": {
+              "url": "https://www.saunax.ax/information",
+              "checkedAt": "2026-12-31T11:36:37.976Z"
+            },
+            "details": {
+              "url": "https://maps.app.goo.gl/ztkHRUjNB1q3rB4c7",
+              "checkedAt": "2026-12-31T11:35:33.820Z"
+            }
+          },
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.saunax.ax/information",
+                "checkedAt": "2026-12-31T11:36:37.976Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "relaxArea": {
+              "available": true,
+              "source": {
+                "url": "https://www.saunax.ax/information",
+                "checkedAt": "2026-12-31T11:36:37.976Z"
+              }
+            }
+          },
+          "booking": [
+            {
+              "title": "Boka bastuflotten",
+              "url": "https://www.saunax.ax/hyr-ms-sauna-marin"
+            }
+          ],
+          "visit": {
+            "notes": [
+              "Privat bokningsbar bastuflotte med el- och vedbastu, lounge, takterrass, dusch och möjlighet till dopp i havet. Ingen ordinarie drop-in-tid bekräftad.",
+              "Bokaren ska vara minst 18 år; minderåriga behöver ha en vuxen med under hela besöket. Ta med flytväst för barn. Vid körning max 12 gäster; bryggbokning kan ha fler gäster.",
+              "Hårda vindar kan påverka bokningar. Under isbildning ligger flotten vid bryggan."
+            ],
+            "links": [
+              {
+                "title": "Information och villkor före besök",
+                "url": "https://www.saunax.ax/information"
+              },
+              {
+                "title": "Priser och bokning vid bryggan",
+                "url": "https://www.saunax.ax/hyr-ms-sauna-marin"
+              },
+              {
+                "title": "Hemmahamn (karta)",
+                "url": "https://maps.app.goo.gl/ztkHRUjNB1q3rB4c7"
+              },
+              {
+                "title": "Adress i Östra hamnen",
+                "url": "https://www.eckerolinjen.se/resepaket/se-och-gora/saunax"
+              }
+            ]
+          },
+          "admission": [
+            {
+              "url": "https://www.saunax.ax/hyr-ms-sauna-marin",
+              "checkedAt": "2026-12-31T11:35:14.691Z",
+              "title": "Privat hyra av bastuflotten vid bryggan",
+              "scope": "Hela flotten, förbokning",
+              "prices": [
+                "September–maj: 2 timmar 260 €, 3 timmar 330 €",
+                "Juni–augusti: 2 timmar 290 €, 3 timmar 360 €"
+              ],
+              "terms": [
+                "Priserna avser hela flotten vid bryggan. Körning med eller utan kapten har separat pris. Vid isbildning fram till isfrihet ligger flotten vid bryggan."
+              ]
+            }
+          ],
+          "photos": [
+            {
+              "url": "https://www.saunax.ax/sites/default/files/styles/gallery/public/media/image/20240718_112525000_iOS.jpg",
+              "source": "https://www.saunax.ax/",
+              "publisher": "Saunax",
+              "caption": "Bastuflotten M/S Sauna Marin",
+              "cover": true
+            }
+          ]
+        }
+      ]
     }
   ],
   "coverage": [

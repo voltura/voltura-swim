@@ -1,5 +1,53 @@
 // Individual basin details as shown on the operator page at the listed review date.
 export const norwegianPoolReviews = [
+  { sectionId:"no-snasa-svommebasseng",destination:["Snåsa svømmebasseng","Snåsa kommune","5041","Snåsa svømmebasseng","Ella Holm Bulls veg 4, 7760 Snåsa","indoor",false],
+    url:"https://www.snasa.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng/",checkedAt:"2026-12-31T11:36:04.867Z",digest:"38795ecd04a3fee5c7eafd4fe279f349b947992889445665efcda1d78ae63599",
+    inventory:[],pools:[{name:"Svømmebasseng",kind:"lap",add:true,measuredLength:16.6,lanes:4,proof:"Bassenget er 16,6 m. langt og har 4 baner."}] },
+  { sectionId:"no-roros-hotell-badeanlegg",destination:["Røros Hotell badeanlegg","Røros Hotell AS","5025","Røros Hotell badeanlegg","An-Magritt-veien 120, 7374 Røros","indoor",false],
+    url:"https://www.roroshotellene.no/roroshotell/basseng",checkedAt:"2026-12-31T11:31:57.053Z",digest:"185d921896c2be0c39692e83d3fbcc3f4aad44cd0c8fc85ac850cd194716b65a",
+    inventory:[],pools:[
+      {name:"Innendørs svømmebasseng",add:true,measuredLength:27,temperature:[32,32],
+        proof:"27 meter langt innendørs svømmebasseng, boblebad og badstue."},
+      {name:"Boblebad inne",kind:"leisure",add:true,temperature:[36,36],proof:"Innebassenget holder 32 grader hele året mens boblebad inne har 36 grader."},
+      {name:"Plaskebasseng",kind:"leisure",add:true,proof:"For barna har vi et eget plaskebasseng"}
+    ] },
+  { sectionId:"no-eid-melhus-svommehall",destination:["Eid svømmehall","Melhus kommune","5028","Eid svømmehall","Hølondvegen 1920, 7212 Korsvegen","indoor",false],
+    url:"https://www.melhus.kommune.no/tjenester/kultur-og-fritidsaktiviteter/haller-og-samfunnshus/svommehaller/eid-svommehall",checkedAt:"2026-12-31T11:29:05.596Z",digest:"23a757216e918208c9a2354591808d105ff1ec93b1fcd7f0ec71b54094473c09",
+    inventory:[],pools:[{name:"Svømmebasseng",kind:"teaching",add:true,measuredLength:16.6,depth:[1.05,1.9],proof:"Bassenglengde: 16.6 meter. Bassengdybde: 1.05-1.9 meter."}]},
+  { sectionId:"no-lundamo-svommehall",destination:["Lundamo svømmehall","Melhus kommune","5028","Lundamo svømmehall","Horghallvegen 10, 7232 Lundamo","indoor",false],
+    url:"https://www.melhus.kommune.no/tjenester/kultur-og-fritidsaktiviteter/haller-og-samfunnshus/svommehaller/lundamo-svommehall",checkedAt:"2026-12-31T11:29:06.032Z",digest:"9e9d5c24c9a4cd4c522b4f3ed5314013c1d66efdcddfcdb88c811d305b6b0486",
+    inventory:[],pools:[{name:"Svømmebasseng",kind:"teaching",add:true,measuredLength:16.7,depth:[0.95,3.5],proof:"Bassenglengde: 16.7 meter. Bassengdybde: 0.95-3.5 meter."}]},
+  { sectionId:"no-smola-svommehall",destination:["Smøla svømmehall","Smøla kommune","1573","Smøla svømmehall","Vestsideveien 2565, 6570 Smøla","indoor",false],
+    url:"https://www.smola.kommune.no/tjenester/kultur-natur-og-fritid/idrett/idrettsanlegg/svommehallen-informasjon-og-apningstider/",checkedAt:"2026-12-31T11:25:15.025Z",digest:"f3e94989377d399075dda25d875d251b8400db402f750433d3d4da31a7d931a7",
+    inventory:[],pools:[{name:"Svømmebasseng",add:true,measuredLength:12,depthMaximum:1.4,temperature:[29.5,29.5],
+      proof:"Temperaturen i bassenget holder konstant 29,5 grader. Bassenget er 12 meter langt og 1 m og 40 cm på den dypeste delen."}] },
+  { sectionId:"no-vossabadet",website:"https://vossabadet.no/",destination:["Vossabadet","Vossabadet og Voss Idrettshall KF","4621","Vossabadet","Idrottsvegen 14, 5700 Voss","indoor",false],
+    url:"https://vossabadet.no/fasiliteter/",checkedAt:"2026-12-31T11:19:24.016Z",digest:"a52dde9290e754a6039369ce869220df1f0d73fa06b303e1b67f15cd772244fe",
+    inventory:[],pools:[
+      {name:"25-meters basseng",kind:"lap",add:true,measuredLength:25,lanes:6,depth:[1,1.6],temperature:[28,28],
+        proof:"Bassenget held 28 grader og kan delast i 6 baner. Dybden går frå 1 meter (sør) til 1,6 meter (nord)."},
+      {name:"Opplæringsbasseng",kind:"teaching",add:true,depth:[0.8,1.6],
+        proof:"På det grunnaste (mot aust) er bassenget 0,8 meter, og på det djupaste (mot vest) er det 1,6 meter."},
+      {name:"Stupebasseng",kind:"diving",add:true,temperature:[28,28],depth:[3.85,3.85],
+        proof:"Stupebassenget held ein temperatur på 28 grader. Dybde Bassenget er 3,85 meter djupt."}
+    ] },
+  { sectionId:"no-bjorkebadet",website:"https://www.bjorkebadet.no/",destination:["Bjørkebadet","Aurskog-Høland kommune","3226","Bjørkebadet","Bassengveien 2, 1940 Bjørkelangen","indoor",false],
+    url:"https://www.bjorkebadet.no/fasiliteter/",checkedAt:"2026-12-31T11:16:44.761Z",digest:"b260bfdd30f491ae5de43f8dfb3ca6f8bc43497e066df6d358ee262740a64399",
+    inventory:[],pools:[
+      {name:"25-metersbasseng",kind:"lap",add:true,measuredLength:25,lanes:6,depth:[1,1.8],temperature:[28,28],proof:"25-metersbasseng 28 °C 1 - 1.8 meter Konkurransestandard med opptil 6 baner."},
+      {name:"Terapibasseng",kind:"teaching",add:true,depth:[0,1.6],temperature:[32,34],proof:"Terapibasseng 32-34°C 0 - 160 cm"},
+      {name:"Plaskebasseng",kind:"leisure",add:true,depth:[0.2,0.2],temperature:[32,34],proof:"Plaskebasseng 32 -34 °C 20 cm"},
+      {name:"Boblebad",kind:"leisure",add:true,temperature:[38,38],proof:"Boblebad 38 °C"},
+      {name:"Kaldkulp",kind:"leisure",add:true,depth:[1.4,1.4],temperatureApproximate:15,proof:"Kaldkulp ca 15°C 140 cm"}
+    ] },
+  { sectionId:"no-libadet",destination:["Libadet","Nittedal kommune","3232","Libadet","Birkelundveien 68A, 1481 Hagan","indoor",false],
+    url:"https://www.nittedal.kommune.no/artikkel/folkebadet",checkedAt:"2026-12-31T11:10:30.005Z",digest:"985da4ca7738af02567bd2d52f78ed20bfc2bacd46d7ec03848015088c95ec06",
+    inventory:[],pools:[{name:"Hovedbasseng",kind:"lap",add:true,measuredLength:25,width:12.5,temperature:[28,28],proof:"Bassenget er 25 x 12,5 m og holder en temperatur på 28°C."}] },
+  { sectionId:"no-elvetangenbadet",destination:["Elvetangenbadet","Nittedal kommune","3232","Elvetangenbadet","Sloraveien 9, 1488 Hakadal","indoor",false],
+    url:"https://www.nittedal.kommune.no/artikkel/folkebadet",checkedAt:"2026-12-31T11:10:30.005Z",digest:"985da4ca7738af02567bd2d52f78ed20bfc2bacd46d7ec03848015088c95ec06",
+    inventory:[],pools:[
+      {name:"Treningsbasseng",kind:"lap",add:true,measuredLength:25,width:12.5,proof:"et treningsbasseng på 25 x 12,5 m"},
+      {name:"Opplæringsbasseng",kind:"teaching",add:true,measuredLength:12.5,width:9.5,proof:"et opplæringsbasseng på 12,5 x 9,5 m."}] },
   { sectionId:"no-moheia-bad",
     destination:["Moheia bad","Rana kommune","1833","Moheia bad","Øvre Idrettsvei 4, Mo i Rana","indoor",false],
     url:"https://www.rana.kommune.no/vare-tjenester/kultur-park-og-fritid/moheia-bad-og-fritidspark/moheia-bad/",

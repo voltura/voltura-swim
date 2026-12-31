@@ -968,6 +968,53 @@ function akeshovVisitorDetails(item, facts, ordinary) {
   return details;
 }
 
+// A source can describe a full-pool play interval in a lap-opening row.
+// Keep those intervals available to families without claiming a swimming lane.
+function splitStockholmPlayOnly($, item, source, heading, hours, exceptions, notices) {
+  const specs = {
+    "farsta-simhall": { name: "Farsta simhall", label: "Stora bassängen", day: 6, start: 720, end: 900,
+      witness: interval => /^lektid 12[.]00–15[.]00, inget motionssim då$/u.test(interval.note ?? "") },
+    "vastertorps-simhall": { name: "Västertorps simhall", label: "Stora bassängen", day: 5, start: 750, end: 900,
+      witness: (_interval, group) => group.notes.includes("Lördagar 12.30–15.00 är hela stora bassängen reserverad för hopp och lek och inga simbanor är tillgängliga då.") },
+    "sandsborgsbadet": { name: "Sandsborgsbadet", label: "Simhall och gym (ordinarie tider)", day: 5, start: 600, end: 780,
+      witness: interval => /^lek i hela bassängen och inget motionssim 10[.]00–13[.]00$/u.test(interval.note ?? "") },
+  };
+  const spec = specs[item.id];
+  if (!spec || item.environment !== "indoor" || heading !== spec.name || item.url !== city + "/trana-gymma-simma/" + item.id + "/" ||
+      $("link[rel=canonical]").length !== 1 || $("link[rel=canonical]").attr("href") !== item.url) return;
+  const group = hours.find(row => row.kind === "swim" && row.label === spec.label);
+  if (!group || !group.week?.[spec.day]?.some(interval => interval.start <= spec.start && interval.end >= spec.end && spec.witness(interval,group))) return;
+  if (item.id === "sandsborgsbadet") {
+    // This is the entire single named pool, not multiple family basins.
+    const facts = facilityPageText($, "Fakta om anläggningen");
+    if (!facts.some(line => /^25-metersbassäng[.] Djup 0,7–1,4 meter, temperatur cirka 30 grader[.]$/u.test(line))) return;
+    group.poolKind = "lap";
+    group.poolLength = 25;
+  } else if (group.poolKind !== "lap") return;
+  const cut = (windows, start, end) => windows.flatMap(window => {
+    if (window.end <= start || window.start >= end) return [window];
+    const { note, ...interval } = window;
+    const remaining = note && !spec.witness(window,group) ? { ...interval, note } : interval;
+    return [{ ...remaining, end: Math.min(window.end,start) }, { ...remaining, start: Math.max(window.start,end) }]
+      .filter(row => row.start < row.end);
+  });
+  // Combined swim/gym groups initially share the same week array.
+  group.week = group.week.map((day,index) => index === spec.day ? cut(day,spec.start,spec.end) : day);
+  const play = { label: "Lek i stora bassängen", kind: "swim", poolKind: "leisure",
+    week: days.map((_, index) => index === spec.day ? [{ start: spec.start, end: spec.end }] : []), notes: [], source };
+  hours.push(play);
+  if (item.id !== "farsta-simhall" || !/^2026-12-22$/.test($("main .last-updated time").attr("datetime") ?? "")) return;
+  const header = $("main h2").filter((_, node) => normal($(node).text()) === "Ändringar för stora bassängen på jullovet");
+  const text = normal(header.next("p").text());
+  if (header.length !== 1 || text !== "Tisdagen 5 januari kl. 13-15 och onsdagen 6 januari 12-15 är det bara lek i stora bassängen för jullovslediga barn och ungdomar.") return;
+  for (const [date,start,end] of [["2027-01-05",780,900],["2027-01-06",720,900]]) {
+    if (source.checkedAt.slice(0,10) > date || !group.week[weekday(date)]?.some(interval => interval.start <= start && interval.end >= end)) continue;
+    exceptions.push({ from:date,to:date,label:group.label,kind:"swim",intervals:cut(group.week[weekday(date)],start,end) });
+    exceptions.push({ from:date,to:date,label:play.label,kind:"swim",intervals:[{ start,end,restricted:true,note:"Endast lek för jullovslediga barn och ungdomar" }] });
+    notices.push({ from:date,to:date,url:item.url,text });
+  }
+}
+
 export function parseSection(html, item, checkedAt, extras = {}) {
   const $ = load(html);
   const main = $("main");
@@ -1080,6 +1127,7 @@ export function parseSection(html, item, checkedAt, extras = {}) {
     }
     return [];
   })];
+  splitStockholmPlayOnly($, item, source, heading, hours, exceptions, notices);
   const inventory = main.find("h2").filter((_index, element) => normal($(element).text()) === "Fakta om anläggningen").first();
   const hiddenFacts = "[hidden],[aria-hidden=true i],[inert],template,noscript";
   const visible = inventory.nextUntil("h2").not(hiddenFacts).clone();

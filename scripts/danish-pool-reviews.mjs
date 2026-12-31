@@ -1029,7 +1029,9 @@ export const danishPoolReviews = [
     checkedAt: "2026-12-30T04:22:00.851Z",
     inventory: ["25m bassin","Varmtvandsbassin","Soppebassin"],
     destination: ["Sportspark Blåvandshuk","","573","Sportspark Blåvandshuk","Strandvejen 2, 6840 Oksbøl","indoor",false],
-    digest: "cbc65ea12c976b3241de853e0d8f7f35bfe3618da57f935b836e6518bf1fa433",
+    // Same observations; dynamic gus-clock projection re-reviewed 2026-12-31T11:09:29.435Z.
+    // Retain the original observation date until a successful collector refresh.
+    digest: "26d0bd149ea59c70b02ff3115e4a37855c57b4965b095abec62440e43902271e",
     pools: [
       { name: "25m bassin", documentedTemperature: true, kind: "lap", length: 25, temperature: [27,27], proof: "25m Svømmebaner 27° · 120–380 cm dybt" },
       { name: "Varmtvandsbassin", documentedTemperature: true, kind: "leisure", temperature: [32,32], proof: "32° Varmvandsbassin 60–85 cm dybt" },
@@ -1442,6 +1444,62 @@ export const danishPoolReviews = [
           28
         ],
         "proof": "Bassinet er 50 m. langt, 21 m. bredt og har en dybde på 1,20 m. på det laveste sted og 3,80 m. det dybeste sted. Temperaturen er 26-28 grader."
+      }
+    ]
+  },
+  {
+    "sectionId": "dk-arndal-spa",
+    "website": "https://arndalspa.dk/",
+    "url": "https://arndalspa.dk/spa/produkter/",
+    "checkedAt": "2026-12-31T10:58:10.997Z",
+    "destination": [
+      "Arndal Spa",
+      "Arndal",
+      "101",
+      "Arndal Spa",
+      "Store Kongensgade 21, 1264 København K",
+      "indoor",
+      true
+    ],
+    "digest": "ee4523a4b00c8e8ed9a10c2d4a4dc034b322d2872e694a856e8d4ea5291faaee",
+    "inventory": [],
+    "pools": [
+      {
+        "name": "Saltvandskar",
+        "kind": "leisure",
+        "add": true,
+        "temperature": [
+          37,
+          37
+        ],
+        "proof": "37 grader varmt saltvandskar til 4 personer"
+      }
+    ]
+  },
+  {
+    "sectionId": "dk-amazing-space-angleterre",
+    "website": "https://amazing-space.dk/hotel-dangleterre/",
+    "url": "https://www.dangleterre.com/da/wellness",
+    "checkedAt": "2026-12-31T10:58:26.543Z",
+    "destination": [
+      "Amazing Space Hotel d’Angleterre",
+      "Amazing Space",
+      "101",
+      "Amazing Space Hotel d’Angleterre",
+      "Hovedvagtsgade 3, 1103 København K",
+      "indoor",
+      true
+    ],
+    "digest": "6942338a897c3a135940a201403f052a1dcaab94d670990e4eea89dcbeb3c301",
+    "inventory": [],
+    "pools": [
+      {
+        "name": "Indendørs pool",
+        "kind": "leisure",
+        "add": true,
+        "measuredLength": 12,
+        "width": 10,
+        "proof": "Spaen rummer en indendørs swimmingpool på 10 x 12 meter"
       }
     ]
   },

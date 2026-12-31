@@ -58,7 +58,7 @@ export function updateKlippanHolidayWarmPool({ opening, holiday, url, today, hou
     for (const [label, dates] of entries) {
       const blocks = copy.filter(rows => rows[0] === label);
       if (blocks.length !== 1) continue;
-      const evidence = blocks[0].filter(line => /^\d{2}:\d{2}-\d{2}:\d{2} Fri lek i 25:an bana 1-4, 70cm djup i varmvattenbassängen$/u.test(line));
+      const evidence = blocks[0].filter(line => /^\d{2}:\d{2}-\d{2}:\d{2} Fri lek i 25:an bana 1-4, 70\s*cm djup i varmvattenbassängen$/u.test(line));
       if (evidence.length !== 1) continue;
       const [window] = clockRanges(evidence[0]) ?? [];
       if (!window) continue;

@@ -2448,7 +2448,32 @@
       "lineBreakRows": true,
       "priceRows": "^Pris: \\d+(?: \\d{3})? kr eller \\d+ kr som tillägg till behandling$",
       "requiredPriceRows": 1,
-      "retainLastGoodOnFailure": true
+      "retainLastGoodOnFailure": true,
+      "terms": "^(?:Tid: Du bestämmer takten, men avsätt minst 2 timmar|Entré ingår om man har en bokad behandling)",
+      "requireTerms": true
+    },
+    {
+      "url": "https://grandhotel.se/spa-fitness/dagspa",
+      "title": "Grand Start – frukost och Nordiska badet",
+      "heading": "GRAND START",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^Pris: \\d(?: \\d{3})? kr, endast mån-tors\\.$",
+      "terms": "^\\(frukost \\+ spa\\) Börja dagen i Cadierbaren (?:med|för) en Grand Frukost",
+      "requiredPriceRows": 1,
+      "requireTerms": true
+    },
+    {
+      "url": "https://grandhotel.se/spa-fitness/dagspa",
+      "title": "Head Start – frukost, massage och spa",
+      "heading": "HEAD START",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^Pris: \\d(?: \\d{3})? kr, mån-sön\\.$",
+      "terms": "^\\(frukost \\+ spa\\) Börja dagen i Cadierbaren (?:med|för) en Grand Frukost",
+      "requiredPriceRows": 1,
+      "requireTerms": true,
+      "priceStart": "Eller gör allt"
     }
   ],
   "granso-slott-spa": [
@@ -2779,6 +2804,55 @@
       "prices": true,
       "caption": "Priser för enkelbad",
       "priceRows": "^(?:Vuxen|Pensionär|Barn|[12] vux(?:en|na))"
+    },
+    {
+      "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/priser-pa-norrtalje-badhus/",
+      "title": "Årskort – alla kommunens badanläggningar 2026",
+      "prices": true,
+      "caption": "Priser för årskort",
+      "rows": "tr",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31",
+      "priceRows": "^Badkort Norrtälje kommun (?:vuxen|pensionär–studerande|barn), gäller på kommunens samtliga badanläggningar",
+      "exactPriceRows": {
+        "Badkort Norrtälje kommun vuxen, gäller på kommunens samtliga badanläggningar – 2 650 kr (2027: 2 750 kr)": "Badkort Norrtälje kommun vuxen, gäller på kommunens samtliga badanläggningar – 2 650 kr",
+        "Badkort Norrtälje kommun pensionär–studerande, gäller på kommunens samtliga badanläggningar – 1 750 kr (2027: 1 850 kr)": "Badkort Norrtälje kommun pensionär–studerande, gäller på kommunens samtliga badanläggningar – 1 750 kr"
+      },
+      "requiredPriceRows": 3
+    },
+    {
+      "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/priser-pa-norrtalje-badhus/",
+      "title": "Årskort – alla kommunens badanläggningar 2027",
+      "prices": true,
+      "caption": "Priser för årskort",
+      "rows": "tr",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "priceRows": "^Badkort Norrtälje kommun (?:vuxen|pensionär–studerande|barn), gäller på kommunens samtliga badanläggningar",
+      "exactPriceRows": {
+        "Badkort Norrtälje kommun vuxen, gäller på kommunens samtliga badanläggningar – 2 650 kr (2027: 2 750 kr)": "Badkort Norrtälje kommun vuxen, gäller på kommunens samtliga badanläggningar – 2 750 kr",
+        "Badkort Norrtälje kommun pensionär–studerande, gäller på kommunens samtliga badanläggningar – 1 750 kr (2027: 1 850 kr)": "Badkort Norrtälje kommun pensionär–studerande, gäller på kommunens samtliga badanläggningar – 1 850 kr"
+      },
+      "requiredPriceRows": 3
+    },
+    {
+      "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/priser-pa-norrtalje-badhus/",
+      "title": "Klippkort 10 gånger – alla kommunens bad, giltigt 2 år",
+      "selector": "main:has(h2:contains(\"Klippkort 10 gånger gäller på alla bad i kommunen (giltligt 2 år från inköpsdatum)\"))",
+      "caption": "Priser för klippkort 10 gånger",
+      "rows": "tr",
+      "prices": true,
+      "priceRows": "^(?:Vuxen från 19 år|Pensionär–studerande|Barn 3–18 år)\\b",
+      "requiredPriceRows": 3
+    },
+    {
+      "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/priser-pa-norrtalje-badhus/",
+      "title": "6-månaderskort – alla kommunens badanläggningar",
+      "caption": "Priser för 6 månaders-kort",
+      "rows": "tr",
+      "prices": true,
+      "priceRows": "^Badkort Norrtälje kommun (?:vuxen|pensionär–studerande|barn)(?:,)? gäller på kommunens samtliga badanläggni(?:ngar|ng|gar)",
+      "requiredPriceRows": 3
     }
   ],
   "hallstavik-utomhusbad": [
@@ -2789,6 +2863,55 @@
       "caption": "Priser för enkelbad",
       "rows": "tr",
       "priceRows": "^(?:Vuxen|Pensionär|Barn|En vuxen|Två vuxna)"
+    },
+    {
+      "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/priser-pa-norrtalje-badhus/",
+      "title": "Årskort – alla kommunens badanläggningar 2026",
+      "prices": true,
+      "caption": "Priser för årskort",
+      "rows": "tr",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31",
+      "priceRows": "^Badkort Norrtälje kommun (?:vuxen|pensionär–studerande|barn), gäller på kommunens samtliga badanläggningar",
+      "exactPriceRows": {
+        "Badkort Norrtälje kommun vuxen, gäller på kommunens samtliga badanläggningar – 2 650 kr (2027: 2 750 kr)": "Badkort Norrtälje kommun vuxen, gäller på kommunens samtliga badanläggningar – 2 650 kr",
+        "Badkort Norrtälje kommun pensionär–studerande, gäller på kommunens samtliga badanläggningar – 1 750 kr (2027: 1 850 kr)": "Badkort Norrtälje kommun pensionär–studerande, gäller på kommunens samtliga badanläggningar – 1 750 kr"
+      },
+      "requiredPriceRows": 3
+    },
+    {
+      "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/priser-pa-norrtalje-badhus/",
+      "title": "Årskort – alla kommunens badanläggningar 2027",
+      "prices": true,
+      "caption": "Priser för årskort",
+      "rows": "tr",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "priceRows": "^Badkort Norrtälje kommun (?:vuxen|pensionär–studerande|barn), gäller på kommunens samtliga badanläggningar",
+      "exactPriceRows": {
+        "Badkort Norrtälje kommun vuxen, gäller på kommunens samtliga badanläggningar – 2 650 kr (2027: 2 750 kr)": "Badkort Norrtälje kommun vuxen, gäller på kommunens samtliga badanläggningar – 2 750 kr",
+        "Badkort Norrtälje kommun pensionär–studerande, gäller på kommunens samtliga badanläggningar – 1 750 kr (2027: 1 850 kr)": "Badkort Norrtälje kommun pensionär–studerande, gäller på kommunens samtliga badanläggningar – 1 850 kr"
+      },
+      "requiredPriceRows": 3
+    },
+    {
+      "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/priser-pa-norrtalje-badhus/",
+      "title": "Klippkort 10 gånger – alla kommunens bad, giltigt 2 år",
+      "selector": "main:has(h2:contains(\"Klippkort 10 gånger gäller på alla bad i kommunen (giltligt 2 år från inköpsdatum)\"))",
+      "caption": "Priser för klippkort 10 gånger",
+      "rows": "tr",
+      "prices": true,
+      "priceRows": "^(?:Vuxen från 19 år|Pensionär–studerande|Barn 3–18 år)\\b",
+      "requiredPriceRows": 3
+    },
+    {
+      "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/priser-pa-norrtalje-badhus/",
+      "title": "6-månaderskort – alla kommunens badanläggningar",
+      "caption": "Priser för 6 månaders-kort",
+      "rows": "tr",
+      "prices": true,
+      "priceRows": "^Badkort Norrtälje kommun (?:vuxen|pensionär–studerande|barn)(?:,)? gäller på kommunens samtliga badanläggni(?:ngar|ng|gar)",
+      "requiredPriceRows": 3
     }
   ],
   "halmstad-arena-bad": [
@@ -4228,8 +4351,21 @@
   ],
   "kokpunkten": [
     {
-      "url": "https://kokpunkten.se/kop-entrebiljett/",
-      "title": "Köp entrébiljett till actionbadet"
+      "url": "https://kokpunkten.se/kop-biljetter/",
+      "title": "Actionbad, relax och kombobiljetter – dynamiska webbpriser",
+      "prices": true,
+      "selector": ".fusion-text",
+      "rows": "p",
+      "priceRows": "^(?:Entrébiljetter till Actionbadet! Pris online från \\d+ kr, styrs av ankomsttid\\.|Relax & Combo-entréer Pris online från \\d+ kr)$",
+      "requiredPriceRows": 2
+    },
+    {
+      "url": "https://kokpunkten.se/priser-och-biljetter/",
+      "title": "Dynamiska priser och tillägg för drop-in",
+      "selector": ".fusion-text",
+      "rows": "p",
+      "match": "dynamiska priser",
+      "terms": "^På Kokpunkten Actionbad har vi dynamiska priser\\..*drop in-biljetter.*mer än webb-biljetter\\.$"
     }
   ],
   "kopings-bad-och-sport": [
@@ -4679,6 +4815,13 @@
       "prices": true,
       "priceRows": "^(?:Vuxen:|Pensionär:|Ungdom: upp till 18 år samt studerande:) Terminskort \\d+ kr eller \\d+ kr /gång$",
       "terms": "^(?:Vuxen:|Pensionär:|Ungdom: upp till 18 år samt studerande:) Terminskort \\d+ kr eller \\d+ kr /gång$"
+    },
+    {
+      "url": "https://alvsjoaiksimning.se/oppet-hus",
+      "title": "Älvsjö AIK Öppet hus – barn och ungdomar upp till 20 år",
+      "selector": "main:has(h1:contains('Öppet hus – simma, lek och träna i Långbrohallen')):has(p:contains('alla barn och ungdomar upp till 20 år')):has(p:contains('Fredagar kl. 17.00–18.00')):has(p:contains('Öppet hus kostar inget och ingen föranmälan behövs.'))",
+      "rows": "p",
+      "terms": "^(?:Gratis, ingen anmälan|Fredagar kl[.] 17[.]00–18[.]00)$"
     }
   ],
   "larkans-familjebad": [
@@ -5899,7 +6042,83 @@
   "nordpoolen": [
     {
       "url": "https://nordpoolen.com/sasongskort",
-      "title": "Priser för kort och morgonbad"
+      "title": "Badkort – 12-kort (giltighetstid 2 år)",
+      "selector": ".pagecontent",
+      "heading": "12-kort (giltighetstid 2 år)",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^Vuxen: \\d+ kr Ungdom: \\d+ kr$",
+      "requiredPriceRows": 1
+    },
+    {
+      "url": "https://nordpoolen.com/sasongskort",
+      "title": "Badkort – 3-månaderskort",
+      "selector": ".pagecontent",
+      "heading": "3-månaderskort",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^Vuxen: \\d+ kr Ungdom: \\d+ kr$",
+      "requiredPriceRows": 1
+    },
+    {
+      "url": "https://nordpoolen.com/sasongskort",
+      "title": "Badkort – 6-månaderskort",
+      "selector": ".pagecontent",
+      "heading": "6-månaderskort",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^Vuxen: \\d+ kr Ungdom: \\d+ kr$",
+      "requiredPriceRows": 1
+    },
+    {
+      "url": "https://nordpoolen.com/sasongskort",
+      "title": "Badkort – 9-månaderskort",
+      "selector": ".pagecontent",
+      "heading": "9-månaderskort",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^Vuxen: \\d+ kr Ungdom: \\d+ kr$",
+      "requiredPriceRows": 1
+    },
+    {
+      "url": "https://nordpoolen.com/sasongskort",
+      "title": "Badkort – 12-månaderskort",
+      "selector": ".pagecontent",
+      "heading": "12-månaderskort",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^Vuxen: \\d+ kr Ungdom: \\d+ kr$",
+      "requiredPriceRows": 1
+    },
+    {
+      "url": "https://nordpoolen.com/sasongskort",
+      "title": "Pensionärskort för bad",
+      "selector": ".pagecontent",
+      "heading": "Pensionärskort",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^(?:3|6|9|12)-månaderskort \\d+ kr$",
+      "requiredPriceRows": 4
+    },
+    {
+      "url": "https://nordpoolen.com/sasongskort",
+      "title": "Morgonbad – två timmar och 12-kort",
+      "selector": ".pagecontent",
+      "heading": "Morgonbad",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^Morgonbad (?:2 timmar|12-kort) Vuxen: \\d+ kr Ungdom: \\d+ kr$",
+      "terms": "^Gäller tisdag och torsdag 07\\.00–09\\.00\\.$",
+      "requiredPriceRows": 2,
+      "requireTerms": true
+    },
+    {
+      "url": "https://nordpoolen.com/sasongskort",
+      "title": "Villkor för badkort och åldersgräns",
+      "selector": ".pagecontent",
+      "heading": "Viktigt att veta!",
+      "rows": "p",
+      "terms": "^(?:Samtliga kort avser 3-timmarsbad\\.|Ungdom avser personer mellan 3 och 17 år\\.|Säsongskort \\(förutom 12-kort\\) är personliga\\.|Säsongskort gäller en gång per dag\\.)"
     }
   ],
   "norrahammar-sportcenter": [
@@ -5940,11 +6159,92 @@
   "norrtalje-badhus": [
     {
       "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/priser-pa-norrtalje-badhus/",
-      "title": "Priser och badentré",
+      "title": "Priser och badentré 2026",
       "prices": true,
       "caption": "Priser för enkelbad",
       "rows": "tr",
-      "priceRows": "^(?:Vuxen|Pensionär|Barn|Familj)"
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31",
+      "priceRows": "^(?:Vuxen|Pensionär|Barn|Familj)\\b",
+      "exactPriceRows": {
+        "Vuxen från 19 år – 125 kr (2027: 130 kr)": "Vuxen från 19 år – 125 kr",
+        "Pensionär–arbetslös–studerande – 85 kr (2027: 90 kr)": "Pensionär–arbetslös–studerande – 85 kr"
+      },
+      "requiredPriceRows": 5
+    },
+    {
+      "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/priser-pa-norrtalje-badhus/",
+      "title": "Priser och badentré 2027",
+      "prices": true,
+      "caption": "Priser för enkelbad",
+      "rows": "tr",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "priceRows": "^(?:Vuxen|Pensionär|Barn|Familj)\\b",
+      "exactPriceRows": {
+        "Vuxen från 19 år – 125 kr (2027: 130 kr)": "Vuxen från 19 år – 130 kr",
+        "Pensionär–arbetslös–studerande – 85 kr (2027: 90 kr)": "Pensionär–arbetslös–studerande – 90 kr"
+      },
+      "requiredPriceRows": 5
+    },
+    {
+      "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/priser-pa-norrtalje-badhus/",
+      "title": "Enkelbad – FaR prova på, med recept och legitimation, vartannat år",
+      "selector": "main:has(p:contains(\"Prova på en gång med fysisk aktivitet på recept kan nyttjas en gång vartannat år. Med uppvisande av recept och legitimation.\"))",
+      "caption": "Priser för enkelbad",
+      "rows": "tr",
+      "prices": true,
+      "priceRows": "^Fysisk aktivitet på recept \\(FaR\\) prova på 1 gång – 0 kr$",
+      "requiredPriceRows": 1
+    },
+    {
+      "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/priser-pa-norrtalje-badhus/",
+      "title": "Årskort – alla kommunens badanläggningar 2026",
+      "prices": true,
+      "caption": "Priser för årskort",
+      "rows": "tr",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31",
+      "priceRows": "^Badkort Norrtälje kommun (?:vuxen|pensionär–studerande|barn), gäller på kommunens samtliga badanläggningar",
+      "exactPriceRows": {
+        "Badkort Norrtälje kommun vuxen, gäller på kommunens samtliga badanläggningar – 2 650 kr (2027: 2 750 kr)": "Badkort Norrtälje kommun vuxen, gäller på kommunens samtliga badanläggningar – 2 650 kr",
+        "Badkort Norrtälje kommun pensionär–studerande, gäller på kommunens samtliga badanläggningar – 1 750 kr (2027: 1 850 kr)": "Badkort Norrtälje kommun pensionär–studerande, gäller på kommunens samtliga badanläggningar – 1 750 kr"
+      },
+      "requiredPriceRows": 3
+    },
+    {
+      "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/priser-pa-norrtalje-badhus/",
+      "title": "Årskort – alla kommunens badanläggningar 2027",
+      "prices": true,
+      "caption": "Priser för årskort",
+      "rows": "tr",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "priceRows": "^Badkort Norrtälje kommun (?:vuxen|pensionär–studerande|barn), gäller på kommunens samtliga badanläggningar",
+      "exactPriceRows": {
+        "Badkort Norrtälje kommun vuxen, gäller på kommunens samtliga badanläggningar – 2 650 kr (2027: 2 750 kr)": "Badkort Norrtälje kommun vuxen, gäller på kommunens samtliga badanläggningar – 2 750 kr",
+        "Badkort Norrtälje kommun pensionär–studerande, gäller på kommunens samtliga badanläggningar – 1 750 kr (2027: 1 850 kr)": "Badkort Norrtälje kommun pensionär–studerande, gäller på kommunens samtliga badanläggningar – 1 850 kr"
+      },
+      "requiredPriceRows": 3
+    },
+    {
+      "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/priser-pa-norrtalje-badhus/",
+      "title": "Klippkort 10 gånger – alla kommunens bad, giltigt 2 år",
+      "selector": "main:has(h2:contains(\"Klippkort 10 gånger gäller på alla bad i kommunen (giltligt 2 år från inköpsdatum)\"))",
+      "caption": "Priser för klippkort 10 gånger",
+      "rows": "tr",
+      "prices": true,
+      "priceRows": "^(?:Vuxen från 19 år|Pensionär–studerande|Barn 3–18 år)\\b",
+      "requiredPriceRows": 3
+    },
+    {
+      "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/priser-pa-norrtalje-badhus/",
+      "title": "6-månaderskort – alla kommunens badanläggningar",
+      "caption": "Priser för 6 månaders-kort",
+      "rows": "tr",
+      "prices": true,
+      "priceRows": "^Badkort Norrtälje kommun (?:vuxen|pensionär–studerande|barn)(?:,)? gäller på kommunens samtliga badanläggni(?:ngar|ng|gar)",
+      "requiredPriceRows": 3
     }
   ],
   "norsjo-simhall": [
@@ -6002,6 +6302,75 @@
       "freeAdmissionRow": "Det här badet har inte någon entréavgift.",
       "requiredPriceRows": 1,
       "retainLastGoodOnFailure": true
+    }
+  ],
+  "oasen-bad-motion-kungsholmen": [
+    {
+      "url": "https://www.oasenbadmotion.com/medlemskap",
+      "title": "Club Oasen – medlemskap inkl. motionssim och familjesim",
+      "selector": "#c3879:has(p:contains(\"CLUB OASEN\"))",
+      "match": "CLUB OASEN",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^Trygghetsmedlemskap 12 månader \\d[.]\\d{3}:- .*Basmedlemskap 12 månader \\d[.]\\d{3}:-",
+      "terms": "^(?:Med vårt autogiroupplägg .*I båda medlemskapen ingår motionssim samt familjesim\\.|18 års åldersgräns\\.|Detta ingår i Basmedlemskap:.*Gruppträning på land och i vatten ingår INTE\\.)",
+      "requiredPriceRows": 1,
+      "requireTerms": true
+    },
+    {
+      "url": "https://www.oasenbadmotion.com/medlemskap",
+      "title": "Club Senior – medlemskap inkl. motionssim på seniortider",
+      "selector": "#c3363:has(p:contains(\"CLUB SENIOR\"))",
+      "match": "CLUB SENIOR",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^Trygghetsmedlemskap 12 månader \\d[.]\\d{3}:- .*Basmedlemskap 12 månader \\d[.]\\d{3}:-",
+      "terms": "^(?:All träning för Club Senior medlemskap sker på:|Träning för Club Senior medlemskap på lördagar|Motionssimning sker enligt bassängschema, dock endast på seniortider)",
+      "requiredPriceRows": 1,
+      "requireTerms": true
+    },
+    {
+      "url": "https://www.oasenbadmotion.com/medlemskap",
+      "title": "Club Ungdom – medlemskap 15–17 år inkl. motionssim",
+      "selector": "#c3827:has(p:contains(\"CLUB UNGDOM\"))",
+      "match": "CLUB UNGDOM",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^Ungdomsmedlemskap 12 månader \\d[.]\\d{3}:-$",
+      "terms": "^(?:Träning för dig som är mellan 15 och 17 år|Dessa träningsaktiviteter ingår:.*Motionssimning ingår enligt bassängschema\\.)",
+      "requiredPriceRows": 1,
+      "requireTerms": true
+    },
+    {
+      "url": "https://www.oasenbadmotion.com/medlemskap",
+      "title": "Graviditetsmedlemskap inkl. motionssim",
+      "selector": "#c4918:has(p:contains(\"GRAVIDITETSMEDLEMSKAP\"))",
+      "match": "GRAVIDITETSMEDLEMSKAP",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^Månadskort för gravida \\d+:- per månad$",
+      "terms": "^Till dig som är gravid erbjuder vi ett månadskort .*Motionssimning ingår enligt bassängschema\\.$",
+      "requiredPriceRows": 1,
+      "requireTerms": true
+    },
+    {
+      "url": "https://www.oasenbadmotion.com/medlemskap",
+      "title": "Club Student – medlemskap 12 månader inkl. motionssim",
+      "selector": "#c4918",
+      "heading": "CLUB STUDENT",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^\\d[.]\\d{3}:- (?:Trygghetsmedlemskap|Basmedlemskap)$",
+      "terms": "^(?:Medlemskap för studenter 12 månader|Samma villkor gäller för studenter som för Club Oasen|För att köpa studentmedlemskap uppvisa)",
+      "requiredPriceRows": 2,
+      "requireTerms": true
+    },
+    {
+      "url": "https://www.oasenbadmotion.com/utbud/pool",
+      "title": "Familjesim endast med årsmedlemskap",
+      "selector": ".module.text",
+      "rows": "p",
+      "terms": "^(?:Motionssimma till musik, delta i vattengympa eller kom på våra familjesimtider\\.|Endast medlemmar \\(årsmedlemskap\\) får delta på familjesim)"
     }
   ],
   "oasen-sim-och-ishall": [
@@ -6581,6 +6950,55 @@
       "caption": "Priser för enkelbad",
       "rows": "tr",
       "priceRows": "^(?:Vuxen|Pensionär|Barn|En vuxen|Två vuxna)"
+    },
+    {
+      "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/priser-pa-norrtalje-badhus/",
+      "title": "Årskort – alla kommunens badanläggningar 2026",
+      "prices": true,
+      "caption": "Priser för årskort",
+      "rows": "tr",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31",
+      "priceRows": "^Badkort Norrtälje kommun (?:vuxen|pensionär–studerande|barn), gäller på kommunens samtliga badanläggningar",
+      "exactPriceRows": {
+        "Badkort Norrtälje kommun vuxen, gäller på kommunens samtliga badanläggningar – 2 650 kr (2027: 2 750 kr)": "Badkort Norrtälje kommun vuxen, gäller på kommunens samtliga badanläggningar – 2 650 kr",
+        "Badkort Norrtälje kommun pensionär–studerande, gäller på kommunens samtliga badanläggningar – 1 750 kr (2027: 1 850 kr)": "Badkort Norrtälje kommun pensionär–studerande, gäller på kommunens samtliga badanläggningar – 1 750 kr"
+      },
+      "requiredPriceRows": 3
+    },
+    {
+      "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/priser-pa-norrtalje-badhus/",
+      "title": "Årskort – alla kommunens badanläggningar 2027",
+      "prices": true,
+      "caption": "Priser för årskort",
+      "rows": "tr",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "priceRows": "^Badkort Norrtälje kommun (?:vuxen|pensionär–studerande|barn), gäller på kommunens samtliga badanläggningar",
+      "exactPriceRows": {
+        "Badkort Norrtälje kommun vuxen, gäller på kommunens samtliga badanläggningar – 2 650 kr (2027: 2 750 kr)": "Badkort Norrtälje kommun vuxen, gäller på kommunens samtliga badanläggningar – 2 750 kr",
+        "Badkort Norrtälje kommun pensionär–studerande, gäller på kommunens samtliga badanläggningar – 1 750 kr (2027: 1 850 kr)": "Badkort Norrtälje kommun pensionär–studerande, gäller på kommunens samtliga badanläggningar – 1 850 kr"
+      },
+      "requiredPriceRows": 3
+    },
+    {
+      "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/priser-pa-norrtalje-badhus/",
+      "title": "Klippkort 10 gånger – alla kommunens bad, giltigt 2 år",
+      "selector": "main:has(h2:contains(\"Klippkort 10 gånger gäller på alla bad i kommunen (giltligt 2 år från inköpsdatum)\"))",
+      "caption": "Priser för klippkort 10 gånger",
+      "rows": "tr",
+      "prices": true,
+      "priceRows": "^(?:Vuxen från 19 år|Pensionär–studerande|Barn 3–18 år)\\b",
+      "requiredPriceRows": 3
+    },
+    {
+      "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/priser-pa-norrtalje-badhus/",
+      "title": "6-månaderskort – alla kommunens badanläggningar",
+      "caption": "Priser för 6 månaders-kort",
+      "rows": "tr",
+      "prices": true,
+      "priceRows": "^Badkort Norrtälje kommun (?:vuxen|pensionär–studerande|barn)(?:,)? gäller på kommunens samtliga badanläggni(?:ngar|ng|gar)",
+      "requiredPriceRows": 3
     }
   ],
   "rimnersbadet": [
@@ -7558,9 +7976,19 @@
   "storfors-simbassang": [
     {
       "url": "https://storfors.se/upplevaochgora/idrottsanlaggningar.787.html",
-      "title": "Motionssim och bassänghyra",
-      "selector": "#h-Simbassang + p",
-      "match": "Filipstads simklubb motionssim"
+      "title": "Bassänghyra för kommuninvånare (inte allmän badentré)",
+      "selector": ".pagecontent",
+      "heading": "Simbassäng",
+      "rows": "p",
+      "priceStart": "Det går även bra för kommuninvånarna",
+      "prices": true,
+      "priceRows": "^Bassänghyra för kommuninvånare – \\d+ kronor per timme via Bokamera$",
+      "terms": "^Storfors kommun .*Bassängen används i första hand av skolan för simundervisning\\.$",
+      "requiredPriceRows": 1,
+      "requireTerms": true,
+      "exactPriceRows": {
+        "Det går även bra för kommuninvånarna att hyra bassängen via Bokamera (länk finns längst ner på sidan) till en kostnad på 300 kronor per timme. På torsdagar erbjuder Filipstads simklubb motionssim klockan 19.00-20.00 under terminstid (ej under skollov).": "Bassänghyra för kommuninvånare – 300 kronor per timme via Bokamera"
+      }
     }
   ],
   "storsjobadet": [
@@ -7865,7 +8293,11 @@
   "sundinska-vreten": [
     {
       "url": "https://vastmanland.rbu.se/bad/",
-      "title": "Provbad och medlemsvillkor"
+      "title": "Provbad och medlemsvillkor",
+      "selector": "article .prose:has(p:contains('två varmbassänger')):has(p:contains('Medlemskap i RBU Västerås'))",
+      "rows": "p",
+      "termsStart": "Kontakta oss innan du kommer",
+      "terms": "^(?:Vill du komma och bada med oss\\? Varmt välkommen att komma och prova på 2ggr utan kostnad[.]|Kostnad: Medlemskap i RBU Västerås)$"
     }
   ],
   "sundstabadet": [
@@ -9763,8 +10195,12 @@
       "url": "https://hotelrivierastrand.se/relax-aktivitet/poolday/",
       "prices": true,
       "lineBreakRows": true,
-      "selector": "p:contains('Pris (vuxen)')",
-      "priceRows": "^Pris (\\(vuxen\\)|för medföljande barn)"
+      "selector": "body.page-id-10969 main:has(p:contains(\"Erbjuds söndag–torsdag under oktober–april.\"))",
+      "priceRows": "^Pris (\\(vuxen\\)|för medföljande barn)",
+      "rows": "p,li",
+      "terms": "^(?:Erbjuds söndag–torsdag under oktober–april\\.|Erbjuds inte under lov, jul och nyår, 18 december och 3 januari\\.|Tillgång till Poolhuset, japanska pooler och bastu kl\\. 13\\.00–17\\.00|Lunchbuffé i restaurangen kl 12\\.00)",
+      "requiredPriceRows": 2,
+      "requireTerms": true
     }
   ],
   "santai-spa-skogshojd": [
@@ -10616,6 +11052,28 @@
       "priceRows": "^Från \\d+ SEK per person$",
       "requiredPriceRows": 1,
       "retainLastGoodOnFailure": true
+    },
+    {
+      "url": "https://selmaspa.se/paket/dagspa-med-frukost-familj/",
+      "title": "Dagspa med frukost – familj med barn 2–12 år",
+      "selector": "main:has(h1:contains(\"Dagspa med frukost – familj\")):has(li:contains(\"Bokningsbart för sällskap med barn (2-12 år).\")):has(p:contains(\"Paketet är tillgängligt under utvalda perioder\"))",
+      "rows": "h5,p,li",
+      "prices": true,
+      "priceRows": "^\\d+ SEK per vuxen och \\d+ SEK per barn$",
+      "terms": "^(?:Paketet är tillgängligt under utvalda perioder|Tillgängliga tider visas i bokningskalendern|Tillgång till vårt spa- och wellnessområde 09:00-13:00\\.|Bokningsbart för sällskap med barn \\(2-12 år\\)\\.|Paketet är bokningsbart för vuxna med barn\\.)",
+      "requiredPriceRows": 1,
+      "requireTerms": true
+    },
+    {
+      "url": "https://selmaspa.se/paket/dagspa-med-lunch-familj/",
+      "title": "Dagspa med lunch – familj med barn 2–12 år",
+      "selector": "main:has(h1:contains(\"Dagspa med lunch – familj\")):has(li:contains(\"Bokningsbart för sällskap med barn (2-12 år).\")):has(p:contains(\"Paketet är tillgängligt under utvalda perioder\"))",
+      "rows": "h5,p,li",
+      "prices": true,
+      "priceRows": "^\\d+ SEK per vuxen och \\d+ SEK per barn$",
+      "terms": "^(?:Paketet är tillgängligt under utvalda perioder|Tillgängliga tider visas i bokningskalendern|Tillgång till vårt spa- och wellnessområde 11:00-15:00\\.|Bokningsbart för sällskap med barn \\(2-12 år\\)\\.|Paketet är bokningsbart för vuxna med barn\\.)",
+      "requiredPriceRows": 1,
+      "requireTerms": true
     }
   ],
   "sibbarps-kallbadhus": [
@@ -11004,6 +11462,64 @@
       "terms": "^Ja, vi har kvällsspa på 2 timmar",
       "requireTerms": true,
       "requiredPriceRows": 1
+    }
+  ],
+  "bjornbadet": [
+    {
+      "url": "https://boka.se/bjornrikeskiclub/",
+      "format": "bokaSeCards",
+      "canonical": "https://boka.se/bjornrikeskiclub",
+      "advertisedAt": "https://bjornrikeskiclub.se/bjornbadet",
+      "prices": true,
+      "title": "Vuxna – 2 timmar (gruppens totala pris)",
+      "categoryId": "entre-vuxen-2-h",
+      "categoryHeading": "Entré vuxen 2 h",
+      "offerPattern": "^Entré (?:1 vuxen|[2-7] vuxna) - 2 h$",
+      "duration": "120 min",
+      "requiredPriceRows": 7
+    },
+    {
+      "url": "https://boka.se/bjornrikeskiclub/",
+      "format": "bokaSeCards",
+      "canonical": "https://boka.se/bjornrikeskiclub",
+      "advertisedAt": "https://bjornrikeskiclub.se/bjornbadet",
+      "prices": true,
+      "title": "Barn upp till 15 år – 2 timmar (gruppens totala pris)",
+      "categoryId": "entre-barn-upp-till-15-ar-2-h",
+      "categoryHeading": "Entré barn upp till 15 år 2 h",
+      "offerPattern": "^Entré [12] barn - upp till 15 år, 2 h$",
+      "duration": "120 min",
+      "requiredPriceRows": 2
+    },
+    {
+      "url": "https://boka.se/bjornrikeskiclub/",
+      "format": "bokaSeCards",
+      "canonical": "https://boka.se/bjornrikeskiclub",
+      "advertisedAt": "https://bjornrikeskiclub.se/bjornbadet",
+      "prices": true,
+      "title": "Familjepaket – 2 timmar (barn upp till 15 år, gruppens totala pris)",
+      "categoryId": "entre-familjepaket-2-h",
+      "categoryHeading": "Entré familjepaket 2 h",
+      "offerPattern": "^Familjepaket (?:1 vuxen|[2-8] vuxna) & [1-8] barn, 2 h$",
+      "duration": "120 min",
+      "descriptionPattern": "upp till 15 år[.]",
+      "requiredPriceRows": 10,
+      "omitOfferNames": [
+        "Familjepaket 7 vuxna & 7 barn"
+      ]
+    },
+    {
+      "url": "https://boka.se/bjornrikeskiclub/",
+      "format": "bokaSeCards",
+      "canonical": "https://boka.se/bjornrikeskiclub",
+      "advertisedAt": "https://bjornrikeskiclub.se/bjornbadet",
+      "prices": true,
+      "title": "Vuxna – 3 timmar (gruppens totala pris)",
+      "categoryId": "entre-vuxen-3-h",
+      "categoryHeading": "Entré vuxen 3 h",
+      "offerPattern": "^Entré (?:1 vuxen|[2-4] vuxna) - 3 h$",
+      "duration": "180 min",
+      "requiredPriceRows": 4
     }
   ]
 }

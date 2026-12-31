@@ -28,7 +28,7 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     page.keys = [...new Set([...page.keys, ...articleKeys(rule)])];
   }
 }
-for (const market of ["dk", "no", "is"]) {
+for (const market of ["ax", "dk", "no", "is"]) {
   const local = [...pages.values()].filter(page => page.sectionId.startsWith(market + "-"));
   const prices = ticketReviewSlots(local.filter(page => page.keys.includes("admission")).map(page => page.url));
   const other = weeklyReviewSlots(local.filter(page => !prices.has(page.url)).map(page => page.url));

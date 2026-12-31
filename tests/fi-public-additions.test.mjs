@@ -496,42 +496,7 @@ test("Kaupinoja header week plus holiday post, Jurttasauna not merged",()=>{
   assert.throws(()=>route.parse(home,source,route.id),/page missing/);
 });
 
-test("Jurttasauna Saunatemppeli week plus Wed morning sauna, holidays unconfirmed",()=>{
-  const route = publicAdditions.find(v=>v.id==="fi-saunatemppeli-tampere");
-  const source = {url:route.url,checkedAt};
-  const page = '<title>SAUNATEMPPELI | Rauhallinen yleinen sauna Tampereella</title>'+
-    '<link rel="canonical" href="https://www.saunatemppeli.fi"><main>'+
-    "MON-FRI 17-21 SAT-SUN 15-21 MORNING SAUNA EVERY WEDNESDAY FROM 8 TO 10 "+
-    "No reservation needed, tickets from the Kaupinoja ticket office "+
-    "Every second tuesday of the month, sauna closed for maintenance "+
-    "Gentle talking is allowed MON-WED KAUPINOJA, TAMPERE Kaupinpuistonkatu 1A, 33500 Tampere "+
-    "Aamusauna keskiviikkoisin 8-10 "+
-    "10€ (mobile pay, korttimaksu, kymppikortti) Maksu Saunatemppelin lämmittäjälle, Kaupinojan sauna ei auki aamusaunan yhteydessä. "+
-    "Joulukuun pyhät 🌝 Muuten ollaan auki normaalisti! "+
-    "Yksityisvuorot arkisin 15-17 ja la-su 12-15.</main>";
-  const result = route.parse(page,source,route.id);
-  assert.deepEqual(result.hours[0].week[0],[{start:1020,end:1260}]);
-  assert.deepEqual(result.hours[0].week[6],[{start:900,end:1260}]);
-  assert.deepEqual(result.hours[1].label,"Aamusauna");
-  assert.deepEqual(result.hours[1].week[2],[{start:480,end:600}]);
-  assert.deepEqual(result.hours[1].week[0],[]);
-  assert.deepEqual(result.exceptions.map(e=>e.from),
-    ["2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-31","2027-01-01","2027-01-06","2027-01-12"]);
-  assert.ok(result.exceptions.filter(e=>e.from!=="2027-01-12").every(e=>e.unconfirmed));
-  assert.deepEqual(result.exceptions.find(e=>e.from==="2027-01-12").intervals,[]);
-  assert.equal(result.hours[0].validTo,"2027-01-31");
-  // Seed notes already matched verbatim before this round (owns vs
-  // actual catalogue seed verified 2026-12-12, worker-d r7).
-  assert.equal(result.hours[0].notes.length,3);
-  assert.ok(route.ownsPrevious({...result,sources:{hours:source}},result,new Date(checkedAt)));
-  assert.throws(()=>route.parse(page.replace("MON-FRI 17-21","MON-FRI 18-21"),source,route.id),/review/);
-  assert.throws(()=>route.parse(page.replace("FROM 8 TO 10","FROM 9 TO 10"),source,route.id),/review/);
-  assert.throws(()=>route.parse(page.replace("Joulukuun pyhät 🌝 Muuten ollaan auki normaalisti!","Jouluna suljettu 24.-26.12."),source,route.id),/review/);
-  assert.throws(()=>route.parse(page.replace("https://www.saunatemppeli.fi","https://example.fi"),source,route.id),/identity/);
-  assert.throws(()=>route.parse(page,{...source,checkedAt:route.through+"T22:00:00Z"},route.id),/edition/);
-});
-
-test("Löyly/BASE/Merimasku sauna hours, Christmas proven only where published",()=>{
+test("Löyly/Merimasku sauna hours, Christmas proven only where published",()=>{
   const byId=id=>publicAdditions.find(v=>v.id===id);
   const loyly=byId("fi-loyly-helsinki");
   const lhtml='<title>Aukioloajat ja yhteystiedot | Löyly Helsinki</title><main>'+
@@ -543,12 +508,6 @@ test("Löyly/BASE/Merimasku sauna hours, Christmas proven only where published",
   assert.deepEqual(lr.hours[0].week[2],[{start:540,end:660},{start:780,end:1320}]);
   assert.deepEqual(lr.exceptions.find(e=>e.from==="2026-12-26").intervals,[{start:540,end:660},{start:780,end:1380}]);
   assert.equal(lr.exceptions.find(e=>e.from==="2026-12-23").unconfirmed,true);
-  const base=check("base","SAUNA | Base Eat & Heat",
-    "Sauna on avoinna päivittäin klo 12–22 Kahden tunnin yleinen saunavuoro: 25€ "+
-    "Saunavuoro tulee maksaa varauksen yhteydessä. "+
-    "Klo 18 alkaen saunavuoro on vain täysi-ikäisille (K-18). Tämä tarkoittaa, että viimeinen saunavuoro lasten kanssa on varattava klo 16. "+
-    "Muina aikoina yli 6-vuotiaat ovat tervetulleita saunomaan huoltajan seurassa.","12–22");
-  assert.ok(base.exceptions.every(e=>e.unconfirmed));
   const meri=check("merimaskun","Merimaskun Rantamakasiini | Ravintola | vierassvenesatama | Merimasku | Naantali",
     "KYLMÄUINTI ALKAA MARRASKUUSSA 7.11.2026! Avoinna 7.11.2026 lähtien: Tiistaisin klo 18.00 - 21.00 Lauaintaisin klo 12.00 - 20.00 "+
     "KAUSI 2026-2027 HINNAT 1 kerta 10 € 5 kertaa 45 € 10 kertaa 80 € Ravintola Ravintola "+

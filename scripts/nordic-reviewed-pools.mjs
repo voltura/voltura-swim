@@ -143,6 +143,28 @@ function recordGeometryEdition(section, review, source, rechecked) {
   return true;
 }
 
+// The old Lýsulaugar label embedded the usual temperature instead of
+// the basin identity. The municipality separately gives the wider range of
+// water temperature fluctuations. Retire only this exact historical label,
+// not other basins or independently reviewed measurements.
+function normalizeLysulaugarMainPool(section, review, source) {
+  if (section.id !== "is-lysuholslaug" || section.website !== "https://lysulaugar.is/" ||
+      section.address !== "Lýsuhóli, 356 Snæfellsbæ" || section.environment !== "outdoor" ||
+      source.url !== "https://www.snb.is/is/thjonusta/ithrottir-og-tomstundir/sundlaugar/lysulaugar" ||
+      review.digest !== "3a03faad40d23e9bcbbdcbc5eb88bf0aa61caff75a1cc299df35964714bdde7c" ||
+      Date.parse(source.checkedAt) < Date.parse(review.checkedAt) ||
+      !isDeepStrictEqual(section.sources.poolMeasurements, {url:"https://lysulaugar.is/",checkedAt:"2026-12-10T21:30:00.000Z"}) ||
+      !isDeepStrictEqual(section.pools.map(pool=>pool.name), ["Stóra laugin (28–34°C)","Heitur pottur 38–40°C","Heitur pottur 40–42°C","Kaldur pottur 4–6°C"]) ||
+      !isDeepStrictEqual(section.pools[0], {name:"Stóra laugin (28–34°C)",kind:"leisure"})) return false;
+  section.pools[0].name = "Stóra laugin";
+  if (section.visit && Array.isArray(section.visit.notes) && Array.isArray(section.visit.links)) {
+    const note = "Eldri skráning 10. desember 2026 nefndi 28–34 °C í stóru lauginni. Nú staðfestir sveitarfélagið að vatnshiti sveiflist á bilinu 24–35 °C; hitinn fer eftir aðstæðum.";
+    if (!section.visit.notes.includes(note)) section.visit.notes.push(note);
+    if (!section.visit.links.some(link=>link.url===source.url)) section.visit.links.push({title:"Sveiflur í vatnshita samkvæmt sveitarfélaginu",url:source.url});
+  }
+  return true;
+}
+
 export function recordNordicPoolReview(section, review, source, rechecked = false) {
   if (review.geometryPrior) return recordGeometryEdition(section, review, source, rechecked);
   if (review.inventory?.length === 0) return recordFirstLayout(section, review, source, rechecked);
@@ -155,7 +177,7 @@ export function recordNordicPoolReview(section, review, source, rechecked = fals
     section.pools.every((pool, n) => pool.name === review.inventory[n]);
   const same = old => rechecked && old?.url === source.url && Date.parse(old.checkedAt) >= Date.parse(review.checkedAt) &&
     Date.parse(old.checkedAt) <= Date.parse(source.checkedAt);
-  let changed = false;
+  let changed = normalizeLysulaugarMainPool(section, review, source);
   // A summer heating target is not a year-round water temperature.
   // Limit this retirement to the one unqualified, dated legacy value.
   const seasonal = review.seasonal;

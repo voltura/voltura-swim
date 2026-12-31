@@ -20,7 +20,14 @@ test("Iceland verified visitor facts reach a live snapshot without changing hour
   const reviewedSeed = await snapshot();
   // This regression covers the original December 11 seed edition; new
   // December 31 destinations have a separate full-inventory replay test.
-  reviewedSeed.facilities = reviewedSeed.facilities.filter(f => !["is-hvanndalir-spa", "is-meisauna-akureyri", "is-bryggjusauna", "is-kria-fargufa", "is-fosshotel-reykholt-spa", "is-silfra-spa", "is-skalakot-spa"].includes(f.id));
+  reviewedSeed.facilities = reviewedSeed.facilities.filter(f => !["is-hvanndalir-spa", "is-meisauna-akureyri", "is-bryggjusauna", "is-kria-fargufa", "is-fosshotel-reykholt-spa", "is-silfra-spa", "is-skalakot-spa", "is-sundlaugin-bodathingi"].includes(f.id));
+  // Hellulaug's December 31 conditional access correction has its own replay test.
+  // Use the original visitor review here to avoid enabling unrelated later rules.
+  const hellulaug = venue("is-hellulaug", reviewedSeed).sections[0];
+  hellulaug.sources.visit = {url: "https://www.flokalundur.is/is/blog/hellulaug", checkedAt: "2026-12-11T11:43:37.027Z"};
+  hellulaug.visit.notes = hellulaug.visit.notes.map(note => note.startsWith("Ferðavefir lýsa ókeypis baði með valfrjálsu framlagi.")
+    ? "Ferðavefir lýsa ókeypis baði með valfrjálsu framlagi. Enginn staðfestur fastur opnunartími liggur fyrir." : note);
+  hellulaug.visit.links = hellulaug.visit.links.filter(link => link.url !== "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/sumarid-i-vesturbyggd/");
   const old = structuredClone(reviewedSeed);
   // Build the "live" snapshot the merge starts from: revert only what the
   // merge contract actually carries (source-date gated in
@@ -137,7 +144,7 @@ test("Iceland keeps distinct dated admission prices from the same tariff URL", a
 
 test("Iceland catalogue facts are schema-valid and match the verified corrections", async () => {
   const data = await snapshot();
-  assert.equal(data.facilities.length, 166);
+  assert.equal(data.facilities.length, 167);
   const seen = new Set();
   for (const facility of data.facilities) {
     assert.ok(!seen.has(facility.id), `duplicate venue ${facility.id}`);

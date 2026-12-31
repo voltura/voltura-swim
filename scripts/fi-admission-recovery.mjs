@@ -1,6 +1,6 @@
 import { isDeepStrictEqual } from "node:util";
 import { finnishTicketDocuments } from "./fi-ticket-documents.mjs";
-import { finnishTicketPages } from "./fi-ticket-pages.mjs";
+import { finnishTicketPages, finnishTicketMigrationAge } from "./fi-ticket-pages.mjs";
 import { finnishPlainAdmissionSource } from "./fi-browser-source.mjs";
 
 const halfHourMs = 30 * 60 * 1000;
@@ -18,8 +18,8 @@ function existingProof(section, adapter, page, checkedAt) {
       !Number.isFinite(Date.parse(row.checkedAt)) || Date.parse(row.checkedAt) > Date.parse(checkedAt))) return;
   const values = entries.map(({url: _url, checkedAt: _timestamp, ...row}) => row);
   // Recover only an existing, fully owned offer: exact content, same URL.
-  // New products, changed sources, partial ownership, and documentary
-  // migrations remain the normal scheduled collector's responsibility.
+  // New products, partial ownership and documentary migrations remain
+  // the normal scheduled collector's responsibility.
   const matches = adapter === "finnishTicketDocument" ? isDeepStrictEqual(values, [item.offer]) :
     isDeepStrictEqual(values, item.updated ?? item.offers) || isDeepStrictEqual(values, item.offers);
   if (!matches) return;
@@ -29,6 +29,7 @@ function existingProof(section, adapter, page, checkedAt) {
 export function finnishAdmissionRecoveryGroups(candidate, checkedAt, limit = FI_ADMISSION_RECOVERY_LIMIT) {
   if (candidate.market !== "fi" || !Number.isFinite(Date.parse(checkedAt)) || limit <= 0) return [];
   const groups = new Map();
+  const custom = new Map();
   for (const [index, facility] of candidate.facilities.entries()) {
     if (specialReaders.has(facility.id)) continue;
     const pages = [
@@ -37,19 +38,36 @@ export function finnishAdmissionRecoveryGroups(candidate, checkedAt, limit = FI_
     ];
     for (const entry of pages) {
       const {adapter,page} = entry;
-      // A document bundle or multi-page booking proof can make more than
-      // one official request; it keeps its ordinary schedule and reader.
-      if (page.readDocument || page.item.read || !finnishPlainAdmissionSource(page.url)) continue;
+      // Document bundles and other custom/browser readers keep their ordinary
+      // schedule. Only the explicitly reviewed direct migration is eligible.
+      if (page.readDocument || !finnishPlainAdmissionSource(page.url)) continue;
+      const customRead = page.item.read !== undefined;
+      if (customRead && (page.item.recoveryRead !== "direct" ||
+          page.sectionId !== "fi-apparan-rantasauna-hameenlinna")) continue;
       const section=facility.sections.find(s=>s.id===page.sectionId);
       if (!section || section.closure || section.nonPublicAccess || facility.upcoming) continue;
-      const at=existingProof(section,adapter,page,checkedAt);
+      const migration = adapter === "finnishTicket" ? finnishTicketMigrationAge(page.item,section,checkedAt) : undefined;
+      // A multi-request reader is recoverable only during its exact old-source migration.
+      const oldSource = page.item.previousUrl && page.item.previousUrl !== page.url &&
+        section.admission?.some(row=>row.url===page.item.previousUrl);
+      const at=customRead || oldSource ? migration : existingProof(section,adapter,page,checkedAt);
       if (at === undefined) continue;
-      if (!groups.has(page.url)) groups.set(page.url, []);
-      groups.get(page.url).push({...entry,index,at});
+      const lane=customRead ? custom : groups;
+      if (!lane.has(page.url)) lane.set(page.url, []);
+      lane.get(page.url).push({...entry,index,at});
+    }
+  }
+  const selected=[];
+  // One Appara migration at most, every fourth hour; ordinary sources still
+  // receive at least seven slots, and every other run is ordinary-only.
+  if (Math.floor(Date.parse(checkedAt)/halfHourMs)%8===0) {
+    for (const [url,entries] of custom) {
+      const due=entries.filter(entry=>Date.parse(checkedAt)-entry.at>=recoveryAgeMs);
+      if (due.length) { selected.push({url,entries:due,custom:true}); break; }
     }
   }
   const sorted=[...groups].sort(([a],[b])=>a.localeCompare(b));
-  if (!sorted.length) return [];
+  if (!sorted.length) return selected;
   // Rotate the complete registered, still-owned URL set on each half-hour.
   // Undue or already refreshed URLs consume no recovery capacity. A
   // permanently changed/failing page cannot monopolize the oldest-first
@@ -60,11 +78,35 @@ export function finnishAdmissionRecoveryGroups(candidate, checkedAt, limit = FI_
   let stride = Math.max(1,Math.min(limit,sorted.length));
   while (gcd(stride,sorted.length) !== 1) stride++;
   const start = Math.floor(Date.parse(checkedAt)/halfHourMs)*stride%sorted.length;
-  const selected=[];
   for(let i=0;i<sorted.length&&selected.length<limit;i++){
     const [url,entries]=sorted[(start+i)%sorted.length];
     const due=entries.filter(entry=>Date.parse(checkedAt)-entry.at>=recoveryAgeMs);
     if(due.length)selected.push({url,entries:due});
   }
+  // A shortened pass still starts the same first ordinary source, even on a
+  // custom cadence; the custom migration must not starve its rotation.
+  if (selected[0]?.custom && selected.length>1) [selected[0],selected[1]]=[selected[1],selected[0]];
   return selected;
+}
+
+// Recovery's custom reader has exactly three public GET destinations.
+// Count actual requests (including redirects), and enforce one absolute
+// abort boundary over headers AND body consumption. No browser fallback.
+const apparaDestinations = new Set([
+  "https://verkkokauppa.appara.fi/tuotteet/saunavuoro-kertavaraus",
+  "https://www.appara.fi/ahveniston-rantasauna",
+  "https://verkkokauppa.appara.fi/api/Pages/appara/tuotteet/saunavuoro-kertavaraus",
+]);
+export function boundedApparaRecoveryFetch(fetchImpl, until, canStartSource) {
+  const signal=AbortSignal.timeout(Math.max(0,Math.floor(until-performance.now())));
+  let count=0;
+  return (url,options={})=>{
+    if (count>=3 || !apparaDestinations.has(String(url)) || options.method && options.method!=="GET" ||
+        options.body || performance.now()>=until || !canStartSource()) {
+      throw Error("Appara recovery request budget reached");
+    }
+    signal.throwIfAborted();
+    count++;
+    return fetchImpl(url,{...options,signal:options.signal ? AbortSignal.any([signal,options.signal]) : signal});
+  };
 }

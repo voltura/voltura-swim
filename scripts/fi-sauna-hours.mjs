@@ -197,7 +197,7 @@ const day = value => value === "?" ? null : value === "-" ? [] :
   value.split("+").map(part => {
     const [range, qualification] = part.split("/");
     const note = { women: "Naisten vuoro", men: "Miesten vuoro", residents: "Kuntalaisille", localWork: "Rovaniemellä tai lähikunnissa asuville tai työskenteleville",
-      withMember: "Vain jäsenen seurassa", reserved: "Varaus vaaditaan", womenReserved: "Varaus vaaditaan; naisten vuoro", menReserved: "Varaus vaaditaan; miesten vuoro", adults: "Vain aikuisille" }[qualification];
+      withMember: "Vain jäsenen seurassa", reserved: "Varaus vaaditaan", womenReserved: "Varaus vaaditaan; naisten vuoro", menReserved: "Varaus vaaditaan; miesten vuoro", reserved14: "Varaus vaaditaan; vähintään 14 v.", reservedOver6: "Varaus vaaditaan; yli 6-v. alaikäiset huoltajan seurassa", reservedAdults: "Varaus vaaditaan; vain aikuisille", adults: "Vain aikuisille" }[qualification];
     if (qualification && !note) throw Error("Unknown sauna shift");
     return { ...parseInterval(range), ...(note && { restricted: true, note }) };
   });
@@ -242,7 +242,7 @@ export function saunaHours(review) {
       }
       const bookable=intervals=>{
         if(review.bookablePublic)for(const interval of intervals??[]) {
-          if(interval.restricted&&["Varaus vaaditaan","Varaus vaaditaan; naisten vuoro","Varaus vaaditaan; miesten vuoro"].includes(interval.note))interval.publicBookable=true;
+          if(interval.restricted&&["Varaus vaaditaan","Varaus vaaditaan; naisten vuoro","Varaus vaaditaan; miesten vuoro","Varaus vaaditaan; vähintään 14 v.","Varaus vaaditaan; yli 6-v. alaikäiset huoltajan seurassa","Varaus vaaditaan; vain aikuisille"].includes(interval.note))interval.publicBookable=true;
         }
         return intervals;
       };
@@ -281,6 +281,10 @@ export function saunaHours(review) {
       }
       // Two independently named public sauna programmes can differ on a
       // holiday. Do not apply a shared replacement to both inadvertently.
+      if(review.changesUseSupplement){
+        if(!supplement)throw Error("Missing dated sauna programme proof");
+        for(const row of exceptions)row.source={url:supplement.url,checkedAt:source.checkedAt};
+      }
       for (const [date, byLabel] of Object.entries(review.sessionChanges ?? {})) {
         if (changes[date] || !review.normal?.includes(date)) throw Error("Conflicting named sauna exception");
         for (const [label, times] of Object.entries(byLabel)) {

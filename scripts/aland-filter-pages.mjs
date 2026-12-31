@@ -2,6 +2,7 @@ import { mariebad, previousMariebad } from "./mariebad.mjs";
 
 // Reviewed operator and local association pages. Keep the original proof date on replay.
 const sites = new Map([
+  ["ax-saunax", { website: "https://www.saunax.ax/", operator: "Saunax", municipality: "478", address: "Östra hamnen, 22100 Mariehamn", environment: "mixed" }],
   ["ax-mariebad", {
     website: mariebad, alternateWebsite: previousMariebad,
     operator: "Mariehamns stad", municipality: "478", address: "Österleden 68, 22100 Mariehamn", environment: "indoor",
@@ -56,6 +57,7 @@ export function matchesAlandSite(facility) {
 }
 
 const pages = [
+  ["ax-saunax", { url: "https://www.saunax.ax/information", title: "Information | Saunax", heading: "Information", proof: { sauna: "Ombord på bastuflotten finns både ett elbastuaggregat och ett vedeldat bastuaggregat.", relaxArea: "högtalare i både bastun och i loungen" } }],
   ["ax-mariebad", {
     url: mariebad + "/bad-bassanger-och-sandstrand",
     title: "Bad, bassänger och sandstrand | Mariehamns stad", heading: "Bad, bassänger och sandstrand",

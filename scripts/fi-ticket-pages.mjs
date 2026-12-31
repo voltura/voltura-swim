@@ -96,6 +96,33 @@ export function applyReviewedFinnishTickets(catalogue, checkedAt) {
   return changed;
 }
 
+// Match the exact same source ownership for a renewal and its recovery.
+function ownedOffers(item, section, checkedAt) {
+  const offers = section.admission?.filter(row => row.prices?.length &&
+    (row.url === item.url || row.url === item.previousUrl)) ?? [];
+  if (!offers.length || !offers.every(row => Date.parse(row.checkedAt) < Date.parse(checkedAt))) return;
+  const values = offers.map(({ checkedAt: _at, url: _url, ...row }) => row);
+  const updated = item.updated ?? item.offers;
+  if (!offers.every(row => row.url === offers[0].url)) return;
+  const original = isDeepStrictEqual(values, item.offers) ||
+    (item.previousUrl === offers[0].url && item.seedOffers && isDeepStrictEqual(values, item.seedOffers));
+  const renewed = offers[0].url === item.url && isDeepStrictEqual(values, updated);
+  if ((!original && !renewed) || !updated.length) return;
+  return { offers, updated };
+}
+
+// Only an exact, entirely old-source priced offer is eligible to migrate.
+// The same ownership guard is used at application time; unrelated offers
+// are retained, but mixed old/new ownership is never recovered.
+export function finnishTicketMigrationAge(item, section, checkedAt) {
+  if (!item.previousUrl || item.previousUrl === item.url ||
+      section.admission?.some(row => row.url === item.url ||
+        (row.url === item.previousUrl && !row.prices?.length))) return;
+  const owned = ownedOffers(item, section, checkedAt);
+  if (!owned || owned.offers[0].url !== item.previousUrl) return;
+  return Math.min(...owned.offers.map(row => Date.parse(row.checkedAt)));
+}
+
 function updateOffers(item, section, checkedAt) {
   // A new independent product can accompany the exact reviewed ordinary
   // tariff, without re-dating or replacing it. Do not duplicate a separately
@@ -121,16 +148,9 @@ function updateOffers(item, section, checkedAt) {
   }
   // Another page may cover a different service at the same site. Do not
   // re-date its ticket, a later decision, or an edited translation.
-  const offers = section.admission?.filter(row => row.prices?.length &&
-    (row.url === item.url || row.url === item.previousUrl)) ?? [];
-  if (!offers.length || !offers.every(row => Date.parse(row.checkedAt) < Date.parse(checkedAt))) return false;
-  const values = offers.map(({ checkedAt: _at, url: _url, ...row }) => row);
-  const updated = item.updated ?? item.offers;
-  if (!offers.every(row => row.url === offers[0].url)) return false;
-  const original = isDeepStrictEqual(values, item.offers) ||
-    (item.previousUrl === offers[0].url && item.seedOffers && isDeepStrictEqual(values, item.seedOffers));
-  const renewed = offers[0].url === item.url && isDeepStrictEqual(values, updated);
-  if ((!original && !renewed) || !updated.length) return false;
+  const owned = ownedOffers(item, section, checkedAt);
+  if (!owned) return false;
+  const { offers, updated } = owned;
   // A page may now list sauna admission separately from a changing-room
   // key. Replace only this source's exact offers and retain all others.
   section.admission = section.admission.flatMap(row => {

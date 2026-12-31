@@ -1,0 +1,35 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {saunaDocument} from "../scripts/fi-sauna-hours.mjs";
+import {allasCurrentRoute,koivurantaCurrentPool} from "../scripts/fi-current-public-water-hours.mjs";
+const now=new Date("2026-12-31T12:00:00Z");
+const doc=text=>`<title>Reviewed public hours</title><article>${text}</article>`;
+const main=doc("Primary programme"),extra=doc("Separate venue access");
+const proofs={main:saunaDocument(main).digest,extra:saunaDocument(extra).digest};
+test("Allas exact holiday dates distinguish public water and ticket cashier",()=>{
+  const r=allasCurrentRoute({id:"fi-allas-pool"},now,proofs),source={url:r.url,checkedAt:now.toISOString()},p=r.parse(main,source,r.id);
+  assert.deepEqual(p.hours[0].week[0],[{start:390,end:1240}]);
+  assert.deepEqual(p.hours[1].week[0],[{start:390,end:1200}]);
+  assert.equal(p.hours[0].facilityOnly,undefined);
+  assert.equal(p.hours[0].validTo,"2027-01-31");
+  assert.deepEqual(p.exceptions.filter(e=>e.from==="2027-01-06").map(e=>[e.kind,e.intervals]),[["swim",[{start:480,end:1240}]],["entry",[{start:480,end:1200}]]]);
+  assert.equal(p.exceptions.length,6);
+  assert.throws(()=>r.parse(doc("New closure"),source,r.id));
+});
+test("Koivuranta exact dated sauna reservation and swim-only walk-in remain independent",()=>{
+  const r=koivurantaCurrentPool(proofs),source={url:r.url,checkedAt:now.toISOString()},p=r.parse(main,source,r.id,extra);
+  assert.deepEqual(p.hours[0].week,Array(7).fill(null));
+  assert.deepEqual(p.hours[1].week,Array(7).fill(null));
+  assert.equal(p.hours[0].validTo,"2027-01-13");
+  assert.equal(p.exceptions.length,28);
+  const dec=p.exceptions.filter(e=>e.from==="2026-12-31");
+  assert.ok(dec.every(e=>e.intervals.length===1&&e.intervals[0].start===720&&e.intervals[0].end===1440&&!e.intervals[0].restricted));
+  const jan=p.exceptions.filter(e=>e.from==="2027-01-01");
+  assert.deepEqual(jan[0].intervals,[{start:720,end:1320,restricted:true,note:"Varaus vaaditaan",publicBookable:true}]);
+  assert.deepEqual(jan[1].intervals,[{start:720,end:1320}]);
+  assert.equal(p.hours[1].source.url,r.extraUrl);
+  const section={reservationOnly:true};
+  r.applyDetails({},section);
+  assert.equal(section.reservationOnly,false);
+  assert.throws(()=>r.parse(main,source,r.id,doc("No swims")));
+});

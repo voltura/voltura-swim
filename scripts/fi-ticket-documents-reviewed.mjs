@@ -1206,6 +1206,7 @@ export const finnishTicketDocumentReviews = [
     environment: "mixed",
     address: "Valpperintie 550, 21270 Nousiainen",
     reservationOnly: true,
+    alternateIdentity: { address: "Valpperintie 561, Nousiainen", reservationOnly: false },
     digest: "1fc832ece2980f97943963e39fd01ea915f9a6926c7690b9a73c197ab4d224c8",
     evidence: [
       "Kylmäuintikausi käynnissä Falkinkoskella. Sauna myös vuokrattavissa.",
@@ -1220,6 +1221,34 @@ export const finnishTicketDocumentReviews = [
       terms: [
         "Varaukset: jouni.kangasniemi@nousiainen.fi tai 044 435 5303.",
       ]
+    },
+  },
+  {
+    section: "fi-falkinkosken-sauna-nousiainen",
+    market: "fi",
+    checkedAt: "2026-12-31T11:21:50.695Z",
+    verifiedAt: "2026-12-31T11:22:31.552Z",
+    url: "https://nousiainen.fi/wp-content/uploads/2026/09/IMG-20260904-WA0004.jpg",
+    listing: "https://nousiainen.fi/tiedote/kylmauintikauden-aloitus-falkinkoskella-ma-21-9/",
+    posterFallback: "https://nousiainen.fi/wp-content/uploads/2026/09/IMG-20260904-WA0004-300x300.jpg",
+    posterWidth: "1080w",
+    type: "image/jpeg",
+    sha256: "f59ee4dd3e4f94b30597ba7bc440d0c8896609b2cdf4cc2518f92db0aa2ed522",
+    name: "Falkinkosken sauna",
+    website: "https://nousiainen.fi/tiedote/kylmauintikauden-aloitus-falkinkoskella-ma-21-9/",
+    code: "538",
+    environment: "mixed",
+    address: "Valpperintie 550, 21270 Nousiainen",
+    reservationOnly: true,
+    alternateIdentity: { address: "Valpperintie 561, Nousiainen", reservationOnly: false },
+    digest: "997ace22ef39d3c67cbcd40505fd26f86b762fb88ba08ac0e6292153b2d3f9ad",
+    evidence: ["Kylmäuintikausi käynnissä Falkinkoskella. Sauna myös vuokrattavissa.", "SwimTicketDocumentLink"],
+    separate: true,
+    formerUrl: "https://nousiainen.fi/wp-content/uploads/2026/09/vuokraafalkki_1080x1080-300x300.jpg",
+    offer: {
+      title: "Yleinen kylmäuinti ja sauna",
+      prices: ["Kertakäynti 7 €", "10 kerran kortti 50 €", "Alle 18-vuotiaat maksutta huoltajan kanssa"],
+      terms: ["Julkisen kylmäuintikauden yleisövuorot; ei yksityisen saunavuoron vuokraus. Tarkista vuorot kunnan sivulta."],
     },
   },
   {

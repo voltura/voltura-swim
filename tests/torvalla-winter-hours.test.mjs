@@ -89,3 +89,17 @@ test("The Roman bath closing dates affect the relaxation amenity, not the public
   assert.equal(sectionAmenity(section,"relaxArea","2027-01-02").available,true);
   assert.equal(sectionAmenity(section,"sauna","2026-12-31").available,true);
 });
+
+test("Torvalla live article may remove elapsed dates and publishes January weekend activity times", () => {
+  const weekend = (day, splash, play) => `<h3>${day}</h3><ul><li>10.00–16.00 Lek (Mellanbassängen)</li><li>${splash} Lek (Äventyrsplasken, för barn 0–5 år)</li><li>10.00–13.00 Motionssim</li><li>${play} Lek</li></ul>`;
+  const eve = markup.slice(markup.indexOf("<h3>Torsdag 31 december"));
+  const saturday = weekend("Lördag 2 januari","10.00–16.00","11.30–16.00");
+  const sunday = weekend("Söndag 3 januari","10.00–16.00","11.30–15.00");
+  const result = torvallaHolidayProgramme(holidayPage(eve+saturday+sunday),"2026-12-31","2026-12-31T11:26:34Z");
+  assert.equal(result.exceptions.length,12);
+  assert.equal(result.notices[0].to,"2027-01-03");
+  assert.deepEqual(get(result,"2027-01-02","Stora bassängen").intervals,[{start:600,end:780}]);
+  assert.deepEqual(get(result,"2027-01-03","Lek i stora bassängen").intervals,[{start:690,end:900}]);
+  assert.equal(torvallaHolidayProgramme(holidayPage(saturday),"2027-01-02",stamp),undefined);
+  assert.equal(torvallaHolidayProgramme(holidayPage(sunday),"2027-01-03",stamp).exceptions.length,4);
+});

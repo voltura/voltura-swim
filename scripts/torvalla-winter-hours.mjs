@@ -38,6 +38,7 @@ const programmeDates = new Map([
   ["Tisdag 22 december", "2026-12-22"], ["Onsdag 23 december", "2026-12-23"],
   ["Tisdag 29 december", "2026-12-29"], ["Onsdag 30 december", "2026-12-30"],
   ["Torsdag 31 december Nyårsafton", "2026-12-31"],
+  ["Lördag 2 januari", "2027-01-02"], ["Söndag 3 januari", "2027-01-03"],
 ]);
 const labels = ["Stora bassängen", "Undervisningsbassäng", "Äventyrsplask", playLabel];
 const hidden = bookingHidden + ",[inert]";
@@ -49,12 +50,15 @@ function sortedSlots(values) {
   return slots;
 }
 export function torvallaHolidayProgramme(page, today, checkedAt, prior) {
-  const cutoff = "2026-12-31";
+  const cutoff = "2027-01-03";
   if (today < "2026-12-14" || today > cutoff) return;
   const source = { url: torvallaProgrammeUrl, checkedAt };
   const makePlay = proof => makeGroup({ label: playLabel, kind: "swim", poolKind: "leisure" }, emptyWeek().map(() => []), proof);
-  const notices = [{ from: "2026-12-22", to: cutoff, text: programmeText, url: torvallaProgrammeUrl }];
+  const notice = to => [{ from: "2026-12-22", to, text: programmeText, url: torvallaProgrammeUrl }];
   const expected = new Set(programmeDates.values());
+  const remaining = [...expected].filter(date => date >= today);
+  const december = remaining.filter(date => date < "2027-01-01");
+  const january = remaining.filter(date => date >= "2027-01-01");
   let found;
   if (page && page("link[rel=canonical]").attr("href") === torvallaProgrammeUrl &&
       page("meta[name='Last-Modified']").attr("content")?.slice(0,10) === "2026-12-14" &&
@@ -63,7 +67,7 @@ export function torvallaHolidayProgramme(page, today, checkedAt, prior) {
     for (const header of page("main h3").toArray()) {
       if (page(header).closest(hidden).length) continue;
       const date = programmeDates.get(normal(page(header).text()));
-      if (!date) continue;
+      if (!date || date < today) continue;
       if (rows.has(date)) { rows.clear(); break; }
       const list = page(header).next("ul").children("li").toArray().filter(node=>!page(node).closest(hidden).length)
         .map(node=>normal(page(node).text()));
@@ -80,20 +84,33 @@ export function torvallaHolidayProgramme(page, today, checkedAt, prior) {
           pick(/^(.+?) Lek$/u),
         ];
       } catch { break; }
-      const count = date === cutoff ? 1 : 2;
+      const count = date >= "2026-12-31" ? 1 : 2;
       const playCount = ["2026-12-22", "2026-12-29"].includes(date) ? 2 : 1;
       if (slots.some((value, i) => value?.length !== ([count,1,1,playCount][i]))) break;
       rows.set(date, slots.flatMap((intervals,i)=>[{
         from: date, to: date, label: labels[i], kind: "swim", intervals,
       }]));
     }
-    if (rows.size === expected.size) found = [...rows.values()].flat().filter(row=>row.from>=today);
+    // The operator removes elapsed weeks from this live article. Require
+    // all remaining December dates and, when present, the complete
+    // remaining January weekend. Do not lose verified current-day rows.
+    const januaryComplete = january.length > 0 && january.every(date => rows.has(date));
+    if (december.every(date => rows.has(date)) && (december.length || januaryComplete)) {
+      found = [...december, ...(januaryComplete ? january : [])].flatMap(date => rows.get(date));
+    }
   }
-  if (found) return { play: makePlay(source), exceptions: found, notices };
-  const previous = prior?.hours?.find(h=>h.label===playLabel && h.source?.url===torvallaProgrammeUrl && h.source.checkedAt);
-  if (previous && prior.notices?.some(n=>n.url===torvallaProgrammeUrl && n.text===programmeText && n.to===cutoff)) {
-    return { play: previous, exceptions: prior.exceptions.filter(r=>expected.has(r.from)&&r.from===r.to&&r.from>=today&&
-      r.kind==="swim"&&labels.includes(r.label)), notices };
+  if (found?.length) return { play: makePlay(source), exceptions: found, notices: notice(found.at(-1).to) };
+  const previous = prior?.hours?.find(h=>h.label===playLabel &&
+    [torvallaProgrammeUrl, torvallaHoursUrl].includes(h.source?.url) && h.source.checkedAt);
+  const priorNotice = prior?.notices?.find(n=>n.url===torvallaProgrammeUrl && n.text===programmeText &&
+    ["2026-12-31", cutoff].includes(n.to));
+  if (previous && priorNotice && today <= priorNotice.to) {
+    const preserved = prior.exceptions.filter(r=>expected.has(r.from)&&r.from===r.to&&r.from>=today&&
+      r.kind==="swim"&&labels.includes(r.label)&&Array.isArray(r.intervals));
+    const needed = remaining.filter(date => date <= priorNotice.to);
+    if (needed.length && needed.every(date => labels.every(label => preserved.filter(row => row.from===date && row.label===label).length===1))) {
+      return { play: previous, exceptions: preserved, notices: notice(priorNotice.to) };
+    }
   }
 }
 

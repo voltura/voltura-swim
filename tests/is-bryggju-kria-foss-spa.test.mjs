@@ -14,7 +14,7 @@ const prior=structuredClone(seed);prior.facilities=prior.facilities.filter(f=>!i
 const get=(d,id)=>d.facilities.find(f=>f.id===id);
 const pageFor=f=>nordicReviewedArticles("is",f,now,true).find(p=>p.keys.includes("admission"));
 test("Three new public spa/sauna identities pass schema, launch inventory and credited photo checks",()=>{
-  assert.equal(seed.facilities.length,166);
+  assert.equal(seed.facilities.length,167);
   validateMarketCatalogue("is",seed,true);
   assert.deepEqual(missingVenuePhotos(prior.facilities,seed.facilities,{}),[]);
   const [b,k,f]=ids.map(id=>get(seed,id).sections[0]);
@@ -29,7 +29,7 @@ test("Three new public spa/sauna identities pass schema, launch inventory and cr
 test("Seed publication adds the three distinct venues and preserves authoritative facility-only hours",async()=>{
   const refresh=d=>refreshNordicCatalogue(d,{reviewedSeed:seed,now:new Date(now),canStartSource:()=>false,report:()=>{}});
   const first=await refresh(prior),second=await refresh(first);
-  assert.equal(first.facilities.length,166);
+  assert.equal(first.facilities.length,167);
   assert.deepEqual(first.facilities.map(f=>f.id),second.facilities.map(f=>f.id));
   for(const id of ids){
     const s=get(first,id).sections[0],original=get(seed,id).sections[0];

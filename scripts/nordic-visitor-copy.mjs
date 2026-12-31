@@ -113,6 +113,12 @@ const corrections = {
       { sections: ["dk-kjellerup-svoemmehal"], text: "Indgangen er gennem glasgangen fra skolegården. Spørg skolen om adgangsforholdene." }],
     ["Status: No walk-up single ticket: motionssvømning only via season MULTIKORT 499 kr (sep-apr), hold booking; familiesvømning season membership. Baseline note agrees.",
       { sections: ["dk-kjellerup-svoemmehal"], text: "Du kan ikke købe enkeltbillet ved ankomst. Til motionssvømning skal du have et MULTIKORT til 499 kr. for sæsonen fra september til april og booke den enkelte tid. Familiesvømning kræver sæsonmedlemskab." }],
+    ["Motionssvømning kræver sæsonkort og booking af den enkelte tid.",
+      { sections: ["dk-kjellerup-svoemmehal"], checkedAt:"2026-12-31T11:15:52.168Z",
+        text: "Motionssvømning kræver MULTIKORT for sæsonen; booking kræves kun til holdtræning." }],
+    ["Du kan ikke købe enkeltbillet ved ankomst. Til motionssvømning skal du have et MULTIKORT til 499 kr. for sæsonen fra september til april og booke den enkelte tid. Familiesvømning kræver sæsonmedlemskab.",
+      { sections: ["dk-kjellerup-svoemmehal"], checkedAt:"2026-12-31T11:15:52.168Z",
+        text: "Du kan ikke købe enkeltbillet ved ankomst. MULTIKORT til 499 kr. giver adgang til motionssvømning i sæsonen fra september til april uden at booke den enkelte motionssvømningstid. Holdtræning skal bookes. Familiesvømning kræver sæsonmedlemskab." }],
     ["Children's toys mentioned (tourism); age/supervision rules not read officially.",
       { sections: ["dk-lemvig-idraets-kulturcenter"], text: "Turistinformationen nævner legetøj til børn. Spørg hallen om aldersgrænser og krav til ledsagelse." }],
     ["Tilgængelighed: unknown — no water-access evidence; separate handicap changing room (VisitNordvestkysten)",
@@ -337,7 +343,10 @@ export function applyNordicVisitorCopy(catalogue, reviewedSeed, checkedAt) {
     if (!notes?.length || !sameDestination(catalogue.market, facility, section, seed.get(facility.id))) continue;
     const updated = notes.flatMap(note => {
       const match = market.get(note);
-      if (!match?.sections.includes(section.id)) return [note];
+      if (!match?.sections.includes(section.id) || match.checkedAt && Date.parse(checkedAt)<Date.parse(match.checkedAt)) return [note];
+      const successor=match.text&&market.get(match.text);
+      if(successor?.checkedAt&&successor.sections.includes(section.id)&&Date.parse(checkedAt)>=Date.parse(successor.checkedAt))
+        return successor.text?[successor.text]:[];
       return match.text ? [match.text] : [];
     });
     if (!updated.length || updated.length === notes.length && updated.every((note, i) => note === notes[i])) continue;

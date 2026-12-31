@@ -1,0 +1,21 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { finnishMissingTickets,kamppiCourseTicketArticle } from "../scripts/fi-missing-tickets.mjs";
+import { finnishTicketPages,applyFinnishTicketPage,applyReviewedFinnishTickets } from "../scripts/fi-ticket-pages.mjs";
+test("Kamppi's course fee stays reservation-only and cannot turn into general admission",()=>{
+ const item=finnishMissingTickets.find(x=>x.section==="fi-kampin-liikuntakeskuksen-uima-allas");
+ const at="2026-12-31T11:35:00Z",s={id:item.section,name:item.name,address:item.address,website:item.website,environment:item.environment,reservationOnly:true,admission:structuredClone(item.initialAdmission)};
+ const f={id:item.section,name:item.owner,operator:item.operator,municipalityCode:item.code,sections:[s]};
+ const catalogue={market:"fi",facilities:[f]};
+ assert.equal(applyReviewedFinnishTickets(catalogue,at),false);
+ const page=finnishTicketPages("fi",f,at,true).find(p=>p.item===item);assert.ok(page);
+ assert.throws(()=>applyFinnishTicketPage(page,s,"<title>Wrong source</title>",at));
+ assert.throws(()=>kamppiCourseTicketArticle("<html lang=fi><main>Hinta 47 €</main></html>"));
+ const proof={...page,item:{...item,verify:()=>true}};
+ const edited=structuredClone(s);edited.admission[0].terms.push("Independent");
+ assert.equal(applyFinnishTicketPage(proof,edited,"",at),false);
+ assert.equal(applyFinnishTicketPage(proof,s,"",at),true);
+ assert.deepEqual(s.admission,[{...item.updated[0],url:item.url,checkedAt:at}]);
+ assert.equal(s.reservationOnly,true);
+ assert.ok(!finnishTicketPages("fi",f,"2027-05-14T12:00:00Z",true).some(p=>p.item===item));
+});

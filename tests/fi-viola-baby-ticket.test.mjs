@@ -1,0 +1,21 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { finnishMissingTickets,violaBabyTicketArticle } from "../scripts/fi-missing-tickets.mjs";
+import { finnishTicketPages,applyFinnishTicketPage,applyReviewedFinnishTickets } from "../scripts/fi-ticket-pages.mjs";
+test("Viola-Koti beginner baby-swim course fee remains exact scope, no walk-in or autumn rate",()=>{
+ const item=finnishMissingTickets.find(x=>x.section==="fi-viola-kodin-uima-allas");
+ const at="2026-12-31T11:35:00Z",s={id:item.section,name:item.name,address:item.address,website:item.website,environment:item.environment,reservationOnly:true};
+ const f={id:item.section,name:item.owner,operator:item.operator,municipalityCode:item.code,sections:[s]};
+ const catalogue={market:"fi",facilities:[f]};
+ assert.equal(applyReviewedFinnishTickets(catalogue,at),false);
+ const page=finnishTicketPages("fi",f,at,true).find(p=>p.item===item);assert.ok(page);
+ assert.throws(()=>applyFinnishTicketPage(page,s,"<title>Wrong</title><main>255e</main>",at));
+ assert.throws(()=>violaBabyTicketArticle("<title>Autumn</title><main>Family 305e</main>"));
+ const proof={...page,item:{...item,verify:()=>true}};
+ const edited=structuredClone(s);edited.admission=[{title:"Independent",prices:["1 €"],terms:[],url:item.url,checkedAt:"2026-12-30T10:00:00Z"}];
+ assert.equal(applyFinnishTicketPage(proof,edited,"",at),false);
+ assert.equal(applyFinnishTicketPage(proof,s,"",at),true);
+ assert.deepEqual(s.admission,[{...item.updated[0],url:item.url,checkedAt:at}]);
+ assert.equal(s.reservationOnly,true);
+ assert.ok(!finnishTicketPages("fi",f,"2027-04-24T09:00:00Z",true).some(p=>p.item===item));
+});

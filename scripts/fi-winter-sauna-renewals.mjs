@@ -226,12 +226,14 @@ export const saunaRenewals = [
     name: "Kulttuurisauna",
     environment: "indoor",
     url: "https://kulttuurisauna.fi/",
-    proof: "7caa0b984ec4f00511945f880044a837bd2ebb73a89c5e07b9e690a850c82fca",
+    proof: "df4e26afe48ff602233804df6d838bdecf48287c4f22a93d9ed71e46f345f17d",
     prior: "d364db7d0e92b5f03d0be1d0575c119232cccb80143dc6b8768b5d61137269c5",
     through: "2027-01-31",
     booking: true,
+    bookablePublic: true,
     sessions: [
       { label: "Aamu- ja iltavuorot",
+        waterOpen: true,
         times: "- - 16-20/reserved 16-20/reserved 8-11.30+16-20/reserved 8-11.30+16-20/reserved 8-11.30+16-20/reserved",
         notes: ["Aamulla ilman ajanvarausta. Iltavuoro vaatii ennakkovarauksen. Perjantai-ilta on hiljainen.",
           "Varaus on 90 minuuttia. Yli kahden henkilön ryhmät eivät pääse yleisövuorolle."] },
@@ -355,6 +357,7 @@ function culturalSauna(review) {
   const updated = saunaHours({ ...review,
     sessions: [{
       label: "Aamu- ja iltavuorot 13.1. alkaen",
+      waterOpen: true,
       times: "- - 8-10+15-19/reserved 8-10+15-19/reserved 8-10+15-19/reserved 9-14 9-14",
       notes: [...review.sessions[0].notes, "Viikonloppuisin ei ole iltavuoroa."],
     }],
@@ -363,6 +366,7 @@ function culturalSauna(review) {
   const calendar = "2027-01-13";
   return {
     ...prior,
+    reviewedFrom:"2026-12-30",
     matches(facility, section) {
       // The former section-wide booking flag hid walk-in mornings. Leave
       // independent access statuses and unrelated booking sources alone.

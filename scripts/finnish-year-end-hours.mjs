@@ -622,11 +622,15 @@ function leivonmaki() {
 function rauma() {
   return {
     week: ["6-21", "6-21", "10-21", "6-21", "8-21", "10-18", "10-18"],
-    changes: { 31: "8-16", 1: "", 6: "10-18", 8: "8-14" },
+    changes: { 31: "8-16", 1: "", 6: "10-18", 8: "8-14",
+      "2027-03-26":"10-18","2027-03-27":null,"2027-03-28":null,"2027-03-29":"10-18",
+      "2027-04-30":"8-16","2027-05-01":"","2027-05-06":"10-18","2027-05-16":null,
+      "2027-06-24":"","2027-06-25":"","2027-06-26":"","2027-06-27":"" },
     waterOffset: -30, ticketOffset: -60,
     notes: [
       "Vesitemppurata on uimahallissa 27.12.2026–8.1.2027.",
       "Vesidiscoihin 8.1. myydään erilliset liput kassalla. Perhedisco klo 16–17.30 ja nuorisodisco uimataitoisille 4.–6.-luokkalaisille klo 18–19.30.",
+      "Lasten- ja nuorisoaltaissa lämpimämpi vesi (32 °C) 19.12.2026–8.1.2027 sekä normaalisti viikonloppuisin.",
       "Kevennetyt vesijumpat ovat tauolla 21.12.2026–10.1.2027.",
     ],
   };
@@ -1083,9 +1087,10 @@ export const finnishYearEndEditions = [
     schedule: leivonmaki },
   { id: "fi-rauman-uimahalli", code: "684", name: "Rauman uimahalli",
     url: "https://www.rauma.fi/kulttuuri-ja-vapaa-aika/liikunta/karin-kampuksen-uimahalli/",
-    proof: "79135a775663ae85fac985f18e68a9138298b40fa5e0a84ebc0ef8e5a3c04105",
+    proof: "8e68374637e6b4349caee5d3abec8ac5807d72fb337eef3e1dddf4c3d643262d",
     previous: "82a15d073af05b35b96859a8f4acbda8b805cdbe6fe4cb55d1250066a57e32c9",
-    schedule: rauma },
+    previousEdition:"b61d2e0936883b2d4198b5128aeb10f94f31ba64fbeabfff4db60643f51642e9",
+    through:"2027-06-27", schedule: rauma },
   { id: "fi-seinajoen-uimahalli", code: "743", name: "Seinäjoen uimahalli",
     url: "https://www.seinajoki.fi/kulttuuri-ja-liikunta/liikunta/liikunta-ja-ulkoilupaikat/liikuntahallit-ja-uimahalli/uimahalli-urheilutalo/",
     proof: "8bdbecc141fea4d595105206dc21ec444dad5e342797f134b9836c8d6287408f",

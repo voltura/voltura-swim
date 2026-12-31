@@ -28,11 +28,14 @@ test("Storfors term programme does not imply drop-in or turn rental and course f
   assert.notEqual(availability(facility, new Date(stamp), true).kind, "open");
   assert.deepEqual(hoursFor(section, group, "2026-10-29"), []);
   assert.equal(hoursFor(section, group, "2026-12-24"), null);
-  await refreshAdmission([facility], rules, new Map(), async url => {
+  const before = structuredClone(section.admission);
+  // A legacy page lacking the explicit residents-only rental scope cannot
+  // establish the newly reviewed rental price, nor a public swim fee.
+  await assert.rejects(refreshAdmission([facility], rules, new Map(), async url => {
     assert.equal(url, venue.url);
     return page;
-  }, (_, execute) => execute(), stamp, "2026-12-10");
-  assert.deepEqual(section.admission[0].prices, []);
+  }, (_, execute) => execute(), stamp, "2026-12-10"), /Missing verified admission content/u);
+  assert.deepEqual(section.admission, before);
 });
 
 test("Storfors selects the next school term and withholds changed or incomplete schedules", () => {

@@ -25,7 +25,7 @@ function site(item) {
   // Hold a second unrelated rate so the rental fixture exercises only
   // its own review. The paired public migration has a separate test.
   if (reviews.some(r => r.separate && r.formerUrl === item.url)) {
-    section.admission.push({ ...section.admission[0], url: item.website });
+    section.admission.push({ ...section.admission[0], url: "https://example.invalid/unrelated-price" });
   }
   const facility = { id: item.facility ?? item.section, name: item.owner, operator: item.operator,
     municipalityCode: item.code, sections: [section] };
@@ -238,7 +238,7 @@ test("Vantaa pairs the current swimming tariff with its real control despite per
 });
 
 test("Tammisaari rates for lane rental and public swimming renew independently in either order", () => {
-  const item = reviews.find(r => r.separate);
+  const item = reviews.find(r => r.separate && r.section === "fi-tammisaaren-uimahalli");
   const { section, catalogue } = site(item);
   const rental = {
     url: item.formerUrl, checkedAt: "2026-12-12T05:13:00.000Z",

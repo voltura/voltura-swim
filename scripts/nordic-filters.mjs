@@ -154,6 +154,7 @@ export async function refreshNordicFilters({ independentOnly = false, candidate,
       // evidence. Keep that result separate from the shared original HTML.
       if (apply === applyFinnishTicketPage && page.item.read) {
         html = await page.item.read({ url: factsUrl, html, checkedAt, canStartSource, fetchImpl, ordinaryDownload, readPage });
+        if (recoveryPages && !canStartSource()) throw Error("Finnish recovery deadline reached");
       }
       if (page) {
         const applied = apply(page, draft.sections.find(s => s.id === page.sectionId), html, checkedAt);
