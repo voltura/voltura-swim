@@ -199,7 +199,9 @@ function edition(spec, local) {
   if (local < d(30)) return spec;
   if (spec.slug === "siltamaki") return {
     ...spec,
-    regularProof:[4506, "SILTAMÄEN AUKIOLOAJAT", "5fb0c34ac5baa8cabc7227fe7edf3a8ee05ed83f633c8ec07fa993063c025e27"],
+    regularProof:[4506, "SILTAMÄEN AUKIOLOAJAT", local>=d(31)
+      ? "ad40be2af4e82b069e4c38d22ad4feb10d8d5cb9240460592022900b9b8ae797"
+      : "5fb0c34ac5baa8cabc7227fe7edf3a8ee05ed83f633c8ec07fa993063c025e27"],
     hallProof:[4024, "URHEILUHALLIT SILTAMÄKI", "f65a9e2c66e908f5380743153e3cbca17e4be16549ec9eb8a3b8f08e0e38714c"],
     weeks:[siltEarly, siltLate, siltEarly],
     labels:[...spec.labels, "Yleisöuinti"],

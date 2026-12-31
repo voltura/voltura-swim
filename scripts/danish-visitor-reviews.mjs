@@ -1656,11 +1656,12 @@ export const danishVisitorReviews = [
     sectionId: "dk-svoemmecenter-nordfalster",
     website: "https://www.svoemvelvaere.dk/%C3%A5bningstider/1155",
     visitProof: "Hop fra 1 eller 3 meter vippen, prøv kræfter med vores vandrutsjebane",
-    note: "Du kan bruge vipperne på 1 og 3 meter og vandrutsjebanen.",
+    previousVisitNote: "Du kan bruge vipperne på 1 og 3 meter og vandrutsjebanen.",
+    note: "Du kan bruge vipperne på 1 og 3 meter og vandrutsjebanen. Operatøren oplyser, at mindst to af sportsbassinets seks baner altid er reserveret til motionssvømning. Mobil lift og lang trappe monteres efter behov.",
     destination: ["Svømmecenter Nordfalster","Svøm & Velvære","376","Svømmecenter Nordfalster","Stationspladsen 8, 4840 Nørre Alslev","indoor",false],
     digest: "60b5edd70c62151608e95c7d595859b560787a2cb31aafe87241931649a007e4",
     url: "https://www.svoemvelvaere.dk/nordfalstersv%C3%B8mmecenter/911",
-    checkedAt: "2026-12-30T04:24:15.153Z",
+    checkedAt: "2026-12-31T10:45:59.036Z",
     amenities: {
       relaxArea: "Det kunne være en selvforkælelse i vores wellnessafdeling, hvor du finder både traditionel sauna, infrarød sauna, tyrkisk bad og beroligende lysterapi.",
     },
@@ -1720,11 +1721,14 @@ export const danishVisitorReviews = [
     sectionId: "dk-svommecenter-falster",
     website: "https://www.guldborgsund.dk/borger/kultur-idraet-og-oplevelser/fritid-og-idraet/svoemmehaller",
     visitProof: "der kaldes op fra bassinerne 30 minutter før lukketid, og at du kan komme ind i omklædningsrummene 10 minutter før åbning.",
-    note: "Der er adgang til omklædning 10 minutter før åbning. Du bliver kaldt op af vandet 30 minutter før lukketid.",
+    previousVisitNote: "Der er adgang til omklædning 10 minutter før åbning. Du bliver kaldt op af vandet 30 minutter før lukketid.",
+    note: "Der er adgang til omklædning 10 minutter før åbning. Du bliver kaldt op af vandet 30 minutter før lukketid. Babyplask tilbydes normalt; ingen babyplask uge 52 og 53, tjek nye sæsontider hos svømmecentret.",
+    visitLinkTitle: "Babyplask – feriepause og nye tider",
+    amenities: { babysim: "Onsdag Babyplask kl. 9.00-12.00", sauna: "naturligvis adgang til sauna og varmtvandsbassin på udvalgte dage." },
     destination: ["SvømmeCenter Falster","Guldborgsundhallerne","376","SvømmeCenter Falster","Kringelborg Alle 3, 4800 Nykøbing Falster","indoor",false],
     digest: "cd970980bc7e09bd6809f6d6df37bf626a071c5179fc6cd71d087a7a4bd77392",
     url: "https://www.svoemvelvaere.dk/%C3%A5bningstider/1155",
-    checkedAt: "2026-12-30T04:22:01.037Z",
+    checkedAt: "2026-12-31T10:45:07.779Z",
   },
   {
     sectionId: "dk-sydthy",
@@ -1959,12 +1963,15 @@ export const danishVisitorReviews = [
   {
     sectionId: "dk-vojens-svoemmehal",
     website: "https://vojenshallerne.dk/svommehal/",
-    visitProof: "Alle babyer og børn som ikke er renlige skal have både badeble og blebuks på.",
-    note: "Ved babysvømning skal babyer og børn, der endnu ikke er renlige, bruge både badeble og blebuks.",
+    visitProof: "Babysvømning Tider: Tirsdage 10.00-11.30 Torsdage 10.30-12.00 Der er ikke tilmelding, I møder bare op.",
+    visitLinkTitle: "Babysvømning – tider og priser (uden tilmelding)",
+    amenities: { babysim: "Babysvømning Tider: Tirsdage 10.00-11.30 Torsdage 10.30-12.00 Der er ikke tilmelding, I møder bare op." },
+    previousVisitNote: "Ved babysvømning skal babyer og børn, der endnu ikke er renlige, bruge både badeble og blebuks.",
+    note: "Babysvømning uden tilmelding tirsdag kl. 10–11.30 og torsdag kl. 10.30–12. Baby + én voksen 65 kr. pr. gang. Tjek ferieændringer hos svømmehallen. Babyer og børn, der endnu ikke er renlige, skal bruge både badeble og blebuks.",
     destination: ["Vojens Svømmehal","","510","Vojens Svømmehal","Stadionparken 8, 6500 Vojens","indoor",false],
     digest: "177c27afa75f5929a19be37f7246e9da813c8a371b852d4ca10ed9834ae85829",
     url: "https://vojenshallerne.dk/svommehal/aktiviteter",
-    checkedAt: "2026-12-30T06:03:55.209Z",
+    checkedAt: "2026-12-31T10:42:24.165Z",
   },
   {
     sectionId:"dk-svendborg-svoemmeland",
@@ -2087,5 +2094,84 @@ export const danishVisitorReviews = [
         "proof": "desværre ikke medarbejderressourcer til at tilbyde babysvømning i Bov Svømmehal."
       }
     }
+  },
+  {
+    "sectionId": "dk-roedby-svoemmehal",
+    "website": "https://www.xn--rdbysvmmehal-vjbf.dk/",
+    "url": "https://www.xn--rdbysvmmehal-vjbf.dk/images/Fastsideindhold/Aabningstider_Openinghours/2026.12.10%20Roedby%20Svoemmehal%20aabningstider%20og%20priser.pdf",
+    "checkedAt": "2026-12-31T10:38:45.289Z",
+    "destination": [
+      "Rødby Svømmehal",
+      "",
+      "360",
+      "Rødby Svømmehal",
+      "Byskolevej 6, 4970 Rødby",
+      "indoor",
+      false
+    ],
+    "digest": "337e36bd5e08c051e4686329b2024bb559191d230c71e66fb4a5669666bbc2f0",
+    "pdfPage": 1,
+    "amenities": {
+      "sauna": "Alle priser er inkl. IR-sauna, alm. sauna samt varmtvandsbassin."
+    },
+    "visitProof": "Alle priser er inkl. IR-sauna, alm. sauna samt varmtvandsbassin.",
+    "visitLinkTitle": "Priser og adgang til sauna og varmtvandsbassin"
+  },
+  {
+    "sectionId": "dk-svoemmecenter-nordfalster",
+    "website": "https://www.svoemvelvaere.dk/%C3%A5bningstider/1155",
+    "url": "https://www.svoemvelvaere.dk/%C3%A5bningstider/1155",
+    "checkedAt": "2026-12-31T10:45:07.779Z",
+    "destination": [
+      "Svømmecenter Nordfalster",
+      "Svøm & Velvære",
+      "376",
+      "Svømmecenter Nordfalster",
+      "Stationspladsen 8, 4840 Nørre Alslev",
+      "indoor",
+      false
+    ],
+    "digest": "cd970980bc7e09bd6809f6d6df37bf626a071c5179fc6cd71d087a7a4bd77392",
+    "visitProof": "Der er babyplask torsdag 9-12",
+    "visitLinkTitle": "Babyplask – feriepause og nye tider",
+    "amenities": {
+      "babysim": "Der er babyplask torsdag 9-12"
+    }
+  },
+  {
+    "sectionId": "dk-svommecenter-falster",
+    "website": "https://www.guldborgsund.dk/borger/kultur-idraet-og-oplevelser/fritid-og-idraet/svoemmehaller",
+    "url": "https://www.svoemvelvaere.dk/aktiviteter/1211",
+    "checkedAt": "2026-12-31T10:46:20.931Z",
+    "destination": [
+      "SvømmeCenter Falster",
+      "Guldborgsundhallerne",
+      "376",
+      "SvømmeCenter Falster",
+      "Kringelborg Alle 3, 4800 Nykøbing Falster",
+      "indoor",
+      false
+    ],
+    "digest": "3e336953898cc6630c8d954d3e6ef1a12e82728d0d15c5e2f5a6c948c78a4fda",
+    "visitProof": "BabyPlask - fra 0-3 år i varmtvandsbassin",
+    "visitLinkTitle": "Babyplask 0–3 år – aktuelle aktiviteter, tjek nye tider"
+  },
+  {
+    "sectionId": "dk-svoemmecenter-nordfalster",
+    "website": "https://www.svoemvelvaere.dk/%C3%A5bningstider/1155",
+    "url": "https://www.svoemvelvaere.dk/aktiviteter/1211",
+    "checkedAt": "2026-12-31T10:46:20.931Z",
+    "destination": [
+      "Svømmecenter Nordfalster",
+      "Svøm & Velvære",
+      "376",
+      "Svømmecenter Nordfalster",
+      "Stationspladsen 8, 4840 Nørre Alslev",
+      "indoor",
+      false
+    ],
+    "digest": "3e336953898cc6630c8d954d3e6ef1a12e82728d0d15c5e2f5a6c948c78a4fda",
+    "visitProof": "BabyPlask - fra 0-3 år i varmtvandsbassin",
+    "visitLinkTitle": "Babyplask 0–3 år – aktuelle aktiviteter, tjek nye tider"
   },
 ];

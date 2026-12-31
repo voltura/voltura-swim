@@ -1,6 +1,16 @@
 // Verified, section-specific statements from public operators and swimming schools.
 // A validTo limit keeps a term-specific offering from becoming a standing amenity.
 export const swimOrganiserReviews = [
+  {
+    market: "fi", facilityId: "fi-oltermannikeskuksen-uima-allas", sectionId: "fi-oltermannikeskuksen-uima-allas", key: "classes",
+    destination: ["Oltermannikeskuksen uima-allas", "Kiinteistö Oy Oltermannintie 8", "091", "Oltermannikeskuksen uima-allas", "Oltermannintie 8, 00620 Helsinki", "indoor", true],
+    website: "https://oltermanni.fi/tilat/",
+    url: "https://www.vakehyva.fi/fi/hyvinvointitarjotin/luustoyhdistyksen-vesijumppa-helsingissa-oltermannikeskus",
+    checkedAt: "2026-12-31T10:45:45.212Z", validTo: "2027-04-28",
+    proof: "Fysioterapeutin ohjaama vesijumppa, joka sopii osteoporoosia tai osteopeniaa sairastaville. Ryhmä kokoontuu Oltermannikeskuksessa Oulunkylässä.",
+    digest: "e83a0bcbebbe7bc1911b9f1d9d83031027d3aca0a07bf2267973115524305229",
+    guidance: "Pääkaupunkiseudun Luustoyhdistyksen maksullinen ohjattu vesijumppa 13.1.–28.4.2027 keskiviikkoisin klo 14.30–15.15. Sopii osteoporoosia tai osteopeniaa sairastaville. Ilmoittautuminen pakollinen järjestäjälle; ei avoin yleisöuinti.",
+  },
 
   {
     market: "fi", facilityId: "fi-lauttasaaren-uimahalli-lauttasaaren-yhteiskoulu", sectionId: "fi-lauttasaaren-uimahalli-lauttasaaren-yhteiskoulu", key: "classes",

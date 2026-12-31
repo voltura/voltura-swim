@@ -9,9 +9,9 @@ const seed=JSON.parse(await readFile(new URL("../public/pilots/fi/catalog.v1.jso
 const ids=new Set(newVenueProgrammes.map(r=>r.id));
 const f=id=>seed.facilities.find(f=>f.id===id);
 const s=id=>f(id).sections[0];
-test("six additional Finnish public venues replay idempotently; previous live venue evidence is not replaced",()=>{
+test("nine additional Finnish public venues replay idempotently; previous live venue evidence is not replaced",()=>{
   validateMarketCatalogue("fi",seed,true);
-  assert.equal(ids.size,6);
+  assert.equal(ids.size,9);
   const old=structuredClone(seed);old.facilities=old.facilities.filter(f=>!ids.has(f.id));
   const previous=structuredClone(old.facilities[0]);
   assert.equal(addReviewedVenues(old,seed),true);
@@ -58,4 +58,37 @@ test("Eura named sites are distinct LIPAS locations; only Kiperi gets winter pub
   assert.deepEqual(s("fi-kotkaniemen-rantasauna-eura").hours[0].week,Array.from({length:7},()=>[]));
   assert.deepEqual(s("fi-turarannan-rantasauna-eura").hours[0].week,Array(7).fill(null));
   assert.deepEqual(s("fi-vahajarven-rantasauna-eura").hours[1].week[5],[{start:960,end:1200}]);
+});
+test("Zoolandia public sauna is not the adjacent campground or hostel private sauna",()=>{
+  const section=s("fi-zoolandian-savusauna-lieto");
+  assert.equal(section.address,"Eläintarhantie 51, 21360 Lieto as.");
+  assert.equal(section.location,undefined);
+  assert.equal(section.reservationOnly,undefined);
+  assert.equal(section.hours[0].validTo,"2027-03-25");
+  assert.deepEqual(section.hours[0].week,[[],[],[{start:1020,end:1260}],[{start:1020,end:1260}],[],[],[]]);
+  assert.ok(section.exceptions.some(x=>x.from==="2026-12-31"&&x.intervals[0].start===1020));
+  assert.deepEqual(section.admission[0].prices,["Aikuinen 16,50 €","Lapsi 3–12 v 10,50 €"]);
+});
+test("Stansvik public sauna has exact municipal coordinates and separate changing facilities",()=>{
+  const section=s("fi-stansvikin-kartanon-rantasauna-helsinki");
+  assert.deepEqual(section.location,[60.16284,25.028986]);
+  assert.equal(section.sources.facts.url,"https://api.hel.fi/servicemap/v2/unit/79508/");
+  assert.deepEqual(section.hours[0].week[1],[{start:1020,end:1260}]);
+  assert.deepEqual(section.hours[0].week[5],[{start:780,end:1260}]);
+  assert.equal(section.reservationOnly,undefined);
+  assert.equal(section.hours[1].facilityOnly,true);
+  assert.deepEqual(section.hours[1].week[0],[{start:360,end:1260}]);
+  assert.equal(section.hours[0].validTo,"2027-05-02");
+  assert.deepEqual(section.exceptions.find(x=>x.from==="2026-12-31").intervals,[{start:540,end:1260,restricted:true,note:"Varaus vaaditaan",publicBookable:true}]);
+});
+test("Vasatokka publicly bookable women's and men's sessions preserve distinct hours, closure and season end",()=>{
+  const section=s("fi-vasatokan-avantosauna-inari");
+  assert.equal(section.address,"Angelintie 696, 99870 Inari");
+  assert.equal(section.location,undefined);
+  assert.equal(section.reservationOnly,true);
+  assert.deepEqual(section.hours[0].week[6],[{start:960,end:1110,restricted:true,note:"Varaus vaaditaan; naisten vuoro",publicBookable:true}]);
+  assert.deepEqual(section.hours[1].week[6],[{start:1125,end:1215,restricted:true,note:"Varaus vaaditaan; miesten vuoro",publicBookable:true}]);
+  assert.equal(section.hours[0].validTo,"2027-03-28");
+  assert.deepEqual(section.exceptions,[{from:"2027-02-14",to:"2027-02-14",intervals:[]}]);
+  assert.equal(section.admission[0].prices[0],"Kertakäynti 14 €");
 });

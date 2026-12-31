@@ -5,6 +5,20 @@ const local=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Copenhagen"});
 const through="2027-01-31";
 const venues=[
   {
+    id:"dk-sofiebadet",name:"Sofiebadet",operator:"Sofiebadet",code:"101",
+    website:"https://www.sofiebadet.dk/spaoplevelser/kurbad",
+    address:"Sofiegade 15B, 1418 København K",environment:"indoor",
+    url:"https://www.sofiebadet.dk/praktisk",
+    digest:"eaad69dbaddadd3b2b1b1de0fb1568e45940df4c11fdebece9fb19766f3b105b",
+    reviewedAt:"2026-12-31T10:54:54.275Z",
+    proof:[
+      "Mandag kl 16:00 - 20:00 Tirsdag kl 11:00 - 21:00 Onsdag kl 11:00 - 20:00 Torsdag kl 11:00 - 20:00 (16:00 - 20:00 kun kvinder) Fredag kl 11:00 - 20:00 Lørdag kl 10:00 - 17:30 Søndag kl 10:00 - 16:30",
+      "Badetøj er obligatorisk i Sofiebadet.",
+      "Børn fra 12 år er velkomne sammen med forældre",
+      "Bookinger forudbetales og det indbetalte beløb refunderes ikke.",
+    ]
+  },
+  {
     id:"dk-vejlefjord",name:"Hotel Vejlefjord Spa",operator:"Hotel Vejlefjord",code:"766",
     website:"https://www.hotelvejlefjord.dk/en/spa-and-treatments/spa-entrance",
     address:"Sanatorievej 26, 7140 Stouby",url:"https://www.hotelvejlefjord.dk/info/aabningstider",
@@ -31,6 +45,16 @@ const venues=[
 ];
 const limit=(start,end,note)=>({start,end,restricted:true,note});
 export function spaBookableProgramme(id,source){
+  if(id==="dk-sofiebadet"){
+    const note="Forudbetalt booking; se ledige tider. Badetøj obligatorisk; børn fra 12 år med forældre.";
+    const slot=(start,end)=>limit(start,end,note);
+    return {hours:[{kind:"swim",label:"Kurbadets åbningstid (booking)",facilityOnly:true,
+      week:[[slot(960,1200)],[slot(660,1260)],[slot(660,1200)],[slot(660,960),limit(960,1200,"Kun kvinder; "+note)],
+        [slot(660,1200)],[slot(600,1050)],[slot(600,990)]],
+      validFrom:"2026-12-31",validTo:through,source,notes:[note,"Afbud senest 48 timer før ankomst kan flyttes."]}],
+      // No date-specific year-end booking calendar is published here.
+      exceptions:[{kind:"swim",from:"2026-12-31",to:"2027-01-01",unconfirmed:true}]};
+  }
   if(id==="dk-vejlefjord"){
     const note="Book et ledigt 4-timers tidsrum; spaens åbningstid er ikke en bekræftelse af ledige billetter.";
     const slots=[limit(540,780,note),limit(780,1020,note),limit(1020,1260,note)];
@@ -52,8 +76,10 @@ export function spaBookableProgramme(id,source){
 function matches(venue,f,s,now){
   if(f.id!==venue.id||f.name!==venue.name||f.operator!==venue.operator||f.municipalityCode!==venue.code||
       f.sections.length!==1||f.sections[0]!==s||s.id!==venue.id||s.name!==venue.name||
-      s.website!==venue.website||s.address!==venue.address||s.environment!=="mixed"||
+      s.website!==venue.website||s.address!==venue.address||s.environment!==(venue.environment??"mixed")||
       s.reservationOnly||s.memberSwimming||s.closure)return false;
+  if(venue.id==="dk-sofiebadet"&&(s.nonPublicAccess||s.holidays?.length||s.notices?.length||
+      s.sources?.hoursSupplement||s.sources?.specialHours))return false;
   const source=s.sources?.hours;
   if(!source)return false;
   if(source.url===venue.website&&source.checkedAt===""&&!s.hours.length&&!s.exceptions.length)return true;

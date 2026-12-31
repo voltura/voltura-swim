@@ -741,6 +741,11 @@ const vihtiHtml = `<main><p>Hiidenvedentie 3, 03100 Nummela</p>
     [{ start: 360, end: 480 }, { start: 600, end: 900 }]);
   assert.equal(findException(exceptions, "2026-12-23", "entry").unconfirmed, true);
   assert.equal(findException(exceptions, "2027-01-06", "swim").intervals[0].end, 1020);
+  const trimmed=vihtiHtml.replace("<p>ke 23.12. klo 10.00-15.00</p><p>to 24. – su 27.12. suljettu</p>","");
+  const current={...source,checkedAt:"2026-12-31T10:00:00Z"};
+  assert.deepEqual(parseVihtiPool(trimmed,current,"fi-vihdin-uimahalli").exceptions,exceptions);
+  assert.throws(()=>parseVihtiPool(trimmed,source,"fi-vihdin-uimahalli"),/exceptions changed/);
+  assert.throws(()=>parseVihtiPool(trimmed.replace("ke 6.1. klo 10.00-17.00","ke 6.1. suljettu"),current,"fi-vihdin-uimahalli"),/exceptions changed/);
   assert.throws(() => parseVihtiPool(vihtiHtml.replace("ke 6.1. klo 10.00-17.00", "ke 6.1. suljettu"), source, "fi-vihdin-uimahalli"), /exceptions changed/);
 }
 

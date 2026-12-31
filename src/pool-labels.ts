@@ -453,6 +453,7 @@ register(["family", "slides"], "Familjebassäng med vattenrutschkana");
 register(["fire"], "Ildbassin");
 register(["fitness"], "Motionssim");
 register(["float"], "Flytsonen");
+register(["pool", "floating"], "Flotlaug");
 register(["flow"], "Vesivirta", "Strömbassäng");
 register(["forest"], "Forest pool");
 register(["fresh"], "Sötvattenbassängen");

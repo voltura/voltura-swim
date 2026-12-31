@@ -134,12 +134,12 @@ export const winterAccessEditions = [
   {
     id: "fi-kakola-spa", code: "853", name: "Kakola Spa",
     url: "https://kakolaspa.fi/info/",
-    proof: "4d9283c0278a8f961a5bfb3b6f5ab86acaff061fe409344c07deb0a0007f1c77",
+    proof: "e94f12fc2b39134338361e82b80fa360c58f0a8edecee019aa92c7fd81aa9d3b",
     extraUrl: "https://kakolaspa.fi/info/kaytannon-tietoa/",
     extraProof: "78e248ce3832b9e4c91057e08d598daf3f3a3097068ceaddde6a5f04343506b2",
     schedule: () => ({
       label: "Spa",
-      swim: week(...Array(4).fill("14-17+17-20.45|K18"), "14-17+17-21.45|K18", "10-21.45|K18", "10-17+17-18.45|K18"),
+      swim: week(...Array(5).fill("14-17+17-20.45|K18"), "10-21.45|K18", "10-17+17-18.45|K18"),
       exceptions: [
         change("2026-12-27", eve, "11-17+17-20.45|K18"),
         change(newYear, newYear, "11-17+17-19.45|K18"), change(epiphany, epiphany, "11-17+17-19.45|K18"),

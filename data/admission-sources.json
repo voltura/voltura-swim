@@ -292,8 +292,21 @@
       "title": "Priser och badentré",
       "prices": true,
       "caption": "Priser, badet",
-      "priceColumn": "Vuxen",
-      "priceRows": "^Bad \\("
+      "priceRows": "^(?:Bad \\((?:Vuxen|Barn 7 - 17 år|Pensionär)\\)|Bad för [12] vux(?:en|na) och högst 3 barn \\(Vuxen\\)) – \\d+ kr$",
+      "priceColumns": [
+        "Vuxen",
+        "Barn 7 - 17 år",
+        "Pensionär"
+      ],
+      "requiredPriceRows": 5
+    },
+    {
+      "url": "https://www.hallsberg.se/kultur-och-fritid/allehallens-simhall-och-gym/oppettider-och-priser.html",
+      "title": "Barn och besöksvillkor",
+      "selector": "main p:contains('Barn 0-6 år badar gratis'):contains('Barn under 12 år ska ha en vuxen med sig')",
+      "rows": "p",
+      "terms": "^Barn 0-6 år badar gratis[.] Du får betala inträde från det datum barnet fyller 7 år[.] Barn under 12 år ska ha en vuxen med sig[.]$",
+      "termsStart": "Barn 0-6 år"
     }
   ],
   "allehallen-utomhuspool": [
@@ -369,12 +382,36 @@
   "amals-simhall": [
     {
       "url": "https://amal.se/uppleva-och-gora/idrott-friluftsliv-och-lek/simhall/entrepriser",
-      "title": "Priser och badentré",
+      "title": "Priser och badentré t.o.m. 2026",
       "prices": true,
       "heading": "Priser",
       "priceColumn": "Ordinarie pris",
       "labelColumn": "Ålder",
-      "priceRows": "^(?:Vuxen|Senior|Ungdom|Barn)"
+      "priceRows": "^(?:Vuxen|Senior|Ungdom|Barn)",
+      "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://amal.se/uppleva-och-gora/idrott-friluftsliv-och-lek/simhall/entrepriser",
+      "title": "Lågpris enkelbesök – helgfri vardag 09–15 (taxa t.o.m. 2026)",
+      "selector": "main",
+      "heading": "Priser",
+      "rows": "tr,p",
+      "priceColumn": "*Lågpris - Enkelbesök",
+      "labelColumn": "Ålder",
+      "priceRows": "^(?:Vuxen|Senior|Ungdom|Barn)\\b",
+      "prices": true,
+      "terms": "^\\*Lågpris - Enkelbesök gäller helgfria vardagar klockan 09:00-15:00, under förutsättning att simhallen är öppen[.]$",
+      "requiredPriceRows": 4,
+      "requireTerms": true,
+      "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://saffle.se/download/18.262867621a235a849959f4/1796200567904/Protokoll%20Teknik-%20och%20fritidsn%C3%A4mnd%20S%C3%A4ffle-%C3%85m%C3%A5l%2018%20november%202026.pdf#page=18",
+      "title": "Beslut om ny taxa från 1 jan 2027",
+      "format": "pdf",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "advertisedAt": "https://saffle.se/kommun-och-politik/moten-handlingar-protokoll/kallelser-handlingar-och-protokoll.html"
     }
   ],
   "aminne-bassang": [
@@ -2000,6 +2037,39 @@
       "selector": "table:has(tr:contains('Åldersgrupp/kategori'):contains('Entrépris'))",
       "rows": "tr",
       "priceRows": "^(?:Vuxen|\\d{1,2}|Under|Studerande|Stora badpaketet|Lilla badpaketet)\\b"
+    },
+    {
+      "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/vara-priser/",
+      "title": "Morgonsim – helgfria vardagar",
+      "selector": "main:has(h1:contains('Våra priser'))",
+      "rows": "tr,p",
+      "prices": true,
+      "priceRows": "^Morgonsim – \\d+ kronor$",
+      "requiredPriceRows": 1,
+      "heading": "Morgonsim",
+      "terms": "^Morgonsimning gäller helgfria vardagar klockan 06:30–10:00[.] Senast inträde klockan 08:30",
+      "requireTerms": true
+    },
+    {
+      "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/vara-priser/",
+      "title": "Relax – från 18 år",
+      "selector": "table:has(tr:contains('Åldersgrupp'):contains('Entrépris')):has(tr:contains('Vuxen (från 18 år)'))",
+      "rows": "tr",
+      "prices": true,
+      "priceRows": "^(?:Vuxen \\(från 18 år\\)|Pensionär/student) – \\d+ kronor$",
+      "requiredPriceRows": 2
+    },
+    {
+      "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/vara-priser/",
+      "title": "Morgonrelax – entré",
+      "selector": "main:has(h1:contains('Våra priser'))",
+      "rows": "tr,p",
+      "prices": true,
+      "priceRows": "^Morgonrelax – \\d+ kronor$",
+      "requiredPriceRows": 1,
+      "heading": "Morgonrelax",
+      "terms": "^Vi har morgonrelax på torsdagar klockan 6[.]30–10[.]00[.] Senast inträde klockan 8[.]30, därefter gäller ordinarie entrépris[.] Åldersgräns 18 år[.]$",
+      "requireTerms": true
     }
   ],
   "fjarran-hojderbadet-utomhus": [
@@ -3066,19 +3136,147 @@
   ],
   "hemsebadet": [
     {
-      "url": "https://gotland.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simhallar/hemsebadet",
-      "title": "Priser och badentré",
+      "url": "https://dokument.gotland.se/IntegrationService.svc/doc/content/18584#page=13",
+      "title": "Badentré t.o.m. 31 dec 2026 enligt regionens taxa",
+      "format": "pdf",
       "prices": true,
-      "heading": "Entréavgift"
+      "advertisedAt": "https://gotland.se/region-och-politik/sa-styrs-region-gotland/forfattningssamling-och-styrande-dokument/avgifter-och-taxor",
+      "validTo": "2026-12-31",
+      "pdfTable": {
+        "page": 13,
+        "start": "Entréavgifter bad – gäller på alla Region Gotlands simhallar",
+        "end": "Rabattkort",
+        "labelX": [
+          50,
+          70
+        ],
+        "amountX": [
+          455,
+          495
+        ],
+        "labels": "^Entré, (?:vuxna|ungdom under 18 år, studerande, pensionärer, arbetssökande)$",
+        "count": 2
+      }
     },
     {
-      "url": "https://gotland.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simhallar/hemsebadet#h-Rabattkort",
-      "title": "Klippkort och hel-/halvårskort",
+      "url": "https://dokument.gotland.se/IntegrationService.svc/doc/content/18584#page=13",
+      "title": "Rabattkort, hel- och halvårskort t.o.m. 31 dec 2026 enligt regionens taxa",
+      "format": "pdf",
       "prices": true,
-      "heading": "Rabattkort",
-      "priceRows": "^(?:12 bad för|Hel- eller halvårskort för)",
-      "requiredPriceRows": 5,
-      "retainLastGoodOnFailure": true
+      "advertisedAt": "https://gotland.se/region-och-politik/sa-styrs-region-gotland/forfattningssamling-och-styrande-dokument/avgifter-och-taxor",
+      "validTo": "2026-12-31",
+      "pdfTable": {
+        "page": 13,
+        "start": "Rabattkort",
+        "end": "Träningskortet Vatten & Land - 12 ggr",
+        "labelX": [
+          50,
+          70
+        ],
+        "amountX": [
+          455,
+          495
+        ],
+        "labels": "^(?:Rabattkort, (?:vuxna - 12 bad|ungdom under 18 år studerande, pensionärer, arbetssökande - 12 bad)|(?:Årskort|Halvårskort), vuxna|Årskort, ungdom under 18 år, studerande, pensionärer, arbetssökande|Halvårskort för ovanstående|Årskort, familj|Halvårskort familj)$",
+        "count": 8
+      }
+    },
+    {
+      "url": "https://sammantraden.gotland.se/welcome-sv/namnder-styrelser/regionfullmaktige/2026-12-09-regionfullmaktige/agenda/forslag-taxa-for-region-gotlands-kultur-och-fritidsavdelningpdf?downloadMode=open#page=14",
+      "format": "pdf",
+      "prices": true,
+      "advertisedAt": "https://sammantraden.gotland.se/committees/regionfullmaktige/2026-12-09-regionfullmaktige",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "title": "Badentré 2027 enligt regionens taxa",
+      "pdfTable": {
+        "page": 14,
+        "requiredText": "SIMHALLAR, Solberga, Hemsebadet och Kustparksbadet",
+        "labelX": [
+          50,
+          70
+        ],
+        "amountX": [
+          350,
+          375
+        ],
+        "start": "Entréavgift",
+        "end": "Rabattkort*, 12 bad",
+        "labels": "^(?:Vuxen|Barn och ungdom 2 - 18 år, studerande, pensionärer,|Barn 0 - 2 år)$",
+        "count": 3,
+        "labelContinuation": {
+          "first": "^(?:Barn och ungdom 2 - 18 år|Ungdom under 18 år), studerande, pensionärer,$",
+          "next": "^arbetssökande(?:, (?:helår|halvår))?$",
+          "maxGap": 15
+        }
+      }
+    },
+    {
+      "url": "https://sammantraden.gotland.se/welcome-sv/namnder-styrelser/regionfullmaktige/2026-12-09-regionfullmaktige/agenda/forslag-taxa-for-region-gotlands-kultur-och-fritidsavdelningpdf?downloadMode=open#page=14",
+      "format": "pdf",
+      "prices": true,
+      "advertisedAt": "https://sammantraden.gotland.se/committees/regionfullmaktige/2026-12-09-regionfullmaktige",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "title": "Rabattkort 12 bad – taxa 2027",
+      "pdfTable": {
+        "page": 14,
+        "requiredText": "SIMHALLAR, Solberga, Hemsebadet och Kustparksbadet",
+        "labelX": [
+          50,
+          70
+        ],
+        "amountX": [
+          350,
+          375
+        ],
+        "start": "Rabattkort*, 12 bad",
+        "end": "* Giltigt i ett år från inköpsdatum",
+        "labels": "^(?:Vuxen|Ungdom under 18 år, studerande, pensionärer,)$",
+        "count": 2,
+        "labelContinuation": {
+          "first": "^(?:Barn och ungdom 2 - 18 år|Ungdom under 18 år), studerande, pensionärer,$",
+          "next": "^arbetssökande(?:, (?:helår|halvår))?$",
+          "maxGap": 15
+        }
+      }
+    },
+    {
+      "url": "https://sammantraden.gotland.se/welcome-sv/namnder-styrelser/regionfullmaktige/2026-12-09-regionfullmaktige/agenda/forslag-taxa-for-region-gotlands-kultur-och-fritidsavdelningpdf?downloadMode=open#page=14",
+      "format": "pdf",
+      "prices": true,
+      "advertisedAt": "https://sammantraden.gotland.se/committees/regionfullmaktige/2026-12-09-regionfullmaktige",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "title": "Hel- och halvårskort – taxa 2027",
+      "pdfTable": {
+        "page": 14,
+        "requiredText": "SIMHALLAR, Solberga, Hemsebadet och Kustparksbadet",
+        "labelX": [
+          50,
+          70
+        ],
+        "amountX": [
+          350,
+          375
+        ],
+        "start": "Årskort (moms 0 %)",
+        "end": "Kurser",
+        "labels": "^(?:(?:Vuxen|Familj), (?:helår|halvår)|Ungdom under 18 år, studerande, pensionärer,)$",
+        "count": 6,
+        "labelContinuation": {
+          "first": "^(?:Barn och ungdom 2 - 18 år|Ungdom under 18 år), studerande, pensionärer,$",
+          "next": "^arbetssökande(?:, (?:helår|halvår))?$",
+          "maxGap": 15
+        }
+      }
+    },
+    {
+      "url": "https://sammantraden.gotland.se/committees/regionfullmaktige/2026-12-09-regionfullmaktige/protocol/protokollpdf?downloadMode=open#page=25",
+      "title": "Beslut: Regionfullmäktige 9 dec 2026, §229 (taxa 2027, ej Nya Solbergabadet)",
+      "format": "pdf",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31"
     }
   ],
   "herrljunga-sportcenter": [
@@ -4158,6 +4356,52 @@
       "selector": "[data-kind=\"Block\"][id=\"Dagsentré-2027\"]",
       "validFrom": "2027-01-01",
       "validTo": "2027-12-31"
+    },
+    {
+      "url": "https://kristinehamnarena.se/Prislista#EB99622A-CA6F-47E1-88FA-64FC06DB4A59",
+      "title": "Drop-in Relax 2,5 timmar 2026",
+      "prices": true,
+      "heading": "Drop-in Relax 2.5h",
+      "rows": "div[data-mve-font-change]:has(> p + p)",
+      "priceRows": "^(?:Barn/ungdom 2-19år Endast söndagar|Senior/Student Nyckelkvitterare ska vara \\+19 år|Vuxen Nyckelkvitterare ska vara \\+19 år) \\d+ kr$",
+      "selector": "[data-kind=\"Block\"][id=\"Dagsentré-2026\"]",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31",
+      "requiredPriceRows": 3
+    },
+    {
+      "url": "https://kristinehamnarena.se/Prislista#EB99622A-CA6F-47E1-88FA-64FC06DB4A59",
+      "title": "Gratis vardagsbad för barn i Kristinehamns kommun 2026",
+      "selector": "[data-kind=\"Block\"][id=\"Dagsentré-2026\"]",
+      "heading": "Gratis Bad",
+      "rows": "p",
+      "lineBreakRows": true,
+      "terms": "^(?:Gratis bad vardagar 11:00-17:00, sista inpassering ska ske innan 16:30[.]|För barn 0-16år i Kristinehamns Kommun Gäller ej helger, lov eller röda dagar[.])$",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://kristinehamnarena.se/Prislista#B1E95245-41FB-49F9-ADAF-8658B97405DE",
+      "title": "Drop-in Relax 2,5 timmar 2027",
+      "prices": true,
+      "heading": "Drop-in Relax 2.5h",
+      "rows": "div[data-mve-font-change]:has(> p + p)",
+      "priceRows": "^(?:Barn/ungdom 2-19år Endast söndagar|Senior/Student Nyckelkvitterare ska vara \\+19 år|Vuxen Nyckelkvitterare ska vara \\+19 år) \\d+ kr$",
+      "selector": "[data-kind=\"Block\"][id=\"Dagsentré-2027\"]",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 3
+    },
+    {
+      "url": "https://kristinehamnarena.se/Prislista#B1E95245-41FB-49F9-ADAF-8658B97405DE",
+      "title": "Gratis vardagsbad för barn i Kristinehamns kommun 2027",
+      "selector": "[data-kind=\"Block\"][id=\"Dagsentré-2027\"]",
+      "heading": "Gratis Bad",
+      "rows": "p",
+      "lineBreakRows": true,
+      "terms": "^(?:Gratis bad vardagar 11:00-17:00, sista inpassering ska ske innan 16:30[.]|För barn 0-16år i Kristinehamns Kommun Gäller ej helger, lov eller röda dagar[.])$",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31"
     }
   ],
   "krokoms-badhus": [
@@ -4271,7 +4515,10 @@
       "lineBreakRows": true,
       "prices": true,
       "priceRows": "^Entré (?:vuxna|övriga): \\d+ kr(?: \\*)?$",
-      "terms": "^\\*Gäller barn, ungdom under 18 år, studerande samt pensionärer\\.$"
+      "terms": "^\\*Gäller barn, ungdom under 18 år, studerande samt pensionärer\\.$",
+      "validTo": "2026-12-31",
+      "requiredPriceRows": 2,
+      "retainLastGoodOnFailure": true
     },
     {
       "url": "https://www.gotlandsidrottscenter.se/tr%C3%A4na/simhallen-21361321#block_container_84075934",
@@ -4284,7 +4531,105 @@
       "priceRows": "^(?:Rabattkort 12 ggr:|Årskort:|Halvårskort:|Familjekort:)",
       "terms": "^\\*Gäller barn, ungdom under 18 år, studerande samt pensionärer\\.$",
       "requiredPriceRows": 4,
-      "retainLastGoodOnFailure": true
+      "retainLastGoodOnFailure": true,
+      "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://sammantraden.gotland.se/welcome-sv/namnder-styrelser/regionfullmaktige/2026-12-09-regionfullmaktige/agenda/forslag-taxa-for-region-gotlands-kultur-och-fritidsavdelningpdf?downloadMode=open#page=14",
+      "format": "pdf",
+      "prices": true,
+      "advertisedAt": "https://sammantraden.gotland.se/committees/regionfullmaktige/2026-12-09-regionfullmaktige",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "title": "Badentré 2027 enligt regionens taxa (allmänna badtider)",
+      "pdfTable": {
+        "page": 14,
+        "requiredText": "SIMHALLAR, Solberga, Hemsebadet och Kustparksbadet",
+        "labelX": [
+          50,
+          70
+        ],
+        "amountX": [
+          350,
+          375
+        ],
+        "start": "Entréavgift",
+        "end": "Rabattkort*, 12 bad",
+        "labels": "^(?:Vuxen|Barn och ungdom 2 - 18 år, studerande, pensionärer,|Barn 0 - 2 år)$",
+        "count": 3,
+        "labelContinuation": {
+          "first": "^(?:Barn och ungdom 2 - 18 år|Ungdom under 18 år), studerande, pensionärer,$",
+          "next": "^arbetssökande(?:, (?:helår|halvår))?$",
+          "maxGap": 15
+        }
+      }
+    },
+    {
+      "url": "https://sammantraden.gotland.se/welcome-sv/namnder-styrelser/regionfullmaktige/2026-12-09-regionfullmaktige/agenda/forslag-taxa-for-region-gotlands-kultur-och-fritidsavdelningpdf?downloadMode=open#page=14",
+      "format": "pdf",
+      "prices": true,
+      "advertisedAt": "https://sammantraden.gotland.se/committees/regionfullmaktige/2026-12-09-regionfullmaktige",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "title": "Rabattkort 12 bad – taxa 2027 (allmänna badtider)",
+      "pdfTable": {
+        "page": 14,
+        "requiredText": "SIMHALLAR, Solberga, Hemsebadet och Kustparksbadet",
+        "labelX": [
+          50,
+          70
+        ],
+        "amountX": [
+          350,
+          375
+        ],
+        "start": "Rabattkort*, 12 bad",
+        "end": "* Giltigt i ett år från inköpsdatum",
+        "labels": "^(?:Vuxen|Ungdom under 18 år, studerande, pensionärer,)$",
+        "count": 2,
+        "labelContinuation": {
+          "first": "^(?:Barn och ungdom 2 - 18 år|Ungdom under 18 år), studerande, pensionärer,$",
+          "next": "^arbetssökande(?:, (?:helår|halvår))?$",
+          "maxGap": 15
+        }
+      }
+    },
+    {
+      "url": "https://sammantraden.gotland.se/welcome-sv/namnder-styrelser/regionfullmaktige/2026-12-09-regionfullmaktige/agenda/forslag-taxa-for-region-gotlands-kultur-och-fritidsavdelningpdf?downloadMode=open#page=14",
+      "format": "pdf",
+      "prices": true,
+      "advertisedAt": "https://sammantraden.gotland.se/committees/regionfullmaktige/2026-12-09-regionfullmaktige",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "title": "Hel- och halvårskort – taxa 2027 (allmänna badtider)",
+      "pdfTable": {
+        "page": 14,
+        "requiredText": "SIMHALLAR, Solberga, Hemsebadet och Kustparksbadet",
+        "labelX": [
+          50,
+          70
+        ],
+        "amountX": [
+          350,
+          375
+        ],
+        "start": "Årskort (moms 0 %)",
+        "end": "Kurser",
+        "labels": "^(?:(?:Vuxen|Familj), (?:helår|halvår)|Ungdom under 18 år, studerande, pensionärer,)$",
+        "count": 6,
+        "labelContinuation": {
+          "first": "^(?:Barn och ungdom 2 - 18 år|Ungdom under 18 år), studerande, pensionärer,$",
+          "next": "^arbetssökande(?:, (?:helår|halvår))?$",
+          "maxGap": 15
+        }
+      }
+    },
+    {
+      "url": "https://sammantraden.gotland.se/committees/regionfullmaktige/2026-12-09-regionfullmaktige/protocol/protokollpdf?downloadMode=open#page=25",
+      "title": "Beslut: Regionfullmäktige 9 dec 2026, §229 (taxa 2027, ej Nya Solbergabadet)",
+      "format": "pdf",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31"
     }
   ],
   "lagedammsbadet": [
@@ -5863,6 +6208,40 @@
       "rows": "h2 + p, #h-Enkel-0 ~ p:not(#h-Rodavgang-0 ~ p)",
       "terms": "^Ingår i priset: Entré till Relaxavdelningen",
       "priceRows": "^(?:Barn|Ungdom|Vuxen|Pensionär|Funktionshinder|Grupp)"
+    },
+    {
+      "url": "https://www.hassleholm.se/alla-nyheter/nyheter/2026-12-17-osterasbadet-far-nya-arskort-till-relaxen-och-andrade-priser",
+      "title": "Röd avgång – rabatt till relaxen (t.o.m. 31 dec 2026)",
+      "selector": "main:has(h1:contains('Österåsbadet får nya årskort till relaxen och ändrade priser')):has(p:contains('De nya priserna och avgifterna gäller från och med den 1 januari 2027.'))",
+      "rows": "li",
+      "prices": true,
+      "exactPriceRows": {
+        "Röd avgång på Relaxavdelningen höjs från 140 till 150 kr.": "Röd avgång – Relaxavdelningen: 140 kr"
+      },
+      "priceRows": "^Röd avgång – Relaxavdelningen: \\d+ kr$",
+      "requiredPriceRows": 1,
+      "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://www.hassleholm.se/alla-nyheter/nyheter/2026-12-17-osterasbadet-far-nya-arskort-till-relaxen-och-andrade-priser",
+      "title": "Röd avgång – rabatt till relaxen (från 1 jan 2027)",
+      "selector": "main:has(h1:contains('Österåsbadet får nya årskort till relaxen och ändrade priser')):has(p:contains('De nya priserna och avgifterna gäller från och med den 1 januari 2027.'))",
+      "rows": "li",
+      "prices": true,
+      "exactPriceRows": {
+        "Röd avgång på Relaxavdelningen höjs från 140 till 150 kr.": "Röd avgång – Relaxavdelningen: 150 kr"
+      },
+      "priceRows": "^Röd avgång – Relaxavdelningen: \\d+ kr$",
+      "requiredPriceRows": 1,
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31"
+    },
+    {
+      "url": "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/osterasbadet/oppettider-och-entrepriser#h-Priskategorier",
+      "title": "Villkor för Röd avgång",
+      "selector": "main:has(h2:contains('Priskategorier')) p:contains('Röd avgång'):contains('helgfria vardagar')",
+      "rows": "p",
+      "terms": "^Röd avgång Få rabatt på ordnarie entrépris på helgfria vardagar från kl[.] 11:00-14:00[.] Du behöver vara ombytt och ute i receptionen innan kl[.] 14:00[.] \\(Erbjudandet gäller ej under skollov\\)[.]?$"
     }
   ],
   "osterbybruks-simhall": [
@@ -6339,12 +6718,36 @@
   "saffle-simhall": [
     {
       "url": "https://saffle.se/uppleva-och-gora/idrott-friluftsliv-och-lek/saffle-simhall/oppettider-och-entrepriser.html#Enkelbesok",
-      "title": "Priser och badentré",
+      "title": "Priser och badentré t.o.m. 2026",
       "prices": true,
       "selector": "table:has(th:contains('Enkelbesök'))",
       "rows": "tr",
       "priceColumn": "Enkelbesök",
-      "priceRows": "^(?:Senior|Vuxen|Ungdom|Barn)"
+      "priceRows": "^(?:Senior|Vuxen|Ungdom|Barn)",
+      "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://saffle.se/uppleva-och-gora/idrott-friluftsliv-och-lek/saffle-simhall/oppettider-och-entrepriser.html",
+      "title": "Lågpris enkelbesök – helgfri vardag 09–15 (taxa t.o.m. 2026)",
+      "selector": ".sv-text-portlet-content:has(table:has(tr:contains('Lågpris - Enkelbesök')))",
+      "heading": "Lågpris - enkelbesök",
+      "rows": "tr,p",
+      "priceColumn": "Lågpris - Enkelbesök",
+      "priceRows": "^(?:Senior|Vuxen|Ungdom|Barn)\\b",
+      "prices": true,
+      "terms": "^Lågpris - Enkelbesök: Måndag-fredag klockan 09:00-15:00|^OBS! Lågpriserna gäller under förutsättning att simhallen är öppen[.]|^Biljetten är rabatterad med 40% av ord[.] pris för enkelbesök[.] Gäller helgfria vardagar[.]",
+      "lineBreakRows": true,
+      "requiredPriceRows": 4,
+      "requireTerms": true,
+      "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://saffle.se/download/18.262867621a235a849959f4/1796200567904/Protokoll%20Teknik-%20och%20fritidsn%C3%A4mnd%20S%C3%A4ffle-%C3%85m%C3%A5l%2018%20november%202026.pdf#page=17",
+      "title": "Beslut om ny taxa från 1 jan 2027",
+      "format": "pdf",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "advertisedAt": "https://saffle.se/kommun-och-politik/moten-handlingar-protokoll/kallelser-handlingar-och-protokoll.html"
     }
   ],
   "sandaredsbadet": [
@@ -6831,12 +7234,147 @@
   ],
   "solbergabadet": [
     {
-      "url": "https://gotland.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simhallar/solbergabadet",
-      "title": "Priser och badentré",
+      "url": "https://dokument.gotland.se/IntegrationService.svc/doc/content/18584#page=13",
+      "title": "Badentré t.o.m. 31 dec 2026 enligt regionens taxa",
+      "format": "pdf",
       "prices": true,
-      "heading": "Entréavgift",
-      "rows": "p,li",
-      "lineBreakRows": true
+      "advertisedAt": "https://gotland.se/region-och-politik/sa-styrs-region-gotland/forfattningssamling-och-styrande-dokument/avgifter-och-taxor",
+      "validTo": "2026-12-31",
+      "pdfTable": {
+        "page": 13,
+        "start": "Entréavgifter bad – gäller på alla Region Gotlands simhallar",
+        "end": "Rabattkort",
+        "labelX": [
+          50,
+          70
+        ],
+        "amountX": [
+          455,
+          495
+        ],
+        "labels": "^Entré, (?:vuxna|ungdom under 18 år, studerande, pensionärer, arbetssökande)$",
+        "count": 2
+      }
+    },
+    {
+      "url": "https://dokument.gotland.se/IntegrationService.svc/doc/content/18584#page=13",
+      "title": "Rabattkort, hel- och halvårskort t.o.m. 31 dec 2026 enligt regionens taxa",
+      "format": "pdf",
+      "prices": true,
+      "advertisedAt": "https://gotland.se/region-och-politik/sa-styrs-region-gotland/forfattningssamling-och-styrande-dokument/avgifter-och-taxor",
+      "validTo": "2026-12-31",
+      "pdfTable": {
+        "page": 13,
+        "start": "Rabattkort",
+        "end": "Träningskortet Vatten & Land - 12 ggr",
+        "labelX": [
+          50,
+          70
+        ],
+        "amountX": [
+          455,
+          495
+        ],
+        "labels": "^(?:Rabattkort, (?:vuxna - 12 bad|ungdom under 18 år studerande, pensionärer, arbetssökande - 12 bad)|(?:Årskort|Halvårskort), vuxna|Årskort, ungdom under 18 år, studerande, pensionärer, arbetssökande|Halvårskort för ovanstående|Årskort, familj|Halvårskort familj)$",
+        "count": 8
+      }
+    },
+    {
+      "url": "https://sammantraden.gotland.se/welcome-sv/namnder-styrelser/regionfullmaktige/2026-12-09-regionfullmaktige/agenda/forslag-taxa-for-region-gotlands-kultur-och-fritidsavdelningpdf?downloadMode=open#page=14",
+      "format": "pdf",
+      "prices": true,
+      "advertisedAt": "https://sammantraden.gotland.se/committees/regionfullmaktige/2026-12-09-regionfullmaktige",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "title": "Badentré 2027 enligt regionens taxa",
+      "pdfTable": {
+        "page": 14,
+        "requiredText": "SIMHALLAR, Solberga, Hemsebadet och Kustparksbadet",
+        "labelX": [
+          50,
+          70
+        ],
+        "amountX": [
+          350,
+          375
+        ],
+        "start": "Entréavgift",
+        "end": "Rabattkort*, 12 bad",
+        "labels": "^(?:Vuxen|Barn och ungdom 2 - 18 år, studerande, pensionärer,|Barn 0 - 2 år)$",
+        "count": 3,
+        "labelContinuation": {
+          "first": "^(?:Barn och ungdom 2 - 18 år|Ungdom under 18 år), studerande, pensionärer,$",
+          "next": "^arbetssökande(?:, (?:helår|halvår))?$",
+          "maxGap": 15
+        }
+      }
+    },
+    {
+      "url": "https://sammantraden.gotland.se/welcome-sv/namnder-styrelser/regionfullmaktige/2026-12-09-regionfullmaktige/agenda/forslag-taxa-for-region-gotlands-kultur-och-fritidsavdelningpdf?downloadMode=open#page=14",
+      "format": "pdf",
+      "prices": true,
+      "advertisedAt": "https://sammantraden.gotland.se/committees/regionfullmaktige/2026-12-09-regionfullmaktige",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "title": "Rabattkort 12 bad – taxa 2027",
+      "pdfTable": {
+        "page": 14,
+        "requiredText": "SIMHALLAR, Solberga, Hemsebadet och Kustparksbadet",
+        "labelX": [
+          50,
+          70
+        ],
+        "amountX": [
+          350,
+          375
+        ],
+        "start": "Rabattkort*, 12 bad",
+        "end": "* Giltigt i ett år från inköpsdatum",
+        "labels": "^(?:Vuxen|Ungdom under 18 år, studerande, pensionärer,)$",
+        "count": 2,
+        "labelContinuation": {
+          "first": "^(?:Barn och ungdom 2 - 18 år|Ungdom under 18 år), studerande, pensionärer,$",
+          "next": "^arbetssökande(?:, (?:helår|halvår))?$",
+          "maxGap": 15
+        }
+      }
+    },
+    {
+      "url": "https://sammantraden.gotland.se/welcome-sv/namnder-styrelser/regionfullmaktige/2026-12-09-regionfullmaktige/agenda/forslag-taxa-for-region-gotlands-kultur-och-fritidsavdelningpdf?downloadMode=open#page=14",
+      "format": "pdf",
+      "prices": true,
+      "advertisedAt": "https://sammantraden.gotland.se/committees/regionfullmaktige/2026-12-09-regionfullmaktige",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "title": "Hel- och halvårskort – taxa 2027",
+      "pdfTable": {
+        "page": 14,
+        "requiredText": "SIMHALLAR, Solberga, Hemsebadet och Kustparksbadet",
+        "labelX": [
+          50,
+          70
+        ],
+        "amountX": [
+          350,
+          375
+        ],
+        "start": "Årskort (moms 0 %)",
+        "end": "Kurser",
+        "labels": "^(?:(?:Vuxen|Familj), (?:helår|halvår)|Ungdom under 18 år, studerande, pensionärer,)$",
+        "count": 6,
+        "labelContinuation": {
+          "first": "^(?:Barn och ungdom 2 - 18 år|Ungdom under 18 år), studerande, pensionärer,$",
+          "next": "^arbetssökande(?:, (?:helår|halvår))?$",
+          "maxGap": 15
+        }
+      }
+    },
+    {
+      "url": "https://sammantraden.gotland.se/committees/regionfullmaktige/2026-12-09-regionfullmaktige/protocol/protokollpdf?downloadMode=open#page=25",
+      "title": "Beslut: Regionfullmäktige 9 dec 2026, §229 (taxa 2027, ej Nya Solbergabadet)",
+      "format": "pdf",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31"
     }
   ],
   "solleftea-aquarena": [
@@ -9319,6 +9857,15 @@
       "lineBreakRows": true,
       "prices": true,
       "priceRows": "^För gäster som inte bor på hotellet kostar inträdet \\d+ kr/person[.]$"
+    },
+    {
+      "url": "https://www.lovik.se/erbjudanden/dagspa/",
+      "title": "Dagspa med frukost (frånpris, bokas separat)",
+      "selector": "html:has(h1:contains('Dagspa på Villa Lovik')) .wpb_wrapper:has(>h3:contains('Dagspa med frukost från'))",
+      "rows": "h3",
+      "prices": true,
+      "priceRows": "^Dagspa med frukost från \\d+ kr/person$",
+      "requiredPriceRows": 1
     }
   ],
   "nossebrobadet-utebad": [
@@ -10402,6 +10949,61 @@
       "requiredPriceRows": 1,
       "terms": "^(?:Spaentré 9[.]00-16[.]00|Pokebowl med kyckling eller lax i spabaren)$",
       "requireTerms": true
+    }
+  ],
+  "arken-art-garden-spa": [
+    {
+      "url": "https://arkenhotel.com/erbjudanden/njuta-halvdag/",
+      "title": "Njuta halvdag – fyra timmar spa (frånpris)",
+      "selector": "main:has(h1:contains('Njuta halvdag')):has(li:contains('Fyra timmar på Art Garden Spa')) .wp-block-group:has(>h3:contains('Pris från'))",
+      "rows": "h3",
+      "prices": true,
+      "priceRows": "^Pris från \\d+:-/person$",
+      "requiredPriceRows": 1
+    },
+    {
+      "url": "https://arkenhotel.com/erbjudanden/hela-dagen/",
+      "title": "Hela dagen – spa 09–21, lunch och 25 min behandling",
+      "selector": "main:has(h1:contains('Hela dagen')):has(li:contains('Tillgång till Art Garden Spa kl. 09.00–21.00')):has(li:contains('Valfri 25-minuters behandling')) .wp-block-group:has(>p:contains('Priser:'))",
+      "rows": "li",
+      "prices": true,
+      "priceRows": "^(?:Måndag–torsdag|Fredag|Lördag–söndag): \\d+:-$",
+      "requiredPriceRows": 3
+    },
+    {
+      "url": "https://arkenhotel.com/erbjudanden/njuta-lyx-halvdag/",
+      "title": "Njuta lyx halvdag – fyra timmar spa och 25 min behandling",
+      "selector": "main:has(h1:contains('Njuta lyx halvdag')):has(li:contains('Fyra timmar på Art Garden Spa')):has(li:contains('Valfri 25-minuters behandling')) .wp-block-group:has(>p:contains('Tider och priser'))",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^(?:Måndag–torsdag|Fredag|Lördag–söndag): Förmiddag \\d+:- \\| Eftermiddag \\d+:- \\| Kväll \\d+:-$",
+      "requiredPriceRows": 3
+    }
+  ],
+  "stenungsbaden-bluewater-spa": [
+    {
+      "url": "https://stenungsbaden.se/spa-vastkusten/",
+      "title": "Dagspa – fyra timmar (frånpris)",
+      "selector": ".faq-inner:has(>p:contains('Spaentré på 4 timmar ger tillgång till hela spaet'))",
+      "rows": "p",
+      "prices": true,
+      "priceStart": "Fr. ",
+      "priceRows": "^Fr[.] \\d+ kr[.]$",
+      "requiredPriceRows": 1,
+      "terms": "^Spaentré på 4 timmar ger tillgång till hela spaet",
+      "requireTerms": true
+    },
+    {
+      "url": "https://stenungsbaden.se/spa-vastkusten/",
+      "title": "Kvällsspa – två timmar (hotellgäster och övriga gäster)",
+      "selector": ".faq-inner:has(>p:contains('Ja, vi har kvällsspa på 2 timmar'))",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^Priset för spaentré är \\d+ kr för vuxen och \\d+ kr för barn 0–12 år för boende gäster, och \\d+ kr för vuxen och \\d+ kr för barn 0–12 år för övriga gäster[.] Midnight Spa är en egen spatid 21[.]00–00[.]00[.]$",
+      "priceStart": "Priset för spaentré",
+      "terms": "^Ja, vi har kvällsspa på 2 timmar",
+      "requireTerms": true,
+      "requiredPriceRows": 1
     }
   ]
 }

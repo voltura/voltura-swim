@@ -27,6 +27,13 @@ const reviewed = [
 const fail = reason => { throw Error("OPPKOK: " + reason + ", preserving previous access and hours"); };
 const text = element => element.text().replace(/\s+/gu," ").trim();
 const clock = "06.00 – 23.00";
+const lubbenes = "lubbenes";
+const lubbenesBooking = "https://minside.periode.no/booking/rI4ilDCKBFEZCvpOOksR/xZoF7cTVpBImFAOKtMVV";
+// Independently clicked calendar dates 31 Dec and 1–5 Jan show the
+// operator's 22:30–24:00 reservation although its ordinary prose says
+// 06–23. Unknown applies only to the reviewed edition, never closure.
+// Preserve the old timing evidence and do not call this an hours refresh.
+const lubbenesWithdrawal = () => [{from:"2026-12-31",to:through,kind:"swim",unconfirmed:true}];
 
 function document(html,title,url) {
   const $ = load(html);
@@ -57,11 +64,12 @@ function checkDirectory(html,path,name,town,shared) {
       text(card.find("span").first()) !== (shared ? "Privat & felles" : "Privat") ||
       card.find("span").filter((_,el) => text($(el)) === clock).length !== 1 ||
       !same(offers,shared ? ["Fellesbadstue","Privat booking"] : ["Book her"]) ||
-      modes.toArray().some(el => !el.attribs.href.startsWith("https://minside.periode.no/booking/")))
+      modes.toArray().some(el => !el.attribs.href.startsWith("https://minside.periode.no/booking/")) ||
+      path === "/badstuer/" + lubbenes && modes.attr("href") !== lubbenesBooking)
     fail("venue card or booking type changed");
 }
 
-function checkBooking(html,url,name,town,offer) {
+function checkBooking(html,url,name,town,offer,allowLubbenesConflict,today) {
   const $ = document(html,name + " — OPPKOK Badstue",url);
   const heading = $("main h1");
   const details = heading.parent();
@@ -78,8 +86,16 @@ function checkBooking(html,url,name,town,offer) {
   // Periode's count of available seats is transient. Do not copy it or
   // infer a recurring session from the chosen day's available times.
   const body = text($("main"));
-  if ([...body.matchAll(/(\d\d):(\d\d)–(\d\d):(\d\d)/gu)].some(([,h,m,end,n]) =>
-    +h * 60 + +m < 360 || +end * 60 + +n > 1380)) fail("slot outside stated hours");
+  const outside = [...body.matchAll(/(\d\d):(\d\d)–(\d\d):(\d\d)/gu)].filter(([,h,m,end,n]) =>
+    +h * 60 + +m < 360 || +end * 60 + +n > 1380);
+  if (!outside.length) return false;
+  const late = $("main a[href]").filter((_,el) => el.attribs.href === lubbenesBooking + "/" + today + "/22:30");
+  const direct = $("main a[href]").filter((_,el) => el.attribs.href === lubbenesBooking && text($(el)) === "Book her");
+  if (allowLubbenesConflict && outside.every(([clock]) => clock === "22:30–24:00") &&
+      late.length === 1 && direct.length === 2 &&
+      late.attr("aria-label") === "Book kl. 22:30 — Ledig for privat booking" &&
+      text(late).replace(/\s+/gu,"") === "22:30–24:00Ledigforprivatbooking") return true;
+  fail("slot outside stated hours");
 }
 
 function programme(source,shared) {
@@ -110,15 +126,18 @@ export function oppkokRoute(facility,section,now) {
       section.website !== website || section.spaSource !== website || section.environment !== "indoor" ||
       !section.reservationOnly || section.memberSwimming || section.booking.length !== 1 ||
       section.booking[0].url !== website || section.closure || section.holidays.length || section.notices.length ||
-      section.nonPublicAccess && section.nonPublicAccess !== access) return;
+      section.nonPublicAccess && section.nonPublicAccess !== access ||
+      slug === lubbenes && (facility.operator !== "OPPKOK" || section.address != null ||
+        !same(section.location,[62.7413984,7.2203316]))) return;
   const source = section.sources.hours;
   const blank = source.url === website && source.checkedAt === "" && !section.sources.hoursSupplement &&
     !section.hours.length && !section.exceptions.length;
+  const withdrawn = slug === lubbenes && same(section.exceptions,lubbenesWithdrawal());
   if (!blank) {
     const expected = programme(source,shared);
     if (source.url !== url || !(Date.parse(source.checkedAt) <= +now) || section.nonPublicAccess !== access ||
         !same(section.sources.hoursSupplement,expected.hoursSupplement) ||
-        !same(section.hours,expected.hours) || !same(section.exceptions,expected.exceptions)) return;
+        !same(section.hours,expected.hours) || !withdrawn && !same(section.exceptions,expected.exceptions)) return;
   }
   return {
     id,through,url:key => key === id ? url : undefined,extraUrl:oppkokDirectory,sharedSupplement:true,
@@ -126,7 +145,11 @@ export function oppkokRoute(facility,section,now) {
       const today = oslo.format(new Date(proof.checkedAt));
       if (key !== id || proof.url !== url || today < from || today > through) fail("wrong venue or date");
       checkDirectory(extraHtml,path,name,town,shared);
-      checkBooking(html,url,name,town,offer);
+      const conflict = checkBooking(html,url,name,town,offer,slug === lubbenes && !blank,today);
+      if (conflict) return {hours:[],exceptions:lubbenesWithdrawal()};
+      // A late slot may simply no longer be free. Absence of that booking
+      // does not resolve the already verified recurring contradiction.
+      if (withdrawn) fail("Lubbenes booking conflict requires a new reviewed edition");
       return programme(proof,shared);
     },
     applyAccess(target) { target.nonPublicAccess = access; },

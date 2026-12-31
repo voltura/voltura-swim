@@ -36082,6 +36082,800 @@
           "nonPublicAccess": "bookingRequired"
         }
       ]
+    },
+    {
+      "id": "is-bryggjusauna",
+      "name": "Bryggjusauna",
+      "municipality": "Ísafjarðarbær",
+      "municipalityCode": "4200",
+      "operator": "Bryggjusauna",
+      "directory": "https://www.bryggjusauna.is/",
+      "sections": [
+        {
+          "id": "is-bryggjusauna",
+          "name": "Bryggjusauna",
+          "website": "https://www.bryggjusauna.is/",
+          "address": "Kristjánsgata 23, 400 Ísafjörður",
+          "location": [
+            66.07055555555556,
+            -23.125
+          ],
+          "environment": "mixed",
+          "spaName": "Bryggjusauna",
+          "spaSource": "https://www.bryggjusauna.is/",
+          "hours": [
+            {
+              "label": "Opnunartími saunu – bókaður tími",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 600,
+                    "end": 1320
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1320
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1320
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1320
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1320
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1320
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1320
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-31",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://www.bryggjusauna.is/",
+                "checkedAt": "2026-12-31T10:45:37.575Z"
+              },
+              "notes": [],
+              "facilityOnly": true
+            }
+          ],
+          "exceptions": [],
+          "holidays": [],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.bryggjusauna.is/",
+                "checkedAt": "2026-12-31T10:45:37.575Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [
+            {
+              "title": "Bóka tíma",
+              "url": "https://bookings.brafasystems.com/t/bryggjusauna-isafirdi"
+            }
+          ],
+          "sources": {
+            "hours": {
+              "url": "https://www.bryggjusauna.is/",
+              "checkedAt": "2026-12-31T10:45:37.575Z"
+            },
+            "facts": {
+              "url": "https://www.bryggjusauna.is/",
+              "checkedAt": "2026-12-31T10:45:37.575Z"
+            },
+            "visit": {
+              "url": "https://www.bryggjusauna.is/",
+              "checkedAt": "2026-12-31T10:45:37.575Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Finnsk rafmagnssauna fyrir allt að 10 gesti. Hægt er að bóka stakt sæti í opnum tíma eða einkasaunu fyrir hóp.",
+              "Allir tímar eru bókaðir á netinu og aðgangskóði sendur eftir bókun; 10–22 er opnunartími aðstöðunnar, ekki staðfest framboð einstakra tíma. Búningsaðstaða og sturta eru til staðar.",
+              "Kaldur sjór er náttúrulegur. Verð staks tíma og einkaleigu er óstaðfest."
+            ],
+            "links": [
+              {
+                "title": "Sauna og upplýsingar",
+                "url": "https://www.bryggjusauna.is/"
+              },
+              {
+                "title": "Bókun",
+                "url": "https://bookings.brafasystems.com/t/bryggjusauna-isafirdi"
+              },
+              {
+                "title": "Aðgengi og upplýsingar fyrir gesti",
+                "url": "https://www.bryggjusauna.is/home-en"
+              }
+            ]
+          },
+          "photos": [
+            {
+              "url": "https://images.squarespace-cdn.com/content/v1/698b9fc8163e4e1fa70eee63/c2e84c1c-44ef-4744-8177-cde9a3ef1c78/20260706-DSC04553.jpg",
+              "source": "https://www.bryggjusauna.is/",
+              "publisher": "Bryggjusauna",
+              "caption": "Saunan við bryggjuna á Ísafirði",
+              "cover": true
+            }
+          ],
+          "contact": {
+            "phone": "698 4968",
+            "phoneSource": "https://www.bryggjusauna.is/",
+            "email": "hello@bryggjusauna.is",
+            "emailSource": "https://www.bryggjusauna.is/"
+          },
+          "reservationOnly": true,
+          "nonPublicAccess": "bookingRequired"
+        }
+      ]
+    },
+    {
+      "id": "is-kria-fargufa",
+      "name": "Kría fargufa",
+      "municipality": "Reykjavíkurborg",
+      "municipalityCode": "0000",
+      "operator": "Kría fargufa",
+      "directory": "https://www.kriafargufa.is/",
+      "sections": [
+        {
+          "id": "is-kria-fargufa",
+          "name": "Kría fargufa",
+          "website": "https://www.kriafargufa.is/",
+          "address": "Við bryggjuna í Gufunesi, 112 Reykjavík",
+          "location": [
+            64.1546055,
+            -21.817753
+          ],
+          "environment": "mixed",
+          "spaName": "Kría fargufa",
+          "spaSource": "https://www.kriafargufa.is/",
+          "hours": [],
+          "exceptions": [],
+          "holidays": [],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.kriafargufa.is/",
+                "checkedAt": "2026-12-31T10:45:49.029Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [
+            {
+              "title": "Bóka pláss",
+              "url": "https://www.kriafargufa.is/gufu-og-gaedastundir"
+            }
+          ],
+          "sources": {
+            "hours": {
+              "url": "https://www.kriafargufa.is/",
+              "checkedAt": ""
+            },
+            "facts": {
+              "url": "https://www.kriafargufa.is/",
+              "checkedAt": "2026-12-31T10:45:49.029Z"
+            },
+            "visit": {
+              "url": "https://www.kriafargufa.is/",
+              "checkedAt": "2026-12-31T10:45:49.029Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Viðarkynt þurrsauna við bryggjuna. Almennir 60 mínútna tímar og einkagufa 60 eða 90 mínútur fyrir allt að 6 gesti. Bókið fyrirfram.",
+              "Kæling úti eða í sjó; náttúrulegur sjór er ekki sundlaug. Enginn fastur almennur opnunartími staðfestur."
+            ],
+            "links": [
+              {
+                "title": "Almenn og einkagufa",
+                "url": "https://www.kriafargufa.is/gufu-og-gaedastundir"
+              },
+              {
+                "title": "Staðsetning",
+                "url": "https://www.kriafargufa.is/stadsetning"
+              },
+              {
+                "title": "Bókunarskilmálar",
+                "url": "https://www.kriafargufa.is/bokunarskilmalar-og-reglur-kriu-fargufu"
+              }
+            ]
+          },
+          "photos": [
+            {
+              "url": "https://images.squarespace-cdn.com/content/v1/67fba43935c9ff7b505d067b/0890a576-81b2-4825-8c16-f0780ae02eb7/IMG_6142.jpeg",
+              "source": "https://www.kriafargufa.is/gufu-og-gaedastundir",
+              "publisher": "Kría fargufa",
+              "caption": "Inni í Kríu fargufu",
+              "cover": true
+            }
+          ],
+          "contact": {
+            "phone": "845 8994",
+            "phoneSource": "https://www.kriafargufa.is/stadsetning",
+            "email": "kriafargufa@gmail.com",
+            "emailSource": "https://www.kriafargufa.is/stadsetning"
+          },
+          "reservationOnly": true,
+          "nonPublicAccess": "bookingRequired",
+          "admission": [
+            {
+              "url": "https://www.kriafargufa.is/gufu-og-gaedastundir",
+              "checkedAt": "2026-12-31T10:45:37.838Z",
+              "title": "Verðskrá Kríu fargufu",
+              "scope": "60 mínútna almenn og 60/90 mínútna einkagufa",
+              "prices": [
+                "Stakur 60 mínútna tími 4.500 ISK",
+                "Einkagufa 60 mín, 1–6 gestir 24.300 ISK",
+                "Einkagufa 90 mín 33.000 ISK"
+              ],
+              "terms": [
+                "Almenn gufa fyrir 1–6 manns í einu; bókið pláss. Einkatíma má bóka með tölvupósti."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "is-fosshotel-reykholt-spa",
+      "name": "Fosshotel Reykholt – heilsulind",
+      "municipality": "Borgarbyggð",
+      "municipalityCode": "3609",
+      "operator": "Íslandshótel",
+      "directory": "https://www.islandshotel.is/hotels-in-iceland/fosshotel-reykholt/spa/",
+      "sections": [
+        {
+          "id": "is-fosshotel-reykholt-spa",
+          "name": "Fosshotel Reykholt – heilsulind",
+          "website": "https://www.islandshotel.is/hotels-in-iceland/fosshotel-reykholt/spa/",
+          "address": "Hálsasveitarvegur, 320 Reykholt",
+          "location": [
+            64.66509,
+            -21.29074
+          ],
+          "environment": "mixed",
+          "spaName": "Fosshotel Reykholt – heilsulind",
+          "spaSource": "https://www.islandshotel.is/hotels-in-iceland/fosshotel-reykholt/spa/",
+          "hours": [
+            {
+              "label": "Opnunartími heilsulindar",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 600,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1260
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-31",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://www.islandshotel.is/hotels-in-iceland/fosshotel-reykholt/spa/",
+                "checkedAt": "2026-12-31T10:45:38.064Z"
+              },
+              "notes": [],
+              "facilityOnly": true
+            }
+          ],
+          "exceptions": [],
+          "holidays": [],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.islandshotel.is/hotels-in-iceland/fosshotel-reykholt/spa/",
+                "checkedAt": "2026-12-31T10:45:38.064Z"
+              }
+            },
+            "hotTub": {
+              "available": true,
+              "source": {
+                "url": "https://www.islandshotel.is/hotels-in-iceland/fosshotel-reykholt/spa/",
+                "checkedAt": "2026-12-31T10:45:38.064Z"
+              }
+            },
+            "gym": {
+              "available": true,
+              "source": {
+                "url": "https://www.islandshotel.is/hotels-in-iceland/fosshotel-reykholt/spa/",
+                "checkedAt": "2026-12-31T10:45:38.064Z"
+              }
+            },
+            "classes": {
+              "available": null
+            },
+            "relaxArea": {
+              "available": true,
+              "source": {
+                "url": "https://www.islandshotel.is/hotels-in-iceland/fosshotel-reykholt/spa/",
+                "checkedAt": "2026-12-31T10:45:38.064Z"
+              }
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "hours": {
+              "url": "https://www.islandshotel.is/hotels-in-iceland/fosshotel-reykholt/spa/",
+              "checkedAt": "2026-12-31T10:45:38.064Z"
+            },
+            "facts": {
+              "url": "https://www.islandshotel.is/hotels-in-iceland/fosshotel-reykholt/spa/",
+              "checkedAt": "2026-12-31T10:45:38.064Z"
+            },
+            "visit": {
+              "url": "https://www.islandshotel.is/hotels-in-iceland/fosshotel-reykholt/spa/",
+              "checkedAt": "2026-12-31T10:45:38.064Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Heilsulind með heitum og köldum pottum utandyra, saunu, gufubaði, slökunarherbergi og líkamsrækt.",
+              "Dagsgestir eru velkomnir án gistingar samkvæmt sérstakri verðskrá. Aðstaðan er ekki almenn sundlaug. Opnunartími heilsulindar er 10–21 daglega; sértímar potta, hátíðardagar og vatnshiti eru óstaðfest."
+            ],
+            "links": [
+              {
+                "title": "Heilsulind og verð",
+                "url": "https://www.islandshotel.is/hotels-in-iceland/fosshotel-reykholt/spa/"
+              },
+              {
+                "title": "Hótel og staðsetning",
+                "url": "https://www.islandshotel.is/hotels-in-iceland/fosshotel-reykholt/"
+              }
+            ]
+          },
+          "photos": [
+            {
+              "url": "https://www.islandshotel.is/media/1sqd5lfq/fosshotel-reykholt-spa-area-3.jpg?width=840&format=webp&quality=82",
+              "source": "https://www.islandshotel.is/hotels-in-iceland/fosshotel-reykholt/spa/",
+              "publisher": "Íslandshótel",
+              "caption": "Slökunarsvæði heilsulindar Fosshotel Reykholt",
+              "cover": true
+            }
+          ],
+          "contact": {
+            "phone": "435 1260",
+            "phoneSource": "https://www.islandshotel.is/hotels-in-iceland/fosshotel-reykholt/",
+            "email": "reykholt@fosshotel.is",
+            "emailSource": "https://www.islandshotel.is/hotels-in-iceland/fosshotel-reykholt/"
+          },
+          "admission": [
+            {
+              "url": "https://www.islandshotel.is/hotels-in-iceland/fosshotel-reykholt/spa/",
+              "checkedAt": "2026-12-31T10:45:38.064Z",
+              "title": "Verðskrá Fosshotel Reykholt heilsulindar",
+              "scope": "Heilsulind og líkamsrækt – daggestir og hótelgestir",
+              "prices": [
+                "Dagsgestir 4.000 ISK á mann fyrir dvöl",
+                "Hótelgestir 2.800 ISK á fullorðinn fyrir dvöl"
+              ],
+              "terms": [
+                "Börn í fylgd fullorðinna eru gjaldfrjáls samkvæmt verðskrá."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "is-silfra-spa",
+      "name": "Silfra Spa",
+      "municipality": "Reykjavíkurborg",
+      "municipalityCode": "0000",
+      "operator": "Hótel Ísland",
+      "directory": "https://www.hotelisland.is/hours-prices-silfraspa",
+      "sections": [
+        {
+          "id": "is-silfra-spa",
+          "name": "Silfra Spa",
+          "website": "https://www.hotelisland.is/hours-prices-silfraspa",
+          "address": "Ármúli 9, 108 Reykjavík",
+          "location": [
+            64.13881,
+            -21.88351
+          ],
+          "environment": "indoor",
+          "spaName": "Silfra Spa",
+          "spaSource": "https://www.hotelisland.is/hours-prices-silfraspa",
+          "hours": [
+            {
+              "label": "Opnunartími heilsulindar",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 480,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 480,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 480,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 480,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 480,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 540,
+                    "end": 1200
+                  }
+                ],
+                []
+              ],
+              "validFrom": "2026-12-31",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://www.hotelisland.is/hours-prices-silfraspa",
+                "checkedAt": "2026-12-31T10:49:33.910Z"
+              },
+              "notes": [],
+              "facilityOnly": true
+            }
+          ],
+          "exceptions": [
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "unconfirmed": true
+            }
+          ],
+          "holidays": [],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Flotlaug",
+              "kind": "leisure"
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.hotelisland.is/hours-prices-silfraspa",
+                "checkedAt": "2026-12-31T10:49:33.910Z"
+              }
+            },
+            "hotTub": {
+              "available": true,
+              "source": {
+                "url": "https://www.hotelisland.is/hours-prices-silfraspa",
+                "checkedAt": "2026-12-31T10:49:33.910Z"
+              }
+            },
+            "gym": {
+              "available": true,
+              "source": {
+                "url": "https://www.hotelisland.is/hours-prices-silfraspa",
+                "checkedAt": "2026-12-31T10:49:33.910Z"
+              }
+            },
+            "classes": {
+              "available": null
+            },
+            "relaxArea": {
+              "available": true,
+              "source": {
+                "url": "https://www.hotelisland.is/hours-prices-silfraspa",
+                "checkedAt": "2026-12-31T10:49:33.910Z"
+              }
+            },
+            "babysim": {
+              "available": false,
+              "source": {
+                "url": "https://www.hotelisland.is/hours-prices-silfraspa",
+                "checkedAt": "2026-12-31T10:49:33.910Z"
+              }
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://www.hotelisland.is/hours-prices-silfraspa",
+              "checkedAt": "2026-12-31T10:49:33.910Z"
+            },
+            "hours": {
+              "url": "https://www.hotelisland.is/hours-prices-silfraspa",
+              "checkedAt": "2026-12-31T10:49:33.910Z"
+            },
+            "visit": {
+              "url": "https://www.hotelisland.is/hours-prices-silfraspa",
+              "checkedAt": "2026-12-31T10:49:33.910Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Heilsulind opin dagsgestum og hótelgestum 16 ára og eldri. Stakur miði innifelur heilsulind, líkamsrækt, handklæði og slopp.",
+              "Flotlaug, heitur og kaldur pottur, sauna í hvorum búningsklefa og gufubað; sérstök hvíldar- og veitingaaðstaða Silfra Spa Lounge.",
+              "Opnunartími aðstöðunnar er 08–20 virka daga, 09–20 laugardaga og lokað sunnudaga á íslensku síðunni. Hátíðaropnun er birt án ártals; staðfestið áramótatíma hjá heilsulindinni fyrir för."
+            ],
+            "links": [
+              {
+                "title": "Heilsulind, verð og opnunartímar",
+                "url": "https://www.hotelisland.is/hours-prices-silfraspa"
+              },
+              {
+                "title": "Hótelið og staðsetning",
+                "url": "https://www.hotelisland.is/"
+              },
+              {
+                "title": "Meðferðir",
+                "url": "https://www.hotelisland.is/treatments-silfraspa"
+              }
+            ]
+          },
+          "admission": [
+            {
+              "url": "https://www.hotelisland.is/hours-prices-silfraspa",
+              "checkedAt": "2026-12-31T10:49:33.910Z",
+              "title": "Aðgangur að Silfra Spa",
+              "scope": "Stakur aðgangur að heilsulind og líkamsrækt",
+              "prices": [
+                "Dagsgestir 4.200 ISK",
+                "Hótelgestir 2.500 ISK"
+              ],
+              "terms": [
+                "16 ára aldurstakmark. Handklæði og sloppur innifalin."
+              ]
+            }
+          ],
+          "photos": [
+            {
+              "url": "https://irp.cdn-website.com/51ff57fe/dms3rep/multi/opt/Spa-photo--1-1920w.jpeg",
+              "source": "https://www.hotelisland.is/hours-prices-silfraspa",
+              "publisher": "Hótel Ísland",
+              "caption": "Heilsulind Silfra Spa með flotlaug",
+              "cover": true
+            }
+          ],
+          "contact": {
+            "phone": "595 7026",
+            "phoneSource": "https://www.hotelisland.is/treatments-silfraspa",
+            "email": "silfraspa@hotelisland.is",
+            "emailSource": "https://www.hotelisland.is/treatments-silfraspa"
+          }
+        }
+      ]
+    },
+    {
+      "id": "is-skalakot-spa",
+      "name": "Skálakot – heilsulind",
+      "municipality": "Rangárþing eystra",
+      "municipalityCode": "8613",
+      "operator": "Skálakot Manor Hotel",
+      "directory": "https://skalakot.is/spa/",
+      "sections": [
+        {
+          "id": "is-skalakot-spa",
+          "name": "Skálakot – heilsulind",
+          "website": "https://skalakot.is/spa/",
+          "address": "Skálakoti, 861 Hvolsvöllur",
+          "location": [
+            63.57111666666667,
+            -19.795033333333333
+          ],
+          "environment": "indoor",
+          "spaName": "Skálakot – heilsulind",
+          "spaSource": "https://skalakot.is/spa/",
+          "hours": [],
+          "exceptions": [],
+          "holidays": [],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://skalakot.is/spa/",
+                "checkedAt": "2026-12-31T10:55:24.979Z"
+              }
+            },
+            "hotTub": {
+              "available": true,
+              "source": {
+                "url": "https://skalakot.is/spa/",
+                "checkedAt": "2026-12-31T10:55:24.979Z"
+              }
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [
+            {
+              "title": "Bókunarbeiðni",
+              "url": "https://skalakot.is/spa-booking/"
+            }
+          ],
+          "sources": {
+            "hours": {
+              "url": "https://skalakot.is/spa/",
+              "checkedAt": ""
+            },
+            "facts": {
+              "url": "https://skalakot.is/spa/",
+              "checkedAt": "2026-12-31T10:55:24.979Z"
+            },
+            "visit": {
+              "url": "https://skalakot.is/spa/",
+              "checkedAt": "2026-12-31T10:55:24.979Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Heilsulind með saunu og heitum potti. Hótelgestir velja tíma við innritun; dagsgestir geta bókað gegn gjaldi. Fastur almennur opnunartími óstaðfestur."
+            ],
+            "links": [
+              {
+                "title": "Heilsulind og aðgangur",
+                "url": "https://skalakot.is/spa/"
+              },
+              {
+                "title": "Bókunarbeiðni",
+                "url": "https://skalakot.is/spa-booking/"
+              },
+              {
+                "title": "Staðsetning og samband",
+                "url": "https://skalakot.is/location/"
+              }
+            ]
+          },
+          "admission": [
+            {
+              "url": "https://skalakot.is/spa/",
+              "checkedAt": "2026-12-31T10:55:24.979Z",
+              "title": "Verðskrá heilsulindar Skálakots",
+              "scope": "Almennur aðgangur og einkaleiga",
+              "prices": [
+                "Dagsgestir 4.500 ISK á mann",
+                "Einkaaðgangur 45.000 ISK á klukkustund"
+              ],
+              "terms": [
+                "Almennur aðgangur er innifalinn fyrir hótelgesti; gestir velja tíma við innritun. Dagsgestir geta sent bókunarbeiðni á vefnum."
+              ]
+            }
+          ],
+          "photos": [
+            {
+              "url": "https://skalakot.is/wp-content/uploads/2026/10/Spa-2-.jpg",
+              "source": "https://skalakot.is/spa/",
+              "publisher": "Skálakot Manor Hotel",
+              "caption": "Sauna í heilsulind Skálakots",
+              "cover": true
+            },
+            {
+              "url": "https://skalakot.is/wp-content/uploads/2026/10/Spa-.jpg",
+              "source": "https://skalakot.is/spa/",
+              "publisher": "Skálakot Manor Hotel",
+              "caption": "Heitur pottur í heilsulind Skálakots",
+              "cover": false
+            }
+          ],
+          "contact": {
+            "phone": "+354 487 8953",
+            "phoneSource": "https://skalakot.is/location/",
+            "email": "info@skalakot.is",
+            "emailSource": "https://skalakot.is/location/"
+          }
+        }
+      ]
     }
   ],
   "coverage": [

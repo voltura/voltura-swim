@@ -1,3 +1,4 @@
+import { danishP1ResumptionRoute } from "./danish-p1-public-resumption.mjs";
 import { danishSpaBookableHoursRoute } from "./danish-spa-bookable-hours.mjs";
 import { lalandiaJanuaryRoute } from "./lalandia-holiday-hours.mjs";
 import { virumSubscriptionRoute } from "./virum-subscription-hours.mjs";
@@ -58,6 +59,7 @@ import { isBakkenteigenIdentity } from "./norwegian-bakkenteigen-access.mjs";
 import { fauskebadetPool } from "./norwegian-fauskebadet-hours.mjs";
 import { fauskebadetUrl, isFauskebadet } from "./norwegian-fauskebadet-facts.mjs";
 import { icelandOfficialClosures } from "./iceland-official-closure-status.mjs";
+import { heidarborgNotice, heidarborgNoticeActive } from "./heidarborg-reopening-notice.mjs";
 import { icelandPools } from "./iceland-pool-hours-registry.mjs";
 import { jetsmarkRoute } from "./jammerbugt-pool-hours.mjs";
 import { kildeskovRoute } from "./kildeskovshallen-holiday-hours.mjs";
@@ -122,11 +124,16 @@ export function nordicRoute(market, facility, now, frederiksbergInScope) {
     return amenityPages(market, facility).length || nordicReviewedArticles(market, facility, now.toISOString(), true).length
       ? { filtersOnly: true } : undefined;
   if (norwegian?.matches && !norwegian.matches(facility, section)) return norwegian.filtersWhenUnmatched ? { filtersOnly: true } : undefined;
-  const officialClosure = market === "is" && icelandOfficialClosures.find(entry => entry.id === facility.id);
+  // The general Heiðarborg page still displays superseded winter hours.
+  // Once the newer dated announcement applies, never refresh those hours.
+  const afterHeidarborgNotice = market === "is" && facility.id === heidarborgNotice.id && now >= new Date(heidarborgNotice.checkedAt);
+  if (afterHeidarborgNotice && !heidarborgNoticeActive(facility, section, now.toISOString())) return { filtersOnly: true };
+  const officialClosure = market === "is" && icelandOfficialClosures.find(entry => entry.id === facility.id &&
+    (entry.id !== heidarborgNotice.id || afterHeidarborgNotice));
   const iceland = market === "is" ? icelandPools.find(entry => entry.id === facility.id && (!entry.through || new Intl.DateTimeFormat("en-CA", { timeZone: "Atlantic/Reykjavik" }).format(now) <= entry.through)) : undefined;
   if (iceland?.destination && !iceland.destination(facility,section)) return;
   const danish = market === "dk"
-    ? lalandiaJanuaryRoute(facility, now) ?? danishSpaBookableHoursRoute(facility, now) ?? virumSubscriptionRoute(facility, now) ?? fladsaaJanuaryRoute(facility, now) ?? danishFinalLocalRoute(facility, now) ?? danishSpecialJanuaryRoute(facility, now) ?? danishJanuaryRenewalRoute(facility, now) ?? danishJanuaryRoute(facility, now) ?? danishCurrentWinterRoute(facility, now) ?? maglegaardSchoolRoute(facility, now) ?? slagelseHolidayRoute(facility, now) ?? boseiPublicHoursRoute(facility, now) ?? videbaekClosureRoute(facility, now) ?? odsherredYearEndRoute(facility, now) ?? danishDetailedRoute(facility, now) ?? brammingRoute(facility, now) ?? tommerupRoute(facility, now) ?? vordingborgRoute(facility, now) ?? moenaRoute(facility, now) ?? munkeboHolidayRoute(facility, now) ?? billundRoute(facility, now) ?? kildeskovRoute(jetsmarkRoute(danishPools.find(entry => entry.id === facility.id), now), now)
+    ? danishP1ResumptionRoute(facility, now) ?? lalandiaJanuaryRoute(facility, now) ?? danishSpaBookableHoursRoute(facility, now) ?? virumSubscriptionRoute(facility, now) ?? fladsaaJanuaryRoute(facility, now) ?? danishFinalLocalRoute(facility, now) ?? danishSpecialJanuaryRoute(facility, now) ?? danishJanuaryRenewalRoute(facility, now) ?? danishJanuaryRoute(facility, now) ?? danishCurrentWinterRoute(facility, now) ?? maglegaardSchoolRoute(facility, now) ?? slagelseHolidayRoute(facility, now) ?? boseiPublicHoursRoute(facility, now) ?? videbaekClosureRoute(facility, now) ?? odsherredYearEndRoute(facility, now) ?? danishDetailedRoute(facility, now) ?? brammingRoute(facility, now) ?? tommerupRoute(facility, now) ?? vordingborgRoute(facility, now) ?? moenaRoute(facility, now) ?? munkeboHolidayRoute(facility, now) ?? billundRoute(facility, now) ?? kildeskovRoute(jetsmarkRoute(danishPools.find(entry => entry.id === facility.id), now), now)
     : undefined;
   if (danish?.matches && !danish.matches(facility, section)) return { filtersOnly: true };
   const finnishPool = market === "fi" ? finnishPools.find(entry => entry.id === facility.id &&

@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { readNordicVisitorDocument } from "./nordic-visitor-document.mjs";
+import { roedbyTariffUrl, readRoedbyTariffDocument } from "./danish-roedby-tariff-source.mjs";
 import { matchesNordicReviewPin, matchesReviewWebsite } from "./nordic-review-destination.mjs";
 import { nordicTicketReviews, recordNordicTicket } from "./nordic-reviewed-tickets.mjs";
 import { reviewSlot, ticketReviewSlots, weeklyReviewSlots } from "./nordic-review-slots.mjs";
@@ -22,7 +23,7 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
       bySection.get(id).push(page);
     }
     const page = pages.get(token);
-    if (rule.pdfPage) page.readDocument = readNordicVisitorDocument;
+    if (rule.pdfPage) page.readDocument = rule.url === roedbyTariffUrl ? readRoedbyTariffDocument : readNordicVisitorDocument;
     page.rules.push(rule);
     page.keys = [...new Set([...page.keys, ...articleKeys(rule)])];
   }

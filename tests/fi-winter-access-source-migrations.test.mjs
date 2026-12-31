@@ -35,3 +35,13 @@ test("Honkalinna normal public sauna and outdoor pool stays scoped outside uncon
   assert.ok(res.exceptions.find(x=>x.from==="2027-01-05").unconfirmed);
   assert.equal(res.exceptions.length,11);
 });
+test("Kakola now publishes one weekday close, and retains Saturday adults-only programme",async()=>{
+  const {winterAccessEditions,winterPool,winterDocument}=await import("../scripts/finnish-winter-access-hours.mjs");
+  const html="<title>Public timetable</title><main>Reviewed current Kakola timetable</main>";
+  const extra="<title>Visitor conditions</title><main>Reviewed visitor conditions</main>";
+  const item=winterAccessEditions.find(x=>x.id==="fi-kakola-spa");
+  const p=winterPool({...item,proof:winterDocument(html).digest,extraProof:winterDocument(extra).digest});
+  const result=p.parse(html,{url:p.url,checkedAt:"2026-12-31T10:00:00Z"},p.id,extra);
+  assert.deepEqual(result.hours[0].week[4],[{start:840,end:1020},{start:1020,end:1245,restricted:true,note:"K18"}]);
+  assert.deepEqual(result.hours[0].week[5],[{start:600,end:1305,restricted:true,note:"K18"}]);
+});

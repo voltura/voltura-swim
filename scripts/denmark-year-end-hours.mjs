@@ -1,4 +1,5 @@
 import { isDeepStrictEqual as same } from "node:util";
+import { matchesNordicReviewPin } from "./nordic-review-destination.mjs";
 import { fetchNordicSource } from "./nordic-source-resilience.mjs";
 import { winterDocument } from "./nordic-winter-document.mjs";
 import { parseInterval } from "./finnish-pool-hours-shared.mjs";
@@ -17,6 +18,14 @@ const ordinary = "Offentlig svømning";
 const group = (label, source, week, validFrom = from, validTo = through, notes = []) =>
   ({ kind: "swim", label, facilityOnly: true, source, week, validFrom, validTo, notes });
 const current = (previous, validFrom = from) => previous.hours.map(g => ({ ...g, validFrom, validTo: through }));
+
+function falsterCup(previous) {
+  // The operator lists ordinary hours only through 18 December and a
+  // holiday schedule through 3 January. Preserve both and add only the
+  // specifically named closed meet weekend. No January reopening guessed.
+  return { ...previous, exceptions: [...previous.exceptions,
+    on(ordinary, "2027-01-16", "", "2027-01-17")] };
+}
 
 function aabenraa(previous) {
   // The ticket deadline moved to the swimming page. Admission closes
@@ -239,6 +248,12 @@ export const reviewedYearEnd = [
     proof: "7cf59b5b12f5fadf6fda766fad90d7aa5f7ace0546e3fda487a83120e5db3e12",
     replacementUrl: "https://www.ebic.dk/faciliteter/svoemmehallen/",
     schedule: ebeltoft },
+  { id: "dk-svommecenter-falster", name: "SvømmeCenter Falster", code: "376",
+    website: "https://www.guldborgsund.dk/borger/kultur-idraet-og-oplevelser/fritid-og-idraet/svoemmehaller",
+    destination: ["SvømmeCenter Falster","Guldborgsundhallerne","376","SvømmeCenter Falster","Kringelborg Alle 3, 4800 Nykøbing Falster","indoor",false],
+    reviewedAt: "2026-12-31T10:45:58.951Z",
+    proof: "9603b27e959e1d1bd952358aef74d32c22f233397b6209630bb456b0184211ff",
+    schedule: falsterCup },
   { id: "dk-sakskoebing-svoemmehal", name: "Sakskøbing Svømmehal", code: "376",
     website: "https://saxsport.dk/svoemmehallens-aabningstider/",
     proof: "187bfe36457fe3b15a46e83b0437858929deca34fee014d3a8048fae25eb6a92",
@@ -279,7 +294,8 @@ export function yearEndPool(legacy, project, verifyPoster, spec = reviewedYearEn
   if (!spec) return legacy;
   const url = spec.replacementUrl ?? legacy.url;
   const supplement = spec.extraUrl ?? spec.posters?.[0].url;
-  const selected = source => source?.checkedAt && copenhagen.format(new Date(source.checkedAt)) >= from;
+  const selected = source => source?.checkedAt && copenhagen.format(new Date(source.checkedAt)) >= from &&
+    (!spec.reviewedAt || Date.parse(source.checkedAt) >= Date.parse(spec.reviewedAt));
   const ownProof = Symbol(spec.id);
   const draft = source => ({
     ...spec.schedule(project(source), source),
@@ -293,7 +309,8 @@ export function yearEndPool(legacy, project, verifyPoster, spec = reviewedYearEn
       if (!selected(source)) return legacy.extra?.(context);
       if (facility.id !== spec.id || facility.name !== spec.name || facility.municipalityCode !== spec.code ||
           facility.sections.length !== 1 || section.name !== spec.name || section.id !== spec.id ||
-          section.website !== spec.website || section.environment !== "indoor" || section.holidays.length ||
+          section.website !== spec.website || (spec.destination && !matchesNordicReviewPin(facility, section, spec.destination)) ||
+          section.environment !== "indoor" || section.holidays.length ||
           section.closure || section.reservationOnly || section.sources.specialHours || section.nonPublicAccess ||
           spec.posters && !["25 m bassin", "Babybassin", "Multibassin", "Varmtvandsbassin"].every(
             name => section.pools.some(p => p.name === name))) throw Error("Danish swimming destination changed");

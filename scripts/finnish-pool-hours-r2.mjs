@@ -1515,7 +1515,11 @@ export function parseVihtiPool(html, source, id) {
     "pe 26.3. suljettu", "ma 29.3. suljettu", "pe 30.4. klo 12.00-15.00",
     "la 1.5. suljettu", "to 6.5. klo 10.00-17.00", "to 24.6. klo 10.00-15.00",
   ];
-  if (exHead < 0 || JSON.stringify(lines.slice(exHead + 1, exHead + 13)) !== JSON.stringify(expected)) {
+  const sameExpected = rows => JSON.stringify(lines.slice(exHead + 1, exHead + 1 + rows.length)) === JSON.stringify(rows);
+  // On 31 December the municipality removed only the two expired Christmas
+  // rows; the remaining New Year and spring programme is identical.
+  if (exHead < 0 || !sameExpected(expected) &&
+      !(dateIn(source)>="2026-12-28" && sameExpected(expected.slice(2)))) {
     throw new Error("Vihti exceptions changed");
   }
   const swimDated = new Map([

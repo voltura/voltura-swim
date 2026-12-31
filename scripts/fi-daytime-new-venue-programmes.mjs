@@ -1,3 +1,4 @@
+import {stansvikCurrentPool} from "./fi-stansvik-public-programme.mjs";
 import {saunaHours,saunaDocument,saunaTimetableKey} from "./fi-sauna-hours.mjs";
 import {hoursEntry,dateIn} from "./finnish-pool-hours-shared.mjs";
 const eura="https://www.eura.fi/kulttuuri-ja-vapaa-aika/luonto-ja-ulkoilu/rantasaunat-ja-uimarannat/";
@@ -60,7 +61,32 @@ export function santtioChangingPool(proofs={main:"634e2cd04fd26ad029760b7be7b72a
          supp?.url===santtioExtra&&saunaTimetableKey(s)===saunaTimetableKey(result));},
   };
 }
+const zoolandia={
+  id:"fi-zoolandian-savusauna-lieto",name:"Zoolandian savusauna ja lankkusauna",code:"423",environment:"mixed",
+  url:"https://zoolandia.fi/savusauna/",proof:"28229cd1d075fc6c620c16afd8944b6678d63a45ef3ebdfe746871f381873c9c",
+  prior:emptyKey,through:"2027-03-25",
+  sessions:[{label:"Savusaunan ja lankkusaunan yleisövuorot",times:"- - 17-21 17-21 - - -",waterOpen:true,
+    notes:["Talviuintikausi 4.11.2026–25.3.2027, keskiviikkoisin ja torstaisin. Savusauna ja lankkusauna, oma laituri ja avanto. Yksityisvuorot sekä kesän majoittujien perhesauna erikseen."]}],
+  changes:{"2026-12-31":"17-21"},
+};
+const vasatokka={
+  id:"fi-vasatokan-avantosauna-inari",name:"Vasatokan avantosauna",code:"148",environment:"mixed",
+  url:"https://vasatokka.fi/ajankohtaista/vasatokan-avanto-ja-sauna/",
+  proof:"2448e2f9b05373aadb2ceaf389415e7ccbd7e1046be641c8a49ce5b258e6535a",
+  supplement:{url:"https://vasatokka.willba.store/event/11288-avanto-sauna",proof:"f9acdd852c38e52dbcd1f0db0be85ee72314834ac8ac418efa6d3563754712ab"},
+  prior:emptyKey,through:"2027-03-28",booking:true,bookablePublic:true,
+  sessions:[
+    {label:"Naisten yleinen avantosaunavuoro",times:"- - - - - - 16-18.30/womenReserved",waterOpen:true,
+      notes:["Naisten vuoro. Osta kertakäynti ennakkoon tai vastaanoton aukioloaikana, kirjaa käynti ovella QR-koodilla. Vain ilmoitettu sunnuntaivuoro."]},
+    {label:"Miesten yleinen avantosaunavuoro",times:"- - - - - - 18.45-20.15/menReserved",waterOpen:true,
+      notes:["Miesten vuoro. Osta kertakäynti ennakkoon tai vastaanoton aukioloaikana, kirjaa käynti ovella QR-koodilla. Vain ilmoitettu sunnuntaivuoro."]},
+  ],
+  normal:["2027-03-28"],changes:{"2027-02-14":"-"},
+};
 export const newVenueProgrammes=[
+  saunaHours(vasatokka),
+  stansvikCurrentPool(),
+  saunaHours(zoolandia),
   saunaHours(hoyry),
   ...euraSpecs.map(spec=>{const base=saunaHours(euraReview(spec));return {...base,matches(f,s){
     return base.matches(f,s)&&f.operator===spec.operator&&s.address===spec.address&&s.sources?.facts?.url==="https://api.lipas.fi/v2/sports-sites/"+spec.lipas&&

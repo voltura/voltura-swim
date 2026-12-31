@@ -27,7 +27,7 @@ function programme(spec, source) {
   const edition = spec.latest && oslo.format(new Date(source.checkedAt)) >= spec.latest.from ? spec.latest : spec;
   const { swim, notes = [], entry, entryNotes = [], changes = [], entryChanges } = edition.schedule();
   const base = { source, validFrom: edition === spec ? from : edition.from, validTo: spec.through ?? through };
-  const hours = [{ ...base, kind: "swim", label: spec.label ?? "Publikumsbading", week: swim, facilityOnly: true, notes }];
+  const hours = [{ ...base, kind: "swim", label: spec.label ?? "Publikumsbading", week: swim, ...(spec.waterHours ? {} : { facilityOnly: true }), notes }];
   const exceptions = changes.map(change => ({ ...change, kind: "swim" }));
   if (entry) {
     hours.push({ ...base, kind: "entry", label: "Siste innslipp", week: entry, notes: entryNotes });
@@ -132,7 +132,7 @@ export function winterNorwegianPool(spec, now) {
       const edition = spec.latest && today >= spec.latest.from ? spec.latest : spec;
       if (key !== id || source.url !== url || today < from || today > (spec.through ?? through) ||
         ![edition === spec ? proof : edition.proof, edition.alternate].includes(norwegianScheduleDocument(html, spec).digest) ||
-        extraUrl && (!extraHtml || norwegianScheduleDocument(extraHtml, spec).digest !== extraProof)) {
+        extraUrl && (!extraHtml || (spec.extraPlain ? winterDocument(extraHtml) : norwegianScheduleDocument(extraHtml, spec)).digest !== extraProof)) {
         throw Error(id + " winter opening hours or published notices need review");
       }
       return spec.closure ? { closure: { ...spec.closure } } : programme(spec, source);
@@ -753,7 +753,85 @@ const nesodden = () => ({
     special("2027-05-01",""),special("2027-05-06",""),closed("2027-06-01","2027-08-31")],
   notes:["Tidene følger kommunens detaljerte programtekst, ikke Friskus' generelle gjentakende klokkeslett. Siste innslipp er ikke oppgitt. Sjekk arrangøren for eventuelle ekstra endringer."],
 });
+const klepphallen = () => {
+  const family="12-13:30|Familiebading+13:30-15|Familiebading+15-17|Familiebading";
+  const weekday="16-17:30|Familiebading+17:30-19|Familiebading+19-21|Vaksenbading";
+  return {
+    swim:week("14-15:30|Oss over 60",weekday,"19-20|Damebading+20-21:30|Vaksenbading",weekday,"18-20|Familiebading",family,family),
+    changes:[period(from,newYear,null)],
+    notes:["Førehandstinga billett er obligatorisk. Tidene er programvindauge, ikkje ein lovnad om ledig billett eller samanhengande symjetid. Vel billett til rett basseng ved familiebading.", "Billettkalenderen viste familiebading 2. og 3. januar, over 60-bading 4. januar og familiebading 5. januar. Opning fram til nyttår er ikkje stadfesta."],
+  };
+};
+const rakkestad = () => ({
+  swim:week("16:45-18:15|Barnetid jenter/gutter+18:30-20:15|Damer/jenter","","17-20:30|Familiebading","16:45-18:15|Barnetid jenter/gutter+18:15-20:15|Familiebading","16:30-19|Herrer/gutter+19-20:30|Herrer, voksentid fra videregående","",""),
+  entry:week("16:45-18:15|Barnetid jenter/gutter+18:30-19:15|Damer/jenter","","17-19:30|Familiebading","16:45-18:15|Barnetid jenter/gutter+18:15-19:15|Familiebading","16:30-19|Herrer/gutter+19-19:30|Herrer, voksentid fra videregående","",""),
+  changes:[closed(from,sunday)],
+  notes:["Folkebadet følger skoleplanen, med vanlig åpning i uke 8 og uke 40. Første skoledag etter juleferien er 4. januar.", "Onsdag 15.45–17 er varmtvannstrening reservert revmatikere og ikke ordinært familiebad. Badstua er ikke åpen onsdag. Barn som kommer alene må være inne før 17.15 for å få full badetime; dette er ikke oppgitt som en generell siste innslippstid."],
+  entryNotes:["Dørene stenger 19.15 mandag/torsdag og 19.30 onsdag/fredag. Egne tider gjelder for barn, kvinner og menn."],
+});
+const sandefjord = () => {
+  const ordinary=week("14-20:30","14-17:30","6:30-8:30+12-20:30","14:10-17:30","6:30-8:30+14-20:30","10-15","10-15");
+  const early=rows=>rows.map(slot=>({...slot,end:slot.end-45}));
+  const holidays=[period(from,eve,"10-15"),special(newYear,""),period(saturday,sunday,"10-15"),special("2027-01-04","10-20:30")];
+  const entryHolidays=[period(from,eve,"10-14:15"),special(newYear,""),period(saturday,sunday,"10-14:15"),special("2027-01-04","10-19:45")];
+  return {swim:ordinary,entry:ordinary.map(early),changes:holidays,entryChanges:entryHolidays,
+    notes:["Ordinære tider viser hovedbassenget eller hele svømmehallen. Varmtvannsbassenget stenger kl. 16 tirsdag og torsdag; onsdag er det åpent 06.30–08.30 og 14.00–20.30.", "Juleprogrammet gjelder familiebad, uten vanngymaktiviteter. Ordinært program fra 5. januar. Billetten gjelder én time."],
+    entryNotes:["Billettsalget avsluttes 45 minutter før svømmehallens stengetid. Varmtvannsbassenget har egne tider enkelte dager."]};
+};
+const andebu = () => ({
+  swim:week("","","17-20|Familiesvømming","","16-20|Familiesvømming","",""),
+  changes:[closed(from,"2027-01-04"),closed("2027-02-22","2027-02-26")],
+  notes:["Åpent fra 14. oktober til 17. mars, stengt i skoleferiene; skolen starter 5. januar. Barn under 13 år må ha følge med en voksen. Siste innslipp er ikke oppgitt."],
+});
+const bokemoa = () => {
+  const family="17-19+19-20|Kun over 13 år";
+  return {swim:week(family,"",family,"","16-19|Barn i følge med voksen+19-20","",""),
+    changes:[period(from,"2027-01-04",null),period("2027-02-22","2027-02-26",null)],
+    notes:["Folkebadet drives av Stokke IL mellom høstferie og påskeferie. Åpning i juleferien og vinterferien er ikke særskilt bekreftet. Barn under 13 år må ha følge med en voksen; fredag kl. 16–19 bare barn i følge med voksen. Siste innslipp er ikke oppgitt."]};
+};
+const moheia = () => ({
+  swim:week("9:30-10:30|Babytimen 3 måneder–2 år+15-19+19-20:15|Damenes aften, fra 16 år","15-20:15","15-20:15","15-20:15","6-8~Morgenbad+15-19:15","11-15:15","11-15:15"),
+  changes:[special(from,"11-15:15"),closed(eve,newYear),period(saturday,sunday,"11-15:15")],
+  notes:["Publiserte badetider slutter 45 minutter før anleggets ordinære stengetid. Fredagens morgenbad er oppgitt kl. 06–08; alle må være ute av anlegget kl. 08.20.", "Mandag etter kl. 19 er badet kun for kvinner fra 16 år. Babytimen er egen bading med foreldre uten instruktør. Siste billettsalg er ikke oppgitt. Sjekk billettkalenderen for egne reservasjoner av varme-/terapibassenget."],
+});
 export const norwegianFirstProgrammes = [
+  { id:"no-moheia-bad",code:"1833",name:"Moheia bad",operator:"Rana kommune",
+    address:"Øvre Idrettsvei 4, Mo i Rana",location:[66.31135851869513,14.152802056768525],
+    url:"https://www.rana.kommune.no/vare-tjenester/kultur-park-og-fritid/moheia-bad-og-fritidspark/moheia-bad/",
+    proof:"1dd99e21ec801ddfe9ea68abb722cc6b7bb69f4388443286f45ddb427855bebe",
+    waterHours:true,label:"Badetider",schedule:moheia },
+  { id:"no-sandefjord-svommehall",code:"3907",name:"Sandefjord svømmehall",operator:"Sandefjord kommune",
+    address:"Stadionveien 15, Sandefjord",location:[59.134500699835364,10.192968914599124],
+    url:"https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/sandefjord-svommehall.1064.aspx",
+    proof:"d359a5d4b4196f0bf61400925651c5edef3536029a43d4aac072436c58e9d8e7",
+    panels:["Åpningstider julen 2026","Åpningstider – ordinære"],label:"Hovedbasseng og fellesbad",schedule:sandefjord },
+  { id:"no-andebu-svommehall",code:"3907",name:"Andebu svømmehall",operator:"Sandefjord kommune",
+    address:"Andebu Sentrum 8, 3158 Andebu",location:[59.30475588614467,10.171857657938027],
+    url:"https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/andebu-svommehall.30739.aspx",
+    proof:"99d91d77dca0abea775c71d76d5efac1fad8e40de477c0b4aba27971bdf3caa9",
+    panels:["Åpningstider og priser"],
+    extraUrl:"https://www.sandefjord.kommune.no/barnehage-skole-sfo/skole/ferie-og-fridager/skolerute/",
+    extraProof:"60ef00aa6f870f261a02576ba0b73da5e56ff3e411fcd78c768e2dc88f81146c",extraPlain:true,
+    through:"2027-03-17",label:"Familiesvømming",schedule:andebu },
+  { id:"no-bokemoa-svommehall",code:"3907",name:"Bokemoa svømmehall",operator:"Stokke IL",
+    address:"Frydenbergveien 14, 3160 Stokke",location:[59.221074186203786,10.290545146430947],
+    url:"https://stokkeil.no/bokemoa-svommehall",
+    proof:"bd1a5491d66e5ede28dc7d963014192da773fffb540b5bce2599d81862bc04ca",
+    extraUrl:"https://www.sandefjord.kommune.no/barnehage-skole-sfo/skole/ferie-og-fridager/skolerute/",
+    extraProof:"60ef00aa6f870f261a02576ba0b73da5e56ff3e411fcd78c768e2dc88f81146c",
+    through:"2027-03-21",label:"Folkebad",schedule:bokemoa },
+  { id:"no-klepphallen-symjehall",code:"1120",name:"Klepphallen symjehall",operator:"Klepp kommune",
+    address:"Stasjonsvegen 26A, 4350 Kleppe",location:[58.77609050137567,5.642614316966205],
+    url:"https://klepp.kommune.no/artikkel/klepphallen",
+    proof:"eef5b6d6dae447180a167294baa30be7bb4f4bc76c338b3032f431d2f7185f25",
+    publicBooking:"https://ebillett.no/events?search=klepphallen",label:"Førehandstinga bading",schedule:klepphallen },
+  { id:"no-rakkestad-folkebad",code:"3120",name:"Rakkestad folkebad",operator:"Rakkestad kommune",
+    address:"Skoleveien 12, 1890 Rakkestad",location:[59.42541740976568,11.35019850047627],
+    url:"https://www.rakkestad.kommune.no/kommunen-var/kultur-og-fritidstilbud/badet",
+    proof:"e77cadfea61057cdc64b63bee1db66c9698f2cfc960da2b930815370103836e3",
+    extraUrl:"https://www.rakkestad.kommune.no/kommunen-var/barnehage-og-skole/skole/skolerute",
+    extraProof:"43a5c9371215ee8034a169dcd86ff1c04f6e413a67591360ce58ab8538aa19e5",
+    label:"Folkebad",schedule:rakkestad },
   { id:"no-nesodden-folkebad",code:"3212",name:"Nesodden folkebad",operator:"Nesodden kommune",
     address:"Bjørnemyrveien 11, 1453 Bjørnemyr",location:[59.83454991921849,10.639865272811598],
     url:nesoddenEventUrl,proof:"1e96a3ce46bc3b146dd580c116ff151a39a7aabbeda23594fe24942ca7eccc76",

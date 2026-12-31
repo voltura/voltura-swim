@@ -1417,4 +1417,32 @@ export const danishPoolReviews = [
       }
     ]
   },
+  {
+    "sectionId": "dk-east-kilbride-badet",
+    "website": "https://www.eastkilbride.dk/",
+    "url": "https://www.eastkilbride.dk/om-badet/bassiner/50-meter-bassin/",
+    "checkedAt": "2026-12-31T10:46:57.261Z",
+    "destination": [
+      "East Kilbride Badet",
+      "",
+      "151",
+      "East Kilbride Badet",
+      "Ballerup Idrætsby 32, 2750 Ballerup",
+      "indoor",
+      false
+    ],
+    "digest": "650def70ffb024149bb296f46373e8b13d0f89c40f22a87638c80e4ceb5e3123",
+    "pools": [
+      {
+        "name": "50 m bassin",
+        "kind": "lap",
+        "length": 50,
+        "temperature": [
+          26,
+          28
+        ],
+        "proof": "Bassinet er 50 m. langt, 21 m. bredt og har en dybde på 1,20 m. på det laveste sted og 3,80 m. det dybeste sted. Temperaturen er 26-28 grader."
+      }
+    ]
+  },
 ];

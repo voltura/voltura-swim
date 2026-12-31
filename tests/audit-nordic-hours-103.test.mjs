@@ -369,13 +369,14 @@ const skienSelectors = `<div class="openingHoursWidget">
 function norwayWinterSample(id) {
   const spec = norwegianWinterEditions.find(entry => entry.id === id) ?? norwegianFirstProgrammes.find(entry => entry.id === id);
   const pageFor = text => text && text + (spec.panels ?? []).map(municipalPanel).join("") + (spec.skien ? skienSelectors : "");
+  const supplementalPage = text => spec.extraPlain ? text : pageFor(text);
   const pool = winterNorwegianPool({
     ...spec, proof: norwegianScheduleDocument(pageFor(winterFixture), spec).digest,
-    extraProof: norwegianScheduleDocument(pageFor(supplement), spec).digest,
+    extraProof: (spec.extraPlain ? winterDocument(supplement) : norwegianScheduleDocument(supplementalPage(supplement), spec)).digest,
   }, new Date(checkedAt));
   const source = { url: spec.url, checkedAt };
   const parse = (page = winterFixture, extra = supplement, at = checkedAt) =>
-    pool.parse(pageFor(page), { ...source, checkedAt: at }, id, pageFor(extra));
+    pool.parse(pageFor(page), { ...source, checkedAt: at }, id, supplementalPage(extra));
   const result = parse();
   const hours = (date, kind = "swim") => hoursFor(result, result.hours.find(h => h.kind === kind), date, "no");
   return { spec, pool, result, source, parse, hours };
@@ -1035,13 +1036,16 @@ test("Norwegian first programmes start from exact blank venues and keep unverifi
     if (spec.operator) assert.equal(pool.matches({ ...f, operator: "Another operator" }, section), false, id);
     if (spec.location) assert.equal(pool.matches(f, { ...section, location: [60, 10] }), false, id);
     assert.throws(() => parse(winterFixture + "<p>Stengt for vedlikehold</p>"), /review/u);
-    assert.throws(() => parse(winterFixture, supplement, "2027-01-31T23:00:00Z"), /review/u);
+    assert.throws(() => parse(winterFixture, supplement, (spec.through ?? "2027-01-31") + "T23:59:59Z"), /review/u);
     if (spec.extraUrl) {
       assert.throws(() => parse(winterFixture, ""), /review/u);
       assert.throws(() => parse(winterFixture, supplement + "<p>Endret skolerute</p>"), /review/u);
       assert.equal(result.hoursSupplement.url, spec.extraUrl);
     }
-    assert.ok(result.hours.every(group => group.week.length === 7 && (group.kind !== "swim" || group.facilityOnly)));
+    assert.ok(result.hours.every(group => group.week.length === 7));
+    for (const group of result.hours.filter(g => g.kind === "swim")) {
+      assert.equal(group.facilityOnly, spec.waterHours ? undefined : true, id);
+    }
   }
 });
 
@@ -1133,7 +1137,7 @@ test("Danish public winter reviews preserve prior regular proof and require unch
   for (const spec of reviewedYearEnd) {
     const { id, website, name, code } = spec;
     const url = spec.replacementUrl ?? "https://pool.example/" + id;
-    const source = { url, checkedAt }, old = { url, checkedAt: "2026-12-15T10:00:00Z" };
+    const source = { url, checkedAt: spec.reviewedAt ?? checkedAt }, old = { url, checkedAt: "2026-12-15T10:00:00Z" };
     const previous = stamp => ({
       hours: [{ label: "Offentlig svømning", kind: "swim", facilityOnly: true, source: stamp,
         week: Array.from({ length: 7 }, () => [{ start: 540, end: 840 }]), notes: [] }],
@@ -1143,7 +1147,8 @@ test("Danish public winter reviews preserve prior regular proof and require unch
       id, name, website, environment: "indoor", holidays: [], ...previous(old), sources: { hours: old },
       pools: ["25 m bassin", "Babybassin", "Multibassin", "Varmtvandsbassin"].map(name => ({ name })),
     };
-    const facility = { id, name, municipalityCode: code, sections: [section] };
+    if (spec.destination) section.address = spec.destination[4];
+    const facility = { id, name, municipalityCode: code, ...(spec.destination && { operator: spec.destination[1] }), sections: [section] };
     const wrapper = yearEndPool({ id, url }, previous, async (_, poster) => {
       assert.ok(spec.posters.includes(poster));
     }, { ...spec, proof: winterDocument(winterFixture).digest, extraProof: winterDocument(supplement).digest });

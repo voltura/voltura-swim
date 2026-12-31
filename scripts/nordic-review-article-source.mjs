@@ -120,7 +120,32 @@ function boerkopPriceArticle(html,url) {
 
 // These operator templates keep their title, visible content or public FAQ
 // outside the usual article. Scope each exception to its documented structure.
+const dgiVejleSwimTariff = "https://dgihusetvejle.dk/vand-og-motion/medlemskaber-og-priser/svoemmehal-og-vandhold/";
+function dgiVejleSwimTariffArticle(html,url) {
+  const $=load(html);
+  // The operator randomly shuffles three unrelated recommendation
+  // cards below the tariffs. Sort only those complete, named cards;
+  // retain all tariff tables, conditions, and other article wording.
+  const row=$("main section.memberships-block .row.gy-4");
+  const cards=row.children("div").filter((_,node)=>$(node).children("a.promo-tile").length===1);
+  const plain=node=>$(node).text().replace(/\s+/gu," ").trim();
+  const names=["Badminton og pickleball Se muligheder","Personlig svømmetræning Se dine muligheder","Personlig træning Se muligheder"];
+  const sorted=cards.toArray().sort((a,b)=>plain(a)<plain(b)?-1:plain(a)>plain(b)?1:0);
+  const hidden="[hidden],[inert],[disabled],[aria-hidden=true i],[aria-disabled=true i],template";
+  if($("head title").length!==1||$("head title").text().trim()!=="Svømmehal og vandhold"||
+      $("main h1").length!==1||$("main h1").text().trim()!=="Svømmehal og vandhold"||
+      $("head link[rel=canonical]").length!==1||$("head link[rel=canonical]").attr("href")!==url.slice(0,-1)||
+      row.length!==1||cards.length!==3||!row.children().slice(-3).toArray().every(n=>cards.toArray().includes(n))||
+      !sorted.every((n,i)=>plain(n)===names[i]&&!$(n).closest(hidden).length&&!$(n).children("a.promo-tile").closest(hidden).length)||
+      cards.toArray().some(n=>[$(n),...$(n).parents().toArray().map(e=>$(e)),$(n).children("a.promo-tile")]
+        .some(el=>/display\s*:\s*none|visibility\s*:\s*hidden/iu.test(el.attr("style")??""))))
+    throw Error("Changed DGI Vejle swim tariff recommendation cards or article identity");
+  row.append(sorted);
+  return nordicPageFingerprint($.html(),url);
+}
+
 export function reviewedArticleFingerprint(html, url) {
+  if(url===dgiVejleSwimTariff)return dgiVejleSwimTariffArticle(html,url);
   if (url === egtvedPrice) return egtvedPriceArticle(html,url);
   if (url === vestamagerArticle) return vestamagerPublicArticle(html,url);
   if (url === boerkopPrice) return boerkopPriceArticle(html,url);
@@ -154,6 +179,18 @@ export function reviewedArticleFingerprint(html, url) {
     return nordicPageFingerprint($.html(), url);
   }
   if (url === laugarasFaq || url === laugarasAdmissionFaq) return laugarasFaqFingerprint(html, url);
+  if (url === "https://rnes.is/wellness/") {
+    // This specific contact form changes its arithmetic prompt on each
+    // page load. The form contains no pool information; never interact with it.
+    const $ = load(html);
+    const form = $("form.et_pb_contact_form.clearfix");
+    const label = form.text().trim().replace(/\s+/gu, " ");
+    if (form.length !== 1 || !/^Name Email Address Message Message \d{1,2} \+ \d{1,2} = Submit$/u.test(label)) {
+      throw new Error("Changed Reykjanes wellness contact form");
+    }
+    form.empty().text("Name Email Address Message Message – Submit");
+    return nordicPageFingerprint($.html(), url);
+  }
   if (url === "https://www.vogar.is/is/stjornsysla/gjaldskrar_og_talnaefni/gjaldskra-2026") {
     // The municipal navigation displays a live weather forecast. Only the
     // three measurements in the named station may differ between checks.

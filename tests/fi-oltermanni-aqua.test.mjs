@@ -1,0 +1,22 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {swimOrganiserCollector} from "../scripts/swim-organisers.mjs";
+import {swimOrganiserArticle} from "../scripts/swim-organisers-source.mjs";
+import {swimOrganiserReviews} from "../scripts/swim-organisers-reviewed.mjs";
+const row=swimOrganiserReviews.find(r=>r.facilityId==="fi-oltermannikeskuksen-uima-allas");
+const fixture='<title>Public advertised class</title><main><h1>Public advertised class</h1><p>'+row.proof+'</p></main>';
+const collector=swimOrganiserCollector([{...row,digest:swimOrganiserArticle(fixture,row.url).digest}]);
+test("Oltermanni's registered targeted aqua class is not interpreted as walk-in public opening",async()=>{
+ const [name,operator,municipalityCode,pool,address,environment,reservationOnly]=row.destination;
+ const section={id:row.sectionId,name:pool,address,website:row.website,environment,reservationOnly,amenities:{classes:{available:null}}};
+ const facility={id:row.facilityId,name,operator,municipalityCode,sections:[section]};
+ const candidate={market:"fi",facilities:[facility]},reviewedSeed=structuredClone(candidate);
+ const args={candidate,reviewedSeed,checkedAt:row.checkedAt,canStartSource:()=>true,sharedDownload:async()=>fixture,report:assert.fail};
+ assert.equal(collector.swimOrganiserPages(facility,{...section,reservationOnly:false},"2026-12-31").length,0);
+ assert.equal(await collector.refreshNordicSwimOrganisers(args),true);
+ assert.equal(section.amenities.classes.available,true);assert.equal(section.reservationOnly,true);
+ assert.match(section.amenities.classes.guidance,/Ilmoittautuminen pakollinen/u);
+ assert.equal(section.amenities.classes.validTo,"2027-04-28");
+ assert.equal(await collector.refreshNordicSwimOrganisers({...args,checkedAt:"2027-04-29T00:00:00Z"}),true);
+ assert.deepEqual(section.amenities.classes,{available:null});
+});

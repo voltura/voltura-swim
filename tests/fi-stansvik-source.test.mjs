@@ -1,0 +1,22 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {stansvikCurrentPool,stansvikProofMarkers} from "../scripts/fi-stansvik-public-programme.mjs";
+const shell='<html><head><title>Stansvikin kartano – Historiallinen kartanomiljöö Helsingissä</title><script type="module" src="/assets/index-CPe5nsIA.js"></script></head><body><div id="root"></div></body></html>';
+const bundle=stansvikProofMarkers.join("\n");
+const hash=text=>createHash("sha256").update(text).digest("hex");
+test("Stansvik SPA reads exact static route and public programme as inert source, fails closed when changed",async()=>{
+  const route=stansvikCurrentPool(hash(bundle)),source={url:route.url,checkedAt:"2026-12-31T10:00:00Z"};
+  const read=[];
+  const files=await route.readPages({priorPage:async address=>{read.push(address);return address===route.url?shell:bundle;},canStartSource:()=>false});
+  assert.deepEqual(read,[route.url,route.extraUrl]);
+  assert.deepEqual(files,[shell,bundle]);
+  const result=route.parse(files[0],source,route.id,files[1]);
+  assert.equal(result.hours[0].validTo,"2027-05-02");
+  assert.throws(()=>route.parse(shell,source,route.id,bundle+" changed"));
+  assert.throws(()=>route.parse(shell.replace("index-CPe5nsIA.js","other.js"),source,route.id,bundle));
+  assert.throws(()=>route.parse(shell.replace("<div id=\"root\"></div>","<div id=\"root\">Closed</div>"),source,route.id,bundle));
+  await assert.rejects(route.readPages({priorPage:async()=>shell.replace("index-CPe5nsIA.js","other.js"),canStartSource:()=>false}));
+  const missing=bundle.replace(stansvikProofMarkers[2],"");
+  assert.throws(()=>stansvikCurrentPool(hash(missing)).parse(shell,source,route.id,missing));
+});

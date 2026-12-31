@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { isDeepStrictEqual as same } from "node:util";
 import { load } from "cheerio";
 import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
@@ -216,4 +217,66 @@ const ykslammi2027 = {
   verify(html) { ykslammi2027TicketArticle(html); return true; },
 };
 
-export const finnishMissingTickets = [pajulahti, tervo, ykslammi, ykslammi2027];
+const liminkaUrl = "https://liminka.asio.fi/onlinekalenteri/liminka/guest.php?cat=Avantouinti&enroll=284&id_event=131&jn=AU";
+
+// The municipality's public product-details form advertises the exact
+// season and prices before any user enters details. Use only visible
+// labels and unit prices; never the form inputs, totals or scripts.
+export function liminkaTicketArticle(html) {
+  const $ = load(html);
+  const title = $("head > title");
+  const form = $("#main_form");
+  const region = form.find(".enroll-form");
+  const hidden = "[hidden],[inert],[aria-hidden=true i],s,del,strike";
+  const hiddenStyle = /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden|text-decoration(?:-line)?\s*:[^;]*\bline-through)\b/iu;
+  const visible = node => {
+    if (node.length !== 1 || node.closest(hidden).length || node.find(hidden).length ||
+        node.parents().addBack().toArray().some(el => hiddenStyle.test($(el).attr("style") ?? "")) ||
+        node.find("[style]").toArray().some(el => hiddenStyle.test($(el).attr("style") ?? "")))
+      throw Error("Unexpected visible Liminka admission field");
+    return normalize(node.text());
+  };
+  const heading = visible($("h2"));
+  if (title.length !== 1 || normalize(title.text()) !== "Limingan kunnan tilojen nettikalenterit" ||
+      $("link[rel~=canonical i],meta[http-equiv=refresh i]").length ||
+      form.length !== 1 || form.attr("method")?.toLowerCase() !== "post" || region.length !== 1 ||
+      heading !== "Talviuinnin pukusuojan käyttöoikeus / Talviuintikausi 2026–2027")
+    throw Error("Unexpected Liminka winter swimming product");
+  const intro = visible(region.find(".form-control-static > p").first());
+  const rows = region.find("tr.product");
+  if (rows.length !== 2 || !intro.includes("Käyttöoikeuden hinta on 22 euroa/uintikausi.") ||
+      !intro.includes("rannekkeen hinta on 8,5 euroa"))
+    throw Error("Liminka product prices changed");
+  const values = [heading,intro];
+  for (const el of rows.toArray()) {
+    const row = $(el);
+    values.push(visible(row.find(".product-name")),visible(row.find(".product-description")),visible(row.find(".col-unit-price")));
+  }
+  const digest = createHash("sha256").update(JSON.stringify([liminkaUrl,...values])).digest("hex");
+  if (digest !== "9315652c60ca8f1ee7e5b384c6c47ba4fdd5b8f7fa8328897b6190a883917e61")
+    throw Error("Liminka admission products or conditions changed");
+  return { digest, text: values.join(" ") };
+}
+const liminka = {
+  section: "fi-rantakylan-talviuintipaikka-liminka",
+  owner: "Rantakylän talviuintipaikka",
+  operator: "Limingan kunta",
+  code: "425",
+  name: "Rantakylän talviuintipaikka",
+  website: "https://www.liminka.fi/kulttuuri-ja-vapaa-aika/liikuntapalvelut/ulkoliikuntapaikat/",
+  address: "Monttutie 4, 91900 Liminka",
+  environment: "outdoor",
+  url: liminkaUrl,
+  checkedAt: "2026-12-31T10:55:25.370Z",
+  through: "2027-05-31",
+  initialAdmission: [],
+  offers: [],
+  updated: [{
+    title: "Talviuintipaikan pukusuojan käyttöoikeus 2026–2027",
+    prices: ["Pukusuojan kausimaksu 22 € (1.9.2026–31.5.2027)", "Uusi henkilökohtainen kulkuranneke 8,50 €"],
+    terms: ["Maksu koskee pukusuojan käyttöä, ei erillistä uintilippua. Osta käyttöoikeus kunnan tilavarauspalvelusta; ensimmäisen rannekkeen voi noutaa Limingan kirjaston asiakaspalvelusta."],
+  }],
+  verify(html) { liminkaTicketArticle(html); return true; },
+};
+
+export const finnishMissingTickets = [pajulahti, tervo, ykslammi, ykslammi2027, liminka];

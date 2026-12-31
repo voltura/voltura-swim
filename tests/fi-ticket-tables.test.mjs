@@ -55,7 +55,7 @@ test("Finnish table checks use exact offers, venue and municipality, with two ch
 test("Helsinki's announced rates require a new check and the old tariff cannot straddle New Year", () => {
   const [old, next] = finnishTicketTables.filter(i => i.section === "fi-itakeskuksen-uimahalli");
   const { facility, section, catalogue } = fixture(old);
-  const plan = ms => finnishTicketPages("fi", facility, at(newYear, ms), true).map(x => x.item);
+  const plan = ms => finnishTicketPages("fi", facility, at(newYear, ms), true).filter(x => x.item === old || x.item === next).map(x => x.item);
   assert.deepEqual(plan(-86400001), [old]);
   assert.deepEqual(plan(-86400000), []);
   assert.deepEqual(plan(-1), []);
@@ -65,7 +65,8 @@ test("Helsinki's announced rates require a new check and the old tariff cannot s
   assert.equal(applyReviewedFinnishTickets(catalogue, at(newYear)), false);
   assert.equal(admissionVisible(section.admission[0], newYear), false);
 
-  const page = finnishTicketPages("fi", facility, at(newYear), true)[0];
+  const page = finnishTicketPages("fi", facility, at(newYear), true).find(x => x.item === next);
+  assert.ok(page);
   const payload = {
     locale: "fi", isFallback: false, gsp: true, query: { slug: ["hinnasto"] }, page: "/pages/[...slug]",
     props: { pageProps: { locale: "fi", page: {

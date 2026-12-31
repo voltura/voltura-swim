@@ -495,7 +495,11 @@ const laitila=pool({
   id:"fi-laitilan-uimahalli",title:"Uimahalli - Laitila",through:"2027-01-31",
   url:"https://www.laitila.fi/kulttuuri-ja-vapaa-aika/liikunta/sisaliikuntatilat/uimahalli/",
   read({text},source,through) {
-    pinned(text,"Aukioloajat JOULU-JA TAMMIKUUN","Uintiaika päättyy 30 min ennen sulkemisaikaa.",
+    // The municipality advanced the unchanged ordinary week heading on
+    // 31 December. Only the exact new date is accepted after publication.
+    const normalizedHeading=dateIn(source)>="2026-12-31"&&text.includes("Uimahallin aukiolo 2.1.2027 alkaen:")
+      ? text.replace("Uimahallin aukiolo 2.1.2027 alkaen:","Uimahallin aukiolo 31.8.2026 alkaen:") : text;
+    pinned(normalizedHeading,"Aukioloajat JOULU-JA TAMMIKUUN","Uintiaika päättyy 30 min ennen sulkemisaikaa.",
       "Aukioloajat JOULU-JA TAMMIKUUN 2026-2027 POIKKEUSAUKIOLOT 2026 Su 6.12. Suljettu Pe 18.12. Suljettu Ke 23.12. klo 06.00-14.00 To-su 24.-27.12. Suljettu Ke 30.12. klo 06.00-14.00 To 31.12. klo 10.00-17.00 2027 Pe 01.01. Suljettu Ti 05.01. klo 14.00-18.00 Ke 06.01. Suljettu Uimahallin aukiolo 31.8.2026 alkaen: maanantai 14.00-21.00 tiistai 14.00-21.00 keskiviikko 06.00-08.30 & 14.00-21.00 torstai 14.00-21.00 perjantai 14.00-21.00 lauantai 12.00-17.00 sunnuntai 12.00-17.00 Uintiaika päättyy 30 min ennen sulkemisaikaa.",
       "Laitila");
     // Swim -30 is stated; no entry/desk cutoff is published, so the

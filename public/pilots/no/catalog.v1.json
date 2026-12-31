@@ -1,7 +1,7 @@
 {
   "version": 1,
   "market": "no",
-  "generatedAt": "2026-12-31T10:32:41.446Z",
+  "generatedAt": "2026-12-31T10:57:53.090Z",
   "directories": [
     {
       "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo",
@@ -35124,6 +35124,1602 @@
           }
         }
       ]
+    },
+    {
+      "id": "no-klepphallen-symjehall",
+      "name": "Klepphallen symjehall",
+      "municipality": "Klepp",
+      "municipalityCode": "1120",
+      "operator": "Klepp kommune",
+      "directory": "https://klepp.kommune.no/artikkel/klepphallen",
+      "aliases": [
+        "Klepphallen",
+        "Klepp symjehall",
+        "Klepphallen svømmehall"
+      ],
+      "sections": [
+        {
+          "id": "no-klepphallen-symjehall",
+          "name": "Klepphallen symjehall",
+          "website": "https://klepp.kommune.no/artikkel/klepphallen",
+          "environment": "indoor",
+          "address": "Stasjonsvegen 26A, 4350 Kleppe",
+          "location": [
+            58.77609050137567,
+            5.642614316966205
+          ],
+          "hours": [
+            {
+              "source": {
+                "url": "https://klepp.kommune.no/artikkel/klepphallen",
+                "checkedAt": "2026-12-31T10:44:01.829Z"
+              },
+              "validFrom": "2026-12-30",
+              "validTo": "2027-01-31",
+              "kind": "swim",
+              "label": "Førehandstinga bading",
+              "week": [
+                [
+                  {
+                    "start": 840,
+                    "end": 930,
+                    "note": "Oss over 60",
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 960,
+                    "end": 1050,
+                    "note": "Familiebading",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1050,
+                    "end": 1140,
+                    "note": "Familiebading",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1260,
+                    "note": "Vaksenbading",
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 1140,
+                    "end": 1200,
+                    "note": "Damebading",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1200,
+                    "end": 1290,
+                    "note": "Vaksenbading",
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 960,
+                    "end": 1050,
+                    "note": "Familiebading",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1050,
+                    "end": 1140,
+                    "note": "Familiebading",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1260,
+                    "note": "Vaksenbading",
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 1080,
+                    "end": 1200,
+                    "note": "Familiebading",
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 810,
+                    "note": "Familiebading",
+                    "restricted": true
+                  },
+                  {
+                    "start": 810,
+                    "end": 900,
+                    "note": "Familiebading",
+                    "restricted": true
+                  },
+                  {
+                    "start": 900,
+                    "end": 1020,
+                    "note": "Familiebading",
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 810,
+                    "note": "Familiebading",
+                    "restricted": true
+                  },
+                  {
+                    "start": 810,
+                    "end": 900,
+                    "note": "Familiebading",
+                    "restricted": true
+                  },
+                  {
+                    "start": 900,
+                    "end": 1020,
+                    "note": "Familiebading",
+                    "restricted": true
+                  }
+                ]
+              ],
+              "facilityOnly": true,
+              "notes": [
+                "Førehandstinga billett er obligatorisk. Tidene er programvindauge, ikkje ein lovnad om ledig billett eller samanhengande symjetid. Vel billett til rett basseng ved familiebading.",
+                "Billettkalenderen viste familiebading 2. og 3. januar, over 60-bading 4. januar og familiebading 5. januar. Opning fram til nyttår er ikkje stadfesta."
+              ]
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2026-12-30",
+              "to": "2027-01-01",
+              "unconfirmed": true,
+              "kind": "swim"
+            }
+          ],
+          "notices": [
+            {
+              "text": "Badstova i herregarderoben er opplyst stengd inntil vidare i billettinformasjonen for 2.–5. januar. Sjekk aktuell billett for seinare datoar.",
+              "url": "https://ebillett.no/90052600000003/2461",
+              "from": "2027-01-02",
+              "to": "2027-01-05"
+            }
+          ],
+          "pools": [
+            {
+              "name": "Stort basseng",
+              "length": 25,
+              "kind": "lap",
+              "depth": [
+                1.1,
+                3.8
+              ],
+              "temperature": [
+                28,
+                28
+              ],
+              "temperatureSource": {
+                "url": "https://klepp.kommune.no/artikkel/klepphallen",
+                "checkedAt": "2026-12-31T10:37:51.521Z"
+              }
+            },
+            {
+              "name": "Barnebasseng",
+              "kind": "leisure",
+              "depth": [
+                0.5,
+                0.8
+              ],
+              "temperature": [
+                33,
+                33
+              ],
+              "temperatureSource": {
+                "url": "https://klepp.kommune.no/artikkel/klepphallen",
+                "checkedAt": "2026-12-31T10:37:51.521Z"
+              }
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://klepp.kommune.no/artikkel/klepphallen",
+                "checkedAt": "2026-12-31T10:37:51.521Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "divingTower": {
+              "available": true,
+              "source": {
+                "url": "https://klepp.kommune.no/artikkel/klepphallen",
+                "checkedAt": "2026-12-31T10:37:51.521Z"
+              },
+              "guidance": "Stupeanlegget er ope ved familiebading; 5-meteren på førespurnad."
+            }
+          },
+          "schedules": [],
+          "booking": [
+            {
+              "title": "Kjøp billett",
+              "url": "https://ebillett.no/events?search=klepphallen"
+            }
+          ],
+          "sources": {
+            "facts": {
+              "url": "https://klepp.kommune.no/artikkel/klepphallen",
+              "checkedAt": "2026-12-31T10:44:01.829Z"
+            },
+            "directory": {
+              "url": "https://klepp.kommune.no/artikkel/klepphallen",
+              "checkedAt": "2026-12-31T10:44:01.829Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Stasjonsvegen+26A&kommunenummer=1120&treffPerSide=10",
+              "checkedAt": "2026-12-31T10:38:11.633Z"
+            },
+            "hours": {
+              "url": "https://klepp.kommune.no/artikkel/klepphallen",
+              "checkedAt": "2026-12-31T10:44:01.829Z"
+            },
+            "booking": {
+              "url": "https://ebillett.no/events?search=klepphallen",
+              "checkedAt": "2026-12-31T10:40:11.505Z"
+            },
+            "poolMeasurements": {
+              "url": "https://klepp.kommune.no/artikkel/klepphallen",
+              "checkedAt": "2026-12-31T10:37:51.521Z"
+            },
+            "visit": {
+              "url": "https://klepp.kommune.no/artikkel/klepphallen",
+              "checkedAt": "2026-12-31T10:37:51.521Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Alle må bestilla billett før oppmøte og bruka badehette. Barn under 10 år eller ikkje-symjedyktige må vera under konstant tilsyn av badande vaksen over 18 år. Barnebassenget er berre for barn som ikkje kan symja med fylgje og rett billett. Stupeanlegget er ope ved familiebading; 5-meteren på førespurnad. HC-garderobe finst; tilkomst ned i bassenget er ikkje stadfesta."
+            ],
+            "links": [
+              {
+                "title": "Åpningstider og adgang",
+                "url": "https://klepp.kommune.no/artikkel/klepphallen"
+              },
+              {
+                "title": "Datert billettkalender",
+                "url": "https://ebillett.no/events?search=klepphallen"
+              }
+            ]
+          },
+          "reservationOnly": true,
+          "nonPublicAccess": "bookingRequired",
+          "admission": [
+            {
+              "url": "https://klepp.kommune.no/artikkel/klepphallen",
+              "checkedAt": "2026-12-31T10:37:51.521Z",
+              "title": "Publiserte billettprisar",
+              "scope": "Førehandstinga enkeltbillett",
+              "prices": [
+                "Vaksen 70 kr",
+                "Barn 0–15 år 45 kr"
+              ],
+              "terms": [
+                "Kjøp billett i eBillett før oppmøte. Vel rett basseng ved familiebading. Sjå prisen for den aktuelle økta ved bestilling."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-rakkestad-folkebad",
+      "name": "Rakkestad folkebad",
+      "municipality": "Rakkestad",
+      "municipalityCode": "3120",
+      "operator": "Rakkestad kommune",
+      "directory": "https://www.rakkestad.kommune.no/kommunen-var/kultur-og-fritidstilbud/badet",
+      "aliases": [
+        "Rakkestad bad",
+        "Rakkestad bad opplæringsbasseng",
+        "Folkebadet"
+      ],
+      "sections": [
+        {
+          "id": "no-rakkestad-folkebad",
+          "name": "Rakkestad folkebad",
+          "website": "https://www.rakkestad.kommune.no/kommunen-var/kultur-og-fritidstilbud/badet",
+          "environment": "indoor",
+          "address": "Skoleveien 12, 1890 Rakkestad",
+          "location": [
+            59.42541740976568,
+            11.35019850047627
+          ],
+          "hours": [
+            {
+              "source": {
+                "url": "https://www.rakkestad.kommune.no/kommunen-var/kultur-og-fritidstilbud/badet",
+                "checkedAt": "2026-12-31T10:44:03.100Z"
+              },
+              "validFrom": "2026-12-30",
+              "validTo": "2027-01-31",
+              "kind": "swim",
+              "label": "Folkebad",
+              "week": [
+                [
+                  {
+                    "start": 1005,
+                    "end": 1095,
+                    "note": "Barnetid jenter/gutter",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1110,
+                    "end": 1215,
+                    "note": "Damer/jenter",
+                    "restricted": true
+                  }
+                ],
+                [],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1230,
+                    "note": "Familiebading",
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 1005,
+                    "end": 1095,
+                    "note": "Barnetid jenter/gutter",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1095,
+                    "end": 1215,
+                    "note": "Familiebading",
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 990,
+                    "end": 1140,
+                    "note": "Herrer/gutter",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1230,
+                    "note": "Herrer, voksentid fra videregående",
+                    "restricted": true
+                  }
+                ],
+                [],
+                []
+              ],
+              "facilityOnly": true,
+              "notes": [
+                "Folkebadet følger skoleplanen, med vanlig åpning i uke 8 og uke 40. Første skoledag etter juleferien er 4. januar.",
+                "Onsdag 15.45–17 er varmtvannstrening reservert revmatikere og ikke ordinært familiebad. Badstua er ikke åpen onsdag. Barn som kommer alene må være inne før 17.15 for å få full badetime; dette er ikke oppgitt som en generell siste innslippstid."
+              ]
+            },
+            {
+              "source": {
+                "url": "https://www.rakkestad.kommune.no/kommunen-var/kultur-og-fritidstilbud/badet",
+                "checkedAt": "2026-12-31T10:44:03.100Z"
+              },
+              "validFrom": "2026-12-30",
+              "validTo": "2027-01-31",
+              "kind": "entry",
+              "label": "Siste innslipp",
+              "week": [
+                [
+                  {
+                    "start": 1005,
+                    "end": 1095,
+                    "note": "Barnetid jenter/gutter",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1110,
+                    "end": 1155,
+                    "note": "Damer/jenter",
+                    "restricted": true
+                  }
+                ],
+                [],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1170,
+                    "note": "Familiebading",
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 1005,
+                    "end": 1095,
+                    "note": "Barnetid jenter/gutter",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1095,
+                    "end": 1155,
+                    "note": "Familiebading",
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 990,
+                    "end": 1140,
+                    "note": "Herrer/gutter",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1170,
+                    "note": "Herrer, voksentid fra videregående",
+                    "restricted": true
+                  }
+                ],
+                [],
+                []
+              ],
+              "notes": [
+                "Dørene stenger 19.15 mandag/torsdag og 19.30 onsdag/fredag. Egne tider gjelder for barn, kvinner og menn."
+              ]
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2026-12-30",
+              "to": "2027-01-03",
+              "intervals": [],
+              "kind": "swim"
+            },
+            {
+              "from": "2026-12-30",
+              "to": "2027-01-03",
+              "intervals": [],
+              "kind": "entry"
+            }
+          ],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Svømmebasseng",
+              "kind": "teaching",
+              "temperatureRangeApproximate": [
+                28,
+                34
+              ],
+              "temperatureSource": {
+                "url": "https://www.rakkestad.kommune.no/kommunen-var/kultur-og-fritidstilbud/badet",
+                "checkedAt": "2026-12-31T10:37:52.501Z"
+              }
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.rakkestad.kommune.no/kommunen-var/kultur-og-fritidstilbud/badet",
+                "checkedAt": "2026-12-31T10:37:52.501Z"
+              },
+              "guidance": "Måndag og fredag kjønnsdelte tider, torsdag felles. Stengd onsdag."
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://www.rakkestad.kommune.no/kommunen-var/kultur-og-fritidstilbud/badet",
+              "checkedAt": "2026-12-31T10:44:03.100Z"
+            },
+            "directory": {
+              "url": "https://www.rakkestad.kommune.no/kommunen-var/kultur-og-fritidstilbud/badet",
+              "checkedAt": "2026-12-31T10:44:03.100Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Skoleveien+12&kommunenummer=3120&treffPerSide=10",
+              "checkedAt": "2026-12-31T10:38:11.497Z"
+            },
+            "hours": {
+              "url": "https://www.rakkestad.kommune.no/kommunen-var/kultur-og-fritidstilbud/badet",
+              "checkedAt": "2026-12-31T10:44:03.100Z"
+            },
+            "hoursSupplement": {
+              "url": "https://www.rakkestad.kommune.no/kommunen-var/barnehage-og-skole/skole/skolerute",
+              "checkedAt": "2026-12-31T10:44:03.100Z"
+            },
+            "visit": {
+              "url": "https://www.rakkestad.kommune.no/kommunen-var/kultur-og-fritidstilbud/badet",
+              "checkedAt": "2026-12-31T10:37:52.501Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Vannet holder 34 °C onsdag, ca. 32 °C torsdag og ca. 28 °C de andre åpningsdagene. Barn kan komme alene i barnetiden; fredag for gutter bare 16.30–18.30. Onsdag må barn til og med 7. klasse ha følge av voksen. Aldersgrensen for barn av annet kjønn på dame-/herretider er 6 år. Prissiden viser bare 2026-satser; pris for 2027 er ikke bekreftet."
+            ],
+            "links": [
+              {
+                "title": "Åpningstider og adgang",
+                "url": "https://www.rakkestad.kommune.no/kommunen-var/kultur-og-fritidstilbud/badet"
+              },
+              {
+                "title": "Kommunens skolerute",
+                "url": "https://www.rakkestad.kommune.no/kommunen-var/barnehage-og-skole/skole/skolerute"
+              },
+              {
+                "title": "Skolerute 2026/27 (PDF)",
+                "url": "https://www.rakkestad.kommune.no/download/18.7a40e8cb19ddcaf330c1ef/1777540629553/Skolerute%202026-2027.pdf"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "no-sandefjord-svommehall",
+      "name": "Sandefjord svømmehall",
+      "municipality": "Sandefjord",
+      "municipalityCode": "3907",
+      "operator": "Sandefjord kommune",
+      "directory": "https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/sandefjord-svommehall.1064.aspx",
+      "aliases": [
+        "Bugården svømmehall",
+        "Bugårdsparken svømmehall"
+      ],
+      "sections": [
+        {
+          "id": "no-sandefjord-svommehall",
+          "name": "Sandefjord svømmehall",
+          "website": "https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/sandefjord-svommehall.1064.aspx",
+          "environment": "indoor",
+          "address": "Stadionveien 15, Sandefjord",
+          "location": [
+            59.134500699835364,
+            10.192968914599124
+          ],
+          "hours": [
+            {
+              "source": {
+                "url": "https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/sandefjord-svommehall.1064.aspx",
+                "checkedAt": "2026-12-31T10:52:51.402Z"
+              },
+              "validFrom": "2026-12-30",
+              "validTo": "2027-01-31",
+              "kind": "swim",
+              "label": "Hovedbasseng og fellesbad",
+              "week": [
+                [
+                  {
+                    "start": 840,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 840,
+                    "end": 1050
+                  }
+                ],
+                [
+                  {
+                    "start": 390,
+                    "end": 510
+                  },
+                  {
+                    "start": 720,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 850,
+                    "end": 1050
+                  }
+                ],
+                [
+                  {
+                    "start": 390,
+                    "end": 510
+                  },
+                  {
+                    "start": 840,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 900
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 900
+                  }
+                ]
+              ],
+              "facilityOnly": true,
+              "notes": [
+                "Ordinære tider viser hovedbassenget eller hele svømmehallen. Varmtvannsbassenget stenger kl. 16 tirsdag og torsdag; onsdag er det åpent 06.30–08.30 og 14.00–20.30.",
+                "Juleprogrammet gjelder familiebad, uten vanngymaktiviteter. Ordinært program fra 5. januar. Billetten gjelder én time."
+              ]
+            },
+            {
+              "source": {
+                "url": "https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/sandefjord-svommehall.1064.aspx",
+                "checkedAt": "2026-12-31T10:52:51.402Z"
+              },
+              "validFrom": "2026-12-30",
+              "validTo": "2027-01-31",
+              "kind": "entry",
+              "label": "Siste innslipp",
+              "week": [
+                [
+                  {
+                    "start": 840,
+                    "end": 1185
+                  }
+                ],
+                [
+                  {
+                    "start": 840,
+                    "end": 1005
+                  }
+                ],
+                [
+                  {
+                    "start": 390,
+                    "end": 465
+                  },
+                  {
+                    "start": 720,
+                    "end": 1185
+                  }
+                ],
+                [
+                  {
+                    "start": 850,
+                    "end": 1005
+                  }
+                ],
+                [
+                  {
+                    "start": 390,
+                    "end": 465
+                  },
+                  {
+                    "start": 840,
+                    "end": 1185
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 855
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 855
+                  }
+                ]
+              ],
+              "notes": [
+                "Billettsalget avsluttes 45 minutter før svømmehallens stengetid. Varmtvannsbassenget har egne tider enkelte dager."
+              ]
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2026-12-30",
+              "to": "2026-12-31",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 900
+                }
+              ],
+              "kind": "swim"
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "intervals": [],
+              "kind": "swim"
+            },
+            {
+              "from": "2027-01-02",
+              "to": "2027-01-03",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 900
+                }
+              ],
+              "kind": "swim"
+            },
+            {
+              "from": "2027-01-04",
+              "to": "2027-01-04",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 1230
+                }
+              ],
+              "kind": "swim"
+            },
+            {
+              "from": "2026-12-30",
+              "to": "2026-12-31",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 855
+                }
+              ],
+              "kind": "entry"
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "intervals": [],
+              "kind": "entry"
+            },
+            {
+              "from": "2027-01-02",
+              "to": "2027-01-03",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 855
+                }
+              ],
+              "kind": "entry"
+            },
+            {
+              "from": "2027-01-04",
+              "to": "2027-01-04",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 1185
+                }
+              ],
+              "kind": "entry"
+            }
+          ],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Hovedbasseng",
+              "length": 25,
+              "kind": "lap",
+              "depth": [
+                1.2,
+                1.8
+              ],
+              "lanes": 8,
+              "temperature": [
+                28,
+                28
+              ],
+              "lanesSource": {
+                "url": "https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/sandefjord-svommehall.1064.aspx",
+                "checkedAt": "2026-12-31T10:50:42.112Z"
+              },
+              "temperatureSource": {
+                "url": "https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/sandefjord-svommehall.1064.aspx",
+                "checkedAt": "2026-12-31T10:50:42.112Z"
+              }
+            },
+            {
+              "name": "Varmtvannsbasseng",
+              "length": 12.5,
+              "kind": "teaching",
+              "width": 7.7,
+              "depth": [
+                0.9,
+                1.5
+              ],
+              "temperature": [
+                34,
+                34
+              ],
+              "temperatureSource": {
+                "url": "https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/sandefjord-svommehall.1064.aspx",
+                "checkedAt": "2026-12-31T10:50:42.112Z"
+              }
+            },
+            {
+              "name": "Stupebasseng",
+              "kind": "diving"
+            },
+            {
+              "name": "Plaskebasseng",
+              "kind": "leisure"
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/sandefjord-svommehall.1064.aspx",
+                "checkedAt": "2026-12-31T10:50:42.112Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": true,
+              "source": {
+                "url": "https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/sandefjord-svommehall.1064.aspx",
+                "checkedAt": "2026-12-31T10:50:42.112Z"
+              }
+            },
+            "classes": {
+              "available": true,
+              "source": {
+                "url": "https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/sandefjord-svommehall.1064.aspx",
+                "checkedAt": "2026-12-31T10:50:42.112Z"
+              }
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/sandefjord-svommehall.1064.aspx",
+                "checkedAt": "2026-12-31T10:50:42.112Z"
+              }
+            },
+            "divingTower": {
+              "available": true,
+              "source": {
+                "url": "https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/sandefjord-svommehall.1064.aspx",
+                "checkedAt": "2026-12-31T10:50:42.112Z"
+              }
+            },
+            "babysim": {
+              "available": false,
+              "source": {
+                "url": "https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/sandefjord-svommehall.1064.aspx",
+                "checkedAt": "2026-12-31T10:50:42.112Z"
+              }
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/sandefjord-svommehall.1064.aspx",
+              "checkedAt": "2026-12-31T10:52:51.402Z"
+            },
+            "directory": {
+              "url": "https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/sandefjord-svommehall.1064.aspx",
+              "checkedAt": "2026-12-31T10:52:51.402Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Stadionveien+15&kommunenummer=3907&treffPerSide=10",
+              "checkedAt": "2026-12-31T10:50:50.964Z"
+            },
+            "hours": {
+              "url": "https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/sandefjord-svommehall.1064.aspx",
+              "checkedAt": "2026-12-31T10:52:51.402Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/sandefjord-svommehall.1064.aspx",
+              "checkedAt": "2026-12-31T10:50:42.112Z"
+            },
+            "visit": {
+              "url": "https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/sandefjord-svommehall.1064.aspx",
+              "checkedAt": "2026-12-31T10:50:42.112Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Én times badetid. Barn som kommer alene må kunne svømme ca. 25 meter uten hjelpemidler og klare garderoben selv; ikke-svømmedyktige barn må ha med en person over 16 år i vannet. Stupeavdelingen har 1-, 3- og 5-meterbrett; dybden ved brettene er 4 meter. HC-garderober finnes, men bassengheis er ikke bekreftet. Ordinær vannaerobic og vannjogg uten bestilling; ingen vanngym i juleprogrammet."
+            ],
+            "links": [
+              {
+                "title": "Åpningstider og adgang",
+                "url": "https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/sandefjord-svommehall.1064.aspx"
+              }
+            ]
+          },
+          "admission": [
+            {
+              "url": "https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/sandefjord-svommehall.1064.aspx",
+              "checkedAt": "2026-12-31T10:50:42.112Z",
+              "title": "Priser",
+              "scope": "Enkeltbillett, én time",
+              "prices": [
+                "Mandag–fredag: 0–17 år gratis",
+                "Mandag–fredag: fra 18 år 105 kr",
+                "Lørdag/søndag: barn 0–15 år 50 kr",
+                "Lørdag/søndag: fra 16 år 105 kr",
+                "Ledsager med ledsagerbevis gratis"
+              ],
+              "terms": [
+                "Billetten gjelder én time og gir tilgang til svømmehall og treningsrom."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-andebu-svommehall",
+      "name": "Andebu svømmehall",
+      "municipality": "Sandefjord",
+      "municipalityCode": "3907",
+      "operator": "Sandefjord kommune",
+      "directory": "https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/andebu-svommehall.30739.aspx",
+      "aliases": [
+        "Andebu ungdomsskole svømmehall"
+      ],
+      "sections": [
+        {
+          "id": "no-andebu-svommehall",
+          "name": "Andebu svømmehall",
+          "website": "https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/andebu-svommehall.30739.aspx",
+          "environment": "indoor",
+          "address": "Andebu Sentrum 8, 3158 Andebu",
+          "location": [
+            59.30475588614467,
+            10.171857657938027
+          ],
+          "hours": [
+            {
+              "source": {
+                "url": "https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/andebu-svommehall.30739.aspx",
+                "checkedAt": "2026-12-31T10:52:51.747Z"
+              },
+              "validFrom": "2026-12-30",
+              "validTo": "2027-03-17",
+              "kind": "swim",
+              "label": "Familiesvømming",
+              "week": [
+                [],
+                [],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1200,
+                    "note": "Familiesvømming",
+                    "restricted": true
+                  }
+                ],
+                [],
+                [
+                  {
+                    "start": 960,
+                    "end": 1200,
+                    "note": "Familiesvømming",
+                    "restricted": true
+                  }
+                ],
+                [],
+                []
+              ],
+              "facilityOnly": true,
+              "notes": [
+                "Åpent fra 14. oktober til 17. mars, stengt i skoleferiene; skolen starter 5. januar. Barn under 13 år må ha følge med en voksen. Siste innslipp er ikke oppgitt."
+              ]
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2026-12-30",
+              "to": "2027-01-04",
+              "intervals": [],
+              "kind": "swim"
+            },
+            {
+              "from": "2027-02-22",
+              "to": "2027-02-26",
+              "intervals": [],
+              "kind": "swim"
+            }
+          ],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": null
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/andebu-svommehall.30739.aspx",
+              "checkedAt": "2026-12-31T10:52:51.747Z"
+            },
+            "directory": {
+              "url": "https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/andebu-svommehall.30739.aspx",
+              "checkedAt": "2026-12-31T10:52:51.747Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Andebu+sentrum+8&kommunenummer=3907&treffPerSide=10",
+              "checkedAt": "2026-12-31T10:50:50.895Z"
+            },
+            "hours": {
+              "url": "https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/andebu-svommehall.30739.aspx",
+              "checkedAt": "2026-12-31T10:52:51.747Z"
+            },
+            "hoursSupplement": {
+              "url": "https://www.sandefjord.kommune.no/barnehage-skole-sfo/skole/ferie-og-fridager/skolerute/",
+              "checkedAt": "2026-12-31T10:52:51.747Z"
+            },
+            "visit": {
+              "url": "https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/andebu-svommehall.30739.aspx",
+              "checkedAt": "2026-12-31T10:50:29.610Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Barn under 13 år må ha følge med voksen. Bassenget ligger ved Andebu ungdomsskole. Kommunens beskrivelser av bassenglengde og vanntemperatur spriker; nøyaktige mål og temperatur er ikke bekreftet."
+            ],
+            "links": [
+              {
+                "title": "Åpningstider og adgang",
+                "url": "https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/andebu-svommehall.30739.aspx"
+              },
+              {
+                "title": "Kommunens skolerute",
+                "url": "https://www.sandefjord.kommune.no/barnehage-skole-sfo/skole/ferie-og-fridager/skolerute/"
+              }
+            ]
+          },
+          "admission": [
+            {
+              "url": "https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/andebu-svommehall.30739.aspx",
+              "checkedAt": "2026-12-31T10:50:29.610Z",
+              "title": "Priser",
+              "scope": "Familiesvømming",
+              "prices": [
+                "Barn 0–18 år gratis",
+                "Voksen 50 kr"
+              ],
+              "terms": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-bokemoa-svommehall",
+      "name": "Bokemoa svømmehall",
+      "municipality": "Sandefjord",
+      "municipalityCode": "3907",
+      "operator": "Stokke IL",
+      "directory": "https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/bokemoa-svommebasseng.1066.aspx",
+      "aliases": [
+        "Bokemoa svømmebasseng",
+        "Bokemoa skole svømmebasseng"
+      ],
+      "sections": [
+        {
+          "id": "no-bokemoa-svommehall",
+          "name": "Bokemoa svømmehall",
+          "website": "https://stokkeil.no/bokemoa-svommehall",
+          "environment": "indoor",
+          "address": "Frydenbergveien 14, 3160 Stokke",
+          "location": [
+            59.221074186203786,
+            10.290545146430947
+          ],
+          "hours": [
+            {
+              "source": {
+                "url": "https://stokkeil.no/bokemoa-svommehall",
+                "checkedAt": "2026-12-31T10:52:52.779Z"
+              },
+              "validFrom": "2026-12-30",
+              "validTo": "2027-03-21",
+              "kind": "swim",
+              "label": "Folkebad",
+              "week": [
+                [
+                  {
+                    "start": 1020,
+                    "end": 1140
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1200,
+                    "note": "Kun over 13 år",
+                    "restricted": true
+                  }
+                ],
+                [],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1140
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1200,
+                    "note": "Kun over 13 år",
+                    "restricted": true
+                  }
+                ],
+                [],
+                [
+                  {
+                    "start": 960,
+                    "end": 1140,
+                    "note": "Barn i følge med voksen",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1200
+                  }
+                ],
+                [],
+                []
+              ],
+              "facilityOnly": true,
+              "notes": [
+                "Folkebadet drives av Stokke IL mellom høstferie og påskeferie. Åpning i juleferien og vinterferien er ikke særskilt bekreftet. Barn under 13 år må ha følge med en voksen; fredag kl. 16–19 bare barn i følge med voksen. Siste innslipp er ikke oppgitt."
+              ]
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2026-12-30",
+              "to": "2027-01-04",
+              "unconfirmed": true,
+              "kind": "swim"
+            },
+            {
+              "from": "2027-02-22",
+              "to": "2027-02-26",
+              "unconfirmed": true,
+              "kind": "swim"
+            }
+          ],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Svømmebasseng",
+              "length": 12.5,
+              "kind": "teaching",
+              "temperatureRangeApproximate": [
+                26,
+                28
+              ],
+              "temperatureSource": {
+                "url": "https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/bokemoa-svommebasseng.1066.aspx",
+                "checkedAt": "2026-12-31T10:50:29.778Z"
+              }
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/bokemoa-svommebasseng.1066.aspx",
+                "checkedAt": "2026-12-31T10:50:29.778Z"
+              },
+              "guidance": "Én badstue som brukes annenhver gang av herrer og damer."
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://stokkeil.no/bokemoa-svommehall",
+              "checkedAt": "2026-12-31T10:52:52.779Z"
+            },
+            "directory": {
+              "url": "https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/bokemoa-svommebasseng.1066.aspx",
+              "checkedAt": "2026-12-31T10:50:29.778Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Frydenbergveien+14&kommunenummer=3907&treffPerSide=10",
+              "checkedAt": "2026-12-31T10:50:42.518Z"
+            },
+            "hours": {
+              "url": "https://stokkeil.no/bokemoa-svommehall",
+              "checkedAt": "2026-12-31T10:52:52.779Z"
+            },
+            "hoursSupplement": {
+              "url": "https://www.sandefjord.kommune.no/barnehage-skole-sfo/skole/ferie-og-fridager/skolerute/",
+              "checkedAt": "2026-12-31T10:52:52.779Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/bokemoa-svommebasseng.1066.aspx",
+              "checkedAt": "2026-12-31T10:50:29.778Z"
+            },
+            "visit": {
+              "url": "https://stokkeil.no/bokemoa-svommehall",
+              "checkedAt": "2026-12-31T10:49:39.518Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Svømmehallen har plass til 30 personer. Barn under 13 år må ha følge med voksen i de åpne øktene; fredag kl. 16–19 må barn uansett alder være i følge med voksen. Mandag og onsdag kl. 19–20 er det bare tillatt for de over 13 år. Betal med kort eller Vipps."
+            ],
+            "links": [
+              {
+                "title": "Åpningstider og adgang",
+                "url": "https://stokkeil.no/bokemoa-svommehall"
+              },
+              {
+                "title": "Kommunens bassengbeskrivelse",
+                "url": "https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/bokemoa-svommebasseng.1066.aspx"
+              },
+              {
+                "title": "Kommunens skolerute",
+                "url": "https://www.sandefjord.kommune.no/barnehage-skole-sfo/skole/ferie-og-fridager/skolerute/"
+              }
+            ]
+          },
+          "admission": [
+            {
+              "url": "https://stokkeil.no/bokemoa-svommehall",
+              "checkedAt": "2026-12-31T10:49:39.518Z",
+              "title": "Priser",
+              "scope": "Folkebad",
+              "prices": [
+                "Barn 0–18 år gratis",
+                "Voksen 50 kr"
+              ],
+              "terms": [
+                "Betal med bankkort eller Vipps."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-moheia-bad",
+      "name": "Moheia bad",
+      "municipality": "Rana - Raane",
+      "municipalityCode": "1833",
+      "operator": "Rana kommune",
+      "directory": "https://www.rana.kommune.no/vare-tjenester/kultur-park-og-fritid/moheia-bad-og-fritidspark/moheia-bad/",
+      "aliases": [
+        "Moheia svømmehall",
+        "Moheia fritidspark"
+      ],
+      "sections": [
+        {
+          "id": "no-moheia-bad",
+          "name": "Moheia bad",
+          "website": "https://www.rana.kommune.no/vare-tjenester/kultur-park-og-fritid/moheia-bad-og-fritidspark/moheia-bad/",
+          "environment": "indoor",
+          "address": "Øvre Idrettsvei 4, Mo i Rana",
+          "location": [
+            66.31135851869513,
+            14.152802056768525
+          ],
+          "hours": [
+            {
+              "source": {
+                "url": "https://www.rana.kommune.no/vare-tjenester/kultur-park-og-fritid/moheia-bad-og-fritidspark/moheia-bad/",
+                "checkedAt": "2026-12-31T10:57:53.011Z"
+              },
+              "validFrom": "2026-12-30",
+              "validTo": "2027-01-31",
+              "kind": "swim",
+              "label": "Badetider",
+              "week": [
+                [
+                  {
+                    "start": 570,
+                    "end": 630,
+                    "note": "Babytimen 3 måneder–2 år",
+                    "restricted": true
+                  },
+                  {
+                    "start": 900,
+                    "end": 1140
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1215,
+                    "note": "Damenes aften, fra 16 år",
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 900,
+                    "end": 1215
+                  }
+                ],
+                [
+                  {
+                    "start": 900,
+                    "end": 1215
+                  }
+                ],
+                [
+                  {
+                    "start": 900,
+                    "end": 1215
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 480,
+                    "note": "Morgenbad"
+                  },
+                  {
+                    "start": 900,
+                    "end": 1155
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 915
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 915
+                  }
+                ]
+              ],
+              "notes": [
+                "Publiserte badetider slutter 45 minutter før anleggets ordinære stengetid. Fredagens morgenbad er oppgitt kl. 06–08; alle må være ute av anlegget kl. 08.20.",
+                "Mandag etter kl. 19 er badet kun for kvinner fra 16 år. Babytimen er egen bading med foreldre uten instruktør. Siste billettsalg er ikke oppgitt. Sjekk billettkalenderen for egne reservasjoner av varme-/terapibassenget."
+              ]
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2026-12-30",
+              "to": "2026-12-30",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 915
+                }
+              ],
+              "kind": "swim"
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2027-01-01",
+              "intervals": [],
+              "kind": "swim"
+            },
+            {
+              "from": "2027-01-02",
+              "to": "2027-01-03",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 915
+                }
+              ],
+              "kind": "swim"
+            }
+          ],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Hovedbasseng",
+              "length": 25,
+              "kind": "lap",
+              "lanes": 6,
+              "lanesSource": {
+                "url": "https://www.medley.no/dokumenter/innbydelser/2026/November/20261121RanaSKHavmannCupI.pdf",
+                "checkedAt": "2026-12-31T10:57:10.377Z"
+              }
+            },
+            {
+              "name": "Undervisningsbasseng",
+              "kind": "teaching"
+            },
+            {
+              "name": "Varmebasseng",
+              "kind": "leisure",
+              "temperature": [
+                33,
+                33
+              ],
+              "temperatureSource": {
+                "url": "https://www.rana.kommune.no/vare-tjenester/kultur-park-og-fritid/moheia-bad-og-fritidspark/moheia-bad/",
+                "checkedAt": "2026-12-31T10:54:51.765Z"
+              }
+            },
+            {
+              "name": "Plaskebasseng",
+              "kind": "leisure"
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.rana.kommune.no/vare-tjenester/kultur-park-og-fritid/moheia-bad-og-fritidspark/moheia-bad/",
+                "checkedAt": "2026-12-31T10:54:51.765Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "divingTower": {
+              "available": true,
+              "source": {
+                "url": "https://www.rana.kommune.no/vare-tjenester/kultur-park-og-fritid/moheia-bad-og-fritidspark/moheia-bad/",
+                "checkedAt": "2026-12-31T10:54:51.765Z"
+              }
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://www.rana.kommune.no/vare-tjenester/kultur-park-og-fritid/moheia-bad-og-fritidspark/moheia-bad/",
+                "checkedAt": "2026-12-31T10:54:51.765Z"
+              }
+            },
+            "babysim": {
+              "available": true,
+              "source": {
+                "url": "https://www.rana.kommune.no/vare-tjenester/kultur-park-og-fritid/moheia-bad-og-fritidspark/moheia-bad/",
+                "checkedAt": "2026-12-31T10:54:51.765Z"
+              }
+            }
+          },
+          "schedules": [],
+          "booking": [
+            {
+              "title": "Kjøp billett",
+              "url": "https://billett.moheiabad.no/Detaljer/EVENT/26/"
+            }
+          ],
+          "sources": {
+            "facts": {
+              "url": "https://www.rana.kommune.no/vare-tjenester/kultur-park-og-fritid/moheia-bad-og-fritidspark/moheia-bad/",
+              "checkedAt": "2026-12-31T10:57:53.011Z"
+            },
+            "directory": {
+              "url": "https://www.rana.kommune.no/vare-tjenester/kultur-park-og-fritid/moheia-bad-og-fritidspark/moheia-bad/",
+              "checkedAt": "2026-12-31T10:57:53.011Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=%C3%98vre+Idrettsvei+4&kommunenummer=1833&treffPerSide=10",
+              "checkedAt": "2026-12-31T10:56:27.793Z"
+            },
+            "hours": {
+              "url": "https://www.rana.kommune.no/vare-tjenester/kultur-park-og-fritid/moheia-bad-og-fritidspark/moheia-bad/",
+              "checkedAt": "2026-12-31T10:57:53.011Z"
+            },
+            "booking": {
+              "url": "https://billett.moheiabad.no/Detaljer/EVENT/26/",
+              "checkedAt": "2026-12-31T10:55:56.190Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.rana.kommune.no/vare-tjenester/kultur-park-og-fritid/moheia-bad-og-fritidspark/moheia-bad/",
+              "checkedAt": "2026-12-31T10:54:51.765Z"
+            },
+            "visit": {
+              "url": "https://www.rana.kommune.no/vare-tjenester/kultur-park-og-fritid/moheia-bad-og-fritidspark/moheia-bad/",
+              "checkedAt": "2026-12-31T10:54:51.765Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Barn under 10 år eller som ikke kan svømme må ha en svømmedyktig voksen over 18 år med i vannet. Alle må opp av bassengene 45 minutter før ordinær stengetid. Babytimen er for barn fra 3 måneder til 2 år, foreldrene bader med barnet uten instruktør; oppgitt vann 34–35 °C under denne økten. Varmebassenget er normalt oppgitt til 33 °C og er et rolig område."
+            ],
+            "links": [
+              {
+                "title": "Åpningstider og adgang",
+                "url": "https://www.rana.kommune.no/vare-tjenester/kultur-park-og-fritid/moheia-bad-og-fritidspark/moheia-bad/"
+              },
+              {
+                "title": "Datert billettkalender",
+                "url": "https://billett.moheiabad.no/Detaljer/EVENT/26/"
+              },
+              {
+                "title": "Kommunens juleåpningstider",
+                "url": "https://www.rana.kommune.no/vare-tjenester/om-rana-kommune/kunngjoringer-og-horinger/kunngjoringer/apningstider-jul-og-nyttar.27212.aspx"
+              },
+              {
+                "title": "Billettside med egne reservasjoner",
+                "url": "https://billett.moheiabad.no/"
+              }
+            ]
+          },
+          "admission": [
+            {
+              "url": "https://www.rana.kommune.no/vare-tjenester/kultur-park-og-fritid/moheia-bad-og-fritidspark/moheia-bad/",
+              "checkedAt": "2026-12-31T10:54:51.765Z",
+              "title": "Priser",
+              "scope": "Publikumsbad og babytimen",
+              "prices": [
+                "Voksen fra 16 år 170 kr",
+                "Barn 2–15 år 130 kr",
+                "Barn under 2 år gratis",
+                "Honnør/student 130 kr",
+                "Familie 2+1 395 kr",
+                "Familie 2+2 490 kr",
+                "Familie 2+3 585 kr",
+                "Familie 1+2 370 kr",
+                "Familie 1+3 465 kr",
+                "Babytimen: voksen 125 kr, barn under 2 år gratis"
+              ],
+              "terms": [
+                "Barn under 10 år eller ikke-svømmedyktige må ha følge av svømmedyktig voksen over 18 år i vannet. Sjekk aktuell billett ved bestilling."
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "coverage": [
@@ -35225,7 +36821,10 @@
     {
       "municipalityCode": "1120",
       "status": "in review",
-      "sources": []
+      "sources": [
+        "https://klepp.kommune.no/artikkel/klepphallen"
+      ],
+      "reviewedAt": "2026-12-31"
     },
     {
       "municipalityCode": "1121",
@@ -35693,7 +37292,12 @@
     {
       "municipalityCode": "1833",
       "status": "in review",
-      "sources": []
+      "sources": [
+        "https://www.rana.kommune.no/vare-tjenester/kultur-park-og-fritid/moheia-bad-og-fritidspark/moheia-bad/",
+        "https://www.rana.kommune.no/vare-tjenester/om-rana-kommune/kunngjoringer-og-horinger/kunngjoringer/apningstider-jul-og-nyttar.27212.aspx",
+        "https://billett.moheiabad.no/Detaljer/EVENT/26/"
+      ],
+      "reviewedAt": "2026-12-31"
     },
     {
       "municipalityCode": "1834",
@@ -35911,7 +37515,11 @@
     {
       "municipalityCode": "3120",
       "status": "in review",
-      "sources": []
+      "sources": [
+        "https://www.rakkestad.kommune.no/kommunen-var/kultur-og-fritidstilbud/badet",
+        "https://www.rakkestad.kommune.no/kommunen-var/barnehage-og-skole/skole/skolerute"
+      ],
+      "reviewedAt": "2026-12-31"
     },
     {
       "municipalityCode": "3122",
@@ -36545,7 +38153,14 @@
     {
       "municipalityCode": "3907",
       "status": "in review",
-      "sources": []
+      "sources": [
+        "https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/sandefjord-svommehall.1064.aspx",
+        "https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/andebu-svommehall.30739.aspx",
+        "https://www.sandefjord.kommune.no/barnehage-skole-sfo/skole/ferie-og-fridager/skolerute/",
+        "https://stokkeil.no/bokemoa-svommehall",
+        "https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/bokemoa-svommebasseng.1066.aspx"
+      ],
+      "reviewedAt": "2026-12-31"
     },
     {
       "municipalityCode": "3909",

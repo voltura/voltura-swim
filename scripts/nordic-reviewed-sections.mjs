@@ -24,6 +24,7 @@ import { applyOdensePoolAccessReview } from "./odense-pool-access-review.mjs";
 import { applyMuurameMeasuredReview, isMuurameDestination, isMuurameMeasuredReview } from "./muurame-pool-facts.mjs";
 import { retireLandalBookingPlaceholder } from "./landal-reception-pass.mjs";
 import { correctSondervigBookingLink } from "./lalandia-booking-link.mjs";
+import { applyHeidarborgNotice } from "./heidarborg-reopening-notice.mjs";
 
 const newerSource = (review, active) => {
   const reviewedAt = Date.parse(review?.checkedAt ?? "");
@@ -586,6 +587,7 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
         changed = true;
       }
     }
+    if (applyHeidarborgNotice(candidate.market, facility, section, checkedAt)) changed = true;
     if (applyPorvooLegacyPoolCorrection(candidate.market, facility, section, reviewed, checkedAt)) changed = true;
     if (applyOdensePoolAccessReview(candidate.market, facility, section, reviewed, checkedAt)) changed = true;
     if (retireLandalBookingPlaceholder(candidate.market, facility, section, reviewed, checkedAt)) changed = true;

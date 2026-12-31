@@ -76,3 +76,53 @@ test("Hollola public winter water entry is twenty-four-hour, not a walk-in sauna
   assert.match(result.hours[0].notes[0],/sauna vain erillisellä varauksella/);
   assert.deepEqual(result.exceptions,[]);
 });
+test("Sahanlampi all-day paid changing access is not a water opening programme",()=>{
+  const result=read(route("fi-sahanlammen-talviuintipaikka"));
+  assert.deepEqual(result.hours[0].week,Array.from({length:7},()=>[{start:0,end:1440}]));
+  assert.equal(result.hours[0].facilityOnly,true);
+  assert.match(result.hours[0].label,/kausikoodilla/);
+  assert.deepEqual(result.exceptions,[]);
+});
+test("Palaisten explicit New Year closure only affects the named public sauna programme",()=>{
+  const result=read(route("fi-palaisten-sauna-marttila"));
+  assert.deepEqual(result.hours[0].week[1],[{start:900,end:1200}]);
+  assert.deepEqual(result.hours[0].week[4],[{start:900,end:1200}]);
+  assert.equal(result.hours[0].facilityOnly,true);
+  assert.deepEqual(result.exceptions,[{from:"2027-01-01",to:"2027-01-01",kind:"swim",label:"Yleiset saunavuorot",intervals:[]}]);
+});
+test("Kairosmaja winter public lake sauna and dip extends to April, not smoke sauna or guessed holidays",()=>{
+  const result=read(route("fi-kairosmaja-sauna-pelkosenniemi"));
+  assert.equal(result.hours[0].validTo,"2027-04-18");
+  assert.deepEqual(result.hours[0].week,[[],[{start:1020,end:1140}],[{start:1020,end:1140}],[{start:1020,end:1140}],[],[{start:1020,end:1140}],[]]);
+  assert.equal(result.hours[0].facilityOnly,undefined);
+  assert.match(result.hours[0].notes[0],/Savusaunan yleisövuorot talvitauolla/);
+  assert.ok(result.exceptions.some(x=>x.from==="2026-12-31"&&x.unconfirmed));
+});
+test("Niemi-Kapee public bookable sessions use six exact dates and never invent a weekly opening",()=>{
+  const result=read(route("fi-niemi-kapeen-savusauna-tampere"));
+  assert.deepEqual(result.hours[0].week,Array(7).fill(null));
+  assert.equal(result.hours[0].validTo,"2027-02-14");
+  assert.deepEqual(result.exceptions.map(x=>x.from),["2027-01-03","2027-01-06","2027-01-10","2027-01-17","2027-01-31","2027-02-14"]);
+  for(const x of result.exceptions)assert.deepEqual(x.intervals,[{start:960,end:1170,restricted:true,note:"Varaus vaaditaan",publicBookable:true}]);
+});
+test("Nummilampi has no current organised winter swim but private rental remains available",()=>{
+  const result=read(route("fi-nummilammen-sauna-rusko"));
+  assert.deepEqual(result.hours[0].week,Array.from({length:7},()=>[]));
+  assert.equal(result.hours[0].facilityOnly,true);
+  assert.match(result.hours[0].notes[0],/normaalisti vuokrattavissa omaan käyttöön/);
+});
+test("Veeranranta New Year's Eve is a public swim session and not the adjacent senior sauna",()=>{
+  const result=read(route("fi-veeranrannan-avantouintisauna"));
+  assert.deepEqual(result.hours[0].week,Array(7).fill(null));
+  assert.equal(result.hours[0].validTo,"2026-12-31");
+  assert.deepEqual(result.exceptions,[{from:"2026-12-31",to:"2026-12-31",kind:"swim",intervals:[{start:1200,end:1320}]}]);
+});
+test("Tervanokka no longer publishes a sauna clock: exact changing time requires winter swimming pass",()=>{
+  const result=read(route("fi-tervanokan-sauna"));
+  assert.deepEqual(result.hours[0].week,Array(7).fill(null));
+  assert.equal(result.hours[0].facilityOnly,undefined);
+  assert.deepEqual(result.hours[1].week,Array.from({length:7},()=>[{start:360,end:1290}]));
+  assert.equal(result.hours[1].facilityOnly,true);
+  assert.equal(result.hours[1].validTo,"2027-04-30");
+  assert.match(result.hours[1].notes[0],/ei saunan vuoroja/);
+});

@@ -227,6 +227,12 @@ test("Laitila publishes swim hours with entry unknown, never guessed",()=>{
   assert.deepEqual(result.hours[0].week[2],
     [{start:360,end:480},{start:840,end:1230}]);
   assert.ok(result.exceptions.every(e=>e.kind==="swim"));
+  const january=html.replace("31.8.2026 alkaen","2.1.2027 alkaen");
+  const source={url:p.url,checkedAt:"2026-12-31T10:00:00Z"};
+  const current=p.parse(january,source,p.id);
+  assert.deepEqual(current.hours[0].week,result.hours[0].week);
+  assert.throws(()=>parse(p,january),/segment changed/);
+  assert.throws(()=>p.parse(january.replace("maanantai 14.00-21.00","maanantai 14.00-20.00"),source,p.id),/segment changed/);
   assert.throws(()=>parse(p,html.replace("24.-27.12.","24.-26.12.")));
 });
 

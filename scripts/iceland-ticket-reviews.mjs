@@ -2,6 +2,41 @@ import { icelandRenewableTickets } from "./iceland-renewable-tickets.mjs";
 
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const icelandTicketReviews = [
+  {"sectionId":"is-ithrottahus-vopnafjardar-sauna","destination":["Sauna í Íþróttahúsi Vopnafjarðar","Vopnafjarðarhreppur","7502","Sauna í Íþróttahúsi Vopnafjarðar","Hamrahlíð 15, 690 Vopnafjörður","indoor",false],"website":"https://vopnafjardarhreppur.is/thjonusta/ithrottir-og-tomstundir/ithrottahus","url":"https://vopnafjardarhreppur.is/thjonusta/ithrottir-og-tomstundir/ithrottahus/verdskra","checkedAt":"2026-12-31T10:58:46.666Z","digest":"16961d81578c3de04e1c62c2d82720daec2e0d652710eaa2ef33ed7e85d0c18e","proofs":["Verðskrá yfir leigu á sal, aðgang að þreksal, sauna og fleira","Sauna Stakur tími pr. einstakling 850 kr. 5 tíma kort 3.100 kr. 10 tíma kort 5.400 kr."],"retiredPriceNote":"Stakur tími í saunu kostar 850 kr. á mann. Stakur tími í þreksal er sér gjaldskrárliður. Opnunartími íþróttahússins segir ekki hvenær saunan er opin.","offer":{"title":"Gjaldskrá saunu í Íþróttahúsi Vopnafjarðar","scope":"Stakur tími og skiptakort fyrir saunu","prices":["Stakur tími á mann 850 ISK","5 tíma kort 3.100 ISK","10 tíma kort 5.400 ISK"],"terms":["Líkamsrækt er sér gjaldskrárliður. Hafið samband vegna opnunartíma saunu; opnunartími íþróttahússins staðfestir ekki aðgengi að saunu."]}},
+  {"sectionId":"is-skalakot-spa","destination":["Skálakot – heilsulind","Skálakot Manor Hotel","8613","Skálakot – heilsulind","Skálakoti, 861 Hvolsvöllur","indoor",false],"url":"https://skalakot.is/spa/","checkedAt":"2026-12-31T10:55:24.979Z","digest":"08aa35d6315442bd8d2339b19e1b9e2ec064c44b4ca7c0b791b66b3a72bc54fa","proofs":["ENJOY OUR SPA SAUNA & HOT TUB","All of our guests enjoy complimentary access to our open spa!","Day visitors can access the spa for a fee Open entrance: 4.500 isk. per person Private: 45.000 isk. per hour"],"offer":{"title":"Verðskrá heilsulindar Skálakots","scope":"Almennur aðgangur og einkaleiga","prices":["Dagsgestir 4.500 ISK á mann","Einkaaðgangur 45.000 ISK á klukkustund"],"terms":["Almennur aðgangur er innifalinn fyrir hótelgesti; gestir velja tíma við innritun. Dagsgestir geta sent bókunarbeiðni á vefnum."]}},
+  {
+    sectionId: "is-silfra-spa",
+    destination: ["Silfra Spa","Hótel Ísland","0000","Silfra Spa","Ármúli 9, 108 Reykjavík","indoor",false],
+    url: "https://www.hotelisland.is/hours-prices-silfraspa",
+    checkedAt: "2026-12-31T10:49:33.910Z",
+    digest: "5defa14b876c17091ccf6a80f352dabc6570cf2d94950406215528762b0a567f",
+    proofs: ["ONE TIME SPA ENTRENCE FOR PUBLIC Enjoy your spa entrance with great equiped gym 4.200kr","Access to the Slifra Spa is for 16 years and older guests. Towels and bathrobes are included. Entrance fee: 4.200 ISK for public 2.500 ISK for Hótel Ísland guests"],
+    offer: {
+      title: "Aðgangur að Silfra Spa",
+      scope: "Stakur aðgangur að heilsulind og líkamsrækt",
+      prices: ["Dagsgestir 4.200 ISK","Hótelgestir 2.500 ISK"],
+      terms: ["16 ára aldurstakmark. Handklæði og sloppur innifalin."],
+    },
+  },
+  {
+    // Same Nauthólsvegur venue as the former Natura Spa; retain the existing ID.
+    sectionId: "is-natura-spa",
+    destination: ["Natura Spa","Berjaya Reykjavík Natura","0000","Natura Spa","Nauthólsvegur 52, 102 Reykjavík","indoor",false],
+    website: "https://www.icelandhotelcollectionbyberjaya.com/is/hotel/reykjavik/icelandair-hotel-reykjavik-natura/natura-spa",
+    url: "https://www.reykjavikspa.is/is/reykjavik-spa-askja/",
+    checkedAt: "2026-12-31T10:50:40.869Z",
+    digest: "bb63a032bf1e065e022dd360e07bd6fbcee18de60828eb028ac7fd7dbfba95db",
+    proofs: ["Reykjavík Spa Askja - Aðgangur Aðgangur að heilsulind: 6.900 kr. Verð fyrir hótelgesti: 3.800 kr.","Aðgangur að heilsulind fyrir 1 Price per 1 person.","Towel and robe included."],
+    retiredPriceNote: "Reykjavík Spa Askja lists 6,900 ISK for spa admission and 3,800 ISK for hotel guests.",
+    offer: {
+      title: "Reykjavík Spa Askja – aðgangur",
+      scope: "Stakur aðgangur að heilsulind",
+      prices: ["Dagsgestir 6.900 ISK","Hótelgestir 3.800 ISK"],
+      terms: ["Handklæði og sloppur innifalin samkvæmt bókunarlýsingu."],
+    },
+  },
+  {"sectionId":"is-kria-fargufa","destination":["Kría fargufa","Kría fargufa","0000","Kría fargufa","Við bryggjuna í Gufunesi, 112 Reykjavík","mixed",true],"website":"https://www.kriafargufa.is/","url":"https://www.kriafargufa.is/gufu-og-gaedastundir","checkedAt":"2026-12-31T10:45:37.838Z","digest":"f509dd8d239842252597497dd889a14d7278c8816d806226318397151b3dc044","proofs":["Almenn gufa er 60 mín. í Kríu fargufu og hægt er að bóka pláss fyrir 1-6 einstaklinga.","Verð í almenna gufu: Stakt skipti: kr. 4.500.-","Verð fyrir 60 mín einkagufu er kr. 24.300 (1-6 gestir) og verð fyrir 90 mín. einkagufu er kr. 33.000."],"offer":{"title":"Verðskrá Kríu fargufu","scope":"60 mínútna almenn og 60/90 mínútna einkagufa","prices":["Stakur 60 mínútna tími 4.500 ISK","Einkagufa 60 mín, 1–6 gestir 24.300 ISK","Einkagufa 90 mín 33.000 ISK"],"terms":["Almenn gufa fyrir 1–6 manns í einu; bókið pláss. Einkatíma má bóka með tölvupósti."]}},
+  {"sectionId":"is-fosshotel-reykholt-spa","destination":["Fosshotel Reykholt – heilsulind","Íslandshótel","3609","Fosshotel Reykholt – heilsulind","Hálsasveitarvegur, 320 Reykholt","mixed",false],"website":"https://www.islandshotel.is/hotels-in-iceland/fosshotel-reykholt/spa/","url":"https://www.islandshotel.is/hotels-in-iceland/fosshotel-reykholt/spa/","checkedAt":"2026-12-31T10:45:38.064Z","digest":"7c4f57dcb32bf0ef1fe41e49711d489a942d2fd2f8aa4b3b1d976a0b2f5fe2d7","proofs":["Spa and gym Rates: Adults 2.800 isk per person per stay No fee for children accompanied by adult(s) Walk-in visitors 4.000 ISK per person per stay"],"offer":{"title":"Verðskrá Fosshotel Reykholt heilsulindar","scope":"Heilsulind og líkamsrækt – daggestir og hótelgestir","prices":["Dagsgestir 4.000 ISK á mann fyrir dvöl","Hótelgestir 2.800 ISK á fullorðinn fyrir dvöl"],"terms":["Börn í fylgd fullorðinna eru gjaldfrjáls samkvæmt verðskrá."]}},
   {"sectionId":"is-meisauna-akureyri","destination":["MeiSauna Akureyri","MeiSauna","6000","MeiSauna Akureyri","Við Menningarhúsið Hof, Akureyri","mixed",true],"website":"https://booksauna.is/","url":"https://booksauna.is/","checkedAt":"2026-12-31T10:38:33.103Z","digest":"e07d612643b051d044ed26eb06d24d7b3d8d405752340ff73f43fe14bc5d3f10","proofs":["Klippikort Komdu oftar og borgaðu minna. 5, 10, 15 eða 20 skipti í sameiginlega tíma með allt að 20% afslætti. Gildir í 4 ár","5 skipti – 9.975 kr. 10 skipti – 18.900 kr. 15 skipti – 26.775 kr. 20 skipti – 33.600 kr."],"offer":{"title":"Klippikort í sameiginlega saunu","scope":"Fjölskiptakort, ekki verð fyrir stakan tíma","prices":["5 skipti 9.975 ISK","10 skipti 18.900 ISK","15 skipti 26.775 ISK","20 skipti 33.600 ISK"],"terms":["Kort gilda í 4 ár fyrir sameiginlega tíma. Verð staks tíma og einkaleigu fæst við bókun; hér er aðeins birt verð klippikorta."]}},
   {"sectionId":"is-hvanndalir-spa","destination":["Hvanndalir Lodge – heilsulind","Hvanndalir Lodge","6250","Hvanndalir Lodge – heilsulind","Aðalgata 14, 625 Ólafsfjörður","mixed",false],"website":"https://hvanndalir.is/is/","url":"https://hvanndalir.is/wp-content/uploads/2025/12/Spa-Menu-Icelandic.pdf","checkedAt":"2026-12-31T10:37:26.377Z","digest":"351adde1c1e068606981002ff5e497f784ac520c28d9998e38e5933ecfea723e","proofs":["Aðgangur í Spa Njóttu þess að slaka á í heilsulindinni og heita pottinum á útisvæðinu. *Innifalið fyrir hótelgesti 2 klukkutstundir 5.500.-","Spa & Búbblur Bættu glasi af freyðivíni við upplifunina. 2 klukkustundir 7.500.-"],"offer":{"title":"Verðskrá heilsulindar Hvanndala","scope":"Tveggja klukkustunda aðgangur","prices":["Aðgangur 5.500 ISK","Aðgangur með freyðivíni 7.500 ISK"],"terms":["Venjulegur aðgangur innifalinn fyrir hótelgesti."]},"pdfPage":1},
   {

@@ -3837,4 +3837,400 @@ export const danishTicketReviews = [
       ]
     }
   },
+  {
+    "sectionId": "dk-loekken-idraetscenter",
+    "website": "https://lic.dk/svoemmehal",
+    "url": "https://lic.dk/svoemmehal",
+    "checkedAt": "2026-12-31T10:37:19.282Z",
+    "destination": [
+      "Løkken Idrætscenter",
+      "",
+      "860",
+      "Løkken Idrætscenter",
+      "Søndergade 42, 9480 Løkken",
+      "indoor",
+      false
+    ],
+    "digest": "cc31af48ade9ae032dd92f86fe18bb20b4c86ece300deb13924e7fb82a16ce4e",
+    "proofs": [
+      "Entré for alle: 60 kr. Baby (0-2 år): 25 kr.",
+      "12 klip til svømmehallen for 600 kr. ekskl. depositum for medlemskort.",
+      "Morgensvømning for medlemmer: Mandag, onsdag og fredag kl. 06:30-08:00"
+    ],
+    "offer": {
+      "title": "Entré",
+      "scope": "Enkeltbillet",
+      "prices": [
+        "Entré for alle 60 kr.",
+        "Baby 0–2 år 25 kr.",
+        "12 klip 600 kr."
+      ],
+      "terms": [
+        "Klippekort ekskl. depositum for medlemskort. Morgensvømning mandag, onsdag og fredag 06.30–08.00 er kun for medlemmer."
+      ]
+    }
+  },
+  {
+    "sectionId": "dk-haslev-svoemmehal",
+    "website": "https://svoemmehal.faxekommune.dk/da",
+    "url": "https://svoemmehal.faxekommune.dk/da/generel-information",
+    "checkedAt": "2026-12-31T10:37:19.232Z",
+    "destination": [
+      "Haslev Svømmehal",
+      "",
+      "320",
+      "Haslev Svømmehal",
+      "Sofiendalsvej 42, 4690 Haslev",
+      "indoor",
+      false
+    ],
+    "digest": "e4e4559bfadd3eb5fb5f3bf02a22d086520062005bd3b772a1a4f3516d2b401e",
+    "proofs": [
+      "Børn fra 0 - til og med 3 år er gratis og skal ledsages af en voksen (voksen er fra 15 år)",
+      "Ledsagere i følgeskab med borgere med gyldigt ledsagekort fra Danske Handicaporganisationer - har gratis adgang. Indehaver af ledsagekortet betaler almindelig entre.",
+      "Børn - til og med 14 år Kr. 25,00 Voksne - fra 15 år Kr. 40,00 10-turskort børn Kr. 175,00 10-turskort voksne Kr. 350,00",
+      "Ingen adgang uden indgangsbillet: Kr. 25,00 for barn og kr. 40,00 for voksen - hvis man opholder sig i glasgangen eller hallen.",
+      "hvis man svømmer om morgenen - kan man kun betale med kontanter eller med rabatbilletter"
+    ],
+    "offer": {
+      "title": "Entré",
+      "scope": "Enkeltbillet",
+      "prices": [
+        "Voksen fra 15 år 40 kr.",
+        "Barn 4–14 år 25 kr.",
+        "Barn 0–3 år gratis",
+        "10-turskort børn 175 kr.",
+        "10-turskort voksne 350 kr."
+      ],
+      "terms": [
+        "Børn 0–3 år skal ledsages af en voksen fra 15 år. Gyldigt ledsagekort giver ledsager gratis adgang; kortholder betaler egen entré.",
+        "Ophold i glasgangen eller hallen kræver indgangsbillet. Ved morgensvømning betales kun med kontanter eller rabatbilletter."
+      ]
+    }
+  },
+  {
+    "sectionId": "dk-maribo-svoemmehal",
+    "website": "https://maribohallerne.dk/svoemmehallen/",
+    "url": "https://maribohallerne.dk/priser/",
+    "checkedAt": "2026-12-31T10:37:19.526Z",
+    "destination": [
+      "Maribo Svømmehal",
+      "",
+      "360",
+      "Maribo Svømmehal",
+      "Ved Stadion 4, 4930 Maribo",
+      "indoor",
+      false
+    ],
+    "digest": "4698a47f28036e09cc79791cdcddae825a8454af62daf527fce02b70493fd34a",
+    "proofs": [
+      "Priser pr. 1. januar 2024: Svømmehal Pris Enkelt billet – barn (0-4 år) 0,- Enkelt billet – barn (5-15 år) 35,- Enkelt billet – voksen (fra 16 år) 40,- Enkelt billet – pensionist (fra 65 år) 35,-",
+      "Ledsager for handicappede * 0,- * Ledsager skal fremvise gyldigt ledsagerkort",
+      "Svømmehallen modtager følgende betalingstyper: Kontant Kreditkort MobilePay"
+    ],
+    "offer": {
+      "title": "Entré",
+      "scope": "Enkeltbillet – senest offentliggjorte liste fra 1. januar 2024",
+      "prices": [
+        "Voksen fra 16 år 40 kr.",
+        "Barn 5–15 år 35 kr.",
+        "Barn 0–4 år gratis",
+        "Pensionist fra 65 år 35 kr."
+      ],
+      "terms": [
+        "Ledsager gratis mod gyldigt ledsagerkort. Kontant, kreditkort eller MobilePay.",
+        "Operatørens aktuelt linkede prisliste er dateret 1. januar 2024; bekræft eventuelle nyere priser før besøg. Ikke en særskilt bekræftet 2027-takst."
+      ]
+    }
+  },
+  {
+    "sectionId": "dk-stoevring-svoemmehal",
+    "website": "https://www.xn--stvringmultihus-6tb.dk/",
+    "url": "https://www.xn--stvringmultihus-6tb.dk/hallen/priser/",
+    "checkedAt": "2026-12-31T10:37:38.136Z",
+    "destination": [
+      "Støvring Svømmehal",
+      "",
+      "840",
+      "Støvring Svømmehal",
+      "Kr. Østergårdsvej 4, 9530 Støvring",
+      "indoor",
+      false
+    ],
+    "digest": "454a68575a8c1741f665c8c707de5ddea6687f98d8c71e20956a00666d95249e",
+    "proofs": [
+      "Svømmehallens priser pr. 1. maj 2022 Voksen Barn (1-14 år) + saunabillet Enkeltbillet 40 kr. 30 kr. Ti-turs-kort 350 kr. 250 kr.",
+      "Der kan betales med kort, MobilePay eller kontanter"
+    ],
+    "offer": {
+      "title": "Entré",
+      "scope": "Enkeltbillet – senest offentliggjorte prisliste fra 1. maj 2022",
+      "prices": [
+        "Voksen 40 kr.",
+        "Barn 1–14 år 30 kr.",
+        "10-turskort voksen 350 kr.",
+        "10-turskort barn/sauna 250 kr."
+      ],
+      "terms": [
+        "Saunabillet 30 kr. (ikke almindelig svømmebillet for voksne). Betaling med kort, MobilePay eller kontanter.",
+        "Priserne er de aktuelt viste takster fra 1. maj 2022; operatørens december 2026-nyhed bekræfter almindelig entré 40 kr. Bekræft evt. ændringer."
+      ]
+    }
+  },
+  {
+    "sectionId": "dk-tarm-svoemmehal",
+    "website": "https://icit.dk/svoemmehallen-50-aar/",
+    "url": "https://icit.dk/en/",
+    "checkedAt": "2026-12-31T10:37:38.144Z",
+    "destination": [
+      "Tarm Svømmehal",
+      "",
+      "760",
+      "Tarm Svømmehal",
+      "Skovvej 25, 6880 Tarm",
+      "indoor",
+      false
+    ],
+    "digest": "7993abace249abd8ca00ed70b671c5c5840597fcf11a10f2042e186cd6460c89",
+    "proofs": [
+      "Admission ticket Fitness: adult DKK 57 Swimming bath: 0-3 years free Swimming bath: 4-17 years DKK 36 Swimming bath: adult DKK 57"
+    ],
+    "offer": {
+      "title": "Entré",
+      "scope": "Enkeltbillet",
+      "prices": [
+        "Voksen 57 kr.",
+        "Barn/ung 4–17 år 36 kr.",
+        "Barn 0–3 år gratis"
+      ],
+      "terms": [
+        "Priser gælder svømmehallen; fitness har egen billet."
+      ]
+    }
+  },
+  {
+    "sectionId": "dk-roedby-svoemmehal",
+    "website": "https://www.xn--rdbysvmmehal-vjbf.dk/",
+    "url": "https://www.xn--rdbysvmmehal-vjbf.dk/images/Fastsideindhold/Aabningstider_Openinghours/2026.12.10%20Roedby%20Svoemmehal%20aabningstider%20og%20priser.pdf",
+    "checkedAt": "2026-12-31T10:38:45.289Z",
+    "destination": [
+      "Rødby Svømmehal",
+      "",
+      "360",
+      "Rødby Svømmehal",
+      "Byskolevej 6, 4970 Rødby",
+      "indoor",
+      false
+    ],
+    "digest": "337e36bd5e08c051e4686329b2024bb559191d230c71e66fb4a5669666bbc2f0",
+    "proofs": [
+      "Priser – enkeltbillet: Barn 0–4 år (i følge med en voksen) 0,00 kr.",
+      "Pensionist/barn 5–15 år / pensionist 67 år+ 35,00 kr. Voksen 40,00 kr.",
+      "12-turs kort – barn 5–15 år / pensionist 67 år+ 300,00 kr. 12-turs kort – voksen 350,00 kr.",
+      "Vigtigt: Børn under 10 år skal være ledsaget af en voksen. Pensioniststatus skal på forlangende dokumenteres. Ledsagere gratis mod forevisning af ledsagerkort. Alle priser er inkl. IR-sauna, alm. sauna samt varmtvandsbassin."
+    ],
+    "offer": {
+      "title": "Entré",
+      "scope": "Enkeltbillet",
+      "prices": [
+        "Voksen 40 kr.",
+        "Barn 5–15 år eller pensionist 67+ 35 kr.",
+        "Barn 0–4 år gratis med voksen",
+        "12-turskort voksen 350 kr.",
+        "12-turskort barn 5–15 år/pensionist 67+ 300 kr."
+      ],
+      "terms": [
+        "Børn under 10 år skal ledsages af en voksen. Pensioniststatus dokumenteres på forlangende. Ledsager gratis med ledsagerkort.",
+        "Priser inkluderer infrarød sauna, almindelig sauna og varmtvandsbassin."
+      ]
+    },
+    "pdfPage": 1
+  },
+  {
+    "sectionId": "dk-east-kilbride-badet",
+    "website": "https://www.eastkilbride.dk/",
+    "url": "https://www.eastkilbride.dk/pris-og-aabent/priser-2027/",
+    "checkedAt": "2026-12-31T10:44:46.069Z",
+    "destination": [
+      "East Kilbride Badet",
+      "",
+      "151",
+      "East Kilbride Badet",
+      "Ballerup Idrætsby 32, 2750 Ballerup",
+      "indoor",
+      false
+    ],
+    "digest": "1926107622247e141444a8f1aab4d5f8e363609fc9ebd9cc6f6c50e31a6f8a8a",
+    "from": "2026-12-31T23:00:00Z",
+    "until": "2027-12-30T23:00:00Z",
+    "proofs": [
+      "Priser 2027 Enkeltbilletter Voksne 49 kr. Pensionister, efterlønsmodtagere, arbejdsledige, borgere på ledighedsydelse, dagpengemodtagere og studerende (dokumentation påkrævet) 25 kr. Børn (0-15 år) 12 kr.",
+      "Bemærk: Børn under 7 år skal ledsages af en voksen. Børn under 3 år skal bære badeble og blebukser.",
+      "10-turskort Voksne 394 kr. Pensionister, efterlønsmodtagere, arbejdsledige, borgere på ledighedsydelse, dagpengemodtagere og studerende (dokumentation påkrævet) 197 kr. Børn (0-15 år) 99 kr. Depositum for armbånd 80 kr. (fås retur ved aflevering af armbånd)"
+    ],
+    "offer": {
+      "title": "Entré",
+      "scope": "Enkeltbillet fra 1. januar 2027",
+      "prices": [
+        "Voksen 49 kr.",
+        "Barn 0–15 år 12 kr.",
+        "Reduceret pris 25 kr.",
+        "10-turskort voksen 394 kr.",
+        "10-turskort barn 99 kr.",
+        "10-turskort reduceret 197 kr."
+      ],
+      "terms": [
+        "Reducerede priser for pensionister, efterlønsmodtagere, arbejdsledige, borgere på ledighedsydelse/dagpengemodtagere og studerende; dokumentation kræves.",
+        "Børn under 7 år skal ledsages af en voksen; børn under 3 år skal bruge badeble og blebukser.",
+        "For 10-turskort: depositum 80 kr. for armbånd refunderes ved aflevering."
+      ]
+    }
+  },
+  {
+    "sectionId": "dk-dgi-huset-vejle",
+    "website": "https://dgihusetvejle.dk/om-os/aabningstider/aabningstider-svoemmehallen",
+    "url": "https://dgihusetvejle.dk/vand-og-motion/medlemskaber-og-priser/svoemmehal-og-vandhold/",
+    "checkedAt": "2026-12-31T10:49:43.750Z",
+    "destination": [
+      "DGI Huset Vejle Svømmehal",
+      "Vejle Kommune",
+      "630",
+      "DGI Huset Vejle Svømmehal",
+      "Willy Sørensens Plads 5, 7100 Vejle",
+      "indoor",
+      false
+    ],
+    "digest": "52b345ffab12006b30d5241c7b4a00d95e5dc95045e432601aeadb7ef6dc230d",
+    "proofs": [
+      "Svømmehal og vandhold Din adgang til svømmehal Køb medlemskab Priser Voksne Enkeltbillet weekend 110,00 kr. Enkeltbillet hverdag 100,00 kr.",
+      "Studerende Enkeltbillet hverdage 85,00 kr. Enkeltbillet weekend 100,00 kr.",
+      "15-29 Enkeltbillet hverdag 90,00 kr. Enkeltbillet weekend 105,00 kr.",
+      "Børn 1-2 år Enkeltbillet hverdag 20,00 kr. Enkeltbillet weekend 25,00 kr.",
+      "Børn 3-14 år Enkeltbillet hverdag 50,00 kr. Enkeltbillet weekend 60,00 kr."
+    ],
+    "offer": {
+      "title": "Entré",
+      "scope": "Svømmehal og vandhold – hverdag / weekend",
+      "prices": [
+        "Voksen 100 / 110 kr.",
+        "Studerende 85 / 100 kr.",
+        "15–29 år 90 / 105 kr.",
+        "Barn 1–2 år 20 / 25 kr.",
+        "Barn 3–14 år 50 / 60 kr."
+      ],
+      "terms": [
+        "Priser for kategorien svømmehal og vandhold; fitness har egne produkter. Billetpris for børn under 1 år er ikke angivet i prisoversigten. Tjek særlige åbningstider og tider til vandhold."
+      ]
+    }
+  },
+  {
+    "sectionId": "dk-alsik",
+    "website": "https://alsik.dk/en/alsik-spa/spa-day-prices/",
+    "url": "https://alsik.dk/alsik-spa/spadag-priser/",
+    "checkedAt": "2026-12-31T10:54:19.325Z",
+    "destination": [
+      "Alsik Spa",
+      "Alsik Hotel & Spa",
+      "540",
+      "Alsik Spa",
+      "Nørre Havnegade 21–25, 6400 Sønderborg",
+      "mixed",
+      false
+    ],
+    "digest": "d664eae572b1369a83c10b757bea5acf2c8e25249b0fd8ece132327085226f50",
+    "proofs": [
+      "MANDAG-TORSDAG Alsik Morning Spa 7.30-10.00 / kr. 295",
+      "FREDAG-SØNDAG & HELLIGDAGE Alsik Morning Spa 7.30-10.00 / kr. 345",
+      "Alsik Evening Spa 17.30-20.30 / kr. 525",
+      "Alsik Nordisk Spa (som tilkøb til Alsik Pool) 07.30-10.00 / kr. 195"
+    ],
+    "offer": {
+      "title": "Entré",
+      "scope": "Alsik Spa Dag – pr. person",
+      "prices": [
+        "Mandag–torsdag morgenspa 7.30–10.00: 295 kr.",
+        "Mandag–torsdag øvrige dagspasessioner: 425 kr.",
+        "Fredag–søndag og helligdage morgenspa 7.30–10.00: 345 kr.",
+        "Fredag–søndag og helligdage øvrige dagspasessioner: 525 kr.",
+        "Nordisk Spa som tilkøb til Alsik Pool: 195 kr."
+      ],
+      "terms": [
+        "Minimum 16 år. Forhåndsbooking anbefales; se ledige tider.",
+        "Øvrige ordinære Pool-sessioner: 10.30–13.30, 14.00–17.00 og 17.30–20.30; Nordisk Spa sidste session slutter 20.00. Helligdagsåbning og tilgængelighed kan afvige."
+      ]
+    }
+  },
+  {
+    "sectionId": "dk-sofiebadet",
+    "website": "https://www.sofiebadet.dk/spaoplevelser/kurbad",
+    "url": "https://www.sofiebadet.dk/spaoplevelser/kurbad",
+    "checkedAt": "2026-12-31T10:54:19.960Z",
+    "destination": [
+      "Sofiebadet",
+      "Sofiebadet",
+      "101",
+      "Sofiebadet",
+      "Sofiegade 15B, 1418 København K",
+      "indoor",
+      false
+    ],
+    "digest": "524ff37fea32dfdd3060947f90cb82a27a7164b4c759ae4067daf78631c04a58",
+    "proofs": [
+      "SOFIES KURBAD",
+      "Pris: 300 kr.",
+      "SOFIES LUKSUS",
+      "Pris: 400 kr.",
+      "SOFIES DETOX",
+      "Pris: 450 kr.",
+      "Oplevelsen varer 2 timer inkl. omklædning."
+    ],
+    "offer": {
+      "title": "Entré",
+      "scope": "2 timers kurbadsoplevelse inkl. omklædning",
+      "prices": [
+        "Sofies Kurbad 300 kr.",
+        "Sofies Luksus 400 kr.",
+        "Sofies Detox 450 kr."
+      ],
+      "terms": [
+        "Kurbad med sauna, dampbad, koldt kar og koldtvandsspand. Luksus og Detox har særskilt indhold.",
+        "Se ledige tider før besøg."
+      ]
+    }
+  },
+  {
+    "sectionId": "dk-viking",
+    "website": "https://hotelviking.dk/vare/dagsoplevelse-vaelg-selv/",
+    "url": "https://hotelviking.dk/vare/dagsoplevelse-vaelg-selv/",
+    "checkedAt": "2026-12-31T10:54:53.476Z",
+    "destination": [
+      "Hotel Viking Spa & Wellness",
+      "Hotel Viking",
+      "813",
+      "Hotel Viking Spa & Wellness",
+      "Vikingvej 2, 9300 Sæby",
+      "mixed",
+      false
+    ],
+    "digest": "26b51683ce33f6c787e6cf91f6f291324b023dd8359b1c419068fa7332201c66",
+    "proofs": [
+      "Pris pr. person Lige nu kun DKK 645*",
+      "Tillæg weekend, helligdag & højsæson er DKK 200 pr. person",
+      "Du skal være fyldt 16 år for at have adgang til spa-området",
+      "Alle oplevelser skal bookes på forhånd."
+    ],
+    "offer": {
+      "title": "Dagsoplevelse – vælg selv",
+      "scope": "Gavebevis pr. person med dagspa, måltid og fitness",
+      "prices": [
+        "Gavebevis 645 kr. pr. person",
+        "Weekend-, helligdags- og højsæsontillæg: 200 kr. pr. person"
+      ],
+      "terms": [
+        "Vælg mellem morgenbuffet 7.30–14.00, brunch eller burger 10.00–15.00, eller tapas 15.30–21.00 (ikke lørdag).",
+        "Tillæg lørdag, søndag, helligdage og uge 29–31; tapas har i stedet tillæg fredag, søndag og helligdage. Se konkret oplevelse.",
+        "Minimum 16 år; skal bookes på forhånd. Produktsiden og den generelle oversigt angiver forskellige gyldighedsperioder; bekræft gavebevisets vilkår ved køb."
+      ]
+    }
+  },
 ];

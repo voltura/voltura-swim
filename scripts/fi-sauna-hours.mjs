@@ -197,7 +197,7 @@ const day = value => value === "?" ? null : value === "-" ? [] :
   value.split("+").map(part => {
     const [range, qualification] = part.split("/");
     const note = { women: "Naisten vuoro", men: "Miesten vuoro", residents: "Kuntalaisille", localWork: "Rovaniemellä tai lähikunnissa asuville tai työskenteleville",
-      withMember: "Vain jäsenen seurassa", reserved: "Varaus vaaditaan", adults: "Vain aikuisille" }[qualification];
+      withMember: "Vain jäsenen seurassa", reserved: "Varaus vaaditaan", womenReserved: "Varaus vaaditaan; naisten vuoro", menReserved: "Varaus vaaditaan; miesten vuoro", adults: "Vain aikuisille" }[qualification];
     if (qualification && !note) throw Error("Unknown sauna shift");
     return { ...parseInterval(range), ...(note && { restricted: true, note }) };
   });
@@ -242,7 +242,7 @@ export function saunaHours(review) {
       }
       const bookable=intervals=>{
         if(review.bookablePublic)for(const interval of intervals??[]) {
-          if(interval.restricted&&interval.note==="Varaus vaaditaan")interval.publicBookable=true;
+          if(interval.restricted&&["Varaus vaaditaan","Varaus vaaditaan; naisten vuoro","Varaus vaaditaan; miesten vuoro"].includes(interval.note))interval.publicBookable=true;
         }
         return intervals;
       };

@@ -4,6 +4,7 @@ import { helsinkiPageData } from "./fi-helsinki-filters.mjs";
 import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
 
 const helsinki = "https://liikunta.hel.fi/fi/pages/hinnasto";
+const helsinkiFamily = helsinki + "/uimahallien-perhelippu-lomakausille";
 const padasjoki = "https://www.padasjoki.fi/hyvinvointi-ja-kulttuuri/vapaa-aika-ja-liikunta/uimahalli-jokihelmi";
 const forssa = "https://www.forssa.fi/en/asuminen-ja-ymparisto/tekniset-palvelut/kadut-ja-puistot/puistot-ja-yleiset-alueet/lamminrannan-sauna/";
 const valvatti = "https://www.eraluvat.fi/kohteet/valvatin-saunamaksu-1284/tuotteet/sauna-61";
@@ -20,21 +21,25 @@ const repeatedTitles = new Set([
 
 // Read only the Finnish price article. The same Next payload also contains
 // navigation, unrelated services and translations of other pages.
-function helsinkiArticle($) {
+function helsinkiArticle($, url) {
+  const family = url === helsinkiFamily;
+  const slug = family ? ["hinnasto", "uimahallien-perhelippu-lomakausille"] : ["hinnasto"];
+  const id = family ? "cG9zdDoyMDQ3MA==" : "cG9zdDoxMjU4Mg==";
+  const title = family ? "Uimahallien perhelippu lomakausille" : "Helsingin liikuntapalveluiden hinnasto";
   const data = helsinkiPageData($);
   const page = data.props.pageProps.page;
   if ($("html").attr("lang") !== "fi" || $("link[rel~=canonical i],meta[http-equiv=refresh i]").length ||
-      data.page !== "/pages/[...slug]" || data.query.slug?.length !== 1 || data.query.slug[0] !== "hinnasto" ||
-      page?.__typename !== "Page" || page.id !== "cG9zdDoxMjU4Mg==" || page.language?.locale !== "fi" ||
-      page.title !== "Helsingin liikuntapalveluiden hinnasto" || page.uri !== "/fi/pages/hinnasto/" ||
+      data.page !== "/pages/[...slug]" || data.query.slug?.length !== slug.length || !slug.every((value, index) => data.query.slug[index] === value) ||
+      page?.__typename !== "Page" || page.id !== id || page.language?.locale !== "fi" ||
+      page.title !== title || page.uri !== "/fi/pages/" + slug.join("/") + "/" ||
       page.lead || page.modules?.length !== 0 || typeof page.content !== "string") {
     throw Error("Helsinki tariff page changed");
   }
-  return nordicPageFingerprint("<title>" + page.title + "</title><main>" + page.content + "</main>", helsinki);
+  return nordicPageFingerprint("<title>" + page.title + "</title><main>" + page.content + "</main>", url);
 }
 
 export function finnishTicketArticle(html, url) {
-  if (url === helsinki) return helsinkiArticle(load(html));
+  if (url === helsinki || url === helsinkiFamily) return helsinkiArticle(load(html), url);
   if (repeatedTitles.has(url)) {
     // These municipal templates emit the same title twice. Keep both
     // identity checks and reject any disagreement before removing the copy.

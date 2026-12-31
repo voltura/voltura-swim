@@ -21033,16 +21033,18 @@ function parseSoderhamnAquarena($, venue, source, today, schoolPage, prior) {
 function parseFarilaSwim($, venue, source, today, christmasHtml) {
   const regularHeader = heading($, "^\u200b?Öppettider bad och motionssim$");
   const rows = lines($, regularHeader.closest(".sv-text-portlet").next(".sv-text-portlet").find("p"));
-  const text = rows.length ? rows : lines($, $(".sv-text-portlet-content p"));
+  // The combined visitor page can show only a dated holiday component and
+  // unrelated gym hours. Never turn those into an ordinary swimming week.
+  if (regularHeader.length !== 1 || !rows.length) throw new Error("Missing Färila ordinary swimming programme");
   const week = emptyWeek();
   const upcomingClosures = [];
   let day = -1;
-  for (const row of text) {
+  for (const row of rows) {
     if (/^\*\s*Endast motionssim/iu.test(row)) break;
     const heading = row.match(weekdayStart);
     if (heading) {
       day = weekdays.indexOf(heading[1].toLowerCase());
-      if (week[day] !== null) continue;
+      if (week[day] !== null) throw new Error("Repeated weekday in Färila ordinary swimming programme");
       week[day] = [];
       const closure = row.match(/\b(\d{1,2}\/\d{1,2})\s+stängt\b/iu);
       if (closure) upcomingClosures.push(dateOf(closure[1], today));
@@ -21056,7 +21058,8 @@ function parseFarilaSwim($, venue, source, today, christmasHtml) {
   }
   if (week.some(day => !day?.length)) throw new Error("Incomplete Färila swimming week");
   const forGroup = (group, windows) => group.poolKind === "lap"
-    ? windows.filter(window => !window.note?.startsWith("Lek i")) : windows;
+    ? windows.filter(window => !window.note?.startsWith("Lek i"))
+    : group.label === "Allmänbad" ? windows.filter(window => !window.note?.startsWith("Motionssim i stora bassängen")) : windows;
   const hours = venue.groups.map(group => makeGroup(group, week.map(windows => forGroup(group, windows)), source));
   const exceptions = [];
   for (const date of upcomingClosures) for (const group of hours) addOverride(exceptions, group, date, []);

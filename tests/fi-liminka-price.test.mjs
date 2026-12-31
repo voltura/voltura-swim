@@ -1,0 +1,23 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {finnishMissingTickets,liminkaTicketArticle} from "../scripts/fi-missing-tickets.mjs";
+import {finnishTicketPages,applyFinnishTicketPage,applyReviewedFinnishTickets} from "../scripts/fi-ticket-pages.mjs";
+const item=finnishMissingTickets.find(r=>r.section==="fi-rantakylan-talviuintipaikka-liminka");
+const fixture='<title>Limingan kunnan tilojen nettikalenterit</title><h2>Talviuinnin pukusuojan käyttöoikeus / Talviuintikausi 2026–2027</h2><form id="main_form" method="post"><div class="enroll-form"><div class="form-control-static"><p>Käyttöoikeuden hinta on 22 euroa/uintikausi. Jos sinulla ei ole vielä ranneketta, niin osta myös se valitsemalla se alla olevista tuotteista (rannekkeen hinta on 8,5 euroa). Ranneke on henkilökohtainen ja se hankitaan omaksi.</p></div><table><tr class="product"><td><label class="product-name">Talviuintipaikan kausimaksu</label><div class="product-description">Maksamalla kausimaksun saat pukusuojan käyttöoikeuden uintikaudeksi (syyskuu–toukokuu). Käyttöoikeus liitetään kulkurannekkeeseen ja se on voimassa uintikauden ajan.</div></td><td class="col-unit-price">22,00 € (sis. alv 13.5%)</td><td class="col-price">0,00 €</td></tr><tr class="product"><td><label class="product-name">Talviuintipaikan ranneke</label><div class="product-description">Rannekkeen avulla saat pukusuojan oven auki. Ranneke on henkilökohtainen ja se hankitaan omaksi. Rannekkeen voi noutaa ostamisen jälkeen Limingan kirjaston (Liminganraitti 5, 91900 Liminka) asiakaspalvelupisteeltä kirjaston asiakaspalvelun aukioloaik</div></td><td class="col-unit-price">8,50 € (sis. alv 25.5%)</td><td class="col-price">0,00 €</td></tr></table></div></form>';
+const at="2026-12-31T11:00:00Z",later="2027-01-02T11:00:00Z";
+test("Liminka only public changing-room product unit prices, not form fields or totals, can populate blank admission",()=>{
+ const section={id:item.section,name:item.name,address:item.address,website:item.website,environment:item.environment,admission:[]};
+ const f={id:item.section,name:item.owner,operator:item.operator,municipalityCode:item.code,sections:[section]};
+ const page=finnishTicketPages("fi",f,at,true).find(p=>p.item===item);assert.ok(page);
+ assert.ok(liminkaTicketArticle(fixture));
+ assert.equal(applyReviewedFinnishTickets({market:"fi",facilities:[f]},at),false);
+ assert.throws(()=>applyFinnishTicketPage(page,section,fixture.replace("22,00 €","23,00 €"),at));
+ assert.throws(()=>applyFinnishTicketPage(page,section,fixture.replace('class="col-unit-price"','class="col-unit-price" hidden'),at));
+ assert.deepEqual(section.admission,[]);
+ assert.equal(applyFinnishTicketPage(page,section,fixture,at),true);
+ assert.deepEqual(section.admission,item.updated.map(r=>({...r,url:item.url,checkedAt:at})));
+ assert.equal(applyFinnishTicketPage(page,section,fixture.replaceAll("0,00 €","22,00 €").replace("</form>",'<input name="placeholder" value="synthetic"></form>'),later),true);
+ assert.equal(section.admission.length,1);
+ assert.equal(finnishTicketPages("fi",f,"2027-06-01T00:00:00Z",true).some(p=>p.item===item),false);
+ assert.equal(finnishTicketPages("fi",{...f,operator:"Different"},at,true).some(p=>p.item===item),false);
+});
