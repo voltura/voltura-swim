@@ -1,0 +1,38 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {readFileSync as read} from "node:fs";
+import {vesaniemiSeasonRoute} from "../scripts/fi-vesaniemi-season-programme.mjs";
+import {saunaDocument,saunaHours} from "../scripts/fi-sauna-hours.mjs";
+import {saunaReviews} from "../scripts/fi-reviewed-sauna-hours.mjs";
+import {nordicRoute} from "../scripts/nordic-routes.mjs";
+import {hoursFor} from "../src/availability.ts";
+import {isCatalogue} from "../src/catalogue-schema.mjs";
+const now=new Date("2026-12-31T15:00:00Z");
+const seed=JSON.parse(read(new URL("../public/pilots/fi/catalog.v1.json",import.meta.url)));
+test("Vesaniemi exact linked seasonal PDF resolves holidays and Sunday changes without assigning independent swim-only hours",()=>{
+  const id="fi-vesaniemen-avantosauna-kangasala",f=structuredClone(seed.facilities.find(f=>f.id===id)),s=f.sections[0];
+  const html='<title>Vesaniemi</title><base href="https://www.uintiseura.fi/"><article><a href="gallery/Avantosaunavuorot 2026-2027.pdf">Avantosaunavuorot &gt;</a></article>';
+  const bytes=new TextEncoder().encode("Synthetic reviewed programme bytes");
+  const legacy=saunaHours(saunaReviews.find(r=>r.id===id)),route=vesaniemiSeasonRoute(legacy,now,{main:saunaDocument(html).digest,pdf:createHash("sha256").update(bytes).digest("hex")});
+  const source={url:route.url,checkedAt:now.toISOString()},p=route.parse(html,source,id,bytes);
+  assert.equal(nordicRoute("fi",f,now,false).finnish.id,id);
+  Object.assign(s,{hours:p.hours,exceptions:p.exceptions,sources:{...s.sources,hours:source,hoursSupplement:p.hoursSupplement}});
+  assert.equal(route.matches(f,s),true);
+  assert.equal(route.ownsPrevious(s,p,now),true);
+  assert.equal(isCatalogue({version:1,directories:[],facilities:[f],generatedAt:source.checkedAt}),true);
+  const windows=d=>hoursFor(s,s.hours.find(g=>g.kind==="swim"&&g.validFrom<=d&&g.validTo>=d),d,"fi");
+  for(const d of ["2026-12-31","2027-01-01","2027-01-06","2027-03-26","2027-03-29","2027-04-30","2027-05-14"])assert.deepEqual(windows(d),[{start:1020,end:1260}],d);
+  assert.deepEqual(windows("2027-03-28"),[{start:960,end:1140}]);
+  assert.deepEqual(windows("2027-04-04"),[]);
+  assert.deepEqual(windows("2027-05-12"),[]);
+  assert.equal(s.hours[0].facilityOnly,undefined);
+  assert.match(s.hours[0].notes.join(" "),/pukusuoja-avaimella, mutta sen kellonaikoja ei ole ilmoitettu/);
+  assert.throws(()=>route.parse(html,source,id,new Uint8Array([5])));
+  assert.throws(()=>route.parse(html.replace("Avantosaunavuorot 2026-2027.pdf","Other.pdf"),source,id,bytes));
+});
+for(const id of ["fi-kaukajarven-sauna-tampere","fi-saaronniemen-saukkojen-sauna-turku"])test(id+" named paid sauna programme provides public swim",()=>{
+  const review=saunaReviews.find(r=>r.id===id),html="<title>Public swimming</title><article>Reviewed swimming and sauna</article>";
+  const r=saunaHours({...review,proof:saunaDocument(html).digest}),p=r.parse(html,{url:r.url,checkedAt:now.toISOString()},id);
+  assert.ok(p.hours.filter(g=>g.kind==="swim").every(g=>!g.facilityOnly));
+});

@@ -10753,6 +10753,37 @@ function parseGotlandCalendar($, venue, source, today) {
     }
     return group;
   });
+  // The one pool at Solbergabadet has mutually exclusive whole-pool play and
+  // genuinely allocated lap sessions. Preserve its overall timetable, but never
+  // advertise the play-only times as a 25 m lap session.
+  if (venue.id === "solbergabadet" && hours.length === 1 && hours[0].label === "Simhall") {
+    const general = hours[0];
+    const { poolKind: _kind, poolLength: _length, ...generalHours } = general;
+    hours[0] = { ...generalHours, facilityOnly: true };
+    const policy = lines($, $("main #svid12_2a31ecad18df246f1198c999 p"));
+    const scoped = normal($("main h1").text()) === "Solbergabadet" &&
+      policy.includes("Bad och lek är i hela bassängen, och båda svikterna samt hopptornet är tillgängliga.") &&
+      policy.includes("Allmänbad innebär två banor avsedda för motionssim och de tre resterande banorna är för bad och lek.") &&
+      policy.some(row => row.startsWith("Motionssim innebär en snabbana och resterande är motionssimsbanor."));
+    if (!scoped) return { hours, exceptions, notices };
+    const separateLap = day => {
+      if (!day.length) return [];
+      const lap = day.flatMap(window => {
+        if (/^(?:motionssim|moionssim)$/iu.test(window.note ?? "")) return [{ ...window, note: "Motionssim" }];
+        if (/^allmänbad$/iu.test(window.note ?? "")) return [{ ...window, note: "Allmänbad – två banor för motionssim" }];
+        return [];
+      });
+      return lap.length || day.every(window => /^bad och lek$/iu.test(window.note ?? "")) ? lap : null;
+    };
+    const lap = { ...general, label: "Motionssim", week: general.week.map(separateLap) };
+    hours.push(lap);
+    for (const row of exceptions.filter(item => item.label === general.label)) {
+      const intervals = separateLap(row.intervals);
+      if (intervals === null) exceptions.push({ from: row.from, to: row.to, kind: lap.kind, label: lap.label, unconfirmed: true });
+      else addOverride(exceptions, lap, row.from, intervals);
+    }
+    return { hours, exceptions, notices, datedOnly: true };
+  }
   return { hours, exceptions, notices };
 }
 

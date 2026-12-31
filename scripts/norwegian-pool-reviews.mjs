@@ -1,5 +1,12 @@
 // Individual basin details as shown on the operator page at the listed review date.
 export const norwegianPoolReviews = [
+  { sectionId:"no-djupet-aukra-kulturhus",
+    website:"https://www.aukra.kommune.no/tenester/kultur-fritid-og-frivilligheit/fritid/svommebasseng/",
+    destination:["Djupet – Aukra kulturhus","Aukra kommune","1547","Djupet – Aukra kulturhus","Aukraringen 3, 6480 Aukra","indoor",false],
+    url:"https://aukrakulturhus.no/bassenget",checkedAt:"2026-12-31T13:05:35.904Z",
+    digest:"c54e9dec620341545e839deba2fca6b2bc7f12d80a306bf61e5feb5c55f504da",
+    geometryPrior:[{name:"25 m basseng",length:25,kind:"lap"}],
+    pools:[{name:"25 m basseng",measuredLength:25,width:12,kind:"lap",proof:"Bassenget er 12 × 25 meter."}] },
   { sectionId:"no-grottebadet",website:"https://grottebadet.no/",
     destination:["Grottebadet","Grottebadet","5503","Grottebadet","Håkons gate 7, 9405 Harstad","indoor",false],
     url:"https://www.medley.no/dokumenter/innbydelser/2026/April/20260425HarstadSKGrottestevnetI.pdf",

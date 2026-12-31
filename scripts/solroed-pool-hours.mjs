@@ -185,11 +185,25 @@ function addFacts(s,priceReady,checkedAt) {
 }
 // Apply a dated entrance ticket only after the official price page and
 // the mounted 2027 chart both pass the collector's exact proof checks.
-const solroedOffer = (checkedAt, year) => year === 2026
+const legacySolroedOffer = (checkedAt, year) => year === 2026
   ? {url:price,checkedAt,title:"Entré",scope:"Enkeltbillet 2026",
     prices:["Voksen 40 kr.","Barn 25 kr.","Pensionist 25 kr."],terms:["Gratis ledsager med ledsagerkort."]}
   : {url:tariff,checkedAt,title:"Entré",scope:"Enkeltbillet 2027",
     prices:["Voksen 50 kr.","Barn 30 kr.","Pensionist 30 kr."],terms:["Gratis ledsager med ledsagerkort."]};
+// Both the public 2026 price page and the dated 2027 chart are pinned above.
+const solroedOffer = (checkedAt, year) => {
+  const offer=legacySolroedOffer(checkedAt,year);
+  if(year===2026) {
+    offer.prices.push("Årskort 2.220 kr.", "Halvårskort 1.180 kr.", "Kvartalskort 670 kr.",
+      "Pensionistmånedskort 100 kr.");
+    offer.terms.push("Pensionistmånedskort gælder mandag og onsdag. Ved lukkedage kan års- og halvårskort forlænges.");
+  } else {
+    offer.prices.push("Årskort 2.550 kr.", "Halvårskort 1.360 kr.", "Kvartalskort 770 kr.",
+      "10-turskort voksen 400 kr., barn eller pensionist 230 kr.", "Pensionistmånedskort 115 kr.");
+    offer.terms.push("Pensionistmånedskort gælder mandag og onsdag kl. 13.30–14.30.");
+  }
+  return offer;
+};
 export function recordSolroedAdmission(section,checkedAt) {
   const day=localDay.format(new Date(checkedAt));
   if(section.id!==id||day<"2026-12-31"||day>through)return false;
@@ -198,7 +212,7 @@ export function recordSolroedAdmission(section,checkedAt) {
     if(existing.length!==1)return false;
     const active=existing[0];
     if(!(Date.parse(active.checkedAt)<=Date.parse(checkedAt))||
-      ![2026,year].some(y=>equal(active,solroedOffer(active.checkedAt,y))))return false;
+      ![2026,year].some(y=>equal(active,solroedOffer(active.checkedAt,y))||equal(active,legacySolroedOffer(active.checkedAt,y))))return false;
   }
   section.admission=[solroedOffer(checkedAt,year)];
   return true;

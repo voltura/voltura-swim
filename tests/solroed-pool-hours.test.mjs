@@ -17,10 +17,13 @@ test("Solrød admission moves from published 2026 to published 2027 price at Dan
   assert.equal(recordSolroedAdmission(section,"2026-12-30T12:00:00Z"),false);
   assert.ok(recordSolroedAdmission(section,before));
   assert.equal(section.admission[0].url,src.price);
-  assert.deepEqual(section.admission[0].prices,["Voksen 40 kr.","Barn 25 kr.","Pensionist 25 kr."]);
+  assert.deepEqual(section.admission[0].prices,["Voksen 40 kr.","Barn 25 kr.","Pensionist 25 kr.","Årskort 2.220 kr.","Halvårskort 1.180 kr.","Kvartalskort 670 kr.","Pensionistmånedskort 100 kr."]);
+  // An already-published minimal offer is also owned by this collector.
+  section.admission[0].prices=section.admission[0].prices.slice(0,3);
+  section.admission[0].terms=section.admission[0].terms.slice(0,1);
   assert.ok(recordSolroedAdmission(section,after));
   assert.equal(section.admission[0].url,src.tariff);
-  assert.deepEqual(section.admission[0].prices,["Voksen 50 kr.","Barn 30 kr.","Pensionist 30 kr."]);
+  assert.deepEqual(section.admission[0].prices,["Voksen 50 kr.","Barn 30 kr.","Pensionist 30 kr.","Årskort 2.550 kr.","Halvårskort 1.360 kr.","Kvartalskort 770 kr.","10-turskort voksen 400 kr., barn eller pensionist 230 kr.","Pensionistmånedskort 115 kr."]);
   assert.equal(recordSolroedAdmission(section,before),false);
   assert.equal(recordSolroedAdmission(section,"2027-04-12T12:00:00Z"),false);
   section.admission[0].prices=["Independent price"];

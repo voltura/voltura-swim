@@ -112,3 +112,28 @@ test("Vetlanda collapsible holiday programme spans New Year without asserting re
   assert.equal(hoursFor(pool,pool.hours[1],"2027-01-04"),null);
   assert.throws(()=>parse("vetlanda-badhus",page.replace("Nyårsdagen","Julafton")),/Christmas dates/);
 });
+
+test("Solbergabadet distinguishes whole-pool play from actual lap sessions", () => {
+  const policy = '<main><h1>Solbergabadet</h1><div id="svid12_2a31ecad18df246f1198c999">' +
+    '<p>Bad och lek är i hela bassängen, och båda svikterna samt hopptornet är tillgängliga.</p>' +
+    '<p>Allmänbad innebär två banor avsedda för motionssim och de tre resterande banorna är för bad och lek.</p>' +
+    '<p>Motionssim innebär en snabbana och resterande är motionssimsbanor.</p></div></main>';
+  const data = { openHours: Array.from({ length: 7 }, () => [
+    { open: "09:00", close: "10:00", text: "Bad och lek" }, { open: "10:00", close: "11:00", text: "Allmänbad" }]),
+    deviantHours: [{ date: "2026-12-31", closed: true }, { date: "2027-01-02", open: "15:00", close: "17:00", text: "Bad och Lek",
+      open2: "17:00", close2: "18:00", text2: "Motionssim" }, { date: "2027-01-03", open: "15:00", close: "17:00", text: "Bad och Lek" }],
+    currentWeek: { timestamp: "2026-12-07T00:00:00Z" }, nextWeeks: [{ year: 2027, week: 4 }] };
+  const page = policy + "<script>registerInitialState('12.2a31ecad18df246f1198c7af', " + JSON.stringify(data) + ");</script>";
+  const pool = parse("solbergabadet", page);
+  assert.equal(pool.hours[0].facilityOnly, true);
+  assert.equal(pool.hours[0].poolKind, undefined);
+  assert.equal(pool.hours[1].poolLength, 25);
+  assert.deepEqual(pool.hours[1].week[0], [{ start: 600, end: 660, note: "Allmänbad – två banor för motionssim" }]);
+  assert.deepEqual(hoursFor(pool, pool.hours[1], "2027-01-02"), [{ start: 1020, end: 1080, note: "Motionssim" }]);
+  assert.deepEqual(hoursFor(pool, pool.hours[1], "2027-01-03"), []);
+  const unsafe = parse("solbergabadet", page.replace("hela bassängen", "delar av bassängen"));
+  assert.equal(unsafe.hours.length, 1);
+  assert.equal(unsafe.hours[0].facilityOnly, true);
+  const unknown = parse("solbergabadet", page.replaceAll("Allmänbad\"", "Privat aktivitet\"").replaceAll("Bad och lek\"", "Annan aktivitet\""));
+  assert.equal(unknown.hours[1].week[0], null);
+});
