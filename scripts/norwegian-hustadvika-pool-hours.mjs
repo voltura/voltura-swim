@@ -23,7 +23,11 @@ function invisible(tag) {
 }
 // Same reviewed inline CSS and exact stylesheet/preload references on all
 // three authority pages. Unreviewed styling can hide retained old text.
-const trustedStyles="edcf5980d4e07d306c37f76f8b8d7d0504cb59d41254f92c117ca900f71d6606";
+const trustedStyles=new Set([
+  "edcf5980d4e07d306c37f76f8b8d7d0504cb59d41254f92c117ca900f71d6606",
+  // Municipal CMS v18.1.5143: exact new styles on all three pages.
+  "cadb7a398dd85192a093d19000ccf1e7ef952445fd623e7af5925b212139a6d5",
+]);
 function headProof($,url,edition) {
   const canon=$('link[rel~=canonical i]'), baseTag=$("base");
   if ($("head > title").length!==1||normalize($("head > title").text())!==edition[0]+" - Hustadvika kommune"||
@@ -33,7 +37,7 @@ function headProof($,url,edition) {
   const stylesheet=$("link").filter((_,e)=>/(?:^|\s)stylesheet(?:\s|$)/iu.test(e.attribs.rel??"")||e.attribs.as?.toLowerCase()==="style");
   const css={links:stylesheet.toArray().map(e=>Object.entries(e.attribs).sort()),
     styles:$("style").toArray().map(e=>[Object.entries(e.attribs).sort(),normalize($(e).text())])};
-  if(createHash("sha256").update(JSON.stringify(css)).digest("hex")!==trustedStyles) fail("unreviewed style evidence");
+  if(!trustedStyles.has(createHash("sha256").update(JSON.stringify(css)).digest("hex"))) fail("unreviewed style evidence");
 }
 export async function fetchHustadvikaExact(url,fetchImpl) {
   const response=await fetchSourceResponse(url,{headers:{accept:"text/html"},signal:AbortSignal.timeout(12000)},(requested,options)=>{

@@ -1,12 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { load } from "cheerio";
+import { readFileSync as read } from "node:fs";
 import { fetchHustadvikaExact, hustadvikaProof, hustadvikaSources as src } from "../scripts/norwegian-hustadvika-pool-hours.mjs";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 import { hoursFor, plannedSwimWindows } from "../src/availability.ts";
 const ids={e:"no-elnesvagen-svommehall",i:"no-eide-svommehall"};
 const sibling="no-oppkok-elnesvagen";
-const at=new Date("2026-12-11T12:25:00Z"),next=new Date("2026-12-11T12:35:00Z");
+const at=new Date("2026-12-31T03:08:00Z"),next=new Date("2026-12-31T03:18:00Z");
 const get=(d,key)=>d.facilities.find(f=>f.id===(ids[key]??key));
 const section=(d,key)=>get(d,key).sections[0];
 const windows=(s,date,kind="swim")=>hoursFor(s,s.hours.find(h=>h.kind===kind),date);
@@ -16,20 +17,10 @@ test("Hustadvika authority requires actual municipality and programme subject",(
   assert.throws(()=>hustadvikaProof("e","<html><main><h1>Elnesvågen svømmehall</h1></main></html>"),/identity/u);
   assert.throws(()=>hustadvikaProof("other",""),/authority/u);
 });
-test("Hustadvika current immutable and three exact official editions with independent provenance guards",
- {skip:process.env.HUSTADVIKA_LIVE!=="1"},async t=>{
-  const root="https://voltura.se/swim/data/no/";
-  const pointer=await (await fetch(root+"current.v1.json")).json();
-  assert.match(pointer.release,/^\d{8}T\d{9}Z$/u);
-  const immutable=await fetch(root+"releases/"+pointer.release+"/catalog.v1.json");
-  assert.equal(immutable.status,200);
-  assert.match(immutable.headers.get("cache-control"),/immutable/u);
-  const original=await immutable.json();
-  const actual={...original,cardThumbnails:undefined,facilities:original.facilities.filter(f=>[...Object.values(ids),sibling].includes(f.id))};
-  const pages=new Map(await Promise.all(Object.values(src).map(async url=>{
-    return [url,await fetchHustadvikaExact(url,fetch)];
-  })));
-  t.diagnostic("Immutable NO "+pointer.release+"; "+pages.size+" canonical municipal pages");
+const fixture=name=>read(new URL("./fixtures/hustadvika-2026-12-31/"+name,import.meta.url),"utf8");
+test("Hustadvika current captured catalogue and three exact municipal editions preserve independent provenance",async()=>{
+  const actual=JSON.parse(fixture("catalog.json"));
+  const pages=new Map(Object.entries(src).map(([key,url])=>[url,fixture(key+".html")]));
   const calls=[];
   const collect=(snapshot,now,rows=pages)=>refreshNordicCatalogue(snapshot,{now,report(){},fetchImpl:async url=>{
     calls.push(url);
@@ -54,7 +45,7 @@ test("Hustadvika current immutable and three exact official editions with indepe
     for(const k of ["photos","pools","booking","location","address","website","notices","closure"]) assert.deepEqual(inUse[k],old[k],k);
     assert.ok(inUse.hours[0].facilityOnly);assert.equal(inUse.hours[0].poolLength,undefined);
     assert.equal(windows(inUse,"2026-12-12","entry"),null);
-    assert.deepEqual(plan(inUse,"2026-12-12",700),[]);
+    assert.deepEqual(plan(inUse,"2027-01-09",700),[]);
   }
   assert.deepEqual(get(steady,sibling),get(actual,sibling));
   assert.deepEqual(windows(e,"2026-12-11"),[{start:1080,end:1140,note:"Fellessvømming"}]);
@@ -128,5 +119,16 @@ test("Hustadvika current immutable and three exact official editions with indepe
   for(const hub of ["",{body:pages.get(src.hub),refresh:true}]){
     const deadHub=await collect(first,next,new Map(pages).set(src.hub,hub));
     for (const key of ["e","i"])assert.deepEqual(section(deadHub,key),section(first,key));
+  }
+});
+
+// The live smoke checks what the operator publishes now, not a December
+// checkpoint timestamp applied to a newer public snapshot.
+test("Hustadvika live municipal transport and reviewed editions",{
+  skip:process.env.HUSTADVIKA_LIVE!=="1",
+},async()=>{
+  for(const [key,url] of Object.entries(src)){
+    const live=await fetchHustadvikaExact(url,fetch);
+    assert.equal(hustadvikaProof(key,live),hustadvikaProof(key,fixture(key+".html")));
   }
 });

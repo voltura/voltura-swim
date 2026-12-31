@@ -1,0 +1,2985 @@
+{
+  "version": 1,
+  "market": "no",
+  "generatedAt": "2026-12-31T02:45:41.703Z",
+  "directories": [
+    {
+      "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo",
+      "checkedAt": "2026-12-07T16:28:21.617Z"
+    },
+    {
+      "url": "https://svom.no/svommehaller",
+      "checkedAt": "2026-12-07T16:28:21.617Z"
+    },
+    {
+      "url": "https://badelandene.no/badeland/",
+      "checkedAt": "2026-12-07T16:28:21.617Z"
+    },
+    {
+      "url": "https://www.oslo.kommune.no/english/leisure-activities-and-nature/swimming-pools/",
+      "checkedAt": "2026-12-07T16:28:21.617Z"
+    }
+  ],
+  "facilities": [
+    {
+      "id": "no-elnesvagen-svommehall",
+      "name": "Elnesvågen svømmehall",
+      "municipality": "Hustadvika",
+      "municipalityCode": "1579",
+      "operator": "Hustadvika kommune",
+      "directory": "https://svom.no/svommehaller",
+      "sections": [
+        {
+          "id": "no-elnesvagen-svommehall",
+          "name": "Elnesvågen svømmehall",
+          "website": "https://hustadvika.kommune.no/tjenester/kultur-og-fritid/idrettsanlegg/svommehaller/elnesvagen-svommehall/",
+          "environment": "indoor",
+          "address": "Bøen 18",
+          "location": [
+            62.854335,
+            7.155789
+          ],
+          "hours": [
+            {
+              "kind": "swim",
+              "label": "Publikumssvømming",
+              "week": [
+                [],
+                [],
+                [
+                  {
+                    "start": 1140,
+                    "end": 1215,
+                    "note": "Damesvømming",
+                    "restricted": true
+                  }
+                ],
+                [],
+                [
+                  {
+                    "start": 1080,
+                    "end": 1140,
+                    "note": "Fellessvømming"
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 660,
+                    "note": "Småbarn og baby",
+                    "restricted": true
+                  },
+                  {
+                    "start": 840,
+                    "end": 930,
+                    "note": "Familiebading"
+                  }
+                ],
+                []
+              ],
+              "notes": [],
+              "source": {
+                "url": "https://hustadvika.kommune.no/tjenester/helse-og-omsorg/friskliv-og-aktivitet/basseng/elnesvagen-svommehall/",
+                "checkedAt": "2026-12-14T18:46:18.574Z"
+              },
+              "validFrom": "2026-12-11",
+              "validTo": "2027-01-17",
+              "facilityOnly": true
+            },
+            {
+              "kind": "entry",
+              "label": "Innslipp",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "notes": [],
+              "source": {
+                "url": "https://hustadvika.kommune.no/tjenester/helse-og-omsorg/friskliv-og-aktivitet/basseng/elnesvagen-svommehall/",
+                "checkedAt": "2026-12-14T18:46:18.574Z"
+              },
+              "validFrom": "2026-12-11",
+              "validTo": "2027-01-17"
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2026-12-14",
+              "to": "2026-12-27",
+              "intervals": [],
+              "kind": "swim",
+              "label": "Publikumssvømming"
+            },
+            {
+              "from": "2026-12-14",
+              "to": "2026-12-27",
+              "intervals": [],
+              "kind": "entry",
+              "label": "Innslipp"
+            },
+            {
+              "from": "2026-12-28",
+              "to": "2027-01-03",
+              "unconfirmed": true,
+              "kind": "swim",
+              "label": "Publikumssvømming"
+            },
+            {
+              "from": "2026-12-28",
+              "to": "2027-01-03",
+              "unconfirmed": true,
+              "kind": "entry",
+              "label": "Innslipp"
+            }
+          ],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": null
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": true,
+              "source": {
+                "url": "https://hustadvika.kommune.no/tjenester/helse-og-omsorg/friskliv-og-aktivitet/basseng/elnesvagen-svommehall/",
+                "checkedAt": "2026-12-12T08:55:13.968Z"
+              }
+            },
+            "babysim": {
+              "available": true,
+              "source": {
+                "url": "https://hustadvika.kommune.no/tjenester/helse-og-omsorg/friskliv-og-aktivitet/basseng/elnesvagen-svommehall/",
+                "checkedAt": "2026-12-12T08:55:13.968Z"
+              }
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "hours": {
+              "url": "https://hustadvika.kommune.no/tjenester/helse-og-omsorg/friskliv-og-aktivitet/basseng/elnesvagen-svommehall/",
+              "checkedAt": "2026-12-14T18:46:18.574Z"
+            },
+            "facts": {
+              "url": "https://hustadvika.kommune.no/tjenester/helse-og-omsorg/friskliv-og-aktivitet/basseng/elnesvagen-svommehall/",
+              "checkedAt": "2026-12-07T16:28:21.617Z"
+            },
+            "directory": {
+              "url": "https://svom.no/svommehall/elnesvagen-svommehall",
+              "checkedAt": "2026-12-07T16:28:21.617Z"
+            },
+            "visit": {
+              "url": "https://hustadvika.kommune.no/tjenester/helse-og-omsorg/friskliv-og-aktivitet/basseng/elnesvagen-svommehall/",
+              "checkedAt": "2026-12-14T18:46:18.574Z"
+            }
+          },
+          "visit": {
+            "links": [
+              {
+                "title": "Publikumsbading og billett",
+                "url": "https://hustadvika.kommune.no/tjenester/kultur-og-fritid/idrettsanlegg/svommehaller/elnesvagen-svommehall/"
+              },
+              {
+                "title": "Kommunens bassengprogram og priser",
+                "url": "https://hustadvika.kommune.no/tjenester/helse-og-omsorg/friskliv-og-aktivitet/basseng/elnesvagen-svommehall/"
+              }
+            ],
+            "notes": [
+              "Badehette er påbudt. Kommunen oppgir stengt i vinterferien.",
+              "Bassenget ligger i første etasje på Fræna ungdomsskole, og Hustadvika svømmeklubb driver tilbudet. Trinnfri tilgang og bassengheis er ikke bekreftet.",
+              "Barn som ikke kan svømme må følges av foreldre. Bleiebarn må bruke badebleie.",
+              "Badehette er påbudt; ta med egen eller kjøp en til 100 kr. Vanngym i ekstra oppvarmet vann er et eget fredagstilbud, ikke ordinær svømmetid.",
+              "Kommunen oppgir stengt i uke 51 og 52. Uke 53 er ikke bekreftet. Siste innslipp og opprop fra vannet er ikke oppgitt."
+            ]
+          },
+          "admission": [
+            {
+              "url": "https://hustadvika.kommune.no/tjenester/helse-og-omsorg/friskliv-og-aktivitet/basseng/elnesvagen-svommehall/",
+              "checkedAt": "2026-12-14T18:46:18.574Z",
+              "title": "Publikumssvømming",
+              "scope": "Ordinær svømming",
+              "prices": [
+                "Voksen 80 kr",
+                "Barn eller student 60 kr"
+              ],
+              "terms": [
+                "Badehette er påbudt. Hvis du ikke har egen, kan den kjøpes for 100 kr.",
+                "Vanngym med svømming er et eget tilbud til 100 kr."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-eide-svommehall",
+      "name": "Eide svømmehall",
+      "directory": "https://hustadvika.kommune.no/tjenester/kultur-og-fritid/idrettsanlegg/svommehaller/eide-svommehall/",
+      "municipality": "Hustadvika",
+      "municipalityCode": "1579",
+      "operator": "Eide Helselag",
+      "sections": [
+        {
+          "id": "no-eide-svommehall",
+          "hours": [
+            {
+              "kind": "swim",
+              "label": "Publikumssvømming",
+              "week": [
+                [],
+                [],
+                [
+                  {
+                    "start": 1140,
+                    "end": 1200,
+                    "note": "Voksensvømming",
+                    "restricted": true
+                  }
+                ],
+                [],
+                null,
+                [
+                  {
+                    "start": 600,
+                    "end": 660,
+                    "note": "Småbarn",
+                    "restricted": true
+                  },
+                  {
+                    "start": 660,
+                    "end": 780,
+                    "note": "Familiebading",
+                    "restricted": true
+                  },
+                  {
+                    "start": 780,
+                    "end": 840,
+                    "note": "Supersvøm, tilrettelagt svømming",
+                    "restricted": true
+                  }
+                ],
+                []
+              ],
+              "notes": [],
+              "source": {
+                "url": "https://hustadvika.kommune.no/tjenester/kultur-og-fritid/idrettsanlegg/svommehaller/eide-svommehall/",
+                "checkedAt": "2026-12-14T18:46:18.574Z"
+              },
+              "validFrom": "2026-12-11",
+              "validTo": "2027-01-17",
+              "facilityOnly": true
+            },
+            {
+              "kind": "entry",
+              "label": "Innslipp",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "notes": [],
+              "source": {
+                "url": "https://hustadvika.kommune.no/tjenester/kultur-og-fritid/idrettsanlegg/svommehaller/eide-svommehall/",
+                "checkedAt": "2026-12-14T18:46:18.574Z"
+              },
+              "validFrom": "2026-12-11",
+              "validTo": "2027-01-17"
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2026-12-21",
+              "to": "2027-01-03",
+              "unconfirmed": true,
+              "kind": "swim",
+              "label": "Publikumssvømming"
+            },
+            {
+              "from": "2026-12-21",
+              "to": "2027-01-03",
+              "unconfirmed": true,
+              "kind": "entry",
+              "label": "Innslipp"
+            }
+          ],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://hustadvika.kommune.no/tjenester/kultur-og-fritid/idrettsanlegg/svommehaller/eide-svommehall/",
+                "checkedAt": "2026-12-08T00:16:40.647Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "name": "Eide svømmehall",
+          "website": "https://hustadvika.kommune.no/tjenester/kultur-og-fritid/idrettsanlegg/svommehaller/eide-svommehall/",
+          "address": "Myravegen 35, 6490 Eide",
+          "environment": "indoor",
+          "sources": {
+            "hours": {
+              "url": "https://hustadvika.kommune.no/tjenester/kultur-og-fritid/idrettsanlegg/svommehaller/eide-svommehall/",
+              "checkedAt": "2026-12-14T18:46:18.574Z"
+            },
+            "facts": {
+              "url": "https://hustadvika.kommune.no/tjenester/kultur-og-fritid/idrettsanlegg/svommehaller/eide-svommehall/",
+              "checkedAt": "2026-12-08T00:16:40.647Z"
+            },
+            "visit": {
+              "url": "https://hustadvika.kommune.no/tjenester/kultur-og-fritid/idrettsanlegg/svommehaller/eide-svommehall/",
+              "checkedAt": "2026-12-14T18:46:18.574Z"
+            }
+          },
+          "visit": {
+            "links": [
+              {
+                "title": "Åpningstider og enkeltbilletter",
+                "url": "https://hustadvika.kommune.no/tjenester/kultur-og-fritid/idrettsanlegg/svommehaller/eide-svommehall/"
+              }
+            ],
+            "notes": [
+              "Herresvømming fredag fra kl. 15.15. Spør hallen når økta slutter.",
+              "Onsdagsøkta er for voksne. Fredag er dagtrim et medlemskapstilbud; herresvømming er oppgitt fra kl. 15.15 uten sluttid.",
+              "Garderobene åpner 15 minutter før økta. Dette er ikke siste innslipp; tidspunkt for siste innslipp og opprop fra vannet er ikke oppgitt.",
+              "Barn som ikke kan svømme må følges av foresatte. Bleiebarn må bruke badebleie.",
+              "Supersvøm er for personer med nedsatt funksjonsevne. Det er ikke en bekreftelse på bassengheis eller annen fysisk tilrettelegging. Badstue er tilgjengelig.",
+              "Eides jule- og nyttårsprogram er ikke bekreftet."
+            ]
+          },
+          "admission": [
+            {
+              "url": "https://hustadvika.kommune.no/tjenester/kultur-og-fritid/idrettsanlegg/svommehaller/eide-svommehall/",
+              "checkedAt": "2026-12-14T18:46:18.574Z",
+              "title": "Publikumssvømming",
+              "scope": "Ordinær svømming",
+              "prices": [
+                "Enkeltbillett 60 kr per person",
+                "Familie (4 eller flere) 200 kr"
+              ],
+              "terms": [
+                "Dagtrim er inkludert i Aktiv på Dagtid-medlemskapet."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-oppkok-elnesvagen",
+      "name": "OPPKOK Elnesvågen",
+      "directory": "https://www.oppkokbadstue.no/badstuer/elnesvagen",
+      "municipality": "Hustadvika",
+      "municipalityCode": "1579",
+      "operator": "OPPKOK Elnesvågen",
+      "sections": [
+        {
+          "id": "no-oppkok-elnesvagen",
+          "hours": [
+            {
+              "label": "Privat leie av badstuen",
+              "kind": "swim",
+              "facilityOnly": true,
+              "validFrom": "2026-12-30",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://www.oppkokbadstue.no/badstuer/elnesvagen",
+                "checkedAt": "2026-12-31T02:45:41.703Z"
+              },
+              "week": [
+                [
+                  {
+                    "start": 360,
+                    "end": 1380,
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 1380,
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 1380,
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 1380,
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 1380,
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 1380,
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 1380,
+                    "restricted": true
+                  }
+                ]
+              ],
+              "notes": [
+                "Kun privat leie. Du eller gruppen din har badstuen alene.",
+                "Åpningstidene gjelder badstuen. Hver bestilling varer i 90 minutter."
+              ]
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "unconfirmed": true
+            }
+          ],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.oppkokbadstue.no/badstuer/elnesvagen",
+                "checkedAt": "2026-12-08T00:16:40.647Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [
+            {
+              "title": "Bestill badstue",
+              "url": "https://www.oppkokbadstue.no/badstuer/elnesvagen"
+            }
+          ],
+          "name": "OPPKOK Elnesvågen",
+          "address": "6440 Elnesvågen",
+          "website": "https://www.oppkokbadstue.no/badstuer/elnesvagen",
+          "environment": "indoor",
+          "spaName": "OPPKOK Elnesvågen",
+          "spaSource": "https://www.oppkokbadstue.no/badstuer/elnesvagen",
+          "reservationOnly": true,
+          "sources": {
+            "facts": {
+              "url": "https://www.oppkokbadstue.no/badstuer/elnesvagen",
+              "checkedAt": "2026-12-08T00:16:40.647Z"
+            },
+            "hours": {
+              "url": "https://www.oppkokbadstue.no/badstuer/elnesvagen",
+              "checkedAt": "2026-12-31T02:45:41.703Z"
+            },
+            "visit": {
+              "url": "https://oppkokbadstue.no/badstuer/elnesvagen",
+              "checkedAt": "2026-12-12T10:55:34.859Z"
+            },
+            "contact": {
+              "url": "https://oppkokbadstue.no/badstuer/elnesvagen",
+              "checkedAt": "2026-12-30T04:23:58.841Z"
+            },
+            "hoursSupplement": {
+              "url": "https://www.oppkokbadstue.no/",
+              "checkedAt": "2026-12-31T02:45:41.703Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Privat booking gir hele badstuen i 90 minutter. Det er plass til omtrent åtte personer."
+            ],
+            "links": [
+              {
+                "title": "Badstue og sjøbad",
+                "url": "https://www.oppkokbadstue.no/badstuer/elnesvagen"
+              },
+              {
+                "title": "Praktisk informasjon",
+                "url": "https://oppkokbadstue.no/badstuer/elnesvagen"
+              }
+            ]
+          },
+          "photos": [
+            {
+              "url": "https://images.squarespace-cdn.com/content/v1/67c45d84fdc6f827ed64fa1e/707ac8f0-312d-468e-8c63-330971202f5f/IMG_6568+2.jpeg",
+              "source": "https://www.oppkokbadstue.no/badstuer/elnesvagen",
+              "publisher": "OPPKOK Badstue",
+              "caption": "Bastun vid vattnet i Elnesvågen",
+              "cover": true
+            }
+          ],
+          "contact": {
+            "source": "https://oppkokbadstue.no/badstuer/elnesvagen",
+            "phone": "70 23 83 33",
+            "phoneSource": "https://oppkokbadstue.no/badstuer/elnesvagen"
+          },
+          "nonPublicAccess": "privateHire"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "municipalityCode": "0301",
+      "status": "in review",
+      "sources": [
+        "https://montebellobad.no/",
+        "https://svom.no/svommehaller",
+        "https://www.lsvk.no/publikumsbading-2/",
+        "https://www.oslo.kommune.no/english/leisure-activities-and-nature/swimming-pools/",
+        "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo",
+        "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/boler-bad/",
+        "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/frognerbadet/",
+        "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/furuset-bad/",
+        "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/holmlia-bad/",
+        "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/manglerud-bad/",
+        "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/okern-bad/",
+        "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/romsas-bad/",
+        "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/stovner-bad/",
+        "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/toyenbadet/",
+        "https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/badeplasser/sorenga-sjobad",
+        "https://www.roabadet.no/",
+        "https://www.sommerrohouse.com/vestkantbadet/bath-wellness/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "1101",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1103",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.stavanger.kommune.no/kultur-og-fritid/svommehaller/hetlandshallen/",
+        "https://www.stavanger.kommune.no/kultur-og-fritid/svommehaller/hundvag-svommehall/",
+        "https://www.stavanger.kommune.no/kultur-og-fritid/svommehaller/kvernevik-svommehall/",
+        "https://www.stavanger.kommune.no/kultur-og-fritid/svommehaller/rennesoysvommehall/",
+        "https://www.stavanger.kommune.no/kultur-og-fritid/svommehaller/stavanger-svommehall2/",
+        "https://www.stavanger.kommune.no/kultur-og-fritid/svommehaller/tastahallen/",
+        "https://www.stavanger.kommune.no/gratissvomming",
+        "https://www.stavanger.kommune.no/gamlingen/",
+        "https://www.stavanger.kommune.no/kultur-og-fritid/svommehaller/finnoy-sentralskule-svommebasseng/"
+      ],
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "municipalityCode": "1106",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1108",
+      "status": "in review",
+      "sources": [
+        "https://austratt.actorsmartbook.no/",
+        "https://www.sandnes.kommune.no/globalassets/kulturfritid/idrett/svommehaller-i-sandnes/regler-for-sandnes-kommunes-bassengbad-rev-28.11.2024.pdf#page=1",
+        "https://svom.no/svommehaller/sandnes",
+        "https://www.aktivisandnes.no/aktivitet/ta-en-tur-i-svommehallen"
+      ],
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "municipalityCode": "1111",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1112",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1114",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1119",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1120",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1121",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.time.kommune.no/tenester/kultur/symjehallar/bryne-symjehall/",
+        "https://www.time.kommune.no/tenester/kultur/symjehallar/sivdammen-helsebasseng/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "1122",
+      "status": "coverage verified",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.gjesdal.kommune.no/tjenester/kultur-og-fritid/fritid/svommehall/",
+        "https://www.gjesdal.kommune.no/tjenester/kultur-og-fritid/idrett-og-friluftsliv/idrett-treningstider-leie-av-hall/",
+        "https://www.gjesdal.kommune.no/aktuelt/algard-svommehall-pusses-opp.533783.aspx",
+        "https://www.gjesdal.kommune.no/aktuelt/algard-svommehall-pusses-opp-slik-at-innbyggere-vil-far-mye-bedre-svommeopplevelser.534265.aspx"
+      ],
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "municipalityCode": "1124",
+      "status": "coverage verified",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/dysjalandshallen/",
+        "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/tananger-svommehall/",
+        "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/",
+        "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/solabadet/",
+        "https://www.solastrandhotel.no/sola-strand-spa",
+        "https://solastrandhotel.try.be/offerings/categories/680ccfd27e94ea221200c4f8/inngang-til-sola-strand-spa",
+        "https://www.visitsola.no/lenker/badeplasser"
+      ],
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "municipalityCode": "1127",
+      "status": "coverage verified",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://randaberghallen.no/",
+        "https://randaberghallen.no/publikumsbading/",
+        "https://randaberg.kommune.no/innhold/kultur-idrett-fritid/randaberghallen/",
+        "https://randaberghallen.no/skoler/",
+        "https://www.randaberg.kommune.no/globalassets/dokument/planer/plan_idrett_fysisk_akt_lav_oppl.pdf#page=29"
+      ],
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "municipalityCode": "1130",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1133",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1134",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.suldal-bad.no/",
+        "https://molaks.no/basseng/",
+        "https://molaks.no/moskjelen/"
+      ],
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "municipalityCode": "1135",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://saudahallen.no/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "1144",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1145",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1146",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.tysvertunet.kulturhus.no/bad"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "1149",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.karmoy.kommune.no/innbygger/kultur-og-fritid/karmoyhallen/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "1151",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1160",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1505",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.atlanterhavsbadet.no/",
+        "https://www.oppkokbadstue.no/badstuer/nordlandet",
+        "https://www.oppkokbadstue.no/badstuer/goma"
+      ],
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "municipalityCode": "1506",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.moldebadet.no/",
+        "https://www.molde.kommune.no/kultur-idrett-og-fritid/fritid/svommehall-eidsvag/",
+        "https://www.oppkokbadstue.no/badstuer/molde-fjordhotell",
+        "https://www.oppkokbadstue.no/badstuer/lubbenes",
+        "https://www.oppkokbadstue.no/badstuer/nausta",
+        "https://www.oppkokbadstue.no/badstuer/padelsenteret",
+        "https://www.oppkokbadstue.no/badstuer/kviltorp-camping"
+      ],
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "municipalityCode": "1508",
+      "status": "in review",
+      "sources": [
+        "https://badelandene.no/badeland/",
+        "https://bybadet.no/",
+        "https://bra-svom.com/",
+        "https://moasvommehall.no/",
+        "https://alesund.kommune.no/kultur-idrett-og-fritid/idrett-friluftsliv-og-fysisk-aktivitet/svommehallar/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "1511",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1514",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1515",
+      "status": "in review",
+      "sources": [
+        "https://badelandene.no/badeland/",
+        "https://www.sunnmorsbadet.no/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "1516",
+      "status": "in review",
+      "sources": [
+        "https://www.ulsteinarena.no/ulsteinbadet"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "1517",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1520",
+      "status": "in review",
+      "sources": [
+        "https://www.oppkokbadstue.no/badstuer/sagafjord"
+      ],
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "municipalityCode": "1525",
+      "status": "in review",
+      "sources": [
+        "https://www.oppkokbadstue.no/badstuer/geiranger"
+      ],
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "municipalityCode": "1528",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.sykkylven.kommune.no/tenester/kultur-idrett-og-friluftsliv/idrett-og-friluftsliv/idrettsanlegg/sykkylven-symjehall/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "1531",
+      "status": "coverage verified",
+      "sources": [
+        "https://www.rodekors.no/lokalforeninger/more-og-romsdal/langevag/",
+        "https://www.sula.kommune.no/tenester/kultur-idrett-og-fritid/aktivitetstilbod-til-eldre/",
+        "https://www.spleis.no/project/171007",
+        "https://www.naaf.no/arrangementer/familiedag-i-langevag-more-og-romsdal",
+        "https://kvildeg.no/asset/devold",
+        "https://kvildeg.no/",
+        "https://heitsauna.no/sunde",
+        "https://bookbadstue.no/badstuer/sula"
+      ],
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "municipalityCode": "1532",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1535",
+      "status": "coverage verified",
+      "sources": [
+        "https://www.vestnes.kommune.no/tenester/kultur-idrett-og-fritid/idrett/svomming/tomrefjord-svommehall/",
+        "https://tomrefjordil.no/svomming/publikumsbading",
+        "https://www.vestnes.kommune.no/tenester/kultur-idrett-og-fritid/idrett/idretts-og-narmiljoanlegg/",
+        "https://www.ivestnes.no/fritidsaktivitetar",
+        "https://www.vestnes.kommune.no/tenester/kultur-idrett-og-fritid/kulturskulen/myra-kulturbygg-og-varmebasseng/myra-varmebasseng/",
+        "https://fryserie.no/",
+        "https://hellandbadstue.no/",
+        "https://sussauna.no/asset/vestnes",
+        "https://bookbadstue.no/badstuer/vestnes"
+      ],
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "municipalityCode": "1539",
+      "status": "in review",
+      "sources": [
+        "https://www.rauma.kommune.no/tjenester/kultur-fritid-og-friluftsliv/fritid-idrett-og-friluftsliv/idrett/svommehall/",
+        "https://www.oppkokbadstue.no/badstuer/andalsnes"
+      ],
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "municipalityCode": "1547",
+      "status": "coverage verified",
+      "sources": [
+        "https://www.aukra.kommune.no/tenester/kultur-fritid-og-frivilligheit/fritid/svommebasseng/",
+        "https://aukrakulturhus.no/bassenget",
+        "https://aukrakulturhus.no/om-huset",
+        "https://www.visitnorway.no/listings/aukra-kulturhus/262072/",
+        "https://www.opplevaukra.no/overnatting-i-aukra/"
+      ],
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "municipalityCode": "1554",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1557",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1560",
+      "status": "coverage verified",
+      "sources": [
+        "https://www.tingvoll.kommune.no/tjenester/natur-kultur-og-fritid/idrettshaller-og-svommehall/tingvoll-svommehall/",
+        "https://www.tingvoll.kommune.no/aktuelt/pressemelding-fra-tingvoll-kommune-pavist-legionella.10155.aspx",
+        "https://www.tingvoll.kommune.no/_f/p1/i4a0abcf2-9b0b-45ef-8769-95736a87d6dc/velkommen-til-tingvoll-kommune-final.pdf#page=9"
+      ],
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "municipalityCode": "1563",
+      "status": "in review",
+      "sources": [
+        "https://www.sunndal.kommune.no/toppmeny/apningstider/sunndal-svommehall/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "1566",
+      "status": "in review",
+      "sources": [
+        "https://www.surnadal.kommune.no/tenester/kultur-idrett-og-fritid/idrettsaktivitetar-og-anlegg/idrettsanlegg/svommehall/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "1573",
+      "status": "in review",
+      "sources": [
+        "https://www.oppkokbadstue.no/badstuer/villsaugarden"
+      ],
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "municipalityCode": "1576",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1577",
+      "status": "in review",
+      "sources": [
+        "https://www.volda.kommune.no/voldabadet/aktuelt/opningstider-2026.202677.aspx",
+        "https://www.volda.kommune.no/voldabadet/",
+        "https://www.volda.kommune.no/voldabadet/aktuelt/jul-og-nyttar-2026.206124.aspx"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "1578",
+      "status": "coverage verified",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.fjord.kommune.no/tenester/kultur-idrett-og-fritid/tafjord-friluftsbad/",
+        "https://www.muritunet.no/offentleg-bading",
+        "https://www.fjordnorway.com/en/see-and-do/swimming-pool-muritunet",
+        "https://www.fjord.kommune.no/Kalender/CalendarEvent.aspx?Id=16155&MId1=11727&lang=11",
+        "https://www.fjord.kommune.no/sjolvbetening/betalingssatsar/barnehage-og-skule/stordal-skule-leigeprisar.64991.aspx",
+        "https://meretesgarden.no/meditasjon-yoga-spa/",
+        "https://valldalfjordhotell.no/tilbud_og_pakker/oppkok-badstue/",
+        "https://juvet.com/en/booking-og-vilkar",
+        "https://opplevfjord.no/aktivitetar/"
+      ],
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "municipalityCode": "1579",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://hustadvika.kommune.no/tjenester/helse-og-omsorg/friskliv-og-aktivitet/basseng/elnesvagen-svommehall/",
+        "https://hustadvika.kommune.no/tjenester/kultur-og-fritid/idrettsanlegg/svommehaller/elnesvagen-svommehall/",
+        "https://hustadvika.kommune.no/tjenester/kultur-og-fritid/idrettsanlegg/svommehaller/eide-svommehall/",
+        "https://budbadstue.no/",
+        "https://www.oppkokbadstue.no/badstuer/elnesvagen",
+        "https://svettsjo.com/",
+        "https://bookbadstue.no/badstuer/hustadvika",
+        "https://visitatlanterhavsveien.no/steder/hustadvika-havhotell/"
+      ],
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "municipalityCode": "1580",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1804",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://bodospektrum.no/nordlandsbadet/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "1806",
+      "status": "in review",
+      "sources": [
+        "https://www.narvik.kommune.no/innbygger/tjenester/kultur-idrett-og-fritid/idrett-og-fritid/svommehaller/narvik-svommehall/",
+        "https://www.narvik.kommune.no/innbygger/tjenester/kultur-idrett-og-fritid/idrett-og-fritid/svommehaller/ballangen-svommehall/",
+        "https://www.narvik.kommune.no/innbygger/tjenester/kultur-idrett-og-fritid/idrett-og-fritid/svommehaller/bjerkvik-svommehall/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "1811",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1812",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1813",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1815",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1816",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1818",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1820",
+      "status": "in review",
+      "sources": [
+        "https://www.kulturbadet.no/basseng"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "1822",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1824",
+      "status": "in review",
+      "sources": [
+        "https://www.fritidivefsn.no/aktivitet/svommehall/",
+        "https://visithelgeland.com/no/product/kippermoen/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "1825",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1826",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1827",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1828",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1832",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1833",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1834",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1835",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1836",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1837",
+      "status": "in review",
+      "sources": [
+        "https://www.meloy.kommune.no/fritidsbad"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "1838",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1839",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1840",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1841",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.fauske.kommune.no/tjenester/kultur-og-fritid/svommehaller"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "1845",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1848",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1851",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1853",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1856",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1857",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1859",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1860",
+      "status": "in review",
+      "sources": [
+        "https://www.vestvagoy.kommune.no/samfunn-og-fritid/fritid-frivillighet/svommehall-lofoten-arena/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "1865",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1866",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1867",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1868",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1870",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.sortland.kommune.no/tjenester/kultur-idrett-og-fritid/idrett-og-friluftsliv/svommehall/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "1871",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1874",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "1875",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.hamaroy.kommune.no/tjenester/barn-unge-og-familie/svommebasseng"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3101",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.halden.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/idrettsanlegg/remmen-svommehall/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3103",
+      "status": "in review",
+      "sources": [
+        "https://hotelriviera.no/en/day-spa"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3105",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.sarpsborg.com/kultur-og-fritid/sarpsborg-svommehall/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3107",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.fredrikstad.kommune.no/tjenester/idrett-aktivitet-og-friluftsliv/svoemmehaller/gaustadbadet-svoemmehall/",
+        "https://www.fredrikstad.kommune.no/kongstenbadet"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3110",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3112",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3114",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3116",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3118",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.io.kommune.no/tjenester/kultur-idrett-og-fritid/kultur-og-fritidsaktiviteter/svommehaller-og-bad/folkebadet-pa-knapstad/",
+        "https://badelandene.no/badeland/",
+        "https://ostfoldbadet.no/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3120",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3122",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3124",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3201",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.baerum.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/svommehallene/barum-idrettspark-svommehall/",
+        "https://www.baerum.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/svommehallene/nadderudhallen/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3203",
+      "status": "in review",
+      "sources": [
+        "https://www.asker.kommune.no/kultur-idrett-og-fritid/idrett/svommehaller/holmen-svommehall/",
+        "https://svom.no/svommehaller",
+        "https://www.asker.kommune.no/kultur-idrett-og-fritid/idrett/svommehaller/risenga-svommehall/",
+        "https://badelandene.no/badeland/",
+        "https://www.roykenbadet.no/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3205",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.fetsk.no/folkebad/",
+        "https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/folkebadet-pa-frogner---melvold-svommehall/",
+        "https://www.tritonlillestrom.no/folkebad"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3207",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.nordrefollo.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/Krakstad-bad/",
+        "https://www.nordrefollo.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/langhus-bad/",
+        "https://www.nordrefollo.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/Sofiemyr-svommehall/",
+        "https://thewell.no/en/spa/your-spa-visit/prices-and-opening-hours/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3209",
+      "status": "in review",
+      "sources": [
+        "https://badelandene.no/badeland/",
+        "https://www.jessheimbadet.no/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3212",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3214",
+      "status": "in review",
+      "sources": [
+        "https://badelandene.no/badeland/",
+        "https://bolgenbad.no/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3216",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.vestby.kommune.no/tjenester/kultur-og-idrett/svommehall",
+        "https://sonspa.no/en/spa-and-fitness/day-spa"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3218",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3220",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3222",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.lorenskog.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-fritidsaktiviteter/idrett/idrettsanlegg/fjellhamar-arena-svommehall/",
+        "https://www.lorenskog.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-fritidsaktiviteter/idrett/idrettsanlegg/kjenn-folkebad/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3224",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3226",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.aurskog-holand.kommune.no/innhold/kultur-idrett-fritid/folkebad/",
+        "https://romskogspa.no/dagspa/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3228",
+      "status": "in review",
+      "sources": [
+        "https://www.nes.kommune.no/tjenester/kultur-og-aktivitet/nes-svommehall/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3230",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3232",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3234",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3236",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3238",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.nannestad.kommune.no/tjenester/kultur-og-aktivitet/kultur-fritid-og-idrett/svommehallen/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3240",
+      "status": "in review",
+      "sources": [
+        "https://www.eidsvoll.kommune.no/tjenester/Kultur-idrett-og-fritid/raholt-bad/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3242",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3301",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://drammensbadet.no/",
+        "https://drammensbadet.no/eknes-svommehall/",
+        "https://www.oppkokbadstue.no/badstuer/drammen"
+      ],
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "municipalityCode": "3303",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3305",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3310",
+      "status": "in review",
+      "sources": [
+        "https://badelandene.no/badeland/",
+        "https://ringeriksbadet.no/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3312",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.lier.kommune.no/kultur-og-fritid/lierhallen/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3314",
+      "status": "in review",
+      "sources": [
+        "https://ovre-eiker.kommune.no/tjenester/kultur-og-fritid/idrett-og-aktivitet/svommehaller/",
+        "https://svom.no/svommehaller"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3316",
+      "status": "in review",
+      "sources": [
+        "https://badelandene.no/badeland/",
+        "https://furumo-svommehall.no/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3318",
+      "status": "in review",
+      "sources": [
+        "https://www.norefjellskiogspa.no/apningstider/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3320",
+      "status": "in review",
+      "sources": [
+        "https://flaa.kommune.no/meny/kultur-og-fritid/svommehall/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3322",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3324",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://gol.kommune.no/meny/kultur-fritid-og-aktivitet/offentleg-bading/",
+        "https://pers.no/tropicana-badeland/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3326",
+      "status": "in review",
+      "sources": [
+        "https://fyrinorway.com/pool-club/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3328",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3330",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3332",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3334",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3336",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3338",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3401",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.kongsvinger.kommune.no/kultur-idrett-fritid/kongsbadet-svommehall/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3403",
+      "status": "in review",
+      "sources": [
+        "https://badelandene.no/badeland/",
+        "https://www.ankerskogen.no/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3405",
+      "status": "in review",
+      "sources": [
+        "https://badelandene.no/badeland/",
+        "https://jorekstad.no/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3407",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3411",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.ringsaker.kommune.no/tjenester/kultur-natur-og-fritid/idrett-og-friluftsliv/svommebasseng/mjosbadet-i-brumunddal"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3412",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3413",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3414",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3415",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.sor-odal.kommune.no/kultur-idrett-fritid/idrett-og-aktivitetstilbud/svommehallen/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3416",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3417",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3418",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.asnes.kommune.no/tjenester/kultur-idrett-og-fritid/asnes-svommehall/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3419",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3420",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.elverum.kommune.no/vare-tjenester/kultur-idrett-og-fritid/svommehallen/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3421",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3422",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3423",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3424",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3425",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3426",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3427",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.tynset.kommune.no/tjenester/kultur-fritid-og-turistinformasjon/idrett-og-mosjon/svommehallen/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3428",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3429",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3430",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3431",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3432",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3433",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3434",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3435",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3436",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3437",
+      "status": "in review",
+      "sources": [
+        "https://www.sel.kommune.no/tjenester/kultur-og-fritid/svommehaller/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3438",
+      "status": "in review",
+      "sources": [
+        "https://badelandene.no/badeland/",
+        "https://fronbadeland.no/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3439",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3440",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3441",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3442",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3443",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.totenbadet.no/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3446",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3447",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3448",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3449",
+      "status": "in review",
+      "sources": [
+        "https://www.sor-aurdal.kommune.no/tjenester/kultur-idrett-og-fritid/sor-aurdal-folkebad-svommehallen/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3450",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3451",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3452",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3453",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.bhss.no/utleie/offentlig-bading"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3454",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3901",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.ssn.no/trening/vestfold/studentidrettssenteret-i-vestfold",
+        "https://www.horten.kommune.no/kultur-idrett-og-fritid/idrett-og-friluftsliv/horten-svommehall/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3903",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.holmestrandif.no/svomming/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3905",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.tonsberg.kommune.no/tjenester/kultur-idrett-og-fritid/svommehall/tonsberg-svommehall/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3907",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "3909",
+      "status": "in review",
+      "sources": [
+        "https://farrisbad.no/en/day-packages",
+        "https://svom.no/svommehaller",
+        "https://www.larvik.kommune.no/kultur-idrett-og-frivillighet/idrettsanlegg-og-svoemmehaller/farrishallen/",
+        "https://www.larvik.kommune.no/kultur-idrett-og-frivillighet/idrettsanlegg-og-svoemmehaller/gratis-svoemmetilbud-paa-brunla-og-hedrum/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "3911",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4001",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.porsgrunn.kommune.no/kultur-idrett-fritid-og-frivillighet/idrett/svoemmehall/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "4003",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://skienfritidspark.no/aktiviteter/haller-og-utleie/kommunale-haller",
+        "https://skienfritidspark.no/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "4005",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4010",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4012",
+      "status": "in review",
+      "sources": [
+        "https://badeparken.no/",
+        "https://badeparken.no/badeparken"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "4014",
+      "status": "in review",
+      "sources": [
+        "https://www.krageroresort.no/en/spa-2/",
+        "https://www.kragero.kommune.no/tjenester/kultur-idrett-og-fritid/idrett-og-friluftsliv/idrett/apningstider-svommehallen/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "4016",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4018",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4020",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.sommarland.no/",
+        "https://www.gullbring.no/bad"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "4022",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4024",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4026",
+      "status": "in review",
+      "sources": [
+        "https://rjukanbadet.no/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "4028",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4030",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4032",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.fyresdal.kommune.no/tenester/kultur-idrett-og-fritid/symjehall"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "4034",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4036",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4201",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4202",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.grimstad.kommune.no/tjenester/kultur-idrett-og-fritid/svommehall/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "4203",
+      "status": "in review",
+      "sources": [
+        "https://www.arendal.kommune.no/tjenester/kultur-og-fritid/idrettsanlegg/svommehaller-og-basseng/stinta-svommehall/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "4204",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://aquarama.no/badeland",
+        "https://www.dyreparken.no/badelandet/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "4205",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4206",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4207",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.flekkefjord.kommune.no/tjenester/kultur-idrett-og-fritid/idrett-og-friluftsliv/idrettsanlegg/svommehall/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "4211",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4212",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4213",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4214",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.froland.kommune.no/frolandia/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "4215",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4216",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4217",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4218",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4219",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4220",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4221",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4222",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://hovden.com/hovden-fjellbad"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "4223",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.vennesla.kommune.no/kulturhuset/tjenester/svommehall-og-idrettsanlegg/svommehall/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "4224",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4225",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://sorlandsbadet.no/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "4226",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4227",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://kvinabadet.no/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "4228",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4601",
+      "status": "in review",
+      "sources": [
+        "https://adoarena.no/",
+        "https://badelandene.no/badeland/",
+        "https://nordnessjobad.no/",
+        "https://svom.no/svommehaller",
+        "https://vestkantenopplevelser.no/badeland",
+        "https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",
+        "https://www.scandichotels.com/en/hotels/hotel-norge-by-scandic/the-pool-spa"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "4602",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4611",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4612",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4613",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4614",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://stord.kulturhus.no/symjehallen"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "4615",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4616",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4617",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.kvinnherad.kommune.no/tenester/kultur-og-fritid/symjehallar-og-offentleg-bading/symjehallar"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "4618",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4619",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4620",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4621",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4622",
+      "status": "in review",
+      "sources": [
+        "https://badelandene.no/badeland/",
+        "https://www.hardangerbadet.no/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "4623",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4624",
+      "status": "in review",
+      "sources": [
+        "https://www.osbadet.no/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "4625",
+      "status": "in review",
+      "sources": [
+        "https://www.austevollbadet.no/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "4626",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.oygarden.kommune.no/tjenester/kultur-idrett-og-fritid/fritid/offentleg-bading/",
+        "https://www.oygarden.kommune.no/tjenester/helse-omsorg-og-velferd/fysio-og-ergoterapi/terapibasseng/terapibasseng-straume/",
+        "https://www.bvsk.no/publikumssvomming/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "4627",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4628",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4629",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4630",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4631",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4632",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4633",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4634",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4635",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4636",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4637",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4638",
+      "status": "in review",
+      "sources": [
+        "https://www.hoyanger.kommune.no/hoyangerbadet/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "4639",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4640",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4641",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4642",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4643",
+      "status": "in review",
+      "sources": [
+        "https://www.ardal.kommune.no/tenester/kultur-idrett-og-fritid/idrett/idrett-og-fritid/idrettsanlegg/basseng/ardalshallen/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "4644",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.lustrabadet.no/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "4645",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4646",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4647",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://fordehuset.no/symjehallen"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "4648",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4649",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.stad.kommune.no/tenester/kultur-idrett-og-fritid/svommehall/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "4650",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "4651",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.strynkulturhus.no/informasjon/om-symjehallen"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "5001",
+      "status": "in review",
+      "sources": [
+        "https://britannia.no/en/spa/spa",
+        "https://svom.no/svommehaller",
+        "https://www.trondheim.kommune.no/tema/kultur-og-fritid/lokaler/husebybadet/",
+        "https://www.pirbadet.no/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "5006",
+      "status": "in review",
+      "sources": [
+        "https://badelandene.no/badeland/",
+        "https://dampsaga-bad.no/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "5007",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://namsos.kommune.no/oasen-namsos/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "5014",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5020",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5021",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5022",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5025",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5026",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5027",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5028",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.melhus.kommune.no/tjenester/kultur-og-fritidsaktiviteter/haller-og-samfunnshus/svommehaller/gimse-svommehall"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "5029",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5031",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5032",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5033",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5034",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5035",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5036",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5037",
+      "status": "in review",
+      "sources": [
+        "https://www.levangerarena.no/aktiviteter/svomming-bading/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "5038",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5041",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5042",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5043",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5044",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5045",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5046",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5047",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5049",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5052",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5053",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5054",
+      "status": "in review",
+      "sources": [
+        "https://www.indrefosen.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "5055",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5056",
+      "status": "in review",
+      "sources": [
+        "https://www.hitrahallen.com/svommehall/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "5057",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.orland.no/idrett-og-aktiviteter/svomming"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "5058",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5059",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.orklandbadet.no/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "5060",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/naroysund-arena-kolvereid-svommehall/",
+        "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/rorvik-svommehall/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "5061",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5501",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.tromsobadet.no/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "5503",
+      "status": "in review",
+      "sources": [
+        "https://badelandene.no/badeland/",
+        "https://grottebadet.no/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "5510",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5512",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5514",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5516",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5518",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5520",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.bardu.kommune.no/barduhallen.533378.no.html"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "5522",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5524",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.polarbadet.no/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "5526",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5528",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5530",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5532",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5534",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5536",
+      "status": "in review",
+      "sources": [
+        "https://www.lyngen.kommune.no/tjenester/kultur-og-fritid/svommehaller"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "5538",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5540",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5542",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5544",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5546",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5601",
+      "status": "in review",
+      "sources": [
+        "https://badelandene.no/badeland/",
+        "https://www.nordlysbadet.no/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "5603",
+      "status": "in review",
+      "sources": [
+        "https://hammerfest.kommune.no/tjenester/kultur-fritid-friluftsliv/kff/svommehaller/",
+        "https://hammerfest.kommune.no/tjenester/kultur-fritid-friluftsliv/kff/svommehaller/isbjornhallen-svommebasseng/",
+        "https://hammerfest.kommune.no/ung/fritidstilbud/liste-a-a/svommehaller/breidablikk-svommebasseng/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "5605",
+      "status": "in review",
+      "sources": [
+        "https://sor-varanger.kommune.no/tjenester/kommunale-foretak/barentshallene-kf/anlegg-og-haller/barentsbadet/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "5607",
+      "status": "in review",
+      "sources": [
+        "https://vadsoby.com/sporsmal-og-svar/svommehall/"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "5610",
+      "status": "in review",
+      "sources": [
+        "https://www.karasjok.kommune.no/aktuelt/folkebadet-er-stengt-til-hosten-2027.12799.aspx"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "5612",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5614",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5616",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5618",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5620",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5622",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5624",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5626",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5628",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5630",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5632",
+      "status": "in review",
+      "sources": []
+    },
+    {
+      "municipalityCode": "5634",
+      "status": "in review",
+      "sources": [
+        "https://svom.no/svommehaller",
+        "https://www.vardo.kommune.no/tjenester/kultur-idrett-og-fritid/idrettsanlegg/svommehall"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "municipalityCode": "5636",
+      "status": "in review",
+      "sources": []
+    }
+  ]
+}
