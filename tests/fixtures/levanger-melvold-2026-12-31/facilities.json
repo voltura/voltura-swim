@@ -1,0 +1,638 @@
+[
+  {
+    "id": "no-melvold-svommehall",
+    "name": "Melvold svømmehall",
+    "municipality": "Lillestrøm",
+    "municipalityCode": "3205",
+    "operator": "Lillestrøm kommune",
+    "directory": "https://svom.no/svommehaller",
+    "sections": [
+      {
+        "id": "no-melvold-svommehall",
+        "name": "Melvold svømmehall",
+        "website": "https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/folkebadet-pa-frogner---melvold-svommehall/",
+        "environment": "indoor",
+        "address": "Trondheimsveien 376, 2016 Frogner",
+        "location": [
+          60.026014,
+          11.104634
+        ],
+        "hours": [
+          {
+            "source": {
+              "url": "https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/folkebadet-pa-frogner---melvold-svommehall/",
+              "checkedAt": "2026-12-14T12:46:12.299Z"
+            },
+            "validFrom": "2026-12-11",
+            "validTo": "2027-01-31",
+            "label": "Folkebad",
+            "kind": "swim",
+            "week": [
+              [
+                {
+                  "start": 1080,
+                  "end": 1230
+                }
+              ],
+              null,
+              null,
+              null,
+              [
+                {
+                  "start": 1080,
+                  "end": 1230
+                }
+              ],
+              null,
+              null
+            ],
+            "notes": [],
+            "facilityOnly": true
+          },
+          {
+            "source": {
+              "url": "https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/folkebadet-pa-frogner---melvold-svommehall/",
+              "checkedAt": "2026-12-14T12:46:12.299Z"
+            },
+            "validFrom": "2026-12-11",
+            "validTo": "2027-01-31",
+            "label": "Siste innslipp er ikke oppgitt",
+            "kind": "entry",
+            "week": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "notes": [
+              "Billettsalget stenger kl. 20.00. Det er ikke oppgitt som siste innslipp."
+            ]
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "from": "2026-12-21",
+            "to": "2027-01-01",
+            "label": "Folkebad",
+            "kind": "swim",
+            "intervals": []
+          }
+        ],
+        "notices": [],
+        "pools": [
+          {
+            "name": "Svømmebasseng",
+            "kind": "lap",
+            "length": 25
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/folkebadet-pa-frogner---melvold-svommehall/",
+              "checkedAt": "2026-12-11T15:46:36.177Z"
+            }
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": true,
+            "source": {
+              "url": "https://tryggivann.no/kursinfo.aspx?kursid=214391",
+              "checkedAt": "2026-12-30T07:13:41.100Z"
+            },
+            "validTo": "2027-05-11"
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/folkebadet-pa-frogner---melvold-svommehall/",
+            "checkedAt": "2026-12-14T12:46:12.299Z"
+          },
+          "facts": {
+            "url": "https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/folkebadet-pa-frogner---melvold-svommehall/",
+            "checkedAt": "2026-12-07T16:28:21.617Z"
+          },
+          "directory": {
+            "url": "https://svom.no/svommehall/melvold-svommehall",
+            "checkedAt": "2026-12-07T16:28:21.617Z"
+          },
+          "hoursSupplement": {
+            "url": "https://www.lillestrom.kommune.no/skole-og-utdanning/ferie-og-fridager-i-skolen/skoleruta-for-lillestromskolen/",
+            "checkedAt": "2026-12-14T12:46:12.299Z"
+          },
+          "visit": {
+            "url": "https://www.lillestrom.kommune.no/contentassets/a0f9de2ea18c4c1bb94a16961763c07f/tiltaksplan---svommeanlegg-i-lillestrom-kommune-2025---2041.pdf#page=7",
+            "checkedAt": "2026-12-12T11:53:44.501Z"
+          },
+          "poolMeasurements": {
+            "url": "https://www.lillestrom.kommune.no/contentassets/a0f9de2ea18c4c1bb94a16961763c07f/tiltaksplan---svommeanlegg-i-lillestrom-kommune-2025---2041.pdf#page=7",
+            "checkedAt": "2026-12-12T11:53:44.501Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Folkebadet drives av Kjerres Venner i kommunens svømmehall. Barneaktiviteter prioriteres kl. 18.00–19.00, trimsvømming og voksne kl. 19.30–20.30.",
+            "Billetter 50 kr; barn sammen med voksne betaler halv pris. Salget stenger kl. 20.00; siste innslipp er ikke oppgitt.",
+            "Badstua er tilgjengelig for kvinner og menn annenhver gang; operatøren oppgir ingen datert fordeling.",
+            "Bassenget måler 25 × 10,5 m og har en dybde på 1,1–1,8 m."
+          ],
+          "links": [
+            {
+              "title": "Se åpningstider og adgang",
+              "url": "https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/folkebadet-pa-frogner---melvold-svommehall/"
+            },
+            {
+              "title": "Kommunens bassengoversikt, side 7 (PDF)",
+              "url": "https://www.lillestrom.kommune.no/contentassets/a0f9de2ea18c4c1bb94a16961763c07f/tiltaksplan---svommeanlegg-i-lillestrom-kommune-2025---2041.pdf#page=7"
+            },
+            {
+              "title": "Lillestrøm kommune: gjeldende skolerute",
+              "url": "https://www.lillestrom.kommune.no/skole-og-utdanning/ferie-og-fridager-i-skolen/skoleruta-for-lillestromskolen/"
+            }
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://obygg.no/wp-content/uploads/2019/06/relative_widen_8e4af7fc349e35d47cd7769a24e89d99-705x404.jpg",
+            "source": "https://obygg.no/portfolio-item/melvold-svommehall-frogner/",
+            "publisher": "obygg.no",
+            "caption": "Exteriör",
+            "cover": true
+          },
+          {
+            "url": "https://obygg.no/wp-content/uploads/2019/06/4762e17b1c-705x527.jpg",
+            "source": "https://obygg.no/portfolio-item/melvold-svommehall-frogner/",
+            "publisher": "obygg.no",
+            "caption": "Simbassäng",
+            "cover": false
+          }
+        ],
+        "admission": [
+          {
+            "url": "https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/folkebadet-pa-frogner---melvold-svommehall/",
+            "checkedAt": "2026-12-31T02:15:13.706Z",
+            "title": "Priser og billetter",
+            "scope": "Melvold · folkebad",
+            "prices": [
+              "Ordinær billett 50 kr · barn i følge med voksne betaler halv pris"
+            ],
+            "terms": [
+              "Billettsalget stenger kl. 20."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "no-tronderhallen",
+    "name": "Trønderhallen",
+    "municipality": "Levanger - Levangke",
+    "municipalityCode": "5037",
+    "operator": "Levanger Arena",
+    "directory": "https://www.levangerarena.no/aktiviteter/svomming-bading/",
+    "sections": [
+      {
+        "id": "no-tronderhallen",
+        "name": "Trønderhallen",
+        "website": "https://www.levangerarena.no/aktiviteter/svomming-bading/",
+        "environment": "indoor",
+        "address": "Høgskolevegen 5, 7600 Levanger",
+        "location": [
+          63.7535936,
+          11.30829
+        ],
+        "hours": [
+          {
+            "kind": "swim",
+            "label": "Publikumsbad – publisert program",
+            "facilityOnly": true,
+            "week": [
+              [
+                {
+                  "start": 780,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 390,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 540,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 780,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 390,
+                  "end": 540
+                },
+                {
+                  "start": 780,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 540,
+                  "end": 960
+                }
+              ],
+              [
+                {
+                  "start": 540,
+                  "end": 960
+                }
+              ]
+            ],
+            "validFrom": "2026-12-11",
+            "validTo": "2027-01-04",
+            "notes": [],
+            "source": {
+              "url": "https://www.levangerarena.no/aapningstider/",
+              "checkedAt": "2026-12-18T13:46:43.561Z"
+            }
+          },
+          {
+            "kind": "entry",
+            "label": "Siste innslipp ikke bekreftet",
+            "week": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "validFrom": "2026-12-11",
+            "validTo": "2027-01-04",
+            "notes": [],
+            "source": {
+              "url": "https://www.levangerarena.no/aapningstider/",
+              "checkedAt": "2026-12-18T13:46:43.561Z"
+            }
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "kind": "swim",
+            "label": "Publikumsbad – publisert program",
+            "from": "2026-12-16",
+            "to": "2026-12-16",
+            "intervals": [
+              {
+                "start": 720,
+                "end": 1200
+              }
+            ]
+          },
+          {
+            "kind": "entry",
+            "label": "Siste innslipp ikke bekreftet",
+            "from": "2026-12-16",
+            "to": "2026-12-16",
+            "unconfirmed": true
+          },
+          {
+            "kind": "swim",
+            "label": "Publikumsbad – publisert program",
+            "from": "2026-12-21",
+            "to": "2026-12-21",
+            "intervals": [
+              {
+                "start": 540,
+                "end": 1200
+              }
+            ]
+          },
+          {
+            "kind": "entry",
+            "label": "Siste innslipp ikke bekreftet",
+            "from": "2026-12-21",
+            "to": "2026-12-21",
+            "unconfirmed": true
+          },
+          {
+            "kind": "swim",
+            "label": "Publikumsbad – publisert program",
+            "from": "2026-12-22",
+            "to": "2026-12-22",
+            "intervals": [
+              {
+                "start": 390,
+                "end": 1200
+              }
+            ]
+          },
+          {
+            "kind": "entry",
+            "label": "Siste innslipp ikke bekreftet",
+            "from": "2026-12-22",
+            "to": "2026-12-22",
+            "unconfirmed": true
+          },
+          {
+            "kind": "swim",
+            "label": "Publikumsbad – publisert program",
+            "from": "2026-12-23",
+            "to": "2026-12-23",
+            "intervals": [
+              {
+                "start": 540,
+                "end": 1080
+              }
+            ]
+          },
+          {
+            "kind": "entry",
+            "label": "Siste innslipp ikke bekreftet",
+            "from": "2026-12-23",
+            "to": "2026-12-23",
+            "unconfirmed": true
+          },
+          {
+            "kind": "swim",
+            "label": "Publikumsbad – publisert program",
+            "from": "2026-12-24",
+            "to": "2026-12-26",
+            "intervals": []
+          },
+          {
+            "kind": "entry",
+            "label": "Siste innslipp ikke bekreftet",
+            "from": "2026-12-24",
+            "to": "2026-12-26",
+            "intervals": []
+          },
+          {
+            "kind": "swim",
+            "label": "Publikumsbad – publisert program",
+            "from": "2026-12-27",
+            "to": "2026-12-30",
+            "intervals": [
+              {
+                "start": 540,
+                "end": 960
+              }
+            ]
+          },
+          {
+            "kind": "entry",
+            "label": "Siste innslipp ikke bekreftet",
+            "from": "2026-12-27",
+            "to": "2026-12-30",
+            "unconfirmed": true
+          },
+          {
+            "kind": "swim",
+            "label": "Publikumsbad – publisert program",
+            "from": "2026-12-31",
+            "to": "2027-01-01",
+            "intervals": []
+          },
+          {
+            "kind": "entry",
+            "label": "Siste innslipp ikke bekreftet",
+            "from": "2026-12-31",
+            "to": "2027-01-01",
+            "intervals": []
+          },
+          {
+            "kind": "swim",
+            "label": "Publikumsbad – publisert program",
+            "from": "2027-01-02",
+            "to": "2027-01-03",
+            "intervals": [
+              {
+                "start": 540,
+                "end": 960
+              }
+            ]
+          },
+          {
+            "kind": "entry",
+            "label": "Siste innslipp ikke bekreftet",
+            "from": "2027-01-02",
+            "to": "2027-01-03",
+            "unconfirmed": true
+          },
+          {
+            "kind": "swim",
+            "label": "Publikumsbad – publisert program",
+            "from": "2027-01-04",
+            "to": "2027-01-04",
+            "intervals": [
+              {
+                "start": 540,
+                "end": 1200
+              }
+            ]
+          },
+          {
+            "kind": "entry",
+            "label": "Siste innslipp ikke bekreftet",
+            "from": "2027-01-04",
+            "to": "2027-01-04",
+            "unconfirmed": true
+          }
+        ],
+        "notices": [],
+        "pools": [
+          {
+            "name": "Lengdebasseng",
+            "kind": "lap",
+            "length": 25,
+            "temperature": 28,
+            "temperatureSource": {
+              "url": "https://www.levangerarena.no/aktiviteter/svomming-bading/",
+              "checkedAt": "2026-12-12T11:35:43.166Z"
+            }
+          },
+          {
+            "name": "Opplæringsbasseng med strandsone",
+            "kind": "teaching",
+            "length": 12.5,
+            "temperature": 34,
+            "temperatureSource": {
+              "url": "https://www.levangerarena.no/aktiviteter/svomming-bading/",
+              "checkedAt": "2026-12-12T11:35:43.166Z"
+            }
+          },
+          {
+            "name": "Stupebasseng",
+            "kind": "diving",
+            "temperature": 28,
+            "temperatureSource": {
+              "url": "https://www.levangerarena.no/aktiviteter/svomming-bading/",
+              "checkedAt": "2026-12-12T11:35:43.166Z"
+            }
+          },
+          {
+            "name": "Boblebad",
+            "kind": "leisure",
+            "temperature": 33,
+            "temperatureSource": {
+              "url": "https://www.levangerarena.no/aktiviteter/svomming-bading/",
+              "checkedAt": "2026-12-12T11:35:43.166Z"
+            }
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://www.levangerarena.no/aktiviteter/svomming-bading/",
+              "checkedAt": "2026-12-11T11:15:19.587Z"
+            }
+          },
+          "hotTub": {
+            "available": true,
+            "source": {
+              "url": "https://www.levangerarena.no/aktiviteter/svomming-bading/",
+              "checkedAt": "2026-12-11T11:15:19.587Z"
+            }
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": true,
+            "source": {
+              "url": "https://www.levangerarena.no/aktiviteter/svomming-bading/",
+              "checkedAt": "2026-12-11T11:15:19.587Z"
+            }
+          },
+          "divingTower": {
+            "available": true,
+            "source": {
+              "url": "https://www.levangerarena.no/aktiviteter/svomming-bading/",
+              "checkedAt": "2026-12-07T18:34:10.479Z"
+            }
+          },
+          "accessible": {
+            "available": true,
+            "source": {
+              "url": "https://www.levangerarena.no/aktiviteter/svomming-bading/",
+              "checkedAt": "2026-12-11T11:15:19.587Z"
+            }
+          },
+          "babysim": {
+            "available": true,
+            "source": {
+              "url": "https://www.levangerarena.no/aktiviteter/svomming-bading/",
+              "checkedAt": "2026-12-12T13:41:24.069Z"
+            }
+          },
+          "cafe": {
+            "available": true,
+            "source": {
+              "url": "https://www.levangerarena.no/kafe/",
+              "checkedAt": "2026-12-12T13:41:24.069Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://www.levangerarena.no/aapningstider/",
+            "checkedAt": "2026-12-18T13:46:43.561Z"
+          },
+          "facts": {
+            "url": "https://www.levangerarena.no/aktiviteter/svomming-bading/",
+            "checkedAt": "2026-12-07T16:28:21.617Z"
+          },
+          "directory": {
+            "url": "https://svom.no/svommehall/tronderhallen",
+            "checkedAt": "2026-12-07T16:28:21.617Z"
+          },
+          "visit": {
+            "url": "https://www.levangerarena.no/aktiviteter/svomming-bading/",
+            "checkedAt": "2026-12-11T11:15:19.587Z"
+          },
+          "poolMeasurements": {
+            "url": "https://www.levangerarena.no/aktiviteter/svomming-bading/",
+            "checkedAt": "2026-12-12T11:35:43.166Z"
+          },
+          "contact": {
+            "url": "https://www.levangerarena.no/aktiviteter/svomming-bading/",
+            "checkedAt": "2026-12-30T04:22:07.966Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Tidene gjelder svømmehallen, ikke klatring eller resepsjon. Siste innslipp og tid for oppstigning er ikke bekreftet av operatøren.",
+            "Lengdebasseng 25 × 15,5 m, 28 °C, dybde 1,20–1,80 m. Opplæringsbasseng med strandsone 12,5 × 15,5 m, 34 °C, dybde 0–1,60 m. Stupebasseng 12 × 12,5 m, 28 °C og 4 m dypt; brett 1 m og plattformer 3 og 5 m.",
+            "32 m vannsklie med bremsebasseng, Wibit-barnesklie og hinderløype i lengdebassenget i helger og ferier. Dette er ikke en garanti om ledige baner. Boblebad 33 °C, plass til seks.",
+            "Badstue i både herre- og damegarderoben. Operatøren oppgir HC-garderober og personheiser, men angir ikke heis ned i et bestemt basseng.",
+            "Kafé og badebutikk. Hydrohex-gruppetimer må bestilles på forhånd; dette er ikke et krav for ordinært svømmebesøk.",
+            "Publiserte enkeltpriser: 170 kr fra 18 år, 105 kr for 3–17 år, 60 kr for barn under 3 år med badebleie inkludert. Familie (inntil to voksne og tre barn) 425 kr. Se operatørens prisliste."
+          ],
+          "links": [
+            {
+              "title": "Se åpningstider og adgang",
+              "url": "https://www.levangerarena.no/aktiviteter/svomming-bading/"
+            },
+            {
+              "title": "Trønderhallen: billettpriser",
+              "url": "https://www.levangerarena.no/priser/"
+            }
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://image.bygg.no/2470394.webp?imageId=2470394&width=2116&height=1024&format=webp",
+            "source": "https://byggeprosjekter.bygg.no/2011-bildekarusell-prosjekter/tronderhallen/2470362",
+            "publisher": "byggeprosjekter.bygg.no",
+            "caption": "Simbassäng",
+            "cover": true
+          }
+        ],
+        "admission": [
+          {
+            "url": "https://www.levangerarena.no/priser/",
+            "checkedAt": "2026-12-30T01:16:32.589Z",
+            "title": "Priser og billetter",
+            "scope": "Alle dager · enkeltbillett",
+            "prices": [
+              "Voksen fra 18 år 170 kr · barn 3–17 år 105 kr · under 3 år med badebleie 60 kr",
+              "Familie med inntil to voksne og tre barn 425 kr"
+            ],
+            "terms": []
+          }
+        ],
+        "contact": {
+          "source": "https://www.levangerarena.no/aktiviteter/svomming-bading/",
+          "phone": "74 05 33 00",
+          "phoneSource": "https://www.levangerarena.no/aktiviteter/svomming-bading/",
+          "email": "post@levangerarena.no",
+          "emailSource": "https://www.levangerarena.no/aktiviteter/svomming-bading/"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,45 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync as read } from "node:fs";
+import {isCatalogue} from "../src/catalogue-schema.mjs";
+import {applyTrondelagHours,applyTrondelagFacts,trondelagParts,trondelagVenue} from "../scripts/norwegian-trondelag-visit.mjs";
+import {collectLillestrom,lillestromVenue,lillestromSources} from "../scripts/norwegian-lillestrom-folkebad.mjs";
+import facilities from "./fixtures/levanger-melvold-2026-12-31/facilities.json" with {type:"json"};
+const fixture=key=>read(new URL("./fixtures/levanger-melvold-2026-12-31/"+key+".html",import.meta.url),"utf8");
+const now="2026-12-31T04:03:00Z",later="2027-01-05T04:00:00Z";
+const venue=id=>structuredClone(facilities.find(f=>f.id===id));
+const valid=f=>isCatalogue({version:1,generatedAt:now,directories:[],facilities:[f]});
+test("Levanger rechecks ordinary January swimming and applies its already-fetched current public tariff",()=>{
+  const f=venue("no-tronderhallen"),s=f.sections[0],pages={t:fixture("t"),tp:fixture("tp"),tf:fixture("tf")},old=structuredClone(s);
+  assert.equal(trondelagVenue("no",f,s),"t");
+  assert.deepEqual(trondelagParts("t","hours","2027-01-31"),["t"]);
+  assert.deepEqual(trondelagParts("t","hours","2027-02-01"),[]);
+  assert.equal(applyTrondelagHours("t",pages,s,now),true);
+  assert.equal(s.hours[0].validTo,"2027-01-31");assert.equal(s.hours[0].validFrom,"2026-12-31");
+  assert.deepEqual(s.hours[0].week,old.hours[0].week);assert.deepEqual(s.hours[1].week,Array(7).fill(null));
+  assert.deepEqual(s.exceptions.find(e=>e.kind==="swim"&&e.from==="2027-01-04").intervals,[{start:540,end:1200}]);
+  assert.equal(applyTrondelagFacts("t",pages,s,now),true);
+  assert.match(s.admission[0].prices[0],/180 kr/);assert.match(s.admission[0].prices[1],/440 kr/);assert.equal(s.admission[0].checkedAt,now);
+  assert.equal(valid(f),true);
+  const same=structuredClone(s);
+  assert.equal(applyTrondelagFacts("t",pages,s,"2026-12-31T04:33:00Z"),false);assert.deepEqual(s,same);
+  assert.throws(()=>applyTrondelagHours("t",{t:pages.t.replace("06:30 – 09:00","06:30 – 08:00")},s,later),/edition changed/u);
+  const other=venue("no-tronderhallen").sections[0];other.admission=[{...other.admission[0],url:"https://another.example/prices"}];
+  applyTrondelagFacts("t",pages,other,now);assert.equal(other.admission[0].url,"https://another.example/prices");
+});
+test("Melvold recertifies current municipal pool and school calendar without inferring the ticket cutoff",async()=>{
+  const f=venue("no-melvold-svommehall"),s=f.sections[0],old=structuredClone(s),pages={m:fixture("m"),school:fixture("school")};
+  const fetcher=overrides=>async url=>{
+    const key=Object.keys(pages).find(k=>lillestromSources[k]===url);
+    assert.ok(key);return new Response(overrides?.[key]??pages[key],{headers:{"content-type":"text/html"}});
+  };
+  assert.equal(lillestromVenue("no",f,s),"m");
+  assert.equal(await collectLillestrom("m",s,now,fetcher()),true);
+  assert.equal(s.sources.hours.checkedAt,now);assert.equal(s.sources.hoursSupplement.checkedAt,now);
+  assert.deepEqual(s.hours[0].week,old.hours[0].week);assert.deepEqual(s.hours[1].week,Array(7).fill(null));
+  assert.deepEqual(s.exceptions,old.exceptions);
+  assert.equal(valid(f),true);
+  const unchanged=structuredClone(s);
+  await assert.rejects(collectLillestrom("m",s,later,fetcher({school:pages.school.replace("fredag 1. januar 2027","fredag 8. januar 2027")})),/changed/u);
+  assert.deepEqual(s,unchanged);
+});

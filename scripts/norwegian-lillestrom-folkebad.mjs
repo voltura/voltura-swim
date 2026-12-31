@@ -59,8 +59,13 @@ const dalenRecheck = {
   dm:"e04d8c59ca8e162f742540f284422875e0c17d5543439c40e400205b72468b19",
 };
 const dalenWinter = (key,stamp) => key === "d" && Date.parse(stamp) >= Date.parse("2026-12-30T14:11:00Z");
-function inspected(key,body,renewed) {
-  if(lillestromEvidence(body)!==(renewed ? dalenRecheck : reviewed)[key]) throw fail("reviewed visible page changed: "+key);
+const melvoldRecheck={
+  m:"2536f2a083a08444ec5f8c560933b6b815f3bd69ccd567a2d68e9b94a2be58b8",
+  school:"20a234d245f054fe647d257846c65a161bd51d26d7a1f47c637ba82a6a601e01",
+};
+const melvoldWinter=(key,stamp)=>key==="m"&&Date.parse(stamp)>=Date.parse("2026-12-31");
+function inspected(key,body,proof) {
+  if(lillestromEvidence(body)!==proof[key]) throw fail("reviewed visible page changed: "+key);
 }
 function exactDelegation(key,body,operator) {
   const $=load(body);
@@ -196,7 +201,7 @@ export async function collectLillestrom(key,section,checkedAt,fetchImpl) {
       }
       return response;
     }});
-    inspected(part,page,dalenWinter(key,checkedAt));
+    inspected(part,page,dalenWinter(key,checkedAt)?dalenRecheck:melvoldWinter(key,checkedAt)?melvoldRecheck:reviewed);
     if(part==="dm"||part==="sm")exactDelegation(part,page,src[key]);
   }
   const result=lillestromProgramme(key,checkedAt);

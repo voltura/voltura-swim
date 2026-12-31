@@ -1,6 +1,8 @@
 import { createHash } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
 import { load } from "cheerio";
+import { reviewedArticleFingerprint } from "./nordic-review-article-source.mjs";
+import { nordicTicketReviews, recordNordicTicket } from "./nordic-reviewed-tickets.mjs";
 
 const d="https://dampsaga-bad.no/";
 const l="https://www.levangerarena.no/";
@@ -88,12 +90,22 @@ const proof={
 };
 const hoursKeys={d:["d"],t:["t"],g:["g","gs"]};
 const factKeys={d:["d","dp","dn"],t:["tp","tf"],g:["g"]};
-export function trondelagAccepts(key,html) {
-  return typeof html==="string" && sha(trondelagEvidence(html,key))===proof[key];
+// Levanger removed the expired 16 December special row. The remaining
+// holiday programme and the ordinary seven-day swim table are unchanged.
+const levangerFrom="2026-12-31",levangerThrough="2027-01-31";
+const levangerProof={
+  t:"b7ca494b9ef6a388891ef7f73ed98d2c0055d304512a4599ba9f82257ae98c96",
+  tf:"5a1ebbe9133dfb14265a7056ff65cf12d3f4c8c1d01643d85f1c5aab8c284143",
+};
+const currentLevanger=(id,stamp)=>id==="t" && Date.parse(stamp)>=Date.parse(levangerFrom);
+const dateRange=(id,stamp)=>currentLevanger(id,stamp)?[levangerFrom,levangerThrough]:dates[id];
+export function trondelagAccepts(key,html,checkedAt) {
+  const expected=levangerProof[key]&&Date.parse(checkedAt)>=Date.parse(levangerFrom)?levangerProof[key]:proof[key];
+  return typeof html==="string" && sha(trondelagEvidence(html,key))===expected;
 }
-export const trondelagParts = (id,kind,today) => kind==="hours" ? (today<=dates[id][1]?hoursKeys[id]:[]) : factKeys[id];
-function check(pages,keys) {
-  for(const key of keys) if(!trondelagAccepts(key,pages[key])) throw Error("reviewed visible edition changed: "+key);
+export const trondelagParts = (id,kind,today) => kind==="hours" ? (today<=dateRange(id,today)[1]?hoursKeys[id]:[]) : factKeys[id];
+function check(pages,keys,checkedAt) {
+  for(const key of keys) if(!trondelagAccepts(key,pages[key],checkedAt)) throw Error("reviewed visible edition changed: "+key);
 }
 function range(start,end,note) {return note?{start,end,note}:{start,end};}
 const weekT=[
@@ -136,11 +148,12 @@ function canWrite(source,previous) {
     !(Date.parse(previous?.checkedAt ?? "")>=Date.parse(source.checkedAt));
 }
 export function trondelagProgramme(id,source) {
-  const [validFrom,validTo]=dates[id];
+  const [validFrom,validTo]=dateRange(id,source.checkedAt);
+  const exceptions=currentLevanger(id,source.checkedAt)?holiday[id].filter(([,to])=>to>=validFrom):holiday[id];
   return {hours:[
     {kind:"swim",label:labels[0],facilityOnly:true,week:{d:weekD,t:weekT,g:weekG}[id],validFrom,validTo,notes:[],source},
     {kind:"entry",label:labels[1],week:blank(),validFrom,validTo,notes:[],source},
-  ],exceptions:holiday[id].flatMap(([from,to,start,end])=>[
+  ],exceptions:exceptions.flatMap(([from,to,start,end])=>[
     {kind:"swim",label:labels[0],from,to,intervals:start===undefined?[]:[range(start,end)]},
     {kind:"entry",label:labels[1],from,to,...(start===undefined?{intervals:[]}:{unconfirmed:true})},
   ])};
@@ -148,9 +161,9 @@ export function trondelagProgramme(id,source) {
 export function applyTrondelagHours(id,pages,section,checkedAt) {
   const source={url:trondelagSources[id],checkedAt};
   const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(new Date(checkedAt));
-  const [validFrom,validTo]=dates[id];
+  const [validFrom,validTo]=dateRange(id,checkedAt);
   if(today<"2026-12-11"||today>validTo) return false;
-  check(pages,hoursKeys[id]);
+  check(pages,hoursKeys[id],checkedAt);
   const previous = section.sources?.hours;
   if (!canWrite(source,previous)) return false;
   const owned = section.exceptions.filter(rule=>labels.includes(rule.label));
@@ -203,9 +216,21 @@ const provenAmenities={
   t:{sauna:"tp",hotTub:"tp",accessible:"tp",classes:"tp",divingTower:"tp"}, g:{sauna:"g"},
 };
 export function applyTrondelagFacts(id,pages,section,checkedAt) {
-  check(pages,factKeys[id]);
+  check(pages,factKeys[id],checkedAt);
   const source={url:trondelagSources[id==="t"?"tp":id],checkedAt};
   let changed=false;
+  // This route already fetches the actual price document for its paired
+  // visitor review. Reuse that verified evidence rather than waiting for
+  // the separate daily ticket slot or making another HTTP request.
+  if (currentLevanger(id,checkedAt)) {
+    const [review]=nordicTicketReviews.get(section.id)??[];
+    const current=section.admission?.[0];
+    const freshSame=current && review && isDeepStrictEqual(current,{...review.offer,url:review.url,checkedAt:current.checkedAt}) &&
+      Date.parse(checkedAt)-Date.parse(current.checkedAt)<12*60*60*1000;
+    if (review?.url===trondelagSources.tf && !freshSame &&
+        reviewedArticleFingerprint(pages.tf,review.url).digest===review.digest &&
+        recordNordicTicket(section,review,{url:review.url,checkedAt},true)) changed=true;
+  }
   if (canWrite(source,section.sources?.visit)) {
     const notes=[...new Set([...(section.visit?.notes ?? []),...rooms[id],...visitorNotes[id]])];
     const links=new Map((section.visit?.links ?? []).map(link=>[link.url,link]));
