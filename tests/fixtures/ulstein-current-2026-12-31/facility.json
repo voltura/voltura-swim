@@ -1,0 +1,232 @@
+{
+  "id": "no-ulsteinbadet",
+  "name": "Ulsteinbadet",
+  "municipality": "Ulstein",
+  "municipalityCode": "1516",
+  "operator": "Ulstein kommune",
+  "directory": "https://www.ulsteinarena.no/ulsteinbadet",
+  "sections": [
+    {
+      "id": "no-ulsteinbadet",
+      "name": "Ulsteinbadet",
+      "website": "https://www.ulsteinarena.no/ulsteinbadet",
+      "environment": "indoor",
+      "address": "Vikemyra 2, 6065 Ulsteinvik",
+      "location": [
+        62.343731,
+        5.849001
+      ],
+      "hours": [
+        {
+          "kind": "swim",
+          "label": "Publikumsbading",
+          "facilityOnly": true,
+          "week": [
+            [
+              {
+                "start": 810,
+                "end": 1260
+              }
+            ],
+            [
+              {
+                "start": 900,
+                "end": 1260
+              }
+            ],
+            [
+              {
+                "start": 900,
+                "end": 1260
+              }
+            ],
+            [
+              {
+                "start": 900,
+                "end": 1260
+              }
+            ],
+            [
+              {
+                "start": 900,
+                "end": 1260
+              }
+            ],
+            [
+              {
+                "start": 660,
+                "end": 1020
+              }
+            ],
+            [
+              {
+                "start": 660,
+                "end": 1020
+              }
+            ]
+          ],
+          "validFrom": "2026-12-11",
+          "validTo": "2027-01-03",
+          "notes": [],
+          "source": {
+            "url": "https://www.ulsteinarena.no/ulsteinbadet",
+            "checkedAt": "2026-12-18T15:47:00.805Z"
+          }
+        }
+      ],
+      "exceptions": [
+        {
+          "kind": "swim",
+          "from": "2026-12-21",
+          "to": "2026-12-23",
+          "intervals": [
+            {
+              "start": 660,
+              "end": 1020
+            }
+          ]
+        },
+        {
+          "kind": "swim",
+          "from": "2026-12-24",
+          "to": "2026-12-25",
+          "intervals": []
+        },
+        {
+          "kind": "swim",
+          "from": "2026-12-26",
+          "to": "2026-12-30",
+          "intervals": [
+            {
+              "start": 660,
+              "end": 1020
+            }
+          ]
+        },
+        {
+          "kind": "swim",
+          "from": "2026-12-31",
+          "to": "2027-01-01",
+          "intervals": []
+        },
+        {
+          "kind": "swim",
+          "from": "2027-01-02",
+          "to": "2027-01-03",
+          "intervals": [
+            {
+              "start": 660,
+              "end": 1020
+            }
+          ]
+        }
+      ],
+      "holidays": [],
+      "notices": [],
+      "pools": [
+        {
+          "name": "25 m basseng",
+          "length": 25,
+          "kind": "lap"
+        }
+      ],
+      "amenities": {
+        "sauna": {
+          "available": true,
+          "source": {
+            "url": "https://www.ulsteinarena.no/ulsteinbadet",
+            "checkedAt": "2026-12-07T19:37:28.047Z"
+          }
+        },
+        "hotTub": {
+          "available": true,
+          "source": {
+            "url": "https://www.ulsteinarena.no/ulsteinbadet",
+            "checkedAt": "2026-12-07T19:37:28.047Z"
+          }
+        },
+        "gym": {
+          "available": null
+        },
+        "classes": {
+          "available": true,
+          "source": {
+            "url": "https://www.tryggivann.no/kursinfo.aspx?kursid=214012",
+            "checkedAt": "2026-12-30T20:45:37.118Z"
+          },
+          "validTo": "2027-05-06"
+        },
+        "divingTower": {
+          "available": true,
+          "source": {
+            "url": "https://www.ulsteinarena.no/ulsteinbadet",
+            "checkedAt": "2026-12-07T19:37:28.047Z"
+          }
+        },
+        "accessible": {
+          "available": true,
+          "source": {
+            "url": "https://www.ulsteinarena.no/ulsteinbadet",
+            "checkedAt": "2026-12-07T19:37:28.047Z"
+          }
+        },
+        "cafe": {
+          "available": true,
+          "source": {
+            "url": "https://www.ulsteinarena.no/ulsteinbadet",
+            "checkedAt": "2026-12-07T19:37:28.047Z"
+          }
+        }
+      },
+      "sources": {
+        "facts": {
+          "url": "https://www.ulsteinarena.no/ulsteinbadet",
+          "checkedAt": "2026-12-07T19:37:28.047Z"
+        },
+        "hours": {
+          "url": "https://www.ulsteinarena.no/ulsteinbadet",
+          "checkedAt": "2026-12-18T15:47:00.805Z"
+        },
+        "poolMeasurements": {
+          "url": "https://www.ulsteinarena.no/ulsteinbadet",
+          "checkedAt": "2026-12-07T19:37:28.047Z"
+        },
+        "hoursSupplement": {
+          "url": "https://www.ulsteinarena.no/ordinaere-opningstider-ulsteinbadet",
+          "checkedAt": "2026-12-18T15:47:00.805Z"
+        },
+        "contact": {
+          "url": "https://www.ulsteinarena.no/ulsteinbadet",
+          "checkedAt": "2026-12-30T04:22:08.217Z"
+        }
+      },
+      "booking": [],
+      "schedules": [],
+      "visit": {
+        "notes": [
+          "Opningstidene gjeld konkurransebassenget. Terapibadet har eigne tider. Sjå arenaen for utvida skuleferietider."
+        ],
+        "links": [
+          {
+            "title": "Åpningstider og adgang",
+            "url": "https://www.ulsteinarena.no/ulsteinbadet"
+          }
+        ]
+      },
+      "photos": [
+        {
+          "url": "https://images.squarespace-cdn.com/content/v1/661e27a1d7dce8234ab01a89/b43eba96-ff88-40d2-898d-377a784b525f/Ulsteinbadet%C2%A9Fotograf-Cecilie-Hatl%C3%B8y-%284%29-web.jpg",
+          "source": "https://www.ulsteinarena.no/ulsteinbadet",
+          "publisher": "Cecilie Hatløy / Ulsteinbadet",
+          "caption": "Simbassäng",
+          "cover": true
+        }
+      ],
+      "contact": {
+        "source": "https://www.ulsteinarena.no/ulsteinbadet",
+        "phone": "70 01 77 00",
+        "phoneSource": "https://www.ulsteinarena.no/ulsteinbadet"
+      }
+    }
+  ]
+}

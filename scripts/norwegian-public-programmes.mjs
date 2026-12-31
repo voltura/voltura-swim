@@ -1,4 +1,5 @@
 import { load } from "cheerio";
+import { isDeepStrictEqual as same } from "node:util";
 import { reviewedArticleFingerprint } from "./nordic-review-article-source.mjs";
 import { pool, closure } from "./norwegian-municipal-article.mjs";
 import { rjukanUrl, rjukanShell } from "./norwegian-browser-source.mjs";
@@ -151,7 +152,7 @@ const badeparken = pool("no-badeparken-i-langesund","https://badeparken.no/badep
     exceptions:[open("2026-12-21","2026-12-27",660,1140),open("2026-12-28","2027-01-03",660,1200)]};
 });
 
-const ulstein = pool("no-ulsteinbadet","https://www.ulsteinarena.no/ulsteinbadet",holidayEnd,(_,verify,html,extra)=>{
+const ulsteinLegacy = pool("no-ulsteinbadet","https://www.ulsteinarena.no/ulsteinbadet",holidayEnd,(_,verify,html,extra)=>{
   check(visible(html,"Ulsteinbadet — Ulstein Arena",verify),verify,[
     "Ulsteinbadet JULA 2026 (21.12-03.01) MÅNDAG-SØNDAG * 11.00-17.00 › Ope for alle *Julaftan, 1. juledag, nyttårsaftan og 1. nyttårsdag held vi stengt."
   ]);
@@ -165,10 +166,55 @@ const ulstein = pool("no-ulsteinbadet","https://www.ulsteinarena.no/ulsteinbadet
     "HELG OG HELGEDAGAR 11.00-17.00 › Ope for alle",
     "Ulsteinbadet held stengt julaftan, 1. juledag, nyttårsaftan, 1. nyttårsdag og 17. mai.",
   ]);
+  return ulsteinProgramme();
+}, "https://www.ulsteinarena.no/ordinaere-opningstider-ulsteinbadet");
+function ulsteinProgramme() {
   return {week:[slot(810,1260),...Array.from({length:4},()=>slot(900,1260)),slot(660,1020),slot(660,1020)],
     exceptions:[open("2026-12-21","2026-12-23",660,1020),closure("2026-12-24","2026-12-25"),
       open("2026-12-26","2026-12-30",660,1020),closure("2026-12-31","2027-01-01"),open("2027-01-02","2027-01-03",660,1020)]};
-}, "https://www.ulsteinarena.no/ordinaere-opningstider-ulsteinbadet");
+}
+const ulsteinThrough = "2027-01-31";
+function ulsteinEdition(source, current) {
+  const { week,exceptions } = ulsteinProgramme();
+  // These are facility-level public times. Do not imply that every pool or
+  // lane is available for the full interval, or invent an admission cutoff.
+  const notes = current ? [
+    "Ordinære tider: Terapibadet opnar måndag kl. 16.15, torsdag kl. 19.30 og fredag kl. 16.00. Tysdag og onsdag er begge basseng opne frå kl. 15.00.",
+    "Måndag kl. 16.30–19.00, onsdag kl. 16.00–18.00 og torsdag kl. 16.00–19.00 er 1–2 symjebaner tilgjengelege for besøkande under klubbtrening. Sjå operatøren sine merknader om stupetårnet."
+  ] : [];
+  return {hours:[{kind:"swim",label:"Publikumsbading",facilityOnly:true,week,validFrom:"2026-12-11",
+    validTo:current?ulsteinThrough:holidayEnd,notes,source}],exceptions,hoursSupplement:{...source,url:ulsteinLegacy.extraUrl}};
+}
+const ulstein = {...ulsteinLegacy,through:ulsteinThrough,
+  matches(facility,section) {
+    const id=ulsteinLegacy.id, page=ulsteinLegacy.url(id), source=section.sources?.hours;
+    if(facility.id!==id||facility.name!=="Ulsteinbadet"||facility.operator!=="Ulstein kommune"||
+      facility.municipalityCode!=="1516"||facility.sections.length!==1||section.id!==id||
+      section.name!=="Ulsteinbadet"||section.website!==page||section.address!=="Vikemyra 2, 6065 Ulsteinvik"||
+      section.environment!=="indoor"||section.reservationOnly||section.memberSwimming||section.nonPublicAccess||
+      facility.upcoming||section.closure||section.holidays?.length||section.sources?.specialHours||source?.url!==page)
+      return false;
+    if(source.checkedAt===""&&!section.hours.length&&!section.exceptions.length&&!section.sources.hoursSupplement)return true;
+    return Number.isFinite(Date.parse(source.checkedAt))&&[false,true].some(current=>{
+      const expected=ulsteinEdition(source,current);
+      return same(section.hours,expected.hours)&&same(section.exceptions,expected.exceptions)&&same(section.sources.hoursSupplement,expected.hoursSupplement);
+    });
+  },
+  parse(html,source,id,extra) {
+    const checked=new Date(source?.checkedAt??"");
+    const day=Number.isFinite(+checked)?kongstenDay.format(checked):"";
+    if(day<"2026-12-31")return ulsteinLegacy.parse(html,source,id,extra);
+    const page=ulsteinLegacy.url(id), supplement=ulsteinLegacy.extraUrl;
+    if(!page||source.url!==page||day>ulsteinThrough)throw Error("Ulsteinbadet current timetable edition needs review");
+    const primary=reviewedArticleFingerprint(html,page), ordinary=reviewedArticleFingerprint(extra,supplement);
+    if(primary.canonical!==page||ordinary.canonical!==supplement||
+      primary.digest!=="920d9faee9d5ef8f6891189bbc990fbf4b370ed9193b5caa6d98a45d452f1bee"||
+      ordinary.digest!=="21b56eda3c5ed21e504ba07e3e73749a9db02858ed492f428630ec5c79cf055f"||
+      [html,extra].some(article=>load(article)("[role=alert],meta[http-equiv=refresh i]").length))
+      throw Error("Ulsteinbadet current timetable edition or operating notices need review");
+    return ulsteinEdition(source,true);
+  }
+};
 
 const rjukan = pool("no-rjukanbadet",rjukanUrl,holidayEnd,(_,verify,html)=>{
   const $ = load(html);
