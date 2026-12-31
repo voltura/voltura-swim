@@ -59,6 +59,9 @@
 // pool page's 22:00. Same handling: the pool page wins, the conflict is
 // flagged here for Lenovo confirmation.
 //
+// A municipal 17 December 2026 bulletin supplies the complete named holiday
+// intervals for both pools; the older per-pool summaries below remain the
+// ordinary-hours evidence.
 // Validation status: raw-HTML validated 2026-12-09 (curl fetch).
 // The "Frídagar 2026" <ul> is nested inside the <h4> immediately
 // after its heading (not a sibling <ul>), one holiday row
@@ -69,6 +72,9 @@
 // still outstanding before relying on the wired venues in production.
 
 import { load } from "cheerio";
+import { fetchNordicSource } from "./nordic-source-resilience.mjs";
+import { matchesNordicReviewPin } from "./nordic-review-destination.mjs";
+import { isVisibleIcelandEvidence } from "./iceland-operating-notices.mjs";
 import {
   checkEdition, CHRISTMAS_DATES, EDITION_END, EDITION_START,
   elementLines, findHeadings, holidayName, interval, normalized,
@@ -268,15 +274,80 @@ function parseStokkseyri(html, source) {
   return { hours: swimAndEntry(week, "Vetraropnun", source), exceptions: [...exceptions, ...entryExceptions] };
 }
 
-export function parseArborgPool(html, source, slug) {
-  checkEdition(source);
-  if (!isArborgPool(slug)) throw new Error("Unknown Árborg pool: " + slug);
-  return slug === "sundholl-selfoss" ? parseSelfoss(html, source) : parseStokkseyri(html, source);
+export const arborgHolidayUrl = "https://www.arborg.is/vekjum-athygli-a/opnunartimi-sundlauganna-yfir-jol-og-aramot";
+const holidayTitle = "Opnunartími sundlauganna um jól og áramót";
+const reviewedPools = {
+  "sundholl-selfoss": {
+    heading: "Sundhöll Selfoss", website: arborgSelfossUrl,
+    pin: ["Sundhöll Selfoss", "", "8200", "Sundhöll Selfoss", "Tryggvagötu 15, 800 Selfossi", "mixed", false],
+  },
+  "sundlaug-stokkseyrar": {
+    heading: "Sundlaung Stokkseyri",
+    website: "https://www.arborg.is/ibuar/fristund-og-sundlaugar/sundlaugar/sundlaug-stokkseyrar",
+    pin: ["Sundlaugin Stokkseyri", "", "8200", "Sundlaugin Stokkseyri", "Stjörnusteinum 1a, 825 Stokkseyri", "outdoor", false],
+  },
+};
+const articleDates = [
+  ["2026-12-23", /^23\.\s*des\.\s+miðvikudagur, Þorláksmessa/iu],
+  ["2026-12-24", /^24\.\s*des\.\s+fimmtudagur, aðfangadagur/iu],
+  ["2026-12-25", /^25\.\s*des\.\s+föstudagur, jóladagur/iu],
+  ["2026-12-26", /^26\.\s*des\.\s+laugardagur, annar í jólum/iu],
+  ["2026-12-31", /^31\.\s*des\.\s+fimmtudagur, gamlársdagur/iu],
+  ["2027-01-01", /^1\.\s*jan 2027, föstudagur, nýársdagur/iu],
+];
+
+function parseHolidayArticle(html, slug, source) {
+  const $ = load(html);
+  const title = $("h1").filter((_, e) => normalized($(e).text()) === holidayTitle);
+  const heading = $("p").filter((_, e) => normalized($(e).text()) === reviewedPools[slug].heading);
+  if ($('link[rel="canonical"]').attr("href") !== arborgHolidayUrl ||
+      title.length !== 1 || heading.length !== 1 || title.parent()[0] !== heading.parent()[0] ||
+      !isVisibleIcelandEvidence($, title[0]) || !isVisibleIcelandEvidence($, heading[0])) {
+    throw new Error("Wrong Árborg holiday article or pool");
+  }
+  const specialHours = { url: arborgHolidayUrl, checkedAt: source.checkedAt };
+  let row = heading;
+  return articleDates.flatMap(([day, prefix]) => {
+    row = row.next("p");
+    const text = normalized(row.text());
+    if (row.length !== 1 || !isVisibleIcelandEvidence($, row[0]) || !prefix.test(text)) {
+      throw new Error("Missing Árborg holiday decision: " + slug + " " + day);
+    }
+    const value = text.replace(prefix, "").trim().replace(/^-\s*/u, "").replace(/^kl\.\s*/iu, "");
+    const intervals = /^lokað\s*\/\s*closed$/iu.test(value) ? [] : [interval(value)];
+    const entries = intervals.map(({ start, end }) => {
+      if (end - ENTRY_OFFSET_MIN <= start) throw new Error("Invalid Árborg holiday entry window");
+      return { start, end: end - ENTRY_OFFSET_MIN };
+    });
+    return [
+      { from: day, to: day, kind: "swim", intervals, source: specialHours },
+      { from: day, to: day, kind: "entry", intervals: entries, source: specialHours },
+    ];
+  });
 }
 
-// Descriptors for refreshNordicVenues() (see nordic-source-resilience.mjs).
+async function holidaySource({ fetchImpl, source }) {
+  const today = checkEdition(source);
+  if (today < "2026-12-17" || today > "2027-01-01") return undefined;
+  return fetchNordicSource(arborgHolidayUrl, { fetchImpl });
+}
+
+export function parseArborgPool(html, source, slug, holiday) {
+  const today = checkEdition(source);
+  if (!isArborgPool(slug)) throw new Error("Unknown Árborg pool: " + slug);
+  const regular = slug === "sundholl-selfoss" ? parseSelfoss(html, source) : parseStokkseyri(html, source);
+  if (today >= "2026-12-17" && today <= "2027-01-01" && !holiday) throw new Error("Missing Árborg holiday article");
+  if (holiday) return { ...regular, exceptions: parseHolidayArticle(holiday, slug, source),
+    specialHours: { url: arborgHolidayUrl, checkedAt: source.checkedAt } };
+  return { ...regular, ...(today > "2027-01-01" && { preserveExistingExceptions: true }) };
+}
+
+// One shared bulletin download covers both venues.
 export function arborgVenuesForRefresh() {
   return Object.entries(arborgPools).map(([slug, { url }]) => ({
-    slug, url, parse: (html, source, id) => parseArborgPool(html, source, id),
+    slug, url, extraUrl: arborgHolidayUrl, extra: holidaySource,
+    destination: (facility, section) => facility.sections.length === 1 &&
+      matchesNordicReviewPin(facility, section, reviewedPools[slug].pin) && section.website === reviewedPools[slug].website,
+    parse: (html, source, id, extra) => parseArborgPool(html, source, id, extra),
   }));
 }

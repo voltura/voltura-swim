@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { parseArborgPool, arborgVenuesForRefresh } from "../scripts/arborg-pool-hours.mjs";
+import { parseArborgPool, arborgVenuesForRefresh, arborgHolidayUrl } from "../scripts/arborg-pool-hours.mjs";
 
 const source = { url: "https://www.arborg.is/ibuar/fristund-og-sundlaugar/sundlaugar/sundholl-selfoss", checkedAt: "2026-12-08T10:00:00Z" };
 
@@ -111,4 +111,46 @@ test("Árborg: throws when the entry rule is missing and on the overview-page va
 
 test("Árborg: refresh descriptors cover 2 pools", () => {
   assert.equal(arborgVenuesForRefresh().length, 2);
+});
+
+const festiveSource = { ...source, checkedAt: "2026-12-31T00:00:00Z" };
+const article = `<html><head><link rel="canonical" href="${arborgHolidayUrl}"></head><body><main>
+<h1>Opnunartími sundlauganna um jól og áramót</h1>
+<p><strong>Sundhöll Selfoss</strong></p>
+<p>23. des. miðvikudagur, Þorláksmessa - kl. 06:30 – 18:00</p>
+<p>24.des. fimmtudagur, aðfangadagur - kl. 06:30 – 11:30</p>
+<p>25.des. föstudagur, jóladagur - lokað / closed</p>
+<p>26.des. laugardagur, annar í jólum - lokað / closed</p>
+<p>31.des. fimmtudagur, gamlársdagur - kl.06:30 – 11:30</p>
+<p>1. jan 2027, föstudagur, nýársdagur - lokað / closed</p>
+<p><strong>Sundlaung Stokkseyri</strong></p>
+<p>23. des. miðvikudagur, Þorláksmessa 16:30 – 20:00</p>
+<p>24.des. fimmtudagur, aðfangadagur lokað / closed</p>
+<p>25.des. föstudagur, jóladagur lokað / closed</p>
+<p>26.des. laugardagur, annar í jólum lokað / closed</p>
+<p>31.des. Fimmtudagur, gamlársdagur lokað / closed</p>
+<p>1. jan 2027, föstudagur, nýársdagur lokað / closed</p>
+</main></body></html>`;
+test("Árborg Christmas bulletin resolves actual New Year entry and swim windows independently", () => {
+  const self = parseArborgPool(selfossPage, festiveSource, "sundholl-selfoss", article);
+  const stokk = parseArborgPool(stokkseyriPage, festiveSource, "sundlaug-stokkseyrar", article);
+  const get = (result, date, kind) => result.exceptions.find(e => e.from === date && e.kind === kind);
+  assert.deepEqual(get(self, "2026-12-31", "swim").intervals, I(390, 690));
+  assert.deepEqual(get(self, "2026-12-31", "entry").intervals, I(390, 675));
+  assert.deepEqual(get(stokk, "2026-12-31", "swim").intervals, []);
+  assert.deepEqual(get(stokk, "2026-12-23", "entry").intervals, I(990, 1185));
+  for (const result of [self, stokk]) {
+    assert.equal(result.exceptions.length, 12);
+    assert.deepEqual(get(result, "2027-01-01", "swim").intervals, []);
+    assert.deepEqual(get(result, "2027-01-01", "entry").intervals, []);
+    assert.equal(result.specialHours.url, arborgHolidayUrl);
+    assert.ok(result.exceptions.every(e => e.source.url === arborgHolidayUrl && !e.unconfirmed));
+  }
+});
+test("Árborg rejects partial, hidden or wrong-year holiday data; preserves verified history after holidays", () => {
+  assert.throws(() => parseArborgPool(selfossPage, festiveSource, "sundholl-selfoss"), /Missing Árborg holiday article/);
+  for (const invalid of [article.replace("1. jan 2027", "1. jan 2026"), article.replace("<p>31.des. fimmtudagur", "<p hidden>31.des. fimmtudagur"), article.replace(arborgHolidayUrl, "https://example.com")]) {
+    assert.throws(() => parseArborgPool(selfossPage, festiveSource, "sundholl-selfoss", invalid));
+  }
+  assert.equal(parseArborgPool(selfossPage, { ...festiveSource, checkedAt: "2027-01-02T00:00:00Z" }, "sundholl-selfoss").preserveExistingExceptions, true);
 });
