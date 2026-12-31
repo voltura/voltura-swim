@@ -74,3 +74,25 @@ test("Nordlysbadet proves tower access rules and five basin temperatures indepen
   assert.equal(s.amenities.divingTower.source.checkedAt,t);
   assert.equal(s.pools[3].temperatureSource.checkedAt,t);
 });
+
+test("Lágafellslaug co-located gym is separate from the swim ticket and Varmárlaug",()=>{
+  const f=current("is","is-lagafellslaug"),s=f.sections[0],before=structuredClone(s);
+  const t="2026-12-31T01:17:00Z",url="https://mos.is/mannlif/ithrottir-og-utivist/ithrottamidstodvar/";
+  const p=nordicReviewedArticles("is",f,t,true).find(p=>p.url===url);
+  assert.ok(p);
+  applyNordicVisitorReview("is",f,s,{facility:structuredClone(f),section:before},t);
+  assert.deepEqual(s.amenities.gym,{available:true,source:{url,checkedAt:"2026-12-31T01:16:00.000Z"}});
+  assert.deepEqual(s.admission,before.admission);
+  assert.deepEqual(s.hours,before.hours);
+  assert.ok(s.visit.links.some(l=>l.url===url&&l.title.includes("sérstakur rekstraraðili")));
+  const sibling=current("is","is-varmarlaug"),other=sibling.sections[0],old=structuredClone(other);
+  applyNordicVisitorReview("is",sibling,other,{facility:structuredClone(sibling),section:old},t);
+  assert.deepEqual(other.amenities.gym,old.amenities.gym);
+  assert.equal(nordicReviewedArticles("is",sibling,t,true).some(p=>p.url===url),false);
+  const h=fixture("mos-sport-centres-2026-12-31");
+  applyNordicReviewedArticle(p,s,h,t);
+  assert.equal(s.amenities.gym.source.checkedAt,t);
+  const retained=structuredClone(s);
+  assert.throws(()=>applyNordicReviewedArticle(p,s,h.replace("Wor\u00adld Class","Annað fyrirtæki"),t));
+  assert.deepEqual(s,retained);
+});
