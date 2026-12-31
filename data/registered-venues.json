@@ -56772,13 +56772,13 @@
       {
         "url": "https://www.uppsala.se/kultur-idrott-fritid/boka/prislista/",
         "title": "Kommunens pris för privat hyra",
-        "selector": "main h4:contains('Almunge simhall')",
+        "selector": "main:has(p:contains('Priserna är utan moms, om inget annat anges.')) h4:contains('Almunge simhall')",
         "requiredText": "^Almunge simhall$",
         "rules": [
           {
             "selector": "main h4:contains('Almunge simhall') + div + ul + div + ul + div:has(h5:contains('Priskategori 3')):has(p:contains('Gäller för privatpersoner')) + ul li",
             "pattern": "^717 kr/timme$",
-            "text": "Privat hyra av bassängen för privatpersoner kostar 717 kr per timme enligt kommunens taxa."
+            "text": "Privat hyra av bassängen kostar 717 kr per timme exklusive moms enligt kommunens taxa."
           }
         ]
       }

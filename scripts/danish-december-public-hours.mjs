@@ -2,6 +2,8 @@ import { load } from "cheerio";
 import { createHash } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
 import { fetchSourceResponse, readSourceResponse } from "./source-response.mjs";
+import { reviewedArticleFingerprint } from "./nordic-review-article-source.mjs";
+import { matchesNordicReviewPin } from "./nordic-review-destination.mjs";
 
 const validFrom = "2026-12-12";
 const validTo = "2027-01-03";
@@ -148,3 +150,82 @@ export const danishChristmasPools = [
   pool("dk-sauna-house-nordhavn", "Sauna House Nordhavn", "101", nordhavnPage, nordhavnPage,
     "9bf468413e9c478b11b69a4265f979311b845ac9235921136fc53a2579fb16da", nordhavn),
 ];
+
+// The old ordinary timetable URL now returns 404. The operator links a
+// replacement holiday-only page with a responsive image. Preserve old
+// ordinary hours as historical evidence, but do not infer a 4 January reopening.
+const hornsyldId="dk-hornsyld-idraetscenter";
+const hornsyldWebsite="https://www.hicenter.dk/svoemmehal.aspx";
+const hornsyldOldUrl="https://www.hicenter.dk/aabningstider.aspx";
+const hornsyldHolidayUrl="https://www.hicenter.dk/aabningstider-julen.aspx";
+const hornsyldHighPoster="https://www.hicenter.dk/CustomerData/Files/Images/Archive/2-billeder/aabningstider_julen-2026_svoemmehal_a4_6968.jpg";
+const hornsyldPin=["Hornsyld Idrætscenter","","766","Hornsyld Idrætscenter","Nørremarksvej 3, 8783 Hornsyld","indoor",false];
+const hornsyldRechecked=Date.parse("2026-12-31T17:27:10.438Z");
+const historicalEnd="2026-12-18";
+function hornsyldLegacyHours(source,facilityOnly=false) {
+  const {swim,entry}=hornsyld();
+  return [
+    {kind:"swim",label:"Offentlig svømning",week:swim,notes:[],source,validFrom,validTo,...(facilityOnly&&{facilityOnly:true})},
+    {kind:"entry",label:"Sidste indgang ikke bekræftet",week:entry,notes:[],source,validFrom,validTo},
+  ];
+}
+export function hornsyldHolidayProgramme(source, historical=[]) {
+  const range={validFrom:"2026-12-19",validTo};
+  const exceptions=hornsyld().exceptions.map(row=>row.from==="2026-12-31"?{from:row.from,to:row.to,kind:"swim",intervals:[]}:row);
+  return {hours:[...historical,
+    {kind:"swim",label:"Offentlig svømning",facilityOnly:true,week:Array(7).fill(null),notes:[],source,...range},
+    {kind:"entry",label:"Sidste indgang ikke bekræftet",week:Array(7).fill(null),source,...range,
+      notes:["31. december er kun nytårsgus kl. 09.30–12.00 med forhåndstilmelding senest 22. december kl. 12.00; ingen offentlig svømning. Ordinære tider efter 3. januar er ikke bekræftet."]},
+  ],exceptions,hoursSupplement:{url:hornsyldHighPoster,checkedAt:source.checkedAt}};
+}
+function hornsyldHistory(section,now) {
+  const old=section.sources?.hours,supplement=section.sources?.hoursSupplement;
+  if(old?.url===hornsyldWebsite&&old.checkedAt===""&&!supplement&&!section.hours.length&&!section.exceptions.length)return [];
+  if(!old||!Number.isFinite(Date.parse(old.checkedAt))||Date.parse(old.checkedAt)>+now)return;
+  if(old.url===hornsyldOldUrl&&supplement?.url===news&&supplement.checkedAt===old.checkedAt&&
+    isDeepStrictEqual(section.hours,hornsyldLegacyHours(old,section.hours[0]?.facilityOnly===true))&&isDeepStrictEqual(section.exceptions,hornsyld().exceptions))
+    return section.hours.map(group=>({...group,validTo:historicalEnd}));
+  if(old.url===hornsyldHolidayUrl&&supplement?.url===hornsyldHighPoster&&supplement.checkedAt===old.checkedAt){
+    const historical=section.hours.slice(0,-2);
+    if(historical.length!==0&&!(historical.length===2&&historical[0].source?.url===hornsyldOldUrl&&
+      Date.parse(historical[0].source.checkedAt)<=Date.parse(old.checkedAt)&&constHistory(historical)))return;
+    const expected=hornsyldHolidayProgramme(old,historical);
+    if(isDeepStrictEqual(expected.hours,section.hours)&&isDeepStrictEqual(expected.exceptions,section.exceptions))return historical;
+  }
+}
+function constHistory(groups) {
+  return isDeepStrictEqual(groups,hornsyldLegacyHours(groups[0].source,groups[0].facilityOnly===true).map(group=>({...group,validTo:historicalEnd})));
+}
+export function hornsyldHolidayRoute(facility,now) {
+  if(facility.id!==hornsyldId||+now<hornsyldRechecked||localDay.format(now)>validTo)return;
+  const matches=(f,s)=>f.id===hornsyldId&&f.sections.length===1&&f.sections[0]===s&&s.id===hornsyldId&&s.website===hornsyldWebsite&&
+    matchesNordicReviewPin(f,s,hornsyldPin)&&!s.closure&&!s.memberSwimming&&!s.nonPublicAccess&&!s.holidays?.length&&
+    !s.notices?.length&&!s.sources?.specialHours&&hornsyldHistory(s,now)!==undefined;
+  return {id:hornsyldId,url:hornsyldHolidayUrl,through:validTo,matches,async collect({facility,section,source,fetchImpl}) {
+    check(matches(facility,section)&&source.url===hornsyldHolidayUrl&&Date.parse(source.checkedAt)>=hornsyldRechecked,"wrong Hornsyld holiday destination");
+    const read=async url=>{
+      const response=await fetchSourceResponse(url,{signal:AbortSignal.timeout(12000)},(u,o)=>{
+        check(u.href===url,"Hornsyld article redirect");return fetchImpl(u.href,o);
+      });
+      check(response.status===200&&response.url===url&&response.headers.get("content-type")?.startsWith("text/html"),"Hornsyld article unavailable");
+      return readSourceResponse(response,"text");
+    };
+    const [main,page]=await Promise.all([read(hornsyldWebsite),read(hornsyldHolidayUrl)]);
+    const a=reviewedArticleFingerprint(main,hornsyldWebsite),b=reviewedArticleFingerprint(page,hornsyldHolidayUrl);
+    check(a.digest==="bf7335eb0819898b230865c646e1f410fe50e2fe6d7c9aba4e0ee18405c299af"&&
+      b.digest==="3f0345e594607e492d5735d7227f77ac5145c45346724eb03ce932329d07e232","changed Hornsyld holiday or venue article");
+    const $main=load(main),$=load(page),figure=$('span.inner-image[data-alt="aabningstider_julen 2026_svømmehal_a4"]'),
+      mounted=figure.children('span[data-width="1150"]');
+    const hidden="[hidden],[inert],[aria-hidden=true i],template";
+    check($main("a[href]").toArray().some(n=>new URL($main(n).attr("href"),hornsyldWebsite).href===hornsyldHolidayUrl)&&
+      figure.length===1&&mounted.length===1&&new URL(mounted.attr("data-src"),hornsyldHolidayUrl).href===hornsyldHighPoster&&
+      !figure.closest(hidden).length&&![figure,...figure.parents().toArray().map(n=>$(n))].some(n=>/display\s*:\s*none|visibility\s*:\s*hidden/iu.test(n.attr("style")??"")),
+      "official responsive poster not mounted");
+    const response=await fetchSourceResponse(hornsyldHighPoster,{signal:AbortSignal.timeout(12000)},(u,o)=>{
+      check(u.href===hornsyldHighPoster,"poster redirect");return fetchImpl(u.href,o);
+    });
+    check(response.status===200&&response.url===hornsyldHighPoster&&response.headers.get("content-type")?.startsWith("image/jpeg"),"poster unavailable");
+    check(digest(await readSourceResponse(response,"bytes"))==="8e0d03fddded245da54cc3e2921ff96aa2beed2900509a538835bf03307ca754","poster changed");
+    return hornsyldHolidayProgramme(source,hornsyldHistory(section,now));
+  }};
+}

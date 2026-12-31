@@ -338,14 +338,15 @@ const tariffs = [
     ],
   },
   {
-    url: "https://www.ffa.is/en-gb/gjaldskra",
-    checkedAt: "2026-12-30T09:22:17.331Z",
-    digest: "e4682e3862a553255a6d921606271b8820271d5b3e7dd3279afd6b1bf8e0020e",
-    proofs: ["This price list is valid from the 1st of January 2027 until the 31st of December 2027","Swimming Laugafel** 1.000 ISK","The shower fee or swimming pool fee is not included in the facility fee."],
+    url: "https://www.ffa.is/skalar/upplysingar/gjaldskra",
+    checkedAt: "2026-12-31T17:28:00.000Z",
+    digest: "dbd4b84311d7145751aec866ee5e451b4e5d4bb21a13aa5654249caf33b1ffcf",
+    proofs: ["Gjaldskráin tekur gildi 1. janúar 2027 og gildir til 31. desember 2027","Sund Laugafell** 1.000 kr. 1.000 kr.","Sturtugjöld eða sund eru hvorki innifalin í gistingu né aðstöðugjaldi.","Börn yngri en 10 ára greiða ekki aðstöðugjald og ekki í sund í Laugafelli."],
     from: "2027-01-01T00:00:00Z",
     until: "2027-12-31T00:00:00Z",
     previous: {"url":"https://www.ffa.is/en-gb/gjaldskra","checkedAt":"2026-12-11T11:13:40.157Z","title":"Gjaldskrá Ferðafélags Akureyrar 2025–2026","scope":"Sund í Laugafelli 2025–2026","prices":["Sund 1.000 ISK"],"terms":["Skálaaðstaða ber sérstakt þjónustugjald. Núverandi gjaldskrá gildir til 31. desember 2026."]},
-    offer: {"title":"Gjaldskrá Ferðafélags Akureyrar","scope":"Sund í Laugafelli 2027","prices":["Sund 1.000 ISK"],"terms":["Aðgangur að lauginni er ekki innifalinn í þjónustugjaldi skálans."]},
+    previousAlternatives: [{"url":"https://www.ffa.is/en-gb/gjaldskra","checkedAt":"2027-01-01T00:00:00Z","title":"Gjaldskrá Ferðafélags Akureyrar","scope":"Sund í Laugafelli 2027","prices":["Sund 1.000 ISK"],"terms":["Aðgangur að lauginni er ekki innifalinn í þjónustugjaldi skálans."]}],
+    offer: {"title":"Gjaldskrá Ferðafélags Akureyrar","scope":"Sund í Laugafelli 2027","prices":["Sund 1.000 ISK","Börn yngri en 10 ára frítt"],"terms":["Sund er hvorki innifalið í gistingu né þjónustugjaldi skálans. Börn yngri en 10 ára greiða heldur ekki þjónustugjald."]},
     venues: [
       {
         sectionId: "is-laugafell",

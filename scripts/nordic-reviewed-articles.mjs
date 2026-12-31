@@ -1,3 +1,4 @@
+import {framsiktTariffUrls,readFramsiktTariff} from "./norwegian-framsikt-tariff-source.mjs";
 import {norwegianRegistryUrl,readNorwegianRegistry,registeredPoolDigest} from "./norwegian-registered-pools.mjs";
 import {readAlandInventory,readSnackoSaunaTicket} from "./aland-inventory-snacko.mjs";
 import {readRjukanPrice} from "./norwegian-rjukan-price.mjs";
@@ -43,6 +44,7 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     if(rule.snackoComposite===true)page.readDocument=readSnackoSaunaTicket;
     if(rule.url===norwegianRegistryUrl&&rule.registryId)page.readDocument=readNorwegianRegistry;
     if(rule.rjukanPrice===true)page.readDocument=readRjukanPrice;
+    if(rule.framsiktTariff===true&&framsiktTariffUrls.includes(rule.url))page.readDocument=readFramsiktTariff;
     if(rule.capitalDirectory===true)page.readDocument=readCapitalDirectory;
     if(rule.worldClassGym===true)page.readDocument=readWorldClassGym;
     if(rule.compositeFrederiksberg)page.readDocument=readFrederiksbergLayout;

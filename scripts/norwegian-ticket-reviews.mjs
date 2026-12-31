@@ -1,3 +1,4 @@
+import {surnadalTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
 import {sonSpaPriceReview,svettSjoPriceReview} from "./norwegian-son-spa-prices.mjs";
 import {rjukanPriceReview} from "./norwegian-rjukan-price.mjs";
 // Only the named ticket is priced. Keep the published age, access and date conditions.
@@ -1340,6 +1341,7 @@ export const norwegianTicketReviews = [
     sectionId: "no-surnadal-svommehall",
     url: "https://www.surnadal.kommune.no/tenester/kultur-idrett-og-fritid/idrettsaktivitetar-og-anlegg/idrettsanlegg/svommehall/",
     checkedAt: "2026-12-30T04:22:07.641Z",
+    until:"2026-12-31T23:00:00Z",
     proofs: ["Billettprisar. Barn: kr. 40,- Vaksne: kr. 80,- Familie: kr. 210,-"],
     destination: ["Surnadal svømmehall","Surnadal kommune","1566","Surnadal svømmehall","Øyatrøvegen 20, 6650 Surnadal","indoor",false],
     digest: "59aaf69c24498332f5867a41635d727676b71d2c2f532d1046a2c3046ec97083",
@@ -1350,6 +1352,13 @@ export const norwegianTicketReviews = [
       terms: [],
     },
   },
+  {sectionId:"no-surnadal-svommehall",website:"https://www.surnadal.kommune.no/tenester/kultur-idrett-og-fritid/idrettsaktivitetar-og-anlegg/idrettsanlegg/svommehall/",
+    destination:["Surnadal svømmehall","Surnadal kommune","1566","Surnadal svømmehall","Øyatrøvegen 20, 6650 Surnadal","indoor",false],
+    url:surnadalTariffUrl,checkedAt:"2026-12-31T17:32:00Z",from:"2026-12-31T23:00:00Z",until:"2027-12-31T23:00:00Z",
+    framsiktTariff:true,digest:"e24f7d0fb2528dbe56219c0b80390b5a96275988cb1d126da3b3c6a9e1001383",
+    proofs:["Vedteke i kommunestyremøte 17.12.2026 sak 71/26","Sats 2027","Billettprisar i symjehall - barn","Gratis t.o.m 3. klasse","BIllettprisar symjehall - vaksne","Billettprisar symjehall - familie"],
+    previous:{url:"https://www.surnadal.kommune.no/tenester/kultur-idrett-og-fritid/idrettsaktivitetar-og-anlegg/idrettsanlegg/svommehall/",checkedAt:"2026-12-31T11:45:55.767Z",title:"Priser",scope:"Enkeltbillett",prices:["Vaksne 80 kr","Barn 40 kr","Familie 210 kr"],terms:[]},
+    offer:{title:"Kommunal gebyr- og prisliste 2027",scope:"Enkeltbillett · 2027",prices:["Vaksne 85 kr","Barn 45 kr · gratis til og med 3. klasse","Familie 220 kr","Depositum garderobeskap 25 kr"],terms:["Vedteke av kommunestyret 17. desember 2026, sak 71/26. Satsar for 2027."]}},
   {
     sectionId: "no-tananger-svommehall",
     url: "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/tananger-svommehall/",

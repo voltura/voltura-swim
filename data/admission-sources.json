@@ -546,6 +546,22 @@
       "validTo": "2026-12-31"
     }
   ],
+  "almunge-simhall": [
+    {
+      "url": "https://www.uppsala.se/kultur-idrott-fritid/boka/prislista/",
+      "title": "Privat hyra av Almunge simhall (inte allmän badentré)",
+      "selector": "main:has(p:contains('Priserna är utan moms, om inget annat anges.')) div:has(> h4:contains('Almunge simhall') + div + ul + div + ul + div:has(> h5:contains('Priskategori 3')):has(> p:contains('Gäller för privatpersoner, företag och föreningar utanför kommunen.')) + ul)",
+      "heading": "Almunge simhall",
+      "rows": "li",
+      "audienceHeading": "h5",
+      "prices": true,
+      "exactPriceRows": {
+        "Priskategori 3 – 717 kr/timme": "Privat bassänghyra – 717 kr/timme (exkl. moms)"
+      },
+      "priceRows": "^Privat bassänghyra – \\d+ kr/timme [(]exkl[.] moms[)]$",
+      "requiredPriceRows": 1
+    }
+  ],
   "alvdalens-simhall": [
     {
       "url": "https://www.alvdalen.se/uppleva-och-gora/hallar-lokaler-och-idrottsanlaggningar/alvdalens-simhall.html",

@@ -117,6 +117,29 @@ function tornioDecisions($, item, decisions) {
   });
 }
 
+// Imatra's published council minutes link a fixed HTML viewer, with a
+// separate PDF download. Only this audited exact official file is accepted
+// under the server's nonstandard binary MIME. No generic viewer navigation.
+const imatraListing="https://mfiles.imatra.fi/Kokoukset/imatra/48/1457";
+const imatraViewer=imatraListing+"/14522/view/364118";
+const imatraApproval=imatraListing+"/14522/view/365982";
+const imatraFile=imatraListing+"/14522/download/364118";
+const imatraFileProof=item=>item.section==="fi-imatran-uimahalli" &&
+  item.listing===imatraListing && item.url===imatraFile && item.documentViewer===imatraViewer &&
+  item.type==="application/pdf";
+
+function imatraLinks($,item){
+  if(!imatraFileProof(item))throw Error("Unexpected Imatra tariff viewer");
+  const anchor=url=>$("a[href]").filter((_,el)=>new URL(el.attribs.href,imatraListing).href===url);
+  const proof=anchor(imatraApproval), document=anchor(imatraViewer);
+  if(proof.length!==1||document.length!==1||proof.closest("tr").length!==1||
+      proof.closest("tr").get(0)!==document.closest("tr").get(0)||
+      normalize(proof.text())!=="§99 Taksat ja maksut 2027"||
+      normalize(document.text())!=="Maksut ja myyntitulot 1.1.2027") throw Error("Imatra council tariff link changed");
+  proof.append(" SwimImatraDecisionLink ");
+  return "SwimImatraDecisionLink";
+}
+
 // A live document on an old upload URL alone cannot establish that the
 // operator still advertises it. Recheck the visible link on its current
 // price page, including each surrounding condition, as well as the bytes.
@@ -144,6 +167,7 @@ export function finnishTariffArticle(html, item, decisions) {
   }
   if (url === vantaa) markers.push(...showPanel($, url, "Kertamaksu"));
   if (item.publishedLink) campgroundLinks($, item);
+  if (item.documentViewer) markers.push(imatraLinks($,item));
   if (item.decisions) markers.push(...tornioDecisions($, item, decisions));
   else if (item.listing) {
     const base = $("head base[href]");
@@ -152,7 +176,7 @@ export function finnishTariffArticle(html, item, decisions) {
     const links = $("a[href],img[src]").filter((_, node) => {
       const ref = node.name === "img" ? node.attribs.src : node.attribs.href;
       try {
-        if (new URL(ref, location).href === (item.publishedLink ?? item.url)) return true;
+        if (new URL(ref, location).href === (item.publishedLink ?? item.documentViewer ?? item.url)) return true;
         // This reviewed poster is linked via a visible responsive image.
         // Match the exact fallback and full-resolution listed candidate;
         // the normal poster digest below also pins every other alternative.
@@ -206,8 +230,8 @@ async function responseFor(url, accept, fetchImpl) {
 }
 
 export async function readFinnishTicketDocument(item, url, fetchImpl) {
-  if (!item.listing || url !== item.url) throw Error("Unexpected Finnish tariff URL");
-  const listing = await responseFor(item.listing, "text/html", fetchImpl);
+  if (!item.listing || url !== item.url || (item.documentViewer && !imatraFileProof(item))) throw Error("Unexpected Finnish tariff URL");
+  const listing = await responseFor(item.listing, "text/html", item.documentViewer ? imatraExactFetch(fetchImpl,item.listing) : fetchImpl);
   const html = await readSourceResponse(listing, "html");
   if (item.publishedLink) {
     // Check this single published redirect without following it. Download
@@ -227,8 +251,33 @@ export async function readFinnishTicketDocument(item, url, fetchImpl) {
     const response = await responseFor(decision.url, "text/html", fetchImpl);
     decisions.push(await readSourceResponse(response, "html"));
   }
-  const bytes = item.type === "application/pdf"
+  const bytes = item.documentViewer
+    ? await readImatraDownload(item,fetchImpl)
+    : item.type === "application/pdf"
     ? await readNordicVisitorDocument(url, fetchImpl, { label: "Finnish" })
     : await readSourceResponse(await responseFor(url, item.type, fetchImpl), "bytes");
   return { html, bytes, ...(item.decisions && { decisions }) };
+}
+
+function imatraExactFetch(fetchImpl,url){
+  return (target,options)=>{
+    if(String(target)!==url)throw Error("Unexpected Imatra tariff redirect");
+    return fetchImpl(target,options);
+  };
+}
+
+async function readImatraDownload(item,fetchImpl){
+  if(!imatraFileProof(item))throw Error("Unexpected Imatra tariff download");
+  const response=await fetchSourceResponse(imatraFile,{
+    headers:{accept:"application/pdf"},signal:AbortSignal.timeout(16000),
+  },imatraExactFetch(fetchImpl,imatraFile));
+  if(response.status!==200||response.url!==imatraFile||response.headers.has("refresh")||
+      response.headers.get("content-type")!=="application/x-download"||
+      response.headers.get("content-disposition")!=="attachment; filename=Maksut+ja+myyntitulot+1.1.2027.pdf"){
+    await response.body?.cancel();throw Error("Unexpected Imatra tariff PDF representation");
+  }
+  const bytes=await readSourceResponse(response,"bytes");
+  if(bytes.length>2000000||new TextDecoder().decode(bytes.slice(0,5))!=="%PDF-")
+    throw Error("Invalid Imatra tariff PDF");
+  return bytes;
 }

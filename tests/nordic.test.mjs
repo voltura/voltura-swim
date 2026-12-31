@@ -1586,6 +1586,7 @@ test("Finnish wiring registry covers the validated venues", async () => {
   // These venues use a direct supplemental page URL.
   assert.deepEqual(finnishPools.filter(entry => entry.extraUrl).map(entry => entry.id).sort(), [
     "fi-aanekosken-uimahalli-vesivelho",
+    "fi-aisti-sauna-spa",
     "fi-alavuden-uimahalli",
     "fi-apian-sauna-valkeakoski",
     "fi-apparan-rantasauna-hameenlinna",
@@ -1662,6 +1663,7 @@ test("Finnish wiring registry covers the validated venues", async () => {
     "fi-marynummen-talviuintipaikka-salo",
     "fi-maskun-jaakarhut",
     "fi-matinkylan-talviuintipaikka-espoo",
+    "fi-metsakylpyla-lahde-tahko",
     "fi-metsalehdon-sauna-uusikaupunki",
     "fi-munkkiniemen-talviuintipaikka-helsinki",
     "fi-myllysaaren-sauna-lappeenranta",

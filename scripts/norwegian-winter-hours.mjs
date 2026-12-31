@@ -74,7 +74,17 @@ function owns(spec, section, now) {
   if (section.closure || section.sources.hoursSupplement && section.sources.hoursSupplement.url !== spec.extraUrl && !oldSupplement) return false;
   if (expired) return true;
   const next = programme(spec, source);
-  return same(section.hours, next.hours) && same(section.exceptions, next.exceptions);
+  if (same(section.hours, next.hours) && same(section.exceptions, next.exceptions)) return true;
+  // A dated programme may have been collected earlier on its revision day.
+  // Permit only an exact prior owned edition, before the witnessed update,
+  // with the same independently checked supplement. A new manual timetable
+  // or more recent source must never be displaced.
+  if (!spec.latest?.priorCheckedBefore || !(Date.parse(source.checkedAt) < Date.parse(spec.latest.priorCheckedBefore)) ||
+      oslo.format(new Date(source.checkedAt)) !== spec.latest.from || !spec.extraUrl ||
+      section.sources.hoursSupplement?.url !== spec.extraUrl ||
+      section.sources.hoursSupplement.checkedAt !== source.checkedAt) return false;
+  const previous = programme({...spec, latest: undefined}, source);
+  return same(section.hours, previous.hours) && same(section.exceptions, previous.exceptions);
 }
 
 // These municipalities publish timetables inside expandable FAQ panels.
@@ -469,7 +479,7 @@ export const norwegianWinterEditions = [
     proof: "691d77dc740fb07b4790f6e12bd63afe254b27409c29032ed2b127c2c1107152",
     extraUrl: "https://www.sunnmorsbadet.no/opningstider-i-feriar",
     extraProof: "d70c04ae40733c462666ee9f0c8371a486f1533a390c9479f6e205fab3e800db",
-    latest: { from: eve, proof: "71ea474061f88f131874a8f618a55a6fbe040044f036930d723887af18f46042", schedule: revisedSunnmore },
+    latest: { from: eve, priorCheckedBefore:"2026-12-31T12:22:11.413Z", proof: "71ea474061f88f131874a8f618a55a6fbe040044f036930d723887af18f46042", schedule: revisedSunnmore },
     label: "Sunnmørsbadet Fosnavåg", schedule: sunnmore },
   { id: "no-kvinabadet", code: "4227", name: "Kvinabadet",
     website: "https://kvinabadet.no/",

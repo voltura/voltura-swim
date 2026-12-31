@@ -239,6 +239,8 @@ import { tervakoskiReopeningPool } from "./fi-tervakoski-reopening.mjs";
 import { publicSaunaHours } from "./fi-sauna-hours.mjs";
 import { liikuttajat90Pool,liikuttajatSpecs } from "./fi-liikuttajat-90min-hours.mjs";
 import { aurlahdenBookingClock } from "./fi-aurlahden-booking-clock.mjs";
+import { saunatPublicPool,saunatPublicSpecs,furuvikPublicPool } from "./fi-saunat-public-ticket-hours.mjs";
+const withSaunatPublic=route=>{const spec=saunatPublicSpecs.find(s=>s.id===route.id);return spec?saunatPublicPool(spec,route):route;};
 import {pajulahtiCurrentPool} from "./fi-pajulahti-current-hours.mjs";
 import {stGeorgeEventPool} from "./fi-st-george-events.mjs";
 import { winterSaunaHours, nakkilaPool } from "./fi-more-reviewed-sauna-hours.mjs";
@@ -266,20 +268,20 @@ import { supplementedYearEndSpaPools } from "./fi-supplemented-yearend-spa-hours
 
 export const finnishPools = [
   ...[lehtimakiPublicAccess, ahvenistoSeasonClosure, ...outdoorSeasonClosurePools, ...loylykonttiPools, fitpitLanePool(), apparaBookablePool(), ...currentIndoorRenovationPools, ...currentSpaSaunaClosurePools, ...twoRenovationStatusPools, ...seasonalSaunaClosurePools,
-    ...reviewedYearEndSpaPools, ...supplementedYearEndSpaPools, poukamaReopened]
+    ...reviewedYearEndSpaPools.map(withSaunatPublic), ...supplementedYearEndSpaPools, poukamaReopened]
     .map(entry => ({ ...entry, reviewedFrom: "2026-12-31" })),
   ...winterAccessPools,
   ...finnishWinterOperatorHours,
   ...finnishSaunaVisitorHours,
   arcticSaunaHours,
   ...finnishYearEndEditions.filter(row => row.first).map(finnishYearEndPool),
-  olariClosurePool(), jukuparkCurrentPool(), niskalampiCurrentPool(), koivurantaCurrentPool(), falkinkoskiCurrentPool(), maskuSaunaHours, haikkoCurrentPool, kaihuSaunaPool(), ukkohallaSaunaPool(), satamakonttoriCurrentPool(), ...wildernessSaunaPools, ...saloWinterProgrammes, ...newVenueProgrammes, ...vantaaWinterWaterPools, ...espooWinterWaterPools, ...helsinkiWinterWaterPools, stGeorgeEventPool(), pajulahtiCurrentPool(), ...publicSaunaHours.map(route=>{if(route.id==="fi-aurlahden-sauna-lohja")return aurlahdenBookingClock(route);const spec=liikuttajatSpecs.find(s=>s.id===route.id);return spec?liikuttajat90Pool(spec,route):route;}),
+  olariClosurePool(), jukuparkCurrentPool(), niskalampiCurrentPool(), koivurantaCurrentPool(), falkinkoskiCurrentPool(), maskuSaunaHours, haikkoCurrentPool, kaihuSaunaPool(), ukkohallaSaunaPool(), satamakonttoriCurrentPool(), ...wildernessSaunaPools, ...saloWinterProgrammes, ...newVenueProgrammes, ...vantaaWinterWaterPools, ...espooWinterWaterPools, ...helsinkiWinterWaterPools, stGeorgeEventPool(), pajulahtiCurrentPool(), furuvikPublicPool(), ...publicSaunaHours.map(route=>{if(route.id==="fi-aurlahden-sauna-lohja")return aurlahdenBookingClock(route);const spec=liikuttajatSpecs.find(s=>s.id===route.id);return spec?liikuttajat90Pool(spec,route):withSaunatPublic(route);}),
   ...winterSaunaHours,
   nakkilaPool,
   skyPool,
   ...municipalRefreshPools,
   ...municipalWinterPools,
-  ...municipalAdditions, ...publicAdditions, ...spaAdditions, ...puuharyhmaPools, serenaPool,
+  ...municipalAdditions, ...publicAdditions, ...spaAdditions.map(withSaunatPublic), ...puuharyhmaPools, serenaPool,
   jokihelmiPool,
   ...joensuuPools,
   ...westernInteriorPools,
