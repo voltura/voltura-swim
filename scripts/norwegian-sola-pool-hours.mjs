@@ -33,6 +33,26 @@ const adultRule = "Svømmedyktige kan delta i timer for voksne fra fylte 16 år 
 const knownOldNote = "Billetter kjøpes i resepsjonen. Badingen foregår i puljer. På hverdager er to baner åpne for publikum før ettermiddagens familie- og voksenpuljer.";
 const morningNote = "Mandag, onsdag og fredag kl. 06:00–14:00 er to baner oppgitt til trening, resten til skoler. Adgang uten avtale er ikke bekreftet.";
 
+export function legacySolaProgramme(id,source) {
+  if(id===solabadet) {
+    return {
+      hours: [hourGroup("swim", "Publikumsbading", [weekdays, [], weekdays, [], weekdays, weekend, weekend], [morningNote], source)],
+      visitNoteReplacement: { before: knownOldNote, after: "Billetter kjøpes i resepsjonen. Badingen foregår i puljer. " + morningNote },
+    };
+  }
+  const isTananger=id===tananger,day=isTananger?3:1;
+  const swim = Array.from({ length: 7 }, () => []);
+  const gate = Array.from({ length: 7 }, () => []);
+  swim[day] = [named(1020, 1140), named(1140, 1260, true, true)];
+  gate[day] = [named(1020, 1080), named(1140, 1200, true, true)];
+  if (!isTananger) {
+    swim[5] = [named(720, 840)];
+    gate[5] = [named(720, 780)];
+  }
+  return { hours: [hourGroup("swim", "Publikumsbading", swim, [adultRule], source),
+    hourGroup("entry", "Billettsalg", gate, [], source)] };
+}
+
 function parseSola(html, source, id) {
   if (!urls.has(id) || source?.url !== urls.get(id)) throw new Error("Not the dedicated Sola source");
   const $ = load(html);
@@ -54,29 +74,16 @@ function parseSola(html, source, id) {
     equal(dayBlock($, "Tirsdag og torsdag").filter("p").toArray().map(p => normalize($(p).text())),
       ["Tirsdag og torsdag er stengt for publikumsbading."]);
     text($, "main p", "Billetter kjøpes i resepsjonen. Du får utdelt et armbånd som brukes både til adgangsporten og til å låse garderobeskapet.");
-    return {
-      hours: [hourGroup("swim", "Publikumsbading", [weekdays, [], weekdays, [], weekdays, weekend, weekend], [morningNote], source)],
-      visitNoteReplacement: { before: knownOldNote, after: "Billetter kjøpes i resepsjonen. Badingen foregår i puljer. " + morningNote },
-    };
+    return legacySolaProgramme(id,source);
   }
   const isTananger = id === tananger;
   text($, "main h1", isTananger ? "Tananger svømmehall" : "Dysjalandshallen");
   text($, "main p", isTananger ? "Tananger svømmehall har åpent for bading torsdager." : "Dysjalandshallen har åpent for bading tirsdager og lørdager.");
   text($, "main li", adultRule);
-  const day = isTananger ? 3 : 1;
   const rows = name => dayBlock($, name).first().children("li").toArray().map(li => normalize($(li).text()));
   equal(rows(isTananger ? "Torsdag" : "Tirsdag"), eveningText);
   if (!isTananger) equal(rows("Lørdag"), ["Familiebading klokken 12.00 – 14.00. Kassen stenger 13.00."]);
-  const swim = Array.from({ length: 7 }, () => []);
-  const gate = Array.from({ length: 7 }, () => []);
-  swim[day] = [named(1020, 1140), named(1140, 1260, true, true)];
-  gate[day] = [named(1020, 1080), named(1140, 1200, true, true)];
-  if (!isTananger) {
-    swim[5] = [named(720, 840)];
-    gate[5] = [named(720, 780)];
-  }
-  return { hours: [hourGroup("swim", "Publikumsbading", swim, [adultRule], source),
-    hourGroup("entry", "Billettsalg", gate, [], source)] };
+  return legacySolaProgramme(id,source);
 }
 
 // These pages publish ordinary hours only. They are not evidence for changing

@@ -1,0 +1,695 @@
+[
+  {
+    "id": "no-dysjaland-svommehall",
+    "name": "Dysjaland svømmehall",
+    "municipality": "Sola",
+    "municipalityCode": "1124",
+    "operator": "Sola kommune",
+    "directory": "https://svom.no/svommehaller",
+    "sections": [
+      {
+        "id": "no-dysjaland-svommehall",
+        "name": "Dysjaland svømmehall",
+        "website": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/dysjalandshallen/",
+        "environment": "indoor",
+        "address": "Tjeltavegen 3, 4054 Tjelta",
+        "location": [
+          58.8412596,
+          5.5998978
+        ],
+        "hours": [
+          {
+            "kind": "swim",
+            "label": "Publikumsbading",
+            "week": [
+              [],
+              [
+                {
+                  "start": 1020,
+                  "end": 1140,
+                  "note": "Familiebading"
+                },
+                {
+                  "start": 1140,
+                  "end": 1260,
+                  "note": "Voksensvømming: svømmedyktige fra 16 år eller 10. klasse",
+                  "restricted": true
+                }
+              ],
+              [],
+              [],
+              [],
+              [
+                {
+                  "start": 720,
+                  "end": 840,
+                  "note": "Familiebading"
+                }
+              ],
+              []
+            ],
+            "notes": [
+              "Svømmedyktige kan delta i timer for voksne fra fylte 16 år eller 10. klasse."
+            ],
+            "source": {
+              "url": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/dysjalandshallen/",
+              "checkedAt": "2026-12-18T11:15:49.055Z"
+            }
+          },
+          {
+            "kind": "entry",
+            "label": "Billettsalg",
+            "week": [
+              [],
+              [
+                {
+                  "start": 1020,
+                  "end": 1080,
+                  "note": "Familiebading"
+                },
+                {
+                  "start": 1140,
+                  "end": 1200,
+                  "note": "Voksensvømming: svømmedyktige fra 16 år eller 10. klasse",
+                  "restricted": true
+                }
+              ],
+              [],
+              [],
+              [],
+              [
+                {
+                  "start": 720,
+                  "end": 780,
+                  "note": "Familiebading"
+                }
+              ],
+              []
+            ],
+            "notes": [],
+            "source": {
+              "url": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/dysjalandshallen/",
+              "checkedAt": "2026-12-18T11:15:49.055Z"
+            }
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "from": "2026-12-24",
+            "to": "2026-12-24",
+            "unconfirmed": true
+          },
+          {
+            "from": "2026-12-25",
+            "to": "2026-12-25",
+            "unconfirmed": true
+          },
+          {
+            "from": "2026-12-26",
+            "to": "2026-12-26",
+            "unconfirmed": true
+          },
+          {
+            "from": "2026-12-31",
+            "to": "2026-12-31",
+            "unconfirmed": true
+          },
+          {
+            "from": "2027-01-01",
+            "to": "2027-01-01",
+            "unconfirmed": true
+          }
+        ],
+        "notices": [],
+        "pools": [
+          {
+            "name": "Svømmebasseng",
+            "length": 25,
+            "width": 12.5,
+            "depth": [
+              1,
+              4.2
+            ],
+            "temperature": [
+              28.5,
+              28.5
+            ],
+            "temperatureSource": {
+              "url": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/dysjalandshallen/",
+              "checkedAt": "2026-12-31T02:15:13.706Z"
+            }
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/dysjalandshallen/",
+              "checkedAt": "2026-12-31T02:15:13.706Z"
+            }
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": true,
+            "source": {
+              "url": "https://tryggivann.no/kursinfo.aspx?kursid=214122",
+              "checkedAt": "2026-12-30T12:45:11.843Z"
+            },
+            "validTo": "2027-06-02"
+          },
+          "divingTower": {
+            "available": true,
+            "source": {
+              "url": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/dysjalandshallen/",
+              "checkedAt": "2026-12-07T18:34:10.479Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/dysjalandshallen/",
+            "checkedAt": "2026-12-18T11:15:49.055Z"
+          },
+          "facts": {
+            "url": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/dysjalandshallen/",
+            "checkedAt": "2026-12-07T16:28:21.617Z"
+          },
+          "directory": {
+            "url": "https://svom.no/svommehall/dysjaland-svommehall",
+            "checkedAt": "2026-12-07T16:28:21.617Z"
+          },
+          "poolMeasurements": {
+            "url": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/dysjalandshallen/",
+            "checkedAt": "2026-12-31T02:15:13.706Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Forhåndsbestilte billetter prioriteres. Se kommunens side for bestilling og aldersgrense for voksensvømming."
+          ],
+          "links": [
+            {
+              "title": "Se åpningstider og adgang",
+              "url": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/dysjalandshallen/"
+            }
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://www.sola.kommune.no/handlers/bv.ashx/i7daa83bc-c55c-4b10-b29f-274ce70d8b4d/w1200/q7356/ka38dc622933f/img_3063.jpg",
+            "source": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/dysjalandshallen/",
+            "publisher": "Sola kommune",
+            "caption": "Simbassäng",
+            "cover": true
+          }
+        ],
+        "admission": [
+          {
+            "url": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/dysjalandshallen/",
+            "checkedAt": "2026-12-31T02:15:13.706Z",
+            "title": "Priser",
+            "scope": "Enkeltbillett",
+            "prices": [
+              "Voksen 85 kr",
+              "Student, honnør eller barn 45 kr"
+            ],
+            "terms": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "no-solabadet",
+    "name": "Solabadet",
+    "operator": "Sola kommune",
+    "municipality": "Sola",
+    "municipalityCode": "1124",
+    "directory": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/",
+    "sections": [
+      {
+        "id": "no-solabadet",
+        "name": "Solabadet",
+        "website": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/solabadet/",
+        "environment": "indoor",
+        "address": "Kornbergvegen 24, 4055 Sola",
+        "hours": [
+          {
+            "kind": "swim",
+            "label": "Publikumsbading",
+            "week": [
+              [
+                {
+                  "start": 930,
+                  "end": 1020,
+                  "note": "Familiebading"
+                },
+                {
+                  "start": 1050,
+                  "end": 1140,
+                  "note": "Familiebading"
+                },
+                {
+                  "start": 1170,
+                  "end": 1260,
+                  "note": "Voksensvømming",
+                  "restricted": true
+                }
+              ],
+              [],
+              [
+                {
+                  "start": 930,
+                  "end": 1020,
+                  "note": "Familiebading"
+                },
+                {
+                  "start": 1050,
+                  "end": 1140,
+                  "note": "Familiebading"
+                },
+                {
+                  "start": 1170,
+                  "end": 1260,
+                  "note": "Voksensvømming",
+                  "restricted": true
+                }
+              ],
+              [],
+              [
+                {
+                  "start": 930,
+                  "end": 1020,
+                  "note": "Familiebading"
+                },
+                {
+                  "start": 1050,
+                  "end": 1140,
+                  "note": "Familiebading"
+                },
+                {
+                  "start": 1170,
+                  "end": 1260,
+                  "note": "Voksensvømming",
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 690,
+                  "note": "Familiebading"
+                },
+                {
+                  "start": 720,
+                  "end": 810,
+                  "note": "Familiebading"
+                },
+                {
+                  "start": 840,
+                  "end": 930,
+                  "note": "Familiebading"
+                },
+                {
+                  "start": 960,
+                  "end": 1050,
+                  "note": "Voksensvømming",
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 690,
+                  "note": "Familiebading"
+                },
+                {
+                  "start": 720,
+                  "end": 810,
+                  "note": "Familiebading"
+                },
+                {
+                  "start": 840,
+                  "end": 930,
+                  "note": "Familiebading"
+                },
+                {
+                  "start": 960,
+                  "end": 1050,
+                  "note": "Voksensvømming",
+                  "restricted": true
+                }
+              ]
+            ],
+            "notes": [
+              "Mandag, onsdag og fredag kl. 06:00–14:00 er to baner oppgitt til trening, resten til skoler. Adgang uten avtale er ikke bekreftet."
+            ],
+            "source": {
+              "url": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/solabadet/",
+              "checkedAt": "2026-12-17T10:45:41.761Z"
+            }
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "from": "2026-12-24",
+            "to": "2026-12-24",
+            "unconfirmed": true
+          },
+          {
+            "from": "2026-12-25",
+            "to": "2026-12-25",
+            "unconfirmed": true
+          },
+          {
+            "from": "2026-12-26",
+            "to": "2026-12-26",
+            "unconfirmed": true
+          },
+          {
+            "from": "2026-12-31",
+            "to": "2026-12-31",
+            "unconfirmed": true
+          },
+          {
+            "from": "2027-01-01",
+            "to": "2027-01-01",
+            "unconfirmed": true
+          }
+        ],
+        "notices": [],
+        "pools": [
+          {
+            "name": "Konkurransebasseng",
+            "kind": "lap",
+            "length": 25,
+            "lanes": 8,
+            "lanesSource": {
+              "url": "https://rogalandkunstsenter.no/2025/12/04/kunstkonsulent-til-solabadet-sola-kommune/",
+              "checkedAt": "2026-12-07T23:42:31.283Z"
+            }
+          },
+          {
+            "name": "Opplæringsbasseng"
+          },
+          {
+            "name": "Terapibasseng"
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/solabadet/",
+              "checkedAt": "2026-12-07T23:42:31.283Z"
+            }
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": true,
+            "source": {
+              "url": "https://www.tryggivann.no/ventelisteinfo.aspx?ventelisteid=-2934",
+              "checkedAt": "2026-12-30T06:53:23.241Z"
+            }
+          },
+          "babysim": {
+            "available": true,
+            "source": {
+              "url": "https://www.aktiv-fysio.no/grupper/baby-og-smabarnssvomming/",
+              "checkedAt": "2026-12-30T06:53:23.226Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/solabadet/",
+            "checkedAt": "2026-12-17T10:45:41.761Z"
+          },
+          "facts": {
+            "url": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/solabadet/",
+            "checkedAt": "2026-12-07T23:42:31.283Z"
+          },
+          "poolMeasurements": {
+            "url": "https://rogalandkunstsenter.no/2025/12/04/kunstkonsulent-til-solabadet-sola-kommune/",
+            "checkedAt": "2026-12-07T23:42:31.283Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Billetter kjøpes i resepsjonen. Badingen foregår i puljer. Mandag, onsdag og fredag kl. 06:00–14:00 er to baner oppgitt til trening, resten til skoler. Adgang uten avtale er ikke bekreftet."
+          ],
+          "links": [
+            {
+              "title": "Åpningstider, adgang og priser",
+              "url": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/solabadet/"
+            }
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://www.sola.kommune.no/handlers/bv.ashx/i08140856-fb29-434f-a951-eda913dfa828/w1200/q26145/k5dd2648b6ecf/20260618_081719927_ios-1.jpg",
+            "source": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/solabadet/",
+            "publisher": "Sola kommune",
+            "caption": "Simbassäng",
+            "cover": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "no-tananger-svommehall",
+    "name": "Tananger svømmehall",
+    "municipality": "Sola",
+    "municipalityCode": "1124",
+    "operator": "Sola kommune",
+    "directory": "https://svom.no/svommehaller",
+    "sections": [
+      {
+        "id": "no-tananger-svommehall",
+        "name": "Tananger svømmehall",
+        "website": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/tananger-svommehall/",
+        "environment": "indoor",
+        "address": "Skoletunet 1",
+        "location": [
+          58.936938,
+          5.5992599
+        ],
+        "hours": [
+          {
+            "kind": "swim",
+            "label": "Publikumsbading",
+            "week": [
+              [],
+              [],
+              [],
+              [
+                {
+                  "start": 1020,
+                  "end": 1140,
+                  "note": "Familiebading"
+                },
+                {
+                  "start": 1140,
+                  "end": 1260,
+                  "note": "Voksensvømming: svømmedyktige fra 16 år eller 10. klasse",
+                  "restricted": true
+                }
+              ],
+              [],
+              [],
+              []
+            ],
+            "notes": [
+              "Svømmedyktige kan delta i timer for voksne fra fylte 16 år eller 10. klasse."
+            ],
+            "source": {
+              "url": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/tananger-svommehall/",
+              "checkedAt": "2026-12-18T11:15:49.055Z"
+            }
+          },
+          {
+            "kind": "entry",
+            "label": "Billettsalg",
+            "week": [
+              [],
+              [],
+              [],
+              [
+                {
+                  "start": 1020,
+                  "end": 1080,
+                  "note": "Familiebading"
+                },
+                {
+                  "start": 1140,
+                  "end": 1200,
+                  "note": "Voksensvømming: svømmedyktige fra 16 år eller 10. klasse",
+                  "restricted": true
+                }
+              ],
+              [],
+              [],
+              []
+            ],
+            "notes": [],
+            "source": {
+              "url": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/tananger-svommehall/",
+              "checkedAt": "2026-12-18T11:15:49.055Z"
+            }
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "from": "2026-12-24",
+            "to": "2026-12-24",
+            "unconfirmed": true
+          },
+          {
+            "from": "2026-12-25",
+            "to": "2026-12-25",
+            "unconfirmed": true
+          },
+          {
+            "from": "2026-12-26",
+            "to": "2026-12-26",
+            "unconfirmed": true
+          },
+          {
+            "from": "2026-12-31",
+            "to": "2026-12-31",
+            "unconfirmed": true
+          },
+          {
+            "from": "2027-01-01",
+            "to": "2027-01-01",
+            "unconfirmed": true
+          }
+        ],
+        "notices": [],
+        "pools": [
+          {
+            "name": "Hovedbasseng",
+            "length": 25,
+            "kind": "lap",
+            "lanes": 4,
+            "lanesSource": {
+              "url": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/tananger-svommehall/",
+              "checkedAt": "2026-12-07T23:42:31.283Z"
+            },
+            "temperature": 28.5,
+            "temperatureSource": {
+              "url": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/tananger-svommehall/",
+              "checkedAt": "2026-12-07T23:42:31.283Z"
+            }
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/tananger-svommehall/",
+              "checkedAt": "2026-12-07T23:42:31.283Z"
+            }
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": true,
+            "source": {
+              "url": "https://tryggivann.no/kursinfo.aspx?kursid=214300",
+              "checkedAt": "2026-12-30T07:13:30.258Z"
+            },
+            "validTo": "2027-06-01"
+          },
+          "divingTower": {
+            "available": true,
+            "source": {
+              "url": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/tananger-svommehall/",
+              "checkedAt": "2026-12-07T18:34:10.479Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/tananger-svommehall/",
+            "checkedAt": "2026-12-18T11:15:49.055Z"
+          },
+          "facts": {
+            "url": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/tananger-svommehall/",
+            "checkedAt": "2026-12-07T16:28:21.617Z"
+          },
+          "directory": {
+            "url": "https://svom.no/svommehall/tananger-svommehall",
+            "checkedAt": "2026-12-07T16:28:21.617Z"
+          },
+          "contact": {
+            "url": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/tananger-svommehall/",
+            "checkedAt": "2026-12-30T04:21:34.325Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Forhåndsbestilte billetter prioriteres. Se kommunens side for bestilling og aldersgrense for voksensvømming."
+          ],
+          "links": [
+            {
+              "title": "Se åpningstider og adgang",
+              "url": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/tananger-svommehall/"
+            }
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://www.sola.kommune.no/handlers/bv.ashx/i4f2d3716-08a3-4a5d-a4e0-b6bc4308cdff/w1200/q7357/kf0f3c594fa16/pano_20190617_075834_resized_20190617_080823754-002.jpg",
+            "source": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/tananger-svommehall/",
+            "publisher": "Sola kommune",
+            "caption": "Simbassäng",
+            "cover": true
+          }
+        ],
+        "contact": {
+          "source": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/tananger-svommehall/",
+          "phone": "909 50 129",
+          "phoneSource": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/tananger-svommehall/"
+        },
+        "admission": [
+          {
+            "url": "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/tananger-svommehall/",
+            "checkedAt": "2026-12-30T13:16:27.695Z",
+            "title": "Priser",
+            "scope": "Enkeltbillett",
+            "prices": [
+              "Voksen 85 kr",
+              "Student, honnør eller barn 45 kr"
+            ],
+            "terms": []
+          }
+        ]
+      }
+    ]
+  }
+]
