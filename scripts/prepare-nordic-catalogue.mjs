@@ -696,6 +696,10 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       } else if (kai) {
         const [regular, status] = await Promise.all([requiredPage(url), requiredPage(supplementaryUrl)]);
         for (const { section: pool, hours, exceptions, notices } of parseKaiPool(regular, status, source, facility.sections)) {
+          if (hours === undefined) {
+            pool.notices = notices;
+            continue;
+          }
           Object.assign(pool, { hours, exceptions, notices, sources: { ...pool.sources, hours: source,
             hoursSupplement: { url: kaiStatusUrl, checkedAt } } });
         }
