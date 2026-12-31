@@ -1,0 +1,54 @@
+import { isDeepStrictEqual as same } from "node:util";
+import { load } from "cheerio";
+import { reviewedArticleFingerprint } from "./nordic-review-article-source.mjs";
+
+const id="dk-maglegaardsbadet", name="Maglegårdsbadet", previousUrl="https://www.roskildebadene.dk/da-dk/kontakt/";
+const url="https://www.roskildebadene.dk/da-dk/vores-svommehaller/maglegardsbadet/";
+const closuresUrl="https://www.roskildebadene.dk/da-dk/vores-svommehaller/lukkedage-i-skolebadene/";
+const from="2026-12-19",through="2027-08-08", reviewed="2026-12-31";
+const local=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Copenhagen"});
+const label="Offentlig morgensvømning";
+const note="Morgensvømning kræver klippekort eller månedsabonnement på forhånd og chiparmbånd fra Roskilde Badet før første besøg.";
+const week=()=>Array.from({length:7},(_,i)=>i<5?[{start:390,end:470}]:[]);
+const intervals=[["2026-12-19","2027-01-03"],["2027-02-22","2027-02-28"],["2027-03-22","2027-03-29"],
+  ["2027-05-06","2027-05-09"],["2027-05-15","2027-05-17"],["2027-06-26","2027-08-08"]];
+function programme(source,current) {
+  return {hours:[{kind:"swim",label,week:week(),source,notes:current?[note]:[],validFrom:current?from:"2026-12-11",
+    validTo:current?through:"2026-12-18"}],
+    exceptions:current?intervals.map(([from,to])=>({kind:"swim",from,to,intervals:[]})):[],
+    hoursSupplement:{...source,url:current?closuresUrl:url}};
+}
+function need(ok,reason) {if(!ok)throw Error("Maglegårdsbadet school programme needs review: "+reason);}
+function verified(html,sourceUrl,digest,title) {
+  const x=reviewedArticleFingerprint(html,sourceUrl);
+  need(x.title===title&&x.canonical===sourceUrl&&x.digest===digest&&!load(html)("[role=alert],meta[http-equiv=refresh i]").length,"changed operator article "+sourceUrl);
+}
+export function parseMaglegaardSchoolHours(html,source,key,closure) {
+  const day=Number.isFinite(Date.parse(source?.checkedAt))?local.format(new Date(source.checkedAt)):"";
+  need(key===id&&source.url===url&&day>=reviewed&&day<=through,"edition");
+  verified(html,url,"a13cb1cb686062f94e45b3878aa797ca7702ecad3ae14022e552ed709567202e","Maglegårdsbadet - Roskilde Badet");
+  verified(closure,closuresUrl,"cad1d663377624e96f55ed35d49979823696a6dfff71015c30aa57a235173748","Lukkedage i skolebadene - Roskilde Badet");
+  return programme(source,true);
+}
+export function maglegaardSchoolRoute(facility,now) {
+  if(facility.id!==id||local.format(now)<reviewed)return;
+  return {id,url,extraUrl:closuresUrl,through,shareEvidence:true,
+    matches(f,s) {
+      const source=s.sources?.hours;
+      if(f.id!==id||f.name!==name||f.operator!=="Roskilde Badene"||f.municipalityCode!=="265"||
+        f.sections.length!==1||s.id!==id||s.name!==name||s.website!==url||s.address!=="Bakkesvinget 67, 4000 Roskilde"||
+        s.environment!=="indoor"||!s.memberSwimming||s.reservationOnly||s.nonPublicAccess||f.upcoming||s.closure||
+        s.holidays?.length||s.sources?.specialHours||![previousUrl,url].includes(source?.url)||
+        !(Date.parse(source.checkedAt)<=+now))return false;
+      const expected=programme(source,source.url===url);
+      return same(s.hours,expected.hours)&&same(s.exceptions,expected.exceptions)&&same(s.sources.hoursSupplement,expected.hoursSupplement);
+    },
+    extra:({sharedPage})=>sharedPage(closuresUrl),
+    parse:parseMaglegaardSchoolHours,
+    applyDetails(_f,s) {
+      const old="Skolebassinet er 25 m, 27 °C og 1,2–3,8 m dybt med seks fysiske baner og 1 m- og 3 m-vipper. Der er saunaer i omklædningsrummene.";
+      const current="Skolebassinet er 25 m, 27 °C og 1,2–3,8 m dybt med seks fysiske baner. Operatøren angiver en 1 m-vippe og saunaer i omklædningsrummene.";
+      if(s.visit?.notes?.includes(old))s.visit.notes=s.visit.notes.map(n=>n===old?current:n);
+    }
+  };
+}

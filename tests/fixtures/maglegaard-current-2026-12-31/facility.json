@@ -1,0 +1,198 @@
+{
+  "id": "dk-maglegaardsbadet",
+  "name": "Maglegårdsbadet",
+  "municipality": "Roskilde",
+  "municipalityCode": "265",
+  "operator": "Roskilde Badene",
+  "directory": "https://svomning.dk/haller/",
+  "sections": [
+    {
+      "id": "dk-maglegaardsbadet",
+      "name": "Maglegårdsbadet",
+      "environment": "indoor",
+      "website": "https://www.roskildebadene.dk/da-dk/vores-svommehaller/maglegardsbadet/",
+      "address": "Bakkesvinget 67, 4000 Roskilde",
+      "location": [
+        55.6267906,
+        12.0755088
+      ],
+      "memberSwimming": true,
+      "hours": [
+        {
+          "kind": "swim",
+          "label": "Offentlig morgensvømning",
+          "week": [
+            [
+              {
+                "start": 390,
+                "end": 470
+              }
+            ],
+            [
+              {
+                "start": 390,
+                "end": 470
+              }
+            ],
+            [
+              {
+                "start": 390,
+                "end": 470
+              }
+            ],
+            [
+              {
+                "start": 390,
+                "end": 470
+              }
+            ],
+            [
+              {
+                "start": 390,
+                "end": 470
+              }
+            ],
+            [],
+            []
+          ],
+          "source": {
+            "url": "https://www.roskildebadene.dk/da-dk/kontakt/",
+            "checkedAt": "2026-12-18T22:46:50.101Z"
+          },
+          "notes": [],
+          "validFrom": "2026-12-11",
+          "validTo": "2026-12-18"
+        }
+      ],
+      "holidays": [],
+      "exceptions": [],
+      "notices": [],
+      "pools": [
+        {
+          "name": "25 m bassin",
+          "length": 25,
+          "kind": "lap",
+          "lanes": 6,
+          "lanesSource": {
+            "url": "https://www.svomning.dk/haller/hallerne.php",
+            "checkedAt": "2026-12-07T22:48:28.115Z"
+          },
+          "temperature": [
+            27,
+            27
+          ],
+          "temperatureSource": {
+            "url": "https://www.roskildebadene.dk/da-dk/vores-svommehaller/maglegardsbadet/",
+            "checkedAt": "2026-12-31T03:45:22.488Z"
+          }
+        }
+      ],
+      "amenities": {
+        "sauna": {
+          "available": true,
+          "source": {
+            "url": "https://www.roskildebadene.dk/da-dk/vores-svommehaller/maglegardsbadet/",
+            "checkedAt": "2026-12-31T03:45:22.488Z"
+          }
+        },
+        "hotTub": {
+          "available": null
+        },
+        "gym": {
+          "available": null
+        },
+        "classes": {
+          "available": true,
+          "source": {
+            "url": "https://roskilde-svoemning.klub-modul.dk/cms/TeamOverviewProgramList.aspx?newseason=1",
+            "checkedAt": "2026-12-30T06:33:31.889Z"
+          },
+          "validTo": "2027-05-21"
+        },
+        "accessible": {
+          "available": true,
+          "source": {
+            "url": "https://www.roskildebadene.dk/da-dk/vores-svommehaller/maglegardsbadet/",
+            "checkedAt": "2026-12-31T03:45:22.488Z"
+          }
+        },
+        "divingTower": {
+          "available": null,
+          "source": {
+            "url": "https://www.roskildebadene.dk/da-dk/vores-svommehaller/maglegardsbadet/",
+            "checkedAt": "2026-12-30T04:21:40.205Z"
+          }
+        }
+      },
+      "schedules": [],
+      "booking": [],
+      "sources": {
+        "hours": {
+          "url": "https://www.roskildebadene.dk/da-dk/kontakt/",
+          "checkedAt": "2026-12-18T22:46:50.101Z"
+        },
+        "facts": {
+          "url": "https://www.roskildebadene.dk/da-dk/vores-svommehaller/maglegardsbadet/",
+          "checkedAt": "2026-12-07T16:07:08.110Z"
+        },
+        "directory": {
+          "url": "https://svomning.dk/haller/haller_info.php?id=178&tilf=111",
+          "checkedAt": "2026-12-07T16:07:08.110Z"
+        },
+        "visit": {
+          "url": "https://www.roskildebadene.dk/da-dk/vores-svommehaller/maglegardsbadet/",
+          "checkedAt": "2026-12-10T23:39:00Z"
+        },
+        "poolMeasurements": {
+          "url": "https://www.roskildebadene.dk/da-dk/vores-svommehaller/maglegardsbadet/",
+          "checkedAt": "2026-12-31T03:45:22.488Z"
+        },
+        "membership": {
+          "url": "https://www.roskildebadene.dk/da-dk/vores-svommehaller/maglegardsbadet/",
+          "checkedAt": "2026-12-31T03:45:22.488Z"
+        },
+        "hoursSupplement": {
+          "url": "https://www.roskildebadene.dk/da-dk/vores-svommehaller/maglegardsbadet/",
+          "checkedAt": "2026-12-18T22:46:50.101Z"
+        },
+        "contact": {
+          "url": "https://www.roskildebadene.dk/da-dk/vores-svommehaller/maglegardsbadet/",
+          "checkedAt": "2026-12-30T04:21:40.205Z"
+        }
+      },
+      "visit": {
+        "notes": [
+          "Morgensvømning kræver et periodekort og et chiparmbånd. Første køb og udlevering sker i Roskilde Badet.",
+          "Morgensvømning på hverdage 06.30–07.50 uden for skoleferier og helligdage.",
+          "Køb klippekort eller månedsadgang på forhånd, og hent chiparmbånd ved Roskilde Badets reception før første besøg; dette er ikke almindelig drop-in.",
+          "Skolebassinet er 25 m, 27 °C og 1,2–3,8 m dybt med seks fysiske baner og 1 m- og 3 m-vipper. Der er saunaer i omklædningsrummene.",
+          "Operatøren beskriver handicapparkering, elevator mellem etagerne og en separat lift til vandet."
+        ],
+        "links": [
+          {
+            "title": "Se åbningstider og adgang",
+            "url": "https://www.roskildebadene.dk/da-dk/vores-svommehaller/maglegardsbadet/"
+          },
+          {
+            "url": "https://www.roskildebadene.dk/da-dk/kontakt/",
+            "title": "Morgensvømning og kontakt"
+          }
+        ]
+      },
+      "photos": [
+        {
+          "url": "https://www.roskildebadene.dk/media/xcejvo4u/maglegardsbadet-bassinet-set-fra-3-meter-vippen.jpg?width=1200&height=630&v=1dd7b35dc0d5f90",
+          "source": "https://www.roskildebadene.dk/da-dk/vores-svommehaller/maglegardsbadet/",
+          "publisher": "Roskilde Badene",
+          "caption": "Simbassäng",
+          "cover": true
+        }
+      ],
+      "contact": {
+        "source": "https://www.roskildebadene.dk/da-dk/vores-svommehaller/maglegardsbadet/",
+        "phone": "30 84 12 75",
+        "phoneSource": "https://www.roskildebadene.dk/da-dk/vores-svommehaller/maglegardsbadet/"
+      }
+    }
+  ]
+}

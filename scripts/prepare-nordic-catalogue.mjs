@@ -39,6 +39,7 @@ import { mariebad, mariebadExceptions, parseMariebad, updateMariebadLinks } from
 import { parseOsloPool } from "./oslo-pool.mjs";
 import { kaiPoolId, kaiStatusUrl, kaiWellnessBookingVerified, oebroSpaUrl, oerestadConfirmedWeekExceptions, parseCopenhagenPool, parseKaiPool, parseOebroSpa } from "./copenhagen-pool.mjs";
 import { parseOdensePool } from "./odense-pool.mjs";
+import { applyCopenhagenOperatingNotice, readCopenhagenOperatingNotice } from "./copenhagen-operating-notices.mjs";
 import { frederiksbergHoursUrl, frederiksbergHolidayUrl, frederiksbergThrough, parseFrederiksbergBadene } from "./frederiksberg-badene-hours.mjs";
 import { parseAarhusPool, parseBergenPool, parseStavangerPool } from "./nordic-public-hours.mjs";
 import { parseFinnishCityPool, parseHafnarfjordurPool, parseKopavogurPool, parseOuluPool, parseReykjavikPool } from "./finnish-icelandic-pool-hours.mjs";
@@ -1029,10 +1030,18 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         Object.assign(section, schedule, { sources: { ...section.sources, ...sources } });
       } else if (copenhagen || odense) {
         const html = await sharedDownload(url);
-        const hours = (copenhagen ? parseCopenhagenPool : parseOdensePool)(html, source);
-        const exceptions = facility.id === "dk-oerestad-svoemmehal"
-          ? oerestadConfirmedWeekExceptions(section, hours) : section.exceptions;
-        Object.assign(section, { hours, exceptions, sources: { ...section.sources, hours: source } });
+        const operating = copenhagen ? readCopenhagenOperatingNotice(html, source, facility, section) : undefined;
+        if (operating?.closed) {
+          // A verified site-wide closure takes precedence over the generic
+          // weekly table. Keep the last verified schedule and its old stamp.
+          applyCopenhagenOperatingNotice(section, operating);
+        } else {
+          const hours = (copenhagen ? parseCopenhagenPool : parseOdensePool)(html, source);
+          const exceptions = facility.id === "dk-oerestad-svoemmehal"
+            ? oerestadConfirmedWeekExceptions(section, hours) : section.exceptions;
+          Object.assign(section, { hours, exceptions, sources: { ...section.sources, hours: source } });
+          applyCopenhagenOperatingNotice(section, operating, true);
+        }
         const { spa } = route;
         if (spa) {
           const spaSource = { url: oebroSpaUrl, checkedAt };

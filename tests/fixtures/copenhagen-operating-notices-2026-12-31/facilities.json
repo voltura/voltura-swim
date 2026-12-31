@@ -1,0 +1,804 @@
+[
+  {
+    "id": "dk-oebro-hallen",
+    "name": "Øbro-Hallen",
+    "municipality": "København",
+    "municipalityCode": "101",
+    "operator": "Københavns Kommune",
+    "directory": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller",
+    "sections": [
+      {
+        "id": "dk-oebro-hallen",
+        "name": "Øbro-Hallen",
+        "environment": "indoor",
+        "address": "Gunnar Nu Hansens Plads 3, 2100 København Ø",
+        "location": [
+          55.7045435,
+          12.5765347
+        ],
+        "website": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/oebro-hallen",
+        "hours": [
+          {
+            "label": "Offentlig svømning",
+            "kind": "swim",
+            "week": [
+              [
+                {
+                  "start": 420,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 720
+                }
+              ],
+              [],
+              [
+                {
+                  "start": 540,
+                  "end": 900
+                }
+              ],
+              [
+                {
+                  "start": 540,
+                  "end": 900
+                }
+              ]
+            ],
+            "validFrom": "2026-12-28",
+            "validTo": "2027-01-03",
+            "source": {
+              "url": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/oebro-hallen",
+              "checkedAt": "2026-12-31T04:46:52.186Z"
+            },
+            "notes": []
+          }
+        ],
+        "holidays": [],
+        "exceptions": [],
+        "notices": [],
+        "pools": [
+          {
+            "name": "Motionsbassin",
+            "kind": "lap",
+            "length": 25,
+            "temperature": [
+              26.5,
+              26.5
+            ],
+            "temperatureSource": {
+              "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/oebro-hallen",
+              "checkedAt": "2026-12-31T04:46:52.186Z"
+            },
+            "lanes": 6,
+            "lanesSource": {
+              "url": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/oebro-hallen",
+              "checkedAt": "2026-12-07T18:34:10.479Z"
+            }
+          },
+          {
+            "name": "Undervisningsbassin",
+            "kind": "teaching",
+            "length": 8,
+            "temperature": [
+              30,
+              30
+            ],
+            "temperatureSource": {
+              "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/oebro-hallen",
+              "checkedAt": "2026-12-31T04:46:52.186Z"
+            }
+          },
+          {
+            "name": "Babybassin",
+            "kind": "leisure",
+            "length": 5.4,
+            "temperature": [
+              33,
+              33
+            ],
+            "temperatureSource": {
+              "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/oebro-hallen",
+              "checkedAt": "2026-12-31T04:46:52.186Z"
+            }
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/oebro-hallen",
+              "checkedAt": "2026-12-31T04:46:52.186Z"
+            }
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": true,
+            "source": {
+              "url": "https://copenwater.dk/ungehold/",
+              "checkedAt": "2026-12-30T06:15:24.070Z"
+            }
+          },
+          "divingTower": {
+            "available": true,
+            "source": {
+              "url": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/oebro-hallen",
+              "checkedAt": "2026-12-07T18:34:10.479Z"
+            }
+          },
+          "accessible": {
+            "available": true,
+            "source": {
+              "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/oebro-hallen",
+              "checkedAt": "2026-12-31T04:46:52.186Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/oebro-hallen",
+            "checkedAt": "2026-12-31T04:46:52.186Z"
+          },
+          "facts": {
+            "url": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/oebro-hallen",
+            "checkedAt": "2026-12-07T15:38:04.198Z"
+          },
+          "directory": {
+            "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller",
+            "checkedAt": "2026-12-07T15:38:04.198Z"
+          },
+          "poolMeasurements": {
+            "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/oebro-hallen",
+            "checkedAt": "2026-12-31T04:46:52.186Z"
+          },
+          "accessibility": {
+            "url": "https://svoemkbh.kk.dk/nyheder/lift-i-oebro-hallen",
+            "checkedAt": "2026-12-11T16:58:00.000Z"
+          },
+          "visit": {
+            "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/oebro-hallen",
+            "checkedAt": "2026-12-30T18:46:16.158Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Der er vipper på 1 og 3 m. Tjek hallens aktuelle besked om sikkerhedsgodkendelse, inden du regner med at bruge udspringstårnene på 5 og 10 m."
+          ],
+          "links": [
+            {
+              "title": "Se åbningstider og adgang",
+              "url": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/oebro-hallen"
+            }
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://svoemkbh.kk.dk/sites/default/files/styles/hero_desktop/public/2021-06/Hallen_1.png.avif?itok=NyqfLNpx",
+            "source": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/oebro-hallen",
+            "publisher": "Københavns Kommune",
+            "caption": "Simbassäng",
+            "cover": true
+          },
+          {
+            "url": "https://svoemkbh.kk.dk/sites/default/files/styles/4_3_1392/public/2026-08/Babybassin.jpg.avif?itok=mF_B92x2",
+            "source": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/oebro-hallen",
+            "publisher": "Københavns Kommune",
+            "caption": "Lekbassäng",
+            "cover": false
+          }
+        ],
+        "admission": [
+          {
+            "url": "https://svoemkbh.kk.dk/nyheder/nye-priser-i-2027",
+            "checkedAt": "2026-12-30T17:16:41.395Z",
+            "title": "Entré",
+            "scope": "Enkeltbillet",
+            "prices": [
+              "Voksen 58 kr. i 2026 og 60 kr. i 2027",
+              "Barn 7–14 år 31 kr. i 2026 og 32 kr. i 2027",
+              "Weekend 2026 – voksen 72 kr., barn 40 kr.",
+              "Weekend 2027 – voksen 74 kr., barn 41 kr.",
+              "Børn under 7 år gratis"
+            ],
+            "terms": [
+              "Grøn tid på hverdage kl. 6–15 har lavere priser."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dk-oebro-hallen-kurbad",
+        "name": "Øbro-Hallens Kurbad",
+        "environment": "indoor",
+        "address": "Gunnar Nu Hansens Plads 3, 2100 København Ø",
+        "location": [
+          55.7045435,
+          12.5765347
+        ],
+        "website": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/oebro-hallen/spa",
+        "hours": [
+          {
+            "kind": "swim",
+            "label": "Kurbad",
+            "facilityOnly": true,
+            "validTo": "2027-01-31",
+            "week": [
+              [
+                {
+                  "start": 720,
+                  "end": 840,
+                  "restricted": true,
+                  "publicBookable": true
+                },
+                {
+                  "start": 860,
+                  "end": 980,
+                  "restricted": true,
+                  "publicBookable": true
+                },
+                {
+                  "start": 1000,
+                  "end": 1120,
+                  "restricted": true,
+                  "publicBookable": true
+                },
+                {
+                  "start": 1140,
+                  "end": 1260,
+                  "restricted": true,
+                  "publicBookable": true
+                }
+              ],
+              [
+                {
+                  "start": 430,
+                  "end": 550,
+                  "restricted": true,
+                  "publicBookable": true
+                },
+                {
+                  "start": 585,
+                  "end": 705,
+                  "restricted": true,
+                  "publicBookable": true
+                },
+                {
+                  "start": 720,
+                  "end": 840,
+                  "restricted": true,
+                  "publicBookable": true
+                },
+                {
+                  "start": 860,
+                  "end": 980,
+                  "restricted": true,
+                  "publicBookable": true
+                },
+                {
+                  "start": 1000,
+                  "end": 1120,
+                  "restricted": true,
+                  "publicBookable": true
+                },
+                {
+                  "start": 1140,
+                  "end": 1260,
+                  "restricted": true,
+                  "publicBookable": true
+                }
+              ],
+              [
+                {
+                  "start": 585,
+                  "end": 705,
+                  "restricted": true,
+                  "publicBookable": true
+                },
+                {
+                  "start": 720,
+                  "end": 840,
+                  "restricted": true,
+                  "publicBookable": true
+                },
+                {
+                  "start": 860,
+                  "end": 980,
+                  "restricted": true,
+                  "publicBookable": true
+                },
+                {
+                  "start": 1000,
+                  "end": 1120,
+                  "restricted": true,
+                  "publicBookable": true
+                },
+                {
+                  "start": 1140,
+                  "end": 1260,
+                  "restricted": true,
+                  "publicBookable": true
+                }
+              ],
+              [
+                {
+                  "start": 720,
+                  "end": 840,
+                  "restricted": true,
+                  "publicBookable": true
+                },
+                {
+                  "start": 860,
+                  "end": 980,
+                  "restricted": true,
+                  "publicBookable": true
+                },
+                {
+                  "start": 1000,
+                  "end": 1120,
+                  "restricted": true,
+                  "publicBookable": true
+                },
+                {
+                  "start": 1140,
+                  "end": 1260,
+                  "restricted": true,
+                  "publicBookable": true
+                }
+              ],
+              [
+                {
+                  "start": 430,
+                  "end": 550,
+                  "restricted": true,
+                  "publicBookable": true
+                },
+                {
+                  "start": 585,
+                  "end": 705,
+                  "restricted": true,
+                  "publicBookable": true
+                },
+                {
+                  "start": 720,
+                  "end": 840,
+                  "restricted": true,
+                  "publicBookable": true
+                },
+                {
+                  "start": 860,
+                  "end": 980,
+                  "restricted": true,
+                  "publicBookable": true
+                },
+                {
+                  "start": 1000,
+                  "end": 1120,
+                  "restricted": true,
+                  "publicBookable": true
+                },
+                {
+                  "start": 1140,
+                  "end": 1260,
+                  "restricted": true,
+                  "publicBookable": true
+                }
+              ],
+              [
+                {
+                  "start": 550,
+                  "end": 670,
+                  "restricted": true,
+                  "publicBookable": true
+                },
+                {
+                  "start": 690,
+                  "end": 810,
+                  "restricted": true,
+                  "publicBookable": true
+                },
+                {
+                  "start": 825,
+                  "end": 945,
+                  "restricted": true,
+                  "publicBookable": true
+                }
+              ],
+              [
+                {
+                  "start": 550,
+                  "end": 670,
+                  "restricted": true,
+                  "publicBookable": true
+                },
+                {
+                  "start": 690,
+                  "end": 810,
+                  "restricted": true,
+                  "publicBookable": true
+                },
+                {
+                  "start": 825,
+                  "end": 945,
+                  "restricted": true,
+                  "publicBookable": true
+                }
+              ]
+            ],
+            "source": {
+              "url": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/oebro-hallen/spa",
+              "checkedAt": "2026-12-14T13:16:51.845Z"
+            },
+            "notes": []
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "from": "2026-12-24",
+            "to": "2027-01-03",
+            "unconfirmed": true
+          }
+        ],
+        "notices": [],
+        "pools": [
+          {
+            "name": "Spabassin",
+            "length": 4.5,
+            "kind": "leisure",
+            "width": 2.5,
+            "temperature": [
+              38,
+              38
+            ],
+            "temperatureSource": {
+              "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/oebro-hallen/kurbad",
+              "checkedAt": "2026-12-30T07:42:14.431Z"
+            }
+          },
+          {
+            "name": "Relax-bassin",
+            "length": 9.9,
+            "kind": "leisure",
+            "width": 4.15,
+            "temperature": [
+              33,
+              33
+            ],
+            "temperatureSource": {
+              "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/oebro-hallen/kurbad",
+              "checkedAt": "2026-12-30T07:42:14.431Z"
+            }
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/oebro-hallen/spa",
+              "checkedAt": "2026-12-07T18:34:10.479Z"
+            }
+          },
+          "hotTub": {
+            "available": true,
+            "source": {
+              "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/oebro-hallen/kurbad",
+              "checkedAt": "2026-12-30T07:42:14.431Z"
+            }
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": null
+          },
+          "relaxArea": {
+            "available": true,
+            "source": {
+              "url": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/oebro-hallen/spa",
+              "checkedAt": "2026-12-07T18:34:10.479Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [
+          {
+            "title": "Booking",
+            "url": "https://computicket.dk/kbhswc/booking"
+          }
+        ],
+        "sources": {
+          "hours": {
+            "url": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/oebro-hallen/spa",
+            "checkedAt": "2026-12-14T13:16:51.845Z"
+          },
+          "facts": {
+            "url": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/oebro-hallen/spa",
+            "checkedAt": "2026-12-07T15:38:53.639Z"
+          },
+          "booking": {
+            "url": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/oebro-hallen/spa",
+            "checkedAt": "2026-12-14T13:16:51.845Z"
+          },
+          "poolMeasurements": {
+            "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/oebro-hallen/kurbad",
+            "checkedAt": "2026-12-30T07:42:14.431Z"
+          },
+          "visit": {
+            "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/oebro-hallen/kurbad",
+            "checkedAt": "2026-12-30T07:42:14.431Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Særskilt adgang fra 15 år. Om mandagen er spabassinet køligere end 38 °C indtil ca. kl. 16. Relaxbassinet kan være køligere end 33 °C tirsdag formiddag og er kun tilgængeligt i udvalgte tidsrum. Tjek tiderne før booking."
+          ],
+          "links": [
+            {
+              "title": "Kurbad og adgang",
+              "url": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/oebro-hallen/spa"
+            },
+            {
+              "title": "Temperaturer og adgangstider",
+              "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/oebro-hallen/kurbad"
+            }
+          ]
+        },
+        "spaSource": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/oebro-hallen/spa",
+        "spaName": "Øbro-Hallens Kurbad",
+        "photos": [
+          {
+            "url": "https://files.guidedanmark.org/files/382/212666_Spabassin_lys_version.jpg?width=1280&format=webp",
+            "source": "https://www.visitcopenhagen.com/copenhagen/planning/obro-hallen-and-obro-kurbad-gdk482351",
+            "publisher": "VisitCopenhagen",
+            "caption": "Spabassinet i Øbro-Hallens Kurbad",
+            "cover": true
+          }
+        ],
+        "reservationOnly": true,
+        "admission": [
+          {
+            "url": "https://svoemkbh.kk.dk/nyheder/nye-priser-i-2027",
+            "checkedAt": "2026-12-30T17:16:41.395Z",
+            "title": "Entré",
+            "scope": "Kurbad",
+            "prices": [
+              "2026 – hverdag 144 kr., weekend 198 kr.",
+              "2027 – hverdag 148 kr., weekend 204 kr.",
+              "Pensionist i 2026 – hverdag 67 kr., weekend 79 kr.",
+              "Pensionist i 2027 – hverdag 69 kr., weekend 81 kr."
+            ],
+            "terms": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dk-sundby-bad",
+    "name": "Sundby Bad",
+    "municipality": "København",
+    "municipalityCode": "101",
+    "operator": "Københavns Kommune",
+    "directory": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller",
+    "sections": [
+      {
+        "id": "dk-sundby-bad",
+        "name": "Sundby Bad",
+        "environment": "indoor",
+        "address": "Sundbyvestervej 50, 2300 København S",
+        "location": [
+          55.6467201,
+          12.6022947
+        ],
+        "website": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/sundby-bad",
+        "hours": [
+          {
+            "label": "Offentlig svømning",
+            "kind": "swim",
+            "week": [
+              [
+                {
+                  "start": 480,
+                  "end": 780
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 960
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 720
+                }
+              ],
+              [],
+              [
+                {
+                  "start": 480,
+                  "end": 840
+                }
+              ],
+              [
+                {
+                  "start": 540,
+                  "end": 900
+                }
+              ]
+            ],
+            "validFrom": "2026-12-28",
+            "validTo": "2027-01-03",
+            "source": {
+              "url": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/sundby-bad",
+              "checkedAt": "2026-12-31T04:46:52.186Z"
+            },
+            "notes": []
+          }
+        ],
+        "holidays": [],
+        "exceptions": [],
+        "notices": [],
+        "pools": [
+          {
+            "name": "Motionsbassin",
+            "kind": "lap",
+            "length": 25,
+            "temperature": [
+              26.5,
+              26.5
+            ],
+            "temperatureSource": {
+              "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/sundby-bad",
+              "checkedAt": "2026-12-31T04:46:52.186Z"
+            },
+            "lanes": 6,
+            "lanesSource": {
+              "url": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/sundby-bad",
+              "checkedAt": "2026-12-07T18:34:10.479Z"
+            }
+          },
+          {
+            "name": "Undervisningsbassin",
+            "kind": "teaching",
+            "length": 12.5,
+            "temperature": [
+              28,
+              28
+            ],
+            "temperatureSource": {
+              "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/sundby-bad",
+              "checkedAt": "2026-12-31T04:46:52.186Z"
+            }
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/sundby-bad",
+              "checkedAt": "2026-12-31T04:46:52.186Z"
+            }
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": true,
+            "source": {
+              "url": "https://www.svoemforalle.dk/vores-hold/",
+              "checkedAt": "2026-12-30T05:37:39.622Z"
+            },
+            "validTo": "2027-05-31"
+          },
+          "divingTower": {
+            "available": null,
+            "source": {
+              "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/sundby-bad",
+              "checkedAt": "2026-12-30T08:40:10.287Z"
+            }
+          },
+          "accessible": {
+            "available": true,
+            "source": {
+              "url": "https://godadgang.dk/faktaark/sundby-bad-8678/data",
+              "checkedAt": "2026-12-30T06:04:32.903Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/sundby-bad",
+            "checkedAt": "2026-12-31T04:46:52.186Z"
+          },
+          "facts": {
+            "url": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/sundby-bad",
+            "checkedAt": "2026-12-07T15:38:04.198Z"
+          },
+          "directory": {
+            "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller",
+            "checkedAt": "2026-12-07T15:38:04.198Z"
+          },
+          "poolMeasurements": {
+            "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/sundby-bad",
+            "checkedAt": "2026-12-31T04:46:52.186Z"
+          },
+          "visit": {
+            "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/sundby-bad",
+            "checkedAt": "2026-12-30T04:22:12.544Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Der er en 1-metervippe og en boblezone."
+          ],
+          "links": [
+            {
+              "title": "Se åbningstider og adgang",
+              "url": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/sundby-bad"
+            }
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://svoemkbh.kk.dk/sites/default/files/styles/hero_desktop_wide/public/2021-06/Bassin.png.avif?itok=6UBSCBP3",
+            "source": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/sundby-bad",
+            "publisher": "Københavns Kommune",
+            "caption": "Simbassäng",
+            "cover": true
+          }
+        ],
+        "admission": [
+          {
+            "url": "https://svoemkbh.kk.dk/nyheder/nye-priser-i-2027",
+            "checkedAt": "2026-12-30T17:16:41.395Z",
+            "title": "Entré",
+            "scope": "Almindelig enkeltbillet",
+            "prices": [
+              "Voksen 58 kr. i 2026 og 60 kr. i 2027",
+              "Barn 7–14 år 31 kr. i 2026 og 32 kr. i 2027",
+              "Børn under 7 år gratis"
+            ],
+            "terms": [
+              "Der er lavere priser i Grøn tid på hverdage kl. 6–15 og i den første morgentime i weekenden."
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

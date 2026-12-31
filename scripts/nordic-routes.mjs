@@ -1,3 +1,6 @@
+import { danishJanuaryRoute } from "./danish-january-pool-hours.mjs";
+import { danishCurrentWinterRoute } from "./danish-winter-public-current.mjs";
+import { maglegaardSchoolRoute } from "./danish-maglegaard-school-hours.mjs";
 import { tromsoCalendarRoute } from "./norwegian-tromso-calendar.mjs";
 import { solaCurrentRoute } from "./norwegian-sola-current.mjs";
 import { lambertseterCurrentRoute } from "./norwegian-lambertseter-current.mjs";
@@ -104,7 +107,7 @@ export function nordicRoute(market, facility, now, frederiksbergInScope) {
   const iceland = market === "is" ? icelandPools.find(entry => entry.id === facility.id) : undefined;
   if (iceland?.destination && !iceland.destination(facility,section)) return;
   const danish = market === "dk"
-    ? slagelseHolidayRoute(facility, now) ?? boseiPublicHoursRoute(facility, now) ?? videbaekClosureRoute(facility, now) ?? odsherredYearEndRoute(facility, now) ?? danishDetailedRoute(facility, now) ?? brammingRoute(facility, now) ?? tommerupRoute(facility, now) ?? vordingborgRoute(facility, now) ?? moenaRoute(facility, now) ?? munkeboHolidayRoute(facility, now) ?? billundRoute(facility, now) ?? kildeskovRoute(jetsmarkRoute(danishPools.find(entry => entry.id === facility.id), now), now)
+    ? danishJanuaryRoute(facility, now) ?? danishCurrentWinterRoute(facility, now) ?? maglegaardSchoolRoute(facility, now) ?? slagelseHolidayRoute(facility, now) ?? boseiPublicHoursRoute(facility, now) ?? videbaekClosureRoute(facility, now) ?? odsherredYearEndRoute(facility, now) ?? danishDetailedRoute(facility, now) ?? brammingRoute(facility, now) ?? tommerupRoute(facility, now) ?? vordingborgRoute(facility, now) ?? moenaRoute(facility, now) ?? munkeboHolidayRoute(facility, now) ?? billundRoute(facility, now) ?? kildeskovRoute(jetsmarkRoute(danishPools.find(entry => entry.id === facility.id), now), now)
     : undefined;
   if (danish?.matches && !danish.matches(facility, section)) return { filtersOnly: true };
   const finnishPool = market === "fi" ? finnishPools.find(entry => entry.id === facility.id) : undefined;
