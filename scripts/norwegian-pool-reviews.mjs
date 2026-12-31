@@ -1,6 +1,32 @@
 // Individual basin details as shown on the operator page at the listed review date.
 export const norwegianPoolReviews = [
   {
+    sectionId: "no-kippermoen-idrettssenter",
+    website: "https://www.fritidivefsn.no/aktivitet/svommehall/",
+    destination: ["Kippermoen folkebad","Vefsn kommune","1824","Kippermoen folkebad","Kippermovegen 30, 8661 Mosjøen","indoor",false],
+    url: "https://kippermoen.no/artikler/velkommen-til-v%C3%A5re-nyrenoverte-basseng",
+    checkedAt: "2026-12-31T09:29:00.000Z",
+    digest: "23ec561b4f56c8c41ec8a8d62c9738ccfd19489df7fcdd82c25cd24e29f3223d",
+    inventory: ["25 m basseng"],
+    pools: [
+      { name: "25 m basseng", kind: "lap", length: 25, temperature: [28,28], proof: "Vanntemperatur ligger på 28 grader." },
+      { name: "Barnebassenget", kind: "leisure", add: true, temperature: [34,34], proof: "Vanntemperatur ligger på 34 grader. Her kan de aller minste leke og plaske" },
+      { name: "Terapibassenget", kind: "leisure", add: true, temperature: [34,34], proof: "Vanntemperatur ligger her på 34 grader" },
+    ],
+  },
+  {
+    sectionId: "no-austratt-svommehall",
+    website: "https://austratt.actorsmartbook.no/",
+    destination: ["Austrått svømmehall","Sandnes kommune","1108","Austrått svømmehall","Kjervastadveien 2, 4325 Sandnes, Norge","indoor",false],
+    url: "https://www.sandnes.kommune.no/artikkel/austraatt-svoemmehall",
+    checkedAt: "2026-12-31T09:28:00.000Z",
+    digest: "a2937e0407412eb51078ff1434cc97ee726768a99180f5706a607c24f5bad836",
+    pools: [
+      { name: "25 m basseng", kind: "lap", length: 25, temperature: [27.5,27.5], proof: "Vanntemperatur på 27,5 grader i hovedbassenget og 34 grader i terapibassenget" },
+      { name: "Terapibasseng", kind: "leisure", temperature: [34,34], proof: "Vanntemperatur på 27,5 grader i hovedbassenget og 34 grader i terapibassenget" },
+    ],
+  },
+  {
     sectionId: "no-leknes-svommehall",
     website: "https://www.vestvagoy.kommune.no/samfunn-og-fritid/fritid-frivillighet/svommehall-lofoten-arena/",
     destination: ["Lofoten Arena svømmehall","Vestvågøy kommune","1860","Lofoten Arena svømmehall","Idrettsgata 56, 8370 Leknes","indoor",false],

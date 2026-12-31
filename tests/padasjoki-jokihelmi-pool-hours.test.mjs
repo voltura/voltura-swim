@@ -20,6 +20,31 @@ test("one exact Jokihelmi adapter and bounded Helsinki civil edition",()=>{
   assert.equal(finnishPools.filter(x=>x.id===jokihelmiId).length,1);
   assert.throws(()=>jokihelmiPool.parse("",{url:jokihelmiUrl,checkedAt:"2027-01-31T22:00:00Z"},jokihelmiId),/tarkistusjakso/u);
 });
+test("Jokihelmi accepts only the exact previously bounded public programme", () => {
+  const source = {url:jokihelmiUrl,checkedAt:"2026-12-11T16:45:50.685Z"};
+  const week = [spans([840,1170]),spans([390,570],[840,1170]),spans([840,1170]),
+    spans([390,570],[840,1170]),[],spans([840,1050]),spans([840,1050])];
+  const hours = [
+    {kind:"swim",label:"Yleisuinti",facilityOnly:true,week,validFrom:"2026-12-11",validTo:"2027-01-10",source,notes:[]},
+    {kind:"entry",label:"Sisäänpääsy",week:week.map(row=>row.length?null:[]),validFrom:"2026-12-11",
+      validTo:"2027-01-10",source,notes:["Allastilat sulkeutuvat 30 minuuttia ennen hallin sulkemista. Perjantait ovat tilausuintia varten. Yleistä viimeistä sisäänpääsyaikaa ei ole ilmoitettu."]},
+  ];
+  const dates = [["2026-12-23","2026-12-26",[]],["2026-12-27","2026-12-30",null],
+    ["2026-12-31","2027-01-01",[]],["2027-01-02","2027-01-05",null],["2027-01-06","2027-01-06",spans([840,1050])]];
+  const exceptions = dates.flatMap(([from,to,row])=>hours.map(({kind,label})=>({
+    kind,label,from,to,...(row===null||kind==="entry"&&row.length?{unconfirmed:true}:{intervals:row}),
+  })));
+  const section = {hours,exceptions,holidays:[],sources:{hours:source}};
+  const replacement = {hours:hours.map(h=>({...h,validTo:"2027-01-31",source:{...source,checkedAt:"2026-12-31T12:00:00Z"}})),exceptions};
+  const now = new Date("2026-12-31T12:00:00Z");
+  assert.equal(jokihelmiPool.ownsPrevious(section,replacement,now),true);
+  const changed=structuredClone(section);
+  changed.hours[0].validTo="2027-01-09";
+  assert.equal(jokihelmiPool.ownsPrevious(changed,replacement,now),false);
+  changed.hours[0].validTo="2027-01-10";
+  changed.exceptions[8].intervals[0].end=1080;
+  assert.equal(jokihelmiPool.ownsPrevious(changed,replacement,now),false);
+});
 test("Jokihelmi exact live holiday, source/identity/facts and linked municipal photos",{skip:process.env.JOKIHELMI_LIVE!=="1"},async t=>{
   const base="https://voltura.se/swim/data/fi/";
   const p=await (await fetch(base+"current.v1.json")).json();

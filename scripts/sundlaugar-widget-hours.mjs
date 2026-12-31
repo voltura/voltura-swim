@@ -9,6 +9,9 @@ import { splitIntervals } from "./iceland-pool-hours-shared.mjs";
 // only the reviewed venue, visible article and exact schedule projection;
 // never use another pool in the shared array or infer a missing day.
 const reviewed = new Map([
+  ["gudlaug", ["https://sundlaugar.is/sundlaugasafn/gudlaug/", "Guðlaug, Akranes",
+    "guðlaug, akranes", "ba8109ac1ea305cf69ba1dc724064e3d9439333b6428c563d9e35a2066d6b808",
+    "3919237afa11178cf029697cbc2425f33f4300a96fad308ca74df03be730a794"]],
   ["jadarsbakki", ["https://sundlaugar.is/sundlaugasafn/jadarsbakkalaug-2/", "Jaðarsbakkalaug",
     "jaðarsbakkalaug", "af9d878deca908d528dc6db6c4368fe1a5db0d9b261cdacb6c16c6b44bde3011",
     "e706d0224f2f66af4976e92c67281245ea68db69dffbbb2335d6150bd1046fe5"]],

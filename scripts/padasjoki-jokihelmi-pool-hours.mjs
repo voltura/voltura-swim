@@ -23,11 +23,10 @@ const shaBytes=data=>createHash("sha256").update(data).digest("hex");
 const sha=data=>shaBytes(JSON.stringify(data));
 const fail=scope=>{throw new Error("Jokihelmi: "+scope+" muuttunut; tarkista lähde uudelleen");};
 const cssRevision="7814bbf366ee8793a111355d28861025123450d0d0d30d1c705ec8112e0bd83e";
-// Re-reviewed 2026-12-12 against the live page: operative hours,
-// Christmas ranges (23.-26.12 closed, 31.12-1.1 closed, 6.1 14:00-18:00)
-// and tariffs unchanged; drift = consent-gated taeggie social embed +
-// gym webshop wording. Fail-closed sensitivity kept.
-const reviewedProjection="5d98f535f88cce771883f2db91fbd433e9fe1f886f8cf7cc0371152366813533";
+// Re-reviewed 2026-12-31: the visible holiday dates, ordinary expandable
+// hours, prices and panel dependencies remain unchanged. Bind the new
+// complete projection; retain the exact CSS and accordion checks.
+const reviewedProjection="76faeda545b8e330fff393499e1238651de3f5a38ff88a937d7a44a61b187822";
 const closedUi = tag=>tag.is("script,style,noscript,template,iframe,[hidden],[inert],[aria-hidden=true i],.hidden,.d-none")||
   /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\s*(?:!important)?\s*(?:;|$)/iu.test(tag.attr("style")??"");
 export function jokihelmiProjection(html) {
@@ -146,8 +145,8 @@ const ranges=[
   ["2027-01-06","2027-01-06",[w(840,1050)]],
 ];
 const cutoffNote="Allastilat sulkeutuvat 30 minuuttia ennen hallin sulkemista. Perjantait ovat tilausuintia varten. Yleistä viimeistä sisäänpääsyaikaa ei ole ilmoitettu.";
-function schedule(source) {
-  const boundaries={validFrom:from,validTo:through,source};
+function schedule(source, validTo=through) {
+  const boundaries={validFrom:from,validTo,source};
   // Conditions for entry and private hires are detail metadata; attaching
   // them to the ordinary swimming group suppresses the compact timetable.
   const swim={kind:"swim",label:"Yleisuinti",facilityOnly:true,week,...boundaries,notes:[]};
@@ -223,7 +222,10 @@ export const jokihelmiPool={
     if(source.url!==jokihelmiUrl||!Number.isFinite(Date.parse(source.checkedAt))||Date.parse(source.checkedAt)>now.getTime())return false;
     const own=schedule(source);
     const previousOwn=own.hours.map(h=>({...h,notes:h.kind==="swim"?[cutoffNote]:[]}));
-    return (same(section.hours,own.hours)||same(section.hours,previousOwn))&&
+    // The existing published holiday review ends 10 January. Accept that
+    // exact whole programme, not an arbitrary earlier validity interval.
+    const shortEdition=schedule(source,"2027-01-10").hours;
+    return (same(section.hours,own.hours)||same(section.hours,previousOwn)||same(section.hours,shortEdition))&&
       same(section.exceptions,own.exceptions)&&parsed.hours.every(x=>x.source.url===jokihelmiUrl);
   },
   visitor:visit,

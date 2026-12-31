@@ -1,0 +1,134 @@
+import { isDeepStrictEqual as same } from "node:util";
+import { load } from "cheerio";
+import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
+
+const normalize = text => text.normalize("NFC").replace(/\s+/gu, " ").trim();
+const shop = "https://kauppa.kolmekampusta.fi/en/tuote/public-swimming-at-the-pajulahti-swimming-pool/";
+const title = "Public swimming at Pajulahti pool – single ticket";
+const heading = "Public swimming at the Pajulahti swimming pool";
+const variants = [
+  ["Family ticket", 16], ["Adult", 7], ["Child (under 16 years old)", 4], ["Student or pensioner", 4],
+];
+const checkedAt = "2026-12-31T09:28:00.000Z";
+
+// The operator's selectable product options are hidden until the customer
+// opens the dropdown. Read exactly that enabled dropdown, not search results,
+// unrelated products, an arbitrary hidden node or a displayed minimum price.
+export function pajulahtiTicketArticle(html) {
+  const $ = load(html);
+  if ($("meta[http-equiv=refresh i]").length ||
+      $("head > title").length !== 1 || $("head > title").text() !== title ||
+      $("head link[rel=canonical]").length !== 1 || $("head link[rel=canonical]").attr("href") !== shop ||
+      $("h1").length !== 1 || normalize($("h1").text()) !== heading)
+    throw Error("Pajulahti swimming ticket identity changed");
+  const product = $("#product-89712");
+  const hidden = "[hidden],[inert],[aria-hidden=true i],s,del,strike";
+  const hiddenStyle = /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden|text-decoration(?:-line)?\s*:[^;]*\bline-through)\b/iu;
+  const obscured = node => node.closest(hidden).length || node.parents().addBack().toArray().some(el => hiddenStyle.test($(el).attr("style") ?? ""));
+  if (product.length !== 1 || !product.is(".product.instock.purchasable.product-type-variable") || obscured(product))
+    throw Error("Pajulahti swimming ticket not offered");
+  const dropdown = product.find(".kk-dd"), trigger = dropdown.children("button.kk-dd__btn");
+  const menu = dropdown.children(".kk-dd__menu[role=listbox]");
+  if (dropdown.length !== 1 || trigger.length !== 1 || obscured(trigger) ||
+      trigger.is(":disabled,[aria-disabled=true i]") || trigger.attr("aria-haspopup") !== "listbox" ||
+      trigger.attr("aria-expanded") !== "false" || normalize(trigger.text()) !== "Choose age group…" ||
+      menu.length !== 1 || menu.attr("hidden") === undefined || menu.is("[inert],[aria-hidden=true i]"))
+    throw Error("Pajulahti ticket dropdown changed");
+  const options = menu.children("button.kk-dd__opt[role=option]");
+  if (options.length !== variants.length || menu.children().length !== options.length)
+    throw Error("Pajulahti ticket options changed");
+  const ids = new Set();
+  const seen = options.map((_, el) => {
+    const option = $(el);
+    const main = option.children(".kk-dd__optmain");
+    const name = normalize(main.find(".kk-dd__nm").text());
+    const price = Number(option.attr("data-price"));
+    const id = option.attr("data-id");
+    if (!/^\d+$/u.test(id ?? "") || ids.has(id) ||
+        option.is(":disabled,[aria-disabled=true i],[hidden],[inert],[aria-hidden=true i]") ||
+        hiddenStyle.test(option.attr("style") ?? "") || option.attr("data-name") !== name ||
+        option.attr("aria-selected") !== "false" || main.length !== 1 ||
+        normalize(main.text()) !== name + " " + price + " €")
+      throw Error("Pajulahti selectable ticket changed");
+    ids.add(id);
+    return [name, price];
+  }).get();
+  // Cheerio's map flattens arrays. Preserve the exact option count and names.
+  if (!same(seen, variants.flat())) throw Error("Pajulahti ticket price changed");
+  // Scope the article to the actual named product; other shop products on
+  // this page can change independently. Unhide only the validated dropdown.
+  const copy = product.clone();
+  copy.find(".kk-dd__menu").removeAttr("hidden");
+  const article = nordicPageFingerprint("<html><head>" + $.html($("head > title")) +
+    $.html($("head link[rel=canonical]")) + "</head><body><main>" + $.html($("h1")) +
+    $.html(copy) + "</main></body></html>", shop);
+  if (article.digest !== "5425fdc9bf6b3e5771b3aa9ebe19b73e255531bf2c35e12f15f54f826f6e12ac")
+    throw Error("Pajulahti ticket conditions changed");
+  return article;
+}
+
+const pajulahti = {
+  section: "fi-pajulahden-uimahalli",
+  owner: "Pajulahden uimahalli",
+  operator: "",
+  code: "398",
+  name: "Pajulahden uimahalli",
+  website: "https://www.kolmekampusta.fi/en/leisure/activities/pajulahti-swimming-hall",
+  address: "Pajulahdentie 167, 15560 Nastola",
+  environment: "indoor",
+  url: shop,
+  checkedAt,
+  initialAdmission: [{
+    url: "https://www.kolmekampusta.fi/en/leisure/activities/pajulahti-swimming-hall",
+    checkedAt: "2026-12-12T10:34:00.000Z",
+    title: "Sisäänpääsy",
+    prices: [],
+    terms: [
+      "Yleisöuintivuorot (sivulla syyskausi 2025: ti ja to 18–21, la 19–21.30; uintiaika päättyy 30 min ennen sulkemista) — tarkista ajantasaiset vuorot operaattorilta.",
+      "Liikuntakurssien ja uintileirien ohjelmaan sisältyvät uinnit sisältyvät hintaan; muille ryhmille varaus erikseen.",
+      "Yleisöuinnin hintaa ei ole julkaistu operaattorin sivulla.",
+      "Yleisouintivuorot sivulla edelleen syyskausi 2025 (ti/to 18-21, la 19-21.30) - vuoden 2026 vuoroja/hintaa ei julkaistu operaattorin sivulla.",
+    ],
+  }],
+  offers: [],
+  updated: [{
+    title: "Yleisöuinnin kertalippu",
+    prices: ["Aikuiset 7 €", "Alle 16-vuotiaat 4 €", "Opiskelijat ja eläkeläiset 4 €", "Perhelippu 16 €"],
+    terms: [
+      "Perhelippu kahdelle aikuiselle ja kahdelle alle 16-vuotiaalle tai yhdelle aikuiselle ja kolmelle alle 16-vuotiaalle.",
+      "Verkkokaupan sähköpostivahvistus toimii pääsylippuna. Tarkista ajantasaiset yleisöuintivuorot operaattorilta.",
+    ],
+  }],
+  verify(html) { pajulahtiTicketArticle(html); return true; },
+};
+
+const tervo = {
+  section: "fi-tervon-avantouintipaikka",
+  owner: "Tervon avantouintipaikka",
+  operator: "Tervon kunta",
+  code: "844",
+  name: "Tervon avantouintipaikka",
+  website: "https://www.suomi.fi/palvelut/palvelupiste/avantouinti-tervon-kunta/ea4d7116-0a21-4f3b-b5e1-531809c40efc",
+  address: "Lekunniementie 2, 72210 Tervo",
+  environment: "outdoor",
+  url: "https://www.tervo.fi/vapaa-aika-ja-hyvinvointi/liikunta/uimarannat-ja-avantouinti/",
+  checkedAt,
+  // Season dates aren't specified; cap this reviewed winter edition at the
+  // end of April and require another review rather than certify next year.
+  through: "2027-04-30",
+  digest: "de1a7ee77b3681bbf54320720e644ecf79008513d670a90efcce116805ac4bcb",
+  evidence: [
+    "Tervon kunnan avantouintipaikka sijaitsee Tervonsalmen Venesatamassa, Lekunniementien päässä",
+    "Avantouinnin kausimaksu syksystä kevääseen on 18,33 € (sis. alv).",
+    "Kausimaksun maksamalla saat uintioikeuden avantouintipaikalle ja käyttöösi avaimen pukutiloihin.",
+  ],
+  initialAdmission: [],
+  offers: [],
+  updated: [{
+    title: "Avantouinnin kausimaksu",
+    prices: ["Kausimaksu 18,33 € (sis. alv)"],
+    terms: ["Syksystä kevääseen; maksu sisältää uintioikeuden ja pukutilojen avaimen. Tarkkoja kausipäiviä ei ole julkaistu."],
+  }],
+};
+
+export const finnishMissingTickets = [pajulahti, tervo];

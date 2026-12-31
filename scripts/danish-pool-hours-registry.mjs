@@ -89,6 +89,7 @@ import {
 import { aabenraaPools } from "./aabenraa-pool-hours.mjs";
 
 import { copenhagenOutdoorPools } from "./copenhagen-outdoor-season.mjs";
+import { copenhagenHarbourPools } from "./copenhagen-harbour-hours.mjs";
 
 import { lalandiaPools } from "./lalandia-holiday-hours.mjs";
 
@@ -198,6 +199,7 @@ export const danishPools = [
   ...aalborgPools,
   ...lalandiaPools,
   ...copenhagenOutdoorPools,
+  ...copenhagenHarbourPools,
   ...aabenraaPools,
   { id: "dk-frederikshavn-svoemmehal", url: frederikshavnHoursUrl, parse: parseFrederikshavnPublishedHours, extra: fetchFrederikshavnChristmas },
   { id: "dk-skagen-kultur-og-fritidscenter", url: skagenHoursUrl, parse: parseSkagenPool, extra: fetchSkagenPoster },

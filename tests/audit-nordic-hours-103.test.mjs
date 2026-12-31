@@ -1361,7 +1361,7 @@ import { finnishYearEndEditions, finnishYearEndPool } from "../scripts/finnish-y
 function yearEndFinland(key) {
   const spec = finnishYearEndEditions.find(row => row.id.startsWith("fi-" + key));
   const other = "<title>Poikkeavat ajat</title><p>1.1.2027 suljettu</p>";
-  const source = { url: spec.url, checkedAt };
+  const source = { url: spec.url, checkedAt: spec.from ? spec.from + "T12:00:00Z" : checkedAt };
   const entry = finnishYearEndPool({ ...spec, proof: winterDocument(winterFixture).digest,
     extraProof: winterDocument(other).digest });
   const result = entry.parse(winterFixture, source, spec.id, other);
@@ -1377,7 +1377,7 @@ test("Finnish holiday changes require both the exact preceding programme and unc
       hours: [], exceptions: [], sources: { hours: { url: spec.website ?? spec.url, checkedAt: "" } },
     };
     const f = { id: spec.id, name: spec.name, municipalityCode: spec.code, sections: [section] };
-    const now = new Date(checkedAt);
+    const now = new Date(source.checkedAt);
     assert.ok(entry.matches(f, section), spec.id);
     assert.equal(entry.matches(f, { ...section, website: "https://example.test/other" }), false);
     assert.ok(entry.ownsPrevious(section, result, now), spec.id);
@@ -1391,11 +1391,57 @@ test("Finnish holiday changes require both the exact preceding programme and unc
     if (spec.extraUrl) assert.throws(() => entry.parse(winterFixture, source, spec.id, other + "<p>10–12</p>"), /review/u);
     for (const group of result.hours) {
       assert.equal(group.week.length, 7);
-      assert.equal(group.validFrom, group.label === spec.morningLabel ? "2027-01-11" : "2026-12-30");
+      assert.equal(group.validFrom, group.label === spec.morningLabel ? "2027-01-11" : spec.from ?? "2026-12-30");
       assert.ok(group.validTo >= group.validFrom);
       assert.deepEqual(group.source, source);
     }
   }
+});
+
+test("Kuhmo extends only its published new dates, Muurame restores its corrected spring week, and Vierumäki drops expired holiday evidence", () => {
+  const cases = [
+    { key: "kuhmon", old(section) {
+      section.hours.forEach(h => { h.validTo = "2027-01-10"; });
+      section.exceptions = section.exceptions.filter(e => e.to <= "2027-01-10");
+    } },
+    { key: "muuramen", old(section) {
+      section.hours.forEach(h => { h.validTo = "2027-01-06"; h.week = Array(7).fill(null); });
+    } },
+    { key: "vierumaen", old(section) {
+      section.hours.forEach(h => { h.validFrom = "2026-12-30"; });
+      section.hours[0].notes.pop();
+      section.exceptions = ["swim", "entry"].flatMap(kind => [{
+        from: "2026-12-30", to: "2026-12-30", kind,
+        intervals: [{ start: 600, end: kind === "swim" ? 1260 : 1230 }],
+      }, ...section.exceptions.filter(e => e.kind === kind)]);
+    } },
+  ];
+  for (const {key, old} of cases) {
+    const {spec, entry, result, source} = yearEndFinland(key);
+    const section = structuredClone({...result, holidays: [], sources: { hours: source }});
+    old(section);
+    assert.equal(finnishPreviousProgramme(section), spec.previousEdition);
+    assert.ok(entry.ownsPrevious(section, structuredClone(result), new Date(source.checkedAt)));
+    section.exceptions[0].intervals.push({start: 60, end: 100});
+    assert.equal(entry.ownsPrevious(section, structuredClone(result), new Date(source.checkedAt)), false);
+  }
+  const kuhmo = yearEndFinland("kuhmon").rows;
+  assert.deepEqual(kuhmo("2027-01-11"), []);
+  assert.deepEqual(kuhmo("2027-01-12"), [{start: 810, end: 1170}]);
+  assert.deepEqual(kuhmo("2027-01-16", "entry"), [{start: 600, end: 930}]);
+  assert.deepEqual(kuhmo("2027-01-17"), []);
+  assert.equal(kuhmo("2027-01-18"), null);
+  const muurame = yearEndFinland("muuramen").rows;
+  assert.deepEqual(muurame("2027-01-03"), []);
+  assert.deepEqual(muurame("2027-01-04"), [{start: 840, end: 1200}]);
+  assert.deepEqual(muurame("2027-01-06"), [{start: 840, end: 1200}]);
+  assert.deepEqual(muurame("2027-01-08", "entry"), [{start: 375, end: 540}, {start: 840, end: 1140}]);
+  assert.deepEqual(muurame("2027-01-31"), [{start: 720, end: 1050}]);
+  assert.equal(muurame("2027-02-01"), null);
+  const vierumaki = yearEndFinland("vierumaen");
+  assert.equal(vierumaki.rows("2026-12-30"), null);
+  assert.deepEqual(vierumaki.rows("2026-12-31"), [{start: 600, end: 1260}]);
+  assert.match(vierumaki.result.hours[0].notes.join(" "), /Tunnelmauinti/u);
 });
 
 test("Finnish New Year timetables separate water exits, admission, restricted hours and 2027 changes", () => {
@@ -1543,7 +1589,7 @@ test("Finnish holiday calendars distinguish both small pools, Epiphany, morning 
   const muura = yearEndFinland("muuramen").rows;
   assert.equal(muura("2026-12-30","entry")[0].end,990);
   assert.deepEqual(muura("2027-01-02"),[]);
-  assert.equal(muura("2027-01-04"),null);
+  assert.deepEqual(muura("2027-01-04"),[{start:840,end:1200}]);
   assert.deepEqual(muura("2027-01-06"),[{start:840,end:1200}]);
   const polskis = yearEndFinland("jalasjarven");
   assert.equal(polskis.rows("2027-01-03"),null);
@@ -1969,7 +2015,7 @@ test("Finnish winter clocks protect separate cashier breaks, maintenance and hol
   assert.deepEqual(get("siilashallin")("2027-01-06"), [{ start: 780, end: 960 }]);
   assert.deepEqual(get("kuhmon")("2027-01-05"), [{ start: 600, end: 930 }]);
   assert.deepEqual(get("kuhmon")("2027-01-05", "entry"), [{ start: 600, end: 930 }]);
-  assert.equal(yearEndFinland("kuhmon").result.hours[0].validTo, "2027-01-10");
+  assert.equal(yearEndFinland("kuhmon").result.hours[0].validTo, "2027-01-17");
   assert.deepEqual(get("liperin")("2027-01-04"), [{ start: 540, end: 1090 }]);
   assert.match(yearEndFinland("liperin").result.hours[0].notes[0], /vesipeuhupäivä/u);
   assert.equal(yearEndFinland("liperin").result.hours[0].validTo, "2027-01-06");

@@ -16,6 +16,7 @@ import { finnishBookingTickets } from "./fi-booking-tickets.mjs";
 
 import { puikkariTickets } from "./northern-ostrobothnia-pool-hours.mjs";
 import { uunisaunaTickets } from "./fi-uunisauna-tickets.mjs";
+import { finnishMissingTickets } from "./fi-missing-tickets.mjs";
 
 // A replacement link or booking quote must be read successfully on the
 // publisher before it can supersede an earlier price, even on the first run.
@@ -26,6 +27,7 @@ const liveChecks = new Set([
   ...finnishWinterTickets,
   ...finnishGeoparkTickets,
   ...finnishSaunaVisitorTickets,
+  ...finnishMissingTickets,
 ]);
 const reviews = [...finnishTicketReviews, ...finnishTicketTables, ...liveChecks];
 const slots = ticketReviewSlots(reviews.map(item => item.url));
@@ -90,6 +92,15 @@ export function applyReviewedFinnishTickets(catalogue, checkedAt) {
 }
 
 function updateOffers(item, section, checkedAt) {
+  // A new published tariff may replace only an explicitly reviewed empty
+  // admission state, never independently edited or already priced data.
+  if (item.initialAdmission && isDeepStrictEqual(section.admission, item.initialAdmission) &&
+      item.initialAdmission.every(row => !row.prices?.length && Date.parse(row.checkedAt) < Date.parse(checkedAt)) &&
+      item.updated?.length && item.updated.every(row => row.prices?.length)) {
+    section.admission = item.updated.map(value => ({ ...structuredClone(value), url: item.url, checkedAt }));
+    retirePriceNote(section, item, checkedAt);
+    return true;
+  }
   // Another page may cover a different service at the same site. Do not
   // re-date its ticket, a later decision, or an edited translation.
   const offers = section.admission?.filter(row => row.prices?.length &&

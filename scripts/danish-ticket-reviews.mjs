@@ -1,6 +1,22 @@
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const danishTicketReviews = [
   {
+    sectionId: "dk-fladsaa-svoemmehal",
+    url: "https://fladsaahallen.dk/svoemmehallen-2?mobile_ver=0",
+    checkedAt: "2026-12-31T09:28:00.000Z",
+    from: "2026-12-31T23:00:00Z",
+    until: "2027-12-31T23:00:00Z",
+    destination: ["Fladså Svømmehal","Fladsåhallen","370","Fladså Svømmehal","Mogenstrup Parkvej 10, 4700 Næstved","indoor",false],
+    digest: "b6375bcc2e87244baf814df3f0ba9977648ffb02c10b9007baed2c5e4db39da2",
+    proofs: ["Billetpriser pr. 1.januar 2027 Voksne Enkeltbillet 45 kr. 10-turskort 400 kr. Årskort 1500 kr.", "Børn under 14 år Enkeltbillet 35 kr. 10-turskort 280 kr.", "Seniorer 67 + år Enkeltbillet 35 kr. 10-turskort 280 kr. Årskort 1000 kr.", "betaling i svømmehallen via mobile pay ell. visa/dankort"],
+    previous: {url:"https://fladsaahallen.dk/svoemmehallen-2?mobile_ver=0",checkedAt:"2026-12-30T09:46:15.320Z",title:"Entré",scope:"Enkeltbillet",prices:["Voksen 40 kr.","Barn under 14 år eller pensionist over 65 år 30 kr."],terms:[]},
+    offer: {
+      title:"Entré",scope:"Enkeltbillet fra 1. januar 2027",
+      prices:["Voksen 45 kr.","Barn under 14 år 35 kr.","Senior fra 67 år 35 kr.","10-turskort, voksen 400 kr.","10-turskort, barn eller senior 280 kr."],
+      terms:["Betaling i svømmehallen via MobilePay eller Visa/Dankort."],
+    },
+  },
+  {
     sectionId: "dk-herfoelge-svoemmehal",
     website: "https://svoemmeland.dk/herfoelge-svoemmehal.16879.aspx",
     url: "https://www.ksk.dk/page/offentligt-aaben",
@@ -536,6 +552,7 @@ export const danishTicketReviews = [
     sectionId: "dk-fladsaa-svoemmehal",
     url: "https://fladsaahallen.dk/svoemmehallen-2?mobile_ver=0",
     checkedAt: "2026-12-30T04:21:55.627Z",
+    until: "2026-12-31T23:00:00Z",
     proofs: ["Billetpriser Voksen","40 kr. Barn u/14 + pens. o/65 år","30 kr."],
     destination: ["Fladså Svømmehal","Fladsåhallen","370","Fladså Svømmehal","Mogenstrup Parkvej 10, 4700 Næstved","indoor",false],
     digest: "9bd7f8c2ba8db9a001e2e40cb8d2037e09f8f10b1eb13eaf7930c4f6fa145f45",

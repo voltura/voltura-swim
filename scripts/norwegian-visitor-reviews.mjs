@@ -1,6 +1,18 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
   {
+    sectionId: "no-kippermoen-idrettssenter",
+    website: "https://www.fritidivefsn.no/aktivitet/svommehall/",
+    destination: ["Kippermoen folkebad","Vefsn kommune","1824","Kippermoen folkebad","Kippermovegen 30, 8661 Mosjøen","indoor",false],
+    url: "https://kippermoen.no/artikler/velkommen-til-v%C3%A5re-nyrenoverte-basseng",
+    checkedAt: "2026-12-31T09:29:00.000Z",
+    digest: "23ec561b4f56c8c41ec8a8d62c9738ccfd19489df7fcdd82c25cd24e29f3223d",
+    amenities: {
+      sauna: "Besøket kan du runde av med en avslappende stund i våre badstuer.",
+      accessible: "Her er det både rullestolrampe og heis som går ned i bassenget.",
+    },
+  },
+  {
     "sectionId": "no-vestkantbadet",
     "destination": [
       "Vestkantbadet",

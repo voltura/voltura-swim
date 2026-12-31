@@ -31,16 +31,16 @@ const day = (value, offset = 0) => {
 
 function project(spec, source) {
   const calendar = spec.schedule();
-  const validTo = spec.through ?? through;
+  const validFrom = spec.from ?? from, validTo = spec.through ?? through;
   const hours = [], exceptions = [];
   function programme(kind, label, rows, changes, offset, notes = []) {
     if (rows.length !== 7) throw Error("Incomplete year-end swimming week");
-    const group = hoursEntry(label, kind, rows.map(row => day(row, offset)), from, validTo, source);
+    const group = hoursEntry(label, kind, rows.map(row => day(row, offset)), validFrom, validTo, source);
     group.notes = notes;
     hours.push(group);
     const dated = new Map(Object.entries(changes).map(([key, row]) =>
       [date(key), row === null ? "unconfirmed" : day(row, offset)]));
-    exceptions.push(...exceptionListForKind(dated, holidays, from, validTo, kind));
+    exceptions.push(...exceptionListForKind(dated, holidays, validFrom, validTo, kind));
   }
   programme("swim", calendar.label ?? "Yleisöuinti", calendar.week, calendar.changes, calendar.waterOffset, calendar.notes);
   if (calendar.facilityOnly) hours[0].facilityOnly = true;
@@ -104,7 +104,7 @@ export function finnishYearEndPool(spec) {
     parse(html, source, key, extraHtml) {
       const today = dateIn(source);
       if (id === "fi-ikaalisten-kylpyla") html = html.replace(ikaalinenClock, "");
-      if (key !== id || source.url !== url || today < from || today > (spec.through ?? through) ||
+      if (key !== id || source.url !== url || today < (spec.from ?? from) || today > (spec.through ?? through) ||
         ![spec.proof, spec.alternate].includes(winterDocument(html, { allowRepeatedTitle: spec.repeatedTitle }).digest) ||
         extraUrl && (!extraHtml || winterDocument(extraHtml).digest !== spec.extraProof)) {
         throw Error(id + " published Finnish holiday timetable or notices need review");
@@ -120,7 +120,8 @@ export function finnishYearEndPool(spec) {
       if (section.hours.some(group => !(Date.parse(group.source?.checkedAt) <= +new Date(now)))) return false;
       const supplement = section.sources.hoursSupplement;
       const prior = source.url === before && (!supplement || supplement.url === (spec.previousSupplement ?? extraUrl) &&
-        Date.parse(supplement.checkedAt) <= +new Date(now)) && finnishPreviousProgramme(section) === spec.previous;
+        Date.parse(supplement.checkedAt) <= +new Date(now)) &&
+        [spec.previous, spec.previousEdition].includes(finnishPreviousProgramme(section));
       const current = project(spec, source);
       const later = laterHours(spec, section) ?? [];
       if (prior && section.hours.some(h => h.validTo > (spec.through ?? through)) && !later.length) return false;
@@ -134,7 +135,7 @@ export function finnishYearEndPool(spec) {
 
 export function finnishYearEndRoute(legacy, now) {
   const spec = legacy && finnishYearEndEditions.find(row => row.id === legacy.id);
-  if (!spec || spec.first || dateIn({ checkedAt: now }) < from) return legacy;
+  if (!spec || spec.first || dateIn({ checkedAt: now }) < (spec.from ?? from)) return legacy;
   const pool = finnishYearEndPool(spec);
   // Keep the existing location, registry ID and facility checks for adapters
   // whose source also covers other fields. This review concerns hours only.
@@ -324,12 +325,13 @@ function vierumaki() {
   // The closing clock on this page is the water exit itself.
   return {
     week: ["8-20", "8-20", "13-20", "13-20", "13-20", "10-20", "10-19"],
-    changes: { 30: "10-21", 31: "10-21", 1: "10-21", 2: "10-21", 3: "10-21", 4: "10-21",
+    changes: { 31: "10-21", 1: "10-21", 2: "10-21", 3: "10-21", 4: "10-21",
       5: "13-20", 6: "10-17" },
     entryLabel: "Lipunmyynti", ticketOffset: -30,
     notes: [
       "Uinnin jälkeen pesu- ja pukutiloista on poistuttava 30 minuutissa. Kahvila Pihkalan ollessa suljettuna rannekkeet saa Fennadan vastaanotosta.",
       "Kuntoaltaan viidestä radasta yksi on vesijuoksulle. Vesijumppa käyttää osaa virkistysaltaasta 3.1.2027 klo 10–10.30.",
+      "Tunnelmauinti 31.12.2026 klo 19–21: kirkkaat valot himmennetään.",
     ],
   };
 }
@@ -424,10 +426,10 @@ function polskis() {
 }
 
 function muurame() {
-  // The spring header gives an end before its start. Publish only the
-  // individually dated rows, including the independent 6 January notice.
+  // The operator corrected the spring term to 4.1.–16.5.2027. The
+  // preceding dated rows override the ordinary week until 4 January.
   return {
-    week: Array(7).fill(null), ticketOffset: -60,
+    week: ["14-20", "14-20", "6:15-10+14-20", "14-20", "6:15-10+14-20", "12-17:30", "12-17:30"], ticketOffset: -60,
     changes: { 30: "11-17.30", 31: "", 1: "", 2: "", 3: "", 6: "14-20" },
     notes: ["Poistu uimahallista viimeistään puoli tuntia uintiajan päätyttyä."],
   };
@@ -735,7 +737,8 @@ function kuhmo() {
   return {
     week: Array(7).fill(null),
     changes: { 30: "10-20", 31: "", 1: "", 2: "", 3: "", 4: "13-20", 5: "10-16", 6: "",
-      7: "13-20", 8: "13-20", 9: "10-16", 10: "" },
+      7: "13-20", 8: "13-20", 9: "10-16", 10: "", 11: "", 12: "13:30-20", 13: "13:30-20",
+      14: "13:30-20", 15: "13:30-20", 16: "10-16", 17: "" },
     waterOffset: -30, ticketOffset: -30,
     notes: [
       "Käyntiaika on kaksi tuntia pukeutuminen ja peseytyminen mukaan lukien. Suihkutiloista on poistuttava 15 minuuttia ennen hallin sulkemista.",
@@ -900,9 +903,10 @@ export const finnishYearEndEditions = [
   { id: "fi-vierumaen-uimahalli", code: "111", name: "Vierumäen uimahalli",
     website: "https://vierumaki.fi/sports-services-main-page/swimming",
     url: "https://vierumaki.fi/liikuntapalveluiden-paasivu/liikuntatilat-ja-liikuntapaikat/uimahalli",
-    proof: "682a2cdab10be7df23ee93648d3102fcab477b37e4ff00db9bfc16b9c2c10a72",
+    proof: "20b9aa67831f58d0f57bc5b661ff6a1efe753ee8d124aa8444eeb9bd806f187a",
     previous: "12b05546838dda41a55f7de7397fc44e900eeb74c6d53b61e4bcddc917397e8d",
-    schedule: vierumaki },
+    previousEdition: "d7010db4bdcc610b05ae0a360c5686d77b658a1913cea8735f40f978bba4cd56",
+    from: "2026-12-31", schedule: vierumaki },
   { id: "fi-loiske-ahtari", code: "989", name: "Loiske Ähtäri",
     website: "https://api.lipas.fi/v1/sports-places/613252",
     url: "https://www.ahtari.fi/index.php/vapaa-aika-ja-liikunta/liikunta-ja-ulkoilu/uimahalli-loiske",
@@ -953,9 +957,10 @@ export const finnishYearEndEditions = [
     through: "2027-01-09", schedule: polskis },
   { id: "fi-muuramen-uimahalli", code: "500", name: "Muuramen uimahalli",
     url: "https://www.muurame.fi/palvelut/uimahalli-kuntosali-aallotar/",
-    proof: "084eee11c0a7d89d2c459cd8af0c12297de27a067cf6746da744bab682da1ca5",
+    proof: "c3165b8b3942562adc8ecebb4fb7660d1b84a85bdb7425493f22cb578d2f4899",
     previous: "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-    through: "2027-01-06", first: true, schedule: muurame },
+    previousEdition: "fa2441e394357e2ca918ba0a25d132a2d575728a692abf88185f0fa7f5bdab32",
+    first: true, schedule: muurame },
   { id: "fi-kylpyla-vesileppis", code: "420", name: "Kylpylä Vesileppis",
     url: "https://www.vesileppis.fi/palvelut/kylpyla/",
     proof: "f6c449cb25350bec72b7bd66bc9f915770ae45068924b4526b841c5e451146cc",
@@ -1109,9 +1114,10 @@ export const finnishYearEndEditions = [
   { id: "fi-kuhmon-uimahalli", code: "290", name: "Kuhmon uimahalli",
     website: "https://api.lipas.fi/v1/sports-places/505862",
     url: "https://www.kuhmo.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntapaikat/uimahalli/",
-    proof: "fc491aec707c74a1b86fa24865e2f265d8eb31cf29e1e5843c9a78c733634801",
+    proof: "17f43fbc855d2385b2eecbc2c4021f3d29ea9fc0c42550c1e6890b9d7e447199",
     previous: "76677be18b3cae9c181a19a625a04ec7e1d43631c157c0441429499bb0994f7e",
-    through: "2027-01-10", schedule: kuhmo },
+    previousEdition: "9eef9ac1c192be7fe5bb0abff5031b119d8bcc70b8ad89a91c23981ce1c7ee37",
+    through: "2027-01-17", schedule: kuhmo },
   { id: "fi-liperin-uimahalli-liprakka", code: "426", name: "Liperin uimahalli Liprakka",
     url: "https://www.liperi.fi/vapaa-aika/liikunta-ja-ulkoilu/sisaliikuntapaikat/uimahalli/",
     proof: "a4271cc4f8e1e42b1a41a1a13add3d9dd853187aa82ebc920b99036638f6aa37",

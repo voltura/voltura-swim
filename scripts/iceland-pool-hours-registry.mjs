@@ -1,4 +1,5 @@
 import { parliamentSpaForRefresh } from "./parliament-spa-hours.mjs";
+import { akranesHolidayVenues } from "./akranes-holiday-hours.mjs";
 import { hreyfingForRefresh } from "./hreyfing-spa-hours.mjs";
 // Wired registry — scripts/prepare-nordic-catalogue.mjs refreshes exactly
 // these Icelandic venues. Built from the venue-level `*VenuesForRefresh()`
@@ -130,6 +131,8 @@ const slugToId = {
   "sundholl-isafjardar": "is-sundholl-isafjardar",
   "sundlaugin-a-thingeyri": "is-sundlaugin-thingeyri",
   "jadarsbakki": "is-jadarsbakkalaug",
+  "bjarnalaug": "is-bjarnalaug",
+  "gudlaug": "is-gudlaug",
   "kirkjubaejarklaustur": "is-sundlaugin-kirkjubaejarklaustri",
   "laugarvatn": "is-sundlaugin-laugarvatni",
   "laugaskard": "is-sundlaugin-laugaskardi",
@@ -219,6 +222,7 @@ const descriptors = [
   ...hvolsvollurVenuesForRefresh(),
   ...isafjardarbaerVenuesForRefresh(),
   ...jadarsbakkiVenuesForRefresh(),
+  ...akranesHolidayVenues(),
   ...kirkjubaejarklausturVenuesForRefresh(),
   ...laugarvatnVenuesForRefresh(),
   ...laugaskardVenuesForRefresh(),
@@ -271,6 +275,7 @@ export const icelandPools = descriptors
       id,
       slug: entry.slug,
       url: entry.url,
+      ...(entry.through ? { through: entry.through } : {}),
       ...(entry.extraUrl ? { extraUrl: entry.extraUrl } : {}),
       ...(entry.destination || entry.matches ? { destination: entry.destination ?? entry.matches } : {}),
       ...(entry.owns ? { owns: entry.owns } : {}),

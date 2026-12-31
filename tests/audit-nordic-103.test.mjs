@@ -457,7 +457,16 @@ for (const seed of [denmark, norway, iceland]) {
             .some(page => page.rules.includes(rule));
           assert.equal(planned(early), false);
           assert.equal(planned(at), true);
-          assert.equal(apply(early), false);
+          const preceding = ordered.find(candidate => candidate !== rule && !candidate.from &&
+            Date.parse(candidate.checkedAt) <= Date.parse(early) &&
+            (!candidate.until || Date.parse(early) < Date.parse(candidate.until)));
+          // Immediately before a future edition, the previous still-valid
+          // static tariff may be applied, but the future edition itself must not.
+          assert.equal(apply(early), Boolean(preceding));
+          if (preceding) {
+            assert.deepEqual(section.admission,[{url:preceding.url,checkedAt:preceding.checkedAt,...preceding.offer}],id);
+            delete section.admission;
+          }
           assert.equal(apply(at), false);
           assert.equal(recordNordicTicket(section, rule, { url: rule.url, checkedAt: early }, true), false);
           assert.equal(recordNordicTicket(section, rule, { url: rule.url, checkedAt: at }, true), true, id);

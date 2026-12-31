@@ -75798,7 +75798,7 @@
         { "from": "2026-12-24", "to": "2026-12-24", "pattern": "^Undantag 24, 26, 31/12 har vi öppet (.+)$" },
         { "from": "2026-12-25", "to": "2026-12-25", "pattern": "^25/12 har vi öppet (.+)$" },
         { "from": "2026-12-26", "to": "2026-12-26", "pattern": "^Undantag 24, 26, 31/12 har vi öppet (.+)$" },
-        { "from": "2026-12-31", "to": "2026-12-31", "pattern": "^Undantag 24, 26, 31/12 har vi öppet (.+)$" }
+        { "from": "2026-12-31", "to": "2026-12-31", "pattern": "^Undantag (?:24, 26, 31/12 har vi öppet|31/12, då har vi öppet) (.+)$" }
       ]
     },
     "booking": [{ "title": "Boka wellnessentré", "url": "https://boka.se/ScandicKarlskrona" }],

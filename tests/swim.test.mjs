@@ -6375,6 +6375,16 @@ test("Scandic Karlskrona publishes only its verified winter wellness hours", asy
   assert.deepEqual(hoursFor(section, winter, "2027-01-13"), [{ start: 900, end: 1245 }]);
   assert.deepEqual(parse("2027-03-01").hours, []);
   assert.equal(parse("2027-03-01").sources.hours.checkedAt, "");
+  const current = html.replace(/<p>Till och med 20\/12<\/p>.*?<p>Sön 11:00-16.45<\/p>/s, "")
+    .replace("Undantag 24, 26, 31/12 har vi öppet", "Undantag 31/12, då har vi öppet")
+    .replace("<p>25/12 har vi öppet 11:00-20:45</p>", "");
+  const parseCurrent = page => parseRegistered(venue, page, undefined, "2026-12-31", "2026-12-31T12:00:00Z").sections[0];
+  const [currentHoliday, currentWinter] = parseCurrent(current).hours;
+  const currentSection = parseCurrent(current);
+  assert.deepEqual(hoursFor(currentSection, currentHoliday, "2026-12-31"), [{ start: 660, end: 885 }]);
+  assert.deepEqual(hoursFor(currentSection, currentHoliday, "2027-01-01"), [{ start: 660, end: 1005 }]);
+  assert.deepEqual(hoursFor(currentSection, currentWinter, "2027-01-11"), []);
+  assert.throws(() => parseCurrent(current.replace("31/12, då har vi öppet", "30/12, då har vi öppet")), /Missing reviewed spa exception/);
 });
 
 test("public water park hours apply only within the operator's dated edition", async () => {

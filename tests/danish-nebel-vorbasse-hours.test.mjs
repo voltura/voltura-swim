@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { nebelVorbassePools } from "../scripts/danish-nebel-vorbasse-hours.mjs";
 import { danishPools } from "../scripts/danish-pool-hours-registry.mjs";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
@@ -55,6 +56,21 @@ test("Nebel parses the visible Danish edition only, separating paid event, closu
   ]) assert.throws(()=>nebel.parse(html,source(nebel),nebel.id,nebelFixture(true)),/last-good/);
   assert.throws(()=>nebel.parse(nebelFixture(),source(nebel),nebel.id,nebelFixture(true).replace("Ons. 23/12","Ons. 2312")),/last-good/);
   assert.throws(()=>nebel.parse(nebelFixture(),{...source(nebel),checkedAt:"2027-01-18T12:00Z"},nebel.id,nebelFixture(true)),/last-good/);
+});
+
+test("Nebel ownership survives independent temperature-source stamps without accepting changed physical pools",async()=>{
+  const f=JSON.parse(await readFile(new URL("./fixtures/nebel-vorbasse-temperature-2026-12-31/dk-noerre-nebel-svoemmehal.json",import.meta.url),"utf8"));
+  const s=f.sections[0], current={url:nebel.url,checkedAt:"2026-12-31T09:30:00.000Z"};
+  assert.ok(s.pools[0].temperatureSource);
+  const makeContext=()=>({facility:f,section:s,source:current,html:nebelFixture(),
+    fetchImpl:async()=>new Response(nebelFixture(true),{headers:{"content-type":"text/html"}})});
+  const supplement=await nebel.extra(makeContext());
+  const result=nebel.parse(nebelFixture(),current,nebel.id,supplement);
+  assert.equal(result.hours[0].source.checkedAt,current.checkedAt);
+  assert.deepEqual(result.exceptions.toSorted((a,b)=>a.from.localeCompare(b.from)),s.exceptions.toSorted((a,b)=>a.from.localeCompare(b.from)));
+  assert.ok(s.pools[0].temperatureSource);
+  s.pools[0].length=12;
+  await assert.rejects(nebel.extra(makeContext()),/Venue no longer matches/);
 });
 
 test("actual immutable DK + both raw official producers; first, steady, affected-source failure and remapped identity",{

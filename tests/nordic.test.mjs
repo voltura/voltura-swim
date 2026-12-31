@@ -1143,16 +1143,17 @@ test("Icelandic wiring registry covers the validated venues", async () => {
     assert.equal(typeof entry.parse, "function");
     assert.equal(typeof entry.slug, "string");
   }
-  // Supplemental evidence is restricted to the exact reviewed venues. The three municipal holiday families share their bulletin.
+  // Supplemental evidence is restricted to the exact reviewed venues. Municipal holiday families share their bulletin.
   assert.deepEqual(
     icelandPools.filter(entry => entry.extraUrl).map(entry => entry.slug).sort(),
-    ["alftaneslaug", "asgardslaug", "bardslaug", "brattahlid", "bylta", "eskifjordur", "faskrudsfjordur", "grettislaug", "grundarfjordur", "gvendarlaug", "hreyfing-spa", "husavik", "hvammsvik", "lindin", "natura-spa", "nautholsvik", "raufarhofn", "reykjabod", "riverside-spa-selfoss", "skogarbod", "stefanslaug-nordfjordur", "sundholl-selfoss", "sundlaug-stokkseyrar", "talknafjordur", "thorlakshofn", "urridaholtslaug", "vok-baths"],
+    ["alftaneslaug", "asgardslaug", "bardslaug", "bjarnalaug", "brattahlid", "bylta", "eskifjordur", "faskrudsfjordur", "grettislaug", "grundarfjordur", "gudlaug", "gvendarlaug", "hreyfing-spa", "husavik", "hvammsvik", "lindin", "natura-spa", "nautholsvik", "raufarhofn", "reykjabod", "riverside-spa-selfoss", "skogarbod", "stefanslaug-nordfjordur", "sundholl-selfoss", "sundlaug-stokkseyrar", "talknafjordur", "thorlakshofn", "urridaholtslaug", "vok-baths"],
   );
   for (const slugs of [
     ["eskifjordur", "faskrudsfjordur", "stefanslaug-nordfjordur"],
     ["sundholl-selfoss", "sundlaug-stokkseyrar"],
     ["husavik", "raufarhofn"],
     ["brattahlid", "bylta", "talknafjordur"],
+    ["bjarnalaug", "gudlaug"],
   ]) {
     const family = slugs.map(slug => icelandPools.find(entry => entry.slug === slug));
     assert.ok(family.every(entry => typeof entry.extra === "function" && typeof entry.destination === "function"));

@@ -1,0 +1,36 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { fladsaaJanuaryRoute, parseFladsaaJanuary, fladsaaJanuarySources as urls } from "../scripts/fladsaa-january-hours.mjs";
+import { nordicRoute } from "../scripts/nordic-routes.mjs";
+import { recordNordicTicket, nordicTicketReviews } from "../scripts/nordic-reviewed-tickets.mjs";
+import { reviewedArticleFingerprint } from "../scripts/nordic-review-article-source.mjs";
+const fixture=async name=>readFile(new URL("./fixtures/fladsaa-january-2026-12-31/"+name,import.meta.url),"utf8");
+const now=new Date("2026-12-31T09:30:00Z"), source={url:urls.front,checkedAt:now.toISOString()};
+const facility=JSON.parse(await fixture("facility.json")), front=await fixture("front.html"),poolHtml=await fixture("pool.html");
+const extra={poolHtml,holidayHash:"dbeaa1a01df8e6e7610cd2b9565229aa7fdc2d69d8316437055e5a7c5611cf55"};
+test("Fladså current ordinary Friday ends at 18; exact dated holiday closures and old hours ownership",()=>{
+  const f=structuredClone(facility),s=f.sections[0],route=fladsaaJanuaryRoute(f,now);
+  assert.ok(route.matches(f,s));assert.equal(nordicRoute("dk",f,now).danish.parse,parseFladsaaJanuary);
+  const p=route.parse(front,source,f.id,extra);
+  assert.deepEqual(p.hours[0].week[4],[{start:390,end:480},{start:660,end:1080}]);
+  for(const day of ["2026-12-31","2027-01-01"])assert.deepEqual(p.exceptions.find(x=>x.from===day)?.intervals,[]);
+  for(const day of ["2027-01-02","2027-01-03"])assert.deepEqual(p.exceptions.find(x=>x.from===day)?.intervals,[{start:540,end:780}]);
+  assert.equal(p.hours[0].facilityOnly,true);assert.equal(p.hours[0].validTo,"2027-01-31");
+  const next=f.sections[0]={...s,hours:p.hours,exceptions:p.exceptions,sources:{...s.sources,hours:source,hoursSupplement:p.hoursSupplement}};
+  assert.ok(route.matches(f,next));next.hours[0].week[4][1].end=1100;assert.equal(route.matches(f,next),false);
+  assert.throws(()=>route.parse(front.replace(urls.christmas,urls.christmas+"changed"),source,f.id,extra),/poster/u);
+  assert.throws(()=>route.parse(front,source,f.id,{...extra,holidayHash:"changed"}),/poster/u);
+  assert.throws(()=>route.parse(front,source,f.id,{...extra,poolHtml:poolHtml.replace("06.30","07.30")}),/page/u);
+  assert.throws(()=>route.parse(front,{...source,checkedAt:"2027-02-01T12:00:00Z"},f.id,extra),/date/u);
+});
+test("Fladså 2027 tariff is not taken early and replaces only the owned active tariff",()=>{
+  const s=structuredClone(facility.sections[0]),review=nordicTicketReviews.get(s.id)[0];
+  const page=reviewedArticleFingerprint(poolHtml,review.url);assert.equal(page.digest,review.digest);
+  assert.ok(review.proofs.every(p=>page.text.includes(p)));
+  assert.equal(recordNordicTicket(s,review,{url:review.url,checkedAt:"2026-12-31T22:59:59Z"},true),false);
+  const later={url:review.url,checkedAt:"2026-12-31T23:00:00Z"};
+  assert.ok(recordNordicTicket(s,review,later,true));assert.match(s.admission[0].prices[0],/45 kr/);
+  const unowned=structuredClone(facility.sections[0]);unowned.admission[0].prices=["Unrelated"];
+  assert.equal(recordNordicTicket(unowned,review,later,true),false);
+});

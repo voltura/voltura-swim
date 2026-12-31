@@ -66,13 +66,15 @@ const schedule = (source, id, validFrom, week, exceptions, supplement) => {
 };
 const closed = day => ({from:day,to:day,intervals:[]});
 const dated = (day,values) => values.length ? {from:day,to:day,kind:"swim",label,intervals:values} : closed(day);
+// Independently reviewed temperature source stamps do not alter the physical venue.
+// Retain every other pool field in the identity comparison.
 const target = ({facility,section}, record) => {
   if (facility?.id !== record.id || facility.name !== record.name || facility.municipalityCode !== record.municipalityCode ||
       facility.operator !== record.operator || facility.upcoming || facility.hotel ||
       facility.sections?.length !== 1 || facility.sections[0] !== section || section?.id !== record.id || section.name !== record.name ||
       section.address !== record.address || section.website !== record.website || section.environment !== "indoor" ||
       section.reservationOnly || section.memberSwimming || section.statusRequired || section.outdoorStatusRequired ||
-      section.location?.length !== 2 || !record.location.every((n,i) => section.location[i] === n) || !same(section.pools,record.pools)) fail("Venue no longer matches exact destination");
+      section.location?.length !== 2 || !record.location.every((n,i) => section.location[i] === n) || !same(section.pools.map(pool=>{const identity={...pool};delete identity.temperatureSource;return identity;}),record.pools)) fail("Venue no longer matches exact destination");
 };
 const orderedExceptions = values => values?.toSorted((a,b)=>a.from.localeCompare(b.from) || a.to.localeCompare(b.to));
 function owned(section,record,source,parsed) {

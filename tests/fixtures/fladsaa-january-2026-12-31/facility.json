@@ -1,0 +1,362 @@
+{
+  "id": "dk-fladsaa-svoemmehal",
+  "name": "Fladså Svømmehal",
+  "municipality": "Næstved",
+  "municipalityCode": "370",
+  "operator": "Fladsåhallen",
+  "directory": "https://svomning.dk/haller/",
+  "sections": [
+    {
+      "id": "dk-fladsaa-svoemmehal",
+      "name": "Fladså Svømmehal",
+      "environment": "indoor",
+      "website": "https://fladsaahallen.dk/svoemmehallen-2?mobile_ver=0",
+      "address": "Mogenstrup Parkvej 10, 4700 Næstved",
+      "location": [
+        55.1784299,
+        11.870159
+      ],
+      "hours": [
+        {
+          "label": "Offentlige åbningstider",
+          "kind": "swim",
+          "week": [
+            [
+              {
+                "start": 390,
+                "end": 480
+              },
+              {
+                "start": 690,
+                "end": 750
+              }
+            ],
+            [
+              {
+                "start": 390,
+                "end": 480
+              },
+              {
+                "start": 660,
+                "end": 1020
+              }
+            ],
+            [
+              {
+                "start": 390,
+                "end": 480
+              },
+              {
+                "start": 660,
+                "end": 780
+              }
+            ],
+            [
+              {
+                "start": 390,
+                "end": 480
+              },
+              {
+                "start": 660,
+                "end": 840
+              }
+            ],
+            [
+              {
+                "start": 390,
+                "end": 480
+              },
+              {
+                "start": 660,
+                "end": 1140
+              }
+            ],
+            [
+              {
+                "start": 360,
+                "end": 420
+              },
+              {
+                "start": 660,
+                "end": 960
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 840
+              }
+            ]
+          ],
+          "validFrom": "2026-12-08",
+          "validTo": "2027-01-31",
+          "source": {
+            "url": "https://fladsaahallen.dk/",
+            "checkedAt": "2026-12-30T18:16:03.404Z"
+          },
+          "notes": []
+        }
+      ],
+      "holidays": [],
+      "exceptions": [
+        {
+          "from": "2026-12-21",
+          "to": "2026-12-21",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 540,
+              "end": 780
+            }
+          ]
+        },
+        {
+          "from": "2026-12-22",
+          "to": "2026-12-22",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 540,
+              "end": 780
+            }
+          ]
+        },
+        {
+          "from": "2026-12-23",
+          "to": "2026-12-23",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 540,
+              "end": 780
+            }
+          ]
+        },
+        {
+          "from": "2026-12-27",
+          "to": "2026-12-27",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 540,
+              "end": 780
+            }
+          ]
+        },
+        {
+          "from": "2026-12-28",
+          "to": "2026-12-28",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 540,
+              "end": 780
+            }
+          ]
+        },
+        {
+          "from": "2026-12-29",
+          "to": "2026-12-29",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 540,
+              "end": 780
+            }
+          ]
+        },
+        {
+          "from": "2026-12-30",
+          "to": "2026-12-30",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 540,
+              "end": 780
+            }
+          ]
+        },
+        {
+          "from": "2027-01-02",
+          "to": "2027-01-02",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 540,
+              "end": 780
+            }
+          ]
+        },
+        {
+          "from": "2027-01-03",
+          "to": "2027-01-03",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 540,
+              "end": 780
+            }
+          ]
+        },
+        {
+          "from": "2026-12-24",
+          "to": "2026-12-24",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 540,
+              "end": 720
+            }
+          ]
+        },
+        {
+          "from": "2026-12-25",
+          "to": "2026-12-25",
+          "kind": "swim",
+          "intervals": []
+        },
+        {
+          "from": "2026-12-26",
+          "to": "2026-12-26",
+          "kind": "swim",
+          "intervals": []
+        },
+        {
+          "from": "2026-12-31",
+          "to": "2026-12-31",
+          "kind": "swim",
+          "intervals": []
+        },
+        {
+          "from": "2027-01-01",
+          "to": "2027-01-01",
+          "kind": "swim",
+          "intervals": []
+        }
+      ],
+      "notices": [],
+      "pools": [
+        {
+          "name": "25 m bassin",
+          "length": 25,
+          "kind": "lap",
+          "lanes": 6,
+          "lanesSource": {
+            "url": "https://svomning.dk/haller/haller_info.php?id=37&tilf=111",
+            "checkedAt": "2026-12-07T16:03:28.976Z"
+          },
+          "temperature": [
+            27.5,
+            27.5
+          ],
+          "temperatureSource": {
+            "url": "https://fladsaahallen.dk/svoemmehallen-2?mobile_ver=0",
+            "checkedAt": "2026-12-30T09:46:15.320Z"
+          }
+        },
+        {
+          "name": "Lille bassin",
+          "kind": "leisure",
+          "temperatureApproximate": 33,
+          "temperatureSource": {
+            "url": "https://fladsaahallen.dk/svoemmehallen-2?mobile_ver=0",
+            "checkedAt": "2026-12-30T09:46:15.320Z"
+          }
+        }
+      ],
+      "amenities": {
+        "sauna": {
+          "available": true,
+          "source": {
+            "url": "https://fladsaahallen.dk/svoemmehallen-2?mobile_ver=0",
+            "checkedAt": "2026-12-12T10:53:14.812Z"
+          }
+        },
+        "hotTub": {
+          "available": null
+        },
+        "gym": {
+          "available": null
+        },
+        "classes": {
+          "available": true,
+          "source": {
+            "url": "https://fladsaahallen.dk/",
+            "checkedAt": "2026-12-30T04:24:35.331Z"
+          }
+        },
+        "divingTower": {
+          "available": false,
+          "source": {
+            "url": "https://fladsaahallen.dk/svoemmehallen-2?mobile_ver=0",
+            "checkedAt": "2026-12-12T12:19:59.144Z"
+          }
+        },
+        "cafe": {
+          "available": true,
+          "source": {
+            "url": "https://www.visitdenmark.dk/danmark/explore/fladsaa-svoemmehal-gdk1058795",
+            "checkedAt": "2026-12-30T05:55:32.451Z"
+          }
+        }
+      },
+      "schedules": [],
+      "booking": [],
+      "sources": {
+        "hours": {
+          "url": "https://fladsaahallen.dk/",
+          "checkedAt": "2026-12-30T18:16:03.404Z"
+        },
+        "facts": {
+          "url": "https://fladsaahallen.dk/svoemmehallen-2?mobile_ver=0",
+          "checkedAt": "2026-12-07T16:03:28.976Z"
+        },
+        "directory": {
+          "url": "https://svomning.dk/haller/haller_info.php?id=37&tilf=111",
+          "checkedAt": "2026-12-07T16:03:28.976Z"
+        },
+        "poolMeasurements": {
+          "url": "https://svomning.dk/haller/haller_info.php?id=37&tilf=111",
+          "checkedAt": "2026-12-07T16:03:28.976Z"
+        },
+        "visit": {
+          "url": "https://fladsaahallen.dk/svoemmehallen-2?mobile_ver=0",
+          "checkedAt": "2026-12-30T09:46:15.320Z"
+        }
+      },
+      "visit": {
+        "notes": [
+          "Der er 65 aflåselige skabe i omklædningen."
+        ],
+        "links": [
+          {
+            "title": "Se åbningstider og adgang",
+            "url": "https://fladsaahallen.dk/svoemmehallen-2?mobile_ver=0"
+          }
+        ]
+      },
+      "photos": [
+        {
+          "url": "https://fladsaahallen.dk/uf/110000_119999/111949/c0f868e4e79e3fbd98a6364462d4c5db.jpg",
+          "source": "https://fladsaahallen.dk/svoemmehallen-2?mobile_ver=0",
+          "publisher": "Fladsåhallen",
+          "caption": "Simbassäng",
+          "cover": true
+        }
+      ],
+      "admission": [
+        {
+          "url": "https://fladsaahallen.dk/svoemmehallen-2?mobile_ver=0",
+          "checkedAt": "2026-12-30T09:46:15.320Z",
+          "title": "Entré",
+          "scope": "Enkeltbillet",
+          "prices": [
+            "Voksen 40 kr.",
+            "Barn under 14 år eller pensionist over 65 år 30 kr."
+          ],
+          "terms": []
+        }
+      ]
+    }
+  ]
+}
