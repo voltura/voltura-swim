@@ -1,3 +1,6 @@
+import { createHash } from "node:crypto";
+import { nordicArticleTicketBaseline } from "./nordic-article-ticket-slot-baseline.mjs";
+
 // The Nordic publisher runs twice an hour. Assign each stable URL to one
 // weekly run, with no more than ceil(unique URLs / 336) per collection.
 const slotsPerWeek = 7 * 24 * 2;
@@ -16,4 +19,33 @@ export function reviewSlot(checkedAt) {
 // daily, leaving a second chance if a run misses a source.
 export function ticketReviewSlots(urls) {
   return new Map([...new Set(urls)].sort().map((url, index) => [url, index * 11 % 24]));
+}
+
+// Keep every already deployed Nordic article tariff in its exact slot.
+// A new URL receives an independent, stable hash assignment rather than
+// shifting all later sorted URLs and leaving otherwise current prices stale.
+const articleTicketBaselines = new Map(Object.entries(nordicArticleTicketBaseline).map(([market, groups]) => {
+  if (groups.length !== 24) throw Error("Invalid Nordic article tariff baseline");
+  const slots = new Map();
+  for (const [slot, group] of groups.entries()) {
+    for (const key of group.split(" ").filter(Boolean)) {
+      if (!/^[A-Za-z0-9_-]{16}$/u.test(key) || slots.has(key)) throw Error("Ambiguous Nordic article tariff baseline");
+      slots.set(key, slot);
+    }
+  }
+  return [market, slots];
+}));
+
+export function stableNordicArticleTicketSlots(market, urls) {
+  const baseline = articleTicketBaselines.get(market);
+  if (!baseline) throw Error("Unknown Nordic article tariff schedule");
+  const slots = new Map(), fingerprints = new Map();
+  for (const url of new Set(urls)) {
+    const hash = createHash("sha256").update(url).digest();
+    const key = hash.subarray(0, 12).toString("base64url");
+    if (fingerprints.has(key) && fingerprints.get(key) !== url) throw Error("Ambiguous Nordic article tariff URL fingerprint");
+    fingerprints.set(key, url);
+    slots.set(url, baseline.get(key) ?? hash.readUInt32BE(12) % 24);
+  }
+  return slots;
 }

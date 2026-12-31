@@ -21,7 +21,7 @@ import { readNordicVisitorDocument } from "./nordic-visitor-document.mjs";
 import { roedbyTariffUrl, readRoedbyTariffDocument } from "./danish-roedby-tariff-source.mjs";
 import { matchesNordicReviewPin, matchesReviewWebsite } from "./nordic-review-destination.mjs";
 import { nordicTicketReviews, recordNordicTicket } from "./nordic-reviewed-tickets.mjs";
-import { reviewSlot, ticketReviewSlots, weeklyReviewSlots } from "./nordic-review-slots.mjs";
+import { reviewSlot, stableNordicArticleTicketSlots, weeklyReviewSlots } from "./nordic-review-slots.mjs";
 import { reviewedArticleFingerprint } from "./nordic-review-article-source.mjs";
 import { nordicVisitorReviews, recordNordicVisitorFacts } from "./nordic-reviewed-visitor-facts.mjs";
 import { nordicPoolReviews, recordNordicPoolReview } from "./nordic-reviewed-pools.mjs";
@@ -62,7 +62,7 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
 }
 for (const market of ["ax", "dk", "no", "is"]) {
   const local = [...pages.values()].filter(page => page.sectionId.startsWith(market + "-"));
-  const prices = ticketReviewSlots(local.filter(page => page.keys.includes("admission")).map(page => page.url));
+  const prices = stableNordicArticleTicketSlots(market, local.filter(page => page.keys.includes("admission")).map(page => page.url));
   const other = weeklyReviewSlots(local.filter(page => !prices.has(page.url)).map(page => page.url));
   for (const page of local) {
     page.slot = prices.get(page.url) ?? other.get(page.url);
