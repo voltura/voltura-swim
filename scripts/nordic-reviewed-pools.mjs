@@ -82,8 +82,8 @@ function recordFirstLayout(section, review, source, rechecked) {
 }
 
 // Upgrade an exact, previously unproven geometry inventory as one
-// observation. Temperature and lane provenance are independent and stay
-// untouched; no other existing dimensions can acquire the new source.
+// observation. Temperature and lane provenance remain independent; only
+// an explicitly witnessed, previously unproven lane count may be added.
 const geometryFields = ["name","kind","length","width","depth","depthMaximum","depthApproximate","swimLength","quantity","restricted"];
 const geometryOf = pool => Object.fromEntries(geometryFields.filter(field => pool[field] !== undefined)
   .map(field => [field, pool[field]]));
@@ -105,7 +105,15 @@ function recordGeometryEdition(section, review, source, rechecked) {
       !(Date.parse(current.checkedAt) >= Date.parse(review.checkedAt)) ||
       !(Date.parse(current.checkedAt) <= Date.parse(source.checkedAt)) ||
       !isDeepStrictEqual(before, next)) return false;
-  for (const [i,pool] of section.pools.entries()) Object.assign(pool, structuredClone(next[i]));
+  for (const [i,pool] of section.pools.entries()) {
+    Object.assign(pool, structuredClone(next[i]));
+    const lanes=review.pools[i].lanes, priorLane=pool.lanesSource;
+    if(Number.isInteger(lanes)&&lanes>0&&(pool.lanes===undefined&&!priorLane||
+        rechecked&&pool.lanes===lanes&&priorLane?.url===source.url&&
+        Date.parse(priorLane.checkedAt)>=Date.parse(review.checkedAt)&&Date.parse(priorLane.checkedAt)<=Date.parse(source.checkedAt))){
+      pool.lanes=lanes;pool.lanesSource=source;
+    }
+  }
   section.sources.poolMeasurements = source;
   return true;
 }

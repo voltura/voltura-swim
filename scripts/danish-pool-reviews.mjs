@@ -4,6 +4,17 @@ import { danishFederationPoolReviews } from "./danish-federation-pool-reviews.mj
 export const danishPoolReviews = [
   ...danishFederationPoolReviews,
   {
+    sectionId:"dk-gudskov-svoemmehal-fyzfit",
+    website:"https://fyzfit.dk/svoemning/",
+    destination:["Gudskov Svømmehal · FyzFit","FyzFit Spa & Wellness","480","Gudskov Svømmehal · FyzFit","Grusgyden 66, 5450 Otterup","indoor",false],
+    url:"https://flipper-gudskov.dk/bassinet",
+    checkedAt:"2026-12-31T03:34:00.000Z",
+    digest:"9f7b2cab08e3dc9750149b2b4947f102742d435e0f27c6602680a2e0a9c73110",
+    geometryPrior:[{name:"Motionsbassin",kind:"lap"}],
+    pools:[{name:"Motionsbassin",kind:"lap",measuredLength:20,lanes:4,
+      proof:"Selve bassinet er 20 m. langt og er muligt at dele op i fire baner."}],
+  },
+  {
     sectionId: "dk-flintholm-svoemmehal",
     website: "https://frederiksbergbadene.frederiksberg.dk/flintholm-svoemmehal",
     destination: ["Flintholm Svømmehal","Frederiksberg Badene","147","Flintholm Svømmehal","Bernhard Bangs Alle 41, 2000 Frederiksberg","indoor",false],

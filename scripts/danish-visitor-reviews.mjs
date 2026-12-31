@@ -1,6 +1,17 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const danishVisitorReviews = [
   {
+    sectionId:"dk-gudskov-svoemmehal-fyzfit",
+    website:"https://fyzfit.dk/svoemning/",
+    destination:["Gudskov Svømmehal · FyzFit","FyzFit Spa & Wellness","480","Gudskov Svømmehal · FyzFit","Grusgyden 66, 5450 Otterup","indoor",false],
+    url:"https://flipper-gudskov.dk/bassinet",
+    checkedAt:"2026-12-31T03:34:00.000Z",
+    digest:"9f7b2cab08e3dc9750149b2b4947f102742d435e0f27c6602680a2e0a9c73110",
+    amenities:{classes:"Vi tilbyder svømmehold fra tre-års alderen og helt op til de ældste motionister."},
+    visitProof:"Der er en en-meters vippe samt fire skamler til hoved- og startspring i den dybe ende.",
+    note:"Flipper Svømmeklub oplyser, at bassinet er 20 meter langt og kan opdeles i fire baner; der er en 1-meter vippe.",
+  },
+  {
     sectionId: "dk-aars-svoemmehal",
     website: "https://www.svommecenter.vesthimmerland.dk/aabningstider-og-priser",
     destination: ["Svømmecenter Vesthimmerland","Vesthimmerlands Kommune","820","Svømmecenter Vesthimmerland","Løgstørvej 65, 9600 Aars","indoor",false],

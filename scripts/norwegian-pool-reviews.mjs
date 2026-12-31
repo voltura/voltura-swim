@@ -1,6 +1,17 @@
 // Individual basin details as shown on the operator page at the listed review date.
 export const norwegianPoolReviews = [
   {
+    sectionId:"no-brattvag-svommehall",
+    website:"https://bra-svom.com/",
+    destination:["Brattvåg svømmehall","Brattvåg Svømmeklubb","1508","Brattvåg svømmehall","Dalevegen, 6270 Brattvåg","indoor",false],
+    url:"https://www.haram.kommune.no/kultur-idrett-og-fritid/idrett/idrettshallar-og-svommehall/",
+    checkedAt:"2026-12-31T03:34:00.000Z",
+    digest:"4e90fc71bdcd0d7d13aca7ff672d321cf114ce1a97092db64a89a799ab588f13",
+    inventory:[],
+    pools:[{name:"Hovedbasseng",kind:"lap",add:true,measuredLength:25,
+      proof:"Svømmehallen har eit 25 m basseng."}],
+  },
+  {
     sectionId: "no-nordlysbadet",
     website: "https://www.nordlysbadet.no/",
     destination: ["Nordlysbadet","Nordlysbadet","5601","Nordlysbadet","Markedsgata 27, 9600 Alta","indoor",false],
