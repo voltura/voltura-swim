@@ -1,6 +1,6 @@
 import { isDeepStrictEqual } from "node:util";
 import { retirePriceNote } from "./nordic-ticket-notes.mjs";
-import { isNordicReviewDestination } from "./nordic-review-destination.mjs";
+import { isNordicReviewDestination, matchesNordicReviewPin, matchesReviewWebsite } from "./nordic-review-destination.mjs";
 import { danishTicketReviews } from "./danish-ticket-reviews.mjs";
 import { norwegianTicketReviews } from "./norwegian-ticket-reviews.mjs";
 import { icelandTicketReviews } from "./iceland-ticket-reviews.mjs";
@@ -55,4 +55,78 @@ export function applyNordicTicketReview(market, facility, section, entry, checke
     if (recordNordicTicket(section, review, { url: review.url, checkedAt: review.checkedAt })) return true;
   }
   return false;
+}
+
+// The two named operators have independently reviewed 2026 tariffs with
+// explicit year-end expiry and adopted, separately verified 2027 successors.
+// If the successor fetch fails, the old price cannot remain publicly current
+// merely because its source was checked less than 24 hours ago. Keep the
+// exact historical receipt in the preceding immutable catalogue and the
+// reviewed rule, and leave the visitor's original links untouched.
+const norway2026Closed = new Set(["no-surnadal-svommehall", "no-bomlo-symjehall"]);
+const norway2026End = "2026-12-31T23:00:00Z";
+export function retireExpiredNorwegianYearTickets(candidate, checkedAt) {
+  const at = Date.parse(checkedAt);
+  const end = Date.parse(norway2026End);
+  if (candidate.market !== "no" || !Number.isFinite(at) || at < end) return false;
+  let changed = false;
+  for (const facility of candidate.facilities) {
+    if (!norway2026Closed.has(facility.id) || facility.sections.length !== 1) continue;
+    const [section] = facility.sections;
+    const rules = nordicTicketReviews.get(section.id) ?? [];
+    const old = rules.find(rule => rule.until === norway2026End);
+    const successor = rules.find(rule => rule.from === norway2026End);
+    if (section.id !== facility.id || !old?.offer || !successor?.offer || !successor.previous ||
+        section.admission?.length !== 1 ||
+        !matchesNordicReviewPin(facility, section, old.destination) ||
+        !matchesNordicReviewPin(facility, section, successor.destination) ||
+        !matchesReviewWebsite(section, old.website ?? old.url) ||
+        !matchesReviewWebsite(section, successor.website ?? successor.url)) continue;
+    const [active] = section.admission;
+    const observed = Date.parse(active.checkedAt);
+    // Exact equality against both reviewed editions' ownership declarations.
+    // No independent offer, amended later check, or mixed tariff is removed.
+    if (!Number.isFinite(observed) || observed < Date.parse(old.checkedAt) || observed >= end ||
+        !isDeepStrictEqual(active, { ...old.offer, url: old.url, checkedAt: active.checkedAt }) ||
+        !isDeepStrictEqual(active, { ...successor.previous, checkedAt: active.checkedAt })) continue;
+    section.admission = [];
+    changed = true;
+  }
+  return changed;
+}
+
+// Bømlo's original visitor note predates the adopted 2027 tariff. Do not
+// retire its uncertainty statement until the exact successor has actually
+// been checked on/after its effective date and published in this section.
+const bomloPreviousNote = "Barn under 12 år må ha med vaksen over 18 år (maks tre barn per vaksen); under 10 år skal den vaksne bade saman med barnet. Frå 10 år kan ein bade åleine med våtkort. Opplæringsbassenget har rampe med rekkverk ned i vatnet. Badebleie er påbode og inkludert i billetten for dei som treng bleie. Fotoforbod. Publisert prislista gjeld 2026; 2027-prisar er ikkje bekrefta.";
+const bomloRetiredPricePhrase = " Publisert prislista gjeld 2026; 2027-prisar er ikkje bekrefta.";
+export function retirePublishedBomloPriceNote(candidate, checkedAt) {
+  const at = Date.parse(checkedAt);
+  const end = Date.parse(norway2026End);
+  if (candidate.market !== "no" || !Number.isFinite(at) || at < end) return false;
+  const id = "no-bomlo-symjehall";
+  const facility = candidate.facilities.find(f => f.id === id);
+  if (facility?.sections.length !== 1) return false;
+  const [section] = facility.sections;
+  const successor = nordicTicketReviews.get(id)?.find(rule => rule.from === norway2026End);
+  if (section.id !== id || !successor?.offer || section.admission?.length !== 1 ||
+      !matchesNordicReviewPin(facility, section, successor.destination) ||
+      !matchesReviewWebsite(section, successor.website ?? successor.url)) return false;
+  const [active] = section.admission;
+  const verified = Date.parse(active.checkedAt), visitAt = Date.parse(section.sources?.visit?.checkedAt);
+  if (!Number.isFinite(verified) || verified < end || verified > at ||
+      !Number.isFinite(visitAt) || visitAt > verified || !sameOffer(active, successor) ||
+      !section.visit?.notes?.includes(bomloPreviousNote)) return false;
+  const remaining = bomloPreviousNote.slice(0, -bomloRetiredPricePhrase.length);
+  const previous = section.visit.notes;
+  // A later review may have reintroduced the exact seed note alongside
+  // the corrected version. Keep every other note and provenance unchanged.
+  let seen = previous.includes(remaining);
+  section.visit.notes = previous.flatMap(note => {
+    if (note !== bomloPreviousNote) return [note];
+    if (seen) return [];
+    seen = true;
+    return [remaining];
+  });
+  return true;
 }

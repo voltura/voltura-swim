@@ -6,6 +6,7 @@ import { reviewSlot } from "./nordic-review-slots.mjs";
 import { stableFinnishTariffSlots } from "./fi-stable-tariff-slots.mjs";
 import { finnishTariffArticle, readFinnishTicketDocument } from "./fi-ticket-documents-proof.mjs";
 import { finnishTicketDocumentReviews } from "./fi-ticket-documents-reviewed.mjs";
+import { finnishAnnualPredecessor } from "./fi-expired-annual-tickets.mjs";
 
 const slots = stableFinnishTariffSlots(finnishTicketDocumentReviews.map(item => item.url), "document");
 const venues = Map.groupBy(finnishTicketDocumentReviews, item => item.facility ?? item.section);
@@ -39,6 +40,11 @@ function matches(item, section) {
 // municipality decision. Its complete archived row (including the old URL
 // and timestamp) is pinned so later operator corrections always take priority.
 function matchOffer(item, section, checkedAt) {
+  const historical=finnishAnnualPredecessor(item,section,checkedAt);
+  if(historical){
+    const originalSection={...section,admission:section.admission.map(row=>row===historical.marker?historical.original:row)};
+    return matchOffer(item,originalSection,checkedAt)===historical.original?historical.marker:undefined;
+  }
   // Tammisaari's old row concerns lane hire. Add the public entrance
   // separately only when that exact rental is still the sole known rate.
   // Either service can reach its scheduled slot first.
@@ -100,7 +106,7 @@ export function finnishTicketDocuments(market, facility, checkedAt, planning = f
 export function finnishTicketDocumentActivationAge(item, section, checkedAt) {
   if (!item.from || !current(item,checkedAt) || day.format(new Date(checkedAt))!==item.from) return;
   const entry=matchOffer(item,section,checkedAt);
-  if (!entry?.prices?.length || !Number.isFinite(Date.parse(entry.checkedAt)) ||
+  if (!entry || (!entry.prices?.length&&!finnishAnnualPredecessor(item,section,checkedAt)) || !Number.isFinite(Date.parse(entry.checkedAt)) ||
       Date.parse(entry.checkedAt)>=Date.parse(checkedAt)) return;
   const {url,checkedAt:_at,...values}=entry;
   if (url===item.url && isDeepStrictEqual(values,item.offer) && day.format(new Date(entry.checkedAt))>=item.from) return;

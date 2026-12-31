@@ -94,14 +94,16 @@ function matches(rule, facility, section, checkedAt) {
 // One approved 2027 change contradicts a still-fresh 2026 child tariff.
 // Let the first regular half-hourly collections confirm it as soon as due.
 // This is not an additional long-term schedule or a retroactive recheck.
-function bolungarvikTransition(page, section, checkedAt) {
+function bolungarvikTransition(page, facility, section, checkedAt) {
   const start = Date.parse("2027-01-01T00:00:00Z");
   const now = Date.parse(checkedAt);
   if (section.id !== "is-sundlaug-bolungarvikur" || now < start || now >= start + 2 * 60 * 60 * 1000) return;
   const rule = page.rules.find(r => r.sectionId === section.id && r.from === "2027-01-01T00:00:00Z" &&
     r.url === "https://www.bolungarvik.is/stjornsysla/upplysingar-og-midlun/frettir-og-tilkynningar/fjarhagsaaetlun-2027-samthykkt");
-  const [active] = section.admission ?? [];
-  if (!rule?.previous || section.admission?.length !== 1 ||
+  if (!rule?.previous || !matches(rule,facility,section,checkedAt)) return;
+  if (!section.admission?.length) return "due";
+  const [active] = section.admission;
+  if (section.admission.length !== 1 ||
       !Number.isFinite(Date.parse(active.checkedAt)) || Date.parse(active.checkedAt) > now) return;
   if (Date.parse(active.checkedAt) >= start &&
       isDeepStrictEqual(active, { ...rule.offer, url: rule.url, checkedAt: active.checkedAt })) return "done";
@@ -146,7 +148,7 @@ export function nordicReviewedArticles(market, facility, checkedAt, planning = f
   const slot = reviewSlot(checkedAt);
   return facility.sections.flatMap(section => (bySection.get(section.id) ?? []).flatMap(page => {
     if (!page.sectionId.startsWith(market + "-")) return [];
-    const transition = planning ? undefined : bolungarvikTransition(page, section, checkedAt);
+    const transition = planning ? undefined : bolungarvikTransition(page, facility, section, checkedAt);
     if (transition === "done") return [];
     const normalDue=page.slot===slot%page.interval;
     // An expired tariff must not disable measurements on the same page.

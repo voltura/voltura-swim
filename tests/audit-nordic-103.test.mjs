@@ -156,6 +156,12 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           assert.deepEqual(supplement.prior, {url: review.url, checkedAt: review.checkedAt});
           assert.deepEqual(supplement.priorNotes, [review.note]);
           assert.deepEqual(section.visit.notes, [review.note, supplement.note]);
+        } else if (section.id === "no-finnoy-svommebasseng") {
+          const supplement = reviews.find(other => other.sectionId === section.id &&
+            other.url === section.website && other.supplementalVisit)?.supplementalVisit;
+          assert.deepEqual(supplement.prior, {url: review.url, checkedAt: review.checkedAt});
+          assert.deepEqual(supplement.priorNotes, [review.note]);
+          assert.deepEqual(section.visit.notes, [review.note, supplement.note]);
         } else assert.deepEqual(section.visit.notes, [review.note]);
         const linkedReviews = seed.market === "dk" ? [...reviews, ...danishDestinationAmenities] : reviews;
         const extra = linkedReviews.filter(other => other.sectionId === review.sectionId && other.visitLinkTitle &&

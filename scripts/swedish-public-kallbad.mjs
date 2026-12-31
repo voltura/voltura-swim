@@ -86,19 +86,43 @@ export function lysekilPublicSauna($, _venue, source, today) {
   })) };
 }
 
+const ulricehamnArticleUrl = "https://ulricehamnskallbad.se/kallbadhuset/";
+
+function reviewedUlricehamnArticle($, source) {
+  const article = $("main article .entry-content").filter((_, node) => !$(node).closest(bookingHidden).length);
+  const rows = lines($, article.clone().find(bookingHidden).remove().end().find("h1,p"));
+  const text = rows.filter(row => row.startsWith("Kallbadhuset är öppet för alla, året runt, varje dag kl. "));
+  const match = /kl\. (\d\d\.\d\d[-–]\d\d\.\d\d)\.$/u.exec(text[0]);
+  const duplicateHours = rows.filter(row => row.startsWith("Alla dagar, året runt. Kl. "));
+  const feeRows = rows.filter(row => row.startsWith("Ett enstaka besök kostar "));
+  const fee = feeRows.length === 1 &&
+    /^Ett enstaka besök kostar ([1-9]\d{0,2}) kr och betalas enkelt med vanligt betalkort i kortläsaren vid entrén\.$/u.exec(feeRows[0]);
+  const unique = value => rows.filter(row => row === value).length === 1;
+  // The replacement article has one exact year-round timetable statement
+  // instead of the earlier repeated hours. It independently confirms
+  // public nonmember access and a separately paid, named single visit.
+  const successor = match?.[1] === "06.00–22.00" && fee &&
+    unique("Kallbadhuset är öppet för alla. Vid entrén finns en kortläsare där du kan få tillträde med årskort, förbetalt badkort eller vanligt betalkort.") &&
+    unique("Du behöver inte vara medlem i Ulricehamns Kallbadhusförening för att besöka kallbadhuset.");
+  if (article.length !== 1 || !canonical($, source, ulricehamnArticleUrl) || $("link[rel=canonical]").length !== 1 ||
+      rows[0] !== "Välkommen till kallbadhuset" || text.length !== 1 || !match ||
+      !rows.some(row => row.startsWith("Du behöver inte vara medlem för att besöka oss.") && row.endsWith("eller vanligt betalkort.")) ||
+      (duplicateHours.length ? duplicateHours.length !== 1 || duplicateHours[0] !== "Alla dagar, året runt. Kl. " + match[1] + "." : !successor)) {
+    throw Error("Missing Ulricehamn public hours or day access");
+  }
+  return { windows: clockRanges(match[1]), fee: successor ? fee[1] : undefined };
+}
+
+export function ulricehamnPublicDayAdmission($, source) {
+  const { fee } = reviewedUlricehamnArticle($, source);
+  if (!fee) throw Error("Missing Ulricehamn public single-visit tariff");
+  return { prices: ["Ett enstaka besök – " + fee + " kr"],
+    terms: ["Betalas enkelt med vanligt betalkort i kortläsaren vid entrén."] };
+}
+
 export function ulricehamnPublicSauna($, _venue, source) {
-  const page = "https://ulricehamnskallbad.se/kallbadhuset/";
-  if (source.url === page) {
-    const article = $("main article .entry-content").filter((_, node) => !$(node).closest(bookingHidden).length);
-    const rows = lines($, article.clone().find(bookingHidden).remove().end().find("h1,p"));
-    const text = rows.filter(row => row.startsWith("Kallbadhuset är öppet för alla, året runt, varje dag kl. "));
-    const match = /kl\. (\d\d\.\d\d[-–]\d\d\.\d\d)\.$/u.exec(text[0]);
-    if (article.length !== 1 || !canonical($, source, page) || $("link[rel=canonical]").length !== 1 ||
-        rows[0] !== "Välkommen till kallbadhuset" || text.length !== 1 || !match ||
-        !rows.includes("Alla dagar, året runt. Kl. " + match[1] + ".") ||
-        !rows.some(row => row.startsWith("Du behöver inte vara medlem för att besöka oss.") &&
-          row.endsWith("eller vanligt betalkort."))) throw Error("Missing Ulricehamn public hours or day access");
-    const windows = clockRanges(match[1]);
+  if (source.url === ulricehamnArticleUrl) {
+    const { windows } = reviewedUlricehamnArticle($, source);
     return { hours: [makeGroup({ label: "Kallbad med bastu", kind: "swim" }, weekdays.map(() => windows), source)] };
   }
   const info = lines($, $("main p, article p"));

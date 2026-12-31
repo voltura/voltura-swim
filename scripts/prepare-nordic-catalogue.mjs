@@ -1,5 +1,5 @@
 import {parseAdlonGuestHours,ownsAdlonGuestHours,adlonTicket} from "./aland-adlon-guest-hours.mjs";
-import {recordNordicTicket} from "./nordic-reviewed-tickets.mjs";
+import {recordNordicTicket, retireExpiredNorwegianYearTickets, retirePublishedBomloPriceNote} from "./nordic-reviewed-tickets.mjs";
 import { reviewedVantaaCurrentCalendar, applyVantaaCurrentDetails } from "./fi-vantaa-current-calendar.mjs";
 import { reviewedEspooCurrentCalendar } from "./fi-espoo-current-calendar.mjs";
 import { refreshNorefjellBoseter, refreshNorefjellSpa } from "./norwegian-norefjell-boseter.mjs";
@@ -15,6 +15,7 @@ import { refreshRisengaEvidence, risengaEvidenceId } from "./norwegian-risenga-v
 import { confirmHavsviddenHours, confirmHavsvidden2027 } from "./aland-havsvidden.mjs";
 import { applyVerifiedNorwegianTariff, norwegianTariffRoute, verifyNorwegianTariff } from "./norwegian-reviewed-admission.mjs";
 import { applyIcelandTariff, icelandTariff } from "./iceland-reviewed-admission.mjs";
+import {retireIcelandAnnualAdmission} from "./iceland-annual-tariff-expiry.mjs";
 import { poolStatistics } from "../src/model.ts";
 import { monitorCandidate } from "./collection-history.mjs";
 import { withSlagelseFallback } from "./danish-slagelse-source.mjs";
@@ -73,7 +74,7 @@ import { parseSavoyClosure, savoyPoolUrl, savoyStatusUrl } from "./aland-savoy-s
 import { newerSource, isDanish42, preserveVerifiedClosures, retainsNamedVerifiedClosures, addReviewedVenues, matchesReviewedIcelandDestination, applyReviewedSections } from "./nordic-reviewed-sections.mjs";
 import { fetchFinnishPage } from "./fi-browser-source.mjs";
 import { refreshNordicFilters } from "./nordic-filters.mjs";
-import { finnishAdmissionRecoveryGroups, FI_ADMISSION_RECOVERY_MS, boundedApparaRecoveryFetch, boundedMunicipalRecoveryFetch, boundedDocumentActivationFetch, boundedPageActivationFetch, boundedLinkedPublicationFetch } from "./fi-admission-recovery.mjs";
+import { withdrawExpiredFinnishAnnualTickets, finnishAdmissionRecoveryGroups, FI_ADMISSION_RECOVERY_MS, boundedApparaRecoveryFetch, boundedMunicipalRecoveryFetch, boundedDocumentActivationFetch, boundedPageActivationFetch, boundedLinkedPublicationFetch } from "./fi-admission-recovery.mjs";
 import { fetchedAdmissionChanges, icelandFetchedAdmissionEligible } from "./nordic-fetched-admission.mjs";
 import { fetchedBergenAccess } from "./norwegian-bergen-access-reuse.mjs";
 import { secondaryOutdoorRoute, applySecondaryOutdoorClosure } from "./fi-secondary-outdoor-closures.mjs";
@@ -81,6 +82,7 @@ import { paanuAdditionalRoute, applyPaanuProgramme } from "./fi-paanu-section.mj
 import { vestbadWellnessRoute, applyVestbadWellnessHours } from "./danish-vestbad-wellness-hours.mjs";
 import { nordicRoute, planNordicSections } from "./nordic-routes.mjs";
 import { recoverReviewedArticles } from "./nordic-reviewed-recovery.mjs";
+import { retireExpiredDanishYearTickets } from "./danish-year-tariff-expiry.mjs";
 import { sharedFinnishHoursUrls, finnishHoursPageReader } from "./fi-hours-source-cache.mjs";
 
 async function sourceHtml(url) {
@@ -1321,10 +1323,15 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       ? "append-only" : "skip";
   })) candidate.generatedAt = checkedAt;
   if (applyDecemberReview(candidate, reviewedSeed, checkedAt)) candidate.generatedAt = checkedAt;
+  if (retireExpiredDanishYearTickets(candidate, checkedAt)) candidate.generatedAt = checkedAt;
   if (reviewedSeed && applyReviewedFinnishTickets(candidate, checkedAt, report)) candidate.generatedAt = checkedAt;
   if (reviewedSeed && applyReviewedFinnishTicketDocuments(candidate, checkedAt, report)) candidate.generatedAt = checkedAt;
+  if (reviewedSeed && withdrawExpiredFinnishAnnualTickets(candidate, checkedAt)) candidate.generatedAt = checkedAt;
   if (reviewedSeed && applyLipasReviews(candidate, checkedAt)) candidate.generatedAt = checkedAt;
   if (reviewedSeed && applyNordicVisitorCopy(candidate, reviewedSeed, checkedAt)) candidate.generatedAt = checkedAt;
+  if (retireExpiredNorwegianYearTickets(candidate, checkedAt)) candidate.generatedAt = checkedAt;
+  if (retirePublishedBomloPriceNote(candidate, checkedAt)) candidate.generatedAt = checkedAt;
+  if (retireIcelandAnnualAdmission(candidate,checkedAt)) candidate.generatedAt=checkedAt;
   validateMarketCatalogue(candidate.market, candidate);
   return candidate;
 }

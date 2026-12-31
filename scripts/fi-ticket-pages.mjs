@@ -36,6 +36,7 @@ import { finnishMissingTickets } from "./fi-missing-tickets.mjs";
 import { tampereChildPass } from "./fi-tampere-child-pass.mjs";
 import { helsinkiFamilyTickets } from "./fi-helsinki-family-tickets.mjs";
 import { hehkuTicket } from "./fi-hehku-ticket.mjs";
+import { finnishAnnualPredecessor } from "./fi-expired-annual-tickets.mjs";
 
 // A replacement link or booking quote must be read successfully on the
 // publisher before it can supersede an earlier price, even on the first run.
@@ -156,6 +157,14 @@ export function applyReviewedFinnishTickets(catalogue, checkedAt, report = conso
 
 // Match the exact same source ownership for a renewal and its recovery.
 function ownedOffers(item, section, checkedAt) {
+  const historical=finnishAnnualPredecessor(item,section,checkedAt);
+  if(historical){
+    const originalSection={...section,admission:section.admission.map(row=>row===historical.marker?historical.original:row)};
+    const owned=ownedOffers(item,originalSection,checkedAt);
+    if(owned?.offers.includes(historical.original))return {...owned,offers:owned.offers.map(row=>
+      row===historical.original?historical.marker:row)};
+    return;
+  }
   const offers = section.admission?.filter(row => row.prices?.length &&
     (row.url === item.url || row.url === item.previousUrl)) ?? [];
   if (!offers.length || !offers.every(row => Date.parse(row.checkedAt) < Date.parse(checkedAt))) return;
@@ -173,9 +182,10 @@ function ownedOffers(item, section, checkedAt) {
 // The same ownership guard is used at application time; unrelated offers
 // are retained, but mixed old/new ownership is never recovered.
 export function finnishTicketMigrationAge(item, section, checkedAt) {
+  const historical=finnishAnnualPredecessor(item,section,checkedAt);
   if (!item.previousUrl || item.previousUrl === item.url ||
       section.admission?.some(row => row.url === item.url ||
-        (row.url === item.previousUrl && !row.prices?.length))) return;
+        (row.url === item.previousUrl && !row.prices?.length && row!==historical?.marker))) return;
   const owned = ownedOffers(item, section, checkedAt);
   if (!owned || owned.offers[0].url !== item.previousUrl) return;
   return Math.min(...owned.offers.map(row => Date.parse(row.checkedAt)));

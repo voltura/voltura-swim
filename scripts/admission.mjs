@@ -19,6 +19,7 @@ import { parseHavsbadenAdmission } from "./havsbaden-admission.mjs";
 import { parseStockholmSwimPasses } from "./stockholm-swim-pass-admission.mjs";
 import { isTransientSourceError } from "./source-response.mjs";
 import { admissionVisible } from "../src/model.ts";
+import { ulricehamnPublicDayAdmission } from "./swedish-public-kallbad.mjs";
 
 const headings = "h1,h2,h3,h4,h5,h6";
 const defaultRows = "tr,p,li";
@@ -332,6 +333,8 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
     values = { prices: ["Från " + from + " kr"], terms: [] };
   } else if (active && rule.format === "sturebadetMembership") {
     values = parseSturebadetMembership(await fetchOfficial(rule.url), rule);
+  } else if (active && rule.format === "ulricehamnDayAdmission") {
+    values = ulricehamnPublicDayAdmission(load(await fetchOfficial(rule.url)), { url: rule.url });
   } else if (active && rule.format === "stockholmSwimPasses") {
     values = parseStockholmSwimPasses(await fetchOfficial(rule.url), rule);
   } else if (active && rule.format === "andrumRetreat") {

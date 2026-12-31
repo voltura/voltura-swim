@@ -3,6 +3,7 @@ import { finnishTicketDocumentActivationAge, finnishTicketDocuments } from "./fi
 import { finnishTicketDocumentReviews } from "./fi-ticket-documents-reviewed.mjs";
 import { finnishTicketActivationAge, finnishTicketInitialPublicationAge, finnishTicketPages, finnishTicketMigrationAge } from "./fi-ticket-pages.mjs";
 import { finnishDirectMunicipalAdmissionSource, finnishPlainAdmissionSource } from "./fi-browser-source.mjs";
+import { expiredFinnishAnnualTicket, finnishAnnualPredecessor } from "./fi-expired-annual-tickets.mjs";
 
 const halfHourMs = 30 * 60 * 1000;
 const recoveryAgeMs = 18 * 60 * 60 * 1000;
@@ -64,6 +65,11 @@ export const finnishAdmissionAttemptKey = (adapter, page) => JSON.stringify([ada
 
 function existingProof(section, adapter, page, checkedAt) {
   const { item } = page;
+  const historical=finnishAnnualPredecessor(item,section,checkedAt);
+  if(historical){
+    const originalSection={...section,admission:section.admission.map(row=>row===historical.marker?historical.original:row)};
+    return existingProof(originalSection,adapter,page,checkedAt);
+  }
   const entries = (section.admission ?? []).filter(row => row.url === page.url);
   if (!entries.length || entries.some(row => !row.prices?.length ||
       !Number.isFinite(Date.parse(row.checkedAt)) || Date.parse(row.checkedAt) > Date.parse(checkedAt))) return;
@@ -75,6 +81,27 @@ function existingProof(section, adapter, page, checkedAt) {
     isDeepStrictEqual(values, item.updated ?? item.offers) || isDeepStrictEqual(values, item.offers);
   if (!matches) return;
   return Math.min(...entries.map(row => Date.parse(row.checkedAt)));
+}
+
+// Only withdraw a still-visible explicitly expired annual rate when its
+// exact reviewed successor accepts the original predecessor. Leave the
+// empty, dated source marker to support later normal/failed-budget recovery.
+export function withdrawExpiredFinnishAnnualTickets(candidate,checkedAt) {
+  if(candidate.market!=="fi")return false;
+  let changed=false;
+  for(const facility of candidate.facilities)for(const section of facility.sections){
+    const expired=expiredFinnishAnnualTicket(facility,section,checkedAt);
+    if(!expired)continue;
+    const valid=[
+      ...finnishTicketPages("fi",facility,checkedAt,true).map(page=>({page,activation:finnishTicketActivationAge})),
+      ...finnishTicketDocuments("fi",facility,checkedAt,true).map(page=>({page,activation:finnishTicketDocumentActivationAge})),
+    ].some(({page,activation})=>page.sectionId===section.id&&page.url===expired.successor&&
+      page.item.from==="2027-01-01"&&activation(page.item,section,checkedAt)!==undefined);
+    if(!valid)continue;
+    section.admission=section.admission.map(row=>row===expired.row?expired.marker:row);
+    changed=true;
+  }
+  return changed;
 }
 
 export function finnishAdmissionRecoveryGroups(candidate, checkedAt, limit = FI_ADMISSION_RECOVERY_LIMIT) {

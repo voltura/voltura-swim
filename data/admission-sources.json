@@ -13064,6 +13064,13 @@
       "requireTerms": true,
       "requiredPriceRows": 4,
       "retainLastGoodOnFailure": true
+    },
+    {
+      "url": "https://ulricehamnskallbad.se/kallbadhuset/",
+      "title": "Enstaka besök – offentligt kallbad och bastu",
+      "format": "ulricehamnDayAdmission",
+      "prices": true,
+      "requiredPriceRows": 1
     }
   ],
   "selma-spa-sunne": [

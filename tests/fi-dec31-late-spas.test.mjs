@@ -56,3 +56,24 @@ for(const [id,title,range,holiday,expected] of [
   assert.deepEqual(r.exceptions.find(e=>e.from===holiday&&e.kind==="swim").intervals,expected);
   assert.throws(()=>route.parse(h.replace("</main>","<p>New closure</p></main>"),source(spec),id));
 });
+
+test("Vierumäki accepts only its exact post-event edition after the local event ending",()=>{
+  const id="fi-vierumaen-uimahalli",spec=finnishYearEndEditions.find(x=>x.id===id);
+  const old=html({title:"Uimahalli & kylpylä - Vierumäki",url:spec.url},"Regular reviewed hours and evening event");
+  const next=html({title:"Uimahalli & kylpylä - Vierumäki",url:spec.url},"Regular reviewed hours");
+  const route=finnishYearEndPool({...spec,proof:winterDocument(old).digest,alternate:winterDocument(next).digest});
+  const pre={url:spec.url,checkedAt:"2026-12-31T18:59:59Z"},post={url:spec.url,checkedAt:"2026-12-31T19:00:00Z"};
+  const previous=route.parse(old,pre,id);
+  assert.throws(()=>route.parse(next,pre,id),/need review/);
+  const renewed=route.parse(next,post,id);
+  assert.deepEqual(renewed.exceptions,previous.exceptions);
+  assert.deepEqual(renewed.hours.map(h=>h.week),previous.hours.map(h=>h.week));
+  assert.equal(renewed.hours[0].notes.length,2);
+  assert.match(previous.hours[0].notes.at(-1),/Tunnelmauinti/);
+  assert.ok(!renewed.hours[0].notes.some(note=>note.includes("Tunnelmauinti")));
+  const incumbent={hours:previous.hours.map(h=>({...h,source:post})),exceptions:previous.exceptions,holidays:[],sources:{hours:post}};
+  assert.equal(route.ownsPrevious(incumbent,structuredClone(renewed),new Date(post.checkedAt)),true);
+  const changed=structuredClone(incumbent);changed.hours[0].week[0][0].end=1201;
+  assert.equal(route.ownsPrevious(changed,structuredClone(renewed),new Date(post.checkedAt)),false);
+  assert.throws(()=>route.parse(next.replace("</main>","<p>New closure</p></main>"),post,id),/need review/);
+});

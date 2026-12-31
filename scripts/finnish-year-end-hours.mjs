@@ -31,7 +31,7 @@ const day = (value, offset = 0) => {
 };
 
 function project(spec, source) {
-  const calendar = spec.schedule();
+  const calendar = spec.schedule(source);
   const validFrom = spec.from ?? from, validTo = spec.through ?? through;
   const hours = [], exceptions = [];
   function programme(kind, label, rows, changes, offset, notes = []) {
@@ -105,8 +105,11 @@ export function finnishYearEndPool(spec) {
     parse(html, source, key, extraHtml) {
       const today = dateIn(source);
       if (id === "fi-ikaalisten-kylpyla") html = html.replace(ikaalinenClock, "");
+      const digest = winterDocument(html, { allowRepeatedTitle: spec.repeatedTitle }).digest;
+      const reviewed = digest === spec.proof || digest === spec.alternate &&
+        (!spec.alternateFrom || Date.parse(source.checkedAt) >= Date.parse(spec.alternateFrom));
       if (key !== id || source.url !== url || today < (spec.from ?? from) || today > (spec.through ?? through) ||
-        ![spec.proof, spec.alternate].includes(winterDocument(html, { allowRepeatedTitle: spec.repeatedTitle }).digest) ||
+        !reviewed ||
         extraUrl && (!extraHtml || winterDocument(extraHtml).digest !== spec.extraProof)) {
         throw Error(id + " published Finnish holiday timetable or notices need review");
       }
@@ -357,7 +360,7 @@ function tuusula() {
   };
 }
 
-function vierumaki() {
+function vierumaki(source) {
   // The closing clock on this page is the water exit itself.
   return {
     week: ["8-20", "8-20", "13-20", "13-20", "13-20", "10-20", "10-19"],
@@ -367,7 +370,8 @@ function vierumaki() {
     notes: [
       "Uinnin jälkeen pesu- ja pukutiloista on poistuttava 30 minuutissa. Kahvila Pihkalan ollessa suljettuna rannekkeet saa Fennadan vastaanotosta.",
       "Kuntoaltaan viidestä radasta yksi on vesijuoksulle. Vesijumppa käyttää osaa virkistysaltaasta 3.1.2027 klo 10–10.30.",
-      "Tunnelmauinti 31.12.2026 klo 19–21: kirkkaat valot himmennetään.",
+      ...(Date.parse(source?.checkedAt) < Date.parse("2026-12-31T19:00:00Z") ?
+        ["Tunnelmauinti 31.12.2026 klo 19–21: kirkkaat valot himmennetään."] : []),
     ],
   };
 }
@@ -971,6 +975,11 @@ export const finnishYearEndEditions = [
     website: "https://vierumaki.fi/sports-services-main-page/swimming",
     url: "https://vierumaki.fi/liikuntapalveluiden-paasivu/liikuntatilat-ja-liikuntapaikat/uimahalli",
     proof: "20b9aa67831f58d0f57bc5b661ff6a1efe753ee8d124aa8444eeb9bd806f187a",
+    // The operator removed only the completed Dec31 19–21 (Finnish
+    // time) event; the complete ordinary and holiday schedule is unchanged.
+    alternate: "29088c1c25305b219c2eb8e85d7bdebb36aac1a1775b627aa07dd8eb027d681b",
+    alternateFrom: "2026-12-31T19:00:00Z",
+    currentPrevious: "4b2bb0946adeb710d6f08816501c05c73498cc7166547c787119949b48cfcad3",
     previous: "12b05546838dda41a55f7de7397fc44e900eeb74c6d53b61e4bcddc917397e8d",
     previousEdition: "d7010db4bdcc610b05ae0a360c5686d77b658a1913cea8735f40f978bba4cd56",
     from: "2026-12-31", schedule: vierumaki },

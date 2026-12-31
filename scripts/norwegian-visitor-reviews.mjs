@@ -1,5 +1,26 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  // Existing Stavanger tariff articles independently document visitor
+  // equipment and payment. Append narrow guidance without changing the
+  // positive filter, existing price, or the other note's source receipt.
+  { sectionId:"no-rennesoyhallen",
+    destination:["Rennesøyhallen","Stavanger kommune","1103","Rennesøyhallen","Håvasteinveien 105","indoor",false],
+    url:"https://www.stavanger.kommune.no/kultur-og-fritid/svommehaller/rennesoysvommehall/",
+    checkedAt:"2026-12-31T20:51:08.651Z",digest:"5be73d70f46cd75757b3a502de9d6998010ccf4f8061dd62e6ef1f160b5986f7",
+    supplementalVisit:{proof:"12,5 X 10 meters basseng med dybde på 0,9-1,7 meter Temperatur 28-32 grader 2 garderober og 1 HC garderobe Bassengheis Skapene låses med nøkkel som du får låne for et depositum på 10 kr",
+      note:"Basseng på 12,5 × 10 m, dybde 0,9–1,7 m. Tilrettelagt garderobe og bassengheis. Betal med kontanter eller Vipps. Garderobenøkkel lånes mot 10 kr i depositum."} },
+  // The shared operator programme covers exactly the six named halls;
+  // Rennesøy had an independent family-swim note that must stay intact.
+  { sectionId:"no-rennesoyhallen",
+    website:"https://www.stavanger.kommune.no/kultur-og-fritid/svommehaller/rennesoysvommehall/",
+    destination:["Rennesøyhallen","Stavanger kommune","1103","Rennesøyhallen","Håvasteinveien 105","indoor",false],
+    url:"https://www.stavanger.kommune.no/gratissvomming",
+    checkedAt:"2026-12-31T20:51:08.154Z",digest:"7ddd310181cc44100578a378b2deb3ad66fb19b6927148c247ec718de1817434",
+    visitLinkTitle:"Gratis svømming for barn som bor i Stavanger",
+    visitProof:"Når hallene er åpne kan alle barn opp til og med 16 år, som er bosatt i Stavanger bruke Tastahallen, Hetlandshallen, Kvernevik og Hundvåg svømmehall, Rennesøyhallen og Finnøy svømmebasseng gratis.",
+    supplementalVisit:{proof:"Ordningen gir gratis adgang til barnet og én voksen, som følger barnet i svømmehallene. Tilbudet følger skoleruten, men er i tillegg åpent i skolenes høst- og vinterferie.",
+      note:"Når hallen er åpen, kommer barn til og med 16 år som bor i Stavanger og én voksen som følger barnet, gratis inn i skoleåret og i høst- og vinterferien."} },
+
   // Visit Kragerø's accessibility guide and the operator's destination
   // listing name a pool ramp. The current resort site asks visitors with
   // individual needs to contact staff: retain that limit, no assurance of
@@ -943,6 +964,14 @@ export const norwegianVisitorReviews = [
     url: "https://www.stavanger.kommune.no/gratissvomming",
     checkedAt: "2026-12-30T04:58:00.631Z",
   },
+  { sectionId:"no-finnoy-svommebasseng",
+    destination:["Finnøy svømmebasseng","Stavanger kommune","1103","Finnøy svømmebasseng","Hagabakken 1, 4160 Finnøy","indoor",false],
+    url:"https://www.stavanger.kommune.no/kultur-og-fritid/svommehaller/finnoy-sentralskule-svommebasseng/",
+    checkedAt:"2026-12-31T20:51:08.408Z",digest:"e9986a35cb7a2aa78689df7fef1f69a937a3bcc6b2187cd45a4a2c0a75ef2e4f",
+    supplementalVisit:{prior:{url:"https://www.stavanger.kommune.no/gratissvomming",checkedAt:"2026-12-30T04:58:00.631Z"},
+      priorNotes:["Barn til og med 16 år som bor i Stavanger, og én voksen som følger barnet, kommer gratis inn i skoleåret og i høst- og vinterferien."],
+      proof:"12,5 X 10 meters basseng med dybde på 0,9-1,5 meter Temperatur 28 grader 2 garderober med felles badstue og 1 HC garderobe Rullestol til basseng og bassengheis",
+      note:"Basseng på 12,5 × 10 m, dybde 0,9–1,5 m. Tilrettelagt garderobe, bassengrullestol og bassengheis. Betal med kontanter eller Vipps."} },
   {
     sectionId: "no-fordehuset-svommehall",
     visitProof: "Dei som har årskort/sesongkort eller klippekort kan registrere seg på nett ved å velge \"Sesongkort billett\" eller \"Klippekort billett\".",
