@@ -2451,7 +2451,10 @@ export const norwegianPools = [
   { id: "no-hoyangerbadet", url: hoyangerbadetPoolUrl, parse: parseHoyangerbadetPool, browser: true },
   { id: "no-moldebadet", url: moldebadetPoolUrl, parse: parseMoldebadetPool },
   bakkenteigenPublicAdapter(parseBakkenteigenPool),
-  { id: "no-langevag-rode-kors-basseng", url: langevagPoolUrl, parse: parseLangevagPool, browser: true },
+  // This parser requires a new reviewed edition after 20 December. A
+  // failed network read cannot change that: avoid repeated fetch/browser
+  // work for the expired programme, while retaining the venue and source.
+  { id: "no-langevag-rode-kors-basseng", url: langevagPoolUrl, parse: parseLangevagPool, browser: true, through: "2026-12-20" },
   { id: "no-leknes-svommehall", url: lofotenArenaPoolUrl, parse: parseLofotenArenaPool },
   { id: "no-osbadet", url: osbadetPoolUrl, parse: parseOsbadetPool },
   { id: "no-voldabadet", url: voldabadetPoolUrl, parse: parseVoldabadetPool },

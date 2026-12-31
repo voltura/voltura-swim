@@ -30,7 +30,9 @@ export const winterEditions = {
   "dk-grindsted-svoemmehal": ["8ba0aae1efca61678cfcb82afc687f1597f6381140849280ae9b3f389329ff7c", "bc6626f330e5c8eea500c9f8aaaeaeb065b1cc788e4113963940ca5f841b9902"],
   "dk-arrild-svoemmehal": ["e3a1951c2f6aa8e87e890438f0c66567306d668bd84741921c44c0f8a3fb908a"],
   "dk-skaerbaekcentret-svoemmehal": ["2c193325bd81b1d898aea581bce311d7049d0ce56067345af821ef4743178012"],
-  "dk-hammel-svoemmehal": [["d195cd1d12538b99fb76cbd5a9f76fbcf22f625979daf2c4d9f4287c647d44e1", "2fa109436245ff22d02d93f80ea73dcb72ea65f9f3332ba6404ab30597eae43a"]],
+  // December 31 evening: both direct requests confirmed the same complete
+  // holiday and ordinary programme, including the separate Aqua Disko event.
+  "dk-hammel-svoemmehal": [["d195cd1d12538b99fb76cbd5a9f76fbcf22f625979daf2c4d9f4287c647d44e1", "2fa109436245ff22d02d93f80ea73dcb72ea65f9f3332ba6404ab30597eae43a", "70e8c5f40b203e03afa14239854f8cb3e99c012565ad9a9fe5763075c170f635"]],
 };
 
 const publicSwim = "Offentlig svømning";
