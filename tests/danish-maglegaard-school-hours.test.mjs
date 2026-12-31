@@ -46,3 +46,13 @@ test("the operator's exact expired lane-booking alert is accepted; a changed ale
   assert.deepEqual(parseMaglegaardSchoolHours(live,source,f.id,holiday),parseMaglegaardSchoolHours(pool,source,f.id,closure));
   assert.throws(()=>parseMaglegaardSchoolHours(live.replace("30. december","31. december"),source,f.id,holiday),/needs review/u);
 });
+
+test("removal of only the expired December lane notice preserves exact school hours",()=>{
+  const prefix="Den 28., 29. og 30. december er 25m bassinet optaget mellem kl. 8:00-9:00. ";
+  const current=pool.replace(prefix,""),holiday=closure.replace(prefix,"");
+  assert.notEqual(current,pool);assert.notEqual(holiday,closure);
+  assert.deepEqual(parseMaglegaardSchoolHours(current,source,f.id,holiday),parseMaglegaardSchoolHours(pool,source,f.id,closure));
+  assert.throws(()=>parseMaglegaardSchoolHours(current.replace("06.30-07.50","06.30-08.00"),source,f.id,holiday),/needs review/u);
+  assert.throws(()=>parseMaglegaardSchoolHours(current,source,f.id,holiday.replace("28. februar","27. februar")),/needs review/u);
+  assert.throws(()=>parseMaglegaardSchoolHours(current,source,f.id,holiday+'<aside role="alert">Lukket</aside>'),/needs review/u);
+});

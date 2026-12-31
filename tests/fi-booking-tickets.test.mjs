@@ -252,8 +252,9 @@ test("Appara's booking-only entry days cannot replace a timetable with public cl
   const seed = JSON.parse(readFileSync(new URL("../public/pilots/fi/catalog.v1.json", import.meta.url), "utf8"));
   const facility = seed.facilities.find(f => f.id === appara.section);
   const section = facility.sections[0];
-  const entry = finnishPools.find(x => x.id === appara.section);
-  assert.equal(entry, apparaEntryDays);
+  const current = finnishPools.find(x => x.id === appara.section);
+  assert.equal(typeof current.readPages, "function");
+  const entry = apparaEntryDays;
   assert.ok(entry.matches(facility, section));
   assert.equal(entry.matches(facility, { ...section, reservationOnly: false }), false);
   assert.equal(entry.matches(facility, { ...section, address: "Other" }), false);

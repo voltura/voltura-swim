@@ -1588,6 +1588,7 @@ test("Finnish wiring registry covers the validated venues", async () => {
     "fi-aanekosken-uimahalli-vesivelho",
     "fi-alavuden-uimahalli",
     "fi-apian-sauna-valkeakoski",
+    "fi-apparan-rantasauna-hameenlinna",
     "fi-arctic-sauna-world",
     "fi-aurinkolahden-talviuintipaikka-helsinki",
     "fi-bodom-bar-sauna",

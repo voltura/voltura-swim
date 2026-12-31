@@ -244,7 +244,7 @@ import { skyPool } from "./fi-sky-pool.mjs";
 import { winterAccessPools } from "./finnish-winter-access-hours.mjs";
 import { finnishWinterOperatorHours } from "./fi-winter-operator-hours.mjs";
 import { finnishSaunaVisitorHours } from "./fi-sauna-visitor-hours.mjs";
-import { apparaEntryDays, arcticSaunaHours } from "./fi-booking-hours.mjs";
+import { arcticSaunaHours } from "./fi-booking-hours.mjs";
 import { finnishYearEndEditions, finnishYearEndPool } from "./finnish-year-end-hours.mjs";
 
 import { poukamaReopened } from "./kemijarvi-poukama-reopened.mjs";
@@ -253,6 +253,7 @@ import { lehtimakiPublicAccess } from "./fi-lehtimaki-public-access.mjs";
 import { ahvenistoSeasonClosure } from "./fi-ahvenisto-season-closure.mjs";
 import { outdoorSeasonClosurePools } from "./fi-outdoor-season-closures.mjs";
 import { fitpitLanePool } from "./fi-fitpit-bookable-lanes.mjs";
+import { apparaBookablePool } from "./fi-appara-bookable-hours.mjs";
 import { currentSpaSaunaClosurePools } from "./fi-current-spa-sauna-closures.mjs";
 import { currentIndoorRenovationPools } from "./fi-current-indoor-renovations.mjs";
 import { loylykonttiPools } from "./fi-loylykontti-bookable-sessions.mjs";
@@ -262,13 +263,13 @@ import { reviewedYearEndSpaPools } from "./fi-reviewed-yearend-spa-hours.mjs";
 import { supplementedYearEndSpaPools } from "./fi-supplemented-yearend-spa-hours.mjs";
 
 export const finnishPools = [
-  ...[lehtimakiPublicAccess, ahvenistoSeasonClosure, ...outdoorSeasonClosurePools, ...loylykonttiPools, fitpitLanePool(), ...currentIndoorRenovationPools, ...currentSpaSaunaClosurePools, ...twoRenovationStatusPools, ...seasonalSaunaClosurePools,
+  ...[lehtimakiPublicAccess, ahvenistoSeasonClosure, ...outdoorSeasonClosurePools, ...loylykonttiPools, fitpitLanePool(), apparaBookablePool(), ...currentIndoorRenovationPools, ...currentSpaSaunaClosurePools, ...twoRenovationStatusPools, ...seasonalSaunaClosurePools,
     ...reviewedYearEndSpaPools, ...supplementedYearEndSpaPools, poukamaReopened]
     .map(entry => ({ ...entry, reviewedFrom: "2026-12-31" })),
   ...winterAccessPools,
   ...finnishWinterOperatorHours,
   ...finnishSaunaVisitorHours,
-  apparaEntryDays, arcticSaunaHours,
+  arcticSaunaHours,
   ...finnishYearEndEditions.filter(row => row.first).map(finnishYearEndPool),
   olariClosurePool(), jukuparkCurrentPool(), niskalampiCurrentPool(), koivurantaCurrentPool(), falkinkoskiCurrentPool(), maskuSaunaHours, haikkoCurrentPool, kaihuSaunaPool(), ukkohallaSaunaPool(), satamakonttoriCurrentPool(), ...wildernessSaunaPools, ...saloWinterProgrammes, ...newVenueProgrammes, ...vantaaWinterWaterPools, ...espooWinterWaterPools, ...helsinkiWinterWaterPools, stGeorgeEventPool(), pajulahtiCurrentPool(), ...publicSaunaHours,
   ...winterSaunaHours,

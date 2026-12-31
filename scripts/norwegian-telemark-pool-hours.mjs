@@ -1,3 +1,4 @@
+import { reviewedArticleFingerprint } from "./nordic-review-article-source.mjs";
 import { createHash } from "node:crypto";
 import { isDeepStrictEqual as same } from "node:util";
 import { load } from "cheerio";
@@ -9,11 +10,14 @@ export const telemarkSources = {
   op:"https://skienfritidspark.no/aktiviteter/haller-og-utleie/kommunale-haller",
 };
 const src = telemarkSources;
+export const telemarkSchoolUrl="https://skien.kommune.no/skole-og-utdanning/skolerute/skoleaaret-2026-27/";
 const profiles = new Map([
   ["no-kragero-svommehall",{key:"k",name:"Kragerø svømmehall",operator:"Kragerø kommune",municipality:"Kragerø",code:"4014",
-    address:"Biørneveien 1, 3770 Kragerø",point:[58.8677759,9.4085182],website:src.k}],
+    address:"Biørneveien 1, 3770 Kragerø",point:[58.8677759,9.4085182],website:src.k,
+    reviewedPool:{name:"Treningsbasseng",length:25,kind:"lap"},poolSource:"https://backoffice.anleggsregisteret.no/map-search"}],
   ["no-gulset-svommehall",{key:"g",name:"Gulset svømmehall",operator:"Gulset svømmehall",municipality:"Skien",code:"4003",
-    address:"Gulsetringen 165, 3727 Skien, Norge",point:[59.2136762,9.5531308],website:src.op}],
+    address:"Gulsetringen 165, 3727 Skien, Norge",point:[59.2136762,9.5531308],website:src.op,
+    reviewedPool:{name:"Svømmebasseng",length:25,kind:"lap"},poolSource:"https://www.medley.no/stevne.aspx?stevneid=6214"}],
 ]);
 export function telemarkVenue(market,facility,section) {
   const v = profiles.get(facility.id);
@@ -23,11 +27,16 @@ export function telemarkVenue(market,facility,section) {
       facility.hotel || facility.upcoming || section.environment !== "indoor" ||
       section.reservationOnly || section.memberSwimming || section.statusRequired || section.outdoorStatusRequired ||
       section.address !== v.address || section.website !== v.website || !same(section.location,v.point) ||
-      section.pools.length || section.poolCount !== undefined) return undefined;
+      section.poolCount !== undefined || section.pools.length &&
+        (!same(section.pools,[v.reviewedPool]) || section.sources.poolMeasurements?.url!==v.poolSource)) return undefined;
   return v.key;
 }
-const from = "2026-12-11", through = "2027-01-10";
+const from = "2026-12-11", legacyThrough = "2027-01-10", currentThrough="2027-01-31";
+const JanuaryReviewedAt="2026-12-31T17:02:00.000Z";
+const currentEdition=checkedAt=>Date.parse(checkedAt)>=Date.parse(JanuaryReviewedAt);
+export const telemarkThrough=checkedAt=>currentEdition(checkedAt)?currentThrough:legacyThrough;
 const clock = new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"});
+export const telemarkInEdition=checkedAt=>{const day=clock.format(new Date(checkedAt));return day>=from&&day<=telemarkThrough(checkedAt);};
 const clean = t => t.replace(/\s+/gu," ").trim();
 const hash = text => createHash("sha256").update(text).digest("hex");
 const fail = why => { throw Error("Telemark reviewed swim evidence: " + why); };
@@ -101,7 +110,7 @@ function verify(html,key) {
   if (typeof html !== "string" || hash(telemarkVisibleEvidence(html,key)) !== reviewed[key]) fail("official venue edition changed: " + key);
 }
 async function document(key,fetchImpl) {
-  const url = src[key];
+  const url = key==="school"?telemarkSchoolUrl:src[key];
   const r = await fetchSourceResponse(url,{signal:AbortSignal.timeout(12000),headers:{accept:"text/html"}},
     (destination,options) => {
       if(destination.href !== url) fail("unreviewed source redirect");
@@ -155,28 +164,30 @@ const notes={k:[
   "Bassengets publiserte åpningstid er 16–22. Innslipp og billettsalg stenger kl. 21, og alle må forlate hallen innen kl. 22. Tidspunkt for oppstigning fra bassenget er ikke oppgitt.",
   "De ordinære tidene er for publikum, ikke svømmeklubbens trening. Kommunen oppgir stengt i skoleferier og på helligdager; ikke alle særskilte datoer er bekreftet.",
 ]};
-function programme(key,checkedAt) {
+function programme(key,checkedAt,current=currentEdition(checkedAt)) {
   const source={url:src[key],checkedAt};
-  const base={validFrom:from,validTo:through,source};
+  const base={validFrom:from,validTo:current?currentThrough:legacyThrough,source};
   const swimLabel=key === "k" ? "Publisert program i svømmehallen" : "Publisert åpningstid for bassenget";
   const entryLabel=key === "k" ? "Siste innslipp ikke bekreftet" : "Publikum: siste innslipp";
   return {hours:[
     {kind:"swim",label:swimLabel,facilityOnly:true,week:key === "k" ? kWeek : gWeek,...base,notes:key === "k" ? [] : notes.g},
     {kind:"entry",label:entryLabel,week:key === "k" ? Array(7).fill(null) : gEntry,...base,notes:key === "k" ? notes.k : []},
-  ],exceptions:dates[key].flatMap(([from,to,row]) => [
+  ],exceptions:(key==="g"&&current?[["2026-12-19","2027-01-04",[]]]:dates[key]).flatMap(([from,to,row]) => [
     {kind:"swim",label:swimLabel,from,to,...(row === null ? {unconfirmed:true} : {intervals:row})},
     {kind:"entry",label:entryLabel,from,to,...(row?.length === 0 ? {intervals:[]} : {unconfirmed:true})},
-  ]),source,supplement:key === "g" ? {url:src.op,checkedAt} : undefined};
+  ]),source,supplement:key === "g" ? {url:src.op,checkedAt} : undefined,calendar:key==="g"&&current?{url:telemarkSchoolUrl,checkedAt}:undefined};
 }
 function owns(section,key,checkedAt) {
   const old=section.sources.hours, stamp=Date.parse(old?.checkedAt);
   if(section.closure || section.holidays.length) return false;
-  if(!section.hours.length && !section.exceptions.length && section.sources.hoursSupplement===undefined &&
+  if(!section.hours.length && !section.exceptions.length && section.sources.hoursSupplement===undefined && section.sources.hoursCalendar===undefined &&
       same(old,{url:section.website,checkedAt:""})) return true;
   if(!Number.isFinite(stamp) || stamp>=Date.parse(checkedAt)) return false;
-  const prior=programme(key,old.checkedAt);
-  return same(old,prior.source) && same(section.sources.hoursSupplement,prior.supplement) &&
-    same(section.hours,prior.hours) && same(section.exceptions,prior.exceptions);
+  return [false,true].some(current=>{
+    const prior=programme(key,old.checkedAt,current);
+    return same(old,prior.source) && same(section.sources.hoursSupplement,prior.supplement) &&
+      same(section.sources.hoursCalendar,prior.calendar)&&same(section.hours,prior.hours)&&same(section.exceptions,prior.exceptions);
+  });
 }
 const visit = {
   k:[
@@ -191,13 +202,22 @@ const visit = {
 };
 export async function collectTelemark(key,section,checkedAt,fetchImpl,readPage=telemarkReader(fetchImpl)) {
   const stamp=Date.parse(checkedAt), day=Number.isFinite(stamp) ? clock.format(new Date(stamp)) : "";
-  if(day<from || day>through || !owns(section,key,checkedAt)) return false;
+  if(day<from || day>telemarkThrough(checkedAt) || !owns(section,key,checkedAt)) return false;
   const keys=key==="k" ? ["k"] : ["g","op"];
   await Promise.all(keys.map(async k => verify(await readPage(k),k)));
+  if(key==="g"&&currentEdition(checkedAt)){
+    // Gulset explicitly closes in school holidays. The school year's
+    // own calendar fixes the whole break and first following school day.
+    const calendar=reviewedArticleFingerprint(await readPage("school"),telemarkSchoolUrl);
+    if(calendar.digest!=="4291b4743ffc84fc88e02b7648332c64b3f5e830f0356eb67677a285d79341dd"||
+       !calendar.text.includes("Første skoledag etter nyttår: tirsdag 5.januar.")||
+       !calendar.text.includes("Vinterferie uke 8 (f.o.m. mandag 22. februar t.o.m. fredag 26.februar)."))
+      fail("Skien school calendar changed");
+  }
   const next=programme(key,checkedAt);
   section.hours=next.hours;
   section.exceptions=next.exceptions;
-  section.sources={...section.sources,hours:next.source,...(next.supplement && {hoursSupplement:next.supplement})};
+  section.sources={...section.sources,hours:next.source,...(next.supplement && {hoursSupplement:next.supplement}),...(next.calendar&&{hoursCalendar:next.calendar})};
   const oldVisit=section.sources.visit, old=section.visit ?? {notes:[],links:[]};
   if(!oldVisit || Date.parse(oldVisit.checkedAt)<stamp) {
     const byUrl=new Map(old.links.map(link => [link.url,link]));

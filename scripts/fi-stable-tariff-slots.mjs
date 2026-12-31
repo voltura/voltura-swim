@@ -11,7 +11,8 @@ const slotsPerHalfDay=24;
 // date-active windows are disjoint, so no existing assignment moves.
 // The new Kuopio 2027 archive PDF is assigned to free future slot 21.
 // The approved Lahdenperä 2027 PDF hashes to a full slot; pin to spare 13.
-const newDocumentSlots = new Map([["UPxfr2yfaT8LZ34c",2],["ADE7qZyDmnyhu6pU",4],["QEyRMkXxSLCPV-hE",13],["Or2614_ivBlO8WEw",15],["tVN9qmgnnXRH-fsJ",10],["0WOR176fvTxP5KD9",21],["B4J4Y1vFh-tDNDt9",13]]);
+// The approved Järvenpää 2027 PDF hashes to full slot 13; pin to spare 0.
+const newDocumentSlots = new Map([["UPxfr2yfaT8LZ34c",2],["ADE7qZyDmnyhu6pU",4],["QEyRMkXxSLCPV-hE",13],["Or2614_ivBlO8WEw",15],["tVN9qmgnnXRH-fsJ",10],["0WOR176fvTxP5KD9",21],["B4J4Y1vFh-tDNDt9",13],["C9MN88zJhj4TuO3a",0]]);
 const baselines=new Map(Object.entries(finnishTariffBaseline).map(([kind,groups])=>{
   if(groups.length!==slotsPerHalfDay)throw Error("Invalid Finnish tariff baseline");
   const map=new Map();

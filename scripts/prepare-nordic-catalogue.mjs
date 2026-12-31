@@ -25,7 +25,7 @@ import { applyHammerfest, fetchHammerfestPage, hammerfestInEdition, hammerfestSo
 import { applyKarmoyBryneFacts, applyKarmoyBryneHours, fetchBryneSchoolDigest, karmoyBryneSources, karmoyBryneThrough, karmoyBryneVenue } from "./norwegian-karmoy-bryne.mjs";
 import { applyRandabergTysvaerFacts, applyRandabergTysvaerHours, randabergTysvaerParts, randabergTysvaerSources, randabergTysvaerVenue } from "./norwegian-randaberg-tysvaer.mjs";
 import { applyOvreEikerFacts, applyOvreEikerHours, fetchOvreEikerSchoolDigest, ovreEikerSources, ovreEikerThrough, ovreEikerVenue } from "./norwegian-ovre-eiker.mjs";
-import { collectTelemark, telemarkReader, telemarkSources, telemarkVenue } from "./norwegian-telemark-pool-hours.mjs";
+import { collectTelemark, telemarkReader, telemarkSources, telemarkVenue, telemarkThrough, telemarkSchoolUrl, telemarkInEdition } from "./norwegian-telemark-pool-hours.mjs";
 import { applyNaeroysund, naeroysundSources, naeroysundInEdition, naeroysundVenue, naeroysundClosureUrl, naeroysundClosureRequired } from "./norwegian-naeroysund-pair.mjs";
 import { applyHustadvika, fetchHustadvikaExact, hustadvikaSources, hustadvikaVenue } from "./norwegian-hustadvika-pool-hours.mjs";
 import { applyLyngenEdition, collectLyngenEvidence, identifyLyngenVenue } from "./lyngen-pool-hours.mjs";
@@ -312,7 +312,16 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     }
     const telemark = telemarkVenue(snapshot.market,facility,section);
     if (telemark) {
-      if (plan) { plan(section.id, "venue", "telemark", section.sources.hours.url); continue; }
+      // The exact venue still owns operational hours after an independent
+      // basin review. Do not lose ordinary independent article refreshes.
+      if (checkedAt >= "2026-12-31T17:02:00.000Z" && !await refreshFilters(facility,index,true)) break;
+      if (plan) {
+        if (telemarkInEdition(checkedAt)) {
+          plan(section.id, "venue", "telemark", section.sources.hours.url,undefined,telemarkThrough(checkedAt));
+          if(telemark==="g"&&checkedAt>="2026-12-31T17:02:00.000Z")plan(section.id,"hoursSupplement","telemark",telemarkSchoolUrl,undefined,telemarkThrough(checkedAt));
+        }
+        continue;
+      }
       if (!canStartSource()) {
         onBudgetReached(facility.id);
         report("Nordic no: source refresh budget reached; preserving unprocessed venues");
