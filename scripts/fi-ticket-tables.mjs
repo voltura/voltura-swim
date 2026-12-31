@@ -465,8 +465,9 @@ export const finnishTicketTables = [
     website: "https://www.baseeatheat.fi/sauna-x-heat",
     address: "Saaruan huippu, 93830 Rukatunturi",
     environment: "indoor",
+    reservationOnly: true,
     url: "https://www.baseeatheat.fi/sauna-x-heat",
-    checkedAt: "2026-12-31T12:16:45.148Z",
+    checkedAt: "2026-12-31T14:29:24.096Z",
     digest: "3d0f37dad4afa33e3680d2286a4ecabb3aa5ab574118231f798fd33d7dd233d7",
     evidence: ["Kahden tunnin yleinen saunavuoro: 25€","viimeinen saunavuoro lasten kanssa on varattava klo 16","Kahden tunnin vuoro sisältää myös pukuhuoneissa käytetyn ajan","Saunavuorolle mahtuu kerrallaan 24 henkilöä","Sauna, altaat ja lounge vain omalle porukalle? Kahden tunnin yksityisvaraus 900€"],
     offers: [{ title: "Yleinen saunavuoro", prices: ["Kahden tunnin yleinen saunavuoro 25 €"], terms: ["Saunavuoro maksetaan varauksen yhteydessä; peruutus maksutta 2 h ennen.", "Klo 18 alkaen vain täysi-ikäisille (K-18); yli 6-vuotiaat huoltajan seurassa muina aikoina.", "Uima-asun ja pyyhkeen vuokra 7 €/kpl, pantti 20 €."] }],
@@ -2305,6 +2306,25 @@ export const finnishTicketTables = [
     through: "2026-12-31",
   },
   {
+    section: "fi-lapinlahden-sauna-helsinki",
+    owner: "Lapinlahden Sauna",
+    operator: "Pro Lapinlahti mielenterveysseura ry",
+    code: "091",
+    name: "Lapinlahden Sauna",
+    website: "https://lapinlahdenlahde.fi/en/the-lahde-sauna/",
+    address: "Lapinlahdenpolku 8, 00180 Helsinki",
+    environment: "indoor",
+    url: "https://lapinlahdenlahde.fi/sauna/",
+    checkedAt: "2026-12-31T14:30:17.383Z",
+    digest: "d4892b95f9a6679b28da387d0e7ec341c6fb6e46cba914a3e1c1c0d78ec8f28f",
+    evidence: ["Tavallinen 12 € Alennus 6 € Alennusryhmään kuuluvat: Opiskelijat, työttömät ja eläkeläiset. Pyyhevuokra 5 €", "Yleisvuorot eivät ole varattavissa.", "Saunamaksu oikeuttaa enimmillään 2h oleskeluun saunan tiloissa."],
+    offers: [{ title: "Hinnat", prices: ["Tavallinen 12 €", "Alennus (opiskelijat, työttömät, eläkeläiset) 6 €"], terms: ["Saunamaksu oikeuttaa enintään 2 h oleskeluun.", "Yleisvuorot eivät ole varattavissa; maksu Kahvila Lähteen kassaan tai saunavastaavalle.", "Pyyhevuokra 5 €."] }],
+    // The rate section itself is undated. Require a genuine new-year check;
+    // do not treat the December timetable as a January opening programme.
+    from: "2027-01-01",
+    updated: [{ title: "Hinnat", prices: ["Tavallinen 12 €", "Alennus (opiskelijat, työttömät, eläkeläiset) 6 €"], terms: ["Saunamaksu oikeuttaa enintään 2 h oleskeluun.", "Yleisvuorot eivät ole varattavissa. Tarkista ajankohtaiset yleisövuorot operaattorilta.", "Pyyhevuokra 5 €."] }],
+  },
+  {
     section: "fi-lapland-hotels-saagan-kylpyla",
     owner: "Lapland Hotels Saagan kylpylä",
     operator: "",
@@ -3229,10 +3249,15 @@ export const finnishTicketTables = [
     address: "Pataluodonkatu 2, 80160 JOENSUU",
     environment: "indoor",
     url: "https://www.joensuu.fi/vapaa-aika/liikunta-ja-ulkoilupaikat/rantakylan-uimahalli/",
-    checkedAt: "2026-12-30T09:23:23.573Z",
+    checkedAt: "2026-12-31T14:26:14.670Z",
     digest: "8789d7a33ecf9f8982b2e51164cbaaa6c14520dc9189cc9c5b6a57c00ddbeb74",
-    evidence: ["aamu klo 6.30–14 5,50 € 2,00 € 3,30 € illat ja viikonloput 6,20 € 2,20 € 4,10 €"],
+    evidence: ["Uinti Kertalippu Aikuinen Lapsi 5–15 v. Opiskelija, eläkeläinen, työtön aamu klo 6.30–14 5,50 € 2,00 € 3,30 € illat ja viikonloput 6,20 € 2,20 € 4,10 € Sotaveteraanit ao. kortilla ilmaiseksi", "Sarjalippu Aikuinen Lapsi 5–15 v. Opiskelija, eläkeläinen, työtön 10 kertaa 53,90 € 16,20 € 38,30 € 25 kertaa 127,60 € – 89,70 € vuosikortti 395,20 € – 274,10 € (huom! ei työtön) Kortin pantti 5 €", "Kuntosali + uinti Kertalippu Aikuinen Opiskelija, eläkeläinen, työtön aamu klo 6.30–14 6,50 € 4,40 € illat ja viikonloput 8,00 € 5,70 €", "10 kertaa 65,70 € 48,50 € 25 kertaa 154,70 € 114,10 € 12 kk:n kortti 497,10 € 350,40 € 3 kk:n kortti 181,00 € 132,70 € 1 kk:n kortti 71,30 € 52,20 € Kortin pantti 5 €"],
     offers: [{ title: "Uinnin kertaliput", scope: "Yleisöuinti", prices: ["Aikuisten kertalippu arkiaamuna klo 6.30–14, 5,50 €", "Aikuisten kertalippu iltaisin ja viikonloppuna 6,20 €", "Alennettu kertalippu arkiaamuna klo 6.30–14, 3,30 €; iltaisin ja viikonloppuna 4,10 €", "5–15-vuotiaan kertalippu arkiaamuna klo 6.30–14, 2,00 €; iltaisin ja viikonloppuna 2,20 €"], terms: ["Aamuhinta ei koske viikonloppua.", "Viiden euron korttipantti koskee sarjalippua, ei kertalippua."] }],
+    updated: [
+      {"title": "Uinnin kertaliput", "scope": "Yleisöuinti", "prices": ["Aikuinen arkiaamuna klo 6.30–14 5,50 €, iltaisin ja viikonloppuna 6,20 €", "5–15-vuotias arkiaamuna 2,00 €, iltaisin ja viikonloppuna 2,20 €", "Opiskelija, eläkeläinen tai työtön arkiaamuna 3,30 €, iltaisin ja viikonloppuna 4,10 €", "Sotaveteraanit asianomaisella kortilla maksutta"], "terms": ["Aamuhinta ei koske viikonloppua."]},
+      {"title": "Uinnin sarja- ja vuosikortit", "scope": "Yleisöuinti", "prices": ["Aikuiset 10 / 25 kerran kortti 53,90 / 127,60 €, vuosikortti 395,20 €", "5–15-vuotiaat 10 kerran kortti 16,20 €", "Opiskelijat, eläkeläiset ja työttömät 10 / 25 kerran kortti 38,30 / 89,70 €", "Opiskelijat ja eläkeläiset vuosikortti 274,10 € (ei työttömille)"], "terms": ["Sarjakortin pantti 5 €."]},
+      {"title": "Kuntosali + uinti", "scope": "Yhdistelmäliput", "prices": ["Aikuinen arkiaamuna klo 6.30–14 6,50 €, iltaisin ja viikonloppuna 8,00 €", "Opiskelija, eläkeläinen tai työtön arkiaamuna 4,40 €, iltaisin ja viikonloppuna 5,70 €", "Aikuinen 10 / 25 kerran kortti 65,70 / 154,70 €, 1 / 3 / 12 kk 71,30 / 181,00 / 497,10 €", "Opiskelijat, eläkeläiset ja työttömät 10 / 25 kerran kortti 48,50 / 114,10 €, 1 / 3 / 12 kk 52,20 / 132,70 / 350,40 €"], "terms": ["Sarjakortin pantti 5 €."]}
+    ],
   },
   {
     section: "fi-rantasauna-iitti",
@@ -4514,10 +4539,15 @@ export const finnishTicketTables = [
     address: "Uimarintie 1, 80100 JOENSUU",
     environment: "indoor",
     url: "https://www.joensuu.fi/vapaa-aika/liikunta-ja-ulkoilupaikat/vesikko/",
-    checkedAt: "2026-12-30T09:23:24.765Z",
+    checkedAt: "2026-12-31T14:26:14.544Z",
     digest: "e8c0ecf807d660d273e9f9ce9d79226f86d2cf6e3893666daf8175ad3fdd693a",
-    evidence: ["Uinti Kertalippu Aikuinen Lapsi 5–15 v.", "aamu klo 6.30–14 6,80 € 3,00 €", "illat ja viikonloput 8,20 € 3,20 €"],
+    evidence: ["Uinti Kertalippu Aikuinen Lapsi 5–15 v. Opiskelija, eläkeläinen, työtön aamu klo 6.30–14 6,80 € 3,00 € 4,80 € illat ja viikonloput 8,20 € 3,20 € 5,70 € Sotaveteraanit ao. kortilla ilmaiseksi", "Sarjalippu Aikuinen Lapsi 5–15 v. Opiskelija, eläkeläinen, työtön 10 kertaa 74,30 € 27,30 € 51,50 € 25 kertaa 173,10 € – 119,40 € vuosikortti 548,10 € – 388,70 € (huom! ei työtön) Kortin pantti 5 €", "Kuntosali + uinti Kertalippu Aikuinen Opiskelija, eläkeläinen, työtön aamu klo 6.30–14 8,00 € 5,70 € illat ja viikonloput 9,50 € 6,40 €", "10 kertaa 82,20 € 57,20 € 25 kertaa 186,60 € 135,20 € 12 kk:n kortti 611,90 € 446,10 € (huom! ei työtön) 3 kk:n kortti 215,50 € 155,30 € 1 kk:n kortti 85,40 € 59,90 € Kortin pantti 5 €"],
     offers: [{ title: "Uinnin kertaliput", scope: "Yleisöuinti", prices: ["Aikuisten kertalippu arkiaamuna klo 6.30–14, 6,80 €", "Aikuisten kertalippu iltaisin ja viikonloppuna 8,20 €", "5–15-vuotiaan kertalippu arkiaamuna klo 6.30–14, 3,00 €; iltaisin ja viikonloppuna 3,20 €"], terms: ["Aamuhinta ei koske viikonloppua.", "Viiden euron korttipantti koskee sarjalippua, ei kertalippua."] }],
+    updated: [
+      {"title": "Uinnin kertaliput", "scope": "Yleisöuinti", "prices": ["Aikuinen arkiaamuna klo 6.30–14 6,80 €, iltaisin ja viikonloppuna 8,20 €", "5–15-vuotias arkiaamuna 3,00 €, iltaisin ja viikonloppuna 3,20 €", "Opiskelija, eläkeläinen tai työtön arkiaamuna 4,80 €, iltaisin ja viikonloppuna 5,70 €", "Sotaveteraanit asianomaisella kortilla maksutta"], "terms": ["Aamuhinta ei koske viikonloppua."]},
+      {"title": "Uinnin sarja- ja vuosikortit", "scope": "Yleisöuinti", "prices": ["Aikuiset 10 / 25 kerran kortti 74,30 / 173,10 €, vuosikortti 548,10 €", "5–15-vuotiaat 10 kerran kortti 27,30 €", "Opiskelijat, eläkeläiset ja työttömät 10 / 25 kerran kortti 51,50 / 119,40 €", "Opiskelijat ja eläkeläiset vuosikortti 388,70 € (ei työttömille)"], "terms": ["Sarjakortin pantti 5 €."]},
+      {"title": "Kuntosali + uinti", "scope": "Yhdistelmäliput", "prices": ["Aikuinen arkiaamuna klo 6.30–14 8,00 €, iltaisin ja viikonloppuna 9,50 €", "Opiskelija, eläkeläinen tai työtön arkiaamuna 5,70 €, iltaisin ja viikonloppuna 6,40 €", "Aikuinen 10 / 25 kerran kortti 82,20 / 186,60 €, 1 / 3 / 12 kk 85,40 / 215,50 / 611,90 €", "Opiskelijat, eläkeläiset ja työttömät 10 / 25 kerran kortti 57,20 / 135,20 €, 1 / 3 kk 59,90 / 155,30 €", "Opiskelijat ja eläkeläiset 12 kk 446,10 € (ei työttömille)"], "terms": ["Sarjakortin pantti 5 €."]}
+    ],
   },
   {
     section: "fi-virkistysuimala-virkku",

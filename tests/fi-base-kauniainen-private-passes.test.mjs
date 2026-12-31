@@ -3,14 +3,16 @@ import assert from "node:assert/strict";
 import { finnishTicketTables } from "../scripts/fi-ticket-tables.mjs";
 import { applyReviewedFinnishTickets,finnishTicketPages,applyFinnishTicketPage } from "../scripts/fi-ticket-pages.mjs";
 const items=["fi-base-eat-heat-kuusamo","fi-kauniaisten-uimahalli"].map(id=>finnishTicketTables.find(i=>i.section===id));
-const at="2026-12-31T13:00:00Z";
+const at="2026-12-31T14:30:00Z";
 function sample(){
   return {market:"fi",facilities:items.map(i=>({id:i.section,name:i.owner,operator:i.operator,municipalityCode:i.code,
-    sections:[{id:i.section,name:i.name,website:i.website,address:i.address,environment:i.environment,
+    sections:[{id:i.section,name:i.name,website:i.website,address:i.address,environment:i.environment,reservationOnly:i.reservationOnly,
       admission:(i.seedOffers??i.offers).map(r=>({...structuredClone(r),url:i.url,checkedAt:"2026-12-12T00:00:00Z"}))}]}))};
 }
 test("BASE private hire and Kauniainen group rentals remain separate from regular public admission",()=>{
-  const c=sample(),bad=sample();
+  const c=sample(),bad=sample(),wrong=sample();
+  wrong.facilities[0].sections[0].reservationOnly=false;
+  assert.ok(!finnishTicketPages("fi",wrong.facilities[0],at,true).some(p=>p.item===items[0]));
   bad.facilities.forEach(f=>f.sections[0].admission[0].prices.push("Independent edit"));
   assert.equal(applyReviewedFinnishTickets(bad,at),false);
   assert.equal(applyReviewedFinnishTickets(c,at),true);

@@ -1494,7 +1494,8 @@ test("Finnish New Year timetables separate water exits, admission, restricted ho
   assert.deepEqual(get("vapaa-aikakeskus-rysan")("2027-01-07"), [{ start: 840, end: 1230 }]);
   assert.deepEqual(get("suonenjoen")("2027-01-05"), [{ start: 660, end: 1170 }]);
   assert.equal(get("suonenjoen")(eve, "entry"), null);
-  assert.equal(get("tanhuvaara")(today)[0].start, 660);
+  assert.equal(get("tanhuvaara")(today), null);
+  assert.equal(get("tanhuvaara")(eve)[0].start,660);
   assert.deepEqual(get("tanhuvaara")("2027-01-12"), []);
   assert.equal(get("wintterin")(epiphany), null);
   assert.equal(get("linnoituksen")(today, "entry")[0].end, 1200);
@@ -1780,6 +1781,7 @@ test("Finnish sauna schedules separate private evenings, early gates and split m
   assert.deepEqual(hoursFor(kat,kat.hours[0],"2027-01-02","fi"),[{start:480,end:720},{start:840,end:1290}]);
   const raja = get("rajaportin-sauna-tampere");
   assert.deepEqual(hoursFor(raja,raja.hours[0],"2027-01-14","fi"),[{start:960,end:1380}]);
+  assert.deepEqual(hoursFor(raja,raja.hours[0],"2027-01-06","fi"),[{start:960,end:1320}]);
   assert.deepEqual(hoursFor(raja,raja.hours[0],"2027-01-21","fi"),[]);
   const kuuma = get("saunaravintola-kuuma-tampere");
   assert.deepEqual(kuuma.hours[0].week[1].map(t=>t.start),[360,450,540]);

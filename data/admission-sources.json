@@ -5743,6 +5743,30 @@
       "terms": "^Privatpersoner – \\d+ kr/tim$"
     }
   ],
+  "ljusne-inomhusbad": [
+    {
+      "url": "https://www.svenskalag.se/soderhamnsbabysim",
+      "title": "Privat bokning av Ljusne inomhusbad",
+      "selector": ".section-content.published > [id='541235']:has(> h1:contains('Ljusne inomhusbad'))",
+      "heading": "Ljusne inomhusbad",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:\\d+ kr per timme|3-timmarspass för \\d+ kr)$",
+      "requiredPriceRows": 2,
+      "terms": "^(?:För föreningar och företag gäller andra priser|Vardagar hyr vi ut enstaka tider under dagtid då skolan har förtur)",
+      "requireTerms": true
+    },
+    {
+      "url": "https://www.svenskalag.se/soderhamnsbabysim",
+      "selector": ".section-content.published > [id='541235']:has(> h1:contains('Ljusne inomhusbad'))",
+      "heading": "Ljusne inomhusbad",
+      "rows": "p",
+      "termsStart": "Förfrågan och tidsbokning sker",
+      "title": "Bokningsvillkor för privatpersoner",
+      "terms": "^(?:Ni är välkomna att hyra tid i simhallen, som privatperson \\(minst 18 år gäller\\)|Förfrågan och tidsbokning sker via Rbok)"
+    }
+  ],
   "ljungandalens-bad-och-sport": [
     {
       "url": "https://invanare.ange.se/uppleva-och-gora/idrott-motion-och-friluftsliv/idrottsanlaggningar-och-hallar/ljungandalens-bad--sport.html",

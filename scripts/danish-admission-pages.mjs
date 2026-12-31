@@ -77,8 +77,10 @@ const dragorBudget = {
   digest: "39481162f8a020a5240b1f56dbb0aa4d0f02f3cfb399ee5d7f9609f62c36bb4c",
   offer: {
     url: "https://www.dragoer.dk/media/rzlj22se/dragoer-kommune-takstblad-2027-1.pdf",
-    title: "Offentlig svømning – priser 2027", scope: "Enkeltbillet",
-    prices: ["Voksen 50 DKK.", "Barn og pensionist 30 DKK.", "Familie 2 voksne og 2 børn 110 DKK."],
+    title: "Offentlig svømning – priser 2027", scope: "Billetter og periodekort",
+    prices: ["Voksen 50 DKK.", "Barn og pensionist 30 DKK.", "Familie 2 voksne og 2 børn 110 DKK.",
+      "Voksen 10-turskort 425 kr., halvårskort 2.335 kr., helårskort 2.980 kr.",
+      "Barn eller pensionist 10-turskort 215 kr., halvårskort 770 kr., helårskort 1.130 kr.", "Familie 2 voksne og 2 børn 10-turskort 915 kr."],
     terms: ["Priser gælder svømmehallen, ikke Dragør Søbad."],
   },
 };
@@ -97,7 +99,8 @@ function eligible(section, rule, time, planning = false) {
     // Ignore small differences in the scheduler’s start seconds.
     return Math.floor((time - start2027) / halfDay) > Math.floor((Date.parse(prior.checkedAt) - start2027) / halfDay);
   }
-  if (rule === dragorBudget) return same(tariffs.get(dragor).offer);
+  if (rule === dragorBudget) return same(tariffs.get(dragor).offer) ||
+    same({ ...dragorBudget.offer, scope: "Enkeltbillet", prices: dragorBudget.offer.prices.slice(0, 3) });
   // The earlier scope said no prices had been confirmed for 2027.
   const priorKalundborg = tariffs.get(kalundborg).offer;
   return section.id === kalundborg && (same({ ...priorKalundborg, scope: dayTicket.scope }) ||

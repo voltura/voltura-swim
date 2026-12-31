@@ -59,3 +59,14 @@ test("Kaihu holiday water hours and separately dated morning sauna sessions do n
   assert.equal(result.hours[0].validTo,"2027-01-31");
   assert.equal(result.hours[1].source.url,"https://www.raflaamo.fi/fi/tapahtuma/3675/aamusaunat-kaihulla-joka-toinen-perjantai");
 });
+
+test("FLOU accepts the exact published extra entry-unknown rows without changing the swim programme",()=>{
+  const id="fi-saunaravintola-flou-tampere",r=route(id),p=read(r);
+  const old=structuredClone(p);old.sources={hours:{url:r.url,checkedAt:now.toISOString()},hoursSupplement:p.hoursSupplement};
+  old.exceptions.push(...["2026-12-31","2027-01-01","2027-01-06"].map(from=>({from,to:from,kind:"entry",unconfirmed:true})));
+  assert.equal(saunaTimetableKey(old),"65779a8da96f91cd5087b2ad41d7574cbf0a281a688d2d8406884752a1a50248");
+  assert.equal(r.ownsPrevious(old,p,now),true);
+  old.exceptions.at(-1).unconfirmed=false;
+  old.exceptions.at(-1).intervals=[];
+  assert.equal(r.ownsPrevious(old,p,now),false);
+});

@@ -1101,3 +1101,32 @@ test("Copenhagen 2026/27 green-time, cards, and separate baby rates stay venue-s
   assert.match(baby.visitLinkTitle, /30 minutter.*under 3 år.*booking/);
   assert.equal(baby.amenities.babysim, "Babysvømning på egen hånd Babybassinet kræver særskilt billet");
 });
+
+test("Sæby requires both 2027 posters and Badesøen prices do not reopen the outdoor season", async () => {
+  const { saebyTariffArticle, saebyTariffUrl, saebyPosterNames } = await import("../scripts/danish-saeby-tariff-source.mjs");
+  const directory="https://www-static.saebysvoemmebad.dk/wp-content/uploads/2026/12/";
+  const html='<head><title>Priser – Sæby Svømmebad &amp; Wellness</title><link rel="canonical" href="'+saebyTariffUrl+'"></head><body><article><h1>Priser &amp; Betalingsløsninger</h1><h1>Gælder fra 1. januar 2027</h1>'+
+    saebyPosterNames.map((name,i)=>'<img src="'+directory+name+'-scaled.png" alt="'+(i?name:"Design_B_Master_1_Priser_2027_Godkendt")+'" srcset="'+["-scaled.png 2037w","-1280x1810.png 1280w","-980x1386.png 980w","-480x679.png 480w"].map(s=>directory+name+s).join(", ")+'">').join("")+
+    '</article></body>';
+  assert.match(saebyTariffArticle(html),/^[a-f0-9]{64}$/);
+  assert.throws(()=>saebyTariffArticle(html.replace("Praktiske_oplysninger_2027_Godkendt-480x679","old-price")),/poster link changed/);
+  assert.throws(()=>saebyTariffArticle(html.replace("<img ","<img hidden ")),/poster link changed/);
+  assert.throws(()=>saebyTariffArticle(html.replace("1. januar 2027","1. januar 2026")),/article changed/);
+  const sim="2026-12-31T23:01:00Z";
+  for(const id of ["dk-saeby-svoemmebad","dk-friluftsbadet-badesoeen"]){
+    const f=structuredClone(denmark.facilities.find(f=>f.id===id)),s=f.sections[0],rule=nordicTicketReviews.get(id)[0];
+    assert.ok(!nordicReviewedArticles("dk",f,after,true).some(p=>p.rules.includes(rule)));
+    const page=nordicReviewedArticles("dk",f,sim,true).find(p=>p.rules.includes(rule));
+    assert.ok(page);
+    const old=structuredClone(s);
+    assert.equal(recordNordicTicket(s,rule,{url:rule.url,checkedAt:after},true),false);
+    assert.equal(recordNordicTicket(s,rule,{url:rule.url,checkedAt:sim},true),true);
+    assert.deepEqual(s.hours,old.hours);
+    assert.deepEqual(s.closure,old.closure);
+    if(id==="dk-saeby-svoemmebad"){
+      assert.ok(page.readDocument);
+      assert.match(s.admission[0].terms.join(" "),/76|fra kl. 14/);
+      assert.throws(()=>applyNordicReviewedArticle(page,s,Buffer.from("missing poster"),sim),/changed/);
+    }else assert.match(s.admission[0].terms.join(" "),/ikke sæsonens åbningsdatoer/);
+  }
+});

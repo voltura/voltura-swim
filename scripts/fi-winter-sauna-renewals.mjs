@@ -172,7 +172,8 @@ export const saunaRenewals = [
     environment: "indoor",
     url: "https://www.rajaportinsauna.fi/",
     website: "https://www.rajaportinsauna.fi/sauna.html",
-    proof: "222090d6e1c4e8a0ec21ef59134ee1cb05d37bd07b4c76112a6a592e7d51b093",
+    proof: "2370aa2d6726391b27ae3a6a5a46d3bace2bb6de8ec3dd2c7f2a4e07a082576f",
+    currentPrior:["a72fff41e2e85086814ba9e3d466df09ce5f33fe3fbfcd084ca06d3ac48837b2"],
     prior: "3c729fe735a903706e9a4fb8e94f18e0d7fd3c0824b5c3d36ca2c6203c18f2e2",
     through: "2027-01-31",
     supplement: { url: "https://www.rajaportinsauna.fi/sauna.html", proof: "5cbc50b5fa961e313c0dc0cbf8f84344376fde77e49f3bb1f2d76b987b5ab816" },
@@ -180,7 +181,7 @@ export const saunaRenewals = [
       { label: "Rajaportin sauna", times: "16-22 - 16-22 - 14-22 14-22 -",
         notes: ["Sekasauna 31.12., 14.1. ja 28.1. klo 16–23. Pukuhuoneet ja lauteet yhteiset. Ruuhkan aikana saunomisaika on kaksi tuntia."] },
     ],
-    changes: { "2026-12-31": "16-23", "2027-01-01": "14-22", "2027-01-14": "16-23", "2027-01-28": "16-23" },
+    changes: { "2026-12-31": "16-23", "2027-01-01": "14-22", "2027-01-06": "16-22", "2027-01-14": "16-23", "2027-01-28": "16-23" },
   },
   {
     id: "fi-kylpylanrannan-sauna-heinola",

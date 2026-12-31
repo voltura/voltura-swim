@@ -246,7 +246,7 @@ function suonenjoki() {
 function tanhuvaara() {
   return {
     week: ["16-20:30", "16-20:30", "16-20:30", "16-20:30", "16-20:30", "12-20", "11-17:30"],
-    changes: { 30: "11-17:30", 31: "11-17:30", 1: "11-17:30", 11: "", 12: "" }, waterOffset: -30,
+    changes: { 31: "11-17:30", 1: "11-17:30", 11: "", 12: "" }, waterOffset: -30,
     notes: [
       "Ratavaraukset tammikuussa 2027: 2.1. klo 18–20 kolme rataa, 3.1. klo 15–17 ja 4.1. klo 16–17 kaksi rataa.",
       "Vesijumppa 5.1. klo 16.15–17. Altailla voi olla ruuhkaa 9.1. klo 18.45–20. Huoltotauko 11.–12.1.",
@@ -896,7 +896,8 @@ export const finnishYearEndEditions = [
     schedule: suonenjoki },
   { id: "fi-tanhuvaara-sport-spa", code: "740", name: "Tanhuvaara Sport Spa",
     url: "https://tanhuvaara.fi/sport-spa/",
-    proof: "142c0b1e14d4c0ecb00f0147e77c26dbae97cee89bfc7122963718730e753e9a",
+    proof: "63ad8fc726ad41f595d5fb87fa46e1443037adf8824a18785da6db6a96e74deb",
+    from:"2026-12-31",currentPrevious:"3ad582e39a91bdc179cf09aaa3527f8908106b6b4e6e69274053a96e9ddd0aed",
     previous: "9909815ee525fc2f4d2a8cf940a23f1ad061aa61a02fb6a47dd1c640dc338795",
     schedule: tanhuvaara },
   { id: "fi-wintterin-uimahalli", code: "895", name: "Wintterin uimahalli",

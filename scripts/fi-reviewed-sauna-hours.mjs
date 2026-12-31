@@ -75,6 +75,7 @@ export const saunaReviews = [
     url:"https://www.flousauna.fi/",proof:"db59712a638e3f1194f8d590dc1a1ea3ee6bde0052fe15cef6b4501c53839be8",
     supplement:{url:"https://www.flousauna.fi/sauna/",proof:"5f9e4bbb1080542267362dfbed9250d4a097ce16926ef608ba56e5f333a1962c"},
     prior:"d2fdde4458b572b4a7d612819ae279e5ea58edbd232e628b2e4a1759bd9304b3",
+    currentPrior:["65779a8da96f91cd5087b2ad41d7574cbf0a281a688d2d8406884752a1a50248"],
     through:"2027-04-18",
     sessions:[{label:"Yleinen avantosauna Pyynikillä",times:"- 8-12+16-22 8-12+16-22 8-12+16-22 8-12+16-22 8-22 8-22",waterOpen:true,
       notes:["Talven yleinen sauna Pyynikin rannalla, uinti Pyhäjärvessä. Maanantaisin suljettu. Ruokailun ja brunssin ajat erikseen. Tarkista mahdolliset yksityistilaisuudet."]}],
