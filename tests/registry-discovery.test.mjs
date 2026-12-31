@@ -44,6 +44,16 @@ test("Anleggsregisteret recognizes a Bergen basin and fails closed on schema or 
   assert.throws(()=>parseRegister(xml.replace(record.I,"Fotballanlegg")),/record/);
 });
 
+test("Anleggsregisteret ignores non-existing statuses returned despite the export filter", () => {
+  const active = xml.match(/<row>.*?<\/row>/gu)[1];
+  const inactive = ["Nedlagt", "Ikke realisert", "Planlagt", "", "Unknown"].map((status,i) =>
+    active.replace("Eksisterende",status).replace("49808.0",String(100+i)));
+  const mixed = xml.replace("</sheetData>",inactive.join("")+"</sheetData>");
+  assert.deepEqual(parseRegister(mixed),parseRegister(xml));
+  assert.throws(()=>parseRegister(mixed.replace("49808.0","invalid")),/record/);
+  assert.throws(()=>parseRegister(mixed.replaceAll(record.I,"Fotballanlegg")),/record/);
+});
+
 test("Overpass excludes Åland from Finland, rejects incomplete results and uses stable OSM URLs", () => {
   assert.match(query("fi"),/AX.+;-\(.+area\.ax/u);
   assert.doesNotMatch(query("ax"),/FI/u);

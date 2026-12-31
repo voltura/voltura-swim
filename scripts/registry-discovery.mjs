@@ -57,12 +57,19 @@ export function parseRegister(xml) {
   const header = cells(rows.shift());
   const required = { A:"Navn", B:"Anleggsnummer", C:"Anleggsstatus", F:"Drifter", I:"Anleggskategori", J:"Anleggstype", M:"Lengdegrad", N:"Breddegrad", O:"Kommune" };
   if (Object.keys(required).some(k => header[k] !== required[k])) throw Error("Unexpected register columns");
-  return rows.map(row => {
+  // The public export may include inactive rows even when the status filter is selected.
+  // Never treat an unrecognized or missing status as an existing facility.
+  const records = [];
+  for (const row of rows) {
     const c = cells(row);
-    if (c.C !== "Eksisterende" || c.I !== category || !c.A || !/^\d+(?:\.0)?$/u.test(c.B)) throw Error("Unexpected register record");
-    return { source:"anlegg", id:"anlegg-" + Number(c.B), name:c.A, url:norwegian, operator:c.F,
-      municipality:c.O, type:c.J, location:coords(Number(c.N),Number(c.M)) };
-  });
+    if (c.I !== category) throw Error("Unexpected register record");
+    if (c.C !== "Eksisterende") continue;
+    if (!c.A || !/^\d+(?:\.0)?$/u.test(c.B)) throw Error("Unexpected register record");
+    records.push({ source:"anlegg", id:"anlegg-" + Number(c.B), name:c.A, url:norwegian, operator:c.F,
+      municipality:c.O, type:c.J, location:coords(Number(c.N),Number(c.M)) });
+  }
+  if (!records.length) throw Error("Unexpected register record: no existing facilities");
+  return records;
 }
 
 async function register() {

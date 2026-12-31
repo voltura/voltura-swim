@@ -29,9 +29,33 @@ export function normalizeFredrikstadTitles($, url) {
   titles.last().remove();
 }
 
+function aireAgeArticle(html, url) {
+  const $ = load(html);
+  const title = "AIRE ANCIENT BATHS Copenhagen";
+  const question = "What is the minimum age?";
+  const control = $("ul.accordion > li.accordion__item > div.accordion__trigger > p.faq-question-title > span")
+    .filter((_, node) => $(node).text().trim() === question);
+  const answer = control.closest("li.accordion__item").children("div.accordion__content");
+  if ($("h1").length !== 1 || $("h1").text().trim() !== title ||
+      $("head link[rel=canonical]").length !== 1 || $("head link[rel=canonical]").attr("href") !== url ||
+      control.length !== 1 || answer.length !== 1 || !answer.text().trim() ||
+      control.closest('[hidden], [inert], [aria-hidden=true i], [disabled], [aria-disabled=true i]').length ||
+      (answer.attr("style") !== "display:none;" && answer.attr("style") != null) ||
+      answer.is('[hidden], [inert], [aria-hidden=true i]')) {
+    throw new Error("Missing or changed AIRE Copenhagen minimum-age panel");
+  }
+  // The operator's FAQ accordion folds this named answer with display:none.
+  // Include only that answer; all other folded content keeps its original visibility.
+  answer.removeAttr("style");
+  const article = nordicPageFingerprint($.html(), url);
+  if (!article.text.includes(question + " " + answer.text().trim())) throw new Error("AIRE age answer is not in the visible article");
+  return article;
+}
+
 // These operator templates keep their title, visible content or public FAQ
 // outside the usual article. Scope each exception to its documented structure.
 export function reviewedArticleFingerprint(html, url) {
+  if (url === "https://beaire.com/en/aire-ancient-baths-copenhagen") return aireAgeArticle(html, url);
   if (isReviewedDanishFederationPopup(url)) {
     // The federation publishes a titleless venue-specific map popup.
     // Its complete visible name, address, dimensions and access wording

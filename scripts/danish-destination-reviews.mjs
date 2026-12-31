@@ -1,6 +1,56 @@
 // Dated, section-specific observations. The recurring check requires the same
 // operator, venue and complete visible article before updating its date.
 export const danishDestinationAmenities = [
+  // Named bathing access policies and the resort’s bathing-area terrace.
+  {
+    sectionId: "dk-aire",
+    destination: ["AIRE Ancient Baths København","AIRE Ancient Baths","101","AIRE Ancient Baths København","Ny Carlsberg Vej 101, 1799 København","indoor",true],
+    website: "https://beaire.com/en/aire-ancient-baths-copenhagen",
+    url: "https://beaire.com/en/aire-ancient-baths-copenhagen",
+    checkedAt: "2026-12-31T06:14:06.100Z",
+    digest: "d6e43562cf8234bab746f1f748601cb0327d538653908b7a0b66047e263819fa",
+    amenities: {"babysim":"What is the minimum age? You must be at least 18 years old."},
+    absent: ["babysim"],
+  },
+  {
+    sectionId: "dk-borupgaard",
+    destination: ["Borupgaard Spa","Comwell","217","Borupgaard Spa","Nørrevej 80, 3070 Snekkersten","mixed",false],
+    website: "https://www.comwell.com/en/hotels/comwell-hotel-borupgaard/spa",
+    url: "https://www.comwell.com/en/hotels/comwell-hotel-borupgaard/spa",
+    checkedAt: "2026-12-31T06:13:03.151Z",
+    digest: "a7979c19cdab8683f2a6f83ca5f8b320c2ffb5281f99bef31736599d17d10de6",
+    amenities: {"babysim":"Guests must be at least 12 years old to enjoy the spa area. Children between 12-18 are allowed access to the spa together with an adult."},
+    absent: ["babysim"],
+  },
+  {
+    sectionId: "dk-loekken-klit-badeland",
+    destination: ["Løkken Klit Badeland","Løkken Klit Camping","849","Løkken Klit Badeland","Jørgen Jensensvej 2, 9480 Løkken","outdoor",false],
+    website: "https://loekkenklit.dk/aktiviteter/camping-med-badeland/",
+    url: "https://loekkenklit.dk/aktiviteter/camping-med-badeland/",
+    checkedAt: "2026-12-31T06:15:14.391Z",
+    digest: "6534d36a69343fbade4dd2689cba8a0080d0875db741d235d7ce637088bd4c14",
+    amenities: {"relaxArea":"Solterrasse og liggestole: Mens børnene leger, kan I slappe af på terrassen og nyde ferien med udsigt over badelandet."},
+  },
+  {
+    sectionId: "dk-lubker",
+    destination: ["Lübker Spa & Wellness","Lübker Golf & Spa Resort","706","Lübker Spa & Wellness","Lübker Allé 123, 8581 Nimtofte","mixed",true],
+    website: "https://www.lubker.com/spa-wellness/dagspa/",
+    url: "https://www.lubker.com/spa-wellness/dagspa/",
+    checkedAt: "2026-12-31T06:13:03.019Z",
+    digest: "7f2daa18d7a51cc5d06dfcc97571cd811182f9e83ed2304037a5383029c85cb2",
+    amenities: {"babysim":"Den almindelige aldersgrænse er 15 år. På særlige dage med Familie Spa er aldersgrænsen 5 år."},
+    absent: ["babysim"],
+  },
+  {
+    sectionId: "dk-nimat-spa",
+    destination: ["Ni’mat Spa","Ni’mat Spa","101","Ni’mat Spa","Nørre Søgade 11, 1370 København K","indoor",true],
+    website: "https://arthurhotels.com/hotel-kong-arthur/wellness/nimat-spa/",
+    url: "https://arthurhotels.com/hotel-kong-arthur/wellness/nimat-spa/",
+    checkedAt: "2026-12-31T06:13:03.079Z",
+    digest: "86ca07b2c589b173fa98e115bf8d71dff2681bc5c6c402cf2b7265d466c39fd7",
+    amenities: {"babysim":"guests be at least 16 years old to enter the Water Temple."},
+    absent: ["babysim"],
+  },
   {
     sectionId: "dk-alsik",
     destination: ["Alsik Spa","Alsik Hotel & Spa","540","Alsik Spa","Nørre Havnegade 21–25, 6400 Sønderborg","mixed",false],

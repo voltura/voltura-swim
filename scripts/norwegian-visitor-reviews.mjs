@@ -1,6 +1,27 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
   {
+    "sectionId": "no-vestkantbadet",
+    "destination": [
+      "Vestkantbadet",
+      "Sommerro",
+      "0301",
+      "Vestkantbadet",
+      "Sommerrogata 1, 0255 Oslo",
+      "indoor",
+      false
+    ],
+    "url": "https://www.sommerrohouse.com/vestkantbadet/bath-wellness/",
+    "checkedAt": "2026-12-31T06:13:54.442Z",
+    "digest": "24f63725004340fa5e52fa77881c2cde13dcf9c86d172eef73aebfc6ac83921a",
+    "amenities": {
+      "babysim": "Aldersgrensen på Vestkantbadet er 16 år."
+    },
+    "absent": [
+      "babysim"
+    ]
+  },
+  {
     sectionId: "no-leknes-svommehall",
     website: "https://www.vestvagoy.kommune.no/samfunn-og-fritid/fritid-frivillighet/svommehall-lofoten-arena/",
     destination: ["Lofoten Arena svømmehall","Vestvågøy kommune","1860","Lofoten Arena svømmehall","Idrettsgata 56, 8370 Leknes","indoor",false],

@@ -65,6 +65,7 @@ import { p1YearEndRoute } from "./fi-p1-yearend-renewals.mjs";
 import { p1JanuaryMunicipalRoute } from "./fi-p1-municipal-january.mjs";
 import { pieksamakiSpringRoute } from "./fi-pieksamaki-spring-hours.mjs";
 import { winterPostersCurrentRoute } from "./fi-winter-posters-current.mjs";
+import { savitaipaleCurrentRoute } from "./fi-savitaipale-current.mjs";
 import { finnishSaunaRoute } from "./fi-winter-sauna-renewals.mjs";
 import { savoyId, savoyPoolUrl, savoyStatusUrl } from "./aland-savoy-status.mjs";
 
@@ -124,7 +125,7 @@ export function nordicRoute(market, facility, now, frederiksbergInScope) {
   if (danish?.matches && !danish.matches(facility, section)) return { filtersOnly: true };
   const finnishPool = market === "fi" ? finnishPools.find(entry => entry.id === facility.id &&
     (!entry.reviewedFrom || new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Helsinki" }).format(now) >= entry.reviewedFrom)) : undefined;
-  const localEdition = winterPostersCurrentRoute(pieksamakiSpringRoute(publicJanuaryRoute(vesihiisiRoute(finnishPool, now), now), now), now);
+  const localEdition = savitaipaleCurrentRoute(winterPostersCurrentRoute(pieksamakiSpringRoute(publicJanuaryRoute(vesihiisiRoute(finnishPool, now), now), now), now), now);
   const finnish = localEdition
     ? p1JanuaryMunicipalRoute(p1YearEndRoute(finnishSaunaRoute(finnishYearEndRoute(localEdition, now), now), now), now)
     : undefined;

@@ -1,0 +1,263 @@
+{
+  "id": "fi-savitaipaleen-uimahalli",
+  "name": "Savitaipaleen uimahalli",
+  "municipality": "Savitaipale",
+  "municipalityCode": "739",
+  "operator": "Savitaipale",
+  "directory": "https://api.lipas.fi/v1/sports-place-types/3110",
+  "sections": [
+    {
+      "id": "fi-savitaipaleen-uimahalli",
+      "name": "Savitaipaleen uimahalli",
+      "website": "https://www.savitaipale.fi/media/ajankohtaista/kuntatiedote-2-26.pdf?v=KIHXmRbjYp0WF5v_6t6RjGl5gnvwP60jIqgMZf6R2pg#page=4",
+      "environment": "indoor",
+      "address": "Peltoinlahdentie 15, 54800 Savitaipale",
+      "location": [
+        61.1996772436488,
+        27.68257057145471
+      ],
+      "hours": [
+        {
+          "label": "Yleisöuinti",
+          "kind": "swim",
+          "week": [
+            [
+              {
+                "start": 900,
+                "end": 1110
+              }
+            ],
+            [
+              {
+                "start": 360,
+                "end": 510
+              }
+            ],
+            [
+              {
+                "start": 900,
+                "end": 1170
+              }
+            ],
+            [
+              {
+                "start": 360,
+                "end": 510
+              }
+            ],
+            [
+              {
+                "start": 900,
+                "end": 1110
+              }
+            ],
+            [
+              {
+                "start": 720,
+                "end": 1050
+              }
+            ],
+            []
+          ],
+          "validFrom": "2026-12-08",
+          "validTo": "2027-02-28",
+          "source": {
+            "url": "https://savitaipale.fi/uimahalli",
+            "checkedAt": "2026-12-30T09:16:42.950Z"
+          },
+          "notes": []
+        }
+      ],
+      "holidays": [],
+      "exceptions": [
+        {
+          "from": "2026-12-21",
+          "to": "2026-12-21",
+          "kind": "swim",
+          "unconfirmed": true
+        },
+        {
+          "from": "2026-12-23",
+          "to": "2026-12-23",
+          "kind": "swim",
+          "unconfirmed": true
+        },
+        {
+          "from": "2026-12-24",
+          "to": "2026-12-24",
+          "kind": "swim",
+          "intervals": []
+        },
+        {
+          "from": "2026-12-25",
+          "to": "2026-12-25",
+          "kind": "swim",
+          "intervals": []
+        },
+        {
+          "from": "2026-12-26",
+          "to": "2026-12-26",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 720,
+              "end": 930
+            }
+          ]
+        },
+        {
+          "from": "2026-12-31",
+          "to": "2026-12-31",
+          "kind": "swim",
+          "unconfirmed": true
+        },
+        {
+          "from": "2027-01-01",
+          "to": "2027-01-01",
+          "kind": "swim",
+          "unconfirmed": true
+        },
+        {
+          "from": "2027-01-06",
+          "to": "2027-01-06",
+          "kind": "swim",
+          "intervals": []
+        }
+      ],
+      "notices": [],
+      "pools": [
+        {
+          "name": "Iso allas",
+          "kind": "lap",
+          "length": 20,
+          "lanes": 4,
+          "lanesSource": {
+            "url": "https://savitaipale.fi/uimahalli",
+            "checkedAt": "2026-12-12T09:45:00.000Z"
+          }
+        }
+      ],
+      "amenities": {
+        "sauna": {
+          "available": null
+        },
+        "hotTub": {
+          "available": null
+        },
+        "gym": {
+          "available": null
+        },
+        "classes": {
+          "available": true,
+          "source": {
+            "url": "https://savitaipale.fi/uimahalli",
+            "checkedAt": "2026-12-12"
+          },
+          "note": "Vesijumppaa ja allascirkuittia ohjatuissa ryhmissä."
+        },
+        "babysim": {
+          "available": true,
+          "source": {
+            "url": "https://savitaipale.fi/uimahalli",
+            "checkedAt": "2026-12-12"
+          },
+          "note": "Vauva- ja perheuintia."
+        },
+        "accessible": {
+          "available": true,
+          "source": {
+            "url": "https://savitaipale.fi/uimahalli",
+            "checkedAt": "2026-12-12"
+          },
+          "note": "Tuolihissi terapia-altaassa, esteettömät wc-/pesutilat."
+        },
+        "relaxArea": {
+          "available": true,
+          "source": {
+            "url": "https://savitaipale.fi/uimahalli",
+            "checkedAt": "2026-12-12"
+          },
+          "note": "Terapia-allas."
+        }
+      },
+      "schedules": [],
+      "booking": [],
+      "sources": {
+        "hours": {
+          "url": "https://savitaipale.fi/uimahalli",
+          "checkedAt": "2026-12-30T09:16:42.950Z"
+        },
+        "facts": {
+          "url": "https://api.lipas.fi/v1/sports-places/612085",
+          "checkedAt": "2026-12-07T17:43:22.149Z"
+        },
+        "poolMeasurements": {
+          "url": "https://savitaipale.fi/uimahalli",
+          "checkedAt": "2026-12-12T09:45:00.000Z"
+        },
+        "visit": {
+          "url": "https://savitaipale.fi/uimahalli",
+          "checkedAt": "2026-12-30T04:25:57.898Z"
+        }
+      },
+      "visit": {
+        "notes": [
+          "Sisäänkäynti uimahalliin on Paimensaarentien puolella."
+        ],
+        "links": [
+          {
+            "title": "Aukiolo ja sisäänpääsy",
+            "url": "https://www.savitaipale.fi/media/ajankohtaista/kuntatiedote-2-26.pdf?v=KIHXmRbjYp0WF5v_6t6RjGl5gnvwP60jIqgMZf6R2pg#page=4"
+          },
+          {
+            "title": "LIPAS · Jyväskylän yliopisto",
+            "url": "https://api.lipas.fi/v1/sports-places/612085"
+          },
+          {
+            "title": "CC BY 4.0",
+            "url": "https://creativecommons.org/licenses/by/4.0/"
+          },
+          {
+            "title": "Käyntitiedot",
+            "url": "https://savitaipale.fi/uimahalli"
+          }
+        ]
+      },
+      "photos": [
+        {
+          "url": "https://www.savitaipale.fi/media/kuvia/img_2272.png?v=Ryy911FmLHAmzpeHWRPNiNMJFV0edOhZV_88D3q0Krs&width=680&height=510&rmode=crop&quality=80&rxy=0.5,0.5&token=WlT94ILVsjgaQMz1%2BC3DEoJulIE5sUpFvf7AU%2BSaFLY%3D",
+          "source": "https://www.savitaipale.fi/uimahalli",
+          "publisher": "Savitaipale",
+          "caption": "Simbassäng",
+          "cover": false
+        },
+        {
+          "url": "https://www.savitaipale.fi/media/kuvia/img_2272.png",
+          "source": "https://www.savitaipale.fi/uimahalli",
+          "publisher": "Savitaipale",
+          "caption": "Simbassäng",
+          "cover": true
+        }
+      ],
+      "admission": [
+        {
+          "title": "Uimahallin hinnasto",
+          "prices": [
+            "Aikuiset 6,70 €",
+            "Lapset 7–18 v. 4,15 €",
+            "Alle 7-vuotiaat maksutta",
+            "Eläkeläiset, työttömät ja opiskelijat 5,70 €",
+            "Perhelippu (2 aikuista ja max. 3 alle 18-v. lasta) 15,55 €",
+            "Sarjaliput: aikuiset 10 krt 62,20 € / 50 krt 285 €, lapset 7–18 v. 10 krt 36,25 €, eläkeläiset/työttömät/opiskelijat 10 krt 51,80 € / 50 krt 233,20 €"
+          ],
+          "terms": [
+            "Eläkeläisten, työttömien ja opiskelijoiden liput hankittavissa vain kirjastolta.",
+            "Sarjaliput vain henkilökohtaiseen käyttöön."
+          ],
+          "url": "https://savitaipale.fi/uimahalli",
+          "checkedAt": "2026-12-31T00:16:55.506Z"
+        }
+      ]
+    }
+  ]
+}

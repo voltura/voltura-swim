@@ -29,6 +29,15 @@ export const icelandOperatorAmenities = [
     amenities: { relaxArea: "Stefánslaug Neskaupstað á Norðfirði Útilaug, pottar, gufubað og frábær sólbaðsaðstaða" },
   },
   {
+    sectionId: "is-midgardur-spa",
+    destination: ["Miðgarður Spa","Center Hotels","0000","Miðgarður Spa","Laugavegur 120, 105 Reykjavík","mixed",true],
+    url: "https://www.centerhotels.com/en/hotel-midgardur-reykjavik-midgardur-spa",
+    checkedAt: "2026-12-31T06:13:52.042Z",
+    digest: "72dbb3b77e3e0d8a69ec3a8c543ce224b62dd6906ff1adb18a0286c2cf21c69d",
+    amenities: { babysim: "Family hours are 06:00-11:00 for children aged 6-12 with an adult, and from 11:30 onwards, access is for guests aged 14+ with an adult." },
+    absent: ["babysim"],
+  },
+  {
     sectionId: "is-blue-lagoon",
     destination: ["Bláa Lónið","","2300","Bláa Lónið","Norðurljósavegur 9, 240 Grindavík","outdoor",true],
     website: "https://www.bluelagoon.com/day-visit/the-blue-lagoon",
