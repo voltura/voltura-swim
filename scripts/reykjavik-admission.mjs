@@ -33,7 +33,14 @@ function visible($, element) {
   });
 }
 function reviewedPage(html, witness) {
-  const edition = bornholmEdition(html);
+  // The decision page's empty Drupal view has a generated instance ID.
+  // Normalize only this exact empty wrapper, leaving all visible content,
+  // links, element structure, inline styles and other DOM attributes pinned.
+  const emptyView = /(<div class="views-element-container">\s*<div class=")js-view-dom-id-[a-f0-9]{64}(">\s*<\/div>\s*<\/div>)/gu;
+  const normalizedDecision = witness === notices.decision && [...html.matchAll(emptyView)].length === 1
+    ? html.replace(emptyView, "$1js-view-dom-id-bca5462d896fa1b2c9344286826a3b89412e8484cd3d0aa690c1825d6b2184db$2")
+    : html;
+  const edition = bornholmEdition(normalizedDecision);
   const $ = load(html);
   const article = $('body #block-reykjavik-content > article.ContentReadSpeakerPlayer');
   const styles = $("head link[rel~=stylesheet i],head link[as=style i]").toArray().map(node =>

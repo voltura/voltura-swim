@@ -82,10 +82,11 @@ export const icelandTicketReviews = [
     sectionId: "is-hreyfing-spa",
     website: "https://www.hreyfing.is/gjafakort/spa-adgangur/",
     url: "https://www.hreyfing.is/hreyfing-spa/medferdir/spa-adgangur-og-hopar/",
-    checkedAt: "2026-12-30T04:23:49.112Z",
+    checkedAt: "2026-12-31T05:06:00.000Z",
     proofs: ["Aðgangur að spa og heilsurækt","Sloppur og handklæði Fyrir 1 6.900 kr. á mann Bóka tíma"],
     destination: ["Hreyfing Spa","Hreyfing","0000","Hreyfing Spa","Álfheimum 74, 104 Reykjavík","mixed",false],
-    digest: "cf0a011b83a6b176f878bc9f218c9b0ea5041f3d4d27cc9142fd064ba2c0b193",
+    digest: "dd03328d43d7e0719258de640d092f95991b5dab0a4aed1792079a97393e3182",
+    previous: {"url":"https://www.hreyfing.is/hreyfing-spa/medferdir/spa-adgangur-og-hopar/","checkedAt":"2026-12-30T04:23:49.112Z","title":"Aðgangseyrir","scope":"Heilsulind og líkamsrækt","prices":["Aðgangur fyrir einn 6.900 kr."],"terms":["Sloppur og handklæði eru innifalin."]},
     offer: {
       title: "Aðgangseyrir",
       scope: "Heilsulind og líkamsrækt",

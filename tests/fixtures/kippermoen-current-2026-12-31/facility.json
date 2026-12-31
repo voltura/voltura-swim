@@ -1,0 +1,211 @@
+{
+  "id": "no-kippermoen-idrettssenter",
+  "name": "Kippermoen folkebad",
+  "municipality": "Vefsn",
+  "municipalityCode": "1824",
+  "operator": "Vefsn kommune",
+  "directory": "https://www.fritidivefsn.no/aktivitet/svommehall/",
+  "sections": [
+    {
+      "id": "no-kippermoen-idrettssenter",
+      "name": "Kippermoen folkebad",
+      "website": "https://www.fritidivefsn.no/aktivitet/svommehall/",
+      "environment": "indoor",
+      "address": "Kippermovegen 30, 8661 Mosjøen",
+      "location": [
+        65.8291804,
+        13.2256478
+      ],
+      "hours": [
+        {
+          "label": "Avvikende åpningstider",
+          "kind": "swim",
+          "week": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "notes": [],
+          "source": {
+            "url": "https://www.vefsn.kommune.no/nyhetsarkiv/nyheter-forside/2026-12-01-vare-apningstider-i-julen",
+            "checkedAt": "2026-12-18T11:46:17.880Z"
+          }
+        }
+      ],
+      "exceptions": [
+        {
+          "from": "2026-12-23",
+          "to": "2026-12-23",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 660,
+              "end": 900
+            }
+          ]
+        },
+        {
+          "from": "2026-12-24",
+          "to": "2026-12-24",
+          "kind": "swim",
+          "intervals": []
+        },
+        {
+          "from": "2026-12-25",
+          "to": "2026-12-25",
+          "kind": "swim",
+          "intervals": []
+        },
+        {
+          "from": "2026-12-26",
+          "to": "2026-12-26",
+          "kind": "swim",
+          "intervals": []
+        },
+        {
+          "from": "2026-12-27",
+          "to": "2026-12-27",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 720,
+              "end": 1020
+            }
+          ]
+        },
+        {
+          "from": "2026-12-28",
+          "to": "2026-12-28",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 720,
+              "end": 1020
+            }
+          ]
+        },
+        {
+          "from": "2026-12-29",
+          "to": "2026-12-29",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 720,
+              "end": 1020
+            }
+          ]
+        },
+        {
+          "from": "2026-12-30",
+          "to": "2026-12-30",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 720,
+              "end": 1020
+            }
+          ]
+        },
+        {
+          "from": "2026-12-31",
+          "to": "2026-12-31",
+          "kind": "swim",
+          "intervals": []
+        },
+        {
+          "from": "2027-01-01",
+          "to": "2027-01-01",
+          "kind": "swim",
+          "intervals": []
+        },
+        {
+          "from": "2027-01-04",
+          "to": "2027-01-04",
+          "kind": "swim",
+          "intervals": []
+        },
+        {
+          "from": "2027-01-05",
+          "to": "2027-01-05",
+          "kind": "swim",
+          "intervals": []
+        }
+      ],
+      "holidays": [],
+      "notices": [],
+      "pools": [
+        {
+          "name": "25 m basseng",
+          "length": 25,
+          "kind": "lap",
+          "lanes": 6,
+          "lanesSource": {
+            "url": "https://www.fritidivefsn.no/aktivitet/svommehall/",
+            "checkedAt": "2026-12-07T19:37:28.047Z"
+          }
+        }
+      ],
+      "amenities": {
+        "sauna": {
+          "available": null
+        },
+        "hotTub": {
+          "available": null
+        },
+        "gym": {
+          "available": null
+        },
+        "classes": {
+          "available": true,
+          "source": {
+            "url": "https://www.tryggivann.no/ventelisteinfo.aspx?ventelisteid=-1035",
+            "checkedAt": "2026-12-30T07:23:38.627Z"
+          },
+          "guidance": "Mosjøen SK tilbyr plass på svømmekurs via venteliste."
+        }
+      },
+      "sources": {
+        "facts": {
+          "url": "https://www.fritidivefsn.no/aktivitet/svommehall/",
+          "checkedAt": "2026-12-07T19:37:28.047Z"
+        },
+        "hours": {
+          "url": "https://www.vefsn.kommune.no/nyhetsarkiv/nyheter-forside/2026-12-01-vare-apningstider-i-julen",
+          "checkedAt": "2026-12-18T11:46:17.880Z"
+        },
+        "poolMeasurements": {
+          "url": "https://www.fritidivefsn.no/aktivitet/svommehall/",
+          "checkedAt": "2026-12-07T19:37:28.047Z"
+        }
+      },
+      "booking": [],
+      "schedules": [],
+      "visit": {
+        "notes": [],
+        "links": [
+          {
+            "title": "Åpningstider og adgang",
+            "url": "https://www.fritidivefsn.no/aktivitet/svommehall/"
+          },
+          {
+            "title": "Basseng og besøksinformasjon",
+            "url": "https://visithelgeland.com/no/product/kippermoen/"
+          }
+        ]
+      },
+      "photos": [
+        {
+          "url": "https://visithelgeland.com/app/uploads/2024/01/foto_-kjetil-nesje_-hovedbasseng-169-1024x576.jpg",
+          "source": "https://visithelgeland.com/no/product/kippermoen/",
+          "publisher": "Kjetil Nesje",
+          "caption": "Simbassäng",
+          "cover": true
+        }
+      ]
+    }
+  ]
+}

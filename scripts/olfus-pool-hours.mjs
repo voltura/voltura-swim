@@ -1,3 +1,4 @@
+import { readSundlaugarWidget } from "./sundlaugar-widget-hours.mjs";
 // Þorlákshöfn (Ölfus). The directory supplies the ordinary winter week
 // and the municipality's dated notice controls the Christmas exceptions.
 
@@ -64,10 +65,13 @@ function parseChristmasRow([dayAndMonth, , value]) {
 export function parseOlfusPool(html, source, slug, notice) {
   checkEdition(source);
   if (!isOlfusPool(slug)) throw new Error("Unknown Ölfus pool: " + slug);
-  const $ = load(html);
-  const lines = pageLines($);
-  assertCapturedLines(lines, WINTER_LINES);
-  assertCapturedLines(lines, SUMMER_LINES);
+  const widget = readSundlaugarWidget(html, source, slug);
+  if (!widget) {
+    const $ = load(html);
+    const lines = pageLines($);
+    assertCapturedLines(lines, WINTER_LINES);
+    assertCapturedLines(lines, SUMMER_LINES);
+  }
   const holidayPage = load(notice ?? "");
   if (!holidayPage(".date").toArray().some(element => holidayPage(element).text().trim() === "10.12.2026")) {
     throw new Error("Missing Ölfus holiday notice dated 10 December 2026");
@@ -77,7 +81,11 @@ export function parseOlfusPool(html, source, slug, notice) {
     ["Dagsetning", "Dagur", "Opnunartími"],
     ...CHRISTMAS_ROWS,
   ]);
-  const week = buildWeek([WINTER_LINES[1], WINTER_LINES[2]].map(line => parseWeekdayLine(expandLaugar(line))));
+  const week = widget?.week ?? buildWeek([WINTER_LINES[1], WINTER_LINES[2]].map(line => parseWeekdayLine(expandLaugar(line))));
+  if (widget && CHRISTMAS_ROWS.map(parseChristmasRow).some(day =>
+    JSON.stringify(widget.special(day.from)) !== JSON.stringify(day.intervals))) {
+    throw new Error("Ölfus widget and municipal holiday notice disagree");
+  }
   return {
     hours: [regularHours("Vetraropnun", "swim", week, EDITION_START, EDITION_END, source)],
     exceptions: CHRISTMAS_ROWS.map(parseChristmasRow),

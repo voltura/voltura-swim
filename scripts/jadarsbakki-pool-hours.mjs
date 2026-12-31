@@ -1,3 +1,4 @@
+import { readSundlaugarWidget } from "./sundlaugar-widget-hours.mjs";
 // Jaðarsbakki (Akranes) — NEW in round 5. First Akranes adapter.
 // Sources:
 //   sundlaugar.is pool page (operator-supplied data, fetched via
@@ -130,6 +131,19 @@ function parseChristmasLine(line) {
 export function parseJadarsbakkiPool(html, source, slug) {
   checkEdition(source);
   if (!isJadarsbakkiPool(slug)) throw new Error("Unknown Jaðarsbakki pool: " + slug);
+  const widget = readSundlaugarWidget(html, source, slug);
+  if (widget) {
+    // All six exact current dates also agree with the 17 December 2026
+    // RÚV public holiday compilation for this named pool (433 1100).
+    const exceptions = CHRISTMAS_DATES.map(day => ({
+      from: day, to: day, kind: "swim", intervals: widget.special(day),
+    }));
+    return {
+      hours: [{ ...regularHours("Vetraropnun", "swim", widget.week, EDITION_START, EDITION_END, source),
+        facilityOnly: true, notes: ["Á virkum dögum fer skólasund fram; brautir eða laug geta verið lokaðar tímabundið."] }],
+      exceptions,
+    };
+  }
   const $ = load(html);
   const lines = pageLines($);
   assertCapturedLines(lines, [...REGULAR_LINES, ...Object.values(CHRISTMAS_LINES)]);

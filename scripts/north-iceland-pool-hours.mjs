@@ -6,7 +6,7 @@ import { fetchNordicSource } from "./nordic-source-resilience.mjs";
 import { fetchSourceResponse, readSourceResponse } from "./source-response.mjs";
 
 export const thelamorkUrl = "https://www.horgarsveit.is/is/thjonusta/ithrottir-og-tomstundarstarf/ithrottamidstodin-a-thelamork";
-export const holidayGuideUrl = "https://www.visitakureyri.is/static/files/2012-VISIT/pdf/activities-and-opening-hours-christmas-new-year-2026-upda.pdf";
+export const holidayGuideUrl = "https://www.visitakureyri.is/static/files/2012-VISIT/pdf/activities-and-opening-hours-christmas-new-year-2026-1.pdf";
 export const earthLagoonUrl = "https://www.earthlagoon.is/is";
 export const earthLagoonFaqUrl = "https://www.earthlagoon.is/faq?lang=en";
 export const geoSeaHoursUrl = "https://www.geosea.is/about-us/geosea";

@@ -36090,9 +36090,11 @@
     "id": "raa-vallar",
     "amenitiesPages": [
       {
-        "url": "https://firstcamp.se/destinationer/raa-vallar-helsingborg/aktiviteter",
+        "url": "https://en.firstcamp.se/destinations/raa-vallar-helsingborg/activities",
         "keys": ["cafe"],
-        "evidence": {"cafe": "Poolen brukar vara den naturliga mötesplatsen och precis intill har vi även restaurangen"}
+        "visibleOnly": true,
+        "selector": "html:has(head link[rel=canonical][href=\"https://en.firstcamp.se/destinations/raa-vallar-helsingborg/activities\"]) p:contains(\"The outdoor pool area at Råå Vallar\")",
+        "evidence": {"cafe": "The pool tends to be the natural meeting place, and right next door you’ll find the restaurant and adventure golf course!"}
       }
     ],
     "visitPages": [{
@@ -37741,8 +37743,8 @@
       },
       {
         "url": "https://gustavsvik.se/gymmet/",
-        "keys": ["gym", "classes"],
-        "evidence": {"gym": "^Fri tillgång till Gustavsvik Gym inne och ute samt motionsbadet", "classes": "Håll igång träningen på ett roligare sätt med Gustavsvik Boot Camp!"}
+        "keys": ["gym"],
+        "evidence": {"gym": "^Fri tillgång till Gustavsvik Gym inne och ute samt motionsbadet"}
       }
     ],
     "name": "Gustavsvik",

@@ -1,3 +1,4 @@
+import { readSundlaugarWidget } from "./sundlaugar-widget-hours.mjs";
 import { load } from "cheerio";
 import { fetchNordicSource } from "./nordic-source-resilience.mjs";
 import { CHRISTMAS_DATES, EDITION_END, checkEdition, interval, normalized, regularHours, splitIntervals } from "./iceland-pool-hours-shared.mjs";
@@ -23,6 +24,15 @@ export function parseThingeyjarsveitLaugum(html, source, requested, municipality
   const city = load(municipality ?? "");
   const venue = city("main h3").filter((_, node) => contentText(city(node)) === "Sundlaugin á Laugum");
   const links = venue.parent().find("a").filter((_, node) => city(node).attr("href") === laugumPoolUrl);
+  const widget = readSundlaugarWidget(html, source, requested);
+  if (widget) {
+    if (venue.length !== 1 || links.length !== 1) {
+      throw new Error("Þingeyjarsveit Laugum municipal link changed; re-review");
+    }
+    // A yearless recurring Christmas override alone is not independent
+    // confirmation of the 2026/27 holiday programme. Preserve uncertainty.
+    return winter(widget.week, today, source);
+  }
   const $ = load(html);
   const name = $("h1").filter((_, node) => contentText($(node)) === "Sundlaugin Laugum");
   const season = $("p").filter((_, node) => !$(node).closest("[hidden],[aria-hidden=true],template,footer").length &&

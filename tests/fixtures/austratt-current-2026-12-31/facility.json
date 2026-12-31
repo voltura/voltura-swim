@@ -1,0 +1,273 @@
+{
+  "id": "no-austratt-svommehall",
+  "name": "Austrått svømmehall",
+  "municipalityCode": "1108",
+  "municipality": "Sandnes",
+  "operator": "Sandnes kommune",
+  "directory": "https://austratt.actorsmartbook.no/",
+  "sections": [
+    {
+      "id": "no-austratt-svommehall",
+      "name": "Austrått svømmehall",
+      "website": "https://austratt.actorsmartbook.no/",
+      "address": "Kjervastadveien 2, 4325 Sandnes, Norge",
+      "location": [
+        58.842245,
+        5.754382
+      ],
+      "environment": "indoor",
+      "hours": [
+        {
+          "label": "Publikumsbading",
+          "kind": "swim",
+          "week": [
+            [
+              {
+                "start": 360,
+                "end": 840
+              },
+              {
+                "start": 960,
+                "end": 1260
+              }
+            ],
+            [
+              {
+                "start": 360,
+                "end": 1260
+              }
+            ],
+            [
+              {
+                "start": 360,
+                "end": 1260
+              }
+            ],
+            [
+              {
+                "start": 360,
+                "end": 1260
+              }
+            ],
+            [
+              {
+                "start": 360,
+                "end": 1260
+              }
+            ],
+            null,
+            null
+          ],
+          "validFrom": "2026-12-10",
+          "validTo": "2027-01-17",
+          "notes": [
+            "På hverdager skal alle ut av bassengene kl. 21:00; mandag stengt kl. 14:00–16:00.",
+            "I helgene er det kapasitetsstyrte puljer 10:00–11:30, 12:00–13:30, 14:00–15:30 og 16:00–18:30. Puljeslutt er fristen for å forlate garderoben, ikke en bekreftet tid i vannet."
+          ],
+          "source": {
+            "url": "https://www.sandnes.kommune.no/artikkel/austraatt-svoemmehall",
+            "checkedAt": "2026-12-31T04:15:37.180Z"
+          }
+        }
+      ],
+      "holidays": [],
+      "exceptions": [
+        {
+          "kind": "swim",
+          "label": "Publikumsbading",
+          "from": "2026-12-24",
+          "to": "2026-12-24",
+          "unconfirmed": true
+        },
+        {
+          "kind": "swim",
+          "label": "Publikumsbading",
+          "from": "2026-12-25",
+          "to": "2026-12-25",
+          "unconfirmed": true
+        },
+        {
+          "kind": "swim",
+          "label": "Publikumsbading",
+          "from": "2026-12-26",
+          "to": "2026-12-26",
+          "unconfirmed": true
+        },
+        {
+          "kind": "swim",
+          "label": "Publikumsbading",
+          "from": "2026-12-27",
+          "to": "2026-12-27",
+          "unconfirmed": true
+        },
+        {
+          "kind": "swim",
+          "label": "Publikumsbading",
+          "from": "2026-12-28",
+          "to": "2026-12-28",
+          "unconfirmed": true
+        },
+        {
+          "kind": "swim",
+          "label": "Publikumsbading",
+          "from": "2026-12-29",
+          "to": "2026-12-29",
+          "unconfirmed": true
+        },
+        {
+          "kind": "swim",
+          "label": "Publikumsbading",
+          "from": "2026-12-30",
+          "to": "2026-12-30",
+          "unconfirmed": true
+        },
+        {
+          "kind": "swim",
+          "label": "Publikumsbading",
+          "from": "2026-12-31",
+          "to": "2026-12-31",
+          "unconfirmed": true
+        },
+        {
+          "kind": "swim",
+          "label": "Publikumsbading",
+          "from": "2027-01-01",
+          "to": "2027-01-01",
+          "unconfirmed": true
+        },
+        {
+          "kind": "swim",
+          "label": "Publikumsbading",
+          "from": "2027-01-02",
+          "to": "2027-01-02",
+          "unconfirmed": true
+        },
+        {
+          "kind": "swim",
+          "label": "Publikumsbading",
+          "from": "2027-01-03",
+          "to": "2027-01-03",
+          "unconfirmed": true
+        }
+      ],
+      "notices": [],
+      "pools": [
+        {
+          "name": "25 m basseng",
+          "length": 25,
+          "kind": "lap",
+          "lanes": 8
+        },
+        {
+          "name": "Hev og senk-basseng",
+          "kind": "teaching"
+        },
+        {
+          "name": "Terapibasseng",
+          "kind": "leisure"
+        }
+      ],
+      "amenities": {
+        "sauna": {
+          "available": null
+        },
+        "hotTub": {
+          "available": null
+        },
+        "gym": {
+          "available": null
+        },
+        "classes": {
+          "available": true,
+          "source": {
+            "url": "https://www.tryggivann.no/kursinfo.aspx?kursid=212708",
+            "checkedAt": "2026-12-30T07:14:08.363Z"
+          },
+          "validTo": "2027-04-06"
+        },
+        "babysim": {
+          "available": true,
+          "source": {
+            "url": "https://www.tryggivann.no/kursinfo.aspx?kursid=214320",
+            "checkedAt": "2026-12-30T07:14:02.925Z"
+          },
+          "validTo": "2027-04-10"
+        }
+      },
+      "schedules": [],
+      "booking": [],
+      "sources": {
+        "hours": {
+          "url": "https://www.sandnes.kommune.no/artikkel/austraatt-svoemmehall",
+          "checkedAt": "2026-12-31T04:15:37.180Z"
+        },
+        "facts": {
+          "url": "https://austratt.actorsmartbook.no/",
+          "checkedAt": "2026-12-07T16:31:03.525Z"
+        },
+        "directory": {
+          "url": "https://svom.no/svommehall/austratt-svommehall",
+          "checkedAt": "2026-12-07T16:31:03.525Z"
+        },
+        "poolMeasurements": {
+          "url": "https://www.sandnes.kommune.no/artikkel/austraatt-svoemmehall",
+          "checkedAt": "2026-12-12T12:31:54.169Z"
+        },
+        "contact": {
+          "url": "https://austratt.actorsmartbook.no/",
+          "checkedAt": "2026-12-30T04:22:03.348Z"
+        }
+      },
+      "visit": {
+        "notes": [
+          "Se ledige tider til folkebad hos Sandnes kommune."
+        ],
+        "links": [
+          {
+            "title": "Se åpningstider og adgang",
+            "url": "https://austratt.actorsmartbook.no/"
+          }
+        ]
+      },
+      "photos": [
+        {
+          "url": "https://premium.vgc.no/v2/images/4f588850-48c9-4507-bc59-9daf1816f037?fit=crop&format=auto&h=1267&s=c7059136d3b678607397edea1d59b4273be42269&w=1900",
+          "source": "https://www.aftenbladet.no/lokalt/i/gWWBo5/stor-rift-om-plassen-i-ny-svoemmehall-paa-austraatt",
+          "publisher": "aftenbladet.no",
+          "caption": "Simbassäng",
+          "cover": true
+        },
+        {
+          "url": "https://premium.vgc.no/v2/images/ac0ea50f-356c-47cb-8a8f-1ac828e4d019?fit=crop&format=auto&h=1267&s=b7aa2a21b498daa9836498a67687c136203b97e9&w=1900",
+          "source": "https://www.aftenbladet.no/lokalt/i/gWWBo5/stor-rift-om-plassen-i-ny-svoemmehall-paa-austraatt",
+          "publisher": "aftenbladet.no",
+          "caption": "Simbassäng",
+          "cover": false
+        }
+      ],
+      "admission": [
+        {
+          "url": "https://www.sandnes.kommune.no/artikkel/austraatt-svoemmehall",
+          "checkedAt": "2026-12-30T16:15:05.369Z",
+          "title": "Priser",
+          "scope": "Enkeltbillett i Sandnes",
+          "prices": [
+            "Voksen 18–66 år 85 kr",
+            "Barn og ungdom 10–17 år, studenter, honnør og pensjonister fra 67 år 50 kr",
+            "Barn under 10 år gratis"
+          ],
+          "terms": [
+            "Barn under 10 år må ha med en badende voksen. Vis gyldig bevis for student- og honnørpris."
+          ]
+        }
+      ],
+      "contact": {
+        "source": "https://austratt.actorsmartbook.no/",
+        "phone": "477 53 300",
+        "phoneSource": "https://austratt.actorsmartbook.no/",
+        "email": "austrattsvommehall@sandnes.kommune.no",
+        "emailSource": "https://austratt.actorsmartbook.no/"
+      }
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "id": "no-meloy-fritidsbad",
+  "name": "Meløy fritidsbad",
+  "municipality": "Meløy",
+  "municipalityCode": "1837",
+  "operator": "Meløy kommune",
+  "directory": "https://www.meloy.kommune.no/fritidsbad",
+  "sections": [
+    {
+      "id": "no-meloy-fritidsbad",
+      "name": "Meløy fritidsbad",
+      "website": "https://www.meloy.kommune.no/fritidsbad",
+      "environment": "indoor",
+      "address": "Ørnesveien 9, 8160 Glomfjord",
+      "location": [
+        66.8156209,
+        13.9292811
+      ],
+      "hours": [
+        {
+          "kind": "swim",
+          "label": "Publikumsbading",
+          "facilityOnly": true,
+          "week": [
+            [],
+            [
+              {
+                "start": 960,
+                "end": 1230
+              }
+            ],
+            [
+              {
+                "start": 720,
+                "end": 780,
+                "restricted": true,
+                "note": "Babybading 0-1 år"
+              }
+            ],
+            [
+              {
+                "start": 960,
+                "end": 1110
+              },
+              {
+                "start": 1110,
+                "end": 1230,
+                "restricted": true,
+                "note": "Voksenbad"
+              }
+            ],
+            [
+              {
+                "start": 900,
+                "end": 1170
+              }
+            ],
+            [],
+            []
+          ],
+          "validFrom": "2026-12-11",
+          "validTo": "2026-12-18",
+          "notes": [],
+          "source": {
+            "url": "https://www.meloy.kommune.no/fritidsbad",
+            "checkedAt": "2026-12-18T22:46:38.047Z"
+          }
+        }
+      ],
+      "exceptions": [],
+      "holidays": [],
+      "notices": [],
+      "pools": [
+        {
+          "name": "25 m basseng",
+          "length": 25,
+          "kind": "lap",
+          "lanes": 6,
+          "lanesSource": {
+            "url": "https://www.meloy.kommune.no/fritidsbad",
+            "checkedAt": "2026-12-07T19:37:28.047Z"
+          }
+        },
+        {
+          "name": "12.5 m basseng",
+          "length": 12.5,
+          "kind": "teaching"
+        }
+      ],
+      "amenities": {
+        "sauna": {
+          "available": true,
+          "source": {
+            "url": "https://www.meloy.kommune.no/fritidsbad",
+            "checkedAt": "2026-12-07T19:37:28.047Z"
+          }
+        },
+        "hotTub": {
+          "available": null
+        },
+        "gym": {
+          "available": null
+        },
+        "classes": {
+          "available": null
+        },
+        "accessible": {
+          "available": true,
+          "source": {
+            "url": "https://www.meloy.kommune.no/fritidsbad",
+            "checkedAt": "2026-12-07T19:37:28.047Z"
+          }
+        },
+        "babysim": {
+          "available": true,
+          "source": {
+            "url": "https://www.meloy.kommune.no/fritidsbad",
+            "checkedAt": "2026-12-07T19:37:28.047Z"
+          }
+        },
+        "divingTower": {
+          "available": true,
+          "source": {
+            "url": "https://www.meloy.kommune.no/fritidsbad",
+            "checkedAt": "2026-12-07T19:39:14.158Z"
+          }
+        }
+      },
+      "sources": {
+        "facts": {
+          "url": "https://www.meloy.kommune.no/fritidsbad",
+          "checkedAt": "2026-12-07T19:37:28.047Z"
+        },
+        "hours": {
+          "url": "https://www.meloy.kommune.no/fritidsbad",
+          "checkedAt": "2026-12-18T22:46:38.047Z"
+        },
+        "poolMeasurements": {
+          "url": "https://www.meloy.kommune.no/fritidsbad",
+          "checkedAt": "2026-12-07T19:37:28.047Z"
+        },
+        "visit": {
+          "url": "https://www.meloy.kommune.no/fritidsbad",
+          "checkedAt": "2026-12-12T11:48:09.480Z"
+        }
+      },
+      "booking": [],
+      "schedules": [],
+      "visit": {
+        "notes": [
+          "Torsdag frå 18.30 er det vaksenbad. Onsdag kl. 12–13 er berre for babyar med føresette.",
+          "Garderobene og varmebassenget er tilrettelagt for bevegelseshemmede. Stupetårnet er 3 m høyt."
+        ],
+        "links": [
+          {
+            "title": "Åpningstider og adgang",
+            "url": "https://www.meloy.kommune.no/fritidsbad"
+          }
+        ]
+      },
+      "photos": [
+        {
+          "url": "https://www.meloy.no/wp-content/uploads/2023/10/Meloy-fritidsbad-1280x718.jpg",
+          "source": "https://www.meloy.no/bo-og-leve/fritidstilbud/",
+          "publisher": "meloy.no",
+          "caption": "Vattenrutschbana",
+          "cover": true
+        }
+      ],
+      "admission": [
+        {
+          "url": "https://www.meloy.kommune.no/fritidsbad",
+          "checkedAt": "2026-12-15T01:46:59.069Z",
+          "title": "Priser og billetter",
+          "scope": "2026 · ordinær inngang",
+          "prices": [
+            "Voksen 95 kr · pensjonist, student og elev i videregående skole 78 kr",
+            "Barn 3–16 år 45 kr · under 3 år gratis · familie 2 + 2 195 kr"
+          ],
+          "terms": []
+        }
+      ]
+    }
+  ]
+}

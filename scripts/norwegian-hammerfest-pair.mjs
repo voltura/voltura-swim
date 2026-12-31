@@ -23,10 +23,11 @@ const records = {
 };
 const profile = new Map(Object.entries(records).map(([k,v])=>[v.id,k]));
 const from = "2026-12-11", until = "2026-12-18";
+const newFrom = "2026-12-31", newUntil = "2027-01-31";
 const local = new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"});
 export function hammerfestInEdition(checkedAt) {
   const stamp=Date.parse(checkedAt), day=Number.isFinite(stamp)?local.format(new Date(stamp)):"";
-  return from<=day&&day<=until;
+  return from<=day&&day<=until||newFrom<=day&&day<=newUntil;
 }
 const tidy = t => t.replace(/\s+/gu," ").trim();
 const hash = text => createHash("sha256").update(text).digest("hex");
@@ -67,8 +68,11 @@ export function hammerfestVisibleEvidence(html,key) {
   return JSON.stringify([text,pictures,links]);
 }
 const reviewed={index:"1ca28c37c8de8c534450cb3a591360722a0c8f01625cf3ff5aac29b68c224d6d",b:"ae27819534224fd89ac1697bc2bf8a340aae04baf537debbadeecf280e147e75",i:"83dd5c803190812ce85bdfaaadbc946f29cd6e74cb87cbd07f05ec7872d9aa92"};
-function verify(html,key) {
-  if(typeof html!=="string"||hash(hammerfestVisibleEvidence(html,key))!==reviewed[key]) fail("visible municipal edition changed: "+key);
+const currentReviewed={index:reviewed.index,b:"b73df91e67b5f77e89e141d56c6597c9084ce6a31d96090e234c97f91e490cb7",i:"4ba5a3c2c758a01296169a3e7f816e5a7ca0c9b914c71e9a74fe4ec593b405a2"};
+function isCurrent(checkedAt) { return local.format(new Date(checkedAt))>=newFrom; }
+function verify(html,key,checkedAt) {
+  const proofs=isCurrent(checkedAt)?currentReviewed:reviewed;
+  if(typeof html!=="string"||hash(hammerfestVisibleEvidence(html,key))!==proofs[key]) fail("visible municipal edition changed: "+key);
 }
 export async function fetchHammerfestPage(key,fetchImpl) {
   const url=src[key];
@@ -110,9 +114,25 @@ const notes={
   i:["Tirsdag, torsdag og fredag er siste innslipp kl. 19.00 for barn og kl. 20.00 for voksne. Barn må opp kl. 19.45, voksne kl. 21.00.",
     "Onsdag morgen er kun for voksne med siste innslipp kl. 07.45. Fredag kl. 16–17 er pensjonistbad med ukjent siste innslipp. Søndag er siste innslipp kl. 17.00 for alle."],
 };
+function closure(from,to,kind) { return {kind,from,to,intervals:[]}; }
+function unknown(from,to,kind) { return {kind,from,to,unconfirmed:true}; }
+function holidayExceptions(key) {
+  if(key==="b") return ["swim","entry"].map(kind=>closure("2026-12-22","2027-01-03",kind));
+  // The municipal reopening sentence prints "mandag 5. januar", but
+  // 5 January 2027 is Tuesday. Neither date is a verified reopening.
+  // Keep the 28–30 Dec pool hours; the holiday gate is not identified.
+  return ["swim","entry"].flatMap(kind=>[
+    closure("2026-12-23","2026-12-27",kind),
+    kind==="swim"?{kind,from:"2026-12-28",to:"2026-12-30",intervals:[slot(1020,1260,"Romjulen; siste innslipp er ikke oppgitt.")]}:
+      unknown("2026-12-28","2026-12-30",kind),
+    closure("2026-12-31","2027-01-03",kind),
+    unknown("2027-01-04","2027-01-05",kind),
+  ]);
+}
 function programme(key,checkedAt) {
   const source={url:src[key],checkedAt};
-  const base={source,validFrom:from,validTo:until};
+  const current=isCurrent(checkedAt);
+  const base={source,validFrom:current?newFrom:from,validTo:current?newUntil:until};
   const water=key==="b"?breidaOld:[
     [],mixedWater,[slot(390,480,"Morgenbad, kun voksne.",true)],mixedWater,[senior,...mixedWater],[],
     [slot(840,1080,"Folkebad; tidspunkt for oppstigning er ikke oppgitt.")],
@@ -123,19 +143,21 @@ function programme(key,checkedAt) {
   ];
   return {
     source,supplement:{url:index,checkedAt},
+    exceptions:current?holidayExceptions(key):[],
     hours:[
-      {kind:"swim",label:"Folkebad og særskilte badeøkter",facilityOnly:true,week:water,...base,notes:notes[key]},
+      {kind:"swim",label:"Folkebad og særskilte badeøkter",facilityOnly:true,week:water,...base,
+       notes:[...notes[key],...(current&&key==="i"?["Kommunens nyttårstekst oppgir mandag 5. januar, men dato og ukedag samsvarer ikke. Åpningstid 4.–5. januar er derfor ubekreftet."]:[])]},
       {kind:"entry",label:"Innslipp etter aldersgruppe",week:gates,...base,notes:[]},
     ],
   };
 }
 function owns(section,key,checkedAt) {
   const previous=section.sources.hours, stamp=Date.parse(previous?.checkedAt);
-  if(section.closure || section.holidays.length || section.exceptions.length || !Number.isFinite(stamp) || stamp>=Date.parse(checkedAt)) return false;
+  if(section.closure || section.holidays.length || !Number.isFinite(stamp) || stamp>=Date.parse(checkedAt)) return false;
   const first={url:records[key].website,checkedAt:"2026-12-07T16:32:42.294Z"};
-  if(same(previous,first)&&section.sources.hoursSupplement===undefined&&same(section.hours,legacy(key,first))) return true;
+  if(same(previous,first)&&section.sources.hoursSupplement===undefined&&!section.exceptions.length&&same(section.hours,legacy(key,first))) return true;
   const ours=programme(key,previous.checkedAt);
-  return same(previous,ours.source)&&same(section.sources.hoursSupplement,ours.supplement)&&same(section.hours,ours.hours);
+  return same(previous,ours.source)&&same(section.sources.hoursSupplement,ours.supplement)&&same(section.hours,ours.hours)&&same(section.exceptions,ours.exceptions);
 }
 const visit={
   b:["Basseng 12,5 × 10 m og 27 °C, samt badstue. Kommunen oppgir at Breidablikk ikke har eget barnebasseng.",
@@ -150,10 +172,11 @@ const common=[
 export function applyHammerfest(key,pages,section,checkedAt) {
   const stamp=Date.parse(checkedAt);
   if(!hammerfestInEdition(checkedAt)||!owns(section,key,checkedAt)) return false;
-  verify(pages.index,"index");
-  verify(pages.venue,key);
+  verify(pages.index,"index",checkedAt);
+  verify(pages.venue,key,checkedAt);
   const next=programme(key,checkedAt), oldVisit=section.sources.visit, old=section.visit??{notes:[],links:[]};
   section.hours=next.hours;
+  section.exceptions=next.exceptions;
   section.sources={...section.sources,hours:next.source,hoursSupplement:next.supplement};
   if(section.amenities.sauna?.available==null && !section.amenities.sauna?.source) {
     section.amenities={...section.amenities,sauna:{available:true,source:next.source}};

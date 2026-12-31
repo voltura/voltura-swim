@@ -68,6 +68,7 @@ import { parseSavoyClosure, savoyPoolUrl, savoyStatusUrl } from "./aland-savoy-s
 import { newerSource, isDanish42, preserveVerifiedClosures, retainsNamedVerifiedClosures, addReviewedVenues, matchesReviewedIcelandDestination, applyReviewedSections } from "./nordic-reviewed-sections.mjs";
 import { fetchFinnishPage } from "./fi-browser-source.mjs";
 import { refreshNordicFilters } from "./nordic-filters.mjs";
+import { fetchedAdmissionChanges } from "./nordic-fetched-admission.mjs";
 import { nordicRoute, planNordicSections } from "./nordic-routes.mjs";
 
 async function sourceHtml(url) {
@@ -152,6 +153,34 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     onBudgetReached(facility.id);
     report(`Nordic ${snapshot.market}: filter refresh budget reached; preserving unprocessed venues`);
     return false;
+  };
+  // An exact reviewed tariff can recover after a missed schedule slot
+  // whenever its public article is already in hand. Validate and publish
+  // it independently before the timetable parser; a changed timetable
+  // must not erase the verified admission or vice versa.
+  const reuseFetchedAdmission = (facility, index, url, html) => {
+    if (snapshot.market !== "no") return;
+    try {
+      const active = candidate.facilities[index];
+      const changes = fetchedAdmissionChanges(candidate.market, active, url, html, checkedAt);
+      if (!changes.length) return;
+      const next = { ...active, sections: active.sections.map(section =>
+        changes.find(updated => updated.id === section.id) ?? section) };
+      validateMarketCatalogue(snapshot.market, { ...candidate, cardThumbnails: undefined, facilities: [next] });
+      candidate.facilities[index] = next;
+      candidate.generatedAt = checkedAt;
+      for (const updated of changes) {
+        const original = facility.sections.find(section => section.id === updated.id);
+        // Only copy the admission and its possible reviewed price-note
+        // retirement; preserve the active draft's independent timetable.
+        if (original) {
+          original.admission = structuredClone(updated.admission);
+          if (original.visit && updated.visit) original.visit.notes = structuredClone(updated.visit.notes);
+        }
+      }
+    } catch (error) {
+      report(facility.id + " · admission reuse · " + sourceDiagnostic(error.message));
+    }
   };
   // Resume at the first unattempted source after a partial run. Rotate
   // traversal only, not the public catalogue or any last-good timestamps.
@@ -530,6 +559,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           }});
         };
         const venue=await page(naeroysund);
+        reuseFetchedAdmission(facility,index,naeroysundSources[naeroysund],venue);
         naeroysundOperations??=page("ops");
         const ops=await naeroysundOperations;
         const info=naeroysund==="k"?await page("info"):undefined;
@@ -733,6 +763,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           ...(specialHours && { specialHours }) } });
       } else if (bergen || stavanger || aarhus) {
         const html = await (bergen ? bergenPage ??= (sharedPages.get(url)?.catch(() => requiredPage(url)) ?? requiredPage(url)) : requiredPage(url));
+        if (bergen || stavanger) reuseFetchedAdmission(facility,index,url,html);
         const { hours, exceptions } = bergen ? parseBergenPool(html, source, facility.id)
           : aarhus ? parseAarhusPool(html, source, facility.id)
           : { hours: parseStavangerPool(html, source, facility.id), exceptions: [] };
@@ -768,6 +799,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           hallPage = extraHtml;
           try {
             const html = await priorPage(url) ?? await fetchNordicSource(url, { fetchImpl });
+            reuseFetchedAdmission(facility,index,url,html);
             return norwegian.parse(html, source, facility.id, extraHtml);
           } catch (error) {
             if (!norwegian.browser || !isBrowserFallbackError(error, url)) throw error;

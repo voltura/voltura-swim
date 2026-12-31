@@ -1,3 +1,4 @@
+import { readSundlaugarWidget } from "./sundlaugar-widget-hours.mjs";
 import { load } from "cheerio";
 import {
   assertCapturedLines, checkEdition, EDITION_END, interval, pageLines, regularHours, unconfirmedExceptions,
@@ -45,6 +46,23 @@ export function parseOlafsvikOutdoorHours(html, source) {
 
 export function parseDalvikHours(html, source) {
   const today = checkEdition(source);
+  const widget = readSundlaugarWidget(html, source, "dalvik");
+  if (widget) {
+    // The operator-directory's dated 25 October 2026 winter confirmation
+    // explicitly identifies this Christmas period. RÚV's 17 December
+    // compilation corroborates the exact 31 Dec / 1 Jan rows. Its past 27
+    // Dec conflicts with the site's Sunday fallback, so do not project past
+    // the current review date or fabricate a matching historical interval.
+    const exceptions = ["2026-12-31","2027-01-01"].filter(day => day >= today)
+      .map(day => ({ from: day, to: day, kind: "swim", intervals: widget.special(day) }));
+    if (today <= "2027-01-02") exceptions.push({
+      from:"2027-01-02",to:"2027-01-02",kind:"swim",intervals:[interval(widget.period[0].w[5])],
+    });
+    return {
+      hours:[{ ...regularHours("Afgreiðslutími sundlaugar","swim",widget.week,today,EDITION_END,source),facilityOnly:true }],
+      exceptions,
+    };
+  }
   const lines = pageLines(load(html));
   assertCapturedLines(lines, ["Svarfaðarbraut 34, 620 Dalvík", "2026"]);
   const first = lines.indexOf("Afgreiðslutími");

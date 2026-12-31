@@ -1,0 +1,27 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync as read } from "node:fs";
+import { isCatalogue } from "../src/catalogue-schema.mjs";
+import { hoursFor } from "../src/availability.ts";
+import { austrattCurrentRoute,parseAustrattCurrent } from "../scripts/norwegian-austratt-current.mjs";
+import { nordicRoute } from "../scripts/nordic-routes.mjs";
+import fixture from "./fixtures/austratt-current-2026-12-31/facility.json" with {type:"json"};
+const f=structuredClone(fixture),s=f.sections[0],now=new Date("2026-12-31T05:02:00Z");
+const r=austrattCurrentRoute(f,now),source={url:r.url(f.id),checkedAt:now.toISOString()};
+const pool=read(new URL("./fixtures/austratt-current-2026-12-31/pool.html",import.meta.url),"utf8");
+test("Austrått publishes actual Christmas closures, ordinary weekdays, and never converts changing-room deadline into water-out",()=>{
+  assert.equal(r.matches(f,s),true);
+  assert.equal(nordicRoute("no",f,now,false).norwegian.through,r.through);
+  const p=parseAustrattCurrent(pool,source,f.id),copy=structuredClone(f),section=copy.sections[0];
+  Object.assign(section,{hours:p.hours,exceptions:p.exceptions,sources:{...section.sources,hours:source}});
+  assert.equal(isCatalogue({version:1,generatedAt:source.checkedAt,directories:[],facilities:[copy]}),true);
+  assert.equal(r.matches(copy,section),true);assert.deepEqual(section.admission,s.admission);
+  const h=d=>hoursFor(section,section.hours[0],d,"no");
+  assert.deepEqual(h("2026-12-24"),[]);assert.deepEqual(h("2026-12-31"),[]);assert.deepEqual(h("2027-01-01"),[]);
+  assert.equal(h("2026-12-26"),null);assert.equal(h("2027-01-02"),null);
+  assert.deepEqual(h("2026-12-28"),[{start:360,end:840},{start:960,end:1260}]);
+  assert.deepEqual(h("2026-12-29"),[{start:360,end:1260}]);
+  assert.equal(h("2027-02-01"),null);
+  assert.throws(()=>parseAustrattCurrent(pool.replace("31. desember og 1. januar: Stengt.","31. desember og 1. januar: Åpent."),source,f.id),/needs review/u);
+  section.exceptions.push({from:"2027-01-08",to:"2027-01-08",kind:"swim",intervals:[]});assert.equal(r.matches(copy,section),false);
+});

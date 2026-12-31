@@ -1,0 +1,587 @@
+[
+  {
+    "id": "no-naeroysund-arena-svommehall",
+    "name": "Nærøysund Arena Svømmehall",
+    "municipality": "Nærøysund",
+    "municipalityCode": "5060",
+    "operator": "Nærøysund kommune",
+    "directory": "https://svom.no/svommehaller",
+    "sections": [
+      {
+        "id": "no-naeroysund-arena-svommehall",
+        "name": "Nærøysund Arena Svømmehall",
+        "website": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/naroysund-arena-kolvereid-svommehall/",
+        "environment": "indoor",
+        "address": "Sentrumsgata 12",
+        "location": [
+          64.862896,
+          11.59993
+        ],
+        "hours": [
+          {
+            "kind": "swim",
+            "label": "Publikumsbad – publisert program",
+            "facilityOnly": true,
+            "week": [
+              null,
+              [
+                {
+                  "start": 720,
+                  "end": 780,
+                  "note": "Babybading",
+                  "restricted": true
+                },
+                {
+                  "start": 1020,
+                  "end": 1170,
+                  "note": "Familiebading. Barnesalg stenger kl. 18.40; siste innslipp er ikke oppgitt.",
+                  "restricted": true
+                },
+                {
+                  "start": 1200,
+                  "end": 1275,
+                  "note": "Voksenbading. Billettsalg til kl. 20.30, opp av vannet og inn i garderoben senest kl. 21.15; ute av garderoben kl. 21.30.",
+                  "restricted": true
+                }
+              ],
+              null,
+              [
+                {
+                  "start": 1020,
+                  "end": 1170,
+                  "note": "Familiebading. Barnesalg stenger kl. 18.40; siste innslipp er ikke oppgitt.",
+                  "restricted": true
+                },
+                {
+                  "start": 1200,
+                  "end": 1275,
+                  "note": "Voksenbading. Billettsalg til kl. 20.30, opp av vannet og inn i garderoben senest kl. 21.15; ute av garderoben kl. 21.30.",
+                  "restricted": true
+                }
+              ],
+              null,
+              [
+                {
+                  "start": 660,
+                  "end": 900,
+                  "note": "Familiebading. Billettsalg stenger kl. 14.00; garderoben må være forlatt kl. 15.00.",
+                  "restricted": true
+                }
+              ],
+              null
+            ],
+            "source": {
+              "url": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/naroysund-arena-kolvereid-svommehall/",
+              "checkedAt": "2026-12-31T04:15:37.180Z"
+            },
+            "validFrom": "2026-12-23",
+            "validTo": "2027-01-31",
+            "notes": []
+          },
+          {
+            "kind": "entry",
+            "label": "Siste faktiske innslipp ikke bekreftet",
+            "week": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "source": {
+              "url": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/naroysund-arena-kolvereid-svommehall/",
+              "checkedAt": "2026-12-31T04:15:37.180Z"
+            },
+            "validFrom": "2026-12-23",
+            "validTo": "2027-01-31",
+            "notes": [
+              "Billettsalget for barn (0-16 år) stenger kl. 18.40 og for voksne kl. 20.30. Salgstider er ikke oppgitte siste innslipp."
+            ]
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "kind": "swim",
+            "from": "2026-12-23",
+            "to": "2026-12-23",
+            "unconfirmed": true
+          },
+          {
+            "kind": "swim",
+            "from": "2026-12-24",
+            "to": "2026-12-27",
+            "intervals": []
+          },
+          {
+            "kind": "swim",
+            "from": "2026-12-28",
+            "to": "2026-12-28",
+            "unconfirmed": true
+          },
+          {
+            "kind": "swim",
+            "from": "2026-12-29",
+            "to": "2026-12-29",
+            "label": "Publikumsbad – publisert program",
+            "intervals": [
+              {
+                "start": 660,
+                "end": 930
+              }
+            ]
+          },
+          {
+            "kind": "swim",
+            "from": "2026-12-30",
+            "to": "2026-12-30",
+            "unconfirmed": true
+          },
+          {
+            "kind": "swim",
+            "from": "2026-12-31",
+            "to": "2027-01-03",
+            "unconfirmed": true
+          }
+        ],
+        "notices": [],
+        "pools": [
+          {
+            "name": "Hovedbasseng",
+            "length": 25,
+            "kind": "lap",
+            "lanes": 6,
+            "lanesSource": {
+              "url": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/naroysund-arena-kolvereid-svommehall/",
+              "checkedAt": "2026-12-07T22:48:28.115Z"
+            }
+          },
+          {
+            "name": "Varmtvanns- og opplæringsbasseng",
+            "kind": "teaching",
+            "length": 12.5
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/idrettshaller/naroysund-arena/svommehall.19274.aspx",
+              "checkedAt": "2026-12-11T16:15:21.661Z"
+            }
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": null
+          },
+          "accessible": {
+            "available": true,
+            "source": {
+              "url": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/idrettshaller/naroysund-arena/svommehall.19274.aspx",
+              "checkedAt": "2026-12-11T16:15:21.661Z"
+            }
+          },
+          "divingTower": {
+            "available": true,
+            "source": {
+              "url": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/idrettshaller/naroysund-arena/svommehall.19274.aspx",
+              "checkedAt": "2026-12-11T16:15:21.661Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/naroysund-arena-kolvereid-svommehall/",
+            "checkedAt": "2026-12-31T04:15:37.180Z"
+          },
+          "facts": {
+            "url": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/idrettshaller/naroysund-arena/svommehall.19274.aspx",
+            "checkedAt": "2026-12-11T16:15:21.661Z"
+          },
+          "directory": {
+            "url": "https://svom.no/svommehall/naeroysund-arena-svommehall",
+            "checkedAt": "2026-12-07T16:28:21.617Z"
+          },
+          "hoursSupplement": {
+            "url": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/driftsmeldinger-idrettsbygg/apningstider-i-svommehallene-i-jula-2026.29658.aspx",
+            "checkedAt": "2026-12-31T04:15:37.180Z"
+          },
+          "visit": {
+            "url": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/naroysund-arena-kolvereid-svommehall/",
+            "checkedAt": "2026-12-11T16:15:21.661Z"
+          },
+          "contact": {
+            "url": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/naroysund-arena-kolvereid-svommehall/",
+            "checkedAt": "2026-12-30T04:21:46.945Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Innendørs konkurransebasseng på 25 m med seks fysiske baner, maksdybde 3,9 m og stup på 1, 3 og 5 m. Varmtvanns-/opplæringsbasseng 10,5 × 12,5 m med hev-/senkbar bunn og rampe. Ingen bekreftet vannadgang med løfteutstyr i konkurransebassenget.",
+            "To ordinære garderober med låsbare skap og badstue. Dommer-/instruktørgarderobene kan også brukes som familie- eller tilrettelagt garderobe.",
+            "Tirsdag er babybading kl. 12–13. Lørdag stenger billettsalget kl. 14.00 og garderobene skal være forlatt kl. 15.00.",
+            "Publisert enkeltbillett voksen 116 kr, student og honnør 85 kr. Barn 0–16 år gratis og ledsager gratis med bevis. Garderobeskap skal brukes.",
+            "Barn under 11 år må ha med en ansvarlig badende voksen over 18 år. Barn som ikke kan svømme skal uansett alder ha en svømmedyktig ansvarlig voksen med seg i bassenget, etter kommunens regler.",
+            "På kveldsprogrammet stenger billettsalget for barn (0–16 år) kl. 18.40 og voksensalget kl. 20.30. I voksenøkten skal alle i garderoben kl. 21.15 og ut av garderoben kl. 21.30. Salgstider er ikke oppgitte siste innslipp."
+          ],
+          "links": [
+            {
+              "title": "Se åpningstider og adgang",
+              "url": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/naroysund-arena-kolvereid-svommehall/"
+            },
+            {
+              "title": "Nærøysund kommune: driftsmeldinger",
+              "url": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/driftsmeldinger-idrettsbygg/"
+            },
+            {
+              "title": "Kolvereid: kommunens bassengbeskrivelse og bilder",
+              "url": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/idrettshaller/naroysund-arena/svommehall.19274.aspx"
+            },
+            {
+              "title": "Kolvereid: foto av konkurransebassenget (kommunens nettsted)",
+              "url": "https://www.naroysund.kommune.no/handlers/bv.ashx/ic4d1aebf-ef10-4fbd-aa0b-9fbc08a720b6/w1200/q1549/kcb0f63c95de4/img_1158.JPG"
+            }
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://www.naroysund.kommune.no/handlers/bv.ashx/ib22b4d17-0dc7-48ba-aa16-b1a939f89f6c/w1200/q1598/k1ebbec1bc751/dji_0263.JPG",
+            "source": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/naroysund-arena-kolvereid-svommehall/",
+            "publisher": "Nærøysund kommune",
+            "caption": "Simbassäng",
+            "cover": true
+          }
+        ],
+        "admission": [
+          {
+            "url": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/naroysund-arena-kolvereid-svommehall/",
+            "checkedAt": "2026-12-12T12:02:45.592Z",
+            "title": "Priser og billetter",
+            "scope": "Enkeltbillett",
+            "prices": [
+              "Voksen 116 kr · honnør og student 85 kr · barn 0–16 år gratis",
+              "Ledsager med ledsagerbevis gratis"
+            ],
+            "terms": [
+              "Barn under 11 år må ha følge av en badende voksen over 18 år."
+            ]
+          }
+        ],
+        "contact": {
+          "source": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/naroysund-arena-kolvereid-svommehall/",
+          "phone": "90 13 82 43",
+          "phoneSource": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/naroysund-arena-kolvereid-svommehall/"
+        }
+      }
+    ]
+  },
+  {
+    "id": "no-rorvikhallen",
+    "name": "Rørvikhallen",
+    "municipality": "Nærøysund",
+    "municipalityCode": "5060",
+    "operator": "Nærøysund kommune",
+    "directory": "https://svom.no/svommehaller",
+    "sections": [
+      {
+        "id": "no-rorvikhallen",
+        "name": "Rørvikhallen",
+        "website": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/rorvik-svommehall/",
+        "environment": "indoor",
+        "address": "Ingebrigt Østnes gate 25, 7900 Rørvik",
+        "location": [
+          64.86670684814453,
+          11.232209205627441
+        ],
+        "hours": [
+          {
+            "kind": "swim",
+            "label": "Publikumsbad – publisert program",
+            "facilityOnly": true,
+            "week": [
+              [
+                {
+                  "start": 1200,
+                  "end": 1275,
+                  "note": "Voksenbading. Billettsalg til kl. 20.30, opp av vannet og inn i garderoben senest kl. 21.15; ute av garderoben kl. 21.30.",
+                  "restricted": true
+                }
+              ],
+              null,
+              [
+                {
+                  "start": 1020,
+                  "end": 1170,
+                  "note": "Familiebading. Barnesalg stenger kl. 18.40; siste innslipp er ikke oppgitt.",
+                  "restricted": true
+                },
+                {
+                  "start": 1200,
+                  "end": 1275,
+                  "note": "Voksenbading. Billettsalg til kl. 20.30, opp av vannet og inn i garderoben senest kl. 21.15; ute av garderoben kl. 21.30.",
+                  "restricted": true
+                }
+              ],
+              null,
+              [
+                {
+                  "start": 1020,
+                  "end": 1170,
+                  "note": "Familiebading. Barnesalg stenger kl. 18.40; siste innslipp er ikke oppgitt.",
+                  "restricted": true
+                },
+                {
+                  "start": 1200,
+                  "end": 1275,
+                  "note": "Voksenbading. Billettsalg til kl. 20.30, opp av vannet og inn i garderoben senest kl. 21.15; ute av garderoben kl. 21.30.",
+                  "restricted": true
+                }
+              ],
+              null,
+              null
+            ],
+            "source": {
+              "url": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/rorvik-svommehall/",
+              "checkedAt": "2026-12-31T04:15:37.180Z"
+            },
+            "validFrom": "2026-12-23",
+            "validTo": "2027-01-31",
+            "notes": []
+          },
+          {
+            "kind": "swim",
+            "label": "Fellesbading",
+            "facilityOnly": true,
+            "week": [
+              [
+                {
+                  "start": 1020,
+                  "end": 1170
+                }
+              ],
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "source": {
+              "url": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/rorvik-svommehall/",
+              "checkedAt": "2026-12-31T04:15:37.180Z"
+            },
+            "validFrom": "2026-12-23",
+            "validTo": "2027-01-31",
+            "notes": []
+          },
+          {
+            "kind": "entry",
+            "label": "Siste faktiske innslipp ikke bekreftet",
+            "week": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "source": {
+              "url": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/rorvik-svommehall/",
+              "checkedAt": "2026-12-31T04:15:37.180Z"
+            },
+            "validFrom": "2026-12-23",
+            "validTo": "2027-01-31",
+            "notes": [
+              "Billettsalget for barn (0-16 år) stenger kl. 18.40 og for voksne kl. 20.30. Salgstider er ikke oppgitte siste innslipp."
+            ]
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "kind": "swim",
+            "from": "2026-12-23",
+            "to": "2026-12-23",
+            "label": "Publikumsbad – publisert program",
+            "intervals": [
+              {
+                "start": 660,
+                "end": 930
+              }
+            ]
+          },
+          {
+            "kind": "swim",
+            "from": "2026-12-23",
+            "to": "2026-12-23",
+            "label": "Fellesbading",
+            "unconfirmed": true
+          },
+          {
+            "kind": "swim",
+            "from": "2026-12-24",
+            "to": "2026-12-27",
+            "intervals": []
+          },
+          {
+            "kind": "swim",
+            "from": "2026-12-28",
+            "to": "2026-12-28",
+            "label": "Publikumsbad – publisert program",
+            "intervals": [
+              {
+                "start": 660,
+                "end": 930
+              }
+            ]
+          },
+          {
+            "kind": "swim",
+            "from": "2026-12-28",
+            "to": "2026-12-28",
+            "label": "Fellesbading",
+            "unconfirmed": true
+          },
+          {
+            "kind": "swim",
+            "from": "2026-12-29",
+            "to": "2026-12-29",
+            "unconfirmed": true
+          },
+          {
+            "kind": "swim",
+            "from": "2026-12-30",
+            "to": "2026-12-30",
+            "label": "Publikumsbad – publisert program",
+            "intervals": [
+              {
+                "start": 660,
+                "end": 930
+              }
+            ]
+          },
+          {
+            "kind": "swim",
+            "from": "2026-12-30",
+            "to": "2026-12-30",
+            "label": "Fellesbading",
+            "unconfirmed": true
+          },
+          {
+            "kind": "swim",
+            "from": "2026-12-31",
+            "to": "2027-01-03",
+            "unconfirmed": true
+          }
+        ],
+        "notices": [],
+        "pools": [
+          {
+            "name": "Hovedbasseng",
+            "kind": "lap",
+            "length": 25
+          },
+          {
+            "name": "Varmtvannsbasseng",
+            "kind": "leisure"
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": null
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": null
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/rorvik-svommehall/",
+            "checkedAt": "2026-12-31T04:15:37.180Z"
+          },
+          "facts": {
+            "url": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/rorvik-svommehall/",
+            "checkedAt": "2026-12-11T16:15:21.661Z"
+          },
+          "directory": {
+            "url": "https://svom.no/svommehall/rorvikhallen",
+            "checkedAt": "2026-12-07T16:28:21.617Z"
+          },
+          "hoursSupplement": {
+            "url": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/driftsmeldinger-idrettsbygg/apningstider-i-svommehallene-i-jula-2026.29658.aspx",
+            "checkedAt": "2026-12-31T04:15:37.180Z"
+          },
+          "location": {
+            "url": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/rorvik-svommehall/",
+            "checkedAt": "2026-12-11T16:15:21.661Z"
+          },
+          "visit": {
+            "url": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/rorvik-svommehall/",
+            "checkedAt": "2026-12-11T16:15:21.661Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Rørvik svømmehall ligger i Rørvikhallen. Innendørs 25 m basseng og eget varmtvannsbasseng med vannsklie. Kommunen oppgir ikke temperatur eller tilgang med heis eller rampe.",
+            "Fellesbading mandag, familiebading onsdag og fredag, og egne voksenøkter. Felles informasjon om lørdagssalg gir ikke en lørdagsøkt i Rørvik.",
+            "Publisert enkeltbillett voksen 116 kr, student og honnør 85 kr. Barn 0–16 år gratis og ledsager gratis med bevis. Garderobeskap skal brukes.",
+            "Barn under 11 år må ha med en ansvarlig badende voksen over 18 år. Barn som ikke kan svømme skal uansett alder ha en svømmedyktig ansvarlig voksen med seg i bassenget, etter kommunens regler.",
+            "På kveldsprogrammet stenger billettsalget for barn (0–16 år) kl. 18.40 og voksensalget kl. 20.30. I voksenøkten skal alle i garderoben kl. 21.15 og ut av garderoben kl. 21.30. Salgstider er ikke oppgitte siste innslipp."
+          ],
+          "links": [
+            {
+              "title": "Se åpningstider og adgang",
+              "url": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/rorvik-svommehall/"
+            },
+            {
+              "title": "Nærøysund kommune: driftsmeldinger",
+              "url": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/driftsmeldinger-idrettsbygg/"
+            }
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://www.naroysund.kommune.no/handlers/bv.ashx/id557d822-ff00-4a8a-a4e0-cde0e5915eb4/w1200/q6231/kdd8a48599c92/img_2433.jpg",
+            "source": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/rorvik-svommehall/",
+            "publisher": "Nærøysund kommune",
+            "caption": "Simbassäng",
+            "cover": true
+          }
+        ],
+        "admission": [
+          {
+            "url": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/rorvik-svommehall/",
+            "checkedAt": "2026-12-12T12:02:45.414Z",
+            "title": "Priser og billetter",
+            "scope": "Enkeltbillett",
+            "prices": [
+              "Voksen 116 kr · honnør og student 85 kr · barn 0–16 år gratis",
+              "Ledsager med ledsagerbevis gratis"
+            ],
+            "terms": [
+              "Barn under 11 år må ha følge av en badende voksen over 18 år."
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -88,3 +88,13 @@ test("Reykjavík live tariff preserves independent scopes and rejects conflictin
     assert.deepEqual(exact,previous);
   }
 });
+
+test("Reykjavík decision's empty Drupal wrapper ID can rotate without certifying altered content", async () => {
+  const page = await readFile(new URL("./fixtures/reykjavik-tariff.current.html", import.meta.url), "utf8");
+  const decision = await readFile(new URL("./fixtures/reykjavik-notice.current.html", import.meta.url), "utf8");
+  const rotating = decision.replace(/js-view-dom-id-[a-f0-9]{64}/gu, "js-view-dom-id-" + "7".repeat(64));
+  const parsed = parseReykjavikAdmission(page, rotating, "2026-12-31T04:50:00Z");
+  assert.deepEqual(parsed.prices, ["Fullorðnir 2.100 ISK", "Börn 0–9 ára í fylgd fá frítt", "Börn 10–17 ára 400 ISK"]);
+  assert.throws(() => parseReykjavikAdmission(page, rotating.replace(/(<div class="js-view-dom-id-[a-f0-9]{64}">)/u, "$1<aside role='alert'>Nýtt gjald</aside>"), "2026-12-31T04:50:00Z"), /Changed Reykjavík tariff evidence/u);
+  assert.throws(() => parseReykjavikAdmission(page, rotating.replace("hækkar úr 1.500 kr. í 2.100 kr.","hækkar úr 1.500 kr. í 2.200 kr."), "2026-12-31T04:50:00Z"), /Changed Reykjavík tariff evidence/u);
+});

@@ -1,0 +1,32 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync as read } from "node:fs";
+import { isCatalogue } from "../src/catalogue-schema.mjs";
+import { hoursFor } from "../src/availability.ts";
+import { meloyCurrentRoute,parseMeloyCurrent } from "../scripts/norwegian-meloy-current.mjs";
+import { nordicRoute } from "../scripts/nordic-routes.mjs";
+import fixture from "./fixtures/meloy-current-2026-12-31/facility.json" with {type:"json"};
+const f=structuredClone(fixture),s=f.sections[0],now=new Date("2026-12-31T04:56:00Z");
+const r=meloyCurrentRoute(f,now),source={url:r.url(f.id),checkedAt:now.toISOString()};
+const pool=read(new URL("./fixtures/meloy-current-2026-12-31/pool.html",import.meta.url),"utf8"),
+  schoolDigest="638f42a0bb4ff70554a7a29bdba78ce9c128a1aed145afc2e4d67331bfd609ff";
+test("Meløy restarts its published programme Jan6, keeps other holiday days unconfirmed, and does not restamp 2026 prices",()=>{
+  assert.equal(r.matches(f,s),true);
+  assert.equal(nordicRoute("no",f,now,false).norwegian.extraUrl,r.extraUrl);
+  const p=parseMeloyCurrent(pool,source,f.id,schoolDigest),copy=structuredClone(f),section=copy.sections[0];
+  Object.assign(section,{hours:p.hours,exceptions:p.exceptions,sources:{...section.sources,hours:source,hoursSupplement:p.hoursSupplement}});
+  assert.equal(isCatalogue({version:1,generatedAt:source.checkedAt,directories:[],facilities:[copy]}),true);
+  assert.deepEqual(section.admission,s.admission);assert.deepEqual(section.amenities,s.amenities);
+  assert.equal(r.matches(copy,section),true);
+  const h=d=>hoursFor(section,section.hours[0],d,"no");
+  assert.deepEqual(h("2026-12-29"),[{start:960,end:1230}]);
+  assert.equal(h("2026-12-31"),null);assert.equal(h("2027-01-05"),null);
+  assert.equal(h("2027-01-06")[0].restricted,true);
+  assert.deepEqual(h("2027-01-08"),[{start:900,end:1170}]);
+  assert.equal(h("2027-01-14")[1].restricted,true);
+  assert.equal(hoursFor(section,section.hours[1],"2027-01-08","no"),null);
+  assert.equal(h("2027-02-01"),null);
+  assert.throws(()=>parseMeloyCurrent(pool.replace("6. januar 2027","5. januar 2027"),source,f.id,schoolDigest),/needs review/u);
+  assert.throws(()=>parseMeloyCurrent(pool,source,f.id,"changed"),/school-calendar/u);
+  section.exceptions.push({from:"2027-01-08",to:"2027-01-08",kind:"swim",intervals:[]});assert.equal(r.matches(copy,section),false);
+});

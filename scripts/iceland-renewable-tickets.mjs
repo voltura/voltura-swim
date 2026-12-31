@@ -132,11 +132,15 @@ const tariffs = [
   },
   {
     url: "https://www.mulathing.is/is/stjornsysla/fjarmal/gjaldskrar",
-    checkedAt: "2026-12-30T09:30:30.453Z",
-    digest: "d4a20a463a5032964bf9b89845a8b68155dc3c61e8b716ce3d3f71306aeb6f55",
-    proofs: ["Gjaldskrá fyrir sundlaugar í Múlaþingi","Kort ganga jafnt í allar sundlaugar Múlaþings","Sund Fullorðnir (18 ára og eldri) Börn utan Múlaþings Stakur miði 1.220 kr. 420 kr.","50% afsláttur fyrir eldri borgara og öryrkja sem framvísa örorkukorti frá TR. Börn 0-18 ára með lögheimili í Múlaþingi fá frítt í sund."],
+    checkedAt: "2026-12-31T05:04:00.000Z",
+    digest: "4872fcff23269a76f649b19133fb8a6423994c9af8b60f0bc8513f6443d898e9",
+    proofs: ["Gjaldskrá fyrir sundlaugar í Múlaþingi","Kort ganga jafnt í allar sundlaugar Múlaþings","Sund Fullorðnir Stakur miði 1.400 kr.","50% afsláttur fyrir eldri borgara og öryrkja sem framvísa örorkukorti frá TR. Börn 0-18 ára fá frítt í sund.","Leiga Sundföt 680 kr. Handklæði 680 kr. Samþykkt í sveitarstjórn Múlaþings 11. nóvember 2026."],
+    // The municipal council confirmed the new sports-facility tariffs for 2027 on 11 November:
+    // https://www.mulathing.is/is/stjornsysla/sveitarstjorn-rad-og-stjornir/fundargerdir/sveitarstjorn-mulathings/4577
+    from: "2027-01-01T00:00:00Z",
+    until: "2027-12-31T00:00:00Z",
     previous: {"url":"https://www.mulathing.is/is/stjornsysla/fjarmal/gjaldskrar","checkedAt":"2026-12-11T12:16:12.989Z","title":"Gjaldskrá sundlauga Múlaþings 2026","scope":"Stakur aðgangur í sundlaug","prices":["Fullorðnir 18 ára og eldri 1.220 ISK","Börn utan Múlaþings 420 ISK"],"terms":["50% afsláttur fyrir eldri borgara og öryrkja gegn viðeigandi skilríkjum. Sveitarfélagið tilgreinir frítt í sund fyrir börn 0–18 ára með lögheimili í Múlaþingi."]},
-    offer: {"title":"Gjaldskrá sundlauga Múlaþings","scope":"Stakur aðgangur í sundlaug","prices":["Fullorðnir 18 ára og eldri 1.220 ISK","Börn utan Múlaþings 420 ISK"],"terms":["50% afsláttur fyrir eldri borgara og öryrkja gegn viðeigandi skilríkjum. Sveitarfélagið tilgreinir frítt í sund fyrir börn 0–18 ára með lögheimili í Múlaþingi."]},
+    offer: {"title":"Gjaldskrá sundlauga Múlaþings 2027","scope":"Stakur aðgangur í sundlaug 2027","prices":["Fullorðnir 1.400 ISK","Börn 0–18 ára frítt"],"terms":["50% afsláttur fyrir eldri borgara og öryrkja sem framvísa örorkukorti frá TR.","Valfrjáls handklæða- eða sundfataleiga 680 ISK hvort."]},
     venues: [
       {
         sectionId: "is-sundholl-seydisfjardar",
@@ -331,10 +335,13 @@ const tariffs = [
   },
   {
     url: "https://imb.is/verdskra/",
-    checkedAt: "2026-12-30T09:22:16.664Z",
-    digest: "17746161c4d1dde3938b978406367e021b005c772ed2dc483badaadb11b3d8c5",
-    proofs: ["SUNDLAUG Stakt gjald fullorðnir (18 ára og eldri) 1.560 kr","Stakt gjald börn/eldri borgarar/öryrkjar (börn 8-18 ára) 780 kr"],
+    checkedAt: "2026-12-31T05:06:00.000Z",
+    digest: "f49a8fddf900f844af54384dea0d190543b96ba54186a9af68494bc170533933",
+    proofs: ["Verðskrá 2027 SUNDLAUG Stakt gjald fullorðnir (18 ára og eldri) 1.600 kr","Stakt gjald börn/eldri borgarar/öryrkjar (börn 8-18 ára) 800 kr"],
+    from: "2027-01-01T00:00:00Z",
+    until: "2027-12-31T00:00:00Z",
     previous: {"url":"https://imb.is/verdskra/","checkedAt":"2026-12-11T11:33:38.825Z","title":"Gjaldskrá sundlaugar","scope":"Stakur sundmiði","prices":["Fullorðnir 18 ára og eldri 1.560 ISK","Eldri borgarar og öryrkjar 780 ISK"],"terms":["Verð fyrir sund, ekki þrek eða brautarleigu."]},
+    offer: {"title":"Gjaldskrá sundlaugar 2027","scope":"Stakur sundmiði 2027","prices":["Fullorðnir 1.600 ISK","Börn 8–17 ára 800 ISK","Eldri borgarar og öryrkjar 800 ISK"],"terms":["Gjaldskráin nefnir 800 ISK fyrir börn 8–18 ára en einnig 1.600 ISK fyrir 18 ára og eldri. Spyrjið í afgreiðslu um 18 ára." ,"Verð fyrir sund, ekki þrek eða brautarleigu."]},
     venues: [
       {
         sectionId: "is-sundlaugin-blonduosi",
@@ -413,11 +420,15 @@ const tariffs = [
     ],
   },
   {
-    url: "https://www.vestmannaeyjar.is/stjornsysla/fjarmal/gjaldskrar",
-    checkedAt: "2026-12-30T09:22:19.110Z",
-    digest: "4d349dff786cd64dd841e54fa87fafd733874a50e9e277373c1a3b589389006f",
-    proofs: ["Gjaldskrá Sundlaug Vestmannaeyja","Stakur miði, fullorðnir í sund. (18 ára á árinu og eldri) 1.200 kr. Stakur miði, barn sund. (10 ára - 17 ára - Gildir frá 1. júní fyrir öll 10 ára börn.) 300 kr."],
+    url: "https://www.vestmannaeyjar.is/cdn/documents/Reglur-Gjaldskrar/Gjaldskra-IM-sundlaug-2027.pdf?v=1798628753",
+    checkedAt: "2026-12-31T05:06:00.000Z",
+    digest: "8e63a82ef326ab1c76c76cfa3d04f09c37962664e5cc4b04929d39b385fe8f29",
+    proofs: ["Gjaldskrá Íþróttamannvirkja Vestmannaeyja Gjaldskrá - gildir frá 1. jan 2027","Stakur miði, fullorðnir í sund. (18 ára á árinu og eldri) 1.250 kr","Stakur miði, barn sund. (10 ára - 17 ára - Gildir frá 1. júní fyrir öll 10 ára börn.) 300 kr","Börn yngri en 10 ára sem þurfa fylgd með syndum einstaklingum 15 ára eða eldri fá frítt í sund.","Börn búsett í Vestmannaeyjum fá frítt í sund að 18 ára aldri.","Einstaklingar búsettir í Vestmannaeyjum sem eru 67 ára og eldri og öryrkjar gegn framvísun korts frá TR fá frítt í sund."],
+    pdfPage: 1,
+    from: "2027-01-01T00:00:00Z",
+    until: "2027-12-31T00:00:00Z",
     previous: {"url":"https://www.vestmannaeyjar.is/stjornsysla/fjarmal/gjaldskrar","title":"Gjaldskrá Sundlaugar Vestmannaeyja","checkedAt":"2026-12-11T13:39:43.701Z","scope":"Stakur aðgangur í sundlaug","prices":["Fullorðnir 1.200 ISK","10–17 ára 300 ISK"],"terms":["Barnagjald frá 1. júní árið sem barnið verður 10 ára. Fullorðinsgjald miðast við almanaksárið sem gestur verður 18 ára."]},
+    offer: {"title":"Gjaldskrá Sundlaugar Vestmannaeyja 2027","scope":"Stakur aðgangur í sundlaug 2027","prices":["Fullorðnir 1.250 ISK","Börn 10–17 ára 300 ISK","Yngri börn í fylgd frítt"],"terms":["Barnagjald frá 1. júní árið sem barnið verður 10 ára. Fullorðinsgjald miðast við almanaksárið sem gestur verður 18 ára.","Börn búsett í Vestmannaeyjum fá frítt til 1. janúar árið sem þau verða 18 ára. Íbúar 67 ára og eldri og öryrkjar með kort frá TR fá frítt.","Leiga á sundfötum eða handklæði kostar 900 ISK."]},
     venues: [
       {
         sectionId: "is-sundlaug-vestmannaeyja",
@@ -649,8 +660,8 @@ const tariffs = [
   },
   {
     url: "https://hvammsvik.com/hot-springs/",
-    checkedAt: "2026-12-30T09:22:15.980Z",
-    digest: "a489b0e0fe1b8ab3b5c963951c5f18f70be221679e6e9f5bbd7a5bd375c1cb07",
+    checkedAt: "2026-12-31T05:06:00.000Z",
+    digest: "121e798fcdb1a30f1bb4416c7a94c243bdd68a84f3813b006fe3593ff2415781",
     proofs: ["Guests must be 10 or older to use the hot springs.","Natural Price Range:5.900 - 9.900 ISK","Unlimited access to all our natural hot springs and geothermal sauna"],
     previous: {"url":"https://hvammsvik.com/hot-springs/","checkedAt":"2026-12-11T12:10:22.568Z","title":"Aðgangur í sjóböðin","scope":"Natural – stakur almennur aðgangur","prices":["Natural 5.900–9.900 ISK"],"terms":["Verð fer eftir komu. Aðgangur að átta sjóböðum og jarðhitasánu fylgir. Classic og Comfort eru aðrir pakkar."]},
     offer: {"title":"Aðgangur í sjóböðin","scope":"Natural – stakur almennur aðgangur","prices":["Natural 5.900–9.900 ISK"],"terms":["Lágmarksaldur er 10 ár. Aðgangur að náttúrulaugunum og jarðhitasánu fylgir."]},

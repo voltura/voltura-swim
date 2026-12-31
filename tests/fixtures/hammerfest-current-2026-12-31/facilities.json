@@ -1,0 +1,476 @@
+[
+  {
+    "id": "no-breidablikk-svommebasseng",
+    "name": "Breidablikk svømmebasseng",
+    "operator": "Hammerfest kommune",
+    "municipalityCode": "5603",
+    "municipality": "Hammerfest - Hámmerfeasta",
+    "directory": "https://hammerfest.kommune.no/tjenester/kultur-fritid-friluftsliv/kff/svommehaller/",
+    "sections": [
+      {
+        "id": "no-breidablikk-svommebasseng",
+        "name": "Breidablikk svømmebasseng",
+        "website": "https://hammerfest.kommune.no/ung/fritidstilbud/liste-a-a/svommehaller/breidablikk-svommebasseng/",
+        "address": "Breidablikk, Rypefjord",
+        "environment": "indoor",
+        "hours": [
+          {
+            "kind": "swim",
+            "label": "Folkebad og særskilte badeøkter",
+            "facilityOnly": true,
+            "week": [
+              [
+                {
+                  "start": 1020,
+                  "end": 1260
+                }
+              ],
+              [],
+              [
+                {
+                  "start": 1020,
+                  "end": 1260
+                }
+              ],
+              [],
+              [],
+              [],
+              []
+            ],
+            "source": {
+              "url": "https://hammerfest.kommune.no/tjenester/kultur-fritid-friluftsliv/kff/svommehaller/breidablikk-svommebasseng/",
+              "checkedAt": "2026-12-16T09:46:23.808Z"
+            },
+            "validFrom": "2026-12-11",
+            "validTo": "2026-12-18",
+            "notes": [
+              "Mandag og onsdag: siste innslipp for barn kl. 19.00 og voksne kl. 20.00. Separate oppstigningstider er ikke oppgitt."
+            ]
+          },
+          {
+            "kind": "entry",
+            "label": "Innslipp etter aldersgruppe",
+            "week": [
+              [
+                {
+                  "start": 1020,
+                  "end": 1140,
+                  "note": "Siste innslipp for barn kl. 19.00"
+                },
+                {
+                  "start": 1140,
+                  "end": 1200,
+                  "note": "Kun voksne kan slippes inn etter kl. 19.00. Siste innslipp voksne kl. 20.00.",
+                  "restricted": true
+                }
+              ],
+              [],
+              [
+                {
+                  "start": 1020,
+                  "end": 1140,
+                  "note": "Siste innslipp for barn kl. 19.00"
+                },
+                {
+                  "start": 1140,
+                  "end": 1200,
+                  "note": "Kun voksne kan slippes inn etter kl. 19.00. Siste innslipp voksne kl. 20.00.",
+                  "restricted": true
+                }
+              ],
+              [],
+              [],
+              [],
+              []
+            ],
+            "source": {
+              "url": "https://hammerfest.kommune.no/tjenester/kultur-fritid-friluftsliv/kff/svommehaller/breidablikk-svommebasseng/",
+              "checkedAt": "2026-12-16T09:46:23.808Z"
+            },
+            "validFrom": "2026-12-11",
+            "validTo": "2026-12-18",
+            "notes": []
+          }
+        ],
+        "holidays": [],
+        "exceptions": [],
+        "notices": [],
+        "pools": [
+          {
+            "name": "Svømmebasseng",
+            "length": 12.5,
+            "temperature": [
+              27,
+              27
+            ],
+            "temperatureSource": {
+              "url": "https://hammerfest.kommune.no/ung/fritidstilbud/liste-a-a/svommehaller/breidablikk-svommebasseng/",
+              "checkedAt": "2026-12-07T16:32:42.294Z"
+            },
+            "kind": "leisure"
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://hammerfest.kommune.no/tjenester/kultur-fritid-friluftsliv/kff/svommehaller/breidablikk-svommebasseng/",
+              "checkedAt": "2026-12-11T14:46:39.152Z"
+            }
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": null
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://hammerfest.kommune.no/tjenester/kultur-fritid-friluftsliv/kff/svommehaller/breidablikk-svommebasseng/",
+            "checkedAt": "2026-12-16T09:46:23.808Z"
+          },
+          "facts": {
+            "url": "https://hammerfest.kommune.no/ung/fritidstilbud/liste-a-a/svommehaller/breidablikk-svommebasseng/",
+            "checkedAt": "2026-12-07T16:32:42.294Z"
+          },
+          "hoursSupplement": {
+            "url": "https://hammerfest.kommune.no/tjenester/kultur-fritid-friluftsliv/kff/svommehaller/",
+            "checkedAt": "2026-12-16T09:46:23.808Z"
+          },
+          "visit": {
+            "url": "https://hammerfest.kommune.no/tjenester/kultur-fritid-friluftsliv/kff/svommehaller/breidablikk-svommebasseng/",
+            "checkedAt": "2026-12-11T14:46:39.152Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Gratis folkebad. Siste innslipp for barn er kl. 19.00.",
+            "Gratis ordinært folkebad er en kommunal prøveordning i tre år fra sommeren 2025. Ordningen omfatter ikke privat leie.",
+            "Barn som bader uten voksen må være minst 12 år og svømmedyktige. Kommunen krever godkjent badetøy.",
+            "Basseng 12,5 × 10 m og 27 °C, samt badstue. Kommunen oppgir at Breidablikk ikke har eget barnebasseng.",
+            "Mandag og onsdag er siste innslipp kl. 19.00 for barn og kl. 20.00 for voksne; separate oppstigningstider er ikke oppgitt."
+          ],
+          "links": [
+            {
+              "title": "Se åpningstider og adgang",
+              "url": "https://hammerfest.kommune.no/ung/fritidstilbud/liste-a-a/svommehaller/breidablikk-svommebasseng/"
+            },
+            {
+              "title": "Kommunens badetider, regler og priser",
+              "url": "https://hammerfest.kommune.no/tjenester/kultur-fritid-friluftsliv/kff/svommehaller/breidablikk-svommebasseng/"
+            },
+            {
+              "title": "Hammerfest: gratis folkebad og øvrige kommunale basseng",
+              "url": "https://hammerfest.kommune.no/tjenester/kultur-fritid-friluftsliv/kff/svommehaller/"
+            }
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://hammerfest.kommune.no/handlers/bv.ashx/e1/i5a0b9d71-58a4-4297-9ad3-ba648cec34c4/w1280/h375/k7b3200ad21c1/breidablikkhallen-basseng.jpg",
+            "source": "https://hammerfest.kommune.no/ung/fritidstilbud/liste-a-a/svommehaller/breidablikk-svommebasseng/",
+            "publisher": "Hammerfest kommune",
+            "caption": "Simbassäng",
+            "cover": true
+          }
+        ],
+        "admission": [
+          {
+            "url": "https://hammerfest.kommune.no/ung/fritidstilbud/liste-a-a/svommehaller/breidablikk-svommebasseng/",
+            "checkedAt": "2026-12-30T19:16:06.627Z",
+            "title": "Priser",
+            "scope": "Kommunalt folkebad i Hammerfest",
+            "prices": [
+              "Gratis folkebad som en treårig prøveordning fra sommeren 2025"
+            ],
+            "terms": [
+              "Barn som bader uten voksen må ha fylt 12 år og kunne svømme."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "no-isbjornhallen",
+    "name": "Isbjørnhallen",
+    "operator": "Hammerfest kommune",
+    "municipalityCode": "5603",
+    "municipality": "Hammerfest - Hámmerfeasta",
+    "directory": "https://hammerfest.kommune.no/tjenester/kultur-fritid-friluftsliv/kff/svommehaller/",
+    "sections": [
+      {
+        "id": "no-isbjornhallen",
+        "name": "Isbjørnhallen",
+        "website": "https://hammerfest.kommune.no/tjenester/kultur-fritid-friluftsliv/kff/svommehaller/isbjornhallen-svommebasseng/",
+        "address": "Meridiangata 8, 9601 Hammerfest",
+        "environment": "indoor",
+        "hours": [
+          {
+            "kind": "swim",
+            "label": "Folkebad og særskilte badeøkter",
+            "facilityOnly": true,
+            "week": [
+              [],
+              [
+                {
+                  "start": 1020,
+                  "end": 1185,
+                  "note": "Barn må være ute av bassenget kl. 19.45."
+                },
+                {
+                  "start": 1185,
+                  "end": 1260,
+                  "note": "Kun voksne etter kl. 19.45; opp av vannet kl. 21.00.",
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 390,
+                  "end": 480,
+                  "note": "Morgenbad, kun voksne.",
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 1020,
+                  "end": 1185,
+                  "note": "Barn må være ute av bassenget kl. 19.45."
+                },
+                {
+                  "start": 1185,
+                  "end": 1260,
+                  "note": "Kun voksne etter kl. 19.45; opp av vannet kl. 21.00.",
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 960,
+                  "end": 1020,
+                  "note": "Pensjonistbad, siste innslipp ikke oppgitt.",
+                  "restricted": true
+                },
+                {
+                  "start": 1020,
+                  "end": 1185,
+                  "note": "Barn må være ute av bassenget kl. 19.45."
+                },
+                {
+                  "start": 1185,
+                  "end": 1260,
+                  "note": "Kun voksne etter kl. 19.45; opp av vannet kl. 21.00.",
+                  "restricted": true
+                }
+              ],
+              [],
+              [
+                {
+                  "start": 840,
+                  "end": 1080,
+                  "note": "Folkebad; tidspunkt for oppstigning er ikke oppgitt."
+                }
+              ]
+            ],
+            "source": {
+              "url": "https://hammerfest.kommune.no/tjenester/kultur-fritid-friluftsliv/kff/svommehaller/isbjornhallen-svommebasseng/",
+              "checkedAt": "2026-12-16T10:16:06.794Z"
+            },
+            "validFrom": "2026-12-11",
+            "validTo": "2026-12-18",
+            "notes": [
+              "Tirsdag, torsdag og fredag er siste innslipp kl. 19.00 for barn og kl. 20.00 for voksne. Barn må opp kl. 19.45, voksne kl. 21.00.",
+              "Onsdag morgen er kun for voksne med siste innslipp kl. 07.45. Fredag kl. 16–17 er pensjonistbad med ukjent siste innslipp. Søndag er siste innslipp kl. 17.00 for alle."
+            ]
+          },
+          {
+            "kind": "entry",
+            "label": "Innslipp etter aldersgruppe",
+            "week": [
+              [],
+              [
+                {
+                  "start": 1020,
+                  "end": 1140,
+                  "note": "Siste innslipp for barn kl. 19.00"
+                },
+                {
+                  "start": 1140,
+                  "end": 1200,
+                  "note": "Kun voksne kan slippes inn etter kl. 19.00. Siste innslipp voksne kl. 20.00.",
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 390,
+                  "end": 465,
+                  "note": "Kun voksne; siste innslipp kl. 07.45.",
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 1020,
+                  "end": 1140,
+                  "note": "Siste innslipp for barn kl. 19.00"
+                },
+                {
+                  "start": 1140,
+                  "end": 1200,
+                  "note": "Kun voksne kan slippes inn etter kl. 19.00. Siste innslipp voksne kl. 20.00.",
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 1020,
+                  "end": 1140,
+                  "note": "Siste innslipp for barn kl. 19.00"
+                },
+                {
+                  "start": 1140,
+                  "end": 1200,
+                  "note": "Kun voksne kan slippes inn etter kl. 19.00. Siste innslipp voksne kl. 20.00.",
+                  "restricted": true
+                }
+              ],
+              [],
+              [
+                {
+                  "start": 840,
+                  "end": 1020,
+                  "note": "Barn og voksne: siste innslipp kl. 17.00."
+                }
+              ]
+            ],
+            "source": {
+              "url": "https://hammerfest.kommune.no/tjenester/kultur-fritid-friluftsliv/kff/svommehaller/isbjornhallen-svommebasseng/",
+              "checkedAt": "2026-12-16T10:16:06.794Z"
+            },
+            "validFrom": "2026-12-11",
+            "validTo": "2026-12-18",
+            "notes": []
+          }
+        ],
+        "holidays": [],
+        "exceptions": [],
+        "notices": [],
+        "pools": [
+          {
+            "name": "Stor-bassenget",
+            "length": 25,
+            "kind": "lap"
+          },
+          {
+            "name": "Mellom-bassenget",
+            "length": 10,
+            "kind": "teaching"
+          },
+          {
+            "name": "Lillebassenget",
+            "kind": "leisure"
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://hammerfest.kommune.no/tjenester/kultur-fritid-friluftsliv/kff/svommehaller/isbjornhallen-svommebasseng/",
+              "checkedAt": "2026-12-11T14:46:39.152Z"
+            }
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": true,
+            "source": {
+              "url": "https://www.tryggivann.no/ventelisteinfo.aspx?ventelisteid=-843",
+              "checkedAt": "2026-12-30T06:47:31.317Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://hammerfest.kommune.no/tjenester/kultur-fritid-friluftsliv/kff/svommehaller/isbjornhallen-svommebasseng/",
+            "checkedAt": "2026-12-16T10:16:06.794Z"
+          },
+          "facts": {
+            "url": "https://hammerfest.kommune.no/tjenester/kultur-fritid-friluftsliv/kff/svommehaller/isbjornhallen-svommebasseng/",
+            "checkedAt": "2026-12-07T16:32:42.294Z"
+          },
+          "hoursSupplement": {
+            "url": "https://hammerfest.kommune.no/tjenester/kultur-fritid-friluftsliv/kff/svommehaller/",
+            "checkedAt": "2026-12-16T10:16:06.794Z"
+          },
+          "visit": {
+            "url": "https://hammerfest.kommune.no/tjenester/kultur-fritid-friluftsliv/kff/svommehaller/isbjornhallen-svommebasseng/",
+            "checkedAt": "2026-12-12T10:55:34.097Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Gratis folkebad. Tirsdag, torsdag og fredag er siste innslipp for barn kl. 19.00, og barn må være ute av bassenget kl. 19.45. Se også egne tider for morgenbad og pensjonistbad hos kommunen.",
+            "Gratis ordinært folkebad er en kommunal prøveordning i tre år fra sommeren 2025. Ordningen omfatter ikke privat leie.",
+            "Barn som bader uten voksen må være minst 12 år og svømmedyktige. Kommunen krever godkjent badetøy.",
+            "Tre bassenger: storbassenget 25 × 12,5 m og 1–4 m dypt; mellombassenget 10 m langt og 1 m dypt; babybassenget 20 cm dypt. Badstue. Antall åpne baner er ikke bekreftet.",
+            "Tirsdag, torsdag og fredag er siste innslipp kl. 19.00 for barn og kl. 20.00 for voksne. Barn må opp kl. 19.45, voksne kl. 21.00.",
+            "Onsdag morgen er kun for voksne med siste innslipp kl. 07.45. Fredag kl. 16–17 er pensjonistbad med ukjent siste innslipp. Søndag er siste innslipp kl. 17.00 for alle.",
+            "Lillebassenget er 20 cm dypt, mellombassenget 1 m og storbassenget 1–4 m."
+          ],
+          "links": [
+            {
+              "title": "Se åpningstider og adgang",
+              "url": "https://hammerfest.kommune.no/tjenester/kultur-fritid-friluftsliv/kff/svommehaller/isbjornhallen-svommebasseng/"
+            },
+            {
+              "title": "Hammerfest: gratis folkebad og øvrige kommunale basseng",
+              "url": "https://hammerfest.kommune.no/tjenester/kultur-fritid-friluftsliv/kff/svommehaller/"
+            }
+          ]
+        },
+        "location": [
+          70.6711484196312,
+          23.666257964386737
+        ],
+        "photos": [
+          {
+            "url": "https://hammerfest.kommune.no/handlers/bv.ashx/e1/i7e272a6d-0abf-48c8-a62e-2ee428edc386/w1280/h375/k8eab75beb01a/isbjornhallen-basseng.jpg",
+            "source": "https://hammerfest.kommune.no/tjenester/kultur-fritid-friluftsliv/kff/svommehaller/isbjornhallen-svommebasseng/",
+            "publisher": "Hammerfest kommune",
+            "caption": "Simbassäng",
+            "cover": true
+          }
+        ],
+        "admission": [
+          {
+            "url": "https://hammerfest.kommune.no/tjenester/kultur-fritid-friluftsliv/kff/svommehaller/isbjornhallen-svommebasseng/",
+            "checkedAt": "2026-12-30T20:15:44.662Z",
+            "title": "Priser",
+            "scope": "Kommunalt folkebad i Hammerfest",
+            "prices": [
+              "Gratis folkebad som en treårig prøveordning fra sommeren 2025"
+            ],
+            "terms": [
+              "Barn som bader uten voksen må ha fylt 12 år og kunne svømme."
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

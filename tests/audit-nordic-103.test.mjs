@@ -815,7 +815,7 @@ test("Sel and Hammerfest tariff rechecks continue after timetable expiry without
   const catalogue = structuredClone(norway);
   delete catalogue.cardThumbnails;
   catalogue.facilities = catalogue.facilities.filter(f => ids.includes(f.id));
-  const now = new Date("2027-01-20T08:30:00Z");
+  const now = new Date("2027-02-01T08:30:00Z");
   const plan = async sample => {
     const planned = [];
     await refreshNordicCatalogue(sample, { now, plan: (...args) => planned.push(args), report() {},
