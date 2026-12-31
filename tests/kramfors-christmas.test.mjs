@@ -47,3 +47,11 @@ test("Kramfors rejects incomplete, wrong-venue and ambiguous holiday evidence ra
   assert.throws(() => parse(bollsta, page(bollsta, [...bollstaDates, bollstaDates[0]])), /Overlapping Kramfors/u);
   assert.throws(() => parse(adal, page(adal, adalDates).replace(heading + rows(adalDates), "")), /Missing Kramfors pool holiday/u);
 });
+
+test("Ådalshallen's 30 December publication explicitly closes January 1 without mistaking the gym table for pool evidence",()=>{
+  const updated=page(adal,[...adalDates,["1/1","Stängt"]]).replaceAll("2026-12-18","2026-12-30");
+  const section=parse(adal,updated,"2026-12-31");
+  assert.deepEqual(on(section,"swim","2027-01-01").intervals,[]);
+  assert.equal(on(section,"entry","2027-01-01").unconfirmed,true);
+  assert.throws(()=>parse(adal,page(adal,adalDates).replaceAll("2026-12-18","2026-12-30"),"2026-12-31"),/Incomplete Kramfors/u);
+});

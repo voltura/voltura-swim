@@ -3647,7 +3647,7 @@ const kramforsChristmasDates = {
 };
 
 function kramforsChristmas($, venue, source, today, hours, poolPortlet) {
-  const dates = kramforsChristmasDates[venue.id];
+  let dates = kramforsChristmasDates[venue.id];
   if (!dates || today < "2026-12-16" || today > "2027-01-06") return [];
   const checked = $("time[datetime]").filter((_, node) =>
     normal($(node).parent().text()).startsWith("Uppdaterad:")).attr("datetime")?.split("T")[0];
@@ -3656,6 +3656,9 @@ function kramforsChristmas($, venue, source, today, hours, poolPortlet) {
       new URL(canonical, source.url).href !== venue.url || !checked || checked < "2026-12-16" || checked > today) {
     throw new Error("Unverified Kramfors Christmas edition");
   }
+  // The municipality added New Year's Day to Ådalshallen's own holiday
+  // table on 30 December; earlier exact editions did not publish that day.
+  if (venue.id === "adalshallen-simhall" && checked >= "2026-12-30") dates = [...dates, "2027-01-01"];
   const title = poolPortlet.find("h3").filter((_, node) => /^Avvikande öppettider jul och nyår$/iu.test(normal($(node).text())));
   const table = title.next("table,div:has(table)").first();
   if (title.length !== 1 || table.length !== 1) throw new Error("Missing Kramfors pool holiday table");
