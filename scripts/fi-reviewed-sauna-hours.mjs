@@ -57,7 +57,10 @@ export const saunaReviews = [
   {
     id:"fi-sannan-sauna-helsinki",name:"Sannan sauna",code:"091",environment:"indoor",
     url:"https://kaupunginosat.fi/vuosaari/sannan-sauna/",
-    proof:"f6c9d8a0b9b8c2a69d2a17d75f805b9a88ac8aecf518db80632822d02e7ab9a6",
+    // Evening edition adds the March booking announcement for private
+    // summer 2027 hires only; winter sauna remains closed and no public
+    // summer sessions are announced. Current winter supplement unchanged.
+    proof:"794861e854ac8f52bd770c4a4bda5b5dedfbe05eeec1f7e7da97393e74611100",
     // Current winter supplement still has daily season-pass access 06–22
     // and no new 2027 single-ticket date; do not extend the December shifts.
     supplement:{url:"https://kaupunginosat.fi/vuosaari/talviuinti/",proof:"bf488eda9f8a4fa9635d30b3b456e2918a5f40111f07ca16cb296a3ec75fc13a"},

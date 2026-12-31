@@ -21,7 +21,10 @@ export function jukuparkCurrentPool(proofs={}){
   const edition=proof=>saunaHours({...review,proof:proofs.main??review.proof,supplement:{...review.supplement,proof}});
   const base=edition(proofs.park??review.supplement.proof);
   const alternates=["a0572eb778b0b714670cf92bbb886da231b4ef4ee0f6ba6db998a8bac4c0fb14",
-    "2280b8ccdc3b3647407b93c4f4560541abc645f0666b07b40ce70e9d1e4b2012"];
+    "2280b8ccdc3b3647407b93c4f4560541abc645f0666b07b40ce70e9d1e4b2012",
+    // Two evening reads confirm the exact unchanged Turku 2027 season,
+    // including the June 25–26 closure and weather-dependent hours.
+    "d5b3dd7e529e1c34168e4276ed807b77f7ec854ecc5976718adddb4a9c17a6ee"];
   return {...base,reviewedFrom:"2026-12-31",
     parse(html,source,id,extra){
       // This park page alternates between reviewed visible editions.
