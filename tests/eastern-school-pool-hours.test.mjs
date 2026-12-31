@@ -99,3 +99,43 @@ test("Eastern actual source transport, first and repeated immutable replay, fail
     assert.deepEqual(by(changed,v),by(old,v));
   }
 });
+
+test("Current Eastern municipal source editions confirm closures and extend Hornslet through January",async()=>{
+  const urls=new Map([[ish.url,"ishoej"],[horn.url,"hornslet"],
+    ["https://hornslet-skole.dk/praktisk/","hornschool"],
+    ["https://www.syddjurs.dk/borger/dagtilbud-skole-og-uddannelse/folkeskoler/skolernes-ferieplan","school"]]);
+  const pages=new Map();
+  for(const [url,name] of urls) pages.set(url,await readFile(new URL("./fixtures/eastern-"+name+"-dec31.html",import.meta.url),"utf8"));
+  const at="2026-12-31T02:39:00Z";
+  const getResponse=(url,body)=>Object.defineProperty(new Response(body,{status:200,headers:{"content-type":"text/html"}}),"url",{value:url});
+  const fetching=async url=>getResponse(String(url),pages.get(String(url)));
+  for(const p of [ish,horn]){
+    const facility=structuredClone(by(seed,p)),section=facility.sections[0],prior=src(p);
+    Object.assign(section,replayEasternPoolEdition(section,prior));
+    section.sources.hours=prior;
+    if(p===horn)section.sources.hoursSupplement={url:"https://www.syddjurs.dk/borger/dagtilbud-skole-og-uddannelse/folkeskoler/skolernes-ferieplan",checkedAt:prior.checkedAt};
+    const source={url:p.url,checkedAt:at};
+    const result=await p.collect({source,facility,section,fetchImpl:fetching});
+    const old=structuredClone(section);
+    if(p===horn){
+      assert.equal(result.hours[0].validTo,"2027-01-31");
+      assert.deepEqual(result.exceptions,old.exceptions);
+      assert.equal(get({...section,...result},"swim","2027-01-04"),null);
+      assert.deepEqual(get({...section,...result},"swim","2027-01-29"),[{start:1140,end:1200}]);
+      assert.equal(get({...section,...result},"swim","2027-02-05"),null);
+    }else{
+      assert.deepEqual(get({...section,...result},"swim","2026-12-31"),[]);
+      assert.deepEqual(get({...section,...result},"swim","2027-01-01"),[]);
+      assert.deepEqual(get({...section,...result},"swim","2027-01-02"),[{start:480,end:930}]);
+      assert.deepEqual(result.exceptions,old.exceptions);
+    }
+    Object.assign(section,result,{sources:{...section.sources,hours:source,...(result.hoursSupplement&&{hoursSupplement:result.hoursSupplement})}});
+    const repeated=await p.collect({source,facility,section,fetchImpl:fetching});
+    assert.deepEqual(repeated,result);
+    const changed=async url=>{
+      const key=String(url),html=pages.get(key);
+      return getResponse(key,key===p.url?html.replace(/<\/body>/iu,"<aside>Ingen offentlig svømning.</aside></body>"):html);
+    };
+    await assert.rejects(p.collect({source,facility,section,fetchImpl:changed}),/changed/u);
+  }
+});
