@@ -1,0 +1,28 @@
+{
+  "id": "fi-valkeakosken-uimahalli",
+  "url": "https://vammaiskortti.fi/Vammaiskorttikohteet/valkeakosken-uimahalli/",
+  "checkedAt": "2026-12-31T06:04:39.139Z",
+  "digest": "fb9a55bf13c0eb89f98df88c7dad867959d4726b9ebc1461a6f769e978c48d81",
+  "title": "Valkeakosken uimahalli – Vammaiskortti",
+  "headings": [],
+  "evidence": "Valkeakosken uimahalli Valkeakoski Esteetön pysäköintimahdollisuus Esteetön sisäänpääsy ja kulku tilasta toiseen Esteetön wc",
+  "facility": {
+    "id": "fi-valkeakosken-uimahalli",
+    "name": "Valkeakosken uimahalli",
+    "operator": "Valkeakoski",
+    "municipalityCode": "908",
+    "sections": [
+      {
+        "id": "fi-valkeakosken-uimahalli",
+        "name": "Valkeakosken uimahalli",
+        "website": "https://api.lipas.fi/v1/sports-places/505994",
+        "environment": "indoor",
+        "amenities": {
+          "accessible": {
+            "available": null
+          }
+        }
+      }
+    ]
+  }
+}

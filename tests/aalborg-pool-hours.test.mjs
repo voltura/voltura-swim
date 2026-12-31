@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { registerHooks } from "node:module";
-import { availability } from "../src/availability.ts";
+import { availability, hoursFor } from "../src/availability.ts";
 import { aalborgPools } from "../scripts/aalborg-pool-hours.mjs";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 
@@ -73,6 +73,42 @@ test("Gigantium publishes explicit public hours and seasonal holiday closures wi
   assert.deepEqual(at(x, "2027-01-01", "swim"), []);
   assert.deepEqual(at(x, "2027-03-26", "swim"), [{ start: 540, end: 990 }]);
   assert.throws(() => parse(gigantium, gigantiumRegular, gigantiumTickets.replace("halv time", "time")), /admission source changed/u);
+});
+
+test("Gigantium confirms the dynamic New Year week without making holiday closures permanent", async () => {
+  const old = parse(gigantium, gigantiumRegular, gigantiumTickets, "2026-12-21T00:45:00Z");
+  const actual = gigantiumRegular.replace("Torsdag: 06:00 - 19:30", "Torsdag: Lukket").replace("Fredag: 08:00 - 18:30", "Fredag: Lukket");
+  const actualTickets = p(["Mandag: 06:00 - 19:30", "Tirsdag: 06:00 - 20:30", "Onsdag: 06:00 - 19:30", "Torsdag: Lukket", "Fredag: Lukket",
+    "Lørdag: 08:00 - 17:30", "Søndag/Helligdage: 09:00 - 16:30"]) + gigantiumTickets;
+  const now = new Date("2026-12-31T05:55:00Z");
+  const current = parse(gigantium, actual, actualTickets, now.toISOString());
+  assert.equal(current.currentWeek, true);
+  assert.equal(current.hours[0].validFrom, "2026-12-28");
+  assert.equal(current.hours[0].validTo, "2027-01-03");
+  assert.deepEqual(at(current, "2026-12-31", "swim"), []);
+  assert.deepEqual(current.hours[0].week[5], [{start:480,end:1050}]);
+  assert.throws(() => parse(gigantium, actual.replace("Mandag: 06:00 - 19:30", "Mandag: Lukket"),
+    actualTickets.replace("Mandag: 06:00 - 19:30", "Mandag: Lukket"), now.toISOString()), /closure dates/u);
+  assert.throws(() => parse(gigantium, actual, actualTickets.replace("Fredag: Lukket", "Fredag: 08:00 - 18:30"), now.toISOString()), /corroboration changed/u);
+  const seed = JSON.parse(await readFile(new URL("../public/pilots/dk/catalog.v1.json", import.meta.url), "utf8"));
+  const f = seed.facilities.find(f => f.id === gigantium.id), s = f.sections[0];
+  Object.assign(s, {hours:old.hours, exceptions:old.exceptions,sources:{...s.sources,hours:old.hours[0].source,hoursSupplement:old.hoursSupplement}});
+  const preserved = gigantium.retainRegular(s,current);
+  const future = preserved.hours.find(h => h.label === "Offentlig svømning" && h.validFrom === "2027-01-04");
+  assert.equal(future.source.checkedAt, old.hours[0].source.checkedAt);
+  assert.deepEqual(future.week[3], [{start:360,end:1170}]);
+  Object.assign(s,{hours:preserved.hours,exceptions:preserved.exceptions,sources:{...s.sources,hours:current.hours[0].source,hoursSupplement:current.hoursSupplement}});
+  assert.deepEqual(hoursFor(s, s.hours[0], "2026-12-31","dk"), []);
+  assert.equal(hoursFor(s, s.hours[0], "2027-01-07","dk"), null);
+  assert.equal(availability(f, now, true, f.sections, {date:"2026-12-31",minute:600,localToday:"2026-12-31"}).kind, "closed");
+  const repeat = parse(gigantium, actual, actualTickets, "2026-12-31T06:25:00Z");
+  assert.deepEqual(gigantium.retainRegular(s,repeat).hours.slice(2), preserved.hours.slice(2));
+  s.exceptions.push({from:"2026-12-30",to:"2026-12-30",intervals:[],kind:"swim"});
+  assert.throws(() => gigantium.retainRegular(s,repeat), /Independent Gigantium weekly exception/u);
+  s.exceptions.pop();
+  const ordinary = parse(gigantium, gigantiumRegular, gigantiumTickets, "2027-01-04T06:00:00Z");
+  assert.equal(ordinary.currentWeek, undefined);
+  assert.equal(gigantium.retainRegular(s, ordinary).hours.length, 2);
 });
 
 test("Aalborg refresh leaves previous section and check time intact after changed required source", async () => {

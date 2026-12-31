@@ -1,0 +1,30 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync as read } from "node:fs";
+import { parseSavarGymNotice,collectSavarGymNotice } from "../scripts/savar-gym-operating.mjs";
+const html=read(new URL("./fixtures/savar-gym-2026-12-31.html",import.meta.url),"utf8");
+const id="savar-simhall",url="https://www.umea.se/savarsimhall";
+const previous={from:"2026-12-19",to:"2027-01-10",text:"Receptionen följer jullovets tider för allmänt bad.",url:"https://www.umea.se/upplevaochgora/idrottmotionochfriluftsliv/simhallarbadhusutebassanger/savarsimhall.4.7d7d901172bb372c5d38fd.html"};
+const seed=()=>({id,name:"Sävar simhall",operator:"Umeå kommun",municipalityCode:"2480",sections:[{id,name:"Sävar simhall",website:url,address:"Drottningvägen 7B",environment:"indoor",notices:[previous],amenities:{gym:{available:true},classes:{available:true}},schedules:[{type:"public"}],hours:{}}]});
+test("Sävar gym warning is scoped, preserves the swim timetable and requires active gym membership for alternate access",async()=>{
+ const f=seed(),s=f.sections[0],before=structuredClone(s);
+ const expected=parseSavarGymNotice(html);
+ assert.equal(expected.ongoing,true);
+ assert.match(expected.text,/Aktiva gymkortskunder/);
+ assert.match(expected.text,/Gymmet på övre plan/i);
+ assert.match(expected.text,/Gym(mets|met).*källarplan/i);
+ await collectSavarGymNotice(f,null,"2026-12-31",async u=>{assert.equal(u,url);return html;},async(_,fn)=>fn());
+ assert.deepEqual(s,{...before,notices:[previous,expected]});
+ await collectSavarGymNotice(f,null,"2026-12-31",async()=>html,async(_,fn)=>fn());
+ assert.equal(s.notices.length,2);
+ const rebuilt=seed();
+ await collectSavarGymNotice(rebuilt,s,"2027-01-01",async()=>html.replace("är avstängt","är öppet"),async(_,fn)=>{await assert.rejects(fn);});
+ assert.deepEqual(rebuilt.sections[0].notices,[previous,expected]);
+});
+test("A changed or wrong destination cannot inherit the notice",async()=>{
+ assert.throws(()=>parseSavarGymNotice(html.replace("aktiv gymkortskund","besökare")));
+ assert.throws(()=>parseSavarGymNotice(html.replace("Sävar simhall - Umeå kommun","Annat bad")));
+ const f=seed();f.sections[0].address="Annan adress";
+ await collectSavarGymNotice(f,null,"2026-12-31",async()=>assert.fail("wrong venue"),async()=>assert.fail("wrong venue"));
+ assert.deepEqual(f.sections[0].notices,[previous]);
+});

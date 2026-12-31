@@ -1,4 +1,5 @@
 import { load } from "cheerio";
+import { isDeepStrictEqual as same } from "node:util";
 import { fetchNordicSource } from "./nordic-source-resilience.mjs";
 
 const skansenId = "dk-skansen-svoemmehal";
@@ -127,13 +128,57 @@ export function parseGigantiumHours(html, source, id, ticketHtml) {
     clean(tickets(p).text()).includes("billetsalg til svømmehallen en halv time før bassinernes lukketid."))) {
     throw new Error("Gigantium conflicting admission source changed; recheck both pages");
   }
-  const week = [...weekdays, "Lørdag", "Søndag/Helligdage"].map(day => {
+  const dayNames = [...weekdays, "Lørdag", "Søndag/Helligdage"];
+  const reviewedRows = dayNames.map(day => {
     const rows = lines.filter(line => line.startsWith(day + ":"));
-    const row = rows.length === 1 && /^.+: (\d{1,2}:\d{2})\s*[-–]\s*(\d{1,2}:\d{2})$/u.exec(rows[0]);
+    if (rows.length !== 1) throw new Error("Gigantium pool weekday missing or changed");
+    return rows[0];
+  });
+  const closed = ["2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01"];
+  const shift = (value, n) => new Date(Date.parse(value + "T12:00:00Z") + n * 86400000).toISOString().slice(0, 10);
+  const localWeekday = (new Date(date + "T12:00:00Z").getUTCDay() + 6) % 7;
+  const weekStart = shift(date, -localWeekday), weekEnd = shift(weekStart, 6);
+  const currentWeek = reviewedRows.some(line => line.endsWith(": Lukket"));
+  if (currentWeek) {
+    // The operator's two pages now display actual weekday closures for
+    // this particular week. Accept only the named holiday closure dates,
+    // with an identical published weekly table on the second authority.
+    // These are not permanent Thursday/Friday rules for the season.
+    const otherRows = dayNames.map(day => {
+      const rows = tickets("p").toArray().map(p => clean(tickets(p).text())).filter(line => line.startsWith(day + ":"));
+      if (rows.length !== 1) throw new Error("Gigantium current-week corroboration missing");
+      return rows[0];
+    });
+    if (!same(reviewedRows, otherRows) || reviewedRows.some((line, i) =>
+      line.endsWith(": Lukket") !== closed.includes(shift(weekStart, i)))) {
+      throw new Error("Gigantium current-week closure dates or corroboration changed");
+    }
+  }
+  const week = reviewedRows.map(line => {
+    if (currentWeek && line.endsWith(": Lukket")) return [];
+    const row = /^.+: (\d{1,2}:\d{2})\s*[-–]\s*(\d{1,2}:\d{2})$/u.exec(line);
     if (!row) throw new Error("Gigantium pool weekday missing or changed");
     return [interval(row[1], row[2])];
   });
-  const closed = ["2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01"];
+  const supplement = { ...source, url: gigantiumTicketSource };
+  if (currentWeek) {
+    const swim = "Offentlig svømning";
+    const gate = "Billetsalg ikke bekræftet";
+    return {
+      currentWeek: true,
+      hours: [
+        group(source, swim, "swim", week, weekStart, weekEnd, [
+          "Den aktuelle uges offentlige tider. Undervisning og klubtræning kan begrænse adgangen til enkelte bassiner eller baner."
+        ]),
+        group(source, gate, "entry", Array(7).fill(null), weekStart, weekEnd, [
+          "Billetsalgets sidste tidspunkt er ikke bekræftet: operatørens sider angiver henholdsvis 30 og 60 minutter før bassinlukning."
+        ]),
+      ],
+      hoursSupplement: supplement,
+      exceptions: closed.filter(day => day >= weekStart && day <= weekEnd)
+        .map(day => ({ ...exception(day, "swim", []), label: swim })),
+    };
+  }
   // The operator explicitly groups public holidays with Sundays, except
   // the named shutdowns above. These are Easter holidays inside this edition.
   const easter = ["2027-03-25", "2027-03-26", "2027-03-28", "2027-03-29"];
@@ -148,13 +193,67 @@ export function parseGigantiumHours(html, source, id, ticketHtml) {
         "Billetsalgets sidste tidspunkt er ikke bekræftet: operatørens sider angiver henholdsvis 30 og 60 minutter før bassinlukning.",
       ]),
     ],
+    hoursSupplement: supplement,
     exceptions: [...closed.map(day => exception(day, "swim", [])), ...easter.map(day => exception(day, "swim", week[6]))],
   };
+}
+
+// A verified actual-week edition must not erase the last-good ordinary
+// programme or refresh its older timestamps. Clip the older scope around
+// the newly checked week; its future/past windows remain stale until the
+// operator again publishes the ordinary weekday table.
+export function retainGigantiumRegular(section, programme) {
+  if (!programme.currentWeek) return programme;
+  const [swim, gate] = programme.hours;
+  const source = swim.source, start = swim.validFrom, end = swim.validTo;
+  const previous = section.sources?.hours;
+  if (Date.parse(previous?.checkedAt) > Date.parse(source.checkedAt) ||
+      section.sources?.hoursSupplement && section.sources.hoursSupplement.url !== gigantiumTicketSource ||
+      section.closure || section.holidays?.length) throw new Error("Independent Gigantium programme needs review");
+  const shift = (value, n) => new Date(Date.parse(value + "T12:00:00Z") + n * 86400000).toISOString().slice(0, 10);
+  const retained = [];
+  for (const old of section.hours) {
+    if (old.source?.url !== gigantiumUrl || !(Date.parse(old.source.checkedAt) <= Date.parse(source.checkedAt)) ||
+        !old.validFrom || !old.validTo) throw new Error("Independent Gigantium programme needs review");
+    // Keep the programme labels and scopes identical across dated editions.
+    // The availability model then suppresses superseded, stale scopes on
+    // dates governed by the currently verified edition.
+    if (!(old.label === swim.label && old.kind === "swim" || old.label === gate.label && old.kind === "entry") ||
+        old.facilityOnly !== (old.kind === "swim" ? swim.facilityOnly : gate.facilityOnly) ||
+        old.poolName || old.poolLength || old.poolKind || old.bookingSlots || old.weeklyBookingSlots) {
+      throw new Error("Independent Gigantium programme needs review");
+    }
+    if (old.validFrom === start && old.validTo === end) continue;
+    if (old.validFrom < start) retained.push({ ...old, validTo: old.validTo < start ? old.validTo : shift(start, -1) });
+    if (old.validTo > end) retained.push({ ...old, validFrom: old.validFrom > end ? old.validFrom : shift(end, 1) });
+  }
+  const oldExceptions = [];
+  for (const rule of section.exceptions) {
+    if (rule.from <= end && rule.to >= start) {
+      // Do not discard an independently reviewed exception or unknown
+      // date. The exact known holiday closures are the only superseded rows.
+      if (rule.kind !== "swim" || rule.unconfirmed || rule.intervals?.length !== 0 ||
+          rule.label && !["Offentlig svømning", swim.label].includes(rule.label) ||
+          !programme.exceptions.some(next => next.from === rule.from && next.to === rule.to)) {
+        throw new Error("Independent Gigantium weekly exception needs review");
+      }
+      continue;
+    }
+    // Retain exact old exceptions under the same programme scope. On
+    // dates outside the current week its edition is superseded by the
+    // retained ordinary programme's original (unrefreshed) source.
+    if (rule.kind !== "swim" || rule.label && rule.label !== "Offentlig svømning") {
+      throw new Error("Independent Gigantium seasonal exception needs review");
+    }
+    oldExceptions.push({ ...rule, label: "Offentlig svømning" });
+  }
+  return { ...programme, hours: [...programme.hours, ...retained], exceptions: [...programme.exceptions, ...oldExceptions] };
 }
 
 export const aalborgPools = [
   { id: skansenId, url: skansenUrl, parse: parseSkansenHours,
     extra: ({ fetchImpl }) => fetchNordicSource(skansenHolidays, { fetchImpl }) },
-  { id: gigantiumId, url: gigantiumUrl, parse: parseGigantiumHours,
+  { id: gigantiumId, url: gigantiumUrl, parse: parseGigantiumHours, extraUrl: gigantiumTicketSource,
+    retainRegular: retainGigantiumRegular,
     extra: ({ fetchImpl }) => fetchNordicSource(gigantiumTicketSource, { fetchImpl }) },
 ];

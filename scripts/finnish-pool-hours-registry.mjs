@@ -191,6 +191,8 @@ import { norrvallaUrl, parseNorrvalla, mustasaariHoursUrl, parseMustasaari, kris
 import { jamsaKoskikaraPool } from "./jamsa-koskikara-pool-hours.mjs";
 import { leivonmakiPool } from "./finnish-joutsa-leivonmaki-hours.mjs";
 import { piispalaHolidayPool } from "./piispala-holiday-pool-hours.mjs";
+import { parseSomeroCurrent,ownsSomeroCurrent } from "./fi-somero-current.mjs";
+import { dateIn } from "./finnish-pool-hours-shared.mjs";
 
 import { aarresaariHoursPool } from "./aarresaari-pool-hours.mjs";
 
@@ -320,7 +322,9 @@ export const finnishPools = [
   // Round 2 (finnish-pool-hours-r2.mjs): PikkuSaimaa, Seinäjoki, Somero,
   // Wintteri, Savitaipale, Ilomantsi — 6.
   single("fi-uimahalli-pikkusaimaa", pikkuSaimaaPoolUrl("fi-uimahalli-pikkusaimaa"), parsePikkuSaimaaPool),
-  extra("fi-someron-uimahalli-loiske", someroPoolUrl("fi-someron-uimahalli-loiske"), someroExceptionsUrl, parseSomeroPool),
+  { ...extra("fi-someron-uimahalli-loiske", someroPoolUrl("fi-someron-uimahalli-loiske"), someroExceptionsUrl,
+    (html,source,id,extraHtml)=>dateIn(source)>="2026-12-31"?parseSomeroCurrent(html,extraHtml,source,id):parseSomeroPool(html,source,id,extraHtml)),
+    ownsPrevious:ownsSomeroCurrent },
   single("fi-wintterin-uimahalli", wintteriPoolUrl("fi-wintterin-uimahalli"), parseWintteriPool),
   noShorten("fi-savitaipaleen-uimahalli", savitaipalePoolUrl("fi-savitaipaleen-uimahalli"), parseSavitaipalePool),
   single("fi-ilomantsin-uimahalli", ilomantsiPoolUrl("fi-ilomantsin-uimahalli"), parseIlomantsiPool),

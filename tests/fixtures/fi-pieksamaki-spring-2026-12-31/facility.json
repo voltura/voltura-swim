@@ -1,0 +1,418 @@
+{
+  "id": "fi-pieksamaen-uimahalli",
+  "name": "Pieksämäen uimahalli",
+  "municipality": "Pieksämäki",
+  "municipalityCode": "593",
+  "operator": "Pieksämäki",
+  "directory": "https://api.lipas.fi/v1/sports-place-types/3110",
+  "sections": [
+    {
+      "id": "fi-pieksamaen-uimahalli",
+      "name": "Pieksämäen uimahalli",
+      "website": "https://www.sportpieksamaki.fi/liikuntapaikat/uimahalli/",
+      "environment": "indoor",
+      "address": "Opintie 3, 76100 PIEKSÄMÄKI",
+      "location": [
+        62.30068932890968,
+        27.138984891592717
+      ],
+      "hours": [
+        {
+          "label": "Yleisöuinti",
+          "kind": "swim",
+          "week": [
+            [
+              {
+                "start": 720,
+                "end": 1110
+              }
+            ],
+            [
+              {
+                "start": 360,
+                "end": 1110
+              }
+            ],
+            [
+              {
+                "start": 720,
+                "end": 1110
+              }
+            ],
+            [
+              {
+                "start": 720,
+                "end": 1110
+              }
+            ],
+            [
+              {
+                "start": 360,
+                "end": 1110
+              }
+            ],
+            [
+              {
+                "start": 720,
+                "end": 1050
+              }
+            ],
+            [
+              {
+                "start": 720,
+                "end": 1050
+              }
+            ]
+          ],
+          "validFrom": "2026-12-08",
+          "validTo": "2026-12-31",
+          "source": {
+            "url": "https://sport.pieksamaki.fi/liikuntapaikat/uimahalli/aukioloajat/",
+            "checkedAt": "2026-12-30T15:15:57.011Z"
+          },
+          "notes": []
+        },
+        {
+          "label": "Lipunmyynti",
+          "kind": "entry",
+          "week": [
+            [
+              {
+                "start": 720,
+                "end": 1080
+              }
+            ],
+            [
+              {
+                "start": 720,
+                "end": 1080
+              }
+            ],
+            [
+              {
+                "start": 720,
+                "end": 1080
+              }
+            ],
+            [
+              {
+                "start": 720,
+                "end": 1080
+              }
+            ],
+            [
+              {
+                "start": 720,
+                "end": 1080
+              }
+            ],
+            [
+              {
+                "start": 720,
+                "end": 1020
+              }
+            ],
+            [
+              {
+                "start": 720,
+                "end": 1020
+              }
+            ]
+          ],
+          "validFrom": "2026-12-08",
+          "validTo": "2026-12-31",
+          "source": {
+            "url": "https://sport.pieksamaki.fi/liikuntapaikat/uimahalli/aukioloajat/",
+            "checkedAt": "2026-12-30T15:15:57.011Z"
+          },
+          "notes": []
+        }
+      ],
+      "holidays": [],
+      "exceptions": [
+        {
+          "from": "2026-12-23",
+          "to": "2026-12-23",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 720,
+              "end": 1050
+            }
+          ]
+        },
+        {
+          "from": "2026-12-24",
+          "to": "2026-12-24",
+          "kind": "swim",
+          "intervals": []
+        },
+        {
+          "from": "2026-12-25",
+          "to": "2026-12-25",
+          "kind": "swim",
+          "intervals": []
+        },
+        {
+          "from": "2026-12-26",
+          "to": "2026-12-26",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 720,
+              "end": 1050
+            }
+          ]
+        },
+        {
+          "from": "2026-12-31",
+          "to": "2026-12-31",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 720,
+              "end": 1050
+            }
+          ]
+        },
+        {
+          "from": "2027-01-01",
+          "to": "2027-01-01",
+          "kind": "swim",
+          "intervals": []
+        },
+        {
+          "from": "2026-12-23",
+          "to": "2026-12-23",
+          "kind": "entry",
+          "intervals": [
+            {
+              "start": 720,
+              "end": 1020
+            }
+          ]
+        },
+        {
+          "from": "2026-12-24",
+          "to": "2026-12-24",
+          "kind": "entry",
+          "intervals": []
+        },
+        {
+          "from": "2026-12-25",
+          "to": "2026-12-25",
+          "kind": "entry",
+          "intervals": []
+        },
+        {
+          "from": "2026-12-26",
+          "to": "2026-12-26",
+          "kind": "entry",
+          "intervals": [
+            {
+              "start": 720,
+              "end": 1020
+            }
+          ]
+        },
+        {
+          "from": "2026-12-31",
+          "to": "2026-12-31",
+          "kind": "entry",
+          "intervals": [
+            {
+              "start": 720,
+              "end": 1020
+            }
+          ]
+        },
+        {
+          "from": "2027-01-01",
+          "to": "2027-01-01",
+          "kind": "entry",
+          "intervals": []
+        }
+      ],
+      "notices": [],
+      "pools": [
+        {
+          "name": "Pääallas",
+          "length": 25,
+          "kind": "lap",
+          "temperature": 27,
+          "temperatureSource": {
+            "url": "https://api.lipas.fi/v1/sports-places/505989",
+            "checkedAt": "2026-12-07T17:43:22.149Z"
+          }
+        },
+        {
+          "name": "Allas 2",
+          "length": 14,
+          "temperature": 31,
+          "temperatureSource": {
+            "url": "https://api.lipas.fi/v1/sports-places/505989",
+            "checkedAt": "2026-12-07T17:43:22.149Z"
+          }
+        },
+        {
+          "name": "Allas 3",
+          "length": 8,
+          "temperature": 31,
+          "temperatureSource": {
+            "url": "https://api.lipas.fi/v1/sports-places/505989",
+            "checkedAt": "2026-12-07T17:43:22.149Z"
+          }
+        },
+        {
+          "name": "Allas 4",
+          "length": 5,
+          "temperature": 31,
+          "temperatureSource": {
+            "url": "https://api.lipas.fi/v1/sports-places/505989",
+            "checkedAt": "2026-12-07T17:43:22.149Z"
+          }
+        }
+      ],
+      "amenities": {
+        "sauna": {
+          "available": true,
+          "source": {
+            "url": "https://sport.pieksamaki.fi/liikuntapaikat/uimahalli/ohjeet/jarjestyssaannot/",
+            "checkedAt": "2026-12-13T00:27:00.000Z"
+          },
+          "note": "Saunominen kuuluu uimahallikäyntiin (järjestyssäännöt: saunominen ilman uima-asua). Lisäksi varattavissa perhesauna ja tilaussauna allasosaston aukioloaikoina."
+        },
+        "hotTub": {
+          "available": null
+        },
+        "gym": {
+          "available": true,
+          "source": {
+            "url": "https://sport.pieksamaki.fi/liikuntapaikat/uimahalli/",
+            "checkedAt": "2026-12-12T06:42:00Z"
+          }
+        },
+        "classes": {
+          "available": true,
+          "source": {
+            "url": "https://sport.pieksamaki.fi/liikuntapaikat/uimahalli/",
+            "checkedAt": "2026-12-12T06:42:00Z"
+          }
+        },
+        "cafe": {
+          "available": false,
+          "source": {
+            "url": "https://sport.pieksamaki.fi/liikuntapaikat/uimahalli/",
+            "checkedAt": "2026-12-12T06:42:00Z"
+          }
+        },
+        "accessible": {
+          "available": true,
+          "source": {
+            "url": "https://sport.pieksamaki.fi/liikuntapaikat/uimahalli/tilat/allasosasto/",
+            "checkedAt": "2026-12-12T06:42:00Z"
+          }
+        },
+        "relaxArea": {
+          "available": true,
+          "source": {
+            "url": "https://sport.pieksamaki.fi/liikuntapaikat/uimahalli/tilat/allasosasto/",
+            "checkedAt": "2026-12-12T06:42:00Z"
+          }
+        },
+        "babysim": {
+          "available": true,
+          "source": {
+            "url": "https://sport.pieksamaki.fi/liikuntapaikat/uimahalli/palvelut/kurssimuotoiset-ryhmat/vauva-ja-perheuinnit/",
+            "checkedAt": "2026-12-12T06:42:00Z"
+          }
+        }
+      },
+      "schedules": [],
+      "booking": [],
+      "sources": {
+        "hours": {
+          "url": "https://sport.pieksamaki.fi/liikuntapaikat/uimahalli/aukioloajat/",
+          "checkedAt": "2026-12-30T15:15:57.011Z"
+        },
+        "facts": {
+          "url": "https://api.lipas.fi/v1/sports-places/505989",
+          "checkedAt": "2026-12-07T17:43:22.149Z"
+        },
+        "visit": {
+          "url": "https://sport.pieksamaki.fi/liikuntapaikat/uimahalli/ohjeet/jarjestyssaannot/",
+          "checkedAt": "2026-12-30T04:23:24.326Z"
+        }
+      },
+      "visit": {
+        "notes": [
+          "Valokuvaamiseen tarvitaan henkilökunnan lupa."
+        ],
+        "links": [
+          {
+            "title": "Aukiolo ja sisäänpääsy",
+            "url": "https://www.sportpieksamaki.fi/liikuntapaikat/uimahalli/"
+          },
+          {
+            "title": "LIPAS · Jyväskylän yliopisto",
+            "url": "https://api.lipas.fi/v1/sports-places/505989"
+          },
+          {
+            "title": "CC BY 4.0",
+            "url": "https://creativecommons.org/licenses/by/4.0/"
+          },
+          {
+            "title": "Käyntitiedot",
+            "url": "https://sport.pieksamaki.fi/liikuntapaikat/uimahalli/ohjeet/jarjestyssaannot/"
+          }
+        ]
+      },
+      "contact": {
+        "phone": "044 799 5406",
+        "phoneSource": "https://api.lipas.fi/v1/sports-places/505989",
+        "email": "uimahalli@pieksamaki.fi",
+        "emailSource": "https://api.lipas.fi/v1/sports-places/505989"
+      },
+      "photos": [
+        {
+          "url": "https://sport.pieksamaki.fi/wp-content/uploads/2014/10/allas2-e1431504652605.jpg",
+          "source": "https://sport.pieksamaki.fi/liikuntapaikat/uimahalli/tilat/allasosasto/",
+          "publisher": "Pieksämäki",
+          "caption": "Simbassäng",
+          "cover": false
+        },
+        {
+          "url": "https://sport.pieksamaki.fi/wp-content/uploads/2014/07/allas.jpg",
+          "source": "https://sport.pieksamaki.fi/liikuntapaikat/uimahalli/tilat/allasosasto/",
+          "publisher": "Pieksämäki",
+          "caption": "Pieksämäen uimahallin allas, Pieksämäki",
+          "cover": true
+        },
+        {
+          "url": "https://sport.pieksamaki.fi/wp-content/uploads/2014/06/IMG_9694.jpg",
+          "source": "https://sport.pieksamaki.fi/liikuntapaikat/uimahalli/tilat/allasosasto/",
+          "publisher": "Pieksämäki",
+          "caption": "Pieksämäen uimahalli ulkoa, Pieksämäki",
+          "cover": false
+        }
+      ],
+      "admission": [
+        {
+          "title": "Uimahallin pääsymaksut",
+          "prices": [
+            "Aikuiset 6,50 €",
+            "7–16-vuotiaat, eläkeläiset, työttömät, opiskelijat sekä varusmies- tai siviilipalveluksessa olevat 4,50 €",
+            "Perheuinti (2 aikuista ja 4 lasta) 16,00 €",
+            "Alle 7-vuotiaat maksutta aikuisen seurassa",
+            "10 uintikerran sarjalippu aikuiselle 50,00 €, 7–16-vuotiaalle 29,00 €, muille alennusryhmille 34,00 €"
+          ],
+          "terms": [
+            "Korttimaksu 8,00 €."
+          ],
+          "url": "https://sport.pieksamaki.fi/liikuntapaikat/uimahalli/hinnasto/",
+          "checkedAt": "2026-12-30T09:24:05.968Z"
+        }
+      ]
+    }
+  ]
+}

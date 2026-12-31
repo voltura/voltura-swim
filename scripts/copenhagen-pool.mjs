@@ -90,7 +90,20 @@ export function parseOebroSpa(html, source) {
   const copy = $("main").text().replace(/\s+/gu, " ");
   const booking = $("main a[href]").filter((_, node) => $(node).text().trim() === "booking" &&
     $(node).attr("href")?.startsWith("https://computicket.dk/"));
-  if ($('link[rel="canonical"]').attr("href") !== oebroSpaUrl ||
+  const canonical = $('link[rel="canonical"]');
+  const danishSpaUrl = "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/oebro-hallen/kurbad";
+  const danishEdition = canonical.attr("href") === danishSpaUrl && $("title").length === 1 &&
+    $("title").text().trim() === "Kurbad | SvømKBH" && $("main h1").length === 1 &&
+    $("main h1").text().trim() === "Kurbad" && copy.includes("Gunnar Nu Hansens Plads 3") &&
+    copy.includes("2100 København Ø") && copy.includes("Minimumsalder 15 år.") &&
+    !$("meta[http-equiv=refresh i]").length && !tables.find("*").addBack().toArray().some(node =>
+      $(node).closest("[hidden],[inert],[aria-hidden=true i],s,del,strike,template").length ||
+      $(node).parents().addBack().filter("[style]").toArray().some(el =>
+        /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\b/iu.test($(el).attr("style"))));
+  // The same reviewed English destination now declares its exact Danish
+  // canonical. Do not accept another municipal spa or a generic redirect.
+  if (source.url !== oebroSpaUrl || canonical.length !== 1 ||
+      canonical.attr("href") !== oebroSpaUrl && !danishEdition ||
       !copy.includes("Øbro-Hallens Kurbad") || !copy.includes("Book og betal for et aktuelt timeslot.") ||
       booking.length !== 1 || tables.length !== 1 || rows.length !== 7 ||
       localDate.format(new Date(source.checkedAt)) > "2027-01-31") {

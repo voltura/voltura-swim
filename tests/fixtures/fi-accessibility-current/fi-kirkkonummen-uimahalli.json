@@ -1,0 +1,31 @@
+{
+  "id": "fi-kirkkonummen-uimahalli",
+  "url": "https://aquafysio.fi/allaspaikat/",
+  "checkedAt": "2026-12-31T06:04:39.139Z",
+  "digest": "f7b26ca22cdb54d1382d09f7a1637e5baef61903581543221148a87ef51d87af",
+  "title": "7 allasterapiapaikkaa pääkaupunkiseudulla - Aqua&Fysio",
+  "headings": [
+    "7 Allasterapiapaikkaa pääkaupunkiseudulla",
+    "Kaikki allasterapiapaikat pääkaupunkiseudulla"
+  ],
+  "evidence": "Kirkkonummen uimahalli, Gesterbyntie 41, 02400 Kirkkonummi Uimahallin omat sivut Reittiohjeet karttapalvelussa Uimahalli – Kirkkonummi Kuvat tai video: kuva allasnäkymästä ja pääsisäänkäynnistä Kirkkonummen uimahallin etusivuilta. Esteettömyys Invataksilla pääsee sisäänkäynnin viereen: Kyllä Sisään pääsee itsenäisesti tai avustettuna omien apuvälineiden kanssa: Kyllä Sisätiloissa voi liikkua itsenäisesti tai avustettuna omien apuvälineiden kanssa: Kyllä Allas ja tilat Veden lämpötila: 30 °C Altaaseen siirtyminen: allasnosturi / allashissi / luiska",
+  "facility": {
+    "id": "fi-kirkkonummen-uimahalli",
+    "name": "Kirkkonummen uimahalli",
+    "operator": "Kirkkonummi",
+    "municipalityCode": "257",
+    "sections": [
+      {
+        "id": "fi-kirkkonummen-uimahalli",
+        "name": "Kirkkonummen uimahalli",
+        "website": "https://kirkkonummi.fi/uimahalli/",
+        "environment": "indoor",
+        "amenities": {
+          "accessible": {
+            "available": null
+          }
+        }
+      }
+    ]
+  }
+}

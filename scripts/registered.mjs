@@ -61,6 +61,7 @@ import { ersbodabadetHoursUrl, fetchErsbodabadetHours } from "./ersbodabadet.mjs
 import { botkyrkaPoolDetails, collectActicPoolTemperature, ekeroPoolDetails, hagabadetPoolDetails, hakkasPoolDetails, halmstadOutdoorPoolDetails, harjedalenPoolDetails, himlabadetOutdoorDetails, huddingePoolDetails, koppelhallanDetails, lundOutdoorPoolDetails, malmoOutdoorPoolDetails, midgardsbadetOutdoorDetails, norrahammarPoolDetails, parkbadetKronanDetails, piteaPoolDetails, refreshNamedPoolLaneCounts, refreshNamedPoolTemperatureMinimums, refreshNamedPoolTemperatures, ronnebyPoolDetails, rosenlundPoolDetails, skellefteaPoolDetails, sommarlandPoolDetails, sorredsbadetPoolDetails, svedalaOutdoorPoolDetails, vallentunaPoolDetails } from "./registered-pool-details.mjs";
 import { norrtaljePoolDetails } from "./norrtalje-pools.mjs";
 import { collectNorrtaljeWarmPoolNotice } from "./norrtalje-relax-operating.mjs";
+import { collectSavarGymNotice } from "./savar-gym-operating.mjs";
 import { collectLarslundaCompetition, strangnasWinterHours } from "./larslunda-holiday.mjs";
 import { collectEksjoWinter, eksjoWinterUrl } from "./swedish-eksjo-winter.mjs";
 import { kristianstadPrivateSwimCollector } from "./swedish-kristianstad-classes.mjs";
@@ -23458,6 +23459,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       }
       if (facility && venue.id === "norrtalje-badhus") {
         await collectNorrtaljeWarmPoolNotice(facility, previousSection, today, fetchOfficial, trySource);
+      }
+      if (facility && venue.id === "savar-simhall") {
+        await collectSavarGymNotice(facility, previousSection, today, fetchOfficial, trySource);
       }
       if (facility && venue.id === "hallstavik-badhus") {
         const [section] = facility.sections;

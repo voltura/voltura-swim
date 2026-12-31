@@ -103,7 +103,20 @@ function verifyPages(normal, holiday, descriptor, source) {
     return list.length ? [heading, list.children("li").toArray().map(li => clean(h(li).text()))] : [heading];
   });
   const rules = h("main li").toArray().map(node => clean(h(node).text()));
-  if (!same(holidays, descriptor.holiday) || !rules.includes(familyRule) || !restrictions.every(rule => rules.includes(rule))) {
+  // The municipality expanded the changing-room labels in the current
+  // Christmas article. The swim, family hall, spa, entry and closure
+  // clocks are unchanged. Accept only the exact newly reviewed rows.
+  const currentFrederiksberg = descriptor.short === "Frederiksberg" && day >= "2026-12-31"
+    ? descriptor.holiday.map(([heading, lines]) => lines ? [heading, lines.flatMap(line =>
+      heading === "24. december:" && line === "Omklædninger 8.45-14.20"
+        ? ["Almindelig omklædning: 8.45-14.20", "Luksusomklædning: 8.45-14.20"]
+        : heading === "27. december:" && line === "Almindelig omklædning 7.45-18.25"
+          ? ["Almindelig omklædning: 7.45-18.25"]
+          : heading === "27. december:" && line === "Luksusomklædning 8.30-18.25 (herefter kun åben for kurbadsgæster)"
+            ? ["Luksusomklædning: 8.30-18.25 (herefter kun åben for kurbadsgæster)"] : [line])] : [heading])
+    : undefined;
+  if ((!same(holidays, descriptor.holiday) && !same(holidays, currentFrederiksberg)) ||
+      !rules.includes(familyRule) || !restrictions.every(rule => rules.includes(rule))) {
     throw new Error("Frederiksberg Badene holiday programme or restrictions changed");
   }
 }

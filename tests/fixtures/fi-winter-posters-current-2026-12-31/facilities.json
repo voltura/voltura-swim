@@ -1,0 +1,1009 @@
+[
+  {
+    "id": "fi-haapaveden-uimahalli",
+    "name": "Haapaveden uimahalli",
+    "municipality": "Haapavesi",
+    "municipalityCode": "071",
+    "operator": "Haapavesi",
+    "directory": "https://api.lipas.fi/v1/sports-place-types/3110",
+    "sections": [
+      {
+        "id": "fi-haapaveden-uimahalli",
+        "name": "Haapaveden uimahalli",
+        "website": "https://haapavesi.fi/uimahalli",
+        "environment": "indoor",
+        "address": "Urheilutie 56, 86600 Haapavesi",
+        "location": [
+          64.1408537517448,
+          25.3690979623406
+        ],
+        "hours": [
+          {
+            "kind": "swim",
+            "label": "Yleisöuinti",
+            "source": {
+              "url": "https://haapavesi.fi/uimahalli",
+              "checkedAt": "2026-12-30T06:15:27.762Z"
+            },
+            "validFrom": "2026-12-11",
+            "validTo": "2027-04-04",
+            "week": [
+              [
+                {
+                  "start": 840,
+                  "end": 1260
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 510
+                },
+                {
+                  "start": 840,
+                  "end": 1260
+                }
+              ],
+              [
+                {
+                  "start": 840,
+                  "end": 1260
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 510
+                },
+                {
+                  "start": 780,
+                  "end": 1260
+                }
+              ],
+              [
+                {
+                  "start": 840,
+                  "end": 1260
+                }
+              ],
+              [
+                {
+                  "start": 720,
+                  "end": 1020
+                }
+              ],
+              []
+            ],
+            "notes": []
+          },
+          {
+            "kind": "entry",
+            "label": "Lipunmyynti",
+            "source": {
+              "url": "https://haapavesi.fi/uimahalli",
+              "checkedAt": "2026-12-30T06:15:27.762Z"
+            },
+            "validFrom": "2026-12-11",
+            "validTo": "2027-04-04",
+            "week": [
+              [
+                {
+                  "start": 840,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 840,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 840,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 780,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 840,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 720,
+                  "end": 990
+                }
+              ],
+              []
+            ],
+            "notes": []
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "from": "2026-12-13",
+            "to": "2026-12-13",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 720,
+                "end": 1020
+              }
+            ]
+          },
+          {
+            "from": "2026-12-13",
+            "to": "2026-12-13",
+            "kind": "entry",
+            "intervals": [
+              {
+                "start": 720,
+                "end": 990
+              }
+            ]
+          },
+          {
+            "from": "2026-12-14",
+            "to": "2026-12-20",
+            "kind": "swim",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-14",
+            "to": "2026-12-20",
+            "kind": "entry",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-21",
+            "to": "2026-12-21",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 900,
+                "end": 1260
+              }
+            ]
+          },
+          {
+            "from": "2026-12-21",
+            "to": "2026-12-21",
+            "kind": "entry",
+            "intervals": [
+              {
+                "start": 900,
+                "end": 1230
+              }
+            ]
+          },
+          {
+            "from": "2026-12-22",
+            "to": "2026-12-22",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 420,
+                "end": 510
+              },
+              {
+                "start": 840,
+                "end": 1260
+              }
+            ]
+          },
+          {
+            "from": "2026-12-22",
+            "to": "2026-12-22",
+            "kind": "entry",
+            "intervals": [
+              {
+                "start": 840,
+                "end": 1230
+              }
+            ]
+          },
+          {
+            "from": "2026-12-23",
+            "to": "2026-12-27",
+            "kind": "swim",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-23",
+            "to": "2026-12-27",
+            "kind": "entry",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-28",
+            "to": "2026-12-28",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 840,
+                "end": 1260
+              }
+            ]
+          },
+          {
+            "from": "2026-12-28",
+            "to": "2026-12-28",
+            "kind": "entry",
+            "intervals": [
+              {
+                "start": 840,
+                "end": 1230
+              }
+            ]
+          },
+          {
+            "from": "2026-12-29",
+            "to": "2026-12-29",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 420,
+                "end": 1260
+              }
+            ]
+          },
+          {
+            "from": "2026-12-29",
+            "to": "2026-12-29",
+            "kind": "entry",
+            "intervals": [
+              {
+                "start": 420,
+                "end": 1230
+              }
+            ]
+          },
+          {
+            "from": "2026-12-30",
+            "to": "2026-12-30",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 840,
+                "end": 1260
+              }
+            ]
+          },
+          {
+            "from": "2026-12-30",
+            "to": "2026-12-30",
+            "kind": "entry",
+            "intervals": [
+              {
+                "start": 840,
+                "end": 1230
+              }
+            ]
+          },
+          {
+            "from": "2026-12-31",
+            "to": "2026-12-31",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 420,
+                "end": 1020
+              }
+            ]
+          },
+          {
+            "from": "2026-12-31",
+            "to": "2026-12-31",
+            "kind": "entry",
+            "unconfirmed": true
+          },
+          {
+            "from": "2027-01-01",
+            "to": "2027-01-01",
+            "kind": "swim",
+            "intervals": []
+          },
+          {
+            "from": "2027-01-01",
+            "to": "2027-01-01",
+            "kind": "entry",
+            "intervals": []
+          },
+          {
+            "from": "2027-01-02",
+            "to": "2027-01-03",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 720,
+                "end": 1020
+              }
+            ]
+          },
+          {
+            "from": "2027-01-02",
+            "to": "2027-01-03",
+            "kind": "entry",
+            "intervals": [
+              {
+                "start": 720,
+                "end": 990
+              }
+            ]
+          },
+          {
+            "from": "2027-01-04",
+            "to": "2027-01-04",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 840,
+                "end": 1260
+              }
+            ]
+          },
+          {
+            "from": "2027-01-04",
+            "to": "2027-01-04",
+            "kind": "entry",
+            "intervals": [
+              {
+                "start": 840,
+                "end": 1230
+              }
+            ]
+          },
+          {
+            "from": "2027-01-05",
+            "to": "2027-01-05",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 420,
+                "end": 1020
+              }
+            ]
+          },
+          {
+            "from": "2027-01-05",
+            "to": "2027-01-05",
+            "kind": "entry",
+            "unconfirmed": true
+          },
+          {
+            "from": "2027-01-06",
+            "to": "2027-01-06",
+            "kind": "swim",
+            "intervals": []
+          },
+          {
+            "from": "2027-01-06",
+            "to": "2027-01-06",
+            "kind": "entry",
+            "intervals": []
+          },
+          {
+            "from": "2027-02-07",
+            "to": "2027-02-07",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 720,
+                "end": 1020
+              }
+            ]
+          },
+          {
+            "from": "2027-02-07",
+            "to": "2027-02-07",
+            "kind": "entry",
+            "intervals": [
+              {
+                "start": 720,
+                "end": 990
+              }
+            ]
+          },
+          {
+            "from": "2027-03-07",
+            "to": "2027-03-07",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 720,
+                "end": 1020
+              }
+            ]
+          },
+          {
+            "from": "2027-03-07",
+            "to": "2027-03-07",
+            "kind": "entry",
+            "intervals": [
+              {
+                "start": 720,
+                "end": 990
+              }
+            ]
+          },
+          {
+            "from": "2027-04-04",
+            "to": "2027-04-04",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 720,
+                "end": 1020
+              }
+            ]
+          },
+          {
+            "from": "2027-04-04",
+            "to": "2027-04-04",
+            "kind": "entry",
+            "intervals": [
+              {
+                "start": 720,
+                "end": 990
+              }
+            ]
+          },
+          {
+            "from": "2027-03-26",
+            "to": "2027-03-26",
+            "kind": "swim",
+            "unconfirmed": true
+          },
+          {
+            "from": "2027-03-26",
+            "to": "2027-03-26",
+            "kind": "entry",
+            "unconfirmed": true
+          },
+          {
+            "from": "2027-03-29",
+            "to": "2027-03-29",
+            "kind": "swim",
+            "unconfirmed": true
+          },
+          {
+            "from": "2027-03-29",
+            "to": "2027-03-29",
+            "kind": "entry",
+            "unconfirmed": true
+          }
+        ],
+        "notices": [],
+        "pools": [
+          {
+            "name": "Pääallas",
+            "length": 25,
+            "kind": "lap",
+            "temperature": 27,
+            "temperatureSource": {
+              "url": "https://api.lipas.fi/v1/sports-places/505796",
+              "checkedAt": "2026-12-07T17:43:22.149Z"
+            }
+          },
+          {
+            "name": "Allas 2",
+            "length": 8,
+            "temperature": 27,
+            "temperatureSource": {
+              "url": "https://api.lipas.fi/v1/sports-places/505796",
+              "checkedAt": "2026-12-07T17:43:22.149Z"
+            }
+          },
+          {
+            "name": "Allas 3",
+            "length": 7,
+            "temperature": 28,
+            "temperatureSource": {
+              "url": "https://api.lipas.fi/v1/sports-places/505796",
+              "checkedAt": "2026-12-07T17:43:22.149Z"
+            }
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://haapavesi.fi/uimahalli",
+              "checkedAt": "2026-12-12T02:50:27.000Z"
+            }
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": true,
+            "source": {
+              "url": "https://haapavesi.fi/sites/default/files/Hinnasto%202025%20A3.pdf",
+              "checkedAt": "2026-12-12"
+            },
+            "note": "Kuntosali + uinti kertamaksu; liikuntahallin kuntosali samassa kokonaisuudessa."
+          },
+          "classes": {
+            "available": true,
+            "source": {
+              "url": "https://haapavesi.fi/uimahalli",
+              "checkedAt": "2026-12-30T04:25:53.424Z"
+            },
+            "guidance": "Terapia-altaassa voit osallistua virtuaalivesijumppaan itsenäisesti."
+          },
+          "accessible": {
+            "available": true,
+            "source": {
+              "url": "https://haapavesi.fi/uimahalli",
+              "checkedAt": "2026-12-12T02:50:27.000Z"
+            }
+          },
+          "relaxArea": {
+            "available": true,
+            "source": {
+              "url": "https://haapavesi.fi/uimahalli",
+              "checkedAt": "2026-12-12T06:31:00.000Z"
+            }
+          },
+          "divingTower": {
+            "available": false,
+            "source": {
+              "url": "https://api.lipas.fi/v2/sports-sites/505796",
+              "checkedAt": "2026-12-30T04:55:44.351Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://haapavesi.fi/uimahalli",
+            "checkedAt": "2026-12-30T06:15:27.762Z"
+          },
+          "facts": {
+            "url": "https://api.lipas.fi/v1/sports-places/505796",
+            "checkedAt": "2026-12-07T17:43:22.149Z"
+          },
+          "contact": {
+            "url": "https://haapavesi.fi/uimahalli",
+            "checkedAt": "2026-12-30T04:25:53.424Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Tarkista aukiolo ja yleisövuorot kunnalta tai ylläpitäjältä.",
+            "Tiistain ja torstain aamu-uinti klo 7–8.30. Kassa-aikaa ei ole eritelty aamu-uinnille. Sunnuntaisin auki erikseen ilmoitettuina päivinä."
+          ],
+          "links": [
+            {
+              "title": "Aukiolo ja sisäänpääsy",
+              "url": "https://api.lipas.fi/v1/sports-places/505796"
+            },
+            {
+              "title": "LIPAS · Jyväskylän yliopisto",
+              "url": "https://api.lipas.fi/v1/sports-places/505796"
+            },
+            {
+              "title": "CC BY 4.0",
+              "url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            {
+              "title": "Uimahallin tiedot ja sunnuntaivuorot",
+              "url": "https://haapavesi.fi/uimahalli"
+            }
+          ]
+        },
+        "contact": {
+          "source": "https://haapavesi.fi/uimahalli",
+          "phone": "044-7591254",
+          "phoneSource": "https://api.lipas.fi/v1/sports-places/505796",
+          "email": "lakkuuni@haapavesi.fi",
+          "emailSource": "https://haapavesi.fi/uimahalli"
+        },
+        "admission": [
+          {
+            "title": "Uinnin kertaliput",
+            "prices": [
+              "Aikuiset 6,20 €",
+              "Lapset 5–15 vuotta, eläkeläiset, varusmiehet ja opiskelijat 4,10 €",
+              "Työttömät 4,10 €",
+              "Perhelippu (2+1–2 tai 1+3) 14,50 €",
+              "Kuntosali + uinti 7,30 € / alennusryhmät 5,20 €"
+            ],
+            "terms": [
+              "Hinnat päivitetty 1.1.2026.",
+              "Alle 5-vuotiaat maksutta vanhemman seurassa.",
+              "Uintiaika 2 tuntia; ylimenevästä ajasta peritään uusi uintimaksu."
+            ],
+            "url": "https://haapavesi.fi/sites/default/files/Hinnasto%202025%20A3.pdf",
+            "checkedAt": "2026-12-31T05:46:26.033Z"
+          }
+        ],
+        "photos": [
+          {
+            "url": "https://www.haapavesi.fi/sites/default/files/styles/crop_diaesitys/public/kuvapankki%202024/Vapaa-aika%20ja%20hyvinvointi/_MG_8657_Uinti_Seppo%20Aho.jpg?itok=IMvYR3KW",
+            "source": "https://www.haapavesi.fi/uimahalli",
+            "publisher": "Haapaveden kaupunki / Seppo Aho",
+            "caption": "Simbassäng",
+            "cover": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fi-isonkyron-uimahalli",
+    "name": "Uimahalli Pärske",
+    "municipality": "Isokyrö",
+    "municipalityCode": "152",
+    "operator": "Isokyrö",
+    "directory": "https://api.lipas.fi/v1/sports-place-types/3110",
+    "sections": [
+      {
+        "id": "fi-isonkyron-uimahalli",
+        "name": "Uimahalli Pärske",
+        "website": "https://isokyro.fi/hyvinvointi-ja-vapaa-aika/vapaa-aika/uimahalli-parske/",
+        "environment": "indoor",
+        "address": "Knaapilantie 8, 61500 ISOKYRÖ",
+        "location": [
+          62.9984171164904,
+          22.3195232314172
+        ],
+        "hours": [
+          {
+            "kind": "swim",
+            "label": "Yleisöuinti",
+            "source": {
+              "url": "https://isokyro.fi/hyvinvointi-ja-vapaa-aika/vapaa-aika/uimahalli-parske/aukioloajat-ja-maksut/",
+              "checkedAt": "2026-12-18T14:15:31.857Z"
+            },
+            "validFrom": "2026-12-11",
+            "validTo": "2027-01-31",
+            "week": [
+              [
+                {
+                  "start": 780,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 780,
+                  "end": 1050
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 510
+                },
+                {
+                  "start": 780,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 780,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 900,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 930
+                }
+              ],
+              []
+            ],
+            "notes": []
+          },
+          {
+            "kind": "entry",
+            "label": "Lipunmyynti",
+            "source": {
+              "url": "https://isokyro.fi/hyvinvointi-ja-vapaa-aika/vapaa-aika/uimahalli-parske/aukioloajat-ja-maksut/",
+              "checkedAt": "2026-12-18T14:15:31.857Z"
+            },
+            "validFrom": "2026-12-11",
+            "validTo": "2027-01-31",
+            "week": [
+              [
+                {
+                  "start": 780,
+                  "end": 1170
+                }
+              ],
+              [
+                {
+                  "start": 780,
+                  "end": 1050
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 480
+                },
+                {
+                  "start": 780,
+                  "end": 1170
+                }
+              ],
+              [
+                {
+                  "start": 780,
+                  "end": 1170
+                }
+              ],
+              [
+                {
+                  "start": 900,
+                  "end": 1170
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 900
+                }
+              ],
+              []
+            ],
+            "notes": []
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "from": "2026-12-23",
+            "to": "2026-12-23",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 720,
+                "end": 930
+              }
+            ]
+          },
+          {
+            "from": "2026-12-23",
+            "to": "2026-12-23",
+            "kind": "entry",
+            "intervals": [
+              {
+                "start": 720,
+                "end": 900
+              }
+            ]
+          },
+          {
+            "from": "2026-12-24",
+            "to": "2027-01-03",
+            "kind": "swim",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-24",
+            "to": "2027-01-03",
+            "kind": "entry",
+            "intervals": []
+          },
+          {
+            "from": "2027-01-05",
+            "to": "2027-01-05",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 780,
+                "end": 1050
+              }
+            ]
+          },
+          {
+            "from": "2027-01-05",
+            "to": "2027-01-05",
+            "kind": "entry",
+            "intervals": [
+              {
+                "start": 780,
+                "end": 1050
+              }
+            ]
+          },
+          {
+            "from": "2027-01-06",
+            "to": "2027-01-06",
+            "kind": "swim",
+            "intervals": []
+          },
+          {
+            "from": "2027-01-06",
+            "to": "2027-01-06",
+            "kind": "entry",
+            "intervals": []
+          }
+        ],
+        "notices": [],
+        "pools": [
+          {
+            "name": "Pääallas",
+            "length": 17,
+            "temperature": 27,
+            "temperatureSource": {
+              "url": "https://api.lipas.fi/v1/sports-places/505824",
+              "checkedAt": "2026-12-07T17:43:22.149Z"
+            }
+          },
+          {
+            "name": "Allas 2",
+            "length": 10,
+            "temperature": 30,
+            "temperatureSource": {
+              "url": "https://api.lipas.fi/v1/sports-places/505824",
+              "checkedAt": "2026-12-07T17:43:22.149Z"
+            }
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://isokyro.fi/hyvinvointi-ja-vapaa-aika/vapaa-aika/uimahalli-parske/jarjestyssaannot/",
+              "checkedAt": "2026-12-30T12:45:47.215Z"
+            },
+            "note": "Saunassa ei käytetä uima-asua. Ota mukaan laudeliina.",
+            "guidance": "Saunassa ei käytetä uima-asua. Ota mukaan laudeliina."
+          },
+          "hotTub": {
+            "available": true,
+            "source": {
+              "url": "https://isokyro.fi/tiedostopankki/3611/Isokyro_matkailuesite_240x190_web.pdf#page=7",
+              "checkedAt": "2026-12-08T05:23:01.414Z"
+            }
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": true,
+            "source": {
+              "url": "https://isokyro.fi/hyvinvointi-ja-vapaa-aika/vapaa-aika/uimahalli-parske/",
+              "checkedAt": "2026-12-30T04:23:59.585Z"
+            },
+            "guidance": "Uimahallissa voi osallistua virtuaalivesijumppaan."
+          },
+          "accessible": {
+            "available": true,
+            "source": {
+              "url": "https://isokyro.fi/hyvinvointi-ja-vapaa-aika/vapaa-aika/uimahalli-parske/",
+              "checkedAt": "2026-12-12T05:41:00.000Z"
+            }
+          },
+          "babysim": {
+            "available": true,
+            "source": {
+              "url": "https://isokyro.fi/hyvinvointi-ja-vapaa-aika/vapaa-aika/uimahalli-parske/vauvauinti/",
+              "checkedAt": "2026-12-12T05:41:00.000Z"
+            }
+          },
+          "relaxArea": {
+            "available": true,
+            "source": {
+              "url": "https://isokyro.fi/hyvinvointi-ja-vapaa-aika/vapaa-aika/uimahalli-parske/",
+              "checkedAt": "2026-12-12T12:36:00.000Z"
+            },
+            "note": "Kylmäallas 8 °C, hierontapisteet ja poreallas."
+          },
+          "cafe": {
+            "available": true,
+            "source": {
+              "url": "https://api.lipas.fi/v2/sports-sites/505824",
+              "checkedAt": "2026-12-30T07:44:44.393Z"
+            }
+          },
+          "divingTower": {
+            "available": false,
+            "source": {
+              "url": "https://api.lipas.fi/v2/sports-sites/505824",
+              "checkedAt": "2026-12-30T07:44:44.393Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://isokyro.fi/hyvinvointi-ja-vapaa-aika/vapaa-aika/uimahalli-parske/aukioloajat-ja-maksut/",
+            "checkedAt": "2026-12-18T14:15:31.857Z"
+          },
+          "facts": {
+            "url": "https://isokyro.fi/hyvinvointi-ja-vapaa-aika/vapaa-aika/uimahalli-parske/",
+            "checkedAt": "2026-12-08T05:23:01.414Z"
+          },
+          "hoursSupplement": {
+            "url": "https://isokyro.fi/hyvinvointi-ja-vapaa-aika/vapaa-aika/uimahalli-parske/ajankohtaista/",
+            "checkedAt": "2026-12-18T14:15:31.857Z"
+          }
+        },
+        "visit": {
+          "links": [
+            {
+              "title": "Aukioloajat ja maksut",
+              "url": "https://isokyro.fi/hyvinvointi-ja-vapaa-aika/vapaa-aika/uimahalli-parske/aukioloajat-ja-maksut/"
+            },
+            {
+              "title": "Yleisövuorot ja ryhmävaraukset",
+              "url": "https://isokyro.fi/hyvinvointi-ja-vapaa-aika/vapaa-aika/uimahalli-parske/varauskalenteri/"
+            },
+            {
+              "title": "LIPAS · Jyväskylän yliopisto",
+              "url": "https://api.lipas.fi/v1/sports-places/505824"
+            },
+            {
+              "title": "CC BY 4.0",
+              "url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            {
+              "title": "Allasosaston palvelut",
+              "url": "https://isokyro.fi/tiedostopankki/3611/Isokyro_matkailuesite_240x190_web.pdf#page=7"
+            }
+          ],
+          "notes": [
+            "Ryhmävaraukset voivat siirtää yleisövuoron alkamisen klo 15:een. Tarkista vuoro varauskalenterista."
+          ]
+        },
+        "contact": {
+          "phone": "050 314 2353",
+          "phoneSource": "https://isokyro.fi/asuminen-rakentaminen-ja-ymparisto/maahanmuuttajien-palvelut/",
+          "email": "uimahalli.parske@isokyro.fi",
+          "emailSource": "https://isokyro.fi/hyvinvointi-ja-vapaa-aika/vapaa-aika/uimahalli-parske/varauskalenteri/"
+        },
+        "admission": [
+          {
+            "title": "Uimahallimaksut 1.3.2022 alkaen",
+            "prices": [
+              "Aikuiset 6,00 €",
+              "Lapset, koululaiset 6–15 v. 3,00 €",
+              "Opiskelijat, eläkeläiset, varusmiehet, invalidit, työttömät 3,50 €",
+              "Perhelippu (vanhemmat ja 6–15-v. lapset) 13,00 €",
+              "Alle 6-vuotiaat maksutta maksavan aikuisen seurassa",
+              "Sarjaliput 10 kpl: aikuiset 50,00 €, lapset/koululaiset 20,00 €, opiskelijat yms. 25,00 €"
+            ],
+            "terms": [
+              "Sotaveteraanit maksutta.",
+              "Avustaja pääsee ilmaiseksi henkilön tarvitessa avustajan.",
+              "Vauvauinti kerta 4,00 € + vanhempien uintimaksu."
+            ],
+            "url": "https://isokyro.fi/tiedostopankki/3902/UIMAHALLIMAKSUT-1.3.2022-alkaen.pdf?mod=2025-10-30T14:15:23",
+            "checkedAt": "2026-12-31T04:45:22.519Z"
+          }
+        ],
+        "photos": [
+          {
+            "url": "https://img.img-cdn.yle.fi/crop_fill,w_1200,h_628/f_auto/13-3-8713001",
+            "source": "https://yle.fi/a/3-8712907",
+            "publisher": "Mirva Ekman / Yle",
+            "caption": "Simbassängen i Uimahalli Pärske i Isokyrö (arkivbild 2016)",
+            "cover": true
+          }
+        ]
+      }
+    ]
+  }
+]

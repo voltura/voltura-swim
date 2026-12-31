@@ -3,6 +3,7 @@ import { oygardenJanuaryRoute } from "./norwegian-oygarden-january.mjs";
 import { kippermoenCurrentRoute } from "./norwegian-kippermoen-current.mjs";
 import { meloyCurrentRoute } from "./norwegian-meloy-current.mjs";
 import { austrattCurrentRoute } from "./norwegian-austratt-current.mjs";
+import { danishFinalLocalRoute } from "./danish-final-local-renewals.mjs";
 import { danishSpecialJanuaryRoute } from "./danish-special-january-renewals.mjs";
 import { danishJanuaryRenewalRoute } from "./danish-january-renewals.mjs";
 import { danishJanuaryRoute } from "./danish-january-pool-hours.mjs";
@@ -62,6 +63,8 @@ import { publicJanuaryRoute } from "./fi-public-additions.mjs";
 import { vesihiisiRoute } from "./rovaniemi-vesihiisi-pool-hours.mjs";
 import { p1YearEndRoute } from "./fi-p1-yearend-renewals.mjs";
 import { p1JanuaryMunicipalRoute } from "./fi-p1-municipal-january.mjs";
+import { pieksamakiSpringRoute } from "./fi-pieksamaki-spring-hours.mjs";
+import { winterPostersCurrentRoute } from "./fi-winter-posters-current.mjs";
 import { finnishSaunaRoute } from "./fi-winter-sauna-renewals.mjs";
 import { savoyId, savoyPoolUrl, savoyStatusUrl } from "./aland-savoy-status.mjs";
 
@@ -116,12 +119,12 @@ export function nordicRoute(market, facility, now, frederiksbergInScope) {
   const iceland = market === "is" ? icelandPools.find(entry => entry.id === facility.id) : undefined;
   if (iceland?.destination && !iceland.destination(facility,section)) return;
   const danish = market === "dk"
-    ? danishSpecialJanuaryRoute(facility, now) ?? danishJanuaryRenewalRoute(facility, now) ?? danishJanuaryRoute(facility, now) ?? danishCurrentWinterRoute(facility, now) ?? maglegaardSchoolRoute(facility, now) ?? slagelseHolidayRoute(facility, now) ?? boseiPublicHoursRoute(facility, now) ?? videbaekClosureRoute(facility, now) ?? odsherredYearEndRoute(facility, now) ?? danishDetailedRoute(facility, now) ?? brammingRoute(facility, now) ?? tommerupRoute(facility, now) ?? vordingborgRoute(facility, now) ?? moenaRoute(facility, now) ?? munkeboHolidayRoute(facility, now) ?? billundRoute(facility, now) ?? kildeskovRoute(jetsmarkRoute(danishPools.find(entry => entry.id === facility.id), now), now)
+    ? danishFinalLocalRoute(facility, now) ?? danishSpecialJanuaryRoute(facility, now) ?? danishJanuaryRenewalRoute(facility, now) ?? danishJanuaryRoute(facility, now) ?? danishCurrentWinterRoute(facility, now) ?? maglegaardSchoolRoute(facility, now) ?? slagelseHolidayRoute(facility, now) ?? boseiPublicHoursRoute(facility, now) ?? videbaekClosureRoute(facility, now) ?? odsherredYearEndRoute(facility, now) ?? danishDetailedRoute(facility, now) ?? brammingRoute(facility, now) ?? tommerupRoute(facility, now) ?? vordingborgRoute(facility, now) ?? moenaRoute(facility, now) ?? munkeboHolidayRoute(facility, now) ?? billundRoute(facility, now) ?? kildeskovRoute(jetsmarkRoute(danishPools.find(entry => entry.id === facility.id), now), now)
     : undefined;
   if (danish?.matches && !danish.matches(facility, section)) return { filtersOnly: true };
   const finnishPool = market === "fi" ? finnishPools.find(entry => entry.id === facility.id &&
     (!entry.reviewedFrom || new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Helsinki" }).format(now) >= entry.reviewedFrom)) : undefined;
-  const localEdition = publicJanuaryRoute(vesihiisiRoute(finnishPool, now), now);
+  const localEdition = winterPostersCurrentRoute(pieksamakiSpringRoute(publicJanuaryRoute(vesihiisiRoute(finnishPool, now), now), now), now);
   const finnish = localEdition
     ? p1JanuaryMunicipalRoute(p1YearEndRoute(finnishSaunaRoute(finnishYearEndRoute(localEdition, now), now), now), now)
     : undefined;

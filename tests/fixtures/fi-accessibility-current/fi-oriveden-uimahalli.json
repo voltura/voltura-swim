@@ -1,0 +1,28 @@
+{
+  "id": "fi-oriveden-uimahalli",
+  "url": "https://vammaiskortti.fi/Vammaiskorttikohteet/oriveden-uimahalli/",
+  "checkedAt": "2026-12-31T06:04:39.139Z",
+  "digest": "c7126853e815cb09627e9ad3940b64c28caea73e3a8fd72a81ced9dcdbc2e1e5",
+  "title": "Oriveden Uimahalli – Vammaiskortti",
+  "headings": [],
+  "evidence": "Oriveden Uimahalli Orivesi Esteetön pysäköintimahdollisuus Esteetön sisäänpääsy ja kulku tilasta toiseen Esteetön wc",
+  "facility": {
+    "id": "fi-oriveden-uimahalli",
+    "name": "Oriveden uimahalli",
+    "operator": "Orivesi",
+    "municipalityCode": "562",
+    "sections": [
+      {
+        "id": "fi-oriveden-uimahalli",
+        "name": "Oriveden uimahalli",
+        "website": "https://orivesi.fi/asukkaalle/liikunta/uimahalli/",
+        "environment": "indoor",
+        "amenities": {
+          "accessible": {
+            "available": null
+          }
+        }
+      }
+    ]
+  }
+}

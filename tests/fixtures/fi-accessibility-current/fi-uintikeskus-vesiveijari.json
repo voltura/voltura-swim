@@ -1,0 +1,28 @@
+{
+  "id": "fi-uintikeskus-vesiveijari",
+  "url": "https://vammaiskortti.fi/Vammaiskorttikohteet/uintikeskus-vesiveijari-badcentret-vesiveijari/",
+  "checkedAt": "2026-12-31T06:04:39.139Z",
+  "digest": "c918c72d395d57ae25ae3d1de68421c2eec929269ccc50f7e1f87648d14a7c18",
+  "title": "Uintikeskus VesiVeijari / Badcentret VesiVeijari – Vammaiskortti",
+  "headings": [],
+  "evidence": "Uintikeskus VesiVeijari / Badcentret VesiVeijari Kokkola Esteetön sisäänpääsy ja kulku tilasta toiseen Esteetön wc",
+  "facility": {
+    "id": "fi-uintikeskus-vesiveijari",
+    "name": "Uintikeskus VesiVeijari",
+    "operator": "Kokkola",
+    "municipalityCode": "272",
+    "sections": [
+      {
+        "id": "fi-uintikeskus-vesiveijari",
+        "name": "Uintikeskus VesiVeijari",
+        "website": "https://www.kokkola.fi/vapaa-aika/liikunta/uintikeskus-vesiveijari/",
+        "environment": "indoor",
+        "amenities": {
+          "accessible": {
+            "available": null
+          }
+        }
+      }
+    ]
+  }
+}

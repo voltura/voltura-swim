@@ -1137,11 +1137,21 @@ test("Jakomäki spring classes require a dated swim lesson at this venue and ign
 
 
 test("Finnish municipal sites use verified HTML headers only on their four documented server errors", async () => {
-  const sources = ["fi-riihimaen-maauimala", "fi-riihimaen-uimahalli", "fi-valkeakosken-uimahalli"].flatMap(id => {
+  const allSources = ["fi-riihimaen-maauimala", "fi-riihimaen-uimahalli", "fi-valkeakosken-uimahalli"].flatMap(id => {
     const f = fi.facilities.find(candidate => candidate.id === id);
     return [finnishPoolFilterSource("fi", f, f.sections[0]), ...finnishPoolFilterSources("fi", f, f.sections[0])];
   });
+  const expected = new Set([
+    "https://www.riihimaki.fi/ela-ja-voi-hyvin/liikunta/ulkoliikuntapaikat/maauimala/",
+    "https://www.riihimaki.fi/ela-ja-voi-hyvin/liikunta/sisaliikuntapaikat/uimahalli/",
+    "https://www.riihimaki.fi/asukaslehti/10-saunaa-ja-yhdeksan-muuta-faktaa-riihimaen-uimahallista/",
+    "https://www.valkeakoski.fi/kulttuuri-ja-liikunta/liikunta/liikuntapaikat/uimahalli/",
+  ]);
+  const sources = allSources.filter(({url}) => expected.has(url));
+  const other = allSources.filter(({url}) => !expected.has(url));
   assert.equal(sources.length, 4);
+  assert.deepEqual(new Set(sources.map(({url}) => url)), expected);
+  assert.deepEqual(other.map(({url}) => url),["https://vammaiskortti.fi/Vammaiskorttikohteet/valkeakosken-uimahalli/"]);
   const read = async (url, statuses, final = url, type = "text/html") => {
     const calls = [];
     try {
@@ -1165,6 +1175,10 @@ test("Finnish municipal sites use verified HTML headers only on their four docum
     await assert.rejects(read(url, [500, 500]));
     await assert.rejects(read(url, [500, 200], url + "?alt"));
     await assert.rejects(read(url, [500, 200], url, "application/json"));
+  }
+  for (const {url} of other) {
+    assert.equal(await read(url,[200]),"<title>Uimahalli</title>");
+    await assert.rejects(read(url,[500]));
   }
   const { finnishBrowserFallback } = await import("../scripts/fi-browser-source.mjs");
   const url = "https://www.turku.fi/en/impivaara-swimming-centre/pools-water-games-and-diving-times-impivaara";

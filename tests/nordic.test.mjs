@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import test from "node:test";
-import { kaiHoursUrl, kaiPoolId, kaiStatusUrl, parseCopenhagenPool } from "../scripts/copenhagen-pool.mjs";
+import { kaiHoursUrl, kaiPoolId, kaiStatusUrl, parseCopenhagenPool, parseOebroSpa, oebroSpaUrl } from "../scripts/copenhagen-pool.mjs";
 import { parseGodby } from "../scripts/godby-pool.mjs";
 import { availability, hoursFor } from "../src/availability.ts";
 import { validateMarketCatalogue } from "../scripts/market-catalogue.mjs";
@@ -91,6 +91,29 @@ test("Copenhagen refresh verifies the separate Øbro spa booking timetable", asy
   assert.deepEqual(kurbad.sources.booking, { url: spaUrl, checkedAt: now.toISOString() });
   assert.equal(publicSwim.sources.poolMeasurements.checkedAt, now.toISOString());
   assert.equal(hoursFor(kurbad, kurbad.hours[0], "2026-12-25"), null);
+});
+
+test("Øbro Kurbad accepts its exact Danish canonical while keeping holiday booking unconfirmed", () => {
+  const canonical = "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/oebro-hallen/kurbad";
+  const weekdayNames = ["Man-dag", "Tirs-dag", "Ons-dag", "Tors -dag", "Fre-dag", "Lør-dag", "Søn-dag"];
+  const daytime = ["12:00-14:00", "14:20-16:20", "16:40-18:40", "19:00-21:00"];
+  const morning = ["7:10-9:10", "9:45-11:45"];
+  const weekend = ["9:10-11:10", "11:30-13:30", "13:45-15:45"];
+  const slots = [daytime, [...morning, ...daytime], [morning[1], ...daytime], daytime,
+    [...morning, ...daytime], weekend, weekend];
+  const html = '<head><title>Kurbad | SvømKBH</title><link rel="canonical" href="' + canonical + '"></head><main><h1>Kurbad</h1>' +
+    '<p>Øbro-Hallens Kurbad Gunnar Nu Hansens Plads 3 • 2100 København Ø</p><p>Minimumsalder 15 år.</p>' +
+    '<p>Book og betal for et aktuelt timeslot.</p><a href="https://computicket.dk/kbhswc/booking">booking</a><table>' +
+    weekdayNames.map((day, i) => '<tr><th>' + day + '</th>' + Array.from({length:6}, (_, j) => '<td>' + (slots[i][j] ?? "") + '</td>').join("") + '</tr>').join("") + '</table></main>';
+  const source = {url:oebroSpaUrl,checkedAt:"2026-12-31T05:55:00Z"};
+  const parsed = parseOebroSpa(html, source);
+  assert.equal(parsed.reservationOnly, true);
+  assert.deepEqual(parsed.hours[0].week.map(row => row.length), [4,6,5,4,6,3,3]);
+  assert.equal(parsed.hours[0].week[1][0].publicBookable, true);
+  assert.equal(hoursFor({ exceptions:parsed.exceptions, holidays:[] }, parsed.hours[0], "2026-12-31", "dk"), null);
+  assert.throws(() => parseOebroSpa(html.replace("/kurbad", "/other-spa"), source), /slot timetable/u);
+  assert.throws(() => parseOebroSpa(html.replace("Gunnar Nu Hansens Plads 3", "Wrong street"), source), /slot timetable/u);
+  assert.throws(() => parseOebroSpa(html.replace("<table>", "<table hidden>"), source), /slot timetable/u);
 });
 
 test("Nordic refresh publishes newer reviewed hours without replacing a newer live timetable", async () => {

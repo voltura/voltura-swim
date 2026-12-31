@@ -1,0 +1,51 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync as read } from "node:fs";
+import { winterPostersCurrentRoute } from "../scripts/fi-winter-posters-current.mjs";
+import { finnishPools } from "../scripts/finnish-pool-hours-registry.mjs";
+import { hoursFor } from "../src/availability.ts";
+import { isCatalogue } from "../src/catalogue-schema.mjs";
+import facilities from "./fixtures/fi-winter-posters-current-2026-12-31/facilities.json" with {type:"json"};
+const now=new Date("2026-12-31T05:55:00Z");
+const get=id=>structuredClone(facilities.find(f=>f.id===id));
+const html=name=>read(new URL("./fixtures/fi-winter-posters-current-2026-12-31/"+name+".html",import.meta.url),"utf8");
+const windows=(s,date,i=0)=>hoursFor(s,s.hours[i],date,"fi")?.map(({start,end})=>[start,end]);
+function verify(route,f,content,proof){
+  const source={url:route.url,checkedAt:now.toISOString()},s=f.sections[0];
+  assert.ok(route.matches(f,s));
+  const result=route.parse(content,source,f.id,proof);
+  assert.ok(route.ownsPrevious(s,result,now));
+  const bad=structuredClone(s);
+  bad.exceptions.push({from:"2027-01-03",to:"2027-01-03",kind:"swim",intervals:[{start:720,end:800}]});
+  assert.equal(route.ownsPrevious(bad,result,now),false);
+  Object.assign(s,{hours:result.hours,exceptions:result.exceptions,sources:{...s.sources,hours:source,hoursSupplement:result.hoursSupplement}});
+  assert.equal(isCatalogue({version:1,generatedAt:source.checkedAt,directories:[],facilities:[f]}),true);
+  assert.ok(route.ownsPrevious(s,route.parse(content,source,f.id,proof),now));
+  assert.ok(s.exceptions.every(e=>e.from>="2026-12-31"));
+  return s;
+}
+test("Pärske keeps the two current exact linked posters without republishing conflicting elapsed sauna hours",()=>{
+  const f=get("fi-isonkyron-uimahalli"),route=winterPostersCurrentRoute(finnishPools.find(x=>x.id===f.id),now),content=html("parske");
+  const proof={news:html("parske-news"),hashes:["8b2f0de6b0d0a5e528b7c7f14c3c0ab43b017d97adcc770df3065353440de5c8","fc8d5b7a3af073e89a2ad325d003a2a69ccc3b1801c4dc3329e2c4da077e4aa6"]};
+  const s=verify(route,f,content,proof);
+  for(const d of ["2026-12-31","2027-01-01","2027-01-03","2027-01-06"])assert.deepEqual(windows(s,d),[]);
+  assert.deepEqual(windows(s,"2027-01-05"),[[780,1050]]);
+  assert.deepEqual(windows(s,"2027-01-05",1),[[780,1050]]);
+  assert.throws(()=>route.parse(content,{url:route.url,checkedAt:now.toISOString()},f.id,{...proof,hashes:proof.hashes.slice(1)}),/poster bytes/);
+  assert.throws(()=>route.parse(content,{url:route.url,checkedAt:now.toISOString()},f.id,{...proof,news:proof.news.replace("joulusauna-2026_13856.jpg","new.jpg")}),/linked operating/);
+});
+test("Haapavesi retains the current holiday/Sunday proof while dropping detached past maintenance and candle events",()=>{
+  const f=get("fi-haapaveden-uimahalli"),route=winterPostersCurrentRoute(finnishPools.find(x=>x.id===f.id),now),content=html("haapavesi");
+  const proof={hashes:["8ea77f2f809c3ee02c7500d34e88070a456537dac191534e6bf65576c2a1f30b","8d33bdad392a533966cd05118c464ea5a2dcbb9d0790a1c9cc2d6cfe3f6ef667"]};
+  const s=verify(route,f,content,proof);
+  assert.deepEqual(windows(s,"2026-12-31"),[[420,1020]]);
+  assert.equal(windows(s,"2026-12-31",1),undefined);
+  assert.deepEqual(windows(s,"2027-01-01"),[]);
+  assert.deepEqual(windows(s,"2027-01-03"),[[720,1020]]);
+  assert.deepEqual(windows(s,"2027-01-06"),[]);
+  assert.deepEqual(windows(s,"2027-02-07"),[[720,1020]]);
+  assert.deepEqual(windows(s,"2027-04-04"),[[720,1020]]);
+  assert.equal(windows(s,"2027-03-26"),undefined);
+  assert.throws(()=>route.parse(content,{url:route.url,checkedAt:now.toISOString()},f.id,{...proof,hashes:[proof.hashes[0],"bad"]}),/poster bytes/);
+  assert.throws(()=>route.parse(content.replace("<img","<img hidden"),{url:route.url,checkedAt:now.toISOString()},f.id,proof),/linked operating/);
+});

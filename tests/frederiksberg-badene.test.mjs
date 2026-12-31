@@ -114,3 +114,24 @@ test("Frederiksberg Badene keeps last-good data after required page failure and 
   } }), before);
   assert.deepEqual(fetches, [babyUrl, cafeUrl, divingUrl]);
 });
+
+test("Frederiksberg's updated changing-room labels renew the exact unchanged Christmas programme", async () => {
+  const current = new Date("2026-12-31T05:55:00Z");
+  const revised = holiday
+    .replace("<li>Omklædninger 8.45-14.20</li>", "<li>Almindelig omklædning: 8.45-14.20</li><li>Luksusomklædning: 8.45-14.20</li>")
+    .replace("Almindelig omklædning 7.45-18.25", "Almindelig omklædning: 7.45-18.25")
+    .replace("Luksusomklædning 8.30-18.25", "Luksusomklædning: 8.30-18.25");
+  const original = await run(await seed());
+  const update = await run(original, { now: current, fetchImpl: async url =>
+    feed(url === frederiksbergHoursUrl ? normal : revised) });
+  const [pool, spa] = get(update, "frederiksberg").sections;
+  assert.equal(pool.sources.hours.checkedAt, current.toISOString());
+  assert.equal(spa.sources.hours.checkedAt, current.toISOString());
+  assert.deepEqual(window(pool, 0, "2026-12-31"), []);
+  assert.equal(window(spa, 0, "2026-12-31"), null);
+  assert.deepEqual(spa.exceptions.find(d => d.from === "2026-12-31").intervals.map(({ start, end }) => [start, end]), [[600, 830]]);
+  assert.deepEqual(window(spa, 0, "2027-01-01"), []);
+  const changed = await run(update, { now: new Date("2026-12-31T06:25:00Z"), fetchImpl: async url =>
+    feed(url === frederiksbergHoursUrl ? normal : revised.replace("25 meter-hal: 9-14", "25 meter-hal: 9-13")) });
+  assert.deepEqual(get(changed, "frederiksberg"), get(update, "frederiksberg"));
+});

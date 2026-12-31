@@ -1,0 +1,354 @@
+{
+  "id": "fi-someron-uimahalli-loiske",
+  "name": "Someron uimahalli Loiske",
+  "municipality": "Somero",
+  "municipalityCode": "761",
+  "operator": "Somero",
+  "directory": "https://api.lipas.fi/v1/sports-place-types/3110",
+  "sections": [
+    {
+      "id": "fi-someron-uimahalli-loiske",
+      "name": "Someron uimahalli Loiske",
+      "website": "https://www.somero.fi/vapaa-aika-ja-matkailu/someron-uimahalli-loiske/",
+      "environment": "indoor",
+      "address": "Kiiruuntie 6, 31400 Somero",
+      "location": [
+        60.629689736745746,
+        23.51056601867107
+      ],
+      "hours": [
+        {
+          "label": "Yleisöuinti",
+          "kind": "swim",
+          "week": [
+            [
+              {
+                "start": 720,
+                "end": 1230
+              }
+            ],
+            [
+              {
+                "start": 360,
+                "end": 1230
+              }
+            ],
+            [
+              {
+                "start": 360,
+                "end": 1230
+              }
+            ],
+            [
+              {
+                "start": 540,
+                "end": 1230
+              }
+            ],
+            [
+              {
+                "start": 360,
+                "end": 1230
+              }
+            ],
+            [
+              {
+                "start": 720,
+                "end": 1050
+              }
+            ],
+            [
+              {
+                "start": 720,
+                "end": 1050
+              }
+            ]
+          ],
+          "validFrom": "2026-12-08",
+          "validTo": "2027-01-31",
+          "source": {
+            "url": "https://somero.fi/vapaa-aika-ja-matkailu/someron-uimahalli-loiske/aukioloajat/",
+            "checkedAt": "2026-12-17T10:15:21.102Z"
+          },
+          "notes": []
+        }
+      ],
+      "holidays": [],
+      "exceptions": [
+        {
+          "from": "2026-12-12",
+          "to": "2026-12-12",
+          "kind": "swim",
+          "intervals": []
+        },
+        {
+          "from": "2026-12-23",
+          "to": "2026-12-23",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 360,
+              "end": 930
+            }
+          ]
+        },
+        {
+          "from": "2026-12-24",
+          "to": "2026-12-24",
+          "kind": "swim",
+          "intervals": []
+        },
+        {
+          "from": "2026-12-25",
+          "to": "2026-12-25",
+          "kind": "swim",
+          "intervals": []
+        },
+        {
+          "from": "2026-12-26",
+          "to": "2026-12-26",
+          "kind": "swim",
+          "intervals": []
+        },
+        {
+          "from": "2026-12-31",
+          "to": "2026-12-31",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 540,
+              "end": 930
+            }
+          ]
+        },
+        {
+          "from": "2027-01-01",
+          "to": "2027-01-01",
+          "kind": "swim",
+          "intervals": []
+        },
+        {
+          "from": "2027-01-06",
+          "to": "2027-01-06",
+          "kind": "swim",
+          "intervals": []
+        },
+        {
+          "from": "2026-12-12",
+          "to": "2026-12-12",
+          "kind": "entry",
+          "intervals": []
+        },
+        {
+          "from": "2026-12-23",
+          "to": "2026-12-23",
+          "kind": "entry",
+          "unconfirmed": true
+        },
+        {
+          "from": "2026-12-24",
+          "to": "2026-12-24",
+          "kind": "entry",
+          "intervals": []
+        },
+        {
+          "from": "2026-12-25",
+          "to": "2026-12-25",
+          "kind": "entry",
+          "intervals": []
+        },
+        {
+          "from": "2026-12-26",
+          "to": "2026-12-26",
+          "kind": "entry",
+          "intervals": []
+        },
+        {
+          "from": "2026-12-31",
+          "to": "2026-12-31",
+          "kind": "entry",
+          "unconfirmed": true
+        },
+        {
+          "from": "2027-01-01",
+          "to": "2027-01-01",
+          "kind": "entry",
+          "intervals": []
+        },
+        {
+          "from": "2027-01-06",
+          "to": "2027-01-06",
+          "kind": "entry",
+          "intervals": []
+        }
+      ],
+      "notices": [],
+      "pools": [
+        {
+          "name": "Pääallas",
+          "length": 25,
+          "kind": "lap",
+          "temperature": 27,
+          "temperatureSource": {
+            "url": "https://api.lipas.fi/v1/sports-places/510581",
+            "checkedAt": "2026-12-07T17:43:22.149Z"
+          }
+        },
+        {
+          "name": "Allas 2",
+          "length": 9.8,
+          "temperature": 30,
+          "temperatureSource": {
+            "url": "https://api.lipas.fi/v1/sports-places/510581",
+            "checkedAt": "2026-12-07T17:43:22.149Z"
+          }
+        },
+        {
+          "name": "Allas 3",
+          "length": 9,
+          "temperature": 29,
+          "temperatureSource": {
+            "url": "https://api.lipas.fi/v1/sports-places/510581",
+            "checkedAt": "2026-12-07T17:43:22.149Z"
+          }
+        }
+      ],
+      "amenities": {
+        "sauna": {
+          "available": true,
+          "source": {
+            "url": "https://www.somero.fi/vapaa-aika-ja-matkailu/someron-uimahalli-loiske/allastilat-ja-virtuaalivesijumppa/",
+            "checkedAt": "2026-12-12T06:42:00Z"
+          }
+        },
+        "hotTub": {
+          "available": null
+        },
+        "gym": {
+          "available": true,
+          "source": {
+            "url": "https://www.somero.fi/vapaa-aika-ja-matkailu/someron-uimahalli-loiske/",
+            "checkedAt": "2026-12-12T06:42:00Z"
+          }
+        },
+        "classes": {
+          "available": true,
+          "source": {
+            "url": "https://www.somero.fi/vapaa-aika-ja-matkailu/someron-uimahalli-loiske/allastilat-ja-virtuaalivesijumppa/",
+            "checkedAt": "2026-12-30T04:24:34.920Z"
+          },
+          "guidance": "Voit seurata vesijumppaa näytöltä sekä terapia-altaassa että isossa altaassa."
+        },
+        "cafe": {
+          "available": true,
+          "source": {
+            "url": "https://www.somero.fi/vapaa-aika-ja-matkailu/someron-uimahalli-loiske/",
+            "checkedAt": "2026-12-12T06:42:00Z"
+          }
+        },
+        "relaxArea": {
+          "available": true,
+          "source": {
+            "url": "https://www.somero.fi/vapaa-aika-ja-matkailu/someron-uimahalli-loiske/allastilat-ja-virtuaalivesijumppa/",
+            "checkedAt": "2026-12-12T06:42:00Z"
+          }
+        },
+        "babysim": {
+          "available": true,
+          "source": {
+            "url": "https://www.somero.fi/vapaa-aika-ja-matkailu/someron-uimahalli-loiske/vauva-ja-perheuinti/",
+            "checkedAt": "2026-12-12T06:42:00Z"
+          }
+        }
+      },
+      "schedules": [],
+      "booking": [],
+      "sources": {
+        "hours": {
+          "url": "https://somero.fi/vapaa-aika-ja-matkailu/someron-uimahalli-loiske/aukioloajat/",
+          "checkedAt": "2026-12-17T10:15:21.102Z"
+        },
+        "facts": {
+          "url": "https://api.lipas.fi/v1/sports-places/510581",
+          "checkedAt": "2026-12-07T17:43:22.149Z"
+        },
+        "visit": {
+          "url": "https://www.somero.fi/vapaa-aika-ja-matkailu/someron-uimahalli-loiske/allastilat-ja-virtuaalivesijumppa/",
+          "checkedAt": "2026-12-30T04:24:34.920Z"
+        }
+      },
+      "visit": {
+        "notes": [
+          "Altaan vieressä olevasta kaapista saa lainata vesijuoksuvyön maksutta."
+        ],
+        "links": [
+          {
+            "title": "Aukiolo ja sisäänpääsy",
+            "url": "https://www.somero.fi/vapaa-aika-ja-matkailu/someron-uimahalli-loiske/"
+          },
+          {
+            "title": "LIPAS · Jyväskylän yliopisto",
+            "url": "https://api.lipas.fi/v1/sports-places/510581"
+          },
+          {
+            "title": "CC BY 4.0",
+            "url": "https://creativecommons.org/licenses/by/4.0/"
+          },
+          {
+            "title": "Käyntitiedot",
+            "url": "https://www.somero.fi/vapaa-aika-ja-matkailu/someron-uimahalli-loiske/allastilat-ja-virtuaalivesijumppa/"
+          }
+        ]
+      },
+      "contact": {
+        "phone": "044-7791 265",
+        "phoneSource": "https://api.lipas.fi/v1/sports-places/510581",
+        "email": "mira.teravainan@somero.fi",
+        "emailSource": "https://api.lipas.fi/v1/sports-places/510581"
+      },
+      "photos": [
+        {
+          "url": "https://www.topcer.com//storage/2026/01/19/1686/conversions/81812280-thumbnail_460x460.jpg",
+          "source": "https://www.topcer.com/en/topcer-projects/swimming-pools-spas-wellness-facilities/swimming-pool-sauna-facilities-someron-uimahalli-finland",
+          "publisher": "topcer.com",
+          "caption": "Bastu",
+          "cover": false
+        },
+        {
+          "url": "https://www.somero.fi/client/somero2/userfiles/img-2741.jpeg",
+          "source": "https://www.somero.fi/vapaa-aika-ja-matkailu/someron-uimahalli-loiske/",
+          "publisher": "Someron kaupunki",
+          "caption": "Someron uimahalli Loiskeen iso allas, Somero",
+          "cover": true
+        },
+        {
+          "url": "https://www.topcer.com//storage/2026/01/19/1686/81812280.jpg",
+          "source": "https://www.topcer.com/en/topcer-projects/swimming-pools-spas-wellness-facilities/swimming-pool-sauna-facilities-someron-uimahalli-finland",
+          "publisher": "TopCer",
+          "caption": "Someron uimahalli Loiskeen sauna, Somero",
+          "cover": false
+        }
+      ],
+      "admission": [
+        {
+          "title": "Hinnasto Uimahalli Loiske",
+          "prices": [
+            "Kertamaksu aikuinen 7,00 €",
+            "Kertamaksu lapsi 6–16 v, opiskelija, eläkeläinen, työtön, varusmies, kotihoidon tuella oleva somerolainen 3,50 €",
+            "Lapset alle 6 v maksavan aikuisen kanssa 0 €",
+            "Sarjamaksut: 10× aikuinen 56 €, 25× aikuinen 137 €",
+            "Sarjamaksut alennettu: 10× 34 €, 25× 84 €",
+            "Ranneke sarjatuotteisiin 10 € (henkilökohtainen)"
+          ],
+          "terms": [
+            "Avoimien vesiliikuntaryhmien osallistumismaksu aikuisille, opiskelijoille, eläkeläisille, työttömille ja varusmiehille on 3 € sisäänpääsymaksun lisäksi.",
+            "Vuokra uimapuku 4,50 €, vuokra pyyhe 3,50 €, kertakäyttöinen pefletti 1,50 €.",
+            "Sarjatuotteet ovat voimassa 730 vuorokautta ostopäivästä."
+          ],
+          "url": "https://www.somero.fi/vapaa-aika-ja-matkailu/someron-uimahalli-loiske/?accordionid=777",
+          "checkedAt": "2026-12-31T00:45:12.738Z"
+        }
+      ]
+    }
+  ]
+}

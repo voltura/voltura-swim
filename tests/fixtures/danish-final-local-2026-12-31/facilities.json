@@ -1,0 +1,477 @@
+[
+  {
+    "id": "dk-solbjerg-svoemmehal",
+    "name": "Solbjerg Svømmehal",
+    "operator": "Solbjerg IF Svømning",
+    "municipality": "Aarhus",
+    "municipalityCode": "751",
+    "directory": "https://xn--svm-1na.solbjerg-if.dk/%C3%A5ben-svoemmehal/",
+    "sections": [
+      {
+        "id": "dk-solbjerg-svoemmehal",
+        "name": "Solbjerg Svømmehal",
+        "environment": "indoor",
+        "address": "Kærgårdsvej 4, 8355 Solbjerg",
+        "website": "https://xn--svm-1na.solbjerg-if.dk/%C3%A5ben-svoemmehal/",
+        "hours": [
+          {
+            "label": "Offentlig svømning",
+            "kind": "swim",
+            "week": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [
+                {
+                  "start": 630,
+                  "end": 720
+                }
+              ],
+              []
+            ],
+            "source": {
+              "url": "https://xn--svm-1na.solbjerg-if.dk/%C3%A5ben-svoemmehal/",
+              "checkedAt": "2026-12-22T17:45:47.057Z"
+            },
+            "notes": [],
+            "validFrom": "2026-12-11",
+            "validTo": "2027-01-03"
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "from": "2026-12-19",
+            "to": "2027-01-03",
+            "intervals": []
+          }
+        ],
+        "notices": [],
+        "pools": [
+          {
+            "name": "25 m bassin",
+            "length": 25,
+            "kind": "lap",
+            "lanes": 6,
+            "lanesSource": {
+              "url": "https://svomning.dk/haller/haller_info.php?id=116",
+              "checkedAt": "2026-12-31T02:19:00.000Z"
+            }
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": null
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": true,
+            "source": {
+              "url": "https://xn--svm-1na.solbjerg-if.dk/",
+              "checkedAt": "2026-12-30T04:35:47.413Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://xn--svm-1na.solbjerg-if.dk/%C3%A5ben-svoemmehal/",
+            "checkedAt": "2026-12-22T17:45:47.057Z"
+          },
+          "facts": {
+            "url": "https://xn--svm-1na.solbjerg-if.dk/%C3%A5ben-svoemmehal/",
+            "checkedAt": "2026-12-08T11:01:21.916Z"
+          },
+          "hoursSupplement": {
+            "url": "https://xn--svm-1na.solbjerg-if.dk/generel/ferieplan/",
+            "checkedAt": "2026-12-22T17:45:47.057Z"
+          },
+          "poolMeasurements": {
+            "url": "https://svomning.dk/haller/haller_info.php?id=116",
+            "checkedAt": "2026-12-31T02:19:00.000Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Åben svømmehal lørdag. Motionssvømning og familiesvømning kan desuden bookes pr. gang."
+          ],
+          "links": [
+            {
+              "title": "Se åbningstider og adgang",
+              "url": "https://xn--svm-1na.solbjerg-if.dk/%C3%A5ben-svoemmehal/"
+            },
+            {
+              "title": "Pay and Play",
+              "url": "https://xn--svm-1na.solbjerg-if.dk/pay-and-play/"
+            }
+          ]
+        },
+        "admission": [
+          {
+            "url": "https://xn--svm-1na.solbjerg-if.dk/%C3%A5ben-svoemmehal/",
+            "checkedAt": "2026-12-31T01:15:20.941Z",
+            "title": "Entré",
+            "scope": "Åben svømmehal",
+            "prices": [
+              "Enkeltperson 30 kr.",
+              "Familie 60 kr."
+            ],
+            "terms": [
+              "Køb billet med MobilePay hos livredderen. Vis den godkendte betaling inden adgang."
+            ]
+          }
+        ],
+        "photos": [
+          {
+            "url": "https://xn--svm-1na.solbjerg-if.dk/media/3235/billede_boernehold.jpg?anchor=center&mode=crop&width=500&height=325&rnd=134115710200000000",
+            "source": "https://xn--svm-1na.solbjerg-if.dk/",
+            "publisher": "Solbjerg IF Svømning",
+            "caption": "Simbassäng",
+            "cover": true
+          },
+          {
+            "url": "https://solbjerg-if.dk/media/3857/img_4981.jpg?width=500&height=374.75198412698415",
+            "source": "https://solbjerg-if.dk/alt-det-andet/faciliteter/solbjerghallen/",
+            "publisher": "Solbjerg IF",
+            "caption": "Entré",
+            "cover": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dk-oelgod-svoemmehal",
+    "name": "Ølgod Svømmehal",
+    "municipality": "Varde",
+    "municipalityCode": "573",
+    "operator": "",
+    "directory": "https://svomning.dk/haller/",
+    "sections": [
+      {
+        "id": "dk-oelgod-svoemmehal",
+        "name": "Ølgod Svømmehal",
+        "environment": "indoor",
+        "address": "Skolegade 18, 6870 Ølgod",
+        "location": [
+          55.8114816,
+          8.6136302
+        ],
+        "website": "https://www.oelgod-hallerne.dk/",
+        "hours": [
+          {
+            "label": "Morgensvømning",
+            "kind": "swim",
+            "week": [
+              [
+                {
+                  "start": 360,
+                  "end": 480
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 480
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 480
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 480
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 480
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 540
+                }
+              ],
+              []
+            ],
+            "validFrom": "2026-12-11",
+            "validTo": "2027-02-28",
+            "notes": [],
+            "source": {
+              "url": "https://www.oelgod-hallerne.dk/svm/bningstider1",
+              "checkedAt": "2026-12-18T20:46:25.072Z"
+            }
+          },
+          {
+            "label": "Offentlig svømning (19:40-20:30 kun voksne)",
+            "kind": "swim",
+            "week": [
+              [],
+              [
+                {
+                  "start": 1080,
+                  "end": 1180
+                },
+                {
+                  "start": 1180,
+                  "end": 1230,
+                  "restricted": true,
+                  "note": "kun voksne"
+                }
+              ],
+              [],
+              [
+                {
+                  "start": 1080,
+                  "end": 1180
+                },
+                {
+                  "start": 1180,
+                  "end": 1230,
+                  "restricted": true,
+                  "note": "kun voksne"
+                }
+              ],
+              [],
+              [],
+              []
+            ],
+            "validFrom": "2026-12-11",
+            "validTo": "2027-02-28",
+            "notes": [],
+            "source": {
+              "url": "https://www.oelgod-hallerne.dk/svm/bningstider1",
+              "checkedAt": "2026-12-18T20:46:25.072Z"
+            }
+          },
+          {
+            "label": "Offentlig svømning",
+            "kind": "swim",
+            "week": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [
+                {
+                  "start": 810,
+                  "end": 960
+                }
+              ],
+              [
+                {
+                  "start": 810,
+                  "end": 960
+                }
+              ]
+            ],
+            "validFrom": "2026-12-11",
+            "validTo": "2027-02-28",
+            "notes": [],
+            "source": {
+              "url": "https://www.oelgod-hallerne.dk/svm/bningstider1",
+              "checkedAt": "2026-12-18T20:46:25.072Z"
+            }
+          },
+          {
+            "kind": "entry",
+            "label": "Billetsalg – sidste adgang ikke oplyst",
+            "week": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "notes": [],
+            "source": {
+              "url": "https://www.oelgod-hallerne.dk/svm/bningstider1",
+              "checkedAt": "2026-12-18T20:46:25.072Z"
+            },
+            "validFrom": "2026-12-11",
+            "validTo": "2027-02-28"
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "from": "2026-12-24",
+            "to": "2026-12-24",
+            "kind": "swim",
+            "unconfirmed": true
+          },
+          {
+            "from": "2026-12-25",
+            "to": "2026-12-25",
+            "kind": "swim",
+            "unconfirmed": true
+          },
+          {
+            "from": "2026-12-26",
+            "to": "2026-12-26",
+            "kind": "swim",
+            "unconfirmed": true
+          },
+          {
+            "from": "2026-12-31",
+            "to": "2026-12-31",
+            "kind": "swim",
+            "unconfirmed": true
+          },
+          {
+            "from": "2027-01-01",
+            "to": "2027-01-01",
+            "kind": "swim",
+            "unconfirmed": true
+          }
+        ],
+        "notices": [],
+        "pools": [
+          {
+            "name": "25m konkurrencebassin",
+            "kind": "lap",
+            "length": 25,
+            "lanes": 6
+          },
+          {
+            "name": "Børne-/opvarmet bassin",
+            "kind": "leisure",
+            "temperatureApproximate": 33,
+            "temperatureSource": {
+              "url": "https://www.oelgod-hallerne.dk/svm/nr-du-har-baby-med-i-svmmehallen",
+              "checkedAt": "2026-12-30T04:56:05.901Z"
+            }
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://www.oelgod-hallerne.dk/svm/bningstider1",
+              "checkedAt": "2026-12-11T09:00:00.000Z"
+            }
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": true,
+            "source": {
+              "url": "https://www.oelgod-hallerne.dk/svm/bningstider1",
+              "checkedAt": "2026-12-11T09:00:00.000Z"
+            }
+          },
+          "classes": {
+            "available": true,
+            "source": {
+              "url": "https://www.oelgod-hallerne.dk/svm/bningstider1",
+              "checkedAt": "2026-12-11T09:00:00.000Z"
+            }
+          },
+          "cafe": {
+            "available": true,
+            "source": {
+              "url": "https://www.oelgod-hallerne.dk/svm/bningstider1",
+              "checkedAt": "2026-12-11T09:00:00.000Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://www.oelgod-hallerne.dk/svm/bningstider1",
+            "checkedAt": "2026-12-18T20:46:25.072Z"
+          },
+          "facts": {
+            "url": "https://svomning.dk/haller/haller_info.php?id=146&tilf=111",
+            "checkedAt": "2026-12-07T15:38:04.198Z"
+          },
+          "poolMeasurements": {
+            "url": "https://www.oelgod-hallerne.dk/svm/bningstider1",
+            "checkedAt": "2026-12-11T09:00:00.000Z"
+          },
+          "directory": {
+            "url": "https://svomning.dk/haller/",
+            "checkedAt": "2026-12-07T15:38:04.198Z"
+          },
+          "visit": {
+            "url": "https://www.oelgod-hallerne.dk/svm/bningstider1",
+            "checkedAt": "2026-12-11T12:00:00.000Z"
+          },
+          "contact": {
+            "url": "https://www.oelgod-hallerne.dk/",
+            "checkedAt": "2026-12-30T04:21:59.540Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Du kan møde op uden at bestille på forhånd.",
+            "Der kaldes op af vandet kl. 07.45, lørdag morgen kl. 08.45 og i weekenden om eftermiddagen kl. 15.40. Spørg hallen om aftentiderne.",
+            "Børn på 0–2 år kommer gratis ind. Der er børnepris for 3–15-årige og voksenpris for 16–66-årige. Tirsdag og torsdag kl. 19.40–20.30 er der kun adgang for voksne. Spørg hallen om ledsagelse.",
+            "Der er puslebord og høj stol i omklædningen. Spørg hallen om tilgængelighed.",
+            "Helligdage og skolernes ferier: ændrede åbningstider; jule-/nytårsdage 24., 25., 26. og 31. dec. samt 1. jan. er ikke bekræftet."
+          ],
+          "links": [
+            {
+              "title": "Se åbningstider og adgang",
+              "url": "https://www.oelgod-hallerne.dk/"
+            },
+            {
+              "title": "Åbningstider og adgang",
+              "url": "https://www.oelgod-hallerne.dk/svm/bningstider1"
+            }
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://www.oelgod-hallerne.dk/uploads/9DjT1WhE/767x0_2560x0/indgang10_srcset-large__msi___jpg.webp",
+            "source": "https://www.oelgod-hallerne.dk/",
+            "publisher": "oelgod-hallerne.dk",
+            "caption": "Exteriör",
+            "cover": true
+          }
+        ],
+        "admission": [
+          {
+            "url": "https://www.oelgod-hallerne.dk/svm/priser1",
+            "checkedAt": "2026-12-30T23:16:32.668Z",
+            "title": "Entré",
+            "scope": "Enkeltbillet",
+            "prices": [
+              "Voksen 16–66 år 50 kr.",
+              "Barn 3–15 år 25 kr.",
+              "Børn 0–2 år gratis"
+            ],
+            "terms": []
+          }
+        ],
+        "contact": {
+          "source": "https://www.oelgod-hallerne.dk/",
+          "phone": "75 24 47 72",
+          "phoneSource": "https://www.oelgod-hallerne.dk/",
+          "email": "info@oelgod-hallerne.dk",
+          "emailSource": "https://www.oelgod-hallerne.dk/"
+        }
+      }
+    ]
+  }
+]
