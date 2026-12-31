@@ -30,7 +30,9 @@
 //     edition window; the parser asserts both rows exist with parseable
 //     cells and does NOT decide September. Do not encode either as certain.
 //
-// Christmas/New Year: keep unpublished holiday hours unknown except at
+// Christmas/New Year: a 17 December 2026 municipal bulletin verifies
+// Stefánslaug, Eskifjörður and Fáskrúðsfjörður. Keep other unpublished
+// holiday hours unknown except at
 // Stöðvarfjörður, where the operator explicitly states summer-only operation
 // and an all-closed winter season. Breiðdal has opened on isolated winter
 // dates in a prior edition, so its unknown holiday dates remain unknown.
@@ -48,6 +50,9 @@
 // still outstanding before relying on the wired venues in production.
 
 import { load } from "cheerio";
+import { fetchNordicSource } from "./nordic-source-resilience.mjs";
+import { matchesNordicReviewPin } from "./nordic-review-destination.mjs";
+import { isVisibleIcelandEvidence } from "./iceland-operating-notices.mjs";
 import {
   checkEdition, CHRISTMAS_DATES, EDITION_END, EDITION_START,
   icelandInterval, normalized, readTables,
@@ -129,8 +134,57 @@ function hasStodvarHolidayNotice($) {
   return false;
 }
 
-export function parseFjardabyggdPool(html, source, slug) {
-  checkEdition(source);
+export const fjardabyggdHolidayUrl="https://www.fjardabyggd.is/frettir/opnunartimi-stofnana-fjardabyggdar-um-jol-og-aramot";
+const holidayTitle="Opnunartími stofnana Fjarðabyggðar um jól og áramót";
+const holidayPools={
+  "stefanslaug-nordfjordur":{heading:"Stefánslaug",pin:["Stefánslaug Norfirði","","7300","Stefánslaug Norfirði","Miðstræti 15, 740 Neskaupstaður","outdoor",false]},
+  eskifjordur:{heading:"Sundlaug Eskifjarðar",pin:["Sundlaug Eskifjarðar","","7300","Sundlaug Eskifjarðar","Dalbraut 3a, 735 Eskifjörður","outdoor",false]},
+  faskrudsfjordur:{heading:"Sundlaug Fáskrúðsfjarðar",pin:["Sundlaugin Fáskrúðsfirði","","7300","Sundlaugin Fáskrúðsfirði","Skólavegur 41, 750 Fáskrúðsfjörður","indoor",false]},
+};
+const holidays=[
+  ["Þorláksmessa, 23. desember","2026-12-23","2026-12-23"],
+  ["Aðfangadagur, 24. desember","2026-12-24","2026-12-24"],
+  ["Jóladagur og annar í jólum, 25.–26. desember","2026-12-25","2026-12-26"],
+  ["27. desember","2026-12-27","2026-12-27"],
+  ["28.–30. desember","2026-12-28","2026-12-30"],
+  ["Gamlársdagur, 31. desember","2026-12-31","2026-12-31"],
+  ["Nýársdagur, 1. janúar","2027-01-01","2027-01-01"],
+];
+const faskrudHoliday=[holidays[0],["24.–27. desember","2026-12-24","2026-12-27"],...holidays.slice(4)];
+function parseHoliday(html,slug,source) {
+  const $=load(html);
+  if ($("link[rel=canonical]").length!==1||$("link[rel=canonical]").attr("href")!==fjardabyggdHolidayUrl||
+      $("h1").length!==1||normalized($("h1").text())!==holidayTitle||
+      !$("p").toArray().some(e=>isVisibleIcelandEvidence($,e)&&normalized($(e).text())===
+      "Hér má sjá opnunartíma bókasafna, sundlauga, íþróttamiðstöðva, líkamsræktar og bæjarskrifstofa Fjarðabyggðar um jól og áramót 2026–2027."))
+    throw Error("Wrong Fjarðabyggð holiday article");
+  const name=holidayPools[slug].heading;
+  const heading=$("h3").filter((_,e)=>normalized($(e).text())===name);
+  const scope=heading.next("figure.table");
+  const tables=readTables($,scope.toArray());
+  const dates=slug==="faskrudsfjordur"?faskrudHoliday:holidays;
+  const rows=tables[0];
+  if(heading.length!==1||!isVisibleIcelandEvidence($,heading[0])||scope.length!==1||tables.length!==1||
+    rows.length!==dates.length+1||rows[0].join("|")!=="Dagur|Opnunartími"||
+    rows.slice(1).some((r,i)=>r.length!==2||r[0]!==dates[i][0]))throw Error("Fjarðabyggð holiday table changed: "+name);
+  const specialHours={url:fjardabyggdHolidayUrl,checkedAt:source.checkedAt};
+  return rows.slice(1).flatMap((row,i)=>{
+    const [,from,to]=dates[i];
+    const intervals=icelandInterval(row[1]);
+    return Array.from({length:Math.round((Date.parse(to)-Date.parse(from))/86400000)+1},(_,n)=>{
+      const date=new Date(Date.parse(from)+n*86400000).toISOString().slice(0,10);
+      return {from:date,to:date,kind:"swim",intervals,source:specialHours};
+    });
+  });
+}
+async function holidaySource({fetchImpl,source}) {
+  const today=checkEdition(source);
+  if(today<"2026-12-17"||today>"2027-01-01")return undefined;
+  return fetchNordicSource(fjardabyggdHolidayUrl,{fetchImpl});
+}
+
+export function parseFjardabyggdPool(html, source, slug, holiday) {
+  const today=checkEdition(source);
   const pool = fjardabyggdPools[slug];
   if (!pool) throw new Error("Unknown Fjarðabyggð pool: " + slug);
   const $ = load(html);
@@ -151,11 +205,15 @@ export function parseFjardabyggdPool(html, source, slug) {
   const seasonalClosure = slug === "stodvarfjordur" && winter[0][0] === "Vetur 01.09.-14.05"
     && week.every(day => day.length === 0) && /\bOpin á sumrin\./iu.test(description)
     && !festiveDate.test(description) && !hasStodvarHolidayNotice($);
+  const covered=Object.hasOwn(holidayPools,slug);
+  if(covered&&today>="2026-12-17"&&today<="2027-01-01"&&!holiday)throw Error("Missing published Fjarðabyggð holiday article");
+  const dated=covered&&holiday?parseHoliday(holiday,slug,source):undefined;
   return {
     hours: [regularHours("Almennur opnunartími", "swim", week, EDITION_START, EDITION_END, source)],
-    exceptions: seasonalClosure
+    exceptions: dated ?? (seasonalClosure
       ? CHRISTMAS_DATES.map(day => ({ from: day, to: day, kind: "swim", intervals: [] }))
-      : unconfirmedExceptions(CHRISTMAS_DATES),
+      : unconfirmedExceptions(CHRISTMAS_DATES)),
+    ...(dated?{specialHours:{url:fjardabyggdHolidayUrl,checkedAt:source.checkedAt}}:covered&&today>"2027-01-01"?{preserveExistingExceptions:true}:{}),
   };
 }
 
@@ -163,6 +221,13 @@ export function parseFjardabyggdPool(html, source, slug) {
 // One shared download serves all five pools.
 export function fjardabyggdVenuesForRefresh() {
   return Object.entries(fjardabyggdPools).map(([slug, { url }]) => ({
-    slug, url, parse: (html, source, id) => parseFjardabyggdPool(html, source, id),
+    slug, url,
+    ...(holidayPools[slug]&&{extraUrl:fjardabyggdHolidayUrl,extra:holidaySource,
+      destination:(facility,section)=>facility.sections.length===1&&
+        matchesNordicReviewPin(facility,section,holidayPools[slug].pin)&&
+        (section.website==="https://www.fjardabyggd.is/ibuar/ithrottir-og-tomstundir/sundlaugar"||
+         slug==="faskrudsfjordur"&&section.website==="https://www.fjardabyggd.is/ibuar/ithrottir-og-tomstundir/sundlaugar#accordion-sundlaug-faskrudsfjardar"),
+    }),
+    parse: (html, source, id, extra) => parseFjardabyggdPool(html, source, id, extra),
   }));
 }

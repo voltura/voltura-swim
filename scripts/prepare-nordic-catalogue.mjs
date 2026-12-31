@@ -837,7 +837,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           let extra;
           if (iceland.extra) {
             // Fjallabyggð’s two venue slices share the same reviewed posters.
-            if (!icelandSupplement.has(iceland.extra)) icelandSupplement.set(iceland.extra, iceland.extra({ fetchImpl: request }));
+            if (!icelandSupplement.has(iceland.extra)) icelandSupplement.set(iceland.extra, iceland.extra({ fetchImpl: request, source }));
             extra = await icelandSupplement.get(iceland.extra);
           } else if (iceland.extraUrl) {
             extra = await fetchNordicSource(iceland.extraUrl, { fetchImpl: request });
