@@ -214,6 +214,8 @@ function htmlAdmission(html, rule, today) {
       return audience ? [audience + " – " + text] : [];
     });
   }) : readRows(entries, true);
+  if (rule.exactPriceRows && Object.keys(rule.exactPriceRows).some(row =>
+    priceLines.filter(line => line === row).length !== 1)) throw Error("Missing exact reviewed changing tariff row");
   const normalizedPrice = text => {
     // Native booking pages can put the currency before the amount. Keep the
     // "from" qualifier when moving it into the Swedish display order.
@@ -235,6 +237,10 @@ function htmlAdmission(html, rule, today) {
     // Match the complete reviewed answer, including the response to a FAQ. A mention
     // of free entry alone can also refer to a concession or a different attraction.
     if (rule.freeAdmissionRow) return text === rule.freeAdmissionRow ? "Fri entré" : "";
+    // A reviewed row may print an old age band alongside its explicit
+    // successor. Replace only the exact full published line, never a
+    // partial amount or a different tariff.
+    if (rule.exactPriceRows && Object.hasOwn(rule.exactPriceRows, text)) return rule.exactPriceRows[text];
     const value = text.replace(/(\d\s+)konor\b/giu, "$1kronor")
       .replace(/^(Provbad|Gästbiljett) \1: /u, "$1: ")
       .replace(/(\d{3,4}),-\/p (?=\()/u, "$1 kr/p ")
@@ -260,7 +266,18 @@ function htmlAdmission(html, rule, today) {
   return { prices, terms };
 }
 
+function currentCalendarTariff(rule, today) {
+  if (!rule.calendarYear) return rule;
+  // Some operators display two simultaneously published annual tariffs.
+  // Scope the extraction to the current local calendar year, not the
+  // next table, an ambiguous duplicate or a stale previous-year table.
+  const year = today.slice(0, 4);
+  return { ...rule, ...Object.fromEntries(["selector","heading","caption"].flatMap(key =>
+    typeof rule[key] === "string" ? [[key, rule[key].replaceAll("{year}", year)]] : [])) };
+}
+
 async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
+  rule = currentCalendarTariff(rule, today);
   let values = { prices: [], terms: [] };
   const pdf = rule.format === "pdf";
   if (rule.advertisedAt) {
@@ -304,10 +321,10 @@ function sameTariffPeriod(rule, previous, today) {
   if (!previous || rule.validFrom && today < rule.validFrom || rule.validTo && today > rule.validTo) return false;
   const headingYear = (rule.caption ?? rule.heading)?.match(/\b20\d{2}\b/u)?.[0];
   if (headingYear && !rule.validFrom && !rule.validTo && headingYear !== today.slice(0, 4)) return false;
-  if (!rule.priceChangeOn && !rule.editionHeading) return true;
+  if (!rule.priceChangeOn && !rule.editionHeading && !rule.calendarYear) return true;
   if (!Number.isFinite(Date.parse(previous.checkedAt))) return false;
   const checked = new Date(previous.checkedAt).toLocaleDateString("sv-SE", { timeZone: "Europe/Stockholm" });
-  if (rule.editionHeading && checked.slice(0, 4) !== today.slice(0, 4)) return false;
+  if ((rule.editionHeading || rule.calendarYear) && checked.slice(0, 4) !== today.slice(0, 4)) return false;
   return !rule.priceChangeOn || (checked < rule.priceChangeOn) === (today < rule.priceChangeOn);
 }
 

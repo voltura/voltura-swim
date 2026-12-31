@@ -2300,10 +2300,18 @@
       "url": "https://www.grums.se/upplevagora/badochsporthall/priserbadochsport.5812.html",
       "title": "Priser och badentré",
       "prices": true,
-      "heading": "Nya priser från 1/1 2026Bad, per tillfälle",
+      "heading": "Nya priser från 1/1 2027Bad, per tillfälle",
       "rows": "li",
-      "validFrom": "2026-01-01",
-      "priceRows": "^(?:Vuxen|Pensionär|Barn)\\b"
+      "validFrom": "2027-01-01",
+      "calendarYear": true,
+      "priceRows": "^(?:Vuxen|Pensionär|Barn)\\b",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 4,
+      "retainLastGoodOnFailure": true,
+      "exactPriceRows": {
+        "Barn och ungdom 7-19 år: 40 kr, Från 1/1 6-19 år": "Barn och ungdom 6–19 år: 40 kr",
+        "Barn upp till 7 år: fritt inträde, Från 1/1 Barn upp till 6 år": "Barn under 6 år: fritt inträde"
+      }
     }
   ],
   "guldkroksbadet": [
@@ -7492,12 +7500,16 @@
       "url": "https://www.trelleborg.se/uppleva-gora/idrott-motion-och-friluftsliv/simhallar-badhus/badhus/priser-pa-badhuset/",
       "title": "Priser och badentré",
       "prices": true,
-      "heading": "Priser",
+      "heading": "Priser 2027",
       "rows": "p,li",
       "lineBreakRows": true,
       "audienceHeading": "h3",
       "priceRows": "^(?:Barn|Ungdom|Vuxen|Familj|Pensionärsbad).* – Enkelbiljett:",
-      "validTo": "2026-12-31"
+      "validTo": "2027-12-31",
+      "validFrom": "2027-01-01",
+      "calendarYear": true,
+      "requiredPriceRows": 5,
+      "retainLastGoodOnFailure": true
     }
   ],
   "trollabadet": [
@@ -8141,7 +8153,10 @@
       "prices": true,
       "caption": "Priser för inträde till simhallen inkl. bastu.",
       "rows": "tr",
-      "validTo": "2026-12-31"
+      "calendarYear": true,
+      "selector": "#Priser{year}Intrade + .vmo-accordion:has(a:contains(\"Priser {year} - Inträde\")) + .sv-layout",
+      "requiredPriceRows": 7,
+      "retainLastGoodOnFailure": true
     }
   ],
   "varnamobadet": [
@@ -8490,17 +8505,26 @@
       "url": "https://www.skara.se/vilansfritidsomrade/badhus/priser.1401.html",
       "title": "Priser och badentré",
       "prices": true,
-      "caption": "Priser entré endagars",
-      "rows": "tr",
-      "priceRows": "^(?:[0-9]|Vuxen|Pensionär|Familj)"
+      "rows": "tr,p",
+      "priceRows": "^(?:3-15 år|16-17 år|Vuxen|Pensionär/studerande|Familj/grupp) –",
+      "calendarYear": true,
+      "heading": "Engångsentré {year}",
+      "retainLastGoodOnFailure": true,
+      "requiredPriceRows": 5,
+      "lineBreakRows": true,
+      "terms": "^Entré för familj/grupp avser 1 vuxen \\+ 4 barn eller 2 vuxna \\+ 3 barn\\.$",
+      "requireTerms": true
     },
     {
       "url": "https://www.skara.se/vilansfritidsomrade/badhus/priser.1401.html",
       "title": "Bastu Aufguss",
       "prices": true,
-      "caption": "Priser entré endagars",
-      "rows": "tr",
-      "priceRows": "^Aufguss"
+      "rows": "tr,p",
+      "priceRows": "^Bastu Aufguss \\(ingår inte din i entréavgift eller kort\\) –",
+      "calendarYear": true,
+      "heading": "Engångsentré {year}",
+      "retainLastGoodOnFailure": true,
+      "requiredPriceRows": 1
     },
     {
       "url": "https://www.skara.se/vilansfritidsomrade/nyheter/nyhetsarkiv/jullovpavilanbadet.4602.html",
