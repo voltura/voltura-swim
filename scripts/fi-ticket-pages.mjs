@@ -10,6 +10,7 @@ import { finnishTicketTables } from "./fi-ticket-tables.mjs";
 import { finnishSaunaVisitorTickets } from "./fi-sauna-visitor-tickets.mjs";
 
 import { finnishGeoparkTickets } from "./fi-geopark-ticket.mjs";
+import { localTicketOffers } from "./fi-dec31-local-ticket-offers.mjs";
 
 import { finnishWinterTickets } from "./fi-winter-tickets.mjs";
 
@@ -20,6 +21,7 @@ import { uunisaunaTickets } from "./fi-uunisauna-tickets.mjs";
 import { finnishMissingTickets } from "./fi-missing-tickets.mjs";
 import { tampereChildPass } from "./fi-tampere-child-pass.mjs";
 import { helsinkiFamilyTickets } from "./fi-helsinki-family-tickets.mjs";
+import { hehkuTicket } from "./fi-hehku-ticket.mjs";
 
 // A replacement link or booking quote must be read successfully on the
 // publisher before it can supersede an earlier price, even on the first run.
@@ -28,11 +30,13 @@ const liveChecks = new Set([
   ...uunisaunaTickets,
   ...finnishBookingTickets,
   ...finnishWinterTickets,
+  ...localTicketOffers,
   ...finnishGeoparkTickets,
   ...finnishSaunaVisitorTickets,
   ...finnishMissingTickets,
   ...tampereChildPass,
   ...helsinkiFamilyTickets,
+  hehkuTicket,
 ]);
 const reviews = [...finnishTicketReviews, ...finnishTicketTables, ...liveChecks];
 const slots = stableFinnishTariffSlots(reviews.map(item => item.url), "page");

@@ -1,3 +1,4 @@
+import { fetchHustadvikaExact, hustadvikaSources } from "./norwegian-hustadvika-pool-hours.mjs";
 import { vordingborgTicketPage, applyVordingborgTicket } from "./danish-vordingborg-ticket.mjs";
 import { slagelsePricePage, applySlagelsePrice } from "./danish-slagelse-source.mjs";
 import { createUunisaunaReader } from "./fi-uunisauna-tickets.mjs";
@@ -144,7 +145,9 @@ export async function refreshNordicFilters({ independentOnly = false, candidate,
     if (page?.readDocument && !ordinaryDownload && fetchImpl === globalThis.fetch) continue;
     const verified = await tryNordicSource(`${facility.name} · filters · ${factsUrl}`, async () => {
       const draft = structuredClone(facility);
-      const readPage = url => sharedDownload(url, (page || finnishFilters || municipalFilters || spaFilters) && ordinaryDownload
+      const readPage = url => sharedDownload(url, [hustadvikaSources.e,hustadvikaSources.i].includes(url)
+        ? address => fetchHustadvikaExact(address,fetchImpl)
+        : (page || finnishFilters || municipalFilters || spaFilters) && ordinaryDownload
         ? address => articleReader(address, { fetchImpl, retries: 0 })
         : requiredPage);
       let html = page?.readDocument

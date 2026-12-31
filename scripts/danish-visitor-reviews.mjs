@@ -1,6 +1,14 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const danishVisitorReviews = [
   {
+    sectionId:"dk-manon",website:"https://guldsmedenhotels.com/spa-day-pass-at-manon-les-suites/",
+    destination:["Manon Les Suites JungleFish Pool & Spa","Guldsmeden Hotels","101","Manon Les Suites JungleFish Pool & Spa","Gyldenløvesgade 19, 1600 København","indoor",false],
+    url:"https://guldsmedenhotels.com/da/manon-les-suites/",checkedAt:"2026-12-31T15:25:59.115Z",
+    digest:"943fcaba4b1fd7a60df00224778846ab45d5601cec3ece1c343e31b7eb32a500",
+    visitProof:"Hotellet er ikke let tilgængeligt for kørestolsbrugere, da elevatorerne er meget små, og gulvene på etagerne er ru. Desuden er faciliteterne spredt ud på mange forskellige etager (restaurant, fitnesscenter, pool, værelser, lobby osv.).",
+    visitLinkTitle:"Kørestolsadgang er vanskelig – små elevatorer, flere etager",
+  },
+  {
     sectionId:"dk-oebro-hallen",website:"https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/oebro-hallen",
     url:"https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/oebro-hallen/babybassin",checkedAt:"2026-12-31T14:23:05.408Z",
     destination:["Øbro-Hallen","Københavns Kommune","101","Øbro-Hallen","Gunnar Nu Hansens Plads 3, 2100 København Ø","indoor",false],

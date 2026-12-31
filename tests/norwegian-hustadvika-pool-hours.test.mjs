@@ -103,7 +103,11 @@ test("Hustadvika current captured catalogue and three exact municipal editions p
     assert.equal(section(await collect(first,next,new Map(pages).set(src[key],hidden)),key).sources.hours.checkedAt,next.toISOString());
     const independent=structuredClone(first), raw=section(independent,key);
     raw.exceptions.push({from:"2026-12-19",to:"2026-12-19",kind:"swim",intervals:[]});
-    assert.deepEqual(section(await collect(independent,next),key),raw);
+    const expected=structuredClone(raw);
+    // A verified, separately scheduled ticket article may refresh its own
+    // exact admission even when a local independent exception blocks hours.
+    if(key==="e")expected.admission[0].checkedAt=next.toISOString();
+    assert.deepEqual(section(await collect(independent,next),key),expected);
     const independentFacts=structuredClone(actual), record=section(independentFacts,key);
     record.sources.visit={url:"https://hustadvika.kommune.no/",checkedAt:"2026-12-10T12:00:00Z"};
     record.visit.notes.push("Egen kontrollert besøksinformasjon.");
@@ -118,7 +122,11 @@ test("Hustadvika current captured catalogue and three exact municipal editions p
   }
   for(const hub of ["",{body:pages.get(src.hub),refresh:true}]){
     const deadHub=await collect(first,next,new Map(pages).set(src.hub,hub));
-    for (const key of ["e","i"])assert.deepEqual(section(deadHub,key),section(first,key));
+    for (const key of ["e","i"]) {
+      const expected=structuredClone(section(first,key));
+      if(key==="e")expected.admission[0].checkedAt=next.toISOString();
+      assert.deepEqual(section(deadHub,key),expected);
+    }
   }
 });
 

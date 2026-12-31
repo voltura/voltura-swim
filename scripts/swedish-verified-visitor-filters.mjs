@@ -41,6 +41,19 @@ const vocoSpa = {
   pageTitle: "Spa, Pool & Sauna in Kista, Stockholm | voco Stockholm - Kista", title: "SPA & Gym",
 };
 const reviewed = new Map([
+  ["nolhaga-parkbad", [
+    { key: "divingTower", url: "https://www.alingsas.se/uppleva-och-gora/nolhaga-parkbad/motionssim/",
+      title: "Motionssim", pageTitle: "Motionssim - Alingsås kommun", rowSelector: "p",
+      proof: [/^Nolhaga Parkbad har två 25-metersbassänger[.] Bassängen Mjörn är en tävlings-, tränings- och motionsbassäng med sex banor[.].+Bassängen är utrustad med en 1-meterssvikt och ett 3-meters hopptorn[.]$/u],
+      note: "Bassängen Mjörn har 1-meterssvikt och ett 3-meters hopptorn.",
+      linkTitle: "Mjörn och Färgen i Nolhaga Parkbad" },
+    { key: "gym", url: "https://www.friskis.com/sv-se/alingsas/nolhagahallen",
+      title: "Nolhagahallen", rowSelector: "p",
+      proof: [/^2011 flyttade vi några hundra meter till Nolhagahallen och erbjuder sedan dess en fullvärdig träningsanläggning med ett modernt och välutrustat gym samt fyra salar för gruppträning[.]/u,
+        /när Nolhaga Parkbads huvudentré är stängd används dörren till vänster, mot Nolhagaskolan, för entré till Friskis&Svettis Alingsås[.]$/u],
+      note: "Friskis&Svettis har ett gym i Nolhagahallen vid Parkbadets entré, med separat träningskort och medlemsservice.",
+      linkTitle: "Friskis&Svettis Nolhagahallen" },
+  ]],
   ["badkompaniet-arsta", [
     { key: "classes", url: "https://www.badkompaniet.com/simskola",
       title: "Simskola och minisim för barn", pageTitle: "Simskola för barn i Årsta, Stockholm | Badkompaniet",

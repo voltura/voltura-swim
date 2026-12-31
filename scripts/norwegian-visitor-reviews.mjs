@@ -1400,6 +1400,19 @@ export const norwegianVisitorReviews = [
       divingTower: "badstue, stupebrett og stupetårn, utetreningsområde og dusjanlegg.",
     },
   },
+  // The park operator expressly offers water-aerobics group sessions;
+  // the activity is not a general public bathing timetable.
+  { sectionId:"no-badeparken-i-langesund",website:"https://badeparken.no/badeparken",
+    destination:["Badeparken Langesund","Quality Hotel Skjærgården","4012","Badeparken Langesund","Stathelleveien 35, 3970 Langesund, Norge","mixed",false],
+    url:"https://badeparken.no/",checkedAt:"2026-12-31T15:27:05.972Z",digest:"d1f8614c42e731c6a80d64e548775c4bd7a5529f201e2245541d839eda02d912",
+    amenities:{classes:"tilbyr vi vannaerobic med gruppetimer på mandager kl. 14 og fredager kl. 10."},
+    visitLinkTitle:"Vannaerobic – se aktiviteter og vilkår",visitProof:"tilbyr vi vannaerobic med gruppetimer på mandager kl. 14 og fredager kl. 10." },
+  // The spa refreshments bar is in the 18+ Velvære Spa, not the
+  // separately accessible Bøseter swimming and training section.
+  { sectionId:"no-norefjell-velvaere-spa",website:"https://www.norefjellskiogspa.no/apningstider/",
+    destination:["Norefjell Velvære Spa","Norefjell Ski & Spa","3318","Norefjell Velvære Spa","Bøseterveien 155, 3536 Noresund","indoor",true],
+    url:"https://www.norefjellskiogspa.no/spa/",checkedAt:"2026-12-31T15:27:05.949Z",digest:"e5eeeff16c2757115842346cdb14640a73fdb9f6d3263b8effe5c817b71d6c3d",
+    amenities:{cafe:"Spabar med forfriskninger"} },
   {
     sectionId: "no-norefjell-velvaere-spa",
     website: "https://www.norefjellskiogspa.no/apningstider/",

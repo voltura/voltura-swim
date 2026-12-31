@@ -1,3 +1,4 @@
+import { bryggjusaunaForRefresh } from "./bryggjusauna-hours.mjs";
 import { vikForRefresh } from "./vik-winter-hours.mjs";
 import { parliamentSpaForRefresh } from "./parliament-spa-hours.mjs";
 import { akranesHolidayVenues } from "./akranes-holiday-hours.mjs";
@@ -94,6 +95,7 @@ import { vogarVenuesForRefresh } from "./vogar-pool-hours.mjs";
 // public/pilots/is/catalog.v1.json. Brattahlíð is the Patreksfjörður pool
 // (the catalogue facility carries the Brattahlíð page as its website).
 const slugToId = {
+  "bryggjusauna":"is-bryggjusauna",
   "parliament-spa": "is-parliament-spa",
   "hreyfing-spa": "is-hreyfing-spa",
   ...Object.fromEntries(icelandWinterPools.map(({slug}) => [slug, "is-" + slug])),
@@ -210,6 +212,7 @@ const excludedSlugs = new Set([
 ]);
 
 const descriptors = [
+  bryggjusaunaForRefresh(),
   ...icelandWinterPools,
   ...partialWinterPools,
   nautholsvik,

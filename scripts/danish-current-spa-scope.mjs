@@ -1,3 +1,4 @@
+import {extraDaySpaRoute} from "./danish-day-spa-extra.mjs";
 import {createHash} from "node:crypto";
 import {isDeepStrictEqual as same} from "node:util";
 import {load} from "cheerio";
@@ -84,6 +85,7 @@ export function skodsborgPanelDigest(html,spec){
  return createHash("sha256").update(plain(body.text())).digest("hex");
 }
 export function danishCurrentSpaScopeRoute(f,now){
+ const extra=extraDaySpaRoute(f,now);if(extra)return extra;
  const v=venues.find(x=>x.id===f.id);if(!v||+now<Date.parse(v.checkedAt)||local.format(now)>through)return;
  const url=v.pages[0][0],matches=(f,s)=>{
    const old=s.sources?.hours;

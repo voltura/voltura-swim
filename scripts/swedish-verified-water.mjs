@@ -67,6 +67,42 @@ const sources = new Map([
         reading: /^När du går ut från omklädningsrummet kommer du först ut i Badgallerian[.] Här hittar du en grund varmbassäng som håller (\d{2}) grader,/u },
     ],
   }],
+  ["kungsors-badhus", {
+    url: "https://kungsor.se/uppleva-och-gora/simma-och-bada/badhuset/om-badhuset.html",
+    region: "body", title: "Om badhuset", pageTitle: "Om badhuset - Kungsörs kommun", rowSelector: "p",
+    readings: [{ name: "Bassäng", length: 16,
+      reading: /^Bassängen i badhuset är 6x16 m, vattendjupet 1,50 m till 3 m och vattnet håller en temperatur på (\d{2})-(\d{2}) grader året om[.]/u }],
+  }],
+  ["medley-balsta-simhall", {
+    url: "https://www.habo.se/uppleva-och-gora/balsta-simhall/trana/vattengympa.html",
+    title: "Vattengympa", identitySelector: "h1", pageTitle: "Vattengympa - Håbo", rowSelector: "p",
+    readings: [{ name: "Rehabbassängen", approximate: true,
+      reading: /^Passen hålls i rehabbassängen, där vattentemperaturen är cirka (\d{2}) grader[.]$/u }],
+  }],
+  ["holjebadet", {
+    url: "https://olofstrom.se/uppleva-och-gora/idrott-motion-och-friluftsliv/holjebadet/simundervisning",
+    title: "Simundervisning", pageTitle: "Simundervisning - Olofström", rowSelector: "p",
+    readings: [{ name: "Varmvattenbassäng",
+      reading: /^Babysim är startskottet för ett underbart äventyr i vattnet med ditt barn[.] Vattnet i vår varmvattenbassäng håller (\d{2}) grader och omfamnar,/u }],
+  }],
+  ["saffle-simhall", {
+    url: "https://saffle.se/uppleva-och-gora/idrott-friluftsliv-och-lek/saffle-simhall/bassanger.html",
+    region: "body", title: "Våra bassänger", pageTitle: "Bassänger - Säffle kommun", rowSelector: ".pagecontent p",
+    readings: [
+      { name: "Delbar 50-metersbassäng", length: 50,
+        reading: /^I 50-metersbassängen kan du motionsträna och simma många längder[.].+ Bassängen går från 1,2-3,8 meters djup och är uppvärmd till (\d{2}) grader[.]$/u },
+      { name: "Multibassängen", length: 12.5,
+        reading: /^Multibassängen bjuder in till lek och rörelse och standarddjupet är 100 centimeter[.] Bassängens golv går att sänka ner till 1[.]8 meters djup och är uppvärmd till mellan (\d{2})-(\d{2}) grader[.]/u },
+    ],
+  }],
+  ["oasen-sim-och-ishall", {
+    url: "https://aquabarn.se/project/oasen-kungalv/",
+    region: "body", title: "Oasen Kungälv – Lagunen, varmbassäng",
+    pageTitle: "Babysim & simskola Oasen Kungälv | Aqua Barn", rowSelector: "li",
+    proof: [/^Bassängdjup 80–140 cm$/u],
+    readings: [{ name: "Lagunen",
+      reading: /^(\d{2}) grader i vattnet$/u }],
+  }],
   ...vattenhuset,
   ["akerbobadet", {
     url: "https://www.borgholm.se/akerbobadet/",

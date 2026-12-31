@@ -1,5 +1,29 @@
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const norwegianTicketReviews = [
+  // The operator publishes prepaid cards, not the single session price.
+  { sectionId:"no-heit-sunde",destination:["Heit Sunde Sauna","Heit Sauna","1531","Heit Sunde Sauna","Sundevegen 164, 6037 Eidsnes","mixed",true],
+    url:"https://heitsauna.no/sunde",checkedAt:"2026-12-31T15:25:47.315Z",digest:"1cf64c8403a900216a5d96d5f529d3b905b5522ac0179a8885ff79a507359925",
+    proofs:["5/10 Klippekort 800,-/ 1600,- NOK Bestill Klippekort Klippekort - gjelder for fellestimer og aufgusstimer. Kortet er ikke personlig. Gyldig 6 mnd.",
+      "Alle timer, både enkeltplasser og privat booking, må bestilles på forhånd via nettsiden. Drop-in er ikke tilgjengelig."],
+    offer:{title:"Klippekort",scope:"Kun fellestimer og aufgusstimer",prices:["5 klipp 800 kr","10 klipp 1 600 kr"],
+      terms:["Kortet er ikke personlig og gjelder i 6 måneder. Alle timer må forhåndsbestilles.","Enkeltplass og privat booking: se aktuell pris i bookingkalenderen."]} },
+  // Direct operator guidance confirms the free youngest age band, not a
+  // static adult ticket; prices vary by date.
+  { sectionId:"no-badelandet-i-dyreparken",website:"https://www.dyreparken.no/badelandet/",
+    destination:["Badelandet i Dyreparken","Badelandet i Dyreparken","4204","Badelandet i Dyreparken","Badelandet, Kardemomme By, Kristiansand, Norge","mixed",false],
+    url:"https://www.dyreparken.no/tips-og-erfaringer/",checkedAt:"2026-12-31T15:25:47.680Z",digest:"be632ce9393415cd7737d47be102ab6c0149bc2f857c7402036161ce6a86dfde",
+    proofs:["Barn i alderen null til to år kommer gratis inn i Dyreparken og Badelandet.","Billettpriser varierer basert på sesong, og i høysesongen (slutten av juni til begynnelsen av august) har vi dynamiske priser på inngangsbillettene våre selv om tilbudet er likt hver dag.",
+      "Billetter kjøpt over disk ved inngangen er 50 kr dyrere enn ved kjøp på dyreparken.no."],
+    offer:{title:"Billettpriser",scope:"Badelandet – pris etter besøksdato",prices:["Barn 0–2 år gratis","Øvrige billetter: se pris for valgt dato i nettbutikken"],
+      terms:["Billettpris varierer med sesong og i høysesongen også etter dato. Kjøp ved inngangen koster 50 kr mer enn på nett."]} },
+  // The operator links a tariff explicitly labelled 2026. Preserve the
+  // day-ticket offer only until Oslo midnight, never as the 2027 price.
+  {sectionId:"no-hap-i-havet",website:"https://finnoybryggehotell.no/hap-i-havet/",
+    destination:["Håp i Havet – bad og velvære","Finnøy Bryggehotell","1508","Håp i Havet – bad og velvære","Finnøyvegen 209, 6296 Harøy","indoor",false],
+    url:"https://finnoybryggehotell.no/wp-content/uploads/sites/10/2026/01/Prisliste-Hap-i-Havet-2026-NO-1.pdf",
+    checkedAt:"2026-12-31T15:22:15.583Z",digest:"bad84180d2c944662c34d0041980d4153168c8774ee0d2ecbc87a65d44f85d45",pdfPage:1,until:"2026-12-31T23:00:00Z",
+    proofs:["Prisliste Håp i Havet 2026 Enkeltbillett Vaksen 135,- Barn (under 15 ar) 110,- Honnør 110,-"],
+    offer:{title:"Prisliste Håp i Havet 2026",scope:"Enkeltbillett · 2026",prices:["Vaksen 135 kr","Barn under 15 år og honnør 110 kr"],terms:["Prisar i 2027 er ikkje stadfesta. Stadfest adgangstida for dagsgjester hos hotellet."]}},
   // The municipal council's school-grade offer is a separate admission
   // category. Ordinary 2027 tariffs are not yet published on this page.
   { sectionId:"no-grevlingen-svommehall",

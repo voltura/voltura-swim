@@ -107,6 +107,13 @@ export function hustadvikaProof(key,html) {
   return createHash("sha256").update(JSON.stringify(bits)).digest("hex");
 }
 
+// Scheduled independent tariff review must respect the same verified
+// source identity and visibility as the primary municipal edition.
+export function requireHustadvikaArticle(url,html) {
+  const key=["e","i"].find(key=>hustadvikaSources[key]===url);
+  if(key&&hustadvikaProof(key,html)!==witness[key][1])fail("municipal source evidence");
+}
+
 const slot=(start,end,note,restricted=false)=>({start,end,note,...(restricted&&{restricted:true})});
 const range=(from,to,closed)=>({from,to,...(closed?{intervals:[]}:{unconfirmed:true})});
 const specs={
@@ -142,6 +149,15 @@ const specs={
     prices:["Enkeltbillett 60 kr per person","Familie (4 eller flere) 200 kr"],
     terms:["Dagtrim er inkludert i Aktiv på Dagtid-medlemskapet."]},
 };
+
+export function matchesHustadvikaArticleSection(url,s) {
+  const key=["e","i"].find(key=>hustadvikaSources[key]===url);
+  if(!key)return true;
+  const v=specs[key];
+  return s.id===v.id&&s.name===v.name&&s.address===v.address&&s.website===v.site&&
+    s.sources?.facts?.url===url&&
+    (v.position?s.location?.length===2&&s.location.every(Number.isFinite)&&v.position.every((n,i)=>Math.abs(n-s.location[i])<=0.00025):s.location==null);
+}
 
 export function hustadvikaVenue(market,f,s) {
   if(market!=="no")return;

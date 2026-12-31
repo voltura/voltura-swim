@@ -43206,6 +43206,250 @@
           }
         }
       ]
+    },
+    {
+      "id": "no-velledalen-symjehall",
+      "name": "Velledalen Symjehall",
+      "municipality": "Sykkylven",
+      "municipalityCode": "1528",
+      "operator": "Driftsstyret Velledalen Symjehall",
+      "directory": "https://symjehall.satli.net/index.html",
+      "sections": [
+        {
+          "id": "no-velledalen-symjehall",
+          "name": "Velledalen Symjehall",
+          "environment": "indoor",
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [],
+          "schedules": [],
+          "booking": [],
+          "website": "https://symjehall.satli.net/index.html",
+          "address": "Vallavegen 243, 6220 Straumgjerde",
+          "location": [
+            62.291492947374394,
+            6.646217695234489
+          ],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://symjehall.satli.net/index.html",
+                "checkedAt": "2026-12-31T15:20:03.863Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": null
+            },
+            "babysim": {
+              "available": true,
+              "source": {
+                "url": "https://symjehall.satli.net/index.html",
+                "checkedAt": "2026-12-31T15:20:03.863Z"
+              }
+            },
+            "accessible": {
+              "available": null
+            }
+          },
+          "sources": {
+            "facts": {
+              "url": "https://symjehall.satli.net/index.html",
+              "checkedAt": "2026-12-31T15:20:03.863Z"
+            },
+            "directory": {
+              "url": "https://data.brreg.no/enhetsregisteret/api/enheter/933788997",
+              "checkedAt": "2026-12-31T15:21:48.733Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Vallavegen%20243&kommunenummer=1528&treffPerSide=10",
+              "checkedAt": "2026-12-31T15:21:49.003Z"
+            },
+            "hours": {
+              "url": "https://symjehall.satli.net/index.html",
+              "checkedAt": ""
+            },
+            "visit": {
+              "url": "https://symjehall.satli.net/index.html",
+              "checkedAt": "2026-12-31T15:20:03.863Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Symjehallen ligg i underetasjen til Velledalen Grendahus. Siste opningsdag før jul 2026 var 20. desember; oppstart i 2027 er ikkje oppgitt.",
+              "Den publiserte ordninga omtaler familiebading, dame- og herrebading og babybading laurdag. I opningsperioden er vatnet ca. 28 °C på vekedagar og varma opp til 32 °C i helga; badstu, gratis kaffi og saft. Stadfest ny opningsdato før besøk.",
+              "Prissida oppgir satsar frå 2018; aktuell pris er ikkje stadfesta."
+            ],
+            "links": [
+              {
+                "title": "Opningstider frå symjehallen",
+                "url": "https://symjehall.satli.net/index.html"
+              },
+              {
+                "title": "Beliggenheit ved Velledalen Grendahus",
+                "url": "https://symjehall.satli.net/lokasjon.html"
+              },
+              {
+                "title": "Registrert driftsstyre og adresse",
+                "url": "https://data.brreg.no/enhetsregisteret/api/enheter/933788997"
+              },
+              {
+                "title": "Prisliste frå 2018 (aktuell pris ikkje stadfesta)",
+                "url": "https://symjehall.satli.net/prisar.html"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "no-hap-i-havet",
+      "name": "Håp i Havet – bad og velvære",
+      "municipality": "Ålesund",
+      "municipalityCode": "1508",
+      "operator": "Finnøy Bryggehotell",
+      "directory": "https://alesund.kommune.no/kultur-idrett-og-fritid/idrett-friluftsliv-og-fysisk-aktivitet/svommehallar/",
+      "sections": [
+        {
+          "id": "no-hap-i-havet",
+          "name": "Håp i Havet – bad og velvære",
+          "environment": "indoor",
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Svømmebasseng",
+              "kind": "leisure",
+              "length": 12.5,
+              "width": 8.5
+            },
+            {
+              "name": "Barnebasseng",
+              "kind": "leisure"
+            }
+          ],
+          "schedules": [],
+          "booking": [],
+          "website": "https://finnoybryggehotell.no/hap-i-havet/",
+          "address": "Finnøyvegen 209, 6296 Harøy",
+          "location": [
+            62.803540308602784,
+            6.509805126977635
+          ],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://finnoybryggehotell.no/hap-i-havet/",
+                "checkedAt": "2026-12-31T15:20:03.861Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": true,
+              "source": {
+                "url": "https://finnoybryggehotell.no/hap-i-havet/",
+                "checkedAt": "2026-12-31T15:20:03.861Z"
+              }
+            },
+            "classes": {
+              "available": null
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://finnoybryggehotell.no/hap-i-havet/",
+                "checkedAt": "2026-12-31T15:20:03.861Z"
+              }
+            },
+            "babysim": {
+              "available": null
+            },
+            "accessible": {
+              "available": null
+            }
+          },
+          "sources": {
+            "facts": {
+              "url": "https://finnoybryggehotell.no/hap-i-havet/",
+              "checkedAt": "2026-12-31T15:20:03.861Z"
+            },
+            "directory": {
+              "url": "https://alesund.kommune.no/kultur-idrett-og-fritid/idrett-friluftsliv-og-fysisk-aktivitet/svommehallar/",
+              "checkedAt": "2026-12-31T15:20:04.191Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Finn%C3%B8yvegen%20209&kommunenummer=1508&treffPerSide=10",
+              "checkedAt": "2026-12-31T15:20:04.382Z"
+            },
+            "hours": {
+              "url": "https://finnoybryggehotell.no/hap-i-havet/",
+              "checkedAt": ""
+            },
+            "poolMeasurements": {
+              "url": "https://finnoybryggehotell.no/hap-i-havet/",
+              "checkedAt": "2026-12-31T15:20:03.861Z"
+            },
+            "visit": {
+              "url": "https://finnoybryggehotell.no/hap-i-havet/",
+              "checkedAt": "2026-12-31T15:20:03.861Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Badeanlegget ligg ved Finnøy Bryggehotell, på Finnøya i Ålesund – ikkje ved Finnøy sentralskule i Stavanger.",
+              "Hotellet oppgir kl. 10–22 for medlemmer og hotellgjester, og sel enkeltbillettar i hotellresepsjonen kl. 08–16. Stadfest adgangstida for dagsgjester før besøk; bemanna tid, vassklie og kiosk vert annonsert separat.",
+              "Inngangsbillett krevst for alle besøkande; treningsrom og badstove inngår i anlegget. Prisliste er merka 2026; prisar i 2027 er ikkje stadfesta."
+            ],
+            "links": [
+              {
+                "title": "Bad, velvære, billettar og opningstider",
+                "url": "https://finnoybryggehotell.no/hap-i-havet/"
+              },
+              {
+                "title": "Kommunal oversikt over svømmeanlegg",
+                "url": "https://alesund.kommune.no/kultur-idrett-og-fritid/idrett-friluftsliv-og-fysisk-aktivitet/svommehallar/"
+              },
+              {
+                "title": "Besøksadresse til badeanlegget",
+                "url": "https://www.barnasnorge.no/aktiviteter/haap-i-havet"
+              },
+              {
+                "title": "Prisliste merka 2026",
+                "url": "https://finnoybryggehotell.no/wp-content/uploads/sites/10/2026/01/Prisliste-Hap-i-Havet-2026-NO-1.pdf"
+              }
+            ]
+          },
+          "contact": {
+            "source": "https://finnoybryggehotell.no/hap-i-havet/",
+            "phone": "71 27 58 50",
+            "phoneSource": "https://finnoybryggehotell.no/hap-i-havet/",
+            "email": "post@finnoybryggehotell.no",
+            "emailSource": "https://finnoybryggehotell.no/hap-i-havet/"
+          }
+        }
+      ]
     }
   ],
   "coverage": [
@@ -43464,9 +43708,11 @@
         "https://bybadet.no/",
         "https://bra-svom.com/",
         "https://moasvommehall.no/",
-        "https://alesund.kommune.no/kultur-idrett-og-fritid/idrett-friluftsliv-og-fysisk-aktivitet/svommehallar/"
+        "https://alesund.kommune.no/kultur-idrett-og-fritid/idrett-friluftsliv-og-fysisk-aktivitet/svommehallar/",
+        "https://finnoybryggehotell.no/hap-i-havet/",
+        "https://www.barnasnorge.no/aktiviteter/haap-i-havet"
       ],
-      "reviewedAt": "2026-12-07"
+      "reviewedAt": "2026-12-31"
     },
     {
       "municipalityCode": "1511",
@@ -43521,9 +43767,12 @@
       "status": "in review",
       "sources": [
         "https://svom.no/svommehaller",
-        "https://www.sykkylven.kommune.no/tenester/kultur-idrett-og-friluftsliv/idrett-og-friluftsliv/idrettsanlegg/sykkylven-symjehall/"
+        "https://www.sykkylven.kommune.no/tenester/kultur-idrett-og-friluftsliv/idrett-og-friluftsliv/idrettsanlegg/sykkylven-symjehall/",
+        "https://symjehall.satli.net/index.html",
+        "https://data.brreg.no/enhetsregisteret/api/enheter/933788997",
+        "https://symjehall.satli.net/lokasjon.html"
       ],
-      "reviewedAt": "2026-12-07"
+      "reviewedAt": "2026-12-31"
     },
     {
       "municipalityCode": "1531",

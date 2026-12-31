@@ -26,7 +26,7 @@ test("Sauna85 requires current vs struck price role and the exact public venue g
 import {recordNordicVisitorFacts} from "../scripts/nordic-reviewed-visitor-facts.mjs";
 import {danishVisitorReviews} from "../scripts/danish-visitor-reviews.mjs";
 test("New Manon article projection refreshes the exact existing independent gym proof only after a live match",()=>{
- const review=danishVisitorReviews.find(r=>r.sectionId==="dk-manon"),source={url:review.url,checkedAt:review.checkedAt};
+ const review=danishVisitorReviews.find(r=>r.sectionId==="dk-manon"&&r.previousAvailable?.gym),source={url:review.url,checkedAt:review.checkedAt};
  const section={id:review.sectionId,sources:{},amenities:{gym:structuredClone(review.previousAvailable.gym)}};
  assert.equal(recordNordicVisitorFacts(section,review,source,false),false);
  assert.equal(recordNordicVisitorFacts(section,review,source,true),true);

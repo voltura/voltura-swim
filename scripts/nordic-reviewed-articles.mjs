@@ -1,3 +1,4 @@
+import { matchesHustadvikaArticleSection } from "./norwegian-hustadvika-pool-hours.mjs";
 import {vorbasseTariffUrl,readVorbasseTariff} from "./danish-vorbasse-tariff-source.mjs";
 import {saebyTariffUrl,readSaebyTariff} from "./danish-saeby-tariff-source.mjs";
 import { mariebadPdf, readMariebadPoolGuide } from "./aland-pool-reviews.mjs";
@@ -67,6 +68,7 @@ function articleKeys(rule) {
 function matches(rule, facility, section, checkedAt) {
   return facility.id === (rule.facilityId ?? rule.sectionId) && section.id === rule.sectionId &&
     matchesReviewWebsite(section, rule.website ?? rule.url) && matchesNordicReviewPin(facility, section, rule.destination) &&
+    matchesHustadvikaArticleSection(rule.url,section) &&
     (!rule.from || Date.parse(checkedAt) >= Date.parse(rule.from)) &&
     (!rule.until || Date.parse(checkedAt) < Date.parse(rule.until)) &&
     Date.parse(rule.checkedAt) <= Date.parse(checkedAt);
@@ -113,7 +115,7 @@ export function applyNordicReviewedArticle(page, section, data, checkedAt) {
       rule.url !== page.url || digest !== rule.digest ||
       rule.from && !(Date.parse(checkedAt) >= Date.parse(rule.from)) ||
       rule.until && !(Date.parse(checkedAt) < Date.parse(rule.until)) ||
-      !matchesReviewWebsite(section, rule.website ?? rule.url) || !(Date.parse(rule.checkedAt) <= Date.parse(checkedAt)))) {
+      !matchesReviewWebsite(section, rule.website ?? rule.url) || !matchesHustadvikaArticleSection(rule.url,section) || !(Date.parse(rule.checkedAt) <= Date.parse(checkedAt)))) {
     throw new Error("Operator article changed. Review the current wording before refreshing these facts.");
   }
   const source = { url: page.url, checkedAt };
