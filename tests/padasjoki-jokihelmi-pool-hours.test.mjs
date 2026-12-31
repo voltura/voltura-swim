@@ -16,11 +16,12 @@ const next=new Date("2026-12-11T12:41:00Z");
 const s=c=>c.facilities.find(f=>f.id===jokihelmiId).sections[0];
 const w=(x,date,kind="swim")=>hoursFor(x,x.hours.find(h=>h.kind===kind),date);
 const spans=(...rows)=>rows.map(([start,end])=>({start,end}));
-test("Jokihelmi accepts just the three independently reviewed exact source editions",()=>{
+test("Jokihelmi accepts just the four independently reviewed exact source editions",()=>{
   for(const digest of [
     "76faeda545b8e330fff393499e1238651de3f5a38ff88a937d7a44a61b187822",
     "b9700ad53aec867ae7b8e9a6c45480e221bc9624f7909a2520f27a327268a438",
     "4afab17483ae02bcf3b46655ea776fd05ace1c0b4c35c363c995e747d7e36f9e",
+    "4958f5c32b35bfcca4e9330882a92184c4944b9ee929bb2ce0d7719a28e96993",
   ]){
     assert.equal(isReviewedJokihelmiProjection(digest),true);
     assert.equal(isReviewedJokihelmiProjection("0"+digest.slice(1)),false);

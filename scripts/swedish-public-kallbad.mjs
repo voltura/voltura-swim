@@ -90,7 +90,8 @@ const ulricehamnArticleUrl = "https://ulricehamnskallbad.se/kallbadhuset/";
 
 function reviewedUlricehamnArticle($, source) {
   const article = $("main article .entry-content").filter((_, node) => !$(node).closest(bookingHidden).length);
-  const rows = lines($, article.clone().find(bookingHidden).remove().end().find("h1,p"));
+  const visible = article.clone().find(bookingHidden).remove().end();
+  const rows = lines($, visible.find("h1,p"));
   const text = rows.filter(row => row.startsWith("Kallbadhuset är öppet för alla, året runt, varje dag kl. "));
   const match = /kl\. (\d\d\.\d\d[-–]\d\d\.\d\d)\.$/u.exec(text[0]);
   const duplicateHours = rows.filter(row => row.startsWith("Alla dagar, året runt. Kl. "));
@@ -104,10 +105,23 @@ function reviewedUlricehamnArticle($, source) {
   const successor = match?.[1] === "06.00–22.00" && fee &&
     unique("Kallbadhuset är öppet för alla. Vid entrén finns en kortläsare där du kan få tillträde med årskort, förbetalt badkort eller vanligt betalkort.") &&
     unique("Du behöver inte vara medlem i Ulricehamns Kallbadhusförening för att besöka kallbadhuset.");
+  // A second reviewed editorial edition reverses the order of the standalone
+  // timetable sentence and no longer repeats the old combined nonmember/card
+  // paragraph. Require both exact current access statements, the matching
+  // standalone timetable, a uniquely published day fee, and no other clocks.
+  const secondHours = rows.filter(row => /^Kl\. .*alla dagar, året runt\./u.test(row));
+  const otherClockRows = lines($, visible.find("h1,h2,h3,h4,p,li")).filter(row => /\b[0-2]\d[.:]\d{2}\b/u.test(row));
+  const currentEdition = successor && $("title").length === 1 &&
+    normal($("title").text()) === "Kallbadhuset – Ulricehamns Kallbadhusförening" &&
+    secondHours.length === 1 && secondHours[0] === "Kl. 06.00–22.00 – alla dagar, året runt." &&
+    !duplicateHours.length && !rows.some(row => /Du behöver (?:inte )?vara medlem för att besöka oss\./u.test(row)) &&
+    otherClockRows.length === 2 &&
+    otherClockRows[0] === text[0] && otherClockRows[1] === secondHours[0];
+  const earlierEdition = !secondHours.length &&
+    rows.some(row => row.startsWith("Du behöver inte vara medlem för att besöka oss.") && row.endsWith("eller vanligt betalkort.")) &&
+    (duplicateHours.length ? duplicateHours.length === 1 && duplicateHours[0] === "Alla dagar, året runt. Kl. " + match?.[1] + "." : successor);
   if (article.length !== 1 || !canonical($, source, ulricehamnArticleUrl) || $("link[rel=canonical]").length !== 1 ||
-      rows[0] !== "Välkommen till kallbadhuset" || text.length !== 1 || !match ||
-      !rows.some(row => row.startsWith("Du behöver inte vara medlem för att besöka oss.") && row.endsWith("eller vanligt betalkort.")) ||
-      (duplicateHours.length ? duplicateHours.length !== 1 || duplicateHours[0] !== "Alla dagar, året runt. Kl. " + match[1] + "." : !successor)) {
+      rows[0] !== "Välkommen till kallbadhuset" || text.length !== 1 || !match || !(earlierEdition || currentEdition)) {
     throw Error("Missing Ulricehamn public hours or day access");
   }
   return { windows: clockRanges(match[1]), fee: successor ? fee[1] : undefined };

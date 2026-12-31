@@ -23158,6 +23158,19 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     const schedule = borasTeachingHoliday(hoursCalendar, previousSection, today, checkedAt);
     if (schedule) section.schedules = [...section.schedules.filter(item => item.url !== schedule.url), schedule];
   }
+  if (venue.id === "djupadalsbadet-utomhus" && venue.format === "datedKumlaOutdoor" &&
+      source.url === "https://www.djupadalsbadet.se/bad/utomhusbadet.html") {
+    const canonical = published("link[rel=canonical]").attr("href");
+    if (canonical && URL.canParse(canonical, source.url) && new URL(canonical, source.url).href === source.url &&
+        normal(published("main h1").text()) === "Utomhusbadet" &&
+        lines(published, published("main .pagecontent p").filter((_, node) =>
+          !published(node).closest("header, footer, nav, aside, [role='navigation']").length)).filter(line =>
+          line === "Omklädningsrum, toaletter, bastu, kiosk med enklare mat, dryck och snacks finns att tillgå.").length === 1) {
+      // The outdoor-bath article explicitly describes its own kiosk. The
+      // site-wide notice about a closed relaxation-area bar is independent.
+      section.amenities.cafe = { available: true, source };
+    }
+  }
   if (venue.id === "osterasbadet-utebadet") scopeOsterasFamilyTerrace(section.amenities);
   if (venue.id === "sturebadet") Object.assign(section.amenities, timetable.sturebadetOffers);
   if (venue.id === "rimbo-badhus" && lines(published, published("main li")).some(line =>

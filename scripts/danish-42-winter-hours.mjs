@@ -17,7 +17,10 @@ export const winterEditions = {
   // Both operator pages rechecked on 31 December. Only the week 53 and
   // next week programme are certified; the earlier exact editions remain valid.
   "dk-ikast-svoemmecenter": [["3569de489dd6b832a01823ce9e4001bbafd033bf57862ad5fa5ec6f5c3b3c60a", "568669d46a228aa6bbf48b273668f16080f09ae2f5ddcb5bca1122fa01cfad44", "ff820e513688c659a5eafb734b735b0240dc0c32fc43727cd8af6ec5b99cfcbb"], ["a08ed6a0005f5b8c95d79871fed41dce96de55558e7b2b0d9520139e6ee6492c", "6f04590a69b8311c5e928329e3db72ba579a1cb4cd7c86c57fadfee57d1df917", "baca564e3db1d05f3cf74deccaab9e535f1faed440deb5a082f04f779ca4826f"]],
-  "dk-sydthy-svoemmebad": ["5d310803302096a75f430f94360a864a48412c689bf97a3374049148ca95e44f"],
+  // The complete current operator article remains identical to the
+  // reviewed December 30 timetable and tariff proof. Only this separately
+  // verified document edition is accepted; no other page is relaxed.
+  "dk-sydthy-svoemmebad": [["5d310803302096a75f430f94360a864a48412c689bf97a3374049148ca95e44f", "b6c100f1540af40b602dbe85af08a4b25fe5c5f0ea75f01d35b5c2eef29722bd"]],
   // The two returned variants differ only in theme.min.css?timestamp.
   "dk-thyhallens-svoemmecenter": [["eee75659444fdcdcd8da15fa51f8859618a891cde08de6417b3858eb1fd4d484", "d807ccbb95f07ddf0c63db85f8685d9714c0bcb98514a97095d5c8ce722de906"]],
   // December 31 edition agrees on both distinct swim and sauna columns.

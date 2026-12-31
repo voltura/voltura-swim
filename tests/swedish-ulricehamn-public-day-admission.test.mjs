@@ -32,6 +32,29 @@ test("Ulricehamn replacement article retains exact current year-round public bat
   assert.throws(()=>ticket(priorPage),/Missing Ulricehamn public single-visit tariff/u);
 });
 
+test("Ulricehamn second exact editorial edition independently states matching hours and nonmember admission", () => {
+  const alternate = page.replace("<p>"+access+"</p>", "<p>Kl. 06.00–22.00 – alla dagar, året runt.</p>")
+    .replace("<p>"+hours+"</p>", "<p>Välkommen till Ulricehamns kallbadhus.<br>"+hours+"<br>Varmt välkommen!</p>");
+  assert.deepEqual(read(alternate).hours[0].week, Array.from({length:7},()=>[{start:360,end:1320}]));
+  assert.deepEqual(ticket(alternate), {prices:["Ett enstaka besök – 85 kr"],terms:["Betalas enkelt med vanligt betalkort i kortläsaren vid entrén."]});
+  for (const html of [
+    alternate.replace("Kl. 06.00–22.00 – alla dagar", "Kl. 06.00–17.00 – alla dagar"),
+    alternate.replace("Kallbadhuset – Ulricehamns Kallbadhusförening", "Restaurangen"),
+    alternate.replace("<p>Kl. 06.00", "<p hidden>Kl. 06.00"),
+    alternate.replace("<p>"+door, "<p hidden>"+door),
+    alternate.replace("<p>"+nonmember, "<p hidden>"+nonmember),
+    alternate.replace("<p>"+fee, "<p hidden>"+fee),
+    alternate.replace(fee,fee+"</p><p>"+fee.replace("85 kr","95 kr")),
+    alternate.replace(fee,fee+"</p><p>Endast medlemmar. Kl. 12.00–13.00"),
+    alternate.replace(fee,fee+"</p><p>Du behöver vara medlem för att besöka oss."),
+    alternate.replace(fee,fee+"</p><p>Alla dagar, året runt. Kl. 06.00–17.00."),
+    alternate.replace(fee,fee+"</p><p>Kl. 06.00–22.00 – alla dagar, året runt."),
+  ]) {
+    assert.throws(()=>read(html),/Ulricehamn/u);
+    assert.throws(()=>ticket(html),/Ulricehamn/u);
+  }
+});
+
 test("Ulricehamn fails closed on changed source or programme, missing/hidden access, and conflicting prices", () => {
   for (const html of [
     page.replace(url,"https://example.test/other/"),
