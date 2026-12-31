@@ -1,4 +1,18 @@
 {
+  "monas-gashaga-lidingo": [
+    {
+      "title": "Monas Simskola – publicerade kurspriser för babysim steg 1",
+      "url": "https://monasimskola.com/platser/simskola-lidingo/mona-simskola-gashaga-lidingo/",
+      "format": "monaCourse",
+      "monaFacility": {
+        "number": 28,
+        "name": "Monasimskola Gåshaga Lidingö",
+        "city": "Lidingö",
+        "address": "Värdshusvägen 7",
+        "heading": "Gåshaga – Lidingö"
+      }
+    }
+  ],
   "badcenter-norrkoping": [
     {
       "url": "https://badcenter.se/priser",
@@ -1070,6 +1084,31 @@
       "title": "Priser och badentré",
       "prices": true,
       "caption": "Övriga simhallar och utomhusbassänger"
+    },
+    {
+      "title": "Trampoolin – publicerade kurspriser för babysim steg 1",
+      "url": "https://trampoolin.com/bromma-beckomberga/",
+      "format": "trampoolinCourse",
+      "trampoolinFacility": {
+        "number": 30,
+        "name": "Bromma Beckis",
+        "city": "Vällingby",
+        "address": "Söderberga allé 80",
+        "heading": "Babysim & Simskola i Bromma, Beckomberga",
+        "group": 210
+      }
+    },
+    {
+      "title": "Monas Simskola – publicerade kurspriser för babysim steg 1",
+      "url": "https://monasimskola.com/platser/simskola-stockholm/beckomberga/",
+      "format": "monaCourse",
+      "monaFacility": {
+        "number": 4,
+        "name": "Beckomberga",
+        "city": "Bromma",
+        "address": "Söderberga Allé 80",
+        "heading": "Beckomberga simhall"
+      }
     }
   ],
   "bergsjo-simhall": [
@@ -1368,6 +1407,19 @@
       "title": "Priser och badentré",
       "prices": true,
       "caption": "Enkelbiljett simhall"
+    },
+    {
+      "title": "Trampoolin – publicerade kurspriser för babysim steg 1",
+      "url": "https://trampoolin.com/upplands-bro-simhall/",
+      "format": "trampoolinCourse",
+      "trampoolinFacility": {
+        "number": 76,
+        "name": "Upplands Bro",
+        "city": "Bro",
+        "address": "Broplan 1",
+        "heading": "Babysim, Simskola & Vuxensim i Upplands Bro, Bro Simhall",
+        "group": 210
+      }
     }
   ],
   "broby-simhall": [
@@ -1794,6 +1846,19 @@
       "heading": "Engångsentré bad",
       "lineBreakRows": true,
       "terms": "köpa på plats"
+    },
+    {
+      "title": "Trampoolin – publicerade kurspriser för babysim steg 1",
+      "url": "https://trampoolin.com/ekero-ekero-badhus/",
+      "format": "trampoolinCourse",
+      "trampoolinFacility": {
+        "number": 163,
+        "name": "Ekerö badhus",
+        "city": "Ekerö",
+        "address": "Träkvistavallen 6, ",
+        "heading": "Baby- & minisim på Ekerö badhus.",
+        "group": 210
+      }
     }
   ],
   "ekobadet-overtornea": [
@@ -6356,6 +6421,18 @@
       "prices": true,
       "priceRows": "^Badkort Norrtälje kommun (?:vuxen|pensionär–studerande|barn)(?:,)? gäller på kommunens samtliga badanläggni(?:ngar|ng|gar)",
       "requiredPriceRows": 3
+    },
+    {
+      "title": "Monas Simskola – publicerade kurspriser för babysim steg 1",
+      "url": "https://monasimskola.com/platser/simskola-norrtalje/norrtalje-badhus/",
+      "format": "monaCourse",
+      "monaFacility": {
+        "number": 73,
+        "name": "Norrtälje Badhus",
+        "city": "Norrtälje",
+        "address": "Idrottsbacken 11",
+        "heading": "Norrtälje Badhus"
+      }
     }
   ],
   "norsjo-simhall": [
@@ -8833,6 +8910,19 @@
     {
       "url": "https://trampoolin.on-courze.app/sv/schedule?facilities=120",
       "title": "Boka och se pris för familjesim"
+    },
+    {
+      "title": "Trampoolin – publicerade kurspriser för babysim steg 1",
+      "url": "https://trampoolin.com/kungsholmstorg-kungsholmen/",
+      "format": "trampoolinCourse",
+      "trampoolinFacility": {
+        "number": 120,
+        "name": "Kungsholmstorg",
+        "city": "Stockholm",
+        "address": "Södra Agnegatan 20",
+        "heading": "Simskola på Kungsholmen, Kungsholmstorg",
+        "group": 210
+      }
     }
   ],
   "trampoolin-parkmollan": [
@@ -8848,12 +8938,38 @@
       "terms": "^Kom och simma tillsammans med familj och vänner[.] Här har ni möjlighet att få hela bassängen för er själva[.] Ni (?:g|f)år tillgång till bassängen under 1 timme, leksaker samt simmaterial finns på plats som får användas[.]$",
       "requiredPriceRows": 1,
       "retainLastGoodOnFailure": true
+    },
+    {
+      "title": "Trampoolin – publicerade kurspriser för babysim steg 1",
+      "url": "https://trampoolin.com/malmo-friskis-svettis/",
+      "format": "trampoolinCourse",
+      "trampoolinFacility": {
+        "number": 49,
+        "name": "Friskis & Svettis Malmö",
+        "city": "Malmö",
+        "address": "Friisgatan 45",
+        "heading": "Simskola i Malmö, Friskis & Svettis Parkmöllan",
+        "group": 222
+      }
     }
   ],
   "trampoolin-rosenlundsbadet": [
     {
       "url": "https://trampoolin.com/sodermalm-rosenlunds-sjukhus/",
       "title": "Boka bassängen och fråga om pris"
+    },
+    {
+      "title": "Trampoolin – publicerade kurspriser för babysim steg 1",
+      "url": "https://trampoolin.com/sodermalm-rosenlunds-sjukhus/",
+      "format": "trampoolinCourse",
+      "trampoolinFacility": {
+        "number": 38,
+        "name": "Rosenlunds sjukhus ",
+        "city": "Stockholm",
+        "address": "Tideliusgatan 12, Östra Entrén ",
+        "heading": "Babysim, Simskola & Vuxensim på Södermalm, Rosenlunds sjukhus",
+        "group": 210
+      }
     }
   ],
   "tranas-simhall": [
@@ -9591,6 +9707,18 @@
       "editionHeading": "^Priser (?:HT|VT) (20\\d{2})$",
       "rows": "h2:contains('Priser') + .sa-paragraph__body div:not(:has(div,p))",
       "priceRows": "^Entr[éè] (?:Vuxen|Rabatterad|Ungdom|Barn)"
+    },
+    {
+      "title": "Monas Simskola – publicerade kurspriser för babysim steg 1",
+      "url": "https://monasimskola.com/platser/simskola-stockholm/varby-simhall/",
+      "format": "monaCourse",
+      "monaFacility": {
+        "number": 103,
+        "name": "Vårby Simhall",
+        "city": "Vårby",
+        "address": "Vårby Allé 30",
+        "heading": "Vårby simhall"
+      }
     }
   ],
   "varnamo-simhall": [
@@ -10387,6 +10515,19 @@
       "lineBreakRows": true,
       "selector": "p:contains('5 111 kr')",
       "priceRows": "^2 timmar:"
+    },
+    {
+      "title": "Monas Simskola – publicerade kurspriser för babysim steg 1",
+      "url": "https://monasimskola.com/platser/linkoping-simskola/linkoping-duva-pool/",
+      "format": "monaCourse",
+      "monaFacility": {
+        "number": 11,
+        "name": "Duva pool",
+        "city": "Linköping",
+        "address": "Snickaregatan 34 B",
+        "heading": "Duva pool",
+        "inventoryCityNull": true
+      }
     }
   ],
   "piggelins-ronnen": [

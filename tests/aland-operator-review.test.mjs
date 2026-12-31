@@ -13,11 +13,11 @@ const now = new Date("2026-12-13T08:30:00Z");
 const get = (catalogue, id) => catalogue.facilities.find(f => f.id === "ax-" + id);
 const documents = mariebadDocuments("ax", get(seed, "mariebad"));
 
-test("Åland plans independent filter checks for all eleven venues and keeps the two Mariebad PDF reviews separate", async () => {
+test("Åland plans independent filter checks for all thirteen venues and keeps the two Mariebad PDF reviews separate", async () => {
   const plan = [];
   await refreshNordicCatalogue(seed, { now, plan: (...args) => plan.push(args),
     download: () => assert.fail("Planning must not download") });
-  assert.equal(seed.facilities.length, 11);
+  assert.equal(seed.facilities.length, 13);
   for (const facility of seed.facilities) {
     const filters = plan.filter(([id, kind]) => id === facility.id && kind === "filters");
     assert.ok(filters.length, facility.id);

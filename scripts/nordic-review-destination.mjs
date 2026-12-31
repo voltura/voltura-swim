@@ -1,3 +1,4 @@
+import {correctedOdenseUniversityDestination} from "./odense-university-location.mjs";
 import { correctedSvendborgDestination } from "./danish-reviewed-locations.mjs";
 import { correctedJessheimDestination, correctedDalenDestination } from "./norwegian-reviewed-location.mjs";
 import { exactReviewedDanish42Destination } from "./danish-42-identity.mjs";
@@ -9,7 +10,7 @@ export function matchesNordicReviewPin(facility, section, destination) {
     section.environment, Boolean(section.reservationOnly)];
   if (!Array.isArray(destination) || destination.length !== actual.length ||
       !actual.every((value, i) => i === 4 || value === destination[i])) return false;
-  if (actual[4] === destination[4] || correctedJessheimDestination(facility, section, destination[4]) || correctedDalenDestination(facility, section, destination[4]) || correctedSvendborgDestination(facility,section,destination[4])) return true;
+  if (actual[4] === destination[4] || correctedJessheimDestination(facility, section, destination[4]) || correctedDalenDestination(facility, section, destination[4]) || correctedSvendborgDestination(facility,section,destination[4]) || correctedOdenseUniversityDestination(facility,section,destination[4])) return true;
   // A handful of Danish entrance/postal address pairs already have exact
   // witnesses, including the street numbers, website and coordinates.
   return section.id.startsWith("dk-") && exactReviewedDanish42Destination(facility, section, facility,
@@ -40,6 +41,6 @@ export function isNordicReviewDestination(market, facility, section, entry, revi
     facility.municipalityCode === owner.municipalityCode && section.id === seed.id &&
     matchesReviewWebsite(section, seed.website) && section.name === seed.name && section.environment === seed.environment &&
     (section.address === seed.address || market === "no" && (correctedJessheimDestination(facility, section, seed.address) || correctedDalenDestination(facility, section, seed.address)) ||
-      market === "dk" && (exactReviewedDanish42Destination(owner, seed, facility, section)||correctedSvendborgDestination(facility,section,seed.address))) &&
+      market === "dk" && (exactReviewedDanish42Destination(owner, seed, facility, section)||correctedSvendborgDestination(facility,section,seed.address)||correctedOdenseUniversityDestination(facility,section,seed.address))) &&
     Date.parse(review.checkedAt) <= Date.parse(checkedAt));
 }

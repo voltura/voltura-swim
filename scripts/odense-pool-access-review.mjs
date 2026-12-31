@@ -1,3 +1,4 @@
+import {correctedOdenseUniversityDestination} from "./odense-university-location.mjs";
 
 const prefix="https://odense-idraetspark.dk/";
 const measurementTime="2026-12-11T07:51:00.000Z";
@@ -34,7 +35,7 @@ export function applyOdensePoolAccessReview(market,facility,section,reviewed,now
      facility.operator!=="Odense Idrætspark"||facility.municipality!=="Odense"||facility.municipalityCode!=="461"||
      facility.name!==venue.name||facility.hotel||facility.upcoming||facility.sections?.length!==1||
      section.name!==venue.name||reviewed.name!==venue.name||section.environment!=="indoor"||reviewed.environment!=="indoor"||
-     section.address!==venue.address||reviewed.address!==venue.address||section.memberSwimming||section.reservationOnly)return false;
+     (section.address!==venue.address&&!correctedOdenseUniversityDestination(facility,section,venue.address))||reviewed.address!==venue.address||section.memberSwimming||section.reservationOnly)return false;
   const url=prefix+"aabningstider-og-info/svoemmehallen-"+venue.slug;
   if(section.website!==url||reviewed.website!==url)return false;
   const source={url,checkedAt:measurementTime};

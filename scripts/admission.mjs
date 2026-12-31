@@ -6,6 +6,8 @@ import { readAdmissionPdf } from "./admission-pdf.mjs";
 import { normal } from "./stockholm.mjs";
 import { collectFilbornaAdmission } from "./filborna-admission.mjs";
 import { bokaSeAdmission } from "./boka-se-admission.mjs";
+import { collectMonaCourseAdmission } from "./mona-course-admission.mjs";
+import { collectTrampoolinCourseAdmission } from "./trampoolin-course-admission.mjs";
 
 const headings = "h1,h2,h3,h4,h5,h6";
 const defaultRows = "tr,p,li";
@@ -306,6 +308,10 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
   } else if (active && rule.format === "hogbyDaySpa") {
     const { from } = hogbyDaySpaService(await fetchOfficial(rule.url), "badpaket");
     values = { prices: ["Från " + from + " kr"], terms: [] };
+  } else if (active && rule.format === "trampoolinCourse") {
+    values = await collectTrampoolinCourseAdmission(rule, fetchOfficial, today);
+  } else if (active && rule.format === "monaCourse") {
+    values = await collectMonaCourseAdmission(rule, fetchOfficial, today);
   } else if (active && rule.format === "bokaSeCards") {
     values = bokaSeAdmission(await fetchOfficial(rule.url), rule);
   } else if (active && rule.format === "bookVisitLink") {

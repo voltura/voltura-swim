@@ -1,0 +1,42 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import seed from "../public/pilots/no/catalog.v1.json" with {type:"json"};
+import {marketInventoryDigest,validateMarketCatalogue} from "../scripts/market-catalogue.mjs";
+import {addReviewedVenues} from "../scripts/nordic-reviewed-sections.mjs";
+import {nordicReviewedArticles} from "../scripts/nordic-reviewed-articles.mjs";
+import {recordNordicPoolReview} from "../scripts/nordic-reviewed-pools.mjs";
+const ids=["no-finnsnes-folkebad","no-senjahopen-svommehall","no-husoy-svommebasseng","no-vangsvik-svommebasseng","no-stonglandseidet-svommebasseng","no-gibostad-svommebasseng","no-medby-svommehall","no-fjordgard-svommebasseng"];
+const site="https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",at="2026-12-31T13:26:24.553Z";
+test("Eight Senja public venues are distinct, registry- and map-pinned, with no fabricated holiday restart or prices",()=>{
+  validateMarketCatalogue("no",seed,true);
+  const old=structuredClone(seed); old.facilities=old.facilities.filter(f=>!ids.includes(f.id));
+  assert.equal(marketInventoryDigest(old),"623857f8112c5498391532eae648b91f2e0fcdec90266c968f2721b36a8ff947");
+  const original=structuredClone(old.facilities);
+  assert.equal(addReviewedVenues(old,seed),true);
+  assert.deepEqual(old.facilities.slice(0,original.length),original);
+  assert.equal(addReviewedVenues(old,seed),false);
+  assert.equal(old.facilities.length,original.length+ids.length);
+  const found=ids.map(id=>old.facilities.find(f=>f.id===id));
+  assert.equal(new Set(found.map(f=>f.sections[0].address)).size,ids.length);
+  assert.equal(new Set(found.map(f=>f.sections[0].location.join(","))).size,ids.length);
+  for(const f of found){
+    const s=f.sections[0];assert.equal(f.municipalityCode,"5530");
+    assert.equal(s.website,site);assert.equal(s.sources.facts.url,site);
+    assert.deepEqual(s.hours,[]);assert.equal(s.admission,undefined);
+    assert.equal(s.reservationOnly,undefined);
+    assert.ok(s.visit.links.some(l=>/facebook\.com/u.test(l.url)));
+    assert.ok(s.visit.links.some(l=>l.title.startsWith("Kommunens anleggsoversikt")));
+    assert.ok(Object.values(s.amenities).every(a=>a.available===null));
+  }
+  assert.equal(found[0].sections[0].address,"Øvre Hamna 48, 9300 Finnsnes");
+  assert.deepEqual(found[0].sections[0].location,[69.23469726569331,17.996697969197545]);
+  assert.deepEqual(found[0].sections[0].pools,[{name:"Svømmebasseng",kind:"lap",length:25}]);
+  assert.ok(found.slice(1).every(f=>!f.sections[0].pools.length));
+  const page=nordicReviewedArticles("no",found[0],at,true).find(p=>p.keys.includes("dimensions"));
+  assert.equal(recordNordicPoolReview(found[0].sections[0],page.rules[0],{url:page.url,checkedAt:at},true),true);
+  const wrong=structuredClone(found[0]);wrong.sections[0].address="Other street";
+  assert.deepEqual(nordicReviewedArticles("no",wrong,at,true),[]);
+  assert.match(found[3].sections[0].visit.notes[0],/17\.30–18\.15 og 18\.15–19\.00/u);
+  assert.match(found[3].sections[0].visit.notes[0],/Oppstart etter jul er ikke bekreftet/u);
+  assert.ok(nordicReviewedArticles("no",found[3],at,true).some(p=>p.keys.includes("visitor")));
+});

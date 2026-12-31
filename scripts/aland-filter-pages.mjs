@@ -2,6 +2,8 @@ import { mariebad, previousMariebad } from "./mariebad.mjs";
 
 // Reviewed operator and local association pages. Keep the original proof date on replay.
 const sites = new Map([
+  ["ax-snacko-canvas-bastuflotte", {"website": "https://www.snackocanvashotell.com/blank", "operator": "Snäckö Canvas Hotell & Kajak", "municipality": "065", "address": "Snäckövägen 100, 22340 Geta", "environment": "mixed", "reservationOnly": true}],
+  ["ax-grona-udden-strandbastu", {"website": "https://www.gronaudden.com/aktiviteter/strandbastu", "operator": "Gröna Uddens Camping", "municipality": "478", "address": "Östernäsvägen 1 A, 22100 Mariehamn", "environment": "mixed", "reservationOnly": true}],
   ["ax-saunax", { website: "https://www.saunax.ax/", operator: "Saunax", municipality: "478", address: "Östra hamnen, 22100 Mariehamn", environment: "mixed" }],
   ["ax-mariebad", {
     website: mariebad, alternateWebsite: previousMariebad,
@@ -53,10 +55,15 @@ export function matchesAlandSite(facility) {
   return !!site && facility.sections.length === 1 && section.id === facility.id &&
     facility.operator === site.operator && facility.municipalityCode === site.municipality &&
     (section.website === site.website || Boolean(site.alternateWebsite && section.website === site.alternateWebsite)) &&
-    section.address === site.address && section.environment === site.environment;
+    section.address === site.address && section.environment === site.environment &&
+    (site.reservationOnly === undefined || Boolean(section.reservationOnly) === site.reservationOnly);
 }
 
 const pages = [
+  ["ax-snacko-canvas-bastuflotte", {"url": "https://www.snackocanvashotell.com/blank", "title": "Bastuflotte | Snäckö Canvas", "heading": "Boka en oförglömlig upplevelse!", "proof": {"sauna": "Bastun är inredd med en stor vedeldad Harvia spis"}, "checks": ["hyr bastuflotte i Getaskärgård tillsammans med vänner, kunder eller medarbetare"]}],
+  ["ax-snacko-canvas-bastuflotte", {"url": "https://www.snackocanvashotell.com/uthyrning", "title": "Uthyrning | Snäckö Canvas", "heading": "Våra upplevelser", "proof": {"relaxArea": "Halva bastun är loungedel med sittgrupp och plats för ombyte och relax."}}],
+  ["ax-grona-udden-strandbastu", {"url": "https://www.gronaudden.com/aktiviteter/strandbastu", "title": "Strandbastu | Gröna uddens camping", "heading": "Strandbastu", "proof": {"sauna": "Våra två bastubyggnader", "relaxArea": "en stunds solbad på bryggan"}}],
+  ["ax-grona-udden-strandbastu", {"url": "https://www.gronaudden.com/info/vanliga-fragor", "title": "Vanliga frågor | Gröna uddens camping", "proof": {"cafe": "besöka caféet och pizzerian när dessa är öppna"}, "checks": ["även kan bokas av dig som inte bor på campingen"]}],
   ["ax-saunax", { url: "https://www.saunax.ax/information", title: "Information | Saunax", heading: "Information", proof: { sauna: "Ombord på bastuflotten finns både ett elbastuaggregat och ett vedeldat bastuaggregat.", relaxArea: "högtalare i både bastun och i loungen" } }],
   ["ax-mariebad", {
     url: mariebad + "/bad-bassanger-och-sandstrand",

@@ -37,15 +37,15 @@ test("Åland directory matches the new facilities without lending a pool or a cl
     const resort = "ax-karingsund-resort";
     const hotel = "ax-havsvidden-poolhus";
     const expected = {
-      sauna: all, cafe: all.filter(id=>id!=="ax-saunax"), divingTower: [], classes: [...publicHalls, folkhalsan],
+      sauna: all, cafe: all.filter(id=>!["ax-saunax","ax-snacko-canvas-bastuflotte"].includes(id)), divingTower: [], classes: [...publicHalls, folkhalsan],
       gym: ["ax-alands-idrottscenter", folkhalsan, resort],
       accessible: [...publicHalls, "ax-eckero-camping-stugor"],
       babysim: ["ax-mariebad", folkhalsan], hotTub: [...mixed, hotel, resort],
-      relaxArea: [hotel, "ax-hotell-adlon", "ax-hotell-savoy", "ax-mariebad", "ax-eckero-camping-stugor", "ax-saunax"],
+      relaxArea: [hotel, "ax-hotell-adlon", "ax-hotell-savoy", "ax-mariebad", "ax-eckero-camping-stugor", "ax-saunax", "ax-grona-udden-strandbastu", "ax-snacko-canvas-bastuflotte"],
     };
     for (const [key, ids] of Object.entries(expected)) assert.deepEqual(amenity(key).sort(), ids.sort(), key);
     assert.deepEqual(matches({ spa: true }).sort(), [...mixed, "ax-mariebad", hotel].sort());
-    assert.deepEqual(matches({ environment: "outdoor" }).sort(), [...mixed, resort, "ax-saunax"].sort());
+    assert.deepEqual(matches({ environment: "outdoor" }).sort(), [...mixed, resort, "ax-saunax", "ax-grona-udden-strandbastu", "ax-snacko-canvas-bastuflotte"].sort());
     assert.deepEqual(matches({ environment: "indoor" }).sort(), all.filter(id => id !== resort));
     assert.deepEqual(matches({ booking: "hideBookingOnly" }).sort(), publicHalls);
     assert.deepEqual(matches({ booking: "bookingRequired" }).sort(), all.filter(id => !publicHalls.includes(id)));

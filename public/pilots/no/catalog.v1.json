@@ -41485,6 +41485,840 @@
           }
         }
       ]
+    },
+    {
+      "id": "no-finnsnes-folkebad",
+      "name": "Folkebadet Finnsnes",
+      "municipality": "Senja",
+      "municipalityCode": "5530",
+      "operator": "Senja kommune",
+      "directory": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+      "aliases": [
+        "Finnsnes ungdomsskole svømmebasseng",
+        "Finnsnes ungdomsskole folkebad"
+      ],
+      "sections": [
+        {
+          "id": "no-finnsnes-folkebad",
+          "name": "Folkebadet Finnsnes",
+          "website": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+          "environment": "indoor",
+          "address": "Øvre Hamna 48, 9300 Finnsnes",
+          "location": [
+            69.23469726569331,
+            17.996697969197545
+          ],
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Svømmebasseng",
+              "kind": "lap",
+              "length": 25
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": null
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            },
+            "accessible": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+              "checkedAt": "2026-12-31T13:26:24.153Z"
+            },
+            "directory": {
+              "url": "https://finnsnes.ungdomsskole.no/",
+              "checkedAt": "2026-12-31T13:27:43.742Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=%C3%98vre%20Hamna%2048&kommunenummer=5530&treffPerSide=10",
+              "checkedAt": "2026-12-31T13:27:33.376Z"
+            },
+            "hours": {
+              "url": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+              "checkedAt": ""
+            },
+            "visit": {
+              "url": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+              "checkedAt": "2026-12-31T13:26:24.153Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.senja.kommune.no/_f/p1/i1b4f4ef9-df42-4120-8843-99ddcc690f20/anlegg-senja-kommune-eksisterende-pr-161122.pdf",
+              "checkedAt": "2026-12-31T13:26:24.553Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Senja kommune oppgir svømmetilbudet ved Finnsnes ungdomsskole for innbyggerne, med Senja kommune som arrangør. Se arrangørens lenke for oppdatert adgang, åpningstider, ferieavvik og priser før besøk."
+            ],
+            "links": [
+              {
+                "title": "Kommunens svømmetilbud for innbyggerne",
+                "url": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/"
+              },
+              {
+                "title": "Aktuelle åpningstider hos arrangøren (Facebook)",
+                "url": "https://www.facebook.com/folkebadetfinnsnes/"
+              },
+              {
+                "title": "Kommunens anleggsoversikt – anlegg 65950",
+                "url": "https://www.senja.kommune.no/_f/p1/i1b4f4ef9-df42-4120-8843-99ddcc690f20/anlegg-senja-kommune-eksisterende-pr-161122.pdf"
+              },
+              {
+                "title": "Adressen til Finnsnes ungdomsskole",
+                "url": "https://finnsnes.ungdomsskole.no/"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "no-senjahopen-svommehall",
+      "name": "Senjahopen svømmehall",
+      "municipality": "Senja",
+      "municipalityCode": "5530",
+      "operator": "UIL Havørn",
+      "directory": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+      "aliases": [
+        "Senjahopen skole svømmebasseng",
+        "Senjahopen skole folkebad"
+      ],
+      "sections": [
+        {
+          "id": "no-senjahopen-svommehall",
+          "name": "Senjahopen svømmehall",
+          "website": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+          "environment": "indoor",
+          "address": "Skoleveien 12, 9386 Senjahopen",
+          "location": [
+            69.4964567673294,
+            17.483145165928327
+          ],
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": null
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            },
+            "accessible": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+              "checkedAt": "2026-12-31T13:26:24.153Z"
+            },
+            "directory": {
+              "url": "https://www.senja.kommune.no/tjenester/skole/vare-skoler/",
+              "checkedAt": "2026-12-31T13:26:24.456Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Skoleveien%2012&kommunenummer=5530&treffPerSide=10",
+              "checkedAt": "2026-12-31T13:27:02.880Z"
+            },
+            "hours": {
+              "url": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+              "checkedAt": ""
+            },
+            "visit": {
+              "url": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+              "checkedAt": "2026-12-31T13:26:24.153Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Senja kommune oppgir svømmetilbudet ved Senjahopen skole for innbyggerne, med UIL Havørn som arrangør. Se arrangørens lenke for oppdatert adgang, åpningstider, ferieavvik og priser før besøk."
+            ],
+            "links": [
+              {
+                "title": "Kommunens svømmetilbud for innbyggerne",
+                "url": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/"
+              },
+              {
+                "title": "Aktuelle åpningstider hos arrangøren (Facebook)",
+                "url": "https://www.facebook.com/profile.php?id=100064800876553"
+              },
+              {
+                "title": "Kommunens anleggsoversikt – anlegg 24801",
+                "url": "https://www.senja.kommune.no/_f/p1/i1b4f4ef9-df42-4120-8843-99ddcc690f20/anlegg-senja-kommune-eksisterende-pr-161122.pdf"
+              },
+              {
+                "title": "Adressen til Senjahopen skole",
+                "url": "https://www.senja.kommune.no/tjenester/skole/vare-skoler/"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "no-husoy-svommebasseng",
+      "name": "Husøy svømmebasseng",
+      "municipality": "Senja",
+      "municipalityCode": "5530",
+      "operator": "Husøy IL",
+      "directory": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+      "aliases": [
+        "Husøy skole svømmebasseng",
+        "Husøy skole folkebad"
+      ],
+      "sections": [
+        {
+          "id": "no-husoy-svommebasseng",
+          "name": "Husøy svømmebasseng",
+          "website": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+          "environment": "indoor",
+          "address": "Skolebakken 24, 9389 Husøy i Senja",
+          "location": [
+            69.54395166263664,
+            17.65969701524666
+          ],
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": null
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            },
+            "accessible": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+              "checkedAt": "2026-12-31T13:26:24.153Z"
+            },
+            "directory": {
+              "url": "https://www.senja.kommune.no/tjenester/skole/vare-skoler/",
+              "checkedAt": "2026-12-31T13:26:24.456Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Skolebakken%2024&kommunenummer=5530&treffPerSide=10",
+              "checkedAt": "2026-12-31T13:27:02.935Z"
+            },
+            "hours": {
+              "url": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+              "checkedAt": ""
+            },
+            "visit": {
+              "url": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+              "checkedAt": "2026-12-31T13:26:24.153Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Senja kommune oppgir svømmetilbudet ved Husøy skole for innbyggerne, med Husøy IL som arrangør. Se arrangørens lenke for oppdatert adgang, åpningstider, ferieavvik og priser før besøk."
+            ],
+            "links": [
+              {
+                "title": "Kommunens svømmetilbud for innbyggerne",
+                "url": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/"
+              },
+              {
+                "title": "Aktuelle åpningstider hos arrangøren (Facebook)",
+                "url": "https://www.facebook.com/groups/6184773065/"
+              },
+              {
+                "title": "Kommunens anleggsoversikt – anlegg 43474",
+                "url": "https://www.senja.kommune.no/_f/p1/i1b4f4ef9-df42-4120-8843-99ddcc690f20/anlegg-senja-kommune-eksisterende-pr-161122.pdf"
+              },
+              {
+                "title": "Adressen til Husøy skole",
+                "url": "https://www.senja.kommune.no/tjenester/skole/vare-skoler/"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "no-vangsvik-svommebasseng",
+      "name": "Vangsvik svømmebasseng",
+      "municipality": "Senja",
+      "municipalityCode": "5530",
+      "operator": "Vangsvik IL",
+      "directory": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+      "aliases": [
+        "Vikstranda skole svømmebasseng",
+        "Vikstranda skole folkebad"
+      ],
+      "sections": [
+        {
+          "id": "no-vangsvik-svommebasseng",
+          "name": "Vangsvik svømmebasseng",
+          "website": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+          "environment": "indoor",
+          "address": "Vikstrandveien 3, 9304 Vangsvik",
+          "location": [
+            69.17222893603247,
+            17.751594152832094
+          ],
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": null
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            },
+            "accessible": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+              "checkedAt": "2026-12-31T13:26:24.153Z"
+            },
+            "directory": {
+              "url": "https://www.senja.kommune.no/tjenester/skole/vare-skoler/",
+              "checkedAt": "2026-12-31T13:26:24.456Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Vikstrandveien%203&kommunenummer=5530&treffPerSide=10",
+              "checkedAt": "2026-12-31T13:27:02.996Z"
+            },
+            "hours": {
+              "url": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+              "checkedAt": ""
+            },
+            "visit": {
+              "url": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+              "checkedAt": "2026-12-31T13:26:24.153Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Senja kommune oppgir svømmetilbudet ved Vikstranda skole for innbyggerne, med Vangsvik IL som arrangør. Se arrangørens lenke for oppdatert adgang, åpningstider, ferieavvik og priser før besøk. Kommunens publiserte ordinære familiebading er mandager kl. 17.30–18.15 og 18.15–19.00. Oppstart etter jul er ikke bekreftet."
+            ],
+            "links": [
+              {
+                "title": "Kommunens svømmetilbud for innbyggerne",
+                "url": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/"
+              },
+              {
+                "title": "Aktuelle åpningstider hos arrangøren (Facebook)",
+                "url": "https://www.facebook.com/groups/659101347496751/"
+              },
+              {
+                "title": "Kommunens anleggsoversikt – anlegg 39621",
+                "url": "https://www.senja.kommune.no/_f/p1/i1b4f4ef9-df42-4120-8843-99ddcc690f20/anlegg-senja-kommune-eksisterende-pr-161122.pdf"
+              },
+              {
+                "title": "Adressen til Vikstranda skole",
+                "url": "https://www.senja.kommune.no/tjenester/skole/vare-skoler/"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "no-stonglandseidet-svommebasseng",
+      "name": "Stonglandseidet svømmebasseng",
+      "municipality": "Senja",
+      "municipalityCode": "5530",
+      "operator": "Sør-Tranøy IL",
+      "directory": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+      "aliases": [
+        "Stonglandet skole svømmebasseng",
+        "Stonglandet skole folkebad"
+      ],
+      "sections": [
+        {
+          "id": "no-stonglandseidet-svommebasseng",
+          "name": "Stonglandseidet svømmebasseng",
+          "website": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+          "environment": "indoor",
+          "address": "Hans Kr. Eriksens vei 8, 9392 Stonglandseidet",
+          "location": [
+            69.0870586628861,
+            17.186457924611506
+          ],
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": null
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            },
+            "accessible": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+              "checkedAt": "2026-12-31T13:26:24.153Z"
+            },
+            "directory": {
+              "url": "https://www.senja.kommune.no/tjenester/skole/vare-skoler/",
+              "checkedAt": "2026-12-31T13:26:24.456Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Hans%20Kr.%20Eriksens%20vei%208&kommunenummer=5530&treffPerSide=10",
+              "checkedAt": "2026-12-31T13:27:03.054Z"
+            },
+            "hours": {
+              "url": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+              "checkedAt": ""
+            },
+            "visit": {
+              "url": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+              "checkedAt": "2026-12-31T13:26:24.153Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Senja kommune oppgir svømmetilbudet ved Stonglandet skole for innbyggerne, med Sør-Tranøy IL som arrangør. Se arrangørens lenke for oppdatert adgang, åpningstider, ferieavvik og priser før besøk."
+            ],
+            "links": [
+              {
+                "title": "Kommunens svømmetilbud for innbyggerne",
+                "url": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/"
+              },
+              {
+                "title": "Aktuelle åpningstider hos arrangøren (Facebook)",
+                "url": "https://www.facebook.com/groups/474012026013132/"
+              },
+              {
+                "title": "Kommunens anleggsoversikt – anlegg 35282",
+                "url": "https://www.senja.kommune.no/_f/p1/i1b4f4ef9-df42-4120-8843-99ddcc690f20/anlegg-senja-kommune-eksisterende-pr-161122.pdf"
+              },
+              {
+                "title": "Adressen til Stonglandet skole",
+                "url": "https://www.senja.kommune.no/tjenester/skole/vare-skoler/"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "no-gibostad-svommebasseng",
+      "name": "Gibostad svømmebasseng",
+      "municipality": "Senja",
+      "municipalityCode": "5530",
+      "operator": "Gibostad IF",
+      "directory": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+      "aliases": [
+        "Gibostad skole svømmebasseng",
+        "Gibostad skole folkebad"
+      ],
+      "sections": [
+        {
+          "id": "no-gibostad-svommebasseng",
+          "name": "Gibostad svømmebasseng",
+          "website": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+          "environment": "indoor",
+          "address": "Lysnesveien 28, 9372 Gibostad",
+          "location": [
+            69.35437650548461,
+            18.06394923164751
+          ],
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": null
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            },
+            "accessible": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+              "checkedAt": "2026-12-31T13:26:24.153Z"
+            },
+            "directory": {
+              "url": "https://www.senja.kommune.no/tjenester/skole/vare-skoler/",
+              "checkedAt": "2026-12-31T13:26:24.456Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Lysnesveien%2028&kommunenummer=5530&treffPerSide=10",
+              "checkedAt": "2026-12-31T13:27:03.114Z"
+            },
+            "hours": {
+              "url": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+              "checkedAt": ""
+            },
+            "visit": {
+              "url": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+              "checkedAt": "2026-12-31T13:26:24.153Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Senja kommune oppgir svømmetilbudet ved Gibostad skole for innbyggerne, med Gibostad IF som arrangør. Se arrangørens lenke for oppdatert adgang, åpningstider, ferieavvik og priser før besøk."
+            ],
+            "links": [
+              {
+                "title": "Kommunens svømmetilbud for innbyggerne",
+                "url": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/"
+              },
+              {
+                "title": "Aktuelle åpningstider hos arrangøren (Facebook)",
+                "url": "https://www.facebook.com/groups/gibostadif/"
+              },
+              {
+                "title": "Kommunens anleggsoversikt – anlegg 31115",
+                "url": "https://www.senja.kommune.no/_f/p1/i1b4f4ef9-df42-4120-8843-99ddcc690f20/anlegg-senja-kommune-eksisterende-pr-161122.pdf"
+              },
+              {
+                "title": "Adressen til Gibostad skole",
+                "url": "https://www.senja.kommune.no/tjenester/skole/vare-skoler/"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "no-medby-svommehall",
+      "name": "Medby svømmehall",
+      "municipality": "Senja",
+      "municipalityCode": "5530",
+      "operator": "Søndre-Torsken IL",
+      "directory": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+      "aliases": [
+        "Medby skole svømmebasseng",
+        "Medby skole folkebad"
+      ],
+      "sections": [
+        {
+          "id": "no-medby-svommehall",
+          "name": "Medby svømmehall",
+          "website": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+          "environment": "indoor",
+          "address": "Medbyveien 109, 9395 Kaldfarnes",
+          "location": [
+            69.28143790748605,
+            17.04807455513749
+          ],
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": null
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            },
+            "accessible": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+              "checkedAt": "2026-12-31T13:26:24.153Z"
+            },
+            "directory": {
+              "url": "https://www.senja.kommune.no/tjenester/skole/vare-skoler/",
+              "checkedAt": "2026-12-31T13:26:24.456Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Medbyveien%20109&kommunenummer=5530&treffPerSide=10",
+              "checkedAt": "2026-12-31T13:27:03.166Z"
+            },
+            "hours": {
+              "url": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+              "checkedAt": ""
+            },
+            "visit": {
+              "url": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+              "checkedAt": "2026-12-31T13:26:24.153Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Senja kommune oppgir svømmetilbudet ved Medby skole for innbyggerne, med Søndre-Torsken IL som arrangør. Se arrangørens lenke for oppdatert adgang, åpningstider, ferieavvik og priser før besøk."
+            ],
+            "links": [
+              {
+                "title": "Kommunens svømmetilbud for innbyggerne",
+                "url": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/"
+              },
+              {
+                "title": "Aktuelle åpningstider hos arrangøren (Facebook)",
+                "url": "https://www.facebook.com/groups/1662646364000693/"
+              },
+              {
+                "title": "Kommunens anleggsoversikt – anlegg 24798",
+                "url": "https://www.senja.kommune.no/_f/p1/i1b4f4ef9-df42-4120-8843-99ddcc690f20/anlegg-senja-kommune-eksisterende-pr-161122.pdf"
+              },
+              {
+                "title": "Adressen til Medby skole",
+                "url": "https://www.senja.kommune.no/tjenester/skole/vare-skoler/"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "no-fjordgard-svommebasseng",
+      "name": "Fjordgård svømmebasseng",
+      "municipality": "Senja",
+      "municipalityCode": "5530",
+      "operator": "Fjordgård IL",
+      "directory": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+      "aliases": [
+        "Fjordgård skole svømmebasseng",
+        "Fjordgård skole folkebad"
+      ],
+      "sections": [
+        {
+          "id": "no-fjordgard-svommebasseng",
+          "name": "Fjordgård svømmebasseng",
+          "website": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+          "environment": "indoor",
+          "address": "Fjordgårdveien 15, 9388 Fjordgard",
+          "location": [
+            69.5048025367025,
+            17.628326575863486
+          ],
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": null
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            },
+            "accessible": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+              "checkedAt": "2026-12-31T13:26:24.153Z"
+            },
+            "directory": {
+              "url": "https://www.senja.kommune.no/tjenester/skole/vare-skoler/",
+              "checkedAt": "2026-12-31T13:26:24.456Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Fjordg%C3%A5rdveien%2015&kommunenummer=5530&treffPerSide=10",
+              "checkedAt": "2026-12-31T13:27:03.226Z"
+            },
+            "hours": {
+              "url": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+              "checkedAt": ""
+            },
+            "visit": {
+              "url": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+              "checkedAt": "2026-12-31T13:26:24.153Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Senja kommune oppgir svømmetilbudet ved Fjordgård skole for innbyggerne, med Fjordgård IL som arrangør. Se arrangørens lenke for oppdatert adgang, åpningstider, ferieavvik og priser før besøk."
+            ],
+            "links": [
+              {
+                "title": "Kommunens svømmetilbud for innbyggerne",
+                "url": "https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/"
+              },
+              {
+                "title": "Aktuelle åpningstider hos arrangøren (Facebook)",
+                "url": "https://m.facebook.com/Fjordg%C3%A5rd-IL-og-UL-Fjellheim-Infoside-195532040601409/"
+              },
+              {
+                "title": "Kommunens anleggsoversikt – anlegg 9099",
+                "url": "https://www.senja.kommune.no/_f/p1/i1b4f4ef9-df42-4120-8843-99ddcc690f20/anlegg-senja-kommune-eksisterende-pr-161122.pdf"
+              },
+              {
+                "title": "Adressen til Fjordgård skole",
+                "url": "https://www.senja.kommune.no/tjenester/skole/vare-skoler/"
+              }
+            ]
+          }
+        }
+      ]
     }
   ],
   "coverage": [

@@ -1,5 +1,10 @@
 // Individual basin details as shown on the operator page at the listed review date.
 export const norwegianPoolReviews = [
+  { sectionId:"no-finnsnes-folkebad",website:"https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+    destination:["Folkebadet Finnsnes","Senja kommune","5530","Folkebadet Finnsnes","Øvre Hamna 48, 9300 Finnsnes","indoor",false],
+    url:"https://www.senja.kommune.no/_f/p1/i1b4f4ef9-df42-4120-8843-99ddcc690f20/anlegg-senja-kommune-eksisterende-pr-161122.pdf",
+    checkedAt:"2026-12-31T13:26:24.553Z",digest:"0397deefff70e310729de20b2635c4464a6330b50887fe861219de9d19910ba9",pdfPage:7,
+    inventory:[],pools:[{name:"Svømmebasseng",kind:"lap",add:true,measuredLength:25,proof:"65950 Finnsnes ungdomsskole 25m svømmebasseng Finnsnes"}] },
   { sectionId:"no-sagene-folkebad",
     destination:["Sagene Folkebad","Oslo Badstuforening","0301","Sagene Folkebad","Sandakerveien 3, 0473 Oslo","indoor",false],
     url:"https://oslobadstuforening.no/sagene-folkebad/",

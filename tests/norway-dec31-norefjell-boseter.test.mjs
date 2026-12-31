@@ -10,7 +10,7 @@ test("Bøseter is a separately priced pool section, never a second hotel or a ch
   validateMarketCatalogue("no",seed,true);
   const old=structuredClone(seed),f=old.facilities.find(f=>f.id===id);
   f.sections.pop();
-  assert.equal(marketInventoryDigest(old),"aee19aac7f03a44ccd7a000cb590b8c1420c65602b44b8182513971533e54b2a");
+  assert.equal(marketInventoryDigest(old),"2dd9bf5100480298cae63a88549d9b5c517b8d3529c59efad07b1c0cadebf17a");
   const prior=structuredClone(f.sections[0]),total=old.facilities.length;
   assert.equal(addReviewedVenues(old,seed),true);
   assert.equal(old.facilities.length,total);

@@ -120,7 +120,20 @@ function readOdense($, venue) {
     if (matches.length !== 1 || length && !values.some(value => value.startsWith(length + " m x "))) {
       throw new Error("Missing Odense basin card or published length for " + heading);
     }
-    return { name, kind, length, temperature: waterTemperature(values, /^(\d{2}(?:,\d)?)° C$/u) };
+    // The operator card separates dimensions in metres from water depth
+    // in centimetres. Area-only descriptions are not length measurements;
+    // the University's separate variable-floor text is not the fixed
+    // competition-basin depth.
+    const dims=values.map(v=>/^(\d+(?:,\d+)?) m x (\d+(?:,\d+)?) m$/u.exec(v)).filter(Boolean);
+    const depths=values.map(v=>/^(\d+) cm(?: - (\d+) cm)?$/u.exec(v)).filter(Boolean);
+    if(dims.length>1||depths.length>1)throw Error("Ambiguous Odense basin dimensions");
+    const number=x=>Number(x.replace(",","."));
+    const width=dims[0]&&length===number(dims[0][1])?number(dims[0][2]):undefined;
+    const depth=depths[0]?[number(depths[0][1])/100,number(depths[0][2]??depths[0][1])/100]:undefined;
+    if(width!==undefined&&!(width>0&&width<100)||depth&&!(depth[0]>=0&&depth[0]<=depth[1]&&depth[1]<=10))
+      throw Error("Invalid Odense basin dimensions");
+    return { name, kind, length, ...(width!==undefined&&{width}), ...(depth&&{depth}),
+      temperature: waterTemperature(values, /^(\d{2}(?:,\d)?)° C$/u) };
   });
   const amenities = {
     divingTower: cards.some(card => card.heading === "Konkurrencebassin" &&
@@ -418,13 +431,26 @@ export function applyMunicipalPoolFilters(venue, section, html, checkedAt) {
   if (!managed || new Set(section.pools.map(pool => pool.name)).size !== section.pools.length) {
     throw new Error("Municipal catalogue basin layout changed");
   }
-  for (const { temperature, approximate, length, lanes, ...fact } of pools) {
+  const lapSource = section.pools.find(pool => pool.kind === "lap")?.lanesSource?.url;
+  const federation = lapSource?.startsWith("https://svomning.dk/haller/haller_info.php?") ? lapSource : "";
+  // Do not stamp an unreproduced/conflicting independently measured
+  // dimension just because the temperature or another basin is confirmed.
+  const geometrySafe=venue.read!==readOdense||section.pools.every(existing=>{
+    const observed=pools.find(p=>p.name===existing.name);
+    return ["width","depth"].every(key=>existing[key]===undefined||JSON.stringify(existing[key])===JSON.stringify(observed?.[key]));
+  });
+  const geometryOwned=geometrySafe&&canUpdate(section.sources.poolMeasurements,[source.url,venue.earlierMeasurements,federation]);
+  for (const { temperature, approximate, length, lanes, width, depth, ...fact } of pools) {
     let pool = section.pools.find(existing => existing.name === fact.name);
     if (!pool) {
       pool = { ...fact, ...(length && { length }) };
       section.pools.push(pool);
     }
     if (length && !pool.length && canUpdate(section.sources.poolMeasurements,[source.url])) pool.length = length;
+    if(geometryOwned){
+      if(width!==undefined&&pool.width===undefined)pool.width=width;
+      if(depth!==undefined&&pool.depth===undefined)pool.depth=depth;
+    }
     if (lanes && canUpdate(pool.lanesSource,[source.url])) Object.assign(pool,{lanes,lanesSource:source});
     if (temperature !== undefined && !pool.temperatureMinimumSource && pool.temperatureApproximate === undefined &&
         canUpdate(pool.temperatureSource, [source.url])) {
@@ -437,9 +463,7 @@ export function applyMunicipalPoolFilters(venue, section, html, checkedAt) {
       pool.temperatureSource = source;
     }
   }
-  const lapSource = section.pools.find(pool => pool.kind === "lap")?.lanesSource?.url;
-  const federation = lapSource?.startsWith("https://svomning.dk/haller/haller_info.php?") ? lapSource : "";
-  if (canUpdate(section.sources.poolMeasurements, [source.url, venue.earlierMeasurements, federation])) {
+  if (geometryOwned) {
     section.sources.poolMeasurements = source;
   }
   if (memberSwimming && canUpdate(section.sources.membership, [source.url])) {

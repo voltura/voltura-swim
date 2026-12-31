@@ -87,7 +87,8 @@ test("Palaisten explicit New Year closure only affects the named public sauna pr
   const result=read(route("fi-palaisten-sauna-marttila"));
   assert.deepEqual(result.hours[0].week[1],[{start:900,end:1200}]);
   assert.deepEqual(result.hours[0].week[4],[{start:900,end:1200}]);
-  assert.equal(result.hours[0].facilityOnly,true);
+  assert.equal(result.hours[0].facilityOnly,undefined);
+  assert.deepEqual(result.hours[1].week,Array(7).fill(null));
   assert.deepEqual(result.exceptions,[{from:"2027-01-01",to:"2027-01-01",kind:"swim",label:"Yleiset saunavuorot",intervals:[]}]);
 });
 test("Kairosmaja winter public lake sauna and dip extends to April, not smoke sauna or guessed holidays",()=>{

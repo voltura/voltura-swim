@@ -348,12 +348,21 @@ function januaryOulu($, directory, source, table, lines, today) {
   const dated = new Map(), notes = [];
   const linna = id === "fi-linnanmaan-uimahalli";
   const raatin = id === "fi-raatin-uimahalli";
+  const jatuli = id === "fi-haukiputaan-uimahalli-vesi-jatuli";
+  let abbreviatedEpiphany = false;
   const sameSpan = (a, b) => a?.start === b?.start && a?.end === b?.end;
   const fail = () => { throw new Error("Oulu dated timetable needs review"); };
   const time = String.raw`\d{1,2}(?:\.\d{2})?`;
   const row = new RegExp(`^(\\d{1,2})\\.(\\d{1,2})\\.(20\\d{2})? (suljettu|(?:avoinna )?(?:klo )?(${time})\\s*[-–]\\s*(${time}))(?:, kassa suljetaan klo (${time})| \\(palvelupiste suljetaan klo (${time})\\))?$`, "iu");
   const clock = value => value.includes(".") ? value : value + ".00";
   function override(line, dayIndex) {
+    // Vesi-Jatuli now abbreviates this single named Epiphany date to
+    // "27". Require the exact Wednesday row and the independent full
+    // four-digit Suomi.fi date below; never generalize two-digit years.
+    if (jatuli && dayIndex === 2 && line === "6.1.27 9.00-17.00") {
+      abbreviatedEpiphany = true;
+      line = "6.1.2027 9.00-17.00";
+    }
     const match = row.exec(line);
     if (!match) fail();
     const [, day, month, year, , start, end, kasa, service] = match;
@@ -424,6 +433,7 @@ function januaryOulu($, directory, source, table, lines, today) {
       notes.push("Loppiaisena halli avautuu uimahallin oman sivun mukaan klo 8. Suomi.fi ilmoittaa klo 7.");
     } else fail();
   }
+  if (abbreviatedEpiphany && !known.has("2027-01-06")) fail();
   for (const date of ["2026-12-31","2027-01-01","2027-01-06"]) {
     if (date >= first && !dated.has(date)) fail();
   }

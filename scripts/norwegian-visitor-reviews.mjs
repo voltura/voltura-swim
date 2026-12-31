@@ -1,5 +1,11 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  { sectionId:"no-vangsvik-svommebasseng",
+    destination:["Vangsvik svømmebasseng","Vangsvik IL","5530","Vangsvik svømmebasseng","Vikstrandveien 3, 9304 Vangsvik","indoor",false],
+    url:"https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+    checkedAt:"2026-12-31T13:26:24.153Z",digest:"11cb0764ec035b918acd060efdecf935afbf03c6d87365f7225f60a161512f8e",
+    note:"Senja kommune oppgir svømmetilbudet ved Vikstranda skole for innbyggerne, med Vangsvik IL som arrangør. Se arrangørens lenke for oppdatert adgang, åpningstider, ferieavvik og priser før besøk. Kommunens publiserte ordinære familiebading er mandager kl. 17.30–18.15 og 18.15–19.00. Oppstart etter jul er ikke bekreftet.",
+    visitProof:"Familiesvømming mandager i to puljer, kl. 1730-1815 og kl. 1815-1900." },
   { sectionId:"no-sagene-folkebad",
     destination:["Sagene Folkebad","Oslo Badstuforening","0301","Sagene Folkebad","Sandakerveien 3, 0473 Oslo","indoor",false],
     url:"https://oslobadstuforening.no/sagene-folkebad/",

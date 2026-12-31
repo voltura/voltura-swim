@@ -4,6 +4,7 @@ import { marketInventoryDigest } from "../../scripts/market-catalogue.mjs";
 
 // A replay may target the immutable 216-venue release that supplied these
 // fixtures or the current national review. Check identities and assignments.
+const december31TwentySeventh = "623857f8112c5498391532eae648b91f2e0fcdec90266c968f2721b36a8ff947";
 const december31TwentySixth = "8fb8972430e92c0ee88471e09242ad494947acae9b717e6eebad3e61929535e1";
 const december31TwentyFifth = "19d289598a6d30aa1af5a5f6b01f5bf32aa3cfe34658d76d7c7dbec5eaad0c79";
 const december31TwentyFourth = "7a23acb36d792a9b8c4c120a5cf9e0487a2394d151f0284866ac990d06737cb2";
@@ -35,12 +36,13 @@ const december8 = "30a8ecbbc3a1171fc2bafd4b21791aa8150215e10090ae3fa214ae22bff8e
 
 export function assertNorwegianReplay(catalogue) {
   assert.equal(catalogue.market, "no");
-  assert.ok([december8, december12, december31First, december31Second, december31Third, december31Fourth, december31Fifth, december31Sixth, december31Seventh, december31Eighth, december31Ninth, december31Tenth, december31Eleventh, december31Twelfth, december31Thirteenth, december31Fourteenth, december31Fifteenth, december31Sixteenth, december31Seventeenth, december31Eighteenth, december31Nineteenth, december31Twentieth, december31TwentyFirst, december31TwentySecond, december31TwentyThird, december31TwentyFourth, december31TwentyFifth, december31TwentySixth, reviews.no.inventorySha256].includes(marketInventoryDigest(catalogue)),
+  assert.ok([december8, december12, december31First, december31Second, december31Third, december31Fourth, december31Fifth, december31Sixth, december31Seventh, december31Eighth, december31Ninth, december31Tenth, december31Eleventh, december31Twelfth, december31Thirteenth, december31Fourteenth, december31Fifteenth, december31Sixteenth, december31Seventeenth, december31Eighteenth, december31Nineteenth, december31Twentieth, december31TwentyFirst, december31TwentySecond, december31TwentyThird, december31TwentyFourth, december31TwentyFifth, december31TwentySixth, december31TwentySeventh, reviews.no.inventorySha256].includes(marketInventoryDigest(catalogue)),
     "Unexpected Norwegian replay inventory");
 }
 
 // Older venue-addition tests reconstruct their historical inventories.
-// Remove only the two specifically reviewed later additions.
+// Remove only the specifically reviewed later additions (one new section, Sagene and the Senja cohort).
 export function withoutLaterNorwegianAdditions(facilities) {
-  return facilities.filter(f=>f.id!=="no-sagene-folkebad").map(f=>f.id==="no-norefjell-velvaere-spa"?{...f,sections:f.sections.filter(s=>s.id!=="no-norefjell-boseter-bad-trening")}:f);
+  const later=new Set(["no-sagene-folkebad","no-finnsnes-folkebad","no-senjahopen-svommehall","no-husoy-svommebasseng","no-vangsvik-svommebasseng","no-stonglandseidet-svommebasseng","no-gibostad-svommebasseng","no-medby-svommehall","no-fjordgard-svommebasseng"]);
+  return facilities.filter(f=>!later.has(f.id)).map(f=>f.id==="no-norefjell-velvaere-spa"?{...f,sections:f.sections.filter(s=>s.id!=="no-norefjell-boseter-bad-trening")}:f);
 }

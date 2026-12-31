@@ -38,3 +38,32 @@ test("Municipal all-pool pass scope and annual change witness are necessary", as
   assert(next.every(rows=>!rows.some(a=>a.title.includes("Årskort")||a.title.includes("Klippkort")||a.title.includes("6-månaderskort"))));
   assert(!(await read("2027-01-01",html.replace("125 kr (2027: 130 kr)","125 kr")))[0].some(a=>a.title.includes("Priser och badentré")));
 });
+test("Independent Mona course retains ordinary municipal priority and cannot clobber year-specific admission",async()=>{
+  const id=ids[0],course=rules[id].find(r=>r.format==="monaCourse"),spec=course.monaFacility;
+  assert.equal(rules[id][0].title,"Priser och badentré 2026");
+  assert.equal(rules[id][1].title,"Priser och badentré 2027");
+  const page='<link rel="canonical" href="'+course.url+'"><h1>'+spec.heading+'</h1><a href="https://mona.on-courze.app/sv/schedule?facilities=73">Kurser</a>';
+  const roster=[[{facility_no:73,facility_name:spec.name,facility_city:spec.city,facility_address1:spec.address}]];
+  const courseRow={facility:spec.name,facility_city:spec.city,group_no:1,group:"Babysim steg 1",course:"Babysim steg 1",
+    course_no:1,age_min:{months:3},age_max:{months:6},timetable:true,wait_only:false,group_current_cust_only:null,group_is_product:false,prerequisites:[],
+    course_start:"2027-01-19T23:00:00.000Z",course_end:"2027-03-16T23:00:00.000Z",first_timeslot_start:"2027-01-20T09:00:00.000Z",
+    web_start:"2026-12-01T23:00:00.000Z",web_end:"2027-03-16T23:00:00.000Z",price:"1888.00"};
+  const collect=async(today,fail=false,previous)=>{
+    const section={id};
+    await refreshAdmission([{name:id,sections:[section]}],rules,new Map(previous?[[id,previous]]:[]),async url=>{
+      if(url===source)return html;
+      if(url===course.url)return page;
+      if(url.includes("facilities-map")){if(fail)throw Error("course source unavailable");return roster;}
+      if(url.includes("oncourse-schedule"))return [[courseRow],[],[{}],[],{},[]];
+      return "";
+    },async(_l,fn)=>{try{return await fn()}catch{return undefined}},today+"T12:00:00Z",today);
+    return section;
+  };
+  const old=await collect("2026-12-31");
+  assert(old.admission[0].prices.includes("Vuxen från 19 år – 125 kr"));
+  assert(old.admission.find(a=>a.title===course.title).prices[0].includes("1888 kr per kurs"));
+  const next=await collect("2027-01-01",true,old);
+  assert(next.admission.find(a=>a.title==="Priser och badentré 2027").prices.includes("Vuxen från 19 år – 130 kr"));
+  assert.deepEqual(next.admission.find(a=>a.title==="Priser och badentré 2026").prices,[]);
+  assert.deepEqual(next.admission.find(a=>a.title===course.title).prices,[]);
+});

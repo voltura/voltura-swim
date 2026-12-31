@@ -2569,6 +2569,249 @@
           ]
         }
       ]
+    },
+    {
+      "id": "ax-grona-udden-strandbastu",
+      "name": "Gröna Udden – strandbastur",
+      "municipality": "Mariehamn",
+      "municipalityCode": "478",
+      "operator": "Gröna Uddens Camping",
+      "directory": "https://www.gronaudden.com/aktiviteter/strandbastu",
+      "sections": [
+        {
+          "id": "ax-grona-udden-strandbastu",
+          "name": "Gröna Udden – strandbastur",
+          "environment": "mixed",
+          "website": "https://www.gronaudden.com/aktiviteter/strandbastu",
+          "address": "Östernäsvägen 1 A, 22100 Mariehamn",
+          "location": [
+            60.091096238321,
+            19.950640797615
+          ],
+          "reservationOnly": true,
+          "nonPublicAccess": "privateHire",
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [],
+          "schedules": [],
+          "sources": {
+            "hours": {
+              "url": "https://www.gronaudden.com/aktiviteter/strandbastu",
+              "checkedAt": ""
+            },
+            "facts": {
+              "url": "https://www.gronaudden.com/aktiviteter/strandbastu",
+              "checkedAt": "2026-12-31T13:27:30.157Z"
+            },
+            "visit": {
+              "url": "https://www.gronaudden.com/info/vanliga-fragor",
+              "checkedAt": "2026-12-31T13:27:30.419Z"
+            },
+            "details": {
+              "url": "https://www.gronaudden.com/kontakt",
+              "checkedAt": "2026-12-31T13:27:33.349Z"
+            }
+          },
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.gronaudden.com/aktiviteter/strandbastu",
+                "checkedAt": "2026-12-31T13:27:30.157Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "relaxArea": {
+              "available": true,
+              "source": {
+                "url": "https://www.gronaudden.com/aktiviteter/strandbastu",
+                "checkedAt": "2026-12-31T13:27:30.157Z"
+              }
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://www.gronaudden.com/info/vanliga-fragor",
+                "checkedAt": "2026-12-31T13:27:30.419Z"
+              }
+            }
+          },
+          "booking": [
+            {
+              "title": "Boka strandbastu",
+              "url": "https://www.gronaudden.com/aktiviteter/strandbastu"
+            }
+          ],
+          "visit": {
+            "notes": [
+              "Två strandbastur för privat timbokning, för cirka 8 respektive 15 personer. Dagsgäster som inte bor på campingen är välkomna. Förhandsbokning rekommenderas.",
+              "Omklädningsrum och dusch finns i bastun. Bryggan delas med den andra bastuns gäster, eller kan bokas enskilt genom att hyra båda bastur. Dopp i havet kan kombineras med solbad på bryggan.",
+              "Café och pizzeria när de är öppna. Vissa aktiviteter är säsongs- och väderberoende; ordinarie drop-in-öppettid för bastu är inte verifierad."
+            ],
+            "links": [
+              {
+                "title": "Priser och privat bastubokning",
+                "url": "https://www.gronaudden.com/aktiviteter/strandbastu"
+              },
+              {
+                "title": "Dagsgäster och säsongsinformation",
+                "url": "https://www.gronaudden.com/info/vanliga-fragor"
+              },
+              {
+                "title": "Adress och karta för campingen",
+                "url": "https://www.gronaudden.com/kontakt"
+              }
+            ]
+          },
+          "admission": [
+            {
+              "url": "https://www.gronaudden.com/aktiviteter/strandbastu",
+              "checkedAt": "2026-12-31T13:27:30.157Z",
+              "title": "Privat strandbastu per timme",
+              "scope": "Förbokning av en bastubyggnad",
+              "prices": [
+                "1–4 personer: 30 €/timme",
+                "4+ personer: 7 €/person/timme",
+                "Större grupper: offert"
+              ],
+              "terms": [
+                "Prislistans två grupper överlappar vid exakt fyra personer; kontrollera vilket pris som gäller. Bastur rymmer cirka 8 respektive 15 personer."
+              ]
+            }
+          ],
+          "photos": [
+            {
+              "url": "https://www.gronaudden.com/sites/default/files/media/image/Bastu2.jpg",
+              "source": "https://www.gronaudden.com/aktiviteter/strandbastu",
+              "publisher": "Gröna Uddens Camping",
+              "caption": "Strandbastun vid Gröna Udden",
+              "cover": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ax-snacko-canvas-bastuflotte",
+      "name": "Snäckö Canvas – bastuflotte",
+      "municipality": "Geta",
+      "municipalityCode": "065",
+      "operator": "Snäckö Canvas Hotell & Kajak",
+      "directory": "https://www.snackocanvashotell.com/blank",
+      "sections": [
+        {
+          "id": "ax-snacko-canvas-bastuflotte",
+          "name": "Snäckö Canvas – bastuflotte",
+          "environment": "mixed",
+          "website": "https://www.snackocanvashotell.com/blank",
+          "address": "Snäckövägen 100, 22340 Geta",
+          "location": [
+            60.3568429,
+            19.7942817
+          ],
+          "reservationOnly": true,
+          "nonPublicAccess": "privateHire",
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [],
+          "schedules": [],
+          "sources": {
+            "hours": {
+              "url": "https://www.snackocanvashotell.com/blank",
+              "checkedAt": ""
+            },
+            "facts": {
+              "url": "https://www.snackocanvashotell.com/blank",
+              "checkedAt": "2026-12-31T13:27:33.038Z"
+            },
+            "visit": {
+              "url": "https://www.snackocanvashotell.com/uthyrning",
+              "checkedAt": "2026-12-31T13:28:30.905Z"
+            },
+            "details": {
+              "url": "https://book.visitaland.com/snacko-canvas-hotell-0",
+              "checkedAt": "2026-12-31T13:30:32.288Z"
+            }
+          },
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.snackocanvashotell.com/blank",
+                "checkedAt": "2026-12-31T13:27:33.038Z"
+              }
+            },
+            "relaxArea": {
+              "available": true,
+              "source": {
+                "url": "https://www.snackocanvashotell.com/uthyrning",
+                "checkedAt": "2026-12-31T13:28:30.905Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            }
+          },
+          "booking": [
+            {
+              "title": "Boka bastuflotte",
+              "url": "https://www.snackocanvashotell.com/blank"
+            }
+          ],
+          "visit": {
+            "notes": [
+              "Bokningsbar vedeldad bastuflotte för sällskap på upp till 10 personer. Operatören erbjuder uthyrning även för vänner, kunder och medarbetare; ingen ordinarie drop-in-tid är verifierad.",
+              "Flotten har ett förmak med sittgrupp för ombyte och relax. Den publicerade bastuytan avser hela flottens invändiga yta (15 m²), inte badbassäng.",
+              "Kartpunkten avser anläggningens besöksadress, inte flottens exakta position. Kontakta operatören om bokningstid och pris."
+            ],
+            "links": [
+              {
+                "title": "Bastuflotte och bokning",
+                "url": "https://www.snackocanvashotell.com/blank"
+              },
+              {
+                "title": "Uthyrning och relaxdel",
+                "url": "https://www.snackocanvashotell.com/uthyrning"
+              },
+              {
+                "title": "Adress och kontakt",
+                "url": "https://www.snackocanvashotell.com/kontakt"
+              },
+              {
+                "title": "Anläggningens kartpunkt",
+                "url": "https://book.visitaland.com/snacko-canvas-hotell-0"
+              }
+            ]
+          },
+          "photos": [
+            {
+              "url": "https://static.wixstatic.com/media/8eb5c2_848ec7ade3e64c05b0c36f662e0ff5ce~mv2.jpg/v1/crop/x_629,y_0,w_4651,h_3932/fill/w_326,h_276,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/DSC08220.jpg",
+              "source": "https://www.snackocanvashotell.com/",
+              "publisher": "Snäckö Canvas Hotell & Kajak",
+              "caption": "Bastuflottens däck vid Snäckö Canvas",
+              "cover": true
+            }
+          ]
+        }
+      ]
     }
   ],
   "coverage": [

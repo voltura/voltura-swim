@@ -1,6 +1,8 @@
+import {applyOdenseUniversityLocation} from "./odense-university-location.mjs";
 // Import reviewed operator map pins only for the same physical Danish venue.
 // These are destination points, including resort sites, not pool entrances.
 export function applyDanishLocation(facility, section, entry, checkedAt) {
+  if(applyOdenseUniversityLocation(facility,section,entry,checkedAt))return true;
   const reviewed = entry?.section;
   const source = reviewed?.sources?.location;
   if (!source || section.location != null || section.sources.location != null ||
