@@ -327,7 +327,7 @@ const pages = {
   [luster2027.url]: "a11c7ddf5a3e12a23d3596173911ab14c0e39320572e6be35745150a6716cbe1",
   // Additional tickets checked 30 December 2026.
   "https://www.polarbadet.no/priser/": "cc8b494e3be16512be7fcffc2932eeb635134f73c4481599341e5a0331d0c4cd",
-  "https://thewell.no/spa/ditt-spabesoek/priser-og-aapningstider/": "2a85fd69541981ed1b2fb3c2d67b7ac35f9e6b13a1af6a3827ee6d71b650410c",
+  "https://thewell.no/spa/ditt-spabesoek/priser-og-aapningstider/": "cae48b9cb10df92ea3df59840947295fea7dca71cb77b702689595525a032082",
   // Batch 5, Lillehammer through Namsos.
   "https://www.fetsk.no/folkebad/": "167d603c88f3cb51a0811d2606005371586c6f4655b5c88ea9d0dcc44c2060b7",
   "https://www.lorenskog.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-fritidsaktiviteter/idrett/idrettsanlegg/fjellhamar-arena-svommehall/apningstider-og-priser/": "48d526fe66b547fe071fb1a1479b22c60f9f1c6e62a47eaa263fc67e0ba5cfeb",
@@ -359,7 +359,7 @@ const pages = {
   "https://norefjellskiogspa.try.be/items/662266ace6ea4649b9047545/spainngang": "e0aa6429ee5c9bdab6f64a0a2a6b8706731fcbc59b442cfa70dd10b1fbfe6879",
   "https://www.levangerarena.no/priser/": "07885d3bcdc645d32fbe9d85fd15de73732c3063cfe3e9aa3c51e5c42aa3da23",
   "https://ostfoldbadet.no/info/priser/": "6e3aae08a00ea4d6c2e71a9a25660cf96655abc23e4be73fa5ecdedd16fce9cc",
-  "https://www.krageroresort.no/en/spa-2/": "372bcc67ce5d617596e809bad2a139649c465cdd15065ed4fcd5919f50ff6e07",
+  "https://www.krageroresort.no/en/spa-2/": "fc604dad08c16f3f2fe6c864656c1bfdc8b320d343d7dd0b277b915d1c684ab1",
   // Batch 3, Hábmer through Indre Fosen.
   "https://www.ankerskogen.no/svommehall/": "5d500818943e984fc0aef7e54f2b28bbef956df7e75333248862486038d958bd",
   "https://www.ssn.no/trening/vestfold/studentidrettssenteret-i-vestfold": "3a9eb609d135f9b4f8170b208e7b38e0d6cbc77078392403a6e23f0970b1aca5",
@@ -375,7 +375,7 @@ const pages = {
   "https://www.halden.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/idrettsanlegg/remmen-svommehall/": "6fb6334b7114e6450adfed02088b83498fb466c5153548ea459ef8cb5763a371",
   "https://ringeriksbadet.no/priser/": "3c03d41eab30856bdf2e230abcd0cc15a0c6c33d485d1b0644c72beca3fa6913",
   "https://hammerfest.kommune.no/tjenester/kultur-fritid-friluftsliv/kff/svommehaller/sanitetsbadet/": "6065c365689f37091c2161acf93795b2620c19f0d485c873948973e0ff000628",
-  "https://www.sunnmorsbadet.no/prisar": "761ef2982ac7d56dcb3116aa216c3e98110a71ddd7f47389719f5e1a76ea3ff7",
+  "https://www.sunnmorsbadet.no/prisar": "e9f18db387d852f20be4559c7bd4cd411018c16ba1b556b5d6e810ae35233449",
   // Batch 2, Drammen through Grimstad.
   "https://bolgenbad.no/priser/": "522b699de8997c4317bd17b1cf1879f5d85e842b5b7a2f3770fc4ae57b8acd15",
   "https://drammensbadet.no/billetter-og-priser/": "287c76e621258063e43c0d2709c77e46d1220d6f7a7a373d2a702d8c0ddb2ded",

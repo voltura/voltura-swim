@@ -19865,7 +19865,17 @@ function parseLuftabadet($, _venue, source, today) {
 function parseAnsiaSeason($, _venue, source, today) {
   const year = Number($("h2").toArray().map(node => normal($(node).text()))
     .find(title => /^öppettider 20\d{2}$/iu.test(title))?.match(/\d{4}/u)?.[0]);
-  const rows = lines($, $(".paragraph"));
+  if (!year) throw new Error("Missing dated Ansia outdoor schedule");
+  // The operator inserted a zero-width-only line between its season heading
+  // and clock range. Remove that formatting marker before pairing the rows.
+  const rows = lines($, $(".paragraph")).map(row => normal(row.replace(/\u200b/gu, ""))).filter(Boolean);
+  const midSummer = rows.filter(row => /midsommarafton/iu.test(row));
+  let midSummerClosed;
+  if (midSummer.length) {
+    const matches = midSummer.flatMap(row => [...row.matchAll(/Stängt midsommarafton (\d{1,2}\/\d{1,2})[.]?/giu)]);
+    midSummerClosed = matches.length === 1 && dateOf(matches[0][1], today, year);
+    if (!midSummerClosed || midSummerClosed !== holidayDates(year).midsommarafton) throw new Error("Unclear Ansia midsummer closure");
+  }
   const periods = rows.flatMap((row, index) => {
     const dates = row.match(/^(?:högsäsong|lågsäsong)\s+(\d{1,2}\s+\p{L}+)\s*[-–]\s*(\d{1,2}\s+\p{L}+)$/iu);
     if (!dates) return [];
@@ -19876,7 +19886,7 @@ function parseAnsiaSeason($, _venue, source, today) {
     if (!from || !to || from > to || !times?.length) throw new Error("Invalid Ansia season dates or hours");
     return [{ from, to, times, cutoff: cutoff && minutes(cutoff[1], cutoff[2]) }];
   });
-  if (!year || !periods.length) throw new Error("Missing dated Ansia outdoor schedule");
+  if (!periods.length) throw new Error("Missing dated Ansia outdoor schedule");
   periods.sort((a, b) => a.from.localeCompare(b.from));
   const first = periods[0].from;
   const last = periods.at(-1).to;
@@ -19890,11 +19900,12 @@ function parseAnsiaSeason($, _venue, source, today) {
   const exceptions = [];
   for (const period of periods) {
     for (let date = period.from; date <= period.to; date = addDays(date, 1)) {
-      addOverride(exceptions, swim, date, period.times);
+      const closed = date === midSummerClosed;
+      addOverride(exceptions, swim, date, closed ? [] : period.times);
       if (hasAdmissionHours) {
         const times = period.times.map(interval => ({ ...interval, end: Math.min(interval.end, period.cutoff) }))
           .filter(interval => interval.start < interval.end);
-        addOverride(exceptions, entry, date, times);
+        addOverride(exceptions, entry, date, closed ? [] : times);
       }
     }
   }

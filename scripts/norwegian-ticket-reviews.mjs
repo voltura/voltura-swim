@@ -2,6 +2,18 @@ import {sonSpaPriceReview,svettSjoPriceReview} from "./norwegian-son-spa-prices.
 import {rjukanPriceReview} from "./norwegian-rjukan-price.mjs";
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const norwegianTicketReviews = [
+  // The November 2026 municipal pool article republishes the rates effective
+  // 1 January 2025 without an end date. Preserve the effective-date wording;
+  // never relabel them as newly adopted 2027 prices.
+  {sectionId:"no-snasa-svommebasseng",
+    destination:["Snåsa svømmebasseng","Snåsa kommune","5041","Snåsa svømmebasseng","Ella Holm Bulls veg 4, 7760 Snåsa","indoor",false],
+    url:"https://www.snasa.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng/",
+    checkedAt:"2026-12-31T17:10:42.424Z",digest:"38795ecd04a3fee5c7eafd4fe279f349b947992889445665efcda1d78ae63599",
+    until:"2027-01-31T23:00:00Z",
+    proofs:["Svømmebassenget - priser pr. 01.01.2025 Billett Pris Voksne 100 Barn (0 - 15 år) og uførepensjonister 50","Familiekort 250 Månedskort for voksne 400 Månedskort for barn og uførepensjonister 200 Det ytes 50 % studentrabatt.","Sist endret 18.11.2026 08:12"],
+    offer:{title:"Publiserte billettpriser",scope:"Offentlig bading · sats oppgitt fra 1. januar 2025",
+      prices:["Voksen 100 kr","Barn 0–15 år og uførepensjonist 50 kr","Familiekort 250 kr","10 klipp: voksen 800 kr / barn og uførepensjonist 400 kr","Månedskort: voksen 400 kr / barn og uførepensjonist 200 kr"],
+      terms:["50 % studentrabatt. Prisene er fortsatt oppgitt i kommunens sist oppdaterte artikkel fra november 2026. Sjekk med kommunen ved senere prisendringer."]}},
   { sectionId:"no-volla-svommehall",
     destination:["Volla svømmehall","Triton Lillestrøm svømme- og triatlonklubb","3205","Volla svømmehall","Nittedalsgata 59, 2000 Lillestrøm","indoor",false],
     url:"https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/volla-folkebad/",

@@ -7527,8 +7527,19 @@
   ],
   "nybrostrandsbadet": [
     {
-      "url": "https://ystad.se/uppleva-och-gora/foreningsliv/boka-lokal/vara-taxor-for-hyra-av-lokaler-2026",
-      "title": "Priser och badentré"
+      "url": "https://ystad.se/uppleva-och-gora/foreningsliv/boka-lokal/vara-taxor-for-hyra-av-lokaler-2027",
+      "title": "Priser och badentré",
+      "selector": "main table:has(tr > :first-child:contains('Nybrostrandsbadet - entré'))",
+      "match": "Nybrostrandsbadet - entré",
+      "prices": true,
+      "rows": "tr",
+      "priceColumn": "2027",
+      "labelColumn": "Nybrostrandsbadet - entré",
+      "priceRows": "^(?:Barn (?:0-3|4-11|12-17) år|Vuxen|Pensionär|Säsongskort (?:Familj 4 pers varav minst 1-2 vuxna|barn (?:4-11|12-18) år|vuxen|pensionär)) ",
+      "requiredPriceRows": 10,
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "retainLastGoodOnFailure": true
     }
   ],
   "nynas-havsbad-spa": [

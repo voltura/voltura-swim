@@ -2166,23 +2166,23 @@ export const norwegianVisitorReviews = [
     sectionId: "no-vannkanten-badeland",
     website: "https://vestkantenopplevelser.no/badeland",
     destination: ["Vannkanten badeland","Vannkanten badeland","4601","Vannkanten badeland","Loddefjordveien 2, 5171 Loddefjord","indoor",false],
-    digest: "166844b5b064dff2cf26dad91094c82a0f5ba3eb32ce7ac80694274546026579",
+    digest: "e357402f7232917ddfbd91ff40b3a5657ce5d47d2db6c646c105d484ba797299",
     url: "https://vestkantenopplevelser.no/relax",
     checkedAt: "2026-12-30T04:55:39.478Z",
     amenities: {
       hotTub: "Badstu Utendørs boblebad Steam badstu",
-      sauna: "renser kroppen i steamrommet eller badstuen. Badstu Utendørs boblebad Steam badstu",
+      sauna: "nyte varmen i badstuen og steamrommet.",
     },
   },
   {
     sectionId: "no-vannkanten-badeland",
     website: "https://vestkantenopplevelser.no/badeland",
     destination: ["Vannkanten badeland","Vannkanten badeland","4601","Vannkanten badeland","Loddefjordveien 2, 5171 Loddefjord","indoor",false],
-    digest: "7e1822a719c34631d6521ab45b45aeb4e55156bc778e65efa4d5cbadbaa5ec69",
+    digest: "efd3832c9ed27e8124a6ddd780d138b5c8624eea746ee235905786acaaefc8ab",
     url: "https://www.visitbergen.com/ting-a-gjore/vestkanten-badeland-p823523",
     checkedAt: "2026-12-30T07:01:15.234Z",
     amenities: {
-      cafe: "Inkluder i ting å gjøre søk – Visit Bergen kafé",
+      cafe: "mat og drikke på ”stranden”",
     },
   },
   {

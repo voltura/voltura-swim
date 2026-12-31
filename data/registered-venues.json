@@ -56516,13 +56516,13 @@
         }
       },
       {
-        "url": "https://yasuragi.se/mat-dryck/restaurang-nagi",
-        "selector": "p:contains(\"belägen i direkt anslutning till det japanska badet\")",
+        "url": "https://yasuragi.se/mat-dryck/",
+        "selector": "main li:contains(\"Restaurang Nagi:\")",
         "keys": [
           "cafe"
         ],
         "evidence": {
-          "cafe": "^Välkommen till Restaurang Nagi, belägen i direkt anslutning till det japanska badet[.]"
+          "cafe": "^Restaurang Nagi: Belägen i anslutning till det japanska badet, slå dig ner i din yukata och njut av enkla, genuina japanska rätter[.]$"
         }
       }
     ],

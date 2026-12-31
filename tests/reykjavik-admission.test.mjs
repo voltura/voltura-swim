@@ -44,30 +44,39 @@ test("Reykjavík live tariff preserves independent scopes and rejects conflictin
     return [url,await r.text()];
   })));
   const download = urls => async url => urls.get(url);
-  const verified = parseReykjavikAdmission(pages.get(reykjavikAdmissionUrl), pages.get(reykjavikTariffNotice), stamp);
-  assert.equal(verified.prices[0],"Fullorðnir 2.100 ISK");
-  const baseline = structuredClone(live);
+  // The actual official 2027 table was published before its effective date.
+  // Inject the future boundary only to test scheduling; do not publish early.
+  const boundary = "2027-01-01T00:00:00Z";
+  const oldStamp = "2026-12-31T23:59:59Z";
+  const livePages = [pages.get(reykjavikAdmissionUrl), pages.get(reykjavikTariffNotice)];
+  assert.throws(() => parseReykjavikAdmission(...livePages, oldStamp), /Changed Reykjavík tariff evidence/u);
+  const verified = parseReykjavikAdmission(...livePages, boundary);
+  assert.deepEqual(verified.prices,["Fullorðnir 2.100 ISK", "Börn 0–9 ára í fylgd fá frítt", "Börn 10–17 ára 410 ISK"]);
+  assert.equal(verified.scope,"Stakt gjald í sund frá 1. janúar 2027");
+  const baseline = structuredClone(seed);
   const out = structuredClone(baseline);
-  assert.equal(await refreshReykjavikAdmission(out, seed, stamp, download(pages)),true);
+  await assert.rejects(refreshReykjavikAdmission(out,seed,oldStamp,download(pages)), /Changed Reykjavík tariff evidence/u);
+  assert.deepEqual(out,baseline);
+  assert.equal(await refreshReykjavikAdmission(out, seed, boundary, download(pages)),true);
   const changes = out.facilities.filter((f,i) => JSON.stringify(f)!==JSON.stringify(baseline.facilities[i]));
-  assert.deepEqual(changes.map(f=>f.id).sort(),seed.facilities.filter(f=>f.sections.some(s=>
-    s.admission?.some(item=>item.scope===verified.scope && item.url===verified.url))).map(f=>f.id).sort());
+  assert.equal(changes.length,8);
+  assert.ok(changes.every(f => live.facilities.some(l => l.id===f.id)));
   for (const facility of changes) {
     const {admission, ...rest} = facility.sections[0];
-    const {admission:_previous, ...original} = baseline.facilities.find(f=>f.id===facility.id).sections[0];
+    const {admission:previous, ...original} = baseline.facilities.find(f=>f.id===facility.id).sections[0];
     assert.deepEqual(rest,original);
-    assert.ok(admission.some(a=>a.scope===verified.scope && a.checkedAt===stamp));
+    assert.deepEqual(admission,previous.map(a=>a.url===reykjavikAdmissionUrl&&a.scope==="Stakt gjald í sund frá 8. desember 2026" ? verified : a));
   }
   const exact = ({...out,facilities:[structuredClone(select(out))]});
   const section = select(exact).sections[0];
   const annual = { ...verified, scope:"Adult annual swim", prices:["34.000 ISK"] };
-  const newer = { ...verified, checkedAt:"2026-12-11T14:38:00Z", prices:["2.200 ISK"] };
+  const newer = { ...verified, checkedAt:"2027-01-01T00:01:00Z", prices:["2.200 ISK"] };
   section.admission = [annual, newer];
-  assert.equal(await refreshReykjavikAdmission(exact, seed, stamp, download(pages)),false);
+  assert.equal(await refreshReykjavikAdmission(exact, seed, boundary, download(pages)),false);
   assert.deepEqual(section.admission,[annual,newer]);
-  const older = { ...verified, checkedAt:"2026-12-11T14:36:00Z", prices:["1.500 ISK"] };
+  const older = { ...verified, scope:"Stakt gjald í sund frá 8. desember 2026", checkedAt:oldStamp, prices:["2.100 ISK","400 ISK"] };
   section.admission = [annual,older];
-  assert.equal(await refreshReykjavikAdmission(exact, seed, stamp, download(pages)),true);
+  assert.equal(await refreshReykjavikAdmission(exact, seed, boundary, download(pages)),true);
   assert.deepEqual(section.admission,[annual,verified]);
   const alert = '<aside role="alert">Tilkynning 11. desember 2026: Stakt sundgjald fullorðinna er 2.200 kr. frá og með deginum í dag.</aside>';
   const poster = '<aside role="alert"><img src="/tariff-update.png" alt="Ný gjaldskrá frá 11. desember"></aside>';
@@ -84,7 +93,7 @@ test("Reykjavík live tariff preserves independent scopes and rejects conflictin
     assert.notEqual(changed,pages.get(url));
     const probe = new Map(pages).set(url,changed);
     const previous = structuredClone(exact);
-    await assert.rejects(refreshReykjavikAdmission(exact,seed,"2026-12-11T14:39:00Z",download(probe)),/Changed Reykjavík tariff evidence/u);
+    await assert.rejects(refreshReykjavikAdmission(exact,seed,"2027-01-01T00:01:00Z",download(probe)),/Changed Reykjavík tariff evidence/u);
     assert.deepEqual(exact,previous);
   }
 });
@@ -95,6 +104,7 @@ test("Reykjavík decision's empty Drupal wrapper ID can rotate without certifyin
   const rotating = decision.replace(/js-view-dom-id-[a-f0-9]{64}/gu, "js-view-dom-id-" + "7".repeat(64));
   const parsed = parseReykjavikAdmission(page, rotating, "2026-12-31T04:50:00Z");
   assert.deepEqual(parsed.prices, ["Fullorðnir 2.100 ISK", "Börn 0–9 ára í fylgd fá frítt", "Börn 10–17 ára 400 ISK"]);
+  assert.throws(() => parseReykjavikAdmission(page, rotating, "2027-01-01T00:00:00Z"), /Changed Reykjavík tariff evidence/u);
   assert.throws(() => parseReykjavikAdmission(page, rotating.replace(/(<div class="js-view-dom-id-[a-f0-9]{64}">)/u, "$1<aside role='alert'>Nýtt gjald</aside>"), "2026-12-31T04:50:00Z"), /Changed Reykjavík tariff evidence/u);
   assert.throws(() => parseReykjavikAdmission(page, rotating.replace("hækkar úr 1.500 kr. í 2.100 kr.","hækkar úr 1.500 kr. í 2.200 kr."), "2026-12-31T04:50:00Z"), /Changed Reykjavík tariff evidence/u);
 });

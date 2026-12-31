@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { isDeepStrictEqual as same } from "node:util";
 import { load } from "cheerio";
 import { fetchSourceResponse, readSourceResponse } from "./source-response.mjs";
+import { reviewedArticleFingerprint } from "./nordic-review-article-source.mjs";
 
 const hol = {
   id:"dk-holbaek-svoemmecenter", name:"Holbæk Svømmecenter", operator:"Holbæk Sportsby", municipality:"Holbæk", code:"316",
@@ -129,8 +130,40 @@ async function checkHolbaekWinter(day, fetchImpl) {
 }
 
 
+// Griffen publishes a separate Christmas/New Year programme and repeats
+// the reservation-only terms. Never turn building hours into availability.
+const spaWinterReview=Date.parse("2026-12-31T17:20:18.283Z");
+const spaWinterFrom="2026-12-25";
+const spaWinterTo="2027-01-31";
+const spaBookingNote="Spaen kræver en bestilt spatid. Dagsgæster (16+) booker direkte hos hotellet; tre timer fra ankomst. Tiderne er ikke bookbare tider.";
+export function griffenWinterProgramme(source) {
+  const scope=period(spaWinterFrom,spaWinterTo);
+  return {hours:[
+    group("swim","Spa",source,scope,Array.from({length:7},(_,i)=>i<4?rows([[420,600],[900,1200]]):rows([[420,1200]])),[]),
+    group("entry","Sidste indgang ikke bekræftet",source,scope,unknownWeek(),[spaBookingNote]),
+  ],exceptions:[
+    {from:"2026-12-25",to:"2026-12-30",kind:"swim",label:"Spa",intervals:rows([[420,1200]])},
+    {from:"2026-12-31",to:"2026-12-31",kind:"swim",label:"Spa",intervals:rows([[420,1020]])},
+    {from:"2027-01-01",to:"2027-01-03",kind:"swim",label:"Spa",intervals:rows([[420,1200]])},
+  ]};
+}
+async function checkGriffenWinter(fetchImpl) {
+  // The exact current article includes the holiday timetable, age limit,
+  // booking caveat, and explicitly separate events outside ordinary hours.
+  for(const [url,title,digest] of [
+    [spa.url,sources.spa[1],"b4233b117ba1f5a2662548aa43ae98ab6b45c581185c056fd0811df34810e192"],
+    [spa.directory,sources.spaPrices[1],"b9d40ddaf2f81cad42dc7ed1539c1edda2fb08d69ae1ff97166cca924ce6b969"],
+  ]) {
+    const html=await fetchExact(url,"text/html",fetchImpl),page=load(html);
+    const article=reviewedArticleFingerprint(html,url);
+    if(article.digest!==digest||article.title!==title||article.canonical!==url||page("head base").length)
+      fail("Griffen winter hours or booking conditions changed");
+  }
+}
+
 function times(v,source) {
   if(v===hol && Date.parse(source.checkedAt)>=winterReview) return holbaekWinterProgramme(source);
+  if(v===spa && Date.parse(source.checkedAt)>=spaWinterReview) return griffenWinterProgramme(source);
   if(v===spa)return {
     hours:[
       group("swim","Spa",source,period(from,spaEnd),
@@ -228,11 +261,11 @@ function facts(v,s,checkedAt,{place,prices}) {
   }];
 }
 export const holbaekGriffenPools=[hol,spa].map(v=>({id:v.id,url:v.url,
-  ...(v===hol && {through:winterEnd, extraUrl:calendarPage}),
+  ...(v===hol ? {through:winterEnd, extraUrl:calendarPage} : {through:spaWinterTo}),
   async collect(context) {
   const {facility,section,source,fetchImpl}=context, stamp=Date.parse(source.checkedAt);
   const day=Number.isFinite(stamp)?timezone.format(stamp):"";
-  if(!identity(v,facility,section)||source.url!==v.url||day<from||day>(v===hol?winterEnd:spaEnd)) fail("venue identity or calendar edition changed");
+  if(!identity(v,facility,section)||source.url!==v.url||day<from||day>(v===hol?winterEnd:stamp>=spaWinterReview?spaWinterTo:spaEnd)) fail("venue identity or calendar edition changed");
   verifyOwnership(v,section,source);
   if(v===hol && stamp>=winterReview){
     await checkHolbaekWinter(day,fetchImpl);
@@ -247,6 +280,10 @@ export const holbaekGriffenPools=[hol,spa].map(v=>({id:v.id,url:v.url,
     const prices=needsDanishAdmission2026(section,source.checkedAt) && await Promise.allSettled([checkBytes(holPrice,"image/jpeg","563c43443d5606f2075b280f53dca9b7bcc187289cf4ffaf1d80532a0bcafaf3",fetchImpl),
       checkHTML(sources.holTerms,fetchImpl)]);
     facts(v,section,source.checkedAt,{place:true,prices:prices && prices.every(p=>p.status==="fulfilled")});
+  } else if(stamp>=spaWinterReview){
+    // The independently sourced price, pool facts and amenities are
+    // preserved; revalidation here concerns opening/booking hours only.
+    await checkGriffenWinter(fetchImpl);
   } else {
     await checkHTML(sources.spa,fetchImpl);
     const [experience,price]=await Promise.allSettled([checkHTML(sources.spaGallery,fetchImpl),checkHTML(sources.spaPrices,fetchImpl)]);

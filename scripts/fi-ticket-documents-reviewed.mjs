@@ -177,6 +177,48 @@ export const finnishTicketDocumentReviews = [
   },
 
   {
+    // The same approved tariff PDF names both Kuopio pools on page one.
+    // Keep a separate exact former row and Lippumäki-specific rentals;
+    // the collector groups both by the already-reviewed shared document.
+    section:"fi-lippumaen-uimahalli",
+    market:"fi",
+    owner:"Lippumäen uimahalli",operator:"Kuopio",
+    name:"Lippumäen uimahalli",website:"https://www.kuopio.fi/kohteet/lippumaen-uimahalli/",
+    code:"297",environment:"indoor",address:"Petosentie 8, 70820 KUOPIO",
+    url:"https://kuopio.oncloudos.com/vhp/3C0A6976X5DEFX4439X9538XD9BD3F5DCFDF.270061.PDF",
+    listing:"https://kuopio.oncloudos.com/cgi/DREQUEST.PHP?page=official_decision&id=3C0A6976X5DEFX4439X9538XD9BD3F5DCFDF",
+    type:"application/pdf",
+    sha256:"f406e0664e8c8a0485316ee86bd8fc856d0a64eacbc5a3a0676ed9e7a68ae17e",
+    checkedAt:"2026-12-31T17:12:00.720Z",
+    verifiedAt:"2026-12-31T17:12:00.720Z",
+    digest:"ffbfdb945a56e723363f0fff217e18ca6ad14f9dcfde56841f1087f7e7dd0e90",
+    evidence:["Viranhaltijapäätös 24/2026","Liikuntapaikkapalveluiden hinnoittelu vuodelle 2027","Uimahallien hinnasto SwimTicketDocumentLink","liikuntapaikkapalveluiden päällikkö"],
+    from:"2027-01-01",through:"2027-12-31",
+    formerUrl:"https://www.kuopio.fi/kohteet/lippumaen-uimahalli/",
+    formerDigest:"5da4ea1ecbd214bcde45dd477a5dbdee15c928fde1f9d2e0469c8b935af2140a",
+    offer:{
+      title:"Lippumäen uimahallin hinnasto 1.1.2027 alkaen",
+      prices:[
+        "Uinti yli 18-vuotiaat 8 €, aleryhmät 6 €, alle 18-vuotiaat 5,50 €",
+        "Kuntosali ja uinti yli 18-vuotiaat 11 €, aleryhmät 8 €, alle 18-vuotiaat 7 €",
+        "Uintisarjakortti 10 kertaa: aikuiset 72 €, aleryhmät 54 €, alle 18 v. 49,50 €",
+        "Uintisarjakortti 25 kertaa: aikuiset 160 €, aleryhmät 120 €, alle 18 v. 110 €",
+        "Kuntosali ja uinti 10 kertaa: aikuiset 99 €, aleryhmät 72 €, alle 18 v. 63 €",
+        "Kuntosali ja uinti 25 kertaa: aikuiset 220 €, aleryhmät 160 €, alle 18 v. 140 €",
+        "Liikkuva Kuopio -ranneke sarjatuotteille 8 €",
+        "Eläkeläisten hyvinvointiranneke 1 v. 129 €, 6 kk 84,50 €; pitkäaikaissairaiden kausiranneke 109 € (myöntämisehdot kaupungilta)",
+        "Uima-asun tai pyyhkeen vuokra 3,50 €/kerta; kertakäyttöpefletti 0,50 €",
+      ],
+      terms:[
+        "Hinnasto voimassa 1.1.2027 alkaen, liikuntapaikkapalveluiden päällikön päätös 16.12.2026 §24/2026. Sama hinnasto kattaa Lippumäen ja Kuntolaakson uimahallit.",
+        "Alle 5-vuotiaat maksutta maksavan aikuisen seurassa.",
+        "Käyttöaika 2,5 h sisääntulon ja poistumisen leimauksista; käyttöajan ylityksestä veloitetaan toinen käyntikerta. Kuntosalimaksuun sisältyy uinti saman 2,5 h puitteissa.",
+        "Sarjakortit henkilökohtaisia; aleryhmän sarjakortteja voi ostaa yhden kerrallaan. Aleryhmät eläkeläiset, opiskelijat, varusmiehet ja siviilipalveluksessa olevat, invalidit ja työttömät; todistus vaaditaan.",
+      ],
+    },
+  },
+
+  {
     "section": "fi-saarijarven-uimahalli",
     "owner": "Saarijärven uimahalli",
     "operator": "Saarijärvi",
