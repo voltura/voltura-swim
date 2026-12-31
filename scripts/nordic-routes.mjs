@@ -1,3 +1,4 @@
+import { munkeboHolidayRoute } from "./funen-pool-hours.mjs";
 import { moenaRoute } from "./danish-moena-winter-hours.mjs";
 import { skienSeasonalRoute } from "./norwegian-skien-seasonal.mjs";
 import { vordingborgRoute } from "./danish-vordingborg-hours.mjs";
@@ -90,7 +91,7 @@ export function nordicRoute(market, facility, now, frederiksbergInScope) {
   const iceland = market === "is" ? icelandPools.find(entry => entry.id === facility.id) : undefined;
   if (iceland?.destination && !iceland.destination(facility,section)) return;
   const danish = market === "dk"
-    ? slagelseHolidayRoute(facility, now) ?? boseiPublicHoursRoute(facility, now) ?? videbaekClosureRoute(facility, now) ?? odsherredYearEndRoute(facility, now) ?? danishDetailedRoute(facility, now) ?? brammingRoute(facility, now) ?? tommerupRoute(facility, now) ?? vordingborgRoute(facility, now) ?? moenaRoute(facility, now) ?? kildeskovRoute(jetsmarkRoute(danishPools.find(entry => entry.id === facility.id), now), now)
+    ? slagelseHolidayRoute(facility, now) ?? boseiPublicHoursRoute(facility, now) ?? videbaekClosureRoute(facility, now) ?? odsherredYearEndRoute(facility, now) ?? danishDetailedRoute(facility, now) ?? brammingRoute(facility, now) ?? tommerupRoute(facility, now) ?? vordingborgRoute(facility, now) ?? moenaRoute(facility, now) ?? munkeboHolidayRoute(facility, now) ?? kildeskovRoute(jetsmarkRoute(danishPools.find(entry => entry.id === facility.id), now), now)
     : undefined;
   if (danish?.matches && !danish.matches(facility, section)) return { filtersOnly: true };
   const finnishPool = market === "fi" ? finnishPools.find(entry => entry.id === facility.id) : undefined;

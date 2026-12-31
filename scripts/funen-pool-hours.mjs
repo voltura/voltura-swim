@@ -2,6 +2,8 @@ import { createHash } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
 import { load } from "cheerio";
 import { fetchSourceResponse, readSourceResponse } from "./source-response.mjs";
+import { isMunkeboMeasuredChild } from "./funen-visitor-facts.mjs";
+import { winterDocument } from "./nordic-winter-document.mjs";
 
 const hash = value => createHash("sha256").update(value).digest("hex");
 const calendar = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Copenhagen" });
@@ -155,3 +157,118 @@ export const funenPoolHours = definitions.map(v => ({
     return snapshot(v, source);
   },
 }));
+
+// The operator removed the annual 2026 poster link and published a new
+// dated announcement. It establishes the holiday only, not a 2027 timetable.
+const munkNews = munkebo + "nyhed-1/";
+const munkPool = munkebo + "portfolio/svoemmehal/";
+const munkModernFrom = "2026-12-31";
+const munkHolidayFrom = "2026-12-21", munkHolidayUntil = "2027-01-01";
+const munkSwimLabel = "Offentlig svømning i juleferien";
+const munkEntryLabel = "Sidste indgang ikke bekræftet i juleferien";
+const munkSources = [
+  [munkebo, "38d19b9927189257457a91d30bc75c7c08d643d128ad95c4ac9e1621185a1558"],
+  [munkNews, "837624366216d4c2b6035041b4c43179f291d667ec3aa31cdd5e67669a284a44"],
+  [munkPool, "010b12d20b9e0aebd93dc4fa1609799199d5353e407ae351ae7361f4809793c1"],
+];
+
+function munkModernDestination(facility, section) {
+  const v = definitions[1], pool = section?.pools?.[0], child = section?.pools?.[1];
+  return facility.id === v.id && facility.name === v.name && facility.municipality === v.municipality &&
+    facility.municipalityCode === v.code && facility.operator === "" && facility.directory === fallbackDirectory &&
+    !facility.hotel && !facility.upcoming && facility.sections.length === 1 && section.id === v.id &&
+    section.name === v.name && section.address === v.address && section.website === v.home && section.environment === "indoor" &&
+    isDeepStrictEqual(section.location, v.point) && !section.reservationOnly && !section.memberSwimming &&
+    !section.statusRequired && !section.outdoorStatusRequired && !section.closure && !section.holidays.length &&
+    pool?.name === "25 m bassin" && pool.kind === "lap" && pool.length === 25 && pool.lanes === 6 && !pool.restricted &&
+    pool.swimLength === undefined && pool.lanesSource?.url === fallbackDirectory + "haller_info.php?id=155&tilf=111" &&
+    (section.pools.length === 1 || section.pools.length === 2 && isMunkeboMeasuredChild(child));
+}
+
+function munkVerifyModern(home, news, pool) {
+  for (const [i, html] of [home, news, pool].entries()) {
+    const [url, digest] = munkSources[i], page = winterDocument(html);
+    if (page.canonical !== url || page.digest !== digest) throw Error("Munkebo December holiday source changed: " + url);
+  }
+  const $ = load(home);
+  const title = $('h3.entry-title a[href="' + munkNews + '"]').filter((_, node) => norm($(node).text()) === "Åbningstider – jul & nytår");
+  const dated = title.parent().parent().find('span.entry-date a[href="' + munkNews + '"]');
+  if (title.length !== 1 || dated.length !== 1 || norm(dated.text()) !== "15. december 2026")
+    throw Error("Munkebo holiday announcement year changed");
+  const article = load(news);
+  article("script,style,noscript,template,[hidden],[inert],[aria-hidden=true i],s,del,strike").remove();
+  article("[style]").filter((_, node) => /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\b/iu.test(article(node).attr("style") ?? "")).remove();
+  const heading = article("p").filter((_, node) => norm(article(node).children("strong").first().text()) === "Svømmehallen:");
+  if (heading.length !== 1) throw Error("Munkebo public swimming block changed");
+  heading.find("br").replaceWith("\n");
+  if (!isDeepStrictEqual(heading.text().split("\n").map(norm).filter(Boolean), [
+    "Svømmehallen:", "21.-24. dec. – kl. 06:30-12:00", "25. & 26. dec. – Lukket",
+    "27.-30. dec. – kl. 07:00-13:00", "31. dec. & 1. jan. – Lukket",
+  ])) throw Error("Munkebo holiday swimming dates changed");
+  const facts = load(pool);
+  if (!facts("body").text().includes("Billetsalget slutter 35 minutter før lukketid."))
+    throw Error("Munkebo ticket cutoff changed");
+}
+
+function munkModernSnapshot(source, historical = []) {
+  const hours = [...historical,
+    { label: munkSwimLabel, kind: "swim", facilityOnly: true, week: Array(7).fill(null), validFrom: munkHolidayFrom,
+      validTo: munkHolidayUntil, source, notes: ["Tiderne er svømmehallens offentliggjorte åbningstider."] },
+    { label: munkEntryLabel, kind: "entry", week: Array(7).fill(null), validFrom: munkHolidayFrom, validTo: munkHolidayUntil,
+      source, notes: ["Billetsalget slutter 35 minutter før lukketid; sidste indgang er ikke angivet."] },
+  ];
+  const exceptions = Array.from({ length: 12 }, (_, i) => {
+    const date = new Date(Date.UTC(2026, 11, 21 + i)).toISOString().slice(0, 10);
+    const intervals = i <= 3 ? [{ start: 390, end: 720 }] : i >= 6 && i <= 9 ? [{ start: 420, end: 780 }] : [];
+    return ["swim", "entry"].map(kind => ({
+      from: date, to: date, kind, label: kind === "swim" ? munkSwimLabel : munkEntryLabel,
+      ...(intervals.length && kind === "entry" ? {unconfirmed:true} : {intervals}),
+    }));
+  }).flat();
+  return { hours, exceptions, hoursSupplement: { url:munkebo, checkedAt:source.checkedAt } };
+}
+
+function munkHistorical(section, source) {
+  const v = definitions[1], prior = section.sources?.hours;
+  if (prior && !section.hours.length && !section.exceptions.length && !prior.checkedAt &&
+      prior.url === munkebo && !section.sources.hoursSupplement) return [];
+  if (!prior || !(Date.parse(prior.checkedAt) <= Date.parse(source.checkedAt))) throw Error("Munkebo prior hours date changed");
+  if (prior.url === munkebo) {
+    const old = snapshot(v, prior);
+    if (!isDeepStrictEqual(section.hours, old.hours) || !isDeepStrictEqual(section.exceptions, old.exceptions) ||
+        !isDeepStrictEqual(section.sources.hoursSupplement, old.hoursSupplement)) throw Error("Munkebo prior annual poster programme changed");
+    return old.hours.map(group => ({ ...group, validTo: "2026-12-20" }));
+  }
+  if (prior.url !== munkNews) throw Error("Munkebo existing hours source changed");
+  const archived = section.hours.filter(group => group.source.url === munkebo);
+  if (archived.length) {
+    const archive = archived[0].source;
+    if (!(Date.parse(archive.checkedAt) <= Date.parse(prior.checkedAt)) ||
+        !isDeepStrictEqual(archived, snapshot(v, archive).hours.map(group => ({ ...group, validTo: "2026-12-20" }))))
+      throw Error("Munkebo historical hours changed");
+  }
+  const old = munkModernSnapshot(prior, archived);
+  if (!isDeepStrictEqual(section.hours, old.hours) || !isDeepStrictEqual(section.exceptions, old.exceptions) ||
+      !isDeepStrictEqual(section.sources.hoursSupplement, old.hoursSupplement)) throw Error("Munkebo current holiday programme changed");
+  return archived;
+}
+
+const munkModernRoute = {
+  id: definitions[1].id, url: munkNews, extraUrl: munkebo, through: munkHolidayUntil,
+  matches: munkModernDestination,
+  async collect({source, facility, section, fetchImpl}) {
+    const date = calendar.format(new Date(source.checkedAt));
+    if (source.url !== munkNews || date < munkModernFrom || date > munkHolidayUntil || !munkModernDestination(facility,section))
+      throw Error("Munkebo dated holiday programme needs review");
+    const historical = munkHistorical(section,source);
+    const [home,news,pool] = await Promise.all(munkSources.map(([url]) => fetchExact(url,"text",fetchImpl)));
+    munkVerifyModern(home,news,pool);
+    return munkModernSnapshot(source,historical);
+  },
+};
+
+export function munkeboHolidayRoute(facility, now) {
+  if (facility.id !== definitions[1].id || calendar.format(now) < munkModernFrom) return;
+  if (calendar.format(now) > munkHolidayUntil) return {...munkModernRoute,matches:()=>false};
+  return munkModernRoute;
+}

@@ -1,0 +1,255 @@
+{
+  "hours": [
+    {
+      "label": "Offentlig åbningstid i svømmehallen",
+      "kind": "swim",
+      "facilityOnly": true,
+      "validFrom": "2026-12-11",
+      "validTo": "2026-12-31",
+      "week": [
+        [
+          {
+            "start": 390,
+            "end": 720
+          }
+        ],
+        [
+          {
+            "start": 540,
+            "end": 660
+          }
+        ],
+        [
+          {
+            "start": 390,
+            "end": 600
+          }
+        ],
+        [
+          {
+            "start": 1140,
+            "end": 1260
+          }
+        ],
+        [
+          {
+            "start": 390,
+            "end": 720
+          },
+          {
+            "start": 900,
+            "end": 1200
+          }
+        ],
+        [
+          {
+            "start": 420,
+            "end": 780
+          }
+        ],
+        [
+          {
+            "start": 420,
+            "end": 780
+          }
+        ]
+      ],
+      "notes": [
+        "Tiderne er svømmehallens offentliggjorte åbningstider, ikke et særskilt tidspunkt for opkald fra vandet.",
+        "Billetsalget slutter 35 minutter før lukketid, den 24. december kl. 11.25. Det er ikke bekræftet, hvornår sidste indgang er.",
+        "Kalenderen skelner mellem banesvømning og fri svømning; se det officielle skema. Varmtvandsbassinet er åbent i de offentlige åbningstider."
+      ],
+      "source": {
+        "url": "https://www.kertemindesport.dk/",
+        "checkedAt": "2026-12-15T10:15:49.318Z"
+      }
+    },
+    {
+      "label": "Sidste indgang ikke bekræftet",
+      "kind": "entry",
+      "validFrom": "2026-12-11",
+      "validTo": "2026-12-31",
+      "week": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "notes": [],
+      "source": {
+        "url": "https://www.kertemindesport.dk/",
+        "checkedAt": "2026-12-15T10:15:49.318Z"
+      }
+    }
+  ],
+  "exceptions": [
+    {
+      "from": "2026-12-21",
+      "to": "2026-12-21",
+      "kind": "swim",
+      "intervals": [
+        {
+          "start": 390,
+          "end": 720
+        }
+      ]
+    },
+    {
+      "from": "2026-12-21",
+      "to": "2026-12-21",
+      "kind": "entry",
+      "unconfirmed": true
+    },
+    {
+      "from": "2026-12-22",
+      "to": "2026-12-22",
+      "kind": "swim",
+      "intervals": [
+        {
+          "start": 390,
+          "end": 720
+        }
+      ]
+    },
+    {
+      "from": "2026-12-22",
+      "to": "2026-12-22",
+      "kind": "entry",
+      "unconfirmed": true
+    },
+    {
+      "from": "2026-12-23",
+      "to": "2026-12-23",
+      "kind": "swim",
+      "intervals": [
+        {
+          "start": 390,
+          "end": 720
+        }
+      ]
+    },
+    {
+      "from": "2026-12-23",
+      "to": "2026-12-23",
+      "kind": "entry",
+      "unconfirmed": true
+    },
+    {
+      "from": "2026-12-24",
+      "to": "2026-12-24",
+      "kind": "swim",
+      "intervals": [
+        {
+          "start": 390,
+          "end": 720
+        }
+      ]
+    },
+    {
+      "from": "2026-12-24",
+      "to": "2026-12-24",
+      "kind": "entry",
+      "unconfirmed": true
+    },
+    {
+      "from": "2026-12-25",
+      "to": "2026-12-25",
+      "kind": "swim",
+      "intervals": []
+    },
+    {
+      "from": "2026-12-25",
+      "to": "2026-12-25",
+      "kind": "entry",
+      "intervals": []
+    },
+    {
+      "from": "2026-12-26",
+      "to": "2026-12-26",
+      "kind": "swim",
+      "intervals": []
+    },
+    {
+      "from": "2026-12-26",
+      "to": "2026-12-26",
+      "kind": "entry",
+      "intervals": []
+    },
+    {
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "kind": "swim",
+      "intervals": [
+        {
+          "start": 420,
+          "end": 780
+        }
+      ]
+    },
+    {
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "kind": "entry",
+      "unconfirmed": true
+    },
+    {
+      "from": "2026-12-29",
+      "to": "2026-12-29",
+      "kind": "swim",
+      "intervals": [
+        {
+          "start": 420,
+          "end": 780
+        }
+      ]
+    },
+    {
+      "from": "2026-12-29",
+      "to": "2026-12-29",
+      "kind": "entry",
+      "unconfirmed": true
+    },
+    {
+      "from": "2026-12-30",
+      "to": "2026-12-30",
+      "kind": "swim",
+      "intervals": [
+        {
+          "start": 420,
+          "end": 780
+        }
+      ]
+    },
+    {
+      "from": "2026-12-30",
+      "to": "2026-12-30",
+      "kind": "entry",
+      "unconfirmed": true
+    },
+    {
+      "from": "2026-12-31",
+      "to": "2026-12-31",
+      "kind": "swim",
+      "intervals": []
+    },
+    {
+      "from": "2026-12-31",
+      "to": "2026-12-31",
+      "kind": "entry",
+      "intervals": []
+    }
+  ],
+  "sources": {
+    "hours": {
+      "url": "https://www.kertemindesport.dk/",
+      "checkedAt": "2026-12-15T10:15:49.318Z"
+    },
+    "hoursSupplement": {
+      "url": "https://www.kertemindesport.dk/wp-content/uploads/2026/04/Kalender_2026_a4.png",
+      "checkedAt": "2026-12-15T10:15:49.318Z"
+    }
+  }
+}

@@ -46,6 +46,13 @@ const venues = new Map([
   }],
 ]);
 
+export function isMunkeboMeasuredChild(pool) {
+  return pool?.name === "Børnebassin" && pool.kind === "leisure" && pool.length === 12.5 && pool.width === 6 &&
+    Array.isArray(pool.depth) && pool.depth.length === 2 && pool.depth.every(depth => depth === 0.9) &&
+    !pool.restricted && pool.swimLength === undefined && (pool.quantity === undefined || pool.quantity === 1) &&
+    pool.temperatureSource?.url === munkeboPool;
+}
+
 function destination(facility, section, v) {
   const pool = section.pools?.[0];
   return facility.name === v.name && facility.municipality === v.municipality && facility.municipalityCode === v.code &&
@@ -53,7 +60,9 @@ function destination(facility, section, v) {
     facility.sections.length === 1 && section.id === facility.id && section.name === v.name && section.website === v.website &&
     section.address === v.address && section.environment === "indoor" && section.location?.length === 2 &&
     v.point.every((coordinate, i) => section.location[i] === coordinate) &&
-    !section.reservationOnly && !section.memberSwimming && section.pools?.length === 1 && pool.name === "25 m bassin" &&
+    !section.reservationOnly && !section.memberSwimming &&
+    (section.pools?.length === 1 || v.poolPage === munkeboPool && section.pools?.length === 2 &&
+      isMunkeboMeasuredChild(section.pools[1])) && pool.name === "25 m bassin" &&
     pool.length === 25 && pool.kind === "lap" && !pool.restricted && pool.swimLength === undefined && pool.lanes === 6 &&
     (pool.quantity === undefined || pool.quantity === 1) &&
     pool.lanesSource?.url === directory + "haller_info.php?id=" + v.poolRef + "&tilf=111";
@@ -76,6 +85,8 @@ export function applyFunenVisitorFilters(facility, section, html, source) {
   if ($('head link[rel="canonical"]').attr("href") !== source.url || normalize($("h1").text()) !== heading) {
     throw new Error("Funen filter source page identity changed");
   }
+  $("script,style,noscript,template,[hidden],[inert],[aria-hidden=true i],s,del,strike").remove();
+  $("[style]").filter((_, node) => /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\b/iu.test($(node).attr("style") ?? "")).remove();
   const text = $("p, td").toArray().map(node => normalize($(node).text())).join(" ");
   const temperature = haarbyPool
     ? /25 m med 6 baner, dybde 120 til 180 cm\. temperatur (\d{2}(?:,\d)?) C°/iu.exec(text)
@@ -88,7 +99,33 @@ export function applyFunenVisitorFilters(facility, section, html, source) {
   const canUpdate = (previous, expected) => !previous || expected.includes(previous.url) &&
     Date.parse(previous.checkedAt) <= Date.parse(source.checkedAt);
   const pool = section.pools[0];
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Copenhagen" }).format(new Date(source.checkedAt));
+  const modernMunkebo = !haarbyPool && today >= "2026-12-31";
+  const childTemperature = modernMunkebo && /et mindre børnebassin på (\d{2}(?:,\d)?) °C/iu.exec(text);
+  const largeProof = modernMunkebo && /Det store bassin måler 25 x 12,5 meter og indeholder 720 kubikmeter vand\. I den lave ende er dybden 1,10 meter og i modsatte ende er dybden 3,80 meter\./iu.test(text);
+  const childProof = modernMunkebo && /Det lille bassin måler 6 x 12,5 meter og er 90 centimer dybt\./iu.test(text);
+  const completeLayout = childTemperature && childProof && largeProof;
+  const child = section.pools[1];
+  if ((child || modernMunkebo && (pool.width !== undefined || pool.depth !== undefined)) && !completeLayout)
+    throw Error("Munkebo reviewed small basin measurements changed");
+  if (completeLayout && (pool.width !== undefined && pool.width !== 12.5 ||
+      pool.depth && (pool.depth.length !== 2 || pool.depth[0] !== 1.1 || pool.depth[1] !== 3.8))) {
+    throw Error("Munkebo independently measured large basin changed");
+  }
+  const smallValue = completeLayout ? Number(childTemperature[1].replace(",", ".")) : undefined;
+  if (completeLayout && !(smallValue >= 18 && smallValue <= 40)) throw Error("Munkebo small basin temperature outside expected range");
   if (canUpdate(section.sources.poolMeasurements, [source.url, directory + "haller_info.php?id=" + venue.poolRef + "&tilf=111"])) {
+    if (completeLayout) {
+      pool.width = 12.5;
+      pool.depth = [1.1,3.8];
+      if (!child) {
+        section.pools.push({name:"Børnebassin",kind:"leisure",length:12.5,width:6,depth:[0.9,0.9],
+          temperature:[smallValue,smallValue],temperatureSource:source});
+      } else if (canUpdate(child.temperatureSource,[source.url])) {
+        child.temperature = [smallValue,smallValue];
+        child.temperatureSource = source;
+      }
+    }
     section.sources.poolMeasurements = source;
   }
   if (!pool.temperatureMinimumSource && pool.temperatureApproximate === undefined && canUpdate(pool.temperatureSource, [source.url])) {
@@ -109,7 +146,6 @@ export function applyFunenVisitorFilters(facility, section, html, source) {
         !canUpdate(previous?.source, [source.url, venue.amenities[key]])) continue;
     section.amenities[key] = { ...previous, available: true, source };
   }
-  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Copenhagen" }).format(new Date(source.checkedAt));
   if (haarbyPool && today <= "2026-12-20" && /Gældende åbningstider - fra mandag d\. 10\/8 til søndag d\. 20\/12-2026/iu.test(text) &&
       /09\.30 - 11\.30 \*\* Baby svømning/iu.test(text) && canUpdate(facility.babysim, [source.url])) {
     facility.babysim = { ...source, validTo: "2026-12-20" };
