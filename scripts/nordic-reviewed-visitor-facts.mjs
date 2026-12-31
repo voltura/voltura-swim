@@ -80,6 +80,16 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
     section.visit.notes = [...notes, supplemental.note];
     changed = true;
   }
+  // Correct only Njarðvíkur's exact contradictory legacy note. The
+  // note describes municipal terminology, not independently verified
+  // dry-sauna availability, and does not retime unrelated visit guidance.
+  const replace = review.replaceVisit;
+  if (section.id === "is-sundlaug-njardvikur" && replace?.note && replace.proof &&
+      source.url === review.url && isDeepStrictEqual(replace.prior, visit) &&
+      notes.includes(replace.old) && !notes.includes(replace.note)) {
+    section.visit.notes = notes.map(note => note === replace.old ? replace.note : note);
+    changed = true;
+  }
   // A previously positive filter may have been too broad. Withdraw only
   // the exact legacy claim, and never turn missing public evidence into false.
   for (const [key, prior] of Object.entries(review.withdraw ?? {})) {

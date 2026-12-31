@@ -119,9 +119,11 @@ export function applyDecemberReview(candidate, seed, checkedAt) {
       if (!holidays.has(s.id) || today > "2027-01-06") continue;
       // Never restore old entry-only holidays over newer public sessions.
       // In particular, Rantala publishes opening hours without a gate time.
-      if (saunaReviews.some(r => r.id === s.id && r.url === s.sources.hours?.url) &&
-          s.hours.some(h => h.kind === "swim" && h.facilityOnly && h.source?.url === s.sources.hours.url &&
-            Date.parse(h.source.checkedAt) > (Date.parse(row.sources.hours?.checkedAt) || 0))) continue;
+      if (saunaReviews.some(r => r.id === s.id && r.url === s.sources.hours?.url &&
+          s.hours.some(h => h.kind === "swim" &&
+            (h.facilityOnly || r.sessions.some(session => session.waterOpen && session.label === h.label)) &&
+            h.source?.url === s.sources.hours.url &&
+            Date.parse(h.source.checkedAt) > (Date.parse(row.sources.hours?.checkedAt) || 0)))) continue;
       for (const e of row.exceptions) {
         if (e.from !== e.to || e.from < "2026-12-24" || e.from < today || e.to > "2027-01-06") continue;
         if (e.intervals?.length && !s.hours.some(h => h.kind === e.kind)) continue;

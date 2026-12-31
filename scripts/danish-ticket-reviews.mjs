@@ -1,5 +1,35 @@
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const danishTicketReviews = [
+  {
+    sectionId:"dk-svendborg-svoemmeland",website:"https://www.svendborgsvoemmeland.dk/da/",
+    url:"https://www.svendborgsvoemmeland.dk/da/priser/",
+    checkedAt:"2026-12-31T13:07:19.340Z",until:"2026-12-31T23:00:00Z",
+    destination:["Svendborg Svømmeland","","479","Svendborg Svømmeland","Ryttervej 7, 5700 Svendborg","indoor",false],
+    digest:"8fcb2c9ab3cc9c97c0db5cd30c7ab68dac3ab9bdd0cbd1333e0ba1cd22fde2f4",
+    proofs:["Priser pr. 1. januar 2026","Barn indtil 3 år 20,- - - Barn fra 3 til og med 17 år 36,- - - Pensionist 36,- - - Voksen (fra 18 år) 72,- - - Studerende v/fremvisning af studiekort 46,-",
+      "Svømmekort (barn el. pensionist 1 klip/voksen 2 klip) - 310,- 570,-","Halv- og helårskort 6 mdr. 12 mdr. Voksen 2.250,- 3.700,- Morgensvømning 1.300,- 2.100,- Barn/pensionist 1.450,- 2.100,-"],
+    offer:{title:"Entré",scope:"Sidst offentliggjorte årstakster – 2026",
+      prices:["Voksen fra 18 år 72 kr.","Barn 3–17 år eller pensionist 36 kr.","Barn under 3 år 20 kr.","Studerende 46 kr.",
+        "Morgensvømning 46 kr., 20 klip 725 kr.","Svømmekort 10/20 klip 310/570 kr.","Halvår/år voksen 2.250/3.700 kr.; barn/pensionist 1.450/2.100 kr.",
+        "Morgensvømning halvår/år 1.300/2.100 kr.","Sauna 30 kr., pensionist 20 kr.","Holdtræning tillæg 15 kr., 20 klip 275 kr."],
+      terms:["Takster 2027 endnu ikke bekræftet. Studierabat kræver studiekort. Voksen bruger to klip, barn/pensionist ét.",
+        "Morgensvømning hverdage 06–08, ikke helligdage. Rabatkort gælder også Centrumpladsen, der kun har morgensvømning på hverdage.",
+        "Klippe-, halvårs- og årskort refunderes/byttes ikke."]},
+  },
+  {
+    sectionId:"dk-svoemmehallen-paa-centrumpladsen",website:"https://www.svendborgsvoemmeland.dk/da/svoemmehal/aabningstider/",
+    url:"https://www.svendborgsvoemmeland.dk/da/svoemmehal/priser/",
+    checkedAt:"2026-12-31T13:07:19.838Z",until:"2026-12-31T23:00:00Z",
+    destination:["Svømmehallen på Centrumpladsen","Svendborg Svømmeland","479","Svømmehallen på Centrumpladsen","Centrumpladsen 3, 5700 Svendborg","indoor",false],
+    digest:"1369b30df4c840edab6face6330408d5625c0a8db8e5155a32b3849937556c96",
+    proofs:["Barn Pensionist Morgensvømning Enkelt kr. 36,- kr. 36,- kr. 46,- 10 klip kr. 310,- kr. 310,- - 20 klip kr. 570,- kr. 570,- kr. 725,-",
+      "Gældende priser pr 1. januar 26.","Svømning i tidsrummet kl. 6.30-8.00 på hverdage i svømmehallen på Centrumpladsen (ikke ferier og helligdage)"],
+    offer:{title:"Entré",scope:"Morgensvømning – sidst offentliggjorte årstakster 2026",
+      prices:["Barn eller pensionist 36 kr.","Morgensvømning 46 kr.","Barn/pensionist 10/20 klip 310/570 kr.","Morgensvømning 20 klip 725 kr."],
+      terms:["Takster 2027 endnu ikke bekræftet. Offentlig svømning hverdage 06.30–08, ikke ferier og helligdage.",
+        "Klippekort købes i Svendborg Svømmeland på Ryttervej 70 og gælder i begge svømmehaller."]},
+  },
+
   ...[
     ["dk-frederikssund-svoemmehal","Frederikssund Svømmehal","Kornvænget 2c, 3600 Frederikssund",true,64,32,468,857,4212,217,370,2106,12,62,31],
     ["dk-slangerup-svoemmehal","Slangerup Svømmehal","Idrætsvej 5, 3550 Slangerup",false,47,24,337,619,3060,159,278,1526,9,45,23],

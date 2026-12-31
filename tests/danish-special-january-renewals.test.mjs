@@ -92,3 +92,46 @@ for(const [id,files,check] of cases)test(id+": January continuation checks preci
   check(s,f);
   assert.ok(s.hours.every(g=>h(s,g.label,"2027-02-01")===null));
 });
+
+test("Roskilde current main-page holiday accordion replaces removed December event without inventing later ordinary hours",()=>{
+  const id="dk-roskildebadet", f=structuredClone(facilities.find(f=>f.id===id)),s=f.sections[0];
+  const before=new Date("2026-12-31T05:46:00Z"), after=new Date("2026-12-31T13:14:00Z");
+  const old=danishSpecialJanuaryRoute(f,before),source={url:old.url,checkedAt:before.toISOString()};
+  const oldParsed=old.parse(fixtures("roskilde"),source,id,[fixtures("roskildedec")]);
+  Object.assign(s,{hours:oldParsed.hours,exceptions:oldParsed.exceptions,sources:{...s.sources,hours:source,hoursSupplement:oldParsed.hoursSupplement}});
+  s.schedules.push(oldParsed.laneSchedule);
+  const route=danishSpecialJanuaryRoute(f,after),fresh={url:route.url,checkedAt:after.toISOString()};
+  assert.equal(route.extraUrl,undefined);
+  assert.ok(route.matches(f,s));
+  const rows=[
+    "Juleferie 2026 (19. december til og med den 3. januar 2027)",
+    "Lørdag den 19. december 8.00 - 18.00","Søndag den 20. december 8.00 - 18.00",
+    "Mandag den 21.december 8.00 – 18.00","Tirsdag 22. december 8.00 – 18.00","Onsdag den 23. december 8.00 - 16.00",
+    "Torsdag den 24. december Lukket","Fredag den 25. december Lukket","Lørdag den 26. december Lukket",
+    "Søndag den 27. december 8.00 – 16.00","Mandag den 28. december 8.00 – 18.00","Tirsdag den 29. december 8.00 – 18.00",
+    "Onsdag den 30. december 8.00 – 18.00","Torsdag den 31. december Lukket","Fredag den 1. januar 2027 Lukket",
+    "Lørdag den 2. januar 8.00-18.00","Søndag den 3. januar 8.00-18.00",
+    "Vinterferie 2027 hele uge 8 (22. februar til og med den 28. februar)","Mandag den 22. februar - søndag den 28. februar 8.00 - 18.00",
+    "Påskeferie 2027 (22. marts til og med 29. marts)","Mandag den 22. marts - mandag den 29. marts 8.00 - 18.00",
+    "Kristi Himmelfartsferie (6. maj til og med 9. maj 2027","Torsdag den 6. maj - søndag den 9. maj 8.00 - 18.00",
+    "Pinseferie 2027 (15. maj - 17. maj 2027)","Lørdag den 15. maj - søndag den 17. maj 8.00 - 18.00",
+    "Sommerferie 2027 (26. juni - 8. august 2027)","Afventer"
+  ];
+  const panel='<div><button id="r1" aria-controls="r2">Åbningstider i ferie- og helligdage</button>'+
+      '<div id="r2" class="c-accordion-panel" role="region" style="display:none;">'+rows.map(x=>'<p>'+x+'</p>').join("")+'</div></div>';
+  const doc=fixtures("roskilde").replace("Den 28., 29. og 30. december er 25m bassinet optaget mellem kl. 8:00-9:00. Åbningstider i ferie- og helligdage ","</p>"+panel+"<p>");
+  const parsed=route.parse(doc,fresh,id);
+  assert.throws(()=>route.parse(doc.replace("Fredag den 1. januar 2027 Lukket","Fredag den 1. januar 2027 8.00-18.00"),fresh,id),/holiday accordion/u);
+  assert.throws(()=>route.parse(doc.replace('id="r2" class=', 'id="r2" hidden class='),fresh,id),/holiday accordion/u);
+  assert.throws(()=>route.parse(doc.replace("Afventer","08.00–18.00"),fresh,id),/holiday accordion/u);
+  Object.assign(s,{hours:parsed.hours,exceptions:parsed.exceptions,sources:{...s.sources,hours:fresh}});
+  s.schedules=[parsed.laneSchedule];route.applyDetails(f,s,parsed);
+  assert.equal(s.sources.hoursSupplement,undefined);
+  assert.ok(route.matches(f,s));
+  assert.deepEqual(h(s,"Offentlig svømning","2027-01-01"),[]);
+  assert.deepEqual(h(s,"Offentlig svømning","2027-01-02"),[span(480,1050)]);
+  assert.deepEqual(h(s,"Ferieåbningstider – offentlig svømning","2027-02-22"),[span(480,1050)]);
+  assert.equal(h(s,"Ferieåbningstider – offentlig svømning","2027-03-10"),null);
+  assert.equal(h(s,"Ferieåbningstider – offentlig svømning","2027-06-26"),null);
+  assert.equal(isCatalogue({version:1,generatedAt:fresh.checkedAt,directories:[],facilities:[f]}),true);
+});

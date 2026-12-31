@@ -589,13 +589,13 @@ import { publicSaunaHours, saunaDocument, saunaHours, saunaTimetableKey } from "
 import { saunaReviews } from "../scripts/fi-reviewed-sauna-hours.mjs";
 
 test("Finnish public sauna shifts preserve entry cutoffs, session scope and holiday gaps", () => {
-  const html = "<title>Kauhtuan saunat</title><p>MAANANTAI klo.15.30-20.30</p><p>Kassa klo 20</p>";
+  const html = "<title>Kauhtuan saunat</title><p>YLEISET SAUNAVUOROT AVOIMENA KAIKILLE</p><p>Kyrösjärven avanto</p><p>MAANANTAI klo.15.30-20.30</p><p>Kassa klo 20</p>";
   const review = saunaReviews.find(row => row.id === "fi-kauhtuan-sauna-hameenkyro");
   const route = saunaHours({ ...review, proof: saunaDocument(html).digest });
   const source = { url: route.url, checkedAt: now };
   const result = route.parse(html, source, route.id);
   const [session, gate] = result.hours;
-  assert.equal(session.facilityOnly, true);
+  assert.equal(session.facilityOnly, undefined); // paid public sauna and avanto now explicitly verified
   assert.equal(session.kind, "swim");
   assert.equal(gate.kind, "entry");
   assert.equal(session.week[0][0].end, 1230);
@@ -616,7 +616,7 @@ test("Finnish public sauna shifts preserve entry cutoffs, session scope and holi
 });
 
 test("Finnish sauna schedules do not invent last admission, holiday times or walk-in places", () => {
-  const html = "<title>Arajärvi</title><main>Alasauna KE ja SU klo 14-20</main>";
+  const html = "<title>Arajärvi</title><main>Alasauna KE ja SU klo 14-20. Avantokausi 3.1.-31.3.2027, 26 saunakertaa.</main>";
   const supplement = "<title>Uusivuosi</title><p>Uudenvuodenaattona klo 14-20</p>";
   const review = saunaReviews.find(row => row.id === "fi-arajarven-sauna-akaa");
   const route = saunaHours({ ...review, proof: saunaDocument(html).digest,
@@ -627,7 +627,13 @@ test("Finnish sauna schedules do not invent last admission, holiday times or wal
   const result = route.parse(html, source, route.id, supplement);
   assert.deepEqual(result.hours[1].week, Array(7).fill(null));
   assert.deepEqual(result.exceptions.find(day => day.from === "2026-12-31").intervals, [{ start: 840, end: 1200 }]);
-  assert.ok(result.exceptions.find(day => day.from === "2027-01-06").unconfirmed);
+  // Jan6 is one of the 26 explicitly published Wednesday/Sunday sessions;
+  // the normal water programme is known but the last-entry gate is not.
+  assert.equal(result.exceptions.some(day => day.from === "2027-01-06"), false);
+  assert.deepEqual(result.hours[0].week[2], [{ start: 840, end: 1200 }]);
+  assert.equal(result.hours[0].validTo, "2027-03-31");
+  const noHolidayProof = saunaHours({ ...review, proof: saunaDocument(html).digest, normal: [] });
+  assert.ok(noHolidayProof.parse(html, source, route.id).exceptions.find(day => day.from === "2027-01-06").unconfirmed);
   assert.equal(result.hoursSupplement.url, route.extraUrl);
   const site = saunaReviews.find(r => r.id === "fi-aulanko-ulkoilumajan-sauna");
   const checked = publicSaunaHours.find(r => r.id === site.id);

@@ -1,0 +1,35 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import denmark from "../public/pilots/dk/catalog.v1.json" with {type:"json"};
+import {applySvendborgLocation} from "../scripts/danish-reviewed-locations.mjs";
+import {nordicReviewedArticles} from "../scripts/nordic-reviewed-articles.mjs";
+import {applyReviewedSections} from "../scripts/nordic-reviewed-sections.mjs";
+import {validateMarketCatalogue} from "../scripts/market-catalogue.mjs";
+
+test("Svendborg directory typo is corrected only for its exact prior point, preserving independent proofs and article ownership",()=>{
+  const f=denmark.facilities.find(f=>f.id==="dk-svendborg-svoemmeland");
+  const entry={facility:f,section:f.sections[0]};
+  const clone=structuredClone(f),section=clone.sections[0];
+  const now="2026-12-31T13:11:00Z";
+  assert.equal(applySvendborgLocation(clone,section,entry,"2026-12-31T13:00:00Z"),false);
+  const oldProof={url:section.website,checkedAt:"2026-12-30T00:00:00Z"};
+  section.sources.location=oldProof;
+  assert.equal(applySvendborgLocation(clone,section,entry,now),false);
+  delete section.sources.location;
+  section.location[0]+=0.001;
+  assert.equal(applySvendborgLocation(clone,section,entry,now),false);
+  section.location=[...entry.section.location];
+  const before=nordicReviewedArticles("dk",clone,now,true);
+  assert.ok(before.length);
+  assert.equal(applySvendborgLocation(clone,section,entry,now),true);
+  assert.equal(section.address,"Ryttervej 70, 5700 Svendborg");
+  assert.deepEqual(section.location,[55.056956,10.57663]);
+  assert.deepEqual(nordicReviewedArticles("dk",clone,now,true),before);
+  assert.equal(applySvendborgLocation(clone,section,entry,now),false);
+  section.location[0]+=0.001;
+  assert.equal(nordicReviewedArticles("dk",clone,now,true).length,0);
+  const d=structuredClone(denmark);
+  applyReviewedSections(d,denmark,now);
+  assert.equal(d.facilities.find(f=>f.id===entry.facility.id).sections[0].address,"Ryttervej 70, 5700 Svendborg");
+  assert.equal(validateMarketCatalogue("dk",d),undefined);
+});

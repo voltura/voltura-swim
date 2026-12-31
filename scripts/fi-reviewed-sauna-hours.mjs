@@ -486,11 +486,13 @@ export const saunaReviews = [
     url: "https://www.vaaramaa.com/",
     proof: "75f2c892b493ead9e3286081eba5ba105939989cfdc450bdf30869fbad8869c1",
     prior: "34299b782e50a722230a25771396531f38426d92315bd3ce796080bbe2617415",
-    through: "2027-01-31",
+    currentPrior: ["6903d750c723100cec4b9fc9ad6fef7b837e2ea6ca8103681d8affbf5038a0ad"],
+    through: "2027-03-31",
     sessions: [
-      { label: "Alasaunan yleisövuoro", times: "- - 14-20 - - - 14-20", notes: ["Saunojat lämmittävät puusaunan itse. Yhteissaunassa käytetään uima-asua. Maksa kertamaksu verkkokaupassa tai MobilePaylla."] },
+      { label: "Alasaunan yleisövuoro", waterOpen:true, times: "- - 14-20 - - - 14-20", notes: ["Saunojat lämmittävät puusaunan itse. Yhteissaunassa käytetään uima-asua. Maksa kertamaksu verkkokaupassa tai MobilePaylla. Avantokausi 3.1.–31.3.2027, 26 saunakertaa."] },
     ],
-    changes: { "2026-12-31": "14-20", "2027-01-03": "?" },
+    changes: { "2026-12-31": "14-20" },
+    normal: ["2027-01-03","2027-01-06","2027-03-26","2027-03-28","2027-03-29"],
   },
   {
     id: "fi-aulanko-ulkoilumajan-sauna",
@@ -516,9 +518,10 @@ export const saunaReviews = [
     url: "https://hameenkyrontalviuimarit.fi/",
     proof: "844e29e4c1759175d0384deb5ee110858be7e5301c45f31724652049cfe5f612",
     prior: "61ec87b6e00a3a0d5c2342b53e2f479e45cc044bf8c9922d94568f023236614c",
+    currentPrior: ["6f7825f37cc7136a5f1b4a3cd628dd51d176edc75fb3133480953fa526556e0d"],
     through: "2027-01-31",
     sessions: [
-      { label: "Kauhtuan yleisövuorot", times: "15.30-20.30 - 15.30-20.30 - 15.30-20.30 14-17.30 -", notes: ["Maanantaisin, keskiviikkoisin ja perjantaisin lämmitetään tavallinen sauna ja savusauna. Lauantaisin on tavallinen sauna ja kuukauden ensimmäisenä lauantaina myös savusauna."] },
+      { label: "Kauhtuan yleisövuorot", waterOpen:true, times: "15.30-20.30 - 15.30-20.30 - 15.30-20.30 14-17.30 -", notes: ["Maanantaisin, keskiviikkoisin ja perjantaisin lämmitetään tavallinen sauna ja savusauna. Lauantaisin on tavallinen sauna ja kuukauden ensimmäisenä lauantaina myös savusauna."] },
     ],
     entry: "15.30-20 - 15.30-20 - 15.30-20 14-17 -",
     entryLabel: "Kassa",
@@ -1074,9 +1077,10 @@ export const saunaReviews = [
     url: "https://rantalansaunalle.fi/",
     proof: "252b34de88f4ae4baa37ba405a145eca49e7dda93c496c28e1a1f9706b596dbf",
     prior: "e4815eded1abd3439f5d689549f23051751418ba2a872f0ebfee11d8532e243c",
+    currentPrior: ["79479fe3b921ca765bc826e59790a438923e4d129ba802326bbc7171faced623"],
     through: "2027-01-31",
     sessions: [
-      { label: "Yleinen saunavuoro", times: "16-22 16-22 16-22 16-22 16-22 14-22 14-22", notes: [] },
+      { label: "Yleinen saunavuoro", waterOpen:true, times: "16-22 16-22 16-22 16-22 16-22 14-22 14-22", notes: [] },
     ],
     changes: { "2026-12-31": "-", "2027-01-01": "16-22" },
   },
@@ -1164,11 +1168,24 @@ export const saunaReviews = [
     before: "https://kivitasku.com/haikusauna/yleisosauna/",
     proof: "180b87dd7f4eb25c29a2d390f4e2549fbe970314ee450970f78e63f3203b4dce",
     prior: "b54cae78f9cecd9475415f5f26bfc246e5ea9ebfad662d66c0a7caeef897263c",
-    through: "2027-05-01",
+    currentPrior:["bac7e62b8aa90085b1c3b69305e9f1d76206cde8b01109bfd41ed5f53d554eea"],
+    through: "2027-06-30",
     sessions: [
-      { label: "Kuukauden ensimmäisen lauantain yleisösauna", times: "- - - - - - -", notes: ["Saunavuorot ovat 2.1., 6.2., 6.3., 3.4. ja 1.5. klo 17–21. Tammikuun sekavuorolle ei tarvitse ilmoittautua. Ota uimapuku mukaan."] },
+      { label: "Kuukauden ensimmäisen lauantain yleisösauna", times: "- - - - - - -", end:"2027-05-01", notes: ["Saunavuorot ovat 2.1., 6.2., 6.3., 3.4. ja 1.5. klo 17–21. Tammikuun sekavuorolle ei tarvitse ilmoittautua. Ota uimapuku mukaan."] },
+      { label: "Talviuinti saunavuorolla", waterOpen:true, times:"- - - - - - -", start:"2027-01-02",end:"2027-03-06",notes:["Avanto 2.1. ja 6.2.; 6.3. vain jos sää sallii."] },
+      { label:"Kesän naisten sauna ja uinti", waterOpen:true,times:"- - 17-19/women - - - -",start:"2027-06-02",notes:["Kesän vuorot alkavat 2.6. Naisten vuoro klo 17–19, paitsi 16.6. vain sekavuoro."] },
+      { label:"Kesän sekasauna ja uinti", waterOpen:true,times:"- - 19-21 - - - -",start:"2027-06-02",notes:["Sekavuoro klo 19–21, uimapuku pakollinen; 16.6. klo 17–21."] },
     ],
-    changes: { "2026-12-31": "-", "2027-01-02": "17-21", "2027-02-06": "17-21", "2027-03-06": "17-21", "2027-04-03": "17-21", "2027-05-01": "17-21" },
+    changes: { "2026-12-31": "-" },
+    normal:["2027-01-02","2027-02-06","2027-03-06","2027-04-03","2027-05-01","2027-06-16"],
+    sessionChanges:{
+      "2027-01-02":{"Kuukauden ensimmäisen lauantain yleisösauna":"17-21","Talviuinti saunavuorolla":"17-21"},
+      "2027-02-06":{"Kuukauden ensimmäisen lauantain yleisösauna":"17-21","Talviuinti saunavuorolla":"17-21"},
+      "2027-03-06":{"Kuukauden ensimmäisen lauantain yleisösauna":"17-21","Talviuinti saunavuorolla":"?"},
+      "2027-04-03":{"Kuukauden ensimmäisen lauantain yleisösauna":"17-21"},
+      "2027-05-01":{"Kuukauden ensimmäisen lauantain yleisösauna":"17-21"},
+      "2027-06-16":{"Kesän naisten sauna ja uinti":"-","Kesän sekasauna ja uinti":"17-21"},
+    },
   },
   {
     id: "fi-revontulen-saunamaailma-hankasalmi",
@@ -1194,9 +1211,10 @@ export const saunaReviews = [
     url: "https://www.jarvela.fi/j%C3%A4rvel%C3%A4-in-english",
     proof: "7c1af899fc61f9529224332b2aba80d4d800edaeb134f3dc01c45bc63cbfe6a0",
     prior: "8c34cc87ae60b2972658e6dc54f3cacbbcf28f396b608b0101bdfd2cdeb4a556",
+    currentPrior: ["98287a0cb3bf287947c316d06f2afd445cd107a2af30b13d832984718746583f"],
     through: "2027-01-31",
     sessions: [
-      { label: "Yleiset saunavuorot", times: "14-22 14-22 6-22 14-22 6-22 12-22 12-22", notes: ["Yhteissaunoissa käytetään uima-asua. Ota mukaan pyyhe ja uima-asu."] },
+      { label: "Yleiset saunavuorot", waterOpen:true, times: "14-22 14-22 6-22 14-22 6-22 12-22 12-22", notes: ["Yhteissaunoissa käytetään uima-asua. Ota mukaan pyyhe ja uima-asu."] },
     ],
   },
   {
@@ -1254,9 +1272,10 @@ export const saunaReviews = [
     url: "https://www.posio.fi/tapahtumat/avantosauna-kirikeskus/",
     proof: "20d357ece559f5e4f1c8eacfecf801015a6132b4b27cef52207b65d3dccd702d",
     prior: "783a175bf993bbde24e056f5f2b91e8a04d3d6c228d9a13ca9ad8588c58f95eb",
+    currentPrior:["470f84fc92e34984f2acf202a31a0e9338246a5a6451a0c572cfa897fecafdea"],
     through: "2027-03-20",
     sessions: [
-      { label: "Avantouinti ja rantasauna", times: "- - - - - 9-12 -", notes: ["Ota oma pyyhe ja uima-asu mukaan yhteissaunaan. Mahdollisista poikkeuksista ilmoitetaan Kirikeskuksen kanavissa."] },
+      { label: "Avantouinti ja rantasauna", waterOpen:true, times: "- - - - - 9-12 -", notes: ["Ota oma pyyhe ja uima-asu mukaan yhteissaunaan. Mahdollisista poikkeuksista ilmoitetaan Kirikeskuksen kanavissa."] },
     ],
   },
   {
@@ -1267,9 +1286,10 @@ export const saunaReviews = [
     url: "https://www.tuusniemi.fi/avantouinnit-alkavat/",
     proof: "e0a19ad3dc93d61ab6aa1d78afc6921e3990415fa565920ae903aa810fdc2df2",
     prior: "b61eeaf4dbde808c1548935af4f7ebaffb7c7cc15387e80b1ddcdd97df815e6a",
+    currentPrior:["86fd131a57b8fb6268f1286765843c3b590a460345f94be5f14c3bc5c7817f7b"],
     through: "2027-01-31",
     sessions: [
-      { label: "Avantosauna", times: "- - - - - - 13-15", notes: ["Käynti kertamaksulla tai kausimaksulla."] },
+      { label: "Avantosauna", waterOpen:true, times: "- - - - - - 13-15", notes: ["Käynti kertamaksulla tai kausimaksulla."] },
     ],
   },
   {
@@ -1386,9 +1406,11 @@ export const saunaReviews = [
     url: "https://sallanlatujapolku.fi/avantouinti",
     proof: "7954859af1cdd1fcbb5ca64d827a77c47d64e3e5fa78f231f1f5e5bd58494ce0",
     prior: "d445dbab582cd358a4f35770c440db0f06a79ed9f55a7a69064b986854a969f7",
+    currentPrior:["a71a6d60030ed24e15de3e5c589a4767cf645377a7c2c87f1a66f0b4af110468"],
     through: "2027-01-31",
     sessions: [
-      { label: "Saunallinen avantouinti", times: "17-20 - 17-20 - 17-20 - -", notes: ["Ilman saunaa voi käydä avannossa myös muina päivinä."] },
+      { label: "Saunallinen avantouinti", waterOpen:true, times: "17-20 - 17-20 - 17-20 - -", notes: ["Ilman saunaa voi käydä avannossa myös muina päivinä."] },
+      {label:"Avantokäynti ilman saunaa",waterOpen:true,times:"? ? ? ? ? ? ?",notes:["Avantokäynnit ilman saunaa joka päivä; tarkkaa kellonaikaa ei ole julkaistu."]},
     ],
   },
   {

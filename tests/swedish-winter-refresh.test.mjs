@@ -137,3 +137,49 @@ test("Solbergabadet distinguishes whole-pool play from actual lap sessions", () 
   const unknown = parse("solbergabadet", page.replaceAll("Allmänbad\"", "Privat aktivitet\"").replaceAll("Bad och lek\"", "Annan aktivitet\""));
   assert.equal(unknown.hours[1].week[0], null);
 });
+
+test("Fjärran Höjderbadet's teaching pool follows Sundays and independently verified municipal winter break", () => {
+  const venue = venues.find(v=>v.id==="fjarran-hojderbadet");
+  const list=(title,rows)=>'<div class="opening-list-section"><h4 class="opening-section-title">'+title+
+    '</h4><div class="opening-list">'+rows.map(([day,clock])=>'<div><p>'+day+'</p><p>'+clock+'</p></div>').join("")+'</div></div>';
+  const main='<main><section class="accordion-section"><h3>Familjebad</h3><div class="accordion-content"><ul><li>'+
+    'Undervisningsbassängen är öppen för allmänheten under skollov och på söndagar klockan 12.00–16.00.</li></ul></div></section>'+
+    ["Reception","Simhall","Familjebad"].map(name=>'<div class="place-info"><h3>'+name+' Fjärran Höjderbadet</h3>'+
+      list("Öppettider",days.map(day=>[day,"10.00-17.00"]))+
+      list("Avvikande öppettider",[["Torsdag 31 december","06.30-11.30"],["Fredag 1 januari","10.00-17.00"]])+
+      '</div>').join("")+'</main>';
+  const calendar='<link rel="canonical" href="'+venue.hoursCalendarUrl+'"><main><h1>Läsårsdata för grundskola och anpassad grundskola</h1>'+
+    '<h2>Höstterminen 2026</h2><p>Onsdag 19 aug–tisdag 22 dec</p><h2>Vårterminen 2027</h2><p>Torsdag 7 januari– tisdag 8 juni</p></main>';
+  const run = body=>parseRegistered(venue,main,main,"2026-12-31","2026-12-31T12:00:00Z",undefined,undefined,body).sections[0];
+  const s=run(calendar), pool=s.hours.find(group=>group.poolKind==="teaching");
+  assert.deepEqual(hoursFor(s,pool,"2026-12-31"),[]);
+  assert.deepEqual(hoursFor(s,pool,"2027-01-04"),[{start:720,end:960}]);
+  assert.deepEqual(hoursFor(s,pool,"2027-01-10"),[{start:720,end:960}]);
+  assert.equal(hoursFor(s,pool,"2027-01-07"),null);
+  for (const body of [undefined,calendar.replace("7 januari","8 januari")]) {
+    const cautious=run(body), teaching=cautious.hours.find(group=>group.poolKind==="teaching");
+    assert.equal(hoursFor(cautious,teaching,"2027-01-04"),null);
+    assert.deepEqual(hoursFor(cautious,teaching,"2027-01-10"),[{start:720,end:960}]);
+  }
+});
+
+test("Piteå named lap programmes exclude dedicated play without closing public bathing", () => {
+  const holiday = '<main><h2>Öppettider</h2><p>MÅNDAG 4/1<br>MUNKSUND<br>12.00-18.00 Hinderbad<br>18.00-21.00 Simma<br>' +
+    'ÖJEBYN<br>08.00-10.00 Simma<br>10.00-14.00 Leka<br>VARMBADET<br>10.00-14.00 Leka</p>' +
+    '<p>TISDAG 5/1<br>MUNKSUND<br>10.00-14.00 Hinderbad<br>ÖJEBYN<br>10.00-14.00 Leka</p></main>';
+  const labels = '<p>Beskrivningar<br>Simma<br>Träningstid endast för att simma, ingen lek i bassängen är tillåten.<br>Leka<br>Lek, hopp och dyk för alla åldrar.</p>';
+  const hours = days.map(day => '<p>' + day + '<br>08.00-10.00 Simma<br>10.00-11.00 Lunchsim<br>11.00-14.00 Leka</p>').join("");
+  for (const id of ["munksunds-simhall", "ojeby-simhall"]) {
+    const venue = venues.find(v=>v.id===id);
+    const page = '<main class="mainbody">' + venue.groups.map(g=>'<p>' + g.heading + '</p><p>31 augusti - 28 maj 2027</p>'+hours+'<p>Beskrivningar</p>').join("") + labels + '</main>';
+    const pool = parse(id,page,holiday);
+    const lap = pool.hours.find(group=>group.label==="Motionssim");
+    const broad = pool.hours[0];
+    assert.equal(broad.facilityOnly,true);
+    assert.equal(lap.poolLength,25);
+    assert.deepEqual(lap.week[0], [{start:480,end:600,note:"Motionssim"},{start:600,end:660,note:"Lunchsim"}]);
+    assert.deepEqual(hoursFor(pool,lap,"2027-01-04"),id==="munksunds-simhall" ? [{start:1080,end:1260,note:"Motionssim"}] : [{start:480,end:600,note:"Motionssim"}]);
+    assert.deepEqual(hoursFor(pool,lap,"2027-01-05"),[]);
+    assert.equal(hoursFor(pool,broad,"2027-01-05").length,1);
+  }
+});

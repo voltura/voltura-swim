@@ -1593,7 +1593,7 @@ function parsePartilleBjorndammen($, _venue, source, today, _supportingPage, pre
   return { hours: groups, holidays, exceptions };
 }
 
-function parseGavleOpeningLists($, venue, source, today) {
+function parseGavleOpeningLists($, venue, source, today, schoolCalendar) {
   const exceptions = [];
   const eveningAccess = lines($, $("main p, main li")).find(line => /åldersgräns.*år/iu.test(line) && /kvällssim/iu.test(line));
   const hours = venue.groups.map(spec => {
@@ -1607,7 +1607,7 @@ function parseGavleOpeningLists($, venue, source, today) {
       const windows = clockRanges(after);
       const dayIndex = weekdays.indexOf(day.split(" ")[0].toLowerCase());
       if (!windows?.length || !eveningAccess || dayIndex < 0 || !week[dayIndex]?.length) throw new Error("Unrecognized Gävle evening swim");
-      week[dayIndex].push(...windows.map(window => ({ ...window, note: eveningAccess.replace(/^\*\s*/u, "") })));
+      week[dayIndex].push(...windows.map(window => ({ ...window, note: eveningAccess.replace(/^\*\s*/u, ""), restricted: true })));
     }
     const group = makeGroup(spec, week, source);
     for (const calendar of lists.slice(1).toArray()) {
@@ -1643,6 +1643,47 @@ function parseGavleOpeningLists($, venue, source, today) {
       hours[0].week.every(day => day?.length === 0);
     return { hours, exceptions: exceptions.filter(item => item.from >= from && item.to <= to),
       ...(closed && { closure: { from: addDays(to, 1), url: source.url, text: "Stängt för säsongen" } }) };
+  }
+  if (venue.id === "fjarran-hojderbadet") {
+    const family = hours.find(group => group.label === "Familjebad");
+    const familyHeading = heading($, "^Familjebad$");
+    const teachingProof = familyHeading.closest(".accordion-section").find(".accordion-content li").toArray();
+    const publicTeaching = teachingProof.some(node => normal($(node).text()) ===
+      "Undervisningsbassängen är öppen för allmänheten under skollov och på söndagar klockan 12.00–16.00.");
+    if (family && publicTeaching) {
+      const week = emptyWeek();
+      const session = [{ start: 720, end: 960 }];
+      week[6] = poolHoursWithin(session, family.week[6]);
+      const teaching = makeGroup({ label: "Undervisningsbassängen", kind: "swim", poolKind: "teaching",
+        poolName: "Undervisningsbassäng" }, week, source);
+      hours.push(teaching);
+      const schoolUrl = "https://www.gavle.se/utbildning-och-barnomsorg/grundskola-och-anpassad-grundskola/lov-ledigheter-och-franvaro-inom-grundskola-och-anpassad-grundskola/lasarsdata/";
+      const term = title => {
+        if (!schoolCalendar) return;
+        const heading = schoolCalendar("main h2").filter((_, node) => normal(schoolCalendar(node).text()) === title);
+        if (heading.length !== 1 || heading.closest(bookingHidden).length) return;
+        const content = heading.nextUntil("h2");
+        if (content.filter(bookingHidden).length || content.find(bookingHidden).length) return;
+        return lines(schoolCalendar, content)[0];
+      };
+      // Independently verified municipal school term boundaries. Only use
+      // the present winter break, not a generic future spring holiday/opening.
+      const currentBreak = schoolCalendar && venue.hoursCalendarUrl === schoolUrl &&
+        schoolCalendar("link[rel=canonical]").attr("href") === schoolUrl &&
+        normal(schoolCalendar("main h1").text()) === "Läsårsdata för grundskola och anpassad grundskola" &&
+        term("Höstterminen 2026") === "Onsdag 19 aug–tisdag 22 dec" &&
+        term("Vårterminen 2027") === "Torsdag 7 januari– tisdag 8 juni" && today <= "2027-01-06";
+      const datedFamily = exceptions.filter(row => row.label === family.label);
+      const dates = new Set(datedFamily.filter(row => weekday(row.from) === 6).map(row => row.from));
+      if (currentBreak) for (let date = "2026-12-23"; date <= "2027-01-06"; date = addDays(date, 1)) dates.add(date);
+      for (const date of dates) {
+        const water = datedFamily.find(row => row.from === date)?.intervals ?? family.week[weekday(date)];
+        if (water) addOverride(exceptions, teaching, date, poolHoursWithin(session, water.filter(window => !window.restricted)));
+      }
+      const notices = currentBreak ? [{ from: "2026-12-23", to: "2027-01-06", url: schoolUrl,
+        text: "Undervisningsbassängen har allmänt bad kl. 12–16 under skolornas jullov när familjebadet är öppet." }] : [];
+      return { hours, exceptions, notices, datedOnly: true };
+    }
   }
   return { hours, exceptions };
 }
@@ -11967,6 +12008,24 @@ function parseVellingeHours($, venue, source, today, _support, previous) {
     addOverride(exceptions, swim, date, intervals);
     addOverride(exceptions, entry, date, gates);
   }
+  if (venue.id === "vanningen") {
+    // The operator publishes separate play and lap blocks. Do not promise
+    // an ordinary lap lane during play or a generic facility opening.
+    const { poolKind: _kind, poolLength: _length, ...general } = swim;
+    const lapOnly = intervals => {
+      if (!intervals) return null;
+      const lap = intervals.filter(interval => interval.note === "Motionssim" ||
+        interval.note === "18-årsgräns" && interval.restricted);
+      return lap.length || intervals.every(interval => interval.note === "Lek och bad") ? lap : null;
+    };
+    const lap = { ...swim, label: "Motionssim", week: swim.week.map(lapOnly) };
+    for (const row of exceptions.filter(item => item.label === swim.label)) {
+      const intervals = lapOnly(row.intervals);
+      if (intervals === null) exceptions.push({ from: row.from, to: row.to, kind: lap.kind, label: lap.label, unconfirmed: true });
+      else exceptions.push({ ...row, label: lap.label, intervals });
+    }
+    return { hours: [{ ...general, facilityOnly: true }, entry, lap], exceptions, notices, datedOnly: true };
+  }
   return { hours: [swim, entry], exceptions, notices, datedOnly };
 }
 
@@ -14861,15 +14920,50 @@ function piteaWindows(row, cutoff, includeActivity = false) {
   const ranges = clean.matchAll(/\b(\d{1,2})(?:[.:](\d{2}))?\s*[-–]\s*(\d{1,2})(?:[.:](\d{2}))?\b([^\d]*)/gu);
   return Array.from(ranges, ([, a, b, c, d, suffix]) => {
     const start = suffix.includes("*") ? Math.max(cutoff ?? 0, minutes(a, b)) : minutes(a, b);
-    const labels = includeActivity === "lunch" ? /^Lunchsim\b/iu : /^(Simma|Träna|Leka|Hinderbad)\b/iu;
+    const labels = includeActivity === "lunch" ? /^Lunchsim\b/iu : /^(Simma|Träna|Leka|Hinderbad|Lunchsim)\b/iu;
     const activity = includeActivity && suffix.trim().match(labels)?.[0].toLowerCase();
     const note = { simma: "Motionssim", träna: "Träning i varmvattenbassängen", leka: "Lekbad", hinderbad: "Hinderbad", lunchsim: "Lunchsim" }[activity];
     return { start, end: minutes(c, d), ...(note && { note }) };
   }).filter(({ start, end }) => start < end && end <= 1440);
 }
 
+const piteaNamedLap = venue => ["munksunds-simhall", "ojeby-simhall"].includes(venue.id);
+function piteaModesReviewed($, venue) {
+  if (!piteaNamedLap(venue)) return false;
+  const text = lines($, $(".mainbody").first());
+  const title = text.indexOf("Beskrivningar");
+  return title >= 0 && text.slice(title + 1).some((line, index, rules) =>
+    line === "Simma" && rules[index + 1] === "Träningstid endast för att simma, ingen lek i bassängen är tillåten.") &&
+    text.slice(title + 1).some((line, index, rules) =>
+      line === "Leka" && rules[index + 1] === "Lek, hopp och dyk för alla åldrar.");
+}
+
+// The operator distinguishes a dedicated swimming session from play. Play is
+// publicly available, but an ordinary lap lane is not promised during it.
+function scopePiteaLapProgramme($, venue, section) {
+  if (!piteaNamedLap(venue)) return;
+  const general = section.hours.find(group => group.label === venue.groups[0].label && group.poolKind === "lap");
+  if (!general) return;
+  const { poolKind: _kind, poolLength: _length, ...generalHours } = general;
+  section.hours = section.hours.map(group => group === general ? { ...generalHours, facilityOnly: true } : group);
+  if (!piteaModesReviewed($, venue)) return;
+  const lapOnly = intervals => {
+    if (!intervals) return null;
+    const lap = intervals.filter(item => /^(?:Motionssim|Lunchsim)$/u.test(item.note ?? ""));
+    return lap.length || intervals.every(item => /^(?:Lekbad|Hinderbad)$/u.test(item.note ?? "")) ? lap : null;
+  };
+  const lap = { ...general, label: "Motionssim", week: general.week.map(lapOnly) };
+  section.hours.push(lap);
+  for (const row of section.exceptions.filter(item => item.label === general.label)) {
+    const intervals = lapOnly(row.intervals);
+    if (intervals === null) section.exceptions.push({ from: row.from, to: row.to, kind: lap.kind, label: lap.label, unconfirmed: true });
+    else section.exceptions.push({ ...row, label: lap.label, intervals });
+  }
+}
+
 function parsePiteaIndoor($, venue, source, today) {
   const text = lines($, $(".mainbody").first());
+  const modesReviewed = piteaModesReviewed($, venue);
   const hours = venue.groups.map(spec => {
     const first = text.findIndex(row => row.startsWith(spec.heading));
     if (first < 0) throw new Error("Missing Piteå pool timetable: " + spec.heading);
@@ -14883,7 +14977,8 @@ function parsePiteaIndoor($, venue, source, today) {
         for (const index of active) week[index] = [];
       }
       if (active.length && /^\d{1,2}(?:[.:]\d{2})?\s*[-–]/u.test(row)) {
-        const windows = piteaWindows(row, venue.membersOnlyBefore, venue.id === "ojeby-simhall" && spec.calendarName === "ÖJEBYN" ? "lunch" : false);
+        const windows = piteaWindows(row, venue.membersOnlyBefore, modesReviewed && spec.poolKind === "lap" ? true :
+          venue.id === "ojeby-simhall" && spec.calendarName === "ÖJEBYN" ? "lunch" : false);
         for (const index of active) week[index].push(...windows);
       }
     }
@@ -23001,6 +23096,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     section.visit ??= { notes: [], links: [] };
     section.visit.notes.push("Vid ordinarie bad är minst en bana reserverad för motionssim.");
   }
+  if (venue.format === "piteaIndoor") scopePiteaLapProgramme(published, venue, section);
   if (venue.format === "oasenKungsholmen") {
     section.pools = parsedFactsPage
       ? oasenKungsholmenPools(parsedFactsPage, { url: factsUrl, checkedAt })

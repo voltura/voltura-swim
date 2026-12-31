@@ -20,12 +20,13 @@ export const winterOperatorReviews = {
     proof: "0d5a10db2a781e5b02066c82f641fc88b2bb0e42eacfbdfee2d105403d492503",
     supplementProof: "ba241731e3384c01b764cdfd4264018afaa265a9677f1153976266f8da0a41fe",
     prior: "f6a4580133e485c2308cbfaeb9e476f2b2857e8675a476cffc5ca63296a08895",
+    currentPrior:["781b7844fea42c251d7ddb4811012c553a179f386cf9352672027fc0629c090b"],
     through: "2027-05-30",
     // The venue links to the service, which supplies the access conditions.
     verify: (item, location, html) => item.verify({ location, html }),
     restriction: "Pirkanmaan ja Satakunnan 7–99-vuotiaille asukkaille",
     sessions: [{
-      label: "Talviuinti ja sauna",
+      label: "Talviuinti ja sauna", waterOpen:true,
       times: "- - - - 16-20 - 16-20",
       notes: ["Talviuinti on tarkoitettu Pirkanmaan ja Satakunnan 7–99-vuotiaille asukkaille.",
         "Ennakkoilmoittautumista ei tarvita."],

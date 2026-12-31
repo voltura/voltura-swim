@@ -43,6 +43,10 @@ const evidence=(s,date,label)=>s.exceptions.find(x=>x.from===date&&x.label===lab
 test("Vanningen reads the prepended holiday board without mixing play, swimming, last admission or teaching",async()=>{
   const [s]=(await get(page,children,before)).sections;
   assert.equal(s.exceptions.filter(x=>x.label==="Kassan").length,17);
+  assert.equal(s.hours[0].facilityOnly,true);
+  assert.equal(s.hours.find(g=>g.label==="Motionssim").poolLength,25);
+  assert.deepEqual(evidence(s,"2026-12-22","Motionssim").intervals,[{start:960,end:1230,note:"Motionssim"}]);
+  assert.deepEqual(evidence(s,"2026-12-24","Motionssim").intervals,[]);
   assert.deepEqual(evidence(s,"2026-12-22","25-metersbassängen").intervals,[
     {start:720,end:960,note:"Lek och bad"},{start:960,end:1230,note:"Motionssim"}]);
   assert.deepEqual(evidence(s,"2026-12-22","Kassan").intervals,[{start:720,end:1170}]);
@@ -87,6 +91,10 @@ test("Vanningen's 30 December rolling board removes past days and Wednesday adul
   assert.deepEqual(evidence(s, "2027-01-04", "25-metersbassängen").intervals.slice(0,2), [
     {start:420,end:510,note:"Motionssim"},{start:600,end:720,note:"18-årsgräns",restricted:true},
   ]);
+  assert.deepEqual(evidence(s,"2027-01-02","Motionssim").intervals,[{start:810,end:990,note:"Motionssim"}]);
+  assert.deepEqual(evidence(s,"2027-01-04","Motionssim").intervals,[
+    {start:420,end:510,note:"Motionssim"},{start:600,end:720,note:"18-årsgräns",restricted:true},
+    {start:960,end:1230,note:"Motionssim"}]);
   assert.deepEqual(evidence(s, "2027-01-04", "Kassan").intervals, [{start:420,end:510},{start:600,end:1170}]);
   assert.equal(s.hours.find(g=>g.poolKind==="teaching").source.checkedAt,before);
   const failed = revised.replace("10.00-12.00 Vuxensim", "10.30-12.00 Vuxensim");

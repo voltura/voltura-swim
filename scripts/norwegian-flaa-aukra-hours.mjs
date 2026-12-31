@@ -1,4 +1,5 @@
 import { clean, closure, pool } from "./norwegian-municipal-article.mjs";
+import { reviewedArticleFingerprint } from "./nordic-review-article-source.mjs";
 
 const flaa = "https://flaa.kommune.no/meny/kultur-og-fritid/svommehall/";
 export const flaaPool = pool("no-fla-svommehall", flaa, "2027-01-05", (article, verify, html, extra) => {
@@ -89,3 +90,48 @@ export const aukraPool = pool("no-djupet-aukra-kulturhus",
       closure("2026-12-31", "2027-01-01"),
     ] };
   });
+
+// The culture-house operator explicitly confirms the ordinary programme
+// from 2 January. The city's own current tables and Christmas exception
+// agree with it; do not extend a December-only table on its own.
+const aukraOperator = "https://aukrakulturhus.no/bassenget";
+const aukraReviewedAt = "2026-12-31T13:07:21.745Z";
+const aukraJanuaryThrough = "2027-01-31";
+const aukraOslo = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Oslo" });
+const aukraMunicipalProof = "4a35d41760e010c2769710fc52f60caca1ab1d96699479321bec17ae909c704f";
+const aukraOperatorProof = "c54e9dec620341545e839deba2fca6b2bc7f12d80a306bf61e5feb5c55f504da";
+export function aukraJanuaryRoute(facility, now) {
+  const section = facility.sections[0], page = aukraPool.url(aukraPool.id);
+  if (facility.id !== aukraPool.id || facility.name !== "Djupet – Aukra kulturhus" ||
+      facility.operator !== "Aukra kommune" || facility.municipalityCode !== "1547" ||
+      facility.sections.length !== 1 || section.id !== facility.id || section.name !== facility.name ||
+      section.website !== page || section.address !== "Aukraringen 3, 6480 Aukra" ||
+      section.environment !== "indoor" || section.reservationOnly ||
+      !(now >= new Date(aukraReviewedAt)) || aukraOslo.format(now) > aukraJanuaryThrough) return;
+  return {id: aukraPool.id, through: aukraJanuaryThrough, url: aukraPool.url, extraUrl: aukraOperator,
+    parse(html, source, key, extra) {
+      if (key !== aukraPool.id || source.url !== page || !(Date.parse(source.checkedAt) >= Date.parse(aukraReviewedAt)) ||
+          aukraOslo.format(new Date(source.checkedAt)) > aukraJanuaryThrough ||
+          reviewedArticleFingerprint(html, page).digest !== aukraMunicipalProof ||
+          reviewedArticleFingerprint(extra ?? "", aukraOperator).digest !== aukraOperatorProof) {
+        throw Error("Aukra January programme needs review");
+      }
+      // Replay the exact municipal December parser to retain every exception
+      // and restricted audience. Reissue its unchanged ordinary week only
+      // after both exact current editions confirm the January reopening.
+      const prior = aukraPool.parse(html, {url:page, checkedAt:aukraReviewedAt}, key);
+      return aukraJanuaryProgramme(prior, source);
+    }
+  };
+}
+
+export function aukraJanuaryProgramme(prior, source) {
+  const old = prior.hours[0];
+  return { hours:[{...old, source}, {...old, validFrom:"2027-01-02", validTo:aukraJanuaryThrough, source}],
+    exceptions:prior.exceptions, hoursSupplement:{url:aukraOperator,checkedAt:source.checkedAt},
+    visitNoteReplacement:{
+      before:"Onsdag til fredag er vatnet 29,5–30 °C, laurdag 32 °C og søndag 33 °C. Ved revmatikarsvømming måndag og tysdag er det 34 °C.",
+      after:"Kommunen oppgir 29,5–30 °C onsdag–fredag, 32 °C laurdag og 33 °C søndag. Kulturhuset oppgir 29,5–30 °C tysdag–fredag og 32 °C laurdag–søndag, med 33 °C ved babysvømming. Begge oppgir 34 °C ved revmatikarsvømming. Stadfest temperaturen med badeverten ved behov."
+    }
+  };
+}

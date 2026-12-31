@@ -1,0 +1,23 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import catalogue from "../public/pilots/no/catalog.v1.json" with {type:"json"};
+import { nordicPoolReviews,recordNordicPoolReview } from "../scripts/nordic-reviewed-pools.mjs";
+import { nordicVisitorReviews,recordNordicVisitorFacts } from "../scripts/nordic-reviewed-visitor-facts.mjs";
+const id="no-voldabadet",at="2026-12-31T13:13:24.555Z";
+test("Voldabadet gains measured main and teaching basins and separate cold/hot ranges only",()=>{
+  const rule=nordicPoolReviews.get(id)[0],f=structuredClone(catalogue.facilities.find(f=>f.id===id)),s=f.sections[0],source={url:rule.url,checkedAt:at};
+  const before=structuredClone(s);
+  assert.equal(recordNordicPoolReview(s,rule,source,true),true);
+  assert.deepEqual(s.pools[0],{name:"Hovudbasseng",kind:"lap",length:25,width:15,depth:[1.5,3.8],lanes:6,lanesSource:source});
+  assert.deepEqual(s.pools[1],{name:"Opplæringsbasseng/varmbasseng",kind:"teaching",depth:[0.9,1.6]});
+  assert.equal(s.pools.length,5);
+  assert.deepEqual(s.pools[3].temperature,[7,11]);
+  assert.deepEqual(s.pools[4].temperature,[38,39]);
+  assert.deepEqual(s.pools[4].temperatureSource,source);
+  assert.deepEqual(s.hours,before.hours);
+  assert.equal(recordNordicVisitorFacts(s,nordicVisitorReviews.get(id)[0],source,true),true);
+  assert.deepEqual(s.visit.notes,before.visit.notes);
+  assert.match(s.visit.links.at(-1).title,/16-årsgrense/u);
+  const mismatch=structuredClone(before);mismatch.pools=[{name:"Different pool"}];
+  assert.equal(recordNordicPoolReview(mismatch,rule,source,true),false);
+});

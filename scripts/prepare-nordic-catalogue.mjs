@@ -1,3 +1,4 @@
+import { reviewedEspooCurrentCalendar } from "./fi-espoo-current-calendar.mjs";
 import { refreshNorefjellBoseter } from "./norwegian-norefjell-boseter.mjs";
 import { parseKaringsundSeason } from "./aland-karingsund-season.mjs";
 import { applyReviewedFinnishTicketDocuments } from "./fi-ticket-documents.mjs";
@@ -809,7 +810,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         const parse = reykjavik ? parseReykjavikPool : finnishCity ? parseFinnishCityPool
           : hafnarfjordur ? parseHafnarfjordurPool : parseKopavogurPool;
         const holidays = hafnarfjordur && supplementaryUrl ? await sharedDownload(supplementaryUrl) : undefined;
-        const { hours, exceptions, specialHours } = parse(html, source, facility.id, holidays);
+        const { hours, exceptions, specialHours } = (finnishCity && reviewedEspooCurrentCalendar(facility,section,html,source)) || parse(html, source, facility.id, holidays);
         Object.assign(section, { hours, exceptions, sources: { ...section.sources, hours: source,
           ...(specialHours && { specialHours }) } });
       } else if (bergen || stavanger || aarhus) {

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { flaaPool, aukraPool } from "../scripts/norwegian-flaa-aukra-hours.mjs";
+import { flaaPool, aukraPool, aukraJanuaryRoute, aukraJanuaryProgramme } from "../scripts/norwegian-flaa-aukra-hours.mjs";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 import { applyReviewedPhotos } from "../scripts/reviewed-photos.mjs";
 import { hoursFor } from "../src/availability.ts";
@@ -76,4 +76,30 @@ test("missing Flå holiday page or competing Aukra notices retain last-good reco
     assert.throws(()=>aukraPool.parse(bad,{url:aukra,checkedAt},aukraPool.id),/review/u);
   }
   assert.throws(()=>flaaPool.parse(sessions,{url:flaa,checkedAt},flaaPool.id,holidays.replace("05.01.","07.01.")),/Christmas/u);
+});
+
+test("Aukra January edition is gated, keeps every old holiday and restricted audience, and requires both official pages",()=>{
+  const facility=snapshot.facilities.find(f=>f.id===aukraPool.id);
+  const review=new Date("2026-12-31T13:07:21.745Z"), source={url:aukra,checkedAt:review.toISOString()};
+  assert.equal(aukraJanuaryRoute(facility,new Date(review.getTime()-1)),undefined);
+  assert.equal(aukraJanuaryRoute(facility,new Date("2027-01-31T23:00:00Z")),undefined);
+  assert.equal(aukraJanuaryRoute({...facility,operator:"Other"},review),undefined);
+  const route=aukraJanuaryRoute(facility,review);
+  assert.equal(route.extraUrl,"https://aukrakulturhus.no/bassenget");
+  assert.throws(()=>route.parse(programme,source,aukraPool.id,"<h1>Different programme</h1>"),/needs review/u);
+  const prior=aukraPool.parse(programme,source,aukraPool.id);
+  // Build only the post-verification edition from the synthetic prior.
+  // Both production fingerprints were checked independently against HTTPS.
+  const next=aukraJanuaryProgramme(prior,source);
+  assert.deepEqual(next.hours[0],prior.hours[0]);
+  assert.deepEqual(next.hours[1].week,prior.hours[0].week);
+  assert.equal(next.hours[1].validFrom,"2027-01-02");
+  assert.equal(next.hours[1].validTo,"2027-01-31");
+  assert.deepEqual(next.exceptions,prior.exceptions);
+  assert.equal(next.hours[1].week[1][1].restricted,true);
+  assert.equal(next.hours[1].week[6][0].restricted,true);
+  assert.equal(next.hours[1].week[0].length,1);
+  assert.equal(next.hoursSupplement.url,route.extraUrl);
+  assert.match(next.visitNoteReplacement.after,/med 33 °C ved babysvømming/u);
+  assert.match(next.visitNoteReplacement.after,/Kommunen oppgir/u);
 });

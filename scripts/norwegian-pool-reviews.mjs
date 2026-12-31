@@ -1,5 +1,31 @@
 // Individual basin details as shown on the operator page at the listed review date.
 export const norwegianPoolReviews = [
+  // The as-built basin in the adopted municipal plan is distinct from
+  // the proposed new basin. The 3 December 2026 federation event again
+  // confirms 25 m in the existing hall; its three competition lanes are
+  // not proof of total lanes or ordinary public water temperature.
+  { sectionId:"no-fordehuset-svommehall",website:"https://fordehuset.no/symjehallen",
+    destination:["Førdehuset svømmehall","Førdehuset svømmehall","4647","Førdehuset svømmehall","Angedalsvegen 5","indoor",false],
+    url:"https://www.sunnfjord.kommune.no/_f/p1/i6f9a0d13-bb66-42dc-b99f-76cc912e0fb6/okonomiplan-2021-2024-ajourfort-i-samsvar-med-kommunestyrevedtak.pdf",
+    checkedAt:"2026-12-31T13:15:01.216Z",digest:"a341241151c1b88de87325b8365516b069ab96ba5f94443509a30091c3a99f2a",pdfPage:51,
+    inventory:[],pools:[{name:"Svømmebasseng",kind:"lap",add:true,measuredLength:25,width:12.5,proof:"dagens bassenganlegg, som består av eit 25 x 12,5 meter basseng"}] },
+  { sectionId:"no-voldabadet",
+    website:"https://www.volda.kommune.no/voldabadet/aktuelt/opningstider-2026.202677.aspx",
+    destination:["Voldabadet","Volda kommune","1577","Voldabadet","Joplassvegen 1, 6103 Volda","indoor",false],
+    url:"https://www.volda.kommune.no/voldabadet/i-voldabadet/innhald-i-anlegget/",
+    checkedAt:"2026-12-31T13:13:24.555Z",digest:"685eae02c900793e8d1652a9e073ac7f45c2aa06750f663265f8bfb0a7aa868c",
+    inventory:[],pools:[
+      {name:"Hovudbasseng",kind:"lap",add:true,measuredLength:25,width:15,lanes:6,depth:[1.5,3.8],proof:"Hovudbasseng: 15 x 25 meter med 6 symjebanar. Djupne frå 1,5 m til 3,8 m."},
+      {name:"Opplæringsbasseng/varmbasseng",kind:"teaching",add:true,depth:[0.9,1.6],proof:"Opplæringsbasseng/varmbasseng: Djupne frå 0,9 m til 1,6 m."},
+      {name:"Plaskebasseng",kind:"leisure",add:true,proof:"Plaskebasseng: For dei aller minste."},
+      {name:"Kaldkulp",kind:"leisure",add:true,temperature:[7,11],proof:"Kaldkulp: Like ved badstua. Held mellom 7-11 grader."},
+      {name:"Jacuzzi utandørs",kind:"leisure",add:true,temperature:[38,39],proof:"Jacuzzi utandørs: 38-39 grader. Plass til 12 personar. Aldersgrense 16 år"}
+    ] },
+  { sectionId:"no-tynset-svommehall",
+    destination:["Tynset svømmehall","Tynset kommune","3427","Tynset svømmehall","Ramm Østgaards gate 6, 2500 Tynset","indoor",false],
+    url:"https://www.tynset.kommune.no/tjenester/kultur-fritid-og-turistinformasjon/idrett-og-mosjon/svommehallen/",
+    checkedAt:"2026-12-31T13:10:03.614Z",digest:"9eed35164f43f9527ffb2fdfa7db3d831a0d00102c60a9087bd66c79fcb242ec",
+    inventory:[],pools:[{name:"Svømmebasseng",add:true,measuredLength:12.5,width:10,proof:"Tynset svømmehall: 10x12,5 m"}] },
   { sectionId:"no-djupet-aukra-kulturhus",
     website:"https://www.aukra.kommune.no/tenester/kultur-fritid-og-frivilligheit/fritid/svommebasseng/",
     destination:["Djupet – Aukra kulturhus","Aukra kommune","1547","Djupet – Aukra kulturhus","Aukraringen 3, 6480 Aukra","indoor",false],

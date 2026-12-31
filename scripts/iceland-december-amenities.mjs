@@ -166,13 +166,6 @@ export const icelandDecemberPages = [
     title: "Sauðárkrókur Swimming Pool | Visit North Iceland", heading: "Sauðárkrókur Swimming Pool",
     proof: { sauna: "The pool is a 25m outdoor pool with sauna and sunbeds." },
   }],
-  ["is-vatnaverold-reykjanesbae", {
-    website: "https://www.reykjanesbaer.is/mannlif/sundlaugar/vatnaverold",
-    url: "https://www.visitreykjanes.is/en/experiences/swimming-and-geothermal-areas/swimming-pools/waterworld",
-    title: "Waterworld | Visit Reykjanes", heading: "Waterworld",
-    priorUnknownSource: { sauna: "https://www.reykjanesbaer.is/mannlif/sundlaugar/vatnaverold" },
-    proof: { sauna: "a 50 m long indoor pool, 4 hot tubs, and a steam bath." },
-  }],
   ["is-sundlaug-grindavikur", {
     website: "https://www.grindavik.is/sundlaug",
     url: "https://www.visitreykjanes.is/en/experiences/swimming-and-geothermal-areas/swimming-pools/grindavik-swimming-pool",
@@ -186,13 +179,6 @@ export const icelandDecemberPages = [
     title: "Restaurant in Kerlingarfjöll | Highland Base Iceland", heading: "Highland Base Restaurant",
     priorUnknownSource: { cafe: "https://highlandbase.is/highland-baths" },
     proof: { cafe: "From coffee and waffles to bistro comfort food and buffet dining, we have something for every appetite." },
-  }],
-  ["is-jadarsbakkalaug", {
-    website: "https://www.akranes.is/thjonusta/fristund/sundlaugar",
-    url: "https://www.west.is/is/thjonustur/sundlaugin-akranesi",
-    title: "Jaðarsbakkalaug | Upplifðu Vesturland", heading: "Jaðarsbakkalaug",
-    priorUnknownSource: { sauna: "https://akranes.is/thjonusta/fristund/sundlaugar" },
-    proof: { sauna: "Jaðarsbakkalaug er 25 m útisundlaug með 5 heitum pottum, gufu og vatnsrennibraut." },
   }],
   ["is-reykjavik-edition-spa", {
     website: "https://www.marriott.com/en-gb/hotels/hotel-information/fitness-spa-services/rekeb-the-reykjavik-edition/",

@@ -36,3 +36,35 @@ export function applyDanishLocation(facility, section, entry, checkedAt) {
   section.sources.location = { url: source.url, checkedAt: source.checkedAt };
   return true;
 }
+
+// The pool operator and the regional/VisitDenmark destination all identify
+// Ryttervej 70, not 7. The published destination point is on the same site,
+// rather than a separately verified pool entrance. The old pin is a known
+// directory point and is the only location eligible for this migration.
+// https://www.svendborgidraetscenter.dk/da/svoemmeland/
+const svendborgOld = "Ryttervej 7, 5700 Svendborg";
+const svendborgNew = "Ryttervej 70, 5700 Svendborg";
+const svendborgOldPoint = [55.057492,10.5769265];
+const svendborgNewPoint = [55.056956,10.57663];
+const svendborgProof = {url:"https://www.visitdenmark.dk/danmark/explore/svendborg-svoemmeland-gdk612700",checkedAt:"2026-12-31T13:10:25.023Z"};
+function sameSvendborgDestination(facility,section,address,point) {
+  return facility?.id==="dk-svendborg-svoemmeland"&&facility.name==="Svendborg Svømmeland"&&
+    facility.operator===""&&facility.municipality==="Svendborg"&&facility.municipalityCode==="479"&&
+    facility.directory==="https://svomning.dk/haller/"&&facility.sections?.length===1&&
+    section?.id===facility.id&&section.name===facility.name&&section.website==="https://www.svendborgsvoemmeland.dk/da/"&&
+    section.environment==="indoor"&&!section.reservationOnly&&section.address===address&&
+    section.location?.length===2&&point.every((v,i)=>section.location[i]===v);
+}
+export function correctedSvendborgDestination(facility,section,priorAddress) {
+  return priorAddress===svendborgOld&&sameSvendborgDestination(facility,section,svendborgNew,svendborgNewPoint)&&
+    section.sources.location?.url===svendborgProof.url&&section.sources.location.checkedAt===svendborgProof.checkedAt;
+}
+export function applySvendborgLocation(facility,section,entry,checkedAt) {
+  if(!(Date.parse(checkedAt)>=Date.parse(svendborgProof.checkedAt))||
+    !sameSvendborgDestination(facility,section,svendborgOld,svendborgOldPoint)||section.sources.location||
+    !sameSvendborgDestination(entry?.facility,entry?.section,svendborgOld,svendborgOldPoint)||entry.section.sources.location)return false;
+  section.address=svendborgNew;
+  section.location=[...svendborgNewPoint];
+  section.sources.location={...svendborgProof};
+  return true;
+}

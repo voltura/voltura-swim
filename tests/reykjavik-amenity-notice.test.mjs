@@ -74,3 +74,29 @@ test("Failed, ambiguous or hidden Reykjavík feed leaves an active last-good not
   assert.equal(visitDisruption(updated, notice, "2026-12-12"), true);
   assert.equal(visitDisruption(updated, notice, "2026-12-13"), false);
 });
+
+test("Updated exact Reykjavik alert carries the open stone tub and wading pool without broad closure",async()=>{
+  const previous=await collect(seed,good);
+  const current={...exact,renderedAlert:"<p>Fimm heitir pottar, eimbað og tveir af fjórum sérklefum eru lokaðir um ófyrirséðan tíma. Heitir pottar sem eru opnir eru steinapotturinn og vaðlaug. Við biðjumst velvirðingar á óþægindum.</p>"};
+  const later=new Date("2026-12-31T13:10:00Z"),updated=await collect(previous,[current],later),s=get(updated);
+  assert.equal(s.notices.length,1);const n=s.notices[0];
+  assert.equal(n.ongoing,true);assert.equal(n.to,undefined);assert.ok(n.text.includes("Steinapotturinn og vaðlaugin eru opin"));
+  assert.equal(n.unavailableAmenities,undefined);assert.equal(s.closure,undefined);
+  const sameDay=get(await collect(previous,good,later));
+  assert.deepEqual(s.amenities,sameDay.amenities);assert.deepEqual(s.hours,sameDay.hours);
+  assert.equal(visitDisruption(s,n,"2027-01-01"),true);
+  const again=await collect(updated,[current],later);assert.deepEqual(get(again).notices,s.notices);
+  const withOther=structuredClone(updated),independent={text:"Independent other notice",url:"https://example.org/other",from:"2026-12-01"};
+  get(withOther).notices.push(independent);
+  assert.deepEqual(get(await collect(withOther,[unrelated],later)).notices,[independent]);
+  assert.deepEqual(get(await collect(updated,new Response(null,{status:503}),later)).notices,s.notices);
+});
+
+test("Current city alert and direct project status corroborate the partial outage",{skip:process.env.IS_LAUGARDALSLAUG_NOTICE_LIVE!=="1"},async()=>{
+ const {fetchLaugardalslaugAmenityNotice}=await import("../scripts/reykjavik-amenity-notice.mjs");
+ const {fetchNordicSource}=await import("../scripts/nordic-source-resilience.mjs");
+ const {reviewedArticleFingerprint}=await import("../scripts/nordic-review-article-source.mjs");
+ const n=await fetchLaugardalslaugAmenityNotice(new Date().toISOString());assert.equal(n.ongoing,true);assert.ok(n.text.includes("Steinapotturinn og vaðlaugin eru opin"));
+ const url="https://www.reykjavik.is/framkvaemdir/laugardalslaug-framkvaemdir-vid-stuku",a=reviewedArticleFingerprint(await fetchNordicSource(url),url);
+ assert.ok(a.text.includes("Fimm heitum pottum undir stúkumannvirkinu lokað og gufubaði og sérklefum undir stúkunni einnig."));
+});

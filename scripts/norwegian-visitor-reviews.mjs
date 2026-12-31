@@ -1,5 +1,12 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  { sectionId:"no-voldabadet",
+    website:"https://www.volda.kommune.no/voldabadet/aktuelt/opningstider-2026.202677.aspx",
+    destination:["Voldabadet","Volda kommune","1577","Voldabadet","Joplassvegen 1, 6103 Volda","indoor",false],
+    url:"https://www.volda.kommune.no/voldabadet/i-voldabadet/innhald-i-anlegget/",
+    checkedAt:"2026-12-31T13:13:24.555Z",digest:"685eae02c900793e8d1652a9e073ac7f45c2aa06750f663265f8bfb0a7aa868c",
+    visitLinkTitle:"Bassengmål og 16-årsgrense for badstue og jacuzzi",
+    visitProof:"Stor felles badstu inne i anlegget: Aldersgrense 16 år." },
   { sectionId:"no-ostersund-svommehall",website:"https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/ostersund-svommehall/",destination:["Østersund svømmehall","Fet Svømmeklubb","3205","Østersund svømmehall","Kirkeveien 97, 1900 Fetsund","indoor",false],
     url:"https://www.fetsk.no/folkebad/",checkedAt:"2026-12-31T12:11:43.077Z",digest:"27c136a730a74743c377050307789e93d29fd3f177eb7cfdc89ad778747b822b",
     amenities:{sauna:"Det er adskilte dame- og herregarderober, med egen badstue i begge."},

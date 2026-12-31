@@ -119,43 +119,7 @@ const vantaa = {
 };
 
 export const finnishTicketDocumentReviews = [
-  {
-    section: "fi-jamsan-uimahalli-koskikara",
-    market: "fi",
-    owner: "Jämsän uimahalli Koskikara",
-    operator: "Jämsä",
-    name: "Jämsän uimahalli Koskikara",
-    code: "182",
-    environment: "indoor",
-    address: "Koskikarantie 1, 42300 JÄMSÄNKOSKI",
-    website: "https://jamsa.fi/ajankohtaista/tiedotteet/uimahalli-avoinna-myos-paasiaisena/",
-    checkedAt: "2026-12-31T10:43:19.794Z",
-    verifiedAt: "2026-12-31T10:43:40.660Z",
-    type: "application/pdf",
-    url: "https://jamsa.fi/wp-content/uploads/sites/2/2026/11/v2027-sivistystoimialan-taksat-ja-maksut-1sivla-29102026123.pdf",
-    listing: "https://jamsa.fi/kasvatus-ja-koulutus/",
-    from: "2027-01-01",
-    through: "2027-12-31",
-    digest: "55c2be583a09300452b959d4e30ca997092dee5b2a92e34755b40f48a03e178d",
-    sha256: "c64bdb8f1351356966e928f9e4235241c4d3468887655e9cfa936927d3a3e55f",
-    evidence: ["Sivistystoimialan taksat ja maksut v. 2027 SwimTicketDocumentLink"],
-    formerUrl: "https://jamsa.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahalli-koskikara/hinnasto/",
-    formerDigest: "d8094492625076eb36f9e611ac90b6433e8c35ada85ceb7e49f5902f126b4f15",
-    offer: {
-      title: "Uimahalli Koskikaran hinnasto 1.1.–31.12.2027",
-      prices: [
-        "Kertalippu aikuiset (uinti ja kuntosali) 9,20 €",
-        "Kertalippu eläkeläiset, työttömät, varusmiehet, vammaiset, invalidit, yli 5-vuotiaat lapset ja opiskelijat 6,10 €",
-        "Perhelippu (2 aikuista + 2 lasta tai 1 aikuinen + 3 lasta) 22,00 €, perheen muut lapset 5–17 v. 3,10 €",
-        "Aamu-uinti (ensimmäinen aukiolotunti) 5,30 €; 10 kertaa 51,00 €",
-        "5 kerran uinti-/kuntosalikortti aikuiset 43,50 €, alennusryhmät 29,00 €",
-        "10 kerran uinti-/kuntosalikortti aikuiset 75,00 €, alennusryhmät 50,00 €",
-        "Kausikortti 1 kk aikuiset 71,00 €, alennusryhmät 44,50 €; 3 kk 192,00 €/120,00 €; 12 kk 471,00 €/293,00 €",
-        "Asiakaskortin lunastusmaksu 8,20 €",
-      ],
-      terms: ["Sarjakortit ovat voimassa kaksi vuotta ostohetkestä; käyttämättömiä sarjakortteja ei lunasteta takaisin.", "Uimahallin asiakasmaksuun ei voi yhdistää useita etuuksia."],
-    },
-  },
+
   {
     "section": "fi-saarijarven-uimahalli",
     "owner": "Saarijärven uimahalli",
@@ -395,8 +359,8 @@ export const finnishTicketDocumentReviews = [
     "url": "https://orimattila.fi/wp-content/uploads/Liikuntatilojen-ja-toiminnan-hinnasto-1.1.2027_alkaen.pdf",
     "listing": "https://orimattila.fi/vapaa-aika-ja-hyvinvointi/liikuntapalvelut/hinnastot/",
     "type": "application/pdf",
-    "checkedAt": "2026-12-31T05:41:41.398Z",
-    "verifiedAt": "2026-12-31T05:41:41.398Z",
+    "checkedAt": "2026-12-31T13:09:28.212Z",
+    "verifiedAt": "2026-12-31T13:09:28.212Z",
     "digest": "d155d8dac6eea9165bd87a16d4d1f296e2e9751821a0d9d25e6991fe6e44df4a",
     "sha256": "3f9ab8f4b23bcae0c144e288bc4455baeb68d935c986fb62f358c77257590a84",
     "from": "2027-01-01",
@@ -415,10 +379,18 @@ export const finnishTicketDocumentReviews = [
         "Perhelippu (1–2 aikuista + 1–3 lasta 4–15 v.) 12 €",
         "Sarjaliput 10 kpl: aikuiset 56 €, alennusryhmät 38 €, lapset alle 16 v. 25 €",
         "Alennustunneilla: aikuiset 4,50 €, alennusryhmät 3 €, lapset 4–15 v. 1,50 €",
-        "Uimahalli + kuntosali kertamaksu: aikuiset 8,80 €, alennusryhmät 6,50 €"
+        "Uimahalli + kuntosali kertamaksu: aikuiset 8,80 €, alennusryhmät 6,50 €",
+        "Uintilippu 30 kertaa: aikuinen 150 €, alennusryhmät 105 €, lapsi alle 16 v. 70 €",
+        "Uintilippu 1 kk / 6 kk: aikuinen 65/225 €, alennusryhmät 40/165 €, lapsi alle 16 v. 29/115 €",
+        "Uimahalli + kuntosali 10/30 kertaa: aikuinen 76/210 €, alennusryhmät 50/140 €",
+        "Uimahalli + kuntosali 1 kk / 6 kk: aikuinen 85/345 €, alennusryhmät 60/230 €",
+        "+65-kortti puoli vuotta: orimattilalainen 60 €, ulkopaikkakuntalainen 100 €",
+        "Erityisuimakortti vuosi: orimattilalainen 70 €, ulkopaikkakuntalainen 123 €"
       ],
       "terms": [
         "Alennustuntien ajankohdat määritellään viranhaltijapäätöksellä kevät- ja syyskaudelle erikseen; myydään vain kertamaksullisia tuotteita.",
+        "Yhdistelmän kertaperusteisilla sarjalipuilla kuntosali ja uimahalli samalla käynnillä; siirtyminen 2,5 h kuluessa ensimmäisestä leimauksesta.",
+        "+65-kortti yli 65-vuotiaille uintiin ja kuntosaliin; ikä ja asuinpaikka todennetaan kuvallisella henkilöllisyystodistuksella. Erityisuimakortin erilliset myöntämiskriteerit. Alennuskortit eivät sisällä ohjattuja ryhmiä.",
         "Sarja- ja kausituotteisiin ostetaan ensimmäisellä kerralla 7 € älyranneke; sarjaliput ovat voimassa 12 kk ostopäivästä."
       ]
     }
@@ -436,8 +408,8 @@ export const finnishTicketDocumentReviews = [
     "url": "https://jamsa.fi/wp-content/uploads/sites/2/2026/11/v2027-sivistystoimialan-taksat-ja-maksut-1sivla-29102026123.pdf",
     "listing": "https://jamsa.fi/kasvatus-ja-koulutus/",
     "type": "application/pdf",
-    "checkedAt": "2026-12-31T04:58:24.494Z",
-    "verifiedAt": "2026-12-31T04:58:24.494Z",
+    "checkedAt": "2026-12-31T13:09:27.241Z",
+    "verifiedAt": "2026-12-31T13:09:27.241Z",
     "digest": "55c2be583a09300452b959d4e30ca997092dee5b2a92e34755b40f48a03e178d",
     "sha256": "c64bdb8f1351356966e928f9e4235241c4d3468887655e9cfa936927d3a3e55f",
     "from": "2027-01-01",
@@ -447,6 +419,20 @@ export const finnishTicketDocumentReviews = [
     ],
     "formerUrl": "https://jamsa.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahalli-koskikara/hinnasto/",
     "formerDigest": "d8094492625076eb36f9e611ac90b6433e8c35ada85ceb7e49f5902f126b4f15",
+    previousOffer: {
+      title: "Uimahalli Koskikaran hinnasto 1.1.–31.12.2027",
+      prices: [
+        "Kertalippu aikuiset (uinti ja kuntosali) 9,20 €",
+        "Kertalippu eläkeläiset, työttömät, varusmiehet, vammaiset, invalidit, yli 5-vuotiaat lapset ja opiskelijat 6,10 €",
+        "Perhelippu (2 aikuista + 2 lasta tai 1 aikuinen + 3 lasta) 22,00 €, perheen muut lapset 5–17 v. 3,10 €",
+        "Aamu-uinti (ensimmäinen aukiolotunti) 5,30 €; 10 kertaa 51,00 €",
+        "5 kerran uinti-/kuntosalikortti aikuiset 43,50 €, alennusryhmät 29,00 €",
+        "10 kerran uinti-/kuntosalikortti aikuiset 75,00 €, alennusryhmät 50,00 €",
+        "Kausikortti 1 kk aikuiset 71,00 €, alennusryhmät 44,50 €; 3 kk 192,00 €/120,00 €; 12 kk 471,00 €/293,00 €",
+        "Asiakaskortin lunastusmaksu 8,20 €",
+      ],
+      terms: ["Sarjakortit ovat voimassa kaksi vuotta ostohetkestä; käyttämättömiä sarjakortteja ei lunasteta takaisin.", "Uimahallin asiakasmaksuun ei voi yhdistää useita etuuksia."],
+    },
     "offer": {
       "title": "Hinnasto (voimassa 1.1.–31.12.2027)",
       "prices": [

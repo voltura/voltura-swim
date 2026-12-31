@@ -48,7 +48,7 @@ for (const market of ["ax", "dk", "no", "is"]) {
 
 function articleKeys(rule) {
   const keys = [...Object.keys(rule.amenities ?? {}), ...Object.keys(rule.withdraw ?? {})];
-  if (rule.note || rule.visitLinkTitle || rule.supplementalVisit) keys.push("visitor");
+  if (rule.note || rule.visitLinkTitle || rule.supplementalVisit || rule.replaceVisit) keys.push("visitor");
   if (rule.offer) keys.push("admission");
   if (rule.pools?.some(pool => pool.measuredLength || pool.width || pool.depth || pool.depthMaximum || pool.depthApproximate || pool.lanes)) keys.push("dimensions");
   if (rule.pools?.some(pool => pool.temperature || pool.temperatureRangeApproximate || pool.temperatureMinimum != null ||

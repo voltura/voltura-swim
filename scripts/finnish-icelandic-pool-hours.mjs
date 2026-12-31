@@ -35,7 +35,7 @@ export function finnishCityPoolUrl(id) {
   if (vantaaPools.has(slug)) return "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/" + slug + "-uimahalli";
 }
 
-export function parseFinnishCityPool(html, source, id) {
+export function parseFinnishCityPool(html, source, id, reviewedUntil) {
   const $ = load(html);
   $("br").replaceWith("\n");
   const espoo = espooPools.has(finPoolSlug(id));
@@ -51,7 +51,7 @@ export function parseFinnishCityPool(html, source, id) {
     throw new Error("Missing public cash-desk hours or pool exit rule");
   }
   const today = dateIn(source, "Europe/Helsinki");
-  const until = "2027-01-31";
+  const until = reviewedUntil ?? "2027-01-31";
   if (today < editionStart || today > until) throw new Error("Finnish city timetable needs review for the next edition");
   const week = Array(7).fill(null);
   const dated = new Map();

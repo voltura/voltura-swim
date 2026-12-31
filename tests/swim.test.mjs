@@ -6568,7 +6568,7 @@ test("Gävle opening lists preserve the evening access rule and apply holiday ho
       <div class="opening-list"><div><p>Julafton 24 december</p><p>06.30–11.30</p></div></div></div></div></main>`;
   const [section] = parseRegistered(venue, html, undefined, "2026-12-02", "2026-12-02T10:00Z").sections;
   assert.deepEqual(hoursFor(section, section.hours[0], "2026-12-03"), [{ start: 390, end: 1140 },
-    { start: 1140, end: 1290, note: "Kvällssim. Åldersgräns 18 år." }]);
+    { start: 1140, end: 1290, note: "Kvällssim. Åldersgräns 18 år.", restricted: true }]);
   assert.deepEqual(hoursFor(section, section.hours[0], "2026-12-24"), [{ start: 390, end: 690 }]);
 });
 

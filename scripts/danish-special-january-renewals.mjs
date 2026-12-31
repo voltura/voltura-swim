@@ -60,6 +60,42 @@ function taastrup(source) {
     hoursSupplement:{...source,url:closure}};
 }
 
+const roskildeMainEdition="2026-12-31T13:13:59.942Z";
+const roskildeCurrent=source=>Date.parse(source.checkedAt)>=Date.parse(roskildeMainEdition);
+const roskildeHolidayLabel="Ferieåbningstider – offentlig svømning";
+const roskildeHolidayRows=[
+  "Juleferie 2026 (19. december til og med den 3. januar 2027)",
+  "Lørdag den 19. december 8.00 - 18.00","Søndag den 20. december 8.00 - 18.00",
+  "Mandag den 21.december 8.00 – 18.00","Tirsdag 22. december 8.00 – 18.00","Onsdag den 23. december 8.00 - 16.00",
+  "Torsdag den 24. december Lukket","Fredag den 25. december Lukket","Lørdag den 26. december Lukket",
+  "Søndag den 27. december 8.00 – 16.00","Mandag den 28. december 8.00 – 18.00",
+  "Tirsdag den 29. december 8.00 – 18.00","Onsdag den 30. december 8.00 – 18.00",
+  "Torsdag den 31. december Lukket","Fredag den 1. januar 2027 Lukket",
+  "Lørdag den 2. januar 8.00-18.00","Søndag den 3. januar 8.00-18.00",
+  "Vinterferie 2027 hele uge 8 (22. februar til og med den 28. februar)","Mandag den 22. februar - søndag den 28. februar 8.00 - 18.00",
+  "Påskeferie 2027 (22. marts til og med 29. marts)","Mandag den 22. marts - mandag den 29. marts 8.00 - 18.00",
+  "Kristi Himmelfartsferie (6. maj til og med 9. maj 2027","Torsdag den 6. maj - søndag den 9. maj 8.00 - 18.00",
+  "Pinseferie 2027 (15. maj - 17. maj 2027)","Lørdag den 15. maj - søndag den 17. maj 8.00 - 18.00",
+  "Sommerferie 2027 (26. juni - 8. august 2027)","Afventer"
+];
+export function verifyRoskildeHolidayPanel(html) {
+  const $=load(html),normalize=t=>t.replace(/\s+/gu," ").trim();
+  const control=$("button[aria-controls]").filter((_,n)=>normalize($(n).text())==="Åbningstider i ferie- og helligdage");
+  const target=control.attr("aria-controls"),cid=control.attr("id");
+  const find=id=>$("[id]").filter((_,n)=>$(n).attr("id")===id);
+  const panel=target?find(target):$();
+  const hidden="[hidden],[inert],[disabled],[aria-hidden=true i],[aria-disabled=true i],template,noscript,s,del,strike";
+  const hiddenStyle=e=>/display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse)|opacity\s*:\s*0(?:\.0+)?(?:;|$)/iu.test(e.attr("style")??"");
+  if(control.length!==1||panel.length!==1||!cid||find(cid).length!==1||
+     panel.attr("role")!=="region"||!panel.hasClass("c-accordion-panel")||
+     panel.attr("style")!=="display:none;"||
+     panel.parent().get(0)!==control.parent().get(0)||control.closest(hidden).length||
+     [control,...control.parents().toArray().map(n=>$(n))].some(hiddenStyle)||panel.is(hidden))return false;
+  panel.removeAttr("style");
+  const rows=panel.find("p").toArray();
+  return rows.every(n=>!$(n).closest(hidden).length&&![$(n),...$(n).parents().toArray().map(n=>$(n))].some(hiddenStyle))&&
+    same(rows.map(n=>normalize($(n).text())).filter(Boolean),roskildeHolidayRows);
+}
 const roskildeLaneTitle="50 m – baner til motionssvømning";
 function roskilde(source) {
   const ordinary=[...repeat([360,1230],4),day([360,1080]),day([480,1050]),day([480,1050])];
@@ -72,6 +108,12 @@ function roskilde(source) {
     ],{poolName:lap,poolLength:50})
   ];
   const exceptions=[closed(reviewed,"2027-01-01")];
+  if(roskildeCurrent(source)){
+    hours.push(whole(source,roskildeHolidayLabel,unknown(),"2027-02-22","2027-05-17",
+      ["Kun de særskilt offentliggjorte ferieperioder; ordinære tider efter januar er ikke bekræftet."]));
+    for(const [from,to] of [["2027-02-22","2027-02-28"],["2027-03-22","2027-03-29"],
+      ["2027-05-06","2027-05-09"],["2027-05-15","2027-05-17"]])exceptions.push(row(from,to,"swim",roskildeHolidayLabel,day([480,1050])));
+  }
   for(const label of [publicLabel,lap])exceptions.push(row("2027-01-02","2027-01-03","swim",label,day([480,1050])));
   const windows=[];
   for(let n=2;n<=31;n++){
@@ -81,7 +123,7 @@ function roskilde(source) {
       weekday?"Bane 1–3 afsat til motionssvømmere; flere baner kan være ledige.":"To synlige baner til svømning med Aquagliden."
     ]});
   }
-  return {hours,exceptions,hoursSupplement:{...source,url:"https://www.roskildebadene.dk/da-dk/aktiviteter/december-i-roskilde-badet/"},
+  return {hours,exceptions,...(!roskildeCurrent(source)&&{hoursSupplement:{...source,url:"https://www.roskildebadene.dk/da-dk/aktiviteter/december-i-roskilde-badet/"}}),
     laneSchedule:{title:roskildeLaneTitle,url:source.url,from:"2027-01-02",to:through,length:50,checkedAt:source.checkedAt,windows}};
 }
 
@@ -335,12 +377,15 @@ export function parseDanishSpecialJanuaryRenewal(html,source,id,extra) {
   const v=venues.find(x=>x.id===id);
   const date=Number.isFinite(Date.parse(source?.checkedAt))?local.format(new Date(source.checkedAt)):"";
   need(v&&source.url===v.pages[0].url&&date>=reviewed&&date<=through,"edition");
+  const pages=v.key==="roskilde"&&roskildeCurrent(source)?
+    [{...v.pages[0],digest:"2306c62fdafd20214ac605a38dc5d122f565338a04f71280ceb2fce935190887"}]:v.pages;
   const docs=[html,...(Array.isArray(extra)?extra:[])];
-  need(docs.length===v.pages.length,"supporting pages");
+  need(docs.length===pages.length,"supporting pages");
   for(let i=0;i<docs.length;i++){
-    const p=v.pages[i],doc=docs[i],x=reviewedArticleFingerprint(doc,p.url);
+    const p=pages[i],doc=docs[i],x=reviewedArticleFingerprint(doc,p.url);
     need(x.title===p.title&&x.canonical===p.canonical&&x.digest===p.digest&&tableWitness(doc)===p.table,"changed official programme "+p.url);
   }
+  if(v.key==="roskilde"&&roskildeCurrent(source))need(verifyRoskildeHolidayPanel(html),"Roskilde holiday accordion");
   if(v.key==="taastrup"){
     const $=visible(load(html)),contact=$("p").filter((_,e)=>tidy($(e).text())==="Taastrup Svømmehal Parkvej 78A 2630 Taastrup");
     need(contact.length===1,"Taastrup venue contact");
@@ -367,8 +412,9 @@ export function danishSpecialJanuaryRoute(facility,now) {
   const v=venues.find(x=>x.id===facility.id);
   if(!v||local.format(now)<reviewed)return;
   const url=v.pages[0].url;
+  const currentRoskilde=v.key==="roskilde"&&roskildeCurrent({checkedAt:new Date(now).toISOString()});
   return {id:v.id,url,through,shareEvidence:true,
-    ...(v.pages.length>1&&{extraUrl:v.key==="vadum"?vadumClosed:v.pages[1].url,extra:({sharedPage})=>Promise.all(v.pages.slice(1).map(p=>sharedPage(p.url)))}),
+    ...(!currentRoskilde&&v.pages.length>1&&{extraUrl:v.key==="vadum"?vadumClosed:v.pages[1].url,extra:({sharedPage})=>Promise.all(v.pages.slice(1).map(p=>sharedPage(p.url)))}),
     ...(v.key==="vadum"&&{statusSections:[v.id],statusUrl:url}),
     matches(f,s) {
       const source=s.sources?.hours;
@@ -389,6 +435,9 @@ export function danishSpecialJanuaryRoute(facility,now) {
     },
     parse:parseDanishSpecialJanuaryRenewal,
     applyDetails(_f,s,parsed) {
+      // The December event page disappeared; the main page now supplies the
+      // exact holiday dates, so retire only this specific managed supplement.
+      if(currentRoskilde){if(s.sources.hoursSupplement?.url===v.priorSupplement)delete s.sources.hoursSupplement;return;}
       if(v.key!=="vadum")return;
       const source=parsed.hours.find(x=>x.source.url===url).source;
       if(!s.notices.some(n=>same(n,vadumNotice)))s.notices.push({...vadumNotice});
