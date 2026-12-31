@@ -1262,7 +1262,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       ? "append-only" : "skip";
   })) candidate.generatedAt = checkedAt;
   if (applyDecemberReview(candidate, reviewedSeed, checkedAt)) candidate.generatedAt = checkedAt;
-  if (reviewedSeed && applyReviewedFinnishTickets(candidate, checkedAt)) candidate.generatedAt = checkedAt;
+  if (reviewedSeed && applyReviewedFinnishTickets(candidate, checkedAt, report)) candidate.generatedAt = checkedAt;
   if (reviewedSeed && applyReviewedFinnishTicketDocuments(candidate, checkedAt)) candidate.generatedAt = checkedAt;
   if (reviewedSeed && applyLipasReviews(candidate, checkedAt)) candidate.generatedAt = checkedAt;
   if (reviewedSeed && applyNordicVisitorCopy(candidate, reviewedSeed, checkedAt)) candidate.generatedAt = checkedAt;

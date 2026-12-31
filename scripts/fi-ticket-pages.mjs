@@ -65,6 +65,27 @@ const liveChecks = new Set([
   hehkuTicket,
 ]);
 const reviews = [...finnishTicketReviews, ...finnishTicketTables, ...liveChecks];
+// Keep authored ticket rows aligned with the required catalogue fields;
+// an omitted list is not the same as an intentionally empty list.
+const validOfferShape = row => typeof row?.title === "string" &&
+  (row.scope === undefined || typeof row.scope === "string") &&
+  Array.isArray(row.prices) && row.prices.every(value => typeof value === "string") &&
+  Array.isArray(row.terms) && row.terms.every(value => typeof value === "string");
+export function finnishTicketRuleOfferSchemaFailures() {
+  const failures = [];
+  for (const item of reviews) {
+    for (const [field, rows] of [
+      ["offers", item.offers], ["updated", item.updated], ["seedOffers", item.seedOffers],
+      ["initialAdmission", item.initialAdmission], ["supplementalAdmission", item.supplementalAdmission?.offers],
+      ...(item.alternateSupplementalAdmissions ?? []).map((value,index) => ["alternateSupplementalAdmissions:"+index,value.offers]),
+    ]) {
+      if (rows !== undefined && (!Array.isArray(rows) || !rows.every(validOfferShape)))
+        failures.push({ section:item.section, field });
+    }
+  }
+  return failures;
+}
+
 const slots = stableFinnishTariffSlots(reviews.map(item => item.url), "page");
 const venues = Map.groupBy(reviews, item => item.facility ?? item.section);
 const day = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Helsinki" });
@@ -112,7 +133,7 @@ export function applyFinnishTicketPage(page, section, html, checkedAt) {
 
 // First publication can precede this URL's next twelve-hour slot. Only
 // use the timestamp of the actual reviewed fetch, never the build time.
-export function applyReviewedFinnishTickets(catalogue, checkedAt) {
+export function applyReviewedFinnishTickets(catalogue, checkedAt, report = console.warn) {
   if (!["fi", "ax"].includes(catalogue.market)) return false;
   const now = new Date(checkedAt);
   let changed = false;
@@ -121,7 +142,18 @@ export function applyReviewedFinnishTickets(catalogue, checkedAt) {
       // An announced price needs an actual check on or after its effective date.
       if (liveChecks.has(item) || !current(item, item.checkedAt) || !admissionVisible(item, now)) continue;
       const section = facility.sections.find(s => s.id === sectionId);
-      if (updateOffers(item, section, item.checkedAt)) changed = true;
+      // A malformed authored rule must not invalidate the entire market
+      // or erase its previous verified section. Commit this static mutation
+      // only after checking the resulting admission rows.
+      const draft = structuredClone(section);
+      if (updateOffers(item, draft, item.checkedAt)) {
+        if (!Array.isArray(draft.admission) || !draft.admission.every(validOfferShape)) {
+          report(section.id + " · reviewed Finnish ticket · invalid admission shape; previous prices retained");
+          continue;
+        }
+        Object.assign(section, draft);
+        changed = true;
+      }
     }
   }
   return changed;

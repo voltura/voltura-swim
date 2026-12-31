@@ -3011,7 +3011,7 @@ export const finnishTicketTables = [
     evidence: ["Aikuiset Kertamaksu 5,00 € Arkisin klo 14-16 4,00 €", "Sarjalippu / 10 krt 40,00 € Sarjalippu / 10 krt ark. 14-16 30,00 € Kausikortti / 1 kk 30,00 € Uintilisä (kuntosalin yht.) 2,00 €", "Lapset 4-17v ja padasjokelaiset eläkeläiset Kertamaksu 2,00 € Sarjalippu / 10 krt 15,00 € Kausikortti / 3kk 25,00 €", "Ohjaus Ohjausmaksu 3,00 € Ohjaus sarjalippu / 10 krt 20,00 €"],
     offers: [{ title: "Kertauinti", scope: "Yleisuinti", prices: ["Aikuinen 5,00 €", "Aikuinen arkisin klo 14–16: 4,00 €", "4–17-vuotiaat ja padasjokelaiset eläkeläiset 2,00 €"], terms: ["Ohjausmaksu 3,00 € koskee ohjausta. Tilausuinnit ja kuntosali hinnoitellaan erikseen."] }],
     updated:[{title:"Yleisuinti ja sarjaliput",scope:"Yleisuinti",prices:["Aikuinen 5,00 €; arkisin klo 14–16 4,00 €","4–17-vuotiaat ja padasjokelaiset eläkeläiset 2,00 €","Aikuisten sarjalippu 10 kertaa 40 €; arkisin klo 14–16 30 €","Aikuisten kausikortti 1 kk 30 €","4–17-vuotiaiden ja padasjokelaisten eläkeläisten sarjalippu 10 kertaa 15 €, kausikortti 3 kk 25 €","Uinti kuntosalin yhteydessä +2 €"],terms:["Tilausuinnit ja kuntosali hinnoitellaan erikseen."]},
-      {title:"Ohjattu vesiliikunta",scope:"Erillinen ohjausmaksu, ei yleisuintilippu.",prices:["Ohjausmaksu 3 €","Ohjauksen sarjalippu 10 kertaa 20 €"]}],
+      {title:"Ohjattu vesiliikunta",scope:"Erillinen ohjausmaksu, ei yleisuintilippu.",prices:["Ohjausmaksu 3 €","Ohjauksen sarjalippu 10 kertaa 20 €"],terms:[]}],
   },
   {
     section: "fi-petreliuksen-uimahalli",
@@ -4602,7 +4602,7 @@ export const finnishTicketTables = [
     updated: [
       {title:"Uimahallin hinnasto",prices:["Aikuiset 7,00 €","Aamupäivän uinti arkisin klo 10:00 asti 5,00 €","Lapset 4–16 v. 3,50 €","Lapset 4–16 v. arkisin klo 12–15 2,50 €","Opiskelijat/varusmiehet/eläkeläiset/työttömät 4,50 €","Perhelippu 17,00 €"],terms:["Uintiaika allasosastolla 2 h","Vammaiskortilla avustaja maksutta","Lipunmyynnin ollessa suljettuna uimaan pääsee vain sarjarannekkeella."]},
       {title:"Uinnin sarjarannekkeet",prices:["Aikuiset 10/25 kpl 65/150 €","Aamu-uinti 10/25 kpl 45/105 € (arkisin klo 10 asti)","Lapset 4–16 v. 10/25 kpl 30/65 €; arkisin klo 12–15 10 kpl 25 €","Opiskelijat/varusmiehet/eläkeläiset/työttömät 10/25 kpl 40/85 €","Rannekemaksu 10 €"],terms:["Rannekkeelle ladatut tuotteet voimassa 24 kk ostopäivästä."]},
-      {title:"Vesijumppa",scope:"Kaupungin liikuntapalveluiden ohjausmaksu uintilipun lisäksi.",prices:["Ohjausmaksu 3,50 €","10 kertaa 30 €, opiskelijat/varusmiehet/eläkeläiset/työttömät 25 €"]},
+      {title:"Vesijumppa",scope:"Kaupungin liikuntapalveluiden ohjausmaksu uintilipun lisäksi.",prices:["Ohjausmaksu 3,50 €","10 kertaa 30 €, opiskelijat/varusmiehet/eläkeläiset/työttömät 25 €"],terms:[]},
       {title:"Rata- ja allasvuokrat",scope:"Erilliset tilavaraukset, ei kertakäynti.",prices:["Rata 10 €/h","Monitoimi- tai hyppyallas 20 €/h"],terms:["Varauksia tiedustellaan uimahallilta."]},
     ],
   },
