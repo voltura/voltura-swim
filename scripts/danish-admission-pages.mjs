@@ -67,6 +67,22 @@ const budget = {
   },
 };
 
+
+const dragorTariffPage = "https://www.dragoer.dk/om-kommunen/oekonomi/takster";
+// Official municipal 2027 tariff, pages 1–2. The Søbadeanstalten
+// preceding the Dragør Svømmehal table is a different facility. The
+// PDF gives no age bands: do not carry the 2026 age boundaries forward.
+const dragorBudget = {
+  ...tariffs.get(dragor),
+  digest: "39481162f8a020a5240b1f56dbb0aa4d0f02f3cfb399ee5d7f9609f62c36bb4c",
+  offer: {
+    url: "https://www.dragoer.dk/media/rzlj22se/dragoer-kommune-takstblad-2027-1.pdf",
+    title: "Offentlig svømning – priser 2027", scope: "Enkeltbillet",
+    prices: ["Voksen 50 DKK.", "Barn og pensionist 30 DKK.", "Familie 2 voksne og 2 børn 110 DKK."],
+    terms: ["Priser gælder svømmehallen, ikke Dragør Søbad."],
+  },
+};
+
 function eligible(section, rule, time, planning = false) {
   if (!rule || section.website !== rule.website || section.reservationOnly || section.memberSwimming ||
       section.closure || section.admission?.length > 1) return false;
@@ -81,6 +97,7 @@ function eligible(section, rule, time, planning = false) {
     // Ignore small differences in the scheduler’s start seconds.
     return Math.floor((time - start2027) / halfDay) > Math.floor((Date.parse(prior.checkedAt) - start2027) / halfDay);
   }
+  if (rule === dragorBudget) return same(tariffs.get(dragor).offer);
   // The earlier scope said no prices had been confirmed for 2027.
   const priorKalundborg = tariffs.get(kalundborg).offer;
   return section.id === kalundborg && (same({ ...priorKalundborg, scope: dayTicket.scope }) ||
@@ -184,9 +201,33 @@ async function budgetDigest(fetchImpl, canStartSource) {
   return hash.digest("hex");
 }
 
+
+async function dragorBudgetDigest(fetchImpl, canStartSource) {
+  const html = await article(dragorTariffPage, fetchImpl);
+  const proof = nordicPageFingerprint(html, dragorTariffPage);
+  const $ = load(html);
+  const matches = $("main a[href]").filter((_, node) => {
+    const link = $(node);
+    return new URL(link.attr("href"), dragorTariffPage).href === dragorBudget.offer.url &&
+      link.text().replace(/\s+/gu, " ").trim() === "Dragør Kommune takstblad 2027-1 902,8 KB PDF" &&
+      !link.closest("[hidden],[inert],[aria-hidden=true i],s,del,strike,template").length &&
+      !link.parents().addBack().filter("[style]").toArray().some(e => /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\b/iu.test($(e).attr("style")));
+  });
+  if (proof.title !== "Takster i Dragør Kommune" || proof.canonical !== dragorTariffPage ||
+      proof.digest !== "75395a495f3beef6cdafc650f4af0c758737803488837c0a726e565f5cde8baa" ||
+      matches.length !== 1 || $("[role=alert],meta[http-equiv=refresh i]").length)
+    throw Error("Dragør 2027 municipal tariff page changed");
+  requireBudget(canStartSource);
+  const response = await exactResponse(dragorBudget.offer.url, "application/pdf", fetchImpl);
+  const bytes = await readSourceResponse(response, "bytes");
+  if (bytes.length !== 924446) throw Error("Dragør 2027 tariff PDF changed");
+  return createHash("sha256").update(bytes).digest("hex");
+}
+
 function currentRule(section, checkedAt) {
   const time = Date.parse(checkedAt);
   if (section.id === kalundborg && time >= start2027 && time < end2027) return budget;
+  if (section.id === dragor && time >= start2027 && time < end2027) return dragorBudget;
   const rule = tariffs.get(section.id);
   if (rule && time >= Date.parse(rule.reviewed) && time < end2026) return rule;
 }
@@ -206,6 +247,7 @@ export function danishAdmissionPage(market, facility, checkedAt, planning, canSt
       if (url !== rule.offer.url) throw Error("Unexpected Danish ticket URL");
       if (section.id === holbaek) return holbaekPoster(rule, fetchImpl, canStartSource);
       if (rule === budget) return budgetDigest(fetchImpl, canStartSource);
+      if (rule === dragorBudget) return dragorBudgetDigest(fetchImpl, canStartSource);
       return article(url, fetchImpl);
     },
   };
@@ -215,7 +257,7 @@ export function applyDanishAdmissionPage(page, section, data, checkedAt) {
   const rule = currentRule(section, checkedAt);
   if (!eligible(section, rule, Date.parse(checkedAt)) || page.sectionId !== section.id || page.url !== rule.offer.url)
     throw Error("Changed Danish tariff destination or validity");
-  const digest = rule === budget || section.id === holbaek ? data : nordicPageFingerprint(data, page.url).digest;
+  const digest = rule === budget || rule === dragorBudget || section.id === holbaek ? data : nordicPageFingerprint(data, page.url).digest;
   if (digest !== rule.digest) throw Error("Changed Danish ticket or conditions: " + page.url);
   section.admission = [{ ...structuredClone(rule.offer), checkedAt }];
 }

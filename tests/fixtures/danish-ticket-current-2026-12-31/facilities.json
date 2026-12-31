@@ -1,0 +1,672 @@
+[
+  {
+    "id": "dk-dragoer-svoemmehal",
+    "name": "Dragør Svømmehal",
+    "municipality": "Dragør",
+    "municipalityCode": "155",
+    "operator": "",
+    "directory": "https://svomning.dk/haller/",
+    "sections": [
+      {
+        "id": "dk-dragoer-svoemmehal",
+        "name": "Dragør Svømmehal",
+        "environment": "indoor",
+        "address": "Halvejen 3, 2791 Dragør",
+        "location": [
+          55.594498,
+          12.640015
+        ],
+        "website": "https://www.dragoer.dk/hollaenderhallen/dragoer-svoemmehal",
+        "hours": [
+          {
+            "kind": "swim",
+            "label": "Offentlig svømning",
+            "week": [
+              [
+                {
+                  "start": 420,
+                  "end": 870
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 870
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 870
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 810
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 810
+                }
+              ]
+            ],
+            "validFrom": "2026-12-11",
+            "validTo": "2027-01-31",
+            "source": {
+              "url": "https://www.dragoer.dk/hollaenderhallen/dragoer-svoemmehal/svoemmehallens-aabningstider",
+              "checkedAt": "2026-12-31T04:46:52.186Z"
+            },
+            "notes": [
+              "Bassinerne forlades 30 minutter før hallens lukketid; ingen garanti om en bestemt fri bane."
+            ],
+            "facilityOnly": true
+          },
+          {
+            "kind": "entry",
+            "label": "Sidste indgang",
+            "week": [
+              [
+                {
+                  "start": 420,
+                  "end": 840
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 840
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 840
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 780
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 780
+                }
+              ]
+            ],
+            "validFrom": "2026-12-11",
+            "validTo": "2027-01-31",
+            "source": {
+              "url": "https://www.dragoer.dk/hollaenderhallen/dragoer-svoemmehal/svoemmehallens-aabningstider",
+              "checkedAt": "2026-12-31T04:46:52.186Z"
+            },
+            "notes": [
+              "Billetsalg og indgang slutter én time før hallens lukketid."
+            ]
+          },
+          {
+            "kind": "swim",
+            "label": "Varmtvandsbassin – prioriteret adgang",
+            "week": [
+              [
+                {
+                  "start": 420,
+                  "end": 480,
+                  "note": "Forbeholdt babyer, ældre og handicappede; øvrige efter livredderens anvisning.",
+                  "restricted": true
+                },
+                {
+                  "start": 750,
+                  "end": 870,
+                  "note": "Forbeholdt babyer, ældre og handicappede; øvrige efter livredderens anvisning.",
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 540,
+                  "note": "Forbeholdt babyer, ældre og handicappede; øvrige efter livredderens anvisning.",
+                  "restricted": true
+                },
+                {
+                  "start": 870,
+                  "end": 1230,
+                  "note": "Forbeholdt babyer, ældre og handicappede; øvrige efter livredderens anvisning.",
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 480,
+                  "note": "Forbeholdt babyer, ældre og handicappede; øvrige efter livredderens anvisning.",
+                  "restricted": true
+                },
+                {
+                  "start": 720,
+                  "end": 870,
+                  "note": "Forbeholdt babyer, ældre og handicappede; øvrige efter livredderens anvisning.",
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 600,
+                  "note": "Forbeholdt babyer, ældre og handicappede; øvrige efter livredderens anvisning.",
+                  "restricted": true
+                },
+                {
+                  "start": 840,
+                  "end": 1230,
+                  "note": "Forbeholdt babyer, ældre og handicappede; øvrige efter livredderens anvisning.",
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 600,
+                  "note": "Forbeholdt babyer, ældre og handicappede; øvrige efter livredderens anvisning.",
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 810,
+                  "note": "Forbeholdt babyer, ældre og handicappede; øvrige efter livredderens anvisning.",
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 810,
+                  "note": "Forbeholdt babyer, ældre og handicappede; øvrige efter livredderens anvisning.",
+                  "restricted": true
+                }
+              ]
+            ],
+            "validFrom": "2026-12-11",
+            "validTo": "2027-01-31",
+            "source": {
+              "url": "https://www.dragoer.dk/hollaenderhallen/dragoer-svoemmehal/svoemmehallens-aabningstider",
+              "checkedAt": "2026-12-31T04:46:52.186Z"
+            },
+            "notes": [
+              "Varmtvandsbassinet har et separat program; de viste tider er ikke ubegrænset offentlig adgang."
+            ],
+            "facilityOnly": true
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "kind": "swim",
+            "label": "Offentlig svømning",
+            "from": "2026-12-21",
+            "to": "2026-12-23",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 930
+              }
+            ]
+          },
+          {
+            "kind": "entry",
+            "label": "Sidste indgang",
+            "from": "2026-12-21",
+            "to": "2026-12-23",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 900
+              }
+            ]
+          },
+          {
+            "kind": "swim",
+            "label": "Varmtvandsbassin – prioriteret adgang",
+            "from": "2026-12-21",
+            "to": "2026-12-23",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 930,
+                "note": "Forbeholdt babyer, ældre og handicappede; øvrige efter livredderens anvisning.",
+                "restricted": true
+              }
+            ]
+          },
+          {
+            "kind": "swim",
+            "label": "Offentlig svømning",
+            "from": "2026-12-27",
+            "to": "2026-12-30",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 930
+              }
+            ]
+          },
+          {
+            "kind": "entry",
+            "label": "Sidste indgang",
+            "from": "2026-12-27",
+            "to": "2026-12-30",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 900
+              }
+            ]
+          },
+          {
+            "kind": "swim",
+            "label": "Varmtvandsbassin – prioriteret adgang",
+            "from": "2026-12-27",
+            "to": "2026-12-30",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 930,
+                "note": "Forbeholdt babyer, ældre og handicappede; øvrige efter livredderens anvisning.",
+                "restricted": true
+              }
+            ]
+          },
+          {
+            "kind": "swim",
+            "label": "Offentlig svømning",
+            "from": "2027-01-02",
+            "to": "2027-01-03",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 930
+              }
+            ]
+          },
+          {
+            "kind": "entry",
+            "label": "Sidste indgang",
+            "from": "2027-01-02",
+            "to": "2027-01-03",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 900
+              }
+            ]
+          },
+          {
+            "kind": "swim",
+            "label": "Varmtvandsbassin – prioriteret adgang",
+            "from": "2027-01-02",
+            "to": "2027-01-03",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 930,
+                "note": "Forbeholdt babyer, ældre og handicappede; øvrige efter livredderens anvisning.",
+                "restricted": true
+              }
+            ]
+          },
+          {
+            "from": "2026-12-24",
+            "to": "2026-12-26",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-31",
+            "to": "2027-01-01",
+            "intervals": []
+          }
+        ],
+        "notices": [],
+        "pools": [
+          {
+            "name": "25 m bassin",
+            "length": 25,
+            "kind": "lap",
+            "lanes": 6,
+            "lanesSource": {
+              "url": "https://svomning.dk/haller/haller_info.php?id=59&tilf=111",
+              "checkedAt": "2026-12-07T15:38:04.198Z"
+            },
+            "temperature": [
+              27,
+              27
+            ],
+            "temperatureSource": {
+              "url": "https://www.dragoer.dk/hollaenderhallen/dragoer-svoemmehal/bassiner",
+              "checkedAt": "2026-12-11T12:46:47.166Z"
+            }
+          },
+          {
+            "name": "Øvebassin",
+            "kind": "teaching",
+            "length": 9.6,
+            "temperature": [
+              29,
+              29
+            ],
+            "temperatureSource": {
+              "url": "https://www.dragoer.dk/hollaenderhallen/dragoer-svoemmehal/bassiner",
+              "checkedAt": "2026-12-11T12:46:47.166Z"
+            }
+          },
+          {
+            "name": "Varmtvandsbassin",
+            "kind": "leisure",
+            "length": 8,
+            "temperature": [
+              33.5,
+              33.5
+            ],
+            "temperatureSource": {
+              "url": "https://www.dragoer.dk/hollaenderhallen/dragoer-svoemmehal/bassiner",
+              "checkedAt": "2026-12-11T12:46:47.166Z"
+            }
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://www.dragoer.dk/hollaenderhallen/dragoer-svoemmehal/praktisk-information",
+              "checkedAt": "2026-12-11T12:46:47.166Z"
+            }
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": true,
+            "source": {
+              "url": "https://dragoer-svoemmeklub.dk/cms/TeamOverviewProgramList.aspx",
+              "checkedAt": "2026-12-30T06:24:09.836Z"
+            }
+          },
+          "accessible": {
+            "available": true,
+            "source": {
+              "url": "https://www.dragoer.dk/hollaenderhallen/dragoer-svoemmehal/praktisk-information",
+              "checkedAt": "2026-12-11T12:46:47.166Z"
+            }
+          },
+          "babysim": {
+            "available": true,
+            "source": {
+              "url": "https://www.dragoer.dk/hollaenderhallen/dragoer-svoemmehal",
+              "checkedAt": "2026-12-12T09:21:14.338Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://www.dragoer.dk/hollaenderhallen/dragoer-svoemmehal/svoemmehallens-aabningstider",
+            "checkedAt": "2026-12-31T04:46:52.186Z"
+          },
+          "facts": {
+            "url": "https://svomning.dk/haller/haller_info.php?id=59&tilf=111",
+            "checkedAt": "2026-12-07T15:38:04.198Z"
+          },
+          "poolMeasurements": {
+            "url": "https://www.dragoer.dk/hollaenderhallen/dragoer-svoemmehal/bassiner",
+            "checkedAt": "2026-12-11T12:46:47.166Z"
+          },
+          "directory": {
+            "url": "https://svomning.dk/haller/",
+            "checkedAt": "2026-12-07T15:38:04.198Z"
+          },
+          "visit": {
+            "url": "https://www.dragoer.dk/hollaenderhallen/dragoer-svoemmehal/praktisk-information",
+            "checkedAt": "2026-12-11T12:46:47.166Z"
+          },
+          "contact": {
+            "url": "https://www.dragoer.dk/hollaenderhallen/dragoer-svoemmehal",
+            "checkedAt": "2026-12-30T04:21:55.045Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Bassinerne forlades 30 minutter før hallen lukker. Billetsalg og indgang lukker en time før.",
+            "25 m-bassinet har seks fysiske baner og typisk tre baner med banetov; livredderne afgrænser områderne. Der er 1 og 3 m vipper i hovedbassinet.",
+            "Varmtvandsbassinet er et stilleområde, prioriteret til babyer, ældre og handicappede. Andre kan bade efter livredderens anvisning.",
+            "Niveaufri dør med åbner, separat familie-/handicapomklædning og udlån af rollator, kørestol og handicaplift. Din egen hjælper skal betjene liften; kommunen angiver ikke hvilket bassin den betjener. Ingen liggende afvaskning; nødvendig hjælper har fri entré.",
+            "Fra 8 år kan børn komme uden voksen. 25 m-bassinet kræver, at man kan svømme mindst 50 m sikkert. Babyer skal bruge badeble og lækagesikre blebadebukser."
+          ],
+          "links": [
+            {
+              "title": "Se åbningstider og adgang",
+              "url": "https://www.dragoer.dk/hollaenderhallen/dragoer-svoemmehal"
+            },
+            {
+              "title": "Åbningstider for svømmehal og varmtvandsbassin",
+              "url": "https://www.dragoer.dk/hollaenderhallen/dragoer-svoemmehal/svoemmehallens-aabningstider"
+            },
+            {
+              "title": "Bassiner og kommunens billeder",
+              "url": "https://www.dragoer.dk/hollaenderhallen/dragoer-svoemmehal/bassiner"
+            },
+            {
+              "title": "Tilgængelighed, omklædning og oversigtskort",
+              "url": "https://www.dragoer.dk/hollaenderhallen/dragoer-svoemmehal/praktisk-information"
+            },
+            {
+              "title": "Kommunens foto af varmtvandsbassinet",
+              "url": "https://www.dragoer.dk/media/bvnfi21u/dragoer-svoemmehal_vv_01.png?rmode=max&width=500&height=310"
+            }
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://www.dragoer.dk/media/hkxf4plo/babysvoemnng-8652.jpg?width=445&height=222&quality=100&v=1d8f9a5b3526070",
+            "source": "https://www.dragoer.dk/hollaenderhallen/dragoer-svoemmehal",
+            "publisher": "dragoer.dk",
+            "caption": "Simbassäng",
+            "cover": true
+          }
+        ],
+        "admission": [
+          {
+            "title": "Offentlig svømning – priser 2026",
+            "scope": "Dagsbillet; priser for 2027 er ikke bekræftet",
+            "url": "https://www.dragoer.dk/hollaenderhallen/priser",
+            "checkedAt": "2026-12-11T12:46:47.166Z",
+            "prices": [
+              "Voksen 16–66 år 50 DKK.",
+              "Barn 3–15 år og pensionist 30 DKK. 0–2 år gratis. Familie 2 voksne og 2 børn 105 DKK."
+            ],
+            "terms": [
+              "Priser gælder svømmehallen, ikke Dragør Søbad."
+            ]
+          }
+        ],
+        "contact": {
+          "source": "https://www.dragoer.dk/hollaenderhallen/dragoer-svoemmehal",
+          "phone": "51 52 84 30",
+          "phoneSource": "https://www.dragoer.dk/hollaenderhallen/dragoer-svoemmehal"
+        }
+      }
+    ]
+  },
+  {
+    "id": "dk-gammelbro-camping-badeland",
+    "name": "Gammelbro Camping Badeland",
+    "operator": "Gammelbro Camping",
+    "municipality": "Haderslev",
+    "municipalityCode": "510",
+    "directory": "https://gammelbro.dk/oplevelser/badeland/",
+    "sections": [
+      {
+        "id": "dk-gammelbro-camping-badeland",
+        "name": "Gammelbro Camping Badeland",
+        "environment": "indoor",
+        "address": "Gammelbrovej 62, 6100 Haderslev",
+        "website": "https://gammelbro.dk/oplevelser/badeland/",
+        "hours": [],
+        "holidays": [],
+        "exceptions": [],
+        "notices": [],
+        "pools": [
+          {
+            "name": "25 m bassin",
+            "length": 25,
+            "kind": "lap",
+            "temperature": [
+              28,
+              28
+            ],
+            "temperatureSource": {
+              "url": "https://gammelbro.dk/oplevelser/badeland/",
+              "checkedAt": "2026-12-08T11:01:21.916Z"
+            }
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": null
+          },
+          "hotTub": {
+            "available": true,
+            "source": {
+              "url": "https://gammelbro.dk/oplevelser/badeland/",
+              "checkedAt": "2026-12-12T08:57:53.387Z"
+            }
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": null
+          },
+          "cafe": {
+            "available": true,
+            "source": {
+              "url": "https://gammelbro.dk/de/praktisk/handicappede/",
+              "checkedAt": "2026-12-30T06:03:43.880Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://gammelbro.dk/oplevelser/badeland/",
+            "checkedAt": ""
+          },
+          "facts": {
+            "url": "https://gammelbro.dk/oplevelser/badeland/",
+            "checkedAt": "2026-12-08T11:01:21.916Z"
+          },
+          "poolMeasurements": {
+            "url": "https://gammelbro.dk/oplevelser/badeland/",
+            "checkedAt": "2026-12-08T11:01:21.916Z"
+          },
+          "location": {
+            "url": "https://gammelbro.dk/oplevelser/badeland/",
+            "checkedAt": "2026-12-12T11:37:56.000Z"
+          },
+          "contact": {
+            "url": "https://gammelbro.dk/oplevelser/badeland/",
+            "checkedAt": "2026-12-30T04:22:02.543Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Offentlig adgang i svømmehallens sæson uden for højsæsonen. Se aktuelle datoer hos campingpladsen."
+          ],
+          "links": [
+            {
+              "title": "Se åbningstider og adgang",
+              "url": "https://gammelbro.dk/oplevelser/badeland/"
+            },
+            {
+              "title": "Åbningstider",
+              "url": "https://gammelbro.dk/om-os/aabningstider/"
+            },
+            {
+              "title": "Sæsonkalender",
+              "url": "https://gammelbro.dk/praktisk/saesonkalender/"
+            }
+          ]
+        },
+        "admission": [
+          {
+            "title": "Adgang",
+            "url": "https://gammelbro.dk/oplevelser/badeland/",
+            "checkedAt": "2026-12-08T11:01:21.916Z",
+            "prices": [
+              "Ikke campinggæster: 60 DKK",
+              "Morgensvømning: 15 DKK"
+            ],
+            "terms": [
+              "Offentlig adgang i svømmehallens sæson uden for højsæsonen. Se aktuelle datoer hos campingpladsen."
+            ]
+          }
+        ],
+        "photos": [
+          {
+            "url": "https://gammelbro.dk/wp-content/uploads/2022/01/pool-hero.jpg",
+            "source": "https://gammelbro.dk/oplevelser/badeland/",
+            "publisher": "Gammelbro Camping",
+            "caption": "Simbassäng",
+            "cover": true
+          }
+        ],
+        "location": [
+          55.250772,
+          9.710945
+        ],
+        "contact": {
+          "source": "https://gammelbro.dk/oplevelser/badeland/",
+          "phone": "74 58 41 70",
+          "phoneSource": "https://gammelbro.dk/oplevelser/badeland/",
+          "email": "info@gammelbro.dk",
+          "emailSource": "https://gammelbro.dk/oplevelser/badeland/"
+        }
+      }
+    ]
+  }
+]

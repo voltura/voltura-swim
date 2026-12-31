@@ -73,11 +73,39 @@ function programme(source, through, week, hours, changes, supplement) {
   return {hours:groups,exceptions,...(supplement && {hoursSupplement:{url:supplement,checkedAt:source.checkedAt}})};
 }
 const standard = range => [earlier(periods(range),30),earlier(periods(range),60)];
+// These official municipal pages already have strict, venue-specific timetable
+// readers. The live catalogue retained the older LIPAS/homepage source on a
+// blank hours seed, so the registered route could never start. Permit only
+// these reviewed identity migrations; an unrelated or populated source keeps
+// its current programme.
+const blankMunicipalSeeds = new Map([
+  ["fi-raision-uintikeskus-ulpukka", {name:"Raision uintikeskus Ulpukka",operator:"Raisio",code:"680",lipas:505951,
+    address:"Eeronkuja 5, 21200 RAISIO",point:[60.477835246358,22.1614136028816]}],
+  ["fi-mynamaen-uimahalli", {name:"Mynämäen uimahalli",operator:"Mynämäki",code:"503",lipas:505823,
+    address:"Virastotie 1, 23100 Mynämäki",point:[60.679607797316,21.9872865635868]}],
+  ["fi-laitilan-uimahalli", {name:"Laitilan uimahalli",operator:"Laitila",code:"400",lipas:505878,
+    address:"Urheilutie 11, 23800 LAITILA",point:[60.8798905332308,21.7052263992014]}],
+  ["fi-loimaan-virkistysuimala-vesihovi", {name:"Loimaan virkistysuimala Vesihovi",operator:"Loimaa",code:"430",lipas:505897,
+    oldUrl:"https://www.vesihovi.fi/",address:"Kuusitie 1, 32210 Loimaa",point:[60.8727103760739,22.983626086122]}],
+]);
+function matchesBlankMunicipalSeed(id,facility,section) {
+  const pin=blankMunicipalSeeds.get(id);
+  if(!pin)return false;
+  const facts="https://api.lipas.fi/v1/sports-places/"+pin.lipas;
+  const old=pin.oldUrl??facts;
+  return facility.id===id&&facility.name===pin.name&&facility.operator===pin.operator&&facility.municipalityCode===pin.code&&
+    section.id===id&&section.name===pin.name&&section.address===pin.address&&Array.isArray(section.location)&&
+    section.location.length===2&&section.location.every((value,i)=>Number.isFinite(value)&&Math.abs(value-pin.point[i])<0.0001)&&
+    section.website===old&&section.sources?.facts?.url===facts&&section.sources?.hours?.url===old&&
+    section.sources.hours.checkedAt===""&&section.hours?.length===0&&section.exceptions?.length===0&&
+    !section.holidays?.length&&!section.closure&&!section.sources.hoursSupplement&&!section.sources.specialHours&&
+    !section.reservationOnly&&!section.memberSwimming&&!section.nonPublicAccess&&!facility.upcoming;
+}
 function pool({id,url,title,selector="main",through=winterEnd,searchChrome,environment="indoor",read,...extras}) {
   return {
     id,url,through,...extras,
     matches:(facility,section)=>facility.sections[0]===section && section.environment===environment &&
-      section.id===id && section.sources.hours.url===url,
+      section.id===id && (section.sources.hours.url===url || matchesBlankMunicipalSeed(id,facility,section)),
     parse(html,source,key,extra) {
       assertEdition(source,through);
       if (key!==id || source.url!==url || dateIn(source)<"2026-12-11") throw Error("Wrong municipal pool or edition");
@@ -372,6 +400,20 @@ const raisio=pool({
   id:"fi-raision-uintikeskus-ulpukka",title:"Uintikeskus Ulpukka (uimahalli) | Raisio",through:"2027-01-31",
   url:"https://raisio.fi/fi/ulpukka",
   read({text},source,through) {
+    // Official December 31 edition removed the already elapsed December
+    // 10, 11–13 and 16–17 notices. Reconfirm the full visible article;
+    // the new edition only applies from this verified date onward.
+    if(dateIn(source)>="2026-12-31") {
+      if(createHash("sha256").update(text).digest("hex")!=="5514b29f5c0282e21627bc77262e805de10b670ebb8ce40d7b77e779d5bedfbf")
+        throw Error("Raisio current operating article changed");
+      pinned(text,"Aukioloajat ma, ti","6.1. avoinna klo 11-18",
+        "Aukioloajat ma, ti, to ja pe klo 6-21 ke klo 11-21 la ja su klo 11-18 (terapia-allas klo. 11.30-) Palvelupiste suljetaan tuntia aikaisemmin. Uinti-ja kuntosaliaika päättyy 30 min ennen uimahallin sulkeutumista. _ Poikkeusaukioloajat 23.12. suljetaan klo 18, aatonaatto 24.-26.12. suljettu, joulu 31.12. suljetaan klo 18 1.1.2027. suljettu, uusi vuosi 5.1. suljetaan klo 18, aatto 6.1. avoinna klo 11-18",
+        "Raisio");
+      const result=programme(source,through,["6-21","6-21","11-21","6-21","6-21","11-18","11-18"],standard,
+        [[31,31,"6-18"],[1,1],[5,5,"6-18"],[6,6,"11-18"]]);
+      for(const group of result.hours)group.validFrom="2026-12-31";
+      return result;
+    }
     pinned(text,"Aukioloajat ma, ti","6.1. avoinna klo 11-18",
       "Aukioloajat ma, ti, to ja pe klo 6-21 ke klo 11-21 la ja su klo 11-18 (terapia-allas klo. 11.30-) Palvelupiste suljetaan tuntia aikaisemmin. Uinti-ja kuntosaliaika päättyy 30 min ennen uimahallin sulkeutumista. _ Poikkeusaukioloajat 10.12. suljetaan klo 17, palvelupiste klo 16, IKM loppukilpailut 11.-13.12. suljettu, IKM loppukilpailut 16.-17.12. suljettu, huolto 23.12. suljetaan klo 18, aatonaatto 24.-26.12. suljettu, joulu 31.12. suljetaan klo 18 1.1.2027. suljettu, uusi vuosi 5.1. suljetaan klo 18, aatto 6.1. avoinna klo 11-18",
       "Raisio");

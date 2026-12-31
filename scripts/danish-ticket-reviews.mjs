@@ -1,6 +1,24 @@
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const danishTicketReviews = [
   {
+    sectionId: "dk-gammelbro-camping-badeland",
+    website: "https://gammelbro.dk/oplevelser/badeland/",
+    url: "https://gammelbro.dk/praktisk/prisliste/",
+    checkedAt: "2026-12-31T04:54:40.229Z",
+    proofs: ["Prisliste 2027", "Badeland /pers 25 DKK Badeland udefra /pers 60 DKK Morgensvømning /pers kræver specialkort 15 DKK"],
+    previous: {"title":"Adgang","url":"https://gammelbro.dk/oplevelser/badeland/","checkedAt":"2026-12-08T11:01:21.916Z","prices":["Ikke campinggæster: 60 DKK","Morgensvømning: 15 DKK"],"terms":["Offentlig adgang i svømmehallens sæson uden for højsæsonen. Se aktuelle datoer hos campingpladsen."]},
+    from: "2026-12-31T23:00:00Z",
+    until: "2027-12-30T23:00:00Z",
+    destination: ["Gammelbro Camping Badeland","Gammelbro Camping","510","Gammelbro Camping Badeland","Gammelbrovej 62, 6100 Haderslev","indoor",false],
+    digest: "0f8525ec91d67862ecfeb89a5d9e2c725b9eab9eb30581016cc5e3bb0634e65a",
+    offer: {
+      title: "Entré",
+      scope: "Badeland – prisliste 2027",
+      prices: ["Gæster udefra 60 DKK pr. person.", "Campinggæster 25 DKK pr. person.", "Morgensvømning 15 DKK pr. person; specialkort kræves."],
+      terms: ["Tjek badelandets aktuelle sæson og adgang; prislisten viser ikke i sig selv offentlige åbningstider."],
+    },
+  },
+  {
     sectionId: "dk-aarhus-svoemmestadion",
     website: "https://vigirbyenpuls.dk/svoemmehaller/aarhus-svoemmestadion/",
     url: "https://vigirbyenpuls.dk/nyheder/2026/priser-pr-1-januar-2027",

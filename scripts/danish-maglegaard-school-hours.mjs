@@ -21,7 +21,15 @@ function programme(source,current) {
 function need(ok,reason) {if(!ok)throw Error("Maglegårdsbadet school programme needs review: "+reason);}
 function verified(html,sourceUrl,digest,title) {
   const x=reviewedArticleFingerprint(html,sourceUrl);
-  need(x.title===title&&x.canonical===sourceUrl&&x.digest===digest&&!load(html)("[role=alert],meta[http-equiv=refresh i]").length,"changed operator article "+sourceUrl);
+  const $=load(html),alerts=$("[role=alert]");
+  // The operator's shared alert is an expired December 28–30 lane booking
+  // outside the school morning swim. Confirm the whole notice; any new
+  // operational alert still requires review.
+  const oldAlert="Læs her om evt. daglige driftsstop på diverse bassiner/faciliteterDen 28., 29. og 30. december er 25m bassinet optaget mellem kl. 8:00-9:00.";
+  const knownAlert=alerts.length===0 || (alerts.length===1 && alerts.is("aside") &&
+    alerts.text().replace(/\s+/gu," ").trim()===oldAlert);
+  need(x.title===title&&x.canonical===sourceUrl&&x.digest===digest&&knownAlert&&
+    !$("meta[http-equiv=refresh i]").length,"changed operator article "+sourceUrl);
 }
 export function parseMaglegaardSchoolHours(html,source,key,closure) {
   const day=Number.isFinite(Date.parse(source?.checkedAt))?local.format(new Date(source.checkedAt)):"";

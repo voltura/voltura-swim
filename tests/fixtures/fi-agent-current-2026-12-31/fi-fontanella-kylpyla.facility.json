@@ -1,0 +1,361 @@
+{
+  "id": "fi-fontanella-kylpyla",
+  "name": "Fontanella kylpylä",
+  "municipality": "Siilinjärvi",
+  "municipalityCode": "749",
+  "operator": "Siilinjärvi",
+  "directory": "https://api.lipas.fi/v1/sports-place-types/3130",
+  "sections": [
+    {
+      "id": "fi-fontanella-kylpyla",
+      "name": "Fontanella kylpylä",
+      "website": "https://fontanella.fi/",
+      "environment": "indoor",
+      "address": "Kuiluntie 2, 71800 Siilinjärvi",
+      "location": [
+        63.0732911189144,
+        27.6615284077736
+      ],
+      "spaSource": "https://fontanella.fi/",
+      "spaName": "Fontanella kylpylä",
+      "hours": [
+        {
+          "kind": "swim",
+          "label": "Kylpylä",
+          "week": [
+            [
+              {
+                "start": 720,
+                "end": 1180
+              }
+            ],
+            [
+              {
+                "start": 480,
+                "end": 1180
+              }
+            ],
+            [
+              {
+                "start": 720,
+                "end": 1180
+              }
+            ],
+            [
+              {
+                "start": 720,
+                "end": 1180
+              }
+            ],
+            [
+              {
+                "start": 720,
+                "end": 1180
+              }
+            ],
+            [
+              {
+                "start": 660,
+                "end": 1120
+              }
+            ],
+            [
+              {
+                "start": 720,
+                "end": 1060
+              }
+            ]
+          ],
+          "notes": [
+            "Allasosasto sulkeutuu 20 minuuttia ennen kylpylän sulkeutumista; uintiaika päättyy silloin."
+          ],
+          "source": {
+            "url": "https://fontanella.fi/",
+            "checkedAt": "2026-12-11T23:36:00.000Z"
+          }
+        }
+      ],
+      "holidays": [],
+      "exceptions": [
+        {
+          "from": "2026-12-22",
+          "to": "2026-12-22",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 480,
+              "end": 940
+            }
+          ]
+        },
+        {
+          "from": "2026-12-23",
+          "to": "2026-12-25",
+          "kind": "swim",
+          "intervals": []
+        },
+        {
+          "from": "2026-12-26",
+          "to": "2026-12-26",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 720,
+              "end": 1060
+            }
+          ]
+        },
+        {
+          "from": "2026-12-31",
+          "to": "2026-12-31",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 600,
+              "end": 940
+            }
+          ]
+        },
+        {
+          "from": "2027-01-01",
+          "to": "2027-01-01",
+          "kind": "swim",
+          "intervals": []
+        },
+        {
+          "from": "2027-01-06",
+          "to": "2027-01-06",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 720,
+              "end": 1060
+            }
+          ]
+        }
+      ],
+      "notices": [],
+      "pools": [
+        {
+          "name": "Allas 1",
+          "length": 25,
+          "temperature": [
+            27,
+            27
+          ],
+          "temperatureSource": {
+            "url": "https://api.lipas.fi/v1/sports-places/505781",
+            "checkedAt": "2026-12-12T09:50:00.000Z"
+          }
+        },
+        {
+          "name": "Allas 2",
+          "length": 21,
+          "temperature": [
+            30,
+            30
+          ],
+          "temperatureSource": {
+            "url": "https://api.lipas.fi/v1/sports-places/505781",
+            "checkedAt": "2026-12-12T09:50:00.000Z"
+          }
+        },
+        {
+          "name": "Allas 3",
+          "length": 12,
+          "temperature": [
+            30,
+            30
+          ],
+          "temperatureSource": {
+            "url": "https://api.lipas.fi/v1/sports-places/505781",
+            "checkedAt": "2026-12-12T09:50:00.000Z"
+          }
+        },
+        {
+          "name": "Allas 4",
+          "length": 9,
+          "temperature": [
+            30,
+            30
+          ],
+          "temperatureSource": {
+            "url": "https://api.lipas.fi/v1/sports-places/505781",
+            "checkedAt": "2026-12-12T09:50:00.000Z"
+          }
+        },
+        {
+          "name": "Allas 5",
+          "length": 6,
+          "temperature": [
+            30,
+            30
+          ],
+          "temperatureSource": {
+            "url": "https://api.lipas.fi/v1/sports-places/505781",
+            "checkedAt": "2026-12-12T09:50:00.000Z"
+          }
+        }
+      ],
+      "amenities": {
+        "sauna": {
+          "available": true,
+          "source": {
+            "url": "https://fontanella.fi/",
+            "checkedAt": "2026-12-11T23:36:00.000Z"
+          }
+        },
+        "hotTub": {
+          "available": true,
+          "source": {
+            "url": "https://fontanella.fi/kylpyla/",
+            "checkedAt": "2026-12-30T04:23:34.504Z"
+          }
+        },
+        "gym": {
+          "available": true,
+          "source": {
+            "url": "https://fontanella.fi/",
+            "checkedAt": "2026-12-11T23:36:00.000Z"
+          }
+        },
+        "classes": {
+          "available": true,
+          "source": {
+            "url": "https://fontanella.fi/",
+            "checkedAt": "2026-12-30T04:23:32.515Z"
+          },
+          "guidance": "Tarjolla on sekä ohjattua vesijumppaa että virtuaalivesijumppaa."
+        },
+        "relaxArea": {
+          "available": true,
+          "source": {
+            "url": "https://fontanella.fi/kylpyla/",
+            "checkedAt": "2026-12-12T06:24:00.000Z"
+          }
+        },
+        "accessible": {
+          "available": true,
+          "source": {
+            "url": "https://fontanella.fi/kylpyla/usein-kysyttyja-kysymyksia/",
+            "checkedAt": "2026-12-12T06:24:00.000Z"
+          }
+        },
+        "cafe": {
+          "available": true,
+          "source": {
+            "url": "https://www.suomi.fi/palvelut/palvelupiste/virkistyskylpyla-fontanella-siilinjarven-kunta/0ac29578-f828-404e-8944-c859ed5741d3",
+            "checkedAt": "2026-12-12T10:44:05Z"
+          },
+          "note": "Kahvila-ravintola Fontanellassa."
+        },
+        "divingTower": {
+          "available": true,
+          "source": {
+            "url": "https://fontanella.fi/wp-content/uploads/2024/08/CODE-OF-CONDUCT-FOR-FONTANELLA-SPA.pdf",
+            "checkedAt": "2026-12-13T12:00:00.000Z"
+          }
+        }
+      },
+      "schedules": [],
+      "booking": [],
+      "sources": {
+        "hours": {
+          "url": "https://fontanella.fi/",
+          "checkedAt": "2026-12-11T23:36:00.000Z"
+        },
+        "facts": {
+          "url": "https://api.lipas.fi/v1/sports-places/505781",
+          "checkedAt": "2026-12-07T17:43:22.149Z"
+        },
+        "poolMeasurements": {
+          "url": "https://api.lipas.fi/v1/sports-places/505781",
+          "checkedAt": "2026-12-12T09:50:00.000Z"
+        },
+        "visit": {
+          "url": "https://fontanella.fi/",
+          "checkedAt": "2026-12-30T04:23:32.515Z"
+        }
+      },
+      "visit": {
+        "notes": [
+          "Altaat suljetaan 20 minuuttia ennen kylpylän sulkemista."
+        ],
+        "links": [
+          {
+            "title": "Aukiolo ja sisäänpääsy",
+            "url": "https://fontanella.fi/"
+          },
+          {
+            "title": "LIPAS · Jyväskylän yliopisto",
+            "url": "https://api.lipas.fi/v1/sports-places/505781"
+          },
+          {
+            "title": "CC BY 4.0",
+            "url": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      },
+      "contact": {
+        "phone": "(017) 462 1200",
+        "phoneSource": "https://api.lipas.fi/v1/sports-places/505781",
+        "email": "myyntipalvelu@fontanella.fi",
+        "emailSource": "https://api.lipas.fi/v1/sports-places/505781"
+      },
+      "photos": [
+        {
+          "url": "https://fontanella.fi/wp-content/uploads/2025/09/fontanella-21.jpg",
+          "source": "https://fontanella.fi/",
+          "publisher": "Siilinjärvi",
+          "caption": "Simbassäng",
+          "cover": false
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Siilinj%C3%A4rven_uimala-kylpyl%C3%A4_(14678636480).jpg",
+          "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Siilinj%C3%A4rven_uimala-kylpyl%C3%A4_(14678636480).jpg/960px-Siilinj%C3%A4rven_uimala-kylpyl%C3%A4_(14678636480).jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Siilinj%C3%A4rven_uimala-kylpyl%C3%A4_(14678636480).jpg",
+          "publisher": "Anni Vartola",
+          "caption": "Fontanella från parkeringen (2010-08-04)",
+          "license": {
+            "name": "CC BY-SA 2.0",
+            "url": "https://creativecommons.org/licenses/by-sa/2.0/"
+          },
+          "cover": false
+        },
+        {
+          "url": "https://fontanella.fi/wp-content/uploads/2024/08/IMG_4475-1536x1024.jpg",
+          "source": "https://fontanella.fi/",
+          "publisher": "Fontanella",
+          "caption": "Fontanellan kylpylän allas ja vesiputous, Siilinjärvi",
+          "cover": true
+        },
+        {
+          "url": "https://fontanella.fi/wp-content/uploads/2022/04/Luola-allas_pysty.jpg",
+          "source": "https://fontanella.fi/",
+          "publisher": "Fontanella",
+          "caption": "Fontanellan luola-altaan vesiputous, Siilinjärvi",
+          "cover": false
+        }
+      ],
+      "admission": [
+        {
+          "title": "Hinnat",
+          "prices": [
+            "Aikuiset arkisin 12 €, la/su/pyhät 14 € (sis. kuntosali ja kylpylä)",
+            "Lapset 4–14 v arkisin 6,50 €, la/su/pyhät 8 €",
+            "Eläkeläiset, opiskelijat, työttömät, varusmiehet 10 €",
+            "Perhelippu (2 aik. + 2 lasta tai 1 aik. + 4 lasta) arkisin 33 €, la/su/pyhät 40 €",
+            "Sarjalippu 10× aikuiset 100 € / 115 €, lapset 60 € / 68 €, aleryhmät 80 €",
+            "Kuukausikortti aikuiset 55 €, lapset ja aleryhmät 45 €"
+          ],
+          "terms": [
+            "Kylpylälippu sisältää 2 h (kesä–elokuu 2,5 h); lisäaika 2 € / 30 min / hlö.",
+            "Avustaja maksutta A-merkinnällä olevalla vammaiskortilla."
+          ],
+          "url": "https://fontanella.fi/hinnat/",
+          "checkedAt": "2026-12-30T09:23:27.724Z"
+        }
+      ]
+    }
+  ]
+}

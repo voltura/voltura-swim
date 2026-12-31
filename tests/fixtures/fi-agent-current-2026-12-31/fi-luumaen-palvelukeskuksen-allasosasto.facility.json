@@ -1,0 +1,179 @@
+{
+  "id": "fi-luumaen-palvelukeskuksen-allasosasto",
+  "name": "Luumäen palvelukeskuksen allasosasto",
+  "municipality": "Luumäki",
+  "municipalityCode": "441",
+  "operator": "Luumäen kunta",
+  "directory": "https://api.lipas.fi/v1/sports-places/?typeCodes=3120",
+  "sections": [
+    {
+      "id": "fi-luumaen-palvelukeskuksen-allasosasto",
+      "name": "Luumäen palvelukeskuksen allasosasto",
+      "website": "https://www.luumaki.fi/fi/palvelut/palvelukeskus/allasosasto",
+      "environment": "indoor",
+      "address": "Patteritie 7, 54500 Taavetti",
+      "location": [
+        60.9235237689977,
+        27.5608094761419
+      ],
+      "hours": [
+        {
+          "label": "Yleisöuinti",
+          "kind": "swim",
+          "week": [
+            [
+              {
+                "start": 840,
+                "end": 1140
+              }
+            ],
+            [
+              {
+                "start": 840,
+                "end": 1140
+              }
+            ],
+            [
+              {
+                "start": 840,
+                "end": 1140
+              }
+            ],
+            [
+              {
+                "start": 840,
+                "end": 1140
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 1020
+              }
+            ],
+            [
+              {
+                "start": 510,
+                "end": 780
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 840
+              }
+            ]
+          ],
+          "validFrom": "2026-12-08",
+          "validTo": "2026-12-22",
+          "source": {
+            "url": "https://www.luumaki.fi/fi/palvelut/palvelukeskus/allasosasto",
+            "checkedAt": "2026-12-21T07:15:33.630Z"
+          },
+          "notes": []
+        }
+      ],
+      "holidays": [],
+      "exceptions": [],
+      "notices": [],
+      "pools": [
+        {
+          "name": "Pääallas",
+          "length": 15,
+          "temperature": [
+            28,
+            28
+          ],
+          "temperatureSource": {
+            "url": "https://api.lipas.fi/v1/sports-places/505934",
+            "checkedAt": "2026-12-07T17:54:55.179Z"
+          }
+        }
+      ],
+      "amenities": {
+        "sauna": {
+          "available": true,
+          "source": {
+            "url": "https://www.luumaki.fi/fi/palvelut/palvelukeskus/allasosasto",
+            "checkedAt": "2026-12-07T17:54:55.179Z"
+          }
+        },
+        "hotTub": {
+          "available": null
+        },
+        "gym": {
+          "available": null
+        },
+        "classes": {
+          "available": true,
+          "source": {
+            "url": "https://www.luumaki.fi/fi/palvelut/palvelukeskus/allasosasto",
+            "checkedAt": "2026-12-31T02:46:41.022Z"
+          },
+          "guidance": "Valitse näytöltä vesijumppaohjelma ja harjoittele itsenäisesti. Ohjattuja vesijumpparyhmiä ei tällä hetkellä järjestetä."
+        },
+        "cafe": {
+          "available": true,
+          "source": {
+            "url": "https://www.luumaki.fi/fi/palvelut/palvelukeskus/kahvila-ravintola",
+            "checkedAt": "2026-12-12T21:30:00.000Z"
+          }
+        }
+      },
+      "schedules": [],
+      "booking": [],
+      "sources": {
+        "hours": {
+          "url": "https://www.luumaki.fi/fi/palvelut/palvelukeskus/allasosasto",
+          "checkedAt": "2026-12-21T07:15:33.630Z"
+        },
+        "facts": {
+          "url": "https://api.lipas.fi/v1/sports-places/505934",
+          "checkedAt": "2026-12-07T17:54:55.179Z"
+        }
+      },
+      "visit": {
+        "notes": [
+          "Yleisille uintivuoroille myydään kertalippuja. Saunaan voi ostaa erillisen lipun."
+        ],
+        "links": [
+          {
+            "title": "Aukiolo ja sisäänpääsy",
+            "url": "https://www.luumaki.fi/fi/palvelut/palvelukeskus/allasosasto"
+          },
+          {
+            "title": "LIPAS · Jyväskylän yliopisto",
+            "url": "https://api.lipas.fi/v1/sports-places/505934"
+          },
+          {
+            "title": "CC BY 4.0",
+            "url": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      },
+      "admission": [
+        {
+          "title": "Kertakäynti",
+          "prices": [
+            "Aikuinen 7 €",
+            "Eläkeläinen tai työtön 6 €",
+            "7–15-vuotias tai opiskelija 4 €",
+            "Pelkkä sauna 5 €"
+          ],
+          "terms": [],
+          "url": "https://www.luumaki.fi/fi/palvelut/palvelukeskus/allasosasto",
+          "checkedAt": "2026-12-30T09:23:33.498Z"
+        }
+      ],
+      "photos": [
+        {
+          "url": "https://www.luumaki.fi/media/Editor%20Edited/c6ac8dc0-b8b9-6f5c-c63e-4170db2dbb4b-allas.jpg",
+          "source": "https://www.luumaki.fi/fi/palvelut/palvelukeskus/allasosasto",
+          "publisher": "Luumäen kunta",
+          "caption": "Simbassäng",
+          "cover": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "id": "fi-ivalon-uimahalli",
+  "name": "Ivalon uimahalli",
+  "municipality": "Inari",
+  "municipalityCode": "148",
+  "operator": "",
+  "directory": "https://api.lipas.fi/v1/sports-place-types/3110",
+  "sections": [
+    {
+      "id": "fi-ivalon-uimahalli",
+      "name": "Ivalon uimahalli",
+      "website": "https://www.inari.fi/fi/palvelut/sivistyspalvelut/liikuntapalvelut-ja-nuorisotyo/liikuntapalvelut/uimahalli",
+      "environment": "indoor",
+      "address": "Saarineitamontie 60, 99800 Ivalo",
+      "location": [
+        68.64049004996,
+        27.5670811104055
+      ],
+      "hours": [],
+      "holidays": [],
+      "exceptions": [],
+      "notices": [],
+      "pools": [
+        {
+          "name": "Pääallas",
+          "length": 25,
+          "kind": "lap",
+          "temperature": 27,
+          "temperatureSource": {
+            "url": "https://api.lipas.fi/v1/sports-places/505826",
+            "checkedAt": "2026-12-07T17:43:22.149Z"
+          }
+        }
+      ],
+      "amenities": {
+        "sauna": {
+          "available": true,
+          "source": {
+            "url": "https://www.inari.fi/fi/palvelut/sivistyspalvelut/liikuntapalvelut-ja-nuorisotyo/liikuntapalvelut/uimahalli",
+            "checkedAt": "2026-12-12T10:34:00.000Z"
+          }
+        },
+        "hotTub": {
+          "available": null
+        },
+        "gym": {
+          "available": null
+        },
+        "classes": {
+          "available": true,
+          "source": {
+            "url": "https://www.inari.fi/fi/palvelut/sivistyspalvelut/liikuntapalvelut-ja-nuorisotyo/liikuntapalvelut/uimahalli",
+            "checkedAt": "2026-12-13T00:33:00.000Z"
+          },
+          "note": "Uimahallia käytetään uimaopetukseen ja vesiliikuntaryhmien järjestämiseen; palvelee rajavartioston henkilöstön lisäksi kuntalaisia. Halli suljettu remontin vuoksi, avautuminen arvioitu loppukesästä 2027."
+        }
+      },
+      "schedules": [],
+      "booking": [],
+      "sources": {
+        "hours": {
+          "url": "https://www.inari.fi/fi/palvelut/sivistyspalvelut/liikuntapalvelut-ja-nuorisotyo/liikuntapalvelut/uimahalli",
+          "checkedAt": ""
+        },
+        "facts": {
+          "url": "https://api.lipas.fi/v1/sports-places/505826",
+          "checkedAt": "2026-12-07T17:43:22.149Z"
+        },
+        "address": {
+          "url": "https://www.inari.fi/fi/palvelut/sivistyspalvelut/liikuntapalvelut-ja-nuorisotyo/liikuntapalvelut/uimahalli",
+          "checkedAt": "2026-12-30T04:25:54.467Z"
+        }
+      },
+      "visit": {
+        "notes": [
+          "Uimahalli on suljettu remontin vuoksi. Arvioitu avaus on loppukesällä 2027."
+        ],
+        "links": [
+          {
+            "title": "Aukiolo ja sisäänpääsy",
+            "url": "https://www.inari.fi/fi/palvelut/sivistyspalvelut/liikuntapalvelut-ja-nuorisotyo/liikuntapalvelut/uimahalli"
+          },
+          {
+            "title": "LIPAS · Jyväskylän yliopisto",
+            "url": "https://api.lipas.fi/v1/sports-places/505826"
+          },
+          {
+            "title": "CC BY 4.0",
+            "url": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      },
+      "closure": {
+        "text": "Uimahalli on suljettu remontin vuoksi. Arvioitu avaus on loppukesällä 2027.",
+        "url": "https://www.inari.fi/fi/palvelut/sivistyspalvelut/liikuntapalvelut-ja-nuorisotyo/liikuntapalvelut/uimahalli"
+      },
+      "photos": [
+        {
+          "url": "https://www.inari.fi/media/tiedostot-2021/sivistys-2021/vapaa-aikatoimi/cache/uimahalli-allas-400x300,q=85.jpg",
+          "source": "https://www.inari.fi/fi/palvelut/sivistyspalvelut/liikuntapalvelut-ja-nuorisotyo/liikuntapalvelut/uimahalli",
+          "publisher": "inari.fi",
+          "caption": "Simbassäng",
+          "cover": false
+        },
+        {
+          "url": "https://www.inari.fi/media/tiedostot-2021/sivistys-2021/vapaa-aikatoimi/uimahalli-allas.jpg",
+          "source": "https://www.inari.fi/fi/palvelut/sivistyspalvelut/liikuntapalvelut-ja-nuorisotyo/liikuntapalvelut/uimahalli",
+          "publisher": "Inarin kunta",
+          "caption": "Ivalon uimahallin iso allas, Inari",
+          "cover": true
+        }
+      ],
+      "admission": [
+        {
+          "url": "https://inari.oncloudos.com/kokous/2026378-2.PDF",
+          "checkedAt": "2026-12-12T07:30:00.000Z",
+          "title": "Uimahallin käyttömaksut (sivistyslautakunta 20.5.2026 § 30, 1.7.2026 alkaen)",
+          "prices": [
+            "Aikuiset 4 €",
+            "Alennettu hinta 3 € (opiskelijat, varusmiehet, työttömät, eläkeläiset)",
+            "Alle 18-vuotiaat maksutta"
+          ],
+          "terms": [
+            "Uimahalli on suljettu remontin vuoksi, avautuu loppukesästä 2027. Muut lipputuotteet valmistellaan remontin valmistuessa."
+          ]
+        }
+      ]
+    }
+  ]
+}

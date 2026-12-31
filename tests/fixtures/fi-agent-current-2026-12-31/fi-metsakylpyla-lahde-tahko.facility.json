@@ -1,0 +1,234 @@
+{
+  "id": "fi-metsakylpyla-lahde-tahko",
+  "name": "Metsäkylpylä Lähde",
+  "municipality": "Kuopio",
+  "municipalityCode": "297",
+  "operator": "Panorama Landscape Hotel",
+  "directory": "https://www.hellokuopio.fi/nae-ja-koe/aktiviteetit/saunat/",
+  "sections": [
+    {
+      "id": "fi-metsakylpyla-lahde-tahko",
+      "name": "Metsäkylpylä Lähde",
+      "website": "https://www.panoramahotel.fi/metsakylpyla/",
+      "environment": "outdoor",
+      "address": "Tahkomäentie 335, 73310 Nilsiä",
+      "hours": [
+        {
+          "kind": "swim",
+          "label": "Metsäkylpylä",
+          "week": [
+            [],
+            [
+              {
+                "start": 900,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 900,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 900,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 900,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 720,
+                "end": 1200
+              }
+            ],
+            []
+          ],
+          "notes": [
+            "Aukiolo vaihtelee viikoittain: joulukuu vko 49-50 ti-pe 15-20, la 12-20; vko 51 ke-pe 15-20, la-su 12-20; vko 52 ma-ke 15-20, pe-su 12-20 (24.12. suljettu); vko 53 ma-la 12-20. Tammikuu vko 1 ma-la 12-20, vko 2-4 ke-pe 15-20, la 12-20. Helmikuu vko 5-6 ke-pe 15-20, la 12-20; vko 7 lisäksi su 12-18; vko 8 ma-la 12-20, su 12-18. Maaliskuu ma-la 12-20, su 12-18. Varaus etukäteen pakollinen, paikkoja rajoitetusti.",
+            "Vain aikuisille (K18). Kaikki saunat ja altaat ulkona; sekasaunat, uima-asu pakollinen. Ei edellytä majoittumista."
+          ],
+          "source": {
+            "url": "https://www.panoramahotel.fi/metsakylpyla/",
+            "checkedAt": "2026-12-13T00:56:00.000Z"
+          }
+        }
+      ],
+      "holidays": [],
+      "exceptions": [
+        {
+          "from": "2026-12-24",
+          "to": "2026-12-24",
+          "kind": "swim",
+          "intervals": []
+        },
+        {
+          "from": "2026-12-25",
+          "to": "2026-12-25",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 720,
+              "end": 1200
+            }
+          ]
+        },
+        {
+          "from": "2026-12-31",
+          "to": "2026-12-31",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 720,
+              "end": 1200
+            }
+          ]
+        },
+        {
+          "from": "2027-01-01",
+          "to": "2027-01-01",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 720,
+              "end": 1200
+            }
+          ]
+        },
+        {
+          "from": "2027-01-06",
+          "to": "2027-01-06",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 720,
+              "end": 1200
+            }
+          ]
+        }
+      ],
+      "notices": [],
+      "pools": [],
+      "reservationOnly": true,
+      "booking": [
+        {
+          "title": "Varaa metsäkylpylä",
+          "url": "https://www.panoramahotel.fi/metsakylpyla/"
+        }
+      ],
+      "amenities": {
+        "sauna": {
+          "available": true,
+          "source": {
+            "url": "https://www.panoramahotel.fi/metsakylpyla/",
+            "checkedAt": "2026-12-13T00:56:00.000Z"
+          }
+        },
+        "hotTub": {
+          "available": null
+        },
+        "gym": {
+          "available": null
+        },
+        "classes": {
+          "available": true,
+          "source": {
+            "url": "https://www.panoramahotel.fi/metsakylpyla/",
+            "checkedAt": "2026-12-13T01:45:00.000Z"
+          }
+        },
+        "cafe": {
+          "available": true,
+          "source": {
+            "url": "https://www.panoramahotel.fi/metsakylpyla/",
+            "checkedAt": "2026-12-13T00:56:00.000Z"
+          }
+        },
+        "babysim": {
+          "available": false,
+          "source": {
+            "url": "https://www.panoramahotel.fi/metsakylpyla/",
+            "checkedAt": "2026-12-13T12:00:00.000Z"
+          }
+        },
+        "divingTower": {
+          "available": null
+        },
+        "accessible": {
+          "available": null
+        },
+        "relaxArea": {
+          "available": true,
+          "source": {
+            "url": "https://www.panoramahotel.fi/metsakylpyla/",
+            "checkedAt": "2026-12-13T00:56:00.000Z"
+          }
+        }
+      },
+      "schedules": [],
+      "sources": {
+        "hours": {
+          "url": "https://www.panoramahotel.fi/metsakylpyla/",
+          "checkedAt": "2026-12-13T00:56:00.000Z"
+        },
+        "facts": {
+          "url": "https://www.panoramahotel.fi/metsakylpyla/",
+          "checkedAt": "2026-12-13T00:56:00.000Z"
+        }
+      },
+      "visit": {
+        "notes": [
+          "Tahkovuoren huipulla sijaitseva aikuisten metsäkylpylä: kolme puusaunaa (Nokisauna, Latvasauna, Maisemasauna) ja viisi ulkoallasta, mm. lähdevesiallas. Lippu sisältää vuokrapyyhkeen ja -sandaalit, laudeliinat, peseytymistuotteet ja snackit takkabaarissa.",
+          "Avoin myös ei-majoittujille; varaus etukäteen verkkosivuilta. Koko kylpylä on anniskelualuetta."
+        ],
+        "links": [
+          {
+            "title": "Metsäkylpylä Lähde",
+            "url": "https://www.panoramahotel.fi/metsakylpyla/"
+          }
+        ]
+      },
+      "photos": [
+        {
+          "url": "https://www.panoramahotel.fi/app/uploads/2024/08/DSC02716-1.jpg",
+          "source": "https://www.panoramahotel.fi/metsakylpyla/",
+          "publisher": "Panorama Landscape Hotel",
+          "caption": "Latvasaunan rakennus talvella Metsäkylpylä Lähteessä Tahkolla",
+          "cover": true
+        },
+        {
+          "url": "https://www.panoramahotel.fi/app/uploads/2026/07/IMG_6119-scaled.jpg",
+          "source": "https://www.panoramahotel.fi/metsakylpyla/",
+          "publisher": "Panorama Landscape Hotel",
+          "caption": "Kiuas Metsäkylpylä Lähteessä Tahkolla",
+          "cover": false
+        }
+      ],
+      "admission": [
+        {
+          "title": "Metsäkylpylä",
+          "prices": [
+            "Aikuinen alkaen 49 €"
+          ],
+          "terms": [
+            "Ikäraja 18 vuotta. Sisältää vuokrapyyhkeen ja -sandaalit, laudeliinat, peseytymistuotteet ja snackit. Varaus etukäteen; lippuja ei voi palauttaa, siirto mahdollinen 72 h ennen vuoroa."
+          ],
+          "url": "https://www.panoramahotel.fi/metsakylpyla/",
+          "checkedAt": "2026-12-30T09:23:47.284Z"
+        }
+      ],
+      "contact": {
+        "phone": "+358 50 544 4566",
+        "phoneSource": "https://www.panoramahotel.fi/metsakylpyla/",
+        "email": "info@panoramahotel.fi",
+        "emailSource": "https://www.panoramahotel.fi/metsakylpyla/"
+      }
+    }
+  ]
+}

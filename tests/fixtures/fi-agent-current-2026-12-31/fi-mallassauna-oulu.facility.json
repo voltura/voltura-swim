@@ -1,0 +1,144 @@
+{
+  "id": "fi-mallassauna-oulu",
+  "name": "Mallassauna",
+  "municipality": "Oulu",
+  "municipalityCode": "564",
+  "operator": "Hailuodon Panimo",
+  "directory": "https://visitoulu.fi/saunat-ja-saunalautat-oulussa/",
+  "sections": [
+    {
+      "id": "fi-mallassauna-oulu",
+      "name": "Mallassauna",
+      "website": "https://mallassauna.fi/",
+      "environment": "mixed",
+      "address": "Pikisaarentie 15, 90100 Oulu",
+      "location": [
+        65.0184392,
+        25.4531237
+      ],
+      "hours": [],
+      "holidays": [],
+      "exceptions": [],
+      "notices": [],
+      "pools": [],
+      "amenities": {
+        "sauna": {
+          "available": true,
+          "source": {
+            "url": "https://mallassauna.fi/",
+            "checkedAt": "2026-12-12T04:39:00.000Z"
+          }
+        },
+        "hotTub": {
+          "available": null
+        },
+        "gym": {
+          "available": null
+        },
+        "classes": {
+          "available": null
+        },
+        "cafe": {
+          "available": true,
+          "source": {
+            "url": "https://mallassauna.fi/",
+            "checkedAt": "2026-12-12T04:39:00.000Z"
+          }
+        },
+        "babysim": {
+          "available": null
+        },
+        "divingTower": {
+          "available": null
+        },
+        "accessible": {
+          "available": null
+        },
+        "relaxArea": {
+          "available": null
+        }
+      },
+      "schedules": [],
+      "booking": [],
+      "sources": {
+        "hours": {
+          "url": "https://mallassauna.fi/",
+          "checkedAt": ""
+        },
+        "facts": {
+          "url": "https://mallassauna.fi/",
+          "checkedAt": "2026-12-12T04:39:00.000Z"
+        },
+        "contact": {
+          "url": "https://mallassauna.fi/",
+          "checkedAt": "2026-12-30T04:25:59.700Z"
+        }
+      },
+      "visit": {
+        "notes": [
+          "Pihasaunat olutravintolan yhteydessä Pikisaaressa. Sauna-aukiolo vahvistamatta."
+        ],
+        "links": [
+          {
+            "title": "Mallassauna",
+            "url": "https://mallassauna.fi/"
+          },
+          {
+            "title": "Oulun yleiset saunat · Visit Oulu",
+            "url": "https://visitoulu.fi/saunat-ja-saunalautat-oulussa/"
+          }
+        ]
+      },
+      "photos": [
+        {
+          "url": "https://mallassauna.fi/wp-content/smush-webp/2024/06/Mallassauan-sauna01-1113x1440.jpg.webp",
+          "source": "https://mallassauna.fi/",
+          "publisher": "Ravintola Mallassauna",
+          "caption": "Bastu",
+          "cover": false
+        },
+        {
+          "url": "https://mallassauna.fi/wp-content/smush-webp/2024/06/Mallassauna-sauna02.jpg.webp",
+          "source": "https://mallassauna.fi/",
+          "publisher": "Ravintola Mallassauna",
+          "caption": "Bastu, Mallassauna, Oulu",
+          "cover": false
+        },
+        {
+          "url": "https://mallassauna.fi/wp-content/smush-webp/2024/06/Mallassauan-sauna01.jpg.webp",
+          "source": "https://mallassauna.fi/",
+          "publisher": "Ravintola Mallassauna",
+          "caption": "Mallassaunan pihasauna ulkoa, Pikisaari, Oulu",
+          "cover": false
+        },
+        {
+          "url": "https://mallassauna.fi/wp-content/uploads/2026/05/saunat.jpg",
+          "source": "https://mallassauna.fi/",
+          "publisher": "Ravintola Mallassauna",
+          "caption": "Bastu, Mallassauna, Oulu",
+          "cover": true
+        }
+      ],
+      "admission": [
+        {
+          "url": "https://visitoulu.fi/saunat-ja-saunalautat-oulussa/",
+          "checkedAt": "2026-12-12T04:39:00.000Z",
+          "title": "Yleinen sauna",
+          "prices": [
+            "Saunaan ilmaiseksi (Visit Oulu)"
+          ],
+          "terms": [
+            "Ylläpitäjä: yleiset saunat lämpimänä viikoittain; saunakohtaisia aukioloaikoja ei julkaistu — ravintolan aukioloa ei käytetä sauna-aikana. Oma uima-asu ja pyyhe; kantovesi."
+          ]
+        }
+      ],
+      "contact": {
+        "source": "https://mallassauna.fi/",
+        "phone": "+358442435983",
+        "phoneSource": "https://mallassauna.fi/",
+        "email": "info@mallassauna.fi",
+        "emailSource": "https://mallassauna.fi/"
+      }
+    }
+  ]
+}

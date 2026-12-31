@@ -1,0 +1,160 @@
+{
+  "id": "fi-kuntotalon-uimahalli",
+  "name": "Kuntotalon uimahalli",
+  "municipality": "Ylitornio",
+  "municipalityCode": "976",
+  "operator": "Ylitornio",
+  "directory": "https://api.lipas.fi/v1/sports-place-types/3110",
+  "sections": [
+    {
+      "id": "fi-kuntotalon-uimahalli",
+      "name": "Kuntotalon uimahalli",
+      "website": "https://api.lipas.fi/v1/sports-places/505864",
+      "environment": "indoor",
+      "address": "Alkkulanraitti 2, 95600 Ylitornio",
+      "location": [
+        66.3065595425107,
+        23.6673169315241
+      ],
+      "hours": [],
+      "holidays": [],
+      "exceptions": [],
+      "notices": [],
+      "pools": [
+        {
+          "name": "Pääallas",
+          "length": 25,
+          "kind": "lap",
+          "temperature": 27,
+          "temperatureSource": {
+            "url": "https://api.lipas.fi/v1/sports-places/505864",
+            "checkedAt": "2026-12-07T17:43:22.149Z"
+          },
+          "lanes": 4,
+          "lanesSource": {
+            "url": "https://ylitornio.fi/vapaa-aika/liikunta/kuntotalo/",
+            "checkedAt": "2026-12-12T09:30:00.000Z"
+          }
+        }
+      ],
+      "amenities": {
+        "sauna": {
+          "available": true,
+          "source": {
+            "url": "https://ylitornio.fi/vapaa-aika/liikunta/kuntotalo/",
+            "checkedAt": "2026-12-12T10:30:00.000Z"
+          }
+        },
+        "hotTub": {
+          "available": true,
+          "source": {
+            "url": "https://ylitornio.fi/vapaa-aika/liikunta/kuntotalo/",
+            "checkedAt": "2026-12-12T10:30:00.000Z"
+          }
+        },
+        "gym": {
+          "available": true,
+          "source": {
+            "url": "https://ylitornio.fi/vapaa-aika/liikunta/kuntotalo/",
+            "checkedAt": "2026-12-12T10:30:00.000Z"
+          }
+        },
+        "classes": {
+          "available": true,
+          "source": {
+            "url": "https://ylitornio.fi/vapaa-aika/liikunta/kuntotalo/",
+            "checkedAt": "2026-12-12T10:30:00.000Z"
+          }
+        },
+        "relaxArea": {
+          "available": true,
+          "source": {
+            "url": "https://ylitornio.fi/vapaa-aika/liikunta/kuntotalo/",
+            "checkedAt": "2026-12-12T23:56:00.007Z"
+          },
+          "note": "Altaassa viisi hierovaa laitetta (kuntotalo remontissa 2026–2027)."
+        }
+      },
+      "schedules": [],
+      "booking": [],
+      "sources": {
+        "hours": {
+          "url": "https://api.lipas.fi/v1/sports-places/505864",
+          "checkedAt": ""
+        },
+        "facts": {
+          "url": "https://api.lipas.fi/v1/sports-places/505864",
+          "checkedAt": "2026-12-07T17:43:22.149Z"
+        },
+        "poolMeasurements": {
+          "url": "https://ylitornio.fi/vapaa-aika/liikunta/kuntotalo/",
+          "checkedAt": "2026-12-12T09:30:00.000Z"
+        }
+      },
+      "visit": {
+        "notes": [
+          "Tarkista aukiolo ja yleisövuorot kunnalta tai ylläpitäjältä."
+        ],
+        "links": [
+          {
+            "title": "Aukiolo ja sisäänpääsy",
+            "url": "https://api.lipas.fi/v1/sports-places/505864"
+          },
+          {
+            "title": "LIPAS · Jyväskylän yliopisto",
+            "url": "https://api.lipas.fi/v1/sports-places/505864"
+          },
+          {
+            "title": "CC BY 4.0",
+            "url": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      },
+      "contact": {
+        "phone": "040 518 1539",
+        "phoneSource": "https://api.lipas.fi/v1/sports-places/505864"
+      },
+      "photos": [
+        {
+          "url": "https://ylitornio.fi/wp-content/uploads/2025/06/kuntotalo-talvella-ulkoa-2048x1365.jpg",
+          "source": "https://ylitornio.fi/vapaa-aika/liikunta/kuntotalo/",
+          "publisher": "Ylitornio",
+          "caption": "Exteriör",
+          "cover": false
+        },
+        {
+          "url": "https://ylitornio.fi/wp-content/uploads/2025/06/uimahalli_004.jpg",
+          "source": "https://ylitornio.fi/vapaa-aika/liikunta/kuntotalo/",
+          "publisher": "Ylitornio",
+          "caption": "Simhallen i Kuntotalo, Övertorneå",
+          "cover": true
+        },
+        {
+          "url": "https://ylitornio.fi/wp-content/uploads/2025/06/kuntotalo-talvella-ulkoa-scaled.jpg",
+          "source": "https://ylitornio.fi/vapaa-aika/liikunta/kuntotalo/",
+          "publisher": "Ylitornio",
+          "caption": "Exteriör",
+          "cover": false
+        }
+      ],
+      "admission": [
+        {
+          "url": "https://ylitornio.fi/vapaa-aika/liikunta/kuntotalo/",
+          "checkedAt": "2026-12-12T05:05:00.000Z",
+          "title": "Kuntotalon maksut (uinti/kuntosali)",
+          "prices": [
+            "Kertamaksu 4 €, eläkeläiset/opiskelijat 3,50 €",
+            "Lapset alle 7 v 1,50 €, 7–17 v 3,50 €",
+            "Sarjaliput 10 kpl 35 € (eläk./opisk. 30 €), 25 kpl 80 € (eläk./opisk. 65 €)",
+            "Sarjaliput lapset 10 kpl 27 € (7–17 v) / 10 € (alle 7 v), 25 kpl 50 € / 25 €",
+            "Kuukausikortti 30 € (eläk./opisk. 25 €), vuosikortti aikuinen 300 €"
+          ],
+          "terms": [
+            "Ostettu lippu käy uintiin ja kuntosalille.",
+            "Hinnat sisältävät arvonlisäveron."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,630 @@
+{
+  "id": "fi-lohja-spa",
+  "name": "Lohja Spa",
+  "municipality": "Lohja",
+  "municipalityCode": "444",
+  "operator": "",
+  "directory": "https://api.lipas.fi/v1/sports-place-types/3130",
+  "sections": [
+    {
+      "id": "fi-lohja-spa",
+      "name": "Lohja Spa",
+      "website": "https://www.lohjaspa.fi/",
+      "environment": "indoor",
+      "address": "Ylhäntie 1, 09120 Karjalohja",
+      "location": [
+        60.255847906360486,
+        23.751586276655278
+      ],
+      "spaSource": "https://www.lohjaspa.fi/",
+      "spaName": "Lohja Spa",
+      "hours": [
+        {
+          "kind": "swim",
+          "label": "Kylpylä",
+          "week": [
+            [
+              {
+                "start": 840,
+                "end": 1170
+              }
+            ],
+            [
+              {
+                "start": 840,
+                "end": 1170
+              }
+            ],
+            [
+              {
+                "start": 840,
+                "end": 1170
+              }
+            ],
+            [
+              {
+                "start": 840,
+                "end": 1170
+              }
+            ],
+            [
+              {
+                "start": 840,
+                "end": 1290
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 1290
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 1050
+              }
+            ]
+          ],
+          "validTo": "2027-01-31",
+          "notes": [
+            "Pe ja la klo 19.30–22 vain yli 18-vuotiaille.",
+            "Uintiaika päättyy 30 ja sauna-aika 15 minuuttia ennen sulkemista.",
+            "Aamuinti ma–pe klo 10–12 vain majoittuville vieraille; ei sisälly yleisöaikoihin.",
+            "Aukiolo 11.1.2027 alkaen ei ole erikseen julkaistu (yleinen viikko julkaistu 20.12. saakka, jouluohjelma 10.1. saakka) — tarkista tammikuussa."
+          ],
+          "source": {
+            "url": "https://www.lohjaspa.fi/kylpyla/aukioloajat-hinnat/",
+            "checkedAt": "2026-12-11T23:36:00.000Z"
+          }
+        },
+        {
+          "kind": "entry",
+          "label": "Sisäänpääsy",
+          "week": [
+            [
+              {
+                "start": 840,
+                "end": 1140
+              }
+            ],
+            [
+              {
+                "start": 840,
+                "end": 1140
+              }
+            ],
+            [
+              {
+                "start": 840,
+                "end": 1140
+              }
+            ],
+            [
+              {
+                "start": 840,
+                "end": 1140
+              }
+            ],
+            [
+              {
+                "start": 840,
+                "end": 1260
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 1260
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 1020
+              }
+            ]
+          ],
+          "validTo": "2027-01-31",
+          "notes": [
+            "Saavu viimeistään 60 minuuttia ennen sulkemista.",
+            "Aukiolo 11.1.2027 alkaen ei ole erikseen julkaistu (yleinen viikko julkaistu 20.12. saakka, jouluohjelma 10.1. saakka) — tarkista tammikuussa."
+          ],
+          "source": {
+            "url": "https://www.lohjaspa.fi/kylpyla/aukioloajat-hinnat/",
+            "checkedAt": "2026-12-11T23:36:00.000Z"
+          }
+        }
+      ],
+      "holidays": [],
+      "exceptions": [
+        {
+          "from": "2026-12-21",
+          "to": "2026-12-22",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 840,
+              "end": 1170
+            }
+          ]
+        },
+        {
+          "from": "2026-12-23",
+          "to": "2026-12-23",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 600,
+              "end": 1170
+            }
+          ]
+        },
+        {
+          "from": "2026-12-24",
+          "to": "2026-12-24",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 600,
+              "end": 1110
+            }
+          ]
+        },
+        {
+          "from": "2026-12-25",
+          "to": "2026-12-26",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 600,
+              "end": 1290
+            }
+          ]
+        },
+        {
+          "from": "2026-12-27",
+          "to": "2026-12-27",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 600,
+              "end": 1170
+            }
+          ]
+        },
+        {
+          "from": "2026-12-28",
+          "to": "2026-12-30",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 600,
+              "end": 1170
+            }
+          ]
+        },
+        {
+          "from": "2026-12-31",
+          "to": "2027-01-02",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 600,
+              "end": 1290
+            }
+          ]
+        },
+        {
+          "from": "2027-01-03",
+          "to": "2027-01-03",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 600,
+              "end": 1170
+            }
+          ]
+        },
+        {
+          "from": "2027-01-04",
+          "to": "2027-01-06",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 600,
+              "end": 1170
+            }
+          ]
+        },
+        {
+          "from": "2027-01-07",
+          "to": "2027-01-07",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 840,
+              "end": 1170
+            }
+          ]
+        },
+        {
+          "from": "2027-01-08",
+          "to": "2027-01-08",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 840,
+              "end": 1290
+            }
+          ]
+        },
+        {
+          "from": "2027-01-09",
+          "to": "2027-01-09",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 720,
+              "end": 1290
+            }
+          ]
+        },
+        {
+          "from": "2027-01-10",
+          "to": "2027-01-10",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 720,
+              "end": 1050
+            }
+          ]
+        },
+        {
+          "from": "2026-12-21",
+          "to": "2026-12-22",
+          "kind": "entry",
+          "intervals": [
+            {
+              "start": 840,
+              "end": 1140
+            }
+          ]
+        },
+        {
+          "from": "2026-12-23",
+          "to": "2026-12-23",
+          "kind": "entry",
+          "intervals": [
+            {
+              "start": 600,
+              "end": 1140
+            }
+          ]
+        },
+        {
+          "from": "2026-12-24",
+          "to": "2026-12-24",
+          "kind": "entry",
+          "intervals": [
+            {
+              "start": 600,
+              "end": 1080
+            }
+          ]
+        },
+        {
+          "from": "2026-12-25",
+          "to": "2026-12-26",
+          "kind": "entry",
+          "intervals": [
+            {
+              "start": 600,
+              "end": 1260
+            }
+          ]
+        },
+        {
+          "from": "2026-12-27",
+          "to": "2026-12-27",
+          "kind": "entry",
+          "intervals": [
+            {
+              "start": 600,
+              "end": 1140
+            }
+          ]
+        },
+        {
+          "from": "2026-12-28",
+          "to": "2026-12-30",
+          "kind": "entry",
+          "intervals": [
+            {
+              "start": 600,
+              "end": 1140
+            }
+          ]
+        },
+        {
+          "from": "2026-12-31",
+          "to": "2027-01-02",
+          "kind": "entry",
+          "intervals": [
+            {
+              "start": 600,
+              "end": 1260
+            }
+          ]
+        },
+        {
+          "from": "2027-01-03",
+          "to": "2027-01-03",
+          "kind": "entry",
+          "intervals": [
+            {
+              "start": 600,
+              "end": 1140
+            }
+          ]
+        },
+        {
+          "from": "2027-01-04",
+          "to": "2027-01-06",
+          "kind": "entry",
+          "intervals": [
+            {
+              "start": 600,
+              "end": 1140
+            }
+          ]
+        },
+        {
+          "from": "2027-01-07",
+          "to": "2027-01-07",
+          "kind": "entry",
+          "intervals": [
+            {
+              "start": 840,
+              "end": 1140
+            }
+          ]
+        },
+        {
+          "from": "2027-01-08",
+          "to": "2027-01-08",
+          "kind": "entry",
+          "intervals": [
+            {
+              "start": 840,
+              "end": 1260
+            }
+          ]
+        },
+        {
+          "from": "2027-01-09",
+          "to": "2027-01-09",
+          "kind": "entry",
+          "intervals": [
+            {
+              "start": 720,
+              "end": 1260
+            }
+          ]
+        },
+        {
+          "from": "2027-01-10",
+          "to": "2027-01-10",
+          "kind": "entry",
+          "intervals": [
+            {
+              "start": 720,
+              "end": 1020
+            }
+          ]
+        }
+      ],
+      "notices": [],
+      "pools": [
+        {
+          "name": "Pääallas",
+          "length": 25,
+          "kind": "lap",
+          "temperature": 28,
+          "temperatureSource": {
+            "url": "https://api.lipas.fi/v1/sports-places/609461",
+            "checkedAt": "2026-12-07T17:43:22.149Z"
+          }
+        }
+      ],
+      "amenities": {
+        "sauna": {
+          "available": true,
+          "source": {
+            "url": "https://www.lohjaspa.fi/kylpyla/altaat-ja-saunat/",
+            "checkedAt": "2026-12-11T23:36:00.000Z"
+          }
+        },
+        "hotTub": {
+          "available": true,
+          "source": {
+            "url": "https://www.lohjaspa.fi/kylpyla/altaat-ja-saunat/",
+            "checkedAt": "2026-12-11T23:36:00.000Z"
+          }
+        },
+        "gym": {
+          "available": true,
+          "source": {
+            "url": "https://www.lohjaspa.fi/en/spa/gym-and-sports-hall/",
+            "checkedAt": "2026-12-12T10:37:06Z"
+          }
+        },
+        "classes": {
+          "available": true,
+          "source": {
+            "url": "https://www.lohjaspa.fi/kylpyla/altaat-ja-saunat/",
+            "checkedAt": "2026-12-30T04:22:31.038Z"
+          },
+          "guidance": "Valitse Hydrohex-virtuaalitreeni ja seuraa allasjumppaa altaan vieressä olevalta näytöltä."
+        },
+        "relaxArea": {
+          "available": true,
+          "source": {
+            "url": "https://api.lipas.fi/v1/sports-places/609461",
+            "checkedAt": "2026-12-12T05:45:00.000Z"
+          }
+        },
+        "cafe": {
+          "available": true,
+          "source": {
+            "url": "https://www.lohjaspa.fi/",
+            "checkedAt": "2026-12-12T10:37:06Z"
+          },
+          "note": "Ravintolapalvelut samassa rakennuksessa."
+        },
+        "accessible": {
+          "available": false,
+          "source": {
+            "url": "https://www.lohjaspa.fi/info/esteettomyys/",
+            "checkedAt": "2026-12-12T12:40:00.000Z"
+          },
+          "note": "Kylpylä ei ole esteetön; ei allashissiä tai pyörätuolia allasalueella."
+        }
+      },
+      "schedules": [],
+      "booking": [],
+      "sources": {
+        "hours": {
+          "url": "https://www.lohjaspa.fi/kylpyla/aukioloajat-hinnat/",
+          "checkedAt": "2026-12-12T05:06:00.000Z"
+        },
+        "facts": {
+          "url": "https://api.lipas.fi/v1/sports-places/609461",
+          "checkedAt": "2026-12-07T17:43:22.149Z"
+        },
+        "visit": {
+          "url": "https://www.lohjaspa.fi/kylpyla/aukioloajat-hinnat/",
+          "checkedAt": "2026-12-30T19:46:05.933Z"
+        }
+      },
+      "visit": {
+        "notes": [
+          "Alle 12-vuotias pääsee kylpylään vain huoltajan seurassa."
+        ],
+        "links": [
+          {
+            "title": "Aukiolo ja sisäänpääsy",
+            "url": "https://www.lohjaspa.fi/"
+          },
+          {
+            "title": "LIPAS · Jyväskylän yliopisto",
+            "url": "https://api.lipas.fi/v1/sports-places/609461"
+          },
+          {
+            "title": "CC BY 4.0",
+            "url": "https://creativecommons.org/licenses/by/4.0/"
+          },
+          {
+            "title": "Käyntitiedot",
+            "url": "https://www.lohjaspa.fi/kylpyla/aukioloajat-hinnat/"
+          }
+        ]
+      },
+      "contact": {
+        "phone": "030 608 4100",
+        "phoneSource": "https://api.lipas.fi/v1/sports-places/609461",
+        "email": "myynti@lohjaspa.fi",
+        "emailSource": "https://api.lipas.fi/v1/sports-places/609461"
+      },
+      "photos": [
+        {
+          "url": "https://www.lohjaspa.fi/wp-content/uploads/sites/2/2025/12/Lohjaspa_katosallas_2016DG-1.webp",
+          "source": "https://www.lohjaspa.fi/",
+          "publisher": "lohjaspa.fi",
+          "caption": "Simbassäng",
+          "cover": true
+        },
+        {
+          "url": "https://www.lohjaspa.fi/wp-content/uploads/sites/2/2025/12/Lohjaspa_kuntoallas_2019JS.webp",
+          "source": "https://www.lohjaspa.fi/kylpyla/",
+          "publisher": "Lohja Spa & Resort",
+          "caption": "Lohja Spa & Resortin kuntoallas, Lohja",
+          "cover": false
+        },
+        {
+          "url": "https://www.lohjaspa.fi/wp-content/uploads/sites/2/2025/12/Lohjaspa_lastenallas_2016DG.webp",
+          "source": "https://www.lohjaspa.fi/kylpyla/",
+          "publisher": "Lohja Spa & Resort",
+          "caption": "Lohja Spa & Resortin lastenallas, Lohja",
+          "cover": false
+        },
+        {
+          "url": "https://www.lohjaspa.fi/wp-content/uploads/sites/2/2025/12/Lohjaspa_suolasauna_2019JS.webp",
+          "source": "https://www.lohjaspa.fi/kylpyla/",
+          "publisher": "Lohja Spa & Resort",
+          "caption": "Lohja Spa & Resortin suolasauna, Lohja",
+          "cover": false
+        },
+        {
+          "url": "https://www.lohjaspa.fi/wp-content/uploads/sites/2/2025/12/Lohjaspa_paakuva2_spa.webp",
+          "source": "https://www.lohjaspa.fi/",
+          "publisher": "Lohja Spa & Resort",
+          "caption": "Lohja Spa & Resortin kylpyläallas, Lohja",
+          "cover": false
+        },
+        {
+          "url": "https://www.lohjaspa.fi/wp-content/uploads/sites/2/2025/12/Lohjaspa_ilmakuva_2025JK.webp",
+          "source": "https://www.lohjaspa.fi/",
+          "publisher": "Lohja Spa & Resort",
+          "caption": "Lohja Spa & Resort ilmasta, Lohja",
+          "cover": false
+        },
+        {
+          "url": "https://www.lohjaspa.fi/wp-content/uploads/sites/2/2025/12/Lohjaspa_Avanti_2021JT.webp",
+          "source": "https://www.lohjaspa.fi/kylpyla/",
+          "publisher": "Lohja Spa & Resort",
+          "caption": "Lohja Spa & Resortin avanto ja laituri talvella, Lohja",
+          "cover": false
+        },
+        {
+          "url": "https://www.lohjaspa.fi/wp-content/uploads/sites/2/2025/12/Lohjaspa_elamyssuihku_2016DG.webp",
+          "source": "https://www.lohjaspa.fi/kylpyla/",
+          "publisher": "Lohja Spa & Resort",
+          "caption": "Lohja Spa & Resortin elämyssuihku, Lohja",
+          "cover": false
+        },
+        {
+          "url": "https://www.lohjaspa.fi/wp-content/uploads/sites/2/2025/12/Lohjaspa_poreallas_2019JS.jpg",
+          "source": "https://www.lohjaspa.fi/",
+          "publisher": "Lohja Spa & Resort",
+          "caption": "Lohja Spa & Resortin poreallas, Lohja",
+          "cover": false
+        },
+        {
+          "url": "https://www.lohjaspa.fi/wp-content/uploads/sites/2/2025/12/Lohjaspa_koivusauna_2024JS.webp",
+          "source": "https://www.lohjaspa.fi/kylpyla/",
+          "publisher": "Lohja Spa & Resort",
+          "caption": "Lohja Spa & Resortin koivusauna, Lohja",
+          "cover": false
+        }
+      ],
+      "admission": [
+        {
+          "title": "Kylpylä, 2 h",
+          "prices": [
+            "Aikuinen 25 €",
+            "Lapsi 4–12 v. 14,50 €",
+            "Perhe (2 aikuista ja 1–2 alle 12-vuotiasta) 58 €",
+            "Eläkeläinen tai opiskelija arkisin ma–pe klo 14–17, 15 €"
+          ],
+          "terms": [
+            "Alle 12-vuotias pääsee kylpylään vain huoltajan kanssa."
+          ],
+          "url": "https://www.lohjaspa.fi/kylpyla/aukioloajat-hinnat/",
+          "checkedAt": "2026-12-30T19:46:05.933Z"
+        }
+      ]
+    }
+  ]
+}

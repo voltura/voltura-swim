@@ -37,3 +37,12 @@ test("Maglegårdsbadet renews member morning swims with the full published schoo
   }
   section.exceptions.push({from:"2027-01-04",to:"2027-01-04",kind:"swim",intervals:[]});assert.equal(r.matches(copy,section),false);
 });
+
+test("the operator's exact expired lane-booking alert is accepted; a changed alert is not",()=>{
+  const alert='<aside role="alert">Læs her om evt. daglige driftsstop på diverse bassiner/faciliteterDen 28., 29. og 30. december er 25m bassinet optaget mellem kl. 8:00-9:00.</aside>';
+  const add=html=>html.replace("</body>",alert+"</body>");
+  const live=add(pool),holiday=add(closure);
+  assert.notEqual(live,pool);
+  assert.deepEqual(parseMaglegaardSchoolHours(live,source,f.id,holiday),parseMaglegaardSchoolHours(pool,source,f.id,closure));
+  assert.throws(()=>parseMaglegaardSchoolHours(live.replace("30. december","31. december"),source,f.id,holiday),/needs review/u);
+});

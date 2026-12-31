@@ -1,0 +1,171 @@
+{
+  "id": "fi-lonnan-sauna",
+  "name": "Lonnan sauna",
+  "municipality": "Helsinki",
+  "municipalityCode": "091",
+  "operator": "",
+  "directory": "https://www.lonna.fi/saaren-palvelut/sauna/",
+  "sections": [
+    {
+      "id": "fi-lonnan-sauna",
+      "name": "Lonnan sauna",
+      "website": "https://www.lonna.fi/saaren-palvelut/sauna/",
+      "environment": "indoor",
+      "address": "Lonnan saari, Helsinki",
+      "reservationOnly": true,
+      "hours": [],
+      "holidays": [],
+      "exceptions": [],
+      "notices": [],
+      "pools": [],
+      "amenities": {
+        "sauna": {
+          "available": true,
+          "source": {
+            "url": "https://www.lonna.fi/saaren-palvelut/sauna/",
+            "checkedAt": "2026-12-07T17:43:22.149Z"
+          }
+        },
+        "hotTub": {
+          "available": null
+        },
+        "gym": {
+          "available": null
+        },
+        "classes": {
+          "available": null
+        },
+        "cafe": {
+          "available": true,
+          "source": {
+            "url": "https://www.lonna.fi/saaren-palvelut/sauna/",
+            "checkedAt": "2026-12-12T21:05:00.000Z"
+          }
+        },
+        "relaxArea": {
+          "available": true,
+          "source": {
+            "url": "https://www.lonna.fi/saaren-palvelut/sauna/",
+            "checkedAt": "2026-12-12T21:05:00.000Z"
+          }
+        },
+        "accessible": {
+          "available": false,
+          "source": {
+            "url": "https://www.lonna.fi/onko-lonnassa-esteettomat-kulkuyhteydet/",
+            "checkedAt": "2026-12-12T23:53:06.367Z"
+          },
+          "note": "Peseytymistilaan pääsee esteettömästi, mutta parvisaunan lauteille on yhdeksän porrasta; yläkerran sauna ei ole pyörätuolilla saavutettava. Ravintolarakennuksessa esteetön wc."
+        }
+      },
+      "schedules": [],
+      "booking": [
+        {
+          "title": "Varaa saunavuoro",
+          "url": "https://www.lonna.fi/saaren-palvelut/sauna/"
+        }
+      ],
+      "sources": {
+        "hours": {
+          "url": "https://www.lonna.fi/saaren-palvelut/sauna/",
+          "checkedAt": ""
+        },
+        "facts": {
+          "url": "https://www.lonna.fi/saaren-palvelut/sauna/",
+          "checkedAt": "2026-12-07T17:43:22.149Z"
+        }
+      },
+      "visit": {
+        "notes": [
+          "Kausikohde. Yleinen saunavuoro varataan etukäteen."
+        ],
+        "links": [
+          {
+            "title": "Saunavuorot ja sisäänpääsy",
+            "url": "https://www.lonna.fi/saaren-palvelut/sauna/"
+          }
+        ]
+      },
+      "photos": [
+        {
+          "url": "https://www.lonna.fi/wp-content/uploads/2019/03/Lonna_sauna.jpg",
+          "source": "https://www.lonna.fi/saaren-palvelut/sauna/",
+          "publisher": "lonna.fi",
+          "caption": "Exteriör",
+          "cover": true
+        },
+        {
+          "url": "https://www.lonna.fi/wp-content/uploads/2019/03/Lonna_sauna_1.jpg",
+          "source": "https://www.lonna.fi/saaren-palvelut/sauna/",
+          "publisher": "Lonna",
+          "caption": "Exteriör",
+          "cover": false
+        },
+        {
+          "url": "https://www.lonna.fi/wp-content/uploads/2019/03/Lonna_sauna_3.jpg",
+          "source": "https://www.lonna.fi/saaren-palvelut/sauna/",
+          "publisher": "Lonna",
+          "caption": "Bastu",
+          "cover": false
+        },
+        {
+          "url": "https://www.lonna.fi/wp-content/uploads/2019/03/Lonna_sauna_6.jpg",
+          "source": "https://www.lonna.fi/saaren-palvelut/sauna/",
+          "publisher": "Lonna",
+          "caption": "Bastu",
+          "cover": false
+        },
+        {
+          "url": "https://www.lonna.fi/wp-content/uploads/2019/03/Lonna_sauna_4.jpg",
+          "source": "https://www.lonna.fi/saaren-palvelut/sauna/",
+          "publisher": "Lonna",
+          "caption": "Havsutsikt",
+          "cover": false
+        },
+        {
+          "url": "https://www.lonna.fi/wp-content/uploads/2019/03/Lonna_sauna_7.jpg",
+          "source": "https://www.lonna.fi/saaren-palvelut/sauna/",
+          "publisher": "Lonna",
+          "caption": "Reception",
+          "cover": false
+        },
+        {
+          "url": "https://www.lonna.fi/wp-content/uploads/2019/03/Lonna_sauna_2.jpg",
+          "source": "https://www.lonna.fi/saaren-palvelut/sauna/",
+          "publisher": "Lonna",
+          "caption": "Duschar",
+          "cover": false
+        },
+        {
+          "url": "https://www.lonna.fi/wp-content/uploads/2019/03/Lonna_sauna_10.jpg",
+          "source": "https://www.lonna.fi/mika-lonna/galleria/",
+          "publisher": "Lonna",
+          "caption": "Lonnan saunan pesutila, Helsinki",
+          "cover": false
+        },
+        {
+          "url": "https://www.lonna.fi/wp-content/uploads/2019/03/Lonna_sauna_11.jpg",
+          "source": "https://www.lonna.fi/mika-lonna/galleria/",
+          "publisher": "Lonna",
+          "caption": "Lonnan saunan lauteet ja ikkuna, Helsinki",
+          "cover": false
+        }
+      ],
+      "admission": [
+        {
+          "url": "https://www.lonna.fi/saaren-palvelut/sauna/",
+          "checkedAt": "2026-12-12T04:02:00.000Z",
+          "title": "Saunavuoro",
+          "prices": [
+            "Saunavuoro 23 €/vieras",
+            "Alle 12-vuotiaat veloituksetta"
+          ],
+          "terms": [
+            "Vuoron pituus 2 h; hintaan sisältyvät pesuaineet ja laudeliina.",
+            "Ennakkovaraus suositeltava; pyyhevuokra 9 €."
+          ]
+        }
+      ]
+    }
+  ]
+}

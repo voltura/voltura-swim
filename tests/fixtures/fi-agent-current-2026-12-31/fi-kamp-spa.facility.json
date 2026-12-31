@@ -1,0 +1,344 @@
+{
+  "id": "fi-kamp-spa",
+  "name": "Kämp Spa",
+  "municipality": "Helsinki",
+  "municipalityCode": "091",
+  "operator": "Kämp Spa",
+  "directory": "https://www.hotelkamp.com/en/new-kamp-spa",
+  "sections": [
+    {
+      "id": "fi-kamp-spa",
+      "name": "Kämp Spa",
+      "website": "https://kampspa.com/opening-hours",
+      "environment": "indoor",
+      "address": "Pohjoisesplanadi 29, 00100 Helsinki",
+      "spaName": "Kämp Spa",
+      "spaSource": "https://www.hotelkamp.com/en/new-kamp-spa",
+      "reservationOnly": true,
+      "hours": [
+        {
+          "kind": "swim",
+          "label": "Kämp Spa (hoito/paketti/jäsenyys)",
+          "week": [
+            [
+              {
+                "start": 480,
+                "end": 1260
+              }
+            ],
+            [
+              {
+                "start": 480,
+                "end": 1260
+              }
+            ],
+            [
+              {
+                "start": 480,
+                "end": 1260
+              }
+            ],
+            [
+              {
+                "start": 480,
+                "end": 1260
+              }
+            ],
+            [
+              {
+                "start": 480,
+                "end": 1260
+              }
+            ],
+            [
+              {
+                "start": 540,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 540,
+                "end": 1080
+              }
+            ]
+          ],
+          "validFrom": "2026-12-12",
+          "validTo": "2027-01-31",
+          "notes": [
+            "Sisäänpääsy hoidon, kylpyläpaketin, Premium Deluxe/Executive-huoneen tai jäsenyyden yhteydessä; ei erillistä walk-in-lippua. Ikäraja 16 vuotta.",
+            "Allas- ja sauna-alueelta poistuttava 15 min ennen sulkemista; käyntiaika 2 h. Spa Loungen viimeiset tilaukset 1,5 h ennen sulkemista.",
+            "Erityisaukiolo 24.–26.12., 31.12.2026, 1.1. ja 6.1.2027 klo 9–18; 23.12. normaali ke 8–21."
+          ],
+          "source": {
+            "url": "https://kampspa.com/opening-hours",
+            "checkedAt": "2026-12-12T20:50:00.000Z"
+          }
+        }
+      ],
+      "holidays": [],
+      "exceptions": [
+        {
+          "from": "2026-12-24",
+          "to": "2026-12-24",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 540,
+              "end": 1080
+            }
+          ]
+        },
+        {
+          "from": "2026-12-25",
+          "to": "2026-12-25",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 540,
+              "end": 1080
+            }
+          ]
+        },
+        {
+          "from": "2026-12-26",
+          "to": "2026-12-26",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 540,
+              "end": 1080
+            }
+          ]
+        },
+        {
+          "from": "2026-12-31",
+          "to": "2026-12-31",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 540,
+              "end": 1080
+            }
+          ]
+        },
+        {
+          "from": "2027-01-01",
+          "to": "2027-01-01",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 540,
+              "end": 1080
+            }
+          ]
+        },
+        {
+          "from": "2027-01-06",
+          "to": "2027-01-06",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 540,
+              "end": 1080
+            }
+          ]
+        }
+      ],
+      "notices": [],
+      "pools": [
+        {
+          "name": "Virkistysallas",
+          "kind": "leisure",
+          "length": 10
+        }
+      ],
+      "amenities": {
+        "sauna": {
+          "available": true,
+          "source": {
+            "url": "https://www.hotelkamp.com/en/new-kamp-spa",
+            "checkedAt": "2026-12-07T17:43:22.149Z"
+          }
+        },
+        "hotTub": {
+          "available": null
+        },
+        "gym": {
+          "available": true,
+          "source": {
+            "url": "https://kampspa.com/about",
+            "checkedAt": "2026-12-12T20:50:00.000Z"
+          }
+        },
+        "classes": {
+          "available": true,
+          "source": {
+            "url": "https://kampspa.com/event/touch-of-kaemp-wellness-sunday",
+            "checkedAt": "2026-12-13T00:33:00.000Z"
+          },
+          "note": "Ohjattu 50 minuutin Body & Mind Reset -pienryhmätunti (joogasta inspiroitunut, fysioterapeutin ohjaama) Wellness Sunday -tapahtumissa, esim. 13.12.2026 ja 17.1.2027, hinta sisältää kylpyläpääsyn. Ei säännöllinen viikkotunti; ryhmäpaketit tilauksesta erikseen."
+        },
+        "cafe": {
+          "available": true,
+          "source": {
+            "url": "https://kampspa.com/food-drink",
+            "checkedAt": "2026-12-12T20:50:00.000Z"
+          }
+        },
+        "accessible": {
+          "available": true,
+          "source": {
+            "url": "https://kampspa.com/faq",
+            "checkedAt": "2026-12-12T20:50:00.000Z"
+          },
+          "note": "Pyörätuolilla saavutettava, mutta altaissa ja saunoissa ei ole luiskia."
+        },
+        "relaxArea": {
+          "available": true,
+          "source": {
+            "url": "https://kampspa.com/about",
+            "checkedAt": "2026-12-12T20:50:00.000Z"
+          },
+          "note": "Silent lounge ja rentoutumisalueet, lämmitetyt lepotuolit."
+        },
+        "babysim": {
+          "available": false,
+          "source": {
+            "url": "https://kampspa.com/opening-hours",
+            "checkedAt": "2026-12-13T01:17:00.000Z"
+          },
+          "note": "Kämp Spa on K-16 kaikkina aukioloaikoina (FAQ + spa etiquette vahvistavat), vauvauintia ei järjestetä."
+        },
+        "divingTower": {
+          "available": false,
+          "source": {
+            "url": "https://kampspa.com/spa-etiquette",
+            "checkedAt": "2026-12-13T01:17:00.000Z"
+          },
+          "note": "Hyppytornia ei ole; suuren altaan syvyys 1,2 m ja sukeltaminen/hyppääminen altaassa on kielletty."
+        }
+      },
+      "schedules": [],
+      "booking": [
+        {
+          "title": "Varaa saunavuoro",
+          "url": "https://www.hotelkamp.com/en/new-kamp-spa"
+        }
+      ],
+      "sources": {
+        "hours": {
+          "url": "https://kampspa.com/opening-hours",
+          "checkedAt": "2026-12-12T20:50:00.000Z"
+        },
+        "facts": {
+          "url": "https://www.hotelkamp.com/en/new-kamp-spa",
+          "checkedAt": "2026-12-07T17:43:22.149Z"
+        },
+        "poolMeasurements": {
+          "checkedAt": "2026-12-12T09:54:00.000Z",
+          "url": "https://kampspa.com/faq"
+        },
+        "contact": {
+          "url": "https://kampspa.com/opening-hours",
+          "checkedAt": "2026-12-30T04:23:03.321Z"
+        }
+      },
+      "visit": {
+        "notes": [
+          "Päiväkäynti varataan hoidon tai valitun kylpyläpaketin yhteydessä. Ikäraja 16 vuotta."
+        ],
+        "links": [
+          {
+            "title": "Saunavuorot ja sisäänpääsy",
+            "url": "https://www.hotelkamp.com/en/new-kamp-spa"
+          }
+        ]
+      },
+      "photos": [
+        {
+          "url": "https://static.thatsup.website/662/99146/responsive-images/ka%CC%88mp_spa-18___media_library_original_2000_2667.jpg?v=1788855220",
+          "source": "https://hotelkamp.com/kamp-spa",
+          "publisher": "hotelkamp.com",
+          "caption": "Bastu",
+          "cover": false
+        },
+        {
+          "url": "https://static.thatsup.website/654/97293/responsive-images/HOTEL-KA%CC%88MP_small-web-19___media_library_original_1433_1075.jpg?v=1787217906",
+          "source": "https://kampspa.com/",
+          "publisher": "Hotel Kämp",
+          "caption": "Relaxavdelning",
+          "cover": false
+        },
+        {
+          "url": "https://static.thatsup.website/654/98114/responsive-images/Ka%CC%88mp_Spa_Aug_26-45___media_library_original_1486_1981.jpg?v=1787760115",
+          "source": "https://kampspa.com/",
+          "publisher": "Hotel Kämp",
+          "caption": "Simbassäng",
+          "cover": false
+        },
+        {
+          "url": "https://static.thatsup.website/211/100380/responsive-images/Ka%CC%88mp-Spa-Pool_2___media_library_original_1673_1255.jpg?v=1789972594",
+          "source": "https://nordichotels.com/news-item/the-new-kamp-spa-is-now-open",
+          "publisher": "Hotel Kämp",
+          "caption": "Simbassäng",
+          "cover": false
+        },
+        {
+          "url": "https://static.thatsup.website/662/99194/responsive-images/kamp_spa_treatment-room___media_library_original_2048_1536.jpg?v=1788857843",
+          "source": "https://hotelkamp.com/kamp-spa",
+          "publisher": "Hotel Kämp",
+          "caption": "Behandlingsrum",
+          "cover": false
+        },
+        {
+          "url": "https://static.thatsup.website/211/100380/responsive-images/Ka%CC%88mp-Spa-Pool_2___media_library_original_2000_1500.jpg?v=1789972594",
+          "source": "https://nordichotels.com/news-item/the-new-kamp-spa-is-now-open",
+          "publisher": "Hotel Kämp",
+          "caption": "Kämp Span allas, Helsinki",
+          "cover": true
+        },
+        {
+          "url": "https://static.thatsup.website/654/97293/responsive-images/HOTEL-KA%CC%88MP_small-web-19___media_library_original_2048_1536.jpg?v=1787217906",
+          "source": "https://kampspa.com/",
+          "publisher": "Hotel Kämp",
+          "caption": "Kämp Span lepotuolit altaan vieressä, Helsinki",
+          "cover": false
+        },
+        {
+          "url": "https://static.thatsup.website/211/@uploads/kamp_spa-lounge-area_pool-1-sujc.jpg",
+          "source": "https://nordichotels.com/news-item/the-new-kamp-spa-is-now-open",
+          "publisher": "Hotel Kämp",
+          "caption": "Kämp Span lepotuolit ja suihku, Helsinki",
+          "cover": false
+        },
+        {
+          "url": "https://static.thatsup.website/654/97421/HOTEL-KA%CC%88MP_small-web-7.jpg?v=1787234528",
+          "source": "https://kampspa.com/",
+          "publisher": "Hotel Kämp",
+          "caption": "Kämp Span lepoalue, Helsinki",
+          "cover": false
+        }
+      ],
+      "admission": [
+        {
+          "title": "Kämp Spa – Longevity Boost",
+          "prices": [
+            "Longevity Boost 98 € (ma–su)"
+          ],
+          "terms": [
+            "Kahden tunnin paketti sisältää kylmähoidon, kylpylän käytön ja smoothien.",
+            "Ikäraja 16 vuotta."
+          ],
+          "url": "https://kampspa.com/package/longevity-boost",
+          "checkedAt": "2026-12-31T01:16:55.526Z"
+        }
+      ],
+      "contact": {
+        "source": "https://kampspa.com/opening-hours",
+        "email": "info@kampspa.fi",
+        "emailSource": "https://kampspa.com/opening-hours"
+      }
+    }
+  ]
+}

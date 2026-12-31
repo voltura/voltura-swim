@@ -1,0 +1,281 @@
+{
+  "id": "fi-koli-relax-spa",
+  "name": "Koli Relax Spa",
+  "municipality": "Lieksa",
+  "municipalityCode": "422",
+  "operator": "",
+  "directory": "https://api.lipas.fi/v1/sports-place-types/3130",
+  "sections": [
+    {
+      "id": "fi-koli-relax-spa",
+      "name": "Koli Relax Spa",
+      "website": "https://kolirelaxspa.fi/aukiolo-ja-hinnat",
+      "environment": "indoor",
+      "address": "Ylä-Kolintie 39, 83960 Lieksa",
+      "location": [
+        63.09670904334516,
+        29.805202255244133
+      ],
+      "spaSource": "https://kolirelaxspa.fi/aukiolo-ja-hinnat",
+      "spaName": "Koli Relax Spa",
+      "hours": [
+        {
+          "kind": "swim",
+          "label": "Kylpylä",
+          "week": [
+            [
+              {
+                "start": 600,
+                "end": 1320
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 1320
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 1320
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 1320
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 1440
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 1080
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 1320
+              }
+            ]
+          ],
+          "notes": [
+            "Oleskeluaika 2 tuntia. Klo 18 alkaen ikäraja 18 vuotta; alle 15-vuotiaat vain aikuisen seurassa.",
+            "La klo 18–24 ensisijaisesti hotellivieraiden käytössä; yleisöaika päättyy klo 18.",
+            "Jouluaaton ja joulupäivien aukioloa ei ole julkaistu; vahvistamatta."
+          ],
+          "source": {
+            "url": "https://kolirelaxspa.fi/aukiolo-ja-hinnat",
+            "checkedAt": "2026-12-11T23:36:00.000Z"
+          }
+        }
+      ],
+      "holidays": [],
+      "exceptions": [
+        {
+          "from": "2026-12-24",
+          "to": "2026-12-24",
+          "kind": "swim",
+          "unconfirmed": true
+        },
+        {
+          "from": "2026-12-25",
+          "to": "2026-12-25",
+          "kind": "swim",
+          "unconfirmed": true
+        },
+        {
+          "from": "2026-12-26",
+          "to": "2026-12-26",
+          "kind": "swim",
+          "unconfirmed": true
+        },
+        {
+          "from": "2026-12-27",
+          "to": "2027-01-02",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 600,
+              "end": 1440
+            }
+          ]
+        },
+        {
+          "from": "2027-05-10",
+          "to": "2027-05-20",
+          "kind": "swim",
+          "intervals": []
+        },
+        {
+          "from": "2027-05-21",
+          "to": "2027-05-21",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 960,
+              "end": 1440
+            }
+          ]
+        },
+        {
+          "from": "2027-11-01",
+          "to": "2027-11-04",
+          "kind": "swim",
+          "intervals": []
+        },
+        {
+          "from": "2027-11-05",
+          "to": "2027-11-05",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 960,
+              "end": 1440
+            }
+          ]
+        },
+        {
+          "from": "2026-12-23",
+          "to": "2026-12-23",
+          "kind": "swim",
+          "unconfirmed": true
+        },
+        {
+          "from": "2027-01-06",
+          "to": "2027-01-06",
+          "kind": "swim",
+          "unconfirmed": true
+        }
+      ],
+      "notices": [],
+      "pools": [],
+      "amenities": {
+        "sauna": {
+          "available": true,
+          "source": {
+            "url": "https://kolirelaxspa.fi/aukiolo-ja-hinnat",
+            "checkedAt": "2026-12-11T23:36:00.000Z"
+          }
+        },
+        "hotTub": {
+          "available": true,
+          "source": {
+            "url": "https://kolirelaxspa.fi/aukiolo-ja-hinnat",
+            "checkedAt": "2026-12-11T23:36:00.000Z"
+          }
+        },
+        "gym": {
+          "available": null
+        },
+        "classes": {
+          "available": null
+        },
+        "accessible": {
+          "available": false,
+          "source": {
+            "url": "https://kolirelaxspa.fi/aukiolo-ja-hinnat",
+            "checkedAt": "2026-12-11T23:36:00.000Z"
+          }
+        },
+        "relaxArea": {
+          "available": true,
+          "source": {
+            "url": "https://kolirelaxspa.fi/aukiolo-ja-hinnat",
+            "checkedAt": "2026-12-11T23:36:00.000Z"
+          }
+        },
+        "cafe": {
+          "available": true,
+          "source": {
+            "url": "https://www.sokoshotels.fi/hotellit/lieksa/break-sokos-hotel-koli/nahtavyydet-ja-tekemista",
+            "checkedAt": "2026-12-12T07:25:00.000Z"
+          },
+          "note": "Hotellin Café Latva samassa rakennuksessa."
+        },
+        "divingTower": {
+          "available": false,
+          "source": {
+            "url": "https://www.sokoshotels.fi/hotellit/lieksa/break-sokos-hotel-koli/kylpyla",
+            "checkedAt": "2026-12-12T10:45:17Z"
+          }
+        }
+      },
+      "schedules": [],
+      "booking": [],
+      "sources": {
+        "hours": {
+          "url": "https://kolirelaxspa.fi/aukiolo-ja-hinnat",
+          "checkedAt": "2026-12-11T23:36:00.000Z"
+        },
+        "facts": {
+          "url": "https://api.lipas.fi/v1/sports-places/609429",
+          "checkedAt": "2026-12-07T17:43:22.149Z"
+        },
+        "visit": {
+          "url": "https://kolirelaxspa.fi/aukiolo-ja-hinnat",
+          "checkedAt": "2026-12-30T04:25:55.292Z"
+        }
+      },
+      "visit": {
+        "notes": [
+          "Kylpyläkäynti kestää kaksi tuntia. Alle 15-vuotiaat tarvitsevat aikuisen seurakseen. Kello 18 alkaen ikäraja on 18 vuotta."
+        ],
+        "links": [
+          {
+            "title": "Aukiolo ja sisäänpääsy",
+            "url": "https://kolirelaxspa.fi/aukiolo-ja-hinnat"
+          },
+          {
+            "title": "LIPAS · Jyväskylän yliopisto",
+            "url": "https://api.lipas.fi/v1/sports-places/609429"
+          },
+          {
+            "title": "CC BY 4.0",
+            "url": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      },
+      "contact": {
+        "phone": "020 1234 662",
+        "phoneSource": "https://api.lipas.fi/v1/sports-places/609429",
+        "email": "koli.reception@sok.fi",
+        "emailSource": "https://www.sokoshotels.fi/en/hotel-contact-information"
+      },
+      "photos": [
+        {
+          "url": "https://kolirelaxspa.fi/site/assets/files/1103/kolir-yhteys-min.1920x1080.jpg",
+          "source": "https://kolirelaxspa.fi/aukiolo-ja-hinnat",
+          "publisher": "kolirelaxspa.fi",
+          "caption": "Bubbelbad",
+          "cover": true
+        }
+      ],
+      "admission": [
+        {
+          "title": "Kertakäynti (2 h)",
+          "prices": [
+            "Kylpylälippu 40 €/hlö (S-Etukortilla 37 €)",
+            "Perhelippu 82 € (S-Etukortilla 76 €), klo 10–18",
+            "Lapsi 4–12 v 16 €"
+          ],
+          "terms": [
+            "Käyntiä ei voi varata etukäteen; paikat täytetään saapumisjärjestyksessä.",
+            "Perhelippu on kahdelle aikuiselle ja kahdelle 4–12-vuotiaalle lapselle tai yhdelle aikuiselle ja kolmelle lapselle.",
+            "Alle 15-vuotiaat vain aikuisen seurassa. Klo 18 alkaen ikäraja on 18 vuotta.",
+            "Lauantaisin klo 18–24 kylpylä on ensisijaisesti hotellivieraiden käytössä."
+          ],
+          "url": "https://kolirelaxspa.fi/aukiolo-ja-hinnat",
+          "checkedAt": "2026-12-31T03:16:32.438Z"
+        }
+      ]
+    }
+  ]
+}

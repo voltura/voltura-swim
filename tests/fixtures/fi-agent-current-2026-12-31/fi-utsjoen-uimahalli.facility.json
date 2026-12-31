@@ -1,0 +1,272 @@
+{
+  "id": "fi-utsjoen-uimahalli",
+  "name": "Utsjoen uimahalli",
+  "municipality": "Utsjoki",
+  "municipalityCode": "890",
+  "operator": "Utsjoki",
+  "directory": "https://api.lipas.fi/v1/sports-place-types/3110",
+  "sections": [
+    {
+      "id": "fi-utsjoen-uimahalli",
+      "name": "Utsjoen uimahalli",
+      "website": "https://www.utsjoki.fi/vapaa-aika-ja-hyvinvointi/liikuntapaikat/uimahalli/",
+      "environment": "indoor",
+      "address": "Utsjoentie 48, 99980 Utsjoki",
+      "location": [
+        69.8950790667556,
+        27.0127878876093
+      ],
+      "hours": [
+        {
+          "kind": "swim",
+          "label": "Yleisöuinti",
+          "source": {
+            "url": "https://www.utsjoki.fi/vapaa-aika-ja-hyvinvointi/liikuntapaikat/uimahalli/",
+            "checkedAt": "2026-12-14T17:16:18.882Z"
+          },
+          "validFrom": "2026-12-11",
+          "validTo": "2027-03-29",
+          "week": [
+            [
+              {
+                "start": 900,
+                "end": 1200
+              }
+            ],
+            [],
+            [
+              {
+                "start": 840,
+                "end": 1080
+              }
+            ],
+            [
+              {
+                "start": 960,
+                "end": 1140
+              }
+            ],
+            [],
+            [],
+            []
+          ],
+          "notes": []
+        },
+        {
+          "kind": "entry",
+          "label": "Lipunmyynti",
+          "source": {
+            "url": "https://www.utsjoki.fi/vapaa-aika-ja-hyvinvointi/liikuntapaikat/uimahalli/",
+            "checkedAt": "2026-12-14T17:16:18.882Z"
+          },
+          "validFrom": "2026-12-11",
+          "validTo": "2027-03-29",
+          "week": [
+            [
+              {
+                "start": 900,
+                "end": 1170
+              }
+            ],
+            [],
+            [
+              {
+                "start": 840,
+                "end": 1050
+              }
+            ],
+            [
+              {
+                "start": 960,
+                "end": 1110
+              }
+            ],
+            [],
+            [],
+            []
+          ],
+          "notes": []
+        }
+      ],
+      "holidays": [],
+      "exceptions": [
+        {
+          "from": "2026-12-12",
+          "to": "2026-12-12",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 840,
+              "end": 1080
+            }
+          ]
+        },
+        {
+          "from": "2026-12-12",
+          "to": "2026-12-12",
+          "kind": "entry",
+          "intervals": [
+            {
+              "start": 840,
+              "end": 1050
+            }
+          ]
+        },
+        {
+          "from": "2026-12-21",
+          "to": "2027-01-03",
+          "kind": "swim",
+          "intervals": []
+        },
+        {
+          "from": "2026-12-21",
+          "to": "2027-01-03",
+          "kind": "entry",
+          "intervals": []
+        },
+        {
+          "from": "2027-01-06",
+          "to": "2027-01-06",
+          "kind": "swim",
+          "intervals": []
+        },
+        {
+          "from": "2027-01-06",
+          "to": "2027-01-06",
+          "kind": "entry",
+          "intervals": []
+        },
+        {
+          "from": "2027-03-17",
+          "to": "2027-03-17",
+          "kind": "swim",
+          "intervals": []
+        },
+        {
+          "from": "2027-03-17",
+          "to": "2027-03-17",
+          "kind": "entry",
+          "intervals": []
+        },
+        {
+          "from": "2027-03-26",
+          "to": "2027-03-29",
+          "kind": "swim",
+          "intervals": []
+        },
+        {
+          "from": "2027-03-26",
+          "to": "2027-03-29",
+          "kind": "entry",
+          "intervals": []
+        }
+      ],
+      "notices": [],
+      "pools": [
+        {
+          "name": "Pääallas",
+          "length": 16.7,
+          "temperature": 23,
+          "temperatureSource": {
+            "url": "https://api.lipas.fi/v1/sports-places/506007",
+            "checkedAt": "2026-12-07T17:43:22.149Z"
+          }
+        }
+      ],
+      "amenities": {
+        "sauna": {
+          "available": true,
+          "source": {
+            "url": "https://www.utsjoki.fi/vapaa-aika-ja-hyvinvointi/liikuntapaikat/uimahalli/",
+            "checkedAt": "2026-12-12T06:27:00.000Z"
+          }
+        },
+        "hotTub": {
+          "available": null
+        },
+        "gym": {
+          "available": null
+        },
+        "classes": {
+          "available": true,
+          "source": {
+            "url": "https://www.utsjoki.fi/vapaa-aika-ja-hyvinvointi/liikuntapaikat/uimahalli/",
+            "checkedAt": "2026-12-30T04:25:58.784Z"
+          },
+          "guidance": "Altaalla voit valita mieleisesi harjoituksen virtuaalivesijumppa-TV:n ohjelmista."
+        }
+      },
+      "schedules": [],
+      "booking": [],
+      "sources": {
+        "hours": {
+          "url": "https://www.utsjoki.fi/vapaa-aika-ja-hyvinvointi/liikuntapaikat/uimahalli/",
+          "checkedAt": "2026-12-14T17:16:18.882Z"
+        },
+        "facts": {
+          "url": "https://api.lipas.fi/v1/sports-places/506007",
+          "checkedAt": "2026-12-07T17:43:22.149Z"
+        },
+        "contact": {
+          "url": "https://www.utsjoki.fi/vapaa-aika-ja-hyvinvointi/liikuntapaikat/uimahalli/",
+          "checkedAt": "2026-12-30T04:25:58.784Z"
+        },
+        "visit": {
+          "url": "https://www.utsjoki.fi/vapaa-aika-ja-hyvinvointi/liikuntapaikat/uimahalli/",
+          "checkedAt": "2026-12-30T04:25:58.784Z"
+        }
+      },
+      "visit": {
+        "notes": [
+          "Kassa suljetaan puoli tuntia ennen hallin sulkemista."
+        ],
+        "links": [
+          {
+            "title": "Aukiolo ja sisäänpääsy",
+            "url": "https://www.utsjoki.fi/vapaa-aika-ja-hyvinvointi/liikuntapaikat/uimahalli/"
+          },
+          {
+            "title": "LIPAS · Jyväskylän yliopisto",
+            "url": "https://api.lipas.fi/v1/sports-places/506007"
+          },
+          {
+            "title": "CC BY 4.0",
+            "url": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      },
+      "contact": {
+        "source": "https://www.utsjoki.fi/vapaa-aika-ja-hyvinvointi/liikuntapaikat/uimahalli/",
+        "phone": "040 1810 262",
+        "phoneSource": "https://api.lipas.fi/v1/sports-places/506007",
+        "email": "uimahalli@utsjoki.fi",
+        "emailSource": "https://www.utsjoki.fi/vapaa-aika-ja-hyvinvointi/liikuntapaikat/uimahalli/"
+      },
+      "photos": [
+        {
+          "url": "https://www.utsjoki.fi/wp-content/uploads/2023/02/utsjokiuimahalli1920x350acfcropped-3-1920x350.jpg",
+          "source": "https://www.utsjoki.fi/vapaa-aika-ja-hyvinvointi/liikuntapaikat/uimahalli/",
+          "publisher": "Utsjoki",
+          "caption": "Simbassäng",
+          "cover": true
+        }
+      ],
+      "admission": [
+        {
+          "url": "https://www.utsjoki.fi/vapaa-aika-ja-hyvinvointi/liikuntapaikat/uimahalli/",
+          "checkedAt": "2026-12-12T03:42:00.000Z",
+          "title": "Uinnin kertaliput",
+          "prices": [
+            "Aikuiset 5 €",
+            "Eläkeläiset ja opiskelijat 4 €",
+            "Koululaiset 2,50 €"
+          ],
+          "terms": [
+            "Lapset 0–6 vuotta maksutta.",
+            "Sarjalippujen ajantasaiset hinnat kassalta."
+          ]
+        }
+      ]
+    }
+  ]
+}

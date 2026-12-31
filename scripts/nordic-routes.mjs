@@ -56,6 +56,8 @@ import { finnishPools } from "./finnish-pool-hours-registry.mjs";
 import { finnishYearEndRoute } from "./finnish-year-end-hours.mjs";
 import { publicJanuaryRoute } from "./fi-public-additions.mjs";
 import { vesihiisiRoute } from "./rovaniemi-vesihiisi-pool-hours.mjs";
+import { p1YearEndRoute } from "./fi-p1-yearend-renewals.mjs";
+import { p1JanuaryMunicipalRoute } from "./fi-p1-municipal-january.mjs";
 import { finnishSaunaRoute } from "./fi-winter-sauna-renewals.mjs";
 import { savoyId, savoyPoolUrl, savoyStatusUrl } from "./aland-savoy-status.mjs";
 
@@ -113,12 +115,13 @@ export function nordicRoute(market, facility, now, frederiksbergInScope) {
     ? danishJanuaryRoute(facility, now) ?? danishCurrentWinterRoute(facility, now) ?? maglegaardSchoolRoute(facility, now) ?? slagelseHolidayRoute(facility, now) ?? boseiPublicHoursRoute(facility, now) ?? videbaekClosureRoute(facility, now) ?? odsherredYearEndRoute(facility, now) ?? danishDetailedRoute(facility, now) ?? brammingRoute(facility, now) ?? tommerupRoute(facility, now) ?? vordingborgRoute(facility, now) ?? moenaRoute(facility, now) ?? munkeboHolidayRoute(facility, now) ?? billundRoute(facility, now) ?? kildeskovRoute(jetsmarkRoute(danishPools.find(entry => entry.id === facility.id), now), now)
     : undefined;
   if (danish?.matches && !danish.matches(facility, section)) return { filtersOnly: true };
-  const finnishPool = market === "fi" ? finnishPools.find(entry => entry.id === facility.id) : undefined;
+  const finnishPool = market === "fi" ? finnishPools.find(entry => entry.id === facility.id &&
+    (!entry.reviewedFrom || new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Helsinki" }).format(now) >= entry.reviewedFrom)) : undefined;
   const localEdition = publicJanuaryRoute(vesihiisiRoute(finnishPool, now), now);
   const finnish = localEdition
-    ? finnishSaunaRoute(finnishYearEndRoute(localEdition, now), now)
+    ? p1JanuaryMunicipalRoute(p1YearEndRoute(finnishSaunaRoute(finnishYearEndRoute(localEdition, now), now), now), now)
     : undefined;
-  if (finnish?.matches && !finnish.matches(facility,section)) return;
+  if (finnish?.matches && !finnish.matches(facility,section)) return finnish.reviewedFrom ? { filtersOnly: true } : undefined;
   if (finnish?.destination && !finnish.destination(facility, section) ||
       danish && facility.id === aarsId && !isAarsSuccessor(facility)) return { filtersOnly: true };
   const fauskebadet = isFauskebadet(market, facility, section);

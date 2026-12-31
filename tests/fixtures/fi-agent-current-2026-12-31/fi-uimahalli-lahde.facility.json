@@ -1,0 +1,674 @@
+{
+  "id": "fi-uimahalli-lahde",
+  "name": "Uimahalli Lähde",
+  "municipality": "Oulainen",
+  "municipalityCode": "563",
+  "operator": "Oulainen",
+  "directory": "https://api.lipas.fi/v1/sports-place-types/3110",
+  "sections": [
+    {
+      "id": "fi-uimahalli-lahde",
+      "name": "Uimahalli Lähde",
+      "website": "https://www.oulainen.fi/uimahalli-lahde",
+      "environment": "indoor",
+      "address": "Uimarinkatu 2, 86300 Oulainen",
+      "location": [
+        64.26897469161976,
+        24.842929262418853
+      ],
+      "hours": [
+        {
+          "label": "Yleisöuinti",
+          "kind": "swim",
+          "week": [
+            [
+              {
+                "start": 840,
+                "end": 1230
+              }
+            ],
+            [
+              {
+                "start": 390,
+                "end": 1230
+              }
+            ],
+            [
+              {
+                "start": 840,
+                "end": 1230
+              }
+            ],
+            [
+              {
+                "start": 390,
+                "end": 450
+              },
+              {
+                "start": 840,
+                "end": 1230
+              }
+            ],
+            [
+              {
+                "start": 840,
+                "end": 1170
+              }
+            ],
+            [
+              {
+                "start": 660,
+                "end": 1050
+              }
+            ],
+            []
+          ],
+          "validFrom": "2026-12-08",
+          "validTo": "2026-12-13",
+          "source": {
+            "url": "https://www.oulainen.fi/uimahalli-lahde",
+            "checkedAt": "2026-12-14T06:46:04.214Z"
+          },
+          "notes": []
+        },
+        {
+          "label": "Lipunmyynti",
+          "kind": "entry",
+          "week": [
+            [
+              {
+                "start": 840,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 390,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 840,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 840,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 840,
+                "end": 1140
+              }
+            ],
+            [
+              {
+                "start": 660,
+                "end": 1020
+              }
+            ],
+            []
+          ],
+          "validFrom": "2026-12-08",
+          "validTo": "2026-12-13",
+          "source": {
+            "url": "https://www.oulainen.fi/uimahalli-lahde",
+            "checkedAt": "2026-12-14T06:46:04.214Z"
+          },
+          "notes": []
+        },
+        {
+          "label": "Yleisöuinti",
+          "kind": "swim",
+          "week": [
+            [
+              {
+                "start": 840,
+                "end": 1230
+              }
+            ],
+            [
+              {
+                "start": 840,
+                "end": 1230
+              }
+            ],
+            [
+              {
+                "start": 840,
+                "end": 1230
+              }
+            ],
+            [
+              {
+                "start": 840,
+                "end": 1230
+              }
+            ],
+            [
+              {
+                "start": 840,
+                "end": 1170
+              }
+            ],
+            [
+              {
+                "start": 660,
+                "end": 1050
+              }
+            ],
+            []
+          ],
+          "validFrom": "2026-12-14",
+          "validTo": "2026-12-20",
+          "source": {
+            "url": "https://www.oulainen.fi/uimahalli-lahde",
+            "checkedAt": "2026-12-14T06:46:04.214Z"
+          },
+          "notes": []
+        },
+        {
+          "label": "Lipunmyynti",
+          "kind": "entry",
+          "week": [
+            [
+              {
+                "start": 840,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 840,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 840,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 840,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 840,
+                "end": 1140
+              }
+            ],
+            [
+              {
+                "start": 660,
+                "end": 1020
+              }
+            ],
+            []
+          ],
+          "validFrom": "2026-12-14",
+          "validTo": "2026-12-20",
+          "source": {
+            "url": "https://www.oulainen.fi/uimahalli-lahde",
+            "checkedAt": "2026-12-14T06:46:04.214Z"
+          },
+          "notes": []
+        },
+        {
+          "label": "Yleisöuinti",
+          "kind": "swim",
+          "week": [
+            [
+              {
+                "start": 720,
+                "end": 1170
+              }
+            ],
+            [
+              {
+                "start": 720,
+                "end": 1170
+              }
+            ],
+            [
+              {
+                "start": 660,
+                "end": 1050
+              }
+            ],
+            [],
+            [],
+            [],
+            []
+          ],
+          "validFrom": "2026-12-21",
+          "validTo": "2026-12-27",
+          "source": {
+            "url": "https://www.oulainen.fi/uimahalli-lahde",
+            "checkedAt": "2026-12-14T06:46:04.214Z"
+          },
+          "notes": []
+        },
+        {
+          "label": "Lipunmyynti",
+          "kind": "entry",
+          "week": [
+            [
+              {
+                "start": 720,
+                "end": 1140
+              }
+            ],
+            [
+              {
+                "start": 720,
+                "end": 1140
+              }
+            ],
+            [
+              {
+                "start": 660,
+                "end": 1020
+              }
+            ],
+            [],
+            [],
+            [],
+            []
+          ],
+          "validFrom": "2026-12-21",
+          "validTo": "2026-12-27",
+          "source": {
+            "url": "https://www.oulainen.fi/uimahalli-lahde",
+            "checkedAt": "2026-12-14T06:46:04.214Z"
+          },
+          "notes": []
+        },
+        {
+          "label": "Yleisöuinti",
+          "kind": "swim",
+          "week": [
+            [
+              {
+                "start": 720,
+                "end": 1170
+              }
+            ],
+            [
+              {
+                "start": 720,
+                "end": 1170
+              }
+            ],
+            [
+              {
+                "start": 720,
+                "end": 1170
+              }
+            ],
+            [
+              {
+                "start": 660,
+                "end": 1050
+              }
+            ],
+            [],
+            [
+              {
+                "start": 660,
+                "end": 1050
+              }
+            ],
+            []
+          ],
+          "validFrom": "2026-12-28",
+          "validTo": "2027-01-03",
+          "source": {
+            "url": "https://www.oulainen.fi/uimahalli-lahde",
+            "checkedAt": "2026-12-14T06:46:04.214Z"
+          },
+          "notes": []
+        },
+        {
+          "label": "Lipunmyynti",
+          "kind": "entry",
+          "week": [
+            [
+              {
+                "start": 720,
+                "end": 1140
+              }
+            ],
+            [
+              {
+                "start": 720,
+                "end": 1140
+              }
+            ],
+            [
+              {
+                "start": 720,
+                "end": 1140
+              }
+            ],
+            [
+              {
+                "start": 660,
+                "end": 1020
+              }
+            ],
+            [],
+            [
+              {
+                "start": 660,
+                "end": 1020
+              }
+            ],
+            []
+          ],
+          "validFrom": "2026-12-28",
+          "validTo": "2027-01-03",
+          "source": {
+            "url": "https://www.oulainen.fi/uimahalli-lahde",
+            "checkedAt": "2026-12-14T06:46:04.214Z"
+          },
+          "notes": []
+        },
+        {
+          "label": "Yleisöuinti",
+          "kind": "swim",
+          "week": [
+            [
+              {
+                "start": 720,
+                "end": 1170
+              }
+            ],
+            [
+              {
+                "start": 720,
+                "end": 1170
+              }
+            ],
+            [],
+            [
+              {
+                "start": 720,
+                "end": 1170
+              }
+            ],
+            [
+              {
+                "start": 720,
+                "end": 1170
+              }
+            ],
+            [
+              {
+                "start": 660,
+                "end": 1050
+              }
+            ],
+            []
+          ],
+          "validFrom": "2027-01-04",
+          "validTo": "2027-01-10",
+          "source": {
+            "url": "https://www.oulainen.fi/uimahalli-lahde",
+            "checkedAt": "2026-12-14T06:46:04.214Z"
+          },
+          "notes": []
+        },
+        {
+          "label": "Lipunmyynti",
+          "kind": "entry",
+          "week": [
+            [
+              {
+                "start": 720,
+                "end": 1140
+              }
+            ],
+            [
+              {
+                "start": 720,
+                "end": 1140
+              }
+            ],
+            [],
+            [
+              {
+                "start": 720,
+                "end": 1140
+              }
+            ],
+            [
+              {
+                "start": 720,
+                "end": 1140
+              }
+            ],
+            [
+              {
+                "start": 660,
+                "end": 1020
+              }
+            ],
+            []
+          ],
+          "validFrom": "2027-01-04",
+          "validTo": "2027-01-10",
+          "source": {
+            "url": "https://www.oulainen.fi/uimahalli-lahde",
+            "checkedAt": "2026-12-14T06:46:04.214Z"
+          },
+          "notes": []
+        }
+      ],
+      "holidays": [],
+      "exceptions": [],
+      "notices": [],
+      "pools": [
+        {
+          "name": "Pääallas",
+          "length": 25,
+          "kind": "lap",
+          "temperature": 27,
+          "temperatureSource": {
+            "url": "https://api.lipas.fi/v1/sports-places/529636",
+            "checkedAt": "2026-12-07T17:43:22.149Z"
+          }
+        },
+        {
+          "name": "Monitoimiallas",
+          "temperature": [
+            30,
+            30
+          ],
+          "temperatureSource": {
+            "url": "https://www.oulainen.fi/uimahalli-lahde",
+            "checkedAt": "2026-12-12T09:40:00.000Z"
+          }
+        },
+        {
+          "name": "Lastenallas",
+          "temperature": [
+            30,
+            30
+          ],
+          "temperatureSource": {
+            "url": "https://www.oulainen.fi/uimahalli-lahde",
+            "checkedAt": "2026-12-12T09:40:00.000Z"
+          }
+        },
+        {
+          "name": "Taaperoallas",
+          "temperature": [
+            30,
+            30
+          ],
+          "temperatureSource": {
+            "url": "https://www.oulainen.fi/uimahalli-lahde",
+            "checkedAt": "2026-12-12T09:40:00.000Z"
+          }
+        },
+        {
+          "name": "Kylmäkaivo",
+          "temperature": [
+            7,
+            7
+          ],
+          "temperatureSource": {
+            "url": "https://www.oulainen.fi/uimahalli-lahde",
+            "checkedAt": "2026-12-12T09:40:00.000Z"
+          }
+        }
+      ],
+      "amenities": {
+        "sauna": {
+          "available": true,
+          "source": {
+            "url": "https://www.oulainen.fi/uimahalli-lahde",
+            "checkedAt": "2026-12-12"
+          },
+          "note": "Invasaunat ja invapesutilat (invasaunat lämpenevät rajoitetusti)."
+        },
+        "hotTub": {
+          "available": null
+        },
+        "gym": {
+          "available": null
+        },
+        "classes": {
+          "available": true,
+          "source": {
+            "url": "https://www.oulainen.fi/uimahalli-lahde",
+            "checkedAt": "2026-12-12T06:42:00Z"
+          }
+        },
+        "relaxArea": {
+          "available": true,
+          "source": {
+            "url": "https://www.oulainen.fi/uimahalli-lahde",
+            "checkedAt": "2026-12-12T05:42:00.000Z"
+          }
+        },
+        "cafe": {
+          "available": true,
+          "source": {
+            "url": "https://www.oulainen.fi/uimahalli-lahde",
+            "checkedAt": "2026-12-12T06:42:00Z"
+          }
+        },
+        "accessible": {
+          "available": true,
+          "source": {
+            "url": "https://www.oulainen.fi/uimahalli-lahde",
+            "checkedAt": "2026-12-12T06:42:00Z"
+          }
+        },
+        "babysim": {
+          "available": true,
+          "source": {
+            "url": "https://www.oulainen.fi/uimahalli-lahde",
+            "checkedAt": "2026-12-12T06:42:00Z"
+          }
+        }
+      },
+      "schedules": [],
+      "booking": [],
+      "sources": {
+        "hours": {
+          "url": "https://www.oulainen.fi/uimahalli-lahde",
+          "checkedAt": "2026-12-14T06:46:04.214Z"
+        },
+        "facts": {
+          "url": "https://api.lipas.fi/v1/sports-places/529636",
+          "checkedAt": "2026-12-07T17:43:22.149Z"
+        },
+        "poolMeasurements": {
+          "url": "https://www.oulainen.fi/uimahalli-lahde",
+          "checkedAt": "2026-12-12T09:40:00.000Z"
+        },
+        "visit": {
+          "url": "https://www.oulainen.fi/uimahalli-lahde",
+          "checkedAt": "2026-12-30T04:25:58.469Z"
+        }
+      },
+      "visit": {
+        "notes": [
+          "Kysy löytötavaroita lipunmyynnistä. Halli säilyttää tavaroita kolme kuukautta."
+        ],
+        "links": [
+          {
+            "title": "Aukiolo ja sisäänpääsy",
+            "url": "https://www.oulainen.fi/uimahalli-lahde"
+          },
+          {
+            "title": "LIPAS · Jyväskylän yliopisto",
+            "url": "https://api.lipas.fi/v1/sports-places/529636"
+          },
+          {
+            "title": "CC BY 4.0",
+            "url": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      },
+      "contact": {
+        "phone": "Myynti: 044 4793 355, Uinninvalvonta: 044 4793 354",
+        "phoneSource": "https://api.lipas.fi/v1/sports-places/529636",
+        "email": "uimahalli@oulainen.fi",
+        "emailSource": "https://api.lipas.fi/v1/sports-places/529636"
+      },
+      "photos": [
+        {
+          "url": "https://www.oulainen.fi/sites/oulainen.fi/files/Monitoimiallas%20jumppa.jpg",
+          "source": "https://www.oulainen.fi/uimahalli-lahde",
+          "publisher": "Oulainen",
+          "caption": "Simbassäng",
+          "cover": false
+        },
+        {
+          "url": "https://www.oulainen.fi/sites/oulainen.fi/files/Ulkokuva.jpg",
+          "source": "https://www.oulainen.fi/uimahalli-lahde",
+          "publisher": "Oulainen",
+          "caption": "Exteriör, Uimahalli Lähde, Oulainen",
+          "cover": true
+        },
+        {
+          "url": "https://www.oulainen.fi/sites/oulainen.fi/files/Lastenallas.JPG",
+          "source": "https://www.oulainen.fi/uimahalli-lahde",
+          "publisher": "Oulainen",
+          "caption": "Lastenallas i Uimahalli Lähde, Oulainen",
+          "cover": false
+        }
+      ],
+      "admission": [
+        {
+          "url": "https://www.oulainen.fi/uimahalli-lahde",
+          "checkedAt": "2026-12-12T03:30:00.000Z",
+          "title": "Hinnasto 1.3.2025 alkaen",
+          "prices": [
+            "Aikuiset 7,50 €",
+            "Lapset 4–15 vuotta 3,50 €",
+            "Opiskelijat, eläkeläiset, varusmiehet ja työttömät 5,50 €",
+            "Perhelippu (1+2) 13 €",
+            "Perhelippu (2+3) 23 €"
+          ],
+          "terms": [
+            "Oulaistelaiset yli 80-vuotiaat maksutta.",
+            "Tiistaisin klo 11–13 alennus -30 %.",
+            "Kaikukortti käy maksuvälineenä."
+          ]
+        }
+      ]
+    }
+  ]
+}

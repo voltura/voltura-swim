@@ -1,0 +1,370 @@
+{
+  "id": "fi-alajarven-uimahalli",
+  "name": "Alajärven uimahalli",
+  "municipality": "Alajärvi",
+  "municipalityCode": "005",
+  "operator": "Alajärvi",
+  "directory": "https://api.lipas.fi/v1/sports-place-types/3110",
+  "sections": [
+    {
+      "id": "fi-alajarven-uimahalli",
+      "name": "Alajärven uimahalli",
+      "website": "https://alajarvi.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/",
+      "environment": "indoor",
+      "address": "Urheilutie 2, 62900 Alajärvi",
+      "location": [
+        63.0003917322111,
+        23.8069854231461
+      ],
+      "hours": [
+        {
+          "kind": "swim",
+          "label": "Uinti",
+          "week": [
+            [
+              {
+                "start": 480,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 480,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 480,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 360,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 720,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 720,
+                "end": 1050
+              }
+            ],
+            [
+              {
+                "start": 720,
+                "end": 1050
+              }
+            ]
+          ],
+          "source": {
+            "url": "https://alajarvi.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/",
+            "checkedAt": "2026-12-18T12:46:42.887Z"
+          },
+          "notes": [],
+          "validFrom": "2026-10-01",
+          "validTo": "2027-03-31"
+        },
+        {
+          "kind": "swim",
+          "label": "Uinti",
+          "week": [
+            [
+              {
+                "start": 480,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 480,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 480,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 360,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 720,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 720,
+                "end": 1050
+              }
+            ],
+            []
+          ],
+          "source": {
+            "url": "https://alajarvi.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/",
+            "checkedAt": "2026-12-18T12:46:42.887Z"
+          },
+          "notes": [],
+          "validFrom": "2027-04-01",
+          "validTo": "2027-09-30"
+        }
+      ],
+      "holidays": [],
+      "exceptions": [
+        {
+          "from": "2026-12-23",
+          "to": "2026-12-26",
+          "intervals": []
+        },
+        {
+          "from": "2027-01-01",
+          "to": "2027-01-01",
+          "intervals": []
+        },
+        {
+          "from": "2027-01-06",
+          "to": "2027-01-06",
+          "intervals": []
+        },
+        {
+          "from": "2027-03-26",
+          "to": "2027-03-29",
+          "intervals": []
+        },
+        {
+          "from": "2027-05-01",
+          "to": "2027-05-01",
+          "intervals": []
+        },
+        {
+          "from": "2027-05-06",
+          "to": "2027-05-06",
+          "intervals": []
+        },
+        {
+          "from": "2027-01-05",
+          "to": "2027-01-05",
+          "cap": 1050
+        },
+        {
+          "from": "2027-03-25",
+          "to": "2027-03-25",
+          "cap": 1050
+        },
+        {
+          "from": "2027-04-30",
+          "to": "2027-04-30",
+          "cap": 1050
+        },
+        {
+          "from": "2027-05-05",
+          "to": "2027-05-05",
+          "cap": 1050
+        }
+      ],
+      "notices": [],
+      "pools": [
+        {
+          "name": "Pääallas",
+          "length": 25,
+          "kind": "lap",
+          "temperature": 27,
+          "temperatureSource": {
+            "url": "https://api.lipas.fi/v1/sports-places/508188",
+            "checkedAt": "2026-12-07T17:43:22.149Z"
+          },
+          "lanes": 5,
+          "lanesSource": {
+            "url": "https://alajarvi.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/allastietoa/",
+            "checkedAt": "2026-12-07T22:48:28.115Z"
+          }
+        },
+        {
+          "name": "Allas 2",
+          "length": 9,
+          "temperature": 31,
+          "temperatureSource": {
+            "url": "https://api.lipas.fi/v1/sports-places/508188",
+            "checkedAt": "2026-12-07T17:43:22.149Z"
+          }
+        },
+        {
+          "name": "Allas 3",
+          "length": 9,
+          "temperature": 31,
+          "temperatureSource": {
+            "url": "https://api.lipas.fi/v1/sports-places/508188",
+            "checkedAt": "2026-12-07T17:43:22.149Z"
+          }
+        },
+        {
+          "name": "Allas 4",
+          "length": 8,
+          "temperature": 27,
+          "temperatureSource": {
+            "url": "https://api.lipas.fi/v1/sports-places/508188",
+            "checkedAt": "2026-12-07T17:43:22.149Z"
+          }
+        },
+        {
+          "name": "Allas 5",
+          "length": 5,
+          "temperature": 31,
+          "temperatureSource": {
+            "url": "https://api.lipas.fi/v1/sports-places/508188",
+            "checkedAt": "2026-12-07T17:43:22.149Z"
+          }
+        }
+      ],
+      "amenities": {
+        "sauna": {
+          "available": true,
+          "source": {
+            "url": "https://alajarvi.fi/wp-content/uploads/Valmis-hinnasto-1.1.2026.pdf",
+            "checkedAt": "2026-12-12T23:57:00.000Z"
+          }
+        },
+        "hotTub": {
+          "available": null
+        },
+        "gym": {
+          "available": true,
+          "source": {
+            "url": "https://alajarvi.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/",
+            "checkedAt": "2026-12-07T23:42:31.283Z"
+          }
+        },
+        "classes": {
+          "source": {
+            "url": "https://alajarvi.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/",
+            "checkedAt": "2026-12-12T06:37:00Z"
+          },
+          "available": true
+        },
+        "divingTower": {
+          "available": true,
+          "source": {
+            "url": "https://alajarvi.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/allastietoa/",
+            "checkedAt": "2026-12-12T00:55:00.000Z"
+          }
+        },
+        "cafe": {
+          "source": {
+            "url": "https://alajarvi.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/",
+            "checkedAt": "2026-12-12T06:37:00Z"
+          },
+          "available": true
+        },
+        "babysim": {
+          "source": {
+            "url": "https://alajarvi.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/",
+            "checkedAt": "2026-12-12T06:37:00Z"
+          },
+          "available": true
+        },
+        "relaxArea": {
+          "source": {
+            "url": "https://alajarvi.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/allastietoa/",
+            "checkedAt": "2026-12-12T06:37:00Z"
+          },
+          "available": true
+        }
+      },
+      "schedules": [],
+      "booking": [],
+      "sources": {
+        "hours": {
+          "url": "https://alajarvi.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/",
+          "checkedAt": "2026-12-18T12:46:42.887Z"
+        },
+        "facts": {
+          "url": "https://api.lipas.fi/v1/sports-places/508188",
+          "checkedAt": "2026-12-07T17:43:22.149Z"
+        },
+        "contact": {
+          "url": "https://alajarvi.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/",
+          "checkedAt": "2026-12-30T04:24:47.770Z"
+        }
+      },
+      "visit": {
+        "notes": [
+          "Tarkista aukiolo ja yleisövuorot kunnalta tai ylläpitäjältä."
+        ],
+        "links": [
+          {
+            "title": "Aukiolo ja sisäänpääsy",
+            "url": "https://api.lipas.fi/v1/sports-places/508188"
+          },
+          {
+            "title": "LIPAS · Jyväskylän yliopisto",
+            "url": "https://api.lipas.fi/v1/sports-places/508188"
+          },
+          {
+            "title": "CC BY 4.0",
+            "url": "https://creativecommons.org/licenses/by/4.0/"
+          },
+          {
+            "title": "Uimahallin aukioloajat ja asiointi",
+            "url": "https://alajarvi.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/"
+          }
+        ]
+      },
+      "contact": {
+        "source": "https://alajarvi.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/",
+        "phone": "040 643 3145",
+        "phoneSource": "https://api.lipas.fi/v1/sports-places/508188",
+        "email": "uimahalli@alajarvi.fi",
+        "emailSource": "https://alajarvi.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/"
+      },
+      "photos": [
+        {
+          "url": "https://alajarvi.fi/wp-content/uploads/alajarvi045-1024x681.jpg",
+          "source": "https://alajarvi.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/allastietoa/",
+          "publisher": "Alajärven kaupunki",
+          "caption": "Simbassäng",
+          "cover": false
+        },
+        {
+          "url": "https://alajarvi.fi/wp-content/uploads/alajarvi045-2048x1363.jpg",
+          "source": "https://alajarvi.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/allastietoa/",
+          "publisher": "Alajärven kaupunki",
+          "caption": "Simbassäng",
+          "cover": true
+        }
+      ],
+      "admission": [
+        {
+          "title": "Uinnin kertaliput",
+          "prices": [
+            "Aikuiset 8,00 €",
+            "Lapset 4–16 vuotta 4,00 €",
+            "Eläkeläiset, opiskelijat, varusmiehet ja työttömät 6,00 €",
+            "Perhelippu (2 aikuista ja 4–16-vuotiaat lapset, enintään 4 lasta) 20,00 €, lisälapsi 2 €"
+          ],
+          "terms": [
+            "Hinnat voimassa 1.1.2026 alkaen.",
+            "Hintaan sisältyy kuntosalin käyttö.",
+            "Alle 4-vuotiaat aikuisen seurassa maksutta.",
+            "Uintiaika puolitoista tuntia."
+          ],
+          "url": "https://alajarvi.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/",
+          "checkedAt": "2026-12-31T00:16:55.506Z"
+        }
+      ]
+    }
+  ]
+}

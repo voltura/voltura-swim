@@ -227,7 +227,18 @@ import { finnishSaunaVisitorHours } from "./fi-sauna-visitor-hours.mjs";
 import { apparaEntryDays, arcticSaunaHours } from "./fi-booking-hours.mjs";
 import { finnishYearEndEditions, finnishYearEndPool } from "./finnish-year-end-hours.mjs";
 
+import { poukamaReopened } from "./kemijarvi-poukama-reopened.mjs";
+
+import { ahvenistoSeasonClosure } from "./fi-ahvenisto-season-closure.mjs";
+import { twoRenovationStatusPools } from "./fi-two-renovation-status.mjs";
+import { seasonalSaunaClosurePools } from "./fi-seasonal-sauna-closures.mjs";
+import { reviewedYearEndSpaPools } from "./fi-reviewed-yearend-spa-hours.mjs";
+import { supplementedYearEndSpaPools } from "./fi-supplemented-yearend-spa-hours.mjs";
+
 export const finnishPools = [
+  ...[ahvenistoSeasonClosure, ...twoRenovationStatusPools, ...seasonalSaunaClosurePools,
+    ...reviewedYearEndSpaPools, ...supplementedYearEndSpaPools, poukamaReopened]
+    .map(entry => ({ ...entry, reviewedFrom: "2026-12-31" })),
   ...winterAccessPools,
   ...finnishWinterOperatorHours,
   ...finnishSaunaVisitorHours,

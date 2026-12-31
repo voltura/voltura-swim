@@ -1,0 +1,313 @@
+{
+  "id": "fi-luoto-kuopio",
+  "name": "Luoto Kuopio",
+  "municipality": "Kuopio",
+  "municipalityCode": "297",
+  "operator": "",
+  "directory": "https://www.hellokuopio.fi/nae-ja-koe/aktiviteetit/avantouinti/",
+  "sections": [
+    {
+      "id": "fi-luoto-kuopio",
+      "name": "Luoto Kuopio",
+      "website": "https://www.luotokuopio.fi/fi/tilat-ja-palvelut",
+      "environment": "indoor",
+      "address": "Makasiininkatu 5, 70100 Kuopio",
+      "location": [
+        62.8934,
+        27.70467
+      ],
+      "hours": [
+        {
+          "kind": "entry",
+          "label": "Viimeiset saunojat sisään",
+          "week": [
+            [],
+            [
+              {
+                "start": 660,
+                "end": 1260
+              }
+            ],
+            [
+              {
+                "start": 660,
+                "end": 1260
+              }
+            ],
+            [
+              {
+                "start": 660,
+                "end": 1260
+              }
+            ],
+            [
+              {
+                "start": 660,
+                "end": 1260
+              }
+            ],
+            [
+              {
+                "start": 720,
+                "end": 1260
+              }
+            ],
+            [
+              {
+                "start": 720,
+                "end": 960
+              }
+            ]
+          ],
+          "notes": [],
+          "source": {
+            "url": "https://www.luotokuopio.fi/fi/saunan-aukioloajat-ja-hinnasto",
+            "checkedAt": "2026-12-12T21:05:00.000Z"
+          },
+          "validFrom": "2026-12-12",
+          "validTo": "2027-01-31"
+        },
+        {
+          "kind": "swim",
+          "label": "Sauna",
+          "week": [
+            [],
+            [
+              {
+                "start": 660,
+                "end": 1320
+              }
+            ],
+            [
+              {
+                "start": 660,
+                "end": 1320
+              }
+            ],
+            [
+              {
+                "start": 660,
+                "end": 1320
+              }
+            ],
+            [
+              {
+                "start": 660,
+                "end": 1320
+              }
+            ],
+            [
+              {
+                "start": 720,
+                "end": 1320
+              }
+            ],
+            [
+              {
+                "start": 720,
+                "end": 1020
+              }
+            ]
+          ],
+          "notes": [
+            "Ma suljettu. Saunomisaika 2 h, ei ennakkovarausta yleiseen saunaan."
+          ],
+          "source": {
+            "url": "https://www.luotokuopio.fi/fi/saunan-aukioloajat-ja-hinnasto",
+            "checkedAt": "2026-12-12T21:05:00.000Z"
+          },
+          "validFrom": "2026-12-12",
+          "validTo": "2027-01-31"
+        }
+      ],
+      "holidays": [],
+      "exceptions": [
+        {
+          "from": "2026-12-23",
+          "to": "2026-12-23",
+          "kind": "entry",
+          "unconfirmed": true
+        },
+        {
+          "from": "2026-12-23",
+          "to": "2026-12-23",
+          "kind": "swim",
+          "unconfirmed": true
+        },
+        {
+          "from": "2026-12-24",
+          "to": "2026-12-24",
+          "kind": "entry",
+          "unconfirmed": true
+        },
+        {
+          "from": "2026-12-24",
+          "to": "2026-12-24",
+          "kind": "swim",
+          "unconfirmed": true
+        },
+        {
+          "from": "2026-12-25",
+          "to": "2026-12-25",
+          "kind": "entry",
+          "unconfirmed": true
+        },
+        {
+          "from": "2026-12-25",
+          "to": "2026-12-25",
+          "kind": "swim",
+          "unconfirmed": true
+        },
+        {
+          "from": "2026-12-26",
+          "to": "2026-12-26",
+          "kind": "entry",
+          "unconfirmed": true
+        },
+        {
+          "from": "2026-12-26",
+          "to": "2026-12-26",
+          "kind": "swim",
+          "unconfirmed": true
+        },
+        {
+          "from": "2026-12-31",
+          "to": "2026-12-31",
+          "kind": "entry",
+          "unconfirmed": true
+        },
+        {
+          "from": "2026-12-31",
+          "to": "2026-12-31",
+          "kind": "swim",
+          "unconfirmed": true
+        },
+        {
+          "from": "2027-01-01",
+          "to": "2027-01-01",
+          "kind": "entry",
+          "unconfirmed": true
+        },
+        {
+          "from": "2027-01-01",
+          "to": "2027-01-01",
+          "kind": "swim",
+          "unconfirmed": true
+        },
+        {
+          "from": "2027-01-06",
+          "to": "2027-01-06",
+          "kind": "entry",
+          "unconfirmed": true
+        },
+        {
+          "from": "2027-01-06",
+          "to": "2027-01-06",
+          "kind": "swim",
+          "unconfirmed": true
+        }
+      ],
+      "notices": [],
+      "pools": [],
+      "amenities": {
+        "sauna": {
+          "available": true,
+          "source": {
+            "url": "https://www.luotokuopio.fi/fi/tilat-ja-palvelut",
+            "checkedAt": "2026-12-12T21:05:00.000Z"
+          }
+        },
+        "hotTub": {
+          "available": null
+        },
+        "gym": {
+          "available": null
+        },
+        "classes": {
+          "available": null
+        },
+        "cafe": {
+          "available": true,
+          "source": {
+            "url": "https://www.luotokuopio.fi/fi/tilat-ja-palvelut",
+            "checkedAt": "2026-12-12T21:05:00.000Z"
+          }
+        },
+        "relaxArea": {
+          "available": true,
+          "source": {
+            "url": "https://www.luotokuopio.fi/fi/tilat-ja-palvelut",
+            "checkedAt": "2026-12-12T21:05:00.000Z"
+          }
+        }
+      },
+      "schedules": [],
+      "booking": [],
+      "sources": {
+        "hours": {
+          "url": "https://www.luotokuopio.fi/fi/saunan-aukioloajat-ja-hinnasto",
+          "checkedAt": "2026-12-12T21:05:00.000Z"
+        },
+        "facts": {
+          "url": "https://www.hellokuopio.fi/nae-ja-koe/aktiviteetit/avantouinti/",
+          "checkedAt": "2026-12-07T17:43:22.149Z"
+        },
+        "address": {
+          "url": "https://www.luotokuopio.fi/fi/saunan-aukioloajat-ja-hinnasto",
+          "checkedAt": "2026-12-30T04:25:16.183Z"
+        }
+      },
+      "visit": {
+        "notes": [
+          "Yleinen saunavuoro. Tarkista vuorot, hinnat ja mahdollinen varaus ylläpitäjältä."
+        ],
+        "links": [
+          {
+            "title": "Saunavuorot ja sisäänpääsy",
+            "url": "https://www.hellokuopio.fi/nae-ja-koe/aktiviteetit/avantouinti/"
+          }
+        ]
+      },
+      "photos": [
+        {
+          "url": "https://www.hellokuopio.fi/app/uploads/2023/03/Avantouinti_Jatkankamppa_Kuopio-1024x576.jpg",
+          "source": "https://www.hellokuopio.fi/nae-ja-koe/aktiviteetit/avantouinti/",
+          "publisher": "hellokuopio.fi",
+          "caption": "Badbrygga",
+          "cover": false
+        },
+        {
+          "url": "https://www.luotokuopio.fi/images/2023/April/lg/Luotosauna5.jpg",
+          "source": "https://www.luotokuopio.fi/fi/saunan-aukioloajat-ja-hinnasto",
+          "publisher": "Luoto Kuopio",
+          "caption": "Bastu",
+          "cover": true
+        },
+        {
+          "url": "https://www.luotokuopio.fi/images/2023/April/xl/saunahero.jpg",
+          "source": "https://www.luotokuopio.fi/fi/saunan-aukioloajat-ja-hinnasto",
+          "publisher": "Luoto Kuopio",
+          "caption": "Luoto Kuopion saunan kiuas, Kuopio",
+          "cover": false
+        }
+      ],
+      "admission": [
+        {
+          "title": "Saunan hinnasto",
+          "prices": [
+            "Sauna aikuiset 15 €",
+            "Sauna opiskelijat, eläkeläiset ja varusmiehet 12 €",
+            "Sauna lapset 5–12 v. −50 %",
+            "Lapset 0–5 v. ilmaiseksi aikuisen kanssa samalla rannekkeella"
+          ],
+          "terms": [
+            "Pyyhkeen ja uima-asun vuokra 3 €/kpl.",
+            "Hinnastossa 5-vuotiaat kuuluvat kumpaankin ryhmään. Jos lapsi on 5-vuotias, tarkista hinta saunalta."
+          ],
+          "url": "https://www.luotokuopio.fi/fi/saunan-aukioloajat-ja-hinnasto",
+          "checkedAt": "2026-12-31T02:15:28.757Z"
+        }
+      ]
+    }
+  ]
+}

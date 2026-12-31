@@ -3,6 +3,11 @@
 // reviewed field against https://api.lipas.fi/v2/sports-sites/{id}.
 // A pool review is [LIPAS pool type, Finnish public label, degrees Celsius].
 export const lipasReviews = {
+  "fi-lammin-uimahalli": {
+    id: 505879, name: "Lammin uimahalli", code: "109", type: 3110,
+    point: [61.0825568307613, 25.0055157328643], at: "2026-12-31T04:53:44.000Z",
+    claims: {"divingTower": false},
+  },
   "fi-euran-uimahalli": {
     id: 518807, name: "Euran uimahalli", code: "050", type: 3110,
     point: [61.1224044662051, 22.1362230113574], at: "2026-12-30T04:55:40.428Z",
