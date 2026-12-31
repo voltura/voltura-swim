@@ -250,7 +250,7 @@ function priorState(s) {
   if(s.hours.some(g=>g.source?.checkedAt!==source.checkedAt||g.source?.url!==source.url))return;
   return hash({hours:s.hours.map(g=>({...g,source:{...g.source,checkedAt:"owned"}})),exceptions:s.exceptions});
 }
-function tableWitness(html) {
+export function tableWitness(html) {
   const $=load(html);
   $("script,style,noscript,template,nav,footer,svg,s,del,strike,[hidden],[inert],[aria-hidden=true i]").remove();
   $("[style]").filter((_,n)=>/(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden|text-decoration(?:-line)?\s*:[^;]*\bline-through)\b/iu.test(n.attribs.style)).remove();

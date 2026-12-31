@@ -1,0 +1,2765 @@
+[
+  {
+    "id": "dk-taastrup-svoemmehal",
+    "name": "Taastrup Svømmehal",
+    "municipality": "Høje-Taastrup",
+    "municipalityCode": "169",
+    "operator": "Høje-Taastrup Kommune",
+    "directory": "https://www.htk.dk/fritid-og-udeliv/svoemme-og-idraetshaller/svoemmehaller",
+    "sections": [
+      {
+        "id": "dk-taastrup-svoemmehal",
+        "name": "Taastrup Svømmehal",
+        "environment": "indoor",
+        "address": "Parkvej 78, 2630 Taastrup",
+        "location": [
+          55.6510668,
+          12.3165751
+        ],
+        "website": "https://taastrupsv.dk/aabningstider-og-priser/hallens-aabningstider",
+        "hours": [
+          {
+            "kind": "swim",
+            "label": "25 m bassin hal1",
+            "poolName": "25 m bassin hal1",
+            "poolLength": 25,
+            "week": [
+              [
+                {
+                  "start": 360,
+                  "end": 1140
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 480
+                },
+                {
+                  "start": 720,
+                  "end": 1140
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1140
+                },
+                {
+                  "start": 1140,
+                  "end": 1230,
+                  "restricted": true,
+                  "note": "Stilleaften i Hal 1; kun for gæster over 18 år."
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 600
+                },
+                {
+                  "start": 930,
+                  "end": 1110
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1080
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 930
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 930
+                }
+              ]
+            ],
+            "notes": [],
+            "source": {
+              "url": "https://taastrupsv.dk/aabningstider-og-priser/hallens-aabningstider",
+              "checkedAt": "2026-12-15T08:45:45.814Z"
+            },
+            "validFrom": "2026-12-11",
+            "validTo": "2026-12-20"
+          },
+          {
+            "kind": "swim",
+            "label": "50 m bassin hal2",
+            "poolName": "50 m bassin hal2",
+            "poolLength": 50,
+            "week": [
+              [
+                {
+                  "start": 360,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 600
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 480
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 480
+                },
+                {
+                  "start": 900,
+                  "end": 1080
+                }
+              ],
+              [
+                {
+                  "start": 780,
+                  "end": 900
+                }
+              ],
+              [
+                {
+                  "start": 660,
+                  "end": 900
+                }
+              ]
+            ],
+            "notes": [],
+            "source": {
+              "url": "https://taastrupsv.dk/aabningstider-og-priser/hallens-aabningstider",
+              "checkedAt": "2026-12-15T08:45:45.814Z"
+            },
+            "validFrom": "2026-12-11",
+            "validTo": "2026-12-20"
+          },
+          {
+            "kind": "swim",
+            "label": "Børnebassin hal1",
+            "poolName": "Børnebassin hal1",
+            "week": [
+              [
+                {
+                  "start": 360,
+                  "end": 1140
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 480
+                },
+                {
+                  "start": 720,
+                  "end": 960
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1140
+                },
+                {
+                  "start": 1140,
+                  "end": 1230,
+                  "restricted": true,
+                  "note": "Stilleaften i Hal 1; kun for gæster over 18 år."
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 600
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1080
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 930
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 930
+                }
+              ]
+            ],
+            "notes": [],
+            "source": {
+              "url": "https://taastrupsv.dk/aabningstider-og-priser/hallens-aabningstider",
+              "checkedAt": "2026-12-15T08:45:45.814Z"
+            },
+            "validFrom": "2026-12-11",
+            "validTo": "2026-12-20"
+          },
+          {
+            "kind": "swim",
+            "label": "Baby- og terapibassin hal1",
+            "poolName": "Baby- og terapibassin hal1",
+            "week": [
+              [
+                {
+                  "start": 360,
+                  "end": 600
+                },
+                {
+                  "start": 795,
+                  "end": 870
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 480
+                },
+                {
+                  "start": 735,
+                  "end": 1140
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 510
+                },
+                {
+                  "start": 570,
+                  "end": 1140
+                },
+                {
+                  "start": 1140,
+                  "end": 1230,
+                  "restricted": true,
+                  "note": "Stilleaften i Hal 1; kun for gæster over 18 år."
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 510
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1080
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 930
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 930
+                }
+              ]
+            ],
+            "notes": [],
+            "source": {
+              "url": "https://taastrupsv.dk/aabningstider-og-priser/hallens-aabningstider",
+              "checkedAt": "2026-12-15T08:45:45.814Z"
+            },
+            "validFrom": "2026-12-11",
+            "validTo": "2026-12-20"
+          },
+          {
+            "kind": "swim",
+            "label": "Ferieåbningstider – offentlig svømning",
+            "facilityOnly": true,
+            "week": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "notes": [],
+            "source": {
+              "url": "https://taastrupsv.dk/aabningstider-og-priser/hallens-aabningstider",
+              "checkedAt": "2026-12-15T08:45:45.814Z"
+            },
+            "validFrom": "2026-12-21",
+            "validTo": "2027-01-03"
+          },
+          {
+            "kind": "entry",
+            "label": "Sidste indgang ikke bekræftet",
+            "week": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "source": {
+              "url": "https://taastrupsv.dk/aabningstider-og-priser/hallens-aabningstider",
+              "checkedAt": "2026-12-15T08:45:45.814Z"
+            },
+            "validFrom": "2026-12-11",
+            "validTo": "2027-01-03",
+            "notes": [
+              "Billetsalget lukker en time før lukketid; sidste indgang med en allerede gyldig billet er ikke bekræftet.",
+              "Ferietiderne er hallens offentlige program, ikke et løfte om adgang til et bestemt bassin eller en bane. Opkald fra vand og sauna sker 30 minutter før hallens lukketid; omklædning skal forlades ved lukketid."
+            ]
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "from": "2026-12-21",
+            "to": "2026-12-21",
+            "kind": "swim",
+            "label": "Ferieåbningstider – offentlig svømning",
+            "intervals": [
+              {
+                "start": 450,
+                "end": 810
+              }
+            ]
+          },
+          {
+            "from": "2026-12-22",
+            "to": "2026-12-22",
+            "kind": "swim",
+            "label": "Ferieåbningstider – offentlig svømning",
+            "intervals": [
+              {
+                "start": 660,
+                "end": 1050
+              }
+            ]
+          },
+          {
+            "from": "2026-12-23",
+            "to": "2026-12-23",
+            "kind": "swim",
+            "label": "Ferieåbningstider – offentlig svømning",
+            "intervals": [
+              {
+                "start": 450,
+                "end": 810
+              }
+            ]
+          },
+          {
+            "from": "2026-12-27",
+            "to": "2026-12-27",
+            "kind": "swim",
+            "label": "Ferieåbningstider – offentlig svømning",
+            "intervals": [
+              {
+                "start": 540,
+                "end": 870
+              }
+            ]
+          },
+          {
+            "from": "2026-12-28",
+            "to": "2026-12-28",
+            "kind": "swim",
+            "label": "Ferieåbningstider – offentlig svømning",
+            "intervals": [
+              {
+                "start": 450,
+                "end": 810
+              }
+            ]
+          },
+          {
+            "from": "2026-12-29",
+            "to": "2026-12-29",
+            "kind": "swim",
+            "label": "Ferieåbningstider – offentlig svømning",
+            "intervals": [
+              {
+                "start": 660,
+                "end": 1050
+              }
+            ]
+          },
+          {
+            "from": "2026-12-30",
+            "to": "2026-12-30",
+            "kind": "swim",
+            "label": "Ferieåbningstider – offentlig svømning",
+            "intervals": [
+              {
+                "start": 450,
+                "end": 810
+              }
+            ]
+          },
+          {
+            "from": "2026-12-31",
+            "to": "2026-12-31",
+            "kind": "swim",
+            "label": "Ferieåbningstider – offentlig svømning",
+            "intervals": [
+              {
+                "start": 450,
+                "end": 810
+              }
+            ]
+          },
+          {
+            "from": "2027-01-02",
+            "to": "2027-01-02",
+            "kind": "swim",
+            "label": "Ferieåbningstider – offentlig svømning",
+            "intervals": [
+              {
+                "start": 540,
+                "end": 870
+              }
+            ]
+          },
+          {
+            "from": "2027-01-03",
+            "to": "2027-01-03",
+            "kind": "swim",
+            "label": "Ferieåbningstider – offentlig svømning",
+            "intervals": [
+              {
+                "start": 540,
+                "end": 870
+              }
+            ]
+          },
+          {
+            "from": "2026-12-24",
+            "to": "2026-12-26",
+            "intervals": []
+          },
+          {
+            "from": "2027-01-01",
+            "to": "2027-01-01",
+            "intervals": []
+          }
+        ],
+        "notices": [],
+        "pools": [
+          {
+            "name": "25 m bassin hal1",
+            "kind": "lap",
+            "length": 25,
+            "temperature": [
+              27,
+              28
+            ],
+            "temperatureSource": {
+              "url": "https://taastrupsv.dk/faciliteter/bassiner",
+              "checkedAt": "2026-12-30T04:56:03.815Z"
+            }
+          },
+          {
+            "name": "50 m bassin hal2",
+            "kind": "lap",
+            "length": 50,
+            "lanes": 10,
+            "temperature": [
+              26,
+              27
+            ],
+            "temperatureSource": {
+              "url": "https://taastrupsv.dk/faciliteter/bassiner",
+              "checkedAt": "2026-12-30T04:56:03.815Z"
+            }
+          },
+          {
+            "name": "Børnebassin hal1",
+            "kind": "leisure",
+            "temperature": [
+              33,
+              33
+            ],
+            "temperatureSource": {
+              "url": "https://taastrupsv.dk/faciliteter/bassiner",
+              "checkedAt": "2026-12-30T04:56:03.815Z"
+            }
+          },
+          {
+            "name": "Baby- og terapibassin hal1",
+            "kind": "leisure",
+            "temperature": [
+              33,
+              33
+            ],
+            "temperatureSource": {
+              "url": "https://taastrupsv.dk/faciliteter/bassiner",
+              "checkedAt": "2026-12-30T04:56:03.815Z"
+            }
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://taastrupsv.dk/aabningstider-og-priser/hallens-aabningstider",
+              "checkedAt": "2026-12-11T09:00:00.000Z"
+            }
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": true,
+            "source": {
+              "url": "https://taastrupsv.dk/aabningstider-og-priser/hallens-aabningstider",
+              "checkedAt": "2026-12-11T09:00:00.000Z"
+            }
+          },
+          "babysim": {
+            "available": true,
+            "source": {
+              "url": "https://taastrupsv.dk/aabningstider-og-priser/hallens-aabningstider",
+              "checkedAt": "2026-12-11T09:00:00.000Z"
+            }
+          },
+          "accessible": {
+            "available": true,
+            "source": {
+              "url": "https://taastrupsv.dk/aabningstider-og-priser/hallens-aabningstider",
+              "checkedAt": "2026-12-11T09:00:00.000Z"
+            }
+          },
+          "relaxArea": {
+            "available": true,
+            "source": {
+              "url": "https://taastrupsv.dk/aabningstider-og-priser/hallens-aabningstider",
+              "checkedAt": "2026-12-11T09:00:00.000Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://taastrupsv.dk/aabningstider-og-priser/hallens-aabningstider",
+            "checkedAt": "2026-12-15T08:45:45.814Z"
+          },
+          "facts": {
+            "url": "https://taastrupsv.dk/aabningstider-og-priser/hallens-aabningstider",
+            "checkedAt": "2026-12-07T15:38:04.198Z"
+          },
+          "directory": {
+            "url": "https://www.htk.dk/fritid-og-udeliv/svoemme-og-idraetshaller/svoemmehaller",
+            "checkedAt": "2026-12-07T15:38:04.198Z"
+          },
+          "poolMeasurements": {
+            "url": "https://taastrupsv.dk/aabningstider-og-priser/hallens-aabningstider",
+            "checkedAt": "2026-12-11T09:00:00.000Z"
+          },
+          "visit": {
+            "url": "https://taastrupsv.dk/aabningstider-og-priser/hallens-aabningstider",
+            "checkedAt": "2026-12-11T12:00:00.000Z"
+          },
+          "hoursSupplement": {
+            "url": "https://taastrupsv.dk/aabningstider-og-priser/ferie-og-lukkedage",
+            "checkedAt": "2026-12-15T08:45:45.814Z"
+          },
+          "contact": {
+            "url": "https://taastrupsv.dk/aabningstider-og-priser/hallens-aabningstider",
+            "checkedAt": "2026-12-30T04:22:01.444Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Du kan møde op uden at bestille på forhånd.",
+            "Billetsalget slutter en time før lukketid.",
+            "Du skal forlade bassiner og sauna 30 minutter før lukketid.",
+            "Børn under 10 år skal være i samme bassin som en badende ledsager på mindst 16 år. For at bruge 50 m-bassinet og den dybe ende skal du kunne svømme 50 m. Børnebassinet er forbeholdt 0–6-årige og deres forældre.",
+            "Spørg hallen om tilgængelighed inden besøget.",
+            "Se dagens program og de aktuelle billetpriser hos svømmehallen."
+          ],
+          "links": [
+            {
+              "title": "Se åbningstider og adgang",
+              "url": "https://taastrupsv.dk/aabningstider-og-priser/hallens-aabningstider"
+            }
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://www.eurospapoolnews.com/userfiles/images/Taastrup-Sv%C3%B8mmehal_myrthapools.jpg",
+            "source": "https://www.eurospapoolnews.com/actualites_piscines_spas-en/58264-taastrup%2Csvommehal%2Ccopenhagen%2Cmyrthapools%2Cdish%2Cpools.htm",
+            "publisher": "eurospapoolnews.com",
+            "caption": "Simbassäng",
+            "cover": true
+          },
+          {
+            "url": "https://cdn.moliri.dk/image/moliri-public/hojetaastrupkommune/thumbnail?ConvertToWebP=false&ResizeMode=0&filename=IMG_7632--1-.jpg&folderPath=Billeder+Subsites%2FHTK-Idr%C3%A6tsteam%2FTaastrup+Sv%C3%B8mmehal&height=630&width=1200",
+            "source": "https://taastrupsv.dk/faciliteter",
+            "publisher": "taastrupsv.dk",
+            "caption": "Lekbassäng",
+            "cover": false
+          }
+        ],
+        "contact": {
+          "source": "https://taastrupsv.dk/aabningstider-og-priser/hallens-aabningstider",
+          "phone": "43 35 27 40",
+          "phoneSource": "https://taastrupsv.dk/aabningstider-og-priser/hallens-aabningstider",
+          "email": "taastrupsvoemmehal@htk.dk",
+          "emailSource": "https://taastrupsv.dk/aabningstider-og-priser/hallens-aabningstider"
+        },
+        "admission": [
+          {
+            "url": "https://taastrupsv.dk/aabningstider-og-priser/priser",
+            "checkedAt": "2026-12-31T03:15:02.443Z",
+            "title": "Entré",
+            "scope": "Enkeltbillet",
+            "prices": [
+              "Voksen 50 kr. i 2026 og 52 kr. i 2027",
+              "Barn under 16 år 25 kr. i 2026 og 26 kr. i 2027"
+            ],
+            "terms": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dk-roskildebadet",
+    "name": "Roskildebadet",
+    "municipality": "Roskilde",
+    "municipalityCode": "265",
+    "operator": "Roskilde Badene",
+    "directory": "https://svomning.dk/haller/",
+    "aliases": [
+      "Roskilde Badet"
+    ],
+    "sections": [
+      {
+        "id": "dk-roskildebadet",
+        "name": "Roskildebadet",
+        "environment": "indoor",
+        "address": "Bymarken 37, 4000 Roskilde",
+        "location": [
+          55.638693,
+          12.1044196
+        ],
+        "website": "https://www.roskildebadene.dk/da-dk/",
+        "hours": [
+          {
+            "label": "Offentlig svømning",
+            "kind": "swim",
+            "facilityOnly": true,
+            "source": {
+              "url": "https://www.roskildebadene.dk/da-dk/abningstider/",
+              "checkedAt": "2026-12-17T07:47:00.827Z"
+            },
+            "week": [
+              [
+                {
+                  "start": 360,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1080
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 1050
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 1050
+                }
+              ]
+            ],
+            "validFrom": "2026-12-07",
+            "validTo": "2027-01-03",
+            "notes": [
+              "Bassinerne lukker 30 minutter før hallen. Se særskilte tider og ledige baner for hvert bassin."
+            ]
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "from": "2026-12-19",
+            "to": "2026-12-20",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 1050
+              }
+            ]
+          },
+          {
+            "from": "2026-12-21",
+            "to": "2026-12-21",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 1050
+              }
+            ]
+          },
+          {
+            "from": "2026-12-22",
+            "to": "2026-12-22",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 1050
+              }
+            ]
+          },
+          {
+            "from": "2026-12-23",
+            "to": "2026-12-23",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 930
+              }
+            ]
+          },
+          {
+            "from": "2026-12-24",
+            "to": "2026-12-24",
+            "kind": "swim",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-25",
+            "to": "2026-12-25",
+            "kind": "swim",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-26",
+            "to": "2026-12-26",
+            "kind": "swim",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-27",
+            "to": "2026-12-27",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 930
+              }
+            ]
+          },
+          {
+            "from": "2026-12-28",
+            "to": "2026-12-28",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 1050
+              }
+            ]
+          },
+          {
+            "from": "2026-12-29",
+            "to": "2026-12-29",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 1050
+              }
+            ]
+          },
+          {
+            "from": "2026-12-30",
+            "to": "2026-12-30",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 1050
+              }
+            ]
+          },
+          {
+            "from": "2026-12-31",
+            "to": "2026-12-31",
+            "kind": "swim",
+            "intervals": []
+          },
+          {
+            "from": "2027-01-01",
+            "to": "2027-01-01",
+            "kind": "swim",
+            "intervals": []
+          },
+          {
+            "from": "2027-01-02",
+            "to": "2027-01-02",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 1050
+              }
+            ]
+          },
+          {
+            "from": "2027-01-03",
+            "to": "2027-01-03",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 1050
+              }
+            ]
+          }
+        ],
+        "notices": [],
+        "pools": [
+          {
+            "name": "50 meter bassin",
+            "kind": "lap",
+            "length": 50,
+            "lanes": 8,
+            "lanesSource": {
+              "url": "https://www.roskildebadene.dk/da-dk/vores-svommehaller/roskilde-badet/faciliteter/bassiner/",
+              "checkedAt": "2026-12-07T22:48:28.115Z"
+            },
+            "temperature": [
+              27,
+              27
+            ],
+            "temperatureSource": {
+              "url": "https://www.roskildebadene.dk/da-dk/vores-svommehaller/roskilde-badet/faciliteter/bassiner/",
+              "checkedAt": "2026-12-31T05:15:59.486Z"
+            }
+          },
+          {
+            "name": "25 meter bassin",
+            "kind": "lap",
+            "length": 25,
+            "lanes": 5,
+            "lanesSource": {
+              "url": "https://www.roskildebadene.dk/da-dk/vores-svommehaller/roskilde-badet/faciliteter/bassiner/",
+              "checkedAt": "2026-12-07T22:48:28.115Z"
+            },
+            "temperature": [
+              27,
+              27
+            ],
+            "temperatureSource": {
+              "url": "https://www.roskildebadene.dk/da-dk/vores-svommehaller/roskilde-badet/faciliteter/bassiner/",
+              "checkedAt": "2026-12-31T05:15:59.486Z"
+            }
+          },
+          {
+            "name": "Terapibassin",
+            "kind": "leisure",
+            "temperature": [
+              34,
+              34
+            ],
+            "temperatureSource": {
+              "url": "https://www.roskildebadene.dk/da-dk/vores-svommehaller/roskilde-badet/faciliteter/bassiner/",
+              "checkedAt": "2026-12-31T05:15:59.486Z"
+            }
+          },
+          {
+            "name": "Aktivitetsbassin",
+            "kind": "leisure",
+            "temperature": [
+              32,
+              32
+            ],
+            "temperatureSource": {
+              "url": "https://www.roskildebadene.dk/da-dk/vores-svommehaller/roskilde-badet/faciliteter/bassiner/",
+              "checkedAt": "2026-12-31T05:15:59.486Z"
+            }
+          },
+          {
+            "name": "Børnebassin",
+            "kind": "leisure",
+            "temperature": [
+              32,
+              32
+            ],
+            "temperatureSource": {
+              "url": "https://www.roskildebadene.dk/da-dk/vores-svommehaller/roskilde-badet/faciliteter/bassiner/",
+              "checkedAt": "2026-12-31T05:15:59.486Z"
+            }
+          },
+          {
+            "name": "Babybassin",
+            "kind": "leisure",
+            "temperature": [
+              32,
+              32
+            ],
+            "temperatureSource": {
+              "url": "https://www.roskildebadene.dk/da-dk/vores-svommehaller/roskilde-badet/faciliteter/bassiner/",
+              "checkedAt": "2026-12-31T05:15:59.486Z"
+            }
+          },
+          {
+            "name": "Koldtvandsbassin",
+            "kind": "leisure",
+            "temperature": [
+              12,
+              12
+            ],
+            "temperatureSource": {
+              "url": "https://www.roskildebadene.dk/da-dk/vores-svommehaller/roskilde-badet/faciliteter/bassiner/",
+              "checkedAt": "2026-12-31T05:15:59.486Z"
+            }
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://www.roskildebadene.dk/da-dk/vores-svommehaller/roskilde-badet/faciliteter/wellness/",
+              "checkedAt": "2026-12-07T18:50:06.463Z"
+            }
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": true,
+            "source": {
+              "url": "https://www.roskildebadene.dk/da-dk/abningstider/",
+              "checkedAt": "2026-12-30T04:22:32.326Z"
+            }
+          },
+          "cafe": {
+            "available": true,
+            "source": {
+              "url": "https://www.roskildebadene.dk/da-dk/abningstider/",
+              "checkedAt": "2026-12-07T18:50:06.463Z"
+            }
+          },
+          "relaxArea": {
+            "available": true,
+            "source": {
+              "url": "https://www.roskildebadene.dk/da-dk/abningstider/",
+              "checkedAt": "2026-12-07T18:50:06.463Z"
+            }
+          },
+          "accessible": {
+            "available": true,
+            "source": {
+              "url": "https://www.roskildebadene.dk/da-dk/vores-svommehaller/roskilde-badet/faciliteter/bassiner/",
+              "checkedAt": "2026-12-31T05:15:59.486Z"
+            }
+          },
+          "divingTower": {
+            "available": null,
+            "source": {
+              "url": "https://www.roskildebadene.dk/da-dk/vores-svommehaller/roskilde-badet/faciliteter/bassiner/",
+              "checkedAt": "2026-12-30T08:40:10.287Z"
+            }
+          },
+          "babysim": {
+            "available": true,
+            "source": {
+              "url": "https://www.roskildebadene.dk/da-dk/aktiviteter/aqua-baby/",
+              "checkedAt": "2026-12-12T09:49:51.264Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://www.roskildebadene.dk/da-dk/abningstider/",
+            "checkedAt": "2026-12-17T07:47:00.827Z"
+          },
+          "facts": {
+            "url": "https://svomning.dk/haller/haller_info.php?id=81&tilf=111",
+            "checkedAt": "2026-12-07T15:38:04.198Z"
+          },
+          "directory": {
+            "url": "https://svomning.dk/haller/",
+            "checkedAt": "2026-12-07T15:38:04.198Z"
+          },
+          "poolMeasurements": {
+            "url": "https://www.roskildebadene.dk/da-dk/vores-svommehaller/roskilde-badet/faciliteter/bassiner/",
+            "checkedAt": "2026-12-31T05:15:59.486Z"
+          },
+          "visit": {
+            "url": "https://www.roskildebadene.dk/da-dk/vores-svommehaller/roskilde-badet/badegaest/handicapforhold/",
+            "checkedAt": "2026-12-10T23:39:00Z"
+          },
+          "hoursSupplement": {
+            "url": "https://www.roskildebadene.dk/da-dk/aktiviteter/december-i-roskilde-badet/",
+            "checkedAt": "2026-12-17T07:47:00.827Z"
+          },
+          "contact": {
+            "url": "https://www.roskildebadene.dk/da-dk/",
+            "checkedAt": "2026-12-30T04:21:42.084Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Bassinerne lukker 30 minutter før hallen. Se særskilte tider og ledige baner for hvert bassin.",
+            "Roskilde Badet har syv bassiner: 50 m og 25 m (begge 27 °C), terapibassin (34 °C), Fun-, børne- og babybassiner (32 °C) og koldtvandskar (12 °C). Se særskilte tider og adgang for hvert bassin.",
+            "Sig til ved ankomsten, hvis du har brug for hjælp med Panda-liften. En livredder henter den; koldtvandskarret er undtaget. Der er også en lift mellem vådcaféens og 50 m-bassinets niveauer.",
+            "Der er rampe med automatisk dør ved indgangen, udlånskørestole og rollatorer til badet samt tilgængeligt omklædningsrum med seng og lift, badestol og brede døre.",
+            "Aqua Baby-hold kræver tilmelding; almindelig adgang til babybassinet er ikke det samme som en plads på et hold. Boblebænken er en del af babybassinet, ikke et separat spabad.",
+            "Ved 50 m-bassinet er der 1 m- og 3 m-vipper; se bassinets egen plan for adgang."
+          ],
+          "links": [
+            {
+              "title": "Se åbningstider og adgang",
+              "url": "https://www.roskildebadene.dk/da-dk/"
+            },
+            {
+              "url": "https://www.roskildebadene.dk/da-dk/abningstider/",
+              "title": "Åbningstider og bassiner"
+            },
+            {
+              "title": "Bassiner og temperaturer",
+              "url": "https://www.roskildebadene.dk/da-dk/vores-svommehaller/roskilde-badet/faciliteter/bassiner/"
+            },
+            {
+              "title": "Adgangsforhold og hjælp til lift",
+              "url": "https://www.roskildebadene.dk/da-dk/vores-svommehaller/roskilde-badet/badegaest/handicapforhold/"
+            },
+            {
+              "title": "Baderegler og billetsalg",
+              "url": "https://www.roskildebadene.dk/da-dk/vores-svommehaller/roskilde-badet/badegaest/ordensregler/"
+            },
+            {
+              "title": "Tilmelding til Aqua Baby",
+              "url": "https://www.roskildebadene.dk/da-dk/aktiviteter/aqua-baby/"
+            }
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://www.roskildebadene.dk/media/mrxoiypk/svommere-i-50-meter-bassinet-med-gaester-i-cafeen.jpg?width=1200&height=630&v=1dc1295434191f0",
+            "source": "https://www.roskildebadene.dk/da-dk/",
+            "publisher": "Roskilde Badene",
+            "caption": "Simbassäng",
+            "cover": true
+          }
+        ],
+        "contact": {
+          "source": "https://www.roskildebadene.dk/da-dk/",
+          "phone": "46 31 62 70",
+          "phoneSource": "https://www.roskildebadene.dk/da-dk/",
+          "email": "roskildebadene@roskilde.dk",
+          "emailSource": "https://www.roskildebadene.dk/da-dk/"
+        }
+      }
+    ]
+  },
+  {
+    "id": "dk-greve-svoemmehal",
+    "name": "Greve Svømmehal",
+    "municipality": "Greve",
+    "municipalityCode": "253",
+    "operator": "",
+    "directory": "https://svomning.dk/haller/",
+    "sections": [
+      {
+        "id": "dk-greve-svoemmehal",
+        "name": "Greve Svømmehal",
+        "environment": "indoor",
+        "address": "Jørgen Bachs Plads 1, 2670 Greve",
+        "location": [
+          55.5808675,
+          12.292124
+        ],
+        "website": "https://gsh.dk/",
+        "hours": [
+          {
+            "kind": "swim",
+            "label": "Offentlig svømning",
+            "source": {
+              "url": "https://gsh.dk/gaester/aabningstider",
+              "checkedAt": "2026-12-16T20:45:26.806Z"
+            },
+            "validFrom": "2026-12-11",
+            "validTo": "2027-01-17",
+            "week": [
+              [
+                {
+                  "start": 510,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 510,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 510,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 510,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 510,
+                  "end": 1080
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 870
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 870
+                }
+              ]
+            ],
+            "notes": [],
+            "facilityOnly": true
+          },
+          {
+            "kind": "swim",
+            "label": "Tidlig svømning – kun med klippe- eller periodekort",
+            "source": {
+              "url": "https://gsh.dk/gaester/aabningstider",
+              "checkedAt": "2026-12-16T20:45:26.806Z"
+            },
+            "validFrom": "2026-12-11",
+            "validTo": "2027-01-17",
+            "week": [
+              [
+                {
+                  "start": 390,
+                  "end": 510,
+                  "restricted": true,
+                  "note": "Kun gæster med gyldigt klippe- eller periodekort før det almindelige billetsalg."
+                }
+              ],
+              [
+                {
+                  "start": 390,
+                  "end": 510,
+                  "restricted": true,
+                  "note": "Kun gæster med gyldigt klippe- eller periodekort før det almindelige billetsalg."
+                }
+              ],
+              [
+                {
+                  "start": 390,
+                  "end": 510,
+                  "restricted": true,
+                  "note": "Kun gæster med gyldigt klippe- eller periodekort før det almindelige billetsalg."
+                }
+              ],
+              [
+                {
+                  "start": 390,
+                  "end": 510,
+                  "restricted": true,
+                  "note": "Kun gæster med gyldigt klippe- eller periodekort før det almindelige billetsalg."
+                }
+              ],
+              [
+                {
+                  "start": 390,
+                  "end": 510,
+                  "restricted": true,
+                  "note": "Kun gæster med gyldigt klippe- eller periodekort før det almindelige billetsalg."
+                }
+              ],
+              [],
+              []
+            ],
+            "notes": [
+              "Kun gæster med gyldigt klippe- eller periodekort før det almindelige billetsalg."
+            ],
+            "facilityOnly": true
+          },
+          {
+            "kind": "entry",
+            "label": "Sidste indgang",
+            "source": {
+              "url": "https://gsh.dk/gaester/aabningstider",
+              "checkedAt": "2026-12-16T20:45:26.806Z"
+            },
+            "validFrom": "2026-12-11",
+            "validTo": "2027-01-17",
+            "week": [
+              [
+                {
+                  "start": 510,
+                  "end": 1170
+                }
+              ],
+              [
+                {
+                  "start": 510,
+                  "end": 1170
+                }
+              ],
+              [
+                {
+                  "start": 510,
+                  "end": 1170
+                }
+              ],
+              [
+                {
+                  "start": 510,
+                  "end": 1170
+                }
+              ],
+              [
+                {
+                  "start": 510,
+                  "end": 1050
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 840
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 840
+                }
+              ]
+            ],
+            "notes": [
+              "Den anførte sluttid for svømning er opkald fra bassinerne. Indgang og billetsalg lukker 30 minutter før og bygningen skal forlades 30 minutter efter.",
+              "I juleferien er sidste indgang kl. 14.00, opkald kl. 14.30 og bygningen skal forlades kl. 15.00.",
+              "Den 16. januar er sidste indgang kl. 11.00, opkald kl. 11.30 og udgang senest kl. 12.00."
+            ]
+          },
+          {
+            "kind": "swim",
+            "label": "Tidlig julesvømning – før billetsalget",
+            "source": {
+              "url": "https://gsh.dk/gaester/aabningstider",
+              "checkedAt": "2026-12-16T20:45:26.806Z"
+            },
+            "validFrom": "2026-12-21",
+            "validTo": "2027-01-03",
+            "week": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "notes": [
+              "Billetsalget åbner kl. 08.00. Adgang før dette er ikke bekræftet for enkeltbilletter."
+            ],
+            "facilityOnly": true
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "from": "2026-12-21",
+            "to": "2026-12-21",
+            "kind": "swim",
+            "label": "Offentlig svømning",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 870
+              }
+            ]
+          },
+          {
+            "from": "2026-12-21",
+            "to": "2026-12-21",
+            "kind": "entry",
+            "label": "Sidste indgang",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 840
+              }
+            ]
+          },
+          {
+            "from": "2026-12-21",
+            "to": "2026-12-21",
+            "kind": "swim",
+            "label": "Tidlig svømning – kun med klippe- eller periodekort",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-21",
+            "to": "2026-12-21",
+            "kind": "swim",
+            "label": "Tidlig julesvømning – før billetsalget",
+            "intervals": [
+              {
+                "start": 420,
+                "end": 480,
+                "restricted": true,
+                "note": "Billetsalget åbner kl. 08.00. Adgang før dette er ikke bekræftet for enkeltbilletter."
+              }
+            ]
+          },
+          {
+            "from": "2026-12-22",
+            "to": "2026-12-22",
+            "kind": "swim",
+            "label": "Offentlig svømning",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 870
+              }
+            ]
+          },
+          {
+            "from": "2026-12-22",
+            "to": "2026-12-22",
+            "kind": "entry",
+            "label": "Sidste indgang",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 840
+              }
+            ]
+          },
+          {
+            "from": "2026-12-22",
+            "to": "2026-12-22",
+            "kind": "swim",
+            "label": "Tidlig svømning – kun med klippe- eller periodekort",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-22",
+            "to": "2026-12-22",
+            "kind": "swim",
+            "label": "Tidlig julesvømning – før billetsalget",
+            "intervals": [
+              {
+                "start": 420,
+                "end": 480,
+                "restricted": true,
+                "note": "Billetsalget åbner kl. 08.00. Adgang før dette er ikke bekræftet for enkeltbilletter."
+              }
+            ]
+          },
+          {
+            "from": "2026-12-23",
+            "to": "2026-12-23",
+            "kind": "swim",
+            "label": "Offentlig svømning",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 870
+              }
+            ]
+          },
+          {
+            "from": "2026-12-23",
+            "to": "2026-12-23",
+            "kind": "entry",
+            "label": "Sidste indgang",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 840
+              }
+            ]
+          },
+          {
+            "from": "2026-12-23",
+            "to": "2026-12-23",
+            "kind": "swim",
+            "label": "Tidlig svømning – kun med klippe- eller periodekort",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-23",
+            "to": "2026-12-23",
+            "kind": "swim",
+            "label": "Tidlig julesvømning – før billetsalget",
+            "intervals": [
+              {
+                "start": 420,
+                "end": 480,
+                "restricted": true,
+                "note": "Billetsalget åbner kl. 08.00. Adgang før dette er ikke bekræftet for enkeltbilletter."
+              }
+            ]
+          },
+          {
+            "from": "2026-12-24",
+            "to": "2026-12-24",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-25",
+            "to": "2026-12-25",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-26",
+            "to": "2026-12-26",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-27",
+            "to": "2026-12-27",
+            "kind": "swim",
+            "label": "Offentlig svømning",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 870
+              }
+            ]
+          },
+          {
+            "from": "2026-12-27",
+            "to": "2026-12-27",
+            "kind": "entry",
+            "label": "Sidste indgang",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 840
+              }
+            ]
+          },
+          {
+            "from": "2026-12-27",
+            "to": "2026-12-27",
+            "kind": "swim",
+            "label": "Tidlig svømning – kun med klippe- eller periodekort",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-27",
+            "to": "2026-12-27",
+            "kind": "swim",
+            "label": "Tidlig julesvømning – før billetsalget",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-28",
+            "to": "2026-12-28",
+            "kind": "swim",
+            "label": "Offentlig svømning",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 870
+              }
+            ]
+          },
+          {
+            "from": "2026-12-28",
+            "to": "2026-12-28",
+            "kind": "entry",
+            "label": "Sidste indgang",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 840
+              }
+            ]
+          },
+          {
+            "from": "2026-12-28",
+            "to": "2026-12-28",
+            "kind": "swim",
+            "label": "Tidlig svømning – kun med klippe- eller periodekort",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-28",
+            "to": "2026-12-28",
+            "kind": "swim",
+            "label": "Tidlig julesvømning – før billetsalget",
+            "intervals": [
+              {
+                "start": 420,
+                "end": 480,
+                "restricted": true,
+                "note": "Billetsalget åbner kl. 08.00. Adgang før dette er ikke bekræftet for enkeltbilletter."
+              }
+            ]
+          },
+          {
+            "from": "2026-12-29",
+            "to": "2026-12-29",
+            "kind": "swim",
+            "label": "Offentlig svømning",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 870
+              }
+            ]
+          },
+          {
+            "from": "2026-12-29",
+            "to": "2026-12-29",
+            "kind": "entry",
+            "label": "Sidste indgang",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 840
+              }
+            ]
+          },
+          {
+            "from": "2026-12-29",
+            "to": "2026-12-29",
+            "kind": "swim",
+            "label": "Tidlig svømning – kun med klippe- eller periodekort",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-29",
+            "to": "2026-12-29",
+            "kind": "swim",
+            "label": "Tidlig julesvømning – før billetsalget",
+            "intervals": [
+              {
+                "start": 420,
+                "end": 480,
+                "restricted": true,
+                "note": "Billetsalget åbner kl. 08.00. Adgang før dette er ikke bekræftet for enkeltbilletter."
+              }
+            ]
+          },
+          {
+            "from": "2026-12-30",
+            "to": "2026-12-30",
+            "kind": "swim",
+            "label": "Offentlig svømning",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 870
+              }
+            ]
+          },
+          {
+            "from": "2026-12-30",
+            "to": "2026-12-30",
+            "kind": "entry",
+            "label": "Sidste indgang",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 840
+              }
+            ]
+          },
+          {
+            "from": "2026-12-30",
+            "to": "2026-12-30",
+            "kind": "swim",
+            "label": "Tidlig svømning – kun med klippe- eller periodekort",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-30",
+            "to": "2026-12-30",
+            "kind": "swim",
+            "label": "Tidlig julesvømning – før billetsalget",
+            "intervals": [
+              {
+                "start": 420,
+                "end": 480,
+                "restricted": true,
+                "note": "Billetsalget åbner kl. 08.00. Adgang før dette er ikke bekræftet for enkeltbilletter."
+              }
+            ]
+          },
+          {
+            "from": "2026-12-31",
+            "to": "2026-12-31",
+            "intervals": []
+          },
+          {
+            "from": "2027-01-01",
+            "to": "2027-01-01",
+            "intervals": []
+          },
+          {
+            "from": "2027-01-02",
+            "to": "2027-01-02",
+            "kind": "swim",
+            "label": "Offentlig svømning",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 870
+              }
+            ]
+          },
+          {
+            "from": "2027-01-02",
+            "to": "2027-01-02",
+            "kind": "entry",
+            "label": "Sidste indgang",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 840
+              }
+            ]
+          },
+          {
+            "from": "2027-01-02",
+            "to": "2027-01-02",
+            "kind": "swim",
+            "label": "Tidlig svømning – kun med klippe- eller periodekort",
+            "intervals": []
+          },
+          {
+            "from": "2027-01-02",
+            "to": "2027-01-02",
+            "kind": "swim",
+            "label": "Tidlig julesvømning – før billetsalget",
+            "intervals": []
+          },
+          {
+            "from": "2027-01-03",
+            "to": "2027-01-03",
+            "kind": "swim",
+            "label": "Offentlig svømning",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 870
+              }
+            ]
+          },
+          {
+            "from": "2027-01-03",
+            "to": "2027-01-03",
+            "kind": "entry",
+            "label": "Sidste indgang",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 840
+              }
+            ]
+          },
+          {
+            "from": "2027-01-03",
+            "to": "2027-01-03",
+            "kind": "swim",
+            "label": "Tidlig svømning – kun med klippe- eller periodekort",
+            "intervals": []
+          },
+          {
+            "from": "2027-01-03",
+            "to": "2027-01-03",
+            "kind": "swim",
+            "label": "Tidlig julesvømning – før billetsalget",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-19",
+            "to": "2026-12-20",
+            "unconfirmed": true
+          },
+          {
+            "from": "2027-01-04",
+            "to": "2027-01-04",
+            "unconfirmed": true
+          },
+          {
+            "from": "2027-01-16",
+            "to": "2027-01-16",
+            "kind": "swim",
+            "label": "Offentlig svømning",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 690
+              }
+            ]
+          },
+          {
+            "from": "2027-01-16",
+            "to": "2027-01-16",
+            "kind": "entry",
+            "label": "Sidste indgang",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 660
+              }
+            ]
+          }
+        ],
+        "notices": [],
+        "pools": [
+          {
+            "name": "25 m bassin",
+            "length": 25,
+            "kind": "lap",
+            "lanes": 8,
+            "lanesSource": {
+              "url": "https://svomning.dk/haller/haller_info.php?id=47&tilf=111",
+              "checkedAt": "2026-12-07T15:38:04.198Z"
+            },
+            "temperatureApproximate": 26.8,
+            "temperatureSource": {
+              "url": "https://gsh.dk/gaester/aktiviteter",
+              "checkedAt": "2026-12-11T11:36:00.000Z"
+            }
+          },
+          {
+            "name": "21 m bassin",
+            "kind": "lap",
+            "length": 21,
+            "temperatureApproximate": 29,
+            "temperatureSource": {
+              "url": "https://gsh.dk/gaester/aktiviteter",
+              "checkedAt": "2026-12-11T11:36:00.000Z"
+            }
+          },
+          {
+            "name": "Undervisningsbassin",
+            "kind": "teaching",
+            "length": 10,
+            "temperatureApproximate": 31,
+            "temperatureSource": {
+              "url": "https://gsh.dk/gaester/aktiviteter",
+              "checkedAt": "2026-12-11T11:36:00.000Z"
+            }
+          },
+          {
+            "name": "Børnebassin",
+            "kind": "leisure",
+            "temperatureApproximate": 33,
+            "temperatureSource": {
+              "url": "https://gsh.dk/gaester/aktiviteter",
+              "checkedAt": "2026-12-11T11:36:00.000Z"
+            }
+          },
+          {
+            "name": "Babybassin",
+            "kind": "leisure",
+            "temperatureApproximate": 33,
+            "temperatureSource": {
+              "url": "https://gsh.dk/gaester/aktiviteter",
+              "checkedAt": "2026-12-11T11:36:00.000Z"
+            }
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://gsh.dk/gaester/aabningstider",
+              "checkedAt": "2026-12-11T12:46:47.166Z"
+            }
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": true,
+            "source": {
+              "url": "https://gsh.dk/gaester/aabningstider",
+              "checkedAt": "2026-12-11T12:46:47.166Z"
+            }
+          },
+          "classes": {
+            "available": true,
+            "source": {
+              "url": "https://gsh.dk/gaester/aktiviteter",
+              "checkedAt": "2026-12-11T11:36:00.000Z"
+            }
+          },
+          "divingTower": {
+            "available": true,
+            "source": {
+              "url": "https://gsh.dk/gaester/aktiviteter",
+              "checkedAt": "2026-12-11T11:36:00.000Z"
+            }
+          },
+          "babysim": {
+            "available": true,
+            "source": {
+              "url": "https://gsh.dk/gaester/aktiviteter",
+              "checkedAt": "2026-12-11T11:36:00.000Z"
+            }
+          },
+          "accessible": {
+            "available": true,
+            "source": {
+              "url": "https://gsh.dk/gaester/adgangsforhold-for-handicappede",
+              "checkedAt": "2026-12-11T11:36:00.000Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://gsh.dk/gaester/aabningstider",
+            "checkedAt": "2026-12-16T20:45:26.806Z"
+          },
+          "facts": {
+            "url": "https://svomning.dk/haller/haller_info.php?id=47&tilf=111",
+            "checkedAt": "2026-12-07T15:38:04.198Z"
+          },
+          "poolMeasurements": {
+            "url": "https://gsh.dk/gaester/aktiviteter",
+            "checkedAt": "2026-12-11T11:36:00.000Z"
+          },
+          "directory": {
+            "url": "https://svomning.dk/haller/",
+            "checkedAt": "2026-12-07T15:38:04.198Z"
+          },
+          "visit": {
+            "url": "https://gsh.dk/gaester/aktiviteter",
+            "checkedAt": "2026-12-11T11:36:00.000Z"
+          },
+          "contact": {
+            "url": "https://gsh.dk/",
+            "checkedAt": "2026-12-30T04:21:56.268Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Springbassinet måler 25 × 21 m og bruges på tværs (21 m), når tårne og vipper er åbne. Bassin- og banereservationer påvirker mulighederne for motionssvømning.",
+            "Separat børnebassin og babybassin, mindre rutsjebane i undervisningsbassinet. Babybassin har særlig adgang til genoptræning på hverdage uden for skoleferierne.",
+            "Niveaufri adgang til bassinområderne bortset fra babybassinet. Der er ikke adgang til bassinerne via handicaplift. Separat omklædning, kørestol og rollator kan stilles til rådighed."
+          ],
+          "links": [
+            {
+              "title": "Se åbningstider og adgang",
+              "url": "https://gsh.dk/"
+            },
+            {
+              "title": "Bassiner og faciliteter",
+              "url": "https://gsh.dk/gaester/aktiviteter"
+            },
+            {
+              "title": "Tilgængelighed og omklædning",
+              "url": "https://gsh.dk/gaester/adgangsforhold-for-handicappede"
+            },
+            {
+              "title": "Officielt billede: motionsbassinet",
+              "url": "https://gsh.dk/media/pqnds0en/bassiner4.jpg"
+            },
+            {
+              "title": "Officielt billede: rutsjebanen",
+              "url": "https://gsh.dk/media/pwwjbchj/rutsjebane.jpg"
+            },
+            {
+              "title": "Officielt billede: tårne og vipper",
+              "url": "https://gsh.dk/media/1vlmez5x/vipper4.jpg"
+            }
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://gsh.dk/media/3ymbhdqo/boernebassiner5.jpg?width=420&height=300&format=jpg&quality=100&bgcolor=fff&v=1d7e11d6ef57440",
+            "source": "https://gsh.dk/",
+            "publisher": "gsh.dk",
+            "caption": "Simbassäng",
+            "cover": true
+          }
+        ],
+        "admission": [
+          {
+            "url": "https://gsh.dk/gaester/priser",
+            "checkedAt": "2026-12-30T04:23:23.230Z",
+            "title": "Entré",
+            "scope": "Enkeltbillet til svømmehallen",
+            "prices": [
+              "Voksen fra 16 år 78 kr.",
+              "Børn under 16 år og pensionister fra 67 år 39 kr.",
+              "Studerende med gyldigt studiekort 51 kr.",
+              "I weekender og ferier betaler voksne 68 kr. og børn og seniorer 34 kr."
+            ],
+            "terms": []
+          }
+        ],
+        "contact": {
+          "source": "https://gsh.dk/",
+          "phone": "43 97 95 27",
+          "phoneSource": "https://gsh.dk/",
+          "email": "gsh@greve.dk",
+          "emailSource": "https://gsh.dk/"
+        }
+      }
+    ]
+  },
+  {
+    "id": "dk-oelstykke-svoemmehal",
+    "name": "Ølstykke Svømmehal",
+    "municipality": "Egedal",
+    "municipalityCode": "240",
+    "operator": "Egedal Kommune",
+    "directory": "https://www.egedalkommune.dk/mit-liv/kultur-fritid-og-idraet/idraetsanlaeg-og-svoemmehaller/oelstykke-svoemmehal",
+    "sections": [
+      {
+        "id": "dk-oelstykke-svoemmehal",
+        "name": "Ølstykke Svømmehal",
+        "environment": "indoor",
+        "address": "Stadionvej 14, 3650 Ølstykke",
+        "location": [
+          55.7815147,
+          12.1475315
+        ],
+        "website": "https://www.egedalkommune.dk/mit-liv/kultur-fritid-og-idraet/idraetsanlaeg-og-svoemmehaller/oelstykke-svoemmehal",
+        "hours": [
+          {
+            "kind": "swim",
+            "label": "Offentlig svømning",
+            "source": {
+              "url": "https://www.egedalkommune.dk/mit-liv/kultur-fritid-og-idraet/idraetsanlaeg-og-svoemmehaller/oelstykke-svoemmehal",
+              "checkedAt": "2026-12-16T10:45:09.815Z"
+            },
+            "validFrom": "2026-12-11",
+            "validTo": "2027-01-17",
+            "week": [
+              [
+                {
+                  "start": 390,
+                  "end": 585
+                }
+              ],
+              [
+                {
+                  "start": 900,
+                  "end": 1065
+                }
+              ],
+              [
+                {
+                  "start": 390,
+                  "end": 705
+                }
+              ],
+              [
+                {
+                  "start": 900,
+                  "end": 1065
+                }
+              ],
+              [
+                {
+                  "start": 390,
+                  "end": 585
+                },
+                {
+                  "start": 900,
+                  "end": 1065
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 705
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 945
+                }
+              ]
+            ],
+            "notes": [
+              "Tiderne viser, hvornår du skal op af vandet. De særskilte voksentider tirsdag og torsdag kl. 20.00–22.00 (+16 ifølge tabellen) er ikke medregnet. Kommunen beskriver torsdag aften som rolig svømning for personer over 16 år, uden vipper og skumlegetøj.",
+              "Der kan være skolesvømning i 25-meterbassinet. Det varme bassin er forbeholdt babyer og ældre; børn skal være sammen med en voksen (+16 ifølge kommunen).",
+              "Kommunens juleliste siger «Juledag» uden at præcisere 2. juledag. Tiden 26. december er ikke bekræftet. Se svømmehallens side for akutte driftsændringer."
+            ],
+            "facilityOnly": true
+          },
+          {
+            "kind": "entry",
+            "label": "Seneste indgang",
+            "source": {
+              "url": "https://www.egedalkommune.dk/mit-liv/kultur-fritid-og-idraet/idraetsanlaeg-og-svoemmehaller/oelstykke-svoemmehal",
+              "checkedAt": "2026-12-16T10:45:09.815Z"
+            },
+            "validFrom": "2026-12-11",
+            "validTo": "2027-01-17",
+            "week": [
+              [
+                {
+                  "start": 390,
+                  "end": 555
+                }
+              ],
+              [
+                {
+                  "start": 900,
+                  "end": 1035
+                }
+              ],
+              [
+                {
+                  "start": 390,
+                  "end": 675
+                }
+              ],
+              [
+                {
+                  "start": 900,
+                  "end": 1035
+                }
+              ],
+              [
+                {
+                  "start": 390,
+                  "end": 555
+                },
+                {
+                  "start": 900,
+                  "end": 1035
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 675
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 915
+                }
+              ]
+            ],
+            "notes": [
+              "Indgang og billetsalg lukker begge 45 minutter før hallen."
+            ]
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "kind": "swim",
+            "label": "Offentlig svømning",
+            "from": "2026-12-24",
+            "to": "2026-12-24",
+            "intervals": []
+          },
+          {
+            "kind": "swim",
+            "label": "Offentlig svømning",
+            "from": "2026-12-25",
+            "to": "2026-12-25",
+            "intervals": []
+          },
+          {
+            "kind": "swim",
+            "label": "Offentlig svømning",
+            "from": "2026-12-31",
+            "to": "2026-12-31",
+            "intervals": []
+          },
+          {
+            "kind": "swim",
+            "label": "Offentlig svømning",
+            "from": "2027-01-01",
+            "to": "2027-01-01",
+            "intervals": []
+          },
+          {
+            "kind": "swim",
+            "label": "Offentlig svømning",
+            "from": "2026-12-26",
+            "to": "2026-12-26",
+            "unconfirmed": true
+          },
+          {
+            "kind": "entry",
+            "label": "Seneste indgang",
+            "from": "2026-12-24",
+            "to": "2026-12-24",
+            "intervals": []
+          },
+          {
+            "kind": "entry",
+            "label": "Seneste indgang",
+            "from": "2026-12-25",
+            "to": "2026-12-25",
+            "intervals": []
+          },
+          {
+            "kind": "entry",
+            "label": "Seneste indgang",
+            "from": "2026-12-31",
+            "to": "2026-12-31",
+            "intervals": []
+          },
+          {
+            "kind": "entry",
+            "label": "Seneste indgang",
+            "from": "2027-01-01",
+            "to": "2027-01-01",
+            "intervals": []
+          },
+          {
+            "kind": "entry",
+            "label": "Seneste indgang",
+            "from": "2026-12-26",
+            "to": "2026-12-26",
+            "unconfirmed": true
+          }
+        ],
+        "notices": [],
+        "pools": [
+          {
+            "name": "Varmtvandsbassin",
+            "length": 14.5,
+            "kind": "leisure",
+            "width": 11,
+            "temperature": [
+              32.5,
+              32.5
+            ],
+            "temperatureSource": {
+              "url": "https://www.egedalkommune.dk/mit-liv/kultur-fritid-og-idraet/idraetsanlaeg-og-svoemmehaller/oelstykke-svoemmehal",
+              "checkedAt": "2026-12-30T20:15:17.389Z"
+            }
+          },
+          {
+            "name": "Svømmebassin",
+            "kind": "lap",
+            "temperature": [
+              27,
+              27
+            ],
+            "temperatureSource": {
+              "url": "https://www.egedalkommune.dk/mit-liv/kultur-fritid-og-idraet/idraetsanlaeg-og-svoemmehaller/oelstykke-svoemmehal",
+              "checkedAt": "2026-12-30T20:15:17.389Z"
+            }
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://www.egedalkommune.dk/mit-liv/kultur-fritid-og-idraet/idraetsanlaeg-og-svoemmehaller/oelstykke-svoemmehal",
+              "checkedAt": "2026-12-30T20:15:17.389Z"
+            }
+          },
+          "hotTub": {
+            "available": true,
+            "source": {
+              "url": "https://www.egedalkommune.dk/mit-liv/kultur-fritid-og-idraet/idraetsanlaeg-og-svoemmehaller/oelstykke-svoemmehal",
+              "checkedAt": "2026-12-30T20:15:17.389Z"
+            }
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": true,
+            "source": {
+              "url": "https://svoem-laksen.dk/cms/TeamOverviewProgramList.aspx",
+              "checkedAt": "2026-12-30T06:34:31.378Z"
+            },
+            "validTo": "2027-05-31"
+          },
+          "divingTower": {
+            "available": null,
+            "source": {
+              "url": "https://www.egedalkommune.dk/mit-liv/kultur-fritid-og-idraet/idraetsanlaeg-og-svoemmehaller/oelstykke-svoemmehal",
+              "checkedAt": "2026-12-30T04:21:40.639Z"
+            }
+          },
+          "accessible": {
+            "available": true,
+            "source": {
+              "url": "https://godadgang.dk/faktaark/oelstykke-svoemmehal-13876/data",
+              "checkedAt": "2026-12-30T06:04:35.293Z"
+            }
+          },
+          "babysim": {
+            "available": true,
+            "source": {
+              "url": "https://svoem-laksen.dk/cms/TeamOverviewProgramList.aspx",
+              "checkedAt": "2026-12-30T06:34:31.378Z"
+            },
+            "validTo": "2027-05-31"
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://www.egedalkommune.dk/mit-liv/kultur-fritid-og-idraet/idraetsanlaeg-og-svoemmehaller/oelstykke-svoemmehal",
+            "checkedAt": "2026-12-16T10:45:09.815Z"
+          },
+          "facts": {
+            "url": "https://www.egedalkommune.dk/mit-liv/kultur-fritid-og-idraet/idraetsanlaeg-og-svoemmehaller/oelstykke-svoemmehal",
+            "checkedAt": "2026-12-07T15:38:04.198Z"
+          },
+          "contact": {
+            "url": "https://www.egedalkommune.dk/mit-liv/kultur-fritid-og-idraet/idraetsanlaeg-og-svoemmehaller/oelstykke-svoemmehal",
+            "checkedAt": "2026-12-30T04:21:40.639Z"
+          },
+          "poolMeasurements": {
+            "url": "https://www.egedalkommune.dk/mit-liv/kultur-fritid-og-idraet/idraetsanlaeg-og-svoemmehaller/oelstykke-svoemmehal",
+            "checkedAt": "2026-12-30T20:15:17.389Z"
+          },
+          "visit": {
+            "url": "https://www.egedalkommune.dk/mit-liv/kultur-fritid-og-idraet/idraetsanlaeg-og-svoemmehaller/oelstykke-svoemmehal",
+            "checkedAt": "2026-12-30T20:15:17.389Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Sidste indgang er 45 minutter før lukketid. Alle kaldes til omklædning 15 minutter før lukketid."
+          ],
+          "links": [
+            {
+              "title": "Se åbningstider og adgang",
+              "url": "https://www.egedalkommune.dk/mit-liv/kultur-fritid-og-idraet/idraetsanlaeg-og-svoemmehaller/oelstykke-svoemmehal"
+            }
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://vogm.dk/wp-content/uploads/px1000_660_DSC7011-4-1000x630-1.jpg",
+            "source": "https://vogm.dk/projekter/oelstykke-svoemmehal/",
+            "publisher": "Egedal Kommune",
+            "caption": "Simbassäng",
+            "cover": true
+          }
+        ],
+        "contact": {
+          "source": "https://www.egedalkommune.dk/mit-liv/kultur-fritid-og-idraet/idraetsanlaeg-og-svoemmehaller/oelstykke-svoemmehal",
+          "phone": "72 59 63 25",
+          "phoneSource": "https://www.egedalkommune.dk/mit-liv/kultur-fritid-og-idraet/idraetsanlaeg-og-svoemmehaller/oelstykke-svoemmehal",
+          "email": "olstykkesvommehal@egekom.dk",
+          "emailSource": "https://www.egedalkommune.dk/mit-liv/kultur-fritid-og-idraet/idraetsanlaeg-og-svoemmehaller/oelstykke-svoemmehal"
+        },
+        "admission": [
+          {
+            "url": "https://www.egedalkommune.dk/mit-liv/kultur-fritid-og-idraet/idraetsanlaeg-og-svoemmehaller/oelstykke-svoemmehal",
+            "checkedAt": "2026-12-30T20:15:17.389Z",
+            "title": "Entré",
+            "scope": "Enkeltbillet",
+            "prices": [
+              "Voksen 16–64 år 49 kr.",
+              "Barn under 16 år eller pensionist fra 65 år 30 kr."
+            ],
+            "terms": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dk-vadum-svoemmehal",
+    "name": "Vadum Svømmehal",
+    "municipality": "Aalborg",
+    "municipalityCode": "851",
+    "operator": "",
+    "directory": "https://svomning.dk/haller/",
+    "sections": [
+      {
+        "id": "dk-vadum-svoemmehal",
+        "name": "Vadum Svømmehal",
+        "environment": "indoor",
+        "address": "Søndermarken 20, 9430 Vadum",
+        "location": [
+          57.1188414,
+          9.8524738
+        ],
+        "website": "https://www.vadumsvoemmehal.dk/",
+        "hours": [
+          {
+            "label": "Offentlig svømning",
+            "kind": "swim",
+            "poolLength": 25,
+            "week": [
+              [
+                {
+                  "start": 480,
+                  "end": 580,
+                  "restricted": true,
+                  "note": "Morgensvømning: seneste indgang ikke oplyst"
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 580,
+                  "restricted": true,
+                  "note": "Morgensvømning: seneste indgang ikke oplyst"
+                },
+                {
+                  "start": 840,
+                  "end": 1180
+                }
+              ],
+              [
+                {
+                  "start": 840,
+                  "end": 1240
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 580,
+                  "restricted": true,
+                  "note": "Morgensvømning: seneste indgang ikke oplyst"
+                },
+                {
+                  "start": 840,
+                  "end": 1180
+                }
+              ],
+              null,
+              [
+                {
+                  "start": 540,
+                  "end": 880
+                }
+              ],
+              null
+            ],
+            "validFrom": "2026-12-11",
+            "validTo": "2027-01-01",
+            "notes": [
+              "Morgensvømning mandag, tirsdag og torsdag kl. 08.00–09.40. Ud af omklædningen kl. 10.00. Seneste indgang om morgenen er ikke oplyst.",
+              "Ved dag- og aftensvømning lukker billetsalg og døre en time før hallen. Op af vandet 20 minutter før hallen lukker.",
+              "Banetallene viser offentlig tildeling, ikke hvor mange baner der er fri for andre svømmere. Klubbens vejledende tider kan ændres."
+            ],
+            "source": {
+              "url": "https://www.vadumsvoemmehal.dk/abningstider",
+              "checkedAt": "2026-12-16T08:46:48.341Z"
+            }
+          },
+          {
+            "label": "Sidste indgang (dag og aften)",
+            "kind": "entry",
+            "week": [
+              null,
+              [
+                {
+                  "start": 840,
+                  "end": 1140
+                }
+              ],
+              [
+                {
+                  "start": 840,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 840,
+                  "end": 1140
+                }
+              ],
+              null,
+              [
+                {
+                  "start": 540,
+                  "end": 840
+                }
+              ],
+              null
+            ],
+            "validFrom": "2026-12-11",
+            "validTo": "2027-01-01",
+            "notes": [],
+            "source": {
+              "url": "https://www.vadumsvoemmehal.dk/abningstider",
+              "checkedAt": "2026-12-16T08:46:48.341Z"
+            }
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "from": "2026-12-24",
+            "to": "2026-12-24",
+            "kind": "swim",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-24",
+            "to": "2026-12-24",
+            "kind": "entry",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-25",
+            "to": "2026-12-25",
+            "kind": "swim",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-25",
+            "to": "2026-12-25",
+            "kind": "entry",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-26",
+            "to": "2026-12-26",
+            "kind": "swim",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-26",
+            "to": "2026-12-26",
+            "kind": "entry",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-27",
+            "to": "2026-12-27",
+            "kind": "swim",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-27",
+            "to": "2026-12-27",
+            "kind": "entry",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-28",
+            "to": "2026-12-28",
+            "kind": "swim",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-28",
+            "to": "2026-12-28",
+            "kind": "entry",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-29",
+            "to": "2026-12-29",
+            "kind": "swim",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-29",
+            "to": "2026-12-29",
+            "kind": "entry",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-30",
+            "to": "2026-12-30",
+            "kind": "swim",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-30",
+            "to": "2026-12-30",
+            "kind": "entry",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-31",
+            "to": "2026-12-31",
+            "kind": "swim",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-31",
+            "to": "2026-12-31",
+            "kind": "entry",
+            "intervals": []
+          },
+          {
+            "from": "2027-01-01",
+            "to": "2027-01-01",
+            "kind": "swim",
+            "intervals": []
+          },
+          {
+            "from": "2027-01-01",
+            "to": "2027-01-01",
+            "kind": "entry",
+            "intervals": []
+          }
+        ],
+        "notices": [],
+        "pools": [
+          {
+            "name": "25 m bassin",
+            "length": 25,
+            "kind": "lap",
+            "lanes": 6,
+            "lanesSource": {
+              "url": "https://svomning.dk/haller/haller_info.php?id=197&tilf=111",
+              "checkedAt": "2026-12-07T15:38:04.198Z"
+            },
+            "temperature": [
+              30,
+              30
+            ],
+            "temperatureSource": {
+              "url": "https://www.vadumsvoemmehal.dk/",
+              "checkedAt": "2026-12-30T04:22:01.824Z"
+            }
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": null
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": true,
+            "source": {
+              "url": "https://aalborgsvommeklub.dk/cms/TeamEnrollmentalt.aspx?TeamNameID=70",
+              "checkedAt": "2026-12-30T06:02:18.101Z"
+            }
+          },
+          "accessible": {
+            "available": true,
+            "source": {
+              "url": "https://www.vadumsvoemmehal.dk/",
+              "checkedAt": "2026-12-12T09:21:14.338Z"
+            }
+          },
+          "cafe": {
+            "available": true,
+            "source": {
+              "url": "https://www.vadumsvoemmehal.dk/vadum-cafeteria",
+              "checkedAt": "2026-12-30T04:35:30.800Z"
+            }
+          }
+        },
+        "schedules": [
+          {
+            "title": "Baner afsat til svømmere (25 m)",
+            "url": "https://www.vadumsvoemmehal.dk/abningstider",
+            "from": "2026-12-11",
+            "to": "2026-12-23",
+            "length": 25,
+            "windows": [
+              {
+                "date": "2026-12-14",
+                "start": 480,
+                "end": 555,
+                "publicLanes": 2,
+                "activities": []
+              },
+              {
+                "date": "2026-12-15",
+                "start": 540,
+                "end": 580,
+                "publicLanes": 2,
+                "activities": []
+              },
+              {
+                "date": "2026-12-15",
+                "start": 990,
+                "end": 1155,
+                "publicLanes": 3,
+                "activities": []
+              },
+              {
+                "date": "2026-12-17",
+                "start": 540,
+                "end": 580,
+                "publicLanes": 2,
+                "activities": []
+              },
+              {
+                "date": "2026-12-17",
+                "start": 990,
+                "end": 1170,
+                "publicLanes": 3,
+                "activities": []
+              },
+              {
+                "date": "2026-12-21",
+                "start": 480,
+                "end": 555,
+                "publicLanes": 2,
+                "activities": []
+              },
+              {
+                "date": "2026-12-22",
+                "start": 540,
+                "end": 580,
+                "publicLanes": 2,
+                "activities": []
+              },
+              {
+                "date": "2026-12-22",
+                "start": 990,
+                "end": 1155,
+                "publicLanes": 3,
+                "activities": []
+              }
+            ],
+            "checkedAt": "2026-12-16T08:46:48.341Z"
+          }
+        ],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://www.vadumsvoemmehal.dk/abningstider",
+            "checkedAt": "2026-12-16T08:46:48.341Z"
+          },
+          "facts": {
+            "url": "https://svomning.dk/haller/haller_info.php?id=197&tilf=111",
+            "checkedAt": "2026-12-07T15:38:04.198Z"
+          },
+          "poolMeasurements": {
+            "url": "https://svomning.dk/haller/haller_info.php?id=197&tilf=111",
+            "checkedAt": "2026-12-07T15:38:04.198Z"
+          },
+          "directory": {
+            "url": "https://svomning.dk/haller/",
+            "checkedAt": "2026-12-07T15:38:04.198Z"
+          },
+          "hoursSupplement": {
+            "url": "https://www.vadumsvoemmehal.dk/lukkedage",
+            "checkedAt": "2026-12-16T08:46:48.341Z"
+          },
+          "visit": {
+            "url": "https://www.vadumsvoemmehal.dk/klippekort-og-billetter",
+            "checkedAt": "2026-12-30T21:46:46.142Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Hallen tager kun imod Dankort."
+          ],
+          "links": [
+            {
+              "title": "Se åbningstider og adgang",
+              "url": "https://www.vadumsvoemmehal.dk/"
+            }
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://www.vadumsvoemmehal.dk/images/vadum-svoemmehal.jpg",
+            "source": "https://www.vadumsvoemmehal.dk/",
+            "publisher": "vadumsvoemmehal.dk",
+            "caption": "Exteriör",
+            "cover": true
+          }
+        ],
+        "admission": [
+          {
+            "url": "https://www.vadumsvoemmehal.dk/klippekort-og-billetter",
+            "checkedAt": "2026-12-30T21:46:46.142Z",
+            "title": "Entré",
+            "scope": "Enkeltbillet",
+            "prices": [
+              "Voksen 26 kr. i 2026 og 28 kr. i 2027",
+              "Barn 16 kr. i 2026 og 17 kr. i 2027",
+              "Pensionist 17 kr. i 2026 og 18 kr. i 2027"
+            ],
+            "terms": []
+          }
+        ]
+      }
+    ]
+  }
+]

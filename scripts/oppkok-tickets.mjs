@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { load } from "cheerio";
 import { setTimeout as delay } from "node:timers/promises";
 import { isDeepStrictEqual } from "node:util";
 import { matchesNordicReviewPin } from "./nordic-review-destination.mjs";
@@ -8,6 +9,15 @@ import { reviewSlot, ticketReviewSlots } from "./nordic-review-slots.mjs";
 // These are public, read-only ticket checks. Each Periode URL and the
 // exact prior offer identify one service, including two at Nausta.
 const reviews = [
+  // New offers require a live matching operator booking link and an exact blank or renewed destination.
+  {"section":"no-oppkok-goma","name":"OPPKOK Goma","website":"https://www.oppkokbadstue.no/badstuer/goma","url":"https://minside.periode.no/booking/rI4ilDCKBFEZCvpOOksR/9EvD2HpDg8zC5HRC08sw","checkedAt":"2026-12-31T05:47:00.000Z","title":"OPPKOK AS","digest":"2377af01541b63c1cd9d9ddf375299feab4caf48f5b50bf8f60118b8d777aeb1","operatorPage":"https://oppkokbadstue.no/badstuer/goma","operatorName":"Goma","mode":"Fellesbadstue","access":"bookingRequired","destination":["OPPKOK Goma","OPPKOK","1505","OPPKOK Goma",null,"indoor",true],"offer":{"title":"Priser og billetter","scope":"Goma · fellesbadstue","prices":["Drop-in 200 kr","Barn under 16 år 90 kr"],"terms":["Medlemsvilkår vises ved innlogging.","Maks åtte personer i fellesøkten."]}},
+  {"section":"no-oppkok-andalsnes","name":"OPPKOK Åndalsnes","website":"https://www.oppkokbadstue.no/badstuer/andalsnes","url":"https://minside.periode.no/booking/rI4ilDCKBFEZCvpOOksR/9xNBW5gjGGk4HvPv24Or","checkedAt":"2026-12-31T05:47:00.000Z","title":"OPPKOK AS","digest":"ebd57b94b757cd757c5c3a48d062fce36e7882eebb3f1d77d0f6e3b8c449a08b","operatorPage":"https://oppkokbadstue.no/badstuer/andalsnes","operatorName":"Åndalsnes","mode":"Book her","access":"privateHire","destination":["OPPKOK Åndalsnes","OPPKOK","1539","OPPKOK Åndalsnes",null,"indoor",true],"offer":{"title":"Priser og billetter","scope":"Åndalsnes · privat booking","prices":["Per person 250 kr","Medlem 150 kr"],"terms":["Kontroller gruppestørrelsen i bestillingen."]}},
+  {"section":"no-oppkok-elnesvagen","name":"OPPKOK Elnesvågen","website":"https://www.oppkokbadstue.no/badstuer/elnesvagen","url":"https://minside.periode.no/booking/rI4ilDCKBFEZCvpOOksR/NBDL5Rc7T67436LUMnTd","checkedAt":"2026-12-31T05:47:00.000Z","title":"OPPKOK AS","digest":"8a1d7a278fde9972f092e8edbfe85c07a040a570a9d25e30ff8de085e0a4ca1f","operatorPage":"https://oppkokbadstue.no/badstuer/elnesvagen","operatorName":"Elnesvågen","mode":"Book her","access":"privateHire","destination":["OPPKOK Elnesvågen","OPPKOK Elnesvågen","1579","OPPKOK Elnesvågen","6440 Elnesvågen","indoor",true],"offer":{"title":"Priser og billetter","scope":"Elnesvågen · privat booking for 1–8 personer","prices":["Voksen 200 kr","Barn under 16 år 90 kr","Medlem 150 kr"],"terms":[]},"alternativeDigest":"f8dc0880855e7c70ff482dcdce963c34c1ce2b0515bc28bd098b6b48461f86ff"},
+  {"section":"no-oppkok-geiranger","name":"OPPKOK Geiranger","website":"https://www.oppkokbadstue.no/badstuer/geiranger","url":"https://minside.periode.no/booking/rI4ilDCKBFEZCvpOOksR/mAy2ScgpWVWZCHhofluh","checkedAt":"2026-12-31T05:47:00.000Z","title":"OPPKOK AS","digest":"64d7488c4cb06b6eb742f6efb7b8d06ed612db9bc92cbc676e2cc7ce1514cc72","operatorPage":"https://oppkokbadstue.no/badstuer/geiranger","operatorName":"Geiranger","mode":"Book her","access":"privateHire","destination":["OPPKOK Geiranger","OPPKOK","1525","OPPKOK Geiranger",null,"indoor",true],"offer":{"title":"Priser og billetter","scope":"Geiranger · privat booking for 2–8 personer","prices":["Per person 250 kr"],"terms":["Bestilling for minst to personer.","Kun utedusjen er oppgitt å være åpen for nedkjøling/bading for øyeblikket."]}},
+  {"section":"no-oppkok-nordlandet","name":"OPPKOK Nordlandet","website":"https://www.oppkokbadstue.no/badstuer/nordlandet","url":"https://minside.periode.no/booking/rI4ilDCKBFEZCvpOOksR/PvjD2ax9aERTgdxRF02Q","checkedAt":"2026-12-31T05:47:00.000Z","title":"OPPKOK AS","digest":"585aa1f5e6692ae26411d700efafc1825df4f72ae7edcbbe4f8f7e39f23702d9","operatorPage":"https://oppkokbadstue.no/badstuer/nordlandet","operatorName":"Nordlandet","mode":"Book her","access":"privateHire","destination":["OPPKOK Nordlandet","OPPKOK","1505","OPPKOK Nordlandet",null,"indoor",true],"offer":{"title":"Priser og billetter","scope":"Nordlandet · privat booking for 1–8 personer","prices":["Voksen 200 kr","Barn under 16 år 90 kr","Medlem 150 kr"],"terms":[]}},
+  {"section":"no-oppkok-sagafjord","name":"OPPKOK Sagafjord","website":"https://www.oppkokbadstue.no/badstuer/sagafjord","url":"https://minside.periode.no/booking/rI4ilDCKBFEZCvpOOksR/t842VNwrkuuFqtcE0gUt","checkedAt":"2026-12-31T05:47:00.000Z","title":"OPPKOK AS","digest":"8d9b70ba3490d4b996010959c017424d9d7185bf9e9a40d66a75689295583494","operatorPage":"https://oppkokbadstue.no/badstuer/sagafjord","operatorName":"Sagafjord","mode":"Book her","access":"privateHire","destination":["OPPKOK Sagafjord","OPPKOK","1520","OPPKOK Sagafjord",null,"indoor",true],"offer":{"title":"Priser og billetter","scope":"Sagafjord · privat booking for 2–8 personer","prices":["Per person 250 kr","Medlem 150 kr"],"terms":["Bestilling for minst to personer.","Ingen dusj på bygget."]}},
+  {"section":"no-oppkok-villsaugarden","name":"OPPKOK Villsaugården","website":"https://www.oppkokbadstue.no/badstuer/villsaugarden","url":"https://minside.periode.no/booking/rI4ilDCKBFEZCvpOOksR/AXqS3Jz88sTkN9Fs3iMj","checkedAt":"2026-12-31T05:47:00.000Z","title":"OPPKOK AS","digest":"6c984c1fd554e41fb7911fd16e424d554e37b95380cd73675d6b324723a432c0","operatorPage":"https://oppkokbadstue.no/badstuer/villsaugarden","operatorName":"Villsaugården","mode":"Book her","access":"privateHire","destination":["OPPKOK Villsaugården","OPPKOK","1573","OPPKOK Villsaugården",null,"indoor",true],"offer":{"title":"Priser og billetter","scope":"Villsaugården · privat booking for 1–8 personer","prices":["Voksen 200 kr","Barn under 16 år 90 kr","Medlem 150 kr"],"terms":["Andre medlemsvilkår vises ved innlogging."]}},
+  {"section":"no-oppkok-valldal","name":"OPPKOK Valldal","website":"https://valldalfjordhotell.no/tilbud_og_pakker/oppkok-badstue/","url":"https://minside.periode.no/booking/rI4ilDCKBFEZCvpOOksR/u0dUrgNMelcu8lTs1RZ5","checkedAt":"2026-12-31T05:47:00.000Z","title":"OPPKOK AS","digest":"6f1372963e0cd3b65c3f5a7cb68ca4ca7da4c97a49842a75a633fd08fabf322a","operatorPage":"https://oppkokbadstue.no/badstuer/valldal","operatorName":"Valldal","mode":"Book her","access":"privateHire","destination":["OPPKOK Valldal","OPPKOK","1578","OPPKOK Valldal","Valldal Fjordhotell, 6210 Valldal","indoor",true],"offer":{"title":"Priser og billetter","scope":"Valldal Fjordhotell · privat booking via OPPKOK","prices":["Per person 250 kr","Medlem 150 kr"],"terms":["Bestill for minst to personer på denne bestillingssiden."]}},
   {
     section: "no-oppkok-molde-fjordhotell", name: "OPPKOK Molde fjordhotell",
     website: "https://www.oppkokbadstue.no/badstuer/molde-fjordhotell",
@@ -88,7 +98,7 @@ const sha256 = value => createHash("sha256").update(value).digest("hex");
 // identical empty Periode shell. Chromium rendered the individual tariffs.
 const shell = "7d8447482216fbe24a601ce67fd34a88e1a502c9497d26b73f32e099f0418c6b";
 const calendar = / (?:Januar|Februar|Mars|April|Mai|Juni|Juli|August|September|Oktober|November|Desember) man tir ons tor fre lør søn /u;
-const time = /^(?:[01]\d|2[0-3]):[0-5]\d - (?:[01]\d|2[0-3]):[0-5]\d(?: (?:\(\d{1,2}\)|\d{1,2} (?:Drop-in plass(?:er)?|privat booking|Ledige bookinger)))?(?: |$)/u;
+const time = /^(?:[01]\d|2[0-3]):[0-5]\d - (?:[01]\d|2[0-3]):[0-5]\d(?: (?:\(\d{1,2}\)|\d{1,2} (?:Drop-in plass(?:er)?|privat booking|Ledige bookinger)|1 Ledig booking))?(?: |$)/u;
 
 // The venue, service description, conditions and all prices precede the
 // date picker. Ignore only its calendar days, times and remaining capacity.
@@ -110,11 +120,33 @@ export function oppkokPriceArticle(body) {
 function matchingTicket(item, section, checkedAt) {
   if (section?.id !== item.section || section.website !== item.website || section.name !== item.name ||
       !section.reservationOnly || !(Date.parse(checkedAt) >= Date.parse(item.checkedAt))) return;
+  if (item.operatorPage && (section.spaSource !== item.website || section.memberSwimming || section.closure ||
+      section.booking?.length !== 1 || section.booking[0].url !== item.website ||
+      section.nonPublicAccess && section.nonPublicAccess !== item.access)) return;
+  if (item.operatorPage && !section.admission?.length) return true;
   const matches = section.admission?.filter(entry => entry.url === item.url);
   if (matches?.length !== 1) return;
   const [ticket] = matches;
   if (Date.parse(ticket.checkedAt) <= Date.parse(checkedAt) &&
       isDeepStrictEqual(ticket, { ...item.offer, url: item.url, checkedAt: ticket.checkedAt })) return ticket;
+}
+
+const matchesDigest = (item, article) => [item.digest, item.alternativeDigest].includes(sha256(article));
+
+// A currently linked operator page must name the same venue and both exact
+// visible calls-to-action. A stale but reachable booking page is insufficient.
+export function oppkokTicketLinkMatches(item, html) {
+  const $ = load(html);
+  const title = $("head title"), canonical = $("head link[rel~=canonical i]");
+  const text = node => $(node).text().replace(/\s+/gu," ").trim();
+  if (title.length !== 1 || text(title) !== item.operatorName + " — OPPKOK Badstue" ||
+      canonical.length > 1 || canonical.length && canonical.attr("href") !== item.operatorPage ||
+      $("meta[http-equiv=refresh i],base[href]").length) return false;
+  $("script,style,svg,noscript,template,[hidden],[inert],[aria-hidden=true i]").remove();
+  $("[style]").filter((_,el)=>/(?:display\s*:\s*none|visibility\s*:\s*hidden)/iu.test(el.attribs.style)).remove();
+  const main=$("main"),heading=main.find("h1"),links=main.find("a[href]").filter((_,el)=>text(el)===item.mode);
+  return main.length===1 && heading.length===1 && text(heading)==="Book tid i "+item.operatorName+" her" &&
+    links.length===2 && links.toArray().every(el=>el.attribs.href===item.url);
 }
 
 function allowed(request, page, url) {
@@ -154,7 +186,7 @@ async function renderTicket(item) {
       if (attempt) await delay(350);
       const text = await body.innerText({ timeout: 1500 });
       if (page.url() !== item.url || await page.title() !== item.title) throw Error("Unexpected OPPKOK venue");
-      if (previous === text && sha256(oppkokPriceArticle(text)) === item.digest) return text;
+      if (previous === text && matchesDigest(item,oppkokPriceArticle(text))) return text;
       previous = text;
     }
     throw Error("Unconfirmed OPPKOK ticket price or terms");
@@ -174,6 +206,17 @@ async function readTicket(item, url, fetchImpl, canStartSource) {
   if (sha256(html) !== shell || fetchImpl !== globalThis.fetch || !canStartSource()) {
     throw Error("OPPKOK ticket page needs review");
   }
+  if (item.operatorPage) {
+    const linkPage=await fetchNordicSource(item.operatorPage,{retries:0,fetchImpl:async(target,options)=>{
+      if(target!==item.operatorPage)throw Error("Unexpected OPPKOK operator redirect");
+      const response=await fetchImpl(target,options);
+      if(response.status===200&&response.url===target&&!response.redirected&&!response.headers.has("refresh")&&
+        /^text\/html\b/iu.test(response.headers.get("content-type")??""))return response;
+      await response.body?.cancel();
+      throw Error("Unexpected OPPKOK operator page response");
+    }});
+    if(!oppkokTicketLinkMatches(item,linkPage)||!canStartSource())throw Error("OPPKOK operator booking link changed");
+  }
   return renderTicket(item);
 }
 
@@ -183,7 +226,7 @@ export function oppkokTicketPages(market, facility, checkedAt, planning, canStar
   const result = [];
   for (const item of reviews) {
     if (facility.id !== item.section || !matchingTicket(item, section, checkedAt) ||
-        !matchesNordicReviewPin(facility, section, [item.name, "OPPKOK", "1506", item.name, null, "indoor", true]) ||
+        !matchesNordicReviewPin(facility, section, item.destination ?? [item.name, "OPPKOK", "1506", item.name, null, "indoor", true]) ||
         (!planning && reviewSlot(checkedAt) % 24 !== slots.get(item.url))) continue;
     result.push({ sectionId: section.id, url: item.url, keys: ["admission"], item,
       readDocument: (url, fetchImpl) => readTicket(item, url, fetchImpl, canStartSource) });
@@ -195,6 +238,7 @@ export function applyOppkokTicket(page, section, body, checkedAt) {
   const { item } = page;
   const ticket = matchingTicket(item, section, checkedAt);
   if (!ticket || page.url !== item.url || page.sectionId !== item.section ||
-      sha256(oppkokPriceArticle(body)) !== item.digest) throw Error("OPPKOK ticket or conditions changed");
-  ticket.checkedAt = checkedAt;
+      !matchesDigest(item,oppkokPriceArticle(body))) throw Error("OPPKOK ticket or conditions changed");
+  if(ticket===true)section.admission=[{...structuredClone(item.offer),url:item.url,checkedAt}];
+  else ticket.checkedAt = checkedAt;
 }

@@ -1,0 +1,1361 @@
+[
+  {
+    "id": "no-oppkok-elnesvagen",
+    "name": "OPPKOK Elnesvågen",
+    "directory": "https://www.oppkokbadstue.no/badstuer/elnesvagen",
+    "municipality": "Hustadvika",
+    "municipalityCode": "1579",
+    "operator": "OPPKOK Elnesvågen",
+    "sections": [
+      {
+        "id": "no-oppkok-elnesvagen",
+        "hours": [
+          {
+            "label": "Privat leie av badstuen",
+            "kind": "swim",
+            "facilityOnly": true,
+            "validFrom": "2026-12-30",
+            "validTo": "2027-01-31",
+            "source": {
+              "url": "https://www.oppkokbadstue.no/badstuer/elnesvagen",
+              "checkedAt": "2026-12-31T05:16:32.962Z"
+            },
+            "week": [
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ]
+            ],
+            "notes": [
+              "Kun privat leie. Du eller gruppen din har badstuen alene.",
+              "Åpningstidene gjelder badstuen. Hver bestilling varer i 90 minutter."
+            ]
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "from": "2026-12-31",
+            "to": "2026-12-31",
+            "kind": "swim",
+            "unconfirmed": true
+          },
+          {
+            "from": "2027-01-01",
+            "to": "2027-01-01",
+            "kind": "swim",
+            "unconfirmed": true
+          }
+        ],
+        "notices": [],
+        "pools": [],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://www.oppkokbadstue.no/badstuer/elnesvagen",
+              "checkedAt": "2026-12-08T00:16:40.647Z"
+            }
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": null
+          }
+        },
+        "schedules": [],
+        "booking": [
+          {
+            "title": "Bestill badstue",
+            "url": "https://www.oppkokbadstue.no/badstuer/elnesvagen"
+          }
+        ],
+        "name": "OPPKOK Elnesvågen",
+        "address": "6440 Elnesvågen",
+        "website": "https://www.oppkokbadstue.no/badstuer/elnesvagen",
+        "environment": "indoor",
+        "spaName": "OPPKOK Elnesvågen",
+        "spaSource": "https://www.oppkokbadstue.no/badstuer/elnesvagen",
+        "reservationOnly": true,
+        "sources": {
+          "facts": {
+            "url": "https://www.oppkokbadstue.no/badstuer/elnesvagen",
+            "checkedAt": "2026-12-08T00:16:40.647Z"
+          },
+          "hours": {
+            "url": "https://www.oppkokbadstue.no/badstuer/elnesvagen",
+            "checkedAt": "2026-12-31T05:16:32.962Z"
+          },
+          "visit": {
+            "url": "https://oppkokbadstue.no/badstuer/elnesvagen",
+            "checkedAt": "2026-12-12T10:55:34.859Z"
+          },
+          "contact": {
+            "url": "https://oppkokbadstue.no/badstuer/elnesvagen",
+            "checkedAt": "2026-12-30T04:23:58.841Z"
+          },
+          "hoursSupplement": {
+            "url": "https://www.oppkokbadstue.no/",
+            "checkedAt": "2026-12-31T05:16:32.962Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Privat booking gir hele badstuen i 90 minutter. Det er plass til omtrent åtte personer."
+          ],
+          "links": [
+            {
+              "title": "Badstue og sjøbad",
+              "url": "https://www.oppkokbadstue.no/badstuer/elnesvagen"
+            },
+            {
+              "title": "Praktisk informasjon",
+              "url": "https://oppkokbadstue.no/badstuer/elnesvagen"
+            }
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://images.squarespace-cdn.com/content/v1/67c45d84fdc6f827ed64fa1e/707ac8f0-312d-468e-8c63-330971202f5f/IMG_6568+2.jpeg",
+            "source": "https://www.oppkokbadstue.no/badstuer/elnesvagen",
+            "publisher": "OPPKOK Badstue",
+            "caption": "Bastun vid vattnet i Elnesvågen",
+            "cover": true
+          }
+        ],
+        "contact": {
+          "source": "https://oppkokbadstue.no/badstuer/elnesvagen",
+          "phone": "70 23 83 33",
+          "phoneSource": "https://oppkokbadstue.no/badstuer/elnesvagen"
+        },
+        "nonPublicAccess": "privateHire"
+      }
+    ]
+  },
+  {
+    "id": "no-oppkok-valldal",
+    "name": "OPPKOK Valldal",
+    "directory": "https://valldalfjordhotell.no/tilbud_og_pakker/oppkok-badstue/",
+    "municipality": "Fjord",
+    "municipalityCode": "1578",
+    "operator": "OPPKOK",
+    "sections": [
+      {
+        "id": "no-oppkok-valldal",
+        "hours": [
+          {
+            "label": "Privat leie av badstuen",
+            "kind": "swim",
+            "facilityOnly": true,
+            "validFrom": "2026-12-30",
+            "validTo": "2027-01-31",
+            "source": {
+              "url": "https://www.oppkokbadstue.no/badstuer/valldal",
+              "checkedAt": "2026-12-31T05:16:32.962Z"
+            },
+            "week": [
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ]
+            ],
+            "notes": [
+              "Kun privat leie. Du eller gruppen din har badstuen alene.",
+              "Åpningstidene gjelder badstuen. Hver bestilling varer i 90 minutter."
+            ]
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "from": "2026-12-31",
+            "to": "2026-12-31",
+            "kind": "swim",
+            "unconfirmed": true
+          },
+          {
+            "from": "2027-01-01",
+            "to": "2027-01-01",
+            "kind": "swim",
+            "unconfirmed": true
+          }
+        ],
+        "notices": [],
+        "pools": [],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://valldalfjordhotell.no/tilbud_og_pakker/oppkok-badstue/",
+              "checkedAt": "2026-12-08T05:18:38.595Z"
+            }
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": null
+          }
+        },
+        "schedules": [],
+        "booking": [
+          {
+            "title": "Bestill badstove",
+            "url": "https://valldalfjordhotell.no/tilbud_og_pakker/oppkok-badstue/"
+          }
+        ],
+        "name": "OPPKOK Valldal",
+        "website": "https://valldalfjordhotell.no/tilbud_og_pakker/oppkok-badstue/",
+        "address": "Valldal Fjordhotell, 6210 Valldal",
+        "environment": "indoor",
+        "spaName": "OPPKOK Valldal",
+        "spaSource": "https://valldalfjordhotell.no/tilbud_og_pakker/oppkok-badstue/",
+        "reservationOnly": true,
+        "sources": {
+          "hours": {
+            "url": "https://www.oppkokbadstue.no/badstuer/valldal",
+            "checkedAt": "2026-12-31T05:16:32.962Z"
+          },
+          "facts": {
+            "url": "https://valldalfjordhotell.no/tilbud_og_pakker/oppkok-badstue/",
+            "checkedAt": "2026-12-08T05:18:38.595Z"
+          },
+          "visit": {
+            "url": "https://oppkokbadstue.no/badstuer/valldal",
+            "checkedAt": "2026-12-12T10:21:16.445Z"
+          },
+          "contact": {
+            "url": "https://valldalfjordhotell.no/tilbud_og_pakker/oppkok-badstue/",
+            "checkedAt": "2026-12-30T04:22:08.908Z"
+          },
+          "hoursSupplement": {
+            "url": "https://www.oppkokbadstue.no/",
+            "checkedAt": "2026-12-31T05:16:32.962Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Badstova kan bestillast av alle. Bestilling utan hotellopphald gjeld grupper på 2–8.",
+            "Badstova er berre til privat bestilling. Ei økt varer i 90 minutt."
+          ],
+          "links": [
+            {
+              "title": "Badstove og tilgang",
+              "url": "https://valldalfjordhotell.no/tilbud_og_pakker/oppkok-badstue/"
+            },
+            {
+              "title": "Praktisk informasjon",
+              "url": "https://oppkokbadstue.no/badstuer/valldal"
+            }
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://valldalfjordhotell.no/wp-content/uploads/sites/11/2026/09/Foto_Kalim_Tulpatowicz_kokk_15-e1788439273770-1024x875.jpg.webp",
+            "source": "https://valldalfjordhotell.no/tilbud_og_pakker/oppkok-badstue/",
+            "publisher": "OPPKOK",
+            "caption": "Bastu",
+            "cover": true
+          }
+        ],
+        "contact": {
+          "source": "https://valldalfjordhotell.no/tilbud_og_pakker/oppkok-badstue/",
+          "phone": "70 33 46 00",
+          "phoneSource": "https://valldalfjordhotell.no/tilbud_og_pakker/oppkok-badstue/",
+          "email": "post@valldalfjordhotell.no",
+          "emailSource": "https://valldalfjordhotell.no/tilbud_og_pakker/oppkok-badstue/"
+        },
+        "nonPublicAccess": "privateHire"
+      }
+    ]
+  },
+  {
+    "id": "no-oppkok-geiranger",
+    "name": "OPPKOK Geiranger",
+    "directory": "https://www.oppkokbadstue.no/badstuer/geiranger",
+    "municipality": "Stranda",
+    "municipalityCode": "1525",
+    "operator": "OPPKOK",
+    "sections": [
+      {
+        "id": "no-oppkok-geiranger",
+        "hours": [
+          {
+            "label": "Privat leie av badstuen",
+            "kind": "swim",
+            "facilityOnly": true,
+            "validFrom": "2026-12-30",
+            "validTo": "2027-01-31",
+            "source": {
+              "url": "https://www.oppkokbadstue.no/badstuer/geiranger",
+              "checkedAt": "2026-12-31T05:16:32.962Z"
+            },
+            "week": [
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ]
+            ],
+            "notes": [
+              "Kun privat leie. Du eller gruppen din har badstuen alene.",
+              "Åpningstidene gjelder badstuen. Hver bestilling varer i 90 minutter."
+            ]
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "from": "2026-12-31",
+            "to": "2026-12-31",
+            "kind": "swim",
+            "unconfirmed": true
+          },
+          {
+            "from": "2027-01-01",
+            "to": "2027-01-01",
+            "kind": "swim",
+            "unconfirmed": true
+          }
+        ],
+        "notices": [],
+        "pools": [],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://www.oppkokbadstue.no/badstuer/geiranger",
+              "checkedAt": "2026-12-12T09:04:36.315Z"
+            }
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": null
+          }
+        },
+        "schedules": [],
+        "booking": [
+          {
+            "title": "Bestill badstue",
+            "url": "https://www.oppkokbadstue.no/badstuer/geiranger"
+          }
+        ],
+        "name": "OPPKOK Geiranger",
+        "website": "https://www.oppkokbadstue.no/badstuer/geiranger",
+        "location": [
+          62.1164744,
+          7.1833846
+        ],
+        "environment": "indoor",
+        "spaName": "OPPKOK Geiranger",
+        "spaSource": "https://www.oppkokbadstue.no/badstuer/geiranger",
+        "reservationOnly": true,
+        "sources": {
+          "hours": {
+            "url": "https://www.oppkokbadstue.no/badstuer/geiranger",
+            "checkedAt": "2026-12-31T05:16:32.962Z"
+          },
+          "facts": {
+            "url": "https://www.oppkokbadstue.no/badstuer/geiranger",
+            "checkedAt": "2026-12-12T09:04:36.315Z"
+          },
+          "contact": {
+            "url": "https://www.oppkokbadstue.no/badstuer/geiranger",
+            "checkedAt": "2026-12-30T04:21:16.925Z"
+          },
+          "hoursSupplement": {
+            "url": "https://www.oppkokbadstue.no/",
+            "checkedAt": "2026-12-31T05:16:32.962Z"
+          }
+        },
+        "visit": {
+          "links": [
+            {
+              "title": "Badstue og bestilling",
+              "url": "https://www.oppkokbadstue.no/badstuer/geiranger"
+            }
+          ],
+          "notes": [
+            "Kun privat bestilling. Du eller gruppen din har badstuen alene i 90 minutter."
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://images.squarespace-cdn.com/content/v1/67c45d84fdc6f827ed64fa1e/8dca8bfb-ffad-41a3-940d-1d7b7ecb6352/Roa-Geiranger-WEBStr-fotograf_andreas_winter-1.jpg?format=1000w",
+            "source": "https://www.oppkokbadstue.no/badstuer/geiranger",
+            "publisher": "Andreas Winter / OPPKOK Badstue",
+            "caption": "Badstuen ved Geirangerfjorden",
+            "cover": true
+          }
+        ],
+        "contact": {
+          "source": "https://www.oppkokbadstue.no/badstuer/geiranger",
+          "phone": "70 23 83 33",
+          "phoneSource": "https://www.oppkokbadstue.no/badstuer/geiranger"
+        },
+        "nonPublicAccess": "privateHire"
+      }
+    ]
+  },
+  {
+    "id": "no-oppkok-andalsnes",
+    "name": "OPPKOK Åndalsnes",
+    "directory": "https://www.oppkokbadstue.no/badstuer/andalsnes",
+    "municipality": "Rauma",
+    "municipalityCode": "1539",
+    "operator": "OPPKOK",
+    "sections": [
+      {
+        "id": "no-oppkok-andalsnes",
+        "hours": [
+          {
+            "label": "Privat leie av badstuen",
+            "kind": "swim",
+            "facilityOnly": true,
+            "validFrom": "2026-12-30",
+            "validTo": "2027-01-31",
+            "source": {
+              "url": "https://www.oppkokbadstue.no/badstuer/andalsnes",
+              "checkedAt": "2026-12-31T05:16:32.962Z"
+            },
+            "week": [
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ]
+            ],
+            "notes": [
+              "Kun privat leie. Du eller gruppen din har badstuen alene.",
+              "Åpningstidene gjelder badstuen. Hver bestilling varer i 90 minutter."
+            ]
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "from": "2026-12-31",
+            "to": "2026-12-31",
+            "kind": "swim",
+            "unconfirmed": true
+          },
+          {
+            "from": "2027-01-01",
+            "to": "2027-01-01",
+            "kind": "swim",
+            "unconfirmed": true
+          }
+        ],
+        "notices": [],
+        "pools": [],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://www.oppkokbadstue.no/badstuer/andalsnes",
+              "checkedAt": "2026-12-12T09:04:36.315Z"
+            }
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": null
+          }
+        },
+        "schedules": [],
+        "booking": [
+          {
+            "title": "Bestill badstue",
+            "url": "https://www.oppkokbadstue.no/badstuer/andalsnes"
+          }
+        ],
+        "name": "OPPKOK Åndalsnes",
+        "website": "https://www.oppkokbadstue.no/badstuer/andalsnes",
+        "location": [
+          62.5681692,
+          7.6867621
+        ],
+        "environment": "indoor",
+        "spaName": "OPPKOK Åndalsnes",
+        "spaSource": "https://www.oppkokbadstue.no/badstuer/andalsnes",
+        "reservationOnly": true,
+        "sources": {
+          "hours": {
+            "url": "https://www.oppkokbadstue.no/badstuer/andalsnes",
+            "checkedAt": "2026-12-31T05:16:32.962Z"
+          },
+          "facts": {
+            "url": "https://www.oppkokbadstue.no/badstuer/andalsnes",
+            "checkedAt": "2026-12-12T09:04:36.315Z"
+          },
+          "visit": {
+            "url": "https://www.oppkokbadstue.no/badstuer/andalsnes",
+            "checkedAt": "2026-12-12T12:19:33.404Z"
+          },
+          "contact": {
+            "url": "https://www.oppkokbadstue.no/badstuer/andalsnes",
+            "checkedAt": "2026-12-30T04:21:18.676Z"
+          },
+          "hoursSupplement": {
+            "url": "https://www.oppkokbadstue.no/",
+            "checkedAt": "2026-12-31T05:16:32.962Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Kun privat bestilling. Du eller gruppen din har badstuen alene i 90 minutter.",
+            "Badstuen har plass til omtrent åtte personer. Det er en liten garderobe med kald dusj og en kuldekulp rett utenfor."
+          ],
+          "links": [
+            {
+              "title": "Badstue og bestilling",
+              "url": "https://www.oppkokbadstue.no/badstuer/andalsnes"
+            }
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://images.squarespace-cdn.com/content/v1/67c45d84fdc6f827ed64fa1e/b4b571b4-91ad-4f06-83b2-b51967dd3da9/IMG_8917.jpeg?format=1000w",
+            "source": "https://www.oppkokbadstue.no/badstuer/andalsnes",
+            "publisher": "OPPKOK Badstue",
+            "caption": "Utsikten fra badstuen i Åndalsnes",
+            "cover": true
+          }
+        ],
+        "contact": {
+          "source": "https://www.oppkokbadstue.no/badstuer/andalsnes",
+          "phone": "70 23 83 33",
+          "phoneSource": "https://www.oppkokbadstue.no/badstuer/andalsnes"
+        },
+        "nonPublicAccess": "privateHire"
+      }
+    ]
+  },
+  {
+    "id": "no-oppkok-nordlandet",
+    "name": "OPPKOK Nordlandet",
+    "directory": "https://www.oppkokbadstue.no/badstuer/nordlandet",
+    "municipality": "Kristiansund",
+    "municipalityCode": "1505",
+    "operator": "OPPKOK",
+    "sections": [
+      {
+        "id": "no-oppkok-nordlandet",
+        "hours": [
+          {
+            "label": "Privat leie av badstuen",
+            "kind": "swim",
+            "facilityOnly": true,
+            "validFrom": "2026-12-30",
+            "validTo": "2027-01-31",
+            "source": {
+              "url": "https://www.oppkokbadstue.no/badstuer/nordlandet",
+              "checkedAt": "2026-12-31T05:16:32.962Z"
+            },
+            "week": [
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ]
+            ],
+            "notes": [
+              "Kun privat leie. Du eller gruppen din har badstuen alene.",
+              "Åpningstidene gjelder badstuen. Hver bestilling varer i 90 minutter."
+            ]
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "from": "2026-12-31",
+            "to": "2026-12-31",
+            "kind": "swim",
+            "unconfirmed": true
+          },
+          {
+            "from": "2027-01-01",
+            "to": "2027-01-01",
+            "kind": "swim",
+            "unconfirmed": true
+          }
+        ],
+        "notices": [],
+        "pools": [],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://www.oppkokbadstue.no/badstuer/nordlandet",
+              "checkedAt": "2026-12-12T09:04:36.315Z"
+            }
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": null
+          }
+        },
+        "schedules": [],
+        "booking": [
+          {
+            "title": "Bestill badstue",
+            "url": "https://www.oppkokbadstue.no/badstuer/nordlandet"
+          }
+        ],
+        "name": "OPPKOK Nordlandet",
+        "website": "https://www.oppkokbadstue.no/badstuer/nordlandet",
+        "location": [
+          63.1209995,
+          7.8246039
+        ],
+        "environment": "indoor",
+        "spaName": "OPPKOK Nordlandet",
+        "spaSource": "https://www.oppkokbadstue.no/badstuer/nordlandet",
+        "reservationOnly": true,
+        "sources": {
+          "hours": {
+            "url": "https://www.oppkokbadstue.no/badstuer/nordlandet",
+            "checkedAt": "2026-12-31T05:16:32.962Z"
+          },
+          "facts": {
+            "url": "https://www.oppkokbadstue.no/badstuer/nordlandet",
+            "checkedAt": "2026-12-12T09:04:36.315Z"
+          },
+          "visit": {
+            "url": "https://www.oppkokbadstue.no/badstuer/nordlandet",
+            "checkedAt": "2026-12-12T11:35:42.689Z"
+          },
+          "contact": {
+            "url": "https://www.oppkokbadstue.no/badstuer/nordlandet",
+            "checkedAt": "2026-12-30T04:21:22.257Z"
+          },
+          "hoursSupplement": {
+            "url": "https://www.oppkokbadstue.no/",
+            "checkedAt": "2026-12-31T05:16:32.962Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Kun privat bestilling. Du eller gruppen din har badstuen alene i 90 minutter.",
+            "Nordlandet har plass til omtrent åtte personer, eget skiftebygg, badetrapp og parkering ved badstua."
+          ],
+          "links": [
+            {
+              "title": "Badstue og bestilling",
+              "url": "https://www.oppkokbadstue.no/badstuer/nordlandet"
+            }
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://images.squarespace-cdn.com/content/v1/67c45d84fdc6f827ed64fa1e/b2d8943e-f1d5-48f5-b448-baa5ab788ea4/IMG_4657.jpeg?format=1000w",
+            "source": "https://www.oppkokbadstue.no/badstuer/nordlandet",
+            "publisher": "OPPKOK Badstue",
+            "caption": "Badstuen og badetrappen på Nordlandet",
+            "cover": true
+          }
+        ],
+        "contact": {
+          "source": "https://www.oppkokbadstue.no/badstuer/nordlandet",
+          "phone": "70 23 83 33",
+          "phoneSource": "https://www.oppkokbadstue.no/badstuer/nordlandet"
+        },
+        "nonPublicAccess": "privateHire"
+      }
+    ]
+  },
+  {
+    "id": "no-oppkok-villsaugarden",
+    "name": "OPPKOK Villsaugården",
+    "directory": "https://www.oppkokbadstue.no/badstuer/villsaugarden",
+    "municipality": "Smøla",
+    "municipalityCode": "1573",
+    "operator": "OPPKOK",
+    "sections": [
+      {
+        "id": "no-oppkok-villsaugarden",
+        "hours": [
+          {
+            "label": "Privat leie av badstuen",
+            "kind": "swim",
+            "facilityOnly": true,
+            "validFrom": "2026-12-30",
+            "validTo": "2027-01-31",
+            "source": {
+              "url": "https://www.oppkokbadstue.no/badstuer/villsaugarden",
+              "checkedAt": "2026-12-31T05:16:32.962Z"
+            },
+            "week": [
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ]
+            ],
+            "notes": [
+              "Kun privat leie. Du eller gruppen din har badstuen alene.",
+              "Åpningstidene gjelder badstuen. Hver bestilling varer i 90 minutter."
+            ]
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "from": "2026-12-31",
+            "to": "2026-12-31",
+            "kind": "swim",
+            "unconfirmed": true
+          },
+          {
+            "from": "2027-01-01",
+            "to": "2027-01-01",
+            "kind": "swim",
+            "unconfirmed": true
+          }
+        ],
+        "notices": [],
+        "pools": [],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://www.oppkokbadstue.no/badstuer/villsaugarden",
+              "checkedAt": "2026-12-12T09:04:36.315Z"
+            }
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": null
+          }
+        },
+        "schedules": [],
+        "booking": [
+          {
+            "title": "Bestill badstue",
+            "url": "https://www.oppkokbadstue.no/badstuer/villsaugarden"
+          }
+        ],
+        "name": "OPPKOK Villsaugården",
+        "website": "https://www.oppkokbadstue.no/badstuer/villsaugarden",
+        "location": [
+          63.3817965,
+          7.7941829
+        ],
+        "environment": "indoor",
+        "spaName": "OPPKOK Villsaugården",
+        "spaSource": "https://www.oppkokbadstue.no/badstuer/villsaugarden",
+        "reservationOnly": true,
+        "sources": {
+          "hours": {
+            "url": "https://www.oppkokbadstue.no/badstuer/villsaugarden",
+            "checkedAt": "2026-12-31T05:16:32.962Z"
+          },
+          "facts": {
+            "url": "https://www.oppkokbadstue.no/badstuer/villsaugarden",
+            "checkedAt": "2026-12-12T09:04:36.315Z"
+          },
+          "contact": {
+            "url": "https://www.oppkokbadstue.no/badstuer/villsaugarden",
+            "checkedAt": "2026-12-30T04:21:27.703Z"
+          },
+          "hoursSupplement": {
+            "url": "https://www.oppkokbadstue.no/",
+            "checkedAt": "2026-12-31T05:16:32.962Z"
+          }
+        },
+        "visit": {
+          "links": [
+            {
+              "title": "Badstue og bestilling",
+              "url": "https://www.oppkokbadstue.no/badstuer/villsaugarden"
+            }
+          ],
+          "notes": [
+            "Kun privat bestilling. Du eller gruppen din har badstuen alene i 90 minutter."
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://images.squarespace-cdn.com/content/v1/67c45d84fdc6f827ed64fa1e/12ead204-80b9-4391-8992-d08d27f9e9b6/tempImage6Gc8PQ.jpg?format=1000w",
+            "source": "https://www.oppkokbadstue.no/badstuer/villsaugarden",
+            "publisher": "OPPKOK Badstue",
+            "caption": "Den røde badstuen ved sjøen på Villsaugården",
+            "cover": true
+          }
+        ],
+        "contact": {
+          "source": "https://www.oppkokbadstue.no/badstuer/villsaugarden",
+          "phone": "70 23 83 33",
+          "phoneSource": "https://www.oppkokbadstue.no/badstuer/villsaugarden"
+        },
+        "nonPublicAccess": "privateHire"
+      }
+    ]
+  },
+  {
+    "id": "no-oppkok-goma",
+    "name": "OPPKOK Goma",
+    "directory": "https://www.oppkokbadstue.no/badstuer/goma",
+    "municipality": "Kristiansund",
+    "municipalityCode": "1505",
+    "operator": "OPPKOK",
+    "sections": [
+      {
+        "id": "no-oppkok-goma",
+        "hours": [],
+        "holidays": [],
+        "exceptions": [],
+        "notices": [],
+        "pools": [],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://www.oppkokbadstue.no/badstuer/goma",
+              "checkedAt": "2026-12-12T09:04:36.315Z"
+            }
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": null
+          }
+        },
+        "schedules": [],
+        "booking": [
+          {
+            "title": "Bestill badstue",
+            "url": "https://www.oppkokbadstue.no/badstuer/goma"
+          }
+        ],
+        "name": "OPPKOK Goma",
+        "website": "https://www.oppkokbadstue.no/badstuer/goma",
+        "location": [
+          63.11734,
+          7.749553
+        ],
+        "environment": "indoor",
+        "spaName": "OPPKOK Goma",
+        "spaSource": "https://www.oppkokbadstue.no/badstuer/goma",
+        "reservationOnly": true,
+        "sources": {
+          "hours": {
+            "url": "https://www.oppkokbadstue.no/badstuer/goma",
+            "checkedAt": ""
+          },
+          "facts": {
+            "url": "https://www.oppkokbadstue.no/badstuer/goma",
+            "checkedAt": "2026-12-12T09:04:36.315Z"
+          },
+          "visit": {
+            "url": "https://www.oppkokbadstue.no/badstuer/goma",
+            "checkedAt": "2026-12-12T11:35:42.709Z"
+          },
+          "contact": {
+            "url": "https://www.oppkokbadstue.no/badstuer/goma",
+            "checkedAt": "2026-12-30T04:21:29.501Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Bestill plass i fellesbadstuen eller hele badstuen privat. Økten varer i 90 minutter.",
+            "Goma har plass til 8–10 personer, stor garderobe med dusj, badetrapp og parkering ved badstua."
+          ],
+          "links": [
+            {
+              "title": "Badstue og bestilling",
+              "url": "https://www.oppkokbadstue.no/badstuer/goma"
+            }
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://images.squarespace-cdn.com/content/v1/67c45d84fdc6f827ed64fa1e/e28c1b60-0d9c-4e45-aea6-94694061c8c2/IMG_8298.jpeg?format=1000w",
+            "source": "https://www.oppkokbadstue.no/badstuer/goma",
+            "publisher": "OPPKOK Badstue",
+            "caption": "Badstuen ved sjøen på Goma",
+            "cover": true
+          }
+        ],
+        "contact": {
+          "source": "https://www.oppkokbadstue.no/badstuer/goma",
+          "phone": "70 23 83 33",
+          "phoneSource": "https://www.oppkokbadstue.no/badstuer/goma"
+        }
+      }
+    ]
+  },
+  {
+    "id": "no-oppkok-sagafjord",
+    "name": "OPPKOK Sagafjord",
+    "directory": "https://www.oppkokbadstue.no/badstuer/sagafjord",
+    "municipality": "Ørsta",
+    "municipalityCode": "1520",
+    "operator": "OPPKOK",
+    "sections": [
+      {
+        "id": "no-oppkok-sagafjord",
+        "hours": [
+          {
+            "label": "Privat leie av badstuen",
+            "kind": "swim",
+            "facilityOnly": true,
+            "validFrom": "2026-12-30",
+            "validTo": "2027-01-31",
+            "source": {
+              "url": "https://www.oppkokbadstue.no/badstuer/sagafjord",
+              "checkedAt": "2026-12-31T05:16:32.962Z"
+            },
+            "week": [
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1380,
+                  "restricted": true
+                }
+              ]
+            ],
+            "notes": [
+              "Kun privat leie. Du eller gruppen din har badstuen alene.",
+              "Åpningstidene gjelder badstuen. Hver bestilling varer i 90 minutter."
+            ]
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "from": "2026-12-31",
+            "to": "2026-12-31",
+            "kind": "swim",
+            "unconfirmed": true
+          },
+          {
+            "from": "2027-01-01",
+            "to": "2027-01-01",
+            "kind": "swim",
+            "unconfirmed": true
+          }
+        ],
+        "notices": [],
+        "pools": [],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://www.oppkokbadstue.no/badstuer/sagafjord",
+              "checkedAt": "2026-12-12T09:04:36.315Z"
+            }
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": null
+          }
+        },
+        "schedules": [],
+        "booking": [
+          {
+            "title": "Bestill badstue",
+            "url": "https://www.oppkokbadstue.no/badstuer/sagafjord"
+          }
+        ],
+        "name": "OPPKOK Sagafjord",
+        "website": "https://www.oppkokbadstue.no/badstuer/sagafjord",
+        "location": [
+          62.207121,
+          6.4782582
+        ],
+        "environment": "indoor",
+        "spaName": "OPPKOK Sagafjord",
+        "spaSource": "https://www.oppkokbadstue.no/badstuer/sagafjord",
+        "reservationOnly": true,
+        "sources": {
+          "hours": {
+            "url": "https://www.oppkokbadstue.no/badstuer/sagafjord",
+            "checkedAt": "2026-12-31T05:16:32.962Z"
+          },
+          "facts": {
+            "url": "https://www.oppkokbadstue.no/badstuer/sagafjord",
+            "checkedAt": "2026-12-12T09:04:36.315Z"
+          },
+          "contact": {
+            "url": "https://www.oppkokbadstue.no/badstuer/sagafjord",
+            "checkedAt": "2026-12-30T04:21:32.823Z"
+          },
+          "hoursSupplement": {
+            "url": "https://www.oppkokbadstue.no/",
+            "checkedAt": "2026-12-31T05:16:32.962Z"
+          }
+        },
+        "visit": {
+          "links": [
+            {
+              "title": "Badstue og bestilling",
+              "url": "https://www.oppkokbadstue.no/badstuer/sagafjord"
+            }
+          ],
+          "notes": [
+            "Kun privat bestilling. Du eller gruppen din har badstuen alene i 90 minutter."
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://images.squarespace-cdn.com/content/v1/67c45d84fdc6f827ed64fa1e/419104a4-5e44-4683-b269-cf7b0a4d81cd/IMG_8175.jpeg?format=1000w",
+            "source": "https://www.oppkokbadstue.no/badstuer/sagafjord",
+            "publisher": "OPPKOK Badstue",
+            "caption": "Badstuen ved fjorden på Sæbø",
+            "cover": true
+          }
+        ],
+        "contact": {
+          "source": "https://www.oppkokbadstue.no/badstuer/sagafjord",
+          "phone": "70 23 83 33",
+          "phoneSource": "https://www.oppkokbadstue.no/badstuer/sagafjord"
+        },
+        "nonPublicAccess": "privateHire"
+      }
+    ]
+  }
+]

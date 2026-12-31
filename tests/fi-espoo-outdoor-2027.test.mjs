@@ -1,0 +1,22 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync as read } from "node:fs";
+import { finnishTicketDocuments,applyFinnishTicketDocument,applyReviewedFinnishTicketDocuments } from "../scripts/fi-ticket-documents.mjs";
+import facility from "./fixtures/fi-espoo-outdoor-2027/facility.json" with {type:"json"};
+const html=read(new URL("./fixtures/fi-espoo-outdoor-2027/prices.html",import.meta.url),"utf8");
+const before="2026-12-31T21:59:00Z",after="2026-12-31T22:01:00Z",id="fi-leppavaaran-maauimala";
+test("Leppävaara outdoor 2027 prices activate locally after January 1 and never alter indoor tariffs",()=>{
+  const f=structuredClone(facility),s=f.sections.find(s=>s.id===id),indoor=f.sections.find(s=>s.id!==id),old=structuredClone(s.admission),oldIndoor=structuredClone(indoor.admission);
+  const next=at=>finnishTicketDocuments("fi",f,at,true).find(p=>p.sectionId===id);
+  assert.equal(next(before),undefined);
+  const page=next(after);assert.ok(page);
+  applyReviewedFinnishTicketDocuments({market:"fi",facilities:[f]},after);
+  assert.deepEqual(s.admission,old);
+  assert.throws(()=>applyFinnishTicketDocument(page,s,html.replace("7,80 € 4,70 €","8,80 € 4,70 €"),after),/changed/u);
+  assert.throws(()=>applyFinnishTicketDocument(page,s,html.replace('aria-expanded="false"','aria-expanded="true"'),after),/control/u);
+  assert.equal(applyFinnishTicketDocument(page,s,html,after),true);
+  assert.ok(s.admission[0].prices.includes("Aamu-uinti arkisin klo 6–8.30: aikuiset 6,70 €, alennusryhmät 4,10 €"));
+  assert.ok(s.admission[0].terms.some(line=>line.includes("avautumispäivää ei johdeta hinnastosta")));
+  assert.deepEqual(indoor.admission,oldIndoor);
+  assert.throws(()=>applyFinnishTicketDocument(page,indoor,html,after),/destination/u);
+});

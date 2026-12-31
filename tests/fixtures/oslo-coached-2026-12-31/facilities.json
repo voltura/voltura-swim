@@ -1,0 +1,904 @@
+[
+  {
+    "id": "no-manglerud-bad",
+    "name": "Manglerud bad",
+    "municipality": "Oslo - Oslove",
+    "municipalityCode": "0301",
+    "operator": "Oslo kommune",
+    "directory": "https://www.oslo.kommune.no/english/leisure-activities-and-nature/swimming-pools/",
+    "sections": [
+      {
+        "id": "no-manglerud-bad",
+        "name": "Manglerud bad",
+        "website": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/manglerud-bad/",
+        "environment": "indoor",
+        "address": "Plogveien 22",
+        "location": [
+          59.894581,
+          10.823009
+        ],
+        "hours": [
+          {
+            "label": "Billettsalg",
+            "kind": "entry",
+            "source": {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/manglerud-bad/",
+              "checkedAt": "2026-12-31T05:16:32.962Z"
+            },
+            "notes": [],
+            "week": [
+              [
+                {
+                  "start": 420,
+                  "end": 1140
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 1140
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 1140
+                }
+              ],
+              [
+                {
+                  "start": 450,
+                  "end": 600
+                }
+              ],
+              [],
+              [
+                {
+                  "start": 540,
+                  "end": 900
+                }
+              ],
+              [
+                {
+                  "start": 540,
+                  "end": 900
+                }
+              ]
+            ],
+            "validFrom": "2026-12-21",
+            "validTo": "2026-12-27"
+          },
+          {
+            "label": "Publikumsbading",
+            "kind": "swim",
+            "source": {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/manglerud-bad/",
+              "checkedAt": "2026-12-31T05:16:32.962Z"
+            },
+            "notes": [],
+            "validFrom": "2026-12-21",
+            "validTo": "2026-12-27",
+            "week": [
+              [
+                {
+                  "start": 420,
+                  "end": 1170
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 1170
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 1170
+                }
+              ],
+              [
+                {
+                  "start": 450,
+                  "end": 630
+                }
+              ],
+              [],
+              [
+                {
+                  "start": 540,
+                  "end": 930
+                }
+              ],
+              [
+                {
+                  "start": 540,
+                  "end": 930
+                }
+              ]
+            ]
+          },
+          {
+            "label": "Billettsalg",
+            "kind": "entry",
+            "source": {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/manglerud-bad/",
+              "checkedAt": "2026-12-31T05:16:32.962Z"
+            },
+            "notes": [],
+            "week": [
+              [
+                {
+                  "start": 540,
+                  "end": 900
+                }
+              ],
+              [
+                {
+                  "start": 540,
+                  "end": 900
+                }
+              ],
+              [
+                {
+                  "start": 540,
+                  "end": 900
+                }
+              ],
+              [
+                {
+                  "start": 450,
+                  "end": 600
+                }
+              ],
+              [],
+              [
+                {
+                  "start": 540,
+                  "end": 900
+                }
+              ],
+              [
+                {
+                  "start": 540,
+                  "end": 900
+                }
+              ]
+            ],
+            "validFrom": "2026-12-28",
+            "validTo": "2027-01-03"
+          },
+          {
+            "label": "Publikumsbading",
+            "kind": "swim",
+            "source": {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/manglerud-bad/",
+              "checkedAt": "2026-12-31T05:16:32.962Z"
+            },
+            "notes": [],
+            "validFrom": "2026-12-28",
+            "validTo": "2027-01-03",
+            "week": [
+              [
+                {
+                  "start": 540,
+                  "end": 930
+                }
+              ],
+              [
+                {
+                  "start": 540,
+                  "end": 930
+                }
+              ],
+              [
+                {
+                  "start": 540,
+                  "end": 930
+                }
+              ],
+              [
+                {
+                  "start": 450,
+                  "end": 630
+                }
+              ],
+              [],
+              [
+                {
+                  "start": 540,
+                  "end": 930
+                }
+              ],
+              [
+                {
+                  "start": 540,
+                  "end": 930
+                }
+              ]
+            ]
+          },
+          {
+            "label": "Billettsalg",
+            "kind": "entry",
+            "source": {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/manglerud-bad/",
+              "checkedAt": "2026-12-31T05:16:32.962Z"
+            },
+            "notes": [],
+            "week": [
+              [
+                {
+                  "start": 420,
+                  "end": 1140
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 1140
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 1140
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 1140
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 1140
+                }
+              ],
+              [
+                {
+                  "start": 540,
+                  "end": 1020
+                }
+              ],
+              [
+                {
+                  "start": 540,
+                  "end": 1020
+                }
+              ]
+            ],
+            "validFrom": "2027-01-04",
+            "validTo": "2027-01-10"
+          },
+          {
+            "label": "Publikumsbading",
+            "kind": "swim",
+            "source": {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/manglerud-bad/",
+              "checkedAt": "2026-12-31T05:16:32.962Z"
+            },
+            "notes": [],
+            "validFrom": "2027-01-04",
+            "validTo": "2027-01-10",
+            "week": [
+              [
+                {
+                  "start": 420,
+                  "end": 1170
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 1170
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 1170
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 1170
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 1170
+                }
+              ],
+              [
+                {
+                  "start": 540,
+                  "end": 1050
+                }
+              ],
+              [
+                {
+                  "start": 540,
+                  "end": 1050
+                }
+              ]
+            ]
+          }
+        ],
+        "holidays": [],
+        "exceptions": [],
+        "notices": [],
+        "pools": [
+          {
+            "name": "Hovedbasseng",
+            "length": 25,
+            "kind": "lap",
+            "lanes": 8,
+            "lanesSource": {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/manglerud-bad/",
+              "checkedAt": "2026-12-07T22:48:28.115Z"
+            },
+            "temperature": 28,
+            "temperatureSource": {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/manglerud-bad/",
+              "checkedAt": "2026-12-12T12:02:45.475Z"
+            }
+          },
+          {
+            "name": "Opplæringsbasseng",
+            "kind": "teaching",
+            "length": 12.5,
+            "temperature": 32,
+            "temperatureSource": {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/manglerud-bad/",
+              "checkedAt": "2026-12-12T12:02:45.475Z"
+            }
+          },
+          {
+            "name": "Familiebasseng",
+            "kind": "leisure",
+            "temperature": 32,
+            "temperatureSource": {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/manglerud-bad/",
+              "checkedAt": "2026-12-12T12:02:45.475Z"
+            }
+          },
+          {
+            "name": "Boblebad",
+            "kind": "leisure",
+            "temperature": 36,
+            "temperatureSource": {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/manglerud-bad/",
+              "checkedAt": "2026-12-12T12:02:45.475Z"
+            }
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/manglerud-bad/",
+              "checkedAt": "2026-12-07T18:34:10.479Z"
+            }
+          },
+          "hotTub": {
+            "available": true,
+            "source": {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/manglerud-bad/",
+              "checkedAt": "2026-12-12T13:41:24.069Z"
+            }
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": null
+          },
+          "divingTower": {
+            "available": true,
+            "source": {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/manglerud-bad/",
+              "checkedAt": "2026-12-07T18:34:10.479Z"
+            }
+          },
+          "cafe": {
+            "available": true,
+            "source": {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/manglerud-bad/",
+              "checkedAt": "2026-12-07T18:34:10.479Z"
+            }
+          },
+          "accessible": {
+            "available": true,
+            "source": {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/manglerud-bad/",
+              "checkedAt": "2026-12-12T13:41:24.069Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/manglerud-bad/",
+            "checkedAt": "2026-12-31T05:16:32.962Z"
+          },
+          "facts": {
+            "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/manglerud-bad/",
+            "checkedAt": "2026-12-07T16:28:21.617Z"
+          },
+          "directory": {
+            "url": "https://svom.no/svommehall/manglerud-bad",
+            "checkedAt": "2026-12-07T16:28:21.617Z"
+          },
+          "poolMeasurements": {
+            "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/manglerud-bad/",
+            "checkedAt": "2026-12-12T12:02:45.475Z"
+          },
+          "visit": {
+            "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/manglerud-bad/",
+            "checkedAt": "2026-12-12T12:02:45.475Z"
+          },
+          "contact": {
+            "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/manglerud-bad/",
+            "checkedAt": "2026-12-30T04:21:16.863Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Barn må være over 10 år og kunne svømme for å bade alene. Barn under 10 år og alle som ikke kan svømme, må være under kontinuerlig tilsyn av en svømmedyktig voksen over 18 år.",
+            "Opplæringsbassenget har hev- og senkbar bunn. Familiebassenget har plass til høyst 25 personer per time."
+          ],
+          "links": [
+            {
+              "title": "Se åpningstider og adgang",
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/manglerud-bad/"
+            }
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://www.oslo.kommune.no/get-image/765809/16-9_800/0/0/eb36791991f17ee59fd5f0b6e8e70c3045314d41385fb8e08081edfe16d98225",
+            "source": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/manglerud-bad/",
+            "publisher": "Oslo kommune",
+            "caption": "Simbassäng",
+            "cover": true
+          }
+        ],
+        "admission": [
+          {
+            "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/billettpriser-for-badene/",
+            "checkedAt": "2026-12-30T18:15:39.362Z",
+            "title": "Priser",
+            "scope": "Enkeltbillett til Oslo kommunes bad",
+            "prices": [
+              "Voksen 18–66 år 175 kr",
+              "Barn og ungdom 3–17 år 40 kr",
+              "Barn under 3 år gratis",
+              "Student og honnør 125 kr",
+              "Familie med to voksne og to barn 390 kr"
+            ],
+            "terms": [
+              "Studentpris krever gyldig studiebevis fra norsk utdanningsinstitusjon. Ledsagere med ledsagerbevis har gratis adgang."
+            ]
+          }
+        ],
+        "contact": {
+          "source": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/manglerud-bad/",
+          "phone": "21 80 21 80",
+          "phoneSource": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/manglerud-bad/",
+          "email": "postmottak@bym.oslo.kommune.no",
+          "emailSource": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/manglerud-bad/"
+        }
+      }
+    ]
+  },
+  {
+    "id": "no-okern-bad",
+    "name": "Økern bad",
+    "municipality": "Oslo - Oslove",
+    "municipalityCode": "0301",
+    "operator": "Oslo kommune",
+    "directory": "https://www.oslo.kommune.no/english/leisure-activities-and-nature/swimming-pools/",
+    "sections": [
+      {
+        "id": "no-okern-bad",
+        "name": "Økern bad",
+        "website": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/okern-bad/",
+        "environment": "indoor",
+        "address": "Økern Torgvei 2",
+        "location": [
+          59.930825,
+          10.804112
+        ],
+        "hours": [
+          {
+            "label": "Billettsalg",
+            "kind": "entry",
+            "source": {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/okern-bad/",
+              "checkedAt": "2026-12-31T05:16:32.962Z"
+            },
+            "notes": [],
+            "week": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "validFrom": "2026-12-28",
+            "validTo": "2027-01-03"
+          },
+          {
+            "label": "Publikumsbading",
+            "kind": "swim",
+            "source": {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/okern-bad/",
+              "checkedAt": "2026-12-31T05:16:32.962Z"
+            },
+            "notes": [],
+            "validFrom": "2026-12-28",
+            "validTo": "2027-01-03",
+            "week": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ]
+          },
+          {
+            "label": "Billettsalg",
+            "kind": "entry",
+            "source": {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/okern-bad/",
+              "checkedAt": "2026-12-31T05:16:32.962Z"
+            },
+            "notes": [],
+            "week": [
+              [
+                {
+                  "start": 900,
+                  "end": 960
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 480
+                }
+              ],
+              [
+                {
+                  "start": 900,
+                  "end": 960
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 480
+                }
+              ],
+              [
+                {
+                  "start": 900,
+                  "end": 960
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 870
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 870
+                }
+              ]
+            ],
+            "validFrom": "2027-01-04",
+            "validTo": "2027-01-10"
+          },
+          {
+            "label": "Publikumsbading",
+            "kind": "swim",
+            "source": {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/okern-bad/",
+              "checkedAt": "2026-12-31T05:16:32.962Z"
+            },
+            "notes": [],
+            "validFrom": "2027-01-04",
+            "validTo": "2027-01-10",
+            "week": [
+              [
+                {
+                  "start": 900,
+                  "end": 990
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 510
+                }
+              ],
+              [
+                {
+                  "start": 900,
+                  "end": 990
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 510
+                }
+              ],
+              [
+                {
+                  "start": 900,
+                  "end": 990
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 900
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 900
+                }
+              ]
+            ]
+          },
+          {
+            "label": "Billettsalg",
+            "kind": "entry",
+            "source": {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/okern-bad/",
+              "checkedAt": "2026-12-31T05:16:32.962Z"
+            },
+            "notes": [],
+            "week": [
+              [
+                {
+                  "start": 900,
+                  "end": 960
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 480
+                }
+              ],
+              [
+                {
+                  "start": 900,
+                  "end": 960
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 480
+                }
+              ],
+              [
+                {
+                  "start": 900,
+                  "end": 960
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 870
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 870
+                }
+              ]
+            ],
+            "validFrom": "2027-01-11",
+            "validTo": "2027-01-17"
+          },
+          {
+            "label": "Publikumsbading",
+            "kind": "swim",
+            "source": {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/okern-bad/",
+              "checkedAt": "2026-12-31T05:16:32.962Z"
+            },
+            "notes": [],
+            "validFrom": "2027-01-11",
+            "validTo": "2027-01-17",
+            "week": [
+              [
+                {
+                  "start": 900,
+                  "end": 990
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 510
+                }
+              ],
+              [
+                {
+                  "start": 900,
+                  "end": 990
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 510
+                }
+              ],
+              [
+                {
+                  "start": 900,
+                  "end": 990
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 900
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 900
+                }
+              ]
+            ]
+          }
+        ],
+        "holidays": [],
+        "exceptions": [],
+        "notices": [],
+        "pools": [
+          {
+            "name": "25-metersbasseng",
+            "kind": "lap",
+            "length": 25,
+            "lanes": 6,
+            "lanesSource": {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/kapasitet-i-svommehallene",
+              "checkedAt": "2026-12-07T22:48:28.115Z"
+            },
+            "temperature": 28,
+            "temperatureSource": {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/okern-bad/",
+              "checkedAt": "2026-12-12T12:02:45.869Z"
+            }
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": null
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": null
+          },
+          "accessible": {
+            "available": true,
+            "source": {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/okern-bad/",
+              "checkedAt": "2026-12-07T18:34:10.479Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/okern-bad/",
+            "checkedAt": "2026-12-31T05:16:32.962Z"
+          },
+          "facts": {
+            "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/okern-bad/",
+            "checkedAt": "2026-12-07T16:28:21.617Z"
+          },
+          "directory": {
+            "url": "https://svom.no/svommehall/okern-bad",
+            "checkedAt": "2026-12-07T16:28:21.617Z"
+          },
+          "poolMeasurements": {
+            "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/okern-bad/",
+            "checkedAt": "2026-12-12T12:02:45.869Z"
+          },
+          "visit": {
+            "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/okern-bad/",
+            "checkedAt": "2026-12-12T12:02:45.869Z"
+          },
+          "contact": {
+            "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/okern-bad/",
+            "checkedAt": "2026-12-30T04:21:24.657Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Barn må være over 10 år og kunne svømme for å bade alene. Barn under 10 år og alle som ikke kan svømme, må være under kontinuerlig tilsyn av en svømmedyktig voksen over 18 år."
+          ],
+          "links": [
+            {
+              "title": "Se åpningstider og adgang",
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/okern-bad/"
+            }
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://www.oslo.kommune.no/get-image/765827/16-9_800/0/0/9f20427e50d4e1cb602911f73de21d29d61bb03cf8850971827f01bacd517758",
+            "source": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/okern-bad/",
+            "publisher": "Oslo kommune",
+            "caption": "Simbassäng",
+            "cover": true
+          },
+          {
+            "url": "https://www.oslo.kommune.no/get-image/765829/16-9_800/0/0/f51879b922d439ccb2c1c68d4d7e186fd357095be4b728f9bb9c5fc81d53d1ae",
+            "source": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/okern-bad/",
+            "publisher": "Oslo kommune",
+            "caption": "Exteriör",
+            "cover": false
+          }
+        ],
+        "admission": [
+          {
+            "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/billettpriser-for-badene/",
+            "checkedAt": "2026-12-30T18:15:39.362Z",
+            "title": "Priser",
+            "scope": "Enkeltbillett til Oslo kommunes bad",
+            "prices": [
+              "Voksen 18–66 år 175 kr",
+              "Barn og ungdom 3–17 år 40 kr",
+              "Barn under 3 år gratis",
+              "Student og honnør 125 kr",
+              "Familie med to voksne og to barn 390 kr"
+            ],
+            "terms": [
+              "Studentpris krever gyldig studiebevis fra norsk utdanningsinstitusjon. Ledsagere med ledsagerbevis har gratis adgang."
+            ]
+          }
+        ],
+        "contact": {
+          "source": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/okern-bad/",
+          "phone": "21 80 21 80",
+          "phoneSource": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/okern-bad/",
+          "email": "postmottak@bym.oslo.kommune.no",
+          "emailSource": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/okern-bad/"
+        }
+      }
+    ]
+  }
+]

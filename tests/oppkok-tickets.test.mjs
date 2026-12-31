@@ -12,24 +12,25 @@ const picker = "Desember man tir ons tor fre lør søn " + days(35);
 const price = "Nausta Privat booking 1 800 kr for opptil ti personer";
 const body = price + "\n" + picker + " 12:00 - 13:15 1 privat booking";
 
-test("OPPKOK schedules each of the six booking pages twice a day and keeps both Nausta services", () => {
+test("OPPKOK schedules all fourteen reviewed booking pages twice a day and keeps both Nausta services", () => {
   const planned = new Set(), slots = new Map();
+  const scheduleAt = "2026-12-31T06:00:00.000Z";
   for (const f of norway.facilities.filter(f => f.id.startsWith("no-oppkok-"))) {
-    for (const page of pages(f)) {
+    for (const page of oppkokTicketPages("no",f,scheduleAt,true,()=>true)) {
       assert.deepEqual(page.keys, ["admission"]);
       planned.add(page.url);
     }
     for (let i = 0; i < 48; i++) {
-      const now = new Date(Date.parse(at) + i * 1_800_000).toISOString();
+      const now = new Date(Date.parse(scheduleAt) + i * 1_800_000).toISOString();
       for (const { url } of oppkokTicketPages("no", f, now, false, () => true)) {
         assert.ok(!slots.has(i));
         slots.set(i, url);
       }
     }
   }
-  assert.equal(planned.size, 6);
+  assert.equal(planned.size, 14);
   assert.equal(pages(nausta()).length, 2);
-  assert.equal(slots.size, 12);
+  assert.equal(slots.size, 28);
   for (const url of planned) {
     const times = [...slots.keys()].filter(i => slots.get(i) === url);
     assert.equal(times.length, 2);

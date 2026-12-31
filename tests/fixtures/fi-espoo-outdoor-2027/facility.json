@@ -1,0 +1,59 @@
+{
+  "id": "fi-leppavaaran-uimahalli",
+  "name": "Leppävaaran uimahalli",
+  "operator": "Espoo",
+  "municipalityCode": "049",
+  "sections": [
+    {
+      "id": "fi-leppavaaran-uimahalli",
+      "name": "Leppävaaran uimahalli",
+      "website": "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit/leppavaaran-uimahalli",
+      "environment": "indoor",
+      "address": "Veräjäpellonkatu 15, 02650 Espoo",
+      "admission": [
+        {
+          "title": "Uimahallien uintimaksut",
+          "prices": [
+            "Aikuiset 6,70 €",
+            "Alennusryhmät, kuten 7–17-vuotiaat, eläkeläiset, opiskelijat ja työttömät työnhakijat 4,10 €",
+            "Alle 7-vuotiaat maksutta maksavan täysi-ikäisen seurassa",
+            "10 kerran uintiranneke 57,00 €, alennusryhmät 31,10 €",
+            "120 päivän kausiranneke 186,50 €, alennusryhmät 98,50 €"
+          ],
+          "terms": [
+            "Kun maauimala on avoinna, myös uimahallissa sovelletaan maauimalan hinnastoa.",
+            "Uimahallien erillinen aamu-uintihinta poistuu 1.1.2027."
+          ],
+          "url": "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit",
+          "checkedAt": "2026-12-31T04:16:12.510Z"
+        }
+      ]
+    },
+    {
+      "id": "fi-leppavaaran-maauimala",
+      "name": "Leppävaaran maauimala",
+      "website": "https://www.espoo.fi/fi/liikunta-ja-luonto",
+      "environment": "outdoor",
+      "address": "Veräjäpellonkatu 15, 02650 Espoo",
+      "admission": [
+        {
+          "url": "https://admin.espoo.fi/sites/default/files/2026-01/Liikunta%20ja%20urheilu%20maksut%201.1.2026%20alkaen.pdf",
+          "checkedAt": "2026-12-12T05:11:00.000Z",
+          "title": "Leppävaaran maauimala (maksut 1.1.2026 alkaen)",
+          "prices": [
+            "Kertamaksu: aikuiset 7,80 €, alennetut hintaryhmät 4,70 €",
+            "Aamu-uinti kertamaksu: aikuiset 6,70 €, alennetut hintaryhmät 4,10 €",
+            "Kuntosali + uinti kertamaksu: aikuiset 8,80 €, alennetut hintaryhmät 5,70 €",
+            "Maauimalan perheranneke, kertakäynti: 2 aikuista + 2 lasta (7–17 v.) 19,70 €",
+            "Maauimalan perheranneke, kertakäynti: 1 aikuinen + 2 lasta (7–17 v.) 14,50 €"
+          ],
+          "terms": [
+            "Alennetut hintaryhmät: eläkeläiset, varusmiehet/siviilipalvelusta suorittavat, kriisinhallintaveteraanit, työttömät työnhakijat, opiskelijat, lapset ja nuoret 7–17 v. sekä erityisliikkujan rannekkeeseen/uimarannekkeeseen oikeutetut.",
+            "Alle 7-vuotias lapsi maksutta maksavan täysi-ikäisen saattajan kanssa.",
+            "Kausikohde — tarkista kesäkauden aukiolo ennen käyntiä."
+          ]
+        }
+      ]
+    }
+  ]
+}

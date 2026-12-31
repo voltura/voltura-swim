@@ -90,6 +90,48 @@ const vantaa = {
 
 export const finnishTicketDocumentReviews = [
   {
+    "facility": "fi-leppavaaran-uimahalli",
+    "section": "fi-leppavaaran-maauimala",
+    "owner": "Leppävaaran uimahalli",
+    "operator": "Espoo",
+    "code": "049",
+    "name": "Leppävaaran maauimala",
+    "website": "https://www.espoo.fi/fi/liikunta-ja-luonto",
+    "address": "Veräjäpellonkatu 15, 02650 Espoo",
+    "environment": "outdoor",
+    "market": "fi",
+    "url": "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit",
+    "checkedAt": "2026-12-31T05:50:40.393Z",
+    "digest": "e7e580ccc2a268a9a7180c58bc9cc008d07126bd0a66647b5c1906282d115f2e",
+    "from": "2027-01-01",
+    "through": "2027-12-31",
+    "evidence": [
+      "Leppävaaran maauimalan hinnat",
+      "Kertamaksu, uinti 7,80 € 4,70 € Aamu-uinti, arkisin (klo 6-8.30) 6,70 € 4,10 €",
+      "Uinti + kuntosali maauimalan ollessa auki 8,80 € 5,70",
+      "Maauimalan perhelippu, kertakäynti, 2 aikuista + 2 lasta (7-17 v.) 19,70 €",
+      "Maauimalan perhelippu, kertakäynti, 1 aikuinen + 2 lasta (7-17 v.) 14,50 €"
+    ],
+    "formerUrl": "https://admin.espoo.fi/sites/default/files/2026-01/Liikunta%20ja%20urheilu%20maksut%201.1.2026%20alkaen.pdf",
+    "formerDigest": "1ebd95e488bb7b25f835263d7e4c5d1906d4de52cf02356748a479928f558c3f",
+    "offer": {
+      "title": "Leppävaaran maauimalan hinnasto 2027",
+      "prices": [
+        "Kertamaksu: aikuiset 7,80 €, alennusryhmät 4,70 €",
+        "Aamu-uinti arkisin klo 6–8.30: aikuiset 6,70 €, alennusryhmät 4,10 €",
+        "Kuntosali + uinti: aikuiset 8,80 €, alennusryhmät 5,70 €",
+        "Perhelippu 2 aikuista + 2 lasta (7–17 v.) 19,70 €",
+        "Perhelippu 1 aikuinen + 2 lasta (7–17 v.) 14,50 €",
+        "Vesijumppapoletti 2,60 €"
+      ],
+      "terms": [
+        "Maauimalan hinnasto koskee kesäkauden aukioloaikoja; 2027 kauden avautumispäivää ei johdeta hinnastosta.",
+        "Alle 7-vuotiaat maksutta maksavan täysi-ikäisen seurassa.",
+        "Sarja- ja kausirannekkeet ovat voimassa kaikissa Espoon uimahalleissa ja maauimalassa."
+      ]
+    }
+  },
+  {
     "section": "fi-linnanmaan-uimahalli",
     "owner": "Linnanmaan uimahalli",
     "operator": "Oulu",
