@@ -1,0 +1,205 @@
+{
+  "id": "no-bryne-svommehall",
+  "name": "Bryne svømmehall",
+  "municipality": "Time",
+  "municipalityCode": "1121",
+  "operator": "Time kommune",
+  "directory": "https://svom.no/svommehaller",
+  "sections": [
+    {
+      "id": "no-bryne-svommehall",
+      "name": "Bryne svømmehall",
+      "website": "https://www.time.kommune.no/tenester/kultur/symjehallar/bryne-symjehall/",
+      "environment": "indoor",
+      "address": "Sveinsvollsvegen 5, 4340 Bryne, Norge",
+      "location": [
+        58.7341169,
+        5.6431786
+      ],
+      "hours": [
+        {
+          "kind": "swim",
+          "label": "Publikumsbad – publisert program",
+          "facilityOnly": true,
+          "week": [
+            [],
+            [
+              {
+                "start": 1080,
+                "end": 1140,
+                "note": "Familiebading og bading for jenter og gutter opp til 16 år",
+                "restricted": true
+              },
+              {
+                "start": 1140,
+                "end": 1200,
+                "note": "Voksenbading",
+                "restricted": true
+              }
+            ],
+            [],
+            [],
+            [
+              {
+                "start": 1080,
+                "end": 1140,
+                "note": "Familiebading og bading for jenter og gutter opp til 16 år",
+                "restricted": true
+              },
+              {
+                "start": 1140,
+                "end": 1200,
+                "note": "Voksenbading",
+                "restricted": true
+              }
+            ],
+            [],
+            []
+          ],
+          "validFrom": "2026-12-11",
+          "validTo": "2027-01-04",
+          "notes": [],
+          "source": {
+            "url": "https://www.time.kommune.no/tenester/kultur/symjehallar/bryne-symjehall/",
+            "checkedAt": "2026-12-17T14:15:34.338Z"
+          }
+        },
+        {
+          "kind": "entry",
+          "label": "Siste innslipp ikke bekreftet",
+          "week": [
+            [],
+            null,
+            [],
+            [],
+            null,
+            [],
+            []
+          ],
+          "validFrom": "2026-12-11",
+          "validTo": "2027-01-04",
+          "notes": [],
+          "source": {
+            "url": "https://www.time.kommune.no/tenester/kultur/symjehallar/bryne-symjehall/",
+            "checkedAt": "2026-12-17T14:15:34.338Z"
+          }
+        }
+      ],
+      "holidays": [],
+      "exceptions": [
+        {
+          "kind": "swim",
+          "label": "Publikumsbad – publisert program",
+          "from": "2026-12-23",
+          "to": "2027-01-04",
+          "intervals": []
+        },
+        {
+          "kind": "entry",
+          "label": "Siste innslipp ikke bekreftet",
+          "from": "2026-12-23",
+          "to": "2027-01-04",
+          "intervals": []
+        }
+      ],
+      "notices": [],
+      "pools": [
+        {
+          "name": "Hovedbasseng",
+          "length": 25,
+          "kind": "lap",
+          "lanes": 5,
+          "lanesSource": {
+            "url": "https://www.time.kommune.no/tenester/kultur/symjehallar/bryne-symjehall/",
+            "checkedAt": "2026-12-07T22:48:28.115Z"
+          },
+          "temperature": [
+            27,
+            27
+          ],
+          "temperatureSource": {
+            "url": "https://www.time.kommune.no/tenester/kultur/symjehallar/bryne-symjehall/",
+            "checkedAt": "2026-12-11T12:16:38.131Z"
+          }
+        }
+      ],
+      "amenities": {
+        "sauna": {
+          "available": true,
+          "source": {
+            "url": "https://www.time.kommune.no/tenester/kultur/symjehallar/bryne-symjehall/",
+            "checkedAt": "2026-12-11T12:16:38.131Z"
+          }
+        },
+        "hotTub": {
+          "available": null
+        },
+        "gym": {
+          "available": null
+        },
+        "classes": {
+          "available": null
+        }
+      },
+      "schedules": [],
+      "booking": [],
+      "sources": {
+        "hours": {
+          "url": "https://www.time.kommune.no/tenester/kultur/symjehallar/bryne-symjehall/",
+          "checkedAt": "2026-12-17T14:15:34.338Z"
+        },
+        "facts": {
+          "url": "https://www.time.kommune.no/tenester/kultur/symjehallar/bryne-symjehall/",
+          "checkedAt": "2026-12-11T12:16:38.131Z"
+        },
+        "directory": {
+          "url": "https://svom.no/svommehall/bryne-svommehall",
+          "checkedAt": "2026-12-07T16:28:21.617Z"
+        },
+        "hoursSupplement": {
+          "url": "https://www.time.kommune.no/_f/p1/idf9bd11f-cfbe-40c2-bc78-9f2fc7676f7f/skulerute-26-27.pdf",
+          "checkedAt": "2026-12-17T14:15:34.338Z"
+        },
+        "visit": {
+          "url": "https://www.time.kommune.no/tenester/kultur/symjehallar/bryne-symjehall/",
+          "checkedAt": "2026-12-11T12:16:38.131Z"
+        }
+      },
+      "visit": {
+        "notes": [
+          "25 m innendørsbasseng på Bryne ungdomsskule, 2,7 m djupt og 27 °C, med fem fysiske baner. Dette er ikkje ein garanti for ledige baner. Badstove; ikkje låsbare skap.",
+          "Tysdag og fredag 18–19: familiebading og bading for jenter og gutar opp til 16 år. Kl. 19–20 er for vaksne. Skulebading og utleige er ikkje publikumsbad. Hallen held stengt i skuleferiar og på fri- og planleggingsdagar.",
+          "Billett på nett eller i døra med kort, ved ledig plass. Billetten varer éin time inkludert garderobetid; siste innslepp og når du må opp av vatnet er ikkje oppgitt. Prisliste frå 01.01.2026: 65 kr for barn og vaksne.",
+          "Badehette er påbode. Barn under 10 år og dei som ikkje er symjedyktige må ha følgje med ein vaksen, etter kommunen sine ordensreglar."
+        ],
+        "links": [
+          {
+            "title": "Se åpningstider og adgang",
+            "url": "https://www.time.kommune.no/tenester/kultur/symjehallar/bryne-symjehall/"
+          },
+          {
+            "title": "Bryne: Time kommunes bestillingsside",
+            "url": "https://badingibryne.ticketco.events/no/nb"
+          },
+          {
+            "title": "Bryne symjehall: bassengfoto (kommunens billettside)",
+            "url": "https://tuploads.s3.amazonaws.com/production/uploads/event/image/1013149/default_file-1629897573.jpeg"
+          },
+          {
+            "title": "Time kommune: skulerute 2026–2027",
+            "url": "https://www.time.kommune.no/_f/p1/idf9bd11f-cfbe-40c2-bc78-9f2fc7676f7f/skulerute-26-27.pdf"
+          }
+        ]
+      },
+      "photos": [
+        {
+          "url": "https://www.time.kommune.no/handlers/bv.ashx/i05a5796a-c03c-43a4-bbd2-b277a1207214/w1200/q476/k9f4db8525c29/svommehall-005.jpg",
+          "source": "https://www.time.kommune.no/tenester/kultur/symjehallar/bryne-symjehall/",
+          "publisher": "Time kommune",
+          "caption": "Simbassäng",
+          "cover": true
+        }
+      ]
+    }
+  ]
+}

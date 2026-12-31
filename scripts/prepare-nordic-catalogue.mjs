@@ -365,7 +365,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         continue;
       }
       for(const kind of ["hours","visitor facts"]) {
-        if(kind==="hours"&&today>karmoyBryneThrough(karmoyBryne)) continue;
+        if(kind==="hours"&&today>karmoyBryneThrough(karmoyBryne,checkedAt)) continue;
         try {
           const next=structuredClone(candidate.facilities[index]);
           let school;

@@ -87,8 +87,13 @@ export function karmoyBryneEvidence(html,id) {
 }
 
 const proof={ schoolIndex:"4a1e91bebf30a411517d99b06e14456dc1c1d14efa8f8896fc0be6dbaf349311", k:"f3fec5be9d0314ea48b95f88a5b3d9bd25dabd93823161971a4f506034f71e77", b:"eb62e1ce009b69dca0f637b366b66e307a4dcdd58432f4b24f03c9992032a618", school:"fdcd9418e1bfcaafc25b1bec992b69936314dbd2ec56506e04fad2ed6b3babbf" };
-function checkPage(id,html) {
-  if(typeof html!=="string"||hash(karmoyBryneEvidence(html,id))!==proof[id]) throw Error("Reviewed municipal edition changed: "+id);
+const bryneFrom="2026-12-31",bryneThrough="2027-05-31";
+const bryneCurrent=(id,stamp)=>id==="b"&&Date.parse(stamp)>=Date.parse(bryneFrom);
+const bryneProof={b:"6bcdc75dcccc5613c85d3d8241fc29f24e507bd23ab565bff604fee18cc73abe",
+  schoolIndex:"2846265d0a72d0aa676eed5d383753a3fdea1b13733ca39e6da889649c2fad91"};
+function checkPage(id,html,checkedAt) {
+  const expected=bryneProof[id]&&Date.parse(checkedAt)>=Date.parse(bryneFrom)?bryneProof[id]:proof[id];
+  if(typeof html!=="string"||hash(karmoyBryneEvidence(html,id))!==expected) throw Error("Reviewed municipal edition changed: "+id);
 }
 export async function fetchBryneSchoolDigest(fetchImpl) {
   const response=await fetchSourceResponse(src.school,{signal:AbortSignal.timeout(12000)},
@@ -99,7 +104,7 @@ export async function fetchBryneSchoolDigest(fetchImpl) {
   }
   return hash(await readSourceResponse(response,"bytes"));
 }
-export const karmoyBryneThrough=id=>limits[id];
+export const karmoyBryneThrough=(id,stamp)=>bryneCurrent(id,stamp)?bryneThrough:limits[id];
 const labels=["Publikumsbad – publisert program","Siste innslipp ikke bekreftet"];
 const span=(start,end,note,restricted=false)=>({start,end,...(note&&{note}),...(restricted&&{restricted:true})});
 const kTueThu=[span(420,480,"Morgenbad"),span(1020,1200,"Åpent for alle"),span(1200,1320,"Voksenbading",true)];
@@ -116,21 +121,24 @@ const closed={
 const newer=(stamp,source)=>Number.isFinite(Date.parse(stamp))&&!(Date.parse(source?.checkedAt??"")>=Date.parse(stamp));
 function programme(id,source) {
   const week=weekdays[id];
-  const base={validFrom:minDay,validTo:limits[id],notes:[],source};
+  const current=bryneCurrent(id,source.checkedAt);
+  const base={validFrom:current?bryneFrom:minDay,validTo:karmoyBryneThrough(id,source.checkedAt),notes:[],source};
+  const closures=current?[...closed.b,["2027-02-15","2027-02-19"],["2027-03-22","2027-03-30"],
+    ["2027-05-06","2027-05-07"],["2027-05-17","2027-05-17"]]:closed[id];
   return {hours:[
     {kind:"swim",label:labels[0],facilityOnly:true,week,...base},
     {kind:"entry",label:labels[1],week:week.map(row=>row?.length===0?[]:null),...base},
-  ],exceptions:closed[id].flatMap(([from,to])=>[
+  ],exceptions:closures.flatMap(([from,to])=>[
     {kind:"swim",label:labels[0],from,to,intervals:[]},
     {kind:"entry",label:labels[1],from,to,intervals:[]},
   ])};
 }
 export function applyKarmoyBryneHours(id,html,school,section,checkedAt) {
   const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(new Date(checkedAt));
-  if(today<minDay||today>limits[id]) return false;
-  checkPage(id,html);
+  if(today<minDay||today>karmoyBryneThrough(id,checkedAt)) return false;
+  checkPage(id,html,checkedAt);
   if(id==="b") {
-    checkPage("schoolIndex",school?.index);
+    checkPage("schoolIndex",school?.index,checkedAt);
     if(school.digest!==proof.school) throw Error("Reviewed Time school calendar changed");
   }
   const previous=section.sources.hours;
@@ -145,7 +153,7 @@ export function applyKarmoyBryneHours(id,html,school,section,checkedAt) {
     if(id==="b"&&!isDeepStrictEqual(section.sources.hoursSupplement,{url:src.school,checkedAt:previous.checkedAt})) return false;
     if(id==="k"&&section.sources.hoursSupplement!==undefined) return false;
   } else if(section.sources.hoursSupplement!==undefined||!isDeepStrictEqual(previous,{url:src[id],checkedAt:""})) return false;
-  if(other.some(rule=>rule.from<=limits[id]&&rule.to>=minDay&&(!rule.kind||["swim","entry"].includes(rule.kind)))) return false;
+  if(other.some(rule=>rule.from<=karmoyBryneThrough(id,checkedAt)&&rule.to>=minDay&&(!rule.kind||["swim","entry"].includes(rule.kind)))) return false;
   const source={url:src[id],checkedAt};
   const next=programme(id,source);
   section.hours=next.hours;
@@ -181,17 +189,33 @@ const links={
 };
 const amenityKeys={k:["sauna","hotTub","classes"],b:["sauna"]};
 export function applyKarmoyBryneFacts(id,html,section,checkedAt) {
-  checkPage(id,html);
+  checkPage(id,html,checkedAt);
   const source={url:src[id],checkedAt};
   let changed=false;
   if(newer(checkedAt,section.sources.visit)) {
-    const nextNote=[...new Set([...(section.visit?.notes??[]),...notes[id]])];
+    const current=bryneCurrent(id,checkedAt);
+    const validTariff=current&&new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(new Date(checkedAt))>="2027-01-01";
+    const newPriceNote="Billett på nett eller i døra med kort. Prisliste frå 01.01.2027: 70 kr for barn og vaksne. Siste innslepp og når du må opp av vatnet er ikkje oppgitt.";
+    const visited=section.visit?.notes??[];
+    const oldPrice=notes.b[2];
+    const currentNotes=current?notes.b.filter(note=>note!==oldPrice).concat(newPriceNote):notes[id];
+    const existing=validTariff?visited.map(note=>note===oldPrice?newPriceNote:note):visited;
+    const nextNote=[...new Set([...existing,...currentNotes])];
     const nextLinks=new Map((section.visit?.links??[]).map(link=>[link.url,link]));
     for(const [title,url] of links[id]) if(!nextLinks.has(url)) nextLinks.set(url,{title,url});
-    if(nextNote.length!==(section.visit?.notes?.length??0)||nextLinks.size!==(section.visit?.links?.length??0)) {
+    if(!isDeepStrictEqual(nextNote,section.visit?.notes??[])||nextLinks.size!==(section.visit?.links?.length??0)) {
       section.visit={...section.visit,notes:nextNote,links:[...nextLinks.values()]};
       section.sources={...section.sources,visit:source};
       changed=true;
+    }
+  }
+  if(bryneCurrent(id,checkedAt)&&new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(new Date(checkedAt))>="2027-01-01"){
+    const offer={title:"Billettprisar symjehallane",scope:"Publikumsbading · frå 1. januar 2027",
+      prices:["Barn og vaksne 70 kr"],terms:["Du kan òg kjøpa billett i døra og betala med kort."]};
+    const existing=section.admission??[],active=existing[0];
+    if(!existing.length||existing.length===1&&isDeepStrictEqual(active,{...offer,url:source.url,checkedAt:active.checkedAt})&&
+      Date.parse(checkedAt)-Date.parse(active.checkedAt)>=12*60*60*1000){
+      section.admission=[{...offer,...source}];changed=true;
     }
   }
   if(newer(checkedAt,section.sources.facts)) {
