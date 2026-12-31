@@ -1,3 +1,4 @@
+import {vejleTariffUrl,readVejleTariffDocument} from "./danish-vejle-tariff-source.mjs";
 import {sauna85TariffUrl,readSauna85Tariff} from "./danish-spa-ticket-source.mjs";
 import { herningPricePosters, readHerningTariffPoster } from "./danish-herning-ishoej-tariff-source.mjs";
 import { hobroPricePoster, readHobroTariffPoster } from "./mariagerfjord-pool-hours.mjs";
@@ -30,7 +31,7 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     if(rule.url===sauna85TariffUrl&&rule.cssTariff===true)page.readDocument=readSauna85Tariff;
     if(rule.url===hobroPricePoster&&rule.imagePoster===true)page.readDocument=readHobroTariffPoster;
     if(rule.imagePoster===true&&herningPricePosters.includes(rule.url))page.readDocument=readHerningTariffPoster;
-    if (rule.pdfPage) page.readDocument = rule.url === roedbyTariffUrl ? readRoedbyTariffDocument : rule.url === aalborgTariffUrl ? readAalborgTariffDocument : readNordicVisitorDocument;
+    if (rule.pdfPage) page.readDocument = rule.url === vejleTariffUrl ? readVejleTariffDocument : rule.url === roedbyTariffUrl ? readRoedbyTariffDocument : rule.url === aalborgTariffUrl ? readAalborgTariffDocument : readNordicVisitorDocument;
     page.rules.push(rule);
     page.keys = [...new Set([...page.keys, ...articleKeys(rule)])];
   }

@@ -48,13 +48,15 @@ export function parseLeviWaterWorld(html, source, id, tourismHtml) {
       week: Array.from({ length: 7 }, () => [{ start: 720, end }]),
     }));
   // Monday morning swim from 18.1.2027: partial scope, exit 12.00 sharp,
-  // entry until 11.00. Edition still ends 31.1.; spring/Easter unpublished.
+  // entry until 11.00. The operator explicitly extends Mondays to 19.4.;
+  // the ordinary timetable review still ends 31.1. Easter Monday is
+  // unconfirmed unless the venue publishes that exceptional date.
   hours.push(
     { label: "Aamu-uinti (kuntouintiallas, lastenaltaat, poreallas, saunat)", kind: "swim",
-      validFrom: "2027-01-18", validTo: to, notes: [], source,
+      validFrom: "2027-01-18", validTo: "2027-04-19", notes: [], source,
       week: [[{ start: 540, end: 720 }], [], [], [], [], [], []] },
     { label: "Aamu-uinnin sisäänpääsy", kind: "entry",
-      validFrom: "2027-01-18", validTo: to, notes: [], source,
+      validFrom: "2027-01-18", validTo: "2027-04-19", notes: [], source,
       week: [[{ start: 540, end: 660 }], [], [], [], [], [], []] });
   // The shortened building day has no exact water-out or cutoff. Neither
   // source publishes a full year-end pool/entry edition. Don't borrow the
@@ -62,6 +64,7 @@ export function parseLeviWaterWorld(html, source, id, tourismHtml) {
   const exceptions = ["swim", "entry"].map(kind => ({
     from: "2026-12-24", to: "2027-01-06", kind, unconfirmed: true,
   }));
+  exceptions.push(...hours.slice(2).map(group=>({from:"2027-03-29",to:"2027-03-29",kind:group.kind,label:group.label,unconfirmed:true})));
   return { hours, exceptions };
 }
 

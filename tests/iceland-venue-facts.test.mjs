@@ -20,7 +20,7 @@ test("Iceland verified visitor facts reach a live snapshot without changing hour
   const reviewedSeed = await snapshot();
   // This regression covers the original December 11 seed edition; new
   // December 31 destinations have a separate full-inventory replay test.
-  reviewedSeed.facilities = reviewedSeed.facilities.filter(f => !["is-hvanndalir-spa", "is-meisauna-akureyri", "is-bryggjusauna", "is-kria-fargufa", "is-fosshotel-reykholt-spa", "is-silfra-spa", "is-skalakot-spa", "is-sundlaugin-bodathingi"].includes(f.id));
+  reviewedSeed.facilities = reviewedSeed.facilities.filter(f => !["is-hvanndalir-spa", "is-meisauna-akureyri", "is-bryggjusauna", "is-kria-fargufa", "is-fosshotel-reykholt-spa", "is-silfra-spa", "is-skalakot-spa", "is-sundlaugin-bodathingi", "is-sjalfsbjorg-sundlaug"].includes(f.id));
   // Hellulaug's December 31 conditional access correction has its own replay test.
   // Use the original visitor review here to avoid enabling unrelated later rules.
   const hellulaug = venue("is-hellulaug", reviewedSeed).sections[0];
@@ -144,7 +144,7 @@ test("Iceland keeps distinct dated admission prices from the same tariff URL", a
 
 test("Iceland catalogue facts are schema-valid and match the verified corrections", async () => {
   const data = await snapshot();
-  assert.equal(data.facilities.length, 167);
+  assert.equal(data.facilities.length, 168);
   const seen = new Set();
   for (const facility of data.facilities) {
     assert.ok(!seen.has(facility.id), `duplicate venue ${facility.id}`);

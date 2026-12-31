@@ -37028,6 +37028,136 @@
           }
         }
       ]
+    },
+    {
+      "id": "is-sjalfsbjorg-sundlaug",
+      "name": "Sundlaug Sjálfsbjargar",
+      "municipality": "Reykjavíkurborg",
+      "municipalityCode": "0000",
+      "operator": "Sjálfsbjörg landssamband hreyfihamlaðra",
+      "directory": "https://sjalfsbjorg.is/starfsemin/sundlaugin/",
+      "sections": [
+        {
+          "id": "is-sjalfsbjorg-sundlaug",
+          "name": "Sundlaug Sjálfsbjargar",
+          "website": "https://sjalfsbjorg.is/starfsemin/sundlaugin/",
+          "address": "Hátún 12, Reykjavík",
+          "location": [
+            64.1423944,
+            -21.8956431
+          ],
+          "environment": "indoor",
+          "hours": [
+            {
+              "label": "Almennur sundtími – aðgangskort",
+              "kind": "swim",
+              "facilityOnly": true,
+              "week": [
+                [
+                  {
+                    "start": 510,
+                    "end": 690,
+                    "restricted": true,
+                    "note": "Aðgangskort"
+                  }
+                ],
+                [],
+                [],
+                [
+                  {
+                    "start": 510,
+                    "end": 690,
+                    "restricted": true,
+                    "note": "Aðgangskort"
+                  }
+                ],
+                [],
+                [],
+                []
+              ],
+              "validFrom": "2026-12-31",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://sjalfsbjorg.is/starfsemin/sundlaugin/",
+                "checkedAt": "2026-12-31T12:45:13.405Z"
+              },
+              "notes": [
+                "Stakur miði og afgreiðslutími korta eru óstaðfest."
+              ]
+            }
+          ],
+          "exceptions": [
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "unconfirmed": true
+            }
+          ],
+          "holidays": [],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Innilaug",
+              "kind": "leisure"
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": null
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "hours": {
+              "url": "https://sjalfsbjorg.is/starfsemin/sundlaugin/",
+              "checkedAt": "2026-12-31T12:45:13.405Z"
+            },
+            "facts": {
+              "url": "https://sjalfsbjorg.is/starfsemin/sundlaugin/",
+              "checkedAt": "2026-12-31T12:45:13.405Z"
+            },
+            "visit": {
+              "url": "https://sjalfsbjorg.is/starfsemin/sundlaugin/",
+              "checkedAt": "2026-12-31T12:45:13.405Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Sjálfsbjörg segir laugina opna almenningi á mánudögum og fimmtudögum. Aðgangskort eru í boði; stakur miði eða afgreiðslutími korta er ekki tilgreindur. Aðrir tímar geta verið leigðir til námskeiða og viðburða."
+            ],
+            "links": [
+              {
+                "title": "Almennir sundtímar og aðgangskort",
+                "url": "https://sjalfsbjorg.is/starfsemin/sundlaugin/"
+              },
+              {
+                "title": "Staðsetning samkvæmt Sjálfsbjörgu",
+                "url": "https://maps.app.goo.gl/SrdBJH8qvhPzQvH19"
+              }
+            ]
+          },
+          "photos": [
+            {
+              "url": "https://sjalfsbjorg.is/wp-content/uploads/2025/10/imgi_212_sundlaug.max-888x540-1.jpg",
+              "source": "https://sjalfsbjorg.is/starfsemin/sundlaugin/",
+              "publisher": "Sjálfsbjörg",
+              "caption": "Innilaugin í Hátúni 12",
+              "cover": true
+            }
+          ]
+        }
+      ]
     }
   ],
   "coverage": [

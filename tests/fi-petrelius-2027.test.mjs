@@ -4,7 +4,7 @@ import {finnishTicketTables} from "../scripts/fi-ticket-tables.mjs";
 import {finnishTicketPages,applyFinnishTicketPage,applyReviewedFinnishTickets} from "../scripts/fi-ticket-pages.mjs";
 import {finnishTicketArticle} from "../scripts/fi-ticket-articles.mjs";
 const item=finnishTicketTables.find(r=>r.section==="fi-petreliuksen-uimahalli"&&r.from==="2027-01-01");
-const old=finnishTicketTables.find(r=>r.section===item.section&&r!==item);
+const old=finnishTicketTables.find(r=>r.section===item.section&&r.through==="2026-12-31");
 const before="2026-12-31T21:59:59Z",after="2026-12-31T22:00:00Z";
 const fixture="<title>Liikuntapalveluiden hinnasto</title><main><h1>Liikuntapalveluiden hinnasto</h1><p>"+item.evidence.join(" ")+"</p></main>";
 test("Petrelius uses the new shared city rate only after Finnish New Year's midnight",()=>{

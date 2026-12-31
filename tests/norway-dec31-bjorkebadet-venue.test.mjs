@@ -4,7 +4,7 @@ import seed from "../public/pilots/no/catalog.v1.json" with {type:"json"};
 import { marketInventoryDigest, validateMarketCatalogue } from "../scripts/market-catalogue.mjs";
 import { nordicRoute } from "../scripts/nordic-routes.mjs";
 import { hoursFor } from "../src/availability.ts";
-import { assertNorwegianReplay } from "./helpers/norwegian-replay.mjs";
+import { assertNorwegianReplay, withoutBoseter } from "./helpers/norwegian-replay.mjs";
 import { nordicReviewedArticles } from "../scripts/nordic-reviewed-articles.mjs";
 import { bjorkebadetArticleFingerprint,bjorkebadetHours } from "../scripts/norwegian-bjorkebadet-article.mjs";
 
@@ -13,6 +13,7 @@ const get=()=>structuredClone(seed.facilities.find(f=>f.id===id));
 test("Bjørkebadet is the distinct public municipal complex, not the nearby school programmes",()=>{
   validateMarketCatalogue("no",seed,true);
   const old=structuredClone(seed); old.facilities=old.facilities.filter(f=>f.id!=="no-brunla-svommehall"&&f.id!==id&&!["no-vossabadet","no-smola-svommehall","no-eid-melhus-svommehall","no-lundamo-svommehall","no-roros-hotell-badeanlegg","no-snasa-svommebasseng","no-oppdal-kulturhus-badeanlegg","no-borkenes-svommehall","no-lillesand-svommehall","no-bomlo-symjehall","no-lundbadet","no-melkarn-svommehall","no-skjak-svommehall","no-dalebadet","no-ostersund-svommehall"].includes(f.id));
+  old.facilities=withoutBoseter(old.facilities);
   assert.equal(marketInventoryDigest(old),"95b7b02910d3e494297a37b948d68543ae34f7f40d6e91ac208e09765d855180");
   assertNorwegianReplay(old);
   const f=get(),s=f.sections[0],route=nordicRoute("no",f,date).norwegian;

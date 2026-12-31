@@ -4,7 +4,7 @@ import seed from "../public/pilots/no/catalog.v1.json" with {type:"json"};
 import { marketInventoryDigest, validateMarketCatalogue } from "../scripts/market-catalogue.mjs";
 import { nordicRoute } from "../scripts/nordic-routes.mjs";
 import { hoursFor } from "../src/availability.ts";
-import { assertNorwegianReplay } from "./helpers/norwegian-replay.mjs";
+import { assertNorwegianReplay, withoutBoseter } from "./helpers/norwegian-replay.mjs";
 import { nordicReviewedArticles } from "../scripts/nordic-reviewed-articles.mjs";
 
 const ids=["no-eid-melhus-svommehall","no-lundamo-svommehall"],now=new Date("2026-12-31T14:00:00Z");
@@ -13,6 +13,7 @@ const get=id=>structuredClone(seed.facilities.find(f=>f.id===id));
 test("Eid and Lundamo public school pools are distinct from Gimse and the unrelated Eid in Stad",()=>{
   validateMarketCatalogue("no",seed,true);
   const old=structuredClone(seed); old.facilities=old.facilities.filter(f=>f.id!=="no-brunla-svommehall"&&!ids.includes(f.id)&&!["no-roros-hotell-badeanlegg","no-snasa-svommebasseng","no-oppdal-kulturhus-badeanlegg","no-borkenes-svommehall","no-lillesand-svommehall","no-bomlo-symjehall","no-lundbadet","no-melkarn-svommehall","no-skjak-svommehall","no-dalebadet","no-ostersund-svommehall"].includes(f.id));
+  old.facilities=withoutBoseter(old.facilities);
   assert.equal(marketInventoryDigest(old),"00c2ded80016d4cd1c40b9fe009d491c23654320f5989b01bf99e9699844d610");
   assertNorwegianReplay(old);
   assert.ok(seed.facilities.some(f=>f.id==="no-eid-svommehall"&&f.municipalityCode==="4649"));

@@ -4,15 +4,17 @@
 // formerDigest is the SHA-256 of the previous row with sorted field names.
 // A later correction or an edited ticket must be reviewed independently.
 
-const espoo = {
-  market: "fi",
-  checkedAt: "2026-12-30T09:23:24.057Z",
-  url: "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit",
-  code: "049",
-  environment: "indoor",
-  digest: "e7e580ccc2a268a9a7180c58bc9cc008d07126bd0a66647b5c1906282d115f2e",
-  formerUrl: "https://admin.espoo.fi/sites/default/files/2026-06/Liikunnan%20ja%20urheilun%20tulosyksik%C3%B6n%20hinnasto%201.8.2026.pdf",
-  offer: {
+const espooFutureEvidence = [
+  "25 kpl sarjaranneke, uinti 114 € 57 € 125 € 57 €",
+  "Uinti + kuntosali (uimahallin kuntosali), 10 kerran sarjaranneke 67,40 € 41,50 € 72 € 41,50 €",
+  "Uinti + kuntosali (uimahallin kuntosali), 25 kerran sarjaranneke 150,30 € 82,90 € 160 € 82,90 €",
+  "1.1.2027 alkaen Liikkeelle-rannekkeen voivat ostaa kaikkiin hintaryhmiin kuuluvat asiakkaat.",
+  "rannekkeen voimassaoloaika pitenee 120 päivästä 182 päivään.",
+  "Erityisliikkujan uimaranneke - 41,50 € - 50 €",
+  "Rannekemaksu sarja- ja kausituotteista 10 € 10 € 10 € 10 €",
+  "Sarjarannekkeet ovat voimassa yhden vuoden ostopäivästä.",
+];
+const espooPreviousOffer = {
     title: "Uimahallien uintimaksut",
     prices: [
       "Aikuiset 6,70 €",
@@ -24,7 +26,35 @@ const espoo = {
     terms: [
       "Uimahallien erillinen aamu-uintihinta poistuu 1.1.2027.",
     ],
-  },
+  };
+const espooFutureOffer = {
+  title: "Uimahallien uintimaksut 1.1.2027 alkaen",
+  prices: [
+    ...espooPreviousOffer.prices,
+    "25 kerran uintiranneke 125 €, alennusryhmät 57 €",
+    "Uinti + uimahallin kuntosali kertamaksu 7,80 € / 5,20 €, 10x 72 € / 41,50 €, 25x 160 € / 82,90 € (aikuinen/alennusryhmä)",
+    "Liikkeelle-ranneke 66 € / 182 pv, kaikille, arkisin klo 11–15",
+    "Erityisliikkujan uintiranneke 50 €, uinti + kuntosali 60 € (erilliset myöntämisperusteet)",
+    "Sarja- ja kausituotteiden rannekemaksu 10 €",
+  ],
+  terms: [
+    ...espooPreviousOffer.terms,
+    "Sarjaranneke voimassa yhden vuoden ostopäivästä; sarja- ja kausituotteet käyvät kaikissa Espoon uimahalleissa ja maauimalassa.",
+    "Liikkeelle-ranneke kattaa myös kuntosalien vapaaharjoittelun arkisin klo 11–15.",
+  ],
+};
+
+const espoo = {
+  market: "fi",
+  checkedAt: "2026-12-31T12:42:58.430Z",
+  url: "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit",
+  code: "049",
+  environment: "indoor",
+  digest: "e7e580ccc2a268a9a7180c58bc9cc008d07126bd0a66647b5c1906282d115f2e",
+  formerUrl: "https://admin.espoo.fi/sites/default/files/2026-06/Liikunnan%20ja%20urheilun%20tulosyksik%C3%B6n%20hinnasto%201.8.2026.pdf",
+  from:"2027-01-01",
+  previousOffer:espooPreviousOffer,
+  offer:espooFutureOffer,
 };
 
 const urheiluhallit = {
@@ -186,11 +216,12 @@ export const finnishTicketDocumentReviews = [
     "environment": "outdoor",
     "market": "fi",
     "url": "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit",
-    "checkedAt": "2026-12-31T05:50:40.393Z",
+    "checkedAt": "2026-12-31T12:42:58.430Z",
     "digest": "e7e580ccc2a268a9a7180c58bc9cc008d07126bd0a66647b5c1906282d115f2e",
     "from": "2027-01-01",
     "through": "2027-12-31",
     "evidence": [
+      ...espooFutureEvidence,
       "Leppävaaran maauimalan hinnat",
       "Kertamaksu, uinti 7,80 € 4,70 € Aamu-uinti, arkisin (klo 6-8.30) 6,70 € 4,10 €",
       "Uinti + kuntosali maauimalan ollessa auki 8,80 € 5,70",
@@ -207,7 +238,10 @@ export const finnishTicketDocumentReviews = [
         "Kuntosali + uinti: aikuiset 8,80 €, alennusryhmät 5,70 €",
         "Perhelippu 2 aikuista + 2 lasta (7–17 v.) 19,70 €",
         "Perhelippu 1 aikuinen + 2 lasta (7–17 v.) 14,50 €",
-        "Vesijumppapoletti 2,60 €"
+        "Vesijumppapoletti 2,60 €",
+        "10x uintiranneke 57/31,10 €, 25x uintiranneke 125/57 € (aikuiset/alennusryhmät)",
+        "120 pv kausiranneke 186,50/98,50 €, Liikkeelle-ranneke kaikille 66 €/182 pv (arkisin klo 11–15)",
+        "Sarja- ja kausituotteiden rannekemaksu 10 €"
       ],
       "terms": [
         "Maauimalan hinnasto koskee kesäkauden aukioloaikoja; 2027 kauden avautumispäivää ei johdeta hinnastosta.",
@@ -229,8 +263,8 @@ export const finnishTicketDocumentReviews = [
     "url": "https://www.ouka.fi/en/media/21037/download",
     "listing": "https://www.ouka.fi/en/sport-services-price-list",
     "type": "application/pdf",
-    "checkedAt": "2026-12-31T05:41:40.797Z",
-    "verifiedAt": "2026-12-31T05:41:40.797Z",
+    "checkedAt": "2026-12-31T12:45:57.935Z",
+    "verifiedAt": "2026-12-31T12:45:57.935Z",
     "digest": "8cd39e0b769067c9db267d370aee808d029939b56447db38036a2ac2a52722dc",
     "sha256": "cdb1cdde01202a47aa1d7fc994c12b5ba8c44e703c5d01f946633f42c1a97707",
     "from": "2027-01-01",
@@ -250,12 +284,101 @@ export const finnishTicketDocumentReviews = [
         "Kuukausikortti uinti tai kuntosali: aikuiset 49 €, alennusryhmät 27 €",
         "Liikuntakortti: aikuiset 70 €, alennusryhmät 38 €",
         "Seniorikortti 65+ oululaisille 6 kk 33 €",
-        "Päiväliikkuja uinti tai kuntosali 3 kk 33 €"
+        "Päiväliikkuja uinti tai kuntosali 3 kk 33 €",
+        "Uusi OuluCard 3 €, pyyhkeen tai uima-asun vuokra 5,50 €, pefletti 0,20 €"
       ],
       "terms": [
         "Alle 5-vuotiaat maksutta maksavan aikuisen seurassa. Kertamaksu sisältää uinnin, kuntosalin ja sulkapallon.",
-        "Sarjaliput voimassa 10 vuotta ostopäivästä.",
-        "Seniori- ja Päiväliikkuja-kortilla ma–pe klo 15.30 asti sekä viikonloppuna aukioloaikoina. Alennusoikeus tarkistetaan."
+        "Sarjaliput voimassa 10 vuotta ostopäivästä. Kuukausikortit erikseen uintiin tai kuntosalille, liikuntakortti sisältää molemmat ja sulkapallon.",
+        "Seniori- ja Päiväliikkuja-kortilla ma–pe klo 15.30 asti sekä viikonloppuna aukioloaikoina. Alennusoikeus tarkistetaan. Päiväliikkuja-kortti vain opiskelijoille, eläkeläisille, työttömille, varusmiehille, omaishoitajille sekä hinnastossa nimetyille etuusryhmille."
+      ]
+    }
+  },
+  {
+    "section": "fi-haukiputaan-uimahalli-vesi-jatuli",
+    "owner": "Haukiputaan uimahalli Vesi-Jatuli",
+    "operator": "Oulu",
+    "code": "564",
+    "name": "Haukiputaan uimahalli Vesi-Jatuli",
+    "website": "https://www.ouka.fi/uimahallit/uimahalli-vesi-jatuli",
+    "address": "Jokelantie 20, 90830 Haukipudas",
+    "environment": "indoor",
+    "market": "fi",
+    "url": "https://www.ouka.fi/en/media/21037/download",
+    "listing": "https://www.ouka.fi/en/sport-services-price-list",
+    "type": "application/pdf",
+    "checkedAt": "2026-12-31T12:45:57.935Z",
+    "verifiedAt": "2026-12-31T12:45:57.935Z",
+    "digest": "8cd39e0b769067c9db267d370aee808d029939b56447db38036a2ac2a52722dc",
+    "sha256": "cdb1cdde01202a47aa1d7fc994c12b5ba8c44e703c5d01f946633f42c1a97707",
+    "from": "2027-01-01",
+    "through": "2027-12-31",
+    "evidence": [
+      "Price List 2027 pdf 140.46 KB SwimTicketDocumentLink"
+    ],
+    "formerUrl": "https://www.ouka.fi/en/sport-services-price-list",
+    "formerDigest": "595472bb58a3b4298882a0feb735d6a34c6b352cff96844967517d00d8d86217",
+    "offer": {
+      "title": "Hinnasto 2027",
+      "prices": [
+        "Aikuinen 6 €",
+        "Alennusryhmät 3,50 €",
+        "Perhelippu (2 aikuista + 1–2 lasta) 14 €",
+        "Sarjaliput aikuiset 10 kpl 49 €, 50 kpl 215 €; alennusryhmät 10 kpl 27 €",
+        "Kuukausikortti uinti tai kuntosali: aikuiset 49 €, alennusryhmät 27 €",
+        "Liikuntakortti: aikuiset 70 €, alennusryhmät 38 €",
+        "Seniorikortti 65+ oululaisille 6 kk 33 €",
+        "Päiväliikkuja uinti tai kuntosali 3 kk 33 €",
+        "Uusi OuluCard 3 €, pyyhkeen tai uima-asun vuokra 5,50 €, pefletti 0,20 €"
+      ],
+      "terms": [
+        "Alle 5-vuotiaat maksutta maksavan aikuisen seurassa. Kertamaksu sisältää uinnin, kuntosalin ja sulkapallon.",
+        "Sarjaliput voimassa 10 vuotta ostopäivästä. Kuukausikortit erikseen uintiin tai kuntosalille, liikuntakortti sisältää molemmat ja sulkapallon.",
+        "Seniori- ja Päiväliikkuja-kortilla ma–pe klo 15.30 asti sekä viikonloppuna aukioloaikoina. Alennusoikeus tarkistetaan. Päiväliikkuja-kortti vain opiskelijoille, eläkeläisille, työttömille, varusmiehille, omaishoitajille sekä hinnastossa nimetyille etuusryhmille."
+      ]
+    }
+  },
+  {
+    "section": "fi-raatin-uimahalli",
+    "owner": "Raatin uimahalli",
+    "operator": "Oulu",
+    "code": "564",
+    "name": "Raatin uimahalli",
+    "website": "https://www.ouka.fi/uimahallit/raatin-uimahalli",
+    "address": "Raatintie 2, 90100 OULU",
+    "environment": "indoor",
+    "market": "fi",
+    "url": "https://www.ouka.fi/en/media/21037/download",
+    "listing": "https://www.ouka.fi/en/sport-services-price-list",
+    "type": "application/pdf",
+    "checkedAt": "2026-12-31T12:45:57.935Z",
+    "verifiedAt": "2026-12-31T12:45:57.935Z",
+    "digest": "8cd39e0b769067c9db267d370aee808d029939b56447db38036a2ac2a52722dc",
+    "sha256": "cdb1cdde01202a47aa1d7fc994c12b5ba8c44e703c5d01f946633f42c1a97707",
+    "from": "2027-01-01",
+    "through": "2027-12-31",
+    "evidence": [
+      "Price List 2027 pdf 140.46 KB SwimTicketDocumentLink"
+    ],
+    "formerUrl": "https://www.ouka.fi/en/sport-services-price-list",
+    "formerDigest": "595472bb58a3b4298882a0feb735d6a34c6b352cff96844967517d00d8d86217",
+    "offer": {
+      "title": "Hinnasto 2027",
+      "prices": [
+        "Aikuinen 6 €",
+        "Alennusryhmät 3,50 €",
+        "Perhelippu (2 aikuista + 1–2 lasta) 14 €",
+        "Sarjaliput aikuiset 10 kpl 49 €, 50 kpl 215 €; alennusryhmät 10 kpl 27 €",
+        "Kuukausikortti uinti tai kuntosali: aikuiset 49 €, alennusryhmät 27 €",
+        "Liikuntakortti: aikuiset 70 €, alennusryhmät 38 €",
+        "Seniorikortti 65+ oululaisille 6 kk 33 €",
+        "Päiväliikkuja uinti tai kuntosali 3 kk 33 €",
+        "Uusi OuluCard 3 €, pyyhkeen tai uima-asun vuokra 5,50 €, pefletti 0,20 €"
+      ],
+      "terms": [
+        "Alle 5-vuotiaat maksutta maksavan aikuisen seurassa. Kertamaksu sisältää uinnin, kuntosalin ja sulkapallon.",
+        "Sarjaliput voimassa 10 vuotta ostopäivästä. Kuukausikortit erikseen uintiin tai kuntosalille, liikuntakortti sisältää molemmat ja sulkapallon.",
+        "Seniori- ja Päiväliikkuja-kortilla ma–pe klo 15.30 asti sekä viikonloppuna aukioloaikoina. Alennusoikeus tarkistetaan. Päiväliikkuja-kortti vain opiskelijoille, eläkeläisille, työttömille, varusmiehille, omaishoitajille sekä hinnastossa nimetyille etuusryhmille."
       ]
     }
   },
@@ -477,6 +600,10 @@ export const finnishTicketDocumentReviews = [
   },
   {
     ...espoo,
+    from:undefined,
+    previousOffer:undefined,
+    checkedAt:"2026-12-30T09:23:24.057Z",
+    offer:espooPreviousOffer,
     section: "fi-espoonlahden-uimahalli",
     name: "Espoonlahden uimahalli",
     website: "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit/espoonlahden-uimahalli",
@@ -488,6 +615,41 @@ export const finnishTicketDocumentReviews = [
       "Alle 7-vuotiaat lapset maksavan täysi-ikäisen kanssa.",
     ],
     formerDigest: "301bfe03d0f9e8d178a40dd0769874069b7efb6a16a48828ff3f0e2caf9512e1",
+    through:"2026-12-31",
+  },
+  {
+    ...espoo,
+    section: "fi-espoonlahden-uimahalli",
+    name: "Espoonlahden uimahalli",
+    website: "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit/espoonlahden-uimahalli",
+    address: "Espoonlahdenkuja 4, 02320 Espoo",
+    evidence: [
+      ...espooFutureEvidence,
+      "Espoonlahden uimahalli",
+      "Kertamaksu, uinti 6,70 € 4,10 € 6,70 € 4,10 €",
+      "Hinta poistuu 1.1.2027 alkaen",
+      "Alle 7-vuotiaat lapset maksavan täysi-ikäisen kanssa.",
+    ],
+    formerDigest: "301bfe03d0f9e8d178a40dd0769874069b7efb6a16a48828ff3f0e2caf9512e1",
+  },
+  {
+    ...espoo,
+    from:undefined,
+    previousOffer:undefined,
+    checkedAt:"2026-12-30T09:23:24.057Z",
+    offer:espooPreviousOffer,
+    section: "fi-keski-espoon-uimahalli",
+    name: "Keski-Espoon uimahalli",
+    website: "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit/keski-espoon-uimahalli",
+    address: "Kaivomestarinniitty 2, 02770 Espoo",
+    evidence: [
+      "Keski-Espoon uimahalli",
+      "Kertamaksu, uinti 6,70 € 4,10 € 6,70 € 4,10 €",
+      "Hinta poistuu 1.1.2027 alkaen",
+      "Alle 7-vuotiaat lapset maksavan täysi-ikäisen kanssa.",
+    ],
+    formerDigest: "8de762ff812adc1f94863e7cd101234c6e28b31815d846ba7e8832adaf47d64f",
+    through:"2026-12-31",
   },
   {
     ...espoo,
@@ -496,6 +658,7 @@ export const finnishTicketDocumentReviews = [
     website: "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit/keski-espoon-uimahalli",
     address: "Kaivomestarinniitty 2, 02770 Espoo",
     evidence: [
+      ...espooFutureEvidence,
       "Keski-Espoon uimahalli",
       "Kertamaksu, uinti 6,70 € 4,10 € 6,70 € 4,10 €",
       "Hinta poistuu 1.1.2027 alkaen",
@@ -536,6 +699,63 @@ export const finnishTicketDocumentReviews = [
         "Uimahallien erillinen aamu-uintihinta poistuu 1.1.2027.",
       ],
     },
+    through:"2026-12-31",
+  },
+  {
+    section: "fi-leppavaaran-uimahalli",
+    market: "fi",
+    checkedAt: "2026-12-31T12:42:58.430Z",
+    url: "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit",
+    name: "Leppävaaran uimahalli",
+    website: "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit/leppavaaran-uimahalli",
+    code: "049",
+    environment: "indoor",
+    address: "Veräjäpellonkatu 15, 02650 Espoo",
+    digest: "e7e580ccc2a268a9a7180c58bc9cc008d07126bd0a66647b5c1906282d115f2e",
+    evidence: [
+      ...espooFutureEvidence,
+      "Leppävaaran uimahalli",
+      "Kertamaksu, uinti 6,70 € 4,10 € 6,70 € 4,10 €",
+      "Hinta poistuu 1.1.2027 alkaen",
+      "Alle 7-vuotiaat lapset maksavan täysi-ikäisen kanssa.",
+    ],
+    formerUrl: "https://admin.espoo.fi/sites/default/files/2026-06/Liikunnan%20ja%20urheilun%20tulosyksik%C3%B6n%20hinnasto%201.8.2026.pdf",
+    formerDigest: "82c33a912d7b01b262bc64d57aaa9135efa0c62756b5ce6d6ad8ddd13c966f57",
+    from:"2027-01-01",
+    previousOffer: {
+      title: "Uimahallien uintimaksut",
+      prices: [
+        "Aikuiset 6,70 €",
+        "Alennusryhmät, kuten 7–17-vuotiaat, eläkeläiset, opiskelijat ja työttömät työnhakijat 4,10 €",
+        "Alle 7-vuotiaat maksutta maksavan täysi-ikäisen seurassa",
+        "10 kerran uintiranneke 57,00 €, alennusryhmät 31,10 €",
+        "120 päivän kausiranneke 186,50 €, alennusryhmät 98,50 €",
+      ],
+      terms: [
+        "Kun maauimala on avoinna, myös uimahallissa sovelletaan maauimalan hinnastoa.",
+        "Uimahallien erillinen aamu-uintihinta poistuu 1.1.2027.",
+      ],
+    },
+    offer:{...espooFutureOffer,terms:["Kun maauimala on avoinna, myös uimahallissa sovelletaan maauimalan hinnastoa.",...espooFutureOffer.terms]},
+  },
+  {
+    ...espoo,
+    from:undefined,
+    previousOffer:undefined,
+    checkedAt:"2026-12-30T09:23:24.057Z",
+    offer:espooPreviousOffer,
+    section: "fi-matinkylan-uimahalli",
+    name: "Matinkylän uimahalli",
+    website: "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit/matinkylan-uimahalli",
+    address: "Tynnyritie 6, 02230 Espoo",
+    evidence: [
+      "Matinkylän uimahalli",
+      "Kertamaksu, uinti 6,70 € 4,10 € 6,70 € 4,10 €",
+      "Hinta poistuu 1.1.2027 alkaen",
+      "Alle 7-vuotiaat lapset maksavan täysi-ikäisen kanssa.",
+    ],
+    formerDigest: "8de762ff812adc1f94863e7cd101234c6e28b31815d846ba7e8832adaf47d64f",
+    through:"2026-12-31",
   },
   {
     ...espoo,
@@ -544,6 +764,7 @@ export const finnishTicketDocumentReviews = [
     website: "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit/matinkylan-uimahalli",
     address: "Tynnyritie 6, 02230 Espoo",
     evidence: [
+      ...espooFutureEvidence,
       "Matinkylän uimahalli",
       "Kertamaksu, uinti 6,70 € 4,10 € 6,70 € 4,10 €",
       "Hinta poistuu 1.1.2027 alkaen",
@@ -1625,7 +1846,7 @@ export const finnishTicketDocumentReviews = [
     market: "fi",
     checkedAt: "2026-12-30T09:26:01.816Z",
     url: "https://www.jyvaskyla.fi/liikunta/hinnasto-ja-yhteystiedot/hinnasto",
-    through: "2027-12-31",
+    through: "2026-12-31",
     name: "Vaajakosken uimahalli Wellamo",
     website: "https://www.jyvaskyla.fi/liikunta",
     code: "179",
@@ -1656,11 +1877,54 @@ export const finnishTicketDocumentReviews = [
     },
   },
   {
+    section: "fi-vaajakosken-uimahalli-wellamo",
+    market: "fi",
+    checkedAt: "2026-12-31T12:53:18.079Z",
+    verifiedAt:"2026-12-31T12:53:18.079Z",
+    url:"https://www.jyvaskyla.fi/sites/default/files/2026-12/liikuntapalveluiden-hinnasto-2027.pdf",
+    listing:"https://www.jyvaskyla.fi/liikunta/hinnasto-ja-yhteystiedot/hinnasto",
+    type:"application/pdf",
+    sha256:"ba57dc053fddbc4891a0068fdf26e71da3e1a2b4919c997936422f6078904bf4",
+    from:"2027-01-01",
+    through: "2027-12-31",
+    name: "Vaajakosken uimahalli Wellamo",
+    website: "https://www.jyvaskyla.fi/liikunta",
+    code: "179",
+    environment: "indoor",
+    address: "Savonmäentie 7, 40800 Vaajakoski",
+    digest:"65f2419a907471f1ba610c597a9a733eb06deb3b0c34d4f81ddc5522ade48979",
+    evidence:["Liikuntapalveluiden hinnasto 2027 SwimTicketDocumentLink"],
+    formerUrl:"https://www.jyvaskyla.fi/liikunta/hinnasto-ja-yhteystiedot/hinnasto",
+    formerDigest:"710a27598cfcf2e8e80810413cabcabf18c61d2352a068f436fe4f91722ad7b4",
+    offer: {
+      title:"Uimahallin sisäänpääsymaksut 2027",
+      prices: [
+        "Aikuiset 7,00 €",
+        "Alennusryhmät 5,00 €",
+        "Aamu-uinti ti–pe klo 6–10: aikuiset 5,50 €, alennusryhmät 4,50 €",
+        "Perhelippu (1–2 aikuista, 1–3 lasta) 15,50 €",
+        "Sarjakortti 10 krt: aikuiset 52,85 €, alennusryhmät 35,25 €",
+        "20 kerran sarjakortti 99,50 € / 66,35 € (aikuinen/alennusryhmä)",
+        "Aamu-uinti 10 kertaa 39,90 € / 31,10 €, 20 kertaa 74,60 € / 58,05 € (aikuinen/alennusryhmä)",
+        "Ryhmä vähintään 10 henkilöä 5,70 € / 4,15 € / henkilö (aikuinen/alennusryhmä)",
+        "Tukkulippu vähintään 50 kpl 5,70 € / 4,15 € / kpl (aikuinen/alennusryhmä)",
+        "Ranneke tai kortti 8,30 €, uimapuvun tai pyyhkeen vuokra 3 €, pefletti 0,50 €",
+      ],
+      terms: [
+        "Normaali sisäänpääsymaksu arkisin klo 10–21 sekä viikonloppuisin.",
+        "Alle 9-vuotiaat maksutta maksavan aikuisen seurassa (enint. 3 lasta/aikuinen).",
+        "Aamu-uintiin eivät sisälly kuntosali tai ohjatut ryhmät.",
+        "Alennusryhmät: 9–17-vuotiaat, eläkeläiset, opiskelijat, kaupungin työntekijät, työttömät, varusmiehet ja siviilipalvelusvelvolliset. Alennushintaiset sarjatuotteet henkilökohtaisia.",
+        "Tukkuliput voimassa vuoden; neljännestä alle 9-vuotiaasta lapsesta maksetaan alennusryhmän maksu.",
+      ],
+    },
+  },
+  {
     section: "fi-vesiliikuntakeskus-aaltoalvari",
     market: "fi",
     checkedAt: "2026-12-30T09:26:01.816Z",
     url: "https://www.jyvaskyla.fi/liikunta/hinnasto-ja-yhteystiedot/hinnasto",
-    through: "2027-12-31",
+    through: "2026-12-31",
     name: "Vesiliikuntakeskus AaltoAlvari",
     website: "https://www.jyvaskyla.fi/liikunta",
     code: "179",
@@ -1687,6 +1951,49 @@ export const finnishTicketDocumentReviews = [
         "Normaali sisäänpääsymaksu arkisin klo 10–21 sekä viikonloppuisin.",
         "Alle 9-vuotiaat maksutta maksavan aikuisen seurassa (enint. 3 lasta/aikuinen).",
         "Aamu-uintiin eivät sisälly kuntosali tai ohjatut ryhmät.",
+      ],
+    },
+  },
+  {
+    section: "fi-vesiliikuntakeskus-aaltoalvari",
+    market: "fi",
+    checkedAt: "2026-12-31T12:53:18.079Z",
+    verifiedAt:"2026-12-31T12:53:18.079Z",
+    url:"https://www.jyvaskyla.fi/sites/default/files/2026-12/liikuntapalveluiden-hinnasto-2027.pdf",
+    listing:"https://www.jyvaskyla.fi/liikunta/hinnasto-ja-yhteystiedot/hinnasto",
+    type:"application/pdf",
+    sha256:"ba57dc053fddbc4891a0068fdf26e71da3e1a2b4919c997936422f6078904bf4",
+    from:"2027-01-01",
+    through: "2027-12-31",
+    name: "Vesiliikuntakeskus AaltoAlvari",
+    website: "https://www.jyvaskyla.fi/liikunta",
+    code: "179",
+    environment: "indoor",
+    address: "Pitkäkatu 2, 40700 Jyväskylä",
+    digest:"65f2419a907471f1ba610c597a9a733eb06deb3b0c34d4f81ddc5522ade48979",
+    evidence:["Liikuntapalveluiden hinnasto 2027 SwimTicketDocumentLink"],
+    formerUrl:"https://www.jyvaskyla.fi/liikunta/hinnasto-ja-yhteystiedot/hinnasto",
+    formerDigest:"295c5f42038cc06ccbb62ac2b71674e10814763a2dec1609e23089b6bd2e4814",
+    offer: {
+      title:"Uimahallin sisäänpääsymaksut 2027",
+      prices: [
+        "Aikuiset 9,50 €",
+        "Alennusryhmät 7,00 €",
+        "Aamu-uinti ma–pe klo 6–10: aikuiset 6,50 €, alennusryhmät 5,00 €",
+        "Perhelippu (1–2 aikuista, 1–3 lasta) 26,00 €",
+        "Sarjakortti 10 krt: aikuiset 79,30 €, alennusryhmät 57,50 €",
+        "20 kerran sarjakortti 149,25 € / 107,80 € (aikuinen/alennusryhmä)",
+        "Aamu-uinti 10 kertaa 52,85 € / 39,90 €, 20 kertaa 99,50 € / 74,60 € (aikuinen/alennusryhmä)",
+        "Ryhmä vähintään 10 henkilöä 8,30 € / 5,70 € / henkilö (aikuinen/alennusryhmä)",
+        "Tukkulippu vähintään 50 kpl 7,75 € / 5,70 € / kpl (aikuinen/alennusryhmä)",
+        "Ranneke tai kortti 8,30 €, uimapuvun tai pyyhkeen vuokra 3 €, pefletti 0,50 €",
+      ],
+      terms: [
+        "Normaali sisäänpääsymaksu arkisin klo 10–21 sekä viikonloppuisin.",
+        "Alle 9-vuotiaat maksutta maksavan aikuisen seurassa (enint. 3 lasta/aikuinen).",
+        "Aamu-uintiin eivät sisälly kuntosali tai ohjatut ryhmät.",
+        "Alennusryhmät: 9–17-vuotiaat, eläkeläiset, opiskelijat, kaupungin työntekijät, työttömät, varusmiehet ja siviilipalvelusvelvolliset. Alennushintaiset sarjatuotteet henkilökohtaisia.",
+        "Tukkuliput voimassa vuoden; neljännestä alle 9-vuotiaasta lapsesta maksetaan alennusryhmän maksu.",
       ],
     },
   },

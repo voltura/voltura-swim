@@ -1642,6 +1642,7 @@ test("Finnish wiring registry covers the validated venues", async () => {
     "fi-niskalammen-rantasauna-puumala",
     "fi-nivalan-uimahalli-uikko",
     "fi-nokian-uimahalli",
+    "fi-olarin-uimahalli",
     "fi-olosauna",
     "fi-paasauna-ahtari",
     "fi-porin-maauimala",

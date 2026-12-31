@@ -1,3 +1,4 @@
+import { refreshNorefjellBoseter } from "./norwegian-norefjell-boseter.mjs";
 import { parseKaringsundSeason } from "./aland-karingsund-season.mjs";
 import { applyReviewedFinnishTicketDocuments } from "./fi-ticket-documents.mjs";
 import { applyReviewedFinnishTickets } from "./fi-ticket-pages.mjs";
@@ -1148,6 +1149,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   if (snapshot.market === "fi" && await refreshSuomiLocations({
     candidate, reviewedSeed, checkedAt, plan, canStartSource, sharedDownload, report,
   })) candidate.generatedAt = checkedAt;
+  if (await refreshNorefjellBoseter({ candidate, reviewedSeed, checkedAt, plan, canStartSource, sharedDownload, report })) candidate.generatedAt = checkedAt;
   if (await refreshNordicSwimOrganisers({ candidate, reviewedSeed, checkedAt, plan, canStartSource, sharedDownload,
     ordinaryDownload: download === sourceHtml, fetchImpl, report })) {
     candidate.generatedAt = checkedAt;

@@ -75,3 +75,27 @@ test("Copperhill merges dated adult offers without implying walk-up or sitewide 
   assert.deepEqual(programme(noSlots),[]);
   assert.equal(noSlots.sections[0].closure,undefined);
 });
+
+test("Copperhill family offers require both actual adult and child availability and exact duration",async()=>{
+ const {collectCopperhillAdultSlots}=await import("../scripts/copperhill-adult-day-slots.mjs");
+ const original=structuredClone(seed.facilities.find(f=>f.id==="copperhill-level-spa").sections[0]);
+ const familyIds=["672e343c98e0a527710e95e4","672f2fb83f2a49883a0c53f8"];
+ const child=(id,start,end,duration=2)=>'<a href="'+root+"/items/"+id+"/external-"+start.replace(":","")+"-"+end.replace(":","")+
+ '-children"><span class="font-heading">External '+start+"-"+end+' | Children</span><span class="text-gray-500">Lasts '+duration+" hours</span></a>";
+ const catalog=category+child(familyIds[0],"08:00","10:00")+child(familyIds[1],"15:00","17:00")+
+ child("6a02da553b83502a240a2791","13:00","15:00",4);
+ const spa='<link rel="canonical" href="https://www.copperhill.se/spa/"><p>Barn (3-14 år) i målsmans sällskap är välkomna kl. 08.00-10.00 samt 13.00-17.00. Småbarn behöver ha badblöja.</p>';
+ const seen=[];
+ const get=async u=>u===copperhillDaySpa?primary:u===copperhillEntrance?catalog:spa;
+ const read=async id=>{seen.push(id);return rows(id!==names[1][0]);}; // no matching adult morning
+ const section=await collectCopperhillAdultSlots(original,original,today,checked,get,guard,read);
+ const family=section.hours.filter(g=>g.label.startsWith("Förbokad Kids Pool Club"));
+ assert.equal(family.length,2);
+ assert.deepEqual(family[0].week[weekday(today)].map(i=>[i.start,i.end]),[[900,1020]]);
+ assert.equal(family[0].bookingSlots,true);
+ assert.ok(family[0].week[weekday(today)].every(i=>i.restricted&&i.publicBookable&&i.note.includes("3–14")));
+ assert.ok(!seen.includes("6a02da553b83502a240a2791"));
+ assert.equal(section.reservationOnly,undefined);
+ assert.deepEqual(section.sources.hours,original.sources.hours);
+ assert.equal(availability({...seed.facilities.find(f=>f.id==="copperhill-level-spa"),sections:[section]},new Date(checked),true).kind,"unconfirmed");
+});

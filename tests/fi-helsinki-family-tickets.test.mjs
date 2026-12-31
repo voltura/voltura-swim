@@ -35,15 +35,15 @@ test("holiday ticket is separate, exact four halls, exact prior tariff source an
   const edited=structuredClone(section);edited.admission[0].terms.push("Independently edited.");
   assert.equal(applyFinnishTicketPage(p,edited,html,at),false);
   assert.equal(applyFinnishTicketPage(p,section,html,at),true);
-  assert.deepEqual(section.admission.slice(0,1),primary);
+  assert.deepEqual(section.admission.slice(0,primary.length),primary);
   assert.equal(applyFinnishTicketPage(p,section,html,renewed),true);
-  assert.equal(section.admission.length,2);
-  assert.equal(section.admission[1].prices[0],"1–2 aikuista ja 1–3 lasta (7–17 v.) 10 €");
+  assert.equal(section.admission.length,primary.length+1);
+  assert.equal(section.admission.at(-1).prices[0],"1–2 aikuista ja 1–3 lasta (7–17 v.) 10 €");
   assert.equal(finnishTicketPages("fi",f,"2027-01-07T10:00:00Z",true).some(p=>p.url===url),false);
   const winter=finnishTicketPages("fi",f,"2027-02-20T10:00:00Z",true).find(p=>p.url===url);
   assert.ok(winter);
   assert.equal(applyFinnishTicketPage(proof(winter),section,html,"2027-02-20T10:00:00Z"),true);
-  assert.equal(section.admission.length,2);
+  assert.equal(section.admission.length,primary.length+1);
   assert.equal(finnishTicketPages("fi",{...f,operator:"other"},at,true).some(p=>p.url===url),false);
  }
  const jakomaki=current.find(r=>r.section==="fi-jakomaen-uimahalli");
@@ -66,6 +66,7 @@ test("2027 ordinary Helsinki tariff can still transition while holiday ticket is
   assert.equal(standard.url,next.previousUrl);
   assert.equal(applyFinnishTicketPage(standardProof,section,standardHtml,renewed),true);
   assert.deepEqual(section.admission[0],{...next.updated[0],url:next.url,checkedAt:renewed});
-  assert.deepEqual(section.admission[1],promotion);
+  assert.deepEqual(section.admission.at(-1),promotion);
+  assert.deepEqual(section.admission.slice(0,-1),next.updated.map(row=>({...row,url:next.url,checkedAt:renewed})));
  }
 });

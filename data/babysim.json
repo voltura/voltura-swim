@@ -1,4 +1,6 @@
 {
+  "badcenter-norrkoping": {"url": "https://badcenter.se/babysim", "validTo": "2027-05-01", "evidence": "Vi erbjuder babysim för barn mellan 3 och 24 månader[\\s\\S]{0,15000}Kursstart: 23 januari 2027"},
+  "badkompaniet-arsta": {"url": "https://www.badkompaniet.com/kurser/babysim-nyborjare", "validTo": "2027-02-28", "evidence": "För bebisar som är 3-7 månader under kursen[\\s\\S]{0,10000}VT1 2027 · från måndag 11 januari · 7 tillfällen · Linde, Årsta"},
   "monas-gashaga-lidingo": {
     "url": "https://monasimskola.com/platser/simskola-lidingo/mona-simskola-gashaga-lidingo/",
     "monaFacility": {

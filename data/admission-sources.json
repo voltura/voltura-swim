@@ -1,4 +1,52 @@
 {
+  "badcenter-norrkoping": [
+    {
+      "url": "https://badcenter.se/priser",
+      "title": "Vattengympa – terminsplats våren 2027 (inte badentré)",
+      "selector": "main div:has(>h3:contains('Vattengympa'))",
+      "rows": "li",
+      "prices": true,
+      "priceRows": "^Termin (?:vuxen|senior)",
+      "requiredPriceRows": 2,
+      "terms": "^Våren 2027: 17 tillfällen|^Inga drop-in",
+      "validTo": "2027-06-30"
+    },
+    {
+      "url": "https://badcenter.se/priser",
+      "title": "Babysim – terminsavgift våren 2027",
+      "selector": "main div:has(>h3:contains('Babysim'))",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^3 320 kr per barn · 15 tillfällen à 30 minuter[.] Start lördag 23 januari 2027[.] En vuxen per barn ingår",
+      "requiredPriceRows": 1,
+      "validTo": "2027-01-23"
+    },
+    {
+      "url": "https://badcenter.se/priser",
+      "title": "Vuxensimskola – kursavgift",
+      "selector": "main div:has(>h3:contains('Vuxensimskola'))",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^Vuxensimskola – 8 tillfällen à 30 minuter – 1 895 kr$",
+      "requiredPriceRows": 1,
+      "terms": "^Lördagar 12:00–12:30",
+      "validTo": "2027-06-30"
+    }
+  ],
+  "badkompaniet-arsta": [
+    {
+      "url": "https://www.badkompaniet.com/priser",
+      "title": "Kurser VT1 2027 (sju tillfällen, inte allmänbad)",
+      "heading": "Priser VT1 2027",
+      "priceColumn": "Pris",
+      "labelColumn": "Nivå",
+      "rows": "tr",
+      "prices": true,
+      "priceRows": "^(?:Babysim|Miniplask|Minisim|Simskola)",
+      "requiredPriceRows": 11,
+      "validTo": "2027-02-28"
+    }
+  ],
   "badholmarna-bovallstrand": [
     {
       "url": "https://www.badholmarna.se/bastu/",

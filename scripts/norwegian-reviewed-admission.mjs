@@ -1,3 +1,4 @@
+import { isNorefjellBathPair } from "./norwegian-norefjell-boseter.mjs";
 import { createHash } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
 import { load } from "cheerio";
@@ -160,7 +161,13 @@ function visiblePage(html, url, poster) {
   // Fet displays both current and struck-through historical prices.
   if (url === "https://www.fetsk.no/folkebad/") {
     const retired = content.find("del").toArray().map(el => clean($(el)));
-    if (retired.join("|") !== "kr 40,-|kr 60,-|kr 130,-" || content.find("s,strike").length)
+    // The Christmas edition additionally marks both entire old pool
+    // descriptions as retired. They must never refresh active pool facts.
+    // Accept only this witnessed complete retired list, or the prior three
+    // crossed-out amounts. The current visible page remains independently pinned.
+    const christmasRetired = retired.length === 19 && hash(JSON.stringify(retired)) ===
+      "a1a813e045b92789ca9af85e488969ecfb70adc4f3b3d6dc03df75f027e12f06";
+    if ((!christmasRetired && retired.join("|") !== "kr 40,-|kr 60,-|kr 130,-") || content.find("s,strike").length)
       throw Error("Fet retired prices changed");
     content.find("del").remove();
   }
@@ -322,7 +329,7 @@ const pages = {
   "https://www.polarbadet.no/priser/": "cc8b494e3be16512be7fcffc2932eeb635134f73c4481599341e5a0331d0c4cd",
   "https://thewell.no/spa/ditt-spabesoek/priser-og-aapningstider/": "2a85fd69541981ed1b2fb3c2d67b7ac35f9e6b13a1af6a3827ee6d71b650410c",
   // Batch 5, Lillehammer through Namsos.
-  "https://www.fetsk.no/folkebad/": "6d4c40ff4deca7aac13e6562fc8ad54ad8fcb1dbbb290d095fb554ae960c5120",
+  "https://www.fetsk.no/folkebad/": "167d603c88f3cb51a0811d2606005371586c6f4655b5c88ea9d0dcc44c2060b7",
   "https://www.lorenskog.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-fritidsaktiviteter/idrett/idrettsanlegg/fjellhamar-arena-svommehall/apningstider-og-priser/": "48d526fe66b547fe071fb1a1479b22c60f9f1c6e62a47eaa263fc67e0ba5cfeb",
   "https://www.melhus.kommune.no/tjenester/kultur-og-fritidsaktiviteter/haller-og-samfunnshus/svommehaller/gimse-svommehall": "31f994857a62e7f1d9ea1fe202ba7b7d495e1ea323dea0f0b18a73b80fb7c0c5",
   "https://www.gullbring.no/bad": "3e355defcb6d1087212df2ab3d3747d73fba71306f0cc43661df9a7102132136",
@@ -460,6 +467,7 @@ const lastChecks = new Map([
   ["no-djupet-aukra-kulturhus", "2026-12-29"],
   ["no-horten-svommehall", "2026-12-29"],
   ["no-muritunet-svommebasseng", "2026-12-18"],
+  ["no-dalen-svommehall", "2027-01-31"],
   ["no-nordlandsbadet", "2026-12-29"],
   ["no-tronderhallen", "2026-12-29"],
   ["no-ueneshallen", "2026-12-29"],
@@ -526,12 +534,13 @@ export function norwegianTariffFingerprint(facility, html, url = facility.sectio
 export function norwegianTariffRoute(facility, now, plan) {
   const section = facility.sections[0];
   const day = oslo.format(now);
+  if (facility.id === "no-dalen-svommehall" && day < "2027-01-10") return;
   // Stop a day early. A successful check is displayed for another 24 h.
   const newLuster = facility.id === "no-lustrabadet" && day >= "2027-01-01";
   const through = newLuster ? "2027-12-30" : lastChecks.get(facility.id) ?? "2026-12-30";
   if ((facility.id === "no-polarbadet" || facility.id === "no-the-well") &&
       (!(now >= new Date("2026-12-30T09:32:04Z")) || section.reservationOnly)) return;
-  if (day < "2026-12-12" || day > through || facility.sections.length !== 1 ||
+  if (day < "2026-12-12" || day > through || (facility.sections.length !== 1 && !isNorefjellBathPair(facility)) ||
       section.admission?.length !== 1 || !Object.hasOwn(offers, facility.id) ||
       (newLuster && section.reservationOnly)) return;
   const newBardu = facility.id === bardu.id && now.getTime() >= bardu.reviewed;
@@ -568,6 +577,9 @@ export function applyVerifiedNorwegianTariff(section, urls, checkedAt) {
     if (section.id !== "no-lustrabadet" || day < "2027-01-01" || day > "2027-12-30") return;
     const { url, title, scope, prices, terms } = luster2027;
     section.admission = [{ url, checkedAt, title, scope, prices: [...prices], terms: [...terms] }];
+  } else if (section.id === "no-dalen-svommehall" &&
+      (oslo.format(new Date(checkedAt)) < "2027-01-10" || oslo.format(new Date(checkedAt)) > "2027-01-31")) {
+    return;
   } else if (section.admission[0].url === urls[0]) {
     section.admission[0].checkedAt = checkedAt;
   }

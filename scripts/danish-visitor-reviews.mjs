@@ -1,6 +1,29 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const danishVisitorReviews = [
   {
+    sectionId:"dk-sommerland-sjaelland",website:"https://sommerlandsj.dk/da/page/priser-og-tider",
+    url:"https://sommerlandsj.dk/da/page/den-blaa-lagune",checkedAt:"2026-12-31T12:48:05.207Z",
+    destination:["Sommerland Sjælland Vandland","Sommerland Sjælland","306","Sommerland Sjælland Vandland","Gl. Nykøbingvej 169, 4572 Nørre Asmindrup","outdoor",false],
+    digest:"68ffff571040ac0cf69c6195bbccaf4b6eacbc094f8d6ca8f55c22d5ddfd6b05",
+    visitProof:"Vandlandet åbner kl. 12.00 og lukker en halv time før resten af parken, og børn under 10 år skal ledsages af en voksen.",
+    visitLinkTitle:"Den Blå Lagune – adgang og baderegler",
+    supplementalVisit:{prior:undefined,priorNotes:["Sæsonåbent. Vandlandet kan have andre åbningstider end parken."],
+      proof:"Vi tilføjer opvarmet vand på 25 grader, men temperaturen vil være varmere/køligere afhængigt af vejret",
+      note:"På åbningsdage angiver Den Blå Lagune normalt kl. 12 til en halv time før parkens lukketid. Tjek særlige tider og drift. Børn under 10 år ledsages af en voksen. Der tilføres opvarmet vand på 25 °C; vandet kan være varmere eller køligere efter vejret."},
+  },
+  {
+    sectionId:"dk-tropeland-ved-sandersvig-camping",website:"https://sandersvig.dk/camping-med-badeland/",
+    url:"https://sandersvig.dk/camping-med-badeland/",checkedAt:"2026-12-31T12:42:38.995Z",
+    destination:["Tropeland ved Sandersvig Camping","Sandersvig Camping","510","Tropeland ved Sandersvig Camping","Espagervej 15, 6100 Haderslev","indoor",false],
+    digest:"5ea6b0efa9881549c712bc68eb47bf8ce7ae538a58322bb4ab9f3ffa77db3e33",
+    visitProof:"Lufttemperaturen er 31 grader og vandtemperaturen 28 grader.",
+    visitLinkTitle:"Badelandets temperaturer og baderegler",
+    supplementalVisit:{prior:undefined,priorNotes:["Dagsgæster kan købe adgang i receptionen i badelandets åbningstid. Se sæson og priser hos campingpladsen.",
+      "Operatøren forventer at åbne badelandet igen til påske 2027."],
+      proof:"Lufttemperaturen er 31 grader og vandtemperaturen 28 grader.",
+      note:"Operatøren angiver generelt 31 °C luft og 28 °C vand i badelandet; særskilt temperatur i boblebadet er ikke oplyst. Forældre skal holde opsyn med børnene. Lås til garderobeskab kræver en 20-krone."},
+  },
+  {
     sectionId:"dk-sauna85-nexoe",website:"https://www.sauna85.dk/saunagus-bornholm/",url:"https://www.sauna85.dk/lokationer/",
     checkedAt:"2026-12-31T12:33:23.664Z",
     destination:["Sauna85 Nexø","Sauna85","400","Sauna85 Nexø","Sdr. Hammer 3, 3730 Nexø","mixed",true],

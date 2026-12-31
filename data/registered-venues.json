@@ -1,5 +1,125 @@
 [
   {
+    "id": "badcenter-norrkoping",
+    "name": "Badcenter – Norrköping",
+    "operator": "Badcenter i Norrköping AB",
+    "municipalityCode": "0581",
+    "format": "factsOnly",
+    "reservationOnly": true,
+    "requiredSourceHeading": "Varmvattenbassäng i Norrköping",
+    "requiredText": "Vattengympa och babysim i vår inomhusbassäng med cirka 33 °C varmt vatten. Temperaturen kan variera.",
+    "url": "https://badcenter.se/bassanger",
+    "directory": "https://badcenter.se/kurser",
+    "address": "Lindövägen 17",
+    "district": "Norrköping",
+    "location": [
+      58.590405,
+      16.204739
+    ],
+    "contact": {
+      "phone": "010-206 43 34",
+      "email": "info@badcenter.se"
+    },
+    "pools": [
+      {
+        "name": "Varmvattenbassäng",
+        "kind": "teaching",
+        "temperatureApproximate": 33
+      }
+    ],
+    "amenitiesPages": [
+      {
+        "url": "https://badcenter.se/kurser",
+        "keys": [
+          "classes"
+        ],
+        "validTo": "2027-06-30",
+        "evidence": {
+          "classes": "^Vårterminen 2027$"
+        },
+        "heading": "Vattengympa"
+      }
+    ],
+    "booking": [
+      {
+        "title": "Kurser och intresseanmälan (plats bekräftas av Badcenter)",
+        "url": "https://badcenter.se/kurser"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Badcenter erbjuder bokad vattengympa, babysim och vuxensimskola i egen inomhusbassäng. Intresseanmälan är inte en bokning; platsen ska bekräftas av operatören.",
+        "Vattnet är cirka 33 °C och temperaturen kan variera.",
+        "Patientparkeringen utanför Kiropraktorhusets ingång får inte användas av badgäster."
+      ],
+      "links": [
+        {
+          "title": "Hitta till bassängen",
+          "url": "https://badcenter.se/bassanger"
+        },
+        {
+          "title": "Aktuella kurser",
+          "url": "https://badcenter.se/kurser"
+        }
+      ]
+    }
+  },
+  {
+    "id": "badkompaniet-arsta",
+    "name": "Badkompaniet – Årsta",
+    "operator": "Badkompaniet AB",
+    "municipalityCode": "0180",
+    "format": "factsOnly",
+    "reservationOnly": true,
+    "requiredSourceHeading": "Babysim i Årsta, Stockholm",
+    "requiredText": "Vattnet håller minst 32 grader",
+    "url": "https://www.badkompaniet.com/babysim",
+    "directory": "https://www.badkompaniet.com/anlaggningar",
+    "address": "Ralångsvägen 12",
+    "district": "Årsta",
+    "location": [
+      59.2941676,
+      18.0599092
+    ],
+    "contact": {
+      "email": "kontakt@badkompaniet.com"
+    },
+    "pools": [
+      {
+        "name": "Varmbassäng",
+        "kind": "teaching",
+        "temperatureMinimum": 32
+      }
+    ],
+    "booking": [
+      {
+        "title": "Boka babysim i Linde, Årsta",
+        "url": "https://www.badkompaniet.com/kurser/babysim-nyborjare"
+      },
+      {
+        "title": "Boka minisim och simskola",
+        "url": "https://www.badkompaniet.com/simskola"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Kursdeltagare får en entrékod inför kursstart. Ingen ordinarie allmänbadstid är publicerad.",
+        "Bassängen håller minst 32 °C. Föräldern är med i vattnet under babysim.",
+        "Gatuparkering i området; det är inte tillåtet att parkera utanför anläggningen."
+      ],
+      "links": [
+        {
+          "title": "Anläggningen och besöksadress",
+          "url": "https://www.badkompaniet.com/anlaggningar"
+        },
+        {
+          "title": "Aktuella kurstider",
+          "url": "https://www.badkompaniet.com/kurser/babysim-nyborjare"
+        }
+      ]
+    }
+  },
+  {
     "id": "monas-gashaga-lidingo",
     "name": "Monas simskola – Gåshaga",
     "operator": "Monas simskola",

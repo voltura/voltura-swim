@@ -1,6 +1,7 @@
+import { norefjellBathAddition } from "./norwegian-norefjell-boseter.mjs";
 import { reviewedPaanuAddition } from "./fi-paanu-section.mjs";
 import { migrateNordicSite } from "./nordic-site-moves.mjs";
-import { applyJessheimLocation, applyDalenLocation } from "./norwegian-reviewed-location.mjs";
+import { applyJessheimLocation, applyDalenLocation, applyOltedalContext } from "./norwegian-reviewed-location.mjs";
 import { allowMariebadAmenityReview } from "./mariebad.mjs";
 import { isSupersededNordicTicket } from "./nordic-reviewed-tickets.mjs";
 import { applyNordicVisitorReview } from "./nordic-reviewed-visitor-facts.mjs";
@@ -160,7 +161,7 @@ function addReviewedVenues(candidate, seed) {
   const split = migrateTommolansalmi(candidate, seed);
   const active = new Map(candidate.facilities.map(facility => [facility.id, facility]));
   const additions = seed.facilities.filter(facility => !active.has(facility.id));
-  const addition = valkealaSauna(candidate, seed);
+  const addition = valkealaSauna(candidate, seed) ?? norefjellBathAddition(candidate, seed);
   const paanu = reviewedPaanuAddition(candidate,seed);
   if(candidate.market==="fi"&&seed.market==="fi"&&
       seed.facilities.some(f=>f.sections.some(s=>s.id==="fi-paanu-relax-spa"))&&
@@ -287,6 +288,8 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
       migrateElnesvagenPage(candidate, seed, facility, section, reviewedEntry)) changed = true;
     if (candidate.market === "no" && seed.market === "no" &&
         applyDalenLocation(facility, section, reviewedEntry, checkedAt)) changed = true;
+    if (candidate.market === "no" && seed.market === "no" &&
+        applyOltedalContext(facility, section, reviewedEntry, checkedAt)) changed = true;
     // Some municipalities publish one price list for several venues. Match the
     // physical site before seeding Norwegian tariffs and their associated facts.
     if (candidate.market === "no" && reviewed?.admission?.length) {

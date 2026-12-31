@@ -72,7 +72,7 @@ const names = new Set([
   "Lilla Viken",
   "Aqua Nova",
   "Arena Skövde", "Sundstabadet", "Valhallabadet", "Vattnets Hus Kalmar",
-  "KAI Wellness", "Øbro-Hallen", "Vestbad", "Vestbad Wellness", "Spa Horisont", "Retreat Spa",
+  "KAI Wellness", "Øbro-Hallen", "Vestbad", "Vestbad Wellness", "Spa Horisont", "Retreat Spa", "Bøseter Bad & Trening",
 ]);
 
 for (const [market, info] of Object.entries(markets)) {

@@ -284,3 +284,32 @@ test("dated section activities expire after the last local day, even for cached 
   assert.equal((await collectionHealth(cat,new Date("2026-12-11T22:59Z"))).summary.filters.babysim.yes, 1);
   assert.equal((await collectionHealth(cat,new Date("2026-12-11T23:00Z"))).summary.filters.babysim.unknown, 1);
 });
+
+test("Swedish dedicated booking and fixed-edition collectors are routed without inventing walk-in hours",async()=>{
+ const seed=JSON.parse(await readFile("public/data/catalog.v1.json"));
+ const facilities=structuredClone(seed.facilities.filter(f=>["copperhill-level-spa","hotell-ostersund-cloud-spa","varbergs-kallbadhus"].includes(f.id)));
+ const t="2026-12-31T12:00:00Z";
+ if(!facilities.some(f=>f.id==="varbergs-kallbadhus")){
+   const fixture=structuredClone(facilities[0]);
+   fixture.id="varbergs-kallbadhus";fixture.name="Kallbadhuset i Varberg";
+   fixture.sections=[{...fixture.sections[0],id:fixture.id,hours:[],sources:{...fixture.sections[0].sources,
+     hours:{url:"https://www.framtidsfonster.se/wp-content/uploads/2026/06/Kallbadhuset-i-Varberg.pdf",checkedAt:t}}}];
+   facilities.push(fixture);
+ }
+ const copper=facilities.find(f=>f.id==="copperhill-level-spa").sections[0];
+ const uri="https://copperhill.try.be/offerings/categories/68edf6f40912bba08b034b28/spa-entrance";
+ copper.hours=[{label:"Scoped adult offer",kind:"swim",facilityOnly:true,week:[null,null,null,[{start:780,end:900,restricted:true,publicBookable:true}],null,null,null],
+  source:{url:uri,checkedAt:t},validFrom:"2026-12-31",validTo:"2026-12-31",notes:[]}];
+ copper.sources.hours.checkedAt="";
+ const {registry,queue}=await collectionHealth({...seed,facilities},new Date(t));
+ const get=id=>registry.find(row=>row.section===id);
+ assert.equal(get("copperhill-level-spa").status,"unconfirmed");
+ assert.equal(get("copperhill-level-spa").reason,"review-access-and-exceptions");
+ assert.equal(get("copperhill-level-spa").evidence.hours.url,uri);
+ assert.equal(get("copperhill-level-spa").evidence.hours.mode,"scheduled");
+ assert.equal(get("hotell-ostersund-cloud-spa").evidence.hours.adapter,"cloudSpaDatedSessions");
+ assert.ok(get("varbergs-kallbadhus").sources.some(r=>r.field==="hours"&&r.adapter==="varbergColdBathEdition"));
+ assert.ok(get("varbergs-kallbadhus").sources.some(r=>r.field==="status"&&r.adapter==="varbergColdBathEdition"));
+ assert.equal(queue.find(q=>q.section==="copperhill-level-spa"&&q.field==="hours").priority,3);
+ assert.equal(copper.sources.hours.checkedAt,"");
+});

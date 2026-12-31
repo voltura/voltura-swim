@@ -1,3 +1,4 @@
+import { retireExpiredIcelandicPriceNotes } from "./iceland-expired-price-notes.mjs";
 import { isDeepStrictEqual } from "node:util";
 import { norwegianSupplementAmenities } from "./norwegian-supplement-reviews.mjs";
 import { danishDestinationAmenities } from "./danish-destination-reviews.mjs";
@@ -18,6 +19,7 @@ export const nordicVisitorReviews = Map.groupBy([...danishVisitorReviews, ...dan
 // reconfirm them, replace contrary evidence, or infer anything from silence.
 export function applyNordicVisitorReview(market, facility, section, entry, checkedAt) {
   let changed = applyNordicPoolReview(market, facility, section, entry, checkedAt);
+  if (retireExpiredIcelandicPriceNotes(market, facility, section, entry, checkedAt)) changed = true;
   if (applyNordicTicketReview(market, facility, section, entry, checkedAt)) changed = true;
   const board = danishBoardReviews[section.id];
   const tower = section.amenities.divingTower;

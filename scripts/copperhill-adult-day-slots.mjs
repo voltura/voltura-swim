@@ -15,11 +15,19 @@ const offers = [
   ["672e3269741e080631089be6", "13:00", "15:00", 2],
   ["672e32b71747d105ee02a1fd", "15:00", "17:00", 2],
 ];
+const familyLabel = "Förbokad Kids Pool Club (barn med målsman)";
+const familyOffers = [
+  ["672e343c98e0a527710e95e4", "08:00", "10:00", 2],
+  ["672f2fb83f2a49883a0c53f8", "15:00", "17:00", 2],
+];
+// The 13–15 children listing currently advertises four hours: do not infer
+// a two-hour visit or publish it until the operator's product agrees.
+const spaPage = "https://www.copperhill.se/spa/";
 const minutes = clock => Number(clock.slice(0, 2)) * 60 + Number(clock.slice(3));
 const hidden = "[hidden],[aria-hidden=true i],[inert],template,noscript,.elementor-hidden-desktop.elementor-hidden-tablet.elementor-hidden-mobile";
 
 export function copperhillInventoryUrl(id, first) {
-  if (!offers.some(([known]) => known === id) || !/^20\d{2}-\d{2}-\d{2}$/u.test(first) ||
+  if (![...offers, ...familyOffers].some(([known]) => known === id) || !/^20\d{2}-\d{2}-\d{2}$/u.test(first) ||
       !Number.isFinite(Date.parse(first)) || new Date(first).toISOString().slice(0, 10) !== first) {
     throw Error("Unexpected Copperhill inventory key");
   }
@@ -120,7 +128,51 @@ export async function collectCopperhillAdultSlots(section, prior, today, checked
         validFrom: date, validTo: date, source: { url: copperhillEntrance, checkedAt } };
     });
   });
-  // This is a separate, optional adult booking offer. It is not a general
-  // swimming timetable, a closure, or a reservation requirement for all visitors.
-  return { ...section, hours: [...section.hours.filter(group => !matches(group)), ...(candidate ?? lastGood)] };
+  const adult = candidate ?? lastGood;
+  const matchesFamily = group => group.kind === "swim" && group.label === familyLabel &&
+    group.facilityOnly && group.source.url === copperhillEntrance && group.validFrom === group.validTo;
+  const priorFamily = (prior?.hours ?? []).filter(group => matchesFamily(group) &&
+    group.validFrom >= today && group.validTo <= addDays(today, days - 1));
+  const family = candidate !== undefined ? await trySource(copperhillEntrance, async () => {
+    const [main, category] = await Promise.all([fetchOfficial(spaPage), fetchOfficial(copperhillEntrance)]);
+    const page = load(main), catalog = load(category);
+    if (page("link[rel=canonical]").attr("href") !== spaPage ||
+        page("p").toArray().filter(node => normal(page(node).text()) ===
+          "Barn (3-14 år) i målsmans sällskap är välkomna kl. 08.00-10.00 samt 13.00-17.00. Småbarn behöver ha badblöja.").length !== 1 ||
+        normal(catalog("h1").text()) !== "Spa Entrance") return null;
+    const available = new Map();
+    for (const [id, start, end, duration] of familyOffers) {
+      const slug = `external-${start.replace(":", "")}-${end.replace(":", "")}-children`;
+      const card = catalog(`a[href="${root}/items/${id}/${slug}"]`).filter((_, node) => !catalog(node).closest(hidden).length);
+      if (card.length !== 1 || normal(card.find(".font-heading").text()) !== `External ${start}-${end} | Children` ||
+          !card.find(".text-gray-500").toArray().some(node => normal(catalog(node).text()) === `Lasts ${duration} hours`))
+        return null;
+      const a = minutes(start), b = minutes(end);
+      for (const date of parseCopperhillAdultDates(await read(id,today),today)) {
+        // Both independently bookable products must be present for that date.
+        // This is not a guarantee of checkout capacity for a combined party.
+        if (!candidate.some(group => group.validFrom === date && group.week[weekday(date)]
+          ?.some(window => window.start === a && window.end === b))) continue;
+        const row = available.get(date) ?? [];
+        row.push({ start:a, end:b, restricted:true, publicBookable:true, note:"Barn 3–14 år med målsman. Kontrollera båda biljetterna i bokningen." });
+        available.set(date,row);
+      }
+    }
+    return [...available.entries()].sort(([a],[b]) => a.localeCompare(b)).map(([date, intervals]) => {
+      const week = emptyWeek();
+      week[weekday(date)] = intervals;
+      return { label:familyLabel, kind:"swim", facilityOnly:true, bookingSlots:true, notes:[], week,
+        validFrom:date, validTo:date, source:{ url:copperhillEntrance, checkedAt } };
+    });
+  }) : undefined;
+  const fallbackFamily = candidate === undefined ? priorFamily : priorFamily.flatMap(group => {
+    const week = emptyWeek(), date = group.validFrom;
+    const allowed = candidate.find(item => item.validFrom === date)?.week[weekday(date)] ?? [];
+    week[weekday(date)] = group.week[weekday(date)]?.filter(window => allowed.some(item => item.start === window.start && item.end === window.end)) ?? [];
+    return week[weekday(date)].length ? [{ ...group, week }] : [];
+  });
+  // These optional booking offers are not a general swimming timetable, a
+  // closure, or a reservation requirement for all visitors.
+  return { ...section, hours: [...section.hours.filter(group => !matches(group) && !matchesFamily(group)),
+    ...adult, ...(family === null ? [] : family ?? fallbackFamily)] };
 }

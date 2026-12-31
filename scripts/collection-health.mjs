@@ -3,6 +3,9 @@ import accessibility from "../data/accessibility-sources.json" with { type: "jso
 import { swedishAmenityPages } from "./swedish-amenity-article.mjs";
 import { swimOrganiserPages } from "./swim-organisers.mjs";
 import { trampoolinSource } from "./trampoolin-application.mjs";
+import { copperhillEntrance } from "./copperhill-adult-day-slots.mjs";
+import { cloudSpaPublicPage } from "./cloud-spa-dated-sessions.mjs";
+import { varbergColdBathPdf, varbergColdBathProject } from "./varberg-kallbadhus.mjs";
 import { registeredSources } from "./registered-sources.mjs";
 import { availability, fresh, hoursInPeriod, noticeApplies } from "../src/availability.ts";
 import { markets } from "../src/markets.ts";
@@ -47,6 +50,14 @@ export async function collectionRoutes(catalogue, now, refresh) {
         const {hours:url, facts} = registeredSources(v);
         const family = trampoolinSource(f);
         if (family) plan(s.id, "hours", "trampoolin", family);
+        // These registered facts-only entries run dedicated, scope-checked
+        // booking/edition collectors after the main venue import.
+        if (s.id === "copperhill-level-spa") plan(s.id, "hours", "copperhillAdultDaySlots", copperhillEntrance);
+        if (s.id === "hotell-ostersund-cloud-spa") plan(s.id, "hours", "cloudSpaDatedSessions", cloudSpaPublicPage);
+        if (s.id === "varbergs-kallbadhus") {
+          if (today <= "2026-12-31") plan(s.id, "hours", "varbergColdBathEdition", varbergColdBathPdf, undefined, "2026-12-31");
+          if (today <= "2027-03-31") plan(s.id, "status", "varbergColdBathEdition", varbergColdBathProject);
+        }
         const kind = v.format === "factsOnly" ? "facts" : ["seasonNotice", "summer"].includes(v.format) ? "status" : "venue";
         const adapter = v.format ?? "registered";
         plan(s.id, kind, adapter, url);
@@ -79,6 +90,12 @@ function gap(s, now, date) {
   if (s.closure && noticeApplies(s.closure, date)) return "verify-closure";
   if (!swim.length) return "missing-programme";
   if (!swim.some(g => hoursInPeriod(g, date))) return "outside-period";
+  // Copperhill's verified optional external offers intentionally do not
+  // establish walk-up opening hours. Do not mark the fresh dated offer
+  // collector broken solely because the broad venue timetable is unknown.
+  if (s.id === "copperhill-level-spa" && swim.some(g => hoursInPeriod(g,date) &&
+      g.facilityOnly && g.source.url === copperhillEntrance && fresh(g.source, now) &&
+      g.week.some(windows => windows?.some(i => i.publicBookable)))) return "review-access-and-exceptions";
   if (!fresh(s.sources.hours, now) || !swim.some(g => hoursInPeriod(g,date) && fresh(g.source, now))) return "stale-evidence";
   if ((s.statusRequired || s.outdoorStatusRequired) && !fresh(s.sources.status, now)) return "missing-status";
   if (s.outdoorStatusRequired && !s.statusRequired && !fresh(s.sources.directory, now)) return "missing-directory";
@@ -104,7 +121,11 @@ function fields(f, s, date, now) {
   const add = (key, known, source) => {
     values[key] = { known, url: source?.url, checkedAt: source?.checkedAt };
   };
-  add("hours", s.hours.some(g => g.kind === "swim"), s.sources.hours);
+  const scopedBookingSource = s.id === "copperhill-level-spa" && !s.sources.hours.checkedAt
+    ? s.hours.filter(g => g.kind === "swim" && g.facilityOnly && g.source.url === copperhillEntrance &&
+      g.week.some(windows => windows?.some(i => i.publicBookable))).map(g => g.source)
+      .sort((a,b) => b.checkedAt.localeCompare(a.checkedAt))[0] : undefined;
+  add("hours", s.hours.some(g => g.kind === "swim"), scopedBookingSource ?? s.sources.hours);
   add("status", Boolean(s.sources.status?.checkedAt), s.sources.status);
   const prices = s.admission?.filter(a => a.prices?.length);
   const visible = prices?.find(source => admissionVisible(source, now));

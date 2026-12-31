@@ -5,7 +5,7 @@ import { marketInventoryDigest, validateMarketCatalogue } from "../scripts/marke
 import { addReviewedVenues } from "../scripts/nordic-reviewed-sections.mjs";
 import { nordicRoute } from "../scripts/nordic-routes.mjs";
 import { hoursFor } from "../src/availability.ts";
-import { assertNorwegianReplay } from "./helpers/norwegian-replay.mjs";
+import { assertNorwegianReplay, withoutBoseter } from "./helpers/norwegian-replay.mjs";
 
 const ids=["no-haraldshallen-svommehall","no-fjord-line-hallen","no-kongsberg-svommehall"];
 const date=new Date("2026-12-31T10:15:00Z");
@@ -14,11 +14,12 @@ const get=id=>structuredClone(seed.facilities.find(f=>f.id===id));
 test("Western three venues retain the prior reviewed inventory and exact municipality identity",()=>{
   validateMarketCatalogue("no",seed,true);
   const old=structuredClone(seed);old.facilities=old.facilities.filter(f=>f.id!=="no-brunla-svommehall"&&!ids.includes(f.id)&&!["no-as-svommehall","no-nordby-svommehall","no-naerbo-symjehall","no-stampen-terapibasseng","no-enebakk-folkebad","no-skiptvet-folkebad","no-nesodden-folkebad","no-klepphallen-symjehall","no-rakkestad-folkebad","no-sandefjord-svommehall","no-andebu-svommehall","no-bokemoa-svommehall","no-moheia-bad","no-libadet","no-elvetangenbadet","no-bjorkebadet","no-vossabadet","no-smola-svommehall","no-eid-melhus-svommehall","no-lundamo-svommehall","no-roros-hotell-badeanlegg","no-snasa-svommebasseng","no-oppdal-kulturhus-badeanlegg","no-borkenes-svommehall","no-lillesand-svommehall","no-bomlo-symjehall","no-lundbadet","no-melkarn-svommehall","no-skjak-svommehall","no-dalebadet","no-ostersund-svommehall"].includes(f.id));
+  old.facilities=withoutBoseter(old.facilities);
   assert.equal(marketInventoryDigest(old),"1f249b3933a9d7181f4897af443f9d1d6e565a5c37429d890fff1d4fea4f3140");
   assertNorwegianReplay(old);
   const previous=structuredClone(old.facilities);
   assert.equal(addReviewedVenues(old,seed),true);
-  assert.deepEqual(old.facilities.slice(0,previous.length),previous);
+  assert.deepEqual(withoutBoseter(old.facilities.slice(0,previous.length)),previous);
   assert.equal(addReviewedVenues(old,seed),false);
   for(const id of ids){
     const f=get(id),s=f.sections[0],route=nordicRoute("no",f,date);

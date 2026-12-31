@@ -146,7 +146,16 @@ function recordGeometryEdition(section, review, source, rechecked) {
     current?.url === "https://reykjavik.is/vesturbaejarlaug" &&
     source.url === "https://reykjavik.is/vesturbaejarlaug/um-vesturbaejarlaug" &&
     review.digest === "77097e0a4a4b9503db1d3c1ca49f8ca6add9acbc96abcf16924d683b40606e44";
-  const sameSourceExpansion = review.geometryPriorSource && (current?.url === source.url || vesturbaerTechnicalPage) &&
+  // Höfn's municipality identifies the same 25 m pool and publishes
+  // width 8.5 m; the prior directory publishes 8 m. The old structured
+  // layout had no width. Prefer the direct municipal measurement only
+  // for this exact prior geometry, leaving directory temperatures intact.
+  const hofnMunicipalPage = section.id === "is-sundlaug-hafnar-i-hornafirdi" &&
+    current?.url === "https://sundlaugar.is/en/sundlaugasafn/sundlaug-hafnar/" &&
+    current.checkedAt === "2026-12-11T11:39:46.037Z" &&
+    source.url === "https://www.hornafjordur.is/thjonusta/ithrottir-og-fristundir/ithrottamannvirki/sundlaug-hafnar" &&
+    review.digest === "2099955ae5fcbcbaad486af35c52117a15744f46c7906393eda750a5841fd34b";
+  const sameSourceExpansion = review.geometryPriorSource && (current?.url === source.url || vesturbaerTechnicalPage || hofnMunicipalPage) &&
     isDeepStrictEqual(current, review.geometryPriorSource) &&
     Date.parse(current.checkedAt) <= Date.parse(source.checkedAt) && isDeepStrictEqual(before, prior) &&
     prior.every((pool,i) => Object.entries(pool).every(([key,value]) => isDeepStrictEqual(next[i][key],value)));

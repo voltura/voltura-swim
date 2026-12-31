@@ -1,3 +1,5 @@
+import {poolSeasonChangeRoute} from "./fi-pool-season-changes.mjs";
+import {jarvisydanEveningRoute} from "./fi-jarvisydan-evening-hours.mjs";
 import {municipalSpring2027Route} from "./fi-municipal-spring-2027.mjs";
 import {allasCurrentRoute} from "./fi-current-public-water-hours.mjs";
 import {linnoitusJanuaryRoute} from "./fi-linnoitus-current-hours.mjs";
@@ -44,7 +46,7 @@ function project(spec,source) {
 const checked=(s,now)=>Number.isFinite(Date.parse(s?.checkedAt))&&Date.parse(s.checkedAt)<=+new Date(now);
 export function spaReopeningRoute(legacy,now,proofs) {
   const spec=[majvik,korpilampi].find(row=>row.id===legacy?.id);
-  if(!spec||dateIn({checkedAt:now})<from)return municipalSpring2027Route(allasCurrentRoute(linnoitusJanuaryRoute(missingSpaProgrammeRoute(legacy,now,proofs),now,proofs),now,proofs),now,proofs);
+  if(!spec||dateIn({checkedAt:now})<from)return poolSeasonChangeRoute(jarvisydanEveningRoute(municipalSpring2027Route(allasCurrentRoute(linnoitusJanuaryRoute(missingSpaProgrammeRoute(legacy,now,proofs),now,proofs),now,proofs),now,proofs),now),now);
   return {...legacy,through,extraUrl:spec.extraUrl,reviewedFrom:from,
     matches(f,s) {
       return f.id===spec.id&&f.name===spec.name&&f.operator===spec.operator&&f.municipalityCode===spec.code&&

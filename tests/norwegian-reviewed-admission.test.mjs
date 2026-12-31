@@ -16,7 +16,8 @@ test("Norwegian admission planning includes shared tariffs, four posters and the
   await refreshNordicCatalogue(catalogue, { now, plan(id, field, adapter, url) {
     if (field === "admission") calls.push({ id, adapter, url });
   }, download: assert.fail, fetchImpl: assert.fail });
-  assert.equal(new Set(calls.map(x => x.id)).size, 88);
+  assert.equal(new Set(calls.map(x => x.id)).size, 87);
+  assert.ok(calls.every(x=>x.id!=="no-dalen-svommehall"),"Dalen tariff cannot be rechecked before Jan10 reopening");
   assert.equal(calls.filter(x => x.adapter === "norwegianTariffPoster").length, 4);
   assert.equal(calls.filter(x => x.id === "no-nordnes-sjobad").length, 2);
   assert.deepEqual(calls.filter(x => bergen.includes(x.id)).map(x => x.id).sort(), [...bergen].sort());

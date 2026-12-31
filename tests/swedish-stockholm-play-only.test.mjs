@@ -39,3 +39,20 @@ test("Västertorps and Sandsborgs split proved whole-pool play without altering 
   const wrong=parseSection(input.html.replace("25-metersbassäng.","Lekbassäng."),input.item,stamp);
   assert.equal(play(wrong),undefined);
 });
+
+test("Högdalen published teaching-pool holiday hours follow capped main pool, uncertain lessons stay separate",()=>{
+ const ordinary=list("Simhall (ordinarie tider)","<h3>Stora bassängen</h3>"+rows("06.30–20.30","09.00–17.30 (lek och hopptorn, endast två motionsbanor, 12.00–15.00)","10.00–17.30")+
+ "<h3>Undervisningsbassängen</h3>"+rows("06.30–08.30","09.45–17.30","10.00–15.15"));
+ const caps=list("Så här har vi öppet vid helgdagar","<p>Nyårsafton: öppet till 16.00 (som senast)</p><p>Nyårsdagen: stängt</p>");
+ const alert="<h2>Jullovstider i undervisningsbassängen</h2><p>Fram till och med 10 januari gäller samma öppettider i undervisningsbassängen som i stora bassängen. Den 28–30 december och 4–6 januari klockan 17.10–18.50 kan simskola dock komma att använda undervisningsbassängen.</p><div class='last-updated'><time datetime='2026-12-21'></time></div>";
+ const {item,html}=page("hogdalens-simhall","Högdalens simhall",ordinary+caps,alert);
+ const s=parseSection(html,item,stamp),teach=s.hours.find(g=>g.poolKind==="teaching");
+ assert.deepEqual(hoursFor(s,teach,"2026-12-31"),[{start:390,end:960}]);
+ assert.deepEqual(hoursFor(s,teach,"2027-01-01"),[]);
+ assert.deepEqual(hoursFor(s,teach,"2027-01-04"),[{start:390,end:1030},{start:1130,end:1230}]);
+ assert.deepEqual(hoursFor(s,teach,"2027-01-02"),[{start:540,end:1050}]); // no lap pool play note
+ assert.deepEqual(hoursFor(s,teach,"2027-01-11"),[{start:390,end:510}]);
+ assert.equal(s.notices.filter(n=>n.text.includes("kan vara upptagen av simskola")).length,6);
+ assert.equal(parseSection(html.replace("2026-12-21","2025-12-21"),item,stamp).exceptions.length,0);
+ assert.equal(parseSection(html,item,"2027-01-11T12:00Z").exceptions.length,0);
+});

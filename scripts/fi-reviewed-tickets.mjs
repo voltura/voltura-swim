@@ -729,6 +729,7 @@ export const finnishTicketReviews = [
     digest: "85412d5312219478427d2d89c3643563ad33ef2f5db4472669eb038c49fe82c1",
     evidence: ["Adults single payment 6,00 €", "Family Ticket for Swimming (2 adults + 1-2 children) 14,00 € Discount Groups* Single payment 3,50 €", "Children under 5 get in free together with a paying adult."],
     offers: [{ title: "Hinnasto", prices: ["Aikuinen 6,00 €", "Aleryhmät 3,50 €", "Perhelippu (2+1–2) 14,00 €"], terms: ["Alle 5-vuotiaat maksutta maksavan aikuisen seurassa."] }],
+    through:"2026-12-31",
   },
   {
     section: "fi-raatin-uimahalli",
@@ -742,6 +743,7 @@ export const finnishTicketReviews = [
     digest: "85412d5312219478427d2d89c3643563ad33ef2f5db4472669eb038c49fe82c1",
     evidence: ["Adults single payment 6,00 €", "Family Ticket for Swimming (2 adults + 1-2 children) 14,00 € Discount Groups* Single payment 3,50 €", "Children under 5 get in free together with a paying adult."],
     offers: [{ title: "Hinnasto", prices: ["Aikuinen 6,00 €", "Aleryhmät 3,50 €", "Perhelippu (2+1–2) 14,00 €"], terms: ["Alle 5-vuotiaat maksutta maksavan aikuisen seurassa."] }],
+    through:"2026-12-31",
   },
   {
     section: "fi-yrjonkatu",

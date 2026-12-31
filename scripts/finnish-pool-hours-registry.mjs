@@ -1,3 +1,4 @@
+import { olariClosurePool } from "./fi-olari-current-closure.mjs";
 import { satamakonttoriCurrentPool } from "./fi-satamakonttori-current-hours.mjs";
 import { newVenueProgrammes } from "./fi-daytime-new-venue-programmes.mjs";
 import { saloWinterProgrammes } from "./fi-salo-winter-public.mjs";
@@ -259,7 +260,7 @@ export const finnishPools = [
   ...finnishSaunaVisitorHours,
   apparaEntryDays, arcticSaunaHours,
   ...finnishYearEndEditions.filter(row => row.first).map(finnishYearEndPool),
-  jukuparkCurrentPool(), niskalampiCurrentPool(), koivurantaCurrentPool(), falkinkoskiCurrentPool(), maskuSaunaHours, haikkoCurrentPool, kaihuSaunaPool(), ukkohallaSaunaPool(), satamakonttoriCurrentPool(), ...wildernessSaunaPools, ...saloWinterProgrammes, ...newVenueProgrammes, ...publicSaunaHours,
+  olariClosurePool(), jukuparkCurrentPool(), niskalampiCurrentPool(), koivurantaCurrentPool(), falkinkoskiCurrentPool(), maskuSaunaHours, haikkoCurrentPool, kaihuSaunaPool(), ukkohallaSaunaPool(), satamakonttoriCurrentPool(), ...wildernessSaunaPools, ...saloWinterProgrammes, ...newVenueProgrammes, ...publicSaunaHours,
   ...winterSaunaHours,
   nakkilaPool,
   skyPool,

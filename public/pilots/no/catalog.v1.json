@@ -17646,6 +17646,185 @@
               ]
             }
           ]
+        },
+        {
+          "id": "no-norefjell-boseter-bad-trening",
+          "name": "Bøseter Bad & Trening",
+          "website": "https://www.norefjellskiogspa.no/aktiviteter/badogtrening/",
+          "environment": "indoor",
+          "address": "Bøseterveien 155, 3536 Noresund",
+          "location": [
+            60.22710041388627,
+            9.520071554929995
+          ],
+          "hours": [
+            {
+              "kind": "swim",
+              "label": "Bøseter Bad & Trening",
+              "facilityOnly": true,
+              "week": [
+                [
+                  {
+                    "start": 360,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 1260
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-31",
+              "validTo": "2027-01-31",
+              "notes": [
+                "Bøseter Bad & Trening i hotellets tredje etasje. Siste innslipp eller separat sluttid i vannet er ikke oppgitt."
+              ],
+              "source": {
+                "url": "https://www.norefjellskiogspa.no/aktiviteter/badogtrening/",
+                "checkedAt": "2026-12-31T12:51:49.391Z"
+              }
+            }
+          ],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Svømmebasseng",
+              "length": 12.5,
+              "depth": [
+                1.4,
+                1.4
+              ]
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.norefjellskiogspa.no/aktiviteter/badogtrening/",
+                "checkedAt": "2026-12-31T12:51:49.225Z"
+              }
+            },
+            "hotTub": {
+              "available": true,
+              "source": {
+                "url": "https://www.norefjellskiogspa.no/aktiviteter/badogtrening/",
+                "checkedAt": "2026-12-31T12:51:49.225Z"
+              }
+            },
+            "gym": {
+              "available": true,
+              "source": {
+                "url": "https://www.norefjellskiogspa.no/aktiviteter/badogtrening/",
+                "checkedAt": "2026-12-31T12:51:49.225Z"
+              },
+              "guidance": "Aldersgrense i treningsrommet er 16 år."
+            },
+            "classes": {
+              "available": null
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://www.norefjellskiogspa.no/aktiviteter/badogtrening/",
+              "checkedAt": "2026-12-31T12:51:49.225Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=B%C3%B8seterveien%20155&kommunenummer=3318&treffPerSide=10",
+              "checkedAt": "2026-12-31T12:51:49.466Z"
+            },
+            "hours": {
+              "url": "https://www.norefjellskiogspa.no/aktiviteter/badogtrening/",
+              "checkedAt": "2026-12-31T12:51:49.391Z"
+            },
+            "hoursSupplement": {
+              "url": "https://www.norefjellskiogspa.no/apningstider/",
+              "checkedAt": "2026-12-31T12:51:49.391Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.norefjellskiogspa.no/aktiviteter/badogtrening/",
+              "checkedAt": "2026-12-31T12:51:49.225Z"
+            },
+            "visit": {
+              "url": "https://www.norefjellskiogspa.no/aktiviteter/badogtrening/",
+              "checkedAt": "2026-12-31T12:51:49.225Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Bøseter Bad & Trening er ikke en del av Velvære Spa. Hotellets gjester har adgang inkludert. Eksterne gjester kan kjøpe inngang i resepsjonen. Ingen aldersgrense i bassengområdet; treningsrommet har 16-årsgrense."
+            ],
+            "links": [
+              {
+                "title": "Bøseter Bad & Trening – adgang, fasiliteter og priser",
+                "url": "https://www.norefjellskiogspa.no/aktiviteter/badogtrening/"
+              },
+              {
+                "title": "Hotellets åpningstider",
+                "url": "https://www.norefjellskiogspa.no/apningstider/"
+              }
+            ]
+          },
+          "admission": [
+            {
+              "url": "https://www.norefjellskiogspa.no/aktiviteter/badogtrening/",
+              "checkedAt": "2026-12-31T12:51:49.225Z",
+              "title": "Priser",
+              "scope": "Bøseter Bad & Trening for eksterne gjester",
+              "prices": [
+                "Voksne 150 kr",
+                "Barn 75 kr",
+                "Håndkle 25 kr"
+              ],
+              "terms": [
+                "Inngang kjøpes i resepsjonen. Inngang inkludert for hotellgjester. Dette gjelder ikke Velvære Spa."
+              ]
+            }
+          ]
         }
       ]
     },
@@ -17995,17 +18174,21 @@
             },
             "visit": {
               "url": "https://gjesdal.friskus.com/events/ca792295-3d3c-4151-a18f-0218811a57bf",
-              "checkedAt": "2026-12-10T21:46:19.214Z"
+              "checkedAt": "2026-12-31T12:43:36.282Z"
             },
             "poolMeasurements": {
               "url": "https://gjesdal.friskus.com/events/ca792295-3d3c-4151-a18f-0218811a57bf",
               "checkedAt": "2026-12-10T21:46:19.214Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Bygdaveien%2056&kommunenummer=1122&treffPerSide=10",
+              "checkedAt": "2026-12-31T12:43:26.772Z"
             }
           },
           "visit": {
             "notes": [
               "Kommunen har flyttet offentlig bading hit under rehabiliteringen av Ålgård svømmehall.",
-              "Arrangøren oppgir familiebading 15. og 17. desember 2026, men klokkeslettene spriker. Sjekk arrangementet før besøket.",
+              "Arrangøren oppgir familiebading tirsdag og torsdag fra 5. januar til 17. juni 2027. Kalenderen og beskrivelsen viser ulike klokkeslett. Sjekk arrangementet før besøket.",
               "Barn under 10 år må ha med en svømmedyktig voksen. Arrangøren oppgir maks 30 badende og enkeltbillett på 40 kr for barn og 60 kr for voksne."
             ],
             "links": [
@@ -18014,7 +18197,7 @@
                 "url": "https://www.gjesdal.kommune.no/aktuelt/algard-svommehall-pusses-opp.533783.aspx"
               },
               {
-                "title": "Arrangørens familiebading høsten 2026",
+                "title": "Arrangørens familiebading våren 2027",
                 "url": "https://gjesdal.friskus.com/events/ca792295-3d3c-4151-a18f-0218811a57bf"
               }
             ]
@@ -18032,6 +18215,10 @@
                 "Tilbudet er flyttet til Oltedal mens Ålgård svømmehall er stengt for oppussing."
               ]
             }
+          ],
+          "location": [
+            58.82645345414391,
+            6.034775607867379
           ]
         }
       ]

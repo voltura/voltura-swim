@@ -2,7 +2,7 @@ import {test} from "node:test";
 import assert from "node:assert/strict";
 import {reviewedArticleFingerprint} from "../scripts/nordic-review-article-source.mjs";
 import {nordicTicketReviews,recordNordicTicket} from "../scripts/nordic-reviewed-tickets.mjs";
-const b=nordicTicketReviews.get("dk-boerkop-svoemmehal")[0];
+const b=nordicTicketReviews.get("dk-boerkop-svoemmehal").find(r=>!r.from);
 const panel=(title,i)=>'<button class="c-accordion-header" id="control-'+i+'" aria-controls="panel-'+i+'">'+title+'</button><div class="c-accordion-panel" role="region" id="panel-'+i+'" style="display:none;"><p>Verified text '+i+'</p></div>';
 const html='<html><head><title>Børkop Svømmehal</title></head><body><main><div class="c-accordion-group">'+panel("Dagsbillet og 10-turskort",0)+panel("Særligt for blebørn",1)+panel("Urelateret",2)+'</div></main></body></html>';
 test("Børkop only expands its public named tariff and diaper panels",()=>{

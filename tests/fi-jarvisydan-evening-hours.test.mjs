@@ -1,0 +1,32 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync as read} from "node:fs";
+import {jarvisydanEveningRoute} from "../scripts/fi-jarvisydan-evening-hours.mjs";
+import {winterAccessEditions,winterPool,winterDocument} from "../scripts/finnish-winter-access-hours.mjs";
+import {hoursFor,plannedSwimWindows} from "../src/availability.ts";
+import {isCatalogue} from "../src/catalogue-schema.mjs";
+const now=new Date("2026-12-31T14:10:00Z"),id="fi-jarvisydamen-jarvikylpyla";
+const html="<title>Public spa</title><article>Reviewed ordinary spa</article>",extra="<title>Evening spa</title><article>Reviewed evening spa and booking gate</article>";
+test("Järvisydän verifies separate adult evening booking without restricting ordinary daytime admission",()=>{
+  const spec=winterAccessEditions.find(x=>x.id===id);
+  const old=winterPool({...spec,proof:winterDocument(html).digest}),route=jarvisydanEveningRoute(old,now,winterDocument(extra).digest);
+  const source={url:route.url,checkedAt:now.toISOString()},base=old.parse(html,source,id),result=route.parse(html,source,id,extra);
+  const [day,evening]=result.hours;
+  assert.deepEqual(day,base.hours[0]);
+  assert.deepEqual(result.exceptions,base.exceptions);
+  assert.deepEqual(evening.week[0],[{start:1230,end:1350,restricted:true,note:"Varaus vaaditaan; vain aikuisille",publicBookable:true}]);
+  assert.deepEqual(evening.week[6],[]);
+  assert.match(evening.notes.join(" "),/20.30–21.00/);
+  assert.equal(evening.source.url,route.extraUrl);
+  assert.throws(()=>route.parse(html,source,id));
+  assert.throws(()=>route.parse(html,source,id,extra.replace("Reviewed","Changed")));
+  const seed=JSON.parse(read(new URL("../public/pilots/fi/catalog.v1.json",import.meta.url)));
+  const f=structuredClone(seed.facilities.find(f=>f.id===id)),s=f.sections[0];
+  Object.assign(s,{hours:result.hours,exceptions:result.exceptions,sources:{...s.sources,hours:source,hoursSupplement:result.hoursSupplement}});
+  assert.equal(route.matches(f,s),true);
+  assert.equal(isCatalogue({version:1,generatedAt:source.checkedAt,directories:[],facilities:[f]}),true);
+  assert.ok(route.ownsPrevious(s,route.parse(html,source,id,extra),now));
+  assert.deepEqual(hoursFor(s,evening,"2027-01-01","fi"),null); // unconfirmed holiday
+  assert.ok(plannedSwimWindows(s,day,now,{date:"2027-01-04",minute:720,duration:60}).length);
+  assert.deepEqual(plannedSwimWindows(s,evening,now,{date:"2027-01-04",minute:1230,duration:60}),[]);
+});

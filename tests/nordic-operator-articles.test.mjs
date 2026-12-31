@@ -35,9 +35,14 @@ test("Iceland operator articles stay pinned to the original venue and actual wee
     const scheduled = stamp => nordicReviewedArticles("is", facility, stamp).filter(page =>
       page.sectionId === review.sectionId && page.url === review.url && page.rules.includes(review));
     const active = scheduled(next);
-    assert.equal(active.length, 1, review.sectionId);
-    assert.equal(active[0].slot, article.slot);
-    assert.equal(active[0].interval, article.interval);
+    if (review.until && Date.parse(next)>=Date.parse(review.until)) {
+      assert.equal(active.length,0,review.sectionId);
+      assert.ok(!nordicReviewedArticles("is",facility,review.until,true).some(page=>page.rules.includes(review)));
+    } else {
+      assert.equal(active.length, 1, review.sectionId);
+      assert.equal(active[0].slot, article.slot);
+      assert.equal(active[0].interval, article.interval);
+    }
     assert.equal(scheduled(new Date(Date.parse(next) + 1_800_000).toISOString()).length, 0);
     section.name += " (different site)";
     assert.equal(scheduled(next).length, 0);

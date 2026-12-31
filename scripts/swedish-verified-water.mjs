@@ -23,6 +23,16 @@ const vattenhuset = [
 }]);
 
 const sources = new Map([
+  ["badcenter-norrkoping", {
+    url: "https://badcenter.se/bassanger", title: "Varmvattenbassäng i Norrköping", rowSelector: "p",
+    proof: [/^Lindövägen 17, 602 28 Norrköping$/u],
+    readings: [{ name: "Varmvattenbassäng", approximate: true,
+      reading: /^Vattengympa och babysim i vår inomhusbassäng med cirka (\d{2}) °C varmt vatten[.] Temperaturen kan variera[.]$/u }],
+  }],
+  ["badkompaniet-arsta", {
+    url: "https://www.badkompaniet.com/babysim", title: "Babysim i Årsta, Stockholm", rowSelector: "div.keyfacts__item",
+    readings: [{ name: "Varmbassäng", minimum: true, reading: /^Vattnet håller minst (\d{2}) grader$/u }],
+  }],
   ...vattenhuset,
   ["akerbobadet", {
     url: "https://www.borgholm.se/akerbobadet/",

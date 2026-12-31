@@ -1,5 +1,12 @@
 // Individual basin details as shown on the operator page at the listed review date.
 export const norwegianPoolReviews = [
+  { sectionId:"no-hedrum-svommehall",website:"https://www.larvik.kommune.no/kultur-idrett-og-frivillighet/idrettsanlegg-og-svoemmehaller/gratis-svoemmetilbud-paa-brunla-og-hedrum/",
+    destination:["Hedrum svømmehall","Larvik kommune","3909","Hedrum svømmehall","Vikingveien 7","indoor",false],
+    url:"https://tryggivannet.com/443553569/",checkedAt:"2026-12-31T12:55:35.649Z",digest:"a8ade4ebce219e233be88c17ee1b4855641d1e13c2053a62e9e98d841609829f",
+    inventory:[],pools:[
+      {name:"Svømmebasseng",add:true,measuredLength:12.5,depth:[0.9,1.8],temperature:[28,28],
+        proof:"Hedrum Ungdomsskole, Larvik Onsdagskursene foregår på Hedrum ungdomsskole. Bassenget er 12,5 meter langt og holder 28 grader. Det er 90 cm høyt på den grunne delen og 1,80 meter høyt på den dype delen."}
+    ] },
   { sectionId:"no-ostersund-svommehall",website:"https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/ostersund-svommehall/",destination:["Østersund svømmehall","Fet Svømmeklubb","3205","Østersund svømmehall","Kirkeveien 97, 1900 Fetsund","indoor",false],
     url:"https://www.fetsk.no/folkebad/",checkedAt:"2026-12-31T12:11:43.077Z",digest:"27c136a730a74743c377050307789e93d29fd3f177eb7cfdc89ad778747b822b",
     inventory:[],pools:[

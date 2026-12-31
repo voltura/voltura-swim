@@ -47,7 +47,10 @@ function matchOffer(item, section) {
   if (entries?.length !== 1) return;
   const [entry] = entries;
   const { checkedAt: _at, url, ...terms } = entry;
-  if (url === item.url && isDeepStrictEqual(item.offer, terms)) return entry;
+  if (url === item.url && (isDeepStrictEqual(item.offer, terms) ||
+      // Explicit dated edition may supersede the exact complete previously
+      // reviewed offer on this same operator URL, independent of its latest check time.
+      (item.from && item.previousOffer && isDeepStrictEqual(item.previousOffer, terms)))) return entry;
   if (rentOnly && url === item.formerUrl) {
     const rental = venues.get(item.facility ?? item.section)?.find(row =>
       row.section === item.section && row.url === url && !row.separate);

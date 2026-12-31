@@ -79,7 +79,7 @@ test("Helsinki's announced rates require a new check and the old tariff cannot s
     props: { pageProps: { locale: "fi", page: {
       __typename: "Page", id: "cG9zdDoxMjU4Mg==", language: { locale: "fi" },
       title: "Helsingin liikuntapalveluiden hinnasto", uri: "/fi/pages/hinnasto/", modules: [],
-      content: "<h2>Liikuntapaikkojen hinnat 1.1.2027 alkaen</h2><p>Ui ja liiku -tuotekategoria</p>" +
+      content: "<h2>Liikuntapaikkojen hinnat 1.1.2027 alkaen</h2><p>Ui ja liiku -tuotekategoria</p><p>"+next.evidence.join(" ")+"</p>" +
         "<table><tr><td>Kertakäynti ***</td><td>6,60 €</td><td>3,30 €</td></tr></table>",
     } } },
   };

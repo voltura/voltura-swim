@@ -40,6 +40,13 @@ test("Water World Levi separates ticket admission, pool exit and building time",
   assert.deepEqual(plan("2027-01-09", 1220), []);
   assert.equal(plan("2027-01-18", 600).length, 1);
   assert.deepEqual(plan("2027-01-19", 600), []);
+  assert.equal(plan("2027-02-01",600).length,1);
+  assert.equal(plan("2027-04-19",600).length,1);
+  assert.deepEqual(plan("2027-03-29",600),[]);
+  assert.deepEqual(plan("2027-04-20",600),[]);
+  assert.equal(section.hours.find(h=>h.label.startsWith("Aamu-uinti (")).validTo,"2027-04-19");
+  assert.equal(section.hours.find(h=>h.label.startsWith("Water World")).validTo,"2027-01-31");
+
 });
 
 test("Water World Levi keeps the complete last-good record on missing or changed evidence", async () => {

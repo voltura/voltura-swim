@@ -648,12 +648,16 @@ export const danishPoolReviews = [
   {
     sectionId: "dk-jelling-friluftsbad",
     url: "https://www.vejle.dk/da/fritid-og-faellesskaber/svoemmehaller-og-friluftsbade/jelling-friluftsbad/",
-    checkedAt: "2026-12-30T04:21:16.154Z",
+    checkedAt: "2026-12-31T12:53:20.101Z",
     inventory: [],
+    priorLayout:{checkedAt:"2026-12-30T04:21:16.154Z",pools:[
+      {name:"Lille bassin",kind:"leisure",temperatureMinimum:28}]},
     destination: ["Jelling Friluftsbad","Vejle Kommune","630","Jelling Friluftsbad","Mølvangvej 53, 7300 Jelling","outdoor",false],
     digest: "dc991ca79fe679162c6a69b002a06900a4b8ebe4532e54789fdac15a4c31c2f4",
     pools: [
       { name: "Lille bassin", kind: "leisure", add: true, temperatureMinimum: 28, proof: "Det lille bassin er mindst 28 grader varmt." },
+      {name:"Mellemstort bassin",kind:"leisure",add:true,temperatureRangeApproximate:[25,26.5],proof:"Det mellemstore og store bassin er ca. 25 – 26,5 grader varmt."},
+      {name:"Stort bassin",kind:"leisure",add:true,temperatureRangeApproximate:[25,26.5],proof:"Det mellemstore og store bassin er ca. 25 – 26,5 grader varmt."},
     ],
   },
   {

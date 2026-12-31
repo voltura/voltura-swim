@@ -1,0 +1,99 @@
+import { createHash } from "node:crypto";
+import { isDeepStrictEqual as same } from "node:util";
+import { winterDocument } from "./nordic-winter-document.mjs";
+
+const facilityId="no-norefjell-velvaere-spa";
+export const boseterId="no-norefjell-boseter-bad-trening";
+const mainUrl="https://www.norefjellskiogspa.no/apningstider/";
+const bathUrl="https://www.norefjellskiogspa.no/aktiviteter/badogtrening/";
+const address="Bøseterveien 155, 3536 Noresund";
+const point=[60.22710041388627,9.520071554929995];
+const validFrom="2026-12-31", validTo="2027-01-31";
+const checked="2026-12-31T12:51:49.391Z";
+const factsAt="2026-12-31T12:51:49.225Z";
+const loc={url:"https://ws.geonorge.no/adresser/v1/sok?sok=B%C3%B8seterveien%20155&kommunenummer=3318&treffPerSide=10",checkedAt:"2026-12-31T12:51:49.466Z"};
+const pin={bath:"1e7a4faef9d8953dce0578ffd412a59f10bd9c942c968aa6f42e2870056777a4",hours:"546d34075f859796900fc2fc0acb2b0b2d041e3b28e971df73d647f82e146043"};
+const oslo=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"});
+const hash=v=>createHash("sha256").update(JSON.stringify(v)).digest("hex");
+function mainIdentity(f,s) {
+  return f?.id===facilityId&&f.name==="Norefjell Velvære Spa"&&f.operator==="Norefjell Ski & Spa"&&
+    f.municipalityCode==="3318"&&f.municipality==="Krødsherad"&&s?.id===facilityId&&s.name===f.name&&
+    s.website===mainUrl&&s.address===address&&s.environment==="indoor"&&s.reservationOnly===true;
+}
+function bathIdentity(s) {
+  return s?.id===boseterId&&s.name==="Bøseter Bad & Trening"&&s.website===bathUrl&&s.address===address&&
+    s.environment==="indoor"&&!s.reservationOnly&&!s.nonPublicAccess&&same(s.location,point);
+}
+export function isNorefjellBathPair(f) {
+  return f?.sections.length===2&&mainIdentity(f,f.sections[0])&&bathIdentity(f.sections[1]);
+}
+const factSource={url:bathUrl,checkedAt:factsAt};
+export function reviewedBoseterSection() {
+  const hours={url:bathUrl,checkedAt:checked};
+  return {
+    id:boseterId,name:"Bøseter Bad & Trening",website:bathUrl,environment:"indoor",address,location:[...point],
+    hours:[{kind:"swim",label:"Bøseter Bad & Trening",facilityOnly:true,week:Array.from({length:7},()=>[{start:360,end:1260}]),validFrom,validTo,
+      notes:["Bøseter Bad & Trening i hotellets tredje etasje. Siste innslipp eller separat sluttid i vannet er ikke oppgitt."],source:hours}],
+    holidays:[],exceptions:[],notices:[],
+    pools:[{name:"Svømmebasseng",length:12.5,depth:[1.4,1.4]}],
+    amenities:{sauna:{available:true,source:factSource},hotTub:{available:true,source:factSource},
+      gym:{available:true,source:factSource,guidance:"Aldersgrense i treningsrommet er 16 år."},classes:{available:null},
+      divingTower:{available:null},cafe:{available:null},babysim:{available:null}},
+    schedules:[],booking:[],
+    sources:{facts:factSource,location:loc,hours,hoursSupplement:{url:mainUrl,checkedAt:checked},poolMeasurements:factSource,visit:factSource},
+    visit:{notes:["Bøseter Bad & Trening er ikke en del av Velvære Spa. Hotellets gjester har adgang inkludert. Eksterne gjester kan kjøpe inngang i resepsjonen. Ingen aldersgrense i bassengområdet; treningsrommet har 16-årsgrense."],
+      links:[{title:"Bøseter Bad & Trening – adgang, fasiliteter og priser",url:bathUrl},{title:"Hotellets åpningstider",url:mainUrl}]},
+    admission:[{url:bathUrl,checkedAt:factsAt,title:"Priser",scope:"Bøseter Bad & Trening for eksterne gjester",prices:["Voksne 150 kr","Barn 75 kr","Håndkle 25 kr"],
+      terms:["Inngang kjøpes i resepsjonen. Inngang inkludert for hotellgjester. Dette gjelder ikke Velvære Spa."]}],
+  };
+}
+// Add a reviewed section without replacing any pre-existing spa observation.
+export function norefjellBathAddition(candidate,seed) {
+  if(candidate.market!=="no"||seed.market!=="no")return;
+  const current=candidate.facilities.find(f=>f.id===facilityId),reviewed=seed.facilities.find(f=>f.id===facilityId);
+  if(current?.sections.length!==1||!mainIdentity(current,current.sections[0])||!isNorefjellBathPair(reviewed))return;
+  const bath=reviewed.sections[1];
+  if(hash(bath)!==hash(reviewedBoseterSection()))return;
+  return {current,sauna:bath};
+}
+export function verifyBoseterPages(bath,hours) {
+  if(winterDocument(bath).digest!==pin.bath||winterDocument(hours).digest!==pin.hours)throw Error("Bøseter public pool or access evidence changed");
+}
+const omitTime=v=>v===undefined?undefined:JSON.parse(JSON.stringify(v, (k,x)=>k==="checkedAt"?undefined:x));
+function ownsBath(section,now) {
+  // Never overwrite extra independently reviewed conditions or facts. Only
+  // timestamps on the current exact reviewed fields may move forward.
+  const baseline=reviewedBoseterSection();
+  const ownedFields=["hours","holidays","exceptions","pools","admission","visit","booking"];
+  const ownedSources=["hours","hoursSupplement","facts","visit","poolMeasurements"];
+  const ownedAmenities=["sauna","hotTub","gym"];
+  return bathIdentity(section)&&!section.closure&&same(section.notices,baseline.notices)&&
+    ownedFields.every(key=>same(omitTime(section[key]),omitTime(baseline[key])))&&
+    ownedSources.every(key=>same(omitTime(section.sources[key]),omitTime(baseline.sources[key])))&&
+    ownedAmenities.every(key=>same(omitTime(section.amenities[key]),omitTime(baseline.amenities[key])))&&
+    [...ownedSources.map(key=>section.sources[key]),...section.admission,...ownedAmenities.map(key=>section.amenities[key].source)]
+        .every(s=>Date.parse(s.checkedAt)<=+now);
+}
+export async function refreshNorefjellBoseter({candidate,reviewedSeed,checkedAt,plan,canStartSource,sharedDownload,report}) {
+  if(candidate.market!=="no"||reviewedSeed?.market!=="no")return false;
+  const f=candidate.facilities.find(f=>f.id===facilityId), reviewed=reviewedSeed.facilities.find(f=>f.id===facilityId);
+  if(!isNorefjellBathPair(f)||!isNorefjellBathPair(reviewed)||hash(reviewed.sections[1])!==hash(reviewedBoseterSection()))return false;
+  const s=f.sections[1],now=new Date(checkedAt);
+  if(oslo.format(now)<validFrom||oslo.format(now)>validTo||!ownsBath(s,now))return false;
+  if(plan){
+    plan(s.id,"hours","norefjellBoseter",bathUrl,undefined,validTo);
+    plan(s.id,"hours","norefjellBoseter",mainUrl,undefined,validTo);
+    plan(s.id,"filters","norefjellBoseter",bathUrl,["admission","dimensions","visitor","sauna","hotTub","gym"],validTo);
+    return false;
+  }
+  if(+now-Date.parse(s.sources.hours.checkedAt)<12*60*60_000||!canStartSource())return false;
+  try {
+    const bath=await sharedDownload(bathUrl);
+    if(!canStartSource())return false;
+    const hours=await sharedDownload(mainUrl);
+    verifyBoseterPages(bath,hours);
+    const next=structuredClone(s);
+    for(const source of [next.hours[0].source,next.sources.hours,next.sources.hoursSupplement,next.sources.facts,next.sources.visit,next.sources.poolMeasurements,next.admission[0],...["sauna","hotTub","gym"].map(k=>next.amenities[k].source)])source.checkedAt=checkedAt;
+    f.sections[1]=next;return true;
+  }catch(error){report("Bøseter Bad & Trening · hours/admission · "+bathUrl+" · "+error.message);return false;}
+}

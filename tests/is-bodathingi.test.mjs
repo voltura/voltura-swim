@@ -12,7 +12,7 @@ const prior=structuredClone(seed);prior.facilities=prior.facilities.filter(f=>f.
 const now="2026-12-31T11:26:10Z",nextYear="2027-01-05T14:00:00Z";
 const pageFor=(f,at=nextYear)=>nordicReviewedArticles("is",f,at,true).find(p=>p.keys.includes("admission"));
 test("Municipal public swimming restricted to seniors is never an unrestricted session",()=>{
- assert.equal(seed.facilities.length,167);validateMarketCatalogue("is",seed,true);
+ assert.equal(seed.facilities.length,168);validateMarketCatalogue("is",seed,true);
  assert.deepEqual(missingVenuePhotos(prior.facilities,seed.facilities,{}),[]);
  assert.equal(s.location,undefined);assert.equal(s.address,"Boðaþing 9, 203 Kópavogur");
  assert.ok(s.hours.every(h=>h.week.flat().every(i=>i.restricted===true&&!i.publicBookable)));
@@ -25,7 +25,7 @@ test("Municipal public swimming restricted to seniors is never an unrestricted s
 test("New senior pool replay preserves restricted hours, with no early 2027 tariff",async()=>{
  const refresh=(d,at)=>refreshNordicCatalogue(d,{reviewedSeed:seed,now:new Date(at),canStartSource:()=>false,report:()=>{}});
  const first=await refresh(prior,now),second=await refresh(first,now);
- assert.equal(first.facilities.length,167);assert.deepEqual(first.facilities.map(x=>x.id),second.facilities.map(x=>x.id));
+ assert.equal(first.facilities.length,168);assert.deepEqual(first.facilities.map(x=>x.id),second.facilities.map(x=>x.id));
  assert.equal(first.facilities.find(x=>x.id===id).sections[0].admission,undefined);
  const future=(await refresh(first,nextYear)).facilities.find(x=>x.id===id).sections[0];
  assert.deepEqual(future.hours,s.hours);

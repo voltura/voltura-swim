@@ -59,3 +59,44 @@ export function applyDalenLocation(facility,section,entry,checkedAt) {
   section.location=[...dalenNewPoint];section.address=dalenNew;section.sources.location={...dalenProof};
   return true;
 }
+
+// Gjesdal's current official organiser event names the school and exact
+// street address. GeoNorge confirms the sole matching municipality/address.
+const oltedalId="no-oltedal-svommehall";
+const oltedalWebsite="https://www.gjesdal.kommune.no/aktuelt/algard-svommehall-pusses-opp.533783.aspx";
+const oltedalPoint=[58.82645345414391,6.034775607867379];
+const oltedalLocation={url:"https://ws.geonorge.no/adresser/v1/sok?sok=Bygdaveien%2056&kommunenummer=1122&treffPerSide=10",checkedAt:"2026-12-31T12:43:26.772Z"};
+const oltedalEvent="https://gjesdal.friskus.com/events/ca792295-3d3c-4151-a18f-0218811a57bf";
+const oltedalVisit={url:oltedalEvent,checkedAt:"2026-12-31T12:43:36.282Z"};
+// The public event digest is the exact current January–June 2027 edition:
+// 85d23bf4f86aebf2573d6239407a7498af051f2790d6a1cca435fe5eb740bca5.
+const oldOltedalNote="Arrangøren oppgir familiebading 15. og 17. desember 2026, men klokkeslettene spriker. Sjekk arrangementet før besøket.";
+const newOltedalNote="Arrangøren oppgir familiebading tirsdag og torsdag fra 5. januar til 17. juni 2027. Kalenderen og beskrivelsen viser ulike klokkeslett. Sjekk arrangementet før besøket.";
+const oldOltedalTitle="Arrangørens familiebading høsten 2026",newOltedalTitle="Arrangørens familiebading våren 2027";
+function isOltedal(facility,section) {
+  return facility?.id===oltedalId&&facility.name==="Oltedal svømmehall"&&facility.operator==="Gjesdal kommune"&&
+    facility.municipalityCode==="1122"&&facility.municipality==="Gjesdal"&&facility.sections.length===1&&
+    section?.id===oltedalId&&section.name===facility.name&&section.website===oltedalWebsite&&
+    section.address==="Bygdaveien 56, 4333 Oltedal"&&section.environment==="indoor"&&!section.reservationOnly;
+}
+export function applyOltedalContext(facility,section,entry,checkedAt) {
+  if(!isOltedal(facility,section)||!isOltedal(entry?.facility,entry?.section))return false;
+  const reviewed=entry.section;
+  let changed=false;
+  if(Date.parse(checkedAt)>=Date.parse(oltedalLocation.checkedAt)&&section.location==null&&section.sources.location==null&&
+    reviewed.location?.length===2&&oltedalPoint.every((x,i)=>reviewed.location[i]===x)&&
+    reviewed.sources.location?.url===oltedalLocation.url&&reviewed.sources.location.checkedAt===oltedalLocation.checkedAt){
+    section.location=[...oltedalPoint];section.sources.location={...oltedalLocation};changed=true;
+  }
+  if(Date.parse(checkedAt)>=Date.parse(oltedalVisit.checkedAt)&&section.sources.visit?.url===oltedalEvent&&
+    section.sources.visit.checkedAt==="2026-12-10T21:46:19.214Z"&&reviewed.sources.visit?.url===oltedalEvent&&
+    reviewed.sources.visit.checkedAt===oltedalVisit.checkedAt&&reviewed.visit?.notes.includes(newOltedalNote)&&
+    reviewed.visit.links.some(x=>x.title===newOltedalTitle&&x.url===oltedalEvent)&&
+    section.visit?.notes.filter(x=>x===oldOltedalNote).length===1&&
+    section.visit.links.filter(x=>x.title===oldOltedalTitle&&x.url===oltedalEvent).length===1){
+    section.visit.notes=section.visit.notes.map(x=>x===oldOltedalNote?newOltedalNote:x);
+    section.visit.links=section.visit.links.map(x=>x.title===oldOltedalTitle&&x.url===oltedalEvent?{...x,title:newOltedalTitle}:x);
+    section.sources.visit={...oltedalVisit};changed=true;
+  }
+  return changed;
+}

@@ -1491,7 +1491,6 @@ export const finnishVisitorReviews = [
     entries: [
       { url: "https://api.lipas.fi/v1/sports-places/505921",
         checkedAt: "2026-12-30T04:23:10.470Z",
-        note: "Yleisöuintiin tarvitaan ranneke. Kertamaksut ja setelit eivät käy Olarin uimahallissa.",
         newPool: { name: "Uima-allas", length: 15 },
         sectionId: "fi-olarin-uimahalli",
         pools: [

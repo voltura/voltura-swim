@@ -12,7 +12,7 @@ const prior=structuredClone(seed);prior.facilities=prior.facilities.filter(f=>f.
 const now="2026-12-31T10:56:15Z";
 const pageFor=f=>nordicReviewedArticles("is",f,now,true).find(p=>p.keys.includes("admission"));
 test("New Skálakot spa is a distinct public visitor facility with exact address, photo and dated seed",()=>{
- assert.equal(seed.facilities.length,167);validateMarketCatalogue("is",seed,true);
+ assert.equal(seed.facilities.length,168);validateMarketCatalogue("is",seed,true);
  assert.deepEqual(missingVenuePhotos(prior.facilities,seed.facilities,{}),[]);
  const s=f.sections[0];assert.deepEqual(s.location,[63+34.267/60,-(19+47.702/60)]);
  assert.deepEqual(s.hours,[]);
@@ -24,7 +24,7 @@ test("New Skálakot spa is a distinct public visitor facility with exact address
 test("Review adds Skálakot spa once, with public price, unknown regular timetable and no fabricated swimming dimensions",async()=>{
  const refresh=d=>refreshNordicCatalogue(d,{reviewedSeed:seed,now:new Date(now),canStartSource:()=>false,report:()=>{}});
  const first=await refresh(prior),second=await refresh(first);
- assert.equal(first.facilities.length,167);assert.deepEqual(first.facilities.map(x=>x.id),second.facilities.map(x=>x.id));
+ assert.equal(first.facilities.length,168);assert.deepEqual(first.facilities.map(x=>x.id),second.facilities.map(x=>x.id));
  const a=first.facilities.find(x=>x.id===id).sections[0],b=second.facilities.find(x=>x.id===id).sections[0];
  for(const key of ["admission","hours","exceptions","pools"]) {assert.deepEqual(a[key],f.sections[0][key]);assert.deepEqual(b[key],a[key]);}
 });

@@ -1,7 +1,7 @@
 import { load } from "cheerio";
 import proj4 from "proj4";
 import { extractText } from "unpdf";
-import { addDays, weekday } from "../src/availability.ts";
+import { addDays, hoursFor, weekday } from "../src/availability.ts";
 import { facilityPageText, visitorAmenities, visitorInfoLines } from "./visitor-amenities.mjs";
 
 export const city = "https://motionera.stockholm";
@@ -1165,6 +1165,39 @@ export function parseSection(html, item, checkedAt, extras = {}) {
     return [];
   })];
   splitStockholmPlayOnly($, item, source, heading, hours, exceptions, notices);
+  if (item.id === "hogdalens-simhall" && item.environment === "indoor" && heading === "Högdalens simhall" &&
+      item.url === city + "/trana-gymma-simma/hogdalens-simhall/" && $("link[rel=canonical]").attr("href") === item.url &&
+      main.find(".last-updated time").attr("datetime") >= "2026-12-21" &&
+      main.find(".last-updated time").attr("datetime") <= "2027-01-10" &&
+      source.checkedAt.slice(0,10) <= "2027-01-10") {
+    const title = main.find("h2").filter((_, node) => normal($(node).text()) === "Jullovstider i undervisningsbassängen");
+    const actual = "Fram till och med 10 januari gäller samma öppettider i undervisningsbassängen som i stora bassängen. Den 28–30 december och 4–6 januari klockan 17.10–18.50 kan simskola dock komma att använda undervisningsbassängen.";
+    const large = hours.find(group => group.kind === "swim" && group.label === "Stora bassängen" && group.poolKind === "lap");
+    const teaching = hours.find(group => group.kind === "swim" && group.label === "Undervisningsbassängen" && group.poolKind === "teaching");
+    if (title.length === 1 && normal(title.next("p").text()) === actual && large && teaching && holidayGroup) {
+      // The named teaching pool follows the main pool's published holiday
+      // hours, but not its lane/hopptorn notes. Resolve holiday closure and
+      // cap BEFORE recording the precise override.
+      const context = { hours, holidays: holidays($, holidayGroup[1]), exceptions: exceptions.slice(), closure };
+      const school = date => (date >= "2026-12-28" && date <= "2026-12-30") ||
+        (date >= "2027-01-04" && date <= "2027-01-06");
+      for (let date = "2026-12-21"; date <= "2027-01-10"; date = addDays(date,1)) {
+        const largeWindows = hoursFor(context, large, date, "se");
+        if (largeWindows === null) {
+          exceptions.push({ from:date,to:date,label:teaching.label,kind:teaching.kind,unconfirmed:true });
+          continue;
+        }
+        const intervals = largeWindows.flatMap(({start,end,restricted}) => {
+          const value = { start,end,...(restricted && {restricted:true}) };
+          if (!school(date)) return [value];
+          return [{...value,end:Math.min(end,1030)},{...value,start:Math.max(start,1130)}].filter(w=>w.start<w.end);
+        });
+        exceptions.push({ from:date,to:date,label:teaching.label,kind:teaching.kind,intervals });
+        if (school(date)) notices.push({ from:date,to:date,url:item.url,
+          text:"Undervisningsbassängen kan vara upptagen av simskola kl. 17.10–18.50. Kontrollera tillgängligheten på plats." });
+      }
+    }
+  }
   const inventory = main.find("h2").filter((_index, element) => normal($(element).text()) === "Fakta om anläggningen").first();
   const hiddenFacts = "[hidden],[aria-hidden=true i],[inert],template,noscript";
   const visible = inventory.nextUntil("h2").not(hiddenFacts).clone();

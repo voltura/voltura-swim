@@ -5,7 +5,9 @@ const slotsPerHalfDay=24;
 // New reviewed poster's hash lands in the already full document slot 0.
 // Assign it once to the spare slot 2 before first release. The historical
 // baseline and every existing future hash assignment remain unchanged.
-const newDocumentSlots = new Map([["UPxfr2yfaT8LZ34c",2]]);
+// The new 2027 Jyväskylä PDF likewise hashes to full slot 9; keep both
+// established sources there and assign the new URL once to spare slot 4.
+const newDocumentSlots = new Map([["UPxfr2yfaT8LZ34c",2],["ADE7qZyDmnyhu6pU",4]]);
 const baselines=new Map(Object.entries(finnishTariffBaseline).map(([kind,groups])=>{
   if(groups.length!==slotsPerHalfDay)throw Error("Invalid Finnish tariff baseline");
   const map=new Map();
