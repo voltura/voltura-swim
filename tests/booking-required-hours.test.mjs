@@ -344,31 +344,48 @@ test("basin-scoped summaries require a unique unrestricted basin and retain the 
   assertBasinScope(publishedSpaVenue());
 });
 
-test("captured Swedish live release: Vana Saltsjöqvarn remains Planner-ineligible",
-  {skip:!process.env.SWIM_SPA_LIVE_FIXTURE}, async () => {
-    const live = JSON.parse(await readFile(process.env.SWIM_SPA_LIVE_FIXTURE, "utf8"));
-    assert.equal(live.facilities.length,806);
-    const vana = live.facilities.find(f=>f.id==="vana-spa-saltsjoqvarn");
-    const [area] = vana.sections;
-    const verifiedAt = Math.max(Date.parse(area.sources.hours.checkedAt), ...area.hours.map(group => Date.parse(group.source.checkedAt)));
-    const now = new Date(verifiedAt + 7 * 60_000);
-    assertPublishedSpa(vana, now);
-    assertBasinScope(vana, now);
-    for (const note of ["Endast hotellgäster", "Kan ej bokas av allmänheten", "Stängt för allmänheten",
-      "Guests staying at the hotel only", "Endast för kvinnor"]) {
-      const f=structuredClone(vana), [s]=f.sections;
-      s.hours[0].notes=[note];
-      const ctx=viewContext("sv",now);
-      const [result]=findFacilities([f],initialFilters(),"name",undefined,now,true);
-      assert.deepEqual(mapAvailabilitySummary(result,s,ctx),{kind:"unconfirmed",label:"Se programdetaljer",hours:""},note);
-      const card=facilityCard(result,ctx,new Map(),new Set(),
-        {compact:false,expanded:false,favorite:false,reorderable:false,index:0,failedThumbnails:new Map()});
-      assert.doesNotMatch(card,/Se bokning|06:30–22:00/u,note);
-      const details=facilityDetail(f,[f],"hours",ctx,undefined,false,undefined,undefined,"/");
-      assert.ok(details.includes(note),note);
-      assert.doesNotMatch(details,/Se bokning|Publicerade öppettider/u,note);
-    }
-  });
+// A single real facility from the 31 December published Swedish catalogue.
+// Do not require an external release file or freeze the total venue count.
+test("published Vana Saltsjöqvarn hours identify a bookable spa, never walk-in or Planner access", async()=>{
+  const vana=JSON.parse(await readFile(new URL("./fixtures/vana-saltsjoqvarn-dec31.json",import.meta.url),"utf8"));
+  const [area]=vana.sections,programme=area.hours[0];
+  const clock=new Date(Date.parse(area.sources.hours.checkedAt)+7*60_000);
+  const localDate="2026-12-31",plan={date:localDate,minute:645,duration:30};
+  assert.equal(vana.id,"vana-spa-saltsjoqvarn");
+  assert.equal(area.reservationOnly,true);
+  assert.equal(programme.facilityOnly,true);
+  assert.deepEqual(hoursFor(area,programme,localDate),[{start:390,end:1320,restricted:true,publicBookable:true}]);
+  const result=availability(vana,clock,true);
+  assert.equal(result.kind,"booking");
+  assert.equal(availability(vana,clock,true,vana.sections,{date:localDate,minute:645}).kind,"booking");
+  for(const filter of [{open:true},{plan},{booking:"hideBookingOnly"}])
+    assert.deepEqual(findFacilities([vana],{...initialFilters(),...filter},"name",undefined,clock,true),[]);
+  assert.equal(findFacilities([vana],{...initialFilters(),booking:"bookingRequired"},"name",undefined,clock,true).length,1);
+  const [listing]=findFacilities([vana],initialFilters(),"name",undefined,clock,true);
+  for(const locale of ["sv","en"]){
+    const ctx=viewContext(locale,clock),summary=mapAvailabilitySummary(listing,area,ctx);
+    assert.equal(summary.kind,"booking");
+    assert.match(summary.label,locale==="sv"?/Bokning krävs/u:/Booking required/u);
+    const card=facilityCard(listing,ctx,new Map(),new Set(),{compact:false,expanded:false,favorite:false,reorderable:false,index:0,failedThumbnails:new Map()});
+    const details=load(facilityDetail(vana,[vana],"hours",ctx,undefined,false,plan,undefined,"/"));
+    assert.match(card,/06:30–22:00|06:30-22:00/u);
+    assert.ok(!card.includes("status-clock"));
+    assert.ok(!details.html().includes(ctx.t("plannedEntry")));
+    assert.ok(details('a[href="'+area.booking[0].url+'"]').length>0);
+  }
+  // An eligibility-restricted source cannot imply an individual public
+  // booking window: the collector must remove its publicBookable evidence.
+  for(const note of ["Endast hotellgäster","Kan ej bokas av allmänheten","Stängt för allmänheten","Guests staying at the hotel only","Endast för kvinnor"]){
+    const f=structuredClone(vana),[s]=f.sections;
+    s.hours[0].notes=[note];
+    s.hours[0].week.forEach(day=>day?.forEach(slot=>delete slot.publicBookable));
+    const ctx=viewContext("sv",clock),[listing]=findFacilities([f],initialFilters(),"name",undefined,clock,true);
+    assert.deepEqual(mapAvailabilitySummary(listing,s,ctx),{kind:"unconfirmed",label:"Se programdetaljer",hours:""},note);
+    const details=facilityDetail(f,[f],"hours",ctx,undefined,false,undefined,undefined,"/");
+    assert.ok(details.includes(note),note);
+    assert.doesNotMatch(details,/Se bokning|Publicerade öppettider/u,note);
+  }
+});
 
 test("today's displayed timetable follows the active FI, AX and IS route across midnight", () => {
   // The market is initialized from the browser route at import time. Use

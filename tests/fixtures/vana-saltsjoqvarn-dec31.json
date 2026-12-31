@@ -1,0 +1,256 @@
+{
+  "id": "vana-spa-saltsjoqvarn",
+  "name": "Vana Spa Saltsjöqvarn",
+  "operator": "Vana Spa by Elite Hotels",
+  "municipality": "Nacka",
+  "municipalityCode": "0182",
+  "sections": [
+    {
+      "id": "vana-spa-saltsjoqvarn",
+      "name": "Vana Spa Saltsjöqvarn",
+      "environment": "indoor",
+      "website": "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/",
+      "district": "Saltsjöqvarn",
+      "address": "Saltsjöqvarns kaj 25",
+      "location": [
+        59.3149116,
+        18.1094033
+      ],
+      "contact": {
+        "phone": "08-555 70 300",
+        "email": "saltsjoqvarn@vana.se",
+        "source": "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/"
+      },
+      "photos": [
+        {
+          "url": "https://www.elite.se/contentassets/6c4a8d6f0a2b4bada83c2af756e59f2d/vana_spa_saltsjoqvarn_lightroom.jpg",
+          "source": "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/",
+          "publisher": "Elite Hotels",
+          "caption": "Inomhuspoolen på Vana Spa Saltsjöqvarn",
+          "preview": "https://www.elite.se/contentassets/6c4a8d6f0a2b4bada83c2af756e59f2d/vana_spa_saltsjoqvarn_lightroom.jpg?mode=crop&scale=both&quality=90&format=webp&width=375&height=500",
+          "cover": true
+        }
+      ],
+      "hours": [
+        {
+          "label": "Spa",
+          "kind": "swim",
+          "week": [
+            [
+              {
+                "start": 390,
+                "end": 1320,
+                "restricted": true,
+                "publicBookable": true
+              }
+            ],
+            [
+              {
+                "start": 390,
+                "end": 1320,
+                "restricted": true,
+                "publicBookable": true
+              }
+            ],
+            [
+              {
+                "start": 390,
+                "end": 1320,
+                "restricted": true,
+                "publicBookable": true
+              }
+            ],
+            [
+              {
+                "start": 390,
+                "end": 1320,
+                "restricted": true,
+                "publicBookable": true
+              }
+            ],
+            [
+              {
+                "start": 390,
+                "end": 1440,
+                "restricted": true,
+                "publicBookable": true
+              }
+            ],
+            [
+              {
+                "start": 0,
+                "end": 30,
+                "restricted": true,
+                "publicBookable": true
+              },
+              {
+                "start": 420,
+                "end": 1440,
+                "restricted": true,
+                "publicBookable": true
+              }
+            ],
+            [
+              {
+                "start": 0,
+                "end": 30,
+                "restricted": true,
+                "publicBookable": true
+              },
+              {
+                "start": 420,
+                "end": 1200,
+                "restricted": true,
+                "publicBookable": true
+              }
+            ]
+          ],
+          "source": {
+            "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/",
+            "checkedAt": "2026-12-31T02:08:00.764Z"
+          },
+          "notes": [],
+          "facilityOnly": true
+        }
+      ],
+      "exceptions": [],
+      "holidays": [],
+      "notices": [],
+      "pools": [
+        {
+          "name": "Inomhuspool",
+          "kind": "leisure",
+          "temperature": [
+            28,
+            28
+          ],
+          "temperatureSource": {
+            "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/medlemskap/",
+            "checkedAt": "2026-12-31T02:08:00.764Z"
+          }
+        }
+      ],
+      "amenities": {
+        "sauna": {
+          "available": true,
+          "source": {
+            "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/",
+            "checkedAt": "2026-12-31T02:08:00.764Z"
+          }
+        },
+        "hotTub": {
+          "available": false
+        },
+        "gym": {
+          "available": true,
+          "source": {
+            "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/",
+            "checkedAt": "2026-12-31T02:08:00.764Z"
+          }
+        },
+        "classes": {
+          "available": true,
+          "source": {
+            "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/medlemskap/",
+            "checkedAt": "2026-12-31T02:08:00.764Z"
+          }
+        },
+        "relaxArea": {
+          "available": true
+        },
+        "babysim": {
+          "available": false,
+          "source": {
+            "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/",
+            "checkedAt": "2026-12-31T02:08:00.764Z"
+          }
+        },
+        "cafe": {
+          "available": true,
+          "source": {
+            "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/",
+            "checkedAt": "2026-12-31T02:08:00.764Z"
+          }
+        }
+      },
+      "statusRequired": false,
+      "reservationOnly": true,
+      "schedules": [],
+      "booking": [
+        {
+          "title": "Boka dagspa",
+          "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/#button-53659-top-cta"
+        }
+      ],
+      "sources": {
+        "hours": {
+          "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/",
+          "checkedAt": "2026-12-31T02:08:00.764Z"
+        },
+        "facts": {
+          "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/",
+          "checkedAt": "2026-12-31T02:08:00.764Z"
+        },
+        "amenities": {
+          "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/medlemskap/",
+          "checkedAt": "2026-12-31T02:08:00.764Z"
+        }
+      },
+      "visit": {
+        "notes": [
+          "Dagspa kan bokas utan övernattning. Entrén ger 2,5 timmars tillgång till inomhuspool, relax, gym, torrbastu, infraröd bastu och turkiskt hamam med ångbastu och upplevelsedusch.",
+          "Handduk, badrock och tofflor ingår som lån.",
+          "Spaentré från 13 år i målsmans sällskap. Gymmet har 18-årsgräns.",
+          "Barnbad för hotellgäster och medlemmar bokas i förväg och erbjuds kl. 08.00–09.30 på helger och skollov.",
+          "Beställ snacks och dryck till din plats i spat via QR-kod.",
+          "Vid barnspa för hotellgäster kostar vuxenentrén 295 kr och barn går in gratis."
+        ],
+        "links": [
+          {
+            "title": "Behandlingar och bokning",
+            "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/#42256"
+          },
+          {
+            "title": "Medlemskap och träning",
+            "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/medlemskap/"
+          },
+          {
+            "title": "Kallbad och spafaciliteter",
+            "url": "https://www.elite.se/en/vana-spa/stockholm/vana-spa-saltsjoqvarn/"
+          },
+          {
+            "title": "Spats öppettider och besöksvillkor",
+            "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/#spaSectionFour"
+          },
+          {
+            "title": "Hotellets adress och vägbeskrivning",
+            "url": "https://www.elite.se/hotell/stockholm/elite-hotel-marina-tower-stockholm/"
+          },
+          {
+            "title": "Servering på Vana Spa Saltsjöqvarn",
+            "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/"
+          },
+          {
+            "title": "Barnspa för hotellgäster",
+            "url": "https://www.elite.se/vana-spa/barn-spa/"
+          }
+        ]
+      },
+      "spaSource": "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/",
+      "admission": [
+        {
+          "title": "Spa- och gymentré",
+          "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/#42227",
+          "checkedAt": "2026-12-31T02:08:00.764Z",
+          "scope": "Spa- & gymentré",
+          "prices": [
+            "fr. 795 SEK"
+          ],
+          "terms": []
+        }
+      ]
+    }
+  ],
+  "directory": "https://www.elite.se/vana-spa/",
+  "hotel": "Elite Hotel Marina Tower"
+}

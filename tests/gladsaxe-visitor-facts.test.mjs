@@ -1,10 +1,7 @@
 import assert from "node:assert/strict";
-import { get } from "node:https";
 import { readFile } from "node:fs/promises";
-import { resolve } from "node:path";
-import { pathToFileURL } from "node:url";
-import { load } from "cheerio";
 import test from "node:test";
+import { gladsaxeIndoorPools } from "../scripts/gladsaxe-indoor-hours.mjs";
 import { applyGladsaxeVisitorFacts } from "../scripts/gladsaxe-visitor-facts.mjs";
 import { validateMarketCatalogue } from "../scripts/market-catalogue.mjs";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
@@ -75,68 +72,62 @@ test("newer, explicitly absent or ambiguous destination evidence is preserved", 
   assert.deepEqual(g.sources.visit,section(before,gladsaxe).sources.visit);
 });
 
-// Fetch the same public municipal HTML as the normal import, without following
-// redirects in this transport callback. Node's Undici sometimes receives an
-// HTTP 403 here on Windows even when the ordinary HTTPS endpoint returns 200.
-function municipalResponse(url, { signal, headers } = {}) {
-  return new Promise((resolve, reject) => {
-    const request = get(url, { signal, headers }, response => {
-      const chunks = [];
-      response.on("data", chunk => chunks.push(chunk));
-      response.on("error", reject);
-      response.on("end", () => {
-        const result = new Response(Buffer.concat(chunks), { status: response.statusCode, headers: response.headers });
-        Object.defineProperty(result, "url", { value: String(url) });
-        resolve(result);
-      });
-    });
-    request.on("error", reject);
-    request.setTimeout(8000, () => request.destroy(new Error("Public municipal request timed out")));
-  });
-}
-
-test("official visitor evidence and exact #97 hours replay commute over the immutable baseline", {
-  skip:!process.env.GLADSAXE_97_WORKTREE,
-},async()=>{
-  const mark=process.env.GLADSAXE_REPLAY_RELEASE ?? "20261211T094635032Z";
-  const live=await fetch(`https://voltura.se/swim/data/dk/releases/${mark}/catalog.v1.json`);
-  assert.equal(live.status,200,mark);
-  const full=fixture(await live.json()), d=structuredClone(full);
-  const inputs = new Map();
-  const fetchImpl = async (url,options) => {
-    const key=String(url);
-    if (!inputs.has(key)) inputs.set(key,new URL(key).hostname.endsWith("gladsaxe.dk") ? municipalResponse(url,options) : fetch(url,options));
-    return (await inputs.get(key)).clone();
+// These are direct, reviewed municipal source captures. Test the current
+// hours adapter with reproducible inputs, not an external historical checkout.
+test("current Gladsaxe hours and visitor evidence commute on the reviewed migration fixture",async()=>{
+  const html=new Map();
+  for(const p of gladsaxeIndoorPools)html.set(p.url,await readFile(new URL("./fixtures/"+p.id+"-hours-dec31.html",import.meta.url),"utf8"));
+  const evidence=JSON.parse(await readFile(new URL("./fixtures/gladsaxe-visitor-link-evidence-dec31.json",import.meta.url),"utf8"));
+  assert.equal(evidence.length,9);
+  const applyHours=(catalogue,stamp)=>{
+    for(const p of gladsaxeIndoorPools){
+      const facility=venue(catalogue,p.id),target=facility.sections[0],source={url:p.url,checkedAt:stamp.toISOString()};
+      const verified=p.extra({html:html.get(p.url),facility,section:target,source});
+      const {hours,exceptions}=p.parse(html.get(p.url),source,p.id,verified);
+      Object.assign(target,{hours,exceptions,sources:{...target.sources,hours:source}});
+    }
+    return catalogue;
   };
-  assert.ok(applyGladsaxeVisitorFacts(d,now));
-  checkChanges(full,d);
-  for (const id of [gladsaxe,bagsvaerd]) {
-    const before = section(full,id), s=section(d,id);
-    const links=s.visit.links.filter(l=>!before.visit.links.some(p=>p.url===l.url));
-    for (const {title,url} of links) {
-      const response=await fetchImpl(url);
-      assert.equal(response.status,200,url);
-      const $=load(await response.text());
-      $("script,style").remove();
-      const body=$("body").text().replace(/\s+/gu," ");
-      if(title.includes("bassiner og billeder")) assert.match(body,id===gladsaxe ? /50 meter bassin.*26,5 til 27 grader/u : /25 meter bassin.*120 centimeter til 140 centimeter.*28 grader/u);
-      if(title.includes("Varmtvandsbassin")) assert.match(body,/33 grader/u);
-      if(title.includes("Dagsbillet")) assert.match(body,/Dagsbillet Voksen \(fra 16 år\) 52 kr\./u);
-      if(title.includes("Regler")) assert.match(body,/Børn under 7 år.*betalende person over 16 år/u);
-      if(title.includes("stolslift")) assert.match(body,/lift med en stol til nedsænkning direkte i bassin/u);
+  const full=structuredClone(seed),reviewed=structuredClone(full);
+  assert.ok(applyGladsaxeVisitorFacts(reviewed,now));
+  checkChanges(full,reviewed);
+  // The actual official link text is captured locally, so the factual
+  // assertions run without relying on website access or a prior release count.
+  for(const id of [gladsaxe,bagsvaerd]){
+    const before=section(full,id),after=section(reviewed,id);
+    for(const link of after.visit.links.filter(l=>!before.visit.links.some(p=>p.url===l.url))){
+      const captured=evidence.find(e=>e.id===id&&e.url===link.url&&e.title===link.title);
+      assert.ok(captured,link.url);
+      const body=captured.proof;
+      if(link.title.includes("bassiner og billeder"))assert.match(body,id===gladsaxe?/50 meter bassin.*26,5 til 27 grader/u:/25 meter bassin.*120 centimeter til 140 centimeter.*28 grader/u);
+      if(link.title.includes("Varmtvandsbassin"))assert.match(body,/33 grader/u);
+      if(link.title.includes("Dagsbillet"))assert.match(body,/Dagsbillet Voksen \(fra 16 år\) 52 kr\./u);
+      if(link.title.includes("Regler"))assert.match(body,/Børn under 7 år.*betalende person over 16 år/u);
+      if(link.title.includes("stolslift"))assert.match(body,/lift med en stol til nedsænkning direkte i bassin/u);
     }
   }
-  const preparer = pathToFileURL(resolve(process.env.GLADSAXE_97_WORKTREE,"scripts/prepare-nordic-catalogue.mjs"));
-  const {refreshNordicCatalogue:hours97}=await import(preparer);
-  const opts={now,fetchImpl,report() {}};
-  const factsThenHours=await hours97(d,opts);
-  const hoursThenFacts=await hours97(full,opts);
-  assert.ok(applyGladsaxeVisitorFacts(hoursThenFacts,now));
-  assert.deepEqual(factsThenHours,hoursThenFacts);
-  assert.deepEqual(await refreshNordicCatalogue(full,opts),hoursThenFacts);
-  assert.deepEqual(venue(factsThenHours,gladsaxe).sections[1],venue(full,gladsaxe).sections[1]);
-  for (const id of [gladsaxe,bagsvaerd]) {
-    assert.equal(section(factsThenHours,id).sources.hours.checkedAt,now.toISOString(),id);
-    assert.equal(section(factsThenHours,id).pools.length,0);
+  for(const stamp of [now,new Date("2026-12-31T02:50:00Z")]){
+    const factsThenHours=applyHours(structuredClone(reviewed),stamp);
+    const hoursThenFacts=applyHours(structuredClone(full),stamp);
+    assert.ok(applyGladsaxeVisitorFacts(hoursThenFacts,stamp));
+    assert.deepEqual(factsThenHours,hoursThenFacts);
+    assert.deepEqual(venue(factsThenHours,gladsaxe).sections[1],venue(full,gladsaxe).sections[1]);
+    assert.deepEqual(venue(factsThenHours,unrelated),venue(full,unrelated));
+    for(const id of [gladsaxe,bagsvaerd]){
+      assert.equal(section(factsThenHours,id).sources.hours.checkedAt,stamp.toISOString(),id);
+      assert.equal(section(factsThenHours,id).pools.length,0);
+    }
+    // Actual current collector with the same direct source snapshots. Its
+    // December 31 path may independently add newer measured pools; it must
+    // preserve the same verified timetable and not alter the sibling section.
+    const collected=await refreshNordicCatalogue(full,{now:stamp,report(){},
+      fetchImpl:async url=>html.has(String(url))?new Response(html.get(String(url))):new Response("unavailable",{status:404})});
+    for(const id of [gladsaxe,bagsvaerd]){
+      const actual=section(collected,id),expected=section(factsThenHours,id);
+      assert.deepEqual(actual.hours,expected.hours);
+      assert.deepEqual(actual.exceptions,expected.exceptions);
+      assert.deepEqual(actual.sources.hours,expected.sources.hours);
+    }
+    assert.deepEqual(venue(collected,gladsaxe).sections[1],venue(full,gladsaxe).sections[1]);
   }
 });
