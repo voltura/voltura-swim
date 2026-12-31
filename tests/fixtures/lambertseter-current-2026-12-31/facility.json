@@ -1,0 +1,202 @@
+{
+  "id": "no-lambertseter-bad",
+  "name": "Lambertseter bad",
+  "municipalityCode": "0301",
+  "municipality": "Oslo - Oslove",
+  "operator": "Lambertseter Svømmeklubb",
+  "directory": "https://www.lsvk.no/publikumsbading-2/",
+  "sections": [
+    {
+      "id": "no-lambertseter-bad",
+      "name": "Lambertseter bad",
+      "website": "https://www.lsvk.no/publikumsbading-2/",
+      "address": "Langbølgen 24, 1155 Oslo",
+      "location": [
+        59.870956,
+        10.8159546
+      ],
+      "environment": "indoor",
+      "hours": [
+        {
+          "kind": "swim",
+          "label": "Publikumsbading",
+          "facilityOnly": true,
+          "week": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              {
+                "start": 660,
+                "end": 1020
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 930
+              }
+            ]
+          ],
+          "validFrom": "2026-12-11",
+          "validTo": "2027-01-03",
+          "notes": [],
+          "source": {
+            "url": "https://www.lsvk.no/publikumsbading-2/",
+            "checkedAt": "2026-12-19T08:46:39.331Z"
+          }
+        }
+      ],
+      "holidays": [],
+      "exceptions": [
+        {
+          "kind": "swim",
+          "from": "2026-12-19",
+          "to": "2026-12-20",
+          "intervals": [
+            {
+              "start": 660,
+              "end": 900
+            }
+          ]
+        },
+        {
+          "kind": "swim",
+          "from": "2026-12-26",
+          "to": "2026-12-27",
+          "intervals": []
+        },
+        {
+          "kind": "swim",
+          "from": "2027-01-02",
+          "to": "2027-01-03",
+          "intervals": [
+            {
+              "start": 660,
+              "end": 900
+            }
+          ]
+        }
+      ],
+      "notices": [],
+      "pools": [
+        {
+          "name": "Hovedbasseng",
+          "length": 25,
+          "kind": "lap",
+          "lanes": 6,
+          "lanesSource": {
+            "url": "https://www.oslo.kommune.no/get-file/1122656/3c643686920a04b1d511fca5aaa16f191c43d95016505073a9a76535e78eedc4#page=144",
+            "checkedAt": "2026-12-07T22:48:28.115Z"
+          },
+          "temperatureApproximate": 28,
+          "temperatureSource": {
+            "url": "https://www.lsvk.no/publikumsbading-2/",
+            "checkedAt": "2026-12-12T12:02:45.574Z"
+          }
+        }
+      ],
+      "amenities": {
+        "sauna": {
+          "available": true,
+          "source": {
+            "url": "https://www.lsvk.no/publikumsbading-2/",
+            "checkedAt": "2026-12-11T21:40:39.794Z"
+          }
+        },
+        "hotTub": {
+          "available": null
+        },
+        "gym": {
+          "available": null
+        },
+        "classes": {
+          "available": true,
+          "source": {
+            "url": "https://www.lsvk.no/svommeopplaering3/kursbasseng/",
+            "checkedAt": "2026-12-12T13:41:24.069Z"
+          }
+        },
+        "accessible": {
+          "available": true,
+          "source": {
+            "url": "https://www.lsvk.no/publikumsbading-2/",
+            "checkedAt": "2026-12-11T21:40:39.794Z"
+          }
+        }
+      },
+      "schedules": [],
+      "booking": [],
+      "sources": {
+        "hours": {
+          "url": "https://www.lsvk.no/publikumsbading-2/",
+          "checkedAt": "2026-12-19T08:46:39.331Z"
+        },
+        "facts": {
+          "url": "https://www.lsvk.no/publikumsbading-2/",
+          "checkedAt": "2026-12-07T16:31:03.525Z"
+        },
+        "directory": {
+          "url": "https://svom.no/svommehall/lambertseter-bad",
+          "checkedAt": "2026-12-07T16:31:03.525Z"
+        },
+        "poolMeasurements": {
+          "url": "https://www.lsvk.no/publikumsbading-2/",
+          "checkedAt": "2026-12-12T12:02:45.574Z"
+        },
+        "visit": {
+          "url": "https://www.lsvk.no/publikumsbading-2/",
+          "checkedAt": "2026-12-12T12:02:45.574Z"
+        },
+        "contact": {
+          "url": "https://www.lsvk.no/publikumsbading-2/",
+          "checkedAt": "2026-12-30T04:22:06.069Z"
+        }
+      },
+      "visit": {
+        "notes": [
+          "Klubben selger billetter til publikumsbading i helgene.",
+          "Barn under 10 år og barn som ikke kan svømme må ha en voksen med i bassenget. Garderobene er åpne 15 minutter før og etter bassengtiden."
+        ],
+        "links": [
+          {
+            "title": "Se åpningstider og adgang",
+            "url": "https://www.lsvk.no/publikumsbading-2/"
+          }
+        ]
+      },
+      "photos": [
+        {
+          "url": "https://www.lsvk.no/wp-content/uploads/2022/12/20221214_185326812_iOS.jpg",
+          "source": "https://www.lsvk.no/julepremiefesten-2022/",
+          "publisher": "lsvk.no",
+          "caption": "Simbassäng",
+          "cover": true
+        }
+      ],
+      "admission": [
+        {
+          "url": "https://www.lsvk.no/publikumsbading-2/",
+          "checkedAt": "2026-12-31T02:15:13.706Z",
+          "title": "Priser og billetter",
+          "scope": "Publikumsbading i helgene",
+          "prices": [
+            "Voksen 155 kr · barn 3–16 år 45 kr · under 3 år gratis · student og honnør 115 kr"
+          ],
+          "terms": [
+            "OBOS-medlemmer får 50 % rabatt på egen billett ved fremvisning av kort eller innlogget app."
+          ]
+        }
+      ],
+      "contact": {
+        "source": "https://www.lsvk.no/publikumsbading-2/",
+        "phone": "22 74 94 00",
+        "phoneSource": "https://www.lsvk.no/publikumsbading-2/",
+        "email": "post@lsvk.no",
+        "emailSource": "https://www.lsvk.no/publikumsbading-2/"
+      }
+    }
+  ]
+}

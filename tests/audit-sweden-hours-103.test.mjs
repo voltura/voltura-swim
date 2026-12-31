@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { isCatalogue } from "../src/catalogue-schema.mjs";
 import * as sourceResponse from "../scripts/source-response.mjs";
 import { hotelSpaBrowserSource } from "../scripts/hotel-spa-browser-source.mjs";
 import { collectTrampoolinSessions, trampoolinFacilitiesUrl } from "../scripts/trampoolin-sessions.mjs";
@@ -2661,9 +2662,11 @@ test("KlosterSPA's newly published NYE sell-out and distinct 2027 summer/autumn 
       "<p>Från 24 september</p><p>Måndag 14.00 till 18.00 (ingen lunchservering)</p><p>Tisdag till torsdag 11.00 till 18.00</p>"+
       "<p>Fredag 11.00 till 22.00</p><p>Lördag 09.00 till 22.00</p><p>Söndag 10.00 till 17.00</p>")
     .replace("<p>Vill du hellre komma spontant","<p>Kommer ni som konferens eller med ett eget sällskap har vi öppet för er också efter ordinarie stängning. Konferensgäster har vanligtvis spat kl. 17.30 till 19.00, och det är alltid tiden i er bokning som gäller.</p><p>Har du bokat ett paket står din spatid i bekräftelsen. Vi rekommenderar alltid att du bokar din plats i förväg, eftersom tiden du önskar kan bli fullbokad. Vill du hellre komma spontant");
-  const section=parse(kloster,updated,{today:"2026-12-31"});
-  const nyt=on(section,"2026-12-31");assert.equal(nyt[0].ticketSalesClosed,true);
-  assert.deepEqual([nyt[1].start,nyt[1].end,nyt[1].restricted,nyt[1].publicBookable],[1140,1440,true,true]);
+  const facility=parseRegistered(venue(kloster),updated,updated,"2026-12-31","2026-12-31T04:20:00Z");
+  const section=facility.sections[0],nyt=on(section,"2026-12-31");
+  assert.deepEqual(nyt,[{start:1140,end:1440,restricted:true,publicBookable:true,
+    note:"Dagen är fullbokad. Midnattsspa: förboka och kontrollera lediga platser."}]);
+  assert.equal(isCatalogue({version:1,generatedAt:"2026-12-31T04:20:00Z",directories:[],facilities:[facility]}),true);
   assert.deepEqual(section.hours.map(g=>[g.validFrom,g.validTo]),[["2026-12-28","2026-12-31"],["2027-01-01","2027-05-31"],["2027-06-01","2027-08-29"],["2027-08-30","2027-09-23"],["2027-09-24","2027-12-31"]]);
   assert.deepEqual(spans(section,"2027-09-03",3),[[600,1140]]);
   assert.deepEqual(spans(section,"2027-09-24",4),[[660,1320]]);

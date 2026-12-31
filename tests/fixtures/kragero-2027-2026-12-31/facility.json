@@ -1,0 +1,238 @@
+{
+  "id": "no-kragero-resort-spa",
+  "name": "Kragerø Resort Spa",
+  "municipality": "Kragerø",
+  "municipalityCode": "4014",
+  "operator": "Kragerø Resort",
+  "directory": "https://www.krageroresort.no/en/spa-2/",
+  "sections": [
+    {
+      "id": "no-kragero-resort-spa",
+      "name": "Kragerø Resort Spa",
+      "website": "https://www.krageroresort.no/en/spa-2/",
+      "environment": "indoor",
+      "spaSource": "https://www.krageroresort.no/en/spa-2/",
+      "spaName": "Kragerø Resort Spa",
+      "hours": [
+        {
+          "kind": "swim",
+          "label": "Kragerø Resort Spa",
+          "facilityOnly": true,
+          "week": [
+            [
+              {
+                "start": 420,
+                "end": 900
+              },
+              {
+                "start": 900,
+                "end": 1260,
+                "restricted": true,
+                "note": "Barn har tilgang til kl. 15."
+              }
+            ],
+            [
+              {
+                "start": 420,
+                "end": 900
+              },
+              {
+                "start": 900,
+                "end": 1260,
+                "restricted": true,
+                "note": "Barn har tilgang til kl. 15."
+              }
+            ],
+            [
+              {
+                "start": 420,
+                "end": 900
+              },
+              {
+                "start": 900,
+                "end": 1260,
+                "restricted": true,
+                "note": "Barn har tilgang til kl. 15."
+              }
+            ],
+            [
+              {
+                "start": 420,
+                "end": 900
+              },
+              {
+                "start": 900,
+                "end": 1260,
+                "restricted": true,
+                "note": "Barn har tilgang til kl. 15."
+              }
+            ],
+            [
+              {
+                "start": 420,
+                "end": 900
+              },
+              {
+                "start": 900,
+                "end": 1260,
+                "restricted": true,
+                "note": "Barn har tilgang til kl. 15."
+              }
+            ],
+            [
+              {
+                "start": 420,
+                "end": 900
+              },
+              {
+                "start": 900,
+                "end": 1320,
+                "restricted": true,
+                "note": "18-årsgrense."
+              }
+            ],
+            [
+              {
+                "start": 420,
+                "end": 900
+              },
+              {
+                "start": 900,
+                "end": 1260,
+                "restricted": true,
+                "note": "Barn har tilgang til kl. 15."
+              }
+            ]
+          ],
+          "validFrom": "2026-12-12",
+          "validTo": "2027-01-31",
+          "notes": [
+            "Dagspa må forhåndsbookes. Drop-in kun ved ledig kapasitet og mot tillegg."
+          ],
+          "source": {
+            "url": "https://www.krageroresort.no/spa",
+            "checkedAt": "2026-12-30T11:46:22.682Z"
+          }
+        }
+      ],
+      "holidays": [],
+      "exceptions": [
+        {
+          "from": "2026-12-21",
+          "to": "2027-01-03",
+          "unconfirmed": true
+        }
+      ],
+      "notices": [],
+      "pools": [],
+      "amenities": {
+        "sauna": {
+          "available": true,
+          "source": {
+            "url": "https://www.krageroresort.no/spa",
+            "checkedAt": "2026-12-12T13:41:24.069Z"
+          }
+        },
+        "hotTub": {
+          "available": null
+        },
+        "gym": {
+          "available": true,
+          "source": {
+            "url": "https://www.krageroresort.no/spa",
+            "checkedAt": "2026-12-12T13:41:24.069Z"
+          }
+        },
+        "classes": {
+          "available": null
+        },
+        "cafe": {
+          "available": true,
+          "source": {
+            "url": "https://www.krageroresort.no/spa",
+            "checkedAt": "2026-12-12T13:41:24.069Z"
+          }
+        },
+        "relaxArea": {
+          "available": true,
+          "source": {
+            "url": "https://www.krageroresort.no/en/spa-2/",
+            "checkedAt": "2026-12-30T04:22:05.766Z"
+          }
+        }
+      },
+      "schedules": [],
+      "booking": [
+        {
+          "title": "Bestill adgang",
+          "url": "https://krageroresort.try.be/"
+        }
+      ],
+      "sources": {
+        "hours": {
+          "url": "https://www.krageroresort.no/spa",
+          "checkedAt": "2026-12-30T11:46:22.682Z"
+        },
+        "facts": {
+          "url": "https://www.krageroresort.no/en/spa-2/",
+          "checkedAt": "2026-12-07T16:28:21.617Z"
+        },
+        "visit": {
+          "url": "https://www.krageroresort.no/en/spa-2/",
+          "checkedAt": "2026-12-12T11:35:41.369Z"
+        },
+        "contact": {
+          "url": "https://www.krageroresort.no/en/spa-2/",
+          "checkedAt": "2026-12-30T04:22:05.766Z"
+        }
+      },
+      "visit": {
+        "notes": [
+          "Dagspa kan bestilles på forhånd. Drop-in er avhengig av kapasitet.",
+          "Forhåndsbestill dagspa. Drop-in er kun mulig ved ledig kapasitet og mot et tillegg. Barn har adgang fram til kl. 15. På lørdager er aldersgrensen 18 år fra kl. 15."
+        ],
+        "links": [
+          {
+            "title": "Se åpningstider og adgang",
+            "url": "https://www.krageroresort.no/en/spa-2/"
+          }
+        ]
+      },
+      "address": "Stabbestadveien 1, 3788 Stabbestad",
+      "location": [
+        58.84812075821773,
+        9.39962814317771
+      ],
+      "photos": [
+        {
+          "url": "https://www.krageroresort.no/wp-content/uploads/KrageroSpa-MortenBergene-68.jpg-scaled.jpg",
+          "source": "https://www.krageroresort.no/en/spa-2/",
+          "publisher": "Morten Bergene / Kragerø Resort",
+          "caption": "Spaavdelning",
+          "cover": true
+        }
+      ],
+      "admission": [
+        {
+          "url": "https://krageroresort.try.be/offerings/categories/692da37d50cc14ce5e09499a/dagspa#results",
+          "checkedAt": "2026-12-30T01:16:32.589Z",
+          "title": "Priser og billetter",
+          "scope": "Dagspa · 180 minutter",
+          "prices": [
+            "Fra 16 år 310 kr · 4–15 år 155 kr · 0–3 år 75 kr"
+          ],
+          "terms": [
+            "Forhåndsbestill. Ved ledig kapasitet koster drop-in 100 kr ekstra. Barn har adgang til kl. 15. På lørdager gjelder 18-årsgrense fra kl. 15."
+          ]
+        }
+      ],
+      "contact": {
+        "source": "https://www.krageroresort.no/en/spa-2/",
+        "phone": "35 97 11 00",
+        "phoneSource": "https://www.krageroresort.no/en/spa-2/",
+        "email": "booking@krageroresort.no",
+        "emailSource": "https://www.krageroresort.no/en/spa-2/"
+      }
+    }
+  ]
+}

@@ -96,8 +96,8 @@ function kloster($, venue, source, today) {
     // At the time of this operator edition only the separately booked
     // midnight spa remains. Never advertise the full daytime entry.
     addOverride(exceptions, december, "2026-12-31", [
-      { start: 600, end: 1140, restricted: true, ticketSalesClosed: true, note: "Dagen är fullbokad." },
-      { start: 1140, end: 1440, restricted: true, publicBookable: true, note: "Midnattsspa. Förboka och kontrollera lediga platser." },
+      { start: 1140, end: 1440, restricted: true, publicBookable: true,
+        note: "Dagen är fullbokad. Midnattsspa: förboka och kontrollera lediga platser." },
     ]);
   }
   addOverride(exceptions, spring, "2027-01-02", span(rows[7], "Lördag 2 januari har vi öppet ", "."));
