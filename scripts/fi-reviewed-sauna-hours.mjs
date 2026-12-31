@@ -35,6 +35,7 @@ export const saunaReviews = [
       url:"https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/tampereen-maauimala",
       proof:"4e0cb1d0ae7952b850ee818e08064249c4ab304e8aecf4efaf9876f165b9da5f",
       through:"2027-02-28",prior:"954ca485b11d732829491e38436d57010c968d61ca96a588d6a77ecfb4e8389b",
+      currentPrior:["177b2a0fc7f054144ffbaf82d3c929a27a466e88725707a1962d7da2fe4acef1"],
       note:"Kaupungin mukaan maauimalan kausi 2026 on päättynyt. Kauden 2027 avaamispäivää ei ole vielä vahvistettu. Uintikeskuksen sisäaltaiden aukiolo on erillinen."},
     {id:"fi-tapioland",name:"Tapioland",code:"208",url:"https://tapiontupa.fi/nae-ja-koe/tapioland/",
       proof:"db0a831770334cd637023e17a8d7c31f0d1237317926d3e25574d75df41092c6",
@@ -57,7 +58,9 @@ export const saunaReviews = [
     id:"fi-sannan-sauna-helsinki",name:"Sannan sauna",code:"091",environment:"indoor",
     url:"https://kaupunginosat.fi/vuosaari/sannan-sauna/",
     proof:"f6c9d8a0b9b8c2a69d2a17d75f805b9a88ac8aecf518db80632822d02e7ab9a6",
-    supplement:{url:"https://kaupunginosat.fi/vuosaari/talviuinti/",proof:"bf488eda9f8a4fa9635d30b3b456e2918a5f40111f07ca16cb296a3ec75fc13a"},
+    // Current winter supplement still has daily season-pass access 06–22
+    // and no new 2027 single-ticket date; do not extend the December shifts.
+    supplement:{url:"https://kaupunginosat.fi/vuosaari/talviuinti/",proof:"a2134ade53911fd62d28aca2ea3046038e94727522c99c9a8677f72c4f3afcd2"},
     prior:"99e5159bb26dab0779347585898ee750a39a50124bc17885aa046d76cee7211e",through:"2027-04-30",
     sessions:[
       {label:"Talviuinti kausilipulla",times:"6-22/seasonPass 6-22/seasonPass 6-22/seasonPass 6-22/seasonPass 6-22/seasonPass 6-22/seasonPass 6-22/seasonPass",

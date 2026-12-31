@@ -61,6 +61,10 @@ const porvoo={
   extraUrl:"https://www.porvoo.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/porvoon-uimahalli/uimahallin-poikkeavat-aukioloajat/",
   extraProof:"d1d835e671d3a703200a6d75e78f15a4e8a630074cd67d78e5be26e98e75bb1a",
   previous:"29eaae02342c7f0a0ce46e67156dadeaa997f88ec5a92737fd14d307196e1e43",
+  // The earlier reviewed holiday imports described the cashier cutoff as
+  // entry on 31.12 and 6.1. The source does not establish a prepaid gate.
+  previousEdition:"429c54b593242bde7a85d990a0837ca17475e25d082a1ff14315c5417d553e76",
+  currentPrevious:"0732c749d7a8f56f6bb00a9677194fd69d7ea46f25ecb06008b5647fe9b8081d",
   from,through:"2027-08-02",
   schedule(){
     const changes={"2026-12-31":"6:15-16","2027-01-01":"","2027-01-04":"","2027-01-06":"10:30-18",

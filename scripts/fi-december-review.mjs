@@ -1,3 +1,4 @@
+import { finnishPreviousProgramme } from "./finnish-year-end-hours.mjs";
 import { saunaReviews } from "./fi-reviewed-sauna-hours.mjs";
 import { applyFinnishVisitorFacts } from "./fi-visitor-facts.mjs";
 
@@ -117,6 +118,16 @@ export function applyDecemberReview(candidate, seed, checkedAt) {
         }
       }
       if (!holidays.has(s.id) || today > "2027-01-06") continue;
+      // Porvoo's exact current spring programme keeps the ticket-desk
+      // cutoff separate from unknown prepaid entry. The old seed's
+      // Christmas/epiphany desk windows must not become entry gates again.
+      if(s.id==="fi-porvoon-uimahalli"&&
+        s.sources.hours?.url==="https://www.porvoo.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/porvoon-uimahalli/"&&
+        s.sources.hoursSupplement?.url===s.sources.hours.url+"uimahallin-poikkeavat-aukioloajat/"&&
+        s.sources.hours.checkedAt===s.sources.hoursSupplement.checkedAt&&
+        Date.parse(s.sources.hours.checkedAt) > (Date.parse(row.sources.hours?.checkedAt)||0)&&
+        Date.parse(s.sources.hours.checkedAt)<=Date.parse(checkedAt)&&
+        finnishPreviousProgramme(s)==="894df0eaeb5e21b0d95431a909dcec2023d2a5a3844edd263544665e26789e9d")continue;
       // Never restore old entry-only holidays over newer public sessions.
       // In particular, Rantala publishes opening hours without a gate time.
       if (saunaReviews.some(r => r.id === s.id && r.url === s.sources.hours?.url &&

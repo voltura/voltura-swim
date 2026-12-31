@@ -1,5 +1,7 @@
 // Finnish facility pages reviewed on 30 December 2026. Each record keeps its own
 // proof timestamp. The catalogue refresh never dates these facts as new evidence.
+import {stGeorgeEventProof} from "./fi-st-george-events.mjs";
+
 export const finnishVisitorReviews = [
   { section: "fi-aanekosken-uimahalli-vesivelho", name: "Äänekosken uimahalli VesiVelho",
     code: "992", environment: "indoor", address: "Koulumäenkatu 2, 44100 ÄÄNEKOSKI",
@@ -2038,8 +2040,8 @@ export const finnishVisitorReviews = [
         checkedAt: "2026-12-30T08:02:30.758Z",
         // The visible header date changes daily; use the shared exact event
         // proof, including the live registration target. Keep original provenance.
-        digestCheckedAt: "2026-12-31T14:24:23.806Z",
-        digest: "ed1fc426eb94268d7828b9d7c37ff10e11d184f01d8c835746d9c09940b8cbea",
+        digestCheckedAt: "2026-12-31T15:58:50.000Z",
+        digest: stGeorgeEventProof,
         priorAdmission: {
           url: "https://www.stgeorgehelsinki.com/care/spa-and-gym",
           checkedAt: "2026-12-12T22:57:00.000Z",

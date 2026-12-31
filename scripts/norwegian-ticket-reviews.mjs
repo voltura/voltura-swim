@@ -1,5 +1,7 @@
+import {rjukanPriceReview} from "./norwegian-rjukan-price.mjs";
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const norwegianTicketReviews = [
+  rjukanPriceReview,
   {sectionId:"no-kjole-haet",destination:["Kjøle Hæt","Helland badstuforening","1535","Kjøle Hæt","Hagneset, 6390 Vestnes","indoor",true],
     url:"https://hellandbadstue.no/",checkedAt:"2026-12-31T15:37:28.420Z",digest:"7f84387cdce033a82e9c8e791d5506b63d85e90fc630502000e35e629c78aecf",
     proofs:["Booking :ordinær pris kr 200 , medlemmer kr 150,-","10 klipp kr 1300,- for medlemmer",'Velg "privat" booking kr 900,- for å booke hele badstua , inntil 10 personer'],

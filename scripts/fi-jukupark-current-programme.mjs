@@ -1,10 +1,11 @@
-import {saunaHours} from "./fi-sauna-hours.mjs";
+import {saunaHours,saunaDocument} from "./fi-sauna-hours.mjs";
 const url="https://jukupark.fi/",park=url+"turku/";
 const review={
   id:"fi-turun-jukupark",name:"Turun JukuPark",code:"853",environment:"outdoor",url,
   proof:"39e481bb7fd4f6013df955e9c4746fdd05377bb447d051d7430bcea394f3dd58",
   supplement:{url:park,proof:"ba975558347f49346f0c62fb81812bca7ae2091a4b9113fb32f459856357d39a"},
-  prior:"0309455401d3e7787da62d078d773e82dae3397f5aa7ff9a0c87fc5cec203105",through:"2027-08-10",
+  prior:"0309455401d3e7787da62d078d773e82dae3397f5aa7ff9a0c87fc5cec203105",
+  additionalPrior:["e583bcef2674657c913b0fcb175d99db969c22c6a99e2e4823a43cd6726373ae"],through:"2027-08-10",
   sessions:[
     {label:"Vesipuisto – kesäkauden ulkopuolella",times:"- - - - - - -",end:"2027-06-09",
       notes:["Julkaistu Turun JukuParkin vesipuistokausi alkaa 10.6.2027. Kalajoen vesipuisto ja seikkailugolf ovat eri kohteita."]},
@@ -17,7 +18,16 @@ const review={
   ],
 };
 export function jukuparkCurrentPool(proofs={}){
-  const base=saunaHours({...review,proof:proofs.main??review.proof,supplement:{...review.supplement,proof:proofs.park??review.supplement.proof}});
+  const edition=proof=>saunaHours({...review,proof:proofs.main??review.proof,supplement:{...review.supplement,proof}});
+  const base=edition(proofs.park??review.supplement.proof);
+  const alternate="a0572eb778b0b714670cf92bbb886da231b4ef4ee0f6ba6db998a8bac4c0fb14";
   return {...base,reviewedFrom:"2026-12-31",
+    parse(html,source,id,extra){
+      // This park page alternates between two reviewed visible editions.
+      // Both still publish exactly the same Turku-specific 2027 season.
+      if(proofs.park===undefined&&extra&&saunaDocument(extra).digest===alternate)
+        return edition(alternate).parse(html,source,id,extra);
+      return base.parse(html,source,id,extra);
+    },
     matches(f,s){return base.matches(f,s)&&f.operator===""&&s.address==="Kurrapolku 1, 20320"&&s.sources?.facts?.url==="https://api.lipas.fi/v1/sports-places/509908";}};
 }

@@ -1,0 +1,42 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import {nordicTicketReviews,recordNordicTicket} from "../scripts/nordic-reviewed-tickets.mjs";
+import {nordicReviewedArticles} from "../scripts/nordic-reviewed-articles.mjs";
+import {swimOrganiserReviews} from "../scripts/swim-organisers-reviewed.mjs";
+import {swimOrganiserCollector} from "../scripts/swim-organisers.mjs";
+import {documentedAmenity} from "../src/model.ts";
+import {isCatalogue} from "../src/catalogue-schema.mjs";
+
+const sourceData=JSON.parse(await readFile(new URL("../public/pilots/dk/catalog.v1.json",import.meta.url)));
+const at="2026-12-31T15:59:00Z";
+const take=id=>{const d=structuredClone(sourceData),f=d.facilities.find(f=>f.id===id);return {d,f,s:f.sections[0]};};
+const noRequest=async()=>assert.fail("Unexpected download");
+test("Snejbjerg current public price page fills exactly four options and mentions its effective date",()=>{
+ const id="dk-snejbjerg-svoemmehal",rule=nordicTicketReviews.get(id)[0];
+ const {d,f,s}=take(id);
+ assert.ok(nordicReviewedArticles("dk",f,at,true).some(p=>p.rules.includes(rule)));
+ const live=take(id);live.s.address="Skolesvinget 1, 7400 Herning";
+ assert.ok(nordicReviewedArticles("dk",live.f,at,true).some(p=>p.rules.includes(rule)));
+ live.s.address="Skolesvinget 2, 7400 Herning";
+ assert.ok(!nordicReviewedArticles("dk",live.f,at,true).some(p=>p.rules.includes(rule)));
+ const source={url:rule.url,checkedAt:at};
+ assert.ok(recordNordicTicket(s,rule,source));
+ assert.deepEqual(s.admission[0].prices,["Voksen 25 kr.","Barn eller pensionist 15 kr.","10 besøg voksen 200 kr.","10 besøg barn eller pensionist 120 kr."]);
+ assert.match(s.admission[0].terms[0],/1. april 2018/);
+ assert.equal(recordNordicTicket(s,rule,{...source,url:"https://other.invalid/"},true),false);
+ assert.ok(isCatalogue(d));
+});
+test("Spjald season programme sets classes only, retains conditions and expires at conservative review boundary",async()=>{
+ const id="dk-spjald-fritidscenter",rule=swimOrganiserReviews.find(r=>r.sectionId===id && r.key==="classes");
+ const {d,f,s}=take(id);const api=swimOrganiserCollector([rule]);
+ const candidate={market:"dk",facilities:[f]}, reviewedSeed=structuredClone(candidate);
+ const args={candidate,reviewedSeed,checkedAt:at,sharedDownload:noRequest,report:assert.fail,canStartSource:()=>false};
+ assert.deepEqual(api.swimOrganiserPages(f,s,"2026-12-31"),[{url:rule.url,keys:["classes"],validTo:"2027-01-31"}]);
+ assert.deepEqual(api.swimOrganiserPages(f,{...s,address:"Different venue"},"2026-12-31"),[]);
+ assert.equal(await api.refreshNordicSwimOrganisers(args),true);
+ assert.equal(documentedAmenity(s,"classes","2027-01-31").available,true);
+ assert.equal(documentedAmenity(s,"classes","2027-02-01").available,null);
+ assert.notEqual(s.amenities.babysim?.available,true);
+ assert.ok(isCatalogue(d));
+});

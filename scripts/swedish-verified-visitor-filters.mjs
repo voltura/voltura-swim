@@ -16,6 +16,33 @@ const varvetClosure = {
   unavailableAmenities: ["cafe"],
 };
 const kungalvOasen = "https://www.kungalv.se/kultur--fritid/idrottsanlaggningar/oasen-sim-och-ishall/";
+const firstCampExtras = {
+  arcusbadet: [
+    { key: "sauna", url: "https://firstcamp.se/destinationer/arcus-lulea/aktiviteter",
+      region: "body", title: "Aktiviteter året runt på Arcus", pageTitle: "Aktiviteter för hela familjen på campingen i Luleå",
+      rowSelector: "li:has(h3:contains('Bastu')) p,li:has(h3:contains('Relaxavdelning')) p",
+      proof: [/^Bastun bokas i 2-timmarspass mellan kl[.] 10[.]00–22[.]00[.] Bokning sker i receptionen/u,
+        /^Relaxavdelningen bokas tillsammans med bastun i privata 2-timmarspass via receptionen[.]/u],
+      note: "Campingens bastu och relax bokas tillsammans i privata tvåtimmarspass via receptionen; de har separat tillträde från Arcusbadet. Kontrollera villkoren för daggäster.",
+      linkTitle: "First Camp Arcus separata bastu och relax" },
+    { key: "hotTub", url: "https://firstcamp.se/aktiviteter/relax",
+      region: "div:has(> h3:contains('Relaxavdelning i Luleå')):has(> h4:contains('First Camp Arcus - Luleå'))",
+      title: "First Camp Arcus - Luleå", identitySelector: "h4", pageTitle: "Campingar med relaxavdelning för extra avkoppling",
+      rowSelector: "p,li", booking: "https://firstcamp.se/destinationer/arcus-lulea",
+      proof: [/^Unna dig en stunds avkoppling med utsikt över havet[.] På Arcus finns en härlig relaxavdelning med bastu, bubbelpool och relaxytor – perfekt när du vill värma dig, varva ner och njuta lite extra under vistelsen[.]$/u,
+        /^Bastu och bubbelpool$/u],
+      note: "First Camp anger bubbelpool i campingens separat bokningsbara relaxavdelning, inte i Arcusbadets utomhuspooler.",
+      linkTitle: "Bubbelpool i First Camp Arcus relax" },
+  ],
+  "raa-vallar": [
+    { key: "gym", url: "https://en.firstcamp.se/destinations/raa-vallar-helsingborg/activities",
+      region: "body", title: "Great swimming and beautiful views",
+      rowSelector: "li:has(h3:contains('Outdoor gym')) p",
+      proof: [/^If you want to stay active during your camping holiday, there are plenty of possibilities to do so in the area, including our outdoor gym[!]$/u],
+      note: "First Camp Råå Vallar har ett utegym på området. Kontrollera tillträde för daggäster; utegymmet har inga verifierade öppettider här.",
+      linkTitle: "First Camp Råå Vallars utegym" },
+  ],
+};
 // These seven public pool areas are operated by First Camp. Their companion
 // policy covers day visitors as well as people staying on the campsite.
 const firstCampPools = [
@@ -35,7 +62,7 @@ const firstCampPools = [
     /Detta gäller både för boende och icke-boende gäster\.\s*Vid behov kan ledsagarintyg visas upp vid entrén\./u],
   note: "Ledsagare och personliga assistenter går in gratis i poolområdet tillsammans med den som behöver ledsagning. Det gäller även dagsgäster. Ledsagarintyg kan visas vid entrén vid behov.",
   linkTitle: "First Camps villkor för ledsagare",
-}]]);
+}, ...(firstCampExtras[id] ?? []).map(rule => ({ ...rule, destination }))]]);
 const vocoSpa = {
   url: "https://stockholmkistahotel.com/spas", canonicalOptional: true, region: "body",
   pageTitle: "Spa, Pool & Sauna in Kista, Stockholm | voco Stockholm - Kista", title: "SPA & Gym",

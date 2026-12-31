@@ -6,6 +6,7 @@ const moa = "https://alesund.kommune.no/kultur-idrett-og-fritid/idrett-friluftsl
 const tonsberg = "https://www.tonsberg.kommune.no/tjenester/kultur-idrett-og-fritid/svommehall/tonsberg-svommehall/";
 const tomrefjord = "https://www.vestnes.kommune.no/tenester/kultur-idrett-og-fritid/idrett/idretts-og-narmiljoanlegg/";
 const karasjok = "https://www.karasjok.kommune.no/tjenester/sprak-kultur-idrett-og-fritid/idrett/";
+const royken = "https://www.roykenbadet.no/info-om-bad-/-faq";
 const jessheim = "https://www.jessheimbadet.no/faq/";
 const hvidovre = "https://friluftsbadet.hvidovre.dk/friluftsbadet";
 const avedoere = "https://aic.hvidovre.dk/svoemmehallen";
@@ -28,6 +29,7 @@ const names = new Map([
   [tomrefjord, ["Idrettshallar"]],
   [karasjok, ["Svømmehallen"]],
   [jessheim, ["Kan jeg låne rullestol?", "Hvordan garderober har dere?"]],
+  [royken, ["Spørsmål: Kan ledsagere som er avhengig av rullestol etc. benytte egne tilpassede hjelpemidler i svømmehallen?"]],
   [hvidovre, ["Bassiner", "Vandtempertatur", "Tilgængelighed"]],
   [avedoere, ["Billetpriser", "Bassiner, saunaer, spa, dampkabine mm", "Ordensregler i svømmehallen"]],
 ]);
@@ -37,6 +39,24 @@ export function hasReviewedPanels(url) {
 }
 
 function controlledPanel($, url, title) {
+  if(url===royken) {
+    // The operator's Duda accordion uses paired public control and sibling
+    // IDs. Only the exact accessibility answer is opened for this review.
+    const control=$('div[role="button"][tabindex="0"] > h3.accordion-title').filter((_,node)=>$(node).text().trim()===title).parent();
+    const id=control.attr("id")?.match(/^c-([a-f0-9]+)$/u)?.[1];
+    const wrapper=control.next("div.accordion-item.smart-child-wrapper");
+    const answer=wrapper.children("div.flex-element.group");
+    const hidden='[hidden],[inert],[disabled],[aria-hidden=true i],[aria-disabled=true i],template';
+    const count=id=> $("[id]").filter((_,node)=>$(node).attr("id")===id).length;
+    const invisible=node=>/display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse)|opacity\s*:\s*0(?:\.0+)?(?:;|$)/iu.test(node.attr("style")??"");
+    if(control.length!==1||!id||count("c-"+id)!==1||count("i-"+id)!==1||count("w-"+id)!==1||count(id)!==1||
+       control.children("h3").attr("id")!=="i-"+id||wrapper.length!==1||wrapper.attr("id")!=="w-"+id||
+       answer.length!==1||answer.attr("id")!==id||answer.attr("aria-hidden")!=="true"||control.closest(hidden).length||
+       wrapper.closest(hidden).length||answer.is("[hidden],[inert],template")||
+       [control,...control.parents().toArray().map(node=>$(node)),wrapper,answer].some(invisible)||!answer.text().trim())
+      throw new Error("Missing or changed Røykenbadet accessibility panel");
+    return answer;
+  }
   if(url===kildeskov) {
     // Gentofte's visible accordion buttons open named sibling regions. Only
     // these six price tables, not arbitrary hidden text, may be fingerprinted.

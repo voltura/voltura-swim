@@ -26,7 +26,9 @@ export function stGeorgeEventFingerprint(html,url=stGeorgeEventUrl){
   const doc=reviewedArticleFingerprint($.html(),url);
   return {...doc,digest:createHash("sha256").update(JSON.stringify([doc.digest,href])).digest("hex")};
 }
-export const stGeorgeEventProof="ed1fc426eb94268d7828b9d7c37ff10e11d184f01d8c835746d9c09940b8cbea";
+// Re-reviewed 31 Dec 2026: same four public event dates, 21:15–22:45,
+// age 18, pool and sauna access, and direct Moonlight Swim registration.
+export const stGeorgeEventProof="98b5f9573db0e2e8346fd6785a415a73f044f30d3e855c4eeb430d6e2f35ef22";
 const dates=["2027-01-15","2027-02-19","2027-03-19","2027-04-16"];
 const id="fi-st-george-care";
 // Four exact public events. General treatment bookings and hotel access

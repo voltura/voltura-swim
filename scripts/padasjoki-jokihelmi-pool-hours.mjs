@@ -26,7 +26,7 @@ const cssRevision="7814bbf366ee8793a111355d28861025123450d0d0d30d1c705ec8112e0bd
 // Re-reviewed 2026-12-31: the visible holiday dates, ordinary expandable
 // hours, prices and panel dependencies remain unchanged. Bind the new
 // complete projection; retain the exact CSS and accordion checks.
-const reviewedProjection="76faeda545b8e330fff393499e1238651de3f5a38ff88a937d7a44a61b187822";
+const reviewedProjection="b9700ad53aec867ae7b8e9a6c45480e221bc9624f7909a2520f27a327268a438";
 const closedUi = tag=>tag.is("script,style,noscript,template,iframe,[hidden],[inert],[aria-hidden=true i],.hidden,.d-none")||
   /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\s*(?:!important)?\s*(?:;|$)/iu.test(tag.attr("style")??"");
 export function jokihelmiProjection(html) {

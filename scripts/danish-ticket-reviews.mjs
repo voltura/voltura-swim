@@ -1,6 +1,18 @@
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const danishTicketReviews = [
   {
+    sectionId:"dk-snejbjerg-svoemmehal",website:"https://www.snejbjergsvoemmehal.dk/",
+    url:"https://www.snejbjergsvoemmehal.dk/priser/",checkedAt:"2026-12-31T15:56:36.796Z",
+    destination:["Snejbjerg Svømmehal","","657","Snejbjerg Svømmehal","Skolesvinget 1, 7400 Herning","indoor",false],
+    digest:"ea12b590fafe026f4726846507cecbd83ac437ce1a285e49df0cf84cad368f7c",
+    proofs:["Bemærk priserne er gældende pr. 01-04-2018 Barn/pensionist, enkelt: 15 kr. Barn/pensionist 10-besøg: 120 kr. Voksen, enkelt: 25 kr. Voksen, 10-besøg: 200 kr.",
+      "Betal med MobilePay / kontant Du betaler din billet hos billetsælgeren, inden svømmeturen."],
+    offer:{title:"Entré",scope:"Operatørens aktuelt viste priser for offentlig svømning",
+      prices:["Voksen 25 kr.","Barn eller pensionist 15 kr.","10 besøg voksen 200 kr.","10 besøg barn eller pensionist 120 kr."],
+      terms:["Betal før svømningen hos billetsælgeren med MobilePay eller kontanter. Operatørens aktuelle prisside angiver ikrafttræden 1. april 2018; kontrollér eventuelle ændringer for 2027."]},
+  },
+
+  {
     sectionId:"dk-valhal-havbad",website:"https://vandogidraetsby.vallensbaek.dk/valhal/faciliteter",
     url:"https://www.vallensbaek.dk/nyheder/2023/jun/livreddere-paa-valhal-havnebad",checkedAt:"2026-12-31T15:37:19.506Z",
     destination:["Valhal havbad","Vallensbæk Kommune","187","Valhal havbad","Vallensbæk Strandpark, 2665 Vallensbæk Strand","outdoor",false],

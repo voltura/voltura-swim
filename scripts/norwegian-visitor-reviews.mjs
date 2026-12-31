@@ -2159,4 +2159,47 @@ export const norwegianVisitorReviews = [
       cafe: "er restaurantene åpne for alle og perfekt for gruppesamlinger",
     },
   },
+  // The actual project engineer identifies the therapy pool's handicap
+  // lift. The 2026 Asker Open organiser corroborates access for Para athletes.
+  // This is a documented partial feature, not a guarantee of working lifts.
+  {
+    sectionId:"no-holmen-svommehall",
+    destination:["Holmen svømmehall","Asker kommune","3203","Holmen svømmehall","Devikveien 6, 1394 Nesbru","indoor",false],
+    website:"https://www.asker.kommune.no/kultur-idrett-og-fritid/idrett/svommehaller/holmen-svommehall/",
+    url:"https://verkis.gl/projekter/bygninger/holmen-svoemmehal/",
+    checkedAt:"2026-12-31T15:57:14.729Z",digest:"11f9b6ace93ce143d6cec9f960997ba0676452ea6f7abb9fe3234cd0aafead94",
+    amenities:{accessible:"terapibassin (12,5×12,5m) med hæve/sænkebund og handicap-elevator"},
+    visitLinkTitle:"Tilrettelagt varmtvannsbasseng – prosjektbeskrivelse",visitProof:"terapibassin (12,5×12,5m) med hæve/sænkebund og handicap-elevator",
+    supplementalVisit:{prior:{url:"https://www.asker.kommune.no/kultur-idrett-og-fritid/idrett/svommehaller/holmen-svommehall/fakta-om-holmen-svommehall/",checkedAt:"2026-12-12T09:53:08.421Z"},
+      proof:"terapibassin (12,5×12,5m) med hæve/sænkebund og handicap-elevator",note:"Prosjekterende ingeniør dokumenterer bassengheis i varmtvannsbassenget. Kontakt hallen før besøk for å avtale hjelp og bekrefte hvilke hjelpemidler som er tilgjengelige."},
+  },
+  // Røyken's exact public FAQ names partial available aids but bars personal
+  // aids in the wet area. Their type and the route into the water are unknown.
+  {
+    sectionId:"no-roykenbadet",
+    destination:["Røykenbadet","Røykenbadet","3203","Røykenbadet","Bassengveien 1, 3440 Røyken","indoor",false],
+    website:"https://www.roykenbadet.no/",
+    url:"https://www.roykenbadet.no/info-om-bad-/-faq",
+    checkedAt:"2026-12-31T15:56:43.006Z",digest:"281a6207155e870e6d24c7d045c3d1fead6237b25d044fcf1999abbd18860240",
+    visitLinkTitle:"Praktisk informasjon – hjelpemidler",visitProof:"Svømmehallen har imidlertid noen hjelpemidler tilgjengelig.",
+    supplementalVisit:{prior:{url:"https://www.roykenbadet.no/info-om-bad-/-faq",checkedAt:"2026-12-12T09:56:32.749Z"},
+      proof:"Egne hjelpemidler for funksjonshemmede kan ikke benyttes i svømmehallen av hygieniske årsaker. Svømmehallen har imidlertid noen hjelpemidler tilgjengelig.",
+      note:"Egne hjelpemidler kan ikke tas med i svømmehallen av hygieniske hensyn. Hallen har enkelte hjelpemidler, men oppgir ikke type eller adkomst til vannet. Avklar behov med Røykenbadet før besøket."},
+  },
+  // School-issued Asker cards are conditional access, not an ordinary free
+  // admission price. Keep independent access rules and admission unchanged.
+  ...[
+    ["no-holmen-svommehall",["Holmen svømmehall","Asker kommune","3203","Holmen svømmehall","Devikveien 6, 1394 Nesbru","indoor",false],"https://www.asker.kommune.no/kultur-idrett-og-fritid/idrett/svommehaller/holmen-svommehall/",{url:"https://www.asker.kommune.no/kultur-idrett-og-fritid/idrett/svommehaller/holmen-svommehall/fakta-om-holmen-svommehall/",checkedAt:"2026-12-12T09:53:08.421Z"}],
+    ["no-risenga-svommehall",["Risenga Svømmehall","Asker kommune","3203","Risenga Svømmehall","Brages vei 8, 1387 Asker","indoor",false],"https://www.asker.kommune.no/kultur-idrett-og-fritid/idrett/svommehaller/risenga-svommehall/",undefined],
+    ["no-roykenbadet",["Røykenbadet","Røykenbadet","3203","Røykenbadet","Bassengveien 1, 3440 Røyken","indoor",false],"https://www.roykenbadet.no/",{url:"https://www.roykenbadet.no/info-om-bad-/-faq",checkedAt:"2026-12-12T09:56:32.749Z"}],
+  ].map(([sectionId,destination,website,prior])=>({
+    sectionId,destination,website,
+    url:"https://www.asker.kommune.no/kultur-idrett-og-fritid/idrett/svommekort/",
+    checkedAt:"2026-12-31T15:57:15.806Z",digest:"fded01d83f9c0ca15239aa3517995d8c890eb9542158abc543941a368f1e9980",
+    visitLinkTitle:"Svømmekort for 2. og 10. trinn – Asker kommune",
+    visitProof:"Alle 2. og 10. trinns elever som går på skole og/eller bor i Asker kommune får gratis inngang på Røykenbadet, Risenga svømmehall og Holmen Svømmehall.",
+    supplementalVisit:{prior,proof:"Svømmekortet gjelder fra første til siste skoledag (og kan selvsagt benyttes i høst-, jul-, vinter- og påskeferie).",
+      note:"Elever på 2. og 10. trinn som bor eller går på skole i Asker får gratis inngang med gyldig svømmekort i skoleåret. Én svømmedyktig voksen 18+ kan følge en elev på 2. trinn gratis og skal være med i vannet. Kortet dekker ikke vanndisco eller bursdagsarrangement på Risenga og Røykenbadet. Glemt kort: vanlig billettpris."},
+  })),
+
 ];

@@ -93,3 +93,24 @@ test("Porvoo publishes exact spring holidays and summer closure, not unverified 
   assert.equal(r.ownsPrevious(s,r.parse(html,source,id,extra),now),true);
   assert.equal(isCatalogue({version:1,generatedAt:now,directories:[],facilities:[f]}),true);
 });
+test("Porvoo exact legacy gate rows are superseded and cannot return from December seed",async()=>{
+  const {finnishPreviousProgramme}=await import("../scripts/finnish-year-end-hours.mjs");
+  const {applyDecemberReview}=await import("../scripts/fi-december-review.mjs");
+  const id="fi-porvoon-uimahalli",f=structuredClone(fixture.facilities.find(f=>f.id===id)),s=f.sections[0];
+  const extra=html.replace("Deterministic parser","Municipal holiday parser");
+  const r=municipalSpring2027Route({id},now,{[id]:winterDocument(html).digest,extra:winterDocument(extra).digest}),source={url:r.url,checkedAt:now};
+  const result=r.parse(html,source,id,extra);
+  const known=[{from:"2026-12-31",to:"2026-12-31",kind:"entry",intervals:[{start:375,end:900}]},{from:"2027-01-06",to:"2027-01-06",kind:"entry",intervals:[{start:630,end:1020}]}];
+  const legacy={...result,exceptions:[...result.exceptions.filter(e=>!(e.kind==="entry"&&known.some(k=>k.from===e.from))),...known]};
+  Object.assign(s,legacy,{sources:{...s.sources,hours:source,hoursSupplement:result.hoursSupplement}});
+  assert.equal(finnishPreviousProgramme(s),"0732c749d7a8f56f6bb00a9677194fd69d7ea46f25ecb06008b5647fe9b8081d");
+  assert.equal(r.ownsPrevious(s,result,new Date(now)),true);
+  const bad=structuredClone(s);
+  bad.exceptions.at(-1).intervals[0].end=1019;
+  assert.equal(r.ownsPrevious(bad,result,new Date(now)),false);
+  Object.assign(s,result,{sources:{...s.sources,hours:source,hoursSupplement:result.hoursSupplement}});
+  const candidate={...fixture,facilities:[f]};
+  applyDecemberReview(candidate,fixture,now);
+  assert.equal(get(s,"2026-12-31","entry").unconfirmed,true);
+  assert.equal(get(s,"2027-01-06","entry").unconfirmed,true);
+});

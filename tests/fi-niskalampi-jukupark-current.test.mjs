@@ -41,3 +41,16 @@ test("Turku JukuPark 2027 season and Juhannus closure are not Kalajoki or golf",
   assert.deepEqual(p.hours[4].week,Array(7).fill(null));
   assert.throws(()=>r.parse(main,{url:r.url,checkedAt:now},r.id,doc("Weather closure")));
 });
+test("Tampere outdoor seasonal closure retires only exact legacy redundant holiday rows",async()=>{
+  const {saunaHours,saunaDocument,saunaTimetableKey}=await import("../scripts/fi-sauna-hours.mjs");
+  const {saunaReviews}=await import("../scripts/fi-reviewed-sauna-hours.mjs");
+  const spec=saunaReviews.find(r=>r.id==="fi-tampereen-maauimala");
+  const doc="<title>Outdoor pool</title><article>Season ended</article>";
+  const r=saunaHours({...spec,proof:saunaDocument(doc).digest}),source={url:r.url,checkedAt:"2026-12-31T12:15:00Z"};
+  const result=r.parse(doc,source,r.id),old={...result,sources:{hours:source},exceptions:["2026-12-31","2027-01-01","2027-01-06"].flatMap(from=>["entry","swim"].map(kind=>({from,to:from,kind,intervals:[]})))};
+  assert.equal(saunaTimetableKey(old),spec.currentPrior[0]);
+  assert.equal(r.ownsPrevious(old,result,new Date(source.checkedAt)),true);
+  assert.ok(result.hours.every(h=>h.week.every(v=>Array.isArray(v)&&v.length===0)));
+  old.exceptions.pop();
+  assert.equal(r.ownsPrevious(old,result,new Date(source.checkedAt)),false);
+});

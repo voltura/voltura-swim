@@ -39,3 +39,18 @@ test("Unrelated Finnish visitor pages retain normal page fingerprints", () => {
   applyFinnishVisitorPage(p,s,article,next);
   assert.throws(() => applyFinnishVisitorPage(p,s,article.replace("31 December, 2026", "1 January, 2027"),next));
 });
+
+test("St George current live event prices renew only that event even alongside membership",{
+  skip:process.env.VOLTURA_LIVE_FI_ST_GEORGE_EVENT_PRICE!=="1",
+},async()=>{
+  const {fetchNordicSource}=await import("../scripts/nordic-source-resilience.mjs");
+  const html=await fetchNordicSource(stGeorgeEventUrl,{retries:0}),v=section(),now=new Date().toISOString();
+  const membership={url:"https://www.stgeorgehelsinki.com/care/membership",checkedAt:"2026-12-31T15:56:00Z",title:"Membership",prices:["3 months 580 €"],terms:[]};
+  v.admission.push(structuredClone(membership));
+  const other=structuredClone(v.admission.slice(1));
+  assert.equal(stGeorgeEventFingerprint(html).digest,source.digest);
+  applyFinnishVisitorPage({sectionId:review.section,review,entry:source,url:source.url},v,html,now);
+  assert.equal(v.admission[0].checkedAt,now);
+  assert.deepEqual(v.admission[0].prices,source.admission.prices);
+  assert.deepEqual(v.admission.slice(1),other);
+});

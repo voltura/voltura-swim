@@ -2,6 +2,17 @@
 // A validTo limit keeps a term-specific offering from becoming a standing amenity.
 export const swimOrganiserReviews = [
   {
+    market:"dk",facilityId:"dk-spjald-fritidscenter",sectionId:"dk-spjald-fritidscenter",key:"classes",
+    destination:["Spjald Fritidscenter","","760","Spjald Fritidscenter","Halvejen 4, 6971 Spjald","indoor",false],
+    website:"https://spjaldcenter.dk/faciliteter/svoemmehal-2/",
+    url:"https://www.spjaldfritid.dk/nyheder/holdstarter-2026-2027",
+    checkedAt:"2026-12-31T15:56:37.143Z",validTo:"2027-01-31",
+    digest:"66a2b4ef6d46e1a8270f472e5fc31562374eb7f91e738251931b9edf54cf9706",
+    proof:"Svømning - opstart uge 39 Begynder, 0.-1. kl. - SFO-HOLD Mandag kl. 16.00-16.45 Spjald Fritidscenter Plask og leg, 3-6 år Onsdag kl. 16.30-17.15 Spjald Fritidscenter",
+    guidance:"Spjald Fritid tilbyder i 2026/27 svømmehold for børn og vandaerobic (torsdag) i Spjald Fritidscenter. SFO-hold har særskilt tilmelding; børn uden SFO kan også tilmelde sig til almindelig kontingentpris. Ingen træning i skoleferier. Tjek ledige pladser hos arrangøren.",
+  },
+
+  {
     market:"dk",facilityId:"dk-vesterbro",sectionId:"dk-vesterbro",key:"classes",
     destination:["Vesterbro Svømmehal","Københavns Kommune","101","Vesterbro Svømmehal","Angelgade 4, 1765 København V","indoor",false],
     website:"https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/vesterbro",
