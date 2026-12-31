@@ -4,6 +4,19 @@ import { danishFederationPoolReviews } from "./danish-federation-pool-reviews.mj
 export const danishPoolReviews = [
   ...danishFederationPoolReviews,
   {
+    sectionId: "dk-tropeland-ved-sandersvig-camping",
+    website: "https://sandersvig.dk/camping-med-badeland/",
+    destination: ["Tropeland ved Sandersvig Camping","Sandersvig Camping","510","Tropeland ved Sandersvig Camping","Espagervej 15, 6100 Haderslev","indoor",false],
+    url: "https://sandersvig.dk/camping-med-badeland/",
+    checkedAt: "2026-12-31T02:19:00.000Z",
+    digest: "5ea6b0efa9881549c712bc68eb47bf8ce7ae538a58322bb4ab9f3ffa77db3e33",
+    inventory: [],
+    pools: [
+      { name: "Stort bassin", kind: "leisure", add: true, depth: [0,1.5], proof: "Dybden i det store bassin går fra 0 til 1,5 meter." },
+      { name: "Boblebad", kind: "leisure", add: true, proof: "nyde varmen og boblerne i det store boblebad" },
+    ],
+  },
+  {
     sectionId: "dk-frederiksvaerk-svoemmehal",
     website: "https://halsnaes.dk/fritid/idraetshaller/svoemmehal",
     destination: ["Frederiksværk Svømmehal","","260","Frederiksværk Svømmehal","Sportsvej 5C, 3300 Frederiksværk","indoor",false],

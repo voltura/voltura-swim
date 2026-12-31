@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { nordicReviewedArticles, applyNordicReviewedArticle } from "../scripts/nordic-reviewed-articles.mjs";
+import { applyNordicPoolReview } from "../scripts/nordic-reviewed-pools.mjs";
 import { danishFederationPoolReviews } from "../scripts/danish-federation-pool-reviews.mjs";
 import { applyNordicVisitorReview } from "../scripts/nordic-reviewed-visitor-facts.mjs";
 const time="2026-12-31T01:05:00Z";
@@ -123,7 +124,7 @@ test("Nibe federation popup proves 25 metres and six physical lanes, not timed a
 
 test("seven additional federation records provide physical lane counts, separate from venue hours",()=>{
   const t="2026-12-31T02:16:00Z";
-  for(const rule of danishFederationPoolReviews.filter(r=>r.sectionId!=="dk-nibe-svoemmebad")){
+  for(const rule of danishFederationPoolReviews.filter(r=>!["dk-nibe-svoemmebad","dk-aeroe-svoemmehal","dk-solbjerg-svoemmehal"].includes(r.sectionId))){
     const f=current("dk",rule.sectionId),s=f.sections[0],before=structuredClone(s);
     const page=nordicReviewedArticles("dk",f,t,true).find(p=>p.url===rule.url);
     assert.ok(page,rule.sectionId);
@@ -142,4 +143,42 @@ test("seven additional federation records provide physical lane counts, separate
     applyNordicVisitorReview("dk",other,conflicting,{facility:structuredClone(other),section:structuredClone(conflicting)},t);
     assert.equal(conflicting.pools[0].lanes,8);
   }
+});
+
+test("Ærø and Solbjerg physical dimensions do not overwrite current public access",()=>{
+  const t="2026-12-31T02:20:00Z";
+  for(const id of ["dk-aeroe-svoemmehal","dk-solbjerg-svoemmehal"]){
+    const rule=danishFederationPoolReviews.find(r=>r.sectionId===id);
+    const f=current("dk",id),s=f.sections[0],before=structuredClone(s);
+    const page=nordicReviewedArticles("dk",f,t,true).find(p=>p.url===rule.url);
+    assert.ok(page);
+    assert.equal(applyNordicPoolReview("dk",f,s,{facility:structuredClone(f),section:before},t),true);
+    assert.deepEqual(s.pools,[{name:"25 m bassin",kind:"lap",length:25,lanes:6,lanesSource:{url:rule.url,checkedAt:rule.checkedAt}}]);
+    for(const key of ["hours","exceptions","holidays","admission","address","reservationOnly"]) assert.deepEqual(s[key],before[key]);
+    const html=fixture("danish-federation-"+new URL(rule.url).searchParams.get("id")+"-2026-12-31");
+    assert.ok(html.includes("Offentlig åbning: Nej"));
+    applyNordicReviewedArticle(page,s,html,t);
+    assert.equal(s.pools[0].lanesSource.checkedAt,t);
+    const retained=structuredClone(s);
+    assert.throws(()=>applyNordicReviewedArticle(page,s,html.replace("25 m","50 m"),t));
+    assert.deepEqual(s,retained);
+    const different=structuredClone(f);different.sections[0].address="Other street";
+    assert.equal(nordicReviewedArticles("dk",different,t,true).some(p=>p.url===rule.url),false);
+  }
+});
+
+test("Sandersvig seasonal leisure basin depth and hot tub do not create lap lengths or opening hours",()=>{
+  const f=current("dk","dk-tropeland-ved-sandersvig-camping"),s=f.sections[0],before=structuredClone(s);
+  const t="2026-12-31T02:20:00Z",url=s.website;
+  const page=nordicReviewedArticles("dk",f,t,true).find(p=>p.url===url&&p.rules.some(r=>r.pools));
+  assert.ok(page);
+  applyNordicVisitorReview("dk",f,s,{facility:structuredClone(f),section:before},t);
+  assert.deepEqual(s.pools,[{name:"Stort bassin",kind:"leisure",depth:[0,1.5]},{name:"Boblebad",kind:"leisure"}]);
+  for(const key of ["hours","exceptions","holidays","admission","reservationOnly"])assert.deepEqual(s[key],before[key]);
+  const html=fixture("sandersvig-pools-2026-12-31");
+  applyNordicReviewedArticle(page,s,html,t);
+  assert.deepEqual(s.sources.poolMeasurements,{url,checkedAt:t});
+  const retained=structuredClone(s);
+  assert.throws(()=>applyNordicReviewedArticle(page,s,html.replace("0 til 1,5 meter","0 til 1,0 meter"),t));
+  assert.deepEqual(s,retained);
 });
