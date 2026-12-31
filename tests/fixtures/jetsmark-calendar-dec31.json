@@ -1,0 +1,479 @@
+{
+  "updated": "2026-12-21",
+  "timezone": "Europe/Copenhagen",
+  "facilities": {
+    "pool": {
+      "name": "Svømmehal",
+      "shortName": "Svømmehal",
+      "note": "25-meter bassin",
+      "icon": "≈",
+      "days": [
+        {
+          "display": "Lukket",
+          "ranges": [],
+          "detail": "Ingen offentlig svømning"
+        },
+        {
+          "display": "17:00 – 20:00",
+          "ranges": [
+            [
+              17,
+              20
+            ]
+          ],
+          "detail": "Åben svømning"
+        },
+        {
+          "display": "06:00 – 08:00 / 17:00 – 21:00",
+          "ranges": [
+            [
+              6,
+              8
+            ],
+            [
+              17,
+              21
+            ]
+          ],
+          "detail": "Morgensvømning · Svøm & Leg"
+        },
+        {
+          "display": "Lukket",
+          "ranges": [],
+          "detail": "Ingen offentlig svømning"
+        },
+        {
+          "display": "06:00 – 09:00",
+          "ranges": [
+            [
+              6,
+              9
+            ]
+          ],
+          "detail": "Morgensvømning"
+        },
+        {
+          "display": "12:00 – 15:00",
+          "ranges": [
+            [
+              12,
+              15
+            ]
+          ],
+          "detail": "Svøm & Leg"
+        },
+        {
+          "display": "09:00 – 12:00",
+          "ranges": [
+            [
+              9,
+              12
+            ]
+          ],
+          "detail": "Svøm & Leg"
+        }
+      ],
+      "facts": [
+        {
+          "value": "40 kr.",
+          "label": "Barn t.o.m. 15 år"
+        },
+        {
+          "value": "50 kr.",
+          "label": "Voksen entré"
+        },
+        {
+          "value": "Gratis",
+          "label": "Børn under 3 år"
+        },
+        {
+          "value": "119 kr./md.",
+          "label": "JIC-abonnement fra 1/1/2027"
+        }
+      ],
+      "noteText": "Åbningstiderne har forskellige typer: Åben svømning, Morgensvømning og Svøm & Leg. Hold musen over eller tryk på typen i ugeplanen for at se, hvad den enkelte åbning betyder. Vi kalder op 15 minutter før luk.",
+      "page": "svoemmehal.html"
+    },
+    "spring": {
+      "name": "Springcenter",
+      "shortName": "Springcenter",
+      "note": "Offentlig åbning",
+      "icon": "↗",
+      "days": [
+        {
+          "display": "Lukket",
+          "ranges": [],
+          "detail": "Foreninger / booking"
+        },
+        {
+          "display": "Lukket",
+          "ranges": [],
+          "detail": "Foreninger / booking"
+        },
+        {
+          "display": "Lukket",
+          "ranges": [],
+          "detail": "Foreninger / booking"
+        },
+        {
+          "display": "Lukket",
+          "ranges": [],
+          "detail": "Foreninger / booking"
+        },
+        {
+          "display": "Lukket",
+          "ranges": [],
+          "detail": "Foreninger / booking"
+        },
+        {
+          "display": "09:00 – 12:00",
+          "ranges": [
+            [
+              9,
+              12
+            ]
+          ],
+          "detail": "Offentlig åbning"
+        },
+        {
+          "display": "Lukket",
+          "ranges": [],
+          "detail": "Foreninger / booking"
+        }
+      ],
+      "noteText": "Springcenteret er offentligt åbent lørdag kl. 09–12 og bruges ellers af foreninger og bookinger. Hal A kan bookes til badminton og pickleball.",
+      "action": {
+        "label": "Book badminton / pickleball ↗",
+        "href": "https://www.conventus.dk/dataudv/www/online_booking.php?bookinger_kolonner=ressource%3Bpris%3Bantal_pl&bookinger_opdel=flad&bookinger_tid=vaelg_fri_tid&dato=single&forening=2944&wizard=dbl"
+      },
+      "facts": [
+        {
+          "value": "40 kr.",
+          "label": "Pr. person ved offentlig åbning"
+        }
+      ],
+      "page": "springcenter.html"
+    },
+    "cafe": {
+      "name": "Café Norma",
+      "shortName": "Café Norma",
+      "note": "Mad & mødested",
+      "icon": "N",
+      "days": [
+        {
+          "display": "16:00 – 20:00",
+          "ranges": [
+            [
+              16,
+              20
+            ]
+          ],
+          "detail": "Køkken & café"
+        },
+        {
+          "display": "16:00 – 20:00",
+          "ranges": [
+            [
+              16,
+              20
+            ]
+          ],
+          "detail": "Køkken & café"
+        },
+        {
+          "display": "16:00 – 20:00",
+          "ranges": [
+            [
+              16,
+              20
+            ]
+          ],
+          "detail": "Køkken & café"
+        },
+        {
+          "display": "16:00 – 20:00",
+          "ranges": [
+            [
+              16,
+              20
+            ]
+          ],
+          "detail": "Køkken & café"
+        },
+        {
+          "display": "Lukket*",
+          "ranges": [],
+          "detail": "Åben ved arrangementer"
+        },
+        {
+          "display": "09:00 – 15:00",
+          "ranges": [
+            [
+              9,
+              15
+            ]
+          ],
+          "detail": "Weekendåbent"
+        },
+        {
+          "display": "09:00 – 15:00",
+          "ranges": [
+            [
+              9,
+              15
+            ]
+          ],
+          "detail": "Weekendåbent"
+        }
+      ],
+      "noteText": "Ved arrangementer kan Café Norma være åben uden for de almindelige tider. Drikkevarer, snacks og kaffe er tilgængelige i centrets automater.",
+      "action": {
+        "label": "Se Café Norma →",
+        "href": "cafe-norma.html"
+      },
+      "page": "cafe-norma.html"
+    },
+    "fitness": {
+      "name": "PGU Fitness",
+      "shortName": "Fitness",
+      "note": "Med nøglebrik",
+      "icon": "+",
+      "days": [
+        {
+          "display": "05:00 – 22:00",
+          "ranges": [
+            [
+              5,
+              22
+            ]
+          ],
+          "detail": "Medlemmer med nøglebrik"
+        },
+        {
+          "display": "05:00 – 22:00",
+          "ranges": [
+            [
+              5,
+              22
+            ]
+          ],
+          "detail": "Medlemmer med nøglebrik"
+        },
+        {
+          "display": "05:00 – 22:00",
+          "ranges": [
+            [
+              5,
+              22
+            ]
+          ],
+          "detail": "Medlemmer med nøglebrik"
+        },
+        {
+          "display": "05:00 – 22:00",
+          "ranges": [
+            [
+              5,
+              22
+            ]
+          ],
+          "detail": "Medlemmer med nøglebrik"
+        },
+        {
+          "display": "05:00 – 22:00",
+          "ranges": [
+            [
+              5,
+              22
+            ]
+          ],
+          "detail": "Medlemmer med nøglebrik"
+        },
+        {
+          "display": "05:00 – 22:00",
+          "ranges": [
+            [
+              5,
+              22
+            ]
+          ],
+          "detail": "Medlemmer med nøglebrik"
+        },
+        {
+          "display": "05:00 – 22:00",
+          "ranges": [
+            [
+              5,
+              22
+            ]
+          ],
+          "detail": "Medlemmer med nøglebrik"
+        }
+      ],
+      "facts": [
+        {
+          "value": "70 kr.",
+          "label": "Dagsbillet"
+        }
+      ],
+      "noteText": "Medlemmer får egen nøglebrik og kan træne alle ugens dage. Dagsbillet kan købes ved fitnessindgangen.",
+      "action": {
+        "label": "PGU Fitness ↗",
+        "href": "https://pgufitness.dk/"
+      }
+    }
+  },
+  "specialPeriods": [],
+  "dateSchedules": [
+    {
+      "facility": "pool",
+      "title": "Jul og nytår",
+      "showFrom": "2026-12-17",
+      "start": "2026-12-21",
+      "end": "2027-01-03",
+      "entries": [
+        {
+          "date": "2026-12-17",
+          "display": "17:00 – 20:00",
+          "ranges": [
+            [
+              17,
+              20
+            ]
+          ],
+          "detail": "Offentlig svømning"
+        },
+        {
+          "date": "2026-12-18",
+          "display": "06:00 – 09:00",
+          "ranges": [
+            [
+              6,
+              9
+            ]
+          ],
+          "detail": "Morgensvømning"
+        },
+        {
+          "date": "2026-12-21",
+          "display": "17:00 – 20:00",
+          "ranges": [
+            [
+              17,
+              20
+            ]
+          ],
+          "detail": "Offentlig svømning"
+        },
+        {
+          "date": "2026-12-22",
+          "display": "17:00 – 20:00",
+          "ranges": [
+            [
+              17,
+              20
+            ]
+          ],
+          "detail": "Offentlig svømning"
+        },
+        {
+          "date": "2026-12-23",
+          "display": "Lukket",
+          "ranges": [],
+          "detail": "Ingen offentlig svømning"
+        },
+        {
+          "date": "2026-12-24",
+          "display": "Lukket",
+          "ranges": [],
+          "detail": "Ingen offentlig svømning"
+        },
+        {
+          "date": "2026-12-25",
+          "display": "Lukket",
+          "ranges": [],
+          "detail": "Ingen offentlig svømning"
+        },
+        {
+          "date": "2026-12-26",
+          "display": "Lukket",
+          "ranges": [],
+          "detail": "Ingen offentlig svømning"
+        },
+        {
+          "date": "2026-12-27",
+          "display": "10:00 – 14:00",
+          "ranges": [
+            [
+              10,
+              14
+            ]
+          ],
+          "detail": "Offentlig svømning"
+        },
+        {
+          "date": "2026-12-28",
+          "display": "10:00 – 14:00",
+          "ranges": [
+            [
+              10,
+              14
+            ]
+          ],
+          "detail": "Offentlig svømning"
+        },
+        {
+          "date": "2026-12-29",
+          "display": "10:00 – 14:00",
+          "ranges": [
+            [
+              10,
+              14
+            ]
+          ],
+          "detail": "Offentlig svømning"
+        },
+        {
+          "date": "2026-12-30",
+          "display": "10:00 – 14:00",
+          "ranges": [
+            [
+              10,
+              14
+            ]
+          ],
+          "detail": "Offentlig svømning"
+        },
+        {
+          "date": "2026-12-31",
+          "display": "10:00 – 12:00",
+          "ranges": [
+            [
+              10,
+              12
+            ]
+          ],
+          "detail": "Offentlig svømning"
+        },
+        {
+          "date": "2027-01-01",
+          "display": "Lukket",
+          "ranges": [],
+          "detail": "Ingen offentlig svømning"
+        },
+        {
+          "date": "2027-01-02",
+          "display": "Lukket",
+          "ranges": [],
+          "detail": "Ingen offentlig svømning"
+        },
+        {
+          "date": "2027-01-03",
+          "display": "Lukket",
+          "ranges": [],
+          "detail": "Ingen offentlig svømning"
+        }
+      ]
+    }
+  ]
+}

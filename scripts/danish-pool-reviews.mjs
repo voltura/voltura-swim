@@ -4,6 +4,21 @@ import { danishFederationPoolReviews } from "./danish-federation-pool-reviews.mj
 export const danishPoolReviews = [
   ...danishFederationPoolReviews,
   {
+    sectionId: "dk-hornsyld-idraetscenter",
+    website: "https://www.hicenter.dk/svoemmehal.aspx",
+    destination: ["Hornsyld Idrætscenter","","766","Hornsyld Idrætscenter","Nørremarksvej 3, 8783 Hornsyld","indoor",false],
+    url: "https://www.hicenter.dk/svoemmehal.aspx",
+    checkedAt: "2026-12-31T02:35:00.000Z",
+    digest: "bf7335eb0819898b230865c646e1f410fe50e2fe6d7c9aba4e0ee18405c299af",
+    inventory: ["25 m bassin"],
+    pools: [
+      // The site's superscript zero denotes a degree symbol, not a trailing decimal.
+      { name: "25 m bassin", kind: "lap", length: 25, temperature: [27.5,27.5], proof: "Bassin stor: 12,5 x 25 m. Temp. 27,50" },
+      { name: "Mellembassin", kind: "leisure", add: true, temperature: [31,31], proof: "Bassin mellem: 8 x 10 m. Dybde 115 cm. Temp. 310" },
+      { name: "Babybassin", kind: "leisure", add: true, temperature: [33,33], proof: "Bassin baby: 8 x 4 m. Dybde 40 cm. Temp. 330" },
+    ],
+  },
+  {
     sectionId: "dk-tropeland-ved-sandersvig-camping",
     website: "https://sandersvig.dk/camping-med-badeland/",
     destination: ["Tropeland ved Sandersvig Camping","Sandersvig Camping","510","Tropeland ved Sandersvig Camping","Espagervej 15, 6100 Haderslev","indoor",false],

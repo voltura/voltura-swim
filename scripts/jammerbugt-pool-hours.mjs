@@ -258,7 +258,10 @@ const newJetsmark = {
   extra({ fetchImpl, html, section, facility }) {
     const $ = load(html);
     if (!jetsDestination(facility, section) || $("script").length !== 1 ||
-        $("script").attr("src") !== "assets/app.js?v=ecca6495" || $("body[data-page=hours] #pool").length !== 1 ||
+        // The 31 December revision retains the same JSON calendar and
+        // subscription-qualified morning labels (reviewed SHA-256 begins 561e5c0d).
+        !["assets/app.js?v=ecca6495", "assets/app.js?v=561e5c0d"].includes($("script").attr("src")) ||
+        $("body[data-page=hours] #pool").length !== 1 ||
         winterDocument(html).digest !== "50165a668d989e1698962344c1d0fee3e35df4ffe9a49c5df68a9f5046d34d9a")
       fail("Jetsmark current hours page");
     return fetchNordicSource(jetsCalendar, { fetchImpl });

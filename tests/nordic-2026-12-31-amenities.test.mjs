@@ -182,3 +182,21 @@ test("Sandersvig seasonal leisure basin depth and hot tub do not create lap leng
   assert.throws(()=>applyNordicReviewedArticle(page,s,html.replace("0 til 1,5 meter","0 til 1,0 meter"),t));
   assert.deepEqual(s,retained);
 });
+
+test("Hornsyld operator lists three pool temperatures without replacing federation measurements",()=>{
+  const f=current("dk","dk-hornsyld-idraetscenter"),s=f.sections[0],before=structuredClone(s);
+  const t="2026-12-31T02:36:00Z",url=s.website;
+  const page=nordicReviewedArticles("dk",f,t,true).find(p=>p.url===url&&p.rules.some(r=>r.pools));
+  assert.ok(page);
+  assert.equal(applyNordicPoolReview("dk",f,s,{facility:structuredClone(f),section:before},t),true);
+  assert.deepEqual(s.pools.map(p=>[p.name,p.temperature]),[["25 m bassin",[27.5,27.5]],["Mellembassin",[31,31]],["Babybassin",[33,33]]]);
+  assert.deepEqual(s.pools[0].lanesSource,before.pools[0].lanesSource);
+  assert.deepEqual(s.sources.poolMeasurements,before.sources.poolMeasurements);
+  assert.deepEqual(s.hours,before.hours);
+  const html=fixture("hornsyld-pools-dec31");
+  applyNordicReviewedArticle(page,s,html,t);
+  assert.equal(s.pools[2].temperatureSource.checkedAt,t);
+  const retained=structuredClone(s);
+  assert.throws(()=>applyNordicReviewedArticle(page,s,html.replace("33<sup>0</sup>","34<sup>0</sup>"),t));
+  assert.deepEqual(s,retained);
+});
