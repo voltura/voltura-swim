@@ -727,9 +727,47 @@ export async function refreshStockholmYouthTraining(section, previous, fetchOffi
   if (confirmed || confirmed === undefined && prior) section.notices.push({ text, from, to, url });
 }
 
+const neptunContact = "https://www.skneptun.se/kontakt";
+const neptunSummerVenues = new Map([
+  ["kampementsbadet", ["Kampementsbadet", "Sandhamnsgatan 64"]],
+  ["nytorpsbadet", ["Nytorpsbadet", "Ulricehamnsvägens förlängning"]],
+  ["vanadisbadet", ["Vanadisbadet", "Sveavägen 142"]],
+]);
+const neptunSummerNote = "Simklubben Neptun listar badet som plats för sommarsimskola. Kontrollera aktuellt års kursutbud och säsong; inga bokningsbara tider är bekräftade här.";
+
+export async function refreshStockholmSummerSchool(section, previous, fetchOfficial, trySource, checkedAt) {
+  const identity = neptunSummerVenues.get(section.id);
+  const cityUrl = city + "/hitta-utomhusbassang/utomhusbassang/" + section.id + "/";
+  if (!identity || section.name !== identity[0] || section.environment !== "outdoor" ||
+      section.website !== cityUrl || !section.visit || section.amenities.classes?.available != null) return;
+  const [name, address] = identity;
+  const proof = await trySource(neptunContact, async () => {
+    const $ = load(await fetchOfficial(neptunContact));
+    if ($("link[rel=canonical]").length !== 1 || $("link[rel=canonical]").attr("href") !== neptunContact ||
+        normal($("h1").text()) !== "Rätt svar och rätt plats") return false;
+    const cards = $(".np-location-grid article.np-location").filter((_, node) =>
+      !$(node).closest("[hidden],[aria-hidden=true i],[inert],template").length &&
+      normal($(node).find(".np-location-content h3").text()) === name);
+    if (cards.length !== 1) return false;
+    return cards.find(".np-location-content > address").length === 1 &&
+      normal(cards.find(".np-location-content > address").text()) === address &&
+      cards.find("li").toArray().some(node => normal($(node).text()) === "Sommarsimskola") &&
+      cards.find("a[href]").toArray().some(node => normal($(node).text()) === "Webbplats" &&
+        [cityUrl, cityUrl.slice(0, -1)].includes($(node).attr("href")));
+  });
+  const old = previous?.id === section.id && previous.amenities.classes;
+  if (!proof && !(proof === undefined && old?.available === true && old.source?.url === neptunContact)) return;
+  section.amenities.classes = proof ? { available: true, source: fieldSource(neptunContact, checkedAt) } : old;
+  if (!section.visit.notes.includes(neptunSummerNote)) section.visit.notes.push(neptunSummerNote);
+  if (!section.visit.links.some(link => link.url === neptunContact)) {
+    section.visit.links.push({ title: "Simklubben Neptuns simlokaler", url: neptunContact });
+  }
+}
+
 export async function refreshStockholmFacilityAmenities(section, previous, fetchOfficial, trySource, checkedAt) {
   await refreshStockholmHolidayActivities(section, previous, fetchOfficial, trySource, checkedAt);
   await refreshStockholmYouthTraining(section, previous, fetchOfficial, trySource, checkedAt);
+  await refreshStockholmSummerSchool(section, previous, fetchOfficial, trySource, checkedAt);
   if (section.id === "husbybadet" && section.name === "Husbybadet" && section.environment === "indoor" &&
       section.website === city + "/trana-gymma-simma/husbybadet/" && !section.amenities.divingTower) {
     const club = "https://www.polisensimhopp.se/start/?ID=618530";

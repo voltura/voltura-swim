@@ -1,5 +1,48 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const danishVisitorReviews = [
+  ...[
+    ["dk-korsoer-svoemmehal","Korsør Svømmehal","Nor Alleen 1, 4220 Korsør"],
+    ["dk-slagelse-svoemmehal","Slagelse Svømmehal","Antvorskov Alle 133, 4200 Slagelse"],
+  ].map(([sectionId,name,address])=>({
+    sectionId,website:"https://svoemmehal.slagelse.dk/",
+    url:"https://www.slagelse.dk/da/fritid-og-faellesskab/fritidsaktiviteter-og-faciliteter/svoemmehaller/",checkedAt:"2026-12-31T15:42:39.418Z",
+    destination:[name,"Slagelse Kommune","330",name,address,"indoor",false],
+    digest:"c7f84f5afc0e116de8a38d5587c539419fe89c895b787b5de0ab4aee8c9e11a8",
+    amenities:{divingTower:"Springbassin med vipper (1 og 3 meter) og udspringsplatform (5 meter)"},
+    visitProof:"Gør fx brug af svømmehallernes Springbassin med vipper (1 og 3 meter) og udspringsplatform (5 meter)",
+    visitLinkTitle:"Kommunens bassinfaciliteter – 5-meter platform; se aktuelle driftstider",
+  })),
+  {
+    sectionId:"dk-slagelse-svoemmehal",website:"https://svoemmehal.slagelse.dk/",
+    url:"https://www.slagelsehandicapidraet.dk/aktiviteter/",checkedAt:"2026-12-31T15:42:41.349Z",
+    destination:["Slagelse Svømmehal","Slagelse Kommune","330","Slagelse Svømmehal","Antvorskov Alle 133, 4200 Slagelse","indoor",false],
+    digest:"e623dac615d3db92e2c056459b06d81ebdecc22e10be4171d2dbd61469f4dea1",
+    amenities:{accessible:"Svømmebassin Der er lift, så kørestolsbrugere kan deltage."},
+    visitProof:"Varmtvandsbassin Der er lift, så kørestolsbrugere kan deltage. Hvis du ikke er selvhjulpen, kræver det, at du har din egen hjælper med.",
+    visitLinkTitle:"Handicapidrætsforeningen oplyser om lifte ved tre bassiner – aftal brug ved offentlig svømning",
+  },
+  {
+    sectionId:"dk-slagelse-svoemmehal",website:"https://svoemmehal.slagelse.dk/",
+    url:"https://www.visitdenmark.dk/danmark/explore/slagelse-svoemmehal-25-meterbassin-springbassin-og-varmtvandsbassin-gdk1158887",checkedAt:"2026-12-31T15:43:50.507Z",
+    destination:["Slagelse Svømmehal","Slagelse Kommune","330","Slagelse Svømmehal","Antvorskov Alle 133, 4200 Slagelse","indoor",false],
+    digest:"b11276ec4e37242ac3caca8420418168d77ff7bc6891c72e985fad3e7a541925",
+    visitProof:"Tag en hængelås med til skabet, eller køb en i svømmehallen. Billetter og kort kan købes i webshoppen, og priser og åbningstider står på svømmehallens hjemmeside.",
+    note:"Tag en hængelås med til skabet, eller køb den i hallen. Billetter og kort kan købes i webshoppen.",
+    visitLinkTitle:"Praktisk information om skab, hængelås og billet",
+  },
+  ...[
+    ["dk-flintholm-svoemmehal","Flintholm Svømmehal","Flintholm Kurbad","Bernhard Bangs Alle 41, 2000 Frederiksberg","https://frederiksbergbadene.frederiksberg.dk/aabningstider",
+     "https://frederiksbergbadene.frederiksberg.dk/flintholm-svoemmehal/flintholm-kurbad","d14d7e32c630268b14696717c6fef5bb87bb2d7c3ee24c01c7143e0bf82d910c",
+     "Bemærk venligst, at varmtvandsbassinet på grund af undervisning ikke er inkluderet i alle kurbads-tidsslots.",
+     "Kurbadsbillet – varmtvandsbassinet indgår kun i nogle tider"],
+    ["dk-frederiksberg-svoemmehal","Frederiksberg Svømmehal","Frederiksberg Kurbad","Helgesvej 29, 2000 Frederiksberg","https://frederiksbergbadene.frederiksberg.dk/wellness-og-saunagus-2",
+     "https://frederiksbergbadene.frederiksberg.dk/frederiksberg-svoemmehal/frederiksberg-kurbad","1507583fada75f285545f627f97d5e28300578bcb596f22e39f857e9eacdcc2d",
+     "Bemærk venligst, at saltvandsbassinet ikke er inkluderet i alle kurbads-tidsslots.",
+     "Kurbadsbillet – saltvandsbassinet indgår kun i nogle tider"],
+  ].map(([facilityId,name,sectionName,address,website,url,digest,visitProof,visitLinkTitle])=>({
+    sectionId:facilityId+"-kurbad",facilityId,website,url,digest,checkedAt:"2026-12-31T15:45:40.754Z",
+    destination:[name,"Frederiksberg Badene","147",sectionName,address,"indoor",false],visitProof,visitLinkTitle,
+  })),
   {
     sectionId:"dk-manon",website:"https://guldsmedenhotels.com/spa-day-pass-at-manon-les-suites/",
     destination:["Manon Les Suites JungleFish Pool & Spa","Guldsmeden Hotels","101","Manon Les Suites JungleFish Pool & Spa","Gyldenløvesgade 19, 1600 København","indoor",false],

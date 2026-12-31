@@ -413,6 +413,31 @@ export const norwegianVisitorReviews = [
     digest: "1e0cc28d193e0e2115d2949217d38c00234977383cb8f543c498fa74b1180fb0",
     amenities: { hotTub: "babybasseng, jacuzzi, kuldekulp" },
   },
+  // The municipality explicitly names all four halls. This is a
+  // conditional resident benefit announced for 2027, not a standard
+  // zero-price ticket or a guaranteed place in the pool.
+  ...[
+    ["no-austratt-svommehall","https://austratt.actorsmartbook.no/","Austrått svømmehall","Kjervastadveien 2, 4325 Sandnes, Norge",["Se ledige tider til folkebad hos Sandnes kommune."]],
+    ["no-forsand-svommehall","https://svom.no/svommehall/forsand-svommehall","Forsand svømmehall","Espedalsvegen 156, 4110 Forsand",["Sjekk oppdatert publikumsbading før besøket."]],
+    ["no-giskehallen-svommehall","https://svom.no/svommehall/giskehallen-svommehall","Giskehallen svømmehall","Jønningheiveien 47, 4316 Sandnes",["Sjekk oppdatert publikumsbading før besøket."]],
+    ["no-riska-svommehall","https://svom.no/svommehall/hommersak","Riska svømmehall","Nøtteskjellveien 9, 4310 Hommersåk",["Sjekk oppdatert publikumsbading før besøket."]],
+  ].map(([sectionId,website,name,address,priorNotes])=>({
+    sectionId,website,destination:[name,"Sandnes kommune","1108",name,address,"indoor",false],
+    url:"https://www.sandnes.kommune.no/artikkel/gratis-svoemming-for-grunnskoleelever",
+    checkedAt:"2026-12-31T15:44:15.539Z",digest:"8fe9815550b666759867ce50b8446023c128110c1d99edd516322e7249fac2e9",
+    visitLinkTitle:"Svømmemillionen 2027 – vilkår og bestilling i Friskus",
+    visitProof:"Fra 1. januar 2027 utvides Svømmemillionen til å gjelde alle barn og unge som er bosatt i Sandnes kommune, til og med kalenderåret de fyller 18 år. Én svømmedyktig ledsager får også gratis inngang.",
+    supplementalVisit:{priorNotes,proof:"Tilbudet varer så lenge gavepotten rekker (til midlene er brukt opp).",
+      note:"Fra 1. januar 2027 kan barn og unge bosatt i Sandnes, til og med kalenderåret de fyller 18 år, og én svømmedyktig ledsager få gratis inngang så lenge gavepotten varer. Reserver gavekort-billett i Friskus og aktiver ved ankomst. Ordinære åpningstider og kapasitet gjelder; reservasjon garanterer ikke plass. Se kommunens side for status."}
+  })),
+  // The joint municipal activity page names Eide and Elnesvågen
+  // separately. The course is a membership offer, not open drop-in.
+  { sectionId:"no-eide-svommehall",website:"https://hustadvika.kommune.no/tjenester/kultur-og-fritid/idrettsanlegg/svommehaller/eide-svommehall/",
+    destination:["Eide svømmehall","Eide Helselag","1579","Eide svømmehall","Myravegen 35, 6490 Eide","indoor",false],
+    url:"https://hustadvika.kommune.no/tjenester/senior-i-hustadvika/hva-vil-du-fylle-tiden-din-med/trening/svomming/",
+    checkedAt:"2026-12-31T15:44:15.701Z",digest:"4bf4363e616dd93579070345d67059550cf230b7f6dce76d028b9cb7fccd523b",
+    amenities:{classes:"Er du medlem i Aktiv på dagtid kan du være med på svømming (frisvømming og vanngym) på fredager. Det er mulig å delta på Eide (Eide ungdomsskole) og i Elnesvågen (Fræna ungdomsskole)."},
+    visitLinkTitle:"Vanngym – Aktiv på Dagtid medlemskap",visitProof:"Det er mulig å delta på Eide (Eide ungdomsskole) og i Elnesvågen (Fræna ungdomsskole)." },
   {
     sectionId: "no-austevollbadet",
     website: "https://www.austevollbadet.no/",

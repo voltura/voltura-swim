@@ -73,6 +73,7 @@ import { fetchFinnishPage } from "./fi-browser-source.mjs";
 import { refreshNordicFilters } from "./nordic-filters.mjs";
 import { finnishAdmissionRecoveryGroups, FI_ADMISSION_RECOVERY_MS, boundedApparaRecoveryFetch } from "./fi-admission-recovery.mjs";
 import { fetchedAdmissionChanges } from "./nordic-fetched-admission.mjs";
+import { secondaryOutdoorRoute, applySecondaryOutdoorClosure } from "./fi-secondary-outdoor-closures.mjs";
 import { paanuAdditionalRoute, applyPaanuProgramme } from "./fi-paanu-section.mjs";
 import { nordicRoute, planNordicSections } from "./nordic-routes.mjs";
 
@@ -693,6 +694,28 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           return next.sections[1];
         },finnishFailures,report);
         if(verified) {
+          facility.sections[1]=verified;
+          candidate.facilities[index]=structuredClone(facility);
+          candidate.generatedAt=checkedAt;
+        }
+      }
+    }
+    // The outdoor section has its own identity and winter closure. Do not
+    // retire its independently open indoor neighbour or inherit indoor hours.
+    const extraOutdoor=snapshot.market==="fi"&&secondaryOutdoorRoute(facility,now);
+    if(extraOutdoor){
+      if(plan)plan(extraOutdoor.id,"hours","finnish",extraOutdoor.url,undefined,extraOutdoor.through);
+      else {
+        if(!canStartSource()){onBudgetReached(facility.id);break;}
+        const verified=await tryNordicSource(extraOutdoor.section.name+" · hours · "+extraOutdoor.url,async()=>{
+          const html=await priorPage(extraOutdoor.url)??await sharedDownload(extraOutdoor.url,download===sourceHtml
+            ? address=>fetchFinnishPage(address,{fetchImpl}) : requiredPage);
+          const next=structuredClone(facility);
+          applySecondaryOutdoorClosure(next,html,checkedAt);
+          validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[next]});
+          return next.sections[1];
+        },finnishFailures,report);
+        if(verified){
           facility.sections[1]=verified;
           candidate.facilities[index]=structuredClone(facility);
           candidate.generatedAt=checkedAt;

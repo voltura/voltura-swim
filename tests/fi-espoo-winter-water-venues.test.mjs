@@ -58,3 +58,24 @@ test("association changing services never borrow municipal wristband prices or d
     }else assert.equal(s.admission.length,0);
   }
 });
+test("Oittaa club members' 24/7 changing cabins are independent of public water and paid sauna",async()=>{
+  const {oittaaClubChangingRoute}=await import("../scripts/fi-espoo-winter-water-venues.mjs");
+  const spec=espooWinterSpecs.find(s=>s.slug==="oittaan");
+  const club='<title>Yhdistys | Avantouintiseura Oittaan Uppo-Nallet</title><link rel="canonical" href="https://oittaanupponallet.fi/yhdistys/"><main><p>Uppisten kotiranta on Oittaan ulkoilukartanon rannalla Espoossa.</p><p>Rannan lämpimät uimakopit ovat jäsenten käytettävissä 24/7.</p></main>';
+  const proofs={main:saunaDocument(main).digest,directory:saunaDocument(directory).digest,club:saunaDocument(club).digest};
+  const r=oittaaClubChangingRoute(spec,proofs),source={url:r.url,checkedAt:now.toISOString()};
+  const p=r.parse(main,source,spec.id,{directory,club});
+  const old=espooWinterWaterPool(spec,proofs).parse(main,source,spec.id,directory),f=espooWinterWaterSeed(spec,now.toISOString(),old),s=f.sections[0];
+  assert.ok(r.ownsPrevious(s,p,now));
+  const visitor=r.visitor(s,source);
+  Object.assign(s,visitor.fields,{hours:p.hours,exceptions:p.exceptions,sources:{...s.sources,...visitor.sources}});
+  assert.equal(isCatalogue({version:1,directories:[],facilities:[f],generatedAt:now.toISOString()}),true);
+  assert.ok(r.ownsPrevious(s,p,now));
+  assert.deepEqual(hoursFor(s,s.hours[1],"2027-01-03","fi"),[{start:0,end:1440,restricted:true,note:"Vain jäsenille"}]);
+  assert.equal(s.hours[1].facilityOnly,true);
+  assert.equal(hoursFor(s,s.hours[0],"2027-01-03","fi"),null);
+  assert.equal(s.memberSwimming,undefined);
+  assert.equal(s.hours[1].source.url,"https://oittaanupponallet.fi/yhdistys/");
+  assert.throws(()=>r.parse(main,source,spec.id,{directory,club:club.replace("24/7","08–20")}));
+  assert.throws(()=>r.parse(main,source,spec.id,{directory}));
+});

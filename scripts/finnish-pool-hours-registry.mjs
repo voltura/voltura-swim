@@ -252,6 +252,7 @@ import { poukamaReopened } from "./kemijarvi-poukama-reopened.mjs";
 import { lehtimakiPublicAccess } from "./fi-lehtimaki-public-access.mjs";
 import { ahvenistoSeasonClosure } from "./fi-ahvenisto-season-closure.mjs";
 import { outdoorSeasonClosurePools } from "./fi-outdoor-season-closures.mjs";
+import { currentSpaSaunaClosurePools } from "./fi-current-spa-sauna-closures.mjs";
 import { currentIndoorRenovationPools } from "./fi-current-indoor-renovations.mjs";
 import { loylykonttiPools } from "./fi-loylykontti-bookable-sessions.mjs";
 import { twoRenovationStatusPools } from "./fi-two-renovation-status.mjs";
@@ -260,7 +261,7 @@ import { reviewedYearEndSpaPools } from "./fi-reviewed-yearend-spa-hours.mjs";
 import { supplementedYearEndSpaPools } from "./fi-supplemented-yearend-spa-hours.mjs";
 
 export const finnishPools = [
-  ...[lehtimakiPublicAccess, ahvenistoSeasonClosure, ...outdoorSeasonClosurePools, ...loylykonttiPools, ...currentIndoorRenovationPools, ...twoRenovationStatusPools, ...seasonalSaunaClosurePools,
+  ...[lehtimakiPublicAccess, ahvenistoSeasonClosure, ...outdoorSeasonClosurePools, ...loylykonttiPools, ...currentIndoorRenovationPools, ...currentSpaSaunaClosurePools, ...twoRenovationStatusPools, ...seasonalSaunaClosurePools,
     ...reviewedYearEndSpaPools, ...supplementedYearEndSpaPools, poukamaReopened]
     .map(entry => ({ ...entry, reviewedFrom: "2026-12-31" })),
   ...winterAccessPools,

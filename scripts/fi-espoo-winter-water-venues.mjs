@@ -2,6 +2,7 @@ import {saunaDocument,saunaTimetableKey} from "./fi-sauna-hours.mjs";
 import {hoursEntry,dateIn} from "./finnish-pool-hours-shared.mjs";
 import {load} from "cheerio";
 import {isDeepStrictEqual as same} from "node:util";
+import {fetchNordicSource} from "./nordic-source-resilience.mjs";
 const origin="https://www.espoo.fi",from="2026-12-31";
 const directory=origin+"/fi/liikunta-ja-luonto/ulkoliikuntapaikat/uimapaikat/talviuintipaikat";
 const directoryProof="c4abf4ef9c61d8c88430002afacb4e80f329fc6fa772291bc2fe86c2ad33b7bf";
@@ -106,4 +107,44 @@ export function espooWinterWaterSeed(spec,checkedAt,p){
   const f={id:spec.id,name:spec.name,municipality:"Espoo",municipalityCode:"049",operator:"Espoon kaupunki",directory:facts(spec),sections:[s]};
   route.applyDetails(f,s,p);return f;
 }
-export const espooWinterWaterPools=espooWinterSpecs.map(spec=>espooWinterWaterPool(spec));
+const oittaaClubUrl="https://oittaanupponallet.fi/yhdistys/";
+const oittaaClubProof="3b9573310970939fec9b38273653a63cd01bc4dabaecae4fbb27f2e2f7fea6ff";
+const oittaaClubNote="Oittaan Uppo-Nalletin mukaan rannan lämmitetyt uimakopit ovat jäsenten käytettävissä ympäri vuorokauden. Tämä ei ole veden eikä erillisen kaupallisen saunan aukioloaika.";
+// The municipal directory deliberately leaves the association's door hours
+// unknown. Only its own matching operator page can confirm a members' clock.
+export function oittaaClubChangingRoute(spec,proofs={}){
+  const base=espooWinterWaterPool(spec,proofs);
+  if(spec.slug!=="oittaan")throw Error("Not Oittaan club changing access");
+  const priorKey="a95827e6187f1b6ec07511fc8a64dd8c444c3b0d4849d2d5dfecdecbc1d3cccd";
+  return {...base,
+    async readPages({fetchImpl=globalThis.fetch,canStartSource,priorPage}){
+      const read=async u=>{const cached=await priorPage?.(u);if(typeof cached==="string")return cached;if(!canStartSource())throw Error("Oittaa changing room proof deferred");return fetchNordicSource(u,{fetchImpl});};
+      const main=await read(base.url),directoryHtml=await read(directory),club=await read(oittaaClubUrl);
+      return [main,{directory:directoryHtml,club}];
+    },
+    parse(html,source,key,extra){
+      const p=base.parse(html,source,key,extra?.directory);
+      const c=saunaDocument(extra?.club??"");
+      if(c.digest!==(proofs.club??oittaaClubProof)||c.title!=="Yhdistys | Avantouintiseura Oittaan Uppo-Nallet"||c.canonical!==oittaaClubUrl||
+        !c.text.includes("Uppisten kotiranta on Oittaan ulkoilukartanon rannalla Espoossa.")||
+        !c.text.includes("Rannan lämpimät uimakopit ovat jäsenten käytettävissä 24/7."))throw Error("Oittaa club changing room hours need review");
+      p.hours[1]={...p.hours[1],week:Array.from({length:7},()=>[{start:0,end:1440,restricted:true,note:"Vain jäsenille"}]),
+        source:{url:oittaaClubUrl,checkedAt:source.checkedAt},notes:[oittaaClubNote]};
+      return p;
+    },
+    ownsPrevious(s,p,now){
+      const h=s.sources?.hours,supp=s.sources?.hoursSupplement;
+      if(s.closure||s.holidays.length||s.sources.specialHours||s.exceptions.length)return false;
+      if(base.ownsPrevious(s,p,now))return true;
+      return h?.url===base.url&&checked(h,now)&&supp?.url===directory&&checked(supp,now)&&
+        s.hours.every(e=>[base.url,directory,oittaaClubUrl].includes(e.source?.url)&&checked(e.source,now))&&
+        (saunaTimetableKey(s)===priorKey||saunaTimetableKey(s)===saunaTimetableKey(p));
+    },
+    visitor(s,source){
+      const notes=[...new Set([...(s.visit?.notes??[]).filter(n=>n!==spec.changing),oittaaClubNote,"Ulkoilukeskuksen erillisistä maksullisista saunoista ja pukutiloista voi ostaa lipun kahvilan kassalta."])];
+      const links=s.visit?.links??[];
+      return {fields:{visit:{...s.visit,notes,links:[...links.filter(l=>l.url!==oittaaClubUrl),{title:"Oittaan Uppo-Nalletin jäsenpukutilat",url:oittaaClubUrl}]}},sources:{visit:{url:oittaaClubUrl,checkedAt:source.checkedAt}}};
+    },
+  };
+}
+export const espooWinterWaterPools=espooWinterSpecs.map(spec=>spec.slug==="oittaan"?oittaaClubChangingRoute(spec):espooWinterWaterPool(spec));

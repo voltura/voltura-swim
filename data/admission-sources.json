@@ -9004,6 +9004,22 @@
     {
       "url": "https://motionera.stockholm/hitta-utomhusbassang/utomhusbassang/stora-skondals-bassangbad/",
       "title": "Villkor för badentré"
+    },
+    {
+      "url": "https://www.storaskondal.se/omradet-stora-skondal/utflykt-stora-skondal/sol-och-bad/",
+      "title": "Kostnadsfritt säsongskort för behöriga besökare",
+      "selector": "html:has(head link[rel=canonical][href='https://www.storaskondal.se/omradet-stora-skondal/utflykt-stora-skondal/sol-och-bad/']) main:has(h1:contains('Bada på Stora Sköndal')):has(p:contains('Stora Sköndals bassängbad är en uppvärmd utomhuspool till för dig som har någon form av funktionsnedsättning och behöver extra hjälpmedel'))",
+      "heading": "Bassängbad",
+      "rows": "p",
+      "prices": true,
+      "exactPriceRows": {
+        "Du är välkommen tillsammans med din familj, annan närstående eller medhjälpare. Badkort för hela säsongen är kostnadsfritt. Det kvitteras ut hos badvakterna vid badet. Har man ingen synlig funktionsnedsättning ska ett läkarintyg visas upp första gången.": "Kostnadsfritt säsongskort (för personer med funktionsnedsättning och familj)"
+      },
+      "priceRows": "^Kostnadsfritt säsongskort",
+      "termsStart": "Du är välkommen tillsammans med din familj",
+      "terms": "^Du är välkommen tillsammans med din familj, annan närstående eller medhjälpare[.]",
+      "requireTerms": true,
+      "requiredPriceRows": 1
     }
   ],
   "storfors-simbassang": [

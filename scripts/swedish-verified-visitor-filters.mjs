@@ -41,6 +41,14 @@ const vocoSpa = {
   pageTitle: "Spa, Pool & Sauna in Kista, Stockholm | voco Stockholm - Kista", title: "SPA & Gym",
 };
 const reviewed = new Map([
+  ["trampoolin-parkmollan", [
+    { key: "gym", url: "https://www.friskis.com/sv-se/malmo/friskis-parkmollan",
+      title: "Gym & gruppträning mitt i Möllan", rowSelector: "p",
+      proof: [/^Friskis Parkmöllan är Friskis Malmös första gym där allt en gång startade – en stabil klassiker som är belägen på Barkgatan alldeles i närheten av Folkets Park[.]$/u,
+        /^Den 2500 m² stora anläggningen har renoverats under hösten\/vintern 2025 och har nu en modern gymyta och reception på övre plan och två gruppträningssalar samt en spinningsal en trappa ned[.]$/u],
+      note: "Friskis Parkmöllan har ett gym i samma anläggning. Kontrollera träningskort hos Friskis; vattenaktiviteter bokas hos Trampoolin.",
+      linkTitle: "Friskis Parkmöllans gym" },
+  ]],
   ["nolhaga-parkbad", [
     { key: "divingTower", url: "https://www.alingsas.se/uppleva-och-gora/nolhaga-parkbad/motionssim/",
       title: "Motionssim", pageTitle: "Motionssim - Alingsås kommun", rowSelector: "p",

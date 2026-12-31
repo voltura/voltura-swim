@@ -23,6 +23,13 @@ const vattenhuset = [
 }]);
 
 const sources = new Map([
+  ["helsingborg-simhallsbadet", {
+    url: "https://trampoolin.com/simskola-helsingborg-actic/",
+    title: "Simskola i Helsingborg, Simhallsbadet", rowSelector: "p",
+    proof: [/^Vi har simlektionerna i Undervisningsbassängen på Simhallsbadet[.] Det är den mindre och grundare poolen[.] Vi har även vissa lektioner i stora bassängen[.]$/u],
+    readings: [{ name: "Undervisningsbassäng",
+      reading: /^Vattnet är (\d{2})-(\d{2}) grader, något varmare än en ”vanlig” pool[.] Bassängen är 14 x 5,5 m och 0,7-0,8 djup[.]$/u }],
+  }],
   ["badcenter-norrkoping", {
     url: "https://badcenter.se/bassanger", title: "Varmvattenbassäng i Norrköping", rowSelector: "p",
     proof: [/^Lindövägen 17, 602 28 Norrköping$/u],

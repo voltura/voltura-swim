@@ -89,6 +89,7 @@ import { budardalurForRefresh } from "./budardalur-pool-hours.mjs";
 import { hoffellAndSolgardarForRefresh } from "./hoffell-solgardar-pool-hours.mjs";
 import { gudrunarlaugForRefresh } from "./gudrunarlaug-hours.mjs";
 import { northIcelandVenuesForRefresh } from "./north-iceland-pool-hours.mjs";
+import { centerHotelsSpasForRefresh } from "./centerhotels-spa-hours.mjs";
 import { vogarVenuesForRefresh } from "./vogar-pool-hours.mjs";
 
 // Slug -> catalogue facility id, verified by venue name against
@@ -203,6 +204,7 @@ const slugToId = {
   "fludir": "is-sundlaugin-a-fludum",
   "vogar": "is-sundlaugin-i-vogum",
   "vik": "is-sundlaugin-vik",
+  "grandi-spa":"is-grandi-spa", "midgardur-spa":"is-midgardur-spa", "thingholt-spa":"is-thingholt-spa",
 };
 
 const excludedSlugs = new Set([
@@ -272,6 +274,7 @@ const descriptors = [
   budardalurForRefresh(),
   ...hoffellAndSolgardarForRefresh(),
   gudrunarlaugForRefresh(),
+  ...centerHotelsSpasForRefresh(),
 ];
 
 if (new Set(descriptors.map(entry => entry.slug)).size !== descriptors.length) {

@@ -328,6 +328,25 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
         migrateStrandpark(candidate, facility, section, reviewedEntry)) changed = true;
     const icelandAdapter = candidate.market === "is" && reviewed
       ? icelandPools.find(entry=>entry.id===facility.id) : undefined;
+    // The operator's advance-booking requirement applies only to Grandi Spa, not all Center Hotels.
+    // Carry it into the active catalogue without replacing timetables, notices or newer booking evidence.
+    const grandiPolicy = "https://www.centerhotels.com/is/hotel-grandi-reykjavik/grandi-spa";
+    const grandiBooking = "https://www.sinna.is/en/grandispa";
+    if (candidate.market === "is" && facility.id === "is-grandi-spa" && section.id === facility.id
+      && facility.operator === "Center Hotels" && reviewed?.reservationOnly === true
+      // Check the exact destination with only the reservation flag being
+      // migrated. Never let a renamed or relocated venue through.
+      && icelandAdapter?.destination?.(facility,{...section,reservationOnly:true})
+      && icelandAdapter.destination(reviewedEntry.facility,reviewed) && reviewed.sources?.booking?.url === grandiPolicy
+      && validReview(reviewed.sources.booking, section.sources?.booking)) {
+      const link = reviewed.booking?.find(item => item.url === grandiBooking);
+      if (link) {
+        section.reservationOnly = true;
+        section.booking = [link, ...(section.booking ?? []).filter(item => item.url !== link.url)];
+        section.sources = { ...section.sources, booking: reviewed.sources.booking };
+        changed = true;
+      }
+    }
     if (!matchesReviewedIcelandDestination(icelandAdapter,facility,section,reviewedEntry?.facility,reviewed)) {
       report(facility.id + ": reviewed Icelandic source no longer matches destination; retaining last-good");
       continue;
@@ -590,22 +609,6 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
     }
     if (isDanish42(candidate.market, facility, section) &&
       applyReviewedDanishAdmission(section, reviewed?.admission, checkedAt)) changed = true;
-    // The operator's advance-booking requirement applies only to Grandi Spa, not all Center Hotels.
-    // Carry it into the active catalogue without replacing timetables, notices or newer booking evidence.
-    const grandiPolicy = "https://www.centerhotels.com/is/hotel-grandi-reykjavik/grandi-spa";
-    const grandiBooking = "https://www.sinna.is/en/grandispa";
-    if (candidate.market === "is" && facility.id === "is-grandi-spa" && section.id === facility.id
-      && facility.operator === "Center Hotels"
-      && reviewed?.reservationOnly === true && reviewed.sources?.booking?.url === grandiPolicy
-      && validReview(reviewed.sources.booking, section.sources?.booking)) {
-      const link = reviewed.booking?.find(item => item.url === grandiBooking);
-      if (link) {
-        section.reservationOnly = true;
-        section.booking = [link, ...(section.booking ?? []).filter(item => item.url !== link.url)];
-        section.sources = { ...section.sources, booking: reviewed.sources.booking };
-        changed = true;
-      }
-    }
     if (applyHeidarborgNotice(candidate.market, facility, section, checkedAt)) changed = true;
     if (applyPorvooLegacyPoolCorrection(candidate.market, facility, section, reviewed, checkedAt)) changed = true;
     if (applyOdensePoolAccessReview(candidate.market, facility, section, reviewed, checkedAt)) changed = true;

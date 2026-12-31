@@ -1,6 +1,15 @@
 // Verified, section-specific statements from public operators and swimming schools.
 // A validTo limit keeps a term-specific offering from becoming a standing amenity.
 export const swimOrganiserReviews = [
+  {
+    market:"dk",facilityId:"dk-boerkop-svoemmehal",sectionId:"dk-boerkop-svoemmehal",key:"classes",
+    destination:["Børkop Svømmehal","Vejle Kommune","630","Børkop Svømmehal","Skolebakken 1, 7080 Børkop","indoor",false],
+    website:"https://www.vejle.dk/da/fritid-og-faellesskaber/svoemmehaller-og-friluftsbade/boerkop-svoemmehal/",
+    url:"https://vejlesvommeklub.dk/team/751",checkedAt:"2026-12-31T15:44:56.199Z",validTo:"2027-04-08",
+    proof:"03/09/2026 - 08/04/2027 Børkop Svømmehal (BØ Stort Bassin) Torsdag 16:15-16:45",
+    digest:"937731ef2be6c2c746384ba20653e34aad57f973acb90764919f682b40854d5c",
+    guidance:"Vejle Svømmeklub tilbyder S2-svømmeundervisning for 6–8-årige i Børkop til 8. april 2027. Tilmelding eller venteliste hos klubben; ikke offentlig åbningstid.",
+  },
   {"market":"no","facilityId":"no-vadso-svommehall","sectionId":"no-vadso-svommehall","key":"babysim","destination":["Vadsø svømmehall","Vadsø kommune","5607","Vadsø svømmehall","Karl Rasmussens plass 1, 9800 Vadsø","indoor",false],"website":"https://vadsoby.com/sporsmal-og-svar/svommehall/","url":"https://vadsoby.com/arrangor/vadso-svommehall/","checkedAt":"2026-12-31T12:48:13.375Z","validTo":"2027-01-31","proof":"Lørdag 16. januar 12:00Voksne med babyer og barn opp til 4. klassePartallsuker","guidance":"Vadsøs egen aktivitetskalender oppgir familiebad for voksne med babyer og barn opp til 4. klasse lørdager i partallsuker fra kl. 12, blant annet 16. januar. Dette er et badetilbud, ikke bekreftet instruktørkurs. Sluttid er ikke oppgitt.","digest":"b6c4c5903e9270968053eb1a08b70184ebfd90a171ea54a88eb81940c65a433c"},
   {"market":"no","facilityId":"no-gimse-svommehall","sectionId":"no-gimse-svommehall","key":"classes","destination":["Gimse svømmehall","Melhus kommune","5028","Gimse svømmehall","Gammelbakkan 17","indoor",false],"website":"https://www.melhus.kommune.no/tjenester/kultur-og-fritidsaktiviteter/haller-og-samfunnshus/svommehaller/gimse-svommehall","url":"https://learntoswim.no/venteliste/","checkedAt":"2026-12-31T12:37:31.901Z","validTo":"2027-01-31","proof":"Melhus: Gimse svømmehall (Svømmepartner). Mellom kl. 16.30-19.30","guidance":"Svømmepartner tar imot interessepåmelding til svømmekurs i Gimse. Arrangørens kursinformasjon gjelder barn fra 5 år. Det er ikke en bekreftet kursstart eller ledig plass; kontakt arrangøren.","digest":"9888520665959a13a2a8b483654cab369d05854750ae621067c2f5be16a560e3"},
   {

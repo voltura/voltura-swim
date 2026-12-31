@@ -2,6 +2,39 @@ import { danishFederationPoolReviews } from "./danish-federation-pool-reviews.mj
 
 // Individual basin details as shown on the operator page at the listed review date.
 export const danishPoolReviews = [
+  {
+    sectionId:"dk-flintholm-svoemmehal-kurbad",facilityId:"dk-flintholm-svoemmehal",
+    website:"https://frederiksbergbadene.frederiksberg.dk/aabningstider",
+    url:"https://frederiksbergbadene.frederiksberg.dk/flintholm-svoemmehal/flintholm-kurbad",checkedAt:"2026-12-31T15:45:40.754Z",
+    destination:["Flintholm Svømmehal","Frederiksberg Badene","147","Flintholm Kurbad","Bernhard Bangs Alle 41, 2000 Frederiksberg","indoor",false],
+    digest:"d14d7e32c630268b14696717c6fef5bb87bb2d7c3ee24c01c7143e0bf82d910c",
+    pools:[
+      {name:"Spa",temperature:[36,36],proof:"Spabassinet er 36 grader varm"},
+      {name:"Varmtvandsbassin",restricted:true,temperatureApproximate:33,documentedTemperature:true,
+       proof:"Varmtvandsbassinet er ca. 33 grader varmt"}
+    ],
+  },
+  {
+    sectionId:"dk-frederiksberg-svoemmehal-kurbad",facilityId:"dk-frederiksberg-svoemmehal",
+    website:"https://frederiksbergbadene.frederiksberg.dk/wellness-og-saunagus-2",
+    url:"https://frederiksbergbadene.frederiksberg.dk/frederiksberg-svoemmehal/frederiksberg-kurbad",checkedAt:"2026-12-31T15:43:50.030Z",
+    destination:["Frederiksberg Svømmehal","Frederiksberg Badene","147","Frederiksberg Kurbad","Helgesvej 29, 2000 Frederiksberg","indoor",false],
+    digest:"1507583fada75f285545f627f97d5e28300578bcb596f22e39f857e9eacdcc2d",
+    inventory:["Spa","Saltvandsbassin"],
+    pools:[
+      {name:"Spa",temperatureApproximate:38,proof:"Vores jacuzzi er ca. 38 grader varm"},
+      {name:"Koldtvandsbassin",kind:"leisure",add:true,temperature:[13,15],
+       proof:"Koldtvandsbassinet er 13-15 grader."}
+    ],
+  },
+  {
+    sectionId:"dk-boerkop-svoemmehal",website:"https://www.vejle.dk/da/fritid-og-faellesskaber/svoemmehaller-og-friluftsbade/boerkop-svoemmehal/",
+    url:"https://vejlesvommeklub.dk/team/751",checkedAt:"2026-12-31T15:44:56.199Z",
+    destination:["Børkop Svømmehal","Vejle Kommune","630","Børkop Svømmehal","Skolebakken 1, 7080 Børkop","indoor",false],
+    digest:"937731ef2be6c2c746384ba20653e34aad57f973acb90764919f682b40854d5c",
+    pools:[{name:"25 m bassin",kind:"lap",length:25,temperatureApproximate:28,
+      proof:"03/09/2026 - 08/04/2027 Børkop Svømmehal (BØ Stort Bassin)",temperatureProof:"Børkop Svømmehal: Cirka 28°C"}],
+  },
 
   ...danishFederationPoolReviews,
   ...[[],["25 m bassin"]].map(inventory=>({

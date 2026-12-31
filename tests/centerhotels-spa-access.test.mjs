@@ -54,6 +54,11 @@ test("Grandi's seed correction does not replace newer or apply future booking ev
   })).sections[0];
   assert.deepEqual(future.booking, old.booking);
   assert.equal(future.reservationOnly, false);
+  // A stale gate must not migrate onto a different physical spa.
+  old.address = "Different address";
+  const mismatched = select(await refresh(snapshot)).sections[0];
+  assert.equal(mismatched.reservationOnly, false);
+  assert.deepEqual(mismatched.booking, old.booking);
 });
 
 test("Center Hotels replaces only exact superseded family and group claims, preserving newer reviews", async () => {

@@ -1146,7 +1146,7 @@ test("Icelandic wiring registry covers the validated venues", async () => {
   // Supplemental evidence is restricted to the exact reviewed venues. Municipal holiday families share their bulletin.
   assert.deepEqual(
     icelandPools.filter(entry => entry.extraUrl).map(entry => entry.slug).sort(),
-    ["alftaneslaug", "asgardslaug", "bardslaug", "bjarnalaug", "bolungarvik", "brattahlid", "bylta", "djupivogur", "egilsstadir", "eskifjordur", "faskrudsfjordur", "fosshotel-reykholt-spa", "grettislaug", "grundarfjordur", "gudlaug", "gvendarlaug", "hreyfing-spa", "husavik", "hvammsvik", "lindin", "natura-spa", "nautholsvik", "raufarhofn", "reykjabod", "riverside-spa-selfoss", "seydisfjordur-sundholl", "skogarbod", "stefanslaug-nordfjordur", "sundholl-selfoss", "sundlaug-stokkseyrar", "sundlaugin-a-flateyri", "sundlaugin-a-sudureyri", "sundlaugin-a-thingeyri", "talknafjordur", "thorlakshofn", "urridaholtslaug", "vogar", "vok-baths"],
+    ["alftaneslaug", "asgardslaug", "bardslaug", "bjarnalaug", "bolungarvik", "brattahlid", "bylta", "djupivogur", "egilsstadir", "eskifjordur", "faskrudsfjordur", "fosshotel-reykholt-spa", "grandi-spa", "grettislaug", "grundarfjordur", "gudlaug", "gvendarlaug", "hreyfing-spa", "husavik", "hvammsvik", "lindin", "midgardur-spa", "natura-spa", "nautholsvik", "raufarhofn", "reykjabod", "riverside-spa-selfoss", "seydisfjordur-sundholl", "skogarbod", "stefanslaug-nordfjordur", "sundholl-selfoss", "sundlaug-stokkseyrar", "sundlaugin-a-flateyri", "sundlaugin-a-sudureyri", "sundlaugin-a-thingeyri", "talknafjordur", "thingholt-spa", "thorlakshofn", "urridaholtslaug", "vogar", "vok-baths"],
   );
   for (const slugs of [
     ["eskifjordur", "faskrudsfjordur", "stefanslaug-nordfjordur"],
@@ -1156,6 +1156,7 @@ test("Icelandic wiring registry covers the validated venues", async () => {
     ["bjarnalaug", "gudlaug"],
     ["djupivogur", "egilsstadir", "seydisfjordur-sundholl"],
     ["sundlaugin-a-flateyri", "sundlaugin-a-sudureyri", "sundlaugin-a-thingeyri"],
+    ["grandi-spa", "midgardur-spa", "thingholt-spa"],
   ]) {
     const family = slugs.map(slug => icelandPools.find(entry => entry.slug === slug));
     assert.ok(family.every(entry => typeof entry.extra === "function" && typeof entry.destination === "function"));
@@ -1674,6 +1675,7 @@ test("Finnish wiring registry covers the validated venues", async () => {
     "fi-puuhamaan-vesipuisto",
     "fi-rajaportin-sauna-tampere",
     "fi-rantasauna-iitti",
+    "fi-rauhaniemen-kansankylpyla-tampere",
     "fi-rayskalan-avantouintisauna-loppi",
     "fi-rovaniemi-sauna-world",
     "fi-rukatonttu-kuusamo",
@@ -1713,6 +1715,7 @@ test("Finnish wiring registry covers the validated venues", async () => {
     "fi-vesiliikuntakeskus-sampola",
     "fi-vesipuisto-serena",
     "fi-vetokannaksen-talviuimapaikka",
+    "fi-virkistyshotelli-yyteri",
     "fi-visulahden-vesipuisto",
     "fi-vuokatin-uimahalli",
     "fi-westendin-talviuintipaikka-espoo",
