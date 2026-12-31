@@ -1,0 +1,70 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync as read } from "node:fs";
+import { parseSkienSeasonal,skienSeasonalRoute } from "../scripts/norwegian-skien-seasonal.mjs";
+import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
+import { hoursFor,publicHoursFor } from "../src/availability.ts";
+const site="https://skienfritidspark.no/",bad=site+"aktiviteter/bad",url=site+"om-oss/apningstider-ferie",faq=site+"faq";
+const id="no-skien-fritidspark",now=new Date("2026-12-31T02:04:00Z");
+const fixture=name=>read(new URL("./fixtures/skien-seasonal-"+name+"-2026-12-31.html",import.meta.url),"utf8");
+const h=fixture("apningstider-ferie"),q=fixture("faq"),b=fixture("bad");
+const pages=new Map([[url,h],[faq,q],[bad,b]]);
+const seed=JSON.parse(read(new URL("../public/pilots/no/catalog.v1.json",import.meta.url),"utf8"));
+const current=seed.facilities.find(f=>f.id===id);
+const input={...seed,facilities:[current],cardThumbnails:undefined};
+const at=result=>result.facilities[0].sections[0];
+const group=(s,part)=>s.hours.find(x=>x.label===part);
+const win=(start,end)=>[{start,end}];
+const source={url,checkedAt:now.toISOString()};
+const run=(input,p,now)=>refreshNordicCatalogue(input,{reviewedSeed:{...seed,facilities:[current],cardThumbnails:undefined},now,report:()=>{},
+  download:async address=>{if(p.has(address))return p.get(address);throw Error("unrelated fixture");},
+  fetchImpl:async address=>{
+    if(!p.has(address))throw Error("unrelated fixture");
+    return new Response(p.get(address),{headers:{"content-type":"text/html"}});
+  },
+});
+test("Skien uses exact public winter and Easter dates and water-out limits independently of ordinary days",()=>{
+  const s=parseSkienSeasonal(h,q,b,source);
+  const old=group(s,"Badeland"),winter=group(s,"Badeland – vinterferien 2027"),easter=group(s,"Badeland – påskeferien 2027");
+  assert.deepEqual(hoursFor(s,old,"2026-12-31","no"),[]);
+  assert.deepEqual(hoursFor(s,old,"2027-01-01","no"),win(720,1050));
+  assert.deepEqual(hoursFor(s,old,"2027-01-03","no"),win(600,1110));
+  assert.equal(hoursFor(s,old,"2027-01-04","no"),null);
+  assert.deepEqual(hoursFor(s,winter,"2027-02-22","no"),win(600,1230));
+  assert.deepEqual(hoursFor(s,winter,"2027-02-28","no"),win(600,1110));
+  assert.equal(hoursFor(s,winter,"2027-02-21","no"),null);
+  assert.equal(hoursFor(s,winter,"2027-03-01","no"),null);
+  assert.deepEqual(hoursFor(s,easter,"2027-03-22","no"),win(600,1230));
+  assert.deepEqual(hoursFor(s,easter,"2027-03-24","no"),win(600,1230));
+  assert.deepEqual(hoursFor(s,easter,"2027-03-25","no"),win(660,1050));
+  assert.deepEqual(hoursFor(s,easter,"2027-03-29","no"),win(660,1050));
+  assert.equal(hoursFor(s,easter,"2027-03-30","no"),null);
+  assert.equal(publicHoursFor(s,winter,"2027-02-22"),null);
+  assert.equal(hoursFor(s,old,"2027-03-22","no"),null);
+  assert.throws(()=>parseSkienSeasonal(h.replace("22. februar","23. februar"),q,b,source));
+  assert.throws(()=>parseSkienSeasonal(h,q.replace("30 minutter","20 minutter"),b,source));
+  assert.throws(()=>parseSkienSeasonal(h,q,b.replace("Uke 53","Uke 1"),source));
+  assert.throws(()=>parseSkienSeasonal(h.replace('data-date="2026-12-31"','data-date="2027-01-01"'),q,b,source));
+});
+test("Skien seasonal route preserves verified history and refreshes the future dates after the rolling week changes",async()=>{
+  const route=skienSeasonalRoute(current,current.sections[0],now);
+  assert.equal(route.matches(current,current.sections[0]),true);
+  const result=await run(input,pages,now),s=at(result);
+  assert.equal(s.sources.hours.url,url);
+  assert.equal(s.sources.hours.checkedAt,now.toISOString());
+  assert.deepEqual(s.sources.hoursSupplement,{url:faq,checkedAt:now.toISOString()});
+  assert.equal(route.matches(result.facilities[0],s),true);
+  assert.equal(s.hours.length,6);
+  assert.ok(s.pools.length>0);
+  const next=new Date("2027-01-04T10:00:00Z"),renamed=t=>t.replaceAll("2026-12-31","2027-01-04");
+  const refreshed=await run(result,new Map([[url,renamed(h)],[faq,renamed(q)]]),next),n=at(refreshed);
+  assert.equal(n.sources.hours.checkedAt,next.toISOString());
+  assert.deepEqual(n.pools,s.pools);
+  assert.equal(group(n,"Badeland").source.checkedAt,now.toISOString());
+  assert.equal(group(n,"Badeland – vinterferien 2027").source.checkedAt,next.toISOString());
+  assert.equal(hoursFor(n,group(n,"Badeland"),"2027-01-04","no"),null);
+  const later=new Date("2027-01-05T10:00:00Z"),failed=await run(refreshed,new Map([[url,renamed(h).replace("22. februar","23. februar")],[faq,renamed(q)]]),later);
+  assert.deepEqual(at(failed).hours,n.hours);
+  const independently=structuredClone(refreshed.facilities[0]);independently.sections[0].hours[2].week[0]=[win(600,1200)];
+  assert.equal(skienSeasonalRoute(independently,independently.sections[0],next).matches(independently,independently.sections[0]),false);
+});
