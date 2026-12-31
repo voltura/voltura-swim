@@ -90,6 +90,90 @@ const vantaa = {
 
 export const finnishTicketDocumentReviews = [
   {
+    "section": "fi-linnanmaan-uimahalli",
+    "owner": "Linnanmaan uimahalli",
+    "operator": "Oulu",
+    "code": "564",
+    "name": "Linnanmaan uimahalli",
+    "website": "https://www.ouka.fi/uimahallit/linnanmaan-uimahalli",
+    "address": "Virkakuja 1, 90570",
+    "environment": "indoor",
+    "market": "fi",
+    "url": "https://www.ouka.fi/en/media/21037/download",
+    "listing": "https://www.ouka.fi/en/sport-services-price-list",
+    "type": "application/pdf",
+    "checkedAt": "2026-12-31T05:41:40.797Z",
+    "verifiedAt": "2026-12-31T05:41:40.797Z",
+    "digest": "8cd39e0b769067c9db267d370aee808d029939b56447db38036a2ac2a52722dc",
+    "sha256": "cdb1cdde01202a47aa1d7fc994c12b5ba8c44e703c5d01f946633f42c1a97707",
+    "from": "2027-01-01",
+    "through": "2027-12-31",
+    "evidence": [
+      "Price List 2027 pdf 140.46 KB SwimTicketDocumentLink"
+    ],
+    "formerUrl": "https://www.ouka.fi/en/sport-services-price-list",
+    "formerDigest": "3bc6843b0b9640e4fdb49eede4c5a8f2cbcb29a46872d08b0fb5efa709935e44",
+    "offer": {
+      "title": "Hinnasto 2027",
+      "prices": [
+        "Aikuinen 6 €",
+        "Alennusryhmät 3,50 €",
+        "Perhelippu (2 aikuista + 1–2 lasta) 14 €",
+        "Sarjaliput aikuiset 10 kpl 49 €, 50 kpl 215 €; alennusryhmät 10 kpl 27 €",
+        "Kuukausikortti uinti tai kuntosali: aikuiset 49 €, alennusryhmät 27 €",
+        "Liikuntakortti: aikuiset 70 €, alennusryhmät 38 €",
+        "Seniorikortti 65+ oululaisille 6 kk 33 €",
+        "Päiväliikkuja uinti tai kuntosali 3 kk 33 €"
+      ],
+      "terms": [
+        "Alle 5-vuotiaat maksutta maksavan aikuisen seurassa. Kertamaksu sisältää uinnin, kuntosalin ja sulkapallon.",
+        "Sarjaliput voimassa 10 vuotta ostopäivästä.",
+        "Seniori- ja Päiväliikkuja-kortilla ma–pe klo 15.30 asti sekä viikonloppuna aukioloaikoina. Alennusoikeus tarkistetaan."
+      ]
+    }
+  },
+  {
+    "section": "fi-orimattilan-uimahalli",
+    "owner": "Orimattilan uimahalli",
+    "operator": "Orimattila",
+    "code": "560",
+    "name": "Orimattilan uimahalli",
+    "website": "https://orimattila.fi/vapaa-aika-ja-hyvinvointi/liikuntapalvelut/liikuntapaikat/sisaliikuntapaikat/uimahalli/",
+    "address": "Opintie 7b, 16300 Orimattila",
+    "environment": "indoor",
+    "market": "fi",
+    "url": "https://orimattila.fi/wp-content/uploads/Liikuntatilojen-ja-toiminnan-hinnasto-1.1.2027_alkaen.pdf",
+    "listing": "https://orimattila.fi/vapaa-aika-ja-hyvinvointi/liikuntapalvelut/hinnastot/",
+    "type": "application/pdf",
+    "checkedAt": "2026-12-31T05:41:41.398Z",
+    "verifiedAt": "2026-12-31T05:41:41.398Z",
+    "digest": "d155d8dac6eea9165bd87a16d4d1f296e2e9751821a0d9d25e6991fe6e44df4a",
+    "sha256": "3f9ab8f4b23bcae0c144e288bc4455baeb68d935c986fb62f358c77257590a84",
+    "from": "2027-01-01",
+    "evidence": [
+      "Liikuntatilojen-ja-toiminnan-hinnasto-1.1.2027_alkaen SwimTicketDocumentLink"
+    ],
+    "formerUrl": "https://orimattila.fi/vapaa-aika-ja-hyvinvointi/liikuntapalvelut/hinnastot/",
+    "formerDigest": "c06ea473d00a0239195f79dfd5a4f691fc8a5299fa9d90a0e16472f72e084fcf",
+    "offer": {
+      "title": "Uimahallin kertamaksut 1.1.2027 alkaen",
+      "prices": [
+        "Aikuiset 6,50 €",
+        "Eläkeläiset, opiskelijat, varusmiehet, työttömät 4,50 €",
+        "Lapset 4–15 v. 3 €",
+        "Alle 4-vuotiaat ja sotiemme veteraanit maksutta",
+        "Perhelippu (1–2 aikuista + 1–3 lasta 4–15 v.) 12 €",
+        "Sarjaliput 10 kpl: aikuiset 56 €, alennusryhmät 38 €, lapset alle 16 v. 25 €",
+        "Alennustunneilla: aikuiset 4,50 €, alennusryhmät 3 €, lapset 4–15 v. 1,50 €",
+        "Uimahalli + kuntosali kertamaksu: aikuiset 8,80 €, alennusryhmät 6,50 €"
+      ],
+      "terms": [
+        "Alennustuntien ajankohdat määritellään viranhaltijapäätöksellä kevät- ja syyskaudelle erikseen; myydään vain kertamaksullisia tuotteita.",
+        "Sarja- ja kausituotteisiin ostetaan ensimmäisellä kerralla 7 € älyranneke; sarjaliput ovat voimassa 12 kk ostopäivästä."
+      ]
+    }
+  },
+  {
     "section": "fi-jamsan-uimahalli-koskikara",
     "owner": "Jämsän uimahalli Koskikara",
     "operator": "Jämsä",

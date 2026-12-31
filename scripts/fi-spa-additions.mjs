@@ -1,5 +1,7 @@
 import { saunaDocument, saunaTimetableKey } from "./fi-sauna-hours.mjs";
 import { createHash } from "node:crypto";
+import { reviewedArticleFingerprint } from "./nordic-review-article-source.mjs";
+import { finnishPreviousProgramme } from "./finnish-year-end-hours.mjs";
 import { load } from "cheerio";
 import { asDate, assertEdition, dateIn, finHolidayDays, hoursEntry, normalized, parseInterval, parseClock, weekdayOf } from "./finnish-pool-hours-shared.mjs";
 
@@ -615,8 +617,14 @@ function regatta({ body }, _extra, source) {
   requireOne(body, /Kesäkautena kylpylä on vain osakkaiden ja hotellivieraiden käytössä\./u);
   if (current(source)) {
     requireOne(body,/Maanantai klo 11-19 Tiistai klo 11-19 Keskiviikko 11-19 Torstai klo 11-19/u);
-    if (sat !== "10-14" || /joulupyhinä|poikkeu|suljettu|huolto|31\.12\.|1\.1\./iu.test(body)) throw Error("New Regatta exception");
-    return {label:"Regatta Spa",validFrom:renewal,week:[...repeat(4,mt),day(fri),day(sat),day(sun)],exceptions:newYearHolidays()};
+    // The operator explicitly added public New Year opening times on the
+    // public tariff page. Do not silently drop any competing holiday notice.
+    const notice="Regatta SPA on auki uutena vuotena 31.12.2026 ja 1.1.2027 klo. 11:00-20:00";
+    const hasNotice=dateIn(source)>="2026-12-31" && body.split(notice).length===2;
+    const remaining=hasNotice?body.replace(notice,""):body;
+    if (sat !== "10-14" || /joulupyhinä|poikkeu|suljettu|huolto|31\.12\.|1\.1\./iu.test(remaining)) throw Error("New Regatta exception");
+    return {label:"Regatta Spa",validFrom:renewal,week:[...repeat(4,mt),day(fri),day(sat),day(sun)],
+      exceptions:hasNotice?[exception("2026-12-31",day("11-20")),exception("2027-01-01",day("11-20")),...pending("2027-01-06")]:newYearHolidays()};
   }
   const [xmas] = requireOne(body, /Joulupyhinä 24\.12\.-26\.12\. SPA on auki klo ([\d-]+)\./u);
   return { label: "Regatta Spa", validFrom: "2026-12-11", validTo: "2027-01-31",
@@ -689,6 +697,15 @@ function adapter(id, url, title, through, read, options = {}) {
         if (id === "fi-ruissalon-kylpyla" && section.hours.some(h => h.notes?.includes(note)))
           result.hours[0].notes.push(note);
       }
+      if (id === "fi-regatta-spa" && today >= "2026-12-31" &&
+          result.exceptions.some(e=>e.from==="2026-12-31" && !e.unconfirmed)) {
+        const source=section.sources?.hours;
+        if (section.holidays?.length || section.closure || section.sources?.hoursSupplement || section.sources?.specialHours ||
+            source?.url!==url || section.hours.some(h=>h.source?.url!==url || Date.parse(h.source?.checkedAt)>+new Date(now))) return false;
+        const prior=finnishPreviousProgramme(section);
+        return prior==="7a7b657413fd4ee8d1d2447f3b1613187c3cca46c01256d9ef83745f4f1693c6" ||
+          prior===finnishPreviousProgramme(result);
+      }
       if (today >= renewal && id === "fi-holiday-club-vierumaen-kylpyla") {
         // Keep only already verified January visits with their original
         // proof. The weekly page alone does not establish a holiday visit.
@@ -708,6 +725,10 @@ function adapter(id, url, title, through, read, options = {}) {
       assertEdition(source, through);
       if (dateIn(source) < "2026-12-11" || source.url !== url || facilityId !== id) throw new Error("Unexpected spa source or date");
       const schedule = read(spaPage(html, url, title, options.pageOptions), extraHtml, source);
+      if (id==="fi-regatta-spa" && dateIn(source)>="2026-12-31" &&
+          schedule.exceptions.some(e=>e.from==="2026-12-31" && !e.unconfirmed) &&
+          reviewedArticleFingerprint(html,url).digest!=="add173c5e80410c6ed9aeb7f3a9d1ab7fed4b14949110062badbcedf85cd8ed5")
+        throw Error("Changed Finnish Regatta public tariff or notice");
       const result = ({ label, week, exceptions, notes = [], entry, validFrom = "2026-12-11", validTo = through }) => {
         if (validFrom > dateIn(source) || dateIn(source) > validTo || validTo > through)
           throw new Error("Spa schedule outside its stated validity");

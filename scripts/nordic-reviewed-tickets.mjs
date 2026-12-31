@@ -16,8 +16,8 @@ function sameOffer(active, review) {
 // A later seed merge can otherwise append the original price list again
 // if the operator changed its URL, ticket title or conditions.
 export function isSupersededNordicTicket(section, entry) {
-  const [review] = nordicTicketReviews.get(section.id) ?? [];
-  return Boolean(review?.previous && isDeepStrictEqual(entry, review.previous) &&
+  return (nordicTicketReviews.get(section.id) ?? []).some(review =>
+    review.previous && isDeepStrictEqual(entry, review.previous) &&
     section.admission?.some(offer => sameOffer(offer, review)));
 }
 
@@ -47,8 +47,10 @@ export function recordNordicTicket(section, review, source, rechecked = false) {
 }
 
 export function applyNordicTicketReview(market, facility, section, entry, checkedAt) {
-  const [review] = nordicTicketReviews.get(section.id) ?? [];
-  if (!isNordicReviewDestination(market, facility, section, entry, review, checkedAt) ||
-      (review.until && !(Date.parse(checkedAt) < Date.parse(review.until)))) return false;
-  return recordNordicTicket(section, review, { url: review.url, checkedAt: review.checkedAt });
+  for (const review of nordicTicketReviews.get(section.id) ?? []) {
+    if (!isNordicReviewDestination(market, facility, section, entry, review, checkedAt) ||
+        (review.until && !(Date.parse(checkedAt) < Date.parse(review.until)))) continue;
+    if (recordNordicTicket(section, review, { url: review.url, checkedAt: review.checkedAt })) return true;
+  }
+  return false;
 }

@@ -262,3 +262,29 @@ test("Only a successful replacement removes the old price from visitor copy, eve
     assert.deepEqual(next.admission, refreshed, id);
   }
 });
+
+test("Árborg adopted 2027 tariff serves both named pools only after local midnight", () => {
+  const facilities = [site("sundholl-selfoss"), site("sundlaugin-stokkseyri")];
+  const pages = facilities.map(f => pageFor(f, "2027-01-01T00:00:00Z"));
+  assert.equal(pages[0].url, pages[1].url);
+  assert.equal(pages[0].slot, pages[1].slot);
+  for (const [i, facility] of facilities.entries()) {
+    const section = facility.sections[0], page = pages[i], rule = page.rules.find(r => r.offer);
+    const original = structuredClone(section);
+    assert.equal(pageFor(facility, "2026-12-31T23:59:59Z"), undefined);
+    assert.equal(pageFor(facility, "2027-12-31T00:00:00Z"), undefined);
+    assert.ok(rule.pdfPage);
+    assert.deepEqual(rule.offer.prices, ["Fullorðnir 18–66 ára 1.940 ISK", "Börn 10–17 ára 365 ISK",
+      "67 ára og eldri 500 ISK", "Börn yngri en 10 ára ókeypis"]);
+    assert.equal(recordNordicTicket(section, rule, {url:rule.url, checkedAt:rule.checkedAt}), false);
+    assert.deepEqual(section, original);
+    assert.throws(() => applyNordicReviewedArticle(page, section, Buffer.from("%PDF-changed"), at), /changed/);
+    assert.deepEqual(section, original);
+    assert.equal(recordNordicTicket(section, rule, {url:rule.url, checkedAt:at}, true), true);
+    assert.deepEqual(section.admission, [{...rule.offer, url:rule.url, checkedAt:at}]);
+    section.admission[0].prices = ["Independent review"];
+    const edited = structuredClone(section);
+    assert.equal(recordNordicTicket(section, rule, {url:rule.url, checkedAt: "2027-01-04T00:00:00Z"}, true), false);
+    assert.deepEqual(section, edited);
+  }
+});

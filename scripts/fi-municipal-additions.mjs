@@ -212,6 +212,15 @@ const harjavaltaImages=[
 // edition to summer break end 2027-08-08: Easter 26.-27.3. 10-16,
 // 28.-29.3. closed, 30.4.-1.5. closed, 6.5. and 9.5. 10-16, summer
 // break closed 14.6.-8.8.2027. Recheck late July 2027 for autumn.
+export function reviewHarjavaltaOperatingText(text,source) {
+  const known="Halli on suljettu to 31.12.26 – pe 1.1.2027.";
+  const phrases=["Lipunmyynti sulkeutuu tuntia ennen sulkemista.","Uintiaika päättyy 30 min ennen sulkemista."];
+  // The new visible banner corroborates exactly the already reviewed
+  // December 31–January 1 closure in both attached operating posters.
+  if(dateIn(source)>="2026-12-31" && text.includes(clean(known))) phrases.push(known);
+  requireCopy(text,phrases);
+  return weekdays(text,"Aukioloajat Uimahalli","klo");
+}
 const harjavalta=pool({
   id:"fi-harjavallan-uimahalli",title:"Aukioloajat - Harjavallan kaupunki",through:"2027-08-08",
   url:"https://www.harjavalta.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-uimahalli/aukioloajat/",
@@ -219,8 +228,7 @@ const harjavalta=pool({
   read(page,source,through,proof) {
     linked(page,source.url,harjavaltaImages,proof);
     const text=page.text.split("Kuntosali")[0];
-    requireCopy(text,["Lipunmyynti sulkeutuu tuntia ennen sulkemista.","Uintiaika päättyy 30 min ennen sulkemista."]);
-    const result=programme(source,through,weekdays(text,"Aukioloajat Uimahalli","klo"),standard,
+    const result=programme(source,through,reviewHarjavaltaOperatingText(text,source),standard,
       [[21,27],[28,28,"14-20"],[29,29,"6-20"],[30,30,"8-20"],[31,1],[6,6,"10-16"]]);
     for (const [from,to,range] of [["2027-03-26","2027-03-27","10-16"],["2027-03-28","2027-03-29",""],
         ["2027-04-30","2027-05-01",""],["2027-05-06","2027-05-06","10-16"],

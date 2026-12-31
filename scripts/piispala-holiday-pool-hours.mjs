@@ -1,4 +1,5 @@
 import { load } from "cheerio";
+import { finnishPreviousProgramme } from "./finnish-year-end-hours.mjs";
 import { fetchSourceResponse, readSourceResponse } from "./source-response.mjs";
 
 const id="fi-piispalan-uimahalli";
@@ -12,6 +13,7 @@ const pdf="https://kannonkoski.fi/sites/default/files/tiedostot/Kannonkoskiset/K
 const etag='"a3ca86-661131fcc0080"';
 const from="2026-12-11";
 const through="2027-01-15";
+const reviewed="2026-12-31";
 const inFinland=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Helsinki"});
 const norm=t=>t.replace(/[–—−]/gu,"-").replace(/\s+/gu," ").trim();
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -99,23 +101,37 @@ export const piispalaHolidayPool={
     const heading=main.find("td > h5").filter((_i,e)=>norm($(e).text())==="Uimahalli");
     const active=heading.add(heading.nextUntil("h5"));
     const entries=active.toArray().map(e=>[e.name,lines($,e)]);
-    const adjacent=entries[3];
-    check(heading.length===1 && same(entries.slice(0,3),rows) &&
-      entries.length===4 && same(adjacent,["p",["Voit ostaa kertakäyttöisen pefletin vastaanotostamme hintaan 0,50€/kpl."]]),"scoped operator schedule");
+    const adjacent=["p",["Voit ostaa kertakäyttöisen pefletin vastaanotostamme hintaan 0,50€/kpl."]];
+    // December 31 current edition removed all ordinary and holiday rows
+    // through December 26. The remaining published windows and maintenance
+    // closure must still be exact. Do not refresh elapsed removed dates.
+    const currentRows=[rows[0],["p",[rows[2][1][0],...rows[2][1].slice(4)]],adjacent];
+    const current=day>=reviewed && same(entries,currentRows);
+    check(heading.length===1 && (current || same(entries,[...rows,adjacent])),"scoped operator schedule");
     check(!competing($,main,active.toArray()),"operational notice");
 
     const names=[["swim","Yleisuinti"],["entry","Sisäänpääsy"]];
     return {
-      hours:names.map(([kind,label])=>({kind,label,source,validFrom:from,validTo:through,week:Array(7).fill(null),
+      hours:names.map(([kind,label])=>({kind,label,source,validFrom:current?reviewed:from,validTo:through,week:Array(7).fill(null),
         ...(kind==="swim" && {facilityOnly:true}),
         notes:kind==="swim" ? ["Merkityt ajat ovat uimahallin julkaistuja poikkeusaukioloaikoja. Erikseen julkaistua viimeistä sisäänpääsy- tai altaasta poistumisaikaa ei ole vahvistettu. Revontuliuinti on erillinen ohjelma osana ilmoitettuja aikoja."] :
           ["Viimeistä sisäänpääsyaikaa ei ole vahvistettu."],
       })),
       exceptions:[
-        ...dated.map(([date,slots])=>({kind:"swim",label:"Yleisuinti",from:date,to:date,intervals:slots.map(([start,end])=>({start,end}))})),
+        ...dated.filter(([date])=>!current || date>=reviewed).map(([date,slots])=>({kind:"swim",label:"Yleisuinti",from:date,to:date,intervals:slots.map(([start,end])=>({start,end}))})),
         ...names.map(([kind,label])=>({kind,label,from:"2027-01-11",to:"2027-01-15",intervals:[]})),
       ],
       hoursSupplement:{...source,url:pdf+"#page=4"},
     };
+  },
+  ownsPrevious(section,result,now) {
+    if(result.hours[0].validFrom!==reviewed)return true;
+    const source=section.sources?.hours,supplement=section.sources?.hoursSupplement;
+    if(section.holidays?.length || section.closure || section.sources?.specialHours || source?.url!==url ||
+      !Number.isFinite(Date.parse(source.checkedAt)) || Date.parse(source.checkedAt)>+new Date(now) ||
+      supplement?.url!==pdf+"#page=4" || supplement.checkedAt!==source.checkedAt ||
+      section.hours.some(h=>h.source?.url!==url || h.source?.checkedAt!==source.checkedAt))return false;
+    const old=finnishPreviousProgramme(section);
+    return old==="3d054a550cb3ace734bdebcbccbff446462a9cb48215cfb287e694a35931085f" || old===finnishPreviousProgramme(result);
   },
 };

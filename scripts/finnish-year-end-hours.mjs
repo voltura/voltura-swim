@@ -841,6 +841,9 @@ export const finnishYearEndEditions = [
   { id: "fi-linnoituksen-uimahalli", code: "075", name: "Linnoituksen uimahalli",
     url: "https://www.hamina.fi/hyvinvointi-vapaa-aika/liikkuva-hamina/liikuntapaikat-ja-tilat/linnoituksen-uimahalli/",
     proof: "94e953b016e0bfd84338765391a4180555e0504ae1983632366f61a2e9d9c476",
+    // The December 31 edition drops elapsed holiday rows but retains the
+    // published New Year and January 2 weekend/ticket changes.
+    alternate: "f7cb53b25fab4f85fcd42b289da883d1af7c2ffca8911e14710bbac1bd24ea20",
     previous: "0303ca65dc3742ad18e93f92a176803d7d3001d1e291314baf81afb5029d2a0b",
     schedule: linnoitus },
   { id: "fi-virkistysuimala-neidonkeidas", code: "444", name: "Virkistysuimala Neidonkeidas",

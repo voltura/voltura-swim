@@ -1,3 +1,4 @@
+import { parliamentSpaForRefresh } from "./parliament-spa-hours.mjs";
 import { hreyfingForRefresh } from "./hreyfing-spa-hours.mjs";
 // Wired registry — scripts/prepare-nordic-catalogue.mjs refreshes exactly
 // these Icelandic venues. Built from the venue-level `*VenuesForRefresh()`
@@ -88,6 +89,7 @@ import { vogarVenuesForRefresh } from "./vogar-pool-hours.mjs";
 // public/pilots/is/catalog.v1.json. Brattahlíð is the Patreksfjörður pool
 // (the catalogue facility carries the Brattahlíð page as its website).
 const slugToId = {
+  "parliament-spa": "is-parliament-spa",
   "hreyfing-spa": "is-hreyfing-spa",
   ...Object.fromEntries(icelandWinterPools.map(({slug}) => [slug, "is-" + slug])),
   ...Object.fromEntries(partialWinterPools.map(({slug}) => [slug, "is-" + slug])),
@@ -163,6 +165,7 @@ const slugToId = {
   "stykkisholmur": "is-sundlaug-stykkisholms",
   "vestmannaeyjar": "is-sundlaug-vestmannaeyja",
   "brattahlid": "is-sundlaug-patreksfjardar",
+  "bylta": "is-bylta",
   "talknafjordur": "is-sundlaug-talknafjardar",
   "thingeyjarsveit-laugum": "is-sundlaugin-laugum",
   "thingeyjarsveit-storutjornum": "is-sundlaugin-storutjornum",
@@ -226,6 +229,7 @@ const descriptors = [
   ...outdoorBathingVenuesForRefresh(),
   ...icelandSpaVenuesForRefresh(),
   hreyfingForRefresh(),
+  parliamentSpaForRefresh(),
   ...rangarthingYtraVenuesForRefresh(),
   ...reykjanesbaerVenuesForRefresh(),
   ...seltjarnarnesVenuesForRefresh(),

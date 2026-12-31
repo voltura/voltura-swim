@@ -429,44 +429,50 @@ for (const seed of [denmark, norway, iceland]) {
   test(seed.market + " operator tariffs keep admission conditions and independent prices intact", () => {
     for (const [id, rules] of nordicTicketReviews) {
       if (!id.startsWith(seed.market + "-")) continue;
-      assert.equal(rules.length, 1, id);
-      const [rule] = rules;
-      const owner = seed.facilities.find(f => f.id === (rule.facilityId ?? id));
-      const entry = { facility: owner, section: owner.sections.find(s => s.id === id) };
-      const draft = structuredClone(owner);
-      const section = draft.sections.find(s => s.id === id);
-      publicDaySpaAccess(section);
-      delete section.admission;
-      const apply = at => applyNordicTicketReview(seed.market, draft, section, entry, at);
-      assert.equal(apply(before), false);
-      if (rule.until) assert.equal(apply(rule.until), false);
-      section.website += "?replaced";
-      assert.equal(apply(after), false);
-      section.website = entry.section.website;
-      const at = rule.from ?? after;
-      if (rule.from) {
-        const early = new Date(Date.parse(rule.from) - 1).toISOString();
-        const planned = date => nordicReviewedArticles(seed.market, draft, date, true)
-          .some(page => page.rules.includes(rule));
-        assert.equal(planned(early), false);
-        assert.equal(planned(at), true);
-        assert.equal(apply(early), false);
-        assert.equal(apply(at), false);
-        assert.equal(recordNordicTicket(section, rule, { url: rule.url, checkedAt: early }, true), false);
-        assert.equal(recordNordicTicket(section, rule, { url: rule.url, checkedAt: at }, true), true, id);
-      } else {
-        assert.equal(apply(at), true, id);
+      // An operator may publish successive, non-overlapping editions of
+      // the same tariff. Check every edition independently.
+      const ordered = [...rules].sort((a,b)=>Date.parse(a.from ?? a.checkedAt)-Date.parse(b.from ?? b.checkedAt));
+      for (let i=1;i<ordered.length;i++) {
+        assert.ok(ordered[i-1].until && Date.parse(ordered[i-1].until) <= Date.parse(ordered[i].from ?? ordered[i].checkedAt),id);
       }
-      assert.deepEqual(section.admission, [{ url: rule.url, checkedAt: rule.from ?? rule.checkedAt, ...rule.offer }], id);
-      assert.ok(rule.proofs.length && rule.offer.prices.length && rule.offer.scope.trim());
-      assert.equal(apply(after), false);
-      const source = { url: rule.url, checkedAt: at };
-      assert.equal(recordNordicTicket(section, rule, source, true), true);
-      assert.equal(section.admission[0].checkedAt, at);
-      section.admission[0].prices = ["Independent correction"];
-      const prior = structuredClone(section);
-      assert.equal(recordNordicTicket(section, rule, source, true), false);
-      assert.deepEqual(section, prior);
+      for (const rule of ordered) {
+        const owner = seed.facilities.find(f => f.id === (rule.facilityId ?? id));
+        const entry = { facility: owner, section: owner.sections.find(s => s.id === id) };
+        const draft = structuredClone(owner);
+        const section = draft.sections.find(s => s.id === id);
+        publicDaySpaAccess(section);
+        delete section.admission;
+        const apply = at => applyNordicTicketReview(seed.market, draft, section, entry, at);
+        assert.equal(apply(before), false);
+        if (rule.until) assert.equal(apply(rule.until), false);
+        section.website += "?replaced";
+        assert.equal(apply(after), false);
+        section.website = entry.section.website;
+        const at = rule.from ?? after;
+        if (rule.from) {
+          const early = new Date(Date.parse(rule.from) - 1).toISOString();
+          const planned = date => nordicReviewedArticles(seed.market, draft, date, true)
+            .some(page => page.rules.includes(rule));
+          assert.equal(planned(early), false);
+          assert.equal(planned(at), true);
+          assert.equal(apply(early), false);
+          assert.equal(apply(at), false);
+          assert.equal(recordNordicTicket(section, rule, { url: rule.url, checkedAt: early }, true), false);
+          assert.equal(recordNordicTicket(section, rule, { url: rule.url, checkedAt: at }, true), true, id);
+        } else {
+          assert.equal(apply(at), true, id);
+        }
+        assert.deepEqual(section.admission, [{ url: rule.url, checkedAt: rule.from ?? rule.checkedAt, ...rule.offer }], id);
+        assert.ok(rule.proofs.length && rule.offer.prices.length && rule.offer.scope.trim());
+        assert.equal(apply(after), false);
+        const source = { url: rule.url, checkedAt: at };
+        assert.equal(recordNordicTicket(section, rule, source, true), true);
+        assert.equal(section.admission[0].checkedAt, at);
+        section.admission[0].prices = ["Independent correction"];
+        const prior = structuredClone(section);
+        assert.equal(recordNordicTicket(section, rule, source, true), false);
+        assert.deepEqual(section, prior);
+      }
     }
   });
 }

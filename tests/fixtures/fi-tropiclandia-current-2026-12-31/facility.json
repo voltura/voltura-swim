@@ -1,0 +1,309 @@
+{
+  "id": "fi-tropiclandia",
+  "name": "Tropiclandia",
+  "municipality": "Vaasa",
+  "municipalityCode": "905",
+  "operator": "",
+  "directory": "https://api.lipas.fi/v1/sports-place-types/3130",
+  "sections": [
+    {
+      "id": "fi-tropiclandia",
+      "name": "Tropiclandia",
+      "website": "https://www.tropiclandia.fi/",
+      "environment": "indoor",
+      "address": "Kesäpolku 1, 65170 Vaasa",
+      "location": [
+        63.0877677774322,
+        21.5867688389432
+      ],
+      "hours": [
+        {
+          "label": "Yleisöuinti",
+          "kind": "swim",
+          "week": [
+            [
+              {
+                "start": 480,
+                "end": 1170
+              }
+            ],
+            [
+              {
+                "start": 480,
+                "end": 1170
+              }
+            ],
+            [
+              {
+                "start": 480,
+                "end": 1170
+              }
+            ],
+            [
+              {
+                "start": 480,
+                "end": 1170
+              }
+            ],
+            [
+              {
+                "start": 480,
+                "end": 1170
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 1170
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 1170
+              }
+            ]
+          ],
+          "validFrom": "2026-12-08",
+          "validTo": "2027-01-31",
+          "source": {
+            "url": "https://www.tropiclandia.fi/hinnat-aukioloajat/aukioloajat/",
+            "checkedAt": "2026-12-27T09:16:39.153Z"
+          },
+          "notes": []
+        }
+      ],
+      "holidays": [],
+      "exceptions": [
+        {
+          "from": "2026-12-23",
+          "to": "2026-12-23",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 480,
+              "end": 1170
+            }
+          ]
+        },
+        {
+          "from": "2026-12-24",
+          "to": "2026-12-24",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 660,
+              "end": 870
+            }
+          ]
+        },
+        {
+          "from": "2026-12-25",
+          "to": "2026-12-25",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 660,
+              "end": 870
+            }
+          ]
+        },
+        {
+          "from": "2026-12-26",
+          "to": "2026-12-26",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 600,
+              "end": 1170
+            }
+          ]
+        },
+        {
+          "from": "2026-12-31",
+          "to": "2026-12-31",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 480,
+              "end": 1170
+            }
+          ]
+        },
+        {
+          "from": "2027-01-01",
+          "to": "2027-01-01",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 600,
+              "end": 1170
+            }
+          ]
+        },
+        {
+          "from": "2027-01-06",
+          "to": "2027-01-06",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 600,
+              "end": 1170
+            }
+          ]
+        }
+      ],
+      "notices": [],
+      "pools": [
+        {
+          "name": "Pääallas",
+          "length": 50,
+          "kind": "lap",
+          "temperature": 31,
+          "temperatureSource": {
+            "url": "https://api.lipas.fi/v1/sports-places/505774",
+            "checkedAt": "2026-12-07T17:43:22.149Z"
+          }
+        },
+        {
+          "name": "Allas 2",
+          "length": 5,
+          "temperature": 31,
+          "temperatureSource": {
+            "url": "https://api.lipas.fi/v1/sports-places/505774",
+            "checkedAt": "2026-12-07T17:43:22.149Z"
+          }
+        }
+      ],
+      "amenities": {
+        "sauna": {
+          "available": true,
+          "source": {
+            "url": "https://www.tropiclandia.fi/attraction/allasosasto/porealtaat-ja-saunat/",
+            "checkedAt": "2026-12-12T00:48:00.000Z"
+          }
+        },
+        "hotTub": {
+          "available": true,
+          "source": {
+            "url": "https://www.tropiclandia.fi/attraction/allasosasto/porealtaat-ja-saunat/",
+            "checkedAt": "2026-12-12T00:48:00.000Z"
+          }
+        },
+        "gym": {
+          "available": null
+        },
+        "classes": {
+          "available": true,
+          "source": {
+            "url": "https://www.tropiclandia.fi/hinnat-aukioloajat/aukioloajat/",
+            "checkedAt": "2026-12-12T06:50:00Z"
+          }
+        },
+        "cafe": {
+          "available": true,
+          "source": {
+            "url": "https://www.tropiclandia.fi/ravintolapalvelut/",
+            "checkedAt": "2026-12-12T00:48:00.000Z"
+          }
+        },
+        "relaxArea": {
+          "available": true,
+          "source": {
+            "url": "https://www.tropiclandia.fi/attraction/allasosasto/porealtaat-ja-saunat/",
+            "checkedAt": "2026-12-12T06:50:00Z"
+          }
+        },
+        "babysim": {
+          "available": true,
+          "source": {
+            "url": "https://www.tropiclandia.fi/toiminnot/vauvauinti/",
+            "checkedAt": "2026-12-13T01:45:00.000Z"
+          }
+        },
+        "divingTower": {
+          "available": false,
+          "source": {
+            "url": "https://www.tropiclandia.fi/en/good-to-know/rules/",
+            "checkedAt": "2026-12-13T12:00:00.000Z"
+          }
+        }
+      },
+      "schedules": [],
+      "booking": [],
+      "sources": {
+        "hours": {
+          "url": "https://www.tropiclandia.fi/hinnat-aukioloajat/aukioloajat/",
+          "checkedAt": "2026-12-27T09:16:39.153Z"
+        },
+        "facts": {
+          "url": "https://api.lipas.fi/v1/sports-places/505774",
+          "checkedAt": "2026-12-07T17:43:22.149Z"
+        },
+        "visit": {
+          "url": "https://www.tropiclandia.fi/attraction/allasosasto/porealtaat-ja-saunat/",
+          "checkedAt": "2026-12-30T04:23:20.341Z"
+        }
+      },
+      "visit": {
+        "notes": [
+          "Riisu uima-asu ennen saunaan menoa."
+        ],
+        "links": [
+          {
+            "title": "Aukiolo ja sisäänpääsy",
+            "url": "https://www.tropiclandia.fi/"
+          },
+          {
+            "title": "LIPAS · Jyväskylän yliopisto",
+            "url": "https://api.lipas.fi/v1/sports-places/505774"
+          },
+          {
+            "title": "CC BY 4.0",
+            "url": "https://creativecommons.org/licenses/by/4.0/"
+          },
+          {
+            "title": "Käyntitiedot",
+            "url": "https://www.tropiclandia.fi/attraction/allasosasto/porealtaat-ja-saunat/"
+          }
+        ]
+      },
+      "contact": {
+        "phone": "020 796 1300",
+        "phoneSource": "https://api.lipas.fi/v1/sports-places/505774",
+        "email": "info.tropiclandia@puuhagroup.com",
+        "emailSource": "https://api.lipas.fi/v1/sports-places/505774"
+      },
+      "photos": [
+        {
+          "url": "https://www.tropiclandia.fi/wp-content/uploads/2025/03/SPA-tausta_OIKEA-scaled-1-2048x1362.webp",
+          "source": "https://www.tropiclandia.fi/",
+          "publisher": "tropiclandia.fi",
+          "caption": "Simbassäng",
+          "cover": true
+        }
+      ],
+      "admission": [
+        {
+          "title": "Prices",
+          "prices": [
+            "Aikuiset 21 €",
+            "Lapset 4–12 v. 16,50 €",
+            "Perhelippu (2+2) 64 €",
+            "Opiskelijat 17 €",
+            "Seniorit 17 €",
+            "Lapset 0–3 v. maksutta",
+            "Arkipäivän erikoishinta (ei arkipyhinä) 14,50 €",
+            "Aamu-uinti ma–pe 8–11, arkipyhinä 8–10: 8,75 €"
+          ],
+          "terms": [
+            "Vesijumppa klo 9: 8,75 €. Sarjaliput voimassa syys–toukokuussa: aikuiset 10x 170 €, lapset 4–12 v. 10x 145 €.",
+            "Alle 10-vuotiaat uimataidottomat vain 18 vuotta täyttäneen seurassa."
+          ],
+          "url": "https://www.tropiclandia.fi/en/prices-opening-hours/prices/",
+          "checkedAt": "2026-12-30T09:23:37.828Z"
+        }
+      ]
+    }
+  ]
+}

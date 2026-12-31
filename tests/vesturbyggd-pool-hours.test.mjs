@@ -55,6 +55,6 @@ test("Vesturbyggð: throws on the stale Friday close and an unknown pool", () =>
   assert.throws(() => parseVesturbyggdPool(brattahlid, source, "bylta"), /Unknown/);
 });
 
-test("Vesturbyggð: refresh descriptors cover 2 pools", () => {
-  assert.equal(vesturbyggdVenuesForRefresh().length, 2);
+test("Vesturbyggð: refresh descriptors cover two pools and one facility entry", () => {
+  assert.equal(vesturbyggdVenuesForRefresh().length, 3);
 });

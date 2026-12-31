@@ -1,0 +1,140 @@
+{
+  "id": "fi-lehtimaen-opiston-uimahalli",
+  "name": "Lehtimäen Opiston uimahalli",
+  "municipality": "Alajärvi",
+  "municipalityCode": "005",
+  "operator": "Lehtimäen Opisto",
+  "directory": "https://api.lipas.fi/v1/sports-places/?typeCodes=3110",
+  "sections": [
+    {
+      "id": "fi-lehtimaen-opiston-uimahalli",
+      "name": "Lehtimäen Opiston uimahalli",
+      "website": "https://www.lehtimaenopisto.fi/palvelut/",
+      "environment": "indoor",
+      "address": "Opistotie 1, 63500 Lehtimäki",
+      "location": [
+        62.8198535935414,
+        23.9459280979934
+      ],
+      "reservationOnly": true,
+      "hours": [],
+      "holidays": [],
+      "exceptions": [],
+      "notices": [],
+      "pools": [],
+      "amenities": {
+        "sauna": {
+          "available": true,
+          "source": {
+            "url": "https://www.lehtimaenopisto.fi/palvelut/",
+            "checkedAt": "2026-12-07T17:54:55.179Z"
+          }
+        },
+        "hotTub": {
+          "available": null
+        },
+        "gym": {
+          "available": true,
+          "source": {
+            "url": "https://www.lehtimaenopisto.fi/palvelut/",
+            "checkedAt": "2026-12-12T06:33:00.000Z"
+          }
+        },
+        "classes": {
+          "available": null
+        },
+        "cafe": {
+          "available": true,
+          "source": {
+            "url": "https://www.lehtimaenopisto.fi/palvelut/",
+            "checkedAt": "2026-12-12T06:33:00.000Z"
+          }
+        }
+      },
+      "schedules": [],
+      "booking": [
+        {
+          "title": "Varaa uintivuoro",
+          "url": "https://www.lehtimaenopisto.fi/palvelut/"
+        }
+      ],
+      "sources": {
+        "hours": {
+          "url": "https://www.lehtimaenopisto.fi/palvelut/",
+          "checkedAt": ""
+        },
+        "facts": {
+          "url": "https://api.lipas.fi/v1/sports-places/505923",
+          "checkedAt": "2026-12-07T17:54:55.179Z"
+        },
+        "contact": {
+          "url": "https://www.lehtimaenopisto.fi/palvelut/",
+          "checkedAt": "2026-12-30T04:25:09.983Z"
+        }
+      },
+      "visit": {
+        "notes": [
+          "Varaa uimahalli opistolta etukäteen. Yleisöuintivuoroja ei tällä hetkellä järjestetä."
+        ],
+        "links": [
+          {
+            "title": "Aukiolo ja sisäänpääsy",
+            "url": "https://www.lehtimaenopisto.fi/palvelut/"
+          },
+          {
+            "title": "LIPAS · Jyväskylän yliopisto",
+            "url": "https://api.lipas.fi/v1/sports-places/505923"
+          },
+          {
+            "title": "CC BY 4.0",
+            "url": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      },
+      "contact": {
+        "source": "https://www.lehtimaenopisto.fi/palvelut/",
+        "phone": "040 035 3826",
+        "phoneSource": "https://api.lipas.fi/v1/sports-places/505923",
+        "email": "info@lehopisto.fi",
+        "emailSource": "https://www.lehtimaenopisto.fi/palvelut/"
+      },
+      "photos": [
+        {
+          "url": "https://www.lehtimaenopisto.fi/images/kuvapankki/maxi/kelan-kurssit-ja-terapia-9_64.jpeg",
+          "source": "https://www.lehtimaenopisto.fi/palvelut/",
+          "publisher": "Lehtimäen Opisto",
+          "caption": "Simbassäng",
+          "cover": false
+        },
+        {
+          "url": "https://www.lehtimaenopisto.fi/content/img/header/lehtimaen-opisto-ulkokuva.jpg",
+          "source": "https://www.lehtimaenopisto.fi/",
+          "publisher": "Lehtimäen Opisto",
+          "caption": "Lehtimäen Opisto i Alajärvi",
+          "cover": true
+        }
+      ],
+      "admission": [
+        {
+          "url": "https://www.lehtimaenopisto.fi/palvelut/uimahalli-ja-tilavuokrat/",
+          "checkedAt": "2026-12-12T05:05:00.000Z",
+          "title": "Uimahallin hinnasto yleisölle",
+          "prices": [
+            "Aikuiset 8,00 €",
+            "Lapset (6–15 v) 5,00 €",
+            "Eläkeläiset / opiskelijat 6,50 €",
+            "Alle 6-vuotiaat aikuisen seurassa ilmaiseksi",
+            "Sarjaliput: 20 kpl 144,00 €, 30 kpl 200,00 €, 50 kpl 350,00 €",
+            "Sarjaliput eläkeläiset/opiskelijat: 20 kpl 104,00 €",
+            "Kuntosali sis. uinnin 13,00 €/henkilö (eläkeläiset 10,00 €)"
+          ],
+          "terms": [
+            "Uimahalli on tällä hetkellä lähinnä opiston omassa käytössä; yleisöuinteja ei toistaiseksi järjestetä — varmista saatavuus opistolta (040 035 3826).",
+            "Hinnasto on päiväämätön; tarkista ajantasaisuus ennen käyntiä.",
+            "Tilaussaunat: 1 sauna 100,00 € (max 15 hlö), 2 saunaa 120,00 € (max 20 hlö)."
+          ]
+        }
+      ]
+    }
+  ]
+}

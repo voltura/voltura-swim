@@ -1,0 +1,616 @@
+[
+  {
+    "id": "fi-linnoituksen-uimahalli",
+    "name": "Linnoituksen uimahalli",
+    "municipality": "Hamina",
+    "municipalityCode": "075",
+    "operator": "Hamina",
+    "directory": "https://api.lipas.fi/v1/sports-place-types/3110",
+    "sections": [
+      {
+        "id": "fi-linnoituksen-uimahalli",
+        "name": "Linnoituksen uimahalli",
+        "website": "https://www.hamina.fi/hyvinvointi-vapaa-aika/liikkuva-hamina/liikuntapaikat-ja-tilat/linnoituksen-uimahalli/",
+        "environment": "indoor",
+        "address": "Puistokatu 1, 49400 Hamina",
+        "location": [
+          60.567684625858,
+          27.1914022145464
+        ],
+        "hours": [
+          {
+            "label": "Yleisöuinti",
+            "kind": "swim",
+            "week": [
+              [
+                {
+                  "start": 720,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 390,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 390,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 390,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 390,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 1050
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 1050
+                }
+              ]
+            ],
+            "validFrom": "2026-12-30",
+            "validTo": "2027-01-31",
+            "source": {
+              "url": "https://www.hamina.fi/hyvinvointi-vapaa-aika/liikkuva-hamina/liikuntapaikat-ja-tilat/linnoituksen-uimahalli/",
+              "checkedAt": "2026-12-30T13:15:02.460Z"
+            },
+            "notes": [
+              "Uintiaika on kaksi tuntia. Ulkoaltailla on omat säästä riippuvat aukioloaikansa."
+            ]
+          },
+          {
+            "label": "Kassa",
+            "kind": "entry",
+            "week": [
+              [
+                {
+                  "start": 720,
+                  "end": 1185
+                }
+              ],
+              [
+                {
+                  "start": 390,
+                  "end": 1185
+                }
+              ],
+              [
+                {
+                  "start": 390,
+                  "end": 1185
+                }
+              ],
+              [
+                {
+                  "start": 390,
+                  "end": 1185
+                }
+              ],
+              [
+                {
+                  "start": 390,
+                  "end": 1185
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 1005
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 1005
+                }
+              ]
+            ],
+            "validFrom": "2026-12-30",
+            "validTo": "2027-01-31",
+            "source": {
+              "url": "https://www.hamina.fi/hyvinvointi-vapaa-aika/liikkuva-hamina/liikuntapaikat-ja-tilat/linnoituksen-uimahalli/",
+              "checkedAt": "2026-12-30T13:15:02.460Z"
+            },
+            "notes": []
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "from": "2026-12-31",
+            "to": "2026-12-31",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 390,
+                "end": 810
+              }
+            ]
+          },
+          {
+            "from": "2027-01-01",
+            "to": "2027-01-01",
+            "kind": "swim",
+            "intervals": []
+          },
+          {
+            "from": "2027-01-06",
+            "to": "2027-01-06",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 660,
+                "end": 1110
+              }
+            ]
+          },
+          {
+            "from": "2026-12-30",
+            "to": "2026-12-30",
+            "kind": "entry",
+            "intervals": [
+              {
+                "start": 390,
+                "end": 1200
+              }
+            ]
+          },
+          {
+            "from": "2026-12-31",
+            "to": "2026-12-31",
+            "kind": "entry",
+            "intervals": [
+              {
+                "start": 390,
+                "end": 780
+              }
+            ]
+          },
+          {
+            "from": "2027-01-01",
+            "to": "2027-01-01",
+            "kind": "entry",
+            "intervals": []
+          },
+          {
+            "from": "2027-01-06",
+            "to": "2027-01-06",
+            "kind": "entry",
+            "intervals": [
+              {
+                "start": 660,
+                "end": 1065
+              }
+            ]
+          }
+        ],
+        "notices": [],
+        "pools": [
+          {
+            "name": "Pääallas",
+            "length": 25,
+            "kind": "lap",
+            "temperature": 28,
+            "temperatureSource": {
+              "url": "https://api.lipas.fi/v1/sports-places/516719",
+              "checkedAt": "2026-12-07T17:43:22.149Z"
+            }
+          },
+          {
+            "name": "Allas 2",
+            "length": 11,
+            "temperature": 28,
+            "temperatureSource": {
+              "url": "https://api.lipas.fi/v1/sports-places/516719",
+              "checkedAt": "2026-12-07T17:43:22.149Z"
+            }
+          },
+          {
+            "name": "Allas 3",
+            "length": 7,
+            "temperature": [
+              30,
+              30
+            ],
+            "temperatureSource": {
+              "url": "https://www.hamina.fi/en/hyvinvointi-vapaa-aika/liikkuva-hamina/liikuntapaikat-ja-tilat/linnoituksen-uimahalli/",
+              "checkedAt": "2026-12-12T08:49:00.000Z"
+            }
+          },
+          {
+            "name": "Kylmäallas",
+            "temperature": [
+              8,
+              8
+            ],
+            "temperatureSource": {
+              "url": "https://www.hamina.fi/en/hyvinvointi-vapaa-aika/liikkuva-hamina/liikuntapaikat-ja-tilat/linnoituksen-uimahalli/",
+              "checkedAt": "2026-12-12T08:49:00.000Z"
+            }
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://www.hamina.fi/hyvinvointi-vapaa-aika/liikkuva-hamina/liikuntapaikat-ja-tilat/linnoituksen-uimahalli/",
+              "checkedAt": "2026-12-12T08:17:18.983Z"
+            }
+          },
+          "hotTub": {
+            "available": true,
+            "source": {
+              "url": "https://www.hamina.fi/hyvinvointi-vapaa-aika/liikkuva-hamina/liikuntapaikat-ja-tilat/linnoituksen-uimahalli/",
+              "checkedAt": "2026-12-12T08:17:18.983Z"
+            }
+          },
+          "gym": {
+            "available": true,
+            "source": {
+              "url": "https://www.hamina.fi/hyvinvointi-vapaa-aika/liikkuva-hamina/liikuntapaikat-ja-tilat/linnoituksen-uimahalli/",
+              "checkedAt": "2026-12-12T08:17:18.983Z"
+            }
+          },
+          "classes": {
+            "available": true,
+            "source": {
+              "url": "https://www.hamina.fi/hyvinvointi-vapaa-aika/liikkuva-hamina/liikuntapaikat-ja-tilat/linnoituksen-uimahalli/",
+              "checkedAt": "2026-12-30T04:25:13.475Z"
+            },
+            "guidance": "Voit tehdä virtuaalivesijumppaa omatoimisesti."
+          },
+          "cafe": {
+            "available": true,
+            "source": {
+              "url": "https://www.suomi.fi/palvelut/palvelupiste/linnoituksen-uimahalli-haminan-kaupunki/f2960bc2-2b9a-451e-a54e-1f136be9e5df",
+              "checkedAt": "2026-12-12T05:26:00.000Z"
+            }
+          },
+          "accessible": {
+            "available": true,
+            "source": {
+              "url": "https://www.hamina.fi/hyvinvointi-vapaa-aika/liikkuva-hamina/liikuntapaikat-ja-tilat/linnoituksen-uimahalli/",
+              "checkedAt": "2026-12-12T08:17:18.983Z"
+            }
+          },
+          "relaxArea": {
+            "available": true,
+            "source": {
+              "url": "https://www.hamina.fi/hyvinvointi-vapaa-aika/liikkuva-hamina/liikuntapaikat-ja-tilat/linnoituksen-uimahalli/",
+              "checkedAt": "2026-12-12"
+            },
+            "note": "Kylmäallas 8 °C, niskahierontasuihkut ja vesihieronta-asemat."
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://www.hamina.fi/hyvinvointi-vapaa-aika/liikkuva-hamina/liikuntapaikat-ja-tilat/linnoituksen-uimahalli/",
+            "checkedAt": "2026-12-30T13:15:02.460Z"
+          },
+          "facts": {
+            "url": "https://api.lipas.fi/v1/sports-places/516719",
+            "checkedAt": "2026-12-07T17:43:22.149Z"
+          },
+          "poolMeasurements": {
+            "url": "https://www.hamina.fi/en/hyvinvointi-vapaa-aika/liikkuva-hamina/liikuntapaikat-ja-tilat/linnoituksen-uimahalli/",
+            "checkedAt": "2026-12-12T08:49:00.000Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Tarkista aukiolo ja yleisövuorot kunnalta tai ylläpitäjältä."
+          ],
+          "links": [
+            {
+              "title": "Aukiolo ja sisäänpääsy",
+              "url": "https://api.lipas.fi/v1/sports-places/516719"
+            },
+            {
+              "title": "LIPAS · Jyväskylän yliopisto",
+              "url": "https://api.lipas.fi/v1/sports-places/516719"
+            },
+            {
+              "title": "CC BY 4.0",
+              "url": "https://creativecommons.org/licenses/by/4.0/"
+            }
+          ]
+        },
+        "contact": {
+          "phone": "040-1991598",
+          "phoneSource": "https://api.lipas.fi/v1/sports-places/516719"
+        },
+        "photos": [
+          {
+            "url": "https://efeh4kjo5c9.exactdn.com/app/uploads/sites/2/2023/11/DJI_0801.jpg?strip=all&webp=70&w=450",
+            "source": "https://www.hamina.fi/hyvinvointi-vapaa-aika/liikkuva-hamina/liikuntapaikat-ja-tilat/linnoituksen-uimahalli/",
+            "publisher": "Hamina",
+            "caption": "Exteriör",
+            "cover": false
+          },
+          {
+            "url": "https://www.hamina.fi/app/uploads/sites/2/2023/12/uimahalli.jpg",
+            "source": "https://www.hamina.fi/uimahalli/",
+            "publisher": "Hamina",
+            "caption": "Simhallen i Fredrikshamn, stora bassängen",
+            "cover": true
+          },
+          {
+            "url": "https://www.hamina.fi/app/uploads/sites/2/2023/11/DJI_0801.jpg",
+            "source": "https://www.hamina.fi/hyvinvointi-vapaa-aika/liikkuva-hamina/liikuntapaikat-ja-tilat/linnoituksen-uimahalli/",
+            "publisher": "Haminan kaupunki",
+            "caption": "Linnoituksen uimahalli ilmasta, Hamina",
+            "cover": false
+          }
+        ],
+        "admission": [
+          {
+            "title": "Kertamaksut ja sarjaliput",
+            "prices": [
+              "Aikuiset 6,00 €",
+              "Lapset 4–16 v. 4,00 €",
+              "Eläkeläiset, opiskelijat, varusmiehet ja työttömät 4,00 €",
+              "Vesijumppa 7,00 €, alennusryhmät 5,00 € (sis. uimahallimaksun)",
+              "Sarjaliput aikuiset 10 kpl 55,00 € / 25 kpl 135,00 € / 50 kpl 260,00 €",
+              "Sarjaliput muut ryhmät 10 kpl 37,00 € / 25 kpl 90,00 € / 50 kpl 170,00 €"
+            ],
+            "terms": [
+              "Uima-aika kaksi tuntia, päättyy 30 minuuttia ennen sulkemista; kassa sulkeutuu tuntia ennen hallia.",
+              "Sarjalippujen ranneke 7 €."
+            ],
+            "url": "https://www.hamina.fi/en/hyvinvointi-vapaa-aika/liikkuva-hamina/liikuntapaikat-ja-tilat/linnoituksen-uimahalli/",
+            "checkedAt": "2026-12-30T09:23:34.484Z"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fi-regatta-spa",
+    "name": "Regatta Spa",
+    "municipality": "Hanko",
+    "municipalityCode": "078",
+    "operator": "",
+    "directory": "https://api.lipas.fi/v1/sports-place-types/3130",
+    "sections": [
+      {
+        "id": "fi-regatta-spa",
+        "name": "Regatta Spa",
+        "website": "https://regattaspahotel.fi/spa-kylpyla/",
+        "environment": "indoor",
+        "address": "Merikatu 2, 10900 Hanko",
+        "location": [
+          59.8205692365396,
+          22.969892174158225
+        ],
+        "spaSource": "https://regattaspahotel.fi/spa-kylpyla/",
+        "spaName": "Regatta Spa",
+        "hours": [
+          {
+            "label": "Regatta Spa",
+            "kind": "swim",
+            "week": [
+              [
+                {
+                  "start": 660,
+                  "end": 1140
+                }
+              ],
+              [
+                {
+                  "start": 660,
+                  "end": 1140
+                }
+              ],
+              [
+                {
+                  "start": 660,
+                  "end": 1140
+                }
+              ],
+              [
+                {
+                  "start": 660,
+                  "end": 1140
+                }
+              ],
+              [
+                {
+                  "start": 660,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 840
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 960
+                }
+              ]
+            ],
+            "validFrom": "2026-12-30",
+            "validTo": "2027-01-31",
+            "source": {
+              "url": "https://regattaspahotel.fi/spa-kylpyla/regatta-span-aukioloajat/",
+              "checkedAt": "2026-12-30T09:16:42.950Z"
+            },
+            "notes": []
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "from": "2026-12-31",
+            "to": "2026-12-31",
+            "kind": "swim",
+            "unconfirmed": true
+          },
+          {
+            "from": "2027-01-01",
+            "to": "2027-01-01",
+            "kind": "swim",
+            "unconfirmed": true
+          },
+          {
+            "from": "2027-01-06",
+            "to": "2027-01-06",
+            "kind": "swim",
+            "unconfirmed": true
+          }
+        ],
+        "notices": [],
+        "pools": [
+          {
+            "name": "Pääallas",
+            "length": 25,
+            "kind": "lap",
+            "temperature": 27,
+            "temperatureSource": {
+              "url": "https://api.lipas.fi/v1/sports-places/609408",
+              "checkedAt": "2026-12-07T17:43:22.149Z"
+            }
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://regattaspahotel.fi/spa-kylpyla/",
+              "checkedAt": "2026-12-11T23:41:00.000Z"
+            }
+          },
+          "hotTub": {
+            "available": false,
+            "source": {
+              "url": "https://regattaspahotel.fi/spa-kylpyla/kylpylaosasto/",
+              "checkedAt": "2026-12-12T07:30:00.000Z"
+            },
+            "note": "Altaat: 25 m, terapia +31 °C ja kylmäallas; ei poreallasta."
+          },
+          "gym": {
+            "available": true,
+            "source": {
+              "url": "https://regattaspahotel.fi/spa-kylpyla/",
+              "checkedAt": "2026-12-12T07:30:00.000Z"
+            },
+            "note": "Kuntosali hotellivieraille/osakkaille."
+          },
+          "classes": {
+            "available": null
+          },
+          "cafe": {
+            "available": true,
+            "source": {
+              "url": "https://regattaspahotel.fi/spa-kylpyla/",
+              "checkedAt": "2026-12-12T07:30:00.000Z"
+            },
+            "note": "Terassin juomatarjoilu."
+          },
+          "relaxArea": {
+            "available": true,
+            "source": {
+              "url": "https://api.lipas.fi/v1/sports-places/609408",
+              "checkedAt": "2026-12-12T05:45:00.000Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://regattaspahotel.fi/spa-kylpyla/regatta-span-aukioloajat/",
+            "checkedAt": "2026-12-30T09:16:42.950Z"
+          },
+          "facts": {
+            "url": "https://api.lipas.fi/v1/sports-places/609408",
+            "checkedAt": "2026-12-07T17:43:22.149Z"
+          },
+          "visit": {
+            "url": "https://regattaspahotel.fi/spa-kylpyla/regatta-span-aukioloajat/",
+            "checkedAt": "2026-12-30T04:24:32.278Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Pyyhkeen tai kylpytakin ja tohvelit voi vuokrata kylpylästä."
+          ],
+          "links": [
+            {
+              "title": "Aukiolo ja sisäänpääsy",
+              "url": "https://regattaspahotel.fi/spa-kylpyla/"
+            },
+            {
+              "title": "LIPAS · Jyväskylän yliopisto",
+              "url": "https://api.lipas.fi/v1/sports-places/609408"
+            },
+            {
+              "title": "CC BY 4.0",
+              "url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            {
+              "title": "Käyntitiedot",
+              "url": "https://regattaspahotel.fi/spa-kylpyla/regatta-span-aukioloajat/"
+            }
+          ]
+        },
+        "contact": {
+          "phone": "010 501 8430",
+          "phoneSource": "https://api.lipas.fi/v1/sports-places/609408",
+          "email": "info@regattaspa.fi",
+          "emailSource": "https://api.lipas.fi/v1/sports-places/609408"
+        },
+        "photos": [
+          {
+            "url": "https://regattaspahotel.fi/wp-content/uploads/2022/07/spa-bubbles-e1657967410293-2048x1315.jpeg",
+            "source": "https://regattaspahotel.fi/spa-kylpyla/",
+            "publisher": "regattaspahotel.fi",
+            "caption": "Spaavdelning",
+            "cover": true
+          },
+          {
+            "url": "https://regattaspahotel.fi/wp-content/uploads/2022/07/spa-1-e1732096467835.jpeg",
+            "source": "https://regattaspahotel.fi/spa-kylpyla/",
+            "publisher": "Regatta Spa Hotel",
+            "caption": "Simbassängen i Regatta Spa, Hangö",
+            "cover": false
+          }
+        ],
+        "admission": [
+          {
+            "url": "https://regattaspahotel.fi/spa-kylpyla/regatta-span-aukioloajat/",
+            "checkedAt": "2026-12-30T04:24:32.278Z",
+            "title": "Spa-allasosaston hinnasto",
+            "prices": [
+              "Ma–pe aikuinen 36 €",
+              "La–su aikuinen 45 €"
+            ],
+            "terms": []
+          }
+        ]
+      }
+    ]
+  }
+]

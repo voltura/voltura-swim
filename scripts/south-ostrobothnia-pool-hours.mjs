@@ -135,7 +135,20 @@ const po = {
     const entryRule="Lipunmyynti suljetaan tuntia ja allasosasto puoli tuntia aikaisemmin.";
     const entryEls=scope.find("p,li").toArray().filter(e=>lines($,e).includes(entryRule));
     verify(entryEls.length===1,"Pore entry rule");
-    verify(!competing($,scope,entryEls),"Pore competing notice");
+    const holidayHead=scope.find("h3").filter((_i,e)=>norm($(e).text())==="Joulun ajan aukiolot:");
+    const knownHoliday=["Joulun ajan aukiolot:","23.12 klo 7.00-16.00","24.12-26.12.2026 suljettu",
+      "31.12-1.1.2027 suljettu","6.1.2027 suljettu"];
+    let confirmed=[];
+    if(helsinki.format(new Date(source.checkedAt))>="2026-12-31" && holidayHead.length) {
+      // The operator repeated the exact current PDF holiday programme as
+      // five visible sibling headings. Do not ignore a competing closure.
+      const rows=holidayHead.add(holidayHead.nextAll().slice(0,4));
+      verify(holidayHead.length===1 && holidayHead.parent().is("div.col-text.col-content") &&
+        rows.length===5 && rows.toArray().every(e=>e.name==="h3") &&
+        same(rows.toArray().map(e=>lines($,e).join(" ")),knownHoliday),"Pore holiday heading changed");
+      confirmed=rows.toArray();
+    }
+    verify(!competing($,scope,[...entryEls,...confirmed]),"Pore competing notice");
     verify(same(extra?.digs,hashes),"Pore exact PDF editions");
     const rules=htmlDoc(extra.rules), rs=rules(".col-content");
     verify(rs.find("h2").filter((_i,e)=>norm(rules(e).text())==="Virkistysuimala Poreen järjestyssäännöt").length===1,"Pore visitor-rule identity");

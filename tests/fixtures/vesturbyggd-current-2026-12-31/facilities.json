@@ -1,0 +1,618 @@
+[
+  {
+    "id": "is-bylta",
+    "name": "Bylta Bíldudal",
+    "municipality": "Vesturbyggð",
+    "municipalityCode": "4604",
+    "operator": "",
+    "directory": "https://laug.is/allar",
+    "sections": [
+      {
+        "id": "is-bylta",
+        "name": "Bylta Bíldudal",
+        "website": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/bylta/",
+        "environment": "indoor",
+        "address": "Hafnarbraut 15, 465 Bíldudal",
+        "location": [
+          65.6836419,
+          -23.6028802
+        ],
+        "spaName": "Bylta Bíldudal",
+        "spaSource": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/bylta/",
+        "hours": [
+          {
+            "label": "Opnun íþróttamiðstöðvar",
+            "kind": "entry",
+            "source": {
+              "url": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/bylta/",
+              "checkedAt": "2026-12-11T03:04:00.000Z"
+            },
+            "week": [
+              [
+                {
+                  "start": 540,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 540,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 540,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 540,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 540,
+                  "end": 1140
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 900
+                }
+              ],
+              []
+            ],
+            "notes": [
+              "Tímarnir eiga við íþróttamiðstöðina. Hér er heitur pottur og gufubað en engin sundlaug. Sérstakir frídagatímar hafa ekki verið staðfestir."
+            ]
+          }
+        ],
+        "holidays": [],
+        "exceptions": [],
+        "notices": [],
+        "pools": [],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/bylta/",
+              "checkedAt": "2026-12-12T09:00:10.145Z"
+            }
+          },
+          "hotTub": {
+            "available": true,
+            "source": {
+              "url": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/bylta/",
+              "checkedAt": "2026-12-10T21:30:00.000Z"
+            }
+          },
+          "gym": {
+            "available": true,
+            "source": {
+              "url": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/bylta/",
+              "checkedAt": "2026-12-10T21:30:00.000Z"
+            }
+          },
+          "classes": {
+            "available": null,
+            "source": {
+              "url": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/bylta/",
+              "checkedAt": "2026-12-10T21:30:00.000Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/bylta/",
+            "checkedAt": "2026-12-11T03:04:00.000Z"
+          },
+          "facts": {
+            "url": "https://laug.is/laug/bylta",
+            "checkedAt": "2026-12-07T16:58:48.450Z"
+          },
+          "poolMeasurements": {
+            "url": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/bylta/",
+            "checkedAt": "2026-12-10T21:30:00.000Z"
+          },
+          "visit": {
+            "url": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/bylta/",
+            "checkedAt": "2026-12-11T10:09:51.767Z"
+          },
+          "contact": {
+            "url": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/bylta/",
+            "checkedAt": "2026-12-30T04:21:19.262Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Stakur aðgangur er seldur í heitan pott og gufubað.",
+            "Engin sundlaug — íþróttamiðstöð með heitum potti og gufubaði (ekki þurr sána).",
+            "Íþróttasalur og þreksalur á staðnum.",
+            "Kort í þreksal gilda einnig í Bröttuhlíð á Patreksfirði samkvæmt sveitarfélaginu. Það staðfestir ekki að aðgangur í pott og gufu gildi á báðum stöðum."
+          ],
+          "links": [
+            {
+              "title": "Opnun og aðgangur",
+              "url": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/bylta/"
+            },
+            {
+              "title": "Upplýsingar um aðstöðuna",
+              "url": "https://laug.is/laug/bylta"
+            },
+            {
+              "title": "Verðskrá íþróttamiðstöðvarinnar",
+              "url": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/bylta/verdskra/"
+            },
+            {
+              "title": "Samþykkt gjaldskrá Vesturbyggðar 2026",
+              "url": "https://www.vesturbyggd.is/stjornsysla/gjaldskrar-og-talnaefni/gjaldskrar/ithrottamidstodvar/"
+            }
+          ]
+        },
+        "contact": {
+          "source": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/bylta/",
+          "phone": "4502354",
+          "phoneSource": "https://laug.is/laug/bylta",
+          "email": "bylta@vesturbyggd.is",
+          "emailSource": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/bylta/"
+        },
+        "photos": [
+          {
+            "url": "https://assets.laug.is/images/bylta/main.jpg",
+            "source": "https://laug.is/laug/bylta",
+            "publisher": "Laug.is",
+            "caption": "Utomhusbadet vid Bylta i Bíldudalur",
+            "cover": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "is-sundlaug-patreksfjardar",
+    "name": "Sundlaug Patreksfjarðar",
+    "municipality": "Vesturbyggð",
+    "municipalityCode": "4604",
+    "operator": "",
+    "directory": "https://laug.is/allar",
+    "sections": [
+      {
+        "id": "is-sundlaug-patreksfjardar",
+        "name": "Sundlaug Patreksfjarðar",
+        "website": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/brattahlid/",
+        "environment": "outdoor",
+        "address": "Aðalstræti 55, 450 Patreksfirði",
+        "location": [
+          65.596383,
+          -23.9871991
+        ],
+        "hours": [
+          {
+            "label": "Vetraropnun",
+            "kind": "swim",
+            "week": [
+              [
+                {
+                  "start": 480,
+                  "end": 1260
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 1260
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 1260
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 1260
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 1170
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 900
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 900
+                }
+              ]
+            ],
+            "validFrom": "2026-12-08",
+            "validTo": "2027-01-31",
+            "source": {
+              "url": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/brattahlid/",
+              "checkedAt": "2026-12-31T05:15:15.946Z"
+            },
+            "notes": []
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "from": "2026-12-23",
+            "to": "2026-12-23",
+            "kind": "swim",
+            "unconfirmed": true
+          },
+          {
+            "from": "2026-12-24",
+            "to": "2026-12-24",
+            "kind": "swim",
+            "unconfirmed": true
+          },
+          {
+            "from": "2026-12-25",
+            "to": "2026-12-25",
+            "kind": "swim",
+            "unconfirmed": true
+          },
+          {
+            "from": "2026-12-26",
+            "to": "2026-12-26",
+            "kind": "swim",
+            "unconfirmed": true
+          },
+          {
+            "from": "2026-12-31",
+            "to": "2026-12-31",
+            "kind": "swim",
+            "unconfirmed": true
+          },
+          {
+            "from": "2027-01-01",
+            "to": "2027-01-01",
+            "kind": "swim",
+            "unconfirmed": true
+          }
+        ],
+        "notices": [],
+        "pools": [],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://www.westfjords.is/en/experiences/things-to-do/swimming-pools/patreksfjordur-swimming-pool",
+              "checkedAt": "2026-12-12T12:01:54.173Z"
+            }
+          },
+          "hotTub": {
+            "available": true,
+            "source": {
+              "url": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/brattahlid/",
+              "checkedAt": "2026-12-10T21:30:00.000Z"
+            }
+          },
+          "gym": {
+            "available": true,
+            "source": {
+              "url": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/brattahlid/",
+              "checkedAt": "2026-12-10T21:30:00.000Z"
+            }
+          },
+          "classes": {
+            "available": null,
+            "source": {
+              "url": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/brattahlid/",
+              "checkedAt": "2026-12-10T21:30:00.000Z"
+            }
+          },
+          "accessible": {
+            "available": true,
+            "source": {
+              "url": "https://sjalfsbjorg.is/thekkingarmidstod/tomstundir/ithrottir/sundlaugar/",
+              "checkedAt": "2026-12-12T10:22:07.698Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/brattahlid/",
+            "checkedAt": "2026-12-31T05:15:15.946Z"
+          },
+          "facts": {
+            "url": "https://laug.is/laug/sundlaug-patreksfjardar",
+            "checkedAt": "2026-12-07T16:58:48.450Z"
+          },
+          "visit": {
+            "url": "https://sjalfsbjorg.is/thekkingarmidstod/tomstundir/ithrottir/sundlaugar/",
+            "checkedAt": "2026-12-11T11:21:13.447Z"
+          },
+          "contact": {
+            "url": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/brattahlid/",
+            "checkedAt": "2026-12-30T04:21:27.543Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Útilaug með heitum pottum og útsýni yfir Patreksfjörð; gufubað (ekki þurr sána).",
+            "Á staðnum eru 140 m² þreksalur og íþróttahús.",
+            "Ókeypis í sund fyrir börn yngri en 18 ára.",
+            "Kort gilda einnig í Byltu á Bíldudal og íþróttamiðstöðinni Tálknafirði.",
+            "Börn yngri en 18 ára greiða ekki í sund.",
+            "Aðgengislýsing Sjálfsbjargar skráir lyftu í sundlaugina. Heitu pottarnir hafa tröppur með handriðum. Þröskuldur er frá sturtu að laug."
+          ],
+          "links": [
+            {
+              "title": "Opnun og aðgangur",
+              "url": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/brattahlid/"
+            },
+            {
+              "title": "Upplýsingar um aðstöðuna",
+              "url": "https://laug.is/laug/sundlaug-patreksfjardar"
+            },
+            {
+              "title": "Gjaldskrá Vesturbyggðar 2026",
+              "url": "https://www.vesturbyggd.is/stjornsysla/gjaldskrar-og-talnaefni/gjaldskrar/ithrottamidstodvar/"
+            },
+            {
+              "title": "Aðgengi að sundlaugum – Sjálfsbjörg",
+              "url": "https://sjalfsbjorg.is/thekkingarmidstod/tomstundir/ithrottir/sundlaugar/"
+            }
+          ]
+        },
+        "contact": {
+          "source": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/brattahlid/",
+          "phone": "450 2350",
+          "phoneSource": "https://laug.is/laug/sundlaug-patreksfjardar",
+          "email": "brattahlid@vesturbyggd.is",
+          "emailSource": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/brattahlid/"
+        },
+        "photos": [
+          {
+            "url": "https://res.cloudinary.com/itb-database/image/upload/s--4h97I5jt--/c_limit,f_auto,q_auto:eco,w_1280/v1/ServiceProviders/8e8f7ec7f19b4282d71af45951094f69",
+            "source": "https://www.ferdalag.is/is/thjonusta/sundlaug-patreksfjardar",
+            "publisher": "ferdalag.is",
+            "caption": "Utomhuspool",
+            "cover": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "is-sundlaug-talknafjardar",
+    "name": "Sundlaug Tálknafjarðar",
+    "municipality": "Vesturbyggð",
+    "municipalityCode": "4604",
+    "operator": "",
+    "directory": "https://laug.is/allar",
+    "sections": [
+      {
+        "id": "is-sundlaug-talknafjardar",
+        "name": "Sundlaug Tálknafjarðar",
+        "website": "https://laug.is/laug/sundlaug-talknafjardar",
+        "environment": "outdoor",
+        "address": "Sveinseyri, 461 Tálknafirði",
+        "location": [
+          65.6287253,
+          -23.8457669
+        ],
+        "hours": [
+          {
+            "label": "Vetraropnun",
+            "kind": "swim",
+            "week": [
+              [
+                {
+                  "start": 480,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 1140
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 900
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 840
+                }
+              ]
+            ],
+            "validFrom": "2026-12-08",
+            "validTo": "2027-01-31",
+            "source": {
+              "url": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/ithrottamidstodin-a-talkanfirdi/",
+              "checkedAt": "2026-12-31T05:15:15.946Z"
+            },
+            "notes": []
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "from": "2026-12-23",
+            "to": "2026-12-23",
+            "kind": "swim",
+            "unconfirmed": true
+          },
+          {
+            "from": "2026-12-24",
+            "to": "2026-12-24",
+            "kind": "swim",
+            "unconfirmed": true
+          },
+          {
+            "from": "2026-12-25",
+            "to": "2026-12-25",
+            "kind": "swim",
+            "unconfirmed": true
+          },
+          {
+            "from": "2026-12-26",
+            "to": "2026-12-26",
+            "kind": "swim",
+            "unconfirmed": true
+          },
+          {
+            "from": "2026-12-31",
+            "to": "2026-12-31",
+            "kind": "swim",
+            "unconfirmed": true
+          },
+          {
+            "from": "2027-01-01",
+            "to": "2027-01-01",
+            "kind": "swim",
+            "unconfirmed": true
+          }
+        ],
+        "notices": [],
+        "pools": [
+          {
+            "name": "25 m útilaug",
+            "kind": "lap",
+            "length": 25
+          },
+          {
+            "name": "Vaðlaug",
+            "kind": "leisure"
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://www.westfjords.is/en/service/talknafjordur-swimming-pool",
+              "checkedAt": "2026-12-12T09:48:29.983Z"
+            }
+          },
+          "hotTub": {
+            "available": true,
+            "source": {
+              "url": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/ithrottamidstodin-a-talkanfirdi/",
+              "checkedAt": "2026-12-10T21:30:00.000Z"
+            }
+          },
+          "gym": {
+            "available": true,
+            "source": {
+              "url": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/ithrottamidstodin-a-talkanfirdi/",
+              "checkedAt": "2026-12-10T21:30:00.000Z"
+            }
+          },
+          "classes": {
+            "available": null,
+            "source": {
+              "url": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/ithrottamidstodin-a-talkanfirdi/",
+              "checkedAt": "2026-12-10T21:30:00.000Z"
+            }
+          },
+          "accessible": {
+            "available": true,
+            "source": {
+              "url": "https://www.westfjords.is/en/service/talknafjordur-swimming-pool",
+              "checkedAt": "2026-12-12T09:48:29.983Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/ithrottamidstodin-a-talkanfirdi/",
+            "checkedAt": "2026-12-31T05:15:15.946Z"
+          },
+          "facts": {
+            "url": "https://laug.is/laug/sundlaug-talknafjardar",
+            "checkedAt": "2026-12-07T16:58:48.450Z"
+          },
+          "poolMeasurements": {
+            "url": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/ithrottamidstodin-a-talkanfirdi/",
+            "checkedAt": "2026-12-10T21:30:00.000Z"
+          },
+          "visit": {
+            "url": "https://sjalfsbjorg.is/thekkingarmidstod/tomstundir/ithrottir/sundlaugar/",
+            "checkedAt": "2026-12-11T11:21:13.447Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "25 metra útilaug, pottar, vaðlaug og rennibraut; íþróttasalur og lyftingasalur.",
+            "Sála 30 mínútum fyrir lokun; gestir beðnir að fara upp úr lauginni 15 mínútum fyrir lokun.",
+            "Börn yngri en 18 ára greiða ekki í sund.",
+            "Aðgengislýsing Sjálfsbjargar skráir skábraut að öðrum inngangi, salerni með stoðum við þann inngang og lyftu niður í sundlaugina. Dyr að almennum klefum eru sagðar þröngar."
+          ],
+          "links": [
+            {
+              "title": "Opnun og aðgangur",
+              "url": "https://laug.is/laug/sundlaug-talknafjardar"
+            },
+            {
+              "title": "Gjaldskrá Vesturbyggðar 2026",
+              "url": "https://www.vesturbyggd.is/stjornsysla/gjaldskrar-og-talnaefni/gjaldskrar/ithrottamidstodvar/"
+            },
+            {
+              "title": "Aðgengi að sundlaugum – Sjálfsbjörg",
+              "url": "https://sjalfsbjorg.is/thekkingarmidstod/tomstundir/ithrottir/sundlaugar/"
+            }
+          ]
+        },
+        "contact": {
+          "phone": "456 2639",
+          "phoneSource": "https://laug.is/laug/sundlaug-talknafjardar"
+        },
+        "photos": [
+          {
+            "url": "https://assets.laug.is/images/sundlaug-talknafjardar/main.jpg",
+            "source": "https://laug.is/laug/sundlaug-talknafjardar",
+            "publisher": "laug.is",
+            "caption": "Utomhuspool",
+            "cover": true
+          }
+        ]
+      }
+    ]
+  }
+]

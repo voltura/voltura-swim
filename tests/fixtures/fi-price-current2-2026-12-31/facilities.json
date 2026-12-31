@@ -1,0 +1,164 @@
+[
+  {
+    "id": "fi-regatta-spa",
+    "name": "Regatta Spa",
+    "operator": "",
+    "municipalityCode": "078",
+    "sections": [
+      {
+        "id": "fi-regatta-spa",
+        "name": "Regatta Spa",
+        "website": "https://regattaspahotel.fi/spa-kylpyla/",
+        "environment": "indoor",
+        "address": "Merikatu 2, 10900 Hanko",
+        "admission": [
+          {
+            "url": "https://regattaspahotel.fi/spa-kylpyla/regatta-span-aukioloajat/",
+            "checkedAt": "2026-12-30T04:24:32.278Z",
+            "title": "Spa-allasosaston hinnasto",
+            "prices": [
+              "Ma–pe aikuinen 36 €",
+              "La–su aikuinen 45 €"
+            ],
+            "terms": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fi-pohjanrannan-kylpyla",
+    "name": "Pohjanrannan kylpylä",
+    "operator": "Pohjanranta Oy",
+    "municipalityCode": "241",
+    "sections": [
+      {
+        "id": "fi-pohjanrannan-kylpyla",
+        "name": "Pohjanrannan kylpylä",
+        "website": "https://pohjanranta.fi/palvelut/kylpyla/",
+        "environment": "indoor",
+        "address": "Pohjantie 23, 94400 Keminmaa",
+        "admission": [
+          {
+            "url": "https://pohjanranta.fi/palvelut/kylpyla/",
+            "checkedAt": "2026-12-30T04:25:57.190Z",
+            "title": "Kertakäynti",
+            "prices": [
+              "Aikuinen 7 €",
+              "Eläkeläinen tai opiskelija 5,50 €",
+              "Alle 12-vuotias 3,50 €",
+              "Alle 7-vuotias 2 €"
+            ],
+            "terms": [
+              "Alle 12-vuotiaat aikuisen valvonnassa."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fi-kulttuurisauna-helsinki",
+    "name": "Kulttuurisauna",
+    "operator": "",
+    "municipalityCode": "091",
+    "sections": [
+      {
+        "id": "fi-kulttuurisauna-helsinki",
+        "name": "Kulttuurisauna",
+        "website": "https://kulttuurisauna.fi/",
+        "environment": "indoor",
+        "address": "Hakaniemenranta 17, 00530 Helsinki",
+        "reservationOnly": true,
+        "admission": [
+          {
+            "url": "https://kulttuurisauna.fi/",
+            "checkedAt": "2026-12-30T04:25:55.952Z",
+            "title": "Saunavuoro 90 min",
+            "prices": [
+              "Aikuinen 17 €",
+              "Opiskelija, eläkeläinen, työtön 13 €"
+            ],
+            "terms": [
+              "Seitsemän kerran sarjalippu 77 €. Ei käteistä."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fi-linnanmaan-uimahalli",
+    "name": "Linnanmaan uimahalli",
+    "operator": "Oulu",
+    "municipalityCode": "564",
+    "sections": [
+      {
+        "id": "fi-linnanmaan-uimahalli",
+        "name": "Linnanmaan uimahalli",
+        "website": "https://www.ouka.fi/uimahallit/linnanmaan-uimahalli",
+        "environment": "indoor",
+        "address": "Virkakuja 1, 90570",
+        "admission": [
+          {
+            "url": "https://www.ouka.fi/en/sport-services-price-list",
+            "checkedAt": "2026-12-12T07:20:00.000Z",
+            "title": "Hinnasto",
+            "prices": [
+              "Aikuinen 6,00 €",
+              "Aleryhmät 3,50 €",
+              "Perhelippu (2+1–2) 14,00 €",
+              "Sarjalippu 10 kpl: aikuiset 49,00 €, aleryhmät 27,00 €",
+              "Sarjalippu 50 kpl aikuiset 215,00 €",
+              "Kuukausikortti uinti tai kuntosali (30 pv): aikuiset 49,00 €, aleryhmät 27,00 €",
+              "Liikuntakortti uinti + kuntosali 1 kk: aikuiset 70,00 €, aleryhmät 38,00 €",
+              "Seniorikortti 65+ oululaisille ½ vuotta 33,00 €",
+              "Päiväliikkuja uinti tai kuntosali 3 kk 33,00 €"
+            ],
+            "terms": [
+              "Alle 5-vuotiaat maksutta maksavan aikuisen seurassa.",
+              "Sarjaliput ovat voimassa 10 vuotta ostopäivästä.",
+              "Seniori- ja Päiväliikkuja-kortit ma–pe klo 15.30 asti, viikonloppuisin aukioloaikoina."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fi-orimattilan-uimahalli",
+    "name": "Orimattilan uimahalli",
+    "operator": "Orimattila",
+    "municipalityCode": "560",
+    "sections": [
+      {
+        "id": "fi-orimattilan-uimahalli",
+        "name": "Orimattilan uimahalli",
+        "website": "https://orimattila.fi/vapaa-aika-ja-hyvinvointi/liikuntapalvelut/liikuntapaikat/sisaliikuntapaikat/uimahalli/",
+        "environment": "indoor",
+        "address": "Opintie 7b, 16300 Orimattila",
+        "admission": [
+          {
+            "url": "https://orimattila.fi/vapaa-aika-ja-hyvinvointi/liikuntapalvelut/hinnastot/",
+            "checkedAt": "2026-12-12T03:56:00.000Z",
+            "title": "Uimahallin kertamaksut",
+            "prices": [
+              "Aikuiset 6,50 €",
+              "Eläkeläiset, opiskelijat, varusmiehet, työttömät 4,50 €",
+              "Lapset 4–15 v. 3 €",
+              "Lapset alle 4 v. maksutta",
+              "Sotiemme veteraanit maksutta",
+              "Perhelippu (1–2 aikuista ja 1–3 lasta 4–15 v.) 12 €",
+              "Sarjaliput 10 kpl: aikuiset 56 €, alennusryhmät 38 €, lapset alle 16 v. 25 €"
+            ],
+            "terms": [
+              "Uimahallilippu oikeuttaa 2,5 tunnin uintiaikaan.",
+              "Sarja- ja kausituotteisiin ostetaan ensimmäisellä kerralla 7 € älyranneke.",
+              "Uimahalli + kuntosali kertamaksu: aikuiset 8,80 €, alennusryhmät 6,50 €."
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

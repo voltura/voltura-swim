@@ -18,6 +18,8 @@
 // round-1 file (same content, 2026-12-08) so this directory is
 // self-contained; do not merge two copies into scripts/.
 import { parseKotkaWinter } from "./finnish-pool-hours-kotka-tammisaari.mjs";
+import { reviewedArticleFingerprint } from "./nordic-review-article-source.mjs";
+import { finnishPreviousProgramme } from "./finnish-year-end-hours.mjs";
 import {
   editionStart, editionUntil, finHolidayDays, finWeekdaysShort, finWeekdaysLong,
   asDate, weekdayOf, assertEdition, dateIn, parseClock, parseInterval,
@@ -2566,7 +2568,13 @@ export function parseTropiclandiaPool(html, source, id, extraJson) {
   const lines = mainLines(html);
   requireText(lines, "Kylpylä avoinna ma-pe klo 8-20, la-su klo 10-20.", "Tropiclandia week");
   requireText(lines, "Allasosasto suljetaan puoli tuntia ennen kylpylän sulkemista", "Tropiclandia pool close");
-  requireText(lines, "HUOM. Kylpylä avoinna 24-25.12. klo 11-15. Uintiaika päättyy klo 14.30.", "Tropiclandia Christmas");
+  const current=dateIn(source)>="2026-12-31";
+  if(current) {
+    // The operator removed the elapsed Christmas text, but the same
+    // published colour legend, water cutoff and full daily calendar remain.
+    if(reviewedArticleFingerprint(html,source.url).digest!=="778b31927373f326598bad1a62938d000e376b974eef0851247b014b02bcd560")
+      throw Error("Tropiclandia current timetable needs review");
+  } else requireText(lines, "HUOM. Kylpylä avoinna 24-25.12. klo 11-15. Uintiaika päättyy klo 14.30.", "Tropiclandia Christmas");
   let calendar;
   try { calendar = JSON.parse(extraJson ?? ""); } catch { throw new Error("Tropiclandia calendar changed"); }
   const colourOf = iso => {
@@ -2577,25 +2585,46 @@ export function parseTropiclandiaPool(html, source, id, extraJson) {
       const [ed, em, ey] = e.end.split("/").map(Number);
       return stamp >= sy * 10000 + sm * 100 + sd && stamp <= ey * 10000 + em * 100 + ed;
     });
-    if (hits.length !== 1) throw new Error(`Tropiclandia calendar changed: ${iso}`);
+    if (hits.length !== 1 || current && hits[0].title!=="Opened") throw new Error(`Tropiclandia calendar changed: ${iso}`);
     return hits[0].color;
   };
   const swim = { "#88c4e1": [parseInterval("8-19.30")], "#fee700": [parseInterval("10-19.30")],
     "#d0681c": [parseInterval("11-14.30")] };
   const expected = { "2026-12-23": "#88c4e1", "2026-12-24": "#d0681c", "2026-12-25": "#d0681c",
     "2026-12-26": "#fee700", "2026-12-31": "#88c4e1", "2027-01-01": "#fee700", "2027-01-06": "#fee700" };
+  if(current) {
+    // Calendar dates are primary: do not infer weekdays with missing or
+    // changed colour. December 31 and every January day are covered.
+    for(let d=new Date("2026-12-31T12:00:00Z");d<=new Date("2027-01-31T12:00:00Z");d.setUTCDate(d.getUTCDate()+1)) {
+      const day=d.toISOString().slice(0,10);
+      const colour=[0,6].includes(d.getUTCDay())||["2027-01-01","2027-01-06"].includes(day)?"#fee700":"#88c4e1";
+      if(colourOf(day)!==colour)throw Error(`Tropiclandia calendar changed: ${day}`);
+    }
+  }
   const swimDated = new Map();
-  for (const [day, colour] of Object.entries(expected)) {
+  for (const [day, colour] of Object.entries(expected).filter(([day])=>!current || day>="2026-12-31")) {
     if (colourOf(day) !== colour) throw new Error(`Tropiclandia calendar changed: ${day}`);
     swimDated.set(day, swim[colour]);
   }
   const week = [...Array.from({ length: 5 }, () => swim["#88c4e1"]),
     swim["#fee700"], swim["#fee700"]];
   checkWeekday("to", "2026-12-24"); checkWeekday("ke", "2027-01-06");
-  return { hours: [hoursEntry("Yleisöuinti", "swim", week, editionStart, editionUntil, source)],
-    exceptions: datedExceptions(swimDated, null) };
+  return { hours: [hoursEntry("Yleisöuinti", "swim", week, current?"2026-12-31":editionStart, editionUntil, source)],
+    exceptions: datedExceptions(swimDated, null).filter(e=>!current || e.from>="2026-12-31"), ...(current&&{hoursSupplement:{url:tropiclandiaExtraUrl,checkedAt:source.checkedAt}}) };
 }
 
+export function ownsTropiclandiaPrevious(section,result,now) {
+  if(result.hours[0].validFrom!=="2026-12-31")return true;
+  const source=section.sources?.hours,supplement=section.sources?.hoursSupplement;
+  if(section.id!=="fi-tropiclandia" || section.name!=="Tropiclandia" || section.website!=="https://www.tropiclandia.fi/" ||
+    section.address!=="Kesäpolku 1, 65170 Vaasa" || section.environment!=="indoor" ||
+    section.closure || section.holidays?.length || section.sources?.specialHours || section.memberSwimming || section.reservationOnly ||
+    section.nonPublicAccess || source?.url!==tropiclandiaPoolUrl(section.id) || !Number.isFinite(Date.parse(source.checkedAt)) ||
+    Date.parse(source.checkedAt)>+new Date(now) || section.hours.some(h=>h.source?.url!==source.url || h.source?.checkedAt!==source.checkedAt)) return false;
+  const old=finnishPreviousProgramme(section);
+  return old==="3ce684b31a5326ea9e2d65a1a802f2bd8a3390620de86a42aca1bbeede66872b" && !supplement ||
+    old===finnishPreviousProgramme(result) && supplement?.url===tropiclandiaExtraUrl && supplement.checkedAt===source.checkedAt;
+}
 
 // Siilashalli, Sodankylä: municipal resident sessions Tue-Sat in the
 // garrison pool, season from 1.9.2026 (no end date; except summer).

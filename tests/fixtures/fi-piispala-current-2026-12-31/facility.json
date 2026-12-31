@@ -1,0 +1,390 @@
+{
+  "id": "fi-piispalan-uimahalli",
+  "name": "Piispalan uimahalli",
+  "municipality": "Kannonkoski",
+  "municipalityCode": "216",
+  "operator": "Kannonkoski",
+  "directory": "https://api.lipas.fi/v1/sports-place-types/3110",
+  "sections": [
+    {
+      "id": "fi-piispalan-uimahalli",
+      "name": "Piispalan uimahalli",
+      "website": "https://api.lipas.fi/v1/sports-places/505942",
+      "environment": "indoor",
+      "address": "Kurssitie 40, 43300 Kannonkoski",
+      "location": [
+        63.0137729584069,
+        25.1802567322519
+      ],
+      "hours": [
+        {
+          "kind": "swim",
+          "label": "Yleisuinti",
+          "source": {
+            "url": "https://piispala.fi/piispala-info/",
+            "checkedAt": "2026-12-22T12:15:21.860Z"
+          },
+          "validFrom": "2026-12-11",
+          "validTo": "2027-01-15",
+          "week": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "facilityOnly": true,
+          "notes": [
+            "Merkityt ajat ovat uimahallin julkaistuja poikkeusaukioloaikoja. Erikseen julkaistua viimeistä sisäänpääsy- tai altaasta poistumisaikaa ei ole vahvistettu. Revontuliuinti on erillinen ohjelma osana ilmoitettuja aikoja."
+          ]
+        },
+        {
+          "kind": "entry",
+          "label": "Sisäänpääsy",
+          "source": {
+            "url": "https://piispala.fi/piispala-info/",
+            "checkedAt": "2026-12-22T12:15:21.860Z"
+          },
+          "validFrom": "2026-12-11",
+          "validTo": "2027-01-15",
+          "week": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "notes": [
+            "Viimeistä sisäänpääsyaikaa ei ole vahvistettu."
+          ]
+        }
+      ],
+      "holidays": [],
+      "exceptions": [
+        {
+          "kind": "swim",
+          "label": "Yleisuinti",
+          "from": "2026-12-15",
+          "to": "2026-12-15",
+          "intervals": [
+            {
+              "start": 690,
+              "end": 780
+            },
+            {
+              "start": 990,
+              "end": 1200
+            }
+          ]
+        },
+        {
+          "kind": "swim",
+          "label": "Yleisuinti",
+          "from": "2026-12-17",
+          "to": "2026-12-17",
+          "intervals": [
+            {
+              "start": 990,
+              "end": 1200
+            }
+          ]
+        },
+        {
+          "kind": "swim",
+          "label": "Yleisuinti",
+          "from": "2026-12-19",
+          "to": "2026-12-19",
+          "intervals": [
+            {
+              "start": 600,
+              "end": 960
+            }
+          ]
+        },
+        {
+          "kind": "swim",
+          "label": "Yleisuinti",
+          "from": "2026-12-22",
+          "to": "2026-12-22",
+          "intervals": [
+            {
+              "start": 990,
+              "end": 1200
+            }
+          ]
+        },
+        {
+          "kind": "swim",
+          "label": "Yleisuinti",
+          "from": "2026-12-26",
+          "to": "2026-12-26",
+          "intervals": [
+            {
+              "start": 600,
+              "end": 960
+            }
+          ]
+        },
+        {
+          "kind": "swim",
+          "label": "Yleisuinti",
+          "from": "2026-12-29",
+          "to": "2026-12-29",
+          "intervals": [
+            {
+              "start": 840,
+              "end": 1200
+            }
+          ]
+        },
+        {
+          "kind": "swim",
+          "label": "Yleisuinti",
+          "from": "2027-01-02",
+          "to": "2027-01-02",
+          "intervals": [
+            {
+              "start": 600,
+              "end": 960
+            }
+          ]
+        },
+        {
+          "kind": "swim",
+          "label": "Yleisuinti",
+          "from": "2027-01-05",
+          "to": "2027-01-05",
+          "intervals": [
+            {
+              "start": 840,
+              "end": 1200
+            }
+          ]
+        },
+        {
+          "kind": "swim",
+          "label": "Yleisuinti",
+          "from": "2027-01-07",
+          "to": "2027-01-07",
+          "intervals": [
+            {
+              "start": 840,
+              "end": 1200
+            }
+          ]
+        },
+        {
+          "kind": "swim",
+          "label": "Yleisuinti",
+          "from": "2027-01-09",
+          "to": "2027-01-09",
+          "intervals": [
+            {
+              "start": 600,
+              "end": 960
+            }
+          ]
+        },
+        {
+          "kind": "swim",
+          "label": "Yleisuinti",
+          "from": "2027-01-11",
+          "to": "2027-01-15",
+          "intervals": []
+        },
+        {
+          "kind": "entry",
+          "label": "Sisäänpääsy",
+          "from": "2027-01-11",
+          "to": "2027-01-15",
+          "intervals": []
+        }
+      ],
+      "notices": [],
+      "pools": [
+        {
+          "name": "Pääallas",
+          "length": 25,
+          "kind": "lap",
+          "temperature": 29,
+          "temperatureSource": {
+            "url": "https://api.lipas.fi/v1/sports-places/505942",
+            "checkedAt": "2026-12-07T17:43:22.149Z"
+          },
+          "lanes": 4,
+          "lanesSource": {
+            "url": "https://piispala.fi/en/sports-facilities/",
+            "checkedAt": "2026-12-12T09:30:00.000Z"
+          }
+        },
+        {
+          "name": "Allas 2",
+          "length": 12,
+          "temperature": 29,
+          "temperatureSource": {
+            "url": "https://api.lipas.fi/v1/sports-places/505942",
+            "checkedAt": "2026-12-07T17:43:22.149Z"
+          }
+        },
+        {
+          "name": "Allas 3",
+          "length": 8,
+          "temperature": 30,
+          "temperatureSource": {
+            "url": "https://api.lipas.fi/v1/sports-places/505942",
+            "checkedAt": "2026-12-07T17:43:22.149Z"
+          }
+        },
+        {
+          "name": "Allas 4",
+          "length": 7,
+          "temperature": 29,
+          "temperatureSource": {
+            "url": "https://api.lipas.fi/v1/sports-places/505942",
+            "checkedAt": "2026-12-07T17:43:22.149Z"
+          }
+        }
+      ],
+      "amenities": {
+        "sauna": {
+          "available": true,
+          "source": {
+            "url": "https://piispala.fi/en/saunas-and-kota/",
+            "checkedAt": "2026-12-12T03:00:00.000Z"
+          }
+        },
+        "hotTub": {
+          "available": null
+        },
+        "gym": {
+          "available": true,
+          "source": {
+            "url": "https://piispala.fi/en/services/day-visitors/",
+            "checkedAt": "2026-12-12T10:34:00.000Z"
+          }
+        },
+        "classes": {
+          "available": true,
+          "source": {
+            "url": "https://piispala.fi/en/services/day-visitors/",
+            "checkedAt": "2026-12-12T10:34:00.000Z"
+          }
+        },
+        "cafe": {
+          "available": true,
+          "source": {
+            "url": "https://piispala.fi/en/services/day-visitors/",
+            "checkedAt": "2026-12-12T10:34:00.000Z"
+          }
+        },
+        "divingTower": {
+          "available": true,
+          "source": {
+            "url": "https://piispala.fi/en/sports-facilities/",
+            "checkedAt": "2026-12-13T12:00:00.000Z"
+          }
+        },
+        "relaxArea": {
+          "available": true,
+          "source": {
+            "url": "https://piispala.fi/en/sports-facilities/",
+            "checkedAt": "2026-12-13T00:03:00.000Z"
+          },
+          "note": "Monitoimialtaassa porepenkki ja kaksi hierovaa suihkua."
+        }
+      },
+      "schedules": [],
+      "booking": [],
+      "sources": {
+        "hours": {
+          "url": "https://piispala.fi/piispala-info/",
+          "checkedAt": "2026-12-22T12:15:21.860Z"
+        },
+        "facts": {
+          "url": "https://api.lipas.fi/v1/sports-places/505942",
+          "checkedAt": "2026-12-07T17:43:22.149Z"
+        },
+        "hoursSupplement": {
+          "url": "https://kannonkoski.fi/sites/default/files/tiedostot/Kannonkoskiset/Kannonkoskinen%206%202026.pdf#page=4",
+          "checkedAt": "2026-12-22T12:15:21.860Z"
+        },
+        "poolMeasurements": {
+          "url": "https://piispala.fi/en/sports-facilities/",
+          "checkedAt": "2026-12-12T09:30:00.000Z"
+        }
+      },
+      "visit": {
+        "notes": [
+          "Tarkista aukiolo ja yleisövuorot kunnalta tai ylläpitäjältä."
+        ],
+        "links": [
+          {
+            "title": "Aukiolo ja sisäänpääsy",
+            "url": "https://api.lipas.fi/v1/sports-places/505942"
+          },
+          {
+            "title": "LIPAS · Jyväskylän yliopisto",
+            "url": "https://api.lipas.fi/v1/sports-places/505942"
+          },
+          {
+            "title": "CC BY 4.0",
+            "url": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      },
+      "contact": {
+        "phone": "0207694308",
+        "phoneSource": "https://api.lipas.fi/v1/sports-places/505942",
+        "email": "piispala@piispala.fi",
+        "emailSource": "https://api.lipas.fi/v1/sports-places/505942"
+      },
+      "photos": [
+        {
+          "url": "https://piispala.fi/wp-content/uploads/2020/03/DSC_0603-2048x1363.jpg",
+          "source": "https://piispala.fi/uimahallin-aukioloajoissa-muutoksia/",
+          "publisher": "Kannonkoski",
+          "caption": "Simbassäng",
+          "cover": false
+        },
+        {
+          "url": "https://piispala.fi/wp-content/uploads/2020/03/DSC_0603-scaled.jpg",
+          "source": "https://piispala.fi/uimahallin-aukioloajoissa-muutoksia/",
+          "publisher": "Kannonkoski",
+          "caption": "Simbassäng",
+          "cover": true
+        }
+      ],
+      "admission": [
+        {
+          "title": "Uimahallin kertaliput, 2 h",
+          "prices": [
+            "Aikuinen 7 €",
+            "Eläkeläinen 5 €",
+            "4–18-vuotias 4 €",
+            "Perhe (enintään 4 henkilöä) 20 €",
+            "Uimahalli ja kuntosali aikuiselle 12 €"
+          ],
+          "terms": [
+            "Uimahalli sisältyy majoitukseen vain erikseen sovittaessa."
+          ],
+          "url": "https://piispala.fi/piispala-info/hinnasto/",
+          "checkedAt": "2026-12-31T03:16:32.438Z"
+        },
+        {
+          "url": "https://www.snk.fi/en/nuorisokeskukset/piispala-2/",
+          "checkedAt": "2026-12-12T10:34:00.000Z",
+          "title": "Sisäänpääsy",
+          "prices": [],
+          "terms": [
+            "Nuorisokeskus Piispala: itsenäinen vierailu mahdollinen; uimahalli on osa keskuksen liikuntapalveluja.",
+            "Paivavierailu mahdollinen: PiiSpa-rakennuksessa uimahalli, jaahalli, keilahalli, kahvila, kuntosali; vesijumppaa yleisolle useita kertoja viikossa (piispala.fi)."
+          ]
+        }
+      ]
+    }
+  ]
+}

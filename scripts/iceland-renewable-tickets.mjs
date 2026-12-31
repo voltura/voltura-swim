@@ -112,6 +112,9 @@ const tariffs = [
   {
     url: "https://www.akranes.is/is/gjaldskra-sundlauga/gjaldskra-ithrottamannvirkja",
     checkedAt: "2026-12-30T09:22:16.733Z",
+    // Council approved 2027 sports facility tariff increases (8 December).
+    // Do not renew a 2026 price into 2027 while the replacement is unpublished.
+    until: "2026-12-31T00:00:00Z",
     digest: "dd74d1fe2b04a969f0e6cd5a520eb17a42c9a3146da1352c68d7aaee94e5c26d",
     proofs: ["tók gildi þann 1. janúar 2026. Gjaldskrá í sund","Stakur miði í sund 0-9 ára Ókeypis Stakur miði í sund, 10-15 ára Ókeypis","Stakur miði í sund, 16-18 ára (50% afsláttur til 1. júní árið sem þau verða 18 ára) kr. 595","Stakur miði, sund fullorðnir - 18 ára og eldri kr. 1.190","Stakur miði í sund fyrir örykja gegn framvísun örorkuskírteinis frá Tryggingastofnun ríkisins Ókeypis"],
     offer: {"title":"Gjaldskrá íþróttamannvirkja","scope":"Stakt sund samkvæmt gjaldskrá frá 1. janúar 2026","prices":["Fullorðnir 18 ára og eldri 1.190 ISK","Börn 0–15 ára ókeypis","Ungmenni 595 ISK frá 16 ára til 1. júní árið sem þau verða 18 ára"],"terms":["Öryrkjar fá frítt gegn framvísun örorkuskírteinis frá TR."]},
@@ -162,6 +165,9 @@ const tariffs = [
   {
     url: "https://www.nordurthing.is/is/stjornsysla/skjol-og-utgefid-efni/gjaldskra",
     checkedAt: "2026-12-30T09:22:18.505Z",
+    // Council approved 2027 sports tariffs (10 December). The swimming
+    // price table still shows 2026; it is not evidence of the 2027 amounts.
+    until: "2026-12-31T00:00:00Z",
     digest: "fa91214131d082d08e277515ff4ffe9a1eb2fd11b7867a44fd174827f9ea4e2f",
     proofs: ["Gjaldskrá Sundlauga Norðurþings","Gjaldskrá þessi tekur gildi 1. janúar 2026. FULLORÐNIR Stakir miðar 1.300 kr.","ELDRI BORGARAR ( 67 ÁRA OG ELDRI) Stakir miðar 780 kr.","Frítt fyrir 75% öryrkja 0 kr. BÖRN 6-17 ÁRA Stakur miði 520 kr.","Sé þess krafist í afgreiðslu gætu gestir þurft að framvísa viðeigandi skírteinum"],
     previous: {"url":"https://www.nordurthing.is/is/stjornsysla/skjol-og-utgefid-efni/gjaldskra","checkedAt":"2026-12-11T11:33:38.825Z","title":"Gjaldskrá sundlaugar","scope":"Stakur sundmiði, gjaldskrá 2026","prices":["Fullorðnir 1.300 ISK","Börn 6–17 ára 520 ISK","Eldri borgarar 67 ára og eldri 780 ISK"],"terms":["Frítt samkvæmt gjaldskrá fyrir 75% öryrkja. Skírteini kann að vera krafist. Sundföt og handklæði bera sérgjald."]},
@@ -886,6 +892,31 @@ const tariffs = [
         sectionId: "is-sundlaug-grindavikur",
         website: "https://www.grindavik.is/sundlaug",
         destination: ["Sundlaug Grindavíkur","","2300","Sundlaug Grindavíkur","Austurvegi 1, 240 Grindavík","outdoor",false],
+      },
+    ],
+  },
+  {
+    // Approved by Árborg municipal council on 2 December 2026; the
+    // attached official tariff is explicitly effective on 1 January 2027.
+    url: "https://ibuagatt.arborg.is/meetingsearch/displaydocument.aspx?filename=Gjaldskr%C3%A1+Sundlauga+%C3%81rborgar+fr%C3%A1+1.jan+2027.pdf&itemid=4v9uP7Sz4USxyaiNrLLKbw&meetingid=2LcvdXW2WUufGSZFKXcZTg1",
+    checkedAt: "2026-12-31T05:42:00.000Z",
+    digest: "59735755866a62e15b417bafbacc052cdf667885d30967766196cfd25153adad",
+    proofs: ["Gjaldskrá Sundlauga Árborgar 2027 Gildir frá 1. janúar 2027","Fullorðnir (18-66 ára) Stakt skipti 1.940 kr.","Börn (yngri en 10 ára, miðast við 1. júní) 0 kr. Stakt skipti - börn (10-17 ára) 365 kr.","67 ára og eldri Stakt skipti 500 kr.","Öryrkjar fá frían aðgang gegn framvísun skírteinis"],
+    pdfPage: 1,
+    from: "2027-01-01T00:00:00Z",
+    until: "2027-12-31T00:00:00Z",
+    previous: {"url":"https://www.arborg.is/ibuar/fristund-og-sundlaugar/sundlaugar/sundholl-selfoss","checkedAt":"2026-12-11T10:55:40.296Z","title":"Gjaldskrá sundlauga Árborgar 2026","scope":"Stakt sund 2026","prices":["Fullorðnir 1.900 ISK","Börn 10–17 ára 360 ISK","67 ára og eldri 490 ISK","Börn yngri en 10 ára ókeypis"],"terms":["Aldursmörk yngri barna miðast við 1. júní. Öryrkjar fá frítt gegn framvísun korts."]},
+    offer: {"title":"Gjaldskrá sundlauga Árborgar 2027","scope":"Stakt sund 2027","prices":["Fullorðnir 18–66 ára 1.940 ISK","Börn 10–17 ára 365 ISK","67 ára og eldri 500 ISK","Börn yngri en 10 ára ókeypis"],"terms":["Aldursmörk yngri barna miðast við 1. júní. Öryrkjar fá frían aðgang gegn framvísun skírteinis."]},
+    venues: [
+      {
+        sectionId: "is-sundholl-selfoss",
+        website: "https://www.arborg.is/ibuar/fristund-og-sundlaugar/sundlaugar/sundholl-selfoss",
+        destination: ["Sundhöll Selfoss","","8200","Sundhöll Selfoss","Tryggvagötu 15, 800 Selfossi","mixed",false],
+      },
+      {
+        sectionId: "is-sundlaugin-stokkseyri",
+        website: "https://www.arborg.is/ibuar/fristund-og-sundlaugar/sundlaugar/sundlaug-stokkseyrar",
+        destination: ["Sundlaugin Stokkseyri","","8200","Sundlaugin Stokkseyri","Stjörnusteinum 1a, 825 Stokkseyri","outdoor",false],
       },
     ],
   },

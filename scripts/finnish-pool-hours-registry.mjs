@@ -97,7 +97,7 @@ import {
   kuortanePoolUrl, parseKuortanePool, kiannonPoolUrl, parseKiannonPool,
   veteliPoolUrl, parseVeteliPool,
   lylynPoolUrl, lylynExtraUrl, parseLylynPool,
-  tropiclandiaPoolUrl, tropiclandiaExtraUrl, parseTropiclandiaPool,
+  tropiclandiaPoolUrl, tropiclandiaExtraUrl, parseTropiclandiaPool, ownsTropiclandiaPrevious,
   siilashalliPoolUrl, parseSiilashalliPool,
   karkolaPoolUrl, parseKarkolaPool, lieksaPoolUrl, lieksaChristmasUrl, parseLieksaPool,
   manttaPoolUrl, parseManttaPool,
@@ -229,6 +229,7 @@ import { finnishYearEndEditions, finnishYearEndPool } from "./finnish-year-end-h
 
 import { poukamaReopened } from "./kemijarvi-poukama-reopened.mjs";
 
+import { lehtimakiPublicAccess } from "./fi-lehtimaki-public-access.mjs";
 import { ahvenistoSeasonClosure } from "./fi-ahvenisto-season-closure.mjs";
 import { twoRenovationStatusPools } from "./fi-two-renovation-status.mjs";
 import { seasonalSaunaClosurePools } from "./fi-seasonal-sauna-closures.mjs";
@@ -236,7 +237,7 @@ import { reviewedYearEndSpaPools } from "./fi-reviewed-yearend-spa-hours.mjs";
 import { supplementedYearEndSpaPools } from "./fi-supplemented-yearend-spa-hours.mjs";
 
 export const finnishPools = [
-  ...[ahvenistoSeasonClosure, ...twoRenovationStatusPools, ...seasonalSaunaClosurePools,
+  ...[lehtimakiPublicAccess, ahvenistoSeasonClosure, ...twoRenovationStatusPools, ...seasonalSaunaClosurePools,
     ...reviewedYearEndSpaPools, ...supplementedYearEndSpaPools, poukamaReopened]
     .map(entry => ({ ...entry, reviewedFrom: "2026-12-31" })),
   ...winterAccessPools,
@@ -360,7 +361,7 @@ single("fi-virkistysuimala-neidonkeidas", neidonkeidasPoolUrl("fi-virkistysuimal
   single("fi-vesimaailma-louhi", louhiPoolUrl("fi-vesimaailma-louhi"), parseLouhiPool),
   single("fi-uimahalli-lahde", oulainenPoolUrl("fi-uimahalli-lahde"), parseOulainenPool),
   extra("fi-lylyn-pisara", lylynPoolUrl("fi-lylyn-pisara"), lylynExtraUrl, parseLylynPool),
-  extra("fi-tropiclandia", tropiclandiaPoolUrl("fi-tropiclandia"), tropiclandiaExtraUrl, parseTropiclandiaPool),
+  { ...extra("fi-tropiclandia", tropiclandiaPoolUrl("fi-tropiclandia"), tropiclandiaExtraUrl, parseTropiclandiaPool), ownsPrevious: ownsTropiclandiaPrevious },
   // Ivalo closure still unwired (same hook question as before):
   // single("fi-ivalon-uimahalli", ivaloPoolUrl("fi-ivalon-uimahalli"), parseIvaloClosure),
   // Linnoitus enabled 2026-12-12: PTV "updated" date is a nightly bulk
