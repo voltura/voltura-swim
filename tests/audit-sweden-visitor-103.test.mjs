@@ -1986,6 +1986,7 @@ test("Åkerbobadet indoor pool keeps the school-year terms and kiosk evidence se
   const cafe = async page => (await registeredFilterProof(id, rule => rule.keys?.includes("cafe"), page)).amenities.cafe;
   assert.equal((await cafe(html)).available, true);
   assert.equal((await cafe(html.replace("30 min tidigare", "30 minuter innan stängningstid"))).available, true);
+  assert.equal((await cafe(html.replace("30 min tidigare", "30 minuter tidigare"))).available, true);
   assert.equal(await cafe(html.replace("Poolen och kiosken", "Poolen")), undefined);
 });
 

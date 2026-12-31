@@ -42185,7 +42185,7 @@
         "cafe"
       ],
       "evidence": {
-        "cafe": "^Poolen och kiosken stänger 30 (?:minuter innan stängningstid|min tidigare)[.]$"
+        "cafe": "^Poolen och kiosken stänger 30 (?:minuter innan stängningstid|min(?:uter)? tidigare)[.]$"
       },
       "visibleOnly": true
     },
