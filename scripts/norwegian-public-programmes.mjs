@@ -1,4 +1,5 @@
 import { load } from "cheerio";
+import { reviewedArticleFingerprint } from "./nordic-review-article-source.mjs";
 import { pool, closure } from "./norwegian-municipal-article.mjs";
 import { rjukanUrl, rjukanShell } from "./norwegian-browser-source.mjs";
 
@@ -102,7 +103,7 @@ const lambertseter = pool("no-lambertseter-bad","https://www.lsvk.no/publikumsba
     open("2026-12-19","2026-12-20",660,900),closure("2026-12-26","2026-12-27"),open("2027-01-02","2027-01-03",660,900)]};
 });
 
-const kongsten = pool("no-kongstenbadet","https://www.fredrikstad.kommune.no/tjenester/idrett-aktivitet-og-friluftsliv/svoemmehaller/kongstenbadet-svoemmehall/",
+const kongstenLegacy = pool("no-kongstenbadet","https://www.fredrikstad.kommune.no/tjenester/idrett-aktivitet-og-friluftsliv/svoemmehaller/kongstenbadet-svoemmehall/",
   "2027-01-04",(_,verify,html)=>{
     check(visible(html,"Fredrikstad kommune - Kongstenbadet svømmehall",verify),verify,[
       "Oppdatert: 07. desember 2026",
@@ -110,11 +111,34 @@ const kongsten = pool("no-kongstenbadet","https://www.fredrikstad.kommune.no/tje
       "ÅPNINGSTIDER BILLETTLUKA/INNGANG: MAN/ONS/FRE: 12:00-19:00 TIR/TOR: 12:00-20:00 LØR/SØN: 11:00-17:00 Bassengene og badstuene stenger 30 minutter etter inngangen.",
       "MORGENBAD: TIR/ONS/TOR/FRE Inngangens åpningstid: 06:30-07:30 Bassengene og badstuene stenger: 07:45"
     ]);
-    const entry = [slot(720,1140),...[1200,1140,1200,1140].map(end=>[span(390,450),span(720,end)]),slot(660,1020),slot(660,1020)];
-    return {entry,week:entry.map(day=>day.map(({start,end})=>span(start,end+(start===390?15:30)))),
-      exceptions:[["2026-12-24","2026-12-26"],["2026-12-31","2027-01-01"],["2027-01-04","2027-01-04"]]
-        .flatMap(([from,to])=>[closure(from,to),{kind:"entry",from,to,intervals:[]}])};
+    return kongstenProgramme();
   });
+function kongstenProgramme() {
+  const entry = [slot(720,1140),...[1200,1140,1200,1140].map(end=>[span(390,450),span(720,end)]),slot(660,1020),slot(660,1020)];
+  return {entry,week:entry.map(day=>day.map(({start,end})=>span(start,end+(start===390?15:30)))),
+    exceptions:[["2026-12-24","2026-12-26"],["2026-12-31","2027-01-01"],["2027-01-04","2027-01-04"]]
+      .flatMap(([from,to])=>[closure(from,to),{kind:"entry",from,to,intervals:[]}])};
+}
+const kongstenDay=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"});
+const kongsten={...kongstenLegacy,through:"2027-01-31",
+  parse(html,source,id,extra){
+    const stamp=new Date(source?.checkedAt??"");
+    const day=Number.isFinite(stamp.getTime())?kongstenDay.format(stamp):"";
+    if(day<"2026-12-31")return kongstenLegacy.parse(html,source,id,extra);
+    const page=kongstenLegacy.url(id);
+    if(!page||source.url!==page||day>kongsten.through)throw Error("Kongsten current timetable edition changed");
+    let proof;
+    try{proof=reviewedArticleFingerprint(html,page);}
+    catch{throw Error("Kongsten current timetable edition identity changed");}
+    if(proof.title!=="Fredrikstad kommune - Kongstenbadet svømmehall"||proof.canonical!==page||
+      proof.digest!=="067a88d9e388627b4e20a01f0a56dc72903e8e269a517a84dec35876146d02d2"||
+      load(html)("[role=alert],body aside").not("main aside").length)throw Error("Kongsten current timetable edition changed");
+    const {entry,week,exceptions}=kongstenProgramme();
+    const period={validFrom:"2026-12-11",validTo:kongsten.through,notes:[],source};
+    return {hours:[{...period,kind:"swim",label:"Publikumsbading",facilityOnly:true,week},
+      {...period,kind:"entry",label:"Billettsalg",week:entry}],exceptions};
+  }
+};
 
 const badeparken = pool("no-badeparken-i-langesund","https://badeparken.no/badeparken",holidayEnd,(_,verify,html)=>{
   check(visible(html,"Badeparken – Bad, lek og avslapning for hele familien",verify,true),verify,[
