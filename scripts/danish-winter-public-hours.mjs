@@ -121,11 +121,14 @@ function roedby({body,title},holiday) {
 }
 
 function snedsted({body,$}) {
-  const m = /Normale åbningstider off\. svømning \(I sommerferien fra 12-16\) Mandag (\d+-\d+) Onsdag (\d+-\d+) \(ingen varmtvandsbassin\) Onsdag (\d+-\d+) lørdag\/søndag (\d+-\d+) Se åbningstider for helligdage her/u.exec(body);
-  check(m && body.includes("Snedsted Hallen") && !/lukket|aflyst|ændrede/iu.test(body) &&
+  const old = /Normale åbningstider off\. svømning \(I sommerferien fra 12-16\) Mandag (\d+-\d+) Onsdag (\d+-\d+) \(ingen varmtvandsbassin\) Onsdag (\d+-\d+) lørdag\/søndag (\d+-\d+) Se åbningstider for helligdage her/u.exec(body);
+  const current = /Normale åbningstider off\. svømning Mandag (\d+-\d+) Onsdag (\d+-\d+) \(ingen varmtvandsbassin\) Onsdag (\d+-\d+) lørdag\/søndag (\d+-\d+) Åbningstider i helligdagene\.pdf \(81\.7 Kb\)/u.exec(body);
+  const christmas="ÅBNINGSTIDER Juleferien 2026 D. 23. december samt 26. - 30. december Kl 14:00 til 17:00";
+  const m=current??old;
+  check(m && !(current&&old) && (!current||body.includes(christmas+" "+current[0]+" PRISER")) && body.includes("Snedsted Hallen") && !/lukket|aflyst|ændrede/iu.test(body) &&
     $("a[onclick*='getfile.aspx?f=83574']").length===1,"Snedsted public schedule or holiday file");
   return {week:[[range(m[1])],[],[{...range(m[2]),note:"ingen varmtvandsbassin"},range(m[3])],[],[],[range(m[4])],[range(m[4])]],
-    unknownEntry:true,exceptions:[{...closed("2026-12-24","2026-12-25"),kind:"swim"},
+    unknownEntry:true,exceptions:[...(current?[{from:"2026-12-23",to:"2026-12-23",kind:"swim",intervals:[range("14-17")]}]:[]),{...closed("2026-12-24","2026-12-25"),kind:"swim"},
       {from:"2026-12-26",to:"2026-12-30",kind:"swim",intervals:[range("14-17")]},
       {...closed("2026-12-31","2027-01-01"),kind:"swim"}]};
 }

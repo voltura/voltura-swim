@@ -37,6 +37,7 @@ const specs=[
     id:"fi-haapaveden-uimahalli",name:"Haapaveden uimahalli",operator:"Haapavesi",code:"071",
     website:"https://haapavesi.fi/uimahalli",address:"Urheilutie 56, 86600 Haapavesi",url:"https://haapavesi.fi/uimahalli",
     primary:"00e1504ee95b4e899f94256429d4f51fc8569c9a10ce3c042e3c16c4192f0266",
+    alternate:"846b0ff447eec75c945513589b8853bea52f4a00e3d2d3f0340d127dfdb75d4e",
     old:"5420d0bbdaece4cc28c14a7d829f5d714e885f12a444588fba65d84764c2fb68",through:"2027-04-04",
     images:[
       ["https://haapavesi.fi/sites/default/files/joulu%20uh%20-26.png","8ea77f2f809c3ee02c7500d34e88070a456537dac191534e6bf65576c2a1f30b","png"],
@@ -78,6 +79,7 @@ function linked(spec,html) {
     if(!spec.news && src.startsWith("data:image/") && alt==="mobilepay-logo | Saalem")return undefined;
     const address=new URL(src,spec.news??spec.url);
     if(!spec.news && address.origin===new URL(spec.url).origin && /\/(?:SAUNALIPPU|Edenred_logo_RGB_red)\.png$/u.test(address.pathname))return undefined;
+    if(spec.id==="fi-haapaveden-uimahalli" && address.href==="https://haapavesi.fi/sites/default/files/e-passi%20logo_0.jpg" && alt==="")return undefined;
     if(!spec.news && ["www.rovaniemi.fi","encrypted-tbn0.gstatic.com"].includes(address.hostname) &&
         alt==="Kuvahaun tulos haulle TICKET VIRIKE KORTTI")return undefined;
     return address.href;
@@ -117,7 +119,7 @@ export function winterPostersCurrentRoute(original,now) {
     parse(html,source,key,proof) {
       const day=dateIn(source);
       needed(key===id&&source.url===url&&day>=from&&day<=through,"venue or date");
-      needed(reviewedArticleFingerprint(html,url).digest===spec.primary&&
+      needed([spec.primary,spec.alternate].includes(reviewedArticleFingerprint(html,url).digest)&&
         (!news||reviewedArticleFingerprint(proof?.news,news).digest===spec.supplementary),"operator article");
       linked(spec,news?proof.news:html);
       needed(JSON.stringify(proof?.hashes)===JSON.stringify(spec.images.map(x=>x[1])),"poster bytes");

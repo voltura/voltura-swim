@@ -1,5 +1,25 @@
 // Individual basin details as shown on the operator page at the listed review date.
 export const norwegianPoolReviews = [
+  { sectionId:"no-ostersund-svommehall",website:"https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/ostersund-svommehall/",destination:["Østersund svømmehall","Fet Svømmeklubb","3205","Østersund svømmehall","Kirkeveien 97, 1900 Fetsund","indoor",false],
+    url:"https://www.fetsk.no/folkebad/",checkedAt:"2026-12-31T12:11:43.077Z",digest:"27c136a730a74743c377050307789e93d29fd3f177eb7cfdc89ad778747b822b",
+    inventory:[],pools:[
+      {name:"Svømmebasseng",kind:"lap",add:true,measuredLength:16+2/3,depth:[1.3,2.5],proof:"Bassenget er 16 2/3 m langt og fra 1,3 m til 2,5 m dypt."}
+    ] },
+
+  { sectionId:"no-dalebadet",destination:["Dalebadet","Vaksdal kommune","4628","Dalebadet","Dalseidvegen 7, 5722 Dalekvam","indoor",false],
+    website:"https://www.vaksdal.kommune.no/artikkel/dalebadet-paa-dale-skule",
+    url:"https://pooltech.no/dale-svommehall/",checkedAt:"2026-12-31T12:09:29.994Z",digest:"8a6138444aac44b56c86edba6725f480e66e1580a3349e89967962a6dce78666",
+    inventory:[],pools:[
+      {name:"Svømmebasseng",kind:"lap",add:true,measuredLength:25,width:8.5,depth:[0.9,1.6],proof:"Bassenget er 25×8,5 meter samt en rampe for enkel adgang til bassenget i tillegg. Her er bassenget 10 meter i bredde. Dybde er 0,9 meter ned til 1,6 meter."}
+    ] },
+
+  { sectionId:"no-skjak-svommehall",destination:["Skjåk svømmehall","Skjåk kommune","3433","Skjåk svømmehall","Ålmenningsvegen 4, 2690 Skjåk","indoor",false],
+    url:"https://www.skjaak.kommune.no/kultur-idrett-og-fritid/idrett/svommehall/",checkedAt:"2026-12-31T12:06:12.610Z",digest:"a140d106a654f548cfa9ca037bba9b470c9f547ffb7418539676ba65a05d4f02",
+    inventory:[],pools:[
+      {name:"Hovudbasseng",kind:"lap",add:true,measuredLength:25,width:8.5,depth:[0.9,1.8],lanes:4,temperatureRangeApproximate:[27,28],proof:"Basseng med fire (4) baner med stupeplattform.Lengde basseng: 25,0m.Bredde : 8,5m.Dybde grunndelen av bassenget: 0,9m til 1,3m.Dybde djupdelen av bassenget: 1,6m til 1,80m.Temperaturen ca. 27-28 grader."},
+      {name:"Varmtvassbasseng",kind:"teaching",add:true,measuredLength:12.5,width:8.5,depth:[0,1.6],temperatureApproximate:33,proof:"Mål: 12,5 x 8,5 meter. Hev og senk-botn.Maksimal dybde frå 0 til 1,60m.Temperaturen ca. 33 grader."}
+    ] },
+
   { sectionId:"no-melkarn-svommehall",website:"https://www.batsfjord.kommune.no/alle-tjenester/kultur-idrett-og-fritid/basseng",destination:["Melkarn svømmehall","Båtsfjord kommune","5632","Melkarn svømmehall","Skolegata 62, 9990 Båtsfjord","indoor",false],
     url:"https://www.batsfjord.kommune.no/alle-tjenester/kultur-idrett-og-fritid/basseng",checkedAt:"2026-12-31T11:55:32.624Z",digest:"8dd2f95d1123c9f8c5d0bf665c24e0e591c475d4507087eaba8e47b8a11521fb",
     inventory:[],pools:[

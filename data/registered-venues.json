@@ -51633,6 +51633,7 @@
     "municipalityCode": "2101",
     "operator": "Ockelbo kommun",
     "format": "ockelboSwim",
+    "hoursCalendarUrl": "https://ockelbo.se/kommun--politik/kontakta-oss/andrade-oppettider",
     "url": "https://ockelbo.se/kultur--fritid/ockelbo-simhall",
     "amenitiesPages": [{
       "url": "https://ockelbo.se/kultur--fritid/ockelbo-simhall",
@@ -51744,6 +51745,7 @@
     "municipalityCode": "2104",
     "operator": "Hofors kommun",
     "format": "hoforsSwim",
+    "exceptionsUrl": "https://hofors.se/kultur--fritid/idrottsanlaggningar/hoforshallen-simhall.html",
     "contactUrl": "https://hofors.se/kultur--fritid/idrottsanlaggningar/hoforshallen-simhall/reception-cafe.html#h-KontaktIdrottsanlaggningar",
     "contactSelector": "main .phone-list li:contains('Hoforshallen Vaktmästare') + li:has(a[href^='tel:'])",
     "contactSourceOnly": true,

@@ -40407,6 +40407,614 @@
           }
         }
       ]
+    },
+    {
+      "id": "no-skjak-svommehall",
+      "name": "Skjåk svømmehall",
+      "municipality": "Skjåk",
+      "municipalityCode": "3433",
+      "operator": "Skjåk kommune",
+      "directory": "https://www.skjaak.kommune.no/kultur-idrett-og-fritid/idrett/svommehall/",
+      "aliases": [
+        "Skjåkhallen svømmehall",
+        "Bismo svømmehall",
+        "Skjåk symjehall"
+      ],
+      "sections": [
+        {
+          "id": "no-skjak-svommehall",
+          "name": "Skjåk svømmehall",
+          "website": "https://www.skjaak.kommune.no/kultur-idrett-og-fritid/idrett/svommehall/",
+          "environment": "indoor",
+          "address": "Ålmenningsvegen 4, 2690 Skjåk",
+          "location": [
+            61.8824571,
+            8.261377
+          ],
+          "hours": [
+            {
+              "source": {
+                "url": "https://www.skjaak.kommune.no/kultur-idrett-og-fritid/idrett/svommehall/",
+                "checkedAt": "2026-12-31T12:07:52.394Z"
+              },
+              "validFrom": "2026-12-30",
+              "validTo": "2027-01-31",
+              "kind": "swim",
+              "label": "Publikumsbading",
+              "week": [
+                [
+                  {
+                    "start": 1020,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1260
+                  }
+                ],
+                [],
+                [],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 840
+                  }
+                ],
+                []
+              ],
+              "facilityOnly": true,
+              "notes": [
+                "Kommunen oppgir vanlege opningstider også i jula, inkludert 1. og 2. januar 2027. På kveldar med offentleg bading er 25-metersbassenget berre for banesymjing og trening etter kl. 20.00; dette gjeld ikkje heile anlegget. Siste innslipp eller opp-av-vatnet-tid er ikkje oppgitt."
+              ]
+            }
+          ],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Hovudbasseng",
+              "length": 25,
+              "kind": "lap",
+              "width": 8.5,
+              "depth": [
+                0.9,
+                1.8
+              ],
+              "lanes": 4,
+              "temperatureRangeApproximate": [
+                27,
+                28
+              ],
+              "lanesSource": {
+                "url": "https://www.skjaak.kommune.no/kultur-idrett-og-fritid/idrett/svommehall/",
+                "checkedAt": "2026-12-31T12:06:12.610Z"
+              },
+              "temperatureSource": {
+                "url": "https://www.skjaak.kommune.no/kultur-idrett-og-fritid/idrett/svommehall/",
+                "checkedAt": "2026-12-31T12:06:12.610Z"
+              }
+            },
+            {
+              "name": "Varmtvassbasseng",
+              "length": 12.5,
+              "kind": "teaching",
+              "width": 8.5,
+              "depth": [
+                0,
+                1.6
+              ],
+              "temperatureApproximate": 33,
+              "temperatureSource": {
+                "url": "https://www.skjaak.kommune.no/kultur-idrett-og-fritid/idrett/svommehall/",
+                "checkedAt": "2026-12-31T12:06:12.610Z"
+              }
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.skjaak.kommune.no/kultur-idrett-og-fritid/idrett/svommehall/",
+                "checkedAt": "2026-12-31T12:06:12.610Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://www.skjaak.kommune.no/kultur-idrett-og-fritid/idrett/svommehall/",
+                "checkedAt": "2026-12-31T12:06:12.610Z"
+              }
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://www.skjaak.kommune.no/kultur-idrett-og-fritid/idrett/svommehall/",
+              "checkedAt": "2026-12-31T12:06:12.610Z"
+            },
+            "directory": {
+              "url": "https://www.skjaak.kommune.no/kultur-idrett-og-fritid/idrett/svommehall/",
+              "checkedAt": "2026-12-31T12:06:12.610Z"
+            },
+            "location": {
+              "url": "https://maps.app.goo.gl/qvN2yA4mbsfnZgGC6",
+              "checkedAt": "2026-12-31T12:06:37.340Z"
+            },
+            "hours": {
+              "url": "https://www.skjaak.kommune.no/kultur-idrett-og-fritid/idrett/svommehall/",
+              "checkedAt": "2026-12-31T12:07:52.394Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.skjaak.kommune.no/kultur-idrett-og-fritid/idrett/svommehall/",
+              "checkedAt": "2026-12-31T12:06:12.610Z"
+            },
+            "visit": {
+              "url": "https://www.skjaak.kommune.no/kultur-idrett-og-fritid/idrett/svommehall/",
+              "checkedAt": "2026-12-31T12:06:12.610Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Barn under 10 år skal vere under tilsyn av ansvarleg vaksen. Varmtvassbassenget har hev- og senkbotn og er tilpassa rullestolbrukarar; henvend deg i resepsjonen for HC-garderobe. Etter kl. 20 er hovudbassenget berre for banesymjing og trening; dette gjeld ikkje varmtvassbassenget. Eiga hengelås er naudsynt dersom du vil låse garderobeskapet."
+            ],
+            "links": [
+              {
+                "title": "Åpningstider, adgang og priser",
+                "url": "https://www.skjaak.kommune.no/kultur-idrett-og-fritid/idrett/svommehall/"
+              },
+              {
+                "title": "Kart frå kommunen",
+                "url": "https://maps.app.goo.gl/qvN2yA4mbsfnZgGC6"
+              }
+            ]
+          },
+          "admission": [
+            {
+              "url": "https://www.skjaak.kommune.no/kultur-idrett-og-fritid/idrett/svommehall/",
+              "checkedAt": "2026-12-31T12:06:12.610Z",
+              "title": "Prisar",
+              "scope": "Publikumsbading",
+              "prices": [
+                "Vaksne 62 kr",
+                "Inntil 20 år 52 kr",
+                "Ti klipp vaksne 520 kr / barn 360 kr",
+                "Heilårskort vaksne 2290 kr / barn 1560 kr",
+                "Familiekort 4470 kr (berre fastbuande i Skjåk)"
+              ],
+              "terms": [
+                "Familiekort gjeld to vaksne og deira born 0–18 år, berre for fastbuande i Skjåk. Gyldig legitimasjon ved bruk av års- og halvårskort."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-dalebadet",
+      "name": "Dalebadet",
+      "municipality": "Vaksdal",
+      "municipalityCode": "4628",
+      "operator": "Vaksdal kommune",
+      "directory": "https://www.vaksdal.kommune.no/artikkel/dalebadet-paa-dale-skule",
+      "aliases": [
+        "Dale svømmehall",
+        "Dale skule symjebasseng",
+        "Vaksdal folkebad"
+      ],
+      "sections": [
+        {
+          "id": "no-dalebadet",
+          "name": "Dalebadet",
+          "website": "https://www.vaksdal.kommune.no/artikkel/dalebadet-paa-dale-skule",
+          "environment": "indoor",
+          "address": "Dalseidvegen 7, 5722 Dalekvam",
+          "location": [
+            60.591451499794175,
+            5.819219855350192
+          ],
+          "hours": [
+            {
+              "source": {
+                "url": "https://www.vaksdal.kommune.no/artikkel/dalebadet-paa-dale-skule",
+                "checkedAt": "2026-12-31T12:10:21.113Z"
+              },
+              "validFrom": "2026-12-30",
+              "validTo": "2027-01-31",
+              "kind": "swim",
+              "label": "Publikumsbading",
+              "week": [
+                [
+                  {
+                    "start": 1020,
+                    "end": 1125,
+                    "note": "Familie"
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1215,
+                    "note": "Ungdom og vaksne",
+                    "restricted": true
+                  }
+                ],
+                [],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1125,
+                    "note": "Familie"
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1215,
+                    "note": "Ungdom og vaksne",
+                    "restricted": true
+                  }
+                ],
+                [],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1125,
+                    "note": "Familie"
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1215,
+                    "note": "Ungdom og vaksne",
+                    "restricted": true
+                  }
+                ],
+                [],
+                []
+              ],
+              "notes": [
+                "Bading i 45 minutt; 15 minutt er sett av til garderobe. Familiar må vere ute av garderoben innan kl. 19, ungdom og vaksne innan kl. 20.30. Tidene over viser seinaste opp-av-vatnet-tid for kvart program; siste innslipp er ikkje oppgitt. Særskilde nyttårstider er ikkje bekrefta på den gjeldande sida."
+              ]
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2026-12-30",
+              "to": "2027-01-03",
+              "unconfirmed": true,
+              "kind": "swim"
+            }
+          ],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Svømmebasseng",
+              "length": 25,
+              "kind": "lap",
+              "width": 8.5,
+              "depth": [
+                0.9,
+                1.6
+              ]
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": null
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://pooltech.no/dale-svommehall/",
+                "checkedAt": "2026-12-31T12:09:29.994Z"
+              }
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://www.vaksdal.kommune.no/artikkel/dalebadet-paa-dale-skule",
+              "checkedAt": "2026-12-31T12:08:53.673Z"
+            },
+            "directory": {
+              "url": "https://www.vaksdal.kommune.no/artikkel/dalebadet-paa-dale-skule",
+              "checkedAt": "2026-12-31T12:08:53.673Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Dalseidvegen%207&kommunenummer=4628&treffPerSide=10",
+              "checkedAt": "2026-12-31T12:09:05.721Z"
+            },
+            "hours": {
+              "url": "https://www.vaksdal.kommune.no/artikkel/dalebadet-paa-dale-skule",
+              "checkedAt": "2026-12-31T12:10:21.113Z"
+            },
+            "poolMeasurements": {
+              "url": "https://pooltech.no/dale-svommehall/",
+              "checkedAt": "2026-12-31T12:09:29.994Z"
+            },
+            "visit": {
+              "url": "https://www.vaksdal.kommune.no/artikkel/dalebadet-paa-dale-skule",
+              "checkedAt": "2026-12-31T12:08:53.673Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Barn under 12 år må vere saman med ein symjedyktig vaksen som passar aktivt på dei, maksimalt tre barn eller personar som ikkje kan symje per vaksen. Symjedyktige barn over 12 år kan bade åleine. Badetida er 45 minutt i vatnet og 15 minutt til garderobe. Har du ledsagarbevis, får ledsagar gratis inngang."
+            ],
+            "links": [
+              {
+                "title": "Åpningstider, adgang og priser",
+                "url": "https://www.vaksdal.kommune.no/artikkel/dalebadet-paa-dale-skule"
+              },
+              {
+                "title": "Bassengmål og rampe (bassengleverandør)",
+                "url": "https://pooltech.no/dale-svommehall/"
+              }
+            ]
+          },
+          "admission": [
+            {
+              "url": "https://www.vaksdal.kommune.no/artikkel/dalebadet-paa-dale-skule",
+              "checkedAt": "2026-12-31T12:08:53.673Z",
+              "title": "Prisar",
+              "scope": "Publikumsbading",
+              "prices": [
+                "Vaksne 90 kr",
+                "Honnør/student 50 kr",
+                "Barn 0–11 år gratis, kan ha med éin vaksen gratis",
+                "Ungdom 12–18 år gratis",
+                "Ledsagar gratis med ledsagarbevis"
+              ],
+              "terms": [
+                "Badetid 45 minutt i vatnet og 15 minutt til garderobe."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-ostersund-svommehall",
+      "name": "Østersund svømmehall",
+      "municipality": "Lillestrøm",
+      "municipalityCode": "3205",
+      "operator": "Fet Svømmeklubb",
+      "directory": "https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/ostersund-svommehall/",
+      "aliases": [
+        "Østersund folkebad",
+        "Østersund skole svømmehall",
+        "Fetsund Østersund"
+      ],
+      "sections": [
+        {
+          "id": "no-ostersund-svommehall",
+          "name": "Østersund svømmehall",
+          "website": "https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/ostersund-svommehall/",
+          "environment": "indoor",
+          "address": "Kirkeveien 97, 1900 Fetsund",
+          "location": [
+            59.92103646963835,
+            11.167540461934351
+          ],
+          "hours": [
+            {
+              "source": {
+                "url": "https://www.fetsk.no/folkebad/",
+                "checkedAt": "2026-12-31T12:12:54.591Z"
+              },
+              "validFrom": "2026-12-30",
+              "validTo": "2027-01-31",
+              "kind": "swim",
+              "label": "Familiebad",
+              "week": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [
+                  {
+                    "start": 660,
+                    "end": 945,
+                    "note": "Familiebad"
+                  }
+                ],
+                []
+              ],
+              "notes": [
+                "Folkebadet tek juleferie og opnar igjen laurdag 9. januar. Ordinær badetid er éin time. Basseng og badstue stenger 15.45."
+              ]
+            },
+            {
+              "source": {
+                "url": "https://www.fetsk.no/folkebad/",
+                "checkedAt": "2026-12-31T12:12:54.591Z"
+              },
+              "validFrom": "2026-12-30",
+              "validTo": "2027-01-31",
+              "kind": "entry",
+              "label": "Siste innslipp",
+              "week": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [
+                  {
+                    "start": 660,
+                    "end": 915
+                  }
+                ],
+                []
+              ],
+              "notes": [
+                "Ytterdøra stenger kl. 15.15."
+              ]
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2026-12-30",
+              "to": "2027-01-08",
+              "intervals": [],
+              "kind": "swim"
+            },
+            {
+              "from": "2026-12-30",
+              "to": "2027-01-08",
+              "intervals": [],
+              "kind": "entry"
+            }
+          ],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Svømmebasseng",
+              "length": 16.666666666666668,
+              "kind": "lap",
+              "depth": [
+                1.3,
+                2.5
+              ]
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.fetsk.no/folkebad/",
+                "checkedAt": "2026-12-31T12:11:43.077Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://www.fetsk.no/folkebad/",
+              "checkedAt": "2026-12-31T12:11:43.077Z"
+            },
+            "directory": {
+              "url": "https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/ostersund-svommehall/",
+              "checkedAt": "2026-12-31T12:11:43.618Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Kirkeveien%2097&kommunenummer=3205&treffPerSide=10",
+              "checkedAt": "2026-12-31T12:12:00.200Z"
+            },
+            "hours": {
+              "url": "https://www.fetsk.no/folkebad/",
+              "checkedAt": "2026-12-31T12:12:54.591Z"
+            },
+            "hoursSupplement": {
+              "url": "https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/ostersund-svommehall/",
+              "checkedAt": "2026-12-31T12:12:54.591Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.fetsk.no/folkebad/",
+              "checkedAt": "2026-12-31T12:11:43.077Z"
+            },
+            "visit": {
+              "url": "https://www.fetsk.no/folkebad/",
+              "checkedAt": "2026-12-31T12:11:43.077Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Basseng på 16⅔ meter. Egen badstue i begge garderober. Barn under 10 år eller barn som ikkje er symjedyktige må ha med ein vaksen/symjedyktig person i bassenget. Badehette er påbode. Vanntemperaturen er oppgitt ulikt av kommunen og operatøren og er ikkje bekrefta."
+            ],
+            "links": [
+              {
+                "title": "Åpningstider, adgang og priser frå Fet Svømmeklubb",
+                "url": "https://www.fetsk.no/folkebad/"
+              },
+              {
+                "title": "Kommunens bassengside",
+                "url": "https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/ostersund-svommehall/"
+              }
+            ]
+          },
+          "admission": [
+            {
+              "url": "https://www.fetsk.no/folkebad/",
+              "checkedAt": "2026-12-31T12:11:43.077Z",
+              "title": "Prisar",
+              "scope": "Østersund folkebad",
+              "prices": [
+                "Vaksne 30 kr",
+                "Barn og honnør 20 kr",
+                "Familie inntil fem personar 70 kr"
+              ],
+              "terms": [
+                "Føresette som berre sit på kanten og fører tilsyn treng ikkje billett. Bruk av berre badstue og dusj kostar full billett."
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "coverage": [

@@ -24,6 +24,22 @@ const raumaPublicSaunas=[
 
 export const saunaReviews = [
   {
+    id:"fi-sannan-sauna-helsinki",name:"Sannan sauna",code:"091",environment:"indoor",
+    url:"https://kaupunginosat.fi/vuosaari/sannan-sauna/",
+    proof:"f6c9d8a0b9b8c2a69d2a17d75f805b9a88ac8aecf518db80632822d02e7ab9a6",
+    supplement:{url:"https://kaupunginosat.fi/vuosaari/talviuinti/",proof:"bf488eda9f8a4fa9635d30b3b456e2918a5f40111f07ca16cb296a3ec75fc13a"},
+    prior:"99e5159bb26dab0779347585898ee750a39a50124bc17885aa046d76cee7211e",through:"2027-04-30",
+    sessions:[
+      {label:"Talviuinti kausilipulla",times:"6-22/seasonPass 6-22/seasonPass 6-22/seasonPass 6-22/seasonPass 6-22/seasonPass 6-22/seasonPass 6-22/seasonPass",
+        useSupplement:true,waterOpen:true,notes:["Talviuintikausi 1.10.2026–30.4.2027, omalla kulkurannekkeella päivittäin klo 6–22. Jäsenyyttä ei vaadita. Lämmitetyt pukuhuoneet, mutta ei saunaa eikä suihkuja talvikaudella."]},
+      {label:"Talviuinti kertalipulla",times:"? ? ? ? ? ? ?",waterOpen:true,useSupplement:true,
+        notes:["Kertalippuvuorot julkaistaan erikseen. Viimeinen vahvistettu kertalippuvuoro 9.12.2026; vuoden 2027 kertalippuvuoroja ei ole vielä julkaistu."]},
+      {label:"Yleisösauna talvikaudella",times:"- - - - - - -",notes:["Saunarakennus on talvikaudella käytössä vain pukuhuoneina. Saunominen ei ole mahdollista. Kesäkauden 2027 yleisövuoroja ei ole vahvistettu."]},
+    ],
+    normal:["2026-12-31","2027-01-01","2027-01-06","2027-03-26","2027-03-27","2027-03-28","2027-03-29","2027-04-30"],
+  },
+
+  {
     id:"fi-saunaravintola-flou-tampere",name:"Saunaravintola FLOU",code:"837",environment:"indoor",
     website:"https://www.flousauna.fi/sauna/",before:"https://www.flousauna.fi/sauna/",
     url:"https://www.flousauna.fi/",proof:"db59712a638e3f1194f8d590dc1a1ea3ee6bde0052fe15cef6b4501c53839be8",
@@ -518,11 +534,22 @@ export const saunaReviews = [
     website: "https://laguuniin.fi/m-s-laguuni-on-taalla-uusi-sauna-keilaniemen-laiturilla/",
     proof: "78ef5e05bdae5d9e3b0c70e84dae9dc6bb28ba1f4a6c2e65c56dfefadbffb2c3",
     prior: "4ffcbaf5ce915d48636db37caaa53d347dfec0def0eb1ddf297455d2d5bff77f",
-    through: "2027-04-11",
-    sessions: [
-      { label: "Keilaniemen talviuinti ja sauna", times: "15-22 15-22 15-22 15-22 15-22 9.30-22 9.30-22", notes: ["Omatoiminen talviuinti klo 6 alkaen on tarkoitettu kausikorttilaisille."] },
+    currentPrior:["ae61f1ec79297babbc4df0ba5eb62a3ad03ad623cf90b4c2161c934ae87ad8a8"],
+    supplement:{url:"https://laguuniin.fi/talviuinti-avanto/",proof:"996c02547b06f5ea13b6e70344791368414f25ab523fa549ef286c159f920106"},
+    through:"2027-04-11",bookablePublic:true,
+    sessions:[
+      {label:"Keilaniemen talviuinti ja sauna",times:"15-22/reserved 15-22/reserved 15-22/reserved 15-22/reserved 15-22/reserved 9.30-22/reserved 9.30-22/reserved",waterOpen:true,
+        notes:["Yleisten sauna- ja talviuintivuorojen paikka varattava aina etukäteen. Kolme saunaa M/S Laguuni, puusauna ja Sumesauna; yksityisvaraukset ja paljut erikseen. Tarkista vapaa aika verkkokaupasta."]},
+      {label:"Keilaniemen omatoiminen talviuinti kausikortilla",times:"6-22/seasonPass 6-22/seasonPass 6-22/seasonPass 6-22/seasonPass 6-22/seasonPass 6-22/seasonPass 6-22/seasonPass",waterOpen:true,useSupplement:true,
+        notes:["Talviuintipaikka ja pukuhuoneet itsenäisesti päivittäin klo 6–22 vain talviuinnin kausikortilla. Ei saunaa; kausikorttilainen saa alennuksen yleisistä saunavuoroista. Joulun poikkeusaikojen vaikutusta omatoimiseen kulkuun ei ole erikseen vahvistettu."]},
+      {label:"Keilaniemen talviuinnin kertakäynti ilman saunaa",times:"? ? ? ? ? ? ?",waterOpen:true,useSupplement:true,
+        notes:["Keilaniemeen voi tulla myös pelkälle talviuinnin kertakäynnille 5 € ilman saunaa. Kertakäynnin erillisiä kulkuaikoja ei ole vahvistettu."]},
     ],
-    changes: { "2026-12-31": "10.30-19", "2027-01-01": "15-22" },
+    normal:["2026-12-31","2027-01-01"],
+    sessionChanges:{
+      "2026-12-31":{"Keilaniemen talviuinti ja sauna":"10.30-19/reserved","Keilaniemen omatoiminen talviuinti kausikortilla":"?"},
+      "2027-01-01":{"Keilaniemen talviuinti ja sauna":"15-22/reserved","Keilaniemen omatoiminen talviuinti kausikortilla":"?"},
+    },
   },
   {
     id: "fi-palojarven-sauna-vihti",

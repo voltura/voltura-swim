@@ -1,5 +1,20 @@
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const norwegianTicketReviews = [
+  { sectionId:"no-ostersund-svommehall",website:"https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/ostersund-svommehall/",destination:["Østersund svømmehall","Fet Svømmeklubb","3205","Østersund svømmehall","Kirkeveien 97, 1900 Fetsund","indoor",false],
+    url:"https://www.fetsk.no/folkebad/",checkedAt:"2026-12-31T12:11:43.077Z",digest:"27c136a730a74743c377050307789e93d29fd3f177eb7cfdc89ad778747b822b",
+    proofs:["Barn og honnør: kr 20,- Voksne: kr 30,- Familie, inntil 5 personer: kr 70,-","Foreldre/foresatte som følger barn (eller andre som trenger tilsyn) og sitter på kanten og passer på, behøver ikke løse billett."],
+    offer:{title:"Prisar",scope:"Østersund folkebad",prices:["Vaksne 30 kr","Barn og honnør 20 kr","Familie inntil fem personar 70 kr"],terms:["Føresette som berre sit på kanten og fører tilsyn treng ikkje billett. Bruk av berre badstue og dusj kostar full billett."]} },
+
+  { sectionId:"no-dalebadet",destination:["Dalebadet","Vaksdal kommune","4628","Dalebadet","Dalseidvegen 7, 5722 Dalekvam","indoor",false],
+    url:"https://www.vaksdal.kommune.no/artikkel/dalebadet-paa-dale-skule",checkedAt:"2026-12-31T12:08:53.673Z",digest:"9800d62dcebf78dcbd2f26ca48bc4c93c898e2e28ccbc1d8f8d256db876e198a",
+    proofs:["0-11 år. Gratis. Kan ha med ein vaksen gratis. 12-18 år Gratis Vaksne Kr. 90,- Honnør/student Kr. 50,-","Har du ledsagarbevis, får ledsagaren din gratis inngang på Dalebadet."],
+    offer:{title:"Prisar",scope:"Publikumsbading",prices:["Vaksne 90 kr","Honnør/student 50 kr","Barn 0–11 år gratis, kan ha med éin vaksen gratis","Ungdom 12–18 år gratis","Ledsagar gratis med ledsagarbevis"],terms:["Badetid 45 minutt i vatnet og 15 minutt til garderobe."]} },
+
+  { sectionId:"no-skjak-svommehall",destination:["Skjåk svømmehall","Skjåk kommune","3433","Skjåk svømmehall","Ålmenningsvegen 4, 2690 Skjåk","indoor",false],
+    url:"https://www.skjaak.kommune.no/kultur-idrett-og-fritid/idrett/svommehall/",checkedAt:"2026-12-31T12:06:12.610Z",digest:"a140d106a654f548cfa9ca037bba9b470c9f547ffb7418539676ba65a05d4f02",
+    proofs:["Enkeltbillett vaksne: 62 kr Enkeltbillett inntil 20 år: 52 kr","Familiekort: 4470 kr (for dei med bustadsadresse Skjåk)"],
+    offer:{title:"Prisar",scope:"Publikumsbading",prices:["Vaksne 62 kr","Inntil 20 år 52 kr","Ti klipp vaksne 520 kr / barn 360 kr","Heilårskort vaksne 2290 kr / barn 1560 kr","Familiekort 4470 kr (berre fastbuande i Skjåk)"],terms:["Familiekort gjeld to vaksne og deira born 0–18 år, berre for fastbuande i Skjåk. Gyldig legitimasjon ved bruk av års- og halvårskort."]} },
+
   { sectionId:"no-borkenes-svommehall",destination:["Borkenes svømmehall","Kvæfjord kommune","5510","Borkenes svømmehall","Husbyveien 3, 9475 Borkenes","indoor",false],
     url:"https://www.kvafjord.kommune.no/tjenester/kultur-og-fritid/borkenes-svommehall",checkedAt:"2026-12-31T11:46:08.492Z",digest:"a28ef375c0c8e9b1fefd2afa963b1d662192a0b53265939dd447d83b427227e4",
     proofs:["Barn under skolealder i følge med foresatt 0,- Billettpris barn inntil 2 timer 54,- Billettpris voksne inntil 2 timer 76,- Klippekort barn 6 klipp 216,- Klippekort voksne 6 klipp 270,-"],

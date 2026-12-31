@@ -157965,6 +157965,217 @@
      ]
     }
    ]
+  },
+  {
+   "id":"fi-laguuni-mustikkamaa-talviuintipaikka",
+   "name":"Laguuni Mustikkamaa – talviuintipaikka",
+   "municipality":"Helsinki",
+   "municipalityCode":"091",
+   "operator":"Laguuni",
+   "directory":"https://api.lipas.fi/v2/sports-sites/610647",
+   "sections":[
+    {
+     "id":"fi-laguuni-mustikkamaa-talviuintipaikka",
+     "name":"Laguuni Mustikkamaa – talviuintipaikka",
+     "website":"https://laguuniin.fi/mustikkamaa/",
+     "environment":"outdoor",
+     "address":"Mustikkamaantie 8, 00570 Helsinki",
+     "location":[
+      60.18275024941293,
+      24.993462914475533
+     ],
+     "hours":[
+      {
+       "kind":"swim",
+       "label":"Mustikkamaan talviuinti kausikortilla",
+       "week":[
+        [
+         {
+          "start":360,
+          "end":1260,
+          "restricted":true,
+          "note":"Kausikortilla"
+         }
+        ],
+        [
+         {
+          "start":360,
+          "end":1260,
+          "restricted":true,
+          "note":"Kausikortilla"
+         }
+        ],
+        [
+         {
+          "start":360,
+          "end":1260,
+          "restricted":true,
+          "note":"Kausikortilla"
+         }
+        ],
+        [
+         {
+          "start":360,
+          "end":1260,
+          "restricted":true,
+          "note":"Kausikortilla"
+         }
+        ],
+        [
+         {
+          "start":360,
+          "end":1260,
+          "restricted":true,
+          "note":"Kausikortilla"
+         }
+        ],
+        [
+         {
+          "start":360,
+          "end":1260,
+          "restricted":true,
+          "note":"Kausikortilla"
+         }
+        ],
+        [
+         {
+          "start":360,
+          "end":1260,
+          "restricted":true,
+          "note":"Kausikortilla"
+         }
+        ]
+       ],
+       "validFrom":"2026-12-30",
+       "validTo":"2027-04-11",
+       "notes":[
+        "Talviuinti ja pukuhuoneet itsenäisesti joka päivä klo 6–21 talviuinnin kausikortilla. Julkaistu talvikausi 11.10.2026–11.4.2027. Tämän kohteen talviuintituote ei sisällä Keilaniemen saunoja."
+       ],
+       "source":{
+        "url":"https://laguuniin.fi/yhteystiedot-aukioloajat/",
+        "checkedAt":"2026-12-31T12:01:44.544Z"
+       }
+      },
+      {
+       "kind":"swim",
+       "label":"Mustikkamaan talviuinnin kertakäynti",
+       "week":[
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "validFrom":"2026-12-30",
+       "validTo":"2027-04-11",
+       "notes":[
+        "Kauden aloitustiedotteessa mainitaan talviuinnin kertakäynnit. Nykyisessä verkkokaupan tuotelistassa kertakäyntiä ei ole näkyvissä; varmista saatavuus, hinta ja aika Laguunilta."
+       ],
+       "source":{
+        "url":"https://laguuniin.fi/yhteystiedot-aukioloajat/",
+        "checkedAt":"2026-12-31T12:01:44.544Z"
+       }
+      },
+      {
+       "kind":"entry",
+       "label":"Viimeistä sisäänpääsyä ei ole vahvistettu",
+       "week":[
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "validFrom":"2026-12-30",
+       "validTo":"2027-04-11",
+       "notes":[],
+       "source":{
+        "url":"https://laguuniin.fi/yhteystiedot-aukioloajat/",
+        "checkedAt":"2026-12-31T12:01:44.544Z"
+       }
+      }
+     ],
+     "exceptions":[],
+     "holidays":[],
+     "notices":[],
+     "pools":[],
+     "amenities":{
+      "sauna":{
+       "available":null
+      },
+      "hotTub":{
+       "available":null
+      },
+      "gym":{
+       "available":null
+      },
+      "classes":{
+       "available":null
+      },
+      "accessible":{
+       "available":null
+      }
+     },
+     "schedules":[],
+     "booking":[],
+     "sources":{
+      "hours":{
+       "url":"https://laguuniin.fi/yhteystiedot-aukioloajat/",
+       "checkedAt":"2026-12-31T12:01:44.544Z"
+      },
+      "hoursSupplement":{
+       "url":"https://laguuniin.fi/talviuinti-avanto/",
+       "checkedAt":"2026-12-31T12:01:44.544Z"
+      },
+      "facts":{
+       "url":"https://api.lipas.fi/v2/sports-sites/610647",
+       "checkedAt":"2026-12-31T12:01:44.544Z"
+      },
+      "visit":{
+       "url":"https://laguuniin.fi/mustikkamaa/",
+       "checkedAt":"2026-12-31T12:01:44.544Z"
+      }
+     },
+     "visit":{
+      "notes":[
+       "Laguunin Mustikkamaan talviuintipaikka toimii Mustikkamaantie 8:n vesiurheilukeskuksella. Kausikortilla itsenäinen talviuinti ja kevyesti lämmitetty pukutila päivittäin klo 6–21. Keilaniemen saunavuorot ovat eri toimipisteessä.",
+       "Kertakäyntiä mainitaan kauden aloitustiedotteessa, mutta sen ajankohtaista saatavuutta tai pääsyaikaa ei ole vahvistettu."
+      ],
+      "links":[
+       {
+        "title":"Mustikkamaa",
+        "url":"https://laguuniin.fi/mustikkamaa/"
+       },
+       {
+        "title":"Talviuinti ja sauna",
+        "url":"https://laguuniin.fi/talviuinti-avanto/"
+       },
+       {
+        "title":"Talviuinnin kausikortit",
+        "url":"https://shop.laguuniin.fi/fi_FI/talvi/talviuinnin-kausikortit-ja-kertakaynnit"
+       }
+      ]
+     },
+     "admission":[
+      {
+       "title":"Talviuintikausi 11.10.2026–11.4.2027",
+       "prices":[
+        "Mustikkamaan kausikortti 99 €",
+        "Keilaniemi ja Mustikkamaa yhdistelmäkausikortti 120 €"
+       ],
+       "terms":[
+        "Kausikortilla itsenäinen pääsy Mustikkamaan talviuintiin ja lämmitettyihin pukutiloihin. Kertakäyntejä mainitaan tiedotteessa, mutta nykyisestä verkkokauppalistasta ei ole vahvistettu kertalipun saatavuutta eikä hintaa."
+       ],
+       "url":"https://shop.laguuniin.fi/fi_FI/talvi/talviuinnin-kausikortit-ja-kertakaynnit",
+       "checkedAt":"2026-12-31T12:01:44.544Z"
+      }
+     ]
+    }
+   ]
   }
  ],
  "coverage":[

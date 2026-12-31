@@ -1,3 +1,4 @@
+import { herningPricePosters, readHerningTariffPoster } from "./danish-herning-ishoej-tariff-source.mjs";
 import { hobroPricePoster, readHobroTariffPoster } from "./mariagerfjord-pool-hours.mjs";
 import { aalborgTariffUrl, readAalborgTariffDocument } from "./danish-aalborg-tariff-source.mjs";
 import { createHash } from "node:crypto";
@@ -26,6 +27,7 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     }
     const page = pages.get(token);
     if(rule.url===hobroPricePoster&&rule.imagePoster===true)page.readDocument=readHobroTariffPoster;
+    if(rule.imagePoster===true&&herningPricePosters.includes(rule.url))page.readDocument=readHerningTariffPoster;
     if (rule.pdfPage) page.readDocument = rule.url === roedbyTariffUrl ? readRoedbyTariffDocument : rule.url === aalborgTariffUrl ? readAalborgTariffDocument : readNordicVisitorDocument;
     page.rules.push(rule);
     page.keys = [...new Set([...page.keys, ...articleKeys(rule)])];
@@ -45,7 +47,7 @@ function articleKeys(rule) {
   const keys = [...Object.keys(rule.amenities ?? {}), ...Object.keys(rule.withdraw ?? {})];
   if (rule.note || rule.visitLinkTitle || rule.supplementalVisit) keys.push("visitor");
   if (rule.offer) keys.push("admission");
-  if (rule.pools?.some(pool => pool.measuredLength || pool.width || pool.depth || pool.depthMaximum || pool.lanes)) keys.push("dimensions");
+  if (rule.pools?.some(pool => pool.measuredLength || pool.width || pool.depth || pool.depthMaximum || pool.depthApproximate || pool.lanes)) keys.push("dimensions");
   if (rule.pools?.some(pool => pool.temperature || pool.temperatureRangeApproximate || pool.temperatureMinimum != null ||
       pool.temperatureApproximate != null)) keys.push("temperature");
   return keys;

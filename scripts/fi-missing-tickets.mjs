@@ -4,6 +4,7 @@ import { load } from "cheerio";
 import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
 import { helsinkiPageData } from "./fi-helsinki-filters.mjs";
 import { finnishTicketArticle } from "./fi-ticket-articles.mjs";
+import { mustikkamaaShop,mustikkamaaShopData,verifyKeilisShop } from "./fi-mustikkamaa-current-programme.mjs";
 
 const normalize = text => text.normalize("NFC").replace(/\s+/gu, " ").trim();
 const shop = "https://kauppa.kolmekampusta.fi/en/tuote/public-swimming-at-the-pajulahti-swimming-pool/";
@@ -419,4 +420,28 @@ const kiikoinen = {
   verify(html) { kiikoinenRentalTicketArticle(html); return true; },
 };
 
-export const finnishMissingTickets = [pajulahti, tervo, ykslammi, ykslammi2027, liminka, kamppi, violaBaby, kiikoinen];
+const keilisWinter="https://laguuniin.fi/talviuinti-avanto/";
+const keilisPrimary="https://laguuniin.fi/m-s-laguuni-on-taalla-uusi-sauna-keilaniemen-laiturilla/";
+const keilisCold={
+  section:"fi-laguuni-keilaniemi",owner:"Laguuni Keilaniemi",operator:"Laguuni",code:"049",
+  name:"Laguuni Keilaniemi",website:keilisPrimary,address:"Keilalahdentie 8, 02150 Espoo",environment:"mixed",
+  url:mustikkamaaShop,checkedAt:"2026-12-31T12:07:01.939Z",through:"2027-04-11",
+  supplementalAdmission:{url:keilisPrimary,offers:[
+    {title:"Yleiset saunavuorot (hinnat 14.11.2026 alkaen)",prices:["Yleinen saunavuoro 1 h 16 €/henkilö","Yleinen saunavuoro 2 h 26 €/henkilö","Yleinen saunavuoro 3 h 36 €/henkilö"],terms:["Vuoro varataan etukäteen verkkokaupasta.","Pyyhevuokra 5 €.","Enintään 10 henkilöä kerrallaan M/S Laguunissa; saavu n. 15 min ennen vuoroa."]},
+  ]},
+  offers:[{title:"Talviuinnin kausikortit 2026–2027 (ei saunalippu)",prices:["Keilaniemen kausikortti 109 €","Keilaniemen ja Mustikkamaan yhdistelmäkausikortti 120 €"],
+    terms:["Itsenäinen pääsy talviuintipaikalle ja pukuhuoneisiin Keilaniemessä päivittäin klo 6–22.","Kausikorttilaiselle 4,50 € alennus yleisistä saunavuoroista. Sauna ei sisälly talviuintikorttiin.","Operaattori ilmoittaa myös 5 € talviuinnin kertakäynnin ilman saunaa; varmista kertalipun saatavuus operaattorilta."]}],
+  async read({url,html,readPage,canStartSource}){
+    if(url!==mustikkamaaShop||typeof html!=="string"||!canStartSource())throw Error("Unconfirmed Keilaniemi shop");
+    const winter=finnishTicketArticle(await readPage(keilisWinter),keilisWinter);
+    if(!canStartSource())throw Error("Keilaniemi check deferred");
+    const data=JSON.parse(await readPage(mustikkamaaShopData));
+    return {winter,data};
+  },
+  verify({winter,data}){
+    return winter?.digest==="b620e9de1dbf55c9a3355bab4a508f228ef9c996ffe9227438ec0dd4445f148d"&&
+      ["Keilaniemessä klo 6–22 ja Mustikkamaalla klo 6–21","4,50 euron alennuksen kaikille yleisille saunavuoroille","Keilaniemen talviuintipaikalle pääset myös kertakäynnillä hintaan 5 €","kertakäynti ei sisällä saunaa"].every(p=>winter.text.includes(p))&&verifyKeilisShop(data);
+  },
+};
+
+export const finnishMissingTickets = [pajulahti, tervo, ykslammi, ykslammi2027, liminka, kamppi, violaBaby, kiikoinen, keilisCold];

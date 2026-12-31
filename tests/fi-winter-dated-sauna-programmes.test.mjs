@@ -213,3 +213,14 @@ test("Mustan Sauna separates 24-hour changing access from public sauna and uncer
   assert.ok(result.exceptions.every(e=>e.label==="Talvikauden yleinen saunavuoro"&&e.unconfirmed));
   assert.equal(result.exceptions.length,3);
 });
+test("Laguuni separates mandatory public sauna reservation from season-pass swim and unknown one-off access",()=>{
+  const result=read(route("fi-laguuni-keilaniemi"));
+  assert.deepEqual(result.hours[0].week[0],[{start:900,end:1320,restricted:true,note:"Varaus vaaditaan",publicBookable:true}]);
+  assert.deepEqual(result.hours[1].week[0],[{start:360,end:1320,restricted:true,note:"Kausikortilla"}]);
+  assert.deepEqual(result.hours[2].week,Array(7).fill(null));
+  assert.equal(result.hours[0].validTo,"2027-04-11");
+  const dec31=result.exceptions.filter(e=>e.from==="2026-12-31");
+  assert.deepEqual(dec31[0].intervals,[{start:630,end:1140,restricted:true,note:"Varaus vaaditaan",publicBookable:true}]);
+  assert.equal(dec31[1].unconfirmed,true);
+  assert.match(dec31[1].label,/kausikortilla/);
+});

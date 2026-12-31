@@ -80,3 +80,16 @@ test("Snedsted verifies the separate holiday edition and keeps admission unknown
   const boardOnly=await replay(sne,s=>s.replace("Udspringstårn ",""));
   assert.notEqual(boardOnly.amenities.divingTower.source.checkedAt,now.toISOString());
 });
+
+test("Snedsted's current NYE page keeps the same holiday PDF and adds only the separately announced December 23",()=>{
+ const source={url:sne.url,checkedAt:"2026-12-31T12:12:00Z"};
+ const previous=sne.parse(pages.get(sne.url),source,sne.id,{previous:[]}).exceptions;
+ const current='<h1>SVØMMEHAL</h1> Snedsted Hallen ÅBNINGSTIDER Juleferien 2026 D. 23. december samt 26. - 30. december Kl 14:00 til 17:00 Normale åbningstider off. svømning Mandag 19-21 Onsdag 9-11 (ingen varmtvandsbassin) Onsdag 19-21 lørdag/søndag 14-17 <a onclick="getfile.aspx?f=83574">Åbningstider i helligdagene.pdf (81.7 Kb)</a> PRISER';
+ const parsed=sne.parse(current,source,sne.id,{previous});
+ assert.deepEqual(parsed.exceptions[0],{from:"2026-12-23",to:"2026-12-23",kind:"swim",intervals:[{start:840,end:1020}]});
+ assert.deepEqual(parsed.exceptions.slice(1),previous);
+ assert.equal(parsed.hours[0].validTo,"2027-02-07");
+ assert.throws(()=>sne.parse(current.replace("f=83574","f=83575"),source,sne.id,{previous}));
+ assert.throws(()=>sne.parse(current.replace("Kl 14:00 til 17:00","Kl 13:00 til 17:00"),source,sne.id,{previous}));
+ assert.throws(()=>sne.parse(current.replace("PRISER","Nytårsdag åbent PRISER"),source,sne.id,{previous}));
+});

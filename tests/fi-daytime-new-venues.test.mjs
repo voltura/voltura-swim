@@ -9,9 +9,9 @@ const seed=JSON.parse(await readFile(new URL("../public/pilots/fi/catalog.v1.jso
 const ids=new Set(newVenueProgrammes.map(r=>r.id));
 const f=id=>seed.facilities.find(f=>f.id===id);
 const s=id=>f(id).sections[0];
-test("eleven additional Finnish public venues replay idempotently; previous live venue evidence is not replaced",()=>{
+test("twelve additional Finnish public venues replay idempotently; previous live venue evidence is not replaced",()=>{
   validateMarketCatalogue("fi",seed,true);
-  assert.equal(ids.size,11);
+  assert.equal(ids.size,12);
   const old=structuredClone(seed);old.facilities=old.facilities.filter(f=>!ids.has(f.id));
   const previous=structuredClone(old.facilities[0]);
   assert.equal(addReviewedVenues(old,seed),true);
@@ -121,4 +121,18 @@ test("Tyyskä exact municipal water point is separate from Ilopisara and adjacen
   assert.deepEqual(section.hours[1].week,Array(7).fill(null));
   assert.deepEqual(section.exceptions,[]);
   assert.deepEqual(section.admission[0].prices,["Jäsen 50 €/kausi","Ei jäsen 80 €/kausi"]);
+});
+test("Mustikkamaa exact operator point distinct from Keilaniemi and other beach saunas",()=>{
+  const section=s("fi-laguuni-mustikkamaa-talviuintipaikka");
+  assert.deepEqual(section.location,[60.18275024941293,24.993462914475533]);
+  assert.equal(section.address,"Mustikkamaantie 8, 00570 Helsinki");
+  assert.equal(section.sources.facts.url,"https://api.lipas.fi/v2/sports-sites/610647");
+  assert.deepEqual(section.hours[0].week,Array(7).fill([{start:360,end:1260,restricted:true,note:"Kausikortilla"}]));
+  assert.equal(section.hours[0].facilityOnly,undefined);
+  assert.equal(section.hours[0].validTo,"2027-04-11");
+  assert.deepEqual(section.hours[1].week,Array(7).fill(null));
+  assert.equal(section.amenities.sauna.available,null);
+  assert.deepEqual(section.admission[0].prices,["Mustikkamaan kausikortti 99 €","Keilaniemi ja Mustikkamaa yhdistelmäkausikortti 120 €"]);
+  assert.match(section.hours[1].notes[0],/ei ole näkyvissä/);
+  assert.equal(section.exceptions.length,0);
 });

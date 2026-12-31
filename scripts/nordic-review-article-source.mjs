@@ -1,3 +1,6 @@
+import { slotsoebadetPriceUrl, slotsoebadetTariffFingerprint } from "./danish-slotsoebadet-tariff-source.mjs";
+import { taarnbyPriceUrls, taarnbyPriceFingerprint } from "./danish-taarnby-tariff-source.mjs";
+import { ishoejPrice, ishoejTariffFingerprint } from "./danish-herning-ishoej-tariff-source.mjs";
 import { vestbadEvents, vestbadEventsFingerprint } from "./danish-vestbad-event-source.mjs";
 import { grenaaProgrammeFingerprint, grenaaUrl } from "./danish-grenaa-source.mjs";
 import { kastrupHarbourSaunaArticle, kastrupHarbourSaunaUrl } from "./kastrup-harbour-sauna-source.mjs";
@@ -151,6 +154,9 @@ function dgiVejleSwimTariffArticle(html,url) {
 }
 
 export function reviewedArticleFingerprint(html, url) {
+  if(url===slotsoebadetPriceUrl)return slotsoebadetTariffFingerprint(html);
+  if(taarnbyPriceUrls.includes(url))return taarnbyPriceFingerprint(html,url);
+  if(url===ishoejPrice)return ishoejTariffFingerprint(html);
   if(url===vestbadEvents)return vestbadEventsFingerprint(html);
   if(url===grenaaUrl)return grenaaProgrammeFingerprint(html);
   if (url === kastrupHarbourSaunaUrl) return kastrupHarbourSaunaArticle(html, url);

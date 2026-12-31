@@ -12,7 +12,7 @@ const date=new Date("2026-12-31T12:00:00Z");
 const get=id=>structuredClone(seed.facilities.find(f=>f.id===id));
 test("Klepp and Rakkestad are independently located public pools in previously empty municipalities",()=>{
   validateMarketCatalogue("no",seed,true);
-  const old=structuredClone(seed);old.facilities=old.facilities.filter(f=>!ids.includes(f.id)&&!["no-sandefjord-svommehall","no-andebu-svommehall","no-bokemoa-svommehall","no-moheia-bad","no-libadet","no-elvetangenbadet","no-bjorkebadet","no-vossabadet","no-smola-svommehall","no-eid-melhus-svommehall","no-lundamo-svommehall","no-roros-hotell-badeanlegg","no-snasa-svommebasseng","no-oppdal-kulturhus-badeanlegg","no-borkenes-svommehall","no-lillesand-svommehall","no-bomlo-symjehall","no-lundbadet","no-melkarn-svommehall"].includes(f.id));
+  const old=structuredClone(seed);old.facilities=old.facilities.filter(f=>!ids.includes(f.id)&&!["no-sandefjord-svommehall","no-andebu-svommehall","no-bokemoa-svommehall","no-moheia-bad","no-libadet","no-elvetangenbadet","no-bjorkebadet","no-vossabadet","no-smola-svommehall","no-eid-melhus-svommehall","no-lundamo-svommehall","no-roros-hotell-badeanlegg","no-snasa-svommebasseng","no-oppdal-kulturhus-badeanlegg","no-borkenes-svommehall","no-lillesand-svommehall","no-bomlo-symjehall","no-lundbadet","no-melkarn-svommehall","no-skjak-svommehall","no-dalebadet","no-ostersund-svommehall"].includes(f.id));
   assert.equal(marketInventoryDigest(old),"ca3f1b43bd05117123536a2848c6d63f0a7c96e724fc4df529a9dd8a4264f50f");
   assertNorwegianReplay(old);
   const previous=structuredClone(old.facilities);

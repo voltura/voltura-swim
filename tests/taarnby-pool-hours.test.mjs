@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
+import { danishTicketReviews } from "../scripts/danish-ticket-reviews.mjs";
 import { taarnbyPools } from "../scripts/taarnby-pool-hours.mjs";
 import { hoursFor, plannedSwimWindows } from "../src/availability.ts";
 import { registerHooks } from "node:module";
@@ -162,6 +163,12 @@ test("changed weeks, venue mix-ups, missing holiday/cashier pages, and altered i
       url: "https://www.taarnby.dk/kultur-og-fritid/vandet-i-byen/svommehaller/vestamager-svommehal/",
       checkedAt: "2026-12-31T09:55:00.000Z",
     };
+  }
+  // The separately verified municipal prices may publish even when hours fail.
+  for (const entry of [kas, vest]) {
+    const rule = danishTicketReviews.find(r => r.sectionId === entry.id);
+    assert.ok(rule);
+    section(expected, entry).admission = [{ ...rule.offer, url: rule.url, checkedAt: rule.checkedAt }];
   }
   const expired = await collect(prior, { at: new Date("2027-01-18T10:00:00Z") });
   assert.equal(expired.warnings.length, 2);

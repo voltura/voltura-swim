@@ -1544,7 +1544,7 @@ function saunaSession(id) {
 
 test("Finnish winter saunas require the reviewed notice and both named facilities at Räyskälä", () => {
   for (const { id } of winterSaunaReviews) {
-    const { pool, primary, second, source, result } = saunaSession(id);
+    const { review, pool, primary, second, source, result } = saunaSession(id);
     const previous = { ...result, sources: { hours: source, hoursSupplement: result.hoursSupplement } };
     assert.ok(pool.ownsPrevious(previous, result, new Date(checkedAt)), id);
     const updated = structuredClone(previous);
@@ -1555,7 +1555,7 @@ test("Finnish winter saunas require the reviewed notice and both named facilitie
     assert.throws(() => pool.parse(primary, source, "other", second));
     if (pool.extraUrl) assert.throws(() => pool.parse(primary, source, id, second.replace("PE-LA","PE")));
     for (const group of result.hours.filter(h => h.kind === "swim")) {
-      assert.equal(group.facilityOnly, true);
+      assert.equal(group.facilityOnly, review.sessions.find(x=>x.label===group.label)?.waterOpen ? undefined : true);
       assert.equal(group.week.length, 7);
     }
   }
@@ -1572,9 +1572,14 @@ test("Finnish cold-water schedules preserve timed, reserved, seasonal and cashie
   const [morning, mixed] = saunaSession("fi-caf-laiturin-sauna-kotka").result.hours;
   assert.deepEqual(morning.week[5], []);
   assert.deepEqual(mixed.week[5], [{start:480,end:600},{start:720,end:1260}]);
-  assert.deepEqual(mixed.week[1], [{start:720,end:1260,restricted:true,note:"Varaus vaaditaan"}]);
+  assert.deepEqual(mixed.week[1], [{start:720,end:1260,restricted:true,note:"Varaus vaaditaan",publicBookable:true}]);
+  assert.equal(morning.facilityOnly,undefined);
+  assert.equal(mixed.facilityOnly,undefined);
   const [winter, summer] = saunaSession("fi-harrin-uimarannan-sauna").result.hours;
   assert.equal(winter.week[0][0].end,1260);
+  assert.equal(winter.facilityOnly,undefined);
+  assert.equal(summer.facilityOnly,true);
+  assert.equal(saunaSession("fi-vetolan-sauna").result.hours[0].facilityOnly,undefined);
   assert.equal(winter.validTo, "2027-05-31");
   assert.equal(summer.validFrom, "2027-06-01");
   assert.deepEqual(summer.week[2], [{start:1080,end:1260}]);

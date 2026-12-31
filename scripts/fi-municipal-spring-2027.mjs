@@ -1,0 +1,58 @@
+import {finnishYearEndPool} from "./finnish-year-end-hours.mjs";
+import {dateIn} from "./finnish-pool-hours-shared.mjs";
+const from="2026-12-31";
+const wintteri={
+  id:"fi-wintterin-uimahalli",name:"Wintterin uimahalli",code:"895",
+  website:"https://uusikaupunki.fi/fi/uimahalli?p=liikunta",url:"https://uusikaupunki.fi/fi/yhteystiedot/uudenkaupungin-uimahalli",
+  proof:"b71b2e013c87112dd2ac5a24bb6293f05ced2c8aeadcfaacbb318152d101948b",
+  previous:"4b5dd394c22394ea42f568e5c968ca77b5e376cb63eea560ecccc813b6206c00",from,through:"2027-08-09",
+  schedule(){
+    const changes={"2026-12-31":"","2027-01-01":"","2027-01-05":"6-17:30","2027-01-06":"",
+      "2027-03-25":"6-17:30","2027-03-26":"","2027-03-27":null,"2027-03-28":null,"2027-03-29":"12-17:30",
+      "2027-04-30":"8-17:30","2027-05-01":"","2027-05-05":"12-17:30","2027-05-06":"","2027-05-16":null,
+      "2027-06-21":"10-17:30","2027-06-22":"10-17:30","2027-06-23":"12-17:30",
+      "2027-06-24":"","2027-06-25":"","2027-06-26":"","2027-06-27":"",
+      "2027-06-28":"10-17:30","2027-06-29":"10-17:30","2027-06-30":"12-17:30","2027-07-01":"10-17:30","2027-07-02":"10-17:30"};
+    for(let d=new Date("2027-07-03");d<=new Date("2027-08-09");d.setUTCDate(d.getUTCDate()+1))changes[d.toISOString().slice(0,10)]="";
+    return {week:["8-21:30","6-21:30","12-21:30","6-21:30","8-21:30","9-17:30","12-17:30"],changes,waterOffset:-30,
+      entry:["8-19:30","8-19:30","9:30-19:30","8-19:30","8-19:30","8:45-16","11:45-16"],entryLabel:"Lipunmyynti",
+      entryChanges:Object.fromEntries(Object.entries(changes).map(([k,v])=>[k,v===""?"":null])),
+      notes:["Uintiaika allasosastolla on kaksi tuntia. Lipunmyynnin ollessa suljettuna pääset uimaan vain sarjarannekkeella."]};
+  }
+};
+const tammisaari={
+  id:"fi-tammisaaren-uimahalli",code:"710",name:"Tammisaaren uimahalli",url:"https://www.raseborg.fi/fi/liikunta-ja-ulkoilu/uimahalli/",
+  proof:"2922a7afc7cdeccd690227b2129830c32ec59f833c4b2e4ad7a89f4fe700012b",
+  previous:"d3b5f90716b8afc7e187a89e79d03a05119f77e2d09a944911934f65f91190df",from,through:"2027-06-18",
+  schedule(){return {week:["6-21","8-21","9-21","6-21","8-21","11-18","11-18"],waterOffset:-15,ticketOffset:-60,entryLabel:"Sisäänpääsy",
+    changes:{"2026-12-31":"6-16","2027-01-01":"","2027-01-06":"11-18","2027-03-25":"6-18",
+      "2027-03-26":null,"2027-03-27":"11-18","2027-03-28":"11-18","2027-03-29":"11-18","2027-04-30":"6-16","2027-05-01":"",
+      "2027-05-06":"11-18","2027-05-16":null,"2027-06-05":"","2027-06-06":"","2027-06-12":"","2027-06-13":"","2027-06-18":"8-16"},
+    notes:["Käyntiaika uimahallissa on kaksi tuntia. Pääsiäisen pitkänperjantain 26.3. aukiolo on ristiriitainen kaupungin taulukossa; varmista uimahallilta."]};}
+};
+const poriExceptions="https://www.pori.fi/vapaa-aika/liikunta/liikuntapaikat/poikkeavat-aukioloajat/";
+const poriExtraProof="873273bb5c79717b4364be7195881b84b4d9475a94e1fe6c74db7186db00d14d";
+const poriSpring=[
+  {id:"fi-porin-keskustan-uimahalli",name:"Porin keskustan uimahalli",code:"609",
+    url:"https://www.pori.fi/vapaa-aika/liikunta/liikuntapaikat/uimahallit-ja-rannat/keskustan-uimahalli/",
+    proof:"f4ce0deb8b0dfb479d0227fccf55e5523203665acec6004f507d3780e7ff9280",
+    previous:"d313d7a4bb14de94c58bd04e498951f878082d0bd75f54a5d7bc844c531fc422",
+    through:"2027-06-03",week:["6-20:30","6-20:30","6-20:30","10-22","6-20:30","6-18","10-17"],yearEnd:"10-17",epiphany:"10-17"},
+  {id:"fi-meri-porin-uimahalli",name:"Meri-Porin uimahalli",code:"609",
+    url:"https://www.pori.fi/vapaa-aika/liikunta/liikuntapaikat/uimahallit-ja-rannat/meri-porin-uimahalli/",
+    proof:"c7684275fd3c67a3fe0845ef4b27c8b32a18d4282cacd24d287119a808220e28",
+    previous:"5802f31d1d71d6446cbca8b319eb898504f96731b5f62b212adc0d5614de1dc2",
+    through:"2027-04-29",week:["","6-20","10-20","6-20","8-20","13-18","11-18"],yearEnd:"6-14",epiphany:""},
+].map(row=>({...row,from,extraUrl:poriExceptions,extraProof:poriExtraProof,
+  schedule:()=>({week:row.week,waterOffset:-30,ticketOffset:-60,entryLabel:"Lipunmyynti",
+    changes:{"2026-12-31":row.yearEnd,"2027-01-01":"","2027-01-06":row.epiphany,
+      "2027-03-26":null,"2027-03-27":null,"2027-03-28":null,"2027-03-29":null,
+      ...(row.through>"2027-05-01"&&{"2027-04-30":null,"2027-05-01":null,"2027-05-06":null,"2027-05-16":null})},
+    notes:["Uintiaika on kaksi tuntia. Lipunmyynti päättyy tuntia ennen sulkemista, vaikka kassa palvelee muissa asioissa sulkemiseen asti."]})
+}));
+export function municipalSpring2027Route(legacy,now,proofs={}){
+  const spec=[wintteri,tammisaari,...poriSpring].find(x=>x.id===legacy?.id);
+  if(!spec||dateIn({checkedAt:now})<from)return legacy;
+  const pool=finnishYearEndPool({...spec,proof:proofs[spec.id]??spec.proof,extraProof:proofs.extra??spec.extraProof});
+  return {...pool,destination:legacy.destination,reviewedFrom:from,matches(f,s){return pool.matches(f,s)&&(!legacy.matches||legacy.matches(f,s));}};
+}

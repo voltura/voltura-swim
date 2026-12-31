@@ -1,5 +1,27 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  { sectionId:"no-ostersund-svommehall",website:"https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/ostersund-svommehall/",destination:["Østersund svømmehall","Fet Svømmeklubb","3205","Østersund svømmehall","Kirkeveien 97, 1900 Fetsund","indoor",false],
+    url:"https://www.fetsk.no/folkebad/",checkedAt:"2026-12-31T12:11:43.077Z",digest:"27c136a730a74743c377050307789e93d29fd3f177eb7cfdc89ad778747b822b",
+    amenities:{sauna:"Det er adskilte dame- og herregarderober, med egen badstue i begge."},
+    note:"Basseng på 16⅔ meter. Egen badstue i begge garderober. Barn under 10 år eller barn som ikkje er symjedyktige må ha med ein vaksen/symjedyktig person i bassenget. Badehette er påbode. Vanntemperaturen er oppgitt ulikt av kommunen og operatøren og er ikkje bekrefta.",
+    visitProof:"Barn under 10 år, og/eller barn som ikke er svømmedyktige, må ha med seg en voksen/svømmedyktig person i bassenget" },
+
+  { sectionId:"no-dalebadet",destination:["Dalebadet","Vaksdal kommune","4628","Dalebadet","Dalseidvegen 7, 5722 Dalekvam","indoor",false],
+    url:"https://www.vaksdal.kommune.no/artikkel/dalebadet-paa-dale-skule",checkedAt:"2026-12-31T12:08:53.673Z",digest:"9800d62dcebf78dcbd2f26ca48bc4c93c898e2e28ccbc1d8f8d256db876e198a",
+    note:"Barn under 12 år må vere saman med ein symjedyktig vaksen som passar aktivt på dei, maksimalt tre barn eller personar som ikkje kan symje per vaksen. Symjedyktige barn over 12 år kan bade åleine. Badetida er 45 minutt i vatnet og 15 minutt til garderobe. Har du ledsagarbevis, får ledsagar gratis inngang.",
+    visitProof:"Barn under 12 år: Må ha følge av ein symjedyktig vaksen som passar aktivt på dei." },
+  { sectionId:"no-dalebadet",destination:["Dalebadet","Vaksdal kommune","4628","Dalebadet","Dalseidvegen 7, 5722 Dalekvam","indoor",false],
+    website:"https://www.vaksdal.kommune.no/artikkel/dalebadet-paa-dale-skule",
+    url:"https://pooltech.no/dale-svommehall/",checkedAt:"2026-12-31T12:09:29.994Z",digest:"8a6138444aac44b56c86edba6725f480e66e1580a3349e89967962a6dce78666",
+    amenities:{accessible:"Bassenget er 25×8,5 meter samt en rampe for enkel adgang til bassenget i tillegg."},
+    visitLinkTitle:"Bassengmål og rampe (bassengleverandør)",visitProof:"Bassenget er 25×8,5 meter samt en rampe for enkel adgang til bassenget i tillegg." },
+
+  { sectionId:"no-skjak-svommehall",destination:["Skjåk svømmehall","Skjåk kommune","3433","Skjåk svømmehall","Ålmenningsvegen 4, 2690 Skjåk","indoor",false],
+    url:"https://www.skjaak.kommune.no/kultur-idrett-og-fritid/idrett/svommehall/",checkedAt:"2026-12-31T12:06:12.610Z",digest:"a140d106a654f548cfa9ca037bba9b470c9f547ffb7418539676ba65a05d4f02",
+    amenities:{sauna:"Du finn badstua i samme del som hovudbassenget.",accessible:"Fungerer som terapibasseng tilpassa rullestolbrukarar."},
+    note:"Barn under 10 år skal vere under tilsyn av ansvarleg vaksen. Varmtvassbassenget har hev- og senkbotn og er tilpassa rullestolbrukarar; henvend deg i resepsjonen for HC-garderobe. Etter kl. 20 er hovudbassenget berre for banesymjing og trening; dette gjeld ikkje varmtvassbassenget. Eiga hengelås er naudsynt dersom du vil låse garderobeskapet.",
+    visitProof:"Barn under 10 år skal vere under tilsyn av ansvarleg vaksen." },
+
   { sectionId:"no-melkarn-svommehall",website:"https://www.batsfjord.kommune.no/alle-tjenester/kultur-idrett-og-fritid/basseng",destination:["Melkarn svømmehall","Båtsfjord kommune","5632","Melkarn svømmehall","Skolegata 62, 9990 Båtsfjord","indoor",false],
     url:"https://www.batsfjord.kommune.no/alle-tjenester/kultur-idrett-og-fritid/basseng",checkedAt:"2026-12-31T11:55:32.624Z",digest:"8dd2f95d1123c9f8c5d0bf665c24e0e591c475d4507087eaba8e47b8a11521fb",
     amenities:{sauna:"Dette er et 25 meters basseng med boblebad, barnebasseng og sauna.",hotTub:"Dette er et 25 meters basseng med boblebad, barnebasseng og sauna."} },

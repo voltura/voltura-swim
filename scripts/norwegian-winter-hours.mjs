@@ -923,7 +923,42 @@ const melkarnPool=()=>({
   notes:["Offentlig bad. Badetida er to timar inkludert av- og påkledning. Særskilde nyttårstider er ikkje bekrefta, og kommunen oppgir ikkje separat tid for å gå opp av vatnet."],
   entryNotes:["Kommunen publiserer separate innslippsvindauge, av omsyn til den førebelse betalingsløysinga. På tysdag og onsdag er siste vindauge berre for respektive menn og kvinner. Sjekk billettvilkåra før besøk."],
 });
+const skjakPool=()=>({
+  swim:week("17-21","17-21","","","17-21","10-14",""),
+  notes:["Kommunen oppgir vanlege opningstider også i jula, inkludert 1. og 2. januar 2027. På kveldar med offentleg bading er 25-metersbassenget berre for banesymjing og trening etter kl. 20.00; dette gjeld ikkje heile anlegget. Siste innslipp eller opp-av-vatnet-tid er ikkje oppgitt."],
+});
+const dalePublicSession="17-18:45~Familie+19-20:15|Ungdom og vaksne";
+const dalebadetPool=()=>({
+  swim:week(dalePublicSession,"",dalePublicSession,"",dalePublicSession,"",""),
+  changes:[period(from,sunday,null)],
+  notes:["Bading i 45 minutt; 15 minutt er sett av til garderobe. Familiar må vere ute av garderoben innan kl. 19, ungdom og vaksne innan kl. 20.30. Tidene over viser seinaste opp-av-vatnet-tid for kvart program; siste innslipp er ikkje oppgitt. Særskilde nyttårstider er ikkje bekrefta på den gjeldande sida."],
+});
+const ostersundPool=()=>({
+  swim:week("","","","","","11-15:45~Familiebad",""),
+  entry:week("","","","","","11-15:15",""),
+  changes:[closed(from,"2027-01-08")],
+  notes:["Folkebadet tek juleferie og opnar igjen laurdag 9. januar. Ordinær badetid er éin time. Basseng og badstue stenger 15.45."],
+  entryNotes:["Ytterdøra stenger kl. 15.15."],
+});
 export const norwegianFirstProgrammes = [
+  { id:"no-ostersund-svommehall",code:"3205",name:"Østersund svømmehall",operator:"Fet Svømmeklubb",
+    address:"Kirkeveien 97, 1900 Fetsund",location:[59.92103646963835,11.167540461934351],
+    website:"https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/ostersund-svommehall/",
+    url:"https://www.fetsk.no/folkebad/",
+    proof:"2f1e1b602f783861eb16630259f20706ff4729cfcce12ea08acbc163d489cc7f",
+    extraUrl:"https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/ostersund-svommehall/",
+    extraProof:"3a0e84ec166796c0378afad410eaf7c1d06b7294215d90c1684a4c4b04318ed1",extraPlain:true,
+    waterHours:true,label:"Familiebad",schedule:ostersundPool },
+  { id:"no-dalebadet",code:"4628",name:"Dalebadet",operator:"Vaksdal kommune",
+    address:"Dalseidvegen 7, 5722 Dalekvam",location:[60.591451499794175,5.819219855350192],
+    url:"https://www.vaksdal.kommune.no/artikkel/dalebadet-paa-dale-skule",
+    proof:"10cc971161225f0f2fb6187ab4e8a4db1744755a9307a16b85dcbc5adb02634c",waterHours:true,
+    label:"Publikumsbading",schedule:dalebadetPool },
+  { id:"no-skjak-svommehall",code:"3433",name:"Skjåk svømmehall",operator:"Skjåk kommune",
+    address:"Ålmenningsvegen 4, 2690 Skjåk",location:[61.8824571,8.261377],
+    url:"https://www.skjaak.kommune.no/kultur-idrett-og-fritid/idrett/svommehall/",
+    proof:"ec62acad693212f692b0a51e4d8c43b64ce59559005334a5fcf487d2d51b9852",
+    label:"Publikumsbading",schedule:skjakPool },
   { id:"no-melkarn-svommehall",code:"5632",name:"Melkarn svømmehall",operator:"Båtsfjord kommune",
     address:"Skolegata 62, 9990 Båtsfjord",location:[70.63202725469016,29.70615500744617],
     website:"https://www.batsfjord.kommune.no/alle-tjenester/kultur-idrett-og-fritid/basseng",

@@ -12,7 +12,7 @@ const get=()=>structuredClone(seed.facilities.find(f=>f.id===id));
 
 test("Smøla municipal public pool is distinct from the sauna in the same municipality",()=>{
   validateMarketCatalogue("no",seed,true);
-  const old=structuredClone(seed); old.facilities=old.facilities.filter(f=>f.id!==id&&!["no-eid-melhus-svommehall","no-lundamo-svommehall","no-roros-hotell-badeanlegg","no-snasa-svommebasseng","no-oppdal-kulturhus-badeanlegg","no-borkenes-svommehall","no-lillesand-svommehall","no-bomlo-symjehall","no-lundbadet","no-melkarn-svommehall"].includes(f.id));
+  const old=structuredClone(seed); old.facilities=old.facilities.filter(f=>f.id!==id&&!["no-eid-melhus-svommehall","no-lundamo-svommehall","no-roros-hotell-badeanlegg","no-snasa-svommebasseng","no-oppdal-kulturhus-badeanlegg","no-borkenes-svommehall","no-lillesand-svommehall","no-bomlo-symjehall","no-lundbadet","no-melkarn-svommehall","no-skjak-svommehall","no-dalebadet","no-ostersund-svommehall"].includes(f.id));
   assert.equal(marketInventoryDigest(old),"cad72c1e6b3973328dd697d74c5a03f56c157f25cbc8b83f3824b3007597aaee");
   assertNorwegianReplay(old);
   const f=get(),s=f.sections[0],r=nordicRoute("no",f,now).norwegian;

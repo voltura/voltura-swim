@@ -21,6 +21,7 @@ test("Iceland operator articles stay pinned to the original venue and actual wee
   const reviews = [...icelandOperatorAmenities, ...icelandOperatorPools];
   assert.ok(reviews.length >= 19);
   for (const review of reviews) {
+    const at = new Date(Math.max(Date.parse("2026-12-31T12:00:00Z"), Date.parse(review.checkedAt))).toISOString();
     const { facility, section } = target(review.sectionId);
     assert.match(review.url, /^https:\/\//);
     assert.match(review.digest, /^[a-f0-9]{64}$/);

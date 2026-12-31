@@ -5,7 +5,7 @@ import {finnishTicketPages,applyFinnishTicketPage,applyReviewedFinnishTickets} f
 import {finnishTicketArticle} from "../scripts/fi-ticket-articles.mjs";
 test("five future Finnish tariffs only activate on/after existing date gates",()=>{
  for(const id of ["fi-vetelin-uimahalli", "fi-kauhtuan-sauna-hameenkyro", "fi-haapajarven-uimahalli", "fi-rautalammin-uimahalli", "fi-villa-vihta-ikaalinen"]){
-  const item=finnishTicketTables.find(r=>r.section===id);
+  const item=finnishTicketTables.find(r=>r.section===id&&!r.supplementalAdmission);
   const at=item.from+"T08:00:00Z";
   const early="2026-12-31T11:20:00Z";
   const html="<title>Tariff</title><main><h1>Tariff</h1><p>"+item.evidence.join(" ")+"</p></main>";

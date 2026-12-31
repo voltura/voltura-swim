@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from "node:util";
 import { createHash } from "node:crypto";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 import { applyJessheimLocation } from "../scripts/norwegian-reviewed-location.mjs";
@@ -29,7 +30,8 @@ import { applyReviewedSections } from "../scripts/nordic-reviewed-sections.mjs";
 import { validateMarketCatalogue } from "../scripts/market-catalogue.mjs";
 import { phoneContacts } from "../src/phone.ts";
 
-const after = "2026-12-31T12:00:00Z";
+// End-of-year review fixture, after the day’s newly observed facts but before local midnight.
+const after = "2026-12-31T22:00:00Z";
 const before = "2026-12-01T12:00:00Z";
 // The public catalogue requires a reservation for these day spas. Its
 // December edition has a stricter entry condition than the historical seed.
@@ -324,17 +326,22 @@ for (const catalogue of [denmark, norway, iceland]) {
           assert.ok(pool, id + " " + observation.name);
           // An unchanged sibling without geometry is deliberately retained,
           // not represented as a new measurement from the reviewed page.
-          if (!rule.geometryPrior || ["measuredLength","width","depth","depthMaximum"].some(key => observation[key] !== undefined)) {
-            assert.ok(observation.proof.length > 4);
+          const priorBasin = rule.geometryPrior?.find(p => p.name === observation.name);
+          const newGeometry = ["measuredLength","width","depth","depthMaximum","depthApproximate","swimLength"].filter(key => observation[key] !== undefined);
+          if (!rule.geometryPrior || newGeometry.some(key =>
+            !isDeepStrictEqual(priorBasin?.[key === "measuredLength" ? "length" : key], observation[key]))) {
+            assert.ok(typeof observation.proof === "string" && observation.proof.length > 4, id + " " + observation.name);
+          } else if (newGeometry.length && !observation.proof) {
+            assert.ok(rule.geometryPriorSource?.url === rule.url, id + " unchanged geometry must retain its exact source");
           }
           if (observation.quantity) assert.equal(pool.quantity, observation.quantity);
           const source = { url: rule.url, checkedAt: rule.checkedAt };
           for (const field of ["temperature", "temperatureApproximate", "temperatureRangeApproximate", "temperatureMinimum", "lanes",
-            "measuredLength", "width", "depth", "depthMaximum", "swimLength"]) {
+            "measuredLength", "width", "depth", "depthMaximum", "depthApproximate", "swimLength"]) {
             if (observation[field] === undefined) continue;
             const key = field === "measuredLength" ? "length" : field;
             assert.deepEqual(pool[key], observation[field], id + " " + key);
-            const evidence = ["length", "width", "depth", "depthMaximum", "swimLength"].includes(key) ? section.sources.poolMeasurements :
+            const evidence = ["length", "width", "depth", "depthMaximum", "depthApproximate", "swimLength"].includes(key) ? section.sources.poolMeasurements :
               pool[(["temperatureApproximate", "temperatureRangeApproximate"].includes(key) ? "temperature" : key) + "Source"];
             assert.deepEqual(evidence, source, id);
           }

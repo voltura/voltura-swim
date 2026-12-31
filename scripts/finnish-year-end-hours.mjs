@@ -266,7 +266,8 @@ function rajamaki() {
 function virkku() {
   return {
     week: ["13-20", "13-20", "7-9+13-20", "13-20", "7-9+13-18", "12-18", ""],
-    changes: { 30: "7-20", 31: "13-18", 1: "", 2: "12-18", 5: "13-20", 6: "" },
+    changes: { 30: "7-20", 31: "13-18", 1: "", 2: "12-18", 5: "13-20", 6: "",
+      "2027-03-26":null,"2027-03-27":null,"2027-03-28":null,"2027-03-29":null,"2027-04-30":null },
     facilityOnly: true, unknownAdmission: true, waterOffset: -30,
     notes: ["Lipunmyynti suljetaan tuntia ennen uimalan sulkemista."],
   };
@@ -897,7 +898,8 @@ export const finnishYearEndEditions = [
     extraUrl: "https://kauhajoki.fi/hyvinvointi-ja-vapaa-aika/liikuntapalvelut/virkistysuimala-urheilutalo-virkku/uimala/",
     extraProof: "100d883c795f18f89593100cb26c8bbdaa4ddbf4d97a52ff9a2b87b12b605c33",
     previous: "df83de1899b594fc21974e157ad854523a1e2eb60b5d187cebd02d668a63c8c6",
-    schedule: virkku },
+    previousEdition:"63e60ea8f4e703edf8b9d9dd739d762ad34f66a5ef514c371d95f4a769fb89a2",
+    through:"2027-04-30", schedule: virkku },
   { id: "fi-kempeleen-uimahalli-zimmari", code: "244", name: "Kempeleen uimahalli Zimmari",
     website: "https://api.lipas.fi/v1/sports-places/506028",
     url: "https://kempele.fi/virkistysuimala-zimmari/",
