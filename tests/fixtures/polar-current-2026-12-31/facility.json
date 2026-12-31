@@ -1,0 +1,270 @@
+{
+  "id": "no-polarbadet",
+  "name": "Polarbadet",
+  "municipality": "Målselv",
+  "municipalityCode": "5524",
+  "operator": "Polarbadet",
+  "directory": "https://svom.no/svommehaller",
+  "sections": [
+    {
+      "id": "no-polarbadet",
+      "name": "Polarbadet",
+      "website": "https://www.polarbadet.no/",
+      "environment": "indoor",
+      "address": "Ole Reistads vei 35, 9325 Bardufoss",
+      "location": [
+        69.053364,
+        18.4829251
+      ],
+      "hours": [
+        {
+          "kind": "swim",
+          "label": "Juleåpningstider – publikumsbad",
+          "facilityOnly": true,
+          "week": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "notes": [],
+          "source": {
+            "url": "https://www.polarbadet.no/",
+            "checkedAt": "2026-12-19T12:16:52.540Z"
+          },
+          "validFrom": "2026-12-23",
+          "validTo": "2027-01-01"
+        },
+        {
+          "kind": "entry",
+          "label": "Juleåpningstider – innslipp ikke bekreftet",
+          "week": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "notes": [],
+          "source": {
+            "url": "https://www.polarbadet.no/",
+            "checkedAt": "2026-12-19T12:16:52.540Z"
+          },
+          "validFrom": "2026-12-23",
+          "validTo": "2027-01-01"
+        }
+      ],
+      "holidays": [],
+      "exceptions": [
+        {
+          "kind": "swim",
+          "label": "Juleåpningstider – publikumsbad",
+          "from": "2026-12-23",
+          "to": "2026-12-26",
+          "intervals": []
+        },
+        {
+          "kind": "entry",
+          "label": "Juleåpningstider – innslipp ikke bekreftet",
+          "from": "2026-12-23",
+          "to": "2026-12-26",
+          "intervals": []
+        },
+        {
+          "kind": "swim",
+          "label": "Juleåpningstider – publikumsbad",
+          "from": "2026-12-27",
+          "to": "2026-12-30",
+          "intervals": [
+            {
+              "start": 600,
+              "end": 900,
+              "note": "Siste innslipp er ikke bekreftet."
+            }
+          ]
+        },
+        {
+          "kind": "entry",
+          "label": "Juleåpningstider – innslipp ikke bekreftet",
+          "from": "2026-12-27",
+          "to": "2026-12-30",
+          "unconfirmed": true
+        },
+        {
+          "kind": "swim",
+          "label": "Juleåpningstider – publikumsbad",
+          "from": "2026-12-31",
+          "to": "2027-01-01",
+          "intervals": []
+        },
+        {
+          "kind": "entry",
+          "label": "Juleåpningstider – innslipp ikke bekreftet",
+          "from": "2026-12-31",
+          "to": "2027-01-01",
+          "intervals": []
+        }
+      ],
+      "notices": [],
+      "pools": [
+        {
+          "name": "Idrettsbasseng",
+          "kind": "lap"
+        },
+        {
+          "name": "Terapibasseng",
+          "kind": "teaching",
+          "temperature": [
+            34,
+            34
+          ],
+          "temperatureSource": {
+            "url": "https://www.polarbadet.no/badelandet",
+            "checkedAt": "2026-12-30T04:34:35.709Z"
+          }
+        },
+        {
+          "name": "Innendørs boblebad",
+          "kind": "leisure"
+        },
+        {
+          "name": "Utendørs boblebad",
+          "kind": "leisure"
+        }
+      ],
+      "amenities": {
+        "sauna": {
+          "available": true,
+          "source": {
+            "url": "https://www.polarbadet.no/badelandet",
+            "checkedAt": "2026-12-30T08:36:58.341Z"
+          }
+        },
+        "hotTub": {
+          "available": true,
+          "source": {
+            "url": "https://www.polarbadet.no/badelandet",
+            "checkedAt": "2026-12-30T08:36:58.341Z"
+          }
+        },
+        "gym": {
+          "available": null
+        },
+        "classes": {
+          "available": true,
+          "source": {
+            "url": "https://www.polarbadet.no/kurs-og-aktiviteter",
+            "checkedAt": "2026-12-30T08:36:58.341Z"
+          }
+        },
+        "accessible": {
+          "available": true,
+          "source": {
+            "url": "https://www.polarbadet.no/badelandet",
+            "checkedAt": "2026-12-30T08:36:58.341Z"
+          }
+        },
+        "divingTower": {
+          "available": true,
+          "source": {
+            "url": "https://www.polarbadet.no/badelandet",
+            "checkedAt": "2026-12-30T08:36:58.341Z"
+          }
+        },
+        "cafe": {
+          "available": true,
+          "source": {
+            "url": "https://www.polarbadet.no/kafe",
+            "checkedAt": "2026-12-30T08:36:58.341Z"
+          }
+        },
+        "babysim": {
+          "available": true,
+          "source": {
+            "url": "https://www.polarbadet.no/kurs-og-aktiviteter",
+            "checkedAt": "2026-12-30T08:36:58.341Z"
+          }
+        }
+      },
+      "schedules": [],
+      "booking": [],
+      "sources": {
+        "hours": {
+          "url": "https://www.polarbadet.no/",
+          "checkedAt": "2026-12-19T12:16:52.540Z"
+        },
+        "facts": {
+          "url": "https://www.polarbadet.no/",
+          "checkedAt": "2026-12-07T16:28:21.617Z"
+        },
+        "directory": {
+          "url": "https://svom.no/svommehall/polarbadet",
+          "checkedAt": "2026-12-07T16:28:21.617Z"
+        },
+        "poolMeasurements": {
+          "url": "https://www.polarbadet.no/",
+          "checkedAt": "2026-12-12T11:48:10.325Z"
+        },
+        "visit": {
+          "url": "https://www.polarbadet.no/trivselsregler/",
+          "checkedAt": "2026-12-12T11:48:55.577Z"
+        },
+        "contact": {
+          "url": "https://www.polarbadet.no/",
+          "checkedAt": "2026-12-30T04:22:06.895Z"
+        }
+      },
+      "visit": {
+        "notes": [
+          "Barn under 10 år må ha med en voksen i vannet. Én voksen kan følge opptil tre barn. Godkjent badebleie er inkludert i babybilletten."
+        ],
+        "links": [
+          {
+            "title": "Se åpningstider og adgang",
+            "url": "https://www.polarbadet.no/"
+          },
+          {
+            "title": "Praktisk informasjon",
+            "url": "https://www.polarbadet.no/trivselsregler/"
+          }
+        ]
+      },
+      "photos": [
+        {
+          "url": "https://www.polarbadet.no/Newest%20content/Polarbadet_7-min.jpg",
+          "source": "https://www.polarbadet.no/",
+          "publisher": "Polarbadet",
+          "caption": "Simbassäng",
+          "cover": true
+        }
+      ],
+      "admission": [
+        {
+          "url": "https://www.polarbadet.no/priser/",
+          "checkedAt": "2026-12-30T23:45:44.171Z",
+          "title": "Priser og billetter",
+          "scope": "Hverdag / helg, ferie og høytid",
+          "prices": [
+            "Voksen 205 / 250 kr · student og honnør fra 67 år 165 / 195 kr",
+            "Familie med to voksne og to barn 645 / 760 kr · ekstra barn 120 / 138 kr"
+          ],
+          "terms": [
+            "Barneprisene har overlappende aldersgrenser ved 3 og 10 år. Sjekk billettype med resepsjonen."
+          ]
+        }
+      ],
+      "contact": {
+        "source": "https://www.polarbadet.no/",
+        "phone": "77 83 27 70",
+        "phoneSource": "https://www.polarbadet.no/",
+        "email": "firmapost@polarbadet.no",
+        "emailSource": "https://www.polarbadet.no/"
+      }
+    }
+  ]
+}

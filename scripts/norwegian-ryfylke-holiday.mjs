@@ -9,7 +9,7 @@ const imageDir=sa+"wp-content/uploads/2018/12/";
 export const ryfylkeSources={
   sa, sg:sa+"bilder/",
   sp:sa+"wp-content/uploads/2026/12/Saudahallens-jule-og-nyttarsapningstider-274x300.png",
-  su, sh:su+"ferieopningstider", sf:su+"fasilitetar", st:su+"prisar",
+  su, sh:su+"ferieopningstider", sf:su+"fasilitetar", st:su+"prisar", so:su+"opningstider", sd:su+"b/moerketidsbading",
 };
 const venues=new Map([
   ["no-saudahallen",["sa","1135","Skulegata 23, 4200 Sauda","Saudahallen",[59.6510664,6.3575932]]],
@@ -76,12 +76,21 @@ const hoursKeys={sa:["sa","sp"],su:["su","sh"]};
 const factKeys={sa:["sa","sg"],su:["su","sf","st"]};
 const dates={sa:["2026-12-11","2027-01-03"],su:["2026-12-21","2027-01-01"]};
 const blank=()=>Array.from({length:7},()=>null);
-export const ryfylkeParts=(id,kind,today)=>kind==="hours"?(today<=dates[id][1]?hoursKeys[id]:[]):factKeys[id];
-function check(pages,keys) {
+const suldalFrom="2026-12-31",suldalThrough="2027-01-31";
+const suldalCurrent=(id,stamp)=>id==="su"&&Date.parse(stamp)>=Date.parse(suldalFrom);
+const dateRange=(id,stamp)=>suldalCurrent(id,stamp)?[dates.su[0],suldalThrough]:dates[id];
+const suldalProof={
+  su:"8b1d00381457008879f2a6e39ec09aa3b95042116cd5382685bea1be1efebc08",
+  so:"20422c775471fa1e08411945a0db6dca9c13ad7d4f613027b7604a0f30859f8c",
+  sd:"5ffff4aafb11b17448cb87cb238894ef8ab8a1f5711ee684524265fc0a2405e2",
+};
+const currentHoursKeys=(id,stamp)=>suldalCurrent(id,stamp)?["su","sh","so","sd"]:hoursKeys[id];
+export const ryfylkeParts=(id,kind,today)=>kind==="hours"?(today<=dateRange(id,today)[1]?currentHoursKeys(id,today):[]):factKeys[id];
+function check(pages,keys,checkedAt) {
   for(const key of keys) {
-    const value=pages[key];
-    if (!(key==="sp"?value instanceof Uint8Array && hash(value)===proof.sp:
-      typeof value==="string" && hash(ryfylkeEvidence(value,key))===proof[key])) throw Error("Reviewed Ryfylke edition changed: "+key);
+    const value=pages[key],expected=suldalProof[key]&&Date.parse(checkedAt)>=Date.parse(suldalFrom)?suldalProof[key]:proof[key];
+    if (!(key==="sp"?value instanceof Uint8Array && hash(value)===expected:
+      typeof value==="string" && hash(ryfylkeEvidence(value,key))===expected)) throw Error("Reviewed Ryfylke edition changed: "+key);
   }
 }
 export async function fetchSaudaPoster(fetchImpl) {
@@ -94,7 +103,7 @@ export async function fetchSaudaPoster(fetchImpl) {
   return readSourceResponse(response,"bytes");
 }
 
-const labels=["Publikumsbad – publisert program","Siste innslipp ikke bekreftet"];
+const labels=["Publikumsbad – publisert program","Siste innslipp ikke bekreftet","Mørketidsbading"];
 const span=(start,end,note,restricted=false)=>({start,end,...(note&&{note}),...(restricted&&{restricted:true})});
 const morning=span(405,465,"Morgenbading");
 const family=span(1020,1125,"Familiebading");
@@ -117,34 +126,52 @@ const holiday={
     ["2026-12-31","2027-01-01",[]],
   ],
 };
-const canonical=(id,checkedAt)=>({url:ryfylkeSources[id==="sa"?"sa":"sh"],checkedAt});
-const supplement=(id,checkedAt)=>({url:ryfylkeSources[id==="sa"?"sp":"su"],checkedAt});
+const canonical=(id,checkedAt)=>({url:ryfylkeSources[id==="sa"?"sa":suldalCurrent(id,checkedAt)?"so":"sh"],checkedAt});
+const supplement=(id,checkedAt)=>({url:ryfylkeSources[id==="sa"?"sp":suldalCurrent(id,checkedAt)?"sh":"su"],checkedAt});
 function newer(stamp,previous) {
   return Number.isFinite(Date.parse(stamp))&&!(Date.parse(previous?.checkedAt??"")>=Date.parse(stamp));
 }
 function programme(id,source) {
   const [validFrom,validTo]=dates[id];
   const water=id==="sa"?saWeek:blank();
-  return {hours:[
-    {kind:"swim",label:labels[0],facilityOnly:true,week:water,validFrom,validTo,notes:[],source},
-    {kind:"entry",label:labels[1],week:water.map(row=>row?.length===0?[]:null),validFrom,validTo,notes:[],source},
+  const current=suldalCurrent(id,source.checkedAt);
+  const holidaySource=current?{url:ryfylkeSources.sh,checkedAt:source.checkedAt}:source;
+  const result={hours:[
+    {kind:"swim",label:labels[0],facilityOnly:true,week:water,validFrom,validTo,notes:[],source:holidaySource},
+    {kind:"entry",label:labels[1],week:water.map(row=>row?.length===0?[]:null),validFrom,validTo,notes:[],source:holidaySource},
   ],exceptions:holiday[id].flatMap(([from,to,intervals])=>[
     {kind:"swim",label:labels[0],from,to,intervals},
     {kind:"entry",label:labels[1],from,to,...(intervals.length?{unconfirmed:true}:{intervals:[]})},
   ])};
+  if(current){
+    const morning=span(390,510,"Morgonbad");
+    const regular=[
+      [morning,span(540,660,"Babyplask og pensjonistsvømming",true)],[],
+      [span(960,1140)],[span(960,1170)],[morning,span(960,1170)],
+      [span(720,990)],[span(720,990)],
+    ];
+    const period={validFrom:"2027-01-02",validTo:suldalThrough,source};
+    result.hours.push({kind:"swim",label:labels[0],facilityOnly:true,week:regular,
+      notes:["Opp av bassenget 30 min før dei merkte stengetidene."],...period},
+      {kind:"entry",label:labels[1],week:[null,[],null,null,null,null,null],notes:[],...period},
+      {kind:"swim",label:labels[2],facilityOnly:true,week:[[],[],[span(1140,1230,"Stupetårn og sklie stengde. Dropp innom; inga reservering.")],[],[],[],[]],
+        notes:["Mørketidsbading kl. 19–21, opp av bassenget kl. 20.30."],...period,
+        source:{url:ryfylkeSources.sd,checkedAt:source.checkedAt}});
+  }
+  return result;
 }
 export function applyRyfylkeHours(id,pages,section,checkedAt) {
   const day=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(new Date(checkedAt));
-  const [from,to]=dates[id];
+  const [from,to]=dateRange(id,checkedAt);
   if(day<"2026-12-11"||day>to) return false;
-  check(pages,hoursKeys[id]);
+  check(pages,currentHoursKeys(id,checkedAt),checkedAt);
   const previous=section.sources.hours;
   const source=canonical(id,checkedAt);
   if (!newer(checkedAt,previous)||section.closure||section.holidays.length) return false;
   const owned=section.exceptions.filter(rule=>labels.includes(rule.label));
   const independent=section.exceptions.filter(rule=>!labels.includes(rule.label));
   if(section.hours.length||owned.length||previous.checkedAt) {
-    if(previous.url!==source.url||!Number.isFinite(Date.parse(previous.checkedAt))) return false;
+    if(!Number.isFinite(Date.parse(previous.checkedAt))||!isDeepStrictEqual(previous,canonical(id,previous.checkedAt))) return false;
     const prior=programme(id,previous);
     if(!isDeepStrictEqual(section.hours,prior.hours)||!isDeepStrictEqual(owned,prior.exceptions)||
       !isDeepStrictEqual(section.sources.hoursSupplement,supplement(id,previous.checkedAt))) return false;
@@ -199,7 +226,7 @@ function suldalPools(source) {
   ];
 }
 export function applyRyfylkeFacts(id,pages,section,checkedAt) {
-  check(pages,factKeys[id]);
+  check(pages,factKeys[id],checkedAt);
   const source={url:ryfylkeSources[id==="sa"?"sg":"sf"],checkedAt};
   let changed=false;
   if(newer(checkedAt,section.sources.visit)) {

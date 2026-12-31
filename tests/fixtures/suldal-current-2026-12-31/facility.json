@@ -1,0 +1,325 @@
+{
+  "id": "no-suldal-bad",
+  "name": "Suldal Bad",
+  "municipality": "Suldal",
+  "municipalityCode": "1134",
+  "operator": "Suldal Bad",
+  "directory": "https://svom.no/svommehaller",
+  "sections": [
+    {
+      "id": "no-suldal-bad",
+      "name": "Suldal Bad",
+      "website": "https://www.suldal-bad.no/",
+      "environment": "indoor",
+      "address": "Eidsjøvegen 12",
+      "location": [
+        59.4840165,
+        6.2508666
+      ],
+      "hours": [
+        {
+          "kind": "swim",
+          "label": "Publikumsbad – publisert program",
+          "facilityOnly": true,
+          "week": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "validFrom": "2026-12-21",
+          "validTo": "2027-01-01",
+          "notes": [],
+          "source": {
+            "url": "https://www.suldal-bad.no/ferieopningstider",
+            "checkedAt": "2026-12-14T07:16:45.355Z"
+          }
+        },
+        {
+          "kind": "entry",
+          "label": "Siste innslipp ikke bekreftet",
+          "week": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "validFrom": "2026-12-21",
+          "validTo": "2027-01-01",
+          "notes": [],
+          "source": {
+            "url": "https://www.suldal-bad.no/ferieopningstider",
+            "checkedAt": "2026-12-14T07:16:45.355Z"
+          }
+        }
+      ],
+      "holidays": [],
+      "exceptions": [
+        {
+          "kind": "swim",
+          "label": "Publikumsbad – publisert program",
+          "from": "2026-12-21",
+          "to": "2026-12-21",
+          "intervals": [
+            {
+              "start": 540,
+              "end": 660,
+              "note": "Kun pensjonistsvømming og babyplask",
+              "restricted": true
+            }
+          ]
+        },
+        {
+          "kind": "entry",
+          "label": "Siste innslipp ikke bekreftet",
+          "from": "2026-12-21",
+          "to": "2026-12-21",
+          "unconfirmed": true
+        },
+        {
+          "kind": "swim",
+          "label": "Publikumsbad – publisert program",
+          "from": "2026-12-22",
+          "to": "2026-12-26",
+          "intervals": []
+        },
+        {
+          "kind": "entry",
+          "label": "Siste innslipp ikke bekreftet",
+          "from": "2026-12-22",
+          "to": "2026-12-26",
+          "intervals": []
+        },
+        {
+          "kind": "swim",
+          "label": "Publikumsbad – publisert program",
+          "from": "2026-12-27",
+          "to": "2026-12-30",
+          "intervals": [
+            {
+              "start": 720,
+              "end": 1050,
+              "note": "Opp av vannet kl. 17.30; badet stenger kl. 18."
+            }
+          ]
+        },
+        {
+          "kind": "entry",
+          "label": "Siste innslipp ikke bekreftet",
+          "from": "2026-12-27",
+          "to": "2026-12-30",
+          "unconfirmed": true
+        },
+        {
+          "kind": "swim",
+          "label": "Publikumsbad – publisert program",
+          "from": "2026-12-31",
+          "to": "2027-01-01",
+          "intervals": []
+        },
+        {
+          "kind": "entry",
+          "label": "Siste innslipp ikke bekreftet",
+          "from": "2026-12-31",
+          "to": "2027-01-01",
+          "intervals": []
+        }
+      ],
+      "notices": [],
+      "pools": [
+        {
+          "name": "Hovudbasseng",
+          "kind": "lap",
+          "length": 25,
+          "temperature": [
+            28,
+            28
+          ],
+          "temperatureSource": {
+            "url": "https://www.suldal-bad.no/fasilitetar",
+            "checkedAt": "2026-12-11T11:46:18.371Z"
+          },
+          "lanes": 6,
+          "lanesSource": {
+            "url": "https://www.suldal-bad.no/fasilitetar",
+            "checkedAt": "2026-12-11T11:46:18.371Z"
+          }
+        },
+        {
+          "name": "Barnebasseng",
+          "kind": "leisure",
+          "temperature": [
+            34,
+            34
+          ],
+          "temperatureSource": {
+            "url": "https://www.suldal-bad.no/fasilitetar",
+            "checkedAt": "2026-12-11T11:46:18.371Z"
+          }
+        },
+        {
+          "name": "Terapibasseng",
+          "kind": "leisure",
+          "temperature": [
+            34,
+            34
+          ],
+          "temperatureSource": {
+            "url": "https://www.suldal-bad.no/fasilitetar",
+            "checkedAt": "2026-12-11T11:46:18.371Z"
+          }
+        }
+      ],
+      "amenities": {
+        "sauna": {
+          "available": true,
+          "source": {
+            "url": "https://www.suldal-bad.no/fasilitetar",
+            "checkedAt": "2026-12-11T11:46:18.371Z"
+          }
+        },
+        "hotTub": {
+          "available": true,
+          "source": {
+            "url": "https://www.suldal-bad.no/fasilitetar",
+            "checkedAt": "2026-12-11T11:46:18.371Z"
+          }
+        },
+        "gym": {
+          "available": null
+        },
+        "classes": {
+          "available": true,
+          "source": {
+            "url": "https://www.suldal-bad.no/fasilitetar",
+            "checkedAt": "2026-12-11T11:46:18.371Z"
+          }
+        },
+        "accessible": {
+          "available": true,
+          "source": {
+            "url": "https://www.suldal-bad.no/fasilitetar",
+            "checkedAt": "2026-12-11T11:46:18.371Z"
+          }
+        },
+        "divingTower": {
+          "available": true,
+          "source": {
+            "url": "https://www.suldal-bad.no/fasilitetar",
+            "checkedAt": "2026-12-11T11:46:18.371Z"
+          }
+        },
+        "relaxArea": {
+          "available": true,
+          "source": {
+            "url": "https://www.suldal-bad.no/fasilitetar",
+            "checkedAt": "2026-12-11T11:46:18.371Z"
+          }
+        },
+        "cafe": {
+          "available": true,
+          "source": {
+            "url": "https://www.suldal-bad.no/fasilitetar",
+            "checkedAt": "2026-12-11T11:46:18.371Z"
+          }
+        },
+        "babysim": {
+          "available": true,
+          "source": {
+            "url": "https://www.suldal-bad.no/",
+            "checkedAt": "2026-12-11T11:46:18.371Z"
+          }
+        }
+      },
+      "schedules": [],
+      "booking": [],
+      "sources": {
+        "hours": {
+          "url": "https://www.suldal-bad.no/ferieopningstider",
+          "checkedAt": "2026-12-14T07:16:45.355Z"
+        },
+        "facts": {
+          "url": "https://www.suldal-bad.no/fasilitetar",
+          "checkedAt": "2026-12-11T11:46:18.371Z"
+        },
+        "directory": {
+          "url": "https://svom.no/svommehall/suldal-bad",
+          "checkedAt": "2026-12-07T16:28:21.617Z"
+        },
+        "hoursSupplement": {
+          "url": "https://www.suldal-bad.no/",
+          "checkedAt": "2026-12-14T07:16:45.355Z"
+        },
+        "visit": {
+          "url": "https://www.suldal-bad.no/fasilitetar",
+          "checkedAt": "2026-12-11T11:46:18.371Z"
+        },
+        "contact": {
+          "url": "https://www.suldal-bad.no/",
+          "checkedAt": "2026-12-30T04:22:07.533Z"
+        }
+      },
+      "visit": {
+        "notes": [
+          "Hovedbasseng 25 × 12,5 m, 28 °C, med seks fysiske svømmebaner. Dette er ikke en garanti om ledige baner. Barnebasseng: 34 °C, 15–30 cm, med fontene og flyttbar sklie.",
+          "Terapibasseng: 34 °C og 0,9–1,5 m, med rullestolrampe, massasjedyser og motstrøm. Tilrettelagt familiegarderobe med dusj og WC; våtsonerullestol, dusj-/toalettstol, mobil personheis, ståheis og stellebenk kan klargjøres ved kontakt på forhånd. Dette bekrefter ikke vannadgangen i de andre bassengene.",
+          "65 m vannsklie med tidtaking og en egen liten landingssone. Klatrevegg, 1 og 3 m sviktbrett og faste plattformer på 3 og 5 m. Wibit-hinderløype i ferier og utvalgte helger.",
+          "Felles badstue 80–90 °C; badetøy kreves og små barn frarådes. Utendørs boblebad 38 °C, maks 10 minutter per gang. Kafé, kurs og egen velværeavdeling.",
+          "Helge- og feriebilletter legges normalt ut omtrent én uke før; drop-in ved ledig plass. Publisert voksen enkeltbillett 185 kr i 2026. Familie 550 kr for foreldre og barn, ikke besteforeldre; under 3 år gratis. Se prislisten for øvrige kategorier."
+        ],
+        "links": [
+          {
+            "title": "Se åpningstider og adgang",
+            "url": "https://www.suldal-bad.no/"
+          },
+          {
+            "title": "Suldal Bad: fasiliteter og offisielle bilder",
+            "url": "https://www.suldal-bad.no/fasilitetar"
+          },
+          {
+            "title": "Suldal Bad: foto av hjelpemidler (operatørens nettsted)",
+            "url": "https://www.suldal-bad.no/uploads/flyw7fWu/640x640_640x640/1Z7A9206.jpg"
+          },
+          {
+            "title": "Suldal Bad: foto av badstua (operatørens nettsted)",
+            "url": "https://www.suldal-bad.no/uploads/03fTGqvY/640x640_640x640/1Z7A8472.jpg"
+          },
+          {
+            "title": "Suldal Bad: foto av utendørs boblebad (operatørens nettsted)",
+            "url": "https://www.suldal-bad.no/uploads/OnCLwvho/640x640_640x640/1Z7A3084.jpg"
+          },
+          {
+            "title": "Suldal Bad: feriebading og billettlenke",
+            "url": "https://www.suldal-bad.no/ferieopningstider"
+          },
+          {
+            "title": "Suldal Bad: prisliste",
+            "url": "https://www.suldal-bad.no/prisar"
+          }
+        ]
+      },
+      "photos": [
+        {
+          "url": "https://www.suldal-bad.no/uploads/qk3C6ypT/640x640_640x640/1Z7A9100-HDR.jpg",
+          "source": "https://www.suldal-bad.no/fasilitetar",
+          "publisher": "Suldal Bad",
+          "caption": "Simbassäng",
+          "cover": true
+        }
+      ],
+      "contact": {
+        "source": "https://www.suldal-bad.no/",
+        "phone": "52 79 24 57",
+        "phoneSource": "https://www.suldal-bad.no/",
+        "email": "resepsjon@suldal-bad.no",
+        "emailSource": "https://www.suldal-bad.no/"
+      }
+    }
+  ]
+}

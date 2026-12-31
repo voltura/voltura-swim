@@ -28,6 +28,7 @@ import { applyTrondelagFacts, applyTrondelagHours, trondelagParts, trondelagSour
 import { applyRyfylkeFacts, applyRyfylkeHours, fetchSaudaPoster, ryfylkeParts, ryfylkeSources, ryfylkeVenue } from "./norwegian-ryfylke-holiday.mjs";
 import { applyDragFacts, checkDragFacts, dragUrl, isDragVenue } from "./norwegian-drag-facts.mjs";
 import { applyPolarHoliday, isPolarHolidayVenue, polarHolidayTo, polarId, polarUrl } from "./norwegian-polarbadet-holiday.mjs";
+import { applyPolarCurrent, fetchPolarPublicContent, polarCurrentInEdition, polarHoursUrl } from "./norwegian-polarbadet-current.mjs";
 import { readCursor, releaseOf, proposeCursor } from "./refresh-cursor.mjs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -546,22 +547,32 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     if (snapshot.market === "no" && facility.id === polarId) {
       if (!isPolarHolidayVenue(snapshot.market, facility, section)) continue;
       if (!await refreshFilters(facility, index)) break;
-      if (new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(now)>polarHolidayTo) continue;
-      if (plan) { plan(section.id, "venue", "polar", section.sources.hours.url); continue; }
+      const regular=polarCurrentInEdition(now);
+      if (!regular && new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(now)>polarHolidayTo) continue;
+      if (plan) { plan(section.id, "venue", "polar", regular?polarHoursUrl:section.sources.hours.url); continue; }
       if (!canStartSource()) {
         onBudgetReached(facility.id);
         report("Nordic no: source refresh budget reached; preserving unprocessed venues");
         break;
       }
       try {
-        const html = await priorPage(polarUrl) ?? await fetchNordicSource(polarUrl, { fetchImpl });
-        if (applyPolarHoliday(html,section,{url:polarUrl,checkedAt})) {
-          validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[facility]});
-          candidate.facilities[index]=facility;
+        const next=structuredClone(candidate.facilities[index]);
+        let changed;
+        if(regular){
+          const [html,data]=await Promise.all([priorPage(polarHoursUrl).then(value=>value??fetchNordicSource(polarHoursUrl,{fetchImpl})),
+            fetchPolarPublicContent(fetchImpl)]);
+          changed=applyPolarCurrent(html,data,next,{url:polarHoursUrl,checkedAt});
+        }else{
+          const html=await priorPage(polarUrl)??await fetchNordicSource(polarUrl,{fetchImpl});
+          changed=applyPolarHoliday(html,next.sections[0],{url:polarUrl,checkedAt});
+        }
+        if(changed){
+          validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[next]});
+          candidate.facilities[index]=next;
           candidate.generatedAt=checkedAt;
         }
       } catch(error) {
-        report("Polarbadet holiday programme: " + sourceDiagnostic(error.message));
+        report("Polarbadet public programme: " + sourceDiagnostic(error.message));
       }
       continue;
     }

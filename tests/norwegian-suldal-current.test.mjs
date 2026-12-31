@@ -1,0 +1,34 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync as read } from "node:fs";
+import {isCatalogue} from "../src/catalogue-schema.mjs";
+import {applyRyfylkeHours,applyRyfylkeFacts,ryfylkeParts,ryfylkeVenue,ryfylkeSources} from "../scripts/norwegian-ryfylke-holiday.mjs";
+import facility from "./fixtures/suldal-current-2026-12-31/facility.json" with {type:"json"};
+const now="2026-12-31T04:10:00Z",later="2027-01-05T05:10:00Z";
+const pages=Object.fromEntries(["su","sh","so","sd","sf","st"].map(k=>[k,read(new URL("./fixtures/suldal-current-2026-12-31/"+k+".html",import.meta.url),"utf8")]));
+test("Suldal restores ordinary January hours and separate dark-season swimming with actual water exit",()=>{
+  const f=structuredClone(facility),s=f.sections[0];
+  assert.equal(ryfylkeVenue("no",f,s),"su");assert.deepEqual(ryfylkeParts("su","hours","2027-01-05"),["su","sh","so","sd"]);
+  assert.equal(applyRyfylkeHours("su",pages,s,now),true);
+  const [holiday,holidayGate,regular,gate,dark]=s.hours;
+  assert.equal(holiday.validTo,"2027-01-01");assert.equal(regular.validFrom,"2027-01-02");
+  assert.deepEqual(regular.week[0].map(x=>[x.start,x.end,x.restricted??false]),[[390,510,false],[540,660,true]]);
+  assert.deepEqual(regular.week[2],[{start:960,end:1140}]);assert.deepEqual(regular.week[3],[{start:960,end:1170}]);
+  assert.deepEqual(regular.week[5],[{start:720,end:990}]);assert.deepEqual(gate.week,[null,[],null,null,null,null,null]);
+  assert.equal(dark.source.url,ryfylkeSources.sd);assert.equal(dark.week[2][0].start,1140);assert.equal(dark.week[2][0].end,1230);
+  assert.match(dark.week[2][0].note,/Stupetårn og sklie stengde/u);assert.equal(holidayGate.week[0],null);
+  assert.ok(s.exceptions.some(e=>e.from==="2026-12-31"&&e.kind==="swim"&&!e.intervals.length));
+  assert.equal(s.sources.hours.url,ryfylkeSources.so);assert.equal(s.sources.hoursSupplement.url,ryfylkeSources.sh);
+  assert.equal(isCatalogue({version:1,generatedAt:now,directories:[],facilities:[f]}),true);
+  assert.equal(applyRyfylkeHours("su",pages,s,later),true);
+  const before=structuredClone(s);
+  assert.throws(()=>applyRyfylkeHours("su",{...pages,sd:pages.sd.replace("20.30","20.00")},s,"2027-01-05T05:40:00Z"),/edition changed/u);
+  assert.deepEqual(before,s);
+  s.exceptions.push({from:"2027-01-06",to:"2027-01-06",intervals:[]});assert.equal(applyRyfylkeHours("su",pages,s,"2027-01-05T05:40:00Z"),false);
+});
+test("Suldal's current visitor evidence does not convert 2026 prices into a 2027 tariff",()=>{
+  const f=structuredClone(facility),s=f.sections[0],prior=structuredClone(s.admission);
+  applyRyfylkeFacts("su",pages,s,now);
+  assert.deepEqual(s.admission,prior);
+  assert.equal(isCatalogue({version:1,generatedAt:now,directories:[],facilities:[f]}),true);
+});

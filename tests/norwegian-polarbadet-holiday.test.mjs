@@ -5,6 +5,7 @@ import { nordicReviewedArticles } from "../scripts/nordic-reviewed-articles.mjs"
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 import { availability, hoursFor, plannedSwimWindows } from "../src/availability.ts";
 import { applyPolarHoliday, polarId as id, polarUrl as url } from "../scripts/norwegian-polarbadet-holiday.mjs";
+import { polarHoursUrl,polarApiUrl } from "../scripts/norwegian-polarbadet-current.mjs";
 
 const html=await readFile(new URL("./fixtures/polarbadet-holiday.html",import.meta.url),"utf8");
 const catalogue=JSON.parse(await readFile(new URL("../public/pilots/no/catalog.v1.json",import.meta.url),"utf8"));
@@ -115,7 +116,7 @@ test("Polarbadet shares its verified homepage while independent filters outlast 
     const [pool, food, training] = articles.keys();
     const base = seed(), calls = [], plan = [];
     await refreshNordicCatalogue(base, { now, plan: (...args) => plan.push(args) });
-    assert.equal(plan.filter(([, , a]) => a === "polar").length, expired ? 0 : 1);
+    assert.equal(plan.filter(([, , a]) => a === "polar").length, 1);
     const filters = [
       [id, "filters", "amenityPage", pool, ["sauna", "hotTub", "accessible", "divingTower"]],
       [id, "filters", "amenityPage", food, ["cafe"]],
@@ -127,7 +128,7 @@ test("Polarbadet shares its verified homepage while independent filters outlast 
       calls.push(input);
       return new Response(articles.get(input));
     } });
-    const expected = [...articles.keys()];
+    const expected = [...articles.keys(), ...(expired ? [polarHoursUrl,polarApiUrl] : [])];
     assert.deepEqual(calls.sort(), expected.sort());
     assert.deepEqual(s(result).pools, s(base).pools);
     for (const [source, keys] of [[pool, ["sauna","hotTub","accessible","divingTower"]], [food, ["cafe"]], [training, ["classes","babysim"]]]) {

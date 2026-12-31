@@ -7,7 +7,7 @@ import { ryfylkeSources } from "../scripts/norwegian-ryfylke-holiday.mjs";
 
 const ids=["no-saudahallen","no-suldal-bad"];
 const liveReplay=Boolean(process.env.RYFYLKE_LIVE_REPLAY);
-const fixture=Object.fromEntries(await Promise.all(Object.keys(ryfylkeSources).map(async key=>{
+const fixture=Object.fromEntries(await Promise.all(["sa","sg","sp","su","sh","sf","st"].map(async key=>{
   if(key==="sp") {
     if(!liveReplay) return [key,Buffer.from("not the reviewed image")];
     const poster=await fetch(ryfylkeSources.sp);
