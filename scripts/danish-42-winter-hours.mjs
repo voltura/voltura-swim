@@ -14,11 +14,14 @@ export const winterEditions = {
   "dk-holstebro-svoemmecenter": ["ac1ac0e6e0cba5ec3bd062c0a73dda18e2fb6642d68b0e636d24d95208e487ca"],
   "dk-ulfborg-svoemmehal": ["7c9b765a2da06391b051841eb15bd4ba1d03b007feafcb0bb9ebc4207246f8fa"],
   "dk-vinderup-svoemmehal": ["773bae446b85e4fd9ff8773dd367aa5d6c543a8127f9d9c2fb296923ae487f17"],
-  "dk-ikast-svoemmecenter": ["3569de489dd6b832a01823ce9e4001bbafd033bf57862ad5fa5ec6f5c3b3c60a", "a08ed6a0005f5b8c95d79871fed41dce96de55558e7b2b0d9520139e6ee6492c"],
+  // Both operator pages rechecked on 31 December. Only the week 53 and
+  // next week programme are certified; the earlier exact editions remain valid.
+  "dk-ikast-svoemmecenter": [["3569de489dd6b832a01823ce9e4001bbafd033bf57862ad5fa5ec6f5c3b3c60a", "568669d46a228aa6bbf48b273668f16080f09ae2f5ddcb5bca1122fa01cfad44"], ["a08ed6a0005f5b8c95d79871fed41dce96de55558e7b2b0d9520139e6ee6492c", "6f04590a69b8311c5e928329e3db72ba579a1cb4cd7c86c57fadfee57d1df917"]],
   "dk-sydthy-svoemmebad": ["5d310803302096a75f430f94360a864a48412c689bf97a3374049148ca95e44f"],
   // The two returned variants differ only in theme.min.css?timestamp.
   "dk-thyhallens-svoemmecenter": [["eee75659444fdcdcd8da15fa51f8859618a891cde08de6417b3858eb1fd4d484", "d807ccbb95f07ddf0c63db85f8685d9714c0bcb98514a97095d5c8ce722de906"]],
-  "dk-bjerringbro-svoemmehal": ["0228eeff906182210eec6f3719c8d5529fc0728fcd16d06e8c12354fab79e82c"],
+  // December 31 edition agrees on both distinct swim and sauna columns.
+  "dk-bjerringbro-svoemmehal": [["0228eeff906182210eec6f3719c8d5529fc0728fcd16d06e8c12354fab79e82c", "a536878739a47375bfa7547d271d95530378e5a52e4e325e095d818e0a857fd4"]],
   "dk-lystrup-svoemmehal": ["13507e68e9c414976b284c458d3b0adce13f36ba703e3150796a5149207c05db"],
   "dk-braedstrup-svoemmehal": ["08c803b1c9afd81908e861f2ab601da3be1ae43f1392af6dffa8a073197c2e9c"],
   "dk-roedding-centret": ["61438269ed45e2328e20d830aef3cbc54d1b3d1ee0a402aa8ce3730eabbc85cc"],
