@@ -1,3 +1,4 @@
+import { karingsundSeasonRoute } from "./aland-karingsund-season.mjs";
 import { theWellHolidayRoute } from "./norwegian-the-well-holidays.mjs";
 import { nordnesCurrentRoute } from "./norwegian-nordnes-hours.mjs";
 import { aquaramaWinterRoute } from "./norwegian-aquarama-pool-hours.mjs";
@@ -56,6 +57,7 @@ const copenhagenPools = new Set([
 export function nordicRoute(market, facility, now, frederiksbergInScope) {
   const section = facility.sections[0];
   if (market === "ax" && isReviewedAlandSite(facility.id) && !matchesAlandSite(facility)) return;
+  if (market === "ax" && facility.id === "ax-karingsund-resort") return karingsundSeasonRoute(facility, now);
   if (market === "ax" && facility.id === "ax-havsvidden-poolhus") return havsviddenRoute(facility, now);
   const finnishCity = market === "fi" && finnishCityPoolUrl(facility.id);
   const oulu = market === "fi" && ouluPoolUrl(facility.id);
@@ -121,6 +123,7 @@ export function nordicRoute(market, facility, now, frederiksbergInScope) {
 export function planNordicSections(route, facility, plan) {
   const { url, outdoorPool, spa } = route;
   const section = facility.sections[0];
+  if (route.karingsund) return plan(section.id, "status", "karingsund", url, undefined, route.karingsund.through);
   if (route.supplementaryUrl && !route.savoy) {
     plan(section.id, "hoursSupplement", route.havsvidden ? "havsvidden" : route.kai ? "kai" : route.oulu ? "oulu" : "exceptions", route.supplementaryUrl);
   }

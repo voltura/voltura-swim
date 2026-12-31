@@ -127,3 +127,31 @@ test("Käringsund corrects only the obsolete wording in the immutable public AX 
       assert.deepEqual(after.facilities, before.facilities);
     }
   });
+
+test("Käringsund's separately reverified 2027 pool seasons establish an off-season closure, not daily opening hours",async()=>{
+  const {karingsundSeasonRoute,parseKaringsundSeason,karingsundSeasonUrl,karingsundPoolUrl}=await import("../scripts/aland-karingsund-season.mjs");
+  const fixture=async name=>readFile(new URL("./fixtures/karingsund-2026-12-31/"+name,import.meta.url),"utf8");
+  const f=JSON.parse(await fixture("facility.json")),opening=await fixture("karingsund-hours.html"),pool=await fixture("karingsund-pool.html");
+  const now=new Date("2026-12-31T03:38:00Z"),status={url:karingsundSeasonUrl,checkedAt:now.toISOString()};
+  const route=karingsundSeasonRoute(f,now),closure=parseKaringsundSeason(opening,pool,status);
+  assert.equal(route.karingsund.through,"2027-06-24");assert.equal(closure.to,"2027-06-24");
+  assert.match(closure.text,/vädret tillåter.*strandbastun eller badtunnorna/u);
+  assert.throws(()=>parseKaringsundSeason(opening.replaceAll("25.06","24.06"),pool,status));
+  assert.throws(()=>parseKaringsundSeason(opening,pool.replaceAll("när vädret tillåter","året runt"),status));
+  const input={...seed,facilities:[f],cardThumbnails:undefined},pages=new Map([[karingsundSeasonUrl,opening],[karingsundPoolUrl,pool]]);
+  const run=(snapshot,at,overrides=pages)=>refreshNordicCatalogue(snapshot,{now:at,reviewedSeed:input,report(){},
+    download:async url=>{if(overrides.has(url))return overrides.get(url);throw Error("unrelated fixture");},
+    fetchImpl:async url=>new Response(overrides.get(url)??"missing",{status:overrides.has(url)?200:404,headers:{"content-type":"text/html"}})});
+  const first=await run(input,now),s=findResort(first).sections[0],prior=f.sections[0];
+  assert.deepEqual(s.closure,closure);
+  assert.deepEqual(s.sources.status,status);
+  assert.deepEqual(s.sources.hours,prior.sources.hours);assert.deepEqual(s.hours,prior.hours);
+  assert.deepEqual(s.booking,prior.booking);assert.deepEqual(s.admission,prior.admission);assert.deepEqual(s.pools,prior.pools);
+  assert.equal(availability(findResort(first),now,true,[s],{date:"2027-01-01",minute:720}).kind,"closed");
+  assert.notEqual(availability(findResort(first),now,true,[s],{date:"2027-06-25",minute:720}).kind,"open");
+  const next=new Date("2026-12-31T03:48:00Z"),bad=await run(first,next,new Map(pages).set(karingsundSeasonUrl,"changed"));
+  assert.deepEqual(findResort(bad).sections[0].sources.status,status);
+  assert.deepEqual(findResort(bad).sections[0].closure,closure);
+  const good=await run(first,next);
+  assert.equal(findResort(good).sections[0].sources.status.checkedAt,next.toISOString());
+});

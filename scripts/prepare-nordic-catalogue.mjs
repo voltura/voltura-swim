@@ -1,3 +1,4 @@
+import { parseKaringsundSeason } from "./aland-karingsund-season.mjs";
 import { applyReviewedFinnishTicketDocuments } from "./fi-ticket-documents.mjs";
 import { applyReviewedFinnishTickets } from "./fi-ticket-pages.mjs";
 import { refreshSuomiLocations } from "./suomi-service-locations.mjs";
@@ -610,7 +611,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     const source = { url, checkedAt };
     // A timetable can share a page with separately verified pool amenities.
     // Label the failing collector so a parsing error stays with its own field.
-    const sourceField = fauskebadet ? "facts" : officialClosure || savoy || norwegian?.statusOnly ? "status" : "hours";
+    const sourceField = fauskebadet ? "facts" : officialClosure || savoy || route.karingsund || norwegian?.statusOnly ? "status" : "hours";
     const sourceName = facility.name + " · " + sourceField + " · " + url;
     if (plan) {
       planNordicSections(route, facility, plan);
@@ -983,6 +984,11 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           finnish.applyDetails?.(facility, section, parsed);
           if (url === kinnulaR4PoolUrl(facility.id) && isSupersededKinnulaClosure(section.closure)) delete section.closure;
         }
+      } else if (route.karingsund) {
+        const [opening,pool]=await Promise.all([requiredPage(url),requiredPage(supplementaryUrl)]);
+        const closure=parseKaringsundSeason(opening,pool,source);
+        if (!newerSource(source,section.sources.status)) continue;
+        Object.assign(section,{closure,sources:{...section.sources,status:source}});
       } else if (route.havsvidden) {
         const [english, swedish] = await Promise.all([requiredPage(url), requiredPage(supplementaryUrl)]);
         if (route.havsvidden.edition === 2027) {
