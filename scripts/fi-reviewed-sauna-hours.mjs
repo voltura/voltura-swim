@@ -1250,9 +1250,15 @@ export const saunaReviews = [
     url: "https://mustansauna.fi/",
     proof: "934dcb29c998dbde8d80ea81ad61b8d169c6b194c7c0db8ca021677ef9b205f6",
     prior: "d7db7019b17802b3f71a765c693bdff3f2660c96780ed7f6fd50d8ba4fdb3948",
-    through: "2027-01-31",
+    currentPrior:["d7b5e5df0aab338e84181e748d47d21884809ebc0d47e172f86aed025fed531c"],
+    through:"2027-01-31",
+    normal:["2026-12-31","2027-01-01","2027-01-06"],
+    sessionChanges:Object.fromEntries(["2026-12-31","2027-01-01","2027-01-06"].map(date=>[date,{"Talvikauden yleinen saunavuoro":"?"}])),
     sessions: [
-      { label: "Talvikauden yleinen saunavuoro", times: "16-22 16-22 16-22 16-22 16-22 16-22 16-22", notes: ["Yhteisillä vuoroilla on käytettävä uima-asua. Tarkista vuoron aika varatessa."] },
+      { label:"Talvikauden yleinen saunavuoro", times:"16-22 16-22 16-22 16-22 16-22 16-22 16-22", waterOpen:true,
+        notes:["Yleinen sauna ja uinti, yhteisillä vuoroilla uima-asu. 1,5 h vuoro, liput verkosta tai paikan päällä itsepalvelukassalta. Tarkista vapaa aika; yksityisvaraukset erikseen."] },
+      {label:"Pukutilat avovesiuinnin kausirannekkeella",times:"0-24 0-24 0-24 0-24 0-24 0-24 0-24",
+        notes:["Avovesiuintikausilipun ostaneille pukutilat ja WC 24/7, myös yksityissaunavuoron aikana. Kausilippu erillinen saunasta. Veden aukioloa tai uintiturvallisuutta ei ole vahvistettu tällä pukutilojen kellonajalla."]},
     ],
   },
   {

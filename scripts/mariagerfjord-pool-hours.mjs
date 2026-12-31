@@ -158,6 +158,20 @@ function parseArden(html, christmas, posters, source) {
     ]);
 }
 
+// Pricing has its own source and refresh schedule. The official page must
+// still mount the reviewed price image; an orphan image cannot renew it.
+export async function readHobroTariffPoster(url,fetchImpl){
+  if(url!==hobroPricePoster)fail("wrong Hobro price poster");
+  const html=await evidence(hobroHours,"text/html",fetchImpl);
+  const $=page(html,"Åbningstider & Priser - Hobro Idrætscenter",hobroHours);
+  const scope=one($("h1").filter((_,e)=>tidy($(e).text())==="Svømmehallens offentlige åbningstider og priser"),"public swim heading").closest(".elementor-widget-wrap");
+  if(tidy(scope.text())!=="Svømmehallens offentlige åbningstider og priser")fail("reviewed price poster scope changed");
+  const img=one(scope.find("img").filter((_,e)=>$(e).attr("src")===hobroPricePoster),"mounted price poster changed");
+  if(img.is("[srcset]")||$("base,head meta[http-equiv=refresh i]").length||img.closest("[hidden],[inert],[aria-hidden=true i],template,picture").length||
+      [img,...img.parents().toArray().map(n=>$(n))].some(n=>/display\s*:\s*none|visibility\s*:\s*hidden/iu.test(n.attr("style")??"")))
+    fail("hidden price poster");
+  return evidence(url,"image/jpeg",fetchImpl);
+}
 function verifyHobroPosters(html,home,posters) {
   const $ = page(html,"Åbningstider & Priser - Hobro Idrætscenter",hobroHours);
   const scope = one($("h1").filter((_,e) => tidy($(e).text()) === "Svømmehallens offentlige åbningstider og priser"),"public swim heading").closest(".elementor-widget-wrap");

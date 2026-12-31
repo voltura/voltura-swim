@@ -203,3 +203,13 @@ test("Saunatemppeli current operator week retains Jan12 closure, confirmed New Y
   assert.ok(result.exceptions.some(x=>x.from==="2027-01-01"&&x.unconfirmed));
   assert.throws(()=>adapter.parse(main+"<p>Closed</p>",{url:adapter.url,checkedAt:now},adapter.id));
 });
+
+test("Mustan Sauna separates 24-hour changing access from public sauna and uncertain holiday water",()=>{
+  const result=read(route("fi-mustan-sauna-raahe"));
+  assert.deepEqual(result.hours[0].week[0],[{start:960,end:1320}]);
+  assert.equal(result.hours[0].facilityOnly,undefined);
+  assert.deepEqual(result.hours[1].week,Array(7).fill([{start:0,end:1440}]));
+  assert.equal(result.hours[1].facilityOnly,true);
+  assert.ok(result.exceptions.every(e=>e.label==="Talvikauden yleinen saunavuoro"&&e.unconfirmed));
+  assert.equal(result.exceptions.length,3);
+});

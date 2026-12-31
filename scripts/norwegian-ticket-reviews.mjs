@@ -1,5 +1,18 @@
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const norwegianTicketReviews = [
+  { sectionId:"no-borkenes-svommehall",destination:["Borkenes svømmehall","Kvæfjord kommune","5510","Borkenes svømmehall","Husbyveien 3, 9475 Borkenes","indoor",false],
+    url:"https://www.kvafjord.kommune.no/tjenester/kultur-og-fritid/borkenes-svommehall",checkedAt:"2026-12-31T11:46:08.492Z",digest:"a28ef375c0c8e9b1fefd2afa963b1d662192a0b53265939dd447d83b427227e4",
+    proofs:["Barn under skolealder i følge med foresatt 0,- Billettpris barn inntil 2 timer 54,- Billettpris voksne inntil 2 timer 76,- Klippekort barn 6 klipp 216,- Klippekort voksne 6 klipp 270,-"],
+    offer:{title:"Kommunens prisregulativ",scope:"Folkesvømming, enkeltbillett inntil to timer",prices:["Voksen 76 kr","Barn 54 kr","Barn under skolealder gratis i følge med foresatt","Seks klipp voksen 270 kr / barn 216 kr","Sesongkort dusj/badstu 972 kr"],terms:["Separat sesongkort for dusj/badstue."]} },
+
+  { sectionId:"no-oppdal-kulturhus-badeanlegg",website:"https://oppdalkulturhus.no/badeanlegget",destination:["Oppdal kulturhus badeanlegg","Oppdal kommune","5021","Oppdal kulturhus badeanlegg","Inge Krokanns veg 2, 7340 Oppdal","indoor",false],
+    url:"https://www.oppdal.kommune.no/_f/p1/iaeff78d0-31ff-418c-9f76-96254f925fba/a-budsjett-2027-vedtatt-av-kommunestyret-101226.pdf",checkedAt:"2026-12-31T11:44:01.012Z",digest:"098b0cd8cd6c73b5c277f6fb603f45aab1abc9c9cc8bf4ceaa6a256c4269f005",pdfPage:105,
+    until:"2028-01-01T00:00:00+01:00",
+    // The adopted municipal budget spans pages 105–106; the operator's old tariff is not renewed.
+    proofs:["Budsjett 2027 Badeanlegg: Fredag til søndag, helligdager, onsdag før skjærtorsdag og i skoleferieuker: Barn 125, Voksne 156, Student/honnør 140.", "Mandag til torsdag (unntatt skoleferieuker): Barn 99, Student/honnør 114, Voksne 130."],
+    offer:{title:"Kommunestyrets vedtatte priser 2027",scope:"Fra 1. januar 2027, enkeltbilletter mandag–torsdag / fredag–søndag, helligdager, onsdag før skjærtorsdag og skoleferieuker",
+      prices:["Voksen 130 / 156 kr","Barn 99 / 125 kr","Student/honnør 114 / 140 kr"],terms:["Barn til og med 15 år. Aldersgrensen for voksenbillett ved helgepris er tvetydig i budsjettet; spør badeanlegget for 15-åringer.","Budsjett vedtatt 10. desember 2026, side 105–106."]} },
+
   { sectionId:"no-roros-hotell-badeanlegg",destination:["Røros Hotell badeanlegg","Røros Hotell AS","5025","Røros Hotell badeanlegg","An-Magritt-veien 120, 7374 Røros","indoor",false],
     url:"https://www.roroshotellene.no/roroshotell/basseng",checkedAt:"2026-12-31T11:31:57.053Z",digest:"185d921896c2be0c39692e83d3fbcc3f4aad44cd0c8fc85ac850cd194716b65a",
     proofs:["Gratis for boende gjester på Røros Hotell Ikke-boende: Barn 160,– Voksne 245,–"],

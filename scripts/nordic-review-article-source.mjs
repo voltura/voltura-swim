@@ -1,3 +1,5 @@
+import { vestbadEvents, vestbadEventsFingerprint } from "./danish-vestbad-event-source.mjs";
+import { grenaaProgrammeFingerprint, grenaaUrl } from "./danish-grenaa-source.mjs";
 import { kastrupHarbourSaunaArticle, kastrupHarbourSaunaUrl } from "./kastrup-harbour-sauna-source.mjs";
 import { kjellerupMultikortArticle, kjellerupEnrolmentUrl } from "./kjellerup-multikort-source.mjs";
 import { sportsparkArticle, sportsparkUrl } from "./sportspark-article.mjs";
@@ -149,6 +151,8 @@ function dgiVejleSwimTariffArticle(html,url) {
 }
 
 export function reviewedArticleFingerprint(html, url) {
+  if(url===vestbadEvents)return vestbadEventsFingerprint(html);
+  if(url===grenaaUrl)return grenaaProgrammeFingerprint(html);
   if (url === kastrupHarbourSaunaUrl) return kastrupHarbourSaunaArticle(html, url);
   if (url === kjellerupEnrolmentUrl) return kjellerupMultikortArticle(html, url);
   if (url === sportsparkUrl) return sportsparkArticle(html, url);

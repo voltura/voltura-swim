@@ -38906,6 +38906,1507 @@
           }
         }
       ]
+    },
+    {
+      "id": "no-oppdal-kulturhus-badeanlegg",
+      "name": "Oppdal kulturhus badeanlegg",
+      "municipality": "Oppdal",
+      "municipalityCode": "5021",
+      "operator": "Oppdal kommune",
+      "directory": "https://oppdalkulturhus.no/badeanlegget",
+      "aliases": [
+        "Oppdal svømmehall",
+        "Badeanlegget i Oppdal kulturhus",
+        "Oppdal badeland"
+      ],
+      "sections": [
+        {
+          "id": "no-oppdal-kulturhus-badeanlegg",
+          "name": "Oppdal kulturhus badeanlegg",
+          "website": "https://oppdalkulturhus.no/badeanlegget",
+          "environment": "indoor",
+          "address": "Inge Krokanns veg 2, 7340 Oppdal",
+          "location": [
+            62.59510153225403,
+            9.68757068761256
+          ],
+          "hours": [
+            {
+              "source": {
+                "url": "https://oppdalkulturhus.no/apningstider-i-badet",
+                "checkedAt": "2026-12-31T11:45:17.483Z"
+              },
+              "validFrom": "2026-12-30",
+              "validTo": "2027-01-31",
+              "kind": "swim",
+              "label": "Publikumsbad",
+              "week": [
+                [
+                  {
+                    "start": 960,
+                    "end": 1185
+                  }
+                ],
+                [
+                  {
+                    "start": 420,
+                    "end": 675,
+                    "note": "Morgenbad"
+                  },
+                  {
+                    "start": 960,
+                    "end": 1185
+                  }
+                ],
+                [
+                  {
+                    "start": 960,
+                    "end": 1125
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1245,
+                    "note": "Voksenbad",
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 900,
+                    "end": 945,
+                    "note": "Seniorbad/babybad",
+                    "restricted": true
+                  },
+                  {
+                    "start": 960,
+                    "end": 1185
+                  }
+                ],
+                [
+                  {
+                    "start": 960,
+                    "end": 1185
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1065
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1065
+                  }
+                ]
+              ],
+              "notes": [
+                "Publiserte åpningstider inkluderer garderobe. Basseng og badstue avsluttes 15 minutter før stengetid. Siste billettinnslipp er ikke oppgitt."
+              ]
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2026-12-30",
+              "to": "2026-12-30",
+              "intervals": [
+                {
+                  "start": 720,
+                  "end": 1065
+                }
+              ],
+              "kind": "swim"
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2027-01-01",
+              "intervals": [],
+              "kind": "swim"
+            },
+            {
+              "from": "2027-01-02",
+              "to": "2027-01-03",
+              "intervals": [
+                {
+                  "start": 720,
+                  "end": 1065
+                }
+              ],
+              "kind": "swim"
+            }
+          ],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Idrettsbasseng",
+              "length": 25,
+              "kind": "lap",
+              "temperature": [
+                28,
+                28
+              ],
+              "temperatureSource": {
+                "url": "https://oppdalkulturhus.no/innhold",
+                "checkedAt": "2026-12-31T11:43:30.952Z"
+              }
+            },
+            {
+              "name": "Velværebasseng",
+              "kind": "leisure",
+              "temperature": [
+                34,
+                34
+              ],
+              "temperatureSource": {
+                "url": "https://oppdalkulturhus.no/innhold",
+                "checkedAt": "2026-12-31T11:43:30.952Z"
+              }
+            },
+            {
+              "name": "Barnebasseng",
+              "kind": "leisure",
+              "temperature": [
+                34,
+                34
+              ],
+              "temperatureSource": {
+                "url": "https://oppdalkulturhus.no/innhold",
+                "checkedAt": "2026-12-31T11:43:30.952Z"
+              }
+            },
+            {
+              "name": "Boblebad",
+              "kind": "leisure",
+              "temperature": [
+                36,
+                36
+              ],
+              "temperatureSource": {
+                "url": "https://oppdalkulturhus.no/innhold",
+                "checkedAt": "2026-12-31T11:43:30.952Z"
+              }
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://oppdalkulturhus.no/innhold",
+                "checkedAt": "2026-12-31T11:43:30.952Z"
+              }
+            },
+            "hotTub": {
+              "available": true,
+              "source": {
+                "url": "https://oppdalkulturhus.no/innhold",
+                "checkedAt": "2026-12-31T11:43:30.952Z"
+              }
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://oppdalkulturhus.no/innhold",
+                "checkedAt": "2026-12-31T11:43:30.952Z"
+              }
+            },
+            "babysim": {
+              "available": true,
+              "source": {
+                "url": "https://oppdalkulturhus.no/apningstider-i-badet",
+                "checkedAt": "2026-12-31T11:45:00.413Z"
+              }
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://oppdalkulturhus.no/innhold",
+              "checkedAt": "2026-12-31T11:43:30.952Z"
+            },
+            "directory": {
+              "url": "https://oppdalkulturhus.no/badeanlegget",
+              "checkedAt": "2026-12-31T11:45:38.939Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Inge%20Krokanns%20veg%202%20Oppdal&treffPerSide=5",
+              "checkedAt": "2026-12-31T11:42:56.624Z"
+            },
+            "hours": {
+              "url": "https://oppdalkulturhus.no/apningstider-i-badet",
+              "checkedAt": "2026-12-31T11:45:17.483Z"
+            },
+            "poolMeasurements": {
+              "url": "https://oppdalkulturhus.no/innhold",
+              "checkedAt": "2026-12-31T11:43:30.952Z"
+            },
+            "visit": {
+              "url": "https://oppdalkulturhus.no/innhold",
+              "checkedAt": "2026-12-31T11:43:30.952Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Barn som ikke kan svømme må være i følge med badende voksen over 18 år. Anlegget har en 40 m vannsklie, klatrevegg og låsbare skap (10 kr eller pollett). Anlegget beskrives som tilpasset funksjonshemmede; type adkomst ned i vannet er ikke oppgitt. Fotografering er ikke tillatt."
+            ],
+            "links": [
+              {
+                "title": "Badeanlegget",
+                "url": "https://oppdalkulturhus.no/badeanlegget"
+              },
+              {
+                "title": "Informasjon om fasiliteter",
+                "url": "https://oppdalkulturhus.no/innhold"
+              },
+              {
+                "title": "Operatorens prisinformasjon (eldre takster)",
+                "url": "https://oppdalkulturhus.no/priser"
+              },
+              {
+                "title": "Åpningstider og babybad",
+                "url": "https://oppdalkulturhus.no/apningstider-i-badet"
+              }
+            ]
+          },
+          "admission": [
+            {
+              "url": "https://www.oppdal.kommune.no/_f/p1/iaeff78d0-31ff-418c-9f76-96254f925fba/a-budsjett-2027-vedtatt-av-kommunestyret-101226.pdf",
+              "checkedAt": "2026-12-31T11:44:01.012Z",
+              "title": "Kommunestyrets vedtatte priser 2027",
+              "scope": "Fra 1. januar 2027, enkeltbilletter mandag–torsdag / fredag–søndag, helligdager, onsdag før skjærtorsdag og skoleferieuker",
+              "prices": [
+                "Voksen 130 / 156 kr",
+                "Barn 99 / 125 kr",
+                "Student/honnør 114 / 140 kr"
+              ],
+              "terms": [
+                "Barn til og med 15 år. Aldersgrensen for voksenbillett ved helgepris er tvetydig i budsjettet; spør badeanlegget for 15-åringer.",
+                "Budsjett vedtatt 10. desember 2026, side 105–106."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-borkenes-svommehall",
+      "name": "Borkenes svømmehall",
+      "municipality": "Kvæfjord",
+      "municipalityCode": "5510",
+      "operator": "Kvæfjord kommune",
+      "directory": "https://www.kvafjord.kommune.no/tjenester/kultur-og-fritid/borkenes-svommehall",
+      "aliases": [
+        "Kvæfjordhallen basseng",
+        "Kvæfjordhallen svømmehall",
+        "Kvæfjord svømmehall"
+      ],
+      "sections": [
+        {
+          "id": "no-borkenes-svommehall",
+          "name": "Borkenes svømmehall",
+          "website": "https://www.kvafjord.kommune.no/tjenester/kultur-og-fritid/borkenes-svommehall",
+          "environment": "indoor",
+          "address": "Husbyveien 3, 9475 Borkenes",
+          "location": [
+            68.77292977378801,
+            16.178981739556992
+          ],
+          "hours": [
+            {
+              "source": {
+                "url": "https://www.kvafjord.kommune.no/tjenester/kultur-og-fritid/borkenes-svommehall",
+                "checkedAt": "2026-12-31T11:46:58.221Z"
+              },
+              "validFrom": "2026-12-30",
+              "validTo": "2027-01-31",
+              "kind": "swim",
+              "label": "Offentlig svømming",
+              "week": [
+                [],
+                [
+                  {
+                    "start": 990,
+                    "end": 1200
+                  }
+                ],
+                [],
+                [
+                  {
+                    "start": 990,
+                    "end": 1200
+                  }
+                ],
+                [],
+                [],
+                []
+              ],
+              "facilityOnly": true,
+              "notes": [
+                "Offentlig svømming starter 5. januar 2027 etter juleferien. Det er ikke oppgitt separat tid for siste innslipp eller opp av vannet. Skolens øvrige ferier kan påvirke åpningstidene."
+              ]
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2026-12-30",
+              "to": "2027-01-04",
+              "intervals": [],
+              "kind": "swim"
+            }
+          ],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.kvafjord.kommune.no/tjenester/kultur-og-fritid/borkenes-svommehall",
+                "checkedAt": "2026-12-31T11:46:08.492Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://www.kvafjord.kommune.no/tjenester/kultur-og-fritid/borkenes-svommehall",
+              "checkedAt": "2026-12-31T11:46:08.492Z"
+            },
+            "directory": {
+              "url": "https://www.kvafjord.kommune.no/tjenester/kultur-og-fritid/borkenes-svommehall",
+              "checkedAt": "2026-12-31T11:46:08.492Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Husbyveien%203&kommunenummer=5510&treffPerSide=10",
+              "checkedAt": "2026-12-31T11:46:23.008Z"
+            },
+            "hours": {
+              "url": "https://www.kvafjord.kommune.no/tjenester/kultur-og-fritid/borkenes-svommehall",
+              "checkedAt": "2026-12-31T11:46:58.221Z"
+            },
+            "visit": {
+              "url": "https://www.kvafjord.kommune.no/tjenester/kultur-og-fritid/borkenes-svommehall",
+              "checkedAt": "2026-12-31T11:46:08.492Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Barn under skolealder bader gratis i følge med foresatt. Enkeltbilletten gjelder inntil to timer. Det tilbys også eget sesongkort for dusj og badstue; egne badstuetider er ikke oppgitt."
+            ],
+            "links": [
+              {
+                "title": "Åpningstider, adgang og priser",
+                "url": "https://www.kvafjord.kommune.no/tjenester/kultur-og-fritid/borkenes-svommehall"
+              },
+              {
+                "title": "Informasjon om Kvæfjordhallen",
+                "url": "https://www.kvafjord.kommune.no/tjenester/kultur-og-fritid/kvaefjordhallen"
+              },
+              {
+                "title": "Kommunens prisregulativ",
+                "url": "https://www.kvafjord.kommune.no/prisregulativ/kultur/svommehall"
+              }
+            ]
+          },
+          "admission": [
+            {
+              "url": "https://www.kvafjord.kommune.no/tjenester/kultur-og-fritid/borkenes-svommehall",
+              "checkedAt": "2026-12-31T11:46:08.492Z",
+              "title": "Kommunens prisregulativ",
+              "scope": "Folkesvømming, enkeltbillett inntil to timer",
+              "prices": [
+                "Voksen 76 kr",
+                "Barn 54 kr",
+                "Barn under skolealder gratis i følge med foresatt",
+                "Seks klipp voksen 270 kr / barn 216 kr",
+                "Sesongkort dusj/badstu 972 kr"
+              ],
+              "terms": [
+                "Separat sesongkort for dusj/badstue."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-lillesand-svommehall",
+      "name": "Lillesand svømmehall",
+      "municipality": "Lillesand",
+      "municipalityCode": "4215",
+      "operator": "Lillesand kommune",
+      "directory": "https://www.lillesand.kommune.no/svommehall.html",
+      "aliases": [
+        "Møglestu svømmehall",
+        "Møglestuhallen",
+        "Møglestuhallen basseng"
+      ],
+      "sections": [
+        {
+          "id": "no-lillesand-svommehall",
+          "name": "Lillesand svømmehall",
+          "website": "https://www.lillesand.kommune.no/svommehall.html",
+          "environment": "indoor",
+          "address": "Prestholt 30, 4790 Lillesand",
+          "location": [
+            58.26122157611291,
+            8.364394528873373
+          ],
+          "hours": [
+            {
+              "source": {
+                "url": "https://www.lillesand.kommune.no/svommehall.html",
+                "checkedAt": "2026-12-31T11:48:44.307Z"
+              },
+              "validFrom": "2026-12-30",
+              "validTo": "2027-01-31",
+              "kind": "swim",
+              "label": "Publikumsbad",
+              "week": [
+                [],
+                [
+                  {
+                    "start": 390,
+                    "end": 480,
+                    "note": "Morgenbad fra 16 år",
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 1065,
+                    "end": 1155,
+                    "note": "Voksenbad fra 16 år",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1155,
+                    "end": 1230,
+                    "note": "Damebad fra 16 år",
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 390,
+                    "end": 480,
+                    "note": "Morgenbad fra 16 år",
+                    "restricted": true
+                  },
+                  {
+                    "start": 960,
+                    "end": 1140,
+                    "note": "Fellesbad"
+                  }
+                ],
+                [
+                  {
+                    "start": 1035,
+                    "end": 1155,
+                    "note": "Fellesbad"
+                  },
+                  {
+                    "start": 1155,
+                    "end": 1230,
+                    "note": "Herrebad fra 16 år",
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 585,
+                    "end": 810,
+                    "note": "Fellesbad"
+                  }
+                ],
+                [
+                  {
+                    "start": 585,
+                    "end": 810,
+                    "note": "Fellesbad"
+                  }
+                ]
+              ],
+              "facilityOnly": true,
+              "notes": [
+                "Billetten gir adgang til basseng og badstue i én time. Egne tider for siste innslipp eller opp av vannet er ikke oppgitt. Søndagsåpent etter høstferien og søndagsstengt etter påske."
+              ]
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2026-12-30",
+              "to": "2027-01-04",
+              "intervals": [],
+              "kind": "swim"
+            }
+          ],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Hovedbasseng",
+              "length": 25,
+              "kind": "lap",
+              "width": 12.5,
+              "depth": [
+                1,
+                3
+              ],
+              "temperatureApproximate": 28,
+              "temperatureSource": {
+                "url": "https://www.lillesand.kommune.no/svommehall.html",
+                "checkedAt": "2026-12-31T11:47:50.491Z"
+              }
+            },
+            {
+              "name": "Varmtvannsbasseng",
+              "length": 7.5,
+              "width": 3.5,
+              "depth": [
+                0.5,
+                0.8
+              ],
+              "temperatureApproximate": 34,
+              "temperatureSource": {
+                "url": "https://www.lillesand.kommune.no/svommehall.html",
+                "checkedAt": "2026-12-31T11:47:50.491Z"
+              }
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.lillesand.kommune.no/svommehall.html",
+                "checkedAt": "2026-12-31T11:47:50.491Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://www.lillesand.kommune.no/svommehall.html",
+              "checkedAt": "2026-12-31T11:47:50.491Z"
+            },
+            "directory": {
+              "url": "https://www.lillesand.kommune.no/svommehall.html",
+              "checkedAt": "2026-12-31T11:47:50.491Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Prestholt%2030&kommunenummer=4215&treffPerSide=10",
+              "checkedAt": "2026-12-31T11:48:11.063Z"
+            },
+            "hours": {
+              "url": "https://www.lillesand.kommune.no/svommehall.html",
+              "checkedAt": "2026-12-31T11:48:44.307Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.lillesand.kommune.no/svommehall.html",
+              "checkedAt": "2026-12-31T11:47:50.491Z"
+            },
+            "visit": {
+              "url": "https://www.lillesand.kommune.no/svommehall.html",
+              "checkedAt": "2026-12-31T11:47:50.491Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Barn som fyller 12 år og er svømmedyktige kan bade alene uten foresatte. Billetten gir adgang til basseng og badstue i én time. Barn 0–2 år gratis; barnebillett 3–15 år, voksenbillett fra 16 år. Kommunen lenker til prislisten for 2026; beløpene for 2027 er ikke bekreftet."
+            ],
+            "links": [
+              {
+                "title": "Åpningstider, adgang og basseng",
+                "url": "https://www.lillesand.kommune.no/svommehall.html"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "no-bomlo-symjehall",
+      "name": "Bømlo symjehall",
+      "municipality": "Bømlo",
+      "municipalityCode": "4613",
+      "operator": "Bømlo kommune",
+      "directory": "https://www.bomlo.kommune.no/tenester/kultur-idrett-og-frivilligheit/symjehallar-og-basseng/bomlo-symjehall/",
+      "aliases": [
+        "Bømlo svømmehall",
+        "Bremnes symjehall",
+        "Svortland symjehall"
+      ],
+      "sections": [
+        {
+          "id": "no-bomlo-symjehall",
+          "name": "Bømlo symjehall",
+          "website": "https://www.bomlo.kommune.no/tenester/kultur-idrett-og-frivilligheit/symjehallar-og-basseng/bomlo-symjehall/",
+          "environment": "indoor",
+          "address": "Idrettsvegen 89, 5430 Bremnes",
+          "location": [
+            59.792021084846176,
+            5.187410421840864
+          ],
+          "hours": [
+            {
+              "source": {
+                "url": "https://www.bomlo.kommune.no/tenester/kultur-idrett-og-frivilligheit/symjehallar-og-basseng/bomlo-symjehall/opningstider-i-symjehallen/",
+                "checkedAt": "2026-12-31T11:52:20.942Z"
+              },
+              "validFrom": "2026-12-30",
+              "validTo": "2027-01-31",
+              "kind": "swim",
+              "label": "Publikumssymjing",
+              "week": [
+                [],
+                [
+                  {
+                    "start": 390,
+                    "end": 465,
+                    "note": "Morgonsymjing"
+                  },
+                  {
+                    "start": 1020,
+                    "end": 1200,
+                    "note": "Familiebading"
+                  },
+                  {
+                    "start": 1200,
+                    "end": 1245,
+                    "note": "Symjing i banar frå 16 år",
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 735,
+                    "end": 825,
+                    "note": "Seniorsymjing",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1080,
+                    "end": 1185,
+                    "note": "Symjing i banar frå 16 år",
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 900,
+                    "end": 1020,
+                    "note": "Symjing i banar frå 16 år",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1020,
+                    "end": 1185,
+                    "note": "Familiebading"
+                  }
+                ],
+                [
+                  {
+                    "start": 390,
+                    "end": 465,
+                    "note": "Morgonsymjing"
+                  },
+                  {
+                    "start": 1020,
+                    "end": 1185,
+                    "note": "Familiebading"
+                  }
+                ],
+                [
+                  {
+                    "start": 540,
+                    "end": 720,
+                    "note": "Symjing i banar frå 16 år / småbarn 0–4 år med føresett",
+                    "restricted": true
+                  },
+                  {
+                    "start": 720,
+                    "end": 975,
+                    "note": "Familiebading"
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 975,
+                    "note": "Familiebading"
+                  }
+                ]
+              ],
+              "notes": [
+                "Bassenget må forlatast 15 minutt før hallen stenger; ved overgang direkte mellom publikumsparti gjeld den publiserte programtida. Laurdag før 12: 25-metersbassenget for banesymjing frå 16 år, opplæringsbassenget for 0–4 år med føresette. Barn frå 5 år nyttar familiebading. Hinderløype i oddetalshelger, stupetårn i partalshelger. Aqua Gym har eigne tider, siste innslipp er ikkje oppgitt."
+              ]
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2026-12-30",
+              "to": "2026-12-30",
+              "intervals": [
+                {
+                  "start": 720,
+                  "end": 975,
+                  "note": "Familiebading"
+                }
+              ],
+              "kind": "swim"
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2027-01-01",
+              "intervals": [],
+              "kind": "swim"
+            },
+            {
+              "from": "2027-01-02",
+              "to": "2027-01-02",
+              "intervals": [
+                {
+                  "start": 540,
+                  "end": 720,
+                  "note": "Symjing i banar frå 16 år / småbarn 0–4 år med føresett",
+                  "restricted": true
+                },
+                {
+                  "start": 720,
+                  "end": 975,
+                  "note": "Familiebading"
+                }
+              ],
+              "kind": "swim"
+            },
+            {
+              "from": "2027-01-03",
+              "to": "2027-01-03",
+              "intervals": [
+                {
+                  "start": 720,
+                  "end": 975,
+                  "note": "Familiebading"
+                }
+              ],
+              "kind": "swim"
+            }
+          ],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Konkurransebasseng",
+              "length": 25,
+              "kind": "lap",
+              "width": 15.5,
+              "depthMaximum": 3.8,
+              "lanes": 6,
+              "temperature": [
+                28,
+                28
+              ],
+              "lanesSource": {
+                "url": "https://www.bomlo.kommune.no/tenester/kultur-idrett-og-frivilligheit/symjehallar-og-basseng/bomlo-symjehall/fasilitetar-i-symjehallen/",
+                "checkedAt": "2026-12-31T11:50:14.524Z"
+              },
+              "temperatureSource": {
+                "url": "https://www.bomlo.kommune.no/tenester/kultur-idrett-og-frivilligheit/symjehallar-og-basseng/bomlo-symjehall/fasilitetar-i-symjehallen/",
+                "checkedAt": "2026-12-31T11:50:14.524Z"
+              }
+            },
+            {
+              "name": "Opplæringsbasseng",
+              "length": 12.5,
+              "kind": "teaching",
+              "depth": [
+                0.9,
+                1.6
+              ],
+              "temperature": [
+                32,
+                32
+              ],
+              "temperatureSource": {
+                "url": "https://www.bomlo.kommune.no/tenester/kultur-idrett-og-frivilligheit/symjehallar-og-basseng/bomlo-symjehall/fasilitetar-i-symjehallen/",
+                "checkedAt": "2026-12-31T11:50:14.524Z"
+              }
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.bomlo.kommune.no/tenester/kultur-idrett-og-frivilligheit/symjehallar-og-basseng/bomlo-symjehall/reglar-for-bruk-av-symjehallen/",
+                "checkedAt": "2026-12-31T11:49:49.380Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": true,
+              "source": {
+                "url": "https://www.bomlo.kommune.no/tenester/kultur-idrett-og-frivilligheit/symjehallar-og-basseng/bomlo-symjehall/opningstider-i-symjehallen/",
+                "checkedAt": "2026-12-31T11:49:48.943Z"
+              }
+            },
+            "divingTower": {
+              "available": true,
+              "source": {
+                "url": "https://www.bomlo.kommune.no/tenester/kultur-idrett-og-frivilligheit/symjehallar-og-basseng/bomlo-symjehall/fasilitetar-i-symjehallen/",
+                "checkedAt": "2026-12-31T11:50:14.524Z"
+              }
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://www.bomlo.kommune.no/tenester/kultur-idrett-og-frivilligheit/symjehallar-og-basseng/bomlo-symjehall/fasilitetar-i-symjehallen/",
+                "checkedAt": "2026-12-31T11:50:14.524Z"
+              }
+            },
+            "babysim": {
+              "available": null
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://www.bomlo.kommune.no/tenester/kultur-idrett-og-frivilligheit/symjehallar-og-basseng/bomlo-symjehall/fasilitetar-i-symjehallen/",
+                "checkedAt": "2026-12-31T11:50:14.524Z"
+              }
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://www.bomlo.kommune.no/tenester/kultur-idrett-og-frivilligheit/symjehallar-og-basseng/bomlo-symjehall/fasilitetar-i-symjehallen/",
+              "checkedAt": "2026-12-31T11:50:14.524Z"
+            },
+            "directory": {
+              "url": "https://www.bomlo.kommune.no/tenester/kultur-idrett-og-frivilligheit/symjehallar-og-basseng/bomlo-symjehall/",
+              "checkedAt": "2026-12-31T11:49:48.769Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Idrettsvegen%2089&kommunenummer=4613&treffPerSide=10",
+              "checkedAt": "2026-12-31T11:50:14.625Z"
+            },
+            "hours": {
+              "url": "https://www.bomlo.kommune.no/tenester/kultur-idrett-og-frivilligheit/symjehallar-og-basseng/bomlo-symjehall/opningstider-i-symjehallen/",
+              "checkedAt": "2026-12-31T11:52:20.942Z"
+            },
+            "hoursSupplement": {
+              "url": "https://www.bomlo.kommune.no/handlers/bv.ashx/i1cfc03f9-bbb7-41db-b91f-8a70b0344fe8/w1200/q6698/kb8b373db8044/opningstider-jul-og-nyttar-stor-skrift.png",
+              "checkedAt": "2026-12-31T11:52:20.942Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.bomlo.kommune.no/tenester/kultur-idrett-og-frivilligheit/symjehallar-og-basseng/bomlo-symjehall/fasilitetar-i-symjehallen/",
+              "checkedAt": "2026-12-31T11:50:14.524Z"
+            },
+            "visit": {
+              "url": "https://www.bomlo.kommune.no/tenester/kultur-idrett-og-frivilligheit/symjehallar-og-basseng/bomlo-symjehall/reglar-for-bruk-av-symjehallen/",
+              "checkedAt": "2026-12-31T11:49:49.380Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Barn under 12 år må ha med vaksen over 18 år (maks tre barn per vaksen); under 10 år skal den vaksne bade saman med barnet. Frå 10 år kan ein bade åleine med våtkort. Opplæringsbassenget har rampe med rekkverk ned i vatnet. Badebleie er påbode og inkludert i billetten for dei som treng bleie. Fotoforbod. Publisert prislista gjeld 2026; 2027-prisar er ikkje bekrefta."
+            ],
+            "links": [
+              {
+                "title": "Bømlos symjehall",
+                "url": "https://www.bomlo.kommune.no/tenester/kultur-idrett-og-frivilligheit/symjehallar-og-basseng/bomlo-symjehall/"
+              },
+              {
+                "title": "Reglar for bruk",
+                "url": "https://www.bomlo.kommune.no/tenester/kultur-idrett-og-frivilligheit/symjehallar-og-basseng/bomlo-symjehall/reglar-for-bruk-av-symjehallen/"
+              },
+              {
+                "title": "Prisar i symjehallen",
+                "url": "https://www.bomlo.kommune.no/tenester/kultur-idrett-og-frivilligheit/symjehallar-og-basseng/bomlo-symjehall/prisar-i-symjehallen/"
+              },
+              {
+                "title": "Fasilitetar i symjehallen",
+                "url": "https://www.bomlo.kommune.no/tenester/kultur-idrett-og-frivilligheit/symjehallar-og-basseng/bomlo-symjehall/fasilitetar-i-symjehallen/"
+              },
+              {
+                "title": "Opningstider og aktivitetar",
+                "url": "https://www.bomlo.kommune.no/tenester/kultur-idrett-og-frivilligheit/symjehallar-og-basseng/bomlo-symjehall/opningstider-i-symjehallen/"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "no-lundbadet",
+      "name": "Lundbadet",
+      "municipality": "Lund",
+      "municipalityCode": "1112",
+      "operator": "Lund kommune",
+      "directory": "https://www.lund.kommune.no/lundbadet-ny.608607.no.html",
+      "aliases": [
+        "Moi svømmehall",
+        "Lund svømmehall",
+        "Lundbadet Perlå HSK"
+      ],
+      "sections": [
+        {
+          "id": "no-lundbadet",
+          "name": "Lundbadet",
+          "website": "https://www.lund.kommune.no/lundbadet-ny.608607.no.html",
+          "environment": "indoor",
+          "address": "Nygårdsveien 6, 4460 Moi",
+          "location": [
+            58.45025115495873,
+            6.5515871800148195
+          ],
+          "hours": [
+            {
+              "source": {
+                "url": "https://www.lund.kommune.no/lundbadet-ny.608607.no.html",
+                "checkedAt": "2026-12-31T11:54:20.808Z"
+              },
+              "validFrom": "2026-12-30",
+              "validTo": "2027-01-31",
+              "kind": "swim",
+              "label": "Publikumsbading",
+              "week": [
+                [
+                  {
+                    "start": 1020,
+                    "end": 1140,
+                    "note": "Alle"
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1200,
+                    "note": "Voksne",
+                    "restricted": true
+                  }
+                ],
+                [],
+                [
+                  {
+                    "start": 360,
+                    "end": 480,
+                    "note": "Morgenbading"
+                  },
+                  {
+                    "start": 1020,
+                    "end": 1140,
+                    "note": "Alle"
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1200,
+                    "note": "Voksne",
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 1080,
+                    "end": 1260,
+                    "note": "Voksne",
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1200,
+                    "note": "Alle"
+                  }
+                ],
+                [
+                  {
+                    "start": 780,
+                    "end": 960,
+                    "note": "Alle"
+                  }
+                ],
+                [
+                  {
+                    "start": 960,
+                    "end": 1140,
+                    "note": "Alle"
+                  }
+                ]
+              ],
+              "notes": [
+                "Publiserte bassengtider; barn under 12 år må på fredag kl. 19–20 bade saman med vaksen i bassenget. Terapiavdelinga er open i svømmehallens opningstid. Nyttårsperiodens særskilte opningstider er ikkje bekrefta."
+              ]
+            },
+            {
+              "source": {
+                "url": "https://www.lund.kommune.no/lundbadet-ny.608607.no.html",
+                "checkedAt": "2026-12-31T11:54:20.808Z"
+              },
+              "validFrom": "2026-12-30",
+              "validTo": "2027-01-31",
+              "kind": "entry",
+              "label": "Siste innslipp",
+              "week": [
+                [
+                  {
+                    "start": 1020,
+                    "end": 1130
+                  }
+                ],
+                [],
+                null,
+                [
+                  {
+                    "start": 1080,
+                    "end": 1190
+                  }
+                ],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1130
+                  }
+                ],
+                null,
+                null
+              ],
+              "notes": [
+                "Ved bading siste time må du kome seinast 10 minutt før resepsjonen stenger: måndag, onsdag kveld og fredag kl. 18.50, torsdag kl. 19.50. Onsdag morgon og helg: siste innslipp er ikkje oppgitt."
+              ]
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2026-12-30",
+              "to": "2027-01-03",
+              "unconfirmed": true,
+              "kind": "swim"
+            },
+            {
+              "from": "2026-12-30",
+              "to": "2027-01-03",
+              "unconfirmed": true,
+              "kind": "entry"
+            }
+          ],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Svømmebasseng",
+              "length": 25,
+              "kind": "lap",
+              "temperature": [
+                27,
+                27
+              ],
+              "temperatureSource": {
+                "url": "https://www.lund.kommune.no/lundbadet-ny.608607.no.html",
+                "checkedAt": "2026-12-31T11:53:28.564Z"
+              }
+            },
+            {
+              "name": "Terapibasseng",
+              "kind": "teaching"
+            },
+            {
+              "name": "Badekulp",
+              "kind": "leisure",
+              "temperature": [
+                38,
+                38
+              ],
+              "temperatureSource": {
+                "url": "https://www.lund.kommune.no/lundbadet-ny.608607.no.html",
+                "checkedAt": "2026-12-31T11:53:28.564Z"
+              }
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.lund.kommune.no/lundbadet-ny.608607.no.html",
+                "checkedAt": "2026-12-31T11:53:28.564Z"
+              }
+            },
+            "hotTub": {
+              "available": true,
+              "source": {
+                "url": "https://www.lund.kommune.no/lundbadet-ny.608607.no.html",
+                "checkedAt": "2026-12-31T11:53:28.564Z"
+              }
+            },
+            "gym": {
+              "available": true,
+              "source": {
+                "url": "https://www.lund.kommune.no/lundbadet-ny.608607.no.html",
+                "checkedAt": "2026-12-31T11:53:28.564Z"
+              }
+            },
+            "classes": {
+              "available": null
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://www.lund.kommune.no/lundbadet-ny.608607.no.html",
+              "checkedAt": "2026-12-31T11:53:28.564Z"
+            },
+            "directory": {
+              "url": "https://www.lund.kommune.no/lundbadet-ny.608607.no.html",
+              "checkedAt": "2026-12-31T11:53:28.564Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Nyg%C3%A5rdsveien%206&kommunenummer=1112&treffPerSide=10",
+              "checkedAt": "2026-12-31T11:53:38.190Z"
+            },
+            "hours": {
+              "url": "https://www.lund.kommune.no/lundbadet-ny.608607.no.html",
+              "checkedAt": "2026-12-31T11:54:20.808Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.lund.kommune.no/lundbadet-ny.608607.no.html",
+              "checkedAt": "2026-12-31T11:53:28.564Z"
+            },
+            "visit": {
+              "url": "https://www.lund.kommune.no/lundbadet-ny.608607.no.html",
+              "checkedAt": "2026-12-31T11:53:28.564Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Barn under 12 år må ha følge med voksen (18+). Barn som ikke er svømmedyktige må ha en voksen med seg i vannet. Badstua har 12-årsgrense; 12–16 år må ha med en voksen. Treningssalen Perlå har egne betalte treningstilbud. Terapibassengtemperaturen er oppgitt ulikt av kommunen og nettbutikken, så temperatur er ikke bekreftet. Kommunens takster gjelder 2026; 2027-priser er ikke bekreftet."
+            ],
+            "links": [
+              {
+                "title": "Åpningstider, adgang og regler",
+                "url": "https://www.lund.kommune.no/lundbadet-ny.608607.no.html"
+              },
+              {
+                "title": "Lundbadets nettbutikk",
+                "url": "https://lundbadet.e-susoft.com/home"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "no-melkarn-svommehall",
+      "name": "Melkarn svømmehall",
+      "municipality": "Båtsfjord",
+      "municipalityCode": "5632",
+      "operator": "Båtsfjord kommune",
+      "directory": "https://www.batsfjord.kommune.no/alle-tjenester/kultur-idrett-og-fritid/basseng",
+      "aliases": [
+        "Båtsfjord svømmehall",
+        "Melkarn oppvekstsenter svømmehall",
+        "Melkarn basseng"
+      ],
+      "sections": [
+        {
+          "id": "no-melkarn-svommehall",
+          "name": "Melkarn svømmehall",
+          "website": "https://www.batsfjord.kommune.no/alle-tjenester/kultur-idrett-og-fritid/basseng",
+          "environment": "indoor",
+          "address": "Skolegata 62, 9990 Båtsfjord",
+          "location": [
+            70.63202725469016,
+            29.70615500744617
+          ],
+          "hours": [
+            {
+              "source": {
+                "url": "https://www.batsfjord.kommune.no/alle-tjenester/kultur-idrett-og-fritid/basseng/apningstider",
+                "checkedAt": "2026-12-31T11:56:43.834Z"
+              },
+              "validFrom": "2026-12-30",
+              "validTo": "2027-01-31",
+              "kind": "swim",
+              "label": "Offentlig bad",
+              "week": [
+                [],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1140
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1260,
+                    "note": "Kun menn",
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1140
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1260,
+                    "note": "Kun kvinner",
+                    "restricted": true
+                  }
+                ],
+                [],
+                [],
+                [
+                  {
+                    "start": 660,
+                    "end": 900
+                  }
+                ],
+                []
+              ],
+              "facilityOnly": true,
+              "notes": [
+                "Offentlig bad. Badetida er to timar inkludert av- og påkledning. Særskilde nyttårstider er ikkje bekrefta, og kommunen oppgir ikkje separat tid for å gå opp av vatnet."
+              ]
+            },
+            {
+              "source": {
+                "url": "https://www.batsfjord.kommune.no/alle-tjenester/kultur-idrett-og-fritid/basseng/apningstider",
+                "checkedAt": "2026-12-31T11:56:43.834Z"
+              },
+              "validFrom": "2026-12-30",
+              "validTo": "2027-01-31",
+              "kind": "entry",
+              "label": "Siste innslipp",
+              "week": [
+                [],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1035
+                  },
+                  {
+                    "start": 1080,
+                    "end": 1095
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1160,
+                    "note": "Kun menn",
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1035
+                  },
+                  {
+                    "start": 1080,
+                    "end": 1095
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1160,
+                    "note": "Kun kvinner",
+                    "restricted": true
+                  }
+                ],
+                [],
+                [],
+                [
+                  {
+                    "start": 660,
+                    "end": 675
+                  },
+                  {
+                    "start": 720,
+                    "end": 735
+                  },
+                  {
+                    "start": 780,
+                    "end": 810
+                  }
+                ],
+                []
+              ],
+              "notes": [
+                "Kommunen publiserer separate innslippsvindauge, av omsyn til den førebelse betalingsløysinga. På tysdag og onsdag er siste vindauge berre for respektive menn og kvinner. Sjekk billettvilkåra før besøk."
+              ]
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2026-12-30",
+              "to": "2027-01-03",
+              "unconfirmed": true,
+              "kind": "swim"
+            },
+            {
+              "from": "2026-12-30",
+              "to": "2027-01-03",
+              "unconfirmed": true,
+              "kind": "entry"
+            }
+          ],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Svømmebasseng",
+              "length": 25,
+              "kind": "lap"
+            },
+            {
+              "name": "Barnebasseng",
+              "kind": "leisure"
+            },
+            {
+              "name": "Boblebad",
+              "kind": "leisure"
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.batsfjord.kommune.no/alle-tjenester/kultur-idrett-og-fritid/basseng",
+                "checkedAt": "2026-12-31T11:55:32.624Z"
+              }
+            },
+            "hotTub": {
+              "available": true,
+              "source": {
+                "url": "https://www.batsfjord.kommune.no/alle-tjenester/kultur-idrett-og-fritid/basseng",
+                "checkedAt": "2026-12-31T11:55:32.624Z"
+              }
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://www.batsfjord.kommune.no/alle-tjenester/kultur-idrett-og-fritid/basseng",
+              "checkedAt": "2026-12-31T11:55:32.624Z"
+            },
+            "directory": {
+              "url": "https://www.batsfjord.kommune.no/alle-tjenester/kultur-idrett-og-fritid/basseng",
+              "checkedAt": "2026-12-31T11:55:32.624Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Skolegata%2062&kommunenummer=5632&treffPerSide=10",
+              "checkedAt": "2026-12-31T11:56:02.811Z"
+            },
+            "hours": {
+              "url": "https://www.batsfjord.kommune.no/alle-tjenester/kultur-idrett-og-fritid/basseng/apningstider",
+              "checkedAt": "2026-12-31T11:56:43.834Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.batsfjord.kommune.no/alle-tjenester/kultur-idrett-og-fritid/basseng",
+              "checkedAt": "2026-12-31T11:55:32.624Z"
+            },
+            "visit": {
+              "url": "https://www.batsfjord.kommune.no/alle-tjenester/kultur-idrett-og-fritid/basseng/reglement-for-melkarn-svommehall---rules-for-using-the-pool.",
+              "checkedAt": "2026-12-31T11:55:41.885Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Badetid inkludert av- og påkledning er to timer. Alle må bruke badehette. Stuping skjer på anviste plasser. Mat er ikke tillatt i svømmehallen."
+            ],
+            "links": [
+              {
+                "title": "Åpningstider",
+                "url": "https://www.batsfjord.kommune.no/alle-tjenester/kultur-idrett-og-fritid/basseng/apningstider"
+              },
+              {
+                "title": "Ordensregler",
+                "url": "https://www.batsfjord.kommune.no/alle-tjenester/kultur-idrett-og-fritid/basseng/reglement-for-melkarn-svommehall---rules-for-using-the-pool."
+              },
+              {
+                "title": "Billettinformasjon (priser datert januar 2026)",
+                "url": "https://www.batsfjord.kommune.no/alle-tjenester/kultur-idrett-og-fritid/basseng/hva-koster-det-a-ga-i-basseng"
+              }
+            ]
+          }
+        }
+      ]
     }
   ],
   "coverage": [

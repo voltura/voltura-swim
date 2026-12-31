@@ -108,7 +108,7 @@ test("Vetlanda collapsible holiday programme spans New Year without asserting re
     holidayWeek(1,["Måndag","Trettondagsafton","Trettondagen",...days.slice(3,6)]) + "</div></main>";
   const pool = parse("vetlanda-badhus",page);
   assert.deepEqual(hoursFor(pool,pool.hours[0],"2027-01-01"),[]);
-  assert.deepEqual(hoursFor(pool,pool.hours[0],"2027-01-04"),[{start:600,end:840}]);
+  assert.deepEqual(hoursFor(pool,pool.hours[0],"2027-01-04"),[{start:600,end:840,note:"Motionssim"}]);
   assert.equal(hoursFor(pool,pool.hours[1],"2027-01-04"),null);
   assert.throws(()=>parse("vetlanda-badhus",page.replace("Nyårsdagen","Julafton")),/Christmas dates/);
 });

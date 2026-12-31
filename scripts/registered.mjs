@@ -10628,11 +10628,17 @@ function parseVetlandaHours($, venue, source, today) {
   // so collect them with filter() as well as find().
   const h4s = scope.filter("h4").add(scope.find("h4"));
   const headingIn = pattern => h4s.filter((_, node) => pattern.test(normal($(node).text()))).first();
+  const myresjoSharedLanes = venue.id === "myresjo-simhall" &&
+    headingIn(/^Ordinarie öppettider$/iu).next("ul").next("p").toArray().some(node =>
+      /^\* Halva bassängen öppen för motionssim och halva för plask och lek\.$/iu.test(normal($(node).text())));
   const intervals = text => text.split(/,\s*/u).flatMap(part => {
-    const note = part.match(/\b(?:babybad|endast remiss\/intyg)\b/iu)?.[0];
+    const restricted = part.match(/\b(?:babybad|endast remiss\/intyg)\b/iu)?.[0];
+    const programme = /\b(motionssim|allmänbad)\b/iu.exec(part)?.[1];
+    const note = restricted ?? (programme && (programme.toLowerCase() === "motionssim" ? "Motionssim"
+      : myresjoSharedLanes && /\*\s*$/u.test(part) ? "Allmänbad – halva bassängen för motionssim, halva för plask och lek" : "Allmänbad"));
     const normalized = part.replace(/\b(\d{1,2})(?:[.:](\d{2}))?\s*[-–]\s*(\d{1,2})(?:[.:](\d{2}))?\b/gu,
       (_, start, startMinutes = "00", end, endMinutes = "00") => start + ":" + startMinutes + "–" + end + ":" + endMinutes);
-    return (clockRanges(normalized) ?? []).map(window => note ? { ...window, restricted: true, note } : window);
+    return (clockRanges(normalized) ?? []).map(window => note ? { ...window, ...(restricted && { restricted: true }), note } : window);
   });
   const rowsToWeek = rows => {
     const week = emptyWeek();
@@ -11113,6 +11119,7 @@ function parseAvestaPool($, venue, source, today, poster, previous) {
   });
   const notices = [];
   const exceptions = [];
+  let closure;
   if (venue.id === "metropoolen") {
     const calendar = metropoolenHolidayTable($, hours[0], today);
     if (calendar) return { hours, notices, exceptions: calendar };
@@ -11127,6 +11134,29 @@ function parseAvestaPool($, venue, source, today, poster, previous) {
     return {hours, notices, ...retainSwedishChristmas(metropoolenChristmas($, source, today, hours[0]), previous, source, today, "23", hours)};
   }
   if (venue.id === "horndals-badhus") {
+    // The operator's prominent notice remains valid until it is removed.
+    // The separate Dec 22 news publication establishes the edition despite a
+    // typo in the page's abbreviated update year.
+    const canonical = $("link[rel=canonical]").attr("href");
+    const pageIdentity = canonical === "https://avesta.se/gora-och-uppleva/horndals-badhus2/" &&
+      normal($("h1").first().text()) === "Horndals badhus";
+    const blocks = content.find(".important-info-block").filter((_, node) =>
+      normal($(node).find("h2").text()) === "Reparationsarbete");
+    const rows = blocks.find(".important-info-description p").toArray().map(node => normal($(node).text()));
+    if (pageIdentity && blocks.length === 1 &&
+        rows.some(row => /^Horndals badhus stängt tills vidare \(Uppdaterat 22 december -2[67], gäller tills denna text tas bort\)\s*Vid en provtagning av badvattnet har förhöjda bakteriehalter upptäckts[.] Av säkerhetsskäl behöver vi därför stänga Horndals badhus med omedelbar verkan[.]$/iu.test(row)) &&
+        rows.some(row => /Vi arbetar med att undersöka orsaken och kan i nuläget inte säga när badhuset kan öppna igen[.]$/u.test(row)) &&
+        today >= "2026-12-22") {
+      closure = { from: "2026-12-22", ongoing: true, text: "Badhuset är stängt tills vidare på grund av förhöjda bakteriehalter i badvattnet. Inget öppningsdatum är bekräftat.", url: source.url };
+    } else if (pageIdentity && blocks.length === 1 && rows.some(row => /^Horndals badhus stängt tills vidare\b/iu.test(row))) {
+      closure = { ongoing: true, text: "Horndals badhus är stängt tills vidare.", url: source.url };
+    }
+    const repair = rows.some(row => /^_*Horndals badhus och gym håller stängt vecka 3[-–]7 på grund av reparationsarbeten i fastighetens rörsystem[.] Under perioden ställs bad, simskola och vattengympa in, hela anläggningen är stängd[.] Vi återkommer med mer information och datum[.]$/iu.test(row));
+    if (pageIdentity && blocks.length === 1 && repair && today <= "2027-02-21") {
+      const from = "2027-01-18", to = "2027-02-21";
+      exceptions.push({ from, to, intervals: [] });
+      notices.push({ from, to, text: "Hela badhuset och gymmet stängt vecka 3–7 för reparationsarbeten. Bad, simskola och vattengympa är inställda.", url: source.url, unavailableAmenities: ["gym", "classes"] });
+    }
     const holidayTable = content.find("h2,h3,h4").filter((_, node) =>
       /^Öppettider jul och nyår\.?$/iu.test(normal($(node).text()))).first().next("table");
     const holiday = tableRows($, holidayTable).flatMap(([label, times]) => {
@@ -11157,13 +11187,15 @@ function parseAvestaPool($, venue, source, today, poster, previous) {
       const from = period && dateOf(period[1], today);
       const to = period && dateOf(period[2], today);
       if (from && to && from <= to) exceptions.push({ from, to, intervals: [] });
-      notices.push({ ...(from && to && { from, to }), text: row, url: source.url });
+      if (!notices.some(notice => notice.from === "2027-01-18" && notice.to === "2027-02-21") || !/vecka 3[-–]7/iu.test(row)) {
+        notices.push({ ...(from && to && { from, to }), text: row, url: source.url });
+      }
     } else if (/fjärrvärmen/iu.test(row) && /kallvatten i duschar/iu.test(row)) {
       const date = dateOf(row, today);
       if (date) notices.push({ from: date, to: date, text: row, url: source.url });
     }
   }
-  return { hours, exceptions, notices };
+  return { hours, exceptions, notices, closure };
 }
 
 function avestaHolidaySwim(text) {
@@ -21580,7 +21612,11 @@ function parseGusumSwim($, venue, source, today) {
   for (const [label, time, note] of tableRows($, table)) {
     const day = weekdays.indexOf(label?.split(" ")[0].toLowerCase());
     const windows = day >= 0 && clockRanges(time);
-    if (windows?.length) week[day].push(...windows.map(span => ({ ...span, note })));
+    if (windows?.length) {
+      // The table names who is eligible for each session, not merely a suggested activity.
+      const restricted = /^(?:Flickor\/Mamma med barn bad|Damer-simning|Pojkar\/Pappor med barn bad|Herrar\s*-simning|Pensionärbad[.] Dam och Herr)$/iu.test(note);
+      week[day].push(...windows.map(span => ({ ...span, note, ...(restricted && { restricted: true }) })));
+    }
   }
   if (!week.some(day => day.length)) throw new Error("No Gusum swim times");
   const hours = venue.groups.map(group => makeGroup(group, week, source));
@@ -21597,6 +21633,37 @@ function parseGusumSwim($, venue, source, today) {
   const closure = today.slice(5) >= "06-01" && today.slice(5) <= "08-31"
     ? { from: year + "-06-01", to: year + "-08-31", text: "Stängt för sommaren", url: source.url } : undefined;
   return { hours, exceptions, closure };
+}
+
+const gusumHolidayEnd = "2027-01-07";
+function gusumChristmas(venue, html, today, hours) {
+  const end = gusumHolidayEnd, from = "2026-12-24";
+  if (today > end) return { exceptions: [], notices: [] };
+  const $ = load(html);
+  $("script,style,template,noscript,[hidden],[aria-hidden=true i],[inert]").remove();
+  const url = "https://www.valdemarsvik.se/blog/jul-och-nyarsoppettider-i-gusums-simhall/";
+  const title = $("main h1");
+  const dates = $("main time[datetime]").toArray().map(node => $(node).attr("datetime"));
+  const paragraphs = $("main p").toArray().map(node => normal($(node).text()));
+  const hire = $("main p").filter((_, node) =>
+    normal($(node).text()) === "Följande datum finns tillgängliga för bokning av hyrbad:");
+  const hireDates = hire.next("ul").find(">li").toArray().map(node => normal($(node).text()));
+  if (venue.id !== "gusums-simhall" || venue.exceptionsUrl !== url ||
+      $("link[rel=canonical]").attr("href") !== url || title.length !== 1 ||
+      normal(title.text()) !== "Jul- och nyårsöppettider i Gusums simhall" ||
+      !dates.length || dates.some(date => !/^2026-12-16(?: |T)/u.test(date)) ||
+      !paragraphs.includes("Under jul- och nyårshelgerna håller Gusums simhall stängt för allmänbad, stängt 24 december till och med den 7 januari. Men det finns möjlighet att boka hyrbad under mellandagarna.") ||
+      !paragraphs.includes("Från och med fredag den 8 januari gäller ordinarie öppettider igen.") ||
+      !paragraphs.includes("Boka hyrbad genom att kontakta simhallens reception på telefon 0123-194 44") ||
+      hire.length !== 1 || hireDates.join("|") !== "Måndag 28 december|Tisdag 29 december|Onsdag 30 december|Måndag 4 januari") {
+    throw Error("Unrecognized Gusum Christmas public swimming closure");
+  }
+  const exceptions = hours.map(group => ({ from, to: end, label: group.label, kind: group.kind, intervals: [] }));
+  const notices = [{ from, to: end, url, text: "Stängt för allmänbad 24 december–7 januari. Ordinarie öppettider från 8 januari." }];
+  for (const date of ["2026-12-28", "2026-12-29", "2026-12-30", "2027-01-04"].filter(date => date >= today)) {
+    notices.push({ from: date, to: date, url, text: "Endast förbokade hyrbad, bokas via receptionen 0123-194 44. Inga tider för allmänbad." });
+  }
+  return { exceptions, notices };
 }
 
 function parseVallentunaSwim($, venue, source, today) {
@@ -22392,6 +22459,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     statusRequired: venue.format === "horbyIndoor" ? horbyHolidayStatusRequired(today)
       : venue.format === orkelljungaFormat ? orkelljungaHolidayRelevant(today)
       : venue.format === "malaHours" ? malaWinterStatusRequired(today)
+      : venue.format === "gusumSwim" ? today <= gusumHolidayEnd
       : venue.format === "haparandaHours" ? today <= haparandaHolidayEnd
       : Boolean(venue.exceptionsUrl) && !["datedArenaSkovde", "tanumHorisontHours", "datedUlricehamnSimhall", "bjurholmHours"].includes(venue.format),
     ...((timetable.reservationOnly ?? venue.reservationOnly) && { reservationOnly: true }),
@@ -22504,6 +22572,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
 }
 
 function registeredExceptions(venue, html, today, hours, admissionLead, checkedAt, opening, previous) {
+  if (venue.format === "gusumSwim") return gusumChristmas(venue, html, today, hours);
   if (venue.format === "haparandaHours") return haparandaChristmas(venue, html, today, hours);
   if (venue.format === "bjurholmHours" && hours.length) return bjurholmChristmas(venue, html, today, hours, previous);
   if (venue.id === "navet-umea") return navetWinterHours(venue, html, today, hours, opening);
@@ -23207,7 +23276,8 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
             : venue.format === "datedHjortvikenPass" ? hjortvikenDatesRead ??= opening.then(html =>
               collectHjortvikenDates(venue, html, today, fetchOfficial, readHjortvikenDate, bookVisitPace))
             : venue.hoursCalendarUrl ? trySource(venue.hoursCalendarUrl, () => fetchOfficial(venue.hoursCalendarUrl)) : undefined,
-          venue.exceptionsUrl && (venue.format !== "haparandaHours" || today <= haparandaHolidayEnd)
+          venue.exceptionsUrl && (venue.format !== "haparandaHours" || today <= haparandaHolidayEnd) &&
+            (venue.format !== "gusumSwim" || today <= gusumHolidayEnd)
             ? trySource(venue.exceptionsUrl, () => fetchRegisteredExceptions(venue, fetchOfficial)) : undefined,
           venue.eveningBookingUrl ? trySource(venue.eveningBookingUrl, () => fetchOfficial(venue.eveningBookingUrl))
             : venue.id === halmstadSimhallsbadetId && today >= halmstadNormalHoursFrom ? trySource(halmstadBath, () => fetchOfficial(halmstadBath)) : undefined,

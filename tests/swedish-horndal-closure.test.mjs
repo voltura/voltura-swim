@@ -1,0 +1,32 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import venues from "../data/registered-venues.json" with {type:"json"};
+import {parseRegistered} from "../scripts/registered.mjs";
+import {hoursFor} from "../src/availability.ts";
+import {sectionAmenity} from "../src/model.ts";
+const v=venues.find(venue=>venue.id==="horndals-badhus");
+const table="<table>"+["Måndag","Tisdag","Onsdag","Torsdag","Fredag"].map(day=>"<tr><td>"+day+"</td><td>16:00–20:00</td><td>16:00–19:30</td></tr>").join("")+"</table>";
+const contamination='<p>Horndals badhus stängt tills vidare (Uppdaterat 22 december -27, gäller tills denna text tas bort)<br>Vid en provtagning av badvattnet har förhöjda bakteriehalter upptäckts. Av säkerhetsskäl behöver vi därför stänga Horndals badhus med omedelbar verkan.</p>'+
+  '<p>De förhöjda värdena kan ha ett samband med det pågående renoveringsarbetet i fastigheten. Vi arbetar med att undersöka orsaken och kan i nuläget inte säga när badhuset kan öppna igen.</p>';
+const repair='<p>____Horndals badhus och gym håller stängt vecka 3-7 på grund av reparationsarbeten i fastighetens rörsystem. Under perioden ställs bad, simskola och vattengympa in, hela anläggningen är stängd. Vi återkommer med mer information och datum.</p>';
+const page=body=>'<link rel="canonical" href="https://avesta.se/gora-och-uppleva/horndals-badhus2/"><div class="page-content-main"><h1>Horndals badhus</h1><div class="important-info-block"><h2>Reparationsarbete</h2><div class="important-info-description">'+body+'</div></div>'+table+'</div>';
+const parse=(body,today="2026-12-31")=>parseRegistered(v,page(body),page(body),today,today+"T12:00:00Z").sections[0];
+test("Horndal's active water safety closure overrides ordinary swimming until operator removes it",()=>{
+  const section=parse(contamination+repair);
+  assert.equal(section.closure.from,"2026-12-22");
+  assert.equal(section.closure.ongoing,true);
+  assert.match(section.closure.text,/bakteriehalter/);
+  assert.deepEqual(hoursFor(section,section.hours[0],"2027-01-08"),[]);
+  assert.equal(sectionAmenity(section,"gym","2026-12-31").available,true);
+  assert.equal(sectionAmenity(section,"gym","2027-01-18").available,false);
+  assert.equal(sectionAmenity(section,"classes","2027-02-21").available,false);
+  assert.equal(section.notices.filter(n=>n.from==="2027-01-18").length,1);
+  const reopened=parse(repair,"2027-01-08");
+  assert.equal(reopened.closure,undefined);
+  assert.deepEqual(hoursFor(reopened,reopened.hours[0],"2027-01-08"),[{start:960,end:1200}]);
+  assert.deepEqual(hoursFor(reopened,reopened.hours[0],"2027-01-22"),[]);
+  assert.deepEqual(hoursFor(reopened,reopened.hours[0],"2027-02-26"),[{start:960,end:1200}]);
+  const changed=parse('<p>Horndals badhus stängt tills vidare – ny information.</p>');
+  assert.equal(changed.closure.ongoing,true);
+  assert(!changed.closure.text.includes("bakterie"));
+});

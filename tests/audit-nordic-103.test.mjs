@@ -131,6 +131,8 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
         section.visit = { ...section.visit, notes: [] };
         delete section.sources.visit;
       }
+      const linkOnly = review.visitLinkTitle && !review.note && !Object.keys(review.amenities ?? {}).length;
+      if (linkOnly) section.visit.links = section.visit.links.filter(link => link.url !== review.url);
       const links = structuredClone(section.visit?.links);
       for (const key of Object.keys(review.amenities ?? {})) section.amenities[key] = { available: null };
       assert.equal(apply(before), false);
@@ -138,6 +140,12 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
       assert.equal(apply(after), false);
       section.website = entry.section.website;
       assert.equal(apply(after), true, section.id);
+      if (linkOnly) {
+        const linkedReviews = seed.market === "dk" ? [...reviews, ...danishDestinationAmenities] : reviews;
+        const extra = linkedReviews.filter(other => other.sectionId === review.sectionId && other.visitLinkTitle &&
+          !links.some(link => link.url === other.url)).map(other => ({ title: other.visitLinkTitle, url: other.url }));
+        assert.deepEqual(section.visit.links, [...links, ...extra]);
+      }
       if (review.note) {
         assert.ok(review.visitProof.trim());
         assert.deepEqual(section.visit.notes, [review.note]);
@@ -401,13 +409,24 @@ test("The collector plans reviewed pages offline and spreads each URL over a wee
         byUrl.set(task.url, task.slot);
         assert.ok(task.rules.every(rule => /^[a-f0-9]{64}$/u.test(rule.digest)));
       }
-      const observed = [];
+      const observed = [], expected = [];
       for (let n = 0; n < 336; n++) {
         const at = new Date(start + n * 1_800_000).toISOString();
         for (const page of nordicReviewedArticles(market.market, owner, at)) observed.push(page.slot);
+        // A dated booking offer can expire during this particular week.
+        // Independently count only its scheduled runs before the exact
+        // expiry (and after any start), rather than assuming a full week.
+        for (const page of tasks) if (reviewSlot(at) % page.interval === page.slot &&
+          page.rules.some(rule => (!rule.from || Date.parse(at) >= Date.parse(rule.from)) &&
+            (!rule.until || Date.parse(at) < Date.parse(rule.until)))) expected.push(page.slot);
       }
-      assert.equal(observed.length, tasks.reduce((n, page) => n + 336 / page.interval, 0));
-      assert.deepEqual(new Set(observed), slots);
+      assert.deepEqual(observed, expected);
+      assert.deepEqual(new Set(observed), new Set(expected));
+      if (tasks.every(page => page.rules.some(rule => !rule.until ||
+        Date.parse(rule.until) > start + 336 * 1_800_000))) {
+        assert.equal(observed.length, tasks.reduce((n, page) => n + 336 / page.interval, 0));
+        assert.deepEqual(new Set(observed), slots);
+      }
       assert.deepEqual(nordicReviewedArticles(market.market, owner, before, true), []);
     }
     const bySlot = Map.groupBy(byUrl.keys(), url => byUrl.get(url));

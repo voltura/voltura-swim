@@ -1,3 +1,4 @@
+import { reviewedPaanuAddition } from "./fi-paanu-section.mjs";
 import { migrateNordicSite } from "./nordic-site-moves.mjs";
 import { applyJessheimLocation } from "./norwegian-reviewed-location.mjs";
 import { allowMariebadAmenityReview } from "./mariebad.mjs";
@@ -160,16 +161,22 @@ function addReviewedVenues(candidate, seed) {
   const active = new Map(candidate.facilities.map(facility => [facility.id, facility]));
   const additions = seed.facilities.filter(facility => !active.has(facility.id));
   const addition = valkealaSauna(candidate, seed);
-  if (!additions.length && !addition) return split;
+  const paanu = reviewedPaanuAddition(candidate,seed);
+  if(candidate.market==="fi"&&seed.market==="fi"&&
+      seed.facilities.some(f=>f.sections.some(s=>s.id==="fi-paanu-relax-spa"))&&
+      !candidate.facilities.some(f=>f.id==="fi-harman-kylpyla"&&f.sections.some(s=>s.id==="fi-paanu-relax-spa"))&&!paanu)
+    throw Error("Paanu reviewed section requires exact identity and source");
+  if (!additions.length && !addition && !paanu) return split;
   const reviewedExisting = seed.facilities.filter(facility => active.has(facility.id));
   if (reviewedExisting.length !== active.size || reviewedExisting.some(reviewed => {
     const facility = active.get(reviewed.id);
     return reviewed.municipalityCode !== facility.municipalityCode ||
-      reviewed.sections.length !== facility.sections.length + (addition?.current === facility ? 1 : 0) ||
+      reviewed.sections.length !== facility.sections.length + (addition?.current === facility ? 1 : 0) + (paanu?.current === facility ? 1 : 0) ||
       facility.sections.some(section => !reviewed.sections.some(entry => entry.id === section.id));
   })) throw new Error("Changes to existing Nordic venue identities or sections require a reseed");
   validateMarketCatalogue(candidate.market, seed, true);
   if (addition) addition.current.sections.push(structuredClone(addition.sauna));
+  if (paanu) paanu.current.sections.push(structuredClone(paanu.section));
   candidate.facilities.push(...additions);
   candidate.coverage = seed.coverage;
   return true;

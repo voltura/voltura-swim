@@ -528,12 +528,12 @@ test("Vetlanda reads the flat h2 sections for both the bath and Myresjö", () =>
     <h2>Gymma med egen tagg</h2></main>`;
   const section = parse("vetlanda-badhus", html);
   assert.equal(opens(section), "opens");
-  assert.deepEqual(hoursFor(section, section.hours[0], "2026-12-10"), [{ start: 375, end: 480 }]);
+  assert.deepEqual(hoursFor(section, section.hours[0], "2026-12-10"), [{ start: 375, end: 480, note: "Motionssim" }]);
   assert.deepEqual(hoursFor(section, section.hours[0], "2026-12-24"), []);
   assert.deepEqual(hoursFor(section, section.hours[0], "2026-12-21"), [
-    { start: 375, end: 480 },
-    { start: 720, end: 960 },
-    { start: 960, end: 1080 },
+    { start: 375, end: 480, note: "Motionssim" },
+    { start: 720, end: 960, note: "Allmänbad" },
+    { start: 960, end: 1080, note: "Motionssim" },
   ]);
 });
 

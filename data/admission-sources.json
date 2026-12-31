@@ -2530,14 +2530,55 @@
   ],
   "gullmarsborgs-simhall": [
     {
-      "url": "https://lysekil.se/uppleva-och-gora/gullmarsborgs-sim--och-ishall/simhall#h-Simhallsbesok",
-      "title": "Priser och badentré",
+      "url": "https://lysekil.se/uppleva-och-gora/gullmarsborgs-sim--och-ishall/simhall#h-Biljettertillsimhall",
+      "heading": "Biljetter till simhall",
       "prices": true,
-      "heading": "Simhallsbesök",
-      "audienceHeading": "h3",
-      "audienceLine": "^(?:Barn|Ungdom) \\d+[-–]\\d+ år$|^Vuxen$",
+      "audienceHeading": "p:has(> em)",
       "rows": "li,p",
-      "priceRows": "^(?:Barn|Ungdom|Vuxen) .*– 1 besök\\b|^Vuxen – 1 besök\\b"
+      "title": "Badentré",
+      "priceRows": "^(?:Barn 0[-–]6 år|Ungdom 7[-–]20 år|Vuxen) – 1 besök\\b|^Familjebiljett – Två vuxna och två barn\\b",
+      "requiredPriceRows": 4,
+      "terms": "^Alla som går in i simhallen betalar inträde\\.|^För att få bada utan vuxens sällskap krävs",
+      "requireTerms": true
+    },
+    {
+      "url": "https://lysekil.se/uppleva-och-gora/gullmarsborgs-sim--och-ishall/simhall#h-Biljettertillsimhall",
+      "heading": "Biljetter till simhall",
+      "prices": true,
+      "audienceHeading": "p:has(> em)",
+      "rows": "li,p",
+      "title": "Badkort och periodkort",
+      "priceRows": "^(?:Barn 0[-–]6 år|Ungdom 7[-–]20 år|Vuxen) – (?:10 besök|3 månader|6 månader|1 år)\\b",
+      "requiredPriceRows": 9
+    },
+    {
+      "url": "https://lysekil.se/uppleva-och-gora/gullmarsborgs-sim--och-ishall/simhall#h-Biljettertillgymochsimhall",
+      "title": "Gym och simhall",
+      "heading": "Biljetter till gym och simhall",
+      "prices": true,
+      "audienceHeading": "p:has(> em)",
+      "rows": "li,p",
+      "priceRows": "^(?:Ungdom 15[-–]20 år|Vuxen) – (?:1 besök|10 besök|3 månader|6 månader|1 år)\\b",
+      "requiredPriceRows": 10
+    },
+    {
+      "url": "https://lysekil.se/uppleva-och-gora/gullmarsborgs-sim--och-ishall/simhall#h-Biljettertillgymochsimhall",
+      "title": "100-kort gym och simhall",
+      "heading": "Biljetter till gym och simhall",
+      "prices": true,
+      "audienceHeading": "p:has(> em)",
+      "rows": "li,p",
+      "priceRows": "^100-kort gym och simhall - (?:pensionär|förening och skolpersonal|företag) – \\d+ kr\\b",
+      "requiredPriceRows": 3
+    },
+    {
+      "url": "https://lysekil.se/uppleva-och-gora/gullmarsborgs-sim--och-ishall/simhall#h-Biljettertillvattentraningochspinning",
+      "title": "Vattenträning och spinning",
+      "heading": "Biljetter till vattenträning och spinning",
+      "prices": true,
+      "rows": "li",
+      "priceRows": "^(?:1 gång|10 gånger) \\d+ kr\\b",
+      "requiredPriceRows": 2
     }
   ],
   "gullringens-simhall": [

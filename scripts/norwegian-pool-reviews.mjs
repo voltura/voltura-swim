@@ -1,5 +1,44 @@
 // Individual basin details as shown on the operator page at the listed review date.
 export const norwegianPoolReviews = [
+  { sectionId:"no-melkarn-svommehall",website:"https://www.batsfjord.kommune.no/alle-tjenester/kultur-idrett-og-fritid/basseng",destination:["Melkarn svømmehall","Båtsfjord kommune","5632","Melkarn svømmehall","Skolegata 62, 9990 Båtsfjord","indoor",false],
+    url:"https://www.batsfjord.kommune.no/alle-tjenester/kultur-idrett-og-fritid/basseng",checkedAt:"2026-12-31T11:55:32.624Z",digest:"8dd2f95d1123c9f8c5d0bf665c24e0e591c475d4507087eaba8e47b8a11521fb",
+    inventory:[],pools:[
+      {name:"Svømmebasseng",kind:"lap",add:true,measuredLength:25,proof:"Dette er et 25 meters basseng med boblebad, barnebasseng og sauna."},
+      {name:"Barnebasseng",kind:"leisure",add:true,proof:"barnebasseng"},
+      {name:"Boblebad",kind:"leisure",add:true,proof:"boblebad"}
+    ] },
+
+  { sectionId:"no-lundbadet",destination:["Lundbadet","Lund kommune","1112","Lundbadet","Nygårdsveien 6, 4460 Moi","indoor",false],
+    url:"https://www.lund.kommune.no/lundbadet-ny.608607.no.html",checkedAt:"2026-12-31T11:53:28.564Z",digest:"4ff6a68017f573e00ac5771ead65177a972d71128546d1580bf3a7abcd91d485",
+    inventory:[],pools:[
+      {name:"Svømmebasseng",kind:"lap",add:true,measuredLength:25,temperature:[27,27],proof:"25 m svømmebasseng (27 °C)"},
+      {name:"Terapibasseng",kind:"teaching",add:true,proof:"eget terapibasseng"},
+      {name:"Badekulp",kind:"leisure",add:true,temperature:[38,38],proof:"egen badekulp (38 °C)"}
+    ] },
+
+  { sectionId:"no-bomlo-symjehall",website:"https://www.bomlo.kommune.no/tenester/kultur-idrett-og-frivilligheit/symjehallar-og-basseng/bomlo-symjehall/",destination:["Bømlo symjehall","Bømlo kommune","4613","Bømlo symjehall","Idrettsvegen 89, 5430 Bremnes","indoor",false],
+    url:"https://www.bomlo.kommune.no/tenester/kultur-idrett-og-frivilligheit/symjehallar-og-basseng/bomlo-symjehall/fasilitetar-i-symjehallen/",checkedAt:"2026-12-31T11:50:14.524Z",digest:"4f76fe62efd40147fb7e2afced41eb830108036d3bc54b59d2d62ae5bc42d492",
+    inventory:[],pools:[
+      {name:"Konkurransebasseng",kind:"lap",add:true,measuredLength:25,width:15.5,depthMaximum:3.8,lanes:6,temperature:[28,28],proof:"Bassenget er 25 x 15,5 m, og er 3,8 m djupt på den djupaste delen. Her er 6 banar. Bassenget held ein temperatur på 28 grader"},
+      {name:"Opplæringsbasseng",kind:"teaching",add:true,measuredLength:12.5,depth:[0.9,1.6],temperature:[32,32],proof:"Opplæringsbassenget er 12,5 m. Det er 0,9 m djupt på grunna og 1,6 m på det djupaste. Bassenget held ein temperatur på 32 grader."}
+    ] },
+
+  { sectionId:"no-lillesand-svommehall",destination:["Lillesand svømmehall","Lillesand kommune","4215","Lillesand svømmehall","Prestholt 30, 4790 Lillesand","indoor",false],
+    url:"https://www.lillesand.kommune.no/svommehall.html",checkedAt:"2026-12-31T11:47:50.491Z",digest:"703993f0c64670eefaf2567afbeb209f9d02d14759de71c70f4b54bff857a9c8",
+    inventory:[],pools:[
+      {name:"Hovedbasseng",kind:"lap",add:true,measuredLength:25,width:12.5,depth:[1,3],temperatureApproximate:28,proof:"Hovedbassenget er 25m x 12,5m og holder en temperatur på ca 28 grader. Dybde er fra 1m til 3m."},
+      {name:"Varmtvannsbasseng",add:true,measuredLength:7.5,width:3.5,depth:[0.5,0.8],temperatureApproximate:34,proof:"Varmtvannsbassenget er 7,5m x 3,5m og holder en temperatur på ca 34 grader. Dybde er 0,5m- 0,8m"}
+    ] },
+
+  { sectionId:"no-oppdal-kulturhus-badeanlegg",website:"https://oppdalkulturhus.no/badeanlegget",destination:["Oppdal kulturhus badeanlegg","Oppdal kommune","5021","Oppdal kulturhus badeanlegg","Inge Krokanns veg 2, 7340 Oppdal","indoor",false],
+    url:"https://oppdalkulturhus.no/innhold",checkedAt:"2026-12-31T11:43:30.952Z",digest:"0ada2bbccf039cfd76e087849960c5e6f41d8b6408723f1115b170d845942368",
+    inventory:[],pools:[
+      {name:"Idrettsbasseng",kind:"lap",add:true,measuredLength:25,temperature:[28,28],proof:"25 meter idrettsbasseng (28 grader)."},
+      {name:"Velværebasseng",kind:"leisure",add:true,temperature:[34,34],proof:"Velværebasseng (34 grader) med vannkanon og jetstream."},
+      {name:"Barnebasseng",kind:"leisure",add:true,temperature:[34,34],proof:"Barnebasseng (34 grader) med vannsopp."},
+      {name:"Boblebad",kind:"leisure",add:true,temperature:[36,36],proof:"Boblebad (36 grader)."}
+    ] },
+
   { sectionId:"no-snasa-svommebasseng",destination:["Snåsa svømmebasseng","Snåsa kommune","5041","Snåsa svømmebasseng","Ella Holm Bulls veg 4, 7760 Snåsa","indoor",false],
     url:"https://www.snasa.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng/",checkedAt:"2026-12-31T11:36:04.867Z",digest:"38795ecd04a3fee5c7eafd4fe279f349b947992889445665efcda1d78ae63599",
     inventory:[],pools:[{name:"Svømmebasseng",kind:"lap",add:true,measuredLength:16.6,lanes:4,proof:"Bassenget er 16,6 m. langt og har 4 baner."}] },

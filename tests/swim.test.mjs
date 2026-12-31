@@ -6273,7 +6273,7 @@ test("Myresjö can verify its published holiday closures when the Vetlanda calen
   const stamp = today + "T09:00:00Z";
   const [section] = parseRegistered(venue, html, undefined, today, stamp).sections;
   assert.equal(section.sources.hours.checkedAt, stamp);
-  assert.deepEqual(publicHoursFor(section, section.hours[0], "2026-12-23"), [{ start: 375, end: 480 }]);
+  assert.deepEqual(publicHoursFor(section, section.hours[0], "2026-12-23"), [{ start: 375, end: 480, note: "Motionssim" }]);
   assert.deepEqual(publicHoursFor(section, section.hours[0], "2026-12-26"), []);
   assert.deepEqual(publicHoursFor(section, section.hours[0], "2027-01-01"), []);
   const withoutConfirmation = html.replace("är anläggningen stängd", "gäller andra öppettider");

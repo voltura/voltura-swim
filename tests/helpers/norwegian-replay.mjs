@@ -4,6 +4,12 @@ import { marketInventoryDigest } from "../../scripts/market-catalogue.mjs";
 
 // A replay may target the immutable 216-venue release that supplied these
 // fixtures or the current national review. Check identities and assignments.
+const december31Twentieth = "d2cbbb11d958c30078aa2dd01aded1ca46de355768491f6b94d6abb16bb3692e";
+const december31Nineteenth = "71bfdd2ec8f3ec7e17ab7d096af9e81368ec429e1b6d52802f5c880bb3f7adfd";
+const december31Eighteenth = "e1cb036bc45dd8b824442d7630e718ce0857e6bf3479593e175b8dee72618680";
+const december31Seventeenth = "44032b068336dc7646b679ef987124c41a38f2d383ea70bbf4fcbbec9240c306";
+const december31Sixteenth = "9b99d4f87dbedb853dbc9307c20b127612d7192ce46393ea3f168c44e8dc37f6";
+const december31Fifteenth = "64700273fdf7304f346592c2d65f1881cacf516eaea195d94baa929b1221a5e2";
 const december31Fourteenth = "424f9f1d408d99350d683e1b3dada0ac5b95e9d51dd965963a18700a278ef844";
 const december31Thirteenth = "cc63078b946dd1cbefab091f2dff54f3fec04c85ec68ae914223e4235cdeec4d";
 const december31Twelfth = "00c2ded80016d4cd1c40b9fe009d491c23654320f5989b01bf99e9699844d610";
@@ -23,6 +29,6 @@ const december8 = "30a8ecbbc3a1171fc2bafd4b21791aa8150215e10090ae3fa214ae22bff8e
 
 export function assertNorwegianReplay(catalogue) {
   assert.equal(catalogue.market, "no");
-  assert.ok([december8, december12, december31First, december31Second, december31Third, december31Fourth, december31Fifth, december31Sixth, december31Seventh, december31Eighth, december31Ninth, december31Tenth, december31Eleventh, december31Twelfth, december31Thirteenth, december31Fourteenth, reviews.no.inventorySha256].includes(marketInventoryDigest(catalogue)),
+  assert.ok([december8, december12, december31First, december31Second, december31Third, december31Fourth, december31Fifth, december31Sixth, december31Seventh, december31Eighth, december31Ninth, december31Tenth, december31Eleventh, december31Twelfth, december31Thirteenth, december31Fourteenth, december31Fifteenth, december31Sixteenth, december31Seventeenth, december31Eighteenth, december31Nineteenth, december31Twentieth, reviews.no.inventorySha256].includes(marketInventoryDigest(catalogue)),
     "Unexpected Norwegian replay inventory");
 }

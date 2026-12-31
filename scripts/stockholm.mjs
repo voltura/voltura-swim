@@ -645,17 +645,20 @@ export async function refreshStockholmSupportAdmission(entries, previous, fetchO
   }
 }
 
-const cityHolidayBase = city + "/aktuellt/kalendarium/2026/12/";
 const cityHolidayActivities = {
   husbybadet: [
     ["22", "lek-i-simhallen-for-dig-som-ar-1219-ar2", "Lek i simhallen för dig som är 12–19 år",
       "13.00–15.30", "Husbybadet, Edvard Griegsgången 30", "Vattenlek för ungdomar 12–19 år kl. 13.00–15.30."],
     ["23", "prova-pa-familjevattengympa", "Prova på familjevattengympa",
       "12.15–13.00", "Husbybadet, Edvard Griegsgången 30", "Prova på familjevattengympa kl. 12.15–13.00."],
+    ["2027-01-04", "prova-pa-styrka-och-flow-1319-ar", "Prova på styrka och flow, 13–19 år",
+      "16.30–17.30", "Husbybadet, Edvard Griegsgången 30", "Prova på styrka och flow för 13–19 år kl. 16.30–17.30. Träningsaktivitet, inte bad."],
     ["27", "prova-pa-simhopp-med-polisens-idrottsforening", "Prova på simhopp med Polisens idrottsförening",
       "13.00–15.00", "Husbybadet, Edvard Griegsgången 30", "Prova på simhopp med instruktör kl. 13.00–15.00. Endast för simkunniga."],
   ],
   "gih-badet": [
+    ["2027-01-04", "prova-pa-ungdomstraning-i-gymmet-1319-ar", "Prova på ungdomsträning i gymmet, 13–19 år",
+      "16.00–18.00", "GIH-badet, Drottning Sofias väg 20", "Prova på ungdomsträning i gymmet för 13–19 år kl. 16.00–18.00."],
     ["26", "julmys-i-simhallen-pa-annandag-jul", "Julmys i simhallen på annandag jul",
       "13.00–16.00", "GIH-badet, Drottning Sofias väg 20", "Julmys och vattenlek kl. 13.00–16.00."],
   ],
@@ -664,16 +667,18 @@ const cityHolidayActivities = {
       "10.00–10.30", "Högdalens sim- och idrottshall, Rangstaplan 2", "Vattenlek med simlärare för barn 0–5 år kl. 10.00–10.30."],
   ],
 };
+const cityHolidayDate = day => day.length === 2 ? "2026-12-" + day : day;
+const cityHolidayUrl = (day, slug) => city + "/aktuellt/kalendarium/" + cityHolidayDate(day).slice(0, 7).replace("-", "/") + "/" + slug + "/";
 const cityActivityDate = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Stockholm", dateStyle: "short" });
 
 export async function refreshStockholmHolidayActivities(section, previous, fetchOfficial, trySource, checkedAt) {
   const sources = cityHolidayActivities[section.id];
   if (!sources || section.environment !== "indoor") return;
   const today = cityActivityDate.format(new Date(checkedAt));
-  const owned = new Set(sources.map(([, slug]) => cityHolidayBase + slug + "/"));
+  const owned = new Set(sources.map(([day, slug]) => cityHolidayUrl(day, slug)));
   const retained = (section.notices ?? []).filter(notice => !owned.has(notice.url));
   const notices = await Promise.all(sources.map(async ([day, slug, heading, clock, address, text]) => {
-    const date = "2026-12-" + day, url = cityHolidayBase + slug + "/";
+    const date = cityHolidayDate(day), url = cityHolidayUrl(day, slug);
     if (date < today || date > addDays(today, 16)) return null;
     const verified = await trySource(url, async () => {
       const $ = load(await fetchOfficial(url));
@@ -691,8 +696,40 @@ export async function refreshStockholmHolidayActivities(section, previous, fetch
   section.notices = [...retained, ...notices.filter(Boolean)];
 }
 
+const cityYouthTrainingSource = city + "/trana-gymma-simma/trana/";
+const cityYouthTrainingVenues = new Set([
+  "beckomberga-simhall", "eriksdalsbadet", "farsta-simhall", "forsgrenska-badet", "gih-badet",
+  "husbybadet", "hogdalens-simhall", "sandsborgsbadet", "skarholmens-simhall", "tensta-simhall",
+  "vastertorps-simhall", "akeshovs-simhall",
+]);
+
+export async function refreshStockholmYouthTraining(section, previous, fetchOfficial, trySource, checkedAt) {
+  const today = cityActivityDate.format(new Date(checkedAt));
+  const from = "2027-01-04", to = "2027-01-10";
+  const url = cityYouthTrainingSource;
+  const retained = (section.notices ?? []).filter(notice => notice.url !== url || notice.from !== from || notice.to !== to);
+  section.notices = retained;
+  if (!cityYouthTrainingVenues.has(section.id) || section.environment !== "indoor" ||
+      section.closure || section.amenities?.gym?.available !== true ||
+      section.amenities?.classes?.available !== true || to < today || from > addDays(today, 16)) return;
+  const confirmed = await trySource(url, async () => {
+    const $ = load(await fetchOfficial(url));
+    if ($("link[rel=canonical]").attr("href") !== url || normal($("main h1").text()) !== "Träna hos oss") return false;
+    const heading = $("main h2, main h3").filter((_, node) =>
+      normal($(node).text()) === "Aktiviteter och gratis träning under jullovet");
+    if (heading.length !== 1) return false;
+    const paragraphs = heading.nextUntil("h2, h3").filter("p").toArray().map(node => normal($(node).text()));
+    return paragraphs.includes("I slutet av jullovet får du som är 13–19 år träna i våra gym eller prova våra gruppträningspass gratis!") &&
+      paragraphs.includes("Erbjudandet gäller 4–10 januari 2027, i alla våra simhallar.");
+  });
+  const text = "Gratis gymträning eller gruppträningspass för dig 13–19 år. Gäller träning, inte badentré. Ordinarie tillträdesregler gäller.";
+  const prior = previous?.notices?.find(n => n.url === url && n.from === from && n.to === to && n.text === text);
+  if (confirmed || confirmed === undefined && prior) section.notices.push({ text, from, to, url });
+}
+
 export async function refreshStockholmFacilityAmenities(section, previous, fetchOfficial, trySource, checkedAt) {
   await refreshStockholmHolidayActivities(section, previous, fetchOfficial, trySource, checkedAt);
+  await refreshStockholmYouthTraining(section, previous, fetchOfficial, trySource, checkedAt);
   if (section.id === "husbybadet" && section.name === "Husbybadet" && section.environment === "indoor" &&
       section.website === city + "/trana-gymma-simma/husbybadet/" && !section.amenities.divingTower) {
     const club = "https://www.polisensimhopp.se/start/?ID=618530";

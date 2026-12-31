@@ -709,6 +709,15 @@ export const danishPoolReviews = [
     ],
   },
   {
+    sectionId:"dk-lem-svoemmebad",website:"https://lemboldklub.dk/svoemning/",
+    url:"https://www.xn--lemsvmmebad-kgb.dk/svommebad.html",checkedAt:"2026-12-31T11:51:10.928Z",
+    destination:["Lem Svømmebad","Fonden Lem Svømmebad","760","Lem Svømmebad","Kirkegade 40, 6940 Lem St.","indoor",true],
+    digest:"ed0424b6746270d3e05c6121abcb2552d18ea08208f2c21d6f7a95b1854c56a0",
+    geometryPrior:[{name:"25 m bassin",kind:"lap",length:25}],
+    pools:[{name:"25 m bassin",kind:"lap",measuredLength:25,width:8,depth:[0.9,1.9],
+      proof:"Med det store 8 x 25 meter basin er det Danmarks største salt varmtvands svømmebad Der er varierende dybde, fra 90 cm til 190 cm."}],
+  },
+  {
     sectionId: "dk-lem-svoemmebad",
     website: "https://lemboldklub.dk/svoemning/",
     url: "https://www.xn--lemsvmmebad-kgb.dk/svommebad.html",

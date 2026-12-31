@@ -1,6 +1,15 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const danishVisitorReviews = [
   {
+    sectionId:"dk-vestbad",website:"https://vestbad.dk/newlook/",url:"https://vestbad.halbooking.dk/newlook/proc_liste.asp",
+    checkedAt:"2026-12-31T11:48:35.504Z",until:"2027-01-07T05:45:00Z",
+    destination:["Vestbad","Vestbad","153","Vestbad","Nykær 26, 2605 Brøndby","indoor",false],
+    digest:"786752de23f95b201288b6881a50c22f5ea32765d311b8d750450d781bf3d582",
+    amenities:{classes:"Vandgymnastik Tir 5. jan 2027 06:45 - 07:30 DKK 85,00"},
+    visitProof:"Vandgymnastik Tor 7. jan 2027 06:45 - 07:30 DKK 85,00",
+    visitLinkTitle:"Holdbooking – vandgymnastik og wellness",
+  },
+  {
     sectionId:"dk-gellerupbadet",
     website:"https://vigirbyenpuls.dk/svoemmehaller/gellerupbadet/",
     destination:["Gellerupbadet","Aarhus Kommune","751","Gellerupbadet","Dortesvej 43, 8220 Brabrand","indoor",false],

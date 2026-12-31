@@ -102,9 +102,10 @@ test("Laugarvatn and Fontana keep their own last-good hours when their sources f
     },
   });
   assert.deepEqual(result.facilities, catalogue.facilities);
-  // The café and sauna checks each run separately from the stricter timetable requests.
+  // Fontana keeps independent café/sauna checks. The municipal steam-only
+  // rule no longer attempts a dry-sauna filter check.
   const fontana = "https://fontana.is/hours-and-prices";
-  assert.deepEqual(hits, [fontana, fontana, laugarvatnPoolUrl, laugarvatnPoolUrl, laugarvatnPdfUrl]);
+  assert.deepEqual(hits, [fontana, fontana, laugarvatnPoolUrl, laugarvatnPdfUrl]);
   assert.ok(reports.some(line => line.includes("filters") && line.includes(fontana)));
   assert.ok(reports.some(line => !line.includes("filters") && line.includes(fontana)));
   assert.ok(reports.some(line => /PDF changed/u.test(line)));

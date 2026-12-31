@@ -10465,6 +10465,260 @@
       }
      ],
      "reservationOnly":false
+    },
+    {
+     "id":"fi-paanu-relax-spa",
+     "name":"Paanu Relax Spa",
+     "website":"https://harmankylpyla.fi/paanu/",
+     "environment":"indoor",
+     "address":"Vaasantie 22, 62375 Ylihärmä",
+     "location":[
+      63.1418467885507,
+      22.8258039846537
+     ],
+     "hours":[
+      {
+       "kind":"swim",
+       "label":"Paanu Relax Spa – kahden tunnin vuoro",
+       "week":[
+        [
+         {
+          "start":660,
+          "end":1080
+         },
+         {
+          "start":1080,
+          "end":1260,
+          "restricted":true,
+          "note":"Vain aikuisille"
+         }
+        ],
+        [
+         {
+          "start":600,
+          "end":1080
+         },
+         {
+          "start":1080,
+          "end":1260,
+          "restricted":true,
+          "note":"Vain aikuisille"
+         }
+        ],
+        [
+         {
+          "start":600,
+          "end":1080
+         },
+         {
+          "start":1080,
+          "end":1260,
+          "restricted":true,
+          "note":"Vain aikuisille"
+         }
+        ],
+        [
+         {
+          "start":600,
+          "end":1080
+         },
+         {
+          "start":1080,
+          "end":1260,
+          "restricted":true,
+          "note":"Vain aikuisille"
+         }
+        ],
+        [
+         {
+          "start":600,
+          "end":960
+         },
+         {
+          "start":960,
+          "end":1320,
+          "restricted":true,
+          "note":"Vain aikuisille"
+         }
+        ],
+        [
+         {
+          "start":600,
+          "end":1320,
+          "restricted":true,
+          "note":"Vain aikuisille"
+         }
+        ],
+        [
+         {
+          "start":600,
+          "end":1200
+         }
+        ]
+       ],
+       "validFrom":"2026-12-30",
+       "validTo":"2027-01-31",
+       "notes":[
+        "Paanu on Härmän kylpylän erillinen osasto, oma pääsylippu. Enintään 25 henkilöä kerrallaan, kahden tunnin vuoro; ennakkovaraus suositeltu. K18 ma–to klo 18 alkaen, pe klo 16 alkaen ja la koko päivän.",
+        "16.1.2027 Paanu avoinna klo 17.30 saakka. Klo 18 alkaen erillinen K18-tapahtuma omalla kylpylä+Paanu-lipulla, päättymisaikaa ei ole julkaistu."
+       ],
+       "source":{
+        "url":"https://harmankylpyla.fi/paanu/",
+        "checkedAt":"2026-12-31T11:53:28.680Z"
+       }
+      },
+      {
+       "kind":"entry",
+       "label":"Viimeistä sisäänpääsyä ei ole vahvistettu",
+       "week":[
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "validFrom":"2026-12-30",
+       "validTo":"2027-01-31",
+       "notes":[],
+       "source":{
+        "url":"https://harmankylpyla.fi/paanu/",
+        "checkedAt":"2026-12-31T11:53:28.680Z"
+       }
+      }
+     ],
+     "exceptions":[
+      {
+       "from":"2027-01-16",
+       "to":"2027-01-16",
+       "kind":"swim",
+       "intervals":[
+        {
+         "start":600,
+         "end":1050,
+         "restricted":true,
+         "note":"Vain aikuisille"
+        }
+       ]
+      },
+      {
+       "from":"2026-12-31",
+       "to":"2026-12-31",
+       "unconfirmed":true
+      },
+      {
+       "from":"2027-01-01",
+       "to":"2027-01-01",
+       "unconfirmed":true
+      },
+      {
+       "from":"2027-01-06",
+       "to":"2027-01-06",
+       "unconfirmed":true
+      }
+     ],
+     "holidays":[],
+     "notices":[],
+     "pools":[],
+     "amenities":{
+      "sauna":{
+       "available":true,
+       "source":{
+        "url":"https://harmankylpyla.fi/paanu/",
+        "checkedAt":"2026-12-31T11:53:28.680Z"
+       }
+      },
+      "hotTub":{
+       "available":true,
+       "source":{
+        "url":"https://harmankylpyla.fi/paanu/",
+        "checkedAt":"2026-12-31T11:53:28.680Z"
+       }
+      },
+      "gym":{
+       "available":null
+      },
+      "classes":{
+       "available":null
+      },
+      "babysim":{
+       "available":null
+      },
+      "divingTower":{
+       "available":null
+      },
+      "cafe":{
+       "available":true,
+       "source":{
+        "url":"https://harmankylpyla.fi/paanu/",
+        "checkedAt":"2026-12-31T11:53:28.680Z"
+       },
+       "note":"Paanun baari."
+      },
+      "accessible":{
+       "available":false,
+       "source":{
+        "url":"https://harmankylpyla.fi/paanu/",
+        "checkedAt":"2026-12-31T11:53:28.680Z"
+       },
+       "note":"Paanu ei ole esteetön. Avustajan kanssa sisäänpääsy; 1. taso helppokulkuinen, 2. tasolle ja altaisiin portaat."
+      },
+      "relaxArea":{
+       "available":true,
+       "source":{
+        "url":"https://harmankylpyla.fi/paanu/",
+        "checkedAt":"2026-12-31T11:53:28.680Z"
+       }
+      }
+     },
+     "schedules":[],
+     "booking":[],
+     "sources":{
+      "hours":{
+       "url":"https://harmankylpyla.fi/paanu/",
+       "checkedAt":"2026-12-31T11:53:28.680Z"
+      },
+      "facts":{
+       "url":"https://harmankylpyla.fi/paanu/",
+       "checkedAt":"2026-12-31T11:53:28.680Z"
+      },
+      "visit":{
+       "url":"https://harmankylpyla.fi/paanu/",
+       "checkedAt":"2026-12-31T11:53:28.680Z"
+      }
+     },
+     "visit":{
+      "notes":[
+       "Paanu sijaitsee Härmän kylpylässä, oma lippu tarvitaan. Enintään 25 henkilöä kerrallaan, ennakkovaraus suositeltu. Uima-asu yhteisissä saunatiloissa.",
+       "Paanu ei ole esteetön: toinen taso ja altaat portaiden takana."
+      ],
+      "links":[
+       {
+        "title":"Paanu Relax Spa – aukiolo, hinnasto ja varauskalenteri",
+        "url":"https://harmankylpyla.fi/paanu/"
+       },
+       {
+        "title":"Saapuminen Paanuun",
+        "url":"https://harmankylpyla.fi/saapuminen-paanuun/"
+       }
+      ]
+     },
+     "admission":[
+      {
+       "title":"Paanu Relax Spa",
+       "prices":[
+        "Aikuinen 29 €",
+        "Lapsi 0–12 v 20 €",
+        "Majoittuja aikuinen 15 € / lapsi 8 €"
+       ],
+       "terms":[
+        "Paanuun 2 h ja rajaton käyttöoikeus peruskylpylään. Kapasiteetti 25, ennakkovaraus suositeltu. K18 ma–to klo 18 alkaen, pe klo 16 alkaen, la koko päivä. Yksityisvuorot erikseen."
+       ],
+       "url":"https://harmankylpyla.fi/paanu/",
+       "checkedAt":"2026-12-31T11:53:28.680Z"
+      }
+     ]
     }
    ],
    "aliases":[

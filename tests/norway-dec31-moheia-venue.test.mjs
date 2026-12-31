@@ -13,7 +13,7 @@ const id="no-moheia-bad",date=new Date("2026-12-31T13:00:00Z");
 const get=()=>structuredClone(seed.facilities.find(f=>f.id===id));
 test("Moheia is a public venue in a previously empty municipality, with exact national address point and no presumed mandatory booking",()=>{
   validateMarketCatalogue("no",seed,true);
-  const old=structuredClone(seed);old.facilities=old.facilities.filter(f=>f.id!==id&&!["no-libadet","no-elvetangenbadet","no-bjorkebadet","no-vossabadet","no-smola-svommehall","no-eid-melhus-svommehall","no-lundamo-svommehall","no-roros-hotell-badeanlegg","no-snasa-svommebasseng"].includes(f.id));
+  const old=structuredClone(seed);old.facilities=old.facilities.filter(f=>f.id!==id&&!["no-libadet","no-elvetangenbadet","no-bjorkebadet","no-vossabadet","no-smola-svommehall","no-eid-melhus-svommehall","no-lundamo-svommehall","no-roros-hotell-badeanlegg","no-snasa-svommebasseng","no-oppdal-kulturhus-badeanlegg","no-borkenes-svommehall","no-lillesand-svommehall","no-bomlo-symjehall","no-lundbadet","no-melkarn-svommehall"].includes(f.id));
   assert.equal(marketInventoryDigest(old),"990b242bbbe7adcee6ad0e7574b28a7f75f438415686d99e58a737567c6044a4");
   assertNorwegianReplay(old);
   const previous=structuredClone(old.facilities);

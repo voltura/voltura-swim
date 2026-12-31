@@ -70,6 +70,7 @@ import { fetchFinnishPage } from "./fi-browser-source.mjs";
 import { refreshNordicFilters } from "./nordic-filters.mjs";
 import { finnishAdmissionRecoveryGroups, FI_ADMISSION_RECOVERY_MS, boundedApparaRecoveryFetch } from "./fi-admission-recovery.mjs";
 import { fetchedAdmissionChanges } from "./nordic-fetched-admission.mjs";
+import { paanuAdditionalRoute, applyPaanuProgramme } from "./fi-paanu-section.mjs";
 import { nordicRoute, planNordicSections } from "./nordic-routes.mjs";
 
 async function sourceHtml(url) {
@@ -663,6 +664,29 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           applyIcelandTariff(section, verified);
           candidate.facilities[index] = structuredClone(facility);
           candidate.generatedAt = checkedAt;
+        }
+      }
+    }
+    // Paanu is a separately ticketed section of Härmän Kylpylä. Its
+    // refresh is independent of the primary spa's timetable and failure.
+    const paanu = snapshot.market==="fi" && paanuAdditionalRoute(facility,now);
+    if(paanu) {
+      if(plan) {
+        plan(paanu.id,"hours","paanu",paanu.url,undefined,paanu.through);
+        plan(paanu.id,"admission","paanu",paanu.url,undefined,paanu.through);
+      } else {
+        if(!canStartSource()) {onBudgetReached(facility.id);break;}
+        const verified=await tryNordicSource(paanu.section.name+" · hours · "+paanu.url,async()=>{
+          const html=await priorPage(paanu.url)??await fetchNordicSource(paanu.url,{fetchImpl});
+          const next=structuredClone(facility);
+          applyPaanuProgramme(next,html,checkedAt);
+          validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[next]});
+          return next.sections[1];
+        },finnishFailures,report);
+        if(verified) {
+          facility.sections[1]=verified;
+          candidate.facilities[index]=structuredClone(facility);
+          candidate.generatedAt=checkedAt;
         }
       }
     }

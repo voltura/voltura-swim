@@ -1692,6 +1692,19 @@ export const finnishVisitorReviews = [
           terms: ["Uimahalli sisältyy majoitukseen vain erikseen sovittaessa."],
         } },
     ] },
+  { section: "fi-pohjanrannan-kylpyla", name: "Pohjanrannan kylpylä",
+    code: "241", environment: "indoor", address: "Pohjantie 23, 94400 Keminmaa",
+    website: "https://pohjanranta.fi/palvelut/kylpyla/",
+    entries: [
+      { url: "https://pohjanranta.fi/palvelut/kylpyla/allasosasto/",
+        checkedAt: "2026-12-31T11:49:50.501Z",
+        digest: "ab714fb426f4d44408660f5949399b552601724cb8619fbc010cca9b8f9ab455",
+        classGuidance: "Virtuaalivesijumppaa voi seurata omatoimisesti altaiden aukioloaikoina.",
+        amenities: { classes: true },
+        // Operator's Monitoimiallas is the unique existing 13 m Uima-allas.
+        // Other basin temperatures have independent LIPAS evidence.
+        pools: [{ name: "Uima-allas", kind: "leisure", length: 13, temperature: [27, 27] }] },
+    ] },
   { section: "fi-porin-keskustan-uimahalli", name: "Porin keskustan uimahalli",
     code: "609", environment: "indoor", address: "Presidentinpuistokatu 6, 28130 Pori",
     website: "https://www.pori.fi/vapaa-aika/liikunta/liikuntapaikat/uimahallit-ja-rannat/keskustan-uimahalli/",

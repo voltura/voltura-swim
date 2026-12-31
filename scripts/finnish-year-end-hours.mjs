@@ -287,7 +287,10 @@ function zimmari() {
 function molskis() {
   return {
     week: ["14-21", "7-21", "12-21", "7-9+12-21", "12-21", "12-18", "12-18"],
-    changes: { 30: "10-21", 31: "7-18", 1: "", 5: "7-18", 6: "" },
+    changes: { 30: "10-21", 31: "7-18", 1: "", 5: "7-18", 6: "",
+      "2027-03-01":"14-21","2027-03-02":"7-21","2027-03-03":"10-21","2027-03-04":"7-21",
+      "2027-03-05":"10-21","2027-03-06":"12-18","2027-03-07":"12-18",
+      "2027-03-26":null,"2027-03-27":null,"2027-03-28":null,"2027-03-29":null,"2027-04-30":null },
     facilityOnly: true, unknownAdmission: true, waterOffset: -30,
     notes: ["Lipunmyynti päättyy tuntia ja peseytymistilat sulkeutuvat 15 minuuttia ennen hallin sulkemista."],
   };
@@ -908,7 +911,8 @@ export const finnishYearEndEditions = [
     extraUrl: "https://kurikka.fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/liikuntapaikat-kaikenikaisille/uimapaikat/uimahallit/kurikan-uimahalli-molskis/",
     extraProof: "a596841b9b8299558d0f82a758a8d2c80d23efb6c29019ec231ce5f7bde448ee",
     previous: "c9519ed475d696a1c91313f2eeacf4d743952ab6fd69479504ddd68fd233bc48",
-    schedule: molskis },
+    previousEdition:"6b0ecf32f9db0e676aad3cfb67f40e2d59ead582b23dacae087a1abdce1b62a3",
+    through:"2027-04-30", schedule: molskis },
   { id: "fi-oriveden-uimahalli", code: "562", name: "Oriveden uimahalli",
     url: "https://orivesi.fi/asukkaalle/liikunta/uimahalli/",
     proof: "5a01151ed0d286804533e4c04c6aa9318408c397bbbfb75993a8697cbf922bfc",

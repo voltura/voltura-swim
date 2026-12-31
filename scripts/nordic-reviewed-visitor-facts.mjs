@@ -64,6 +64,16 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
     section.sources.visit = source;
     changed = true;
   }
+  // Keep a separately attributed detail beside the original guidance. The
+  // link must already be present and the existing guidance's precise source
+  // must match; the supplemental article cannot retime unrelated notes.
+  const supplemental = review.supplementalVisit;
+  if (supplemental?.note && supplemental.proof && source.url === review.url &&
+      isDeepStrictEqual(supplemental.prior, visit) && Array.isArray(links) &&
+      links.some(link => link.url === source.url) && !notes.includes(supplemental.note)) {
+    section.visit.notes = [...notes, supplemental.note];
+    changed = true;
+  }
   // A previously positive filter may have been too broad. Withdraw only
   // the exact legacy claim, and never turn missing public evidence into false.
   for (const [key, prior] of Object.entries(review.withdraw ?? {})) {

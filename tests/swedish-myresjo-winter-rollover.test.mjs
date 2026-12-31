@@ -23,3 +23,19 @@ test("Myresjö's dated winter edition resolves named January closures without ch
  assert.deepEqual(hoursFor(january,january.hours[0],"2027-01-05"),[]);
  assert.throws(()=>parse(fixture.replace("<time datetime=","<time data-legacy="),today),/Missing Myresjö Christmas edition/);
 });
+
+test("Myresjö distinguishes explicitly shared regular lanes from holiday access, lap, and restricted programmes", () => {
+  const scoped = fixture.replace("Måndag: 11–14","Måndag: Motionssim 6.15–8")
+    .replace("Tisdag: 11–14","Tisdag: Allmänbad 14–18*, motionssim 19–20.30")
+    .replace("Söndag: 11–14","Söndag: Babybad 8.30–9.30, endast remiss/intyg 9.30–11, allmänbad 11–15*")
+    .replace("</ul><h4>Särskilda","</ul><p>* Halva bassängen öppen för motionssim och halva för plask och lek.</p><h4>Särskilda")
+    .replace("7 januari: 10–18","7 januari: Allmänbad 10–18");
+  const section = parse(scoped, today), hours = section.hours[0];
+  assert.deepEqual(hours.week[1], [{ start:840,end:1080,note:"Allmänbad – halva bassängen för motionssim, halva för plask och lek" },
+    { start:1140,end:1230,note:"Motionssim" }]);
+  assert.equal(hours.week[6][0].restricted,true);
+  assert.equal(hours.week[6][1].restricted,true);
+  assert.deepEqual(hoursFor(section,hours,"2027-01-07"),[{ start:600,end:1080,note:"Allmänbad" }]);
+  const missingWitness=parse(scoped.replace("Halva bassängen öppen för motionssim och halva för plask och lek.","Delad bassäng."),today);
+  assert.equal(missingWitness.hours[0].week[1][0].note,"Allmänbad");
+});

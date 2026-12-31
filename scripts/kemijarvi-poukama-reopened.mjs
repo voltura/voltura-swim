@@ -8,17 +8,18 @@ const name="Kemijärven uimahalli Poukama";
 const website="https://api.lipas.fi/v1/sports-places/505874";
 const url="https://kemijarvi.fi/vapaa-aika-ja-matkailu/kemijarven-liikuntapalvelut/kylpyla-uimahalli-poukama/";
 const extraUrl="https://kemijarvi.fi/2026/kylpyla-uimahalli-poukama-avaa-jalleen-ovensa/";
-const from="2026-12-31",through="2027-01-31";
+const from="2026-12-31",through="2027-06-27";
 const waterDay=(start,end)=>[{start,end}];
 const week=[waterDay(600,1050),waterDay(420,1170),waterDay(420,1170),waterDay(420,1170),
   waterDay(600,1050),waterDay(600,1050),waterDay(600,1050)];
-function programme(source) {
+function programme(source,legacy=false) {
+  const end=legacy?"2027-01-31":through;
   const hours=[
-    {kind:"swim",label:"Yleisöuinti",facilityOnly:true,week,validFrom:from,validTo:through,source,notes:[
+    {kind:"swim",label:"Yleisöuinti",facilityOnly:true,week,validFrom:from,validTo:end,source,notes:[
       "Uimahalli avattiin remontin jälkeen 21.12.2026. Allasosastot suljetaan puoli tuntia ennen hallin sulkemista.",
       "Altaiden varatut vuorot ja erityisryhmien aikataulut löytyvät varauskalenterista. Päiväkohtaisia poikkeustunteja 31.12. ja 6.1. ei ole vahvistettu."
     ]},
-    {kind:"entry",label:"Sisäänpääsy",week:Array(7).fill(null),validFrom:from,validTo:through,source,notes:[
+    {kind:"entry",label:"Sisäänpääsy",week:Array(7).fill(null),validFrom:from,validTo:end,source,notes:[
       "Yleistä viimeistä sisäänpääsyaikaa ei ole ilmoitettu."
     ]}
   ];
@@ -27,6 +28,15 @@ function programme(source) {
     {from:"2027-01-01",to:"2027-01-01",kind,intervals:[]},
     {from:"2027-01-06",to:"2027-01-06",kind,unconfirmed:true},
   ]);
+  if(!legacy) {
+    const dates=[["2027-03-26","2027-03-28",waterDay(660,1050)],["2027-03-29","2027-03-29",[]],
+      ["2027-04-30","2027-04-30",null],["2027-05-01","2027-05-01",[]],["2027-05-06","2027-05-06",[]],
+      ["2027-05-16","2027-05-16",null],["2027-06-24","2027-06-24",null],["2027-06-25","2027-06-27",[]]];
+    for (const [first,last,intervals] of dates)for(const kind of ["swim","entry"]) {
+      const row={from:first,to:last,kind};
+      exceptions.push(intervals===null||kind==="entry"&&intervals.length?{...row,unconfirmed:true}:{...row,intervals});
+    }
+  }
   return {hours,exceptions,hoursSupplement:{url:extraUrl,checkedAt:source.checkedAt}};
 }
 function verify(html,sourceUrl,digest,title) {
@@ -58,8 +68,7 @@ export const poukamaReopened={
     if(s.closure||s.holidays.length||s.sources.specialHours)return false;
     if(source?.url===website&&source.checkedAt===""&&!s.hours.length&&!s.exceptions.length&&!s.sources.hoursSupplement)return true;
     if(source?.url!==url||!(Date.parse(source.checkedAt)<=+new Date(now)))return false;
-    const old=programme(source);
-    return same(s.hours,old.hours)&&same(s.exceptions,old.exceptions)&&same(s.sources.hoursSupplement,old.hoursSupplement);
+    return [programme(source),programme(source,true)].some(old=>same(s.hours,old.hours)&&same(s.exceptions,old.exceptions)&&same(s.sources.hoursSupplement,old.hoursSupplement));
   },
   visitor(s,source) {
     const old="Tarkista aukiolo ja yleisövuorot kunnalta tai ylläpitäjältä.";

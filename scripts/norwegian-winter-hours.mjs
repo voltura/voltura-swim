@@ -1,3 +1,6 @@
+import { createHash } from "node:crypto";
+import { fetchNordicSource } from "./nordic-source-resilience.mjs";
+import { readSourceResponse } from "./source-response.mjs";
 import { isDeepStrictEqual as same } from "node:util";
 import { load } from "cheerio";
 import { parseInterval } from "./finnish-pool-hours-shared.mjs";
@@ -138,10 +141,47 @@ export function norwegianScheduleDocument(html, spec, today) {
   return winterDocument($.html());
 }
 
+function pinnedNorwegianPosters(html,spec) {
+  const $=load(html),main=$("main");
+  if(main.length!==1||main.find("[role=alert]").length)throw Error("Norwegian image timetable needs review");
+  const actual=main.find("img[src]").toArray().map(node=>{
+    if($(node).closest("[hidden],[inert],[aria-hidden=true i]").length||[node,...$(node).parents().toArray()].some(n=>/(?:display\s*:\s*none|visibility\s*:\s*hidden)/iu.test($(n).attr("style")??"")))throw Error("Norwegian image timetable hidden");
+    const address=new URL($(node).attr("src"),spec.url);
+    if(address.origin!==new URL(spec.url).origin)throw Error("Unexpected timetable origin");
+    return address.href;
+  });
+  if(!same(actual,spec.posters.map(x=>x[0])))throw Error("Norwegian timetable images changed");
+}
+async function norwegianPosterDigest(url,fetchImpl) {
+  const response=await fetchImpl(new URL(url),{redirect:"manual",headers:{"User-Agent":"VolturaSwim/1.0 (+https://swim.voltura.se)"},signal:AbortSignal.timeout(16000)});
+  if(response.status!==200||response.url!==url||response.headers.has("refresh")||
+      !/^image\/png(?:;|$)/iu.test(response.headers.get("content-type")??"")){
+    await response.body?.cancel();throw Error("Unverified Norwegian timetable image");
+  }
+  return createHash("sha256").update(await readSourceResponse(response,"bytes")).digest("hex");
+}
 export function winterNorwegianPool(spec, now) {
   const { id, code, name, url, website = url, proof, extraUrl, extraProof } = spec;
+  const parse=(html,source,key,extraHtml)=>{
+    const today=oslo.format(new Date(source.checkedAt));
+    const edition=spec.latest&&today>=spec.latest.from?spec.latest:spec;
+    if(key!==id||source.url!==url||today<from||today>(spec.through??through)||
+      ![edition===spec?proof:edition.proof,edition.alternate].includes(norwegianScheduleDocument(html,spec,today).digest)||
+      (extraUrl&&!spec.posters&&(!extraHtml||(spec.extraPlain?winterDocument(extraHtml):norwegianScheduleDocument(extraHtml,spec)).digest!==extraProof)))throw Error(id+" winter opening hours or published notices need review");
+    if(spec.posters){
+      pinnedNorwegianPosters(html,spec);
+      if(!same(extraHtml,spec.posters.map(x=>x[1])))throw Error("Norwegian timetable image bytes changed");
+    }
+    return spec.closure?{closure:{...spec.closure}}:programme(spec,source);
+  };
   return {
     id, through: spec.through ?? through, url: key => key === id ? url : undefined,
+    ...(spec.posters&&{async collectTimetable(source,fetchImpl){
+      const html=await fetchNordicSource(url,{fetchImpl});
+      pinnedNorwegianPosters(html,spec);
+      const hashes=await Promise.all(spec.posters.map(([address])=>norwegianPosterDigest(address,fetchImpl)));
+      return parse(html,source,id,hashes);
+    }}),
     ...(extraUrl && { extraUrl }), ...(spec.closure && { statusOnly: true }),
     matches(facility, section) {
       return facility.id === id && facility.name === name && facility.municipalityCode === code &&
@@ -153,16 +193,7 @@ export function winterNorwegianPool(spec, now) {
           section.booking?.length===1 && section.booking[0].url===spec.publicBooking :
           !section.reservationOnly && !section.nonPublicAccess) && owns(spec, section, now);
     },
-    parse(html, source, key, extraHtml) {
-      const today = oslo.format(new Date(source.checkedAt));
-      const edition = spec.latest && today >= spec.latest.from ? spec.latest : spec;
-      if (key !== id || source.url !== url || today < from || today > (spec.through ?? through) ||
-        ![edition === spec ? proof : edition.proof, edition.alternate].includes(norwegianScheduleDocument(html, spec, today).digest) ||
-        extraUrl && (!extraHtml || (spec.extraPlain ? winterDocument(extraHtml) : norwegianScheduleDocument(extraHtml, spec)).digest !== extraProof)) {
-        throw Error(id + " winter opening hours or published notices need review");
-      }
-      return spec.closure ? { closure: { ...spec.closure } } : programme(spec, source);
-    },
+    parse,
   };
 }
 
@@ -855,7 +886,77 @@ const snasaPool=()=>({
   changes:[period(from,sunday,null)],
   notes:["Publisert ordinært program; første pulje er for alle, siste pulje tirsdag, onsdag og fredag for alle som vil svømme eller trene. Badstua følger egne kjønnsdelte tider. Nyttårsperiodens særskilte tider og siste innslipp er ikke bekreftet."],
 });
+const oppdalWinter=()=>({
+  swim:week("16-19:45","7-11:15~Morgenbad+16-19:45","16-18:45+19-20:45|Voksenbad","15-15:45|Seniorbad/babybad+16-19:45","16-19:45","12-17:45","12-17:45"),
+  changes:[special(from,"12-17:45"),newYearBreak(),period(saturday,sunday,"12-17:45")],
+  notes:["Publiserte åpningstider inkluderer garderobe. Basseng og badstue avsluttes 15 minutter før stengetid. Siste billettinnslipp er ikke oppgitt."],
+});
+const borkenesPool=()=>({
+  swim:week("","16:30-20","","16:30-20","","",""),
+  changes:[closed(from,"2027-01-04")],
+  notes:["Offentlig svømming starter 5. januar 2027 etter juleferien. Det er ikke oppgitt separat tid for siste innslipp eller opp av vannet. Skolens øvrige ferier kan påvirke åpningstidene."],
+});
+const lillesandPool=()=>({
+  swim:week("","6:30-8|Morgenbad fra 16 år","17:45-19:15|Voksenbad fra 16 år+19:15-20:30|Damebad fra 16 år","6:30-8|Morgenbad fra 16 år+16-19~Fellesbad","17:15-19:15~Fellesbad+19:15-20:30|Herrebad fra 16 år","9:45-13:30~Fellesbad","9:45-13:30~Fellesbad"),
+  changes:[closed(from,"2027-01-04")],
+  notes:["Billetten gir adgang til basseng og badstue i én time. Egne tider for siste innslipp eller opp av vannet er ikke oppgitt. Søndagsåpent etter høstferien og søndagsstengt etter påske."],
+});
+const bomloHolidayPoster="https://www.bomlo.kommune.no/handlers/bv.ashx/i1cfc03f9-bbb7-41db-b91f-8a70b0344fe8/w1200/q6698/kb8b373db8044/opningstider-jul-og-nyttar-stor-skrift.png";
+const bomloRegularPoster="https://www.bomlo.kommune.no/handlers/bv.ashx/i9cab8849-de36-40de-98e5-d4d1d8c06478/w1200/q6501/k893538d0b87e/opningstider-bomlo-symjehallredigert-2.png";
+const bomloSaturday="9-12|Symjing i banar frå 16 år / småbarn 0–4 år med føresett+12-16:15~Familiebading";
+const bomloPool=()=>({
+  swim:week("","6:30-7:45~Morgonsymjing+17-20~Familiebading+20-20:45|Symjing i banar frå 16 år","12:15-13:45|Seniorsymjing+18-19:45|Symjing i banar frå 16 år","15-17|Symjing i banar frå 16 år+17-19:45~Familiebading","6:30-7:45~Morgonsymjing+17-19:45~Familiebading",bomloSaturday,"12-16:15~Familiebading"),
+  changes:[special(from,"12-16:15~Familiebading"),newYearBreak(),special(saturday,bomloSaturday),special(sunday,"12-16:15~Familiebading")],
+  notes:["Bassenget må forlatast 15 minutt før hallen stenger; ved overgang direkte mellom publikumsparti gjeld den publiserte programtida. Laurdag før 12: 25-metersbassenget for banesymjing frå 16 år, opplæringsbassenget for 0–4 år med føresette. Barn frå 5 år nyttar familiebading. Hinderløype i oddetalshelger, stupetårn i partalshelger. Aqua Gym har eigne tider, siste innslipp er ikkje oppgitt."],
+});
+const lundbadetPool=()=>({
+  swim:week("17-19~Alle+19-20|Voksne","","6-8~Morgenbading+17-19~Alle+19-20|Voksne","18-21|Voksne","17-20~Alle","13-16~Alle","16-19~Alle"),
+  entry:week("17-18:50","",null,"18-19:50","17-18:50",null,null),
+  changes:[period(from,sunday,null)],
+  notes:["Publiserte bassengtider; barn under 12 år må på fredag kl. 19–20 bade saman med vaksen i bassenget. Terapiavdelinga er open i svømmehallens opningstid. Nyttårsperiodens særskilte opningstider er ikkje bekrefta."],
+  entryNotes:["Ved bading siste time må du kome seinast 10 minutt før resepsjonen stenger: måndag, onsdag kveld og fredag kl. 18.50, torsdag kl. 19.50. Onsdag morgon og helg: siste innslipp er ikkje oppgitt."],
+});
+const melkarnPool=()=>({
+  swim:week("","17-19+19-21|Kun menn","17-19+19-21|Kun kvinner","","","11-15",""),
+  entry:week("","17-17:15+18-18:15+19-19:20|Kun menn","17-17:15+18-18:15+19-19:20|Kun kvinner","","","11-11:15+12-12:15+13-13:30",""),
+  changes:[period(from,sunday,null)],
+  notes:["Offentlig bad. Badetida er to timar inkludert av- og påkledning. Særskilde nyttårstider er ikkje bekrefta, og kommunen oppgir ikkje separat tid for å gå opp av vatnet."],
+  entryNotes:["Kommunen publiserer separate innslippsvindauge, av omsyn til den førebelse betalingsløysinga. På tysdag og onsdag er siste vindauge berre for respektive menn og kvinner. Sjekk billettvilkåra før besøk."],
+});
 export const norwegianFirstProgrammes = [
+  { id:"no-melkarn-svommehall",code:"5632",name:"Melkarn svømmehall",operator:"Båtsfjord kommune",
+    address:"Skolegata 62, 9990 Båtsfjord",location:[70.63202725469016,29.70615500744617],
+    website:"https://www.batsfjord.kommune.no/alle-tjenester/kultur-idrett-og-fritid/basseng",
+    url:"https://www.batsfjord.kommune.no/alle-tjenester/kultur-idrett-og-fritid/basseng/apningstider",
+    proof:"3cc9a80d0067067f5d1e6479d803dac31fcd068946b425e0f221fe20f90d53ce",
+    label:"Offentlig bad",schedule:melkarnPool },
+  { id:"no-lundbadet",code:"1112",name:"Lundbadet",operator:"Lund kommune",
+    address:"Nygårdsveien 6, 4460 Moi",location:[58.45025115495873,6.5515871800148195],
+    url:"https://www.lund.kommune.no/lundbadet-ny.608607.no.html",
+    proof:"e0e72ffd07bd80328754bb6aa94d3451ff7c1039e452d85c4d6bcf8258806c4a",waterHours:true,
+    label:"Publikumsbading",schedule:lundbadetPool },
+  { id:"no-bomlo-symjehall",code:"4613",name:"Bømlo symjehall",operator:"Bømlo kommune",
+    address:"Idrettsvegen 89, 5430 Bremnes",location:[59.792021084846176,5.187410421840864],
+    website:"https://www.bomlo.kommune.no/tenester/kultur-idrett-og-frivilligheit/symjehallar-og-basseng/bomlo-symjehall/",
+    url:"https://www.bomlo.kommune.no/tenester/kultur-idrett-og-frivilligheit/symjehallar-og-basseng/bomlo-symjehall/opningstider-i-symjehallen/",
+    proof:"84febdf26f681e7640af8ca5ed6730e68ca828bb7414d23284d0a5f91991465e",extraUrl:bomloHolidayPoster,
+    posters:[[bomloHolidayPoster,"d0c4d2951e1a01c48f1464059603f357e9c5df7f938bc48a882580ccc7b2af23"],[bomloRegularPoster,"8e025920b78f5052c1cbb7353f75b8909f9018b7acdc9f2c2e07a72af80cf03d"]],
+    waterHours:true,label:"Publikumssymjing",schedule:bomloPool },
+  { id:"no-lillesand-svommehall",code:"4215",name:"Lillesand svømmehall",operator:"Lillesand kommune",
+    address:"Prestholt 30, 4790 Lillesand",location:[58.26122157611291,8.364394528873373],
+    url:"https://www.lillesand.kommune.no/svommehall.html",
+    proof:"f2986815c2b8e32aef09b260fb2cca64b677a3ded89789297fb382fdb2a7781c",
+    label:"Publikumsbad",schedule:lillesandPool },
+  { id:"no-borkenes-svommehall",code:"5510",name:"Borkenes svømmehall",operator:"Kvæfjord kommune",
+    address:"Husbyveien 3, 9475 Borkenes",location:[68.77292977378801,16.178981739556992],
+    url:"https://www.kvafjord.kommune.no/tjenester/kultur-og-fritid/borkenes-svommehall",
+    proof:"05bcc9a04f11c6fa13cbd98bf3542b05b5fce99eaebce192a4dbce73c4957958",
+    label:"Offentlig svømming",schedule:borkenesPool },
+  { id:"no-oppdal-kulturhus-badeanlegg",code:"5021",name:"Oppdal kulturhus badeanlegg",operator:"Oppdal kommune",
+    address:"Inge Krokanns veg 2, 7340 Oppdal",location:[62.59510153225403,9.68757068761256],
+    website:"https://oppdalkulturhus.no/badeanlegget",url:"https://oppdalkulturhus.no/apningstider-i-badet",
+    proof:"467b53141b4cbdc50272205a73db3adb47fb415140614a6dc7122d2c57ecf72d",waterHours:true,
+    label:"Publikumsbad",schedule:oppdalWinter },
   { id:"no-snasa-svommebasseng",code:"5041",name:"Snåsa svømmebasseng",operator:"Snåsa kommune",
     address:"Ella Holm Bulls veg 4, 7760 Snåsa",location:[64.24747006035898,12.363970307569339],
     url:"https://www.snasa.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng/",

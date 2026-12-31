@@ -12,7 +12,7 @@ const get=id=>structuredClone(seed.facilities.find(f=>f.id===id));
 
 test("Nittedal's two public folkebad are distinct from Rotnesbadet, with precise public facility addresses",()=>{
   validateMarketCatalogue("no",seed,true);
-  const old=structuredClone(seed); old.facilities=old.facilities.filter(f=>!ids.includes(f.id)&&!["no-bjorkebadet","no-vossabadet","no-smola-svommehall","no-eid-melhus-svommehall","no-lundamo-svommehall","no-roros-hotell-badeanlegg","no-snasa-svommebasseng"].includes(f.id));
+  const old=structuredClone(seed); old.facilities=old.facilities.filter(f=>!ids.includes(f.id)&&!["no-bjorkebadet","no-vossabadet","no-smola-svommehall","no-eid-melhus-svommehall","no-lundamo-svommehall","no-roros-hotell-badeanlegg","no-snasa-svommebasseng","no-oppdal-kulturhus-badeanlegg","no-borkenes-svommehall","no-lillesand-svommehall","no-bomlo-symjehall","no-lundbadet","no-melkarn-svommehall"].includes(f.id));
   assert.equal(marketInventoryDigest(old),"f2446d587f7fc318129d2760154b1e35d36e731b1827a2098825515afae2cfea");
   assertNorwegianReplay(old);
   assert.deepEqual(seed.facilities.filter(f=>f.municipalityCode==="3232").map(f=>f.id),ids);

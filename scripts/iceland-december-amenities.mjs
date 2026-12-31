@@ -153,19 +153,6 @@ export const icelandDecemberPages = [
     priorUnknownSource: { cafe: "https://hraunborgircamping.is/sundlaug/" },
     proof: { cafe: "Huggulegur veitingastaður með áherslu á hinar sívinsælu heimabökuðu pizzur og einfalda smárétti." },
   }],
-  ["is-sundlaugin-laugaskardi", {
-    url: "https://www.hveragerdi.is/is/mannlif/hvad-er-i-hvergerdi/sundlaugin-laugaskardi",
-    title: "Sundlaugin Laugaskarði | Hveragerði",
-    priorUnknownSource: { sauna: "https://laugaskard.is/" },
-    proof: { sauna: "heitur pottur með vatnsnuddi og náttúrulegt gufubað." },
-  }],
-  ["is-sundlaugin-a-drangsnesi", {
-    website: "https://www.drangsnes.is/sundlaugin-a-drangsnesi",
-    url: "https://www.westfjords.is/en/experiences/things-to-do/swimming-pools/drangsnes-swimming-pool",
-    title: "Drangsnes Swimming pool | Visit Westfjords", heading: "Drangsnes Swimming pool",
-    priorUnknownSource: { sauna: "https://www.drangsnes.is/sundlaugin-a-drangsnesi" },
-    proof: { sauna: "a hot tub where you can switch on massages, one paddling pool and a steam room." },
-  }],
   ["is-sundlaug-patreksfjardar", {
     website: "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/brattahlid/",
     url: "https://www.westfjords.is/en/experiences/things-to-do/swimming-pools/patreksfjordur-swimming-pool",
@@ -178,13 +165,6 @@ export const icelandDecemberPages = [
     url: "https://www.northiceland.is/en/experiences/bathing-wellness/swimming-pools/saudarkrokur-swimming-pool",
     title: "Sauðárkrókur Swimming Pool | Visit North Iceland", heading: "Sauðárkrókur Swimming Pool",
     proof: { sauna: "The pool is a 25m outdoor pool with sauna and sunbeds." },
-  }],
-  ["is-sundlaugin-hellu", {
-    website: "https://www.ry.is/is/mannlif/sundlaugar-og-ithrottahus/sundlaugar",
-    url: "https://www.south.is/en/experiences/bathing-wellness/swimming-pools/hella-swimming-pool",
-    title: "Hella Swimming pool | Visit South Iceland", heading: "Hella Swimming pool",
-    priorUnknownSource: { sauna: "https://ry.is/is/mannlif/sundlaugar-og-ithrottahus/sundlaugar/sundlaugin-hellu-1" },
-    proof: { sauna: "Steambath and tanning area is available." },
   }],
   ["is-vatnaverold-reykjanesbae", {
     website: "https://www.reykjanesbaer.is/mannlif/sundlaugar/vatnaverold",
@@ -200,91 +180,6 @@ export const icelandDecemberPages = [
     priorUnknownSource: { sauna: "https://www.grindavik.is/sundlaug" },
     proof: { sauna: "Two hot tubs, one with jet massageCold potSaunaChildren's poolWaterslide" },
   }],
-  ["is-stefanslaug", {
-    url: "https://www.fjardabyggd.is/ibuar/ithrottir-og-tomstundir/sundlaugar",
-    title: "Sundlaugar | Fjarðabyggð",
-    proof: { sauna: "Stefánslaug Neskaupstað á Norðfirði Útilaug, pottar, gufubað og frábær sólbaðsaðstaða" },
-  }],
-  ["is-sundlaug-eskifjardar", {
-    url: "https://www.fjardabyggd.is/ibuar/ithrottir-og-tomstundir/sundlaugar",
-    title: "Sundlaugar | Fjarðabyggð",
-    proof: { sauna: "Sundlaug Eskifjarðar Góð útilaug með heitum pottum og gufubaði." },
-  }],
-  ["is-sundlaugin-hrafnagili", {
-    // The municipal swimming page links directly to the municipality's
-    // ticket system. The named sports centre card describes the same pool.
-    website: "https://www.esveit.is/eyjafjardarsveit/thjonusta/ferdathjonusta/sundlaug-eyjafjardarsveitar",
-    url: "https://esveitarkort.is/",
-    title: "Forsíða - Eyjafjarðarsveit",
-    priorUnknownSource: { sauna: "https://www.esveit.is/eyjafjardarsveit/thjonusta/ferdathjonusta/sundlaug-eyjafjardarsveitar" },
-    proof: { sauna: "Íþróttamiðstöð Eyjafjarðarsveitar Sjá nánari lýsingu Sundlaug var vígð 2007 og er hún 10 x 25 metrar, við hana er stór vaðlaug, heitur pottur, gufa og vatnsrennibraut." },
-  }],
-  ["is-sundlaugin-laugarvatni", {
-    url: "https://www.blaskogabyggd.is/is/thjonusta/ithrottir-og-utivist/ithrottamidstodvar-og-sundlaugar-1",
-    title: "Íþróttamiðstöðvar og sundlaugar | Bláskógabyggð", heading: "Íþróttamiðstöðvar og sundlaugar",
-    proof: { sauna: "Í íþróttamiðstöðinni á Laugarvatni má finna útisundlaug, heita potta, gufubað" },
-  }],
-  ["is-sundlaug-egilsstada", {
-    url: "https://www.mulathing.is/is/thjonusta/ithrottir-og-fristundir/ithrottamidstod",
-    title: "Sundlaug og íþróttahús | Múlaþing", heading: "Íþróttamiðstöðvar og sundlaugar",
-    proof: { sauna: "Útisundlaug (25 m) er við Íþróttamiðstöðina á Egilsstöðum, með tveimur heitum pottum, barnalaug, köldu keri, vaðlaug, gufubaði og rennibraut." },
-  }],
-  ["is-dalslaug", {
-    url: "https://reykjavik.is/dalslaug",
-    title: "Dalslaug | Reykjavik", heading: "Dalslaug",
-    proof: { sauna: "Þar er útilaug, innilaug, heitir pottar, kaldur pottur, eimbað og vatnsrennibrautir" },
-  }],
-  ["is-sundlaug-hafnar-i-hornafirdi", {
-    url: "https://www.hornafjordur.is/thjonusta/ithrottir-og-fristundir/ithrottamannvirki/sundlaug-hafnar",
-    title: "Sundlaug Hafnar | Hornafjörður", heading: "Sundlaug Hafnar",
-    proof: { sauna: "tvo heita potta (annar þeirra er nuddpottur), gufubað og þrjár mismunandi rennibrautir." },
-  }],
-  ["is-sundlaugin-a-hvammstanga", {
-    url: "https://www.hunathing.is/is/thjonusta/ithrottir-tomstundir/ithrottahus-raektin",
-    title: "Íþróttamiðstöð og sundlaug | Húnaþing vestra", heading: "Íþróttamiðstöð",
-    proof: { sauna: "Kaldur potturGufubaðÞvottavél og þurrkari til afnota" },
-  }],
-  ["is-asvallalaug", {
-    url: "https://hafnarfjordur.is/sundlaug/asvallalaug/",
-    title: "Ásvallalaug | Hafnarfjörður", heading: "Ásvallalaug",
-    proof: { sauna: "Innanhúss er einnig vinsæl vatnsrennibraut, þrír heitir pottar og gufubað." },
-  }],
-  ["is-asgardslaug", {
-    url: "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/asgardslaug",
-    title: "Ásgarðslaug - Garðabær", heading: "Ás\u00adgarðs\u00adlaug",
-    proof: { sauna: "Gufubað (47°C)." },
-  }],
-  ["is-sundlaug-thorlakshafnar", {
-    url: "https://www.olfus.is/is/mannlif/gestir-og-gangandi/sundlaug-thorlakshafnar",
-    title: "Íþróttamannvirki og útivist | Sveitarfélagið Ölfus", heading: "Íþróttamannvirki og útivist",
-    priorUnknownSource: { sauna: "https://www.olfus.is/is/thjonustan/tomstundastarf/sundlaug-thorlakshafnar" },
-    proof: { sauna: "Við laugina er vatnsgufa, tveir rúmgóðir búningsklefar og tveir útiklefar." },
-  }],
-  ["is-sundlaugin-thingeyri", {
-    url: "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar/thingeyrarlaug",
-    title: "Sundlaugin á Þingeyri | Ísafjarðarbær", heading: "Sundlaugin á Þingeyri",
-    priorUnknownSource: { sauna: "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar" },
-    proof: { sauna: "Í sama húsi er íþróttasalur, gufubað og líkamsrækt." },
-  }],
-  ["is-sundlaug-sandgerdis", {
-    url: "https://www.sudurnesjabaer.is/is/thjonusta/fristundir/ithrottamidstodin-sandgerdi",
-    title: "Íþróttamiðstöðvar | Suðurnesjabær", heading: "Íþróttamiðstöðvar",
-    priorUnknownSource: { sauna: "https://www.ig.is/sandgerdi/sundlaug" },
-    proof: { sauna: "Sundlaugin í Sandgerði býður upp á 25 m keppnislaug, vaðlaug og tvær vatnsrennibrautir. Þar eru einnig tveir heitir pottar, gufubað og kaldur pottur." },
-  }],
-  ["is-sundlaugin-gardi", {
-    website: "https://laug.is/laug/sundlaugin-gardi",
-    url: "https://www.sudurnesjabaer.is/is/thjonusta/fristundir/ithrottamidstodin-sandgerdi",
-    title: "Íþróttamiðstöðvar | Suðurnesjabær", heading: "Íþróttamiðstöðvar",
-    priorUnknownSource: { sauna: "https://www.ig.is/sundlaug" },
-    proof: { sauna: "Íþróttamiðstöð Garðs býður upp á 25 x 8 metra útisundlaug, tvo heita potta og kaldan pott, vaðlaug, gufubað og rennibraut." },
-  }],
-  ["is-sundlaugin-borg", {
-    url: "https://www.gogg.is/is/thjonusta/ithrottir-og-utivist/sundlaug",
-    title: "Íþróttamiðstöð og sundlaug | Grímsnes- og Grafningshreppur", heading: "Íþróttamiðstöð og sundlaug",
-    priorUnknownSource: { sauna: "https://gogg.is/is/thjonusta/ithrottir-og-utivist/sundlaug" },
-    proof: { sauna: "Í Íþróttamiðstöðinni Borg má finna sundlaug, heita potta, gufubað, líkamsræktaraðstöðu og íþróttasal" },
-  }],
   ["is-highland-baths", {
     website: "https://highlandbase.is/highland-baths",
     url: "https://highlandbase.is/restaurant",
@@ -292,29 +187,12 @@ export const icelandDecemberPages = [
     priorUnknownSource: { cafe: "https://highlandbase.is/highland-baths" },
     proof: { cafe: "From coffee and waffles to bistro comfort food and buffet dining, we have something for every appetite." },
   }],
-  ["is-myvatn-nature-baths", {
-    url: "https://www.earthlagoon.is/is",
-    title: "Earth Lagoon Myvatn | Geothermal Baths Iceland",
-    proof: { sauna: "Slakaðu á í náttúrulegu gufubaði, umvafinn hrauni og grjóti" },
-  }],
   ["is-jadarsbakkalaug", {
     website: "https://www.akranes.is/thjonusta/fristund/sundlaugar",
     url: "https://www.west.is/is/thjonustur/sundlaugin-akranesi",
     title: "Jaðarsbakkalaug | Upplifðu Vesturland", heading: "Jaðarsbakkalaug",
     priorUnknownSource: { sauna: "https://akranes.is/thjonusta/fristund/sundlaugar" },
     proof: { sauna: "Jaðarsbakkalaug er 25 m útisundlaug með 5 heitum pottum, gufu og vatnsrennibraut." },
-  }],
-  ["is-geosea", {
-    url: "https://www.geosea.is/",
-    title: "Geosea Geothermal Sea Baths",
-    proof: { sauna: "gufuböðin bjóða upp á enn frekari slökun." },
-  }],
-  ["is-nautholsvik", {
-    website: "https://reykjavik.is/ylstrondin",
-    url: "https://visitreykjavik.is/service/nautholsvik-geothermal-beach",
-    title: "Nauthólsvík Geothermal Beach | Visit Reykjavík", heading: "Nauthólsvík Geothermal Beach",
-    priorUnknownSource: { sauna: "https://reykjavik.is/ylstrondin" },
-    proof: { sauna: "The beach is equipped with changing facilities and showers, steam baths and hot tubs." },
   }],
   ["is-reykjavik-edition-spa", {
     website: "https://www.marriott.com/en-gb/hotels/hotel-information/fitness-spa-services/rekeb-the-reykjavik-edition/",
@@ -383,11 +261,6 @@ export const icelandDecemberPages = [
     url: "https://www.reykjanesbaer.is/mannlif/sundlaugar/stapalaug",
     title: "Stapalaug | Sundlaug í Innri-Njarðvík - Reykjanesbær", heading: "Stapalaug",
     proof: { sauna: "GufubaðInfrarauður klefi" },
-  }],
-  ["is-sundlaug-kopavogs", {
-    url: "https://www.kopavogur.is/lif-i-baenum/hreyfing-og-utivist/sundlaugar/kopavogslaug",
-    title: "Kópavogslaug - Kópavogsbær", heading: "Kópa\u00advogs\u00adlaug",
-    proof: { sauna: "Gufubað.Eimbað er í boði." },
   }],
   ["is-sundlaug-olafsvikur", {
     url: "https://www.snb.is/is/thjonusta/ithrottir-og-tomstundir/sundlaugar/sundlaug-snaefellsbaejar",
