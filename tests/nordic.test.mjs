@@ -742,7 +742,16 @@ test("Norwegian wiring registry covers reviewed venues with scoped browser fallb
   for (const entry of norwegianPools) {
     assert.ok(ids.has(entry.id), entry.id);
     assert.equal(typeof entry.url, "function");
-    assert.equal(typeof entry.parse, "function");
+    if (entry.id === "no-grottebadet") {
+      // The exact dated poster must be fetched and verified as binary;
+      // the normal HTML-only parse route must not be used.
+      assert.equal(typeof entry.collectTimetable, "function");
+      assert.equal(entry.parse, undefined);
+      assert.equal(entry.extraUrl, "https://grottebadet.no/wp-content/uploads/2026/11/Apningstider-Jul-2026_1080x1350.png");
+    } else {
+      assert.equal(typeof entry.parse, "function");
+      assert.equal(entry.collectTimetable, undefined);
+    }
     assert.match(entry.url(entry.id), /^https:\/\//u);
     assert.equal(entry.url("no-not-a-pool"), undefined);
   }
@@ -1111,11 +1120,21 @@ test("Icelandic wiring registry covers the validated venues", async () => {
     assert.equal(typeof entry.parse, "function");
     assert.equal(typeof entry.slug, "string");
   }
-  // Garðabær fetches a holiday page, Grundarfjörður checks English, and Vök verifies water-out.
+  // Supplemental evidence is restricted to the exact reviewed venues. The three municipal holiday families share their bulletin.
   assert.deepEqual(
     icelandPools.filter(entry => entry.extraUrl).map(entry => entry.slug).sort(),
-    ["alftaneslaug", "asgardslaug", "bardslaug", "grettislaug", "grundarfjordur", "gvendarlaug", "hvammsvik", "lindin", "natura-spa", "nautholsvik", "reykjabod", "riverside-spa-selfoss", "skogarbod", "thorlakshofn", "urridaholtslaug", "vok-baths"],
+    ["alftaneslaug", "asgardslaug", "bardslaug", "eskifjordur", "faskrudsfjordur", "grettislaug", "grundarfjordur", "gvendarlaug", "husavik", "hvammsvik", "lindin", "natura-spa", "nautholsvik", "raufarhofn", "reykjabod", "riverside-spa-selfoss", "skogarbod", "stefanslaug-nordfjordur", "sundholl-selfoss", "sundlaug-stokkseyrar", "thorlakshofn", "urridaholtslaug", "vok-baths"],
   );
+  for (const slugs of [
+    ["eskifjordur", "faskrudsfjordur", "stefanslaug-nordfjordur"],
+    ["sundholl-selfoss", "sundlaug-stokkseyrar"],
+    ["husavik", "raufarhofn"],
+  ]) {
+    const family = slugs.map(slug => icelandPools.find(entry => entry.slug === slug));
+    assert.ok(family.every(entry => typeof entry.extra === "function" && typeof entry.destination === "function"));
+    assert.equal(new Set(family.map(entry => entry.extraUrl)).size, 1);
+    assert.equal(new Set(family.map(entry => entry.extra)).size, 1);
+  }
 });
 
 test("Icelandic wiring excludes the unwired slugs", () => {
