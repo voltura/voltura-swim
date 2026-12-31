@@ -149,7 +149,7 @@ function marstrand(context) {
   if (!canonical($, source.url.replace("/se/", "/sv/")) || !canonical(other, venue.factsUrl) ||
       !only(visible(other, "main h1"), "Kontrasternas Spa")) return;
   const link = $('a[href="/se/extras/38ada265-e593-4f1d-b8e3-364eeefac9ac"]');
-  if (link.length !== 1 || !shownBookVisitNode($, link) || !only(link.find("h2"), venue.requiredText) ||
+  if (link.length !== 1 || !shownBookVisitNode($, link, true) || !only(link.find("h2"), venue.requiredText) ||
       !lines($, link)[1]?.startsWith("Från ")) return;
   const board = rows(other, 'main p:contains("Öppettider:")');
   if (board.length !== 5 || board[0] !== "Öppettider:" || board[3] !== "Receptionen är bemannad från 08.00" ||

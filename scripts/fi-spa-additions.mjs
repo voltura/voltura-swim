@@ -556,7 +556,7 @@ function simpukkaPool() {
       if (previous.url !== url || [previous, ...section.hours.map(h => h.source)]
         .some(s => s?.checkedAt && !(Date.parse(s.checkedAt) <= +new Date(now)))) return false;
       const key = saunaTimetableKey(section);
-      return key === saunaTimetableKey(replacement) || !previous.checkedAt &&
+      return key === saunaTimetableKey(replacement) || key === "a93c90f861fab49f28a9c23c87dcbcd82feebabf28176ab6ab961c26bbaa5ac3" || !previous.checkedAt &&
         key === "3ec3effc9cd951b8740d7898f253d479cb3e13958cbd8850d5afd28e5e8084ef";
     },
     parse(html, source, key) {
@@ -567,8 +567,8 @@ function simpukkaPool() {
       const [session] = result.hours;
       session.validFrom = renewal;
       result.exceptions = result.exceptions.filter(rule => rule.to >= renewal);
-      session.facilityOnly = true;
-      session.notes = ["Saunavuoro kestää kaksi tuntia. Vastaanotto on auki klo 20 asti."];
+      delete session.facilityOnly;
+      session.notes = ["Saunavuoro ja avanto talvikaudella 7.3.2027 asti. Saunavuoro kestää kaksi tuntia. Vastaanotto on auki klo 20 asti."];
       result.hours.push({ kind: "entry", label: "Viimeistä sisäänpääsyä ei ole vahvistettu",
         validFrom: session.validFrom, validTo: session.validTo, week: Array(7).fill(null), notes: [], source });
       return result;

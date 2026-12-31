@@ -1,0 +1,31 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import seed from "../public/pilots/is/catalog.v1.json" with {type:"json"};
+import { nordicReviewedArticles, applyNordicReviewedArticle } from "../scripts/nordic-reviewed-articles.mjs";
+import { fetchNordicSource } from "../scripts/nordic-source-resilience.mjs";
+import { recordNordicVisitorFacts } from "../scripts/nordic-reviewed-visitor-facts.mjs";
+const id="is-laugaras-lagoon",f=seed.facilities.find(x=>x.id===id),now="2026-12-31T14:05:30.061Z";
+const url="https://www.laugaraslagoon.is/explore-the-lagoon";
+const pageFor=f=>nordicReviewedArticles("is",f,now,true).find(p=>p.url===url&&p.keys.includes("relaxArea"));
+test("Only the exact Laugarás Lagoon cave seating evidence can resolve its missing relax filter",()=>{
+  const page=pageFor(f),s=structuredClone(f.sections[0]),before=structuredClone(s);
+  assert.ok(page);
+  assert.throws(()=>applyNordicReviewedArticle(page,s,"Changed",now),/changed|Missing or ambiguous/);
+  assert.deepEqual(s,before);
+  const wrong=structuredClone(f);wrong.sections[0].address="Different";
+  assert.equal(pageFor(wrong),undefined);
+  const independent={available:false,source:{url:"https://example.com/independent",checkedAt:now}};
+  s.amenities.relaxArea=independent;
+  recordNordicVisitorFacts(s,page.rules.find(r=>r.amenities?.relaxArea),{url,checkedAt:now},true);
+  assert.deepEqual(s.amenities.relaxArea,independent);
+});
+test("The live operator describes comfortable seating in its separate quiet cave",{skip:process.env.IS_LAUGARAS_RELAX_LIVE!=="1"},async()=>{
+  const s=structuredClone(f.sections[0]),old=structuredClone(s),html=await fetchNordicSource(url,{timeoutMs:7000,retries:0});
+  applyNordicReviewedArticle(pageFor(f),s,html,now);
+  assert.deepEqual(s.amenities.relaxArea,{available:true,source:{url,checkedAt:now}});
+  for(const k of ["pools","hours","exceptions","admission"]) assert.deepEqual(s[k],old[k],k);
+  for(const [k,v] of Object.entries(old.amenities)) assert.deepEqual(s.amenities[k],v);
+  const replay=structuredClone(s);
+  applyNordicReviewedArticle(pageFor(f),s,html,now);
+  assert.deepEqual(s,replay);
+});

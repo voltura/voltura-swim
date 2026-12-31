@@ -1,3 +1,4 @@
+import { alandPoolVisitorReviews } from "./aland-pool-reviews.mjs";
 import { alandLappoReviews } from "./aland-lappo-review.mjs";
 import { recoverSkeidalaugTemperature } from "./is-skeidalaug-temperature-recovery.mjs";
 import { applyKlausturHotTubNotice } from "./iceland-klaustur-hot-tub-notice.mjs";
@@ -15,7 +16,7 @@ import { norwegianVisitorReviews } from "./norwegian-visitor-reviews.mjs";
 import { icelandVisitorReviews } from "./iceland-visitor-reviews.mjs";
 
 export const nordicVisitorReviews = Map.groupBy([...danishVisitorReviews, ...danishDestinationAmenities, ...norwegianVisitorReviews,
-  ...norwegianSupplementAmenities, ...icelandVisitorReviews, ...icelandOperatorAmenities, ...alandLappoReviews],
+  ...norwegianSupplementAmenities, ...icelandVisitorReviews, ...icelandOperatorAmenities, ...alandLappoReviews, ...alandPoolVisitorReviews],
   review => review.sectionId);
 
 // These are individual, dated observations. A timetable refresh cannot

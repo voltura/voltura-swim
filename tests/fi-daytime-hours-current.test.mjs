@@ -70,6 +70,14 @@ test("PikkuSaimaa migrates exactly its reviewed insecure legacy source and adds 
   assert.deepEqual(result.exceptions.find(e=>e.from==="2027-01-06"&&e.kind==="swim").intervals,[window(660,1020)]);
   assert.deepEqual(result.exceptions.find(e=>e.from==="2027-01-06"&&e.kind==="entry").intervals,[window(660,990)]);
   assert.throws(()=>pool.parse(html, {...source(pool),url:spec.before},pool.id));
+  assert.match(result.hours[0].notes.join(" "),/Lämmitysajat eivät ole altaan aukioloaikoja/u);
+  assert.match(result.hours[0].notes.join(" "),/8.1. klo 8.45–11.15 varaavat ison altaan radat 5–6/u);
+  const lastCurrent=structuredClone(result);lastCurrent.hours[0].notes=lastCurrent.hours[0].notes.slice(0,2);
+  lastCurrent.holidays=[];lastCurrent.sources={hours:source(pool)};
+  assert.equal(finnishPreviousProgramme(lastCurrent),spec.currentPrevious);
+  assert.equal(pool.ownsPrevious(lastCurrent,result,new Date(stamp)),true);
+  lastCurrent.hours[0].notes.push("Different current notice");
+  assert.equal(pool.ownsPrevious(lastCurrent,result,new Date(stamp)),false);
   const prior={...structuredClone(result),holidays:[],sources:{hours:{url:spec.before,checkedAt:stamp}}};
   prior.hours.forEach(h=>{delete h.validFrom;delete h.validTo;h.notes=[];});
   prior.exceptions=["entry","swim"].map(kind=>({from:"2026-12-23",to:"2026-12-25",kind,intervals:[]}))

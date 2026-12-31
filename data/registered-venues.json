@@ -14972,7 +14972,7 @@
       "links": [
         {
           "title": "Allmänhetens tider i varmbassängen",
-          "url": "https://www.skara.se/vilansfritidsomrade/badhus/allmanhetenstidivarmbassangen.1403.html"
+          "url": "https://www.skara.se/vilansfritidsomrade/vilanbadet/allmanhetenstidivarmbassangen.1403.html"
         }
       ]
     },
@@ -70178,7 +70178,7 @@
       },
       {
         "url": "https://maryhillestate.com/pool-club-spa/",
-        "selector": "main .fusion-panel:has(.fusion-toggle-heading:contains(\"Jag har bokat dagspa. Kan jag beställa mat i er Pool Club?\")) .panel-body",
+        "selector": "main .fusion-panel:has(> .panel-heading:contains(\"Jag har bokat dagspa. Kan jag beställa mat i er Pool Club?\")) > .panel-collapse .toggle-content",
         "keys": [
           "cafe"
         ],

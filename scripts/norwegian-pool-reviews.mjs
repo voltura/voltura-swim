@@ -1134,4 +1134,41 @@ export const norwegianPoolReviews = [
       {name:"Opplæringsbasseng",kind:"teaching",add:true,measuredLength:12.5,temperature:[33,33],proof:"Lengde 25 meter / 12,5 meter Temperatur 28°C / 33°C Basseng Baner + opplæring"},
     ],
   },
+  {
+    sectionId:"no-fjellhamar",
+    website:"https://www.lorenskog.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-fritidsaktiviteter/idrett/idrettsanlegg/fjellhamar-arena-svommehall/",
+    destination:["Fjellhamar","Lørenskog kommune","3222","Fjellhamar","Marcus Thranes vei 96, 1472 Fjellhamar","indoor",false],
+    url:"https://www.lorenskog.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-fritidsaktiviteter/idrett/idrettsanlegg/fjellhamar-arena-svommehall/fasiliteter-pa-fjellhamar-arena/",
+    checkedAt:"2026-12-31T13:59:19.545Z",digest:"23fdfecec922401811cacd1d9beac9903795a3ad54fc08d91624de3eff13f35a",liveOnly:true,
+    geometryPriorSource:{url:"https://www.lorenskog.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-fritidsaktiviteter/idrett/idrettsanlegg/fjellhamar-arena-svommehall/ofte-stilte-sporsmal/",checkedAt:"2026-12-11T02:11:00.000Z"},
+    geometryPrior:[
+      {name:"Konkurransebasseng",kind:"lap",length:25},
+      {name:"Opplæringsbasseng",kind:"teaching",length:12},
+    ],
+    pools:[
+      {name:"Konkurransebasseng",kind:"lap",measuredLength:25,width:21,depth:[1.3,2],proof:"Konkurransebassenget er 25 x 21 meter. Det er 2 meter på det dypeste og 1,3 meter på det grunneste."},
+      {name:"Opplæringsbasseng",kind:"teaching",measuredLength:12,width:8.5,depth:[0,1.6],proof:"Opplæringsbassenget er 12 x 8,5 meter. Det er et hev/senk basseng som gjør at bunnen kan heves og senkes fra 0-1,6 meter."},
+    ],
+  },
+  {
+    sectionId:"no-bjorkebadet",website:"https://www.bjorkebadet.no/",
+    destination:["Bjørkebadet","Aurskog-Høland kommune","3226","Bjørkebadet","Bassengveien 2, 1940 Bjørkelangen","indoor",false],
+    url:"https://www.bjorkebadet.no/fasiliteter/varmtvannsbasseng/",
+    checkedAt:"2026-12-31T13:59:19.877Z",digest:"b0824fcfb9a825f2d8310c813db7e068cde0469a6e9cb204c23b71f67b7283b0",liveOnly:true,
+    geometryPriorSource:{url:"https://www.bjorkebadet.no/fasiliteter/",checkedAt:"2026-12-31T11:16:44.761Z"},
+    geometryPrior:[
+      {name:"25-metersbasseng",kind:"lap",length:25,depth:[1,1.8]},
+      {name:"Terapibasseng",kind:"teaching",depth:[0,1.6]},
+      {name:"Plaskebasseng",kind:"leisure",depth:[0.2,0.2]},
+      {name:"Boblebad",kind:"leisure"},
+      {name:"Kaldkulp",kind:"leisure",depth:[1.4,1.4]},
+    ],
+    pools:[
+      {name:"25-metersbasseng",kind:"lap",measuredLength:25,depth:[1,1.8]},
+      {name:"Terapibasseng",kind:"teaching",measuredLength:12.5,width:8.5,depth:[0,1.6],proof:"0 - 160 cm Justerbar dybde 12,5 meter Lengde 8,5 meter Bredde"},
+      {name:"Plaskebasseng",kind:"leisure",depth:[0.2,0.2]},
+      {name:"Boblebad",kind:"leisure"},
+      {name:"Kaldkulp",kind:"leisure",depth:[1.4,1.4]},
+    ],
+  },
 ];

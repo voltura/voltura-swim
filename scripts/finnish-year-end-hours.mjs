@@ -120,9 +120,11 @@ export function finnishYearEndPool(spec) {
       if (!source || !(Date.parse(source.checkedAt) <= +new Date(now))) return false;
       if (section.hours.some(group => !(Date.parse(group.source?.checkedAt) <= +new Date(now)))) return false;
       const supplement = section.sources.hoursSupplement;
-      const prior = source.url === before && (!supplement || supplement.url === (spec.previousSupplement ?? extraUrl) &&
+      const previousKey = finnishPreviousProgramme(section);
+      const prior = (!supplement || supplement.url === (spec.previousSupplement ?? extraUrl) &&
         Date.parse(supplement.checkedAt) <= +new Date(now)) &&
-        [spec.previous, spec.previousEdition].includes(finnishPreviousProgramme(section));
+        (source.url === before && [spec.previous, spec.previousEdition].includes(previousKey) ||
+          source.url === url && spec.currentPrevious === previousKey);
       const current = project(spec, source);
       const later = laterHours(spec, section) ?? [];
       if (prior && section.hours.some(h => h.validTo > (spec.through ?? through)) && !later.length) return false;
@@ -810,7 +812,9 @@ function pikkusaimaa() {
     changes: { 31: "13:30-18", 1: "", 6: "11-17" },
     entryLabel: "Lipunmyynti", ticketOffset: -30,
     notes: ["Uintiaika on kaksi tuntia. Pesu- ja sauna-aikaa on 15 minuuttia uintiajan päätyttyä; hallista poistuttava 30 minuutissa.",
-      "Ryhmien aikana hyppytelineiden, liukumäen ja altaiden käyttö voi olla rajattua."],
+      "Ryhmien aikana hyppytelineiden, liukumäen ja altaiden käyttö voi olla rajattua.",
+      "Lastenallas lämmitetään ti, ke ja pe klo 17–19.45, la–su klo 11–17. Poikkeavasti 31.12. klo 13.30–18, 2.–3.1. klo 11–17, 4.1. klo 10–19.45, 5.1. klo 13.30–19.45 ja 6.1. klo 11–17. Lämmitysajat eivät ole altaan aukioloaikoja.",
+      "Koulu-uinnit 8.1. klo 8.45–11.15 varaavat ison altaan radat 5–6. Vesijumppa 5.1. klo 15–15.30 syvässä ja klo 15.30–16.15 matalassa päässä. Muut radat eivät ole tällä perusteella suljettuja."],
   };
 }
 
@@ -819,7 +823,8 @@ export const finnishYearEndEditions = [
     website: "https://www.savonlinna.fi/asukas/liikunta-ja-ulkoilu/uimahalli/",
     before: "https://savonlinna.fi/asukas/liikunta-ja-ulkoilu/uimahalli/",
     url: "https://www.savonlinna.fi/asukas/liikunta-ja-ulkoilu/uimahalli/",
-    proof: "b6a81043850b5bd93d793434344019b6517b0db0b74e69b86808075c1655d378",
+    proof: "8c1e4174d9fad0104d75e6f8f180856df346050a604538293c35e20e95de6251",
+    currentPrevious:"2ba023e525e6f46a0f71890dce1044b6c730368e6b1e6092d3b2d4365be667a1",
     previous: "baff9cfe8a528f473cd89792bbefda9ec0de3844163ac93f078781c4e22173ed",
     from: "2026-12-31", schedule: pikkusaimaa },
   { id: "fi-kaarinan-uimahalli", code: "202", name: "Kaarinan uimahalli",

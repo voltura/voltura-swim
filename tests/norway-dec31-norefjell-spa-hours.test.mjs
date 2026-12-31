@@ -1,0 +1,41 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import seed from "../public/pilots/no/catalog.v1.json" with {type:"json"};
+import {validateMarketCatalogue} from "../scripts/market-catalogue.mjs";
+import {norefjellSpaProgrammes,refreshNorefjellSpa,verifyNorefjellSpaPages,applyNorefjellSpaHours} from "../scripts/norwegian-norefjell-boseter.mjs";
+const id="no-norefjell-velvaere-spa",mainUrl="https://www.norefjellskiogspa.no/apningstider/",spaUrl="https://www.norefjellskiogspa.no/spa/",at="2026-12-31T14:08:55Z";
+
+test("Norefjell Velvære Spa keeps youth holiday admission and booked spa opening hours distinct from the ordinary bath",()=>{
+  const candidate=structuredClone(seed),f=candidate.facilities.find(f=>f.id===id),s=f.sections[0],bath=structuredClone(f.sections[1]);
+  const source={url:mainUrl,checkedAt:at};
+  const programmes=norefjellSpaProgrammes(source);
+  assert.deepEqual(programmes.map(g=>[g.validFrom,g.validTo]),[["2026-12-31","2027-01-02"],["2027-01-03","2027-01-03"],["2027-01-04","2027-01-31"]]);
+  assert.deepEqual(programmes[0].week[3].map(x=>[x.start,x.end]),[[600,960],[960,1320]]);
+  assert.match(programmes[0].week[3][0].note,/14 år med foresatt/u);
+  assert.deepEqual(programmes[1].week[6].map(x=>[x.start,x.end]),[[600,960],[960,1200]]);
+  assert.deepEqual(programmes[2].week.map(a=>[a[0].start,a[0].end]),[[720,1260],[720,1260],[720,1260],[720,1260],[720,1320],[600,1320],[600,1200]]);
+  assert.ok(programmes.every(g=>g.facilityOnly && g.week.flat().every(span=>span.restricted)));
+  s.hours=programmes;
+  s.sources.hours=source;
+  s.sources.hoursSupplement={url:spaUrl,checkedAt:at};
+  assert.equal(s.reservationOnly,true);
+  assert.deepEqual(f.sections[1],bath);
+  validateMarketCatalogue("no",candidate,true);
+});
+test("Norefjell Velvære requests the two exact verified articles and never applies changed evidence or another section",async()=>{
+  const candidate=structuredClone(seed),f=candidate.facilities.find(f=>f.id===id),prior=structuredClone(f),plan=[],logs=[];
+  const opts={candidate,reviewedSeed:seed,checkedAt:at,plan:(...r)=>plan.push(r),canStartSource:()=>true,sharedDownload:async()=>"<title>changed</title><article>unexpected</article>",report:x=>logs.push(x)};
+  assert.equal(await refreshNorefjellSpa(opts),false);
+  assert.deepEqual(plan.map(x=>[x[0],x[3]]),[[id,mainUrl],[id,spaUrl]]);
+  assert.equal(await refreshNorefjellSpa({...opts,plan:undefined}),false);
+  assert.equal(logs.length,1);
+  assert.deepEqual(f,prior);
+  assert.throws(()=>verifyNorefjellSpaPages("<title>wrong</title><main>changed</main>","<title>wrong</title><main>changed</main>"),/changed/u);
+  assert.throws(()=>applyNorefjellSpaHours(f.sections[1],"","",at),/destination changed|destination or prior timetable changed/u);
+  const future=[];
+  await refreshNorefjellSpa({...opts,checkedAt:"2027-02-01T00:00:00Z",plan:(...r)=>future.push(r)});
+  assert.deepEqual(future,[]);
+  f.sections[0].reservationOnly=false;
+  await refreshNorefjellSpa({...opts,plan:(...r)=>future.push(r)});
+  assert.deepEqual(future,[]);
+});

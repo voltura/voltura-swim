@@ -1,6 +1,6 @@
 import { reviewedVantaaCurrentCalendar, applyVantaaCurrentDetails } from "./fi-vantaa-current-calendar.mjs";
 import { reviewedEspooCurrentCalendar } from "./fi-espoo-current-calendar.mjs";
-import { refreshNorefjellBoseter } from "./norwegian-norefjell-boseter.mjs";
+import { refreshNorefjellBoseter, refreshNorefjellSpa } from "./norwegian-norefjell-boseter.mjs";
 import { parseKaringsundSeason } from "./aland-karingsund-season.mjs";
 import { applyReviewedFinnishTicketDocuments } from "./fi-ticket-documents.mjs";
 import { applyReviewedFinnishTickets } from "./fi-ticket-pages.mjs";
@@ -1154,6 +1154,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     candidate, reviewedSeed, checkedAt, plan, canStartSource, sharedDownload, report,
   })) candidate.generatedAt = checkedAt;
   if (await refreshNorefjellBoseter({ candidate, reviewedSeed, checkedAt, plan, canStartSource, sharedDownload, report })) candidate.generatedAt = checkedAt;
+  if (await refreshNorefjellSpa({ candidate, reviewedSeed, checkedAt, plan, canStartSource, sharedDownload, report })) candidate.generatedAt = checkedAt;
   if (await refreshNordicSwimOrganisers({ candidate, reviewedSeed, checkedAt, plan, canStartSource, sharedDownload,
     ordinaryDownload: download === sourceHtml, fetchImpl, report })) {
     candidate.generatedAt = checkedAt;

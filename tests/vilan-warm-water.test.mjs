@@ -61,3 +61,19 @@ test("Vilanbadet rejects foreign facilities, wrong dates and ambiguous access; o
   await collectVilanWarmHours(unlinked, prior, date, stamp, async () => official.replace("exportservice.", "www."), use);
   assert.equal(unlinked.schedules.length, 0);
 });
+
+// The municipal Sitevision path migrated; its canonical is relative and the
+// operator's export identity must remain exact.
+test("Vilanbadet uses new canonical municipal route and exact public export",async()=>{
+  assert.equal(vilanWarmLink,"https://www.skara.se/vilansfritidsomrade/vilanbadet/allmanhetenstidivarmbassangen.1403.html");
+  const section=fixture();
+  const relative=official.replace(vilanWarmLink,new URL(vilanWarmLink).pathname);
+  await collectVilanWarmHours(section,undefined,date,stamp,async url=>url===vilanWarmLink?relative:grid,use);
+  assert.equal(section.schedules.length,1);
+  const confusable=fixture();
+  await collectVilanWarmHours(confusable,undefined,date,stamp,async url=>url===vilanWarmLink?relative.replace("/vilanbadet/","/other/"):grid,use);
+  assert.equal(confusable.schedules.length,0);
+  const hidden=fixture();
+  await collectVilanWarmHours(hidden,undefined,date,stamp,async url=>url===vilanWarmLink?relative.replace("<a href=","<a hidden href="):grid,use);
+  assert.equal(hidden.schedules.length,0);
+});

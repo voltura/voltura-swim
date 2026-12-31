@@ -25,7 +25,8 @@ test("Offline full refresh cannot resurrect retired price prose from seed",async
  const a=await run(seed,before),b=await run(a,after),c=await run(b,after);
  const notes=d=>d.facilities.find(f=>f.id===id).sections[0].visit.notes;
  assert.ok(notes(a).some(n=>n.startsWith("Warm single admission is 7,490 ISK.")));
- assert.deepEqual(notes(b),expected);assert.deepEqual(notes(c),expected);
+ const faqNote="Algengar spurningar Skógarbaðanna staðfesta merkt bílastæði og fullbúinn búningsklefa fyrir fatlaða gesti. Færsla ofan í vatnið er ekki útskýrð; óskið eftir upplýsingum hjá starfsfólki. Enska spurningasíðan gefur 37–39 °C í aðallauginni, 39–41 °C í heitari lauginni og um 12 °C í kalda pottinum; eldri íslenska lýsingin skráir báðar stóru laugarnar um 37 °C.";
+ assert.deepEqual(notes(b),[...expected,faqNote]);assert.deepEqual(notes(c),[...expected,faqNote]);
 });
 test("Official direct page announces a New Year adjustment but no new numeric tariff",{skip:process.env.IS_FOREST_EXPIRY_LIVE!=="1"},async()=>{
  const url="https://www.forestlagoon.is/is",a=reviewedArticleFingerprint(await fetchNordicSource(url),url);

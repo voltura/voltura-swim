@@ -1,3 +1,4 @@
+import {kuumaCurrentProgramme} from "./fi-kuuma-current-programme.mjs";
 import {tykkimakiJanuaryRoute} from "./fi-tykkimaki-january-programme.mjs";
 import { saunaHours, saunaTimetableKey } from "./fi-sauna-hours.mjs";
 import { dateIn } from "./finnish-pool-hours-shared.mjs";
@@ -418,5 +419,5 @@ export function winterSaunaRenewal(review) {
 export function finnishSaunaRoute(original, now) {
   const review = original && saunaRenewals.find(r => r.id === original.id);
   if (!review || dateIn({checkedAt: now}) < "2026-12-30") return tykkimakiJanuaryRoute(original,now);
-  return winterSaunaRenewal(review);
+  return review.id==="fi-saunaravintola-kuuma-tampere" ? kuumaCurrentProgramme(review) : winterSaunaRenewal(review);
 }

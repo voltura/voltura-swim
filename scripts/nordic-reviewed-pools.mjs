@@ -1,3 +1,4 @@
+import { alandPoolReviews } from "./aland-pool-reviews.mjs";
 import {frederiksbergCompositeReviews,recordFrederiksbergLayout} from "./danish-frederiksberg-layout.mjs";
 import { danishDestinationPools } from "./danish-destination-reviews.mjs";
 import { icelandOperatorPools } from "./iceland-operator-reviews.mjs";
@@ -7,7 +8,7 @@ import { danishPoolReviews } from "./danish-pool-reviews.mjs";
 import { norwegianPoolReviews } from "./norwegian-pool-reviews.mjs";
 import { icelandPoolReviews } from "./iceland-pool-reviews.mjs";
 
-export const nordicPoolReviews = Map.groupBy([...danishPoolReviews, ...frederiksbergCompositeReviews, ...danishDestinationPools, ...norwegianPoolReviews, ...icelandPoolReviews, ...icelandOperatorPools],
+export const nordicPoolReviews = Map.groupBy([...danishPoolReviews, ...frederiksbergCompositeReviews, ...danishDestinationPools, ...norwegianPoolReviews, ...icelandPoolReviews, ...icelandOperatorPools, ...alandPoolReviews],
   review => review.sectionId);
 
 function sameBasin(pool, rule) {
@@ -183,7 +184,18 @@ function recordGeometryEdition(section, review, source, rechecked) {
     current?.url === "https://www.magion.dk/svoemmehallen/%C3%A5bningstider-i-magion-svoemmehal/%C3%A5bningstider-svoemmehal/" &&
     source.url === "https://www.magion.dk/svoemmehallen/" &&
     review.digest === "e6b712eac6eaa98ca6ee86880cd24cecb0e164a83650a729faf9d70703380dd3";
-  const sameSourceExpansion = review.geometryPriorSource && (current?.url === source.url || vesturbaerTechnicalPage || hofnMunicipalPage || grottebadetFederationPage || odderOperatorPage || grindstedPoolPage) &&
+  // These two operators publish exact missing geometry on dedicated
+  // facility/basin articles. The previously proven complete inventory
+  // and all independently sourced temperatures/lanes remain unchanged.
+  const fjellhamarPhysicalPage = section.id === "no-fjellhamar" &&
+    current?.url === "https://www.lorenskog.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-fritidsaktiviteter/idrett/idrettsanlegg/fjellhamar-arena-svommehall/ofte-stilte-sporsmal/" &&
+    source.url === "https://www.lorenskog.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-fritidsaktiviteter/idrett/idrettsanlegg/fjellhamar-arena-svommehall/fasiliteter-pa-fjellhamar-arena/" &&
+    review.digest === "23fdfecec922401811cacd1d9beac9903795a3ad54fc08d91624de3eff13f35a";
+  const bjorkebadetTherapyPage = section.id === "no-bjorkebadet" &&
+    current?.url === "https://www.bjorkebadet.no/fasiliteter/" &&
+    source.url === "https://www.bjorkebadet.no/fasiliteter/varmtvannsbasseng/" &&
+    review.digest === "b0824fcfb9a825f2d8310c813db7e068cde0469a6e9cb204c23b71f67b7283b0";
+  const sameSourceExpansion = review.geometryPriorSource && (current?.url === source.url || vesturbaerTechnicalPage || hofnMunicipalPage || grottebadetFederationPage || odderOperatorPage || grindstedPoolPage || fjellhamarPhysicalPage || bjorkebadetTherapyPage) &&
     isDeepStrictEqual(current, review.geometryPriorSource) &&
     Date.parse(current.checkedAt) <= Date.parse(source.checkedAt) && isDeepStrictEqual(before, prior) &&
     prior.every((pool,i) => Object.entries(pool).every(([key,value]) => isDeepStrictEqual(next[i][key],value)));

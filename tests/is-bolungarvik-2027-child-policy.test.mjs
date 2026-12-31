@@ -37,3 +37,30 @@ test("The final approved notice changes only the due child policy and never inve
   applyNordicReviewedArticle(pageFor(from),independent,html,from);
   assert.equal(independent.admission[0].url,"https://example.com/independent");
 });
+
+test("The standard Jan1 collection checks only the exact due Bolungarvík tariff in the first two hours",()=>{
+  const facility=structuredClone(f),s=facility.sections[0];
+  s.admission[0].checkedAt="2026-12-31T05:45:48.929Z";
+  const ordinary=(at,venue=facility)=>nordicReviewedArticles("is",venue,at).some(p=>p.url===rule.url);
+  assert.equal(ordinary("2026-12-31T23:59:59Z"),false);
+  for(let i=0;i<4;i++){
+    assert.equal(ordinary(new Date(Date.parse(from)+i*1800000).toISOString()),true);
+  }
+  // The normal schedule resumes outside this narrow transition window.
+  const slot=pageFor(from).slot, interval=pageFor(from).interval;
+  const normal=at=>Math.floor(Date.parse(at)/1800000)%336%interval===slot;
+  for(const at of ["2027-01-01T02:00:00Z","2027-01-01T03:00:00Z","2027-01-02T00:00:00Z","2027-01-02T01:30:00Z"]){
+    assert.equal(ordinary(at),normal(at));
+  }
+  const other=structuredClone(facility);
+  other.sections[0].admission[0].url="https://example.com/independent";
+  for(let i=0;i<4;i++){
+    const at=new Date(Date.parse(from)+i*1800000).toISOString();
+    assert.equal(ordinary(at,other),normal(at));
+  }
+  const unrelated=seed.facilities.find(x=>x.id==="is-sundlaug-patreksfjardar");
+  assert.equal(ordinary(from,unrelated),false);
+  assert.equal(recordNordicTicket(s,rule,{url:rule.url,checkedAt:from},true),true);
+  for(let i=0;i<4;i++) assert.equal(ordinary(new Date(Date.parse(from)+i*1800000).toISOString()),false);
+  assert.equal(ordinary("2027-01-02T01:30:00Z"),normal("2027-01-02T01:30:00Z"));
+});

@@ -289,6 +289,31 @@ for (const catalogue of [denmark, norway, iceland]) {
         const entry = { facility: owner, section: original };
         publicDaySpaAccess(section);
         section.website = id === "is-skeidalaug" ? original.website : rule.website ?? rule.url;
+        if (rule.liveOnly && rule.geometryPrior) {
+          // A dedicated operator detail can add geometry but must leave
+          // static predecessor records and independent basin dates intact.
+          assert.ok(["no-fjellhamar","no-bjorkebadet"].includes(id));
+          const initial = structuredClone(section);
+          const source = {url:rule.url,checkedAt:after};
+          assert.equal(recordNordicPoolReview(section,rule,source),false);
+          assert.deepEqual(section,initial);
+          assert.equal(applyNordicPoolReview(market,facility,section,entry,after),false);
+          assert.deepEqual(section,initial);
+          assert.equal(recordNordicPoolReview(section,rule,source,true),true);
+          for (const [i,pool] of section.pools.entries()) {
+            const observation=rule.pools[i];
+            assert.equal(pool.length,observation.measuredLength);
+            assert.equal(pool.width,observation.width);
+            assert.deepEqual(pool.depth,observation.depth);
+            for(const field of ["temperature","temperatureApproximate","temperatureSource","lanes","lanesSource"])
+              assert.deepEqual(pool[field],initial.pools[i][field]);
+          }
+          assert.deepEqual(section.sources.poolMeasurements,source);
+          const published=structuredClone(section);
+          assert.equal(recordNordicPoolReview(section,rule,source,true),true);
+          assert.deepEqual(section,published);
+          continue;
+        }
         if (rule.liveOnly) {
           // A separate operator may enrich the exact existing municipal
           // observation only after its own article has been rechecked.

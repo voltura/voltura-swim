@@ -3,7 +3,7 @@ import { addDays, noticeApplies, weekday } from "../src/availability.ts";
 import { normal } from "./stockholm.mjs";
 import { poolHoursWithin } from "./swedish-timetable.mjs";
 
-export const vilanWarmLink = "https://www.skara.se/vilansfritidsomrade/badhus/allmanhetenstidivarmbassangen.1403.html";
+export const vilanWarmLink = "https://www.skara.se/vilansfritidsomrade/vilanbadet/allmanhetenstidivarmbassangen.1403.html";
 export const vilanWarmExport = "https://exportservice.actorsmartbook.se/ExportGridStyle.aspx?com=2aace880-3ada-4894-9a54-a77c6e6f2258&con=f5fb74e3-9e35-487e-a902-2dd153762c5b";
 const label = "Varmbassäng", primary = "Inomhusbadet";
 const days = ["måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag", "söndag"];
@@ -53,7 +53,8 @@ export async function collectVilanWarmHours(section, previous, today, stamp, fet
     const canonical = $("link[rel=canonical]").attr("href");
     if (!canonical || new URL(canonical, vilanWarmLink).href !== vilanWarmLink ||
       normal($("main h1").text()) !== "Allmänhetens tid i varmbassängen") throw new Error("Unrecognized Vilanbadet warm-water source page");
-    return $("main a[href]").toArray().some(node => $(node).attr("href") === vilanWarmExport);
+    return $("main a[href]").toArray().some(node => !$(node).closest("[hidden],[aria-hidden=true i],[inert],template,script,style").length &&
+      $(node).attr("href") === vilanWarmExport);
   });
   const found = current === true ? await trySource(vilanWarmExport, async () => parseVilanWarmExport(await fetchOfficial(vilanWarmExport))) : undefined;
   const old = previous?.schedules.find(schedule => schedule.url === vilanWarmExport && schedule.checkedAt);

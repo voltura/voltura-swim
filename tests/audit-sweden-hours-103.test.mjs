@@ -1824,6 +1824,12 @@ test("Marstrand distinguishes the spa day programme from reception and requires 
   assert.deepEqual(spans(section, reviewed), [[360, 1260]]);
   assert.deepEqual(spans(section, "2027-01-02"), [[360, 1320]]);
   assert.equal(parse(id, html.replace("<a href", "<a hidden href"), { facts }).hours.length, 0);
+  const card=html.slice(html.indexOf("<a href"));
+  const nested=html.slice(0,html.indexOf("<a href"))+'<main><template id="B:7"></template></main>'+
+    '<div hidden id="S:7"><template id="P:8"></template></div><div hidden id="S:8">'+card+'</div>'+
+    '<script>$RS("S:8","P:8")</script><script>$RC("B:7","S:7")</script>';
+  assertPass(parse(id,nested,{facts}),7);
+  assert.equal(parse(id,nested.replace('$RS("S:8","P:8")','$RS("S:8","P:9")'),{facts}).hours.length,0);
 });
 
 test("Metropoolen accepts the holiday table that replaced the poster without opening the teaching pool", () => {

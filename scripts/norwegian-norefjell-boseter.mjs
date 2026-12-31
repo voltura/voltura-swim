@@ -97,3 +97,66 @@ export async function refreshNorefjellBoseter({candidate,reviewedSeed,checkedAt,
     f.sections[1]=next;return true;
   }catch(error){report("Bøseter Bad & Trening · hours/admission · "+bathUrl+" · "+error.message);return false;}
 }
+
+// The original booked Velvære Spa has its own separate public timetable.
+// The holiday youth exception does not change the tariff's adults-only scope.
+const spaUrl="https://www.norefjellskiogspa.no/spa/";
+const spaProof="e9297464436bfcf61929580af0de04d5cda41e0f4c2bb5d2ca849bce5e137e9e";
+const spaRegularStart="2027-01-04";
+const adult=(start,end)=>({start,end,restricted:true,note:"18-årsgrense. Bestill inngang på forhånd."});
+const christmas=end=>[{start:600,end:960,restricted:true,note:"18-årsgrense, men i julen kan ungdom fra 14 år med foresatt bestille adgang kl. 10–16."},adult(960,end)];
+export function norefjellSpaProgrammes(source){
+  const base={kind:"swim",label:"Velvære Spa",facilityOnly:true,
+    notes:["Velvære Spa krever forhåndsbooking. Det er ikke samme bassengområde som Bøseter Bad & Trening. Oppgitte tider gjelder spaområdet, ikke tilgjengelige bestillinger eller sist innslipp."],source};
+  return [
+    {...base,validFrom,validTo:"2027-01-02",week:[[],[],[],christmas(1320),christmas(1320),christmas(1320),[]]},
+    {...base,validFrom:"2027-01-03",validTo:"2027-01-03",week:[[],[],[],[],[],[],christmas(1200)]},
+    {...base,validFrom:spaRegularStart,validTo,
+      week:[[adult(720,1260)],[adult(720,1260)],[adult(720,1260)],[adult(720,1260)],[adult(720,1320)],[adult(600,1320)],[adult(600,1200)]]},
+  ];
+}
+export function verifyNorefjellSpaPages(hours,spa){
+  if(winterDocument(hours).digest!==pin.hours||winterDocument(spa).digest!==spaProof)
+    throw Error("Velvære Spa timetable or reservation evidence changed");
+}
+function ownsSpaHours(section,now){
+  if(section.closure||section.nonPublicAccess||section.memberSwimming||section.holidays.length||section.exceptions.length||section.notices.length||
+     section.sources.specialHours||section.sources.hours.url!==mainUrl)return false;
+  const source=section.sources.hours,supplement=section.sources.hoursSupplement;
+  if(!section.hours.length&&source.checkedAt===""&&!supplement)return true;
+  return Date.parse(source.checkedAt)<=+now&&supplement?.url===spaUrl&&
+    Date.parse(supplement.checkedAt)<=+now&&same(section.hours,norefjellSpaProgrammes(source));
+}
+export function applyNorefjellSpaHours(section,hours,spa,checkedAt){
+  const now=new Date(checkedAt);
+  if(section.id!==facilityId||section.website!==mainUrl||section.address!==address||
+     section.name!=="Norefjell Velvære Spa"||section.environment!=="indoor"||section.reservationOnly!==true||
+     oslo.format(now)<validFrom||oslo.format(now)>validTo||!ownsSpaHours(section,now))
+    throw Error("Velvære Spa destination or prior timetable changed");
+  verifyNorefjellSpaPages(hours,spa);
+  const next=structuredClone(section),source={url:mainUrl,checkedAt};
+  next.hours=norefjellSpaProgrammes(source);
+  next.sources.hours=source;
+  next.sources.hoursSupplement={url:spaUrl,checkedAt};
+  return next;
+}
+export async function refreshNorefjellSpa({candidate,reviewedSeed,checkedAt,plan,canStartSource,sharedDownload,report}){
+  if(candidate.market!=="no"||reviewedSeed?.market!=="no")return false;
+  const f=candidate.facilities.find(f=>f.id===facilityId),reviewed=reviewedSeed.facilities.find(f=>f.id===facilityId);
+  if(!isNorefjellBathPair(f)||!isNorefjellBathPair(reviewed))return false;
+  const s=f.sections[0],now=new Date(checkedAt);
+  if(oslo.format(now)<validFrom||oslo.format(now)>validTo||!ownsSpaHours(s,now))return false;
+  if(plan){
+    plan(s.id,"hours","norefjellSpa",mainUrl,undefined,validTo);
+    plan(s.id,"hours","norefjellSpa",spaUrl,undefined,validTo);
+    return false;
+  }
+  if(+now-Date.parse(s.sources.hours.checkedAt)<12*60*60_000||!canStartSource())return false;
+  try{
+    const hours=await sharedDownload(mainUrl);
+    if(!canStartSource())return false;
+    const spa=await sharedDownload(spaUrl);
+    f.sections[0]=applyNorefjellSpaHours(s,hours,spa,checkedAt);
+    return true;
+  }catch(error){report("Norefjell Velvære Spa · hours · "+mainUrl+" · "+error.message);return false;}
+}

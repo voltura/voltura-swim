@@ -267,9 +267,10 @@ export const winterSaunaReviews = [
     url: "https://www.saunafestivaalit.fi/villa-vihta/yleiset-vuorot",
     proof: "35b58abef76f641f556ef0183df19934c535f407df4e421355a4b755bebebb6b",
     prior: "e815d893a4394d7a994ff859deccf3e41993f2a1f205b7542fc637dd23ab9e83",
+    currentPrior:["29cd1e6df598f67993f355a94f1092f6b95a1a909f34c51b072e15fdf22af731"],
     through: "2027-01-31",
     sessions: [
-      { label: "Sauna ja avanto", times: "- 17-19.45 - 17-19.45 - - 17-19.45",
+      { label: "Sauna ja avanto", waterOpen:true, times: "- 17-19.45 - 17-19.45 - - 17-19.45",
         notes: ["Siirry pukuhuoneisiin klo 19.45 ja poistu klo 20 mennessä. Avantoa saa käyttää vain saunavuorojen aikana."] },
     ],
     entry: "- 17-19.30 - 17-19.30 - - 17-19.30",

@@ -1,0 +1,81 @@
+import { readNordicVisitorDocument } from "./nordic-visitor-document.mjs";
+
+const mariebadWebsites=[
+  "https://www.mariehamn.ax/idrott-och-fritid/badhuset-mariebad",
+  "https://www.mariehamn.ax/uppleva-och-gora/idrott-motion-och-anlaggningar/badhuset-mariebad",
+];
+const mariebadDestination=["Mariebad","Mariehamns stad","478","Mariebad","Österleden 68, 22100 Mariehamn","indoor",false];
+export const mariebadPdf="https://www.mariehamn.ax/sites/default/files/attachments/guidedocument/folder-mariebad_web.pdf#page=2";
+// The page-number fragment is part of the existing reviewed citation,
+// not an HTTP request component. This one exact document can be checked
+// using its fragment-free URL without allowing any redirect.
+export function readMariebadPoolGuide(url,fetchImpl) {
+  if(url!==mariebadPdf) throw new Error("Wrong Mariebad guide citation");
+  return readNordicVisitorDocument(mariebadPdf.slice(0,-"#page=2".length),fetchImpl);
+}
+
+// Exact operator-published measurements only; no inferred basin widths.
+export const alandPoolReviews = [
+  // Current city page confirms this same 25 m, eight-lane basin remains
+  // open during the adventure-area repairs. The official guide supplies
+  // the depth, not a current temperature or operating-time guarantee.
+  ...mariebadWebsites.map(website=>({
+    sectionId:"ax-mariebad",
+    destination:mariebadDestination,
+    website,
+    url:mariebadPdf,
+    checkedAt:"2026-12-31T14:08:31.102Z",
+    digest:"6f62c7f8e10df009c52f407f724cab86764bc6473b6242eb57f57fe9d65359b3",
+    pdfPage:2,
+    geometryPriorSource:{url:mariebadPdf,checkedAt:"2026-12-07T14:42:13.411Z"},
+    geometryPrior:[{name:"Motionsbassäng",kind:"lap",length:25},{name:"Terapibassäng",kind:"teaching"}],
+    pools:[
+      {name:"Motionsbassäng",kind:"lap",measuredLength:25,depth:[1.2,2],proof:"Fakta , motionsbassängen: längd 25 m, 8 banor, banbredd 2 m, vattendjup 1,2–2 m"},
+      {name:"Terapibassäng",kind:"teaching"},
+    ],
+  })),
+  {
+    sectionId: "ax-alands-idrottscenter",
+    destination: ["Ålands Idrottscenter","Ålands Idrottscenter","060","Ålands Idrottscenter","Bärvägen 5, 22410 Godby","indoor",false],
+    url: "https://www.idrottscenter.com/simhall/",
+    checkedAt: "2026-12-31T14:07:08.422Z",
+    digest: "8b3647b9b23272ef95b2cc13358c5ffd4f916a197c7f357771d8fcb88261f779",
+    geometryPriorSource: {url:"https://www.idrottscenter.com/simhall/",checkedAt:"2026-12-07T14:42:13.411Z"},
+    geometryPrior: [
+      {name:"Motionsbassäng",kind:"lap",length:25},
+      {name:"Terapibassäng",kind:"teaching"},
+      {name:"Barnbassäng",kind:"leisure"},
+    ],
+    pools: [
+      {name:"Motionsbassäng",kind:"lap",measuredLength:25,depth:[1.2,1.8],
+        proof:"Internationella banmått, 2,5 × 25 m, vattendjup 1,2–1,8 m, 8 banor"},
+      {name:"Terapibassäng",kind:"teaching",depth:[1.2,1.6],
+        proof:"Simhallen byggdes 2004 och består av motionsbassäng, varmvattenbassäng eller terapibassäng som vi kallar den samt en barnbassäng. Undervisningsbassäng 1,2–1,6 m djup, 32 grader"},
+      {name:"Barnbassäng",kind:"leisure",depth:[0.4,0.8],proof:"Barnbassäng 0,4–0,8 m djup, 32 grader"},
+    ],
+  },
+  {
+    sectionId: "ax-folkhalsans-allaktivitetshus",
+    destination: ["Folkhälsans Allaktivitetshus","Folkhälsan på Åland","478","Folkhälsans Allaktivitetshus","Skeppargatan 11, 22100 Mariehamn","indoor",true],
+    website: "https://www.folkhalsan.fi/vara-verksamhetsplatser/allaktivitetshuset-i-mariehamn",
+    url: "https://www.folkhalsan.fi/boka/konferens-och-moten/konferens-och-moten-i-allaktivitetshuset-i-mariehamn",
+    checkedAt: "2026-12-31T14:07:09.056Z",
+    digest: "6b40886efb93fe837a331cf4846ed9176fe77a9c9bc98fdb0b4b1d3305d79400",
+    geometryPrior: [{name:"Terapibassäng",kind:"teaching",length:13.5}],
+    pools: [{name:"Terapibassäng",kind:"teaching",measuredLength:13.5,width:6,proof:"Bassängens storlek är 6 x 13,5 meter."}],
+  },
+];
+
+export const alandPoolVisitorReviews=mariebadWebsites.map(website=>({
+  sectionId:"ax-mariebad",
+  destination:mariebadDestination,
+  website,
+  url:"https://www.mariehamn.ax/idrott-och-fritid/mariebad/rekreationsbad-och-bassanger",
+  checkedAt:"2026-12-31T14:09:05.146Z",
+  digest:"0460d2122a768c0013bae75361afd1552b16e01666b1b46a84c47be2da9ebe1f",
+  supplementalVisit:{
+    note:"Staden anger att både vattentemperaturen och vattennivån i terapibassängen kan anpassas. Fråga om den inställning som gäller för ditt besök eller din bokade tid; fasta värden är inte publicerade.",
+    proof:"I terapibassängen kan både vattentemperaturen och vattennivån anpassas.",
+    prior:{url:"https://handicampen.ax/app/uploads/2025/05/rapport-mariebad.pdf#page=20",checkedAt:"2026-12-11T05:06:00.000Z"},
+  },
+}));

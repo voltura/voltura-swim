@@ -55,3 +55,23 @@ test("Cloud day visit changes only its own visitor facts and retains them on HTT
   await collectCloudSpaDayVisit(sibling, undefined, () => { assert.fail("Should not fetch sibling"); }, quiet, stamp, date);
   assert.deepEqual(sibling.amenities, {});
 });
+test("Cloud day picker defaulting to Friday resolves a verified dated weekday, not a missing or weekend price",async()=>{
+ const today="2026-12-31",stamp=today+"T14:00:00Z",friday="2027-01-01",sunday="2027-01-03";
+ const selected=day=>({...body,HotelDate:today+"T00:00:00+01:00",SelectedDate:day+"T00:00:00"});
+ const calls=[];
+ const section={id:"hotell-ostersund-cloud-spa",amenities:{},hours:[],visit:{notes:[],links:[]}};
+ await collectCloudSpaDayVisit(section,undefined,async url=>{
+   calls.push(url);
+   if(url===cloudSpaDayVisitUrl)return page({...selected(friday),Items:[]});
+   assert.equal(url,cloudSpaDayVisitUrl+"?date="+sunday);
+   return page(selected(sunday));
+ },quiet,stamp,today);
+ assert.deepEqual(calls,[cloudSpaDayVisitUrl,cloudSpaDayVisitUrl+"?date="+sunday]);
+ assert.equal(section.amenities.cafe.source.url,calls[1]);
+ assert.match(section.visit.notes[0],/395 kr.*2027-01-03/);
+ assert.equal(section.visit.links[0].url,calls[1]);
+ assert.throws(()=>parseCloudSpaDayVisit(page(selected(friday)),today,sunday),/selected/u);
+ const retained={...section,amenities:{}};
+ await collectCloudSpaDayVisit(retained,section,async()=>{throw Error("HTTP 403");},quiet,stamp,today);
+ assert.deepEqual(retained,section);
+});

@@ -1,0 +1,42 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import {islevPublicRoute,islevProgramme,islevHoursUrl,islevCashierEvidence} from "../scripts/islevbadet-public-hours.mjs";
+import {isCatalogue} from "../src/catalogue-schema.mjs";
+import {nordicRoute} from "../scripts/nordic-routes.mjs";
+const id="dk-islevbadet",now=new Date("2026-12-31T14:10:00Z"),source={url:islevHoursUrl,checkedAt:now.toISOString()};
+const data=JSON.parse(await readFile(new URL("../public/pilots/dk/catalog.v1.json",import.meta.url)));
+const copy=()=>{const d=structuredClone(data),f=d.facilities.find(f=>f.id===id);return {d,f,s:f.sections[0]};};
+test("Islevbadet's mixed public and club programme preserves the ticket-sales tail and holiday closures",()=>{
+ const {d,f,s}=copy(),route=islevPublicRoute(f,now);
+ assert.equal(s.memberSwimming,true);
+ assert.ok(route.matches(f,s));assert.equal(nordicRoute("dk",f,now,false).danish?.id,id);
+ assert.equal(islevPublicRoute(f,new Date("2026-12-31T14:06:43.155Z")),undefined);
+ const p=islevProgramme(source);
+ assert.deepEqual(p.hours[0].week[0].map(i=>[i.start,i.end,i.restricted??false]),[[390,450,false],[450,510,true]]);
+ assert.equal(p.hours[0].week[4][1].end,570);
+ assert.equal(p.hours[0].week[0][1].ticketSalesClosed,true);
+ assert.equal(p.hours[1].week[2][0].restricted,true);
+ assert.equal(p.hours[0].week[5].length,0);
+ assert.deepEqual(p.exceptions.map(e=>[e.from,e.to,e.intervals]),[["2026-12-31","2027-01-01",[]]]);
+ Object.assign(s,{hours:p.hours,exceptions:p.exceptions,sources:{...s.sources,hours:source,hoursSupplement:p.hoursSupplement}});
+ route.applyDetails(f,s,p);
+ assert.equal(s.memberSwimming,undefined);
+ assert.equal(s.amenities.gym.available,true);assert.equal(s.amenities.sauna.available,true);
+ assert.match(s.visit.notes[0],/offentlig morgensvømning/);
+ assert.equal(s.visit.links[0].url,islevHoursUrl);
+ assert.match(s.visit.notes.at(-1),/Foreningen optager motionssvømmere/);
+ assert.equal(route.matches(f,s),true);assert.ok(isCatalogue(d));
+ const changed=copy();changed.s.visit.notes.push("Independently changed visitor information");
+ assert.equal(route.matches(changed.f,changed.s),false);
+ const old=s.sources.hours.checkedAt;s.sources.hours.checkedAt="2026-12-31T13:00:00Z";assert.equal(route.matches(f,s),false);s.sources.hours.checkedAt=old;
+ assert.equal(islevPublicRoute(f,new Date("2027-02-01T00:00:00Z")),undefined);
+});
+
+test("Independent tariff changes do not invalidate the reviewed cashier cutoff",()=>{
+ const article={title:"Islevbadet | Rødovre Kommune",canonical:islevHoursUrl.replace("/aabningstider","/om-islevbadet"),headings:["Islevbadet"],text:"Islevbadet Kassen lukker 1 time før lukketid Kontakt og adresse Islevbadet Nørrevangen 8 2610 Rødovre Kassen lukker 1 time før lukketid Priser: Voksne 40 kr."};
+ assert.equal(islevCashierEvidence(article),true);
+ assert.equal(islevCashierEvidence({...article,text:article.text.replace("40 kr.","65 kr.")}),true);
+ assert.equal(islevCashierEvidence({...article,text:article.text.replace("1 time","30 minutter")}),false);
+ assert.equal(islevCashierEvidence({...article,text:article.text+" Kassen er lukket i dag"}),false);
+});

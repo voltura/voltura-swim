@@ -1,3 +1,5 @@
+import { mariebadPdf, readMariebadPoolGuide } from "./aland-pool-reviews.mjs";
+import { isDeepStrictEqual } from "node:util";
 import {readFrederiksbergLayout} from "./danish-frederiksberg-layout.mjs";
 import {vejleTariffUrl,readVejleTariffDocument} from "./danish-vejle-tariff-source.mjs";
 import {sauna85TariffUrl,readSauna85Tariff} from "./danish-spa-ticket-source.mjs";
@@ -33,7 +35,7 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     if(rule.url===sauna85TariffUrl&&rule.cssTariff===true)page.readDocument=readSauna85Tariff;
     if(rule.url===hobroPricePoster&&rule.imagePoster===true)page.readDocument=readHobroTariffPoster;
     if(rule.imagePoster===true&&herningPricePosters.includes(rule.url))page.readDocument=readHerningTariffPoster;
-    if (rule.pdfPage) page.readDocument = rule.url === vejleTariffUrl ? readVejleTariffDocument : rule.url === roedbyTariffUrl ? readRoedbyTariffDocument : rule.url === aalborgTariffUrl ? readAalborgTariffDocument : readNordicVisitorDocument;
+    if (rule.pdfPage) page.readDocument = rule.url === mariebadPdf ? readMariebadPoolGuide : rule.url === vejleTariffUrl ? readVejleTariffDocument : rule.url === roedbyTariffUrl ? readRoedbyTariffDocument : rule.url === aalborgTariffUrl ? readAalborgTariffDocument : readNordicVisitorDocument;
     page.rules.push(rule);
     page.keys = [...new Set([...page.keys, ...articleKeys(rule)])];
   }
@@ -66,10 +68,29 @@ function matches(rule, facility, section, checkedAt) {
     Date.parse(rule.checkedAt) <= Date.parse(checkedAt);
 }
 
+// One approved 2027 change contradicts a still-fresh 2026 child tariff.
+// Let the first regular half-hourly collections confirm it as soon as due.
+// This is not an additional long-term schedule or a retroactive recheck.
+function bolungarvikTransition(page, section, checkedAt) {
+  const start = Date.parse("2027-01-01T00:00:00Z");
+  const now = Date.parse(checkedAt);
+  if (section.id !== "is-sundlaug-bolungarvikur" || now < start || now >= start + 2 * 60 * 60 * 1000) return;
+  const rule = page.rules.find(r => r.sectionId === section.id && r.from === "2027-01-01T00:00:00Z" &&
+    r.url === "https://www.bolungarvik.is/stjornsysla/upplysingar-og-midlun/frettir-og-tilkynningar/fjarhagsaaetlun-2027-samthykkt");
+  const [active] = section.admission ?? [];
+  if (!rule?.previous || section.admission?.length !== 1 ||
+      !Number.isFinite(Date.parse(active.checkedAt)) || Date.parse(active.checkedAt) > now) return;
+  if (Date.parse(active.checkedAt) >= start &&
+      isDeepStrictEqual(active, { ...rule.offer, url: rule.url, checkedAt: active.checkedAt })) return "done";
+  if (isDeepStrictEqual(active, { ...rule.previous, checkedAt: active.checkedAt })) return "due";
+}
+
 export function nordicReviewedArticles(market, facility, checkedAt, planning = false) {
   const slot = reviewSlot(checkedAt);
   return facility.sections.flatMap(section => (bySection.get(section.id) ?? []).flatMap(page => {
-    if (!page.sectionId.startsWith(market + "-") || !planning && page.slot !== slot % page.interval) return [];
+    if (!page.sectionId.startsWith(market + "-")) return [];
+    const transition = planning ? undefined : bolungarvikTransition(page, section, checkedAt);
+    if (transition === "done" || !planning && transition !== "due" && page.slot !== slot % page.interval) return [];
     // An expired tariff must not disable measurements on the same page.
     const rules = page.rules.filter(rule => matches(rule, facility, section, checkedAt));
     if (!rules.length) return [];

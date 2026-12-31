@@ -1,3 +1,5 @@
+import { forestLagoonFaq, forestLagoonFaqFingerprint } from "./forest-lagoon-faq.mjs";
+import { createHash } from "node:crypto";
 import { federationCoursePages, federationCourseFingerprint } from "./norwegian-federation-courses.mjs";
 import { vestfoldCourses, vestfoldBabyCourses, vestfoldCourseFingerprint } from "./norwegian-vestfold-courses.mjs";
 import {odsherredTariffUrl,odsherredTariffFingerprint} from "./danish-odsherred-tariff-source.mjs";
@@ -6,7 +8,7 @@ import {manonSpaTariffUrl,manonSpaTariffFingerprint} from "./danish-spa-ticket-s
 import { slotsoebadetPriceUrl, slotsoebadetTariffFingerprint } from "./danish-slotsoebadet-tariff-source.mjs";
 import { taarnbyPriceUrls, taarnbyPriceFingerprint } from "./danish-taarnby-tariff-source.mjs";
 import { ishoejPrice, ishoejTariffFingerprint } from "./danish-herning-ishoej-tariff-source.mjs";
-import { vestbadEvents, vestbadEventsFingerprint } from "./danish-vestbad-event-source.mjs";
+import { vestbadBabyCourses, vestbadBabyswimFingerprint, vestbadWellnessDetails, vestbadEvents, vestbadEventsFingerprint } from "./danish-vestbad-event-source.mjs";
 import { grenaaProgrammeFingerprint, grenaaUrl } from "./danish-grenaa-source.mjs";
 import { kastrupHarbourSaunaArticle, kastrupHarbourSaunaUrl } from "./kastrup-harbour-sauna-source.mjs";
 import { kjellerupMultikortArticle, kjellerupEnrolmentUrl } from "./kjellerup-multikort-source.mjs";
@@ -159,6 +161,7 @@ function dgiVejleSwimTariffArticle(html,url) {
 }
 
 export function reviewedArticleFingerprint(html, url) {
+  if (url === forestLagoonFaq) return forestLagoonFaqFingerprint(html,url);
   if (federationCoursePages.has(url)) return federationCourseFingerprint(html,url);
   if (url === vestfoldCourses || url === vestfoldBabyCourses) return vestfoldCourseFingerprint(html,url);
   if(url===odsherredTariffUrl)return odsherredTariffFingerprint(html,url);
@@ -168,6 +171,19 @@ export function reviewedArticleFingerprint(html, url) {
   if(taarnbyPriceUrls.includes(url))return taarnbyPriceFingerprint(html,url);
   if(url===ishoejPrice)return ishoejTariffFingerprint(html);
   if(url===vestbadEvents)return vestbadEventsFingerprint(html);
+  if(url===vestbadBabyCourses)return vestbadBabyswimFingerprint(html);
+  if(url===vestbadWellnessDetails){
+    const page=nordicPageFingerprint(html,url);
+    const proof=[
+      "Hold Information Forsiden > Holdoversigt > Hold Information Hverdags Wellness (kun online booking) Sted: Wellness: Wellnesslokale Dato: Mandag 4. januar 2027 Tid: 18:00 - 20:00 Pris: DKK 175,00",
+      "Holdtype: Wellness - Hverdags wellness I arrangementet indgår: – 3 x saunagus – Isvand med friske øko citrus-frugter – Adgang til sauna, dampbad, infrarød helsekabine, 29 l. Koldtvandsspand, varmtvandsbassin 34 grader, indendørs loungeområde samt en wellness have m. loungeområde og koldt brus og koldtvandsspand",
+      "Der er mulighed for at benytte vores café til køb af eksempelvis saltpeeling, drikkevarer og snacks.",
+      "Du skal være fyldt 16 år men skal være i følgeskab med en voksen over 18 år",
+      "Adgang til omklædning 15 minutter inden arrangementet starter Når arrangementet er slut har du 30 min. til at bade og klæde om og til at være helt ude af omklædningen"
+    ];
+    if(page.title!=="Vestbad"||!proof.every(p=>page.text.includes(p))||/aflyst|annulleret|flyttet/iu.test(page.text))throw Error("Vestbad reviewed wellness details changed");
+    const text=proof.join("\n");return {text,digest:createHash("sha256").update(text).digest("hex")};
+  }
   if(url===grenaaUrl)return grenaaProgrammeFingerprint(html);
   if (url === kastrupHarbourSaunaUrl) return kastrupHarbourSaunaArticle(html, url);
   if (url === kjellerupEnrolmentUrl) return kjellerupMultikortArticle(html, url);
