@@ -1,0 +1,1512 @@
+[
+  {
+    "id": "fi-jamsan-uimahalli-koskikara",
+    "name": "Jämsän uimahalli Koskikara",
+    "municipality": "Jämsä",
+    "municipalityCode": "182",
+    "operator": "Jämsä",
+    "directory": "https://api.lipas.fi/v1/sports-place-types/3110",
+    "sections": [
+      {
+        "id": "fi-jamsan-uimahalli-koskikara",
+        "name": "Jämsän uimahalli Koskikara",
+        "website": "https://jamsa.fi/ajankohtaista/tiedotteet/uimahalli-avoinna-myos-paasiaisena/",
+        "environment": "indoor",
+        "address": "Koskikarantie 1, 42300 JÄMSÄNKOSKI",
+        "location": [
+          61.919655910006,
+          25.1656768989671
+        ],
+        "hours": [
+          {
+            "kind": "swim",
+            "label": "Yleisuinti",
+            "source": {
+              "url": "https://jamsa.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahalli-koskikara/",
+              "checkedAt": "2026-12-31T05:16:27.026Z"
+            },
+            "validFrom": "2026-12-27",
+            "validTo": "2027-01-31",
+            "week": [
+              [],
+              [
+                {
+                  "start": 390,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 810,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 810,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 390,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 720,
+                  "end": 1050
+                }
+              ],
+              [
+                {
+                  "start": 720,
+                  "end": 1050
+                }
+              ]
+            ],
+            "facilityOnly": true,
+            "notes": [
+              "Lipunmyynti päättyy tuntia ennen uintiajan päättymistä. Uimahallista on poistuttava 30 minuuttia uintiajan päättymisen jälkeen. Ajat eivät vahvista yksittäisen altaan tai radan saatavuutta.",
+              "Kassan lipunmyynti: ti ja pe klo 6.30–19.30, ke ja to klo 13.30–19.30, la ja su klo 12–16.30. Maanantaisin suljettu.",
+              "31.12. ja 6.1. kassan lipunmyynti klo 12–16.30; uinti päättyy klo 17.30.",
+              "Kassan sulkeutuminen ei vahvista kaikkia uimareita koskevaa viimeistä sisäänpääsyaikaa."
+            ]
+          },
+          {
+            "kind": "entry",
+            "label": "Sisäänpääsy",
+            "source": {
+              "url": "https://jamsa.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahalli-koskikara/",
+              "checkedAt": "2026-12-31T05:16:27.026Z"
+            },
+            "validFrom": "2026-12-27",
+            "validTo": "2027-01-31",
+            "week": [
+              [],
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "notes": [
+              "Viimeistä sisäänpääsyaikaa ei ole vahvistettu."
+            ]
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "kind": "swim",
+            "label": "Yleisuinti",
+            "from": "2027-01-01",
+            "to": "2027-01-01",
+            "intervals": []
+          },
+          {
+            "kind": "entry",
+            "label": "Sisäänpääsy",
+            "from": "2027-01-01",
+            "to": "2027-01-01",
+            "intervals": []
+          },
+          {
+            "kind": "swim",
+            "label": "Yleisuinti",
+            "from": "2026-12-31",
+            "to": "2026-12-31",
+            "intervals": [
+              {
+                "start": 720,
+                "end": 1050
+              }
+            ]
+          },
+          {
+            "kind": "swim",
+            "label": "Yleisuinti",
+            "from": "2027-01-06",
+            "to": "2027-01-06",
+            "intervals": [
+              {
+                "start": 720,
+                "end": 1050
+              }
+            ]
+          }
+        ],
+        "notices": [],
+        "pools": [
+          {
+            "name": "Pääallas",
+            "length": 25,
+            "kind": "lap",
+            "temperature": 27,
+            "temperatureSource": {
+              "url": "https://api.lipas.fi/v1/sports-places/505829",
+              "checkedAt": "2026-12-07T17:43:22.149Z"
+            }
+          },
+          {
+            "name": "Allas 2",
+            "length": 10.5,
+            "temperature": 32,
+            "temperatureSource": {
+              "url": "https://api.lipas.fi/v1/sports-places/505829",
+              "checkedAt": "2026-12-07T17:43:22.149Z"
+            }
+          },
+          {
+            "name": "Allas 3",
+            "length": 7,
+            "temperature": 32,
+            "temperatureSource": {
+              "url": "https://api.lipas.fi/v1/sports-places/505829",
+              "checkedAt": "2026-12-07T17:43:22.149Z"
+            }
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "source": {
+              "url": "https://jamsa.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahalli-koskikara/",
+              "checkedAt": "2026-12-12T06:37:00Z"
+            },
+            "available": true
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "source": {
+              "url": "https://jamsa.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahalli-koskikara/",
+              "checkedAt": "2026-12-12T06:37:00Z"
+            },
+            "available": true
+          },
+          "classes": {
+            "source": {
+              "url": "https://jamsa.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahalli-koskikara/ohjattu-toiminta/",
+              "checkedAt": "2026-12-12T06:37:00Z"
+            },
+            "available": true
+          },
+          "accessible": {
+            "available": true,
+            "source": {
+              "url": "https://vammaiskortti.fi/Vammaiskorttikohteet/uimahalli-koskikara/",
+              "checkedAt": "2026-12-12T05:26:00.000Z"
+            }
+          },
+          "cafe": {
+            "source": {
+              "url": "https://jamsa.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahalli-koskikara/",
+              "checkedAt": "2026-12-12T06:37:00Z"
+            },
+            "available": true
+          },
+          "relaxArea": {
+            "source": {
+              "url": "https://jamsa.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahalli-koskikara/",
+              "checkedAt": "2026-12-12T06:37:00Z"
+            },
+            "available": true
+          },
+          "babysim": {
+            "available": true,
+            "source": {
+              "url": "https://jamsa.fi/wp-content/uploads/sites/2/2026/07/sivistystoimialan-taksat-ja-maksut-2026.pdf",
+              "checkedAt": "2026-12-12T22:37:00.000Z"
+            },
+            "note": "Vauva- ja perheuinti hinnastossa 2026 (14,45 €)."
+          },
+          "divingTower": {
+            "available": false,
+            "source": {
+              "url": "https://api.lipas.fi/v2/sports-sites/505829",
+              "checkedAt": "2026-12-30T04:56:04.588Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://jamsa.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahalli-koskikara/",
+            "checkedAt": "2026-12-31T05:16:27.026Z"
+          },
+          "facts": {
+            "url": "https://api.lipas.fi/v1/sports-places/505829",
+            "checkedAt": "2026-12-07T17:43:22.149Z"
+          },
+          "visit": {
+            "url": "https://jamsa.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahalli-koskikara/",
+            "checkedAt": "2026-12-30T04:24:02.029Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Lipunmyynnin päätyttyä saa uida vielä tunnin. Hallista on poistuttava puolentoista tunnin kuluessa lipunmyynnin päättymisestä."
+          ],
+          "links": [
+            {
+              "title": "Aukiolo ja sisäänpääsy",
+              "url": "https://jamsa.fi/ajankohtaista/tiedotteet/uimahalli-avoinna-myos-paasiaisena/"
+            },
+            {
+              "title": "LIPAS · Jyväskylän yliopisto",
+              "url": "https://api.lipas.fi/v1/sports-places/505829"
+            },
+            {
+              "title": "CC BY 4.0",
+              "url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            {
+              "title": "Käyntitiedot",
+              "url": "https://jamsa.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahalli-koskikara/"
+            }
+          ]
+        },
+        "contact": {
+          "phone": "040 712 2521",
+          "phoneSource": "https://api.lipas.fi/v1/sports-places/505829",
+          "email": "katja.pohjoismaki@jamsa.fi",
+          "emailSource": "https://api.lipas.fi/v1/sports-places/505829"
+        },
+        "photos": [
+          {
+            "url": "https://jamsa.fi/wp-content/uploads/sites/2/2022/04/uimarit.jpg",
+            "source": "https://jamsa.fi/ajankohtaista/tiedotteet/uimahalli-avoinna-myos-paasiaisena/",
+            "publisher": "Jämsä",
+            "caption": "Simbassäng",
+            "cover": false
+          },
+          {
+            "url": "https://jamsa.fi/wp-content/uploads/sites/2/2022/04/uimahalli-sisalta-1024x682.jpg",
+            "source": "https://jamsa.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahalli-koskikara/",
+            "publisher": "Jämsä",
+            "caption": "Simbassäng i Jämsän uimahalli Koskikara",
+            "cover": true
+          }
+        ],
+        "admission": [
+          {
+            "url": "https://jamsa.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahalli-koskikara/hinnasto/",
+            "checkedAt": "2026-12-12T04:56:00.000Z",
+            "title": "Hinnasto (voimassa 1.1.–31.12.2026)",
+            "prices": [
+              "Kertalippu aikuiset 9,15 €",
+              "Kertalippu eläkeläiset, lapset 5–17 v, työttömät, vammaiset, invalidit, opiskelijat ja varusmiehet 6,05 €",
+              "Perhelippu (2 aikuista ja 2 lasta tai 1 aikuinen ja 3 lasta) 21,90 €, perheen muut lapset 5–17 v 3,10 €",
+              "Aamu-uinti (aamun ensimmäinen aukiolotunti) 5,20 €",
+              "Sarjakortti 5× 43,30/28,85 €, 10× 74,65/49,30 € (aikuiset/alennettu); aamu-uinti 10× 50,80 €",
+              "Kausikortti 1 kk 70,70/44,30 €, 3 kk 191,15/119,45 €, 12 kk 470,90/292,15 € (aikuiset/alennettu)",
+              "Asiakaskortin lunastusmaksu 8,15 €",
+              "Lupa liikkua -seniori- ja vammaispassi 70 €/12 kk + asiakaskorttimaksu (jämsäläisille)"
+            ],
+            "terms": [
+              "Sarjakortit voimassa kaksi vuotta ostohetkestä.",
+              "Sulkuajoilla (juhlapyhät, kesän n. 2 kk huoltotauko) ei ole vaikutusta kausikortin voimassaoloon tai hintaan."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fi-uimahalli-lahde",
+    "name": "Uimahalli Lähde",
+    "municipality": "Oulainen",
+    "municipalityCode": "563",
+    "operator": "Oulainen",
+    "directory": "https://api.lipas.fi/v1/sports-place-types/3110",
+    "sections": [
+      {
+        "id": "fi-uimahalli-lahde",
+        "name": "Uimahalli Lähde",
+        "website": "https://www.oulainen.fi/uimahalli-lahde",
+        "environment": "indoor",
+        "address": "Uimarinkatu 2, 86300 Oulainen",
+        "location": [
+          64.26897469161976,
+          24.842929262418853
+        ],
+        "hours": [
+          {
+            "label": "Yleisöuinti",
+            "kind": "swim",
+            "week": [
+              [
+                {
+                  "start": 840,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 390,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 840,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 390,
+                  "end": 450
+                },
+                {
+                  "start": 840,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 840,
+                  "end": 1170
+                }
+              ],
+              [
+                {
+                  "start": 660,
+                  "end": 1050
+                }
+              ],
+              []
+            ],
+            "validFrom": "2026-12-08",
+            "validTo": "2026-12-13",
+            "source": {
+              "url": "https://www.oulainen.fi/uimahalli-lahde",
+              "checkedAt": "2026-12-14T06:46:04.214Z"
+            },
+            "notes": []
+          },
+          {
+            "label": "Lipunmyynti",
+            "kind": "entry",
+            "week": [
+              [
+                {
+                  "start": 840,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 390,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 840,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 840,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 840,
+                  "end": 1140
+                }
+              ],
+              [
+                {
+                  "start": 660,
+                  "end": 1020
+                }
+              ],
+              []
+            ],
+            "validFrom": "2026-12-08",
+            "validTo": "2026-12-13",
+            "source": {
+              "url": "https://www.oulainen.fi/uimahalli-lahde",
+              "checkedAt": "2026-12-14T06:46:04.214Z"
+            },
+            "notes": []
+          },
+          {
+            "label": "Yleisöuinti",
+            "kind": "swim",
+            "week": [
+              [
+                {
+                  "start": 840,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 840,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 840,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 840,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 840,
+                  "end": 1170
+                }
+              ],
+              [
+                {
+                  "start": 660,
+                  "end": 1050
+                }
+              ],
+              []
+            ],
+            "validFrom": "2026-12-14",
+            "validTo": "2026-12-20",
+            "source": {
+              "url": "https://www.oulainen.fi/uimahalli-lahde",
+              "checkedAt": "2026-12-14T06:46:04.214Z"
+            },
+            "notes": []
+          },
+          {
+            "label": "Lipunmyynti",
+            "kind": "entry",
+            "week": [
+              [
+                {
+                  "start": 840,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 840,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 840,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 840,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 840,
+                  "end": 1140
+                }
+              ],
+              [
+                {
+                  "start": 660,
+                  "end": 1020
+                }
+              ],
+              []
+            ],
+            "validFrom": "2026-12-14",
+            "validTo": "2026-12-20",
+            "source": {
+              "url": "https://www.oulainen.fi/uimahalli-lahde",
+              "checkedAt": "2026-12-14T06:46:04.214Z"
+            },
+            "notes": []
+          },
+          {
+            "label": "Yleisöuinti",
+            "kind": "swim",
+            "week": [
+              [
+                {
+                  "start": 720,
+                  "end": 1170
+                }
+              ],
+              [
+                {
+                  "start": 720,
+                  "end": 1170
+                }
+              ],
+              [
+                {
+                  "start": 660,
+                  "end": 1050
+                }
+              ],
+              [],
+              [],
+              [],
+              []
+            ],
+            "validFrom": "2026-12-21",
+            "validTo": "2026-12-27",
+            "source": {
+              "url": "https://www.oulainen.fi/uimahalli-lahde",
+              "checkedAt": "2026-12-14T06:46:04.214Z"
+            },
+            "notes": []
+          },
+          {
+            "label": "Lipunmyynti",
+            "kind": "entry",
+            "week": [
+              [
+                {
+                  "start": 720,
+                  "end": 1140
+                }
+              ],
+              [
+                {
+                  "start": 720,
+                  "end": 1140
+                }
+              ],
+              [
+                {
+                  "start": 660,
+                  "end": 1020
+                }
+              ],
+              [],
+              [],
+              [],
+              []
+            ],
+            "validFrom": "2026-12-21",
+            "validTo": "2026-12-27",
+            "source": {
+              "url": "https://www.oulainen.fi/uimahalli-lahde",
+              "checkedAt": "2026-12-14T06:46:04.214Z"
+            },
+            "notes": []
+          },
+          {
+            "label": "Yleisöuinti",
+            "kind": "swim",
+            "week": [
+              [
+                {
+                  "start": 720,
+                  "end": 1170
+                }
+              ],
+              [
+                {
+                  "start": 720,
+                  "end": 1170
+                }
+              ],
+              [
+                {
+                  "start": 720,
+                  "end": 1170
+                }
+              ],
+              [
+                {
+                  "start": 660,
+                  "end": 1050
+                }
+              ],
+              [],
+              [
+                {
+                  "start": 660,
+                  "end": 1050
+                }
+              ],
+              []
+            ],
+            "validFrom": "2026-12-28",
+            "validTo": "2027-01-03",
+            "source": {
+              "url": "https://www.oulainen.fi/uimahalli-lahde",
+              "checkedAt": "2026-12-14T06:46:04.214Z"
+            },
+            "notes": []
+          },
+          {
+            "label": "Lipunmyynti",
+            "kind": "entry",
+            "week": [
+              [
+                {
+                  "start": 720,
+                  "end": 1140
+                }
+              ],
+              [
+                {
+                  "start": 720,
+                  "end": 1140
+                }
+              ],
+              [
+                {
+                  "start": 720,
+                  "end": 1140
+                }
+              ],
+              [
+                {
+                  "start": 660,
+                  "end": 1020
+                }
+              ],
+              [],
+              [
+                {
+                  "start": 660,
+                  "end": 1020
+                }
+              ],
+              []
+            ],
+            "validFrom": "2026-12-28",
+            "validTo": "2027-01-03",
+            "source": {
+              "url": "https://www.oulainen.fi/uimahalli-lahde",
+              "checkedAt": "2026-12-14T06:46:04.214Z"
+            },
+            "notes": []
+          },
+          {
+            "label": "Yleisöuinti",
+            "kind": "swim",
+            "week": [
+              [
+                {
+                  "start": 720,
+                  "end": 1170
+                }
+              ],
+              [
+                {
+                  "start": 720,
+                  "end": 1170
+                }
+              ],
+              [],
+              [
+                {
+                  "start": 720,
+                  "end": 1170
+                }
+              ],
+              [
+                {
+                  "start": 720,
+                  "end": 1170
+                }
+              ],
+              [
+                {
+                  "start": 660,
+                  "end": 1050
+                }
+              ],
+              []
+            ],
+            "validFrom": "2027-01-04",
+            "validTo": "2027-01-10",
+            "source": {
+              "url": "https://www.oulainen.fi/uimahalli-lahde",
+              "checkedAt": "2026-12-14T06:46:04.214Z"
+            },
+            "notes": []
+          },
+          {
+            "label": "Lipunmyynti",
+            "kind": "entry",
+            "week": [
+              [
+                {
+                  "start": 720,
+                  "end": 1140
+                }
+              ],
+              [
+                {
+                  "start": 720,
+                  "end": 1140
+                }
+              ],
+              [],
+              [
+                {
+                  "start": 720,
+                  "end": 1140
+                }
+              ],
+              [
+                {
+                  "start": 720,
+                  "end": 1140
+                }
+              ],
+              [
+                {
+                  "start": 660,
+                  "end": 1020
+                }
+              ],
+              []
+            ],
+            "validFrom": "2027-01-04",
+            "validTo": "2027-01-10",
+            "source": {
+              "url": "https://www.oulainen.fi/uimahalli-lahde",
+              "checkedAt": "2026-12-14T06:46:04.214Z"
+            },
+            "notes": []
+          }
+        ],
+        "holidays": [],
+        "exceptions": [],
+        "notices": [],
+        "pools": [
+          {
+            "name": "Pääallas",
+            "length": 25,
+            "kind": "lap",
+            "temperature": 27,
+            "temperatureSource": {
+              "url": "https://api.lipas.fi/v1/sports-places/529636",
+              "checkedAt": "2026-12-07T17:43:22.149Z"
+            }
+          },
+          {
+            "name": "Monitoimiallas",
+            "temperature": [
+              30,
+              30
+            ],
+            "temperatureSource": {
+              "url": "https://www.oulainen.fi/uimahalli-lahde",
+              "checkedAt": "2026-12-12T09:40:00.000Z"
+            }
+          },
+          {
+            "name": "Lastenallas",
+            "temperature": [
+              30,
+              30
+            ],
+            "temperatureSource": {
+              "url": "https://www.oulainen.fi/uimahalli-lahde",
+              "checkedAt": "2026-12-12T09:40:00.000Z"
+            }
+          },
+          {
+            "name": "Taaperoallas",
+            "temperature": [
+              30,
+              30
+            ],
+            "temperatureSource": {
+              "url": "https://www.oulainen.fi/uimahalli-lahde",
+              "checkedAt": "2026-12-12T09:40:00.000Z"
+            }
+          },
+          {
+            "name": "Kylmäkaivo",
+            "temperature": [
+              7,
+              7
+            ],
+            "temperatureSource": {
+              "url": "https://www.oulainen.fi/uimahalli-lahde",
+              "checkedAt": "2026-12-12T09:40:00.000Z"
+            }
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://www.oulainen.fi/uimahalli-lahde",
+              "checkedAt": "2026-12-12"
+            },
+            "note": "Invasaunat ja invapesutilat (invasaunat lämpenevät rajoitetusti)."
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": true,
+            "source": {
+              "url": "https://www.oulainen.fi/uimahalli-lahde",
+              "checkedAt": "2026-12-12T06:42:00Z"
+            }
+          },
+          "relaxArea": {
+            "available": true,
+            "source": {
+              "url": "https://www.oulainen.fi/uimahalli-lahde",
+              "checkedAt": "2026-12-12T05:42:00.000Z"
+            }
+          },
+          "cafe": {
+            "available": true,
+            "source": {
+              "url": "https://www.oulainen.fi/uimahalli-lahde",
+              "checkedAt": "2026-12-12T06:42:00Z"
+            }
+          },
+          "accessible": {
+            "available": true,
+            "source": {
+              "url": "https://www.oulainen.fi/uimahalli-lahde",
+              "checkedAt": "2026-12-12T06:42:00Z"
+            }
+          },
+          "babysim": {
+            "available": true,
+            "source": {
+              "url": "https://www.oulainen.fi/uimahalli-lahde",
+              "checkedAt": "2026-12-12T06:42:00Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://www.oulainen.fi/uimahalli-lahde",
+            "checkedAt": "2026-12-14T06:46:04.214Z"
+          },
+          "facts": {
+            "url": "https://api.lipas.fi/v1/sports-places/529636",
+            "checkedAt": "2026-12-07T17:43:22.149Z"
+          },
+          "poolMeasurements": {
+            "url": "https://www.oulainen.fi/uimahalli-lahde",
+            "checkedAt": "2026-12-12T09:40:00.000Z"
+          },
+          "visit": {
+            "url": "https://www.oulainen.fi/uimahalli-lahde",
+            "checkedAt": "2026-12-30T04:25:58.469Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Kysy löytötavaroita lipunmyynnistä. Halli säilyttää tavaroita kolme kuukautta."
+          ],
+          "links": [
+            {
+              "title": "Aukiolo ja sisäänpääsy",
+              "url": "https://www.oulainen.fi/uimahalli-lahde"
+            },
+            {
+              "title": "LIPAS · Jyväskylän yliopisto",
+              "url": "https://api.lipas.fi/v1/sports-places/529636"
+            },
+            {
+              "title": "CC BY 4.0",
+              "url": "https://creativecommons.org/licenses/by/4.0/"
+            }
+          ]
+        },
+        "contact": {
+          "phone": "Myynti: 044 4793 355, Uinninvalvonta: 044 4793 354",
+          "phoneSource": "https://api.lipas.fi/v1/sports-places/529636",
+          "email": "uimahalli@oulainen.fi",
+          "emailSource": "https://api.lipas.fi/v1/sports-places/529636"
+        },
+        "photos": [
+          {
+            "url": "https://www.oulainen.fi/sites/oulainen.fi/files/Monitoimiallas%20jumppa.jpg",
+            "source": "https://www.oulainen.fi/uimahalli-lahde",
+            "publisher": "Oulainen",
+            "caption": "Simbassäng",
+            "cover": false
+          },
+          {
+            "url": "https://www.oulainen.fi/sites/oulainen.fi/files/Ulkokuva.jpg",
+            "source": "https://www.oulainen.fi/uimahalli-lahde",
+            "publisher": "Oulainen",
+            "caption": "Exteriör, Uimahalli Lähde, Oulainen",
+            "cover": true
+          },
+          {
+            "url": "https://www.oulainen.fi/sites/oulainen.fi/files/Lastenallas.JPG",
+            "source": "https://www.oulainen.fi/uimahalli-lahde",
+            "publisher": "Oulainen",
+            "caption": "Lastenallas i Uimahalli Lähde, Oulainen",
+            "cover": false
+          }
+        ],
+        "admission": [
+          {
+            "url": "https://www.oulainen.fi/uimahalli-lahde",
+            "checkedAt": "2026-12-12T03:30:00.000Z",
+            "title": "Hinnasto 1.3.2025 alkaen",
+            "prices": [
+              "Aikuiset 7,50 €",
+              "Lapset 4–15 vuotta 3,50 €",
+              "Opiskelijat, eläkeläiset, varusmiehet ja työttömät 5,50 €",
+              "Perhelippu (1+2) 13 €",
+              "Perhelippu (2+3) 23 €"
+            ],
+            "terms": [
+              "Oulaistelaiset yli 80-vuotiaat maksutta.",
+              "Tiistaisin klo 11–13 alennus -30 %.",
+              "Kaikukortti käy maksuvälineenä."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fi-vaasan-uimahalli",
+    "name": "Vaasan uimahalli",
+    "municipality": "Vaasa",
+    "municipalityCode": "905",
+    "operator": "Vaasa",
+    "directory": "https://api.lipas.fi/v1/sports-place-types/3110",
+    "sections": [
+      {
+        "id": "fi-vaasan-uimahalli",
+        "name": "Vaasan uimahalli",
+        "website": "https://www.vaasa.fi/liikunta/",
+        "environment": "indoor",
+        "address": "Hietalahdenkatu 8, 65100 Vaasa",
+        "location": [
+          63.0867165912086,
+          21.6205307837635
+        ],
+        "hours": [
+          {
+            "label": "Yleisöuinti",
+            "kind": "swim",
+            "week": [
+              [
+                {
+                  "start": 390,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 390,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 390,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 1050
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 1050
+                }
+              ]
+            ],
+            "validFrom": "2026-12-30",
+            "validTo": "2027-01-31",
+            "source": {
+              "url": "https://www.vaasa.fi/liikunta/uimahalli/aukioloajat-ja-yhteystiedot/",
+              "checkedAt": "2026-12-31T05:16:27.026Z"
+            },
+            "notes": [
+              "Uintiaika on kolme tuntia."
+            ]
+          },
+          {
+            "label": "Kassa",
+            "kind": "entry",
+            "week": [
+              [
+                {
+                  "start": 390,
+                  "end": 1185
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 1185
+                }
+              ],
+              [
+                {
+                  "start": 390,
+                  "end": 1185
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 1125
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 1125
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 1005
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 1005
+                }
+              ]
+            ],
+            "validFrom": "2026-12-30",
+            "validTo": "2027-01-31",
+            "source": {
+              "url": "https://www.vaasa.fi/liikunta/uimahalli/aukioloajat-ja-yhteystiedot/",
+              "checkedAt": "2026-12-31T05:16:27.026Z"
+            },
+            "notes": []
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "from": "2026-12-31",
+            "to": "2026-12-31",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 1050
+              }
+            ]
+          },
+          {
+            "from": "2027-01-01",
+            "to": "2027-01-01",
+            "kind": "swim",
+            "intervals": []
+          },
+          {
+            "from": "2027-01-05",
+            "to": "2027-01-05",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 1050
+              }
+            ]
+          },
+          {
+            "from": "2027-01-06",
+            "to": "2027-01-06",
+            "kind": "swim",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-31",
+            "to": "2026-12-31",
+            "kind": "entry",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 1005
+              }
+            ]
+          },
+          {
+            "from": "2027-01-01",
+            "to": "2027-01-01",
+            "kind": "entry",
+            "intervals": []
+          },
+          {
+            "from": "2027-01-05",
+            "to": "2027-01-05",
+            "kind": "entry",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 1005
+              }
+            ]
+          },
+          {
+            "from": "2027-01-06",
+            "to": "2027-01-06",
+            "kind": "entry",
+            "intervals": []
+          }
+        ],
+        "notices": [],
+        "pools": [
+          {
+            "name": "Pääallas",
+            "length": 50,
+            "kind": "lap",
+            "temperature": 27,
+            "temperatureSource": {
+              "url": "https://api.lipas.fi/v1/sports-places/506009",
+              "checkedAt": "2026-12-07T17:43:22.149Z"
+            }
+          },
+          {
+            "name": "Allas 2",
+            "length": 25,
+            "kind": "lap",
+            "temperature": 29,
+            "temperatureSource": {
+              "url": "https://api.lipas.fi/v1/sports-places/506009",
+              "checkedAt": "2026-12-07T17:43:22.149Z"
+            }
+          },
+          {
+            "name": "Allas 3",
+            "length": 8.5,
+            "temperature": 29,
+            "temperatureSource": {
+              "url": "https://api.lipas.fi/v1/sports-places/506009",
+              "checkedAt": "2026-12-07T17:43:22.149Z"
+            }
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://www.vaasa.fi/liikunta/",
+              "checkedAt": "2026-12-07T17:43:22.149Z"
+            }
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": true,
+            "source": {
+              "url": "https://www.vaasa.fi/liikunta/uimahalli/",
+              "checkedAt": "2026-12-12T05:41:00.000Z"
+            }
+          },
+          "classes": {
+            "available": true,
+            "source": {
+              "url": "https://www.vaasa.fi/liikunta/uimahalli/",
+              "checkedAt": "2026-12-12T05:41:00.000Z"
+            }
+          },
+          "divingTower": {
+            "available": true,
+            "source": {
+              "url": "https://www.vaasa.fi/liikunta/uimahalli/",
+              "checkedAt": "2026-12-12T05:41:00.000Z"
+            }
+          },
+          "cafe": {
+            "available": true,
+            "source": {
+              "url": "https://www.vaasa.fi/liikunta/uimahalli/",
+              "checkedAt": "2026-12-12T05:41:00.000Z"
+            }
+          },
+          "accessible": {
+            "available": true,
+            "source": {
+              "url": "https://www.vaasa.fi/liikunta/uimahalli/",
+              "checkedAt": "2026-12-12T06:53:00Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://www.vaasa.fi/liikunta/uimahalli/aukioloajat-ja-yhteystiedot/",
+            "checkedAt": "2026-12-31T05:16:27.026Z"
+          },
+          "facts": {
+            "url": "https://api.lipas.fi/v1/sports-places/506009",
+            "checkedAt": "2026-12-07T17:43:22.149Z"
+          },
+          "visit": {
+            "url": "https://www.vaasa.fi/liikunta/uimahalli/uimahallin-hinnasto/",
+            "checkedAt": "2026-12-30T04:23:52.715Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Uimahallin kassalta voi vuokrata pyyhkeen, uimahousut tai uimapuvun."
+          ],
+          "links": [
+            {
+              "title": "Aukiolo ja sisäänpääsy",
+              "url": "https://www.vaasa.fi/liikunta/"
+            },
+            {
+              "title": "LIPAS · Jyväskylän yliopisto",
+              "url": "https://api.lipas.fi/v1/sports-places/506009"
+            },
+            {
+              "title": "CC BY 4.0",
+              "url": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            {
+              "title": "Käyntitiedot",
+              "url": "https://www.vaasa.fi/liikunta/uimahalli/uimahallin-hinnasto/"
+            }
+          ]
+        },
+        "contact": {
+          "phone": "040-6358118",
+          "phoneSource": "https://api.lipas.fi/v1/sports-places/506009",
+          "email": "uimahalli.kassa@vaasa.fi",
+          "emailSource": "https://api.lipas.fi/v1/sports-places/506009"
+        },
+        "photos": [
+          {
+            "url": "https://www.vaasa.fi/wp-content/uploads/2026/03/uimahalli_-sanna_raback_37-1920x1280.jpg",
+            "source": "https://www.vaasa.fi/liikunta/",
+            "publisher": "Vaasa",
+            "caption": "Simbassäng",
+            "cover": false
+          },
+          {
+            "url": "https://www.vaasa.fi/wp-content/uploads/2026/06/lastenallas-2.jpg",
+            "source": "https://www.vaasa.fi/liikunta/uimahalli/altaat-tilat-ja-palvelut/",
+            "publisher": "Vaasan kaupunki",
+            "caption": "Vaasan uimahallin lastenallas, Vaasa",
+            "cover": true
+          },
+          {
+            "url": "https://www.vaasa.fi/wp-content/uploads/2026/06/lastenallas-5-.jpg",
+            "source": "https://www.vaasa.fi/liikunta/uimahalli/altaat-tilat-ja-palvelut/",
+            "publisher": "Vaasan kaupunki",
+            "caption": "Vaasan uimahallin opetusallas, Vaasa",
+            "cover": false
+          },
+          {
+            "url": "https://www.vaasa.fi/wp-content/uploads/2026/03/uimahalli_-sanna_raback_36-1920x1280.jpg",
+            "source": "https://www.vaasa.fi/liikunta/uimahalli/",
+            "publisher": "Vaasan kaupunki / Sanna Raback",
+            "caption": "Vaasan uimahallin rata-allas, Vaasa",
+            "cover": false
+          },
+          {
+            "url": "https://www.vaasa.fi/wp-content/uploads/2026/03/uimahalli_-sanna_raback_42-1920x1280.jpg",
+            "source": "https://www.vaasa.fi/en/sports/swimming-hall/opening-hours-and-contact-information/",
+            "publisher": "Vaasan kaupunki / Sanna Raback",
+            "caption": "Vaasan uimahalli ulkoa, Vaasa",
+            "cover": false
+          }
+        ],
+        "admission": [
+          {
+            "url": "https://www.vaasa.fi/liikunta/uimahalli/uimahallin-hinnasto/",
+            "checkedAt": "2026-12-12T03:54:00.000Z",
+            "title": "Uimahallin kertamaksut",
+            "prices": [
+              "Aikuiset kertamaksu 6,80 €",
+              "Lapset 4–12 v. kertamaksu 3,90 €",
+              "Lapset 13–17 v. kertamaksu 5 €",
+              "0–3-vuotiaat maksutta",
+              "Alennusryhmät (eläkeläiset, opiskelijat, työttömät, varusmiehet ja siviilipalvelusmiehet, kriisinhallintaveteraanit) kertamaksu 5 €",
+              "Aamu-uinti ma, ke ja pe klo 6.30–8.00 kertamaksu 5 €",
+              "Happy Hour ti–pe klo 12–14 kertamaksu 4 €",
+              "Sarjalippu 10 kpl: aikuiset 62,30 €, lapset 4–12 v. 34,70 €, lapset 13–17 v. ja alennusryhmät 46,50 €",
+              "Rintamamies-/rintamapalvelutunnuksen saaneet, sotainvalidit ja heidän puolisonsa maksutta"
+            ],
+            "terms": [
+              "Hintaan sisältyvät uinnin lisäksi kuntosalin käyttö ja vesijumpat.",
+              "Uusi hinnasto voimaan 1.1.2027 (aikuiset 7,40 €, lapset 4–12 v. 2 €; kulttuuri- ja liikuntalautakunta 20.10.2026) — recheck before 2027.",
+              "Sarja-/kuukausikorttiin kestorannekemaksu 9,20 € ensimmäisellä kerralla; sarjaranneke voimassa kaksi vuotta ostopäivästä."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fi-dyynin-sauna-hanko",
+    "name": "Dyynin sauna",
+    "municipality": "Hanko",
+    "municipalityCode": "078",
+    "operator": "Dyyni",
+    "directory": "https://www.dyynihanko.fi/sauna",
+    "sections": [
+      {
+        "id": "fi-dyynin-sauna-hanko",
+        "name": "Dyynin sauna",
+        "website": "https://www.dyynihanko.fi/sauna",
+        "environment": "mixed",
+        "address": "Tulliniemen Rantapolku 11, 10940 Hanko",
+        "reservationOnly": true,
+        "hours": [],
+        "holidays": [],
+        "exceptions": [],
+        "notices": [],
+        "pools": [],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://www.dyynihanko.fi/sauna",
+              "checkedAt": "2026-12-12T05:08:00.000Z"
+            }
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": null
+          },
+          "babysim": {
+            "available": null
+          },
+          "divingTower": {
+            "available": null
+          },
+          "cafe": {
+            "available": true,
+            "source": {
+              "url": "https://www.dyynihanko.fi/sauna",
+              "checkedAt": "2026-12-12T20:45:00.000Z"
+            },
+            "note": "Ravintolan tarjoilut yhdistettävissä saunavuoroon; ravintola talvitauolla 31.10. alkaen."
+          },
+          "accessible": {
+            "available": null
+          },
+          "relaxArea": {
+            "available": true,
+            "source": {
+              "url": "https://www.dyynihanko.fi/sauna",
+              "checkedAt": "2026-12-12T20:45:00.000Z"
+            },
+            "note": "Saunan olohuone vilvoitteluun; talvitauko koskee yleisiä vuoroja."
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "admission": [
+          {
+            "url": "https://www.dyynihanko.fi/sauna",
+            "checkedAt": "2026-12-12T05:08:00.000Z",
+            "title": "Yleinen saunavuoro / tilaussauna",
+            "prices": [
+              "Yleinen saunavuoro 12 €/saunoja",
+              "Tilaussauna ma–to 120 € / 90 min, pe–su 150 € / 90 min (kesä–elokuussa 150/180 €)",
+              "Pyyhevuokra 4 €/kpl (tilaussauna)"
+            ],
+            "terms": [
+              "Yleisiä saunavuoroja järjestetään satunnaisesti; ajankohdat ilmoitetaan etusivulla ja varataan sähköpostilla info@dyynihanko.fi.",
+              "Ravintola/sauna talvitauolla 31.10. alkaen (uudelleenavautumista ei julkaistu) — tarkista ajankohtainen tilanne ennen käyntiä.",
+              "Ristiriita: etusivu ilmoittaa talvitauon 31.10. alkaen (avautumista ei julkaistu), saunasivu sanoo tilaussaunan olevan varattavissa ympäri vuoden — varmista saatavuus sähköpostilla, myös joulun aika."
+            ]
+          }
+        ],
+        "sources": {
+          "hours": {
+            "url": "https://www.dyynihanko.fi/sauna",
+            "checkedAt": "2026-12-12T05:08:00.000Z"
+          },
+          "facts": {
+            "url": "https://www.dyynihanko.fi/sauna",
+            "checkedAt": "2026-12-12T05:08:00.000Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Sähkösauna (max 12 hlö) Tulliniemen rannalla meren äärellä; saunan olohuone vilvoitteluun.",
+            "Talvitauko 31.10. alkaen operaattorin etusivun mukaan; yleiset vuorot satunnaisia."
+          ],
+          "links": [
+            {
+              "title": "Saunavuorot ja sisäänpääsy",
+              "url": "https://www.dyynihanko.fi/sauna"
+            }
+          ]
+        },
+        "contact": {
+          "phone": "+358 50 516 6088",
+          "phoneSource": "https://www.dyynihanko.fi/sauna",
+          "email": "info@dyynihanko.fi",
+          "emailSource": "https://www.dyynihanko.fi/sauna"
+        },
+        "photos": [
+          {
+            "url": "https://images.squarespace-cdn.com/content/v1/67d0319e13a68b7ca4a98003/a7e73282-fd85-4f55-a0fa-b682e9c356a7/WhatsApp+Image+2026-04-27+at+21.51.10.jpeg",
+            "source": "https://www.dyynihanko.fi/sauna",
+            "publisher": "Dyyni Hanko",
+            "caption": "Bastu",
+            "cover": true
+          },
+          {
+            "url": "https://images.squarespace-cdn.com/content/v1/67d0319e13a68b7ca4a98003/dec5310c-ec4b-4bd1-a6e3-ee454dfa9db9/DSC03985.JPG",
+            "source": "https://www.dyynihanko.fi/visit-dyyni",
+            "publisher": "Dyyni Hanko",
+            "caption": "Terrass vid Dyynin sauna, Hanko",
+            "cover": false
+          }
+        ]
+      }
+    ]
+  }
+]

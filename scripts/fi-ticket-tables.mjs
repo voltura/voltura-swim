@@ -2,6 +2,118 @@
 // Dates use Helsinki civil time. Future tariffs need a new download once effective.
 export const finnishTicketTables = [
   {
+    "section": "fi-vaasan-uimahalli",
+    "owner": "Vaasan uimahalli",
+    "operator": "Vaasa",
+    "code": "905",
+    "name": "Vaasan uimahalli",
+    "website": "https://www.vaasa.fi/liikunta/",
+    "address": "Hietalahdenkatu 8, 65100 Vaasa",
+    "environment": "indoor",
+    "url": "https://www.vaasa.fi/ajankohtaista/uimahallin-hinnasto-muuttuu-lasten-liput-halpenevat-senioreille-uusi-kausikortti/",
+    "previousUrl": "https://www.vaasa.fi/liikunta/uimahalli/uimahallin-hinnasto/",
+    "checkedAt": "2026-12-31T04:56:44.376Z",
+    "digest": "3ae0abb4e63b6ab7b64a92b1ad7d8d8787517aa92a5a3c9b8cdf2edccef45c8c",
+    "from": "2027-01-01",
+    "evidence": [
+      "Vaasan uimahallin uusi hinnasto tulee voimaan 1.1.2027.",
+      "Uusi kertalipun hinta on 2 euroa",
+      "Kymmenen kerran kortin uusi hinta on 18 euroa",
+      "Aikuisten kertalipun uusi hinta on 7,40 euroa",
+      "Kymmenen kerran kortin ja kuukausikortin uusi hinta on 66,60 euroa",
+      "Kausikortti kevät: 140 € Kausikortti syksy: 120 € Vuosikortti: 250 €"
+    ],
+    "offers": [
+      {
+        "title": "Uimahallin kertamaksut",
+        "prices": [
+          "Aikuiset kertamaksu 6,80 €",
+          "Lapset 4–12 v. kertamaksu 3,90 €",
+          "Lapset 13–17 v. kertamaksu 5 €",
+          "0–3-vuotiaat maksutta",
+          "Alennusryhmät (eläkeläiset, opiskelijat, työttömät, varusmiehet ja siviilipalvelusmiehet, kriisinhallintaveteraanit) kertamaksu 5 €",
+          "Aamu-uinti ma, ke ja pe klo 6.30–8.00 kertamaksu 5 €",
+          "Happy Hour ti–pe klo 12–14 kertamaksu 4 €",
+          "Sarjalippu 10 kpl: aikuiset 62,30 €, lapset 4–12 v. 34,70 €, lapset 13–17 v. ja alennusryhmät 46,50 €",
+          "Rintamamies-/rintamapalvelutunnuksen saaneet, sotainvalidit ja heidän puolisonsa maksutta"
+        ],
+        "terms": [
+          "Hintaan sisältyvät uinnin lisäksi kuntosalin käyttö ja vesijumpat.",
+          "Uusi hinnasto voimaan 1.1.2027 (aikuiset 7,40 €, lapset 4–12 v. 2 €; kulttuuri- ja liikuntalautakunta 20.10.2026) — recheck before 2027.",
+          "Sarja-/kuukausikorttiin kestorannekemaksu 9,20 € ensimmäisellä kerralla; sarjaranneke voimassa kaksi vuotta ostopäivästä."
+        ]
+      }
+    ],
+    "updated": [
+      {
+        "title": "Uimahallin hinnastomuutokset 1.1.2027 alkaen",
+        "prices": [
+          "Aikuisten kertalippu 7,40 €",
+          "Lapset 4–12 v. kertalippu 2 €",
+          "Aikuisten 10 kerran kortti 66,60 €",
+          "Aikuisten kuukausikortti 66,60 €",
+          "Lapset 4–12 v. 10 kerran kortti 18 €",
+          "Yli 65-vuotiaat kevätkausikortti 140 €, syyskausikortti 120 €, vuosikortti 250 €"
+        ],
+        "terms": [
+          "Hinnat voimassa 1.1.2027 alkaen. Muut hinnat uimahallin ajantasaisesta hinnastosta."
+        ]
+      }
+    ]
+  },
+  {
+    "section": "fi-dyynin-sauna-hanko",
+    "owner": "Dyynin sauna",
+    "operator": "Dyyni",
+    "code": "078",
+    "name": "Dyynin sauna",
+    "website": "https://www.dyynihanko.fi/sauna",
+    "address": "Tulliniemen Rantapolku 11, 10940 Hanko",
+    "environment": "mixed",
+    "reservationOnly": true,
+    "url": "https://www.dyynihanko.fi/sauna",
+    "checkedAt": "2026-12-31T04:59:44.377Z",
+    "digest": "387e563d8e1329f9da4713d8ef118a0ca9f9f7b232b696b36286be66c4ff0f6a",
+    "evidence": [
+      "Sauna on varattavissa yksityiskäyttöön ympäri vuoden.",
+      "Maanantai - torstai 120 € Perjantai - sunnuntai 150 € Kesä-elokuussa ma–to 150 € pe–su 180 €",
+      "Hinta sisältää 90 minuutin saunavuoron",
+      "Hinta sisältää 12 saunojaa, lisäsaunojat 10 €/henkilö.",
+      "Yleiset saunavuorot löydät etusivulta. hinta 12e/ saunoja",
+      "Hinnat voimassa toistaiseksi"
+    ],
+    "offers": [
+      {
+        "title": "Yleinen saunavuoro / tilaussauna",
+        "prices": [
+          "Yleinen saunavuoro 12 €/saunoja",
+          "Tilaussauna ma–to 120 € / 90 min, pe–su 150 € / 90 min (kesä–elokuussa 150/180 €)",
+          "Pyyhevuokra 4 €/kpl (tilaussauna)"
+        ],
+        "terms": [
+          "Yleisiä saunavuoroja järjestetään satunnaisesti; ajankohdat ilmoitetaan etusivulla ja varataan sähköpostilla info@dyynihanko.fi.",
+          "Ravintola/sauna talvitauolla 31.10. alkaen (uudelleenavautumista ei julkaistu) — tarkista ajankohtainen tilanne ennen käyntiä.",
+          "Ristiriita: etusivu ilmoittaa talvitauon 31.10. alkaen (avautumista ei julkaistu), saunasivu sanoo tilaussaunan olevan varattavissa ympäri vuoden — varmista saatavuus sähköpostilla, myös joulun aika."
+        ]
+      }
+    ],
+    "updated": [
+      {
+        "title": "Yleinen saunavuoro / tilaussauna",
+        "prices": [
+          "Yleinen saunavuoro 12 €/saunoja",
+          "Tilaussauna ma–to 120 € / 90 min, pe–su 150 € / 90 min (kesä–elokuussa 150/180 €)",
+          "Pyyhevuokra 4 €/kpl (tilaussauna)"
+        ],
+        "terms": [
+          "31.12.2026 tarkistetulla etusivulla ilmoitetaan talvitauosta 31.10. alkaen; saunasivu sanoo tilaussaunan olevan varattavissa ympäri vuoden. Varmista saatavuus ennen käyntiä.",
+          "Yleisövuorojen ajankohdat julkaistaan etusivulla.",
+          "Hinnat voimassa toistaiseksi."
+        ]
+      }
+    ]
+  },
+  {
     section: "fi-aanekosken-uimahalli-vesivelho",
     owner: "Äänekosken uimahalli VesiVelho",
     operator: "Äänekoski",

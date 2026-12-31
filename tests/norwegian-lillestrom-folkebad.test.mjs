@@ -141,3 +141,15 @@ test("opt-in exact public immutable, all six official sources and independent la
   assert.deepEqual(find(result,0),find(more,0));
   assert.equal(sec(result,1).sources.hours.checkedAt,next.toISOString());
 });
+
+test("Dalen winter programme confirms January 10 reopening, not Østersund January 9",()=>{
+  const mock=structuredClone(seed), d=sec(mock,0);
+  const p=lillestromProgramme("d","2026-12-31T05:34:00.000Z");
+  d.hours=p.hours;d.exceptions=p.exceptions;
+  assert.deepEqual(hoursFor(d,d.hours[0],"2027-01-03"),[]);
+  assert.deepEqual(hoursFor(d,d.hours[0],"2027-01-09"),[]);
+  assert.deepEqual(hoursFor(d,d.hours[0],"2027-01-10"),[{start:705,end:990}]);
+  assert.deepEqual(hoursFor(d,d.hours[1],"2027-01-10"),[{start:705,end:960}]);
+  assert.deepEqual(publicHoursFor(d,d.hours[0],"2027-01-10"),[{start:705,end:960}]);
+  assert.equal(hoursFor(d,d.hours[0],"2027-02-01"),null);
+});

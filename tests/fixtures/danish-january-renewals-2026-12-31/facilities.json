@@ -1,0 +1,2505 @@
+[
+  {
+    "id": "dk-svoemmecenter-nordvest",
+    "name": "Svømmecenter Nordvest",
+    "municipality": "Silkeborg",
+    "municipalityCode": "740",
+    "operator": "Silkeborg Kommune",
+    "directory": "https://svomning.dk/haller/",
+    "sections": [
+      {
+        "id": "dk-svoemmecenter-nordvest",
+        "name": "Svømmecenter Nordvest",
+        "environment": "indoor",
+        "website": "https://nordvestbadet.silkeborg.dk/",
+        "address": "Nylandsvej 80, 8600 Silkeborg",
+        "location": [
+          56.1787546,
+          9.5330751
+        ],
+        "hours": [
+          {
+            "kind": "swim",
+            "label": "Det store og det lille bassin",
+            "week": [
+              [
+                {
+                  "start": 360,
+                  "end": 480
+                },
+                {
+                  "start": 570,
+                  "end": 600,
+                  "restricted": true
+                },
+                {
+                  "start": 600,
+                  "end": 660
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 480
+                },
+                {
+                  "start": 600,
+                  "end": 660
+                },
+                {
+                  "start": 840,
+                  "end": 960
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 480
+                },
+                {
+                  "start": 570,
+                  "end": 600,
+                  "restricted": true
+                },
+                {
+                  "start": 600,
+                  "end": 660
+                },
+                {
+                  "start": 840,
+                  "end": 960
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 480
+                },
+                {
+                  "start": 840,
+                  "end": 960
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 480
+                },
+                {
+                  "start": 570,
+                  "end": 600,
+                  "restricted": true
+                },
+                {
+                  "start": 600,
+                  "end": 660
+                }
+              ],
+              [
+                {
+                  "start": 750,
+                  "end": 960
+                }
+              ],
+              [
+                {
+                  "start": 720,
+                  "end": 960
+                }
+              ]
+            ],
+            "source": {
+              "url": "https://nordvestbadet.silkeborg.dk/aabningstider",
+              "checkedAt": "2026-12-18T20:46:25.072Z"
+            },
+            "notes": [],
+            "validTo": "2027-02-28",
+            "poolLength": 25
+          },
+          {
+            "kind": "swim",
+            "label": "Varmtvandsbassinet",
+            "week": [
+              [
+                {
+                  "start": 360,
+                  "end": 480
+                },
+                {
+                  "start": 540,
+                  "end": 600,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 480
+                },
+                {
+                  "start": 540,
+                  "end": 600,
+                  "restricted": true
+                },
+                {
+                  "start": 600,
+                  "end": 660,
+                  "restricted": true
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 480
+                },
+                {
+                  "start": 480,
+                  "end": 540,
+                  "restricted": true
+                },
+                {
+                  "start": 840,
+                  "end": 960
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 480
+                },
+                {
+                  "start": 480,
+                  "end": 540,
+                  "restricted": true
+                },
+                {
+                  "start": 840,
+                  "end": 960
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 480
+                }
+              ],
+              [
+                {
+                  "start": 750,
+                  "end": 960
+                }
+              ],
+              [
+                {
+                  "start": 720,
+                  "end": 960
+                }
+              ]
+            ],
+            "source": {
+              "url": "https://nordvestbadet.silkeborg.dk/aabningstider",
+              "checkedAt": "2026-12-18T20:46:25.072Z"
+            },
+            "notes": [],
+            "validTo": "2027-02-28"
+          }
+        ],
+        "holidays": [],
+        "exceptions": [],
+        "notices": [],
+        "pools": [
+          {
+            "name": "25 m bassin",
+            "length": 25,
+            "kind": "lap",
+            "lanes": 6,
+            "lanesSource": {
+              "url": "https://svomning.dk/haller/haller_info.php?id=19&tilf=111",
+              "checkedAt": "2026-12-07T16:03:28.976Z"
+            },
+            "temperature": [
+              26,
+              26
+            ],
+            "temperatureSource": {
+              "url": "https://www.visitdenmark.dk/danmark/explore/svoemmehal-og-svoemmecenter-nordvest-gdk604528",
+              "checkedAt": "2026-12-30T05:53:40.243Z"
+            }
+          },
+          {
+            "name": "Varmtvandsbassinet",
+            "kind": "teaching",
+            "temperature": [
+              34,
+              34
+            ],
+            "temperatureSource": {
+              "url": "https://www.visitdenmark.dk/danmark/explore/svoemmehal-og-svoemmecenter-nordvest-gdk604528",
+              "checkedAt": "2026-12-30T05:53:40.243Z"
+            }
+          },
+          {
+            "name": "Børnebassin",
+            "kind": "leisure",
+            "temperature": [
+              29,
+              29
+            ],
+            "temperatureSource": {
+              "url": "https://www.visitdenmark.dk/danmark/explore/svoemmehal-og-svoemmecenter-nordvest-gdk604528",
+              "checkedAt": "2026-12-30T05:53:40.243Z"
+            }
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://nordvestbadet.silkeborg.dk/ordensregler",
+              "checkedAt": "2026-12-30T06:04:00.020Z"
+            }
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": true,
+            "source": {
+              "url": "https://www.ssk.dk/boern-nybegynder/",
+              "checkedAt": "2026-12-30T06:11:27.148Z"
+            }
+          },
+          "cafe": {
+            "available": true,
+            "source": {
+              "url": "https://www.visitdenmark.dk/danmark/explore/svoemmehal-og-svoemmecenter-nordvest-gdk604528",
+              "checkedAt": "2026-12-30T05:53:40.243Z"
+            }
+          },
+          "babysim": {
+            "available": true,
+            "source": {
+              "url": "https://www.ssk.dk/baby-2-12-mrd/",
+              "checkedAt": "2026-12-30T06:11:25.860Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://nordvestbadet.silkeborg.dk/aabningstider",
+            "checkedAt": "2026-12-18T20:46:25.072Z"
+          },
+          "facts": {
+            "url": "https://nordvestbadet.silkeborg.dk/",
+            "checkedAt": "2026-12-07T16:03:28.976Z"
+          },
+          "directory": {
+            "url": "https://svomning.dk/haller/haller_info.php?id=19&tilf=111",
+            "checkedAt": "2026-12-07T16:03:28.976Z"
+          },
+          "poolMeasurements": {
+            "url": "https://svomning.dk/haller/haller_info.php?id=19&tilf=111",
+            "checkedAt": "2026-12-07T16:03:28.976Z"
+          },
+          "contact": {
+            "url": "https://nordvestbadet.silkeborg.dk/",
+            "checkedAt": "2026-12-30T04:22:01.057Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Midlertidigt ændrede offentlige tider gælder mindst frem til foråret 2027. Se de aktuelle tider hos Silkeborg Kommune."
+          ],
+          "links": [
+            {
+              "title": "Se åbningstider og adgang",
+              "url": "https://nordvestbadet.silkeborg.dk/"
+            },
+            {
+              "url": "https://nordvestbadet.silkeborg.dk/aabningstider",
+              "title": "Offentlige tider og hold"
+            }
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://cdn.moliri.dk/image/moliri-public/silkeborgkommune/thumbnail?filename=sauna.jpg&folderPath=Subsites%2fNordvestbadet%2fnordvestbadet+billeder&width=800",
+            "source": "https://nordvestbadet.silkeborg.dk/billedgalleri",
+            "publisher": "Silkeborg Kommune",
+            "caption": "Bastu",
+            "cover": true
+          }
+        ],
+        "contact": {
+          "source": "https://nordvestbadet.silkeborg.dk/",
+          "phone": "21 19 64 23",
+          "phoneSource": "https://nordvestbadet.silkeborg.dk/",
+          "email": "Nordvest@silkeborg.dk",
+          "emailSource": "https://nordvestbadet.silkeborg.dk/"
+        },
+        "admission": [
+          {
+            "url": "https://nordvestbadet.silkeborg.dk/priser",
+            "checkedAt": "2026-12-30T21:16:35.909Z",
+            "title": "Entré",
+            "scope": "Enkeltbillet",
+            "prices": [
+              "Voksen 45 kr.",
+              "Barn 0–14 år 25 kr."
+            ],
+            "terms": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dk-gribskov-svoemmehal",
+    "name": "Gribskov Svømmehal",
+    "municipality": "Gribskov",
+    "municipalityCode": "270",
+    "operator": "",
+    "directory": "https://svomning.dk/haller/",
+    "sections": [
+      {
+        "id": "dk-gribskov-svoemmehal",
+        "name": "Gribskov Svømmehal",
+        "environment": "indoor",
+        "address": "Boagervej 26, 3200 Helsinge",
+        "location": [
+          56.0259819,
+          12.1917021
+        ],
+        "website": "https://xn--gribskovsvm-pgb.dk/",
+        "hours": [
+          {
+            "kind": "swim",
+            "label": "Offentlig svømning",
+            "week": [
+              null,
+              [
+                {
+                  "start": 330,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1110
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 690
+                },
+                {
+                  "start": 840,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1110
+                }
+              ],
+              [
+                {
+                  "start": 540,
+                  "end": 870
+                }
+              ],
+              [
+                {
+                  "start": 540,
+                  "end": 870
+                }
+              ]
+            ],
+            "notes": [
+              "Foreninger og skoler kan optage bassiner eller baner på hverdage."
+            ],
+            "source": {
+              "url": "https://xn--gribskovsvm-pgb.dk/aabningstider",
+              "checkedAt": "2026-12-13T08:16:05.330Z"
+            },
+            "validFrom": "2026-12-12",
+            "validTo": "2027-01-03"
+          },
+          {
+            "kind": "entry",
+            "label": "Billetsalg og indgang",
+            "week": [
+              [
+                {
+                  "start": 360,
+                  "end": 480
+                }
+              ],
+              [
+                {
+                  "start": 330,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1080
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 660
+                },
+                {
+                  "start": 840,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1080
+                }
+              ],
+              [
+                {
+                  "start": 540,
+                  "end": 840
+                }
+              ],
+              [
+                {
+                  "start": 540,
+                  "end": 840
+                }
+              ]
+            ],
+            "notes": [],
+            "source": {
+              "url": "https://xn--gribskovsvm-pgb.dk/aabningstider",
+              "checkedAt": "2026-12-13T08:16:05.330Z"
+            },
+            "validFrom": "2026-12-12",
+            "validTo": "2027-01-03"
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "from": "2026-12-22",
+            "to": "2026-12-23",
+            "intervals": [
+              {
+                "start": 360,
+                "end": 450
+              },
+              {
+                "start": 540,
+                "end": 930
+              }
+            ],
+            "kind": "swim"
+          },
+          {
+            "from": "2026-12-22",
+            "to": "2026-12-23",
+            "intervals": [
+              {
+                "start": 360,
+                "end": 420
+              },
+              {
+                "start": 540,
+                "end": 900
+              }
+            ],
+            "kind": "entry"
+          },
+          {
+            "from": "2026-12-24",
+            "to": "2026-12-26",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-29",
+            "to": "2026-12-30",
+            "intervals": [
+              {
+                "start": 360,
+                "end": 450
+              },
+              {
+                "start": 540,
+                "end": 930
+              }
+            ],
+            "kind": "swim"
+          },
+          {
+            "from": "2026-12-29",
+            "to": "2026-12-30",
+            "intervals": [
+              {
+                "start": 360,
+                "end": 420
+              },
+              {
+                "start": 540,
+                "end": 900
+              }
+            ],
+            "kind": "entry"
+          },
+          {
+            "from": "2026-12-31",
+            "to": "2027-01-01",
+            "intervals": []
+          }
+        ],
+        "notices": [],
+        "pools": [
+          {
+            "name": "25 m bassin",
+            "length": 25,
+            "kind": "lap",
+            "lanes": 6,
+            "lanesSource": {
+              "url": "https://svomning.dk/haller/haller_info.php?id=200&tilf=111",
+              "checkedAt": "2026-12-07T15:38:04.198Z"
+            },
+            "temperature": [
+              27.5,
+              28
+            ],
+            "temperatureSource": {
+              "url": "https://xn--gribskovsvm-pgb.dk/faciliteter",
+              "checkedAt": "2026-12-30T19:46:17.387Z"
+            }
+          },
+          {
+            "name": "Morskabs- og træningsbassin",
+            "kind": "leisure",
+            "temperature": [
+              30,
+              30
+            ],
+            "temperatureSource": {
+              "url": "https://xn--gribskovsvm-pgb.dk/faciliteter",
+              "checkedAt": "2026-12-30T19:46:17.387Z"
+            }
+          },
+          {
+            "name": "Varmtvandsbassin",
+            "kind": "leisure",
+            "temperature": [
+              32,
+              34
+            ],
+            "temperatureSource": {
+              "url": "https://xn--gribskovsvm-pgb.dk/faciliteter",
+              "checkedAt": "2026-12-30T19:46:17.387Z"
+            }
+          },
+          {
+            "name": "Småbørnsbassin",
+            "kind": "leisure",
+            "temperature": [
+              32,
+              34
+            ],
+            "temperatureSource": {
+              "url": "https://xn--gribskovsvm-pgb.dk/faciliteter",
+              "checkedAt": "2026-12-30T19:46:17.387Z"
+            }
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://xn--gribskovsvm-pgb.dk/",
+              "checkedAt": "2026-12-12T09:21:14.338Z"
+            }
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": true,
+            "source": {
+              "url": "https://xn--gribskovsvm-pgb.dk/aktiviteter-for-voksne/aqua-fit-og-aqua-power",
+              "checkedAt": "2026-12-12T09:49:51.264Z"
+            }
+          },
+          "babysim": {
+            "available": true,
+            "source": {
+              "url": "https://xn--gribskovsvm-pgb.dk/",
+              "checkedAt": "2026-12-12T09:21:14.338Z"
+            }
+          },
+          "accessible": {
+            "available": true,
+            "source": {
+              "url": "https://xn--gribskovsvm-pgb.dk/faciliteter",
+              "checkedAt": "2026-12-12T09:33:39.253Z"
+            }
+          },
+          "divingTower": {
+            "available": null,
+            "source": {
+              "url": "https://xn--gribskovsvm-pgb.dk/faciliteter",
+              "checkedAt": "2026-12-30T04:23:35.143Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://xn--gribskovsvm-pgb.dk/aabningstider",
+            "checkedAt": "2026-12-13T08:16:05.330Z"
+          },
+          "facts": {
+            "url": "https://svomning.dk/haller/haller_info.php?id=200&tilf=111",
+            "checkedAt": "2026-12-07T15:38:04.198Z"
+          },
+          "poolMeasurements": {
+            "url": "https://svomning.dk/haller/haller_info.php?id=200&tilf=111",
+            "checkedAt": "2026-12-07T15:38:04.198Z"
+          },
+          "directory": {
+            "url": "https://svomning.dk/haller/",
+            "checkedAt": "2026-12-07T15:38:04.198Z"
+          },
+          "contact": {
+            "url": "https://xn--gribskovsvm-pgb.dk/",
+            "checkedAt": "2026-12-30T04:21:56.335Z"
+          },
+          "visit": {
+            "url": "https://xn--gribskovsvm-pgb.dk/faciliteter",
+            "checkedAt": "2026-12-30T19:46:17.387Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Sportsbassinet har vipper på 1 og 3 meter."
+          ],
+          "links": [
+            {
+              "title": "Se åbningstider og adgang",
+              "url": "https://xn--gribskovsvm-pgb.dk/"
+            }
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://cdn.gribskov.dk/gribskovkommune/Media/3/F/gribskov_sv%c3%b8mmehal.jpg?crop=0%2c0%2c2043%2c1150&width=960",
+            "source": "https://xn--gribskovsvm-pgb.dk/",
+            "publisher": "xn--gribskovsvm-pgb.dk",
+            "caption": "Simbassäng",
+            "cover": true
+          }
+        ],
+        "contact": {
+          "source": "https://xn--gribskovsvm-pgb.dk/",
+          "phone": "72 49 60 28",
+          "phoneSource": "https://xn--gribskovsvm-pgb.dk/",
+          "email": "svom@gribskov.dk",
+          "emailSource": "https://xn--gribskovsvm-pgb.dk/"
+        },
+        "admission": [
+          {
+            "url": "https://xn--gribskovsvm-pgb.dk/billetter-and-priser",
+            "checkedAt": "2026-12-31T02:16:40.949Z",
+            "title": "Entré",
+            "scope": "Enkeltbillet",
+            "prices": [
+              "Voksen 57 kr.",
+              "Barn til og med 15 år 36 kr."
+            ],
+            "terms": [
+              "Et skab med nøgle er inkluderet."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dk-roenne-svoemmehal",
+    "name": "Rønne Svømmehal",
+    "municipality": "Bornholm",
+    "municipalityCode": "400",
+    "operator": "",
+    "directory": "https://svomning.dk/haller/",
+    "sections": [
+      {
+        "id": "dk-roenne-svoemmehal",
+        "name": "Rønne Svømmehal",
+        "environment": "indoor",
+        "address": "Højvangen 1, 3700 Rønne",
+        "location": [
+          55.1112369,
+          14.7163472
+        ],
+        "website": "https://ronnesvommehal.dk/",
+        "hours": [
+          {
+            "kind": "swim",
+            "facilityOnly": true,
+            "label": "Morgensvømning",
+            "source": {
+              "url": "https://ronnesvommehal.dk/",
+              "checkedAt": "2026-12-14T10:15:52.845Z"
+            },
+            "validFrom": "2026-10-19",
+            "validTo": "2027-01-04",
+            "week": [
+              [
+                {
+                  "start": 360,
+                  "end": 540
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 540
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 540
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 540
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 540
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 540
+                }
+              ],
+              [
+                {
+                  "start": 540,
+                  "end": 600
+                }
+              ]
+            ],
+            "notes": [
+              "Kun motionssvømning. Ordinær lørdag: hjemmesidens overskrift siger 08–09, tabellen 08–10. Kun fælles tid vises."
+            ]
+          },
+          {
+            "kind": "swim",
+            "facilityOnly": true,
+            "label": "Motionssvømning",
+            "source": {
+              "url": "https://ronnesvommehal.dk/",
+              "checkedAt": "2026-12-14T10:15:52.845Z"
+            },
+            "validFrom": "2026-10-19",
+            "validTo": "2027-01-04",
+            "week": [
+              [],
+              [
+                {
+                  "start": 1200,
+                  "end": 1245
+                }
+              ],
+              [],
+              [
+                {
+                  "start": 1200,
+                  "end": 1245
+                }
+              ],
+              [],
+              [],
+              []
+            ],
+            "notes": [
+              "Aftensvømning er kun til motionssvømning."
+            ]
+          },
+          {
+            "kind": "swim",
+            "facilityOnly": true,
+            "label": "Familie / svømning og leg",
+            "source": {
+              "url": "https://ronnesvommehal.dk/",
+              "checkedAt": "2026-12-14T10:15:52.845Z"
+            },
+            "validFrom": "2026-10-19",
+            "validTo": "2027-01-04",
+            "week": [
+              [],
+              [],
+              [],
+              [],
+              [
+                {
+                  "start": 840,
+                  "end": 1005
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 885
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 885
+                }
+              ]
+            ],
+            "notes": [
+              "Vandrutsjebane hører til badelandsprogrammet."
+            ]
+          },
+          {
+            "kind": "swim",
+            "facilityOnly": true,
+            "label": "Pensionistsvømning",
+            "source": {
+              "url": "https://ronnesvommehal.dk/",
+              "checkedAt": "2026-12-14T10:15:52.845Z"
+            },
+            "validFrom": "2026-10-19",
+            "validTo": "2027-01-04",
+            "week": [
+              [
+                {
+                  "start": 780,
+                  "end": 825,
+                  "restricted": true,
+                  "note": "Kun for pensionister i de angivne tider."
+                }
+              ],
+              [
+                {
+                  "start": 780,
+                  "end": 825,
+                  "restricted": true,
+                  "note": "Kun for pensionister i de angivne tider."
+                }
+              ],
+              [
+                {
+                  "start": 780,
+                  "end": 825,
+                  "restricted": true,
+                  "note": "Kun for pensionister i de angivne tider."
+                }
+              ],
+              [
+                {
+                  "start": 780,
+                  "end": 825,
+                  "restricted": true,
+                  "note": "Kun for pensionister i de angivne tider."
+                }
+              ],
+              [
+                {
+                  "start": 780,
+                  "end": 825,
+                  "restricted": true,
+                  "note": "Kun for pensionister i de angivne tider."
+                }
+              ],
+              [],
+              []
+            ],
+            "notes": []
+          },
+          {
+            "kind": "swim",
+            "facilityOnly": true,
+            "label": "For alle",
+            "source": {
+              "url": "https://ronnesvommehal.dk/",
+              "checkedAt": "2026-12-14T10:15:52.845Z"
+            },
+            "validFrom": "2026-10-19",
+            "validTo": "2027-01-04",
+            "week": [
+              [
+                {
+                  "start": 840,
+                  "end": 1005
+                }
+              ],
+              [
+                {
+                  "start": 1080,
+                  "end": 1185
+                }
+              ],
+              [
+                {
+                  "start": 840,
+                  "end": 1005
+                }
+              ],
+              [
+                {
+                  "start": 1080,
+                  "end": 1185
+                }
+              ],
+              [],
+              [],
+              []
+            ],
+            "notes": [
+              "Offentlig svømning for alle. Rutsjebanen er lukket i dette program."
+            ]
+          },
+          {
+            "kind": "entry",
+            "label": "Sidste indgang ikke bekræftet",
+            "source": {
+              "url": "https://ronnesvommehal.dk/",
+              "checkedAt": "2026-12-14T10:15:52.845Z"
+            },
+            "validFrom": "2026-10-19",
+            "validTo": "2027-01-04",
+            "week": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "notes": [
+              "Billetsalget lukker 45 min før de annoncerede sluttider, 30 min om morgenen. Det er ikke en bekræftet adgangsgrænse for forudbetalte gæster.",
+              "Opkald er normalt 15 min før lukketid. Morgensvømning og visse hverdagseftermiddage er undtaget; ved tvivl vises kun den tidligere, sikre del."
+            ]
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "from": "2026-12-21",
+            "to": "2026-12-21",
+            "kind": "swim",
+            "label": "Morgensvømning",
+            "intervals": [
+              {
+                "start": 360,
+                "end": 540
+              }
+            ]
+          },
+          {
+            "from": "2026-12-21",
+            "to": "2026-12-21",
+            "kind": "swim",
+            "label": "Motionssvømning",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-21",
+            "to": "2026-12-21",
+            "kind": "swim",
+            "label": "Familie / svømning og leg",
+            "intervals": [
+              {
+                "start": 540,
+                "end": 885
+              }
+            ]
+          },
+          {
+            "from": "2026-12-21",
+            "to": "2026-12-21",
+            "kind": "swim",
+            "label": "Pensionistsvømning",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-21",
+            "to": "2026-12-21",
+            "kind": "swim",
+            "label": "For alle",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-21",
+            "to": "2026-12-21",
+            "kind": "entry",
+            "unconfirmed": true
+          },
+          {
+            "from": "2026-12-22",
+            "to": "2026-12-22",
+            "kind": "swim",
+            "label": "Morgensvømning",
+            "intervals": [
+              {
+                "start": 360,
+                "end": 540
+              }
+            ]
+          },
+          {
+            "from": "2026-12-22",
+            "to": "2026-12-22",
+            "kind": "swim",
+            "label": "Motionssvømning",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-22",
+            "to": "2026-12-22",
+            "kind": "swim",
+            "label": "Familie / svømning og leg",
+            "intervals": [
+              {
+                "start": 540,
+                "end": 885
+              }
+            ]
+          },
+          {
+            "from": "2026-12-22",
+            "to": "2026-12-22",
+            "kind": "swim",
+            "label": "Pensionistsvømning",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-22",
+            "to": "2026-12-22",
+            "kind": "swim",
+            "label": "For alle",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-22",
+            "to": "2026-12-22",
+            "kind": "entry",
+            "unconfirmed": true
+          },
+          {
+            "from": "2026-12-23",
+            "to": "2026-12-23",
+            "kind": "swim",
+            "label": "Morgensvømning",
+            "intervals": [
+              {
+                "start": 360,
+                "end": 540
+              }
+            ]
+          },
+          {
+            "from": "2026-12-23",
+            "to": "2026-12-23",
+            "kind": "swim",
+            "label": "Motionssvømning",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-23",
+            "to": "2026-12-23",
+            "kind": "swim",
+            "label": "Familie / svømning og leg",
+            "intervals": [
+              {
+                "start": 540,
+                "end": 885
+              }
+            ]
+          },
+          {
+            "from": "2026-12-23",
+            "to": "2026-12-23",
+            "kind": "swim",
+            "label": "Pensionistsvømning",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-23",
+            "to": "2026-12-23",
+            "kind": "swim",
+            "label": "For alle",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-23",
+            "to": "2026-12-23",
+            "kind": "entry",
+            "unconfirmed": true
+          },
+          {
+            "from": "2026-12-24",
+            "to": "2026-12-24",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-25",
+            "to": "2026-12-25",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-26",
+            "to": "2026-12-26",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-27",
+            "to": "2026-12-27",
+            "kind": "swim",
+            "label": "Morgensvømning",
+            "intervals": [
+              {
+                "start": 540,
+                "end": 600
+              }
+            ]
+          },
+          {
+            "from": "2026-12-27",
+            "to": "2026-12-27",
+            "kind": "swim",
+            "label": "Motionssvømning",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-27",
+            "to": "2026-12-27",
+            "kind": "swim",
+            "label": "Familie / svømning og leg",
+            "intervals": [
+              {
+                "start": 600,
+                "end": 885
+              }
+            ]
+          },
+          {
+            "from": "2026-12-27",
+            "to": "2026-12-27",
+            "kind": "swim",
+            "label": "Pensionistsvømning",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-27",
+            "to": "2026-12-27",
+            "kind": "swim",
+            "label": "For alle",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-27",
+            "to": "2026-12-27",
+            "kind": "entry",
+            "unconfirmed": true
+          },
+          {
+            "from": "2026-12-28",
+            "to": "2026-12-28",
+            "kind": "swim",
+            "label": "Morgensvømning",
+            "intervals": [
+              {
+                "start": 360,
+                "end": 540
+              }
+            ]
+          },
+          {
+            "from": "2026-12-28",
+            "to": "2026-12-28",
+            "kind": "swim",
+            "label": "Motionssvømning",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-28",
+            "to": "2026-12-28",
+            "kind": "swim",
+            "label": "Familie / svømning og leg",
+            "intervals": [
+              {
+                "start": 540,
+                "end": 885
+              }
+            ]
+          },
+          {
+            "from": "2026-12-28",
+            "to": "2026-12-28",
+            "kind": "swim",
+            "label": "Pensionistsvømning",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-28",
+            "to": "2026-12-28",
+            "kind": "swim",
+            "label": "For alle",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-28",
+            "to": "2026-12-28",
+            "kind": "entry",
+            "unconfirmed": true
+          },
+          {
+            "from": "2026-12-29",
+            "to": "2026-12-29",
+            "kind": "swim",
+            "label": "Morgensvømning",
+            "intervals": [
+              {
+                "start": 360,
+                "end": 540
+              }
+            ]
+          },
+          {
+            "from": "2026-12-29",
+            "to": "2026-12-29",
+            "kind": "swim",
+            "label": "Motionssvømning",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-29",
+            "to": "2026-12-29",
+            "kind": "swim",
+            "label": "Familie / svømning og leg",
+            "intervals": [
+              {
+                "start": 540,
+                "end": 885
+              }
+            ]
+          },
+          {
+            "from": "2026-12-29",
+            "to": "2026-12-29",
+            "kind": "swim",
+            "label": "Pensionistsvømning",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-29",
+            "to": "2026-12-29",
+            "kind": "swim",
+            "label": "For alle",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-29",
+            "to": "2026-12-29",
+            "kind": "entry",
+            "unconfirmed": true
+          },
+          {
+            "from": "2026-12-30",
+            "to": "2026-12-30",
+            "kind": "swim",
+            "label": "Morgensvømning",
+            "intervals": [
+              {
+                "start": 360,
+                "end": 540
+              }
+            ]
+          },
+          {
+            "from": "2026-12-30",
+            "to": "2026-12-30",
+            "kind": "swim",
+            "label": "Motionssvømning",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-30",
+            "to": "2026-12-30",
+            "kind": "swim",
+            "label": "Familie / svømning og leg",
+            "intervals": [
+              {
+                "start": 540,
+                "end": 885
+              }
+            ]
+          },
+          {
+            "from": "2026-12-30",
+            "to": "2026-12-30",
+            "kind": "swim",
+            "label": "Pensionistsvømning",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-30",
+            "to": "2026-12-30",
+            "kind": "swim",
+            "label": "For alle",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-30",
+            "to": "2026-12-30",
+            "kind": "entry",
+            "unconfirmed": true
+          },
+          {
+            "from": "2026-12-31",
+            "to": "2026-12-31",
+            "intervals": []
+          },
+          {
+            "from": "2027-01-01",
+            "to": "2027-01-01",
+            "intervals": []
+          },
+          {
+            "from": "2027-01-02",
+            "to": "2027-01-02",
+            "kind": "swim",
+            "label": "Morgensvømning",
+            "intervals": [
+              {
+                "start": 480,
+                "end": 600
+              }
+            ]
+          },
+          {
+            "from": "2027-01-02",
+            "to": "2027-01-02",
+            "kind": "swim",
+            "label": "Motionssvømning",
+            "intervals": []
+          },
+          {
+            "from": "2027-01-02",
+            "to": "2027-01-02",
+            "kind": "swim",
+            "label": "Familie / svømning og leg",
+            "intervals": [
+              {
+                "start": 600,
+                "end": 885
+              }
+            ]
+          },
+          {
+            "from": "2027-01-02",
+            "to": "2027-01-02",
+            "kind": "swim",
+            "label": "Pensionistsvømning",
+            "intervals": []
+          },
+          {
+            "from": "2027-01-02",
+            "to": "2027-01-02",
+            "kind": "swim",
+            "label": "For alle",
+            "intervals": []
+          },
+          {
+            "from": "2027-01-02",
+            "to": "2027-01-02",
+            "kind": "entry",
+            "unconfirmed": true
+          },
+          {
+            "from": "2027-01-03",
+            "to": "2027-01-03",
+            "kind": "swim",
+            "label": "Morgensvømning",
+            "intervals": [
+              {
+                "start": 540,
+                "end": 600
+              }
+            ]
+          },
+          {
+            "from": "2027-01-03",
+            "to": "2027-01-03",
+            "kind": "swim",
+            "label": "Motionssvømning",
+            "intervals": []
+          },
+          {
+            "from": "2027-01-03",
+            "to": "2027-01-03",
+            "kind": "swim",
+            "label": "Familie / svømning og leg",
+            "intervals": [
+              {
+                "start": 600,
+                "end": 885
+              }
+            ]
+          },
+          {
+            "from": "2027-01-03",
+            "to": "2027-01-03",
+            "kind": "swim",
+            "label": "Pensionistsvømning",
+            "intervals": []
+          },
+          {
+            "from": "2027-01-03",
+            "to": "2027-01-03",
+            "kind": "swim",
+            "label": "For alle",
+            "intervals": []
+          },
+          {
+            "from": "2027-01-03",
+            "to": "2027-01-03",
+            "kind": "entry",
+            "unconfirmed": true
+          },
+          {
+            "from": "2027-01-04",
+            "to": "2027-01-04",
+            "kind": "swim",
+            "label": "Morgensvømning",
+            "intervals": [
+              {
+                "start": 360,
+                "end": 540
+              }
+            ]
+          },
+          {
+            "from": "2027-01-04",
+            "to": "2027-01-04",
+            "kind": "swim",
+            "label": "Motionssvømning",
+            "intervals": []
+          },
+          {
+            "from": "2027-01-04",
+            "to": "2027-01-04",
+            "kind": "swim",
+            "label": "Familie / svømning og leg",
+            "intervals": [
+              {
+                "start": 540,
+                "end": 885
+              }
+            ]
+          },
+          {
+            "from": "2027-01-04",
+            "to": "2027-01-04",
+            "kind": "swim",
+            "label": "Pensionistsvømning",
+            "intervals": []
+          },
+          {
+            "from": "2027-01-04",
+            "to": "2027-01-04",
+            "kind": "swim",
+            "label": "For alle",
+            "intervals": []
+          },
+          {
+            "from": "2027-01-04",
+            "to": "2027-01-04",
+            "kind": "entry",
+            "unconfirmed": true
+          }
+        ],
+        "notices": [],
+        "pools": [
+          {
+            "name": "25 m bassin",
+            "length": 25,
+            "kind": "lap",
+            "lanes": 6,
+            "lanesSource": {
+              "url": "https://svomning.dk/haller/haller_info.php?id=84&tilf=111",
+              "checkedAt": "2026-12-07T15:38:04.198Z"
+            }
+          },
+          {
+            "name": "Springbassin",
+            "kind": "diving"
+          },
+          {
+            "name": "Børnebassin",
+            "kind": "leisure",
+            "temperature": [
+              32,
+              32
+            ],
+            "temperatureSource": {
+              "url": "https://ronnesvommehal.dk/omos/faciliteter.html",
+              "checkedAt": "2026-12-11T10:59:00.000Z"
+            }
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://ronnesvommehal.dk/omos/faciliteter.html",
+              "checkedAt": "2026-12-11T10:59:00.000Z"
+            }
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": true,
+            "source": {
+              "url": "https://ronnesvommehal.dk/priser.html",
+              "checkedAt": "2026-12-11T10:59:00.000Z"
+            }
+          },
+          "divingTower": {
+            "available": true,
+            "source": {
+              "url": "https://ronnesvommehal.dk/",
+              "checkedAt": "2026-12-07T18:34:10.479Z"
+            }
+          },
+          "cafe": {
+            "available": true,
+            "source": {
+              "url": "https://ronnesvommehal.dk/omos/faciliteter.html",
+              "checkedAt": "2026-12-11T10:59:00.000Z"
+            }
+          },
+          "accessible": {
+            "available": true,
+            "source": {
+              "url": "https://ronnesvommehal.dk/omos/faciliteter.html",
+              "checkedAt": "2026-12-11T10:59:00.000Z"
+            }
+          },
+          "babysim": {
+            "available": true,
+            "source": {
+              "url": "https://ronnesvommehal.dk/priser.html",
+              "checkedAt": "2026-12-11T10:59:00.000Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://ronnesvommehal.dk/",
+            "checkedAt": "2026-12-14T10:15:52.845Z"
+          },
+          "facts": {
+            "url": "https://svomning.dk/haller/haller_info.php?id=84&tilf=111",
+            "checkedAt": "2026-12-07T15:38:04.198Z"
+          },
+          "poolMeasurements": {
+            "url": "https://ronnesvommehal.dk/omos/faciliteter.html",
+            "checkedAt": "2026-12-11T10:59:00.000Z"
+          },
+          "directory": {
+            "url": "https://svomning.dk/haller/",
+            "checkedAt": "2026-12-07T15:38:04.198Z"
+          },
+          "visit": {
+            "url": "https://ronnesvommehal.dk/omos/faciliteter.html",
+            "checkedAt": "2026-12-11T10:59:00.000Z"
+          },
+          "contact": {
+            "url": "https://ronnesvommehal.dk/",
+            "checkedAt": "2026-12-30T04:21:59.854Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Mobil trappe i 25 m bassinet ved pensionistsvømning; personlift er ikke bekræftet.",
+            "Springbassinet er 3,80 m dybt. Svømmehallen har vipper, lille børnerutsjebane, pusleplads, sauna og cafeteria."
+          ],
+          "links": [
+            {
+              "title": "Se åbningstider og adgang",
+              "url": "https://ronnesvommehal.dk/"
+            },
+            {
+              "title": "Faciliteter og billeder",
+              "url": "https://ronnesvommehal.dk/omos/faciliteter.html"
+            }
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://impro.usercontent.one/appid/oneComWsb/domain/ronnesvommehal.dk/media/ronnesvommehal.dk/onewebmedia/Resized_20190207_152633_9867%20(002).jpeg?etag=W%2F%221cb6d-16a54d5f060%22&sourceContentType=image%2Fjpeg&ignoreAspectRatio&resize=370%2B278&extract=0%2B0%2B370%2B250&quality=85",
+            "source": "https://ronnesvommehal.dk/",
+            "publisher": "ronnesvommehal.dk",
+            "caption": "Simbassäng",
+            "cover": true
+          }
+        ],
+        "admission": [
+          {
+            "url": "https://ronnesvommehal.dk/priser.html",
+            "checkedAt": "2026-12-31T04:16:19.226Z",
+            "title": "Entré",
+            "scope": "Enkeltbillet",
+            "prices": [
+              "Voksen 75 kr. eller 60 kr. på hverdage",
+              "Pensionister og studerende under 25 år 65 kr. eller 50 kr. på hverdage",
+              "Børn til og med 15 år 55 kr. eller 40 kr. på hverdage"
+            ],
+            "terms": [
+              "Hverdagspris gælder mandag til fredag uden for skoleferier og helligdage."
+            ]
+          }
+        ],
+        "contact": {
+          "source": "https://ronnesvommehal.dk/",
+          "phone": "21 56 11 95",
+          "phoneSource": "https://ronnesvommehal.dk/",
+          "email": "info@ronnesvommehal.dk",
+          "emailSource": "https://ronnesvommehal.dk/"
+        }
+      }
+    ]
+  },
+  {
+    "id": "dk-vaerloese-svoemmehal",
+    "name": "Værløse Svømmehal",
+    "municipality": "Furesø",
+    "municipalityCode": "190",
+    "operator": "Furesø Kommune",
+    "directory": "https://www.furesoe.dk/oplevelser/idraets-og-motionsanlaeg/svoemmehaller-i-furesoe-kommune",
+    "sections": [
+      {
+        "id": "dk-vaerloese-svoemmehal",
+        "name": "Værløse Svømmehal",
+        "environment": "indoor",
+        "address": "Kirke Værløsevej 60, 3500 Værløse",
+        "location": [
+          55.7835363,
+          12.3505802
+        ],
+        "website": "https://www.furesoe.dk/oplevelser/idraets-og-motionsanlaeg/svoemmehaller-i-furesoe-kommune",
+        "hours": [
+          {
+            "source": {
+              "url": "https://vaerlosesvommehal.furesoe.dk/aabningstider-og-priser",
+              "checkedAt": "2026-12-16T08:15:21.785Z"
+            },
+            "kind": "swim",
+            "label": "Offentlig svømning",
+            "week": [
+              [
+                {
+                  "start": 420,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 1080
+                }
+              ],
+              [
+                {
+                  "start": 540,
+                  "end": 900
+                }
+              ],
+              [
+                {
+                  "start": 540,
+                  "end": 900
+                }
+              ]
+            ],
+            "validFrom": "2026-12-11",
+            "validTo": "2027-01-10",
+            "notes": [
+              "Bassinerne lukker ved den angivne tid. Bad og omklædning skal være afsluttet senest 30 minutter efter.",
+              "Salg af svømmebilletter slutter 30 minutter før bassinernes lukketid. En enkeltbillet skal bruges inden 30 minutter fra købet. En fælles sidste indgangstid er ikke bekræftet.",
+              "Wellness og det tilhørende varmtvandsbassin kræver særskilt billet og følger ikke disse tider. En del af 25 m- og aktivitetsbassinerne kan være reserveret til undervisning."
+            ],
+            "facilityOnly": true
+          },
+          {
+            "source": {
+              "url": "https://vaerlosesvommehal.furesoe.dk/aabningstider-og-priser",
+              "checkedAt": "2026-12-16T08:15:21.785Z"
+            },
+            "kind": "entry",
+            "label": "Sidste indgang ikke bekræftet",
+            "week": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "validFrom": "2026-12-11",
+            "validTo": "2027-01-10",
+            "notes": []
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "kind": "swim",
+            "label": "Offentlig svømning",
+            "from": "2026-12-23",
+            "to": "2026-12-23",
+            "intervals": [
+              {
+                "start": 420,
+                "end": 900
+              }
+            ]
+          },
+          {
+            "kind": "swim",
+            "label": "Offentlig svømning",
+            "from": "2026-12-27",
+            "to": "2026-12-30",
+            "intervals": [
+              {
+                "start": 540,
+                "end": 900
+              }
+            ]
+          },
+          {
+            "kind": "swim",
+            "label": "Offentlig svømning",
+            "from": "2027-01-02",
+            "to": "2027-01-02",
+            "intervals": [
+              {
+                "start": 540,
+                "end": 900
+              }
+            ]
+          },
+          {
+            "kind": "swim",
+            "label": "Offentlig svømning",
+            "from": "2026-12-24",
+            "to": "2026-12-26",
+            "intervals": []
+          },
+          {
+            "kind": "swim",
+            "label": "Offentlig svømning",
+            "from": "2026-12-31",
+            "to": "2027-01-01",
+            "intervals": []
+          },
+          {
+            "kind": "entry",
+            "label": "Sidste indgang ikke bekræftet",
+            "from": "2026-12-24",
+            "to": "2026-12-26",
+            "intervals": []
+          },
+          {
+            "kind": "entry",
+            "label": "Sidste indgang ikke bekræftet",
+            "from": "2026-12-31",
+            "to": "2027-01-01",
+            "intervals": []
+          }
+        ],
+        "notices": [],
+        "pools": [
+          {
+            "name": "25 m bassin",
+            "kind": "lap",
+            "length": 25,
+            "temperature": [
+              26.5,
+              26.5
+            ],
+            "temperatureSource": {
+              "url": "https://godadgang.dk/faktaark/vaerloese-svoemmehal-bassiner-6295",
+              "checkedAt": "2026-12-31T05:15:59.486Z"
+            }
+          },
+          {
+            "name": "Aktivitetsbassin",
+            "kind": "leisure",
+            "length": 16,
+            "temperature": [
+              30.5,
+              30.5
+            ],
+            "temperatureSource": {
+              "url": "https://godadgang.dk/faktaark/vaerloese-svoemmehal-bassiner-6295",
+              "checkedAt": "2026-12-31T05:15:59.486Z"
+            }
+          },
+          {
+            "name": "Soppebassin",
+            "kind": "leisure",
+            "length": 13.5,
+            "temperature": [
+              30.5,
+              30.5
+            ],
+            "temperatureSource": {
+              "url": "https://godadgang.dk/faktaark/vaerloese-svoemmehal-bassiner-6295",
+              "checkedAt": "2026-12-31T05:15:59.486Z"
+            }
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://godadgang.dk/faktaark/vaerloese-svoemmehal-bassiner-6295",
+              "checkedAt": "2026-12-31T05:15:59.486Z"
+            }
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": true,
+            "source": {
+              "url": "https://vaerloesesk.dk/cms/TeamOverviewProgramList.aspx?newseason=1",
+              "checkedAt": "2026-12-30T06:37:32.432Z"
+            },
+            "validTo": "2027-05-24"
+          },
+          "accessible": {
+            "available": true,
+            "source": {
+              "url": "https://godadgang.dk/faktaark/vaerloese-svoemmehal-bassiner-6295",
+              "checkedAt": "2026-12-31T05:15:59.486Z"
+            }
+          },
+          "relaxArea": {
+            "available": true,
+            "source": {
+              "url": "https://vaerlosesvommehal.furesoe.dk/aabningstider-og-priser",
+              "checkedAt": "2026-12-31T01:15:20.941Z"
+            }
+          },
+          "cafe": {
+            "available": true,
+            "source": {
+              "url": "https://vaerlosesvommehal.furesoe.dk/aabningstider-og-priser",
+              "checkedAt": "2026-12-31T01:15:20.941Z"
+            }
+          },
+          "babysim": {
+            "available": true,
+            "source": {
+              "url": "https://vaerloesesk.dk/cms/TeamOverviewProgramList.aspx?newseason=1",
+              "checkedAt": "2026-12-30T06:37:32.432Z"
+            },
+            "validTo": "2027-06-09"
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://vaerlosesvommehal.furesoe.dk/aabningstider-og-priser",
+            "checkedAt": "2026-12-16T08:15:21.785Z"
+          },
+          "facts": {
+            "url": "https://www.furesoe.dk/oplevelser/idraets-og-motionsanlaeg/svoemmehaller-i-furesoe-kommune",
+            "checkedAt": "2026-12-07T15:38:04.198Z"
+          },
+          "poolMeasurements": {
+            "url": "https://godadgang.dk/faktaark/vaerloese-svoemmehal-bassiner-6295",
+            "checkedAt": "2026-12-31T05:15:59.486Z"
+          },
+          "contact": {
+            "url": "https://www.furesoe.dk/oplevelser/idraets-og-motionsanlaeg/svoemmehaller-i-furesoe-kommune",
+            "checkedAt": "2026-12-30T04:21:55.341Z"
+          },
+          "visit": {
+            "url": "https://vaerlosesvommehal.furesoe.dk/aabningstider-og-priser",
+            "checkedAt": "2026-12-31T01:15:20.941Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Køb en separat billet, hvis du vil bruge wellnessafdelingen."
+          ],
+          "links": [
+            {
+              "title": "Se åbningstider og adgang",
+              "url": "https://www.furesoe.dk/oplevelser/idraets-og-motionsanlaeg/svoemmehaller-i-furesoe-kommune"
+            }
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://www.arkitekturbilleder.dk/api/image/27226/b83bdfe57fe7ed2403f8af48d68fe805?height=600&return=webp",
+            "source": "https://www.arkitekturbilleder.dk/bygning/vaerloese-svoemmehal",
+            "publisher": "arkitekturbilleder.dk",
+            "caption": "Exteriör",
+            "cover": true
+          }
+        ],
+        "contact": {
+          "source": "https://www.furesoe.dk/oplevelser/idraets-og-motionsanlaeg/svoemmehaller-i-furesoe-kommune",
+          "phone": "72 16 45 25",
+          "phoneSource": "https://www.furesoe.dk/oplevelser/idraets-og-motionsanlaeg/svoemmehaller-i-furesoe-kommune",
+          "email": "vs@furesoe.dk",
+          "emailSource": "https://www.furesoe.dk/oplevelser/idraets-og-motionsanlaeg/svoemmehaller-i-furesoe-kommune"
+        },
+        "admission": [
+          {
+            "url": "https://vaerlosesvommehal.furesoe.dk/aabningstider-og-priser",
+            "checkedAt": "2026-12-31T01:15:20.941Z",
+            "title": "Entré",
+            "scope": "Enkeltbillet",
+            "prices": [
+              "Voksen 52 kr. i 2026 og 53 kr. i 2027",
+              "Pensionist eller barn 3–15 år 26 kr. i 2026 og 27 kr. i 2027",
+              "Studerende 30 kr.",
+              "Barn 0–2 år 16 kr."
+            ],
+            "terms": [
+              "Gå ind senest en halv time efter købet."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dk-gudskov-svoemmehal-fyzfit",
+    "name": "Gudskov Svømmehal · FyzFit",
+    "directory": "https://fyzfit.dk/svoemning/",
+    "municipality": "Nordfyns",
+    "municipalityCode": "480",
+    "operator": "FyzFit Spa & Wellness",
+    "sections": [
+      {
+        "id": "dk-gudskov-svoemmehal-fyzfit",
+        "hours": [
+          {
+            "label": "Motionssvømning",
+            "kind": "swim",
+            "source": {
+              "url": "https://fyzfit.dk/svoemning/",
+              "checkedAt": "2026-12-18T22:46:50.101Z"
+            },
+            "notes": [],
+            "week": [
+              [
+                {
+                  "start": 600,
+                  "end": 900
+                }
+              ],
+              [
+                {
+                  "start": 780,
+                  "end": 900
+                }
+              ],
+              [
+                {
+                  "start": 840,
+                  "end": 900
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 540
+                },
+                {
+                  "start": 870,
+                  "end": 930
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 780
+                }
+              ],
+              [
+                {
+                  "start": 480,
+                  "end": 660
+                }
+              ],
+              []
+            ],
+            "validFrom": "2026-12-11",
+            "validTo": "2026-12-18"
+          },
+          {
+            "label": "Leg med børn",
+            "kind": "swim",
+            "source": {
+              "url": "https://fyzfit.dk/svoemning/",
+              "checkedAt": "2026-12-18T22:46:50.101Z"
+            },
+            "notes": [],
+            "week": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [
+                {
+                  "start": 660,
+                  "end": 780
+                }
+              ],
+              []
+            ],
+            "validFrom": "2026-12-11",
+            "validTo": "2026-12-18"
+          }
+        ],
+        "holidays": [],
+        "exceptions": [],
+        "notices": [],
+        "pools": [
+          {
+            "name": "Motionsbassin",
+            "kind": "lap",
+            "length": 20,
+            "lanes": 4,
+            "lanesSource": {
+              "url": "https://flipper-gudskov.dk/bassinet",
+              "checkedAt": "2026-12-31T03:34:00.000Z"
+            }
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://fyzfit.dk/svoemning/",
+              "checkedAt": "2026-12-08T05:18:38.595Z"
+            }
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": true,
+            "source": {
+              "url": "https://flipper-gudskov.dk/bassinet",
+              "checkedAt": "2026-12-31T03:34:00.000Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [
+          {
+            "title": "Book saunagus",
+            "url": "https://fyzfitwellness.onlinebooq.dk/"
+          }
+        ],
+        "name": "Gudskov Svømmehal · FyzFit",
+        "website": "https://fyzfit.dk/svoemning/",
+        "address": "Grusgyden 66, 5450 Otterup",
+        "environment": "indoor",
+        "sources": {
+          "hours": {
+            "url": "https://fyzfit.dk/svoemning/",
+            "checkedAt": "2026-12-18T22:46:50.101Z"
+          },
+          "facts": {
+            "url": "https://fyzfit.dk/svoemning/",
+            "checkedAt": "2026-12-08T05:18:38.595Z"
+          },
+          "poolMeasurements": {
+            "url": "https://flipper-gudskov.dk/bassinet",
+            "checkedAt": "2026-12-31T03:34:00.000Z"
+          }
+        },
+        "contact": {
+          "phone": "31 32 33 96",
+          "phoneSource": "https://fyzfit.dk/svoemning/"
+        },
+        "visit": {
+          "links": [
+            {
+              "title": "Svømmetider og adgang",
+              "url": "https://fyzfit.dk/svoemning/"
+            }
+          ],
+          "notes": [
+            "Betaling med MobilePay. En voksen over 18 år skal være til stede."
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://fyzfit.dk/wp-content/uploads/forside-saunagus.jpg",
+            "source": "https://fyzfit.dk/",
+            "publisher": "FyzFit Spa & Wellness",
+            "caption": "Bastu",
+            "cover": true
+          }
+        ],
+        "admission": [
+          {
+            "url": "https://fyzfit.dk/prisliste/",
+            "checkedAt": "2026-12-30T18:46:16.158Z",
+            "title": "Entré",
+            "scope": "Svømning",
+            "prices": [
+              "60 kr. pr. billet"
+            ],
+            "terms": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dk-svoemmestadion-danmark",
+    "name": "Svømmestadion Danmark",
+    "municipality": "Esbjerg",
+    "municipalityCode": "561",
+    "operator": "",
+    "directory": "https://svomning.dk/haller/",
+    "sections": [
+      {
+        "id": "dk-svoemmestadion-danmark",
+        "name": "Svømmestadion Danmark",
+        "environment": "indoor",
+        "address": "Gl Vardevej 60, 6700 Esbjerg",
+        "location": [
+          55.4787319,
+          8.438133
+        ],
+        "website": "https://svdk.dk/",
+        "hours": [
+          {
+            "label": "Offentlig svømning",
+            "kind": "swim",
+            "week": [
+              [
+                {
+                  "start": 360,
+                  "end": 1240
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1240
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1240
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1240
+                }
+              ],
+              [
+                {
+                  "start": 360,
+                  "end": 1060
+                }
+              ],
+              [
+                {
+                  "start": 540,
+                  "end": 1060
+                }
+              ],
+              [
+                {
+                  "start": 540,
+                  "end": 1060
+                }
+              ]
+            ],
+            "validFrom": "2026-12-08",
+            "validTo": "2027-01-31",
+            "source": {
+              "url": "https://svdk.dk/aabningstider-svdk/",
+              "checkedAt": "2026-12-22T07:16:05.327Z"
+            },
+            "notes": []
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "from": "2026-12-24",
+            "to": "2026-12-24",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 360,
+                "end": 760
+              }
+            ]
+          },
+          {
+            "from": "2026-12-25",
+            "to": "2026-12-25",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 540,
+                "end": 1060
+              }
+            ]
+          },
+          {
+            "from": "2026-12-31",
+            "to": "2026-12-31",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 360,
+                "end": 760
+              }
+            ]
+          },
+          {
+            "from": "2027-01-01",
+            "to": "2027-01-01",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 660,
+                "end": 1060
+              }
+            ]
+          }
+        ],
+        "notices": [],
+        "pools": [
+          {
+            "name": "Konkurrencebassin",
+            "length": 50,
+            "kind": "lap"
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://svdk.dk/",
+              "checkedAt": "2026-12-12T09:21:14.338Z"
+            }
+          },
+          "hotTub": {
+            "available": true,
+            "source": {
+              "url": "https://svdk.dk/",
+              "checkedAt": "2026-12-12T09:21:14.338Z"
+            }
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": true,
+            "source": {
+              "url": "https://svdk.dk/",
+              "checkedAt": "2026-12-12T09:21:14.338Z"
+            }
+          },
+          "cafe": {
+            "available": true,
+            "source": {
+              "url": "https://svdk.dk/",
+              "checkedAt": "2026-12-12T09:21:14.338Z"
+            }
+          },
+          "babysim": {
+            "available": true,
+            "source": {
+              "url": "https://svdk.dk/",
+              "checkedAt": "2026-12-12T09:21:14.338Z"
+            }
+          },
+          "accessible": {
+            "available": true,
+            "source": {
+              "url": "https://svdk.dk/",
+              "checkedAt": "2026-12-12T09:21:14.338Z"
+            }
+          },
+          "divingTower": {
+            "available": true,
+            "source": {
+              "url": "https://www.visitdenmark.dk/danmark/explore/svoemmestadion-danmark-gdk610249",
+              "checkedAt": "2026-12-30T05:54:36.404Z"
+            }
+          },
+          "relaxArea": {
+            "available": true,
+            "source": {
+              "url": "https://www.visitdenmark.dk/danmark/explore/svoemmestadion-danmark-gdk610249",
+              "checkedAt": "2026-12-30T05:54:36.404Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://svdk.dk/aabningstider-svdk/",
+            "checkedAt": "2026-12-22T07:16:05.327Z"
+          },
+          "facts": {
+            "url": "https://svomning.dk/haller/haller_info.php?id=20&tilf=111",
+            "checkedAt": "2026-12-07T15:38:04.198Z"
+          },
+          "directory": {
+            "url": "https://svomning.dk/haller/",
+            "checkedAt": "2026-12-07T15:38:04.198Z"
+          },
+          "contact": {
+            "url": "https://svdk.dk/",
+            "checkedAt": "2026-12-30T04:21:40.573Z"
+          },
+          "poolMeasurements": {
+            "url": "https://svdk.dk/svoemning-paa-abonnement/",
+            "checkedAt": "2026-12-30T04:33:20.669Z"
+          },
+          "visit": {
+            "url": "https://svdk.dk/om-svoemmestadion-danmark/sikkerhed-og-baderegler/",
+            "checkedAt": "2026-12-30T04:55:34.649Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Vask dig uden badetøj inden badning. Brug en badehætte, hvis du ikke vasker håret."
+          ],
+          "links": [
+            {
+              "title": "Se åbningstider og adgang",
+              "url": "https://svdk.dk/"
+            }
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://www.esbjergcity.dk/wp-content/uploads/2018/05/DSCF2087.jpg",
+            "source": "https://www.esbjergcity.dk/project/svoemmestadion-danmark-sport-eventpark-esbjerg/",
+            "publisher": "esbjergcity.dk",
+            "caption": "Lekbassäng",
+            "cover": true
+          },
+          {
+            "url": "https://www.esbjergcity.dk/wp-content/uploads/2018/05/b2998315c5c52ceacadf58dd07edc24e-600x338.jpg",
+            "source": "https://www.esbjergcity.dk/project/svoemmestadion-danmark-sport-eventpark-esbjerg/",
+            "publisher": "esbjergcity.dk",
+            "caption": "Relaxavdelning",
+            "cover": false
+          }
+        ],
+        "contact": {
+          "source": "https://svdk.dk/",
+          "phone": "75 45 94 99",
+          "phoneSource": "https://svdk.dk/",
+          "email": "svdk@sepe.dk",
+          "emailSource": "https://svdk.dk/"
+        },
+        "admission": [
+          {
+            "url": "https://svdk.dk/priser-svdk/",
+            "checkedAt": "2026-12-30T18:16:03.404Z",
+            "title": "Entré",
+            "scope": "Dagsbillet til badelandet",
+            "prices": [
+              "Voksen 92 kr.",
+              "Studerende 77 kr.",
+              "Barn 3–15 år eller førtids-, senior- eller folkepensionist 57 kr.",
+              "Barn 1–2 år 27 kr.",
+              "Børn under 1 år gratis"
+            ],
+            "terms": []
+          }
+        ]
+      }
+    ]
+  }
+]

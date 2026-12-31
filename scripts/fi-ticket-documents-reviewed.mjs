@@ -90,6 +90,89 @@ const vantaa = {
 
 export const finnishTicketDocumentReviews = [
   {
+    "section": "fi-jamsan-uimahalli-koskikara",
+    "owner": "Jämsän uimahalli Koskikara",
+    "operator": "Jämsä",
+    "code": "182",
+    "name": "Jämsän uimahalli Koskikara",
+    "website": "https://jamsa.fi/ajankohtaista/tiedotteet/uimahalli-avoinna-myos-paasiaisena/",
+    "address": "Koskikarantie 1, 42300 JÄMSÄNKOSKI",
+    "environment": "indoor",
+    "market": "fi",
+    "url": "https://jamsa.fi/wp-content/uploads/sites/2/2026/11/v2027-sivistystoimialan-taksat-ja-maksut-1sivla-29102026123.pdf",
+    "listing": "https://jamsa.fi/kasvatus-ja-koulutus/",
+    "type": "application/pdf",
+    "checkedAt": "2026-12-31T04:58:24.494Z",
+    "verifiedAt": "2026-12-31T04:58:24.494Z",
+    "digest": "55c2be583a09300452b959d4e30ca997092dee5b2a92e34755b40f48a03e178d",
+    "sha256": "c64bdb8f1351356966e928f9e4235241c4d3468887655e9cfa936927d3a3e55f",
+    "from": "2027-01-01",
+    "through": "2027-12-31",
+    "evidence": [
+      "Sivistystoimialan taksat ja maksut v. 2027 SwimTicketDocumentLink"
+    ],
+    "formerUrl": "https://jamsa.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahalli-koskikara/hinnasto/",
+    "formerDigest": "d8094492625076eb36f9e611ac90b6433e8c35ada85ceb7e49f5902f126b4f15",
+    "offer": {
+      "title": "Hinnasto (voimassa 1.1.–31.12.2027)",
+      "prices": [
+        "Aikuisten kerta uinti + kuntosali 9,20 €",
+        "Eläkeläiset, työttömät, varusmiehet, vammaiset, invalidit, yli 5-vuotiaat lapset ja opiskelijat 6,10 €",
+        "Perhelippu (2 aikuista ja 2 lasta tai 1 aikuinen ja 3 lasta) 22 €, perheen muut lapset 5–17 v. 3,10 €",
+        "Aamu-uinti 5,30 €; aamu-uinti 10 kertaa 51 €",
+        "Sarjakortti 5 kertaa 43,50/29 €, 10 kertaa 75/50 € (aikuiset/alennettu)",
+        "Henkilökohtainen kausikortti 1 kk 71/44,50 €, 3 kk 192/120 €, vuosikortti 471/293 € (aikuiset/alennettu)",
+        "Kortin lunastusmaksu 8,20 €"
+      ],
+      "terms": [
+        "Aamu-uinti ensimmäisen aukiolotunnin aikana.",
+        "Sarjakortit voimassa kaksi vuotta ostohetkestä; käyttämättömiä sarjakortteja ei lunasteta takaisin.",
+        "Henkilöllisyys todistettava kassalla pyydettäessä.",
+        "Uimahallin asiakasmaksuun/käyntikertaan ei voi yhdistää useampia etuuksia."
+      ]
+    }
+  },
+  {
+    "section": "fi-uimahalli-lahde",
+    "owner": "Uimahalli Lähde",
+    "operator": "Oulainen",
+    "code": "563",
+    "name": "Uimahalli Lähde",
+    "website": "https://www.oulainen.fi/uimahalli-lahde",
+    "address": "Uimarinkatu 2, 86300 Oulainen",
+    "environment": "indoor",
+    "market": "fi",
+    "url": "https://www.oulainen.fi/sites/oulainen.fi/files/Uimahalli%20L%C3%A4hde/UIMAHALLI%20L%C3%84HTEEN%20HINNASTO.pdf",
+    "listing": "https://www.oulainen.fi/uimahalli-lahde",
+    "type": "application/pdf",
+    "checkedAt": "2026-12-31T05:06:44.828Z",
+    "verifiedAt": "2026-12-31T05:06:44.828Z",
+    "digest": "e3052ac86b895ab33b5fd317deb80ce1b991aa598553e55cde3e71d8c15b68b6",
+    "sha256": "b3ef3136fff06278605189eca7c6b816ff8771ee3a18ba7eae718fc0b12c9410",
+    "from": "2027-01-01",
+    "evidence": [
+      "Uimahallin uusi hinnasto 1.1.2027 alkaen! SwimTicketDocumentLink"
+    ],
+    "formerUrl": "https://www.oulainen.fi/uimahalli-lahde",
+    "formerDigest": "b997b883b2b73682c83ed7a18f0a9fd0c4c98c9a95ace56645d76f489ba522e9",
+    "offer": {
+      "title": "Hinnasto 1.1.2027 alkaen",
+      "prices": [
+        "Aikuiset 7,70 €",
+        "Lapset 4–15 v. 3,50 €",
+        "Opiskelijat, eläkeläiset, varusmiehet ja työttömät 5,70 €",
+        "Perhelippu 1 aikuinen + 2 lasta 13 €, 2 aikuista + 3 lasta 23 €",
+        "10 kerran lippu 72/31/48 €, 20 kerran lippu 130/51/85 € (aikuinen/lapsi/alennusryhmä)",
+        "Rannekemaksu 10 €"
+      ],
+      "terms": [
+        "Alle 4-vuotiaat maksutta.",
+        "Tarjoustunnit tiistaisin klo 11–13: kerta- ja perheliput -30 %; ei muiden alennusten kanssa eikä koulujen loma-aikoina.",
+        "10, 20 ja 50 kerran liput ovat perhekohtaisia, sarjaliput henkilökohtaisia. Voimassaoloaika alkaa ensimmäisestä leimauksesta tai 1 kk ostopäivästä."
+      ]
+    }
+  },
+  {
     section: "ax-alands-idrottscenter",
     market: "ax",
     checkedAt: "2026-12-30T09:23:07.355Z",

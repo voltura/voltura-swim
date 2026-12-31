@@ -55,7 +55,7 @@ const reviewed={d:"f1a59d2b135e03d868d07cf6c083e186587e72d55fc184cf06bb723bdf7d4
 // The two family swim venues share a page. Dalen resumes on Sunday 10
 // January, one day after Østersund. Check the municipal delegation as well.
 const dalenRecheck = {
-  d:"b6da32a5dfbfe8466c63ce82f4eb76e5c7f4ed1da93fa61408a572c424591df1",
+  d:"601dc3220a6da12c683981f42d7b60d3afb7c73fafa1e409fbb2d2b34c646008",
   dm:"e04d8c59ca8e162f742540f284422875e0c17d5543439c40e400205b72468b19",
 };
 const dalenWinter = (key,stamp) => key === "d" && Date.parse(stamp) >= Date.parse("2026-12-30T14:11:00Z");
