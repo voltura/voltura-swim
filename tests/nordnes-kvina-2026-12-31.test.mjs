@@ -1,0 +1,52 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync as read } from "node:fs";
+import { hoursFor } from "../src/availability.ts";
+import { nordnesCurrentRoute,nordnesCalendarProof } from "../scripts/norwegian-nordnes-hours.mjs";
+import { norwegianWinterRoute } from "../scripts/norwegian-winter-hours.mjs";
+import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
+const fixture=name=>read(new URL("./fixtures/nordnes-kvina-2026-12-31/"+name,import.meta.url),"utf8");
+const facilities=JSON.parse(fixture("facilities.json")),now=new Date("2026-12-31T03:18:00Z");
+const get=id=>structuredClone(facilities.find(f=>f.id===id));
+const available=(s,day)=>hoursFor(s,s.hours[0],day,"no");
+const seed=JSON.parse(read(new URL("../public/pilots/no/catalog.v1.json",import.meta.url),"utf8"));
+test("Nordnes verifies the fresh winter closure and calendar without certifying the outdoor status",async()=>{
+  const f=get("no-nordnes-sjobad"),s=f.sections[0],route=nordnesCurrentRoute(f,now),url=route.url(f.id),page=fixture("nordnes.html");
+  assert.equal(route.matches(f,s),true);
+  const source={url,checkedAt:now.toISOString()},parsed={...route.parse(page,source,f.id),holidays:[]};
+  assert.deepEqual(available(parsed,"2026-12-31"),[]);assert.deepEqual(available(parsed,"2027-01-01"),[]);
+  assert.deepEqual(available(parsed,"2027-01-02"),[{start:600,end:900}]);
+  assert.equal(available(parsed,"2027-02-01"),null);
+  assert.equal(nordnesCalendarProof(page.replace("3,2°C","-2,5°C")),nordnesCalendarProof(page));
+  assert.throws(()=>route.parse(page.replace("1. januar 2027","3. januar 2027"),source,f.id));
+  const input={...seed,facilities:[f],cardThumbnails:undefined};
+  const run=(input,at,html)=>refreshNordicCatalogue(input,{reviewedSeed:input,now:at,report(){},
+    fetchImpl:async address=>address===url?new Response(html,{headers:{"content-type":"text/html"}}):new Response("missing",{status:404})});
+  const result=await run(input,now,page),updated=result.facilities[0].sections[0];
+  assert.equal(updated.sources.hours.checkedAt,source.checkedAt);
+  assert.deepEqual(updated.sources.status,s.sources.status);assert.deepEqual(updated.sources.directory,s.sources.directory);
+  assert.equal(updated.outdoorStatusRequired,true);assert.deepEqual(updated.visit,s.visit);
+  assert.equal(route.matches(result.facilities[0],updated),true);
+  const bad=await run(result,new Date("2026-12-31T03:28:00Z"),page.replace("1. januar 2027","3. januar 2027"));
+  assert.deepEqual(bad.facilities[0].sections[0].hours,updated.hours);
+});
+test("Kvinabadet refreshes the revised explicit dates only, with the old Wednesday not restamped",async()=>{
+  const f=get("no-kvinabadet"),s=f.sections[0],route=norwegianWinterRoute(f.id,now),url=route.url(f.id),page=fixture("kvina.html");
+  assert.equal(route.matches(f,s),true);
+  const source={url,checkedAt:now.toISOString()},parsed={...route.parse(page,source,f.id),holidays:[]};
+  assert.equal(available(parsed,"2026-12-30"),null);
+  assert.deepEqual(available(parsed,"2026-12-31"),[]);
+  assert.deepEqual(available(parsed,"2027-01-01"),[{start:720,end:1020}]);
+  assert.deepEqual(available(parsed,"2027-01-03"),[{start:720,end:1020}]);
+  assert.equal(available(parsed,"2027-01-04"),null);
+  assert.throws(()=>route.parse(page.replaceAll("31.desember","30.desember"),source,f.id));
+  const input={...seed,facilities:[f],cardThumbnails:undefined};
+  const run=(input,at,html)=>refreshNordicCatalogue(input,{reviewedSeed:input,now:at,report(){},
+    fetchImpl:async address=>address===url?new Response(html,{headers:{"content-type":"text/html"}}):new Response("missing",{status:404})});
+  const result=await run(input,now,page),updated=result.facilities[0].sections[0];
+  assert.equal(updated.sources.hours.checkedAt,source.checkedAt);
+  assert.deepEqual(updated.pools,s.pools);assert.deepEqual(updated.visit,s.visit);
+  assert.equal(route.matches(result.facilities[0],updated),true);
+  const later=new Date("2026-12-31T03:28:00Z"),again=await run(result,later,page);
+  assert.equal(again.facilities[0].sections[0].sources.hours.checkedAt,later.toISOString());
+});

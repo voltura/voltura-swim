@@ -60,3 +60,35 @@ test("Aquarama refresh preserves visitor facts and last-good section on missing 
     assert.deepEqual(failed.facilities[0].sections[0], section);
   }
 });
+
+test("Aquarama publishes the verified current holiday calendar without inventing post-holiday or lane availability",async()=>{
+  const { aquaramaWinterRoute,parseAquaramaHoliday }=await import("../scripts/norwegian-aquarama-pool-hours.mjs");
+  const fixture=async name=>readFile(new URL("./fixtures/aquarama-2026-12-31/"+name,import.meta.url),"utf8");
+  const current=JSON.parse(await fixture("facility.json")),page=await fixture("aquarama.html"),holiday=await fixture("aquarama-holiday.html");
+  const now=new Date("2026-12-31T03:16:00Z"),source={url:aquaramaHoursUrl,checkedAt:now.toISOString()};
+  const route=aquaramaWinterRoute(current,now),parsed=parseAquaramaHoliday(page,source,aquaramaId,holiday);
+  const scope={...parsed,holidays:[]},[h]=parsed.hours;
+  assert.deepEqual(hoursFor(scope,h,"2026-12-31"),[{start:540,end:960}]);
+  assert.deepEqual(hoursFor(scope,h,"2027-01-01"),[{start:720,end:1140}]);
+  assert.deepEqual(hoursFor(scope,h,"2026-12-24"),[]);
+  assert.equal(hoursFor(scope,h,"2027-01-02"),null);
+  assert.deepEqual(hoursFor(scope,h,"2027-01-04"),[{start:360,end:1260}]);
+  assert.equal(h.poolLength,undefined);
+  assert.throws(()=>parseAquaramaHoliday(page.replace("Drop-in","Kun medlemskap"),source,aquaramaId,holiday));
+  assert.throws(()=>parseAquaramaHoliday(page,source,aquaramaId,holiday.replace("09-16","10-18")));
+  assert.equal(route.matches(current,current.sections[0]),true);
+  const catalogue=JSON.parse(await readFile(new URL("../public/pilots/no/catalog.v1.json",import.meta.url),"utf8"));
+  catalogue.facilities=[current];delete catalogue.cardThumbnails;
+  const collect=(input,at,holidayContent)=>refreshNordicCatalogue(input,{reviewedSeed:catalogue,now:at,report(){},
+    fetchImpl:async url=>url===aquaramaHoursUrl?feed(page):url===route.extraUrl?feed(holidayContent):new Response("Not found",{status:404})});
+  const first=await collect(catalogue,now,holiday),s=first.facilities[0].sections[0];
+  assert.equal(s.sources.hours.checkedAt,source.checkedAt);
+  assert.deepEqual(s.sources.hoursSupplement,{url:route.extraUrl,checkedAt:source.checkedAt});
+  assert.deepEqual(s.pools,current.sections[0].pools);
+  assert.deepEqual(s.visit,current.sections[0].visit);
+  const later=new Date("2026-12-31T03:26:00Z"),bad=await collect(first,later,"missing");
+  assert.deepEqual(bad.facilities[0].sections[0].hours,s.hours);
+  assert.equal(bad.facilities[0].sections[0].sources.hours.checkedAt,source.checkedAt);
+  const rechecked=await collect(first,later,holiday);
+  assert.equal(rechecked.facilities[0].sections[0].sources.hours.checkedAt,later.toISOString());
+});

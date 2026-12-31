@@ -1,0 +1,447 @@
+[
+  {
+    "id": "no-kvinabadet",
+    "name": "Kvinabadet",
+    "municipality": "Kvinesdal",
+    "municipalityCode": "4227",
+    "operator": "Kvinabadet",
+    "directory": "https://svom.no/svommehaller",
+    "sections": [
+      {
+        "id": "no-kvinabadet",
+        "name": "Kvinabadet",
+        "website": "https://kvinabadet.no/",
+        "environment": "indoor",
+        "address": "Gullestadveien 6, 4480 Kvinesdal",
+        "location": [
+          58.3163278,
+          6.955546
+        ],
+        "hours": [
+          {
+            "source": {
+              "url": "https://kvinabadet.no/informasjon/apningstider/",
+              "checkedAt": "2026-12-30T16:45:40.618Z"
+            },
+            "validFrom": "2026-12-30",
+            "validTo": "2027-01-03",
+            "kind": "swim",
+            "label": "Kvinabadet",
+            "week": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "facilityOnly": true,
+            "notes": []
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "from": "2026-12-30",
+            "to": "2026-12-30",
+            "intervals": [
+              {
+                "start": 720,
+                "end": 1020
+              }
+            ],
+            "kind": "swim"
+          },
+          {
+            "from": "2026-12-31",
+            "to": "2026-12-31",
+            "intervals": [],
+            "kind": "swim"
+          },
+          {
+            "from": "2027-01-01",
+            "to": "2027-01-03",
+            "intervals": [
+              {
+                "start": 720,
+                "end": 1020
+              }
+            ],
+            "kind": "swim"
+          }
+        ],
+        "notices": [],
+        "pools": [
+          {
+            "name": "Idrettsbasseng",
+            "kind": "lap",
+            "length": 25,
+            "temperature": 28,
+            "temperatureSource": {
+              "url": "https://kvinabadet.no/informasjon/innhold-i-badet/",
+              "checkedAt": "2026-12-12T11:36:35.880Z"
+            }
+          },
+          {
+            "name": "Terapibasseng",
+            "kind": "teaching",
+            "temperature": 34,
+            "temperatureSource": {
+              "url": "https://kvinabadet.no/informasjon/innhold-i-badet/",
+              "checkedAt": "2026-12-12T11:36:35.880Z"
+            }
+          },
+          {
+            "name": "Plaskebasseng",
+            "kind": "leisure"
+          },
+          {
+            "name": "Innendørs boblebad",
+            "kind": "leisure",
+            "temperature": 39,
+            "temperatureSource": {
+              "url": "https://kvinabadet.no/informasjon/innhold-i-badet/",
+              "checkedAt": "2026-12-12T11:36:35.880Z"
+            }
+          },
+          {
+            "name": "Utendørs boblebad",
+            "kind": "leisure",
+            "temperature": 39,
+            "temperatureSource": {
+              "url": "https://kvinabadet.no/informasjon/innhold-i-badet/",
+              "checkedAt": "2026-12-12T11:36:35.880Z"
+            }
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://kvinabadet.no/",
+              "checkedAt": "2026-12-12T09:52:41.412Z"
+            }
+          },
+          "hotTub": {
+            "available": true,
+            "source": {
+              "url": "https://kvinabadet.no/",
+              "checkedAt": "2026-12-12T09:52:41.412Z"
+            }
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": null
+          },
+          "divingTower": {
+            "available": true,
+            "source": {
+              "url": "https://kvinabadet.no/",
+              "checkedAt": "2026-12-12T09:52:41.412Z"
+            }
+          },
+          "relaxArea": {
+            "available": true,
+            "source": {
+              "url": "https://kvinabadet.no/",
+              "checkedAt": "2026-12-12T09:52:41.412Z"
+            }
+          },
+          "cafe": {
+            "available": true,
+            "source": {
+              "url": "https://kvinabadet.no/",
+              "checkedAt": "2026-12-12T09:52:41.412Z"
+            }
+          },
+          "babysim": {
+            "available": true,
+            "source": {
+              "url": "https://kvinabadet.no/aktiviteter/babysvomming/",
+              "checkedAt": "2026-12-12T13:41:24.069Z"
+            }
+          },
+          "accessible": {
+            "available": true,
+            "source": {
+              "url": "https://kvinabadet.no/informasjon/innhold-i-badet/",
+              "checkedAt": "2026-12-12T13:41:24.069Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://kvinabadet.no/informasjon/apningstider/",
+            "checkedAt": "2026-12-30T16:45:40.618Z"
+          },
+          "facts": {
+            "url": "https://kvinabadet.no/",
+            "checkedAt": "2026-12-07T16:28:21.617Z"
+          },
+          "directory": {
+            "url": "https://svom.no/svommehall/kvinabadet",
+            "checkedAt": "2026-12-07T16:28:21.617Z"
+          },
+          "poolMeasurements": {
+            "url": "https://kvinabadet.no/informasjon/innhold-i-badet/",
+            "checkedAt": "2026-12-12T11:36:35.880Z"
+          },
+          "visit": {
+            "url": "https://kvinabadet.no/informasjon/innhold-i-badet/",
+            "checkedAt": "2026-12-12T11:36:35.880Z"
+          },
+          "contact": {
+            "url": "https://kvinabadet.no/",
+            "checkedAt": "2026-12-30T04:22:06.027Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Idrettsbassenget har heis og justerbar bunn. Terapibassenget har rampe og egne HC-garderober. Plaskebassenget er maksimalt 30 cm dypt."
+          ],
+          "links": [
+            {
+              "title": "Se åpningstider og adgang",
+              "url": "https://kvinabadet.no/"
+            },
+            {
+              "title": "Praktisk informasjon",
+              "url": "https://kvinabadet.no/informasjon/innhold-i-badet/"
+            }
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://kvinabadet.no/handlers/bv.ashx/ic2a5fd18-9d97-406c-a4ac-33df6309f183/w1920/k5b1503257932/kvinabadet-sklie-stupetaern.jpg",
+            "source": "https://kvinabadet.no/",
+            "publisher": "Kvinabadet",
+            "caption": "Simbassäng",
+            "cover": true
+          }
+        ],
+        "admission": [
+          {
+            "url": "https://kvinabadet.no/priser/",
+            "checkedAt": "2026-12-30T12:45:11.843Z",
+            "title": "Priser",
+            "scope": "Enkeltbillett",
+            "prices": [
+              "Voksen 125 kr, i helger og høytider 150 kr",
+              "Barn, student eller honnør 95 kr, i helger og høytider 115 kr",
+              "Morgenbading 85 kr",
+              "Gjester som ikke bader 45 kr"
+            ],
+            "terms": []
+          }
+        ],
+        "contact": {
+          "source": "https://kvinabadet.no/",
+          "phone": "38 35 08 86",
+          "phoneSource": "https://kvinabadet.no/"
+        }
+      }
+    ]
+  },
+  {
+    "id": "no-nordnes-sjobad",
+    "name": "Nordnes sjøbad",
+    "municipality": "Bergen",
+    "municipalityCode": "4601",
+    "operator": "Nordnes sjøbad",
+    "directory": "https://nordnessjobad.no/",
+    "sections": [
+      {
+        "id": "no-nordnes-sjobad",
+        "name": "Nordnes sjøbad",
+        "website": "https://nordnessjobad.no/",
+        "environment": "outdoor",
+        "address": "Nordnesparken 30, 5005 Bergen",
+        "location": [
+          60.3990252,
+          5.3026143
+        ],
+        "outdoorStatusRequired": true,
+        "hours": [
+          {
+            "label": "Vinterbading",
+            "kind": "swim",
+            "validFrom": "2026-12-10",
+            "validTo": "2027-01-31",
+            "source": {
+              "url": "https://nordnessjobad.no/apningstider/",
+              "checkedAt": "2026-12-18T12:46:36.309Z"
+            },
+            "notes": [
+              "Ordinære åpningstider. Sjekk driftsstatus og badeforhold hos Nordnes Sjøbad."
+            ],
+            "week": [
+              [],
+              [
+                {
+                  "start": 420,
+                  "end": 780
+                }
+              ],
+              [
+                {
+                  "start": 960,
+                  "end": 1260
+                }
+              ],
+              [
+                {
+                  "start": 960,
+                  "end": 1260
+                }
+              ],
+              [],
+              [
+                {
+                  "start": 600,
+                  "end": 900
+                }
+              ],
+              []
+            ]
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "from": "2026-12-20",
+            "to": "2026-12-23",
+            "kind": "swim",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-24",
+            "to": "2026-12-24",
+            "kind": "swim",
+            "unconfirmed": true
+          },
+          {
+            "from": "2026-12-25",
+            "to": "2027-01-01",
+            "kind": "swim",
+            "intervals": []
+          }
+        ],
+        "notices": [],
+        "pools": [
+          {
+            "name": "25 m basseng",
+            "length": 25,
+            "kind": "lap"
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://nordnessjobad.no/",
+              "checkedAt": "2026-12-10T22:40:52.474Z"
+            }
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": null
+          },
+          "divingTower": {
+            "available": true,
+            "source": {
+              "url": "https://www.visitbergen.com/ting-a-gjore/nordnes-sjobad-p5669873",
+              "checkedAt": "2026-12-30T07:32:08.363Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://nordnessjobad.no/apningstider/",
+            "checkedAt": "2026-12-18T12:46:36.309Z"
+          },
+          "facts": {
+            "url": "https://nordnessjobad.no/",
+            "checkedAt": "2026-12-07T16:28:21.617Z"
+          },
+          "directory": {
+            "url": "https://svom.no/svommehall/nordnes-sjobad",
+            "checkedAt": "2026-12-07T16:28:21.617Z"
+          },
+          "visit": {
+            "url": "https://nordnessjobad.no/arrangementer/julebadet-2026/",
+            "checkedAt": "2026-12-10T22:40:52.474Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Oppvarmet basseng og sjøbading. Se sesong og gjeldende tider hos Nordnes sjøbad.",
+            "Julebad 24. desember 2026 kl. 09–12: forhåndsbestilt billett (175 kr per person) eller sesongkort for vinterbading oktober–desember. Ingen ordinær drop-in denne dagen."
+          ],
+          "links": [
+            {
+              "title": "Se åpningstider og adgang",
+              "url": "https://nordnessjobad.no/"
+            },
+            {
+              "title": "Vinterbading – åpningstider",
+              "url": "https://nordnessjobad.no/apningstider/"
+            },
+            {
+              "title": "Julebadet 2026 – forhåndsbooking",
+              "url": "https://nordnessjobad.no/arrangementer/julebadet-2026/"
+            }
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://adoarena-no.s3.amazonaws.com/images/nattbading.f3aaab78.fill-1200x630.jpg",
+            "source": "https://nordnessjobad.no/",
+            "publisher": "Nordnes sjøbad",
+            "caption": "Utomhuspool",
+            "cover": true
+          },
+          {
+            "url": "https://adoarena-no.s3.amazonaws.com/images/Nordnes__Sjobad_06.max-3000x2000.jpg",
+            "source": "https://nordnessjobad.no/bilder/",
+            "publisher": "Nordnes Sjøbad",
+            "caption": "Utomhusbassängen med Hurtigruten i bakgrunden",
+            "cover": false
+          },
+          {
+            "url": "https://adoarena-no.s3.amazonaws.com/images/Nordnes__Sjobad_01.max-3000x2000.jpg",
+            "source": "https://nordnessjobad.no/bilder/",
+            "publisher": "Nordnes Sjøbad",
+            "caption": "Solplatsen vid bassängen och havet",
+            "cover": false
+          }
+        ],
+        "admission": [
+          {
+            "url": "https://nordnessjobad.no/billetter/",
+            "checkedAt": "2026-12-24T20:45:17.909Z",
+            "title": "Priser og billetter",
+            "scope": "Ordinær vinterbading 2026",
+            "prices": [
+              "Voksen, honnør, ungdom og barn fra 4 år 95 kr · barn 0–3 år gratis"
+            ],
+            "terms": [
+              "Årskort hos AdO arena gir bare gratis adgang om sommeren. Julebadet har egne billetter."
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

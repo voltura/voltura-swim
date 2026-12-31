@@ -1,4 +1,6 @@
 import { load } from "cheerio";
+import { isDeepStrictEqual as same } from "node:util";
+import { reviewedArticleFingerprint } from "./nordic-review-article-source.mjs";
 
 export const nordnesId = "no-nordnes-sjobad";
 export const nordnesUrl = "https://nordnessjobad.no/apningstider/";
@@ -40,6 +42,10 @@ export function parseNordnesHours(html, source, id, seasonHtml) {
     throw new Error("Nordnes operator winter break notice changed; re-review");
   }
 
+  return nordnesProgramme(source);
+}
+
+function nordnesProgramme(source) {
   return {
     hours: [{
       label: "Vinterbading", kind: "swim", validFrom: from, validTo: to, source,
@@ -60,3 +66,49 @@ export const nordnesPool = {
   id: nordnesId, url: actual => actual === nordnesId ? nordnesUrl : undefined,
   parse: parseNordnesHours, extraUrl: nordnesSeasonUrl, through: to,
 };
+
+
+// The past Christmas ticketed event and homepage banner have now been
+// retired. The operator's hours page itself explicitly lists the break
+// through New Year's Day and the winter timetable.
+const currentFrom="2026-12-31";
+function nordnesCurrentProgramme(source) {
+  const ordinary=nordnesProgramme(source);
+  return {hours:ordinary.hours.map(h=>({...h,validFrom:currentFrom})),exceptions:[
+    {from:currentFrom,to:"2027-01-01",kind:"swim",intervals:[]},
+  ]};
+}
+export function nordnesCalendarProof(html) {
+  const $=load(html),widget=$("section.live-app");
+  if(widget.length!==1||normalize(widget.find("h3").text())!=="Nordnes Sjøbad akkurat nå")throw Error("Nordnes live widget changed");
+  const items=widget.find("li.var-item-banner").toArray(),labels=["Besøkende","Ute","Basseng","Sjøvann"];
+  if(items.length!==labels.length)throw Error("Nordnes live widget changed");
+  for(const [i,item] of items.entries()){
+    const label=$(item).find("span.block.txt-medium"),value=$(item).find("span.block.h1");
+    if(label.length!==1||normalize(label.text())!==labels[i]||value.length!==1||value.children().length||
+      !(i===0?/^(?:-|\d+)$/u:/^(?:-|-?\d+(?:[,.]\d+)?°C)$/u).test(normalize(value.text())))throw Error("Nordnes live reading changed");
+    value.text("live");
+  }
+  return reviewedArticleFingerprint($.html(),nordnesUrl).digest;
+}
+export function parseNordnesCurrent(html,source,id) {
+  const today=localDay.format(new Date(source.checkedAt));
+  if(id!==nordnesId||source.url!==nordnesUrl||today<currentFrom||today>to||
+    nordnesCalendarProof(html)!=="d01665120e8e4fe21a37f57af536d1ba3080c1f048b211764e93225a4d6cc7f1")
+    throw Error("Nordnes current winter calendar needs review");
+  return nordnesCurrentProgramme(source);
+}
+export function nordnesCurrentRoute(facility,now) {
+  if(facility.id!==nordnesId||localDay.format(now)<currentFrom||localDay.format(now)>to)return;
+  return {id:nordnesId,url:nordnesPool.url,through:to,parse:parseNordnesCurrent,
+    matches(f,s){
+      if(f.name!=="Nordnes sjøbad"||f.operator!==f.name||f.municipalityCode!=="4601"||f.sections.length!==1||
+        s.id!==nordnesId||s.name!==f.name||s.website!==nordnesSeasonUrl||s.address!=="Nordnesparken 30, 5005 Bergen"||
+        s.environment!=="outdoor"||!s.outdoorStatusRequired||f.upcoming||s.closure||s.nonPublicAccess||
+        s.memberSwimming||s.reservationOnly||s.holidays.length||s.sources.hoursSupplement||s.sources.specialHours)return false;
+      const prior=s.sources.hours;
+      return prior?.url===nordnesUrl&&Date.parse(prior.checkedAt)<=+now&&
+        [nordnesProgramme(prior),nordnesCurrentProgramme(prior)].some(p=>same(s.hours,p.hours)&&same(s.exceptions,p.exceptions));
+    },
+  };
+}

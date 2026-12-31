@@ -1,0 +1,288 @@
+{
+  "id": "no-aquarama",
+  "name": "Aquarama",
+  "municipality": "Kristiansand",
+  "municipalityCode": "4204",
+  "operator": "Aquarama",
+  "directory": "https://svom.no/svommehaller",
+  "sections": [
+    {
+      "id": "no-aquarama",
+      "name": "Aquarama",
+      "website": "https://aquarama.no/badeland",
+      "environment": "indoor",
+      "address": "Tangen 8, 4608 Kristiansand",
+      "location": [
+        58.1470516,
+        8.0062683
+      ],
+      "hours": [
+        {
+          "kind": "swim",
+          "label": "Badeland – publikumsbading",
+          "week": [
+            [
+              {
+                "start": 360,
+                "end": 1260
+              }
+            ],
+            [
+              {
+                "start": 720,
+                "end": 1260
+              }
+            ],
+            [
+              {
+                "start": 360,
+                "end": 1260
+              }
+            ],
+            [
+              {
+                "start": 720,
+                "end": 1260
+              }
+            ],
+            [
+              {
+                "start": 360,
+                "end": 1260
+              }
+            ],
+            [
+              {
+                "start": 540,
+                "end": 1080
+              }
+            ],
+            [
+              {
+                "start": 540,
+                "end": 1080
+              }
+            ]
+          ],
+          "validFrom": "2026-12-10",
+          "validTo": "2027-01-17",
+          "source": {
+            "url": "https://aquarama.no/badeland/apningstider",
+            "checkedAt": "2026-12-16T12:46:50.423Z"
+          },
+          "notes": [
+            "Ordinære åpningstider for badelandet. Banefordeling i idrettsbassenget kan variere. Siste inngang er ikke oppgitt."
+          ]
+        }
+      ],
+      "holidays": [],
+      "exceptions": [
+        {
+          "kind": "swim",
+          "from": "2026-12-24",
+          "to": "2027-01-03",
+          "unconfirmed": true
+        }
+      ],
+      "notices": [],
+      "pools": [
+        {
+          "name": "Idrettsbasseng",
+          "kind": "lap",
+          "length": 50,
+          "temperature": 28,
+          "temperatureSource": {
+            "url": "https://aquarama.no/badeland/fasiliteter",
+            "checkedAt": "2026-12-12T11:36:35.580Z"
+          }
+        },
+        {
+          "name": "Klatrebasseng",
+          "kind": "leisure"
+        },
+        {
+          "name": "Barnebasseng",
+          "kind": "leisure"
+        },
+        {
+          "name": "Bølgebasseng",
+          "kind": "leisure"
+        },
+        {
+          "name": "Paradisbukta",
+          "kind": "leisure"
+        },
+        {
+          "name": "Utestamp 1",
+          "kind": "leisure",
+          "temperature": 34,
+          "temperatureSource": {
+            "url": "https://aquarama.no/fasilitet/utebasseng",
+            "checkedAt": "2026-12-12T11:38:28.854Z"
+          }
+        },
+        {
+          "name": "Utestamp 2",
+          "kind": "leisure",
+          "temperature": 38,
+          "temperatureSource": {
+            "url": "https://aquarama.no/fasilitet/utebasseng",
+            "checkedAt": "2026-12-12T11:38:28.854Z"
+          }
+        },
+        {
+          "name": "Utestamp 3",
+          "kind": "leisure",
+          "temperature": [
+            28,
+            32
+          ],
+          "temperatureSource": {
+            "url": "https://aquarama.no/fasilitet/utebasseng",
+            "checkedAt": "2026-12-12T11:38:28.854Z"
+          }
+        }
+      ],
+      "amenities": {
+        "sauna": {
+          "available": true,
+          "source": {
+            "url": "https://aquarama.no/badeland",
+            "checkedAt": "2026-12-12T09:52:41.412Z"
+          }
+        },
+        "hotTub": {
+          "available": true,
+          "source": {
+            "url": "https://aquarama.no/fasilitet/velvaere",
+            "checkedAt": "2026-12-30T06:03:33.744Z"
+          }
+        },
+        "gym": {
+          "available": null
+        },
+        "classes": {
+          "available": true,
+          "source": {
+            "url": "https://aquarama.no/kurs/vanngymnastikk",
+            "checkedAt": "2026-12-12T13:41:24.069Z"
+          }
+        },
+        "relaxArea": {
+          "available": true,
+          "source": {
+            "url": "https://aquarama.no/badeland/fasiliteter",
+            "checkedAt": "2026-12-12T13:41:24.069Z"
+          }
+        },
+        "cafe": {
+          "available": true,
+          "source": {
+            "url": "https://aquarama.no/badeland/mat-og-drikke",
+            "checkedAt": "2026-12-12T13:41:24.069Z"
+          }
+        },
+        "divingTower": {
+          "available": true,
+          "source": {
+            "url": "https://aquarama.no/badeland/idrettsbasseng",
+            "checkedAt": "2026-12-12T13:41:24.069Z"
+          }
+        },
+        "babysim": {
+          "available": true,
+          "source": {
+            "url": "https://aquarama.no/kurs/babysvomming-0-2",
+            "checkedAt": "2026-12-12T13:41:24.069Z"
+          }
+        },
+        "accessible": {
+          "available": true,
+          "source": {
+            "url": "https://aquarama.no/nyhet/besoker-du-aquarama-med-rullestol",
+            "checkedAt": "2026-12-30T07:25:41.791Z"
+          }
+        }
+      },
+      "schedules": [],
+      "booking": [],
+      "sources": {
+        "hours": {
+          "url": "https://aquarama.no/badeland/apningstider",
+          "checkedAt": "2026-12-16T12:46:50.423Z"
+        },
+        "facts": {
+          "url": "https://aquarama.no/badeland",
+          "checkedAt": "2026-12-07T16:28:21.617Z"
+        },
+        "directory": {
+          "url": "https://svom.no/svommehall/aquarama",
+          "checkedAt": "2026-12-07T16:28:21.617Z"
+        },
+        "visit": {
+          "url": "https://aquarama.no/fasilitet/utebasseng",
+          "checkedAt": "2026-12-12T11:38:28.854Z"
+        },
+        "poolMeasurements": {
+          "url": "https://aquarama.no/badeland/fasiliteter",
+          "checkedAt": "2026-12-12T11:36:35.580Z"
+        },
+        "contact": {
+          "url": "https://aquarama.no/badeland",
+          "checkedAt": "2026-12-30T04:22:03.188Z"
+        }
+      },
+      "visit": {
+        "notes": [
+          "Idrettsbassenget deles inn for publikum, skolesvømming, kurs og idrett. Sjekk operatørens baneplan; 50 m svømming er ikke alltid tilgjengelig.",
+          "Den tredje utestampen har justerbar temperatur og dybde på 0–2 m."
+        ],
+        "links": [
+          {
+            "title": "Se åpningstider og adgang",
+            "url": "https://aquarama.no/badeland"
+          },
+          {
+            "title": "Idrettsbasseng og baneinndeling",
+            "url": "https://aquarama.no/badeland/idrettsbasseng/svomming"
+          },
+          {
+            "title": "Praktisk informasjon",
+            "url": "https://aquarama.no/fasilitet/utebasseng"
+          }
+        ]
+      },
+      "photos": [
+        {
+          "url": "https://cdn.prod.website-files.com/689b4688da96b436336b05ae/68a619c87ed20e72b80a7212_51b1852e34499494319b348bf0016206e7c79a71.avif",
+          "source": "https://aquarama.no/badeland",
+          "publisher": "Aquarama",
+          "caption": "Simbassäng",
+          "cover": true
+        }
+      ],
+      "admission": [
+        {
+          "url": "https://aquarama.no/badeland/priser",
+          "checkedAt": "2026-12-31T00:15:16.926Z",
+          "title": "Priser og billetter",
+          "scope": "Aquarama Bad · drop-in",
+          "prices": [
+            "Voksen fra 16 år 259 kr · barn, student og honnør 225 kr",
+            "Barn under 3 år 99 kr"
+          ],
+          "terms": [
+            "Kjøp nettbillett eller betal i resepsjonen ved ankomst. Barn under 11 år må ha med en badende voksen over 16 år."
+          ]
+        }
+      ],
+      "contact": {
+        "source": "https://aquarama.no/badeland",
+        "phone": "38 60 20 20",
+        "phoneSource": "https://aquarama.no/badeland",
+        "email": "bad@aquarama.no",
+        "emailSource": "https://aquarama.no/badeland"
+      }
+    }
+  ]
+}

@@ -23,8 +23,9 @@ const newYearBreak = () => closed(eve, newYear);
 const holiday = value => [special(from, value), newYearBreak()];
 
 function programme(spec, source) {
-  const { swim, notes = [], entry, entryNotes = [], changes = [], entryChanges } = spec.schedule();
-  const base = { source, validFrom: from, validTo: spec.through ?? through };
+  const edition = spec.latest && oslo.format(new Date(source.checkedAt)) >= spec.latest.from ? spec.latest : spec;
+  const { swim, notes = [], entry, entryNotes = [], changes = [], entryChanges } = edition.schedule();
+  const base = { source, validFrom: edition === spec ? from : edition.from, validTo: spec.through ?? through };
   const hours = [{ ...base, kind: "swim", label: spec.label ?? "Publikumsbading", week: swim, facilityOnly: true, notes }];
   const exceptions = changes.map(change => ({ ...change, kind: "swim" }));
   if (entry) {
@@ -123,8 +124,9 @@ export function winterNorwegianPool(spec, now) {
     },
     parse(html, source, key, extraHtml) {
       const today = oslo.format(new Date(source.checkedAt));
+      const edition = spec.latest && today >= spec.latest.from ? spec.latest : spec;
       if (key !== id || source.url !== url || today < from || today > (spec.through ?? through) ||
-        ![proof, spec.alternate].includes(norwegianScheduleDocument(html, spec).digest) ||
+        ![edition === spec ? proof : edition.proof, edition.alternate].includes(norwegianScheduleDocument(html, spec).digest) ||
         extraUrl && (!extraHtml || norwegianScheduleDocument(extraHtml, spec).digest !== extraProof)) {
         throw Error(id + " winter opening hours or published notices need review");
       }
@@ -373,6 +375,10 @@ export const norwegianWinterEditions = [
     // On the morning of 30 December the operator replaced the previous
     // Tuesday row. The remaining five dated rows through Sunday are unchanged.
     alternate: "0bd7d9bbea23388a36aafc47eb537e2a24b6a6e7198d4e7d7b1d6f5640960d1d",
+    // The operator revised the current week again on 31 December. The
+    // earlier Wednesday reading is no longer reasserted in this edition.
+    latest:{from:eve,proof:"9ecf3a4e133d5a61c561977991267251b08b347f79a019e71a1c955e5d31e972",
+      schedule:()=>({swim:Array(7).fill(null),changes:[special(eve,""),period(newYear,sunday,"12-17")]})},
     label: "Kvinabadet", through: sunday, schedule: kvinabadet },
   { id: "no-kulturbadet-sandnessjoen", code: "1820", name: "Kulturbadet Sandnessjøen",
     website: "https://www.kulturbadet.no/basseng",

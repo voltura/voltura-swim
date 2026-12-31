@@ -1,3 +1,5 @@
+import { nordnesCurrentRoute } from "./norwegian-nordnes-hours.mjs";
+import { aquaramaWinterRoute } from "./norwegian-aquarama-pool-hours.mjs";
 import { billundRoute } from "./billund-calendar.mjs";
 import { munkeboHolidayRoute } from "./funen-pool-hours.mjs";
 import { moenaRoute } from "./danish-moena-winter-hours.mjs";
@@ -80,7 +82,7 @@ export function nordicRoute(market, facility, now, frederiksbergInScope) {
   const finstrom = market === "ax" && facility.id === "ax-alands-idrottscenter" && section.website === godby;
   const drammen = market === "no" && drammenPools.get(facility.id);
   const norwegian = market === "no"
-    ? oppkokRoute(facility,section,now) ?? skienSeasonalRoute(facility,section,now) ?? norwegianWinterRoute(facility.id, now) ??
+    ? nordnesCurrentRoute(facility,now) ?? aquaramaWinterRoute(facility,now) ?? oppkokRoute(facility,section,now) ?? skienSeasonalRoute(facility,section,now) ?? norwegianWinterRoute(facility.id, now) ??
       norwegianAuditRenewal(facility.id, now) ?? norwegianPools.find(entry => entry.id === facility.id)
     : undefined;
   if (norwegian?.id === "no-bakkenteigen-svommehall" && !isBakkenteigenIdentity(facility, section)) return;
