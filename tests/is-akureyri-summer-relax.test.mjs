@@ -1,0 +1,30 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
+import { nordicReviewedArticles, applyNordicReviewedArticle } from "../scripts/nordic-reviewed-articles.mjs";
+import { fetchNordicSource } from "../scripts/nordic-source-resilience.mjs";
+const snapshot=JSON.parse(await readFile(new URL("../public/pilots/is/catalog.v1.json",import.meta.url),"utf8"));
+const venue=snapshot.facilities.find(f=>f.id==="is-sundlaug-akureyrar");
+const url="https://www.akureyri.is/ithrottir/sundlaugar/sundlaug-akureyrar";
+const now="2026-12-31T10:10:00Z";
+const pageFor=f=>nordicReviewedArticles("is",f,now,true).find(p=>p.url===url);
+test("Akureyri seasonal relaxation source scopes only the named facility and preserves independent programmes",()=>{
+  const page=pageFor(venue);
+  assert.ok(page.keys.includes("relaxArea"));
+  assert.ok(page.keys.includes("temperature"));
+  const wrong=structuredClone(venue);wrong.sections[0].address="Other venue";
+  assert.equal(pageFor(wrong),undefined);
+  const section=structuredClone(venue.sections[0]);
+  assert.throws(()=>applyNordicReviewedArticle(page,section,"<title>Other pool</title><main>sólbaðsaðstaða</main>",now),/changed/);
+  assert.deepEqual(section,venue.sections[0]);
+});
+test("Current Akureyri municipal source explicitly lists summer sunbathing and continues the existing 38°C hot tub proof",{skip:process.env.IS_AKUREYRI_RELAX_LIVE!=="1"},async()=>{
+  const section=structuredClone(venue.sections[0]),page=pageFor(venue);
+  applyNordicReviewedArticle(page,section,await fetchNordicSource(url),now);
+  assert.equal(section.amenities.relaxArea.available,true);
+  assert.equal(section.amenities.relaxArea.source.url,url);
+  assert.ok(section.visit.links.some(link=>link.url===url&&link.title==="Sumaraðstaða við Sundlaug Akureyrar"));
+  assert.deepEqual(section.pools.find(p=>p.name==="Stór heitur pottur").temperature,[38,38]);
+  assert.deepEqual(section.visit.notes,venue.sections[0].visit.notes);
+  assert.deepEqual(section.hours,venue.sections[0].hours);
+});

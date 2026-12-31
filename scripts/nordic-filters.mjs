@@ -10,7 +10,7 @@ import { danishTicketPoster, applyDanishTicketPoster } from "./danish-ticket-pos
 import { finnishTicketDocuments, applyFinnishTicketDocument } from "./fi-ticket-documents.mjs";
 import { finnishTicketPages, applyFinnishTicketPage } from "./fi-ticket-pages.mjs";
 import { finnishAdmissionAttemptKey } from "./fi-admission-recovery.mjs";
-import { mariebadTariffPage, applyMariebadTariff } from "./aland-mariebad-tariff.mjs";
+import { mariebadTariffPage, applyMariebadTariff, mariebadRelaxTariffPage, applyMariebadRelaxTariff } from "./aland-mariebad-tariff.mjs";
 import { finnishVisitorPages, applyFinnishVisitorPage } from "./fi-visitor-pages.mjs";
 import { lipasPage, applyLipasPage } from "./lipas-filters.mjs";
 import { applyNordicReviewedArticle, nordicReviewedArticles } from "./nordic-reviewed-articles.mjs";
@@ -60,6 +60,12 @@ export async function refreshNordicFilters({ independentOnly = false, candidate,
     const mariebadTariff = mariebadTariffPage(market, facility, checkedAt, Boolean(plan));
     if (mariebadTariff) filterSources.push({ url: mariebadTariff.url, page: mariebadTariff,
       apply: applyMariebadTariff, adapter: "mariebadTariff" });
+    const relaxTariff = mariebadRelaxTariffPage(market,facility,checkedAt,Boolean(plan));
+    if(relaxTariff) {
+      const shared=plan&&filterSources.find(source=>source.url===relaxTariff.url&&source.page?.sectionId===relaxTariff.sectionId);
+      if(shared)shared.page.keys=[...new Set([...shared.page.keys,...relaxTariff.keys])];
+      else filterSources.push({url:relaxTariff.url,page:relaxTariff,apply:applyMariebadRelaxTariff,adapter:"mariebadRelaxTariff"});
+    }
     for (const document of mariebadDocuments(market, facility)) {
       filterSources.push({ url: document.url, document, adapter: "mariebadDocument" });
     }

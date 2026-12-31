@@ -2,7 +2,8 @@ import { admissionVisible } from "../src/model.ts";
 import { isDeepStrictEqual } from "node:util";
 import { finnishTicketArticle } from "./fi-ticket-articles.mjs";
 import { retirePriceNote } from "./nordic-ticket-notes.mjs";
-import { reviewSlot, ticketReviewSlots } from "./nordic-review-slots.mjs";
+import { reviewSlot } from "./nordic-review-slots.mjs";
+import { stableFinnishTariffSlots } from "./fi-stable-tariff-slots.mjs";
 import { finnishTicketReviews } from "./fi-reviewed-tickets.mjs";
 import { finnishTicketTables } from "./fi-ticket-tables.mjs";
 
@@ -32,7 +33,7 @@ const liveChecks = new Set([
   ...tampereChildPass,
 ]);
 const reviews = [...finnishTicketReviews, ...finnishTicketTables, ...liveChecks];
-const slots = ticketReviewSlots(reviews.map(item => item.url));
+const slots = stableFinnishTariffSlots(reviews.map(item => item.url), "page");
 const venues = Map.groupBy(reviews, item => item.facility ?? item.section);
 const day = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Helsinki" });
 const current = (item, checkedAt) => Date.parse(checkedAt) >= Date.parse(item.checkedAt) &&

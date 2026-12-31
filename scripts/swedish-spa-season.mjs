@@ -8,6 +8,25 @@ import { addDays, holidayDates, weekday } from "../src/availability.ts";
 import { bookingHidden, weekdays, minutes, clockRanges, dateOf, lines, heading, addOverride, publicHolidays, emptyWeek, makeGroup, poolHoursWithin, fullClock, isoWeekStart, eslovClock } from "./swedish-timetable.mjs";
 
 function parseSeason($, venue, source, today) {
+  if (venue.id === "hestraviken-herrgardsvillan-relax") {
+    // Separate building and private bath on the same hotel property.
+    // The day-rental fee must be published independently of the cheaper
+    // overnight-guest fee; private rental must not become ordinary spa hours.
+    $(bookingHidden + ",[inert],style").remove();
+    const title = $("h1");
+    const box = $("h2:contains('Boka din egen tid') + .text-content");
+    const rows = box.find("p").toArray().map(node => normal($(node).text()));
+    const building = $("p").toArray().filter(node => normal($(node).text()).startsWith(
+      "Upplev total avkoppling i Hestravikens privata relaxavdelning, belägen i Herrgårdsvillan."));
+    if (title.length !== 1 || normal(title.text()) !== "Privat massagepool" ||
+        building.length !== 1 || box.length !== 1 ||
+        !rows.some(row => row.includes(venue.requiredText)) ||
+        rows.filter(row => /^[1-9][0-9 ]* kr per person och timme$/u.test(row)).length !== 1 ||
+        rows.filter(row => /^[1-9][0-9 ]* kr per person och timme för boende gäster$/u.test(row)).length !== 1) {
+      throw Error("Unverified Herrgårdsvillan private rental");
+    }
+    return {};
+  }
   if (venue.id === "cape-east-utomhuspool") {
     // Elementor retains the old standalone pool offer in an all-device
     // hidden template. It must not refresh either public access or closure.

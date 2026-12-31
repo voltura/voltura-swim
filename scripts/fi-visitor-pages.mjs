@@ -5,13 +5,14 @@ import { createHash } from "node:crypto";
 import { readNordicVisitorDocument } from "./nordic-visitor-document.mjs";
 import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
 import { reviewSlot, weeklyReviewSlots } from "./nordic-review-slots.mjs";
+import { stableFinnishTariffSlots } from "./fi-stable-tariff-slots.mjs";
 import { finnishVisitorReviews } from "./fi-reviewed-visitor-facts.mjs";
 import { matchesFinnishVisitorReview, matchesFinnishVisitorSite, recordFinnishVisitorFacts } from "./fi-visitor-facts.mjs";
 
 const byFacility = Map.groupBy(finnishVisitorReviews, r => r.facility ?? r.section);
 const pages = finnishVisitorReviews.flatMap(r => r.entries.filter(e => e.digest));
 const slots = weeklyReviewSlots(pages.map(e => e.url));
-const tariffs = weeklyReviewSlots(pages.filter(e => e.admission).map(e => e.url));
+const tariffs = stableFinnishTariffSlots(pages.filter(e => e.admission).map(e => e.url), "visitor");
 
 function scheduled(entry, checkedAt) {
   // Published prices are hidden after 24 hours. Reserve a half-hour slot

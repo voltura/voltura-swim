@@ -119,6 +119,7 @@ export function winterNorwegianPool(spec, now) {
       return facility.id === id && facility.name === name && facility.municipalityCode === code &&
         facility.sections.length === 1 && section.name === name && section.id === id && section.website === website &&
         section.environment === (spec.environment ?? "indoor") && (!spec.address || section.address === spec.address) &&
+        (!spec.operator || facility.operator === spec.operator) && (!spec.location || same(section.location,spec.location)) &&
         !facility.upcoming && !section.reservationOnly && !section.memberSwimming &&
         !section.nonPublicAccess && owns(spec, section, now);
     },
@@ -668,7 +669,82 @@ function grevlingen() {
   };
 }
 
+// Freshly identified municipal venues, each directly named in the current
+// operating documents. Keep the first published review bounded to January.
+const revetal = () => ({
+  swim:week("","17-20","","17-20","","",""),
+  changes:[closed(from,"2027-01-04")],
+  notes:["Bassenget stenger kl. 20.00; hallen kl. 21.00. Siste innslipp er ikke oppgitt."],
+});
+const engerdal = () => ({
+  swim:week("18-19|Familie og små barn 0–9 år+19-21","","19-21","","","",""),
+  changes:[closed(from,sunday)],
+  notes:["Måndagens første økt er for familiar og små barn; eldre sysken kan vere med. Frå kl. 20 setst 1–2 baner av til trening. Onsdag kl. 18–19 er reservert Engerdal mottak.", "Stengt i skuleferien; fyrste skuledag 4. januar. Siste innslepp er ikkje oppgitt."],
+});
+const valer = () => ({
+  swim:week("","17-20","","17-20","","",""),
+  changes:[closed(from,"2027-01-04")],
+  notes:["Hver billett gjelder én time. Billett ved ankomst. Det er ikke oppgitt siste innslipp eller separat tid for oppstigning."],
+});
+const haugesund = () => ({
+  swim:week("7-8:15~Fire baner ledige","19-21:30","7-8:15+12:30-14|Damebading+19-21:30","","7-8:15+17-21","14-17","14-16"),
+  changes:[special(from,"7-8:15+19-21:30"),closed(eve,newYear),special(saturday,"14-17"),special(sunday,"14-16")],
+  notes:["Gratis inngang. Mandag morgen er fire baner oppgitt ledige; andre tider er ikke en banegaranti. Siste innslipp er ikke oppgitt."],
+});
+const fjordline = () => ({
+  swim:week("","7-8~Morgenbading+15-16|Pensjonistbading+16-19~Familiebading+19-21|Voksenbading","19:30-21|Voksenbading","","7-8~Morgenbading+16-19~Familiebading+19-21|Voksenbading","10-13~Familiebading",null),
+  changes:[special(eve,null),special(newYear,"")],
+  notes:["Publikumsbading i kommunal regi. Siste innslipp og tid for oppstigning er ikke oppgitt. Svømmeklubben har også annonsert Åpen hall annenhver søndag; datoene er ikke bekreftet."],
+});
+const kongsberg = () => ({
+  swim:week(null,null,null,null,null,null,null),
+  changes:[special(from,"6:30-7:45+12-14:45"),closed(eve,newYear)],
+  notes:["Anlegget er stengt 31.12 og 01.01. Den ordinære tabellen er merket 05.10–20.12.2026; nytt ukesprogram er ikke bekreftet. Opp av vannet 15 minutter før stengetid."],
+});
 export const norwegianFirstProgrammes = [
+  { id:"no-haraldshallen-svommehall",code:"1106",name:"Haraldshallen svømmehall",operator:"Haugesund kommune",
+    address:"Hanne Hauglands veg 8, 5519 Haugesund",location:[59.4236543,5.2799081],
+    url:"https://www.haugesund.kommune.no/kultur-og-fritid/fritid/svommehall/",
+    proof:"ca5d4508bb7ad60b65216e83e28e93a7281fd5aaa3a331c9f9a10ea5a06d8916",
+    label:"Publikumsbading",schedule:haugesund },
+  { id:"no-fjord-line-hallen",code:"1101",name:"Fjord Line-hallen",operator:"Eigersund kommune",
+    address:"Sjukehusveien 26, 4373 Egersund",location:[58.4650022,6.0141288],
+    website:"https://www.eigersund.kommune.no/organisasjon/tekniske-tjenester/svommehaller",
+    url:"https://www.eigersund.kommune.no/artikler/2018/q4/2018-11-30-offentlig-bading-i-fjord-line-hallen",
+    proof:"5598de3f178ca5763980057dbcbe59b063e62143884f775fd5bab32530c9eb1d",
+    extraUrl:"https://www.eigersund.kommune.no/organisasjon/tekniske-tjenester/svommehaller",
+    extraProof:"cf89022564bbc8eb69a82c517cc83d9b8be9a4acba041dcf4312425d75310406",
+    label:"Offentlig bading",schedule:fjordline },
+  { id:"no-kongsberg-svommehall",code:"3303",name:"Kongsberg svømmehall",operator:"Kongsberg kommune",
+    address:"Glabak 14, 3611 Kongsberg",location:[59.6715924,9.6420318],
+    url:"https://kongsberg.kommune.no/artikkel/idretts--og-svoemmehall",
+    proof:"fb83f3be7b326059d0a3195c2228c7f9de9cddbd400565a74ee603eff729186b",
+    extraUrl:"https://kongsberg.kommune.no/nyhet/4a51d0ac-9348-4da4-be3d-df0bce2a008b",
+    extraProof:"1fc67e59e1207131a1d0f6cf2d87636d14013686595dcec5f2d509a7d3e5010a",
+    through:newYear,label:"Publikumsbading",schedule:kongsberg },
+
+  { id: "no-revetal-svommehall",code:"3905",name:"Revetal svømmehall",operator:"Tønsberg kommune",
+    address:"Kåpeveien 24, 3174 Revetal",location:[59.3737474,10.2676714],
+    url:"https://www.tonsberg.kommune.no/tjenester/kultur-idrett-og-fritid/svommehall/revetal-svommehall/",
+    proof:"d89e77560f8d2e6020438c426943849fc63dada52a7b32c4f5906179df58ca32",
+    extraUrl:"https://www.tonsberg.kommune.no/aktuelt/apningstider-i-julen-2026.43151.aspx",
+    extraProof:"e413088f87eb539dcd0817b2d4a6d4d926ec5eb17928c32628053d52e3dd1602",
+    label:"Publikumsbading",schedule:revetal },
+  { id: "no-engerdal-svommehall",code:"3425",name:"Engerdal svømmehall",operator:"Engerdal kommune",
+    address:"Skoleveien 17, 2440 Engerdal",location:[61.8193196,11.9210649],
+    url:"https://www.engerdal.kommune.no/kultur/tjenester/engerdalshallen-og-svommehallen/svommehallen/",
+    proof:"fba33fa8e3f1a5480f7de156bc461f08526f7db233daafb285659c35c88b7a1d",
+    extraUrl:"https://www.engerdal.kommune.no/ebus/tjenester/skole/skoleruta/",
+    extraProof:"9379da7b20f1572d979d492721ddd5738a75eda7abdd32647492b6dc6628244a",
+    label:"Offentlig bad",schedule:engerdal },
+  { id: "no-valer-ostfold-svommehall",code:"3114",name:"Våler svømmehall",operator:"Vansjø/Svinndal IL",
+    address:"Skoleveien 1, 1592 Våler i Østfold",location:[59.4899637,10.8579052],
+    url:"https://www.valer.kommune.no/aktuelt/na-apnes-svommehallen-pa-valer-ungdomsskole",
+    proof:"32e95b5c904a838200d277cc11e64e9ca5343057e9a617e85af56ada1e93229c",
+    extraUrl:"https://www.valer.kommune.no/aktuelt/publikumsvommingen-er-stengt-for-aret",
+    extraProof:"54a74782da05e156a89710efe07e136f89a19bde6e12f9f8cbdd209bedd0f229",
+    label:"Publikumssvømming",schedule:valer },
+
   { id: "no-nordlandsbadet", code: "1804", name: "Nordlandsbadet",
     environment: "mixed",
     website: "https://bodospektrum.no/nordlandsbadet/",

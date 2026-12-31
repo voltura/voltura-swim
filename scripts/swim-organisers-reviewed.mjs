@@ -2,6 +2,17 @@
 // A validTo limit keeps a term-specific offering from becoming a standing amenity.
 export const swimOrganiserReviews = [
   {
+    market: "fi", facilityId: "fi-uimahalli-pikkusaimaa", sectionId: "fi-uimahalli-pikkusaimaa", key: "babysim",
+    destination: ["Uimahalli PikkuSaimaa", "Savonlinna", "740", "Uimahalli PikkuSaimaa", "Uimahallinkatu 2, 57100 SAVONLINNA", "indoor", false],
+    website: "https://www.savonlinna.fi/asukas/liikunta-ja-ulkoilu/uimahalli/",
+    url: "https://www.suomisport.fi/events/b041c848-a294-4c68-8061-747b2bc9df90",
+    checkedAt: "2026-12-31T10:11:00.000Z", validTo: "2027-03-14",
+    proof: "Vauvauinti järjestetään sunnuntaisin klo 9:00-9:30 Uimahalli PikkuSaimaassa (Uimahallinkatu 2).",
+    digest: "ab76dd1f0f6149dd4ddfe8c10b48904e47c77c5d79797fb87dd40fcbdb3340f8",
+    guidance: "Savonlinnan Uimaseuran vauvauintikurssi 17.1.–14.3.2027. 3–12 kk:n ikäisille, vähintään 5 kg. Ilmoittautuminen järjestäjän kautta; toteutuu, jos vähintään 5 perhettä ilmoittautuu.",
+  },
+
+  {
     market: "fi", facilityId: "fi-hameenlinnan-uimahalli", sectionId: "fi-hameenlinnan-uimahalli", key: "babysim",
     destination: ["Hämeenlinnan uimahalli", "Hämeenlinna", "109", "Hämeenlinnan uimahalli", "Uimarinkatu 14, 13100 HÄMEENLINNA", "indoor", false],
     website: "https://www.hameenlinna.fi/vapaa-aika-ja-matkailu/liikunta/hameenlinnan-liikuntahallit-oy/liikuntapaikat/uimahallit/hameenlinnan-uimahalli/",

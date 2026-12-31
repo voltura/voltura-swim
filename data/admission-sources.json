@@ -3102,6 +3102,19 @@
       "priceRows": "^Entré (?:Vuxen|Senior|Barn|Familj)\\b"
     }
   ],
+  "hestraviken-herrgardsvillan-relax": [
+    {
+      "url": "https://www.hestraviken.se/aktiviteter/privat-massagepool-bastu-hestraviken-smaland/",
+      "title": "Privat relax i Herrgårdsvillan (per person och timme)",
+      "selector": "html:has(head link[rel=canonical][href='https://www.hestraviken.se/aktiviteter/privat-massagepool-bastu-hestraviken-smaland/']):has(h1:contains('Privat massagepool')) h2:contains('Boka din egen tid') + .text-content:has(>p:contains('Den kan bokas separat')):has(>p:contains('Barn upp till 12 år betalar halva priset.'))",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^[0-9]+ kr per person och timme(?: för boende gäster)?$",
+      "terms": "^Barn upp till 12 år betalar halva priset[.]$",
+      "requireTerms": true,
+      "requiredPriceRows": 2
+    }
+  ],
   "hestraviken-riverside-spa": [
     {
       "url": "https://www.hestraviken.se/spa-isaberg-smaland/dagspa-pa-riverside-spa-hestraviken-smaland/",

@@ -1000,10 +1000,10 @@ test("Norwegian first programmes start from exact blank venues and keep unverifi
     const { spec, pool, result, parse, source } = norwayWinterSample(id);
     const website = spec.website ?? spec.url;
     const section = {
-      id, name: spec.name, website, environment: spec.environment ?? "indoor", address: spec.address,
+      id, name: spec.name, website, environment: spec.environment ?? "indoor", address: spec.address, location: spec.location,
       hours: [], exceptions: [], holidays: [], sources: { hours: { url: website, checkedAt: "" } },
     };
-    const f = { id, name: spec.name, municipalityCode: spec.code, sections: [section] };
+    const f = { id, name: spec.name, municipalityCode: spec.code, operator: spec.operator, sections: [section] };
     const route = nordicRoute("no", f, new Date(checkedAt));
     assert.equal(route.norwegian.id, id);
     const plan = [];
@@ -1015,6 +1015,8 @@ test("Norwegian first programmes start from exact blank venues and keep unverifi
     assert.equal(pool.matches(f, { ...section, exceptions: [{ from: "2027-01-03", to: "2027-01-03", intervals: [] }] }), false, id);
     assert.equal(pool.matches(f, { ...section, environment: "outdoor" }), false, id);
     if (spec.address) assert.equal(pool.matches(f, { ...section, address: "Bjugn" }), false, id);
+    if (spec.operator) assert.equal(pool.matches({ ...f, operator: "Another operator" }, section), false, id);
+    if (spec.location) assert.equal(pool.matches(f, { ...section, location: [60, 10] }), false, id);
     assert.throws(() => parse(winterFixture + "<p>Stengt for vedlikehold</p>"), /review/u);
     assert.throws(() => parse(winterFixture, supplement, "2027-01-31T23:00:00Z"), /review/u);
     if (spec.extraUrl) {

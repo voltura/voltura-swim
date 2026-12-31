@@ -1,0 +1,52 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import {virumSubscriptionRoute,parseVirumSubscription,virumSubscriptionSource as url} from "../scripts/virum-subscription-hours.mjs";
+import {nordicRoute} from "../scripts/nordic-routes.mjs";
+import {refreshNordicCatalogue} from "../scripts/prepare-nordic-catalogue.mjs";
+import {plannedSwimWindows} from "../src/availability.ts";
+import {isCatalogue} from "../src/catalogue-schema.mjs";
+import {nordicTicketReviews,recordNordicTicket} from "../scripts/nordic-reviewed-tickets.mjs";
+import {nordicVisitorReviews,recordNordicVisitorFacts} from "../scripts/nordic-reviewed-visitor-facts.mjs";
+import {nordicPoolReviews,recordNordicPoolReview} from "../scripts/nordic-reviewed-pools.mjs";
+const seed=JSON.parse(await readFile(new URL("../public/pilots/dk/catalog.v1.json",import.meta.url),"utf8"));
+const html=await readFile(new URL("./fixtures/virum-subscription-2026-12-31/article.html",import.meta.url),"utf8");
+const now=new Date("2026-12-31T10:15:00Z"),source={url,checkedAt:now.toISOString()},id="dk-virum-svoemmehal";
+test("Virum exact subscriber-only programme excludes public walk-up; current prices and prior ownership retained",()=>{
+  const f=structuredClone(seed.facilities.find(f=>f.id===id)),s=f.sections[0],route=virumSubscriptionRoute(f,now);
+  assert.ok(route.matches(f,s));assert.equal(nordicRoute("dk",f,now).danish.parse,parseVirumSubscription);
+  const p=route.parse(html,source,id);
+  assert.equal(p.hours[0].validFrom,"2027-01-04");assert.equal(p.hours[0].validTo,"2027-06-26");
+  assert.deepEqual(p.hours[0].week[2][0],{start:585,end:635,restricted:true,note:"Kun for abonnenter med aftalt ugentlig tid."});
+  assert.deepEqual(p.hours[1].week[0],[{start:390,end:480,restricted:true,note:"Kun med abonnement til morgensvømning."}]);
+  assert.ok(p.hours.slice(0,2).flatMap(h=>h.week.flat()).every(row=>row.restricted));
+  Object.assign(s,{hours:p.hours,exceptions:p.exceptions,sources:{...s.sources,hours:source}});
+  route.applyDetails(f,s,p);
+  assert.equal(s.memberSwimming,true);assert.ok(route.matches(f,s));
+  assert.deepEqual(plannedSwimWindows(s,s.hours[0],now,{date:"2027-01-04",minute:910,duration:20}),[]);
+  assert.deepEqual(plannedSwimWindows(s,s.hours[1],now,{date:"2027-01-04",minute:400,duration:20}),[]);
+  const r=nordicTicketReviews.get(id)[0];assert.ok(recordNordicTicket(s,r,source,true));assert.match(s.admission[0].scope,/ingen drop-in/);
+  assert.ok(s.admission[0].prices.includes("Voksen over 16 år, fast ugentlig svømmetid 750 kr."));
+  assert.throws(()=>route.parse(html.replace("4. januar 2027","5. januar 2027"),source,id),/review/);
+  s.hours[0].week[0].push({start:1100,end:1150});assert.equal(route.matches(f,s),false);
+});
+test("Virum collector publishes valid member-only catalogue, not empty hours",async()=>{
+  const f=structuredClone(seed.facilities.find(f=>f.id===id)),initial={...seed,facilities:[f],cardThumbnails:undefined};
+  const result=await refreshNordicCatalogue(initial,{now,report:()=>{},download:async()=>undefined,fetchImpl:async address=>{
+    if(address.toString()!==url)return new Response(null,{status:404});
+    const r=new Response(html,{headers:{"content-type":"text/html"}});Object.defineProperty(r,"url",{value:url});return r;
+  }});
+  const s=result.facilities[0].sections[0];
+  assert.equal(s.memberSwimming,true);assert.equal(s.sources.hours.checkedAt,source.checkedAt);assert.ok(isCatalogue(result));
+  assert.ok(s.hours[0].week.flat().every(row=>row.restricted));
+});
+test("God Adgang accessibility records preserve venue-specific limitations and Nibe only receives verified facts",()=>{
+  const make=id=>({id,sources:{},amenities:{},visit:{notes:[],links:[]},pools:[{name:"25 m bassin",kind:"lap",length:25,lanes:6}]});
+  const blov=make("dk-blovstroed-svoemmehal"),b=nordicVisitorReviews.get(blov.id).find(r=>r.checkedAt==="2026-12-31T10:09:00.000Z");
+  const previousAccess=structuredClone(blov.amenities.accessible);
+  assert.ok(recordNordicVisitorFacts(blov,b,{url:b.url,checkedAt:source.checkedAt},true));assert.deepEqual(blov.amenities.accessible,previousAccess);assert.match(blov.visit.notes[0],/2016/);assert.match(blov.visit.notes[0],/Bekræft/);
+  const eng=make("dk-engholm-svoemmehal"),e=nordicVisitorReviews.get(eng.id).find(r=>r.checkedAt==="2026-12-31T10:09:00.000Z");
+  assert.ok(recordNordicVisitorFacts(eng,e,{url:e.url,checkedAt:source.checkedAt},true));assert.equal(eng.amenities.accessible,undefined);assert.match(eng.visit.notes[0],/ingen lift, rampe/);
+  const nibe=make("dk-nibe-svoemmebad"),n=nordicPoolReviews.get(nibe.id).at(-1);
+  assert.ok(recordNordicPoolReview(nibe,n,{url:n.url,checkedAt:source.checkedAt},true));assert.deepEqual(nibe.pools[0].temperature,[28,28]);assert.equal(nibe.pools[0].lanes,6);
+});

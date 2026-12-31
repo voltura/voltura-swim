@@ -69146,6 +69146,67 @@
     }
   },
   {
+    "id": "hestraviken-herrgardsvillan-relax",
+    "facilityId": "hestraviken-riverside-spa",
+    "name": "Privat relax – Herrgårdsvillan",
+    "operator": "Hestraviken",
+    "municipalityCode": "0662",
+    "format": "factsOnly",
+    "url": "https://www.hestraviken.se/aktiviteter/privat-massagepool-bastu-hestraviken-smaland/",
+    "requiredSourceHeading": "Privat massagepool",
+    "requiredText": "Den kan bokas separat eller som en del av vissa av våra paketerbjudanden.",
+    "environment": "indoor",
+    "district": "Hestra",
+    "address": "Hestraviken, Herrgårdsvillan",
+    "location": [57.4185133, 13.6269078],
+    "reservationOnly": true,
+    "amenityFactsHeading": "Din egna oas i Herrgårdsvillan",
+    "contact": { "phone": "+46370336800", "email": "info@hestraviken.se" },
+    "booking": [{ "title": "Boka privat relax hos Hestraviken", "url": "https://www.hestraviken.se/aktiviteter/privat-massagepool-bastu-hestraviken-smaland/" }],
+    "pools": [{ "name": "Privat massagepool", "kind": "leisure" }],
+    "poolTemperatures": {
+      "selector": "p:contains('I vår privata relaxavdelning kan du njuta av en massagepool med')",
+      "splitSentences": true,
+      "prefixes": { "Privat massagepool": "I vår privata relaxavdelning kan du njuta av en massagepool med " }
+    },
+    "spaAmenityPages": [{
+      "url": "https://www.hestraviken.se/aktiviteter/privat-massagepool-bastu-hestraviken-smaland/",
+      "selector": "p:contains('I vår privata relaxavdelning kan du njuta av en massagepool med')",
+      "keys": ["sauna", "hotTub", "relaxArea"],
+      "evidence": {
+        "sauna": "I vår privata relaxavdelning kan du njuta av en massagepool med [0-9]+-gradigt vatten och värmande bastu",
+        "hotTub": "I vår privata relaxavdelning kan du njuta av en massagepool med [0-9]+-gradigt vatten",
+        "relaxArea": "I vår privata relaxavdelning kan du njuta av en massagepool"
+      }
+    }],
+    "visit": {
+      "notes": [
+        "Separat privat relax i Herrgårdsvillan på hotellområdet, inte Riverside Spa. Hela avdelningen förbokas; inga allmänna öppettider är publicerade.",
+        "Adress för hotellets reception är Hestraviken, Receptionsvillan, 335 72 Hestra. Kartan visar hotellområdet; fråga receptionen om vägen till Herrgårdsvillan."
+      ],
+      "links": [
+        { "title": "Herrgårdsvillan på Hestraviken", "url": "https://www.hestraviken.se/hotell-smaland-isaberg/herrgardsvillan-hestraviken-hotell-smaland/" },
+        { "title": "Hitta till hotellets reception", "url": "https://www.hestraviken.se/om-hestraviken/kontakta-oss-hestraviken-hotell-smaland/" }
+      ]
+    },
+    "visitPages": [{
+      "url": "https://www.hestraviken.se/aktiviteter/privat-massagepool-bastu-hestraviken-smaland/",
+      "title": "Barn i Herrgårdsvillans privata relax",
+      "selector": "h2:contains('Privat badupplevelse för hela familjen') + .text-content > p",
+      "rules": [{
+        "pattern": "Här är även barn under 8 år välkomna, vilket inte är fallet i vårt Riverside Spa",
+        "text": "Barn under 8 år är välkomna till privat relax i Herrgårdsvillan. Det är en separat bokning från Riverside Spa."
+      }]
+    }],
+    "photoSources": [{
+      "url": "https://www.hestraviken.se/aktiviteter/privat-massagepool-bastu-hestraviken-smaland/",
+      "images": [
+        { "url": "https://www.hestraviken.se/wp-content/uploads/2025/01/256_9J7A1220fotograf_vagsund.se_-scaled.jpg", "caption": "Privat massagepool i Herrgårdsvillans relax" },
+        { "url": "https://www.hestraviken.se/wp-content/uploads/2025/01/269_9J7A1246fotograf_vagsund.se_-scaled.jpg", "caption": "Herrgårdsvillans privat bokade bastu" }
+      ]
+    }]
+  },
+  {
     "id": "farjestaden-hotel-skansen-spa",
     "visitPages": [
       {

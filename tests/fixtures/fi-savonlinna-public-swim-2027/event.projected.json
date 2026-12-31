@@ -1,0 +1,20 @@
+{
+  "uuid": "b041c848-a294-4c68-8061-747b2bc9df90",
+  "visibility": "PUBLIC",
+  "status": "PUBLISHED",
+  "eventKind": "CROWD_REGISTRATION",
+  "name": "Vauvauinti Kevät 2027 (SU 9:00-9:30)",
+  "organizer": {
+    "name": "Savonlinnan Uimaseura r.y."
+  },
+  "location": {
+    "address": "Uimahallinkatu 2, 57100 Savonlinna, Suomi"
+  },
+  "start": {
+    "date": "2026-12-05"
+  },
+  "end": {
+    "date": "2027-03-13"
+  },
+  "description": "Vauvauinti on perheen yhteinen, lapsen ehdoilla tapahtuva, aktiivinen leikkihetki puhtaassa ja lämpimässä vedessä koulutetun ohjaajan ammattitaitoisessa ohjauksessa. Vauvauinnin tavoitteena on tutustuttaa lapsi veteen turvallisissa olosuhteissa ja tehdä lapsesta veden ystävä. Vauvauinti etenee lapsilähtöisesti ja kaikessa toiminnassa kunnioitetaan pienen vauvan tahtoa, oikeuksia ja ennen kaikkea yksilöllistä kehitysvaihetta ja valmiuksia. Tarkoitettu 3-12kk ikäisille vauvoille. Minimivaatimusikä 3kk ja -paino 5kg. Kurssin kesto 8 kertaa (17.1.-14.3.2027, taukokerta 21.2.). Vauvauinti järjestetään sunnuntaisin klo 9:00-9:30 Uimahalli PikkuSaimaassa (Uimahallinkatu 2). Kurssin hinta 120 €/perhe (sisältää yhden lapsen ja kaksi huoltajaa). Huomioithan, että kyseessä ei ole perheuinti, joten sisarusten osallistuminen ei ole sallittua. HUOM! Ilmouttaudu kurssille lapsesi Sporttitilin kautta (hallinnoidaan huoltajan Sporttitilillä). Kurssi toteutuu, jos mukaan ilmoittautuu vähintään 5 perhettä."
+}

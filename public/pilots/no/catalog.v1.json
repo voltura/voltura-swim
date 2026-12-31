@@ -1,7 +1,7 @@
 {
   "version": 1,
   "market": "no",
-  "generatedAt": "2026-12-12T09:04:36.315Z",
+  "generatedAt": "2026-12-31T10:10:00.000Z",
   "directories": [
     {
       "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo",
@@ -32431,6 +32431,1153 @@
           ]
         }
       ]
+    },
+    {
+      "id": "no-revetal-svommehall",
+      "name": "Revetal svømmehall",
+      "municipality": "Tønsberg",
+      "municipalityCode": "3905",
+      "operator": "Tønsberg kommune",
+      "directory": "https://www.tonsberg.kommune.no/tjenester/kultur-idrett-og-fritid/svommehall/revetal-svommehall/",
+      "aliases": [
+        "Revetal ungdomsskole"
+      ],
+      "sections": [
+        {
+          "id": "no-revetal-svommehall",
+          "name": "Revetal svømmehall",
+          "website": "https://www.tonsberg.kommune.no/tjenester/kultur-idrett-og-fritid/svommehall/revetal-svommehall/",
+          "environment": "indoor",
+          "address": "Kåpeveien 24, 3174 Revetal",
+          "location": [
+            59.3737474,
+            10.2676714
+          ],
+          "hours": [
+            {
+              "source": {
+                "url": "https://www.tonsberg.kommune.no/tjenester/kultur-idrett-og-fritid/svommehall/revetal-svommehall/",
+                "checkedAt": "2026-12-31T10:03:00.000Z"
+              },
+              "validFrom": "2026-12-30",
+              "validTo": "2027-01-31",
+              "kind": "swim",
+              "label": "Publikumsbading",
+              "week": [
+                [],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1200
+                  }
+                ],
+                [],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1200
+                  }
+                ],
+                [],
+                [],
+                []
+              ],
+              "facilityOnly": true,
+              "notes": [
+                "Bassenget stenger kl. 20.00; hallen kl. 21.00. Siste innslipp er ikke oppgitt."
+              ]
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2026-12-30",
+              "to": "2027-01-04",
+              "intervals": [],
+              "kind": "swim"
+            }
+          ],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Svømmebasseng",
+              "length": 16.7,
+              "depth": [
+                0.95,
+                3.1
+              ],
+              "temperature": [
+                32,
+                33
+              ],
+              "temperatureSource": {
+                "url": "https://www.tonsberg.kommune.no/tjenester/kultur-idrett-og-fritid/svommehall/revetal-svommehall/",
+                "checkedAt": "2026-12-31T10:03:00.000Z"
+              }
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": null
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://www.tonsberg.kommune.no/tjenester/kultur-idrett-og-fritid/svommehall/revetal-svommehall/",
+              "checkedAt": "2026-12-31T10:03:00.000Z"
+            },
+            "directory": {
+              "url": "https://www.tonsberg.kommune.no/tjenester/kultur-idrett-og-fritid/svommehall/revetal-svommehall/",
+              "checkedAt": "2026-12-31T10:03:00.000Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=K%C3%A5peveien+24&kommunenummer=3905&treffPerSide=10",
+              "checkedAt": "2026-12-31T10:03:00.000Z"
+            },
+            "hours": {
+              "url": "https://www.tonsberg.kommune.no/tjenester/kultur-idrett-og-fritid/svommehall/revetal-svommehall/",
+              "checkedAt": "2026-12-31T10:03:00.000Z"
+            },
+            "visit": {
+              "url": "https://www.tonsberg.kommune.no/tjenester/kultur-idrett-og-fritid/svommehall/revetal-svommehall/",
+              "checkedAt": "2026-12-31T10:03:00.000Z"
+            },
+            "hoursSupplement": {
+              "url": "https://www.tonsberg.kommune.no/aktuelt/apningstider-i-julen-2026.43151.aspx",
+              "checkedAt": "2026-12-31T10:03:00.000Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.tonsberg.kommune.no/tjenester/kultur-idrett-og-fritid/svommehall/revetal-svommehall/",
+              "checkedAt": "2026-12-31T10:03:00.000Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Bassenget ligger ved Revetal ungdomsskole. Barn som ikke er svømmedyktige må ha en voksen med seg i vannet til enhver tid.",
+              "Bassenget stenger kl. 20.00 og hallen kl. 21.00. Siste innslipp er ikke oppgitt."
+            ],
+            "links": [
+              {
+                "title": "Åpningstider og adgang",
+                "url": "https://www.tonsberg.kommune.no/tjenester/kultur-idrett-og-fritid/svommehall/revetal-svommehall/"
+              },
+              {
+                "title": "Juleferie og gjenåpning",
+                "url": "https://www.tonsberg.kommune.no/aktuelt/apningstider-i-julen-2026.43151.aspx"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "no-engerdal-svommehall",
+      "name": "Engerdal svømmehall",
+      "municipality": "Engerdal",
+      "municipalityCode": "3425",
+      "operator": "Engerdal kommune",
+      "directory": "https://www.engerdal.kommune.no/kultur/tjenester/engerdalshallen-og-svommehallen/svommehallen/",
+      "aliases": [
+        "Engerdalssetra",
+        "EBUS",
+        "Engerdal barne- og ungdomsskole"
+      ],
+      "sections": [
+        {
+          "id": "no-engerdal-svommehall",
+          "name": "Engerdal svømmehall",
+          "website": "https://www.engerdal.kommune.no/kultur/tjenester/engerdalshallen-og-svommehallen/svommehallen/",
+          "environment": "indoor",
+          "address": "Skoleveien 17, 2440 Engerdal",
+          "location": [
+            61.8193196,
+            11.9210649
+          ],
+          "hours": [
+            {
+              "source": {
+                "url": "https://www.engerdal.kommune.no/kultur/tjenester/engerdalshallen-og-svommehallen/svommehallen/",
+                "checkedAt": "2026-12-31T10:03:00.000Z"
+              },
+              "validFrom": "2026-12-30",
+              "validTo": "2027-01-31",
+              "kind": "swim",
+              "label": "Offentlig bad",
+              "week": [
+                [
+                  {
+                    "start": 1080,
+                    "end": 1140,
+                    "note": "Familie og små barn 0–9 år",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1260
+                  }
+                ],
+                [],
+                [
+                  {
+                    "start": 1140,
+                    "end": 1260
+                  }
+                ],
+                [],
+                [],
+                [],
+                []
+              ],
+              "facilityOnly": true,
+              "notes": [
+                "Måndagens første økt er for familiar og små barn; eldre sysken kan vere med. Frå kl. 20 setst 1–2 baner av til trening. Onsdag kl. 18–19 er reservert Engerdal mottak.",
+                "Stengt i skuleferien; fyrste skuledag 4. januar. Siste innslepp er ikkje oppgitt."
+              ]
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2026-12-30",
+              "to": "2027-01-03",
+              "intervals": [],
+              "kind": "swim"
+            }
+          ],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Svømmebasseng",
+              "length": 12.5,
+              "kind": "lap",
+              "lanes": 4,
+              "temperatureApproximate": 31,
+              "lanesSource": {
+                "url": "https://www.engerdal.kommune.no/kultur/tjenester/engerdalshallen-og-svommehallen/svommehallen/",
+                "checkedAt": "2026-12-31T10:03:00.000Z"
+              },
+              "temperatureSource": {
+                "url": "https://www.engerdal.kommune.no/kultur/tjenester/engerdalshallen-og-svommehallen/svommehallen/",
+                "checkedAt": "2026-12-31T10:03:00.000Z"
+              }
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.engerdal.kommune.no/kultur/tjenester/engerdalshallen-og-svommehallen/svommehallen/",
+                "checkedAt": "2026-12-31T10:03:00.000Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://www.engerdal.kommune.no/kultur/tjenester/engerdalshallen-og-svommehallen/svommehallen/",
+              "checkedAt": "2026-12-31T10:03:00.000Z"
+            },
+            "directory": {
+              "url": "https://www.engerdal.kommune.no/kultur/tjenester/engerdalshallen-og-svommehallen/svommehallen/",
+              "checkedAt": "2026-12-31T10:03:00.000Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Skoleveien+17&kommunenummer=3425&treffPerSide=10",
+              "checkedAt": "2026-12-31T10:03:00.000Z"
+            },
+            "hours": {
+              "url": "https://www.engerdal.kommune.no/kultur/tjenester/engerdalshallen-og-svommehallen/svommehallen/",
+              "checkedAt": "2026-12-31T10:03:00.000Z"
+            },
+            "visit": {
+              "url": "https://www.engerdal.kommune.no/kultur/tjenester/engerdalshallen-og-svommehallen/svommehallen/",
+              "checkedAt": "2026-12-31T10:03:00.000Z"
+            },
+            "hoursSupplement": {
+              "url": "https://www.engerdal.kommune.no/ebus/tjenester/skole/skoleruta/",
+              "checkedAt": "2026-12-31T10:03:00.000Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.engerdal.kommune.no/kultur/tjenester/engerdalshallen-og-svommehallen/svommehallen/",
+              "checkedAt": "2026-12-31T10:03:00.000Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Bassenget ligger i kjelleren under ungdomstrinnet ved Engerdal barne- og ungdomsskole. Maksimalt 30 badende samtidig.",
+              "Barn under 10 år skal være i følge med voksne. Måndag kl. 18–19 prioriteres familier med små barn. Frå kl. 20 deles bassenget av med 1–2 baner for trening."
+            ],
+            "links": [
+              {
+                "title": "Åpningstider og adgang",
+                "url": "https://www.engerdal.kommune.no/kultur/tjenester/engerdalshallen-og-svommehallen/svommehallen/"
+              },
+              {
+                "title": "Skoleruta (stengt i skoleferiene)",
+                "url": "https://www.engerdal.kommune.no/ebus/tjenester/skole/skoleruta/"
+              },
+              {
+                "title": "Sesongåpning og regler",
+                "url": "https://www.engerdal.kommune.no/aktuelt/bassenget-apner-for-offentlig-bad-mandag-12-oktober.4504.aspx"
+              },
+              {
+                "title": "Skolens adresse (nasjonalt skoleregister)",
+                "url": "https://nsr.udir.no/enheter/975273598"
+              },
+              {
+                "title": "Skolerute 2026–2027 (PDF)",
+                "url": "https://www.engerdal.kommune.no/ebus/_f/p3/ia890a1e6-de07-4432-b42b-5b17b9c0509a/skolerute-innlandet-2026-2027.pdf"
+              }
+            ]
+          },
+          "admission": [
+            {
+              "url": "https://www.engerdal.kommune.no/kultur/tjenester/engerdalshallen-og-svommehallen/svommehallen/",
+              "checkedAt": "2026-12-31T10:03:00.000Z",
+              "title": "Priser",
+              "scope": "Offentlig bad · sesongen 2026/2027",
+              "prices": [
+                "Voksen 132 kr",
+                "Barn 94 kr"
+              ],
+              "terms": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-valer-ostfold-svommehall",
+      "name": "Våler svømmehall",
+      "municipality": "Våler (Østfold)",
+      "municipalityCode": "3114",
+      "operator": "Vansjø/Svinndal IL",
+      "directory": "https://www.valer.kommune.no/aktuelt/na-apnes-svommehallen-pa-valer-ungdomsskole",
+      "aliases": [
+        "Våler ungdomsskole",
+        "Våler folkebad"
+      ],
+      "sections": [
+        {
+          "id": "no-valer-ostfold-svommehall",
+          "name": "Våler svømmehall",
+          "website": "https://www.valer.kommune.no/aktuelt/na-apnes-svommehallen-pa-valer-ungdomsskole",
+          "environment": "indoor",
+          "address": "Skoleveien 1, 1592 Våler i Østfold",
+          "location": [
+            59.4899637,
+            10.8579052
+          ],
+          "hours": [
+            {
+              "source": {
+                "url": "https://www.valer.kommune.no/aktuelt/na-apnes-svommehallen-pa-valer-ungdomsskole",
+                "checkedAt": "2026-12-31T10:03:00.000Z"
+              },
+              "validFrom": "2026-12-30",
+              "validTo": "2027-01-31",
+              "kind": "swim",
+              "label": "Publikumssvømming",
+              "week": [
+                [],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1200
+                  }
+                ],
+                [],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1200
+                  }
+                ],
+                [],
+                [],
+                []
+              ],
+              "facilityOnly": true,
+              "notes": [
+                "Hver billett gjelder én time. Billett ved ankomst. Det er ikke oppgitt siste innslipp eller separat tid for oppstigning."
+              ]
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2026-12-30",
+              "to": "2027-01-04",
+              "intervals": [],
+              "kind": "swim"
+            }
+          ],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Svømmebasseng",
+              "length": 25,
+              "kind": "lap",
+              "lanes": 8,
+              "lanesSource": {
+                "url": "https://ofk.no/aktuelt/spillemidler-sikret-ny-svommehall-i-valer-kommune.224006.aspx",
+                "checkedAt": "2026-12-31T10:03:00.000Z"
+              }
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": null
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://www.valer.kommune.no/aktuelt/na-apnes-svommehallen-pa-valer-ungdomsskole",
+              "checkedAt": "2026-12-31T10:03:00.000Z"
+            },
+            "directory": {
+              "url": "https://www.valer.kommune.no/aktuelt/na-apnes-svommehallen-pa-valer-ungdomsskole",
+              "checkedAt": "2026-12-31T10:03:00.000Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Skoleveien+1&kommunenummer=3114&treffPerSide=10",
+              "checkedAt": "2026-12-31T10:03:00.000Z"
+            },
+            "hours": {
+              "url": "https://www.valer.kommune.no/aktuelt/na-apnes-svommehallen-pa-valer-ungdomsskole",
+              "checkedAt": "2026-12-31T10:03:00.000Z"
+            },
+            "visit": {
+              "url": "https://www.valer.kommune.no/aktuelt/na-apnes-svommehallen-pa-valer-ungdomsskole",
+              "checkedAt": "2026-12-31T10:03:00.000Z"
+            },
+            "hoursSupplement": {
+              "url": "https://www.valer.kommune.no/aktuelt/publikumsvommingen-er-stengt-for-aret",
+              "checkedAt": "2026-12-31T10:03:00.000Z"
+            },
+            "poolMeasurements": {
+              "url": "https://ofk.no/aktuelt/spillemidler-sikret-ny-svommehall-i-valer-kommune.224006.aspx",
+              "checkedAt": "2026-12-31T10:03:00.000Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Publikumssvømming drives i samarbeid mellom kommunen og Vansjø/Svinndal IL. Ta med hengelås til garderobeskap eller kjøp i resepsjonen.",
+              "Barn under 12 år og eldre barn som ikke er svømmedyktige må ha med en badende voksen over 18 år.",
+              "Bassenget er delt i ulike områder; 8 fysiske baner betyr ikke at alle er ledige. Badstua var stengt da folkebadet åpnet; ny status er ikke bekreftet."
+            ],
+            "links": [
+              {
+                "title": "Åpningstider og adgang",
+                "url": "https://www.valer.kommune.no/aktuelt/na-apnes-svommehallen-pa-valer-ungdomsskole"
+              },
+              {
+                "title": "Juleferie og gjenåpning",
+                "url": "https://www.valer.kommune.no/aktuelt/publikumsvommingen-er-stengt-for-aret"
+              },
+              {
+                "title": "Operatørens informasjon",
+                "url": "https://www.vs-il.no/news-article/37BF157E4B8040C2A74D65300DD8F7EB"
+              },
+              {
+                "title": "Østfold fylkeskommune: bassenganlegget",
+                "url": "https://ofk.no/aktuelt/spillemidler-sikret-ny-svommehall-i-valer-kommune.224006.aspx"
+              }
+            ]
+          },
+          "admission": [
+            {
+              "url": "https://www.valer.kommune.no/aktuelt/na-apnes-svommehallen-pa-valer-ungdomsskole",
+              "checkedAt": "2026-12-31T10:03:00.000Z",
+              "title": "Priser",
+              "scope": "Publikumssvømming",
+              "prices": [
+                "Voksen 120 kr",
+                "Barn 60 kr"
+              ],
+              "terms": [
+                "Én times badetid. Kjøp billett i resepsjonen; betal med bankkort eller Vipps."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-haraldshallen-svommehall",
+      "name": "Haraldshallen svømmehall",
+      "municipality": "Haugesund",
+      "municipalityCode": "1106",
+      "operator": "Haugesund kommune",
+      "directory": "https://www.haugesund.kommune.no/kultur-og-fritid/fritid/svommehall/",
+      "aliases": [
+        "Haraldshallen",
+        "Haugesund svømmehall"
+      ],
+      "sections": [
+        {
+          "id": "no-haraldshallen-svommehall",
+          "name": "Haraldshallen svømmehall",
+          "website": "https://www.haugesund.kommune.no/kultur-og-fritid/fritid/svommehall/",
+          "environment": "indoor",
+          "address": "Hanne Hauglands veg 8, 5519 Haugesund",
+          "location": [
+            59.4236543,
+            5.2799081
+          ],
+          "hours": [
+            {
+              "source": {
+                "url": "https://www.haugesund.kommune.no/kultur-og-fritid/fritid/svommehall/",
+                "checkedAt": "2026-12-31T10:10:00.000Z"
+              },
+              "validFrom": "2026-12-30",
+              "validTo": "2027-01-31",
+              "kind": "swim",
+              "label": "Publikumsbading",
+              "week": [
+                [
+                  {
+                    "start": 420,
+                    "end": 495,
+                    "note": "Fire baner ledige"
+                  }
+                ],
+                [
+                  {
+                    "start": 1140,
+                    "end": 1290
+                  }
+                ],
+                [
+                  {
+                    "start": 420,
+                    "end": 495
+                  },
+                  {
+                    "start": 750,
+                    "end": 840,
+                    "note": "Damebading",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1290
+                  }
+                ],
+                [],
+                [
+                  {
+                    "start": 420,
+                    "end": 495
+                  },
+                  {
+                    "start": 1020,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 840,
+                    "end": 1020
+                  }
+                ],
+                [
+                  {
+                    "start": 840,
+                    "end": 960
+                  }
+                ]
+              ],
+              "facilityOnly": true,
+              "notes": [
+                "Gratis inngang. Mandag morgen er fire baner oppgitt ledige; andre tider er ikke en banegaranti. Siste innslipp er ikke oppgitt."
+              ]
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2026-12-30",
+              "to": "2026-12-30",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 495
+                },
+                {
+                  "start": 1140,
+                  "end": 1290
+                }
+              ],
+              "kind": "swim"
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2027-01-01",
+              "intervals": [],
+              "kind": "swim"
+            },
+            {
+              "from": "2027-01-02",
+              "to": "2027-01-02",
+              "intervals": [
+                {
+                  "start": 840,
+                  "end": 1020
+                }
+              ],
+              "kind": "swim"
+            },
+            {
+              "from": "2027-01-03",
+              "to": "2027-01-03",
+              "intervals": [
+                {
+                  "start": 840,
+                  "end": 960
+                }
+              ],
+              "kind": "swim"
+            }
+          ],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Svømmebasseng",
+              "length": 25,
+              "kind": "lap",
+              "width": 12.5
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.haugesund.kommune.no/kultur-og-fritid/fritid/svommehall/",
+                "checkedAt": "2026-12-31T10:10:00.000Z"
+              },
+              "guidance": "Badstua i herregarderoben er ikke i drift."
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "divingTower": {
+              "available": true,
+              "source": {
+                "url": "https://www.haugesund.kommune.no/kultur-og-fritid/fritid/svommehall/",
+                "checkedAt": "2026-12-31T10:10:00.000Z"
+              }
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://www.haugesund.kommune.no/kultur-og-fritid/fritid/svommehall/",
+              "checkedAt": "2026-12-31T10:10:00.000Z"
+            },
+            "directory": {
+              "url": "https://www.haugesund.kommune.no/kultur-og-fritid/fritid/svommehall/",
+              "checkedAt": "2026-12-31T10:10:00.000Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Hanne+Hauglands+veg+8&kommunenummer=1106&treffPerSide=10",
+              "checkedAt": "2026-12-31T10:10:00.000Z"
+            },
+            "hours": {
+              "url": "https://www.haugesund.kommune.no/kultur-og-fritid/fritid/svommehall/",
+              "checkedAt": "2026-12-31T10:10:00.000Z"
+            },
+            "visit": {
+              "url": "https://www.haugesund.kommune.no/kultur-og-fritid/fritid/svommehall/",
+              "checkedAt": "2026-12-31T10:10:00.000Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.haugesund.kommune.no/kultur-og-fritid/fritid/svommehall/",
+              "checkedAt": "2026-12-31T10:10:00.000Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Gratis inngang for alle. Barn under 10 år må ha følge av en svømmedyktig voksen; fra fylte 10 år kan svømmedyktige barn bade alene. Badehette er påbudt.",
+              "Herregarderobens badstue er ikke i drift. Stupetårn på 3 m."
+            ],
+            "links": [
+              {
+                "title": "Åpningstider og adgang",
+                "url": "https://www.haugesund.kommune.no/kultur-og-fritid/fritid/svommehall/"
+              },
+              {
+                "title": "Haraldshallen: adresse (Valgdirektoratet)",
+                "url": "https://www.valg.no/valglokaler/valglokaler2/stemme-pa-valgdagen/valglokale/?ppid=21953"
+              }
+            ]
+          },
+          "admission": [
+            {
+              "url": "https://www.haugesund.kommune.no/kultur-og-fritid/fritid/svommehall/",
+              "checkedAt": "2026-12-31T10:10:00.000Z",
+              "title": "Priser",
+              "scope": "Publikumsbading",
+              "prices": [
+                "Gratis inngang for alle"
+              ],
+              "terms": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-fjord-line-hallen",
+      "name": "Fjord Line-hallen",
+      "municipality": "Eigersund",
+      "municipalityCode": "1101",
+      "operator": "Eigersund kommune",
+      "directory": "https://www.eigersund.kommune.no/organisasjon/tekniske-tjenester/svommehaller",
+      "aliases": [
+        "Fjordline hallen",
+        "Lagård svømmehall",
+        "Egersund svømmehall"
+      ],
+      "sections": [
+        {
+          "id": "no-fjord-line-hallen",
+          "name": "Fjord Line-hallen",
+          "website": "https://www.eigersund.kommune.no/organisasjon/tekniske-tjenester/svommehaller",
+          "environment": "indoor",
+          "address": "Sjukehusveien 26, 4373 Egersund",
+          "location": [
+            58.4650022,
+            6.0141288
+          ],
+          "hours": [
+            {
+              "source": {
+                "url": "https://www.eigersund.kommune.no/artikler/2018/q4/2018-11-30-offentlig-bading-i-fjord-line-hallen",
+                "checkedAt": "2026-12-31T10:10:00.000Z"
+              },
+              "validFrom": "2026-12-30",
+              "validTo": "2027-01-31",
+              "kind": "swim",
+              "label": "Offentlig bading",
+              "week": [
+                [],
+                [
+                  {
+                    "start": 420,
+                    "end": 480,
+                    "note": "Morgenbading"
+                  },
+                  {
+                    "start": 900,
+                    "end": 960,
+                    "note": "Pensjonistbading",
+                    "restricted": true
+                  },
+                  {
+                    "start": 960,
+                    "end": 1140,
+                    "note": "Familiebading"
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1260,
+                    "note": "Voksenbading",
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 1170,
+                    "end": 1260,
+                    "note": "Voksenbading",
+                    "restricted": true
+                  }
+                ],
+                [],
+                [
+                  {
+                    "start": 420,
+                    "end": 480,
+                    "note": "Morgenbading"
+                  },
+                  {
+                    "start": 960,
+                    "end": 1140,
+                    "note": "Familiebading"
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1260,
+                    "note": "Voksenbading",
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 780,
+                    "note": "Familiebading"
+                  }
+                ],
+                null
+              ],
+              "facilityOnly": true,
+              "notes": [
+                "Publikumsbading i kommunal regi. Siste innslipp og tid for oppstigning er ikke oppgitt. Svømmeklubben har også annonsert Åpen hall annenhver søndag; datoene er ikke bekreftet."
+              ]
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "unconfirmed": true,
+              "kind": "swim"
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "intervals": [],
+              "kind": "swim"
+            }
+          ],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Konkurransebasseng",
+              "length": 25,
+              "kind": "lap",
+              "width": 21,
+              "lanes": 8,
+              "lanesSource": {
+                "url": "https://www.godeidrettsanlegg.no/forbildeanlegg/fjordline-hallen",
+                "checkedAt": "2026-12-31T10:10:00.000Z"
+              }
+            },
+            {
+              "name": "Opplæringsbasseng",
+              "length": 12.5,
+              "kind": "teaching",
+              "width": 9.5
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.godeidrettsanlegg.no/forbildeanlegg/fjordline-hallen",
+                "checkedAt": "2026-12-31T10:10:00.000Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": true,
+              "source": {
+                "url": "https://egersundsvommeklubb.no/svommekurs/aquagym/",
+                "checkedAt": "2026-12-31T10:10:00.000Z"
+              }
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://www.godeidrettsanlegg.no/forbildeanlegg/fjordline-hallen",
+                "checkedAt": "2026-12-31T10:10:00.000Z"
+              },
+              "guidance": "Universelt utformet bygg og HC-garderobe. Adgang ned i vannet er ikke bekreftet."
+            },
+            "babysim": {
+              "available": true,
+              "source": {
+                "url": "https://fjordlinehallen.no/apningstider-i-fjord-line-hallen/",
+                "checkedAt": "2026-12-31T10:10:00.000Z"
+              },
+              "guidance": "Svømmeklubben tilbyr babysvømming; se arrangørens kurs."
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://www.eigersund.kommune.no/organisasjon/tekniske-tjenester/svommehaller",
+              "checkedAt": "2026-12-31T10:10:00.000Z"
+            },
+            "directory": {
+              "url": "https://www.eigersund.kommune.no/organisasjon/tekniske-tjenester/svommehaller",
+              "checkedAt": "2026-12-31T10:10:00.000Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Sjukehusveien+26&kommunenummer=1101&treffPerSide=10",
+              "checkedAt": "2026-12-31T10:10:00.000Z"
+            },
+            "hours": {
+              "url": "https://www.eigersund.kommune.no/artikler/2018/q4/2018-11-30-offentlig-bading-i-fjord-line-hallen",
+              "checkedAt": "2026-12-31T10:10:00.000Z"
+            },
+            "visit": {
+              "url": "https://www.eigersund.kommune.no/organisasjon/tekniske-tjenester/svommehaller",
+              "checkedAt": "2026-12-31T10:10:00.000Z"
+            },
+            "hoursSupplement": {
+              "url": "https://www.eigersund.kommune.no/organisasjon/tekniske-tjenester/svommehaller",
+              "checkedAt": "2026-12-31T10:10:00.000Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.godeidrettsanlegg.no/forbildeanlegg/fjordline-hallen",
+              "checkedAt": "2026-12-31T10:10:00.000Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Kommunal familiebading: voksne 70 kr, honnør 40 kr, gratis for alle til og med 17 år. Konkurransebassenget har 8 fysiske baner; dette bekrefter ikke at de er ledige.",
+              "Bygget er universelt utformet med HC-garderobe. Adgang ned i vannet er ikke bekreftet.",
+              "Egersund Svømmeklubb tilbyr egne kurs og AquaGym med påmelding. Klubben har også annonsert Åpen hall annenhver søndag 10–12, gratis; sjekk hvilke datoer som gjelder."
+            ],
+            "links": [
+              {
+                "title": "Åpningstider og adgang",
+                "url": "https://www.eigersund.kommune.no/artikler/2018/q4/2018-11-30-offentlig-bading-i-fjord-line-hallen"
+              },
+              {
+                "title": "Kommunal besøksinformasjon",
+                "url": "https://www.eigersund.kommune.no/organisasjon/tekniske-tjenester/svommehaller"
+              },
+              {
+                "title": "Anleggets nettside",
+                "url": "https://fjordlinehallen.no/anlegget/"
+              },
+              {
+                "title": "Anleggets dokumenterte bassengmål",
+                "url": "https://www.godeidrettsanlegg.no/forbildeanlegg/fjordline-hallen"
+              },
+              {
+                "title": "AquaGym med Egersund Svømmeklubb",
+                "url": "https://egersundsvommeklubb.no/svommekurs/aquagym/"
+              },
+              {
+                "title": "Babysvømming og svømmekurs",
+                "url": "https://fjordlinehallen.no/apningstider-i-fjord-line-hallen/"
+              },
+              {
+                "title": "Klubbens gratis Åpen hall",
+                "url": "https://egersundsvommeklubb.no/apen-hall-helt-gratis/"
+              }
+            ]
+          },
+          "admission": [
+            {
+              "url": "https://www.eigersund.kommune.no/organisasjon/tekniske-tjenester/svommehaller",
+              "checkedAt": "2026-12-31T10:10:00.000Z",
+              "title": "Priser",
+              "scope": "Kommunal familiebading",
+              "prices": [
+                "Voksen 70 kr",
+                "Honnør 40 kr",
+                "Til og med 17 år gratis"
+              ],
+              "terms": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-kongsberg-svommehall",
+      "name": "Kongsberg svømmehall",
+      "municipality": "Kongsberg",
+      "municipalityCode": "3303",
+      "operator": "Kongsberg kommune",
+      "directory": "https://kongsberg.kommune.no/artikkel/idretts--og-svoemmehall",
+      "aliases": [
+        "Kongsberg idretts- og svømmehall"
+      ],
+      "sections": [
+        {
+          "id": "no-kongsberg-svommehall",
+          "name": "Kongsberg svømmehall",
+          "website": "https://kongsberg.kommune.no/artikkel/idretts--og-svoemmehall",
+          "environment": "indoor",
+          "address": "Glabak 14, 3611 Kongsberg",
+          "location": [
+            59.6715924,
+            9.6420318
+          ],
+          "hours": [
+            {
+              "source": {
+                "url": "https://kongsberg.kommune.no/artikkel/idretts--og-svoemmehall",
+                "checkedAt": "2026-12-31T10:10:00.000Z"
+              },
+              "validFrom": "2026-12-30",
+              "validTo": "2027-01-01",
+              "kind": "swim",
+              "label": "Publikumsbading",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "facilityOnly": true,
+              "notes": [
+                "Anlegget er stengt 31.12 og 01.01. Den ordinære tabellen er merket 05.10–20.12.2026; nytt ukesprogram er ikke bekreftet. Opp av vannet 15 minutter før stengetid."
+              ]
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2026-12-30",
+              "to": "2026-12-30",
+              "intervals": [
+                {
+                  "start": 390,
+                  "end": 465
+                },
+                {
+                  "start": 720,
+                  "end": 885
+                }
+              ],
+              "kind": "swim"
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2027-01-01",
+              "intervals": [],
+              "kind": "swim"
+            }
+          ],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Svømmebasseng",
+              "length": 25,
+              "kind": "lap",
+              "width": 12.5
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://kongsberg.kommune.no/artikkel/idretts--og-svoemmehall",
+                "checkedAt": "2026-12-31T10:10:00.000Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": true,
+              "source": {
+                "url": "https://kongsberg.kommune.no/artikkel/idretts--og-svoemmehall",
+                "checkedAt": "2026-12-31T10:10:00.000Z"
+              }
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://kongsberg.kommune.no/artikkel/idretts--og-svoemmehall",
+              "checkedAt": "2026-12-31T10:10:00.000Z"
+            },
+            "directory": {
+              "url": "https://kongsberg.kommune.no/artikkel/idretts--og-svoemmehall",
+              "checkedAt": "2026-12-31T10:10:00.000Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Glabak+14&kommunenummer=3303&treffPerSide=10",
+              "checkedAt": "2026-12-31T10:10:00.000Z"
+            },
+            "hours": {
+              "url": "https://kongsberg.kommune.no/artikkel/idretts--og-svoemmehall",
+              "checkedAt": "2026-12-31T10:10:00.000Z"
+            },
+            "visit": {
+              "url": "https://kongsberg.kommune.no/artikkel/idretts--og-svoemmehall",
+              "checkedAt": "2026-12-31T10:10:00.000Z"
+            },
+            "hoursSupplement": {
+              "url": "https://kongsberg.kommune.no/nyhet/4a51d0ac-9348-4da4-be3d-df0bce2a008b",
+              "checkedAt": "2026-12-31T10:10:00.000Z"
+            },
+            "poolMeasurements": {
+              "url": "https://kongsberg.kommune.no/artikkel/idretts--og-svoemmehall",
+              "checkedAt": "2026-12-31T10:10:00.000Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Svømmehallen har 25 × 12,5 m basseng og badstue ved begge garderobene. Digital vanntrim er oppgitt inkludert for gjester med gyldig inngangsbillett.",
+              "Nytt ukesprogram og 2027-billettpriser er ikke bekreftet. Stengt 31. desember og 1. januar."
+            ],
+            "links": [
+              {
+                "title": "Åpningstider og adgang",
+                "url": "https://kongsberg.kommune.no/artikkel/idretts--og-svoemmehall"
+              },
+              {
+                "title": "Kommunal besøksinformasjon",
+                "url": "https://kongsberg.kommune.no/nyhet/4a51d0ac-9348-4da4-be3d-df0bce2a008b"
+              }
+            ]
+          }
+        }
+      ]
     }
   ],
   "coverage": [
@@ -32461,7 +33608,12 @@
     {
       "municipalityCode": "1101",
       "status": "in review",
-      "sources": []
+      "sources": [
+        "https://www.eigersund.kommune.no/organisasjon/tekniske-tjenester/svommehaller",
+        "https://www.eigersund.kommune.no/artikler/2018/q4/2018-11-30-offentlig-bading-i-fjord-line-hallen",
+        "https://www.godeidrettsanlegg.no/forbildeanlegg/fjordline-hallen"
+      ],
+      "reviewedAt": "2026-12-31"
     },
     {
       "municipalityCode": "1103",
@@ -32483,7 +33635,10 @@
     {
       "municipalityCode": "1106",
       "status": "in review",
-      "sources": []
+      "sources": [
+        "https://www.haugesund.kommune.no/kultur-og-fritid/fritid/svommehall/"
+      ],
+      "reviewedAt": "2026-12-31"
     },
     {
       "municipalityCode": "1108",
@@ -33176,7 +34331,12 @@
     {
       "municipalityCode": "3114",
       "status": "in review",
-      "sources": []
+      "sources": [
+        "https://www.valer.kommune.no/aktuelt/na-apnes-svommehallen-pa-valer-ungdomsskole",
+        "https://www.valer.kommune.no/aktuelt/publikumsvommingen-er-stengt-for-aret",
+        "https://ofk.no/aktuelt/spillemidler-sikret-ny-svommehall-i-valer-kommune.224006.aspx"
+      ],
+      "reviewedAt": "2026-12-31"
     },
     {
       "municipalityCode": "3116",
@@ -33386,7 +34546,11 @@
     {
       "municipalityCode": "3303",
       "status": "in review",
-      "sources": []
+      "sources": [
+        "https://kongsberg.kommune.no/artikkel/idretts--og-svoemmehall",
+        "https://kongsberg.kommune.no/nyhet/4a51d0ac-9348-4da4-be3d-df0bce2a008b"
+      ],
+      "reviewedAt": "2026-12-31"
     },
     {
       "municipalityCode": "3305",
@@ -33619,7 +34783,11 @@
     {
       "municipalityCode": "3425",
       "status": "in review",
-      "sources": []
+      "sources": [
+        "https://www.engerdal.kommune.no/kultur/tjenester/engerdalshallen-og-svommehallen/svommehallen/",
+        "https://www.engerdal.kommune.no/ebus/tjenester/skole/skoleruta/"
+      ],
+      "reviewedAt": "2026-12-31"
     },
     {
       "municipalityCode": "3426",
@@ -33802,9 +34970,11 @@
       "status": "in review",
       "sources": [
         "https://svom.no/svommehaller",
-        "https://www.tonsberg.kommune.no/tjenester/kultur-idrett-og-fritid/svommehall/tonsberg-svommehall/"
+        "https://www.tonsberg.kommune.no/tjenester/kultur-idrett-og-fritid/svommehall/tonsberg-svommehall/",
+        "https://www.tonsberg.kommune.no/tjenester/kultur-idrett-og-fritid/svommehall/revetal-svommehall/",
+        "https://www.tonsberg.kommune.no/aktuelt/apningstider-i-julen-2026.43151.aspx"
       ],
-      "reviewedAt": "2026-12-07"
+      "reviewedAt": "2026-12-31"
     },
     {
       "municipalityCode": "3907",

@@ -1,17 +1,22 @@
 import { reviewedFilterArticles } from "./reviewed-filter-articles.mjs";
 import { swimOrganiserArticle } from "./swim-organisers-source.mjs";
+import { fetchSuomisportSwimEvent, savonlinnaPublicEvent, suomisportSwimArticle } from "./suomisport-public-swim.mjs";
 import { fetchSwimProgramme, swimProgrammeArticle } from "./swim-organisers-pdf.mjs";
 import { swimOrganiserReviews } from "./swim-organisers-reviewed.mjs";
 
 export function swimOrganiserCollector(reviews) {
   const documents = new Map(reviews.filter(r => r.market !== "se" && /\.pdf$/iu.test(r.url)).map(r => [r.url, r.digest]));
-  const inspect = (body, url) => documents.has(url) ? body : swimOrganiserArticle(body, url);
+  const publicEvents = new Set(reviews.filter(r => r.url===savonlinnaPublicEvent && r.market==="fi").map(r=>r.url));
+  const inspect = (body, url) => documents.has(url) || publicEvents.has(url) ? body : swimOrganiserArticle(body, url);
   const { pages, refreshSweden, refreshNordic } = reviewedFilterArticles(reviews, inspect, "swimOrganisers");
 
   function refreshNordicSwimOrganisers(options) {
     // The article collector groups every pool using the same programme into
     // one request. Keep binary documents out of the catalogue's HTML cache.
     const sharedDownload = async url => {
+      if (publicEvents.has(url)) return options.ordinaryDownload
+        ? fetchSuomisportSwimEvent(url, options.fetchImpl)
+        : suomisportSwimArticle(await options.sharedDownload(url),url);
       if (!documents.has(url)) return options.sharedDownload(url);
       const bytes = options.ordinaryDownload
         ? await fetchSwimProgramme(url, options.fetchImpl) : await options.sharedDownload(url);

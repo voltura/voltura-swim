@@ -1,3 +1,5 @@
+import { virumSubscriptionRoute } from "./virum-subscription-hours.mjs";
+import { spaReopeningRoute } from "./fi-spa-reopening-hours.mjs";
 import { roykenbadetJanuaryRoute } from "./norwegian-roykenbadet-hours.mjs";
 import { oygardenJanuaryRoute } from "./norwegian-oygarden-january.mjs";
 import { kippermoenCurrentRoute } from "./norwegian-kippermoen-current.mjs";
@@ -122,14 +124,14 @@ export function nordicRoute(market, facility, now, frederiksbergInScope) {
   const iceland = market === "is" ? icelandPools.find(entry => entry.id === facility.id && (!entry.through || new Intl.DateTimeFormat("en-CA", { timeZone: "Atlantic/Reykjavik" }).format(now) <= entry.through)) : undefined;
   if (iceland?.destination && !iceland.destination(facility,section)) return;
   const danish = market === "dk"
-    ? fladsaaJanuaryRoute(facility, now) ?? danishFinalLocalRoute(facility, now) ?? danishSpecialJanuaryRoute(facility, now) ?? danishJanuaryRenewalRoute(facility, now) ?? danishJanuaryRoute(facility, now) ?? danishCurrentWinterRoute(facility, now) ?? maglegaardSchoolRoute(facility, now) ?? slagelseHolidayRoute(facility, now) ?? boseiPublicHoursRoute(facility, now) ?? videbaekClosureRoute(facility, now) ?? odsherredYearEndRoute(facility, now) ?? danishDetailedRoute(facility, now) ?? brammingRoute(facility, now) ?? tommerupRoute(facility, now) ?? vordingborgRoute(facility, now) ?? moenaRoute(facility, now) ?? munkeboHolidayRoute(facility, now) ?? billundRoute(facility, now) ?? kildeskovRoute(jetsmarkRoute(danishPools.find(entry => entry.id === facility.id), now), now)
+    ? virumSubscriptionRoute(facility, now) ?? fladsaaJanuaryRoute(facility, now) ?? danishFinalLocalRoute(facility, now) ?? danishSpecialJanuaryRoute(facility, now) ?? danishJanuaryRenewalRoute(facility, now) ?? danishJanuaryRoute(facility, now) ?? danishCurrentWinterRoute(facility, now) ?? maglegaardSchoolRoute(facility, now) ?? slagelseHolidayRoute(facility, now) ?? boseiPublicHoursRoute(facility, now) ?? videbaekClosureRoute(facility, now) ?? odsherredYearEndRoute(facility, now) ?? danishDetailedRoute(facility, now) ?? brammingRoute(facility, now) ?? tommerupRoute(facility, now) ?? vordingborgRoute(facility, now) ?? moenaRoute(facility, now) ?? munkeboHolidayRoute(facility, now) ?? billundRoute(facility, now) ?? kildeskovRoute(jetsmarkRoute(danishPools.find(entry => entry.id === facility.id), now), now)
     : undefined;
   if (danish?.matches && !danish.matches(facility, section)) return { filtersOnly: true };
   const finnishPool = market === "fi" ? finnishPools.find(entry => entry.id === facility.id &&
     (!entry.reviewedFrom || new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Helsinki" }).format(now) >= entry.reviewedFrom)) : undefined;
   const localEdition = savitaipaleCurrentRoute(winterPostersCurrentRoute(pieksamakiSpringRoute(publicJanuaryRoute(vesihiisiRoute(finnishPool, now), now), now), now), now);
   const finnish = localEdition
-    ? kemiSpringRoute(p1JanuaryMunicipalRoute(p1YearEndRoute(finnishSaunaRoute(finnishYearEndRoute(localEdition, now), now), now), now), now)
+    ? spaReopeningRoute(kemiSpringRoute(p1JanuaryMunicipalRoute(p1YearEndRoute(finnishSaunaRoute(finnishYearEndRoute(localEdition, now), now), now), now), now), now)
     : undefined;
   if (finnish?.matches && !finnish.matches(facility,section)) return finnish.reviewedFrom ? { filtersOnly: true } : undefined;
   if (finnish?.destination && !finnish.destination(facility, section) ||

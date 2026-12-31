@@ -1,0 +1,33 @@
+import { createHash } from "node:crypto";
+import { finnishTariffBaseline } from "./fi-tariff-slot-baseline.mjs";
+
+const slotsPerHalfDay=24;
+const baselines=new Map(Object.entries(finnishTariffBaseline).map(([kind,groups])=>{
+  if(groups.length!==slotsPerHalfDay)throw Error("Invalid Finnish tariff baseline");
+  const map=new Map();
+  for(const [slot,keys] of groups.entries()){
+    for(const key of keys.split(" ").filter(Boolean)){
+      if(!/^[A-Za-z0-9_-]{16}$/u.test(key)||map.has(key))throw Error("Ambiguous Finnish tariff baseline");
+      map.set(key,slot);
+    }
+  }
+  return [kind,map];
+}));
+
+// Keep the old, balanced slots exactly. Future URL additions use a stable,
+// independent hash (not their sort position); removing/re-adding a URL also
+// leaves every other source's slot unchanged. No mutable cursor or registry
+// rewrite is required. Only Finnish tariff schedules use this migration.
+export function stableFinnishTariffSlots(urls,kind){
+  const baseline=baselines.get(kind);
+  if(!baseline)throw Error("Unknown Finnish tariff schedule");
+  const slots=new Map(), fingerprints=new Map();
+  for(const url of new Set(urls)){
+    const hash=createHash("sha256").update(url).digest();
+    const key=hash.subarray(0,12).toString("base64url");
+    if(fingerprints.has(key)&&fingerprints.get(key)!==url)throw Error("Ambiguous Finnish tariff URL fingerprint");
+    fingerprints.set(key,url);
+    slots.set(url,baseline.get(key)??(hash.readUInt32BE(12)%slotsPerHalfDay));
+  }
+  return slots;
+}

@@ -2,6 +2,35 @@
 // operator, venue and complete visible article before updating its date.
 export const icelandOperatorAmenities = [
   {
+    sectionId: "is-sundlaugin-borgarnesi",
+    destination: ["Sundlaugin Borgarnesi","","3609","Sundlaugin Borgarnesi","Þorsteinsgötu 1, 310 Borgarnesi","mixed",false],
+    website: "https://www.borgarbyggd.is/sidur/is/thjonusta/ithrottir-og-tomstundarstarf/sundlaugar",
+    url: "https://www.west.is/is/thjonustur/sundlaugin-i-borgarnesi",
+    checkedAt: "2026-12-31T10:12:17.186Z",
+    digest: "851c3c968f820cb163bc4798dedfe6ff139e01a12464c88d7fa605aba483c3ba",
+    amenities: { relaxArea: "Í miðstöðinni eru útisundlaug, vatnsrennibrautir, heitir pottar, vaðlaug, innilaug, eimbað og góð sólbaðsaðstaða." },
+  },
+  {
+    sectionId: "is-sundlaugin-kleppjarnsreykjum",
+    destination: ["Sundlaugin Kleppjárnsreykjum","","3609","Sundlaugin Kleppjárnsreykjum","Kleppjárnsreykjum, 320 Reykholti","outdoor",false],
+    website: "https://laug.is/laug/sundlaugin-kleppjarnsreykjum",
+    url: "https://www.west.is/is/thjonustur/sundlaugin-kleppjarnsreykjum",
+    checkedAt: "2026-12-31T10:12:18.108Z",
+    digest: "c83ec7bf7c713c5b8634c046c6116b43a2f1cc97e6715f36f418e3694f814859",
+    amenities: { relaxArea: "Útisundlaug með heitum potti og sólbaðsaðstöðu." },
+  },
+  {
+    sectionId: "is-sundlaug-akureyrar",
+    destination: ["Sundlaug Akureyrar","","6000","Sundlaug Akureyrar","Skólastígur 4, 600 Akureyri","mixed",false],
+    website: "https://www.visitakureyri.is/is/moya/extras/allt-sem-thu-oskar-ther/swimming-in-thermal-pools",
+    url: "https://www.akureyri.is/ithrottir/sundlaugar/sundlaug-akureyrar",
+    checkedAt: "2026-12-31T10:06:45.679Z",
+    digest: "8b796c494a8919df0d94c6f579f941c3738dde5f657b48f9263650617d7903db",
+    amenities: { relaxArea: "Auk þess er á sumrin sólbaðsaðstaða og leiksvæði með gervigrasi." },
+    visitLinkTitle: "Sumaraðstaða við Sundlaug Akureyrar",
+    visitProof: "á sumrin sólbaðsaðstaða og leiksvæði með gervigrasi",
+  },
+  {
     sectionId: "is-sundlaugin-hellu",
     destination: ["Sundlaugin Hellu","","8614","Sundlaugin Hellu","Útskálum 4, 850 Hellu","mixed",false],
     website: "https://www.ry.is/is/mannlif/sundlaugar-og-ithrottahus/sundlaugar",

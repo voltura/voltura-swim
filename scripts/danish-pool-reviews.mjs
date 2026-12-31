@@ -1358,4 +1358,13 @@ export const danishPoolReviews = [
       {name:"50 meter bassin",kind:"lap",length:50,temperature:[26,26],proof:"Temperaturen i de store bassiner vil foreløbigt være nedsat til 26 grader."},
     ],
   },
+  {
+    sectionId:"dk-nibe-svoemmebad",
+    website:"https://www.aalborg.dk/mit-liv/fritid-og-oplevelser/sport-og-idraet/svoemmehaller-med-offentlig-aabningstid/",
+    url:"https://www.visitdenmark.dk/danmark/explore/nibe-svoemmebad-i-nibe-gdk596007",
+    checkedAt:"2026-12-31T10:09:00.000Z",
+    destination:["Nibe Svømmebad","Aalborg Kommune","851","Nibe Svømmebad","Skovbrynet 33, 9240 Nibe","indoor",false],
+    digest:"cc0c6a2263b29f56eee99c1c6adc69fbf08cc022812ec37dfc065130448500c8",
+    pools:[{name:"25 m bassin",kind:"lap",length:25,temperature:[28,28],proof:"Nibe Svømmebad har vand med en temperatur på 28 grader."}],
+  },
 ];

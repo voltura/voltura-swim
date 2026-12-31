@@ -1,11 +1,12 @@
 import { createHash } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
 import { admissionVisible } from "../src/model.ts";
-import { reviewSlot, ticketReviewSlots } from "./nordic-review-slots.mjs";
+import { reviewSlot } from "./nordic-review-slots.mjs";
+import { stableFinnishTariffSlots } from "./fi-stable-tariff-slots.mjs";
 import { finnishTariffArticle, readFinnishTicketDocument } from "./fi-ticket-documents-proof.mjs";
 import { finnishTicketDocumentReviews } from "./fi-ticket-documents-reviewed.mjs";
 
-const slots = ticketReviewSlots(finnishTicketDocumentReviews.map(item => item.url));
+const slots = stableFinnishTariffSlots(finnishTicketDocumentReviews.map(item => item.url), "document");
 const venues = Map.groupBy(finnishTicketDocumentReviews, item => item.facility ?? item.section);
 const day = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Helsinki" });
 const digest = value => createHash("sha256").update(value).digest("hex");

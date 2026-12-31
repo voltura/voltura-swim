@@ -2513,8 +2513,12 @@ export const danishTicketReviews = [
     sectionId: "dk-vaerloese-svoemmehal",
     website: "https://www.furesoe.dk/oplevelser/idraets-og-motionsanlaeg/svoemmehaller-i-furesoe-kommune",
     url: "https://vaerlosesvommehal.furesoe.dk/aabningstider-og-priser",
-    checkedAt: "2026-12-30T04:58:41.793Z",
-    proofs: ["Indgang skal ske senest en ½ time fra købstidspunkt og gælder for 1 adgang Svømmehal Billettype Pris 2026 Pris 2027 Voksen 52 kr. 53 kr. Pensionist / Barn 3-15 år 26 kr. 27 kr. Studerende 30 kr. 30 kr. Baby 0-2år 16 kr. 16 kr."],
+    checkedAt: "2026-12-31T10:05:00.000Z",
+    previous: {url:"https://vaerlosesvommehal.furesoe.dk/aabningstider-og-priser",checkedAt:"2026-12-30T04:58:41.793Z",
+      title:"Entré",scope:"Enkeltbillet",
+      prices:["Voksen 52 kr. i 2026 og 53 kr. i 2027","Pensionist eller barn 3–15 år 26 kr. i 2026 og 27 kr. i 2027","Studerende 30 kr.","Barn 0–2 år 16 kr."],
+      terms:["Gå ind senest en halv time efter købet."]},
+    proofs: ["Indgang skal ske senest en ½ time fra købstidspunkt og gælder for 1 adgang Svømmehal Billettype Pris 2026 Pris 2027 Voksen 52 kr. 53 kr. Pensionist / Barn 3-15 år 26 kr. 27 kr. Studerende 30 kr. 30 kr. Baby 0-2år 16 kr. 16 kr.","Enkeltbillet og Månedskort giver adgang til svømmehallen 1 gang dagligt og IKKE til wellnessafdelingen - dermed heller ikke varmtvandsbassinet på 34 grader."],
     until: "2027-12-30T23:00:00Z",
     destination: ["Værløse Svømmehal","Furesø Kommune","190","Værløse Svømmehal","Kirke Værløsevej 60, 3500 Værløse","indoor",false],
     digest: "8be4233bd70930417127346be71432a69c6da8509cc13e104c7a80a433d1ad09",
@@ -2522,7 +2526,7 @@ export const danishTicketReviews = [
       title: "Entré",
       scope: "Enkeltbillet",
       prices: ["Voksen 52 kr. i 2026 og 53 kr. i 2027","Pensionist eller barn 3–15 år 26 kr. i 2026 og 27 kr. i 2027","Studerende 30 kr.","Barn 0–2 år 16 kr."],
-      terms: ["Gå ind senest en halv time efter købet."],
+      terms: ["Gå ind senest en halv time efter købet.","Wellnessafdelingen og dens varmtvandsbassin på 34 grader kræver særskilt billet."],
     },
   },
   {
@@ -3098,5 +3102,285 @@ export const danishTicketReviews = [
         "Mini skal bruge badeble og neoprenbuks."
       ]
     }
+  },
+  {
+    "sectionId": "dk-blovstroed-svoemmehal",
+    "website": "https://alleroed.dk/borger/kultur-og-fritid/svoemmehaller",
+    "url": "https://alleroed.dk/borger/kultur-og-fritid/svoemmehaller",
+    "checkedAt": "2026-12-31T10:05:00.000Z",
+    "destination": [
+      "Blovstrød Svømmehal",
+      "Allerød Kommune",
+      "201",
+      "Blovstrød Svømmehal",
+      "Byagervej 12, 3450 Allerød",
+      "indoor",
+      false
+    ],
+    "digest": "1f33f004d31c298b1a5c9991ebf495af96201f63bb5ae643b585cb61b13236cf",
+    "proofs": [
+      "Blovstrød Svømmehal på Byagervej 12 i Allerød tilbyder offentlig svømning",
+      "Entréen er 20 kr. og 30 kr. for drop-in.",
+      "Husk at vente med at betale, til du er sikker på, at der er adgang.",
+      "Allerød Kommune refunderer ikke beløb"
+    ],
+    "offer": {
+      "title": "Entré",
+      "scope": "Drop-in",
+      "prices": [
+        "Drop-in 30 kr."
+      ],
+      "terms": [
+        "Betal med MobilePay ved ankomst, og vent til du er sikker på, at der er adgang.",
+        "Ingen refusion ved lukning eller uforudsete hændelser.",
+        "Kommunen angiver også en entré på 20 kr., men betingelsen for denne pris fremgår ikke."
+      ]
+    }
+  },
+  {
+    "sectionId": "dk-engholm-svoemmehal",
+    "website": "https://alleroed.dk/borger/kultur-og-fritid/svoemmehaller",
+    "url": "https://alleroed.dk/borger/kultur-og-fritid/svoemmehaller",
+    "checkedAt": "2026-12-31T10:05:00.000Z",
+    "destination": [
+      "Engholm Svømmehal",
+      "Allerød Kommune",
+      "201",
+      "Engholm Svømmehal",
+      "Rådhusvej 5, 3450 Allerød",
+      "indoor",
+      false
+    ],
+    "digest": "1f33f004d31c298b1a5c9991ebf495af96201f63bb5ae643b585cb61b13236cf",
+    "proofs": [
+      "Engholm Svømmehal på Rådhusvej 5 i Allerød tilbyder offentlig svømning",
+      "Entréen er 20 kr. og 30 kr. for drop-in.",
+      "Husk at vente med at betale, til du er sikker på, at der er adgang.",
+      "Allerød Kommune refunderer ikke beløb"
+    ],
+    "offer": {
+      "title": "Entré",
+      "scope": "Drop-in",
+      "prices": [
+        "Drop-in 30 kr."
+      ],
+      "terms": [
+        "Betal med MobilePay ved ankomst, og vent til du er sikker på, at der er adgang.",
+        "Ingen refusion ved lukning eller uforudsete hændelser.",
+        "Kommunen angiver også en entré på 20 kr., men betingelsen for denne pris fremgår ikke."
+      ]
+    }
+  },
+  {
+    "sectionId": "dk-farum-svoemmehal",
+    "website": "https://www.furesoe.dk/oplevelser/idraets-og-motionsanlaeg/svoemmehaller-i-furesoe-kommune",
+    "url": "https://farumsvommehal.furesoe.dk/billetter-og-aarskort",
+    "checkedAt": "2026-12-31T10:05:00.000Z",
+    "destination": [
+      "Farum Svømmehal",
+      "Furesø Kommune",
+      "190",
+      "Farum Svømmehal",
+      "Farum Park 20, 3520 Farum",
+      "indoor",
+      false
+    ],
+    "digest": "6b36f1881efbd1ca932f9bf24fd243e3df7d481cf6d8e79b3a94630a0602636e",
+    "proofs": [
+      "Enkeltbilletten gælder for adgang til både 50 meter-bassin, soppebassin og varmtvandsbassin.",
+      "Du kan anvende følgende betalingsmidler: Kontanter Visa/Dankort",
+      "Enkeltbillet Billettype Pris 2026 Pris 2027 Voksen 47 kr. 48 kr. Pensionist/Børn 24 kr. 25 kr. Baby 0-3 år 14 kr. 16 kr."
+    ],
+    "offer": {
+      "title": "Entré",
+      "scope": "Enkeltbillet 2026",
+      "prices": [
+        "Voksen 47 kr.",
+        "Pensionist/barn 24 kr.",
+        "Baby 0–3 år 14 kr."
+      ],
+      "terms": [
+        "Enkeltbillet giver adgang til 50-meterbassin, soppebassin og varmtvandsbassin i deres offentlige åbningstider.",
+        "Køb billet i automaten i foyeren; kontanter eller Visa/Dankort."
+      ]
+    },
+    "until": "2026-12-31T23:00:00Z"
+  },
+  {
+    "sectionId": "dk-farum-svoemmehal",
+    "website": "https://www.furesoe.dk/oplevelser/idraets-og-motionsanlaeg/svoemmehaller-i-furesoe-kommune",
+    "url": "https://farumsvommehal.furesoe.dk/billetter-og-aarskort",
+    "checkedAt": "2026-12-31T10:05:00.000Z",
+    "destination": [
+      "Farum Svømmehal",
+      "Furesø Kommune",
+      "190",
+      "Farum Svømmehal",
+      "Farum Park 20, 3520 Farum",
+      "indoor",
+      false
+    ],
+    "digest": "6b36f1881efbd1ca932f9bf24fd243e3df7d481cf6d8e79b3a94630a0602636e",
+    "proofs": [
+      "Enkeltbilletten gælder for adgang til både 50 meter-bassin, soppebassin og varmtvandsbassin.",
+      "Du kan anvende følgende betalingsmidler: Kontanter Visa/Dankort",
+      "Enkeltbillet Billettype Pris 2026 Pris 2027 Voksen 47 kr. 48 kr. Pensionist/Børn 24 kr. 25 kr. Baby 0-3 år 14 kr. 16 kr."
+    ],
+    "offer": {
+      "title": "Entré",
+      "scope": "Enkeltbillet 2027",
+      "prices": [
+        "Voksen 48 kr.",
+        "Pensionist/barn 25 kr.",
+        "Baby 0–3 år 16 kr."
+      ],
+      "terms": [
+        "Enkeltbillet giver adgang til 50-meterbassin, soppebassin og varmtvandsbassin i deres offentlige åbningstider.",
+        "Køb billet i automaten i foyeren; kontanter eller Visa/Dankort."
+      ]
+    },
+    "until": "2027-12-31T23:00:00Z",
+    "from": "2026-12-31T23:00:00Z",
+    "previous": {
+      "url": "https://farumsvommehal.furesoe.dk/billetter-og-aarskort",
+      "checkedAt": "2026-12-31T10:05:00.000Z",
+      "title": "Entré",
+      "scope": "Enkeltbillet 2026",
+      "prices": [
+        "Voksen 47 kr.",
+        "Pensionist/barn 24 kr.",
+        "Baby 0–3 år 14 kr."
+      ],
+      "terms": [
+        "Enkeltbillet giver adgang til 50-meterbassin, soppebassin og varmtvandsbassin i deres offentlige åbningstider.",
+        "Køb billet i automaten i foyeren; kontanter eller Visa/Dankort."
+      ]
+    }
+  },
+  {
+    "sectionId": "dk-glostrup-svoemmehal",
+    "website": "https://fritid-glostrup.glostrup.dk/aabningstider/normale-aabningstider-for-glostrup-fritidscenter-svoemmehal-and-motion",
+    "url": "https://fritid-glostrup.glostrup.dk/priser/priser-for-svoemmehal-og-motionen",
+    "checkedAt": "2026-12-31T10:05:00.000Z",
+    "destination": [
+      "Glostrup Fritidscenter Svømmehal",
+      "Glostrup Kommune",
+      "161",
+      "Glostrup Fritidscenter Svømmehal",
+      "Christiansvej 2, 2600 Glostrup",
+      "indoor",
+      false
+    ],
+    "digest": "c70a005541f76855441f59ccdd907f56460f08a96faf64973a94bcf02b858d22",
+    "proofs": [
+      "Priser pr. 1. januar 2026. Fold alle ud Svømmehal - Voksne og familier Entré (voksen svøm) 54 kr.",
+      "Entré voksen svøm + barn på arm 81 kr.",
+      "Familie billet – (2V+2B / 1V+3B) 135 kr.",
+      "Svømmehal - Børn (under 16 år) Entré (barn svøm) 27 kr.",
+      "Handicappet bosat i Glostrup Kommune + hjælper** 0 kr.",
+      "**Når der er udstedt ledsagerkort af Danske Handicaporganisationer",
+      "Adgang til svømmehal og motionscenter. Gælder hverdage fra kl. 6.30-12.00. Pensionister skal fremvise pensionistbevis udstedes i borgerservice. Efterlønsmodtagere skal kunne fremvise udbetalingsmeddelelse fra det offentlige."
+    ],
+    "offer": {
+      "title": "Entré",
+      "scope": "Enkeltbillet 2026",
+      "prices": [
+        "Voksen 54 kr.",
+        "Barn under 16 år 27 kr.",
+        "Voksen + barn på arm 81 kr.",
+        "Familie (2 voksne + 2 børn / 1 voksen + 3 børn) 135 kr.",
+        "Pensionist/efterlønsmodtager bosat i Glostrup: gratis på hverdage 06.30–12.00.",
+        "Person med handicap bosat i Glostrup + hjælper: gratis med ledsagerkort."
+      ],
+      "terms": [
+        "Pensionist skal fremvise pensionistbevis; efterlønsmodtager udbetalingsmeddelelse.",
+        "Rabatordninger kræver dokumentation og sundhedskort.",
+        "Måneds-, års- og klippekort kræver adgangsarmbånd til 59 kr.; ikke refunderbart."
+      ]
+    },
+    "until": "2026-12-31T23:00:00Z"
+  },
+  {
+    "sectionId": "dk-glostrup-svoemmehal",
+    "website": "https://fritid-glostrup.glostrup.dk/aabningstider/normale-aabningstider-for-glostrup-fritidscenter-svoemmehal-and-motion",
+    "url": "https://fritid-glostrup.glostrup.dk/priser/priser-for-svoemmehal-og-motionen",
+    "checkedAt": "2026-12-31T10:05:00.000Z",
+    "destination": [
+      "Glostrup Fritidscenter Svømmehal",
+      "Glostrup Kommune",
+      "161",
+      "Glostrup Fritidscenter Svømmehal",
+      "Christiansvej 2, 2600 Glostrup",
+      "indoor",
+      false
+    ],
+    "digest": "c70a005541f76855441f59ccdd907f56460f08a96faf64973a94bcf02b858d22",
+    "proofs": [
+      "Priser pr. 1. januar 2027. Fold alle ud Svømmehal - Voksne og familier Entré (voksen svøm) 56 kr.",
+      "Entré voksen svøm + barn på arm 84 kr.",
+      "Familie billet – (2V+2B / 1V+3B) 140 kr.",
+      "Svømmehal - Børn (under 16 år) Entré (barn svøm) 28 kr.",
+      "Handicappet bosat i Glostrup Kommune + hjælper** 0 kr.",
+      "**Når der er udstedt ledsagerkort af Danske Handicaporganisationer",
+      "Adgang til svømmehal og motionscenter. Gælder hverdage fra kl. 6.30-12.00. Pensionister skal fremvise pensionistbevis udstedes i borgerservice. Efterlønsmodtagere skal kunne fremvise udbetalingsmeddelelse fra det offentlige."
+    ],
+    "offer": {
+      "title": "Entré",
+      "scope": "Enkeltbillet 2027",
+      "prices": [
+        "Voksen 56 kr.",
+        "Barn under 16 år 28 kr.",
+        "Voksen + barn på arm 84 kr.",
+        "Familie (2 voksne + 2 børn / 1 voksen + 3 børn) 140 kr.",
+        "Pensionist/efterlønsmodtager bosat i Glostrup: gratis på hverdage 06.30–12.00.",
+        "Person med handicap bosat i Glostrup + hjælper: gratis med ledsagerkort."
+      ],
+      "terms": [
+        "Pensionist skal fremvise pensionistbevis; efterlønsmodtager udbetalingsmeddelelse.",
+        "Rabatordninger kræver dokumentation og sundhedskort.",
+        "Måneds-, års- og klippekort kræver adgangsarmbånd til 59 kr.; ikke refunderbart."
+      ]
+    },
+    "until": "2027-12-31T23:00:00Z",
+    "from": "2026-12-31T23:00:00Z",
+    "previous": {
+      "url": "https://fritid-glostrup.glostrup.dk/priser/priser-for-svoemmehal-og-motionen",
+      "checkedAt": "2026-12-31T10:05:00.000Z",
+      "title": "Entré",
+      "scope": "Enkeltbillet 2026",
+      "prices": [
+        "Voksen 54 kr.",
+        "Barn under 16 år 27 kr.",
+        "Voksen + barn på arm 81 kr.",
+        "Familie (2 voksne + 2 børn / 1 voksen + 3 børn) 135 kr.",
+        "Pensionist/efterlønsmodtager bosat i Glostrup: gratis på hverdage 06.30–12.00.",
+        "Person med handicap bosat i Glostrup + hjælper: gratis med ledsagerkort."
+      ],
+      "terms": [
+        "Pensionist skal fremvise pensionistbevis; efterlønsmodtager udbetalingsmeddelelse.",
+        "Rabatordninger kræver dokumentation og sundhedskort.",
+        "Måneds-, års- og klippekort kræver adgangsarmbånd til 59 kr.; ikke refunderbart."
+      ]
+    }
+  },
+  {
+    sectionId:"dk-virum-svoemmehal",
+    website:"https://www.virumsvoemmehal.ltk.dk/",
+    url:"https://virumsvoemmehal.ltk.dk/abonnement/abonnement",
+    checkedAt:"2026-12-31T10:09:00.000Z",
+    until:"2027-06-26T22:00:00Z",
+    destination:["Virum Svømmehal","","173","Virum Svømmehal","Askevænget 10, 2830 Virum","indoor",false],
+    digest:"99a5efaec69fea58c0ecc395c52ac588753c6d38658aafbde4c448d3ffee8acf",
+    proofs:["Et ½ års abonnement gælder for perioden: 4. januar 2027 - 26. juni 2027.",
+      "Voksne over 16 år kr. 2.391,- for 1/2 års abonnement til morgensvømning kr. 750,- for 1/2 års 1-timesabonnement",
+      "Folkepensionister og unge/børn under 16 år kr. 1.311,- for 1/2 års abonnement til morgensvømning kr. 412,- for 1/2 års 1-timesabonnement",
+      "Abonnementet gælder til en bestemt ugentlig time:","Nye medlemmer kan tilmelde sig fra mandag den 14. dec. 2026"],
+    offer:{title:"Entré",scope:"Halvårsabonnement 4. januar – 26. juni 2027 (ingen drop-in)",
+      prices:["Voksen over 16 år, fast ugentlig svømmetid 750 kr.","Voksen over 16 år, morgensvømning 2.391 kr.",
+        "Folkepensionist eller barn/ung under 16 år, fast ugentlig svømmetid 412 kr.",
+        "Folkepensionist eller barn/ung under 16 år, morgensvømning 1.311 kr."],
+      terms:["Kræver abonnement og aftalt ugentlig tid; morgensvømning har særskilt abonnement.",
+        "Den faste svømmetid er 50 minutter i vandet.","Operatøren kan aflyse eller flytte hold med for få deltagere.",
+        "Der er ikke angivet særskilt takst for nøjagtigt 16-årige."]},
   },
 ];
