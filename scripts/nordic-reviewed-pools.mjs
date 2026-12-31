@@ -1,3 +1,4 @@
+import { icelandDirectoryPoolBatch } from "./iceland-directory-visitor-batch.mjs";
 import { alandPoolReviews } from "./aland-pool-reviews.mjs";
 import {frederiksbergCompositeReviews,recordFrederiksbergLayout} from "./danish-frederiksberg-layout.mjs";
 import { danishDestinationPools } from "./danish-destination-reviews.mjs";
@@ -8,7 +9,7 @@ import { danishPoolReviews } from "./danish-pool-reviews.mjs";
 import { norwegianPoolReviews } from "./norwegian-pool-reviews.mjs";
 import { icelandPoolReviews } from "./iceland-pool-reviews.mjs";
 
-export const nordicPoolReviews = Map.groupBy([...danishPoolReviews, ...frederiksbergCompositeReviews, ...danishDestinationPools, ...norwegianPoolReviews, ...icelandPoolReviews, ...icelandOperatorPools, ...alandPoolReviews],
+export const nordicPoolReviews = Map.groupBy([...danishPoolReviews, ...frederiksbergCompositeReviews, ...danishDestinationPools, ...norwegianPoolReviews, ...icelandPoolReviews, ...icelandOperatorPools, ...icelandDirectoryPoolBatch, ...alandPoolReviews],
   review => review.sectionId);
 
 function sameBasin(pool, rule) {

@@ -1,3 +1,5 @@
+import {norwegianRegistryUrl,readNorwegianRegistry,registeredPoolDigest} from "./norwegian-registered-pools.mjs";
+import {readAlandInventory,readSnackoSaunaTicket} from "./aland-inventory-snacko.mjs";
 import {readRjukanPrice} from "./norwegian-rjukan-price.mjs";
 import {readCapitalDirectory} from "./iceland-capital-pool-directory.mjs";
 import { readWorldClassGym } from "./iceland-worldclass-gym.mjs";
@@ -37,6 +39,9 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
       bySection.get(id).push(page);
     }
     const page = pages.get(token);
+    if(rule.inventoryDocument===true)page.readDocument=readAlandInventory;
+    if(rule.snackoComposite===true)page.readDocument=readSnackoSaunaTicket;
+    if(rule.url===norwegianRegistryUrl&&rule.registryId)page.readDocument=readNorwegianRegistry;
     if(rule.rjukanPrice===true)page.readDocument=readRjukanPrice;
     if(rule.capitalDirectory===true)page.readDocument=readCapitalDirectory;
     if(rule.worldClassGym===true)page.readDocument=readWorldClassGym;
@@ -114,11 +119,12 @@ export function nordicReviewedArticles(market, facility, checkedAt, planning = f
 export function applyNordicReviewedArticle(page, section, data, checkedAt) {
   // A municipal facility inventory can cover multiple pool buildings. Only
   // the exact edition reviewed for each named venue confirms its facts.
-  const digest = page.readDocument
+  const registry=page.url===norwegianRegistryUrl&&page.readDocument===readNorwegianRegistry;
+  const digest = registry ? undefined : page.readDocument
     ? createHash("sha256").update(data).digest("hex")
     : reviewedArticleFingerprint(data, page.url).digest;
   if (page.sectionId !== section.id || page.rules.some(rule => rule.sectionId !== section.id ||
-      rule.url !== page.url || digest !== rule.digest ||
+      rule.url !== page.url || (registry ? registeredPoolDigest(data,rule.registryId) : digest) !== rule.digest ||
       rule.from && !(Date.parse(checkedAt) >= Date.parse(rule.from)) ||
       rule.until && !(Date.parse(checkedAt) < Date.parse(rule.until)) ||
       !matchesReviewWebsite(section, rule.website ?? rule.url) || !matchesHustadvikaArticleSection(rule.url,section) || !(Date.parse(rule.checkedAt) <= Date.parse(checkedAt)))) {

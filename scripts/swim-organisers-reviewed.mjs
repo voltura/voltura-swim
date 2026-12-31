@@ -2,6 +2,58 @@
 // A validTo limit keeps a term-specific offering from becoming a standing amenity.
 export const swimOrganiserReviews = [
   {
+    market:"dk",facilityId:"dk-nykoebing-sjaelland-svoemmehal",sectionId:"dk-nykoebing-sjaelland-svoemmehal",key:"classes",
+    destination:["Nykøbing Sjælland Svømmehal","Odsherred Kommune","306","Nykøbing Sjælland Svømmehal","A Ladingsvej 1B, 4500 Nykøbing Sj","indoor",false],
+    website:"https://www.odsherred.dk/da/kultur-og-fritid/fritid/svoemmehaller/nykoebing-sj/",
+    url:"https://lof.dk/nordvestsjaelland/kurser/nykobing-sj/svom-og-traen-m-malene-botved-id-471127/",
+    checkedAt:"2026-12-31T16:06:46.762Z",validTo:"2027-06-16",
+    digest:"399ce24f3f81ce8bb973c0628c694c4a1a1f478822b42cd817798d8bd4b16655",
+    proof:"Første mødegang onsdag 06.01.2027, kl. 13.30 - 14.15 Sidste mødegang onsdag 16.06.2027, kl. 13.30 - 14.15 Antal mødegange 22 mødegange Adresse Nykøbing Svømmehal, A. Ladingsvej 1, 4500, Nykøbing Sj (Det store bassin)",
+    guidance:"LOF tilbyder 22 mødegange med kombineret svømning og vandgymnastik 6. januar–16. juni 2027, onsdage 13.30–14.15. Pris 1.255 kr.; særligt tilskud for berettigede 805 kr. Tilmeld hos arrangøren og kontrollér ledige pladser og aflysninger.",
+  },
+  {
+    market:"dk",facilityId:"dk-jyderup-svoemmehal",sectionId:"dk-jyderup-svoemmehal",key:"classes",
+    destination:["Jyderup Svømmehal","","316","Jyderup Svømmehal","Ellebjergvej 35, 4450 Jyderup","indoor",false],
+    website:"https://xn--jyderupsvmmehal-eub.dk/",
+    url:"https://jyderupsvommeklub.dk/team/32",
+    checkedAt:"2026-12-31T16:07:23.206Z",validTo:"2027-04-30",
+    digest:"362e6bbd4b2f008ad3e9d2e8f8e562445656320b8561f89747746ab1954ddbc0",
+    proof:"01/09/2026 - 30/04/2027 25 meters bassin Lørdag 11:00-11:30",
+    guidance:"Jyderup Svømmeklub tilbyder Haletudser, instruktørvejledt vandtilvænning for børn på 1–2 år med voksen i vandet, lørdag 11.00–11.30, sæson til 30. april 2027. Se plads og pris ved tilmelding; der er også andre svømmehold hos klubben.",
+  },
+
+  {
+    market:"dk",facilityId:"dk-hornsyld-idraetscenter",sectionId:"dk-hornsyld-idraetscenter",key:"classes",
+    destination:["Hornsyld Idrætscenter","","766","Hornsyld Idrætscenter","Nørremarksvej 3, 8783 Hornsyld","indoor",false],
+    website:"https://www.hicenter.dk/svoemmehal.aspx",
+    url:"https://bhsklub.dk/tilmeld/bassinplan-2026_1/",
+    checkedAt:"2026-12-31T16:03:23.074Z",validTo:"2027-05-30",
+    digest:"92516a6ff416a49f0feefc566b6e065248e6b1c41d62c25c9f6e494189e8e3eb",
+    proof:"SÆSON 2027-1 / 11.1.- 30.5. BEGGE DAGE INKL. BASSINPLAN 2027 – 1",
+    guidance:"Bjerre Herreds Svømmeklub (hjemmebane Hornsyld Idrætscenter) annoncerer svømmehold for sæsonen 11. januar–30. maj 2027. Holdplanen er foreløbig og kan ændres, hvis der mangler trænere. Tilmelding og aktuelle ledige pladser hos klubben. Kontingent pr. person: hold 550 kr., familiehold 200 kr.",
+  },
+  {
+    market:"dk",facilityId:"dk-hornsyld-idraetscenter",sectionId:"dk-hornsyld-idraetscenter",key:"babysim",
+    destination:["Hornsyld Idrætscenter","","766","Hornsyld Idrætscenter","Nørremarksvej 3, 8783 Hornsyld","indoor",false],
+    website:"https://www.hicenter.dk/svoemmehal.aspx",
+    url:"https://www.hicenter.dk/booking/foraelder-barn-2027.aspx",
+    checkedAt:"2026-12-31T16:03:33.558Z",validTo:"2027-01-31",
+    digest:"d2fb506b6b312d97d8af6d70fedd4ae225030d21d66ec14c1fa9892617d5a618",
+    proof:"Forælder & Barn 2027 TIL SVØMMENDE BABYER OG DERES FORÆLDRE.",
+    guidance:"Hornsyld Idrætscenter har en særskilt 2027 bookingside til forælder og barn med information til svømmende babyer. Se regler for tætsiddende ble- og svømmebukser. Holdtider, instruktør og ledige pladser er ikke bekræftet; kontakt arrangøren.",
+  },
+
+  {
+    market: "se", facilityId: "medley-svedenbadet", sectionId: "medley-svedenbadet", key: "classes",
+    destination: ["Svedenbadet", "Medley", "0184", "Svedenbadet", "Hjortstigen 9", "outdoor", false],
+    website: "https://www.medley.se/svedenbadet/",
+    url: "https://bokning.ss04.se/vara-verksamheter/nyborjarsimskola-7-11-ar/",
+    checkedAt: "2026-12-31T16:00:00.000Z", validTo: "2027-01-31",
+    proof: "Simskolegrupperna på Svedenbadet bedrivs i stora bassängen. Undervisningen sker på grunt och djupt vatten. Kontakta SS04 kansli för förfrågningar om simskola på svedenbadet.",
+    guidance: "Solna Sundbybergs Simsällskap (SS04) anger simskola för barn 7–11 år i Svedenbadets stora utomhusbassäng. Kontakta föreningens kansli om säsong, kursstart och plats; aktuella grupptider är inte verifierade.",
+    digest: "c1f5ea8f9c4af1b5cd9b548cee06f76fa500dbc4a21c26ae6fb004e178df3dac",
+  },
+  {
     market:"dk",facilityId:"dk-spjald-fritidscenter",sectionId:"dk-spjald-fritidscenter",key:"classes",
     destination:["Spjald Fritidscenter","","760","Spjald Fritidscenter","Halvejen 4, 6971 Spjald","indoor",false],
     website:"https://spjaldcenter.dk/faciliteter/svoemmehal-2/",

@@ -1,6 +1,8 @@
+import {sonSpaPriceReview,svettSjoPriceReview} from "./norwegian-son-spa-prices.mjs";
 import {rjukanPriceReview} from "./norwegian-rjukan-price.mjs";
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const norwegianTicketReviews = [
+  sonSpaPriceReview,svettSjoPriceReview,
   rjukanPriceReview,
   {sectionId:"no-kjole-haet",destination:["Kjøle Hæt","Helland badstuforening","1535","Kjøle Hæt","Hagneset, 6390 Vestnes","indoor",true],
     url:"https://hellandbadstue.no/",checkedAt:"2026-12-31T15:37:28.420Z",digest:"7f84387cdce033a82e9c8e791d5506b63d85e90fc630502000e35e629c78aecf",

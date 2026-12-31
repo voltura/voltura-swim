@@ -164,7 +164,25 @@ function dgiVejleSwimTariffArticle(html,url) {
   return nordicPageFingerprint($.html(),url);
 }
 
+const kjolnesTourismUrl="https://www.visittelemark.info/porsgrunn/ting-a-gjore/kjolnesbadet-p5536063";
+function kjolnesTourismFingerprint(html,url){
+  // This listing includes independently rotating nearby businesses. Review
+  // only its own identified product description, never recommendation cards.
+  const $=load(html),heading=$("h1"),description=$(".productDetailDescription.p5536063 > .description");
+  const hidden="[hidden],[inert],[disabled],[aria-hidden=true i],[aria-disabled=true i],template";
+  const invisible=node=>/display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse)|opacity\s*:\s*0(?:\.0+)?(?:;|$)/iu.test(node.attr("style")??"");
+  if($("head > title").length!==1||$("head > title").text().trim()!=="Kjølnesbadet - Innendørs svømmebasseng in Porsgrunn, Porsgrunn - Porsgrunn"||
+     heading.length!==1||heading.text().trim()!=="Kjølnesbadet"||description.length!==1||
+     !description.text().includes("Kjølnesbadet er Porsgrunns moderne")||
+     [heading,description].some(node=>node.closest(hidden).length||[node,...node.parents().toArray().map(e=>$(e))].some(invisible)))
+    throw Error("Missing or changed Kjølnesbadet listing");
+  $("body").empty().append("<main></main>");
+  $("main").append(heading,description);
+  return nordicPageFingerprint($.html(),url);
+}
+
 export function reviewedArticleFingerprint(html, url) {
+  if(url===kjolnesTourismUrl)return kjolnesTourismFingerprint(html,url);
   if(url===hellandPriceUrl)return hellandPriceFingerprint(html,url);
   requireHustadvikaArticle(url,html);
   if (url === bryggjusaunaBookingUrl) return bryggjusaunaTicketFingerprint(html,url);

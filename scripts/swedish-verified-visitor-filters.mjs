@@ -68,6 +68,46 @@ const vocoSpa = {
   pageTitle: "Spa, Pool & Sauna in Kista, Stockholm | voco Stockholm - Kista", title: "SPA & Gym",
 };
 const reviewed = new Map([
+  ["monas-gashaga-lidingo", [
+    { key: "classes", url: "https://monasimskola.com/platser/simskola-lidingo/",
+      region: ".et_pb_blurb_container:has(h3:contains('Gåshaga'))", identitySelector: "h3", title: "Gåshaga",
+      pageTitle: "Simskola Lidingö - Monas simskola", rowSelector: "p",
+      booking: "/platser/simskola-lidingo/mona-simskola-gashaga-lidingo/",
+      proof: [/^Varm bassäng på Lidingö[.] 12 gånger 6 meter och 32 grader i vattnet[.] I anläggningen finns det också bastu[.] Kurserna som finns nu är babysim, minisim, simlekis, nybörjarsim och skolsim[.] Utbudet varierar över säsongerna[.]$/u],
+      note: "Monas simskola anger babysim, minisim, simlekis, nybörjarsim och skolsim i Gåshaga. Kursutbudet varierar över säsongerna; se aktuella bokningar.",
+      linkTitle: "Monas simskola på Lidingö" },
+  ]],
+  ["furuboda-simhall", [
+    { key: "cafe", url: "https://furuboda.se/mat-och-moten/",
+      title: "Mat och möten", rowSelector: "p", booking: "https://furuboda.se/mat-och-moten/uthyrning-och-aktiviteter/simhall/",
+      proof: [/^På vår anläggning i Yngsjö finns restaurang, simhall och sporthall[.] Vi erbjuder även uthyrning av lokaler för olika ändamål, logi och en mängd möjligheter till aktiviteter och arrangemang[.]$/u,
+        /^Välkommen till vår restaurang på Furubodas anläggning i Yngsjö! Här serverar vi dagens lunch vardagar och erbjuder även lättare måltider och fika[.]$/u],
+      note: "Furubodas restaurang finns på samma anläggning i Yngsjö och erbjuder vardagslunch, lättare måltider och fika. Kontrollera restaurangens öppettider.",
+      linkTitle: "Restaurang och simhall på Furuboda" },
+  ]],
+  ["vana-spa-vasastan", [
+    { key: "cafe", url: "https://www.elite.se/vana-spa/stockholm/vana-spa-vasastan/",
+      pageTitle: "Vana Spa i Vasastan | Spahotell & Avkoppling | Elite Hotels", title: "Vana Spa i Vasastan",
+      rowSelector: ".spa-page__amenities .icon-text-block > span",
+      proof: [/^Pool$/u, /^Mat & dryck$/u],
+      note: "Vana Spa anger mat och dryck bland sina egna faciliteter. Fråga spat om meny och serveringstider.",
+      linkTitle: "Vana Spa Vasastans faciliteter" },
+  ]],
+  ["vana-spa-snackviken", [
+    { key: "gym", url: "https://www.elite.se/vana-spa/sodertalje/vana-spa-snackviken/",
+      pageTitle: "Vana Spa i Snäckviken | Spahotell i Södertälje", title: "Vana Spa i Snäckviken",
+      rowSelector: ".spa-page__amenities .icon-text-block > span",
+      proof: [/^Pool$/u, /^Gym$/u],
+      note: "Vana Spa Snäckviken anger gym bland sina faciliteter. Kontrollera om tillträdet ingår i vald spaentré.",
+      linkTitle: "Vana Spa Snäckvikens faciliteter" },
+  ]],
+  ["vana-spa-eskilstuna", [
+    { key: "gym", url: "https://www.elite.se/hotell/eskilstuna/elite-stadshotellet-eskilstuna/",
+      pageTitle: "Hotell Eskilstuna - Boka Elite Stadshotellet | Elite Hotels", title: "Elite Stadshotellet, Eskilstuna", rowSelector: "p",
+      proof: [/^Hotellet är ett fyrstjärnigt fullservicehotell som, utöver alla standardfaciliteter, erbjuder fri tillgång till gym för alla gäster[.] Med två restauranger finns det något för alla som uppskattar god mat och dryck[.] I hotellet hittar du även Vana Spa Eskilstuna – ett modernt spa med pool, bastu, kallbad och härliga behandlingar[.] För den som vill unna sig extra avkoppling bokas entré till Vana Spa separat, då det inte ingår i hotellvistelsen[.]$/u],
+      note: "Hotellet erbjuder gym för sina hotellgäster i samma byggnad som Vana Spa. Gymtillträde för enbart dagspa är inte bekräftat.",
+      linkTitle: "Elite Stadshotellet Eskilstunas gym" },
+  ]],
   ["trampoolin-parkmollan", [
     { key: "gym", url: "https://www.friskis.com/sv-se/malmo/friskis-parkmollan",
       title: "Gym & gruppträning mitt i Möllan", rowSelector: "p",
@@ -316,6 +356,11 @@ const reviewed = new Map([
       note: "Vid utvalda tillfällen serverar poolbaren dryck och enklare tilltugg.", linkTitle: "Poolbaren på Gyllene Hornet" },
   ]],
   ["asele-simhall", [
+    { key: "gym", url: "https://www.asele.se/fritid-turism-och-kultur/idrott-och-motion/",
+      title: "Idrott och motion", rowSelector: "p",
+      proof: [/^I sim- och sporthallen kan du simma, bada, bästa och träna[.] Det finns också ett gym i anslutning till sporthallen[.] Under vinterhalvåret är världens sport- och träningsutbud igång[.]$/u],
+      note: "Kommunens gym finns i anslutning till Åsele sim- och sporthall. Gymmet har separat träningskort och tillträdesvillkor.",
+      linkTitle: "Åsele kommuns sim- och sporthall" },
     { key: "cafe", url: "https://www.asele.se/fritid-turism-och-kultur/idrott-och-motion/simhall/",
       title: "Simhall", heading: "Simhall",
       proof: [/Kafeteria finns i anslutning till simhallen\.$/u],

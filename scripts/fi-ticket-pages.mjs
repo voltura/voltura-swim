@@ -11,6 +11,8 @@ import { oltermanniExerciseTicket } from "./fi-oltermanni-waterexercise-ticket.m
 import { koivusaariFreeTicket } from "./fi-koivusaari-free-ticket.mjs";
 import { raumaSummerSaunaTickets } from "./fi-rauma-summer-sauna-tickets.mjs";
 import { stGeorgeMembershipTicket } from "./fi-st-george-membership-ticket.mjs";
+import { lonnaSeasonTicket } from "./fi-lonna-season-ticket.mjs";
+import { violaCourseTicket } from "./fi-viola-course-ticket.mjs";
 import { finnishTicketTables } from "./fi-ticket-tables.mjs";
 
 import { finnishSaunaVisitorTickets } from "./fi-sauna-visitor-tickets.mjs";
@@ -33,6 +35,7 @@ import { hehkuTicket } from "./fi-hehku-ticket.mjs";
 // A replacement link or booking quote must be read successfully on the
 // publisher before it can supersede an earlier price, even on the first run.
 const liveChecks = new Set([
+  violaCourseTicket,
   ...puikkariTickets,
   ...uunisaunaTickets,
   ...finnishBookingTickets,
@@ -46,6 +49,7 @@ const liveChecks = new Set([
   koivusaariFreeTicket,
   ...raumaSummerSaunaTickets,
   stGeorgeMembershipTicket,
+  lonnaSeasonTicket,
   ...finnishSaunaVisitorTickets,
   ...finnishMissingTickets,
   ...tampereChildPass,

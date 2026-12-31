@@ -10701,6 +10701,13 @@
     {
       "url": "https://vattenhuset.com/andra-aktiviteter",
       "title": "Boka privat bassängbad"
+    },
+    {
+      "url": "https://vattenhuset.com/priser-villkor",
+      "title": "Kurser och vattengymnastik 2027 (inte badentré)",
+      "format": "vattenhusetCourses",
+      "vattenhusetVenue": "alvsjo",
+      "validTo": "2027-08-22"
     }
   ],
   "vattenhuset-bergshamra": [
@@ -10714,6 +10721,13 @@
       "priceRows": "^Bassänghyra \\d+kr/h 6% moms tillkommer vid träning/sport och 25% fritid\\.$",
       "requiredPriceRows": 1,
       "retainLastGoodOnFailure": true
+    },
+    {
+      "url": "https://vattenhuset.com/priser-villkor",
+      "title": "Kurser och vattengymnastik 2027 (inte badentré)",
+      "format": "vattenhusetCourses",
+      "vattenhusetVenue": "bergshamra",
+      "validTo": "2027-08-22"
     }
   ],
   "vattenhuset-hammarby-sjostad": [
@@ -10730,6 +10744,13 @@
     {
       "url": "https://vattenhuset.com/andra-aktiviteter",
       "title": "Boka privat bassängbad"
+    },
+    {
+      "url": "https://vattenhuset.com/priser-villkor",
+      "title": "Kurser och vattengymnastik 2027 (inte badentré)",
+      "format": "vattenhusetCourses",
+      "vattenhusetVenue": "hammarby-sjostad",
+      "validTo": "2027-08-22"
     }
   ],
   "vattenhuset-ostermalm": [
@@ -10743,6 +10764,13 @@
       "priceRows": "^Bassänghyra \\d+kr/h 6% moms tillkommer vid träning/sport och 25% fritid\\.$",
       "requiredPriceRows": 1,
       "retainLastGoodOnFailure": true
+    },
+    {
+      "url": "https://vattenhuset.com/priser-villkor",
+      "title": "Kurser och vattengymnastik 2027 (inte badentré)",
+      "format": "vattenhusetCourses",
+      "vattenhusetVenue": "ostermalm",
+      "validTo": "2027-08-22"
     }
   ],
   "vattenhuset-saltskog": [
@@ -10756,6 +10784,13 @@
       "priceRows": "^Bassänghyra \\d+kr/h 6% moms tillkommer vid träning/sport och 25% fritid\\.$",
       "requiredPriceRows": 1,
       "retainLastGoodOnFailure": true
+    },
+    {
+      "url": "https://vattenhuset.com/priser-villkor",
+      "title": "Kurser och vattengymnastik 2027 (inte badentré)",
+      "format": "vattenhusetCourses",
+      "vattenhusetVenue": "saltskog",
+      "validTo": "2027-08-22"
     }
   ],
   "vattenhuset-sickla": [
@@ -10769,6 +10804,13 @@
       "priceRows": "^Bassänghyra \\d+kr/h 6% moms tillkommer vid träning/sport och 25% fritid\\.$",
       "requiredPriceRows": 1,
       "retainLastGoodOnFailure": true
+    },
+    {
+      "url": "https://vattenhuset.com/priser-villkor",
+      "title": "Kurser och vattengymnastik 2027 (inte badentré)",
+      "format": "vattenhusetCourses",
+      "vattenhusetVenue": "sickla",
+      "validTo": "2027-08-22"
     }
   ],
   "vattenhuset-tyreso": [
@@ -10782,6 +10824,13 @@
       "priceRows": "^Bassänghyra \\d+kr/h 6% moms tillkommer vid träning/sport och 25% fritid\\.$",
       "requiredPriceRows": 1,
       "retainLastGoodOnFailure": true
+    },
+    {
+      "url": "https://vattenhuset.com/priser-villkor",
+      "title": "Kurser och vattengymnastik 2027 (inte badentré)",
+      "format": "vattenhusetCourses",
+      "vattenhusetVenue": "tyreso",
+      "validTo": "2027-08-22"
     }
   ],
   "vattenhuset-vasastan": [
@@ -10798,6 +10847,13 @@
     {
       "url": "https://vattenhuset.com/andra-aktiviteter",
       "title": "Boka privat bassängbad"
+    },
+    {
+      "url": "https://vattenhuset.com/priser-villkor",
+      "title": "Kurser och vattengymnastik 2027 (inte badentré)",
+      "format": "vattenhusetCourses",
+      "vattenhusetVenue": "vasastan",
+      "validTo": "2027-08-22"
     }
   ],
   "vattenkompaniet-goteborg": [

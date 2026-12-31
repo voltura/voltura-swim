@@ -5,7 +5,9 @@ import {stansvikCurrentPool} from "./fi-stansvik-public-programme.mjs";
 import {saunaHours,saunaDocument,saunaTimetableKey} from "./fi-sauna-hours.mjs";
 import {hoursEntry,dateIn} from "./finnish-pool-hours-shared.mjs";
 const eura="https://www.eura.fi/kulttuuri-ja-vapaa-aika/luonto-ja-ulkoilu/rantasaunat-ja-uimarannat/";
-const euraProof="bc2b37e911189391c143cfba0290b914ebb96475c93e205dc92cdd3e6da63108";
+// Re-reviewed 31 Dec 2026: only Kiperi has a stated winter week;
+// Kotkaniemi is private hire outside its summer public season.
+const euraProof="9d324a153485c4d9e94c3e10bf184d47a0328cef5b4dcba373c4bb3ba2ff3907";
 const emptyKey="f6a4580133e485c2308cbfaeb9e476f2b2857e8675a476cffc5ca63296a08895";
 const hoyry={
   id:"fi-saunalaituri-hoyry-uusikaupunki",name:"Saunalaituri Höyry",code:"895",environment:"mixed",

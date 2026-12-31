@@ -404,7 +404,7 @@ export const saunaReviews = [
   {
     id:"fi-eloranta-eura",name:"Eloranta",code:"050",environment:"indoor",
     url:"https://www.eura.fi/kulttuuri-ja-vapaa-aika/luonto-ja-ulkoilu/rantasaunat-ja-uimarannat/",
-    proof:"bc2b37e911189391c143cfba0290b914ebb96475c93e205dc92cdd3e6da63108",
+    proof:"9d324a153485c4d9e94c3e10bf184d47a0328cef5b4dcba373c4bb3ba2ff3907",
     prior:"30d88f013b18b7d7818fd57d82cd44cc24fdc16000b03461144cf6e4b20a3da6",
     through:"2027-08-31",
     sessions:[

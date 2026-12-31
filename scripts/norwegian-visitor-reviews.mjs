@@ -2202,4 +2202,62 @@ export const norwegianVisitorReviews = [
       note:"Elever på 2. og 10. trinn som bor eller går på skole i Asker får gratis inngang med gyldig svømmekort i skoleåret. Én svømmedyktig voksen 18+ kan følge en elev på 2. trinn gratis og skal være med i vannet. Kortet dekker ikke vanndisco eller bursdagsarrangement på Risenga og Røykenbadet. Glemt kort: vanlig billettpris."},
   })),
 
+  // The regional tourist organisation identifies this specific foyer food
+  // kiosk; the municipality separately confirms that the kiosk exists.
+  {
+    sectionId:"no-kjolnesbadet",
+    destination:["Kjølnesbadet","Porsgrunn kommune","4001","Kjølnesbadet","Kjølnes Ring 60","indoor",false],
+    website:"https://www.porsgrunn.kommune.no/kultur-idrett-fritid-og-frivillighet/idrett/svoemmehall/",
+    url:"https://www.visittelemark.info/porsgrunn/ting-a-gjore/kjolnesbadet-p5536063",
+    checkedAt:"2026-12-31T16:06:07.999Z",digest:"c48824e32f8a11ec2ea0773dc5a66a07d40dbfc585a2fbf479a6782d5ee1fda9",
+    amenities:{cafe:"I foajeen ved Kjølnesbadet er det en åpen kiosk i svømmehallens åpningstid. Kiosken selger varm og kald drikke, samt diverse kioskvarer."},
+    visitLinkTitle:"Kiosk og matservering – Visit Telemark",visitProof:"Kiosken selger varm og kald drikke, samt diverse kioskvarer.",
+    supplementalVisit:{prior:{url:"https://www.porsgrunn.kommune.no/kultur-idrett-fritid-og-frivillighet/idrett/svoemmehall/",checkedAt:"2026-12-12T12:19:31.626Z"},
+      priorNotes:["Barn under 10 år skal ha med en svømmedyktig voksen over 16 år i vannet hele tiden. Hinderløypa settes ut lørdag og søndag."],
+      proof:"Du kan ikke ta med mat og drikke inn i selve bassengområdet, men det er et hyggelig sitteområde i foajeen for bevertning.",
+      note:"Kiosken i foajeen selger varm og kald drikke og kioskvarer. Mat og drikke kan ikke tas med inn i bassengområdet."},
+  },
+  // Rjukanbadet publishes the café on its current dynamic visitor page;
+  // the local tourism organisation provides a stable separate textual source.
+  {
+    sectionId:"no-rjukanbadet",
+    destination:["Rjukanbadet","Rjukanbadet","4026","Rjukanbadet","Svaddevegen 6, 3660 Rjukan","mixed",false],
+    website:"https://rjukanbadet.no/",
+    url:"https://visitrjukan.com/p/rjukanbadet/",
+    checkedAt:"2026-12-31T16:03:32.606Z",digest:"a305d224a92a4551d4138d9eea127e5ad8d444c16b9d633837c89f0aad96c6dc",
+    amenities:{cafe:"kafeteria og trimrom"},
+  },
+  // The operator's live visitor page links this exact public safety-rule
+  // document. Pin the verified bytes, never commit the downloaded PDF.
+  {
+    sectionId:"no-rjukanbadet",
+    destination:["Rjukanbadet","Rjukanbadet","4026","Rjukanbadet","Svaddevegen 6, 3660 Rjukan","mixed",false],
+    website:"https://rjukanbadet.no/",
+    url:"https://rjukanbadet.no/docs/baderegler.pdf",
+    checkedAt:"2026-12-31T16:04:46.671Z",digest:"81351a3e6a46f0cef5e5dbf4756a51092cb534fcf5d3f779ea9101bd9c32bcb7",pdfPage:1,
+    visitLinkTitle:"Baderegler (PDF) – Rjukanbadet",
+    visitProof:"Du må være fylt 10 år, og svømmedyktig for å bade alene. • Svømmedyktig voksen kan ha ansvar for opptil 3 barn under 12 år.",
+    note:"Barn under 10 år må ha følge av en svømmedyktig voksen i hele anlegget. For å bade alene må man ha fylt 10 år og kunne svømme. Én svømmedyktig voksen kan ha ansvar for maks 3 barn under 12 år. Godkjent badetøy kreves; bleiebarn skal bruke badebleie. Medbrakt mat og drikke er ikke tillatt. Mobil, foto og elektronisk utstyr er forbudt i garderober, dusj og bassengområder.",
+  },
+
+  // Link to the public source with the searchable registered venue ID.
+  {
+    sectionId:"no-kragero-svommehall",website:"https://www.kragero.kommune.no/tjenester/kultur-idrett-og-fritid/idrett-og-friluftsliv/idrett/apningstider-svommehallen/",
+    destination:["Kragerø svømmehall","Kragerø kommune","4014","Kragerø svømmehall","Biørneveien 1, 3770 Kragerø","indoor",false],
+    url:"https://backoffice.anleggsregisteret.no/map-search",registryId:"29681",checkedAt:"2026-12-31T16:13:00.000Z",digest:"82ec6f9024f1ae5b41886f809aae2f5a23ea563de379b9618c717b7438d8c8c8",
+    visitLinkTitle:"Anleggsregisteret – søk på anleggsnr. 29681",visitProof:"Kragerø svømmehall · anleggsnummer 29681",
+  },
+  {
+    sectionId:"no-stryn-symjehall",website:"https://www.strynkulturhus.no/informasjon/om-symjehallen",
+    destination:["Stryn symjehall","Stryn symjehall","4651","Stryn symjehall","Tinggata 18","indoor",false],
+    url:"https://backoffice.anleggsregisteret.no/map-search",registryId:"2082",checkedAt:"2026-12-31T16:13:00.000Z",digest:"602863f54c8f6dbda4f9f77d1a5fc2dd9c049acf750618b9c2a8a8ea3761c6eb",
+    visitLinkTitle:"Anleggsregisteret – søk på anleggsnr. 2082",visitProof:"Stryn symjehall, treningsbasseng · anleggsnummer 2082",
+  },
+  {
+    sectionId:"no-undarheim-svommehall",website:"https://www.kvinnherad.kommune.no/tenester/kultur-og-fritid/symjehallar-og-offentleg-bading/symjehallar",
+    destination:["Undarheim symjehall","Kvinnherad kommune","4617","Undarheim symjehall","Røsslandsvegen 5, 5460 Husnes","indoor",false],
+    url:"https://backoffice.anleggsregisteret.no/map-search",registryId:"44581",checkedAt:"2026-12-31T16:13:00.000Z",digest:"ea396912478dbdd46091e1ce3f564c26b1b2bfb751684b7e16742441d7793104",
+    visitLinkTitle:"Anleggsregisteret – søk på anleggsnr. 44581",visitProof:"Undarheim skule, Husnes symjebasseng · anleggsnummer 44581",
+  },
+
 ];

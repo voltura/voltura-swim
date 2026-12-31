@@ -1199,4 +1199,25 @@ export const norwegianPoolReviews = [
       {name:"Kaldkulp",kind:"leisure",depth:[1.4,1.4]},
     ],
   },
+  // Existing named 25 m competition basins in the national government
+  // register. Coarse integer widths and other uncorroborated values omitted.
+  {
+    sectionId:"no-kragero-svommehall",website:"https://www.kragero.kommune.no/tjenester/kultur-idrett-og-fritid/idrett-og-friluftsliv/idrett/apningstider-svommehallen/",
+    destination:["Kragerø svømmehall","Kragerø kommune","4014","Kragerø svømmehall","Biørneveien 1, 3770 Kragerø","indoor",false],
+    url:"https://backoffice.anleggsregisteret.no/map-search",registryId:"29681",checkedAt:"2026-12-31T16:13:00.000Z",digest:"82ec6f9024f1ae5b41886f809aae2f5a23ea563de379b9618c717b7438d8c8c8",
+    inventory:[],pools:[{name:"Treningsbasseng",kind:"lap",add:true,measuredLength:25,proof:"Kragerø svømmehall · anleggsnummer 29681 · Lengde: 25 m"}],
+  },
+  {
+    sectionId:"no-stryn-symjehall",website:"https://www.strynkulturhus.no/informasjon/om-symjehallen",
+    destination:["Stryn symjehall","Stryn symjehall","4651","Stryn symjehall","Tinggata 18","indoor",false],
+    url:"https://backoffice.anleggsregisteret.no/map-search",registryId:"2082",checkedAt:"2026-12-31T16:13:00.000Z",digest:"602863f54c8f6dbda4f9f77d1a5fc2dd9c049acf750618b9c2a8a8ea3761c6eb",
+    inventory:[],pools:[{name:"Treningsbasseng",kind:"lap",add:true,measuredLength:25,proof:"Stryn symjehall, treningsbasseng · anleggsnummer 2082 · Lengde: 25 m"}],
+  },
+  {
+    sectionId:"no-undarheim-svommehall",website:"https://www.kvinnherad.kommune.no/tenester/kultur-og-fritid/symjehallar-og-offentleg-bading/symjehallar",
+    destination:["Undarheim symjehall","Kvinnherad kommune","4617","Undarheim symjehall","Røsslandsvegen 5, 5460 Husnes","indoor",false],
+    url:"https://backoffice.anleggsregisteret.no/map-search",registryId:"44581",checkedAt:"2026-12-31T16:13:00.000Z",digest:"ea396912478dbdd46091e1ce3f564c26b1b2bfb751684b7e16742441d7793104",
+    inventory:[],pools:[{name:"Treningsbasseng",kind:"lap",add:true,measuredLength:25,proof:"Undarheim skule, Husnes symjebasseng · anleggsnummer 44581 · Lengde: 25 m"}],
+  },
+
 ];
