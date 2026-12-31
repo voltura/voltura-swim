@@ -1,0 +1,227 @@
+{
+  "id": "no-vannkanten-badeland",
+  "name": "Vannkanten badeland",
+  "municipality": "Bergen",
+  "municipalityCode": "4601",
+  "operator": "Vannkanten badeland",
+  "directory": "https://svom.no/svommehaller",
+  "sections": [
+    {
+      "id": "no-vannkanten-badeland",
+      "name": "Vannkanten badeland",
+      "website": "https://vestkantenopplevelser.no/badeland",
+      "environment": "indoor",
+      "address": "Loddefjordveien 2, 5171 Loddefjord",
+      "location": [
+        60.3627122,
+        5.2336644
+      ],
+      "hours": [
+        {
+          "source": {
+            "url": "https://vestkantenopplevelser.no/apningstider",
+            "checkedAt": "2026-12-30T08:45:27.410Z"
+          },
+          "validFrom": "2026-12-30",
+          "validTo": "2027-01-31",
+          "kind": "swim",
+          "label": "Badeland",
+          "week": [
+            [
+              {
+                "start": 960,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 1080
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 1080
+              }
+            ]
+          ],
+          "facilityOnly": true,
+          "notes": [
+            "Voksensvømming kl. 20–21 har 18-årsgrense. Sjekk med badelandet hvilke dager den tilbys."
+          ]
+        }
+      ],
+      "holidays": [],
+      "exceptions": [
+        {
+          "from": "2026-12-31",
+          "to": "2027-01-01",
+          "intervals": [],
+          "kind": "swim"
+        }
+      ],
+      "notices": [],
+      "pools": [
+        {
+          "name": "Terapibasseng",
+          "kind": "leisure",
+          "temperature": [
+            33,
+            33
+          ],
+          "temperatureSource": {
+            "url": "https://vestkantenopplevelser.no/badeland",
+            "checkedAt": "2026-12-12T09:52:42.614Z"
+          }
+        },
+        {
+          "name": "Barnebasseng",
+          "kind": "leisure"
+        }
+      ],
+      "amenities": {
+        "sauna": {
+          "available": true,
+          "source": {
+            "url": "https://vestkantenopplevelser.no/relax",
+            "checkedAt": "2026-12-30T04:55:39.478Z"
+          }
+        },
+        "hotTub": {
+          "available": true,
+          "source": {
+            "url": "https://vestkantenopplevelser.no/relax",
+            "checkedAt": "2026-12-30T04:55:39.478Z"
+          }
+        },
+        "gym": {
+          "available": null
+        },
+        "classes": {
+          "available": true,
+          "source": {
+            "url": "https://vestkantenopplevelser.no/svommekurs",
+            "checkedAt": "2026-12-12T13:41:24.069Z"
+          }
+        },
+        "babysim": {
+          "available": true,
+          "source": {
+            "url": "https://vestkantenopplevelser.no/svommekurs",
+            "checkedAt": "2026-12-12T13:41:24.069Z"
+          }
+        },
+        "relaxArea": {
+          "available": true,
+          "source": {
+            "url": "https://vestkantenopplevelser.no/priser",
+            "checkedAt": "2026-12-30T15:15:38.873Z"
+          }
+        },
+        "cafe": {
+          "available": true,
+          "source": {
+            "url": "https://www.visitbergen.com/ting-a-gjore/vestkanten-badeland-p823523",
+            "checkedAt": "2026-12-30T07:01:15.234Z"
+          }
+        }
+      },
+      "schedules": [],
+      "booking": [],
+      "sources": {
+        "hours": {
+          "url": "https://vestkantenopplevelser.no/apningstider",
+          "checkedAt": "2026-12-30T08:45:27.410Z"
+        },
+        "facts": {
+          "url": "https://vestkantenopplevelser.no/badeland",
+          "checkedAt": "2026-12-07T16:28:21.617Z"
+        },
+        "directory": {
+          "url": "https://svom.no/svommehall/vannkanten-badeland",
+          "checkedAt": "2026-12-07T16:28:21.617Z"
+        },
+        "poolMeasurements": {
+          "url": "https://vestkantenopplevelser.no/badeland",
+          "checkedAt": "2026-12-12T09:52:42.614Z"
+        },
+        "visit": {
+          "url": "https://vestkantenopplevelser.no/badeland",
+          "checkedAt": "2026-12-30T04:22:08.303Z"
+        }
+      },
+      "visit": {
+        "notes": [
+          "Badelandet har stupebrett og en klatrevegg der du lander i bassenget."
+        ],
+        "links": [
+          {
+            "title": "Se åpningstider og adgang",
+            "url": "https://vestkantenopplevelser.no/badeland"
+          }
+        ]
+      },
+      "photos": [
+        {
+          "url": "https://www.stoltz.no/wp-content/uploads/2025/03/Foto-Vannkanten2-320x240.jpg",
+          "source": "https://www.stoltz.no/referanseprosjekter/stoltz-riving-miljosanering-as/vannkanten/",
+          "publisher": "Vannkanten badeland",
+          "caption": "Simbassäng",
+          "cover": true
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Vannkanten-Waterworld.jpg",
+          "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Vannkanten-Waterworld.jpg/960px-Vannkanten-Waterworld.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Vannkanten-Waterworld.jpg",
+          "publisher": "Hanno Böck (Hannob)",
+          "caption": "Vattenrutschbanornas rör utanpå Vannkanten (2016-07-03)",
+          "license": {
+            "name": "CC0 1.0",
+            "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+          },
+          "cover": false
+        }
+      ],
+      "admission": [
+        {
+          "url": "https://vestkantenopplevelser.no/priser",
+          "checkedAt": "2026-12-30T15:15:38.873Z",
+          "title": "Priser",
+          "scope": "Mandag–torsdag / fredag–søndag og skolefrie dager",
+          "prices": [
+            "Voksen fra 15 år 215 / 255 kr",
+            "Barn 3–14 år og honnør fra 67 år 205 / 235 kr",
+            "Barn under 3 år 135 kr",
+            "Familie, 2 voksne og 2 barn i samme husstand 720 / 870 kr"
+          ],
+          "terms": []
+        }
+      ]
+    }
+  ]
+}

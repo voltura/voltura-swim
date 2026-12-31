@@ -1,0 +1,3603 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!doctype html>
+<html
+    lang="nb"
+    class="h-full"
+    x-data="{
+        menuOpen: false,
+        active: '',
+        navD1Hover: null,
+        langOpen: false,
+        _menuScrollY: 0,
+        _htmlScrollLock: ['overflow-hidden', 'overscroll-none'],
+        _bodyScrollLock: ['fixed', 'left-0', 'right-0', 'w-full', 'overflow-hidden', 'overscroll-none'],
+        lockMenuScroll() {
+            if (this.menuOpen) {
+                this._menuScrollY = window.scrollY;
+                document.documentElement.classList.add(...this._htmlScrollLock);
+                document.body.classList.add(...this._bodyScrollLock);
+                document.body.style.top = `-${this._menuScrollY}px`;
+            } else {
+                document.documentElement.classList.remove(...this._htmlScrollLock);
+                document.body.classList.remove(...this._bodyScrollLock);
+                document.body.style.top = '';
+                if (this._menuScrollY) {
+                    window.scrollTo(0, this._menuScrollY);
+                    this._menuScrollY = 0;
+                }
+            }
+        },
+        init() {
+            this.$watch('menuOpen', () => this.lockMenuScroll());
+        },
+    }"
+>
+    <head>
+        <meta charset="utf-8">
+        <!-- Google Tag Manager (loaded only after cookie consent) -->
+        <script>
+        window.loadGtm = function () {
+            if (window.gtmLoaded) return;
+            window.gtmLoaded = true;
+            (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','GTM-TKQX9NW');
+        };
+        try {
+            if (localStorage.getItem('cookie_consent') === 'granted') window.loadGtm();
+        } catch (e) {}
+        </script>
+        <!-- End Google Tag Manager -->
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+            <title>&Aring;pningstider | Vestkanten Opplevelser</title>
+<meta name="description" content="Finn &aring;pningstidene for Vestkanten Opplevelser. Se n&aring;r badeland, bowling, ishall, minigolf og v&aring;re andre opplevelser holder &aring;pent." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="&Aring;pningstider" />
+<meta property="og:description" content="Finn &aring;pningstidene for Vestkanten Opplevelser. Se n&aring;r badeland, bowling, ishall, minigolf og v&aring;re andre opplevelser holder &aring;pent." />
+<meta property="og:url" content="https://vestkantenopplevelser.no/apningstider" />
+<meta property="og:site_name" content="Vestkanten Opplevelser" />
+<meta property="og:locale" content="nb_NO" />
+<meta property="og:locale:alternate" content="en_GB" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="&Aring;pningstider" />
+<meta name="twitter:description" content="Finn &aring;pningstidene for Vestkanten Opplevelser. Se n&aring;r badeland, bowling, ishall, minigolf og v&aring;re andre opplevelser holder &aring;pent." />
+<meta property="og:image" content="https://vestkantenopplevelser.no/img/asset/c2VvL29nLWRlZmF1bHQucG5n/og-default.png?p=seo_pro_og&s=ce99ef90696f28ab1ab52b285f25b721" />
+<meta property="og:image:width" content="1146" />
+<meta property="og:image:height" content="600" />
+<meta property="og:image:alt" content="" />
+<meta name="twitter:image" content="https://vestkantenopplevelser.no/img/asset/c2VvL29nLWRlZmF1bHQucG5n/og-default.png?p=seo_pro_twitter&s=49680aab3f94f1a5e8c46e5cdaa3e8b5" />
+<meta name="twitter:image:alt" content="" />
+<link href="https://vestkantenopplevelser.no" rel="home" />
+<link href="https://vestkantenopplevelser.no/apningstider" rel="canonical" />
+<link rel="alternate" href="https://vestkantenopplevelser.no/apningstider" hreflang="nb" />
+<link rel="alternate" href="https://vestkantenopplevelser.no/apningstider" hreflang="x-default" />
+<link rel="alternate" href="https://vestkantenopplevelser.no/en/opening-hours" hreflang="en" />
+<link type="text/plain" rel="author" href="https://vestkantenopplevelser.no/humans.txt" />
+
+        <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+        <meta name="theme-color" content="#ffffff">
+        <link rel="preload" as="style" href="https://vestkantenopplevelser.no/build/assets/site-BGundqrC.css" /><link rel="modulepreload" as="script" href="https://vestkantenopplevelser.no/build/assets/site-BFOEb_w2.js" /><link rel="stylesheet" href="https://vestkantenopplevelser.no/build/assets/site-BGundqrC.css" /><script type="module" src="https://vestkantenopplevelser.no/build/assets/site-BFOEb_w2.js"></script>
+        <script defer src='https://kit.fontawesome.com/3efce223ab.js' crossorigin='anonymous'></script>
+    </head>
+    <body class="font-moderat min-h-full bg-[#FEF9F5] antialiased">
+        <nav class="relative z-50 mb-4 h-20 border-b border-gray-100 bg-white">
+<div class="site-container flex h-full items-center justify-between gap-4">
+  <a href="/" aria-label="Til forsiden" class="flex h-9 w-auto items-center no-underline">
+    <img src="https://vestkanten.hel1.your-objectstorage.com/vestkanten_assets/grafikk/vestkanten-opplevelser-blue-800.svg" alt="Vestkanten" class="h-9 w-auto" loading="eager">
+  </a>
+
+  <div class="flex flex-wrap items-center gap-1">
+    <div class="hidden lg:contents">
+
+
+
+            <div x-show="!menuOpen" class="hidden lg:block">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<a href="https://bestill.vestkantenopplevelser.no/" data-button class="group cursor-pointer transition-colors duration-150 flex items-center font-bold no-underline! justify-center gap-2 border-0 w-fit
+    p-1 pr-[16px]
+
+    rounded-full text-white bg-sky-blue-800 hover:bg-sky-blue-700 active:bg-sky-blue-900 h-13 border-[2px] border-transparent">
+    <div class="transition-colors duration-150 order-1 h-full aspect-square
+        flex items-center justify-center rounded-full text-white bg-sky-blue-800 group-hover:bg-sky-blue-700 group-active:bg-sky-blue-900
+        ">
+        <i class="fa-regular fa-ticket"></i>
+    </div>
+
+    <span class="order-2">Bestill nå</span>
+
+    <div class="transition-colors duration-150 order-3 rounded-full h-full aspect-square
+        hidden">
+        <i class="fa-regular fa-ticket"></i>
+    </div>
+</a>
+
+            </div>
+            <a x-show="menuOpen" x-cloak href="https://bestill.vestkantenopplevelser.no/" class="hidden lg:flex items-center gap-2 text-body-l font-bold text-sky-blue-800 px-4 py-3 leading-none no-underline transition-colors duration-150 hover:opacity-80">
+              <i class="fa-regular fa-ticket text-[24px]"></i>
+              Bestill nå
+            </a>
+
+
+
+
+
+            <a href="/apningstider" class="hidden lg:flex items-center gap-2 text-body-l font-bold text-sky-blue-800 px-4 py-3 leading-none no-underline transition-colors duration-150 hover:opacity-80">
+              <i class="fa-regular fa-alarm-clock text-[24px]"></i>
+              Åpningstider
+            </a>
+
+
+
+
+
+            <a href="/kontakt-oss" class="hidden lg:flex items-center gap-2 text-body-l font-bold text-sky-blue-800 px-4 py-3 leading-none no-underline transition-colors duration-150 hover:opacity-80">
+              <i class="fa-regular fa-circle-phone text-[24px]"></i>
+              Kontakt oss
+            </a>
+
+
+
+
+          <div class="relative" @click.outside="langOpen = false">
+            <button
+              type="button"
+              @click="langOpen = !langOpen"
+              :aria-expanded="langOpen"
+              class="hidden lg:flex items-center gap-2 text-body-l font-bold text-sky-blue-800 px-4 py-3 leading-none hover:opacity-80"
+            >
+              <i class="fa-light fa-globe text-[24px]"></i>
+              <span>English</span>
+            </button>
+
+
+            <div
+              x-show="langOpen"
+              x-cloak
+              x-transition:enter="transition ease-out duration-200"
+              x-transition:enter-start="opacity-0 -translate-y-2"
+              x-transition:enter-end="opacity-100 translate-y-0"
+              x-transition:leave="transition ease-in duration-150"
+              x-transition:leave-start="opacity-100 translate-y-0"
+              x-transition:leave-end="opacity-0 -translate-y-2"
+              @keydown.escape.window="langOpen = false"
+              class="absolute right-0 top-full z-[60] mt-2 w-64 rounded-[20px] bg-white p-2 shadow-xl ring-1 ring-black/5"
+              role="menu"
+            >
+
+
+
+
+
+
+
+  <a
+    href="/"
+    hreflang="nb"
+    lang="nb"
+    @click="langOpen = false"
+    role="menuitem"
+    class="flex items-center gap-3 rounded-[14px] px-3 py-2.5 no-underline transition-colors duration-150 bg-sky-blue-100 text-sky-blue-900 font-bold pointer-events-none"
+    aria-current="true"
+  >
+    <span class="text-xl leading-none" aria-hidden="true">🇳🇴</span>
+    <span class="flex-1 text-sm font-medium">Norsk</span>
+    <i class="fa-solid fa-check text-sky-blue-600 text-[13px]"></i>
+  </a>
+
+
+
+
+
+
+
+  <a
+    href="/en"
+    hreflang="en"
+    lang="en"
+    @click="langOpen = false"
+    role="menuitem"
+    class="flex items-center gap-3 rounded-[14px] px-3 py-2.5 no-underline transition-colors duration-150 text-sky-blue-800 hover:bg-gray-100"
+
+  >
+    <span class="text-xl leading-none" aria-hidden="true">🇬🇧</span>
+    <span class="flex-1 text-sm font-medium">English</span>
+
+  </a>
+
+
+            </div>
+          </div>
+
+
+    </div>
+
+    <button @click="menuOpen = !menuOpen" class="flex items-center gap-2 text-body-l font-bold text-sky-blue-800 px-4 py-3 leading-none">
+      <template x-if="!menuOpen">
+        <svg class="w-7 aspect-square" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </template>
+      <template x-if="menuOpen">
+        <svg class="h-7 aspect-square" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </template>
+      Meny
+    </button>
+  </div>
+</div>
+</nav>
+
+<div
+  x-show="menuOpen"
+  x-cloak
+  class="fixed inset-0 z-40 flex flex-col overflow-hidden bg-white pt-20 max-lg:h-dvh max-lg:max-h-dvh lg:overflow-y-auto"
+>
+  <div class="flex-1 overflow-y-auto overscroll-contain lg:flex-none lg:overflow-visible">
+  <div class="site-container px-6 py-4 lg:py-12">
+    <div class="flex flex-col gap-6 lg:flex-row lg:gap-12">
+
+
+      <aside class="hidden lg:flex flex-col w-[350px] shrink-0">
+        <div class="flex flex-col gap-2">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<button
+  type="button"
+  @click="active = 'a07a9d02-cbb6-4229-b91d-b1804baf998d'"
+  class="group flex w-full items-center gap-2 text-left motion-reduce:transition-none transition-[color,background-color] duration-500 ease-out text-h3 font-bold py-4 px-5 rounded-[20px]"
+  :class="active === 'a07a9d02-cbb6-4229-b91d-b1804baf998d' ? 'bg-rosa-200 text-purple-900' : 'bg-transparent text-sky-blue-800 hover:bg-rosa-100 hover:text-purple-900'"
+>
+  <i
+    class="fa-solid fa-location-arrow-up inline-block shrink-0 rotate-90 motion-reduce:transition-none motion-reduce:!translate-x-0 transition-transform duration-500 ease-out group-hover:translate-x-0 text-[22px]"
+    :class="active === 'a07a9d02-cbb6-4229-b91d-b1804baf998d' ? '!translate-x-0' : '-translate-x-[12px]'"
+  ></i>
+
+  <span class="min-w-0">Bursdagspakker</span>
+</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<button
+  type="button"
+  @click="active = 'e15da4da-f387-49a2-b144-cfae81c5da3b'"
+  class="group flex w-full items-center gap-2 text-left motion-reduce:transition-none transition-[color,background-color] duration-500 ease-out text-h3 font-bold py-4 px-5 rounded-[20px]"
+  :class="active === 'e15da4da-f387-49a2-b144-cfae81c5da3b' ? 'bg-sky-blue-200 text-sky-blue-900 hover:bg-sky-blue-300' : 'bg-transparent text-sky-blue-800 hover:bg-sky-blue-100 hover:text-sky-blue-900'"
+>
+  <i
+    class="fa-solid fa-location-arrow-up inline-block shrink-0 rotate-90 motion-reduce:transition-none motion-reduce:!translate-x-0 transition-transform duration-500 ease-out group-hover:translate-x-0 text-[22px]"
+    :class="active === 'e15da4da-f387-49a2-b144-cfae81c5da3b' ? '!translate-x-0' : '-translate-x-[12px]'"
+  ></i>
+
+  <span class="min-w-0">Gruppeopplevelser</span>
+</button>
+
+
+
+
+
+
+
+        </div>
+
+        <div class="mt-2 pt-2 border-t border-gray-200 flex flex-col">
+
+
+
+
+
+
+              <a href="/priser" class="flex items-center gap-2 text-body-xl font-bold text-sky-blue-800 no-underline px-5 py-4">
+
+                  <span class="flex h-6 w-6 shrink-0 items-center justify-center">
+                    <i class="fa-regular fa-money-bill text-[20px]"></i>
+                  </span>
+
+                <span>Priser</span>
+              </a>
+
+
+
+              <a href="/kontakt-oss" class="flex items-center gap-2 text-body-xl font-bold text-sky-blue-800 no-underline px-5 py-4">
+
+                  <span class="flex h-6 w-6 shrink-0 items-center justify-center">
+                    <i class="fa-regular fa-circle-phone text-[20px]"></i>
+                  </span>
+
+                <span>Kontakt oss</span>
+              </a>
+
+
+        </div>
+      </aside>
+
+
+      <div class="flex flex-col gap-3 lg:hidden">
+
+
+
+
+
+
+
+
+
+
+
+
+
+      <div
+        class="rounded-[16px] transition-colors duration-300"
+        :class="active === 'a07a9d02-cbb6-4229-b91d-b1804baf998d' ? 'bg-rosa-100' : ''"
+      >
+        <button
+          type="button"
+          @click="active = active === 'a07a9d02-cbb6-4229-b91d-b1804baf998d' ? null : 'a07a9d02-cbb6-4229-b91d-b1804baf998d'"
+          class="flex w-full items-center justify-between rounded-[16px] px-4 py-3 text-left transition-[background-color,color] duration-300 ease-out"
+          :class="active === 'a07a9d02-cbb6-4229-b91d-b1804baf998d' ? 'bg-rosa-200 text-purple-900' : 'text-sky-blue-800 hover:bg-gray-50'"
+        >
+          <span class="text-h3-sm font-bold">Bursdagspakker</span>
+          <i class="fa-solid fa-chevron-down shrink-0 text-[16px] transition-transform duration-300 ease-out"
+            :class="active === 'a07a9d02-cbb6-4229-b91d-b1804baf998d' ? '-rotate-180' : ''"></i>
+        </button>
+
+
+        <div
+          class="grid transition-[grid-template-rows] duration-300 ease-out"
+          :class="active === 'a07a9d02-cbb6-4229-b91d-b1804baf998d' ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
+        >
+          <div class="overflow-hidden">
+            <div class="pt-2">
+
+
+
+
+                <a href="/bursdagspakker/alle-bursdagspakker" class="flex items-center gap-2 px-4 py-3 no-underline text-purple-900">
+                  <i class="fa-regular fa-cake-candles shrink-0 text-[18px]"></i>
+                  <span class="text-body-m font-bold">Alle bursdagspakker</span>
+                </a>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      <div
+        class="rounded-[16px] transition-colors duration-300"
+        :class="active === 'e15da4da-f387-49a2-b144-cfae81c5da3b' ? 'bg-sky-blue-100' : ''"
+      >
+        <button
+          type="button"
+          @click="active = active === 'e15da4da-f387-49a2-b144-cfae81c5da3b' ? null : 'e15da4da-f387-49a2-b144-cfae81c5da3b'"
+          class="flex w-full items-center justify-between rounded-[16px] px-4 py-3 text-left transition-[background-color,color] duration-300 ease-out"
+          :class="active === 'e15da4da-f387-49a2-b144-cfae81c5da3b' ? 'bg-sky-blue-300 text-sky-blue-900' : 'text-sky-blue-800 hover:bg-gray-50'"
+        >
+          <span class="text-h3-sm font-bold">Gruppeopplevelser</span>
+          <i class="fa-solid fa-chevron-down shrink-0 text-[16px] transition-transform duration-300 ease-out"
+            :class="active === 'e15da4da-f387-49a2-b144-cfae81c5da3b' ? '-rotate-180' : ''"></i>
+        </button>
+
+
+        <div
+          class="grid transition-[grid-template-rows] duration-300 ease-out"
+          :class="active === 'e15da4da-f387-49a2-b144-cfae81c5da3b' ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
+        >
+          <div class="overflow-hidden">
+            <div class="pt-2">
+
+
+
+
+                <a href="/gruppeopplevelser/bowling-pakker" class="flex items-center gap-2 px-4 py-3 no-underline text-sky-blue-900">
+                  <i class="fa-regular fa-bowling-ball-pin shrink-0 text-[18px]"></i>
+                  <span class="text-body-m font-bold">Firmabowling</span>
+                </a>
+
+
+
+
+                <a href="/gruppeopplevelser/minigolfpakker" class="flex items-center gap-2 px-4 py-3 no-underline text-sky-blue-900">
+                  <i class="fa-regular fa-golf-flag-hole shrink-0 text-[18px]"></i>
+                  <span class="text-body-m font-bold">Firmagolf</span>
+                </a>
+
+
+
+
+                <a href="/gruppeopplevelser/julebord" class="flex items-center gap-2 px-4 py-3 no-underline text-sky-blue-900">
+                  <i class="fa-regular fa-tree-christmas shrink-0 text-[18px]"></i>
+                  <span class="text-body-m font-bold">Julebord</span>
+                </a>
+
+
+
+
+                <a href="/gruppeopplevelser/konferansefasiliteter" class="flex items-center gap-2 px-4 py-3 no-underline text-sky-blue-900">
+                  <i class="fa-regular fa-screen-users shrink-0 text-[18px]"></i>
+                  <span class="text-body-m font-bold">Møte- og konferanserom</span>
+                </a>
+
+
+
+
+                <a href="/gruppeopplevelser/leie-badeland" class="flex items-center gap-2 px-4 py-3 no-underline text-sky-blue-900">
+                  <i class="fa-regular fa-water-ladder shrink-0 text-[18px]"></i>
+                  <span class="text-body-m font-bold">Leie badeland</span>
+                </a>
+
+
+
+
+                <a href="/gruppeopplevelser/jule-og-nyttarsbord" class="flex items-center gap-2 px-4 py-3 no-underline text-sky-blue-900">
+                  <i class="fa-light fa-face-smile-beam shrink-0 text-[18px]"></i>
+                  <span class="text-body-m font-bold">Sosialt med venner</span>
+                </a>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+
+
+
+
+
+
+  <div class="mt-2 flex flex-col gap-1 border-t border-gray-200 pt-4">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<a href="https://bestill.vestkantenopplevelser.no/" data-button class="group cursor-pointer transition-colors duration-150 flex items-center font-bold no-underline! justify-center gap-2 border-0 w-full
+    p-1 pr-[16px]
+
+    rounded-full text-white bg-sky-blue-800 hover:bg-sky-blue-700 active:bg-sky-blue-900 h-13 border-[2px] border-transparent">
+    <div class="transition-colors duration-150 order-1 h-full aspect-square
+        flex items-center justify-center rounded-full text-white bg-sky-blue-800 group-hover:bg-sky-blue-700 group-active:bg-sky-blue-900
+        ">
+        <i class="fa-regular fa-ticket"></i>
+    </div>
+
+    <span class="order-2">Bestill nå</span>
+
+    <div class="transition-colors duration-150 order-3 rounded-full h-full aspect-square
+        hidden">
+        <i class="fa-regular fa-ticket"></i>
+    </div>
+</a>
+
+
+
+
+
+
+          <a
+            href="/apningstider"
+            class="flex w-full items-center gap-3 rounded-[16px] px-4 py-3 text-sky-blue-800 no-underline transition-colors duration-150 hover:bg-gray-50"
+          >
+            <i class="fa-regular fa-alarm-clock w-5 shrink-0 text-center text-[20px]"></i>
+            <span class="text-body-m font-bold">Åpningstider</span>
+          </a>
+
+
+
+
+
+          <a
+            href="/kontakt-oss"
+            class="flex w-full items-center gap-3 rounded-[16px] px-4 py-3 text-sky-blue-800 no-underline transition-colors duration-150 hover:bg-gray-50"
+          >
+            <i class="fa-regular fa-circle-phone w-5 shrink-0 text-center text-[20px]"></i>
+            <span class="text-body-m font-bold">Kontakt oss</span>
+          </a>
+
+
+
+
+        <button
+          type="button"
+          @click="langOpen = !langOpen"
+          class="flex w-full items-center gap-3 rounded-[16px] px-4 py-3 text-left text-sky-blue-800 transition-colors duration-150 hover:bg-gray-50"
+        >
+          <i class="fa-light fa-globe w-5 shrink-0 text-center text-[20px]"></i>
+          <span class="text-body-m font-bold">English</span>
+        </button>
+
+
+  </div>
+</div>
+
+
+
+      <div class="flex min-w-0 flex-1 flex-col gap-4">
+
+
+
+
+
+
+            <div
+              class="hidden lg:grid grid-cols-2 gap-3"
+              x-show="active === 'a07a9d02-cbb6-4229-b91d-b1804baf998d'"
+              x-cloak
+            >
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a href="/bursdagspakker/alle-bursdagspakker" class="group relative cursor-pointer overflow-hidden flex flex-row items-center gap-3 rounded-[20px] px-4 py-3 h-16 lg:h-40 lg:max-h-40 lg:flex-col lg:items-stretch lg:gap-0 lg:px-5 lg:py-4 no-underline transition-colors duration-300 ease-out motion-reduce:transition-none bg-rosa-100 text-purple-900">
+
+
+      <div class="flex shrink-0 items-center lg:flex-1">
+        <i class="fa-regular fa-cake-candles text-[28px] leading-none lg:text-[60px]"></i>
+      </div>
+
+    <div class="flex min-w-0 flex-col gap-0.5 lg:gap-1">
+      <span class="font-bold text-body-m lg:text-body-xl">Alle bursdagspakker</span>
+    </div>
+
+
+
+  </a>
+
+
+
+
+
+            </div>
+
+
+
+
+
+
+
+            <div
+              class="hidden lg:grid grid-cols-2 gap-3"
+              x-show="active === 'e15da4da-f387-49a2-b144-cfae81c5da3b'"
+              x-cloak
+            >
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a href="/gruppeopplevelser/bowling-pakker" class="group relative cursor-pointer overflow-hidden flex flex-row items-center gap-3 rounded-[20px] px-4 py-3 h-16 lg:h-40 lg:max-h-40 lg:flex-col lg:items-stretch lg:gap-0 lg:px-5 lg:py-4 no-underline transition-colors duration-300 ease-out motion-reduce:transition-none bg-mint-800 text-mint-300">
+
+
+      <div class="flex shrink-0 items-center lg:flex-1">
+        <i class="fa-regular fa-bowling-ball-pin text-[28px] leading-none lg:text-[60px]"></i>
+      </div>
+
+    <div class="flex min-w-0 flex-col gap-0.5 lg:gap-1">
+      <span class="font-bold text-body-m lg:text-body-xl">Firmabowling</span>
+    </div>
+
+
+
+  </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a href="/gruppeopplevelser/minigolfpakker" class="group relative cursor-pointer overflow-hidden flex flex-row items-center gap-3 rounded-[20px] px-4 py-3 h-16 lg:h-40 lg:max-h-40 lg:flex-col lg:items-stretch lg:gap-0 lg:px-5 lg:py-4 no-underline transition-colors duration-300 ease-out motion-reduce:transition-none bg-mint-200 text-mint-800">
+
+
+      <div class="flex shrink-0 items-center lg:flex-1">
+        <i class="fa-regular fa-golf-flag-hole text-[28px] leading-none lg:text-[60px]"></i>
+      </div>
+
+    <div class="flex min-w-0 flex-col gap-0.5 lg:gap-1">
+      <span class="font-bold text-body-m lg:text-body-xl">Firmagolf</span>
+    </div>
+
+
+
+  </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a href="/gruppeopplevelser/julebord" class="group relative cursor-pointer overflow-hidden flex flex-row items-center gap-3 rounded-[20px] px-4 py-3 h-16 lg:h-40 lg:max-h-40 lg:flex-col lg:items-stretch lg:gap-0 lg:px-5 lg:py-4 no-underline transition-colors duration-300 ease-out motion-reduce:transition-none bg-rosa-100 text-rosa-700">
+
+
+      <div class="flex shrink-0 items-center lg:flex-1">
+        <i class="fa-regular fa-tree-christmas text-[28px] leading-none lg:text-[60px]"></i>
+      </div>
+
+    <div class="flex min-w-0 flex-col gap-0.5 lg:gap-1">
+      <span class="font-bold text-body-m lg:text-body-xl">Julebord</span>
+    </div>
+
+
+
+  </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a href="/gruppeopplevelser/konferansefasiliteter" class="group relative cursor-pointer overflow-hidden flex flex-row items-center gap-3 rounded-[20px] px-4 py-3 h-16 lg:h-40 lg:max-h-40 lg:flex-col lg:items-stretch lg:gap-0 lg:px-5 lg:py-4 no-underline transition-colors duration-300 ease-out motion-reduce:transition-none bg-purple-900 text-rosa-200">
+
+
+      <div class="flex shrink-0 items-center lg:flex-1">
+        <i class="fa-regular fa-screen-users text-[28px] leading-none lg:text-[60px]"></i>
+      </div>
+
+    <div class="flex min-w-0 flex-col gap-0.5 lg:gap-1">
+      <span class="font-bold text-body-m lg:text-body-xl">Møte- og konferanserom</span>
+    </div>
+
+
+
+  </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a href="/gruppeopplevelser/leie-badeland" class="group relative cursor-pointer overflow-hidden flex flex-row items-center gap-3 rounded-[20px] px-4 py-3 h-16 lg:h-40 lg:max-h-40 lg:flex-col lg:items-stretch lg:gap-0 lg:px-5 lg:py-4 no-underline transition-colors duration-300 ease-out motion-reduce:transition-none bg-sky-blue-800 text-sky-blue-300">
+
+
+      <div class="flex shrink-0 items-center lg:flex-1">
+        <i class="fa-regular fa-water-ladder text-[28px] leading-none lg:text-[60px]"></i>
+      </div>
+
+    <div class="flex min-w-0 flex-col gap-0.5 lg:gap-1">
+      <span class="font-bold text-body-m lg:text-body-xl">Leie badeland</span>
+    </div>
+
+
+
+  </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a href="/gruppeopplevelser/jule-og-nyttarsbord" class="group relative cursor-pointer overflow-hidden flex flex-row items-center gap-3 rounded-[20px] px-4 py-3 h-16 lg:h-40 lg:max-h-40 lg:flex-col lg:items-stretch lg:gap-0 lg:px-5 lg:py-4 no-underline transition-colors duration-300 ease-out motion-reduce:transition-none bg-rosa-100 text-rosa-700">
+
+
+      <div class="flex shrink-0 items-center lg:flex-1">
+        <i class="fa-light fa-face-smile-beam text-[28px] leading-none lg:text-[60px]"></i>
+      </div>
+
+    <div class="flex min-w-0 flex-col gap-0.5 lg:gap-1">
+      <span class="font-bold text-body-m lg:text-body-xl">Sosialt med venner</span>
+    </div>
+
+
+
+  </a>
+
+
+
+
+
+            </div>
+
+
+
+
+
+
+      </div>
+
+    </div>
+  </div>
+  </div>
+</div>
+
+<div
+  x-show="langOpen"
+  x-cloak
+  @keydown.escape.window="langOpen = false"
+  class="fixed inset-0 z-[60] flex items-end justify-center lg:hidden"
+  role="dialog"
+  aria-modal="true"
+>
+  <div class="absolute inset-0 bg-black/40" @click="langOpen = false" aria-hidden="true"></div>
+  <div
+    class="relative z-10 w-full rounded-t-[28px] bg-white p-6 shadow-2xl"
+    x-transition:enter="transition ease-out duration-300"
+    x-transition:enter-start="translate-y-full"
+    x-transition:enter-end="translate-y-0"
+    x-transition:leave="transition ease-in duration-200"
+    x-transition:leave-start="translate-y-0"
+    x-transition:leave-end="translate-y-full"
+  >
+    <div class="mb-4 flex items-center justify-between">
+      <h2 class="text-h3 font-bold text-sky-blue-900">Velg språk</h2>
+      <button
+        @click="langOpen = false"
+        class="flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:bg-gray-100"
+        aria-label="Lukk"
+      >
+        <svg class="h-5 w-5 text-sky-blue-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div class="flex flex-col gap-1">
+
+
+
+
+
+
+
+  <a
+    href="/"
+    hreflang="nb"
+    lang="nb"
+    @click="langOpen = false"
+    role="menuitem"
+    class="flex items-center gap-3 rounded-[14px] px-3 py-2.5 no-underline transition-colors duration-150 bg-sky-blue-100 text-sky-blue-900 font-bold pointer-events-none"
+    aria-current="true"
+  >
+    <span class="text-xl leading-none" aria-hidden="true">🇳🇴</span>
+    <span class="flex-1 text-sm font-medium">Norsk</span>
+    <i class="fa-solid fa-check text-sky-blue-600 text-[13px]"></i>
+  </a>
+
+
+
+
+
+
+
+  <a
+    href="/en"
+    hreflang="en"
+    lang="en"
+    @click="langOpen = false"
+    role="menuitem"
+    class="flex items-center gap-3 rounded-[14px] px-3 py-2.5 no-underline transition-colors duration-150 text-sky-blue-800 hover:bg-gray-100"
+
+  >
+    <span class="text-xl leading-none" aria-hidden="true">🇬🇧</span>
+    <span class="flex-1 text-sm font-medium">English</span>
+
+  </a>
+
+
+    </div>
+  </div>
+</div>
+
+
+        <main>
+
+
+
+
+<section class="flex w-full flex-col py-20 px-4 lg:px-6">
+  <script type="application/json" id="opening-hours-filter-config">
+    {
+      "experiences": [
+
+
+
+
+          {"id":"37025aeb-a28d-46ef-9bdd-70ade2f2c02f","slug":"badeland","title":"Badeland","colorSlug":"blue_dark"}
+
+
+
+          ,
+          {"id":"1a9a7007-befd-4586-9209-26d6e7bd9717","slug":"karaoke","title":"Karaoke","colorSlug":"pink_dark"}
+
+
+
+          ,
+          {"id":"869cf768-68a8-4122-96f6-19b70dd83e96","slug":"skoytebane","title":"Sk\u00f8ytebane","colorSlug":"blue_light"}
+
+
+
+          ,
+          {"id":"f73eecab-83d3-4401-986f-63d2031684f6","slug":"bowling","title":"Bowling","colorSlug":"green_dark"}
+
+
+
+          ,
+          {"id":"370c27d0-9c8b-4576-adbe-ef206bd54f6e","slug":"mat-drikke","title":"Mat & drikke","colorSlug":"yellow"}
+
+
+
+          ,
+          {"id":"3a40e831-c2e2-47af-8548-82664e72a7f1","slug":"minigolf","title":"Minigolf","colorSlug":"green"}
+
+
+
+          ,
+          {"id":"94dbef13-c777-4e68-bcef-8a3bf3298bb2","slug":"relax","title":"Relax","colorSlug":"purple"}
+
+
+
+          ,
+          {"id":"d552852f-a21d-4e64-90f8-260caab8aa72","slug":"shopping","title":"Shopping","colorSlug":"pink_light"}
+
+      ],
+      "site": "nb",
+      "initialDate": "",
+      "initialExperiences": ""
+    }
+  </script>
+
+  <div x-data="openingHoursFilters" class="flex w-full flex-col gap-10 lg:gap-12">
+    <div class="site-container flex flex-col gap-10 lg:gap-12">
+
+
+
+      <div class="flex flex-col gap-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="text-body-l font-bold text-sky-blue-800">Søk etter:</span>
+
+          <div class="relative">
+            <div class="inline-flex h-11 items-center rounded-full border-2 border-sky-blue-800 bg-white">
+              <button
+                type="button"
+                class="inline-flex h-full cursor-pointer items-center gap-2 rounded-full px-4 text-body-m font-bold text-sky-blue-800 transition-colors hover:bg-sky-blue-50"
+                @click="toggleDatePicker()"
+                :aria-expanded="dateMenuOpen"
+                aria-haspopup="dialog"
+              >
+                <i
+                  x-show="!hasCustomDate"
+                  class="fa-regular fa-calendar-plus text-[18px] leading-none"
+                  aria-hidden="true"
+                ></i>
+                <i
+                  x-show="hasCustomDate"
+                  x-cloak
+                  class="fa-regular fa-calendar text-[18px] leading-none"
+                  aria-hidden="true"
+                ></i>
+                <span x-text="dateLabel"></span>
+              </button>
+              <button
+                type="button"
+                x-show="hasCustomDate"
+                class="inline-flex h-full items-center justify-center rounded-full px-3 text-sky-blue-800 transition-colors hover:bg-sky-blue-50"
+                @click.stop="clearDate()"
+                aria-label="Fjern datofilter"
+              >
+                <i class="fa-solid fa-xmark text-[14px]" aria-hidden="true"></i>
+              </button>
+            </div>
+
+
+            <div
+              x-show="dateMenuOpen"
+              x-cloak
+              @click.outside="dateMenuOpen = false"
+              @keydown.escape.window="dateMenuOpen = false"
+              class="fixed inset-x-4 top-1/2 z-50 mx-auto w-full max-w-[320px] -translate-y-1/2 overflow-hidden rounded-[16px] bg-white p-4 shadow-lg ring-1 ring-black/10 lg:absolute lg:inset-x-auto lg:left-0 lg:top-full lg:mt-2 lg:w-[min(100vw-2rem,320px)] lg:max-w-none lg:translate-y-0"
+              role="dialog"
+              aria-label="Velg dato"
+            >
+              <div class="mb-4 flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  class="flex size-9 shrink-0 items-center justify-center rounded-full text-sky-blue-800 transition-colors hover:bg-sky-blue-50"
+                  @click="previousMonth()"
+                  aria-label="Forrige måned"
+                >
+                  <i class="fa-solid fa-chevron-left text-[14px]" aria-hidden="true"></i>
+                </button>
+                <p class="text-body-m font-bold text-sky-blue-900" x-text="monthLabel"></p>
+                <button
+                  type="button"
+                  class="flex size-9 shrink-0 items-center justify-center rounded-full text-sky-blue-800 transition-colors hover:bg-sky-blue-50"
+                  @click="nextMonth()"
+                  aria-label="Neste måned"
+                >
+                  <i class="fa-solid fa-chevron-right text-[14px]" aria-hidden="true"></i>
+                </button>
+              </div>
+
+              <div class="mb-2 grid grid-cols-7 gap-1">
+                <template x-for="label in weekdayLabels" :key="label">
+                  <span class="py-1 text-center text-body-s font-bold uppercase tracking-wide text-neutral-500" x-text="label"></span>
+                </template>
+              </div>
+
+              <div class="grid grid-cols-7 gap-1">
+                <template x-for="day in calendarDays" :key="day.iso">
+                  <button
+                    type="button"
+                    class="flex size-9 items-center justify-center rounded-full text-body-m font-bold transition-colors"
+                    :class="{
+                      'bg-sky-blue-800 text-white': day.isSelected,
+                      'text-sky-blue-900 ring-2 ring-inset ring-sky-blue-800': day.isToday && !day.isSelected,
+                      'text-sky-blue-900 hover:bg-sky-blue-50': day.isCurrentMonth && !day.isSelected && !day.isToday,
+                      'text-neutral-400 hover:bg-neutral-50': !day.isCurrentMonth && !day.isSelected,
+                    }"
+                    @click="selectDate(day.iso)"
+                    x-text="day.label"
+                  ></button>
+                </template>
+              </div>
+
+              <div class="mt-4 border-t border-neutral-100 pt-3">
+                <button
+                  type="button"
+                  class="w-full rounded-full bg-sky-blue-100 px-4 py-2.5 text-body-m font-bold text-sky-blue-800 transition-colors hover:bg-sky-blue-200"
+                  @click="selectToday()"
+                >
+                  I dag
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative">
+  <button
+    type="button"
+    class="inline-flex h-11 items-center gap-2 rounded-full border-2 border-sky-blue-800 bg-white px-4 text-body-m font-bold text-sky-blue-800 transition-colors duration-150 hover:bg-sky-blue-50"
+    @click="dateMenuOpen = false; experienceMenuOpen = !experienceMenuOpen"
+    :aria-expanded="experienceMenuOpen"
+    aria-haspopup="listbox"
+  >
+    <span>Velg aktivitet</span>
+    <i class="fa-solid fa-plus text-[16px] leading-none" aria-hidden="true"></i>
+  </button>
+
+  <div
+    x-show="experienceMenuOpen"
+    x-cloak
+    @click.outside="experienceMenuOpen = false"
+    @keydown.escape.window="experienceMenuOpen = false"
+    class="absolute left-0 top-full z-30 mt-2 min-w-[240px] overflow-hidden rounded-[16px] bg-white py-2 shadow-lg ring-1 ring-black/10"
+    role="listbox"
+  >
+    <template x-if="availableExperiences.length === 0">
+      <p class="px-4 py-3 text-body-m text-neutral-500">Alle aktiviteter er valgt</p>
+    </template>
+    <template x-for="exp in availableExperiences" :key="exp.id">
+      <button
+        type="button"
+        class="flex w-full px-4 py-3 text-left text-body-m font-bold text-sky-blue-900 transition-colors hover:bg-sky-blue-50"
+        @click="addExperience(exp.slug)"
+        x-text="exp.title"
+      ></button>
+    </template>
+  </div>
+</div>
+
+        </div>
+
+        <div
+  x-show="hasExperienceFilters"
+  x-cloak
+  class="flex flex-wrap items-center gap-3"
+>
+  <template x-for="exp in activeExperienceFilters" :key="exp.slug">
+    <div
+      class="inline-flex h-11 items-center gap-2 rounded-full px-4 text-body-m font-bold"
+      :class="experienceFilterClass(exp.colorSlug)"
+    >
+      <span x-text="exp.title"></span>
+      <button
+        type="button"
+        class="inline-flex size-6 items-center justify-center rounded-full transition-opacity hover:opacity-70"
+        @click="removeExperience(exp.slug)"
+        :aria-label="'Fjern ' + exp.title"
+      >
+        <i class="fa-solid fa-xmark text-[14px]" aria-hidden="true"></i>
+      </button>
+    </div>
+  </template>
+
+  <button
+    type="button"
+    class="inline-flex h-11 items-center gap-2 rounded-full border-2 border-sky-blue-800 bg-white px-4 text-body-m font-bold text-sky-blue-800 transition-colors hover:bg-sky-blue-50"
+    @click="clearAllExperiences()"
+  >
+    <span>Fjern alle</span>
+    <i class="fa-solid fa-xmark text-[14px]" aria-hidden="true"></i>
+  </button>
+</div>
+
+      </div>
+    </div>
+
+    <div
+      class="site-container-sm !p-0 flex flex-col gap-3"
+      x-show="!dateViewActive"
+      x-cloak
+      :class="{ 'opacity-60 pointer-events-none': loading }"
+    >
+
+        <div
+          data-opening-hours-card="37025aeb-a28d-46ef-9bdd-70ade2f2c02f"
+          data-experience-slug="badeland"
+          x-show="experienceVisible($el.dataset.experienceSlug)"
+        >
+
+
+
+
+
+
+
+
+
+
+  <div
+    class="flex flex-col overflow-hidden rounded-[20px] border-2 border-sky-blue-500 bg-white p-8"
+    x-data="{ open: false }"
+    data-opening-hours-card-inner
+  >
+    <button
+      type="button"
+      class="flex w-full items-center gap-4 text-left"
+      @click="open = !open"
+      :aria-expanded="open"
+    >
+
+        <span
+          class="flex size-22 shrink-0 items-center justify-center rounded-[16px] bg-sky-blue-800 text-white"
+          aria-hidden="true"
+        >
+          <svg width="61" height="61" viewBox="0 0 61 61" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_983_4771)">
+<path d="M22.4065 15.9188V55.21" stroke="#5A6FB7" stroke-width="2.84297" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34.8415 34.4163L14.9104 27.1631C11.466 25.9299 9.67395 22.1454 10.901 18.701C12.1342 15.2566 15.9188 13.4646 19.3631 14.6917L39.2943 21.9449C42.7387 23.172 44.5307 26.9626 43.3036 30.407C42.0704 33.8514 38.2859 35.6434 34.8415 34.4163Z" fill="#5A6FB7"/>
+<path d="M34.3677 20.3472L14.4426 13.094C10.9982 11.8609 9.20618 8.07631 10.4333 4.63195C11.6604 1.18758 15.451 -0.610537 18.8954 0.622631L38.8265 7.87585C42.2709 9.10901 44.0629 12.8936 42.8358 16.3379C41.6087 19.7823 37.8181 21.5743 34.3737 20.3472" fill="#5A6FB7"/>
+<path d="M43.7471 51.4984L14.7099 41.0924C11.2656 39.8592 9.47351 36.0747 10.7006 32.6303C11.9338 29.186 15.7183 27.3939 19.1627 28.621L48.1998 39.027C51.6442 40.2602 53.4363 44.0447 52.2031 47.4891C50.9699 50.9335 47.1854 52.7255 43.741 51.4923" fill="#5A6FB7"/>
+<path d="M51.9842 47.3919C50.8847 50.4778 47.4889 52.0816 44.4029 50.982C41.317 49.8825 39.7133 46.4868 40.8128 43.4008C41.9184 40.3148 45.3081 38.7111 48.394 39.8106C51.48 40.9162 53.0837 44.3059 51.9842 47.3919Z" fill="#5A6FB7"/>
+<path d="M16.593 15.9188V57.3666" stroke="#B4E7F9" stroke-width="2.97054" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M31.2392 37.3018L11.3081 30.0486C7.8637 28.8154 6.07166 25.0309 7.29875 21.5865C8.52584 18.1421 12.3165 16.3501 15.7608 17.5772L35.692 24.8304C39.1364 26.0636 40.9284 29.8481 39.7013 33.2925C38.4681 36.7369 34.6836 38.5289 31.2392 37.3018Z" fill="#B4E7F9"/>
+<path d="M30.7714 23.2266L10.8403 15.9734C7.39593 14.7403 5.60388 10.9496 6.83098 7.51134C8.06415 4.06697 11.8548 2.26886 15.2991 3.50203L35.2303 10.7552C38.6747 11.9823 40.4667 15.773 39.2396 19.2173C38.0064 22.6617 34.2219 24.4537 30.7775 23.2266" fill="#B4E7F9"/>
+<path d="M40.1448 54.3778L11.1076 43.9779C7.66326 42.7447 5.87122 38.9602 7.09831 35.5158C8.33148 32.0715 12.116 30.2794 15.5604 31.5065L44.5976 41.9125C48.0419 43.1457 49.834 46.9302 48.6069 50.3746C47.3737 53.819 43.5892 55.611 40.1448 54.3839" fill="#B4E7F9"/>
+<path d="M48.3819 50.2713C47.2824 53.3573 43.8866 54.961 40.8006 53.8615C37.7147 52.7559 36.111 49.3662 37.2105 46.2803C38.3161 43.1943 41.7058 41.5906 44.7917 42.6901C47.8777 43.7957 49.4814 47.1854 48.3819 50.2713Z" stroke="#1F1D8C" stroke-width="2.52101" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21.8901 34.4223L7.56592 29.3074" stroke="#1F1D8C" stroke-width="2.52101" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M35.461 16.1982C34.7078 14.7646 33.3167 14.4669 33.3167 14.4669" stroke="#1F1D8C" stroke-width="2.66073" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4.56 5.32"/>
+<path d="M12.3528 56.097C14.8373 56.097 14.8373 58.9764 17.3219 58.9764C19.8065 58.9764 19.8065 56.097 22.291 56.097C24.7756 56.097 24.7756 58.9764 27.2601 58.9764C29.7447 58.9764 29.7447 56.097 32.2293 56.097C34.7138 56.097 34.7138 58.9764 37.2045 58.9764C39.6951 58.9764 39.689 56.097 42.1736 56.097C44.6581 56.097 44.6642 58.9764 47.1488 58.9764C49.6333 58.9764 49.6394 56.097 52.124 56.097" stroke="#B4E7F9" stroke-width="2.52101" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="clip0_983_4771">
+<rect width="60.7472" height="60.7472" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+
+        </span>
+
+
+      <div class="flex min-w-0 flex-1 flex-col gap-2">
+        <div class="flex flex-col items-start gap-4">
+          <h3 class="text-h2 font-bold text-neutral-900">Badeland</h3>
+
+
+          <div class="flex flex-wrap items-center gap-1" data-oh-meta-row>
+
+              <span data-oh-status class="inline-flex h-8 shrink-0 items-center rounded-full border-2 border-neutral-400 px-3 text-body-m font-medium text-neutral-600">
+                Stengt
+              </span>
+
+
+
+
+
+
+
+          </div>
+
+
+        </div>
+      </div>
+
+
+      <i
+        class="fa-solid fa-chevron-down shrink-0 text-[16px] text-sky-blue-800 transition-transform duration-300 ease-out"
+        :class="open ? '-rotate-180' : ''"
+        aria-hidden="true"
+      ></i>
+
+    </button>
+
+    <div
+      class="grid transition-[grid-template-rows] duration-300 ease-out"
+      :class="open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
+    >
+      <div class="overflow-hidden">
+        <div class="flex gap-4 pt-10">
+          <div class="flex min-w-0 flex-1 flex-col border-t border-neutral-200 pt-10">
+            <div class="flex flex-col gap-5">
+
+                <div class="rounded-[12px]" x-data="{ open: true }">
+  <button
+    type="button"
+    class="flex w-full items-center justify-between gap-3 px-4 py-5 text-left rounded-t-[20px] border border-neutral-200"
+    @click="open = !open"
+    :aria-expanded="open"
+  >
+    <span class="text-body-m font-bold text-black">Ordinære åpningstider</span>
+    <i
+      class="fa-solid fa-chevron-down shrink-0 text-[14px] text-sky-blue-800 transition-transform duration-300 ease-out"
+      :class="open ? '-rotate-180' : ''"
+      aria-hidden="true"
+    ></i>
+  </button>
+
+  <div
+    class="grid transition-[grid-template-rows] duration-300 ease-out"
+    :class="open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
+  >
+    <div class="overflow-hidden">
+      <div class="px-4 pb-4 pt-1 bg-[#F6F6F6] rounded-b-[20px]">
+
+  <div class="overflow-hidden divide-y divide-neutral-200 [&>div:nth-child(odd)]:bg-[#F6F6F6] [&>div:nth-child(even)]:bg-white">
+
+      <div class="flex items-center justify-between gap-4 p-3 text-body-m">
+        <span class="font-bold text-black text-body-m">Mandag</span>
+        <span class="font-bold shrink-0 text-black text-body-m">16:00 - 20:00</span>
+      </div>
+
+      <div class="flex items-center justify-between gap-4 p-3 text-body-m">
+        <span class="font-bold text-black text-body-m">Tirsdag–fredag</span>
+        <span class="font-bold shrink-0 text-black text-body-m">10:00 - 20:00</span>
+      </div>
+
+      <div class="flex items-center justify-between gap-4 p-3 text-body-m">
+        <span class="font-medium text-black text-body-m">Lørdag</span>
+        <span class="font-medium shrink-0 text-black text-body-m">10:00 - 18:00</span>
+      </div>
+
+      <div class="flex items-center justify-between gap-4 p-3 text-body-m">
+        <span class="font-medium text-black text-body-m">Søndag</span>
+        <span class="font-medium shrink-0 text-black text-body-m">10:00 - 18:00</span>
+      </div>
+
+  </div>
+
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+                <div class="rounded-[12px]" x-data="{ open: true }">
+  <button
+    type="button"
+    class="flex w-full items-center justify-between gap-3 px-4 py-5 text-left rounded-t-[20px] border border-neutral-200"
+    @click="open = !open"
+    :aria-expanded="open"
+  >
+    <span class="text-body-m font-bold text-black">Avvikende åpningstider</span>
+    <i
+      class="fa-solid fa-chevron-down shrink-0 text-[14px] text-sky-blue-800 transition-transform duration-300 ease-out"
+      :class="open ? '-rotate-180' : ''"
+      aria-hidden="true"
+    ></i>
+  </button>
+
+  <div
+    class="grid transition-[grid-template-rows] duration-300 ease-out"
+    :class="open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
+  >
+    <div class="overflow-hidden">
+      <div class="px-4 pb-4 pt-1 bg-[#F6F6F6] rounded-b-[20px]">
+
+  <div class="overflow-hidden divide-y divide-neutral-200 [&>div:nth-child(odd)]:bg-[#F6F6F6] [&>div:nth-child(even)]:bg-white">
+
+      <div class="flex items-center justify-between gap-4 p-3 text-body-m">
+        <span class="font-medium text-black text-body-m">31. desember til 1. januar</span>
+        <span class="font-medium shrink-0 text-black text-body-m">Stengt</span>
+      </div>
+
+  </div>
+
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+            </div>
+
+
+              <div class="mt-10 flex flex-col gap-2 border-t border-neutral-200 pt-3">
+
+
+
+
+
+                  <div class="flex w-fit items-center gap-3 rounded-full bg-sky-blue-100 py-2 px-3 text-body-m leading-none">
+                    <svg class="size-6 shrink-0" xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none"><path d="M10.6444 3.75C10.6444 3.05859 11.203 2.5 11.8944 2.5H13.1444C13.8358 2.5 14.3944 3.05859 14.3944 3.75V9.25391L19.16 6.50391C19.7577 6.16016 20.5233 6.36328 20.8671 6.96094L21.4921 8.04297C21.8358 8.64062 21.6327 9.40625 21.035 9.75L16.2694 12.5L21.035 15.25C21.6327 15.5938 21.8397 16.3594 21.4921 16.957L20.8671 18.0391C20.5233 18.6367 19.7577 18.8438 19.16 18.4961L14.3944 15.7461V21.25C14.3944 21.9414 13.8358 22.5 13.1444 22.5H11.8944C11.203 22.5 10.6444 21.9414 10.6444 21.25V15.7461L5.87879 18.4961C5.28114 18.8398 4.51551 18.6367 4.17176 18.0391L3.54676 16.957C3.20301 16.3594 3.40614 15.5938 4.00379 15.25L8.76942 12.5L4.00379 9.75C3.40614 9.40625 3.20301 8.64062 3.54676 8.04297L4.17176 6.96094C4.51551 6.36328 5.28114 6.16016 5.87879 6.50391L10.6444 9.25391V3.75Z" fill="#0089FC"/></svg>
+                    <p class="text-black">*timen fra 20-21 er voksensvømming og har 18-års aldersgrense.</p>
+                  </div>
+
+              </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+        </div>
+
+        <div
+          data-opening-hours-card="1a9a7007-befd-4586-9209-26d6e7bd9717"
+          data-experience-slug="karaoke"
+          x-show="experienceVisible($el.dataset.experienceSlug)"
+        >
+
+
+
+
+
+
+
+
+
+
+  <div
+    class="flex flex-col overflow-hidden rounded-[20px] border-2 border-sky-blue-500 bg-white p-8"
+    x-data="{ open: false }"
+    data-opening-hours-card-inner
+  >
+    <button
+      type="button"
+      class="flex w-full items-center gap-4 text-left"
+      @click="open = !open"
+      :aria-expanded="open"
+    >
+
+        <span
+          class="flex size-22 shrink-0 items-center justify-center rounded-[16px] bg-rosa-200 text-purple-900"
+          aria-hidden="true"
+        >
+          <svg width="61" height="61" viewBox="0 0 61 61" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M14.175 45.7947C12.6288 47.4839 12.6914 50.0937 14.3091 51.7204L16.5972 54.0174C18.2149 55.6441 20.8337 55.7066 22.5319 54.1604C37.7261 40.289 36.2335 41.6565 39.165 38.9751L29.3603 29.1704L14.175 45.7947Z" fill="#360D3D"/>
+<path d="M51.8569 16.4697C47.6651 12.2868 40.8723 12.2868 36.6895 16.4697L36.2783 16.8808L51.4457 32.0482L51.8569 31.6371C56.0487 27.4453 56.0487 20.6615 51.8569 16.4697ZM48.9163 34.5865L33.74 19.4191L31.9256 21.2335C29.7806 23.3786 28.9047 26.3191 29.2979 29.1077L39.2189 39.0286C42.0074 39.4219 44.948 38.546 47.093 36.4009L48.9163 34.5865Z" fill="#805E83"/>
+<path d="M26.0664 11.3155C26.2107 11.4313 26.2942 11.6059 26.2942 11.7901V17.561C26.2942 18.4001 25.4779 19.0797 24.4718 19.0797C23.4657 19.0797 22.6494 18.4001 22.6494 17.561C22.6494 16.722 23.4657 16.0424 24.4718 16.0424C24.6844 16.0424 24.8894 16.0727 25.0793 16.1297V13.9143L20.827 14.8597V18.776C20.827 19.6151 20.0107 20.2947 19.0045 20.2947C17.9984 20.2947 17.1821 19.6151 17.1821 18.776C17.1821 17.9369 17.9984 17.2573 19.0045 17.2573C19.2172 17.2573 19.4222 17.2877 19.612 17.3446V13.005C19.612 12.7203 19.8094 12.4735 20.0885 12.4127L25.5558 11.1978C25.7361 11.1579 25.924 11.2016 26.0683 11.3174L26.0664 11.3155Z" fill="#360D3D"/>
+<path d="M16.1582 27.0422C16.3062 27.1561 16.3917 27.3326 16.3917 27.5205V29.343C16.3917 29.622 16.2018 29.865 15.9323 29.9314L13.9618 30.425V34.5065C13.9618 35.5126 13.0107 36.3289 11.8356 36.3289C10.6605 36.3289 9.70947 35.5126 9.70947 34.5065C9.70947 33.5003 10.6605 32.684 11.8356 32.684C12.1621 32.684 12.4716 32.7467 12.7468 32.8587V28.128C12.7468 27.849 12.9367 27.606 13.2062 27.5395L15.6361 26.932C15.8184 26.8865 16.0101 26.9283 16.1582 27.0422Z" fill="#360D3D"/>
+<path d="M50.3772 42.7764C50.5215 42.8922 50.605 43.0669 50.605 43.251V49.022C50.605 49.8611 49.7887 50.5407 48.7826 50.5407C47.7765 50.5407 46.9602 49.8611 46.9602 49.022C46.9602 48.1829 47.7765 47.5033 48.7826 47.5033C48.9952 47.5033 49.2002 47.5337 49.3901 47.5906V45.3753L45.1378 46.3206V50.2369C45.1378 51.076 44.3215 51.7556 43.3153 51.7556C42.3092 51.7556 41.4929 51.076 41.4929 50.2369C41.4929 49.3979 42.3092 48.7182 43.3153 48.7182C43.528 48.7182 43.733 48.7486 43.9228 48.8056V44.4659C43.9228 44.1812 44.1202 43.9344 44.3993 43.8737L49.8665 42.6587C50.0469 42.6189 50.2348 42.6625 50.3791 42.7783L50.3772 42.7764Z" fill="#360D3D"/>
+<path d="M45.3499 7.90369C45.2835 7.72524 45.1126 7.60754 44.9228 7.60754C44.7329 7.60754 44.5621 7.72524 44.4956 7.90369L43.3699 10.9145L40.3591 12.0402C40.1807 12.1066 40.063 12.2775 40.063 12.4673C40.063 12.6572 40.1807 12.828 40.3591 12.8944L43.3699 14.0221L44.4975 17.0329C44.5621 17.2094 44.7329 17.3271 44.9228 17.3271C45.1126 17.3271 45.2835 17.2094 45.3499 17.031L46.4775 14.0202L49.4883 12.8925C49.6648 12.828 49.7825 12.6572 49.7825 12.4673C49.7825 12.2775 49.6648 12.1066 49.4864 12.0402L46.4756 10.9145L45.3499 7.90369Z" fill="#360D3D"/>
+</svg>
+
+        </span>
+
+
+      <div class="flex min-w-0 flex-1 flex-col gap-2">
+        <div class="flex flex-col items-start gap-4">
+          <h3 class="text-h2 font-bold text-neutral-900">Karaoke</h3>
+
+
+          <div class="flex flex-wrap items-center gap-1" data-oh-meta-row>
+
+              <span data-oh-status class="inline-flex h-8 shrink-0 items-center rounded-full border-2 border-neutral-400 px-3 text-body-m font-medium text-neutral-600">
+                Stengt
+              </span>
+
+
+
+
+
+
+
+          </div>
+
+
+        </div>
+      </div>
+
+
+      <i
+        class="fa-solid fa-chevron-down shrink-0 text-[16px] text-sky-blue-800 transition-transform duration-300 ease-out"
+        :class="open ? '-rotate-180' : ''"
+        aria-hidden="true"
+      ></i>
+
+    </button>
+
+    <div
+      class="grid transition-[grid-template-rows] duration-300 ease-out"
+      :class="open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
+    >
+      <div class="overflow-hidden">
+        <div class="flex gap-4 pt-10">
+          <div class="flex min-w-0 flex-1 flex-col border-t border-neutral-200 pt-10">
+            <div class="flex flex-col gap-5">
+
+                <div class="rounded-[12px]" x-data="{ open: true }">
+  <button
+    type="button"
+    class="flex w-full items-center justify-between gap-3 px-4 py-5 text-left rounded-t-[20px] border border-neutral-200"
+    @click="open = !open"
+    :aria-expanded="open"
+  >
+    <span class="text-body-m font-bold text-black">Ordinære åpningstider</span>
+    <i
+      class="fa-solid fa-chevron-down shrink-0 text-[14px] text-sky-blue-800 transition-transform duration-300 ease-out"
+      :class="open ? '-rotate-180' : ''"
+      aria-hidden="true"
+    ></i>
+  </button>
+
+  <div
+    class="grid transition-[grid-template-rows] duration-300 ease-out"
+    :class="open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
+  >
+    <div class="overflow-hidden">
+      <div class="px-4 pb-4 pt-1 bg-[#F6F6F6] rounded-b-[20px]">
+
+  <div class="overflow-hidden divide-y divide-neutral-200 [&>div:nth-child(odd)]:bg-[#F6F6F6] [&>div:nth-child(even)]:bg-white">
+
+      <div class="flex items-center justify-between gap-4 p-3 text-body-m">
+        <span class="font-bold text-black text-body-m">Mandag–torsdag</span>
+        <span class="font-bold shrink-0 text-black text-body-m">11:00 - 22:00</span>
+      </div>
+
+      <div class="flex items-center justify-between gap-4 p-3 text-body-m">
+        <span class="font-bold text-black text-body-m">Fredag</span>
+        <span class="font-bold shrink-0 text-black text-body-m">11:00 - 23:00</span>
+      </div>
+
+      <div class="flex items-center justify-between gap-4 p-3 text-body-m">
+        <span class="font-medium text-black text-body-m">Lørdag</span>
+        <span class="font-medium shrink-0 text-black text-body-m">10:00 - 23:00</span>
+      </div>
+
+      <div class="flex items-center justify-between gap-4 p-3 text-body-m">
+        <span class="font-medium text-black text-body-m">Søndag</span>
+        <span class="font-medium shrink-0 text-black text-body-m">12:00 - 20:00</span>
+      </div>
+
+  </div>
+
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+                <div class="rounded-[12px]" x-data="{ open: true }">
+  <button
+    type="button"
+    class="flex w-full items-center justify-between gap-3 px-4 py-5 text-left rounded-t-[20px] border border-neutral-200"
+    @click="open = !open"
+    :aria-expanded="open"
+  >
+    <span class="text-body-m font-bold text-black">Avvikende åpningstider</span>
+    <i
+      class="fa-solid fa-chevron-down shrink-0 text-[14px] text-sky-blue-800 transition-transform duration-300 ease-out"
+      :class="open ? '-rotate-180' : ''"
+      aria-hidden="true"
+    ></i>
+  </button>
+
+  <div
+    class="grid transition-[grid-template-rows] duration-300 ease-out"
+    :class="open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
+  >
+    <div class="overflow-hidden">
+      <div class="px-4 pb-4 pt-1 bg-[#F6F6F6] rounded-b-[20px]">
+
+  <div class="overflow-hidden divide-y divide-neutral-200 [&>div:nth-child(odd)]:bg-[#F6F6F6] [&>div:nth-child(even)]:bg-white">
+
+      <div class="flex items-center justify-between gap-4 p-3 text-body-m">
+        <span class="font-medium text-black text-body-m">31. desember til 1. januar</span>
+        <span class="font-medium shrink-0 text-black text-body-m">Stengt</span>
+      </div>
+
+  </div>
+
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+            </div>
+
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+        </div>
+
+        <div
+          data-opening-hours-card="869cf768-68a8-4122-96f6-19b70dd83e96"
+          data-experience-slug="skoytebane"
+          x-show="experienceVisible($el.dataset.experienceSlug)"
+        >
+
+
+
+
+
+
+
+
+
+
+  <div
+    class="flex flex-col overflow-hidden rounded-[20px] border-2 border-sky-blue-500 bg-white p-8"
+    x-data="{ open: false }"
+    data-opening-hours-card-inner
+  >
+    <button
+      type="button"
+      class="flex w-full items-center gap-4 text-left"
+      @click="open = !open"
+      :aria-expanded="open"
+    >
+
+        <span
+          class="flex size-22 shrink-0 items-center justify-center rounded-[16px] bg-sky-blue-300 text-sky-blue-900"
+          aria-hidden="true"
+        >
+          <svg width="61" height="61" viewBox="0 0 61 61" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M32.0959 15.3053V14.2969C32.0959 13.7562 32.3086 13.2338 32.6973 12.8511C33.4992 12.0492 33.9548 10.9558 33.9548 9.81982C33.9548 8.75067 33.0861 7.88806 32.0231 7.88806H12.7054C11.6363 7.88806 10.7737 8.75675 10.7737 9.81982V11.0651C10.7737 11.4053 10.9073 11.7334 11.1503 11.9763L12.2498 13.0759C12.4928 13.3189 12.6265 13.6408 12.6265 13.9871V27.7585C12.6265 28.0987 12.4928 28.4267 12.2498 28.6697L11.1503 29.7692C10.9073 30.0122 10.7737 30.3342 10.7737 30.6804V39.2883C10.7737 41.4084 12.4928 43.1336 14.6129 43.1336H52.6164C53.6916 43.1336 54.5603 42.2649 54.5603 41.1897C54.5603 39.5556 54.3112 38.0794 52.8107 37.4233L39.3613 31.5916L36.895 30.0243C34.5562 28.5421 33.0436 26.0515 32.8006 23.2935L32.102 15.3114L32.0959 15.3053Z" fill="#5A6FB7"/>
+<path d="M13.4526 10.0506H9.74707V6.339C9.74707 5.31237 10.5793 4.48621 11.5999 4.48621C12.6204 4.48621 13.4526 5.31844 13.4526 6.339V10.0446V10.0506Z" fill="#5A6FB7"/>
+<path d="M29.5203 32.7215V30.3159C29.5203 29.5444 29.2165 28.8033 28.6698 28.2566L27.6675 27.2482V17.0487L29.5203 15.1959V13.4221C29.5203 12.353 28.6516 11.4904 27.5885 11.4904H8.27698C7.20782 11.4904 6.34521 12.359 6.34521 13.4221V14.6674C6.34521 15.0076 6.47886 15.3357 6.72185 15.5786L7.82137 16.6782C8.06436 16.9212 8.198 17.2492 8.198 17.5894V31.3608C8.198 31.701 8.06436 32.029 7.82137 32.272L6.72185 33.3715C6.47886 33.6145 6.34521 33.9364 6.34521 34.2827V42.8906C6.34521 45.3994 8.39847 47.4527 10.9073 47.4527H48.1879C49.658 47.4527 50.8486 46.2621 50.8486 44.792C50.8486 43.1579 49.8767 41.6756 48.3762 41.0256L34.9207 35.2L29.5203 32.7337V32.7215Z" fill="#1F1D8C"/>
+<path d="M33.9487 35.3944L33.3959 35.9471L30.2735 39.0696C29.4412 39.9018 28.0926 39.9018 27.2604 39.0696C26.4282 38.2373 26.4282 36.8887 27.2604 36.0565L29.8725 33.4504L33.9487 35.4004V35.3944Z" fill="#1F1D8C"/>
+<path d="M33.9487 35.3944L33.3959 35.9471L30.2735 39.0696C29.4412 39.9018 28.0926 39.9018 27.2604 39.0696C26.4282 38.2373 26.4282 36.8887 27.2604 36.0565L29.8725 33.4504L33.9487 35.4004V35.3944Z" fill="#1F1D8C" stroke="#B4E7F9" stroke-width="1.45186" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.198 25.4987H11.9036" stroke="#B4E7F9" stroke-width="2.52101" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.40454 17.8688H18.8227" stroke="#B4E7F9" stroke-width="2.52101" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.12109 6.95251C9.97381 6.95251 10.6698 7.64865 10.6699 8.50134V11.9037H7.57227V8.50134C7.5724 7.64331 8.26784 6.95265 9.12109 6.95251Z" fill="#1F1D8C" stroke="#1F1D8C" stroke-width="0.607472"/>
+<path d="M53.078 46.7236H48.686V49.7488C48.686 50.6358 47.9692 51.3586 47.0762 51.3586H38.7903V46.7236H34.1553V51.3586H14.6858V46.7236H10.0508V51.3586H4.48633V55.9937H51.043C51.1645 55.9937 51.2799 55.9694 51.3953 55.9268L51.8874 55.7324C55.6598 54.2198 56.3341 49.1657 53.078 46.7236Z" fill="#5A6FB7"/>
+</svg>
+
+        </span>
+
+
+      <div class="flex min-w-0 flex-1 flex-col gap-2">
+        <div class="flex flex-col items-start gap-4">
+          <h3 class="text-h2 font-bold text-neutral-900">Skøytebane</h3>
+
+
+          <div class="flex flex-wrap items-center gap-1" data-oh-meta-row>
+
+              <span data-oh-status class="inline-flex h-8 shrink-0 items-center rounded-full border-2 border-neutral-400 px-3 text-body-m font-medium text-neutral-600">
+                Stengt
+              </span>
+
+
+
+
+
+
+
+          </div>
+
+
+        </div>
+      </div>
+
+
+      <i
+        class="fa-solid fa-chevron-down shrink-0 text-[16px] text-sky-blue-800 transition-transform duration-300 ease-out"
+        :class="open ? '-rotate-180' : ''"
+        aria-hidden="true"
+      ></i>
+
+    </button>
+
+    <div
+      class="grid transition-[grid-template-rows] duration-300 ease-out"
+      :class="open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
+    >
+      <div class="overflow-hidden">
+        <div class="flex gap-4 pt-10">
+          <div class="flex min-w-0 flex-1 flex-col border-t border-neutral-200 pt-10">
+            <div class="flex flex-col gap-5">
+
+                <div class="rounded-[12px]" x-data="{ open: true }">
+  <button
+    type="button"
+    class="flex w-full items-center justify-between gap-3 px-4 py-5 text-left rounded-t-[20px] border border-neutral-200"
+    @click="open = !open"
+    :aria-expanded="open"
+  >
+    <span class="text-body-m font-bold text-black">Ordinære åpningstider</span>
+    <i
+      class="fa-solid fa-chevron-down shrink-0 text-[14px] text-sky-blue-800 transition-transform duration-300 ease-out"
+      :class="open ? '-rotate-180' : ''"
+      aria-hidden="true"
+    ></i>
+  </button>
+
+  <div
+    class="grid transition-[grid-template-rows] duration-300 ease-out"
+    :class="open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
+  >
+    <div class="overflow-hidden">
+      <div class="px-4 pb-4 pt-1 bg-[#F6F6F6] rounded-b-[20px]">
+
+  <div class="overflow-hidden divide-y divide-neutral-200 [&>div:nth-child(odd)]:bg-[#F6F6F6] [&>div:nth-child(even)]:bg-white">
+
+      <div class="flex items-center justify-between gap-4 p-3 text-body-m">
+        <span class="font-bold text-black text-body-m">Mandag–fredag</span>
+        <span class="font-bold shrink-0 text-black text-body-m">10:00 - 15:45</span>
+      </div>
+
+      <div class="flex items-center justify-between gap-4 p-3 text-body-m">
+        <span class="font-medium text-black text-body-m">Lørdag</span>
+        <span class="font-medium shrink-0 text-black text-body-m">12:00 - 18:00</span>
+      </div>
+
+      <div class="flex items-center justify-between gap-4 p-3 text-body-m">
+        <span class="font-medium text-black text-body-m">Søndag</span>
+        <span class="font-medium shrink-0 text-black text-body-m">12:00 - 18:00</span>
+      </div>
+
+  </div>
+
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+                <div class="rounded-[12px]" x-data="{ open: true }">
+  <button
+    type="button"
+    class="flex w-full items-center justify-between gap-3 px-4 py-5 text-left rounded-t-[20px] border border-neutral-200"
+    @click="open = !open"
+    :aria-expanded="open"
+  >
+    <span class="text-body-m font-bold text-black">Avvikende åpningstider</span>
+    <i
+      class="fa-solid fa-chevron-down shrink-0 text-[14px] text-sky-blue-800 transition-transform duration-300 ease-out"
+      :class="open ? '-rotate-180' : ''"
+      aria-hidden="true"
+    ></i>
+  </button>
+
+  <div
+    class="grid transition-[grid-template-rows] duration-300 ease-out"
+    :class="open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
+  >
+    <div class="overflow-hidden">
+      <div class="px-4 pb-4 pt-1 bg-[#F6F6F6] rounded-b-[20px]">
+
+  <div class="overflow-hidden divide-y divide-neutral-200 [&>div:nth-child(odd)]:bg-[#F6F6F6] [&>div:nth-child(even)]:bg-white">
+
+      <div class="flex items-center justify-between gap-4 p-3 text-body-m">
+        <span class="font-medium text-black text-body-m">31. desember til 1. januar</span>
+        <span class="font-medium shrink-0 text-black text-body-m">Stengt</span>
+      </div>
+
+  </div>
+
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+            </div>
+
+
+              <div class="mt-10 flex flex-col gap-2 border-t border-neutral-200 pt-3">
+
+
+
+
+
+                  <div class="flex w-fit items-center gap-3 rounded-full bg-sky-blue-100 py-2 px-3 text-body-m leading-none">
+                    <svg class="size-6 shrink-0" xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none"><path d="M10.6444 3.75C10.6444 3.05859 11.203 2.5 11.8944 2.5H13.1444C13.8358 2.5 14.3944 3.05859 14.3944 3.75V9.25391L19.16 6.50391C19.7577 6.16016 20.5233 6.36328 20.8671 6.96094L21.4921 8.04297C21.8358 8.64062 21.6327 9.40625 21.035 9.75L16.2694 12.5L21.035 15.25C21.6327 15.5938 21.8397 16.3594 21.4921 16.957L20.8671 18.0391C20.5233 18.6367 19.7577 18.8438 19.16 18.4961L14.3944 15.7461V21.25C14.3944 21.9414 13.8358 22.5 13.1444 22.5H11.8944C11.203 22.5 10.6444 21.9414 10.6444 21.25V15.7461L5.87879 18.4961C5.28114 18.8398 4.51551 18.6367 4.17176 18.0391L3.54676 16.957C3.20301 16.3594 3.40614 15.5938 4.00379 15.25L8.76942 12.5L4.00379 9.75C3.40614 9.40625 3.20301 8.64062 3.54676 8.04297L4.17176 6.96094C4.51551 6.36328 5.28114 6.16016 5.87879 6.50391L10.6444 9.25391V3.75Z" fill="#0089FC"/></svg>
+                    <p class="text-black">Alle billetter til ishallen kjøpes i informasjonen i Badeland. Mandager: vennligst ring 90232239 for kjøp av billetter. Iskanten holder sesongåpent. Stenger hvert år 2. påskedag og åpner igjen ved skolestart i august.</p>
+                  </div>
+
+              </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+        </div>
+
+        <div
+          data-opening-hours-card="f73eecab-83d3-4401-986f-63d2031684f6"
+          data-experience-slug="bowling"
+          x-show="experienceVisible($el.dataset.experienceSlug)"
+        >
+
+
+
+
+
+
+
+
+
+
+  <div
+    class="flex flex-col overflow-hidden rounded-[20px] border-2 border-sky-blue-500 bg-white p-8"
+    x-data="{ open: false }"
+    data-opening-hours-card-inner
+  >
+    <button
+      type="button"
+      class="flex w-full items-center gap-4 text-left"
+      @click="open = !open"
+      :aria-expanded="open"
+    >
+
+        <span
+          class="flex size-22 shrink-0 items-center justify-center rounded-[16px] bg-mint-800 text-white"
+          aria-hidden="true"
+        >
+          <svg width="61" height="61" viewBox="0 0 61 61" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M40.3209 40.6977C40.3209 49.9252 32.8429 57.4031 23.6154 57.4031C14.3879 57.4031 6.91602 49.9252 6.91602 40.6977C6.91602 31.4702 14.394 23.9922 23.6215 23.9922C32.849 23.9922 40.327 31.4702 40.327 40.6977" fill="#4C8B74"/>
+<path d="M50.1984 26.5557C48.5157 23.1599 47.6288 19.4361 47.6288 15.6455C47.7563 13.2824 47.8839 10.1783 48.3456 8.44089C48.6432 7.32922 48.6918 6.1568 48.382 5.04512C47.4405 1.65543 44.5003 2.07458 44.5003 2.07458C44.5003 2.07458 41.2503 1.61291 40.4849 5.59185C40.3027 6.54558 40.412 7.52968 40.6611 8.46519C41.1227 10.2147 41.4629 13.3371 41.3718 15.6455C41.3718 19.4361 40.4788 23.1599 38.8022 26.5557C38.1887 27.7949 37.5508 29.2043 36.9737 30.6926C39.0695 33.4809 40.327 36.9435 40.327 40.7037C40.327 44.7495 38.869 48.4368 36.4756 51.3284C36.4756 51.3527 36.4756 51.377 36.4756 51.4013C36.506 51.4924 36.5242 51.5775 36.5546 51.6686C37.5569 54.5419 39.1242 57.4092 41.3718 57.4092H47.6348C49.8825 57.4092 51.2189 54.5419 52.2213 51.6686C53.2175 48.8195 53.667 45.8065 53.667 42.7874V38.6201C53.5577 34.6533 51.8872 29.9575 50.2045 26.5618" fill="#B8E8D4"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M13.5928 35.4491C13.5928 33.8697 14.8745 32.5879 16.454 32.5879C18.0334 32.5879 19.3152 33.8697 19.3152 35.4491C19.3152 37.0285 18.0334 38.3103 16.454 38.3103C14.8745 38.3103 13.5928 37.0285 13.5928 35.4491Z" fill="#D0E8F9"/>
+<path d="M13.5928 35.4491C13.5928 33.8697 14.8745 32.5879 16.454 32.5879C18.0334 32.5879 19.3152 33.8697 19.3152 35.4491C19.3152 37.0285 18.0334 38.3103 16.454 38.3103C14.8745 38.3103 13.5928 37.0285 13.5928 35.4491Z" fill="#B8E8D4"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M19.3213 29.7206C19.3213 28.1411 20.6031 26.8594 22.1825 26.8594C23.7619 26.8594 25.0437 28.1411 25.0437 29.7206C25.0437 31.3 23.7619 32.5818 22.1825 32.5818C20.6031 32.5818 19.3213 31.3 19.3213 29.7206Z" fill="#D0E8F9"/>
+<path d="M19.3213 29.7206C19.3213 28.1411 20.6031 26.8594 22.1825 26.8594C23.7619 26.8594 25.0437 28.1411 25.0437 29.7206C25.0437 31.3 23.7619 32.5818 22.1825 32.5818C20.6031 32.5818 19.3213 31.3 19.3213 29.7206Z" fill="#B8E8D4"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M23.1357 37.3685C23.1357 35.7891 24.4175 34.5073 25.9969 34.5073C27.5764 34.5073 28.8581 35.7891 28.8581 37.3685C28.8581 38.9479 27.5764 40.2297 25.9969 40.2297C24.4175 40.2297 23.1357 38.9479 23.1357 37.3685Z" fill="#D0E8F9"/>
+<path d="M23.1357 37.3685C23.1357 35.7891 24.4175 34.5073 25.9969 34.5073C27.5764 34.5073 28.8581 35.7891 28.8581 37.3685C28.8581 38.9479 27.5764 40.2297 25.9969 40.2297C24.4175 40.2297 23.1357 38.9479 23.1357 37.3685Z" fill="#B8E8D4"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M41.002 20.1832H47.994C47.757 18.8103 47.6295 17.0486 47.6295 15.6454C47.6659 14.9893 47.7024 14.2786 47.7449 13.5557H41.3421C41.3786 14.2846 41.3907 14.9954 41.3664 15.6454C41.3664 17.0486 41.2449 18.8103 41.002 20.1832Z" fill="#4C8B74"/>
+<path d="M41.002 20.1832H47.994C47.757 18.8103 47.6295 17.0486 47.6295 15.6454C47.6659 14.9893 47.7024 14.2786 47.7449 13.5557H41.3421C41.3786 14.2846 41.3907 14.9954 41.3664 15.6454C41.3664 17.0486 41.2449 18.8103 41.002 20.1832Z" stroke="#4C8B74" stroke-width="1.59158" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M48.4072 49.913C49.4035 47.064 49.853 44.0509 49.853 41.0318V36.8645" stroke="#70AA94" stroke-width="2.52101" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+        </span>
+
+
+      <div class="flex min-w-0 flex-1 flex-col gap-2">
+        <div class="flex flex-col items-start gap-4">
+          <h3 class="text-h2 font-bold text-neutral-900">Bowling</h3>
+
+
+          <div class="flex flex-wrap items-center gap-1" data-oh-meta-row>
+
+              <span data-oh-status class="inline-flex h-8 shrink-0 items-center rounded-full border-2 border-neutral-400 px-3 text-body-m font-medium text-neutral-600">
+                Stengt
+              </span>
+
+
+
+
+
+
+
+          </div>
+
+
+        </div>
+      </div>
+
+
+      <i
+        class="fa-solid fa-chevron-down shrink-0 text-[16px] text-sky-blue-800 transition-transform duration-300 ease-out"
+        :class="open ? '-rotate-180' : ''"
+        aria-hidden="true"
+      ></i>
+
+    </button>
+
+    <div
+      class="grid transition-[grid-template-rows] duration-300 ease-out"
+      :class="open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
+    >
+      <div class="overflow-hidden">
+        <div class="flex gap-4 pt-10">
+          <div class="flex min-w-0 flex-1 flex-col border-t border-neutral-200 pt-10">
+            <div class="flex flex-col gap-5">
+
+                <div class="rounded-[12px]" x-data="{ open: true }">
+  <button
+    type="button"
+    class="flex w-full items-center justify-between gap-3 px-4 py-5 text-left rounded-t-[20px] border border-neutral-200"
+    @click="open = !open"
+    :aria-expanded="open"
+  >
+    <span class="text-body-m font-bold text-black">Ordinære åpningstider</span>
+    <i
+      class="fa-solid fa-chevron-down shrink-0 text-[14px] text-sky-blue-800 transition-transform duration-300 ease-out"
+      :class="open ? '-rotate-180' : ''"
+      aria-hidden="true"
+    ></i>
+  </button>
+
+  <div
+    class="grid transition-[grid-template-rows] duration-300 ease-out"
+    :class="open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
+  >
+    <div class="overflow-hidden">
+      <div class="px-4 pb-4 pt-1 bg-[#F6F6F6] rounded-b-[20px]">
+
+  <div class="overflow-hidden divide-y divide-neutral-200 [&>div:nth-child(odd)]:bg-[#F6F6F6] [&>div:nth-child(even)]:bg-white">
+
+      <div class="flex items-center justify-between gap-4 p-3 text-body-m">
+        <span class="font-bold text-black text-body-m">Mandag–torsdag</span>
+        <span class="font-bold shrink-0 text-black text-body-m">11:00 - 22:00</span>
+      </div>
+
+      <div class="flex items-center justify-between gap-4 p-3 text-body-m">
+        <span class="font-bold text-black text-body-m">Fredag</span>
+        <span class="font-bold shrink-0 text-black text-body-m">11:00 - 23:00</span>
+      </div>
+
+      <div class="flex items-center justify-between gap-4 p-3 text-body-m">
+        <span class="font-medium text-black text-body-m">Lørdag</span>
+        <span class="font-medium shrink-0 text-black text-body-m">10:00 - 23:00</span>
+      </div>
+
+      <div class="flex items-center justify-between gap-4 p-3 text-body-m">
+        <span class="font-medium text-black text-body-m">Søndag</span>
+        <span class="font-medium shrink-0 text-black text-body-m">12:00 - 20:00</span>
+      </div>
+
+  </div>
+
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+                <div class="rounded-[12px]" x-data="{ open: true }">
+  <button
+    type="button"
+    class="flex w-full items-center justify-between gap-3 px-4 py-5 text-left rounded-t-[20px] border border-neutral-200"
+    @click="open = !open"
+    :aria-expanded="open"
+  >
+    <span class="text-body-m font-bold text-black">Avvikende åpningstider</span>
+    <i
+      class="fa-solid fa-chevron-down shrink-0 text-[14px] text-sky-blue-800 transition-transform duration-300 ease-out"
+      :class="open ? '-rotate-180' : ''"
+      aria-hidden="true"
+    ></i>
+  </button>
+
+  <div
+    class="grid transition-[grid-template-rows] duration-300 ease-out"
+    :class="open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
+  >
+    <div class="overflow-hidden">
+      <div class="px-4 pb-4 pt-1 bg-[#F6F6F6] rounded-b-[20px]">
+
+  <div class="overflow-hidden divide-y divide-neutral-200 [&>div:nth-child(odd)]:bg-[#F6F6F6] [&>div:nth-child(even)]:bg-white">
+
+      <div class="flex items-center justify-between gap-4 p-3 text-body-m">
+        <span class="font-medium text-black text-body-m">31. desember til 1. januar</span>
+        <span class="font-medium shrink-0 text-black text-body-m">Stengt</span>
+      </div>
+
+  </div>
+
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+            </div>
+
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+        </div>
+
+        <div
+          data-opening-hours-card="370c27d0-9c8b-4576-adbe-ef206bd54f6e"
+          data-experience-slug="mat-drikke"
+          x-show="experienceVisible($el.dataset.experienceSlug)"
+        >
+
+
+
+
+
+
+
+
+
+
+  <div
+    class="flex flex-col overflow-hidden rounded-[20px] border-2 border-sky-blue-500 bg-white p-8"
+    x-data="{ open: false }"
+    data-opening-hours-card-inner
+  >
+    <button
+      type="button"
+      class="flex w-full items-center gap-4 text-left"
+      @click="open = !open"
+      :aria-expanded="open"
+    >
+
+        <span
+          class="flex size-22 shrink-0 items-center justify-center rounded-[16px] bg-sunshine-200 text-sunshine-900"
+          aria-hidden="true"
+        >
+          <svg width="61" height="61" viewBox="0 0 61 61" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M6.46094 17.0912C6.46094 18.3536 7.47655 19.3692 8.73896 19.3692L11.4156 50.1414C11.615 52.4954 13.5892 54.2988 15.9527 54.2988H22.7013C22.5115 53.53 22.4071 52.7232 22.4071 51.8974C22.4071 50.8818 22.7013 49.9326 23.2044 49.1353C22.7013 48.1766 22.4071 47.0946 22.4071 45.9366C22.4071 44.4559 22.8817 43.0891 23.679 41.969C22.8817 40.792 22.4071 39.3778 22.4071 37.8401C22.4071 36.274 22.6254 34.2143 23.7644 32.2305C25.5963 29.0318 30.0384 23.7069 38.8278 22.5964L39.1126 19.3692C40.375 19.3692 41.3906 18.3536 41.3906 17.0912C41.3906 15.8287 40.375 14.8131 39.1126 14.8131H25.5773L27.0485 9.29843C27.134 8.96621 27.4377 8.73841 27.7794 8.73841H30.7598C32.0222 8.73841 33.0378 7.7228 33.0378 6.46039C33.0378 5.19799 32.0222 4.18237 30.7598 4.18237H27.7794C25.3685 4.18237 23.2613 5.80546 22.6444 8.13094L20.8599 14.8131H8.73896C7.47655 14.8131 6.46094 15.8287 6.46094 17.0912Z" fill="#70AA94"/>
+<path d="M27.6178 51.2425C27.2571 51.2425 26.9629 51.5367 26.9629 51.8974C26.9629 54.8968 29.3928 57.3172 32.3827 57.3172H51.9072C54.9066 57.3172 57.327 54.8873 57.327 51.8974C57.327 51.5367 57.0328 51.2425 56.6721 51.2425H27.5988H27.6178ZM26.9629 37.8306C26.9629 39.3683 28.2063 40.6117 29.744 40.6117H54.5649C56.1026 40.6117 57.346 39.3683 57.346 37.8306C57.346 36.6632 57.1751 35.4957 56.5961 34.4895C55.0964 31.8793 51.0909 26.9531 42.1592 26.9436C33.2274 26.9531 29.2219 31.8793 27.7222 34.4895C27.1432 35.5052 26.9724 36.6632 26.9724 37.8306H26.9629ZM26.9629 45.9271C26.9629 47.1895 27.9785 48.2051 29.2409 48.2051H55.0585C56.3209 48.2051 57.3365 47.1895 57.3365 45.9271C57.3365 44.6647 56.3209 43.6491 55.0585 43.6491H29.2409C27.9785 43.6491 26.9629 44.6647 26.9629 45.9271ZM42.1497 29.9999C42.5525 29.9999 42.9388 30.1599 43.2236 30.4448C43.5084 30.7296 43.6684 31.1158 43.6684 31.5186C43.6684 31.9214 43.5084 32.3077 43.2236 32.5925C42.9388 32.8773 42.5525 33.0373 42.1497 33.0373C41.7469 33.0373 41.3606 32.8773 41.0758 32.5925C40.791 32.3077 40.631 31.9214 40.631 31.5186C40.631 31.1158 40.791 30.7296 41.0758 30.4448C41.3606 30.1599 41.7469 29.9999 42.1497 29.9999ZM33.0376 34.556C33.0376 34.1532 33.1976 33.7669 33.4824 33.4821C33.7672 33.1973 34.1535 33.0373 34.5563 33.0373C34.9591 33.0373 35.3454 33.1973 35.6302 33.4821C35.915 33.7669 36.075 34.1532 36.075 34.556C36.075 34.9588 35.915 35.345 35.6302 35.6299C35.3454 35.9147 34.9591 36.0747 34.5563 36.0747C34.1535 36.0747 33.7672 35.9147 33.4824 35.6299C33.1976 35.345 33.0376 34.9588 33.0376 34.556ZM49.7431 33.0373C50.1459 33.0373 50.5322 33.1973 50.817 33.4821C51.1018 33.7669 51.2618 34.1532 51.2618 34.556C51.2618 34.9588 51.1018 35.345 50.817 35.6299C50.5322 35.9147 50.1459 36.0747 49.7431 36.0747C49.3403 36.0747 48.954 35.9147 48.6692 35.6299C48.3844 35.345 48.2244 34.9588 48.2244 34.556C48.2244 34.1532 48.3844 33.7669 48.6692 33.4821C48.954 33.1973 49.3403 33.0373 49.7431 33.0373Z" fill="#024C34"/>
+</svg>
+
+        </span>
+
+
+      <div class="flex min-w-0 flex-1 flex-col gap-2">
+        <div class="flex flex-col items-start gap-4">
+          <h3 class="text-h2 font-bold text-neutral-900">Mat & drikke</h3>
+
+
+
+        </div>
+      </div>
+
+
+    </button>
+
+    <div
+      class="grid transition-[grid-template-rows] duration-300 ease-out"
+      :class="open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
+    >
+      <div class="overflow-hidden">
+        <div class="flex gap-4 pt-10">
+          <div class="flex min-w-0 flex-1 flex-col border-t border-neutral-200 pt-10">
+            <div class="flex flex-col gap-5">
+
+
+
+            </div>
+
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+        </div>
+
+        <div
+          data-opening-hours-card="3a40e831-c2e2-47af-8548-82664e72a7f1"
+          data-experience-slug="minigolf"
+          x-show="experienceVisible($el.dataset.experienceSlug)"
+        >
+
+
+
+
+
+
+
+
+
+
+  <div
+    class="flex flex-col overflow-hidden rounded-[20px] border-2 border-sky-blue-500 bg-white p-8"
+    x-data="{ open: false }"
+    data-opening-hours-card-inner
+  >
+    <button
+      type="button"
+      class="flex w-full items-center gap-4 text-left"
+      @click="open = !open"
+      :aria-expanded="open"
+    >
+
+        <span
+          class="flex size-22 shrink-0 items-center justify-center rounded-[16px] bg-mint-300 text-mint-900"
+          aria-hidden="true"
+        >
+          <svg width="61" height="61" viewBox="0 0 61 61" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.42578 38.8025C7.42578 44.865 18.3056 49.7795 31.7307 49.7795C45.1559 49.7795 56.0357 44.865 56.0357 38.8025C56.0357 32.7399 45.1559 27.8254 31.7307 27.8254C18.3056 27.8254 7.42578 32.7399 7.42578 38.8025Z" fill="#70AA94"/>
+<path d="M4.48535 43.7654C4.48535 49.8279 15.3652 54.7424 28.7903 54.7424C42.2154 54.7424 53.0953 49.8279 53.0953 43.7654C53.0953 37.7028 42.2154 32.7944 28.7903 32.7944C15.3652 32.7944 4.48535 37.7028 4.48535 43.7654Z" fill="#024C34"/>
+<path d="M13.8047 45.1323C13.8047 47.1795 16.5565 48.844 19.9523 48.844C23.3481 48.844 26.0999 47.1856 26.0999 45.1323C26.0999 43.0791 23.3481 41.4207 19.9523 41.4207C16.5565 41.4207 13.8047 43.0791 13.8047 45.1323Z" fill="#FAFEFB"/>
+<path d="M19.0898 6.35132V45.3328" stroke="#70AA94" stroke-width="2.52101" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M38.4919 13.4039L21.2275 18.2819V6.93433L38.4919 13.4039Z" fill="#024C34"/>
+<path d="M38.4919 13.4039L21.2275 18.2819V6.93433L38.4919 13.4039Z" stroke="#024C34" stroke-width="2.1626" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M33.7109 45.3023C33.7109 46.9121 35.017 48.2182 36.6268 48.2182C38.2366 48.2182 39.5427 46.9121 39.5427 45.3023C39.5427 43.6925 38.2366 42.3865 36.6268 42.3865C35.017 42.3865 33.7109 43.6925 33.7109 45.3023Z" fill="#FAFEFB"/>
+</svg>
+
+        </span>
+
+
+      <div class="flex min-w-0 flex-1 flex-col gap-2">
+        <div class="flex flex-col items-start gap-4">
+          <h3 class="text-h2 font-bold text-neutral-900">Minigolf</h3>
+
+
+          <div class="flex flex-wrap items-center gap-1" data-oh-meta-row>
+
+              <span data-oh-status class="inline-flex h-8 shrink-0 items-center rounded-full border-2 border-neutral-400 px-3 text-body-m font-medium text-neutral-600">
+                Stengt
+              </span>
+
+
+
+
+
+
+
+          </div>
+
+
+        </div>
+      </div>
+
+
+      <i
+        class="fa-solid fa-chevron-down shrink-0 text-[16px] text-sky-blue-800 transition-transform duration-300 ease-out"
+        :class="open ? '-rotate-180' : ''"
+        aria-hidden="true"
+      ></i>
+
+    </button>
+
+    <div
+      class="grid transition-[grid-template-rows] duration-300 ease-out"
+      :class="open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
+    >
+      <div class="overflow-hidden">
+        <div class="flex gap-4 pt-10">
+          <div class="flex min-w-0 flex-1 flex-col border-t border-neutral-200 pt-10">
+            <div class="flex flex-col gap-5">
+
+                <div class="rounded-[12px]" x-data="{ open: true }">
+  <button
+    type="button"
+    class="flex w-full items-center justify-between gap-3 px-4 py-5 text-left rounded-t-[20px] border border-neutral-200"
+    @click="open = !open"
+    :aria-expanded="open"
+  >
+    <span class="text-body-m font-bold text-black">Ordinære åpningstider</span>
+    <i
+      class="fa-solid fa-chevron-down shrink-0 text-[14px] text-sky-blue-800 transition-transform duration-300 ease-out"
+      :class="open ? '-rotate-180' : ''"
+      aria-hidden="true"
+    ></i>
+  </button>
+
+  <div
+    class="grid transition-[grid-template-rows] duration-300 ease-out"
+    :class="open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
+  >
+    <div class="overflow-hidden">
+      <div class="px-4 pb-4 pt-1 bg-[#F6F6F6] rounded-b-[20px]">
+
+  <div class="overflow-hidden divide-y divide-neutral-200 [&>div:nth-child(odd)]:bg-[#F6F6F6] [&>div:nth-child(even)]:bg-white">
+
+      <div class="flex items-center justify-between gap-4 p-3 text-body-m">
+        <span class="font-bold text-black text-body-m">Mandag–torsdag</span>
+        <span class="font-bold shrink-0 text-black text-body-m">11:00 - 22:00</span>
+      </div>
+
+      <div class="flex items-center justify-between gap-4 p-3 text-body-m">
+        <span class="font-bold text-black text-body-m">Fredag</span>
+        <span class="font-bold shrink-0 text-black text-body-m">11:00 - 23:00</span>
+      </div>
+
+      <div class="flex items-center justify-between gap-4 p-3 text-body-m">
+        <span class="font-medium text-black text-body-m">Lørdag</span>
+        <span class="font-medium shrink-0 text-black text-body-m">10:00 - 23:00</span>
+      </div>
+
+      <div class="flex items-center justify-between gap-4 p-3 text-body-m">
+        <span class="font-medium text-black text-body-m">Søndag</span>
+        <span class="font-medium shrink-0 text-black text-body-m">12:00 - 20:00</span>
+      </div>
+
+  </div>
+
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+                <div class="rounded-[12px]" x-data="{ open: true }">
+  <button
+    type="button"
+    class="flex w-full items-center justify-between gap-3 px-4 py-5 text-left rounded-t-[20px] border border-neutral-200"
+    @click="open = !open"
+    :aria-expanded="open"
+  >
+    <span class="text-body-m font-bold text-black">Avvikende åpningstider</span>
+    <i
+      class="fa-solid fa-chevron-down shrink-0 text-[14px] text-sky-blue-800 transition-transform duration-300 ease-out"
+      :class="open ? '-rotate-180' : ''"
+      aria-hidden="true"
+    ></i>
+  </button>
+
+  <div
+    class="grid transition-[grid-template-rows] duration-300 ease-out"
+    :class="open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
+  >
+    <div class="overflow-hidden">
+      <div class="px-4 pb-4 pt-1 bg-[#F6F6F6] rounded-b-[20px]">
+
+  <div class="overflow-hidden divide-y divide-neutral-200 [&>div:nth-child(odd)]:bg-[#F6F6F6] [&>div:nth-child(even)]:bg-white">
+
+      <div class="flex items-center justify-between gap-4 p-3 text-body-m">
+        <span class="font-medium text-black text-body-m">31. desember til 1. januar</span>
+        <span class="font-medium shrink-0 text-black text-body-m">Stengt</span>
+      </div>
+
+  </div>
+
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+            </div>
+
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+        </div>
+
+        <div
+          data-opening-hours-card="94dbef13-c777-4e68-bcef-8a3bf3298bb2"
+          data-experience-slug="relax"
+          x-show="experienceVisible($el.dataset.experienceSlug)"
+        >
+
+
+
+
+
+
+
+
+
+
+  <div
+    class="flex flex-col overflow-hidden rounded-[20px] border-2 border-sky-blue-500 bg-white p-8"
+    x-data="{ open: false }"
+    data-opening-hours-card-inner
+  >
+    <button
+      type="button"
+      class="flex w-full items-center gap-4 text-left"
+      @click="open = !open"
+      :aria-expanded="open"
+    >
+
+        <span
+          class="flex size-22 shrink-0 items-center justify-center rounded-[16px] bg-purple-900 text-rosa-200"
+          aria-hidden="true"
+        >
+          <svg width="61" height="61" viewBox="0 0 61 61" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M22.7219 21.6656C21.75 20.9609 20.7173 20.3656 19.6299 19.8978L11.2954 16.01L10.6211 23.7006L12.6075 23.9922C15.6996 24.4417 18.6883 25.8632 21.2579 27.8922C21.4159 25.7356 21.9079 23.6156 22.7159 21.6656" fill="white"/>
+<path d="M22.7219 21.6656C21.75 20.9609 20.7173 20.3656 19.6299 19.8978L11.2954 16.01L10.6211 23.7006L12.6075 23.9922C15.6996 24.4417 18.6883 25.8632 21.2579 27.8922C21.4159 25.7356 21.9079 23.6156 22.7159 21.6656" fill="#FFDCDC"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M48.692 16.01L40.3574 19.8978C39.2761 20.3656 38.2434 20.967 37.2715 21.6656C38.0794 23.6095 38.5715 25.7296 38.7294 27.8922C41.2929 25.8632 44.2878 24.4417 47.3798 23.9922L49.3662 23.7006L48.692 16.01Z" fill="white"/>
+<path d="M48.692 16.01L40.3574 19.8978C39.2761 20.3656 38.2434 20.967 37.2715 21.6656C38.0794 23.6095 38.5715 25.7296 38.7294 27.8922C41.2929 25.8632 44.2878 24.4417 47.3798 23.9922L49.3662 23.7006L48.692 16.01Z" fill="#FFDCDC"/>
+<path d="M28.7244 40.0963L29.8361 47.7383L29.994 48.8318L30.152 47.7383L31.2636 40.0963C31.944 35.4188 34.8356 30.9539 38.7234 27.8861C38.4622 24.3081 37.308 20.8334 35.2669 18.0937L29.994 10.561L24.7212 18.0937C22.6801 20.8334 21.5259 24.3142 21.2646 27.8861C25.1525 30.9539 28.044 35.4188 28.7244 40.0963Z" fill="#987A9B"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M29.9932 48.8318L31.2628 40.1024C32.3927 32.3329 39.6094 25.1222 47.3729 23.9923L56.1023 22.7227L54.8327 31.452C53.7028 39.2155 46.4921 46.4323 38.7225 47.5622L29.9932 48.8379V48.8318Z" fill="#FFDCDC"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M29.9931 48.8318L21.2577 47.5561C13.4942 46.4262 6.27744 39.2094 5.14755 31.4459L3.87793 22.7166L12.6134 23.9862C20.3769 25.1161 27.5936 32.3328 28.7235 40.0963L29.9931 48.8257V48.8318Z" fill="#FFDCDC"/>
+<path d="M34.8896 41.5663C35.8312 35.1028 41.8331 29.101 48.2966 28.1594" stroke="#987A9B" stroke-width="2.52101" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+        </span>
+
+
+      <div class="flex min-w-0 flex-1 flex-col gap-2">
+        <div class="flex flex-col items-start gap-4">
+          <h3 class="text-h2 font-bold text-neutral-900">Relax</h3>
+
+
+          <div class="flex flex-wrap items-center gap-1" data-oh-meta-row>
+
+              <span data-oh-status class="inline-flex h-8 shrink-0 items-center rounded-full border-2 border-neutral-400 px-3 text-body-m font-medium text-neutral-600">
+                Stengt
+              </span>
+
+
+
+
+
+
+
+          </div>
+
+
+        </div>
+      </div>
+
+
+      <i
+        class="fa-solid fa-chevron-down shrink-0 text-[16px] text-sky-blue-800 transition-transform duration-300 ease-out"
+        :class="open ? '-rotate-180' : ''"
+        aria-hidden="true"
+      ></i>
+
+    </button>
+
+    <div
+      class="grid transition-[grid-template-rows] duration-300 ease-out"
+      :class="open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
+    >
+      <div class="overflow-hidden">
+        <div class="flex gap-4 pt-10">
+          <div class="flex min-w-0 flex-1 flex-col border-t border-neutral-200 pt-10">
+            <div class="flex flex-col gap-5">
+
+                <div class="rounded-[12px]" x-data="{ open: true }">
+  <button
+    type="button"
+    class="flex w-full items-center justify-between gap-3 px-4 py-5 text-left rounded-t-[20px] border border-neutral-200"
+    @click="open = !open"
+    :aria-expanded="open"
+  >
+    <span class="text-body-m font-bold text-black">Ordinære åpningstider</span>
+    <i
+      class="fa-solid fa-chevron-down shrink-0 text-[14px] text-sky-blue-800 transition-transform duration-300 ease-out"
+      :class="open ? '-rotate-180' : ''"
+      aria-hidden="true"
+    ></i>
+  </button>
+
+  <div
+    class="grid transition-[grid-template-rows] duration-300 ease-out"
+    :class="open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
+  >
+    <div class="overflow-hidden">
+      <div class="px-4 pb-4 pt-1 bg-[#F6F6F6] rounded-b-[20px]">
+
+  <div class="overflow-hidden divide-y divide-neutral-200 [&>div:nth-child(odd)]:bg-[#F6F6F6] [&>div:nth-child(even)]:bg-white">
+
+      <div class="flex items-center justify-between gap-4 p-3 text-body-m">
+        <span class="font-bold text-black text-body-m">Mandag</span>
+        <span class="font-bold shrink-0 text-black text-body-m">16:00 - 21:00</span>
+      </div>
+
+      <div class="flex items-center justify-between gap-4 p-3 text-body-m">
+        <span class="font-bold text-black text-body-m">Tirsdag–fredag</span>
+        <span class="font-bold shrink-0 text-black text-body-m">10:00 - 21:00</span>
+      </div>
+
+      <div class="flex items-center justify-between gap-4 p-3 text-body-m">
+        <span class="font-medium text-black text-body-m">Lørdag</span>
+        <span class="font-medium shrink-0 text-black text-body-m">10:00 - 18:00</span>
+      </div>
+
+      <div class="flex items-center justify-between gap-4 p-3 text-body-m">
+        <span class="font-medium text-black text-body-m">Søndag</span>
+        <span class="font-medium shrink-0 text-black text-body-m">10:00 - 18:00</span>
+      </div>
+
+  </div>
+
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+                <div class="rounded-[12px]" x-data="{ open: true }">
+  <button
+    type="button"
+    class="flex w-full items-center justify-between gap-3 px-4 py-5 text-left rounded-t-[20px] border border-neutral-200"
+    @click="open = !open"
+    :aria-expanded="open"
+  >
+    <span class="text-body-m font-bold text-black">Avvikende åpningstider</span>
+    <i
+      class="fa-solid fa-chevron-down shrink-0 text-[14px] text-sky-blue-800 transition-transform duration-300 ease-out"
+      :class="open ? '-rotate-180' : ''"
+      aria-hidden="true"
+    ></i>
+  </button>
+
+  <div
+    class="grid transition-[grid-template-rows] duration-300 ease-out"
+    :class="open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
+  >
+    <div class="overflow-hidden">
+      <div class="px-4 pb-4 pt-1 bg-[#F6F6F6] rounded-b-[20px]">
+
+  <div class="overflow-hidden divide-y divide-neutral-200 [&>div:nth-child(odd)]:bg-[#F6F6F6] [&>div:nth-child(even)]:bg-white">
+
+      <div class="flex items-center justify-between gap-4 p-3 text-body-m">
+        <span class="font-medium text-black text-body-m">31. desember til 1. januar</span>
+        <span class="font-medium shrink-0 text-black text-body-m">Stengt</span>
+      </div>
+
+  </div>
+
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+            </div>
+
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+        </div>
+
+        <div
+          data-opening-hours-card="d552852f-a21d-4e64-90f8-260caab8aa72"
+          data-experience-slug="shopping"
+          x-show="experienceVisible($el.dataset.experienceSlug)"
+        >
+
+
+
+
+
+
+
+
+
+
+  <div
+    class="flex flex-col overflow-hidden rounded-[20px] border-2 border-sky-blue-500 bg-white p-8"
+    x-data="{ open: false }"
+    data-opening-hours-card-inner
+  >
+    <button
+      type="button"
+      class="flex w-full items-center gap-4 text-left"
+      @click="open = !open"
+      :aria-expanded="open"
+    >
+
+        <span
+          class="flex size-22 shrink-0 items-center justify-center rounded-[16px] bg-rosa-100 text-rosa-700"
+          aria-hidden="true"
+        >
+          <svg width="61" height="61" viewBox="0 0 61 61" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M15.3418 9.99609L18.4764 31.5674H50.0649C52.0513 31.5674 53.7826 30.2128 54.2625 28.281L57.3303 9.99609H15.3418Z" fill="#F59898"/>
+<path d="M15.3418 9.99609L18.4764 31.5674H50.0649C52.0513 31.5674 53.7826 30.2128 54.2625 28.281L57.3303 9.99609H15.3418Z" stroke="#F59898" stroke-width="2.52101" stroke-linejoin="round"/>
+<path d="M25.1163 47.4832C25.1163 49.1598 23.7616 50.5145 22.085 50.5145C20.4084 50.5145 19.0537 49.1598 19.0537 47.4832C19.0537 45.8066 20.4084 44.4519 22.085 44.4519C23.7616 44.4519 25.1163 45.8066 25.1163 47.4832Z" stroke="#902626" stroke-width="2.52101" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M42.5509 47.4832C42.5509 49.1598 41.1962 50.5145 39.5196 50.5145C37.8429 50.5145 36.4883 49.1598 36.4883 47.4832C36.4883 45.8066 37.8429 44.4519 39.5196 44.4519C41.1962 44.4519 42.5509 45.8066 42.5509 47.4832Z" stroke="#902626" stroke-width="2.52101" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2.70605 11.0166H10.0322L14.2662 40.1449C14.5092 41.8337 15.9611 43.0911 17.6681 43.0911H47.7744" stroke="#902626" stroke-width="2.52101" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M10.7617 13.8171L13.8963 35.3885H45.4848C47.4712 35.3885 49.2025 34.0338 49.6764 32.102L52.7441 13.8171H10.7617Z" fill="#902626"/>
+<path d="M10.7617 13.8171L13.8963 35.3885H45.4848C47.4712 35.3885 49.2025 34.0338 49.6764 32.102L52.7441 13.8171H10.7617Z" stroke="#902626" stroke-width="2.52101" stroke-linejoin="round"/>
+<path d="M19.9521 21.532H23.6638" stroke="#FFDCDC" stroke-width="2.52101" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19.9521 27.9226H23.6638" stroke="#FFDCDC" stroke-width="2.52101" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30.1094 21.532H33.815" stroke="#FFDCDC" stroke-width="2.52101" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30.1094 27.9226H33.815" stroke="#FFDCDC" stroke-width="2.52101" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40.2607 21.532H43.9724" stroke="#FFDCDC" stroke-width="2.52101" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40.2607 27.9226H43.9724" stroke="#FFDCDC" stroke-width="2.52101" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+        </span>
+
+
+      <div class="flex min-w-0 flex-1 flex-col gap-2">
+        <div class="flex flex-col items-start gap-4">
+          <h3 class="text-h2 font-bold text-neutral-900">Shopping</h3>
+
+
+          <div class="flex flex-wrap items-center gap-1" data-oh-meta-row>
+
+              <span data-oh-status class="inline-flex h-8 shrink-0 items-center rounded-full border-2 border-neutral-400 px-3 text-body-m font-medium text-neutral-600">
+                Stengt
+              </span>
+
+
+
+
+
+
+
+              <p data-oh-subline class="text-body-m text-neutral-500">Åpner 10:00</p>
+
+          </div>
+
+
+        </div>
+      </div>
+
+
+      <i
+        class="fa-solid fa-chevron-down shrink-0 text-[16px] text-sky-blue-800 transition-transform duration-300 ease-out"
+        :class="open ? '-rotate-180' : ''"
+        aria-hidden="true"
+      ></i>
+
+    </button>
+
+    <div
+      class="grid transition-[grid-template-rows] duration-300 ease-out"
+      :class="open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
+    >
+      <div class="overflow-hidden">
+        <div class="flex gap-4 pt-10">
+          <div class="flex min-w-0 flex-1 flex-col border-t border-neutral-200 pt-10">
+            <div class="flex flex-col gap-5">
+
+                <div class="rounded-[12px]" x-data="{ open: true }">
+  <button
+    type="button"
+    class="flex w-full items-center justify-between gap-3 px-4 py-5 text-left rounded-t-[20px] border border-neutral-200"
+    @click="open = !open"
+    :aria-expanded="open"
+  >
+    <span class="text-body-m font-bold text-black">Ordinære åpningstider</span>
+    <i
+      class="fa-solid fa-chevron-down shrink-0 text-[14px] text-sky-blue-800 transition-transform duration-300 ease-out"
+      :class="open ? '-rotate-180' : ''"
+      aria-hidden="true"
+    ></i>
+  </button>
+
+  <div
+    class="grid transition-[grid-template-rows] duration-300 ease-out"
+    :class="open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
+  >
+    <div class="overflow-hidden">
+      <div class="px-4 pb-4 pt-1 bg-[#F6F6F6] rounded-b-[20px]">
+
+  <div class="overflow-hidden divide-y divide-neutral-200 [&>div:nth-child(odd)]:bg-[#F6F6F6] [&>div:nth-child(even)]:bg-white">
+
+      <div class="flex items-center justify-between gap-4 p-3 text-body-m">
+        <span class="font-bold text-black text-body-m">Mandag–fredag</span>
+        <span class="font-bold shrink-0 text-black text-body-m">10:00 - 21:00</span>
+      </div>
+
+      <div class="flex items-center justify-between gap-4 p-3 text-body-m">
+        <span class="font-medium text-black text-body-m">Lørdag</span>
+        <span class="font-medium shrink-0 text-black text-body-m">10:00 - 18:00</span>
+      </div>
+
+      <div class="flex items-center justify-between gap-4 p-3 text-body-m">
+        <span class="font-medium text-black text-body-m">Søndag</span>
+        <span class="font-medium shrink-0 text-black text-body-m">Stengt</span>
+      </div>
+
+  </div>
+
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+            </div>
+
+
+              <div class="mt-10 flex flex-col gap-2 border-t border-neutral-200 pt-3">
+
+
+
+
+
+                  <div class="flex w-fit items-center gap-3 rounded-full bg-sky-blue-100 py-2 px-3 text-body-m leading-none">
+                    <svg class="size-6 shrink-0" xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none"><path d="M10.6444 3.75C10.6444 3.05859 11.203 2.5 11.8944 2.5H13.1444C13.8358 2.5 14.3944 3.05859 14.3944 3.75V9.25391L19.16 6.50391C19.7577 6.16016 20.5233 6.36328 20.8671 6.96094L21.4921 8.04297C21.8358 8.64062 21.6327 9.40625 21.035 9.75L16.2694 12.5L21.035 15.25C21.6327 15.5938 21.8397 16.3594 21.4921 16.957L20.8671 18.0391C20.5233 18.6367 19.7577 18.8438 19.16 18.4961L14.3944 15.7461V21.25C14.3944 21.9414 13.8358 22.5 13.1444 22.5H11.8944C11.203 22.5 10.6444 21.9414 10.6444 21.25V15.7461L5.87879 18.4961C5.28114 18.8398 4.51551 18.6367 4.17176 18.0391L3.54676 16.957C3.20301 16.3594 3.40614 15.5938 4.00379 15.25L8.76942 12.5L4.00379 9.75C3.40614 9.40625 3.20301 8.64062 3.54676 8.04297L4.17176 6.96094C4.51551 6.36328 5.28114 6.16016 5.87879 6.50391L10.6444 9.25391V3.75Z" fill="#0089FC"/></svg>
+                    <p class="text-black">Enkelte butikker har avvikende åpningstider.</p>
+                  </div>
+
+              </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+        </div>
+
+    </div>
+
+    <div
+      class="site-container-sm flex flex-col gap-3"
+      x-show="dateViewActive"
+      x-cloak
+      :class="{ 'opacity-60 pointer-events-none': loading }"
+    >
+
+        <div
+          data-opening-hours-date-card="37025aeb-a28d-46ef-9bdd-70ade2f2c02f"
+          data-experience-slug="badeland"
+          x-show="experienceVisible($el.dataset.experienceSlug)"
+        >
+
+
+
+
+
+
+
+  <article
+    class="overflow-hidden rounded-[20px] bg-white shadow-sm ring-1 ring-black/5"
+    data-opening-hours-date-card-inner
+  >
+    <div class="flex items-start gap-3 px-4 py-4 lg:gap-4 lg:px-5 lg:py-5">
+
+        <span
+          class="flex size-22 shrink-0 items-center justify-center rounded-[16px] bg-sky-blue-800 text-white"
+          aria-hidden="true"
+        >
+          <svg width="61" height="61" viewBox="0 0 61 61" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_983_4771)">
+<path d="M22.4065 15.9188V55.21" stroke="#5A6FB7" stroke-width="2.84297" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34.8415 34.4163L14.9104 27.1631C11.466 25.9299 9.67395 22.1454 10.901 18.701C12.1342 15.2566 15.9188 13.4646 19.3631 14.6917L39.2943 21.9449C42.7387 23.172 44.5307 26.9626 43.3036 30.407C42.0704 33.8514 38.2859 35.6434 34.8415 34.4163Z" fill="#5A6FB7"/>
+<path d="M34.3677 20.3472L14.4426 13.094C10.9982 11.8609 9.20618 8.07631 10.4333 4.63195C11.6604 1.18758 15.451 -0.610537 18.8954 0.622631L38.8265 7.87585C42.2709 9.10901 44.0629 12.8936 42.8358 16.3379C41.6087 19.7823 37.8181 21.5743 34.3737 20.3472" fill="#5A6FB7"/>
+<path d="M43.7471 51.4984L14.7099 41.0924C11.2656 39.8592 9.47351 36.0747 10.7006 32.6303C11.9338 29.186 15.7183 27.3939 19.1627 28.621L48.1998 39.027C51.6442 40.2602 53.4363 44.0447 52.2031 47.4891C50.9699 50.9335 47.1854 52.7255 43.741 51.4923" fill="#5A6FB7"/>
+<path d="M51.9842 47.3919C50.8847 50.4778 47.4889 52.0816 44.4029 50.982C41.317 49.8825 39.7133 46.4868 40.8128 43.4008C41.9184 40.3148 45.3081 38.7111 48.394 39.8106C51.48 40.9162 53.0837 44.3059 51.9842 47.3919Z" fill="#5A6FB7"/>
+<path d="M16.593 15.9188V57.3666" stroke="#B4E7F9" stroke-width="2.97054" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M31.2392 37.3018L11.3081 30.0486C7.8637 28.8154 6.07166 25.0309 7.29875 21.5865C8.52584 18.1421 12.3165 16.3501 15.7608 17.5772L35.692 24.8304C39.1364 26.0636 40.9284 29.8481 39.7013 33.2925C38.4681 36.7369 34.6836 38.5289 31.2392 37.3018Z" fill="#B4E7F9"/>
+<path d="M30.7714 23.2266L10.8403 15.9734C7.39593 14.7403 5.60388 10.9496 6.83098 7.51134C8.06415 4.06697 11.8548 2.26886 15.2991 3.50203L35.2303 10.7552C38.6747 11.9823 40.4667 15.773 39.2396 19.2173C38.0064 22.6617 34.2219 24.4537 30.7775 23.2266" fill="#B4E7F9"/>
+<path d="M40.1448 54.3778L11.1076 43.9779C7.66326 42.7447 5.87122 38.9602 7.09831 35.5158C8.33148 32.0715 12.116 30.2794 15.5604 31.5065L44.5976 41.9125C48.0419 43.1457 49.834 46.9302 48.6069 50.3746C47.3737 53.819 43.5892 55.611 40.1448 54.3839" fill="#B4E7F9"/>
+<path d="M48.3819 50.2713C47.2824 53.3573 43.8866 54.961 40.8006 53.8615C37.7147 52.7559 36.111 49.3662 37.2105 46.2803C38.3161 43.1943 41.7058 41.5906 44.7917 42.6901C47.8777 43.7957 49.4814 47.1854 48.3819 50.2713Z" stroke="#1F1D8C" stroke-width="2.52101" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21.8901 34.4223L7.56592 29.3074" stroke="#1F1D8C" stroke-width="2.52101" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M35.461 16.1982C34.7078 14.7646 33.3167 14.4669 33.3167 14.4669" stroke="#1F1D8C" stroke-width="2.66073" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4.56 5.32"/>
+<path d="M12.3528 56.097C14.8373 56.097 14.8373 58.9764 17.3219 58.9764C19.8065 58.9764 19.8065 56.097 22.291 56.097C24.7756 56.097 24.7756 58.9764 27.2601 58.9764C29.7447 58.9764 29.7447 56.097 32.2293 56.097C34.7138 56.097 34.7138 58.9764 37.2045 58.9764C39.6951 58.9764 39.689 56.097 42.1736 56.097C44.6581 56.097 44.6642 58.9764 47.1488 58.9764C49.6333 58.9764 49.6394 56.097 52.124 56.097" stroke="#B4E7F9" stroke-width="2.52101" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="clip0_983_4771">
+<rect width="60.7472" height="60.7472" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+
+        </span>
+
+
+      <div class="flex min-w-0 flex-1 flex-col gap-2">
+        <h3 class="text-h4 font-bold text-sky-blue-900 lg:text-h3">Badeland</h3>
+
+        <div class="flex flex-wrap items-center gap-2 text-body-m text-neutral-600">
+          <span
+            data-oh-date-label
+            class="inline-flex h-8 shrink-0 items-center rounded-full px-3 py-1.5 border-1 border-[#3F32CD] font-medium text-[#5858F2]"
+          >
+            Torsdag 31. des.
+          </span>
+
+          <span aria-hidden="true">·</span>
+          <span data-oh-day-summary class="font-medium text-neutral-600">Stengt</span>
+
+        </div>
+      </div>
+    </div>
+
+
+      <div class="flex flex-col gap-2 border-t border-neutral-100 px-4 py-4 lg:px-5 lg:py-5">
+
+
+
+
+
+          <div class="flex w-fit items-center gap-3 rounded-full bg-sky-blue-100 py-2 px-3 text-body-m leading-none">
+            <svg class="size-6 shrink-0" xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none"><path d="M10.6444 3.75C10.6444 3.05859 11.203 2.5 11.8944 2.5H13.1444C13.8358 2.5 14.3944 3.05859 14.3944 3.75V9.25391L19.16 6.50391C19.7577 6.16016 20.5233 6.36328 20.8671 6.96094L21.4921 8.04297C21.8358 8.64062 21.6327 9.40625 21.035 9.75L16.2694 12.5L21.035 15.25C21.6327 15.5938 21.8397 16.3594 21.4921 16.957L20.8671 18.0391C20.5233 18.6367 19.7577 18.8438 19.16 18.4961L14.3944 15.7461V21.25C14.3944 21.9414 13.8358 22.5 13.1444 22.5H11.8944C11.203 22.5 10.6444 21.9414 10.6444 21.25V15.7461L5.87879 18.4961C5.28114 18.8398 4.51551 18.6367 4.17176 18.0391L3.54676 16.957C3.20301 16.3594 3.40614 15.5938 4.00379 15.25L8.76942 12.5L4.00379 9.75C3.40614 9.40625 3.20301 8.64062 3.54676 8.04297L4.17176 6.96094C4.51551 6.36328 5.28114 6.16016 5.87879 6.50391L10.6444 9.25391V3.75Z" fill="#0089FC"/></svg>
+            <p class="text-black">*timen fra 20-21 er voksensvømming og har 18-års aldersgrense.</p>
+          </div>
+
+      </div>
+
+  </article>
+
+
+        </div>
+
+        <div
+          data-opening-hours-date-card="1a9a7007-befd-4586-9209-26d6e7bd9717"
+          data-experience-slug="karaoke"
+          x-show="experienceVisible($el.dataset.experienceSlug)"
+        >
+
+
+
+
+
+
+
+  <article
+    class="overflow-hidden rounded-[20px] bg-white shadow-sm ring-1 ring-black/5"
+    data-opening-hours-date-card-inner
+  >
+    <div class="flex items-start gap-3 px-4 py-4 lg:gap-4 lg:px-5 lg:py-5">
+
+        <span
+          class="flex size-22 shrink-0 items-center justify-center rounded-[16px] bg-rosa-200 text-purple-900"
+          aria-hidden="true"
+        >
+          <svg width="61" height="61" viewBox="0 0 61 61" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M14.175 45.7947C12.6288 47.4839 12.6914 50.0937 14.3091 51.7204L16.5972 54.0174C18.2149 55.6441 20.8337 55.7066 22.5319 54.1604C37.7261 40.289 36.2335 41.6565 39.165 38.9751L29.3603 29.1704L14.175 45.7947Z" fill="#360D3D"/>
+<path d="M51.8569 16.4697C47.6651 12.2868 40.8723 12.2868 36.6895 16.4697L36.2783 16.8808L51.4457 32.0482L51.8569 31.6371C56.0487 27.4453 56.0487 20.6615 51.8569 16.4697ZM48.9163 34.5865L33.74 19.4191L31.9256 21.2335C29.7806 23.3786 28.9047 26.3191 29.2979 29.1077L39.2189 39.0286C42.0074 39.4219 44.948 38.546 47.093 36.4009L48.9163 34.5865Z" fill="#805E83"/>
+<path d="M26.0664 11.3155C26.2107 11.4313 26.2942 11.6059 26.2942 11.7901V17.561C26.2942 18.4001 25.4779 19.0797 24.4718 19.0797C23.4657 19.0797 22.6494 18.4001 22.6494 17.561C22.6494 16.722 23.4657 16.0424 24.4718 16.0424C24.6844 16.0424 24.8894 16.0727 25.0793 16.1297V13.9143L20.827 14.8597V18.776C20.827 19.6151 20.0107 20.2947 19.0045 20.2947C17.9984 20.2947 17.1821 19.6151 17.1821 18.776C17.1821 17.9369 17.9984 17.2573 19.0045 17.2573C19.2172 17.2573 19.4222 17.2877 19.612 17.3446V13.005C19.612 12.7203 19.8094 12.4735 20.0885 12.4127L25.5558 11.1978C25.7361 11.1579 25.924 11.2016 26.0683 11.3174L26.0664 11.3155Z" fill="#360D3D"/>
+<path d="M16.1582 27.0422C16.3062 27.1561 16.3917 27.3326 16.3917 27.5205V29.343C16.3917 29.622 16.2018 29.865 15.9323 29.9314L13.9618 30.425V34.5065C13.9618 35.5126 13.0107 36.3289 11.8356 36.3289C10.6605 36.3289 9.70947 35.5126 9.70947 34.5065C9.70947 33.5003 10.6605 32.684 11.8356 32.684C12.1621 32.684 12.4716 32.7467 12.7468 32.8587V28.128C12.7468 27.849 12.9367 27.606 13.2062 27.5395L15.6361 26.932C15.8184 26.8865 16.0101 26.9283 16.1582 27.0422Z" fill="#360D3D"/>
+<path d="M50.3772 42.7764C50.5215 42.8922 50.605 43.0669 50.605 43.251V49.022C50.605 49.8611 49.7887 50.5407 48.7826 50.5407C47.7765 50.5407 46.9602 49.8611 46.9602 49.022C46.9602 48.1829 47.7765 47.5033 48.7826 47.5033C48.9952 47.5033 49.2002 47.5337 49.3901 47.5906V45.3753L45.1378 46.3206V50.2369C45.1378 51.076 44.3215 51.7556 43.3153 51.7556C42.3092 51.7556 41.4929 51.076 41.4929 50.2369C41.4929 49.3979 42.3092 48.7182 43.3153 48.7182C43.528 48.7182 43.733 48.7486 43.9228 48.8056V44.4659C43.9228 44.1812 44.1202 43.9344 44.3993 43.8737L49.8665 42.6587C50.0469 42.6189 50.2348 42.6625 50.3791 42.7783L50.3772 42.7764Z" fill="#360D3D"/>
+<path d="M45.3499 7.90369C45.2835 7.72524 45.1126 7.60754 44.9228 7.60754C44.7329 7.60754 44.5621 7.72524 44.4956 7.90369L43.3699 10.9145L40.3591 12.0402C40.1807 12.1066 40.063 12.2775 40.063 12.4673C40.063 12.6572 40.1807 12.828 40.3591 12.8944L43.3699 14.0221L44.4975 17.0329C44.5621 17.2094 44.7329 17.3271 44.9228 17.3271C45.1126 17.3271 45.2835 17.2094 45.3499 17.031L46.4775 14.0202L49.4883 12.8925C49.6648 12.828 49.7825 12.6572 49.7825 12.4673C49.7825 12.2775 49.6648 12.1066 49.4864 12.0402L46.4756 10.9145L45.3499 7.90369Z" fill="#360D3D"/>
+</svg>
+
+        </span>
+
+
+      <div class="flex min-w-0 flex-1 flex-col gap-2">
+        <h3 class="text-h4 font-bold text-sky-blue-900 lg:text-h3">Karaoke</h3>
+
+        <div class="flex flex-wrap items-center gap-2 text-body-m text-neutral-600">
+          <span
+            data-oh-date-label
+            class="inline-flex h-8 shrink-0 items-center rounded-full px-3 py-1.5 border-1 border-[#3F32CD] font-medium text-[#5858F2]"
+          >
+            Torsdag 31. des.
+          </span>
+
+          <span aria-hidden="true">·</span>
+          <span data-oh-day-summary class="font-medium text-neutral-600">Stengt</span>
+
+        </div>
+      </div>
+    </div>
+
+
+  </article>
+
+
+        </div>
+
+        <div
+          data-opening-hours-date-card="869cf768-68a8-4122-96f6-19b70dd83e96"
+          data-experience-slug="skoytebane"
+          x-show="experienceVisible($el.dataset.experienceSlug)"
+        >
+
+
+
+
+
+
+
+  <article
+    class="overflow-hidden rounded-[20px] bg-white shadow-sm ring-1 ring-black/5"
+    data-opening-hours-date-card-inner
+  >
+    <div class="flex items-start gap-3 px-4 py-4 lg:gap-4 lg:px-5 lg:py-5">
+
+        <span
+          class="flex size-22 shrink-0 items-center justify-center rounded-[16px] bg-sky-blue-300 text-sky-blue-900"
+          aria-hidden="true"
+        >
+          <svg width="61" height="61" viewBox="0 0 61 61" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M32.0959 15.3053V14.2969C32.0959 13.7562 32.3086 13.2338 32.6973 12.8511C33.4992 12.0492 33.9548 10.9558 33.9548 9.81982C33.9548 8.75067 33.0861 7.88806 32.0231 7.88806H12.7054C11.6363 7.88806 10.7737 8.75675 10.7737 9.81982V11.0651C10.7737 11.4053 10.9073 11.7334 11.1503 11.9763L12.2498 13.0759C12.4928 13.3189 12.6265 13.6408 12.6265 13.9871V27.7585C12.6265 28.0987 12.4928 28.4267 12.2498 28.6697L11.1503 29.7692C10.9073 30.0122 10.7737 30.3342 10.7737 30.6804V39.2883C10.7737 41.4084 12.4928 43.1336 14.6129 43.1336H52.6164C53.6916 43.1336 54.5603 42.2649 54.5603 41.1897C54.5603 39.5556 54.3112 38.0794 52.8107 37.4233L39.3613 31.5916L36.895 30.0243C34.5562 28.5421 33.0436 26.0515 32.8006 23.2935L32.102 15.3114L32.0959 15.3053Z" fill="#5A6FB7"/>
+<path d="M13.4526 10.0506H9.74707V6.339C9.74707 5.31237 10.5793 4.48621 11.5999 4.48621C12.6204 4.48621 13.4526 5.31844 13.4526 6.339V10.0446V10.0506Z" fill="#5A6FB7"/>
+<path d="M29.5203 32.7215V30.3159C29.5203 29.5444 29.2165 28.8033 28.6698 28.2566L27.6675 27.2482V17.0487L29.5203 15.1959V13.4221C29.5203 12.353 28.6516 11.4904 27.5885 11.4904H8.27698C7.20782 11.4904 6.34521 12.359 6.34521 13.4221V14.6674C6.34521 15.0076 6.47886 15.3357 6.72185 15.5786L7.82137 16.6782C8.06436 16.9212 8.198 17.2492 8.198 17.5894V31.3608C8.198 31.701 8.06436 32.029 7.82137 32.272L6.72185 33.3715C6.47886 33.6145 6.34521 33.9364 6.34521 34.2827V42.8906C6.34521 45.3994 8.39847 47.4527 10.9073 47.4527H48.1879C49.658 47.4527 50.8486 46.2621 50.8486 44.792C50.8486 43.1579 49.8767 41.6756 48.3762 41.0256L34.9207 35.2L29.5203 32.7337V32.7215Z" fill="#1F1D8C"/>
+<path d="M33.9487 35.3944L33.3959 35.9471L30.2735 39.0696C29.4412 39.9018 28.0926 39.9018 27.2604 39.0696C26.4282 38.2373 26.4282 36.8887 27.2604 36.0565L29.8725 33.4504L33.9487 35.4004V35.3944Z" fill="#1F1D8C"/>
+<path d="M33.9487 35.3944L33.3959 35.9471L30.2735 39.0696C29.4412 39.9018 28.0926 39.9018 27.2604 39.0696C26.4282 38.2373 26.4282 36.8887 27.2604 36.0565L29.8725 33.4504L33.9487 35.4004V35.3944Z" fill="#1F1D8C" stroke="#B4E7F9" stroke-width="1.45186" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.198 25.4987H11.9036" stroke="#B4E7F9" stroke-width="2.52101" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.40454 17.8688H18.8227" stroke="#B4E7F9" stroke-width="2.52101" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.12109 6.95251C9.97381 6.95251 10.6698 7.64865 10.6699 8.50134V11.9037H7.57227V8.50134C7.5724 7.64331 8.26784 6.95265 9.12109 6.95251Z" fill="#1F1D8C" stroke="#1F1D8C" stroke-width="0.607472"/>
+<path d="M53.078 46.7236H48.686V49.7488C48.686 50.6358 47.9692 51.3586 47.0762 51.3586H38.7903V46.7236H34.1553V51.3586H14.6858V46.7236H10.0508V51.3586H4.48633V55.9937H51.043C51.1645 55.9937 51.2799 55.9694 51.3953 55.9268L51.8874 55.7324C55.6598 54.2198 56.3341 49.1657 53.078 46.7236Z" fill="#5A6FB7"/>
+</svg>
+
+        </span>
+
+
+      <div class="flex min-w-0 flex-1 flex-col gap-2">
+        <h3 class="text-h4 font-bold text-sky-blue-900 lg:text-h3">Skøytebane</h3>
+
+        <div class="flex flex-wrap items-center gap-2 text-body-m text-neutral-600">
+          <span
+            data-oh-date-label
+            class="inline-flex h-8 shrink-0 items-center rounded-full px-3 py-1.5 border-1 border-[#3F32CD] font-medium text-[#5858F2]"
+          >
+            Torsdag 31. des.
+          </span>
+
+          <span aria-hidden="true">·</span>
+          <span data-oh-day-summary class="font-medium text-neutral-600">Stengt</span>
+
+        </div>
+      </div>
+    </div>
+
+
+      <div class="flex flex-col gap-2 border-t border-neutral-100 px-4 py-4 lg:px-5 lg:py-5">
+
+
+
+
+
+          <div class="flex w-fit items-center gap-3 rounded-full bg-sky-blue-100 py-2 px-3 text-body-m leading-none">
+            <svg class="size-6 shrink-0" xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none"><path d="M10.6444 3.75C10.6444 3.05859 11.203 2.5 11.8944 2.5H13.1444C13.8358 2.5 14.3944 3.05859 14.3944 3.75V9.25391L19.16 6.50391C19.7577 6.16016 20.5233 6.36328 20.8671 6.96094L21.4921 8.04297C21.8358 8.64062 21.6327 9.40625 21.035 9.75L16.2694 12.5L21.035 15.25C21.6327 15.5938 21.8397 16.3594 21.4921 16.957L20.8671 18.0391C20.5233 18.6367 19.7577 18.8438 19.16 18.4961L14.3944 15.7461V21.25C14.3944 21.9414 13.8358 22.5 13.1444 22.5H11.8944C11.203 22.5 10.6444 21.9414 10.6444 21.25V15.7461L5.87879 18.4961C5.28114 18.8398 4.51551 18.6367 4.17176 18.0391L3.54676 16.957C3.20301 16.3594 3.40614 15.5938 4.00379 15.25L8.76942 12.5L4.00379 9.75C3.40614 9.40625 3.20301 8.64062 3.54676 8.04297L4.17176 6.96094C4.51551 6.36328 5.28114 6.16016 5.87879 6.50391L10.6444 9.25391V3.75Z" fill="#0089FC"/></svg>
+            <p class="text-black">Alle billetter til ishallen kjøpes i informasjonen i Badeland. Mandager: vennligst ring 90232239 for kjøp av billetter. Iskanten holder sesongåpent. Stenger hvert år 2. påskedag og åpner igjen ved skolestart i august.</p>
+          </div>
+
+      </div>
+
+  </article>
+
+
+        </div>
+
+        <div
+          data-opening-hours-date-card="f73eecab-83d3-4401-986f-63d2031684f6"
+          data-experience-slug="bowling"
+          x-show="experienceVisible($el.dataset.experienceSlug)"
+        >
+
+
+
+
+
+
+
+  <article
+    class="overflow-hidden rounded-[20px] bg-white shadow-sm ring-1 ring-black/5"
+    data-opening-hours-date-card-inner
+  >
+    <div class="flex items-start gap-3 px-4 py-4 lg:gap-4 lg:px-5 lg:py-5">
+
+        <span
+          class="flex size-22 shrink-0 items-center justify-center rounded-[16px] bg-mint-800 text-white"
+          aria-hidden="true"
+        >
+          <svg width="61" height="61" viewBox="0 0 61 61" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M40.3209 40.6977C40.3209 49.9252 32.8429 57.4031 23.6154 57.4031C14.3879 57.4031 6.91602 49.9252 6.91602 40.6977C6.91602 31.4702 14.394 23.9922 23.6215 23.9922C32.849 23.9922 40.327 31.4702 40.327 40.6977" fill="#4C8B74"/>
+<path d="M50.1984 26.5557C48.5157 23.1599 47.6288 19.4361 47.6288 15.6455C47.7563 13.2824 47.8839 10.1783 48.3456 8.44089C48.6432 7.32922 48.6918 6.1568 48.382 5.04512C47.4405 1.65543 44.5003 2.07458 44.5003 2.07458C44.5003 2.07458 41.2503 1.61291 40.4849 5.59185C40.3027 6.54558 40.412 7.52968 40.6611 8.46519C41.1227 10.2147 41.4629 13.3371 41.3718 15.6455C41.3718 19.4361 40.4788 23.1599 38.8022 26.5557C38.1887 27.7949 37.5508 29.2043 36.9737 30.6926C39.0695 33.4809 40.327 36.9435 40.327 40.7037C40.327 44.7495 38.869 48.4368 36.4756 51.3284C36.4756 51.3527 36.4756 51.377 36.4756 51.4013C36.506 51.4924 36.5242 51.5775 36.5546 51.6686C37.5569 54.5419 39.1242 57.4092 41.3718 57.4092H47.6348C49.8825 57.4092 51.2189 54.5419 52.2213 51.6686C53.2175 48.8195 53.667 45.8065 53.667 42.7874V38.6201C53.5577 34.6533 51.8872 29.9575 50.2045 26.5618" fill="#B8E8D4"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M13.5928 35.4491C13.5928 33.8697 14.8745 32.5879 16.454 32.5879C18.0334 32.5879 19.3152 33.8697 19.3152 35.4491C19.3152 37.0285 18.0334 38.3103 16.454 38.3103C14.8745 38.3103 13.5928 37.0285 13.5928 35.4491Z" fill="#D0E8F9"/>
+<path d="M13.5928 35.4491C13.5928 33.8697 14.8745 32.5879 16.454 32.5879C18.0334 32.5879 19.3152 33.8697 19.3152 35.4491C19.3152 37.0285 18.0334 38.3103 16.454 38.3103C14.8745 38.3103 13.5928 37.0285 13.5928 35.4491Z" fill="#B8E8D4"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M19.3213 29.7206C19.3213 28.1411 20.6031 26.8594 22.1825 26.8594C23.7619 26.8594 25.0437 28.1411 25.0437 29.7206C25.0437 31.3 23.7619 32.5818 22.1825 32.5818C20.6031 32.5818 19.3213 31.3 19.3213 29.7206Z" fill="#D0E8F9"/>
+<path d="M19.3213 29.7206C19.3213 28.1411 20.6031 26.8594 22.1825 26.8594C23.7619 26.8594 25.0437 28.1411 25.0437 29.7206C25.0437 31.3 23.7619 32.5818 22.1825 32.5818C20.6031 32.5818 19.3213 31.3 19.3213 29.7206Z" fill="#B8E8D4"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M23.1357 37.3685C23.1357 35.7891 24.4175 34.5073 25.9969 34.5073C27.5764 34.5073 28.8581 35.7891 28.8581 37.3685C28.8581 38.9479 27.5764 40.2297 25.9969 40.2297C24.4175 40.2297 23.1357 38.9479 23.1357 37.3685Z" fill="#D0E8F9"/>
+<path d="M23.1357 37.3685C23.1357 35.7891 24.4175 34.5073 25.9969 34.5073C27.5764 34.5073 28.8581 35.7891 28.8581 37.3685C28.8581 38.9479 27.5764 40.2297 25.9969 40.2297C24.4175 40.2297 23.1357 38.9479 23.1357 37.3685Z" fill="#B8E8D4"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M41.002 20.1832H47.994C47.757 18.8103 47.6295 17.0486 47.6295 15.6454C47.6659 14.9893 47.7024 14.2786 47.7449 13.5557H41.3421C41.3786 14.2846 41.3907 14.9954 41.3664 15.6454C41.3664 17.0486 41.2449 18.8103 41.002 20.1832Z" fill="#4C8B74"/>
+<path d="M41.002 20.1832H47.994C47.757 18.8103 47.6295 17.0486 47.6295 15.6454C47.6659 14.9893 47.7024 14.2786 47.7449 13.5557H41.3421C41.3786 14.2846 41.3907 14.9954 41.3664 15.6454C41.3664 17.0486 41.2449 18.8103 41.002 20.1832Z" stroke="#4C8B74" stroke-width="1.59158" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M48.4072 49.913C49.4035 47.064 49.853 44.0509 49.853 41.0318V36.8645" stroke="#70AA94" stroke-width="2.52101" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+        </span>
+
+
+      <div class="flex min-w-0 flex-1 flex-col gap-2">
+        <h3 class="text-h4 font-bold text-sky-blue-900 lg:text-h3">Bowling</h3>
+
+        <div class="flex flex-wrap items-center gap-2 text-body-m text-neutral-600">
+          <span
+            data-oh-date-label
+            class="inline-flex h-8 shrink-0 items-center rounded-full px-3 py-1.5 border-1 border-[#3F32CD] font-medium text-[#5858F2]"
+          >
+            Torsdag 31. des.
+          </span>
+
+          <span aria-hidden="true">·</span>
+          <span data-oh-day-summary class="font-medium text-neutral-600">Stengt</span>
+
+        </div>
+      </div>
+    </div>
+
+
+  </article>
+
+
+        </div>
+
+        <div
+          data-opening-hours-date-card="370c27d0-9c8b-4576-adbe-ef206bd54f6e"
+          data-experience-slug="mat-drikke"
+          x-show="experienceVisible($el.dataset.experienceSlug)"
+        >
+
+
+
+
+
+
+
+  <article
+    class="overflow-hidden rounded-[20px] bg-white shadow-sm ring-1 ring-black/5"
+    data-opening-hours-date-card-inner
+  >
+    <div class="flex items-start gap-3 px-4 py-4 lg:gap-4 lg:px-5 lg:py-5">
+
+        <span
+          class="flex size-22 shrink-0 items-center justify-center rounded-[16px] bg-sunshine-200 text-sunshine-900"
+          aria-hidden="true"
+        >
+          <svg width="61" height="61" viewBox="0 0 61 61" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M6.46094 17.0912C6.46094 18.3536 7.47655 19.3692 8.73896 19.3692L11.4156 50.1414C11.615 52.4954 13.5892 54.2988 15.9527 54.2988H22.7013C22.5115 53.53 22.4071 52.7232 22.4071 51.8974C22.4071 50.8818 22.7013 49.9326 23.2044 49.1353C22.7013 48.1766 22.4071 47.0946 22.4071 45.9366C22.4071 44.4559 22.8817 43.0891 23.679 41.969C22.8817 40.792 22.4071 39.3778 22.4071 37.8401C22.4071 36.274 22.6254 34.2143 23.7644 32.2305C25.5963 29.0318 30.0384 23.7069 38.8278 22.5964L39.1126 19.3692C40.375 19.3692 41.3906 18.3536 41.3906 17.0912C41.3906 15.8287 40.375 14.8131 39.1126 14.8131H25.5773L27.0485 9.29843C27.134 8.96621 27.4377 8.73841 27.7794 8.73841H30.7598C32.0222 8.73841 33.0378 7.7228 33.0378 6.46039C33.0378 5.19799 32.0222 4.18237 30.7598 4.18237H27.7794C25.3685 4.18237 23.2613 5.80546 22.6444 8.13094L20.8599 14.8131H8.73896C7.47655 14.8131 6.46094 15.8287 6.46094 17.0912Z" fill="#70AA94"/>
+<path d="M27.6178 51.2425C27.2571 51.2425 26.9629 51.5367 26.9629 51.8974C26.9629 54.8968 29.3928 57.3172 32.3827 57.3172H51.9072C54.9066 57.3172 57.327 54.8873 57.327 51.8974C57.327 51.5367 57.0328 51.2425 56.6721 51.2425H27.5988H27.6178ZM26.9629 37.8306C26.9629 39.3683 28.2063 40.6117 29.744 40.6117H54.5649C56.1026 40.6117 57.346 39.3683 57.346 37.8306C57.346 36.6632 57.1751 35.4957 56.5961 34.4895C55.0964 31.8793 51.0909 26.9531 42.1592 26.9436C33.2274 26.9531 29.2219 31.8793 27.7222 34.4895C27.1432 35.5052 26.9724 36.6632 26.9724 37.8306H26.9629ZM26.9629 45.9271C26.9629 47.1895 27.9785 48.2051 29.2409 48.2051H55.0585C56.3209 48.2051 57.3365 47.1895 57.3365 45.9271C57.3365 44.6647 56.3209 43.6491 55.0585 43.6491H29.2409C27.9785 43.6491 26.9629 44.6647 26.9629 45.9271ZM42.1497 29.9999C42.5525 29.9999 42.9388 30.1599 43.2236 30.4448C43.5084 30.7296 43.6684 31.1158 43.6684 31.5186C43.6684 31.9214 43.5084 32.3077 43.2236 32.5925C42.9388 32.8773 42.5525 33.0373 42.1497 33.0373C41.7469 33.0373 41.3606 32.8773 41.0758 32.5925C40.791 32.3077 40.631 31.9214 40.631 31.5186C40.631 31.1158 40.791 30.7296 41.0758 30.4448C41.3606 30.1599 41.7469 29.9999 42.1497 29.9999ZM33.0376 34.556C33.0376 34.1532 33.1976 33.7669 33.4824 33.4821C33.7672 33.1973 34.1535 33.0373 34.5563 33.0373C34.9591 33.0373 35.3454 33.1973 35.6302 33.4821C35.915 33.7669 36.075 34.1532 36.075 34.556C36.075 34.9588 35.915 35.345 35.6302 35.6299C35.3454 35.9147 34.9591 36.0747 34.5563 36.0747C34.1535 36.0747 33.7672 35.9147 33.4824 35.6299C33.1976 35.345 33.0376 34.9588 33.0376 34.556ZM49.7431 33.0373C50.1459 33.0373 50.5322 33.1973 50.817 33.4821C51.1018 33.7669 51.2618 34.1532 51.2618 34.556C51.2618 34.9588 51.1018 35.345 50.817 35.6299C50.5322 35.9147 50.1459 36.0747 49.7431 36.0747C49.3403 36.0747 48.954 35.9147 48.6692 35.6299C48.3844 35.345 48.2244 34.9588 48.2244 34.556C48.2244 34.1532 48.3844 33.7669 48.6692 33.4821C48.954 33.1973 49.3403 33.0373 49.7431 33.0373Z" fill="#024C34"/>
+</svg>
+
+        </span>
+
+
+      <div class="flex min-w-0 flex-1 flex-col gap-2">
+        <h3 class="text-h4 font-bold text-sky-blue-900 lg:text-h3">Mat & drikke</h3>
+
+        <div class="flex flex-wrap items-center gap-2 text-body-m text-neutral-600">
+          <span
+            data-oh-date-label
+            class="inline-flex h-8 shrink-0 items-center rounded-full px-3 py-1.5 border-1 border-[#3F32CD] font-medium text-[#5858F2]"
+          >
+            Torsdag 31. des.
+          </span>
+
+        </div>
+      </div>
+    </div>
+
+
+  </article>
+
+
+        </div>
+
+        <div
+          data-opening-hours-date-card="3a40e831-c2e2-47af-8548-82664e72a7f1"
+          data-experience-slug="minigolf"
+          x-show="experienceVisible($el.dataset.experienceSlug)"
+        >
+
+
+
+
+
+
+
+  <article
+    class="overflow-hidden rounded-[20px] bg-white shadow-sm ring-1 ring-black/5"
+    data-opening-hours-date-card-inner
+  >
+    <div class="flex items-start gap-3 px-4 py-4 lg:gap-4 lg:px-5 lg:py-5">
+
+        <span
+          class="flex size-22 shrink-0 items-center justify-center rounded-[16px] bg-mint-300 text-mint-900"
+          aria-hidden="true"
+        >
+          <svg width="61" height="61" viewBox="0 0 61 61" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.42578 38.8025C7.42578 44.865 18.3056 49.7795 31.7307 49.7795C45.1559 49.7795 56.0357 44.865 56.0357 38.8025C56.0357 32.7399 45.1559 27.8254 31.7307 27.8254C18.3056 27.8254 7.42578 32.7399 7.42578 38.8025Z" fill="#70AA94"/>
+<path d="M4.48535 43.7654C4.48535 49.8279 15.3652 54.7424 28.7903 54.7424C42.2154 54.7424 53.0953 49.8279 53.0953 43.7654C53.0953 37.7028 42.2154 32.7944 28.7903 32.7944C15.3652 32.7944 4.48535 37.7028 4.48535 43.7654Z" fill="#024C34"/>
+<path d="M13.8047 45.1323C13.8047 47.1795 16.5565 48.844 19.9523 48.844C23.3481 48.844 26.0999 47.1856 26.0999 45.1323C26.0999 43.0791 23.3481 41.4207 19.9523 41.4207C16.5565 41.4207 13.8047 43.0791 13.8047 45.1323Z" fill="#FAFEFB"/>
+<path d="M19.0898 6.35132V45.3328" stroke="#70AA94" stroke-width="2.52101" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M38.4919 13.4039L21.2275 18.2819V6.93433L38.4919 13.4039Z" fill="#024C34"/>
+<path d="M38.4919 13.4039L21.2275 18.2819V6.93433L38.4919 13.4039Z" stroke="#024C34" stroke-width="2.1626" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M33.7109 45.3023C33.7109 46.9121 35.017 48.2182 36.6268 48.2182C38.2366 48.2182 39.5427 46.9121 39.5427 45.3023C39.5427 43.6925 38.2366 42.3865 36.6268 42.3865C35.017 42.3865 33.7109 43.6925 33.7109 45.3023Z" fill="#FAFEFB"/>
+</svg>
+
+        </span>
+
+
+      <div class="flex min-w-0 flex-1 flex-col gap-2">
+        <h3 class="text-h4 font-bold text-sky-blue-900 lg:text-h3">Minigolf</h3>
+
+        <div class="flex flex-wrap items-center gap-2 text-body-m text-neutral-600">
+          <span
+            data-oh-date-label
+            class="inline-flex h-8 shrink-0 items-center rounded-full px-3 py-1.5 border-1 border-[#3F32CD] font-medium text-[#5858F2]"
+          >
+            Torsdag 31. des.
+          </span>
+
+          <span aria-hidden="true">·</span>
+          <span data-oh-day-summary class="font-medium text-neutral-600">Stengt</span>
+
+        </div>
+      </div>
+    </div>
+
+
+  </article>
+
+
+        </div>
+
+        <div
+          data-opening-hours-date-card="94dbef13-c777-4e68-bcef-8a3bf3298bb2"
+          data-experience-slug="relax"
+          x-show="experienceVisible($el.dataset.experienceSlug)"
+        >
+
+
+
+
+
+
+
+  <article
+    class="overflow-hidden rounded-[20px] bg-white shadow-sm ring-1 ring-black/5"
+    data-opening-hours-date-card-inner
+  >
+    <div class="flex items-start gap-3 px-4 py-4 lg:gap-4 lg:px-5 lg:py-5">
+
+        <span
+          class="flex size-22 shrink-0 items-center justify-center rounded-[16px] bg-purple-900 text-rosa-200"
+          aria-hidden="true"
+        >
+          <svg width="61" height="61" viewBox="0 0 61 61" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M22.7219 21.6656C21.75 20.9609 20.7173 20.3656 19.6299 19.8978L11.2954 16.01L10.6211 23.7006L12.6075 23.9922C15.6996 24.4417 18.6883 25.8632 21.2579 27.8922C21.4159 25.7356 21.9079 23.6156 22.7159 21.6656" fill="white"/>
+<path d="M22.7219 21.6656C21.75 20.9609 20.7173 20.3656 19.6299 19.8978L11.2954 16.01L10.6211 23.7006L12.6075 23.9922C15.6996 24.4417 18.6883 25.8632 21.2579 27.8922C21.4159 25.7356 21.9079 23.6156 22.7159 21.6656" fill="#FFDCDC"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M48.692 16.01L40.3574 19.8978C39.2761 20.3656 38.2434 20.967 37.2715 21.6656C38.0794 23.6095 38.5715 25.7296 38.7294 27.8922C41.2929 25.8632 44.2878 24.4417 47.3798 23.9922L49.3662 23.7006L48.692 16.01Z" fill="white"/>
+<path d="M48.692 16.01L40.3574 19.8978C39.2761 20.3656 38.2434 20.967 37.2715 21.6656C38.0794 23.6095 38.5715 25.7296 38.7294 27.8922C41.2929 25.8632 44.2878 24.4417 47.3798 23.9922L49.3662 23.7006L48.692 16.01Z" fill="#FFDCDC"/>
+<path d="M28.7244 40.0963L29.8361 47.7383L29.994 48.8318L30.152 47.7383L31.2636 40.0963C31.944 35.4188 34.8356 30.9539 38.7234 27.8861C38.4622 24.3081 37.308 20.8334 35.2669 18.0937L29.994 10.561L24.7212 18.0937C22.6801 20.8334 21.5259 24.3142 21.2646 27.8861C25.1525 30.9539 28.044 35.4188 28.7244 40.0963Z" fill="#987A9B"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M29.9932 48.8318L31.2628 40.1024C32.3927 32.3329 39.6094 25.1222 47.3729 23.9923L56.1023 22.7227L54.8327 31.452C53.7028 39.2155 46.4921 46.4323 38.7225 47.5622L29.9932 48.8379V48.8318Z" fill="#FFDCDC"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M29.9931 48.8318L21.2577 47.5561C13.4942 46.4262 6.27744 39.2094 5.14755 31.4459L3.87793 22.7166L12.6134 23.9862C20.3769 25.1161 27.5936 32.3328 28.7235 40.0963L29.9931 48.8257V48.8318Z" fill="#FFDCDC"/>
+<path d="M34.8896 41.5663C35.8312 35.1028 41.8331 29.101 48.2966 28.1594" stroke="#987A9B" stroke-width="2.52101" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+        </span>
+
+
+      <div class="flex min-w-0 flex-1 flex-col gap-2">
+        <h3 class="text-h4 font-bold text-sky-blue-900 lg:text-h3">Relax</h3>
+
+        <div class="flex flex-wrap items-center gap-2 text-body-m text-neutral-600">
+          <span
+            data-oh-date-label
+            class="inline-flex h-8 shrink-0 items-center rounded-full px-3 py-1.5 border-1 border-[#3F32CD] font-medium text-[#5858F2]"
+          >
+            Torsdag 31. des.
+          </span>
+
+          <span aria-hidden="true">·</span>
+          <span data-oh-day-summary class="font-medium text-neutral-600">Stengt</span>
+
+        </div>
+      </div>
+    </div>
+
+
+  </article>
+
+
+        </div>
+
+        <div
+          data-opening-hours-date-card="d552852f-a21d-4e64-90f8-260caab8aa72"
+          data-experience-slug="shopping"
+          x-show="experienceVisible($el.dataset.experienceSlug)"
+        >
+
+
+
+
+
+
+
+  <article
+    class="overflow-hidden rounded-[20px] bg-white shadow-sm ring-1 ring-black/5"
+    data-opening-hours-date-card-inner
+  >
+    <div class="flex items-start gap-3 px-4 py-4 lg:gap-4 lg:px-5 lg:py-5">
+
+        <span
+          class="flex size-22 shrink-0 items-center justify-center rounded-[16px] bg-rosa-100 text-rosa-700"
+          aria-hidden="true"
+        >
+          <svg width="61" height="61" viewBox="0 0 61 61" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M15.3418 9.99609L18.4764 31.5674H50.0649C52.0513 31.5674 53.7826 30.2128 54.2625 28.281L57.3303 9.99609H15.3418Z" fill="#F59898"/>
+<path d="M15.3418 9.99609L18.4764 31.5674H50.0649C52.0513 31.5674 53.7826 30.2128 54.2625 28.281L57.3303 9.99609H15.3418Z" stroke="#F59898" stroke-width="2.52101" stroke-linejoin="round"/>
+<path d="M25.1163 47.4832C25.1163 49.1598 23.7616 50.5145 22.085 50.5145C20.4084 50.5145 19.0537 49.1598 19.0537 47.4832C19.0537 45.8066 20.4084 44.4519 22.085 44.4519C23.7616 44.4519 25.1163 45.8066 25.1163 47.4832Z" stroke="#902626" stroke-width="2.52101" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M42.5509 47.4832C42.5509 49.1598 41.1962 50.5145 39.5196 50.5145C37.8429 50.5145 36.4883 49.1598 36.4883 47.4832C36.4883 45.8066 37.8429 44.4519 39.5196 44.4519C41.1962 44.4519 42.5509 45.8066 42.5509 47.4832Z" stroke="#902626" stroke-width="2.52101" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2.70605 11.0166H10.0322L14.2662 40.1449C14.5092 41.8337 15.9611 43.0911 17.6681 43.0911H47.7744" stroke="#902626" stroke-width="2.52101" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M10.7617 13.8171L13.8963 35.3885H45.4848C47.4712 35.3885 49.2025 34.0338 49.6764 32.102L52.7441 13.8171H10.7617Z" fill="#902626"/>
+<path d="M10.7617 13.8171L13.8963 35.3885H45.4848C47.4712 35.3885 49.2025 34.0338 49.6764 32.102L52.7441 13.8171H10.7617Z" stroke="#902626" stroke-width="2.52101" stroke-linejoin="round"/>
+<path d="M19.9521 21.532H23.6638" stroke="#FFDCDC" stroke-width="2.52101" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19.9521 27.9226H23.6638" stroke="#FFDCDC" stroke-width="2.52101" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30.1094 21.532H33.815" stroke="#FFDCDC" stroke-width="2.52101" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30.1094 27.9226H33.815" stroke="#FFDCDC" stroke-width="2.52101" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40.2607 21.532H43.9724" stroke="#FFDCDC" stroke-width="2.52101" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40.2607 27.9226H43.9724" stroke="#FFDCDC" stroke-width="2.52101" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+        </span>
+
+
+      <div class="flex min-w-0 flex-1 flex-col gap-2">
+        <h3 class="text-h4 font-bold text-sky-blue-900 lg:text-h3">Shopping</h3>
+
+        <div class="flex flex-wrap items-center gap-2 text-body-m text-neutral-600">
+          <span
+            data-oh-date-label
+            class="inline-flex h-8 shrink-0 items-center rounded-full px-3 py-1.5 border-1 border-[#3F32CD] font-medium text-[#5858F2]"
+          >
+            Torsdag 31. des.
+          </span>
+
+          <span aria-hidden="true">·</span>
+          <span data-oh-day-summary class="font-medium text-neutral-600">Åpen 10:00–21:00</span>
+
+        </div>
+      </div>
+    </div>
+
+
+      <div class="flex flex-col gap-2 border-t border-neutral-100 px-4 py-4 lg:px-5 lg:py-5">
+
+
+
+
+
+          <div class="flex w-fit items-center gap-3 rounded-full bg-sky-blue-100 py-2 px-3 text-body-m leading-none">
+            <svg class="size-6 shrink-0" xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none"><path d="M10.6444 3.75C10.6444 3.05859 11.203 2.5 11.8944 2.5H13.1444C13.8358 2.5 14.3944 3.05859 14.3944 3.75V9.25391L19.16 6.50391C19.7577 6.16016 20.5233 6.36328 20.8671 6.96094L21.4921 8.04297C21.8358 8.64062 21.6327 9.40625 21.035 9.75L16.2694 12.5L21.035 15.25C21.6327 15.5938 21.8397 16.3594 21.4921 16.957L20.8671 18.0391C20.5233 18.6367 19.7577 18.8438 19.16 18.4961L14.3944 15.7461V21.25C14.3944 21.9414 13.8358 22.5 13.1444 22.5H11.8944C11.203 22.5 10.6444 21.9414 10.6444 21.25V15.7461L5.87879 18.4961C5.28114 18.8398 4.51551 18.6367 4.17176 18.0391L3.54676 16.957C3.20301 16.3594 3.40614 15.5938 4.00379 15.25L8.76942 12.5L4.00379 9.75C3.40614 9.40625 3.20301 8.64062 3.54676 8.04297L4.17176 6.96094C4.51551 6.36328 5.28114 6.16016 5.87879 6.50391L10.6444 9.25391V3.75Z" fill="#0089FC"/></svg>
+            <p class="text-black">Enkelte butikker har avvikende åpningstider.</p>
+          </div>
+
+      </div>
+
+  </article>
+
+
+        </div>
+
+    </div>
+  </div>
+</section>
+
+
+</main>
+        <footer class="mt-16 bg-sky-blue-900 py-11 lg:pt-16 lg:pb-24">
+  <div class="site-container">
+      <div class="grid grid-cols-1 max-lg:gap-y-0 pb-8 lg:grid-cols-[340px_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)] lg:gap-10 lg:pb-[54px]">
+
+        <div class="flex w-full min-w-0 flex-col items-start gap-12 max-lg:pb-[60px] lg:pb-0">
+          <img
+            src="https://vestkanten.hel1.your-objectstorage.com/vestkanten_assets/grafikk/vestkanten-opplevelser-white.svg"
+            alt="Vestkanten"
+            class="h-18 md:h-16 w-auto max-w-full object-contain object-left px-0.5"
+          >
+          <div class="w-full max-w-full [&_button]:max-w-full">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<a href="https://bestill.vestkantenopplevelser.no/" data-button class="group cursor-pointer transition-colors duration-150 flex items-center font-bold no-underline! justify-center gap-2 border-0 w-fit
+    p-1 pl-[16px]
+
+    rounded-full text-sky-blue-800 bg-sky-blue-100 hover:bg-sky-blue-50 active:bg-sky-blue-200 h-13 border-[2px] border-transparent">
+    <div class="transition-colors duration-150 order-1 h-full aspect-square
+        hidden">
+        <i class="fa-solid fa-arrow-right"></i>
+    </div>
+
+    <span class="order-2">Bestill</span>
+
+    <div class="transition-colors duration-150 order-3 rounded-full h-full aspect-square
+        flex items-center justify-center text-sky-blue-100 bg-sky-blue-700
+        ">
+        <i class="fa-solid fa-arrow-right"></i>
+    </div>
+</a>
+
+          </div>
+        </div>
+
+        <div class="flex max-lg:flex-col max-lg:gap-10 lg:contents">
+
+
+
+      <div class="min-w-0 w-full">
+        <div class="grid min-w-0 w-full grid-cols-2 items-start gap-x-6 text-left lg:grid-cols-1 lg:gap-x-0">
+          <p class="text-h4 lg:text-h3 text-white font-bold lg:mb-3">Opplevelser</p>
+          <div class="flex min-w-0 flex-col gap-2.5">
+
+              <a href="/badeland" class="block cursor-pointer text-body-m lg:text-body-l text-white/80 no-underline hover:text-white">Badeland</a>
+
+              <a href="/bowling" class="block cursor-pointer text-body-m lg:text-body-l text-white/80 no-underline hover:text-white">Bowling</a>
+
+              <a href="/minigolf" class="block cursor-pointer text-body-m lg:text-body-l text-white/80 no-underline hover:text-white">Minigolf</a>
+
+              <a href="/skoytebane" class="block cursor-pointer text-body-m lg:text-body-l text-white/80 no-underline hover:text-white">Skøytebane</a>
+
+              <a href="/karaoke" class="block cursor-pointer text-body-m lg:text-body-l text-white/80 no-underline hover:text-white">Karaoke</a>
+
+              <a href="/relax" class="block cursor-pointer text-body-m lg:text-body-l text-white/80 no-underline hover:text-white">Relaxo</a>
+
+              <a href="/shopping" class="block cursor-pointer text-body-m lg:text-body-l text-white/80 no-underline hover:text-white">Shopping</a>
+
+          </div>
+        </div>
+      </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      <div class="min-w-0 w-full">
+        <div class="grid min-w-0 w-full grid-cols-2 items-start gap-x-6 text-left lg:grid-cols-1 lg:gap-x-0">
+          <p class="text-h4 lg:text-h3 text-white font-bold lg:mb-3">Praktisk informasjon</p>
+          <div class="flex min-w-0 flex-col gap-2.5">
+
+              <a href="/apningstider" class="block cursor-pointer text-body-m lg:text-body-l text-white/80 no-underline hover:text-white">Åpningstider</a>
+
+              <a href="/kontakt-oss" class="block cursor-pointer text-body-m lg:text-body-l text-white/80 no-underline hover:text-white">Kontakt oss</a>
+
+              <a href="/priser" class="block cursor-pointer text-body-m lg:text-body-l text-white/80 no-underline hover:text-white">Priser</a>
+
+              <a href="https://bestill.vestkantenopplevelser.no/" class="block cursor-pointer text-body-m lg:text-body-l text-white/80 no-underline hover:text-white">Kjøp billett</a>
+
+              <a href="/ledsagerbevis" class="block cursor-pointer text-body-m lg:text-body-l text-white/80 no-underline hover:text-white">Ledsagerbevis</a>
+
+          </div>
+        </div>
+      </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      <div class="min-w-0 w-full">
+        <div class="grid min-w-0 w-full grid-cols-2 items-start gap-x-6 text-left lg:grid-cols-1 lg:gap-x-0">
+          <p class="text-h4 lg:text-h3 text-white font-bold lg:mb-3">Tilbud og grupper</p>
+          <div class="flex min-w-0 flex-col gap-2.5">
+
+              <a href="/gruppeopplevelser" class="block cursor-pointer text-body-m lg:text-body-l text-white/80 no-underline hover:text-white">Gruppeopplevelser</a>
+
+              <a href="/bursdagspakker" class="block cursor-pointer text-body-m lg:text-body-l text-white/80 no-underline hover:text-white">Bursdagspakker</a>
+
+          </div>
+        </div>
+      </div>
+
+
+
+
+
+
+        </div>
+      </div>
+
+      <div class="">
+        <div class="border-t border-neutral-400"></div>
+      </div>
+
+      <div class="flex flex-col gap-9 pt-2 lg:flex-row lg:items-center lg:justify-between lg:gap-3 lg:pt-10 pb-5">
+        <div class="order-2 flex flex-col gap-2 lg:order-1 lg:flex-row lg:flex-wrap lg:gap-6">
+
+
+
+
+
+
+
+
+
+                <a href="handtering-av-personopplysninger" class="text-h5-sm cursor-pointer text-neutral-200 border-b border-neutral-200 w-fit no-underline hover:text-white">Håndtering av personopplysninger</a>
+
+
+
+          <button type="button" @click="$dispatch('open-cookie-settings')" class="text-h5-sm cursor-pointer text-left text-neutral-200 border-b border-neutral-200 w-fit hover:text-white">Cookie-innstillinger</button>
+        </div>
+        <div class="order-1 flex flex-wrap gap-5 lg:order-2">
+
+
+
+            <a href="https://www.facebook.com/Vestkanten.Opplevelser" target="_blank" rel="noopener" class="text-h5-sm cursor-pointer text-neutral-200 no-underline hover:text-white">Facebook</a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+    </div>
+</footer>
+
+
+<div
+    x-data="{
+        open: false,
+        init() {
+            let choice = null;
+            try { choice = localStorage.getItem('cookie_consent'); } catch (e) {}
+            this.open = !choice;
+        },
+        accept() {
+            try { localStorage.setItem('cookie_consent', 'granted'); } catch (e) {}
+            this.open = false;
+            window.loadGtm();
+        },
+        decline() {
+            try { localStorage.setItem('cookie_consent', 'denied'); } catch (e) {}
+            this.open = false;
+            if (window.gtmLoaded) {
+                // Consent withdrawn: remove tracking cookies and reload so GTM stops running.
+                const host = location.hostname.replace(/^www\./, '');
+                document.cookie.split(';').map(c => c.split('=')[0].trim())
+                    .filter(name => /^(_ga|_gid|_gat|_gcl|_fbp|_fbc)/.test(name))
+                    .forEach(name => ['', host, '.' + host].forEach(domain => {
+                        document.cookie = name + '=; Max-Age=0; path=/' + (domain ? '; domain=' + domain : '');
+                    }));
+                location.reload();
+            }
+        },
+    }"
+    x-show="open"
+    x-cloak
+    x-transition.opacity
+    @open-cookie-settings.window="open = true"
+    role="dialog"
+    aria-labelledby="cookie-banner-title"
+    class="fixed inset-x-0 bottom-0 z-50 p-4 lg:p-6"
+>
+    <div class="mx-auto flex max-w-[1008px] flex-col gap-5 rounded-3xl bg-white p-6 shadow-[0_8px_40px_rgba(0,0,0,0.18)] lg:flex-row lg:items-center lg:gap-8">
+        <div class="flex flex-col gap-2">
+            <h2 id="cookie-banner-title" class="text-h5 font-bold text-sky-blue-800">
+                Vi bruker informasjonskapsler
+            </h2>
+            <p class="text-body-s text-neutral-700">
+
+                    Vi ønsker å bruke informasjonskapsler til statistikk og markedsføring, slik at vi kan forbedre nettsiden og måle annonsene våre. Du velger selv om du vil tillate dette.
+                    <a href="/handtering-av-personopplysninger" class="text-sky-blue-800 underline">Les mer</a>
+
+            </p>
+        </div>
+        <div class="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+            <div @click="accept()">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<a href="/apningstider" data-button class="group cursor-pointer transition-colors duration-150 flex items-center font-bold no-underline! justify-center gap-2 border-0 w-full
+    py-1 px-[16px]
+
+    rounded-full text-sky-blue-100 bg-sky-blue-800 hover:bg-sky-blue-700 active:bg-sky-blue-900 h-13 border-[2px] border-transparent">
+    <div class="transition-colors duration-150 order-1 h-full aspect-square
+        hidden">
+        <i class=""></i>
+    </div>
+
+    <span class="order-2">Godta</span>
+
+    <div class="transition-colors duration-150 order-3 rounded-full h-full aspect-square
+        hidden">
+        <i class=""></i>
+    </div>
+</a>
+
+            </div>
+            <div @click="decline()">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<a href="/apningstider" data-button class="group cursor-pointer transition-colors duration-150 flex items-center font-bold no-underline! justify-center gap-2 border-0 w-full
+    py-1 px-[16px]
+
+    rounded-full text-sky-blue-800 bg-transparent hover:bg-sky-blue-800/5 active:bg-sky-blue-800/20 h-13 border-[2px] border-sky-blue-800">
+    <div class="transition-colors duration-150 order-1 h-full aspect-square
+        hidden">
+        <i class=""></i>
+    </div>
+
+    <span class="order-2">Avvis</span>
+
+    <div class="transition-colors duration-150 order-3 rounded-full h-full aspect-square
+        hidden">
+        <i class=""></i>
+    </div>
+</a>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>
