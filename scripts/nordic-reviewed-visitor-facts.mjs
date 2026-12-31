@@ -1,3 +1,4 @@
+import { federationCoursePages } from "./norwegian-federation-courses.mjs";
 import { icelandCurrentVisitorAccess } from "./iceland-current-visitor-access.mjs";
 import { icelandDirectoryVisitorBatch } from "./iceland-directory-visitor-batch.mjs";
 import {alandInventoryReviews} from "./aland-inventory-snacko.mjs";
@@ -112,6 +113,27 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
   for (const [key, proof] of Object.entries(review.amenities ?? {})) {
     const current = section.amenities[key];
     const available = !review.absent?.includes(key);
+    // A federation's exact, dated course is not a permanent amenity.
+    // Only the pinned named course rules may set this term end. An older
+    // rule must not truncate an independently verified future offer.
+    const courseEnd = review.courseValidTo;
+    if(courseEnd!==undefined){
+      const timestamp=Date.parse(source.checkedAt);
+      if(!available||!proof||!["classes","babysim"].includes(key)||review.sectionId!==section.id||
+          source.url!==review.url||!federationCoursePages.has(review.url)||
+          !/^\d{4}-\d{2}-\d{2}$/u.test(courseEnd)||!Number.isFinite(Date.parse(courseEnd))||
+          !Number.isFinite(timestamp)||timestamp<Date.parse(review.checkedAt)||
+          new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(new Date(timestamp))>courseEnd||
+          current?.validTo&&current.validTo>courseEnd)continue;
+      // Exact previously reviewed same-dated rule, before this expiry
+      // field was introduced. Correct the missing bound without retiming
+      // the old source or taking ownership of other existing evidence.
+      if(current?.available===true&&current.validTo===undefined&&
+          current.source?.url===source.url&&current.source.checkedAt===review.checkedAt&&
+          source.checkedAt===review.checkedAt){
+        section.amenities[key]={...current,validTo:courseEnd};changed=true;continue;
+      }
+    }
     // A previous page can explicitly leave this filter unanswered. A
     // different article may complete only that pinned, still-unknown slot.
     const prior = review.unknownPrior?.[key];
@@ -126,7 +148,7 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
     if (!proof || (!replaceable(current?.source) && !sameUnknown) || current?.available != null &&
         !(same(current.source) && current.available === available || sameEarlier)) continue;
     const guidance = review.amenityGuidance?.[key];
-    section.amenities[key] = { ...current, available, source,
+    section.amenities[key] = { ...current, available, source, ...(courseEnd&&{validTo:courseEnd}),
       ...(guidance && (!current?.guidance || current.guidance === guidance) && { guidance }) };
     changed = true;
   }

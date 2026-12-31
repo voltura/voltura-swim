@@ -192,7 +192,15 @@
   "abborrtrask-utebad": [
     {
       "url": "https://www.visitarvidsjaur.se/se-g%C3%B6ra",
-      "title": "Fri entré och besöksinformation"
+      "title": "Fri entré och besöksinformation",
+      "selector": "html:has(head link[rel=canonical][href='https://www.visitarvidsjaur.se/se-g%c3%b6ra']) .info-element-text:has(.info-element-title > span:contains('Abborrträsk utebad'))",
+      "rows": ".info-element-description",
+      "prices": true,
+      "exactPriceRows": {
+        "Bada gratis i poolen i Abborrträsk som ligger nära affären när man blir sugen på glass! Öppet sommartid 10.00- 20-00 för alla. Två pooler, studsmatta, minigolf och andra leksaker. Även ställplatser för de som vill campa på området finns att tillgå.": "Fri entré"
+      },
+      "priceRows": "^Fri entré$",
+      "requiredPriceRows": 1
     }
   ],
   "abybadet-molndal": [

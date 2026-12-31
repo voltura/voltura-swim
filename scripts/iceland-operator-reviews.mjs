@@ -406,6 +406,8 @@ export const icelandOperatorAmenities = [
     amenities: { babysim: "Börn eldri en 12 ára eru velkomin í valdar heilsulindir" },
     absent: ["babysim"],
   },
+  // Separately booked company or group exercise; not an included spa-day class.
+  {"sectionId":"is-hreyfing-spa","destination":["Hreyfing Spa","Hreyfing","0000","Hreyfing Spa","Álfheimum 74, 104 Reykjavík","mixed",false],"website":"https://www.hreyfing.is/gjafakort/spa-adgangur/","url":"https://www.hreyfing.is/thjonusta/vidburdir/","checkedAt":"2026-12-31T16:54:50.000Z","digest":"677879dcc2ef521f41ddf612c66e2574466cd3aa33860362ceb4f24338fb4736","unknownPrior":{"classes":{"url":"https://www.hreyfing.is/gjafakort/spa-adgangur/","checkedAt":"2026-12-08T00:00:00.000Z"}},"amenities":{"classes":"Njóttu þess að koma með hópinn þinn til okkar í hressandi hóptíma og notalega slökun í Hreyfing spa."},"visitLinkTitle":"Bókaðir hóptímar fyrir fyrirtæki og hópa – ekki staðfest innifalið í almennum spa-aðgangi","visitProof":"heilsutengdar lausnir fyrir fyrirtæki og hópa."},
 ];
 
 export const icelandOperatorPools = [
@@ -698,4 +700,6 @@ export const icelandOperatorPools = [
   // length (8 m vs 12.5 x 8 m); leave its prior structured length alone
   // and do not assign a width without a clear orientation.
   {"sectionId":"is-sundlaugin-varmahlid","destination":["Sundlaugin Varmahlíð","","5716","Sundlaugin Varmahlíð","Varmahlíð, 561 Varmahlíð","outdoor",false],"website":"https://www.skagafjordur.is/is/thjonusta/ithrottir-og-utivera/sundlaugar","url":"https://sundlaugar.is/sundlaugasafn/varmahlid/","checkedAt":"2026-12-31T12:58:58.519Z","digest":"45ca3a87fec6fce479b2a4e572ee635fe9a8ea5114812aa523304e61ca357d47","geometryPriorSource":{"url":"https://sundlaugar.is/sundlaugasafn/varmahlid/","checkedAt":"2026-12-11T13:50:14.239Z"},"geometryPrior":[{"name":"Aðalútisundlaug","kind":"lap","length":25},{"name":"Barnalaug","kind":"leisure","length":12.5}],"pools":[{"name":"Aðalútisundlaug","kind":"lap","measuredLength":25,"width":12.5,"proof":"Annars vegar er 12,5 x 25 metra laug"},{"name":"Barnalaug","kind":"leisure","measuredLength":12.5}]},
+  // Municipal-linked swim school names the exact Boðaþing pool, with both dimensions.
+  {"sectionId":"is-sundlaugin-bodathingi","destination":["Sundlaugin Boðaþingi","Kópavogsbær","1000","Sundlaugin Boðaþingi","Boðaþing 9, 203 Kópavogur","indoor",false],"website":"https://www.kopavogur.is/lif-i-baenum/hreyfing-og-utivist/sundlaugar/sundlaugin-bodathingi","url":"https://sundskoli.is/stundaskra/","checkedAt":"2026-12-31T16:55:12.000Z","digest":"665349fb85ca682f89eff988283d6fc6e2cb945abb36450519bd3f2bdf371b22","geometryPrior":[{"name":"Innilaug","kind":"leisure"}],"pools":[{"name":"Innilaug","kind":"leisure","measuredLength":12,"width":6,"proof":"Stærð laugarinnar er 12 x 6 metrar"}]},
 ];

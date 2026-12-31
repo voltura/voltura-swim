@@ -186,7 +186,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       const recoveryFetch = group.custom ? boundedApparaRecoveryFetch(fetchImpl,groupUntil,mayStartGroup) :
         group.directMunicipal ? boundedMunicipalRecoveryFetch(fetchImpl,group.url,groupUntil,mayStartGroup) :
         group.bundle ? boundedDocumentActivationFetch(fetchImpl,group.url,group.listing,groupUntil,mayStartGroup) :
-        group.effective ? boundedPageActivationFetch(fetchImpl,group.url,groupUntil,mayStartGroup) : fetchImpl;
+        (group.effective || group.initial) ? boundedPageActivationFetch(fetchImpl,group.url,groupUntil,mayStartGroup) : fetchImpl;
       for (const [index, entries] of Map.groupBy(group.entries, entry => entry.index)) {
         const facility = structuredClone(candidate.facilities[index]);
         if (!await refreshNordicFilters({ candidate, facility, index, checkedAt,

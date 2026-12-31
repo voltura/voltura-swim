@@ -537,11 +537,11 @@ test("reviewed Åland and Finnish ticket articles only renew the exact service a
     };
     const f = { id: item.facility ?? item.section, name: item.owner, operator: item.operator, municipalityCode: item.code, sections: [section] };
     const market = item.section.slice(0, 2);
-    const yearEndOulu = ["fi-haukiputaan-uimahalli-vesi-jatuli", "fi-raatin-uimahalli"].includes(item.section) && item.through === "2026-12-31";
-    const firstSlot = Math.ceil((yearEndOulu ? Date.parse(item.checkedAt) : Math.max(Date.parse(now), Date.parse(item.checkedAt))) / 1_800_000) * 1_800_000;
+    const yearEndTariff = ["fi-haukiputaan-uimahalli-vesi-jatuli", "fi-raatin-uimahalli", "fi-yrjonkatu"].includes(item.section) && item.through === "2026-12-31";
+    const firstSlot = Math.ceil((yearEndTariff ? Date.parse(item.checkedAt) : Math.max(Date.parse(now), Date.parse(item.checkedAt))) / 1_800_000) * 1_800_000;
     const stamps = Array.from({ length: 48 }, (_, i) => new Date(firstSlot + 1_800_000 * i).toISOString());
     const due = stamps.filter(stamp => finnishTicketPages(market, f, stamp).some(page => page.item === item));
-    if (yearEndOulu) {
+    if (yearEndTariff) {
       assert.ok(due.length >= 1 && due.length <= 2, section.id);
       assert.ok(due.every(stamp=>Date.parse(stamp)<Date.parse("2026-12-30T22:00:00Z")));
       assert.ok(!finnishTicketPages(market,f,"2026-12-30T22:00:00Z",true).some(page=>page.item===item));

@@ -2,6 +2,16 @@
 // A validTo limit keeps a term-specific offering from becoming a standing amenity.
 export const swimOrganiserReviews = [
   {
+    market:"dk",facilityId:"dk-bagsvaerd-svoemmehal",sectionId:"dk-bagsvaerd-svoemmehal",key:"babysim",
+    destination:["Bagsværd Svømmehal","Gladsaxe Idrætsanlæg","159","Bagsværd Svømmehal","Værebrovej 158, 2880 Bagsværd","indoor",false],
+    website:"https://idraet.gladsaxe.dk/idraetsanlaeg/bagsvaerd-svoemmehal/aabningstider-for-bagsvaerd-svoemmehal",
+    url:"https://svoemmeskolen.dk/nye-baby-og-tumlingehold-til-marts/",
+    checkedAt:"2026-12-31T16:59:03.666Z",validTo:"2027-01-31",
+    digest:"f2b82db997df21fffb8a21629aa094edbc87504142d355b0922d1c1791e15be2",
+    proof:"Til januar åbner vi endnu engang op for nye babyhold i både Farum og Bagsværd.",
+    guidance:"Svømmeskolen annoncerer i december 2026 nye instruktørledede babyhold i Bagsværd til januar 2027 for 6 uger–6 måneder, 6–9 måneder og 9–12 måneder. Tilmeld hos Svømmeskolen; tjek aktuelle tider, pris og plads. Dette er ikke offentlig åbningstid.",
+  },
+  {
     market:"dk",facilityId:"dk-vildbjerg-sports-og-kulturcenter",sectionId:"dk-vildbjerg-sports-og-kulturcenter",key:"classes",
     destination:["Vildbjerg Sports- og Kulturcenter","","657","Vildbjerg Sports- og Kulturcenter","Stadionvej 3, 7480 Vildbjerg","indoor",false],
     website:"https://www.sportscenter.dk/svoemmehal/svoemmehallen",

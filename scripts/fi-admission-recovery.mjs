@@ -1,7 +1,7 @@
 import { isDeepStrictEqual } from "node:util";
 import { finnishTicketDocumentActivationAge, finnishTicketDocuments } from "./fi-ticket-documents.mjs";
 import { finnishTicketDocumentReviews } from "./fi-ticket-documents-reviewed.mjs";
-import { finnishTicketActivationAge, finnishTicketPages, finnishTicketMigrationAge } from "./fi-ticket-pages.mjs";
+import { finnishTicketActivationAge, finnishTicketInitialPublicationAge, finnishTicketPages, finnishTicketMigrationAge } from "./fi-ticket-pages.mjs";
 import { finnishDirectMunicipalAdmissionSource, finnishPlainAdmissionSource } from "./fi-browser-source.mjs";
 
 const halfHourMs = 30 * 60 * 1000;
@@ -32,6 +32,7 @@ export function finnishAdmissionRecoveryGroups(candidate, checkedAt, limit = FI_
   const groups = new Map();
   const custom = new Map();
   const activations = new Map();
+  const publications = new Map();
   for (const [index, facility] of candidate.facilities.entries()) {
     if (specialReaders.has(facility.id)) continue;
     const pages = [
@@ -59,6 +60,14 @@ export function finnishAdmissionRecoveryGroups(candidate, checkedAt, limit = FI_
       if (activationAt!==undefined && !customRead && directPage && (!page.readDocument || bundle)) {
         if(!activations.has(page.url))activations.set(page.url,[]);
         activations.get(page.url).push({...entry,index,at:activationAt,bundle});
+      }
+      // Freshly reviewed first publications can use a spare priority unit,
+      // but never introduce a new custom/browser or documentary read.
+      const publicationAt=adapter==="finnishTicket" && !customRead && directPage
+        ? finnishTicketInitialPublicationAge(page.item,section,checkedAt) : undefined;
+      if(publicationAt!==undefined && activationAt===undefined && !page.readDocument){
+        if(!publications.has(page.url))publications.set(page.url,[]);
+        publications.get(page.url).push({...entry,index,at:publicationAt});
       }
       // Ordinary recovery remains exact existing plain/migration proof.
       // Document bundles are never general renewal jobs.
@@ -110,6 +119,21 @@ export function finnishAdmissionRecoveryGroups(candidate, checkedAt, limit = FI_
       ...(bundle?{bundle:true,listing:entries[0].page.item.listing}:finnishDirectMunicipalAdmissionSource(url)?{directMunicipal:true}:{})});
     used+=cost;activationUsed+=cost;
   }
+  // Initial publication uses at most two of the remaining three priority
+  // units, after local effective-date migrations. Rotate equal-source
+  // candidates so an unavailable reviewed page cannot block other prices.
+  const publishing=[...publications].sort(([u,a],[v,b])=>b.length-a.length||u.localeCompare(v));
+  const publicationBudget=Math.min(2,activationBudget-activationUsed);
+  const publicationStart=publishing.length?localSlot%publishing.length:0;
+  let publicationUsed=0;
+  for(let i=0;i<publishing.length&&publicationUsed<publicationBudget;i++){
+    const [url,entries]=publishing[(publicationStart+i)%publishing.length];
+    if(selected.some(g=>g.url===url))continue;
+    const due=(groups.get(url)??[]).filter(entry=>Date.parse(checkedAt)-entry.at>=recoveryAgeMs);
+    const merged=[...entries,...due.filter(x=>!entries.some(y=>x.index===y.index&&x.page.sectionId===y.page.sectionId&&x.adapter===y.adapter))];
+    selected.push({url,entries:merged,initial:true,...(finnishDirectMunicipalAdmissionSource(url)?{directMunicipal:true}:{})});
+    used++;publicationUsed++;
+  }
   const sorted=[...groups].sort(([a],[b])=>a.localeCompare(b));
   // Rotate the complete registered, still-owned URL set on each half-hour.
   // Undue or already refreshed URLs consume no recovery capacity.
@@ -127,7 +151,7 @@ export function finnishAdmissionRecoveryGroups(candidate, checkedAt, limit = FI_
   }
   // Even with custom or effective-date priority, a shortened pass should
   // start its ordinary rotation on alternating half-hours.
-  const ordinary=selected.findIndex(g=>!g.effective&&!g.custom);
+  const ordinary=selected.findIndex(g=>!g.effective&&!g.initial&&!g.custom);
   if(ordinary>0&&(selected[0]?.custom||Math.floor(Date.parse(checkedAt)/halfHourMs)%2===1))
     [selected[0],selected[ordinary]]=[selected[ordinary],selected[0]];
   return selected;

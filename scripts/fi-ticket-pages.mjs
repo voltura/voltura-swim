@@ -5,6 +5,7 @@ import { retirePriceNote } from "./nordic-ticket-notes.mjs";
 import { reviewSlot } from "./nordic-review-slots.mjs";
 import { stableFinnishTariffSlots } from "./fi-stable-tariff-slots.mjs";
 import { finnishTicketReviews } from "./fi-reviewed-tickets.mjs";
+import { yrjonkatu2027Ticket } from "./fi-yrjonkatu-2027-ticket.mjs";
 import { impivaaraClosureTicket } from "./fi-impivaara-admission-note.mjs";
 import { hellnasDayTicket } from "./fi-hellnas-day-ticket.mjs";
 import { oltermanniExerciseTicket } from "./fi-oltermanni-waterexercise-ticket.mjs";
@@ -38,6 +39,7 @@ import { hehkuTicket } from "./fi-hehku-ticket.mjs";
 // A replacement link or booking quote must be read successfully on the
 // publisher before it can supersede an earlier price, even on the first run.
 const liveChecks = new Set([
+  yrjonkatu2027Ticket,
   ...puuharyhmaPresaleTickets,
   goparkSummerPresale,
   kirjosieppoTicket,
@@ -179,6 +181,19 @@ export function finnishTicketActivationAge(item, section, checkedAt) {
       item.updated?.length&&item.updated.every(row=>row.prices?.length)) {
     return item.initialAdmission.length ? Math.min(...item.initialAdmission.map(row=>Date.parse(row.checkedAt))) : Date.parse(item.checkedAt);
   }
+}
+
+// Only first publication of an explicitly reviewed empty admission state.
+// Its normal application still proves the same exact ownership, source and
+// current local date. The short age window excludes old unreviewed backlog.
+export function finnishTicketInitialPublicationAge(item, section, checkedAt) {
+  if (!current(item, checkedAt) || item.read || item.correctAdmission ||
+      !item.initialAdmission || Date.parse(checkedAt) - Date.parse(item.checkedAt) > 86_400_000 ||
+      !(isDeepStrictEqual(section.admission,item.initialAdmission) ||
+        (item.initialAdmissionMayBeAbsent === true && item.initialAdmission.length === 0 && section.admission === undefined)) ||
+      !item.initialAdmission.every(row=>!row.prices?.length&&Date.parse(row.checkedAt)<Date.parse(checkedAt)) ||
+      !item.updated?.length || !item.updated.every(row=>row.prices?.length)) return;
+  return item.initialAdmission.length ? Math.min(...item.initialAdmission.map(row=>Date.parse(row.checkedAt))) : Date.parse(item.checkedAt);
 }
 
 function updateOffers(item, section, checkedAt) {

@@ -757,6 +757,7 @@ export const finnishTicketReviews = [
     digest: "26d2f035cc03161fb0d6c4aa99347bb4d46089d49021b272dd1afd4feeeb5e02",
     evidence: ["First floor (swimming pool area) Product Price for adults Price for discount groups* Single visit (2 h) 6 € 3,30 €", "A single visit includes: swimming first-floor saunas a locker."],
     offers: [{ title: "Kertalippu (2 tuntia)", scope: "Ensimmäinen kerros", prices: ["Aikuiset 6 €", "Alennusryhmät 3,30 €"], terms: ["Sisältää uinnin ja ensimmäisen kerroksen saunat."] }],
+    through:"2026-12-31",
   },
   {
     section: "fi-mynamaen-uimahalli",

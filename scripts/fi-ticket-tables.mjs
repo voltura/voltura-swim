@@ -4593,10 +4593,16 @@ export const finnishTicketTables = [
     address: "Pohjoistullitie 3, 23500 Uusikaupunki",
     environment: "indoor",
     url: "https://uusikaupunki.fi/fi/hinnasto?p=uimahalli",
-    checkedAt: "2026-12-30T09:23:40.214Z",
-    digest: "77e925cc5c255745b860283ee4274891d559225f38c81803bd6c72cee2c3ab23",
+    checkedAt: "2026-12-31T16:54:50.375Z",
+    digest: "10e443af5f219687976c96e786c6fa7e1e31f6ea1d120549ca465964a84d9960",
     evidence: ["Kertaliput UINTI Aikuiset 7,00 € Aamupäivän uinti 5,00 €", "Lapset 4-16 -vuotiaat 3,50 €", "Perhelippu 17,00 €"],
     offers: [{ title: "Uimahallin hinnasto", prices: ["Aikuiset 7,00 €", "Aamupäivän uinti arkisin klo 10:00 asti 5,00 €", "Lapset 4–16 v. 3,50 €", "Lapset 4–16 v. arkisin klo 12–15 2,50 €", "Opiskelijat/varusmiehet/eläkeläiset/työttömät 4,50 €", "Perhelippu 17,00 €"], terms: ["Uintiaika allasosastolla 2 h", "Vammaiskortilla avustaja maksutta"] }],
+    updated: [
+      {title:"Uimahallin hinnasto",prices:["Aikuiset 7,00 €","Aamupäivän uinti arkisin klo 10:00 asti 5,00 €","Lapset 4–16 v. 3,50 €","Lapset 4–16 v. arkisin klo 12–15 2,50 €","Opiskelijat/varusmiehet/eläkeläiset/työttömät 4,50 €","Perhelippu 17,00 €"],terms:["Uintiaika allasosastolla 2 h","Vammaiskortilla avustaja maksutta","Lipunmyynnin ollessa suljettuna uimaan pääsee vain sarjarannekkeella."]},
+      {title:"Uinnin sarjarannekkeet",prices:["Aikuiset 10/25 kpl 65/150 €","Aamu-uinti 10/25 kpl 45/105 € (arkisin klo 10 asti)","Lapset 4–16 v. 10/25 kpl 30/65 €; arkisin klo 12–15 10 kpl 25 €","Opiskelijat/varusmiehet/eläkeläiset/työttömät 10/25 kpl 40/85 €","Rannekemaksu 10 €"],terms:["Rannekkeelle ladatut tuotteet voimassa 24 kk ostopäivästä."]},
+      {title:"Vesijumppa",scope:"Kaupungin liikuntapalveluiden ohjausmaksu uintilipun lisäksi.",prices:["Ohjausmaksu 3,50 €","10 kertaa 30 €, opiskelijat/varusmiehet/eläkeläiset/työttömät 25 €"]},
+      {title:"Rata- ja allasvuokrat",scope:"Erilliset tilavaraukset, ei kertakäynti.",prices:["Rata 10 €/h","Monitoimi- tai hyppyallas 20 €/h"],terms:["Varauksia tiedustellaan uimahallilta."]},
+    ],
   },
   {
     section: "fi-tervanokan-sauna",

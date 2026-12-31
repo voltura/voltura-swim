@@ -218,7 +218,7 @@ export const saunaReviews = [
   {
     id:"fi-veeranrannan-avantouintisauna",name:"Veeranrannan avantouintisauna",code:"623",environment:"outdoor",
     url:"https://puumala.fi/avantouintisaunat/",
-    proof:"a3a5d6de8afc0b2d46f06b1549ec7645a1d7dedf9b48da9fc179e05bfc4d1a90",
+    proof:"9560c3afd400c3c7b48fcb4146acae34a856fb06b75dfeda266dd81fba02787d",
     prior:"b1e190ee01aa28a22d67430f944817f8b9ba6ead09f43017da3f0d8c1b1caa89",
     through:"2026-12-31",
     sessions:[{label:"Yleinen avantouintisauna Veeranrannassa",times:"? ? ? ? ? ? ?",waterOpen:true,
@@ -369,7 +369,7 @@ export const saunaReviews = [
     website:"https://haimionsaunat.fi/avantouinti",
     url:"https://visituusikaupunki.fi/fi/harrastukset-ja-liikunta/talviuinti",
     before:"https://visituusikaupunki.fi/en/ajankohtaista/joulukuun-alun-tapahtumavinkkeja-1-13122026",
-    proof:"16a0c387f9a2e81099853f9a6fb95d65f73edd968cde7718fd16988a25807eb8",
+    proof:"0b6c851c737fe371b5f21d8b0219af46bccbe90d88a6bbb50a83f5fdc1bd5bd3",
     supplement:{url:"https://uudenkaupunginvesi.fi/fi/kohteet/haimion-vapaasaunan-avanto",proof:"9ff0c1ecba0a8fbb681ca82555b31e2d43b1b2a8b42e49bf4aafa28d091544e4"},
     prior:"294f3bd50ed8ef58b71df3e2c0bc277aafb3afaf381a005660df2eb3fb795ad0",
     through:"2027-01-31",
@@ -1067,7 +1067,8 @@ export const saunaReviews = [
     environment: "mixed",
     booking: true,
     url: "https://aurlahdensauna.fi/",
-    proof: "eb3f957b5f9d9232e8781cd067646ee56138a7948ee882c112928e758097086d",
+    // Current booking page confirms same 90-minute sessions and daily clock.
+    proof: "ef4f50920d25290f7dcdc8799747e68ba4cee39d9fcd298b2aa2b8cf5141b16e",
     prior: "14ce8a674635daa1ec090b43f5345c14bfee825bbe8389c1817adee2f0b4bae7",
     currentPrior:["765c6d1c8cf2abaeaaa5db748efc9c05b0d9987508cd5627b1d41cd3d710989b"],
     bookablePublic:true,
@@ -1082,7 +1083,8 @@ export const saunaReviews = [
     name: "Pereensaaren sauna",
     environment: "mixed",
     url: "https://pereensaarensauna.fi/",
-    proof: "3112f4dff0ee5e54cf98e072c38e943a8c19d049bc38f546740493bea181d317",
+    // Current New Year banner and all social captions confirm the same dates.
+    proof: "baceb12d91217b85d8405f8fa45a4b98621eb68a659873b28da5874e429374e0",
     additionalPrior:["79f2d7155f0c3ffc77cfe98e2b130a16d9fd69db737975f3a24e5bf4b520256f"],
     prior: "ac5c4fdf0ad5b1d85b14a1a1b16fc0dd0447d13797ffd235f8b2dd488b7fb8f9",
     through: "2027-01-31",

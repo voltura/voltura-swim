@@ -12,7 +12,7 @@ const emptyKey="f6a4580133e485c2308cbfaeb9e476f2b2857e8675a476cffc5ca63296a08895
 const hoyry={
   id:"fi-saunalaituri-hoyry-uusikaupunki",name:"Saunalaituri Höyry",code:"895",environment:"mixed",
   url:"https://saunalaiturihoyry.fi/hinnasto/",proof:"f6a9bb81948aaeb4530a69f56314de724c788d1110107b305db679d0d28754a4",
-  supplement:{url:"https://visituusikaupunki.fi/fi/harrastukset-ja-liikunta/saunalaituri-hoyry",proof:"77fd21fc7a3467a29cd75a74d3c9b23c99b50854ac5ac8f35ab928277b18b422"},
+  supplement:{url:"https://visituusikaupunki.fi/fi/harrastukset-ja-liikunta/saunalaituri-hoyry",proof:"104e04897f705591b0252bde4e96d1ebe2bc1b4dd382e3b2f19f191c4a016926"},
   prior:emptyKey,booking:true,bookablePublic:true,
   through:"2027-01-31",
   sessions:[{label:"Yleinen saunavuoro (1 h)",times:Array(7).fill("10-22/reserved").join(" "),waterOpen:true,
@@ -49,7 +49,7 @@ function santtioProject(source){
   return {hours,exceptions:["2027-01-01","2027-01-06","2027-03-26","2027-03-29"].map(from=>({from,to:from,kind:"entry",intervals:[]})),
     hoursSupplement:{url:santtioExtra,checkedAt:source.checkedAt}};
 }
-export function santtioChangingPool(proofs={main:"634e2cd04fd26ad029760b7be7b72a9e0aa2a29d2849e8403009aa0095cb993f",extra:"16a0c387f9a2e81099853f9a6fb95d65f73edd968cde7718fd16988a25807eb8"}){
+export function santtioChangingPool(proofs={main:"634e2cd04fd26ad029760b7be7b72a9e0aa2a29d2849e8403009aa0095cb993f",extra:"0b6c851c737fe371b5f21d8b0219af46bccbe90d88a6bbb50a83f5fdc1bd5bd3"}){
   return {id:santtioId,url:santtioUrl,extraUrl:santtioExtra,through:"2027-04-16",
     matches(f,s){return f.id===santtioId&&f.name==="Santtion talviuintipaikka"&&f.operator==="Uudenkaupungin kaupunki"&&f.municipalityCode==="895"&&
       f.sections.length===1&&f.sections[0]===s&&s.id===santtioId&&s.name===f.name&&s.environment==="outdoor"&&s.address==="Kalalokkikuja 14, 23500 Uusikaupunki"&&s.website===santtioUrl&&
@@ -68,11 +68,11 @@ export function santtioChangingPool(proofs={main:"634e2cd04fd26ad029760b7be7b72a
 }
 const zoolandia={
   id:"fi-zoolandian-savusauna-lieto",name:"Zoolandian savusauna ja lankkusauna",code:"423",environment:"mixed",
-  url:"https://zoolandia.fi/savusauna/",proof:"28229cd1d075fc6c620c16afd8944b6678d63a45ef3ebdfe746871f381873c9c",
-  prior:emptyKey,through:"2027-03-25",
+  url:"https://zoolandia.fi/savusauna/",proof:"9348d80ded739ddbaa303a17fe38b254608da563d1455235320f7ea2c5e9d23c",
+  prior:emptyKey,currentPrior:["2dd30f3b9363f21afc0e6fcefbd2b5ea85c321ae3c8491f644cbba154660b63f"],through:"2027-03-25",
   sessions:[{label:"Savusaunan ja lankkusaunan yleisövuorot",times:"- - 17-21 17-21 - - -",waterOpen:true,
     notes:["Talviuintikausi 4.11.2026–25.3.2027, keskiviikkoisin ja torstaisin. Savusauna ja lankkusauna, oma laituri ja avanto. Yksityisvuorot sekä kesän majoittujien perhesauna erikseen."]}],
-  changes:{"2026-12-31":"17-21"},
+  changes:{"2026-12-31":"?"},
 };
 const vasatokka={
   id:"fi-vasatokan-avantosauna-inari",name:"Vasatokan avantosauna",code:"148",environment:"mixed",

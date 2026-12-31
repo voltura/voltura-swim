@@ -136,3 +136,16 @@ test("Mustikkamaa exact operator point distinct from Keilaniemi and other beach 
   assert.match(section.hours[1].notes[0],/ei ole näkyvissä/);
   assert.equal(section.exceptions.length,0);
 });
+
+test("Zoolandia current weekly schedule can retire only its exact previous explicit holiday opening",()=>{
+  const section=s("fi-zoolandian-savusauna-lieto");
+  const route=newVenueProgrammes.find(item=>item.id===section.id);
+  const updated=structuredClone(section);
+  updated.exceptions[0]={from:"2026-12-31",to:"2026-12-31",unconfirmed:true};
+  const now=new Date("2026-12-31T16:59:00Z");
+  assert.ok(route.ownsPrevious(section,updated,now));
+  assert.ok(route.ownsPrevious(updated,updated,now));
+  const changed=structuredClone(section);
+  changed.exceptions[0].intervals[0].end=1200;
+  assert.equal(route.ownsPrevious(changed,updated,now),false);
+});

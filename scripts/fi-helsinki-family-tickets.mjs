@@ -1,5 +1,6 @@
 import { finnishTicketTables } from "./fi-ticket-tables.mjs";
 import { finnishTicketReviews } from "./fi-reviewed-tickets.mjs";
+import { yrjonkatu2027Ticket } from "./fi-yrjonkatu-2027-ticket.mjs";
 
 const ids = ["fi-itakeskuksen-uimahalli", "fi-jakomaen-uimahalli", "fi-pirkkolan-uimahalli"];
 const yrjo = finnishTicketReviews.find(row => row.section === "fi-yrjonkatu");
@@ -13,7 +14,7 @@ const sources = ids.map(section => {
   ] };
 });
 sources.push({ item: { ...yrjo, owner: "Yrjönkadun uimahalli", operator: "Helsingin kaupunki" },
-  alternatives: [{url:yrjo.url,offers:yrjo.offers}] });
+  alternatives: [{url:yrjo.url,offers:yrjo.offers},{url:yrjonkatu2027Ticket.url,offers:yrjonkatu2027Ticket.updated}] });
 
 // There is no 24-hour window wholly inside Pirkkola's single Easter
 // opening day. Its March 29 offer remains in the operator link/guidance.

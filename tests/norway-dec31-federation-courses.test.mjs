@@ -26,7 +26,7 @@ test("Lillesand and Østersund published lessons do not imply public drop-in acc
     const page=nordicReviewedArticles("no",f,at,true).find(p=>p.url===url);assert.ok(page);
     const html=pageHtml(federationCoursePages.get(url)),synthetic={...page,rules:page.rules.map(rule=>({...rule,digest:reviewedArticleFingerprint(html,url).digest}))};
     applyNordicReviewedArticle(synthetic,s,html,at);
-    assert.deepEqual(s.amenities.classes,{available:true,source:{url,checkedAt:at}});
+    assert.deepEqual(s.amenities.classes,{available:true,source:{url,checkedAt:at},validTo:id==="no-lillesand-svommehall"?"2027-04-12":"2027-05-24"});
     assert.deepEqual(s.amenities.babysim,before.amenities.babysim);
     assert.ok(s.visit.links.some(x=>x.url===url));
     for(const field of ["hours","exceptions","admission","booking","pools"])assert.deepEqual(s[field],before[field]);

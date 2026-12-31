@@ -22,14 +22,14 @@ export const norwegianVisitorReviews = [
     website:"https://www.nordrefollo.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/Sofiemyr-svommehall/",
     destination:["Sofiemyrhallen","Nordre Follo kommune","3207","Sofiemyrhallen","Holbergs vei 39, 1412 Sofiemyr","indoor",false],
     url:"https://tryggivann.no/finnkursklubb.aspx?arr=22&kurstype=10",
-    checkedAt:"2026-12-31T16:45:57.057Z",digest:"a187ed39fb91529a80b52da0d166d2ebeaafe5e3331399b22ebe488ed66c1b7f",until:"2027-06-21T00:00:00Z",
+    checkedAt:"2026-12-31T16:45:57.057Z",digest:"a187ed39fb91529a80b52da0d166d2ebeaafe5e3331399b22ebe488ed66c1b7f",until:"2027-06-20T22:00:00Z",courseValidTo:"2027-06-20",
     amenities:{babysim:"217022 | Babysvømming, søndag kl. 08.30 | Sofiemyrhallen | 10.01.2027 - 20.06.2027 | Kolbotn IL"},
     visitLinkTitle:"Babysvømming våren 2027 – Kolbotn IL, sjekk påmelding",visitProof:"217038 | Babysvømming, mandag kl. 14.00 | Sofiemyrhallen | 04.01.2027 - 14.06.2027 | Kolbotn IL" },
   { sectionId:"no-tastahallen",
     website:"https://www.stavanger.kommune.no/kultur-og-fritid/svommehaller/tastahallen/",
     destination:["Tastahallen","Stavanger kommune","1103","Tastahallen","Fredtunveien 10","indoor",false],
     url:"https://tryggivann.no/finnkursklubb.aspx?arr=178&kurstype=10",
-    checkedAt:"2026-12-31T16:45:57.516Z",digest:"2b65d07e7934548b3330b5f463a9937f39c6c3a543183df9c8738f144e835d2a",until:"2027-03-21T00:00:00Z",
+    checkedAt:"2026-12-31T16:45:57.516Z",digest:"2b65d07e7934548b3330b5f463a9937f39c6c3a543183df9c8738f144e835d2a",until:"2027-03-20T23:00:00Z",courseValidTo:"2027-03-20",
     amenities:{babysim:"212812 | Babysvømming til 12 mnd | Tasta varmtvann | 09.01.2027 - 20.03.2027 | Stavanger Vannpoloklubb"},
     visitLinkTitle:"Babysvømming våren 2027 i varmtvannsbassenget – Stavanger Vannpoloklubb, sjekk påmelding",
     visitProof:"212812 | Babysvømming til 12 mnd | Tasta varmtvann | 09.01.2027 - 20.03.2027 | Stavanger Vannpoloklubb" },
@@ -110,14 +110,14 @@ export const norwegianVisitorReviews = [
     website:"https://www.lillesand.kommune.no/svommehall.html",
     destination:["Lillesand svømmehall","Lillesand kommune","4215","Lillesand svømmehall","Prestholt 30, 4790 Lillesand","indoor",false],
     url:"https://tryggivann.no/finnkursklubb.aspx?arr=180&kurstype=-1",
-    checkedAt:"2026-12-31T13:50:39.939Z",digest:"50c445c59dcd4e61feff0e593311f706811ebc58bfb26cee5b55fb63780a824c",
+    checkedAt:"2026-12-31T13:50:39.939Z",digest:"50c445c59dcd4e61feff0e593311f706811ebc58bfb26cee5b55fb63780a824c",until:"2027-04-12T22:00:00Z",courseValidTo:"2027-04-12",
     amenities:{classes:"214653 | Sjøløve | Møglestuhallen Lillesand | 04.01.2027 - 12.04.2027 | Lillesand IL"},
     visitLinkTitle:"Svømmekurs i Møglestuhallen – Lillesand IL",visitProof:"214663 | Hvalmerket | Møglestuhallen Lillesand | 04.01.2027 - 12.04.2027 | Lillesand IL" },
   { sectionId:"no-ostersund-svommehall",
     website:"https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/ostersund-svommehall/",
     destination:["Østersund svømmehall","Fet Svømmeklubb","3205","Østersund svømmehall","Kirkeveien 97, 1900 Fetsund","indoor",false],
     url:"https://tryggivann.no/finnkursklubb.aspx?arr=100&kurstype=-1",
-    checkedAt:"2026-12-31T13:50:40.896Z",digest:"c226f093039b6282203416278efb8f139c0b85904f899df9fce5d5a1fe23cbf8",
+    checkedAt:"2026-12-31T13:50:40.896Z",digest:"c226f093039b6282203416278efb8f139c0b85904f899df9fce5d5a1fe23cbf8",until:"2027-05-24T22:00:00Z",courseValidTo:"2027-05-24",
     amenities:{classes:"212924 | Hval - mandag 18:30 - Østersund | Østersund skole | 11.01.2027 - 24.05.2027 | Fet SK"},
     visitLinkTitle:"Svømmekurs på Østersund – Fet Svømmeklubb",visitProof:"212925 | Skilpadde - mandag 18:30 - Østersund | Østersund skole | 11.01.2027 - 24.05.2027 | Fet SK" },
   // NLS Vestfold currently lists individual future courses in public named tabs.
@@ -482,6 +482,22 @@ export const norwegianVisitorReviews = [
     supplementalVisit:{priorNotes,proof:"Tilbudet varer så lenge gavepotten rekker (til midlene er brukt opp).",
       note:"Fra 1. januar 2027 kan barn og unge bosatt i Sandnes, til og med kalenderåret de fyller 18 år, og én svømmedyktig ledsager få gratis inngang så lenge gavepotten varer. Reserver gavekort-billett i Friskus og aktiver ved ankomst. Ordinære åpningstider og kapasitet gjelder; reservasjon garanterer ikke plass. Se kommunens side for status."}
   })),
+  // The completed 2020 project explicitly contains saunas; the
+  // municipality's present pay-and-use page also publishes sauna rules.
+  { sectionId:"no-austratt-svommehall",website:"https://austratt.actorsmartbook.no/",
+    destination:["Austrått svømmehall","Sandnes kommune","1108","Austrått svømmehall","Kjervastadveien 2, 4325 Sandnes, Norge","indoor",false],
+    url:"https://www.protan.no/referanseprosjekter-tak/austratt-svommehall/",
+    checkedAt:"2026-12-31T16:56:36.498Z",digest:"eccadf2193b1240bd8874bebebcbeb7e7a4bee6728bade479614709c22d8eaeb",
+    amenities:{sauna:"Svømmehallen rommer konkuransebasseng med internasjonale mål, terapi- og treningsbasseng, samt tilhørende garderober, badstuer og fellesareal."} },
+  // This is a separate, named wheelchair-adapted public programme.
+  // Do not assume the same assistance at all general bathing sessions.
+  { sectionId:"no-austratt-svommehall",website:"https://austratt.actorsmartbook.no/",
+    destination:["Austrått svømmehall","Sandnes kommune","1108","Austrått svømmehall","Kjervastadveien 2, 4325 Sandnes, Norge","indoor",false],
+    url:"https://www.sandnes.kommune.no/artikkel/Tilrettelagt-fritid",
+    checkedAt:"2026-12-31T16:57:02.576Z",digest:"b746f997735a85c0a538b5e7b19999dab9700d929aa72022cc141e7e9dd4cec2",
+    amenities:{accessible:"Åpent bassengtilbud er et tilbud i Austrått svømmehall for personer med ulike funksjonsnedsettelser. Tilbudet er tilrettelagt for rullestolbrukere."},
+    visitLinkTitle:"Tilrettelagt bassengtilbud for rullestolbrukere – egen billett",visitProof:"Tilbudet er tilrettelagt for rullestolbrukere.",
+    supplementalVisit:{proof:"Pga maks antall plasser må gratis billett bookes på linticket.no.",note:"Kommunen tilbyr en egen, rullestoltilrettelagt bassengøkt for personer med funksjonsnedsettelser. Gratisbillett må bestilles, og kapasiteten er begrenset. Sjekk kommunens tilbud for aktuell tid og tilrettelegging, også før ordinært publikumsbad."} },
   // The joint municipal activity page names Eide and Elnesvågen
   // separately. The course is a membership offer, not open drop-in.
   { sectionId:"no-eide-svommehall",website:"https://hustadvika.kommune.no/tjenester/kultur-og-fritid/idrettsanlegg/svommehaller/eide-svommehall/",
