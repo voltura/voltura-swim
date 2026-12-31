@@ -24,6 +24,8 @@ export function matchesReviewWebsite(section, expected) {
   // the existing municipal and directory access records. No other slug.
   if (section.id === "is-skeidalaug" && expected === "https://laug.is/laug/skeidalaug" &&
       section.website === "https://www.skeidgnup.is/is/ithrottir-og-utivist/heilsueflandi-samfelag/skeidalaug-i-brautarholti") return true;
+  if(section.id === "no-kippermoen-idrettssenter" && expected === "https://www.fritidivefsn.no/aktivitet/svommehall/" &&
+      section.website === "https://kippermoen.no/") return true;
   return section.website === expected || section.id === "dk-jetsmark-svoemmehal" &&
     expected === "https://jic.dk/aabningstid/" && section.website === "https://jic.dk/svoemmehal.html";
 }

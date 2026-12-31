@@ -87,7 +87,7 @@ export function kippermoenCurrentRoute(facility,now) {
     matches(f,s) {
       const prior=s.sources?.hours;
       if(f.id!==id||f.name!=="Kippermoen folkebad"||f.operator!=="Vefsn kommune"||f.municipalityCode!=="1824"||
-        f.sections.length!==1||s.id!==id||s.name!==f.name||s.website!==website||s.address!=="Kippermovegen 30, 8661 Mosjøen"||
+        f.sections.length!==1||s.id!==id||s.name!==f.name||![website,owner].includes(s.website)||s.address!=="Kippermovegen 30, 8661 Mosjøen"||
         s.environment!=="indoor"||f.upcoming||s.closure||s.reservationOnly||s.memberSwimming||s.nonPublicAccess||
         s.holidays?.length||s.notices?.length||s.sources?.specialHours||![priorUrl,fragment].includes(prior?.url)||
         !(Date.parse(prior.checkedAt)<=+now))return false;

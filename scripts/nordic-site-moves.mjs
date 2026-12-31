@@ -2,6 +2,16 @@ import { matchesNordicReviewPin } from "./nordic-review-destination.mjs";
 
 const bardu = "https://www.bardu.kommune.no/tjenester/kultur-idrett-og-fritid/barduhallen/";
 const moves = new Map([
+  ["no-kippermoen-idrettssenter", {
+    destination: ["Kippermoen folkebad","Vefsn kommune","1824","Kippermoen folkebad","Kippermovegen 30, 8661 Mosjøen","indoor",false],
+    previous: "https://www.fritidivefsn.no/aktivitet/svommehall/",
+    // The retired activity URL now leads to the municipality homepage.
+    // The operator home offers both the verified opening and pool-ticket menus.
+    current: "https://kippermoen.no/",
+    visit: new Map([["https://www.fritidivefsn.no/aktivitet/svommehall/", "https://kippermoen.no/"]]),
+    location: [65.8291804,13.2256478],
+    verified: "2026-12-31T18:14:00.000Z",
+  }],
   ["no-barduhallen-svommehall", {
     destination: ["Barduhallen svømmehall", "Bardu kommune", "5520", "Barduhallen svømmehall", "Altevannsveien 16", "indoor", false],
     previous: "https://www.bardu.kommune.no/barduhallen.533378.no.html",
@@ -28,7 +38,9 @@ export function migrateNordicSite(market, facility, section, seed, checkedAt) {
   if (!move || !seed || !section.id.startsWith(market + "-") ||
       !(Date.parse(move.verified) <= Date.parse(checkedAt))) return false;
   const matches = (owner, place) => owner.id === section.id && place.id === section.id &&
-    [move.previous, move.current].includes(place.website) && matchesNordicReviewPin(owner, place, move.destination);
+    [move.previous, move.current].includes(place.website) && matchesNordicReviewPin(owner, place, move.destination) &&
+    (!move.location || owner.sections?.length === 1 && Array.isArray(place.location) &&
+      place.location.length === move.location.length && move.location.every((value,i) => place.location[i] === value));
   if (!matches(facility, section) || !matches(seed.facility, seed.section)) return false;
   let changed = section.website !== move.current;
   section.website = move.current;

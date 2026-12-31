@@ -2100,6 +2100,7 @@ export const swimOrganiserReviews = [
     market: "no", facilityId: "no-kippermoen-idrettssenter", sectionId: "no-kippermoen-idrettssenter", key: "classes",
     destination: ["Kippermoen folkebad","Vefsn kommune","1824","Kippermoen folkebad","Kippermovegen 30, 8661 Mosjøen","indoor",false],
     website: "https://www.fritidivefsn.no/aktivitet/svommehall/",
+    alternateWebsite: "https://kippermoen.no/",
     url: "https://www.tryggivann.no/ventelisteinfo.aspx?ventelisteid=-1035",
     checkedAt: "2026-12-30T07:23:38.627Z",
     proof: "Kippermoen idrettssenter", guidance: "Mosjøen SK tilbyr plass på svømmekurs via venteliste.",
