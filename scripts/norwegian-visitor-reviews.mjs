@@ -1,5 +1,18 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  { sectionId:"no-valle-kultursenter-symjehall",
+    destination:["Valle kultursenter symjehall","Valle kommune","4221","Valle kultursenter symjehall","Harstadvegen 67, 4747 Valle","indoor",false],
+    url:"https://www.valle.kommune.no/tenester/kultur-og-fritid/fritidsbading-og-badstova/",checkedAt:"2026-12-31T13:31:20.595Z",
+    digest:"1001e7b00a16fc33dbe689e013ee4739b41a1457ab47af8d07cd4e27ce8f1724",
+    amenities:{sauna:"Opningstider, basseng og badstove"},
+    note:"Kommunens ordinære fritidsbading frå veke 41 er tysdag: familiar 16–18, frå 8. klasse til og med vidaregåande 18–19, vaksne 19–21. Badstova: familiar 16–18, ungdom 18–19, menn 19–20, kvinner 20–21. Barn under 12 år må vere saman med ansvarleg person minst 16 år, og eldre barn må vere symjedyktige. Maks 25 samtidig; ved kø 30 minutt basseng / 20 minutt badstove. Oppstart etter jul er ikkje stadfesta.",
+    visitProof:"Fom. veke 41 skal fritidsbading vere på TYSDAGAR." },
+  { sectionId:"no-froya-svommehall",
+    destination:["Frøya svømmehall","Frøya kommune","5014","Frøya svømmehall","Rådhusgata 15, 7260 Sistranda","indoor",false],
+    url:"https://www.froya.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/froyahallene/svommehall/",checkedAt:"2026-12-31T13:32:41.442Z",
+    digest:"a5d4df8a9fcb606b14a276d042f8958f34f9cd76bb3a675bef334f5abbb70bcb",
+    note:"Kommunen oppgir gratis inngang fra 1. januar 2026 i offentlig åpningstid. Gratisbilletter kan bestilles på Frøya Arena eller i kulturhusets resepsjon. Hovedbassenget er i drift, terapibadet er stengt på ubestemt tid. Kommunen og billettsiden publiserer forskjellige sluttider torsdag i partallsuker; bekreft tidspunkt og tilgjengelighet i arrangementskalenderen før besøk.",
+    visitProof:"Terapi badet er for tiden stengt på ubestemt tid, men hoved bassenget er åpent." },
   { sectionId:"no-vangsvik-svommebasseng",
     destination:["Vangsvik svømmebasseng","Vangsvik IL","5530","Vangsvik svømmebasseng","Vikstrandveien 3, 9304 Vangsvik","indoor",false],
     url:"https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",

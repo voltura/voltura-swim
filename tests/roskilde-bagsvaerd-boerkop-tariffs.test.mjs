@@ -41,7 +41,8 @@ for(const id of ["dk-roskildebadet","dk-maglegaardsbadet"]){
 }
 test("Bagsværd and Børkop exact current prices retain distinct access conditions",()=>{
   const bags=nordicTicketReviews.get("dk-bagsvaerd-svoemmehal")[0],s={id:bags.sectionId};
-  assert.ok(recordNordicTicket(s,bags,{url:bags.url,checkedAt:"2026-12-31T12:00:00Z"},true));
+  assert.equal(recordNordicTicket(s,bags,{url:bags.url,checkedAt:new Date(Date.parse(bags.checkedAt)-1).toISOString()},true),false);
+  assert.ok(recordNordicTicket(s,bags,{url:bags.url,checkedAt:bags.checkedAt},true));
   assert.ok(s.admission[0].prices.includes("Voksen fra 16 år 52 kr."));
   assert.ok(s.admission[0].terms.some(t=>t.includes("Dagsbillet kræver ikke køb af armbånd")));
   const ss={id:b.sectionId};

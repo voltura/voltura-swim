@@ -9,9 +9,9 @@ const seed=JSON.parse(await readFile(new URL("../public/pilots/fi/catalog.v1.jso
 const ids=new Set(newVenueProgrammes.map(r=>r.id));
 const f=id=>seed.facilities.find(f=>f.id===id);
 const s=id=>f(id).sections[0];
-test("twelve additional Finnish public venues replay idempotently; previous live venue evidence is not replaced",()=>{
+test("thirteen additional Finnish public venues replay idempotently; previous live venue evidence is not replaced",()=>{
   validateMarketCatalogue("fi",seed,true);
-  assert.equal(ids.size,12);
+  assert.equal(ids.size,13);
   const old=structuredClone(seed);old.facilities=old.facilities.filter(f=>!ids.has(f.id));
   const previous=structuredClone(old.facilities[0]);
   assert.equal(addReviewedVenues(old,seed),true);

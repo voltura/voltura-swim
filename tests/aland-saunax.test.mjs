@@ -12,7 +12,7 @@ const id="ax-saunax",f=seed.facilities.find(x=>x.id===id),s=f.sections[0],now="2
 const prior=structuredClone(seed);prior.facilities=prior.facilities.filter(f=>f.id!==id);
 const pageFor=f=>nordicReviewedArticles("ax",f,now,true).find(p=>p.keys.includes("admission"));
 test("Saunax is a private-hire sauna rather than walk-in, separate from the harbour sauna",async()=>{
- assert.equal(seed.facilities.length,13);validateMarketCatalogue("ax",seed,true);
+ assert.equal(seed.facilities.length,14);validateMarketCatalogue("ax",seed,true);
  assert.deepEqual(missingVenuePhotos(prior.facilities,seed.facilities,{}),[]);
  assert.deepEqual(s.location,[60.1030998,19.9455572]);assert.equal(s.reservationOnly,true);assert.equal(s.nonPublicAccess,"privateHire");
  assert.deepEqual(s.hours,[]);assert.deepEqual(s.pools,[]);assert.equal(s.amenities.hotTub.available,null);
@@ -20,7 +20,7 @@ test("Saunax is a private-hire sauna rather than walk-in, separate from the harb
  const wrong=structuredClone(f);wrong.sections[0].address="Other berth";assert.equal(pageFor(wrong),undefined);assert.deepEqual(amenityPages("ax",wrong),[]);
  const replay=d=>refreshNordicCatalogue(d,{reviewedSeed:seed,now:new Date(now),canStartSource:()=>false,report:()=>{}});
  const first=await replay(prior),second=await replay(first);
- assert.equal(first.facilities.length,13);assert.deepEqual(first.facilities.map(x=>x.id),second.facilities.map(x=>x.id));
+ assert.equal(first.facilities.length,14);assert.deepEqual(first.facilities.map(x=>x.id),second.facilities.map(x=>x.id));
  assert.deepEqual(first.facilities.find(x=>x.id===id).sections[0].admission,s.admission);
 });
 test("Live operator proofs refresh the sauna, lounge and dock-only rent without opening public swim",{skip:process.env.AX_SAUNAX_LIVE!=="1"},async()=>{

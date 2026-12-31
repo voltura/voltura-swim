@@ -42319,6 +42319,365 @@
           }
         }
       ]
+    },
+    {
+      "id": "no-valle-kultursenter-symjehall",
+      "name": "Valle kultursenter symjehall",
+      "municipality": "Valle",
+      "municipalityCode": "4221",
+      "operator": "Valle kommune",
+      "directory": "https://www.valle.kommune.no/tenester/kultur-og-fritid/fritidsbading-og-badstova/",
+      "sections": [
+        {
+          "id": "no-valle-kultursenter-symjehall",
+          "name": "Valle kultursenter symjehall",
+          "website": "https://www.valle.kommune.no/tenester/kultur-og-fritid/fritidsbading-og-badstova/",
+          "environment": "indoor",
+          "address": "Harstadvegen 67, 4747 Valle",
+          "location": [
+            59.19938133087565,
+            7.531447325338759
+          ],
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.valle.kommune.no/tenester/kultur-og-fritid/fritidsbading-og-badstova/",
+                "checkedAt": "2026-12-31T13:31:20.595Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            },
+            "accessible": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://www.valle.kommune.no/tenester/kultur-og-fritid/fritidsbading-og-badstova/",
+              "checkedAt": "2026-12-31T13:31:20.595Z"
+            },
+            "directory": {
+              "url": "https://valle.friskus.com/events/d58de21b-57ba-42cb-98d2-194f2c4dba8e",
+              "checkedAt": "2026-12-31T13:31:21.386Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Harstadvegen%2067&kommunenummer=4221&treffPerSide=10",
+              "checkedAt": "2026-12-31T13:31:21.779Z"
+            },
+            "hours": {
+              "url": "https://www.valle.kommune.no/tenester/kultur-og-fritid/fritidsbading-og-badstova/",
+              "checkedAt": ""
+            },
+            "visit": {
+              "url": "https://www.valle.kommune.no/tenester/kultur-og-fritid/fritidsbading-og-badstova/",
+              "checkedAt": "2026-12-31T13:31:20.595Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Kommunens ordinære fritidsbading frå veke 41 er tysdag: familiar 16–18, frå 8. klasse til og med vidaregåande 18–19, vaksne 19–21. Badstova: familiar 16–18, ungdom 18–19, menn 19–20, kvinner 20–21. Barn under 12 år må vere saman med ansvarleg person minst 16 år, og eldre barn må vere symjedyktige. Maks 25 samtidig; ved kø 30 minutt basseng / 20 minutt badstove. Oppstart etter jul er ikkje stadfesta."
+            ],
+            "links": [
+              {
+                "title": "Kommunens fritidsbading, badstove og prisar",
+                "url": "https://www.valle.kommune.no/tenester/kultur-og-fritid/fritidsbading-og-badstova/"
+              },
+              {
+                "title": "Det renoverte kultursenteret",
+                "url": "https://www.valle.kommune.no/aktuelt/hypermoderne-teknologi-i-valle-kultursenter.7987.aspx"
+              },
+              {
+                "title": "Adresse til Valle kultursenter (kommunens arrangement)",
+                "url": "https://valle.friskus.com/events/d58de21b-57ba-42cb-98d2-194f2c4dba8e"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "no-froya-svommehall",
+      "name": "Frøya svømmehall",
+      "municipality": "Frøya",
+      "municipalityCode": "5014",
+      "operator": "Frøya kommune",
+      "directory": "https://www.froya.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/froyahallene/svommehall/",
+      "sections": [
+        {
+          "id": "no-froya-svommehall",
+          "name": "Frøya svømmehall",
+          "website": "https://www.froya.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/froyahallene/svommehall/",
+          "environment": "indoor",
+          "address": "Rådhusgata 15, 7260 Sistranda",
+          "location": [
+            63.73018743472496,
+            8.82725304866931
+          ],
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Hovedbasseng",
+              "kind": "lap",
+              "length": 25
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": null
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            },
+            "accessible": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [
+            {
+              "title": "Bestill gratisbillett via Frøya Arena",
+              "url": "https://www.froyaarena.no/"
+            }
+          ],
+          "sources": {
+            "facts": {
+              "url": "https://www.froya.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/froyahallene/svommehall/",
+              "checkedAt": "2026-12-31T13:32:41.442Z"
+            },
+            "directory": {
+              "url": "https://www.mercell.com/m/file/GetFile.ashx?id=105891300&version=0",
+              "checkedAt": "2026-12-31T13:32:19.272Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=R%C3%A5dhusgata%2015&kommunenummer=5014&treffPerSide=10",
+              "checkedAt": "2026-12-31T13:32:19.994Z"
+            },
+            "hours": {
+              "url": "https://www.froya.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/froyahallene/svommehall/",
+              "checkedAt": ""
+            },
+            "visit": {
+              "url": "https://www.froya.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/froyahallene/svommehall/",
+              "checkedAt": "2026-12-31T13:32:41.442Z"
+            },
+            "poolMeasurements": {
+              "url": "https://visitfroya.no/opplevelser/sv%C3%B8mmehallen",
+              "checkedAt": "2026-12-31T13:32:42.222Z"
+            },
+            "booking": {
+              "url": "https://www.froya.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/froyahallene/svommehall/",
+              "checkedAt": "2026-12-31T13:32:41.442Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Kommunen oppgir gratis inngang fra 1. januar 2026 i offentlig åpningstid. Gratisbilletter kan bestilles på Frøya Arena eller i kulturhusets resepsjon. Hovedbassenget er i drift, terapibadet er stengt på ubestemt tid. Kommunen og billettsiden publiserer forskjellige sluttider torsdag i partallsuker; bekreft tidspunkt og tilgjengelighet i arrangementskalenderen før besøk."
+            ],
+            "links": [
+              {
+                "title": "Kommunens åpningstider og driftsmelding",
+                "url": "https://www.froya.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/froyahallene/svommehall/"
+              },
+              {
+                "title": "Gratisbilletter og arrangementskalender",
+                "url": "https://www.froyaarena.no/"
+              },
+              {
+                "title": "Frøya svømmehall (turistinformasjon)",
+                "url": "https://visitfroya.no/opplevelser/sv%C3%B8mmehallen"
+              },
+              {
+                "title": "Kommunens dokumentasjon av svømmehallens adresse",
+                "url": "https://www.mercell.com/m/file/GetFile.ashx?id=105891300&version=0"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "no-bykle-samfunnshus-symjehall",
+      "name": "Bykle samfunnshus symjehall",
+      "municipality": "Bykle",
+      "municipalityCode": "4222",
+      "operator": "Bykle kommune",
+      "directory": "https://bykle.friskus.com/events/54d6bded-d2ac-4f73-b6c5-de7e23529513",
+      "sections": [
+        {
+          "id": "no-bykle-samfunnshus-symjehall",
+          "name": "Bykle samfunnshus symjehall",
+          "website": "https://bykle.friskus.com/events/54d6bded-d2ac-4f73-b6c5-de7e23529513",
+          "environment": "indoor",
+          "address": "Sarvsvegen 18, 4754 Bykle",
+          "location": [
+            59.35707471579063,
+            7.35819694998139
+          ],
+          "hours": [
+            {
+              "source": {
+                "url": "https://bykle.friskus.com/events/54d6bded-d2ac-4f73-b6c5-de7e23529513",
+                "checkedAt": "2026-12-31T13:35:15.277Z"
+              },
+              "validFrom": "2026-12-30",
+              "validTo": "2027-01-31",
+              "kind": "swim",
+              "label": "Publikumsbading",
+              "week": [
+                [],
+                [],
+                [
+                  {
+                    "start": 990,
+                    "end": 1065,
+                    "note": "Familiebading"
+                  },
+                  {
+                    "start": 1080,
+                    "end": 1140,
+                    "note": "Vaksenbading",
+                    "restricted": true
+                  }
+                ],
+                [],
+                [],
+                [],
+                []
+              ],
+              "facilityOnly": true,
+              "notes": [
+                "Gratis med badevakt, inga påmelding. Berre dei oppgitte onsdagane 6., 13., 20. og 27. januar; følg skuleruta og sjekk nye datoar. Siste innslipp er ikkje oppgitt."
+              ]
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2026-12-30",
+              "to": "2027-01-05",
+              "intervals": [],
+              "kind": "swim"
+            }
+          ],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": null
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            },
+            "accessible": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://bykle.friskus.com/events/54d6bded-d2ac-4f73-b6c5-de7e23529513",
+              "checkedAt": "2026-12-31T13:33:54.525Z"
+            },
+            "directory": {
+              "url": "https://www.bykle.kommune.no/tenester/kultur-og-fritid/kulturhus/bykle-samfunnshus/",
+              "checkedAt": "2026-12-31T13:35:32.451Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Sarvsvegen%2018&kommunenummer=4222&treffPerSide=10",
+              "checkedAt": "2026-12-31T13:33:55.260Z"
+            },
+            "hours": {
+              "url": "https://bykle.friskus.com/events/54d6bded-d2ac-4f73-b6c5-de7e23529513",
+              "checkedAt": "2026-12-31T13:35:15.277Z"
+            },
+            "visit": {
+              "url": "https://bykle.friskus.com/events/54d6bded-d2ac-4f73-b6c5-de7e23529513",
+              "checkedAt": "2026-12-31T13:33:54.525Z"
+            },
+            "hoursSupplement": {
+              "url": "https://www.bykle.kommune.no/aktuelt/kommunale-opningstider-i-bykle-i-jola.10596.aspx",
+              "checkedAt": "2026-12-31T13:35:15.277Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Gratis familiebading og vaksenbading med badevakt; inga påmelding. Tilbodet følgjer skuleruta. Kommunens arrangørkalender stadfestar onsdagane 6., 13., 20. og 27. januar; sjekk nye datoar etter dette."
+            ],
+            "links": [
+              {
+                "title": "Kommunens kalender for symjehallen",
+                "url": "https://bykle.friskus.com/events/54d6bded-d2ac-4f73-b6c5-de7e23529513"
+              },
+              {
+                "title": "Bykle samfunnshus",
+                "url": "https://www.bykle.kommune.no/tenester/kultur-og-fritid/kulturhus/bykle-samfunnshus/"
+              },
+              {
+                "title": "Kommunens juleferieopningstider",
+                "url": "https://www.bykle.kommune.no/aktuelt/kommunale-opningstider-i-bykle-i-jola.10596.aspx"
+              }
+            ]
+          }
+        }
+      ]
     }
   ],
   "coverage": [

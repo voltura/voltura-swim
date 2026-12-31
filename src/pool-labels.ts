@@ -10,6 +10,8 @@ type Row = readonly [sv: string, en: string, da: string, nb: string, fi: string,
   de: string, fr: string, es: string, it: string, nl: string, pl: string, pt: string, ja: string, zhTW: string];
 
 const terms = {
+  lappoSharedShoreSaunas: ["Strandbastur – allmän sommarbastu", "Seaside saunas – public summer sessions", "Strandsaunaer – offentlige sommertider", "Strandbadstuer – offentlige sommertider", "Rantasaunat – yleiset kesävuorot", "Sánur við strönd – almennir sumartímar", "Strandsaunen – öffentliche Sommerzeiten", "Saunas en bord de mer – séances publiques d’été", "Saunas junto al mar – sesiones públicas de verano", "Saune sul mare – sessioni pubbliche estive", "Sauna’s aan zee – openbare zomersessies", "Sauny nad morzem – ogólnodostępne sesje letnie", "Saunas à beira-mar – sessões públicas de verão", "海辺のサウナ – 夏季一般利用", "海濱三溫暖 – 夏季開放時段"],
+  lappoPrivateHarbourSaunas: ["Hamnbastur – privat bokning", "Harbour saunas – private booking", "Havnesaunaer – privat booking", "Havnebadstuer – privat bestilling", "Satamasaunat – yksityisvaraus", "Hafnarsánur – einkabókun", "Hafensaunen – private Buchung", "Saunas du port – réservation privée", "Saunas del puerto – reserva privada", "Saune del porto – prenotazione privata", "Havensauna’s – privéreservering", "Sauny portowe – prywatna rezerwacja", "Saunas do porto – reserva privada", "港のサウナ – 貸切予約", "港邊三溫暖 – 私人預約"],
   woodTubs: ["Vedeldade badtunnor", "Wood-fired hot tubs", "Brændefyrede vildmarksbade", "Vedfyrte badestamper", "Puulämmitteiset kylpytynnyrit", "Viðarkyntir heitir pottar", "Holzbeheizte Badefässer", "Bains nordiques chauffés au bois", "Tinas calientes de leña", "Tinozze riscaldate a legna", "Houtgestookte hottubs", "Balie opalane drewnem", "Tinas aquecidas a lenha", "薪で沸かす露天風呂", "柴燒熱水浴桶"],
   walking: ["Gångbassäng", "Walking pool", "Gangbassin", "Gåbasseng", "Kävelyallas", "Göngulaug", "Gehbecken", "Bassin de marche", "Piscina para caminar", "Vasca per camminare", "Loopbad", "Basen do chodzenia", "Piscina para caminhada", "歩行用プール", "步行池"],
   roomTemp: ["Rumstempererad pool", "Room-temperature pool", "Bassin med stuetemperatur", "Romtemperert basseng", "Huoneenlämpöinen allas", "Laug við stofuhita", "Becken mit Zimmertemperatur", "Bassin à température ambiante", "Piscina a temperatura ambiente", "Piscina a temperatura ambiente", "Bad op kamertemperatuur", "Basen o temperaturze pokojowej", "Piscina à temperatura ambiente", "室温のプール", "室溫泳池"],
@@ -309,6 +311,8 @@ register(["carbonBath"], "Kolsyrebadet");
 register(["=Bergrumsbadet"], "Bergrumsbadet");
 register(["bubble", "out", "relaxZone", "=18+"], "Bubbelpool utomhus (relax 18+)");
 register(["=Valkealatalo", "shoreSauna"], "Valkealatalon rantasauna");
+register(["lappoSharedShoreSaunas"], "Strandbastur – allmän sommarbastu");
+register(["lappoPrivateHarbourSaunas"], "Hamnbastur – privat bokning");
 register(["=Laivaranta", "winterSauna"], "Laivarannan talvisauna");
 register(["walking"], "Kävelyallas");
 register(["bubble", "out"], "Utomhus bubbelpool");

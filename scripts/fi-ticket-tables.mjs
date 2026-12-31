@@ -3,6 +3,21 @@
 import {mallassaunaTicketProof} from "./fi-ticket-articles.mjs";
 
 export const finnishTicketTables = [
+  {
+    section:"fi-kavalton-tilan-savusauna-kaarina",
+    owner:"Kavalton tilan savusauna ja avanto",operator:"Kavalton Tila Oy",code:"202",
+    name:"Kavalton tilan savusauna ja avanto",environment:"mixed",reservationOnly:true,
+    website:"https://www.kavaltontila.com/avoimet-savusauna-avantouinti-illat-talvi-2027/",
+    address:"Saapumisreitin piste: Kavaltontie 11, 21500 Piikkiö (savusauna noin 700 m eteenpäin)",
+    url:"https://www.kavaltontila.com/avoimet-savusauna-avantouinti-illat-talvi-2027/",
+    checkedAt:"2026-12-31T13:37:33.314Z",
+    digest:"bcb08e11d2b79d75db587093f12807347596b921beb4ddc19b9e0b7483943d86",
+    evidence:["Joka tiistai 5.1.–16.3.2027 Klo 18–21.","Liput: aikuiset 20 €, alle 15-vuotiaat lapset 10 €. Lisäksi lippukulu 1,30 €.","Liput voi ostaa vain netin kautta ennakkoon.","Sekasauna, varaudu uikkareilla."],
+    from:"2027-01-05",through:"2027-03-16",
+    initialAdmission:[],
+    offers:[{title:"Avoin savusauna ja avanto (5.1.–16.3.2027)",prices:["Aikuinen 20 € + lippukulu 1,30 € (yhteensä 21,30 €)","Alle 15-vuotias 10 € + lippukulu 1,30 € (yhteensä 11,30 €)"],terms:["Ennakkolippu vain verkosta, osallistujamäärä rajattu. Tiistaisin klo 18–21; sekasauna, uima-asu pakollinen."]}],
+    updated:[{title:"Avoin savusauna ja avanto (5.1.–16.3.2027)",prices:["Aikuinen 20 € + lippukulu 1,30 € (yhteensä 21,30 €)","Alle 15-vuotias 10 € + lippukulu 1,30 € (yhteensä 11,30 €)"],terms:["Ennakkolippu vain verkosta, osallistujamäärä rajattu. Tiistaisin klo 18–21; sekasauna, uima-asu pakollinen."]}],
+  },
 
   {
     section: "fi-saaronniemen-talviuinti-turku",

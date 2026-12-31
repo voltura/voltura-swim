@@ -13,12 +13,20 @@ const now = new Date("2026-12-13T08:30:00Z");
 const get = (catalogue, id) => catalogue.facilities.find(f => f.id === "ax-" + id);
 const documents = mariebadDocuments("ax", get(seed, "mariebad"));
 
-test("Åland plans independent filter checks for all thirteen venues and keeps the two Mariebad PDF reviews separate", async () => {
+test("Åland plans independent filter checks for all fourteen venues and keeps the two Mariebad PDF reviews separate", async () => {
   const plan = [];
   await refreshNordicCatalogue(seed, { now, plan: (...args) => plan.push(args),
     download: () => assert.fail("Planning must not download") });
-  assert.equal(seed.facilities.length, 13);
+  assert.equal(seed.facilities.length, 14);
   for (const facility of seed.facilities) {
+    if(facility.id==="ax-lappo-gasthamn"){
+      // Multi-section venue uses the destination-pinned reviewed article collector.
+      const {nordicReviewedArticles}=await import("../scripts/nordic-reviewed-articles.mjs");
+      const articles=nordicReviewedArticles("ax",facility,"2026-12-31T13:35:10Z",true);
+      assert.equal(articles.length,2);
+      for(const section of facility.sections)for(const [key,field] of Object.entries(section.amenities))if(field.available)assert.ok(articles.some(a=>a.sectionId===section.id&&a.url===field.source.url&&a.keys.includes(key)));
+      continue;
+    }
     const filters = plan.filter(([id, kind]) => id === facility.id && kind === "filters");
     assert.ok(filters.length, facility.id);
     assert.equal(new Set(filters.map(row => row[3])).size, filters.length);

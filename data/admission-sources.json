@@ -1,4 +1,15 @@
 {
+  "bassangen-pa-hedens-by": [
+    {
+      "title": "Aqua Barn – kurspriser Krabban – Hönö Hedens by HÖNÖ - Varmbassäng",
+      "url": "https://boka.aquabarn.se/bokning/kurstyper/4",
+      "format": "aquaBarnCourse",
+      "aquaBarnPool": {
+        "name": "Hönö Hedens by HÖNÖ - Varmbassäng",
+        "address": "Strandvägen 35, 475 40, Hönö"
+      }
+    }
+  ],
   "monas-gashaga-lidingo": [
     {
       "title": "Monas Simskola – publicerade kurspriser för babysim steg 1",
@@ -202,6 +213,15 @@
       "heading": "Engångsbiljett",
       "prices": true,
       "priceRows": "^(Barn 3|Vuxna|Pensionärer|Familj)"
+    },
+    {
+      "title": "Aqua Barn – kurspriser Krabban – Åbybadet ÅBY - Varmbassäng 2",
+      "url": "https://boka.aquabarn.se/bokning/kurstyper/4",
+      "format": "aquaBarnCourse",
+      "aquaBarnPool": {
+        "name": "Åbybadet ÅBY - Varmbassäng 2",
+        "address": "Idrottsvägen 9, 431 62, Mölndal"
+      }
     }
   ],
   "actic-friskvagen-varberg": [
@@ -573,6 +593,15 @@
       "selector": "table:has(td:contains('Barn 0–11 år'))",
       "caption": "Engångsbesök",
       "priceRows": "^(?:Vuxen|Barn|Pensionär)"
+    },
+    {
+      "title": "Aqua Barn – kurspriser Krabban – Angered Arena AA - Varmbassäng",
+      "url": "https://boka.aquabarn.se/bokning/kurstyper/4",
+      "format": "aquaBarnCourse",
+      "aquaBarnPool": {
+        "name": "Angered Arena AA - Varmbassäng",
+        "address": "Högaffelsgatan 15, 424 65, Angered"
+      }
     }
   ],
   "ansia-badpark": [
@@ -916,6 +945,15 @@
       "priceColumn": "Pris",
       "rows": "tr",
       "prices": true
+    },
+    {
+      "title": "Aqua Barn – kurspriser Krabban – Askim simhall ASK - Varmbassäng",
+      "url": "https://boka.aquabarn.se/bokning/kurstyper/4",
+      "format": "aquaBarnCourse",
+      "aquaBarnPool": {
+        "name": "Askim simhall ASK - Varmbassäng",
+        "address": "Gärdesvägen 5, 436 51, Hovås"
+      }
     }
   ],
   "aspenbadet": [
@@ -5609,6 +5647,16 @@
       "format": "medley",
       "heading": "BadEntré alla tider",
       "terms": "entréband (?:tillkommer|kan)"
+    },
+    {
+      "title": "Medley – publicerade kurspriser för babysimskola steg 1",
+      "url": "https://www.medley.se/hjortensbergsbadet/babysimskola/",
+      "format": "medleyCourse",
+      "medleyFacility": {
+        "number": 8342,
+        "title": "Hjortenbergsbadet",
+        "businessName": "Medley Hjortensbergsbadet"
+      }
     }
   ],
   "medley-jarfallabadet": [
@@ -5657,6 +5705,16 @@
       "format": "medley",
       "heading": "Engångsentré",
       "terms": "entréband (?:tillkommer|kan)"
+    },
+    {
+      "title": "Medley – publicerade kurspriser för babysimskola steg 1",
+      "url": "https://www.medley.se/lidingo-simhall/babysimskola/",
+      "format": "medleyCourse",
+      "medleyFacility": {
+        "number": 17357,
+        "title": "Lidingö Simhall",
+        "businessName": "Medley Lidingö simhall"
+      }
     }
   ],
   "medley-ljungsbro-fritidscenter": [
@@ -5677,6 +5735,16 @@
       "format": "medley",
       "heading": "Träning inkl bad",
       "priceRows": "^Vuxen .+ kr$"
+    },
+    {
+      "title": "Medley – publicerade kurspriser för babysimskola steg 1",
+      "url": "https://www.medley.se/goco/babysimskola/",
+      "format": "medleyCourse",
+      "medleyFacility": {
+        "number": 17026,
+        "title": "GoCo Active",
+        "businessName": "Medley GoCo Active"
+      }
     }
   ],
   "medley-logarangsbadet": [
@@ -5694,6 +5762,16 @@
       "format": "medley",
       "heading": "Bad lovfri vard före kl 14",
       "terms": "^Badentré – lovfri vardag före klockan 14 gäller ej dessa dagar:"
+    },
+    {
+      "title": "Medley – publicerade kurspriser för babysimskola steg 1",
+      "url": "https://www.medley.se/logarangsbadet/babysimskola/",
+      "format": "medleyCourse",
+      "medleyFacility": {
+        "number": 13307,
+        "title": "Lögarängsbadet",
+        "businessName": "Medley Lögarängsbadet"
+      }
     }
   ],
   "medley-munktellbadet": [
@@ -5735,6 +5813,16 @@
       "heading": "BadEntré",
       "priceRows": "^(?:Vuxen|Barn|Pensionär|Minigrupp)",
       "terms": "entréband tillkommer"
+    },
+    {
+      "title": "Medley – publicerade kurspriser för babysimskola steg 1",
+      "url": "https://www.medley.se/nackenbadet/babysimskola/",
+      "format": "medleyCourse",
+      "medleyFacility": {
+        "number": 11109,
+        "title": "Näckenbadet",
+        "businessName": "Medley Näckenbadet"
+      }
     }
   ],
   "medley-pingvinen": [
@@ -5754,6 +5842,16 @@
       "prices": true,
       "format": "medley",
       "heading": "BadEntré"
+    },
+    {
+      "title": "Medley – publicerade kurspriser för babysimskola steg 1",
+      "url": "https://www.medley.se/ramdalens-sportcenter/babysimskola/",
+      "format": "medleyCourse",
+      "medleyFacility": {
+        "number": 8341,
+        "title": "Ramdalens Simhall",
+        "businessName": "Medley Ramdalens sportcenter"
+      }
     }
   ],
   "medley-rasslabadet": [
@@ -5773,6 +5871,16 @@
       "prices": true,
       "format": "medley",
       "heading": "engångsEntré BAd"
+    },
+    {
+      "title": "Medley – publicerade kurspriser för babysimskola steg 1",
+      "url": "https://www.medley.se/safiren/babysimskola/",
+      "format": "medleyCourse",
+      "medleyFacility": {
+        "number": 16782,
+        "title": "Safiren",
+        "businessName": "Safiren"
+      }
     }
   ],
   "medley-skarblackabadet": [
@@ -5815,6 +5923,16 @@
       "terms": "^Alla priser är inklusive moms\\.$",
       "requiredPriceRows": 3,
       "retainLastGoodOnFailure": true
+    },
+    {
+      "title": "Medley – publicerade kurspriser för babysimskola steg 1",
+      "url": "https://www.medley.se/solskiftesbadet/babysimskola/",
+      "format": "medleyCourse",
+      "medleyFacility": {
+        "number": 11780,
+        "title": "Solskiftesbadet",
+        "businessName": "Medley Solskiftesbadet"
+      }
     }
   ],
   "medley-sora-simhall": [
@@ -5849,6 +5967,16 @@
       "format": "medley",
       "heading": "BadEntré",
       "terms": "entréband tillkommer"
+    },
+    {
+      "title": "Medley – publicerade kurspriser för babysimskola steg 1",
+      "url": "https://www.medley.se/taby-simhall/babysimskola/",
+      "format": "medleyCourse",
+      "medleyFacility": {
+        "number": 512,
+        "title": "Täby Simhall",
+        "businessName": "Medley Täby Simhall"
+      }
     }
   ],
   "medley-tinnerbacksbadet": [
@@ -5858,6 +5986,16 @@
       "prices": true,
       "format": "medley",
       "heading": "bad övriga tider"
+    },
+    {
+      "title": "Medley – publicerade kurspriser för babysimskola steg 1",
+      "url": "https://www.medley.se/tinnerbacksbadet/babysimskola/",
+      "format": "medleyCourse",
+      "medleyFacility": {
+        "number": 1543,
+        "title": "Tinnerbäcksbadet",
+        "businessName": "Medley Tinnerbäcksbadet"
+      }
     }
   ],
   "medley-tyreso-aquarena": [
@@ -5867,6 +6005,16 @@
       "prices": true,
       "format": "medley",
       "heading": "Bad"
+    },
+    {
+      "title": "Medley – publicerade kurspriser för babysimskola steg 1",
+      "url": "https://www.medley.se/tyreso-aquarena/babysimskola/",
+      "format": "medleyCourse",
+      "medleyFacility": {
+        "number": 506,
+        "title": "Tyresö Aquarena",
+        "businessName": "Medley Tyresö Aquarena"
+      }
     }
   ],
   "medley-vilundabadet": [
@@ -6569,6 +6717,15 @@
       "heading": "Engångsbad",
       "rows": "p,li",
       "lineBreakRows": true
+    },
+    {
+      "title": "Aqua Barn – kurspriser Krabban – Oasen Kungälv OA - Lagunen, varmbassäng",
+      "url": "https://boka.aquabarn.se/bokning/kurstyper/4",
+      "format": "aquaBarnCourse",
+      "aquaBarnPool": {
+        "name": "Oasen Kungälv OA - Lagunen, varmbassäng",
+        "address": "Rosendalsgatan 1, 442 35, Kungälv"
+      }
     }
   ],
   "obbolabadet": [
@@ -9344,6 +9501,15 @@
       "lineBreakRows": true,
       "priceRows": "^1 besök kostar ",
       "terms": "^I varmbadet måste alla barn ha sällskap|^Priset gäller för en vuxen med max tre medföljande barn"
+    },
+    {
+      "title": "Aqua Barn – kurspriser Krabban – Valhallabadet GBG - Varmbadet",
+      "url": "https://boka.aquabarn.se/bokning/kurstyper/4",
+      "format": "aquaBarnCourse",
+      "aquaBarnPool": {
+        "name": "Valhallabadet GBG - Varmbadet",
+        "address": "Valhallagatan 3, 412 51, Göteborg"
+      }
     }
   ],
   "valkebobadet": [
@@ -9896,6 +10062,24 @@
       "requiredPriceRows": 2,
       "priceRows": "^(?:1 vuxen \\+ 1 barn|Extra vuxen):",
       "retainLastGoodOnFailure": true
+    },
+    {
+      "title": "Aqua Barn – kurspriser Krabban – Vattenkompaniet VK - Kupolbassängen, varmbassäng",
+      "url": "https://boka.aquabarn.se/bokning/kurstyper/4",
+      "format": "aquaBarnCourse",
+      "aquaBarnPool": {
+        "name": "Vattenkompaniet VK - Kupolbassängen, varmbassäng",
+        "address": "Banehagsgatan 10, 414 51, Göteborg"
+      }
+    },
+    {
+      "title": "Aqua Barn – kurspriser Krabban – Vattenkompaniet VA - Aquabassängen, varmbassäng",
+      "url": "https://boka.aquabarn.se/bokning/kurstyper/4",
+      "format": "aquaBarnCourse",
+      "aquaBarnPool": {
+        "name": "Vattenkompaniet VA - Aquabassängen, varmbassäng",
+        "address": "Banehagsgatan 10, 414 51, Göteborg"
+      }
     }
   ],
   "vattenpalatset-monsteras": [

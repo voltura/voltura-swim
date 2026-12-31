@@ -1,3 +1,4 @@
+import {kavaltoProgramme} from "./fi-kavalto-public-programme.mjs";
 import {mustikkamaaCurrentPool} from "./fi-mustikkamaa-current-programme.mjs";
 import {tyyskaPool} from "./fi-tyyska-public-programme.mjs";
 import {stansvikCurrentPool} from "./fi-stansvik-public-programme.mjs";
@@ -107,6 +108,7 @@ const stallorenBase=saunaHours(stalloren);
 const stallorenProgramme={...stallorenBase,matches(f,s){return stallorenBase.matches(f,s)&&f.operator===stalloren.operator&&s.address===stalloren.address&&
   s.sources?.facts?.url===stalloren.facts&&s.location?.length===2&&s.location.every((n,i)=>Number.isFinite(n)&&Math.abs(n-stalloren.point[i])<0.000001);}};
 export const newVenueProgrammes=[
+  kavaltoProgramme(),
   mustikkamaaCurrentPool(), tyyskaPool(), stallorenProgramme,
   saunaHours(vasatokka),
   stansvikCurrentPool(),

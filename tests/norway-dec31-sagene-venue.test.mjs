@@ -9,7 +9,7 @@ const id="no-sagene-folkebad",at="2026-12-31T13:20:57.908Z";
 test("Sagene is a new public venue with booking-scoped swimming, exact geometry and no invented timetable",()=>{
   validateMarketCatalogue("no",seed,true);
   const old=structuredClone(seed);old.facilities=old.facilities.filter(f=>f.id!==id);
-  assert.equal(marketInventoryDigest(old),"07d19d3407f473a538181a43eae757430087a376522ae4c69e6675baaa07bbd8");
+  assert.equal(marketInventoryDigest(old),"f832cd9fe59d29ba7ddfcd38a13a80e7655f5b02f3fb6f3dc57a06bdcffaa78d");
   const original=structuredClone(old.facilities);
   assert.equal(addReviewedVenues(old,seed),true);
   assert.deepEqual(old.facilities.slice(0,original.length),original);

@@ -10,7 +10,7 @@ const site="https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idret
 test("Eight Senja public venues are distinct, registry- and map-pinned, with no fabricated holiday restart or prices",()=>{
   validateMarketCatalogue("no",seed,true);
   const old=structuredClone(seed); old.facilities=old.facilities.filter(f=>!ids.includes(f.id));
-  assert.equal(marketInventoryDigest(old),"623857f8112c5498391532eae648b91f2e0fcdec90266c968f2721b36a8ff947");
+  assert.equal(marketInventoryDigest(old),"b43c42c51f476c3caa473ff03d605bb38df3df488291427a2662f8b232989f9d");
   const original=structuredClone(old.facilities);
   assert.equal(addReviewedVenues(old,seed),true);
   assert.deepEqual(old.facilities.slice(0,original.length),original);

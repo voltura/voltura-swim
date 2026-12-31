@@ -13,7 +13,7 @@ const id="ax-grona-udden-strandbastu",f=seed.facilities.find(x=>x.id===id),s=f.s
 const prior=structuredClone(seed);prior.facilities=prior.facilities.filter(f=>f.id!==id);
 const page=f=>nordicReviewedArticles("ax",f,now,true).find(p=>p.keys.includes("admission"));
 test("Gröna Udden adds private shore sauna hire without walk-in opening or a manufactured pool",async()=>{
- validateMarketCatalogue("ax",seed,true);assert.equal(seed.facilities.length,13);
+ validateMarketCatalogue("ax",seed,true);assert.equal(seed.facilities.length,14);
  assert.deepEqual(missingVenuePhotos(prior.facilities,seed.facilities,{}),[]);
  assert.deepEqual(s.location,[60.091096238321,19.950640797615]);assert.equal(s.reservationOnly,true);assert.equal(s.nonPublicAccess,"privateHire");
  assert.deepEqual(s.hours,[]);assert.deepEqual(s.pools,[]);assert.equal(s.amenities.hotTub.available,null);

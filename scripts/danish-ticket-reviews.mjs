@@ -1479,31 +1479,34 @@ export const danishTicketReviews = [
     sectionId: "dk-gladsaxe-friluftsbad",
     facilityId: "dk-gladsaxe-svoemmehal",
     url: "https://idraet.gladsaxe.dk/aktiviteter/friluftsbadet",
-    checkedAt: "2026-12-30T04:21:27.670Z",
-    proofs: ["Sæsonabonnement Vinterbadning 250 kr. (for sæsonen 1. oktober 2026 til 1. april 2027).","Alle, der benytter saunaen skal desuden have deres egen adgangsbrik eller -armbånd. En adgangsbrik koster 150 kroner (engangsbeløb). Køb adgangsbrik. Et adgangsarmbånd koster 200 kroner (engangsbeløb)."],
+    checkedAt: "2026-12-31T13:32:58.328Z",
+    previous:{url:"https://idraet.gladsaxe.dk/aktiviteter/friluftsbadet",checkedAt:"2026-12-31T07:46:17.990Z",title:"Entré",scope:"Vinterbadning fra 1. oktober 2026 til 1. april 2027",
+      prices:["Sæsonabonnement 250 kr.","Personlig adgangsbrik 150 kr. eller adgangsarmbånd 200 kr."],terms:["Til saunaen skal du både have abonnement og din egen adgangsbrik eller dit eget armbånd. Brik og armbånd betales én gang."]},
+    proofs: ["Sæsonabonnement Vinterbadning 250 kr. (for sæsonen 1. oktober 2026 til 1. april 2027).","Alle, der benytter saunaen skal desuden have deres egen adgangsbrik eller -armbånd. En adgangsbrik koster 150 kroner (engangsbeløb). Køb adgangsbrik. Et adgangsarmbånd koster 200 kroner (engangsbeløb).","I vinterbadesæsonen tilbyder vi også saunagus udendørs i saunaen ved Gladsaxe Friluftsbad. Pris 100 kr. pr. person. 800 kr. for 10-turskort."],
     until: "2027-03-30T22:00:00Z",
     destination: ["Gladsaxe Svømmehal","Gladsaxe Idrætsanlæg","159","Gladsaxe Friluftsbad","Vandtårnsvej 55, 2860 Søborg","outdoor",false],
     digest: "86b05b4223669730673b942c65547486abde268f7a148db8deda44a196f5e19c",
     offer: {
       title: "Entré",
       scope: "Vinterbadning fra 1. oktober 2026 til 1. april 2027",
-      prices: ["Sæsonabonnement 250 kr.","Personlig adgangsbrik 150 kr. eller adgangsarmbånd 200 kr."],
-      terms: ["Til saunaen skal du både have abonnement og din egen adgangsbrik eller dit eget armbånd. Brik og armbånd betales én gang."],
+      prices: ["Sæsonabonnement 250 kr.","Personlig adgangsbrik 150 kr. eller adgangsarmbånd 200 kr.","Saunagus 100 kr.; 10-turskort 800 kr."],
+      terms: ["Til saunaen skal du både have abonnement og din egen adgangsbrik eller dit eget armbånd. Brik og armbånd betales én gang.","Saunagus foregår på særskilte tider og kræver tilmelding."],
     },
   },
   {
     sectionId: "dk-gladsaxe-svoemmehal",
     website: "https://idraet.gladsaxe.dk/idraetsanlaeg/gladsaxe-svoemmehal/aabningstider-for-gladsaxe-svoemmehal",
     url: "https://idraet.gladsaxe.dk/idraetsanlaeg/gladsaxe-svoemmehal/priser-for-gladsaxe-svoemmehal",
-    checkedAt: "2026-12-30T04:22:29.190Z",
-    proofs: ["Dagsbillet Barn (under 16 år)/ Pensionist / Studerende 26 kr. Dagsbillet Voksen (fra 16 år) 52 kr."],
+    checkedAt: "2026-12-31T13:32:10.923Z",
+    previous:{"url": "https://idraet.gladsaxe.dk/idraetsanlaeg/gladsaxe-svoemmehal/priser-for-gladsaxe-svoemmehal", "checkedAt": "2026-12-30T19:46:17.387Z", "title": "Entré", "scope": "Dagsbillet", "prices": ["Fra 16 år 52 kr.", "Barn under 16 år, pensionist eller studerende 26 kr."], "terms": []},
+    proofs: ["Dagsbillet Barn (under 16 år)/ Pensionist / Studerende 26 kr. Dagsbillet Voksen (fra 16 år) 52 kr.","10-turskort Barn (under 16 år)/ Pensionist/ Studerende 180 kr. 10-turskort Voksen 360 kr.","1 månedsabonnement (løbende fornyelse) Barn (under 16 år)/ Pensionist/ Studerende 150 kr. 1 månedsabonnement (løbende fornyelse) Voksen 300 kr.","12 måneder Efterlønsmodtagere 1.775 kr. 12 måneder Voksen 2.250 kr. 12 måneder Familie (fire personer på samme adresse, to børn under 16 år og to voksne) 4.200 kr."],
     destination: ["Gladsaxe Svømmehal","Gladsaxe Idrætsanlæg","159","Gladsaxe Svømmehal","Vandtårnsvej 55, 2860 Søborg","indoor",false],
     digest: "54f0d2ea4c22d5b83f7604ec948653b4a5cbbd9ecd7986e5eaabbb221d3f6a55",
     offer: {
       title: "Entré",
       scope: "Dagsbillet",
-      prices: ["Fra 16 år 52 kr.","Barn under 16 år, pensionist eller studerende 26 kr."],
-      terms: [],
+      prices: ["Fra 16 år 52 kr.", "Barn under 16 år, pensionist eller studerende 26 kr.", "10 ture voksen/reduceret 360/180 kr.", "10 ture voksen+barn 540 kr.; voksen+to børn 720 kr.", "1 måned voksen 360 kr., barn/pensionist/studerende 180 kr.", "Løbende månedsabonnement voksen/reduceret 300/150 kr.", "12 måneder voksen/reduceret 2.250/1.325 kr.; efterlønsmodtager 1.775 kr.", "12 måneder familie 4.200 kr."],
+      terms: ["Reduceret takst: barn under 16 år, pensionist eller studerende; 1-månedskortet angives særskilt som barn op til 16 år. Gyldigt ID og relevant dokumentation kræves.", "Dagsbillet kræver ikke køb af armbånd; øvrige kort kræver personligt armbånd til 50 kr. i engangsbetaling.", "Med ledsagerkort er ledsager gratis; egen entré betales.", "Årskort familie: to voksne og to børn under 16 år på samme adresse."],
     },
   },
   {
@@ -3596,7 +3599,7 @@ export const danishTicketReviews = [
     "sectionId": "dk-bagsvaerd-svoemmehal",
     "website": "https://idraet.gladsaxe.dk/idraetsanlaeg/bagsvaerd-svoemmehal/aabningstider-for-bagsvaerd-svoemmehal",
     "url": "https://idraet.gladsaxe.dk/idraetsanlaeg/bagsvaerd-svoemmehal/priser-for-bagsvaerd-svoemmehal",
-    "checkedAt": "2026-12-31T09:50:00.000Z",
+    "checkedAt": "2026-12-31T13:32:11.586Z",
     "destination": [
       "Bagsværd Svømmehal",
       "Gladsaxe Idrætsanlæg",
@@ -3612,9 +3615,35 @@ export const danishTicketReviews = [
       "Dagsbillet Barn (under 16 år)/ Pensionist / Studerende 26 kr. Dagsbillet Voksen (fra 16 år) 52 kr.",
       "Ved alle typer af billetter, undtagen Dagsbilletter, skal du betale et engangsbeløb på 50 kroner",
       "Med et ledsagerkort har du mulighed for gratis at medbringe en ledsager i svømmehallen.",
-      "Studerende kan få studierabat. Vær opmærksom på, at du skal vise et gyldigt ID og studiekort."
+      "Studerende kan få studierabat. Vær opmærksom på, at du skal vise et gyldigt ID og studiekort.",
+      "10-turskort Barn (under 16 år)/ Pensionist/ Studerende 180 kr. 10-turskort Voksen 360 kr.",
+      "1 månedsabonnement (løbende fornyelse) Barn (under 16 år)/ Pensionist/ Studerende 150 kr. 1 månedsabonnement (løbende fornyelse) Voksen 300 kr.",
+      "12 måneder Efterlønsmodtagere 1.775 kr. 12 måneder Voksen 2.250 kr. 12 måneder Familie (fire personer på samme adresse, to børn under 16 år og to voksne) 4.200 kr."
     ],
     "offer": {
+      "title": "Entré",
+      "scope": "Dagsbillet",
+      "prices": [
+        "Voksen fra 16 år 52 kr.",
+        "Barn under 16 år 26 kr.",
+        "Pensionist eller studerende 26 kr.",
+        "10 ture voksen/reduceret 360/180 kr.",
+        "10 ture voksen+barn 540 kr.; voksen+to børn 720 kr.",
+        "1 måned voksen 360 kr., barn/pensionist/studerende 180 kr.",
+        "Løbende månedsabonnement voksen/reduceret 300/150 kr.",
+        "12 måneder voksen/reduceret 2.250/1.325 kr.; efterlønsmodtager 1.775 kr.",
+        "12 måneder familie 4.200 kr."
+      ],
+      "terms": [
+        "Reduceret takst: barn under 16 år, pensionist eller studerende; 1-månedskortet angives særskilt som barn op til 16 år. Gyldigt ID og relevant dokumentation kræves.",
+        "Dagsbillet kræver ikke køb af armbånd; øvrige kort kræver personligt armbånd til 50 kr. i engangsbetaling.",
+        "Med ledsagerkort er ledsager gratis; egen entré betales.",
+        "Årskort familie: to voksne og to børn under 16 år på samme adresse."
+      ]
+    },
+    "previous": {
+      "url": "https://idraet.gladsaxe.dk/idraetsanlaeg/bagsvaerd-svoemmehal/priser-for-bagsvaerd-svoemmehal",
+      "checkedAt": "2026-12-31T09:50:00.000Z",
       "title": "Entré",
       "scope": "Dagsbillet",
       "prices": [

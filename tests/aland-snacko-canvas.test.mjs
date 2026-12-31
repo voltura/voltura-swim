@@ -11,7 +11,7 @@ const seed=JSON.parse(await readFile(new URL("../public/pilots/ax/catalog.v1.jso
 const id="ax-snacko-canvas-bastuflotte",f=seed.facilities.find(x=>x.id===id),s=f.sections[0],now="2026-12-31T13:30:40Z";
 const prior=structuredClone(seed);prior.facilities=prior.facilities.filter(f=>f.id!==id);
 test("Snäckö Canvas offers booked group sauna hire with no invented price, pool or hours",async()=>{
- validateMarketCatalogue("ax",seed,true);assert.equal(seed.facilities.length,13);
+ validateMarketCatalogue("ax",seed,true);assert.equal(seed.facilities.length,14);
  assert.deepEqual(missingVenuePhotos(prior.facilities,seed.facilities,{}),[]);
  assert.deepEqual(s.location,[60.3568429,19.7942817]);assert.equal(s.reservationOnly,true);assert.equal(s.nonPublicAccess,"privateHire");
  assert.deepEqual(s.hours,[]);assert.deepEqual(s.pools,[]);assert.equal(s.admission,undefined);assert.equal(s.amenities.hotTub.available,null);

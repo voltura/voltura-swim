@@ -100,6 +100,10 @@ for (const [market, info] of Object.entries(markets)) {
 }
 
 test("pool labels keep measurements, identifiers, native wording and restrictions", () => {
+  assert.equal(poolLabel("Strandbastur – allmän sommarbastu", "en", "sv"), "Seaside saunas – public summer sessions");
+  assert.equal(poolLabel("Hamnbastur – privat bokning", "en", "sv"), "Harbour saunas – private booking");
+  assert.equal(poolLabel("Strandbastur – allmän sommarbastu", "fi", "sv"), "Rantasaunat – yleiset kesävuorot");
+  assert.equal(poolLabel("Hamnbastur – privat bokning", "fi", "sv"), "Satamasaunat – yksityisvaraus");
   assert.notEqual(poolLabel("Poreallas", "zh-TW", "fi"), poolLabel("Hieronta-allas", "zh-TW", "fi"));
   assert.equal(poolLabel("Pääallas", "sv", "fi"), "Huvudbassäng");
   assert.equal(poolLabel("Allas 17", "sv", "fi"), "Bassäng · 17");

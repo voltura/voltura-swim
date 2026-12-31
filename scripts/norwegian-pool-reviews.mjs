@@ -1,5 +1,10 @@
 // Individual basin details as shown on the operator page at the listed review date.
 export const norwegianPoolReviews = [
+  { sectionId:"no-froya-svommehall",website:"https://www.froya.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/froyahallene/svommehall/",
+    destination:["Frøya svømmehall","Frøya kommune","5014","Frøya svømmehall","Rådhusgata 15, 7260 Sistranda","indoor",false],
+    url:"https://visitfroya.no/opplevelser/sv%C3%B8mmehallen",checkedAt:"2026-12-31T13:32:42.222Z",
+    digest:"9c94886d08d7a8d77c7ac70774909f4d7b6eb94876b7d193415065a3e569af7c",
+    inventory:[],pools:[{name:"Hovedbasseng",kind:"lap",add:true,measuredLength:25,proof:"moderne badeanlegg med 25-meters basseng"}] },
   { sectionId:"no-finnsnes-folkebad",website:"https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
     destination:["Folkebadet Finnsnes","Senja kommune","5530","Folkebadet Finnsnes","Øvre Hamna 48, 9300 Finnsnes","indoor",false],
     url:"https://www.senja.kommune.no/_f/p1/i1b4f4ef9-df42-4120-8843-99ddcc690f20/anlegg-senja-kommune-eksisterende-pr-161122.pdf",
@@ -1090,6 +1095,31 @@ export const norwegianPoolReviews = [
     digest: "e178f07bb5a5ef30784d44e85302a3a2f1ddc46faab33d8e8b181dc669cda85b",
     pools: [
       { name: "Konkurransebasseng", kind: "lap", add: true, measuredLength: 25, proof: "Anlegget består 25 meters konkurransebasseng" },
+    ],
+  },
+  // Current course provider identifies both venues independently by exact address.
+  // Its approximate dimensions are not a replacement for measured geometry,
+  // in particular the operator's own documented 12.5 × 6 m Sagene pool.
+  {
+    sectionId: "no-montebello-bad-og-trim",
+    website: "https://montebellobad.no/",
+    url: "https://www.svommeakademiet.no/praktisk-info/bassengene/",
+    checkedAt: "2026-12-31T13:40:31.509Z",
+    destination: ["Montebello bad og trim","Montebello bad og trim","0301","Montebello bad og trim","Torjusbakken 19, 0378 Oslo","indoor",false],
+    digest: "699336e4957eb0a439d50baf0a813a8d5859bb9af0a2c1532ae7e29a3370738a",
+    pools: [
+      {name:"Svømmebasseng",kind:"leisure",temperatureApproximate:29,proof:"Bassenget er ca 17x9 meter og vanntemperatur på ca. 29 grader."},
+    ],
+  },
+  {
+    sectionId: "no-sagene-folkebad",
+    website: "https://oslobadstuforening.no/sagene-folkebad/",
+    url: "https://www.svommeakademiet.no/praktisk-info/bassengene/",
+    checkedAt: "2026-12-31T13:40:31.509Z",
+    destination: ["Sagene Folkebad","Oslo Badstuforening","0301","Sagene Folkebad","Sandakerveien 3, 0473 Oslo","indoor",false],
+    digest: "699336e4957eb0a439d50baf0a813a8d5859bb9af0a2c1532ae7e29a3370738a",
+    pools: [
+      {name:"Svømmebasseng",kind:"leisure",length:12.5,temperatureApproximate:30,proof:"Vanntemperatur ca. 30 grader."},
     ],
   },
 ];

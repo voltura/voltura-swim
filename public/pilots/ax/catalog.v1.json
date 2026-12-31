@@ -2812,17 +2812,203 @@
           ]
         }
       ]
+    },
+    {
+      "id": "ax-lappo-gasthamn",
+      "name": "Lappo gästhamn – bastur",
+      "municipality": "Brändö",
+      "municipalityCode": "035",
+      "operator": "Lappo Gästhamn",
+      "directory": "https://www.lappo.ax/gasthamn/",
+      "sections": [
+        {
+          "id": "ax-lappo-gasthamn-strandbastu",
+          "name": "Strandbastur – allmän sommarbastu",
+          "environment": "indoor",
+          "website": "https://www.lappo.ax/gasthamn/",
+          "address": "Lappo gästhamn, 22840 Lappo",
+          "location": [
+            60.316861654952,
+            20.995388890151
+          ],
+          "reservationOnly": false,
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [],
+          "schedules": [],
+          "sources": {
+            "hours": {
+              "url": "https://www.lappo.ax/gasthamn/",
+              "checkedAt": ""
+            },
+            "facts": {
+              "url": "https://www.lappo.ax/gasthamn/",
+              "checkedAt": "2026-12-31T13:33:49.820Z"
+            },
+            "visit": {
+              "url": "https://www.lappo.ax/gasthamn/",
+              "checkedAt": "2026-12-31T13:33:49.820Z"
+            },
+            "details": {
+              "url": "https://book.visitaland.com/lappo-gasthamn",
+              "checkedAt": "2026-12-31T13:35:01.880Z"
+            }
+          },
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.lappo.ax/gasthamn/",
+                "checkedAt": "2026-12-31T13:33:49.820Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            }
+          },
+          "visit": {
+            "notes": [
+              "Gästhamnen välkomnar även besökare som kommer utan båt eller inte övernattar. Allmän bastu i strandbasturna ingår i hamnens särskilda serviceavgift för dagsbesökare under sommarsäsongen. Herrar och damer badar skilt.",
+              "Strandbasturna (bastu 3–4) ligger mellan norra och södra bryggan och kan också bokas privat för högst 15 personer. Kontakta hamnkapten om privat bokning eller bastu utanför ordinarie säsong.",
+              "2027 års bastutider och priser är ännu inte verifierade. Kartpunkten avser hela gästhamnen, inte den enskilda bastubyggnaden."
+            ],
+            "links": [
+              {
+                "title": "Bastur och kontakt med hamnkapten",
+                "url": "https://www.lappo.ax/gasthamn/"
+              },
+              {
+                "title": "Gästhamnens kartpunkt",
+                "url": "https://book.visitaland.com/lappo-gasthamn"
+              }
+            ]
+          },
+          "photos": [
+            {
+              "url": "https://www.lappo.ax/wp-content/uploads/2025/02/dji_fly_20240722_222236_173_1724773211017_photo-scaled.jpg",
+              "source": "https://www.lappo.ax/gasthamn/",
+              "publisher": "Lappo Gästhamn",
+              "caption": "Lappo gästhamn – platsen för bastuanläggningen",
+              "cover": true
+            }
+          ],
+          "booking": []
+        },
+        {
+          "id": "ax-lappo-gasthamn-hamnbastu",
+          "name": "Hamnbastur – privat bokning",
+          "environment": "mixed",
+          "website": "https://www.lappo.ax/gasthamn/",
+          "address": "Lappo gästhamn, 22840 Lappo",
+          "location": [
+            60.316861654952,
+            20.995388890151
+          ],
+          "reservationOnly": true,
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [],
+          "schedules": [],
+          "sources": {
+            "hours": {
+              "url": "https://www.lappo.ax/gasthamn/",
+              "checkedAt": ""
+            },
+            "facts": {
+              "url": "https://www.lappo.ax/gasthamn/",
+              "checkedAt": "2026-12-31T13:33:49.820Z"
+            },
+            "visit": {
+              "url": "https://www.lappo.ax/gasthamn/",
+              "checkedAt": "2026-12-31T13:33:49.820Z"
+            },
+            "details": {
+              "url": "https://book.visitaland.com/lappo-gasthamn",
+              "checkedAt": "2026-12-31T13:35:01.880Z"
+            }
+          },
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.lappo.ax/gasthamn/",
+                "checkedAt": "2026-12-31T13:33:49.820Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "relaxArea": {
+              "available": true,
+              "source": {
+                "url": "https://www.lappo.ax/gasthamn/",
+                "checkedAt": "2026-12-31T13:33:49.820Z"
+              }
+            }
+          },
+          "visit": {
+            "notes": [
+              "Separata hamnbastur (bastu 1–2) i gästhamnens servicehus, för privata sällskap om högst sex personer. Egen liten terrass. Kontakta hamnkapten före besöket.",
+              "2027 års bastutider och priser är ännu inte verifierade. Kartpunkten avser hela gästhamnen, inte den enskilda bastubyggnaden."
+            ],
+            "links": [
+              {
+                "title": "Bastur och kontakt med hamnkapten",
+                "url": "https://www.lappo.ax/gasthamn/"
+              },
+              {
+                "title": "Gästhamnens kartpunkt",
+                "url": "https://book.visitaland.com/lappo-gasthamn"
+              }
+            ]
+          },
+          "photos": [
+            {
+              "url": "https://www.lappo.ax/wp-content/uploads/2025/02/dji_fly_20240622_195146_100_1724773231529_photo-scaled.jpg",
+              "source": "https://www.lappo.ax/gasthamn/",
+              "publisher": "Lappo Gästhamn",
+              "caption": "Lappo gästhamn – platsen för bastuanläggningen",
+              "cover": true
+            }
+          ],
+          "nonPublicAccess": "privateHire",
+          "booking": [
+            {
+              "title": "Kontakta gästhamnen om privat bastubokning",
+              "url": "https://www.lappo.ax/gasthamn/"
+            }
+          ]
+        }
+      ]
     }
   ],
   "coverage": [
     {
       "municipalityCode": "035",
-      "status": "reviewed with no eligible pool",
+      "status": "coverage verified",
       "sources": [
         "https://www.brando.ax/sport-och-fritid/",
-        "https://api.lipas.fi/v1/sports-places?fields=name&pageSize=100&cityCodes=35&cityCodes=43&cityCodes=60&cityCodes=62&cityCodes=65&cityCodes=76&cityCodes=170&cityCodes=295&cityCodes=318&cityCodes=417&cityCodes=438&cityCodes=478&cityCodes=736&cityCodes=766&cityCodes=771&cityCodes=941&typeCodes=3110&typeCodes=3120&typeCodes=3130&typeCodes=3210"
+        "https://api.lipas.fi/v1/sports-places?fields=name&pageSize=100&cityCodes=35&cityCodes=43&cityCodes=60&cityCodes=62&cityCodes=65&cityCodes=76&cityCodes=170&cityCodes=295&cityCodes=318&cityCodes=417&cityCodes=438&cityCodes=478&cityCodes=736&cityCodes=766&cityCodes=771&cityCodes=941&typeCodes=3110&typeCodes=3120&typeCodes=3130&typeCodes=3210",
+        "https://www.lappo.ax/gasthamn/",
+        "https://book.visitaland.com/lappo-gasthamn"
       ],
-      "reviewedAt": "2026-12-07"
+      "reviewedAt": "2026-12-31"
     },
     {
       "municipalityCode": "043",

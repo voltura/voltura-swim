@@ -980,6 +980,15 @@ const ostersundPool=()=>({
   entryNotes:["Ytterdøra stenger kl. 15.15."],
 });
 export const norwegianFirstProgrammes = [
+  { id:"no-bykle-samfunnshus-symjehall",code:"4222",name:"Bykle samfunnshus symjehall",operator:"Bykle kommune",
+    address:"Sarvsvegen 18, 4754 Bykle",location:[59.35707471579063,7.35819694998139],
+    url:"https://bykle.friskus.com/events/54d6bded-d2ac-4f73-b6c5-de7e23529513",
+    proof:"382a349240654e02129cbfe1749a52e6c9a820f8789e5e867412e5735897d113",
+    extraUrl:"https://www.bykle.kommune.no/aktuelt/kommunale-opningstider-i-bykle-i-jola.10596.aspx",
+    extraProof:"4e912bb652d376b9ee93a8227e561cb290a8815482e1187244065cea24eeb730",
+    schedule:()=>({swim:week("","","16:30-17:45~Familiebading+18-19|Vaksenbading","","","",""),
+      changes:[closed(from,"2027-01-05")],
+      notes:["Gratis med badevakt, inga påmelding. Berre dei oppgitte onsdagane 6., 13., 20. og 27. januar; følg skuleruta og sjekk nye datoar. Siste innslipp er ikkje oppgitt."]}) },
   { id: "no-brunla-svommehall", code: "3909", name: "Brunla svømmehall", operator: "Larvik kommune",
     address: "Vardeveien 34, 3292 Stavern", location: [59.003369506396616,10.021929269057495],
     url: "https://www.larvik.kommune.no/kultur-idrett-og-frivillighet/idrettsanlegg-og-svoemmehaller/gratis-svoemmetilbud-paa-brunla-og-hedrum/",

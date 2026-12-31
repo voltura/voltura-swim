@@ -1,5 +1,24 @@
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const norwegianTicketReviews = [
+  { sectionId:"no-froya-svommehall",
+    destination:["Frøya svømmehall","Frøya kommune","5014","Frøya svømmehall","Rådhusgata 15, 7260 Sistranda","indoor",false],
+    url:"https://www.froya.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/froyahallene/svommehall/",checkedAt:"2026-12-31T13:32:41.442Z",
+    digest:"a5d4df8a9fcb606b14a276d042f8958f34f9cd76bb3a675bef334f5abbb70bcb",
+    proofs:["Fra 01.01.26 er billettprisene fjernet, og vi tilbyr nå gratis inngang for våre badende gjester i offentlig åpningstid!"],
+    offer:{title:"Inngang",scope:"Offentlig bading",prices:["Gratis inngang"],terms:["Bestill gratisbillett via Frøya Arena."]} },
+  { sectionId:"no-valle-kultursenter-symjehall",
+    destination:["Valle kultursenter symjehall","Valle kommune","4221","Valle kultursenter symjehall","Harstadvegen 67, 4747 Valle","indoor",false],
+    url:"https://www.valle.kommune.no/tenester/kultur-og-fritid/fritidsbading-og-badstova/",checkedAt:"2026-12-31T13:31:20.595Z",
+    digest:"1001e7b00a16fc33dbe689e013ee4739b41a1457ab47af8d07cd4e27ce8f1724",until:"2026-12-31T23:00:00Z",
+    proofs:["Barn og ung tom. vgs. Kr 20 Kr. 300 Vaksne Kr 45 Kr 700 Familiekort Gratis Gratis"],
+    offer:{title:"Prisar",scope:"Basseng og badstove · oppgitt 2026",prices:["Barn og ungdom til og med vgs. 20 kr","Vaksne 45 kr","Familiekort gratis"],terms:["Kontroller prisar for 2027 hos kommunen."]} },
+  { sectionId:"no-bykle-samfunnshus-symjehall",
+    destination:["Bykle samfunnshus symjehall","Bykle kommune","4222","Bykle samfunnshus symjehall","Sarvsvegen 18, 4754 Bykle","indoor",false],
+    url:"https://bykle.friskus.com/events/54d6bded-d2ac-4f73-b6c5-de7e23529513",checkedAt:"2026-12-31T13:33:54.525Z",
+    digest:"1bc7d80696341e1f23e50a700b5618978cb0c42a8dbf6914b2cd4e93812a2174",
+    from:"2027-01-05T23:00:00Z",until:"2027-01-31T23:00:00Z",
+    proofs:["Tilbodet er gratis og følger skuleruta. Inga påmelding"],
+    offer:{title:"Inngang",scope:"Onsdagar i januar",prices:["Gratis inngang"],terms:["Ingen påmelding. Familiebading og vaksenbading; følg skuleruta."]} },
   // The location's 2026 prices end at Oslo midnight. The association's
   // general January page has different child terms and its location page
   // still shows old prices; wait for venue-specific 2027 confirmation.

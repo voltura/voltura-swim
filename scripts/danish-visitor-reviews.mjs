@@ -1,6 +1,16 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const danishVisitorReviews = [
   {
+    sectionId:"dk-gladsaxe-svoemmehal",website:"https://idraet.gladsaxe.dk/idraetsanlaeg/gladsaxe-svoemmehal/aabningstider-for-gladsaxe-svoemmehal",
+    url:"https://idraet.gladsaxe.dk/praktisk/cafer",checkedAt:"2026-12-31T13:32:57.512Z",
+    destination:["Gladsaxe Svømmehal","Gladsaxe Idrætsanlæg","159","Gladsaxe Svømmehal","Vandtårnsvej 55, 2860 Søborg","indoor",false],
+    digest:"802cc798ef120a4fde8ac62493b4054baa3e7fc2ce744568691b193d429cd208",
+    amenities:{cafe:"Café ved Gladsaxe Svømmehal Der er desværre ingen cafédrift i øjeblikket ved Gladsaxe Svømmehal."},absent:["cafe"],
+    visitProof:"Der er desværre ingen cafédrift i øjeblikket ved Gladsaxe Svømmehal.",
+    visitLinkTitle:"Kommunens aktuelle caféinformation",
+  },
+
+  {
     sectionId:"dk-odense-havnebad",url:"https://odense-idraetspark.dk/aabningstider-og-info/odense-havnebad",checkedAt:"2026-12-31T13:20:36.758Z",
     destination:["Odense Havnebad","Odense Idrætspark","461","Odense Havnebad","Gamle Havnekaj 3, 5000 Odense C","outdoor",false],
     digest:"b04d43989181d344fb01a82da1754f2af13a2f6d20e15b7fff7f3ca36f37759f",
