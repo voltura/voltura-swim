@@ -39,14 +39,16 @@
 // no February row and exact row-set pinning throws on one; spring
 // unclaimed, Easter rows conflict). See
 // finnish-pool-hours-kotka-tammisaari.mjs.
-// - Valkeala rantasauna: parseValkealaRantasauna returns kind "sauna"
-//   hours and has no catalogue section id — the batch-2 registry already
-//   excludes it; do not merge its hours into the pool section.
+// - Valkeala rantasauna uses its own catalogue section. Its same-source
+//   dated edition is independently proved and never merged into the hall.
 //
 // Shared-facility collisions: none. The three Kouvola halls share one
 // exceptions URL and the two Äänekoski halls share one cashier URL, but each
 // is a distinct catalogue facility with its own hall page, so each is
 // wired separately with its own entry and extraUrl.
+import { maskuSaunaHours } from "./fi-masku-sauna-hours.mjs";
+import { haikkoCurrentPool } from "./fi-haikko-current-hours.mjs";
+import { valkealaRantasaunaRoute } from "./valkeala-rantasauna-current.mjs";
 import { finnishCityPoolUrl, ouluPoolUrl } from "./finnish-icelandic-pool-hours.mjs";
 import {
   lahtiPoolUrl, parseLahtiPool,
@@ -247,7 +249,7 @@ export const finnishPools = [
   ...finnishSaunaVisitorHours,
   apparaEntryDays, arcticSaunaHours,
   ...finnishYearEndEditions.filter(row => row.first).map(finnishYearEndPool),
-  ...publicSaunaHours,
+  maskuSaunaHours, haikkoCurrentPool, ...publicSaunaHours,
   ...winterSaunaHours,
   nakkilaPool,
   skyPool,
@@ -318,7 +320,7 @@ export const finnishPools = [
   pirkanmaaValkeakoski,
   kouvola("fi-inkeroisten-uimahalli"),
   kouvola("fi-kuusankosken-uimahalli"),
-  kouvola("fi-valkealatalon-uimahalli"),
+  valkealaRantasaunaRoute(kouvola("fi-valkealatalon-uimahalli")),
   // Round 2 (finnish-pool-hours-r2.mjs): PikkuSaimaa, Seinäjoki, Somero,
   // Wintteri, Savitaipale, Ilomantsi — 6.
   single("fi-uimahalli-pikkusaimaa", pikkuSaimaaPoolUrl("fi-uimahalli-pikkusaimaa"), parsePikkuSaimaaPool),

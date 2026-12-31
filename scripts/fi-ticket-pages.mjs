@@ -17,6 +17,7 @@ import { finnishBookingTickets } from "./fi-booking-tickets.mjs";
 import { puikkariTickets } from "./northern-ostrobothnia-pool-hours.mjs";
 import { uunisaunaTickets } from "./fi-uunisauna-tickets.mjs";
 import { finnishMissingTickets } from "./fi-missing-tickets.mjs";
+import { tampereChildPass } from "./fi-tampere-child-pass.mjs";
 
 // A replacement link or booking quote must be read successfully on the
 // publisher before it can supersede an earlier price, even on the first run.
@@ -28,6 +29,7 @@ const liveChecks = new Set([
   ...finnishGeoparkTickets,
   ...finnishSaunaVisitorTickets,
   ...finnishMissingTickets,
+  ...tampereChildPass,
 ]);
 const reviews = [...finnishTicketReviews, ...finnishTicketTables, ...liveChecks];
 const slots = ticketReviewSlots(reviews.map(item => item.url));
@@ -92,6 +94,18 @@ export function applyReviewedFinnishTickets(catalogue, checkedAt) {
 }
 
 function updateOffers(item, section, checkedAt) {
+  // A new independent product can accompany the exact reviewed ordinary
+  // tariff, without re-dating or replacing it. Do not duplicate a separately
+  // edited offer or overwrite newer evidence. Later renewal uses the normal
+  // same-source ownership check below.
+  const supplement = item.supplementalAdmission;
+  if (supplement && Array.isArray(section.admission) &&
+      section.admission.every(row => row.url === supplement.url &&
+        Number.isFinite(Date.parse(row.checkedAt)) && Date.parse(row.checkedAt) <= Date.parse(checkedAt)) &&
+      isDeepStrictEqual(section.admission.map(({ url: _url, checkedAt: _at, ...row }) => row), supplement.offers)) {
+    section.admission = [...section.admission, ...item.offers.map(value => ({ ...structuredClone(value), url: item.url, checkedAt }))];
+    return true;
+  }
   // A new published tariff may replace only an explicitly reviewed empty
   // admission state, never independently edited or already priced data.
   if (item.initialAdmission && isDeepStrictEqual(section.admission, item.initialAdmission) &&

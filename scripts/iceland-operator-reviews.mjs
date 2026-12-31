@@ -2,6 +2,22 @@
 // operator, venue and complete visible article before updating its date.
 export const icelandOperatorAmenities = [
   {
+    sectionId: "is-heidarbaer",
+    destination: ["Heiðarbær","","6100","Heiðarbær","Heiðarbæ, 641 Húsavík (dreifbýli)","outdoor",false],
+    url: "https://www.heidarbaer.is/sundlaug",
+    checkedAt: "2026-12-31T09:58:00.000Z",
+    digest: "1a89f0e012b31529613685c12b5d4a7306cd543fa631d5499c08e3dd5046043a",
+    amenities: { relaxArea: "Á staðnum eru sólbekkir, kútar og sunddót." },
+  },
+  {
+    sectionId: "is-hraunborgir",
+    destination: ["Hraunborgir","","8719","Hraunborgir","Hraunborgum, 805 Selfossi (dreifbýli)","outdoor",false],
+    url: "https://hraunborgircamping.is/sundlaug/",
+    checkedAt: "2026-12-31T09:58:00.000Z",
+    digest: "a92edc1145d1e9a36466d83af3768a2f7efc751695cf2dfb5d9287565cefe067",
+    amenities: { relaxArea: "Sólbekkir til þess að njóta sín í sólinni" },
+  },
+  {
     sectionId: "is-sky-lagoon",
     destination: ["Sky Lagoon","","1000","Sky Lagoon","Vesturvör 44, 200 Kópavogi","outdoor",false],
     website: "https://www.skylagoon.com/",

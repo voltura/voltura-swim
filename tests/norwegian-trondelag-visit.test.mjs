@@ -207,3 +207,44 @@ test("Exact official Trøndelag replay isolates poster changes, contextual ident
     }
     console.log("Trøndelag official replay against immutable NO:",release);
   });
+
+test("Dampsaga keeps New Year closed and Jan 2–4 unconfirmed; only ordinary water windows from Jan 5",()=>{
+  const stamp="2026-12-31T10:15:00Z";
+  const s={...section("d"),...trondelagProgramme("d",{url:trondelagSources.d,checkedAt:stamp})};
+  for(const date of ["2026-12-31","2027-01-01"]) assert.deepEqual(hoursFor(s,s.hours[0],date),[]);
+  for(const date of ["2027-01-02","2027-01-03","2027-01-04"]) assert.equal(hoursFor(s,s.hours[0],date),null);
+  assert.deepEqual(hoursFor(s,s.hours[0],"2027-01-05"),[{start:390,end:1170}]);
+  assert.deepEqual(hoursFor(s,s.hours[0],"2027-01-06"),[{start:600,end:1170}]);
+  assert.deepEqual(hoursFor(s,s.hours[0],"2027-01-09"),[{start:600,end:990}]);
+  assert.equal(hoursFor(s,s.hours[1],"2027-01-05"),null);
+  assert.equal(hoursFor(s,s.hours[0],"2027-02-01"),null);
+});
+
+test("Dampsaga current exact footer is mandatory and cannot be supplied by hidden markup",async()=>{
+  const {dampsagaFooterAccepts,trondelagParts}=await import("../scripts/norwegian-trondelag-visit.mjs");
+  const footer="<footer><h4>ÅPNINGSTIDER:Gjelder utenfor ferie- og høytidsperioder – se egne åpningstider for ferie og høytider.</h4><p>BAD: Man, Ons og Tor: 10-20 Tir og Fre: 6:30-20 Lør og Søn: 10-17</p><p>Alle må opp av vannet 30 min. før stengetid.</p>Dampen Helse • Gym: Alle dager: 05-23 LILLE MY: Man: 10-17 Tir-Fre: 10-18 Lør: 11-15</footer>";
+  assert.equal(dampsagaFooterAccepts(footer),true);
+  assert.equal(dampsagaFooterAccepts(footer.replace("10-20","10-18")),false);
+  assert.equal(dampsagaFooterAccepts(footer.replace("<p>BAD","<p hidden>BAD")),false);
+  assert.deepEqual(trondelagParts("d","hours","2026-12-31"),["d","dn","ds"]);
+  assert.deepEqual(trondelagParts("d","hours","2027-02-01"),[]);
+});
+
+test("Dampsaga route recognizes the exact reviewed seven-basin inventory, not changed geometry",()=>{
+  const venue=structuredClone(base.facilities.find(f=>f.id===ids.d));
+  const {sections:[s]}=venue;
+  const source={url:trondelagSources.d+"vare-bassenger",checkedAt:"2026-12-30T04:35:07Z"};
+  const basin=(name,kind,depth,temperature,length)=>({name,...(kind&&{kind}),depth,temperature:[temperature,temperature],...(length&&{length}),temperatureSource:source});
+  s.pools=[
+    basin("25 m svømmebasseng","lap",[0.9,3.6],28,25),
+    basin("Opplæringsbasseng","teaching",[0.75,0.75],31),
+    basin("Lekebasseng","leisure",[0,0.9],31),
+    basin("Varmebasseng","leisure",[0.9,1.6],34),
+    basin("Heve/senkebasseng",undefined,[0,1.6],34),
+    basin("Babybasseng","leisure",[0.2,0.2],34),
+    basin("Aktivitetsbasseng","leisure",[1.3,1.3],31),
+  ];
+  assert.equal(trondelagVenue("no",venue,s),"d");
+  s.pools[0].length=50;
+  assert.equal(trondelagVenue("no",venue,s),undefined);
+});

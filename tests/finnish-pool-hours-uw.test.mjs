@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import seed from "../public/pilots/fi/catalog.v1.json" with {type:"json"};
+import {winterDocument} from "../scripts/nordic-winter-document.mjs";
+import {valkealaRantasaunaRoute} from "../scripts/valkeala-rantasauna-current.mjs";
 import {
   vaasaPoolUrl, parseVaasaPool,
   ylivieskaPoolUrl, parseYlivieskaPool,
@@ -369,4 +372,39 @@ test("Kouvola renewal permits expired rows to disappear but never a future holid
   assert.throws(() => parseKouvolaPool(inkeroinenHallHtml,adjacent,today,"fi-inkeroisten-uimahalli"),/exceptions table changed/u);
   const hidden = current.replace("<tr><td>31.12.2026","<tr hidden><td>31.12.2026");
   assert.throws(() => parseKouvolaPool(inkeroinenHallHtml,hidden,today,"fi-inkeroisten-uimahalli"),/exceptions table changed/u);
+});
+
+test("Valkeala updates only the dedicated lakeside sauna with independently proved hours",()=>{
+  const id="fi-valkealatalon-uimahalli",url=kouvolaPoolUrl(id),source={url,checkedAt:"2026-12-31T12:00:00Z"};
+  const hall="<title>Valkeala hall</title>"+valkealaHallHtml;
+  const extra="<title>Kouvola exceptions</title>"+kouvolaExceptionsHtml.replace(/<tr><td>(?:6|23|24|25|26)\.12\.2026<\/td>[\s\S]*?<\/tr>/gu,"");
+  const base={id,url,extraUrl:kouvolaExceptionsUrl,parse:(html,stamp,key,page)=>parseKouvolaPool(html,page,stamp,key)};
+  const route=valkealaRantasaunaRoute(base,winterDocument(hall).digest,winterDocument(extra).digest);
+  const old=seed.facilities.find(f=>f.id===id);
+  const result=route.parse(hall,source,id,extra);
+  assert.equal(result.rantasauna.hours[0].validTo,"2027-04-30");
+  assert.deepEqual(findException(result.rantasauna.exceptions,"2026-12-31","swim").intervals,[{start:660,end:930}]);
+  assert.deepEqual(findException(result.exceptions,"2026-12-31","swim").intervals,[{start:480,end:930}]);
+  assert.deepEqual(findException(result.rantasauna.exceptions,"2027-01-06","swim").intervals,[{start:780,end:1050}]);
+  assert.ok(findException(result.rantasauna.exceptions,"2027-03-26","swim").unconfirmed);
+  const facility=structuredClone(old),main=facility.sections[0],before=structuredClone(main);
+  route.applyDetails(facility,main,result);
+  const sauna=facility.sections[1];
+  assert.deepEqual(main,before);
+  assert.equal(sauna.sources.hours.checkedAt,source.checkedAt);
+  assert.equal(sauna.sources.hoursSupplement.url,kouvolaExceptionsUrl);
+  assert.deepEqual(sauna.hours[0].week[6],[{start:780,end:1050},{start:1080,end:1230}]);
+  assert.match(sauna.visit.notes.join(" "),/Ei uinninvalvontaa/u);
+  assert.equal(sauna.sources.facts.checkedAt,old.sections[1].sources.facts.checkedAt);
+  const next={...source,checkedAt:"2026-12-31T12:30:00Z"};
+  route.applyDetails(facility,main,route.parse(hall,next,id,extra));
+  assert.equal(sauna.sources.hours.checkedAt,next.checkedAt);
+  for(const mutate of [s=>{s.name="Wrong sauna";},s=>{s.hours[0].week[0][0].start=900;},s=>{s.sources.specialHours={url:"https://other.invalid"};}]){
+    const changed=structuredClone(old);mutate(changed.sections[1]);const copy=structuredClone(changed.sections[1]);
+    route.applyDetails(changed,changed.sections[0],result);
+    assert.deepEqual(changed.sections[1],copy);
+  }
+  const different=route.parse(hall.replace("13.00–20.30","12.00–20.30"),source,id,extra);
+  assert.equal(different.rantasauna,undefined);
+  assert.deepEqual(different.hours,result.hours);
 });

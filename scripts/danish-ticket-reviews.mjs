@@ -102,6 +102,18 @@ export const danishTicketReviews = [
   {
     sectionId: "dk-aarhus-svoemmestadion",
     website: "https://vigirbyenpuls.dk/svoemmehaller/aarhus-svoemmestadion/",
+    url: "https://vigirbyenpuls.dk/svoemmehaller/aarhus-svoemmestadion/priser",
+    checkedAt: "2026-12-31T09:44:00.000Z",
+    until: "2026-12-31T23:00:00Z",
+    destination: ["Aarhus Svømmestadion","Aarhus Kommune","751","Aarhus Svømmestadion","F.Vestergaards Gade 3, 8000 Århus C","indoor",false],
+    digest: "7f606252b0b6797136ec8470fef6f7620a5f82d7dfcdd6b6be9b06795653e41c",
+    proofs: ["Du kan vælge mellem forskellige billettyper, når du skal besøge Aarhus Svømmestadion.","Priser (gældende fra 1. januar 2026) Fra 1. januar 2027 træder der nye priser i kraft.","Børn til og med 2 år kommer gratis i svømmehallen ifølge en betalende voksen.","Enkeltbillet Barn (3-14 år) 31 kr. Ung (15-25 år) 36 kr. Voksen (26-66 år) 57 kr. Senior (fra 67 år inkl. førtidspensionister) 36 kr.","Vi tager imod kortbetaling og MobilePay.","Alle børn og unge ml. 8 og 14 år skal have et svømmepas for at komme alene i svømmehallen."],
+    offer: {"title":"Entré","scope":"Enkeltbillet til og med 31. december 2026","prices":["Voksen 26–66 år 57 kr.","Ung 15–25 år 36 kr.","Barn 3–14 år 31 kr.","Senior fra 67 år eller førtidspensionist 36 kr.","Barn til og med 2 år gratis med betalende voksen."],"terms":["Kortbetaling og MobilePay.","8–14-årige skal have svømmepas for at besøge badet alene."]},
+  },
+  {
+    sectionId: "dk-aarhus-svoemmestadion",
+    website: "https://vigirbyenpuls.dk/svoemmehaller/aarhus-svoemmestadion/",
+    previous: {"url":"https://vigirbyenpuls.dk/svoemmehaller/aarhus-svoemmestadion/priser","checkedAt":"2026-12-31T09:44:00.000Z","title":"Entré","scope":"Enkeltbillet til og med 31. december 2026","prices":["Voksen 26–66 år 57 kr.","Ung 15–25 år 36 kr.","Barn 3–14 år 31 kr.","Senior fra 67 år eller førtidspensionist 36 kr.","Barn til og med 2 år gratis med betalende voksen."],"terms":["Kortbetaling og MobilePay.","8–14-årige skal have svømmepas for at besøge badet alene."]},
     url: "https://vigirbyenpuls.dk/nyheder/2026/priser-pr-1-januar-2027",
     checkedAt: "2026-12-30T05:14:24.822Z",
     proofs: ["Fra 1. januar 2027 træder de nye priser i kraft.","Enkeltbillet Barn (3-14 år) 32 kr. Ung (15-25 år) 38 kr. Voksen (26-66 år) 60 kr. Senior (fra 67 år inkl. førtidspensionister) 38 kr."],
@@ -238,6 +250,18 @@ export const danishTicketReviews = [
   {
     sectionId: "dk-badeanstalten-spanien",
     website: "https://vigirbyenpuls.dk/svoemmehaller/badeanstalten-spanien/",
+    url: "https://vigirbyenpuls.dk/svoemmehaller/badeanstalten-spanien/priser",
+    checkedAt: "2026-12-31T09:44:00.000Z",
+    until: "2026-12-31T23:00:00Z",
+    destination: ["Badeanstalten Spanien","Aarhus Kommune","751","Badeanstalten Spanien","Spanien 1, 8000 Århus C","indoor",false],
+    digest: "75737a0558a634b20be1d8d271b4c18a13abd4e20870f942b7e1f93353e5a79e",
+    proofs: ["Du kan vælge mellem forskellige billettyper, når du skal besøge Badeanstalten Spanien.","Priser (gældende fra 1. januar 2026) Fra 1. januar 2027 træder der nye priser i kraft.","Børn til og med 2 år kommer gratis i svømmehallen ifølge en betalende voksen.","Enkeltbillet Barn (3-14 år) 31 kr. Ung (15-25 år) 36 kr. Voksen (26-66 år) 57 kr. Senior (fra 67 år inkl. førtidspensionister) 36 kr.","Vi tager imod kortbetaling og MobilePay.","En billet til svømmehallen giver adgang til omklædningsfaciliteterne og svømmehallen.","Du skal udover tilkøbsbilletten til Grossererbadet også betale alm. entré til Badeanstalten Spanien.","Børn og unge mellem 8 og 14 år har dog mulighed for at få et svømmepas og med dette svømmepas kan de komme ind i badet uden at have en voksen med."],
+    offer: {"title":"Entré","scope":"Enkeltbillet til og med 31. december 2026","prices":["Voksen 26–66 år 57 kr.","Ung 15–25 år 36 kr.","Barn 3–14 år 31 kr.","Senior fra 67 år eller førtidspensionist 36 kr.","Barn til og med 2 år gratis med betalende voksen."],"terms":["Kortbetaling og MobilePay.","Entréen omfatter svømmehallen; Grossererbadet kræver særskilt billet.","Børn under 8 år skal være sammen med en voksen; 8–14-årige kan besøge badet alene med svømmepas."]},
+  },
+  {
+    sectionId: "dk-badeanstalten-spanien",
+    website: "https://vigirbyenpuls.dk/svoemmehaller/badeanstalten-spanien/",
+    previous: {"url":"https://vigirbyenpuls.dk/svoemmehaller/badeanstalten-spanien/priser","checkedAt":"2026-12-31T09:44:00.000Z","title":"Entré","scope":"Enkeltbillet til og med 31. december 2026","prices":["Voksen 26–66 år 57 kr.","Ung 15–25 år 36 kr.","Barn 3–14 år 31 kr.","Senior fra 67 år eller førtidspensionist 36 kr.","Barn til og med 2 år gratis med betalende voksen."],"terms":["Kortbetaling og MobilePay.","Entréen omfatter svømmehallen; Grossererbadet kræver særskilt billet.","Børn under 8 år skal være sammen med en voksen; 8–14-årige kan besøge badet alene med svømmepas."]},
     url: "https://vigirbyenpuls.dk/nyheder/2026/priser-pr-1-januar-2027",
     checkedAt: "2026-12-30T05:14:24.822Z",
     proofs: ["Fra 1. januar 2027 træder de nye priser i kraft.","Enkeltbillet Barn (3-14 år) 32 kr. Ung (15-25 år) 38 kr. Voksen (26-66 år) 60 kr. Senior (fra 67 år inkl. førtidspensionister) 38 kr."],
@@ -1472,6 +1496,18 @@ export const danishTicketReviews = [
   {
     sectionId: "dk-lyseng-svoemmebad",
     website: "https://vigirbyenpuls.dk/svoemmehaller/lyseng-svoemmebad/",
+    url: "https://vigirbyenpuls.dk/svoemmehaller/lyseng-svoemmebad/priser",
+    checkedAt: "2026-12-31T09:44:00.000Z",
+    until: "2026-12-31T23:00:00Z",
+    destination: ["Lyseng Svømmebad","Aarhus Kommune","751","Lyseng Svømmebad","Lysengvej 4C, 8270 Højbjerg","indoor",false],
+    digest: "db63937d6f88de53bfd980d5e690846b00703c194e3646c30e6cac86fe1b78c8",
+    proofs: ["Du kan vælge mellem forskellige billettyper, når du skal besøge Lyseng Svømmebad.","Priser (gældende fra 1. januar 2026) Fra 1. januar 2027 træder der nye priser i kraft.","Børn til og med 2 år kommer gratis i svømmehallen ifølge en betalende voksen.","Enkeltbillet Barn (3-14 år) 31 kr. Ung (15-25 år) 36 kr. Voksen (26-66 år) 57 kr. Senior (fra 67 år inkl. førtidspensionister) 36 kr.","Vi tager imod kortbetaling og MobilePay.","Børn under 8 år altid skal være ifølge en voksen - også i bassinerne","Børn fra 8-14 år skal have et svømmepas for at komme i Lyseng Svømmebad uden en voksen."],
+    offer: {"title":"Entré","scope":"Enkeltbillet til og med 31. december 2026","prices":["Voksen 26–66 år 57 kr.","Ung 15–25 år 36 kr.","Barn 3–14 år 31 kr.","Senior fra 67 år eller førtidspensionist 36 kr.","Barn til og med 2 år gratis med betalende voksen."],"terms":["Kortbetaling og MobilePay.","Børn under 8 år skal være sammen med en voksen, også i bassinerne.","8–14-årige skal have svømmepas for at besøge badet alene."]},
+  },
+  {
+    sectionId: "dk-lyseng-svoemmebad",
+    website: "https://vigirbyenpuls.dk/svoemmehaller/lyseng-svoemmebad/",
+    previous: {"url":"https://vigirbyenpuls.dk/svoemmehaller/lyseng-svoemmebad/priser","checkedAt":"2026-12-31T09:44:00.000Z","title":"Entré","scope":"Enkeltbillet til og med 31. december 2026","prices":["Voksen 26–66 år 57 kr.","Ung 15–25 år 36 kr.","Barn 3–14 år 31 kr.","Senior fra 67 år eller førtidspensionist 36 kr.","Barn til og med 2 år gratis med betalende voksen."],"terms":["Kortbetaling og MobilePay.","Børn under 8 år skal være sammen med en voksen, også i bassinerne.","8–14-årige skal have svømmepas for at besøge badet alene."]},
     url: "https://vigirbyenpuls.dk/nyheder/2026/priser-pr-1-januar-2027",
     checkedAt: "2026-12-30T05:14:24.822Z",
     proofs: ["Fra 1. januar 2027 træder de nye priser i kraft.","Enkeltbillet Barn (3-14 år) 32 kr. Ung (15-25 år) 38 kr. Voksen (26-66 år) 60 kr. Senior (fra 67 år inkl. førtidspensionister) 38 kr."],
@@ -2642,5 +2678,278 @@ export const danishTicketReviews = [
       prices: ["Hverdage 89 kr. for voksne og 69 kr. for børn 0–14 år","Weekender, ferier og helligdage 96 kr. for voksne og 76 kr. for børn 0–14 år"],
       terms: [],
     },
+  },
+  {
+    "sectionId": "dk-roskildebadet",
+    "website": "https://www.roskildebadene.dk/da-dk/",
+    "url": "https://www.roskildebadene.dk/da-dk/priser/",
+    "checkedAt": "2026-12-31T09:50:00.000Z",
+    "destination": [
+      "Roskildebadet",
+      "Roskilde Badene",
+      "265",
+      "Roskildebadet",
+      "Bymarken 37, 4000 Roskilde",
+      "indoor",
+      false
+    ],
+    "digest": "6ffdc44f0e9598f7dde762b455d5adb42acc8f0d861bc4022dec313dc4988b17",
+    "proofs": [
+      "2026 pris Voksen 18-66 Type Pris Køb Enkeltbillet (Hverdag) 65 kr. I reception Enkeltbillet (Weekend, skoleferie og helligdag) 82 kr.",
+      "2026 pris Barn 0-14 år Type Pris Køb Enkeltbillet (Hverdag) 43 kr. I receptionen Enkeltbillet (Weekend, skoleferie og helligdag) 54 kr.",
+      "2026 pris Ung 15-17 år Type Pris Køb Enkeltbillet (Hverdag) 48 kr. I receptionen Enkeltbillet (Weekend, skoleferie og helligdag) 59 kr.",
+      "2026 pris Familiebilletter Type Pris Køb 2 voksne 2 børn (Hverdag) 170 kr. I receptionen 1 voksen 3 børn (Hverdag) 170 kr. I receptionen 2 voksne 2 børn (Weekend, skoleferie og helligdag) 225 kr.",
+      "2026 pris Pensionist, førtidspensionist, over 67 år, studerende eller veteran Type Pris Køb Enkeltbillet (Hverdag) 48 kr. I receptionen Enkeltbillet (Weekend, skoleferie og helligdag) 59 kr."
+    ],
+    "offer": {
+      "title": "Entré",
+      "scope": "Enkeltbillet 2026",
+      "prices": [
+        "Voksen 18–66 år: 65 kr. hverdag / 82 kr. weekend, skoleferie og helligdag.",
+        "Barn 0–14 år: 43 kr. / 54 kr.",
+        "Ung 15–17 år: 48 kr. / 59 kr.",
+        "Pensionist, førtidspensionist, over 67 år, studerende eller veteran: 48 kr. / 59 kr.",
+        "Familie 2 voksne + 2 børn eller 1 voksen + 3 børn: 170 kr. / 225 kr."
+      ],
+      "terms": [
+        "Enkeltbillet købes i receptionen.",
+        "Weekend, skoleferie og helligdag har særskilte takster."
+      ]
+    },
+    "until": "2026-12-31T23:00:00Z"
+  },
+  {
+    "sectionId": "dk-roskildebadet",
+    "website": "https://www.roskildebadene.dk/da-dk/",
+    "url": "https://www.roskildebadene.dk/da-dk/priser/",
+    "checkedAt": "2026-12-31T09:50:00.000Z",
+    "destination": [
+      "Roskildebadet",
+      "Roskilde Badene",
+      "265",
+      "Roskildebadet",
+      "Bymarken 37, 4000 Roskilde",
+      "indoor",
+      false
+    ],
+    "digest": "6ffdc44f0e9598f7dde762b455d5adb42acc8f0d861bc4022dec313dc4988b17",
+    "proofs": [
+      "2027 pris Voksen 18-66 Type Pris Køb Enkeltbillet (Hverdag) 67 kr. I reception Enkeltbillet (Weekend, skoleferie og helligdag) 85 kr.",
+      "2027 pris Barn 0-14 år Type Pris Køb Enkeltbillet (Hverdag) 44 kr. I receptionen Enkeltbillet (Weekend, skoleferie og helligdag) 56 kr.",
+      "2027 pris Ung 15-17 år Type Pris Køb Enkeltbillet (Hverdag) 50 kr. I receptionen Enkeltbillet (Weekend, skoleferie og helligdag) 61 kr.",
+      "2027 pris Familiebilletter Type Pris Køb 2 voksne 2 børn (Hverdag) 175 kr. I receptionen 1 voksen 3 børn (Hverdag) 175 kr. I receptionen 2 voksne 2 børn (Weekend, skoleferie og helligdag) 230 kr.",
+      "2027 pris Pensionist, førtidspensionist, over 67 år, studerende eller veteran Type Pris Køb Enkeltbillet (Hverdag) 50 kr. I receptionen Enkeltbillet (Weekend, skoleferie og helligdag) 61 kr."
+    ],
+    "offer": {
+      "title": "Entré",
+      "scope": "Enkeltbillet 2027",
+      "prices": [
+        "Voksen 18–66 år: 67 kr. hverdag / 85 kr. weekend, skoleferie og helligdag.",
+        "Barn 0–14 år: 44 kr. / 56 kr.",
+        "Ung 15–17 år: 50 kr. / 61 kr.",
+        "Pensionist, førtidspensionist, over 67 år, studerende eller veteran: 50 kr. / 61 kr.",
+        "Familie 2 voksne + 2 børn eller 1 voksen + 3 børn: 175 kr. / 230 kr."
+      ],
+      "terms": [
+        "Enkeltbillet købes i receptionen.",
+        "Weekend, skoleferie og helligdag har særskilte takster."
+      ]
+    },
+    "until": "2027-12-31T23:00:00Z",
+    "from": "2026-12-31T23:00:00Z",
+    "previous": {
+      "url": "https://www.roskildebadene.dk/da-dk/priser/",
+      "checkedAt": "2026-12-31T09:50:00.000Z",
+      "title": "Entré",
+      "scope": "Enkeltbillet 2026",
+      "prices": [
+        "Voksen 18–66 år: 65 kr. hverdag / 82 kr. weekend, skoleferie og helligdag.",
+        "Barn 0–14 år: 43 kr. / 54 kr.",
+        "Ung 15–17 år: 48 kr. / 59 kr.",
+        "Pensionist, førtidspensionist, over 67 år, studerende eller veteran: 48 kr. / 59 kr.",
+        "Familie 2 voksne + 2 børn eller 1 voksen + 3 børn: 170 kr. / 225 kr."
+      ],
+      "terms": [
+        "Enkeltbillet købes i receptionen.",
+        "Weekend, skoleferie og helligdag har særskilte takster."
+      ]
+    }
+  },
+  {
+    "sectionId": "dk-maglegaardsbadet",
+    "website": "https://www.roskildebadene.dk/da-dk/vores-svommehaller/maglegardsbadet/",
+    "url": "https://www.roskildebadene.dk/da-dk/priser/",
+    "checkedAt": "2026-12-31T09:50:00.000Z",
+    "destination": [
+      "Maglegårdsbadet",
+      "Roskilde Badene",
+      "265",
+      "Maglegårdsbadet",
+      "Bakkesvinget 67, 4000 Roskilde",
+      "indoor",
+      false
+    ],
+    "digest": "6ffdc44f0e9598f7dde762b455d5adb42acc8f0d861bc4022dec313dc4988b17",
+    "proofs": [
+      "2026 pris Voksen 18-66 Type Pris Køb Enkeltbillet (Hverdag) 65 kr. I reception Enkeltbillet (Weekend, skoleferie og helligdag) 82 kr. I reception 10-turskort 555 kr.",
+      "2026 pris Barn 0-14 år Type Pris Køb Enkeltbillet (Hverdag) 43 kr. I receptionen Enkeltbillet (Weekend, skoleferie og helligdag) 54 kr. I receptionen 10-turskort 375 kr.",
+      "2026 pris Ung 15-17 år Type Pris Køb Enkeltbillet (Hverdag) 48 kr. I receptionen Enkeltbillet (Weekend, skoleferie og helligdag) 59 kr. I receptionen 10-turskort 415 kr.",
+      "2026 pris Pensionist, førtidspensionist, over 67 år, studerende eller veteran Type Pris Køb Enkeltbillet (Hverdag) 48 kr. I receptionen Enkeltbillet (Weekend, skoleferie og helligdag) 59 kr. I receptionen 10-turskort 415 kr.",
+      "Månedsabonnement 500 kr. Køb online Månedsabonnement (Hverdage morgen 6-10) (Hverdage i skoleferier 8.00 - 12.00) 400 kr."
+    ],
+    "offer": {
+      "title": "Entré",
+      "scope": "Klippekort eller månedsabonnement 2026 – ingen enkeltbillet",
+      "prices": [
+        "10-turskort voksen 18–66 år 555 kr.",
+        "10-turskort barn 0–14 år 375 kr.",
+        "10-turskort ung 15–17 år 415 kr.",
+        "10-turskort pensionist/førtidspensionist/over 67 år/studerende/veteran 415 kr.",
+        "Månedsabonnement voksen 500 kr.",
+        "Morgenabonnement voksen 400 kr."
+      ],
+      "terms": [
+        "Maglegårdsbadet kræver klippekort eller månedsabonnement; ingen enkeltbillet.",
+        "Ved første køb skal chiparmbånd hentes i Roskilde Badet, Bymarken 37, og benyttes til ankomstregistrering.",
+        "Kort/abonnement gælder Roskilde Badenes bade; Maglegårdsbadet har kun egne offentlige morgensvømmetider uden for skoleferier."
+      ]
+    },
+    "until": "2026-12-31T23:00:00Z"
+  },
+  {
+    "sectionId": "dk-maglegaardsbadet",
+    "website": "https://www.roskildebadene.dk/da-dk/vores-svommehaller/maglegardsbadet/",
+    "url": "https://www.roskildebadene.dk/da-dk/priser/",
+    "checkedAt": "2026-12-31T09:50:00.000Z",
+    "destination": [
+      "Maglegårdsbadet",
+      "Roskilde Badene",
+      "265",
+      "Maglegårdsbadet",
+      "Bakkesvinget 67, 4000 Roskilde",
+      "indoor",
+      false
+    ],
+    "digest": "6ffdc44f0e9598f7dde762b455d5adb42acc8f0d861bc4022dec313dc4988b17",
+    "proofs": [
+      "2027 pris Voksen 18-66 Type Pris Køb Enkeltbillet (Hverdag) 67 kr. I reception Enkeltbillet (Weekend, skoleferie og helligdag) 85 kr. I reception 10-turskort 575 kr.",
+      "2027 pris Barn 0-14 år Type Pris Køb Enkeltbillet (Hverdag) 44 kr. I receptionen Enkeltbillet (Weekend, skoleferie og helligdag) 56 kr. I receptionen 10-turskort 385 kr.",
+      "2027 pris Ung 15-17 år Type Pris Køb Enkeltbillet (Hverdag) 50 kr. I receptionen Enkeltbillet (Weekend, skoleferie og helligdag) 61 kr. I receptionen 10-turskort 430 kr.",
+      "2027 pris Pensionist, førtidspensionist, over 67 år, studerende eller veteran Type Pris Køb Enkeltbillet (Hverdag) 50 kr. I receptionen Enkeltbillet (Weekend, skoleferie og helligdag) 61 kr. I receptionen 10-turskort 430 kr.",
+      "Månedsabonnement 515 kr. Køb online Månedsabonnement (Hverdage morgen 6-10) (Hverdage i skoleferier 8.00 - 12.00) 415 kr."
+    ],
+    "offer": {
+      "title": "Entré",
+      "scope": "Klippekort eller månedsabonnement 2027 – ingen enkeltbillet",
+      "prices": [
+        "10-turskort voksen 18–66 år 575 kr.",
+        "10-turskort barn 0–14 år 385 kr.",
+        "10-turskort ung 15–17 år 430 kr.",
+        "10-turskort pensionist/førtidspensionist/over 67 år/studerende/veteran 430 kr.",
+        "Månedsabonnement voksen 515 kr.",
+        "Morgenabonnement voksen 415 kr."
+      ],
+      "terms": [
+        "Maglegårdsbadet kræver klippekort eller månedsabonnement; ingen enkeltbillet.",
+        "Ved første køb skal chiparmbånd hentes i Roskilde Badet, Bymarken 37, og benyttes til ankomstregistrering.",
+        "Kort/abonnement gælder Roskilde Badenes bade; Maglegårdsbadet har kun egne offentlige morgensvømmetider uden for skoleferier."
+      ]
+    },
+    "until": "2027-12-31T23:00:00Z",
+    "from": "2026-12-31T23:00:00Z",
+    "previous": {
+      "url": "https://www.roskildebadene.dk/da-dk/priser/",
+      "checkedAt": "2026-12-31T09:50:00.000Z",
+      "title": "Entré",
+      "scope": "Klippekort eller månedsabonnement 2026 – ingen enkeltbillet",
+      "prices": [
+        "10-turskort voksen 18–66 år 555 kr.",
+        "10-turskort barn 0–14 år 375 kr.",
+        "10-turskort ung 15–17 år 415 kr.",
+        "10-turskort pensionist/førtidspensionist/over 67 år/studerende/veteran 415 kr.",
+        "Månedsabonnement voksen 500 kr.",
+        "Morgenabonnement voksen 400 kr."
+      ],
+      "terms": [
+        "Maglegårdsbadet kræver klippekort eller månedsabonnement; ingen enkeltbillet.",
+        "Ved første køb skal chiparmbånd hentes i Roskilde Badet, Bymarken 37, og benyttes til ankomstregistrering.",
+        "Kort/abonnement gælder Roskilde Badenes bade; Maglegårdsbadet har kun egne offentlige morgensvømmetider uden for skoleferier."
+      ]
+    }
+  },
+  {
+    "sectionId": "dk-bagsvaerd-svoemmehal",
+    "website": "https://idraet.gladsaxe.dk/idraetsanlaeg/bagsvaerd-svoemmehal/aabningstider-for-bagsvaerd-svoemmehal",
+    "url": "https://idraet.gladsaxe.dk/idraetsanlaeg/bagsvaerd-svoemmehal/priser-for-bagsvaerd-svoemmehal",
+    "checkedAt": "2026-12-31T09:50:00.000Z",
+    "destination": [
+      "Bagsværd Svømmehal",
+      "Gladsaxe Idrætsanlæg",
+      "159",
+      "Bagsværd Svømmehal",
+      "Værebrovej 158, 2880 Bagsværd",
+      "indoor",
+      false
+    ],
+    "digest": "76726f3da144547847ad77206c2ffc9363c62b923fa769ebf771a9ad82777d00",
+    "proofs": [
+      "Her kan du se priserne for billetter til Bagsværd Svømmehal.",
+      "Dagsbillet Barn (under 16 år)/ Pensionist / Studerende 26 kr. Dagsbillet Voksen (fra 16 år) 52 kr.",
+      "Ved alle typer af billetter, undtagen Dagsbilletter, skal du betale et engangsbeløb på 50 kroner",
+      "Med et ledsagerkort har du mulighed for gratis at medbringe en ledsager i svømmehallen.",
+      "Studerende kan få studierabat. Vær opmærksom på, at du skal vise et gyldigt ID og studiekort."
+    ],
+    "offer": {
+      "title": "Entré",
+      "scope": "Dagsbillet",
+      "prices": [
+        "Voksen fra 16 år 52 kr.",
+        "Barn under 16 år 26 kr.",
+        "Pensionist eller studerende 26 kr."
+      ],
+      "terms": [
+        "Pensionist- og studierabat kræver gyldigt ID og relevant dokumentation.",
+        "Med ledsagerkort er ledsager gratis; egen entré betales.",
+        "Dagsbillet kræver ikke køb af armbånd til 50 kr."
+      ]
+    }
+  },
+  {
+    "sectionId": "dk-boerkop-svoemmehal",
+    "website": "https://www.vejle.dk/da/fritid-og-faellesskaber/svoemmehaller-og-friluftsbade/boerkop-svoemmehal/",
+    "url": "https://www.vejle.dk/da/fritid-og-faellesskaber/svoemmehaller-og-friluftsbade/boerkop-svoemmehal/",
+    "checkedAt": "2026-12-31T09:50:00.000Z",
+    "destination": [
+      "Børkop Svømmehal",
+      "Vejle Kommune",
+      "630",
+      "Børkop Svømmehal",
+      "Skolebakken 1, 7080 Børkop",
+      "indoor",
+      false
+    ],
+    "digest": "1178dac83a6bfa12ff4cb6da6900a71fb4562e7906493074908aa664cb790ede",
+    "proofs": [
+      "Dagsbillet og 10-turskort Børn under 3 år Gratis (se særligt for blebørn)",
+      "Børn fra 3 - 14 år + pensionister Dagsbillet: 40 kr.",
+      "Voksne (fra 15 år): Dagsbillet: 50 kr.",
+      "Ledsager til folk med handicap (ledsagekort): gratis",
+      "Betaling foregår fysisk ved billetautomaten i Børkop Svømmehal.",
+      "Blebørn skal have både engangs-badeble og en særlig tætsluttende badebuks på."
+    ],
+    "offer": {
+      "title": "Entré",
+      "scope": "Dagsbillet",
+      "prices": [
+        "Voksen fra 15 år 50 kr.",
+        "Barn 3–14 år eller pensionist 40 kr.",
+        "Barn under 3 år gratis."
+      ],
+      "terms": [
+        "Betaling fysisk ved billetautomat.",
+        "Gratis ledsager til person med handicap med ledsagekort.",
+        "Blebørn skal bruge både engangsbadeble og tætsluttende badebukser."
+      ]
+    }
   },
 ];

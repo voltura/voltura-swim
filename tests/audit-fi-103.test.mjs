@@ -115,8 +115,12 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       for (const rule of entry.pools ?? []) {
         const pool = section.pools.find(p => p.name === rule.name);
         assert.ok(pool, section.id + " " + rule.name);
-        assert.deepEqual(pool.temperature, rule.temperature, section.id);
-        assert.deepEqual(pool.temperatureSource, { url, checkedAt }, section.id);
+        if (rule.temperature !== undefined) {
+          assert.deepEqual(pool.temperature, rule.temperature, section.id);
+          assert.deepEqual(pool.temperatureSource, { url, checkedAt }, section.id);
+        } else {
+          assert.equal(pool.temperatureSource, undefined, section.id);
+        }
         if (rule.lanes) {
           assert.equal(pool.lanes, rule.lanes);
           assert.deepEqual(pool.lanesSource, { url, checkedAt });

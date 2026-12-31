@@ -612,6 +612,13 @@ export const finnishVisitorReviews = [
     code: "320", environment: "indoor", address: "Värjärintie 6, 98100 KEMIJÄRVI",
     website: "https://api.lipas.fi/v1/sports-places/505874",
     entries: [
+      // The current English operator article names five lanes in the fitness pool.
+      // Preserve all LIPAS basin temperature/geometry proofs independently; no
+      // unlabelled basin can be matched to a new pool name from this article.
+      { url: "https://kemijarvi.fi/en/leisure-and-tourism/kemijarvi-sports-services/spa-swimming-pool-poukama/",
+        checkedAt: "2026-12-31T09:49:48.000Z",
+        digest: "363054581d67e3875aed8af791a23b9b8cc4345a6ba842439ace0bb9cc7d016c",
+        pools: [{ name: "Pääallas", kind: "lap", length: 25, lanes: 5 }] },
       { url: "https://kemijarvi.fi/wp-content/uploads/2026/12/Liikuntapalvelut_hinnasto_2027.pdf",
         checkedAt: "2026-12-30T04:47:39.962Z",
         digest: "17d82f2e59adbca6ccb2ecfd10c23bcf682af4452ec1adc355294be6d54f341b",

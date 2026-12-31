@@ -85,7 +85,7 @@ function linked(spec,html) {
   const actual=[...new Set(urls)].sort(),expected=spec.images.map(([address])=>address).sort();
   needed(JSON.stringify(actual)===JSON.stringify(expected),"linked operating posters");
 }
-async function imageDigest(address,type,fetchImpl) {
+export async function imageDigest(address,type,fetchImpl) {
   const r=await fetchImpl(new URL(address),{redirect:"manual",headers:{"User-Agent":"VolturaSwim/1.0 (+https://swim.voltura.se)"},signal:AbortSignal.timeout(16000)});
   if(r.status!==200||!new RegExp("^image/"+type+"(?:;|$)","iu").test(r.headers.get("content-type")??"")||r.url&&r.url!==address){
     await r.body?.cancel();throw Error("Current Finnish operating poster response changed");

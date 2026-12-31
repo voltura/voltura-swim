@@ -60,6 +60,7 @@ import { kildeskovRoute } from "./kildeskovshallen-holiday-hours.mjs";
 import { danishPools } from "./danish-pool-hours-registry.mjs";
 import { finnishPools } from "./finnish-pool-hours-registry.mjs";
 import { finnishYearEndRoute } from "./finnish-year-end-hours.mjs";
+import { kemiSpringRoute } from "./fi-kemi-spring-hours.mjs";
 import { publicJanuaryRoute } from "./fi-public-additions.mjs";
 import { vesihiisiRoute } from "./rovaniemi-vesihiisi-pool-hours.mjs";
 import { p1YearEndRoute } from "./fi-p1-yearend-renewals.mjs";
@@ -128,7 +129,7 @@ export function nordicRoute(market, facility, now, frederiksbergInScope) {
     (!entry.reviewedFrom || new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Helsinki" }).format(now) >= entry.reviewedFrom)) : undefined;
   const localEdition = savitaipaleCurrentRoute(winterPostersCurrentRoute(pieksamakiSpringRoute(publicJanuaryRoute(vesihiisiRoute(finnishPool, now), now), now), now), now);
   const finnish = localEdition
-    ? p1JanuaryMunicipalRoute(p1YearEndRoute(finnishSaunaRoute(finnishYearEndRoute(localEdition, now), now), now), now)
+    ? kemiSpringRoute(p1JanuaryMunicipalRoute(p1YearEndRoute(finnishSaunaRoute(finnishYearEndRoute(localEdition, now), now), now), now), now)
     : undefined;
   if (finnish?.matches && !finnish.matches(facility,section)) return finnish.reviewedFrom ? { filtersOnly: true } : undefined;
   if (finnish?.destination && !finnish.destination(facility, section) ||

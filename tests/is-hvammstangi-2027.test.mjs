@@ -1,0 +1,37 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
+import { nordicReviewedArticles, applyNordicReviewedArticle } from "../scripts/nordic-reviewed-articles.mjs";
+const id="is-sundlaugin-a-hvammstanga";
+const url="https://www.hunathing.is/static/files/Gjaldskrar/2027/gjaldskra-fyrir-ithrottamidstod-2027.pdf";
+const seed=JSON.parse(await readFile(new URL("../public/pilots/is/catalog.v1.json",import.meta.url),"utf8")).facilities.find(f=>f.id===id);
+const from="2027-01-01T00:00:00.000Z";
+const pageFor=(facility=seed,at=from)=>nordicReviewedArticles("is",facility,at,true).find(page=>page.url===url);
+test("Hvammstangi tariff uses only the exact named 2027 pool and dates",()=>{
+  assert.equal(pageFor(seed,"2026-12-31T23:59:59.000Z"),undefined);
+  assert.equal(pageFor(seed,"2027-12-31T00:00:00.000Z"),undefined);
+  const page=pageFor();
+  assert.equal(typeof page.readDocument,"function");
+  assert.equal(page.keys[0],"admission");
+  const wrong=structuredClone(seed);
+  wrong.sections[0].address="Other venue";
+  assert.equal(pageFor(wrong),undefined);
+  const section=structuredClone(seed.sections[0]);
+  assert.throws(()=>applyNordicReviewedArticle(page,section,Buffer.from("%PDF-1.7 changed"),from),/changed/);
+  assert.deepEqual(section,seed.sections[0]);
+});
+test("Current official Hvammstangi PDF is the exact reviewed 2027 edition", {skip:process.env.IS_HVAMMSTANGI_LIVE!=="1"},async()=>{
+  const page=pageFor();
+  const data=await page.readDocument(url,fetch);
+  const section=structuredClone(seed.sections[0]);
+  applyNordicReviewedArticle(page,section,data,from);
+  assert.deepEqual(section.admission[0].prices,["Almennt 1.200 ISK","67 ára og eldri, 75% örorkulífeyrisþegar og 16–18 ára 600 ISK","Börn á grunnskólaaldri 340 ISK"]);
+  assert.equal(section.admission[0].checkedAt,from);
+  assert.ok(section.visit.notes.includes("Gjald í líkamsrækt er sérstakur liður."));
+  assert.ok(!section.visit.notes.some(note=>note.includes("Samþykkt gjaldskrá 2026")));
+  const previous=structuredClone(seed.sections[0]);
+  previous.admission=[{url:"https://example.com/independent",checkedAt:from,title:"Independent",scope:"Other tariff",prices:["1 ISK"],terms:[]}];
+  const copy=structuredClone(previous);
+  applyNordicReviewedArticle(page,previous,data,from);
+  assert.deepEqual(previous,copy);
+});

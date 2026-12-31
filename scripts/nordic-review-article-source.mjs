@@ -1,3 +1,4 @@
+import { kopavogurTicketUrl, kopavogurTicketFingerprint } from "./kopavogur-ticket-source.mjs";
 import { laugarasFaq, laugarasFaqFingerprint } from "./laugaras-faq.mjs";
 import { load } from "cheerio";
 import { isReviewedDanishFederationPopup } from "./danish-federation-pool-reviews.mjs";
@@ -52,9 +53,54 @@ function aireAgeArticle(html, url) {
   return article;
 }
 
+const vestamagerArticle = "https://www.taarnby.dk/kultur-og-fritid/vandet-i-byen/svommehaller/vestamager-svommehal/";
+function vestamagerPublicArticle(html,url) {
+  const $=load(html);
+  const component=$("main .js-gridcontentpage[data-model]");
+  // Tårnby publishes the public Vue content as a page-specific model; the
+  // hidden search-index copy is not an independent authority. Use only the
+  // named model's public MainContent, not scripts or unrelated model fields.
+  if(component.length!==1||$("head title").length!==1||$("head title").text().trim()!=="Vestamager Svømmehal"||
+    component.closest("[hidden],[inert],[aria-hidden=true i],template").length||
+    $("head meta[http-equiv=refresh i]").length)throw Error("Changed Vestamager operator page");
+  const model=JSON.parse(component.attr("data-model"));
+  const path=new URL(url).pathname;
+  if(model.Headline!=="Vestamager Svømmehal"||model.Breadcrumb?.at(-1)?.Url!==path||
+    !model.Breadcrumb.some(item=>item.Name==="Vestamager Svømmehal"&&item.Url===path)||typeof model.MainContent!=="string")
+    throw Error("Changed Vestamager public model identity");
+  const projected=load("<html><head><title>Vestamager Svømmehal</title></head><body><main><h1>Vestamager Svømmehal</h1></main></body></html>");
+  projected("main").append(model.MainContent);
+  return nordicPageFingerprint(projected.html(),url);
+}
+
+const boerkopPrice = "https://www.vejle.dk/da/fritid-og-faellesskaber/svoemmehaller-og-friluftsbade/boerkop-svoemmehal/";
+function boerkopPriceArticle(html,url) {
+  const $=load(html);
+  // Only the actual visible municipal buttons open these named price
+  // panels. The other hidden content is not part of this particular review.
+  const hidden="[hidden],[inert],[disabled],[aria-hidden=true i],[aria-disabled=true i],template";
+  const styledHidden=node=>/display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse)|opacity\s*:\s*0(?:\.0+)?(?:;|$)/iu.test(node.attr("style")??"");
+  for(const title of ["Dagsbillet og 10-turskort","Særligt for blebørn"]){
+    const c=$("main .c-accordion-group > button.c-accordion-header[aria-controls]").filter((_,node)=>$(node).text().trim()===title);
+    const target=c.attr("aria-controls"),controlId=c.attr("id");
+    const a=c.next(".c-accordion-panel[role=region]");
+    const count=id=>$("[id]").filter((_,n)=>$(n).attr("id")===id).length;
+    if(c.length!==1||!target||!controlId||count(target)!==1||count(controlId)!==1||
+      a.length!==1||a.attr("id")!==target||!a.text().trim()||c.closest(hidden).length||
+      [c,...c.parents().toArray().map(node=>$(node))].some(styledHidden)||
+      a.is("[hidden],[inert],template")||a.attr("style")!=="display:none;")
+      throw new Error("Missing or changed Børkop price panel: "+title);
+    a.removeAttr("style");
+  }
+  return nordicPageFingerprint($.html(),url);
+}
+
 // These operator templates keep their title, visible content or public FAQ
 // outside the usual article. Scope each exception to its documented structure.
 export function reviewedArticleFingerprint(html, url) {
+  if (url === vestamagerArticle) return vestamagerPublicArticle(html,url);
+  if (url === boerkopPrice) return boerkopPriceArticle(html,url);
+  if (url === kopavogurTicketUrl) return kopavogurTicketFingerprint(html);
   if (url === "https://beaire.com/en/aire-ancient-baths-copenhagen") return aireAgeArticle(html, url);
   if (isReviewedDanishFederationPopup(url)) {
     // The federation publishes a titleless venue-specific map popup.

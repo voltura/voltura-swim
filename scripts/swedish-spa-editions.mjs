@@ -37,9 +37,28 @@ function strana($, venue, source, today, accessPage) {
     pass(rows[7], "Lör "), pass(rows[8], "Sön ")], source), facilityOnly: true };
   const winter = pass(rows[2], "Alla dagar ");
   const eve = pass(rows[3], "Nyårsafton ");
+  // The newer day-spa offer adds a separate evening pass on the first two
+  // days of January. The ordinary footer still ends at 18:00; do not extend
+  // that programme on general holiday wording or a restaurant timetable.
+  const offerPanel = visible(accessPage, "#s27-dagspa .n-h:has(>h2:contains('Tider och priser'))");
+  const extraRows = lines(accessPage, offerPanel.find("div[data-t='jul']"));
+  const extraPass = one(accessPage, "#s27-dagspa h1", "Dagspa") &&
+    one(accessPage, "#s27-dagspa h3:contains('Ocean Dagspa')", "Ocean Dagspa") &&
+    visible(accessPage, '#s27-dagspa li:has(>h3:contains("Ocean Dagspa")) > a[href^="https://online.bookvisit.com/extras/7822d54c-e1f0-4a51-b736-48c519c0cdae?"]').length === 1 &&
+    offerPanel.length === 1 && extraRows.length === 5 &&
+    extraRows[0] === "Till och med 3 januari" &&
+    extraRows[1] === "Alla dagar 9–18, 595 kr" &&
+    extraRows[2] === "Nyårsafton 9–16, 595 kr" &&
+    extraRows[3] === "1 och 2 januari även 17–20" &&
+    extraRows[4] === "Från 4 januari" &&
+    winter.length === 1 && winter[0].start === 540 && winter[0].end === 1080;
+  const extended = extraPass ? [{ ...winter[0], end: 1200,
+    note: "Separat kvällspass 17–20 den 1 och 2 januari. Kontrollera lediga tider vid bokning." }] : winter;
+  const january = extraPass ? [["2027-01-01", "2027-01-02", extended], ["2027-01-03", "2027-01-03", winter]]
+    : [["2027-01-01", "2027-01-03", winter]];
   const exceptions = [];
   for (const [from, to, intervals] of [
-    ["2026-12-25", "2026-12-30", winter], ["2026-12-31", "2026-12-31", eve], ["2027-01-01", "2027-01-03", winter],
+    ["2026-12-25", "2026-12-30", winter], ["2026-12-31", "2026-12-31", eve], ...january,
   ]) {
     if (to >= today) exceptions.push({ from, to, intervals, label: group.label, kind: group.kind });
   }

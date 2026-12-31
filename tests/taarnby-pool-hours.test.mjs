@@ -154,6 +154,15 @@ test("changed weeks, venue mix-ups, missing holiday/cashier pages, and altered i
   section(expected, kas).amenities.babysim = { available: true, source, validTo: "2027-06-15" };
   section(expected, kas).amenities.classes = { available: true, source, validTo: "2027-06-14" };
   section(expected, vest).amenities.classes = { available: true, source, validTo: "2027-06-15" };
+  // Independent operator basin temperature review is effective by this
+  // later date; the failed timetable refresh must keep all previous hours.
+  for (const pool of section(expected, vest).pools.filter(p => ["25 meter bassin", "50 meter bassin"].includes(p.name))) {
+    pool.temperature = [26, 26];
+    pool.temperatureSource = {
+      url: "https://www.taarnby.dk/kultur-og-fritid/vandet-i-byen/svommehaller/vestamager-svommehal/",
+      checkedAt: "2026-12-31T09:55:00.000Z",
+    };
+  }
   const expired = await collect(prior, { at: new Date("2027-01-18T10:00:00Z") });
   assert.equal(expired.warnings.length, 2);
   assert.deepEqual(expired.output.facilities, expected.facilities);

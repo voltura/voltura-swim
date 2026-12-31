@@ -1347,4 +1347,15 @@ export const danishPoolReviews = [
       { name: "Spabad", kind: "leisure", add: true, temperature: [38,38], proof: "Spabad I spabadet er det helt specielle jet-boble-dyser og du kan her nyde udsigten over hele svømmehallen i det 38 grader varme vand." },
     ],
   },
+  {
+    sectionId:"dk-vestamager-svoemmehal",
+    url:"https://www.taarnby.dk/kultur-og-fritid/vandet-i-byen/svommehaller/vestamager-svommehal/",
+    checkedAt:"2026-12-31T09:55:00.000Z",
+    destination:["Vestamager Svømmehal","Tårnby Kommune","185","Vestamager Svømmehal","Ugandavej 91, 2770 Kastrup","indoor",false],
+    digest:"42d156fd63602c2d91b1ec7197288761e27997af5878841dc0bc277def74252e",
+    pools:[
+      {name:"25 meter bassin",kind:"lap",length:25,temperature:[26,26],proof:"Temperaturen i de store bassiner vil foreløbigt være nedsat til 26 grader."},
+      {name:"50 meter bassin",kind:"lap",length:50,temperature:[26,26],proof:"Temperaturen i de store bassiner vil foreløbigt være nedsat til 26 grader."},
+    ],
+  },
 ];

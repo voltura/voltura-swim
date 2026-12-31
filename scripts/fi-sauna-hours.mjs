@@ -97,6 +97,20 @@ export function saunaDocument(html, review, source) {
     footer[0].name = "section";
     html = $.html();
   }
+  // Kaarna publishes sauna hours only in the common footer, separately
+  // from restaurant hours. Keep the entire visible footer in its proof.
+  if (review?.id === "fi-saunaravintola-kaarna-kaarina" &&
+      $("link[rel=canonical]").attr("href") === review.url) {
+    const footer = $("footer"), rows = footer.find(".elementor-icon-list-text").filter((_,el)=>
+      $(el).text().trim().startsWith("SAUNAAukioloajat:"));
+    if (footer.length !== 1 || rows.length !== 1 || rows.parents().add(rows).toArray().some(el =>
+      $(el).is("[hidden],[inert],[aria-hidden=true i]") ||
+      /display\s*:\s*none|visibility\s*:\s*hidden/iu.test($(el).attr("style")??""))) {
+      throw Error("Kaarna public sauna footer changed");
+    }
+    footer[0].name = "section";
+    html = $.html();
+  }
   if (review?.heading) {
     // Vihti publishes a single canonical H1 but no HTML title.
     const article = nordicPageFingerprint(html, review.url, { allowEmptyTitle: true });

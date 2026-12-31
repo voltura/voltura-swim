@@ -6,10 +6,11 @@ import { nordicTicketReviews, recordNordicTicket } from "./nordic-reviewed-ticke
 
 const d="https://dampsaga-bad.no/";
 const l="https://www.levangerarena.no/";
+const ds="https://www.steinkjer.kommune.no/tjenester/barnehage-og-skole/skole/ferie-og-fridager-i-skolen-skoleruta/";
 const m="https://www.melhus.kommune.no/tjenester/";
 const g=m+"kultur-og-fritidsaktiviteter/haller-og-samfunnshus/svommehaller/gimse-svommehall";
 export const trondelagSources={
-  d, dp:"https://admin.dampsaga-bad.no/vare-bassenger", dn:d+"nytt",
+  d, dp:"https://admin.dampsaga-bad.no/vare-bassenger", dn:d+"nytt", ds,
   t:l+"aapningstider/", tp:l+"aktiviteter/svomming-bading/", tf:l+"priser/",
   g, gs:m+"barn-og-opplaering/skole/skoleruta-planleggingsdager-for-sfo-og-barnehager",
 };
@@ -27,6 +28,20 @@ const venues=new Map([
 function reviewedPools(key, pools) {
   if (isDeepStrictEqual(pools, [])) return true;
   if (key === "g") return isDeepStrictEqual(pools, [{name:"Svømmebasseng",kind:"leisure",length:12.5}]);
+  if (key === "d" && Array.isArray(pools)) {
+    const source=d+"vare-bassenger";
+    const basin=(name,kind,depth,temperature,length)=>({name,...(kind&&{kind}),depth,temperature:[temperature,temperature],...(length&&{length}),temperatureSource:{url:source}});
+    return pools.every(pool=>Number.isFinite(Date.parse(pool.temperatureSource?.checkedAt ?? ""))) &&
+      isDeepStrictEqual(pools.map(pool=>({...pool,temperatureSource:{url:pool.temperatureSource?.url}})),[
+        basin("25 m svømmebasseng","lap",[0.9,3.6],28,25),
+        basin("Opplæringsbasseng","teaching",[0.75,0.75],31),
+        basin("Lekebasseng","leisure",[0,0.9],31),
+        basin("Varmebasseng","leisure",[0.9,1.6],34),
+        basin("Heve/senkebasseng",undefined,[0,1.6],34),
+        basin("Babybasseng","leisure",[0.2,0.2],34),
+        basin("Aktivitetsbasseng","leisure",[1.3,1.3],31),
+      ]);
+  }
   if (key !== "t" || !Array.isArray(pools)) return false;
   const reviewed = (name, kind, temperature, length) => ({
     name, kind, temperature, ...(length && {length}),
@@ -98,12 +113,27 @@ const levangerProof={
   tf:"5a1ebbe9133dfb14265a7056ff65cf12d3f4c8c1d01643d85f1c5aab8c284143",
 };
 const currentLevanger=(id,stamp)=>id==="t" && Date.parse(stamp)>=Date.parse(levangerFrom);
-const dateRange=(id,stamp)=>currentLevanger(id,stamp)?[levangerFrom,levangerThrough]:dates[id];
+const currentDampsaga=(id,stamp)=>id==="d" && Date.parse(stamp)>=Date.parse("2026-12-31");
+const dateRange=(id,stamp)=>currentLevanger(id,stamp)?[levangerFrom,levangerThrough]:
+  currentDampsaga(id,stamp)?["2026-12-23","2027-01-31"]:dates[id];
+const dampsagaFooter="ÅPNINGSTIDER:Gjelder utenfor ferie- og høytidsperioder – se egne åpningstider for ferie og høytider.BAD: Man, Ons og Tor: 10-20 Tir og Fre: 6:30-20 Lør og Søn: 10-17Alle må opp av vannet 30 min. før stengetid.Dampen Helse • Gym: Alle dager: 05-23 LILLE MY: Man: 10-17 Tir-Fre: 10-18 Lør: 11-15";
+export function dampsagaFooterAccepts(html) {
+  const $=load(html??"");
+  $("script,style,template,noscript,[hidden],[aria-hidden=true i],[inert]").remove();
+  $("[style]").filter((_,x)=>/(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\b/iu.test($(x).attr("style"))).remove();
+  const footer=$("footer");
+  const text=clean(footer.text());
+  return footer.length===1 && text.slice(text.indexOf("ÅPNINGSTIDER:"))===dampsagaFooter;
+}
+const currentHoursKeys=(id,stamp)=>currentDampsaga(id,stamp)?["d","dn","ds"]:hoursKeys[id];
+
 export function trondelagAccepts(key,html,checkedAt) {
+  if(key==="ds") return typeof html==="string" && sha(trondelagEvidence(html,key))==="42a2973d210368b89a06e19260bfa3533dee0e3b9f8d6f41b9e5e4ce8155c42f";
+  if(key==="d" && currentDampsaga(key,checkedAt) && !dampsagaFooterAccepts(html)) return false;
   const expected=levangerProof[key]&&Date.parse(checkedAt)>=Date.parse(levangerFrom)?levangerProof[key]:proof[key];
   return typeof html==="string" && sha(trondelagEvidence(html,key))===expected;
 }
-export const trondelagParts = (id,kind,today) => kind==="hours" ? (today<=dateRange(id,today)[1]?hoursKeys[id]:[]) : factKeys[id];
+export const trondelagParts = (id,kind,today) => kind==="hours" ? (today<=dateRange(id,today)[1]?currentHoursKeys(id,today):[]) : factKeys[id];
 function check(pages,keys,checkedAt) {
   for(const key of keys) if(!trondelagAccepts(key,pages[key],checkedAt)) throw Error("reviewed visible edition changed: "+key);
 }
@@ -119,6 +149,7 @@ const slot=[
 ];
 const weekG=[[],slot,slot,slot,[],[],[]];
 const weekD=blank();
+const ordinaryD=[ [range(600,1170)],[range(390,1170)],[range(600,1170)],[range(600,1170)],[range(390,1170)],[range(600,990)],[range(600,990)] ];
 const holiday={
   d:[
     ["2026-12-23","2026-12-26"],["2026-12-27","2026-12-30",600,990],["2026-12-31","2027-01-01"],
@@ -149,21 +180,23 @@ function canWrite(source,previous) {
 }
 export function trondelagProgramme(id,source) {
   const [validFrom,validTo]=dateRange(id,source.checkedAt);
+  const ordinaryDampsaga=currentDampsaga(id,source.checkedAt);
   const exceptions=currentLevanger(id,source.checkedAt)?holiday[id].filter(([,to])=>to>=validFrom):holiday[id];
+  const unknown=ordinaryDampsaga?labels.map((label,i)=>({kind:i===0?"swim":"entry",label,from:"2027-01-02",to:"2027-01-04",unconfirmed:true})):[];
   return {hours:[
-    {kind:"swim",label:labels[0],facilityOnly:true,week:{d:weekD,t:weekT,g:weekG}[id],validFrom,validTo,notes:[],source},
+    {kind:"swim",label:labels[0],facilityOnly:true,week:{d:ordinaryDampsaga?ordinaryD:weekD,t:weekT,g:weekG}[id],validFrom,validTo,notes:[],source},
     {kind:"entry",label:labels[1],week:blank(),validFrom,validTo,notes:[],source},
-  ],exceptions:exceptions.flatMap(([from,to,start,end])=>[
+  ],exceptions:[...exceptions.flatMap(([from,to,start,end])=>[
     {kind:"swim",label:labels[0],from,to,intervals:start===undefined?[]:[range(start,end)]},
     {kind:"entry",label:labels[1],from,to,...(start===undefined?{intervals:[]}:{unconfirmed:true})},
-  ])};
+  ]),...unknown]};
 }
 export function applyTrondelagHours(id,pages,section,checkedAt) {
   const source={url:trondelagSources[id],checkedAt};
   const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(new Date(checkedAt));
   const [validFrom,validTo]=dateRange(id,checkedAt);
   if(today<"2026-12-11"||today>validTo) return false;
-  check(pages,hoursKeys[id],checkedAt);
+  check(pages,currentHoursKeys(id,checkedAt),checkedAt);
   const previous = section.sources?.hours;
   if (!canWrite(source,previous)) return false;
   const owned = section.exceptions.filter(rule=>labels.includes(rule.label));
@@ -173,6 +206,7 @@ export function applyTrondelagHours(id,pages,section,checkedAt) {
     const prior = trondelagProgramme(id,previous);
     // A public caption and source URL are not ownership. Refresh only the exact last programme.
     if (!isDeepStrictEqual(section.hours,prior.hours) || !isDeepStrictEqual(owned,prior.exceptions)) return false;
+    if (currentDampsaga(id,previous.checkedAt) && !isDeepStrictEqual(section.sources.hoursSupplement,{url:ds,checkedAt:previous.checkedAt})) return false;
     if (id === "g" && !isDeepStrictEqual(section.sources.hoursSupplement,{url:trondelagSources.gs,checkedAt:previous.checkedAt})) return false;
   }
   if(independent.some(rule=>rule.from<=validTo&&rule.to>=validFrom && (!rule.kind||["swim","entry"].includes(rule.kind)))) return false;
@@ -180,7 +214,8 @@ export function applyTrondelagHours(id,pages,section,checkedAt) {
   section.hours=programme.hours;
   section.exceptions=[...independent,...programme.exceptions];
   section.sources={...section.sources,hours:source,
-    ...(id==="g"&&{hoursSupplement:{url:trondelagSources.gs,checkedAt}})};
+    ...(id==="g"&&{hoursSupplement:{url:trondelagSources.gs,checkedAt}}),
+    ...(currentDampsaga(id,checkedAt)&&{hoursSupplement:{url:ds,checkedAt}})};
   return true;
 }
 

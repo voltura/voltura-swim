@@ -1387,6 +1387,22 @@ test("Strana applies its dated Christmas programme and shorter New Year's Eve to
   assert.throws(() => parse(id, html.replace("3 jan", "5 jan"), { calendar }), /Unverified Strana/u);
 });
 
+test("Strana adds the separately advertised January 1–2 evening pass only from its verified current day-spa card", () => {
+  const { id, html, calendar } = stranaHoliday();
+  const added = '<div id="s27-dagspa"><h1>Dagspa</h1><ul><li><h3>Ocean Dagspa</h3>' +
+    '<a href="https://online.bookvisit.com/extras/7822d54c-e1f0-4a51-b736-48c519c0cdae?channelId=abc">Boka</a></li></ul>' +
+    '<div class="n-h"><h2>Tider och priser</h2><div data-t="jul"><h3>Till och med 3 januari</h3>' +
+    '<ul><li>Alla dagar 9–18, 595 kr</li><li>Nyårsafton 9–16, 595 kr</li><li>1 och 2 januari även 17–20</li></ul>' +
+    '<h3>Från 4 januari</h3></div></div></div>';
+  const section = parse(id, html, { calendar: calendar + added });
+  assert.deepEqual(spans(section, "2027-01-01"), [[540, 1200]]);
+  assert.deepEqual(spans(section, "2027-01-02"), [[540, 1200]]);
+  assert.deepEqual(spans(section, "2027-01-03"), [[540, 1080]]);
+  assert.deepEqual(spans(section, "2026-12-31"), [[540, 960]]);
+  assert.deepEqual(spans(parse(id, html, { calendar: calendar + added.replace('id="s27-dagspa"', 'id="s27-dagspa" hidden') }), "2027-01-02"), [[540, 1080]]);
+  assert.deepEqual(spans(parse(id, html, { calendar: calendar + added.replace("1 och 2 januari även", "3 och 4 januari även") }), "2027-01-02"), [[540, 1080]]);
+});
+
 const kloster = "vadstena-klosterspa";
 const klosterWinter = canonical(kloster) + '<main><h1>Spa i Vadstena vid Vättern</h1><div class="module-371501">' +
   '<h2>Öppettider</h2><p>Från 1 januari till 31 maj 2027</p><ul><li>Måndag 14.00 till 18.00 (ingen lunchservering)</li>' +

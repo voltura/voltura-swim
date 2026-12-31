@@ -109,3 +109,60 @@ test("Husebybadet preserves last-good programme and timestamp on changed sources
   assert.equal(reports.length, 1);
   assert.match(reports[0], /Husebybadet · filters · .*HTTP 404/u);
 });
+
+const currentNotice = "Herregarderoben er stengt inntil videre på grunn av legionellafunn";
+const currentHoliday = [
+  "Julaften Stengt","1. juledag (25/12) Stengt","2. juledag (26/12) Stengt","3. juledag (27/12) kl 12.00-16.00",
+  "4. juledag (28/12) kl 12.00-18.00","5. juledag (29/12) kl 12.00-18.00","6. juledag (30/12) kl 12.00-18.00",
+  "Nyttårsaften Stengt","1. nyttårsdag Stengt","2. januar Ordinær åpningstid",
+].map(row=>"<p>"+row+"</p>").join("");
+// Reconstructed only the checked document identity and exact public rows;
+// no downloaded article or scripts are retained.
+const currentPage = '<link rel="canonical" href="'+husebyUrl+'"><main>'+
+  '<h1 class="u-hidden-for-screen-lg-up">Svømmehall - Husebybadet</h1><h1 class="u-hidden-for-screen-lg-down" aria-hidden="true">Svømmehall - Husebybadet</h1>'+
+  page.replace("<h1>Svømmehall - Husebybadet</h1>","")
+    .replace('<h2 class="nofaq">&Aring;pningstider</h2>',"<h2>"+currentNotice+"</h2><h2>Åpningstider julen 2026</h2>"+currentHoliday+
+      '<h2 class="nofaq">&Aring;pningstider</h2>')+"</main>";
+
+test("Husebybadet publishes the exact 2026 holiday dates and men's changing-room notice, not a whole-pool closure",async()=>{
+  const seed=await getSeed(),previous=await collect(seed);
+  const stamp=new Date("2026-12-31T12:00:00Z");
+  const section=previous.facilities[0].sections[0];
+  const independent={from:"2026-12-31",ongoing:true,text:"Uavhengig driftsmelding",url:"https://example.test/other"};
+  section.notices.push(independent);
+  const latest=await collect(previous,currentPage,stamp);
+  const venue=latest.facilities[0],s=venue.sections[0];
+  assert.equal(s.closure,section.closure);
+  assert.deepEqual(s.amenities.sauna,section.amenities.sauna);
+  assert.equal(s.notices.length,2);
+  assert.deepEqual(s.notices[0],independent);
+  assert.match(s.notices[1].text,/Herregarderoben er stengt inntil videre/u);
+  assert.equal(s.notices[1].ongoing,true);
+  assert.deepEqual(s.sources.status,{url:husebyUrl,checkedAt:stamp.toISOString()});
+  const status=date=>availability(venue,stamp,true,undefined,{date,minute:780}).kind;
+  assert.equal(status("2026-12-31"),"opens"); // next confirmed opening is Jan 2
+  assert.equal(status("2027-01-01"),"opens");
+  assert.deepEqual(s.exceptions.filter(e=>["2026-12-31","2027-01-01"].includes(e.from)).map(e=>e.intervals),[[],[]]);
+  assert.equal(status("2027-01-02"),"open");
+  assert.equal(status("2027-01-03"),"unconfirmed");
+  const plan=(date,minute)=>s.hours.flatMap(hour=>plannedSwimWindows(s,hour,stamp,{date,minute,duration:1}));
+  assert.equal(plan("2026-12-31",780).length,0);
+  assert.equal(plan("2027-01-01",780).length,0);
+  assert.equal(plan("2026-12-28",390).length,0);
+  assert.equal(plan("2026-12-28",720).length,1);
+  assert.equal(plan("2027-01-02",600).length,1);
+  const later=new Date("2026-12-31T12:30:00Z");
+  for(const changed of [
+    currentPage.replace(currentNotice,"Hele badet er stengt"),
+    currentPage.replace("<h2>"+currentNotice,"<h2 hidden>"+currentNotice),
+    currentPage.replace(currentNotice,""),
+    currentPage.replace("Nyttårsaften Stengt","Nyttårsaften kl 10.00-16.00"),
+    currentPage.replace("<p>1. nyttårsdag","<p aria-hidden=\"true\">1. nyttårsdag"),
+    currentPage.replace("2. januar Ordinær åpningstid",""),
+    currentPage.replace(husebyUrl,"https://example.test/other"),
+  ]) assert.deepEqual(await collect(latest,changed,later),latest);
+  const repeat=await collect(latest,currentPage,later);
+  assert.equal(repeat.facilities[0].sections[0].notices.length,2);
+  assert.equal(repeat.facilities[0].sections[0].notices[1].from,"2026-12-31");
+  assert.equal(repeat.facilities[0].sections[0].sources.status.checkedAt,later.toISOString());
+});

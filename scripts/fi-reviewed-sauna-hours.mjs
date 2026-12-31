@@ -1,6 +1,30 @@
 // Reviewed public programmes. A changed document, season or previous timetable needs a fresh review.
 export const saunaReviews = [
   {
+    id: "fi-saunaravintola-kaarna-kaarina", code: "202", name: "Saunaravintola Kaarna",
+    environment: "mixed", url: "https://saunaravintolakaarna.fi/sauna/",
+    proof: "349b197707df793a60dc36f583d0060738ccb9be5e307c7dd2d61c13edbc5cc1",
+    prior: "8a8d145bab1193dfe4ecae2bedda7e3e8d14b71da83f661c78a72a75648a775b",
+    through: "2027-01-31",
+    supplement: {url:"https://saunaravintolakaarna.fi/aitienpaiva/",proof:"f629bd049c2df2cc835f86500ac72c74d8f7774561534b8139b73d402173932e"},
+    sessions: [
+      {label:"Kaarnan yleinen sauna",times:"11-16 11-21 11-21 11-21 11-23 13-23 13-20",
+        notes:["Viimeinen saunavuoro alkaa 1,5 tuntia ennen sulkemista. Ennakkovarausta suositellaan."]},
+      {label:"UiKaan valvottu saunavuoro",times:"16-20/reserved - - - - 9-13/reserved 9-13/reserved",
+        notes:["Kaarinan Uimaseuran valvomat vuorot edellyttävät ennakkovarausta."]},
+    ],
+    // The operator's holiday article names restaurant hours separately
+    // and only the following reserved sauna sessions. Never substitute
+    // restaurant hours or closures for the public sauna.
+    changes:{"2026-12-31":"?","2027-01-01":"?","2027-01-05":"?","2027-01-06":"?","2027-01-07":"?"},
+    normal:["2027-01-02","2027-01-03","2027-01-04"],
+    sessionChanges:{
+      "2027-01-02":{"Kaarnan yleinen sauna":"?","UiKaan valvottu saunavuoro":"9-13/reserved"},
+      "2027-01-03":{"Kaarnan yleinen sauna":"?","UiKaan valvottu saunavuoro":"9-13/reserved"},
+      "2027-01-04":{"Kaarnan yleinen sauna":"?","UiKaan valvottu saunavuoro":"16-20/reserved"},
+    },
+  },
+  {
     id: "fi-liinalammin-talviuintipaikka-janakkala",
     code: "165", name: "Liinalammin talviuintipaikka", environment: "outdoor",
     url: "https://www.janakkala.fi/vapaa-aika-ja-matkailu/liikunta/ulkoliikuntapaikat/talviuinti/",

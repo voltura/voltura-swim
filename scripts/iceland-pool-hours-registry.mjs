@@ -1,3 +1,4 @@
+import { vikForRefresh } from "./vik-winter-hours.mjs";
 import { parliamentSpaForRefresh } from "./parliament-spa-hours.mjs";
 import { akranesHolidayVenues } from "./akranes-holiday-hours.mjs";
 import { hreyfingForRefresh } from "./hreyfing-spa-hours.mjs";
@@ -192,6 +193,7 @@ const slugToId = {
   "laugarvatn-fontana": "is-laugarvatn-fontana",
   "fludir": "is-sundlaugin-a-fludum",
   "vogar": "is-sundlaugin-i-vogum",
+  "vik": "is-sundlaugin-vik",
 };
 
 const excludedSlugs = new Set([
@@ -246,6 +248,7 @@ const descriptors = [
   ...vesturbyggdVenuesForRefresh(),
   ...thingeyjarsveitVenuesForRefresh(),
   ...vogarVenuesForRefresh(),
+  vikForRefresh(),
   ...northIcelandVenuesForRefresh(),
   ...southIcelandLagoonVenuesForRefresh(),
   fludirPoolForRefresh(),

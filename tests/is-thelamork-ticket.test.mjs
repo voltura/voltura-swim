@@ -1,0 +1,33 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
+import { nordicReviewedArticles, applyNordicReviewedArticle } from "../scripts/nordic-reviewed-articles.mjs";
+import { fetchNordicSource } from "../scripts/nordic-source-resilience.mjs";
+const id="is-thelamork";
+const url="https://jonasarlaug.is/yfirlit?code=ESUND";
+const seed=JSON.parse(await readFile(new URL("../public/pilots/is/catalog.v1.json",import.meta.url),"utf8")).facilities.find(f=>f.id===id);
+const now="2026-12-31T10:00:00.000Z";
+const pageFor=(facility=seed)=>nordicReviewedArticles("is",facility,now,true).find(page=>page.url===url);
+const header="<title>Yfirlit - Hörgársveit</title><h1>Íþróttamiðstöðin á Þelamörk</h1>";
+test("Þelamörk single ticket is scoped to the exact named pool and its operator checkout listing",()=>{
+  const page=pageFor();
+  assert.ok(page.keys.includes("admission"));
+  const wrong=structuredClone(seed);
+  wrong.sections[0].name="Other venue";
+  assert.equal(pageFor(wrong),undefined);
+  const section=structuredClone(seed.sections[0]);
+  assert.throws(()=>applyNordicReviewedArticle(page,section,header+"<p>Stakt gjald 1.300 kr.</p>",now),/changed/);
+  assert.deepEqual(section,seed.sections[0]);
+});
+test("Current Þelamörk operator booking page verifies the single swim ticket",{skip:process.env.IS_THELAMORK_LIVE!=="1"},async()=>{
+  const page=pageFor(),html=await fetchNordicSource(url);
+  const section=structuredClone(seed.sections[0]);
+  applyNordicReviewedArticle(page,section,html,now);
+  assert.deepEqual(section.admission[0].prices,["Stakur sundmiði 1.300 ISK"]);
+  assert.ok(!section.visit.notes.some(n=>n.includes("Samkvæmt gjaldskrá 2026")));
+  const changed=html.replace(">1.300<",">1.400<");
+  assert.ok(changed!==html,"Expected price span changed");
+  const before=structuredClone(section);
+  assert.throws(()=>applyNordicReviewedArticle(page,section,changed,now),/changed/);
+  assert.deepEqual(section,before);
+});

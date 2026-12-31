@@ -544,9 +544,9 @@ export function parseKouvolaPool(hallHtml, exceptionsHtml, source, id) {
 // aukioloajat 10.10.2026 – 30.4.2027"); exceptions are the Rantasauna column
 // of the shared table. Sat–Sun 18.00–20.30 is the winter-swimmers' session
 // (Likolammen talviuimarit heat the sauna; non-members €6) — public, so it
-// is included. Kind "sauna": there is no catalogue section id for the
-// rantasauna, so the wiring step must decide how to publish it; do NOT merge
-// these hours into the pool section.
+// is included. Kind "sauna": the collector publishes this through the
+// separate rantasauna section with independent identity/ownership guards;
+// do NOT merge these hours into the pool section.
 export function parseValkealaRantasauna(hallHtml, exceptionsHtml, source) {
   assertEdition(source);
   const lines = mainLines(hallHtml);

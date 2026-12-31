@@ -1,6 +1,27 @@
 // Verified, section-specific statements from public operators and swimming schools.
 // A validTo limit keeps a term-specific offering from becoming a standing amenity.
 export const swimOrganiserReviews = [
+  {
+    market: "fi", facilityId: "fi-hameenlinnan-uimahalli", sectionId: "fi-hameenlinnan-uimahalli", key: "babysim",
+    destination: ["Hämeenlinnan uimahalli", "Hämeenlinna", "109", "Hämeenlinnan uimahalli", "Uimarinkatu 14, 13100 HÄMEENLINNA", "indoor", false],
+    website: "https://www.hameenlinna.fi/vapaa-aika-ja-matkailu/liikunta/hameenlinnan-liikuntahallit-oy/liikuntapaikat/uimahallit/hameenlinnan-uimahalli/",
+    url: "https://www.hameenlinnanuimaseura.fi/kurssit/vauvat-ja-perheet/",
+    checkedAt: "2026-12-31T09:56:00.000Z", validTo: "2027-05-15",
+    proof: "Kevään 2027 kurssien aikataulut 16krt kurssit lauantaisin Hämeenlinnan uimahallilla: 9.1.-15.5.",
+    digest: "09ca2e58098c62fec745ebae02d65afbb6b5a958d8de5c9d31b73f26f66fda33",
+    guidance: "Hämeenlinnan Uimaseuran vauva- ja perheuintikurssit 9.1.–15.5.2027; ilmoittautuminen seuran kautta, ei avoin yleisövuoro.",
+  },
+  {
+    market: "fi", facilityId: "fi-tervakosken-uimahalli", sectionId: "fi-tervakosken-uimahalli", key: "babysim",
+    destination: ["Tervakosken uimahalli", "Janakkala", "165", "Tervakosken uimahalli", "Tervajoentie 4, 12400 TERVAKOSKI", "indoor", false],
+    website: "https://www.janakkala.fi/vapaa-aika-ja-matkailu/liikunta/tervakosken-uimahalli/",
+    url: "https://uimaopettajakatariina.fi/vauva-ja-perheuinnit/",
+    checkedAt: "2026-12-31T09:56:00.000Z", validTo: "2027-02-28",
+    proof: "Sunnuntaisin: 10.1.2027 – 28.2.2027 8 kertaa, TERVAKOSKEN UIMAHALLISSA Maaliskuun alusta Sunnuntain ryhmät jatkavat Voutilakeskuksessa. 15.00-15.30 Vauvauinti",
+    digest: "7bde3c7950be14085b7ad8b95118a72dd85bbb631bfd521b11f55a97ae4d3792",
+    guidance: "Uimaopettaja Katariinan vauva- ja perheuintikurssit ovat Tervakoskella tammi–helmikuussa 2027. Ilmoittaudu järjestäjän kautta; tarkista vapaat paikat. Sunnuntain ryhmät siirtyvät suunnitelman mukaan Voutilakeskukseen maaliskuussa.",
+  },
+
   {"market":"no","facilityId":"no-manglerud-bad","sectionId":"no-manglerud-bad","key":"classes","destination":["Manglerud bad","Oslo kommune","0301","Manglerud bad","Plogveien 22","indoor",false],"website":"https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/manglerud-bad/","url":"https://haabrannsk.no/grupper","checkedAt":"2026-12-31T05:51:00.000Z","validTo":"2027-01-31","proof":"Manglerud bad: Søndag 9:00 - 10:00 og 10:00 - 11:00 Rekruttgruppene Team-Piraya","guidance":"Håbrann svømmeklubb har organiserte trenings- og rekruttgrupper. Rekruttgruppen er for barn som har fullført nivåene til Pirayaswim. Kontakt klubben om deltakelse.","digest":"edd943f797aa88d2d1f371b3b61a186b564a983194f32b58b667b24aa7097022"},
   {"market":"no","facilityId":"no-okern-bad","sectionId":"no-okern-bad","key":"classes","destination":["Økern bad","Oslo kommune","0301","Økern bad","Økern Torgvei 2","indoor",false],"website":"https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/okern-bad/","url":"https://sportsklubbenrye.no/triatlon","checkedAt":"2026-12-31T05:51:00.000Z","validTo":"2027-01-31","proof":"Våre faste svømmetreninger foregår på Økern bad.","guidance":"Rye triatlon tilbyr svømmetreninger med og uten trener. Medlemskap og påmelding i Spond er nødvendig; sjekk oppdaterte tider hos klubben.","digest":"4e8f4494403c981b14ea067c13fb5b849cb239c5f49638aec75f7a575cbe5e4e"},
   {

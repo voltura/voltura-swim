@@ -2048,7 +2048,12 @@
   "frenningebadet": [
     {
       "url": "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo/friluftsbad/priser-och-avgifter-pa-friluftsbaden.html",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "heading": "Entréavgifter till friluftsbaden i Sjöbo kommun",
+      "rows": "tr",
+      "prices": true,
+      "priceRows": "^Dagskort, (?:barn|vuxen),",
+      "requiredPriceRows": 2
     }
   ],
   "furuboda-simhall": [
@@ -3251,7 +3256,40 @@
   "hotel-strana-ocean-spa": [
     {
       "url": "https://www.hotelstrana.com/dagspa",
-      "title": "Boka dagspa och se paket"
+      "title": "Dagspa på nyårsafton",
+      "selector": "html:has(head link[rel=canonical][href='https://www.hotelstrana.com/dagspa']) #s27-dagspa .n-h:has(>h2:contains('Tider och priser')) div[data-t='jul']",
+      "heading": "Till och med 3 januari",
+      "prices": true,
+      "rows": "li",
+      "priceRows": "^Nyårsafton 9–16, [0-9]+ kr$",
+      "validFrom": "2026-12-31",
+      "validTo": "2026-12-31",
+      "requiredPriceRows": 1
+    },
+    {
+      "url": "https://www.hotelstrana.com/dagspa",
+      "title": "Dagspa till och med 10 januari 2027 (per person)",
+      "selector": "html:has(head link[rel=canonical][href='https://www.hotelstrana.com/dagspa']) #s27-dagspa .n-h:has(>h2:contains('Tider och priser'))",
+      "heading": "Tider och priser",
+      "prices": true,
+      "rows": "p.dt1",
+      "priceRows": "^Till och med 10 januari kostar alla dagar [0-9]+ kr[.]$",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-10",
+      "requiredPriceRows": 1
+    },
+    {
+      "url": "https://www.hotelstrana.com/dagspa",
+      "title": "Tre timmar dagspa från 11 januari 2027 (per person)",
+      "selector": "html:has(head link[rel=canonical][href='https://www.hotelstrana.com/dagspa']) #s27-dagspa .n-h:has(>h2:contains('Tider och priser'))",
+      "rows": "table.dt:has(th:contains('Tre timmar'):contains('från 11 januari')) tbody tr,p",
+      "prices": true,
+      "priceRows": "^(?:Måndag–torsdag|Fredag|Lördag|Söndag) – [0-9]+–[0-9]+ – [0-9]+ kr$",
+      "terms": "^Priset gäller per person[.] Andra tider och priser kan gälla på lov, helger och i sommar[.] Bokningen visar vad som gäller[.]$",
+      "requireTerms": true,
+      "validFrom": "2027-01-11",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 4
     }
   ],
   "hotel-tylosand-spa": [
@@ -5661,7 +5699,12 @@
   "ostra-farsbadet": [
     {
       "url": "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo/friluftsbad/priser-och-avgifter-pa-friluftsbaden.html",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "heading": "Entréavgifter till friluftsbaden i Sjöbo kommun",
+      "rows": "tr",
+      "prices": true,
+      "priceRows": "^Dagskort, (?:barn|vuxen),",
+      "requiredPriceRows": 2
     }
   ],
   "ostra-simhall-jokkmokk": [

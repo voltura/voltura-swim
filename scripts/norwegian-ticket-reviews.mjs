@@ -629,7 +629,8 @@ export const norwegianTicketReviews = [
     checkedAt: "2026-12-30T04:22:05.394Z",
     proofs: ["Billettpriser Voksne Enkeltbillett: 145 kr.","Enkeltbillett barn 0-2 år: Gratis Enkeltbillett barn 3-16 år: 95 kr. Enkeltbillett honnør: 95 kr.","Studenter (fra 17 år med gyldig studiebevis) Enkeltbillett: 110 kr."],
     destination: ["Husebybadet","Trondheim kommune","5001","Husebybadet","Blisterhaugvegen 13, 7078 Saupstad","indoor",false],
-    digest: "b3205981c749fb683984da00cd33ec7028890eca9ca0b02c5b30d3cc1e687940",
+    // Rechecked 31 December: the new men's changing-room closure does not change the ticket offer.
+    digest: "a092101a519eb7b2fe8f732a79147f1d7fc654c3eda353352085c6c90e48029f",
     offer: {
       title: "Priser",
       scope: "Enkeltbillett",
