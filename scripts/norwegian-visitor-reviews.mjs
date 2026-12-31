@@ -1,6 +1,21 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
   {
+    sectionId: "no-austevollbadet",
+    website: "https://www.austevollbadet.no/",
+    destination: ["Austevollbadet","Austevollbadet","4625","Austevollbadet","Prestanesvegen 51, 5392 Storebø","indoor",false],
+    digest: "2b5f38a0a0d0e8cc8b4a89d69d2eef66fa53041752c70d85c8448b211e9f139d",
+    url: "https://www.austevollbadet.no/kurs-aktivitetar",
+    checkedAt: "2026-12-31T01:03:00.000Z",
+    amenities: {
+      sauna: "I ein aufguss legger ein av våre saunamestarar iskular tilsette eteriske oljer på badstuovnen og heller vatn over.",
+      classes: "Vassgym pensjonistar Tysdag 11:45-12:30 Vassgym Tysdag 18:30-19:15",
+      babysim: "Baby 1 (3-8 mnd.) Babyar som ikkje har delteke på babysymjing før",
+    },
+    visitLinkTitle: "Babysymjing, vassgym og Aufguss – påmelding og aktivitetar",
+    visitProof: "Påmelding KURS - Austevollbadet, klikk her",
+  },
+  {
     sectionId: "no-agotnes",
     visitProof: "Alle badegjester må benytte badehette.",
     note: "Alle som bader, må bruke badehette.",

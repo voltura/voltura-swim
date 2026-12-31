@@ -517,6 +517,17 @@ export const danishVisitorReviews = [
   {
     sectionId: "dk-frederiksvaerk-svoemmehal",
     website: "https://halsnaes.dk/fritid/idraetshaller/svoemmehal",
+    destination: ["Frederiksværk Svømmehal","","260","Frederiksværk Svømmehal","Sportsvej 5C, 3300 Frederiksværk","indoor",false],
+    digest: "f3a0d45ed7e2763c2b3481b0ab4d6469d2cd119d6217c701628e34b27e113639",
+    url: "https://svoemmehal.halsnaes.dk/om-svoemmehallen",
+    checkedAt: "2026-12-31T01:03:00.000Z",
+    amenities: { accessible: "Varmtvandsbassin med handicaplift (35,grader varmt)." },
+    visitLinkTitle: "Bassiner og handicaplift i varmtvandsbassinet",
+    visitProof: "Varmtvandsbassin med handicaplift (35,grader varmt).",
+  },
+  {
+    sectionId: "dk-frederiksvaerk-svoemmehal",
+    website: "https://halsnaes.dk/fritid/idraetshaller/svoemmehal",
     visitProof: "Der skal være minimum 3 voksne over 18 år med til at holde øje med børnene. en ved hvert bassin, hvis børnene er under 10 år.",
     note: "Til en børnefødselsdag skal mindst tre voksne over 18 år holde øje med børnene. Er børnene under 10 år, skal der være en voksen ved hvert bassin.",
     destination: ["Frederiksværk Svømmehal","","260","Frederiksværk Svømmehal","Sportsvej 5C, 3300 Frederiksværk","indoor",false],

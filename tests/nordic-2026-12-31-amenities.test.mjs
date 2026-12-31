@@ -1,0 +1,52 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { nordicReviewedArticles, applyNordicReviewedArticle } from "../scripts/nordic-reviewed-articles.mjs";
+import { applyNordicVisitorReview } from "../scripts/nordic-reviewed-visitor-facts.mjs";
+const time="2026-12-31T01:05:00Z";
+const seed=market=>JSON.parse(readFileSync(new URL("../public/pilots/"+market+"/catalog.v1.json",import.meta.url),"utf8"));
+const current=(m,id)=>seed(m).facilities.find(f=>f.id===id);
+const fixture=name=>readFileSync(new URL("./fixtures/"+name+".html",import.meta.url),"utf8");
+
+test("Austevollbadet official course programme proves baby swimming, aquafitness and sauna without altering access",()=>{
+  const f=current("no","no-austevollbadet"), before=structuredClone(f.sections[0]), s=f.sections[0];
+  const url="https://www.austevollbadet.no/kurs-aktivitetar";
+  const page=nordicReviewedArticles("no",f,time,true).find(p=>p.url===url);
+  assert.ok(page);
+  assert.equal(applyNordicVisitorReview("no",f,s,{facility:structuredClone(f),section:before},time),true);
+  for(const key of ["babysim","classes","sauna"]){assert.equal(s.amenities[key].available,true);assert.equal(s.amenities[key].source.url,url);}
+  assert.deepEqual(s.hours,before.hours);
+  assert.deepEqual(s.pools,before.pools);
+  assert.equal(s.reservationOnly,before.reservationOnly);
+  assert.ok(s.visit.links.some(l=>l.url===url));
+  const html=fixture("austevoll-courses-2026-12-31");
+  applyNordicReviewedArticle(page,s,html,time);
+  assert.equal(s.amenities.babysim.source.checkedAt,time);
+  const retained=structuredClone(s);
+  assert.throws(()=>applyNordicReviewedArticle(page,s,html.replace("Baby 1 (3-8 mnd.)","Baby 1 avlyst"),time));
+  assert.deepEqual(s,retained);
+});
+test("Frederiksværk official basin inventory preserves independent lane evidence and scopes the lift to warm water",()=>{
+  const f=current("dk","dk-frederiksvaerk-svoemmehal"),s=f.sections[0];
+  s.visit.notes=["Til en børnefødselsdag skal mindst tre voksne over 18 år holde øje med børnene. Er børnene under 10 år, skal der være en voksen ved hvert bassin."];
+  s.sources.visit={url:"https://svoemmehal.halsnaes.dk/aabningstider-og-priser",checkedAt:"2026-12-30T22:46:35.426Z"};
+  const before=structuredClone(s);
+  const url="https://svoemmehal.halsnaes.dk/om-svoemmehallen";
+  const page=nordicReviewedArticles("dk",f,time,true).find(p=>p.url===url);
+  assert.ok(page);
+  applyNordicVisitorReview("dk",f,s,{facility:structuredClone(f),section:before},time);
+  assert.deepEqual(s.pools.map(p=>p.name),["25 m bassin","Undervisningsbassin","Varmtvandsbassin","Babybassin"]);
+  assert.deepEqual(s.pools[0].lanesSource,before.pools[0].lanesSource);
+  assert.deepEqual(s.pools[0].temperature,[26.5,26.5]);
+  assert.deepEqual(s.pools[2].temperature,[35,35]);assert.deepEqual(s.pools[3].temperature,[35,35]);
+  assert.deepEqual(s.sources.poolMeasurements,before.sources.poolMeasurements);
+  assert.equal(s.amenities.accessible.available,true);
+  assert.ok(s.visit.links.some(l=>l.title.includes("handicaplift i varmtvandsbassinet")&&l.url===url));
+  assert.deepEqual(s.visit.notes,before.visit.notes);assert.deepEqual(s.hours,before.hours);
+  const html=fixture("frederiksvaerk-facilities-2026-12-31");
+  applyNordicReviewedArticle(page,s,html,time);
+  assert.equal(s.amenities.accessible.source.checkedAt,time);
+  const retained=structuredClone(s);
+  assert.throws(()=>applyNordicReviewedArticle(page,s,html.replace("handicaplift","trappe"),time));
+  assert.deepEqual(s,retained);
+});

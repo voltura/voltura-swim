@@ -1,6 +1,21 @@
 // Individual basin details as shown on the operator page at the listed review date.
 export const danishPoolReviews = [
   {
+    sectionId: "dk-frederiksvaerk-svoemmehal",
+    website: "https://halsnaes.dk/fritid/idraetshaller/svoemmehal",
+    destination: ["Frederiksværk Svømmehal","","260","Frederiksværk Svømmehal","Sportsvej 5C, 3300 Frederiksværk","indoor",false],
+    digest: "f3a0d45ed7e2763c2b3481b0ab4d6469d2cd119d6217c701628e34b27e113639",
+    url: "https://svoemmehal.halsnaes.dk/om-svoemmehallen",
+    checkedAt: "2026-12-31T01:03:00.000Z",
+    inventory: ["25 m bassin"],
+    pools: [
+      { name: "25 m bassin", kind: "lap", length: 25, temperature: [26.5,26.5], proof: "25 meter øvebassin der er 26,5 grader varmt med 6 baner" },
+      { name: "Undervisningsbassin", kind: "teaching", add: true, proof: "et mindre undervisningsbassin" },
+      { name: "Varmtvandsbassin", kind: "leisure", add: true, temperature: [35,35], proof: "Varmtvandsbassin med handicaplift (35,grader varmt)." },
+      { name: "Babybassin", kind: "leisure", add: true, temperature: [35,35], proof: "Babybassin der er 35 grader med en dybde på 0,3 meter." },
+    ],
+  },
+  {
     sectionId: "dk-aars-svoemmehal",
     website: "https://www.svommecenter.vesthimmerland.dk/aabningstider-og-priser",
     url: "https://www.svommecenter.vesthimmerland.dk/",
