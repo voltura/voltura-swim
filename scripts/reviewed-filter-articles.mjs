@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from "node:util";
 import { markets } from "../src/markets.ts";
 import { sourceDiagnostic } from "./source-response.mjs";
 import { reviewSlot, weeklyReviewSlots } from "./nordic-review-slots.mjs";
@@ -77,7 +78,13 @@ export function reviewedFilterArticles(reviews, article, adapter) {
           const target = seed.get(section.id);
           if (!target || !matches(r, target.f, target.s)) continue;
         }
-        if (current?.available != null && !owned(current, r)) continue;
+        // An explicitly re-reviewed source edition may replace its one exact
+        // archived observation. All independently sourced or changed evidence
+        // stays protected. The new timestamp is the authored real observation,
+        // never the current collector time without a verified download.
+        const ownsPredecessor = r.reviewedPredecessor !== undefined &&
+          isDeepStrictEqual(current, r.reviewedPredecessor);
+        if (current?.available != null && !owned(current, r) && !ownsPredecessor) continue;
         const prior = previous?.get(section.id)?.amenities?.[key];
         const available = r.available ?? true;
         if (typeof prior?.available === "boolean" && prior.available !== available) continue;

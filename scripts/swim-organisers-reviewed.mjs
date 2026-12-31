@@ -1390,6 +1390,9 @@ export const swimOrganiserReviews = [
     website: "https://www.euranurheilutalo.fi/uimahalli/aukiolo",
     url: "https://www.kuntokarki.fi/uimapaikat/eura/",
     checkedAt: "2026-12-31T19:54:44.303Z", validTo: "2027-06-14",
+    reviewedPredecessor: { available: true, source: {
+      url: "https://www.kuntokarki.fi/uimapaikat/eura/", checkedAt: "2026-12-30T05:40:32.078Z",
+    }, validTo: "2027-06-14" },
     proof: "vauvauinti 3kk – 14kk",
     digest: "55c085014312f06b388bbf28abd4258188622ef48d9004133fd0b6bd069095b5",
   },
@@ -2292,8 +2295,10 @@ export const swimOrganiserReviews = [
     website: "https://www.tritonlillestrom.no/folkebad",
     url: "https://www.skjetten-svomming.no/svommekurs/",
     checkedAt: "2026-12-30T06:52:20.116Z", validTo: "2027-02-17",
-    proof: "Hvert kurs går over sju kvelder og foregår i Skjetten svømmehall på onsdager",
-    digest: "b9f9284c7d53e5c00f7cb267f87e89f63475c8bab93edc40479d4658d370a839",
+    // Same previously verified course, with its unrelated variable form
+    // label normalized on two direct checks at 21:21 UTC on December 31.
+    proof: "Hvert kurs går over sju kvelder og foregår i Skjetten svømmehall på onsdager, med oppstart onsdag 06. januar 2027.",
+    digest: "9813b26f1cbe40b4672b550b60ff3477b3970478bccf566b884733f98db80367",
   },
   {
     market: "no", facilityId: "no-slatthaughallen", sectionId: "no-slatthaughallen", key: "babysim",

@@ -80,3 +80,31 @@ test("Nässjö rejects silently dropped future dates outside the reviewed Christ
     /dropped a previously published future swim date/u);
   assert.doesNotThrow(() => parseRegistered(venue, html([]), undefined, "2027-02-21", newStamp, undefined, previous));
 });
+
+test("Nässjö retains only the exactly verified elapsed same-day swim and unknown entry", () => {
+  const today = "2026-12-31";
+  const priorStamp = today + "T13:00:00Z";
+  const currentStamp = today + "T13:31:00Z"; // 14:31 Stockholm
+  const [previous] = parseRegistered(venue, html(), undefined, today, priorStamp).sections;
+  const dayRows = previous.exceptions.filter(x => x.from === today && x.to === today);
+  const upcoming = days.filter(([day]) => days.findIndex(([key]) => key === day) > days.findIndex(([key]) => key === "31/12"));
+  const body = html(upcoming);
+  const parseAt = (stamp, incumbent = previous, current = body) =>
+    parseRegistered(venue, current, undefined, today, stamp, undefined, incumbent).sections[0];
+  const next = parseAt(currentStamp);
+  assert.deepEqual(next.exceptions.filter(x => x.from === today), dayRows);
+  assert.deepEqual(next.exceptions, previous.exceptions.filter(x => x.from >= "2026-12-28"));
+  assert.deepEqual(next.exceptions.filter(x => x.from > today), previous.exceptions.filter(x => x.from > today));
+  assert.equal(hoursFor(next, next.hours[1], today), null);
+  assert.equal(next.sources.hours.checkedAt, currentStamp);
+  assert.throws(() => parseAt(today + "T13:29:00Z"), /Incomplete Nässjö 2026–27 holiday edition/u);
+  assert.throws(() => parseAt(currentStamp, previous, html(upcoming.filter(([day]) => day !== "1/1"))),
+    /Incomplete Nässjö 2026–27 holiday edition/u);
+  const wrongOwner = { ...previous, sources: { ...previous.sources, hours: { ...previous.sources.hours, url: "https://example.com/" } } };
+  assert.throws(() => parseAt(currentStamp, wrongOwner), /Incomplete Nässjö 2026–27 holiday edition/u);
+  const noEntry = { ...previous, exceptions: previous.exceptions.filter(x => x.from !== today || x.kind !== "entry") };
+  assert.throws(() => parseAt(currentStamp, noEntry), /Incomplete Nässjö 2026–27 holiday edition/u);
+  const duplicate = { ...previous, exceptions: [...previous.exceptions, ...dayRows] };
+  assert.throws(() => parseAt(currentStamp, duplicate), /Incomplete Nässjö 2026–27 holiday edition/u);
+  assert.throws(() => parseAt(today + "T17:00:00Z"), /Incomplete Nässjö 2026–27 holiday edition/u);
+});

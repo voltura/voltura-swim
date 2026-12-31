@@ -9499,6 +9499,40 @@ function parseNassjoHours($, _venue, source, today, _supportingPage, previous) {
     if (intervals.length) exceptions.push({ from: date, to: date, label: hours[1].label, kind: "entry", unconfirmed: true });
     else addOverride(exceptions, hours[1], date, []);
   }
+  // The operator removes elapsed holiday dates, including today's row once
+  // swimming has finished. Preserve only exact incumbent swim/entry pairs
+  // in the displayed week. Never accept a missing active or future row.
+  const instant = new Date(source.checkedAt);
+  const local = localClock(instant);
+  const priorSource = previous?.sources.hours;
+  const displayedStart = addDays(today, -weekday(today));
+  const owned = priorSource?.url === source.url && fresh(priorSource, instant) &&
+    Date.parse(priorSource.checkedAt) <= instant.getTime();
+  if (source.url === "https://nassjo.se/kultur-och-fritid/fritid/simhall/simhallens-oppettider.html" &&
+    previous?.id === "nassjo-simhall" && !previous.closure && !previous.reservationOnly &&
+    today >= "2026-12-23" && today <= "2027-01-09" && local.date === today && owned &&
+    hours.every(group => previous.hours.filter(old => old.label === group.label && old.kind === group.kind &&
+      old.source?.url === priorSource.url && old.source.checkedAt === priorSource.checkedAt).length === 1)) {
+    const elapsed = [];
+    for (let date = displayedStart; date <= today; date = addDays(date, 1)) {
+      if (date < "2026-12-23" || holidayDates.has(date)) continue;
+      const dated = previous.exceptions.filter(rule => rule.from === date && rule.to === date);
+      const priorSwim = dated.find(rule => rule.label === hours[0].label && rule.kind === "swim");
+      const priorEntry = dated.find(rule => rule.label === hours[1].label && rule.kind === "entry");
+      if (dated.length !== 2 || !Array.isArray(priorSwim?.intervals) || priorSwim.unconfirmed || !priorEntry) continue;
+      const positive = priorSwim.intervals.length > 0;
+      const entryMatches = positive ? priorEntry.unconfirmed === true && priorEntry.intervals === undefined
+        : !priorEntry.unconfirmed && Array.isArray(priorEntry.intervals) && priorEntry.intervals.length === 0;
+      if (!entryMatches || !priorSwim.intervals.every(interval => Number.isInteger(interval.start) &&
+        Number.isInteger(interval.end) && interval.start >= 0 && interval.start < interval.end &&
+        interval.end <= 1440 && Object.keys(interval).length === 2)) continue;
+      if (date === today && (!positive || localClock(new Date(priorSource.checkedAt)).date !== today ||
+        !priorSwim.intervals.every(interval => interval.end <= local.minute))) continue;
+      elapsed.push(priorSwim, priorEntry);
+      holidayDates.add(date);
+    }
+    exceptions.unshift(...elapsed);
+  }
   // The municipality removes elapsed days. Require all remaining holiday rows.
   if (today >= "2026-12-20" && today <= "2027-01-09" &&
     !Array.from({ length: 18 }, (_, i) => addDays("2026-12-23", i)).every(date => date < today || holidayDates.has(date))) {

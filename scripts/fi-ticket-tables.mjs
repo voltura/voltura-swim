@@ -2261,9 +2261,11 @@ export const finnishTicketTables = [
     address: "Urheilutie 11, 23800 LAITILA",
     environment: "indoor",
     url: "https://www.laitila.fi/kulttuuri-ja-vapaa-aika/liikunta/sisaliikuntatilat/uimahalli/",
-    checkedAt: "2026-12-30T09:23:32.480Z",
-    digest: "0a8230866786ca06ea16b7dd6bd8e21c46ca030b500d576226417000dfa60a72",
-    evidence: ["Normaali hinta Kertakäynti 6 €", "Alennettu hinta Kertakäynti 3 €", "5-vuotiaat ja nuoremmat pääsevät Laitilan uimahalliin ilmaiseksi huoltajan mukana"],
+    // Current operator article rechecked twice; public prices and conditions
+    // are unchanged. The updated New Year timetable does not change this price scope.
+    checkedAt: "2026-12-31T21:23:12.482Z",
+    digest: "e0eb3b5cd91e79e17c9e30f21c2f9f2e5877684a94a108d1fc3fd7866b086890",
+    evidence: ["Normaali hinta Kertakäynti 6 €", "Alennettu hinta Kertakäynti 3 €", "5-vuotiaat ja nuoremmat pääsevät Laitilan uimahalliin ilmaiseksi huoltajan mukana", "Pyydettäessä on esitettävä alennettuun hintaan oikeuttava todistus.", "Ranneke täytyy ostaa vain ensimmäisellä kerralla."],
     offers: [{ title: "Uinnin kertaliput", prices: ["Aikuiset 6 €", "Alennettu (eläkeläiset, 6–17-vuotiaat, työttömät, varusmiehet, opiskelijat ja vammaiset) 3 €"], terms: ["5-vuotiaat ja nuoremmat maksutta huoltajan mukana.", "Sarjaliput ladataan 10 € rannekkeeseen (ostetaan vain ensimmäisellä kerralla)."] }],
     updated: [{ title: "Uinnin kertaliput", prices: ["Aikuiset 6 €", "Alennettu (eläkeläiset, 6–17-vuotiaat, työttömät, varusmiehet, opiskelijat ja vammaiset) 3 €"], terms: ["5-vuotiaat ja nuoremmat maksutta huoltajan mukana.", "Sarjaliput ladataan 10 € rannekkeeseen (ostetaan vain ensimmäisellä kerralla).", "Alennukseen oikeuttava todistus on esitettävä pyydettäessä."] }],
   },
@@ -3185,10 +3187,14 @@ export const finnishTicketTables = [
     address: "Tunturitie 2, 86800 Pyhäsalmi",
     environment: "indoor",
     url: "https://www.pyhajarvi.fi/fi/hinnasto",
-    checkedAt: "2026-12-30T09:23:35.313Z",
-    digest: "304d76f304c480c2a353e10411057e336fa9b3f9b077c91229f24388f1b7b354",
-    evidence: ["Aikuiset Kertalippu 5,50 Sarjalippu 10 kertaa 50,00", "Perhelippu (2+2 tai 1+3) 12,00"],
+    // Two current direct reviews of the named swimming price table agree;
+    // no announced future effective date. Do not mix in the gym, rental
+    // prices or the separately labelled, unspecified card fee.
+    checkedAt: "2026-12-31T21:23:12.642Z",
+    digest: "075e277d661a98eb48e6c39cc32c53c51ad692ac5a4279e238256e26d9616527",
+    evidence: ["Aikuiset Kertalippu 6,00 Sarjalippu 10 kertaa 55,00 Sarjalippu 50 kertaa 220,00", "Lapset, opiskelijat, työttömät, eläkeläiset Lapset alle 6-v maksutta Kertalippu 3,00 Sarjalippu 10 kertaa 23,00 Sarjalippu 50 kertaa 100,00", "Perhelippu (2+2 tai 1+3) 12,00", "Liikuntapalvelut kausimaksu 50,00", "Sarjaliput voimassa kaksi (2) vuotta käyttöönoton jälkeen.", "Hintoihin sisältyvät vuosittaiset uimahallin huoltotyöt. Emme hyvitä niistä johtuvia käyttökatkoja."],
     offers: [{ title: "Hinnasto uimahalli", prices: ["Aikuiset kertalippu 5,50 €, sarjalippu 10 kertaa 50,00 €, 50 kertaa 200,00 €", "Lapset, opiskelijat, työttömät, eläkeläiset kertalippu 2,50 €, sarjalippu 10 kertaa 20,00 €, 50 kertaa 90,00 €", "Lapset alle 6 v maksutta", "Perhelippu (2+2 tai 1+3) 12,00 €", "Liikuntapalvelut kausimaksu 45,00 €"], terms: ["Sarjaliput voimassa kaksi (2) vuotta käyttöönoton jälkeen.", "Hintoihin sisältyvät vuosittaiset huoltotyöt; käyttökatkoja ei hyvitetä."] }],
+    updated: [{ title: "Hinnasto uimahalli", prices: ["Aikuiset kertalippu 6,00 €, sarjalippu 10 kertaa 55,00 €, 50 kertaa 220,00 €", "Lapset, opiskelijat, työttömät, eläkeläiset kertalippu 3,00 €, sarjalippu 10 kertaa 23,00 €, 50 kertaa 100,00 €", "Lapset alle 6 v maksutta", "Perhelippu (2+2 tai 1+3) 12,00 €", "Liikuntapalvelut kausimaksu 50,00 €"], terms: ["Sarjaliput voimassa kaksi (2) vuotta käyttöönoton jälkeen.", "Hintoihin sisältyvät vuosittaiset huoltotyöt; käyttökatkoja ei hyvitetä."] }],
   },
   {
     section: "fi-pyynikin-uimahalli",

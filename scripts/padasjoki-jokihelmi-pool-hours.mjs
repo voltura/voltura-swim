@@ -26,10 +26,13 @@ const cssRevision="7814bbf366ee8793a111355d28861025123450d0d0d30d1c705ec8112e0bd
 // Both complete projections have been independently reviewed previously,
 // with identical public dates, hours, prices and panel dependencies. On
 // Dec 31 at 20:24 UTC the official page reverted to the earlier exact
-// projection. Accept these two known editions, never an arbitrary change.
+// projection. A third complete edition was verified twice at 21:21 UTC
+// with identical visible public dates, hours, prices, identity, CSS and
+// exact accordion binary. Accept these known editions only.
 const reviewedProjections=new Set([
   "76faeda545b8e330fff393499e1238651de3f5a38ff88a937d7a44a61b187822",
   "b9700ad53aec867ae7b8e9a6c45480e221bc9624f7909a2520f27a327268a438",
+  "4afab17483ae02bcf3b46655ea776fd05ace1c0b4c35c363c995e747d7e36f9e",
 ]);
 export const isReviewedJokihelmiProjection=digest=>reviewedProjections.has(digest);
 const closedUi = tag=>tag.is("script,style,noscript,template,iframe,[hidden],[inert],[aria-hidden=true i],.hidden,.d-none")||

@@ -98,7 +98,37 @@ function lykArticle(html, url) {
     $.html(rich) + "</main>", url);
 }
 
+
+const skjettenCourse = "https://www.skjetten-svomming.no/svommekurs/";
+
+// This course page's registration form contains one optional field whose
+// label is assembled from three unrelated ordinary form labels on each
+// response. Normalize only that exact non-programme field; retain all
+// actual course wording, dates, fees, descriptors and registration options.
+function skjettenCourseArticle(html,url) {
+  const $=load(html);
+  const form=$("form#wpforms-form-660");
+  const field=form.find("#wpforms-660-field_5-container");
+  const label=field.children("label"),input=field.children("input");
+  const text=node=>node.text().replace(/\s+/gu," ").trim();
+  const ordinaryLabel="(?:Fornavn|Etternavn|Fødselsdato|Kjønn|E-post|Adresse|Postnummer|Sted|Mobilnummer|Kommentar|(?:Hvilket )?svømmekurs/nivå\\?)";
+  if(form.length!==1||form.attr("method")?.toLowerCase()!=="post"||!form.attr("action")||
+      new URL(form.attr("action"),url).href!==url||field.length!==1||field.children().length!==2||
+      label.length!==1||input.length!==1||input.attr("id")!=="wpforms-660-field_5"||
+      input.attr("name")!=="wpforms[fields][5]"||input.attr("type")!=="text"||input.attr("required")!==undefined||
+      !label.hasClass("wpforms-field-label")||label.children().length||text(field)!==text(label)||
+      !new RegExp("^"+ordinaryLabel+"(?: "+ordinaryLabel+"){2}$","iu").test(text(label))) {
+    throw Error("Skjetten course registration field changed; re-review");
+  }
+  field.remove();
+  const article=nordicPageFingerprint($.html(),url);
+  if(article.title!=="Svømmekurs - Skjetten svømming"||article.canonical!==url||
+      !article.text.startsWith("Kurs i vanntilvenning "))throw Error("Skjetten course identity changed");
+  return article;
+}
+
 export function swimOrganiserArticle(html, url) {
+  if (url === skjettenCourse) return skjettenCourseArticle(html,url);
   if (url === lykNotice) return lykArticle(html,url);
   if (/^https:\/\/(?:www\.)?tryggivann\.no\/(?:kursinfo\.aspx\?kursid=\d+|ventelisteinfo\.aspx\?ventelisteid=-\d+)$/u.test(url)) {
     return norwegianCourseArticle(html, url, url.includes("/ventelisteinfo.aspx?"));
