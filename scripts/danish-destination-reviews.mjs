@@ -1,6 +1,37 @@
 // Dated, section-specific observations. The recurring check requires the same
 // operator, venue and complete visible article before updating its date.
 export const danishDestinationAmenities = [
+  {
+    sectionId: "dk-farum-svoemmehal",
+    destination: ["Farum Svømmehal","Furesø Kommune","190","Farum Svømmehal","Farum Park 20, 3520 Farum","indoor",false],
+    website: "https://www.furesoe.dk/oplevelser/idraets-og-motionsanlaeg/svoemmehaller-i-furesoe-kommune",
+    url: "https://godadgang.dk/faktaark/farum-svoemmehal-bassiner-6294",
+    checkedAt: "2026-12-31T06:37:03.282Z",
+    digest: "4c1ecad4da5ab3974fd02a73db94df5e2013b9da0c9d7587027a0baeb2407161",
+    amenities: { divingTower: "udspringstårn med udspring ved 1, 3 og 5 meter" },
+  },
+  {
+    sectionId: "dk-hoersholm-svoemmehal",
+    destination: ["Hørsholm Svømmehal","Hørsholm Kommune","223","Hørsholm Svømmehal","Stadionalle 11, 2960 Rungsted Kyst","indoor",false],
+    website: "https://idraetsparken.horsholm.dk/svoemmehallen",
+    url: "https://godadgang.dk/faktaark/hoersholm-svoemmehal-10937/data",
+    checkedAt: "2026-12-31T06:36:53.468Z",
+    digest: "2dcafcb47513a6fe93fcaeb313f6410464909f0fcfca3326ab4aefd48fdf8aca",
+    amenities: { accessible: "to dedikerede handicaprum, hvor det er muligt at klæde om med assistance fra en hjælper af modsat køn" },
+    visitProof: "Man skal kunne sidde selv i sædet.",
+    visitLinkTitle: "Tilgængelighedsrapport – omklædning og bassinlift",
+  },
+  {
+    sectionId: "dk-viborg-svoemmehal",
+    destination: ["Viborg Svømmehal","","791","Viborg Svømmehal","Banegårdspladsen 1, 8800 Viborg","indoor",false],
+    website: "https://viborgsvoemmehal.viborg.dk/",
+    url: "https://viborgsvoemmehal.viborg.dk/faciliteter/omklaednings-og-badefaciliteter/",
+    checkedAt: "2026-12-31T06:36:52.492Z",
+    digest: "5581b2d024c5a6dabebdffaccb560cd90af885337450533080080e19de0fc63e",
+    amenities: { accessible: "handikapvenligt toilet tilknyttet." },
+    visitProof: "Det afskærmede omklædningsrum ligger i stueetagen",
+    visitLinkTitle: "Handicapomklædning",
+  },
   // Named bathing access policies and the resort’s bathing-area terrace.
   {
     sectionId: "dk-aire",

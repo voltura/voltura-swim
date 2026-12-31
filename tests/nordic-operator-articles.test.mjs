@@ -148,6 +148,28 @@ test("Danish destination guides require a reviewed site, explicit tower or platf
   }
 });
 
+test("Farum, Hørsholm and Viborg keep verified amenities and access links tied to their specific venues", () => {
+  for (const id of ["dk-farum-svoemmehal","dk-hoersholm-svoemmehal","dk-viborg-svoemmehal"]) {
+    const rule = danishDestinationAmenities.find(r => r.sectionId === id);
+    const facility = structuredClone(danishSeed.facilities.find(f => f.sections.some(s => s.id === id)));
+    const section = facility.sections.find(s => s.id === id);
+    const route = nordicReviewedArticles("dk", facility, at, true).find(p => p.rules.includes(rule));
+    assert.ok(route,id);
+    const key = Object.keys(rule.amenities)[0];
+    delete section.amenities[key];
+    const html = `<title>${section.name}</title><main><h1>${section.name}</h1><p>${rule.amenities[key]}</p><p>${rule.visitProof??""}</p></main>`;
+    const {digest}=nordicPageFingerprint(html,rule.url);
+    const page={...route,rules:[{...rule,digest}]};
+    const prior=structuredClone(section);
+    assert.throws(()=>applyNordicReviewedArticle(page,section,html.replace(rule.amenities[key],"Changed"),at));
+    assert.deepEqual(section,prior);
+    applyNordicReviewedArticle(page,section,html,at);
+    assert.equal(section.amenities[key].available,true,id);
+    assert.equal(section.amenities[key].source.url,rule.url);
+    if(rule.visitLinkTitle)assert.ok(section.visit.links.some(l=>l.url===rule.url && l.title===rule.visitLinkTitle));
+  }
+});
+
 test("Øbro Kurbad records the limits on both water temperatures without retiming unrelated advice", () => {
   const sectionId = "dk-oebro-hallen-kurbad";
   const facility = danishSeed.facilities.find(f => f.id === "dk-oebro-hallen");

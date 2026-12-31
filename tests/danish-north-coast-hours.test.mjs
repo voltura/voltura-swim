@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import { registerHooks } from "node:module";
 import { availability, hoursFor, plannedSwimWindows } from "../src/availability.ts";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
-import { buildReviewedSkagenWeek, fetchFrederikshavnChristmas, frederikshavnChristmasExceptions, frederikshavnChristmasPosterUrl,
+import { buildReviewedSkagenWeek, buildReviewedSkagenChristmas, skagenChristmasPosterUrl, fetchFrederikshavnChristmas, frederikshavnChristmasExceptions, frederikshavnChristmasPosterUrl,
   frederikshavnHoursUrl, parseFrederikshavnPublishedHours, helsingoerStatusUrl, parseFrederikshavnPool, parseHelsingoerStatus,
   parseSkagenPool, skagenHoursUrl, skagenPosterUrl } from "../scripts/danish-north-coast-hours.mjs";
 
@@ -119,6 +119,28 @@ test("Skagen uses the poster’s dated weekday rows and separate water-exit and 
     assert.equal(hoursFor(catalogueSection, swim, date), null);
     assert.deepEqual(plannedSwimWindows(catalogueSection, swim, validatedAt, { date, minute: 660 }), []);
   }
+});
+
+test("Skagen holiday poster covers exact dates and applies entry and water-exit cutoffs", () => {
+  const checkAt = "2026-12-31T06:36:00Z";
+  const source = {url:skagenHoursUrl, checkedAt:checkAt};
+  const result = {...buildReviewedSkagenChristmas(source),holidays:[]};
+  const [swim,entry] = result.hours;
+  for (const date of ["2026-12-20","2026-12-25","2026-12-26","2026-12-31","2027-01-01"]) {
+    assert.deepEqual(hoursFor(result,swim,date),[],date);
+    assert.deepEqual(hoursFor(result,entry,date),[],date);
+  }
+  for(const date of ["2026-12-22","2026-12-24","2026-12-30","2027-01-02","2027-01-03"]) {
+    assert.deepEqual(hoursFor(result,swim,date),[{start:600,end:765}],date);
+    assert.deepEqual(hoursFor(result,entry,date),[{start:600,end:735}],date);
+  }
+  assert.deepEqual(hoursFor(result,swim,"2026-12-21"),[{start:600,end:765},{start:1140,end:1245}]);
+  assert.deepEqual(hoursFor(result,entry,"2026-12-21"),[{start:600,end:735},{start:1140,end:1215}]);
+  assert.equal(hoursFor(result,swim,"2027-01-04"),null);
+  assert.equal(swim.source.url,skagenChristmasPosterUrl);
+  assert.throws(()=>buildReviewedSkagenChristmas({...source,checkedAt:"2027-01-04T06:00:00Z"}),/timetable/);
+  assert.throws(()=>parseSkagenPool(`<div class="fusion-imageframe"><img src="${skagenChristmasPosterUrl}"></div>`,source,
+    "dk-skagen-kultur-og-fritidscenter",{poster:Buffer.from("changed")}),/poster changed/);
 });
 
 test("Skagen refresh keeps confirmed data and original check time if current poster bytes change", async () => {

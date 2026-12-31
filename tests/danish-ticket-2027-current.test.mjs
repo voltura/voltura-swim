@@ -36,3 +36,24 @@ test("Gammelbro's 2027 tariff proves prices without asserting dates or availabil
   assert.deepEqual(s.admission[0].prices,["Gæster udefra 60 DKK pr. person.","Campinggæster 25 DKK pr. person.","Morgensvømning 15 DKK pr. person; specialkort kræves."]);
   assert.deepEqual(s.hours,hours);
 });
+
+test("Herfølge publishes the named club's 2027 tariff only during its edition", async () => {
+  const seed=JSON.parse(read(new URL("../public/pilots/dk/catalog.v1.json",import.meta.url),"utf8"));
+  const f=structuredClone(seed.facilities.find(f=>f.id==="dk-herfoelge-svoemmehal")),s=f.sections[0];
+  const { danishTicketReviews }=await import("../scripts/danish-ticket-reviews.mjs");
+  const { nordicPageFingerprint }=await import("../scripts/nordic-page-fingerprint.mjs");
+  const rule=danishTicketReviews.find(r=>r.sectionId===s.id);
+  delete s.admission;
+  assert.ok(!nordicReviewedArticles("dk",f,before,true).some(a=>a.rules.includes(rule)));
+  const p=nordicReviewedArticles("dk",f,now,true).find(p=>p.rules.includes(rule));
+  assert.ok(p);
+  assert.ok(!nordicReviewedArticles("dk",f,"2027-12-31T23:00:00Z",true).some(a=>a.rules.includes(rule)));
+  const html='<title>Køge Svømmeklub</title><main><h1>Offentlig svømning i Herfølge Svømmehal</h1>'+rule.proofs.map(x=>'<p>'+x+'</p>').join("")+'</main>';
+  const page={...p,rules:[{...rule,digest:nordicPageFingerprint(html,rule.url).digest}]};
+  const prior=structuredClone(s);
+  assert.throws(()=>applyNordicReviewedArticle(page,s,html.replace("55,-","99,-"),now));
+  assert.deepEqual(s,prior);
+  applyNordicReviewedArticle(page,s,html,now);
+  assert.deepEqual(s.admission[0].prices,["Voksen 18–64 år 55 kr.","Barn 0–17 år 42 kr.","Pensionist fra 65 år 42 kr."]);
+  assert.deepEqual(s.hours,prior.hours);
+});

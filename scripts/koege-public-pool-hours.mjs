@@ -24,7 +24,7 @@ const iso = value => {
 function sourceDay(source, venue, id) {
   if (source?.url !== venue.url || !Number.isFinite(Date.parse(source.checkedAt)) || id !== venue.id) fail("source identity");
   const date = format.format(new Date(source.checkedAt));
-  if (date < "2026-12-11" || date > "2027-01-17") fail("edition");
+  if (date < "2026-12-11" || date > (venue === herf ? "2027-06-24" : "2027-01-17")) fail("edition");
   return date;
 }
 function page(html, url, title) {
@@ -156,17 +156,25 @@ function herfoelgeClub(html) {
   if (regular.filter("p").length !== 3 || !equal(regular.map((_, n) => tidy($(n).text())).get(),
     ["Mandage kl. 13.45-15.15 og", "Torsdage kl. 13.45-15.15", "(omklædning skal være forladt kl. 15.30)"])) fail("club public hours");
   const table = one(heading.closest("td").find("table.Table"), "club closure table");
-  one(matches($, table.find("p"), "Lukkedage 2026 ifølge skolernes ferieplan, alle dage inkl."), "inclusive closure edition");
   const rows = table.find("tr").toArray().map(n => $(n).children("td").map((_, cell) => tidy($(cell).text())).get());
-  if (!equal(rows, [["Lukkedage 2026 ifølge skolernes ferieplan, alle dage inkl."],
+  const old = [["Lukkedage 2026 ifølge skolernes ferieplan, alle dage inkl."],
     ["Vinterferie", "Uge 8 (16. februar – 22. februar)"], ["Påskeferie", "30. marts – 6. april"], ["Kr. Himmelfart", "14. maj"],
     ["2. Pinsedag", "25. maj"], ["Grundlovsdag", "5. Juni"], ["Sommerferie", "29 juni- 9. august"],
-    ["Efterårsferie", "Uge 42 (12. oktober – 18. oktober)"], ["Juleferie", "d. 21. december 2026 til 4. januar 2027"]])) fail("club Christmas closure");
+    ["Efterårsferie", "Uge 42 (12. oktober – 18. oktober)"], ["Juleferie", "d. 21. december 2026 til 4. januar 2027"]];
+  const current = [["Lukkedage 2027 ifølge skolernes ferieplan, alle dage inkl."],
+    ["Juleferie", "d. 21. december 2026 til d.10. januar 2027"],
+    ["Vinterferie", "Uge 8 (22. februar – 28. februar)"], ["Påskeferie", "21. marts – 29. marts"],
+    ["Kr. Himmelfart", "6. maj"], ["2. Pinsedag", "17. maj"],
+    ["Sommerferie", "25 juni - Vides ikke endnu grundet renovering"],
+    ["Efterårsferie", "Uge 42 (18. oktober – 24. oktober)"], ["Juleferie", "d. 21. december 2026 til 4. januar 2027"]];
+  const isCurrent = equal(rows, current);
+  if (!isCurrent && !equal(rows, old)) fail("club Christmas closure");
   noNotice($, root, [heading.get(0), ...regular.toArray(), table.get(0)]);
+  return isCurrent;
 }
 
 export function parseHerfoelge(html, source, id, club) {
-  sourceDay(source, herf, id);
+  const localDay = sourceDay(source, herf, id);
   const $ = page(html, herf.url);
   const root = one($("#main"), "Herfølge main");
   const heading = one(matches($, root.find(".BlueHeading"), "Herfølge Svømmehal"), "Herfølge identity");
@@ -174,11 +182,21 @@ export function parseHerfoelge(html, source, id, club) {
   const statement = one(matches($, block.children("div"), herfPublic), "public swim and pool exit");
   one(block.find("a[href]").filter((_, link) => $(link).attr("href") === herf.extra), "linked municipal club");
   noNotice($, root, [statement.get(0)]);
-  herfoelgeClub(club);
+  const current = herfoelgeClub(club);
+  if (!current && localDay > "2027-01-17") fail("edition");
   const week = days.map((_, i) => i === 0 || i === 3 ? [{ start: 825, end: 915 }] : []);
-  const swim = named(source, "swim", "Offentlig svømning", "2026-12-11", "2027-01-17", week,
+  const swim = named(source, "swim", "Offentlig svømning", "2026-12-11", current ? "2027-06-24" : "2027-01-17", week,
     ["Opkald fra bassinet kl. 15.15; omklædningen skal forlades kl. 15.30. Seneste billetsalg er ikke oplyst."]);
-  return { hours: [swim], exceptions: dates("2026-12-21", "2027-01-04").map(date => exception(swim, date, [])),
+  // The club lists two conflicting ends for this Christmas break (Jan 4
+  // and Jan 10). Both establish closure through Jan 4, but neither proves
+  // Jan 7 is available. The next renovation begins June 25 with no end date.
+  const closed = [...dates("2026-12-21", "2027-01-04"), ...(current ? [
+    ...dates("2027-02-22", "2027-02-28"), ...dates("2027-03-21", "2027-03-29"),
+    "2027-05-06", "2027-05-17",
+  ] : [])];
+  const exceptions = closed.map(date => exception(swim, date, []));
+  if (current) exceptions.push({ kind: swim.kind, label: swim.label, from: "2027-01-07", to: "2027-01-07", unconfirmed: true });
+  return { hours: [swim], exceptions,
     hoursSupplement: { url: herf.extra, checkedAt: source.checkedAt } };
 }
 export const koegePools = [[koeg, parseKoege], [herf, parseHerfoelge]].map(([venue, parse]) => ({

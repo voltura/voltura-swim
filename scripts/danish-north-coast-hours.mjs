@@ -8,6 +8,8 @@ export const frederikshavnChristmasPosterUrl = "https://svommehal.frederikshavn.
 const frederikshavnChristmasSha = "e147badb00f02b6c38ba281778caa874bc1963403ae575b5b04d0972c44126f8";
 export const skagenHoursUrl = "https://skfc.dk/svoemmehal-aabningstider/";
 export const skagenPosterUrl = "https://skfc.dk/wp-content/uploads/2026/05/Aabningstider2026_Alm_FB.jpg";
+export const skagenChristmasPosterUrl = "https://skfc.dk/wp-content/uploads/2026/12/Aabningstider_jul2026_Facebook_rettet.jpg";
+const skagenChristmasSha = "611d51a9135bea34923224ee3ab7b0c9a938f1edb1a6ff941abf77ff75b33943";
 export const helsingoerStatusUrl = "https://helsingor.halbooking.dk/newlook/default.asp?f=skiftprefix&pid=02";
 const skagenRulesUrl = "https://skfc.dk/info-svoemmehal/";
 const posterSha = "47133da46259a0a183e94edc9f7fd95578108ac4e2978bb4d1fef5fc658a9a32";
@@ -120,8 +122,18 @@ export function parseFrederikshavnPublishedHours(html, source, id, christmasPost
     hoursSupplement: { ...source, url: frederikshavnChristmasPosterUrl } };
 }
 
-export async function fetchSkagenPoster({ fetchImpl = globalThis.fetch } = {}) {
-  const response = await fetchSourceResponse(skagenPosterUrl, { signal: AbortSignal.timeout(12000) },
+function skagenPosterLink(html) {
+  const $ = load(html);
+  const links = [skagenPosterUrl, skagenChristmasPosterUrl].flatMap(url => $(".fusion-imageframe img").toArray().filter(img => {
+    const candidates = ($(img).attr("srcset") ?? "").split(",").map(candidate => candidate.trim().split(/\s+/u)[0]);
+    return $(img).attr("src") === url || candidates.includes(url);
+  }).map(() => url));
+  if (links.length !== 1) throw new Error("Skagen timetable poster changed or is missing; re-review");
+  return links[0];
+}
+export async function fetchSkagenPoster({ fetchImpl = globalThis.fetch, html } = {}) {
+  const url = skagenPosterLink(html);
+  const response = await fetchSourceResponse(url, { signal: AbortSignal.timeout(12000) },
     (destination, options) => fetchImpl(destination.href, options));
   if (!response.ok || !/^image\/jpeg\b/iu.test(response.headers.get("content-type") ?? "")) {
     await response.body?.cancel();
@@ -148,14 +160,33 @@ export function buildReviewedSkagenWeek(source) {
     exceptions: christmasUnknown(2026) };
 }
 
-export function parseSkagenPool(html, source, _id, { poster, rules } = {}) {
-  const $ = load(html);
-  // Use the full-size image linked by the operator, not a resampled thumbnail.
-  const image = $(".fusion-imageframe img").filter((_, img) => {
-    const candidates = ($(img).attr("srcset") ?? "").split(",").map(candidate => candidate.trim().split(/\s+/u)[0]);
-    return $(img).attr("src") === skagenPosterUrl || candidates.includes(skagenPosterUrl);
+// Operator's holiday poster supersedes the ordinary poster, and does not
+// prove any recurring week after 3 January. Its labelled dates are exact.
+export function buildReviewedSkagenChristmas(source) {
+  const today = dayInDenmark(source.checkedAt);
+  if (today < "2026-12-20" || today > "2027-01-03") throw new Error("No reviewed Skagen holiday timetable for today");
+  const from = "2026-12-20", to = "2027-01-03";
+  const posterSource = { ...source, url: skagenChristmasPosterUrl };
+  const entry = hours("entry", "Sidste indgang", Array(7).fill(null), from, to, { ...source, url: skagenRulesUrl });
+  entry.notes = ["Ticket sales end 45 minutes before the posted closing time. The pool and sauna must be vacated 15 minutes before closing."];
+  const swim = hours("swim", "Offentlig svømning", Array(7).fill(null), from, to, posterSource);
+  const closed = new Set(["2026-12-20", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01"]);
+  const dates = Array.from({ length: 15 }, (_, i) => new Date(Date.UTC(2026, 11, 20 + i)).toISOString().slice(0, 10));
+  const exceptions = dates.flatMap(from => {
+    const spans = closed.has(from) ? [] : from === "2026-12-21" ? [[600,780],[1140,1260]] : [[600,780]];
+    return [["swim",15],["entry",45]].map(([kind,offset]) => ({
+      from, to: from, kind, intervals: spans.map(([start,end]) => ({ start, end: end-offset })),
+    }));
   });
-  if (image.length !== 1 || !poster || createHash("sha256").update(poster).digest("hex") !== posterSha) {
+  return { hours: [swim, entry], exceptions, hoursSupplement: posterSource };
+}
+
+export function parseSkagenPool(html, source, id, { poster, rules } = {}) {
+  if (id !== "dk-skagen-kultur-og-fritidscenter" || source.url !== skagenHoursUrl) throw new Error("Unexpected Skagen venue or source");
+  // Use only the exact full-size poster linked by the operator.
+  const url = skagenPosterLink(html);
+  const expected = url === skagenChristmasPosterUrl ? skagenChristmasSha : posterSha;
+  if (!poster || createHash("sha256").update(poster).digest("hex") !== expected) {
     throw new Error("Skagen timetable poster changed or is missing; re-review");
   }
   const ruleText = norm(load(rules ?? "")("body").text());
@@ -163,7 +194,7 @@ export function parseSkagenPool(html, source, _id, { poster, rules } = {}) {
       !ruleText.includes("Svømmehal og sauna skal forlades 15 min. før lukketid")) {
     throw new Error("Skagen swim or admission cutoff rule changed; re-review");
   }
-  return buildReviewedSkagenWeek(source);
+  return url === skagenChristmasPosterUrl ? buildReviewedSkagenChristmas(source) : buildReviewedSkagenWeek(source);
 }
 
 export function parseHelsingoerStatus(html, source) {

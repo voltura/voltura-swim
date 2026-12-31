@@ -87,6 +87,28 @@ test("Herfølge validates public hours, exit and holiday, without a ticket cutof
   assert.deepEqual(hoursFor(data, swim, "2027-01-07"), range(825, 915));
 });
 
+test("Herfølge current club edition applies known Christmas closure and keeps disputed Jan 7 unknown", () => {
+  const currentRows = [
+    ["Juleferie", "d. 21. december 2026 til d.10. januar 2027"],
+    ["Vinterferie", "Uge 8 (22. februar – 28. februar)"], ["Påskeferie", "21. marts – 29. marts"],
+    ["Kr. Himmelfart", "6. maj"], ["2. Pinsedag", "17. maj"],
+    ["Sommerferie", "25 juni - Vides ikke endnu grundet renovering"],
+    ["Efterårsferie", "Uge 42 (18. oktober – 24. oktober)"], ["Juleferie", "d. 21. december 2026 til 4. januar 2027"],
+  ].map(([a,b]) => `<tr><td><p>${a}</p></td><td><p>${b}</p></td></tr>`).join("");
+  const current = clubPage.replace("Lukkedage 2026","Lukkedage 2027").replace(closureRows,currentRows);
+  const source = {url:herfoelge.url,checkedAt:"2026-12-31T06:35:00Z"};
+  const result = {...herfoelge.parse(herfoelgePage,source,herfoelge.id,current),holidays:[]};
+  const [swim]=result.hours;
+  for (const date of ["2026-12-31","2027-01-04","2027-02-22","2027-03-25","2027-05-06","2027-05-17"]) {
+    assert.deepEqual(hoursFor(result,swim,date),[],date);
+  }
+  assert.equal(hoursFor(result,swim,"2027-01-07"),null);
+  for (const date of ["2027-01-11","2027-02-18","2027-06-24"]) assert.deepEqual(hoursFor(result,swim,date),range(825,915),date);
+  assert.equal(hoursFor(result,swim,"2027-06-28"),null);
+  assert.throws(()=>herfoelge.parse(herfoelgePage,source,herfoelge.id,current.replace("d.10. januar","d.14. januar")),/Christmas/);
+  assert.throws(()=>herfoelge.parse(herfoelgePage,source,herfoelge.id,attack(current,closed)),/competing/);
+});
+
 test("Køge and Herfølge decline competing notices and changed primary or supplementary evidence", () => {
   for (const [e, primary, extra] of [[koege, calendarPage, holidayPage], [herfoelge, herfoelgePage, clubPage]]) {
     for (const notice of [split, closed, ...["Svømmehallen er åben 12 til 16.", "Svømmehallen holder åbent 12 til 16.",

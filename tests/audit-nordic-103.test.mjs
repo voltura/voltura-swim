@@ -14,6 +14,7 @@ import { norwegianContactReviews } from "../scripts/norwegian-contact-reviews.mj
 import { icelandContactReviews } from "../scripts/iceland-contact-reviews.mjs";
 import { danishBoardReviews, retireDanishBoardClaim } from "../scripts/danish-diving-reviews.mjs";
 import { danishVisitorReviews } from "../scripts/danish-visitor-reviews.mjs";
+import { danishDestinationAmenities } from "../scripts/danish-destination-reviews.mjs";
 import { norwegianVisitorReviews } from "../scripts/norwegian-visitor-reviews.mjs";
 import { icelandVisitorReviews } from "../scripts/iceland-visitor-reviews.mjs";
 import { reviewSlot, ticketReviewSlots, weeklyReviewSlots } from "../scripts/nordic-review-slots.mjs";
@@ -140,8 +141,9 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
       if (review.note) {
         assert.ok(review.visitProof.trim());
         assert.deepEqual(section.visit.notes, [review.note]);
-        const extra = reviews.filter(other => other.sectionId === review.sectionId && other.visitLinkTitle)
-          .map(other => ({ title: other.visitLinkTitle, url: other.url }));
+        const linkedReviews = seed.market === "dk" ? [...reviews, ...danishDestinationAmenities] : reviews;
+        const extra = linkedReviews.filter(other => other.sectionId === review.sectionId && other.visitLinkTitle &&
+          !links.some(link => link.url === other.url)).map(other => ({ title: other.visitLinkTitle, url: other.url }));
         assert.deepEqual(section.visit.links, extra.length ? [...links, ...extra] : links);
         assert.deepEqual(section.sources.visit, { url: review.url, checkedAt: review.checkedAt });
         section.visit.notes = ["Independent visitor note."];

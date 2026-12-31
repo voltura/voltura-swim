@@ -1,6 +1,24 @@
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const danishTicketReviews = [
   {
+    sectionId: "dk-herfoelge-svoemmehal",
+    website: "https://svoemmeland.dk/herfoelge-svoemmehal.16879.aspx",
+    url: "https://www.ksk.dk/page/offentligt-aaben",
+    checkedAt: "2026-12-31T06:38:40.000Z",
+    proofs: ["Priser pr. 1. januar 2027 til 31. december 2027:", "Voksenbillet (18-64 år) kr. 55,- Barn (0-17 år) kr. 42,- Pensionist (65+ år) kr. 42,-",
+      "Alle billetter og 10 turskort (kun kontant eller MobilePay)", "Børn kun adgang sammen med voksen"],
+    from: "2026-12-31T23:00:00Z",
+    until: "2027-12-31T23:00:00Z",
+    destination: ["Herfølge Svømmehal","Køge Svømmeklub","259","Herfølge Svømmehal","Scheelsvej 2A, 4681 Herfølge","indoor",false],
+    digest: "31c8d8d0fb53448848fff6cca4cfdaf30bd40c3c0fa7c0032bfdbb6c31f5ede2",
+    offer: {
+      title: "Entré",
+      scope: "Enkeltbillet 2027",
+      prices: ["Voksen 18–64 år 55 kr.", "Barn 0–17 år 42 kr.", "Pensionist fra 65 år 42 kr."],
+      terms: ["Kun kontant eller MobilePay. Børn skal være sammen med en voksen."],
+    },
+  },
+  {
     sectionId: "dk-gammelbro-camping-badeland",
     website: "https://gammelbro.dk/oplevelser/badeland/",
     url: "https://gammelbro.dk/praktisk/prisliste/",
