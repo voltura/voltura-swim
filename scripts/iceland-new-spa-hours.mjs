@@ -21,7 +21,11 @@ const records=[
 function ordinary(r,source){return {label:"Opnunartími heilsulindar",kind:"swim",facilityOnly:true,week:r.week,validFrom:from,validTo:through,source,notes:[]};}
 const unknown=(kinds=["swim"])=>["2026-12-31","2027-01-01"].flatMap(date=>kinds.map(kind=>({from:date,to:date,kind,unconfirmed:true})));
 function programme(r,source,parentBreak=false){
- const exceptions=parentBreak?["swim","entry"].map(kind=>({from,to:"2027-01-19",kind,unconfirmed:true})):unknown(["swim","entry"]);
+ // The separately reviewed holiday uncertainty remains when the parent
+ // winter-break notice extends the same scopes. Emit the exact union that
+ // the refresh pipeline otherwise preserves, so its next refresh can own it.
+ const holidays=unknown(["swim","entry"]);
+ const exceptions=parentBreak?[...["swim","entry"].map(kind=>({from,to:"2027-01-19",kind,unconfirmed:true})),...holidays]:holidays;
  return {hours:[ordinary(r,source),{label:"Aðgangur háður staðfestingu",kind:"entry",week:Array(7).fill(null),validFrom:from,validTo:through,source,notes:[]}],exceptions,
   ...(parentBreak?{specialHours:{url:reykholtHotel,checkedAt:source.checkedAt}}:{})};
 }
@@ -56,7 +60,9 @@ export function newIcelandSpaVenuesForRefresh(){
       !same(special,{url:reykholtHotel,checkedAt:old.checkedAt})||Date.parse(special.checkedAt)<Date.parse(reykholtReviewed)))return false;
     if(old.checkedAt===r.prior)return !special&& same(s.hours,[ordinary(r,old)])&&same(s.exceptions,r.priorUnconfirmed?unknown():[]);
     const p=programme(r,old,Boolean(special));
-    return same(s.hours,p.hours)&&s.exceptions.length===p.exceptions.length&&s.exceptions.every(x=>p.exceptions.some(y=>same(x,y)));
+    const exactExceptions=expected=>s.exceptions.length===expected.length&&expected.every(x=>s.exceptions.some(y=>same(x,y)));
+    return same(s.hours,p.hours)&&(exactExceptions(p.exceptions)||
+      (special&&exactExceptions(p.exceptions.slice(0,2))));
    },
  }));
 }

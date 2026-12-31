@@ -52,3 +52,39 @@ test("Ohrasaari exact dated blank predecessor and linked rules are restricted to
   assert.equal(proof.sources.status.url,p.extraUrl);
   assert.match(proof.fields.closure.text,/hyväksytyllä varauksella klo 8–24/);
 });
+
+test("Ruostejärvi closes only the public sauna season, not the separate beach",()=>{
+  const p=seasonalSaunaClosurePools.find(p=>p.id==="fi-ruostejarven-sauna-tammela");
+  const f=structuredClone(seed.facilities.find(f=>f.id===p.id)),s=f.sections[0];
+  const checkedAt="2026-12-31T19:00:00Z";
+  assert.ok(p.matches(f,s));
+  assert.ok(p.ownsPrevious(s,{},new Date(checkedAt)));
+  assert.equal(p.matches(f,{...s,environment:"outdoor"}),false);
+  assert.equal(p.matches(f,{...s,address:"Another beach"}),false);
+  assert.equal(p.ownsPrevious({...s,sources:{...s.sources,status:{url:"https://other.example/",checkedAt}}},{},new Date(checkedAt)),false);
+  assert.throws(()=>p.parse("<main>Saunakausi päättyi</main>",{url:p.url,checkedAt},p.id));
+  const parsed=p.visitor(s,{url:p.url,checkedAt});
+  assert.equal(parsed.fields.closure.to,"2027-01-31");
+  assert.equal(parsed.sources.status.url,p.extraUrl);
+  assert.match(parsed.fields.closure.text,/ei erillistä uimarantaa/u);
+  assert.match(parsed.fields.closure.text,/tarkkaa aloituspäivää/u);
+});
+
+test("Sotainvalidien sauna public summer programme requires independent summer-water season evidence",()=>{
+  const p=seasonalSaunaClosurePools.find(p=>p.id==="fi-sotainvalidien-sauna-helsinki");
+  const f=structuredClone(seed.facilities.find(f=>f.id===p.id)),s=f.sections[0];
+  const checkedAt="2026-12-31T19:00:00Z";
+  // The actual current catalogue has retired the old seed booking flag.
+  assert.equal(p.matches(f,s),false);
+  delete s.reservationOnly;
+  assert.ok(p.matches(f,s));
+  assert.ok(p.ownsPrevious(s,{},new Date(checkedAt)));
+  assert.equal(p.matches(f,{...s,environment:"outdoor"}),false);
+  assert.equal(p.matches(f,{...s,reservationOnly:true}),false);
+  assert.throws(()=>p.parse("<main>Yleiset kesäsaunat</main>",{url:p.url,checkedAt},p.id));
+  const parsed=p.visitor(s,{url:p.url,checkedAt});
+  assert.equal(parsed.fields.closure.to,"2027-01-31");
+  assert.equal(parsed.sources.status.url,p.extraUrl);
+  assert.match(parsed.fields.closure.text,/ei erillistä rantaa/u);
+  assert.match(parsed.fields.closure.text,/päivämääriä ei ole vahvistettu/u);
+});

@@ -1,4 +1,5 @@
 import {kuumaCurrentProgramme} from "./fi-kuuma-current-programme.mjs";
+import {teivaanHolidayRoute} from "./fi-teivaan-hehku-current-hours.mjs";
 import {tykkimakiJanuaryRoute} from "./fi-tykkimaki-january-programme.mjs";
 import { saunaHours, saunaTimetableKey } from "./fi-sauna-hours.mjs";
 import { dateIn } from "./finnish-pool-hours-shared.mjs";
@@ -419,7 +420,8 @@ function culturalSauna(review) {
 }
 
 export function winterSaunaRenewal(review) {
-  return review.id === "fi-kulttuurisauna-helsinki" ? culturalSauna(review) : saunaHours(review);
+  return review.id === "fi-kulttuurisauna-helsinki" ? culturalSauna(review) :
+    review.id === "fi-teivaan-hehku-lahti" ? teivaanHolidayRoute(review) : saunaHours(review);
 }
 
 export function finnishSaunaRoute(original, now) {

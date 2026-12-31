@@ -30,6 +30,14 @@ export const outdoorClosureSpecs=[
   extraProof:"b6d64d4ca2b48bc895a4b7aed44bda8fc29e081ac0af8118f3f1057d205a6aa5",extraEvidence:"Uimastadion ja Kumpulan maauimala. Maauimalat ovat auki kesäisin.",
   note:"Kumpulan maauimala palvelee kesäisin ja on talvikaudella suljettu. Vuoden 2027 tarkkoja aukioloaikoja ei ole julkaistu. Ulkokuntosali on avoinna erikseen ympäri vuoden."},
 
+
+ {id:"fi-monninkylan-maauimala",name:"Monninkylän maauimala",operator:"Askola",code:"018",lipas:98173,address:"Helkamäentie 32, 07230 Monninkylä",point:[60.4948110116653,25.5348642085907],
+  url:"https://askola.fi/vapaa-aika-ja-kulttuuri/liikunta/maauimala/",title:"Maauimala - Askolan kunta",
+  proof:"fd78f80083ce73099f705e68f23cab12e9e196725ef027951013a2bfd203f08d",evidence:"Maauimalan aukioloajat 12.8.–23.8.2026",through:"2027-01-31",
+  extraUrl:"https://askola.fi/vapaa-aika-ja-kulttuuri/liikunta/",extraTitle:"Liikunta - Askolan kunta",
+  extraProof:"2d0bc4968ba3ee09d77b26533622db1ed61d4d01883beb69153a15c4f590bae4",extraEvidence:"Maauimala on auki yleisölle koko kesän",
+  note:"Monninkylän maauimala palvelee kesäisin. Vuoden 2026 viimeinen julkaistu aukiolokausi päättyi 23.8.2026. Maauimala on talvikaudella suljettu; vuoden 2027 tarkkoja aukioloaikoja ei ole julkaistu."},
+
 ];
 const website=s=>s.website??s.url;
 const checked=(s,now)=>Number.isFinite(Date.parse(s?.checkedAt))&&Date.parse(s.checkedAt)<=+new Date(now);

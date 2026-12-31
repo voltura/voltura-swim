@@ -77,6 +77,7 @@ import { finnishAdmissionRecoveryGroups, FI_ADMISSION_RECOVERY_MS, boundedAppara
 import { fetchedAdmissionChanges } from "./nordic-fetched-admission.mjs";
 import { secondaryOutdoorRoute, applySecondaryOutdoorClosure } from "./fi-secondary-outdoor-closures.mjs";
 import { paanuAdditionalRoute, applyPaanuProgramme } from "./fi-paanu-section.mjs";
+import { vestbadWellnessRoute, applyVestbadWellnessHours } from "./danish-vestbad-wellness-hours.mjs";
 import { nordicRoute, planNordicSections } from "./nordic-routes.mjs";
 import { recoverReviewedArticles } from "./nordic-reviewed-recovery.mjs";
 import { sharedFinnishHoursUrls, finnishHoursPageReader } from "./fi-hours-source-cache.mjs";
@@ -751,6 +752,31 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       continue;
     }
     if (!await refreshFilters(facility, index)) break;
+    // Vestbad Wellness sells individual booked events independently of
+    // the two ordinary public swimming sections. The exact public
+    // booking page cannot replace either pool's timetable.
+    const wellness = snapshot.market === "dk" && vestbadWellnessRoute(facility, now);
+    if (wellness) {
+      if (plan) plan(wellness.id, "hours", "vestbadWellness", wellness.url, undefined, wellness.through);
+      else if (wellness.due && canStartSource()) {
+        onDanishTimetableSource(wellness.id, wellness.url);
+        const verified = await tryNordicSource(wellness.section.name+" · hours · "+wellness.url, async () => {
+          // A failed prior download is still a failure, not permission
+          // to retry. Otherwise use one bounded public read.
+          const html = await sharedDownload(wellness.url, download === sourceHtml
+            ? address => fetchNordicSource(address, {fetchImpl, retries:0, timeoutMs:8000}) : requiredPage);
+          const next = structuredClone(facility);
+          const updated = applyVestbadWellnessHours(next, html, checkedAt);
+          validateMarketCatalogue(snapshot.market, {...candidate,cardThumbnails:undefined,facilities:[next]});
+          return updated;
+        }, danishFailures, report);
+        if (verified) {
+          facility.sections[2] = verified;
+          candidate.facilities[index] = structuredClone(facility);
+          candidate.generatedAt = checkedAt;
+        }
+      }
+    }
     if (route.filtersOnly) continue;
     const { finnishCity, oulu, reykjavik, kopavogur, hafnarfjordur, bergen, stavanger, aarhus, frederiksberg, kai, copenhagen, odense, savoy, mariehamn, finstrom, drammen, norwegian, officialClosure, iceland, danish, finnish, fauskebadet, shared, url, supplementaryUrl } = route;
     const source = { url, checkedAt };

@@ -1,11 +1,37 @@
 // Individual basin details as shown on the operator page at the listed review date.
 export const norwegianPoolReviews = [
+  // Senja municipality’s 2023–26 sector plan, p. 11, names these already
+  // existing 12.5 m basins; the current operator directory confirms their
+  // identities. Geometry is durable, not evidence of present-day opening,
+  // access, depth, temperature or a measured lane count.
+  {"sectionId":"no-senjahopen-svommehall","website":"https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/","destination":["Senjahopen svømmehall","UIL Havørn","5530","Senjahopen svømmehall","Skoleveien 12, 9386 Senjahopen","indoor",false],"url":"https://www.senja.kommune.no/_f/p1/ib3d01d46-c500-4ca7-82e4-7080529d97c9/sektorplan-idrett-kultur-og-frivillighet-2023-2026.pdf","checkedAt":"2026-12-31T19:00:07.940Z","digest":"2eb0524c23af4cfff634147e53d55ec62c772003e5e766870c1db7564ccf0b5a","pdfPage":11,"inventory":[],"pools":[{"name":"Svømmebasseng","add":true,"measuredLength":12.5,"proof":"I Kommunen finnes det i dag et 25-meters basseng på Finnsnes, i tillegg til ni 12,5- meters basseng som er plassert på Husøy, i Fjordgård, Rossfjord, Gibostad, Senjahopen, Vangsvik, Gryllefjord, Medby og Stonglandseidet."}]},
+  {"sectionId":"no-husoy-svommebasseng","website":"https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/","destination":["Husøy svømmebasseng","Husøy IL","5530","Husøy svømmebasseng","Skolebakken 24, 9389 Husøy i Senja","indoor",false],"url":"https://www.senja.kommune.no/_f/p1/ib3d01d46-c500-4ca7-82e4-7080529d97c9/sektorplan-idrett-kultur-og-frivillighet-2023-2026.pdf","checkedAt":"2026-12-31T19:00:07.940Z","digest":"2eb0524c23af4cfff634147e53d55ec62c772003e5e766870c1db7564ccf0b5a","pdfPage":11,"inventory":[],"pools":[{"name":"Svømmebasseng","add":true,"measuredLength":12.5,"proof":"I Kommunen finnes det i dag et 25-meters basseng på Finnsnes, i tillegg til ni 12,5- meters basseng som er plassert på Husøy, i Fjordgård, Rossfjord, Gibostad, Senjahopen, Vangsvik, Gryllefjord, Medby og Stonglandseidet."}]},
+  {"sectionId":"no-vangsvik-svommebasseng","website":"https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/","destination":["Vangsvik svømmebasseng","Vangsvik IL","5530","Vangsvik svømmebasseng","Vikstrandveien 3, 9304 Vangsvik","indoor",false],"url":"https://www.senja.kommune.no/_f/p1/ib3d01d46-c500-4ca7-82e4-7080529d97c9/sektorplan-idrett-kultur-og-frivillighet-2023-2026.pdf","checkedAt":"2026-12-31T19:00:07.940Z","digest":"2eb0524c23af4cfff634147e53d55ec62c772003e5e766870c1db7564ccf0b5a","pdfPage":11,"inventory":[],"pools":[{"name":"Svømmebasseng","add":true,"measuredLength":12.5,"proof":"I Kommunen finnes det i dag et 25-meters basseng på Finnsnes, i tillegg til ni 12,5- meters basseng som er plassert på Husøy, i Fjordgård, Rossfjord, Gibostad, Senjahopen, Vangsvik, Gryllefjord, Medby og Stonglandseidet."}]},
+  {"sectionId":"no-stonglandseidet-svommebasseng","website":"https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/","destination":["Stonglandseidet svømmebasseng","Sør-Tranøy IL","5530","Stonglandseidet svømmebasseng","Hans Kr. Eriksens vei 8, 9392 Stonglandseidet","indoor",false],"url":"https://www.senja.kommune.no/_f/p1/ib3d01d46-c500-4ca7-82e4-7080529d97c9/sektorplan-idrett-kultur-og-frivillighet-2023-2026.pdf","checkedAt":"2026-12-31T19:00:07.940Z","digest":"2eb0524c23af4cfff634147e53d55ec62c772003e5e766870c1db7564ccf0b5a","pdfPage":11,"inventory":[],"pools":[{"name":"Svømmebasseng","add":true,"measuredLength":12.5,"proof":"I Kommunen finnes det i dag et 25-meters basseng på Finnsnes, i tillegg til ni 12,5- meters basseng som er plassert på Husøy, i Fjordgård, Rossfjord, Gibostad, Senjahopen, Vangsvik, Gryllefjord, Medby og Stonglandseidet."}]},
+  {"sectionId":"no-gibostad-svommebasseng","website":"https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/","destination":["Gibostad svømmebasseng","Gibostad IF","5530","Gibostad svømmebasseng","Lysnesveien 28, 9372 Gibostad","indoor",false],"url":"https://www.senja.kommune.no/_f/p1/ib3d01d46-c500-4ca7-82e4-7080529d97c9/sektorplan-idrett-kultur-og-frivillighet-2023-2026.pdf","checkedAt":"2026-12-31T19:00:07.940Z","digest":"2eb0524c23af4cfff634147e53d55ec62c772003e5e766870c1db7564ccf0b5a","pdfPage":11,"inventory":[],"pools":[{"name":"Svømmebasseng","add":true,"measuredLength":12.5,"proof":"I Kommunen finnes det i dag et 25-meters basseng på Finnsnes, i tillegg til ni 12,5- meters basseng som er plassert på Husøy, i Fjordgård, Rossfjord, Gibostad, Senjahopen, Vangsvik, Gryllefjord, Medby og Stonglandseidet."}]},
+  {"sectionId":"no-medby-svommehall","website":"https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/","destination":["Medby svømmehall","Søndre-Torsken IL","5530","Medby svømmehall","Medbyveien 109, 9395 Kaldfarnes","indoor",false],"url":"https://www.senja.kommune.no/_f/p1/ib3d01d46-c500-4ca7-82e4-7080529d97c9/sektorplan-idrett-kultur-og-frivillighet-2023-2026.pdf","checkedAt":"2026-12-31T19:00:07.940Z","digest":"2eb0524c23af4cfff634147e53d55ec62c772003e5e766870c1db7564ccf0b5a","pdfPage":11,"inventory":[],"pools":[{"name":"Svømmebasseng","add":true,"measuredLength":12.5,"proof":"I Kommunen finnes det i dag et 25-meters basseng på Finnsnes, i tillegg til ni 12,5- meters basseng som er plassert på Husøy, i Fjordgård, Rossfjord, Gibostad, Senjahopen, Vangsvik, Gryllefjord, Medby og Stonglandseidet."}]},
+  {"sectionId":"no-fjordgard-svommebasseng","website":"https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/","destination":["Fjordgård svømmebasseng","Fjordgård IL","5530","Fjordgård svømmebasseng","Fjordgårdveien 15, 9388 Fjordgard","indoor",false],"url":"https://www.senja.kommune.no/_f/p1/ib3d01d46-c500-4ca7-82e4-7080529d97c9/sektorplan-idrett-kultur-og-frivillighet-2023-2026.pdf","checkedAt":"2026-12-31T19:00:07.940Z","digest":"2eb0524c23af4cfff634147e53d55ec62c772003e5e766870c1db7564ccf0b5a","pdfPage":11,"inventory":[],"pools":[{"name":"Svømmebasseng","add":true,"measuredLength":12.5,"proof":"I Kommunen finnes det i dag et 25-meters basseng på Finnsnes, i tillegg til ni 12,5- meters basseng som er plassert på Husøy, i Fjordgård, Rossfjord, Gibostad, Senjahopen, Vangsvik, Gryllefjord, Medby og Stonglandseidet."}]},
   { sectionId:"no-volla-svommehall",
     destination:["Volla svømmehall","Triton Lillestrøm svømme- og triatlonklubb","3205","Volla svømmehall","Nittedalsgata 59, 2000 Lillestrøm","indoor",false],
     url:"https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/volla-folkebad/",
     checkedAt:"2026-12-31T16:21:43.304Z",digest:"9220e8ef7dcc14ae19703a900bfd8b58e1304926c1f1ae63799e1a57a110833a",
     inventory:[],pools:[{name:"Svømmebasseng",kind:"lap",add:true,measuredLength:25,depth:[1,2],temperatureApproximate:28,
       proof:"Vanntemperatur: Ca. 28 grader Lengde på basseng: 25 meter Dybde: Fra 1 - 2 meter"}] },
+  { sectionId:"no-kongsbadet",
+    destination:["Kongsbadet","Kongsvinger kommune","3401","Kongsbadet","Markensvegen 4, 2212 Kongsvinger, Norge","indoor",false],
+    url:"https://www.kongsvinger.kommune.no/kultur-idrett-fritid/kongsbadet-svommehall/",
+    checkedAt:"2026-12-31T19:11:43.293Z",digest:"2ef5cb44c0dcd35b780674694d849b00b2b3c83432e673a1b56f4854a7646b99",
+    pools:[{name:"Terapibasseng",kind:"teaching",temperature:[32,32],
+      proof:"Vannet, som holder en temperatur på 32 grader"}] },
+  // Visit Rjukan's named destination inventory distinguishes its warm
+  // wellness basin from the already proven 25 m lap pool. Its temperature
+  // belongs to this basin only; retain the independent geometry and lanes.
+  { sectionId:"no-rjukanbadet",website:"https://rjukanbadet.no/",
+    destination:["Rjukanbadet","Rjukanbadet","4026","Rjukanbadet","Svaddevegen 6, 3660 Rjukan","mixed",false],
+    url:"https://visitrjukan.com/p/rjukanbadet/",
+    checkedAt:"2026-12-31T19:11:43.383Z",digest:"a305d224a92a4551d4138d9eea127e5ad8d444c16b9d633837c89f0aad96c6dc",
+    inventory:["25 m basseng"],pools:[{name:"Varmtvannsbasseng",kind:"leisure",add:true,temperature:[33,33],
+      proof:"varmvannsbasssenget som holder 33 grader"}] },
   // Narvik municipality records the completed 2012 water surface in
   // the adopted school-concept appendix. Its current operator page still
   // identifies the same facility and reports an indefinite closure; this
@@ -344,6 +370,12 @@ export const norwegianPoolReviews = [
       { name:"Terapibasseng", kind:"leisure", add:true, proof:"varmt terapibad" },
     ],
   },
+  { sectionId:"no-gullbringbadet",website:"https://www.gullbring.no/bad",
+    destination:["Gullbringbadet","Gullbringbadet","4020","Gullbringbadet","Gullbringvegen 34, 3800 Bø","indoor",false],
+    url:"https://midt-telemark.kommune.no/vare-tjenester/helse-og-mestring/folkehelse-rehabilitering-fysio-og-ergoterapi/kommunal-fysio-og-ergoterapitjeneste/",
+    checkedAt:"2026-12-31T19:13:29.830Z",digest:"80e572aea67abfe372d64c62cacc46cb9fb40513db82a26395aa6c768d7dd175",
+    pools:[{name:"Terapibasseng",kind:"leisure",temperature:[34,34],
+      proof:"Heitehølen med 34 graders vann brukes som terapibasseng."}] },
   {
     sectionId: "no-barentsbadet",
     website: "https://sor-varanger.kommune.no/tjenester/kommunale-foretak/barentshallene-kf/anlegg-og-haller/barentsbadet/",

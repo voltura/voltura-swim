@@ -1,6 +1,22 @@
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const danishTicketReviews = [
   {
+    sectionId:"dk-lemvig-idraets-kulturcenter",website:"https://lemvig-idraets-og-kulturcenter.dk/newlook/default.asp?f=skiftprefix",
+    url:"https://lemvig-idraets-og-kulturcenter.dk/newlook/proc_info.asp?side=5",checkedAt:"2026-12-31T19:06:45.585Z",
+    destination:["Lemvig Idræts & Kulturcenter","","665","Lemvig Idræts & Kulturcenter","Christinelystvej 8, 7620 Lemvig","indoor",false],
+    digest:"849aafeba345e61040fe815a13e778555d6b8ef1aeb0ed5d754846ae5b58764f",
+    proofs:["Forsiden > Svømmehal > Billetter & priser","Priser svømmehal Éntre Pris Voksne 50,- Børn 40,- Pensionister 40,-",
+      "10-turs kort Pris Voksne 425,- Børn 315,- Pensionister 315,-",
+      "6 måneder Pris Voksne 1015,- Børn 570,- Pensionister 570,-",
+      "Årskort Pris Voksne 1799,- Børn & Pensionister 1035,- Familie 2299,-",
+      "20 turs morgensvømning Pris Voksne 540,- Børn 540,- Pensionister 540,-"],
+    offer:{title:"Entré",scope:"Operatørens prisliste for svømmehallen",
+      prices:["Voksen 50 kr.","Barn 40 kr.","Pensionist 40 kr.","10 ture voksen 425 kr.; barn eller pensionist 315 kr.",
+        "6 måneder voksen 1.015 kr.; barn eller pensionist 570 kr.","Årskort voksen 1.799 kr.; barn eller pensionist 1.035 kr.",
+        "Familieårskort 2.299 kr.","20 ture morgensvømning 540 kr."],
+      terms:["Satserne er vist på operatørens prisside; aldersgrænser og eventuelle ændringer fremgår ikke af tabellen. Tjek aktuelle åbningstider og vilkår hos operatøren."]},
+  },
+  {
     sectionId:"dk-snejbjerg-svoemmehal",website:"https://www.snejbjergsvoemmehal.dk/",
     url:"https://www.snejbjergsvoemmehal.dk/priser/",checkedAt:"2026-12-31T15:56:36.796Z",
     destination:["Snejbjerg Svømmehal","","657","Snejbjerg Svømmehal","Skolesvinget 1, 7400 Herning","indoor",false],

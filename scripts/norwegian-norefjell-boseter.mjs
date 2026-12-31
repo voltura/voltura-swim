@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { isDeepStrictEqual as same } from "node:util";
 import { winterDocument } from "./nordic-winter-document.mjs";
+import { staleMs } from "../src/availability.ts";
 
 const facilityId="no-norefjell-velvaere-spa";
 export const boseterId="no-norefjell-boseter-bad-trening";
@@ -13,6 +14,15 @@ const checked="2026-12-31T12:51:49.391Z";
 const factsAt="2026-12-31T12:51:49.225Z";
 const loc={url:"https://ws.geonorge.no/adresser/v1/sok?sok=B%C3%B8seterveien%20155&kommunenummer=3318&treffPerSide=10",checkedAt:"2026-12-31T12:51:49.466Z"};
 const pin={bath:"1e7a4faef9d8953dce0578ffd412a59f10bd9c942c968aa6f42e2870056777a4",hours:"546d34075f859796900fc2fc0acb2b0b2d041e3b28e971df73d647f82e146043"};
+// Both market and app display verified hours for three hours. Begin a
+// new bounded check half an hour before that limit, not every heartbeat.
+// Other Bøseter fact dates retain the former 12-hour cadence.
+const hoursRefreshMs=staleMs-30*60_000, factsRefreshMs=12*60*60_000;
+const reviewedHourDigests=new Set([pin.hours,
+  // Two direct reads 2026-12-31 confirm the same holiday and ordinary
+  // Bøseter and Velvære rows, youth booking and Jan 3 boundary.
+  "34950d4f375e2657bd2756329575ca4a7f99ce5c04c1e8eb7426f39abf34db3f",
+]);
 const oslo=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"});
 const hash=v=>createHash("sha256").update(JSON.stringify(v)).digest("hex");
 function mainIdentity(f,s) {
@@ -57,7 +67,7 @@ export function norefjellBathAddition(candidate,seed) {
   return {current,sauna:bath};
 }
 export function verifyBoseterPages(bath,hours) {
-  if(winterDocument(bath).digest!==pin.bath||winterDocument(hours).digest!==pin.hours)throw Error("Bøseter public pool or access evidence changed");
+  if(winterDocument(bath).digest!==pin.bath||!reviewedHourDigests.has(winterDocument(hours).digest))throw Error("Bøseter public pool or access evidence changed");
 }
 const omitTime=v=>v===undefined?undefined:JSON.parse(JSON.stringify(v, (k,x)=>k==="checkedAt"?undefined:x));
 function ownsBath(section,now) {
@@ -86,14 +96,16 @@ export async function refreshNorefjellBoseter({candidate,reviewedSeed,checkedAt,
     plan(s.id,"filters","norefjellBoseter",bathUrl,["admission","dimensions","visitor","sauna","hotTub","gym"],validTo);
     return false;
   }
-  if(+now-Date.parse(s.sources.hours.checkedAt)<12*60*60_000||!canStartSource())return false;
+  if(+now-Date.parse(s.sources.hours.checkedAt)<hoursRefreshMs||!canStartSource())return false;
   try {
     const bath=await sharedDownload(bathUrl);
     if(!canStartSource())return false;
     const hours=await sharedDownload(mainUrl);
     verifyBoseterPages(bath,hours);
     const next=structuredClone(s);
-    for(const source of [next.hours[0].source,next.sources.hours,next.sources.hoursSupplement,next.sources.facts,next.sources.visit,next.sources.poolMeasurements,next.admission[0],...["sauna","hotTub","gym"].map(k=>next.amenities[k].source)])source.checkedAt=checkedAt;
+    for(const source of [next.hours[0].source,next.sources.hours,next.sources.hoursSupplement])source.checkedAt=checkedAt;
+    for(const source of [next.sources.facts,next.sources.visit,next.sources.poolMeasurements,next.admission[0],...["sauna","hotTub","gym"].map(k=>next.amenities[k].source)])
+      if(+now-Date.parse(source.checkedAt)>=factsRefreshMs)source.checkedAt=checkedAt;
     f.sections[1]=next;return true;
   }catch(error){report("Bøseter Bad & Trening · hours/admission · "+bathUrl+" · "+error.message);return false;}
 }
@@ -116,7 +128,7 @@ export function norefjellSpaProgrammes(source){
   ];
 }
 export function verifyNorefjellSpaPages(hours,spa){
-  if(winterDocument(hours).digest!==pin.hours||winterDocument(spa).digest!==spaProof)
+  if(!reviewedHourDigests.has(winterDocument(hours).digest)||winterDocument(spa).digest!==spaProof)
     throw Error("Velvære Spa timetable or reservation evidence changed");
 }
 function ownsSpaHours(section,now){
@@ -151,7 +163,7 @@ export async function refreshNorefjellSpa({candidate,reviewedSeed,checkedAt,plan
     plan(s.id,"hours","norefjellSpa",spaUrl,undefined,validTo);
     return false;
   }
-  if(+now-Date.parse(s.sources.hours.checkedAt)<12*60*60_000||!canStartSource())return false;
+  if(+now-Date.parse(s.sources.hours.checkedAt)<hoursRefreshMs||!canStartSource())return false;
   try{
     const hours=await sharedDownload(mainUrl);
     if(!canStartSource())return false;

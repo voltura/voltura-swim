@@ -50,6 +50,27 @@ const specs=[
     supplement:{url:"https://sysma.fi/wp-content/uploads/2026/05/Ohrasaaren-sauna-saannot.pdf",pdf:true,digest:"aa163d24cbf62ab34c10edeafabc5bb20146c6c32662e5f414385dac9fb8f69b"},
     text:"Ohrasaaren vuokrasauna on suljettu talvikaudella. Kunnan sääntöjen mukaan saunaa voi käyttää huhti–lokakuussa hyväksytyllä varauksella klo 8–24; yöpyminen ei ole sallittua. Tarkista vapaa varaustilanne kunnan asiointipisteestä. Saunan sulku ei koske yleistä ulkoilualuetta; uimaveden aukioloa ei ole vahvistettu."},
 
+
+  {id:"fi-ruostejarven-sauna-tammela",name:"Ruostejärven sauna",operator:"Forssan kaupunki",code:"834",address:"Kesäsiirtolantie 71, 31380 Tammela",environment:"mixed",reserved:false,
+    url:"https://www.visitforssaregion.fi/travel/see-and-experience/?targetid=740&title=Public+sauna+at+Ruostej%C3%A4rvi+Lake",
+    website:"https://www.visitforssaregion.fi/travel/see-and-experience/?targetid=740&title=Public+sauna+at+Ruostej%C3%A4rvi+Lake",
+    from:reviewed,to:"2027-01-31",label:"Yleinen saunavuoro",facilityOnly:true,exceptions:islandExceptions,
+    title:"Public sauna at Ruostejärvi Lake | See and experience | Visit Forssa Region",digest:"e9f5677283670ef02050bcf597f0602cec81ef085c8f6b310a3a8b4c61fd9c88",
+    evidence:["Kesäsiirtolantie 71, 31380 Tammela","The sauna season runs from May 12 to September 29, 2026."],
+    supplement:{url:"https://www.forssa.fi/uutiset/?newsid=3631&newstitle=Saunakausi+p%C3%A4%C3%A4t%C3%B6kseen+Ruostej%C3%A4rvell%C3%A4",
+      title:"Saunakausi päätökseen Ruostejärvellä | Uutiset | Forssan kaupunki",digest:"25270aef7ce0311ecdb20e91aa5bc49c9aec1fe97fec41d9edea94d4ba3fb3b7",
+      evidence:["Ruostejärven retkeily- ja virkistysalueen sauna tarjosi kauden viimeiset lempeät löylynsä tiistaina 29.9.2026.","Suositut saunavuorot jatkuvat jälleen ensi keväänä.","Vuoden 2027 päivämäärät tullaan julkaisemaan kaupungin kanavissa myöhemmin."]},
+    text:"Ruostejärven yleiset saunavuorot päättyivät 29.9.2026 ja jatkuvat keväällä 2027. Kaupunki ei ole ilmoittanut tarkkaa aloituspäivää. Talvitauko koskee saunaa, ei erillistä uimarantaa; uimaveden aukioloa ei ole vahvistettu."},
+
+
+  {id:"fi-sotainvalidien-sauna-helsinki",name:"Sotainvalidien sauna",operator:"Sotainvalidien kesämajayhdistys ry",code:"091",address:"Länsiulapanpolku 29, Helsinki",environment:"indoor",reserved:false,
+    url:"https://www.soke.fi/kesasaunat",website:"https://www.soke.fi/kesasaunat",from:reviewed,to:"2027-01-31",label:"Yleinen saunavuoro",facilityOnly:true,exceptions:islandExceptions,
+    title:"Sotainvalidien kesämajayhdistys ry - Kesäsaunat yleisölle",digest:"32b0447847d111d363ded2dd4d4d0d0e65f962dc8efe2d9326ed118d931924f3",
+    evidence:["Yleiset kesäsaunat touko-syyskuussa","touko-syyskuun viimeisenä sunnuntaina."],
+    supplement:{url:"https://www.soke.fi/tietoa-mokkilaisille/sauna",title:"Sotainvalidien kesämajayhdistys ry - Sauna",digest:"6315bdd5bf72d0ab4ebe06ba0ecdb55c2ffebff817774790db618a25953aae5d",
+      evidence:["Sauna on käytössä kesäkaudella kesävesien ollessa päällä.","Kesäkausi päättyy 8.10. torstaisaunaan."]},
+    text:"Sotainvalidien yleiset saunavuorot olivat kesäkaudella 2026 touko–syyskuun viimeisinä sunnuntaina. Yhdistyksen sauna toimii kesävesien ollessa päällä ja kausi päättyi 8.10.2026. Vuoden 2027 julkisten vuorojen päivämääriä ei ole vahvistettu. Talvitauko koskee saunaa, ei erillistä rantaa."},
+
 ];
 function closure(spec) {return {from:spec.from,to:spec.to,text:spec.text,url:spec.supplement?.url??spec.url};}
 function programme(spec,source) {return {hours:[{...hoursEntry(spec.label??"Yleinen saunavuoro","swim",Array.from({length:7},()=>[]),spec.from,spec.to,source),...(spec.facilityOnly&&{facilityOnly:true})}],exceptions:spec.exceptions??[],...(spec.supplement&&{hoursSupplement:{url:spec.supplement.url,checkedAt:source.checkedAt}})};}

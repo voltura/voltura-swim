@@ -1685,17 +1685,23 @@ test("Finnish partial calendar renewal keeps the exact subsequent week with its 
 });
 
 import { saunaRenewals, winterSaunaRenewal, finnishSaunaRoute } from "../scripts/fi-winter-sauna-renewals.mjs";
+import { teivaanHolidayDocument, teivaanHolidayRoute } from "../scripts/fi-teivaan-hehku-current-hours.mjs";
 import { saunaTimetableKey } from "../scripts/fi-sauna-hours.mjs";
 
 function saunaRenewalSample(id, old) {
   const review = saunaRenewals.find(r => r.id === id);
-  const primary = "<title>Yleisövuorot</title><article>Saunan ajat</article><footer>MA-TO 14-21</footer>";
+  const primary = id === "fi-teivaan-hehku-lahti"
+    ? "<title>Yleisövuorot</title><article>Saunan ajat</article><footer><p><strong>HEHKUN UUSI VUOSI AUKIOLOAJAT</strong><br>Torstai 31.12. klo 14-21<br>Perjantai 1.1. klo 14-22<br>Saunavuorot ostettavissa vain verkon kautta<br>Lauantai 2.1. saunat auki klo 8:30-22<br>Keskiviikko 6.1. klo 14-21</p></footer>"
+    : "<title>Yleisövuorot</title><article>Saunan ajat</article><footer>MA-TO 14-21</footer>";
   const second = "<title>Talvikausi</title><article>31.12. sauna auki</article>";
   const source = {url: review.url, checkedAt};
-  const pool = winterSaunaRenewal({ ...review, proof: saunaDocument(primary,review).digest,
+  const sampleReview = { ...review, proof: saunaDocument(primary,review).digest,
     ...(old && {prior:saunaTimetableKey(old)}), ...(review.supplement && {
       supplement: { ...review.supplement, proof: saunaDocument(second).digest },
-    }) });
+    }) };
+  const pool = id === "fi-teivaan-hehku-lahti"
+    ? teivaanHolidayRoute(sampleReview,teivaanHolidayDocument(primary).digest)
+    : winterSaunaRenewal(sampleReview);
   const result = pool.parse(primary, source, id, second);
   return { review, pool, primary, second, source, result };
 }
@@ -1711,6 +1717,10 @@ test("Finnish entry-only sauna renewals require the unchanged operator and suppl
     assert.notEqual(finnishSaunaRoute(original,new Date("2026-12-29T22:00:00Z")),original);
     assert.throws(() => pool.parse(primary + "<p>Sauna suljettu</p>", source, id, second));
     if (pool.extraUrl) assert.throws(() => pool.parse(primary, source, id, second.replace("auki","kiinni")));
+    if (id === "fi-teivaan-hehku-lahti") {
+      assert.throws(() => pool.parse(primary.replace("14-22","14-20"),source,id,second));
+      assert.throws(() => pool.parse(primary.replace("<footer>","<footer hidden>"),source,id,second));
+    }
     if (id === "fi-olosauna") {
       assert.throws(() => pool.parse(primary.replace("14-21","14-20"),source,id,second));
       assert.throws(() => pool.parse(primary.replace("<footer>","<footer hidden>"),source,id,second));

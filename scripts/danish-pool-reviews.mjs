@@ -3,6 +3,14 @@ import { danishFederationPoolReviews } from "./danish-federation-pool-reviews.mj
 // Individual basin details as shown on the operator page at the listed review date.
 export const danishPoolReviews = [
   {
+    sectionId:"dk-lemvig-idraets-kulturcenter",website:"https://lemvig-idraets-og-kulturcenter.dk/newlook/default.asp?f=skiftprefix",
+    url:"https://lemvig-idraets-og-kulturcenter.dk/newlook/proc_info.asp?side=3",checkedAt:"2026-12-31T19:06:45.267Z",
+    destination:["Lemvig Idræts & Kulturcenter","","665","Lemvig Idræts & Kulturcenter","Christinelystvej 8, 7620 Lemvig","indoor",false],
+    digest:"e22e96e7558721921ce9bd234d247ea72e73617f92e677189f0ac6952923c54f",
+    pools:[{name:"Varmtvandsbassin",temperature:[34,34],documentedTemperature:true,
+      proof:"Varmtvandsbassin (34 grader)."}],
+  },
+  {
     sectionId:"dk-flintholm-svoemmehal-kurbad",facilityId:"dk-flintholm-svoemmehal",
     website:"https://frederiksbergbadene.frederiksberg.dk/aabningstider",
     url:"https://frederiksbergbadene.frederiksberg.dk/flintholm-svoemmehal/flintholm-kurbad",checkedAt:"2026-12-31T15:45:40.754Z",
