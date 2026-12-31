@@ -1,5 +1,16 @@
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const norwegianTicketReviews = [
+  // The location's 2026 prices end at Oslo midnight. The association's
+  // general January page has different child terms and its location page
+  // still shows old prices; wait for venue-specific 2027 confirmation.
+  { sectionId:"no-sagene-folkebad",
+    destination:["Sagene Folkebad","Oslo Badstuforening","0301","Sagene Folkebad","Sandakerveien 3, 0473 Oslo","indoor",false],
+    url:"https://oslobadstuforening.no/sagene-folkebad/",
+    checkedAt:"2026-12-31T13:20:57.908Z",digest:"d8af42302c1b0351aeaf14f784c9ec95a1c5cfb04d0ee5344cdf218e98d50470",
+    until:"2026-12-31T23:00:00Z",
+    proofs:["Fellesbadstue: kr 150/260 (medlem/ikke-medlem), barn *gratis/kr 95"],
+    offer:{title:"Priser",scope:"Fellesbadstue, oppgitt i 2026",prices:["Medlem 150 kr","Ikke-medlem 260 kr"],
+      terms:["Basseng er bare inkludert på utvalgte økter. Se bestillingssidens aktuelle priser og familievilkår."]} },
   { sectionId:"no-brunla-svommehall",destination:["Brunla svømmehall","Larvik kommune","3909","Brunla svømmehall","Vardeveien 34, 3292 Stavern","indoor",false],
     url:"https://www.larvik.kommune.no/kultur-idrett-og-frivillighet/idrettsanlegg-og-svoemmehaller/gratis-svoemmetilbud-paa-brunla-og-hedrum/",
     checkedAt:"2026-12-31T12:32:05.505Z",digest:"f93e6a96a525921e0ba44cef4ab1efbe5c22524b5e856be463077069c44762fc",from:"2027-01-18T23:00:00Z",until:"2027-06-22T22:00:00Z",

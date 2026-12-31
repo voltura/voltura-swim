@@ -4,14 +4,14 @@ import seed from "../public/pilots/no/catalog.v1.json" with {type:"json"};
 import { marketInventoryDigest, validateMarketCatalogue } from "../scripts/market-catalogue.mjs";
 import { nordicRoute } from "../scripts/nordic-routes.mjs";
 import { hoursFor } from "../src/availability.ts";
-import { assertNorwegianReplay, withoutBoseter } from "./helpers/norwegian-replay.mjs";
+import { assertNorwegianReplay, withoutLaterNorwegianAdditions } from "./helpers/norwegian-replay.mjs";
 import { nordicReviewedArticles } from "../scripts/nordic-reviewed-articles.mjs";
 const id="no-dalebadet",now=new Date("2026-12-31T14:00:00Z");
 const get=()=>structuredClone(seed.facilities.find(f=>f.id===id));
 test("Dalebadet's current public offer is distinct from other school pools",()=>{
   validateMarketCatalogue("no",seed,true);
   const old=structuredClone(seed); old.facilities=old.facilities.filter(f=>f.id!=="no-brunla-svommehall"&&f.id!==id&&f.id!=="no-ostersund-svommehall");
-  old.facilities=withoutBoseter(old.facilities);
+  old.facilities=withoutLaterNorwegianAdditions(old.facilities);
   assert.equal(marketInventoryDigest(old),"a4b4e719a75a91ba7ba40b600408c1a88f81d7f17add9dcf5050194c1f733811");
   assertNorwegianReplay(old);
   const f=get(),s=f.sections[0],r=nordicRoute("no",f,now).norwegian;

@@ -1,5 +1,12 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  { sectionId:"no-sagene-folkebad",
+    destination:["Sagene Folkebad","Oslo Badstuforening","0301","Sagene Folkebad","Sandakerveien 3, 0473 Oslo","indoor",false],
+    url:"https://oslobadstuforening.no/sagene-folkebad/",
+    checkedAt:"2026-12-31T13:20:57.908Z",digest:"d8af42302c1b0351aeaf14f784c9ec95a1c5cfb04d0ee5344cdf218e98d50470",
+    amenities:{sauna:"Her er det to gode badstuer med plass til totalt 42 personer",cafe:"Vi serverer kaffe og te"},
+    note:"Svømmebassenget er tilgjengelig under utvalgte badstuøkter. Sjekk at den valgte økten inkluderer basseng. Bestill på forhånd for å sikre plass. Familiebading på lørdager; barn som trenger bleie, kan ikke bruke bassenget, og det finnes ikke eget barnebasseng. Torsdag er nakendag; badetøy kan ikke brukes. Første søndagsøkt er for kvinner/hen. Mobilfri sone.",
+    visitProof:"Av hygieniske årsaker kan barn som til daglig trenger bleie (bleiebadebukse), IKKE bruke bassenget." },
   { sectionId:"no-voldabadet",
     website:"https://www.volda.kommune.no/voldabadet/aktuelt/opningstider-2026.202677.aspx",
     destination:["Voldabadet","Volda kommune","1577","Voldabadet","Joplassvegen 1, 6103 Volda","indoor",false],

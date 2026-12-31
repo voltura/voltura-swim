@@ -41358,6 +41358,133 @@
           ]
         }
       ]
+    },
+    {
+      "id": "no-sagene-folkebad",
+      "name": "Sagene Folkebad",
+      "municipality": "Oslo",
+      "municipalityCode": "0301",
+      "operator": "Oslo Badstuforening",
+      "directory": "https://oslobadstuforening.no/sagene-folkebad/",
+      "aliases": [
+        "Sagene bad",
+        "Oslo Badstuforening Sagene Folkebad"
+      ],
+      "sections": [
+        {
+          "id": "no-sagene-folkebad",
+          "name": "Sagene Folkebad",
+          "website": "https://oslobadstuforening.no/sagene-folkebad/",
+          "environment": "indoor",
+          "address": "Sandakerveien 3, 0473 Oslo",
+          "location": [
+            59.9314009804829,
+            10.759245082930647
+          ],
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Svømmebasseng",
+              "kind": "leisure",
+              "length": 12.5,
+              "width": 6
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://oslobadstuforening.no/sagene-folkebad/",
+                "checkedAt": "2026-12-31T13:20:57.908Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://oslobadstuforening.no/sagene-folkebad/",
+                "checkedAt": "2026-12-31T13:20:57.908Z"
+              }
+            },
+            "babysim": {
+              "available": null
+            },
+            "accessible": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [
+            {
+              "title": "Se ledige økter med badstue og basseng",
+              "url": "https://minside.periode.no/eventlist/1cKim9HkbQPgrbXOr8ad/z9EB35Q55a9evA4CoK40"
+            }
+          ],
+          "sources": {
+            "facts": {
+              "url": "https://oslobadstuforening.no/sagene-folkebad/",
+              "checkedAt": "2026-12-31T13:20:57.908Z"
+            },
+            "directory": {
+              "url": "https://sagenefolkebad.no/faq",
+              "checkedAt": "2026-12-31T13:20:58.615Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Sandakerveien%203&kommunenummer=0301&treffPerSide=10",
+              "checkedAt": "2026-12-31T13:22:10.205Z"
+            },
+            "hours": {
+              "url": "https://oslobadstuforening.no/sagene-folkebad/",
+              "checkedAt": ""
+            },
+            "poolMeasurements": {
+              "url": "https://oslobadstuforening.no/sagene-folkebad/",
+              "checkedAt": "2026-12-31T13:20:57.908Z"
+            },
+            "visit": {
+              "url": "https://oslobadstuforening.no/sagene-folkebad/",
+              "checkedAt": "2026-12-31T13:20:57.908Z"
+            },
+            "booking": {
+              "url": "https://oslobadstuforening.no/sagene-folkebad/",
+              "checkedAt": "2026-12-31T13:20:57.908Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Svømmebassenget er tilgjengelig under utvalgte badstuøkter. Sjekk at den valgte økten inkluderer basseng. Bestill på forhånd for å sikre plass. Familiebading på lørdager; barn som trenger bleie, kan ikke bruke bassenget, og det finnes ikke eget barnebasseng. Torsdag er nakendag; badetøy kan ikke brukes. Første søndagsøkt er for kvinner/hen. Mobilfri sone."
+            ],
+            "links": [
+              {
+                "title": "Se adgang, badetøy og familiebading",
+                "url": "https://oslobadstuforening.no/sagene-folkebad/"
+              },
+              {
+                "title": "Se ledige økter",
+                "url": "https://minside.periode.no/eventlist/1cKim9HkbQPgrbXOr8ad/z9EB35Q55a9evA4CoK40"
+              },
+              {
+                "title": "Folkebadets egne opplysninger om offentlig adgang og tilrettelegging",
+                "url": "https://sagenefolkebad.no/faq"
+              }
+            ]
+          }
+        }
+      ]
     }
   ],
   "coverage": [

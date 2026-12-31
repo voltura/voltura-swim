@@ -7,6 +7,13 @@ const pushDays = (date, offset) => new Date(date.getTime() + offset * 86400000);
 
 export function parseOdensePool(html, source) {
   const $ = load(html);
+  const harbour=source.url==="https://odense-idraetspark.dk/aabningstider-og-info/odense-havnebad";
+  if(harbour){
+    const clean=node=>$(node).text().replace(/\s+/gu," ").trim();
+    if($("h1").length!==1||clean($("h1"))!=="Odense Havnebad"||
+       $("p").filter((_,node)=>clean(node)==="Adresse: Gamle Havnekaj 3 (se kort)").length!==1)
+      throw Error("Wrong Odense Harbour public calendar");
+  }
   const calendar = $("#openinghour #week-carousel");
   const weeks = calendar.find(".carousel-inner > .item").toArray();
   if (!weeks.length || !$(weeks[0]).hasClass("active")) throw new Error("Missing current Odense calendar week");
@@ -37,6 +44,8 @@ export function parseOdensePool(html, source) {
       if (!intervals.length) throw new Error("Missing Odense hours");
       return intervals;
     });
-    return { label: "Offentlig svømning", kind: "swim", week, validFrom: iso(first), validTo: iso(pushDays(first, 6)), notes: [], source };
+    return { label: "Offentlig svømning", kind: "swim", week, validFrom: iso(first), validTo: iso(pushDays(first, 6)),
+      notes: harbour?["Planlagte åbningstider ifølge den officielle kalender; aktuel drift er ikke bekræftet."]:[],
+      ...(harbour&&{facilityOnly:true}), source };
   });
 }

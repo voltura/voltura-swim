@@ -122,7 +122,15 @@ export function nordicRoute(market, facility, now, frederiksbergInScope) {
       facility.municipalityCode === "101" && facility.sections.length === 1 &&
       section.id === facility.id && section.name === facility.name && section.environment === "indoor" &&
       section.website === "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/oerestad-svoemmehal"));
-  const odense = market === "dk" && facility.municipalityCode === "461"
+  // Only the current public calendar edition admits a scheduled harbour programme.
+  const odenseHarbour = now >= new Date("2026-12-31T13:20:36.758Z") &&
+    market === "dk" && facility.id === "dk-odense-havnebad" &&
+    facility.name === "Odense Havnebad" && facility.operator === "Odense Idrætspark" &&
+    facility.municipality === "Odense" && facility.municipalityCode === "461" && facility.sections.length === 1 &&
+    section.id === facility.id && section.name === facility.name && section.address === "Gamle Havnekaj 3, 5000 Odense C" &&
+    section.website === "https://odense-idraetspark.dk/aabningstider-og-info/odense-havnebad" &&
+    section.environment === "outdoor" && section.outdoorStatusRequired === true && !section.reservationOnly;
+  const odense = odenseHarbour || market === "dk" && facility.municipalityCode === "461"
     && /^https:\/\/odense-idraetspark\.dk\/aabningstider-og-info\/svoemmehallen-(?:bolbro|hoejme|klosterbakken|universitetet)$/u.test(section.website);
   const savoy = market === "ax" && facility.id === savoyId && section.website === savoyPoolUrl;
   const mariehamn = market === "ax" && facility.id === "ax-mariebad" && [previousMariebad, mariebad].includes(section.website);

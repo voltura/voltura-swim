@@ -5,7 +5,7 @@ import { marketInventoryDigest, validateMarketCatalogue } from "../scripts/marke
 import { addReviewedVenues } from "../scripts/nordic-reviewed-sections.mjs";
 import { nordicRoute } from "../scripts/nordic-routes.mjs";
 import { hoursFor } from "../src/availability.ts";
-import { assertNorwegianReplay, withoutBoseter } from "./helpers/norwegian-replay.mjs";
+import { assertNorwegianReplay, withoutLaterNorwegianAdditions } from "./helpers/norwegian-replay.mjs";
 
 const ids=["no-klepphallen-symjehall","no-rakkestad-folkebad"];
 const date=new Date("2026-12-31T12:00:00Z");
@@ -13,12 +13,12 @@ const get=id=>structuredClone(seed.facilities.find(f=>f.id===id));
 test("Klepp and Rakkestad are independently located public pools in previously empty municipalities",()=>{
   validateMarketCatalogue("no",seed,true);
   const old=structuredClone(seed);old.facilities=old.facilities.filter(f=>f.id!=="no-brunla-svommehall"&&!ids.includes(f.id)&&!["no-sandefjord-svommehall","no-andebu-svommehall","no-bokemoa-svommehall","no-moheia-bad","no-libadet","no-elvetangenbadet","no-bjorkebadet","no-vossabadet","no-smola-svommehall","no-eid-melhus-svommehall","no-lundamo-svommehall","no-roros-hotell-badeanlegg","no-snasa-svommebasseng","no-oppdal-kulturhus-badeanlegg","no-borkenes-svommehall","no-lillesand-svommehall","no-bomlo-symjehall","no-lundbadet","no-melkarn-svommehall","no-skjak-svommehall","no-dalebadet","no-ostersund-svommehall"].includes(f.id));
-  old.facilities=withoutBoseter(old.facilities);
+  old.facilities=withoutLaterNorwegianAdditions(old.facilities);
   assert.equal(marketInventoryDigest(old),"ca3f1b43bd05117123536a2848c6d63f0a7c96e724fc4df529a9dd8a4264f50f");
   assertNorwegianReplay(old);
   const previous=structuredClone(old.facilities);
   assert.equal(addReviewedVenues(old,seed),true);
-  assert.deepEqual(withoutBoseter(old.facilities.slice(0,previous.length)),previous);
+  assert.deepEqual(withoutLaterNorwegianAdditions(old.facilities.slice(0,previous.length)),previous);
   assert.equal(addReviewedVenues(old,seed),false);
   for(const id of ids){
     const f=get(id),s=f.sections[0],route=nordicRoute("no",f,date);

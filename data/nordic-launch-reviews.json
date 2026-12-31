@@ -5,7 +5,7 @@
   },
   "fi": {
     "reviewedAt": "2026-12-31",
-    "inventorySha256": "7a6503f71f6934b45b792c5f7496a2a6818cf7d8d4d6788faaf9a55844ef7751"
+    "inventorySha256": "d4fd3f186aa652a0b0ec59a1c20de9a9e5601b596a209cfe37fd757c3256b1e4"
   },
   "is": {
     "reviewedAt": "2026-12-31",
@@ -13,6 +13,6 @@
   },
   "no": {
     "reviewedAt": "2026-12-31",
-    "inventorySha256": "8fb8972430e92c0ee88471e09242ad494947acae9b717e6eebad3e61929535e1"
+    "inventorySha256": "623857f8112c5498391532eae648b91f2e0fcdec90266c968f2721b36a8ff947"
   }
 }

@@ -1,5 +1,20 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const danishVisitorReviews = [
+  {
+    sectionId:"dk-odense-havnebad",url:"https://odense-idraetspark.dk/aabningstider-og-info/odense-havnebad",checkedAt:"2026-12-31T13:20:36.758Z",
+    destination:["Odense Havnebad","Odense Idrætspark","461","Odense Havnebad","Gamle Havnekaj 3, 5000 Odense C","outdoor",false],
+    digest:"b04d43989181d344fb01a82da1754f2af13a2f6d20e15b7fff7f3ca36f37759f",
+    supplementalVisit:{prior:{url:"https://odense-idraetspark.dk/aabningstider-og-info/odense-havnebad",checkedAt:"2026-12-10T22:32:00.000Z"},
+      priorNotes:[
+        "Offentlig åbningstid ifølge Odense Idrætsparks kalender for 7. december 2026–28. februar 2027: normalt mandag, onsdag og fredag 06:00–09:30, tirsdag og torsdag 16:00–20:30, lørdag og søndag 08:00–10:30. Adgangen er gratis. Tiderne er kalenderoplysninger, ikke en bekræftelse af aktuel drift.",
+        "Juleprogram 2026/27 ifølge Odense Idrætspark: 24., 26. og 31. december 08:00–10:30; lukket 25. december og 1. januar. Den 6. januar er kalenderens tid 06:00–09:30.",
+        "Motionsbassinet er et klorbassin på 33,3 × 12,5 m, adskilt fra havnevandet. Der er trappe med adgangshensyn, omklædningsrum og sauna. Det er ikke tilladt at hoppe i havnevandet fra Havnebadets område.",
+        "Omklædningsrummene kan benyttes i 30 minutter efter opkald fra bassinet. Om vinteren lukker saunaen 15 minutter efter opkald; om sommeren lukker saunaen og svalegangen en time før opkald."
+      ],
+      proof:"I sommerperioden fra den 1. juni til den 31. august er bassinet opvarmet til min. 20° C. (herefter vejrbestemt). I vinterperioden er bassinet min. 3° C.",
+      note:"Operatøren oplyser en bassinminimumstemperatur på 20 °C fra 1. juni til 31. august og 3 °C i vinterperioden; vandet er ellers vejrafhængigt. Det er ikke den aktuelle målte temperatur."}
+  },
+
   ...[
     ["dk-frederikssund-svoemmehal","Frederikssund Svømmehal","Kornvænget 2c, 3600 Frederikssund"],
     ["dk-slangerup-svoemmehal","Slangerup Svømmehal","Idrætsvej 5, 3550 Slangerup"],

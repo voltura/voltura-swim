@@ -944,15 +944,16 @@ export const danishTicketReviews = [
   {
     sectionId: "dk-bolbro-svoemmehal",
     url: "https://odense-idraetspark.dk/aabningstider-og-info/svoemmehallen-bolbro",
-    checkedAt: "2026-12-30T04:21:10.498Z",
-    proofs: ["Barn* Voksen Pensionist** Entrébillet 22,- 44,- 29,-","Børn under 14 år **Folke- og førtids- og seniorpensionister"],
+    checkedAt: "2026-12-31T13:20:37.412Z",
+    previous:{"url":"https://odense-idraetspark.dk/aabningstider-og-info/svoemmehallen-bolbro","checkedAt":"2026-12-31T12:45:27.066Z","title":"Entré","scope":"Almindelig svømmebillet","prices":["Voksen 44 kr.","Barn under 14 år 22 kr.","Folke-, førtids- og seniorpensionist 29 kr."],"terms":[]},
+    proofs: ["Barn* Voksen Pensionist** Entrébillet 22,- 44,- 29,- 12 turs rabatkort 220,- 440,- 290,- 30 turs rabatkort 450- 900,- 590,- Årskort 1650,- 3300,- 2175,-", "Dankort og MobilePay). Turkort og årskort skal købes via denne side.", "Ledsageren skal være fyldt 18 år, og altid være til stede ved den handicappede.", "Børn under 14 år **Folke- og førtids- og seniorpensionister", "Billetpris med adgang til: Varmtvandsbassin og legeland (max 1 time) Barn* Voksen Pensionist** 1 billet 32,- 64,- 44,-"],
     destination: ["Bolbro Svømmehal","Odense Idrætspark","461","Bolbro Svømmehal","Middelfartsvej 180, 5200 Odense V","indoor",false],
     digest: "527a645eca55969a9319756aec4e9cecd0e3687e05b6e7996b0d30da4bf28b7e",
     offer: {
       title: "Entré",
       scope: "Almindelig svømmebillet",
-      prices: ["Voksen 44 kr.","Barn under 14 år 22 kr.","Folke-, førtids- og seniorpensionist 29 kr."],
-      terms: [],
+      prices: ["Voksen 44 kr.", "Barn under 14 år 22 kr.", "Folke-, førtids- og seniorpensionist 29 kr.", "12 ture voksen/barn/pensionist 440/220/290 kr.", "30 ture voksen/barn/pensionist 900/450/590 kr.", "Årskort voksen/barn/pensionist 3.300/1.650/2.175 kr.", "Varmtvandsbassin og legeland (højst 1 time) – enkelt voksen/barn/pensionist 64/32/44 kr.", "Varmtvandsbassin og legeland (højst 1 time) – 12 ture 640/320/440 kr., 30 ture 1.350/675/920 kr., år 4.400/2.200/3.025 kr. (voksen/barn/pensionist)."],
+      terms: ["Enkeltbillet i automat med Dankort eller MobilePay; tur- og årskort købes online.", "Gratis ledsager mindst 18 år med gyldigt ledsagerkort og den nødvendige NemBillet-profil; gæsten betaler egen entré.", "Børnerabat kræver evt. sygesikringsbevis; pensionist dokumenterer pension med meddelelse højst 1 år gammel."],
     },
   },
   {
@@ -1813,15 +1814,16 @@ export const danishTicketReviews = [
   {
     sectionId: "dk-hoejme-svoemmehal",
     url: "https://odense-idraetspark.dk/aabningstider-og-info/svoemmehallen-hoejme",
-    checkedAt: "2026-12-30T04:21:12.342Z",
-    proofs: ["Barn* Voksen Pensionist** Entrébillet 22,- 44,- 29,-","Børn under 14 år **Folke- og førtids- og seniorpensionister"],
+    checkedAt: "2026-12-31T13:20:37.560Z",
+    previous:{"url":"https://odense-idraetspark.dk/aabningstider-og-info/svoemmehallen-hoejme","checkedAt":"2026-12-31T07:15:47.735Z","title":"Entré","scope":"Almindelig svømmebillet","prices":["Voksen 44 kr.","Barn under 14 år 22 kr.","Folke-, førtids- og seniorpensionist 29 kr."],"terms":[]},
+    proofs: ["Barn* Voksen Pensionist** Entrébillet 22,- 44,- 29,- 12 turs rabatkort 220,- 440,- 290,- 30 turs rabatkort 450- 900,- 590,- Årskort 1650,- 3300,- 2175,-", "Dankort og MobilePay). Turkort og årskort skal købes via denne side.", "Ledsageren skal være fyldt 18 år, og altid være til stede ved den handicappede.", "Børn under 14 år **Folke- og førtids- og seniorpensionister", "Billetpris med adgang til: Varmtvandsbassin (max 1 time) Helsekabine Barn* Voksen Pensionist** 1 billet 32,- 64,- 44,-"],
     destination: ["Højme Svømmehal","Odense Idrætspark","461","Højme Svømmehal","Højmevænget 3B, 5250 Odense SV","indoor",false],
     digest: "baf48027787e58c02e80c4a6c20854d2f7b97e8088830b70fa53485d2d30baf6",
     offer: {
       title: "Entré",
       scope: "Almindelig svømmebillet",
-      prices: ["Voksen 44 kr.","Barn under 14 år 22 kr.","Folke-, førtids- og seniorpensionist 29 kr."],
-      terms: [],
+      prices: ["Voksen 44 kr.", "Barn under 14 år 22 kr.", "Folke-, førtids- og seniorpensionist 29 kr.", "12 ture voksen/barn/pensionist 440/220/290 kr.", "30 ture voksen/barn/pensionist 900/450/590 kr.", "Årskort voksen/barn/pensionist 3.300/1.650/2.175 kr.", "Varmtvandsbassin (højst 1 time) og helsekabine – enkelt voksen/barn/pensionist 64/32/44 kr.", "Varmtvandsbassin (højst 1 time) og helsekabine – 12 ture 640/320/440 kr., 30 ture 1.350/675/920 kr., år 4.400/2.200/3.025 kr. (voksen/barn/pensionist)."],
+      terms: ["Enkeltbillet i automat med Dankort eller MobilePay; tur- og årskort købes online.", "Gratis ledsager mindst 18 år med gyldigt ledsagerkort og den nødvendige NemBillet-profil; gæsten betaler egen entré.", "Børnerabat kræver evt. sygesikringsbevis; pensionist dokumenterer pension med meddelelse højst 1 år gammel."],
     },
   },
   {
@@ -2025,15 +2027,16 @@ export const danishTicketReviews = [
   {
     sectionId: "dk-klosterbakken-svoemmehal",
     url: "https://odense-idraetspark.dk/aabningstider-og-info/svoemmehallen-klosterbakken",
-    checkedAt: "2026-12-30T04:21:14.014Z",
-    proofs: ["Barn* Voksen Pensionist** Entrébillet 22,- 44,- 29,-"],
+    checkedAt: "2026-12-31T13:20:37.752Z",
+    previous:{"url":"https://odense-idraetspark.dk/aabningstider-og-info/svoemmehallen-klosterbakken","checkedAt":"2026-12-30T19:15:20.897Z","title":"Entré","scope":"Almindelig svømmebillet","prices":["Voksen 44 kr.","Barn 22 kr.","Pensionist 29 kr."],"terms":[]},
+    proofs: ["Barn* Voksen Pensionist** Entrébillet 22,- 44,- 29,- 12 turs rabatkort 220,- 440,- 290,- 30 turs rabatkort 450- 900,- 590,- Årskort 1650,- 3300,- 2175,-", "Dankort og MobilePay). Turkort og årskort skal købes via denne side.", "Ledsageren skal være fyldt 18 år, og altid være til stede ved den handicappede.", "Billetpris med adgang til: Relax balkon (wellness afdeling) Barn* Voksen Pensionist** 1 billet 32,- 64,- 44,-"],
     destination: ["Klosterbakken Svømmehal","Odense Idrætspark","461","Klosterbakken Svømmehal","Klosterbakken 5, 5000 Odense C","indoor",false],
     digest: "48aa0862a2b074068e1c1caf7588ac5a29db4c9e83dd186bcfbecb2f947ec49e",
     offer: {
       title: "Entré",
       scope: "Almindelig svømmebillet",
-      prices: ["Voksen 44 kr.","Barn 22 kr.","Pensionist 29 kr."],
-      terms: [],
+      prices: ["Voksen 44 kr.", "Barn 22 kr.", "Pensionist 29 kr.", "12 ture voksen/barn/pensionist 440/220/290 kr.", "30 ture voksen/barn/pensionist 900/450/590 kr.", "Årskort voksen/barn/pensionist 3.300/1.650/2.175 kr.", "Relaxbalkon – enkelt voksen/barn/pensionist 64/32/44 kr.", "Relaxbalkon – 12 ture 640/320/440 kr., 30 ture 1.350/675/920 kr., år 4.400/2.200/3.025 kr. (voksen/barn/pensionist)."],
+      terms: ["Enkeltbillet i automat med Dankort eller MobilePay; tur- og årskort købes online.", "Gratis ledsager mindst 18 år med gyldigt ledsagerkort og den nødvendige NemBillet-profil; gæsten betaler egen entré."],
     },
   },
   {
@@ -3158,15 +3161,16 @@ export const danishTicketReviews = [
   {
     sectionId: "dk-universitetet-svoemmehal",
     url: "https://odense-idraetspark.dk/aabningstider-og-info/svoemmehallen-universitetet",
-    checkedAt: "2026-12-30T04:21:17.598Z",
-    proofs: ["Barn* Voksen Pensionist** Entrébillet 22,- 44,- 29,-"],
+    checkedAt: "2026-12-31T13:20:37.904Z",
+    previous:{"url":"https://odense-idraetspark.dk/aabningstider-og-info/svoemmehallen-universitetet","checkedAt":"2026-12-31T06:15:08.260Z","title":"Entré","scope":"Almindelig svømmebillet","prices":["Voksen 44 kr.","Barn 22 kr.","Pensionist 29 kr."],"terms":[]},
+    proofs: ["Barn* Voksen Pensionist** Entrébillet 22,- 44,- 29,- 12 turs rabatkort 220,- 440,- 290,- 30 turs rabatkort 450- 900,- 590,- Årskort 1650,- 3300,- 2175,-", "Dankort og MobilePay). Turkort og årskort skal købes via denne side.", "Ledsageren skal være fyldt 18 år, og altid være til stede ved den handicappede."],
     destination: ["Universitetets Svømmehal","Odense Idrætspark","461","Universitetets Svømmehal","Campusvej 55, 5230 Odense M","indoor",false],
     digest: "4b9434f5915627f4edf0d078bdedfbd4133ec3920b1d150799c7a401a23cc22b",
     offer: {
       title: "Entré",
       scope: "Almindelig svømmebillet",
-      prices: ["Voksen 44 kr.","Barn 22 kr.","Pensionist 29 kr."],
-      terms: [],
+      prices: ["Voksen 44 kr.", "Barn 22 kr.", "Pensionist 29 kr.", "12 ture voksen/barn/pensionist 440/220/290 kr.", "30 ture voksen/barn/pensionist 900/450/590 kr.", "Årskort voksen/barn/pensionist 3.300/1.650/2.175 kr."],
+      terms: ["Enkeltbillet i automat med Dankort eller MobilePay; tur- og årskort købes online.", "Gratis ledsager mindst 18 år med gyldigt ledsagerkort og den nødvendige NemBillet-profil; gæsten betaler egen entré."],
     },
   },
   {

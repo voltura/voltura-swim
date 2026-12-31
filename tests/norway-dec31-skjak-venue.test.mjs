@@ -4,14 +4,14 @@ import seed from "../public/pilots/no/catalog.v1.json" with {type:"json"};
 import { marketInventoryDigest, validateMarketCatalogue } from "../scripts/market-catalogue.mjs";
 import { nordicRoute } from "../scripts/nordic-routes.mjs";
 import { hoursFor } from "../src/availability.ts";
-import { assertNorwegianReplay, withoutBoseter } from "./helpers/norwegian-replay.mjs";
+import { assertNorwegianReplay, withoutLaterNorwegianAdditions } from "./helpers/norwegian-replay.mjs";
 import { nordicReviewedArticles } from "../scripts/nordic-reviewed-articles.mjs";
 const id="no-skjak-svommehall",now=new Date("2026-12-31T14:00:00Z");
 const get=()=>structuredClone(seed.facilities.find(f=>f.id===id));
 test("Skjåk's newly renovated public pool uses the actual hall address rather than the municipal office",()=>{
   validateMarketCatalogue("no",seed,true);
   const old=structuredClone(seed); old.facilities=old.facilities.filter(f=>f.id!=="no-brunla-svommehall"&&f.id!==id&&f.id!=="no-dalebadet"&&f.id!=="no-ostersund-svommehall");
-  old.facilities=withoutBoseter(old.facilities);
+  old.facilities=withoutLaterNorwegianAdditions(old.facilities);
   assert.equal(marketInventoryDigest(old),"6a80278c45932e091f3d9d3516e4c76a95ed26afb2e5333e55e2b203b8bc46e5");
   assertNorwegianReplay(old);
   const f=get(),s=f.sections[0],r=nordicRoute("no",f,now).norwegian;

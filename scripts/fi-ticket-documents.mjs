@@ -37,7 +37,7 @@ function matches(item, section) {
 // The old edition may have been a PDF, a price poster or a superseded
 // municipality decision. Its complete archived row (including the old URL
 // and timestamp) is pinned so later operator corrections always take priority.
-function matchOffer(item, section) {
+function matchOffer(item, section, checkedAt) {
   // Tammisaari's old row concerns lane hire. Add the public entrance
   // separately only when that exact rental is still the sole known rate.
   // Either service can reach its scheduled slot first.
@@ -56,6 +56,17 @@ function matchOffer(item, section) {
       row.section === item.section && row.url === url && !row.separate);
     if (rental && isDeepStrictEqual(terms, rental.offer)) return entry;
   }
+  // These two January 4 Mikkeli editions supersede a still-renewable
+  // prior document. An exact canonical previous offer may be rechecked
+  // before the effective date without changing any substantive field.
+  // Do not authorize other source migrations with this exception.
+  if (item.from === "2027-01-04" &&
+      item.url === "https://mikkeli.fi/wp-content/uploads/2026/11/Liikuntapalveluiden-hinnasto-2027-1-1.pdf" &&
+      ((item.section === "fi-naisvuoren-uimahalli" && url === "https://mikkeli.fi/wp-content/uploads/2024/12/NV-hinnasto-KEVAT-2025.jpg") ||
+       (item.section === "fi-viihdeuimala-rantakeidas" && url === "https://mikkeli.fi/wp-content/uploads/2025/01/RK-hinnasto-2025.pdf")) &&
+      url === item.formerUrl && item.formerOffer &&
+      Date.parse(entry.checkedAt) < Date.parse(checkedAt) &&
+      isDeepStrictEqual(item.formerOffer, terms)) return entry;
   if (url === item.formerUrl && digest(JSON.stringify(entry, Object.keys(entry).sort())) === item.formerDigest) {
     return entry;
   }
@@ -68,7 +79,7 @@ export function finnishTicketDocuments(market, facility, checkedAt, planning = f
     const section = facility.sections.find(s => s.id === item.section);
     if (item.market !== market || item.code !== facility.municipalityCode || !matches(item, section) ||
         (item.owner && (facility.name !== item.owner || facility.operator !== item.operator)) ||
-        !current(item, checkedAt) || !matchOffer(item, section) ||
+        !current(item, checkedAt) || !matchOffer(item, section, checkedAt) ||
         (!planning && reviewSlot(checkedAt) % 24 !== slots.get(item.url))) continue;
     result.push({ sectionId: section.id, url: item.url, keys: ["admission"], item,
       ...(item.listing && { readDocument: (url, fetchImpl) => readFinnishTicketDocument(item, url, fetchImpl) }) });
@@ -77,7 +88,7 @@ export function finnishTicketDocuments(market, facility, checkedAt, planning = f
 }
 
 function install(item, section, checkedAt) {
-  const entry = matchOffer(item, section);
+  const entry = matchOffer(item, section, checkedAt);
   if (!entry) return false;
   const adding = item.separate && entry.url === item.formerUrl;
   if (!adding && !(Date.parse(entry.checkedAt) < Date.parse(checkedAt))) return false;

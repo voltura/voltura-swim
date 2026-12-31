@@ -4,14 +4,14 @@ import seed from "../public/pilots/no/catalog.v1.json" with {type:"json"};
 import { marketInventoryDigest, validateMarketCatalogue } from "../scripts/market-catalogue.mjs";
 import { nordicRoute } from "../scripts/nordic-routes.mjs";
 import { hoursFor } from "../src/availability.ts";
-import { assertNorwegianReplay, withoutBoseter } from "./helpers/norwegian-replay.mjs";
+import { assertNorwegianReplay, withoutLaterNorwegianAdditions } from "./helpers/norwegian-replay.mjs";
 import { nordicReviewedArticles } from "../scripts/nordic-reviewed-articles.mjs";
 const id="no-lundbadet",now=new Date("2026-12-31T14:00:00Z");
 const get=()=>structuredClone(seed.facilities.find(f=>f.id===id));
 test("Lundbadet is a public destination at Moi, but conflicting therapy pool temperatures remain unknown",()=>{
   validateMarketCatalogue("no",seed,true);
   const old=structuredClone(seed); old.facilities=old.facilities.filter(f=>f.id!=="no-brunla-svommehall"&&f.id!==id&&f.id!=="no-melkarn-svommehall"&&f.id!=="no-skjak-svommehall"&&f.id!=="no-dalebadet"&&f.id!=="no-ostersund-svommehall");
-  old.facilities=withoutBoseter(old.facilities);
+  old.facilities=withoutLaterNorwegianAdditions(old.facilities);
   assert.equal(marketInventoryDigest(old),"71bfdd2ec8f3ec7e17ab7d096af9e81368ec429e1b6d52802f5c880bb3f7adfd");
   assertNorwegianReplay(old);
   const f=get(),s=f.sections[0],r=nordicRoute("no",f,now).norwegian;

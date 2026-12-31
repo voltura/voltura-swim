@@ -4,7 +4,7 @@ import seed from "../public/pilots/no/catalog.v1.json" with {type:"json"};
 import { marketInventoryDigest, validateMarketCatalogue } from "../scripts/market-catalogue.mjs";
 import { nordicRoute } from "../scripts/nordic-routes.mjs";
 import { hoursFor } from "../src/availability.ts";
-import { assertNorwegianReplay, withoutBoseter } from "./helpers/norwegian-replay.mjs";
+import { assertNorwegianReplay, withoutLaterNorwegianAdditions } from "./helpers/norwegian-replay.mjs";
 import { nordicReviewedArticles } from "../scripts/nordic-reviewed-articles.mjs";
 
 const id="no-roros-hotell-badeanlegg",now=new Date("2026-12-31T14:00:00Z");
@@ -13,7 +13,7 @@ const get=()=>structuredClone(seed.facilities.find(f=>f.id===id));
 test("Røros Hotell admits day guests and identifies the indoor water area without transferring hotel-only offers",()=>{
   validateMarketCatalogue("no",seed,true);
   const old=structuredClone(seed); old.facilities=old.facilities.filter(f=>f.id!=="no-brunla-svommehall"&&f.id!==id&&f.id!=="no-snasa-svommebasseng"&&f.id!=="no-oppdal-kulturhus-badeanlegg"&&f.id!=="no-borkenes-svommehall"&&f.id!=="no-lillesand-svommehall"&&f.id!=="no-bomlo-symjehall"&&f.id!=="no-lundbadet"&&f.id!=="no-melkarn-svommehall"&&f.id!=="no-skjak-svommehall"&&f.id!=="no-dalebadet"&&f.id!=="no-ostersund-svommehall");
-  old.facilities=withoutBoseter(old.facilities);
+  old.facilities=withoutLaterNorwegianAdditions(old.facilities);
   assert.equal(marketInventoryDigest(old),"cc63078b946dd1cbefab091f2dff54f3fec04c85ec68ae914223e4235cdeec4d");
   assertNorwegianReplay(old);
   const f=get(),s=f.sections[0],r=nordicRoute("no",f,now).norwegian;

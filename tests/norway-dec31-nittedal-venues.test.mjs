@@ -4,7 +4,7 @@ import seed from "../public/pilots/no/catalog.v1.json" with {type:"json"};
 import { marketInventoryDigest, validateMarketCatalogue } from "../scripts/market-catalogue.mjs";
 import { nordicRoute } from "../scripts/nordic-routes.mjs";
 import { hoursFor } from "../src/availability.ts";
-import { assertNorwegianReplay, withoutBoseter } from "./helpers/norwegian-replay.mjs";
+import { assertNorwegianReplay, withoutLaterNorwegianAdditions } from "./helpers/norwegian-replay.mjs";
 import { nittedalCalendarFingerprint, parseNittedalCalendar, nittedalUrl, nittedalCalendar } from "../scripts/norwegian-nittedal-calendar.mjs";
 
 const ids=["no-libadet","no-elvetangenbadet"], date=new Date("2026-12-31T13:00:00Z");
@@ -13,7 +13,7 @@ const get=id=>structuredClone(seed.facilities.find(f=>f.id===id));
 test("Nittedal's two public folkebad are distinct from Rotnesbadet, with precise public facility addresses",()=>{
   validateMarketCatalogue("no",seed,true);
   const old=structuredClone(seed); old.facilities=old.facilities.filter(f=>f.id!=="no-brunla-svommehall"&&!ids.includes(f.id)&&!["no-bjorkebadet","no-vossabadet","no-smola-svommehall","no-eid-melhus-svommehall","no-lundamo-svommehall","no-roros-hotell-badeanlegg","no-snasa-svommebasseng","no-oppdal-kulturhus-badeanlegg","no-borkenes-svommehall","no-lillesand-svommehall","no-bomlo-symjehall","no-lundbadet","no-melkarn-svommehall","no-skjak-svommehall","no-dalebadet","no-ostersund-svommehall"].includes(f.id));
-  old.facilities=withoutBoseter(old.facilities);
+  old.facilities=withoutLaterNorwegianAdditions(old.facilities);
   assert.equal(marketInventoryDigest(old),"f2446d587f7fc318129d2760154b1e35d36e731b1827a2098825515afae2cfea");
   assertNorwegianReplay(old);
   assert.deepEqual(seed.facilities.filter(f=>f.municipalityCode==="3232").map(f=>f.id),ids);

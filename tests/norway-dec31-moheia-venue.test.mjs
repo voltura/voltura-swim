@@ -5,7 +5,7 @@ import { marketInventoryDigest, validateMarketCatalogue } from "../scripts/marke
 import { addReviewedVenues } from "../scripts/nordic-reviewed-sections.mjs";
 import { nordicRoute } from "../scripts/nordic-routes.mjs";
 import { hoursFor } from "../src/availability.ts";
-import { assertNorwegianReplay, withoutBoseter } from "./helpers/norwegian-replay.mjs";
+import { assertNorwegianReplay, withoutLaterNorwegianAdditions } from "./helpers/norwegian-replay.mjs";
 import { nordicReviewedArticles } from "../scripts/nordic-reviewed-articles.mjs";
 import { recordNordicPoolReview } from "../scripts/nordic-reviewed-pools.mjs";
 
@@ -14,12 +14,12 @@ const get=()=>structuredClone(seed.facilities.find(f=>f.id===id));
 test("Moheia is a public venue in a previously empty municipality, with exact national address point and no presumed mandatory booking",()=>{
   validateMarketCatalogue("no",seed,true);
   const old=structuredClone(seed);old.facilities=old.facilities.filter(f=>f.id!=="no-brunla-svommehall"&&f.id!==id&&!["no-libadet","no-elvetangenbadet","no-bjorkebadet","no-vossabadet","no-smola-svommehall","no-eid-melhus-svommehall","no-lundamo-svommehall","no-roros-hotell-badeanlegg","no-snasa-svommebasseng","no-oppdal-kulturhus-badeanlegg","no-borkenes-svommehall","no-lillesand-svommehall","no-bomlo-symjehall","no-lundbadet","no-melkarn-svommehall","no-skjak-svommehall","no-dalebadet","no-ostersund-svommehall"].includes(f.id));
-  old.facilities=withoutBoseter(old.facilities);
+  old.facilities=withoutLaterNorwegianAdditions(old.facilities);
   assert.equal(marketInventoryDigest(old),"990b242bbbe7adcee6ad0e7574b28a7f75f438415686d99e58a737567c6044a4");
   assertNorwegianReplay(old);
   const previous=structuredClone(old.facilities);
   assert.equal(addReviewedVenues(old,seed),true);
-  assert.deepEqual(withoutBoseter(old.facilities.slice(0,previous.length)),previous);
+  assert.deepEqual(withoutLaterNorwegianAdditions(old.facilities.slice(0,previous.length)),previous);
   assert.equal(addReviewedVenues(old,seed),false);
   const f=get(),s=f.sections[0],route=nordicRoute("no",f,date);
   assert.ok(route.norwegian.matches(f,s));

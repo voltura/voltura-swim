@@ -1,5 +1,11 @@
 // Individual basin details as shown on the operator page at the listed review date.
 export const norwegianPoolReviews = [
+  { sectionId:"no-sagene-folkebad",
+    destination:["Sagene Folkebad","Oslo Badstuforening","0301","Sagene Folkebad","Sandakerveien 3, 0473 Oslo","indoor",false],
+    url:"https://oslobadstuforening.no/sagene-folkebad/",
+    checkedAt:"2026-12-31T13:20:57.908Z",digest:"d8af42302c1b0351aeaf14f784c9ec95a1c5cfb04d0ee5344cdf218e98d50470",
+    inventory:[],pools:[{name:"Svømmebasseng",kind:"leisure",add:true,measuredLength:12.5,width:6,
+      proof:"klassisk svømmebasseng (12,5 x 6 m) under mange av badstuøktene."}] },
   // The November 2026 federation event specifies 25 m; the club's
   // invitation independently pins its venue to Gulsetringen 165.
   { sectionId:"no-gulset-svommehall",website:"https://skienfritidspark.no/aktiviteter/haller-og-utleie/kommunale-haller",

@@ -5,7 +5,7 @@ import { marketInventoryDigest, validateMarketCatalogue } from "../scripts/marke
 import { addReviewedVenues } from "../scripts/nordic-reviewed-sections.mjs";
 import { nordicRoute } from "../scripts/nordic-routes.mjs";
 import { hoursFor } from "../src/availability.ts";
-import { assertNorwegianReplay, withoutBoseter } from "./helpers/norwegian-replay.mjs";
+import { assertNorwegianReplay, withoutLaterNorwegianAdditions } from "./helpers/norwegian-replay.mjs";
 import { nesoddenEventUrl, nesoddenEventDocument } from "../scripts/norwegian-nesodden-event.mjs";
 import { reviewedArticleFingerprint } from "../scripts/nordic-review-article-source.mjs";
 import { norwegianScheduleDocument } from "../scripts/norwegian-winter-hours.mjs";
@@ -26,12 +26,12 @@ const sample='<html><head><title>Friskus - Nesodden folkebad - Sunnaas - Arrange
 test("Nesodden is one exactly scoped public municipal event with no presumed water accessibility",()=>{
   validateMarketCatalogue("no",seed,true);
   const old=structuredClone(seed);old.facilities=old.facilities.filter(f=>f.id!=="no-brunla-svommehall"&&f.id!==id&&!["no-klepphallen-symjehall","no-rakkestad-folkebad","no-sandefjord-svommehall","no-andebu-svommehall","no-bokemoa-svommehall","no-moheia-bad","no-libadet","no-elvetangenbadet","no-bjorkebadet","no-vossabadet","no-smola-svommehall","no-eid-melhus-svommehall","no-lundamo-svommehall","no-roros-hotell-badeanlegg","no-snasa-svommebasseng","no-oppdal-kulturhus-badeanlegg","no-borkenes-svommehall","no-lillesand-svommehall","no-bomlo-symjehall","no-lundbadet","no-melkarn-svommehall","no-skjak-svommehall","no-dalebadet","no-ostersund-svommehall"].includes(f.id));
-  old.facilities=withoutBoseter(old.facilities);
+  old.facilities=withoutLaterNorwegianAdditions(old.facilities);
   assert.equal(marketInventoryDigest(old),"4666dc4490fd0d16c3515654be722403a6f5161bf329adb1f0bb2f24703eeddd");
   assertNorwegianReplay(old);
   const previous=structuredClone(old.facilities);
   assert.equal(addReviewedVenues(old,seed),true);
-  assert.deepEqual(withoutBoseter(old.facilities.slice(0,previous.length)),previous);
+  assert.deepEqual(withoutLaterNorwegianAdditions(old.facilities.slice(0,previous.length)),previous);
   assert.equal(addReviewedVenues(old,seed),false);
   const f=get(),s=f.sections[0],route=nordicRoute("no",f,new Date(before));
   assert.ok(route.norwegian.matches(f,s));
