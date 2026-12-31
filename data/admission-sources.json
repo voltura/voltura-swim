@@ -4682,6 +4682,12 @@
   ],
   "hotell-havsbaden-grisslehamn": [
     {
+      "url": "https://hotellhavsbaden.se/spa",
+      "title": "Dagspa – heldag, lunch och ritual",
+      "format": "havsbadenDaySpa",
+      "requiredPriceRows": 8
+    },
+    {
       "url": "https://secure.techotel.dk/Halls/HallsStart.aspx?bookmode=23&lang=sv&hotelid=98536&trackno=301",
       "title": "Boka dagspa och se pris"
     }

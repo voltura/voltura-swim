@@ -4,6 +4,8 @@ export const kallanRelaxUrl = "https://kallanhotel.com/relax";
 
 const vidaContent = "https://c--aa9a80bc-45c7-4f47-a288-fd834462352f-prod.lovable.cloud/rest/v1/site_content";
 export const vidaSpaUrl = "https://www.sodraberget.se/spa/";
+export const havsbadenSpaUrl = "https://hotellhavsbaden.se/spa";
+const havsbadenPublicApi = "https://ppmfzxvvolobufdehxoz.supabase.co/rest/v1/";
 
 const sources = new Map([
   ["https://www.hotellostersund.se/spa", { marker: "h1", title: "Cloud Spa" }],
@@ -18,6 +20,12 @@ const sources = new Map([
   ["https://www.sodraberget.se/spa/spa-lounge", {
     marker: "h1", title: "Spa Lounge", contentApi: vidaContent,
     shellTitle: "Hotell Södra Berget | Spa & Konferens i Sundsvall",
+  }],
+  [havsbadenSpaUrl, {
+    marker: "article h3", title: "Dagspa Sand",
+    shellTitle: "Hotell Havsbaden | Spahotell nära Stockholm i Roslagen",
+    contentApis: ["page_visibility", "theme_settings", "seo_metadata", "site_content", "spa_packages"]
+      .map(path => havsbadenPublicApi + path),
   }],
   [kallanRelaxUrl, { marker: "section p", title: "Daggäster är välkomna" }],
 ]);
@@ -37,16 +45,16 @@ export function hotelSpaBrowserSource(url, html, read = readHotelSpaPage) {
   return read(url, source);
 }
 
-async function readHotelSpaPage(url, { marker, title, contentApi }) {
+async function readHotelSpaPage(url, { marker, title, contentApi, contentApis = contentApi ? [contentApi] : [] }) {
   const { chromium } = await import("playwright");
   const browser = await chromium.launch({ timeout: 15_000 });
   try {
     const origin = new URL(url).origin;
     const page = await browser.newPage({ locale: "sv-SE", timezoneId: "Europe/Stockholm", serviceWorkers: "block" });
     const isContentRequest = request => {
-      if (!contentApi || !["fetch", "xhr"].includes(request.resourceType())) return false;
+      if (!contentApis.length || !["fetch", "xhr"].includes(request.resourceType())) return false;
       const { origin, pathname } = new URL(request.url());
-      return origin + pathname === contentApi;
+      return contentApis.includes(origin + pathname);
     };
     let contentFailed = false;
     page.on("requestfailed", request => { if (isContentRequest(request)) contentFailed = true; });

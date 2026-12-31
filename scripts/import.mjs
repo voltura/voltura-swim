@@ -40,7 +40,7 @@ import admissionSources from "../data/admission-sources.json" with { type: "json
 import { refreshAdmission } from "./admission.mjs";
 import accessibilitySources from "../data/accessibility-sources.json" with { type: "json" };
 import { refreshReviewedAccessibility } from "./reviewed-accessibility.mjs";
-import { hotelSpaBrowserSource, kallanRelaxUrl, vidaSpaUrl } from "./hotel-spa-browser-source.mjs";
+import { hotelSpaBrowserSource, kallanRelaxUrl, vidaSpaUrl, havsbadenSpaUrl } from "./hotel-spa-browser-source.mjs";
 
 const checkedIn = new URL("../public/data/catalog.v1.json", import.meta.url);
 const target = process.env.SWIM_DATA_DIR
@@ -189,7 +189,7 @@ async function downloadOfficial(url, format, init, bookVisit) {
   };
   try {
     const value = await request();
-    if ((url !== kallanRelaxUrl && url !== vidaSpaUrl) || format !== "text" || options.method && options.method !== "GET") return value;
+    if ((![kallanRelaxUrl, vidaSpaUrl, havsbadenSpaUrl].includes(url)) || format !== "text" || options.method && options.method !== "GET") return value;
     return await (hotelSpaBrowserSource(url, value) ?? value);
   } catch (error) {
     if (error instanceof SourceWriteRedirect) throw error;

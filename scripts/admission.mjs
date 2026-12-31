@@ -15,6 +15,7 @@ import { collectTrampoolinCourseAdmission } from "./trampoolin-course-admission.
 import { collectAquaBarnCourseAdmission } from "./aquabarn-course-admission.mjs";
 import { collectMedleyCourseAdmission } from "./medley-course-admission.mjs";
 import { collectAndrumRetreatAdmission } from "./andrum-retreat-admission.mjs";
+import { parseHavsbadenAdmission } from "./havsbaden-admission.mjs";
 import { parseStockholmSwimPasses } from "./stockholm-swim-pass-admission.mjs";
 
 const headings = "h1,h2,h3,h4,h5,h6";
@@ -349,6 +350,8 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
     values = await collectMonaCourseAdmission(rule, fetchOfficial, today);
   } else if (active && rule.format === "bokaSeCards") {
     values = bokaSeAdmission(await fetchOfficial(rule.url), rule);
+  } else if (active && rule.format === "havsbadenDaySpa") {
+    values = parseHavsbadenAdmission(await fetchOfficial(rule.url), rule);
   } else if (active && rule.format === "bookVisitLink") {
     values = bookVisitLink(await fetchOfficial(rule.url), rule);
   } else if (active && rule.format === "bookVisit") {

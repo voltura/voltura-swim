@@ -9,6 +9,7 @@ const local=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Copenhagen"});
 const reviewed="2026-12-31";
 const closedText="Sundby Bad er lukket grundet skadedyr. Operatøren har endnu ikke oplyst en genåbningsdato.";
 const babyText="Babybassinet er desværre ude af drift.";
+const bookedBabyPool=base+"svoemmeanlaeg/svoemmehaller/oebro-hallen/babybassin";
 const towerText="5 og 10 m springtårnet er lukket, mens det afventer sikkerhedsgodkendelse. Meddelelsen omfatter ikke 1- og 3 m-vipperne.";
 const oldTower="1 og 3m vipper, (5 og 10m springtårn lukket pga. afventende sikkerhedsgodkendelse)";
 const hidden="[hidden],[inert],[aria-hidden=true i],s,del,strike,template";
@@ -78,7 +79,17 @@ export function applyCopenhagenOperatingNotice(section,status,confirmedHours=fal
   const baby=original.find(n=>managed(n,babyText,status));
   const tower=original.find(n=>managed(n,towerText,status));
   const keep=original.filter(n=>!managed(n,babyText,status)&&!managed(n,towerText,status));
-  if(status.babyClosed)keep.push(ownNotice(status,babyText,baby));
+  if(status.babyClosed){
+    // The verified self-service babyswimming offering refers to the
+    // separately booked baby pool, which is currently unavailable. Do not
+    // erase that standing evidence or infer a closure of ordinary pools.
+    // A separately verified programme must not be masked by this one
+    // pool outage, even if it is in the same catalogue section.
+    const fact=section.amenities.babysim;
+    const independent=fact?.available===true&&fact.source?.url&&fact.source.url!==bookedBabyPool&&
+      (!fact.validTo||status.today<=fact.validTo);
+    keep.push(ownNotice(status,babyText,baby,independent?{}:{unavailableAmenities:["babysim"]}));
+  }
   else if(baby&&!confirmedHours)keep.push(baby);
   // A removed facilities note is not proof of a safety approval.
   // Never infer that the 5/10 m tower reopened from an absent sentence.
