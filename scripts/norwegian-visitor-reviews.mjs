@@ -1,5 +1,9 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  // Bergen municipality explicitly distinguishes basin access and changing facilities.
+  {"sectionId":"no-ortun","destination":["Ortun svømmehall","Bergen kommune","4601","Ortun svømmehall","Torgny Segerstedts vei 14, 5143 Fyllingsdalen","indoor",false],"url":"https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller","checkedAt":"2026-12-31T18:44:27.471Z","digest":"f08b37276acd334078a63959a3327ee87721a01cb7ac5e213eaeddba04c63cc0","amenities":{"accessible":"Rampe ned i opplæringsbassenget. Hev og senk bunn i begge bassengene. Hallen har egen garderobe for forflytningshemmede."},"previousAvailable":{"accessible":{"available":true,"source":{"url":"https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller","checkedAt":"2026-12-07T18:50:06.463Z"}}},"amenityGuidance":{"accessible":"Rampe i opplæringsbassenget, ikke bekreftet i treningsbassenget. Heis fra parkeringsplass, hev- og senkbar bunn i begge basseng og egen tilrettelagt garderobe. Avklar behov for hjelp med hallen."}},
+  {"sectionId":"no-stemmemyren-svommehall","destination":["Stemmemyren svømmehall","Bergen kommune","4601","Stemmemyren svømmehall","Øyjordsveien 2, 5038 Bergen","indoor",false],"url":"https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller","checkedAt":"2026-12-31T18:44:27.471Z","digest":"f08b37276acd334078a63959a3327ee87721a01cb7ac5e213eaeddba04c63cc0","amenities":{"accessible":"Ring 53035690 lørdag og søndag for å få åpnet bom inn til anlegget. Stolheis ned i bassenget. Tilgang til tribunen for forflytningshemmede. Hallen har ikke egen garderobe for forflytningshemmede."},"previousAvailable":{"accessible":{"available":true,"source":{"url":"https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller","checkedAt":"2026-12-07T18:50:06.463Z"}}},"amenityGuidance":{"accessible":"Stolheis ned i bassenget og tilgang til tribunen. Ingen egen tilrettelagt garderobe. Ring 53035690 lørdag og søndag for å åpne parkeringsbommen; avklar behov for hjelp."}},
+  {"sectionId":"no-slatthaughallen","destination":["Slåtthaughallen","Bergen kommune","4601","Slåtthaughallen","Slåtthaugvegen 142, 5222 Nesttun","indoor",false],"url":"https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller","checkedAt":"2026-12-31T18:44:27.471Z","digest":"f08b37276acd334078a63959a3327ee87721a01cb7ac5e213eaeddba04c63cc0","amenities":{"accessible":"Automatisk døråpner hoveddør. Stolheis ned i bassenget. Tilgang til tribunen for forflytningshemmede. Hallen har ikke egen garderobe for forflytningshemmede."},"previousAvailable":{"accessible":{"available":true,"source":{"url":"https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller","checkedAt":"2026-12-07T18:50:06.463Z"}}},"amenityGuidance":{"accessible":"Stolheis ned i bassenget, automatisk hoveddør og tilgang til tribunen. Ingen egen tilrettelagt garderobe. Avklar behov for hjelp med hallen."}},
   { sectionId:"no-kippermoen-idrettssenter",website:"https://www.fritidivefsn.no/aktivitet/svommehall/",
     destination:["Kippermoen folkebad","Vefsn kommune","1824","Kippermoen folkebad","Kippermovegen 30, 8661 Mosjøen","indoor",false],
     url:"https://kippermoen.no/artikler/alle-kan-leie-treningsrom-p%C3%A5-kippermoen",checkedAt:"2026-12-31T18:07:05.951Z",
@@ -596,12 +600,13 @@ export const norwegianVisitorReviews = [
   },
   {
     sectionId: "no-astveit-svommehall",
-    visitProof: "Barn under tolv år har kun adgang til svømmehallen sammen med en voksen.",
-    note: "Barn under 12 år må ha med en voksen i svømmehallen.",
+    visitProof: "Automatisk døråpner hoveddør. Tilgang til tribunen for forflytningshemmede. Hallen har ikke egen garderobe for forflytningshemmede.",
+    previousVisitNote: "Barn under 12 år må ha med en voksen i svømmehallen.",
+    note: "Barn under 12 år må ha med en voksen i svømmehallen. Automatisk hoveddør og tilgang til tribunen; ingen egen tilrettelagt garderobe. Adgang ned i bassenget er ikke bekreftet.",
     destination: ["Åstveit svømmehall","Bergen kommune","4601","Åstveit svømmehall","Tertnesveien 31, 5113 Bergen","indoor",false],
     digest: "f08b37276acd334078a63959a3327ee87721a01cb7ac5e213eaeddba04c63cc0",
     url: "https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",
-    checkedAt: "2026-12-30T04:22:04.732Z",
+    checkedAt: "2026-12-31T18:44:27.471Z",
   },
   {
     sectionId: "no-atlanterhavsbadet",
