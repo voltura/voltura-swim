@@ -68,3 +68,28 @@ test("Lohja refuses missing or altered holiday document",()=>{
   assert.equal(route.matches(f,f.sections[0]),true);
   assert.throws(()=>route.parse(projected(id+"-hours"),source,id,{bytes:new Uint8Array([0])}),/holiday schedule changed/u);
 });
+
+test("Oulainen re-linked byte-identical Christmas poster refreshes only its four reviewed weeks", () => {
+  const id="fi-uimahalli-lahde";
+  const f=JSON.parse(read(new URL(id+".facility.json",dir),"utf8")),s=f.sections[0];
+  const html=read(new URL(id+".fixture.html",dir),"utf8");
+  const poster="/sites/oulainen.fi/files/Uimahalli%20L%C3%A4hde/JOULU%202026%20%281%29_0.jpg";
+  const source={url:s.website,checkedAt:"2026-12-31T18:42:00.000Z"};
+  const route=p1JanuaryMunicipalRoute(finnishPools.find(p=>p.id===id),source.checkedAt);
+  const mounted=html.replace("</main>",'<img src="'+poster+'"></main>');
+  const before=route.parse(html,{...source,checkedAt:"2026-12-31T18:40:00.000Z"},id);
+  const verified=route.parse(mounted,source,id);
+  assert.equal(verified.hours.length,before.hours.length);
+  assert.deepEqual(verified.hours.slice(0,2),before.hours.slice(0,2));
+  for (const [i,group] of verified.hours.slice(2,10).entries()) {
+    assert.deepEqual(group,{...before.hours[i+2],source:{url:source.url,checkedAt:"2026-12-31T18:40:43.199Z"}});
+  }
+  assert.ok(verified.hours.slice(10).every(h=>h.source.checkedAt===source.checkedAt));
+  assert.deepEqual(verified.exceptions,before.exceptions);
+  assert.equal(route.ownsPrevious(s,verified,source.checkedAt),true);
+  s.hours=verified.hours;s.exceptions=verified.exceptions;s.sources.hours=source;
+  assert.equal(route.ownsPrevious(s,verified,source.checkedAt),true);
+  assert.throws(()=>route.parse(html,source,id),/poster link changed/);
+  assert.throws(()=>route.parse(mounted.replace("<img","<img hidden"),source,id),/poster link changed/);
+  assert.throws(()=>route.parse(mounted.replace("_0.jpg","_1.jpg"),source,id),/poster link changed/);
+});

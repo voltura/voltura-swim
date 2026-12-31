@@ -22,6 +22,17 @@ const specs =
     "digest": "91f7baa490c57c516647f449b29c2e4e09a3697c36c823c979d176bdc1c7d2ae",
     "priorHash": "e5072c4d08200ece0f823fb3e5db483ed715699ceab10c4b956b8692d590f62b",
     "through": "2027-05-23",
+    // The operator re-linked the original, byte-identical Christmas chart
+    // under an encoded filename. Both the current named page and JPEG
+    // were actually checked again on Dec 31. Only the four poster weeks,
+    // not the old ordinary programme, receive that observed timestamp.
+    "holidayPoster": {
+      "path": "/sites/oulainen.fi/files/Uimahalli%20L%C3%A4hde/JOULU%202026%20%281%29_0.jpg",
+      "sha256": "788fd740e96439bc688ba694426ce26f8c02b564680b53b3721da102803a12a2",
+      "checkedAt": "2026-12-31T18:40:43.199Z",
+      "from": "2026-12-14",
+      "through": "2027-01-10"
+    },
     "evidence": [
       "Aukioloajat 11.1. - 23.5.2027 ( ei vk 10) MA 14.00-21.00 TI 6.30-21.00 KE 14.00-21.00 TO *6.30-8.00 14.00-21.00 PE 14.00-20.00 LA 11.00-18.00 SU SULJETTU",
       "*Torstain aamu-uinti vain omalla rannekkeella.",
@@ -1211,9 +1222,29 @@ const specs =
   }
 ];
 const hash = (hours,exceptions) => createHash("sha256").update(JSON.stringify([hours.map(({source,...rest})=>({...rest,source:source.url})),exceptions])).digest("hex");
+function historicalProgramme(spec,source) {
+  const historical=structuredClone(spec.historical??[]);
+  const poster=spec.holidayPoster;
+  if(poster && Date.parse(poster.checkedAt)<=Date.parse(source.checkedAt)){
+    // This is the timestamp of actual separately verified poster bytes,
+    // not the current collection time or the unrelated spring timetable.
+    for(const group of historical){
+      if(group.validFrom>=poster.from && group.validTo<=poster.through)
+        group.source.checkedAt=poster.checkedAt;
+    }
+  }
+  return historical;
+}
+function visibleHolidayPoster(html,poster){
+  const $=load(html);
+  return $("img").filter((_,e)=>$(e).attr("src")===poster.path &&
+    !$(e).closest("[hidden],[inert],[aria-hidden=true i],template").length &&
+    ![e,...$(e).parents().toArray()].some(node=>/(?:display\s*:\s*none|visibility\s*:\s*hidden)/iu.test($(node).attr("style")??""))).length===1;
+}
 function programme(spec,source) {
-  // A new spring programme must never renew removed holiday proof.
-  return {hours:[...structuredClone(spec.historical??[]),...spec.hours.map(h=>({...structuredClone(h),source}))],exceptions:structuredClone(spec.exceptions)};
+  // A new spring programme must never renew unrelated holiday proof;
+  // the exact re-read poster above is an independent observation.
+  return {hours:[...historicalProgramme(spec,source),...spec.hours.map(h=>({...structuredClone(h),source}))],exceptions:structuredClone(spec.exceptions)};
 }
 export function p1JanuaryMunicipalRoute(original,now) {
   const spec = original && specs.find(item=>item.id===original.id);
@@ -1231,6 +1262,9 @@ export function p1JanuaryMunicipalRoute(original,now) {
         load(html)("[role=alert],meta[http-equiv=refresh i]").length) throw Error("January pool schedule identity/edition changed");
       const a=reviewedArticleFingerprint(html,spec.url);
       if(a.digest!==spec.digest || a.title!==spec.title || !spec.evidence.every(x=>a.text.includes(x))) throw Error("January pool schedule edition changed");
+      const poster=spec.holidayPoster;
+      if(poster && Date.parse(poster.checkedAt)<=Date.parse(source.checkedAt) && day<=poster.through &&
+          !visibleHolidayPoster(html,poster))throw Error("Current Oulainen holiday poster link changed");
       return programme(spec,source);
     },
     ownsPrevious(s,result,now) {
@@ -1238,7 +1272,8 @@ export function p1JanuaryMunicipalRoute(original,now) {
       if(s.holidays?.length||s.closure||s.sources.hoursSupplement||s.sources.specialHours||h?.url!==spec.url ||
         !Number.isFinite(Date.parse(h.checkedAt)) || Date.parse(h.checkedAt)>+new Date(now) ||
         s.hours.some(x=>x.source?.url!==spec.url || !(Date.parse(x.source.checkedAt)<=+new Date(now)))) return false;
-      if(spec.historical && !same(s.hours.slice(0,spec.historical.length),spec.historical))return false;
+      if(spec.historical && !same(s.hours.slice(0,spec.historical.length),spec.historical) &&
+          !same(s.hours.slice(0,spec.historical.length),historicalProgramme(spec,h)))return false;
       return hash(s.hours,s.exceptions)===spec.priorHash ||
         (same(s.hours,programme(spec,h).hours) && same(s.exceptions,spec.exceptions));
     },
