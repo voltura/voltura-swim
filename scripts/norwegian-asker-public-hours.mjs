@@ -1,9 +1,11 @@
 import { load } from "cheerio";
+import { reviewedArticleFingerprint } from "./nordic-review-article-source.mjs";
 
 const base = "https://www.asker.kommune.no/kultur-idrett-og-fritid/idrett/svommehaller/";
 const holidayUrl = base + "holmen-svommehall/avvikende-apningstider-askerbadene/";
 const from = "2026-12-11";
-const through = "2027-01-01";
+const legacyThrough = "2027-01-01";
+const through = "2027-01-31";
 const oslo = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Oslo" });
 const days = ["Mandag", "Tirsdag", "Onsdag", "Torsdag", "Fredag", "Lørdag", "Søndag"];
 const waterNotice = "Åpningstidene gjelder for bassengområdet, alle må være ute av bygget til hel. Billettsalg og inngang avsluttes 45 minutter før stenging av bassengområdet.";
@@ -150,6 +152,64 @@ function holiday(view, spec, sibling) {
   return $.html();
 }
 
+const currentFrom = "2026-12-31";
+const currentProofs = {
+  [holidayUrl]: "31ca68237e0698e80896db7b86f50b29f0aee5cde6e95aa9e903d9a444e88c95",
+  [base+"holmen-svommehall/"]: "c6fbe27755ca0576121a72ef41059f4cfa0a7d3cd0193dce7130e480a055f162",
+  [base+"risenga-svommehall/"]: "e2345379014e356fcb21473da0519c92a3289f4df660c9e7c88bc967516568a4",
+};
+function currentPage(html, title, url) {
+  const view = inspect(html,title,url);
+  let proof;
+  try { proof=reviewedArticleFingerprint(html,url); }
+  catch { fail("current edition identity"); }
+  if(proof.title!==title+" | Asker kommune"||proof.canonical!==url||proof.digest!==currentProofs[url])
+    fail("current edition");
+  // The full visible article fingerprint covers the whole pool page. An
+  // operational alert outside it must still invalidate the reviewed edition.
+  const known=new Set(view.main.add(view.main.find(blocks)).toArray());
+  operationalNotices(view,known);
+}
+const currentDated = {
+  "no-holmen-svommehall": [
+    ["2026-12-11","2026-12-13",[]],["2026-12-21","2026-12-22",[[360,1245]]],
+    ["2026-12-23","2026-12-23",[[360,1065]]],["2026-12-24","2026-12-26",[]],
+    ["2026-12-27","2026-12-30",[[540,1065]]],["2026-12-31","2026-12-31",[[540,945]]],
+    ["2027-01-01","2027-01-01",[]],
+  ],
+  "no-risenga-svommehall": [
+    ["2026-12-21","2026-12-23",[[540,1050]]],["2026-12-24","2026-12-25",[]],
+    ["2026-12-26","2026-12-30",[[540,1050]]],["2026-12-31","2026-12-31",[[540,930]]],
+    ["2027-01-01","2027-01-01",[]],
+  ],
+};
+function currentProgramme(id, spec, source, canonical, holidayHtml, ordinaryHtml) {
+  currentPage(holidayHtml,"Avvikende åpningstider Askerbadene",holidayUrl);
+  currentPage(ordinaryHtml,spec.name,canonical);
+  const minute = time => time.slice(0,2) * 60 + Number(time.slice(3));
+  const week = spec.week.map(row => {
+    const [start,end]=row.split(" - ").map(minute);
+    return [{start,end}];
+  });
+  const gates = slots=>slots.map(({start,end})=>({start,end:end-45}));
+  const group={source:{...source,url:canonical},validFrom:from,validTo:through};
+  const notes=["Åpningstidene gjelder anlegget generelt, ikke et bestemt basseng eller en bestemt bane."];
+  if(id==="no-holmen-svommehall") notes.push("Fra 2. januar gjelder vanlige åpningstider. I juleferien oppgis minst tre ledige baner i 25-metersbassenget.");
+  else notes.push("25-metersbassenget er kun tilgjengelig frem til kl. 16.30 23. desember; vanndisco 8. januar er et eget arrangement.");
+  const hours=[
+    {...group,label:"Publikumsbading",kind:"swim",facilityOnly:true,week,notes},
+    {...group,label:"Billettsalg og inngang",kind:"entry",week:week.map(gates),notes:["Billettsalg og inngang avsluttes 45 minutter før bassengene stenger."]},
+  ];
+  const exceptions=currentDated[id].flatMap(([from,to,windows])=>{
+    const intervals=windows.map(([start,end])=>({start,end}));
+    return [{from,to,kind:"swim",source,intervals},{from,to,kind:"entry",source,intervals:gates(intervals)}];
+  });
+  if(id==="no-risenga-svommehall") {
+    for(const kind of ["swim","entry"])exceptions.push({from:"2027-01-08",to:"2027-01-08",kind,source,unconfirmed:true});
+  }
+  return {hours,exceptions};
+}
+
 export function askerPublicPool(id, parseHoliday) {
   const spec = configured[id];
   const sibling = Object.values(configured).find(venue => venue !== spec);
@@ -160,10 +220,11 @@ export function askerPublicPool(id, parseHoliday) {
       const now = new Date(source?.checkedAt ?? "");
       const day = Number.isFinite(now.getTime()) ? oslo.format(now) : "";
       if (candidate !== id || source?.url !== holidayUrl || day < from || day > through) fail("edition");
+      if(day>=currentFrom) return currentProgramme(id,spec,source,canonical,holidayHtml,ordinaryHtml);
       const week = ordinary(ordinaryHtml, spec, canonical, day);
       const html = holiday(inspect(holidayHtml, "Avvikende åpningstider Askerbadene", holidayUrl), spec, sibling);
       const { exceptions } = parseHoliday(html, source, id, true);
-      const group = { source: { ...source, url: canonical }, validFrom: from, validTo: through };
+      const group = { source: { ...source, url: canonical }, validFrom: from, validTo: legacyThrough };
       return {
         hours: [
           { ...group, label: "Publikumsbading", kind: "swim", facilityOnly: true, week, notes: [
