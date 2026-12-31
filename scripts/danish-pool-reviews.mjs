@@ -610,9 +610,23 @@ export const danishPoolReviews = [
     pools:[{name:"25 m bassin",kind:"lap",measuredLength:25,width:12.5,proof:"Dejligt svømmebassin på 12,5 x 25 m med 6 baner."}],
   },
   {
+    // The price-table edition changed but the named 34-degree basin proof
+    // remains identical. Keep one current article digest for both reviewed
+    // field groups, without replacing an independently proven basin value.
+    sectionId: "dk-hammel-svoemmehal",
+    url: "https://hichammel.dk/svoemmehal/",
+    checkedAt: "2026-12-31T19:26:50.678Z",
+    destination: ["Hammel Svømmehal","","710","Hammel Svømmehal","Thorsvej 4, 8450 Hammel","indoor",false],
+    digest: "16d4086afa7b41cd8e8ed0b8d0625eb9ffa811aa3dd04be532e32a2b62d0f5b8",
+    pools: [
+      {name:"Varmtvandsbassin",documentedTemperature:true,length:15,temperature:[34,34],proof:"Varmtvandsbassinet er 34 grader varmt, og godt til babyer og mindre børn"},
+    ],
+  },
+  {
     sectionId: "dk-hammel-svoemmehal",
     url: "https://hichammel.dk/svoemmehal/",
     checkedAt: "2026-12-30T04:21:56.619Z",
+    until: "2026-12-31T19:25:41.249Z",
     destination: ["Hammel Svømmehal","","710","Hammel Svømmehal","Thorsvej 4, 8450 Hammel","indoor",false],
     digest: "eaa19a41d4320536e078fd02e3aecb82c76bc8ef467da8633af023fb89f57056",
     pools: [

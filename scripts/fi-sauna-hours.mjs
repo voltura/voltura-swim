@@ -3,6 +3,7 @@ import { load } from "cheerio";
 import { dateIn, parseInterval, weekdayOf } from "./finnish-pool-hours-shared.mjs";
 import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
 import { winterDocument } from "./nordic-winter-document.mjs";
+import { kisakallioHoursDocument } from "./fi-kisakallio-hours-proof.mjs";
 import { saunaReviews } from "./fi-reviewed-sauna-hours.mjs";
 
 const from = "2026-12-30";
@@ -324,4 +325,12 @@ export function saunaHours(review) {
   };
 }
 
-export const publicSaunaHours = saunaReviews.map(saunaHours);
+export function kisakallioScopedRoute(review) {
+  const base=saunaHours(review);
+  return {...base,parse(html,source,key,extraHtml) {
+    return base.parse(kisakallioHoursDocument(html,review),source,key,extraHtml);
+  }};
+}
+
+export const publicSaunaHours = saunaReviews.map(review =>
+  review.id==="fi-rantasauna-lohja" ? kisakallioScopedRoute(review) : saunaHours(review));

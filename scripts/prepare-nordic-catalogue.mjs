@@ -74,7 +74,8 @@ import { newerSource, isDanish42, preserveVerifiedClosures, retainsNamedVerified
 import { fetchFinnishPage } from "./fi-browser-source.mjs";
 import { refreshNordicFilters } from "./nordic-filters.mjs";
 import { finnishAdmissionRecoveryGroups, FI_ADMISSION_RECOVERY_MS, boundedApparaRecoveryFetch, boundedMunicipalRecoveryFetch, boundedDocumentActivationFetch, boundedPageActivationFetch, boundedLinkedPublicationFetch } from "./fi-admission-recovery.mjs";
-import { fetchedAdmissionChanges } from "./nordic-fetched-admission.mjs";
+import { fetchedAdmissionChanges, icelandFetchedAdmissionEligible } from "./nordic-fetched-admission.mjs";
+import { fetchedBergenAccess } from "./norwegian-bergen-access-reuse.mjs";
 import { secondaryOutdoorRoute, applySecondaryOutdoorClosure } from "./fi-secondary-outdoor-closures.mjs";
 import { paanuAdditionalRoute, applyPaanuProgramme } from "./fi-paanu-section.mjs";
 import { vestbadWellnessRoute, applyVestbadWellnessHours } from "./danish-vestbad-wellness-hours.mjs";
@@ -203,7 +204,8 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   // it independently before the timetable parser; a changed timetable
   // must not erase the verified admission or vice versa.
   const reuseFetchedAdmission = (facility, index, url, html) => {
-    if (snapshot.market !== "no") return;
+    if (snapshot.market !== "no" && snapshot.market !== "dk" &&
+      !(snapshot.market === "is" && icelandFetchedAdmissionEligible(facility,url,checkedAt))) return;
     try {
       const active = candidate.facilities[index];
       const changes = fetchedAdmissionChanges(candidate.market, active, url, html, checkedAt);
@@ -578,6 +580,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       try {
         selPoolsPage ??= (await priorPage(selPoolsUrl)) ?? fetchNordicSource(selPoolsUrl, { fetchImpl });
         const html=await selPoolsPage;
+        reuseFetchedAdmission(facility,index,selPoolsUrl,html);
         if(applySelPools(selPools,html,section,checkedAt)) {
           validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[facility]});
           candidate.facilities[index]=facility;
@@ -884,6 +887,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           ...(hoursSupplement && { hoursSupplement }) } });
       } else if (shared || finnishCity || kopavogur || hafnarfjordur) {
         const html = await (shared ? sharedDownload(url) : requiredPage(url));
+        if (hafnarfjordur) reuseFetchedAdmission(facility,index,url,html);
         const parse = reykjavik ? parseReykjavikPool : finnishCity ? parseFinnishCityPool
           : hafnarfjordur ? parseHafnarfjordurPool : parseKopavogurPool;
         const holidays = hafnarfjordur && supplementaryUrl ? await sharedDownload(supplementaryUrl) : undefined;
@@ -895,6 +899,24 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       } else if (bergen || stavanger || aarhus) {
         const html = await (bergen ? bergenPage ??= (sharedPages.get(url)?.catch(() => requiredPage(url)) ?? requiredPage(url)) : requiredPage(url));
         if (bergen || stavanger) reuseFetchedAdmission(facility,index,url,html);
+        if (bergen) {
+          try {
+            const active = candidate.facilities[index];
+            const accessible = fetchedBergenAccess(active, url, html, checkedAt);
+            if (accessible) {
+              // Access proof is independent of the hours parser. Keep it
+              // even if an otherwise valid page changes its timetable.
+              const next = structuredClone(active);
+              next.sections[0].amenities.accessible = accessible;
+              validateMarketCatalogue(snapshot.market, { ...candidate, cardThumbnails: undefined, facilities: [next] });
+              candidate.facilities[index] = next;
+              section.amenities.accessible = structuredClone(accessible);
+              candidate.generatedAt = checkedAt;
+            }
+          } catch (error) {
+            report(facility.id + " · accessibility reuse · " + sourceDiagnostic(error.message));
+          }
+        }
         const { hours, exceptions } = bergen ? parseBergenPool(html, source, facility.id)
           : aarhus ? parseAarhusPool(html, source, facility.id)
           : { hours: parseStavangerPool(html, source, facility.id), exceptions: [] };
@@ -1014,6 +1036,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           };
           if (iceland.collect) return iceland.collect(source, { fetchImpl: request });
           const html = assertVisibleIcelandHoursDocument(await fetchNordicSource(url, { fetchImpl: request }));
+          reuseFetchedAdmission(facility,index,url,html);
           let extra;
           if (iceland.extra) {
             // Fjallabyggð’s two venue slices share the same reviewed posters.
@@ -1077,6 +1100,11 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           const html = evidence ?? await (danish.shareEvidence && !danish42 ? danishSharedPage(url)
             : fetchNordicSource(url, { fetchImpl: request }));
           if (danish42) assertPageVenueIdentity(html, facility, url);
+          // The ordinary official timetable response can also carry a
+          // separately reviewed tariff. Reuse its exact unchanged
+          // article without a new request, independently of timetable
+          // interpretation and any separately fetched exceptions.
+          reuseFetchedAdmission(facility, index, url, html);
           const extra = danish.extra ? await danish.extra({ fetchImpl, source, html, section, facility, sharedPage: danishSharedPage }) : undefined;
           const programme = danish.parse(html, source, facility.id, extra);
           return danish.retainRegular ? danish.retainRegular(section,programme) : programme;
@@ -1138,7 +1166,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
             return typeof cached === "string" ? cached : directFinnishHoursPage(address);
           };
           const [html, extraHtml] = finnish.readPages
-            ? await finnish.readPages({ fetchImpl, canStartSource, source, priorPage,
+            ? await finnish.readPages({ fetchImpl, canStartSource, source, priorPage, section,
               ...(Array.isArray(finnish.sharedOrdinaryUrls)&&{readSharedPage: address=>{
                 if(!finnish.sharedOrdinaryUrls.includes(address))throw Error("Unreviewed shared Finnish timetable page");
                 return read(address);

@@ -29,12 +29,13 @@ test("Kommatin resident-only access remains restricted, Reippi public sessions r
   assert.deepEqual(reippi.hours[0].week[5],[{start:840,end:1080}]);
   assert.deepEqual(hoursFor(reippi,reippi.hours[0],"2027-01-06","fi"),[{start:1020,end:1200}]);
 });
-test("Kisakallio confirms swim-only morning and weekend sauna and ice swim through March 31",()=>{
+test("Kisakallio confirms swim-only morning and weekend sauna and ice swim only through the common March 28 period",()=>{
   const p=programme("fi-rantasauna-lohja");
   assert.deepEqual(p.hours[0].week[5],[{start:840,end:930}]);
   assert.deepEqual(p.hours[1].week[2],[{start:420,end:540}]);
-  assert.equal(p.hours[1].validTo,"2027-03-31");
+  assert.equal(p.hours[1].validTo,"2027-03-28");
   assert.equal(hoursFor(p,p.hours[1],"2027-03-29","fi"),null);
-  assert.deepEqual(hoursFor(p,p.hours[1],"2027-03-31","fi"),[{start:420,end:540}]);
+  assert.equal(hoursFor(p,p.hours[1],"2027-03-31","fi"),null);
+  assert.match(p.hours[1].notes.join(" "),/ristiriidassa/u);
   assert.equal(hoursFor(p,p.hours[1],"2027-04-07","fi"),null);
 });

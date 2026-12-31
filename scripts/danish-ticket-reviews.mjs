@@ -1908,9 +1908,42 @@ export const danishTicketReviews = [
     },
   },
   {
+    // The operator's current price table changed. The time below is the
+    // observed edition, not an asserted tariff effective date.
+    sectionId: "dk-hammel-svoemmehal",
+    url: "https://hichammel.dk/svoemmehal/",
+    checkedAt: "2026-12-31T19:25:41.249Z",
+    proofs: [
+      "Priser Enkeltbillet Voksen 55 kr. Barn/Senior 45 kr. (Barn u/16)",
+      "Klippekort Voksen, 12 klip – 550 kr. Barn/Senior, 12 klip – 450 kr. ( Barn u/16, Senior 65+)",
+      "O.B.S. Papir klippekort udløber d. 01/03-2025, kan ombyttes til magnet klippekort i kiosken eller på kontoret.",
+      "Årskort/Sæsonkort Sæsonkort ½ år, kr. 1.485,- , Senior kr. 1.190,- Sæsonkort 1/1 år, kr. 2.200,- , Senior kr. 1.815,-",
+      "Kortet kan afhentes i svømmehallen, dagen efter dit køb!",
+      "Børn under 11 år skal være ledsaget af en voksen.",
+    ],
+    previous: {url:"https://hichammel.dk/svoemmehal/",checkedAt:"2026-12-30T19:15:20.897Z",
+      title:"Entré",scope:"Enkeltbillet",prices:["Voksen 50 kr.","Barn under 16 år eller senior 40 kr."],terms:[]},
+    previousAlternatives: [{url:"https://hichammel.dk/svoemmehal/",checkedAt:"2026-12-11T12:00:00.000Z",
+      title:"Entré",scope:"Enkeltbillet Voksen 50 kr.; Barn/Senior 40 kr.",prices:["Voksen: 50 kr"],terms:[]}],
+    destination: ["Hammel Svømmehal","","710","Hammel Svømmehal","Thorsvej 4, 8450 Hammel","indoor",false],
+    digest: "16d4086afa7b41cd8e8ed0b8d0625eb9ffa811aa3dd04be532e32a2b62d0f5b8",
+    offer: {
+      title: "Entré",
+      scope: "Operatørens aktuelt viste svømmehalstakster",
+      prices: ["Voksen 55 kr.","Barn under 16 år eller senior 45 kr.",
+        "12 klip voksen 550 kr.; barn under 16 år eller senior fra 65 år 450 kr.",
+        "Sæsonkort ½ år 1.485 kr.; senior 1.190 kr.","Sæsonkort 1 år 2.200 kr.; senior 1.815 kr."],
+      terms: ["Børn under 11 år skal ledsages af en voksen. Operatøren angiver senior 65+ i klippekorttabellen.",
+        "Sæsonkort kan købes online og afhentes i svømmehallen dagen efter køb.",
+        "Operatøren angiver, at papirklippekort udløb 1. marts 2025 og kan ombyttes til magnetkort i kiosken eller på kontoret. Prissiden oplyser ikke en ny ikrafttrædelsesdato."],
+    },
+  },
+  {
     sectionId: "dk-hammel-svoemmehal",
     url: "https://hichammel.dk/svoemmehal/",
     checkedAt: "2026-12-30T04:21:56.619Z",
+    // Superseded as evidence by the later directly observed price table.
+    until: "2026-12-31T19:25:41.249Z",
     proofs: ["Priser Enkeltbillet Voksen 50 kr. Barn/Senior 40 kr. (Barn u/16)"],
     previous: {"url":"https://hichammel.dk/svoemmehal/","checkedAt":"2026-12-11T12:00:00.000Z","title":"Entré","scope":"Enkeltbillet Voksen 50 kr.; Barn/Senior 40 kr.","prices":["Voksen: 50 kr"],"terms":[]},
     destination: ["Hammel Svømmehal","","710","Hammel Svømmehal","Thorsvej 4, 8450 Hammel","indoor",false],

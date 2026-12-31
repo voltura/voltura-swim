@@ -300,3 +300,25 @@ test("Klipunkari removes only the superseded price sentence when its tariff is c
   assert.deepEqual(edited.facilities[0].sections[0].visit.notes, ["Talviuinti", old + " Lisätietoja."]);
   assert.deepEqual(newer.facilities[0].sections[0].visit.notes, ["Talviuinti", old]);
 });
+
+test("Merimasku holiday source renewal preserves the public cold-swim tariff and excludes the separate marina", () => {
+  const item = table("fi-merimaskun-rantamakasiini-naantali");
+  const { facility, section, catalogue } = fixture(item);
+  const stamp = "2026-12-31T19:24:54.978Z";
+  assert.equal(item.checkedAt, stamp);
+  assert.equal(item.digest, "98e647ca4573966eaa281c3af49bdcfb883cbc94d5c49030e4d19b0f896c9e22");
+  assert.equal(item.through, "2027-01-09");
+  assert.deepEqual(item.offers, [{title:"Kylmäuinti ja sauna, kausi 2026–2027",
+    prices:["Kertalippu 10 €","5 kertaa 45 €","10 kertaa 80 €"],
+    terms:["Kylmäuinti ti klo 18–21 ja la klo 12–20 kaudella 2026–2027.","Liikuntaedut käyvät maksuvälineenä."]}]);
+  const page = finnishTicketPages("fi", facility, stamp, true).find(p => p.item === item);
+  const before = structuredClone(section);
+  // Synthetic changed document has both required price phrases but a different
+  // fingerprint and unrelated harbour tariff. Never accept based on phrases alone.
+  const changed = `<title>Merimaskun Rantamakasiini</title><link rel="canonical" href="${item.url}"><main><h1>Merimaskun Rantamakasiini</h1><p>${item.evidence.join(" ")}</p><p>Satamamaksu 35,00 €/vene.</p></main>`;
+  assert.throws(() => applyFinnishTicketPage(page, section, changed, stamp), /changed/u);
+  assert.deepEqual(section, before);
+  assert.equal(applyReviewedFinnishTickets(catalogue, stamp), true);
+  assert.deepEqual(section.admission, item.offers.map(row => ({...row,url:item.url,checkedAt:stamp})));
+  assert.equal(applyReviewedFinnishTickets(catalogue, "2026-12-31T19:30:00Z"), false);
+});

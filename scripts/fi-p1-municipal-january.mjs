@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { isDeepStrictEqual as same } from "node:util";
 import { load } from "cheerio";
 import { reviewedArticleFingerprint } from "./nordic-review-article-source.mjs";
+import { sourceChecks } from "./source-response.mjs";
 import { dateIn } from "./finnish-pool-hours-shared.mjs";
 
 // Revised municipal schedules published in the last week of December.
@@ -1222,15 +1223,15 @@ const specs =
   }
 ];
 const hash = (hours,exceptions) => createHash("sha256").update(JSON.stringify([hours.map(({source,...rest})=>({...rest,source:source.url})),exceptions])).digest("hex");
-function historicalProgramme(spec,source) {
+function historicalProgramme(spec,source,posterAt=spec.holidayPoster?.checkedAt) {
   const historical=structuredClone(spec.historical??[]);
   const poster=spec.holidayPoster;
-  if(poster && Date.parse(poster.checkedAt)<=Date.parse(source.checkedAt)){
+  if(poster && Date.parse(posterAt)<=Date.parse(source.checkedAt)){
     // This is the timestamp of actual separately verified poster bytes,
     // not the current collection time or the unrelated spring timetable.
     for(const group of historical){
       if(group.validFrom>=poster.from && group.validTo<=poster.through)
-        group.source.checkedAt=poster.checkedAt;
+        group.source.checkedAt=posterAt;
     }
   }
   return historical;
@@ -1241,10 +1242,71 @@ function visibleHolidayPoster(html,poster){
     !$(e).closest("[hidden],[inert],[aria-hidden=true i],template").length &&
     ![e,...$(e).parents().toArray()].some(node=>/(?:display\s*:\s*none|visibility\s*:\s*hidden)/iu.test($(node).attr("style")??""))).length===1;
 }
-function programme(spec,source) {
+function incumbentPosterTimestamp(spec,section,source) {
+  const poster=spec.holidayPoster;
+  if(!poster || !section?.hours)return;
+  const target=spec.historical.map((row,index)=>({row,index}))
+    .filter(({row})=>row.validFrom>=poster.from && row.validTo<=poster.through);
+  const at=section.hours[target[0]?.index]?.source?.checkedAt;
+  if(!target.length || !(Date.parse(at)>=Date.parse(poster.checkedAt) &&
+      Date.parse(at)<=Date.parse(source.checkedAt)))return;
+  if(target.every(({row,index})=>same(section.hours[index],{...row,source:{...row.source,checkedAt:at}})))return at;
+}
+const MAX_POSTER_BYTES=500000;
+function verifyPosterBytes(bytes,poster){
+  return bytes instanceof Uint8Array && bytes.length>=3 && bytes.length<=MAX_POSTER_BYTES &&
+    bytes[0]===255 && bytes[1]===216 && bytes[2]===255 &&
+    createHash("sha256").update(bytes).digest("hex")===poster.sha256;
+}
+export async function readOulainenHolidayPoster(fetchImpl,primary,poster){
+  const url=new URL(poster.path,primary).href;
+  const address=new URL(url),key=address.origin+address.pathname;
+  let response;
+  try{
+    response=await fetchImpl(url,{redirect:"manual",signal:AbortSignal.timeout(8000),
+      headers:{Accept:"image/jpeg","User-Agent":"VolturaSwim/1.0 (+https://swim.voltura.se)"}});
+    const length=response.headers.get("content-length");
+    if(response.status!==200 || response.url!==url ||
+        !/^image\/jpeg(?:\s*;|$)/i.test(response.headers.get("content-type")??"") ||
+        (length!==null && (!/^\d+$/.test(length)||+length>MAX_POSTER_BYTES)) || !response.body){
+      await response.body?.cancel();
+      throw Error("Oulainen holiday poster response changed");
+    }
+    const reader=response.body.getReader(), chunks=[];
+    let size=0;
+    try{
+      while(true){
+        const {done,value}=await reader.read();
+        if(done)break;
+        size+=value.length;
+        if(size>MAX_POSTER_BYTES)throw Error("Oulainen holiday poster exceeds reviewed size");
+        chunks.push(value);
+      }
+    }catch(error){await reader.cancel();throw error;}
+    finally{reader.releaseLock();}
+    const bytes=Buffer.concat(chunks,size);
+    if(!verifyPosterBytes(bytes,poster))throw Error("Oulainen holiday poster bytes changed");
+    sourceChecks.publish({key,status:response.status,ok:true});
+    return bytes;
+  }catch(error){
+    sourceChecks.publish({key,status:response?.status??error.cause?.code??error.name,ok:false});
+    throw error;
+  }
+}
+function verifyArticle(spec,html,source,id){
+  const day=dateIn(source);
+  if(id!==spec.id || source.url!==spec.url || day<"2026-12-31" || day>spec.through ||
+    load(html)("[role=alert],meta[http-equiv=refresh i]").length)throw Error("January pool schedule identity/edition changed");
+  const a=reviewedArticleFingerprint(html,spec.url);
+  if(a.digest!==spec.digest || a.title!==spec.title || !spec.evidence.every(x=>a.text.includes(x)))throw Error("January pool schedule edition changed");
+  const poster=spec.holidayPoster;
+  if(poster && Date.parse(poster.checkedAt)<=Date.parse(source.checkedAt) && day<=poster.through &&
+      !visibleHolidayPoster(html,poster))throw Error("Current Oulainen holiday poster link changed");
+}
+function programme(spec,source,posterAt) {
   // A new spring programme must never renew unrelated holiday proof;
   // the exact re-read poster above is an independent observation.
-  return {hours:[...historicalProgramme(spec,source),...spec.hours.map(h=>({...structuredClone(h),source}))],exceptions:structuredClone(spec.exceptions)};
+  return {hours:[...historicalProgramme(spec,source,posterAt),...spec.hours.map(h=>({...structuredClone(h),source}))],exceptions:structuredClone(spec.exceptions)};
 }
 export function p1JanuaryMunicipalRoute(original,now) {
   const spec = original && specs.find(item=>item.id===original.id);
@@ -1256,26 +1318,53 @@ export function p1JanuaryMunicipalRoute(original,now) {
         f.sections.length===1 && s.id===spec.id && s.name===spec.sectionName && s.address===spec.address && s.website===spec.website &&
         s.environment===spec.environment && Boolean(s.reservationOnly)===spec.reserved && !s.memberSwimming && !s.nonPublicAccess && !f.upcoming;
     },
-    parse(html,source,id) {
-      const day=dateIn(source);
-      if(id!==spec.id || source.url!==spec.url || day<"2026-12-31" || day>spec.through ||
-        load(html)("[role=alert],meta[http-equiv=refresh i]").length) throw Error("January pool schedule identity/edition changed");
-      const a=reviewedArticleFingerprint(html,spec.url);
-      if(a.digest!==spec.digest || a.title!==spec.title || !spec.evidence.every(x=>a.text.includes(x))) throw Error("January pool schedule edition changed");
+    ...(spec.holidayPoster && {
+      sharedOrdinaryUrls:[spec.url],
+      async readPages({readSharedPage,fetchImpl,canStartSource,source,section}){
+        const html=await readSharedPage(spec.url);
+        verifyArticle(spec,html,source,spec.id);
+        const poster=spec.holidayPoster;
+        const previousAt=incumbentPosterTimestamp(spec,section,source)??poster.checkedAt;
+        // Only one independently bounded request when the last verified
+        // poster is within the final half-hour of its three-hour freshness.
+        const due=dateIn(source)<=poster.through &&
+          Date.parse(source.checkedAt)-Date.parse(previousAt)>=150*60*1000;
+        if(!due)return [html,{previous:section}];
+        if(!canStartSource())throw Error("Oulainen holiday poster refresh deferred by source budget");
+        return [html,{previous:section,bytes:await readOulainenHolidayPoster(fetchImpl,spec.url,poster)}];
+      },
+    }),
+    parse(html,source,id,extra) {
+      verifyArticle(spec,html,source,id);
       const poster=spec.holidayPoster;
-      if(poster && Date.parse(poster.checkedAt)<=Date.parse(source.checkedAt) && day<=poster.through &&
-          !visibleHolidayPoster(html,poster))throw Error("Current Oulainen holiday poster link changed");
-      return programme(spec,source);
+      let posterAt=incumbentPosterTimestamp(spec,extra?.previous,source);
+      if(poster && extra?.bytes){
+        if(dateIn(source)>poster.through || !verifyPosterBytes(extra.bytes,poster))
+          throw Error("Oulainen holiday poster bytes changed");
+        // Source checkedAt is the conservative start of this actual round.
+        posterAt=source.checkedAt;
+      }
+      return programme(spec,source,posterAt);
     },
     ownsPrevious(s,result,now) {
       const h=s.sources.hours;
       if(s.holidays?.length||s.closure||s.sources.hoursSupplement||s.sources.specialHours||h?.url!==spec.url ||
         !Number.isFinite(Date.parse(h.checkedAt)) || Date.parse(h.checkedAt)>+new Date(now) ||
         s.hours.some(x=>x.source?.url!==spec.url || !(Date.parse(x.source.checkedAt)<=+new Date(now)))) return false;
+      const incumbentAt=incumbentPosterTimestamp(spec,s,h);
       if(spec.historical && !same(s.hours.slice(0,spec.historical.length),spec.historical) &&
-          !same(s.hours.slice(0,spec.historical.length),historicalProgramme(spec,h)))return false;
-      return hash(s.hours,s.exceptions)===spec.priorHash ||
-        (same(s.hours,programme(spec,h).hours) && same(s.exceptions,spec.exceptions));
+          !same(s.hours.slice(0,spec.historical.length),historicalProgramme(spec,h,incumbentAt)))return false;
+      // The immediately preceding Oulainen collector published the new
+      // spring programme but preserved all old Christmas poster timestamps.
+      // Accept that exact known predecessor only, including the incumbent
+      // spring source and all historical/exception rows. The seed hash and
+      // already-renewed programme alone cannot recognize this intermediate
+      // edition after independently verifying the poster.
+      const priorPosterProgramme=spec.holidayPoster && same(s.hours,[
+        ...spec.historical,...spec.hours.map(row=>({...row,source:h})),
+      ]) && same(s.exceptions,spec.exceptions);
+      return hash(s.hours,s.exceptions)===spec.priorHash || priorPosterProgramme ||
+        (same(s.hours,programme(spec,h,incumbentAt).hours) && same(s.exceptions,spec.exceptions));
     },
   };
 }

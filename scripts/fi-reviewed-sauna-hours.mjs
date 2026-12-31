@@ -631,15 +631,16 @@ export const saunaReviews = [
     name: "Rantasauna",
     environment: "indoor",
     url: "https://kauppa.kolmekampusta.fi/tuote/rantasauna-kk-yleisovuorot/",
-    // Dec 31 evening official store edition, verified twice: same March 31
-    // season, changing-room-only mornings and separate weekend sauna times.
-    proof: "7b9085e894e192f1d113339b95983399186a5688a3ff103b85b0a96db277b47d",
+    // Exact current visible product: the description ends March 28, the
+    // timetable heading says March 31. Only the common period is verified.
+    // The full non-grid page and both local winter-water cards stay pinned.
+    proof: "0d8caf0ca49f78b79a5f3b4275be92d4d1d801d05f797fb3f77afb510fb0166e",
     prior: "bddef250aa05be3bd43d4290d40c31f6c8f3cad37f34471bc909b695e4b52300",
-    currentPrior:["9ed6ecb931767f7db3c6b1d27e32dfc1e08f8a0980518fc023ec681b058fad43"],
-    through: "2027-03-31",
+    currentPrior:["9ed6ecb931767f7db3c6b1d27e32dfc1e08f8a0980518fc023ec681b058fad43","996fb55ad1f8e6c55f2b0c8072acf7a8444f0acb82c2bbc05146c969d65e3c22"],
+    through: "2027-03-28",
     sessions: [
-      { label: "Kisakallion rantasaunat ja avanto", waterOpen:true, times: "- - - - - 14-15.30 14-15.30", notes: ["Naisilla ja miehillä on omat saunat. Näytä verkkokaupan tilausvahvistus tai osta lippu vastaanotosta."] },
-      { label: "Aamu-uinti avannossa ilman saunaa", waterOpen:true, times: "7-9 - 7-9 - - - -", notes: ["Käytössä ovat vain pukuhuoneet."] },
+      { label: "Kisakallion rantasaunat ja avanto", waterOpen:true, times: "- - - - - 14-15.30 14-15.30", notes: ["Naisilla ja miehillä on omat saunat. Näytä verkkokaupan tilausvahvistus tai osta lippu vastaanotosta.","Verkkokaupan kauden päättymispäivät ovat ristiriidassa (28.3. ja 31.3.2027); 29.–31.3. vuoroja ei ole vahvistettu."] },
+      { label: "Aamu-uinti avannossa ilman saunaa", waterOpen:true, times: "7-9 - 7-9 - - - -", notes: ["Käytössä ovat vain pukuhuoneet.","Verkkokaupan kauden päättymispäivät ovat ristiriidassa (28.3. ja 31.3.2027); 29.–31.3. vuoroja ei ole vahvistettu."] },
     ],
   },
   {

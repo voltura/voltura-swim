@@ -1,3 +1,4 @@
+import {gardabaer2027TariffDigest} from "./gardabaer-2027-tariff-proof.mjs";
 import {kippermoenAdmissionUrl,readKippermoenAdmission} from "./norwegian-kippermoen-admission.mjs";
 import {framsiktTariffUrls,readFramsiktTariff} from "./norwegian-framsikt-tariff-source.mjs";
 import {norwegianRegistryUrl,readNorwegianRegistry,registeredPoolDigest} from "./norwegian-registered-pools.mjs";
@@ -167,7 +168,7 @@ export function applyNordicReviewedArticle(page, section, data, checkedAt) {
     ? createHash("sha256").update(data).digest("hex")
     : reviewedArticleFingerprint(data, page.url).digest;
   if (page.sectionId !== section.id || page.rules.some(rule => rule.sectionId !== section.id ||
-      rule.url !== page.url || (registry ? registeredPoolDigest(data,rule.registryId) : digest) !== rule.digest ||
+      rule.url !== page.url || (registry ? registeredPoolDigest(data,rule.registryId) : rule.gardabaerTariff2027 ? gardabaer2027TariffDigest(data,page.url) : digest) !== rule.digest ||
       rule.from && !(Date.parse(checkedAt) >= Date.parse(rule.from)) ||
       rule.until && !(Date.parse(checkedAt) < Date.parse(rule.until)) ||
       !matchesReviewWebsite(section, rule.website ?? rule.url) || !matchesHustadvikaArticleSection(rule.url,section) || !(Date.parse(rule.checkedAt) <= Date.parse(checkedAt)))) {

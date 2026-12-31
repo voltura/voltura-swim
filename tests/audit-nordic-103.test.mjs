@@ -428,10 +428,23 @@ for (const catalogue of [denmark, norway, iceland]) {
         const initial = structuredClone(section);
         assert.equal(apply(before), false, id);
         assert.deepEqual(section, initial);
-        assert.equal(apply(after), true, id);
+        // Verify a superseded evidence edition during its own valid
+        // observation period; a later independently verified edition of
+        // the same basin may otherwise win on an unproven test basin.
+        const at = rule.until && Date.parse(rule.until) <= Date.parse(after)
+          ? new Date(Date.parse(rule.until) - 1).toISOString() : after;
+        assert.equal(apply(at), true, id);
         const result = structuredClone(section);
-        assert.equal(apply(after), false, id);
+        assert.equal(apply(at), false, id);
         assert.deepEqual(section, result, id);
+        if (at !== after) {
+          // A newer edition may not restamp the already proven historical
+          // basin through a static seed application.
+          assert.equal(apply(after), false, id);
+          assert.deepEqual(section, result, id);
+          assert.ok(!nordicReviewedArticles(market, facility, rule.until, true)
+            .some(page => page.rules.includes(rule)), id);
+        }
         for (const observation of rule.pools) {
           const pool = section.pools.find(p => p.name === observation.name);
           assert.ok(pool, id + " " + observation.name);
@@ -583,7 +596,21 @@ for (const seed of [denmark, norway, iceland]) {
         delete section.admission;
         const apply = at => applyNordicTicketReview(seed.market, draft, section, entry, at);
         assert.equal(apply(before), false);
-        if (rule.until) assert.equal(apply(rule.until), false);
+        if (rule.until) {
+          // The expired rule must be absent at its cutoff. A successor
+          // directly observed at that time (rather than a future tariff
+          // requiring recheck) may legitimately supply its own static offer.
+          assert.ok(!nordicReviewedArticles(seed.market, draft, rule.until, true)
+            .some(page => page.rules.includes(rule)), id);
+          const successor = ordered.find(candidate => candidate !== rule && !candidate.from &&
+            Date.parse(candidate.checkedAt) <= Date.parse(rule.until) &&
+            (!candidate.until || Date.parse(rule.until) < Date.parse(candidate.until)));
+          assert.equal(apply(rule.until), Boolean(successor), id);
+          if (successor) {
+            assert.deepEqual(section.admission, [{ url: successor.url, checkedAt: successor.checkedAt, ...successor.offer }], id);
+            delete section.admission;
+          }
+        }
         section.website += "?replaced";
         assert.equal(apply(after), false);
         section.website = entry.section.website;

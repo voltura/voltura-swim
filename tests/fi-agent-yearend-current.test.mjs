@@ -4,7 +4,9 @@ import { readFileSync as read, readdirSync } from "node:fs";
 import { finnishPools } from "../scripts/finnish-pool-hours-registry.mjs";
 import { reviewedYearEndSpaPools } from "../scripts/fi-reviewed-yearend-spa-hours.mjs";
 import { p1YearEndRoute } from "../scripts/fi-p1-yearend-renewals.mjs";
-import { p1JanuaryMunicipalRoute } from "../scripts/fi-p1-municipal-january.mjs";
+import { createHash } from "node:crypto";
+import { p1JanuaryMunicipalRoute, readOulainenHolidayPoster } from "../scripts/fi-p1-municipal-january.mjs";
+import { sourceChecks } from "../scripts/source-response.mjs";
 import { isCatalogue } from "../src/catalogue-schema.mjs";
 
 const dir = new URL("./fixtures/fi-agent-current-2026-12-31/", import.meta.url);
@@ -87,9 +89,102 @@ test("Oulainen re-linked byte-identical Christmas poster refreshes only its four
   assert.ok(verified.hours.slice(10).every(h=>h.source.checkedAt===source.checkedAt));
   assert.deepEqual(verified.exceptions,before.exceptions);
   assert.equal(route.ownsPrevious(s,verified,source.checkedAt),true);
+  // Actual immediate predecessor: spring rows were refreshed, Christmas
+  // group stamps remained the old independently observed edition.
+  const incumbent={url:source.url,checkedAt:"2026-12-31T18:40:00.000Z"};
+  const prior={...structuredClone(s),hours:structuredClone(before.hours),exceptions:structuredClone(before.exceptions),
+    sources:{...s.sources,hours:incumbent}};
+  assert.equal(route.ownsPrevious(prior,verified,source.checkedAt),true);
+  const changed=structuredClone(prior);changed.hours[4].week[0]=[{start:1,end:2}];
+  assert.equal(route.ownsPrevious(changed,verified,source.checkedAt),false);
+  const retimed=structuredClone(prior);retimed.hours[3].source.checkedAt="2026-12-30T10:00:00Z";
+  assert.equal(route.ownsPrevious(retimed,verified,source.checkedAt),false);
+  const altered=structuredClone(prior);altered.hours[10].source.checkedAt="2026-12-31T18:41:00Z";
+  assert.equal(route.ownsPrevious(altered,verified,source.checkedAt),false);
+  const exceptional=structuredClone(prior);exceptional.exceptions.push({from:"2027-01-03",to:"2027-01-03",kind:"swim",intervals:[]});
+  assert.equal(route.ownsPrevious(exceptional,verified,source.checkedAt),false);
   s.hours=verified.hours;s.exceptions=verified.exceptions;s.sources.hours=source;
   assert.equal(route.ownsPrevious(s,verified,source.checkedAt),true);
   assert.throws(()=>route.parse(html,source,id),/poster link changed/);
   assert.throws(()=>route.parse(mounted.replace("<img","<img hidden"),source,id),/poster link changed/);
   assert.throws(()=>route.parse(mounted.replace("_0.jpg","_1.jpg"),source,id),/poster link changed/);
+});
+
+test("Oulainen poster read is bounded and rejects altered, redirected or oversized content",async()=>{
+  const primary="https://www.oulainen.fi/uimahalli-lahde";
+  const path="/reviewed.jpg",url=new URL(path,primary).href;
+  const bytes=new Uint8Array([255,216,255,1,2,3,255,217]);
+  const poster={path,sha256:createHash("sha256").update(bytes).digest("hex")};
+  const response=(body=bytes,headers={"content-type":"image/jpeg"},address=url,status=200)=>{
+    const r=new Response(body,{status,headers});Object.defineProperty(r,"url",{value:address});return r;
+  };
+  let requests=0;
+  assert.deepEqual(await readOulainenHolidayPoster(async(address,options)=>{
+    requests++;assert.equal(address,url);assert.equal(options.redirect,"manual");assert.equal(options.headers.Accept,"image/jpeg");
+    return response();
+  },primary,poster),Buffer.from(bytes));
+  assert.equal(requests,1);
+  for(const [r,error] of [
+    [response(new Uint8Array([255,216,255,9])),/bytes changed/],
+    [response(bytes,{"content-type":"text/html"}),/response changed/],
+    [response(bytes,{"content-type":"image/jpeg"},url+"?other"),/response changed/],
+    [response(bytes,{"content-type":"image/jpeg"},url,301),/response changed/],
+    [response(bytes,{"content-type":"image/jpeg","content-length":"500001"}),/response changed/],
+    [response(new Uint8Array(500001)),/exceeds reviewed size/],
+  ])await assert.rejects(readOulainenHolidayPoster(async()=>r,primary,poster),error);
+});
+test("Oulainen only fetches the exact linked poster near expiry, preserves incumbent proof and honours budget",async()=>{
+  const id="fi-uimahalli-lahde";
+  const f=JSON.parse(read(new URL(id+".facility.json",dir),"utf8")),section=f.sections[0];
+  const path="/sites/oulainen.fi/files/Uimahalli%20L%C3%A4hde/JOULU%202026%20%281%29_0.jpg";
+  const html=read(new URL(id+".fixture.html",dir),"utf8").replace("</main>",'<img src="'+path+'"></main>');
+  const source={url:section.website,checkedAt:"2026-12-31T21:05:00.000Z"};
+  const route=p1JanuaryMunicipalRoute(finnishPools.find(p=>p.id===id),source.checkedAt);
+  let downloads=0;
+  const options={readSharedPage:async()=>html,fetchImpl:async(url)=>{
+    downloads++;assert.equal(url,new URL(path,source.url).href);
+    const r=new Response(new Uint8Array([255,216,255,9]),{headers:{"content-type":"image/jpeg"}});Object.defineProperty(r,"url",{value:url});return r;
+  },canStartSource:()=>true,source,section};
+  const early=await route.readPages(options);
+  assert.equal(downloads,0);
+  const known=route.parse(early[0],source,id,early[1]);
+  assert.equal(known.hours[2].source.checkedAt,"2026-12-31T18:40:43.199Z");
+  const due={...source,checkedAt:"2026-12-31T21:15:00.000Z"};
+  await assert.rejects(route.readPages({...options,source:due,canStartSource:()=>false}),/source budget/);
+  assert.equal(downloads,0);
+  await assert.rejects(route.readPages({...options,source:due,readSharedPage:async()=>html.replace("_0.jpg","_1.jpg")}),/poster link changed/);
+  assert.equal(downloads,0);
+  await assert.rejects(route.readPages({...options,source:due}),/bytes changed/);
+  assert.equal(downloads,1);
+  const prior={...section,hours:structuredClone(known.hours),exceptions:known.exceptions,sources:{...section.sources,hours:source}};
+  for(const group of prior.hours.slice(2,10))group.source.checkedAt="2026-12-31T20:55:00.000Z";
+  assert.equal(route.ownsPrevious(prior,known,due.checkedAt),true);
+  const persisted=await route.readPages({...options,source:due,section:prior});
+  assert.equal(downloads,1);
+  const result=route.parse(persisted[0],due,id,persisted[1]);
+  assert.ok(result.hours.slice(2,10).every(h=>h.source.checkedAt==="2026-12-31T20:55:00.000Z"));
+  assert.deepEqual(result.hours.slice(0,2),known.hours.slice(0,2));
+  assert.deepEqual(result.exceptions,known.exceptions);
+  assert.throws(()=>route.parse(html,due,id,{bytes:new Uint8Array([255,216,255,9])}),/bytes changed/);
+});
+
+test("Oulainen poster publishes one bounded source outcome per actual request",async()=>{
+  const primary="https://www.oulainen.fi/uimahalli-lahde";
+  const path="/reviewed.jpg?test=not-diagnostic",url=new URL(path,primary).href,key=new URL("/reviewed.jpg",primary).href;
+  const bytes=new Uint8Array([255,216,255,1,2,3,255,217]);
+  const poster={path,sha256:createHash("sha256").update(bytes).digest("hex")};
+  const response=(body=bytes,status=200)=>{
+    const r=new Response(body,{status,headers:{"content-type":"image/jpeg"}});
+    Object.defineProperty(r,"url",{value:url});return r;
+  };
+  const events=[],listener=event=>events.push(event);
+  sourceChecks.subscribe(listener);
+  try{
+    await readOulainenHolidayPoster(async()=>response(),primary,poster);
+    await assert.rejects(readOulainenHolidayPoster(async()=>response(new Uint8Array([255,216,255,9])),primary,poster),/bytes changed/);
+    await assert.rejects(readOulainenHolidayPoster(async()=>response(bytes,503),primary,poster),/response changed/);
+    await assert.rejects(readOulainenHolidayPoster(async()=>{throw Error("transport",{cause:{code:"ETIMEDOUT"}});},primary,poster),/transport/);
+    assert.deepEqual(events,[{key,status:200,ok:true},{key,status:200,ok:false},
+      {key,status:503,ok:false},{key,status:"ETIMEDOUT",ok:false}]);
+  }finally{sourceChecks.unsubscribe(listener);}
 });

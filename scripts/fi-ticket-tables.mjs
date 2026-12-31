@@ -2820,8 +2820,9 @@ export const finnishTicketTables = [
     address: "Paltteentie 13, 21130 Merimasku",
     environment: "indoor",
     url: "https://www.rantamakasiini.fi/",
-    checkedAt: "2026-12-30T09:23:34.153Z",
-    digest: "a7f99a7f26badf4283062893955c405324c53de3868d8b3cc873a5aa8b0bca6a",
+    // Holiday edition reviewed twice; identical cold-swim tariff and regular programme.
+    checkedAt: "2026-12-31T19:24:54.978Z",
+    digest: "98e647ca4573966eaa281c3af49bdcfb883cbc94d5c49030e4d19b0f896c9e22",
     evidence: ["KAUSI 2026 - 2027", "KYLMÄUINNIN HINNAT 1 kerta 10 € 5 kertaa 45 € 10 kertaa 80 €"],
     offers: [{ title: "Kylmäuinti ja sauna, kausi 2026–2027", prices: ["Kertalippu 10 €", "5 kertaa 45 €", "10 kertaa 80 €"], terms: ["Kylmäuinti ti klo 18–21 ja la klo 12–20 kaudella 2026–2027.", "Liikuntaedut käyvät maksuvälineenä."] }],
     through: "2027-01-09",
