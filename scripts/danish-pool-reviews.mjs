@@ -1,6 +1,18 @@
 // Individual basin details as shown on the operator page at the listed review date.
 export const danishPoolReviews = [
   {
+    sectionId: "dk-nibe-svoemmebad",
+    website: "https://www.aalborg.dk/mit-liv/fritid-og-oplevelser/sport-og-idraet/svoemmehaller-med-offentlig-aabningstid/",
+    destination: ["Nibe Svømmebad","Aalborg Kommune","851","Nibe Svømmebad","Skovbrynet 33, 9240 Nibe","indoor",false],
+    url: "https://svomning.dk/haller/haller_info.php?id=196",
+    checkedAt: "2026-12-31T02:13:00.000Z",
+    digest: "7d2b17497d25802b42efb20b7c176eeb5c0ceb802e2eea26c10b0238b0470491",
+    inventory: [],
+    pools: [
+      { name: "25 m bassin", kind: "lap", add: true, measuredLength: 25, lanes: 6, proof: "Nibe Svømmebad Skovbrynet 33 9240 Nibe Bassin: 25 m 6 baner Offentlig åbning: Ja" },
+    ],
+  },
+  {
     sectionId: "dk-frederiksvaerk-svoemmehal",
     website: "https://halsnaes.dk/fritid/idraetshaller/svoemmehal",
     destination: ["Frederiksværk Svømmehal","","260","Frederiksværk Svømmehal","Sportsvej 5C, 3300 Frederiksværk","indoor",false],

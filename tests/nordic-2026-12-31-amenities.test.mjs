@@ -96,3 +96,26 @@ test("Lágafellslaug co-located gym is separate from the swim ticket and Varmár
   assert.throws(()=>applyNordicReviewedArticle(p,s,h.replace("Wor\u00adld Class","Annað fyrirtæki"),t));
   assert.deepEqual(s,retained);
 });
+
+test("Nibe federation popup proves 25 metres and six physical lanes, not timed availability",()=>{
+  const f=current("dk","dk-nibe-svoemmebad"),s=f.sections[0],before=structuredClone(s);
+  const t="2026-12-31T02:14:00Z",url="https://svomning.dk/haller/haller_info.php?id=196";
+  const page=nordicReviewedArticles("dk",f,t,true).find(p=>p.url===url);
+  assert.ok(page);
+  assert.equal(applyNordicVisitorReview("dk",f,s,{facility:structuredClone(f),section:before},t),true);
+  assert.deepEqual(s.pools,[{name:"25 m bassin",kind:"lap",length:25,lanes:6,lanesSource:{url,checkedAt:"2026-12-31T02:13:00.000Z"}}]);
+  assert.deepEqual(s.hours,before.hours);
+  assert.deepEqual(s.amenities,before.amenities);
+  assert.deepEqual(s.sources.hours,before.sources.hours);
+  const html=fixture("nibe-federation-2026-12-31");
+  applyNordicReviewedArticle(page,s,html,t);
+  assert.deepEqual(s.sources.poolMeasurements,{url,checkedAt:t});
+  assert.equal(s.pools[0].lanesSource.checkedAt,t);
+  const retained=structuredClone(s);
+  for(const changed of [html.replace("6 baner","5 baner"),html.replace("25 m","50 m"),html.replace("Skovbrynet 33","Skovbrynet 35"),html.replace("6 baner","<span hidden>6 baner</span>")]){
+    assert.throws(()=>applyNordicReviewedArticle(page,s,changed,t));
+    assert.deepEqual(s,retained);
+  }
+  const different=structuredClone(f);different.sections[0].address="Skovbrynet 35, 9240 Nibe";
+  assert.equal(nordicReviewedArticles("dk",different,t,true).some(p=>p.url===url),false);
+});
