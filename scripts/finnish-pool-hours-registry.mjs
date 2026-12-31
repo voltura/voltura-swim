@@ -240,6 +240,7 @@ import { publicSaunaHours } from "./fi-sauna-hours.mjs";
 import { liikuttajat90Pool,liikuttajatSpecs } from "./fi-liikuttajat-90min-hours.mjs";
 import { aurlahdenBookingClock } from "./fi-aurlahden-booking-clock.mjs";
 import { arcticForestBookablePool } from "./fi-arctic-forest-spa-bookable-hours.mjs";
+import { lainePublicPool } from "./fi-lainesauna-public-dates.mjs";
 import { saunatPublicPool,saunatPublicSpecs,furuvikPublicPool } from "./fi-saunat-public-ticket-hours.mjs";
 const withSaunatPublic=route=>{const spec=saunatPublicSpecs.find(s=>s.id===route.id);return spec?saunatPublicPool(spec,route):route;};
 import {pajulahtiCurrentPool} from "./fi-pajulahti-current-hours.mjs";
@@ -282,7 +283,7 @@ export const finnishPools = [
   skyPool,
   ...municipalRefreshPools,
   ...municipalWinterPools,
-  ...municipalAdditions, ...publicAdditions, ...spaAdditions.map(withSaunatPublic), ...puuharyhmaPools, serenaPool,
+  ...municipalAdditions, ...publicAdditions.map(route=>route.id==="fi-lainesauna"?lainePublicPool():route), ...spaAdditions.map(withSaunatPublic), ...puuharyhmaPools, serenaPool,
   jokihelmiPool,
   ...joensuuPools,
   ...westernInteriorPools,

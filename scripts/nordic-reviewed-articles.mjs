@@ -104,14 +104,53 @@ function bolungarvikTransition(page, section, checkedAt) {
   if (isDeepStrictEqual(active, { ...rule.previous, checkedAt: active.checkedAt })) return "due";
 }
 
+// Only these already reviewed 2027 Norwegian tariffs may receive a
+// first-publication opportunity. One hour after local midnight is at
+// most two normal half-hourly collections, not a separate source loop.
+// The collector retains its existing shared-page cache and deadline.
+const norwayNewYearStart="2026-12-31T23:00:00Z";
+const norwayNewYearReviewed=new Set([
+  "no-meloy-fritidsbad","no-baerum-idrettspark-svommehall","no-nadderudhallen",
+  "no-nesodden-folkebad","no-atlanterhavsbadet","no-djupet-aukra-kulturhus",
+  "no-eknes-svommehall","no-revetal-svommehall","no-sivdammen-helsebasseng",
+  "no-tonsberg-svommehall","no-raholt-bad","no-sarpsborg-svommehall",
+  "no-surnadal-svommehall","no-bomlo-symjehall",
+]);
+function norwegianNewYearTransition(facility,section,rules,checkedAt) {
+  const start=Date.parse(norwayNewYearStart),now=Date.parse(checkedAt);
+  if(!norwayNewYearReviewed.has(section.id)||now<start||now>=start+60*60*1000)return;
+  const eligible=rules.filter(rule=>rule.sectionId===section.id&&rule.from===norwayNewYearStart&&
+    rule.offer&&rule.proofs?.length&&rule.digest&&matches(rule,facility,section,checkedAt));
+  if(eligible.length!==1)return;
+  const [rule]=eligible;
+  const existing=section.admission??[];
+  if(!existing.length)return {rule,state:"due"};
+  if(existing.length!==1)return;
+  const [active]=existing,verified=Date.parse(active.checkedAt);
+  if(!Number.isFinite(verified)||verified>now)return;
+  if(verified>=start&&isDeepStrictEqual(active,{...rule.offer,url:rule.url,checkedAt:active.checkedAt}))
+    return {rule,state:"done"};
+  if([rule.previous,...(rule.previousAlternatives??[])].some(prior=>prior&&
+    isDeepStrictEqual(active,{...prior,checkedAt:active.checkedAt})))return {rule,state:"due"};
+}
+// The last-pass recovery must not retry an exact tariff that the normal
+// collector has already been offered in this same first-hour run.
+export function norwegianNewYearOpportunity(facility,section,page,checkedAt) {
+  return norwegianNewYearTransition(facility,section,page.rules,checkedAt)?.state==="due";
+}
 export function nordicReviewedArticles(market, facility, checkedAt, planning = false) {
   const slot = reviewSlot(checkedAt);
   return facility.sections.flatMap(section => (bySection.get(section.id) ?? []).flatMap(page => {
     if (!page.sectionId.startsWith(market + "-")) return [];
     const transition = planning ? undefined : bolungarvikTransition(page, section, checkedAt);
-    if (transition === "done" || !planning && transition !== "due" && page.slot !== slot % page.interval) return [];
+    if (transition === "done") return [];
+    const normalDue=page.slot===slot%page.interval;
     // An expired tariff must not disable measurements on the same page.
-    const rules = page.rules.filter(rule => matches(rule, facility, section, checkedAt));
+    let rules = page.rules.filter(rule => matches(rule, facility, section, checkedAt));
+    const norwegian=market==="no"&&!planning?norwegianNewYearTransition(facility,section,rules,checkedAt):undefined;
+    if(!planning&&!normalDue&&transition!=="due"&&norwegian?.state!=="due")return [];
+    if(norwegian?.state==="done")rules=rules.filter(rule=>rule!==norwegian.rule);
+    if(norwegian?.state==="due"&&!normalDue)rules=rules.filter(rule=>rule===norwegian.rule);
     if (!rules.length) return [];
     if (rules.length === page.rules.length) return [page];
     return [{ ...page, rules, keys: [...new Set(rules.flatMap(articleKeys))] }];

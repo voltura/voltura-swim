@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {saunaHours,saunaDocument} from "../scripts/fi-sauna-hours.mjs";
+import {saunaHours,saunaDocument,saunaTimetableKey} from "../scripts/fi-sauna-hours.mjs";
 import {saunaReviews} from "../scripts/fi-reviewed-sauna-hours.mjs";
 import {satamakonttoriCurrentPool} from "../scripts/fi-satamakonttori-current-hours.mjs";
 const now="2026-12-31T10:00:00Z";
@@ -46,8 +46,21 @@ test("Satamakonttori's exact municipal dates require linked hidden rows and inde
   const p={main:saunaDocument(home).digest,dec:saunaDocument(extra).digest,candle:saunaDocument(candle).digest,epiphany:saunaDocument(epiphany).digest};
   const r=satamakonttoriCurrentPool(p),source={url:r.url,checkedAt:now};
   const result=r.parse(home,source,r.id,{dec:extra,candle,epiphany});
-  assert.equal(result.exceptions.length,11);
-  assert.deepEqual(result.exceptions.find(e=>e.from==="2026-12-31").intervals,[{start:780,end:1020}]);
+  assert.equal(result.exceptions.length,10);
+  assert.equal(result.exceptions.find(e=>e.from==="2026-12-31"),undefined);
+  assert.equal(result.hoursSupplement.url,r.extraUrl);
+  assert.match(r.extraUrl,/kynttilasauna/);
+  const dec="https://www.kemi.fi/tapahtumat/satamakonttorin-saunan-yleinen-vuoro-joulukuu-2026/";
+  const oldSection={...structuredClone(result),id:r.id,name:"Satamakonttorin sauna",
+    environment:"mixed",website:"https://satamakonttori.com/in-english/",
+    sources:{hours:source,hoursSupplement:{url:dec,checkedAt:now}}};
+  oldSection.exceptions.unshift({from:"2026-12-31",to:"2026-12-31",kind:"swim",intervals:[{start:780,end:1020}],source:{url:dec,checkedAt:now}});
+  const facility={id:r.id,municipalityCode:"240",sections:[oldSection]};
+  assert.equal(saunaTimetableKey(oldSection),"d5e8c92d57c0d66b682d22cf7e1b10c42c767e13eccca4f5e48cd72431d3709b");
+  assert.ok(r.matches(facility,oldSection));
+  assert.ok(r.ownsPrevious(oldSection,result,now));
+  oldSection.exceptions[0].intervals[0].end=1080;
+  assert.equal(r.matches(facility,oldSection),false);
   assert.deepEqual(result.exceptions.find(e=>e.from==="2027-01-16").intervals,[{start:720,end:1020}]);
   assert.ok(result.exceptions.find(e=>e.from==="2027-01-03").source.url.includes("kynttilasauna"));
   assert.throws(()=>r.parse(home.replace("17.01.2027 kello 16:00","17.01.2027 kello 15:00"),source,r.id,{dec:extra,candle,epiphany}));

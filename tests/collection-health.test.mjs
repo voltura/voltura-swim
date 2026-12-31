@@ -39,7 +39,12 @@ test("collector plans use actual Finnish filter routing without downloads or see
   // BASE now has an exact legacy booking migration, so planning can
   // include its independently scoped filter source. The other three
   // historical identities must remain unwired.
-  assert.equal(planned.length, 390);
+  assert.equal(planned.length, 391);
+  const laine = planned.find(row => row.section === "fi-lainesauna");
+  assert.deepEqual(laine.sources.filter(r => r.adapter === "finnishPoolFilters"), [{
+    field:"filters", adapter:"finnishPoolFilters", url:"https://www.lainesauna.fi/yleinen-sauna/",
+    keys:["sauna","hotTub","cafe"],
+  }]);
   const base = planned.find(row => row.section === "fi-base-eat-heat-kuusamo");
   assert.deepEqual(base.sources.filter(r => r.adapter === "finnishPoolFilters"), [{
     field:"filters", adapter:"finnishPoolFilters", url:"https://www.baseeatheat.fi/sauna-x-heat",

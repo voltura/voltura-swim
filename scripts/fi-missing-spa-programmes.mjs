@@ -20,7 +20,9 @@ const rauhalahti={
   extraUrl:"https://www.rauhalahti.fi/aukioloajat/",old:"https://www.rauhalahti.fi/",through:"2027-01-31",
   // Current main page now names the New Year day opening explicitly. The
   // unchanged supplemental timetable independently confirms Sundays/holidays.
-  proof:"9f38a00a3d7b9ce7a92990a088cdb1dd282cbf1962e731d1c68a87da85a6d025",extraProof:"a212e8be70410ac9e37706e3fdd55d9d3f3daadc9b5db1a46b7b7bded3d58fcf",
+  proof:"9f38a00a3d7b9ce7a92990a088cdb1dd282cbf1962e731d1c68a87da85a6d025",extraProof:"3697f720256623ab9a0375c61a62e7c62c1af38df08fa0ac99ad4dbc6975a569",
+  // Earlier edition differs in its restaurant programme, not spa hours.
+  alternateExtra:"a212e8be70410ac9e37706e3fdd55d9d3f3daadc9b5db1a46b7b7bded3d58fcf",
 };
 const saari={
   id:"fi-saaren-uimahalli",name:"Saaren uimahalli",operator:"Parikkala",code:"580",address:"Akapohjantie 19, 59510 Saari",point:[61.6969851787568,29.687696856466],lipas:505935,
@@ -82,7 +84,7 @@ export function missingSpaProgrammeRoute(legacy,now,proofs) {
     parse(html,source,key,extra) {
       if(key!==spec.id||source.url!==spec.url||dateIn(source)<from||dateIn(source)>spec.through||
         document(spec,html)!==(proofs?.main??spec.proof)||
-        spec.extraUrl&&winterDocument(extra??"").digest!==(proofs?.extra??spec.extraProof))throw Error("Finnish public pool or spa timetable needs review");
+        spec.extraUrl&&!(proofs?.extra?[proofs.extra]:[spec.extraProof,spec.alternateExtra]).includes(winterDocument(extra??"").digest))throw Error("Finnish public pool or spa timetable needs review");
       return project(spec,source);
     },
     ownsPrevious(s,result,now) {

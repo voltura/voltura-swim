@@ -1,7 +1,8 @@
 import { createHash } from "node:crypto";
+import { danishMidnightRecovery } from "./danish-midnight-recovery.mjs";
 import { admissionVisible, amenityKeys, documentedAmenity, facilityProgrammeSource } from "../src/model.ts";
 import { markets } from "../src/markets.ts";
-import { nordicReviewedArticles, applyNordicReviewedArticle } from "./nordic-reviewed-articles.mjs";
+import { nordicReviewedArticles, applyNordicReviewedArticle, norwegianNewYearOpportunity } from "./nordic-reviewed-articles.mjs";
 import { recordNordicPoolReview } from "./nordic-reviewed-pools.mjs";
 import { recordNordicTicket } from "./nordic-reviewed-tickets.mjs";
 import { recordNordicVisitorFacts } from "./nordic-reviewed-visitor-facts.mjs";
@@ -53,17 +54,22 @@ export function reviewedRecoveryGroups(candidate, checkedAt, limit = REVIEWED_RE
   const absolute = Math.floor(at / slotMs);
   const currentSlot = absolute % slots;
   const groups = new Map();
+  const priority = new Set();
   for (const [index, facility] of candidate.facilities.entries()) {
     for (const page of nordicReviewedArticles(candidate.market, facility, checkedAt, true)) {
       // Only ordinary HTML: no extra PDF, browser, API or booking request.
       if (page.readDocument || page.slot === absolute % page.interval) continue;
       const hash = createHash("sha256").update(page.url).digest().readUInt16BE();
-      if (hash % slots !== currentSlot) continue;
       const section = facility.sections.find(item => item.id === page.sectionId);
+      if (candidate.market==="no" && norwegianNewYearOpportunity(facility,section,page,checkedAt)) continue;
+      const early = danishMidnightRecovery(candidate.market, section, page, checkedAt);
+      if (!early && hash % slots !== currentSlot) continue;
       let fields;
       try { fields = prospectiveFields(facility, section, page, now, date, checkedAt); }
       catch { continue; }
       if (!fields.length) continue;
+      if (early && fields.includes("admission")) priority.add(page.url);
+      else if (hash % slots !== currentSlot) continue;
       const group = groups.get(page.url) ?? {url:page.url, entries:[], count:0};
       group.entries.push({index, page, fields});
       group.count += fields.length;
@@ -74,7 +80,7 @@ export function reviewedRecoveryGroups(candidate, checkedAt, limit = REVIEWED_RE
   // failing pages cannot permanently starve another source in the slot.
   const period = Math.floor(absolute / slots);
   const rank = group => createHash("sha256").update(period + "\n" + group.url).digest().readUInt32BE();
-  return [...groups.values()].sort((a,b) => b.count-a.count || rank(a)-rank(b)).slice(0, Math.max(0,Math.min(limit,REVIEWED_RECOVERY_LIMIT)));
+  return [...groups.values()].sort((a,b) => Number(priority.has(b.url))-Number(priority.has(a.url)) || b.count-a.count || rank(a)-rank(b)).slice(0, Math.max(0,Math.min(limit,REVIEWED_RECOVERY_LIMIT)));
 }
 
 async function ordinaryHtml(url, timeout, fetchImpl) {

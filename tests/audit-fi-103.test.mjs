@@ -19,7 +19,7 @@ function snapshot(review) {
   if (section.id === "fi-oulun-saunalautta-hehku") section.name = "Oulun Saunalautta Hehku";
   if (section.id === "fi-satamosaaren-sauna-lappeenranta") section.name = "Satamosaaren sauna";
   if (section.id === "fi-pielaveden-rantasauna-pielavesi") section.name = "Pielaveden rantasauna";
-  if (section.id === "fi-lainesauna") section.reservationOnly = true;
+  if (section.id === "fi-lainesauna") section.reservationOnly = false;
   if (section.id === "fi-oulun-saunalautta-hehku") delete section.reservationOnly;
   if (review.address === null) delete section.address;
   else section.address = review.address;

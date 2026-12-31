@@ -1,4 +1,5 @@
 import { admissionVisible } from "../src/model.ts";
+import { validFinnishOfferShape as validOfferShape } from "./fi-admission-shape.mjs";
 import { isDeepStrictEqual } from "node:util";
 import { finnishTicketArticle } from "./fi-ticket-articles.mjs";
 import { retirePriceNote } from "./nordic-ticket-notes.mjs";
@@ -65,12 +66,6 @@ const liveChecks = new Set([
   hehkuTicket,
 ]);
 const reviews = [...finnishTicketReviews, ...finnishTicketTables, ...liveChecks];
-// Keep authored ticket rows aligned with the required catalogue fields;
-// an omitted list is not the same as an intentionally empty list.
-const validOfferShape = row => typeof row?.title === "string" &&
-  (row.scope === undefined || typeof row.scope === "string") &&
-  Array.isArray(row.prices) && row.prices.every(value => typeof value === "string") &&
-  Array.isArray(row.terms) && row.terms.every(value => typeof value === "string");
 export function finnishTicketRuleOfferSchemaFailures() {
   const failures = [];
   for (const item of reviews) {

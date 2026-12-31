@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
 import { admissionVisible } from "../src/model.ts";
+import { validFinnishOfferShape } from "./fi-admission-shape.mjs";
 import { reviewSlot } from "./nordic-review-slots.mjs";
 import { stableFinnishTariffSlots } from "./fi-stable-tariff-slots.mjs";
 import { finnishTariffArticle, readFinnishTicketDocument } from "./fi-ticket-documents-proof.mjs";
@@ -111,6 +112,7 @@ function install(item, section, checkedAt) {
   if (!entry) return false;
   const adding = item.separate && entry.url === item.formerUrl;
   if (!adding && !(Date.parse(entry.checkedAt) < Date.parse(checkedAt))) return false;
+  if (!validFinnishOfferShape(item.offer)) throw Error("Invalid reviewed Finnish document admission shape");
   const updated = { ...structuredClone(item.offer), url: item.url, checkedAt };
   if (adding) section.admission.unshift(updated);
   else section.admission[section.admission.indexOf(entry)] = updated;
@@ -134,7 +136,7 @@ export function applyFinnishTicketDocument(page, section, data, checkedAt) {
 
 // The first release may precede the next twelve-hour slot. Keep the
 // earlier of the two reviewed fetch times and never advance it offline.
-export function applyReviewedFinnishTicketDocuments(catalogue, checkedAt) {
+export function applyReviewedFinnishTicketDocuments(catalogue, checkedAt, report = console.warn) {
   if (!["fi", "ax"].includes(catalogue.market)) return false;
   let changed = false;
   const now = new Date(checkedAt);
@@ -143,6 +145,12 @@ export function applyReviewedFinnishTicketDocuments(catalogue, checkedAt) {
       // A replacement based on multiple council decisions needs a live check.
       if (item.decisions || !validWindow(item, item.checkedAt) || !admissionVisible(item, now)) continue;
       const section = facility.sections.find(s => s.id === sectionId);
+      // A malformed static document descriptor must not write an invalid
+      // row into the market or erase the previous verified price.
+      if (!validFinnishOfferShape(item.offer)) {
+        report(section.id + " · reviewed Finnish ticket document · invalid admission shape; previous prices retained");
+        continue;
+      }
       if (install(item, section, item.checkedAt)) changed = true;
     }
   }

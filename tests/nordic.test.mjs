@@ -1642,6 +1642,7 @@ test("Finnish wiring registry covers the validated venues", async () => {
     "fi-laguuni-keilaniemi",
     "fi-laguuni-mustikkamaa-talviuintipaikka",
     "fi-laihian-uimahalli",
+    "fi-lainesauna",
     "fi-lakeuden-avantouimarit-seinajoki",
     "fi-lammin-uimahalli",
     "fi-lampila-jyvaskyla",

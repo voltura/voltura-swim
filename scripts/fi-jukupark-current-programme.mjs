@@ -20,13 +20,15 @@ const review={
 export function jukuparkCurrentPool(proofs={}){
   const edition=proof=>saunaHours({...review,proof:proofs.main??review.proof,supplement:{...review.supplement,proof}});
   const base=edition(proofs.park??review.supplement.proof);
-  const alternate="a0572eb778b0b714670cf92bbb886da231b4ef4ee0f6ba6db998a8bac4c0fb14";
+  const alternates=["a0572eb778b0b714670cf92bbb886da231b4ef4ee0f6ba6db998a8bac4c0fb14",
+    "2280b8ccdc3b3647407b93c4f4560541abc645f0666b07b40ce70e9d1e4b2012"];
   return {...base,reviewedFrom:"2026-12-31",
     parse(html,source,id,extra){
-      // This park page alternates between two reviewed visible editions.
+      // This park page alternates between reviewed visible editions.
       // Both still publish exactly the same Turku-specific 2027 season.
-      if(proofs.park===undefined&&extra&&saunaDocument(extra).digest===alternate)
-        return edition(alternate).parse(html,source,id,extra);
+      const digest=extra&&saunaDocument(extra).digest;
+      if(proofs.park===undefined&&alternates.includes(digest))
+        return edition(digest).parse(html,source,id,extra);
       return base.parse(html,source,id,extra);
     },
     matches(f,s){return base.matches(f,s)&&f.operator===""&&s.address==="Kurrapolku 1, 20320"&&s.sources?.facts?.url==="https://api.lipas.fi/v1/sports-places/509908";}};

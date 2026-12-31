@@ -1050,7 +1050,7 @@ export const finnishVisitorReviews = [
         note: "Ystävänkortilla tukihenkilö pääsee maksutta. Kortinhaltija maksaa oman lippunsa." },
     ] },
   { section: "fi-lainesauna", name: "Lainesauna",
-    reservationOnly: true,
+    reservationOnly: false,
     code: "564", environment: "indoor", address: "Nissilänsilta 21, Oulu",
     website: "https://www.lainesauna.fi/",
     entries: [

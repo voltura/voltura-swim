@@ -13,6 +13,9 @@ const applyProof=(item,f,at)=>applyFinnishTicketPage({url:item.url,sectionId:ite
 
 test("January cold-only and promotion do not appear in December, and January promotion expires",()=>{
  const [old,jan,feb]=rules("fi-lainesauna");
+ assert.ok([old,jan,feb].every(item=>item.reservationOnly===false));
+ assert.ok(finnishTicketPages("fi",fixture(old,old.updated),"2026-12-30T12:00:00Z",true).some(p=>p.item===old));
+ assert.ok(finnishTicketPages("fi",fixture(old,old.updated),"2027-01-01T10:00:00Z",true).some(p=>p.item===jan));
  const f=fixture(old,old.updated);
  assert.equal(finnishTicketPages("fi",f,"2026-12-31T12:00:00Z",true).some(p=>p.item===jan),false);
  assert.equal(applyProof(jan,f,"2027-01-01T10:00:00Z"),true);
