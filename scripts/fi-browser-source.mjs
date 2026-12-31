@@ -65,6 +65,8 @@ const scandicPages = new Set([
 // and HTTP 200 on the same HTTPS URL with Finnish HTML headers on Lenovo.
 const municipalPages = new Set([
   "https://www.paimio.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/uimahalli-solina/hinnasto/",
+  "https://www.paimio.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/uimahalli-solina/aukioloajat-ja-yhteystiedot/",
+  "https://www.kuusamo.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntakeskus/liikuntakeskuksen-aukioloajat/",
   "https://www.valkeakoski.fi/kulttuuri-ja-liikunta/liikunta/liikuntapaikat/uimahalli/",
   "https://www.kuusamo.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntakeskus/liikuntakeskuksen-hinnasto/",
   "https://www.paimio.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/ulkoliikunta/uimarannat/maauimalan-sauna/",

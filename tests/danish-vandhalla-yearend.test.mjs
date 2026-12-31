@@ -1,0 +1,60 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import {vandhallaProgramme,vandhallaYearEndRoute,vandhallaHoursUrl} from "../scripts/danish-vandhalla-yearend.mjs";
+import {vandhallaBrowserSource} from "../scripts/sala-browser-source.mjs";
+import {nordicTicketReviews,recordNordicTicket} from "../scripts/nordic-reviewed-tickets.mjs";
+import {nordicPoolReviews,recordNordicPoolReview} from "../scripts/nordic-reviewed-pools.mjs";
+import {nordicReviewedArticles} from "../scripts/nordic-reviewed-articles.mjs";
+import {nordicRoute} from "../scripts/nordic-routes.mjs";
+import {hoursFor} from "../src/availability.ts";
+import {isCatalogue} from "../src/catalogue-schema.mjs";
+const id="dk-vandhalla",now=new Date("2026-12-31T15:13:00Z"),source={url:vandhallaHoursUrl,checkedAt:now.toISOString()};
+const data=JSON.parse(await readFile(new URL("../public/pilots/dk/catalog.v1.json",import.meta.url)));
+const copy=()=>{const d=structuredClone(data),f=d.facilities.find(f=>f.id===id);return {d,f,s:f.sections[0]};};
+const issuerError={cause:{code:"UNABLE_TO_VERIFY_LEAF_SIGNATURE"}};
+test("Vandhalla fallback is limited to the exact public pages and observed certificate-chain failure",async()=>{
+ let calls=[];const read=async url=>{calls.push(url);return "verified"};
+ for(const url of ["https://www.vandhalla.dk/priser",vandhallaHoursUrl,"https://www.vandhalla.dk/aktivitetsmuligheder"]){
+   assert.equal(await vandhallaBrowserSource(url,issuerError,read),"verified");
+   assert.equal(vandhallaBrowserSource(url,{cause:{code:"CERT_HAS_EXPIRED"}},read),undefined);
+   assert.equal(vandhallaBrowserSource(url,{status:403},read),undefined);
+ }
+ assert.equal(vandhallaBrowserSource(vandhallaHoursUrl+"?test=1",issuerError,read),undefined);
+ assert.equal(vandhallaBrowserSource("https://other.example/aabningstider",issuerError,read),undefined);
+ assert.equal(calls.length,3);
+});
+test("Vandhalla publishes explicit New Year closures and Jan 2–3 only; rejects changed holiday evidence",async()=>{
+ const {d,f,s}=copy(),route=vandhallaYearEndRoute(f,now),p=vandhallaProgramme(source);
+ assert.ok(route.matches(f,s));assert.equal(nordicRoute("dk",f,now,false).danish?.id,id);
+ await assert.rejects(route.collect({facility:f,section:s,source,fetchImpl:async()=>new Response("<title>Åbningstider</title><p>Changed public timetable</p>")}),/changed/u);
+ Object.assign(s,p);s.sources.hours=source;
+ assert.deepEqual(hoursFor(s,s.hours[0],"2026-12-31","dk"),[]);
+ assert.deepEqual(hoursFor(s,s.hours[0],"2027-01-01","dk"),[]);
+ assert.deepEqual(hoursFor(s,s.hours[0],"2027-01-02","dk"),[{start:540,end:900}]);
+ assert.deepEqual(hoursFor(s,s.hours[0],"2027-01-03","dk"),[{start:540,end:900}]);
+ assert.equal(hoursFor(s,s.hours[0],"2027-01-04","dk"),null);
+ assert.equal(vandhallaYearEndRoute(f,new Date("2027-01-03T23:00:00Z")),undefined);
+ assert.equal(route.matches(f,s),true);assert.ok(isCatalogue(d));
+ s.exceptions[0].intervals.push({start:960,end:1020});assert.equal(route.matches(f,s),false);
+});
+test("Vandhalla distinguishes ordinary and full-access prices and preserves independent basin provenance",()=>{
+ const {d,f,s}=copy(),ticket=nordicTicketReviews.get(id).find(r=>r.url.endsWith("/priser")),rules=nordicPoolReviews.get(id).filter(r=>r.url.endsWith("/aktivitetsmuligheder"));
+ const pages=nordicReviewedArticles("dk",f,now.toISOString(),true);
+ assert.ok(pages.some(x=>x.rules.includes(ticket)));assert.ok(pages.some(x=>rules.every(r=>x.rules.includes(r))));
+ assert.ok(recordNordicTicket(s,ticket,{url:ticket.url,checkedAt:now.toISOString()}));
+ assert.equal(s.admission[0].prices[0],"Stort bassin: voksen 50 kr., barn under 15 år 30 kr.");
+ assert.equal(s.admission[0].prices[1],"Fuld adgang: voksen 70 kr., barn under 15 år 50 kr.");
+ assert.ok(s.admission[0].terms.some(x=>x.includes("Ledsager betaler børnepris")));
+ const other=copy().s;other.admission=[{title:"Independent",prices:["Other"],url:"https://example.org",checkedAt:source.checkedAt}];
+ assert.equal(recordNordicTicket(other,ticket,{url:ticket.url,checkedAt:now.toISOString()},true),false);
+ const measure={url:rules[0].url,checkedAt:now.toISOString()};
+ assert.ok(recordNordicPoolReview(s,rules[0],measure));assert.equal(s.pools[0].length,25);
+ assert.equal(s.pools[1].temperatureApproximate,34);assert.ok(isCatalogue(d));
+ const live=copy().s,independent={url:"https://svomning.dk/haller/haller_info.php?id=253",checkedAt:"2026-12-31T02:15:00.000Z"};
+ live.sources.poolMeasurements=independent;live.pools=[{name:"25 m bassin",kind:"lap",length:25,lanes:4,lanesSource:independent}];
+ assert.equal(recordNordicPoolReview(live,rules[0],measure),false);assert.ok(recordNordicPoolReview(live,rules[1],measure));
+ assert.deepEqual(live.pools[0].lanesSource,independent);assert.equal(live.pools[1].temperatureApproximate,34);
+ assert.equal(live.pools[1].temperature,undefined);
+ assert.deepEqual(live.sources.poolMeasurements,independent);
+});

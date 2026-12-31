@@ -4,6 +4,18 @@ import { danishFederationPoolReviews } from "./danish-federation-pool-reviews.mj
 export const danishPoolReviews = [
 
   ...danishFederationPoolReviews,
+  ...[[],["25 m bassin"]].map(inventory=>({
+    sectionId:"dk-vandhalla",website:"https://www.vandhalla.dk/priser",url:"https://www.vandhalla.dk/aktivitetsmuligheder",
+    checkedAt:"2026-12-31T15:12:24.833Z",
+    destination:["Vandhalla","Egmont Højskolen","727","Vandhalla","Villavej 25, 8300 Odder","indoor",false],
+    digest:"6a75d2bde5cb4e7ae3d967f445e9b1cc948d3926619a9a074cbeb32f09ba3abe",inventory,
+    pools:[...(!inventory.length?[{name:"25 m bassin",kind:"lap",add:true,measuredLength:25,lanes:4,
+      depthMaximum:1.8,proof:"25 meter bassin (475 m3) med 4 baner. I den ene ende kan du dykke i en vanddybde på 1,8 m."}]:[]),
+      {name:"Varmtvandsbassin",kind:"leisure",add:true,temperatureApproximate:34,
+        ...(!inventory.length&&{depth:[0.5,1.8]}),
+        proof:"Varmtvandsbassin (210 m3) med ca. 34 grader varmt vand og en unik hæve-sænkebund. Vanddybden kan variere fra 0,5 – 1,8 meter."}],
+  })),
+
   {
     sectionId:"dk-fisketorvet",website:"https://svoemkbh.kk.dk/swimming-facilities/harbour/harbour-pools/fisketorvet",
     url:"https://svoemkbh.kk.dk/swimming-facilities/harbour/harbour-pools/fisketorvet",checkedAt:"2026-12-31T12:22:04.685Z",

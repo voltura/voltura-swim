@@ -1036,6 +1036,8 @@ export const finnishYearEndEditions = [
   { id: "fi-nokian-kylpylahotelli-eden", code: "536", name: "Nokian kylpylähotelli Eden",
     url: "https://www.scandichotels.com/fi/hotellit/scandic-eden-nokia/kylpyla",
     proof: "7244df12c753f28f752e58ef3f9d5b7240f730ca89d993bb3f347e236895cb71",
+    // Dec 31 removes elapsed Christmas rows; remaining visitor dates are unchanged.
+    alternate: "ff040d7b76410ed6ab94875f95e186f71093bd34b3c123a65d86bf42df3089f2",
     previous: "b8666219a2a75e9825230e7289bc5761aa1580a5a6f288f4acf4a8185d7b9e45",
     environment: "mixed", first: true, schedule: eden },
   { id: "fi-kylpyla-scandic-laajavuori", code: "179", name: "Kylpylä Scandic Laajavuori",
@@ -1046,6 +1048,7 @@ export const finnishYearEndEditions = [
   { id: "fi-scandic-aulangon-kylpyla", code: "109", name: "Scandic Aulangon kylpylä",
     url: "https://www.scandichotels.com/fi/hotellit/scandic-aulanko/kylpyla",
     proof: "09307b659912058ba9243b95cf51b25190472d90d59f0f850e1202a878f2a386",
+    alternate: "c920460188e1c7e558994af4a54219b193536e11b062638c3f044ebf1c0ce670",
     previous: "7af1f390bd10964d334ea99f6d671627a705fe6930fe6fe7c73c16c719a19c77",
     continuation: "0982dfc826955d2a5bb770ae2bfb536dd529b0fd29a3b1e7d7062686f1b4a39d",
     environment: "mixed", schedule: aulanko },

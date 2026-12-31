@@ -467,7 +467,16 @@ function imatra({ body }, extraHtml, source) {
 }
 
 function lahde({ body }, _extra, source) {
-  requireOne(body, /suorittaa maksun kylpylän kassalle saapuessasi\./u);
+  // The operator replaced its generic payment sentence on Dec 31 with a
+  // point-of-sale Epassi instruction. Preserve the separate proof of public
+  // day tickets and optional advance booking, not guest-only spa access.
+  const oldPayment = /suorittaa maksun kylpylän kassalle saapuessasi\./u;
+  if (dateIn(source) >= "2026-12-31" && !oldPayment.test(body)) {
+    requireOne(body, /Kylpylään otetaan rajattu määrä asiakkaita yhdellä kertaa, voit varata haluamasi kellonajan etukäteen\. Varaa tästä Aikuisten kylpylälippu 29 €\/ hlö \(sis\. juoman tai kosmetiikkasetin\) Alle 12-vuotiaiden lasten kylpylälippu 22 €\/ hlö \(sis\. vain sisäänpääsyn\)/u);
+    requireOne(body, /Voit maksaa kylpylälipun myös Epassilla\. Suorita maksu paikan päällä saapuessasi valitsemalla sovellusmaksu paikan päällä ja näytä maksuvahvistus kassalla\./u);
+    const notices = body.replace("allasosasto suljetaan puoli tuntia ennen sulkemisaikaa.", "");
+    if (/suljettu|suljetaan|poikkeus|yksityiskäytössä|vain hotelliviera/i.test(notices)) throw Error("Check Lähde public opening or closure notice");
+  } else requireOne(body, oldPayment);
   requireOne(body, /allasosasto suljetaan puoli tuntia ennen sulkemisaikaa\./u);
   if (current(source)) {
     const [mt,fl,su,ny] = requireOne(body,
@@ -581,21 +590,30 @@ function saaga({ body }) {
   // Season-stated daily hours; pool exit 20.30 is the swim end, building
   // closes 21. No entry cutoff / Christmas programme published.
   const [range, exit] = requireOne(body,
-    /Kylpylän aukioloajat-25\.11\.2026-30\.4\.2027 Avoinna päivittäin ([\d-]+)-Altaasta poistuminen viimeistään ([\d.]+)/u);
+    /Kylpylän aukioloajat(?:-| )25\.11\.2026-30\.4\.2027 Avoinna päivittäin ([\d-]+)(?:-| )Altaasta poistuminen viimeistään ([\d.]+)/u);
   if (range.replace("–", "-") !== "13-21" || exit !== "20.30") throw new Error("Changed Saaga hours");
-  requireOne(body, /Kertaliput \(sis\. pääsyn kuntosalille ajanvarauksella\)-18 €\/aikuinen/u);
+  requireOne(body, /Kertaliput \(sis\. pääsyn kuntosalille ajanvarauksella\)(?:-| )18 €\/aikuinen/u);
   if (/suljettu|poikkeus/iu.test(body)) throw new Error("Check Saaga closure/exception notice");
   return { label: "Kylpylä", validFrom: "2026-12-11", validTo: "2027-01-31",
     week: repeat(7, "13-20.30"),
     exceptions: finHolidayDays.map(from => ({ from, to: from, kind: "swim", unconfirmed: true })) };
 }
-function ametisti({ body }) {
+function ametisti({ body }, _extra, source) {
   const [range] = requireOne(body, /Kylpylän aukioloajat ja hinnasto Kylpylä avoinna päivittäin klo ([\d-]+)\./u);
-  requireOne(body, /Ametistikylpyläkäynnin hinnat klo 15-21:-Aikuiset 18 €/u);
+  requireOne(body, /Ametistikylpyläkäynnin hinnat klo 15-21:(?:-| )Aikuiset 18 €/u);
+  const revised = dateIn(source) >= "2026-12-31";
+  if (revised) {
+    // The operator publishes daytime and afternoon day tickets as distinct
+    // bands. Together they corroborate the entire public spa day; hotel
+    // inclusion alone is not public-entry evidence.
+    requireOne(body, /Happy hour-hinta klo 10-15: Aikuiset 15 € Lapset 4-12 v\. 9 € Perhelippu 41 €/u);
+    if(range!=="10-21")throw Error("Changed Ametisti daily access");
+  }
   if (/suljettu|poikkeus/iu.test(body)) throw new Error("Check Ametisti closure/exception notice");
-  return { label: "Kylpylä", validFrom: "2026-12-11", validTo: "2027-01-31",
+  return { label: "Kylpylä", validFrom: revised ? "2026-12-31" : "2026-12-11", validTo: "2027-01-31",
     week: repeat(7, range),
-    exceptions: finHolidayDays.map(from => ({ from, to: from, kind: "swim", unconfirmed: true })) };
+    ...(revised && {notes:["Kylpylään on päiväkävijöiden lippuja klo 10–15 ja klo 15–21. Viimeistä sisäänpääsyaikaa ei ole julkaistu."]}),
+    exceptions: (revised ? ["2026-12-31","2027-01-01","2027-01-06"] : finHolidayDays).map(from => ({ from, to: from, kind: "swim", unconfirmed: true })) };
 }
 function pohjanranta({ body }) {
   const [range] = requireOne(body,
@@ -667,8 +685,18 @@ function kumpeli({ body }) {
 }
 
 function adapter(id, url, title, through, read, options = {}) {
+  const ametistiOld = section => id === "fi-ametistikylpyla" && section.name === "Ametistikylpylä" &&
+    section.website === url && section.environment === "indoor" && section.address === "Luostontie 1, 99555 Luosto" &&
+    section.sources?.facts?.url === "https://api.lipas.fi/v1/sports-places/508109" && section.sources?.hours?.url === url &&
+    section.sources.hours.checkedAt === "2026-12-07T17:43:22.149Z" && section.location?.length === 2 &&
+    section.location.every((n,i)=>Number.isFinite(n)&&Math.abs(n-[67.1573276638508,26.9148106027163][i])<0.0001) &&
+    !section.closure && !section.holidays?.length && !section.sources.hoursSupplement && !section.sources.specialHours &&
+    !section.reservationOnly && !section.memberSwimming && !section.nonPublicAccess &&
+    (finnishPreviousProgramme(section)==="3521db6372713a989c4de49f9cb83e25e247cb33f31da42ce51bcac997492afe" ||
+      finnishPreviousProgramme(section)==="f564c6d990cf51253fcb82c65342e61d4b649f35368f98f56c287d5706b98b22");
   const owns = section => {
     const old = section?.sources?.hours;
+    if (ametistiOld(section)) return true;
     if (id === "fi-runnin-kylpyla" && old?.url === "https://spahotelrunni.fi/" && !old.checkedAt &&
         section.website === old.url && section.name === "Runnin kylpylä" && !section.closure &&
         !section.hours.length && !section.exceptions.length) return true;
@@ -687,6 +715,8 @@ function adapter(id, url, title, through, read, options = {}) {
   };
   return { id, url, title, through, ...options,
     matches: (facility, section) => facility.id === id && section.id === id && owns(section) &&
+      (id !== "fi-ametistikylpyla" || facility.name === "Ametistikylpylä" && facility.operator === "" && facility.municipalityCode === "758" &&
+        facility.sections.length === 1 && !facility.upcoming) &&
       (!options.additionalHours || facility.sections.some(s => s.id === waterPark && owns(s) &&
         (s.exceptions ?? []).every(e => (!e.kind || e.kind === "swim") && e.to === e.from &&
           ["2026-12-24", "2027-01-01", "2027-01-06"].includes(e.from)))),
@@ -695,6 +725,7 @@ function adapter(id, url, title, through, read, options = {}) {
     ownsPrevious(section, result, now) {
       const today = now ? dateIn({ checkedAt: now }) : "";
       if (now && Date.parse(section.sources?.hours?.checkedAt) > +new Date(now)) return false;
+      if (today >= "2026-12-31" && ametistiOld(section)) return true;
       if (id === "fi-tahko-spa" && section.hours?.some(h => h.kind === "entry"))
         return today >= renewal && owns(section);
       if (id === "fi-naantalin-kylpyla" && section.hours?.some(h => h.kind === "entry") &&

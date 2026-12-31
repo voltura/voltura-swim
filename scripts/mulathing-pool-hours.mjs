@@ -31,8 +31,8 @@
 // pool venue — the parser never reads it; it appears in the tests only as
 // a distractor. Same for the Fjarðarborg gym section.
 //
-// Christmas/New Year: UNPUBLISHED on this page for all three pools — all
-// six dates are emitted as { unconfirmed: true }.
+// The 22 December 2026 municipal bulletin supplies the Christmas/New Year
+// exceptions, scoped to each pool rather than the separate gym or library.
 //
 // Validation status: selectors from rendered text captured 2026-12-08.
 // Heading levels are NOT verified — the parser anchors on heading TEXT at
@@ -42,9 +42,12 @@
 // still outstanding before relying on the wired venues in production.
 
 import { load } from "cheerio";
+import { fetchNordicSource } from "./nordic-source-resilience.mjs";
+import { matchesNordicReviewPin } from "./nordic-review-destination.mjs";
+import { isVisibleIcelandEvidence } from "./iceland-operating-notices.mjs";
 import {
   buildWeek, checkEdition, CHRISTMAS_DATES, EDITION_END, EDITION_START,
-  elementLines, findHeadings, parseWeekdayLine, regularHours,
+  elementLines, findHeadings, normalized, parseWeekdayLine, regularHours, splitIntervals,
   requireSeasonLabel, sectionElements, unconfirmedExceptions,
 } from "./iceland-pool-hours-shared.mjs";
 
@@ -96,10 +99,101 @@ function sectionLines($, headingPattern) {
   return elementLines($, sectionElements($, headings[0]));
 }
 
-export function parseMulathingPool(html, source, slug) {
-  checkEdition(source);
+export const mulathingHolidayUrl = "https://www.mulathing.is/is/frettir/opnunartimi-og-thjonusta-yfir-hatidirnar";
+const holidayTitle = "Opnunartími og þjónusta yfir hátíðirnar";
+const holidayRules = {
+  egilsstadir: {
+    heading: "Sundlaugin á Egilsstöðum",
+    pin: ["Sundlaug Egilsstaða","","7400","Sundlaug Egilsstaða","Tjarnarbraut 26, 700 Egilsstöðum","outdoor",false],
+    rows: [
+      ["23. desember", "2026-12-23", "2026-12-23"],
+      ["Frá 24. desember til og með 26. desember", "2026-12-24", "2026-12-26"],
+      ["Frá 27. desember til og með 30. desember", "2026-12-27", "2026-12-30"],
+      ["31. desember", "2026-12-31", "2026-12-31"],
+      ["1. janúar 2027", "2027-01-01", "2027-01-01"],
+    ],
+  },
+  "seydisfjordur-sundholl": {
+    heading: "Sundlaugin á Seyðisfirði",
+    pin: ["Sundhöll Seyðisfjarðar","","7400","Sundhöll Seyðisfjarðar","Suðurgötu 5, 710 Seyðisfjörður","mixed",false],
+    rows: [
+      ["23. desember", "2026-12-23", "2026-12-23"],
+      ["Frá 24. desember til og með 27. desember", "2026-12-24", "2026-12-27"],
+      ["Frá 28. desember til og með 30. desember", "2026-12-28", "2026-12-30"],
+      ["Frá 31. desember til og með 1. janúar 2027", "2026-12-31", "2027-01-01"],
+    ],
+  },
+  djupivogur: {
+    heading: "Íþróttamiðstöðin á Djúpavogi",
+    pin: ["Sundlaugin Djúpavogi","","7400","Sundlaugin Djúpavogi","Vörðu 4, 765 Djúpivogur","indoor",false],
+    rows: [
+      ["Frá 28. desember til og með 30 desember", "2026-12-28", "2026-12-30"],
+      ["Frá 31. desember til og með 1. janúar 2027", "2026-12-31", "2027-01-01"],
+    ],
+  },
+};
+
+function parseHoliday(html, source, slug) {
+  const $ = load(html);
+  const title = $("title"), canonical = $("link[rel=canonical]"), entry = $("main .entryContent");
+  const headings = entry.children("h3").filter((_, node) => normalized($(node).text()) === "Íþróttamannvirki");
+  const h1 = $("main h1"), date = $("main .news-info > span.date");
+  if (title.length !== 1 || normalized(title.text()) !== holidayTitle + " | Múlaþing" ||
+    canonical.length !== 1 || ![mulathingHolidayUrl,new URL(mulathingHolidayUrl).pathname].includes(canonical.attr("href")) ||
+    entry.length !== 1 || h1.length !== 1 || normalized(h1.text()) !== holidayTitle || !isVisibleIcelandEvidence($,h1[0]) ||
+    headings.length !== 1 || !isVisibleIcelandEvidence($, headings[0]) ||
+    date.length !== 1 || normalized(date.text()) !== "22.12.2026" || !isVisibleIcelandEvidence($,date[0])) throw Error("Wrong Múlaþing holiday article");
+
+  const sport = headings.nextUntil("h3");
+  const rule = holidayRules[slug];
+  const owner = sport.filter("p").filter((_, node) => normalized($(node).text()) === rule.heading);
+  if (owner.length !== 1 || !isVisibleIcelandEvidence($, owner[0])) throw Error("Missing Múlaþing holiday pool heading");
+  const lists = owner.nextUntil("p,h3");
+  if (!lists.length || lists.toArray().some(node => node.name !== "ul" || !isVisibleIcelandEvidence($, node))) {
+    throw Error("Changed Múlaþing holiday list");
+  }
+  const lines = lists.children("li").toArray();
+  if (lines.length !== rule.rows.length || lines.some(node => !isVisibleIcelandEvidence($, node) ||
+      $(node).find("*").toArray().some(child => !isVisibleIcelandEvidence($, child)))) {
+    throw Error("Changed Múlaþing holiday rows");
+  }
+  const specialHours = { url: mulathingHolidayUrl, checkedAt: source.checkedAt };
+  const exceptions = [];
+  const covered = new Set();
+  for (const [i,[dateLabel, from, to]] of rule.rows.entries()) {
+    const row = normalized($(lines[i]).text()), prefix = dateLabel + " - ";
+    if (!row.startsWith(prefix)) throw Error("Changed Múlaþing holiday date");
+    const value = row.slice(prefix.length);
+    const intervals = value === "Hefðbundinn opnunartími" ? undefined :
+      value === "Lokað" ? [] : value.startsWith("Opið ") ? splitIntervals(value.slice(5)) : null;
+    if (intervals === null) throw Error("Unrecognised Múlaþing holiday hours");
+    for (let date = Date.parse(from); date <= Date.parse(to); date += 86400000) {
+      const day = new Date(date).toISOString().slice(0,10);
+      covered.add(day);
+      if (intervals) exceptions.push({ from:day,to:day,kind:"swim",intervals,source:specialHours });
+    }
+  }
+  // The latest Djúpivogur block does not specify the earlier Christmas
+  // dates. Do not copy any of the adjacent gym/library lists onto its pool.
+  exceptions.push(...unconfirmedExceptions(CHRISTMAS_DATES.filter(day => !covered.has(day))));
+  return { exceptions: exceptions.sort((a,b)=>a.from.localeCompare(b.from)), specialHours };
+}
+
+async function holidaySource({ fetchImpl, source }) {
+  const today = checkEdition(source);
+  if (today < "2026-12-22" || today > "2027-01-01") return undefined;
+  return fetchNordicSource(mulathingHolidayUrl, { fetchImpl });
+}
+
+export function parseMulathingPool(html, source, slug, holiday) {
+  const today = checkEdition(source);
   const pool = mulathingPools[slug];
   if (!pool) throw new Error("Unknown Múlaþing pool: " + slug);
+  if (today >= "2026-12-22" && today <= "2027-01-01" && !holiday) throw Error("Missing published Múlaþing holiday article");
+  const holidayOutput = holiday ? parseHoliday(holiday, source, slug) : {
+    exceptions: unconfirmedExceptions(CHRISTMAS_DATES),
+    ...(today > "2027-01-01" ? { preserveExistingExceptions:true } : {}),
+  };
   const $ = load(html);
   const lines = sectionLines($, pool.heading);
 
@@ -126,7 +220,7 @@ export function parseMulathingPool(html, source, slug) {
     }
     return {
       hours: [regularHours("Opnunartími Sundlaug", "swim", winter.week, EDITION_START, EDITION_END, source)],
-      exceptions: unconfirmedExceptions(CHRISTMAS_DATES),
+      ...holidayOutput,
     };
   }
 
@@ -135,7 +229,7 @@ export function parseMulathingPool(html, source, slug) {
   assertSeason(lines, /^Sumaropnun,/iu);
   return {
     hours: [regularHours("Opnunartími", "swim", winter.week, EDITION_START, EDITION_END, source)],
-    exceptions: unconfirmedExceptions(CHRISTMAS_DATES),
+    ...holidayOutput,
   };
 }
 
@@ -143,6 +237,10 @@ export function parseMulathingPool(html, source, slug) {
 // One shared download serves all three pools.
 export function mulathingVenuesForRefresh() {
   return Object.entries(mulathingPools).map(([slug, { url }]) => ({
-    slug, url, parse: (html, source, id) => parseMulathingPool(html, source, id),
+    slug, url, extraUrl:mulathingHolidayUrl, extra:holidaySource,
+    destination:(facility,section)=>facility.sections.length===1 &&
+      matchesNordicReviewPin(facility,section,holidayRules[slug].pin) &&
+      (section.website===mulathingHoursUrl || slug==="seydisfjordur-sundholl" && section.website===mulathingHoursUrl+"/crc32"),
+    parse: (html, source, id, extra) => parseMulathingPool(html, source, id, extra),
   }));
 }

@@ -13,6 +13,12 @@ const gnosjoPages = new Set([
   "https://www.gnosjo.se/uppleva-och-gora/tollstorpshallen/simhall/simkurser",
 ]);
 
+const vandhallaPages = new Set([
+  "https://www.vandhalla.dk/priser",
+  "https://www.vandhalla.dk/aabningstider",
+  "https://www.vandhalla.dk/aktivitetsmuligheder",
+]);
+
 function verifiedPublicFallback(pages, url, format, method, error, read) {
   // The browser can complete validation of the issuer chain. It must still
   // reject expired certificates, other transport errors and redirects.
@@ -27,6 +33,12 @@ export function salaBrowserSource(url, format, method, error, read = readPublicP
 
 export function gnosjoBrowserSource(url, format, method, error, read = readPublicPage) {
   return verifiedPublicFallback(gnosjoPages, url, format, method, error, read);
+}
+
+// Only the named public Vandhalla pages have an independently observed
+// issuer-chain failure. Chromium still validates the server certificate.
+export function vandhallaBrowserSource(url, error, read = readPublicPage) {
+  return verifiedPublicFallback(vandhallaPages, url, "text", "GET", error, read);
 }
 
 async function readPublicPage(url) {

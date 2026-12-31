@@ -150,7 +150,13 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
       }
       if (review.note) {
         assert.ok(review.visitProof.trim());
-        assert.deepEqual(section.visit.notes, [review.note]);
+        if (section.id === "no-vannkanten-badeland") {
+          const supplement = reviews.find(other => other.sectionId === section.id &&
+            other.url === "https://www.sats.no/treningssenter/bergen/vestkanten")?.supplementalVisit;
+          assert.deepEqual(supplement.prior, {url: review.url, checkedAt: review.checkedAt});
+          assert.deepEqual(supplement.priorNotes, [review.note]);
+          assert.deepEqual(section.visit.notes, [review.note, supplement.note]);
+        } else assert.deepEqual(section.visit.notes, [review.note]);
         const linkedReviews = seed.market === "dk" ? [...reviews, ...danishDestinationAmenities] : reviews;
         const extra = linkedReviews.filter(other => other.sectionId === review.sectionId && other.visitLinkTitle &&
           !links.some(link => link.url === other.url)).map(other => ({ title: other.visitLinkTitle, url: other.url }));
@@ -169,7 +175,7 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
         section.amenities[key].available = !section.amenities[key].available;
       }
       const result = structuredClone(draft);
-      assert.equal(apply(after), false);
+      assert.equal(apply(after), false, section.id + " " + review.url);
       assert.deepEqual(draft, result);
     }
   });
@@ -360,6 +366,35 @@ for (const catalogue of [denmark, norway, iceland]) {
           const published=structuredClone(section);
           assert.equal(recordNordicPoolReview(section,rule,source,true),true);
           assert.deepEqual(section,published);
+          continue;
+        }
+        if (id === "dk-vandhalla" && rule.url === "https://www.vandhalla.dk/aktivitetsmuligheder") {
+          const federation = {url:"https://svomning.dk/haller/haller_info.php?id=253",checkedAt:"2026-12-31T02:15:00.000Z"};
+          const operator = {url:rule.url,checkedAt:rule.checkedAt};
+          const lap = {name:"25 m bassin",kind:"lap",length:25,lanes:4,lanesSource:federation};
+          if (!rule.inventory.length) {
+            section.pools = [];
+            delete section.sources.poolMeasurements;
+            assert.equal(recordNordicPoolReview(section,rule,operator),true);
+            assert.deepEqual(section.pools,[
+              {...lap,lanesSource:operator,depthMaximum:1.8},
+              {name:"Varmtvandsbassin",kind:"leisure",depth:[0.5,1.8],temperatureApproximate:34,temperatureSource:operator},
+            ]);
+            assert.deepEqual(section.sources.poolMeasurements,operator);
+          }
+          // The aggregate static review first sees the independent
+          // federation lap basin; adding warm water cannot retime it.
+          section.pools=[structuredClone(lap)];
+          section.sources.poolMeasurements=federation;
+          const prior=structuredClone(section);
+          assert.equal(applyNordicPoolReview(market,facility,section,entry,before),false);
+          assert.deepEqual(section,prior);
+          assert.equal(applyNordicPoolReview(market,facility,section,entry,after),true);
+          assert.deepEqual(section.pools,[lap,{name:"Varmtvandsbassin",kind:"leisure",temperatureApproximate:34,temperatureSource:operator}]);
+          assert.deepEqual(section.sources.poolMeasurements,federation);
+          const retained=structuredClone(section);
+          assert.equal(applyNordicPoolReview(market,facility,section,entry,after),false);
+          assert.deepEqual(section,retained);
           continue;
         }
         section.pools = (rule.inventory ?? []).map(name => ({ name }));

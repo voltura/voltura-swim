@@ -1,5 +1,17 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  // The actual gym operator publishes the exact pool-building address
+  // and a distinct membership. The original building architect confirms
+  // fitness facilities on its second floor (se-arkitektur.no/prosjekter/sunnmorsbadet).
+  { sectionId:"no-sunnmorsbadet-fosnavag-as",website:"https://www.sunnmorsbadet.no/",
+    destination:["Sunnmørsbadet Fosnavåg","Sunnmørsbadet Fosnavåg","1515","Sunnmørsbadet Fosnavåg","Lisjebøvegen 10B, 6091 Fosnavåg","indoor",false],
+    url:"https://sporty.no/treningssenter/sporty-bergsoy",
+    checkedAt:"2026-12-31T15:10:30.620Z",digest:"8bfd4627f92dc863b25f9bd4f955dd62ef1d333d5dacbc19f1f8a4eaa619f17d",
+    amenities:{gym:"Sporty Bergsøy Lisjebøvegen 10B, 6091 Fosnavåg"},
+    visitLinkTitle:"Separat treningssenter – Sporty Bergsøy",visitProof:"Sporty Bergsøy Lisjebøvegen 10B, 6091 Fosnavåg",
+    supplementalVisit:{prior:{url:"https://www.sunnmorsbadet.no/fasilitetar",checkedAt:"2026-12-12T10:55:57.700Z"},
+      priorNotes:["Barnelagunen er 40 cm djup. Stupeanlegget har høgdene 1, 3 og 5 m."],
+      proof:"Se åpningstider Bli medlem",note:"Treningssenteret Sporty Bergsøy har separat adgang i samme bygning. Medlemskap og trening avtales med Sporty."} },
   { sectionId:"no-oppdal-kulturhus-badeanlegg",
     website:"https://oppdalkulturhus.no/badeanlegget",
     destination:["Oppdal kulturhus badeanlegg","Oppdal kommune","5021","Oppdal kulturhus badeanlegg","Inge Krokanns veg 2, 7340 Oppdal","indoor",false],
@@ -1983,6 +1995,17 @@ export const norwegianVisitorReviews = [
     url: "https://vestkantenopplevelser.no/badeland",
     checkedAt: "2026-12-30T04:22:08.303Z",
   },
+  // The gym itself explicitly names Vannkanten and its own separately
+  // purchased membership/add-on; do not imply swimming admission includes gym.
+  { sectionId:"no-vannkanten-badeland",website:"https://vestkantenopplevelser.no/badeland",
+    destination:["Vannkanten badeland","Vannkanten badeland","4601","Vannkanten badeland","Loddefjordveien 2, 5171 Loddefjord","indoor",false],
+    url:"https://www.sats.no/treningssenter/bergen/vestkanten",
+    checkedAt:"2026-12-31T15:12:38.131Z",digest:"d9e4b5986a0a9ad01dd1a36598f4a2e457fe494c6d826911d9550626fa581e82",
+    amenities:{gym:"Som medlem får du tilgang til Vannkanten Badeland for 200 kr/mnd (man-fre), inkl. 50 % rabatt på Relax-avdelingen."},
+    visitLinkTitle:"Separat treningssenter – SATS Vestkanten",visitProof:"Som medlem får du tilgang til Vannkanten Badeland",
+    supplementalVisit:{prior:{url:"https://vestkantenopplevelser.no/badeland",checkedAt:"2026-12-30T04:22:08.303Z"},
+      priorNotes:["Badelandet har stupebrett og en klatrevegg der du lander i bassenget."],
+      proof:"Som medlem får du tilgang til Vannkanten Badeland",note:"SATS Vestkanten er et separat treningssenter i samme senter. SATS-medlemmer kan kjøpe eget badelandstillegg på hverdager; avklar treningsadgang og medlemskap hos SATS."} },
   {
     sectionId: "no-vannkanten-badeland",
     website: "https://vestkantenopplevelser.no/badeland",

@@ -1267,6 +1267,33 @@ const tariffs = [
     ],
   },
   {
+    // The municipal council adopted the attached 2027 tariff unanimously on
+    // 1 December 2026 (meeting 253, item 4):
+    // https://www.vogar.is/is/stjornsysla/stjornkerfi/fundargerdir/baejarstjorn-sveitarfelagsins-voga/1618
+    url: "https://vogar.oneportal.is/meetingsearch/displaydocument.aspx?cc=Document&filename=Gjaldskr%C3%A1+2027+Vogar+-+til+framlagningar+%C3%AD+b%C3%A6jarstj%C3%B3rn+(uppf%C3%A6rt).pdf&itemid=rk8Cjv7KeUQrfvePrWG8A&meetingid=INUm0eLi1keExiUdBOWlCg1",
+    checkedAt: "2026-12-31T15:08:51.112Z",
+    digest: "621169a2314c1ad4d55906f360d06ffdacda99a22e950e747db7964b3dc6fd85",
+    pdfPage: 4,
+    from: "2027-01-01T00:00:00Z",
+    until: "2027-12-31T00:00:00Z",
+    proofs: ["Sundlaug - aðgangseyrir 2026 2027", "Eitt skipti barna (0-17 ára)", "Eitt skipti eldra fólks (67 ára og eldri)",
+      "Eitt skipti fullorðinna (18–66 ára)", "10 skipta kort fyrir fullorðna", "30 skipta kort fyrir fullorðna", "Leiga á sundfatnaði"],
+    previous: {"url":"https://www.vogar.is/is/stjornsysla/gjaldskrar_og_talnaefni/gjaldskra-2026","checkedAt":"2026-12-11T12:52:06.646Z","title":"Gjaldskrá sundlaugar 2026","scope":"Stakur aðgangur í sundlaug","prices":["18–66 ára 1.000 ISK","0–17 ára frítt","67 ára og eldri frítt"],"terms":["Valfrjáls leiga á handklæði eða sundfötum kostar 690 ISK hvort fyrir fullorðna og 430 ISK hvort fyrir börn."]},
+    offer: {
+      title: "Gjaldskrá sundlaugar 2027",
+      scope: "Stakur aðgangur og sundkort 2027",
+      prices: ["18–66 ára 1.000 ISK","0–17 ára frítt","67 ára og eldri frítt","10 skipta kort fullorðinna 6.050 ISK","30 skipta kort fullorðinna 14.350 ISK","Árskort fullorðinna 20.900 ISK"],
+      terms: ["Valfrjáls leiga á handklæði eða sundfötum kostar 700 ISK hvort fyrir fullorðna og 440 ISK hvort fyrir börn."],
+    },
+    venues: [
+      {
+        sectionId: "is-sundlaugin-i-vogum",
+        website: "https://www.vogar.is/is/thjonusta/irottir-og-tomstundir/ithrottamidstod-og-sundlaug",
+        destination: ["Sundlaugin í Vogum","","2506","Sundlaugin í Vogum","Hafnargötu 17, 190 Vogum","indoor",false],
+      },
+    ],
+  },
+  {
     url: "https://www.vogar.is/is/stjornsysla/gjaldskrar_og_talnaefni/gjaldskra-2026",
     checkedAt: "2026-12-30T09:22:19.334Z",
     digest: "39ad425f9a2bcca4180f33c99f21d0af7630582ec686a0666079ec5937e5e9a9",

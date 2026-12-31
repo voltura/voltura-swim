@@ -122,7 +122,7 @@ test("Polarbadet shares its verified homepage while independent filters outlast 
       [id, "filters", "amenityPage", food, ["cafe"]],
       [id, "filters", "amenityPage", training, ["classes", "babysim"]],
     ];
-    if (expired) filters.push([id, "filters", "nordicReviewedArticle", measurements, ["temperature"]]);
+    if (expired) filters.push([id, "filters", "nordicReviewedArticle", measurements, ["temperature", "dimensions"]]);
     assert.deepEqual(plan.filter(([, field]) => field === "filters"), filters);
     const result = await refreshNordicCatalogue(base, { now, report() {}, fetchImpl: async input => {
       calls.push(input);

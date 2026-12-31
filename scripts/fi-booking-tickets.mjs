@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { load } from "cheerio";
 import { fetchNordicSource } from "./nordic-source-resilience.mjs";
 import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
+import { arcticForestSpaTicket } from "./fi-arctic-forest-spa-ticket.mjs";
 
 const lake = "https://www.appara.fi/ahveniston-rantasauna";
 const appara = "https://verkkokauppa.appara.fi/tuotteet/saunavuoro-kertavaraus";
@@ -281,4 +282,5 @@ export const finnishBookingTickets = [
         "Uima-asu on pakollinen. Pyyhe sisältyy hintaan.", "Talvikausi 28.11.2026–11.4.2027."],
     }],
   },
+  arcticForestSpaTicket,
 ];

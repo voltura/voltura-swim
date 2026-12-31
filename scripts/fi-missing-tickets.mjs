@@ -4,6 +4,7 @@ import { load } from "cheerio";
 import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
 import { helsinkiPageData } from "./fi-helsinki-filters.mjs";
 import { finnishTicketArticle } from "./fi-ticket-articles.mjs";
+import { vaalaWinterSwimTicket } from "./fi-vaala-ticket.mjs";
 import { mustikkamaaShop,mustikkamaaShopData,verifyKeilisShop } from "./fi-mustikkamaa-current-programme.mjs";
 
 const normalize = text => text.normalize("NFC").replace(/\s+/gu, " ").trim();
@@ -466,4 +467,4 @@ const keilisCold={
   },
 };
 
-export const finnishMissingTickets = [pajulahti, tervo, ykslammi, ykslammi2027, liminka, kamppi, violaBaby, kiikoinen, keilisCold, pajulahtiHall];
+export const finnishMissingTickets = [pajulahti, tervo, ykslammi, ykslammi2027, liminka, kamppi, violaBaby, kiikoinen, keilisCold, pajulahtiHall, vaalaWinterSwimTicket];

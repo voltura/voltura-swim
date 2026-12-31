@@ -87,6 +87,10 @@ const blankMunicipalSeeds = new Map([
     address:"Urheilutie 11, 23800 LAITILA",point:[60.8798905332308,21.7052263992014]}],
   ["fi-loimaan-virkistysuimala-vesihovi", {name:"Loimaan virkistysuimala Vesihovi",operator:"Loimaa",code:"430",lipas:505897,
     oldUrl:"https://www.vesihovi.fi/",address:"Kuusitie 1, 32210 Loimaa",point:[60.8727103760739,22.983626086122]}],
+  ["fi-paimion-uimahalli-solina", {name:"Paimion uimahalli Solina",operator:"Paimio",code:"577",lipas:505932,
+    address:"Vistantie 31, 21530 Paimio",point:[60.4543408369845,22.6906558443793]}],
+  ["fi-kuusamon-uimahalli", {name:"Kuusamon uimahalli",operator:"Kuusamo",code:"305",lipas:505872,
+    address:"Kitkantie 42, 93600 KUUSAMO",point:[65.9710396986719,29.1794836195375]}],
 ]);
 function matchesBlankMunicipalSeed(id,facility,section) {
   const pin=blankMunicipalSeeds.get(id);
@@ -431,10 +435,72 @@ const raisio=pool({
   },
 });
 
+// Dec 31 municipal editions: the explicit Jan 7 Solina training closure
+// and Kuusamo week-53/1 notice are new. Pin the complete visible main text
+// (including alternate notices) after the existing title/canonical and
+// visibility validation. No raw municipal document is retained.
+const paimioWeek=["8-21","6-21","12-21","6-21","9-21","12-18","12-17"];
+const paimioWater=(range,i)=>{
+  if(i!==0&&i!==3)return standard(range);
+  const slots=periods(range);
+  const water=slots.map(({start,end})=>({start,end:Math.min(1170,end-30)}));
+  // The desk also serves the gym. It remains open after public swimming
+  // ends on Mondays and Thursdays, so intersect it with the water window.
+  const entry=earlier(slots,60).map((slot,i)=>({...slot,end:Math.min(slot.end,water[i].end)}));
+  return [water,entry];
+};
+const kuusamoWeek=["9-19.45","7-19.45","7-19.45","7-19.45","7-19.45","10-17.45","10-17.45"];
+const kuusamoNotes=[
+  "Allasosasto suljetaan 15 minuuttia ennen uimahallin sulkemisaikaa. Puku- ja pesutiloista on poistuttava ma–pe klo 19.45 ja viikonloppuisin klo 17.45 mennessä. Viimeistä sisäänpääsyaikaa ei ole vahvistettu.",
+  "Saunat ovat avoinna uimahallin aukioloaikojen mukaisesti.",
+  "Koulujen uinnit jatkuvat viikolla 2. Kouluaikoina altaat ovat arkipäivisin koulujen opetuskäytössä ja allasosasto voi olla aikoina suljettu muilta asiakkailta; pieni allas on pääsääntöisesti varattu opetuskäyttöön ma–pe klo 9–12.30. Ratakohtainen tilanne Julius-varausjärjestelmässä.",
+  "Pieni allas on varattu vauvauintiin torstaisin klo 13.30–17.15 (ei 24.12.–21.1.) ja sunnuntaisin klo 17.00–17.30.",
+  "Palvelupiste/kassa on normaalisti avoinna ma–pe klo 7–20 ja la–su klo 10–17; palvelupisteen ollessa suljettu sisäänpääsy vain omalla voimassa olevalla kausi- tai sarjakortilla.",
+];
+const currentMunicipalProofs={
+  "fi-paimion-uimahalli-solina":"77bcce754796078bc86e5d33f708da3c68f5b7fc34ecba5677f7129e45af2399",
+  "fi-kuusamon-uimahalli":"c3f591b21cab7e053babe35806b22ec10b67faf67fbcd5724ace843ac0489a6d",
+};
+export function currentMunicipalHours(id,text,source,through,proof=currentMunicipalProofs[id]) {
+  if(!Object.hasOwn(currentMunicipalProofs,id)||dateIn(source)<"2026-12-31"||dateIn(source)>through||
+    createHash("sha256").update(text).digest("hex")!==proof)throw Error("Changed municipal pool operating article");
+  const has=(...phrases)=>{if(!phrases.every(phrase=>text.split(phrase).length===2))throw Error("Missing current municipal hours evidence");};
+  let result;
+  if(id==="fi-paimion-uimahalli-solina"){
+    has("POIKKEUSAIKATAULU SYKSY 2026-ALKUVUOSI 2027","TO 31.12. SULJETAAN KLO 17, uudenvuoden aatto",
+      "PE 1.1.2027 SULJETTU, uudenvuoden päivä","KE 6.1.2027 SULJETTU, loppiainen",
+      "TO 7.1.2027 auki klo 15-21 henkilökunnan koulutuksen vuoksi",
+      "ma klo 8-21","ti klo 6-21","ke klo 12-21","to 6-21","pe 9-21","la 12-18","su 12-17",
+      "Ulko-ovet ja kassa suljetaan 60 min ennen aukioloajan päättymistä.",
+      "Kuntosalilta ja altailta on poistuttava 30 min ennen aukioloajan päättymistä");
+    if(text.split("vesijumpan takia allastilat sulkeutuvat muulta käytöltä klo 19.30").length!==3)
+      throw Error("Paimio swimming-session restrictions changed");
+    // The operator only changes Thursday Dec 31 closing, not opening. Use
+    // its actual same-weekday 06 start and the 30/60-minute cutoffs.
+    result=programme(source,through,paimioWeek,paimioWater,[[31,31,"6-17"],[1,1],[6,6]]);
+    for(const [i,kind] of ["swim","entry"].entries()) result.exceptions.push({from:"2027-01-07",to:"2027-01-07",kind,intervals:paimioWater("15-21",3)[i]});
+    result.hours[0].notes=["Kaikki altaat ja radat eivät ole aina käytössä; tarkista allasvaraukset. Maanantaisin ja torstaisin muu uinti päättyy vesijumpan vuoksi klo 19.30."];
+    result.hours[1].label="Sisäänpääsy";
+    result.hours[1].notes=["Ulko-ovet ja kassa (myös kuntosali) suljetaan tunti ennen aukioloajan päättymistä. Maanantaisin ja torstaisin kassa palvelee normaalisti klo 20 asti, mutta muu uinti päättyy vesijumpan vuoksi klo 19.30. Erillistä uintilipun viimeistä myyntiaikaa ei ole ilmoitettu."];
+  } else {
+    has("Koulujen uinnit jatkuvat jälleen joululoman jälkeen viikolla 2.","Viikko 53 MA 28.12 uimahalli avoinna klo 12-19.45 TO 31.12 avoinna klo 7-15.45 PE 1.1 suljettu Viikko 1 KE 6.1 uimahalli avoinna klo 10-17.45",
+      "Uimahalli ja saunat ma klo 9-19.45** ti-pe klo 7-19.45** la ja su klo 10-17.45 Allasosasto suljetaan 15 minuuttia aiemmin.",
+      "Pieni allas on varattu opetuskäyttöön kouluaikoina pääsääntöisesti ma-pe klo 9-12.30",
+      "Palvelupisteen normaalit aukioloajat: ma-pe klo 7-20 la-su klo 10-17 Palvelupisteen ollessa suljettu sisäänpääsy vain omalla voimassa olevalla kausi-tai sarjakortilla.");
+    result=programme(source,through,kuusamoWeek,range=>[earlier(periods(range),15),[]],[[31,31,"7-15.45"],[1,1],[6,6,"10-17.45"]]);
+    result.hours=result.hours.filter(g=>g.kind==="swim");
+    result.exceptions=result.exceptions.filter(e=>e.kind==="swim");
+    result.hours[0].notes=kuusamoNotes;
+  }
+  for(const g of result.hours)g.validFrom="2026-12-31";
+  return result;
+}
+
 const paimio=pool({
   id:"fi-paimion-uimahalli-solina",title:"Aukioloajat ja yhteystiedot - Paimio",through:"2027-01-31",
   url:"https://www.paimio.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/uimahalli-solina/aukioloajat-ja-yhteystiedot/",
   read({text},source,through) {
+    if(dateIn(source)>="2026-12-31")return currentMunicipalHours("fi-paimion-uimahalli-solina",text,source,through);
     pinned(text,"POIKKEUSAIKATAULU SYKSY 2026","poistuttava 30 min ennen aukioloajan päättymistä",
       "POIKKEUSAIKATAULU SYKSY 2026 SU 6.12. SULJETTU, itsenäisyyspäivä KE 23.-LA 26.12. SULJETTU, joululoma TO 31.12. SULJETAAN KLO 17, uudenvuoden aatto PE 1.1.2027 SULJETTU, uudenvuoden päivä KE 6.1.2027 SULJETTU, loppiainen ma klo 8-21 vesijumpan takia allastilat sulkeutuvat muulta käytöltä klo 19.30 ti klo 6-21 ke klo 12-21 to 6-21 kuntosalilla varattu vakiovuorojen ohjauksille klo 8.00-15.00 vesijumpan takia allastilat sulkeutuvat muulta käytöltä klo 19.30 pe 9-21 la 12-18 kuntosalille pääsee jo klo 10 klo 10-12 allastilat varattu opetuskäyttöön su 12-17 kuntosalille pääsee jo klo 10 klo 10-12 allastilat varattu opetuskäyttöön klo 12-13 opetusallas on varattu Energiabuusterin ryhmiä varten (16.8.-4.1026) Ulko-ovet ja kassa suljetaan 60 min ennen aukioloajan päättymistä. Kuntosalilta ja altailta on poistuttava 30 min ennen aukioloajan päättymistä",
       "Paimio");
@@ -525,6 +591,7 @@ const kuusamo=pool({
   id:"fi-kuusamon-uimahalli",title:"Liikuntakeskuksen aukioloajat - Kuusamo",searchChrome:true,through:"2027-01-31",
   url:"https://www.kuusamo.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntakeskus/liikuntakeskuksen-aukioloajat/",
   read({text},source,through) {
+    if(dateIn(source)>="2026-12-31")return currentMunicipalHours("fi-kuusamon-uimahalli",text,source,through);
     for (const pin of [
       "KE 23.12 avoinna klo 7-15.45 TO 24.12 suljettu, jouluaatto PE 25.12 suljettu, joulupäivä LA-SU 26.-27.12 avoinna klo 10-17.45 TO 31.12 avoinna klo 7-15.45 PE 1.1 suljettu KE 6.1 klo 10-17.45",
       "Ovet ja kassa suljetaan tuntia aiemmin 1.1. suljettu 6.1. avoinna klo 10-18",

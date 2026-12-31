@@ -33,6 +33,40 @@ const sources = new Map([
     url: "https://www.badkompaniet.com/babysim", title: "Babysim i Årsta, Stockholm", rowSelector: "div.keyfacts__item",
     readings: [{ name: "Varmbassäng", minimum: true, reading: /^Vattnet håller minst (\d{2}) grader$/u }],
   }],
+  ["monas-gashaga-lidingo", {
+    url: "https://monasimskola.com/platser/simskola-lidingo/mona-simskola-gashaga-lidingo/",
+    region: "body", title: "Gåshaga – Lidingö", rowSelector: ".entry-content p",
+    proof: [/^Värdshusvägen 7\s*\(byggnaden Rahmqvist AB\)\s*181 63 Lidingö$/u],
+    readings: [{ name: "Varmbassäng", length: 12,
+      reading: /^Varm bassäng på Lidingö[.] 12 gånger 6 meter och (\d{2}) grader i vattnet[.] I anläggningen finns det också bastu[.]$/u }],
+  }],
+  ["trampoolin-rosenlundsbadet", {
+    url: "https://trampoolin.com/sodermalm-rosenlunds-sjukhus/",
+    title: "Babysim, Simskola & Vuxensim på Södermalm, Rosenlunds sjukhus", identitySelector: "h1", rowSelector: "p",
+    readings: [{ name: "Varmvattenbassäng",
+      reading: /^Vattentemperaturen i bassängen är härliga (\d{2}) grader[.] Det varma vattnet har tyngdavlastande,/u }],
+  }],
+  ["edsbyns-simhall", {
+    url: "https://www.ovanaker.se/kulturochfritid/simhallar/edsbynssimhall.335.html",
+    region: "body", title: "Edsbyns simhall", rowSelector: "p.ingress",
+    // The lower endpoint is the ordinary reading; 33 °C is a separately
+    // advertised warm session. Keep the existing visit note accurate.
+    readings: [{ name: "Lilla bassängen", approximateRange: true,
+      reading: /^(?=.*Övrig tid är temperaturen ca (29)-30 grader[.])Simhallen i Edsbyn är centralt placerad med två bassänger samt bastu[.] Den stora simbassängen är 25 meter lång och dessutom finns en mindre barnbassäng[.] Barnbassängen är uppvärmd till ca (33) grader onsdagar kl 14-17 och lördagar kl 10-15[.] Övrig tid är temperaturen ca 29-30 grader[.] Välkommen till oss[!]$/u }],
+  }],
+  ["nolhaga-parkbad", {
+    url: "https://www.alingsas.se/uppleva-och-gora/nolhaga-parkbad/motionssim/",
+    title: "Motionssim", rowSelector: "p",
+    readings: [
+      { name: "Mjörn", length: 25, approximate: true,
+        reading: /^Bassängen, som är en tävlings-, tränings- och motionsbassäng, har sex banor[.] Den är 25 m lång och 12,5 m bred[.].+ Temperaturen i vattnet ligger på ca (\d{2}) grader[.]/u },
+      { name: "Färgen", length: 25, approximate: true,
+        reading: /^Bassängen har fyra banor och är 25 m lång och 8 m bred[.].+ Temperaturen ligger på ca (\d{2}) grader[.]/u },
+      { name: "Badgallerians varmbassäng", url: "https://www.alingsas.se/uppleva-och-gora/nolhaga-parkbad/upplevelsebad/",
+        title: "Upplevelsebad",
+        reading: /^När du går ut från omklädningsrummet kommer du först ut i Badgallerian[.] Här hittar du en grund varmbassäng som håller (\d{2}) grader,/u },
+    ],
+  }],
   ...vattenhuset,
   ["akerbobadet", {
     url: "https://www.borgholm.se/akerbobadet/",

@@ -41,6 +41,13 @@ const vocoSpa = {
   pageTitle: "Spa, Pool & Sauna in Kista, Stockholm | voco Stockholm - Kista", title: "SPA & Gym",
 };
 const reviewed = new Map([
+  ["badkompaniet-arsta", [
+    { key: "classes", url: "https://www.badkompaniet.com/simskola",
+      title: "Simskola och minisim för barn", pageTitle: "Simskola för barn i Årsta, Stockholm | Badkompaniet",
+      rowSelector: "p", proof: [/^Simskola från 2,5 år: Minisim med en vuxen i vattnet, och Simskola steg 1-5 från 4 år utan förälder[.] Max fem barn per grupp[.]$/u],
+      note: "Minisim från 2,5 år med en vuxen i vattnet och simskola steg 1–5 från 4 år utan förälder. Förbokad kurs.",
+      linkTitle: "Badkompaniets minisim och simskola i Årsta" },
+  ]],
   ["lillhagsbadet", [
     { key: "babysim", url: "https://slsgavleborg.se/babysim/", pageTitle: "Babysim - SLS Gävleborg",
       title: "Babysim", identitySelector: "h2", rowSelector: "p",

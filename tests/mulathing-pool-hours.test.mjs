@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFileSync } from "node:fs";
 import { parseMulathingPool, mulathingVenuesForRefresh } from "../scripts/mulathing-pool-hours.mjs";
 import { assertVisibleIcelandHoursDocument } from "../scripts/iceland-operating-notices.mjs";
 
@@ -86,4 +87,79 @@ test("Múlaþing parks menu item does not obscure the timetable or suppress real
     menu.replace("<aside>", '<aside role="alert">'),
     menu.replace("www.mulathing.is", "example.org"),
   ]) assert.throws(() => assertVisibleIcelandHoursDocument(changed + page), /Competing visible/);
+});
+
+const holidayUrl = "https://www.mulathing.is/is/frettir/opnunartimi-og-thjonusta-yfir-hatidirnar";
+const list = (...rows) => '<ul>' + rows.map(row=>'<li>'+row+'</li>').join("") + '</ul>';
+const holiday = '<title>Opnunartími og þjónusta yfir hátíðirnar | Múlaþing</title>' +
+ '<link rel="canonical" href="/is/frettir/opnunartimi-og-thjonusta-yfir-hatidirnar">' +
+ '<main><h1>Opnunartími og þjónusta yfir hátíðirnar</h1><div class="news-info"><span class="date">22.12.2026</span></div><div class="entryContent">' +
+ '<h3>Íþróttamannvirki</h3><p>Sundlaugin á Egilsstöðum</p>' +
+ list("23. desember - Opið 6:30 – 17:00") +
+ list("Frá 24. desember til og með 26. desember - Lokað") +
+ list("Frá 27. desember til og með 30. desember - Hefðbundinn opnunartími") +
+ list("31. desember - Opið 9:00 – 12:00") + list("1. janúar 2027 - Lokað") +
+ '<p>Sundlaugin á Seyðisfirði</p>' + list("23. desember - Opið 7:00 – 11:00 og 16:00 – 20:00") +
+ list("Frá 24. desember til og með 27. desember - Lokað") +
+ list("Frá 28. desember til og með 30. desember - Hefðbundinn opnunartími") +
+ list("Frá 31. desember til og með 1. janúar 2027 - Lokað") +
+ '<p>Íþróttamiðstöðin Seyðisfirði</p>' + list("31. desember - Opið 9:00 – 11:00") +
+ '<p>Héraðsþrek</p>' + list("31. desember - Opið 10:00 – 16:00") +
+ '<p>Íþróttamiðstöðin á Djúpavogi</p>' + list("Frá 28. desember til og með 30 desember - Opið 7:00 - 20:15",
+ "Frá 31. desember til og með 1. janúar 2027 - Lokað") +
+ '<h3>Dagdvöl</h3><p>Íþróttamiðstöðin á Djúpavogi</p>' + list("31. desember - Opið 8:00 – 16:00") +
+ '</div></main>';
+const active = { ...source, checkedAt:"2026-12-31T15:15:00Z" };
+
+test("Múlaþing holiday bulletin scopes three programmes to their named pools", () => {
+  for (const [slug, intervals] of [["egilsstadir", I(540,720)], ["seydisfjordur-sundholl", []], ["djupivogur", []]]) {
+    const result = parseMulathingPool(page, active, slug, holiday);
+    assert.deepEqual(result.exceptions.find(e=>e.from==="2026-12-31").intervals, intervals);
+    assert.deepEqual(result.exceptions.find(e=>e.from==="2027-01-01").intervals, []);
+    assert.deepEqual(result.specialHours,{url:holidayUrl,checkedAt:active.checkedAt});
+    assert.throws(()=>parseMulathingPool(page,active,slug), /Missing published/);
+    const after = parseMulathingPool(page, {...active,checkedAt:"2027-01-02T00:00:00Z"},slug);
+    assert.equal(after.preserveExistingExceptions,true);
+  }
+  const djup = parseMulathingPool(page,active,"djupivogur",holiday);
+  assert.equal(djup.exceptions.find(e=>e.from==="2026-12-24").unconfirmed,true);
+  assert.deepEqual(djup.exceptions.find(e=>e.from==="2026-12-30").intervals,I(420,1215));
+  const seyd = parseMulathingPool(page,active,"seydisfjordur-sundholl",holiday);
+  assert.deepEqual(seyd.exceptions.find(e=>e.from==="2026-12-23").intervals,[{start:420,end:660},{start:960,end:1200}]);
+  assert.deepEqual(seyd.exceptions.find(e=>e.from==="2026-12-27").intervals,[]);
+  for(const changed of [
+    holiday.replace("22.12.2026","22.12.2025"),
+    holiday.replace("/is/frettir/opnunartimi-og-thjonusta-yfir-hatidirnar",""),
+    holiday.replace("<p>Sundlaugin á Seyðisfirði</p>","<p hidden>Sundlaugin á Seyðisfirði</p>"),
+    holiday.replace("<li>23. desember - Opið 7:00","<li hidden>23. desember - Opið 7:00"),
+    holiday.replace("Frá 24. desember til og með 27. desember","Frá 24. desember til og með 26. desember"),
+    holiday.replace("Sundlaugin á Seyðisfirði","Íþróttamiðstöðin Seyðisfirði"),
+  ]) assert.throws(()=>parseMulathingPool(page,active,"seydisfjordur-sundholl",changed));
+});
+
+test("Múlaþing shares one live supplement, validates venue identity and keeps regular hours", async () => {
+  const {refreshNordicCatalogue}=await import("../scripts/prepare-nordic-catalogue.mjs");
+  const {hoursFor}=await import("../src/availability.ts");
+  const seed=JSON.parse(readFileSync(new URL("../public/pilots/is/catalog.v1.json",import.meta.url),"utf8"));
+  const ids=["is-sundlaug-egilsstada","is-sundholl-seydisfjardar","is-sundlaugin-djupavogi"];
+  const snapshot={...seed,facilities:seed.facilities.filter(f=>ids.includes(f.id)),cardThumbnails:undefined};
+  const data = new Map([[source.url,page],[holidayUrl,holiday]]),requests=[];
+  const now=new Date(active.checkedAt);
+  const run=(previous,at,log)=>refreshNordicCatalogue(previous,{reviewedSeed:snapshot,now:at,report:()=>{},fetchImpl:async url=>{
+    if(!data.has(url))throw Error("unrelated fixture");
+    log.push(url);
+    return Object.defineProperty(new Response(data.get(url),{headers:{"content-type":"text/html"}}),"url",{value:url});
+  }});
+  const result=await run(snapshot,now,requests);
+  assert.equal(requests.filter(u=>u===holidayUrl).length,1);
+  const get=(catalogue,id)=>catalogue.facilities.find(f=>f.id===id).sections[0];
+  for(const id of ids){
+    const sec=get(result,id);
+    assert.equal(sec.sources.hours.checkedAt,now.toISOString());
+    assert.deepEqual(hoursFor(sec,sec.hours[0],"2027-01-01","is"),[]);
+    assert.equal(sec.sources.specialHours.url,holidayUrl);
+  }
+  assert.deepEqual(hoursFor(get(result,ids[0]),get(result,ids[0]).hours[0],"2026-12-31","is"),I(540,720));
+  const next=await run(result,new Date("2027-01-02T00:00:00Z"),[]);
+  for(const id of ids)assert.deepEqual(get(next,id).exceptions,get(result,id).exceptions);
 });

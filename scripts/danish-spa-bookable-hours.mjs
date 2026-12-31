@@ -1,3 +1,4 @@
+import {comwellSpaPackagesRoute} from "./danish-comwell-day-packages.mjs";
 import {isDeepStrictEqual as same} from "node:util";
 import {reviewedArticleFingerprint} from "./nordic-review-article-source.mjs";
 import {fetchNordicSource} from "./nordic-source-resilience.mjs";
@@ -88,6 +89,8 @@ function matches(venue,f,s,now){
   return same(s.hours,previous.hours)&&same(s.exceptions,previous.exceptions);
 }
 export function danishSpaBookableHoursRoute(facility,now){
+  const comwell=comwellSpaPackagesRoute(facility,now);
+  if(comwell)return comwell;
   const venue=venues.find(v=>v.id===facility.id);
   if(!venue||now<new Date(venue.reviewedAt))return;
   const {id,url,digest,proof}=venue;

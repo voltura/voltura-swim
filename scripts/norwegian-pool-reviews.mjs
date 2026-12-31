@@ -1,5 +1,22 @@
 // Individual basin details as shown on the operator page at the listed review date.
 export const norwegianPoolReviews = [
+  // Narvik municipality records the completed 2012 water surface in
+  // the adopted school-concept appendix. Its current operator page still
+  // identifies the same facility and reports an indefinite closure; this
+  // structural fact does not restore access or infer current temperature.
+  { sectionId:"no-ballangen-svommehall",website:"https://www.narvik.kommune.no/innbygger/tjenester/kultur-idrett-og-fritid/idrett-og-fritid/svommehaller/ballangen-svommehall/",
+    destination:["Ballangen svømmehall","Narvik kommune","1806","Ballangen svømmehall","Ørnåsveien 37","indoor",false],
+    url:"https://oldweb.narvik.kommune.no/_f/p-1/i47ef6361-90f1-440c-82ef-84a1ce0cf0a3/vedlegg-81-saksframlegg-og-kommunestyrets-vedtak-sak-08921-valg-av-konsept-ny-skole.pdf",
+    checkedAt:"2026-12-31T15:08:42.659Z",digest:"6bd6b2918769840e6c93a2b3bc4231243fc4803d2df24b757db97ce74eef3489",pdfPage:7,
+    inventory:[],pools:[{name:"Svømmebasseng",kind:"lap",add:true,measuredLength:25,width:8.5,
+      proof:"Ballangen svømmehall ble oppført i 2012 og består av en svømmeflate på 25 m x 8,5 m"}] },
+  // The November 2026 invitation identifies this exact pool and street.
+  // Five competition lanes are not proof of total permanent lane inventory.
+  { sectionId:"no-holmestrand-svommehall",website:"https://www.holmestrandif.no/svomming/",
+    destination:["Holmestrand svømmehall","Holmestrand svømmehall","3903","Holmestrand svømmehall","Vesthøyveien 7A, 3080 Holmestrand","indoor",false],
+    url:"https://www.medley.no/dokumenter/innbydelser/2026/November/20261115HolmestrandIFDiamantstevnetHOst2026I.pdf",
+    checkedAt:"2026-12-31T15:16:37.723Z",digest:"caf15f6c8191fbfb62a0a27c5cc2dab1897c37ca55baf2ea6ec1f9e49382fc7d",pdfPage:1,
+    inventory:[],pools:[{name:"Svømmebasseng",kind:"lap",add:true,measuredLength:25,proof:"Basseng: 25 meter med 5 baner (manuell tidtaking)"}] },
   { sectionId:"no-froya-svommehall",website:"https://www.froya.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/froyahallene/svommehall/",
     destination:["Frøya svømmehall","Frøya kommune","5014","Frøya svømmehall","Rådhusgata 15, 7260 Sistranda","indoor",false],
     url:"https://visitfroya.no/opplevelser/sv%C3%B8mmehallen",checkedAt:"2026-12-31T13:32:42.222Z",
@@ -769,6 +786,17 @@ export const norwegianPoolReviews = [
       { name: "Terapibasseng", kind: "teaching", temperature: [34,34], proof: "Terapibasseng Her holder vannet 34 °C." },
     ],
   },
+  // The same reviewed Polarbadet operator page identifies the sports basin
+  // as 25 m. Move only the exact blank geometry inventory to this source;
+  // temperatures already independently attributed to other basins survive.
+  { sectionId:"no-polarbadet",website:"https://www.polarbadet.no/",
+    destination:["Polarbadet","Polarbadet","5524","Polarbadet","Ole Reistads vei 35, 9325 Bardufoss","indoor",false],
+    url:"https://www.polarbadet.no/badelandet",checkedAt:"2026-12-31T15:15:13.321Z",
+    digest:"92fe254d32e95a15ef833e68b346a3ac0b07d70a156b414a94bf5b21cab3bc7d",
+    geometryPriorSource:{url:"https://www.polarbadet.no/",checkedAt:"2026-12-12T11:48:10.325Z"},
+    geometryPrior:[{name:"Idrettsbasseng",kind:"lap"},{name:"Terapibasseng",kind:"teaching"},{name:"Innendørs boblebad",kind:"leisure"},{name:"Utendørs boblebad",kind:"leisure"}],
+    pools:[{name:"Idrettsbasseng",kind:"lap",measuredLength:25,proof:"Svømmebaner og stup Svøm i 25-metersbassenget eller prøv stupetårnet."},
+      {name:"Terapibasseng",kind:"teaching"},{name:"Innendørs boblebad",kind:"leisure"},{name:"Utendørs boblebad",kind:"leisure"}] },
   {
     "sectionId": "no-as-svommehall",
     "destination": [

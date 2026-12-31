@@ -1,6 +1,18 @@
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const danishTicketReviews = [
   {
+    sectionId:"dk-vandhalla",website:"https://www.vandhalla.dk/priser",url:"https://www.vandhalla.dk/priser",
+    checkedAt:"2026-12-31T15:12:23.755Z",
+    destination:["Vandhalla","Egmont Højskolen","727","Vandhalla","Villavej 25, 8300 Odder","indoor",false],
+    digest:"772ec0dc0ef4f2cc3dd7cbb978a2db5898069489bbc4d31d2656fb72affe38f3",
+    proofs:["Priser i offentlig åbningstid: Stort bassin - voksne - børn (under 15 år 50 kr. 30 kr. Fuld adgang (stort bassin, varmtvandsbassin, sauna, vandrutsjebane) - voksne - børn under 15 år 70 kr. 50 kr.",
+      'Ledsagere kan komme ind til "børnepris" ved forevisning af ledsagerkort.'],
+    offer:{title:"Entré",scope:"Offentlig adgang; vælg stort bassin eller fuld adgang",
+      prices:["Stort bassin: voksen 50 kr., barn under 15 år 30 kr.","Fuld adgang: voksen 70 kr., barn under 15 år 50 kr."],
+      terms:["Fuld adgang omfatter stort bassin, varmtvandsbassin, sauna og vandrutsjebane.","Ledsager betaler børnepris mod fremvisning af ledsagerkort. Klubadgang har egne vilkår."]},
+  },
+
+  {
     sectionId:"dk-vorbasse-svoemmehal",website:"https://vorbasse.dk/sport-fritid/fritidscenter/svoemmehal.html",
     url:"https://vorbasse.dk/sport-fritid/fritidscenter/svoemmehal/priser.html",checkedAt:"2026-12-31T14:34:42.748Z",
     destination:["Vorbasse Svømmehal","Vorbasse Fritidscenter","530","Vorbasse Svømmehal","Drivvejen 1, 6623 Vorbasse","indoor",false],

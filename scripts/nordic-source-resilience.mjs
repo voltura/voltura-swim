@@ -1,3 +1,4 @@
+import { vandhallaBrowserSource } from "./sala-browser-source.mjs";
 import { fetchSourceResponse, readSourceResponse, sourceDiagnostic } from "./source-response.mjs";
 
 // Shared Nordic source-resilience helpers — Sweden-compatible.
@@ -197,6 +198,8 @@ export async function fetchNordicSource(url, {
       if (status === 429 && retryAfter != null) error.retryAfter = retryAfter;
       throw error;
     } catch (error) {
+      const fallback = vandhallaBrowserSource(url, error);
+      if (fallback) return fallback;
       if (error.status) throw error;
       const transient = error.name === "TimeoutError" || transientErrorCodes.has(error.cause?.code);
       if (attempt < retries && transient) {
