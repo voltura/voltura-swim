@@ -1,3 +1,4 @@
+import { danishDetailedRoute } from "./danish-detailed-municipal-hours.mjs";
 import { slagelseHolidayRoute } from "./danish-slagelse-source.mjs";
 import { isReviewedAlandSite, matchesAlandSite } from "./aland-filter-pages.mjs";
 import { havsviddenRoute } from "./aland-havsvidden.mjs";
@@ -75,7 +76,7 @@ export function nordicRoute(market, facility, now, frederiksbergInScope) {
   const iceland = market === "is" ? icelandPools.find(entry => entry.id === facility.id) : undefined;
   if (iceland?.destination && !iceland.destination(facility,section)) return;
   const danish = market === "dk"
-    ? slagelseHolidayRoute(facility, now) ?? kildeskovRoute(jetsmarkRoute(danishPools.find(entry => entry.id === facility.id), now), now)
+    ? slagelseHolidayRoute(facility, now) ?? danishDetailedRoute(facility, now) ?? kildeskovRoute(jetsmarkRoute(danishPools.find(entry => entry.id === facility.id), now), now)
     : undefined;
   if (danish?.matches && !danish.matches(facility, section)) return { filtersOnly: true };
   const finnishPool = market === "fi" ? finnishPools.find(entry => entry.id === facility.id) : undefined;
