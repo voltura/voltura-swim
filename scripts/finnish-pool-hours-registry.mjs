@@ -237,6 +237,7 @@ import { renovationClosurePools } from "./fi-renovation-closures.mjs";
 import { tervakoskiReopeningPool } from "./fi-tervakoski-reopening.mjs";
 
 import { publicSaunaHours } from "./fi-sauna-hours.mjs";
+import {pajulahtiCurrentPool} from "./fi-pajulahti-current-hours.mjs";
 import {stGeorgeEventPool} from "./fi-st-george-events.mjs";
 import { winterSaunaHours, nakkilaPool } from "./fi-more-reviewed-sauna-hours.mjs";
 import { skyPool } from "./fi-sky-pool.mjs";
@@ -264,7 +265,7 @@ export const finnishPools = [
   ...finnishSaunaVisitorHours,
   apparaEntryDays, arcticSaunaHours,
   ...finnishYearEndEditions.filter(row => row.first).map(finnishYearEndPool),
-  olariClosurePool(), jukuparkCurrentPool(), niskalampiCurrentPool(), koivurantaCurrentPool(), falkinkoskiCurrentPool(), maskuSaunaHours, haikkoCurrentPool, kaihuSaunaPool(), ukkohallaSaunaPool(), satamakonttoriCurrentPool(), ...wildernessSaunaPools, ...saloWinterProgrammes, ...newVenueProgrammes, ...vantaaWinterWaterPools, ...espooWinterWaterPools, ...helsinkiWinterWaterPools, stGeorgeEventPool(), ...publicSaunaHours,
+  olariClosurePool(), jukuparkCurrentPool(), niskalampiCurrentPool(), koivurantaCurrentPool(), falkinkoskiCurrentPool(), maskuSaunaHours, haikkoCurrentPool, kaihuSaunaPool(), ukkohallaSaunaPool(), satamakonttoriCurrentPool(), ...wildernessSaunaPools, ...saloWinterProgrammes, ...newVenueProgrammes, ...vantaaWinterWaterPools, ...espooWinterWaterPools, ...helsinkiWinterWaterPools, stGeorgeEventPool(), pajulahtiCurrentPool(), ...publicSaunaHours,
   ...winterSaunaHours,
   nakkilaPool,
   skyPool,

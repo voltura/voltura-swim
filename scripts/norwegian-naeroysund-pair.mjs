@@ -22,6 +22,18 @@ const checkedFrom="2026-12-11";
 export const naeroysundThrough="2026-12-20";
 const local=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"});
 const januaryReview = "2026-12-30T14:13:40Z";
+export const naeroysundClosureUrl="https://www.naroysund.kommune.no/nyheter/apningstider-i-julen-2026.29667.aspx";
+const closureReviewed=Date.parse("2026-12-31T14:34:25.396Z");
+export function naeroysundClosureRequired(checkedAt) {
+  const ms=Date.parse(checkedAt);
+  return ms>=closureReviewed&&local.format(new Date(ms))<"2027-01-04";
+}
+export function verifyNaeroysundClosure(html) {
+  const doc=winterDocument(html??"");
+  if(doc.title!=="Åpningstider i julen 2026 - Nærøysund kommune"||
+    doc.digest!=="2f63f5d07df393030fd0d27151ddb21b6f47cf6c98264f82798c95078dd917e8")
+    throw Error("Nærøysund municipal holiday closure changed");
+}
 export function naeroysundInEdition(checkedAt) {
   const ms = Date.parse(checkedAt);
   if (!Number.isFinite(ms)) return false;
@@ -199,7 +211,7 @@ function schedule(id,checkedAt) {
 // The operations list truncates “Ordinære ...”. Require the full linked
 // article until normal service resumes on Monday 4 January. Missing dates
 // in the article are not evidence of either opening or closure.
-function holidayExceptions(id, checkedAt) {
+export function holidayExceptions(id, checkedAt, confirmed=naeroysundClosureRequired(checkedAt)) {
   if (Date.parse(checkedAt) < Date.parse(januaryReview) ||
       local.format(new Date(checkedAt)) >= "2027-01-04") return [];
   const changes = [];
@@ -208,6 +220,11 @@ function holidayExceptions(id, checkedAt) {
     ["2026-12-28","2026-12-28"],["2026-12-29","2026-12-29"],["2026-12-30","2026-12-30"],
     ["2026-12-31","2027-01-03"]]) {
     const rule = { kind:"swim", from, to };
+    if (from==="2026-12-31"&&confirmed) {
+      const source={url:naeroysundClosureUrl,checkedAt};
+      changes.push({...rule,intervals:[],source},{...rule,kind:"entry",intervals:[],source});
+      continue;
+    }
     if (days.includes(from)) changes.push({ ...rule, label:labels[0], intervals:[span(660,930)] });
     else changes.push({ ...rule, ...(from === "2026-12-24" ? { intervals:[] } : { unconfirmed:true }) });
     if (id === "r" && days.includes(from)) changes.push({ ...rule, label:"Fellesbading", unconfirmed:true });
@@ -243,6 +260,7 @@ export function applyNaeroysund(id,pages,section,checkedAt) {
       "dced973e8bbb4ae7e413c211f31ccedb5beb9d7b21f05873af0b68ae5c71af9d")) {
     throw Error("Nærøysund Christmas schedule changed");
   }
+  if(naeroysundClosureRequired(checkedAt))verifyNaeroysundClosure(pages.closure);
   const previous=section.sources.hours;
   if(!newer(checkedAt,previous)||section.closure||section.holidays.length) return false;
   const hasPrior=section.hours.length||previous.checkedAt;
@@ -254,7 +272,11 @@ export function applyNaeroysund(id,pages,section,checkedAt) {
   const until = renewed ? "2027-01-31" : naeroysundThrough;
   const overlaps = rule => rule.from <= until && rule.to >= checkedFrom && (!rule.kind || ["swim","entry"].includes(rule.kind));
   const previousChanges = hasPrior ? holidayExceptions(id,previous.checkedAt) : [];
-  if (!same(section.exceptions.filter(overlaps), previousChanges)) return false;
+  const legacyChanges=hasPrior?holidayExceptions(id,previous.checkedAt,false):[];
+  // A pre-deployment collection can carry the later timestamp but still
+  // have the exact previously owned unknown-new-year representation.
+  if (!same(section.exceptions.filter(overlaps),previousChanges)&&
+      !same(section.exceptions.filter(overlaps),legacyChanges)) return false;
   section.exceptions = [...section.exceptions.filter(rule => !overlaps(rule)),...holidayExceptions(id,checkedAt)];
   const next=schedule(id,checkedAt);
   section.hours=next.hours;

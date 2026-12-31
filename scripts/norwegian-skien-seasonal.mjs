@@ -13,6 +13,8 @@ const from="2026-12-30",reviewedFrom="2026-12-31",weekEnd="2027-01-03",through="
 const label="Badeland",entryLabel="Siste innslipp ikke opplyst";
 const winter="Badeland – vinterferien 2027",easter="Badeland – påskeferien 2027";
 const winterGate="Siste innslipp – vinterferien",easterGate="Siste innslipp – påskeferien";
+const regularStart="2027-01-04",regularEnd="2027-01-31",regularReviewed=Date.parse("2026-12-31T14:31:17.080Z");
+const regularLabel="Badeland – ordinære tider januar",morningLabel="Morgensvømming – januar",regularGate="Siste innslipp – januar";
 const unknown=()=>Array(7).fill(null),win=(start,end)=>({start,end});
 const weekNotes=["Uke 53. Alle må opp av vannet 30 minutter før stengetid. Ingen morgensvømming i skoleferien."];
 const dates=[
@@ -48,10 +50,24 @@ function future(source){
   ];
   return {hours,exceptions};
 }
-function programme(source,weekSource){
+function regular(source){
+  const range={validFrom:regularStart,validTo:regularEnd,source};
+  // Thursday's normal daytime line is missing from this edition. The four
+  // separately stated morning sessions do not settle Thursday afternoon.
+  return [
+    {...range,kind:"swim",label:regularLabel,facilityOnly:true,
+      week:[[win(780,1230)],[win(600,1230)],[win(600,1230)],null,[win(720,1050)],[win(600,1110)],[win(600,1110)]],
+      notes:["Ordinære publikumstider. Alle må opp av vannet 30 minutter før publisert stengetid. Torsdagens ordinære dagtid er ikke oppgitt. Siste innslipp er ikke opplyst."]},
+    {...range,kind:"swim",label:morningLabel,facilityOnly:true,
+      week:[[],...Array.from({length:4},()=>[win(405,540)]),[],[]],
+      notes:["Morgensvømming tirsdag–fredag kl. 06.45–09.00, unntatt røde dager og skoleferier. Separat opp-av-vatnet-tid og siste innslipp er ikke oppgitt."]},
+    {...range,kind:"entry",label:regularGate,week:unknown(),notes:[]},
+  ];
+}
+function programme(source,weekSource,regularSource){
   const history=weekSource?current(weekSource):{hours:[],exceptions:[]};
   const seasonal=future(source);
-  return {hours:[...history.hours,...seasonal.hours],exceptions:[...history.exceptions,...seasonal.exceptions],
+  return {hours:[...history.hours,...(regularSource?regular(regularSource):[]),...seasonal.hours],exceptions:[...history.exceptions,...seasonal.exceptions],
     hoursSupplement:{url:faq,checkedAt:source.checkedAt}};
 }
 const stampOK=(proof,address,now)=>proof?.url===address&&Number.isFinite(Date.parse(proof.checkedAt))&&Date.parse(proof.checkedAt)<=+now;
@@ -68,7 +84,9 @@ function owned(section,now){
   if(!stampOK(source,url,now)||!same(section.sources.hoursSupplement,{url:faq,checkedAt:source.checkedAt}))return false;
   const old=section.hours.find(h=>h.label===label&&h.kind==="swim")?.source;
   if(old&&!stampOK(old,bad,now))return false;
-  const p=programme(source,old);
+  const regularSource=section.hours.find(h=>h.label===regularLabel&&h.kind==="swim")?.source;
+  if(regularSource&&!stampOK(regularSource,bad,now))return false;
+  const p=programme(source,old,regularSource);
   return same(section.hours,p.hours)&&same(section.exceptions,p.exceptions);
 }
 function historicSource(section,now){
@@ -80,7 +98,7 @@ function historicSource(section,now){
 // A rolling header is today's status, not proof for a future season.
 // Only strip its three consistent public 'Bad' date indicators, never
 // arbitrary content, and keep the full reviewed holiday/FAQ article.
-function seasonalDocument(html,title,digest){
+function seasonalDocument(html,title,digest,ordinaryDay){
   const $=load(html??"");
   const widgets=$(".openingHoursWidget"),dates=new Set(),times=new Set();
   for(const node of widgets){
@@ -92,11 +110,16 @@ function seasonalDocument(html,title,digest){
     dates.add(day);times.add(value);
   }
   if(widgets.length!==3||dates.size!==1||times.size!==1)throw Error("Skien rolling widgets disagree");
+  if(ordinaryDay){
+    const reported=[...dates][0],value=[...times][0];
+    const expected=["10:00-19:00","13:00-21:00","10:00-21:00","10:00-21:00",null,"12:00-18:00","10:00-19:00"][new Date(ordinaryDay+"T12:00:00Z").getUTCDay()];
+    if(reported!==ordinaryDay||(expected!==null&&value!==expected)||value==="Stengt")throw Error("Skien ordinary daily status changed");
+  }
   widgets.remove();
   const proof=winterDocument($.html());
   if(proof.title!==title||proof.canonical!==undefined||proof.digest!==digest)throw Error("Skien future holiday or cutoff edition changed");
 }
-export function parseSkienSeasonal(holidayHtml,faqHtml,ordinaryHtml,source,priorWeek){
+export function parseSkienSeasonal(holidayHtml,faqHtml,ordinaryHtml,source,priorWeek,priorRegular){
   const day=local.format(new Date(source.checkedAt));
   if(source.url!==url||day<reviewedFrom||day>through)throw Error("Skien outside seasonal edition");
   seasonalDocument(holidayHtml,"Åpningstider i ferier | Skien Fritidspark","af983af34e97067716a3997dc628d1361744c541deb43b2fc5ed98878489bab6");
@@ -108,7 +131,12 @@ export function parseSkienSeasonal(holidayHtml,faqHtml,ordinaryHtml,source,prior
       throw Error("Skien week 53 changed");
     weekSource={url:bad,checkedAt:source.checkedAt};
   }
-  return programme(source,weekSource);
+  let regularSource=priorRegular;
+  if(Date.parse(source.checkedAt)>=regularReviewed&&day<=regularEnd){
+    seasonalDocument(ordinaryHtml,"Bad | Skien Fritidspark","9c56b821c7c84818804df354e7e8c103281ec11ea7b82b95ab7c7c634aa2c30c",day>=regularStart?day:undefined);
+    regularSource={url:bad,checkedAt:source.checkedAt};
+  }
+  return programme(source,weekSource,regularSource);
 }
 export function skienSeasonalRoute(facility,section,now){
   if(facility.id!==id||local.format(now)<reviewedFrom)return;
@@ -116,11 +144,12 @@ export function skienSeasonalRoute(facility,section,now){
     matches(f,s){return f.sections.length===1&&s.id===id&&s.website===site&&matchesNordicReviewPin(f,s,pin)&&owned(s,now);},
     async collectTimetable(source,fetchImpl){
       const inWeek=local.format(now)<=weekEnd;
+      const checkRegular=+now>=regularReviewed&&local.format(now)<=regularEnd;
       const [h,cutoff,ordinary]=await Promise.all([
         fetchNordicSource(url,{fetchImpl}),fetchNordicSource(faq,{fetchImpl}),
-        inWeek?fetchNordicSource(bad,{fetchImpl}):undefined,
+        inWeek||checkRegular?fetchNordicSource(bad,{fetchImpl}):undefined,
       ]);
-      return parseSkienSeasonal(h,cutoff,ordinary,source,historicSource(section,now));
+      return parseSkienSeasonal(h,cutoff,ordinary,source,historicSource(section,now),section.hours.find(h=>h.label===regularLabel&&h.kind==="swim")?.source);
     },
   };
 }

@@ -24,7 +24,7 @@ import { applyKarmoyBryneFacts, applyKarmoyBryneHours, fetchBryneSchoolDigest, k
 import { applyRandabergTysvaerFacts, applyRandabergTysvaerHours, randabergTysvaerParts, randabergTysvaerSources, randabergTysvaerVenue } from "./norwegian-randaberg-tysvaer.mjs";
 import { applyOvreEikerFacts, applyOvreEikerHours, fetchOvreEikerSchoolDigest, ovreEikerSources, ovreEikerThrough, ovreEikerVenue } from "./norwegian-ovre-eiker.mjs";
 import { collectTelemark, telemarkReader, telemarkSources, telemarkVenue } from "./norwegian-telemark-pool-hours.mjs";
-import { applyNaeroysund, naeroysundSources, naeroysundInEdition, naeroysundVenue } from "./norwegian-naeroysund-pair.mjs";
+import { applyNaeroysund, naeroysundSources, naeroysundInEdition, naeroysundVenue, naeroysundClosureUrl, naeroysundClosureRequired } from "./norwegian-naeroysund-pair.mjs";
 import { applyHustadvika, fetchHustadvikaExact, hustadvikaSources, hustadvikaVenue } from "./norwegian-hustadvika-pool-hours.mjs";
 import { applyLyngenEdition, collectLyngenEvidence, identifyLyngenVenue } from "./lyngen-pool-hours.mjs";
 import { applyTrondelagFacts, applyTrondelagHours, trondelagParts, trondelagSources, trondelagVenue } from "./norwegian-trondelag-visit.mjs";
@@ -569,7 +569,11 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     if(naeroysund) {
       if (!await refreshFilters(facility, index, true)) break;
       if (!naeroysundInEdition(checkedAt)) continue;
-      if (plan) { plan(section.id, "venue", "naeroysund", section.sources.hours.url); continue; }
+      if (plan) {
+        plan(section.id, "venue", "naeroysund", section.sources.hours.url);
+        if(naeroysundClosureRequired(checkedAt))plan(section.id,"hours","naeroysundClosure",naeroysundClosureUrl);
+        continue;
+      }
       if(!canStartSource()) {
         onBudgetReached(facility.id);
         report("Nordic no: source refresh budget reached; preserving unprocessed venues");
@@ -577,7 +581,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       }
       try {
         const page=key=>{
-          const expected=naeroysundSources[key];
+          const expected=key==="closure"?naeroysundClosureUrl:naeroysundSources[key];
           return fetchNordicSource(expected,{fetchImpl:async(url,options)=>{
             if(url!==expected) throw Error("Nærøysund canonical source redirected");
             const response=await fetchImpl(url,options);
@@ -595,7 +599,9 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         const info=naeroysund==="k"?await page("info"):undefined;
         const holiday = checkedAt >= "2026-12-30T14:13:40" && checkedAt < "2027-01-03T23:00:00"
           ? await sharedDownload(naeroysundSources.holiday, () => page("holiday")) : undefined;
-        if(applyNaeroysund(naeroysund,{venue,ops,info,holiday},section,checkedAt)) {
+        const closure=naeroysundClosureRequired(checkedAt)
+          ? await sharedDownload(naeroysundClosureUrl,()=>page("closure")):undefined;
+        if(applyNaeroysund(naeroysund,{venue,ops,info,holiday,closure},section,checkedAt)) {
           validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[facility]});
           candidate.facilities[index]=facility;
           candidate.generatedAt=checkedAt;

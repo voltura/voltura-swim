@@ -1130,3 +1130,25 @@ test("Sæby requires both 2027 posters and Badesøen prices do not reopen the ou
     }else assert.match(s.admission[0].terms.join(" "),/ikke sæsonens åbningsdatoer/);
   }
 });
+
+test("Vorbasse's live linked from-2025 poster and Falster's shared fares retain their exact scope",()=>{
+  const at=after;
+  for(const id of ["dk-vorbasse-svoemmehal","dk-svommecenter-falster"]){
+    const f=structuredClone(denmark.facilities.find(f=>f.id===id)),s=f.sections[0],r=nordicTicketReviews.get(id)[0];
+    const p=nordicReviewedArticles("dk",f,at,true).find(p=>p.rules.includes(r));
+    assert.ok(p);
+    const old=structuredClone(s);
+    assert.equal(recordNordicTicket(s,r,{url:r.url,checkedAt:at},true),true);
+    assert.deepEqual(s.hours,old.hours);
+    if(id==="dk-vorbasse-svoemmehal"){
+      assert.ok(p.readDocument);
+      assert.match(s.admission[0].scope,/gældende fra 1. januar 2025/);
+      assert.match(s.admission[0].terms.join(" "),/voksen 2 klip.*2027-ændringer er endnu ikke bekræftet/);
+      assert.throws(()=>applyNordicReviewedArticle(p,s,Buffer.from("changed poster"),at),/changed/);
+    }else{
+      assert.match(s.admission[0].prices.join(" "),/Barn 4–14 år 45 kr.*Børn under 4 år gratis/);
+      assert.ok(!s.admission[0].prices.some(p=>p.includes("wellness")));
+      assert.match(s.admission[0].terms.join(" "),/ledsager gratis/);
+    }
+  }
+});

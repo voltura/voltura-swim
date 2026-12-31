@@ -25,7 +25,7 @@ test("Current official Hvammstangi PDF is the exact reviewed 2027 edition", {ski
   const data=await page.readDocument(url,fetch);
   const section=structuredClone(seed.sections[0]);
   applyNordicReviewedArticle(page,section,data,from);
-  assert.deepEqual(section.admission[0].prices,["Almennt 1.200 ISK","67 ára og eldri, 75% örorkulífeyrisþegar og 16–18 ára 600 ISK","Börn á grunnskólaaldri 340 ISK"]);
+  assert.deepEqual(section.admission[0].prices,["Almennt 1.200 ISK","67 ára og eldri, 75% örorkulífeyrisþegar, 16–18 ára: 600 ISK","Börn á grunnskólaaldri 340 ISK","Börn 0–6 ára frítt"]);
   assert.equal(section.admission[0].checkedAt,from);
   assert.ok(section.visit.notes.includes("Gjald í líkamsrækt er sérstakur liður."));
   assert.ok(!section.visit.notes.some(note=>note.includes("Samþykkt gjaldskrá 2026")));

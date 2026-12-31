@@ -2,6 +2,8 @@ import { icelandRenewableTickets } from "./iceland-renewable-tickets.mjs";
 
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const icelandTicketReviews = [
+  {"sectionId":"is-sundlaugin-a-hvammstanga","destination":["Sundlaugin á Hvammstanga","","5508","Sundlaugin á Hvammstanga","Hlíðarvegi, 530 Hvammstanga","outdoor",false],"website":"https://www.hunathing.is/is/thjonusta/ithrottir-tomstundir/ithrottahus-raektin","pdfPage":1,"url":"https://www.hunathing.is/static/files/Gjaldskrar/2026/gjaldskra-ithrottamidstod-2026.pdf","checkedAt":"2026-12-31T14:34:38.545Z","digest":"2000219f6af18e53b937114badc2d626b9e67e9ad8d098e5ff49d75a22fab939","until":"2027-01-01T00:00:00Z","proofs":["Gjaldskrá Íþróttamiðstöðvar Húnaþings vestra árið 2026","67 ára og eldri Almennt 75% örorkulífeyrisþegar 16-18 ára Sundlaug Stakur miði 1.200 600","Börn á grunnskólaaldri, stakur miði 340","Frítt fyrir börn 0-6 ára","Samþykkt á 396. fundi sveitarstjórnar þann 18. nóvember 2025."],"offer":{"title":"Gjaldskrá Íþróttamiðstöðvar Húnaþings vestra 2026","scope":"Stakur aðgangur að sundlaug","prices":["Almennt 1.200 ISK","67 ára og eldri, 75% örorkulífeyrisþegar, 16–18 ára: 600 ISK","Börn á grunnskólaaldri 340 ISK","Börn 0–6 ára frítt"],"terms":["Þrektækjasalur og önnur þjónusta eru aðrir gjaldskrárliðir."]}},
+  {"sectionId":"is-sundlaugin-a-hvammstanga","destination":["Sundlaugin á Hvammstanga","","5508","Sundlaugin á Hvammstanga","Hlíðarvegi, 530 Hvammstanga","outdoor",false],"website":"https://www.hunathing.is/is/thjonusta/ithrottir-tomstundir/ithrottahus-raektin","pdfPage":1,"url":"https://www.hunathing.is/static/files/Gjaldskrar/2027/gjaldskra-fyrir-ithrottamidstod-2027.pdf","checkedAt":"2026-12-31T14:34:37.779Z","digest":"8aead361783a92997c2df242233ad8351d1265b6f11b5bff09d04a8521ea1917","from":"2027-01-01T00:00:00Z","until":"2027-12-31T00:00:00Z","proofs":["Gjaldskrá Íþróttamiðstöðvar Húnaþings vestra árið 2027","67 ára og eldri Almennt 75% örorkulífeyrisþegar 16-18 ára Sundlaug Stakur miði 1.200 600","Börn á grunnskólaaldri, stakur miði 340","Frítt fyrir börn 0-6 ára","Samþykkt á 409. fundi sveitarstjórnar þann 12. nóvember 2026."],"offer":{"title":"Gjaldskrá Íþróttamiðstöðvar Húnaþings vestra 2027","scope":"Stakur aðgangur að sundlaug","prices":["Almennt 1.200 ISK","67 ára og eldri, 75% örorkulífeyrisþegar, 16–18 ára: 600 ISK","Börn á grunnskólaaldri 340 ISK","Börn 0–6 ára frítt"],"terms":["Þrektækjasalur og önnur þjónusta eru aðrir gjaldskrárliðir."]},"previous":{"url":"https://www.hunathing.is/static/files/Gjaldskrar/2026/gjaldskra-ithrottamidstod-2026.pdf","checkedAt":"2026-12-31T14:34:38.545Z","title":"Gjaldskrá Íþróttamiðstöðvar Húnaþings vestra 2026","scope":"Stakur aðgangur að sundlaug","prices":["Almennt 1.200 ISK","67 ára og eldri, 75% örorkulífeyrisþegar, 16–18 ára: 600 ISK","Börn á grunnskólaaldri 340 ISK","Börn 0–6 ára frítt"],"terms":["Þrektækjasalur og önnur þjónusta eru aðrir gjaldskrárliðir."]},"retiredPriceNote":"Samþykkt gjaldskrá 2026 gefur 1.200 kr. fyrir stakan fullorðinsmiða í sund og 340 kr. fyrir börn á grunnskólaaldri. Gjald í líkamsrækt er sérstakur liður.","remainingNote":"Gjald í líkamsrækt er sérstakur liður.","previousAlternatives":[{"url":"https://www.hunathing.is/static/files/Gjaldskrar/2027/gjaldskra-fyrir-ithrottamidstod-2027.pdf","checkedAt":"2027-01-01T00:00:00Z","title":"Gjaldskrá Íþróttamiðstöðvar Húnaþings vestra 2027","scope":"Stakur aðgangur í sundlaug 2027","prices":["Almennt 1.200 ISK","67 ára og eldri, 75% örorkulífeyrisþegar og 16–18 ára 600 ISK","Börn á grunnskólaaldri 340 ISK"],"terms":["Í sundlaugarkafla gjaldskrár kemur fram: Frítt fyrir börn 0–6 ára."]}]},
   {"sectionId":"is-bryggjusauna","destination":["Bryggjusauna","Bryggjusauna","4200","Bryggjusauna","Kristjánsgata 23, 400 Ísafjörður","mixed",true],"website":"https://www.bryggjusauna.is/","url":"https://bookings.brafasystems.com/book/bryggjusauna-isafirdi","checkedAt":"2026-12-31T14:25:31.891Z","digest":"b16ec45a41f5f6c20b0a1495e382b82bcd162dc3ba9140e434ae6391469440c9","proofs":["Stakur tími/ Single ticket Bryggjusauna 60–120 mínfrá 3.900 kr.","Einkasauna / private sauna Bryggjusauna 60–240 mínfrá 35.000 kr."],"offer":{"title":"Bryggjusauna – frá-verð í bókunarvél","scope":"Bókaðir sameiginlegir tímar og einkaleiga","prices":["Stakur tími (60–120 mín) frá 3.900 ISK","Einkasauna (60–240 mín) frá 35.000 ISK"],"terms":["Birt frá-verð, ekki staðfest verð tiltekinnar tímalengdar. Bókið í bókunarvél og staðfestið endanlegt verð og lausan tíma."]}},
   {
     // Final approved budget, 9 Dec 2026; 16 Nov proposal named under-18s,
@@ -388,31 +390,6 @@ export const icelandTicketReviews = [
       scope: "Stakur aðgangur",
       prices: ["Fullorðnir frá 16 ára aldri 7.690 kr.","Námsmenn, fólk 67 ára og eldra og fatlað fólk 5.290 kr.","6–15 ára 3.590 kr.","0–5 ára frítt."],
       terms: [],
-    },
-  },
-  {
-    sectionId: "is-sundlaugin-a-hvammstanga",
-    website: "https://www.hunathing.is/is/thjonusta/ithrottir-tomstundir/ithrottahus-raektin",
-    url: "https://www.hunathing.is/static/files/Gjaldskrar/2027/gjaldskra-fyrir-ithrottamidstod-2027.pdf",
-    checkedAt: "2026-12-31T09:45:00.000Z",
-    from: "2027-01-01T00:00:00Z",
-    until: "2027-12-31T00:00:00Z",
-    digest: "8aead361783a92997c2df242233ad8351d1265b6f11b5bff09d04a8521ea1917",
-    pdfPage: 1,
-    destination: ["Sundlaugin á Hvammstanga","","5508","Sundlaugin á Hvammstanga","Hlíðarvegi, 530 Hvammstanga","outdoor",false],
-    // Source PDF uses the same discounted column for each of these three
-    // audience classes. The separate gym and sports hall tickets are not swim.
-    proofs: ["Gjaldskrá Íþróttamiðstöðvar Húnaþings vestra árið 2027",
-      "67 ára og eldri Almennt 75% örorkulífeyrisþegar 16-18 ára Sundlaug Stakur miði 1.200 600",
-      "Börn á grunnskólaaldri, stakur miði 340", "Frítt fyrir börn 0-6 ára",
-      "Samþykkt á 409. fundi sveitarstjórnar þann 12. nóvember 2026."],
-    retiredPriceNote: "Samþykkt gjaldskrá 2026 gefur 1.200 kr. fyrir stakan fullorðinsmiða í sund og 340 kr. fyrir börn á grunnskólaaldri. Gjald í líkamsrækt er sérstakur liður.",
-    remainingNote: "Gjald í líkamsrækt er sérstakur liður.",
-    offer: {
-      title: "Gjaldskrá Íþróttamiðstöðvar Húnaþings vestra 2027",
-      scope: "Stakur aðgangur í sundlaug 2027",
-      prices: ["Almennt 1.200 ISK","67 ára og eldri, 75% örorkulífeyrisþegar og 16–18 ára 600 ISK","Börn á grunnskólaaldri 340 ISK"],
-      terms: ["Í sundlaugarkafla gjaldskrár kemur fram: Frítt fyrir börn 0–6 ára."],
     },
   },
   {

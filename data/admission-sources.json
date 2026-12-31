@@ -5724,6 +5724,15 @@
       "terms": "^Tiden som hyrs avser bassäng",
       "requiredPriceRows": 2,
       "retainLastGoodOnFailure": true
+    },
+    {
+      "url": "https://www.hydrohex.se/vanliga-fragor",
+      "title": "Hydrohex – enstaka pass och månadsmedlemskap",
+      "selector": "main details:has(>summary:contains('Vad kostar det att träna Hydrohex?')) > p",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^Ett enstaka pass kostar \\d+ kr och månadsmedlemskapet \\d+ kr i månaden[.] Enskilda pass kan ha ett eget pris och det står i så fall i schemat[.] Månadsavgiften börjar löpa först när du går ditt första pass[.]$",
+      "requiredPriceRows": 1
     }
   ],
   "litsbadet": [

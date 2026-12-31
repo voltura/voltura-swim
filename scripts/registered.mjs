@@ -35,6 +35,7 @@ import { collectWellboxAdultSlots } from "./wellbox-adult-booking-slots.mjs";
 import { collectFrosoAdultSlots } from "./froso-native-booking-slots.mjs";
 import { collectStenungsbadenSlots } from "./stenungsbaden-native-booking-slots.mjs";
 import { collectDuvaFamilySwim } from "./swedish-duva-family-swim.mjs";
+import { collectLinneaHydrohex } from "./swedish-linnea-hydrohex.mjs";
 import { collectHagastrandBookings } from "./swedish-hagastrand-bookings.mjs";
 import { parseSkjulstabastun } from "./swedish-skjulstabastun.mjs";
 import { load } from "cheerio";
@@ -24444,6 +24445,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       }
       if (venue.id === "duva-pool-motion" && facility?.sections[0]) {
         await collectDuvaFamilySwim(facility.sections[0], previousSection, fetchOfficial, trySource, stamp, today);
+      }
+      if (venue.id === "linneabassangen-uppsala" && facility?.sections[0]) {
+        await collectLinneaHydrohex(facility.sections[0], fetchOfficial, trySource, stamp, today);
       }
       if (facility?.sections[0]?.id === "hamnbadet-jubileumsparken") {
         if (!verified && venue.visitPages) {

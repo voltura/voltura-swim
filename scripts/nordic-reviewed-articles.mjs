@@ -1,3 +1,4 @@
+import {vorbasseTariffUrl,readVorbasseTariff} from "./danish-vorbasse-tariff-source.mjs";
 import {saebyTariffUrl,readSaebyTariff} from "./danish-saeby-tariff-source.mjs";
 import { mariebadPdf, readMariebadPoolGuide } from "./aland-pool-reviews.mjs";
 import { isDeepStrictEqual } from "node:util";
@@ -34,6 +35,7 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     const page = pages.get(token);
     if(rule.compositeFrederiksberg)page.readDocument=readFrederiksbergLayout;
     if(rule.url===saebyTariffUrl&&rule.saebyPosters===true)page.readDocument=readSaebyTariff;
+    if(rule.url===vorbasseTariffUrl&&rule.vorbassePoster===true)page.readDocument=readVorbasseTariff;
     if(rule.url===sauna85TariffUrl&&rule.cssTariff===true)page.readDocument=readSauna85Tariff;
     if(rule.url===hobroPricePoster&&rule.imagePoster===true)page.readDocument=readHobroTariffPoster;
     if(rule.imagePoster===true&&herningPricePosters.includes(rule.url))page.readDocument=readHerningTariffPoster;

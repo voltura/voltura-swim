@@ -106,6 +106,28 @@ const pajulahti = {
   verify(html) { pajulahtiTicketArticle(html); return true; },
 };
 
+// The public checkout and the current Finnish hall table disagree on the
+// family single ticket. Preserve the exact purchasable checkout offer; add
+// only separate products from the operator's named hall page. No cashier.
+const pajulahtiHall = {
+  section: pajulahti.section, owner: pajulahti.owner, operator: pajulahti.operator, code: pajulahti.code,
+  name: pajulahti.name, website: pajulahti.website, address: pajulahti.address, environment: pajulahti.environment,
+  url: "https://www.kolmekampusta.fi/fi/meista/tilat/pajulahden-uimahalli",
+  checkedAt: "2026-12-31T14:33:14.512Z",
+  digest: "5ef54ac20935c5950e6b95cb1c2a00c551dff0838d30c8228fb6c6a10b36b104",
+  evidence: [
+    "Osta kertaliput ja kausiliput uimahalliin verkkokaupastamme (HUOM! uimahallilla ei ole kassapistettä)",
+    "Kertamaksu (Yleisöuintivuoro) Päiväkävijät Aikuiset 7 Lapset 0-15 v. 4 Eläkeläiset ja opiskelijat 4 Perhe (2 aik.+2 lasta) 17",
+    "10-kortti Päiväkävijät Aikuiset 10-kortti 60 Lapset 0-15 v. 10-kortti 32 Eläkeläiset ja opiskelijat 10-kortti 33 Perhe (2 aik.+2 lasta) 10-kortti 155",
+    "Ryhmät MA-PE Päiväkävijät Uimahalli ryhmille <= 30 hlöä 210 Uimahalli ryhmille > 30 hlöä 275 Ryhmät LA-SU Päiväkävijät Uimahalli ryhmille <= 30 hlöä 250 Uimahalli ryhmille > 30 hlöä 330",
+  ],
+  supplementalAdmission: { url: shop, offers: pajulahti.updated },
+  offers: [
+    { title: "Uimahallin 10 kerran kortit", scope: "Päiväkävijät", prices: ["Aikuiset 60 €", "Lapset 0–15 v. 32 €", "Eläkeläiset ja opiskelijat 33 €", "Perhe (2 aikuista ja 2 lasta) 155 €"], terms: ["Hallilla ei ole kassapistettä; liput ostetaan verkkokaupasta.", "Hallin hinnasto ilmoittaa perheen (2 aikuista ja 2 lasta) kertalipuksi 17 €, mutta verkkokaupan kertalippu on 16 €. Tarkista lopullinen hinta verkkokaupasta."] },
+    { title: "Uimahallin ryhmävaraus", scope: "Erillinen ryhmävaraushinta, ei yleisöuinnin kertalippu", prices: ["Ma–pe: enintään 30 hlöä 210 €, yli 30 hlöä 275 €", "La–su: enintään 30 hlöä 250 €, yli 30 hlöä 330 €"], terms: ["Tarkista varauksen kesto ja vapaa aika operaattorilta."] },
+  ],
+};
+
 const tervo = {
   section: "fi-tervon-avantouintipaikka",
   owner: "Tervon avantouintipaikka",
@@ -444,4 +466,4 @@ const keilisCold={
   },
 };
 
-export const finnishMissingTickets = [pajulahti, tervo, ykslammi, ykslammi2027, liminka, kamppi, violaBaby, kiikoinen, keilisCold];
+export const finnishMissingTickets = [pajulahti, tervo, ykslammi, ykslammi2027, liminka, kamppi, violaBaby, kiikoinen, keilisCold, pajulahtiHall];

@@ -1,6 +1,38 @@
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const danishTicketReviews = [
   {
+    sectionId:"dk-vorbasse-svoemmehal",website:"https://vorbasse.dk/sport-fritid/fritidscenter/svoemmehal.html",
+    url:"https://vorbasse.dk/sport-fritid/fritidscenter/svoemmehal/priser.html",checkedAt:"2026-12-31T14:34:42.748Z",
+    destination:["Vorbasse Svømmehal","Vorbasse Fritidscenter","530","Vorbasse Svømmehal","Drivvejen 1, 6623 Vorbasse","indoor",false],
+    digest:"4a68c0f2bdf0559d85162c3afee5cbbcc87e35058ffb34631efbbf889f5df32d",vorbassePoster:true,
+    proofs:["NY – Prisliste Vorbasse Svømmehal – NY. Gældende fra d. 1/1 2025","Enkelt billet Barn 30 kr. Enkelt billet Voksen 60 kr.",
+      "Barn 1 klip / voksen 2 klip. 10 turs klippekort 245 kr. 30 turs klippekort 600 kr. 50 turs klippekort 775 kr.",
+      "0-1 år gratis; 2-15 år børn; 16–derover voksen. Månedskort offentlig åbningstid: 99 kr."],
+    offer:{title:"Entré",scope:"Operatørens aktuelt viste prisliste, gældende fra 1. januar 2025",
+      prices:["Barn 0–1 år gratis","Barn 2–15 år 30 kr.","Voksen fra 16 år 60 kr.","10 klip 245 kr., 30 klip 600 kr., 50 klip 775 kr.","Månedskort offentlig åbningstid 99 kr."],
+      terms:["Barn bruger 1 klip, voksen 2 klip. Priserne er fra den fortsat linkede prisliste, som trådte i kraft 1. januar 2025; eventuelle 2027-ændringer er endnu ikke bekræftet."]},
+  },
+  {
+    sectionId:"dk-svommecenter-falster",website:"https://www.guldborgsund.dk/borger/kultur-idraet-og-oplevelser/fritid-og-idraet/svoemmehaller",
+    url:"https://www.svoemvelvaere.dk/priser/980",checkedAt:"2026-12-31T14:33:13.203Z",
+    destination:["SvømmeCenter Falster","Guldborgsundhallerne","376","SvømmeCenter Falster","Kringelborg Alle 3, 4800 Nykøbing Falster","indoor",false],
+    digest:"5c1efc7a54679d8631aea9384194fcee3099f2b6804d11842d32b558b118b6b3",
+    proofs:["Priser i Svømmecentrene på Falster","Priser offentlig svømning Voksne kr. 65,- Børn kr. 45,- Pensionister kr. 50,- Morgensvømning kr. 50,- Unge (15-20 år) kr. 50,-",
+      "12-turskort offentlig svømning Voksne kr. 650,- Børn (4-14 år)kr. 450,- Pensionister kr. 500,- Morgensvømning kr. 500,- Unge (15-20 år) kr. 500,-",
+      "1/2 årskort offentlig svømning Voksne kr. 1575,- Børn (4-14 år) kr. 600,- Pensionister kr. 1100,- Morgensvømning kr. 1100,- Unge (15-20 år) kr. 1100,-",
+      "Årskort offentlig svømning Voksne kr. 2700,- Børn (4-14 år) kr. 1000,- Pensionister kr. 1600,- Morgensvømning kr. 1600,- Unge (15-20 år) kr. 1600,-",
+      "Børneprisen dækker børn i alderen fra 4-14 år. Børn under 4 år er gratis, men skal være iført babybuks eller anden form for ble.",
+      "Ledsagerkort giver mulighed for at have én gratis ledsager. Der skal fremvises gyldigt ledsagerkort."],
+    offer:{title:"Entré",scope:"Offentlig svømning i Nykøbing Falster",
+      prices:["Voksen 65 kr.","Barn 4–14 år 45 kr.","Børn under 4 år gratis","Ung 15–20 år eller pensionist 50 kr.","Morgensvømning 50 kr.",
+        "12-turskort voksen 650 kr., barn 450 kr., ung/pensionist/morgensvømning 500 kr.",
+        "Halvårskort voksen 1.575 kr., barn 600 kr., ung/pensionist/morgensvømning 1.100 kr.",
+        "Årskort voksen 2.700 kr., barn 1.000 kr., ung/pensionist/morgensvømning 1.600 kr."],
+      terms:["Børn under 4 år skal bruge babybuks eller anden ble. Til BabyPlask kræves centrets specielle babybukser (leje 10 kr. eller køb 150 kr.).",
+        "Pensionister skal kunne fremvise pensionistkort; én ledsager gratis med gyldigt ledsagerkort."]},
+  },
+
+  {
     sectionId:"dk-saeby-svoemmebad",website:"https://saebysvoemmebad.dk/",
     url:"https://saebysvoemmebad.dk/priser/",checkedAt:"2026-12-31T14:30:56.791Z",from:"2026-12-31T23:00:00Z",until:"2027-12-30T23:00:00Z",
     destination:["Sæby Svømmebad","","813","Sæby Svømmebad","Rådhuspladsen 3, 9300 Sæby","indoor",false],

@@ -1,0 +1,35 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {finnishMissingTickets} from "../scripts/fi-missing-tickets.mjs";
+import {finnishTicketArticle} from "../scripts/fi-ticket-articles.mjs";
+import {applyFinnishTicketPage,applyReviewedFinnishTickets,finnishTicketPages} from "../scripts/fi-ticket-pages.mjs";
+const [shop]=finnishMissingTickets;
+const hall=finnishMissingTickets.find(r=>r.section===shop.section&&r.url!==shop.url);
+const now="2026-12-31T14:34:00Z";
+test("Pajulahti independently published hall table supplements exact shop, not competing family fare",()=>{
+  assert.deepEqual(hall.supplementalAdmission.offers,shop.updated);
+  assert.ok(shop.updated[0].prices.includes("Perhelippu 16 €"));
+  assert.equal(hall.offers.length,2);
+  assert.ok(hall.offers[0].terms.some(t=>t.includes("17 €")&&t.includes("16 €")));
+  assert.ok(hall.offers[0].terms.some(t=>t.includes("ei ole kassapistettä")));
+  assert.ok(hall.offers[1].scope.includes("ei yleisöuinnin kertalippu"));
+  const old={id:shop.section,name:shop.name,website:shop.website,address:shop.address,environment:shop.environment,
+    admission:shop.updated.map(r=>({...structuredClone(r),url:shop.url,checkedAt:"2026-12-31T14:33:28.092Z"}))};
+  const f={id:shop.section,name:shop.owner,operator:shop.operator,municipalityCode:shop.code,sections:[old]};
+  assert.ok(finnishTicketPages("fi",f,now,true).some(p=>p.item===hall));
+  assert.equal(applyReviewedFinnishTickets({market:"fi",facilities:[f]},now),false);
+  const html="<title>Pajulahti</title><main>"+hall.evidence.map(v=>"<p>"+v.replaceAll("<","&lt;").replaceAll(">","&gt;")+"</p>").join("")+"</main>";
+  const item={...hall,digest:finnishTicketArticle(html,hall.url).digest};
+  const p={sectionId:old.id,url:item.url,item};
+  const independent=structuredClone(old);
+  independent.admission[0].prices[3]="New shop price";
+  assert.equal(applyFinnishTicketPage(p,independent,html,now),false);
+  assert.throws(()=>applyFinnishTicketPage(p,old,html.replace("10-kortti 60","10-kortti 61"),now));
+  const ordinary=structuredClone(old.admission[0]);
+  assert.equal(applyFinnishTicketPage(p,old,html,now),true);
+  assert.deepEqual(old.admission[0],ordinary);
+  assert.equal(old.admission.length,3);
+  assert.equal(applyFinnishTicketPage(p,old,html,"2026-12-31T14:35:00Z"),true);
+  assert.equal(old.admission[0].checkedAt,ordinary.checkedAt);
+  assert.equal(old.admission.length,3);
+});
