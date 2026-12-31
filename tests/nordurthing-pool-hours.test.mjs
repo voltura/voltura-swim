@@ -39,3 +39,30 @@ test("Norðurþing: throws on the stale summer weekend close", () => {
 test("Norðurþing: refresh descriptors cover 2 pools", () => {
   assert.equal(nordurthingVenuesForRefresh().length, 2);
 });
+
+const holiday = '<html><head><link rel="canonical" href="/is/frettir/opnunartimi-yfir-hatidirnar-1"></head>'+
+  '<body><main><h1>Opnunartími yfir hátíðirnar</h1><div class="news__entry"><span class="entryInfo"><span class="date">15.12.2026</span></span>'+
+  '<div class="entryContent"><p><strong>Sundlaug Húsavíkur<br></strong>23. desember: opið 07:15 - 19:00<br>'+
+  '24. desember: opið 10:00 - 14:00<br>25. desember: lokað<br>26. desember: opið 10:00 - 14:00<br>'+
+  '31. desember: opið 10:00 - 14:00<br>1. janúar: lokað<br>Aðra daga er hefðbundinn opnunartími</p>'+
+  '<p><strong>Sundlaugin á Raufarhöfn</strong><br>23. desember: opið frá 17:00 -19:30<br>'+
+  '24. desember: opið frá 10:00-12:00<br>25. desember: lokað<br>26. desember: opið frá 10:00-12:00<br>'+
+  '31. janúar: lokað<br>1. janúar: lokað<br>Aðra daga er hefðbundinn opnunartími<br><br>'+
+  '<strong>Bókasafnið á Húsavík<br></strong>31. desember: lokað<br>1. janúar: lokað</p></div></div></main></body></html>';
+const festiveSource={...source,checkedAt:"2026-12-31T00:00:00Z"};
+test("Norðurþing: Húsavík holiday dates verified; Raufarhöfn typo never borrows library closure",()=>{
+  const h=parseNordurthingPool(husavik,festiveSource,"husavik",holiday);
+  const r=parseNordurthingPool(raufarhofn,festiveSource,"raufarhofn",holiday);
+  assert.deepEqual(h.exceptions.find(e=>e.from==="2026-12-31").intervals,I(600,840));
+  assert.equal(r.exceptions.find(e=>e.from==="2026-12-31").unconfirmed,true);
+  assert.deepEqual(r.exceptions.find(e=>e.from==="2026-12-24").intervals,I(600,720));
+  for(const result of [h,r])assert.deepEqual(result.exceptions.find(e=>e.from==="2027-01-01").intervals,[]);
+  const corrected=parseNordurthingPool(raufarhofn,festiveSource,"raufarhofn",holiday.replace("31. janúar: lokað","31. desember: lokað"));
+  assert.deepEqual(corrected.exceptions.find(e=>e.from==="2026-12-31").intervals,[]);
+});
+test("Norðurþing: wrong year or incomplete pool programme rejects, prior dates retained after Jan 1",()=>{
+  assert.throws(()=>parseNordurthingPool(husavik,festiveSource,"husavik"),/Missing Norðurþing holiday article/);
+  assert.throws(()=>parseNordurthingPool(husavik,festiveSource,"husavik",holiday.replace("15.12.2026","15.12.2025")),/Wrong/);
+  assert.throws(()=>parseNordurthingPool(raufarhofn,festiveSource,"raufarhofn",holiday.replace("31. janúar: lokað<br>","")),/Missing/);
+  assert.equal(parseNordurthingPool(husavik,{...festiveSource,checkedAt:"2027-01-02T00:00:00Z"},"husavik").preserveExistingExceptions,true);
+});
