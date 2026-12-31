@@ -152,7 +152,13 @@ test("reviewed course data has one source per section and field, scoped to an ap
     const [name, operator, municipalityCode, pool, address, environment, reservationOnly] = destination;
     const f = { id: facilityId, name, operator, municipalityCode };
     const s = { id: sectionId, website: site, name: pool, address, environment, reservationOnly };
-    const pages = swimOrganiserPages(f, s, checkedAt.slice(0, 10));
+    const initialDay = checkedAt.slice(0, 10);
+    if (review.validFrom) {
+      assert.equal(new Date(review.validFrom).toISOString().slice(0,10),review.validFrom);
+      assert.ok(review.validFrom >= initialDay && (!limit || review.validFrom <= limit));
+      if (review.validFrom > initialDay) assert.ok(!swimOrganiserPages(f,s,initialDay).some(row=>row.keys.includes(key)&&row.url===review.url),token);
+    }
+    const pages = swimOrganiserPages(f, s, review.validFrom ?? initialDay);
     assert.ok(pages.some(row => row.keys.includes(key) && row.url === review.url), token);
   }
 });

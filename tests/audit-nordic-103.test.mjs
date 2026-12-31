@@ -172,6 +172,7 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
         assert.deepEqual(section.amenities[key], {
           available: !review.absent?.includes(key), source: { url: review.url, checkedAt: review.checkedAt },
           ...(review.courseValidTo && {validTo:review.courseValidTo}),
+          ...(review.amenityGuidance?.[key] && {guidance:review.amenityGuidance[key]}),
         }, name);
         section.amenities[key].available = !section.amenities[key].available;
       }

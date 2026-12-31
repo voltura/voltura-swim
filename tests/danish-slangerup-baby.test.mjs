@@ -1,0 +1,25 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {swimOrganiserPages,refreshNordicSwimOrganisers} from "../scripts/swim-organisers.mjs";
+import {isCatalogue} from "../src/catalogue-schema.mjs";
+
+test("Slangerup club baby programme begins after stated Christmas break and expires in January",async()=>{
+  const seed=JSON.parse(readFileSync(new URL("../public/pilots/dk/catalog.v1.json",import.meta.url),"utf8"));
+  const f=seed.facilities.find(f=>f.id==="dk-slangerup-svoemmehal");
+  const candidate={...seed,facilities:[structuredClone(f)]};
+  const actual=candidate.facilities[0],section=actual.sections[0];
+  const pages=day=>swimOrganiserPages(actual,section,day).filter(p=>p.keys.includes("babysim"));
+  const run=checkedAt=>refreshNordicSwimOrganisers({candidate,reviewedSeed:seed,checkedAt,
+    canStartSource:()=>false,sharedDownload:()=>assert.fail("unscheduled download"),report:()=>{}});
+  assert.deepEqual(pages("2027-01-03"),[]);
+  assert.equal(pages("2027-01-04").length,1);
+  assert.deepEqual(swimOrganiserPages(actual,{...section,address:"Different pool"},"2027-01-04"),[]);
+  await run("2027-01-03T22:59:00Z");assert.notEqual(section.amenities.babysim?.available,true);
+  await run("2027-01-03T23:00:00Z");assert.equal(section.amenities.babysim.available,true);
+  assert.equal(section.amenities.babysim.source.checkedAt,"2026-12-31T18:09:00.000Z");
+  assert.match(section.amenities.babysim.guidance,/Dette er ikke offentlig åbningstid/u);
+  assert.deepEqual(section.hours,f.sections[0].hours);
+  assert.equal(isCatalogue(candidate),true);
+  await run("2027-02-01T10:00:00Z");assert.deepEqual(section.amenities.babysim,{available:null});
+});

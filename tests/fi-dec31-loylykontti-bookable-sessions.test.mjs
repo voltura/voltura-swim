@@ -51,3 +51,34 @@ test("Löylykontti UTC date requests and overnight sessions are scoped to Finnis
   assert.ok(r.hours.some(g=>g.validFrom==="2027-01-01"&&g.week.every(x=>x===null)));
   assert.deepEqual(intervals(r).map(x=>[x.start,x.end]),[[1080,1140],[1110,1170]]);
 });
+
+test("Löylykontti uses run-local policy proof and independent exact venue/inventory reads",async()=>{
+ const {finnishHoursPageReader,sharedFinnishHoursUrls}=await import("../scripts/fi-hours-source-cache.mjs");
+ const routes=loylykonttiSpecs.slice(0,3).map(spec=>{const r=loylykonttiPool(spec);return {url:r.url,finnish:r};});
+ const shared=sharedFinnishHoursUrls(routes,r=>r);
+ assert.deepEqual(shared,new Set([policy]));
+ let policies=0,venues=0,inventories=0;
+ const read=finnishHoursPageReader(shared,async url=>{assert.equal(url,policy);if(++policies===1)throw Error("transient policy");return policyHtml;});
+ const fetchImpl=async url=>{
+   url=String(url);const u=new URL(url),spec=loylykonttiSpecs.find(s=>s.url===url||String(s.locationId)===u.searchParams.get("locationId"));
+   assert.ok(spec);
+   let body,type;
+   if(u.pathname==="/api/timeslots/by-location"){
+     inventories++;const rows=batches(spec,source(spec)).find(d=>d.date===u.searchParams.get("date")).rows;
+     body=JSON.stringify(rows);type="application/json";
+   }else{venues++;body=html(spec.url,spec.name,spec.url.includes("/en/")?enBody:fiBody);type="text/html";}
+   const r=new Response(body,{headers:{"content-type":type}});Object.defineProperty(r,"url",{value:url});return r;
+ };
+ const execute=async (i,page)=>{const spec=loylykonttiSpecs[i],r=routes[i].finnish,src=source(spec);
+   const [body,extra]=await r.readPages({fetchImpl,canStartSource:()=>true,source:src,readSharedPage:page});
+   return r.parse(body,src,spec.id,extra);
+ };
+ await assert.rejects(execute(0,read),/transient policy/);
+ const second=await execute(1,read),third=await execute(2,read);
+ assert.equal(policies,2);assert.equal(venues,3);assert.equal(inventories,4);
+ assert.deepEqual(second,parseLoylykonttiInventory(loylykonttiSpecs[1],batches(loylykonttiSpecs[1],source(loylykonttiSpecs[1])),source(loylykonttiSpecs[1])));
+ assert.deepEqual(third,parseLoylykonttiInventory(loylykonttiSpecs[2],batches(loylykonttiSpecs[2],source(loylykonttiSpecs[2])),source(loylykonttiSpecs[2])));
+ const next=finnishHoursPageReader(shared,async()=>{policies++;return policyHtml;});
+ assert.deepEqual(await execute(1,next),second);
+ assert.equal(policies,3); // same timestamp and fetcher, but a new run
+});

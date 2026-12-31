@@ -78,20 +78,19 @@ export function parseLoylykonttiInventory(spec,batches,source){
   }
   return {hours,exceptions:[],hoursSupplement:{url:policy,checkedAt:source.checkedAt}};
 }
-let policyRun;
 async function readInventory(spec,date,fetchImpl){const url=loylykonttiInventoryUrl(spec,date);const r=await fetchSourceResponse(url,{headers:{Accept:"application/json"},signal:AbortSignal.timeout(10000)},fetchImpl);
   if(r.status!==200||r.url!==url||r.headers.has("refresh")||!/^application\/json\b/iu.test(r.headers.get("content-type")??"")||Number(r.headers.get("content-length"))>100000){await r.body?.cancel();throw Error("Unexpected Löylykontti inventory response (HTTP "+r.status+")");}
   const rows=await readSourceResponse(r,"json");return {date,rows};}
 const checked=(s,now)=>Number.isFinite(Date.parse(s?.checkedAt))&&Date.parse(s.checkedAt)<=+new Date(now);
 export function loylykonttiPool(spec){
   const primary=spec.url,programmes=new Set([label(""),...spec.saunas.map(([,name])=>label(name))]);
-  return {id:spec.id,url:primary,extraUrl:policy,reviewedFrom:from,through,
+  return {id:spec.id,url:primary,extraUrl:policy,reviewedFrom:from,through,sharedOrdinaryUrls:[policy],
     matches(f,s){return f.id===spec.id&&f.name===spec.name&&f.operator===spec.operator&&f.municipalityCode===spec.code&&f.sections.length===1&&f.sections[0]===s&&s.id===spec.id&&s.name===spec.name&&s.website===primary&&s.address===spec.address&&s.environment===spec.environment&&s.sources?.facts?.url===primary&&(!s.location&&spec.locationId===5||s.location?.length===2&&s.location.every((n,i)=>Number.isFinite(n)&&Math.abs(n-spec.point[i])<0.0001))&&!s.closure&&!s.memberSwimming&&!s.nonPublicAccess&&!f.upcoming;},
-    async readPages({fetchImpl=globalThis.fetch,canStartSource,priorPage,source}){
+    async readPages({fetchImpl=globalThis.fetch,canStartSource,priorPage,source,readSharedPage}){
       const read=async url=>{const prior=await priorPage?.(url);if(typeof prior==="string")return prior;if(!canStartSource())throw Error("Löylykontti programme deferred");return fetchNordicSource(url,{fetchImpl});};
       const page=await read(primary);
-      if(policyRun?.checkedAt!==source.checkedAt||policyRun.fetchImpl!==fetchImpl)policyRun={checkedAt:source.checkedAt,fetchImpl,promise:read(policy)};
-      const policyHtml=await policyRun.promise;
+      const policyHtml=await priorPage?.(policy)??(canStartSource()?(readSharedPage?await readSharedPage(policy):await read(policy)):undefined);
+      if(typeof policyHtml!=="string")throw Error("Löylykontti policy deferred");
       assertPages(spec,page,policyHtml);
       const batches=[];for(const date of loylykonttiInventoryDates(source)){if(!canStartSource())throw Error("Löylykontti public inventory deferred");batches.push(await readInventory(spec,date,fetchImpl));}
       return [page,{policyHtml,batches}];

@@ -241,7 +241,7 @@ import { liikuttajat90Pool,liikuttajatSpecs } from "./fi-liikuttajat-90min-hours
 import { aurlahdenBookingClock } from "./fi-aurlahden-booking-clock.mjs";
 import { arcticForestBookablePool } from "./fi-arctic-forest-spa-bookable-hours.mjs";
 import { lainePublicPool } from "./fi-lainesauna-public-dates.mjs";
-import { saunatPublicPool,saunatPublicSpecs,furuvikPublicPool } from "./fi-saunat-public-ticket-hours.mjs";
+import { saunatPublicPool,saunatPublicSpecs,furuvikPublicPool,uunisaariPublicPool } from "./fi-saunat-public-ticket-hours.mjs";
 const withSaunatPublic=route=>{const spec=saunatPublicSpecs.find(s=>s.id===route.id);return spec?saunatPublicPool(spec,route):route;};
 import {pajulahtiCurrentPool} from "./fi-pajulahti-current-hours.mjs";
 import {stGeorgeEventPool} from "./fi-st-george-events.mjs";
@@ -277,7 +277,7 @@ export const finnishPools = [
   ...finnishSaunaVisitorHours,
   arcticSaunaHours,
   ...finnishYearEndEditions.filter(row => row.first).map(finnishYearEndPool),
-  olariClosurePool(), jukuparkCurrentPool(), niskalampiCurrentPool(), koivurantaCurrentPool(), falkinkoskiCurrentPool(), maskuSaunaHours, haikkoCurrentPool, kaihuSaunaPool(), ukkohallaSaunaPool(), satamakonttoriCurrentPool(), ...wildernessSaunaPools, ...saloWinterProgrammes, ...newVenueProgrammes, ...vantaaWinterWaterPools, ...espooWinterWaterPools, ...helsinkiWinterWaterPools, stGeorgeEventPool(), pajulahtiCurrentPool(), furuvikPublicPool(), ...publicSaunaHours.map(route=>{if(route.id==="fi-aurlahden-sauna-lohja")return aurlahdenBookingClock(route);if(route.id==="fi-arctic-forest-spa-rovaniemi")return arcticForestBookablePool(route);const spec=liikuttajatSpecs.find(s=>s.id===route.id);return spec?liikuttajat90Pool(spec,route):withSaunatPublic(route);}),
+  olariClosurePool(), jukuparkCurrentPool(), niskalampiCurrentPool(), koivurantaCurrentPool(), falkinkoskiCurrentPool(), maskuSaunaHours, haikkoCurrentPool, kaihuSaunaPool(), ukkohallaSaunaPool(), satamakonttoriCurrentPool(), ...wildernessSaunaPools, ...saloWinterProgrammes, ...newVenueProgrammes, ...vantaaWinterWaterPools, ...espooWinterWaterPools, ...helsinkiWinterWaterPools, stGeorgeEventPool(), pajulahtiCurrentPool(), furuvikPublicPool(), uunisaariPublicPool(), ...publicSaunaHours.map(route=>{if(route.id==="fi-aurlahden-sauna-lohja")return aurlahdenBookingClock(route);if(route.id==="fi-arctic-forest-spa-rovaniemi")return arcticForestBookablePool(route);const spec=liikuttajatSpecs.find(s=>s.id===route.id);return spec?liikuttajat90Pool(spec,route):withSaunatPublic(route);}),
   ...winterSaunaHours,
   nakkilaPool,
   skyPool,

@@ -2,6 +2,31 @@
 // A validTo limit keeps a term-specific offering from becoming a standing amenity.
 export const swimOrganiserReviews = [
   {
+    market:"dk",facilityId:"dk-slangerup-svoemmehal",sectionId:"dk-slangerup-svoemmehal",key:"babysim",
+    destination:["Slangerup Svømmehal","Frederikssund Idrætsanlæg","250","Slangerup Svømmehal","Idrætsvej 5, 3550 Slangerup","indoor",false],
+    website:"https://idraet.frederikssund.dk/Svoemmehaller/Aabningstider",
+    url:"https://a6slangerupsvommeklub.dk/babysvoemmer",
+    checkedAt:"2026-12-31T18:09:00.000Z",validFrom:"2027-01-04",validTo:"2027-01-31",
+    digest:"c4012aac61d8f0de6b4cce0b550650fe0823eefaa420f2120dc29ca72f8e56eb",
+    proof:"Flex-hold (Slangerup Svømmehal): Alle vores babyhold i Slangerup er flex-hold.",
+    guidance:"A6 Slangerup Svømmeklub tilbyder instruktørledede babyhold fra ca. 5–6 uger til ca. 2,5 år i Slangerup Svømmehal. Klubben holder juleferie til og med 3. januar 2027; se aktuelle hold efter ferien. Tilmeld hos klubben, kontrollér pris, tider og ledige pladser. Dette er ikke offentlig åbningstid.",
+  },
+  // The official SvømDanmark directory (svomning.dk/haller/hallerne.php)
+  // names Kornvænget 2c as Frederikssund Svømmehal, 25 m / 10 lanes.
+  // Its venue map id 281 mounts the marker [12.09232674,55.82960934],
+  // identical to the catalogue pin; municipal contact and facilities pages
+  // name the same 2020 hall at Bonderupvej 2/2c, 25x25m / 10 lanes.
+  // The club schedule uses Bonderupvej 2. Preserve the catalogue address pin.
+  {
+    market:"dk",facilityId:"dk-frederikssund-svoemmehal",sectionId:"dk-frederikssund-svoemmehal",key:"babysim",
+    destination:["Frederikssund Svømmehal","Frederikssund Idrætsanlæg","250","Frederikssund Svømmehal","Kornvænget 2c, 3600 Frederikssund","indoor",false],
+    website:"https://idraet.frederikssund.dk/Svoemmehaller/Aabningstider",
+    url:"https://www.frederikssundswim.dk/lokationer",checkedAt:"2026-12-31T18:11:00.000Z",validFrom:"2027-01-04",validTo:"2027-01-31",
+    digest:"0a6e1d59daaa15ac7379f84fa7e7426a18c3744e6b976b80c9879f310fd5f320",
+    proof:"Frederikssund ny svømmehal Wellness bassin Bonderupvej 2, 3600 Frederikssund Mandag Tirsdag Onsdag Torsdag Fredag Lørdag Søndag baby 2-6 måneder - Mandag 16:00 - 16:30",
+    guidance:"Frederikssund Svømmeklub tilbyder instruktørledede babyhold (2–6 og 6–12 måneder) i wellnessbassinet ved den nye Frederikssund Svømmehal. Klubben holder juleferie til og med 3. januar 2027; se aktuelle hold efter ferien. Tilmeld hos klubben, kontrollér pris, tider og ledige pladser. Dette er ikke offentlig åbningstid.",
+  },
+  {
     market:"dk",facilityId:"dk-bagsvaerd-svoemmehal",sectionId:"dk-bagsvaerd-svoemmehal",key:"babysim",
     destination:["Bagsværd Svømmehal","Gladsaxe Idrætsanlæg","159","Bagsværd Svømmehal","Værebrovej 158, 2880 Bagsværd","indoor",false],
     website:"https://idraet.gladsaxe.dk/idraetsanlaeg/bagsvaerd-svoemmehal/aabningstider-for-bagsvaerd-svoemmehal",

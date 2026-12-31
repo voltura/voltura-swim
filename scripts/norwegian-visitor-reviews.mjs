@@ -1,5 +1,17 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  { sectionId:"no-kippermoen-idrettssenter",website:"https://www.fritidivefsn.no/aktivitet/svommehall/",
+    destination:["Kippermoen folkebad","Vefsn kommune","1824","Kippermoen folkebad","Kippermovegen 30, 8661 Mosjøen","indoor",false],
+    url:"https://kippermoen.no/artikler/alle-kan-leie-treningsrom-p%C3%A5-kippermoen",checkedAt:"2026-12-31T18:07:05.951Z",
+    digest:"375a08ef44373fb6f2230bab6ed119d59ce954e632f42305ae7dc8b7d9f8a0f0",
+    visitLinkTitle:"Leie av treningsrom – Kippermoen",
+    visitProof:"Vi driver ikke ordinært treningssenter på Kippermoen, men både private og bedrifter kan leie alle våre treningsrom til ønskede aktiviteter.",
+    note:"Kippermoen har styrkerom som privatpersoner og bedrifter kan leie etter avtale. Det er ikke et ordinært treningssenter; avklar leie og vilkår hos idrettssenteret."},
+  { sectionId:"no-kulturbadet-sandnessjoen",website:"https://www.kulturbadet.no/basseng",
+    destination:["Kulturbadet Sandnessjøen","Kulturbadet","1820","Kulturbadet Sandnessjøen","Torolv Kveldulvsons gate 10, 8800 Sandnessjøen","indoor",false],
+    url:"https://www.kulturbadet.no/kiosk",checkedAt:"2026-12-31T18:06:30Z",digest:"d9146d7ef43c10e9d7d979f22fed6c018a33d8b55972c82ae0924818d0b21cf7",
+    amenities:{cafe:"Vi har et godt utvalg av enkle matretter, og til kaffen er det alltid noe søtt og godt å bite i."},
+    amenityGuidance:{cafe:"Kiosk i andre etasje, med enkle matretter og kaffe. Følger åpningstidene til basseng og kino."}},
   // Regional destination listings led to these exact operator pages,
   // with independent current proof rather than tourism timetable guesses.
   { sectionId:"no-sunndal-svommehall",website:"https://www.sunndal.kommune.no/toppmeny/apningstider/sunndal-svommehall/",

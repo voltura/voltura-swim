@@ -1,8 +1,17 @@
+import {kippermoenAdmissionUrl} from "./norwegian-kippermoen-admission.mjs";
 import {surnadalTariffUrl,bomloTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
 import {sonSpaPriceReview,svettSjoPriceReview} from "./norwegian-son-spa-prices.mjs";
 import {rjukanPriceReview} from "./norwegian-rjukan-price.mjs";
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const norwegianTicketReviews = [
+  {sectionId:"no-kippermoen-idrettssenter",website:"https://www.fritidivefsn.no/aktivitet/svommehall/",
+    destination:["Kippermoen folkebad","Vefsn kommune","1824","Kippermoen folkebad","Kippermovegen 30, 8661 Mosjøen","indoor",false],
+    url:kippermoenAdmissionUrl,checkedAt:"2026-12-31T18:10:58Z",until:"2027-01-31T23:00:00Z",
+    kippermoenAdmission:true,digest:"cadf303f0f6f3dff4881663191c944b84e615b1e719f1cba774319a588d97a84",
+    proofs:["Svømmeanlegg","Enkeltbillett voksen 135,-","Honnør 105,-","Enkeltbillett ungdom 105,-","Enkeltbillett barn 65,-","Årskort 3750,-"],
+    offer:{title:"Publiserte billettpriser",scope:"Svømmeanlegg · oppgitte priser i Kippermoens offentlige meny",
+      prices:["Voksen 135 kr","Honnør og ungdom 105 kr","Barn 65 kr","Årskort 3 750 kr"],
+      terms:["Aldersgrenser, varighet og øvrige billettvilkår er ikke oppgitt i menyen. Sjekk med resepsjonen."]}},
   // Bømlo's own named 2026 tariff matches the 2026 column of the
   // council-approved 2027 "Symjehall" table exactly for all day tickets.
   // The old site calls cards 13 clips while the new council table says

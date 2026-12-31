@@ -1111,7 +1111,11 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
             return typeof cached === "string" ? cached : directFinnishHoursPage(address);
           };
           const [html, extraHtml] = finnish.readPages
-            ? await finnish.readPages({ fetchImpl, canStartSource, source, priorPage })
+            ? await finnish.readPages({ fetchImpl, canStartSource, source, priorPage,
+              ...(Array.isArray(finnish.sharedOrdinaryUrls)&&{readSharedPage: address=>{
+                if(!finnish.sharedOrdinaryUrls.includes(address))throw Error("Unreviewed shared Finnish timetable page");
+                return read(address);
+              }}) })
             : [finnish.fetch ? await finnish.fetch({ fetchImpl }) : await read(url),
               finnish.extra ? await finnish.extra({ fetchImpl }) :
                 finnish.extraUrl ? await read(finnish.extraUrl) : undefined];

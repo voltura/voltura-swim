@@ -188,3 +188,89 @@ export function furuvikPublicPool(){
     },
   };
 }
+
+// The operator's own public page names the linked individual public product.
+// It recommends advance booking but does not state that walk-ins are excluded;
+// retain the catalogue's unknown reservation requirement. A current free ticket
+// confirms just that named dated facility visit, not continuous open entry.
+export const uunisaariSpec={id:"fi-uunisaaren-sauna-helsinki",name:"Uunisaaren sauna",operator:"Ravintola Uunisaari",code:"091",
+  environment:"indoor",address:"Pohjoinen Uunisaari 2, 00140 Helsinki",point:[60.153484,24.953278],
+  url:"https://www.uunisaari.fi/sauna/",booking:origin+"/lippu/avanto-sauna-uunisaari/",slug:"avanto-sauna-uunisaari",place:143,
+  bookingName:"Avanto Sauna Uunisaari",bookingAddress:"Pohjoinen Uunisaari 2, 00140 Helsinki",capacity:24,
+  through:"2027-01-31",mainProof:"7e693d960e46751abd8b1b1a01e842648879fb311f821a62675bbfc77b04f978",
+  proof:"54800b33f787ac9b294a117eb6a9c8b4aa35ab2b57c5c280e0b223cc926e4bd1",
+  noAge:true,products:[{id:155,name:"Sauna- ja uintilippu, 1h 45min",title:"Sauna- ja uintilippu, 1h 45min",duration:120,price:[18,23],label:"Julkinen sauna- ja uintilippu (1 h 45 min)"}]};
+const uunisaariBaseLabel="Julkaistut yleisösaunavuorojen ajat",uunisaariUnknown="Yleisösaunavuoron aika vahvistamatta",
+  uunisaariNote="Vahvistettu vapaa julkinen lippu; tarkista varauspalvelu",
+  uunisaariEntryLabel="Viimeistä sisäänpääsyä ei ole vahvistettu";
+const uunisaariBaseNote=["Yleiset saunavuorot varauspalvelun julkaiseman ohjelman mukaan; tarkista vapaat vuorot. Tilaussauna voi vaikuttaa ohjelmaan. Saapuminen talvella kävelysiltaa pitkin.",
+  "Yksittäisten vuorojen kellonajat voivat poiketa ohjelmasta. Ennakkovarauksen pakollisuutta, luonnonveden saatavuutta tai turvallisuutta ei ole vahvistettu."];
+const uunisaariTicketNotes=["Tarkistushetkellä julkisen 1 h 45 minuutin sauna- ja uintilipun varausaika on 2 tuntia. Saunavuoro päättyy varttia ennen varausajan päättymistä.",
+  "Vapaan lipun tilanne voi muuttua. Muiden lippulajien ja vuorojen saatavuutta, käyntiä ilman varausta tai luonnonveden turvallisuutta ei ole vahvistettu."];
+const uunisaariSpecial=["2026-12-31","2027-01-01","2027-01-06"];
+function uunisaariBase(source){
+  const booking={url:uunisaariSpec.booking,checkedAt:source.checkedAt};
+  return {hours:[
+    {...hoursEntry(uunisaariBaseLabel,"swim",[null,null,[{start:900,end:1260}],[{start:900,end:1260}],[{start:900,end:1260}],[{start:660,end:1260}],[{start:720,end:1200}]],from,uunisaariSpec.through,booking),facilityOnly:true,notes:uunisaariBaseNote},
+    {...hoursEntry(uunisaariEntryLabel,"entry",Array(7).fill(null),from,uunisaariSpec.through,source),notes:[]}
+  ],exceptions:uunisaariSpecial.map(from=>({from,to:from,kind:"swim",label:uunisaariBaseLabel,unconfirmed:true}))};
+}
+const uunisaariScoped=days=>[...new Set([...uunisaariSpecial,...days])].sort().map(from=>({from,to:from,kind:"swim",label:uunisaariBaseLabel,unconfirmed:true}));
+function uunisaariMainProof(html,expected){
+  const doc=saunaDocument(html),$=load(html);
+  if(doc.digest!==expected||!$('a[href="'+uunisaariSpec.booking+'"],a[href="'+uunisaariSpec.booking.slice(0,-1)+'"]').toArray()
+    .some(a=>$(a).text().trim()==="Varaa yleinen vuoro"&&!$(a).closest("[hidden],[inert],[aria-hidden=true i]").length))
+    throw Error("Uunisaari public sauna source changed");
+}
+export function uunisaariPublicPool(proofs){
+  const spec={...uunisaariSpec,...(proofs&&{mainProof:proofs.main,proof:proofs.booking})};
+  const isSlot=g=>g.label===uunisaariUnknown||g.label===spec.products[0].label;
+  return {id:spec.id,url:spec.url,extraUrl:spec.booking,through:spec.through,reviewedFrom:from,
+    matches(f,s){return f.id===spec.id&&f.name===spec.name&&f.operator===spec.operator&&f.municipalityCode===spec.code&&f.sections.length===1&&f.sections[0]===s&&
+      s.id===spec.id&&s.name===spec.name&&s.website===spec.url&&s.address===spec.address&&s.environment===spec.environment&&s.sources?.facts?.url===spec.url&&
+      s.location?.length===2&&s.location.every((n,i)=>Number.isFinite(n)&&Math.abs(n-spec.point[i])<0.0001)&&s.reservationOnly==null&&
+      !s.nonPublicAccess&&!s.memberSwimming&&!s.closure&&!f.upcoming;},
+    async readPages({fetchImpl=globalThis.fetch,canStartSource,source,priorPage}){
+      if(!canStartSource())throw Error("Uunisaari public source deferred");
+      let html=await priorPage?.(spec.url);
+      if(!html){
+        const page=await fetchSourceResponse(spec.url,{signal:AbortSignal.timeout(8000),headers:{Accept:"text/html"}},fetchImpl);
+        if(page.status!==200||page.url!==spec.url||page.headers.has("refresh")||!/^text\/html\b/iu.test(page.headers.get("content-type")??"")){
+          await page.body?.cancel();throw Error("Unexpected Uunisaari source");
+        }
+        html=await boundedHtml(page,750000);
+      }
+      uunisaariMainProof(html,spec.mainProof);
+      return [html,await bookingCalendar(spec,fetchImpl,canStartSource,source)];
+    },
+    parse(html,source,key,extra){
+      uunisaariMainProof(html,spec.mainProof);
+      if(key!==spec.id||source.url!==spec.url||!validProof(spec,extra?.proof))throw Error("Wrong Uunisaari public ticket");
+      const base=uunisaariBase(source),slots=parseSaunatPublicSlots(spec,extra.batches,source,base).map(row=>{
+        if(row.bookingSlots){
+          const {bookingSlots: _bookingSlots,...group}=row;
+          // Duration includes the full bookable block; label the actual 1h45
+          // sauna separately and do not claim mandatory reservation or walk-in.
+          return {...group,week:group.week.map(day=>day.map(({start,end})=>({start,end,restricted:true,note:uunisaariNote}))),notes:uunisaariTicketNotes};
+        }
+        return {...row,label:uunisaariUnknown,notes:[...uunisaariTicketNotes,"Tälle päivälle ei löytynyt vahvistettua vapaata lippua. Tämä ei ole sulkemisilmoitus."]};
+      });
+      return {...base,hours:[...base.hours,...slots],exceptions:uunisaariScoped(saunatDates(spec,source)),hoursSupplement:{url:spec.booking,checkedAt:source.checkedAt}};
+    },
+    ownsPrevious(s,_result,now){
+      const src=s.sources?.hours,supp=s.sources?.hoursSupplement;
+      if(src?.url!==spec.url||s.closure||s.holidays?.length||s.sources?.specialHours||s.reservationOnly!=null)return false;
+      if(src.checkedAt===""&&!supp)return s.hours.length===0&&s.exceptions.length===0;
+      if(!checked(src,now)||supp?.url!==spec.booking||supp.checkedAt!==src.checkedAt||!checked(supp,now))return false;
+      const base=uunisaariBase(src),slots=s.hours.filter(isSlot);
+      if(saunaTimetableKey({hours:s.hours.filter(h=>!isSlot(h)),exceptions:base.exceptions})!==saunaTimetableKey(base)||
+        JSON.stringify(slots.map(g=>g.validFrom))!==JSON.stringify(saunatDates(spec,src))||
+        JSON.stringify(s.exceptions)!==JSON.stringify(uunisaariScoped(saunatDates(spec,src))))return false;
+      return slots.every(h=>h.source?.url===spec.booking&&h.source.checkedAt===src.checkedAt&&h.facilityOnly===true&&h.validFrom===h.validTo&&!h.bookingSlots&&
+        (h.label===uunisaariUnknown&&h.week.every(d=>d===null)&&JSON.stringify(h.notes)===JSON.stringify([...uunisaariTicketNotes,"Tälle päivälle ei löytynyt vahvistettua vapaata lippua. Tämä ei ole sulkemisilmoitus."])||
+          h.label===spec.products[0].label&&JSON.stringify(h.notes)===JSON.stringify(uunisaariTicketNotes)&&
+          h.week.every((d,i)=>Array.isArray(d)&&(i===weekdayOf(h.validFrom)?d.length>0&&d.every((v,j)=>v.end-v.start===120&&v.restricted===true&&v.note===uunisaariNote&&Object.keys(v).length===4&&
+            (!j||d[j-1].end<=v.start)):d.length===0))));
+    },
+  };
+}

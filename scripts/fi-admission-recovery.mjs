@@ -9,6 +9,26 @@ const recoveryAgeMs = 18 * 60 * 60 * 1000;
 export const FI_ADMISSION_RECOVERY_LIMIT = 8;
 export const FI_ADMISSION_RECOVERY_MS = 45_000;
 const specialReaders = new Set(["fi-uunisauna-karkkila","fi-virkistysuimala-puikkari"]);
+// Exactly the five named, already reviewed seasonal outdoor tariffs in
+// the approved 2027 Espoo/Helsinki/Turku annual fee schedules. They may
+// share a GET already selected for an active venue, but never start one.
+// Their published prices apply only during the season / opening hours;
+// this does not change closures or supply a reopening date.
+const closedOutdoorTariffs = new Map([
+  ["fi-leppavaaran-maauimala",["https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit","Maauimalan hinnasto koskee kesäkauden aukioloaikoja; 2027 kauden avautumispäivää ei johdeta hinnastosta."]],
+  ["fi-kumpulan-maauimala",["https://liikunta.hel.fi/fi/pages/hinnasto","Maauimalassa lippu on käytettävissä kesäkauden aukioloaikoina."]],
+  ["fi-uimastadion-maauimala",["https://liikunta.hel.fi/fi/pages/hinnasto","Maauimalassa lippu on käytettävissä kesäkauden aukioloaikoina."]],
+  ["fi-kupittaan-uimala",["https://www.turku.fi/liikunta/liikuntapalveluiden-hinnasto","Hinnasto koskee maauimalaa sen aukioloaikoina."]],
+  ["fi-samppalinnan-maauimala",["https://www.turku.fi/liikunta/liikuntapalveluiden-hinnasto","Hinnasto koskee maauimalaa sen aukioloaikoina."]],
+]);
+function eligibleClosedOutdoorTariff(page,section){
+  const pair=closedOutdoorTariffs.get(page.sectionId);
+  const {item}=page;
+  const offers=item.offer?[item.offer]:item.updated??item.offers??[];
+  return pair&&pair[0]===page.url&&item.from==="2027-01-01"&&section.environment==="outdoor"&&
+    !item.read&&!page.readDocument&&offers.some(row=>row.prices?.length&&row.terms?.includes(pair[1]));
+}
+
 
 export const finnishAdmissionAttemptKey = (adapter, page) => JSON.stringify([adapter, page.sectionId, page.url]);
 
@@ -33,6 +53,7 @@ export function finnishAdmissionRecoveryGroups(candidate, checkedAt, limit = FI_
   const custom = new Map();
   const activations = new Map();
   const publications = new Map();
+  const closedOutdoorActivations = new Map();
   for (const [index, facility] of candidate.facilities.entries()) {
     if (specialReaders.has(facility.id)) continue;
     const pages = [
@@ -42,7 +63,7 @@ export function finnishAdmissionRecoveryGroups(candidate, checkedAt, limit = FI_
     for (const entry of pages) {
       const {adapter,page} = entry;
       const section=facility.sections.find(s=>s.id===page.sectionId);
-      if (!section || section.closure || section.nonPublicAccess || facility.upcoming) continue;
+      if (!section || section.nonPublicAccess || facility.upcoming) continue;
       const directPage=finnishPlainAdmissionSource(page.url) ||
         adapter==="finnishTicket"&&finnishDirectMunicipalAdmissionSource(page.url);
       const customRead=page.item.read!==undefined;
@@ -57,6 +78,13 @@ export function finnishAdmissionRecoveryGroups(candidate, checkedAt, limit = FI_
         !page.item.publishedLink && !page.item.decisions && !!page.item.sha256 &&
         ["application/pdf","image/jpeg","image/png"].includes(page.item.type) &&
         finnishPlainAdmissionSource(page.item.listing) && finnishPlainAdmissionSource(page.url);
+      if (section.closure) {
+        if(activationAt!==undefined&&directPage&&eligibleClosedOutdoorTariff(page,section)){
+          if(!closedOutdoorActivations.has(page.url))closedOutdoorActivations.set(page.url,[]);
+          closedOutdoorActivations.get(page.url).push({...entry,index,at:activationAt});
+        }
+        continue;
+      }
       if (activationAt!==undefined && !customRead && directPage && (!page.readDocument || bundle)) {
         if(!activations.has(page.url))activations.set(page.url,[]);
         activations.get(page.url).push({...entry,index,at:activationAt,bundle});
@@ -148,6 +176,16 @@ export function finnishAdmissionRecoveryGroups(candidate, checkedAt, limit = FI_
       const due=entries.filter(entry=>Date.parse(checkedAt)-entry.at>=recoveryAgeMs);
       if(due.length){selected.push({url,entries:due,...(finnishDirectMunicipalAdmissionSource(url)?{directMunicipal:true}:{})});used++;}
     }
+  }
+  // Closed-season admission facts piggyback only after the active
+  // groups have been selected. They cannot influence ranking, consume
+  // a source unit or cause a standalone request. Both readers use the
+  // same exact shared HTML, while every venue retains its own proof.
+  for(const group of selected){
+    if(!group.effective||group.bundle||group.custom)continue;
+    const entries=closedOutdoorActivations.get(group.url)??[];
+    group.entries.push(...entries.filter(entry=>!group.entries.some(old=>
+      old.index===entry.index&&old.page.sectionId===entry.page.sectionId&&old.adapter===entry.adapter)));
   }
   // Even with custom or effective-date priority, a shortened pass should
   // start its ordinary rotation on alternating half-hours.

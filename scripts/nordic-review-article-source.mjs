@@ -25,6 +25,7 @@ import { nesoddenEventUrl, nesoddenEventDocument } from "./norwegian-nesodden-ev
 import { isReviewedDanishFederationPopup } from "./danish-federation-pool-reviews.mjs";
 import { hasReviewedPanels, includeReviewedPanels } from "./nordic-reviewed-panels.mjs";
 import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
+import { selfossRestArticle, selfossRestFingerprint } from "./iceland-selfoss-rest-source.mjs";
 
 const smia = "https://www.indrefosen.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/";
 const farsoe = "https://farsoehallerne.dk/dronning-ingrid-hallerne/svoemmehallen";
@@ -182,6 +183,19 @@ function kjolnesTourismFingerprint(html,url){
 }
 
 export function reviewedArticleFingerprint(html, url) {
+  if (url === selfossRestArticle) return selfossRestFingerprint(html, url);
+  // Kulturbadet publishes its named kiosk article without a title tag.
+  // Require the exact canonical identity, heading and swimming-ticket
+  // context before permitting the titleless article fingerprint.
+  if(url==="https://www.kulturbadet.no/kiosk"){
+    const page=nordicPageFingerprint(html,url,{allowEmptyTitle:true});
+    if(page.canonical!==url||page.headings.length!==1||page.headings[0]!=="Kiosk"||
+      !page.text.includes("Kulturbadet kiosk ligger i 2. etasje")||
+      !page.text.includes("badetøy og badebilletter!")||
+      !page.text.includes("Kiosken følger åpningstidene til basseng og kino."))
+      throw Error("Kulturbadet kiosk article identity changed");
+    return page;
+  }
   if(url===kjolnesTourismUrl)return kjolnesTourismFingerprint(html,url);
   if(url===hellandPriceUrl)return hellandPriceFingerprint(html,url);
   requireHustadvikaArticle(url,html);

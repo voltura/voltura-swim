@@ -52,11 +52,12 @@ export function verifyKeilisShop(data){
 export function mustikkamaaCurrentPool(proofs={}){
   const spec={...mustikkamaa,proof:proofs.main??mustikkamaa.proof,supplement:{...mustikkamaa.supplement,proof:proofs.winter??mustikkamaa.supplement.proof}};
   const base=saunaHours(spec);
-  return {...base,reviewedFrom:"2026-12-31",
+  return {...base,reviewedFrom:"2026-12-31",sharedOrdinaryUrls:[spec.url,spec.supplement.url],
     matches(f,s){return base.matches(f,s)&&f.operator===mustikkamaa.operator&&s.address===mustikkamaa.address&&
       s.sources?.facts?.url===mustikkamaa.facts&&s.location?.length===2&&s.location.every((n,i)=>Number.isFinite(n)&&Math.abs(n-mustikkamaa.point[i])<0.000001);},
-    async readPages({fetchImpl=fetch,canStartSource,priorPage}){
-      const read=async u=>{const cache=await priorPage?.(u);if(typeof cache==="string")return cache;if(!canStartSource())throw Error("Mustikkamaa check deferred");return fetchNordicSource(u,{fetchImpl});};
+    async readPages({fetchImpl=fetch,canStartSource,priorPage,readSharedPage}){
+      const read=async u=>{const cache=await priorPage?.(u);if(typeof cache==="string")return cache;if(!canStartSource())throw Error("Mustikkamaa check deferred");
+        return readSharedPage&&[spec.url,spec.supplement.url].includes(u)?readSharedPage(u):fetchNordicSource(u,{fetchImpl});};
       const h=await read(spec.url),winter=await read(spec.supplement.url),venue=await read(spec.website),announcement=await read(blog);
       return [h,{winter,venue,announcement}];
     },

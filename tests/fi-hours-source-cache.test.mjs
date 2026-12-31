@@ -35,3 +35,28 @@ test("Finnish shared hour download succeeds once per run, retries after errors, 
   await fresh("group");
   assert.equal(calls.get("group"),2);
 });
+
+test("Only explicit custom ordinary primary/supplement URLs join shared routes; inventory stays separate",()=>{
+  const a="https://laguuniin.fi/yhteystiedot-aukioloajat/",b="https://laguuniin.fi/talviuinti-avanto/",inventory="https://laguuniin.fi/api/booking";
+  const routes=[{url:a,finnish:{extraUrl:b}},
+    {url:a,finnish:{readPages(){},extraUrl:b,sharedOrdinaryUrls:[a,b,inventory]}},
+    {url:inventory,finnish:{readPages(){},sharedOrdinaryUrls:[]}}];
+  assert.deepEqual(sharedFinnishHoursUrls(routes,r=>r),new Set([a,b]));
+});
+
+test("Six-location shared policy retries once after a failed ordinary sequence, then caps a persistent failure",async()=>{
+  const policy="https://www.loylykontti.fi/fi/saunas/espoo";
+  let calls=0;
+  const transient=finnishHoursPageReader(new Set([policy]),async()=>{if(++calls===1)throw Error("transient");return "current";});
+  await assert.rejects(transient(policy),/transient/);
+  assert.equal(await transient(policy),"current");
+  assert.equal(await transient(policy),"current");
+  assert.equal(calls,2);
+  let failed=0;
+  const permanent=finnishHoursPageReader(new Set([policy]),async()=>{failed++;throw Error("unavailable");});
+  for(let i=0;i<6;i++)await assert.rejects(permanent(policy),/unavailable/);
+  assert.equal(failed,2);
+  const next=finnishHoursPageReader(new Set([policy]),async()=>{failed++;return "new run";});
+  assert.equal(await next(policy),"new run");
+  assert.equal(failed,3);
+});

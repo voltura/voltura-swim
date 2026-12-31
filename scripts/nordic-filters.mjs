@@ -151,7 +151,7 @@ export async function refreshNordicFilters({ independentOnly = false, candidate,
         ? address => articleReader(address, { fetchImpl, retries: 0 })
         : requiredPage);
       let html = page?.readDocument
-        ? await sharedDownload(factsUrl, url => page.readDocument(url, fetchImpl))
+        ? await sharedDownload(factsUrl, url => page.readDocument(url, fetchImpl, page.shareParent ? sharedDownload : undefined))
         : await readPage(factsUrl);
       // A booking widget or second, linked venue page can supply the missing
       // evidence. Keep that result separate from the shared original HTML.

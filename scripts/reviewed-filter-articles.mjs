@@ -22,7 +22,8 @@ function matches(review, facility, section) {
 }
 
 function datesCover(review, today) {
-  return review.checkedAt.slice(0, 10) <= today && (!review.validTo || today <= review.validTo);
+  return review.checkedAt.slice(0, 10) <= today && (!review.validFrom || review.validFrom <= today) &&
+    (!review.validTo || today <= review.validTo);
 }
 
 function owned(value, review) {

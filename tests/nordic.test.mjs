@@ -1717,6 +1717,7 @@ test("Finnish wiring registry covers the validated venues", async () => {
     "fi-uimastadion-maauimala",
     "fi-ukkohallan-saunamaailma-hyrynsalmi",
     "fi-urheilupuiston-uimahalli",
+    "fi-uunisaaren-sauna-helsinki",
     "fi-valasrannan-talviuintipaikka",
     "fi-valkealatalon-uimahalli",
     "fi-varkauden-avantouintipaikka",

@@ -83,7 +83,7 @@ export function parseKippermoenCurrent(html,source,key,parent) {
 }
 export function kippermoenCurrentRoute(facility,now) {
   if(facility.id!==id||local.format(now)<from)return;
-  return {id,url:key=>key===id?fragment:undefined,extraUrl:owner,through,filtersWhenUnmatched:true,
+  return {id,url:key=>key===id?fragment:undefined,extraUrl:owner,sharedSupplement:true,through,filtersWhenUnmatched:true,
     matches(f,s) {
       const prior=s.sources?.hours;
       if(f.id!==id||f.name!=="Kippermoen folkebad"||f.operator!=="Vefsn kommune"||f.municipalityCode!=="1824"||
