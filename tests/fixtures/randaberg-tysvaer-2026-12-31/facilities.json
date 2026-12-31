@@ -1,0 +1,768 @@
+[
+  {
+    "id": "no-randaberghallen",
+    "name": "Randaberghallen",
+    "municipality": "Randaberg",
+    "municipalityCode": "1127",
+    "operator": "Randaberghallen",
+    "directory": "https://svom.no/svommehaller",
+    "sections": [
+      {
+        "id": "no-randaberghallen",
+        "name": "Randaberghallen",
+        "website": "https://randaberghallen.no/",
+        "environment": "indoor",
+        "address": "Torvmyrveien 13, 4096 Randaberg",
+        "location": [
+          59.0019147,
+          5.6307721
+        ],
+        "hours": [
+          {
+            "kind": "swim",
+            "label": "Publikumsbad – publisert juleprogram",
+            "facilityOnly": true,
+            "validFrom": "2026-12-21",
+            "validTo": "2027-01-03",
+            "week": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "notes": [],
+            "source": {
+              "url": "https://randaberghallen.no/publikumsbading/",
+              "checkedAt": "2026-12-21T07:45:49.076Z"
+            }
+          },
+          {
+            "kind": "entry",
+            "label": "Siste innslipp ikke bekreftet",
+            "validFrom": "2026-12-21",
+            "validTo": "2027-01-03",
+            "week": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "notes": [],
+            "source": {
+              "url": "https://randaberghallen.no/publikumsbading/",
+              "checkedAt": "2026-12-21T07:45:49.076Z"
+            }
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "kind": "swim",
+            "label": "Publikumsbad – publisert juleprogram",
+            "from": "2026-12-21",
+            "to": "2026-12-21",
+            "intervals": [
+              {
+                "start": 660,
+                "end": 930,
+                "note": "Familiebading"
+              },
+              {
+                "start": 1140,
+                "end": 1200,
+                "note": "Familiebading/mosjonssvømming"
+              },
+              {
+                "start": 1200,
+                "end": 1245,
+                "note": "Mosjonssvømming fra 18 år. Opp av vannet 15 minutter før dagens stengetid.",
+                "restricted": true
+              }
+            ]
+          },
+          {
+            "kind": "entry",
+            "label": "Siste innslipp ikke bekreftet",
+            "from": "2026-12-21",
+            "to": "2026-12-21",
+            "unconfirmed": true
+          },
+          {
+            "kind": "swim",
+            "label": "Publikumsbad – publisert juleprogram",
+            "from": "2026-12-22",
+            "to": "2026-12-22",
+            "intervals": [
+              {
+                "start": 660,
+                "end": 1125,
+                "note": "Familiebading/mosjonssvømming. Opp av vannet 15 minutter før dagens stengetid."
+              }
+            ]
+          },
+          {
+            "kind": "entry",
+            "label": "Siste innslipp ikke bekreftet",
+            "from": "2026-12-22",
+            "to": "2026-12-22",
+            "unconfirmed": true
+          },
+          {
+            "kind": "swim",
+            "label": "Publikumsbad – publisert juleprogram",
+            "from": "2026-12-23",
+            "to": "2026-12-23",
+            "intervals": [
+              {
+                "start": 380,
+                "end": 480,
+                "note": "Mosjonssvømming fra 18 år",
+                "restricted": true
+              },
+              {
+                "start": 480,
+                "end": 570,
+                "note": "Familiebading/mosjonssvømming"
+              },
+              {
+                "start": 570,
+                "end": 630,
+                "note": "Pensjonistsvømming i 25 m basseng, babybading uten instruktør i barnebassenget.",
+                "restricted": true
+              },
+              {
+                "start": 660,
+                "end": 840,
+                "note": "Familiebading/mosjonssvømming"
+              },
+              {
+                "start": 1020,
+                "end": 1170,
+                "note": "Familiebading"
+              },
+              {
+                "start": 1170,
+                "end": 1245,
+                "note": "Mosjonssvømming fra 18 år. Opp av vannet 15 minutter før dagens stengetid.",
+                "restricted": true
+              }
+            ]
+          },
+          {
+            "kind": "entry",
+            "label": "Siste innslipp ikke bekreftet",
+            "from": "2026-12-23",
+            "to": "2026-12-23",
+            "unconfirmed": true
+          },
+          {
+            "kind": "swim",
+            "label": "Publikumsbad – publisert juleprogram",
+            "from": "2026-12-24",
+            "to": "2026-12-26",
+            "intervals": []
+          },
+          {
+            "kind": "entry",
+            "label": "Siste innslipp ikke bekreftet",
+            "from": "2026-12-24",
+            "to": "2026-12-26",
+            "intervals": []
+          },
+          {
+            "kind": "swim",
+            "label": "Publikumsbad – publisert juleprogram",
+            "from": "2026-12-27",
+            "to": "2026-12-27",
+            "intervals": [
+              {
+                "start": 600,
+                "end": 900,
+                "note": "Familiebading"
+              },
+              {
+                "start": 900,
+                "end": 945,
+                "note": "Familiebading/mosjonssvømming. Opp av vannet 15 minutter før dagens stengetid."
+              }
+            ]
+          },
+          {
+            "kind": "entry",
+            "label": "Siste innslipp ikke bekreftet",
+            "from": "2026-12-27",
+            "to": "2026-12-27",
+            "unconfirmed": true
+          },
+          {
+            "kind": "swim",
+            "label": "Publikumsbad – publisert juleprogram",
+            "from": "2026-12-28",
+            "to": "2026-12-28",
+            "intervals": [
+              {
+                "start": 660,
+                "end": 930,
+                "note": "Familiebading"
+              },
+              {
+                "start": 1140,
+                "end": 1200,
+                "note": "Familiebading/mosjonssvømming"
+              },
+              {
+                "start": 1200,
+                "end": 1245,
+                "note": "Mosjonssvømming fra 18 år. Opp av vannet 15 minutter før dagens stengetid.",
+                "restricted": true
+              }
+            ]
+          },
+          {
+            "kind": "entry",
+            "label": "Siste innslipp ikke bekreftet",
+            "from": "2026-12-28",
+            "to": "2026-12-28",
+            "unconfirmed": true
+          },
+          {
+            "kind": "swim",
+            "label": "Publikumsbad – publisert juleprogram",
+            "from": "2026-12-29",
+            "to": "2026-12-29",
+            "intervals": [
+              {
+                "start": 660,
+                "end": 1125,
+                "note": "Familiebading/mosjonssvømming. Opp av vannet 15 minutter før dagens stengetid."
+              }
+            ]
+          },
+          {
+            "kind": "entry",
+            "label": "Siste innslipp ikke bekreftet",
+            "from": "2026-12-29",
+            "to": "2026-12-29",
+            "unconfirmed": true
+          },
+          {
+            "kind": "swim",
+            "label": "Publikumsbad – publisert juleprogram",
+            "from": "2026-12-30",
+            "to": "2026-12-30",
+            "intervals": [
+              {
+                "start": 380,
+                "end": 480,
+                "note": "Mosjonssvømming fra 18 år",
+                "restricted": true
+              },
+              {
+                "start": 480,
+                "end": 570,
+                "note": "Familiebading/mosjonssvømming"
+              },
+              {
+                "start": 570,
+                "end": 630,
+                "note": "Pensjonistsvømming i 25 m basseng, babybading uten instruktør i barnebassenget.",
+                "restricted": true
+              },
+              {
+                "start": 660,
+                "end": 840,
+                "note": "Familiebading/mosjonssvømming"
+              },
+              {
+                "start": 1020,
+                "end": 1170,
+                "note": "Familiebading"
+              },
+              {
+                "start": 1170,
+                "end": 1245,
+                "note": "Mosjonssvømming fra 18 år. Opp av vannet 15 minutter før dagens stengetid.",
+                "restricted": true
+              }
+            ]
+          },
+          {
+            "kind": "entry",
+            "label": "Siste innslipp ikke bekreftet",
+            "from": "2026-12-30",
+            "to": "2026-12-30",
+            "unconfirmed": true
+          },
+          {
+            "kind": "swim",
+            "label": "Publikumsbad – publisert juleprogram",
+            "from": "2026-12-31",
+            "to": "2027-01-01",
+            "intervals": []
+          },
+          {
+            "kind": "entry",
+            "label": "Siste innslipp ikke bekreftet",
+            "from": "2026-12-31",
+            "to": "2027-01-01",
+            "intervals": []
+          },
+          {
+            "kind": "swim",
+            "label": "Publikumsbad – publisert juleprogram",
+            "from": "2027-01-02",
+            "to": "2027-01-02",
+            "intervals": [
+              {
+                "start": 600,
+                "end": 900,
+                "note": "Familiebading. To baner reservert RIL svømming kl. 10–11."
+              },
+              {
+                "start": 900,
+                "end": 945,
+                "note": "Familiebading/mosjonssvømming. Opp av vannet 15 minutter før dagens stengetid."
+              }
+            ]
+          },
+          {
+            "kind": "entry",
+            "label": "Siste innslipp ikke bekreftet",
+            "from": "2027-01-02",
+            "to": "2027-01-02",
+            "unconfirmed": true
+          },
+          {
+            "kind": "swim",
+            "label": "Publikumsbad – publisert juleprogram",
+            "from": "2027-01-03",
+            "to": "2027-01-03",
+            "intervals": [
+              {
+                "start": 600,
+                "end": 900,
+                "note": "Familiebading"
+              },
+              {
+                "start": 900,
+                "end": 945,
+                "note": "Familiebading/mosjonssvømming. Opp av vannet 15 minutter før dagens stengetid."
+              }
+            ]
+          },
+          {
+            "kind": "entry",
+            "label": "Siste innslipp ikke bekreftet",
+            "from": "2027-01-03",
+            "to": "2027-01-03",
+            "unconfirmed": true
+          }
+        ],
+        "notices": [],
+        "pools": [
+          {
+            "name": "Hovedbasseng",
+            "kind": "lap",
+            "length": 25,
+            "temperatureApproximate": 28,
+            "temperatureSource": {
+              "url": "https://randaberghallen.no/publikumsbading/",
+              "checkedAt": "2026-12-11T12:16:38.131Z"
+            }
+          },
+          {
+            "name": "Barnebasseng",
+            "kind": "leisure",
+            "temperatureApproximate": 34,
+            "temperatureSource": {
+              "url": "https://randaberghallen.no/publikumsbading/",
+              "checkedAt": "2026-12-11T12:16:38.131Z"
+            }
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://randaberghallen.no/publikumsbading/",
+              "checkedAt": "2026-12-11T12:16:38.131Z"
+            }
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": true,
+            "source": {
+              "url": "https://randaberghallen.no/publikumsbading/",
+              "checkedAt": "2026-12-31T02:15:13.706Z"
+            }
+          },
+          "divingTower": {
+            "available": true,
+            "source": {
+              "url": "https://randaberghallen.no/publikumsbading/",
+              "checkedAt": "2026-12-11T12:16:38.131Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://randaberghallen.no/publikumsbading/",
+            "checkedAt": "2026-12-21T07:45:49.076Z"
+          },
+          "facts": {
+            "url": "https://randaberghallen.no/publikumsbading/",
+            "checkedAt": "2026-12-11T12:16:38.131Z"
+          },
+          "directory": {
+            "url": "https://svom.no/svommehall/randaberghallen",
+            "checkedAt": "2026-12-07T16:28:21.617Z"
+          },
+          "visit": {
+            "url": "https://randaberghallen.no/publikumsbading/",
+            "checkedAt": "2026-12-11T12:16:38.131Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Innendørs hovedbasseng 25 m, 1,2–3,8 m dypt og ca. 28 °C. Barnebasseng 30–50 cm dypt, ca. 34 °C. Badstue og stup; 5 m-tårnet er stengt under kombinert familie- og mosjonsbading.",
+            "Ved kombinert familie- og mosjonsbading settes vanligvis ca. to til tre baner eller soner av til mosjon etter behov. Ingen garanti om ledige baner. Mosjonsbading for voksne er fra 18 år. I pensjonist-/babyøkten er 25 m-bassenget for pensjonister og barnebassenget for baby/småbarn med voksen; ingen babyinstruktør.",
+            "Badehette er påbudt, og barn under 3 år må bruke badebleie. Fra fylte 10 år kan svømmedyktige barn bade alene; andre barn må ha med en badende voksen over 18 år. Kontakt personalet om tilrettelegging med garderoben.",
+            "Publiserte enkeltbilletter: voksen fra 18 år 70 kr, barn/student/honnør/ikke-badende 50 kr. Barn 0–9 år folkeregistrert i Randaberg bader gratis med barnas badekort og betalende, badende voksen. Billetten varer 90 minutter inkludert garderobetid; armbåndsavgift for nye periodebilletter er ikke en avgift på enkeltbilletten.",
+            "Resepsjonen stenger vanligvis ca. 45 minutter før stengetid. Onsdag er den også stengt 06.30–08.00 og 09.45–11.00. Dette gir ikke et eksakt siste innslipp. Alle må opp av vannet 15 minutter før hallen stenger. Se arrangørens juleprogram."
+          ],
+          "links": [
+            {
+              "title": "Se åpningstider og adgang",
+              "url": "https://randaberghallen.no/"
+            },
+            {
+              "title": "Publikumsbading og bassengtider",
+              "url": "https://randaberghallen.no/publikumsbading/"
+            },
+            {
+              "title": "Randaberghallen: barnas badekort",
+              "url": "https://randaberghallen.no/barnas-badekort/"
+            },
+            {
+              "title": "Randaberghallen: bassengfoto (Foto: Randaberghallen)",
+              "url": "https://landsbyenrandaberg.no/wp-content/uploads/2024/07/Randaberghallen.jpg"
+            },
+            {
+              "title": "Randaberghallen: bildekilde, Landsbyforeningen",
+              "url": "https://landsbyenrandaberg.no/idrett-og-aktivitet/"
+            }
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://randaberghallen.no/wp-content/uploads/2016/04/25mbasseng_web.jpg",
+            "source": "https://randaberghallen.no/publikumsbading/",
+            "publisher": "Randaberghallen",
+            "caption": "25-metersbassängen i Randaberghallen",
+            "cover": true
+          },
+          {
+            "url": "https://randaberghallen.no/wp-content/uploads/2016/04/barnebasseng_web.jpg",
+            "source": "https://randaberghallen.no/publikumsbading/",
+            "publisher": "Randaberghallen",
+            "caption": "Barnbassängen i Randaberghallen",
+            "cover": false
+          }
+        ],
+        "admission": [
+          {
+            "url": "https://randaberghallen.no/publikumsbading/",
+            "checkedAt": "2026-12-31T02:15:13.706Z",
+            "title": "Priser og billetter",
+            "scope": "Enkeltbillett · 90 minutter inkludert garderobe",
+            "prices": [
+              "Voksen fra 18 år 70 kr · barn, student, honnør og ikke-badende 50 kr",
+              "Barn 0–9 år med Barnas badekort gratis"
+            ],
+            "terms": [
+              "Avklar med betjeningen om du kan bli lenger på rolige dager."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "no-tysvaertunet-badeanlegg",
+    "name": "Tysværtunet Badeanlegg",
+    "municipality": "Tysvær",
+    "municipalityCode": "1146",
+    "operator": "Tysværtunet Badeanlegg",
+    "directory": "https://svom.no/svommehaller",
+    "sections": [
+      {
+        "id": "no-tysvaertunet-badeanlegg",
+        "name": "Tysværtunet Badeanlegg",
+        "website": "https://www.tysvertunet.kulturhus.no/bad",
+        "environment": "indoor",
+        "address": "Aksdalsvegen 157, 5570 Aksdal",
+        "location": [
+          59.423582,
+          5.4455738
+        ],
+        "reservationOnly": true,
+        "hours": [
+          {
+            "kind": "swim",
+            "label": "Bading – publisert juleprogram, forhåndsbestilling påkrevd",
+            "facilityOnly": true,
+            "validFrom": "2026-12-23",
+            "validTo": "2027-01-02",
+            "week": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "notes": [],
+            "source": {
+              "url": "https://tysvertunet.kulturhus.no/opningstider-bad",
+              "checkedAt": "2026-12-21T07:45:49.076Z"
+            }
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "kind": "swim",
+            "label": "Bading – publisert juleprogram, forhåndsbestilling påkrevd",
+            "from": "2026-12-23",
+            "to": "2026-12-23",
+            "intervals": [
+              {
+                "start": 390,
+                "end": 690,
+                "note": "Morgenbad. Forhåndsbestilling påkrevd."
+              },
+              {
+                "start": 690,
+                "end": 1080,
+                "note": "Bestill en badetid på forhånd; ikke løpende innslipp."
+              }
+            ]
+          },
+          {
+            "kind": "swim",
+            "label": "Bading – publisert juleprogram, forhåndsbestilling påkrevd",
+            "from": "2026-12-24",
+            "to": "2026-12-26",
+            "intervals": []
+          },
+          {
+            "kind": "swim",
+            "label": "Bading – publisert juleprogram, forhåndsbestilling påkrevd",
+            "from": "2026-12-27",
+            "to": "2026-12-29",
+            "intervals": [
+              {
+                "start": 660,
+                "end": 1080,
+                "note": "Bestill en badetid på forhånd; ikke løpende innslipp."
+              }
+            ]
+          },
+          {
+            "kind": "swim",
+            "label": "Bading – publisert juleprogram, forhåndsbestilling påkrevd",
+            "from": "2026-12-30",
+            "to": "2026-12-30",
+            "intervals": [
+              {
+                "start": 390,
+                "end": 690,
+                "note": "Morgenbad. Forhåndsbestilling påkrevd."
+              },
+              {
+                "start": 690,
+                "end": 1080,
+                "note": "Bestill en badetid på forhånd; ikke løpende innslipp."
+              }
+            ]
+          },
+          {
+            "kind": "swim",
+            "label": "Bading – publisert juleprogram, forhåndsbestilling påkrevd",
+            "from": "2026-12-31",
+            "to": "2026-12-31",
+            "intervals": []
+          },
+          {
+            "kind": "swim",
+            "label": "Bading – publisert juleprogram, forhåndsbestilling påkrevd",
+            "from": "2027-01-01",
+            "to": "2027-01-02",
+            "intervals": [
+              {
+                "start": 660,
+                "end": 1080,
+                "note": "Bestill en badetid på forhånd; ikke løpende innslipp."
+              }
+            ]
+          }
+        ],
+        "notices": [],
+        "pools": [
+          {
+            "name": "Hovedbasseng",
+            "kind": "lap",
+            "length": 25,
+            "temperature": [
+              30,
+              30
+            ],
+            "temperatureSource": {
+              "url": "https://www.tysvertunet.kulturhus.no/om-vare-tilbud",
+              "checkedAt": "2026-12-11T12:16:38.131Z"
+            }
+          },
+          {
+            "name": "Barnebasseng",
+            "kind": "leisure",
+            "temperature": [
+              34,
+              34
+            ],
+            "temperatureSource": {
+              "url": "https://www.tysvertunet.kulturhus.no/om-vare-tilbud",
+              "checkedAt": "2026-12-11T12:16:38.131Z"
+            }
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://www.tysvertunet.kulturhus.no/om-vare-tilbud",
+              "checkedAt": "2026-12-11T12:16:38.131Z"
+            }
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": true,
+            "source": {
+              "url": "https://www.tysvertunet.kulturhus.no/om-vare-tilbud",
+              "checkedAt": "2026-12-11T12:16:38.131Z"
+            }
+          },
+          "divingTower": {
+            "available": true,
+            "source": {
+              "url": "https://www.tysvertunet.kulturhus.no/om-vare-tilbud",
+              "checkedAt": "2026-12-11T12:16:38.131Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [
+          {
+            "title": "Bestill adgang",
+            "url": "https://www.tysvertunet.kulturhus.no/bad"
+          }
+        ],
+        "sources": {
+          "hours": {
+            "url": "https://tysvertunet.kulturhus.no/opningstider-bad",
+            "checkedAt": "2026-12-21T07:45:49.076Z"
+          },
+          "facts": {
+            "url": "https://www.tysvertunet.kulturhus.no/om-vare-tilbud",
+            "checkedAt": "2026-12-11T12:16:38.131Z"
+          },
+          "directory": {
+            "url": "https://svom.no/svommehall/tysvaertunet-badeanlegg",
+            "checkedAt": "2026-12-07T16:28:21.617Z"
+          },
+          "hoursSupplement": {
+            "url": "https://www.tysvertunet.kulturhus.no/bad",
+            "checkedAt": "2026-12-21T07:45:49.076Z"
+          },
+          "visit": {
+            "url": "https://www.tysvertunet.kulturhus.no/om-vare-tilbud",
+            "checkedAt": "2026-12-11T12:16:38.131Z"
+          },
+          "contact": {
+            "url": "https://www.tysvertunet.kulturhus.no/bad",
+            "checkedAt": "2026-12-30T04:22:08.074Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Bestill badebillett på nett før du kommer.",
+            "Innendørs 25 m hovedbasseng på 30 °C og barnebasseng på 34 °C med strandsone og egen sklie. Tidtatt vannsklie, stup fra 1, 3 og 5 m, vanngrotte og massasjedusj. Felles badstue med kald dusj ved siden av, familiegarderobe og elektroniske skap. Bassengløft eller tilrettelagt dusj er ikke bekreftet.",
+            "På ordinært morgenbad beskriver operatøren tre mosjonsbaner i 25 m-bassenget, mens stup er stengt. Det bekrefter ikke plass eller en bestemt bane i juleprogrammet. Voksentid beskrives som fra 16 år, barn og familier har andre økter. Svømmekurs arrangeres separat av Haugesund svømmeklubb.",
+            "Bestill konkret badetid på nett eller i eBillett før ankomst. Billetten gir 90 minutter i anlegget inkludert garderobe og dusj; den gir ikke 90 minutter i vannet. Også kontantbetaling krever forhåndsbestilling og koster 4 kr ekstra per billett.",
+            "Enkeltbilletter prises etter produkt i bestillingen; ingen sammenlignbar fast voksenpris er bekreftet. Operatørens klippekort (13 besøk) 1 200 kr voksen/800 kr barn-honnør og årskort 3 700/2 500 kr er separate produkter som kjøpes i billettluken."
+          ],
+          "links": [
+            {
+              "title": "Se åpningstider og adgang",
+              "url": "https://www.tysvertunet.kulturhus.no/bad"
+            },
+            {
+              "title": "Tysværtunet: juleprogram",
+              "url": "https://tysvertunet.kulturhus.no/opningstider-bad"
+            },
+            {
+              "title": "Tysværtunet: fasiliteter",
+              "url": "https://www.tysvertunet.kulturhus.no/om-vare-tilbud"
+            },
+            {
+              "title": "Tysværtunet: badets priser og periodekort",
+              "url": "https://www.tysvertunet.kulturhus.no/priser----badebilletter"
+            },
+            {
+              "title": "Tysværtunet: familiebading og offisielt foto",
+              "url": "https://tysvertunet.kulturhus.no/bading-yj2d9w"
+            },
+            {
+              "title": "Tysværtunet: skumringstime og offisielt foto",
+              "url": "https://www.tysvertunet.kulturhus.no/bading-he53jf"
+            }
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://dx-cw-static-files.imgix.net/122/-dsc6928.jpg",
+            "source": "https://www.tysvertunet.kulturhus.no/om-vare-tilbud",
+            "publisher": "Tysværtunet Badeanlegg",
+            "caption": "Simbassäng",
+            "cover": true
+          }
+        ],
+        "contact": {
+          "source": "https://www.tysvertunet.kulturhus.no/bad",
+          "phone": "52 75 75 10",
+          "phoneSource": "https://www.tysvertunet.kulturhus.no/bad",
+          "email": "booking@tysver.kommune.no",
+          "emailSource": "https://www.tysvertunet.kulturhus.no/bad"
+        }
+      }
+    ]
+  }
+]

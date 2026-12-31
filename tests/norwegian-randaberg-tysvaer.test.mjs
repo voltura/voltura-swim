@@ -1,4 +1,3 @@
-import { assertNorwegianReplay } from "./helpers/norwegian-replay.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
@@ -118,8 +117,14 @@ test("opt-in exact public immutable plus all native documents and independently 
   const release=process.env.RANDABERG_TYSVAER_REPLAY_RELEASE ?? (await (await get(baseUrl+"current.v1.json")).json()).release;
   assert.match(release,/^\d{8}T\d{9}Z$/u);
   const base=await (await get(baseUrl+"releases/"+release+"/catalog.v1.json")).json();
-  assertNorwegianReplay(base);
+  assert.equal(base.market,"no");
+  base.facilities=base.facilities.filter(f=>ids.includes(f.id));
+  assert.equal(base.facilities.length,ids.length);
+  delete base.cardThumbnails;
   applyReviewedPhotos(base.facilities);
+  // Current immutable release and live authority pages must be checked
+  // against the same current clock. Older editions are covered offline.
+  const at=new Date(),next=new Date(+at+60000);
   const docs=Object.fromEntries(await Promise.all(Object.values(src).map(async url=>[url,await (await get(url)).text()])));
   const {result:first,logs}=await replay(base,at,{},docs);
   assert.deepEqual(logs.filter(log=>ids.some(id=>log.startsWith(id))),[]);
@@ -149,4 +154,40 @@ test("opt-in exact public immutable plus all native documents and independently 
     assert.deepEqual(facility(result,id),facility(first,id));
     assert.equal(section(result,sibling).sources.hours.checkedAt,next.toISOString());
   }
+});
+
+test("Randaberg and Tysvær current December 31 sources extend January without accepting the contradictory dates",async()=>{
+  const current=JSON.parse(await readFile(new URL("./fixtures/randaberg-tysvaer-2026-12-31/facilities.json",import.meta.url),"utf8"));
+  const native={...fixture};
+  for(const key of ["r","t"])native[src[key]]=await readFile(new URL("./fixtures/randaberg-tysvaer-2026-12-31/"+key+".html",import.meta.url),"utf8");
+  const input={...seed(),facilities:current},today=new Date("2026-12-31T03:30:00Z");
+  const {result,logs}=await replay(input,today,{},native);
+  assert.deepEqual(logs,[]);
+  const r=section(result,ids[0]),t=section(result,ids[1]),rRegular=r.hours.find(h=>h.validFrom==="2027-01-04"&&h.kind==="swim"),
+    tRegular=t.hours.find(h=>h.validFrom==="2027-01-04"&&h.kind==="swim");
+  assert.equal(r.sources.hours.checkedAt,today.toISOString());assert.equal(t.sources.hours.checkedAt,today.toISOString());
+  assert.deepEqual(water(r,"2026-12-31"),[]);assert.deepEqual(water(t,"2026-12-31"),[]);
+  assert.equal(water(t,"2027-01-03"),undefined);assert.equal(hoursFor(t,tRegular,"2027-01-03"),null);
+  assert.deepEqual(bounds(hoursFor(r,rRegular,"2027-01-04")),[[1140,1200,false],[1200,1245,true]]);
+  assert.deepEqual(bounds(hoursFor(r,rRegular,"2027-01-05")),[]);
+  assert.deepEqual(bounds(hoursFor(r,rRegular,"2027-01-06")),[[380,480,true],[480,570,false],[570,630,true],[660,840,false],[1020,1170,false],[1170,1245,true]]);
+  assert.deepEqual(bounds(hoursFor(r,rRegular,"2027-01-08")),[[900,1170,false],[1170,1245,true]]);
+  assert.equal(hoursFor(r,rRegular,"2027-02-01"),null);assert.equal(hoursFor(t,tRegular,"2027-02-01"),null);
+  const friday=hoursFor(t,tRegular,"2027-01-08");
+  assert.deepEqual(friday.map(x=>[x.start,x.end,!!x.publicBookable]),[[390,690,true],[960,1110,true],[1110,1230,false]]);
+  assert.ok(hoursFor(t,t.hours[0],"2027-01-02").every(x=>x.publicBookable&&x.restricted));
+  assert.equal(availability(facility(result,ids[1]),today,true,[t],{date:"2027-01-02",minute:800}).kind,"booking");
+  for(const s of [r,t]){
+    assert.deepEqual(s.pools,section(input,s.id).pools);assert.deepEqual(s.photos,section(input,s.id).photos);
+    assert.deepEqual(s.booking,section(input,s.id).booking);
+  }
+  const again=new Date("2026-12-31T03:40:00Z");
+  const rechecked=await replay(result,again,{},native);
+  assert.equal(section(rechecked.result,ids[0]).sources.hours.checkedAt,again.toISOString());
+  assert.equal(section(rechecked.result,ids[1]).sources.hours.checkedAt,again.toISOString());
+  const old=await replay(result,again,{[src.r]:fixture[src.r]},native);
+  assert.deepEqual(section(old.result,ids[0]).hours,r.hours);
+  const conflicting=structuredClone(result);
+  section(conflicting,ids[0]).exceptions.push({from:"2027-01-04",to:"2027-01-04",kind:"swim",intervals:[]});
+  assert.deepEqual(section((await replay(conflicting,again,{},native)).result,ids[0]).hours,r.hours);
 });

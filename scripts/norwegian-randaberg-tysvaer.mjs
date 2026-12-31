@@ -12,6 +12,7 @@ export const randabergTysvaerSources={
 };
 const src=randabergTysvaerSources;
 const dates={r:["2026-12-21","2027-01-03"],t:["2026-12-23","2027-01-02"]};
+const ordinaryFrom="2027-01-04",ordinaryThrough="2027-01-31",reviewedFrom="2026-12-31";
 const keys={r:{hours:["r"],facts:["r","rc"]},t:{hours:["t","tb"],facts:["tb","tf","tp"]}};
 const targets=new Map([
   ["no-randaberghallen",["r","1127","Randaberghallen","Torvmyrveien 13, 4096 Randaberg",[59.0019147,5.6307721],"https://randaberghallen.no/"]],
@@ -83,13 +84,23 @@ const proof={
   tf:"80860ebaccfc0b99fb8f304948d557681b6b7c5ed260201582f17539d192c7bc",
   tp:"4411d258a7f512416995d7a4b2b349e7d7fcbfdae6e5e67a692165007af7ae3e",
 };
+// Both authorities retained their Christmas tables, but rearranged the
+// page. Randaberg's ordinary programme is now explicitly from week 1.
+const currentProof={
+  r:"c615d147dc186f34a4b58cc4f8843959ae6902dafa563beda5f8c1dc85863a2f",
+  t:"f954a7c6da570d14c7a265af5a28552296c985c3a16ed6724965a8967cebbdd0",
+};
 function check(pages,parts) {
-  for(const key of parts) if(typeof pages[key]!=="string"||hash(randabergTysvaerEvidence(pages[key],key))!==proof[key]) {
-    throw Error("Reviewed Randaberg/Tysvær visible edition changed: "+key);
+  const proofs={};
+  for(const key of parts) {
+    const actual=typeof pages[key]==="string"&&hash(randabergTysvaerEvidence(pages[key],key));
+    if(!actual||![proof[key],currentProof[key]].includes(actual)) throw Error("Reviewed Randaberg/Tysvær visible edition changed: "+key);
+    proofs[key]=actual;
   }
+  return proofs;
 }
 export function randabergTysvaerParts(id,kind,today) {
-  return kind==="hours"&&today>dates[id][1]?[]:keys[id][kind];
+  return kind==="hours"&&today>ordinaryThrough?[]:keys[id][kind];
 }
 const labels={
   r:["Publikumsbad – publisert juleprogram","Siste innslipp ikke bekreftet"],
@@ -125,24 +136,50 @@ const holiday={
     ["2026-12-30","2026-12-30",tWed],["2026-12-31","2026-12-31",[]],["2027-01-01","2027-01-02",tDay],
   ],
 };
-function programme(id,source) {
+const booked=interval=>({...interval,restricted:true,publicBookable:true});
+const tMorning=booked(span(390,690,"Morgenbad for alle aldre. Tre svømmebaner; stupetårnet er stengt. Forhåndsbestilling påkrevd."));
+const tFamily=(start,end)=>booked(span(start,end,"Familiebading. Forhåndsbestilling påkrevd."));
+const tAdult=(start,end)=>span(start,end,"Voksentid fra 16 år. Forhåndsbestilling påkrevd.",true);
+const regular={
+  r:[
+    [span(1140,1200,mixed),span(1200,1245,adult+". "+finish,true)],[],
+    rWed,[],[span(900,1170,family),span(1170,1245,adult+". "+finish,true)],
+    [span(600,900,"Familiebading. To baner reservert RIL svømming kl. 10–11."),rSun[1]],rSun,
+  ],
+  t:[
+    [],[],[tMorning,tFamily(960,1140),tAdult(1140,1230)],[tFamily(960,1140),tAdult(1140,1230)],
+    [tMorning,tFamily(960,1110),tAdult(1110,1230)],[tFamily(720,1080)],[tFamily(660,1080)],
+  ],
+};
+const regularLabels={r:["Publikumsbad – ordinær åpningstid",labels.r[1]],t:["Bading – ordinær åpningstid, forhåndsbestilling påkrevd"]};
+function programme(id,source,extended=false) {
   const [validFrom,validTo]=dates[id];
   const base={validFrom,validTo,week:Array(7).fill(null),notes:[],source};
   const [water,entry]=labels[id];
-  return {hours:[
+  const result={hours:[
     {kind:"swim",label:water,facilityOnly:true,...base},
     ...(entry?[{kind:"entry",label:entry,...base}]:[]),
   ],exceptions:holiday[id].flatMap(([from,to,intervals])=>[
-    {kind:"swim",label:water,from,to,intervals},
+    {kind:"swim",label:water,from,to,intervals:extended&&id==="t"?intervals.map(booked):intervals},
     ...(entry?[{kind:"entry",label:entry,from,to,...(intervals.length?{unconfirmed:true}:{intervals:[]})}]:[]),
   ])};
+  if(extended){
+    const [regularWater,regularEntry]=regularLabels[id];
+    const common={validFrom:ordinaryFrom,validTo:ordinaryThrough,source,notes:[]};
+    result.hours.push({kind:"swim",label:regularWater,facilityOnly:true,week:regular[id],...common});
+    if(regularEntry)result.hours.push({kind:"entry",label:regularEntry,week:Array(7).fill(null),...common});
+  }
+  return result;
 }
 const newer=(time,source)=>Number.isFinite(Date.parse(time))&&!(Date.parse(source?.checkedAt??"")>=Date.parse(time));
 export function applyRandabergTysvaerHours(id,pages,section,checkedAt) {
   const day=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(new Date(checkedAt));
   const [from,to]=dates[id];
-  if(day<"2026-12-11"||day>to) return false;
-  check(pages,keys[id].hours);
+  if(day<"2026-12-11"||day>ordinaryThrough) return false;
+  const evidence=check(pages,keys[id].hours);
+  const extended=day>=reviewedFrom&&evidence[id]===currentProof[id];
+  if(!extended&&day>to)return false;
+  const reviewedTo=extended?ordinaryThrough:to;
   const previous=section.sources.hours;
   if(!newer(checkedAt,previous)||section.closure||section.holidays.length) return false;
   const owned=section.exceptions.filter(rule=>labels[id].includes(rule.label));
@@ -150,13 +187,14 @@ export function applyRandabergTysvaerHours(id,pages,section,checkedAt) {
   const support=section.sources.hoursSupplement;
   if(section.hours.length||owned.length||previous.checkedAt) {
     if(!Number.isFinite(Date.parse(previous.checkedAt))||!isDeepStrictEqual(previous,stamp(id,previous.checkedAt))) return false;
-    const before=programme(id,previous);
-    if(!isDeepStrictEqual(section.hours,before.hours)||!isDeepStrictEqual(owned,before.exceptions)||
+    const before=[programme(id,previous),programme(id,previous,true)];
+    if(!before.some(p=>isDeepStrictEqual(section.hours,p.hours)&&isDeepStrictEqual(owned,p.exceptions))||
+      !extended&&isDeepStrictEqual(section.hours,before[1].hours)||
       !isDeepStrictEqual(support,id==="t"?{url:src.tb,checkedAt:previous.checkedAt}:undefined)) return false;
   } else if(support!==undefined||!isDeepStrictEqual(previous,sentinel(id))) return false;
-  if(independent.some(rule=>rule.from<=to&&rule.to>=from&&(!rule.kind||["swim","entry"].includes(rule.kind)))) return false;
+  if(independent.some(rule=>rule.from<=reviewedTo&&rule.to>=from&&(!rule.kind||["swim","entry"].includes(rule.kind)))) return false;
   const source=stamp(id,checkedAt);
-  const after=programme(id,source);
+  const after=programme(id,source,extended);
   section.hours=after.hours;
   section.exceptions=[...independent,...after.exceptions];
   section.sources={...section.sources,hours:source,...(id==="t"&&{hoursSupplement:{url:src.tb,checkedAt}})};
