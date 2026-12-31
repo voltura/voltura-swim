@@ -1,0 +1,32 @@
+{
+  "id": "fi-saarijarven-uimahalli",
+  "name": "Saarijärven uimahalli",
+  "operator": "Saarijärvi",
+  "municipalityCode": "729",
+  "sections": [
+    {
+      "id": "fi-saarijarven-uimahalli",
+      "name": "Saarijärven uimahalli",
+      "website": "https://api.lipas.fi/v1/sports-places/505960",
+      "environment": "indoor",
+      "address": "Sivulantie 6, 43100 SAARIJÄRVI",
+      "admission": [
+        {
+          "url": "https://saarijarvi.fi/kulttuuri-ja-vapaa-aika/liikunta/aarresaari/aukioloajatjahinnasto/",
+          "checkedAt": "2026-12-12T03:44:00.000Z",
+          "title": "Uinnin kertaliput",
+          "prices": [
+            "Aikuiset 6,50 €",
+            "Lapset, koululaiset ja opiskelijat 4,40 €",
+            "Eläkeläiset ja työttömät 4,90 €",
+            "Perhelippu (enintään 5 hlö) 20,00 €"
+          ],
+          "terms": [
+            "EU-vammaiskortilla avustaja maksutta. Veteraanikortilla maksutta uimaan tai salille.",
+            "Alle 8-vuotiaat ja uimataidottomat vain vanhemman tai yli 18-vuotiaan huoltajan seurassa."
+          ]
+        }
+      ]
+    }
+  ]
+}

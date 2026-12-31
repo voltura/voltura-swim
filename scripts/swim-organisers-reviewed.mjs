@@ -1930,6 +1930,16 @@ export const swimOrganiserReviews = [
     digest: "b9f9284c7d53e5c00f7cb267f87e89f63475c8bab93edc40479d4658d370a839",
   },
   {
+    market: "no", facilityId: "no-slatthaughallen", sectionId: "no-slatthaughallen", key: "babysim",
+    destination: ["Slåtthaughallen","Bergen kommune","4601","Slåtthaughallen","Slåtthaugvegen 142, 5222 Nesttun","indoor",false],
+    website: "https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",
+    url: "https://nls-bergen.no/babysvomming/",
+    checkedAt: "2026-12-31T05:58:00.000Z", validTo: "2027-01-31",
+    proof: "Slåtthaughallen Første kursdag mandag 04. januar 2027 Mandager kl. 16:30 Baby Vidergående 1-3år Fulltegnet",
+    guidance: "Norges Livredningsselskap tilbyr kurs for videregående babyer 1–3 år. Oppstart 4. januar 2027; kurset er oppgitt fulltegnet. Sjekk nye kurs hos arrangøren.",
+    digest: "9736c0d1e9026fa83bee96c6315bf7494fbf930ea44823f1bd570ce20b97065a",
+  },
+  {
     market: "no", facilityId: "no-slatthaughallen", sectionId: "no-slatthaughallen", key: "classes",
     destination: ["Slåtthaughallen","Bergen kommune","4601","Slåtthaughallen","Slåtthaugvegen 142, 5222 Nesttun","indoor",false],
     website: "https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",

@@ -1,5 +1,7 @@
 import { isDeepStrictEqual } from "node:util";
 import { load } from "cheerio";
+import { reviewedArticleFingerprint } from "./nordic-review-article-source.mjs";
+import { finnishPreviousProgramme } from "./finnish-year-end-hours.mjs";
 import { assertEdition, dateIn, normalized, parseInterval, applyOffset, exceptionListForKind, finHolidayDays } from "./finnish-pool-hours-shared.mjs";
 import { fetchFinnishPage, petrelius } from "./fi-browser-source.mjs";
 const day = value => value ? value.split(",").map(parseInterval) : [];
@@ -42,6 +44,18 @@ function programme(id, url, title, through, read, options = {}) {
     // These pages confirm the reviewed week and extend its dated coverage.
     // Do not wipe out a later correction, an independent proof or a closure.
     ownsPrevious(section, parsed, now) {
+      if (id==="fi-yrjonkatu" && parsed.hours[0].validFrom==="2026-12-31") {
+        const source=section.sources?.hours;
+        if(section.id!==id || section.name!=="Yrjönkadun uimahalli" || section.environment!=="indoor" ||
+           section.website!=="https://www.hel.fi/en/culture-and-leisure/sports/yrjonkatu-swimming-hall" ||
+           section.address!=="Yrjönkatu 21 b, 00100 Helsinki" || section.memberSwimming || section.reservationOnly ||
+           section.nonPublicAccess || section.closure || section.holidays?.length || section.sources?.specialHours ||
+           section.sources?.hoursSupplement || source?.url!==url || !Number.isFinite(Date.parse(source.checkedAt)) ||
+           Date.parse(source.checkedAt)>+new Date(now) || section.hours.some(h=>h.source?.url!==url || h.source?.checkedAt!==source.checkedAt)) return false;
+        const prior=finnishPreviousProgramme(section);
+        return prior==="da07340126dbd6586d89c9aea7c363fccc7ca9e0894d005d51ecce3d9df9ccf0" ||
+          prior===finnishPreviousProgramme(parsed);
+      }
       // Bootstrap: an empty seed (no hours, no stamp) has no previous
       // proof to preserve; the first verified parse may fill it.
       if (!section.hours.length && !section.sources.hours.checkedAt &&
@@ -97,6 +111,8 @@ function programme(id, url, title, through, read, options = {}) {
         return {$, footer, modal, text: normalized(($("main").length ? $("main") : $("body")).text())};
       };
       const {text, footer, modal, $} = page(html, url, title);
+      if(id==="fi-yrjonkatu" && dateIn(source)>="2026-12-31")
+        verify(reviewedArticleFingerprint(html,url).digest==="27f1732b935f3d43956c438772e2f8cd338e194188d417172fe82bf800a95097","current operator edition");
       const extraText = options.extraUrl ? page(extraHtml, options.extraUrl, options.extraTitle).text : undefined;
       const group = (rows, label = "Yleisöuinti", kind = "swim", offset = 0) => {
         verify(rows.length === 7);
@@ -190,7 +206,20 @@ const saari = programme("fi-saaren-uimahalli",
 
 const yrjo = programme("fi-yrjonkatu",
   "https://www.hel.fi/en/culture-and-leisure/sports/yrjonkatu-swimming-hall/opening-hours-and-contact-info",
-  "Opening hours and contact info | Yrjönkatu swimming hall | City of Helsinki", "2027-01-31", ({text,verify,group}) => {
+  "Opening hours and contact info | Yrjönkatu swimming hall | City of Helsinki", "2027-01-31", ({text,verify,group,source}) => {
+    if(dateIn(source)>="2026-12-31") {
+      // From January 1 dedicated special-card sessions are retired; Sunday
+      // is a public women's day starting at 7. The old 11 am Sunday opening
+      // remains only in the elapsed source edition.
+      verify(text.includes("From the beginning of 2027, separate Sunday swimming sessions reserved for special swimming card holders will no longer be offered. The swimming hall will be open on Sundays from 7 am to 8 pm, when it is women's swimming day.") &&
+        text.includes("Sun 7.00-20.00 1st floor 13.00-20.00 2nd floor") &&
+        text.includes("New Year's Eve: Dec. 31, 2026 - 6.30-15.00 1st floor, 2nd floor closed New Year's Day: Jan. 1, 2027 closed Epiphany Eve: Jan. 5, 2027 - 6.30-20.00 Epiphany: Jan. 6, 2027 - 6.30-20.00"),"current Sunday and holiday programme");
+      const hours={...group(["12-20","6.30-20","6.30-20","6.30-20","6.30-20","7-20","7-20"]),validFrom:"2026-12-31",
+        notes:["Naisten uintipäivät ma, ke, pe ja su; miesten ti, to ja la. Sunnuntaisin yleisöuinti klo 7–20 vuoden 2027 alusta. Toisen kerroksen erilliset vuorot ja uintiajan jatko eivät muuta yleisön sisäänpääsyä."]};
+      const exceptions=[["2026-12-31","6.30-15"],["2027-01-01",""],["2027-01-05","6.30-20"],["2027-01-06","6.30-20"]]
+        .map(([from,range])=>({from,to:from,kind:"swim",intervals:day(range)}));
+      return {hours:[hours],exceptions};
+    }
     // First floor public sessions only. Do not extend public admission to the
     // post-entry swim allowance or include Sunday special-card sessions.
     const extra = " 13.00-20.00 2nd floor";

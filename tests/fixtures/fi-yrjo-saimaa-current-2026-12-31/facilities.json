@@ -1,0 +1,625 @@
+[
+  {
+    "id": "fi-saimaan-rauhan-kylpyla",
+    "name": "Saimaan Rauhan kylpylä",
+    "municipality": "Lappeenranta",
+    "municipalityCode": "405",
+    "operator": "",
+    "directory": "https://api.lipas.fi/v1/sports-place-types/3130",
+    "sections": [
+      {
+        "id": "fi-saimaan-rauhan-kylpyla",
+        "name": "Saimaan Rauhan kylpylä",
+        "website": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/saimaan-rauha/kylpyla-ja-hoidot/",
+        "environment": "indoor",
+        "address": "Rauhanrinne 1, 55320 Rauha",
+        "location": [
+          61.1924991063409,
+          28.6943224262595
+        ],
+        "spaSource": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/saimaan-rauha/kylpyla-ja-hoidot/",
+        "spaName": "Saimaan Rauhan kylpylä",
+        "hours": [
+          {
+            "label": "Kylpylän allasosasto",
+            "kind": "swim",
+            "week": [
+              [
+                {
+                  "start": 720,
+                  "end": 1170
+                }
+              ],
+              [
+                {
+                  "start": 720,
+                  "end": 1170
+                }
+              ],
+              [
+                {
+                  "start": 720,
+                  "end": 1170
+                }
+              ],
+              [
+                {
+                  "start": 720,
+                  "end": 1170
+                }
+              ],
+              [
+                {
+                  "start": 720,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 1230
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 1050
+                }
+              ]
+            ],
+            "validFrom": "2026-12-30",
+            "validTo": "2027-01-31",
+            "source": {
+              "url": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/saimaan-rauha/kylpyla-ja-hoidot/",
+              "checkedAt": "2026-12-30T11:45:10.940Z"
+            },
+            "notes": [
+              "Saunamaailma avataan klo 12 ja suljetaan samaan aikaan kuin allasosasto.",
+              "Kattosauna ja kattoaltaat ovat talven ajan suljettuina."
+            ]
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "from": "2026-12-30",
+            "to": "2026-12-30",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 600,
+                "end": 1230
+              }
+            ]
+          },
+          {
+            "from": "2026-12-31",
+            "to": "2026-12-31",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 600,
+                "end": 1230
+              }
+            ]
+          },
+          {
+            "from": "2027-01-01",
+            "to": "2027-01-01",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 600,
+                "end": 1230
+              }
+            ]
+          },
+          {
+            "from": "2027-01-02",
+            "to": "2027-01-02",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 600,
+                "end": 1230
+              }
+            ]
+          },
+          {
+            "from": "2027-01-03",
+            "to": "2027-01-03",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 600,
+                "end": 1050
+              }
+            ]
+          },
+          {
+            "from": "2027-01-06",
+            "to": "2027-01-06",
+            "kind": "swim",
+            "unconfirmed": true
+          }
+        ],
+        "notices": [],
+        "pools": [],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/saimaan-rauha/kylpyla-ja-hoidot/",
+              "checkedAt": "2026-12-07T17:43:22.149Z"
+            }
+          },
+          "hotTub": {
+            "available": true,
+            "source": {
+              "url": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/saimaan-rauha/kylpyla-ja-hoidot/",
+              "checkedAt": "2026-12-12T01:42:42.000Z"
+            }
+          },
+          "gym": {
+            "available": true,
+            "source": {
+              "url": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/saimaan-rauha/tekemista/",
+              "checkedAt": "2026-12-12T01:42:42.000Z"
+            }
+          },
+          "classes": {
+            "available": true,
+            "source": {
+              "url": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/saimaan-rauha/kylpyla-ja-hoidot/",
+              "checkedAt": "2026-12-12T01:42:42.000Z"
+            }
+          },
+          "cafe": {
+            "available": true,
+            "source": {
+              "url": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/saimaan-rauha/kylpyla-ja-hoidot/",
+              "checkedAt": "2026-12-12T01:42:42.000Z"
+            }
+          },
+          "relaxArea": {
+            "available": true,
+            "source": {
+              "url": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/saimaan-rauha/kylpyla-ja-hoidot/",
+              "checkedAt": "2026-12-12T01:42:42.000Z"
+            }
+          },
+          "accessible": {
+            "available": false,
+            "source": {
+              "url": "https://www.holidayclubresorts.com/en/hotels-resorts/saimaan-rauha/good-to-know/",
+              "checkedAt": "2026-12-12T10:49:43Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/saimaan-rauha/kylpyla-ja-hoidot/",
+            "checkedAt": "2026-12-30T11:45:10.940Z"
+          },
+          "facts": {
+            "url": "https://api.lipas.fi/v1/sports-places/508102",
+            "checkedAt": "2026-12-07T17:43:22.149Z"
+          },
+          "visit": {
+            "url": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/saimaan-rauha/kylpyla-ja-hoidot/",
+            "checkedAt": "2026-12-10T22:22:52.550Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "Allasosasto sulkeutuu puoli tuntia ennen kylpylän sulkemista. Kertalippuja myydään paikan päällä; viimeistä sisäänpääsyaikaa ei ole ilmoitettu.",
+            "Toisen kerroksen saunamaailma vaatii kylpylälipun lisäksi erillisen lipun. Tarkista sen aukioloajat ja mahdolliset tapahtumat kylpylän sivulta."
+          ],
+          "links": [
+            {
+              "title": "Aukiolo ja sisäänpääsy",
+              "url": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/saimaan-rauha/kylpyla-ja-hoidot/"
+            },
+            {
+              "title": "LIPAS · Jyväskylän yliopisto",
+              "url": "https://api.lipas.fi/v1/sports-places/508102"
+            },
+            {
+              "title": "CC BY 4.0",
+              "url": "https://creativecommons.org/licenses/by/4.0/"
+            }
+          ]
+        },
+        "contact": {
+          "phone": "0300 870 900",
+          "phoneSource": "https://api.lipas.fi/v1/sports-places/508102",
+          "email": "hotellimyynti.saimaa@holidayclub.fi",
+          "emailSource": "https://api.lipas.fi/v1/sports-places/508102"
+        },
+        "photos": [
+          {
+            "url": "https://www.holidayclubresorts.com/globalassets/brand-update-saimaa/hero/hcr-saimaa-kylpyla-lapset-768x1321-4.jpg?width=1400&quality=80",
+            "source": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/saimaan-rauha/kylpyla-ja-hoidot/",
+            "publisher": "holidayclubresorts.com",
+            "caption": "Simbassäng",
+            "cover": true
+          },
+          {
+            "url": "https://www.holidayclubresorts.com/globalassets/brand-update-saimaa/kylpyla-ja-hoidot/hc_saimaa_sauna_1_0922.jpg?width=1400&quality=80",
+            "source": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/saimaan-rauha/kylpyla-ja-hoidot/",
+            "publisher": "holidayclubresorts.com",
+            "caption": "Bastu",
+            "cover": false
+          },
+          {
+            "url": "https://www.holidayclubresorts.com/globalassets/brand-update-saimaa/kylpyla-ja-hoidot/hc_saimaa_ulkoallas_0922.jpg?width=1400&quality=80",
+            "source": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/saimaan-rauha/kylpyla-ja-hoidot/",
+            "publisher": "holidayclubresorts.com",
+            "caption": "Utomhuspool",
+            "cover": false
+          },
+          {
+            "url": "https://www.holidayclubresorts.com/globalassets/brand-update-saimaa/kylpyla-ja-hoidot/hc-spa-3_1500x1000.jpg?width=1400&quality=80",
+            "source": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/saimaan-rauha/kylpyla-ja-hoidot/",
+            "publisher": "holidayclubresorts.com",
+            "caption": "Simbassäng",
+            "cover": false
+          },
+          {
+            "url": "https://www.holidayclubresorts.com/globalassets/brand-update-saimaa/kylpyla-ja-hoidot/hc_saimaa_spa_1_09222.jpg?width=1400&quality=80",
+            "source": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/saimaan-rauha/kylpyla-ja-hoidot/",
+            "publisher": "holidayclubresorts.com",
+            "caption": "Kylpyläallas Saimaan Rauhan kylpylässä",
+            "cover": false
+          },
+          {
+            "url": "https://www.holidayclubresorts.com/globalassets/brand-update-saimaa/kylpyla-ja-hoidot/hc_saimaa_spa_5_09222.jpg?width=1400&quality=80",
+            "source": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/saimaan-rauha/kylpyla-ja-hoidot/",
+            "publisher": "holidayclubresorts.com",
+            "caption": "Kylpylän lepotila Saimaan Rauhan kylpylässä",
+            "cover": false
+          }
+        ],
+        "admission": [
+          {
+            "title": "Kylpyläliput",
+            "prices": [
+              "Aikuinen 27 €",
+              "Lapsi 4–14 v 21 €, alle 4-vuotiaat maksutta",
+              "Perhelippu (1+3 tai 2+2) 69 €"
+            ],
+            "terms": [
+              "Saunamaailman lisämaksu aikuiselta 7 €, lapselta 5 €.",
+              "Alle 12-vuotiaat ja uimataidottomat lapset vain täysi-ikäisen seurassa. 0–2-vuotiailla uimavaippa on pakollinen."
+            ],
+            "url": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/saimaan-rauha/kylpyla-ja-hoidot/",
+            "checkedAt": "2026-12-30T09:23:22.458Z"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fi-yrjonkatu",
+    "name": "Yrjönkadun uimahalli",
+    "municipality": "Helsinki",
+    "municipalityCode": "091",
+    "operator": "Helsingin kaupunki",
+    "directory": "https://liikunta.hel.fi/fi/pages/sports-locations/swimming-halls",
+    "sections": [
+      {
+        "id": "fi-yrjonkatu",
+        "name": "Yrjönkadun uimahalli",
+        "environment": "indoor",
+        "address": "Yrjönkatu 21 b, 00100 Helsinki",
+        "website": "https://www.hel.fi/en/culture-and-leisure/sports/yrjonkatu-swimming-hall",
+        "hours": [
+          {
+            "label": "Yleisöuinti",
+            "kind": "swim",
+            "week": [
+              [
+                {
+                  "start": 720,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 390,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 390,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 390,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 390,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 1200
+                }
+              ],
+              [
+                {
+                  "start": 660,
+                  "end": 1200
+                }
+              ]
+            ],
+            "validFrom": "2026-12-11",
+            "validTo": "2027-01-31",
+            "notes": [],
+            "source": {
+              "url": "https://www.hel.fi/en/culture-and-leisure/sports/yrjonkatu-swimming-hall/opening-hours-and-contact-info",
+              "checkedAt": "2026-12-12T11:16:43.582Z"
+            }
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "from": "2026-12-23",
+            "to": "2026-12-23",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 390,
+                "end": 900
+              }
+            ]
+          },
+          {
+            "from": "2026-12-24",
+            "to": "2026-12-24",
+            "kind": "swim",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-25",
+            "to": "2026-12-25",
+            "kind": "swim",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-26",
+            "to": "2026-12-26",
+            "kind": "swim",
+            "intervals": []
+          },
+          {
+            "from": "2026-12-31",
+            "to": "2026-12-31",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 390,
+                "end": 900
+              }
+            ]
+          },
+          {
+            "from": "2027-01-01",
+            "to": "2027-01-01",
+            "kind": "swim",
+            "intervals": []
+          },
+          {
+            "from": "2027-01-06",
+            "to": "2027-01-06",
+            "kind": "swim",
+            "intervals": [
+              {
+                "start": 390,
+                "end": 1200
+              }
+            ]
+          }
+        ],
+        "notices": [],
+        "pools": [
+          {
+            "name": "Ensimmäisen kerroksen uima-allas",
+            "kind": "lap",
+            "length": 25,
+            "lanes": 3,
+            "temperature": [
+              27,
+              27
+            ],
+            "lanesSource": {
+              "url": "https://www.hel.fi/en/culture-and-leisure/sports/yrjonkatu-swimming-hall/swimming-pool-area-and-second-floor",
+              "checkedAt": "2026-12-07T12:09:28.305Z"
+            },
+            "temperatureSource": {
+              "url": "https://www.hel.fi/en/culture-and-leisure/sports/yrjonkatu-swimming-hall/swimming-pool-area-and-second-floor",
+              "checkedAt": "2026-12-07T12:09:28.305Z"
+            }
+          }
+        ],
+        "booking": [],
+        "schedules": [],
+        "amenities": {
+          "classes": {
+            "available": true,
+            "source": {
+              "url": "https://www.hel.fi/en/culture-and-leisure/sports/yrjonkatu-swimming-hall/opening-hours-and-contact-info",
+              "checkedAt": "2026-12-12T05:38:00.000Z"
+            }
+          },
+          "gym": {
+            "available": true,
+            "source": {
+              "url": "https://www.hel.fi/en/culture-and-leisure/sports/yrjonkatu-swimming-hall/opening-hours-and-contact-info",
+              "checkedAt": "2026-12-12T05:38:00.000Z"
+            }
+          },
+          "hotTub": {
+            "available": true,
+            "source": {
+              "url": "https://www.hel.fi/en/culture-and-leisure/sports/yrjonkatu-swimming-hall/price-list",
+              "checkedAt": "2026-12-30T04:21:50.310Z"
+            },
+            "note": "Poreallas on varattavissa 4. kerroksen tilaussaunan yhteydessä.",
+            "guidance": "Poreallas on varattavissa 4. kerroksen tilaussaunan yhteydessä."
+          },
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://www.hel.fi/en/culture-and-leisure/sports/yrjonkatu-swimming-hall/swimming-pool-area-and-second-floor",
+              "checkedAt": "2026-12-07T12:09:28.305Z"
+            }
+          },
+          "accessible": {
+            "available": true,
+            "source": {
+              "url": "https://www.hel.fi/en/culture-and-leisure/sports/yrjonkatu-swimming-hall/opening-hours-and-contact-info",
+              "checkedAt": "2026-12-12T05:38:00.000Z"
+            }
+          },
+          "cafe": {
+            "available": true,
+            "source": {
+              "url": "https://www.hel.fi/fi/uutiset/rakastettu-yrjonkadun-uimahalli-avataan-erikoisohjelman-saattelemana",
+              "checkedAt": "2026-12-12T05:38:00.000Z"
+            }
+          },
+          "relaxArea": {
+            "available": true,
+            "source": {
+              "url": "https://www.hel.fi/en/culture-and-leisure/sports/yrjonkatu-swimming-hall/price-list",
+              "checkedAt": "2026-12-12"
+            },
+            "note": "Toisen kerroksen lepohytti."
+          },
+          "babysim": {
+            "available": false,
+            "source": {
+              "url": "https://www.hel.fi/en/culture-and-leisure/sports/yrjonkatu-swimming-hall",
+              "checkedAt": "2026-12-13T01:45:00.000Z"
+            }
+          }
+        },
+        "sources": {
+          "hours": {
+            "url": "https://www.hel.fi/en/culture-and-leisure/sports/yrjonkatu-swimming-hall/opening-hours-and-contact-info",
+            "checkedAt": "2026-12-12T11:16:43.582Z"
+          },
+          "facts": {
+            "url": "https://www.hel.fi/en/culture-and-leisure/sports/yrjonkatu-swimming-hall",
+            "checkedAt": "2026-12-07T00:00:00.000Z"
+          },
+          "poolMeasurements": {
+            "url": "https://www.hel.fi/en/culture-and-leisure/sports/yrjonkatu-swimming-hall/swimming-pool-area-and-second-floor",
+            "checkedAt": "2026-12-07T12:09:28.305Z"
+          },
+          "details": {
+            "url": "https://palvelukartta.hel.fi/fi/unit/41102",
+            "checkedAt": "2026-12-07T12:09:28.305Z"
+          }
+        },
+        "contact": {
+          "source": "https://www.hel.fi/en/culture-and-leisure/sports/yrjonkatu-swimming-hall",
+          "phone": "+358931087401"
+        },
+        "visit": {
+          "notes": [
+            "Naisten uintipäivät ovat maanantai, keskiviikko, perjantai ja sunnuntai. Miesten uintipäivät ovat tiistai, torstai ja lauantai. Uima-allas on tarkoitettu uimataitoisille. Uimapuku on vapaaehtoinen."
+          ],
+          "links": [
+            {
+              "title": "Official information",
+              "url": "https://www.hel.fi/en/culture-and-leisure/sports/yrjonkatu-swimming-hall"
+            },
+            {
+              "title": "Aukioloajat ja poikkeukset",
+              "url": "https://www.hel.fi/en/culture-and-leisure/sports/yrjonkatu-swimming-hall/opening-hours-and-contact-info"
+            }
+          ]
+        },
+        "location": [
+          60.16801,
+          24.93902
+        ],
+        "admission": [
+          {
+            "title": "Kertalippu (2 tuntia)",
+            "scope": "Ensimmäinen kerros",
+            "prices": [
+              "Aikuiset 6 €",
+              "Alennusryhmät 3,30 €"
+            ],
+            "terms": [
+              "Sisältää uinnin ja ensimmäisen kerroksen saunat."
+            ],
+            "url": "https://www.hel.fi/en/culture-and-leisure/sports/yrjonkatu-swimming-hall/price-list",
+            "checkedAt": "2026-12-30T23:15:56.244Z"
+          }
+        ],
+        "photos": [
+          {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Yrj%C3%B6nkadun_uimahalli.jpg/500px-Yrj%C3%B6nkadun_uimahalli.jpg",
+            "source": "https://commons.wikimedia.org/wiki/File:Yrj%C3%B6nkadun_uimahalli.jpg",
+            "caption": "Yrjönkadun uimahalli",
+            "publisher": "Cecil · CC BY-SA 3.0",
+            "cover": false
+          },
+          {
+            "url": "https://stplattaprod.blob.core.windows.net/helfikuvaprod/styles/1_812w_812h_lq/azure/yrjonkadun_uimahalli_2021_kuva_maarit_hohteri_2.jpg.webp?itok=gejdxpn9",
+            "source": "https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/liikunta/yrjonkadun-uimahalli",
+            "publisher": "Maarit Hohteri / Helsingin kaupunki",
+            "caption": "Simbassäng",
+            "cover": false
+          },
+          {
+            "url": "https://stplattaprod.blob.core.windows.net/helfikuvaprod/styles/1_812w_812h_lq/azure/testi2_yrjonkadun_uimahalli_2021_kuva_maarit_hohteri_21.jpg.webp?itok=gKIuI6RI",
+            "source": "https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/liikunta/yrjonkadun-uimahalli",
+            "publisher": "Maarit Hohteri / Helsingin kaupunki",
+            "caption": "Simbassäng",
+            "cover": false
+          },
+          {
+            "url": "https://stplattaprod.blob.core.windows.net/helfikuvaprod/styles/2_6_1534w_600h_lq/azure/yrjonkadun_uimahalli_iso_allas_2021-copy.jpg.webp?itok=J-0nGD24",
+            "source": "https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/liikunta/yrjonkadun-uimahalli",
+            "publisher": "Maarit Hohteri / Helsingin kaupunki",
+            "caption": "Simbassäng",
+            "cover": false
+          },
+          {
+            "url": "https://stplattaprod.blob.core.windows.net/helfikuvaprod/styles/1_812w_812h_lq/azure/yrjonkadun_uimahalli_pikkuallas_katri_lehtola.jpg.webp?itok=kgGY6whl",
+            "source": "https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/liikunta/yrjonkadun-uimahalli",
+            "publisher": "Katri Lehtola / Helsingin kaupunki",
+            "caption": "Liten bassäng",
+            "cover": false
+          },
+          {
+            "url": "https://liikunta.content.api.hel.fi/uploads/sites/2/2022/01/b5f352d9-yrjonkadun_uimahalli_2021_kuva_maarit_hohteri_41.jpg",
+            "source": "https://liikunta.hel.fi/fi/paikat/tprek:41102",
+            "publisher": "Maarit Hohteri / Helsingin kaupunki",
+            "caption": "Yrjönkadun uimahallin allas, Helsinki",
+            "cover": true
+          }
+        ]
+      }
+    ],
+    "aliases": [
+      "Yrjögatans simhall"
+    ]
+  }
+]

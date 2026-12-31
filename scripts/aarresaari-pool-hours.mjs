@@ -1,11 +1,17 @@
 import { createHash } from "node:crypto";
 import { load } from "cheerio";
 import { readSourceResponse } from "./source-response.mjs";
+import { fetchNordicSource } from "./nordic-source-resilience.mjs";
+import { finnishPreviousProgramme } from "./finnish-year-end-hours.mjs";
 
 const id="fi-saarijarven-uimahalli";
 const url="https://saarijarvi.fi/kulttuuri-ja-vapaa-aika/liikunta/aarresaari/aukioloajatjahinnasto/";
 const poster="https://saarijarvi.fi/wp-content/uploads/2026/12/aukiolot-aarresaari-joulunaika-ja-uusivuosi.jpg";
 const digest="55694d1ec727ff2c788b2095172cc21205e34311121939394794778dc8a4e7c5";
+const tariff="https://saarijarvi.fi/wp-content/uploads/2026/12/Aarresaari-hinnasto-1.1.2027.jpg";
+// December 31: visually reviewed solely a price list, no opening/closure
+// information. Pin exact JPEG bytes before exempting it from the image guard.
+const tariffDigest="e2a54dc5650a058cd615df37e20de07ac5f7870de72087b48175eb16ad2d1c40";
 const from="2026-12-11";
 // The poster restarts general hours Jan 7. Check the subsequent week anew.
 const through="2027-01-31";
@@ -64,14 +70,15 @@ function competing($,main,excluded,exceptionNoticeBlocks) {
   }
   return false;
 }
-async function edition({fetchImpl}) {
-  const request=await fetchImpl(new URL(poster),{redirect:"manual",headers:{"User-Agent":"VolturaSwim/1.0 (+https://swim.voltura.se)"},signal:AbortSignal.timeout(12000)});
-  if(request.status!==200 || !/^image\/jpeg(?:;|$)/iu.test(request.headers.get("content-type")??"") || (request.url && request.url!==poster)){
+async function imageDigest(address,fetchImpl) {
+  const request=await fetchImpl(new URL(address),{redirect:"manual",headers:{"User-Agent":"VolturaSwim/1.0 (+https://swim.voltura.se)"},signal:AbortSignal.timeout(12000)});
+  if(request.status!==200 || !/^image\/jpeg(?:;|$)/iu.test(request.headers.get("content-type")??"") || (request.url && request.url!==address)){
     await request.body?.cancel();
     check(false,"municipal JPEG response");
   }
   return createHash("sha256").update(await readSourceResponse(request,"bytes")).digest("hex");
 }
+const edition=({fetchImpl})=>imageDigest(poster,fetchImpl);
 const selfPrepaid="Itsepalvelu: hanki pääsy etukäteen verkkokaupasta, OnTheMove-sovelluksesta tai Aarresaari-kortilla. Viimeistä sisäänpääsyaikaa ei ole vahvistettu.";
 function intervals(span,kind){
   const [a,b,morning]=span;
@@ -81,10 +88,35 @@ function intervals(span,kind){
   return [main];
 }
 export const aarresaariHoursPool={
-  id,url,extra:edition,parse(html,source,candidate,hash){
+  id,url,extra:edition,
+  async readPages({fetchImpl,canStartSource,priorPage}) {
+    const prior=await priorPage?.(url);
+    if(typeof prior!=="string" && !canStartSource())throw Error("Aarresaari article check deferred");
+    const html=typeof prior==="string"?prior:await fetchNordicSource(url,{fetchImpl});
+    if(!canStartSource())throw Error("Aarresaari holiday poster check deferred");
+    const holiday=await edition({fetchImpl});
+    const $=load(html);
+    if(!$(`main#c .col-image img[src="${tariff}"]`).length)return [html,holiday];
+    if(!canStartSource())throw Error("Aarresaari tariff image check deferred");
+    return [html,{holiday,tariff:await imageDigest(tariff,fetchImpl)}];
+  },
+  ownsPrevious(section,result,now) {
+    if(local.format(new Date(now))<"2026-12-31")return true;
+    const source=section.sources?.hours,supplement=section.sources?.hoursSupplement;
+    if(section.id!==id || section.name!=="Saarijärven uimahalli" || section.website!=="https://api.lipas.fi/v1/sports-places/505960" ||
+       section.address!=="Sivulantie 6, 43100 SAARIJÄRVI" || section.environment!=="indoor" ||
+       section.closure || section.holidays?.length || section.sources?.specialHours || section.memberSwimming ||
+       section.reservationOnly || section.nonPublicAccess || source?.url!==url ||
+       !Number.isFinite(Date.parse(source.checkedAt)) || Date.parse(source.checkedAt)>+new Date(now) ||
+       supplement?.url!==poster || supplement.checkedAt!==source.checkedAt ||
+       section.hours.some(h=>h.source?.url!==url || h.source?.checkedAt!==source.checkedAt))return false;
+    const old=finnishPreviousProgramme(section);
+    return old==="fe8ac00c22bbe852bf87ad0784763de29f1fac66963f0bb7aff9228ba80689d1" || old===finnishPreviousProgramme(result);
+  },
+  parse(html,source,candidate,hash){
     const checked=new Date(source?.checkedAt??"");
     const day=Number.isFinite(checked.getTime())?local.format(checked):"";
-    check(candidate===id && source?.url===url && day>=from && day<=through && hash===digest,"venue or poster edition");
+    check(candidate===id && source?.url===url && day>=from && day<=through && (hash===digest || hash?.holiday===digest),"venue or poster edition");
     const $=load(html);
     $("[hidden],[aria-hidden=true i],template,script,style,[style*='display:none'],[style*='display: none']").remove();
     const main=$("main#c");
@@ -96,8 +128,12 @@ export const aarresaariHoursPool={
     const pos=components.index(heading.parent().get(0));
     const schedule=heading.parent().find(".panel-default").filter((_i,e)=>norm($(e).children("h2").text())==="Uimahalli");
     const pictureNodes=components.slice(0,pos).find(".col-image img").add(components.slice(0,pos).filter(".col-image").find("img")).toArray();
-    check(heading.length===1 && pos>0 && schedule.length===1 && pictureNodes.length===1 &&
-      $(pictureNodes[0]).attr("src")===poster,"current timetable advertises one reviewed image above pool accordion");
+    const oldImage=pictureNodes.length===1 && $(pictureNodes[0]).attr("src")===poster;
+    const knownTariff=day>="2026-12-31" && pictureNodes.length===2 && hash?.tariff===tariffDigest &&
+      $(pictureNodes[0]).attr("src")===poster && $(pictureNodes[1]).attr("src")===tariff &&
+      norm($(pictureNodes[1]).closest(".col-image").text())==="Aarresaaren hinnasto 1.1.2027 alkaen.";
+    check(heading.length===1 && pos>0 && schedule.length===1 && (oldImage || knownTariff),
+      "current timetable advertises one reviewed image above pool accordion or the exact reviewed tariff");
     const rows=schedule.find("tr").toArray().map(e=>$(e).children("td,th").toArray().map(c=>norm($(c).text())));
     const advice=schedule.find("p,li").toArray().map(e=>norm($(e).text())).filter(Boolean);
     check(same(rows,htmlWeek) && same(advice,rules),"regular swimming timetable or cutoff");

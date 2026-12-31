@@ -1,6 +1,26 @@
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const norwegianTicketReviews = [
   {
+    sectionId: "no-leknes-svommehall",
+    website: "https://www.vestvagoy.kommune.no/samfunn-og-fritid/fritid-frivillighet/svommehall-lofoten-arena/",
+    destination: ["Lofoten Arena svømmehall","Vestvågøy kommune","1860","Lofoten Arena svømmehall","Idrettsgata 56, 8370 Leknes","indoor",false],
+    url: "https://www.lofotenarena.com/priser",
+    checkedAt: "2026-12-31T05:58:00.000Z",
+    digest: "ce6f026635ce2f494a798f8982ed2990739b0ae83921832e08f253669ad04241",
+    proofs: [
+      "Spedbarn (0 til og med 2 år): kr 70 (inkludert badebleie) Barn (3–15 år): kr 135",
+      "Honnør (67 år og eldre), uføretrygdede (minst 50 % ufør) og studenter: kr 150 (studenter må fremvise gyldig studiebevis. Uføretrygdede må fremvise gyldig blått honnørkort). Voksen (fra 16 år): kr 190 Ikke badende: kr 75",
+      "Familiebilletter 3 personer (maks. 2 voksne): kr 445 4 personer (maks. 2 voksne): kr 560 5 personer (maks. 2 voksne): kr 675 6 personer (maks. 2 voksne): kr 690",
+      "Barn under 10 år må være i følge med en badende voksen (18 år eller eldre).",
+    ],
+    offer: {
+      title: "Priser",
+      scope: "Enkeltbilletter",
+      prices: ["Voksen fra 16 år 190 kr","Barn 3–15 år 135 kr","Barn 0–2 år 70 kr med badebleie","Honnør (67+), uføretrygdede (minst 50 %) og studenter 150 kr","Ikke-badende 75 kr","Familie med maks. to voksne: 3 personer 445 kr, 4 personer 560 kr, 5 personer 675 kr, 6 personer 690 kr"],
+      terms: ["Barn under 10 år må ha følge av en badende voksen fra 18 år.","Student: gyldig studiebevis. Uføretrygdet: gyldig blått honnørkort."],
+    },
+  },
+  {
     sectionId: "no-agotnes",
     url: "https://www.bvsk.no/publikumssvomming/",
     checkedAt: "2026-12-30T04:22:08.586Z",

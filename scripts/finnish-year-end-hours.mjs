@@ -1042,6 +1042,9 @@ export const finnishYearEndEditions = [
   { id: "fi-saimaan-rauhan-kylpyla", code: "405", name: "Saimaan Rauhan kylpylä",
     url: "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/saimaan-rauha/kylpyla-ja-hoidot/",
     proof: "036726dfdd00d65dbce19678dd75ad39aa55de93fe06c78a7b9775161d56b90d",
+    // The operator's current festive-page edition (December 31) retains
+    // both dated holiday and January ordinary pool/sauna windows.
+    alternate: "2ca159e25bf87eb5471c16ca63c708a3d28978438b95bf1090853cc5443a1347",
     previous: "2d73b3224ea7c56382d954fa74706af7cd54844984c01d501394e3ebffb0f03e",
     schedule: saimaanRauha },
   { id: "fi-leivonmaen-uimahalli", code: "172", name: "Leivonmäen uimahalli",

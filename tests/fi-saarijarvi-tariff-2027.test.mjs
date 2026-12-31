@@ -1,0 +1,25 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync as read } from "node:fs";
+import { finnishTariffArticle } from "../scripts/fi-ticket-documents-proof.mjs";
+import { finnishTicketPages } from "../scripts/fi-ticket-pages.mjs";
+import { finnishTicketDocuments,applyFinnishTicketDocument,applyReviewedFinnishTicketDocuments } from "../scripts/fi-ticket-documents.mjs";
+import facility from "./fixtures/fi-saarijarvi-tariff-2027/facility.json" with {type:"json"};
+const html=read(new URL("./fixtures/fi-saarijarvi-tariff-2027/prices.html",import.meta.url),"utf8");
+const before="2026-12-31T21:59:00Z",after="2026-12-31T22:01:00Z";
+test("Saarijärvi 2027 tariff requires effective local date and exact visible advertised JPEG",()=>{
+ const f=structuredClone(facility),s=f.sections[0],prior=structuredClone(s.admission);
+ const next=at=>finnishTicketDocuments("fi",f,at,true).find(p=>p.item.from==="2027-01-01");
+ assert.equal(next(before),undefined);
+ const page=next(after);assert.ok(page);
+ assert.equal(finnishTicketPages("fi",f,after,true).some(p=>p.item.from==="2027-01-01"),false);
+ assert.equal(applyReviewedFinnishTicketDocuments({market:"fi",facilities:[f]},after),false);
+ assert.ok(page.item.offer.prices.includes("Perhelippu 2 aikuista + 3 lasta 20 €"));
+ assert.equal(finnishTariffArticle(html,page.item).digest,page.item.digest);
+ assert.throws(()=>finnishTariffArticle(html.replace('<img alt=""','<img hidden alt=""'),page.item),/Hidden/u);
+ assert.notEqual(finnishTariffArticle(html.replace('<img alt=""','<img alt="changed"'),page.item).digest,page.item.digest);
+ assert.throws(()=>applyFinnishTicketDocument(page,s,{html,bytes:new Uint8Array([0])},after),/changed/u);
+ assert.deepEqual(s.admission,prior);
+ s.admission[0].checkedAt="2026-12-31T20:00:00Z";
+ assert.equal(next(after),undefined);
+});

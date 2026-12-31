@@ -90,6 +90,54 @@ const vantaa = {
 
 export const finnishTicketDocumentReviews = [
   {
+    "section": "fi-saarijarven-uimahalli",
+    "owner": "Saarijärven uimahalli",
+    "operator": "Saarijärvi",
+    "code": "729",
+    "name": "Saarijärven uimahalli",
+    "website": "https://api.lipas.fi/v1/sports-places/505960",
+    "address": "Sivulantie 6, 43100 SAARIJÄRVI",
+    "environment": "indoor",
+    "market": "fi",
+    "url": "https://saarijarvi.fi/wp-content/uploads/2026/12/Aarresaari-hinnasto-1.1.2027.jpg",
+    "listing": "https://saarijarvi.fi/kulttuuri-ja-vapaa-aika/liikunta/aarresaari/aukioloajatjahinnasto/",
+    "type": "image/jpeg",
+    "checkedAt": "2026-12-31T05:57:23.190Z",
+    "verifiedAt": "2026-12-31T05:57:23.190Z",
+    "digest": "4d138c56563ba582426ed3356df27f104c225965ed095ad4dabe84a9ac3f161e",
+    "sha256": "e2a54dc5650a058cd615df37e20de07ac5f7870de72087b48175eb16ad2d1c40",
+    "from": "2027-01-01",
+    "through": "2027-12-31",
+    "evidence": [
+      "Uudet hinnat tulevat voimaan 1.1.2027.",
+      "Aikuisten uintikertalipun hinta on jatkossa 7 euroa.",
+      "Lasten ja opiskelijoiden kertalipun uusi hinta on 4,50 euroa sekä eläkeläisten ja työttömien 5 euroa.",
+      "SwimTicketDocumentLink 551b1ade02f5a9bf3b3e8b3d69025f23a649489c5b6ed47c4e335ef0a0ebcc54 Aarresaaren hinnasto 1.1.2027 alkaen."
+    ],
+    "formerUrl": "https://saarijarvi.fi/kulttuuri-ja-vapaa-aika/liikunta/aarresaari/aukioloajatjahinnasto/",
+    "formerDigest": "7924329f0f5174b2d1febf79a7e73f07af4004be33f7ef6a5cefb306df6dc1cc",
+    "offer": {
+      "title": "Aarresaaren uintimaksut 1.1.2027 alkaen",
+      "prices": [
+        "Aikuiset 7 €",
+        "Lapset ja opiskelijat 4,50 €",
+        "Eläkeläiset ja työttömät 5 €",
+        "Perhelippu 2 aikuista + 3 lasta 20 €",
+        "Aikuisten uintikuukausikortti 60 €",
+        "Lasten 4–16 v. uintikausikortti kevät 50 €, syksy 50 €; 12 kk 90 €",
+        "Senioriuinti 65+ 12 kk 90 €",
+        "Seniori PLUS 12 kk 130 € (uinti ja kuntosali)",
+        "Aikuisen uinti + kuntosali kertakäynti 8,50 €"
+      ],
+      "terms": [
+        "Lasten vuosikortti ja seniorikortit myydään kassalta.",
+        "Aiemmin ostetut liput säilyvät voimassa entisin ehdoin.",
+        "Uimapuvun tai pyyhkeen vuokra 2,50 €, siru 6 €.",
+        "Muina aikoina kuin asiakaspalvelun aukioloaikoina liput ostetaan verkkokaupasta, OnTheMove-sovelluksella tai ladataan ennakkoon Aarresaari-kortille."
+      ]
+    }
+  },
+  {
     "facility": "fi-leppavaaran-uimahalli",
     "section": "fi-leppavaaran-maauimala",
     "owner": "Leppävaaran uimahalli",

@@ -74,3 +74,33 @@ test("Aarresaari treats an adjacent dated terse poster warning as pool-specific,
   assert.doesNotThrow(()=>get(fixture.replace('<h2>Yleiset aukioloajat</h2>','<h2>Yleiset aukioloajat</h2>'+sparse)));
   assert.doesNotThrow(()=>get(fixture.replace("</main>",sparse+"</main>")));
 });
+
+test("Aarresaari's newly linked tariff-only image needs its own exact byte proof, without replacing the holiday calendar",async()=>{
+  const tariff="https://saarijarvi.fi/wp-content/uploads/2026/12/Aarresaari-hinnasto-1.1.2027.jpg";
+  const tariffProof="e2a54dc5650a058cd615df37e20de07ac5f7870de72087b48175eb16ad2d1c40";
+  const current=new Date("2026-12-31T05:55:00Z"),source={...src,checkedAt:current.toISOString()};
+  const next=fixture.replace('<div class="col-faq col-content">','<div class="col-image col-content">Aarresaaren hinnasto 1.1.2027 alkaen.<img src="'+tariff+'"></div><div class="col-faq col-content">');
+  const proof={holiday:digest,tariff:tariffProof};
+  const r=p.parse(next,source,p.id,proof);
+  assert.deepEqual(span(r,"2026-12-31"),[[720,1170,false]]);
+  assert.deepEqual(span(r,"2027-01-01"),[]);
+  assert.deepEqual(span(r,"2027-01-03"),[[720,1020,false]]);
+  assert.deepEqual(span(r,"2027-01-07"),[[420,540,true],[720,1200,false]]);
+  assert.throws(()=>p.parse(next,source,p.id,digest),/reviewed image/);
+  assert.throws(()=>p.parse(next,source,p.id,{...proof,tariff:"wrong"}),/reviewed image/);
+  assert.throws(()=>p.parse(next.replace("Aarresaaren hinnasto 1.1.2027 alkaen.","Aarresaaren aukioloajat"),source,p.id,proof),/reviewed image/);
+  assert.throws(()=>p.parse(next.replace('<img src="'+tariff+'">','<img src="'+tariff+'"><img src="https://example.invalid/new.jpg">'),source,p.id,proof),/reviewed image/);
+  assert.throws(()=>p.parse(next.replace("</main>","<aside><p>Uimahalli on suljettu toistaiseksi.</p></aside></main>"),source,p.id,proof),/competing/);
+  const old=get(fixture);
+  const previous={id:p.id,name:"Saarijärven uimahalli",website:"https://api.lipas.fi/v1/sports-places/505960",address:"Sivulantie 6, 43100 SAARIJÄRVI",environment:"indoor",hours:old.hours,exceptions:old.exceptions,sources:{hours:src,hoursSupplement:old.hoursSupplement}};
+  assert.equal(p.ownsPrevious(previous,r,current),true);
+  previous.exceptions.push({from:"2027-01-07",to:"2027-01-07",kind:"swim",intervals:[]});
+  assert.equal(p.ownsPrevious(previous,r,current),false);
+  let requested=[];
+  const fetchImpl=async u=>{requested.push(String(u));return new Response(new Uint8Array([0xff,0xd8,0xff,0xd9]),{headers:{"content-type":"image/jpeg"}});};
+  await p.readPages({fetchImpl,canStartSource:()=>true,priorPage:async()=>next});
+  assert.deepEqual(requested,[poster,tariff]);
+  requested=[];
+  await p.readPages({fetchImpl,canStartSource:()=>true,priorPage:async()=>fixture});
+  assert.deepEqual(requested,[poster]);
+});

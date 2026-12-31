@@ -1,0 +1,382 @@
+[
+  {
+    "id": "no-bjerkvik-svommehall",
+    "name": "Bjerkvik svømmehall",
+    "municipality": "Narvik",
+    "municipalityCode": "1806",
+    "operator": "Narvik kommune",
+    "directory": "https://www.narvik.kommune.no/innbygger/tjenester/kultur-idrett-og-fritid/idrett-og-fritid/svommehaller/bjerkvik-svommehall/",
+    "sections": [
+      {
+        "id": "no-bjerkvik-svommehall",
+        "name": "Bjerkvik svømmehall",
+        "website": "https://www.narvik.kommune.no/innbygger/tjenester/kultur-idrett-og-fritid/idrett-og-fritid/svommehaller/bjerkvik-svommehall/",
+        "environment": "indoor",
+        "address": "Nattmålsveien 11, 8530 Bjerkvik",
+        "location": [
+          68.5527519,
+          17.5541609
+        ],
+        "hours": [
+          {
+            "label": "Publikumsbading",
+            "kind": "swim",
+            "week": [
+              [],
+              [
+                {
+                  "start": 1020,
+                  "end": 1140
+                },
+                {
+                  "start": 1140,
+                  "end": 1260,
+                  "restricted": true
+                }
+              ],
+              [],
+              [
+                {
+                  "start": 1020,
+                  "end": 1140
+                },
+                {
+                  "start": 1140,
+                  "end": 1260,
+                  "restricted": true
+                }
+              ],
+              [],
+              [],
+              []
+            ],
+            "validFrom": "2026-12-07",
+            "validTo": "2026-12-20",
+            "source": {
+              "url": "https://www.narvik.kommune.no/innbygger/tjenester/kultur-idrett-og-fritid/idrett-og-fritid/svommehaller/bjerkvik-svommehall/",
+              "checkedAt": "2026-12-07T19:37:28.047Z"
+            },
+            "notes": []
+          }
+        ],
+        "exceptions": [],
+        "holidays": [],
+        "notices": [],
+        "pools": [
+          {
+            "name": "25 m basseng",
+            "length": 25,
+            "kind": "lap"
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": true,
+            "source": {
+              "url": "https://www.narvik.kommune.no/innbygger/tjenester/kultur-idrett-og-fritid/idrett-og-fritid/svommehaller/bjerkvik-svommehall/",
+              "checkedAt": "2026-12-07T19:37:28.047Z"
+            }
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": null
+          }
+        },
+        "sources": {
+          "facts": {
+            "url": "https://www.narvik.kommune.no/innbygger/tjenester/kultur-idrett-og-fritid/idrett-og-fritid/svommehaller/bjerkvik-svommehall/",
+            "checkedAt": "2026-12-07T19:37:28.047Z"
+          },
+          "hours": {
+            "url": "https://www.narvik.kommune.no/innbygger/tjenester/kultur-idrett-og-fritid/idrett-og-fritid/svommehaller/bjerkvik-svommehall/",
+            "checkedAt": "2026-12-07T19:37:28.047Z"
+          },
+          "poolMeasurements": {
+            "url": "https://www.narvik.kommune.no/innbygger/tjenester/kultur-idrett-og-fritid/idrett-og-fritid/svommehaller/bjerkvik-svommehall/",
+            "checkedAt": "2026-12-07T19:37:28.047Z"
+          },
+          "visit": {
+            "url": "https://www.narvik.kommune.no/innbygger/tjenester/kultur-idrett-og-fritid/idrett-og-fritid/svommehaller/bjerkvik-svommehall/",
+            "checkedAt": "2026-12-10T23:10:00.000Z"
+          }
+        },
+        "booking": [],
+        "schedules": [],
+        "visit": {
+          "notes": [
+            "Kommunen oppgir gjennomsnittlig vanntemperatur på ca. 27,5 °C. Temperaturen varierer med forholdene.",
+            "Badetiden er én time. Garderobeskap kan låses med en 10-kroning."
+          ],
+          "links": [
+            {
+              "title": "Åpningstider og adgang",
+              "url": "https://www.narvik.kommune.no/innbygger/tjenester/kultur-idrett-og-fritid/idrett-og-fritid/svommehaller/bjerkvik-svommehall/"
+            },
+            {
+              "title": "Priser og kontakt – Narvik kommune",
+              "url": "https://www.narvik.kommune.no/innbygger/tjenester/kultur-idrett-og-fritid/idrett-og-fritid/svommehaller/priser-og-kontaktinformasjon/"
+            }
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://www.narvik.kommune.no/handlers/bv.ashx/id1f5041d-d242-4940-b859-e9135738d2da/w1200/q202/kce1bf3bd44aa/bjerkvik-svommehall-1.jpg",
+            "source": "https://www.narvik.kommune.no/innbygger/tjenester/kultur-idrett-og-fritid/idrett-og-fritid/svommehaller/bjerkvik-svommehall/",
+            "publisher": "Narvik kommune",
+            "caption": "Simbassäng",
+            "cover": true
+          }
+        ],
+        "admission": [
+          {
+            "url": "https://www.narvik.kommune.no/innbygger/tjenester/kultur-idrett-og-fritid/idrett-og-fritid/svommehaller/priser-og-kontaktinformasjon/",
+            "checkedAt": "2026-12-12T12:03:21.362Z",
+            "title": "Priser og billetter",
+            "scope": "Narvik kommune · pris per time",
+            "prices": [
+              "Voksen 125 kr · barn 70 kr · student og honnør 92 kr",
+              "Familie med to voksne og to barn under 10 år 270 kr"
+            ],
+            "terms": [
+              "Barn under 5 år bader gratis sammen med en voksen."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "no-leknes-svommehall",
+    "name": "Lofoten Arena svømmehall",
+    "municipality": "Vestvågøy",
+    "municipalityCode": "1860",
+    "operator": "Vestvågøy kommune",
+    "directory": "https://www.vestvagoy.kommune.no/samfunn-og-fritid/fritid-frivillighet/svommehall-lofoten-arena/",
+    "sections": [
+      {
+        "id": "no-leknes-svommehall",
+        "name": "Lofoten Arena svømmehall",
+        "website": "https://www.vestvagoy.kommune.no/samfunn-og-fritid/fritid-frivillighet/svommehall-lofoten-arena/",
+        "environment": "indoor",
+        "address": "Idrettsgata 56, 8370 Leknes",
+        "location": [
+          68.1461176,
+          13.620015
+        ],
+        "hours": [],
+        "holidays": [],
+        "exceptions": [],
+        "notices": [],
+        "pools": [],
+        "amenities": {
+          "sauna": {
+            "available": null
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": null
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://www.vestvagoy.kommune.no/samfunn-og-fritid/fritid-frivillighet/svommehall-lofoten-arena/",
+            "checkedAt": ""
+          },
+          "facts": {
+            "url": "https://www.vestvagoy.kommune.no/samfunn-og-fritid/fritid-frivillighet/svommehall-lofoten-arena/",
+            "checkedAt": "2026-12-07T16:28:21.617Z"
+          },
+          "directory": {
+            "url": "https://svom.no/svommehall/leknes-svommehall",
+            "checkedAt": "2026-12-07T16:28:21.617Z"
+          }
+        },
+        "visit": {
+          "notes": [],
+          "links": [
+            {
+              "title": "Se åpningstider og adgang",
+              "url": "https://www.vestvagoy.kommune.no/samfunn-og-fritid/fritid-frivillighet/svommehall-lofoten-arena/"
+            }
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://www.vestvagoy.kommune.no/handlers/bv.ashx/i83d8a166-ab07-4d54-a88b-5cd5280b0769/w1200/q7859/k56462465fefb/lofotenarena_foto-dorota-milewicz_2-dm_07380.jpg",
+            "source": "https://www.vestvagoy.kommune.no/samfunn-og-fritid/fritid-frivillighet/svommehall-lofoten-arena/",
+            "publisher": "Vestvågøy kommune",
+            "caption": "Simbassäng",
+            "cover": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "no-slatthaughallen",
+    "name": "Slåtthaughallen",
+    "municipality": "Bergen",
+    "municipalityCode": "4601",
+    "operator": "Bergen kommune",
+    "directory": "https://svom.no/svommehaller",
+    "sections": [
+      {
+        "id": "no-slatthaughallen",
+        "name": "Slåtthaughallen",
+        "website": "https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",
+        "environment": "indoor",
+        "address": "Slåtthaugvegen 142, 5222 Nesttun",
+        "location": [
+          60.3084016,
+          5.3592117
+        ],
+        "hours": [
+          {
+            "label": "Publikumsbading",
+            "kind": "swim",
+            "week": [
+              [],
+              [
+                {
+                  "start": 1080,
+                  "end": 1290
+                }
+              ],
+              [],
+              [
+                {
+                  "start": 1080,
+                  "end": 1290
+                }
+              ],
+              [],
+              [
+                {
+                  "start": 600,
+                  "end": 870
+                }
+              ],
+              [
+                {
+                  "start": 600,
+                  "end": 870
+                }
+              ]
+            ],
+            "validFrom": "2026-12-07",
+            "validTo": "2026-12-22",
+            "source": {
+              "url": "https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",
+              "checkedAt": "2026-12-07T18:50:06.473Z"
+            },
+            "notes": []
+          }
+        ],
+        "holidays": [],
+        "exceptions": [
+          {
+            "from": "2026-12-17",
+            "to": "2026-12-17",
+            "kind": "swim",
+            "floor": 1140
+          }
+        ],
+        "notices": [],
+        "pools": [
+          {
+            "name": "Hovedbasseng",
+            "kind": "lap",
+            "length": 25
+          }
+        ],
+        "amenities": {
+          "sauna": {
+            "available": null
+          },
+          "hotTub": {
+            "available": null
+          },
+          "gym": {
+            "available": null
+          },
+          "classes": {
+            "available": null
+          },
+          "accessible": {
+            "available": true,
+            "source": {
+              "url": "https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",
+              "checkedAt": "2026-12-07T18:50:06.463Z"
+            }
+          }
+        },
+        "schedules": [],
+        "booking": [],
+        "sources": {
+          "hours": {
+            "url": "https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",
+            "checkedAt": "2026-12-07T18:50:06.473Z"
+          },
+          "facts": {
+            "url": "https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",
+            "checkedAt": "2026-12-07T16:28:21.617Z"
+          },
+          "directory": {
+            "url": "https://svom.no/svommehall/slatthaughallen",
+            "checkedAt": "2026-12-07T16:28:21.617Z"
+          },
+          "poolMeasurements": {
+            "url": "https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",
+            "checkedAt": "2026-12-07T18:50:06.463Z"
+          }
+        },
+        "visit": {
+          "notes": [
+            "17. desember starter publikumsbadingen kl. 19.00."
+          ],
+          "links": [
+            {
+              "title": "Se åpningstider og adgang",
+              "url": "https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller"
+            }
+          ]
+        },
+        "photos": [
+          {
+            "url": "https://st-bergenvestsvoemmeklubb.nf.cdn.netflexapp.com/media/rc/856x482/1748415532/20250525t084737-fanacup-pa4-3608.jpg",
+            "source": "https://www.bvsk.no/artikkel/fana-sparebank-cup-2025-svoemmefest-i-slaatthaughallen/",
+            "publisher": "bvsk.no",
+            "caption": "Simbassäng",
+            "cover": true
+          }
+        ],
+        "admission": [
+          {
+            "url": "https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",
+            "checkedAt": "2026-12-12T09:52:42.324Z",
+            "title": "Priser og billetter",
+            "scope": "Enkeltbilletter i kommunale svømmehaller",
+            "prices": [
+              "Voksen 145 kr · ungdom 13–19 år og honnør 75 kr · barn 4–12 år 50 kr"
+            ],
+            "terms": [
+              "Barn under 12 år må ha følge av en voksen. Inntil to barn under 4 år går gratis med én betalende voksen."
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

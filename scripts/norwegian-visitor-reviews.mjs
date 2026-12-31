@@ -1,6 +1,15 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
   {
+    sectionId: "no-leknes-svommehall",
+    website: "https://www.vestvagoy.kommune.no/samfunn-og-fritid/fritid-frivillighet/svommehall-lofoten-arena/",
+    destination: ["Lofoten Arena svømmehall","Vestvågøy kommune","1860","Lofoten Arena svømmehall","Idrettsgata 56, 8370 Leknes","indoor",false],
+    url: "https://www.lofotenarena.com/om-oss",
+    checkedAt: "2026-12-31T05:58:00.000Z",
+    digest: "1e0cc28d193e0e2115d2949217d38c00234977383cb8f543c498fa74b1180fb0",
+    amenities: { hotTub: "babybasseng, jacuzzi, kuldekulp" },
+  },
+  {
     sectionId: "no-austevollbadet",
     website: "https://www.austevollbadet.no/",
     destination: ["Austevollbadet","Austevollbadet","4625","Austevollbadet","Prestanesvegen 51, 5392 Storebø","indoor",false],

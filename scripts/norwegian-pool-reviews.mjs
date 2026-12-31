@@ -1,6 +1,31 @@
 // Individual basin details as shown on the operator page at the listed review date.
 export const norwegianPoolReviews = [
   {
+    sectionId: "no-leknes-svommehall",
+    website: "https://www.vestvagoy.kommune.no/samfunn-og-fritid/fritid-frivillighet/svommehall-lofoten-arena/",
+    destination: ["Lofoten Arena svømmehall","Vestvågøy kommune","1860","Lofoten Arena svømmehall","Idrettsgata 56, 8370 Leknes","indoor",false],
+    url: "https://www.lofotenarena.com/om-oss",
+    checkedAt: "2026-12-31T05:58:00.000Z",
+    digest: "1e0cc28d193e0e2115d2949217d38c00234977383cb8f543c498fa74b1180fb0",
+    inventory: [],
+    pools: [
+      { name: "Hovedbasseng", kind: "lap", add: true, measuredLength: 25, proof: "25-meters svømmebasseng" },
+      { name: "Terapibasseng", kind: "leisure", add: true, proof: "terapibasseng" },
+      { name: "Babybasseng", kind: "leisure", add: true, proof: "babybasseng" },
+      { name: "Jacuzzi", kind: "leisure", add: true, proof: "jacuzzi" },
+      { name: "Kuldekulp", kind: "leisure", add: true, proof: "kuldekulp" },
+    ],
+  },
+  {
+    sectionId: "no-bjerkvik-svommehall",
+    destination: ["Bjerkvik svømmehall","Narvik kommune","1806","Bjerkvik svømmehall","Nattmålsveien 11, 8530 Bjerkvik","indoor",false],
+    url: "https://www.narvik.kommune.no/innbygger/tjenester/kultur-idrett-og-fritid/idrett-og-fritid/svommehaller/bjerkvik-svommehall/",
+    checkedAt: "2026-12-31T05:58:00.000Z",
+    digest: "3bbffd6c74813a26ff037c5a8b2c13eda3fb064ea0a808b76478e594b09b1e5a",
+    pools: [{ name: "25 m basseng", kind: "lap", length: 25, temperatureApproximate: 27.5,
+      proof: "Vanntemperaturen ligger på rundt 27,5 grader i snitt." }],
+  },
+  {
     sectionId:"no-brattvag-svommehall",
     website:"https://bra-svom.com/",
     destination:["Brattvåg svømmehall","Brattvåg Svømmeklubb","1508","Brattvåg svømmehall","Dalevegen, 6270 Brattvåg","indoor",false],
