@@ -10,7 +10,8 @@ const fixtures=new Map([
 async function run(id,day,html=fixtures.get(id),previous,fail=false){
   const section={id}, failures=[];
   await refreshAdmission([{name:id,sections:[section]}],rules,new Map(previous?[[id,previous]]:[]),async url=>{
-    if(fail||url!==rules[id][0].url)throw Error("unavailable fixture");
+    const active=rules[id].filter(rule=>(!rule.validFrom||day>=rule.validFrom)&&(!rule.validTo||day<=rule.validTo));
+    if(fail||(id==="trelleborgs-badhus" ? !active.some(rule=>url===rule.url&&rule.format!=="pdf") : url!==rules[id][0].url))throw Error("unavailable fixture");
     return html;
   },async(key,task)=>{try{return await task()}catch{failures.push(key);}},day+"T09:00:00Z",day);
   return {section,failures};
@@ -44,10 +45,12 @@ test("Värnamo's same caption exists in both accordions; retain exact local-year
   assert.deepEqual(price(failure).prices,[]);
 });
 test("Trelleborg and Grums only publish the newly dated 2027 tariffs after local rollover",async()=>{
-  for(const id of ["trelleborgs-badhus","grums-bad-och-sport"]){
-    const {section:old}=await run(id,"2026-12-31");
-    assert.deepEqual(price(old).prices,[]);
-  }
+  const {section:oldTrelleborg}=await run("trelleborgs-badhus","2026-12-31");
+  // The newly reviewed 2026 authority is a different PDF, not the 2027
+  // HTML fixture. Without the matching PDF the prior date remains unknown.
+  assert.ok(!oldTrelleborg.admission?.some(a=>a.prices?.length));
+  const {section:oldGrums}=await run("grums-bad-och-sport","2026-12-31");
+  assert.deepEqual(price(oldGrums).prices,[]);
   const {section:t}=await run("trelleborgs-badhus","2027-01-01");
   assert.ok(price(t).prices.includes("Vuxen (från 18 år) – Enkelbiljett: 80 kronor"));
   assert.equal(price(t).prices.length,5);

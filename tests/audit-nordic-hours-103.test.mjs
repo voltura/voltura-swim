@@ -1002,6 +1002,7 @@ test("Norwegian first programmes start from exact blank venues and keep unverifi
     const section = {
       id, name: spec.name, website, environment: spec.environment ?? "indoor", address: spec.address, location: spec.location,
       hours: [], exceptions: [], holidays: [], sources: { hours: { url: website, checkedAt: "" } },
+      ...(spec.publicBooking ? { reservationOnly: true, nonPublicAccess: "bookingRequired", booking: [{ url: spec.publicBooking }] } : {}),
     };
     const f = { id, name: spec.name, municipalityCode: spec.code, operator: spec.operator, sections: [section] };
     const route = nordicRoute("no", f, new Date(checkedAt));
@@ -1010,7 +1011,8 @@ test("Norwegian first programmes start from exact blank venues and keep unverifi
     planNordicSections(route, f, (...item) => plan.push(item));
     assert.ok(plan.some(([key, field, , url]) => key === id && field === "hours" && url === spec.url));
     assert.ok(pool.matches(f, { ...section, ...result, sources: { hours: source } }), id);
-    assert.equal(pool.matches(f, { ...section, reservationOnly: true }), false, id);
+    assert.equal(pool.matches(f, { ...section, reservationOnly: !spec.publicBooking }), false, id);
+    if (spec.publicBooking) assert.equal(pool.matches(f, { ...section, booking: undefined }), false, id);
     assert.equal(pool.matches(f, { ...section, website: "https://different.example" }), false, id);
     assert.equal(pool.matches(f, { ...section, exceptions: [{ from: "2027-01-03", to: "2027-01-03", intervals: [] }] }), false, id);
     assert.equal(pool.matches(f, { ...section, environment: "outdoor" }), false, id);

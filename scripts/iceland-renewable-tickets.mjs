@@ -1050,13 +1050,17 @@ const tariffs = [
     ],
   },
   {
-    url: "https://www.gogg.is/static/one/attachments/609.-fundur-mal-nr.-02-gjaldskra-ithrottamidstodvarinnar-borg-2026-04.02.2026.pdf",
-    checkedAt: "2026-12-30T09:22:17.675Z",
-    digest: "511778bb92772d808801a218cf826fd8b75b01d88f1f8f29948da12856347b28",
-    proofs: ["Gjaldskrá Íþróttamiðstöðvarinnar Borg verður eftirfarandi árið 2026: Sund, ræktarsalur, íþróttasalur 18-67 ára Stakt gjald: 1.500.- kr.","0-9 ára: frítt* 10 – 17 ára stakt gjald: 500.- kr.*","Aldurstakmark í ræktarsal: 14 ára á árinu Sund, ræktarsalur, íþróttasalur eldri borgarar 67+ Stakt gjald: 350.- kr.","Sund, ræktarsalur, íþróttasalur öryrkjar Frítt"],
+    // Council approved the unchanged 2027 tariff at meeting 627 (2 December 2026).
+    // https://www.gogg.is/is/stjornsysla/fundargerdir/sveitarstjorn/955
+    url: "https://www.gogg.is/static/one/attachments/627.-fundur-mal-nr-3-e-gjaldskra_ithrottamidstod_2027.pdf",
+    checkedAt: "2026-12-31T10:22:17.564Z",
+    digest: "68a35f28dbe25710f91e41f89019aafa40c1f5df7a795560366924b8f7083e97",
+    proofs: ["ÍÞRÓTTAMIÐSTÖÐIN BORG GJALDSKRÁ 2027 FULLORÐNIR · 18 – 67 ÁRA Stakt gjald 1.500 kr.","BÖRN OG UNGMENNI 0 – 9 ára Frítt* Stakt gjald · 10 – 17 ára 500 kr.*","ELDRI BORGARAR · 67+ Stakt gjald 350 kr.","ÖRYRKJAR Aðgangur Frítt","Leiga á sundfötum / handklæði (hvort um sig) 800 kr."],
     pdfPage: 1,
-    until: "2026-12-31T00:00:00Z",
+    from: "2027-01-01T00:00:00Z",
+    until: "2027-12-31T00:00:00Z",
     previous: {"url":"https://www.gogg.is/static/one/attachments/609.-fundur-mal-nr.-02-gjaldskra-ithrottamidstodvarinnar-borg-2026-04.02.2026.pdf","checkedAt":"2026-12-11T12:52:06.646Z","title":"Gjaldskrá Íþróttamiðstöðvarinnar Borg 2026","scope":"Stakur aðgangur í sundlaug","prices":["Fullorðnir 1.500 ISK","10–17 ára 500 ISK","0–9 ára frítt","67 ára og eldri 350 ISK","Öryrkjar frítt"],"terms":["Gjaldskrá setur sund, ræktarsal og íþróttasal í sama flokk. Aldurstakmark í ræktarsal er 14 ár á almanaksárinu."]},
+    offer: {"title":"Gjaldskrá Íþróttamiðstöðvarinnar Borg 2027","scope":"Stakur aðgangur í sundlaug 2027","prices":["Fullorðnir 1.500 ISK","10–17 ára 500 ISK","0–9 ára frítt","67 ára og eldri 350 ISK","Öryrkjar frítt"],"terms":["Gjaldskrá skarast við 67 ára aldur (fullorðnir eru merktir 18–67 ára og eldri borgarar 67+); staðfestið við afgreiðslu ef þið eruð 67 ára.","Valfrjáls handklæða- eða sundfataleiga 800 ISK hvort."]},
     venues: [
       {
         sectionId: "is-sundlaugin-borg",
@@ -1156,11 +1160,13 @@ const tariffs = [
   },
   {
     url: "https://www.seltjarnarnes.is/is/stjornsysla/fjarmal/gjaldskrar",
-    checkedAt: "2026-12-30T09:22:18.934Z",
-    digest: "181d43a2f2bb891dac4f731fe84ad0aff5903801e5116859c26b26598342a407",
-    proofs: ["Fullorðnir frá 18 ára Stakur 10 skipta* 30 skipta** 3ja mán. kort 1/2 árs kort Árskort 1.300","Börn yngri en 18 ára fá frítt í sund Eldri borgarar, 67 ára og eldri fá frítt í sund","Leiga sundfata 2500 kr. og 1500 kr. endurgreiddar við skil. Leiga handklæðis 2500 kr. og 1500 kr. endurgreiddar við skil."],
-    until: "2026-12-31T00:00:00Z",
+    checkedAt: "2026-12-31T10:19:23.944Z",
+    digest: "1b9519cbddf2b316a4fc08dfa018869fc174c4185966398d14bd5a12b23cb31a",
+    proofs: ["Gjaldskrá Sundlaugar Seltjarnarness gildir frá 1. janúar 2027 Fullorðnir frá 18 ára Stakur 10 skipta* 30 skipta** 3ja mán. kort 1/2 árs kort Árskort 1.350","Börn yngri en 18 ára fá frítt í sund Eldri borgarar, 67 ára og eldri fá frítt í sund","Leiga sundfata 2500 kr. og 1500 kr. endurgreiddar við skil. Leiga handklæðis 2500 kr. og 1500 kr. endurgreiddar við skil."],
+    from: "2027-01-01T00:00:00Z",
+    until: "2027-12-31T00:00:00Z",
     previous: {"url":"https://www.seltjarnarnes.is/is/stjornsysla/fjarmal/gjaldskrar","checkedAt":"2026-12-11T14:08:09.061Z","title":"Gjaldskrá sundlaugar Seltjarnarness 2026","scope":"Stakur aðgangur í sundlaug","prices":["Fullorðnir 1.300 ISK","Yngri en 18 ára frítt","67 ára og eldri frítt"],"terms":["Sundfata- eða handklæðaleiga kostar 2.500 ISK við afhendingu. 1.500 ISK endurgreiðast við skil."]},
+    offer: {"title":"Gjaldskrá sundlaugar Seltjarnarness 2027","scope":"Stakur aðgangur í sundlaug 2027","prices":["Fullorðnir 1.350 ISK","Yngri en 18 ára frítt","67 ára og eldri frítt"],"terms":["Sundfata- eða handklæðaleiga kostar 2.500 ISK við afhendingu. 1.500 ISK endurgreiðast við skil."]},
     venues: [
       {
         sectionId: "is-seltjarnarneslaug",
@@ -1238,13 +1244,17 @@ const tariffs = [
     ],
   },
   {
-    url: "https://www.stykkisholmur.is/static/files/gjaldskrar/2026/gjaldskra-ithrottahuss-og-sundlaugar.pdf",
-    checkedAt: "2026-12-30T09:22:19.070Z",
-    digest: "9e9ab549d832dbb66dd86aa0b2425eb8dc738a19fef059f4879010d11381e336",
-    proofs: ["Sundlaug 2026 2025 2024 Fullorðnir 1.750 kr 1.500 kr 1.300 kr Börn 550 kr","Leiga á handklæði 1.000 kr 1.000 kr 950 kr Leiga á sundfatnaði 1.000 kr 1.000 kr 950 kr","Stakt gjald eldri borgarar og öryrkjar 900 kr"],
-    pdfPage: 1,
-    until: "2026-12-31T00:00:00Z",
+    // Final 2027 municipal tariff, approved by council on 10 December 2026.
+    url: "https://www.stykkisholmur.is/static/files/gjaldskrar/2027/gjaldskra_2027_lokaskjal-vefur.pdf",
+    checkedAt: "2026-12-31T10:20:42.693Z",
+    digest: "46ac4770289505a953a2216e457e534859d5ffa7772ce3b2c2702b3acce0b170",
+    proofs: ["Sundlaug Gjaldaliður 2026 2027 Fullorðnir 1.750 1.793 Stakt gjald eldri borgarar og öryrkjar 900 922 Börn 550 563","Leiga á handklæði 1.000 1.025 Leiga á sundfatnaði 1.000 1.025"],
+    pdfPage: 11,
+    effectiveDateProof: {"pdfPage":1,"proof":"Gjaldskrá Sveitarfélagsins Stykkishólms 2027 Lagt fram á bæjarráðsfundi 3. desember 2026. Samþykkt á fundi bæjarstjórnar 10. desember 2026."},
+    from: "2027-01-01T00:00:00Z",
+    until: "2027-12-31T00:00:00Z",
     previous: {"url":"https://www.stykkisholmur.is/static/files/gjaldskrar/2026/gjaldskra-ithrottahuss-og-sundlaugar.pdf","title":"Samþykkt gjaldskrá sundlaugar Stykkishólms 2026","checkedAt":"2026-12-11T13:39:43.701Z","scope":"Stakur aðgangur í sundlaug","prices":["Fullorðnir 1.750 ISK","Börn 550 ISK","Eldri borgarar og öryrkjar 900 ISK"],"terms":["Valfrjáls handklæða- eða sundfataleiga 1.000 ISK hvort."]},
+    offer: {"title":"Samþykkt gjaldskrá sundlaugar Stykkishólms 2027","scope":"Stakur aðgangur í sundlaug 2027","prices":["Fullorðnir 1.793 ISK","Börn 563 ISK","Eldri borgarar og öryrkjar 922 ISK"],"terms":["Valfrjáls handklæða- eða sundfataleiga 1.025 ISK hvort."]},
     venues: [
       {
         sectionId: "is-sundlaug-stykkisholms",

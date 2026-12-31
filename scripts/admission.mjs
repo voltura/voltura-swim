@@ -4,6 +4,7 @@ import { municipalAccordionRows } from "./municipal-accordion.mjs";
 import { bookVisitProductRows, shownBookVisitNode, canonical, only } from "./swedish-day-pass-hours.mjs";
 import { readAdmissionPdf } from "./admission-pdf.mjs";
 import { normal } from "./stockholm.mjs";
+import { collectFilbornaAdmission } from "./filborna-admission.mjs";
 
 const headings = "h1,h2,h3,h4,h5,h6";
 const defaultRows = "tr,p,li";
@@ -299,6 +300,8 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
     if (rule.pdfTable && active) {
       values.prices = await readAdmissionPdf(bytes, rule.pdfTable);
     }
+  } else if (rule.format === "filbornaFaq" || rule.format === "filbornaNews") {
+    if (active) values = await collectFilbornaAdmission(rule, fetchOfficial);
   } else if (active && rule.format === "hogbyDaySpa") {
     const { from } = hogbyDaySpaService(await fetchOfficial(rule.url), "badpaket");
     values = { prices: ["Från " + from + " kr"], terms: [] };

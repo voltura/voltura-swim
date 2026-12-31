@@ -197,7 +197,7 @@ const day = value => value === "?" ? null : value === "-" ? [] :
   value.split("+").map(part => {
     const [range, qualification] = part.split("/");
     const note = { women: "Naisten vuoro", men: "Miesten vuoro", residents: "Kuntalaisille",
-      withMember: "Vain jäsenen seurassa", reserved: "Varaus vaaditaan" }[qualification];
+      withMember: "Vain jäsenen seurassa", reserved: "Varaus vaaditaan", adults: "Vain aikuisille" }[qualification];
     if (qualification && !note) throw Error("Unknown sauna shift");
     return { ...parseInterval(range), ...(note && { restricted: true, note }) };
   });
@@ -226,7 +226,9 @@ export function saunaHours(review) {
       return facility.id === id && facility.municipalityCode === review.code &&
         facility.sections.length === 1 && section.id === id && section.name === review.name &&
         section.website === (review.website ?? url) && section.environment === review.environment &&
-        Boolean(section.reservationOnly) === Boolean(review.booking) &&
+        (Boolean(section.reservationOnly) === Boolean(review.booking) ||
+          review.allowBookingMigration === true && !section.reservationOnly && section.sources.hours?.url === previous &&
+          saunaTimetableKey(section) === review.prior) &&
         !section.nonPublicAccess && !section.memberSwimming && !section.closure &&
         [previous, url].includes(section.sources.hours?.url) &&
         (!section.sources.hoursSupplement || section.sources.hoursSupplement.url === supplement?.url);
@@ -238,14 +240,27 @@ export function saunaHours(review) {
           supplement && (!extraHtml || saunaDocument(extraHtml, id === "fi-loyly-helsinki" ? review : undefined, source).digest !== supplement.proof)) {
         throw Error(id + " public sauna programme needs review");
       }
+      const bookable=intervals=>{
+        if(review.bookablePublic)for(const interval of intervals??[]) {
+          if(interval.restricted&&interval.note==="Varaus vaaditaan")interval.publicBookable=true;
+        }
+        return intervals;
+      };
       const programme = (kind, label, rows, notes = []) =>
         ({ kind, label, ...(kind === "swim" && { facilityOnly: true }),
           week: rows, validFrom: from, validTo: through, notes, source });
       // These windows describe the named public session, never a promise
       // of lap swimming, private hire availability or unrestricted entry.
-      const sessions = review.sessions.map(({ label, times, notes, start = from, end = through }) => {
+      const sessions = review.sessions.map(({ label, times, notes, useSupplement, waterOpen, start = from, end = through }) => {
         if (start < from || end > through || end < start) throw Error("Invalid Finnish sauna season");
-        return { ...programme("swim", label, week(times), notes), validFrom: start, validTo: end };
+        const rows=week(times).map(bookable);
+        const group={ ...programme("swim", label, rows, notes), validFrom: start, validTo: end };
+        if(waterOpen)delete group.facilityOnly;
+        if(useSupplement){
+          if(!supplement)throw Error("Missing named sauna programme proof");
+          group.source={url:supplement.url,checkedAt:source.checkedAt};
+        }
+        return group;
       });
       const entry = review.entry ? week(review.entry) : Array(7).fill(null);
       const hours = [...sessions, programme("entry", review.entryLabel ??
@@ -259,7 +274,7 @@ export function saunaHours(review) {
         else if (times === "-") exceptions.push({ ...bounds, intervals: [] });
         else {
           const [open, last] = times.split(" ");
-          exceptions.push({ ...bounds, kind: "swim", intervals: day(open) });
+          exceptions.push({ ...bounds, kind: "swim", intervals: bookable(day(open)) });
           if (last) exceptions.push({ ...bounds, kind: "entry", intervals: day(last) });
           else if (review.entry) exceptions.push({ ...bounds, kind: "entry", unconfirmed: true });
         }
@@ -272,7 +287,7 @@ export function saunaHours(review) {
           if (sessions.filter(s => s.label === label && s.validFrom <= date && date <= s.validTo).length !== 1)
             throw Error("Unknown or expired sauna programme");
           exceptions.push({from: date, to: date, kind: "swim", label,
-            ...(times === "?" ? {unconfirmed: true} : {intervals: day(times)})});
+            ...(times === "?" ? {unconfirmed: true} : {intervals: bookable(day(times))})});
         }
       }
       for (const date of holidays) {
@@ -284,6 +299,7 @@ export function saunaHours(review) {
       return { hours, exceptions, ...(supplement &&
         { hoursSupplement: { url: supplement.url, checkedAt: source.checkedAt } }) };
     },
+    ...(review.allowBookingMigration && {applyDetails(_facility,section) { section.reservationOnly=true; }}),
     ownsPrevious(section, replacement, now) {
       const stamps = [section.sources.hours, section.sources.hoursSupplement, ...section.hours.map(h => h.source)];
       if (stamps.some(source => source?.checkedAt && !(Date.parse(source.checkedAt) <= +new Date(now)))) return false;

@@ -2,6 +2,41 @@
 // operator, venue and complete visible article before updating its date.
 export const icelandOperatorAmenities = [
   {
+    sectionId: "is-selarlaug",
+    destination: ["Selárlaug","","7502","Selárlaug","Selárdal, 690 Vopnafirði","outdoor",false],
+    url: "https://www.vopnafjardarhreppur.is/thjonusta/ithrottir-og-tomstundir/sundlaug",
+    checkedAt: "2026-12-31T10:24:01.400Z",
+    digest: "6783c338b54b50237f2ac2b2af6a912b0ba00badbdd2a22ebde58ea09e6047a2",
+    amenities: { relaxArea: "Þar er nestisaðstaða og stór sólpallur ásamt rúmgóðum heitum potti og barnalaug." },
+  },
+  {
+    sectionId: "is-sundlaug-patreksfjardar",
+    destination: ["Sundlaug Patreksfjarðar","","4604","Sundlaug Patreksfjarðar","Aðalstræti 55, 450 Patreksfirði","outdoor",false],
+    website: "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/brattahlid/",
+    url: "https://laug.is/laug/sundlaug-patreksfjardar",
+    checkedAt: "2026-12-31T10:24:01.993Z",
+    digest: "4a6bd5f3af4d005a8319951706918465c282c61c86cbd67891c11f8dfe882f4d",
+    amenities: { relaxArea: "Laugin er með góðu sólbaðssvæði og útsýni yfir Patreksfjörð." },
+  },
+  {
+    sectionId: "is-sundlaug-egilsstada",
+    destination: ["Sundlaug Egilsstaða","","7400","Sundlaug Egilsstaða","Tjarnarbraut 26, 700 Egilsstöðum","outdoor",false],
+    website: "https://www.mulathing.is/is/thjonusta/ithrottir-og-fristundir/ithrottamidstod",
+    url: "https://laug.is/laug/sundlaug-egilsstada",
+    checkedAt: "2026-12-31T10:14:33.449Z",
+    digest: "f70434e49db2f7750eda15c497ae5c195c3db1f8597dbf3b5434b1040c093178",
+    amenities: { relaxArea: "Á svæðinu eru einnig sólbekkir" },
+  },
+  {
+    sectionId: "is-sundlaug-sandgerdis",
+    destination: ["Sundlaug Sandgerðis","","2510","Sundlaug Sandgerðis","Skólastræti 2, 245 Sandgerði","outdoor",false],
+    website: "https://www.sudurnesjabaer.is/is/thjonusta/fristundir/ithrottamidstodin-sandgerdi",
+    url: "https://www.ig.is/sandgerdi/sundlaug",
+    checkedAt: "2026-12-31T10:14:34.085Z",
+    digest: "4047e7117a2a0798349d80e3ae197431f82ed7d808fee91c91613d7f6d940311",
+    amenities: { relaxArea: "ásamt mjög góðrar aðstöðu til sólbaða." },
+  },
+  {
     sectionId: "is-sundlaugin-borgarnesi",
     destination: ["Sundlaugin Borgarnesi","","3609","Sundlaugin Borgarnesi","Þorsteinsgötu 1, 310 Borgarnesi","mixed",false],
     website: "https://www.borgarbyggd.is/sidur/is/thjonusta/ithrottir-og-tomstundarstarf/sundlaugar",
@@ -284,6 +319,29 @@ export const icelandOperatorAmenities = [
 ];
 
 export const icelandOperatorPools = [
+  {
+    sectionId: "is-sundlaug-vestmannaeyja",
+    destination: ["Sundlaug Vestmannaeyja","","8000","Sundlaug Vestmannaeyja","Brimhólalaut, 900 Vestmannaeyjum","mixed",false],
+    url: "https://laug.is/laug/sundlaug-vestmannaeyja",
+    checkedAt: "2026-12-31T10:14:56.305Z",
+    digest: "94946f1042f63838b2e3b5ff2cf47828fa9ccac4d397b1c71d0698d9354337c7",
+    geometryPrior: [{name:"Innilaug",kind:"leisure"},{name:"Útilaug",kind:"leisure"}],
+    geometryPriorSource: {url:"https://vestmannaeyjar.is/menning-mannlif/ithrottir/sundlaug",checkedAt:"2026-12-08T12:00:00.000Z"},
+    pools: [
+      {name:"Innilaug",kind:"leisure",measuredLength:25,width:11,proof:"Innisundlaugin er 25 × 11 metrar"},
+      {name:"Útilaug",kind:"leisure"},
+    ],
+  },
+  {
+    sectionId: "is-sundlaug-vestmannaeyja",
+    destination: ["Sundlaug Vestmannaeyja","","8000","Sundlaug Vestmannaeyja","Brimhólalaut, 900 Vestmannaeyjum","mixed",false],
+    url: "https://laug.is/laug/sundlaug-vestmannaeyja",
+    checkedAt: "2026-12-31T10:14:56.305Z",
+    digest: "94946f1042f63838b2e3b5ff2cf47828fa9ccac4d397b1c71d0698d9354337c7",
+    pools: [
+      {name:"Innilaug",kind:"leisure",length:25,temperatureRangeApproximate:[29.5,31.5],proof:"Um helgar er hitastig aðallaugar hækkað úr 29,5°C í 31,5°C"},
+    ],
+  },
   {
     sectionId: "is-alftaneslaug",
     destination: ["Álftaneslaug","","1300","Álftaneslaug","Breiðumýri, 225 Garðabæ","mixed",false],

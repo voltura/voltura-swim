@@ -392,8 +392,56 @@
   ],
   "anderslovs-friluftsbad": [
     {
-      "url": "https://www.trelleborg.se/uppleva-gora/idrott-motion-och-friluftsliv/simhallar-badhus/anderslovs-friluftsbad/",
-      "title": "Priser och badentré"
+      "url": "https://www.trelleborg.se/wp-content/uploads/2020/06/taxa-for-avgifter-inom-kultur-och-fritidsnamndens-verksamhetsomrade-antagen-kf-2025-09-22-c2a7-163.pdf#page=6",
+      "advertisedAt": "https://www.trelleborg.se/kommun-politik/fakta-om-kommunen/avgifter-och-taxor/kultur-och-fritidsverksamhet-avgifter/",
+      "title": "Entré 2026 – Anderslövs utomhusbad",
+      "format": "pdf",
+      "prices": true,
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31",
+      "pdfTable": {
+        "page": 6,
+        "start": "Utomhusbad Anderslöv",
+        "end": "Tabell 5. Entréavgifter till Ishallen",
+        "labels": "^Enkel, (?:barn|ungdom|vuxen)$",
+        "labelX": [
+          85,
+          100
+        ],
+        "amountX": [
+          400,
+          440
+        ],
+        "count": 3
+      },
+      "requiredPriceRows": 3
+    },
+    {
+      "url": "https://www.trelleborg.se/wp-content/uploads/2020/06/taxa-for-avgifter-inom-kultur-och-fritidsnamndens-ansvarsomrade-2027.pdf#page=7",
+      "advertisedAt": "https://www.trelleborg.se/kommun-politik/fakta-om-kommunen/avgifter-och-taxor/kultur-och-fritidsverksamhet-avgifter/",
+      "title": "Entré 2027 – Anderslövs utomhusbad",
+      "format": "pdf",
+      "prices": true,
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "pdfTable": {
+        "page": 7,
+        "start": "Utomhusbad Anderslöv",
+        "end": "Säsongskort, barn",
+        "labels": "^Enkel, (?:barn \\(3 – 6 år\\)|ungdom \\(7 – 18 år\\)|vuxen \\(från 18 år\\))$",
+        "labelX": [
+          110,
+          250
+        ],
+        "amountX": [
+          420,
+          480
+        ],
+        "columnHeading": "Avgift 2027",
+        "joinLabelFragments": true,
+        "count": 3
+      },
+      "requiredPriceRows": 3
     }
   ],
   "anderstorps-simhall": [
@@ -1691,6 +1739,29 @@
       "priceRows": "^(?:Vuxen|Tonåring|Barn)"
     }
   ],
+  "elements-spa-sundsvall": [
+    {
+      "url": "https://elementsspa.co/sundsvall/om-oss/",
+      "title": "Spaentré – allmänheten (2–3 timmar)",
+      "selector": "html:has(head link[rel=canonical][href='https://elementsspa.co/sundsvall/om-oss/']) .wp-block-column:has(>h4:contains('allmänheten'))",
+      "heading": "Spaentré –allmänheten",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:Söndag-Fredag:|Lördag:|Barn) \\d+:-$",
+      "requiredPriceRows": 3,
+      "terms": "^Vid bokning av spaentré får man ca[.] 2-3 timmars"
+    },
+    {
+      "url": "https://elementsspa.co/sundsvall/event/dagspa-lunch/",
+      "title": "Dagspa med lunch (bokas via e-post)",
+      "selector": "html:has(head link[rel=canonical][href='https://elementsspa.co/sundsvall/event/dagspa-lunch/']) .single-event-page:has(h3:contains('Dagspa & Lunch'))",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^Pris: \\d+ sek/person$",
+      "requiredPriceRows": 1
+    }
+  ],
   "elisefarm-spa": [
     {
       "url": "https://elisefarm.se/dagspa/",
@@ -1890,7 +1961,20 @@
   "filborna-arena": [
     {
       "url": "https://filbornaarena.se/vatten",
-      "title": "Priser och badentré"
+      "title": "Engångsentré till badet 2026",
+      "format": "filbornaFaq",
+      "prices": true,
+      "validTo": "2026-12-31",
+      "requiredPriceRows": 2
+    },
+    {
+      "url": "https://filbornaarena.se/",
+      "title": "Engångsentré till badet från 1 januari 2027",
+      "format": "filbornaNews",
+      "prices": true,
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 2
     }
   ],
   "first-camp-molle-utebad": [
@@ -7129,7 +7213,13 @@
   "stromstads-rehabbassang": [
     {
       "url": "https://www.stromstad-bad.se/rehabbassang/",
-      "title": "Priser och badentré"
+      "title": "Entré / klippkort 10 gånger (vid behov av vattenträning eller rehabilitering)",
+      "prices": true,
+      "selector": "html:has(head link[rel=canonical][href='https://stromstad-bad.se/rehabbassang']) main:has(h1:contains('Rehabbassäng')):has(p:contains('Bassängen är tillgänglig för dig med särskilda behov av vattenträning och rehabilitering'))",
+      "heading": "Entrépriser: / Klippkort 10 ggr:",
+      "rows": "dl > div:has(>dt):has(>dd)",
+      "priceRows": "^(?:Pensionär|Vuxen|Ungdom 7-19 år|Barn 2-6 år) \\d+ kr / \\d+ kr$",
+      "requiredPriceRows": 4
     }
   ],
   "stromsunds-camping-friluftsbad": [
@@ -7636,6 +7726,31 @@
     }
   ],
   "trelleborgs-badhus": [
+    {
+      "url": "https://www.trelleborg.se/wp-content/uploads/2020/06/taxa-for-avgifter-inom-kultur-och-fritidsnamndens-verksamhetsomrade-antagen-kf-2025-09-22-c2a7-163.pdf#page=5",
+      "advertisedAt": "https://www.trelleborg.se/kommun-politik/fakta-om-kommunen/avgifter-och-taxor/kultur-och-fritidsverksamhet-avgifter/",
+      "title": "Entré 2026 – Trelleborgs badhus",
+      "format": "pdf",
+      "prices": true,
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31",
+      "pdfTable": {
+        "page": 5,
+        "start": "Tabell 4. Entréavgifter till badhus",
+        "end": "10-kort, barn",
+        "labels": "^Enkel, (?:barn|ungdom|vuxen|familj)$",
+        "labelX": [
+          85,
+          100
+        ],
+        "amountX": [
+          400,
+          440
+        ],
+        "count": 4
+      },
+      "requiredPriceRows": 4
+    },
     {
       "url": "https://www.trelleborg.se/uppleva-gora/idrott-motion-och-friluftsliv/simhallar-badhus/badhus/priser-pa-badhuset/",
       "title": "Priser och badentré",
@@ -8700,7 +8815,36 @@
   "vimmerby-stadshotell-spa": [
     {
       "url": "https://www.vimmerbystadshotell.se/dagspaspaket",
-      "title": "Priser och bokning för dagspa"
+      "title": "Trill in – flexibel dagspa per person (3 timmar)",
+      "selector": "html:has(h1:contains('DAGSPA I SMÅLAND')) .article-dynamic-template-column:has(p:contains('TRILL IN')):has(p:contains('Spa - välj mellan tiderna'))",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:Måndag - onsdag|Torsdag, fredag & söndag|Lördag): \\d+ kr / person(?: inkl[.] sparitual)?$",
+      "requiredPriceRows": 3,
+      "terms": "^(?:9[.]00-12[.]00|12[.]45-15[.]45|16[.]30-19[.]30|• Sparitual|\\(köp till ritual)"
+    },
+    {
+      "url": "https://www.vimmerbystadshotell.se/dagspaspaket",
+      "title": "Barfotabarn – familjespa (barn 6–12 år, måndag och utvalda tider)",
+      "selector": "html:has(h1:contains('DAGSPA I SMÅLAND')) .article-dynamic-template-column:has(h2:contains('BARFOTABARN')):has(p:contains('Måndag och utvalda spapass')):has(p:contains('Barn är välkomna från 6 år'))",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^(?:Måndag och utvalda spapass: \\d+ kr / vuxen|\\d+ kr / barn\\*)$",
+      "requiredPriceRows": 2,
+      "terms": "^(?:\\*I vårt spa går man som barn upp till 12 år|På måndagar kl[.] 16:30-19:30)"
+    },
+    {
+      "url": "https://www.vimmerbystadshotell.se/dagspaspaket",
+      "title": "Golden Days – senior- och pensionärspaket med frukost (3 timmar)",
+      "selector": "html:has(h1:contains('DAGSPA I SMÅLAND')) .article-dynamic-template-column:has(p:contains('GOLDEN DAYS')):has(p:contains('gått i pension eller är över 65 år'))",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^Torsdag och söndag: \\d+ kr / person$",
+      "requiredPriceRows": 1,
+      "terms": "^(?:Golden Days är vårt exklusiva dagspaket|• Spa 9[.]00-12[.]00|• Frukostbuffé)",
+      "requireTerms": true
     },
     {
       "url": "https://booking.caspeco.net/se_vimvim/14",

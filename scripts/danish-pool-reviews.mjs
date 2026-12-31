@@ -1367,4 +1367,54 @@ export const danishPoolReviews = [
     digest:"cc0c6a2263b29f56eee99c1c6adc69fbf08cc022812ec37dfc065130448500c8",
     pools:[{name:"25 m bassin",kind:"lap",length:25,temperature:[28,28],proof:"Nibe Svømmebad har vand med en temperatur på 28 grader."}],
   },
+  {
+    "sectionId": "dk-bov-svoemmehal",
+    "website": "https://aktivaabenraa.dk/svoemmehaller/bov-svoemmehal",
+    "url": "https://aktivaabenraa.dk/svoemmehaller/bov-svoemmehal/vandgymnastik-i-bov-svoemmehal",
+    "checkedAt": "2026-12-31T10:19:00.000Z",
+    "destination": [
+      "Bov Svømmehal",
+      "Aabenraa Kommune",
+      "580",
+      "Bov Svømmehal",
+      "Plantagevej 2B, 6330 Padborg",
+      "indoor",
+      false
+    ],
+    "digest": "f97c878ced460fe7f9d2c9a475a241c0c322ad023e7b6ff70b13dff123e091d3",
+    "pools": [
+      {
+        "name": "25 m bassin",
+        "kind": "lap",
+        "length": 25,
+        "temperatureApproximate": 28,
+        "proof": "Vi træner i det store bassin, hvor vandet er ca. 28 grader"
+      }
+    ]
+  },
+  {
+    "sectionId": "dk-tinglev-svoemmehal",
+    "website": "https://aktivaabenraa.dk/svoemmehaller/tinglev-svoemmehal/",
+    "url": "https://aktivaabenraa.dk/svoemmehaller/tinglev-svoemmehal/vandgymnastik-i-tinglev-svoemmehal",
+    "checkedAt": "2026-12-31T10:19:00.000Z",
+    "destination": [
+      "Tinglev Svømmehal",
+      "",
+      "580",
+      "Tinglev Svømmehal",
+      "Nørreagervej 58, 6360 Tinglev",
+      "indoor",
+      false
+    ],
+    "digest": "e30619ddd9f27838a78ad1e281f8eef3b88e76075e0d91025433e68a29ded7dd",
+    "pools": [
+      {
+        "name": "25 m bassin",
+        "kind": "lap",
+        "length": 25,
+        "temperatureApproximate": 28,
+        "proof": "Vi træner i det store bassin, der har en vandtemperatur på ca. 28 grader"
+      }
+    ]
+  },
 ];

@@ -1,3 +1,5 @@
+import { ukkohallaSaunaPool } from "./fi-ukkohalla-current-hours.mjs";
+import { kaihuSaunaPool } from "./fi-kaihu-current-hours.mjs";
 // Wired registry — scripts/prepare-nordic-catalogue.mjs refreshes exactly
 // these Finnish venues. One entry per venue: { id, url, parse } where `id`
 // is the catalogue facility id in public/pilots/fi/catalog.v1.json, `url`
@@ -249,7 +251,7 @@ export const finnishPools = [
   ...finnishSaunaVisitorHours,
   apparaEntryDays, arcticSaunaHours,
   ...finnishYearEndEditions.filter(row => row.first).map(finnishYearEndPool),
-  maskuSaunaHours, haikkoCurrentPool, ...publicSaunaHours,
+  maskuSaunaHours, haikkoCurrentPool, kaihuSaunaPool(), ukkohallaSaunaPool(), ...publicSaunaHours,
   ...winterSaunaHours,
   nakkilaPool,
   skyPool,

@@ -121,10 +121,15 @@ function recordGeometryEdition(section, review, source, rechecked) {
       ["name","kind","quantity","restricted","swimLength"].some(field => pool[field] !== next[i][field]))) return false;
   // A geometry-only edition never removes metadata or touches a basin
   // with an independent, more recent proof.
-  if (!current ? !isDeepStrictEqual(before, prior) : !rechecked || current.url !== source.url ||
+  const blankPrior = review.geometryPriorSource && current &&
+    isDeepStrictEqual(current,review.geometryPriorSource) &&
+    Date.parse(current.checkedAt) <= Date.parse(source.checkedAt) &&
+    prior.every(pool=>Object.keys(pool).every(key=>key==="name"||key==="kind")) &&
+    isDeepStrictEqual(before,prior);
+  if (!blankPrior && (!current ? !isDeepStrictEqual(before, prior) : !rechecked || current.url !== source.url ||
       !(Date.parse(current.checkedAt) >= Date.parse(review.checkedAt)) ||
       !(Date.parse(current.checkedAt) <= Date.parse(source.checkedAt)) ||
-      !isDeepStrictEqual(before, next)) return false;
+      !isDeepStrictEqual(before, next))) return false;
   for (const [i,pool] of section.pools.entries()) {
     Object.assign(pool, structuredClone(next[i]));
     const lanes=review.pools[i].lanes, priorLane=pool.lanesSource;

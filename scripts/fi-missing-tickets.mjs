@@ -131,4 +131,52 @@ const tervo = {
   }],
 };
 
-export const finnishMissingTickets = [pajulahti, tervo];
+const ykslammiUrl = "https://www.ryttylankiri.fi/hinnasto";
+const ykslammiTariff = "Avantouinti 6€/krt/hlö HUOM! kymppikortti 45€/jäsenet ja muut 50€";
+
+export function ykslammiTicketArticle(html) {
+  const $ = load(html);
+  const region = $(".ksk_middle_area#content");
+  const title = $("head > title");
+  const hidden = "[hidden],[inert],[aria-hidden=true i],s,del,strike";
+  const hiddenStyle = /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden|text-decoration(?:-line)?\s*:[^;]*\bline-through)\b/iu;
+  const obscured = node => node.closest(hidden).length || node.parents().addBack().toArray().some(el => hiddenStyle.test($(el).attr("style") ?? ""));
+  if (title.length !== 1 || normalize(title.text()) !== "Hinnasto | Ryttylän Kiri" ||
+      $("head link[rel~=canonical i],meta[http-equiv=refresh i]").length ||
+      region.length !== 1 || obscured(region) || region.find("h1").length !== 1 || normalize(region.find("h1").text()) !== "Hinnasto")
+    throw Error("Unexpected Ryttylän Kiri tariff article");
+  // The adjacent calendar and photo carousel change with time, but the
+  // entire visible main tariff article remains subject to the proof.
+  const article = nordicPageFingerprint("<title>Hinnasto | Ryttylän Kiri</title><main>" + $.html(region) + "</main>", ykslammiUrl);
+  if (article.digest !== "e0e372fa555b35688e0065e2ab34f077314988f19af2cb60a1c9cec3a6252ac1" ||
+      !article.text.includes(ykslammiTariff))
+    throw Error("Ryttylän Kiri entry prices or conditions changed");
+  return article;
+}
+
+const ykslammi = {
+  section: "fi-ykslammin-talviuimapaikka-hausjarvi",
+  owner: "Ykslammin talviuimapaikka",
+  operator: "Hausjärven kunta",
+  code: "086",
+  name: "Ykslammin talviuimapaikka",
+  website: "https://www.suomi.fi/palvelut/palvelupiste/ykslammin-talviuimapaikka-hausjarven-kunta/5da6a9b9-a7a2-4deb-a0aa-0bc9f9508faf",
+  address: "Riihiviidantie 624, 12310 Ryttylä",
+  environment: "mixed",
+  url: ykslammiUrl,
+  checkedAt: "2026-12-31T10:19:00.000Z",
+  // The club's Kuntoliikunta page explicitly identifies the Ykslammi
+  // winter swim. It does not publish exact season end dates.
+  through: "2027-03-31",
+  initialAdmission: [],
+  initialAdmissionMayBeAbsent: true,
+  offers: [],
+  updated: [{
+    title: "Avantouinti",
+    prices: ["Kertamaksu 6 €/henkilö", "10 kerran kortti jäsenille 45 €", "10 kerran kortti muille 50 €"],
+    terms: ["Ryttylän Kirin talviuinti Ykslammella. Tarkista voimassa olevat uintivuorot järjestäjältä."],
+  }],
+  verify(html) { ykslammiTicketArticle(html); return true; },
+};
+
+export const finnishMissingTickets = [pajulahti, tervo, ykslammi];

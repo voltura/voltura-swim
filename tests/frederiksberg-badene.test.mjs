@@ -112,7 +112,13 @@ test("Frederiksberg Badene keeps last-good data after required page failure and 
     fetches.push(url);
     return new Response("Not found", { status: 404 });
   } }), before);
-  assert.deepEqual(fetches, [babyUrl, cafeUrl, divingUrl]);
+  // An independently scheduled admission page may move to this slot when
+  // the global reviewed-price list changes; the expired hours routes must
+  // still never start. Permit only that exact independent source in addition
+  // to the three original filter pages.
+  const admissionUrl = "https://frederiksbergbadene.frederiksberg.dk/priser";
+  assert.deepEqual(fetches.filter(url => url !== admissionUrl), [babyUrl, cafeUrl, divingUrl]);
+  assert.ok(fetches.filter(url => url === admissionUrl).length <= 1);
 });
 
 test("Frederiksberg's updated changing-room labels renew the exact unchanged Christmas programme", async () => {

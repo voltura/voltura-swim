@@ -1,6 +1,27 @@
 // Each tariff requires a matching venue, offer and full official article.
 // Dates use Helsinki civil time. Future tariffs need a new download once effective.
 export const finnishTicketTables = [
+
+  {
+    section: "fi-linnoituksen-uimahalli",
+    owner: "Linnoituksen uimahalli",
+    operator: "Hamina",
+    code: "075",
+    name: "Linnoituksen uimahalli",
+    website: "https://www.hamina.fi/hyvinvointi-vapaa-aika/liikkuva-hamina/liikuntapaikat-ja-tilat/linnoituksen-uimahalli/",
+    address: "Puistokatu 1, 49400 Hamina",
+    environment: "indoor",
+    previousUrl: "https://www.hamina.fi/en/hyvinvointi-vapaa-aika/liikkuva-hamina/liikuntapaikat-ja-tilat/linnoituksen-uimahalli/",
+    url: "https://www.hamina.fi/liikuntapaikkojen-hintojen-ja-aukioloaikojen-muutokset-1-1-2027/",
+    checkedAt: "2026-12-31T10:22:00.000Z",
+    from: "2027-01-01",
+    through: "2027-01-31",
+    digest: "6396c0771a360441f0bfd98b52fc3aba815bd074d4327a448dae4d51c17f09e8",
+    evidence: ["Linnoituksen uimahallin hintojen muutokset 1.1.2027", "Aikuiset uinti 7.00€", "Aikuiset uinti 10X sarjalippu 65.00€", "Aikuiset uinti 25X sarjalippu 160.00€", "Aikuiset uinti 50X sarjalippu 310.00€"],
+    offers: [{ title: "Kertamaksut ja sarjaliput", prices: ["Aikuiset 6,00 €", "Lapset 4–16 v. 4,00 €", "Eläkeläiset, opiskelijat, varusmiehet ja työttömät 4,00 €", "Vesijumppa 7,00 €, alennusryhmät 5,00 € (sis. uimahallimaksun)", "Sarjaliput aikuiset 10 kpl 55,00 € / 25 kpl 135,00 € / 50 kpl 260,00 €", "Sarjaliput muut ryhmät 10 kpl 37,00 € / 25 kpl 90,00 € / 50 kpl 170,00 €"], terms: ["Uima-aika kaksi tuntia, päättyy 30 minuuttia ennen sulkemista; kassa sulkeutuu tuntia ennen hallia.", "Sarjalippujen ranneke 7 €."] }],
+    seedOffers: [{ title: "Kertamaksut (hinnasto 1.1.2026 alkaen)", prices: ["Aikuiset 6,00 €", "Lapset 4–16 v. 4,00 €", "Eläkeläiset, opiskelijat, varusmiehet ja työttömät 4,00 €", "Vesijumppa 7,00 €, alennusryhmät 5,00 € (sis. uimahallimaksun)", "Sarjaliput aikuiset 10 kpl 55,00 € / 25 kpl 135,00 € / 50 kpl 260,00 €", "Sarjaliput muut ryhmät 10 kpl 37,00 € / 25 kpl 90,00 € / 50 kpl 170,00 €"], terms: ["Uima-aika kaksi tuntia, päättyy 30 minuuttia ennen sulkemista; kassa sulkeutuu tuntia ennen hallia.", "Sarjalippujen ranneke 7 €.", "Hinnasto 1.1.2026 alkaen, tarkista ennen vuotta 2027."] }],
+    updated: [{ title: "Uinnin hinnastomuutokset 1.1.2027 alkaen", prices: ["Aikuisten kertalippu 7 €", "Aikuisten 10 kerran sarjalippu 65 €", "Aikuisten 25 kerran sarjalippu 160 €", "Aikuisten 50 kerran sarjalippu 310 €"], terms: ["Hinnat voimassa 1.1.2027 alkaen. Muiden ryhmien hinnat tarkistettava uimahallin ajantasaisesta hinnastosta."] }],
+  },
   {
     "section": "fi-vaasan-uimahalli",
     "owner": "Vaasan uimahalli",
@@ -1979,6 +2000,7 @@ export const finnishTicketTables = [
     evidence: ["one-time payments euro adults 6,00 children 4-16 years old 4,00", "Adults 55,00 135,00 260,00"],
     offers: [{ title: "Kertamaksut (hinnasto 1.1.2026 alkaen)", prices: ["Aikuiset 6,00 €", "Lapset 4–16 v. 4,00 €", "Eläkeläiset, opiskelijat, varusmiehet ja työttömät 4,00 €", "Vesijumppa 7,00 €, alennusryhmät 5,00 € (sis. uimahallimaksun)", "Sarjaliput aikuiset 10 kpl 55,00 € / 25 kpl 135,00 € / 50 kpl 260,00 €", "Sarjaliput muut ryhmät 10 kpl 37,00 € / 25 kpl 90,00 € / 50 kpl 170,00 €"], terms: ["Uima-aika kaksi tuntia, päättyy 30 minuuttia ennen sulkemista; kassa sulkeutuu tuntia ennen hallia.", "Sarjalippujen ranneke 7 €.", "Hinnasto 1.1.2026 alkaen, tarkista ennen vuotta 2027."] }],
     updated: [{ title: "Kertamaksut ja sarjaliput", prices: ["Aikuiset 6,00 €", "Lapset 4–16 v. 4,00 €", "Eläkeläiset, opiskelijat, varusmiehet ja työttömät 4,00 €", "Vesijumppa 7,00 €, alennusryhmät 5,00 € (sis. uimahallimaksun)", "Sarjaliput aikuiset 10 kpl 55,00 € / 25 kpl 135,00 € / 50 kpl 260,00 €", "Sarjaliput muut ryhmät 10 kpl 37,00 € / 25 kpl 90,00 € / 50 kpl 170,00 €"], terms: ["Uima-aika kaksi tuntia, päättyy 30 minuuttia ennen sulkemista; kassa sulkeutuu tuntia ennen hallia.", "Sarjalippujen ranneke 7 €."] }],
+    through: "2026-12-31",
   },
   {
     section: "fi-liperin-uimahalli-liprakka",

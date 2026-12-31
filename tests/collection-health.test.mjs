@@ -35,7 +35,14 @@ test("collector plans use actual Finnish filter routing without downloads or see
   const c = JSON.parse(await readFile("public/pilots/fi/catalog.v1.json"));
   const before = structuredClone(c);
   const { registry } = await collectionHealth(c, now);
-  assert.equal(registry.filter(row => row.sources.some(r => r.adapter === "finnishPoolFilters")).length, 393); // cycle-4 catalogue 531 facilities 2026-12-13
+  const planned = registry.filter(row => row.sources.some(r => r.adapter === "finnishPoolFilters"));
+  // The immutable December seed predates the exact winter/booking source
+  // identities now required by Kesän Sauna and Lauteet. Their current
+  // public records have independent live route/ownership regressions.
+  assert.equal(planned.length, 391);
+  for (const id of ["fi-kesan-sauna-oulu", "fi-lauteet-hameenlinna"]) {
+    assert.ok(!planned.some(row => row.id === id));
+  }
   assert.deepEqual(c, before);
 });
 

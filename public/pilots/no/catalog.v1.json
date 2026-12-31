@@ -1,7 +1,7 @@
 {
   "version": 1,
   "market": "no",
-  "generatedAt": "2026-12-31T10:10:00.000Z",
+  "generatedAt": "2026-12-31T10:15:00.000Z",
   "directories": [
     {
       "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo",
@@ -33578,6 +33578,1019 @@
           }
         }
       ]
+    },
+    {
+      "id": "no-as-svommehall",
+      "name": "Ås svømmehall",
+      "municipality": "Ås",
+      "municipalityCode": "3218",
+      "operator": "Ås kommune",
+      "directory": "https://www.as.kommune.no/tjenester/idrett-og-folkehelse/as-svommehall",
+      "aliases": [
+        "Folkebadet i Ås",
+        "Ås ungdomsskole"
+      ],
+      "sections": [
+        {
+          "id": "no-as-svommehall",
+          "name": "Ås svømmehall",
+          "website": "https://www.as.kommune.no/tjenester/idrett-og-folkehelse/as-svommehall",
+          "environment": "indoor",
+          "address": "Langbakken 45, 1434 Ås",
+          "location": [
+            59.6699188,
+            10.798986
+          ],
+          "hours": [
+            {
+              "source": {
+                "url": "https://www.as.kommune.no/tjenester/idrett-og-folkehelse/as-svommehall",
+                "checkedAt": "2026-12-31T10:15:00.000Z"
+              },
+              "validFrom": "2026-12-30",
+              "validTo": "2027-01-31",
+              "kind": "swim",
+              "label": "Folkebad",
+              "week": [
+                [],
+                [],
+                [],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1260
+                  }
+                ],
+                [],
+                [
+                  {
+                    "start": 720,
+                    "end": 960
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 840
+                  }
+                ]
+              ],
+              "facilityOnly": true,
+              "notes": [
+                "Maks én time for badetiden, inkludert garderobe og badstue. De publiserte tidene er hallens åpningstider."
+              ]
+            },
+            {
+              "source": {
+                "url": "https://www.as.kommune.no/tjenester/idrett-og-folkehelse/as-svommehall",
+                "checkedAt": "2026-12-31T10:15:00.000Z"
+              },
+              "validFrom": "2026-12-30",
+              "validTo": "2027-01-31",
+              "kind": "entry",
+              "label": "Siste innslipp",
+              "week": [
+                [],
+                [],
+                [],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1155
+                  },
+                  {
+                    "start": 1155,
+                    "end": 1200,
+                    "note": "Kun voksne",
+                    "restricted": true
+                  }
+                ],
+                [],
+                [
+                  {
+                    "start": 720,
+                    "end": 900
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 780
+                  }
+                ]
+              ],
+              "notes": [
+                "På hverdager stenger billettsalget for barn kl. 19.15 og for voksne kl. 20. Ferieprogrammets innslipp er ikke bekreftet."
+              ]
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2026-12-30",
+              "to": "2027-01-01",
+              "intervals": [],
+              "kind": "swim"
+            },
+            {
+              "from": "2027-01-02",
+              "to": "2027-01-02",
+              "intervals": [
+                {
+                  "start": 720,
+                  "end": 960
+                }
+              ],
+              "kind": "swim"
+            },
+            {
+              "from": "2027-01-03",
+              "to": "2027-01-03",
+              "unconfirmed": true,
+              "kind": "swim"
+            },
+            {
+              "from": "2026-12-30",
+              "to": "2027-01-01",
+              "intervals": [],
+              "kind": "entry"
+            },
+            {
+              "from": "2027-01-02",
+              "to": "2027-01-02",
+              "unconfirmed": true,
+              "kind": "entry"
+            },
+            {
+              "from": "2027-01-03",
+              "to": "2027-01-03",
+              "unconfirmed": true,
+              "kind": "entry"
+            }
+          ],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Varmtvannsbasseng",
+              "length": 12.5,
+              "kind": "teaching",
+              "depth": [
+                1,
+                1.5
+              ],
+              "temperature": [
+                32,
+                32
+              ],
+              "temperatureSource": {
+                "url": "https://www.as.kommune.no/tjenester/idrett-og-folkehelse/as-svommehall",
+                "checkedAt": "2026-12-31T10:15:00.000Z"
+              }
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.as.kommune.no/tjenester/idrett-og-folkehelse/as-svommehall",
+                "checkedAt": "2026-12-31T10:15:00.000Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": true,
+              "source": {
+                "url": "https://www.as.kommune.no/tjenester/idrett-og-folkehelse/as-svommehall",
+                "checkedAt": "2026-12-31T10:15:00.000Z"
+              }
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://www.as.kommune.no/tjenester/idrett-og-folkehelse/as-svommehall",
+                "checkedAt": "2026-12-31T10:15:00.000Z"
+              }
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://www.as.kommune.no/tjenester/idrett-og-folkehelse/as-svommehall",
+              "checkedAt": "2026-12-31T10:15:00.000Z"
+            },
+            "directory": {
+              "url": "https://www.as.kommune.no/tjenester/idrett-og-folkehelse/as-svommehall",
+              "checkedAt": "2026-12-31T10:15:00.000Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Langbakken+45&kommunenummer=3218&treffPerSide=10",
+              "checkedAt": "2026-12-31T10:15:00.000Z"
+            },
+            "hours": {
+              "url": "https://www.as.kommune.no/tjenester/idrett-og-folkehelse/as-svommehall",
+              "checkedAt": "2026-12-31T10:15:00.000Z"
+            },
+            "visit": {
+              "url": "https://www.as.kommune.no/tjenester/idrett-og-folkehelse/as-svommehall",
+              "checkedAt": "2026-12-31T10:15:00.000Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.as.kommune.no/tjenester/idrett-og-folkehelse/as-svommehall",
+              "checkedAt": "2026-12-31T10:15:00.000Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "HC-heis i bassenget og HC-garderober. Maksimalt 25 personer samtidig. Organisert varmtvannstrening via Frisklivssentralen.",
+              "Barn under 12 år og ikke-svømmedyktige må ha følge med svømmedyktig voksen. Besøket varer maks én time inkludert garderobe og badstue. Ta med hengelås."
+            ],
+            "links": [
+              {
+                "title": "Åpningstider og adgang",
+                "url": "https://www.as.kommune.no/tjenester/idrett-og-folkehelse/as-svommehall"
+              },
+              {
+                "title": "Kommunens leiebetingelser og adresse (PDF)",
+                "url": "https://prokomsaas.blob.core.windows.net/bookup/Clients/client-19351/Leiebetingelser%20%C3%85s%20sv%C3%B8mmehall%20(3)_92ca51.pdf"
+              }
+            ]
+          },
+          "admission": [
+            {
+              "url": "https://www.as.kommune.no/tjenester/idrett-og-folkehelse/as-svommehall",
+              "checkedAt": "2026-12-31T10:15:00.000Z",
+              "title": "Priser",
+              "scope": "Enkeltbillett folkebad",
+              "prices": [
+                "Voksen 90 kr",
+                "Student 55 kr",
+                "Barn under 16 år eller honnør 45 kr"
+              ],
+              "terms": [
+                "Betal med kort eller Vipps."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-nordby-svommehall",
+      "name": "Nordby svømmehall",
+      "municipality": "Ås",
+      "municipalityCode": "3218",
+      "operator": "Ås kommune",
+      "directory": "https://www.as.kommune.no/tjenester/idrett-og-folkehelse/nordby-svommehall",
+      "aliases": [
+        "Nordbytun svømmehall",
+        "Nordbyhallen"
+      ],
+      "sections": [
+        {
+          "id": "no-nordby-svommehall",
+          "name": "Nordby svømmehall",
+          "website": "https://www.as.kommune.no/tjenester/idrett-og-folkehelse/nordby-svommehall",
+          "environment": "indoor",
+          "address": "Emily Kirkeruds vei 6, 1407 Vinterbro",
+          "location": [
+            59.7251289,
+            10.7639969
+          ],
+          "hours": [
+            {
+              "source": {
+                "url": "https://www.as.kommune.no/tjenester/idrett-og-folkehelse/nordby-svommehall",
+                "checkedAt": "2026-12-31T10:15:00.000Z"
+              },
+              "validFrom": "2026-12-30",
+              "validTo": "2027-01-31",
+              "kind": "swim",
+              "label": "Folkebad",
+              "week": [
+                [],
+                [],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1260
+                  }
+                ],
+                [],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 540,
+                    "end": 840
+                  }
+                ],
+                []
+              ],
+              "facilityOnly": true,
+              "notes": [
+                "Maks én time for badetiden, inkludert garderobe og badstue. De publiserte tidene er hallens åpningstider."
+              ]
+            },
+            {
+              "source": {
+                "url": "https://www.as.kommune.no/tjenester/idrett-og-folkehelse/nordby-svommehall",
+                "checkedAt": "2026-12-31T10:15:00.000Z"
+              },
+              "validFrom": "2026-12-30",
+              "validTo": "2027-01-31",
+              "kind": "entry",
+              "label": "Siste innslipp",
+              "week": [
+                [],
+                [],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1155
+                  },
+                  {
+                    "start": 1155,
+                    "end": 1200,
+                    "note": "Kun voksne",
+                    "restricted": true
+                  }
+                ],
+                [],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1155
+                  },
+                  {
+                    "start": 1155,
+                    "end": 1200,
+                    "note": "Kun voksne",
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 540,
+                    "end": 780
+                  }
+                ],
+                []
+              ],
+              "notes": [
+                "På hverdager stenger billettsalget for barn kl. 19.15 og for voksne kl. 20. Ferieprogrammets innslipp er ikke bekreftet."
+              ]
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2026-12-30",
+              "to": "2026-12-30",
+              "intervals": [
+                {
+                  "start": 1020,
+                  "end": 1260
+                }
+              ],
+              "kind": "swim"
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2027-01-01",
+              "intervals": [],
+              "kind": "swim"
+            },
+            {
+              "from": "2027-01-02",
+              "to": "2027-01-02",
+              "intervals": [
+                {
+                  "start": 540,
+                  "end": 840
+                }
+              ],
+              "kind": "swim"
+            },
+            {
+              "from": "2026-12-30",
+              "to": "2026-12-30",
+              "unconfirmed": true,
+              "kind": "entry"
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2027-01-01",
+              "intervals": [],
+              "kind": "entry"
+            },
+            {
+              "from": "2027-01-02",
+              "to": "2027-01-02",
+              "unconfirmed": true,
+              "kind": "entry"
+            }
+          ],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Svømmebasseng",
+              "length": 25,
+              "kind": "lap",
+              "depth": [
+                1,
+                2
+              ],
+              "temperatureApproximate": 28,
+              "temperatureSource": {
+                "url": "https://www.as.kommune.no/tjenester/idrett-og-folkehelse/nordby-svommehall",
+                "checkedAt": "2026-12-31T10:15:00.000Z"
+              }
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.as.kommune.no/tjenester/idrett-og-folkehelse/nordby-svommehall",
+                "checkedAt": "2026-12-31T10:15:00.000Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://www.as.kommune.no/tjenester/idrett-og-folkehelse/nordby-svommehall",
+              "checkedAt": "2026-12-31T10:15:00.000Z"
+            },
+            "directory": {
+              "url": "https://www.as.kommune.no/tjenester/idrett-og-folkehelse/nordby-svommehall",
+              "checkedAt": "2026-12-31T10:15:00.000Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Emily+Kirkeruds+vei+6&kommunenummer=3218&treffPerSide=10",
+              "checkedAt": "2026-12-31T10:15:00.000Z"
+            },
+            "hours": {
+              "url": "https://www.as.kommune.no/tjenester/idrett-og-folkehelse/nordby-svommehall",
+              "checkedAt": "2026-12-31T10:15:00.000Z"
+            },
+            "visit": {
+              "url": "https://www.as.kommune.no/tjenester/idrett-og-folkehelse/nordby-svommehall",
+              "checkedAt": "2026-12-31T10:15:00.000Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.as.kommune.no/tjenester/idrett-og-folkehelse/nordby-svommehall",
+              "checkedAt": "2026-12-31T10:15:00.000Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Barn under 12 år og ikke-svømmedyktige må ha følge med svømmedyktig voksen. Besøket varer maks én time inkludert garderobe og badstue. Ta med hengelås.",
+              "Varmtvannstreningen som kommunen omtaler foregår i Ås svømmehall, ikke Nordby."
+            ],
+            "links": [
+              {
+                "title": "Åpningstider og adgang",
+                "url": "https://www.as.kommune.no/tjenester/idrett-og-folkehelse/nordby-svommehall"
+              },
+              {
+                "title": "Nordbytun ungdomsskole: adresse",
+                "url": "https://www.as.kommune.no/tjenester/barnehage-skole-og-utdanning/grunnskolen/grunnskoler-i-as/nordbytun-ungdomsskole"
+              },
+              {
+                "title": "Nordby IL: veibeskrivelse til svømmehallen",
+                "url": "https://www.nordbyil.no/slik_finner_du_veien_til_nordbyhallen"
+              }
+            ]
+          },
+          "admission": [
+            {
+              "url": "https://www.as.kommune.no/tjenester/idrett-og-folkehelse/nordby-svommehall",
+              "checkedAt": "2026-12-31T10:15:00.000Z",
+              "title": "Priser",
+              "scope": "Enkeltbillett folkebad",
+              "prices": [
+                "Voksen 90 kr",
+                "Student 55 kr",
+                "Barn under 16 år eller honnør 45 kr"
+              ],
+              "terms": [
+                "Betal med kort eller Vipps."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-naerbo-symjehall",
+      "name": "Nærbø symjehall",
+      "municipality": "Hå",
+      "municipalityCode": "1119",
+      "operator": "Hå kommune",
+      "directory": "https://www.ha.no/kultur-og-fritid/fritid/symjehallar/symjehallen-pa-narbo/",
+      "aliases": [
+        "Nærbø svømmehall",
+        "Nærbø ungdomsskule"
+      ],
+      "sections": [
+        {
+          "id": "no-naerbo-symjehall",
+          "name": "Nærbø symjehall",
+          "website": "https://www.ha.no/kultur-og-fritid/fritid/symjehallar/symjehallen-pa-narbo/",
+          "environment": "indoor",
+          "address": "Torlandsvegen 2, 4365 Nærbø",
+          "location": [
+            58.6702164,
+            5.6390702
+          ],
+          "hours": [
+            {
+              "source": {
+                "url": "https://www.ha.no/kultur-og-fritid/fritid/symjehallar/symjehallen-pa-narbo/",
+                "checkedAt": "2026-12-31T10:15:00.000Z"
+              },
+              "validFrom": "2026-12-30",
+              "validTo": "2027-01-31",
+              "kind": "swim",
+              "label": "Offentleg bading",
+              "week": [
+                [
+                  {
+                    "start": 1050,
+                    "end": 1170,
+                    "note": "Familiebading"
+                  }
+                ],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1080,
+                    "note": "Jenter 10–16 år",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1080,
+                    "end": 1230,
+                    "note": "Kvinner over 16 år",
+                    "restricted": true
+                  }
+                ],
+                [],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1080,
+                    "note": "Gutar 10–16 år",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1080,
+                    "end": 1230,
+                    "note": "Menn over 16 år",
+                    "restricted": true
+                  }
+                ],
+                [],
+                [],
+                []
+              ],
+              "facilityOnly": true,
+              "notes": [
+                "Følgjer skuleruta; fyrste skuledag etter jul er 4. januar. Siste innslepp er ikkje oppgitt."
+              ]
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2026-12-30",
+              "to": "2027-01-03",
+              "intervals": [],
+              "kind": "swim"
+            }
+          ],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Symjebasseng",
+              "length": 25,
+              "kind": "lap",
+              "width": 8.5,
+              "depth": [
+                1,
+                2.6
+              ],
+              "temperature": [
+                28,
+                28
+              ],
+              "temperatureSource": {
+                "url": "https://www.ha.no/kultur-og-fritid/fritid/symjehallar/symjehallen-pa-narbo/",
+                "checkedAt": "2026-12-31T10:15:00.000Z"
+              }
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": null
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://www.ha.no/kultur-og-fritid/fritid/symjehallar/symjehallen-pa-narbo/",
+              "checkedAt": "2026-12-31T10:15:00.000Z"
+            },
+            "directory": {
+              "url": "https://www.ha.no/kultur-og-fritid/fritid/symjehallar/symjehallen-pa-narbo/",
+              "checkedAt": "2026-12-31T10:15:00.000Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Torlandsvegen+2&kommunenummer=1119&treffPerSide=10",
+              "checkedAt": "2026-12-31T10:15:00.000Z"
+            },
+            "hours": {
+              "url": "https://www.ha.no/kultur-og-fritid/fritid/symjehallar/symjehallen-pa-narbo/",
+              "checkedAt": "2026-12-31T10:15:00.000Z"
+            },
+            "visit": {
+              "url": "https://www.ha.no/kultur-og-fritid/fritid/symjehallar/symjehallen-pa-narbo/",
+              "checkedAt": "2026-12-31T10:15:00.000Z"
+            },
+            "hoursSupplement": {
+              "url": "https://www.ha.no/barn-unge-og-familie/skule-og-sfo/skulerute/",
+              "checkedAt": "2026-12-31T10:15:00.000Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.ha.no/kultur-og-fritid/fritid/symjehallar/symjehallen-pa-narbo/",
+              "checkedAt": "2026-12-31T10:15:00.000Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Inngang på baksida av Nærbø ungdomsskule, ikkje i Loen. Barn som ikkje kan symja må ha følge med vaksne i bassenget. Badehette er påbode.",
+              "Følgjer skuleruta, fyrste skuledag etter jul 4. januar. Betal med Vipps ved oppmøte."
+            ],
+            "links": [
+              {
+                "title": "Åpningstider og adgang",
+                "url": "https://www.ha.no/kultur-og-fritid/fritid/symjehallar/symjehallen-pa-narbo/"
+              },
+              {
+                "title": "Kommunal skulerute",
+                "url": "https://www.ha.no/barn-unge-og-familie/skule-og-sfo/skulerute/"
+              }
+            ]
+          },
+          "admission": [
+            {
+              "url": "https://www.ha.no/kultur-og-fritid/fritid/symjehallar/symjehallen-pa-narbo/",
+              "checkedAt": "2026-12-31T10:15:00.000Z",
+              "title": "Prisar",
+              "scope": "Offentleg bading",
+              "prices": [
+                "Vaksne 60 kr",
+                "Barn 0–16 år 25 kr",
+                "Pensjonistar 50 kr",
+                "Familie 70 kr"
+              ],
+              "terms": [
+                "Betal med Vipps ved oppmøte. Følgekort gjeld."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-stampen-terapibasseng",
+      "name": "Stampen terapibasseng",
+      "municipality": "Hå",
+      "municipalityCode": "1119",
+      "operator": "Hå kommune",
+      "directory": "https://www.ha.no/kultur-og-fritid/fritid/symjehallar/stampen-terapibasseng/",
+      "aliases": [
+        "Stampen",
+        "Nærbø helsesenter"
+      ],
+      "sections": [
+        {
+          "id": "no-stampen-terapibasseng",
+          "name": "Stampen terapibasseng",
+          "website": "https://www.ha.no/kultur-og-fritid/fritid/symjehallar/stampen-terapibasseng/",
+          "environment": "indoor",
+          "address": "Lyngvegen 14, 4365 Nærbø",
+          "location": [
+            58.6673595,
+            5.6354255
+          ],
+          "hours": [
+            {
+              "source": {
+                "url": "https://www.ha.no/kultur-og-fritid/fritid/symjehallar/stampen-terapibasseng/",
+                "checkedAt": "2026-12-31T10:15:00.000Z"
+              },
+              "validFrom": "2026-12-30",
+              "validTo": "2027-01-28",
+              "kind": "swim",
+              "label": "Bading med førehandstinging",
+              "week": [
+                [
+                  {
+                    "start": 1020,
+                    "end": 1110,
+                    "note": "Familiebading for barn med funksjonsnedsettelse",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1110,
+                    "end": 1200,
+                    "note": "Over 60 år",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1200,
+                    "end": 1290,
+                    "note": "Vaksenbading",
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 1080,
+                    "end": 1170,
+                    "note": "Familiebading",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1170,
+                    "end": 1230,
+                    "note": "Bading for menn",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1230,
+                    "end": 1290,
+                    "note": "Vaksenbading",
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 1140,
+                    "end": 1200,
+                    "note": "Damebading",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1200,
+                    "end": 1260,
+                    "note": "Vaksenbading",
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 1050,
+                    "end": 1110,
+                    "note": "Familiebading",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1170,
+                    "end": 1230,
+                    "note": "Vaksenbading",
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 990,
+                    "end": 1080,
+                    "note": "Familiebading",
+                    "restricted": true
+                  },
+                  {
+                    "start": 1080,
+                    "end": 1170,
+                    "note": "Familiebading",
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 780,
+                    "end": 870,
+                    "note": "Familiebading",
+                    "restricted": true
+                  },
+                  {
+                    "start": 870,
+                    "end": 960,
+                    "note": "Familiebading",
+                    "restricted": true
+                  },
+                  {
+                    "start": 960,
+                    "end": 1050,
+                    "note": "Familiebading",
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 780,
+                    "end": 870,
+                    "note": "Familiebading",
+                    "restricted": true
+                  },
+                  {
+                    "start": 870,
+                    "end": 960,
+                    "note": "Familiebading",
+                    "restricted": true
+                  },
+                  {
+                    "start": 960,
+                    "end": 1050,
+                    "note": "Familiebading",
+                    "restricted": true
+                  }
+                ]
+              ],
+              "facilityOnly": true,
+              "notes": [
+                "Alle må kjøpe billett på førehand. Tidene er dei publiserte programvindauga, ikkje eit løfte om ledig billett eller samanhengande badetid. Sjekk varigheita på billetten; garderobetid er inkludert.",
+                "Badstova er ikkje open under familiebading."
+              ]
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2026-12-30",
+              "to": "2027-01-03",
+              "unconfirmed": true,
+              "kind": "swim"
+            }
+          ],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Terapibasseng",
+              "length": 12.5,
+              "kind": "teaching",
+              "width": 8.2,
+              "depth": [
+                0.9,
+                1.7
+              ],
+              "temperature": [
+                33.5,
+                34
+              ],
+              "temperatureSource": {
+                "url": "https://www.ha.no/kultur-og-fritid/fritid/symjehallar/stampen-terapibasseng/",
+                "checkedAt": "2026-12-31T10:15:00.000Z"
+              }
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.ha.no/kultur-og-fritid/fritid/symjehallar/stampen-terapibasseng/",
+                "checkedAt": "2026-12-31T10:15:00.000Z"
+              },
+              "guidance": "Badstova er ikkje open under familiebading."
+            },
+            "hotTub": {
+              "available": true,
+              "source": {
+                "url": "https://www.ha.no/kultur-og-fritid/fritid/symjehallar/stampen-terapibasseng/",
+                "checkedAt": "2026-12-31T10:15:00.000Z"
+              }
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "babysim": {
+              "available": true,
+              "source": {
+                "url": "https://www.ha.no/kultur-og-fritid/fritid/symjehallar/stampen-terapibasseng/",
+                "checkedAt": "2026-12-31T10:15:00.000Z"
+              },
+              "guidance": "Kontakt Aktiv fysioterapi for babysymjing og gravidbading."
+            }
+          },
+          "schedules": [],
+          "booking": [
+            {
+              "title": "Kjøp billett",
+              "url": "https://stampen.ticketco.events/no/nb/e/stampen"
+            }
+          ],
+          "reservationOnly": true,
+          "nonPublicAccess": "bookingRequired",
+          "sources": {
+            "facts": {
+              "url": "https://www.ha.no/kultur-og-fritid/fritid/symjehallar/stampen-terapibasseng/",
+              "checkedAt": "2026-12-31T10:15:00.000Z"
+            },
+            "directory": {
+              "url": "https://www.ha.no/kultur-og-fritid/fritid/symjehallar/stampen-terapibasseng/",
+              "checkedAt": "2026-12-31T10:15:00.000Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Lyngvegen+14&kommunenummer=1119&treffPerSide=10",
+              "checkedAt": "2026-12-31T10:15:00.000Z"
+            },
+            "hours": {
+              "url": "https://www.ha.no/kultur-og-fritid/fritid/symjehallar/stampen-terapibasseng/",
+              "checkedAt": "2026-12-31T10:15:00.000Z"
+            },
+            "visit": {
+              "url": "https://www.ha.no/kultur-og-fritid/fritid/symjehallar/stampen-terapibasseng/",
+              "checkedAt": "2026-12-31T10:15:00.000Z"
+            },
+            "booking": {
+              "url": "https://stampen.ticketco.events/no/nb",
+              "checkedAt": "2026-12-31T10:15:00.000Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.ha.no/kultur-og-fritid/fritid/symjehallar/stampen-terapibasseng/",
+              "checkedAt": "2026-12-31T10:15:00.000Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Alle må ha kjøpt billett på førehand via TicketCo og visa QR-koden i billettluka. Familiebading er berre for barn i følgje med vaksen.",
+              "Badstova er ikkje open under familiebading. Boblebadet held 38 grader. Babysymjing og gravidbading: kontakt Aktiv fysioterapi som leiger tid.",
+              "Den publiserte programtida er ikkje ein stadfesta ledig billett. TicketCo listar arrangement frå 4. januar til 28. januar; sjekk dato, starttid og varigheit for din billett. Garderobetid er inkludert."
+            ],
+            "links": [
+              {
+                "title": "Åpningstider og adgang",
+                "url": "https://www.ha.no/kultur-og-fritid/fritid/symjehallar/stampen-terapibasseng/"
+              },
+              {
+                "title": "TicketCo: datert bookingkalender",
+                "url": "https://stampen.ticketco.events/no/nb"
+              }
+            ]
+          },
+          "admission": [
+            {
+              "url": "https://www.ha.no/kultur-og-fritid/fritid/symjehallar/stampen-terapibasseng/",
+              "checkedAt": "2026-12-31T10:15:00.000Z",
+              "title": "Prisar",
+              "scope": "Førehandstinga bading",
+              "prices": [
+                "Familiebading 50 kr per barn eller vaksen",
+                "Vaksenbading 60 kr",
+                "Honnør 60 kr"
+              ],
+              "terms": [
+                "Kjøp billett på førehand via TicketCo. Familiebading er berre for familiar med barn."
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "coverage": [
@@ -33669,7 +34682,12 @@
     {
       "municipalityCode": "1119",
       "status": "in review",
-      "sources": []
+      "sources": [
+        "https://www.ha.no/kultur-og-fritid/fritid/symjehallar/symjehallen-pa-narbo/",
+        "https://www.ha.no/barn-unge-og-familie/skule-og-sfo/skulerute/",
+        "https://www.ha.no/kultur-og-fritid/fritid/symjehallar/stampen-terapibasseng/"
+      ],
+      "reviewedAt": "2026-12-31"
     },
     {
       "municipalityCode": "1120",
@@ -34450,7 +35468,11 @@
     {
       "municipalityCode": "3218",
       "status": "in review",
-      "sources": []
+      "sources": [
+        "https://www.as.kommune.no/tjenester/idrett-og-folkehelse/as-svommehall",
+        "https://www.as.kommune.no/tjenester/idrett-og-folkehelse/nordby-svommehall"
+      ],
+      "reviewedAt": "2026-12-31"
     },
     {
       "municipalityCode": "3220",

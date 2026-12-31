@@ -563,6 +563,64 @@ export const norwegianVisitorReviews = [
     checkedAt: "2026-12-30T04:22:04.732Z",
   },
   {
+    "sectionId": "no-as-svommehall",
+    "destination": [
+      "Ås svømmehall",
+      "Ås kommune",
+      "3218",
+      "Ås svømmehall",
+      "Langbakken 45, 1434 Ås",
+      "indoor",
+      false
+    ],
+    "url": "https://www.as.kommune.no/tjenester/idrett-og-folkehelse/as-svommehall",
+    "checkedAt": "2026-12-31T10:15:00.000Z",
+    "digest": "73ea59e9a200fa60105b5b926069ef0ab36c93d693d09b0d047595d23bf8905a",
+    "amenities": {
+      "accessible": "HC heis i basseng og HC garderober",
+      "sauna": "Badstu",
+      "classes": "Det er organisert varmtvannstrening i Ås svømmehall."
+    }
+  },
+  {
+    "sectionId": "no-nordby-svommehall",
+    "destination": [
+      "Nordby svømmehall",
+      "Ås kommune",
+      "3218",
+      "Nordby svømmehall",
+      "Emily Kirkeruds vei 6, 1407 Vinterbro",
+      "indoor",
+      false
+    ],
+    "url": "https://www.as.kommune.no/tjenester/idrett-og-folkehelse/nordby-svommehall",
+    "checkedAt": "2026-12-31T10:15:00.000Z",
+    "digest": "7110d8c1d4e229740aa1e354a4823ac1b8a7685c8e325dde64dbd4d89d849c3d",
+    "amenities": {
+      "sauna": "Dybde basseng: 1-2 meter Badstu"
+    }
+  },
+  {
+    "sectionId": "no-stampen-terapibasseng",
+    "destination": [
+      "Stampen terapibasseng",
+      "Hå kommune",
+      "1119",
+      "Stampen terapibasseng",
+      "Lyngvegen 14, 4365 Nærbø",
+      "indoor",
+      true
+    ],
+    "url": "https://www.ha.no/kultur-og-fritid/fritid/symjehallar/stampen-terapibasseng/",
+    "checkedAt": "2026-12-31T10:15:00.000Z",
+    "digest": "ab1662e49a316b3ced91f31a0b4f287a6d809a181ec384e2ba9b60b69ebecfdb",
+    "amenities": {
+      "sauna": "Stampen har eit terapibasseng, eit boblebad og ei badstove.",
+      "hotTub": "Boblebadet held 38 grader",
+      "babysim": "Babysymjing og gravidbading Ta kontakt med Aktiv fysioterapi som leiger bassengtid i Stampen."
+    }
+  },
+  {
     sectionId:"no-haraldshallen-svommehall",
     destination:["Haraldshallen svømmehall","Haugesund kommune","1106","Haraldshallen svømmehall","Hanne Hauglands veg 8, 5519 Haugesund","indoor",false],
     url:"https://www.haugesund.kommune.no/kultur-og-fritid/fritid/svommehall/",

@@ -120,8 +120,10 @@ export function winterNorwegianPool(spec, now) {
         facility.sections.length === 1 && section.name === name && section.id === id && section.website === website &&
         section.environment === (spec.environment ?? "indoor") && (!spec.address || section.address === spec.address) &&
         (!spec.operator || facility.operator === spec.operator) && (!spec.location || same(section.location,spec.location)) &&
-        !facility.upcoming && !section.reservationOnly && !section.memberSwimming &&
-        !section.nonPublicAccess && owns(spec, section, now);
+        !facility.upcoming && !section.memberSwimming &&
+        (spec.publicBooking ? section.reservationOnly===true && section.nonPublicAccess==="bookingRequired" &&
+          section.booking?.length===1 && section.booking[0].url===spec.publicBooking :
+          !section.reservationOnly && !section.nonPublicAccess) && owns(spec, section, now);
     },
     parse(html, source, key, extraHtml) {
       const today = oslo.format(new Date(source.checkedAt));
@@ -701,7 +703,64 @@ const kongsberg = () => ({
   changes:[special(from,"6:30-7:45+12-14:45"),closed(eve,newYear)],
   notes:["Anlegget er stengt 31.12 og 01.01. Den ordinære tabellen er merket 05.10–20.12.2026; nytt ukesprogram er ikke bekreftet. Opp av vannet 15 minutter før stengetid."],
 });
+// Ås publishes separate child/adult ticket cutoffs; the later adult
+// window is not a general family admission window. Holiday cutoffs unknown.
+function asPool(nordby) {
+  const evening="17-21", entry="17-19:15+19:15-20|Kun voksne";
+  const weekend=nordby?"9-14":"12-16", weekendEntry=nordby?"9-13":"12-15";
+  const changes=nordby?[special(from,evening),closed(eve,newYear),special(saturday,weekend)]:
+    [closed(from,newYear),special(saturday,weekend),special(sunday,null)];
+  const entryChanges=nordby?[special(from,null),closed(eve,newYear),special(saturday,null)]:
+    [closed(from,newYear),special(saturday,null),special(sunday,null)];
+  return {
+    swim:nordby?week("","",evening,"",evening,weekend,""):week("","","",evening,"",weekend,"10-14"),
+    entry:nordby?week("","",entry,"",entry,weekendEntry,""):week("","","",entry,"",weekendEntry,"10-13"),
+    changes,entryChanges,
+    notes:["Maks én time for badetiden, inkludert garderobe og badstue. De publiserte tidene er hallens åpningstider."],
+    entryNotes:["På hverdager stenger billettsalget for barn kl. 19.15 og for voksne kl. 20. Ferieprogrammets innslipp er ikke bekreftet."],
+  };
+}
+const naerbo = () => ({
+  swim:week("17:30-19:30~Familiebading","17-18|Jenter 10–16 år+18-20:30|Kvinner over 16 år","","17-18|Gutar 10–16 år+18-20:30|Menn over 16 år","","",""),
+  changes:[closed(from,sunday)],
+  notes:["Følgjer skuleruta; fyrste skuledag etter jul er 4. januar. Siste innslepp er ikkje oppgitt."],
+});
+const stampen = () => ({
+  swim:week("17-18:30|Familiebading for barn med funksjonsnedsettelse+18:30-20|Over 60 år+20-21:30|Vaksenbading",
+    "18-19:30|Familiebading+19:30-20:30|Bading for menn+20:30-21:30|Vaksenbading",
+    "19-20|Damebading+20-21|Vaksenbading","17:30-18:30|Familiebading+19:30-20:30|Vaksenbading",
+    "16:30-18|Familiebading+18-19:30|Familiebading",
+    "13-14:30|Familiebading+14:30-16|Familiebading+16-17:30|Familiebading",
+    "13-14:30|Familiebading+14:30-16|Familiebading+16-17:30|Familiebading"),
+  changes:[period(from,sunday,null)],
+  notes:["Alle må kjøpe billett på førehand. Tidene er dei publiserte programvindauga, ikkje eit løfte om ledig billett eller samanhengande badetid. Sjekk varigheita på billetten; garderobetid er inkludert.","Badstova er ikkje open under familiebading."],
+});
 export const norwegianFirstProgrammes = [
+  { id:"no-as-svommehall",code:"3218",name:"Ås svømmehall",operator:"Ås kommune",
+    address:"Langbakken 45, 1434 Ås",location:[59.6699188,10.7989860],
+    url:"https://www.as.kommune.no/tjenester/idrett-og-folkehelse/as-svommehall",
+    proof:"8007f95a7f49dd4886c745723e64875c8f3e801418fef494c631c01b1c5b5cb6",
+    label:"Folkebad",schedule:()=>asPool(false) },
+  { id:"no-nordby-svommehall",code:"3218",name:"Nordby svømmehall",operator:"Ås kommune",
+    address:"Emily Kirkeruds vei 6, 1407 Vinterbro",location:[59.7251289,10.7639969],
+    url:"https://www.as.kommune.no/tjenester/idrett-og-folkehelse/nordby-svommehall",
+    proof:"95e974f43d876c6c4a365cee6d9304cf64264569c2427b61554013a47a69ecf4",
+    label:"Folkebad",schedule:()=>asPool(true) },
+  { id:"no-naerbo-symjehall",code:"1119",name:"Nærbø symjehall",operator:"Hå kommune",
+    address:"Torlandsvegen 2, 4365 Nærbø",location:[58.6702164,5.6390702],
+    url:"https://www.ha.no/kultur-og-fritid/fritid/symjehallar/symjehallen-pa-narbo/",
+    proof:"d18c3127730ea35876d6056e1111caca76bb9467d6de5c638f7f10973c6ea7a7",
+    extraUrl:"https://www.ha.no/barn-unge-og-familie/skule-og-sfo/skulerute/",
+    extraProof:"c8547716ff48273c4259b725099a60d7e4e0becc2732ac896cf5bfe4178bf624",
+    label:"Offentleg bading",schedule:naerbo },
+  { id:"no-stampen-terapibasseng",code:"1119",name:"Stampen terapibasseng",operator:"Hå kommune",
+    address:"Lyngvegen 14, 4365 Nærbø",location:[58.6673595,5.6354255],
+    url:"https://www.ha.no/kultur-og-fritid/fritid/symjehallar/stampen-terapibasseng/",
+    proof:"f2911116729e47e7db15c381981be70c7996ecdc1df0f9ad22e93ec38708ebf8",
+    panels:["Kjøp av billettar","Opningstider","Prisar","Reglar og nyttig info","Babysymjing og gravidbading"],
+    publicBooking:"https://stampen.ticketco.events/no/nb/e/stampen",
+    through:"2027-01-28",label:"Bading med førehandstinging",schedule:stampen },
+
   { id:"no-haraldshallen-svommehall",code:"1106",name:"Haraldshallen svømmehall",operator:"Haugesund kommune",
     address:"Hanne Hauglands veg 8, 5519 Haugesund",location:[59.4236543,5.2799081],
     url:"https://www.haugesund.kommune.no/kultur-og-fritid/fritid/svommehall/",

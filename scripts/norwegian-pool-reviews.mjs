@@ -434,6 +434,137 @@ export const norwegianPoolReviews = [
     ],
   },
   {
+    "sectionId": "no-as-svommehall",
+    "destination": [
+      "Ås svømmehall",
+      "Ås kommune",
+      "3218",
+      "Ås svømmehall",
+      "Langbakken 45, 1434 Ås",
+      "indoor",
+      false
+    ],
+    "url": "https://www.as.kommune.no/tjenester/idrett-og-folkehelse/as-svommehall",
+    "checkedAt": "2026-12-31T10:15:00.000Z",
+    "digest": "73ea59e9a200fa60105b5b926069ef0ab36c93d693d09b0d047595d23bf8905a",
+    "inventory": [],
+    "pools": [
+      {
+        "name": "Varmtvannsbasseng",
+        "kind": "teaching",
+        "add": true,
+        "measuredLength": 12.5,
+        "depth": [
+          1,
+          1.5
+        ],
+        "temperature": [
+          32,
+          32
+        ],
+        "proof": "12,5 meters basseng Varmtvannsbad med vanntemperatur på 32 grader Badstu Dybde basseng: 1 - 1,5 meter"
+      }
+    ]
+  },
+  {
+    "sectionId": "no-nordby-svommehall",
+    "destination": [
+      "Nordby svømmehall",
+      "Ås kommune",
+      "3218",
+      "Nordby svømmehall",
+      "Emily Kirkeruds vei 6, 1407 Vinterbro",
+      "indoor",
+      false
+    ],
+    "url": "https://www.as.kommune.no/tjenester/idrett-og-folkehelse/nordby-svommehall",
+    "checkedAt": "2026-12-31T10:15:00.000Z",
+    "digest": "7110d8c1d4e229740aa1e354a4823ac1b8a7685c8e325dde64dbd4d89d849c3d",
+    "inventory": [],
+    "pools": [
+      {
+        "name": "Svømmebasseng",
+        "kind": "lap",
+        "add": true,
+        "measuredLength": 25,
+        "depth": [
+          1,
+          2
+        ],
+        "temperatureApproximate": 28,
+        "proof": "25 meters basseng Vanntemperatur ca 28 grader Dybde basseng: 1-2 meter"
+      }
+    ]
+  },
+  {
+    "sectionId": "no-naerbo-symjehall",
+    "destination": [
+      "Nærbø symjehall",
+      "Hå kommune",
+      "1119",
+      "Nærbø symjehall",
+      "Torlandsvegen 2, 4365 Nærbø",
+      "indoor",
+      false
+    ],
+    "url": "https://www.ha.no/kultur-og-fritid/fritid/symjehallar/symjehallen-pa-narbo/",
+    "checkedAt": "2026-12-31T10:15:00.000Z",
+    "digest": "0095cb3e2026f7f6651197f9881b4a5c7ecf0f708e0368050c9fce0e9a6cfbdd",
+    "inventory": [],
+    "pools": [
+      {
+        "name": "Symjebasseng",
+        "kind": "lap",
+        "add": true,
+        "measuredLength": 25,
+        "width": 8.5,
+        "depth": [
+          1,
+          2.6
+        ],
+        "temperature": [
+          28,
+          28
+        ],
+        "proof": "25 meter x 8,5 meter. 1 meter til 2,6 meter djupt. Temperaturen er 28 grader C."
+      }
+    ]
+  },
+  {
+    "sectionId": "no-stampen-terapibasseng",
+    "destination": [
+      "Stampen terapibasseng",
+      "Hå kommune",
+      "1119",
+      "Stampen terapibasseng",
+      "Lyngvegen 14, 4365 Nærbø",
+      "indoor",
+      true
+    ],
+    "url": "https://www.ha.no/kultur-og-fritid/fritid/symjehallar/stampen-terapibasseng/",
+    "checkedAt": "2026-12-31T10:15:00.000Z",
+    "digest": "ab1662e49a316b3ced91f31a0b4f287a6d809a181ec384e2ba9b60b69ebecfdb",
+    "inventory": [],
+    "pools": [
+      {
+        "name": "Terapibasseng",
+        "kind": "teaching",
+        "add": true,
+        "measuredLength": 12.5,
+        "width": 8.2,
+        "depth": [
+          0.9,
+          1.7
+        ],
+        "temperature": [
+          33.5,
+          34
+        ],
+        "proof": "Bassenget 12,5 meter x 8,2 meter 0,9 meter til 1,7 meter djupt Temperaturen ligg mellom 33,5 og 34 grader C"
+      }
+    ]
+  },
+  {
     sectionId:"no-haraldshallen-svommehall",
     destination:["Haraldshallen svømmehall","Haugesund kommune","1106","Haraldshallen svømmehall","Hanne Hauglands veg 8, 5519 Haugesund","indoor",false],
     url:"https://www.haugesund.kommune.no/kultur-og-fritid/fritid/svommehall/",

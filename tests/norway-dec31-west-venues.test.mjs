@@ -13,7 +13,7 @@ const get=id=>structuredClone(seed.facilities.find(f=>f.id===id));
 
 test("Western three venues retain the prior reviewed inventory and exact municipality identity",()=>{
   validateMarketCatalogue("no",seed,true);
-  const old=structuredClone(seed);old.facilities=old.facilities.filter(f=>!ids.includes(f.id));
+  const old=structuredClone(seed);old.facilities=old.facilities.filter(f=>!ids.includes(f.id)&&!["no-as-svommehall","no-nordby-svommehall","no-naerbo-symjehall","no-stampen-terapibasseng"].includes(f.id));
   assert.equal(marketInventoryDigest(old),"1f249b3933a9d7181f4897af443f9d1d6e565a5c37429d890fff1d4fea4f3140");
   assertNorwegianReplay(old);
   const previous=structuredClone(old.facilities);

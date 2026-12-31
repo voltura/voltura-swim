@@ -109,7 +109,8 @@ function updateOffers(item, section, checkedAt) {
   }
   // A new published tariff may replace only an explicitly reviewed empty
   // admission state, never independently edited or already priced data.
-  if (item.initialAdmission && isDeepStrictEqual(section.admission, item.initialAdmission) &&
+  if (item.initialAdmission && (isDeepStrictEqual(section.admission, item.initialAdmission) ||
+      (item.initialAdmissionMayBeAbsent === true && item.initialAdmission.length === 0 && section.admission === undefined)) &&
       item.initialAdmission.every(row => !row.prices?.length && Date.parse(row.checkedAt) < Date.parse(checkedAt)) &&
       item.updated?.length && item.updated.every(row => row.prices?.length)) {
     section.admission = item.updated.map(value => ({ ...structuredClone(value), url: item.url, checkedAt }));

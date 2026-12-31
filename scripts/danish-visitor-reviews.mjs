@@ -2020,4 +2020,72 @@ export const danishVisitorReviews = [
     note:"Destination NORD oplyser: Børn under 10 år skal have en voksen med. Sidste adgang 45 minutter før lukketid og opkald fra vandet 15 minutter før. Der findes 10-turskort og månedskort; svømmebadet holder lukket i juli. Tjek hallens aktuelle åbningstider og priser.",
     visitLinkTitle:"Destination NORD – adgangsregler og vandtemperatur",
   },
+  {
+    sectionId:"dk-farum-svoemmehal",
+    website:"https://www.furesoe.dk/oplevelser/idraets-og-motionsanlaeg/svoemmehaller-i-furesoe-kommune",
+    url:"https://farumsvommehal.furesoe.dk/om-farum-svoemmehal/bassiner-og-faciliteter",
+    checkedAt:"2026-12-31T10:13:00.000Z",
+    destination:["Farum Svømmehal","Furesø Kommune","190","Farum Svømmehal","Farum Park 20, 3520 Farum","indoor",false],
+    digest:"7a7ebf90b9221ffb9efa4db3e22d37539670441bc15f38cb5b48250fb1f33167",
+    amenities:{sauna:"Faciliteter i omklædning Skabe - medbring selv lås Sauna"},
+    visitProof:"Kørestole udlånes",
+    visitLinkTitle:"Faciliteter – sauna i omklædning og udlån af kørestole",
+  },
+  {
+    sectionId:"dk-farum-svoemmehal",
+    website:"https://www.furesoe.dk/oplevelser/idraets-og-motionsanlaeg/svoemmehaller-i-furesoe-kommune",
+    url:"https://farumsvommehal.furesoe.dk/om-farum-svoemmehal/sikkerhed-og-ordensregler",
+    checkedAt:"2026-12-31T10:13:00.000Z",
+    destination:["Farum Svømmehal","Furesø Kommune","190","Farum Svømmehal","Farum Park 20, 3520 Farum","indoor",false],
+    digest:"e3e7d3a3364839d066a35982f72c2960ded94a694fda8f3d8d5f08529a40067b",
+    amenities:{cafe:"cafeafsnittet nærmest svømmehallen, når caféen er åben."},
+    visitProof:"Børn under 8 år har ved offentlig svømning kun adgang med badende voksne. Der må være max 2 børn under 8 år til en voksen.",
+    visitLinkTitle:"Regler – børn under 8 år med badende voksen; café når åben",
+  },
+  {
+    sectionId:"dk-farum-svoemmehal",
+    website:"https://www.furesoe.dk/oplevelser/idraets-og-motionsanlaeg/svoemmehaller-i-furesoe-kommune",
+    url:"https://godadgang.dk/faktaark/farum-svoemmehal-bassiner-6294/data",
+    checkedAt:"2026-12-31T10:13:00.000Z",
+    destination:["Farum Svømmehal","Furesø Kommune","190","Farum Svømmehal","Farum Park 20, 3520 Farum","indoor",false],
+    digest:"b1c680307a59fa998b521e94126f3a1685baac74962afb07c779df342fc55443",
+    visitProof:"Der findes ingen former for lift i forbindelse med omklædning eller til og fra bassinerne.",
+    visitLinkTitle:"God Adgang 2015 – ingen bassinslift, kontakt hallen om aktuelle forhold",
+  },
+  {
+    sectionId:"dk-glostrup-svoemmehal",
+    website:"https://fritid-glostrup.glostrup.dk/aabningstider/normale-aabningstider-for-glostrup-fritidscenter-svoemmehal-and-motion",
+    url:"https://fritid-glostrup.glostrup.dk/",
+    checkedAt:"2026-12-31T10:13:00.000Z",
+    destination:["Glostrup Fritidscenter Svømmehal","Glostrup Kommune","161","Glostrup Fritidscenter Svømmehal","Christiansvej 2, 2600 Glostrup","indoor",false],
+    digest:"6140ede1cc59cb04019ecc59fd8b651e4b2bad4f2619dbbbfc8d460258513bf9",
+    amenities:{babysim:"Dynamisk babysvømning Book og betal online"},
+    visitProof:"Dynamisk babysvømning Book og betal online",
+    visitLinkTitle:"Dynamisk babysvømning – book og betal online; tjek ledige hold",
+  },
+  {
+    "sectionId": "dk-bov-svoemmehal",
+    "website": "https://aktivaabenraa.dk/svoemmehaller/bov-svoemmehal",
+    "url": "https://aktivaabenraa.dk/svoemmehaller/bov-svoemmehal/babysvoemning-i-bov-svoemmehal",
+    "checkedAt": "2026-12-31T10:19:00.000Z",
+    "destination": [
+      "Bov Svømmehal",
+      "Aabenraa Kommune",
+      "580",
+      "Bov Svømmehal",
+      "Plantagevej 2B, 6330 Padborg",
+      "indoor",
+      false
+    ],
+    "digest": "cc386d8579e89e0c6aa156d6d59d41dbe8b249630651ef4fa53000360e6efff5",
+    "visitProof": "Babysvømning i Bov Svømmehal holder pause",
+    "visitLinkTitle": "Babysvømning holder pause – se status",
+    "withdraw": {
+      "babysim": {
+        "url": "https://aktivaabenraa.dk/svoemmehaller/bov-svoemmehal",
+        "checkedAt": "2026-12-12T09:21:14.338Z",
+        "proof": "desværre ikke medarbejderressourcer til at tilbyde babysvømning i Bov Svømmehal."
+      }
+    }
+  },
 ];

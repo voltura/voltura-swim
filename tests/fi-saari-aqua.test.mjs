@@ -1,0 +1,22 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {swimOrganiserCollector} from "../scripts/swim-organisers.mjs";
+import {swimOrganiserArticle} from "../scripts/swim-organisers-source.mjs";
+import {swimOrganiserReviews} from "../scripts/swim-organisers-reviewed.mjs";
+const row = swimOrganiserReviews.find(r=>r.facilityId==="fi-saaren-uimahalli");
+const fixture = `<title>Parikkalan liikuntaryhmät</title><link rel="canonical" href="${row.url}"><main><h1>Parikkalan liikuntaryhmät</h1><p>${row.proof} RYHMÄ ON TÄYNNÄ.</p></main>`;
+const collector = swimOrganiserCollector([{...row,digest:swimOrganiserArticle(fixture,row.url).digest}]);
+test("Saaren's advertised spring classes remain distinguishable from walk-in availability",async()=>{
+ const [name,operator,municipalityCode,pool,address,environment,reservationOnly] = row.destination;
+ const section={id:row.sectionId,name:pool,address,website:row.website,environment,reservationOnly,amenities:{classes:{available:null}}};
+ const facility={id:row.facilityId,name,operator,municipalityCode,sections:[section]};
+ const candidate={market:"fi",facilities:[facility]},reviewedSeed=structuredClone(candidate);
+ const args={candidate,reviewedSeed,checkedAt:row.checkedAt,canStartSource:()=>true,sharedDownload:async()=>fixture,report:assert.fail};
+ assert.equal(collector.swimOrganiserPages(facility,{...section,address:"Other hall"},"2026-12-31").length,0);
+ assert.equal(await collector.refreshNordicSwimOrganisers(args),true);
+ assert.equal(section.amenities.classes.available,true);
+ assert.match(row.guidance,/täynnä/u);
+ assert.equal(section.amenities.classes.validTo,"2027-04-12");
+ assert.equal(await collector.refreshNordicSwimOrganisers({...args,checkedAt:"2027-04-13T00:00:00Z"}),true);
+ assert.deepEqual(section.amenities.classes,{available:null});
+});

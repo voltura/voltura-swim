@@ -1,7 +1,7 @@
 import { getDocumentProxy } from "unpdf";
 import { normal } from "./stockholm.mjs";
 
-const money = /^(\d+(?: \d{3})*(?:[.,]\d{1,2})?)\s*(?:kr|:-)?$/iu;
+const money = /^(\d+(?: \d{3})*(?:[.,]\d{1,2})?)\s*(?:kr|kronor|:-)?$/iu;
 const free = /^(?:gratis|fri entré)$/iu;
 
 export async function readAdmissionPdf(bytes, table) {
@@ -27,8 +27,16 @@ export function admissionTableRows(items, table) {
   const labelPattern = new RegExp(table.labels, "iu");
   const context = table.context && new RegExp(table.context, "iu");
   const inRange = (x, [left, right]) => x >= left && x <= right;
-  const labels = items.filter(item => item.y < top && item.y > bottom &&
-    inRange(item.x, table.labelX) && labelPattern.test(item.text)).sort((a, b) => b.y - a.y);
+  if (table.columnHeading && items.filter(item => item.text === table.columnHeading &&
+      inRange(item.x, table.amountX) && item.y > top).length !== 1) {
+    throw new Error("Missing unique admission PDF tariff column: " + table.columnHeading);
+  }
+  const labelCells = items.filter(item => item.y < top && item.y > bottom && inRange(item.x, table.labelX));
+  const labels = (table.joinLabelFragments ? labelCells
+    .filter(item => !labelCells.some(other => other.x < item.x && Math.abs(other.y - item.y) <= 2))
+    .map(item => ({ ...item, text: labelCells.filter(other => Math.abs(other.y - item.y) <= 2)
+      .sort((a, b) => a.x - b.x).map(other => other.text).join(" ") }))
+    : labelCells).filter(item => labelPattern.test(item.text)).sort((a, b) => b.y - a.y);
   const prices = new Map();
   for (const label of labels) {
     const row = items.filter(item => Math.abs(item.y - label.y) <= 2);

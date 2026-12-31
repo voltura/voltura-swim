@@ -1190,6 +1190,128 @@ export const norwegianTicketReviews = [
     },
   },
   {
+    "sectionId": "no-as-svommehall",
+    "destination": [
+      "Ås svømmehall",
+      "Ås kommune",
+      "3218",
+      "Ås svømmehall",
+      "Langbakken 45, 1434 Ås",
+      "indoor",
+      false
+    ],
+    "url": "https://www.as.kommune.no/tjenester/idrett-og-folkehelse/as-svommehall",
+    "checkedAt": "2026-12-31T10:15:00.000Z",
+    "digest": "73ea59e9a200fa60105b5b926069ef0ab36c93d693d09b0d047595d23bf8905a",
+    "proofs": [
+      "Vi har betalingsterminal og tar Vipps. Enkeltbillett barn under 16 år og honnør 45 Enkeltbillett student 55 Enkeltbillett voksne 90"
+    ],
+    "offer": {
+      "title": "Priser",
+      "scope": "Enkeltbillett folkebad",
+      "prices": [
+        "Voksen 90 kr",
+        "Student 55 kr",
+        "Barn under 16 år eller honnør 45 kr"
+      ],
+      "terms": [
+        "Betal med kort eller Vipps."
+      ]
+    }
+  },
+  {
+    "sectionId": "no-nordby-svommehall",
+    "destination": [
+      "Nordby svømmehall",
+      "Ås kommune",
+      "3218",
+      "Nordby svømmehall",
+      "Emily Kirkeruds vei 6, 1407 Vinterbro",
+      "indoor",
+      false
+    ],
+    "url": "https://www.as.kommune.no/tjenester/idrett-og-folkehelse/nordby-svommehall",
+    "checkedAt": "2026-12-31T10:15:00.000Z",
+    "digest": "7110d8c1d4e229740aa1e354a4823ac1b8a7685c8e325dde64dbd4d89d849c3d",
+    "proofs": [
+      "Vi har betalingsterminal og tar Vipps. Enkeltbillett barn under 16 år og honnør 45 Enkeltbillett student 55 Enkeltbillett voksne 90"
+    ],
+    "offer": {
+      "title": "Priser",
+      "scope": "Enkeltbillett folkebad",
+      "prices": [
+        "Voksen 90 kr",
+        "Student 55 kr",
+        "Barn under 16 år eller honnør 45 kr"
+      ],
+      "terms": [
+        "Betal med kort eller Vipps."
+      ]
+    }
+  },
+  {
+    "sectionId": "no-naerbo-symjehall",
+    "destination": [
+      "Nærbø symjehall",
+      "Hå kommune",
+      "1119",
+      "Nærbø symjehall",
+      "Torlandsvegen 2, 4365 Nærbø",
+      "indoor",
+      false
+    ],
+    "url": "https://www.ha.no/kultur-og-fritid/fritid/symjehallar/symjehallen-pa-narbo/",
+    "checkedAt": "2026-12-31T10:15:00.000Z",
+    "digest": "0095cb3e2026f7f6651197f9881b4a5c7ecf0f708e0368050c9fce0e9a6cfbdd",
+    "proofs": [
+      "Prisar 0-16 år: 25 kroner Vaksne: 60 kroner Pensjonistar: 50 kroner Familie: 70 kroner Følgekort gjeld Du betaler med Vipps når du kjem til symjehallen."
+    ],
+    "offer": {
+      "title": "Prisar",
+      "scope": "Offentleg bading",
+      "prices": [
+        "Vaksne 60 kr",
+        "Barn 0–16 år 25 kr",
+        "Pensjonistar 50 kr",
+        "Familie 70 kr"
+      ],
+      "terms": [
+        "Betal med Vipps ved oppmøte. Følgekort gjeld."
+      ]
+    }
+  },
+  {
+    "sectionId": "no-stampen-terapibasseng",
+    "destination": [
+      "Stampen terapibasseng",
+      "Hå kommune",
+      "1119",
+      "Stampen terapibasseng",
+      "Lyngvegen 14, 4365 Nærbø",
+      "indoor",
+      true
+    ],
+    "url": "https://www.ha.no/kultur-og-fritid/fritid/symjehallar/stampen-terapibasseng/",
+    "checkedAt": "2026-12-31T10:15:00.000Z",
+    "digest": "ab1662e49a316b3ced91f31a0b4f287a6d809a181ec384e2ba9b60b69ebecfdb",
+    "proofs": [
+      "Billett til familiebading (same pris for vaksne og barn) 50 kroner Vaksenbading 60 kroner Honnør 60 kroner",
+      "Du må kjøpa billett via TicketCo før du kjem."
+    ],
+    "offer": {
+      "title": "Prisar",
+      "scope": "Førehandstinga bading",
+      "prices": [
+        "Familiebading 50 kr per barn eller vaksen",
+        "Vaksenbading 60 kr",
+        "Honnør 60 kr"
+      ],
+      "terms": [
+        "Kjøp billett på førehand via TicketCo. Familiebading er berre for familiar med barn."
+      ]
+    }
+  },
+  {
     sectionId:"no-haraldshallen-svommehall",
     destination:["Haraldshallen svømmehall","Haugesund kommune","1106","Haraldshallen svømmehall","Hanne Hauglands veg 8, 5519 Haugesund","indoor",false],
     url:"https://www.haugesund.kommune.no/kultur-og-fritid/fritid/svommehall/",

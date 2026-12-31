@@ -3383,4 +3383,287 @@ export const danishTicketReviews = [
         "Den faste svømmetid er 50 minutter i vandet.","Operatøren kan aflyse eller flytte hold med for få deltagere.",
         "Der er ikke angivet særskilt takst for nøjagtigt 16-årige."]},
   },
+  {
+    "sectionId": "dk-landal-ronbjerg",
+    "website": "https://www.landal.dk/park/ronbjerg/dagsgaester",
+    "url": "https://www.landal.dk/park/ronbjerg/dagsgaester",
+    "checkedAt": "2026-12-31T10:19:00.000Z",
+    "destination": [
+      "Landal Rønbjerg Badeland",
+      "Landal",
+      "820",
+      "Landal Rønbjerg Badeland",
+      "Livøvej 80, 9681 Ranum",
+      "indoor",
+      false
+    ],
+    "digest": "4fe8c89cf3830b3da33804f480f41be2179174741be06389bbf4827c0eaa97ca",
+    "proofs": [
+      "Billetter mandag til torsdag koster DKK. 75,-*. Fredag, weekend, helligdage og skolernes ferie koster en billet DKK. 110,-*.",
+      "Et 10- turs kort koster dkr. 500,- Børn fra 0 og til og med 2 år har gratis adgang.",
+      "Der vil være et depositum på DKK. 40,- pr. armbånd",
+      "Vi forbeholder os retten til at lukke for dagsgæster på dage med høj belægning"
+    ],
+    "retiredPriceNote": "Dagsbillet til badelandet: 75 DKK mandag til torsdag uden helligdage eller skoleferier; 110 DKK fredag, i weekender, på helligdage og i skoleferier. Depositum: 40 DKK pr. armbånd. Børn til og med 2 år har gratis adgang.",
+    "offer": {
+      "title": "Entré",
+      "scope": "Dagsbillet til badeland",
+      "prices": [
+        "Mandag–torsdag uden ferie/helligdage 75 kr.",
+        "Fredag, weekend, helligdage og skoleferie 110 kr.",
+        "Børn 0–2 år gratis",
+        "10-turskort 500 kr."
+      ],
+      "terms": [
+        "Depositum 40 kr. pr. armbånd.",
+        "Køb i receptionen; tjek dagsgæsters adgang og aktuelle badetider i Landal-appen. Høj belægning kan medføre lukning for dagsgæster."
+      ]
+    }
+  },
+  {
+    "sectionId": "dk-landal-seawest",
+    "website": "https://www.landal.dk/park/seawest/dagsgaester",
+    "url": "https://www.landal.dk/park/seawest/dagsgaester",
+    "checkedAt": "2026-12-31T10:19:00.000Z",
+    "destination": [
+      "Landal Seawest Badeland",
+      "Landal",
+      "573",
+      "Landal Seawest Badeland",
+      "Vesterhavsvej 81, 6830 Nørre Nebel",
+      "indoor",
+      false
+    ],
+    "digest": "2bd94e0f51ee794ad3f33cd1e9b7439da234f07d85c2ff900e2ef10702924e5a",
+    "proofs": [
+      "Dagsbillet til badeland: 130 DKK. pr. person* + depositum på 40 DKK. pr. person",
+      "Billetterne koster 130,- pr. person + depositum på 40,- pr. armbånd.",
+      "10-turskort til badeland: 1100 DKK",
+      "Børn 0-2 år har gratis adgang i selskab med betalende voksen",
+      "alle faciliteter er lukket for dagsgæster i højsæson og i weekender",
+      "Fra søndag til torsdag (gælder ikke højsæson/helligdage samt skolernes ferier)"
+    ],
+    "retiredPriceNote": "Dagsbillet til badelandet: 130 DKK pr. person. Børn på 0–2 år har gratis adgang sammen med en betalende voksen. Landal angiver 40 DKK i depositum; spørg receptionen, om det beregnes pr. gæst eller pr. armbånd.",
+    "offer": {
+      "title": "Entré",
+      "scope": "Dagsbillet til badeland",
+      "prices": [
+        "Dagsbillet 130 kr. pr. person",
+        "Børn 0–2 år gratis med betalende voksen",
+        "10-turskort til badeland 1100 kr."
+      ],
+      "terms": [
+        "Depositum 40 kr.; kilden angiver både pr. gæst og pr. armbånd, spørg receptionen.",
+        "Køb i receptionen; tjek adgang og åbningstider i Landal-appen. Adgang er begrænset i højsæson, på helligdage og i skoleferier; søndagsoplysningerne er modstridende. Ved høj belægning kan dagsgæster afvises."
+      ]
+    }
+  },
+  {
+    "sectionId": "dk-landal-sohojlandet",
+    "website": "https://www.landal.dk/park/sohojlandet/dagsgaester",
+    "url": "https://www.landal.dk/park/sohojlandet/dagsgaester",
+    "checkedAt": "2026-12-31T10:19:00.000Z",
+    "destination": [
+      "Landal Søhøjlandet Badeland",
+      "Landal",
+      "740",
+      "Landal Søhøjlandet Badeland",
+      "Lille Amerika 10, 8883 Gjern",
+      "indoor",
+      false
+    ],
+    "digest": "2860ed781f833fcfbff1bdde65dc328fca160914eba329db457b2358904420bc",
+    "proofs": [
+      "Pris pr. person alle dage 75 DKK (Børn fra 0 og til og med 2 år har gratis adgang).",
+      "På hverdage byder vi dagsgæster velkommen fra kl. 09.00, mens vi åbner dørene kl. 12.00 i weekender og skoleferier.",
+      "Vi anbefaler altid at tjekke de aktuelle åbningstider for dagsgæster i vores app."
+    ],
+    "retiredPriceNote": "Dagsbillet til badelandet: 75 DKK pr. person. Børn til og med 2 år har gratis adgang.",
+    "offer": {
+      "title": "Entré",
+      "scope": "Dagsbillet til badeland",
+      "prices": [
+        "Dagsbillet 75 kr. pr. person",
+        "Børn 0–2 år gratis"
+      ],
+      "terms": [
+        "Tjek aktuelle dagsgæstetider i Landal-appen: normalt tidligst kl. 09 på hverdage og kl. 12 i weekender og skoleferier. Adgang kan begrænses ved høj belægning."
+      ]
+    }
+  },
+  {
+    "sectionId": "dk-borupgaard",
+    "website": "https://www.comwell.com/en/hotels/comwell-hotel-borupgaard/spa",
+    "url": "https://www.comwell.com/hoteller/comwell-hotel-borupgaard/spa/dagspa",
+    "checkedAt": "2026-12-31T10:23:00.000Z",
+    "destination": [
+      "Borupgaard Spa",
+      "Comwell",
+      "217",
+      "Borupgaard Spa",
+      "Nørrevej 80, 3070 Snekkersten",
+      "mixed",
+      false
+    ],
+    "digest": "9a1ac1d695bf72318daaaad418b0b0aaf16a54217ba1a23ee9a150fde7935e9e",
+    "proofs": [
+      "Med DagSpa får du: Adgang til AquaSpa Adgang til fitnessrum Lån af badekåbe og håndklæder (Husk at medbringe egne slippers) Pris pr. person: 395 kr.",
+      "benyt dig af alle faciliteter i vores spa og fitnessrum i 3 timer.",
+      "Mandag-fredag: kl. 10.00-13.00, 13.30-16.30 og 17.00-20.00. Lørdag: kl. 10.00-13.00. Søndag: kl. 12.00-15.00 og 15.00-18.00."
+    ],
+    "offer": {
+      "title": "DagSpa",
+      "scope": "Booket 3-timers dagsspa",
+      "prices": [
+        "395 kr. pr. person"
+      ],
+      "terms": [
+        "AquaSpa, fitnessrum og lån af badekåbe/håndklæder inkluderet. Medbring egne slippers.",
+        "Book ét ledigt 3-timers tidsrum: mandag–fredag 10–13, 13.30–16.30 eller 17–20; lørdag 10–13; søndag 12–15 eller 15–18.",
+        "Denne pris gælder den specifikke 3-timers DagSpa-pakke; se den aktuelle booking."
+      ]
+    }
+  },
+  {
+    "sectionId": "dk-kellers-park",
+    "website": "https://www.comwell.com/hoteller/comwell-hotel-kellers-park/spa/dagspa",
+    "url": "https://www.comwell.com/hoteller/comwell-hotel-kellers-park/spa/dagspa",
+    "checkedAt": "2026-12-31T10:23:00.000Z",
+    "destination": [
+      "Kellers Park Spa",
+      "Comwell",
+      "630",
+      "Kellers Park Spa",
+      "H. O. Wildenskovsvej 28, 7080 Børkop",
+      "mixed",
+      false
+    ],
+    "digest": "c9bd096a9a00f5fd380475afd5f05d21991210fe9ff094d187172cfa2478f024",
+    "proofs": [
+      "Mandag-fredag: kl. 10.00-18.00 Søndag: kl. 12.00-18.00 OBS: Udvalgte dage kan der ikke bookes DagSpa.",
+      "Pris pr. person: 495 kr. Fra den 3. januar er prisen 595 kr.",
+      "Mens vi bygger, kan du i perioder opleve aktivitet og lyd fra arbejdet."
+    ],
+    "offer": {
+      "title": "DagSpa",
+      "scope": "Booket dagsspa",
+      "prices": [
+        "495 kr. pr. person til og med 2. januar",
+        "595 kr. pr. person fra 3. januar"
+      ],
+      "terms": [
+        "Book et ledigt besøg: mandag–fredag kl. 10–18 eller søndag kl. 12–18; enkelte dage kan ikke bookes.",
+        "Der bygges nyt udendørs spaområde, så der kan forekomme støj og aktivitet under besøget."
+      ]
+    }
+  },
+  {
+    "sectionId": "dk-dgi-huset-aabybro",
+    "website": "https://dgihusetaabybro.dk/dgi-badet/",
+    "url": "https://dgihusetaabybro.dk/dgi-badet/",
+    "checkedAt": "2026-12-31T10:23:00.000Z",
+    "destination": [
+      "DGI Huset Aabybro",
+      "",
+      "849",
+      "DGI Huset Aabybro",
+      "Jens Møllersvej 3, 9440 Aabybro",
+      "indoor",
+      false
+    ],
+    "digest": "aaff9f6a38631736549962bde07527a1227002b9954ecd745a23e5106f3f483d",
+    "proofs": [
+      "Priser Voksne Kr. 65,- Senior (65 år) Kr. 55,- Ung 13-17 år Kr. 45,- Børn 2-14 år Kr. 30,- Børn 0-2 år Gratis Infrarød Sauna Kr. 35,-",
+      "Mød op i receptionen for betaling af billetter."
+    ],
+    "offer": {
+      "title": "Entré",
+      "scope": "Enkeltbillet",
+      "prices": [
+        "Voksne 65 kr.",
+        "Senior (65 år) 55 kr.",
+        "Ung 13–17 år 45 kr.",
+        "Børn 2–14 år 30 kr.",
+        "Børn 0–2 år gratis"
+      ],
+      "terms": [
+        "Betal i receptionen. De offentliggjorte aldersgrupper overlapper ved 2 år og 13–14 år; bekræft korrekt billet i receptionen.",
+        "Infrarød sauna har særskilt pris 35 kr."
+      ]
+    }
+  },
+  {
+    "sectionId": "dk-jetsmark-svoemmehal",
+    "website": "https://jic.dk/aabningstid/",
+    "url": "https://jic.dk/svoemmehal.html",
+    "checkedAt": "2026-12-31T10:23:00.000Z",
+    "destination": [
+      "Jetsmark Svømmehal",
+      "Jetsmark Idrætscenter",
+      "849",
+      "Jetsmark Svømmehal",
+      "Bredgade 140, 9490 Pandrup",
+      "indoor",
+      false
+    ],
+    "digest": "d5835a0a0948f64790cbc01b9b5384be60db5ff0eaba9e00a50b562bb12c2fa6",
+    "proofs": [
+      "40 kr.børn t.o.m. 15 år 50 kr.voksen entré Gratisbørn under 3 år 119 kr.JIC-abonnement pr. måned fra 1/1",
+      "Fra 1. januar 2027 giver JIC-abonnementet adgang til svømning i alle offentlige åbningstider, også i ferier, rabat på saunagus og gratis onlinebooking af badminton eller basket. Springcenter er ikke inkluderet."
+    ],
+    "offer": {
+      "title": "Entré",
+      "scope": "Enkeltbillet",
+      "prices": [
+        "Voksen 50 kr.",
+        "Barn 3–15 år 40 kr.",
+        "Barn under 3 år gratis",
+        "JIC-abonnement fra 1. januar 2027: 119 kr. pr. måned"
+      ],
+      "terms": [
+        "Fra 1. januar 2027 inkluderer abonnementet svømning i alle offentlige åbningstider, også ferie; rabat på saunagus og gratis onlinebooking af badminton/basket. Springcenter ikke inkluderet."
+      ]
+    }
+  },
+  {
+    "sectionId": "dk-dgi-huset-vordingborg",
+    "website": "https://dgihusetvordingborg.dk/",
+    "url": "https://dgihusetvordingborg.dk/wp-content/uploads/Prisoversigt-til-receptionen-fra-1.-januar-2027.pdf",
+    "checkedAt": "2026-12-31T10:23:00.000Z",
+    "destination": [
+      "DGI Huset Vordingborg",
+      "",
+      "390",
+      "DGI Huset Vordingborg",
+      "Solbakkevej 42-56, 4760 Vordingborg",
+      "indoor",
+      false
+    ],
+    "digest": "4e35c1cd60f71fdf3d847b2376cf9fd075e70d5af07c5c7fb7064ccfc3c8d525",
+    "proofs": [
+      "Voksen 25-66 år | Ung 15-24 år, 67+ år eller førtidspen. | Barn 4-14 år, 0-3 år gratis",
+      "ENKELTBILLET (kan kun købes i receptionens åbningstid)",
+      "Vandhuset og alle AquaHold | 70,- | 60,- | 40,-",
+      "Grupperabat: 3+ voksne og 3+ børn: 60,- / 30,- pr. person",
+      "Familiebillet: 2 voksne og 2 børn: 175,-"
+    ],
+    "offer": {
+      "title": "Entré",
+      "scope": "Vandhuset og alle AquaHold fra 1. januar 2027",
+      "prices": [
+        "Voksen 25–66 år 70 kr.",
+        "Ung 15–24 år, 67+ år eller førtidspensionist 60 kr.",
+        "Barn 4–14 år 40 kr.",
+        "Barn 0–3 år gratis",
+        "Familiebillet 2 voksne og 2 børn 175 kr.",
+        "Grupperabat 3+ voksne og 3+ børn: 60 kr. pr. voksen / 30 kr. pr. barn"
+      ],
+      "terms": [
+        "Enkeltbilletter købes kun i receptionens åbningstid. Fitnessbillet og saunagus er separate billetter."
+      ]
+    },
+    "pdfPage": 1,
+    "from": "2026-12-31T23:00:00Z",
+    "until": "2027-12-31T23:00:00Z"
+  },
 ];

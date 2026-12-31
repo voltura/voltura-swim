@@ -68,7 +68,7 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
   // the exact legacy claim, and never turn missing public evidence into false.
   for (const [key, prior] of Object.entries(review.withdraw ?? {})) {
     const current = section.amenities[key];
-    if (prior.proof && current?.available === true && current.source?.url === review.url &&
+    if (prior.proof && current?.available === true && current.source?.url === (prior.url ?? review.url) &&
         current.source.checkedAt === prior.checkedAt && source.url === review.url &&
         Date.parse(source.checkedAt) >= Date.parse(review.checkedAt)) {
       section.amenities[key] = { available: null, source };

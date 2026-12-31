@@ -1,6 +1,28 @@
 // Verified, section-specific statements from public operators and swimming schools.
 // A validTo limit keeps a term-specific offering from becoming a standing amenity.
 export const swimOrganiserReviews = [
+
+  {
+    market: "fi", facilityId: "fi-saaren-uimahalli", sectionId: "fi-saaren-uimahalli", key: "classes",
+    destination: ["Saaren uimahalli", "Parikkala", "580", "Saaren uimahalli", "Akapohjantie 19, 59510 Saari", "indoor", false],
+    website: "https://parikkala.fi/vapaa-aika/liikunta-ja-hyvinvointipalvelut/liikuntapaikat/saaren-uimahalli-ja-kuntosali/",
+    url: "https://parikkala.fi/vapaa-aika/liikunta-ja-hyvinvointipalvelut/liikuntaryhmat/",
+    checkedAt: "2026-12-31T10:25:00.000Z", validTo: "2027-04-12",
+    proof: "ALLASJUMPPA (sekaryhmä) 11.1.-12.4.2027 Saaren uimahalli (Akapohjantie 19).",
+    digest: "0bd456a391d7a6a857e9362d5734e99eeaf402f19604a127a0385751fe5b16b4",
+    guidance: "Parikkalan kunnan ohjatut allasjumpparyhmät tammi–huhtikuussa 2027. Tarkistushetkellä ryhmät ovat täynnä; tarkista vapaat paikat kunnalta. Kausimaksu 26,50 €.",
+  },
+
+  {
+    market: "fi", facilityId: "fi-oriveden-uimahalli", sectionId: "fi-oriveden-uimahalli", key: "babysim",
+    destination: ["Oriveden uimahalli", "Orivesi", "562", "Oriveden uimahalli", "Koulutie 3, 35300 Orivesi", "indoor", false],
+    website: "https://orivesi.fi/asukkaalle/liikunta/uimahalli/",
+    url: "https://kalypso.fi/event/vauvauinti-orivesi-kevat-2027/",
+    checkedAt: "2026-12-31T10:16:00.000Z", validTo: "2027-05-23",
+    proof: "Oriveden uimahalli Koulutie 3 Orivesi, 35300 Suomi",
+    digest: "e5cbb6259b99c61e11ad0a8246493e5a0a3de003dcfa2a4d525a79178549f1f0",
+    guidance: "Kalypson vauvauintikurssi 10.1.–23.5.2027, sunnuntaisin. Vauva vähintään 3 kk ja 5 kg. Ilmoittaudu järjestäjän kautta; viikoilla 8 ja 9 ei uintia.",
+  },
   {
     market: "fi", facilityId: "fi-uimahalli-pikkusaimaa", sectionId: "fi-uimahalli-pikkusaimaa", key: "babysim",
     destination: ["Uimahalli PikkuSaimaa", "Savonlinna", "740", "Uimahalli PikkuSaimaa", "Uimahallinkatu 2, 57100 SAVONLINNA", "indoor", false],

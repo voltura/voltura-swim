@@ -13,6 +13,7 @@ const avedoere = "https://aic.hvidovre.dk/svoemmehallen";
 const kildeskov = "https://kildeskovshallen.gentofte.dk/svoemmehal/entrepriser/";
 
 const names = new Map([
+  ["https://www.ha.no/kultur-og-fritid/fritid/symjehallar/stampen-terapibasseng/", ["Kjøp av billettar", "Opningstider", "Prisar", "Reglar og nyttig info", "Babysymjing og gravidbading"]],
   [sivdammen, ["Kjøp billett"]],
   [kildeskov, ["Baby","Børn","Voksen","Pensionist","Studerende","Borgere med handicap"]],
   ["https://moasvommehall.no/apningstider/", ["Helligdager", "Påske", "Sommerstengt", "Høstferien og vinterferien", "Arrangement i helger"]],
