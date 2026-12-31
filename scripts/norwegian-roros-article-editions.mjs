@@ -1,0 +1,16 @@
+// These complete article projections are distinct only in the hotel's
+// unrelated outdoor and cultural tourism recommendations. The same
+// named pool, access, prices, dimensions, and temperatures were reviewed
+// in both exact current editions. No other rule or URL can use them.
+const rorosUrl = "https://www.roroshotellene.no/roroshotell/basseng";
+const original = "185d921896c2be0c39692e83d3fbcc3f4aad44cd0c8fc85ac850cd194716b65a";
+const alternatives = new Map([
+  ["1457406bbe327e05e687d864d01ab6c1e2d0775f0e00cfb4c72798849db28c5a","2026-12-31T19:50:18.776Z"],
+  ["552a48d9e47390e87545668fbbc2e9b2bd87719050662f4993962a356eaf8a9f","2026-12-31T19:53:52.751Z"],
+]);
+
+export function matchesReviewedArticleDigest(rule, digest, checkedAt) {
+  return rule.digest === digest || rule.sectionId === "no-roros-hotell-badeanlegg" &&
+    rule.url === rorosUrl && rule.digest === original &&
+    Date.parse(checkedAt) >= Date.parse(alternatives.get(digest));
+}

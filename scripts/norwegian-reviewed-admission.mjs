@@ -321,6 +321,36 @@ const luster2027 = {
   terms: ["10 % rabatt ved kjøp av tre eller fleire einskildbillettar. Avklar billettype for toåringar med resepsjonen."],
 };
 
+// The live Drammensbadet tariff changed before New Year; the new table
+// has no future effective date. It is not a recheck of the previous offer.
+const drammenCurrent = {
+  id: "no-drammensbadet",
+  website: "https://drammensbadet.no/",
+  url: "https://drammensbadet.no/billetter-og-priser/",
+  reviewed: Date.parse("2026-12-31T19:49:48.313Z"),
+  digest: "e8e88a398efa763ef4b61dc0d1ed23889043561cdb8dafe9484ecc8b688c0e9a",
+  destination: ["Drammensbadet","Drammensbadet","3301","Drammensbadet","Danvikgata 40, 3045 Drammen","mixed",false],
+  previous: {
+    title: "Priser og billetter", scope: "Enkeltbillett bad · mandag–fredag / helg",
+    prices: ["Voksen 210 / 220 kr · barn 6–17 år 140 / 150 kr · barn 0–5 år 70 / 80 kr",
+      "Student 175 / 185 kr · honnør 180 / 190 kr · familie (2 voksne og 2 barn) 575 / 605 kr"],
+    terms: [],
+  },
+  offer: {
+    title: "Priser og billetter", scope: "Enkeltbillett bad · mandag–fredag / helg",
+    prices: ["Voksen 215 / 225 kr","Barn og ungdom 6–17 år 140 / 150 kr","Barn 3–5 år 70 / 80 kr",
+      "Barn 0–2 år gratis","Honnør / student 180 / 190 kr","Familie (2 voksne og 2 barn) 575 / 605 kr",
+      "Familiebillett ekstra barn 70 / 80 kr","Tilskuerbillett 125 kr"],
+    terms: [],
+  },
+};
+function matchesDrammenOffer(section, offer) {
+  const active = section.admission?.[0];
+  return section.id === drammenCurrent.id && section.website === drammenCurrent.website && !section.reservationOnly &&
+    section.admission?.length === 1 && Number.isFinite(Date.parse(active.checkedAt)) &&
+    isDeepStrictEqual(active, { ...offer, url: drammenCurrent.url, checkedAt: active.checkedAt });
+}
+
 const pages = {
   [bardu.fees]: "cd7af388fc6e0a15e8d1b4f0228b22106348b8e6e28d34816e2b4afd2a9cdecd",
   [barduUrls[1]]: "8c2fc4081dfd3e76246f75188683acaa9fa17b04e1b79bdc3abb1bb6e1f05d84",
@@ -544,7 +574,12 @@ export function norwegianTariffRoute(facility, now, plan) {
       section.admission?.length !== 1 || !Object.hasOwn(offers, facility.id) ||
       (newLuster && section.reservationOnly)) return;
   const newBardu = facility.id === bardu.id && now.getTime() >= bardu.reviewed;
-  if (newBardu) {
+  const newDrammen = facility.id === drammenCurrent.id && now.getTime() >= drammenCurrent.reviewed;
+  if (newDrammen) {
+    if (!matchesNordicReviewPin(facility, section, drammenCurrent.destination) ||
+        ![drammenCurrent.previous, drammenCurrent.offer].some(offer => matchesDrammenOffer(section, offer)) ||
+        Date.parse(section.admission[0].checkedAt) > now.getTime()) return;
+  } else if (newBardu) {
     if (!matchesBardu(section) || !matchesNordicReviewPin(facility, section, bardu.destination)) return;
   } else {
     const proof = offerProof(facility);
@@ -560,13 +595,21 @@ export function norwegianTariffRoute(facility, now, plan) {
     }
     return;
   }
-  if (now.getTime() - Date.parse(offer.checkedAt) >= halfDay) return urls;
+  if (newDrammen && matchesDrammenOffer(section, drammenCurrent.previous) ||
+      now.getTime() - Date.parse(offer.checkedAt) >= halfDay) return urls;
 }
 
 // Called on the isolated draft only after every planned page and poster
 // matched. The ordinary route advances just the verification timestamp.
 export function applyVerifiedNorwegianTariff(section, urls, checkedAt) {
-  if (urls[0] === bardu.fees) {
+  if (section.id === drammenCurrent.id && Date.parse(checkedAt) >= drammenCurrent.reviewed) {
+    if (!isDeepStrictEqual(urls, [drammenCurrent.url]) ||
+        ![drammenCurrent.previous, drammenCurrent.offer].some(offer => matchesDrammenOffer(section, offer)) ||
+        Date.parse(section.admission[0].checkedAt) > Date.parse(checkedAt)) return;
+    if (matchesDrammenOffer(section, drammenCurrent.offer) &&
+        Date.parse(checkedAt) - Date.parse(section.admission[0].checkedAt) < halfDay) return;
+    section.admission = [{ url: drammenCurrent.url, checkedAt, ...structuredClone(drammenCurrent.offer) }];
+  } else if (urls[0] === bardu.fees) {
     const time = Date.parse(checkedAt);
     if (!isDeepStrictEqual(urls, barduUrls) || !matchesBardu(section) ||
         !(time >= bardu.reviewed && time < Date.parse("2026-12-30T23:00:00Z")) ||
@@ -600,11 +643,13 @@ async function verifyPoster(poster, fetchImpl) {
 
 // Return false only on budget exhaustion. Source failures are isolated by
 // the caller, so they cannot suppress a successful hours or amenity check.
-export async function verifyNorwegianTariff(urls, page, fetchImpl, canStartSource) {
+export async function verifyNorwegianTariff(urls, page, fetchImpl, canStartSource, checkedAt = new Date().toISOString()) {
   for (const url of urls) {
     if (!canStartSource()) return false;
     const poster = posters[url];
-    if (visiblePage(await page(url), url, poster) !== pages[url])
+    const expected = url === drammenCurrent.url && Date.parse(checkedAt) >= drammenCurrent.reviewed
+      ? drammenCurrent.digest : pages[url];
+    if (visiblePage(await page(url), url, poster) !== expected)
       throw Error("Tariff or conditions changed: " + url);
     if (poster) {
       if (!canStartSource()) return false;

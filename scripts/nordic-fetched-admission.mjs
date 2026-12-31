@@ -1,5 +1,6 @@
 import { nordicReviewedArticles } from "./nordic-reviewed-articles.mjs";
 import { reviewedArticleFingerprint } from "./nordic-review-article-source.mjs";
+import { matchesReviewedArticleDigest } from "./norwegian-roros-article-editions.mjs";
 import {gardabaer2027TariffDigest} from "./gardabaer-2027-tariff-proof.mjs";
 import { recordNordicTicket } from "./nordic-reviewed-tickets.mjs";
 
@@ -51,7 +52,7 @@ export function fetchedAdmissionChanges(market, facility, url, html, checkedAt) 
     for (const rule of page.rules) {
       if (!rule.offer) continue;
       try {
-        if ((rule.gardabaerTariff2027 ? gardabaer2027TariffDigest(html,url) : digest) !== rule.digest) continue;
+        if (!matchesReviewedArticleDigest(rule, rule.gardabaerTariff2027 ? gardabaer2027TariffDigest(html,url) : digest, checkedAt)) continue;
       } catch {
         continue;
       }

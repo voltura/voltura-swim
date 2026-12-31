@@ -300,7 +300,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           return fetchNordicSource(url, { fetchImpl, retries: 0 });
         };
         const verified = await tryNordicSource(facility.name + " · admission · " + tariffs[0],
-          () => verifyNorwegianTariff(tariffs, url => sharedDownload(url, readTariff), fetchImpl, canStartSource),
+          () => verifyNorwegianTariff(tariffs, url => sharedDownload(url, readTariff), fetchImpl, canStartSource, checkedAt),
           norwegianFailures, report);
         if (verified === false) {
           onBudgetReached(facility.id);

@@ -2,6 +2,61 @@ import {icelandLateOperatorFacts} from "./iceland-late-operator-facts.mjs";
 // Dated, section-specific observations. The recurring check requires the same
 // operator, venue and complete visible article before updating its date.
 export const icelandOperatorAmenities = [
+  // These operator restrictions establish that the specific visitor
+  // activity is unavailable, rather than assuming equipment is absent.
+  {
+    sectionId:"is-hvammsvik",
+    destination:["Sjóböðin í Hvammsvík","","1606","Sjóböðin í Hvammsvík","Hvammsvík, 276 Mosfellsbæ","outdoor",false],
+    website:"https://hvammsvik.com/",
+    url:"https://hvammsvik.com/activities/",
+    checkedAt:"2026-12-31T19:56:35.372Z",
+    digest:"9dde22277d1e9fb4279005ed7cd6335d678bef760b71cd23a84fb8d4f0260e19",
+    amenities:{gym:"Located beneath The Barn, our fully-equipped gym is open 24/7 exclusively for accommodation guests"},
+    absent:["gym"],
+    amenityGuidance:{gym:"Líkamsrækt undir The Barn er aðeins fyrir næturgesti gistingar; aðgangur að almennu sjóböðunum veitir ekki aðgang að henni."},
+  },
+  {
+    sectionId:"is-secret-lagoon",destination:["Secret Lagoon","","8710","Secret Lagoon","Hvammsvegi, 845 Flúðum","outdoor",false],
+    website:"https://secretlagoon.is/",url:"https://secretlagoon.is/terms-and-conditions/",
+    checkedAt:"2026-12-31T19:57:17.158Z",digest:"9760147f9aa7b017afe53f38f80038d882dab6af5c1e4140783390592263a823",
+    amenities:{divingTower:"Diving, jumping, running is prohibited."},absent:["divingTower"],
+    amenityGuidance:{divingTower:"Köfun og stökk eru bönnuð samkvæmt reglum rekstraraðila."},
+  },
+  {
+    sectionId:"is-laugarvatn-fontana",destination:["Laugarvatn Fontana","","8721","Laugarvatn Fontana","Hverabraut 1 Fontana, 840 Laugarvatni","mixed",false],
+    website:"https://fontana.is/",url:"https://fontana.is/safety-standards",
+    checkedAt:"2026-12-31T19:57:17.590Z",digest:"26f80b989192f6dae4e2a6ec1ae9817ea59fd61116afa04dc1aa425286783211",
+    amenities:{divingTower:"Diving is prohibited. The pools are not deep enough for diving."},absent:["divingTower"],
+    amenityGuidance:{divingTower:"Köfun er bönnuð; laugarnar eru ekki nægilega djúpar samkvæmt öryggisreglum rekstraraðila."},
+  },
+  {
+    sectionId:"is-vok-baths",destination:["Vök Baths","","7400","Vök Baths","Vök, við Urriðavatn, 701 Egilsstöðum (dreifbýli)","outdoor",false],
+    website:"https://www.vokbaths.is/",url:"https://www.vokbaths.is/terms-and-conditions",
+    checkedAt:"2026-12-31T19:57:35.683Z",digest:"2166d37268ce8bc9643692cd2c7e4ed11ff83d8a6c53f7a2220b5eef81000f87",
+    amenities:{divingTower:"Diving and snorkeling are strictly prohibited."},absent:["divingTower"],
+    amenityGuidance:{divingTower:"Köfun og snorklun eru bönnuð samkvæmt öryggisreglum Vök Baths."},
+  },
+  {
+    sectionId:"is-laugaras-lagoon",destination:["Laugarás Lagoon","Laugarás Lagoon","8721","Laugarás Lagoon","Skálholtsvegur 1, Laugarás","outdoor",false],
+    website:"https://www.laugaraslagoon.is/",url:"https://www.laugaraslagoon.is/safety-rules-and-rules-of-conduct",
+    checkedAt:"2026-12-31T19:57:36.000Z",digest:"a711fb426a2abc26d4f0d4182c5eedd8c00fecd989e5056993c3c7050f565ce5",
+    amenities:{divingTower:"Diving and jumping into the lagoon are strictly prohibited – violations may result in expulsion or removal."},absent:["divingTower"],
+    amenityGuidance:{divingTower:"Köfun og stökk í lónið eru stranglega bönnuð samkvæmt öryggisreglum rekstraraðila."},
+  },
+  {
+    sectionId:"is-kef-spa",destination:["KEF SPA & Fitness","Hotel Keflavík","2000","KEF SPA & Fitness","Vatnsnesvegur 12–14, 230 Keflavík","indoor",false],
+    website:"https://en.kef.is/kefspa",url:"https://www.kef.is/oryggis-og-umgengisreglur",
+    checkedAt:"2026-12-31T19:59:39.371Z",digest:"f3d6b7cb8e49114b05d23867e0a6b9085231d1c66f790fd7f1a1ba4240d636d8",
+    amenities:{divingTower:"Running, jumping, and diving are prohibited"},absent:["divingTower"],
+    amenityGuidance:{divingTower:"Köfun og stökk eru bönnuð samkvæmt öryggisreglum KEF SPA."},
+  },
+  {
+    sectionId:"is-geosea",destination:["GeoSea Sjóböð","","6100","GeoSea Sjóböð","Vitaslóð 1, 640 Húsavík","indoor",false],
+    website:"https://www.geosea.is/",url:"https://www.geosea.is/terms-and-conditions",
+    checkedAt:"2026-12-31T19:57:49.470Z",digest:"c36b079db6a116426776b7e7ee878c96aa3521df06d85f49e6a6f86c13ce297c",
+    amenities:{divingTower:"No diving. The pool is too shallow for diving."},absent:["divingTower"],
+    amenityGuidance:{divingTower:"Köfun er bönnuð; laugin er of grunn samkvæmt öryggisreglum rekstraraðila."},
+  },
   // Municipal programme names the on-site exercise classes for 60+; no current 2027 timetable asserted.
   {"sectionId":"is-sundlaug-budardals","destination":["Sundlaugin í Búðardal","Dalabyggð","3811","Sundlaugin í Búðardal","Miðbraut 8b, 370 Búðardalur","outdoor",false],"website":"https://dalir.is/ithrottamidstodin-i-budardal/","url":"https://dalir.is/ithrottir-og-tomstundir/eldri-borgarar/","checkedAt":"2026-12-31T17:01:00.000Z","digest":"ecca44e995a50d13c7b1d54953e6cc62404bc661b2fe99620ead55a334339a63","amenities":{"classes":"Líkamsræktartímar: Lína verður með líkamsræktartíma í nýju Íþróttamiðstöðinni í Búðardal alla mánudaga og miðvikudaga kl. 14:30 fyrir 60+."},"visitLinkTitle":"Líkamsræktartímar 60+ í íþróttamiðstöðinni – staðfestið nýjustu dagskrá hjá Dalabyggð","visitProof":"Líkamsræktartímar: Lína verður með líkamsræktartíma í nýju Íþróttamiðstöðinni í Búðardal"},
   ...icelandLateOperatorFacts,

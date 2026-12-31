@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { load } from "cheerio";
 import { helsinkiPageData } from "./fi-helsinki-filters.mjs";
 import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
+import { saunaDocument } from "./fi-sauna-hours.mjs";
 
 const helsinki = "https://liikunta.hel.fi/fi/pages/hinnasto";
 const helsinkiFamily = helsinki + "/uimahallien-perhelippu-lomakausille";
@@ -39,6 +40,17 @@ function helsinkiArticle($, url) {
 }
 
 export function finnishTicketArticle(html, url) {
+  if (url === "https://www.tahmelanhuvila.fi/sauna/") {
+    // The operator's social feed has volatile relative ages and engagement
+    // counts. Use the already reviewed, strict sauna-document projection:
+    // all actual captions, identities, timestamps and ticket terms remain pinned.
+    const article = nordicPageFingerprint(html, url);
+    if (article.canonical !== url || article.title !== "Sauna | Tahmelan Huvilan Sauna Pyhäjärven Rannalla." ||
+        article.headings.length !== 2 || article.headings[0] !== "Sauna" || article.headings[1] !== "Seuraa meitä somessa")
+      throw Error("Tahmela tariff identity changed");
+    const reviewed = saunaDocument(html, { id: "fi-tahmelan-huvilan-sauna-tampere", url });
+    return { ...article, digest: reviewed.digest };
+  }
   if (url === helsinki || url === helsinkiFamily) return helsinkiArticle(load(html), url);
   if (repeatedTitles.has(url)) {
     // These municipal templates emit the same title twice. Keep both

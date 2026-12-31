@@ -1389,9 +1389,9 @@ export const swimOrganiserReviews = [
     destination: ["Euran uimahalli","Eura","050","Euran uimahalli","Eurantie 33, 27510 Eura","indoor",false],
     website: "https://www.euranurheilutalo.fi/uimahalli/aukiolo",
     url: "https://www.kuntokarki.fi/uimapaikat/eura/",
-    checkedAt: "2026-12-30T05:40:32.078Z", validTo: "2027-06-14",
+    checkedAt: "2026-12-31T19:54:44.303Z", validTo: "2027-06-14",
     proof: "vauvauinti 3kk – 14kk",
-    digest: "3fcecf7d088a7190a1559589e89543893822730f25870e8efa8f1372c4b2ed39",
+    digest: "55c085014312f06b388bbf28abd4258188622ef48d9004133fd0b6bd069095b5",
   },
   {
     market: "fi", facilityId: "fi-flamingo-spa", sectionId: "fi-flamingo-spa-vesipuisto", key: "babysim",

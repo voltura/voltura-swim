@@ -181,7 +181,7 @@ export function winterNorwegianPool(spec, now) {
     const today=oslo.format(new Date(source.checkedAt));
     const edition=spec.latest&&today>=spec.latest.from?spec.latest:spec;
     if(key!==id||source.url!==url||today<from||today>(spec.through??through)||
-      ![edition===spec?proof:edition.proof,edition.alternate].includes(norwegianScheduleDocument(html,spec,today).digest)||
+      ![edition===spec?proof:edition.proof,edition.alternate,...(edition.alternates??[])].includes(norwegianScheduleDocument(html,spec,today).digest)||
       (extraUrl&&!spec.posters&&(!extraHtml||(spec.extraPlain?winterDocument(extraHtml):norwegianScheduleDocument(extraHtml,spec)).digest!==extraProof)))throw Error(id+" winter opening hours or published notices need review");
     if(spec.posters){
       pinnedNorwegianPosters(html,spec);
@@ -1093,6 +1093,14 @@ export const norwegianFirstProgrammes = [
     address:"An-Magritt-veien 120, 7374 Røros",location:[62.57941248944916,11.37920357854649],
     url:"https://www.roroshotellene.no/roroshotell/basseng",
     proof:"acf998998f735d788f437f2fcb0115e5828d78275d37c9157d070e0cc5d04e5e",
+    // Current operator article retains the same indoor programme and explicitly
+    // allows holiday variations; neither edition proves exact New Year times.
+    alternates:[
+      // Two complete current editions differ only in the hotel's unrelated
+      // summer/winter tourism recommendation cards.
+      "ed7e486db05e9adb98d15c275516d569d95bc373e07341bf888522b9851099dd",
+      "666ebc0275bf63ba7e1ae0cc358863580bd5fe464c6c235d941e85e5f01ed350",
+    ],
     label:"Innendørs badeanlegg",schedule:rorosHotel },
   { id:"no-eid-melhus-svommehall",code:"5028",name:"Eid svømmehall",operator:"Melhus kommune",
     address:"Hølondvegen 1920, 7212 Korsvegen",location:[63.169601713639324,10.113280230587494],

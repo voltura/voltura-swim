@@ -2,12 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync as read } from "node:fs";
 import { tampereChildPass } from "../scripts/fi-tampere-child-pass.mjs";
+import { finnishTicketTables } from "../scripts/fi-ticket-tables.mjs";
 import { finnishTicketPages, applyFinnishTicketPage, applyReviewedFinnishTickets } from "../scripts/fi-ticket-pages.mjs";
 const fixture = read(new URL("./fixtures/fi-tampere-pass-2027/price.projected.html", import.meta.url), "utf8");
 const before = "2026-12-31T21:59:00Z", after = "2026-12-31T22:01:00Z", later = "2027-01-01T12:01:00Z";
 function destination(item) {
   const section = { id:item.section, name:item.name, address:item.address, website:item.website, environment:item.environment,
-    admission:item.supplementalAdmission.offers.map(row=>({...structuredClone(row),url:item.supplementalAdmission.url,checkedAt:"2026-12-31T09:00:00Z"})) };
+    admission:item.supplementalAdmission.offers.map(row=>({...structuredClone(row),url:item.supplementalAdmission.url,checkedAt:finnishTicketTables.find(rule=>rule.section===item.section && rule.url===item.supplementalAdmission.url).checkedAt})) };
   const facility = { id:item.section, name:item.owner, operator:item.operator, municipalityCode:item.code, sections:[section] };
   return {section,facility};
 }

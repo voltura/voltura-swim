@@ -322,3 +322,51 @@ test("Merimasku holiday source renewal preserves the public cold-swim tariff and
   assert.deepEqual(section.admission, item.offers.map(row => ({...row,url:item.url,checkedAt:stamp})));
   assert.equal(applyReviewedFinnishTickets(catalogue, "2026-12-31T19:30:00Z"), false);
 });
+
+test("Tampere's reviewed municipal tariff is renewed for exactly four halls without an early new child pass", () => {
+  const ids = ["fi-hervannan-uimahalli", "fi-pyynikin-uimahalli", "fi-tampereen-uintikeskus", "fi-tesoman-uimahalli"];
+  const stamp = "2026-12-31T19:54:43.478Z";
+  for (const id of ids) {
+    const item = table(id), { facility, section, catalogue } = fixture(item);
+    assert.equal(item.checkedAt, stamp);
+    assert.equal(item.digest, "cf466282f2b8dd937992c8793cfb1d4f717b27e2c25ef28aa76309a8ead27831");
+    assert.equal(finnishTicketPages("fi", facility, "2026-12-31T21:59:59Z", true).filter(p => p.keys.includes("admission")).length, 1);
+    assert.equal(finnishTicketPages("fi", facility, "2026-12-31T22:00:00Z", true).filter(p => p.keys.includes("admission")).length, 2);
+    assert.equal(applyReviewedFinnishTickets(catalogue, stamp), true);
+    assert.deepEqual(section.admission, (item.updated ?? item.offers).map(row => ({...row,url:item.url,checkedAt:stamp})));
+    const page = finnishTicketPages("fi", facility, stamp, true).find(p => p.item === item);
+    const before = structuredClone(section);
+    const altered = '<title>Wrong edition</title><main><p>' + item.evidence.join(" ") + '</p><p>New rates</p></main>';
+    assert.throws(() => applyFinnishTicketPage(page, section, altered, stamp), /changed/u);
+    assert.deepEqual(section,before);
+  }
+});
+
+test("Tahmela's tariff reuses strict full social-feed normalization without ignoring price or caption changes", () => {
+  const item = table("fi-tahmelan-huvilan-sauna-tampere");
+  assert.equal(item.digest,"29f5bab5b5bf388687928b5a4beb561f3447bd695c4de64f55e2209289897368");
+  const posts = Array.from({length:5}, (_, i) =>
+    '<div class="cff-item author-tahmelan-huvilan-sauna" id="cff_100680352254729_151351679763817' + i +
+    '" data-page-id="100680352254729" data-cff-from="100680352254729" data-cff-timestamp="179864280' + i +
+    '"><div class="cff-date">14 hours ago</div><p>Synthetic public notice.</p>' +
+    '<span class="cff-likes"><span class="cff-count">1</span></span>' +
+    '<span class="cff-shares"><span class="cff-count">2</span></span>' +
+    '<span class="cff-comments"><span class="cff-count">3</span></span></div>').join("");
+  const html = '<title>Sauna | Tahmelan Huvilan Sauna Pyhäjärven Rannalla.</title><link rel="canonical" href="' + item.url +
+    '"><main><h1>Sauna</h1><p>' + item.evidence.join(" ") + '</p><h1>Seuraa meitä somessa</h1><div class="cff-posts-wrap">' + posts + "</div></main>";
+  const digest = finnishTicketArticle(html,item.url).digest;
+  assert.equal(finnishTicketArticle(html.replaceAll("14 hours ago","1 day ago").replaceAll(">1<",">101<"),item.url).digest,digest);
+  assert.notEqual(finnishTicketArticle(html.replace("10/8","20/8"),item.url).digest,digest);
+  assert.notEqual(finnishTicketArticle(html.replace("Synthetic public notice.","Synthetic changed notice."),item.url).digest,digest);
+  assert.throws(() => finnishTicketArticle(html.replace("1798642800","invalid"),item.url));
+  assert.throws(() => finnishTicketArticle(html.replace("Seuraa meitä somessa","Another heading"),item.url),/identity/u);
+  const { facility,section } = fixture(item);
+  const page = finnishTicketPages("fi",facility,item.checkedAt,true).find(p=>p.item===item);
+  const prior = structuredClone(section);
+  assert.throws(() => applyFinnishTicketPage(page,section,html,item.checkedAt),/changed/u);
+  assert.deepEqual(section,prior);
+  // Only test mechanics on a synthetic reviewed edition, never publish its digest.
+  const testPage = {...page,item:{...item,digest}};
+  assert.equal(applyFinnishTicketPage(testPage,section,html,item.checkedAt),true);
+  assert.throws(() => applyFinnishTicketPage(testPage,section,html.replace("10/8","20/8"),item.checkedAt),/changed/u);
+});

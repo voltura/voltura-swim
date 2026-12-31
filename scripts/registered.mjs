@@ -618,9 +618,14 @@ function radahallenHolidayHours(html, today, hours) {
   ];
   const exceptions = [];
   const notices = [];
+  // The detailed weekly timetable renders the whole Monday–Sunday week,
+  // including elapsed days. Keep this operator's verified holiday rows
+  // through that displayed week instead of showing the ordinary timetable
+  // for dates whose exact holiday schedule is already known.
+  const firstDisplayedDay = addDays(today, -weekday(today));
   for (const [index, match] of matches.entries()) {
     const date = dateOf(match[1], today, year + Number(/januari|\/1$/iu.test(match[1])));
-    if (!date || date < today) continue;
+    if (!date || date < firstDisplayedDay) continue;
     const block = normal(text.slice(match.index + match[0].length, matches[index + 1]?.index));
     const slots = new Map(categories.map(([label, re]) => [label, clockRanges(block.match(re)?.[1].replace(/\.$/u, "") ?? "") ?? []]));
     const all = [...slots.values()];
@@ -631,7 +636,7 @@ function radahallenHolidayHours(html, today, hours) {
         sample ? { ...interval, restricted: true, note: sample.note } : interval);
       addOverride(exceptions, group, date, intervals);
     }
-    notices.push({ from: date, to: date, text: all.some(intervals => intervals.length) ? "Ändrade öppettider" : "Stängt", url });
+    if (date >= today) notices.push({ from: date, to: date, text: all.some(intervals => intervals.length) ? "Ändrade öppettider" : "Stängt", url });
   }
   return { exceptions, notices };
 }
