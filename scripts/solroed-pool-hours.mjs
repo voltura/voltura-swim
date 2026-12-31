@@ -19,6 +19,15 @@ const pages = [
   [price, "Priser i Solrød Svømmehal", "d14d015e66fa68f46e5e4929484a0a0d47a21128c8cbf9edb1272a74322623ce", "d0c014fb324ace23f2d3de444c6899223ac48332482fbfe49dada9a2d9920b72"],
   [tariff, "Nye takster pr. 01.01.2027", "0be88c7fad2624576dceaf00a04cc07aebb2faae71bd2be44695bc5585245826", "82611a8918ad422778118d1138f806ad4c83f70b49c332298b1335c49f49f701", tariffChart],
 ];
+// 2026-12-31: all four complete body text fingerprints and all three
+// mounted chart byte fingerprints remain identical. The municipality's
+// media markup changed uniformly; these reviewed signatures matched two hosts.
+const currentMedia = {
+  [url]:"f6ebaeb31037b7d2df750d020eefb2ae86cef5cc8a984d9271def68f241e4273",
+  [holiday]:"b0157eb7b1127ed8e877ec8f77d488ca791f7025b8cbd37cbcd9d295da6d0051",
+  [price]:"a09566ab2bdc79d2183053af166aca5d215eed64f4e56788c81415869658802a",
+  [tariff]:"b507711c14161f596efdee2b3cd8520b14a660d61301b79f065f91ed3512ba1a",
+};
 const charts = [
   [ordinaryChart, "c87f9abf9bfff9d07c3b0994f0f77e3636c7d6bb0a9c90c1e6ed3efd7babcecb"],
   [holidayChart, "cdf0f5b2c76f5860cce1c808057ddc1d079f40192189b52830c98e586b638b76"],
@@ -73,7 +82,7 @@ async function checkPage([address,title,digest,mediaDigest,chart,links=[]], fetc
   const mediaSignature = mediaEdition($);
   $("script,style,template").remove();
   const bodyText = $("body").text().replace(/\s+/gu," ").trim();
-  if (edition.malformed || edition.title !== title + " | Solrød Kommune" || edition.canonical !== address || hash(bodyText) !== digest || mediaSignature !== mediaDigest) {
+  if (edition.malformed || edition.title !== title + " | Solrød Kommune" || edition.canonical !== address || hash(bodyText) !== digest || (mediaSignature !== mediaDigest && mediaSignature !== currentMedia[address])) {
     fail("official edition or visible notice changed: " + address);
   }
   const exact = (selector,attr,target) => $("#wrapper").find(selector).toArray().some(n => {
@@ -174,6 +183,26 @@ function addFacts(s,priceReady,checkedAt) {
   // Do not advance an independent admission field or any operational/physical proof.
   s.sources.visit = {url,checkedAt:proofAt};
 }
+// Apply a dated entrance ticket only after the official price page and
+// the mounted 2027 chart both pass the collector's exact proof checks.
+const solroedOffer = (checkedAt, year) => year === 2026
+  ? {url:price,checkedAt,title:"Entré",scope:"Enkeltbillet 2026",
+    prices:["Voksen 40 kr.","Barn 25 kr.","Pensionist 25 kr."],terms:["Gratis ledsager med ledsagerkort."]}
+  : {url:tariff,checkedAt,title:"Entré",scope:"Enkeltbillet 2027",
+    prices:["Voksen 50 kr.","Barn 30 kr.","Pensionist 30 kr."],terms:["Gratis ledsager med ledsagerkort."]};
+export function recordSolroedAdmission(section,checkedAt) {
+  const day=localDay.format(new Date(checkedAt));
+  if(section.id!==id||day<"2026-12-31"||day>through)return false;
+  const year=Number(day.slice(0,4)), existing=section.admission??[];
+  if(existing.length) {
+    if(existing.length!==1)return false;
+    const active=existing[0];
+    if(!(Date.parse(active.checkedAt)<=Date.parse(checkedAt))||
+      ![2026,year].some(y=>equal(active,solroedOffer(active.checkedAt,y))))return false;
+  }
+  section.admission=[solroedOffer(checkedAt,year)];
+  return true;
+}
 export const solroedPool = {id,url,async collect({facility,section,source,fetchImpl}) {
   const date = Date.parse(source.checkedAt);
   const today = Number.isFinite(date) ? localDay.format(date) : "";
@@ -181,10 +210,13 @@ export const solroedPool = {id,url,async collect({facility,section,source,fetchI
     fail("venue or independently verified edition changed");
   }
   await Promise.all([...pages.slice(0,2).map(p=>checkPage(p,fetchImpl)),...charts.slice(0,2).map(c=>checkChart(c,fetchImpl))]);
-  if (!section.sources.visit || (section.sources.visit?.url===url && section.sources.visit.checkedAt===proofAt &&
-    equal(section.visit?.notes,[oldFamilyNote,...facts]))) {
-    const priceReady = (await Promise.allSettled([...pages.slice(2).map(p=>checkPage(p,fetchImpl)),checkChart(charts[2],fetchImpl)]))
+  const visitNeedsPrice=!section.sources.visit || (section.sources.visit?.url===url && section.sources.visit.checkedAt===proofAt &&
+    equal(section.visit?.notes,[oldFamilyNote,...facts]));
+  const admissionNeedsPrice=today>="2026-12-31";
+  const priceReady=(visitNeedsPrice||admissionNeedsPrice) && (await Promise.allSettled([...pages.slice(2).map(p=>checkPage(p,fetchImpl)),checkChart(charts[2],fetchImpl)]))
       .every(item=>item.status==="fulfilled");
+  if (admissionNeedsPrice&&priceReady)recordSolroedAdmission(section,source.checkedAt);
+  if (visitNeedsPrice) {
     if (priceReady && section.sources.visit && !section.visit.links.some(l=>l.url===tariff)) {
       section.visit = {...section.visit, notes:[...section.visit.notes,...prices], links:[...section.visit.links,{title:"Takster fra 1. januar 2027",url:tariff}]};
     } else addFacts(section,priceReady,source.checkedAt);

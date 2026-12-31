@@ -1,5 +1,7 @@
 import { createHash } from "node:crypto";
 import { load } from "cheerio";
+import { isDeepStrictEqual as same } from "node:util";
+import { ownsThyregodPrevious } from "./thyregod-pool-hours.mjs";
 import { fetchSourceResponse, readSourceResponse } from "./source-response.mjs";
 
 const hash = value => createHash("sha256").update(value).digest("hex");
@@ -15,7 +17,8 @@ function assertReviewedFacility(facility, section) {
       section.address !== "Søndergade 27E, 7323 Give" || section.environment !== "indoor" ||
       section.location?.length !== 2 || section.location[0] !== 55.9056877 || section.location[1] !== 9.2611736 ||
       section.reservationOnly || section.memberSwimming || section.statusRequired || section.outdoorStatusRequired ||
-      section.closure || section.poolCount !== undefined || section.pools?.length !== 0 ||
+      section.closure || section.poolCount !== undefined ||
+      !(same(section.pools,[])||same(section.pools,[{name:"25 m bassin",length:25,kind:"leisure"}])) ||
       section.hours.some(group => group.kind === "entry")) throw Error("Thyregod catalogue identity needs review");
 }
 const posterRoot = "https://centerthyregod.dk/templates/yootheme/cache/Juleaabningstider_2026-";
@@ -27,7 +30,8 @@ const editions = [
 export const thyregodPosterUrl = posterRoot + editions[0][0];
 
 const comparedAttributes = ["src", "srcset", "data-src", "data-srcset", "data", "poster", "alt"];
-const reviewedBody = "609fda0312c3d6b966eba25889f29e07565b02dae8f9b12d0962afd9c9506b9f";
+// Current 2026-12-31 visible article and mounted responsive media were re-reviewed.
+const reviewedBodies = new Set(["609fda0312c3d6b966eba25889f29e07565b02dae8f9b12d0962afd9c9506b9f","0d6b6b42eb418c6954e9e654f05d9a57e642da98b73524383c61c940b3fe3bf8"]);
 function assertReviewedHolidayPage(html) {
   const page = load(html);
   const head = page("head");
@@ -45,7 +49,7 @@ function assertReviewedHolidayPage(html) {
   const text = body.text().replace(/\s+/gu, " ").trim();
   const media = body.find("img,picture source,iframe,object,embed,video").toArray().map(node =>
     [node.name, ...comparedAttributes.map(key => node.attribs[key] ?? "")]);
-  if (hash(JSON.stringify([text, media])) !== reviewedBody) throw Error("Thyregod Christmas page needs review");
+  if (!reviewedBodies.has(hash(JSON.stringify([text, media])))) throw Error("Thyregod Christmas page needs review");
 }
 
 export async function fetchThyregodHolidayPosters({ html, source, facility, section, fetchImpl }) {
@@ -72,6 +76,7 @@ export async function fetchThyregodHolidayPosters({ html, source, facility, sect
     if (digest !== expectedDigest) throw Error("Thyregod Christmas poster changed");
     digests.push(digest);
   }
+  if(!ownsThyregodPrevious(section,html,source,digests))throw Error("Thyregod independently reviewed timetable changed");
   return digests;
 }
 

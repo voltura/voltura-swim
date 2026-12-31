@@ -1,6 +1,20 @@
 // Reviewed public programmes. A changed document, season or previous timetable needs a fresh review.
 export const saunaReviews = [
   {
+    id: "fi-liinalammin-talviuintipaikka-janakkala",
+    code: "165", name: "Liinalammin talviuintipaikka", environment: "outdoor",
+    url: "https://www.janakkala.fi/vapaa-aika-ja-matkailu/liikunta/ulkoliikuntapaikat/talviuinti/",
+    proof: "ade6749669b983731376d7f5c71907a08dab463a18474c9a5ca0cb20b8dac551",
+    prior: "2a70b239af2cd1dbd9fa7e91babf5f0ca0fc6dc6127073f3bd5d78a7a0f10b8a",
+    through: "2027-05-23",
+    sessions: [
+      { label: "Talviuinti (pukukopit henkilökohtaisella rannekkeella)", times: "5.30-22 5.30-22 5.30-22 5.30-22 5.30-22 5.30-22 5.30-22",
+        notes: ["Talviuintikausi 17.8.2026–23.5.2027. Pukutilojen kulku henkilökohtaisella rannekkeella päivittäin klo 5.30–22; poistuttava klo 22.15 mennessä.",
+          "Rannekkeita saa pääkirjastosta asiakaspalvelun aukioloaikana. Kirjaston aukiolo ei rajoita rannekkeella tapahtuvaa kulkua."] },
+    ],
+    normal: ["2026-12-31","2027-01-01","2027-01-06","2027-03-26","2027-03-27","2027-03-28","2027-03-29","2027-04-30","2027-05-01","2027-05-06","2027-05-16"],
+  },
+  {
     id: "fi-apian-sauna-valkeakoski",
     code: "908",
     name: "Apian sauna",
@@ -142,7 +156,7 @@ export const saunaReviews = [
     name: "Rantasauna",
     environment: "indoor",
     url: "https://kauppa.kolmekampusta.fi/tuote/rantasauna-kk-yleisovuorot/",
-    proof: "828df0abccdb71233c4c8b3a5d114c23a758f1e585ea13376f73224f4cfba4c0",
+    proof: "6efc17687fe201d713983b0ecbd22dee024328d45377a1cb39d44a602e74ec91",
     prior: "bddef250aa05be3bd43d4290d40c31f6c8f3cad37f34471bc909b695e4b52300",
     through: "2027-03-28",
     sessions: [
@@ -469,13 +483,24 @@ export const saunaReviews = [
     url: "https://www.joensuunjaakarhut.fi/seura/seuran-esittely/",
     website: "https://www.joensuunjaakarhut.fi/in-english/",
     before: "https://www.joensuunjaakarhut.fi/in-english/",
-    proof: "5cd8bd952f474967596546f573005a7405841642a6d92296f86bbc6da9445a14",
+    proof: "dc80261cfb6a57577c086fcd8d5dbdeb71f6f65fe39c2afbd982ceb9f735973d",
     prior: "9c8732d7ed56b88186446847c676f34cef86e25683786c4c78a4343f5018de58",
+    currentPrior: ["e318a172ebfda2cc794c604dee768f314a300a52f97b0e951f9588e6941d7cd4"],
     through: "2027-05-31",
     sessions: [
       { label: "Rento-sauna", times: "8-23 8-23 7-23 8-23 8-23 8-23 8-23", notes: ["Kertarannekkeen voi ostaa ala-aulan automaatista."] },
-      { label: "Ryhti-sauna", times: "10-23 10-23 10-23 10-23 10-23 10-23 10-23", notes: ["Saunan aukioloa voidaan muuttaa tarpeen mukaan."] },
+      { label: "Ryhti-sauna", times: "10-23 10-23 10-23 10-23 10-23 8-23 8-23", notes: ["Saunan aukioloa voidaan muuttaa tarpeen mukaan."] },
     ],
+    // The operator explicitly says Ryhti opens at 8 on holidays, unlike
+    // weekdays. Rento retains the ordinary Wednesday 7 opening. Eves are
+    // not named; leave Ryhti unconfirmed there.
+    normal: ["2026-12-31","2027-01-01","2027-01-06","2027-03-26","2027-03-27","2027-03-28","2027-03-29","2027-04-30","2027-05-01","2027-05-06","2027-05-16"],
+    sessionChanges: {
+      "2026-12-31": {"Ryhti-sauna":"?"}, "2027-01-01": {"Ryhti-sauna":"8-23"},
+      "2027-01-06": {"Ryhti-sauna":"8-23"}, "2027-03-26": {"Ryhti-sauna":"8-23"},
+      "2027-03-29": {"Ryhti-sauna":"8-23"}, "2027-04-30": {"Ryhti-sauna":"?"},
+      "2027-05-06": {"Ryhti-sauna":"8-23"},
+    },
   },
   {
     id: "fi-lampila-jyvaskyla",

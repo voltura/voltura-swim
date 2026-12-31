@@ -791,7 +791,26 @@ function ulvila() {
   };
 }
 
+function pikkusaimaa() {
+  // The operator's HTTPS www page supersedes its insecure redirect.
+  // Published rows are water hours; the cashier closes 30 min earlier.
+  return {
+    week: ["6-19:45", "13:30-19:45", "6-19:45", "13:30-19:45", "6-19:45", "11-17", "11-17"],
+    changes: { 31: "13:30-18", 1: "", 6: "11-17" },
+    entryLabel: "Lipunmyynti", ticketOffset: -30,
+    notes: ["Uintiaika on kaksi tuntia. Pesu- ja sauna-aikaa on 15 minuuttia uintiajan päätyttyä; hallista poistuttava 30 minuutissa.",
+      "Ryhmien aikana hyppytelineiden, liukumäen ja altaiden käyttö voi olla rajattua."],
+  };
+}
+
 export const finnishYearEndEditions = [
+  { id: "fi-uimahalli-pikkusaimaa", code: "740", name: "Uimahalli PikkuSaimaa",
+    website: "https://www.savonlinna.fi/asukas/liikunta-ja-ulkoilu/uimahalli/",
+    before: "https://savonlinna.fi/asukas/liikunta-ja-ulkoilu/uimahalli/",
+    url: "https://www.savonlinna.fi/asukas/liikunta-ja-ulkoilu/uimahalli/",
+    proof: "b6a81043850b5bd93d793434344019b6517b0db0b74e69b86808075c1655d378",
+    previous: "baff9cfe8a528f473cd89792bbefda9ec0de3844163ac93f078781c4e22173ed",
+    from: "2026-12-31", schedule: pikkusaimaa },
   { id: "fi-kaarinan-uimahalli", code: "202", name: "Kaarinan uimahalli",
     website: "https://kaarina.fi/fi/kulttuuri-ja-vapaa-aika/liikunta",
     url: "https://kaarina.fi/fi/kulttuuri-ja-vapaa-aika/liikunta/kaarinan-uimahalli",

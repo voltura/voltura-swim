@@ -1,6 +1,36 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
   {
+    sectionId: "no-hotel-norge-pool-spa",
+    destination: ["Hotel Norge The Pool & Spa","Hotel Norge by Scandic","4601","Hotel Norge The Pool & Spa","Nedre Ole Bulls plass 4, 5012 Bergen","indoor",false],
+    url: "https://www.scandichotels.com/en/hotels/hotel-norge-by-scandic/the-pool-spa",
+    checkedAt: "2026-12-31T09:38:00.000Z",
+    digest: "c97911874450efbe4c1f4a209efe1a2ba257325fc3ff8730cb67215ab66bd05e",
+    amenities: { babysim: "Lower age limit: 5 years" },
+    absent: ["babysim"],
+  },
+  {
+    sectionId: "no-riviera-pool-wellness",
+    website: "https://hotelriviera.no/en/day-spa",
+    destination: ["Riviera Pool & Wellness","Hotel Riviera","3103","Riviera Pool & Wellness","Bernt Ankers gate 2, 1534 Moss","mixed",true],
+    url: "https://hotelriviera.no/en/terms-and-conditions",
+    checkedAt: "2026-12-31T09:38:00.000Z",
+    digest: "63518c5498b21372734bdd972233eed47415a94853e3ad0bccd296bcce827972",
+    amenities: { babysim: "Pool & Wellness: Our spa is available for persons aged 18 and over." },
+    absent: ["babysim"],
+  },
+  {
+    sectionId: "no-sola-strand-spa",
+    destination: ["Sola Strand Spa","Sola Strand Hotel","1124","Sola Strand Spa","Axel Lunds veg 27, 4055 Sola","indoor",false],
+    url: "https://www.solastrandhotel.no/sola-strand-spa",
+    checkedAt: "2026-12-31T09:38:00.000Z",
+    digest: "6ff3b4044ba6fe06318fd59d83ac3fd5047edf661deb7a6ef08c7466e08d879e",
+    // This catalogue section is the spa visit without a hotel stay. The
+    // separate family-swimming exception is explicitly for overnight guests.
+    amenities: { babysim: "Aldersgrense16 år. Familiebading kl. 07:00-11:00. Kun tilgjengelig for boende gjester." },
+    absent: ["babysim"],
+  },
+  {
     sectionId: "no-kippermoen-idrettssenter",
     website: "https://www.fritidivefsn.no/aktivitet/svommehall/",
     destination: ["Kippermoen folkebad","Vefsn kommune","1824","Kippermoen folkebad","Kippermovegen 30, 8661 Mosjøen","indoor",false],

@@ -9,7 +9,10 @@ const jessheim = "https://www.jessheimbadet.no/faq/";
 const hvidovre = "https://friluftsbadet.hvidovre.dk/friluftsbadet";
 const avedoere = "https://aic.hvidovre.dk/svoemmehallen";
 
+const kildeskov = "https://kildeskovshallen.gentofte.dk/svoemmehal/entrepriser/";
+
 const names = new Map([
+  [kildeskov, ["Baby","Børn","Voksen","Pensionist","Studerende","Borgere med handicap"]],
   ["https://moasvommehall.no/apningstider/", ["Helligdager", "Påske", "Sommerstengt", "Høstferien og vinterferien", "Arrangement i helger"]],
   ["https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/naroysund-arena-kolvereid-svommehall/", ["Ordensregler svømmehaller"]],
   ["https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/rorvik-svommehall/", ["Ordensregler svømmehaller"]],
@@ -28,6 +31,22 @@ export function hasReviewedPanels(url) {
 }
 
 function controlledPanel($, url, title) {
+  if(url===kildeskov) {
+    // Gentofte's visible accordion buttons open named sibling regions. Only
+    // these six price tables, not arbitrary hidden text, may be fingerprinted.
+    const control=$("main .accordion__item > h3 > button.accordion__trigger[aria-controls]").filter((_,node)=>$(node).text().trim()===title);
+    const target=control.attr("aria-controls"), controlId=control.attr("id");
+    const answer=control.closest(".accordion__item").children(".accordion__content[role=region]");
+    const matchingId=id=>$("[id]").filter((_,node)=>$(node).attr("id")===id).length;
+    const hidden="[hidden],[inert],[disabled],[aria-hidden=true i],[aria-disabled=true i],template";
+    const invisibleStyle=node=>/display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse)|opacity\s*:\s*0(?:\.0+)?(?:;|$)/iu.test(node.attr("style")??"");
+    if(control.length!==1||!target||!controlId||matchingId(target)!==1||matchingId(controlId)!==1||answer.length!==1||
+      answer.attr("id")!==target||answer.attr("aria-labelledby")!==controlId||control.closest(hidden).length||answer.parent().closest(hidden).length||
+      [control,...control.parents().toArray().map(node=>$(node)),answer].some(invisibleStyle)||
+      answer.is("[hidden],[inert],template")||!answer.find("table").length||!answer.text().trim())
+      throw new Error("Missing or changed Kildeskov admission panel for "+title);
+    return answer;
+  }
   const tabs = url === avedoere || url === hvidovre;
   const selector = url === jessheim ? "main .accordion-section > .accordion-header[role=button]" :
     tabs ? ".accordion-and-tabs .section-header [role=button]" :

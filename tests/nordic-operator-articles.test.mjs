@@ -116,9 +116,9 @@ test("Danish destination guides require a reviewed site, explicit tower or platf
     const facility = structuredClone(danishSeed.facilities.find(f => f.sections.some(s => s.id === review.sectionId)));
     const section = facility.sections.find(s => s.id === review.sectionId);
     const planned = () => nordicReviewedArticles("dk", facility, at, true).some(p => p.rules.includes(review));
-    if (["dk-aire", "dk-lubker"].includes(section.id)) {
+    if (["dk-aire", "dk-lubker", "dk-rox"].includes(section.id)) {
       // The historical seed predates the verified reservation-only access
-      // now present in the published catalogue for these two destinations.
+      // now present in the published catalogue for these destinations.
       assert.equal(Boolean(section.reservationOnly), false);
       assert.equal(planned(), false);
       section.reservationOnly = true;
@@ -135,7 +135,7 @@ test("Danish destination guides require a reviewed site, explicit tower or platf
     ["accessible", true, /handicaptoiletter/], ["divingTower", true, /Udspringstårn på 5/],
     ["babysim", false, /under 3 år/],
   ]) {
-    const review = danishDestinationAmenities.find(r => pattern.test(r.amenities[field]));
+    const review = danishDestinationAmenities.find(r => pattern.test(r.amenities?.[field]));
     const section = structuredClone(danishSeed.facilities.flatMap(f => f.sections).find(s => s.id === review.sectionId));
     delete section.amenities[field];
     const html = "<title>Besøg " + section.name + "</title><main><h1>" + section.name + "</h1><p>" + review.amenities[field] + "</p></main>";

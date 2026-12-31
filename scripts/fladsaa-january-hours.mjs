@@ -31,7 +31,9 @@ function programme(source, oldSource=source) {
   const baseline=parseFladsaaPool(oldHtml,oldSource,id), week=structuredClone(baseline.hours[0].week);
   week[4][1].end=1080;
   return {hours:[{...baseline.hours[0],source,week,validFrom:from,validTo:through,facilityOnly:true,
-    notes:["Saunaerne er åbne i de anførte tider. Hallen skal forlades senest 20 minutter efter den annoncerede lukketid. Sidste indgang er ikke bekræftet."]}],
+    notes:[]},
+    {kind:"entry",label:"Sidste indgang ikke bekræftet",source,validFrom:from,validTo:through,week:Array(7).fill(null),
+      notes:["Saunaerne er åbne i de anførte tider. Hallen skal forlades senest 20 minutter efter den annoncerede lukketid. Sidste indgang er ikke bekræftet."]}],
     exceptions:baseline.exceptions,hoursSupplement:{url:pool,checkedAt:source.checkedAt}};
 }
 export function parseFladsaaJanuary(html,source,facilityId,extra){
@@ -63,7 +65,10 @@ export function fladsaaJanuaryRoute(facility,now){
         const old=parseFladsaaPool(oldHtml,prior,id);
         if(!s.sources.hoursSupplement&&same(s.hours,old.hours)&&same(s.exceptions,old.exceptions))return true;
         const p=programme(prior);
-        return same(s.hours,p.hours)&&same(s.exceptions,p.exceptions)&&same(s.sources.hoursSupplement,p.hoursSupplement);
+        // V1 put the unchanged cutoff caveat on the swim group; accept only
+        // that exact deployed programme when migrating to the dedicated entry group.
+        const v1=[{...p.hours[0],notes:p.hours[1].notes}];
+        return (same(s.hours,p.hours)||same(s.hours,v1))&&same(s.exceptions,p.exceptions)&&same(s.sources.hoursSupplement,p.hoursSupplement);
       }catch{return false;}
     },
     parse:parseFladsaaJanuary

@@ -10,7 +10,7 @@
 // wading pool, sauna, gym, large sports hall 30.3×15.9 m + small hall,
 // party hall with kitchen, group accommodation up to 50; phone
 // 440 6220, Hafnargata 17. Local Iceland copies old hours
-// (06:30–21:00 / Fri to 20:00) — stale. Christmas 2026 unpublished.
+// (06:30–21:00 / Fri to 20:00) — stale. Christmas 2026 sports centre notice published 23 December.
 //
 // Validation status: validated against the live page's raw HTML
 // 2026-12-09. The pool hours are two <p> blocks: the weekday block
@@ -23,6 +23,7 @@
 // still outstanding before relying on the wired venues in production.
 
 import { load } from "cheerio";
+import { vogarHolidayUrl, datedPoolNotice, municipalHolidaySource, municipalPoolDestination, ownsMunicipalPoolProgramme, retainMunicipalExceptions } from "./is-year-end-pool-notices.mjs";
 import {
   checkEdition, CHRISTMAS_DATES, EDITION_END,
   EDITION_START, pageLines, regularHours, unconfirmedExceptions,
@@ -43,7 +44,7 @@ export const isVogarPool = slug => Object.hasOwn(vogarPools, slug);
 const WEEKDAY_LINE = "Mánudaga – Föstudaga Húsið opið frá kl. 06:00 – 21:30 GYM Heilsa kl. 06:00 - 21:00 Sundlaug kl. 06:15 - 21:00* Salir íþróttamiðstöðvar kl. 06:00 - 21:30";
 const WEEKEND_LINE = "Laugardaga – Sunnudaga Sundlaug og GYM Heilsa kl. 10:00 – 16:00*";
 
-export function parseVogarPool(html, source, slug) {
+export function parseVogarPool(html, source, slug, holiday) {
   checkEdition(source);
   if (!isVogarPool(slug)) throw new Error("Unknown Vogar pool: " + slug);
   const $ = load(html);
@@ -63,13 +64,16 @@ export function parseVogarPool(html, source, slug) {
       `Mánudaga – Föstudaga ${weekdayPool[1]}`,
       `Laugardaga – Sunnudaga ${weekendPool[1]}`,
     ]), EDITION_START, EDITION_END, source)],
-    exceptions: unconfirmedExceptions(CHRISTMAS_DATES),
+    ...datedPoolNotice(slug,holiday,source,unconfirmedExceptions(CHRISTMAS_DATES)),
+    ...(checkEdition(source)>"2027-01-01"?{preserveExistingExceptions:true}:{}),
   };
 }
 
 // Descriptors for refreshNordicVenues() (see nordic-source-resilience.mjs).
 export function vogarVenuesForRefresh() {
   return Object.entries(vogarPools).map(([slug, { url }]) => ({
-    slug, url, parse: (html, source, id) => parseVogarPool(html, source, id),
+    slug, url, extraUrl:vogarHolidayUrl, extra:municipalHolidaySource(slug),
+    destination:municipalPoolDestination(slug,url), owns:ownsMunicipalPoolProgramme(slug,url), retainPriorExceptions:retainMunicipalExceptions(slug),
+    parse: (html, source, id,holiday) => parseVogarPool(html, source, id,holiday),
   }));
 }

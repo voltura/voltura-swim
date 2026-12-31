@@ -113,13 +113,25 @@ function caribia({ body }, _extra, source) {
       "Kun kylpylän vastaanotto on kiinni, liput ja kulku hotellin vastaanotosta.");
     body = body.replace("Kylpylän vastaanotto 28.12.2026-", "Kylpylän vastaanotto: 28.12.2026-");
   }
-  const [range, close] = requireOne(body, /Kylpylän aukioloajat Aukioloajat Kylpylä on avoinna joka päivä klo ([\d.-]+)\. Allasosasto suljetaan klo (\d+\.\d\d) Kylpylän vastaanotto:/u);
+  const [range, close] = requireOne(body, /Kylpylän aukioloajat Aukioloajat Kylpylä on avoinna joka päivä klo ([\d.-]+)\.(?: Kylpylässä uidaan ilman aikarajaa\.)? Allasosasto suljetaan klo (\d+\.\d\d) Kylpylän vastaanotto:/u);
   requireOne(body, /Kylpylän vastaanoton ollessa suljettuna kylpylän liput ja kulku hotellin vastaanotosta\./u);
   const { start, end } = parseInterval(range);
   const poolExit = parseClock(close);
   if (poolExit > end || poolExit <= start || /(?:Kylpylä|Allasosasto) (?:on )?suljettu\b/iu.test(body)) throw new Error("Check Caribia pool access");
+  const dates = finHolidayDays.map(from => ({ from, to: from, kind: "swim", unconfirmed: true }));
+  // The dated year-end programme explicitly runs every day, including New
+  // Year and Epiphany, in the pool area. The adjacent published daily pool
+  // hours establish the complete water window, not the reception schedule.
+  if (dateIn(source) >= "2026-12-31" && dateIn(source) <= "2027-01-06") {
+    requireOne(body, /AJALLA 28\.12\.2026-6\.1\.2027 Joka päivä Kadonneiden tonttujen metsästys allasosastolla Tonttuovien etsintää hotellissa ja lasten rastirata klo 12-17 Omatoimista vesipeuhua allasosastolla to 31\.12\. klo 17-19 Savu-ja puusauna lämpiminä kylpylän piha-alueella Pidätämme oikeudet muutoksiin/u);
+    if (start > 720 || poolExit < 1020) throw Error("Caribia holiday activities outside published pool hours");
+    for (const row of dates.filter(e=>e.from >= "2026-12-31")) {
+      delete row.unconfirmed; row.intervals = [{start, end:poolExit}];
+    }
+    notes.push("Allasosaston omatoimista vesipeuhua klo 12–17 päivittäin 28.12.2026–6.1.2027.");
+  }
   return { label: "Yleisöuinti", notes, week: Array.from({ length: 7 }, () => [{ start, end: poolExit }]),
-    exceptions: finHolidayDays.map(from => ({ from, to: from, kind: "swim", unconfirmed: true })) };
+    exceptions: dates };
 }
 
 function korpilampi({ body }) {

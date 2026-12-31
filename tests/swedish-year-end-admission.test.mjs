@@ -57,3 +57,44 @@ test("Trelleborg and Grums only publish the newly dated 2027 tariffs after local
   const {section:failure,failures}=await run("grums-bad-och-sport","2027-01-02",changed,g);
   assert.ok(failures.length);assert.deepEqual(price(failure),price(g));
 });
+
+test("Kallis and Pålsjöbaden switch published day-ticket age tiers only on 1 January", async () => {
+  const sources = await import("../data/admission-sources.json", { with: { type: "json" } }).then(m => m.default);
+  const oldRow = "Dagskort fram till och med 31 december 2026: vuxen 85 kronor, 13–15 år 40 kronor";
+  const newRow = "Dagskort från och med 1 januari 2027: vuxen 90 kronor, 13–15 år 45 kronor";
+  const html = '<main><h1>Kallbadhus</h1><h2>Priser</h2><p>' + oldRow + '<br>' + newRow +
+    '<br>Klippkort 10 gånger: 750 kronor</p><p>Barn under 13 år går in gratis tillsammans med förälder.</p></main>';
+  for (const id of ["kallis-helsingborg", "palsjobaden"]) {
+    const read = async (date, body, prior) => {
+      const current = { id };
+      await refreshAdmission([{ name: id, sections: [current] }], sources, new Map([[id, prior]]),
+        async () => { if (!body) throw Error("offline"); return body; },
+        async (_, fn) => { try { return await fn(); } catch { return undefined; } }, date + "T12:00:00Z", date);
+      return current;
+    };
+    const dec = await read("2026-12-31", html);
+    assert.deepEqual(dec.admission.flatMap(item => item.prices), [oldRow]);
+    const jan = await read("2027-01-01", html, dec);
+    assert.deepEqual(jan.admission.flatMap(item => item.prices), [newRow]);
+    assert.deepEqual((await read("2027-01-01", null, dec)).admission.flatMap(item => item.prices), []);
+    assert.deepEqual((await read("2027-01-02", html.replace(newRow, ""), undefined)).admission.flatMap(item => item.prices), []);
+    assert.deepEqual((await read("2028-01-01", html)).admission.flatMap(item => item.prices), []);
+  }
+});
+
+test("Åkerbobadet outdoors uses the published 2027 summer column and not the winter tariff", async () => {
+  const id = "akerbobadet-utomhus";
+  const html = '<main><div class="page-content"><h1>Åkerbobadet</h1><h2>Priser 2027</h2>' +
+    '<table><tr><th>Åkerbobadet</th><th>september-maj</th><th>juni-augusti</th></tr>' +
+    '<tr><td>Vuxna</td><td>65 kronor</td><td>65 kronor</td></tr>' +
+    '<tr><td>Barn</td><td>60 kronor</td><td>55 kronor</td></tr>' +
+    '<tr><td>Pensionärer</td><td>60 kronor</td><td>55 kronor</td></tr>' +
+    '<tr><td>Vattengymnastik</td><td>70 kronor</td><td>75 kronor</td></tr></table></div></main>';
+  const before = (await run(id, "2026-12-31", html)).section;
+  assert.deepEqual(before.admission.flatMap(item => item.prices), []);
+  const after = (await run(id, "2027-01-01", html, before)).section;
+  assert.deepEqual(after.admission.flatMap(item => item.prices), [
+    "Vuxna (juni-augusti) – 65 kronor", "Barn (juni-augusti) – 55 kronor", "Pensionärer (juni-augusti) – 55 kronor",
+  ]);
+  assert.equal((await run(id, "2027-01-01", html.replace("juni-augusti", "oktober-mars"))).section.admission, undefined);
+});

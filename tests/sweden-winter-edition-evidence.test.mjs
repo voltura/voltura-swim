@@ -239,3 +239,16 @@ test("Hagadal applies both published age-restriction spellings to the pool and e
   assert.deepEqual(cell(result, "Insläpp", "2026-12-17").map(({start,end,restricted}) => [start,end,restricted]),
     [[720,750,true],[1140,1215,true]]);
 });
+
+test("Sturebadet uses only the visible minimum age on its actual day pass", () => {
+  const venue = find("sturebadet"), route = new URL(venue.url).pathname, date = "2026-12-31";
+  const policy = "<p>Lite längre ner på sidan ser du allt härligt som ingår under din Sturebadsdag.<br><strong>OBS:</strong> Åldersgräns 18 år.</p>";
+  const page = age => '<script>window.HOMEPAGE_CONFIG = ' + JSON.stringify({config:{routes:[{props:{path:route,name:"Sturebadsdag",config:[
+    {html:"<h2>Bassängbad</h2><p>14 meter långa bassäng med en temperatur på 29 grader</p><p>din bokade tid</p>"},
+    {html:age},
+  ]}}]}}) + ';</script>';
+  assert.deepEqual(parse(venue, page(policy), date).amenities.babysim, { available: false, source: { url: venue.url, checkedAt: stamp(date) } });
+  for (const invalid of ["",policy.replace("18 år","0 år"),policy.replace("<p>","<p hidden>"),policy + policy]) {
+    assert.notEqual(parse(venue,page(invalid),date).amenities.babysim?.available,false);
+  }
+});

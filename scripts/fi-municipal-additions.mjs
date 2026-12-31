@@ -683,17 +683,24 @@ const vesihovi = pool({
     const $ = load(extra), canonical = $('link[rel="canonical"]');
     if (normalized($("head title").text()) !== "Poikkeusaukioloajat - Vesihovi" ||
         canonical.length !== 1 || canonical.attr("href") !== vesihoviExtra ||
-        $('meta[http-equiv="refresh" i]').length || $("main").length !== 1)
+        $('meta[http-equiv="refresh" i],[role="alert"]').length || $("main").length !== 1)
       throw Error("Vesihovi exceptions page changed");
     $("script,style,noscript,svg,template,nav,footer,[hidden],[inert],[aria-hidden=true i]").remove();
+    $("[style]").filter((_,e)=>/display\s*:\s*none|visibility\s*:\s*hidden/iu.test(e.attribs.style)).remove();
     const body = clean($("main").text());
-    const anchor = "21.12.-27.12.2026 suljettu to 31.12.2026 suljetaan klo 14.00 pe 1.1.2027 suljettu ke 6.1.2027 suljettu pe 26.3.2027 suljettu ma 29.3.2027 suljettu";
-    if (!body.includes(anchor)) throw Error("Vesihovi exceptions changed");
-    if (/\d{1,2}\.(?:12\.2026|[1-3]\.2027)/u.test(body.replace(anchor, "")))
+    const christmas = "21.12.-27.12.2026 suljettu";
+    const remaining = "to 31.12.2026 suljetaan klo 14.00 pe 1.1.2027 suljettu ke 6.1.2027 suljettu pe 26.3.2027 suljettu ma 29.3.2027 suljettu";
+    const complete = christmas + " " + remaining;
+    const retained = body.split(complete).length === 2;
+    const anchor = retained ? complete : remaining;
+    if (body.split(anchor).length !== 2 || !retained && dateIn(source) <= "2026-12-27")
+      throw Error("Vesihovi exceptions changed");
+    if (/\d{1,2}\.(?:12\.2026|[1-3]\.2027)|suljettu|suljetaan|kiinni|peruttu/iu.test(body.replace(anchor, "")))
       throw Error("New Vesihovi Dec/Jan exception");
     const result = programme(source, through, ["9-21", "6-21", "9-20", "6-21", "9-21", "11-16.30", "11-16.30"],
       range => [periods(range), earlier(periods(range), 60)],
-      [[21, 27], [31, 31, "6-14"], [1, 1], [6, 6]], vesihoviExtra);
+      [...(retained ? [[21, 27]] : []), [31, 31, "6-14"], [1, 1], [6, 6]], vesihoviExtra);
+    if (!retained) for (const group of result.hours) group.validFrom = "2026-12-28";
     for (const date of ["2027-03-26","2027-03-29"])
       for (const kind of ["swim","entry"])
         result.exceptions.push({from:date,to:date,kind,intervals:[]});

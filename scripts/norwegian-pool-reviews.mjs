@@ -1,6 +1,30 @@
 // Individual basin details as shown on the operator page at the listed review date.
 export const norwegianPoolReviews = [
   {
+    sectionId: "no-eknes-svommehall",
+    destination: ["Eknes svømmehall","Eknes svømmehall","3301","Eknes svømmehall","Gamle Riksvei 246 B, 3055 Krokstadelva","indoor",false],
+    url: "https://drammensbadet.no/eknes-svommehall/",
+    checkedAt: "2026-12-31T09:35:00.000Z",
+    digest: "9e92ad901b96c13351f171d709861a068dce064685e91b2d4b06aab501317041",
+    pools: [
+      // The exact daily schedule remains in the visitor notes. This is the
+      // approximate span for the same public pool, not a simultaneous range.
+      { name: "Hovedbasseng", kind: "lap", length: 25, temperatureRangeApproximate: [28,31],
+        proof: "Temperaturer: Mandag – Onsdag: Ca 28°C Torsdag: Ca 30°C Fredag: Ca 31°C Lørdag – Søndag: Ca 30°C" },
+    ],
+  },
+  {
+    sectionId: "no-fyri-pool-club",
+    destination: ["Fýri Pool Club","Fýri Resort","3326","Fýri Pool Club","Totteskogen 55, 3560 Hemsedal","mixed",true],
+    url: "https://fyrinorway.com/pool-club/",
+    checkedAt: "2026-12-31T09:32:00.000Z",
+    digest: "2afe2b2b91bfaf9e1659b5d4063cd4fac305023a72bf20836ecf463990970f8f",
+    pools: [
+      { name: "Innebasseng", kind: "leisure", temperature: [35,35], proof: "Heated pools inside and out, a daybed with your name on it, and a drink that arrives without much asking. A day in the mountains earns you this: 35°C water" },
+      { name: "Utebasseng", kind: "leisure", temperature: [35,35], proof: "Heated pools inside and out, a daybed with your name on it, and a drink that arrives without much asking. A day in the mountains earns you this: 35°C water" },
+    ],
+  },
+  {
     sectionId: "no-kippermoen-idrettssenter",
     website: "https://www.fritidivefsn.no/aktivitet/svommehall/",
     destination: ["Kippermoen folkebad","Vefsn kommune","1824","Kippermoen folkebad","Kippermovegen 30, 8661 Mosjøen","indoor",false],
@@ -486,12 +510,16 @@ export const norwegianPoolReviews = [
   {
     sectionId: "no-straume-terapibad",
     url: "https://www.oygarden.kommune.no/tjenester/helse-omsorg-og-velferd/fysio-og-ergoterapi/terapibasseng/terapibasseng-straume/",
-    checkedAt: "2026-12-30T04:21:47.321Z",
+    checkedAt: "2026-12-31T09:35:00.000Z",
+    priorLayout: {
+      checkedAt: "2026-12-30T04:21:47.321Z",
+      pools: [{ name: "Terapibasseng", add: true, measuredLength: 12.5 }],
+    },
     inventory: [],
     destination: ["Straume Terapibad","Øygarden kommune","4626","Straume Terapibad","Blombakkane 7","indoor",false],
     digest: "c08f4b5fa4470ebe77d97b544eb9b6712890738cddea2d52f67983eb5eec6679",
     pools: [
-      { name: "Terapibasseng", add: true, measuredLength: 12.5, proof: "Det er 12,5 meter langt og er utstyrt med boblebad" },
+      { name: "Terapibasseng", add: true, measuredLength: 12.5, temperatureApproximate: 33.9, proof: "Bassenget har ein gjennomsnittstemperatur på 33,9 grader. Det er 12,5 meter langt" },
     ],
   },
   {

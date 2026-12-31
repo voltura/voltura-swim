@@ -1,6 +1,26 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const danishVisitorReviews = [
   {
+    sectionId:"dk-gellerupbadet",
+    website:"https://vigirbyenpuls.dk/svoemmehaller/gellerupbadet/",
+    destination:["Gellerupbadet","Aarhus Kommune","751","Gellerupbadet","Dortesvej 43, 8220 Brabrand","indoor",false],
+    url:"https://vigirbyenpuls.dk/svoemmehaller/gellerupbadet/praktisk-info/tilgaengelighed-i-svoemmebadene",
+    checkedAt:"2026-12-31T09:42:00.000Z",
+    digest:"63fbf8b33e58a75bfdd4537c3555d4047e1fce69e1c02097241a8a380e78f3d9",
+    visitProof:"Tilgængelighed i Gellerupbadet God Adgang vurderer, at faciliteterne i Gellerupbadet opfylder kravene inden for følgende tre handicapgrupper: Hørehandicappede Personer med astma og allergi Personer med læsevanskeligheder",
+    visitLinkTitle:"Tilgængelighed i Gellerupbadet – hørehandicap, astma/allergi, læsevanskeligheder",
+  },
+  {
+    sectionId: "dk-hedenstedcentret",
+    url: "https://hedenstedcentret.dk/svoemmehal/",
+    checkedAt: "2026-12-31T09:37:00.000Z",
+    destination: ["Hedenstedcentret","","766","Hedenstedcentret","Gesagervej 68, 8722 Hedensted","indoor",false],
+    digest: "cae2ec9283fca7b34309702f1b0eb625d2eb28c8374921478754dcb417a87e46",
+    amenities: { accessible: "nedfældelig trappe velegnet til dårligt gående" },
+    visitProof: "Dette bassin har ligeledes en nedfældelig trappe der er velegnet til dårligt gående",
+    note: "25 m bassinet og øvelsesbassinet har nedfældelige trapper til gangbesværede. Lift eller fuld kørestolsadgang er ikke bekræftet.",
+  },
+  {
     sectionId:"dk-gudskov-svoemmehal-fyzfit",
     website:"https://fyzfit.dk/svoemning/",
     destination:["Gudskov Svømmehal · FyzFit","FyzFit Spa & Wellness","480","Gudskov Svømmehal · FyzFit","Grusgyden 66, 5450 Otterup","indoor",false],

@@ -150,3 +150,42 @@ test("Varvet’s dated restaurant closure hides only the food filter, survives p
   assert.equal(after.sections[0].amenities.cafe.available,true);
   assert.deepEqual(after.sections[0].hours,facility.sections[0].hours);
 });
+
+test("Scandic's two named wellness facilities exclude infants only with their own visible full minimum-age rules", async () => {
+  const sources = [
+    ["scandic-karlskrona-wellness", "https://www.scandichotels.com/sv/hotels/scandic-karlskrona/wellness",
+      "Åldersgräns: 10 år i sällskap med en vuxen och endast slottiderna: mån-tors 15:00, fredag-söndag 11:00 och 13:00. Resterande tider har 16 års-gräns."],
+    ["scandic-sodra-kajen-wellness", "https://www.scandichotels.com/sv/hotell/scandic-sodra-kajen/wellness",
+      "I priset ingår tillgång till hela wellnessområdet med relaxbad, fotbad, bastu och relaxrum samt lån av badrock, handduk och tofflor. Åldersgräns 10 år. Barn 10–17 år i sällskap med vuxen."],
+  ];
+  for (const [id, url, proof] of sources) {
+    const facility = stub(id);
+    const html = '<title>Wellness | Scandic Hotels</title>' + panel(url, "Wellness", '<p>' + proof + '</p>');
+    const supported = await collectVerifiedSwedishFilters(facility, undefined, newTime, async requested => {
+      assert.equal(requested, url);
+      return html;
+    }, safe);
+    assert.deepEqual(supported.sections[0].amenities.babysim, { available: false, source: { url, checkedAt: newTime } });
+    for (const changed of [html.replace("<p>", "<p hidden>"), html.replace("10 år", "0 år"),
+      html.replace(url, sources.find(([other]) => other !== id)[1])]) {
+      assert.equal(await collectVerifiedSwedishFilters(facility, undefined, newTime, async () => changed, safe), facility);
+    }
+    const retained = await collectVerifiedSwedishFilters(facility, supported.sections[0], "2026-12-31T10:00:00Z",
+      async () => { throw Error("offline"); }, safe);
+    assert.deepEqual(retained.sections[0].amenities.babysim, supported.sections[0].amenities.babysim);
+  }
+});
+
+test("Himmelsby confirms its minimum family and ordinary spa ages only on the exact published FamilyMYS pass", async () => {
+  const id = "himmelsby-spa", url = "https://boka.himmelsbyspa.se/sv/extras/afe8ef60-daf4-46d7-aab3-1e8cc5353828";
+  const html = '<link rel="canonical" href="' + url + '"><main><div><h1>FamiljeMYS | SPA med barn | Söndagar &amp; utvalda lov</h1>' +
+    '<p>På FamiljeMYS är även barn 6–15 år välkomna, trots att vår ordinarie åldersgräns är 16 år.</p>' +
+    '<p>Barn 6–15 år. Max 2 barn per betalande vuxen.</p></div></main>';
+  const facility = stub(id);
+  const updated = await collectVerifiedSwedishFilters(facility, undefined, newTime, async () => html, safe);
+  assert.deepEqual(updated.sections[0].amenities.babysim, { available: false, source: { url, checkedAt: newTime } });
+  for (const bad of [html.replace(url, url + "-other"), html.replace("FamiljeMYS | SPA med barn", "Annat erbjudande"),
+    html.replace("barn 6–15 år välkomna", "barn 0–15 år välkomna"), html.replace("<p>Barn 6–15 år", "<p hidden>Barn 6–15 år")]) {
+    assert.equal(await collectVerifiedSwedishFilters(facility, undefined, newTime, async () => bad, safe), facility);
+  }
+});

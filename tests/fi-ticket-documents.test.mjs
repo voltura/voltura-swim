@@ -80,7 +80,10 @@ test("each approved document or municipal tariff is scheduled twice daily with o
   const firstSlot = new Map(), urls = new Set(reviews.map(item => item.url));
   for (const item of reviews) {
     const { facility } = site(item);
-    const start = item.decisions ? "2026-12-31T00:00:00Z" : item.from ? item.from + "T00:00:00Z" : when;
+    const requested = item.decisions ? "2026-12-31T00:00:00Z" : item.from ? item.from + "T00:00:00Z" : when;
+    // A subsequently reviewed document is not eligible before actual
+    // verification. Test a complete aligned 12-hour slot cycle after it.
+    const start = new Date(Math.ceil(Math.max(Date.parse(requested),Date.parse(item.verifiedAt ?? item.checkedAt))/1_800_000)*1_800_000).toISOString();
     const times = Array.from({ length: 24 }, (_, i) => shift(start, i * 1_800_000))
       .filter(at => finnishTicketDocuments(item.market, facility, at).length);
     assert.equal(times.length, 1, item.section);

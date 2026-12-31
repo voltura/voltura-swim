@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {load} from "cheerio";
-import {ordinaryMounted,solroedPool,solroedSources as src} from "../scripts/solroed-pool-hours.mjs";
+import {ordinaryMounted,solroedPool,solroedSources as src,recordSolroedAdmission} from "../scripts/solroed-pool-hours.mjs";
 import {danishPools} from "../scripts/danish-pool-hours-registry.mjs";
 import {refreshNordicCatalogue} from "../scripts/prepare-nordic-catalogue.mjs";
 import {availability,hoursFor,plannedSwimWindows} from "../src/availability.ts";
@@ -10,6 +10,21 @@ import {statusTimetables} from "../src/status-timetable.ts";
 test("Solrød and Ærø each have a single independent collector",()=>{
   assert.equal(danishPools.filter(row=>row.id===solroedPool.id).length,1);
   assert.equal(danishPools.filter(row=>row.id==="dk-aeroe-svoemmehal").length,1);
+});
+test("Solrød admission moves from published 2026 to published 2027 price at Danish midnight, without overwriting independent prices",()=>{
+  const section={id:solroedPool.id};
+  const before="2026-12-31T22:59:59Z",after="2026-12-31T23:00:00Z";
+  assert.equal(recordSolroedAdmission(section,"2026-12-30T12:00:00Z"),false);
+  assert.ok(recordSolroedAdmission(section,before));
+  assert.equal(section.admission[0].url,src.price);
+  assert.deepEqual(section.admission[0].prices,["Voksen 40 kr.","Barn 25 kr.","Pensionist 25 kr."]);
+  assert.ok(recordSolroedAdmission(section,after));
+  assert.equal(section.admission[0].url,src.tariff);
+  assert.deepEqual(section.admission[0].prices,["Voksen 50 kr.","Barn 30 kr.","Pensionist 30 kr."]);
+  assert.equal(recordSolroedAdmission(section,before),false);
+  assert.equal(recordSolroedAdmission(section,"2027-04-12T12:00:00Z"),false);
+  section.admission[0].prices=["Independent price"];
+  assert.equal(recordSolroedAdmission(section,"2027-01-01T12:00:00Z"),false);
 });
 test("Solrød exact official charts and visible editions refresh the real immutable DK catalogue",
   {skip:process.env.DK_SOLROED_LIVE!=="1"},async t=>{

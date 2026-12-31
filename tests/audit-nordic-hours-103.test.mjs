@@ -568,7 +568,7 @@ test("Bolungarvík and Grenivík keep separate holiday blocks out of ordinary ho
     <div class="openingHours"><p>Virkir dagar 06:00-21:00<br>Helgar 10:00-18:00</p>
     <p>Jólaopnun<br>Þorláksmessa 06:00-21:00<br>Aðfangadagur 10:00-12:00<br>Jóladagur Lokað<br>Annar í jólum 10:00-18:00<br>
     Gamlársdagur 10:00-12:00<br>Nýársdagur Lokað</p></div></div></div></main>`;
-  const parse = html => parseBolungarvikPool(html,isSource(bolungarvikHoursUrl),"bolungarvik");
+  const parse = html => parseBolungarvikPool(html,{...isSource(bolungarvikHoursUrl),checkedAt:"2026-12-16T12:00:00Z"},"bolungarvik");
   assert.deepEqual(parse(card).hours[0].week[5],[{start:600,end:1080}]);
   assert.equal(parse(card).exceptions[0].unconfirmed,true);
   assert.throws(() => parse(card.replace("12:00","12:30")));

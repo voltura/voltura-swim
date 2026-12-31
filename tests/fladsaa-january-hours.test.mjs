@@ -18,7 +18,11 @@ test("Fladså current ordinary Friday ends at 18; exact dated holiday closures a
   for(const day of ["2027-01-02","2027-01-03"])assert.deepEqual(p.exceptions.find(x=>x.from===day)?.intervals,[{start:540,end:780}]);
   assert.equal(p.hours[0].facilityOnly,true);assert.equal(p.hours[0].validTo,"2027-01-31");
   const next=f.sections[0]={...s,hours:p.hours,exceptions:p.exceptions,sources:{...s.sources,hours:source,hoursSupplement:p.hoursSupplement}};
-  assert.ok(route.matches(f,next));next.hours[0].week[4][1].end=1100;assert.equal(route.matches(f,next),false);
+  assert.ok(route.matches(f,next));
+  const v1=f.sections[0]={...next,hours:[{...next.hours[0],notes:next.hours[1].notes}]};
+  assert.ok(route.matches(f,v1),"exact V1 prior");
+  v1.hours[0].notes=["Independent visitor condition"];assert.equal(route.matches(f,v1),false);
+  f.sections[0]=next;next.hours[0].week[4][1].end=1100;assert.equal(route.matches(f,next),false);
   assert.throws(()=>route.parse(front.replace(urls.christmas,urls.christmas+"changed"),source,f.id,extra),/poster/u);
   assert.throws(()=>route.parse(front,source,f.id,{...extra,holidayHash:"changed"}),/poster/u);
   assert.throws(()=>route.parse(front,source,f.id,{...extra,poolHtml:poolHtml.replace("06.30","07.30")}),/page/u);

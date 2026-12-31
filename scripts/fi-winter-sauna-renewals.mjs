@@ -5,6 +5,25 @@ import { dateIn } from "./finnish-pool-hours-shared.mjs";
 // Require the original entry-only programme or an identical current import.
 export const saunaRenewals = [
   {
+    id: "fi-rantasauna-iitti", code: "142",
+    name: "Rantasauna", environment: "indoor",
+    url: "https://radallaresort.fi/saunat/rantasauna/",
+    proof: "2920aa7a75892477bf243628db0c5f81db6e977c147d009a81a788c6b28ff9cb",
+    prior: "d4c999f7bda06dcaee3b2f28432dc5c7cf77f4d9e7c3b1797dea2759ad186af3",
+    through: "2027-03-26",
+    supplement: {url:"https://radallaresort.fi/info/aukioloajat/",proof:"e9e598fe6f8baadd9399096b9bb7915940c001dc8e2c570b3d7233d0f89f5569"},
+    sessions: [
+      { label: "Ilmoitetut avoimet ranta- ja lauttasaunavuorot",
+        times: "? ? ? ? ? ? ?", start: "2027-01-22",
+        notes: ["Avoimet vuorot vain ilmoitettuina päivinä klo 16–21. Saunominen lauttasaunassa, pukuhuoneet ja suihkut rantasaunalla.",
+          "Erikoistapahtumat, brunssisaunat ja majoittujien vuorot erikseen."] },
+    ],
+    changes: Object.fromEntries([
+      "2027-01-22","2027-01-27","2027-01-29","2027-02-03","2027-02-05","2027-02-10","2027-02-17","2027-02-19",
+      "2027-02-24","2027-02-26","2027-03-03","2027-03-05","2027-03-10","2027-03-12","2027-03-17","2027-03-19","2027-03-24","2027-03-26",
+    ].map(date=>[date,"16-21"])),
+  },
+  {
     id: "fi-forum-sauna-turku",
     code: "853",
     name: "Forum Sauna",
@@ -25,7 +44,7 @@ export const saunaRenewals = [
     environment: "indoor",
     url: "https://katismaansaari.fi/aukioloajat/",
     website: "https://katismaansaari.fi/sauna/",
-    proof: "ebb785f1315f081f0d2ad5772855e041f61e6465b596c823d55ecd13aaffa405",
+    proof: "176f2b96832ed91bce0df6ac2e26d9929664de610bec6e5d3fd246256bb3b851",
     prior: "8e52edf20bf66a6c1d06af0796d7b48ccca5d28ec4cd7f2625bb39cb3189c9ce",
     through: "2027-02-28",
     sessions: [
@@ -130,7 +149,7 @@ export const saunaRenewals = [
     proof: "a587e87ab1f039c39665dbc1740197c708165200d0dd51c80d8f5e12da12bc70",
     prior: "ddc3865cd09c331d299b2104eb22087203191401bfa624842d3bc2a1444db271",
     through: "2027-01-31",
-    supplement: { url: "https://www.loylyhelsinki.fi/yleinensauna", proof: "ded3c7c3cdbd798863ab2cc1042032dd702ec22ac8c7664783e18aa520673a55" },
+    supplement: { url: "https://www.loylyhelsinki.fi/yleinensauna", proof: "7f1bcb6bc32cc24471cd4c5649743e79e75dcf16afd75ceb3bef195b8e0e2ba4" },
     sessions: [
       { label: "Löylyn yleinen sauna", times: "12-22 12-22 9-11+13-22 12-22 13-23 9-11+13-23 11-21",
         notes: ["Kahden tunnin vuoro. Ennakkovarausta suositellaan. Sekasaunassa käytetään uima-asua. Meriuinti säävarauksella."] },

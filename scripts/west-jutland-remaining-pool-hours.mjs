@@ -24,6 +24,14 @@ const editions = new Map([
   [ribeRules,"6d0ba3f6e11f3dcc9a7e3eb5fb86eef5daf30df1ac713485e7aac03b62310365"],
   [lemvig,"55b0923e883b0be919a68433d256192247717cf09833ad86f36ea474836ed5e1"],
 ]);
+// 31 December 2026: confirmed the mounted Ribe swim/Christmas charts
+// (all four reviewed image variants) and the same dated public Lemvig
+// calendar. Exact alternate markup fingerprints were verified on two hosts.
+const currentEditions=new Map([
+  [ribe,"554503fb1a8a20b3299d564c2a15de7cfe373ad946d33b76ae29c177402ef9ab"],
+  [ribeRules,"9e7bde20ebe12390737ea0ddb2b49ea5631a2add5bf947055e7a75d1b4a69aef"],
+  [lemvig,"4aa2a305b5f79da4a9f3da22bbfcb4ac625b9446944249bf6f94845ccb9c5855"],
+]);
 const editionStart = "2026-12-11";
 const text = value => String(value ?? "").replace(/\s+/gu," ").trim().normalize("NFC");
 const day = value => new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Copenhagen"}).format(new Date(value));
@@ -49,9 +57,13 @@ export function westJutlandEdition(html,url) {
   });
   return danish42Edition($.html(),url);
 }
+export function reviewedWestJutlandEdition(result,url) {
+  return !result.redirectsPage && editions.has(url) &&
+    (editions.get(url)===result.digest || currentEditions.get(url)===result.digest);
+}
 function checkedPage(html,url) {
   const result = westJutlandEdition(html,url);
-  if (result.redirectsPage || !editions.has(url) || editions.get(url) !== result.digest) {
+  if (!reviewedWestJutlandEdition(result,url)) {
     throw new Error("West Jutland: source edition or visible notice changed: "+url);
   }
   return load(html);

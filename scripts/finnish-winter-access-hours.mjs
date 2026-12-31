@@ -134,7 +134,7 @@ export const winterAccessEditions = [
   {
     id: "fi-kakola-spa", code: "853", name: "Kakola Spa",
     url: "https://kakolaspa.fi/info/",
-    proof: "b5c2e851f5e2e99c6be5b910a2be308005eb72634d4407d40fca95890e2604a6",
+    proof: "4d9283c0278a8f961a5bfb3b6f5ab86acaff061fe409344c07deb0a0007f1c77",
     extraUrl: "https://kakolaspa.fi/info/kaytannon-tietoa/",
     extraProof: "78e248ce3832b9e4c91057e08d598daf3f3a3097068ceaddde6a5f04343506b2",
     schedule: () => ({

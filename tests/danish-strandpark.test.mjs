@@ -90,7 +90,11 @@ test("Strandpark keeps last-good data on failure, changed identity, lost externa
     assert.deepEqual(section(next.result), section(result));
   }
   const next = await run(result, html, "2027-12-12T12:15:00Z");
-  assert.deepEqual(section(next.result), section(result));
+  const expected = structuredClone(section(result));
+  // The later dated minimum-age review is independent of holiday-hours
+  // evidence. It may add that fact but must not re-stamp the old timetable.
+  expected.amenities.babysim = { available:false,source:{url,checkedAt:"2026-12-31T09:44:00.000Z"} };
+  assert.deepEqual(section(next.result), expected);
 });
 
 const operatorResponse = (status = 403, finalUrl = url) =>

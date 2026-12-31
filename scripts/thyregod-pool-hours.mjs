@@ -1,4 +1,5 @@
 import { load } from "cheerio";
+import { isDeepStrictEqual as same } from "node:util";
 import { thyregodHolidayOverlay } from "./thyregod-holiday-poster.mjs";
 
 export const thyregodId = "dk-center-thyregod";
@@ -39,4 +40,21 @@ export function parseThyregodHours(html, source, id, posters) {
     exceptions: holiday.exceptions,
     hoursSupplement: holiday.hoursSupplement,
   };
+}
+
+
+// The holiday question can be resolved without modifying an independent
+// public programme, separately verified closure, or a newer source stamp.
+export function ownsThyregodPrevious(section,html,source,digests) {
+  const old=section.sources?.hours;
+  if(old?.url!==thyregodUrl||!(Date.parse(old.checkedAt)<=Date.parse(source.checkedAt))||
+    section.closure||section.holidays?.length||section.sources?.specialHours)return false;
+  const order=x=>x.toSorted((a,b)=>a.from.localeCompare(b.from));
+  try {
+    const p=parseThyregodHours(html,old,thyregodId,digests);
+    if(same(section.hours,p.hours)&&same(order(section.exceptions),order(p.exceptions))&&same(section.sources.hoursSupplement,p.hoursSupplement))return true;
+    const legacyHours=p.hours.map(g=>({...g,notes:g.notes.slice(0,1)}));
+    const legacyExceptions=p.exceptions.map(({from,to,kind})=>({from,to,kind,unconfirmed:true}));
+    return !section.sources.hoursSupplement&&same(section.hours,legacyHours)&&same(order(section.exceptions),order(legacyExceptions));
+  }catch{return false;}
 }

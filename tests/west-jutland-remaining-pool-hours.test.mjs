@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {hoursFor,plannedSwimWindows} from "../src/availability.ts";
 import {readSourceResponse} from "../scripts/source-response.mjs";
 import {assertPageVenueIdentity} from "../scripts/danish-42-identity.mjs";
-import {westJutlandEdition,westJutlandRemainingPools as pools} from "../scripts/west-jutland-remaining-pool-hours.mjs";
+import {reviewedWestJutlandEdition,westJutlandEdition,westJutlandRemainingPools as pools} from "../scripts/west-jutland-remaining-pool-hours.mjs";
 
 const stamp="2026-12-11T13:55:00.000Z";
 const lemvig=pools[2];
@@ -22,6 +22,21 @@ test("West Jutland: three exact authorities; obvious identity-only, expiry, and 
   assert.notEqual(westJutlandEdition(fixture,lemvig.url).digest,
     westJutlandEdition(fixture.replace("datepicker.css","unexpected.css"),lemvig.url).digest);
   assert.equal(westJutlandEdition(fixture.replace("</head>",'<meta http-equiv="refresh" content="0;url=/closed/"></head>'),lemvig.url).redirectsPage,true);
+});
+
+test("Ribe and Lemvig current reviewed markup editions are exact, venue-scoped and never allow redirects",()=>{
+  const current=[
+    [pools[1].url,"554503fb1a8a20b3299d564c2a15de7cfe373ad946d33b76ae29c177402ef9ab"],
+    ["https://ribefritidscenter.dk/svoemmebad/","9e7bde20ebe12390737ea0ddb2b49ea5631a2add5bf947055e7a75d1b4a69aef"],
+    [lemvig.url,"4aa2a305b5f79da4a9f3da22bbfcb4ac625b9446944249bf6f94845ccb9c5855"],
+  ];
+  for(const [url,digest] of current){
+    assert.equal(digest.length,64);
+    assert.equal(reviewedWestJutlandEdition({digest,redirectsPage:false},url),true);
+    assert.equal(reviewedWestJutlandEdition({digest,redirectsPage:true},url),false);
+    assert.equal(reviewedWestJutlandEdition({digest:"0"+digest.slice(1),redirectsPage:false},url),false);
+    assert.equal(reviewedWestJutlandEdition({digest,redirectsPage:false},pools[0].url),false);
+  }
 });
 
 const add = (html,notice) => html.replace(/<\/body>/iu,notice+"</body>");

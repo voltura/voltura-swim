@@ -1,4 +1,5 @@
 import { load } from "cheerio";
+import { bolungarvikHolidayUrl, datedPoolNotice, municipalHolidaySource, municipalPoolDestination, ownsMunicipalPoolProgramme, retainMunicipalExceptions } from "./is-year-end-pool-notices.mjs";
 import { isVisibleIcelandEvidence } from "./iceland-operating-notices.mjs";
 import { addDays, holidayDates } from "../src/availability.ts";
 import {
@@ -28,7 +29,7 @@ function potentiallyExceptionalDates(year) {
   ];
 }
 
-export function parseBolungarvikPool(html, source, requested) {
+export function parseBolungarvikPool(html, source, requested, holiday) {
   if (requested !== slug || source?.url !== bolungarvikHoursUrl || !Number.isFinite(Date.parse(source.checkedAt))) {
     throw new Error("Unexpected Bolungarvík municipal pool source");
   }
@@ -67,9 +68,12 @@ export function parseBolungarvikPool(html, source, requested) {
   const years = [...new Set([today, through].map(day => Number(day.slice(0, 4))))];
   const exceptions = unconfirmedExceptions([...new Set(years.flatMap(potentiallyExceptionalDates))]
     .filter(day => day >= today && day <= through).sort());
-  return { hours: [regularHours("Almennir opnunartímar", "swim", week, today, through, source)], exceptions };
+  return { hours: [regularHours("Almennir opnunartímar", "swim", week, today, through, source)],
+    ...datedPoolNotice(slug,holiday,source,exceptions) };
 }
 
 export function bolungarvikVenuesForRefresh() {
-  return [{ slug, url: bolungarvikHoursUrl, parse: parseBolungarvikPool }];
+  return [{ slug, url: bolungarvikHoursUrl, parse: parseBolungarvikPool, extraUrl:bolungarvikHolidayUrl,
+    extra:municipalHolidaySource(slug), destination:municipalPoolDestination(slug,bolungarvikHoursUrl),
+    owns:ownsMunicipalPoolProgramme(slug,bolungarvikHoursUrl), retainPriorExceptions:retainMunicipalExceptions(slug) }];
 }

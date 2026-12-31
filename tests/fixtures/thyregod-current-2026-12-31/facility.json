@@ -1,0 +1,402 @@
+{
+  "id": "dk-center-thyregod",
+  "name": "Center Thyregod Svømmehal og Badeland",
+  "municipality": "Vejle",
+  "municipalityCode": "630",
+  "operator": "Vejle Kommune",
+  "directory": "https://www.vejle.dk/da/fritid-og-faellesskaber/svoemmehaller-og-friluftsbade/",
+  "sections": [
+    {
+      "id": "dk-center-thyregod",
+      "name": "Center Thyregod Svømmehal og Badeland",
+      "environment": "indoor",
+      "address": "Søndergade 27E, 7323 Give",
+      "location": [
+        55.9056877,
+        9.2611736
+      ],
+      "website": "https://centerthyregod.dk/svommehal-badeland",
+      "hours": [
+        {
+          "label": "Offentlig svømning",
+          "kind": "swim",
+          "week": [
+            [
+              {
+                "start": 360,
+                "end": 480
+              },
+              {
+                "start": 1020,
+                "end": 1140
+              }
+            ],
+            [
+              {
+                "start": 1170,
+                "end": 1260
+              }
+            ],
+            [
+              {
+                "start": 360,
+                "end": 480
+              },
+              {
+                "start": 570,
+                "end": 720
+              },
+              {
+                "start": 960,
+                "end": 1170
+              }
+            ],
+            null,
+            [
+              {
+                "start": 360,
+                "end": 480
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 820
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 820
+              }
+            ]
+          ],
+          "validFrom": "2026-12-10",
+          "validTo": "2027-01-10",
+          "source": {
+            "url": "https://centerthyregod.dk/svommehal-badeland",
+            "checkedAt": "2026-12-16T14:46:17.317Z"
+          },
+          "notes": [
+            "Den særskilte voksentid onsdag 15.00–16.00 er ikke medregnet i tiderne for alle.",
+            "Juleplanens badetider, uden bekræftet seneste indgang: 21. december kl. 10.00–14.00, 22. december kl. 16.00–20.00, 27.–29. december kl. 10.00–14.00, 30. december kl. 09.30–12.00 og 16.00–20.00, 2.–3. januar kl. 10.00–14.00.",
+            "Juleplanen har særskilt morgensvømning 21., 23., 28. og 30. december uden klokkeslæt. Den 23. december er der kun morgensvømning.",
+            "Den 30. december kl. 15.00–16.00 er kun for voksne og er ikke medregnet i tiderne for alle."
+          ]
+        }
+      ],
+      "holidays": [],
+      "exceptions": [
+        {
+          "from": "2026-12-19",
+          "to": "2026-12-19",
+          "kind": "swim",
+          "unconfirmed": true
+        },
+        {
+          "from": "2026-12-20",
+          "to": "2026-12-20",
+          "kind": "swim",
+          "unconfirmed": true
+        },
+        {
+          "from": "2026-12-21",
+          "to": "2026-12-21",
+          "kind": "swim",
+          "unconfirmed": true,
+          "intervals": [
+            {
+              "start": 600,
+              "end": 840,
+              "restricted": true
+            }
+          ]
+        },
+        {
+          "from": "2026-12-22",
+          "to": "2026-12-22",
+          "kind": "swim",
+          "unconfirmed": true,
+          "intervals": [
+            {
+              "start": 960,
+              "end": 1200,
+              "restricted": true
+            }
+          ]
+        },
+        {
+          "from": "2026-12-23",
+          "to": "2026-12-23",
+          "kind": "swim",
+          "unconfirmed": true
+        },
+        {
+          "from": "2026-12-24",
+          "to": "2026-12-24",
+          "kind": "swim",
+          "intervals": []
+        },
+        {
+          "from": "2026-12-25",
+          "to": "2026-12-25",
+          "kind": "swim",
+          "intervals": []
+        },
+        {
+          "from": "2026-12-26",
+          "to": "2026-12-26",
+          "kind": "swim",
+          "intervals": []
+        },
+        {
+          "from": "2026-12-27",
+          "to": "2026-12-27",
+          "kind": "swim",
+          "unconfirmed": true,
+          "intervals": [
+            {
+              "start": 600,
+              "end": 840,
+              "restricted": true
+            }
+          ]
+        },
+        {
+          "from": "2026-12-28",
+          "to": "2026-12-28",
+          "kind": "swim",
+          "unconfirmed": true,
+          "intervals": [
+            {
+              "start": 600,
+              "end": 840,
+              "restricted": true
+            }
+          ]
+        },
+        {
+          "from": "2026-12-29",
+          "to": "2026-12-29",
+          "kind": "swim",
+          "unconfirmed": true,
+          "intervals": [
+            {
+              "start": 600,
+              "end": 840,
+              "restricted": true
+            }
+          ]
+        },
+        {
+          "from": "2026-12-30",
+          "to": "2026-12-30",
+          "kind": "swim",
+          "unconfirmed": true,
+          "intervals": [
+            {
+              "start": 570,
+              "end": 720,
+              "restricted": true
+            },
+            {
+              "start": 960,
+              "end": 1200,
+              "restricted": true
+            }
+          ]
+        },
+        {
+          "from": "2026-12-31",
+          "to": "2026-12-31",
+          "kind": "swim",
+          "intervals": []
+        },
+        {
+          "from": "2027-01-01",
+          "to": "2027-01-01",
+          "kind": "swim",
+          "intervals": []
+        },
+        {
+          "from": "2027-01-02",
+          "to": "2027-01-02",
+          "kind": "swim",
+          "unconfirmed": true,
+          "intervals": [
+            {
+              "start": 600,
+              "end": 840,
+              "restricted": true
+            }
+          ]
+        },
+        {
+          "from": "2027-01-03",
+          "to": "2027-01-03",
+          "kind": "swim",
+          "unconfirmed": true,
+          "intervals": [
+            {
+              "start": 600,
+              "end": 840,
+              "restricted": true
+            }
+          ]
+        }
+      ],
+      "notices": [],
+      "pools": [
+        {
+          "name": "25 m bassin",
+          "length": 25,
+          "kind": "leisure"
+        }
+      ],
+      "amenities": {
+        "sauna": {
+          "available": null
+        },
+        "hotTub": {
+          "available": null
+        },
+        "gym": {
+          "available": true,
+          "source": {
+            "url": "https://centerthyregod.dk/motionscenter",
+            "checkedAt": "2026-12-10T23:11:00.000Z"
+          }
+        },
+        "classes": {
+          "available": true,
+          "source": {
+            "url": "https://www.thyregodsvommeklub.dk/holdoversigt/",
+            "checkedAt": "2026-12-10T23:11:00.000Z"
+          }
+        },
+        "cafe": {
+          "available": true,
+          "source": {
+            "url": "https://centerthyregod.dk/cafeteria",
+            "checkedAt": "2026-12-10T23:11:00.000Z"
+          }
+        },
+        "babysim": {
+          "available": true,
+          "source": {
+            "url": "https://www.thyregodsvommeklub.dk/holdoversigt/",
+            "checkedAt": "2026-12-10T23:11:00.000Z"
+          }
+        },
+        "accessible": {
+          "available": true,
+          "source": {
+            "url": "https://www.visitdenmark.dk/danmark/explore/thyregod-svoemmehal-og-badeland-gdk608140",
+            "checkedAt": "2026-12-30T05:54:03.577Z"
+          }
+        }
+      },
+      "schedules": [],
+      "booking": [],
+      "sources": {
+        "hours": {
+          "url": "https://centerthyregod.dk/svommehal-badeland",
+          "checkedAt": "2026-12-16T14:46:17.317Z"
+        },
+        "facts": {
+          "url": "https://centerthyregod.dk/svommehal-badeland",
+          "checkedAt": "2026-12-07T15:38:04.198Z"
+        },
+        "directory": {
+          "url": "https://www.vejle.dk/da/fritid-og-faellesskaber/svoemmehaller-og-friluftsbade/",
+          "checkedAt": "2026-12-07T15:38:04.198Z"
+        },
+        "visit": {
+          "url": "https://centerthyregod.dk/svommehal-badeland",
+          "checkedAt": "2026-12-10T23:11:00.000Z"
+        },
+        "hoursSupplement": {
+          "url": "https://centerthyregod.dk/templates/yootheme/cache/Juleaabningstider_2026-49cee56e.png",
+          "checkedAt": "2026-12-16T14:46:17.317Z"
+        },
+        "contact": {
+          "url": "https://centerthyregod.dk/svommehal-badeland",
+          "checkedAt": "2026-12-30T04:21:54.894Z"
+        },
+        "poolMeasurements": {
+          "url": "https://www.visitdenmark.dk/danmark/explore/thyregod-svoemmehal-og-badeland-gdk608140",
+          "checkedAt": "2026-12-30T05:54:03.577Z"
+        }
+      },
+      "visit": {
+        "notes": [
+          "Onsdag kl. 15.00–16.00 er kun for voksne. For alle andre starter den efterfølgende badetid kl. 16.00.",
+          "Centeret ændrer åbningstiderne i skoleferierne. Tjek med svømmehallen om julen.",
+          "Indendørs svømmehal med 25 m bassin og subtropisk badeland med børne- og babybassin, bølgeanlæg og 42 m vandrutsjebane. VisitVejle beskriver stedet som handicapvenligt, men angiver ikke bassiner med lift eller rampe.",
+          "Motionscenter og cafeteria findes i centeret. Vejle Kommune beskriver også et varmtvandsbassin i forbindelse med et voksenhold. Brug af bassinet i den almindelige badetid er ikke bekræftet.",
+          "Thyregod Svømmeklub har hold med særskilt tilmelding. Klubbens 2026–27-oversigt viser babysvømning i badelandet i perioden januar–marts 2027; det er ikke offentlig badetid."
+        ],
+        "links": [
+          {
+            "title": "Se åbningstider og adgang",
+            "url": "https://centerthyregod.dk/svommehal-badeland"
+          },
+          {
+            "title": "Badelandets faciliteter",
+            "url": "https://www.visitvejle.dk/vejle/planlaeg-ferien/thyregod-svoemmehal-og-badeland-gdk608140"
+          },
+          {
+            "title": "Centerets motionscenter",
+            "url": "https://centerthyregod.dk/motionscenter"
+          },
+          {
+            "title": "Centerets cafeteria",
+            "url": "https://centerthyregod.dk/cafeteria"
+          },
+          {
+            "title": "Vand og velvære for voksne",
+            "url": "https://www.vejle.dk/da/fritid-og-faellesskaber/faellesskaber-for-alle/find-dit-faellesskab/vand-og-velvaere-i-thyregod/"
+          },
+          {
+            "title": "Thyregod Svømmeklubs holdoversigt",
+            "url": "https://www.thyregodsvommeklub.dk/holdoversigt/"
+          }
+        ]
+      },
+      "photos": [
+        {
+          "url": "https://files.guidedanmark.org/files/480/480_311796.jpg",
+          "source": "https://www.visitvejle.dk/vejle/planlaeg-ferien/thyregod-svoemmehal-og-badeland-gdk608140",
+          "publisher": "visitvejle.dk",
+          "caption": "Lekbassäng",
+          "cover": true
+        },
+        {
+          "url": "https://files.guidedanmark.org/files/480/480_311797.jpg",
+          "source": "https://www.visitvejle.dk/vejle/planlaeg-ferien/thyregod-svoemmehal-og-badeland-gdk608140",
+          "publisher": "visitvejle.dk",
+          "caption": "Lekbassäng",
+          "cover": false
+        }
+      ],
+      "contact": {
+        "source": "https://centerthyregod.dk/svommehal-badeland",
+        "phone": "51 93 40 87",
+        "phoneSource": "https://centerthyregod.dk/svommehal-badeland"
+      },
+      "admission": [
+        {
+          "url": "https://centerthyregod.dk/svommehal-badeland",
+          "checkedAt": "2026-12-31T06:15:08.260Z",
+          "title": "Entré",
+          "scope": "Dag- og morgensvømning",
+          "prices": [
+            "Voksen 55 kr.",
+            "Barn 0–14 år 35 kr."
+          ],
+          "terms": []
+        }
+      ]
+    }
+  ]
+}

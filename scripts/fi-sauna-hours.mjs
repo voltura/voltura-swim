@@ -12,7 +12,7 @@ const holidays = ["2026-12-31", "2027-01-01", "2027-01-06", "2027-03-26",
 
 // Observe the entire reviewed document, including notices, headings, linked
 // timetables and semantic line breaks. A struck-out old session is not proof.
-export function saunaDocument(html, review) {
+export function saunaDocument(html, review, source) {
   const $ = load(html);
   // WooCommerce includes an empty strike element for the cart's previous
   // price. A nonempty withdrawal anywhere still requires a new review.
@@ -156,6 +156,24 @@ export function saunaDocument(html, review) {
     const digest = createHash("sha256").update(JSON.stringify([doc.digest, notices])).digest("hex");
     return { ...doc, digest, text: [doc.text, ...notices].join(" ") };
   }
+  // Löyly's public sauna page displays a single current-day schedule
+  // banner. The full weekly/dated timetable is independently pinned on the
+  // info page. Normalize only the visible banner when it agrees exactly
+  // with that reviewed day; retain every other notice and admission term.
+  if (review?.id === "fi-loyly-helsinki" && source &&
+      $("head title").text().trim() === "Yleinen Sauna Helsinki | Löyly") {
+    const banner = $(".opening-hours_item.is-pink.w-dyn-item[role=listitem] > .opening-hours_text");
+    const day = dateIn(source);
+    const expected = (review.changes?.[day] ?? review.sessions[0].times.split(" ")[weekdayOf(day)]).replaceAll("+"," & ");
+    if (banner.length !== 1 || !banner.is("div") || banner.children().length ||
+        banner.parents().add(banner).toArray().some(el => $(el).is("[hidden],[inert],[aria-hidden=true i]") ||
+          /display\s*:\s*none|visibility\s*:\s*hidden/iu.test($(el).attr("style")??"")) ||
+        banner.text().trim().replace(/\s*&\s*/gu," & ") !== "Sauna avoinna " + expected) {
+      throw Error("Löyly daily banner disagrees with the verified programme");
+    }
+    banner.text("Sauna avoinna [verified daily hours]");
+    html = $.html();
+  }
   const doc = winterDocument(html);
   if (!doc.title || !doc.text) throw Error("Missing sauna document identity");
   return doc;
@@ -203,7 +221,7 @@ export function saunaHours(review) {
       const today = dateIn(source);
       if (key !== id || source.url !== url || today < from || today > through ||
           saunaDocument(html, review).digest !== review.proof ||
-          supplement && (!extraHtml || saunaDocument(extraHtml).digest !== supplement.proof)) {
+          supplement && (!extraHtml || saunaDocument(extraHtml, id === "fi-loyly-helsinki" ? review : undefined, source).digest !== supplement.proof)) {
         throw Error(id + " public sauna programme needs review");
       }
       const programme = (kind, label, rows, notes = []) =>
@@ -232,6 +250,17 @@ export function saunaHours(review) {
           else if (review.entry) exceptions.push({ ...bounds, kind: "entry", unconfirmed: true });
         }
       }
+      // Two independently named public sauna programmes can differ on a
+      // holiday. Do not apply a shared replacement to both inadvertently.
+      for (const [date, byLabel] of Object.entries(review.sessionChanges ?? {})) {
+        if (changes[date] || !review.normal?.includes(date)) throw Error("Conflicting named sauna exception");
+        for (const [label, times] of Object.entries(byLabel)) {
+          if (sessions.filter(s => s.label === label && s.validFrom <= date && date <= s.validTo).length !== 1)
+            throw Error("Unknown or expired sauna programme");
+          exceptions.push({from: date, to: date, kind: "swim", label,
+            ...(times === "?" ? {unconfirmed: true} : {intervals: day(times)})});
+        }
+      }
       for (const date of holidays) {
         if (date <= through && !changes[date] && !review.normal?.includes(date) &&
           sessions.some(s => s.validFrom <= date && date <= s.validTo && s.week[weekdayOf(date)]?.length)) {
@@ -245,8 +274,18 @@ export function saunaHours(review) {
       const stamps = [section.sources.hours, section.sources.hoursSupplement, ...section.hours.map(h => h.source)];
       if (stamps.some(source => source?.checkedAt && !(Date.parse(source.checkedAt) <= +new Date(now)))) return false;
       const key = saunaTimetableKey(section);
-      return [review.prior, ...(review.additionalPrior ?? [])].includes(key) && section.sources.hours.url === previous ||
-        key === saunaTimetableKey(replacement) && section.sources.hours.url === url;
+      if ([review.prior, ...(review.additionalPrior ?? [])].includes(key) && section.sources.hours.url === previous ||
+          section.sources.hours.url === url && [saunaTimetableKey(replacement), ...(review.currentPrior ?? [])].includes(key)) return true;
+      // Publication can expand a general unknown holiday into an additional
+      // identical entry-only unknown. It supplies no new admission evidence.
+      // Accept only this exact normalized shape, not independent/changed gates.
+      if (section.sources.hours.url !== url || review.entry || !replacement.hours.some(h =>
+        h.kind === "entry" && h.week.every(day => day === null))) return false;
+      const entryUnknown = replacement.exceptions.filter(e => e.unconfirmed === true &&
+        !e.kind && !e.label && Object.keys(e).length === 3)
+        .map(({from, to}) => ({from, to, kind: "entry", unconfirmed: true}));
+      return entryUnknown.length > 0 && key === saunaTimetableKey({ ...replacement,
+        exceptions: [...replacement.exceptions, ...entryUnknown] });
     },
   };
 }

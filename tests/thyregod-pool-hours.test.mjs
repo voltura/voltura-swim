@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import { readFileSync } from "node:fs";
 import { registerHooks } from "node:module";
 import { load } from "cheerio";
-import { thyregodId, thyregodUrl, parseThyregodHours } from "../scripts/thyregod-pool-hours.mjs";
+import { thyregodId, thyregodUrl, parseThyregodHours, ownsThyregodPrevious } from "../scripts/thyregod-pool-hours.mjs";
 import { thyregodPosterUrl } from "../scripts/thyregod-holiday-poster.mjs";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 import { availability, hoursFor, plannedSwimWindows } from "../src/availability.ts";
@@ -87,6 +87,16 @@ test("Thyregod preserves ordinary scope with separately verified holiday evidenc
   assert.throws(() => parseThyregodHours(fixture, { ...source, checkedAt: "2027-01-11T12:00:00Z" }, thyregodId, approvedDigests), /review/u);
 });
 
+test("Thyregod current last-good holiday programme ownership survives only exact prior dates",async()=>{
+  const f=JSON.parse(await readFile(new URL("./fixtures/thyregod-current-2026-12-31/facility.json",import.meta.url),"utf8"));
+  const s=f.sections[0],source={url:thyregodUrl,checkedAt:"2026-12-31T09:40:00.000Z"};
+  assert.deepEqual(s.pools,[{name:"25 m bassin",length:25,kind:"leisure"}]);
+  assert.equal(ownsThyregodPrevious(s,fixture,source,approvedDigests),true);
+  const seed=JSON.parse(await readFile(new URL("../public/pilots/dk/catalog.v1.json",import.meta.url),"utf8"));
+  assert.equal(ownsThyregodPrevious(find(seed).sections[0],fixture,source,approvedDigests),true);
+  s.exceptions.push({from:"2027-01-05",to:"2027-01-05",intervals:[]});
+  assert.equal(ownsThyregodPrevious(s,fixture,source,approvedDigests),false);
+});
 test("Thyregod unknown page evidence is not published or downloaded", async () => {
   const d = JSON.parse(await readFile(new URL("../public/pilots/dk/catalog.v1.json", import.meta.url), "utf8"));
   const prior = { ...d, facilities: [find(d)] }, called = [];

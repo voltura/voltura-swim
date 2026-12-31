@@ -84,10 +84,15 @@ function recordFirstLayout(section, review, source, rechecked) {
     return geometry;
   });
   if (layout.length || (prior ? !isDeepStrictEqual(current, prior.source) : current)) {
-    if (!rechecked || current?.url !== source.url ||
-        !(Date.parse(current.checkedAt) >= Date.parse(review.checkedAt)) ||
-        !(Date.parse(current.checkedAt) <= Date.parse(source.checkedAt)) ||
-        !isDeepStrictEqual(layoutGeometry, review.pools.map(rule => measuredPool(rule, current)))) return false;
+    const owned = current?.url === source.url && Date.parse(current.checkedAt) <= Date.parse(source.checkedAt);
+    const sameEdition = owned && rechecked && Date.parse(current.checkedAt) >= Date.parse(review.checkedAt) &&
+      isDeepStrictEqual(layoutGeometry, review.pools.map(rule => measuredPool(rule, current)));
+    // An explicitly reviewed predecessor may be expanded only when the
+    // entire previous layout is still exact and belongs to this source.
+    const priorLayout = review.priorLayout;
+    const priorEdition = owned && priorLayout && Date.parse(current.checkedAt) >= Date.parse(priorLayout.checkedAt) &&
+      isDeepStrictEqual(layoutGeometry, priorLayout.pools.map(rule => measuredPool(rule, current)));
+    if (!sameEdition && !priorEdition) return false;
   }
   section.pools = review.pools.map((rule,i) => ({...measuredPool(rule, source), ...independentLanes[i]}));
   if (preserved) section.pools.unshift(preserved);

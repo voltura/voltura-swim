@@ -2,6 +2,25 @@
 // operator, venue and complete visible article before updating its date.
 export const icelandOperatorAmenities = [
   {
+    sectionId: "is-sky-lagoon",
+    destination: ["Sky Lagoon","","1000","Sky Lagoon","Vesturvör 44, 200 Kópavogi","outdoor",false],
+    website: "https://www.skylagoon.com/",
+    url: "https://visitreykjavik.is/reykjavik-hot-springs-geothermal-pools",
+    checkedAt: "2026-12-31T09:37:00.000Z",
+    digest: "c1955aac5c8aada16445899a7322be8e63a71485ad567e0f5430d8938b81b3b4",
+    amenities: { babysim: "Sky Lagoon is for those 12 and older" },
+    absent: ["babysim"],
+  },
+  {
+    sectionId: "is-sundlaug-eskifjardar",
+    destination: ["Sundlaug Eskifjarðar","","7300","Sundlaug Eskifjarðar","Dalbraut 3a, 735 Eskifjörður","outdoor",false],
+    website: "https://www.fjardabyggd.is/ibuar/ithrottir-og-tomstundir/sundlaugar",
+    url: "https://laug.is/laug/sundlaug-eskifjardar",
+    checkedAt: "2026-12-31T09:36:00.000Z",
+    digest: "26b25c042ebd1b9fd25e8bc3263b4a8f0161f4a3f7ec054633373ab4c5aaaad5",
+    amenities: { relaxArea: "Við laugarbakkann eru einnig sólbekkir." },
+  },
+  {
     sectionId: "is-laugar-spa",
     destination: ["Laugar Spa","Laugar Spa","0000","Laugar Spa","Sundlaugavegur 30a, 105 Reykjavík","indoor",true],
     url: "https://laugarspa.is/en/badstofa",

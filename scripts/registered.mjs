@@ -17900,8 +17900,13 @@ function parseSturebadetDayPass($, venue, source, _today, _supporting, previousS
   const previous = previousSection?.pools?.find(pool => pool.name === spaName && pool.temperatureSource?.url === source.url);
   const hydromassage = degrees > 15 && degrees <= 45
     ? { name: spaName, kind: "leisure", temperature: [degrees, degrees], temperatureSource: { ...source } } : previous;
+  const minimumAge = fragments.flatMap(page => page("p").toArray()
+    .filter(node => !page(node).closest(bookingHidden).length)
+    .map(node => normal(page(node).clone().find(bookingHidden).remove().end().text()))
+    .filter(text => /^Lite längre ner på sidan ser du allt härligt som ingår under din Sturebadsdag[.]\s*OBS: Åldersgräns 18 år[.]$/u.test(text)));
   const sturebadetOffers = Object.fromEntries(Object.entries({ cafe, classes }).filter(([, available]) => available)
     .map(([key]) => [key, { available: true, source: { ...source } }]));
+  if (minimumAge.length === 1) sturebadetOffers.babysim = { available: false, source: { ...source } };
   return { reservationOnly: true, booking: venue.booking, sturebadetOffers,
     pools: [{ name: "Simbassäng", kind: "leisure", length: Number(measurements[1].replace(",", ".")),
       temperature: [temperature, temperature], temperatureSource: { ...source } }, ...(hydromassage ? [hydromassage] : [])] };

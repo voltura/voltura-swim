@@ -41,6 +41,16 @@ const vocoSpa = {
   pageTitle: "Spa, Pool & Sauna in Kista, Stockholm | voco Stockholm - Kista", title: "SPA & Gym",
 };
 const reviewed = new Map([
+  ["scandic-karlskrona-wellness", [
+    { key: "babysim", available: false, url: "https://www.scandichotels.com/sv/hotels/scandic-karlskrona/wellness",
+      title: "Wellness", pageTitle: "Wellness | Scandic Hotels", rowSelector: "p",
+      proof: [/^Åldersgräns: 10 år i sällskap med en vuxen och endast slottiderna: mån-tors 15:00, fredag-söndag 11:00 och 13:00\. Resterande tider har 16 års-gräns\.$/u] },
+  ]],
+  ["scandic-sodra-kajen-wellness", [
+    { key: "babysim", available: false, url: "https://www.scandichotels.com/sv/hotell/scandic-sodra-kajen/wellness",
+      title: "Wellness", pageTitle: "Wellness | Scandic Hotels", rowSelector: "p",
+      proof: [/^I priset ingår tillgång till hela wellnessområdet med relaxbad, fotbad, bastu och relaxrum samt lån av badrock, handduk och tofflor\. Åldersgräns 10 år\. Barn 10[–-]17 år i sällskap med vuxen\.$/u] },
+  ]],
   ["hogby-spa", [
     { key: "babysim", available: false, url: "https://www.hogbygard.se/kontakt", title: "Hör av dig",
       rowSelector: 'dt:contains("Vilken åldersgräns gäller i spat?") + dd',
@@ -642,6 +652,14 @@ const reviewed = new Map([
       proof: [/^Måndagen den 18 januari 2027 släpper vi vårens barngrupper, med kursstart under vecka 9\./u,
         /^Babysim \(från 3 månader\) – måndagar$/u,
         /^Anmälan sker genom besök i kassan eller via telefon: 010-234 7110$/u] },
+  ]],
+  ["himmelsby-spa", [
+    { key: "babysim", available: false, url: "https://boka.himmelsbyspa.se/sv/extras/afe8ef60-daf4-46d7-aab3-1e8cc5353828",
+      bookVisitTitle: /^FamiljeMYS \| SPA med barn \| Söndagar & utvalda lov$/u,
+      proof: [/På FamiljeMYS är även barn 6–15 år välkomna, trots att vår ordinarie åldersgräns är 16 år[.]$/u,
+        /Barn 6–15 år[.] Max 2 barn per betalande vuxen[.]/u],
+      note: "FamiljeMYS välkomnar barn 6–15 år i vuxens sällskap på särskilda tider; ordinarie spa har 16-årsgräns.",
+      linkTitle: "FamiljeMYS och villkor för barn" },
   ]],
   ["jacyz-pachanga-pool-club", [
     { key: "gym", url: "https://booking.jacyzhotel.com/sv/extras/6284b530-e785-4dab-a132-881302f71faa",
