@@ -399,6 +399,12 @@
       "title": "Priser och badentré",
       "prices": true,
       "caption": "Övriga simhallar och utomhusbassänger"
+    },
+    {
+      "title": "Stockholms stads klippkort och årskort för bad",
+      "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
+      "format": "stockholmSwimPasses",
+      "stockholmSwimPassTier": "other"
     }
   ],
   "aktiv-skargard-uto-bastu-badtunna": [
@@ -1199,6 +1205,12 @@
         "address": "Söderberga Allé 80",
         "heading": "Beckomberga simhall"
       }
+    },
+    {
+      "title": "Stockholms stads klippkort och årskort för bad",
+      "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
+      "format": "stockholmSwimPasses",
+      "stockholmSwimPassTier": "other"
     }
   ],
   "bergsjo-simhall": [
@@ -2082,6 +2094,12 @@
       "validFrom": "2027-05-24",
       "validTo": "2027-08-29",
       "requiredPriceRows": 3
+    },
+    {
+      "title": "Stockholms stads klippkort och årskort för bad",
+      "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
+      "format": "stockholmSwimPasses",
+      "stockholmSwimPassTier": "including"
     }
   ],
   "eriksdalsbadet": [
@@ -2091,6 +2109,12 @@
       "prices": true,
       "selector": ".accordion-item__body:has(caption:contains('Övriga simhallar och utomhusbassänger'))",
       "caption": "Eriksdalsbadet"
+    },
+    {
+      "title": "Stockholms stads klippkort och årskort för bad",
+      "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
+      "format": "stockholmSwimPasses",
+      "stockholmSwimPassTier": "including"
     }
   ],
   "ersbodabadet": [
@@ -2182,6 +2206,12 @@
       "title": "Priser och badentré",
       "prices": true,
       "caption": "Övriga simhallar och utomhusbassänger"
+    },
+    {
+      "title": "Stockholms stads klippkort och årskort för bad",
+      "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
+      "format": "stockholmSwimPasses",
+      "stockholmSwimPassTier": "other"
     }
   ],
   "fellingsbrobadet": [
@@ -2334,6 +2364,12 @@
       "title": "Priser och badentré",
       "prices": true,
       "caption": "Övriga simhallar och utomhusbassänger"
+    },
+    {
+      "title": "Stockholms stads klippkort och årskort för bad",
+      "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
+      "format": "stockholmSwimPasses",
+      "stockholmSwimPassTier": "other"
     }
   ],
   "forshallen": [
@@ -2537,6 +2573,12 @@
       "title": "Priser och badentré",
       "prices": true,
       "caption": "Övriga simhallar och utomhusbassänger"
+    },
+    {
+      "title": "Stockholms stads klippkort och årskort för bad",
+      "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
+      "format": "stockholmSwimPasses",
+      "stockholmSwimPassTier": "other"
     }
   ],
   "mora-hotell-spa": [
@@ -2585,6 +2627,12 @@
       "validFrom": "2027-05-24",
       "validTo": "2027-08-29",
       "requiredPriceRows": 3
+    },
+    {
+      "title": "Stockholms stads klippkort och årskort för bad",
+      "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
+      "format": "stockholmSwimPasses",
+      "stockholmSwimPassTier": "other"
     }
   ],
   "gimo-simhall": [
@@ -3882,6 +3930,12 @@
       "title": "Priser och badentré",
       "prices": true,
       "caption": "Övriga simhallar och utomhusbassänger"
+    },
+    {
+      "title": "Stockholms stads klippkort och årskort för bad",
+      "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
+      "format": "stockholmSwimPasses",
+      "stockholmSwimPassTier": "other"
     }
   ],
   "hogevall": [
@@ -4148,6 +4202,12 @@
       "title": "Priser och badentré",
       "prices": true,
       "caption": "Övriga simhallar och utomhusbassänger"
+    },
+    {
+      "title": "Stockholms stads klippkort och årskort för bad",
+      "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
+      "format": "stockholmSwimPasses",
+      "stockholmSwimPassTier": "other"
     }
   ],
   "husums-simhall": [
@@ -4344,6 +4404,12 @@
       "validFrom": "2027-05-24",
       "validTo": "2027-08-29",
       "requiredPriceRows": 3
+    },
+    {
+      "title": "Stockholms stads klippkort och årskort för bad",
+      "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
+      "format": "stockholmSwimPasses",
+      "stockholmSwimPassTier": "other"
     }
   ],
   "johannesbergs-slott-spa": [
@@ -4480,6 +4546,12 @@
       "validFrom": "2027-05-24",
       "validTo": "2027-08-29",
       "requiredPriceRows": 3
+    },
+    {
+      "title": "Stockholms stads klippkort och årskort för bad",
+      "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
+      "format": "stockholmSwimPasses",
+      "stockholmSwimPassTier": "other"
     }
   ],
   "kangos-utebad": [
@@ -7624,6 +7696,12 @@
       "title": "Priser och badentré",
       "prices": true,
       "caption": "Övriga simhallar och utomhusbassänger"
+    },
+    {
+      "title": "Stockholms stads klippkort och årskort för bad",
+      "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
+      "format": "stockholmSwimPasses",
+      "stockholmSwimPassTier": "other"
     }
   ],
   "sankt-jorgen-park-spa": [
@@ -7873,6 +7951,12 @@
       "title": "Priser och badentré",
       "prices": true,
       "caption": "Övriga simhallar och utomhusbassänger"
+    },
+    {
+      "title": "Stockholms stads klippkort och årskort för bad",
+      "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
+      "format": "stockholmSwimPasses",
+      "stockholmSwimPassTier": "other"
     }
   ],
   "skepparholmen-nacka-spa": [
@@ -8921,6 +9005,12 @@
       "title": "Priser och badentré",
       "prices": true,
       "caption": "Övriga simhallar och utomhusbassänger"
+    },
+    {
+      "title": "Stockholms stads klippkort och årskort för bad",
+      "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
+      "format": "stockholmSwimPasses",
+      "stockholmSwimPassTier": "other"
     }
   ],
   "the-lodge-honulele-spa": [
@@ -9772,6 +9862,12 @@
       "validFrom": "2027-05-24",
       "validTo": "2027-08-29",
       "requiredPriceRows": 3
+    },
+    {
+      "title": "Stockholms stads klippkort och årskort för bad",
+      "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
+      "format": "stockholmSwimPasses",
+      "stockholmSwimPassTier": "other"
     }
   ],
   "vann-spa": [
@@ -9995,6 +10091,12 @@
       "title": "Priser och badentré",
       "prices": true,
       "caption": "Övriga simhallar och utomhusbassänger"
+    },
+    {
+      "title": "Stockholms stads klippkort och årskort för bad",
+      "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
+      "format": "stockholmSwimPasses",
+      "stockholmSwimPassTier": "other"
     }
   ],
   "vasterviks-simhall": [

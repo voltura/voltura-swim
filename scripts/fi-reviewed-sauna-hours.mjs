@@ -657,9 +657,10 @@ export const saunaReviews = [
     url: "https://sompasauna.fi/home.html",
     proof: "a38a81175f2c31cc72c7a7d277a04d6ab482b9332eca4fac5eae4687a0a55715",
     prior: "b9ca9f5f3f04211329b91747ef2a61fc4daba2799c08502ae3f19d99cd173db3",
+    currentPrior:["89cf5397e203562a0f72690b6b37fe4f5ec0d6e1c0873b1b263ff26fd5e63fb4"],
     through: "2027-01-31",
     sessions: [
-      { label: "Omatoiminen yhteissauna", times: "0-24 0-24 0-24 0-24 0-24 0-24 0-24", notes: ["Sauna on maksuton. Kävijät lämmittävät saunan itse. Ota mukaan juomavettä, pyyhe ja oma lukko."] },
+      { label: "Omatoiminen yhteissauna", waterOpen:true, times: "0-24 0-24 0-24 0-24 0-24 0-24 0-24", notes: ["Sauna on maksuton. Kävijät lämmittävät saunan itse. Ota mukaan juomavettä, pyyhe ja oma lukko."] },
     ],
     normal: ["2026-12-31", "2027-01-01", "2027-01-06"],
     entry: "0-24 0-24 0-24 0-24 0-24 0-24 0-24",
@@ -1154,11 +1155,14 @@ export const saunaReviews = [
     url: "https://www.forssa.fi/en/asuminen-ja-ymparisto/tekniset-palvelut/kadut-ja-puistot/puistot-ja-yleiset-alueet/lamminrannan-sauna/",
     proof: "0dab0fd0854bf4e1c782a7f4dc598e7eb9610da1a4d39922fc5241b856e7a533",
     prior: "13f768f64250b52f63332682cc6ed83b1e958fbcdd0e4fca73d738726e310087",
+    currentPrior:["fd8ab258374f708533d314cf34237269c801e642ad858f7592b2e7ed04be02bf"],
     through: "2027-04-17",
     sessions: [
-      { label: "Yleiset saunavuorot", times: "15-21 - 15-21 15-21 - 13-19 -", notes: ["Sauna ei lämpene arkipyhinä. Pukuhuoneita voi käyttää erikseen kausimaksulla myös ilman saunavuoroa."] },
+      { label: "Yleiset saunavuorot", waterOpen:true, times: "15-21 - 15-21 15-21 - 13-19 -", notes: ["Sauna ei lämpene arkipyhinä. Pukuhuoneita voi käyttää erikseen kausimaksulla myös ilman saunavuoroa."] },
+      {label:"Pukuhuoneet kausimaksulla",times:"- 6-21/seasonPass - - 6-21/seasonPass - 6-21/seasonPass",notes:["Kausimaksu koskee pukuhuoneita saunattomina päivinä. Veden aukioloa ei ole vahvistettu pukuhuoneiden kellonajoilla. Pyhäpäivinä ilman saunaa pukuhuoneet ovat käytettävissä; kellonaikaa ei ilmoitettu."]},
     ],
-    changes: { "2027-01-06": "-", "2027-03-29": "-" },
+    normal:["2027-01-06","2027-03-29"],
+    sessionChanges:{"2027-01-06":{"Yleiset saunavuorot":"-","Pukuhuoneet kausimaksulla":"?"},"2027-03-29":{"Yleiset saunavuorot":"-","Pukuhuoneet kausimaksulla":"?"}},
   },
   {
     id: "fi-inra-majan-sauna-hausjarvi",
@@ -1168,9 +1172,10 @@ export const saunaReviews = [
     url: "https://www.rinva.fi/inra-maja/",
     proof: "7a19530708432221ab719ca3d4cbc301bd0cf0f766de5ae62ce22c21079d2299",
     prior: "bbcad3cf6192b7da33845122432950954aec32dbced86ea0ce39c76d134665e6",
+    currentPrior:["160f2975526ae35595c53126dc5b1998fc969d447bcac507e03e4523f7192f43"],
     through: "2027-01-31",
     sessions: [
-      { label: "Yleinen saunavuoro", times: "- - - - - 14-18 -", notes: ["Talvella avanto on valaistu iltaisin."] },
+      { label: "Yleinen saunavuoro", waterOpen:true, times: "- - - - - 14-18 -", notes: ["Talvella avanto on valaistu iltaisin."] },
     ],
   },
   {
@@ -1315,10 +1320,11 @@ export const saunaReviews = [
     url: "https://www.lykynlampi.fi/",
     proof: "6156912b324867d2edbe008232ae519d4908134fcda04a56ae1914652ca6546f",
     prior: "52a15b48522a0ab2d713b5d65368dae7e45fc51b1b860e918fa55b91cc2cd8ce",
+    currentPrior:["86b4d25a7fba8b375af6b1d8ab645a4163f09b577af911d61310239d97ec8693"],
     through: "2027-01-31",
     sessions: [
-      { label: "Joululoman saunavuorot", times: "13-20 13-20 13-20 13-20 13-20 13-20 13-20", end: "2027-01-06", notes: ["Kelo- ja Valo-saunat ovat lämpiminä. Lipun voi ostaa etukäteen tai saapuessa."] },
-      { start: "2027-01-07", label: "Yleiset saunavuorot", times: "- 16-22 16-22 16-22 16-22 13-20 13-20", notes: ["Kelo- ja Valo-saunat ovat lämpiminä. Lipun voi ostaa etukäteen tai saapuessa."] },
+      { label: "Joululoman saunavuorot", waterOpen:true, times: "13-20 13-20 13-20 13-20 13-20 13-20 13-20", end: "2027-01-06", notes: ["Kelo- ja Valo-saunat ovat lämpiminä. Lipun voi ostaa etukäteen tai saapuessa."] },
+      { start: "2027-01-07", label: "Yleiset saunavuorot", waterOpen:true, times: "- 16-22 16-22 16-22 16-22 13-20 13-20", notes: ["Kelo- ja Valo-saunat ovat lämpiminä. Lipun voi ostaa etukäteen tai saapuessa."] },
     ],
     normal: ["2026-12-31", "2027-01-06"],
     changes: { "2027-01-01": "-" },
@@ -1333,9 +1339,10 @@ export const saunaReviews = [
     before: "https://www.raakkyla.fi/uimarannat",
     proof: "5f48d48332568975c80608cd43778200d3db06deb0e87401d30408bbfa124cc8",
     prior: "5029ba709394e8d305fd39c4f18a8c7453ecda66cd499a7fe229d8ff9c3e1d32",
+    currentPrior:["ec9a9a41a25bff3ca4c1d04d68dbb423066f782d7999e8a2bfa3d5c713d49755"],
     through: "2027-04-30",
     sessions: [
-      { label: "Avantouinti", times: "- - 18-21 - - - 16-21", notes: ["Vuorot järjestää Rääkkylän Kisa-Veikot."] },
+      { label: "Avantouinti", waterOpen:true, times: "- - 18-21 - - - 16-21", notes: ["Vuorot järjestää Rääkkylän Kisa-Veikot."] },
     ],
     changes: { "2026-12-30": "?" },
   },
@@ -1409,9 +1416,10 @@ export const saunaReviews = [
     url: "https://paljakka.fi/en/company/sauna-garden/",
     proof: "c7be7dec78c39b73537df3c88059695d91d4fca198fe1bb82b1474757c96fc05",
     prior: "ca088f8fdccb9d82ae06fdcdba78087651860e1eca32c6b328dae4ea2116e91e",
+    currentPrior:["26d85f0c26f858bfa50fa32eef3d78fdcdc32d4504bfd494d4c40dc59ebeaa71"],
     through: "2027-01-31",
     sessions: [
-      { label: "Panorama-saunan yleisövuoro", times: "7-16 7-16 7-16 7-16 7-16 7-16 7-16", notes: ["Klo 16 alkaen saunapiha on varattavissa yksityiskäyttöön."] },
+      { label: "Panorama-saunan yleisövuoro", waterOpen:true, times: "7-16 7-16 7-16 7-16 7-16 7-16 7-16", notes: ["Klo 16 alkaen saunapiha on varattavissa yksityiskäyttöön. Yleiseen Panorama-saunavuoroon kuuluu järviuintimahdollisuus; porealtaan käyttöä ei vahvistettu yleisövuorolle."] },
     ],
   },
   {
@@ -1450,9 +1458,10 @@ export const saunaReviews = [
     url: "https://lappajarvi.fi/avantouintikausi-on-tulossa/",
     proof: "6c0f30411dcfa3616cdc39900e9e8934731ed89f99e2a109929bc0e5adb04429",
     prior: "9e70ba4e79bb2902cc9b89f99f5388916b2b9833979802f99cdd59c6e4cb6e15",
+    currentPrior:["adc2e1c66a4874d132f8a4c79b7f2867ca6a53ba24ab7e8508f75708b85af21f"],
     through: "2027-04-28",
     sessions: [
-      { label: "Tarvolan rantatuvan avantouinti", times: "- - - 16-18.30/women+18.30-21/men - - -", notes: ["Torstain vuorot ovat Tarvolan rantatuvalla osoitteessa Länsirannantie 289."] },
+      { label: "Tarvolan rantatuvan avantouinti", waterOpen:true, times: "- - - 16-18.30/women+18.30-21/men - - -", notes: ["Torstain vuorot ovat Tarvolan rantatuvalla osoitteessa Länsirannantie 289."] },
     ],
   },
 ];

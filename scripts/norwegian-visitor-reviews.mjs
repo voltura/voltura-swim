@@ -1,5 +1,39 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  // NLS Romerike names the exact facilities and their course offerings
+  // separately from the municipal public access. No future enrolment date or
+  // advertised availability is inferred from this current venue directory.
+  {
+    sectionId:"no-bjorkebadet",
+    website:"https://www.bjorkebadet.no/",
+    destination:["Bjørkebadet","Aurskog-Høland kommune","3226","Bjørkebadet","Bassengveien 2, 1940 Bjørkelangen","indoor",false],
+    url:"https://www.nls-romerike.no/svommehaller/",
+    checkedAt:"2026-12-31T13:56:25.780Z",digest:"7493c969ee3812955c4849417d8770c9c24aa8344f494cd7f062b43653d2400c",
+    amenities:{classes:"Kurs som holdes her Baby og småbarnsvømming Svømming og livredningsopplæring 5 – 7 år Livredning for de med spesielle behov",babysim:"Vi holder baby- og småbarnssvømming her. Bjørkebadet Rådhusveien 1, 1940 Bjørkelangen"},
+    visitLinkTitle:"Kurs og babysvømming – kontakt NLS Romerike for datoer",visitProof:"Vi holder baby- og småbarnssvømming her." },
+  {
+    sectionId:"no-jessheimbadet",
+    website:"https://www.jessheimbadet.no/",
+    destination:["Jessheimbadet","Jessheimbadet","3209","Jessheimbadet","Aktivitetsveien 11, 2050 Jessheim","indoor",false],
+    url:"https://www.nls-romerike.no/svommehaller/",
+    checkedAt:"2026-12-31T13:56:25.780Z",digest:"7493c969ee3812955c4849417d8770c9c24aa8344f494cd7f062b43653d2400c",
+    amenities:{babysim:"Jessheimbadet Kanalvegen 100, 2069 Jessheim Lengde 12,5 x 9,6m Temperatur 32°-34°C BAsseng Opplæring Dybde 90-160, hev og senk Regler Badehette er obligatorisk for alle Skyll deg grundig før du går i bassenget Ingen bruk av badeanlegget utover kurset Kurs som holdes her Baby og småbarnsvømming"},
+    visitLinkTitle:"Babysvømming i opplæringsbassenget – NLS Romerike",visitProof:"Vi har kun kurs i opplæringsbassenget fra høsten 2026 Jessheimbadet Kanalvegen 100, 2069 Jessheim" },
+  // GIF's current parent information separately names these exact course
+  // venues and warns that the offer varies per pool. Do not imply current
+  // course vacancy, public admission, or a particular scheduled lesson.
+  ...[
+    ["no-libadet",["Libadet","Nittedal kommune","3232","Libadet","Birkelundveien 68A, 1481 Hagan","indoor",false]],
+    ["no-elvetangenbadet",["Elvetangenbadet","Nittedal kommune","3232","Elvetangenbadet","Sloraveien 9, 1488 Hakadal","indoor",false]],
+  ].map(([sectionId,destination])=>({
+    sectionId,destination,
+    website:"https://www.nittedal.kommune.no/artikkel/folkebadet",
+    url:"https://www.gif-svomming.no/kursinfo",
+    checkedAt:"2026-12-31T13:53:33.425Z",digest:"24eb24d9606b2d35e5d59539e9fbab9785c0276cb81b2036215aabc80da5ad2f",
+    amenities:{classes:"Svømmekurs tilbys i Libadet, Rotnes og Hakadalsbadet (Elvetangen). Tilbudet varierer per svømmehall."},
+    visitLinkTitle:"Svømmekurs – GIF Svømming (tilbudet varierer per bad)",
+    visitProof:"Det er lurt å sjekke om det neste kurset tilbys på et sted som passer best for dere."
+  })),
   { sectionId:"no-lillesand-svommehall",
     website:"https://www.lillesand.kommune.no/svommehall.html",
     destination:["Lillesand svømmehall","Lillesand kommune","4215","Lillesand svømmehall","Prestholt 30, 4790 Lillesand","indoor",false],

@@ -387,6 +387,9 @@ const tariffs = [
   {
     url: "https://www.bolungarvik.is/thjonusta/heilsa-og-fristund/musteri-vatns-og-vellidunar",
     checkedAt: "2026-12-30T09:22:17.102Z",
+    // Approved 2027 municipal budget introduces free swimming for children/youth.
+    // Stop refreshing the 2026 child rate before the new year (24 h price freshness).
+    until: "2026-12-31T00:00:00Z",
     digest: "7f324b7ed0b49279fd6c7e8a4b71e6098b66152f1e4790aa22df908a593c8655",
     proofs: ["Börn yngri en 6 ára 0 Börn 7 til 16 ára, stakur miði 360","Fullorðnir, stakur miði 1,390 Ellilífeyrisþegar, stakur miði 695 Öryrkjar, stakur miði 695","Þreksalur og sund, stakur miði 1,650"],
     previous: {"url":"https://www.bolungarvik.is/thjonusta/heilsa-og-fristund/musteri-vatns-og-vellidunar","title":"Gjaldskrá Musteris vatns og vellíðunar","checkedAt":"2026-12-11T13:19:08.578Z","scope":"Stakur aðgangur í sundlaug","prices":["Fullorðnir 1.390 ISK","7–16 ára 360 ISK","Yngri en 6 ára frítt","Ellilífeyrisþegar og öryrkjar 695 ISK"],"terms":["Tækjasalur og sund kosta 1.650 ISK saman. Gjaldskrá tilgreinir ekki verð fyrir 6 ára börn."]},

@@ -1427,9 +1427,10 @@ export const finnishTicketDocumentReviews = [
   {
     section: "fi-heinolan-uimahalli",
     market: "fi",
-    checkedAt: "2026-12-30T09:23:16.290Z",
+    from: "2026-01-01",
+    checkedAt: "2026-12-31T13:51:53.306Z",
     url: "https://www.heinola.fi/wp-content/uploads/2026/03/uimahallin-hinnasto-1.1.2026-alkaen.pdf",
-    verifiedAt: "2026-12-30T09:24:05.594Z",
+    verifiedAt: "2026-12-31T13:51:53.306Z",
     listing: "https://www.heinola.fi/hyvinvointi-ja-vapaa-aika/liikunta-ja-ulkoilu/uimahalli/uimahallin-aukioloajat/",
     type: "application/pdf",
     sha256: "73d7aa94ea310afe5e969825c3d99265c342c8d4c162c502658e16b0109cb03f",
@@ -1438,13 +1439,13 @@ export const finnishTicketDocumentReviews = [
     code: "111",
     environment: "indoor",
     address: "Urheilukatu 3, 18100 HEINOLA",
-    digest: "1d802be5aa8212e856af52a62842ff3da8dde4e8477257b9f6c0da6800d39003",
+    digest: "1475fcb83922453130418925fef0ef01cb086fabc4f2f18de0acd4f5aea2cf94",
     evidence: [
       "Uimahallin hinnasto SwimTicketDocumentLink",
     ],
     formerUrl: "https://www.heinola.fi/wp-content/uploads/2026/01/liikuntapalvelujen-hinnasto-1.1.2026-alkaen.pdf",
     formerDigest: "c54178da66de934699da577b487fbdca394387223815fe508b6ac613227559e9",
-    offer: {
+    previousOffer: {
       title: "Uimahalli — kertamaksut (hinnasto 1.1.2026 alkaen)",
       prices: [
         "Aikuinen ma–pe ennen klo 15: 5,00 €",
@@ -1458,6 +1459,32 @@ export const finnishTicketDocumentReviews = [
       ],
       terms: [
         "70 vuotta täyttäneet heinolalaiset uivat maksutta. Sarjamaksut ovat voimassa vuoden ostopäivästä.",
+      ],
+    },
+    offer: {
+      title: "Uimahalli — kertamaksut (hinnasto 1.1.2026 alkaen)",
+      prices: [
+        "Aikuinen ma–pe ennen klo 15: 5,00 €",
+        "Aikuinen ma–pe klo 15 jälkeen ja viikonloppuisin: 6,00 €",
+        "Koululainen, opiskelija, varusmies 4,50 €",
+        "Lapsi (alle kouluikäinen) 2,00 €",
+        "Lapsi 0–3 v. maksuton",
+        "Perhelippu (1–2 aikuista, 1–3 lasta) 13,50 €",
+        "Uinti + kuntosali 9,00 €",
+        "Sarjamaksu aikuiset 10 krt 55,00 €, 30 krt 137,00 €; vuosikortti 321,00 €",
+        "Aamu-uinti 10 krt 40 €, eläkeläinen, työtön, invalidi 10 krt 40 €",
+        "Koululainen, opiskelija, varusmies 10 krt 34 €; alle kouluikäinen 10 krt 13,50 €",
+        "Vesijumppa 3 € + uintimaksu, koululaisten uinninopetus 44 €/ryhmä/kerta",
+        "Korttimaksu 7 € sarjakorttilataukseen",
+        "Tilaussauna 1,5 h 21 € (uintimaksu erikseen)",
+        "Terapia-allas 45 min: alueelliset yhdistykset 37,62 €, muut 62,70 €",
+        "Iso allas kilpailut/tapahtumat aukioloaikojen ulkopuolella: alueelliset yhdistykset 37,62 €/h, muut 75,24 €/h",
+      ],
+      terms: [
+        "70 vuotta täyttäneet heinolalaiset uivat maksutta. Sarjamaksut ovat voimassa vuoden ostopäivästä.",
+        "Uimahallin käyttöaika 1,5 h. Hinnasto voimassa 1.1.2026 alkaen; nykyisen operaattorin linkittämä hinnasto.",
+        "Ratamaksu 1–2 käytössä olevalle varatulle radalle maksuton; useammasta radasta terapia-altaan vuokra.",
+        "Heinolalaisten yhdistysten ohjatut alle 18-vuotiaiden ryhmävuorot maksutta.",
       ],
     },
   },

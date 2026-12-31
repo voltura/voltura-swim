@@ -289,6 +289,32 @@ for (const catalogue of [denmark, norway, iceland]) {
         const entry = { facility: owner, section: original };
         publicDaySpaAccess(section);
         section.website = id === "is-skeidalaug" ? original.website : rule.website ?? rule.url;
+        if (rule.liveOnly) {
+          // A separate operator may enrich the exact existing municipal
+          // observation only after its own article has been rechecked.
+          assert.equal(id, "no-nannestad-svommehall");
+          const predecessor = reviews.find(x => x.url === original.website);
+          assert.ok(predecessor);
+          section.pools = [{name:"25 m basseng",length:25,kind:"lap"}];
+          section.sources.poolMeasurements = {url:predecessor.url,checkedAt:predecessor.checkedAt};
+          const initial = structuredClone(section);
+          const source = {url:rule.url,checkedAt:after};
+          assert.equal(recordNordicPoolReview(section,rule,source),false);
+          assert.deepEqual(section,initial);
+          assert.equal(applyNordicPoolReview(market,facility,section,entry,after),false);
+          assert.deepEqual(section,initial);
+          assert.equal(recordNordicPoolReview(section,rule,source,true),true);
+          assert.deepEqual(section.pools.map(pool=>[pool.name,pool.length,pool.depth,pool.temperature]),[
+            ["25 m basseng",25,[1.3,4],[28,28]],
+            ["Opplæringsbasseng",12.5,undefined,[33,33]],
+          ]);
+          assert.deepEqual(section.sources.poolMeasurements,source);
+          assert.ok(section.pools.every(pool=>isDeepStrictEqual(pool.temperatureSource,source)));
+          const published = structuredClone(section);
+          assert.equal(recordNordicPoolReview(section,rule,source,true),true);
+          assert.deepEqual(section,published);
+          continue;
+        }
         // These two multi-document inventories are live-only; the exact
         // original geometry and child-source temperatures are separately
         // validated, never assigned by an unverified static seed pass.

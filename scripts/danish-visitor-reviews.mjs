@@ -839,6 +839,22 @@ export const danishVisitorReviews = [
     },
   },
   {
+    sectionId:"dk-grindsted-svoemmehal",
+    website:"https://www.magion.dk/svoemmehallen/",
+    url:"https://www.magion.dk/velkommen-til/praktisk-information/",
+    checkedAt:"2026-12-31T13:52:21.594Z",
+    destination:["Grindsted Svømmehal","","530","Grindsted Svømmehal","Tinghusgade 11A, 7200 Grindsted","indoor",false],
+    digest:"59c26b24ef06c84543c99ae36697b28ee20b9c2fa1a81644fcbc70d1ddeea3c4",
+    visitProof:"Vi accepterer ledsagerbevis i svømmehallen og til arrangementer.",
+    visitLinkTitle:"Adgang med kørestol og ledsagerbevis",
+    supplementalVisit:{
+      prior:{url:"https://www.magion.dk/svoemmehallen/%C3%A5bningstider-i-magion-svoemmehal/%C3%A5bningstider-svoemmehal/",checkedAt:"2026-12-11T12:00:00.000Z"},
+      priorNotes:["Du kan møde op uden at bestille på forhånd.","Du skal op af vandet 20 minutter før lukketid.","Børn under 8 år skal være sammen med en voksen, som ikke selv behøver at gå i vandet. Du kan låne badevinger og svømmebælter gratis. Der er legebassin og varmt børnebassin.","En oversigt fra Polio fra 2019 nævner en stolelift til varmtvandsbassinet. Spørg hallen, om liften stadig er til rådighed.","Åbningstiderne kan være anderledes i ferier og på helligdage.","Udspring: 1 m og 3 m vippe (springboards), no diving tower."],
+      proof:"Kørestolsbrugere har adgang til MAGION via alle indgange.",
+      note:"MAGION oplyser, at alle centrets indgange er tilgængelige for kørestol, og at ledsagerbevis accepteres i svømmehallen. Spørg om adgang til bassinerne og den aktuelle stolelift; den enkelte bassins hjælpemidler er ikke bekræftet på denne side."
+    },
+  },
+  {
     sectionId: "dk-haarby-svoemmehal",
     website: "https://haarby-hallerne.dk/",
     destination: ["Haarby Svømmehal","","420","Haarby Svømmehal","Svinget 1, 5683 Haarby","indoor",false],

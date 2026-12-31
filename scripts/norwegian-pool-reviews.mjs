@@ -1122,4 +1122,16 @@ export const norwegianPoolReviews = [
       {name:"Svømmebasseng",kind:"leisure",length:12.5,temperatureApproximate:30,proof:"Vanntemperatur ca. 30 grader."},
     ],
   },
+  {
+    sectionId:"no-nannestad-svommehall",
+    website:"https://www.nannestad.kommune.no/tjenester/kultur-og-aktivitet/kultur-fritid-og-idrett/svommehallen/",
+    destination:["Nannestad svømmehall","Nannestad kommune","3238","Nannestad svømmehall","Smedstuvegen 6","indoor",false],
+    url:"https://www.nls-romerike.no/svommehaller/",
+    checkedAt:"2026-12-31T13:56:25.780Z",digest:"7493c969ee3812955c4849417d8770c9c24aa8344f494cd7f062b43653d2400c",
+    inventory:[],liveOnly:true,
+    pools:[
+      {name:"25 m basseng",kind:"lap",add:true,measuredLength:25,depth:[1.3,4],temperature:[28,28],proof:"Nannestad Smedstuvegen 6, 2030 Nannestad Lengde 25 meter / 12,5 meter Temperatur 28°C / 33°C Basseng Baner + opplæring Dybde 1,3-4m/ hev og senk"},
+      {name:"Opplæringsbasseng",kind:"teaching",add:true,measuredLength:12.5,temperature:[33,33],proof:"Lengde 25 meter / 12,5 meter Temperatur 28°C / 33°C Basseng Baner + opplæring"},
+    ],
+  },
 ];

@@ -92,7 +92,16 @@ test("Copperhill family offers require both actual adult and child availability 
  const family=section.hours.filter(g=>g.label.startsWith("Förbokad Kids Pool Club"));
  assert.equal(family.length,2);
  assert.deepEqual(family[0].week[weekday(today)].map(i=>[i.start,i.end]),[[900,1020]]);
- assert.equal(family[0].bookingSlots,true);
+ assert.equal(family[0].bookingSlots,undefined);
+ const facility={...seed.facilities.find(f=>f.id==="copperhill-level-spa"),sections:[section]};
+ assert.ok(isCatalogue({version:1,directories:[],generatedAt:checked,facilities:[facility]}));
+ assert.equal(family[0].validFrom,today);
+ assert.equal(family[0].validTo,today);
+ const oldFamily={...family[0],bookingSlots:true};
+ const prior={...section,hours:section.hours.map(group=>group===family[0]?oldFamily:group)};
+ const retained=await collectCopperhillAdultSlots(original,prior,today,checked,async()=>{throw Error("offline");},guard,read);
+ assert.ok(isCatalogue({version:1,directories:[],generatedAt:checked,facilities:[{...facility,sections:[retained]}]}));
+ assert.deepEqual(retained.hours.filter(g=>g.label.startsWith("Förbokad Kids Pool Club")),family);
  assert.ok(family[0].week[weekday(today)].every(i=>i.restricted&&i.publicBookable&&i.note.includes("3–14")));
  assert.ok(!seen.includes("6a02da553b83502a240a2791"));
  assert.equal(section.reservationOnly,undefined);

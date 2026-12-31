@@ -103,7 +103,13 @@ function recordFirstLayout(section, review, source, rechecked) {
       unmeasured.every((pool,i) => Object.keys(pool).every(key=>["name","kind","length"].includes(key)) &&
         pool.name===review.pools[i]?.name && pool.kind===review.pools[i]?.kind &&
         pool.length===review.pools[i]?.measuredLength);
-    if (!sameEdition && !priorEdition && !directoryEdition) return false;
+    const nannestadCourseLayout = section.id === "no-nannestad-svommehall" &&
+      current?.url === "https://www.nannestad.kommune.no/tjenester/kultur-og-aktivitet/kultur-fritid-og-idrett/svommehallen/" &&
+      Date.parse(current.checkedAt) <= Date.parse(source.checkedAt) &&
+      source.url === "https://www.nls-romerike.no/svommehaller/" &&
+      review.digest === "7493c969ee3812955c4849417d8770c9c24aa8344f494cd7f062b43653d2400c" &&
+      isDeepStrictEqual(layout, [{name:"25 m basseng",length:25,kind:"lap"}]);
+    if (!sameEdition && !priorEdition && !directoryEdition && !nannestadCourseLayout) return false;
   }
   section.pools = review.pools.map((rule,i) => ({...measuredPool(rule, source), ...independentLanes[i]}));
   if (preserved) section.pools.unshift(preserved);
@@ -171,7 +177,13 @@ function recordGeometryEdition(section, review, source, rechecked) {
     current.checkedAt === "2026-12-07T16:03:28.976Z" &&
     source.url === "https://spektrumodder.dk/svoemmehallen/" &&
     review.digest === "b765d1d60583f4c839c4e978b4f0d4a3c3ca37d66f05d0bf255a4160c17cf2f1";
-  const sameSourceExpansion = review.geometryPriorSource && (current?.url === source.url || vesturbaerTechnicalPage || hofnMunicipalPage || grottebadetFederationPage || odderOperatorPage) &&
+  // The Grindsted operator's former hours page links its own detailed
+  // pool inventory. Transfer only the exact old geometry source.
+  const grindstedPoolPage = section.id === "dk-grindsted-svoemmehal" &&
+    current?.url === "https://www.magion.dk/svoemmehallen/%C3%A5bningstider-i-magion-svoemmehal/%C3%A5bningstider-svoemmehal/" &&
+    source.url === "https://www.magion.dk/svoemmehallen/" &&
+    review.digest === "e6b712eac6eaa98ca6ee86880cd24cecb0e164a83650a729faf9d70703380dd3";
+  const sameSourceExpansion = review.geometryPriorSource && (current?.url === source.url || vesturbaerTechnicalPage || hofnMunicipalPage || grottebadetFederationPage || odderOperatorPage || grindstedPoolPage) &&
     isDeepStrictEqual(current, review.geometryPriorSource) &&
     Date.parse(current.checkedAt) <= Date.parse(source.checkedAt) && isDeepStrictEqual(before, prior) &&
     prior.every((pool,i) => Object.entries(pool).every(([key,value]) => isDeepStrictEqual(next[i][key],value)));
@@ -215,6 +227,10 @@ function normalizeLysulaugarMainPool(section, review, source) {
 }
 
 export function recordNordicPoolReview(section, review, source, rechecked = false) {
+  // The Nannestad source transfer combines a previously known municipal
+  // measurement and an independently named course operator's fuller layout.
+  // It is a live article review, not a timeless seed overwrite.
+  if (review.liveOnly && !rechecked) return false;
   if(review.compositeFrederiksberg)return recordFrederiksbergLayout(section,review,source,rechecked);
   if (review.geometryPrior) return recordGeometryEdition(section, review, source, rechecked);
   if (review.inventory?.length === 0) return recordFirstLayout(section, review, source, rechecked);

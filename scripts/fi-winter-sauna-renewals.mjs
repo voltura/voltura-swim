@@ -67,10 +67,12 @@ export const saunaRenewals = [
     before: "https://lauteetsauna.fi/",
     proof: "328b94553540e7b0e5f6db93af0ae718b9256e5a8fc2c8d0f1beb67feac66b9e",
     prior: "7b13d708d1f13ce1b9a9ce23428d62dabbdb6b0194e61ea1c1edfd1c6e50fcab",
-    through: "2027-05-31",
+    currentPrior:["1aa710b9e2e4958c30d9efe35f0964824c725abce0e6e70e681e71c47a3ded94"],
+    through: "2027-08-31",
     sessions: [
-      { label: "Talviuintisauna", times: "- 16-22 16-22 16-22 16-22 13-22 13-22",
+      { label: "Talviuintisauna", waterOpen:true, times: "- 16-22 16-22 16-22 16-22 13-22 13-22",end:"2027-05-31",
         notes: ["Osta kertaranneke pukutilojen eteisen automaatista. Maanantaisin sauna on varattu huoltoon ja yksityistilaisuuksiin."] },
+      {label:"Kesän yleisösauna",times:"- - - - 16-22 16-22 16-22",start:"2027-06-01",notes:["Kesällä vain kertamaksu; kausijäsenyys ei ole voimassa. Uinnin kellonaikoja ei vahvistettu."]},
     ],
   },
   {

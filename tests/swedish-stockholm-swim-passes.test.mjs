@@ -1,0 +1,23 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {refreshAdmission} from "../scripts/admission.mjs";
+import {parseStockholmSwimPasses} from "../scripts/stockholm-swim-pass-admission.mjs";
+import rules from "../data/admission-sources.json" with {type:"json"};
+const ids=["eriksdalsbadet","farsta-simhall","eriksdalsbadets-utomhusbassanger","vanadisbadet"];
+const url="https://motionera.stockholm/trana-gymma-simma/priser/";
+const tariff=caption=>'<table><caption>'+caption+'</caption><tr><th></th><th>Pris</th></tr><tr><td>Vuxna</td><td>940 kr</td></tr><tr><td>Vuxna, reducerat pris</td><td>570 kr</td></tr><tr><td>Barn och ungdom 4–19 år</td><td>320 kr</td></tr></table>';
+const panel=(title,id,body)=>'<button class="accordion-item__header" aria-controls="accordion_'+id.repeat(32)+'">'+title+'</button><div class="accordion-item__body" id="accordion_'+id.repeat(32)+'">'+body+'</div>';
+const page='<link rel="canonical" href="'+url+'"><main><h1>Priser</h1><p>All försäljning sker i simhallens reception.</p><p>Alla våra kort gäller även för entré till våra utomhusbassänger.</p><section class="section"><h2>Bad och simning</h2>'+panel("Klippkort, 10 gånger","a",'<p>Korten är giltiga i 2 år från inköpsdatum.</p>'+tariff("Alla simhallar (inklusive Eriksdalsbadet)")+tariff("Alla simhallar förutom Eriksdalsbadet").replace("940 kr","840 kr"))+panel("Årskort, bad","b",tariff("Alla simhallar").replace("940 kr","2 940 kr"))+'</section><section class="section"><h2>Gym och gruppträning</h2>'+panel("Klippkort, 10 gånger","c",tariff("Alla simhallar (inklusive Eriksdalsbadet)").replace("940 kr","1260 kr"))+'</section><li>Reducerat pris gäller för studerande, pensionärer, arbetslösa och dig som har fysisk aktivitet på recept eller sjuk- eller aktivitetsersättning. Intyg krävs. Kortet är personligt.</li></main>';
+test("Stockholm city swim cards isolate paired swimming panels, all-pool and excluding-Eriksdal scope",async()=>{
+ const selected=Object.fromEntries(ids.map(id=>[id,rules[id].filter(r=>r.format==="stockholmSwimPasses")]));const sections=ids.map(id=>({name:id,sections:[{id}]}));
+ await refreshAdmission(sections,selected,new Map(),()=>Promise.resolve(page),(_l,fn)=>fn(),"2026-12-31T13:52:00Z","2026-12-31");
+ const out=sections.map(x=>x.sections[0].admission[0]);
+ assert.deepEqual(out.map(r=>r.prices.length),[6,9,6,9]);
+ assert(out[1].prices.includes("10 bad, ej Eriksdalsbadet – Vuxna – 840 kr"));
+ assert(!out[0].prices.some(x=>x.includes("ej Eriksdalsbadet")));
+ assert(out.every(r=>r.prices.includes("Årskort, alla simhallar – Vuxna – 2 940 kr")&&!r.prices.some(x=>x.includes("1260"))));
+ assert(out.every(r=>r.terms[1].includes("utomhusbassänger")));
+ assert.throws(()=>parseStockholmSwimPasses(page.replace("Bad och simning","Other"),selected[ids[0]][0]),/tariff section/);
+ assert.throws(()=>parseStockholmSwimPasses(page.replace('aria-controls="accordion_'+"a".repeat(32)+'"','aria-controls="other"'),selected[ids[1]][0]),/paired/);
+ for(const id of ids)assert.notEqual(rules[id][0].format,"stockholmSwimPasses");
+});
