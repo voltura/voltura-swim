@@ -1,3 +1,4 @@
+import { hellandPriceUrl, hellandPriceFingerprint } from "./norwegian-helland-price.mjs";
 import { requireHustadvikaArticle } from "./norwegian-hustadvika-pool-hours.mjs";
 import { bryggjusaunaBookingUrl, bryggjusaunaTicketFingerprint } from "./bryggjusauna-ticket-fingerprint.mjs";
 import { meisaunaBookingUrl, meisaunaBookingFingerprint } from "./meisauna-booking-fingerprint.mjs";
@@ -164,6 +165,7 @@ function dgiVejleSwimTariffArticle(html,url) {
 }
 
 export function reviewedArticleFingerprint(html, url) {
+  if(url===hellandPriceUrl)return hellandPriceFingerprint(html,url);
   requireHustadvikaArticle(url,html);
   if (url === bryggjusaunaBookingUrl) return bryggjusaunaTicketFingerprint(html,url);
   if (url === meisaunaBookingUrl) return meisaunaBookingFingerprint(html,url);

@@ -44,8 +44,8 @@
 // and the "Breytingar á opnunartíma ..." Facebook line after each
 // Christmas block. The Christmas reader stops at the first non-row line
 // after rows have started, so those are never parsed as hours.
-// The October notice changes Friday hours at three pools from January
-// 2027. The hub still lists the earlier times for those Fridays.
+// The October decision and adopted cost memo add Friday 14–18 at three pools
+// from January 2027. The hub still lists the earlier times for those Fridays.
 //
 // Weekday check: Iceland is UTC+0 year-round (no DST), so UTC noon on the
 // date is the same civil date in Atlantic/Reykjavik.
@@ -57,12 +57,49 @@
 // still outstanding before relying on the wired venues in production.
 
 import { load } from "cheerio";
+import { createHash } from "node:crypto";
+import { isDeepStrictEqual as same } from "node:util";
+import { fetchNordicSource } from "./nordic-source-resilience.mjs";
+import { readNordicVisitorDocument } from "./nordic-visitor-document.mjs";
+import { reviewedArticleFingerprint } from "./nordic-review-article-source.mjs";
+import { matchesNordicReviewPin } from "./nordic-review-destination.mjs";
 import {
   checkEdition, elementLines,
   normalized, parseDayValuePairs, regularHours, splitIntervals,
 } from "./iceland-pool-hours-shared.mjs";
 
 export const isafjardarbaerUrl = "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar";
+
+// Council item 2 adopted the 27 October memo verbatim on 29 October.
+// The memo explicitly adds Friday 14:00–18:00; Þingeyri retains its
+// already-existing 08:00–10:00 morning session. New Year's Day itself
+// remains closed according to the separate official Christmas programme.
+export const isafjordurCouncilUrl = "https://www.isafjardarbaer.is/is/stjornsysla/stjornsyslan/fundargerdir/baejarrad/2323";
+export const isafjordurFridayMemoUrl = "https://fundargatt.isafjordur.is/meetingsearch/displaydocument.aspx?itemid=AFlbPqQA8Uqqc0K5q2tZvA&meetingid=aEBMucH0kyVuoFjPb2nLQ1&filename=Minnisbla%C3%B0%20-%20uppf%C3%A6rt%20kostna%C3%B0armat%20vegna%20lengingu%20%C3%A1%20opnunart%C3%ADma%20sundlauga&cc=Document";
+const reviewedAt = "2026-12-31T15:32:00Z";
+const approval = "Bæjarráð samþykkir tillögu samkvæmt minnisblaði um aukinn opnunartíma sundlauga á Suðureyri, Flateyri og Þingeyri, sem nemur 4 klukkustundum á föstudögum á vetraropnunartíma, sem tekur gildi 1. janúar 2027.";
+function verifiedFridayEvidence(extra) {
+  const council = reviewedArticleFingerprint(extra?.council, isafjordurCouncilUrl);
+  const $ = load(extra.council);
+  const links = $("a[href]").toArray().filter(node => {
+    try { return new URL($(node).attr("href"),isafjordurCouncilUrl).href === isafjordurFridayMemoUrl; }
+    catch { return false; }
+  });
+  if (council.digest !== "53d87959c37c6d0f3997fefe392246984ace222e31d6c4a3868a771c1f00cca9" ||
+      !council.text.includes(approval) || links.length !== 1 || !extra.memo ||
+      createHash("sha256").update(extra.memo).digest("hex") !== "07eaa47f10e8f7632a68b08d25119b1b783b1ed3d20997cfd5e7d429c207ba6b") {
+    throw Error("Changed approved Ísafjörður winter Friday evidence");
+  }
+}
+export async function fetchIsafjordurFridayEvidence({fetchImpl=globalThis.fetch,source}) {
+  if (Date.parse(source.checkedAt) < Date.parse(reviewedAt)) return;
+  const [council,memo] = await Promise.all([
+    fetchNordicSource(isafjordurCouncilUrl,{fetchImpl}),
+    readNordicVisitorDocument(isafjordurFridayMemoUrl,fetchImpl,{label:"Ísafjörður Friday memo"}),
+  ]);
+  return {council,memo};
+}
+
 
 export const isafjardarbaerPools = {
   "sundlaugin-a-flateyri": { heading: "Sundlaugin á Flateyri", winterFrom: "23. ágúst" },
@@ -207,7 +244,7 @@ function parseChristmas(block) {
   return exceptions;
 }
 
-export function parseIsafjardarbaerPool(html, source, slug) {
+export function parseIsafjardarbaerPool(html, source, slug, extra) {
   checkEdition(source);
   if (!isIsafjardarbaerPool(slug)) throw new Error("Unknown Ísafjörður pool: " + slug);
   const { heading, winterFrom } = isafjardarbaerPools[slug];
@@ -245,6 +282,16 @@ export function parseIsafjardarbaerPool(html, source, slug) {
   parseSummer(summerBlock);
   const winterStart = winterFrom === "1. september" ? "2026-09-01" : "2026-08-23";
   const fridayChanges = slug !== "sundholl-isafjardar";
+  const ordinaryFriday = slug === "sundlaugin-a-thingeyri" ? [{start:480,end:600}] : [];
+  const fridayEdition = [...ordinaryFriday,{start:840,end:1080}];
+  const proven = fridayChanges && Date.parse(source.checkedAt) >= Date.parse(reviewedAt) && extra;
+  if (proven) {
+    verifiedFridayEvidence(extra);
+    // Accept only the reviewed old Friday or the precise new Friday in the hub.
+    // Normalize the historical period even if the operator has updated the hub.
+    if (!same(week[4],ordinaryFriday) && !same(week[4],fridayEdition)) throw Error("Conflicting Ísafjörður Friday timetable");
+    week[4] = ordinaryFriday;
+  }
   const hours = [
     regularHours("Vetraropnun", "swim", week, winterStart, fridayChanges ? "2026-12-31" : "2027-05-31", source),
   ];
@@ -252,21 +299,40 @@ export function parseIsafjardarbaerPool(html, source, slug) {
     hours[0].notes.push("Sánan er við kvennaklefann á þriðjudögum, fimmtudögum, sunnudögum og föstudögum í sléttum vikum. Hún er við karlaklefann á mánudögum, miðvikudögum, laugardögum og föstudögum í oddavikum.");
   }
   if (fridayChanges) {
-    // The council confirms four more hours starting 1 January, without
-    // exact times. Retain the other weekdays and leave Friday unknown.
+    // No fresh approval+memo means no confirmation of the exact Friday.
     const updatedWeek = [...week];
-    updatedWeek[4] = null;
-    hours.push(regularHours("Vetraropnun", "swim", updatedWeek, "2027-01-01", "2027-05-31", source));
+    updatedWeek[4] = proven ? fridayEdition : null;
+    const updated = regularHours("Vetraropnun", "swim", updatedWeek, "2027-01-01", "2027-05-31", source);
+    if (proven) updated.notes.push("Föstudagsopnun 14–18 staðfest í samþykktu minnisblaði bæjarráðs 29. október 2026.");
+    hours.push(updated);
   }
   return {
     hours,
     exceptions: parseChristmas(christmasBlock),
+    ...(proven ? {specialHours:{url:isafjordurFridayMemoUrl,checkedAt:source.checkedAt}} : {}),
   };
 }
 
+const fridayDestinations={
+  "sundlaugin-a-flateyri":["is-sundlaugin-flateyri",isafjardarbaerUrl+"/flateyrarlaug",["Sundlaugin Flateyri","","4200","Sundlaugin Flateyri","Tjarnargötu 1, 425 Flateyri","indoor",false]],
+  "sundlaugin-a-sudureyri":["is-sundlaugin-sudureyri",isafjardarbaerUrl,["Sundlaugin Suðureyri","","4200","Sundlaugin Suðureyri","Suðureyrartúni, 430 Suðureyri","outdoor",false]],
+  "sundlaugin-a-thingeyri":["is-sundlaugin-thingeyri",isafjardarbaerUrl+"/thingeyrarlaug",["Sundlaugin Þingeyri","","4200","Sundlaugin Þingeyri","Þingeyrarodda, 470 Þingeyri","mixed",false]],
+};
 // Descriptors for refreshNordicVenues() (see nordic-source-resilience.mjs).
 export function isafjardarbaerVenuesForRefresh() {
   return Object.entries(isafjardarbaerPools).map(([slug]) => ({
-    slug, url: isafjardarbaerUrl, parse: (html, source, id) => parseIsafjardarbaerPool(html, source, id),
+    slug, url: isafjardarbaerUrl,
+    ...(slug !== "sundholl-isafjardar" ? {
+      extraUrl:isafjordurFridayMemoUrl,extra:fetchIsafjordurFridayEvidence,
+      destination:(facility,section)=>{
+        const [id,website,pin]=fridayDestinations[slug];
+        return facility.id===id && section.id===id && facility.sections.length===1 && section.website===website &&
+          !section.nonPublicAccess && matchesNordicReviewPin(facility,section,pin);
+      },
+      owns:(section,source,parsed)=>!parsed.specialHours || !section.sources?.specialHours ||
+        section.sources.specialHours.url===isafjordurFridayMemoUrl &&
+        Date.parse(section.sources.specialHours.checkedAt)<=Date.parse(source.checkedAt),
+    } : {}),
+    parse: (html, source, id, extra) => parseIsafjardarbaerPool(html, source, id, extra),
   }));
 }

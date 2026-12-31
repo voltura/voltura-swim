@@ -1,3 +1,5 @@
+import {danishAmazingSpaceRoute} from "./danish-amazing-space-bookable.mjs";
+import {danishNimatRoute} from "./danish-nimat-bookable.mjs";
 import {extraDaySpaRoute} from "./danish-day-spa-extra.mjs";
 import {createHash} from "node:crypto";
 import {isDeepStrictEqual as same} from "node:util";
@@ -85,6 +87,8 @@ export function skodsborgPanelDigest(html,spec){
  return createHash("sha256").update(plain(body.text())).digest("hex");
 }
 export function danishCurrentSpaScopeRoute(f,now){
+  const nimat=danishNimatRoute(f,now);if(nimat)return nimat;
+  const amazing=danishAmazingSpaceRoute(f,now);if(amazing)return amazing;
  const extra=extraDaySpaRoute(f,now);if(extra)return extra;
  const v=venues.find(x=>x.id===f.id);if(!v||+now<Date.parse(v.checkedAt)||local.format(now)>through)return;
  const url=v.pages[0][0],matches=(f,s)=>{

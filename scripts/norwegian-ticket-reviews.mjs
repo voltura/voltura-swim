@@ -1,5 +1,10 @@
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const norwegianTicketReviews = [
+  {sectionId:"no-kjole-haet",destination:["Kjøle Hæt","Helland badstuforening","1535","Kjøle Hæt","Hagneset, 6390 Vestnes","indoor",true],
+    url:"https://hellandbadstue.no/",checkedAt:"2026-12-31T15:37:28.420Z",digest:"7f84387cdce033a82e9c8e791d5506b63d85e90fc630502000e35e629c78aecf",
+    proofs:["Booking :ordinær pris kr 200 , medlemmer kr 150,-","10 klipp kr 1300,- for medlemmer",'Velg "privat" booking kr 900,- for å booke hele badstua , inntil 10 personer'],
+    offer:{title:"Badstuebooking",scope:"Annonserte priser – bestill i kalenderen",prices:["Ordinær enkeltplass 200 kr","Medlem 150 kr","10 klipp for medlemmer 1 300 kr","Privat hele badstuen, inntil 10 personer: 900 kr"],
+      terms:["Tider og tilgjengelighet må bekreftes ved bestilling. Se operatørens vilkår for varighet og medlemskap."]} },
   // The operator publishes prepaid cards, not the single session price.
   { sectionId:"no-heit-sunde",destination:["Heit Sunde Sauna","Heit Sauna","1531","Heit Sunde Sauna","Sundevegen 164, 6037 Eidsnes","mixed",true],
     url:"https://heitsauna.no/sunde",checkedAt:"2026-12-31T15:25:47.315Z",digest:"1cf64c8403a900216a5d96d5f529d3b905b5522ac0179a8885ff79a507359925",

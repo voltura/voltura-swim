@@ -125,3 +125,39 @@ test("Ísafjörður: throws on a weekday/date mismatch and a missing Christmas r
 test("Ísafjörður: refresh descriptors cover 4 pools on one URL", () => {
   assert.equal(isafjardarbaerVenuesForRefresh().length, 4);
 });
+
+test("Ísafjörður: approved Friday 14–18 memo verifies three exact venues, not the fourth", {
+  skip:process.env.IS_ISAFJORDUR_FRIDAY_LIVE!=="1",
+},async()=>{
+  const {fetchIsafjordurFridayEvidence,isafjordurFridayMemoUrl}=await import("../scripts/isafjardarbaer-pool-hours.mjs");
+  const {refreshNordicCatalogue}=await import("../scripts/prepare-nordic-catalogue.mjs");
+  const {readFile}=await import("node:fs/promises");
+  const current={url:source.url,checkedAt:new Date().toISOString()};
+  const extra=await fetchIsafjordurFridayEvidence({source:current});
+  const response=await fetch(source.url,{redirect:"manual",signal:AbortSignal.timeout(10000)});
+  assert.equal(response.status,200);
+  const html=await response.text();
+  const expected={
+    "sundlaugin-a-flateyri":I(840,1080),
+    "sundlaugin-a-sudureyri":I(840,1080),
+    "sundlaugin-a-thingeyri":[...I(480,600),...I(840,1080)],
+  };
+  for (const [slug,windows] of Object.entries(expected)) {
+    const parsed=parseIsafjardarbaerPool(html,current,slug,extra);
+    assert.deepEqual(parsed.hours[1].week[4],windows);
+    assert.deepEqual(parsed.exceptions.find(row=>row.from==="2027-01-01").intervals,[]);
+    assert.equal(parsed.specialHours.url,isafjordurFridayMemoUrl);
+    assert.throws(()=>parseIsafjardarbaerPool(html,current,slug,{...extra,memo:Buffer.from("changed")}),/Changed approved/);
+    assert.throws(()=>parseIsafjardarbaerPool(html,current,slug,{...extra,council:extra.council.replace("Bæjarráð samþykkir tillögu","Ósamþykkt tillaga")}),/Changed approved/);
+  }
+  assert.equal(parseIsafjardarbaerPool(html,current,"sundholl-isafjardar",extra).specialHours,undefined);
+  const seed=JSON.parse(await readFile(new URL("../public/pilots/is/catalog.v1.json",import.meta.url),"utf8"));
+  const ids=["is-sundlaugin-flateyri","is-sundlaugin-sudureyri","is-sundlaugin-thingeyri"];
+  const snapshot={...seed,facilities:seed.facilities.filter(f=>ids.includes(f.id))};
+  const result=await refreshNordicCatalogue(snapshot,{now:new Date(current.checkedAt),report:()=>{}});
+  for (const [slug,windows] of Object.entries(expected)) {
+    const section=result.facilities.find(f=>f.id==="is-"+slug.replace("-a-","-")).sections[0];
+    assert.deepEqual(section.hours[1].week[4],windows);
+    assert.deepEqual(section.sources.specialHours,{url:isafjordurFridayMemoUrl,checkedAt:current.checkedAt});
+  }
+});

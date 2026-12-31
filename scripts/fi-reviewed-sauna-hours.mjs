@@ -117,10 +117,23 @@ export const saunaReviews = [
       notes:["EKVAS 30.10.2026: retkikeskus talviteloille syyskuun lopussa ja lossi pois käytöstä 30.10. Sauna ja mökit seuraavaksi vuokrattavana toukokuussa 2027; tarkka avauspäivä vahvistamatta. Saunan uintilaituri on rikkoutunut, kunnostuksen tavoitteena kesäkausi 2027. Ei väitettä turvallisesta uinti- tai jäätieyhteydestä."]}],
   },
   {
+    id:"fi-mansikkakari-taivassalo",name:"Mansikkakari",code:"833",environment:"outdoor",
+    url:"https://www.taivassalo.fi/vapaa-aika/liikunta/ulkoliikuntapaikat",
+    proof:"1ce98e4b8fbeff2054963acd6542e318fec2d8dced04a2e2d11ccc8fc446a144",
+    prior:"df5ee5708b33818dd86423b3a71a797394294686f9f68b8ef40d42ff991cb779",
+    through:"2027-04-30",
+    sessions:[{label:"Kunnan ehdollinen avantouintivuoro ja sauna",times:"- 17-21/privateBookingsConditional - - 17-21/privateBookingsConditional - -",waterOpen:true,
+      notes:["Talviuintikausi 1.11.–30.4. Tiistain vuoro toteutuu vain, jos leirikeskusta tai saunaa ei ole varattu ma–ke; perjantain vuoro vain, jos niitä ei ole varattu pe–su. Tarkista molempien tilojen varaustilanne kunnan verkkokaupasta ennen lähtöä. Yleisövuoro ei ole taattu."]}],
+  },
+  {
     id:"fi-base-eat-heat-kuusamo",name:"BASE Eat & Heat",code:"305",environment:"indoor",
     url:"https://www.baseeatheat.fi/sauna-x-heat",
     proof:"a9f3b98b7c83f208d7a14403edad22e071307eccc148fdc2b8a47ab3b9cd5398",
     prior:"9d2b63e0ce8ec303a6d4adf543f8668db8ca0988b09d09fcae7e3546626ed641",
+    // The historical seed supplied entry-only holiday windows equal to the
+    // entire facility opening day. These are not verified admission cutoffs.
+    additionalPrior:["13734ea3900672736b550287fd526d3ad21c4a3f48c76522762df102f06d4b64"],
+    currentPrior:["08d9ee0e329ef3e1f0e34879413d710b604f947bd1c90ac5d6ed57ade36a8f47"],
     through:"2027-01-31",booking:true,allowBookingMigration:true,bookablePublic:true,
     sessions:[{label:"Yleinen saunavuoro ja ulkoaltaat (2 h)",times:Array(7).fill("12-18/reservedOver6+18-22/reservedAdults").join(" "),waterOpen:true,
       notes:["Sauna päivittäin klo 12–22, 2 h sisältää pukutila-ajan. Klo 18 alkaen vain täysi-ikäisille; lasten kanssa viimeinen varattava aloitusaika klo 16. Muina aikoina yli 6-vuotiaat alaikäiset huoltajan seurassa. Tarkista vapaa paikka ja maksa varauksen yhteydessä. Lämmin ja kylmä ulkoallas yhteiskäytössä; uima-asu pakollinen."]}],

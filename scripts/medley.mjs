@@ -1318,6 +1318,25 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
       if (hasNamedTemperatureSource(venue.id) || splash || lap) pool.temperatureSource = poolSource;
     }
   }
+  // Råsslabadet explicitly advertises one multibasin and a temperature
+  // icon on that facility's page. Require the exact named pool independently
+  // identified by its local guide; never assign facility-wide badges to
+  // individual basins at multi-pool venues.
+  const rasslaHome = venue.id === "rasslabadet" && venue.url === medley + "/rasslabadet/" &&
+    $("link[rel=canonical]").length === 1 && $("link[rel=canonical]").attr("href") === venue.url &&
+    normal($(".header-v2-facility-hero h1").text()) === "Råsslabadet i Kolmården SIMSKOLA" &&
+    $("p").toArray().some(node =>
+      !$(node).closest("[hidden],[aria-hidden=true i],[inert],template").length &&
+      /^Medley driftar Råsslabadet sedan december 2024[.] Råsslabadet har en multibassäng, ett litet fik och bastu[.] Här bedrivs simskolor på vardagar och helger[.]$/u.test(normal($(node).text())));
+  if (rasslaHome && poolSource && details.pools.length === 1 && details.pools[0].name === "16-metersbassäng" &&
+      details.pools[0].length === 16 && details.text.some(line => /^Efter att du har passerat duschrummen når du simhallen[.] Här finns en 16-metersbassäng vars djup är mellan 90 cm till 1,5 m[.]$/u.test(line))) {
+    const badges = $(".header-v2-facility-hero .feature-list li:has(> i.icon-temperature) > span[title='°C']")
+      .filter((_, node) => !$(node).closest("[hidden],[aria-hidden=true i],[inert],template").length);
+    const degrees = Number(normal(badges.text()));
+    if (badges.length === 1 && /^\d{2}$/u.test(normal(badges.text())) && degrees >= 20 && degrees <= 40) {
+      Object.assign(details.pools[0], { temperature: [degrees, degrees], temperatureSource: { url: venue.url, checkedAt } });
+    }
+  }
   applyStockholmMedleyPoolLengths(venue, factsPage, details);
   const groupedTeaching = groupedTeachingPools.get(venue.id);
   if (groupedTeaching && factsPage("link[rel=canonical]").attr("href") === poolFactsUrl(venue)
@@ -1406,6 +1425,22 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
   if (!upcoming) {
     const facilityLines = [...visitorInfoLines($), ...visitorInfoLines(hoursPage), ...details.text];
     collectFacilityFeatures(section, $, checkedAt, facilityLines);
+    const seasonalSchool = ["norskogsbadet", "simstadion"].includes(venue.id) && venue.environment === "outdoor" &&
+      venue.url === medley + "/" + venue.id + "/" && $("link[rel=canonical]").length === 1 &&
+      $("link[rel=canonical]").attr("href") === venue.url &&
+      normal($(".header-v2-facility-hero h1").text()) === (venue.id === "simstadion" ? "Simstadion UTEBAD" : "Norskogsbadet UTEBAD") &&
+      $("a[href]").toArray().some(node =>
+        $(node).attr("href") === "/" + venue.id + "/simskola-simkurser/" &&
+        normal($(node).text()) === "Alla Simskolor & Kurser");
+    if ((rasslaHome || seasonalSchool) && section.amenities.classes?.available !== false &&
+        $(".header-v2-facility-hero .feature-list li:has(> i.icon-swim-school) > span[title='Simskola & Simkurser']")
+          .toArray().some(node => normal($(node).text()) === "Simskola & Simkurser" &&
+            !$(node).closest("[hidden],[aria-hidden=true i],[inert],template").length)) {
+      section.amenities.classes = { available: true, source: { url: venue.url, checkedAt } };
+      section.visit.notes.push(rasslaHome ? "Råsslabadet har simskolor på vardagar och helger. Kontrollera kursbokningen hos Medley."
+        : "Medley anger simskola och simkurser vid utebadet. Kontrollera säsong och kursbokning.");
+      section.visit.links.push({ title: "Simskolor och simkurser", url: venue.url + "simskola-simkurser/" });
+    }
     if (venue.id === "norskogsbadet" && venue.environment === "outdoor" &&
       venue.url === medley + "/norskogsbadet/" && $("link[rel=canonical]").attr("href") === venue.url &&
       $(".header-v2-facility-hero .feature-list li:has(> i.icon-outdoor-gym) > span[title=Utomhusgym]")

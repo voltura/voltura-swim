@@ -1,4 +1,5 @@
 import { load } from "cheerio";
+import { parseSturebadetMembership } from "./sturebadet-membership-admission.mjs";
 import { hogbyDaySpaService } from "./hogby-day-spa-services.mjs";
 import { municipalAccordionRows } from "./municipal-accordion.mjs";
 import { bookVisitProductRows, shownBookVisitNode, canonical, only } from "./swedish-day-pass-hours.mjs";
@@ -312,6 +313,8 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
   } else if (active && rule.format === "hogbyDaySpa") {
     const { from } = hogbyDaySpaService(await fetchOfficial(rule.url), "badpaket");
     values = { prices: ["Från " + from + " kr"], terms: [] };
+  } else if (active && rule.format === "sturebadetMembership") {
+    values = parseSturebadetMembership(await fetchOfficial(rule.url), rule);
   } else if (active && rule.format === "stockholmSwimPasses") {
     values = parseStockholmSwimPasses(await fetchOfficial(rule.url), rule);
   } else if (active && rule.format === "andrumRetreat") {

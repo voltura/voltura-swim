@@ -3,11 +3,12 @@ import assert from "node:assert/strict";
 import { load } from "cheerio";
 import { readFileSync as read } from "node:fs";
 import { fetchHustadvikaExact, hustadvikaProof, hustadvikaSources as src } from "../scripts/norwegian-hustadvika-pool-hours.mjs";
+import { nordicReviewedArticles } from "../scripts/nordic-reviewed-articles.mjs";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 import { hoursFor, plannedSwimWindows } from "../src/availability.ts";
 const ids={e:"no-elnesvagen-svommehall",i:"no-eide-svommehall"};
 const sibling="no-oppkok-elnesvagen";
-const at=new Date("2026-12-31T03:08:00Z"),next=new Date("2026-12-31T03:18:00Z");
+const at=new Date("2026-12-31T03:08:00Z");
 const get=(d,key)=>d.facilities.find(f=>f.id===(ids[key]??key));
 const section=(d,key)=>get(d,key).sections[0];
 const windows=(s,date,kind="swim")=>hoursFor(s,s.hours.find(h=>h.kind===kind),date);
@@ -20,6 +21,14 @@ test("Hustadvika authority requires actual municipality and programme subject",(
 const fixture=name=>read(new URL("./fixtures/hustadvika-2026-12-31/"+name,import.meta.url),"utf8");
 test("Hustadvika current captured catalogue and three exact municipal editions preserve independent provenance",async()=>{
   const actual=JSON.parse(fixture("catalog.json"));
+  // The independently rechecked ticket is scheduled by the complete
+  // registry. Choose its real slot rather than hardcoding one that moves
+  // when another municipality's ticket source is added.
+  const day=Date.parse("2026-12-31T00:00:00Z");
+  const due=Array.from({length:48},(_,i)=>new Date(day+i*1800000)).find(t=>
+    nordicReviewedArticles("no",get(actual,"e"),t.toISOString()).some(p=>p.url===src.e&&p.keys.includes("admission")));
+  assert.ok(due,"independent admission route must have a scheduled slot");
+  const at=new Date(+due+8*60000),next=new Date(+due+18*60000);
   const pages=new Map(Object.entries(src).map(([key,url])=>[url,fixture(key+".html")]));
   const calls=[];
   const collect=(snapshot,now,rows=pages)=>refreshNordicCatalogue(snapshot,{now,report(){},fetchImpl:async url=>{

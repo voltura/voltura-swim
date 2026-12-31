@@ -239,6 +239,8 @@ export const saunaRenewals = [
     url: "https://kulttuurisauna.fi/",
     proof: "df4e26afe48ff602233804df6d838bdecf48287c4f22a93d9ed71e46f345f17d",
     prior: "d364db7d0e92b5f03d0be1d0575c119232cccb80143dc6b8768b5d61137269c5",
+    additionalPrior:["ab3e10ee96df75443c922ab6d67884043cc4613cc820ecd585bd9d7c0c12c340"],
+    currentPrior:["e52fb8287d4224dde0d76e7c26189ca977c89f98e88aafe4b26c6374d7b485e9"],
     through: "2027-01-31",
     booking: true,
     bookablePublic: true,

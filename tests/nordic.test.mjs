@@ -1146,7 +1146,7 @@ test("Icelandic wiring registry covers the validated venues", async () => {
   // Supplemental evidence is restricted to the exact reviewed venues. Municipal holiday families share their bulletin.
   assert.deepEqual(
     icelandPools.filter(entry => entry.extraUrl).map(entry => entry.slug).sort(),
-    ["alftaneslaug", "asgardslaug", "bardslaug", "bjarnalaug", "bolungarvik", "brattahlid", "bylta", "djupivogur", "egilsstadir", "eskifjordur", "faskrudsfjordur", "fosshotel-reykholt-spa", "grettislaug", "grundarfjordur", "gudlaug", "gvendarlaug", "hreyfing-spa", "husavik", "hvammsvik", "lindin", "natura-spa", "nautholsvik", "raufarhofn", "reykjabod", "riverside-spa-selfoss", "seydisfjordur-sundholl", "skogarbod", "stefanslaug-nordfjordur", "sundholl-selfoss", "sundlaug-stokkseyrar", "talknafjordur", "thorlakshofn", "urridaholtslaug", "vogar", "vok-baths"],
+    ["alftaneslaug", "asgardslaug", "bardslaug", "bjarnalaug", "bolungarvik", "brattahlid", "bylta", "djupivogur", "egilsstadir", "eskifjordur", "faskrudsfjordur", "fosshotel-reykholt-spa", "grettislaug", "grundarfjordur", "gudlaug", "gvendarlaug", "hreyfing-spa", "husavik", "hvammsvik", "lindin", "natura-spa", "nautholsvik", "raufarhofn", "reykjabod", "riverside-spa-selfoss", "seydisfjordur-sundholl", "skogarbod", "stefanslaug-nordfjordur", "sundholl-selfoss", "sundlaug-stokkseyrar", "sundlaugin-a-flateyri", "sundlaugin-a-sudureyri", "sundlaugin-a-thingeyri", "talknafjordur", "thorlakshofn", "urridaholtslaug", "vogar", "vok-baths"],
   );
   for (const slugs of [
     ["eskifjordur", "faskrudsfjordur", "stefanslaug-nordfjordur"],
@@ -1155,6 +1155,7 @@ test("Icelandic wiring registry covers the validated venues", async () => {
     ["brattahlid", "bylta", "talknafjordur"],
     ["bjarnalaug", "gudlaug"],
     ["djupivogur", "egilsstadir", "seydisfjordur-sundholl"],
+    ["sundlaugin-a-flateyri", "sundlaugin-a-sudureyri", "sundlaugin-a-thingeyri"],
   ]) {
     const family = slugs.map(slug => icelandPools.find(entry => entry.slug === slug));
     assert.ok(family.every(entry => typeof entry.extra === "function" && typeof entry.destination === "function"));
@@ -1701,6 +1702,7 @@ test("Finnish wiring registry covers the validated venues", async () => {
     "fi-uimahalli-vesihiisi",
     "fi-uimastadion-maauimala",
     "fi-ukkohallan-saunamaailma-hyrynsalmi",
+    "fi-urheilupuiston-uimahalli",
     "fi-valasrannan-talviuintipaikka",
     "fi-valkealatalon-uimahalli",
     "fi-varkauden-avantouintipaikka",

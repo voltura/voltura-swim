@@ -1216,6 +1216,21 @@ export const norwegianVisitorReviews = [
       accessible: "Løsning på et plan tilrettelagt for bevegelseshemmede med ramper, HC-parkering, HC-toaletter, HC-dusjer, dusjstoler, håndlister m.m.",
     },
   },
+  // The actual course provider explicitly identifies babyswimming in
+  // Kongsten's small indoor basin. Its waiting list is not a guaranteed place.
+  { sectionId:"no-kongstenbadet",website:"https://www.fredrikstad.kommune.no/tjenester/idrett-aktivitet-og-friluftsliv/svoemmehaller/kongstenbadet-svoemmehall/",
+    destination:["Kongstenbadet svømmehall","Fredrikstad kommune","3107","Kongstenbadet svømmehall","Torsnesveien 12, 1630 Fredrikstad","indoor",false],
+    url:"https://kongstensvommerne.no/klubben/babysvomming-i-kongstenbassenget",
+    checkedAt:"2026-12-31T15:33:13.758Z",digest:"1cb827a77338dacf1052feeac8a73ab05a0e7e3caa5500f82ddcd085dfdd061f",
+    amenities:{babysim:"Babysvømmingen vil foregå i det lille bassenget i Kongstenbassenget."},
+    visitLinkTitle:"Babysvømming – Kongstensvømmerne, sjekk påmelding",visitProof:"Les mer under påmelding. Påmelding via tryggivann." },
+  // The sauna operator describes a separate quiet relaxation tower and
+  // loungers, not merely the sauna itself.
+  { sectionId:"no-meretes-garden-badehus",website:"https://meretesgarden.no/meditasjon-yoga-spa/",
+    destination:["Meretes Garden · Gullåna badehus","Meretes Garden","1578","Meretes Garden · Gullåna badehus","Døvingssida 10, 6210 Valldal","indoor",true],
+    url:"https://meretesgarden.no/sauna-for-recovery/",checkedAt:"2026-12-31T15:33:15.848Z",digest:"a4db777b8f111aa44eaf79b30d2181559790dbbbd0a662ebc312cc42f6618792",
+    amenities:{relaxArea:"Mellom opphald i badstova og utanfor kan ein slappe av i eit kosleg intimt tårn"},
+    visitLinkTitle:"Badstove og kvileområde – Meretes Garden",visitProof:"Mellom opphald i badstova og utanfor kan ein slappe av i eit kosleg intimt tårn" },
   {
     sectionId: "no-kongstenbadet",
     destination: ["Kongstenbadet svømmehall","Fredrikstad kommune","3107","Kongstenbadet svømmehall","Torsnesveien 12, 1630 Fredrikstad","indoor",false],
@@ -1865,6 +1880,30 @@ export const norwegianVisitorReviews = [
       accessible: "tilrettelagt for funksjonshemma med velutstyrt handikapgarderobe",
     },
   },
+  // Lofoten Arena's linked public pool regulations explicitly mention
+  // sauna use and independent visitor safety rules. Pin the exact PDF
+  // target instead of following the operator's redirect at each check.
+  { sectionId:"no-leknes-svommehall",website:"https://www.vestvagoy.kommune.no/samfunn-og-fritid/fritid-frivillighet/svommehall-lofoten-arena/",
+    destination:["Lofoten Arena svømmehall","Vestvågøy kommune","1860","Lofoten Arena svømmehall","Idrettsgata 56, 8370 Leknes","indoor",false],
+    url:"https://static1.squarespace.com/static/6875ec0bc6e0d77980dd48c8/t/69f1f7c5b7ceb121dd97803e/1777465286001/Ordensregler+for+bassenget+%281%29.pdf",
+    checkedAt:"2026-12-31T15:37:50.437Z",digest:"6ed49392a7ab04cc77762481d8f3bd10726f086c625ed0eb9f5bed4113190709",pdfPage:1,
+    amenities:{sauna:"Før du går i svømmehallen eller badstue skal det foretas grundig kropps- og hårvask uten badetøy."},
+    visitLinkTitle:"Lofoten Arena – ordensregler",visitProof:"Barn under 10 år skal være i følge med voksne. Gjelder også barn som ikke kan svømme.",
+    note:"Barn under 10 år og personer som ikke kan svømme skal ha følge med en voksen. Badende må følge badevaktenes anvisninger, og babyer må bruke tette badebukser eller badebleier." },
+  // The municipality's published tariff explicitly identifies the sauna
+  // as an amenity. Do not copy its annual price or infer holiday access.
+  { sectionId:"no-sunndal-svommehall",website:"https://www.sunndal.kommune.no/toppmeny/apningstider/sunndal-svommehall/",
+    destination:["Sunndal svømmehall","Sunndal kommune","1563","Sunndal svømmehall",null,"indoor",false],
+    url:"https://www.sunndal.kommune.no/tjenester/kultur-idrett-og-fritid/svommehall-idrett-og-fritid/sunndal-svommehall/billettpriser/",
+    checkedAt:"2026-12-31T15:36:24.808Z",digest:"59b6921518842a09c09a980f206f26ed8729395111d19f290ead38b425e3863f",
+    amenities:{sauna:"Dusj/badstue"} },
+  // Flytsonen is the lap basin in this combined Nordlandsbadet
+  // catalogue section. Its own sauna is listed separately from Velvære.
+  { sectionId:"no-nordlandsbadet",website:"https://bodospektrum.no/nordlandsbadet/",
+    destination:["Nordlandsbadet","Nordlandsbadet","1804","Nordlandsbadet","Plassmyrveien 11, 8008 Bodø","mixed",false],
+    url:"https://bodospektrum.no/flytsonen/om-flytsonen/",checkedAt:"2026-12-31T15:38:44.092Z",digest:"6c625e2697372589f7ba632b9289e8c29584314cb9568093864055e45df40dc8",
+    amenities:{sauna:"Temperatur: 26,5 gr Badstue Dame- og herregarderober"},
+    visitLinkTitle:"Flytsonen – badstue og adgang",visitProof:"Temperatur: 26,5 gr Badstue Dame- og herregarderober" },
   {
     sectionId: "no-stryn-symjehall",
     destination: ["Stryn symjehall","Stryn symjehall","4651","Stryn symjehall","Tinggata 18","indoor",false],

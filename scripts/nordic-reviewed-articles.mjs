@@ -1,3 +1,4 @@
+import { readWorldClassGym } from "./iceland-worldclass-gym.mjs";
 import { matchesHustadvikaArticleSection } from "./norwegian-hustadvika-pool-hours.mjs";
 import {vorbasseTariffUrl,readVorbasseTariff} from "./danish-vorbasse-tariff-source.mjs";
 import {saebyTariffUrl,readSaebyTariff} from "./danish-saeby-tariff-source.mjs";
@@ -34,6 +35,7 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
       bySection.get(id).push(page);
     }
     const page = pages.get(token);
+    if(rule.worldClassGym===true)page.readDocument=readWorldClassGym;
     if(rule.compositeFrederiksberg)page.readDocument=readFrederiksbergLayout;
     if(rule.url===saebyTariffUrl&&rule.saebyPosters===true)page.readDocument=readSaebyTariff;
     if(rule.url===vorbasseTariffUrl&&rule.vorbassePoster===true)page.readDocument=readVorbasseTariff;

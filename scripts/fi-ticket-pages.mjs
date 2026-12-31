@@ -5,6 +5,7 @@ import { retirePriceNote } from "./nordic-ticket-notes.mjs";
 import { reviewSlot } from "./nordic-review-slots.mjs";
 import { stableFinnishTariffSlots } from "./fi-stable-tariff-slots.mjs";
 import { finnishTicketReviews } from "./fi-reviewed-tickets.mjs";
+import { impivaaraClosureTicket } from "./fi-impivaara-admission-note.mjs";
 import { finnishTicketTables } from "./fi-ticket-tables.mjs";
 
 import { finnishSaunaVisitorTickets } from "./fi-sauna-visitor-tickets.mjs";
@@ -13,6 +14,7 @@ import { finnishGeoparkTickets } from "./fi-geopark-ticket.mjs";
 import { localTicketOffers } from "./fi-dec31-local-ticket-offers.mjs";
 
 import { finnishWinterTickets } from "./fi-winter-tickets.mjs";
+import { solbackaCourseTicket } from "./fi-solbacka-course-ticket.mjs";
 
 import { finnishBookingTickets } from "./fi-booking-tickets.mjs";
 
@@ -29,9 +31,11 @@ const liveChecks = new Set([
   ...puikkariTickets,
   ...uunisaunaTickets,
   ...finnishBookingTickets,
+  solbackaCourseTicket,
   ...finnishWinterTickets,
   ...localTicketOffers,
   ...finnishGeoparkTickets,
+  impivaaraClosureTicket,
   ...finnishSaunaVisitorTickets,
   ...finnishMissingTickets,
   ...tampereChildPass,
@@ -80,6 +84,7 @@ export function applyFinnishTicketPage(page, section, html, checkedAt) {
       throw Error("Finnish entry price or ticket conditions changed");
     }
   }
+  if (item.correctAdmission) return item.correctAdmission(section, checkedAt);
   return updateOffers(item, section, checkedAt);
 }
 

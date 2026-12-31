@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import { nordicReviewedArticles } from "../scripts/nordic-reviewed-articles.mjs";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 import { applyReviewedPhotos } from "../scripts/reviewed-photos.mjs";
 import { availability, hoursFor, plannedSwimWindows } from "../src/availability.ts";
@@ -160,9 +161,17 @@ test("Randaberg and Tysvær current December 31 sources extend January without a
   const current=JSON.parse(await readFile(new URL("./fixtures/randaberg-tysvaer-2026-12-31/facilities.json",import.meta.url),"utf8"));
   const native={...fixture};
   for(const key of ["r","t"])native[src[key]]=await readFile(new URL("./fixtures/randaberg-tysvaer-2026-12-31/"+key+".html",import.meta.url),"utf8");
-  const input={...seed(),facilities:current},today=new Date("2026-12-31T03:30:00Z");
+  const input={...seed(),facilities:current};
+  const day=Date.parse("2026-12-31T00:00:00Z");
+  const today=Array.from({length:48},(_,i)=>new Date(day+i*1800000)).find(t=>
+    nordicReviewedArticles("no",facility(input,ids[0]),t.toISOString()).some(p=>p.url===src.r&&p.keys.includes("admission")));
+  assert.ok(today,"independent tariff check must have a scheduled slot");
+  // The hours replay intentionally has no separate filter download.
+  // A failure in that due route must not abort the current timetable.
   const {result,logs}=await replay(input,today,{},native);
-  assert.deepEqual(logs,[]);
+  assert.equal(logs.length,1);
+  assert.ok(logs[0].startsWith("Randaberghallen · filters · " + src.r +
+    " · Missing required official source page: " + src.r + " · "),logs[0]);
   const r=section(result,ids[0]),t=section(result,ids[1]),rRegular=r.hours.find(h=>h.validFrom==="2027-01-04"&&h.kind==="swim"),
     tRegular=t.hours.find(h=>h.validFrom==="2027-01-04"&&h.kind==="swim");
   assert.equal(r.sources.hours.checkedAt,today.toISOString());assert.equal(t.sources.hours.checkedAt,today.toISOString());
@@ -181,7 +190,7 @@ test("Randaberg and Tysvær current December 31 sources extend January without a
     assert.deepEqual(s.pools,section(input,s.id).pools);assert.deepEqual(s.photos,section(input,s.id).photos);
     assert.deepEqual(s.booking,section(input,s.id).booking);
   }
-  const again=new Date("2026-12-31T03:40:00Z");
+  const again=new Date(+today+10*60000);
   const rechecked=await replay(result,again,{},native);
   assert.equal(section(rechecked.result,ids[0]).sources.hours.checkedAt,again.toISOString());
   assert.equal(section(rechecked.result,ids[1]).sources.hours.checkedAt,again.toISOString());

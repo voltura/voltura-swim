@@ -36,12 +36,17 @@ test("collector plans use actual Finnish filter routing without downloads or see
   const before = structuredClone(c);
   const { registry } = await collectionHealth(c, now);
   const planned = registry.filter(row => row.sources.some(r => r.adapter === "finnishPoolFilters"));
-  // The December seed predates the exact winter/booking source identities
-  // for these four venues. Current public records have separate live route
-  // and ownership regressions; don't use the legacy identity for a filter.
-  assert.equal(planned.length, 389);
+  // BASE now has an exact legacy booking migration, so planning can
+  // include its independently scoped filter source. The other three
+  // historical identities must remain unwired.
+  assert.equal(planned.length, 390);
+  const base = planned.find(row => row.section === "fi-base-eat-heat-kuusamo");
+  assert.deepEqual(base.sources.filter(r => r.adapter === "finnishPoolFilters"), [{
+    field:"filters", adapter:"finnishPoolFilters", url:"https://www.baseeatheat.fi/sauna-x-heat",
+    keys:["sauna","cafe","relaxArea","babysim"],
+  }]);
   for (const id of ["fi-kesan-sauna-oulu", "fi-lauteet-hameenlinna",
-    "fi-base-eat-heat-kuusamo", "fi-solvallan-rantasaunat"]) {
+    "fi-solvallan-rantasaunat"]) {
     assert.ok(!planned.some(row => row.section === id), id);
   }
   assert.deepEqual(c, before);

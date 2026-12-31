@@ -9108,6 +9108,39 @@
       "validTo": "2026-12-31"
     }
   ],
+  "strand-oland-the-treat-club": [
+    {
+      "url": "https://strandoland.se/spa-wellness/the-treat-club/",
+      "title": "Dagspa – välj bokningsbart pass"
+    },
+    {
+      "url": "https://strandoland.se/the-treat-membership/",
+      "title": "The Treat Membership – månadsmedlemskap (inte dagentré)",
+      "selector": "main:has(h1:contains('THE TREAT MEMBERSHIP')):has(p:contains('Medlemskapet ger tillgång till The Treat Club & Garden och Move Studio söndag–torsdag')):has(p:contains('undantag för abonnerade dagar')):has(p:contains('Välj medlemskap för en månad i taget'))",
+      "rows": "p",
+      "prices": true,
+      "requiredPriceRows": 2,
+      "exactPriceRows": {
+        "1 500 KR/MÅNAD": "Månadsmedlemskap – 1 500 kr/månad",
+        "Säkra din medlemsplats för ett helt år och betala endast 1 350 kr/månad.": "12 månaders medlemskap – 1 350 kr/månad"
+      },
+      "priceRows": "^(?:Månadsmedlemskap|12 månaders medlemskap) –",
+      "terms": "^(?:Välj medlemskap för en månad i taget|Medlemskapet ger tillgång till The Treat Club & Garden och Move Studio|Medlemskap tecknas endast via mejl eller telefon)",
+      "requireTerms": true
+    },
+    {
+      "url": "https://strandoland.se/whats-on/soundhealing/",
+      "title": "Sound Healing 20 januari 2027 inklusive Club & Garden (inte ordinarie dagentré)",
+      "selector": "body:has(h1:contains('Sound Healing med Fincha Carter')):has(p:contains('Den 20 januari 2027 bjuder vi in till en alldeles särskild kväll på The Treat Club & Garden på Strand Öland i Borgholm')):has(p:contains('Sound Healing kl. 18.00–19.30')):has(p:contains('Entré till The Treat Club & Garden fram till kl. 23.00')):has(a[href='https://boka.strandoland.se/extras/8d910307-f4ab-426a-9f6b-9a0a162ede26'])",
+      "rows": "p",
+      "prices": true,
+      "requiredPriceRows": 1,
+      "priceRows": "^20 JANUARI 2027 · \\d+ KR/PERSON$",
+      "terms": "^(?:Tillträde från kl[.] 17[.]30|Sound Healing kl[.] 18[.]00–19[.]30|Entré till The Treat Club & Garden fram till kl[.] 23[.]00|Begränsat antal platser[.])",
+      "requireTerms": true,
+      "validTo": "2027-01-20"
+    }
+  ],
   "strandbadet-karlskoga": [
     {
       "url": "https://karlskoga.se/uppleva--gora/strandbadet/strandbadets-priser.html",
@@ -9284,6 +9317,12 @@
     {
       "url": "https://sturebadet.se/produkter/sturebadsdag",
       "title": "Priser och bokning för Sturebadsdag"
+    },
+    {
+      "url": "https://sturebadet.se/traning/medlemskap",
+      "title": "Medlemskap inkl. spa – ej ordinarie dagentré",
+      "format": "sturebadetMembership",
+      "requiredPriceRows": 2
     }
   ],
   "styrso-simhall": [

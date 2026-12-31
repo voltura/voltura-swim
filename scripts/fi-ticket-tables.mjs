@@ -1,3 +1,4 @@
+import {oldImpivaaraOffer,correctedImpivaaraOffer} from "./fi-impivaara-admission-note.mjs";
 // Each tariff requires a matching venue, offer and full official article.
 // Dates use Helsinki civil time. Future tariffs need a new download once effective.
 import {mallassaunaTicketProof} from "./fi-ticket-articles.mjs";
@@ -941,7 +942,8 @@ export const finnishTicketTables = [
     checkedAt: "2026-12-30T09:26:52.431Z",
     digest: "71ad73c4634cdeee6d8fbda79c59208c523a6b28e4765bb8f599ee5a7a495935",
     evidence: ["Impivaaran uimahalli ja kuntosali", "8,60 € 1.1.2027 alk.", "4,30 € 1.1.2027 alk.", "Perhelippu 17 €"],
-    offers: [{ title: "Sisäänpääsymaksut (sis. uinti ja kuntosali)", prices: ["Kertamaksu: aikuiset 8,40 €", "Kertamaksu: alennusryhmät 4,20 €", "Perhelippu 17 € (1 aikuinen ja 1–4 lasta tai 2 aikuista ja 1–3 lasta)", "10 kerran sarjalataus: aikuiset 65 €, alennusryhmät 32,50 €", "4 kk kausilataus: aikuiset 84 €, alennusryhmät 42 €", "Yli 65-vuotiaiden turkulaisten senioriranneke 4 kk 42 €", "Kimmoke-ranneke 6 kk 45 €"], terms: ["Allasosasto on suljettu yleisöltä remontin vuoksi vuodenvaihteeseen 2026–2027 asti; kuntosalit ja kassa ovat avoinna.", "Sisäänpääsymaksulla pääsee sekä uimaan että kuntosalille.", "Hinnasto kaupungin suomi.fi-palvelutiedoista (päivitetty 10.12.2026); tarkista mahdollinen vuodenvaihteen hinnankorotus tammikuussa."] }],
+    offers: [correctedImpivaaraOffer],
+    seedOffers: [oldImpivaaraOffer],
     updated: [{ title: "Kertamaksut 1.1.2027 alkaen", prices: ["Aikuiset 8,60 €", "Alennusryhmät 4,30 €", "Perhelippu 17 € (1 aikuinen ja 1–4 lasta tai 2 aikuista ja 1–3 lasta)"], terms: ["Turun kaupunki arvioi allasosaston avautuvan yleisölle helmikuussa 2027. Tarkista avautumispäivä ennen käyntiä."] }],
     from: "2027-02-01",
   },
