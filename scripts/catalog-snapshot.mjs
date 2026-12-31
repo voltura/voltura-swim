@@ -8,39 +8,6 @@ export function isCatalogSnapshot(data) {
   return isCatalogue(data, 19);
 }
 
-// Failure-only diagnostics: report exact safe identifiers, never source text,
-// credentials, URLs or catalogue values. The candidate must still fail closed.
-export function invalidCatalogSnapshotSummary(data) {
-  const validId = value => typeof value === "string" && /^[a-z0-9][a-z0-9-]{0,99}$/u.test(value);
-  const safeId = value => validId(value) ? value : "<invalid-id>";
-  const duplicates = values => {
-    const seen = new Set(), repeated = new Set();
-    for (const value of values) {
-      if (!validId(value)) continue;
-      if (seen.has(value)) repeated.add(value);
-      seen.add(value);
-    }
-    return [...repeated].sort();
-  };
-  const facilities = Array.isArray(data?.facilities) ? data.facilities : [];
-  const sections = facilities.flatMap(f => Array.isArray(f?.sections) ? f.sections : []);
-  const base = { version: 1, generatedAt: "2000-01-01T00:00:00Z", directories: [] };
-  const invalid = [], duplicateFacilities = duplicates(facilities.map(f=>f?.id)),
-    duplicateSections = duplicates(sections.map(s=>s?.id));
-  for (const facility of facilities) {
-    if (isCatalogue({ ...base, facilities: [facility] })) continue;
-    const badSections = Array.isArray(facility?.sections) ? facility.sections.filter(section =>
-      !isCatalogue({ ...base, facilities: [{ ...facility, sections: [section] }] }))
-      .map(section=>safeId(section?.id)) : [];
-    invalid.push(safeId(facility?.id) + (badSections.length ? "/" + badSections.slice(0, 10).join(",") : ""));
-  }
-  const format = (key, values) => values.length ? key + "=" + values.slice(0, 20).join(";") +
-    (values.length > 20 ? ";+" + (values.length - 20) : "") : "";
-  return [format("invalid", invalid), format("duplicate-facilities", duplicateFacilities),
-    format("duplicate-sections", duplicateSections), facilities.length < 19 ? "too-few-facilities=" + facilities.length : ""]
-    .filter(Boolean).join(" | ") || "invalid catalogue metadata or cross-record constraint";
-}
-
 export function openingHoursChecked(facilities, stamp) {
   return facilities.filter(facility => facility.sections.some(section => section.sources.hours.checkedAt === stamp)).length;
 }
