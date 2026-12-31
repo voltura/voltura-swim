@@ -169,3 +169,24 @@ test("opt-in exact public immutable plus shared venue source and independent act
     for(const id of ids) assert.deepEqual(facility(uncertain.result,id),facility(first,id));
   }
 });
+
+test("Both current school pages retain the same 2026/27 PDF while adding the next school year",async()=>{
+  for(const [key,id] of [["h",ids[0]],["v",ids[1]]]){
+    const f=facility(seed(),id),s=f.sections[0];
+    const current=await readFile(new URL("./fixtures/ovre-eiker-"+key+"s-2026-12-31.html",import.meta.url),"utf8");
+    const old="2026-12-18T08:45:11.777Z",now="2026-12-31T02:05:00Z";
+    assert.equal(applyOvreEikerHours(key,fixture[src.venue],school[key],s,old),true);
+    assert.equal(water(s,"2027-01-15"),undefined);
+    assert.throws(()=>applyOvreEikerHours(key,fixture[src.venue],{...school[key],index:current.replace("4. januar","5. januar")},s,now));
+    assert.equal(applyOvreEikerHours(key,fixture[src.venue],{...school[key],index:current},s,now),true);
+    assert.equal(s.sources.hours.checkedAt,now);
+    assert.equal(s.hours[0].validTo,"2027-01-31");
+    assert.deepEqual(water(s,"2027-01-01"),[]);
+    assert.deepEqual(water(s,"2027-01-15"),key==="h"?[[360,480,false],[870,1230,false]]:[[1050,1260,false]]);
+    assert.equal(gate(s,"2027-01-15"),null);
+    assert.equal(water(s,"2027-02-01"),undefined);
+    const later="2027-01-15T10:00:00Z";
+    assert.equal(applyOvreEikerHours(key,fixture[src.venue],{...school[key],index:current},s,later),true);
+    assert.equal(s.sources.hours.checkedAt,later);
+  }
+});

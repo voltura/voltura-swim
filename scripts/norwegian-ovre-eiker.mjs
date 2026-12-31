@@ -20,7 +20,9 @@ const records={
 };
 const sentinel={url:src.venue,checkedAt:""};
 const minDay="2026-12-11";
-export const ovreEikerThrough="2027-01-10";
+const legacyThrough="2027-01-10",currentFrom="2026-12-31";
+export const ovreEikerThrough="2027-01-31";
+const osloDay=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"});
 const poolExpected=(id,facts,before)=>id==="h"?[
   {...before,temperature:[27,27],temperatureSource:facts},
   {name:"Opplæringsbasseng",kind:"teaching",temperature:[32,32],temperatureSource:facts},
@@ -122,8 +124,15 @@ const proof={
   hpdf:"4989060f5690f7a2c9e54507333261b1fff180b255a66ffe49ce5f38d53869d0",
   vpdf:"eb31ae71d461cdb8739ca81bb2b874a9002decdd103b9e0dc58590c2c7c2a661",
 };
+// Both schools added their 2027/28 calendar and renamed a school contact
+// link. The still-active 2026/27 calendar and exact linked PDF are identical.
+const schoolAlternates={
+  h:"4dc023f7c50b7b140864b6f1548c091a1aba4c2540673c722cec30faac07e631",
+  v:"6feee91f87348a65d6f5a4eec3fa59e8b8866c4a2789c307c135e9f5aa13df56",
+};
 function check(html,id,kind) {
-  if(typeof html!=="string"||hash(ovreEikerEvidence(html,id,kind))!==proof[id+kind]) {
+  const digest=typeof html==="string"?hash(ovreEikerEvidence(html,id,kind)):undefined;
+  if(!digest||digest!==proof[id+kind]&&!(kind==="school"&&digest===schoolAlternates[id])) {
     throw Error("Reviewed Øvre Eiker visible edition changed: "+id+" "+kind);
   }
 }
@@ -148,7 +157,7 @@ const ordinary={
 const periods=[["2026-12-19","2026-12-20",true],["2026-12-21","2027-01-03",false]];
 const newer=(time,source)=>Number.isFinite(Date.parse(time))&&!(Date.parse(source?.checkedAt??"")>=Date.parse(time));
 function programme(id,source) {
-  const week=ordinary[id],base={validFrom:minDay,validTo:ovreEikerThrough,notes:[],source};
+  const week=ordinary[id],base={validFrom:minDay,validTo:osloDay.format(new Date(source.checkedAt))>=currentFrom?ovreEikerThrough:legacyThrough,notes:[],source};
   return {hours:[
     {kind:"swim",label:labels[0],facilityOnly:true,week,...base},
     {kind:"entry",label:labels[1],week:week.map(row=>row.length===0?[]:null),...base},
@@ -157,7 +166,7 @@ function programme(id,source) {
   })))};
 }
 export function applyOvreEikerHours(id,html,school,section,checkedAt) {
-  const day=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(new Date(checkedAt));
+  const day=osloDay.format(new Date(checkedAt));
   if(day<minDay||day>ovreEikerThrough) return false;
   check(html,id,"venue");
   check(school.index,id,"school");
@@ -172,7 +181,7 @@ export function applyOvreEikerHours(id,html,school,section,checkedAt) {
     if(!isDeepStrictEqual(section.hours,before.hours)||!isDeepStrictEqual(owned,before.exceptions)||
       !isDeepStrictEqual(section.sources.hoursSupplement,{url:src[id+"p"],checkedAt:previous.checkedAt})) return false;
   } else if(section.sources.hoursSupplement!==undefined||!isDeepStrictEqual(previous,sentinel)) return false;
-  if(independent.some(rule=>rule.from<=ovreEikerThrough&&rule.to>=minDay&&(!rule.kind||["swim","entry"].includes(rule.kind)))) return false;
+  if(independent.some(rule=>rule.from<=(day>=currentFrom?ovreEikerThrough:legacyThrough)&&rule.to>=minDay&&(!rule.kind||["swim","entry"].includes(rule.kind)))) return false;
   const source={url:src.venue,checkedAt};
   const after=programme(id,source);
   section.hours=after.hours;
