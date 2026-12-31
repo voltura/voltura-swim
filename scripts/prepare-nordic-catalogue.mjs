@@ -73,7 +73,7 @@ import { parseSavoyClosure, savoyPoolUrl, savoyStatusUrl } from "./aland-savoy-s
 import { newerSource, isDanish42, preserveVerifiedClosures, retainsNamedVerifiedClosures, addReviewedVenues, matchesReviewedIcelandDestination, applyReviewedSections } from "./nordic-reviewed-sections.mjs";
 import { fetchFinnishPage } from "./fi-browser-source.mjs";
 import { refreshNordicFilters } from "./nordic-filters.mjs";
-import { finnishAdmissionRecoveryGroups, FI_ADMISSION_RECOVERY_MS, boundedApparaRecoveryFetch, boundedMunicipalRecoveryFetch, boundedDocumentActivationFetch, boundedPageActivationFetch } from "./fi-admission-recovery.mjs";
+import { finnishAdmissionRecoveryGroups, FI_ADMISSION_RECOVERY_MS, boundedApparaRecoveryFetch, boundedMunicipalRecoveryFetch, boundedDocumentActivationFetch, boundedPageActivationFetch, boundedLinkedPublicationFetch } from "./fi-admission-recovery.mjs";
 import { fetchedAdmissionChanges } from "./nordic-fetched-admission.mjs";
 import { secondaryOutdoorRoute, applySecondaryOutdoorClosure } from "./fi-secondary-outdoor-closures.mjs";
 import { paanuAdditionalRoute, applyPaanuProgramme } from "./fi-paanu-section.mjs";
@@ -180,12 +180,13 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     const mayRecover = () => performance.now() < until && canStartSource();
     recover: for (const group of finnishAdmissionRecoveryGroups(candidate,checkedAt)) {
       if (performance.now() >= until) break;
-      if ((group.custom || group.directMunicipal || group.bundle) && download !== sourceHtml) continue;
-      const groupUntil = group.custom || group.bundle ? Math.min(until,performance.now()+24_000) : until;
+      if ((group.custom || group.directMunicipal || group.bundle || group.linkedInitial) && download !== sourceHtml) continue;
+      const groupUntil = group.linkedInitial ? Math.min(until,performance.now()+10_000) : group.custom || group.bundle ? Math.min(until,performance.now()+24_000) : until;
       const mayStartGroup = () => performance.now() < groupUntil && mayRecover();
       const recoveryFetch = group.custom ? boundedApparaRecoveryFetch(fetchImpl,groupUntil,mayStartGroup) :
         group.directMunicipal ? boundedMunicipalRecoveryFetch(fetchImpl,group.url,groupUntil,mayStartGroup) :
         group.bundle ? boundedDocumentActivationFetch(fetchImpl,group.url,group.listing,groupUntil,mayStartGroup) :
+        group.linkedInitial ? boundedLinkedPublicationFetch(fetchImpl,group.sectionId,group.url,groupUntil,mayStartGroup) :
         (group.effective || group.initial) ? boundedPageActivationFetch(fetchImpl,group.url,groupUntil,mayStartGroup) : fetchImpl;
       for (const [index, entries] of Map.groupBy(group.entries, entry => entry.index)) {
         const facility = structuredClone(candidate.facilities[index]);

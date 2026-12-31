@@ -30,6 +30,36 @@ function eligibleClosedOutdoorTariff(page,section){
 }
 
 
+
+// Each of these existing readers validates one product/tariff page and
+// one fixed operator article. No dynamic destinations, API posts, browser,
+// shopping cart or retries are eligible for this first-publication lane.
+const linkedFirstPublications = new Map([
+  ["fi-oltermannikeskuksen-uima-allas",["https://fysiotreenari.com/fysiotreenari/kuntoutuspalvelut-2/","https://fysiotreenari.com/kuntoutuspalvelut/"]],
+  ["fi-viola-kodin-uima-allas",["https://tatu.myclub.fi/flow/events/11837345","https://tatu.fi/uimakoulut/uimarikoulu-6-12-v/"]],
+]);
+function linkedFirstPublicationAge(page,section,checkedAt){
+  const pair=linkedFirstPublications.get(page.sectionId);
+  const {item}=page;
+  if(!pair||page.url!==pair[0]||typeof item.read!=="function"||item.correctAdmission||item.from||
+      Date.parse(checkedAt)-Date.parse(item.checkedAt)>86_400_000||
+      !item.offers?.length||!item.offers.every(row=>row.prices?.length))return;
+  const existing=section.admission;
+  // Only fully unpriced prior state. Other priced offers stay in the
+  // ordinary reader's supplemental lane, even if a new product is known.
+  if(existing?.some(row=>row.prices?.length))return;
+  if(item.initialAdmission&&(isDeepStrictEqual(existing,item.initialAdmission)||
+    (item.initialAdmissionMayBeAbsent&&item.initialAdmission.length===0&&existing===undefined))&&
+    item.initialAdmission.every(row=>Date.parse(row.checkedAt)<Date.parse(checkedAt))&&
+    item.updated?.length&&item.updated.every(row=>row.prices?.length))
+    return Date.parse(item.checkedAt);
+  const supplement=item.supplementalAdmission;
+  if(supplement&&existing?.length&&existing.every(row=>row.url===supplement.url&&
+    Date.parse(row.checkedAt)<Date.parse(checkedAt))&&
+    isDeepStrictEqual(existing.map(({url:_url,checkedAt:_at,...row})=>row),supplement.offers))
+    return Date.parse(item.checkedAt);
+}
+
 export const finnishAdmissionAttemptKey = (adapter, page) => JSON.stringify([adapter, page.sectionId, page.url]);
 
 function existingProof(section, adapter, page, checkedAt) {
@@ -53,6 +83,7 @@ export function finnishAdmissionRecoveryGroups(candidate, checkedAt, limit = FI_
   const custom = new Map();
   const activations = new Map();
   const publications = new Map();
+  const linkedPublications = new Map();
   const closedOutdoorActivations = new Map();
   for (const [index, facility] of candidate.facilities.entries()) {
     if (specialReaders.has(facility.id)) continue;
@@ -96,6 +127,12 @@ export function finnishAdmissionRecoveryGroups(candidate, checkedAt, limit = FI_
       if(publicationAt!==undefined && activationAt===undefined && !page.readDocument){
         if(!publications.has(page.url))publications.set(page.url,[]);
         publications.get(page.url).push({...entry,index,at:publicationAt});
+      }
+      const linkedAt=adapter==="finnishTicket"&&customRead&&directPage
+        ? linkedFirstPublicationAge(page,section,checkedAt):undefined;
+      if(linkedAt!==undefined){
+        linkedPublications.set(page.url,{url:page.url,entries:[{...entry,index,at:linkedAt}],
+          initial:true,linkedInitial:true,sectionId:page.sectionId});
       }
       // Ordinary recovery remains exact existing plain/migration proof.
       // Document bundles are never general renewal jobs.
@@ -177,6 +214,15 @@ export function finnishAdmissionRecoveryGroups(candidate, checkedAt, limit = FI_
       if(due.length){selected.push({url,entries:due,...(finnishDirectMunicipalAdmissionSource(url)?{directMunicipal:true}:{})});used++;}
     }
   }
+  // Linked first-publication proofs are opportunistic only: use one
+  // pair of genuinely spare GET units after all existing lanes. They
+  // cannot displace an ordinary recovery or date-effective edition.
+  if(limit-used>=2&&linkedPublications.size){
+    const choices=[...linkedPublications.values()].filter(g=>!selected.some(chosen=>
+      chosen.entries.some(entry=>entry.page.sectionId===g.sectionId))).sort((a,b)=>a.url.localeCompare(b.url));
+    const first=choices[localSlot%choices.length];
+    if(first&&!selected.some(g=>g.url===first.url))selected.push(first);
+  }
   // Closed-season admission facts piggyback only after the active
   // groups have been selected. They cannot influence ranking, consume
   // a source unit or cause a standalone request. Both readers use the
@@ -244,6 +290,16 @@ export function boundedDocumentActivationFetch(fetchImpl,url,listing,until,canSt
       !item.publishedLink&&!item.decisions&&item.sha256&&["application/pdf","image/jpeg","image/png"].includes(item.type)))
     throw Error("Unexpected Finnish document activation source");
   return boundedExactActivationFetch(fetchImpl,new Set([listing,url]),until,canStartSource);
+}
+
+export function boundedLinkedPublicationFetch(fetchImpl,sectionId,url,until,canStartSource){
+  const pair=linkedFirstPublications.get(sectionId);
+  if(!pair||pair[0]!==url||!pair.every(finnishPlainAdmissionSource))
+    throw Error("Unexpected Finnish linked publication source");
+  // Force manual redirects as well as preventing any unknown destination
+  // or request repetition. The status/identity validators must still pass.
+  return boundedExactActivationFetch((destination,options)=>fetchImpl(destination,
+    {...options,redirect:"manual"}),new Set(pair),until,canStartSource);
 }
 
 // A newly effective plain article also honors the absolute recovery deadline
