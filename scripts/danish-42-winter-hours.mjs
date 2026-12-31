@@ -8,15 +8,15 @@ export const winterFrom = "2026-12-30";
 export const sportiumHoliday = "https://sportium.dk/aabningstider/aabningstider-uge-53-svoemmehal-wellness/";
 export const winterEditions = {
   "dk-helle-hallen": ["7dd5f523cce4f5b61273c620189b27439d990f24dc615d130a4667a58f474f28"],
-  "dk-sportium-svoemmehal": ["f06591cbdc701b37df7ab5c3af73687e323a137d41be28e052f8b2433e47f0c3", "aba47d875c3708f7e531efcde483f9a6a137c540970fc93255e778855d6946e4"],
+  "dk-sportium-svoemmehal": ["f06591cbdc701b37df7ab5c3af73687e323a137d41be28e052f8b2433e47f0c3", ["aba47d875c3708f7e531efcde483f9a6a137c540970fc93255e778855d6946e4", "509e058ca534dd44f52b9b9060dfcfd4d85482e46cf2088879695f3883ed69f5"]],
   "dk-herning-svoemmehal": ["7aa2167004c3f41e685e569a4eec3f9ab453818c26fd60a3f07e253401909c32"],
-  "dk-snejbjerg-svoemmehal": ["3f3689226ba05cba257ef4c4a1509a634a9bcac7f964cd6c4647c258acbbf1e3"],
+  "dk-snejbjerg-svoemmehal": [["3f3689226ba05cba257ef4c4a1509a634a9bcac7f964cd6c4647c258acbbf1e3", "a6b0082f61549c13c07c17693797057525ff9a2f29a1946fb2a79967b2714047"]],
   "dk-holstebro-svoemmecenter": ["ac1ac0e6e0cba5ec3bd062c0a73dda18e2fb6642d68b0e636d24d95208e487ca"],
   "dk-ulfborg-svoemmehal": ["7c9b765a2da06391b051841eb15bd4ba1d03b007feafcb0bb9ebc4207246f8fa"],
   "dk-vinderup-svoemmehal": ["773bae446b85e4fd9ff8773dd367aa5d6c543a8127f9d9c2fb296923ae487f17"],
   // Both operator pages rechecked on 31 December. Only the week 53 and
   // next week programme are certified; the earlier exact editions remain valid.
-  "dk-ikast-svoemmecenter": [["3569de489dd6b832a01823ce9e4001bbafd033bf57862ad5fa5ec6f5c3b3c60a", "568669d46a228aa6bbf48b273668f16080f09ae2f5ddcb5bca1122fa01cfad44"], ["a08ed6a0005f5b8c95d79871fed41dce96de55558e7b2b0d9520139e6ee6492c", "6f04590a69b8311c5e928329e3db72ba579a1cb4cd7c86c57fadfee57d1df917"]],
+  "dk-ikast-svoemmecenter": [["3569de489dd6b832a01823ce9e4001bbafd033bf57862ad5fa5ec6f5c3b3c60a", "568669d46a228aa6bbf48b273668f16080f09ae2f5ddcb5bca1122fa01cfad44", "ff820e513688c659a5eafb734b735b0240dc0c32fc43727cd8af6ec5b99cfcbb"], ["a08ed6a0005f5b8c95d79871fed41dce96de55558e7b2b0d9520139e6ee6492c", "6f04590a69b8311c5e928329e3db72ba579a1cb4cd7c86c57fadfee57d1df917", "baca564e3db1d05f3cf74deccaab9e535f1faed440deb5a082f04f779ca4826f"]],
   "dk-sydthy-svoemmebad": ["5d310803302096a75f430f94360a864a48412c689bf97a3374049148ca95e44f"],
   // The two returned variants differ only in theme.min.css?timestamp.
   "dk-thyhallens-svoemmecenter": [["eee75659444fdcdcd8da15fa51f8859618a891cde08de6417b3858eb1fd4d484", "d807ccbb95f07ddf0c63db85f8685d9714c0bcb98514a97095d5c8ce722de906"]],
@@ -24,13 +24,13 @@ export const winterEditions = {
   "dk-bjerringbro-svoemmehal": [["0228eeff906182210eec6f3719c8d5529fc0728fcd16d06e8c12354fab79e82c", "a536878739a47375bfa7547d271d95530378e5a52e4e325e095d818e0a857fd4"]],
   "dk-lystrup-svoemmehal": ["13507e68e9c414976b284c458d3b0adce13f36ba703e3150796a5149207c05db"],
   "dk-braedstrup-svoemmehal": ["08c803b1c9afd81908e861f2ab601da3be1ae43f1392af6dffa8a073197c2e9c"],
-  "dk-roedding-centret": ["61438269ed45e2328e20d830aef3cbc54d1b3d1ee0a402aa8ce3730eabbc85cc"],
+  "dk-roedding-centret": [["61438269ed45e2328e20d830aef3cbc54d1b3d1ee0a402aa8ce3730eabbc85cc", "04c065f37573c8540a7efd7f9adbb6c7a8954dca58735b7b0a1411a4ac110531"]],
   "dk-sportscenter-danmark": ["2a1e690e631b43b7e0813ef5e891ba0a16780f566e2e67d0a13ef05a0d9ae2d7"],
   "dk-billund-bad": ["598ed37c8d927a2700a97dc441e55bd13dfb02786d2c428add5a35834dec0fea"],
   "dk-grindsted-svoemmehal": ["8ba0aae1efca61678cfcb82afc687f1597f6381140849280ae9b3f389329ff7c", "bc6626f330e5c8eea500c9f8aaaeaeb065b1cc788e4113963940ca5f841b9902"],
   "dk-arrild-svoemmehal": ["e3a1951c2f6aa8e87e890438f0c66567306d668bd84741921c44c0f8a3fb908a"],
   "dk-skaerbaekcentret-svoemmehal": ["2c193325bd81b1d898aea581bce311d7049d0ce56067345af821ef4743178012"],
-  "dk-hammel-svoemmehal": ["d195cd1d12538b99fb76cbd5a9f76fbcf22f625979daf2c4d9f4287c647d44e1"],
+  "dk-hammel-svoemmehal": [["d195cd1d12538b99fb76cbd5a9f76fbcf22f625979daf2c4d9f4287c647d44e1", "2fa109436245ff22d02d93f80ea73dcb72ea65f9f3332ba6404ab30597eae43a"]],
 };
 
 const publicSwim = "Offentlig svømning";
@@ -191,15 +191,19 @@ export function winterWaterTime(id,result,source,text,extra) {
       break;
     case "dk-sportium-svoemmehal": {
       requireText(text,"man bliver kaldt op af vandet 15 minutter før lukketid.");
-      requireText(extra,"juleåbningstider uge 53","onsdag 30. december 05.30-08.00: stillesvømning & wellness",
+      requireText(extra,"juleåbningstider uge 53",
         "torsdag 31. december - nytårsaften 10.00-13.00: svømmehal & wellness fredag 1. januar - nytårsdag lukket",
         "lørdag 2. januar 10.00-16.00: svømmehal & wellness søndag 3. januar 10.00-16.00: svømmehal & wellness",
         "man bliver kaldt op af vandet 15 minutter før lukketid.");
+      // The Dec 30 emergency closure replaced that dated row. Its wording
+      // "today" is bound to the Wednesday row, not the following Thursday.
+      const wedClosed = extra.includes("onsdag 30. december svømmehallen er desværre lukket i dag af akutte årsager.");
+      if (!wedClosed) requireText(extra,"onsdag 30. december 05.30-08.00: stillesvømning & wellness");
       weeklyExit(15);
-      const wed = periods("5.30-8 10-16",15);
-      wed[0].note = "Stillesvømning. Ingen vipper, rutsjebane eller bølger.";
+      const wed = wedClosed ? [] : periods("5.30-8 10-16",15);
+      if (wed.length) wed[0].note = "Stillesvømning. Ingen vipper, rutsjebane eller bølger.";
       holidayWeek(result,source,[
-        on(winterFrom,wed,winterFrom,holiday),on("2026-12-31",periods("10-13",15)),on("2027-01-01",[]),
+        wedClosed ? on(winterFrom,[]) : on(winterFrom,wed,winterFrom,holiday),on("2026-12-31",periods("10-13",15)),on("2027-01-01",[]),
         on("2027-01-02",periods("10-16",15),endOfWeek,holiday),
       ]);
       break;

@@ -210,6 +210,15 @@ export const icelandDecemberPages = [
     title: "Sundlaugar | Fjarðabyggð",
     proof: { sauna: "Sundlaug Eskifjarðar Góð útilaug með heitum pottum og gufubaði." },
   }],
+  ["is-sundlaugin-hrafnagili", {
+    // The municipal swimming page links directly to the municipality's
+    // ticket system. The named sports centre card describes the same pool.
+    website: "https://www.esveit.is/eyjafjardarsveit/thjonusta/ferdathjonusta/sundlaug-eyjafjardarsveitar",
+    url: "https://esveitarkort.is/",
+    title: "Forsíða - Eyjafjarðarsveit",
+    priorUnknownSource: { sauna: "https://www.esveit.is/eyjafjardarsveit/thjonusta/ferdathjonusta/sundlaug-eyjafjardarsveitar" },
+    proof: { sauna: "Íþróttamiðstöð Eyjafjarðarsveitar Sjá nánari lýsingu Sundlaug var vígð 2007 og er hún 10 x 25 metrar, við hana er stór vaðlaug, heitur pottur, gufa og vatnsrennibraut." },
+  }],
   ["is-sundlaugin-laugarvatni", {
     url: "https://www.blaskogabyggd.is/is/thjonusta/ithrottir-og-utivist/ithrottamidstodvar-og-sundlaugar-1",
     title: "Íþróttamiðstöðvar og sundlaugar | Bláskógabyggð", heading: "Íþróttamiðstöðvar og sundlaugar",

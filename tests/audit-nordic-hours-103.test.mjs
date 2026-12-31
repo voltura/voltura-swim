@@ -1974,3 +1974,25 @@ test("Finnish winter clocks protect separate cashier breaks, maintenance and hol
   assert.match(yearEndFinland("liperin").result.hours[0].notes[0], /vesipeuhupäivä/u);
   assert.equal(yearEndFinland("liperin").result.hours[0].validTo, "2027-01-06");
 });
+
+test("Sportium emergency closure is confined to the dated Wednesday row", () => {
+  const ordinary = {label:"Offentlig svømning",kind:"swim",week:Array.from({length:7},() => [{start:480,end:720}])};
+  const text = "man bliver kaldt op af vandet 15 minutter før lukketid.";
+  const wednesday = "onsdag 30. december svømmehallen er desværre lukket i dag af akutte årsager.";
+  const extra = "juleåbningstider uge 53 " + wednesday +
+    " torsdag 31. december - nytårsaften 10.00-13.00: svømmehal & wellness fredag 1. januar - nytårsdag lukket" +
+    " lørdag 2. januar 10.00-16.00: svømmehal & wellness søndag 3. januar 10.00-16.00: svømmehal & wellness " + text;
+  const section = () => ({hours:[structuredClone(ordinary)],exceptions:[]});
+  const result = winterWaterTime("dk-sportium-svoemmehal",section(),{checkedAt},text,extra);
+  const swimming = {...result,holidays:[]};
+  const holiday = result.hours[0];
+  assert.deepEqual(hoursFor(swimming,holiday,"2026-12-30","dk"),[]);
+  assert.deepEqual(hoursFor(swimming,holiday,"2026-12-31","dk"),[{start:600,end:765}]);
+  assert.deepEqual(hoursFor(swimming,holiday,"2027-01-01","dk"),[]);
+  assert.deepEqual(hoursFor(swimming,holiday,"2027-01-02","dk"),[{start:600,end:945}]);
+  assert.throws(() => winterWaterTime("dk-sportium-svoemmehal",section(),{checkedAt},text,
+    extra.replace(wednesday,wednesday.replace("30. december","29. december"))));
+  const historical = winterWaterTime("dk-sportium-svoemmehal",section(),{checkedAt},text,
+    extra.replace(wednesday,"onsdag 30. december 05.30-08.00: stillesvømning & wellness"));
+  assert.equal(historical.exceptions.find(e => e.from==="2026-12-30").intervals.length,2);
+});

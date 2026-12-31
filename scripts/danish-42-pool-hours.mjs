@@ -599,7 +599,7 @@ const editionAttrs = ["id", "class", "role", "aria-label", "aria-live", "aria-hi
 const semantic = "h1,h2,h3,h4,h5,h6,article,aside,main,footer,header,nav,table,tr,td,th,p,li,dt,dd,details,summary,img,picture,source,video,iframe,object,embed,[role],[aria-live],[hidden],[aria-hidden],[inert],[style],[background]";
 const normalizeEvidenceText = value => String(value ?? "").replace(/\s+/gu, " ").trim().normalize("NFC");
 const evidenceHash = val => createHash("sha256").update(JSON.stringify(val)).digest("hex");
-export function danish42Edition(html, address, winter = false) {
+export function danish42Edition(html, address, winter = false, normalizeIkast = true) {
   const $ = load(String(html ?? ""));
   const head = $("head").first();
   const redirectsPage = $("meta[http-equiv]").toArray().some(node =>
@@ -618,6 +618,19 @@ export function danish42Edition(html, address, winter = false) {
   // Unix timestamp. Keep the path, order and all other styles and markup.
   const stylesheet = node => {
     const href = $(node).attr("href") ?? "";
+    // Ikast's two independently reviewed timetable pages regenerated these
+    // exact Elementor assets on Dec 31. Their complete visible text, identity,
+    // markup and links were unchanged. Normalize only the cache-busting value
+    // for the previously reviewed paths; a new stylesheet, hidden element or
+    // changed timetable still invalidates the edition.
+    if (winter && normalizeIkast && node.name === "link") {
+      const ikast = address === "https://svommecenter.dk/aabningstider-priser/"
+        ? /^(https:\/\/svommecenter\.dk\/wp-content\/uploads\/elementor\/css\/post-(?:1492|1324|5561)\.css\?ver=)\d{10}$/u
+        : address === "https://svommecenter.dk/"
+          ? /^(https:\/\/svommecenter\.dk\/wp-content\/uploads\/elementor\/css\/post-(?:1492|226|5561)\.css\?ver=)\d{10}$/u
+          : undefined;
+      if (ikast) return href.replace(ikast, "$1revision");
+    }
     return winter && address === "https://billund-bad.dk/aabningstider/" && node.name === "link"
       ? href.replace(/^(https:\/\/billund-bad\.dk\/wp-content\/uploads\/elementor\/css\/post-(?:29|99|68|71|54)\.css\?ver=)\d{10}$/u, "$1revision")
       : href;
@@ -676,7 +689,13 @@ export function danish42Edition(html, address, winter = false) {
 function verifyEdition(entry, html, address, index, proof) {
   const edition = danish42Edition(html, address, proof === winterEditions[entry.id]);
   const approved = proof?.[index];
-  if (edition.redirectsPage || !(Array.isArray(approved) ? approved.includes(edition.digest) : edition.digest === approved)) {
+  const matches = digest => Array.isArray(approved) ? approved.includes(digest) : digest === approved;
+  // Preserve earlier exact Ikast editions when their original digest, rather
+  // than the newly normalized cache-token digest, was reviewed.
+  const legacyIkast = !edition.redirectsPage && !matches(edition.digest) &&
+    entry.id === "dk-ikast-svoemmecenter" && proof === winterEditions[entry.id] &&
+    matches(danish42Edition(html, address, true, false).digest);
+  if (edition.redirectsPage || !(matches(edition.digest) || legacyIkast)) {
     throw new Error(`${entry.id}: reviewed source edition or visible notice changed; re-review`);
   }
   return edition;

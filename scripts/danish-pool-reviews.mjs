@@ -4,6 +4,21 @@ import { danishFederationPoolReviews } from "./danish-federation-pool-reviews.mj
 export const danishPoolReviews = [
   ...danishFederationPoolReviews,
   {
+    sectionId: "dk-herfoelge-svoemmehal",
+    website: "https://svoemmeland.dk/herfoelge-svoemmehal.16879.aspx",
+    destination: ["Herfølge Svømmehal","Køge Svømmeklub","259","Herfølge Svømmehal","Scheelsvej 2A, 4681 Herfølge","indoor",false],
+    url: "https://www.ksk.dk/page/svoemmehaller",
+    checkedAt: "2026-12-31T06:46:20.683Z",
+    digest: "84070e3360766617b1fb1c8820803829d9fec766551d08c946af68fdf6b533fa",
+    inventory: ["25 m bassin"],
+    pools: [
+      { name: "25 m bassin", kind: "lap", length: 25, temperature: [27.5,27.5],
+        proof: "Herfølge Svømmehal Scheelsvej 2 4681 Herfølge 25m bassin med 27,5 grader varmt vand" },
+      { name: "Børnebassin", kind: "leisure", add: true, temperature: [28.9,28.9],
+        proof: "Herfølge Svømmehal Scheelsvej 2 4681 Herfølge 25m bassin med 27,5 grader varmt vand og børnebassin med 28,9 grader varmt vand" },
+    ],
+  },
+  {
     sectionId:"dk-gudskov-svoemmehal-fyzfit",
     website:"https://fyzfit.dk/svoemning/",
     destination:["Gudskov Svømmehal · FyzFit","FyzFit Spa & Wellness","480","Gudskov Svømmehal · FyzFit","Grusgyden 66, 5450 Otterup","indoor",false],

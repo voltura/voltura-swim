@@ -157,3 +157,20 @@ test("all exact Danish editions: two real HTTP reads, operational corrections an
     }
   }
 });
+
+test("Ikast cache-busting revisions do not lose a reviewed swimming timetable", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const pool = danish42Pools.find(p => p.id === "dk-ikast-svoemmecenter");
+  const html = await readFile(new URL("./fixtures/danish-2026-12-31/ikast.html", import.meta.url), "utf8");
+  const extra = await readFile(new URL("./fixtures/danish-2026-12-31/ikast-extra.html", import.meta.url), "utf8");
+  const at = { url: pool.url, checkedAt: "2026-12-31T09:00:00.000Z" };
+  const expected = pool.parse(html, at, pool.id, extra);
+  const rotate = (text, ids) => text.replace(new RegExp("(post-(?:" + ids + ")\\.css\\?ver=)\\d{10}", "gu"), (_match, prefix) => prefix + "1800000000");
+  const a = rotate(html, "1492|1324|5561"), b = rotate(extra, "1492|226|5561");
+  assert.notEqual(a, html);
+  assert.notEqual(b, extra);
+  assert.deepEqual(pool.parse(a, at, pool.id, b), expected);
+  assert.throws(() => pool.parse(a.replace("post-1324.css", "post-9999.css"), at, pool.id, b), /edition or visible notice changed/u);
+  assert.throws(() => pool.parse(add(a, "<p>Svømmehallen holder lukket 31. december</p>"), at, pool.id, b), /edition or visible notice changed/u);
+  assert.throws(() => pool.parse(a, at, pool.id, b.replace("post-226.css", "post-9999.css")), /edition or visible notice changed/u);
+});

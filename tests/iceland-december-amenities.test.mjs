@@ -27,6 +27,7 @@ const samples = [
     "<tr><td>Sundskóli</td><td>3–4 ára</td></tr></table>"],
   ["is-krauma", "accessible", "<p>The facilities at Krauma are designed and constructed to ensure full accessibility to all guests.</p>"],
   ["is-hraunborgir", "cafe", "<p>Huggulegur veitingastaður með áherslu á hinar sívinsælu heimabökuðu pizzur og einfalda smárétti.</p>"],
+  ["is-sundlaugin-hrafnagili", "sauna", "<p>Íþróttamiðstöð Eyjafjarðarsveitar Sjá nánari lýsingu Sundlaug var vígð 2007 og er hún 10 x 25 metrar, við hana er stór vaðlaug, heitur pottur, gufa og vatnsrennibraut.</p>"],
   ["is-sundlaugin-laugaskardi", "sauna", "<p>heitur pottur með vatnsnuddi og náttúrulegt gufubað.</p>"],
   ["is-sundlaugin-a-drangsnesi", "sauna", "<p>a hot tub where you can switch on massages, one paddling pool and a steam room.</p>"],
   ["is-sundlaug-patreksfjardar", "sauna", "<p>The pool is 16,5 x 8 meters, two hot pots and one small pool, sauna.</p>"],
