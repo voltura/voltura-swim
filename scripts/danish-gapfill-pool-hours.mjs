@@ -981,6 +981,8 @@ export function parseMariboPool(html, source, id) {
   assertEdition(source);
   if (id !== "dk-maribo-svoemmehal") throw new Error("Not a Maribo pool");
   const $ = load(html);
+  $("script,style,noscript,template,[hidden],[inert],[aria-hidden=true i],s,del,strike").remove();
+  $("[style]").filter((_, node) => /display\s*:\s*none|visibility\s*:\s*hidden|line-through/iu.test($(node).attr("style") ?? "")).remove();
   $("br").replaceWith("\n");
   // No <main> on the live page (raw HTML fetched 2026-12-09): fall
   // back to the body, as the other gap-fill parsers do.
@@ -1000,6 +1002,21 @@ export function parseMariboPool(html, source, id) {
   const rows = $(table).find("tr").toArray();
   if (rows.length !== 8) throw new Error("Maribo timetable changed: expected a header row + 7 weekday rows");
   if (normalized($(rows[0]).text()) !== "Åbningstid i svømmehallen") throw new Error("Maribo table header needs review");
+  const holidayFrom = "2026-12-28";
+  const holidayTo = "2027-01-03";
+  const localDay = dateIn(source, "Europe/Copenhagen");
+  const holidayWeek = localDay >= holidayFrom && localDay <= holidayTo;
+  // The operator replaces the ordinary timetable with week 53, identifying
+  // Thursday 31 December and Friday 1 January in the weekday rows.
+  // Never apply those dates to the recurring January timetable.
+  const holidayLines = [
+    ["Kl. 6.00 – 8.00*","Kl. 18.30 – 21.00"],
+    ["Kl. 7.00 – 9.00*","Kl. 9.00 – 13.00"],
+    ["Kl. 7.00 – 9.00*","Kl. 9.00 – 13.00","Sauna Gus aften***","16.00 – 17.00***","17.00 – 18.00***"],
+    ["Lukket 31. december"],["Lukket 1. januar"],
+    ["Kl. 7.00 – 9.00*","Kl. 11.00 – 14.00"],
+    ["Kl. 7.00 -9.00*","Kl. 11.00 – 14.00"],
+  ];
   const week = Array(7).fill(null);
   rows.slice(1).forEach((row, index) => {
     const cells = $(row).find("th, td").toArray();
@@ -1008,6 +1025,15 @@ export function parseMariboPool(html, source, id) {
       throw new Error(`Maribo timetable changed: expected ${dkWeekdays[index]} row`);
     }
     const lines = $(cells[1]).text().split("\n").map(normalized).filter(Boolean);
+    if (holidayWeek) {
+      if (JSON.stringify(lines) !== JSON.stringify(holidayLines[index])) {
+        throw new Error("Maribo New Year week programme changed");
+      }
+      if (index === 3 || index === 4) {
+        week[index] = [];
+        return;
+      }
+    }
     const slots = [];
     for (const line of lines) {
       if (/^Sauna Gus aften\*{3}$/u.test(line)) continue; // SaunaGus label: no swimming.
@@ -1029,6 +1055,18 @@ export function parseMariboPool(html, source, id) {
     [[360, 480], [600, 720], [810, 960], [1080, 1260]], [[360, 480], [900, 1080]],
     [[420, 540], [660, 840]], [[420, 540], [660, 840]],
   ];
+  if (holidayWeek) {
+    // All seven rows, dates and the existing ticket/call-out rules were
+    // checked above. Keep the actual published holiday week bounded.
+    const entryWeek = week.map(slots => slots.map(({ start, end }) => ({ start, end: end - 45 }))
+      .filter(slot => slot.start < slot.end));
+    const swim = regularHours("Offentlig svømning", "swim", week, holidayFrom, holidayTo, source);
+    swim.notes = ["Der kaldes op af bassinet 15 minutter før lukketid."];
+    return {
+      hours: [swim, regularHours("Sidste indgang", "entry", entryWeek, holidayFrom, holidayTo, source)],
+      exceptions: [closedDay("2026-12-31"), closedDay("2027-01-01")],
+    };
+  }
   const got = week.map(day => day.map(({ start, end }) => [start, end]));
   if (JSON.stringify(got) !== JSON.stringify(expected)) throw new Error("Maribo timetable does not match the reviewed timetable");
   if (week[3][1].restricted !== true || week[3][1].note !== "Pensionistsvømning") {

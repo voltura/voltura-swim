@@ -427,3 +427,20 @@ test("Runner: a bad run still returns — refreshed venues update, failed venues
   assert.equal(merged.size, 0);
   assert.equal(failures.size, 2);
 });
+
+test("Maribo New Year week is dated only, closes Dec 31 and Jan 1, and excludes SaunaGus", async()=>{
+  const holidaySource={url:"https://maribohallerne.dk/svoemmehallen/",checkedAt:"2026-12-31T02:20:00Z"};
+  const html=await readFile(new URL("./fixtures/maribo-new-year-2026-12-31.html",import.meta.url),"utf8");
+  const {hours,exceptions}=parseMariboPool(html,holidaySource,"dk-maribo-svoemmehal");
+  assert.deepEqual(hours.map(({validFrom,validTo})=>[validFrom,validTo]),[["2026-12-28","2027-01-03"],["2026-12-28","2027-01-03"]]);
+  assert.deepEqual(hours[0].week[1],[{start:420,end:540},{start:540,end:780}]);
+  assert.deepEqual(hours[0].week[2],hours[0].week[1]);
+  assert.deepEqual(hours[0].week[3],[]);
+  assert.deepEqual(hours[0].week[4],[]);
+  assert.deepEqual(hours[1].week[2],[{start:420,end:495},{start:540,end:735}]);
+  assert.deepEqual(exceptions,["2026-12-31","2027-01-01"].map(day=>({from:day,to:day,kind:"swim",intervals:[]})));
+  assert.throws(()=>parseMariboPool(html.replace("Lukket 31. december","Lukket 30. december"),holidaySource,"dk-maribo-svoemmehal"));
+  assert.throws(()=>parseMariboPool(mariboHtml,holidaySource,"dk-maribo-svoemmehal"));
+  assert.throws(()=>parseMariboPool(html,{...holidaySource,checkedAt:"2027-01-04T10:00:00Z"},"dk-maribo-svoemmehal"));
+  assert.ok(parseMariboPool(mariboHtml,{...holidaySource,checkedAt:"2027-01-04T10:00:00Z"},"dk-maribo-svoemmehal").hours.length===2);
+});
