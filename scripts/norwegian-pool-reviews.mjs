@@ -1,6 +1,22 @@
 // Individual basin details as shown on the operator page at the listed review date.
 export const norwegianPoolReviews = [
   {
+    sectionId: "no-nordlysbadet",
+    website: "https://www.nordlysbadet.no/",
+    destination: ["Nordlysbadet","Nordlysbadet","5601","Nordlysbadet","Markedsgata 27, 9600 Alta","indoor",false],
+    digest: "52698ba868c12df6a5cdbf78290b400b700fe3b899705c7513df89cd7399dc53",
+    url: "https://www.nordlysbadet.no/om-oss/",
+    checkedAt: "2026-12-31T01:11:00.000Z",
+    inventory: ["Hovedbasseng","Opplæringsbasseng","Aktivitetsbasseng","Plaskebasseng","Barnebasseng","Boblebad"],
+    pools: [
+      { name: "Plaskebasseng", kind: "leisure", temperature: [30,30], proof: "Plaskebasseng: 0,9 m dybde. 30 grader" },
+      { name: "Barnebasseng", kind: "leisure", temperature: [34,34], proof: "Barnebasseng: 0,35 m dybde. 34 grader" },
+      { name: "Strømningskanal", kind: "leisure", add: true, temperature: [30,30], proof: "Strømningskanal: 1,2 m dybde. 30 grader" },
+      { name: "Iskulp i velværeavdeling", kind: "leisure", add: true, temperature: [14,16], proof: "Iskulp i velværeavdeling: 14-16 grader" },
+      { name: "Utendørs stamp", kind: "leisure", add: true, temperature: [38,38], proof: "Utendørs stamp: 38 grader" },
+    ],
+  },
+  {
     sectionId: "no-agotnes",
     website: "https://www.bvsk.no/publikumssvomming/",
     url: "https://www.oygarden.kommune.no/_f/p1/i3a7338b4-c9bf-46c5-ba03-14ba490aa6cb/behovsanalyse-idrettsanlegg-i-oygarden.pdf",

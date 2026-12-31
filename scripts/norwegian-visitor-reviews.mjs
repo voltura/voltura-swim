@@ -844,6 +844,17 @@ export const norwegianVisitorReviews = [
     },
   },
   {
+    sectionId: "no-nordlysbadet",
+    website: "https://www.nordlysbadet.no/",
+    destination: ["Nordlysbadet","Nordlysbadet","5601","Nordlysbadet","Markedsgata 27, 9600 Alta","indoor",false],
+    digest: "9a107bda5753269806b9257b2cf0163156211cdec2954d6bc92d76cb0385426d",
+    url: "https://www.nordlysbadet.no/sikkerhet/",
+    checkedAt: "2026-12-31T01:11:00.000Z",
+    amenities: { divingTower: "Kun badevertene kan åpne vannsklier og stupetårn." },
+    visitLinkTitle: "Sikkerhetsregler for stupetårn og vannsklie",
+    visitProof: "Kun badevertene kan åpne vannsklier og stupetårn.",
+  },
+  {
     sectionId: "no-nordnes-sjobad",
     website: "https://nordnessjobad.no/",
     destination: ["Nordnes sjøbad","Nordnes sjøbad","4601","Nordnes sjøbad","Nordnesparken 30, 5005 Bergen","outdoor",false],

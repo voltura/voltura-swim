@@ -50,3 +50,27 @@ test("Frederiksværk official basin inventory preserves independent lane evidenc
   assert.throws(()=>applyNordicReviewedArticle(page,s,html.replace("handicaplift","trappe"),time));
   assert.deepEqual(s,retained);
 });
+
+test("Nordlysbadet proves tower access rules and five basin temperatures independently",()=>{
+  const f=current("no","no-nordlysbadet"),s=f.sections[0],before=structuredClone(s);
+  const t="2026-12-31T01:12:00Z";
+  const pages=nordicReviewedArticles("no",f,t,true);
+  applyNordicVisitorReview("no",f,s,{facility:structuredClone(f),section:before},t);
+  assert.equal(s.amenities.divingTower.available,true);
+  assert.equal(s.amenities.divingTower.source.url,"https://www.nordlysbadet.no/sikkerhet/");
+  assert.deepEqual(s.pools.map(p=>p.name),[...before.pools.map(p=>p.name),"Strømningskanal","Iskulp i velværeavdeling","Utendørs stamp"]);
+  assert.deepEqual(s.pools.slice(0,3),before.pools.slice(0,3));
+  assert.deepEqual(s.pools.slice(3).map(p=>p.temperature),[[30,30],[34,34],[38,38],[30,30],[14,16],[38,38]]);
+  assert.deepEqual(s.sources.poolMeasurements,before.sources.poolMeasurements);
+  assert.deepEqual(s.hours,before.hours);
+  for(const [suffix,fixtureName,changed] of [["om-oss/","nordlys-om-2026-12-31","Plaskebasseng"],["sikkerhet/","nordlys-safe-2026-12-31","stupetårn"]]){
+    const page=pages.find(p=>p.url.endsWith(suffix)),html=fixture(fixtureName);
+    assert.ok(page);
+    applyNordicReviewedArticle(page,s,html,t);
+    const retained=structuredClone(s);
+    assert.throws(()=>applyNordicReviewedArticle(page,s,html.replace(changed,"endret"),t));
+    assert.deepEqual(s,retained);
+  }
+  assert.equal(s.amenities.divingTower.source.checkedAt,t);
+  assert.equal(s.pools[3].temperatureSource.checkedAt,t);
+});
