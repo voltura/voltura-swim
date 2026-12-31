@@ -85,15 +85,14 @@ export const finnishTicketTables = [
     address: "Puistokatu 1, 49400 Hamina",
     environment: "indoor",
     previousUrl: "https://www.hamina.fi/en/hyvinvointi-vapaa-aika/liikkuva-hamina/liikuntapaikat-ja-tilat/linnoituksen-uimahalli/",
-    url: "https://www.hamina.fi/liikuntapaikkojen-hintojen-ja-aukioloaikojen-muutokset-1-1-2027/",
-    checkedAt: "2026-12-31T10:22:00.000Z",
+    url:"https://www.hamina.fi/hyvinvointi-vapaa-aika/liikkuva-hamina/liikuntapaikat-ja-tilat/linnoituksen-uimahalli/",
+    checkedAt: "2026-12-31T12:58:41.829Z",
     from: "2027-01-01",
-    through: "2027-01-31",
-    digest: "6396c0771a360441f0bfd98b52fc3aba815bd074d4327a448dae4d51c17f09e8",
-    evidence: ["Linnoituksen uimahallin hintojen muutokset 1.1.2027", "Aikuiset uinti 7.00€", "Aikuiset uinti 10X sarjalippu 65.00€", "Aikuiset uinti 25X sarjalippu 160.00€", "Aikuiset uinti 50X sarjalippu 310.00€"],
+    digest: "0e142b3a4026a1969b4d48fd5abcea311d98f31c8d7f19f76c7d99d060ac5bdb",
+    evidence:["kertamaksut euroa aikuiset 7,00 lapset 4-16 v. 4,00 eläkeläiset 4,00 opiskelijat 4,00 varusmiehet 4,00 työttömät 4,00","vesijumppa 7,00 (sis. uimahallimaksun) vesijumppa, aleryhmät 5,00 (sis. uimahallimaksun)","Aikuiset 65,00 160,00 310,00 Muut ryhmät 37,00 90,00 170,00","Sarjalipun lisäksi asiakasrannekkeen veloitus 7€"],
     offers: [{ title: "Kertamaksut ja sarjaliput", prices: ["Aikuiset 6,00 €", "Lapset 4–16 v. 4,00 €", "Eläkeläiset, opiskelijat, varusmiehet ja työttömät 4,00 €", "Vesijumppa 7,00 €, alennusryhmät 5,00 € (sis. uimahallimaksun)", "Sarjaliput aikuiset 10 kpl 55,00 € / 25 kpl 135,00 € / 50 kpl 260,00 €", "Sarjaliput muut ryhmät 10 kpl 37,00 € / 25 kpl 90,00 € / 50 kpl 170,00 €"], terms: ["Uima-aika kaksi tuntia, päättyy 30 minuuttia ennen sulkemista; kassa sulkeutuu tuntia ennen hallia.", "Sarjalippujen ranneke 7 €."] }],
     seedOffers: [{ title: "Kertamaksut (hinnasto 1.1.2026 alkaen)", prices: ["Aikuiset 6,00 €", "Lapset 4–16 v. 4,00 €", "Eläkeläiset, opiskelijat, varusmiehet ja työttömät 4,00 €", "Vesijumppa 7,00 €, alennusryhmät 5,00 € (sis. uimahallimaksun)", "Sarjaliput aikuiset 10 kpl 55,00 € / 25 kpl 135,00 € / 50 kpl 260,00 €", "Sarjaliput muut ryhmät 10 kpl 37,00 € / 25 kpl 90,00 € / 50 kpl 170,00 €"], terms: ["Uima-aika kaksi tuntia, päättyy 30 minuuttia ennen sulkemista; kassa sulkeutuu tuntia ennen hallia.", "Sarjalippujen ranneke 7 €.", "Hinnasto 1.1.2026 alkaen, tarkista ennen vuotta 2027."] }],
-    updated: [{ title: "Uinnin hinnastomuutokset 1.1.2027 alkaen", prices: ["Aikuisten kertalippu 7 €", "Aikuisten 10 kerran sarjalippu 65 €", "Aikuisten 25 kerran sarjalippu 160 €", "Aikuisten 50 kerran sarjalippu 310 €"], terms: ["Hinnat voimassa 1.1.2027 alkaen. Muiden ryhmien hinnat tarkistettava uimahallin ajantasaisesta hinnastosta."] }],
+    updated:[{title:"Uimahallin hinnasto 1.1.2027 alkaen",prices:["Aikuiset 7 €","Lapset 4–16 v., eläkeläiset, opiskelijat, varusmiehet, työttömät 4 €","Vesijumppa 7 €, alennusryhmät 5 € (sisältää uimalipun)","Aikuiset 10/25/50 kertaa 65/160/310 €","Muut ryhmät 10/25/50 kertaa 37/90/170 €","Sarjaranneke 7 €"],terms:["Alle 4-vuotiaat huoltajan mukana ilmaiseksi.","Uintiaika 2 h, päättyy 30 min ennen sulkemista. Kassa suljetaan 1 h 15 min ennen sulkemista (2.1.2027 alkaen)."]}],
   },
   {
     "section": "fi-vaasan-uimahalli",
@@ -104,18 +103,17 @@ export const finnishTicketTables = [
     "website": "https://www.vaasa.fi/liikunta/",
     "address": "Hietalahdenkatu 8, 65100 Vaasa",
     "environment": "indoor",
-    "url": "https://www.vaasa.fi/ajankohtaista/uimahallin-hinnasto-muuttuu-lasten-liput-halpenevat-senioreille-uusi-kausikortti/",
+    "url": "https://www.vaasa.fi/liikunta/uimahalli/uimahallin-hinnasto/",
     "previousUrl": "https://www.vaasa.fi/liikunta/uimahalli/uimahallin-hinnasto/",
-    "checkedAt": "2026-12-31T04:56:44.376Z",
-    "digest": "3ae0abb4e63b6ab7b64a92b1ad7d8d8787517aa92a5a3c9b8cdf2edccef45c8c",
+    "checkedAt": "2026-12-31T12:58:41.000Z",
+    "digest": "1ac06b58c3985674e8729d75dc1f518b1fdcf908a18438a90dea825b248742f5",
     "from": "2027-01-01",
     "evidence": [
-      "Vaasan uimahallin uusi hinnasto tulee voimaan 1.1.2027.",
-      "Uusi kertalipun hinta on 2 euroa",
-      "Kymmenen kerran kortin uusi hinta on 18 euroa",
-      "Aikuisten kertalipun uusi hinta on 7,40 euroa",
-      "Kymmenen kerran kortin ja kuukausikortin uusi hinta on 66,60 euroa",
-      "Kausikortti kevät: 140 € Kausikortti syksy: 120 € Vuosikortti: 250 €"
+      "1.1.2027 alkaen. Aikuiset 7,40 € kertamaksu",
+      "Lapset 4-12 v. 2,00 € kertamaksu 18,00 € sarjalippu 10 kpl 36,00 € sarjalippu 20 kpl",
+      "Lapset 13-17 v. 5,10 € kertamaksu 45,90 € sarjalippu 10 kpl 137,70 € sarjalippu 30 kpl 224,40 € sarjalippu 50 kpl",
+      "Happy Hour ti-pe klo 12-14 4 € kertamaksu 40 € 10 kertaa",
+      "Kuntosalia voivat käyttää 13-vuotiaat ja sitä vanhemmat kuntoilijat."
     ],
     "offers": [
       {
@@ -138,19 +136,87 @@ export const finnishTicketTables = [
         ]
       }
     ],
+    seedOffers: [{ title: "Uimahallin kertamaksut", prices: ["Aikuiset kertamaksu 6,80 €", "Lapset 4–12 v. kertamaksu 3,90 €", "Lapset 13–17 v. kertamaksu 5 €", "0–3-vuotiaat maksutta", "Alennusryhmät (eläkeläiset, opiskelijat, työttömät, varusmiehet ja siviilipalvelusmiehet, kriisinhallintaveteraanit) kertamaksu 5 €", "Aamu-uinti ma, ke ja pe klo 6.30–8.00 kertamaksu 5 €", "Happy Hour ti–pe klo 12–14 kertamaksu 4 €", "Sarjalippu 10 kpl: aikuiset 62,30 €, lapset 4–12 v. 34,70 €, lapset 13–17 v. ja alennusryhmät 46,50 €", "Rintamamies-/rintamapalvelutunnuksen saaneet, sotainvalidit ja heidän puolisonsa maksutta"], terms: ["Hintaan sisältyvät uinnin lisäksi vesijumpat ja 13 vuotta täyttäneille kuntosalin käyttö.", "Alennukseen oikeuttava todistus on esitettävä pyydettäessä.", "Sarja-/kuukausikorttiin kestorannekemaksu 9,20 € ensimmäisellä kerralla; sarjaranneke voimassa kaksi vuotta ostopäivästä."] }],
     "updated": [
       {
-        "title": "Uimahallin hinnastomuutokset 1.1.2027 alkaen",
+        "title": "Uimahallin hinnasto 1.1.2027 alkaen",
         "prices": [
-          "Aikuisten kertalippu 7,40 €",
-          "Lapset 4–12 v. kertalippu 2 €",
-          "Aikuisten 10 kerran kortti 66,60 €",
-          "Aikuisten kuukausikortti 66,60 €",
-          "Lapset 4–12 v. 10 kerran kortti 18 €",
-          "Yli 65-vuotiaat kevätkausikortti 140 €, syyskausikortti 120 €, vuosikortti 250 €"
+          "Aikuiset 7,40 €",
+          "Lapset 4–12 v. 2 €; alle 4-vuotiaat maksutta",
+          "Lapset 13–17 v. ja alennusryhmät 5,10 €",
+          "Aikuisten 10/30/50 kerran sarjaliput 66,60/199,80/325,60 €, kuukausikortti 66,60 €",
+          "Lapset 4–12 v. 10/20 kertaa 18/36 €",
+          "Lapset 13–17 v. ja alennusryhmät 10/30/50 kertaa 45,90/137,70/224,40 €, kuukausikortti 45,90 €",
+          "Aamu-uinti ma, ke ja pe klo 6.30–8: 5,10 €, sarja- ja kuukausikortit alennusryhmän hinnoin",
+          "Happy Hour ti–pe klo 12–14: 4 €, 10 kertaa 40 € + rannekemaksu9,20 €",
+          "Rannekemaksu 9,20 €, kadonneen uusinta 20 €",
+          "Pyyhe tai uima-asu 3,30 €, pefletti 0,40 €, uimavaippa 2,50 €"
         ],
         "terms": [
-          "Hinnat voimassa 1.1.2027 alkaen. Muut hinnat uimahallin ajantasaisesta hinnastosta."
+          "Kuukausikortti yksi uintikerta päivässä; sarjaranneke kaksi vuotta ostopäivästä.",
+          "Alennusryhmät: eläkeläiset, opiskelijat, työttömät, varusmiehet, siviilipalvelusmiehet ja kriisinhallintaveteraanit. Todistus pyydettäessä.",
+          "13 vuotta täyttäneille kuntosali; rintamapalvelustunnuksen saaneet, sotainvalidit ja heidän puolisonsa ilmaiseksi."
+        ]
+      }
+    ]
+  },
+  {
+    "section": "fi-vaasan-uimahalli",
+    "owner": "Vaasan uimahalli",
+    "operator": "Vaasa",
+    "code": "905",
+    "name": "Vaasan uimahalli",
+    "website": "https://www.vaasa.fi/liikunta/",
+    "address": "Hietalahdenkatu 8, 65100 Vaasa",
+    "environment": "indoor",
+    "url": "https://www.vaasa.fi/ajankohtaista/uimahallin-hinnasto-muuttuu-lasten-liput-halpenevat-senioreille-uusi-kausikortti/",
+    "checkedAt": "2026-12-31T12:58:41.557Z",
+    "digest": "3ae0abb4e63b6ab7b64a92b1ad7d8d8787517aa92a5a3c9b8cdf2edccef45c8c",
+    "from": "2027-01-01",
+    "evidence": [
+      "Vaasan uimahallin uusi hinnasto tulee voimaan 1.1.2027.",
+      "Uusi kertalipun hinta on 2 euroa",
+      "Kymmenen kerran kortin uusi hinta on 18 euroa",
+      "Aikuisten kertalipun uusi hinta on 7,40 euroa",
+      "Kymmenen kerran kortin ja kuukausikortin uusi hinta on 66,60 euroa",
+      "Kausikortti kevät: 140 € Kausikortti syksy: 120 € Vuosikortti: 250 €"
+    ],
+    "supplementalAdmission": {
+      "url": "https://www.vaasa.fi/liikunta/uimahalli/uimahallin-hinnasto/",
+      "offers": [
+        {
+          "title": "Uimahallin hinnasto 1.1.2027 alkaen",
+          "prices": [
+            "Aikuiset 7,40 €",
+            "Lapset 4–12 v. 2 €; alle 4-vuotiaat maksutta",
+            "Lapset 13–17 v. ja alennusryhmät 5,10 €",
+            "Aikuisten 10/30/50 kerran sarjaliput 66,60/199,80/325,60 €, kuukausikortti 66,60 €",
+            "Lapset 4–12 v. 10/20 kertaa 18/36 €",
+            "Lapset 13–17 v. ja alennusryhmät 10/30/50 kertaa 45,90/137,70/224,40 €, kuukausikortti 45,90 €",
+            "Aamu-uinti ma, ke ja pe klo 6.30–8: 5,10 €, sarja- ja kuukausikortit alennusryhmän hinnoin",
+            "Happy Hour ti–pe klo 12–14: 4 €, 10 kertaa 40 € + rannekemaksu9,20 €",
+            "Rannekemaksu 9,20 €, kadonneen uusinta 20 €",
+            "Pyyhe tai uima-asu 3,30 €, pefletti 0,40 €, uimavaippa 2,50 €"
+          ],
+          "terms": [
+            "Kuukausikortti yksi uintikerta päivässä; sarjaranneke kaksi vuotta ostopäivästä.",
+            "Alennusryhmät: eläkeläiset, opiskelijat, työttömät, varusmiehet, siviilipalvelusmiehet ja kriisinhallintaveteraanit. Todistus pyydettäessä.",
+            "13 vuotta täyttäneille kuntosali; rintamapalvelustunnuksen saaneet, sotainvalidit ja heidän puolisonsa ilmaiseksi."
+          ]
+        }
+      ]
+    },
+    "offers": [
+      {
+        "title": "Yli 65-vuotiaiden kausi- ja vuosikortti 1.1.2027 alkaen",
+        "scope": "Vain yli 65-vuotiaiden uusi lipputuote",
+        "prices": [
+          "Kevät 140 €",
+          "Syksy 120 €",
+          "Vuosi 250 €"
+        ],
+        "terms": [
+          "Kaupungin ilmoittama uusi seniorituote; tarkista käyttöehdot uimahallilta."
         ]
       }
     ]

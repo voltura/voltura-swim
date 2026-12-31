@@ -1,5 +1,27 @@
 // Individual basin details as shown on the operator page at the listed review date.
 export const norwegianPoolReviews = [
+  { sectionId:"no-grottebadet",website:"https://grottebadet.no/",
+    destination:["Grottebadet","Grottebadet","5503","Grottebadet","Håkons gate 7, 9405 Harstad","indoor",false],
+    url:"https://www.medley.no/dokumenter/innbydelser/2026/April/20260425HarstadSKGrottestevnetI.pdf",
+    checkedAt:"2026-12-31T13:00:02.256Z",digest:"97bab466dbc45aad73674976bfd6c2b98c61504890a90e578da7f6dbf00a9c2e",pdfPage:2,
+    geometryPriorSource:{url:"https://grottebadet.no/fasiliteter/",checkedAt:"2026-12-12T10:55:57.111Z"},
+    geometryPrior:[{name:"Idrettsbasseng",kind:"lap"},{name:"Terapibasseng",kind:"teaching"},{name:"Bølgebasseng",kind:"leisure"},{name:"Plaskebasseng",kind:"leisure",quantity:2}],
+    pools:[
+      {name:"Idrettsbasseng",kind:"lap",measuredLength:25,proof:"Bassenget: 25 m, kloret ferskvann, vanntemperatur 27o, bølgebrytende baneskillere, 6 baner."},
+      {name:"Terapibasseng",kind:"teaching"},
+      {name:"Bølgebasseng",kind:"leisure"},
+      {name:"Plaskebasseng",kind:"leisure",quantity:2}
+    ] },
+  { sectionId:"no-sor-aurdal-folkebad",website:"https://www.sor-aurdal.kommune.no/tjenester/kultur-idrett-og-fritid/sor-aurdal-folkebad-svommehallen/",
+    destination:["Sør-Aurdal folkebad","Bagn Røde Kors","3449","Sør-Aurdal folkebad","Tingvollbakkin 15, Bagn","indoor",false],
+    url:"https://www.sor-aurdal.kommune.no/_f/p1/ieaa305bc-18a7-4de9-943e-2e9e15d8c13e/kommunal-plan-for-idrett-fysisk-aktivitet-og-friluftsliv-i-sak-2026-2029-vedtatt-131125-ks-071-25.pdf",
+    checkedAt:"2026-12-31T12:57:11.407Z",digest:"96d5c0993be3e63939b081dbf42ec2e8e38418ba4eb4bd76a9952f5b62d4ae00",pdfPage:18,
+    inventory:[],pools:[{name:"Svømmebasseng",kind:"lap",add:true,measuredLength:25,width:10.5,proof:"Sør-Aurdal Svømmehall, 10,5 x 25 meter treningsbasseng Spillemidler tilskudd kr 14 400 000. Status: Ferdigstilt."}] },
+  { sectionId:"no-sor-aurdal-folkebad",website:"https://www.sor-aurdal.kommune.no/tjenester/kultur-idrett-og-fritid/sor-aurdal-folkebad-svommehallen/",
+    destination:["Sør-Aurdal folkebad","Bagn Røde Kors","3449","Sør-Aurdal folkebad","Tingvollbakkin 15, Bagn","indoor",false],
+    url:"https://www.sor-aurdal.kommune.no/tjenester/kultur-idrett-og-fritid/kulturplan-for-sor-aurdal-kommune/",
+    checkedAt:"2026-12-31T12:57:13.952Z",digest:"3faa3a046e7b48ac0707d7f570c3212654f32ba605fbea813ef4a57a4926c116",pdfPage:18,
+    pools:[{name:"Svømmebasseng",kind:"lap",length:25,lanes:5,proof:"Bassenget er 25 meter langt og har 5 baner."}] },
   { sectionId:"no-hedrum-svommehall",website:"https://www.larvik.kommune.no/kultur-idrett-og-frivillighet/idrettsanlegg-og-svoemmehaller/gratis-svoemmetilbud-paa-brunla-og-hedrum/",
     destination:["Hedrum svømmehall","Larvik kommune","3909","Hedrum svømmehall","Vikingveien 7","indoor",false],
     url:"https://tryggivannet.com/443553569/",checkedAt:"2026-12-31T12:55:35.649Z",digest:"a8ade4ebce219e233be88c17ee1b4855641d1e13c2053a62e9e98d841609829f",

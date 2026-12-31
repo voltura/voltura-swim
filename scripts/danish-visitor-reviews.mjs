@@ -1,5 +1,16 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const danishVisitorReviews = [
+  ...[
+    ["dk-frederikssund-svoemmehal","Frederikssund Svømmehal","Kornvænget 2c, 3600 Frederikssund"],
+    ["dk-slangerup-svoemmehal","Slangerup Svømmehal","Idrætsvej 5, 3550 Slangerup"],
+  ].map(([sectionId,name,address])=>({
+    sectionId,website:"https://idraet.frederikssund.dk/Svoemmehaller/Aabningstider",
+    url:"https://idraet.frederikssund.dk/Svoemmehaller/Koeb-Billet",checkedAt:"2026-12-31T12:59:26.991Z",
+    destination:[name,"Frederikssund Idrætsanlæg","250",name,address,"indoor",false],
+    digest:"ab1af4fdbe285dedb3c4040f910138b827c8c0c314aeaf10c97df0abaf388bd5",
+    visitProof:"Både Slangerup og Frederikssund Svømmehal er kontantfri, og billetter kan købes i automater ved indgangen eller her på vores hjemmeside.",
+    visitLinkTitle:"Billetkøb og adgangsvilkår for klippe- og årskort",
+  })),
   {
     sectionId:"dk-sommerland-sjaelland",website:"https://sommerlandsj.dk/da/page/priser-og-tider",
     url:"https://sommerlandsj.dk/da/page/den-blaa-lagune",checkedAt:"2026-12-31T12:48:05.207Z",

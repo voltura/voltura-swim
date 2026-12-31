@@ -479,8 +479,8 @@ export const finnishTicketDocumentReviews = [
     "url": "https://www.oulainen.fi/sites/oulainen.fi/files/Uimahalli%20L%C3%A4hde/UIMAHALLI%20L%C3%84HTEEN%20HINNASTO.pdf",
     "listing": "https://www.oulainen.fi/uimahalli-lahde",
     "type": "application/pdf",
-    "checkedAt": "2026-12-31T05:06:44.828Z",
-    "verifiedAt": "2026-12-31T05:06:44.828Z",
+    "checkedAt": "2026-12-31T12:57:55.123Z",
+    "verifiedAt": "2026-12-31T12:57:55.123Z",
     "digest": "e3052ac86b895ab33b5fd317deb80ce1b991aa598553e55cde3e71d8c15b68b6",
     "sha256": "b3ef3136fff06278605189eca7c6b816ff8771ee3a18ba7eae718fc0b12c9410",
     "from": "2027-01-01",
@@ -497,12 +497,18 @@ export const finnishTicketDocumentReviews = [
         "Opiskelijat, eläkeläiset, varusmiehet ja työttömät 5,70 €",
         "Perhelippu 1 aikuinen + 2 lasta 13 €, 2 aikuista + 3 lasta 23 €",
         "10 kerran lippu 72/31/48 €, 20 kerran lippu 130/51/85 € (aikuinen/lapsi/alennusryhmä)",
+        "Lasten 50 kerran lippu 110 €",
+        "Aikuisten 36 kerran sarjakortti 90 €/3 kk",
+        "75 kerran sarjakortti 165/75/90 €/6 kk, 150 kerran sarjakortti 300/140/150 €/12 kk (aikuinen/lapsi/alennusryhmä)",
+        "Vesijumppa 2 €, 10 kertaa 20 €",
+        "Uimakoulu lapsi 6,50 €/päivä, aikuinen 12 €/päivä; yksityisopetus enintään 2 henkilöä 10 €/15 min (ei sisällä uimalippuja)",
+        "Uimapuvun tai pyyhkeen vuokra 2,50 €, uimavaippa 1,50 €",
         "Rannekemaksu 10 €"
       ],
       "terms": [
         "Alle 4-vuotiaat maksutta.",
         "Tarjoustunnit tiistaisin klo 11–13: kerta- ja perheliput -30 %; ei muiden alennusten kanssa eikä koulujen loma-aikoina.",
-        "10, 20 ja 50 kerran liput ovat perhekohtaisia, sarjaliput henkilökohtaisia. Voimassaoloaika alkaa ensimmäisestä leimauksesta tai 1 kk ostopäivästä."
+        "10, 20 ja 50 kerran liput voimassa 12, 24 ja 36 kk ja perhekohtaisia; 36/75/150 kerran sarjaliput henkilökohtaisia. Voimassaoloaika alkaa ensimmäisestä leimauksesta tai 1 kk ostopäivästä. Kesäsulku pidentää jäljellä olevien lippujen aikaa."
       ]
     }
   },

@@ -1,6 +1,8 @@
 // Dated, section-specific observations. The recurring check requires the same
 // operator, venue and complete visible article before updating its date.
 export const icelandOperatorAmenities = [
+  {"sectionId":"is-hrunalaug","destination":["Hrunalaug","Hrunalaug","8710","Hrunalaug","Ás, Hrunamannahreppur, 845 Flúðir","outdoor",false],"url":"https://hrunalaug.is/","checkedAt":"2026-12-31T12:57:14.634Z","digest":"0e3fea8ce160b26262c593c5292c30dcc40bcab2b329edf8befa0921bbfaf157","supplementalVisit":{"note":"Samkvæmt rekstraraðila er hægt að kaupa kaffi, gosdrykki og sælgæti fyrir eða eftir heimsókn.","proof":"coffee, sodas, and sweets for purchase before or after your visit.","prior":{"url":"https://hrunalaug.is/pricelist.html","checkedAt":"2026-12-11T09:59:42.359Z"}}},
+
   {"sectionId":"is-sundlaug-vestmannaeyja","destination":["Sundlaug Vestmannaeyja","","8000","Sundlaug Vestmannaeyja","Brimhólalaut, 900 Vestmannaeyjum","mixed",false],"website":"https://laug.is/laug/sundlaug-vestmannaeyja","url":"https://www.vestmannaeyjar.is/menning-mannlif/ithrottir/ithrottamannvirki","checkedAt":"2026-12-31T12:41:16.572Z","digest":"75cc6b9e05e210c5cae77958b440354f3ae310233c0a2b655f23dfd8c857f4a1","amenities":{"gym":"Þar er búningaaðstaða og svo sundlaug. Lyftingasalur er einnig."},"unknownPrior":{"gym":{"url":"https://vestmannaeyjar.is/menning-mannlif/ithrottir/sundlaug","checkedAt":"2026-12-08T12:00:00.000Z"}},"visitLinkTitle":"Íþróttamiðstöð Vestmannaeyja – lyftingasalur","visitProof":"Íþróttamiðstöð / Sundlaug Brimhólabraut, 900 Vestmannaeyjar"},
 
   // The municipality's named course-provider link identifies these booked sessions, not unrestricted public bathing.
@@ -644,4 +646,9 @@ export const icelandOperatorPools = [
   // basins. The original approximate labels uniquely identify the warmer
   // and colder levels and are retained; no new pool or dimensions inferred.
   {"sectionId":"is-reykjabod","destination":["Reykjaböð","Reykjaböð","8717","Reykjaböð","Reykjadalur, 810 Hveragerði","mixed",false],"website":"https://reykjabod.is/","url":"https://reykjabod.is/hotsprings","checkedAt":"2026-12-31T12:54:40.710Z","digest":"fa50bd5d2ccdb01b07f9bd4f6605b9909da020828065ad609a242d156ad6bbbb","inventory":["Baðlón (~900 m²)","Kaldur pottur (~12 °C)","Kaldur pottur (~5 °C)"],"pools":[{"name":"Kaldur pottur (~12 °C)","kind":"leisure","temperature":[8,12],"proof":"Temperature: 8–12°C for beginners"},{"name":"Kaldur pottur (~5 °C)","kind":"leisure","temperature":[4,7],"proof":"or 4–7°C for experienced cold bathers."}]},
+  // The official tourism translations agree on the main 25 x 12.5 m
+  // section. They differ in how they describe the child section's swim
+  // length (8 m vs 12.5 x 8 m); leave its prior structured length alone
+  // and do not assign a width without a clear orientation.
+  {"sectionId":"is-sundlaugin-varmahlid","destination":["Sundlaugin Varmahlíð","","5716","Sundlaugin Varmahlíð","Varmahlíð, 561 Varmahlíð","outdoor",false],"website":"https://www.skagafjordur.is/is/thjonusta/ithrottir-og-utivera/sundlaugar","url":"https://sundlaugar.is/sundlaugasafn/varmahlid/","checkedAt":"2026-12-31T12:58:58.519Z","digest":"45ca3a87fec6fce479b2a4e572ee635fe9a8ea5114812aa523304e61ca357d47","geometryPriorSource":{"url":"https://sundlaugar.is/sundlaugasafn/varmahlid/","checkedAt":"2026-12-11T13:50:14.239Z"},"geometryPrior":[{"name":"Aðalútisundlaug","kind":"lap","length":25},{"name":"Barnalaug","kind":"leisure","length":12.5}],"pools":[{"name":"Aðalútisundlaug","kind":"lap","measuredLength":25,"width":12.5,"proof":"Annars vegar er 12,5 x 25 metra laug"},{"name":"Barnalaug","kind":"leisure","measuredLength":12.5}]},
 ];

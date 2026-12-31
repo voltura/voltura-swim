@@ -67,20 +67,28 @@ export function almungeClubAdmission(html) {
   if (urls.length !== 1 || urls.attr("content") !== club || normal($("title").text()) !== "Nakenkultur - Arrangemang") return null;
   const scopes = visible($, "p:has(> span:contains('Nakenbad i Almunge simhall')):has(> span:contains('Badavgiften är'))");
   if (scopes.length !== 1) return null;
-  const lines = $(scopes[0]).children("span").toArray().map(node => normal($(node).text())).filter(Boolean);
+  if ($(scopes[0]).find(bookingHidden).length) return null;
+  const spans = $(scopes[0]).children("span").toArray().map(node => $(node).text());
+  const lines = spans.map(normal).filter(Boolean);
   const season = lines[0]?.match(/^Nakenbad i Almunge simhall (20\d{2})\/(20\d{2})$/u);
-  const dateLine = lines.find(line => line.startsWith("söndagarna "));
+  // The organizer formats individual digits as adjacent inline spans. Preserve the raw
+  // whitespace while reconstructing only the bounded date sentence.
+  const start = spans.findIndex(line => /^söndagarna(?:\s|$)/u.test(normal(line)));
+  const dateLine = start < 0 ? undefined : Array.from({ length: 5 }, (_, i) =>
+    normal(spans.slice(start, start + i + 1).join(""))).find(line => /^söndagarna .+, kl\s+\d{1,2}\s*[-–]\s*\d{1,2}[.]$/u.test(line));
   const time = dateLine?.match(/, kl\s+(\d{1,2})\s*[-–]\s*(\d{1,2})[.]$/u);
   const rate = lines.filter(line => /^Badavgiften är \d{2,4} kr för vuxna, gratis för barn och ungdomar upp till 20 års ålder[.]$/u.test(line));
   if (!season || +season[2] !== +season[1] + 1 || !lines.includes("Almunge simhall") || !time ||
-      !dateLine.startsWith("söndagarna ") || !dateLine.includes(season[1]) || !dateLine.includes(season[2]) ||
+      !dateLine.startsWith("söndagarna ") || !dateLine.includes(season[2]) ||
       rate.length !== 1 || +time[1] >= +time[2] || +time[2] > 23) return null;
   const hits = [...dateLine.slice(0, time.index).matchAll(/(\d{1,2}) (\p{L}+)(?: (20\d{2}))?/gu)];
   const dates = hits.map(([, day, month, year]) => {
     const m = clubMonths.indexOf(month) + 1;
     return m ? (year ?? season[m >= 7 ? 1 : 2]) + "-" + String(m).padStart(2, "0") + "-" + day.padStart(2, "0") : "";
   });
-  if (!dates.length || dates.length > 12 || !dates.every(date => isDate(date) && weekday(date) === 6) ||
+  if (!dateLine.includes(season[1]) && dates.some(date => !date.startsWith(season[2] + "-"))) return null;
+  if (!dates.length || dates.length > 12 || !dates.every(date => isDate(date) && weekday(date) === 6 &&
+      (date.startsWith(season[1] + "-") || date.startsWith(season[2] + "-"))) ||
       new Set(dates).size !== dates.length) return null;
   return { dates, price: Number(rate[0].match(/\d+/u)[0]), start: +time[1] * 60, end: +time[2] * 60 };
 }

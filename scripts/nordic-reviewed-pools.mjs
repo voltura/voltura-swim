@@ -155,7 +155,15 @@ function recordGeometryEdition(section, review, source, rechecked) {
     current.checkedAt === "2026-12-11T11:39:46.037Z" &&
     source.url === "https://www.hornafjordur.is/thjonusta/ithrottir-og-fristundir/ithrottamannvirki/sundlaug-hafnar" &&
     review.digest === "2099955ae5fcbcbaad486af35c52117a15744f46c7906393eda750a5841fd34b";
-  const sameSourceExpansion = review.geometryPriorSource && (current?.url === source.url || vesturbaerTechnicalPage || hofnMunicipalPage) &&
+  // Grottebadet's named 2026 federation event confirms the length of
+  // its six-lane sports basin. Transfer only the exact old geometry
+  // inventory; the other basins' temperatures retain their own source.
+  const grottebadetFederationPage = section.id === "no-grottebadet" &&
+    current?.url === "https://grottebadet.no/fasiliteter/" &&
+    current.checkedAt === "2026-12-12T10:55:57.111Z" &&
+    source.url === "https://www.medley.no/dokumenter/innbydelser/2026/April/20260425HarstadSKGrottestevnetI.pdf" &&
+    review.digest === "97bab466dbc45aad73674976bfd6c2b98c61504890a90e578da7f6dbf00a9c2e";
+  const sameSourceExpansion = review.geometryPriorSource && (current?.url === source.url || vesturbaerTechnicalPage || hofnMunicipalPage || grottebadetFederationPage) &&
     isDeepStrictEqual(current, review.geometryPriorSource) &&
     Date.parse(current.checkedAt) <= Date.parse(source.checkedAt) && isDeepStrictEqual(before, prior) &&
     prior.every((pool,i) => Object.entries(pool).every(([key,value]) => isDeepStrictEqual(next[i][key],value)));

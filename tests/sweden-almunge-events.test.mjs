@@ -85,3 +85,12 @@ test("Almunge labels the organizer and federation price disagreement without cha
   assert.doesNotMatch(otherSlot.notices[0].text, /120 kr/u);
   assert.deepEqual(first.hours, otherSlot.hours);
 });
+
+
+test("Almunge accepts the remaining season dates split across adjacent inline spans", () => {
+  const edited = clubHtml.replace("<span>söndagarna 6 december 2026 och 17 januari, 7 februari, 7 mars och 11 april 2027, kl 11- 13.</span>",
+    "<span> söndagarna </span><span>1</span><span>7 januari, 7 februari, 7 mars och 11 april 2027, kl 11- 13. </span>");
+  assert.deepEqual(almungeClubAdmission(edited), { dates: ["2027-01-17", "2027-02-07", "2027-03-07", "2027-04-11"], price: 120, start: 660, end: 780 });
+  assert.equal(almungeClubAdmission(edited.replace("<span>1</span>", "<span hidden>1</span>")), null);
+  assert.equal(almungeClubAdmission(edited.replace("7 januari", "7 oktober")), null);
+});
