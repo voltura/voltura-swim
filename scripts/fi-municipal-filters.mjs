@@ -1102,9 +1102,14 @@ export const municipalFilters = [
       accessible: /Isossa altaassa pyörätuolihissi/u,
     },
     extraSources: [
-      { headings: ["Suosikit", "Lappeenrannan liikuntatoimi nostaa Lauritsalan uimahallin lastenaltaan veden lämpötilaa entisestään vuoden 2026 loppuun saakka"],
-        url: "https://lappeenranta.fi/fi/ajankohtaista/lappeenrannan-liikuntatoimi-nostaa-lauritsalan-uimahallin-lastenaltaan-veden-lampotilaa-entisestaan-vuoden-2026-loppuun-saakka",
-        amenities: { babysim: /viikoittain perjantaisin lauantain vauvauintia varten/u } },
+      // The city's 2026 temperature trial announcement expired (404).
+      // The named swim organiser directly publishes the current Lauritsala groups.
+      { h1: "Vauvauinti ja vesipeuhulat", sourceTitle:"Vauvauinti ja vesipeuhulat | Lappeenrannan Uimarit",
+        url: "https://www.lru.fi/valmennus/vauvauinti-ja-vesipeuhulat/",
+        formerUrl:"https://lappeenranta.fi/fi/ajankohtaista/lappeenrannan-liikuntatoimi-nostaa-lauritsalan-uimahallin-lastenaltaan-veden-lampotilaa-entisestaan-vuoden-2026-loppuun-saakka",
+        amenities: { babysim: [/Vauva- ja sisarusuinteja järjestetään Lauritsalan uimahallissa lauantaisin klo 8–11/u,
+          /Ennen osallistumista uuteen vauvauinti- tai sisarusuintiryhmään pidämme infotilaisuuden perheille/u] },
+        amenityNotes:{babysim:"Lappeenrannan Uimareiden ohjatut vauva- ja sisarusuintiryhmät. Ilmoittaudu etukäteen järjestäjän kautta ja tarkista vapaat paikat."} },
     ],
   }],
   // North-gap r15 verified live 2026-12-12 (raw h1/canonical/anchors;
@@ -2089,9 +2094,10 @@ export const municipalFilters = [
                 relaxArea:/Vilpolasta löytyy juomavesihanat/u } }] }],
 ["fi-kylpylahotelli-kunnonpaikka", { name:"Kylpylähotelli Kunnonpaikka", operator:"Huoltoliitto ry", operatorAlias:"", code:"749",
   h1:"Kylpylähotelli Kunnonpaikka – hotelli Kuopion kupeessa",
+  revisedIdentity:{title:"Kylpylähotelli Kunnonpaikka | monipuolinen hotelli Kuopion kupeessa",headings:[]},
   url:"https://kunnonpaikka.com/",
-  amenities:{ sauna:/Saman katon alta löydät hotellimajoituksen, kylpylän ja saunat, ravintolan/u,
-              cafe:/Saman katon alta löydät hotellimajoituksen, kylpylän ja saunat, ravintolan/u,
+  amenities:{ sauna:/Saman katon alta löydät hotellimajoituksen, kylpylän ja saunat, ravintolan|Kylpylä ja Spa Harmonia Tutustu altaisiin, saunoihin, hintoihin ja aukioloaikoihin/u,
+              cafe:/Saman katon alta löydät hotellimajoituksen, kylpylän ja saunat, ravintolan|Ravintola, Juhlat ja Viihde Katso ruokalistat, varaa pöytä/u,
               gym:/Ryhmäliikunta, HYROX ja kuntosali tarjoavat treeniä/u },
   extraSources:[{ h1:"Kylpylä KunnonpaikkaKuopion kupeessa, Siilinjärvellä",
     url:"https://kunnonpaikka.com/majoitu-ja-rentoudu/kylpyla/",

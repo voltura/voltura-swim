@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import seed from "../public/pilots/no/catalog.v1.json" with {type:"json"};
 import {nordicReviewedArticles,applyNordicReviewedArticle} from "../scripts/nordic-reviewed-articles.mjs";
 import {norwegianRegistryUrl,norwegianRegistryPins,registeredPoolProjection,registeredPoolDigest,readNorwegianRegistry} from "../scripts/norwegian-registered-pools.mjs";
-const at="2026-12-31T16:14:00.000Z";
+const at="2026-12-31T16:17:20.000Z";
 const ids=["no-kragero-svommehall","no-stryn-symjehall","no-undarheim-svommehall"];
-const txt=([id,_name,municipality,owner,coordinates])=>["Anleggsnummer",id,"Kommune",municipality,"Anleggskategori","Svømme- og stupeanlegg","Anleggstype","Trenings-/konkurransebasseng (inne)","Eier",owner,"Drifter",owner,"Mål","Lengde: 25 m","Bredde: 12 m","Takhøyde: 1 m","Tilskudd","Kartkoordinater",coordinates,"Status","Eksisterende"].join("\n");
+const txt=([id,_name,municipality,owner,coordinates,drifter=owner])=>["Anleggsnummer",id,"Kommune",municipality,"Anleggskategori","Svømme- og stupeanlegg","Anleggstype","Trenings-/konkurransebasseng (inne)","Eier",owner,"Drifter",drifter,"Mål","Lengde: 25 m","Bredde: 12 m","Takhøyde: 1 m","Tilskudd","Kartkoordinater",coordinates,"Status","Eksisterende"].join("\n");
 const rows=()=>norwegianRegistryPins.map(pin=>registeredPoolProjection(pin,pin[1],txt(pin)));
 const encode=rows=>new TextEncoder().encode(JSON.stringify(rows));
 function fixture(id){
@@ -34,5 +34,18 @@ test("A missing or changed registry row fails closed without blocking unrelated 
 });
 test("Live public registry search resolves the complete reviewed group in a single reader",{skip:!process.env.VOLTURA_LIVE_NORWAY},async()=>{
  const data=await readNorwegianRegistry(norwegianRegistryUrl);
- for(const id of ids){const {s,page}=fixture(id);applyNordicReviewedArticle(page,s,data,at);assert.equal(s.pools[0].length,25);}
+ for(const id of [...ids,"no-sorlandsbadet"]){const {s,page}=fixture(id);applyNordicReviewedArticle(page,s,data,at);assert.equal(s.pools[0].length,25);}
+});
+test("Sørlandsbadet's verified 25m training basin preserves all five unrelated basins and independent provenance",()=>{
+ const id="no-sorlandsbadet",{s,page}=fixture(id),before=structuredClone(s),data=encode(rows());
+ assert.equal(page.rules[0].digest,registeredPoolDigest(data,"51814"));
+ // Simulate existing independent thermal evidence.
+ s.pools[4].temperature=[33,33];
+ s.pools[4].temperatureSource={url:"https://sorlandsbadet.no/aktiviteter-og-fasiliteter/velvaere",checkedAt:"2026-12-12T11:48:56.178Z"};
+ const saved=structuredClone(s.pools.slice(1));
+ applyNordicReviewedArticle(page,s,data,at);
+ assert.deepEqual(s.pools[0],{name:"Idrettsbasseng",kind:"lap",length:25});
+ assert.deepEqual(s.pools.slice(1),saved);
+ assert.deepEqual(s.sources.visit,before.sources.visit);
+ assert.ok(s.visit.links.some(l=>l.url===norwegianRegistryUrl&&l.title.includes("51814")));
 });

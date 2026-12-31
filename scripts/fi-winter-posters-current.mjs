@@ -167,7 +167,9 @@ const nivalaVariant=(name,width)=>nivalaImageBase+name+({"300":"-300x169","768":
 const nivalaImages=nivalaPosters.flatMap(p=>p.widths.map((width,i)=>[nivalaVariant(p.name,width),p.hashes[i]]));
 const nivalaProofs={main:"bc5044e78c75e9894de067f30b8d830ecd401523671a22689a3fd225da6b7245",
   hall:"86348e688c718de5092938fc72a57d1a0f763d07796c97aac2638cd060339b3e",
-  info:"6203846e21e415f3a2f24c3a76353e10c68744280741c5982572b7b0a145e918",
+  // The index gained a Seniorikortti 2027 announcement; the holiday link,
+  // both timetable pages and all ten responsive poster images are unchanged.
+  info:"26d1edfd657002dab5d3ebfdaef1341eeeb58d80f6298d444841f1d981f4f90d",
   news:"ae83376c616c61916f438da322a2d03ae13b6a509db436c3cf094ee31dc25960"};
 function nivalaVisible($,el){
   return !$(el).closest("[hidden],[inert],[aria-hidden=true i]").length&&!$(el).parents().add(el).toArray().some(n=>

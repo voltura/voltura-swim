@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { fetchSwimProgramme } from "./swim-organisers-pdf.mjs";
 import { isDeepStrictEqual as same } from "node:util";
 import { load } from "cheerio";
 import { reviewedArticleFingerprint } from "./nordic-review-article-source.mjs";
@@ -27,35 +29,73 @@ const specs=[
     evidence:[identity,"Saunat ovat käytössä kesäkaudella. Saunavuorot tulevat varattavaksi Varaamo-palveluun vuosittain maalis-huhtikuussa. Tarkemmat ajankohdat julkaistaan Varaamossa niiden varmistuttua."],
     text:"Vuokrasauna on käytössä vain kesäkaudella. Varaamo julkaisee varausajankohdat maalis–huhtikuussa; vuoden 2027 tarkkoja saunavuoroja ei ole vahvistettu."})),
 
+  ...[
+    ["fi-kaunissaaren-niemen-sauna-helsinki","Niemen sauna (Kaunissaari)",false,"NIEMENSAUNA",islandExceptions,"Yleinen saunavuoro"],
+    ["fi-kaunissaaren-perhesauna-helsinki","Perhesauna (Kaunissaari)",true,"PERHESAUNA",[],"Vuokrasauna"],
+  ].map(([id,name,reserved,identity,exceptions,label])=>({id,name,reserved,exceptions,label,address:"Kaunissaari, Helsinki",operator:"Kaunissaaren Ravintola & Retkikeskus",code:"091",environment:"indoor",
+    url:"https://www.kaunissaarenravintola.fi/uusi-sivu",website:"https://www.kaunissaarenravintola.fi/uusi-sivu",
+    from:reviewed,to:"2027-01-31",title:"Saunat | kaunissaarenravintola",
+    digest:"c645150ae6dbaa70222b30d5a8a24513b7bdf822e487477c145b3e94329bfaed",
+    evidence:[identity,"Kaunissaaren saunat (Niemen sauna ja Perhesauna) ovat vuokrattavissa yksityiskäyttöön kaikkina ravintolan aukiolopäivinä.","Ravintola & retkikeskuksesta noudat rannekkeen aina vain saman päivän yleisösaunavuoroille."],
+    supplement:{url:"https://www.kaunissaarenravintola.fi/",title:"kaunissaarenravintola",digest:"34a1110de728f268200411ac301739ac7e894a31288e45366bd6eaa1bcaf2342",
+      evidence:["Nyt kaunissaari rauhoittuu talviunille.","RAVINTOLA & RETKIKESKUS SULJETTU AVAAMME JÄLLEEN TOUKOKUUSSA 2027"]},
+    text:"Kaunissaaren saunakauden 2026 palvelut ovat päättyneet. Vuokrasaunat ovat käytössä ravintolan aukiolopäivinä ja yleisösaunojen rannekkeet noudetaan ravintolasta. Ravintola ja retkikeskus on suljettu toukokuuhun 2027; saunojen tarkkoja avauspäiviä ei ole ilmoitettu."})),
+
+  {id:"fi-ohrasaaren-sauna-sysma",name:"Ohrasaaren sauna",operator:"Sysmän kunta",code:"781",address:"Ohrasaarentie 11, Sysmä",environment:"mixed",reserved:true,
+    url:"https://sysma.fi/ohrasaari/",website:"https://sysma.fi/ohrasaari/",from:reviewed,to:"2027-03-31",label:"Vuokrasauna",facilityOnly:true,previousCheckedAt:"2026-12-12T05:38:00.000Z",
+    title:"Ohrasaari - Sysmä",digest:"e16ab450544a7a4fd7429459c3190de51e724968c2bbc76d4f76dcb52fffa685",
+    evidence:["Kuntalaiset, vapaa-ajan asukkaat sekä matkailijat voivat vuokrata saaressa sijaitsevaa saunaa.","Katso Ohrasaaren saunan säännöt."],
+    // Current linked May 2026 rules: April–October only, no winter use.
+    // The full reviewed PDF is validated by bytes, not an extracted fragment.
+    supplement:{url:"https://sysma.fi/wp-content/uploads/2026/05/Ohrasaaren-sauna-saannot.pdf",pdf:true,digest:"aa163d24cbf62ab34c10edeafabc5bb20146c6c32662e5f414385dac9fb8f69b"},
+    text:"Ohrasaaren vuokrasauna on suljettu talvikaudella. Kunnan sääntöjen mukaan saunaa voi käyttää huhti–lokakuussa hyväksytyllä varauksella klo 8–24; yöpyminen ei ole sallittua. Tarkista vapaa varaustilanne kunnan asiointipisteestä. Saunan sulku ei koske yleistä ulkoilualuetta; uimaveden aukioloa ei ole vahvistettu."},
+
 ];
-function closure(spec) {return {from:spec.from,to:spec.to,text:spec.text,url:spec.url};}
-function programme(spec,source) {return {hours:[hoursEntry(spec.label??"Yleinen saunavuoro","swim",Array.from({length:7},()=>[]),spec.from,spec.to,source)],exceptions:spec.exceptions??[]};}
+function closure(spec) {return {from:spec.from,to:spec.to,text:spec.text,url:spec.supplement?.url??spec.url};}
+function programme(spec,source) {return {hours:[{...hoursEntry(spec.label??"Yleinen saunavuoro","swim",Array.from({length:7},()=>[]),spec.from,spec.to,source),...(spec.facilityOnly&&{facilityOnly:true})}],exceptions:spec.exceptions??[],...(spec.supplement&&{hoursSupplement:{url:spec.supplement.url,checkedAt:source.checkedAt}})};}
 export const seasonalSaunaClosurePools=specs.map(spec=>({
-  id:spec.id,url:spec.url,through:spec.to,
+  id:spec.id,url:spec.url,through:spec.to,...(spec.supplement&&{extraUrl:spec.supplement.url}),
+  ...(spec.supplement?.pdf&&{extra:({fetchImpl})=>fetchSwimProgramme(spec.supplement.url,fetchImpl)}),
   matches(f,s) {
     return f.id===spec.id && f.name===spec.name && (f.operator??"")===spec.operator && f.municipalityCode===spec.code &&
       f.sections.length===1 && s.id===spec.id && s.name===spec.name && s.address===spec.address && s.website===spec.website &&
       s.environment===spec.environment && Boolean(s.reservationOnly)===spec.reserved && !s.memberSwimming && !s.nonPublicAccess && !f.upcoming;
   },
-  parse(html,source,id) {
+  parse(html,source,id,extraHtml) {
     const day=dateIn(source);
     if(id!==spec.id || source.url!==spec.url || day<reviewed || day>spec.to ||
       load(html)("[role=alert],meta[http-equiv=refresh i]").length) throw Error("Seasonal sauna closure identity/edition changed");
     const a=reviewedArticleFingerprint(html,spec.url);
     if(a.digest!==spec.digest || a.title!==spec.title || !spec.evidence.every(x=>a.text.includes(x))) throw Error("Seasonal sauna closure notice changed");
+    if(spec.supplement) {
+      const extra=spec.supplement;
+      if(extra.pdf) {
+        const $=load(html);
+        const links=$("a[href]").toArray().filter(el=>$(el).attr("href")===extra.url&&$(el).text().trim()==="Ohrasaaren saunan säännöt"&&
+          !$(el).closest("[hidden],[inert],[aria-hidden=true i]").length);
+        if(links.length!==1||!(extraHtml instanceof Uint8Array)||extraHtml.byteLength>500000||
+          new TextDecoder().decode(extraHtml.subarray(0,5))!=="%PDF-"||
+          createHash("sha256").update(extraHtml).digest("hex")!==extra.digest) throw Error("Seasonal sauna linked rules changed");
+      } else {
+        if(typeof extraHtml!=="string"||load(extraHtml)("[role=alert],meta[http-equiv=refresh i]").length) throw Error("Seasonal sauna closure supplement missing");
+        const b=reviewedArticleFingerprint(extraHtml,extra.url);
+        if(b.digest!==extra.digest||b.title!==extra.title||!extra.evidence.every(x=>b.text.includes(x))) throw Error("Seasonal sauna closure supplement changed");
+      }
+    }
     return programme(spec,source);
   },
   ownsPrevious(s,result,now) {
-    if(s.holidays?.length||!same(s.exceptions??[],spec.exceptions??[])||s.sources.hoursSupplement||s.sources.specialHours) return false;
+    if(s.holidays?.length||!same(s.exceptions??[],spec.exceptions??[])||s.sources.specialHours) return false;
     const h=s.sources.hours;
-    if(h?.checkedAt==="" && h.url===spec.website && !s.hours.length &&
-       !s.closure && !s.sources.status) return true;
+    if((h?.checkedAt===""||spec.previousCheckedAt&&h?.checkedAt===spec.previousCheckedAt) && h.url===spec.website && !s.hours.length &&
+       !s.closure && !s.sources.status && !s.sources.hoursSupplement) return true;
     return h?.url===spec.url && Date.parse(h.checkedAt)<=+new Date(now) &&
-      same(s.hours,programme(spec,h).hours) && same(s.closure,closure(spec)) && s.sources.status?.url===spec.url &&
+      same(s.hours,programme(spec,h).hours) && same(s.closure,closure(spec)) && s.sources.status?.url===(spec.supplement?.url??spec.url) &&
+      (spec.supplement?s.sources.hoursSupplement?.url===spec.supplement.url&&s.sources.hoursSupplement.checkedAt===h.checkedAt:!s.sources.hoursSupplement) &&
       Date.parse(s.sources.status.checkedAt)<=+new Date(now) && same(result.exceptions,spec.exceptions??[]);
   },
   visitor(s,source) {
     return {fields:{closure:closure(spec),visit:{...s.visit,notes:[...new Set([...(s.visit?.notes??[]),spec.text])],links:s.visit?.links??[]}},
-      sources:{status:source,visit:source}};
+      sources:{status:{...source,url:spec.supplement?.url??source.url},visit:source}};
   },
 }));

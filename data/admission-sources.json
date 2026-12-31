@@ -461,6 +461,52 @@
       "title": "Priser och badentré",
       "prices": true,
       "heading": "Enkelbiljett bad"
+    },
+    {
+      "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/alnobadet",
+      "title": "Månadskort bad (gäller kommunens anläggningar, ej Himlabadet; chipkort tillkommer)",
+      "selector": "html:has(head link[rel=canonical][href='https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/alnobadet']) main:has(h1:contains('Alnöbadet')):has(p:contains('Våra årskort, månadskort och klippkort gäller på alla anläggningar, dock ej Himlabadet.'))",
+      "heading": "Månadskort bad",
+      "rows": "li,p",
+      "prices": true,
+      "priceRows": "^(?:4–19 år|Vuxen): \\d[\\d ]* kronor[.]?$",
+      "requiredPriceRows": 2,
+      "terms": "^Månads[\\u00ad]?kortet är personligt och gäller en månad från inköpsdatum[.]?$",
+      "requireTerms": true
+    },
+    {
+      "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/alnobadet",
+      "title": "Klippkort bad, 12 gånger (gäller kommunens anläggningar, ej Himlabadet; chipkort tillkommer)",
+      "selector": "html:has(head link[rel=canonical][href='https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/alnobadet']) main:has(h1:contains('Alnöbadet')):has(p:contains('Våra årskort, månadskort och klippkort gäller på alla anläggningar, dock ej Himlabadet.'))",
+      "heading": "Klippkort bad",
+      "rows": "li,p",
+      "prices": true,
+      "priceRows": "^(?:Klippkort 12 gånger, )?(?:4–19 år|vuxen|student och pensionär): \\d[\\d ]* kronor[.]?$",
+      "requiredPriceRows": 3,
+      "terms": "^Klippkortet är personligt och gäller ett år från inköpsdatum[.]$",
+      "requireTerms": true
+    },
+    {
+      "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/alnobadet",
+      "title": "Årskort bad (gäller kommunens anläggningar, ej Himlabadet)",
+      "selector": "html:has(head link[rel=canonical][href='https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/alnobadet']) main:has(h1:contains('Alnöbadet')):has(p:contains('Våra årskort, månadskort och klippkort gäller på alla anläggningar, dock ej Himlabadet.'))",
+      "heading": "Årskort bad",
+      "rows": "li,p",
+      "prices": true,
+      "priceRows": "^(?:[34]–19 år|Vuxen): \\d[\\d ]* kronor[.]?$",
+      "requiredPriceRows": 2,
+      "terms": "^Årskortet är personligt och gäller 14 öppna verksamhetsmånader[.]$",
+      "requireTerms": true
+    },
+    {
+      "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/alnobadet",
+      "title": "Ledarledd träning i vatten – avgift (ej vanlig entré)",
+      "selector": "html:has(head link[rel=canonical][href='https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/alnobadet']) main:has(h1:contains('Alnöbadet')):has(p:contains('Våra årskort, månadskort och klippkort gäller på alla anläggningar, dock ej Himlabadet.'))",
+      "heading": "Ledarledd träning i vatten",
+      "rows": "li",
+      "prices": true,
+      "priceRows": "^(?:Enkelbiljett|Klippkort,? 12 gånger|Årskort inklusive bad|Minisim, 8 tillfällen): \\d[\\d ]* kronor[.]?$",
+      "requiredPriceRows": 4
     }
   ],
   "alsens-badhus": [
@@ -1504,6 +1550,22 @@
       "priceRows": "^(?:12-kort|3-mån kort|6-mån kort|Årskort)",
       "prices": true,
       "requiredPriceRows": 12
+    },
+    {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/bolidens-badhus",
+      "title": "Vattengymnastik – träningsavgift (inte vanlig badentré)",
+      "format": "skellefteaTraining",
+      "skellefteaVenue": "bolidens-badhus",
+      "skellefteaTraining": "water",
+      "requiredPriceRows": 10
+    },
+    {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/bolidens-badhus",
+      "title": "Allkort – bad och träning",
+      "format": "skellefteaTraining",
+      "skellefteaVenue": "bolidens-badhus",
+      "skellefteaTraining": "all",
+      "requiredPriceRows": 4
     }
   ],
   "bollnas-simhall": [
@@ -1820,6 +1882,22 @@
       "priceRows": "^(?:12-kort|3-mån kort|6-mån kort|Årskort)",
       "prices": true,
       "requiredPriceRows": 12
+    },
+    {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/burea-badhus",
+      "title": "Vattengymnastik – träningsavgift (inte vanlig badentré)",
+      "format": "skellefteaTraining",
+      "skellefteaVenue": "burea-badhus",
+      "skellefteaTraining": "water",
+      "requiredPriceRows": 10
+    },
+    {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/burea-badhus",
+      "title": "Allkort – bad och träning",
+      "format": "skellefteaTraining",
+      "skellefteaVenue": "burea-badhus",
+      "skellefteaTraining": "all",
+      "requiredPriceRows": 4
     }
   ],
   "burlovsbadet": [
@@ -1872,6 +1950,22 @@
       "priceRows": "^(?:12-kort|3-mån kort|6-mån kort|Årskort)",
       "prices": true,
       "requiredPriceRows": 12
+    },
+    {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/burtrask-badhus",
+      "title": "Vattengymnastik – träningsavgift (inte vanlig badentré)",
+      "format": "skellefteaTraining",
+      "skellefteaVenue": "burtrask-badhus",
+      "skellefteaTraining": "water",
+      "requiredPriceRows": 10
+    },
+    {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/burtrask-badhus",
+      "title": "Allkort – bad och träning",
+      "format": "skellefteaTraining",
+      "skellefteaVenue": "burtrask-badhus",
+      "skellefteaTraining": "all",
+      "requiredPriceRows": 4
     }
   ],
   "byske-badhus": [
@@ -1910,6 +2004,22 @@
       "priceRows": "^(?:12-kort|3-mån kort|6-mån kort|Årskort)",
       "prices": true,
       "requiredPriceRows": 12
+    },
+    {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/byske-badhus",
+      "title": "Vattengymnastik – träningsavgift (inte vanlig badentré)",
+      "format": "skellefteaTraining",
+      "skellefteaVenue": "byske-badhus",
+      "skellefteaTraining": "water",
+      "requiredPriceRows": 10
+    },
+    {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/byske-badhus",
+      "title": "Allkort – bad och träning",
+      "format": "skellefteaTraining",
+      "skellefteaVenue": "byske-badhus",
+      "skellefteaTraining": "all",
+      "requiredPriceRows": 4
     }
   ],
   "byske-utebad": [
@@ -2605,6 +2715,62 @@
       "heading": "Morgonrelax",
       "terms": "^Vi har morgonrelax på torsdagar klockan 6[.]30–10[.]00[.] Senast inträde klockan 8[.]30, därefter gäller ordinarie entrépris[.] Åldersgräns 18 år[.]$",
       "requireTerms": true
+    },
+    {
+      "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/vara-priser/",
+      "title": "Badkort 1 och 4 månader – gäller Fjärran Höjderbadet och Valbobadet",
+      "selector": "html:has(head link[rel=canonical][href='https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/vara-priser/']) main:has(h1:contains('Våra priser')):has(li:contains('Badkorten är giltiga på Fjärran Höjderbadet och Valbobadet.'))",
+      "heading": "Kort och medlemskap",
+      "rows": "tr,p,li",
+      "prices": true,
+      "priceColumns": [
+        "Vuxen",
+        "12–20 år",
+        "7–11 år",
+        "Student",
+        "Pensionär"
+      ],
+      "priceRows": "^(?:1 månad bad|4 månader bad) [(](?:Vuxen|12–20 år|7–11 år|Student|Pensionär)[)] – \\d[\\d ]* kronor$",
+      "requiredPriceRows": 10,
+      "terms": "^(?:Badkorten är giltiga på Fjärran Höjderbadet och Valbobadet[.]|En engångsavgift på \\d+ kronor för ett passerkort tillkommer[.])$",
+      "requireTerms": true
+    },
+    {
+      "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/vara-priser/",
+      "title": "Badkort 12 månader – gäller Fjärran Höjderbadet och Valbobadet",
+      "selector": "html:has(head link[rel=canonical][href='https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/vara-priser/']) main:has(h1:contains('Våra priser')):has(li:contains('Badkorten är giltiga på Fjärran Höjderbadet och Valbobadet.'))",
+      "heading": "Kort och medlemskap",
+      "rows": "tr,p,li",
+      "prices": true,
+      "priceColumns": [
+        "Vuxen",
+        "12–20 år",
+        "7–11 år",
+        "Student",
+        "Pensionär"
+      ],
+      "priceRows": "^12 månader bad [(](?:Vuxen|12–20 år|7–11 år|Student|Pensionär)[)] – \\d[\\d ]* kronor$",
+      "requiredPriceRows": 5,
+      "terms": "^(?:Badkorten är giltiga på Fjärran Höjderbadet och Valbobadet[.]|En engångsavgift på \\d+ kronor för ett passerkort tillkommer[.])$",
+      "requireTerms": true
+    },
+    {
+      "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/vara-priser/",
+      "title": "Babysim våren 2027, omgång 1 – kursavgift för 8 tillfällen",
+      "advertisedAt": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/bada-och-simma/babysim/",
+      "requiredPriceRows": 2,
+      "validTo": "2027-01-17",
+      "format": "gavleBabysim",
+      "gavleRound": 1
+    },
+    {
+      "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/vara-priser/",
+      "title": "Babysim våren 2027, omgång 2 – kursavgift för 8 tillfällen",
+      "advertisedAt": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/bada-och-simma/babysim/",
+      "requiredPriceRows": 2,
+      "validTo": "2027-03-21",
+      "format": "gavleBabysim",
+      "gavleRound": 2
     }
   ],
   "fjarran-hojderbadet-utomhus": [
@@ -2802,6 +2968,19 @@
       "rows": "p,li",
       "lineBreakRows": true,
       "priceRows": "^(?:Vuxna|Pensionärer|Barn (?:4|mellan 4|i åldern 0|under 4))"
+    },
+    {
+      "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/gammelstads-badhus.html",
+      "title": "Säsongskort (alla Luleås badhus) och 4-månaderskort",
+      "selector": "html:has(head link[rel=canonical][href='/uppleva--gora/idrott-och-motion/bad/gammelstads-badhus.html']) main:has(h1:contains('Gammelstads badhus'))",
+      "caption": "Priser för säsongskort på Luleå kommuns badhus",
+      "prices": true,
+      "priceColumns": [
+        "Säsongskort (gäller badets öppna månader i 1 år)",
+        "4-månaderskort"
+      ],
+      "priceRows": "^Liten familj ?[(]1 vuxen, x barn[)][ ]|^(?:Vuxen|Pensionär|Barn 4–17 år)[ ]",
+      "requiredPriceRows": 7
     }
   ],
   "garden-spa-ronneby-brunn": [
@@ -4056,6 +4235,19 @@
       "rows": "p,li",
       "lineBreakRows": true,
       "priceRows": "^(?:Vuxna|Pensionärer|Barn (?:4|mellan 4|i åldern 0|under 4))"
+    },
+    {
+      "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/hertso-badhus.html",
+      "title": "Säsongskort (alla Luleås badhus) och 4-månaderskort",
+      "selector": "html:has(head link[rel=canonical][href='/uppleva--gora/idrott-och-motion/bad/hertso-badhus.html']) main:has(h1:contains('Hertsö badhus'))",
+      "caption": "Priser för säsongskort på Luleå kommuns badhus",
+      "prices": true,
+      "priceColumns": [
+        "Säsongskort (gäller badets öppna månader i 1 år)",
+        "4-månaderskort"
+      ],
+      "priceRows": "^Liten familj ?[(]1 vuxen, x barn[)][ ]|^(?:Vuxen|Pensionär|Barn 4–17 år)[ ]",
+      "requiredPriceRows": 7
     }
   ],
   "himlabadet": [
@@ -6982,6 +7174,52 @@
       "selector": "#h-Bad + ul",
       "rows": "li",
       "priceRows": "^(?:Barn|4–19|Student|Vuxen|En vuxen|Två vuxna)"
+    },
+    {
+      "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/njurundahallen",
+      "title": "Månadskort bad (gäller kommunens anläggningar, ej Himlabadet; chipkort tillkommer)",
+      "selector": "html:has(head link[rel=canonical][href='https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/njurundahallen']) main:has(h1:contains('Njurundahallen')):has(p:contains('Våra årskort, månadskort och klippkort gäller på alla anläggningar, dock ej Himlabadet.'))",
+      "heading": "Månadskort bad",
+      "rows": "li,p",
+      "prices": true,
+      "priceRows": "^(?:4–19 år|Vuxen): \\d[\\d ]* kronor[.]?$",
+      "requiredPriceRows": 2,
+      "terms": "^Månads[\\u00ad]?kortet är personligt och gäller en månad från inköpsdatum[.]?$",
+      "requireTerms": true
+    },
+    {
+      "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/njurundahallen",
+      "title": "Klippkort bad, 12 gånger (gäller kommunens anläggningar, ej Himlabadet; chipkort tillkommer)",
+      "selector": "html:has(head link[rel=canonical][href='https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/njurundahallen']) main:has(h1:contains('Njurundahallen')):has(p:contains('Våra årskort, månadskort och klippkort gäller på alla anläggningar, dock ej Himlabadet.'))",
+      "heading": "Klippkort bad",
+      "rows": "li,p",
+      "prices": true,
+      "priceRows": "^(?:Klippkort 12 gånger, )?(?:4–19 år|vuxen|student och pensionär): \\d[\\d ]* kronor[.]?$",
+      "requiredPriceRows": 3,
+      "terms": "^Klippkortet är personligt och gäller ett år från inköpsdatum[.]$",
+      "requireTerms": true
+    },
+    {
+      "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/njurundahallen",
+      "title": "Årskort bad (gäller kommunens anläggningar, ej Himlabadet)",
+      "selector": "html:has(head link[rel=canonical][href='https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/njurundahallen']) main:has(h1:contains('Njurundahallen')):has(p:contains('Våra årskort, månadskort och klippkort gäller på alla anläggningar, dock ej Himlabadet.'))",
+      "heading": "Årskort bad",
+      "rows": "li,p",
+      "prices": true,
+      "priceRows": "^(?:[34]–19 år|Vuxen): \\d[\\d ]* kronor[.]?$",
+      "requiredPriceRows": 2,
+      "terms": "^Årskortet är personligt och gäller 12 öppna verksamhetsmånader[.]$",
+      "requireTerms": true
+    },
+    {
+      "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/njurundahallen",
+      "title": "Ledarledd träning – avgift (ej vanlig entré)",
+      "selector": "html:has(head link[rel=canonical][href='https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/njurundahallen']) main:has(h1:contains('Njurundahallen')):has(p:contains('Våra årskort, månadskort och klippkort gäller på alla anläggningar, dock ej Himlabadet.'))",
+      "heading": "Ledarledd träning",
+      "rows": "li",
+      "prices": true,
+      "priceRows": "^(?:Enkelbiljett|Klippkort: 12 gånger|Årskort inklusive bad): \\d[\\d ]* kronor[.]?$",
+      "requiredPriceRows": 3
     }
   ],
   "nolhaga-parkbad": [
@@ -7854,6 +8092,19 @@
       "rows": "p,li",
       "lineBreakRows": true,
       "priceRows": "^(?:Vuxna|Pensionärer|Barn (?:4|mellan 4|i åldern 0|under 4))"
+    },
+    {
+      "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/pontusbadet.html",
+      "title": "Säsongskort (alla Luleås badhus) och 4-månaderskort",
+      "selector": "html:has(head link[rel=canonical][href='/uppleva--gora/idrott-och-motion/bad/pontusbadet.html']) main:has(h1:contains('Pontusbadet'))",
+      "caption": "Priser för säsongskort på Luleå kommuns badhus",
+      "prices": true,
+      "priceColumns": [
+        "Säsongskort (gäller badets öppna månader i 1 år)",
+        "4-månaderskort"
+      ],
+      "priceRows": "^Liten familj ?[(]1 vuxen, x barn[)][ ]|^(?:Vuxen|Pensionär|Barn 4–17 år)[ ]",
+      "requiredPriceRows": 7
     }
   ],
   "quality-hotel-oresund-rooftop-spa": [
@@ -7925,6 +8176,19 @@
       "rows": "p,li",
       "lineBreakRows": true,
       "priceRows": "^(?:Vuxna|Pensionärer|Barn (?:4|mellan 4|i åldern 0|under 4))"
+    },
+    {
+      "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/ranea-badhus.html",
+      "title": "Råneå badhus – säsongskort och 4-månaderskort",
+      "selector": "html:has(head link[rel=canonical][href='/uppleva--gora/idrott-och-motion/bad/ranea-badhus.html']) main:has(h1:contains('Råneå badhus'))",
+      "caption": "Priser för säsongskort på Råneå badhus",
+      "prices": true,
+      "priceColumns": [
+        "Säsongskort (gäller badets öppna månader i 1 år)",
+        "4-månaderskort"
+      ],
+      "priceRows": "^Familj [(]2 vuxna, x barn[)][ ]|^Liten familj ?[(]1 vuxen, x barn[)][ ]|^(?:Vuxen|Pensionär|Barn 4–17 år)[ ]",
+      "requiredPriceRows": 8
     }
   ],
   "ranepoolen": [
@@ -9002,6 +9266,52 @@
       "rows": "li,p",
       "lineBreakRows": true,
       "priceRows": "^(?:Barn under 4 år|Pensionärssim vissa dagar|4–19 år|Student och pensionär|Vuxen|En vuxen med egna barn|Två vuxna med egna barn)"
+    },
+    {
+      "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/stodehuset",
+      "title": "Månadskort bad (gäller kommunens anläggningar, ej Himlabadet; chipkort tillkommer)",
+      "selector": "html:has(head link[rel=canonical][href='https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/stodehuset']) main:has(h1:contains('Stödehuset')):has(p:contains('Våra årskort, månadskort och klippkort gäller på alla anläggningar, dock ej Himlabadet.'))",
+      "heading": "Månadskort bad",
+      "rows": "li,p",
+      "prices": true,
+      "priceRows": "^(?:4–19 år|Vuxen): \\d[\\d ]* kronor[.]?$",
+      "requiredPriceRows": 2,
+      "terms": "^Månads[\\u00ad]?kortet är personligt och gäller en månad från inköpsdatum[.]?$",
+      "requireTerms": true
+    },
+    {
+      "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/stodehuset",
+      "title": "Klippkort bad, 12 gånger (gäller kommunens anläggningar, ej Himlabadet; chipkort tillkommer)",
+      "selector": "html:has(head link[rel=canonical][href='https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/stodehuset']) main:has(h1:contains('Stödehuset')):has(p:contains('Våra årskort, månadskort och klippkort gäller på alla anläggningar, dock ej Himlabadet.'))",
+      "heading": "Klippkort bad",
+      "rows": "li,p",
+      "prices": true,
+      "priceRows": "^(?:Klippkort 12 gånger, )?(?:4–19 år|vuxen|student och pensionär): \\d[\\d ]* kronor[.]?$",
+      "requiredPriceRows": 3,
+      "terms": "^Klippkortet är personligt och gäller ett år från inköpsdatum[.]$",
+      "requireTerms": true
+    },
+    {
+      "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/stodehuset",
+      "title": "Årskort bad (gäller kommunens anläggningar, ej Himlabadet)",
+      "selector": "html:has(head link[rel=canonical][href='https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/stodehuset']) main:has(h1:contains('Stödehuset')):has(p:contains('Våra årskort, månadskort och klippkort gäller på alla anläggningar, dock ej Himlabadet.'))",
+      "heading": "Årskort bad",
+      "rows": "li,p",
+      "prices": true,
+      "priceRows": "^(?:[34]–19 år|Vuxen): \\d[\\d ]* kronor[.]?$",
+      "requiredPriceRows": 2,
+      "terms": "^Årskortet är personligt och gäller 12 öppna verksamhetsmånader[.]$",
+      "requireTerms": true
+    },
+    {
+      "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/stodehuset",
+      "title": "Ledarledd träning i vatten – avgift (ej vanlig entré)",
+      "selector": "html:has(head link[rel=canonical][href='https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/stodehuset']) main:has(h1:contains('Stödehuset')):has(p:contains('Våra årskort, månadskort och klippkort gäller på alla anläggningar, dock ej Himlabadet.'))",
+      "heading": "Ledarledd träning i vatten",
+      "rows": "li",
+      "prices": true,
+      "priceRows": "^(?:Enkelbiljett|Klippkort,? 12 gånger|Årskort inklusive bad|Minisim, 8 tillfällen): \\d[\\d ]* kronor[.]?$",
+      "requiredPriceRows": 3
     }
   ],
   "stora-bla-tanumstrand": [
@@ -10199,6 +10509,62 @@
       "labelColumn": "Ålder",
       "priceRows": "^(?:Barn|Ungdom|Vuxen|Studerande|Pensionär)",
       "prices": true
+    },
+    {
+      "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/vara-priser/",
+      "title": "Badkort 1 och 4 månader – gäller Fjärran Höjderbadet och Valbobadet",
+      "selector": "html:has(head link[rel=canonical][href='https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/vara-priser/']) main:has(h1:contains('Våra priser')):has(li:contains('Badkorten är giltiga på Fjärran Höjderbadet och Valbobadet.'))",
+      "heading": "Kort och medlemskap",
+      "rows": "tr,p,li",
+      "prices": true,
+      "priceColumns": [
+        "Vuxen",
+        "12–20 år",
+        "7–11 år",
+        "Student",
+        "Pensionär"
+      ],
+      "priceRows": "^(?:1 månad bad|4 månader bad) [(](?:Vuxen|12–20 år|7–11 år|Student|Pensionär)[)] – \\d[\\d ]* kronor$",
+      "requiredPriceRows": 10,
+      "terms": "^(?:Badkorten är giltiga på Fjärran Höjderbadet och Valbobadet[.]|En engångsavgift på \\d+ kronor för ett passerkort tillkommer[.])$",
+      "requireTerms": true
+    },
+    {
+      "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/vara-priser/",
+      "title": "Badkort 12 månader – gäller Fjärran Höjderbadet och Valbobadet",
+      "selector": "html:has(head link[rel=canonical][href='https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/vara-priser/']) main:has(h1:contains('Våra priser')):has(li:contains('Badkorten är giltiga på Fjärran Höjderbadet och Valbobadet.'))",
+      "heading": "Kort och medlemskap",
+      "rows": "tr,p,li",
+      "prices": true,
+      "priceColumns": [
+        "Vuxen",
+        "12–20 år",
+        "7–11 år",
+        "Student",
+        "Pensionär"
+      ],
+      "priceRows": "^12 månader bad [(](?:Vuxen|12–20 år|7–11 år|Student|Pensionär)[)] – \\d[\\d ]* kronor$",
+      "requiredPriceRows": 5,
+      "terms": "^(?:Badkorten är giltiga på Fjärran Höjderbadet och Valbobadet[.]|En engångsavgift på \\d+ kronor för ett passerkort tillkommer[.])$",
+      "requireTerms": true
+    },
+    {
+      "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/vara-priser/",
+      "title": "Babysim våren 2027, omgång 1 – kursavgift för 8 tillfällen",
+      "advertisedAt": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/bada-och-simma/babysim/",
+      "requiredPriceRows": 2,
+      "validTo": "2027-01-17",
+      "format": "gavleBabysim",
+      "gavleRound": 1
+    },
+    {
+      "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/vara-priser/",
+      "title": "Babysim våren 2027, omgång 2 – kursavgift för 8 tillfällen",
+      "advertisedAt": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/bada-och-simma/babysim/",
+      "requiredPriceRows": 2,
+      "validTo": "2027-03-21",
+      "format": "gavleBabysim",
+      "gavleRound": 2
     }
   ],
   "valbobadet-utomhus": [

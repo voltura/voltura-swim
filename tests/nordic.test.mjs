@@ -1146,7 +1146,7 @@ test("Icelandic wiring registry covers the validated venues", async () => {
   // Supplemental evidence is restricted to the exact reviewed venues. Municipal holiday families share their bulletin.
   assert.deepEqual(
     icelandPools.filter(entry => entry.extraUrl).map(entry => entry.slug).sort(),
-    ["alftaneslaug", "asgardslaug", "bardslaug", "bjarnalaug", "bolungarvik", "brattahlid", "bylta", "djupivogur", "egilsstadir", "eskifjordur", "faskrudsfjordur", "fosshotel-reykholt-spa", "grandi-spa", "grettislaug", "grundarfjordur", "gudlaug", "gvendarlaug", "hreyfing-spa", "husavik", "hvammsvik", "lindin", "meisauna-akureyri", "midgardur-spa", "natura-spa", "nautholsvik", "raufarhofn", "reykjabod", "riverside-spa-selfoss", "seydisfjordur-sundholl", "skogarbod", "stefanslaug-nordfjordur", "sundholl-selfoss", "sundlaug-stokkseyrar", "sundlaugin-a-flateyri", "sundlaugin-a-sudureyri", "sundlaugin-a-thingeyri", "talknafjordur", "thingholt-spa", "thorlakshofn", "urridaholtslaug", "vogar", "vok-baths"],
+    ["alftaneslaug", "asgardslaug", "bardslaug", "bjarnalaug", "bolungarvik", "brattahlid", "bylta", "djupivogur", "egilsstadir", "eskifjordur", "faskrudsfjordur", "fosshotel-reykholt-spa", "grandi-spa", "grettislaug", "grundarfjordur", "gudlaug", "gvendarlaug", "heydalur", "hreyfing-spa", "husavik", "hvammsvik", "lindin", "meisauna-akureyri", "midgardur-spa", "natura-spa", "nautholsvik", "raufarhofn", "reykjabod", "riverside-spa-selfoss", "selarlaug", "seydisfjordur-sundholl", "skogarbod", "stefanslaug-nordfjordur", "sundholl-selfoss", "sundlaug-stokkseyrar", "sundlaugin-a-flateyri", "sundlaugin-a-sudureyri", "sundlaugin-a-thingeyri", "talknafjordur", "thingholt-spa", "thorlakshofn", "urridaholtslaug", "vogar", "vok-baths"],
   );
   for (const slugs of [
     ["eskifjordur", "faskrudsfjordur", "stefanslaug-nordfjordur"],
@@ -1610,6 +1610,8 @@ test("Finnish wiring registry covers the validated venues", async () => {
     "fi-kallvikin-talviuintipaikka-espoo",
     "fi-kankaanpaan-uimahalli",
     "fi-katinkullan-kylpyla",
+    "fi-kaunissaaren-niemen-sauna-helsinki",
+    "fi-kaunissaaren-perhesauna-helsinki",
     "fi-kaupinojan-sauna-tampere",
     "fi-kavalton-tilan-savusauna-kaarina",
     "fi-keinonkankaan-maauimala",
@@ -1667,6 +1669,7 @@ test("Finnish wiring registry covers the validated venues", async () => {
     "fi-niskalammen-rantasauna-puumala",
     "fi-nivalan-uimahalli-uikko",
     "fi-nokian-uimahalli",
+    "fi-ohrasaaren-sauna-sysma",
     "fi-oittaan-talviuintipaikka-espoo",
     "fi-olarin-uimahalli",
     "fi-olosauna",

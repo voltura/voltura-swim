@@ -32,3 +32,26 @@ test("Viola course official operator and exact named booking price agree",{
   assert.equal(violaOperatorProof(operator.replaceAll("Viola-Kodin","muu")),false);
   s.admission[0].prices=["Independent"];assert.equal(applyFinnishTicketPage(p,s,proof,now),false);
 });
+test("Viola baby and school prices compose in both orders and never replace altered offers",{
+  skip:process.env.VOLTURA_LIVE_FI_VIOLA_PRICE!=="1",
+},async()=>{
+  const babyUrl="https://tatu.fi/uimakoulut/lapsi-aikuinen/",now=new Date().toISOString();
+  const babyHtml=await fetchNordicSource(babyUrl,{retries:0});
+  const html=await fetchNordicSource(item.url,{retries:0});
+  const schoolProof=await item.read({url:item.url,html,checkedAt:now,ordinaryDownload:true,canStartSource:()=>true,readPage:u=>fetchNordicSource(u,{retries:0})});
+  for(const first of [babyUrl,item.url]){
+    const f=venue(), s=f.sections[0],pages=finnishTicketPages("fi",f,now,true);
+    const school=pages.find(p=>p.item===item),baby=pages.find(p=>p.url===babyUrl);
+    const a=first===babyUrl?baby:school,b=first===babyUrl?school:baby;
+    const source=p=>p.url===babyUrl?babyHtml:schoolProof;
+    assert.equal(applyFinnishTicketPage(a,s,source(a),now),true);
+    const previous=structuredClone(s.admission[0]);
+    assert.equal(applyFinnishTicketPage(b,s,source(b),now),true);
+    assert.deepEqual(s.admission[0],previous);
+    assert.equal(s.admission.length,2);
+    const altered=venue(), alt=altered.sections[0];
+    assert.equal(applyFinnishTicketPage(a,alt,source(a),now),true);
+    alt.admission[0].prices=["Independent"];
+    assert.equal(applyFinnishTicketPage(b,alt,source(b),now),false);
+  }
+});

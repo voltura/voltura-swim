@@ -2,6 +2,34 @@
 // A validTo limit keeps a term-specific offering from becoming a standing amenity.
 export const swimOrganiserReviews = [
   {
+    market:"dk",facilityId:"dk-ebeltoft-svoemmehal",sectionId:"dk-ebeltoft-svoemmehal",key:"classes",
+    destination:["Ebeltoft Svømmehal","","706","Ebeltoft Svømmehal","Østeralle 17, 8400 Ebeltoft","indoor",false],
+    website:"https://www.ebic.dk/",url:"https://www.ebeltoftsk.dk/",
+    checkedAt:"2026-12-31T16:25:11.857Z",validTo:"2027-01-31",
+    digest:"9a302c1359daffb4a73180725f13c68a6b4cb1ec088300aa641118eb7d578309",
+    proof:"Ebeltoft Svømmeklub tilbyder et varieret program for babyer, børn, unge og voksne, med undervisning på flere niveauer. Undervisningen foregår i Ebeltoft Svømmehal (EBIC) på hverdage fra mandag til fredag.",
+    guidance:"Ebeltoft Svømmeklub tilbyder svømmeundervisning på flere niveauer i EBIC for børn, unge og voksne. Se den aktuelle holdoversigt og tilmelding hos klubben; konkrete holdtider, kontingent og ledige pladser er ikke bekræftet.",
+  },
+  {
+    market:"dk",facilityId:"dk-ebeltoft-svoemmehal",sectionId:"dk-ebeltoft-svoemmehal",key:"babysim",
+    destination:["Ebeltoft Svømmehal","","706","Ebeltoft Svømmehal","Østeralle 17, 8400 Ebeltoft","indoor",false],
+    website:"https://www.ebic.dk/",url:"https://www.ebeltoftsk.dk/babysvoemning/",
+    checkedAt:"2026-12-31T16:25:11.818Z",validTo:"2027-01-31",
+    digest:"36ee997f70fa7060b2eca5920861f665418ebd4bd13c5838d42246d8d44df81a",
+    proof:"Baby er klar til svømning, når vægten er ca. 5 kg eller efter 8 uger, hvis det er mor der skal i vandet. Der er én forældre med i vandet ad gangen.",
+    guidance:"Ebeltoft Svømmeklub tilbyder 30 minutters instrueret babysvømning med én forælder i vandet, fra ca. 5 kg (efter 8 uger hvis mor skal i vandet); klubben kræver mindst badeble. Undervisningen foregår i EBIC. Se tilmelding hos klubben; holdtider, pris og plads er ikke bekræftet.",
+  },
+  {
+    market:"dk",facilityId:"dk-ulfborg-svoemmehal",sectionId:"dk-ulfborg-svoemmehal",key:"classes",
+    destination:["Ulfborg Svømmehal","","661","Ulfborg Svømmehal","Sportsvej 1, 6990 Ulfborg","indoor",false],
+    website:"https://sportogfritidholstebro.dk/svoemmehallen/",url:"https://ulfborgif.dk/tilmelding/svoemning/",
+    checkedAt:"2026-12-31T16:25:03.438Z",validTo:"2027-01-31",
+    digest:"f072ebd93c59ce703b7e1983b3a6fc15ee109750d549f8f6302811ca6270d748",
+    proof:"Sæson 2026-2027 er åben for tilmelding. Se sæsonlængde for de enkelte hold under tilmelding",
+    guidance:"Ulfborg IF Svømning har tilmelding til sæson 2026–2027; klubben henviser til svømmehallen i Vestjydsk Fritidscenter. Tilmeld og betal via klubben. De enkelte holds datoer, pris og ledige pladser skal kontrolleres hos arrangøren.",
+  },
+
+  {
     market:"dk",facilityId:"dk-nykoebing-sjaelland-svoemmehal",sectionId:"dk-nykoebing-sjaelland-svoemmehal",key:"classes",
     destination:["Nykøbing Sjælland Svømmehal","Odsherred Kommune","306","Nykøbing Sjælland Svømmehal","A Ladingsvej 1B, 4500 Nykøbing Sj","indoor",false],
     website:"https://www.odsherred.dk/da/kultur-og-fritid/fritid/svoemmehaller/nykoebing-sj/",
@@ -52,6 +80,24 @@ export const swimOrganiserReviews = [
     proof: "Simskolegrupperna på Svedenbadet bedrivs i stora bassängen. Undervisningen sker på grunt och djupt vatten. Kontakta SS04 kansli för förfrågningar om simskola på svedenbadet.",
     guidance: "Solna Sundbybergs Simsällskap (SS04) anger simskola för barn 7–11 år i Svedenbadets stora utomhusbassäng. Kontakta föreningens kansli om säsong, kursstart och plats; aktuella grupptider är inte verifierade.",
     digest: "c1f5ea8f9c4af1b5cd9b548cee06f76fa500dbc4a21c26ae6fb004e178df3dac",
+  },
+  {
+    market:"dk",facilityId:"dk-forum-faaborg-svoemmehal",sectionId:"dk-forum-faaborg-svoemmehal",key:"classes",
+    destination:["Forum Faaborg Svømmehal","","430","Forum Faaborg Svømmehal","Sundvænget 4, 5600 Faaborg","indoor",false],
+    website:"https://forumfaaborg.dk/svoemmehal/",url:"https://forumfaaborg.dk/hold-booking-svoemmehal/",
+    checkedAt:"2026-12-31T16:26:47.737Z",validTo:"2027-01-31",
+    digest:"69593daea2a3752bfdb21e1571f9c23e850afa276e8c696e0051e3503602257d",
+    proof:"Med flere forskellige hold på vores skema, kan du vælge mellem alt fra intensiv svømmetræning til afslappende wellness.",
+    guidance:"Forum Faaborg tilbyder hold i svømmehallen, bl.a. svømmetræning og vandtræning. Se den aktuelle holdplan via operatørens booking; tider, priser og ledige pladser skal kontrolleres der.",
+  },
+  {
+    market:"dk",facilityId:"dk-forum-faaborg-svoemmehal",sectionId:"dk-forum-faaborg-svoemmehal",key:"babysim",
+    destination:["Forum Faaborg Svømmehal","","430","Forum Faaborg Svømmehal","Sundvænget 4, 5600 Faaborg","indoor",false],
+    website:"https://forumfaaborg.dk/svoemmehal/",url:"https://forumfaaborg.halbooking.dk/newlook/proc_liste.asp?dato=06-01-2027&forrigetype=248&liste=liste1&scroll=0&seson=0",
+    checkedAt:"2026-12-31T16:26:59.896Z",validTo:"2027-01-12",
+    digest:"5f576ba089f691c41f0138f15bbc08b05f999dfb2b1268bf0495a6787d5cebb2",
+    proof:"Babysvømning -18 mdr. Tir 12. jan 2027 10:00 - 10:25 Svømmehal: Varmtvandsbassin",
+    guidance:"Forum Faaborgs booking viser instrueret babysvømning op til 18 mdr. i varmtvandsbassinet tirsdag 12. januar 2027 kl. 10–10.25 til 60 kr. Kontrollér aktuelle ledige pladser, aflysninger og tilmelding hos operatøren. Kun det viste hold er bekræftet.",
   },
   {
     market:"dk",facilityId:"dk-spjald-fritidscenter",sectionId:"dk-spjald-fritidscenter",key:"classes",

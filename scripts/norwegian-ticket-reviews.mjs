@@ -2,6 +2,12 @@ import {sonSpaPriceReview,svettSjoPriceReview} from "./norwegian-son-spa-prices.
 import {rjukanPriceReview} from "./norwegian-rjukan-price.mjs";
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const norwegianTicketReviews = [
+  { sectionId:"no-volla-svommehall",
+    destination:["Volla svømmehall","Triton Lillestrøm svømme- og triatlonklubb","3205","Volla svømmehall","Nittedalsgata 59, 2000 Lillestrøm","indoor",false],
+    url:"https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/volla-folkebad/",
+    checkedAt:"2026-12-31T16:21:43.304Z",digest:"9220e8ef7dcc14ae19703a900bfd8b58e1304926c1f1ae63799e1a57a110833a",
+    proofs:["Gratis tilbud om voksensvømming","Folkebad på søndager på Volla er utelukkende for kvinner.","Tilbudet er gratis (støttet av IMDi midler)"],
+    offer:{title:"Kommunalt gratistilbud",scope:"Voksensvømming tirsdag og kvinnesvømming søndag",prices:["Gratis voksensvømming tirsdag","Gratis kvinnesvømming søndag"],terms:["For andre folkebad må pris avklares hos arrangøren. Oppstart etter jul ikke bekreftet."]}},
   sonSpaPriceReview,svettSjoPriceReview,
   rjukanPriceReview,
   {sectionId:"no-kjole-haet",destination:["Kjøle Hæt","Helland badstuforening","1535","Kjøle Hæt","Hagneset, 6390 Vestnes","indoor",true],

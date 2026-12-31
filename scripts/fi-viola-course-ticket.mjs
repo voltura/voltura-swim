@@ -1,5 +1,5 @@
 import {nordicPageFingerprint} from "./nordic-page-fingerprint.mjs";
-const url="https://tatu.myclub.fi/flow/events/11837345";
+import {violaBabyUrl,violaBabyOffers,violaSchoolUrl as url,violaSchoolOffers} from "./fi-viola-course-offers.mjs";
 const article="https://tatu.fi/uimakoulut/uimarikoulu-6-12-v/";
 const checkedAt="2026-12-31T16:07:00Z";
 const title="Uimarikoulu - Viola-koti - Ma klo 18.15 (K2027)";
@@ -24,10 +24,8 @@ async function read({url:requested,html,checkedAt:at,ordinaryDownload,canStartSo
 export const violaCourseTicket={
   section:"fi-viola-kodin-uima-allas",owner:"Viola-kodin uima-allas",operator:"Viola-kotiyhdistys ry",code:"837",name:"Viola-kodin uima-allas",
   website:"https://api.lipas.fi/v1/sports-places/525517",address:"Juhlatalonkatu 4, 33100 Tampere",environment:"indoor",reservationOnly:true,
-  url,checkedAt,through:"2027-01-08",initialAdmission:[],initialAdmissionMayBeAbsent:true,offers:[],read,
+  url,checkedAt,through:"2027-01-08",initialAdmission:[],initialAdmissionMayBeAbsent:true,offers:violaSchoolOffers,read,
+  supplementalAdmission:{url:violaBabyUrl,offers:violaBabyOffers},
   verify(p,at){return p?.at===at&&p.verified===true;},
-  updated:[{title:"TaTU Tampereen uimarikoulu",scope:"Viola-kodin ohjattu maanantairyhmä, kevät 2027",
-    prices:["15 opetuskertaa (45 min) 215 €"],
-    terms:["11.1.–26.4.2027; ei uintia pääsiäisenä 29.3. Sisältää opetuksen, jäsenmaksun, vakuutuksen ja altaan käytön opetuksen aikana.",
-      "6–10-vuotiaille vesirohkeille lapsille. Ilmoittaudu viimeistään 8.1.2027; tarkista vapaat paikat. Kyseessä kurssimaksu, ei tavallinen yleisöuintilippu."]}],
+  updated:violaSchoolOffers,
 };

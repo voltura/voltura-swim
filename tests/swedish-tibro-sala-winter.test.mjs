@@ -16,7 +16,12 @@ test("Tibro lifts its private winter booking from dated operator evidence only",
   assert.equal(section.reservationOnly, true);
   assert.deepEqual(rows.get("2027-01-04"), [{ start: 480, end: 1200, restricted: true, note: "Förbokning krävs" }]);
   assert.deepEqual(rows.get("2027-01-06"), []);
-  assert.equal(rows.has("2026-12-24"), false);
+  assert.equal(rows.has("2026-12-24"), false); // covered by the explicit closure range
+  assert.deepEqual(hoursFor(section, section.hours[0], "2026-12-24"), []);
+  assert.deepEqual(hoursFor(section, section.hours[0], "2026-12-31"), []);
+  assert.deepEqual(hoursFor(section, section.hours[0], "2027-01-03"), []);
+  assert.deepEqual(hoursFor(section, section.hours[0], "2027-01-04"), rows.get("2027-01-04"));
+  assert.equal(hoursFor(section, section.hours[0], "2027-05-15"), null);
   assert.deepEqual(section.notices.map(n => [n.from, n.to]), [["2026-12-19", "2027-01-03"]]);
   assert.match(section.visit.notes.join(" "), /725 kr\/timme.*743 kr\/timme/u);
   const end = parse(source, "2027-05-13");

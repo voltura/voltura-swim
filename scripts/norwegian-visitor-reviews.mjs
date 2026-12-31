@@ -1,5 +1,14 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  // The operator redesigned its public page. Its earlier price/time details
+  // are no longer displayed; keep the prior source, but flag the uncertainty.
+  ...[undefined,{url:"https://www.tritonlillestrom.no/folkebad",checkedAt:"2026-12-11T15:46:36.177Z"}].map(prior=>({
+    sectionId:"no-skjetten-svommehall",website:"https://www.tritonlillestrom.no/folkebad",
+    destination:["Skjetten svømmehall","Skjetten svømmehall","3205","Skjetten svømmehall","Skjettenveien 78, 2013 Skjetten","indoor",false],
+    url:"https://www.tritonlillestrom.no/folkebad/",checkedAt:"2026-12-31T16:21:12.752Z",digest:"8e13626899a802e446c9108a57c3c11458c96bc74f51a4db509d46a913fe5059",
+    visitLinkTitle:"Triton – sjekk aktuell tid og pris",visitProof:"Se Triton Folkebad på Facebook for beskjeder, eller ring 63 84 40 40 for å sjekke tid, sted og pris før du drar.",
+    supplementalVisit:{prior,proof:"Se Triton Folkebad på Facebook for beskjeder, eller ring 63 84 40 40 for å sjekke tid, sted og pris før du drar.",note:"Tritons nye folkebadside oppgir ikke lenger konkret tidspunkt eller pris for Skjetten. Tidligere publiserte opplysninger for jul/nyttår er ikke bekreftet på nytt. Ring 63 84 40 40 eller se operatørens oppdateringer før besøk."}
+  })),
   // The actual gym operator publishes the exact pool-building address
   // and a distinct membership. The original building architect confirms
   // fitness facilities on its second floor (se-arkitektur.no/prosjekter/sunnmorsbadet).
@@ -2258,6 +2267,13 @@ export const norwegianVisitorReviews = [
     destination:["Undarheim symjehall","Kvinnherad kommune","4617","Undarheim symjehall","Røsslandsvegen 5, 5460 Husnes","indoor",false],
     url:"https://backoffice.anleggsregisteret.no/map-search",registryId:"44581",checkedAt:"2026-12-31T16:13:00.000Z",digest:"ea396912478dbdd46091e1ce3f564c26b1b2bfb751684b7e16742441d7793104",
     visitLinkTitle:"Anleggsregisteret – søk på anleggsnr. 44581",visitProof:"Undarheim skule, Husnes symjebasseng · anleggsnummer 44581",
+  },
+
+  { sectionId:"no-sorlandsbadet",website:"https://sorlandsbadet.no/",
+    destination:["Sørlandsbadet","Sørlandsbadet","4225","Sørlandsbadet","Agnefestveien 200, 4580 Lyngdal","indoor",false],
+    url:"https://backoffice.anleggsregisteret.no/map-search",registryId:"51814",checkedAt:"2026-12-31T16:17:19.569Z",
+    digest:"acd21633000a1db889484ac99c911666d4bbb6141ca3e0e8e9ea79c53383d952",
+    visitLinkTitle:"Anleggsregisteret – søk på anleggsnr. 51814",visitProof:"Sørlandsbadet 25m basseng · anleggsnummer 51814",
   },
 
 ];

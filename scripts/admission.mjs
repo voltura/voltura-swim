@@ -9,6 +9,8 @@ import { collectFilbornaAdmission } from "./filborna-admission.mjs";
 import { bokaSeAdmission } from "./boka-se-admission.mjs";
 import { collectMonaCourseAdmission } from "./mona-course-admission.mjs";
 import { parseVattenhusetCourses } from "./vattenhuset-course-admission.mjs";
+import { collectGavleBabysimAdmission } from "./gavle-babysim-admission.mjs";
+import { parseSkellefteaTrainingAdmission } from "./skelleftea-training-admission.mjs";
 import { collectTrampoolinCourseAdmission } from "./trampoolin-course-admission.mjs";
 import { collectAquaBarnCourseAdmission } from "./aquabarn-course-admission.mjs";
 import { collectMedleyCourseAdmission } from "./medley-course-admission.mjs";
@@ -326,6 +328,10 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
     values = await collectAquaBarnCourseAdmission(rule, fetchOfficial, today);
   } else if (active && rule.format === "trampoolinCourse") {
     values = await collectTrampoolinCourseAdmission(rule, fetchOfficial, today);
+  } else if (active && rule.format === "skellefteaTraining") {
+    values = parseSkellefteaTrainingAdmission(await fetchOfficial(rule.url), rule);
+  } else if (active && rule.format === "gavleBabysim") {
+    values = await collectGavleBabysimAdmission(rule, fetchOfficial);
   } else if (active && rule.format === "vattenhusetCourses") {
     values = parseVattenhusetCourses(await fetchOfficial(rule.url), rule, today);
   } else if (active && rule.format === "monaCourse") {

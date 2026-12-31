@@ -206,7 +206,8 @@ export const saunaRenewals = [
     name: "Merimaskun Rantamakasiini",
     environment: "indoor",
     url: "https://www.rantamakasiini.fi/",
-    proof: "5a7bf5dfa8c961df2ddd7ad8c8db1b07cbb11bcdb132cdd0489c2aca235ee2b4",
+    // Current holiday list and winter weekday programme reconfirmed.
+    proof: "51b13de9b487a1ad1e6d4cc972590e8ff8b3b9899e4b319be227e54b81f13de8",
     prior: "b8f3e673a48fcf366d78a4563edbd33bb52f270fb8925b98ba434246b0ab95c5",
     currentPrior:["ca53979f49a3b3d184e4365699306efd6424f3b1d6c4ec114eaf9b855044a4eb"],
     through: "2027-01-31",

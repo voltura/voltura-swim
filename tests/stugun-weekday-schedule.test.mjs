@@ -5,7 +5,7 @@ import {parseRegistered} from "../scripts/registered.mjs";
 import venues from "../data/registered-venues.json" with {type:"json"};
 const venue=venues.find(v=>v.id==="stuguns-inomhusbad");
 const html='<main><div class="sv-text-portlet"><h2>Inomhusbadet i Stugun</h2>'+
- "<p>7 oktober till och med 17 december 2026</p><p>14 januari till och med 24 april 2027</p>"+
+ "<p>Badet är öppet onsdagar och torsdagar.</p><p>7 oktober till och med 17 december 2026</p><p>14 januari till och med 24 april 2027</p>"+
  "<p>Badet är stängt röda dagar, skärtorsdagen 25 mars samt vecka 10 och 13.</p>"+
  "<h3>Onsdagar</h3><ul><li>Klockan 17:00-18:30 vuxensim/motionssim</li><li>Klockan 18:30 -20:00 bad för simkunniga barn/ungdomar</li></ul>"+
  "<p>Kassan stänger klockan 19:30</p><p>Badhuset stänger klockan 20:30</p>"+
@@ -16,7 +16,14 @@ test("Stugun keeps Wednesday swim groups separate from Thursday's family hours a
  const s=parse(html),ranges=d=>s.hours.map(g=>hoursFor(s,g,d)?.map(({start,end})=>[start,end])??null);
  assert.deepEqual(ranges("2026-12-16"),[[[1020,1110],[1110,1200]],[[1020,1170]]]);
  assert.deepEqual(ranges("2026-12-17"),[[[990,1140]],[[990,1110]]]);
- assert.deepEqual(ranges("2026-12-18"),[null,null]);
+ assert.deepEqual(ranges("2026-12-18"),[[],[]]);
+ assert.deepEqual(ranges("2026-12-31"),[[],[]]);
+ assert.deepEqual(ranges("2027-01-13"),[[],[]]);
+ assert.deepEqual(ranges("2027-01-14"),[[[990,1140]],[[990,1110]]]);
+ assert.deepEqual(ranges("2027-04-25"),[null,null]);
+ assert.deepEqual(ranges("2026-10-06"),[null,null]);
+ const noAnnouncement=parse(html.replace("<p>Badet är öppet onsdagar och torsdagar.</p>",""));
+ assert.deepEqual(noAnnouncement.hours.map(g=>hoursFor(noAnnouncement,g,"2026-12-31")),[null,null]);
  assert.throws(()=>parse(html.replace(/<li>Klockan 18:30.*?ungdomar<\/li>/u,"")),/Incomplete Stugun weekday/);
  assert.throws(()=>parse(html.replace("Kassan stänger klockan 18:30","Obekräftat")),/Incomplete Stugun weekday/);
 });

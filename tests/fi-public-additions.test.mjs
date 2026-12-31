@@ -1,18 +1,19 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { publicAdditions, publicJanuaryRoute } from "../scripts/fi-public-additions.mjs";
+import fiSeed from "../public/pilots/fi/catalog.v1.json" with { type:"json" };
 import { hoursFor } from "../src/availability.ts";
 import { publicFilters } from "../scripts/fi-public-filters.mjs";
 import { applyFinnishPoolFilters } from "../scripts/finnish-pool-filters.mjs";
 
 const checkedAt = "2026-12-11T12:00:00+01:00";
-function check(key,title,body,changed) {
+function check(key,title,body,changed,identity={}) {
   const route = publicAdditions.find(v=>v.id.split("-")[1] === key);
   const source = {url:route.url,checkedAt};
   const html = '<title>'+title+'</title><link rel="canonical" href="'+route.url+'"><main>'+body+'</main>';
   const parse = (page,proof = source) => route.parse(page,proof,route.id);
   const result = parse(html);
-  const previous = {...result,sources:{hours:source}};
+  const previous = {...result,...identity,sources:{hours:source}};
   assert.ok(route.ownsPrevious(previous,result,new Date(checkedAt)));
   assert.ok(!route.ownsPrevious({...previous,exceptions:[{kind:"swim",from:"2026-12-14",to:"2026-12-14",intervals:[]}]},result,new Date(checkedAt)));
   assert.throws(()=>parse(html.replace(route.url,"https://wrong.example/")),/identity/);
@@ -634,9 +635,19 @@ test("Kontiolahti Dec-Apr plus May, http canonical, hinnasto price-pin, holidays
 test("Kyrö, Rukatonttu and Heinola public shifts keep programme-day holidays unconfirmed",()=>{
   const kyro = check("kyron","Talviuintipaikat | Pöytyän kunta",
     "Avannot ja talviuintipaikat Pöytyällä kylmän veden aikaan Vapaaehtoisten ylläpitämä Kyrön maauimala Tiistaisin ja perjantaisin klo 17.30-21.00 Ollilantie 12, 21800 Kyrö Kyrön Seudun Kyläyhdistys",
-    "Tiistaisin");
+    "Tiistaisin",{id:"fi-kyron-maauimala",name:"Kyrön maauimala",environment:"outdoor",website:"https://kyronseudunkylayhdistys.yhdistysavain.fi/maauimala/",address:"Ollilantie 12, 21800 KYRÖ"});
   assert.deepEqual(kyro.hours[0].week.flat(),[{start:1050,end:1260},{start:1050,end:1260}]);
   assert.equal(kyro.hours[0].validTo,"2027-02-28");
+  assert.equal(kyro.hours[0].kind,"swim");
+  assert.equal(kyro.hours[1].kind,"entry");
+  assert.deepEqual(kyro.hours[1].week,Array(7).fill(null));
+  assert.ok(kyro.exceptions.every(e=>e.unconfirmed&&!e.kind));
+  const kyroRoute=publicAdditions.find(v=>v.id==="fi-kyron-maauimala");
+  const kyroPrevious=fiSeed.facilities.find(f=>f.id===kyroRoute.id).sections[0];
+  const later=new Date("2026-12-30T12:00:00Z");
+  assert.ok(kyroRoute.ownsPrevious(kyroPrevious,kyro,later));
+  assert.equal(kyroRoute.ownsPrevious({...kyroPrevious,website:"https://other.invalid"},kyro,later),false);
+  assert.equal(kyroRoute.ownsPrevious({...kyroPrevious,exceptions:[]},kyro,later),false);
   assert.deepEqual(kyro.exceptions.map(e=>e.from),["2026-12-25","2027-01-01"]);
   // Rukatonttu now dually anchored: homepage + /sauna/ extraUrl.
   const rukaRoute = publicAdditions.find(v=>v.id==="fi-rukatonttu-kuusamo");

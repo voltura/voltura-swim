@@ -8,17 +8,18 @@ export const norwegianRegistryPins=[
   ["29681","Kragerø svømmehall","Kragerø","KRAGERØ KOMMUNE","58.867768, 9.408428"],
   ["2082","Stryn symjehall, treningsbasseng","Stryn","STRYN KOMMUNE","61.904785, 6.718404"],
   ["44581","Undarheim skule, Husnes symjebasseng","Kvinnherad","KVINNHERAD KOMMUNE","59.85247, 5.744896"],
+  ["51814","Sørlandsbadet 25m basseng","Lyngdal","SØRLANDSBADET IKS","58.122416, 7.05287","SØRLANDSBADET AS"],
 ];
 export function registeredPoolProjection(pin, name, text){
-  const [id,expectedName,municipality,owner,coordinates]=pin;
+  const [id,expectedName,municipality,owner,coordinates,drifter=owner]=pin;
   if(name!==expectedName||typeof text!=="string"||text.length>5000)throw Error("Changed registered swimming venue identity");
   const lines=text.split("\n").map(x=>x.trim()).filter(Boolean);
-  for(const [key,value] of [["Anleggsnummer",id],["Kommune",municipality],["Anleggskategori","Svømme- og stupeanlegg"],["Anleggstype","Trenings-/konkurransebasseng (inne)"],["Eier",owner],["Drifter",owner],["Kartkoordinater",coordinates],["Status","Eksisterende"]]){
+  for(const [key,value] of [["Anleggsnummer",id],["Kommune",municipality],["Anleggskategori","Svømme- og stupeanlegg"],["Anleggstype","Trenings-/konkurransebasseng (inne)"],["Eier",owner],["Drifter",drifter],["Kartkoordinater",coordinates],["Status","Eksisterende"]]){
     if(lines.filter(x=>x===key).length!==1||lines[lines.indexOf(key)+1]!==value)throw Error("Changed registered swimming venue: "+key);
   }
   const i=lines.indexOf("Mål"),end=lines.indexOf("Tilskudd",i+1);
   if(i<0||end<=i||lines.slice(i+1,end).filter(x=>x.startsWith("Lengde:")).length!==1||!lines.slice(i+1,end).includes("Lengde: 25 m"))throw Error("Changed registered swimming pool length");
-  return {id,name,municipality,owner,coordinates,type:"Trenings-/konkurransebasseng (inne)",status:"Eksisterende",length:25};
+  return {id,name,municipality,owner,coordinates,...(drifter!==owner?{drifter}:{}),type:"Trenings-/konkurransebasseng (inne)",status:"Eksisterende",length:25};
 }
 export function registeredPoolDigest(bytes,id){
   const rows=JSON.parse(new TextDecoder().decode(bytes));

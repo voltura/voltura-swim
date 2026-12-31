@@ -56,6 +56,18 @@ function programme(id, url, title, through, read, options = {}) {
         return prior==="da07340126dbd6586d89c9aea7c363fccc7ca9e0894d005d51ecce3d9df9ccf0" ||
           prior===finnishPreviousProgramme(parsed);
       }
+      if (id==="fi-kyron-maauimala") {
+        const source=section.sources?.hours;
+        if(section.id!==id || section.name!=="Kyrön maauimala" || section.environment!=="outdoor" ||
+           section.website!=="https://kyronseudunkylayhdistys.yhdistysavain.fi/maauimala/" ||
+           section.address!=="Ollilantie 12, 21800 KYRÖ" || section.memberSwimming || section.reservationOnly ||
+           section.nonPublicAccess || section.closure || section.holidays?.length || section.sources?.specialHours ||
+           section.sources?.hoursSupplement || source?.url!==url || !Number.isFinite(Date.parse(source.checkedAt)) ||
+           Date.parse(source.checkedAt)>+new Date(now) || section.hours.some(h=>h.source?.url!==url || h.source?.checkedAt!==source.checkedAt)) return false;
+        const prior=finnishPreviousProgramme(section);
+        return prior==="f77fab86d5a3fb8b351e5095130621ec26de1bd377853df3a375b53a3860ee21" ||
+          prior===finnishPreviousProgramme(parsed);
+      }
       // Bootstrap: an empty seed (no hours, no stamp) has no previous
       // proof to preserve; the first verified parse may fill it.
       if (!section.hours.length && !section.sources.hours.checkedAt &&
@@ -813,10 +825,11 @@ const kyro = programme("fi-kyron-maauimala",
       text.includes("kylmän veden aikaan") &&
       !/joulu|uudenvuod|loppiai|suljettu|poikkeus|peruttu|kiinni/iu.test(text));
     return {hours:[{...group(["","17.30-21","","","17.30-21","",""],
-        "Yleinen talviuintivuoro","entry"),
+        "Yleinen talviuintivuoro","swim"),
         notes:["Vapaaehtoisten ylläpitämä talviuintivuoro ti ja pe klo 17.30–21 kylmän veden aikaan (Pöytyän kunta). Vuoron hintaa ei ole julkaistu.",
-               "Kauden päättymistä ei ole julkaistu — tarkista helmikuussa. Saunan käytöstä yleisellä vuorolla ei ole julkaistua tietoa."]}],
-      exceptions:["2026-12-25","2027-01-01"].map(from=>({from,to:from,kind:"entry",unconfirmed:true}))};
+               "Kauden päättymistä ei ole julkaistu — tarkista helmikuussa. Saunan käytöstä yleisellä vuorolla ei ole julkaistua tietoa."]},
+        {...group(["","","","","","",""],"Viimeistä sisäänpääsyä ei ole vahvistettu","entry"),week:Array(7).fill(null)}],
+      exceptions:["2026-12-25","2027-01-01"].map(from=>({from,to:from,unconfirmed:true}))};
   }, {seedUrls:["https://kyronseudunkylayhdistys.yhdistysavain.fi/maauimala/"]});
 // Rukatonttu (Kuusamo) daily public sauna, raw-verified
 // 2026-12-12 on the homepage and dually on /sauna/ (extraUrl:

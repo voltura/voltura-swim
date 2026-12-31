@@ -18,7 +18,9 @@ const rauhalahti={
   id:"fi-kylpylahotelli-rauhalahti",name:"Kylpylähotelli Rauhalahti",operator:"",code:"297",address:"Katiskaniementie 8, 70700 Kuopio",point:[62.8670357431676,27.6472884113647],lipas:529314,
   website:"https://www.rauhalahti.fi/kylpyla/aukioloajat-hinnat-ja-allasinfo/",url:"https://www.rauhalahti.fi/kylpyla/aukioloajat-hinnat-ja-allasinfo/",
   extraUrl:"https://www.rauhalahti.fi/aukioloajat/",old:"https://www.rauhalahti.fi/",through:"2027-01-31",
-  proof:"d10759798083d90ffa9174f632c0d7758a679a265e900902471a5dff7ecc04c3",extraProof:"a212e8be70410ac9e37706e3fdd55d9d3f3daadc9b5db1a46b7b7bded3d58fcf",
+  // Current main page now names the New Year day opening explicitly. The
+  // unchanged supplemental timetable independently confirms Sundays/holidays.
+  proof:"9f38a00a3d7b9ce7a92990a088cdb1dd282cbf1962e731d1c68a87da85a6d025",extraProof:"a212e8be70410ac9e37706e3fdd55d9d3f3daadc9b5db1a46b7b7bded3d58fcf",
 };
 const saari={
   id:"fi-saaren-uimahalli",name:"Saaren uimahalli",operator:"Parikkala",code:"580",address:"Akapohjantie 19, 59510 Saari",point:[61.6969851787568,29.687696856466],lipas:505935,

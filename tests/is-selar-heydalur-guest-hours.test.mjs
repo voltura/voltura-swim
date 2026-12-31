@@ -1,0 +1,51 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import seed from "../public/pilots/is/catalog.v1.json" with {type:"json"};
+import { heydalurForRefresh,heydalurHoursUrl } from "../scripts/heydalur-guest-hours.mjs";
+import { selarlaugPoolForRefresh,selarlaugHolidayUrl,selarlaugHoursUrl } from "../scripts/selarlaug-pool-hours.mjs";
+import { icelandPools } from "../scripts/iceland-pool-hours-registry.mjs";
+import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
+import { collectionHealth } from "../scripts/collection-health.mjs";
+import { hoursFor,publicHoursFor,plannedSwimWindows } from "../src/availability.ts";
+const selar=selarlaugPoolForRefresh(),hey=heydalurForRefresh();
+const now=new Date("2026-12-31T16:23:00Z");
+const get=id=>structuredClone(seed.facilities.find(f=>f.id===id));
+const ids=["is-selarlaug","is-heydalur"];
+const snapshot={...seed,facilities:ids.map(get)};
+test("Selárlaug holiday notice route is scoped and retains unrelated independently sourced uncertainty",()=>{
+ const f=get(ids[0]),s=f.sections[0];assert.ok(selar.destination(f,s));
+ assert.equal(icelandPools.find(x=>x.id===f.id).extraUrl,selarlaugHolidayUrl);
+ const unresolved={from:"2026-12-31",to:"2026-12-31",unconfirmed:true,source:{url:"https://independent.example/",checkedAt:now.toISOString()}};
+ s.exceptions.push(unresolved);assert.deepEqual(selar.retainPriorExceptions(s,{url:selarlaugHoursUrl,checkedAt:now.toISOString()}),[unresolved]);
+ assert.deepEqual(selar.retainPriorExceptions(s,{url:selarlaugHoursUrl,checkedAt:"2027-01-02T00:00:00Z"}),s.exceptions);
+ f.sections[0].address="Other";assert.equal(selar.destination(f,f.sections[0]),false);
+});
+test("Heydalur route is limited to the exact greenhouse and natural pool layout, not unrestricted hotel or day access",()=>{
+ const f=get(ids[1]),s=f.sections[0],source={url:heydalurHoursUrl,checkedAt:now.toISOString()};
+ assert.ok(hey.destination(f,s));assert.ok(hey.owns(s,source));assert.equal(icelandPools.find(x=>x.id===f.id).url,heydalurHoursUrl);
+ s.exceptions.push({from:"2027-01-01",to:"2027-01-01",kind:"swim",intervals:[]});assert.equal(hey.owns(s,source),false);
+ s.pools[0].name="Other greenhouse";assert.equal(hey.destination(f,s),false);
+ assert.throws(()=>hey.parse("<main>24 hours</main>",source,hey.slug,"<main>Free access</main>"));
+});
+test("live Selárlaug holiday closure and Heydalur restricted guest swim confirmed without granting public walk-up",{skip:process.env.IS_SELAR_HEYDALUR_LIVE!=="1"},async()=>{
+ const realNow=new Date();const result=await refreshNordicCatalogue(snapshot,{now:realNow,report:()=>{},canStartSource:()=>true});
+ for(const f of result.facilities)assert.equal(f.sections[0].sources.hours.checkedAt,realNow.toISOString());
+ const s=result.facilities.find(f=>f.id===ids[0]).sections[0],h=result.facilities.find(f=>f.id===ids[1]).sections[0];
+ assert.deepEqual(s.sources.specialHours,{url:selarlaugHolidayUrl,checkedAt:realNow.toISOString()});
+ for(const date of ["2026-12-24","2026-12-25","2026-12-31","2027-01-01"]){assert.deepEqual(hoursFor(s,s.hours[0],date,"is"),[]);assert.deepEqual(hoursFor(s,s.hours[2],date,"is"),[]);}
+ assert.deepEqual(hoursFor(s,s.hours[0],"2026-12-26","is"),[{start:720,end:1080}]);
+ assert.deepEqual(hoursFor(s,s.hours[2],"2026-12-26","is"),[{start:720,end:1060}]);
+ assert.deepEqual(hoursFor(s,s.hours[0],"2026-12-27","is"),[{start:720,end:1080}]);
+ assert.deepEqual(hoursFor(s,s.hours[2],"2026-12-27","is"),[{start:720,end:1060}]);
+ assert.equal(h.hours[0].poolName,"Sundlaug í gróðurhúsi");
+ assert.deepEqual(hoursFor(h,h.hours[0],"2027-01-03","is"),[{start:0,end:1440,restricted:true,note:"Gistigestir"}]);
+ assert.equal(hoursFor(h,h.hours[1],"2027-01-03","is"),null);
+ assert.equal(publicHoursFor(h,h.hours[0],"2027-01-03"),null);
+ assert.deepEqual(plannedSwimWindows(h,h.hours[0],realNow,{date:"2027-01-03",minute:800,duration:20}),[]);
+ const health=await collectionHealth(result,realNow);
+ assert.ok(health.queue.some(x=>x.facility===ids[1]&&x.field==="hours"&&x.action==="review-access-and-exceptions"));
+ assert.ok(hey.owns(h,{url:heydalurHoursUrl,checkedAt:realNow.toISOString()}));
+ const next=new Date("2027-01-02T12:00:00Z");
+ const again=await refreshNordicCatalogue(result,{reviewedSeed:snapshot,now:next,report:()=>{},canStartSource:()=>true});
+ const updated=again.facilities.find(f=>f.id===ids[0]).sections[0];assert.equal(updated.sources.hours.checkedAt,next.toISOString());assert.deepEqual(updated.exceptions,s.exceptions);
+});

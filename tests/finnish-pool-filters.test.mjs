@@ -681,3 +681,30 @@ test("Kotka's seed and previously published marina use the same sourced sauna an
     assert.equal(finnishPoolFilterSource("fi", f, f.sections[0]), undefined);
   }
 });
+
+test("Kunnonpaikka current home uses exact canonical title without an h1, not unrelated missing headings",()=>{
+  const f=structuredClone(venue("fi-kylpylahotelli-kunnonpaikka")), s=f.sections[0];
+  const descriptor=finnishPoolFilterSource("fi",f,s);
+  for(const key of ["sauna","cafe","gym"])s.amenities[key]={available:null};
+  const title="Kylpylähotelli Kunnonpaikka | monipuolinen hotelli Kuopion kupeessa";
+  const html='<head><title>'+title+'</title><link rel="canonical" href="'+descriptor.url+'"></head><main>'+
+    '<h2>Kylpylä ja Spa Harmonia</h2> Tutustu altaisiin, saunoihin, hintoihin ja aukioloaikoihin. '+
+    '<h2>Ravintola, Juhlat ja Viihde</h2> Katso ruokalistat, varaa pöytä. Ryhmäliikunta, HYROX ja kuntosali tarjoavat treeniä.</main>';
+  assert.throws(()=>applyFinnishPoolFilters(descriptor,s,html.replace(title,"Other hotel"),checkedAt),/identity changed/);
+  assert.throws(()=>applyFinnishPoolFilters(descriptor,s,html.replace(descriptor.url,"https://other.invalid"),checkedAt),/identity changed/);
+  applyFinnishPoolFilters(descriptor,s,html,checkedAt);
+  for(const key of ["sauna","cafe","gym"])assert.equal(s.amenities[key].available,true);
+});
+
+test("Lauritsala baby swimming re-points only expired city proof to named current organiser",()=>{
+  const f=structuredClone(venue("fi-lauritsalan-uimahalli")), s=f.sections[0];
+  const d=finnishPoolFilterSources("fi",f,s).find(x=>x.amenities.babysim);
+  s.amenities.babysim={available:true,source:{url:d.formerUrl,checkedAt:"2026-12-11T00:00:00Z"}};
+  const text="Vauva- ja sisarusuinteja järjestetään Lauritsalan uimahallissa lauantaisin klo 8–11. Ennen osallistumista uuteen vauvauinti- tai sisarusuintiryhmään pidämme infotilaisuuden perheille";
+  const html='<head><title>'+d.sourceTitle+'</title><link rel="canonical" href="'+d.url+'"></head><main><h1>'+d.h1+'</h1>'+text+'</main>';
+  applyFinnishPoolFilters(d,s,html.replace("Lauritsalan","Other"),checkedAt);
+  assert.equal(s.amenities.babysim.source.url,d.formerUrl);
+  applyFinnishPoolFilters(d,s,html,checkedAt);
+  assert.equal(s.amenities.babysim.source.url,d.url);
+  assert.match(s.amenities.babysim.note,/Ilmoittaudu etukäteen/);
+});

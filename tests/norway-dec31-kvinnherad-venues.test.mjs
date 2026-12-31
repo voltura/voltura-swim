@@ -11,13 +11,13 @@ const ids=["no-hatlestrand-svommehall","no-rosendal-svommehall","no-undarheim-sv
 const get=id=>structuredClone(seed.facilities.find(f=>f.id===id));
 test("Three distinct Kvinnherad public swimming destinations preserve the prior reviewed inventory",()=>{
   validateMarketCatalogue("no",seed,true);
-  const old=structuredClone(seed); old.facilities=old.facilities.filter(f=>!ids.includes(f.id)&&!["no-velledalen-symjehall","no-hap-i-havet"].includes(f.id));
+  const old=structuredClone(seed); old.facilities=old.facilities.filter(f=>!ids.includes(f.id)&&!["no-velledalen-symjehall","no-hap-i-havet","no-volla-svommehall"].includes(f.id));
   assert.equal(marketInventoryDigest(old),"8a12d6530a65ee6b0d2f12eb7ae2628a5d16f265485733277b03a96abec81b8d");
   const original=structuredClone(old.facilities);
   assert.equal(addReviewedVenues(old,seed),true);
   assert.deepEqual(old.facilities.slice(0,original.length),original);
   assert.equal(addReviewedVenues(old,seed),false);
-  assert.equal(old.facilities.length,original.length+3+2);
+  assert.equal(old.facilities.length,original.length+3+2+1);
   const [a,b,c]=ids.map(get).map(f=>f.sections[0]);
   assert.deepEqual([a.address,b.address,c.address],["Tongavegen 20, 5635 Hatlestrand","Øyro 20, 5470 Rosendal","Røsslandsvegen 5, 5460 Husnes"]);
   assert.deepEqual([a.location,b.location,c.location],[[60.05827286866517,5.917926325373733],[59.98321689756353,6.009012382413539],[59.85361828257312,5.7472190016578475]]);

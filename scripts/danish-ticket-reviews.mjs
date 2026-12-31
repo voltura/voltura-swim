@@ -1087,11 +1087,35 @@ export const danishTicketReviews = [
       terms: [],
     },
   },
+
+  // Both named municipal public baths publish the same ordinary tariff.
+  // The adopted budget's p. 220 has current 2027 and separate prior 2026 columns.
+  ...[
+    ["dk-birkeroed-svoemmehal","Birkerød Svømmehal","Bistrupvej 7, 3460 Birkerød","https://rudersdal.dk/kultur-og-fritid/idraetsanlaeg/birkeroed-idraetscenter","https://rudersdal.dk/kultur-og-fritid/svoemmehaller/birkeroed-svoemmehal","2026-12-30T21:46:46.142Z","Pris pr. adgangsbånd"],
+    ["dk-rundforbi-svoemmehal","Rundforbi Svømmehal","Egebækvej 118, 2850 Nærum","https://rudersdal.dk/kultur-og-fritid/svoemmehaller/rundforbi-svoemmehal","https://rudersdal.dk/kultur-og-fritid/svoemmehaller/rundforbi-svoemmehal","2026-12-31T08:45:38.200Z","Entré pr. armbånd"],
+  ].map(([sectionId,name,address,website,oldUrl,oldAt,oldScope])=>({
+    sectionId,website,url:"https://rudersdal.dk/media/4756/download?inline",pdfPage:220,
+    checkedAt:"2026-12-31T16:16:28.970Z",from:"2026-12-31T23:00:00Z",until:"2027-12-31T23:00:00Z",
+    destination:[name,"Rudersdal Kommune","230",name,address,"indoor",false],
+    digest:"d13239809e08bdf1fe8b1998e0fc1b80a5d1eb658c7ba462968a8584f1081db8",
+    proofs:["2027 2026","Svømmehal, entré Voksne, pr. billet 50 45 Voksne, kort á 10 klip 350 330 Voksne, kort á 20 klip 650 600 Voksne, månedskort 400 400 Voksne, årskort 3.000 3.000",
+      "Børn 0-18 år og pensionister, pr. billet 30 25 Børn 0-18 år og pensionister, kort á 10 klip 250 200 Børn 0-18 år og pensionister, kort á 20 klip 350 300 Børn 0-18 år og pensionister, månedskort 225 200 Børn 0-18 år og pensionister, årskort 2.000 1.800",
+      "Familiebillet, 1 voksen og 1 barn 70 65 Familiebillet, 1 voksen og 2 børn 90 85 Familiebillet, 1 voksen og 3 børn 110 105 Familiebillet, 1 voksen og 4 børn 130 125 Familiebillet, 2 voksne og 1 barn 110 105 Familiebillet, 2 voksne og 2 børn 130 125 Familiebillet, 2 voksne og 3 børn 150 145 Familiebillet, 2 voksne og 4 børn 170 165"],
+    previous:{url:oldUrl,checkedAt:oldAt,title:"Entré",scope:oldScope,prices:["Voksen 45 kr.","Barn eller pensionist 25 kr."],terms:[]},
+    offer:{title:"Entré",scope:"Rudersdal Kommunes vedtagne svømmehalstakster 2027",
+      prices:["Voksen 50 kr.","Barn 0–18 år eller pensionist 30 kr.",
+        "Voksen 10 klip 350 kr., 20 klip 650 kr., månedskort 400 kr., årskort 3.000 kr.",
+        "Barn 0–18 år eller pensionist 10 klip 250 kr., 20 klip 350 kr., månedskort 225 kr., årskort 2.000 kr.",
+        "Familie 1 voksen + 1/2/3/4 børn: 70/90/110/130 kr.",
+        "Familie 2 voksne + 1/2/3/4 børn: 110/130/150/170 kr."],
+      terms:["Taksterne er fra kommunens vedtagne budget for 2027; se hallen for aktuelle åbningstider, adgang og kortbetingelser."]},
+  })),
   {
     sectionId: "dk-birkeroed-svoemmehal",
     website: "https://rudersdal.dk/kultur-og-fritid/idraetsanlaeg/birkeroed-idraetscenter",
     url: "https://rudersdal.dk/kultur-og-fritid/svoemmehaller/birkeroed-svoemmehal",
     checkedAt: "2026-12-30T04:24:34.781Z",
+    until: "2026-12-31T23:00:00Z",
     proofs: ["Børn/pensionister 25 kr.","Voksne 45 kr."],
     destination: ["Birkerød Svømmehal","Rudersdal Kommune","230","Birkerød Svømmehal","Bistrupvej 7, 3460 Birkerød","indoor",false],
     digest: "a91b306f3621830b8c2f3344c2049c56a2b2895d8d57bbe679fc7f3d174841d6",
@@ -2745,6 +2769,7 @@ export const danishTicketReviews = [
     sectionId: "dk-rundforbi-svoemmehal",
     url: "https://rudersdal.dk/kultur-og-fritid/svoemmehaller/rundforbi-svoemmehal",
     checkedAt: "2026-12-30T04:21:39.267Z",
+    until: "2026-12-31T23:00:00Z",
     proofs: ["Pr. bånd 10 klips bånd 20 klips bånd Månedsbånd Halvårsbånd Årsbånd Børn/pensionister 25 kr. 200 kr. 300 kr. 200 kr. 1000 kr. 1800 kr. Voksne 45 kr."],
     destination: ["Rundforbi Svømmehal","Rudersdal Kommune","230","Rundforbi Svømmehal","Egebækvej 118, 2850 Nærum","indoor",false],
     digest: "3513c84f298a3bc923daa36ea3e7afd9e43d08c433ca240213301fbbcc5ad41c",

@@ -4,8 +4,10 @@ import { load } from "cheerio";
 import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
 import { helsinkiPageData } from "./fi-helsinki-filters.mjs";
 import { finnishTicketArticle } from "./fi-ticket-articles.mjs";
+import { violaBabyUrl, violaBabyOffers, violaSchoolUrl, violaSchoolOffers } from "./fi-viola-course-offers.mjs";
 import { vaalaWinterSwimTicket } from "./fi-vaala-ticket.mjs";
 import { mustikkamaaShop,mustikkamaaShopData,verifyKeilisShop } from "./fi-mustikkamaa-current-programme.mjs";
+import {kamppiCityUrl,kamppiCityOffers,kamppiInitialAdmission,kirjosieppoUrl,kirjosieppoOffers} from "./fi-kamppi-kirjosieppo-ticket.mjs";
 
 const normalize = text => text.normalize("NFC").replace(/\s+/gu, " ").trim();
 const shop = "https://kauppa.kolmekampusta.fi/en/tuote/public-swimming-at-the-pajulahti-swimming-pool/";
@@ -305,7 +307,7 @@ const liminka = {
   verify(html) { liminkaTicketArticle(html); return true; },
 };
 
-const kamppiUrl = "https://liikunta.hel.fi/fi/pages/ohjattu-liikunta/soveltavat-ryhmat";
+const kamppiUrl = kamppiCityUrl;
 const kamppiTitle = "Aikuisten ja ikääntyneiden soveltavan liikunnan kurssit";
 
 // The city's public course article is rendered from its Next page content.
@@ -352,20 +354,13 @@ const kamppi = {
   checkedAt: "2026-12-31T11:26:18.399Z",
   from: "2026-12-09",
   through: "2027-05-14",
-  initialAdmission: [{"url": "https://www.suomi.fi/palvelut/palvelupiste/kampin-liikuntakeskus-uima-allas-helsingin-kaupunki-kulttuurin-ja-vapaa-ajan-toimiala/27921436-39de-4561-bd3d-8eebc9ea2ef1", "checkedAt": "2026-12-12T10:34:00.000Z", "title": "Sisäänpääsy", "prices": [], "terms": ["Allasalue ei ole vapaassa käytössä — ainoastaan varattuja vuoroja; yksittäistä sisäänpääsyä tai vapaaharjoittelumahdollisuutta ei ole.", "Sauna käytettävissä liikuntakurssien aikana.", "Liikuntakeskuksessa vain varattuja vuoroja ma-su 8-21; joulu: 23.12 8-15 varauksella, 24.-26.12 suljettu, 31.12 8-15 varauksella, 1.1 suljettu (suomi.fi, paivitetty 29.11.2026)."]}],
-  offers: [],
-  updated: [{
-    title: "Sovellettu vesiliikunta – kevät 2027",
-    scope: "Vain ilmoittautumista edellyttävä Helsingin kaupungin ohjattu kurssi 11.1.–14.5.2027.",
-    prices: ["Kausimaksu 47 € (alennusryhmän hinta huomioitu)"],
-    terms: ["Kurssi on tarkoitettu henkilöille, joilla on pitkäaikaissairaus, vamma tai muu liikunta- tai toimintarajoite. Avustajan tai liikkumisen apuvälineen kanssa voi osallistua.",
-      "Ilmoittaudu kaupungin liikuntakaupassa. Tunteja ei järjestetä viikolla 8 eikä arkipyhinä.",
-      "Allasalue ei ole vapaassa käytössä; yksittäistä yleisöuintilippua ei myydä. Sauna on käytettävissä liikuntakurssien aikana."],
-  }],
+  initialAdmission:kamppiInitialAdmission,
+  offers:kamppiCityOffers,
+  updated:kamppiCityOffers,
+  supplementalAdmission:{url:kirjosieppoUrl,offers:kirjosieppoOffers},
   verify(html) { kamppiCourseTicketArticle(html); return true; },
 };
 
-const violaBabyUrl = "https://tatu.fi/uimakoulut/lapsi-aikuinen/";
 export function violaBabyTicketArticle(html) {
   const article = finnishTicketArticle(html, violaBabyUrl);
   // The first (beginner baby swim) product explicitly states spring
@@ -394,15 +389,9 @@ const violaBaby = {
   through: "2027-04-24",
   initialAdmission: [],
   initialAdmissionMayBeAbsent: true,
-  offers: [],
-  updated: [{
-    title: "TaTU Tampere – vauvauinti (kevät 2027)",
-    scope: "Vain ilmoittautumista edellyttävä 3–9 kuukauden ikäisten vauvojen ja vanhempien ohjattu vauvauintikurssi.",
-    prices: ["Kurssimaksu 255 € / 15 käyntikertaa"],
-    terms: ["Vauvan on oltava vähintään 3 kuukauden ikäinen ja painettava vähintään 5 kg ennen uintien aloittamista.",
-      "Uintikerta 30 minuuttia kerran viikossa. Tarkista vapaat paikat, kurssin ajankohdat ja ilmoittaudu TaTU Tampereen kautta.",
-      "Ei yksittäinen yleisöuintilippu."],
-  }],
+  offers: violaBabyOffers,
+  updated: violaBabyOffers,
+  supplementalAdmission:{url:violaSchoolUrl,offers:violaSchoolOffers},
   verify(html) { violaBabyTicketArticle(html); return true; },
 };
 

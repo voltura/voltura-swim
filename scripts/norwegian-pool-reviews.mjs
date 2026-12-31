@@ -1,5 +1,11 @@
 // Individual basin details as shown on the operator page at the listed review date.
 export const norwegianPoolReviews = [
+  { sectionId:"no-volla-svommehall",
+    destination:["Volla svømmehall","Triton Lillestrøm svømme- og triatlonklubb","3205","Volla svømmehall","Nittedalsgata 59, 2000 Lillestrøm","indoor",false],
+    url:"https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/volla-folkebad/",
+    checkedAt:"2026-12-31T16:21:43.304Z",digest:"9220e8ef7dcc14ae19703a900bfd8b58e1304926c1f1ae63799e1a57a110833a",
+    inventory:[],pools:[{name:"Svømmebasseng",kind:"lap",add:true,measuredLength:25,depth:[1,2],temperatureApproximate:28,
+      proof:"Vanntemperatur: Ca. 28 grader Lengde på basseng: 25 meter Dybde: Fra 1 - 2 meter"}] },
   // Narvik municipality records the completed 2012 water surface in
   // the adopted school-concept appendix. Its current operator page still
   // identifies the same facility and reports an indefinite closure; this
@@ -1218,6 +1224,18 @@ export const norwegianPoolReviews = [
     destination:["Undarheim symjehall","Kvinnherad kommune","4617","Undarheim symjehall","Røsslandsvegen 5, 5460 Husnes","indoor",false],
     url:"https://backoffice.anleggsregisteret.no/map-search",registryId:"44581",checkedAt:"2026-12-31T16:13:00.000Z",digest:"ea396912478dbdd46091e1ce3f564c26b1b2bfb751684b7e16742441d7793104",
     inventory:[],pools:[{name:"Treningsbasseng",kind:"lap",add:true,measuredLength:25,proof:"Undarheim skule, Husnes symjebasseng · anleggsnummer 44581 · Lengde: 25 m"}],
+  },
+
+  // The operator identifies Idrettsbasseng amongst these six basins;
+  // the exact government record names Sørlandsbadet 25m basseng. Retain
+  // all other independently sourced basins; only fill this missing length.
+  { sectionId:"no-sorlandsbadet",website:"https://sorlandsbadet.no/",
+    destination:["Sørlandsbadet","Sørlandsbadet","4225","Sørlandsbadet","Agnefestveien 200, 4580 Lyngdal","indoor",false],
+    url:"https://backoffice.anleggsregisteret.no/map-search",registryId:"51814",checkedAt:"2026-12-31T16:17:19.569Z",
+    digest:"acd21633000a1db889484ac99c911666d4bbb6141ca3e0e8e9ea79c53383d952",
+    geometryPriorSource:{url:"https://sorlandsbadet.no/aktiviteter-og-fasiliteter/familieaktiviteter",checkedAt:"2026-12-12T11:48:56.178Z"},
+    geometryPrior:[{name:"Idrettsbasseng",kind:"lap"},{name:"Småbarnsbasseng",kind:"leisure"},{name:"Bølgebasseng",kind:"leisure"},{name:"Boblebad inne",kind:"leisure"},{name:"Velværebasseng",kind:"leisure"},{name:"Kaldkulp",kind:"leisure"}],
+    pools:[{name:"Idrettsbasseng",kind:"lap",measuredLength:25,proof:"Sørlandsbadet 25m basseng · anleggsnummer 51814 · Lengde: 25 m"},{name:"Småbarnsbasseng",kind:"leisure"},{name:"Bølgebasseng",kind:"leisure"},{name:"Boblebad inne",kind:"leisure"},{name:"Velværebasseng",kind:"leisure"},{name:"Kaldkulp",kind:"leisure"}],
   },
 
 ];

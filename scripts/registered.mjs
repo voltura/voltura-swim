@@ -2567,6 +2567,11 @@ function parseTibroWarm($, venue, source, today, _calendar, previous) {
   const hours = makeGroup({ label: "Bokningsbara tider", kind: "swim", poolKind: "teaching" }, emptyWeek(), source);
   const intervals = clockRanges(window[1]).map(interval => ({ ...interval, restricted: true, note: "Förbokning krävs" }));
   const exceptions = [];
+  for (const { from, to } of notices) {
+    // The operator explicitly says booking is closed for the Christmas break.
+    // Keep that distinct from unpublished dates outside the stated seasons.
+    exceptions.push({ from, to, label: hours.label, kind: hours.kind, intervals: [] });
+  }
   for (const [seasonFrom, seasonTo] of seasons) {
     for (let date = today < seasonFrom ? seasonFrom : today; date <= seasonTo && date <= addDays(today, 42); date = addDays(date, 1)) {
       const day = new Date(date).getUTCDay();
@@ -21265,6 +21270,19 @@ function parseStugunTerms($, _venue, source, today) {
   const closedWeeks = closed.match(/vecka (\d{1,2})(?:\s*och\s*(\d{1,2}))?/iu)?.slice(1).filter(Boolean).map(Number) ?? [];
   const hours = [swimming, admission];
   const exceptions = [];
+  // The municipal opening-season statement lists the complete terms together.
+  // Only close a gap bounded by two adjacent published terms; dates before the
+  // first or after the last term remain unknown.
+  const announcement = rows.indexOf("Badet är öppet onsdagar och torsdagar.");
+  const listedTerms = announcement >= 0 && terms.length === 2 &&
+    rows.slice(announcement + 1, announcement + 3).every(row => period.test(row));
+  if (listedTerms && terms[0].to < terms[1].from) {
+    const from = addDays(terms[0].to, 1);
+    const to = addDays(terms[1].from, -1);
+    if (from <= to && Date.parse(to) - Date.parse(from) <= 45 * 86400000) {
+      for (const { label, kind } of hours) exceptions.push({ from, to, label, kind, intervals: [] });
+    }
+  }
   for (const { from, to, year } of terms) {
     const dates = holidayDates(year);
     const holidays = /röda dagar/iu.test(closed) ? publicHolidays.map(name => dates[name]) : [];

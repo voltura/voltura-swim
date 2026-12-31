@@ -43450,6 +43450,125 @@
           }
         }
       ]
+    },
+    {
+      "id": "no-volla-svommehall",
+      "name": "Volla svømmehall",
+      "municipality": "Lillestrøm",
+      "municipalityCode": "3205",
+      "operator": "Triton Lillestrøm svømme- og triatlonklubb",
+      "directory": "https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/volla-folkebad/",
+      "sections": [
+        {
+          "id": "no-volla-svommehall",
+          "name": "Volla svømmehall",
+          "environment": "indoor",
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Svømmebasseng",
+              "kind": "lap",
+              "length": 25,
+              "depth": [
+                1,
+                2
+              ],
+              "temperatureApproximate": 28,
+              "temperatureSource": {
+                "url": "https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/volla-folkebad/",
+                "checkedAt": "2026-12-31T16:21:43.304Z"
+              }
+            }
+          ],
+          "schedules": [],
+          "booking": [],
+          "website": "https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/volla-folkebad/",
+          "address": "Nittedalsgata 59, 2000 Lillestrøm",
+          "location": [
+            59.95850299497062,
+            11.040807075798213
+          ],
+          "amenities": {
+            "sauna": {
+              "available": null
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            },
+            "accessible": {
+              "available": null
+            },
+            "relaxArea": {
+              "available": null
+            }
+          },
+          "sources": {
+            "facts": {
+              "url": "https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/volla-folkebad/",
+              "checkedAt": "2026-12-31T16:21:43.304Z"
+            },
+            "directory": {
+              "url": "https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/volla-folkebad/",
+              "checkedAt": "2026-12-31T16:21:43.304Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Nittedalsgata%2059&kommunenummer=3205&treffPerSide=10",
+              "checkedAt": "2026-12-31T16:21:43.304Z"
+            },
+            "hours": {
+              "url": "https://www.tritonlillestrom.no/folkebad/",
+              "checkedAt": ""
+            },
+            "poolMeasurements": {
+              "url": "https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/volla-folkebad/",
+              "checkedAt": "2026-12-31T16:21:43.304Z"
+            },
+            "visit": {
+              "url": "https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/volla-folkebad/",
+              "checkedAt": "2026-12-31T16:21:43.304Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Publikumsbading i helgene; kommunen oppgir gratis voksensvømming tirsdag kl. 14–16 og gratis kvinnesvømming søndag. Nyttårsoppstart og konkrete tider er ikke bekreftet hos Triton; ring 63 84 40 40 eller se operatørens oppdateringer før besøk.",
+              "På søndag er tilbudet for kvinner. Kommunen oppgir barn over 6 år og at ikke-svømmedyktige barn må ha hver sin svømmedyktige voksen. Badehette er påbudt."
+            ],
+            "links": [
+              {
+                "title": "Kommunens opplysninger om Volla folkebad",
+                "url": "https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/volla-folkebad/"
+              },
+              {
+                "title": "Triton – sjekk aktuell tid og pris",
+                "url": "https://www.tritonlillestrom.no/folkebad/"
+              }
+            ]
+          },
+          "contact": {
+            "source": "https://www.tritonlillestrom.no/folkebad/",
+            "phone": "63 84 40 40",
+            "phoneSource": "https://www.tritonlillestrom.no/folkebad/"
+          }
+        }
+      ]
     }
   ],
   "coverage": [
@@ -44297,9 +44416,11 @@
         "https://svom.no/svommehaller",
         "https://www.fetsk.no/folkebad/",
         "https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/folkebadet-pa-frogner---melvold-svommehall/",
-        "https://www.tritonlillestrom.no/folkebad"
+        "https://www.tritonlillestrom.no/folkebad",
+        "https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/volla-folkebad/",
+        "https://www.tritonlillestrom.no/folkebad/"
       ],
-      "reviewedAt": "2026-12-07"
+      "reviewedAt": "2026-12-31"
     },
     {
       "municipalityCode": "3207",

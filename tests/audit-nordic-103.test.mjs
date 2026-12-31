@@ -145,7 +145,7 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
       if (linkOnly) {
         const linkedReviews = seed.market === "dk" ? [...reviews, ...danishDestinationAmenities] : reviews;
         const extra = linkedReviews.filter(other => other.sectionId === review.sectionId && other.visitLinkTitle &&
-          !links.some(link => link.url === other.url)).map(other => ({ title: other.visitLinkTitle, url: other.url }));
+          !links.some(link => link.url === other.url)).filter((other, index, list) => list.findIndex(first => first.url === other.url) === index).map(other => ({ title: other.visitLinkTitle, url: other.url }));
         assert.deepEqual(section.visit.links, [...links, ...extra]);
       }
       if (review.note) {
@@ -159,7 +159,7 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
         } else assert.deepEqual(section.visit.notes, [review.note]);
         const linkedReviews = seed.market === "dk" ? [...reviews, ...danishDestinationAmenities] : reviews;
         const extra = linkedReviews.filter(other => other.sectionId === review.sectionId && other.visitLinkTitle &&
-          !links.some(link => link.url === other.url)).map(other => ({ title: other.visitLinkTitle, url: other.url }));
+          !links.some(link => link.url === other.url)).filter((other, index, list) => list.findIndex(first => first.url === other.url) === index).map(other => ({ title: other.visitLinkTitle, url: other.url }));
         assert.deepEqual(section.visit.links, extra.length ? [...links, ...extra] : links);
         assert.deepEqual(section.sources.visit, { url: review.url, checkedAt: review.checkedAt });
         section.visit.notes = ["Independent visitor note."];
