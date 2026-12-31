@@ -66,6 +66,17 @@ function bookVisitAdmission(html, rule) {
   const rows = bookVisitProductRows($, rule.canonical ?? rule.url, name);
   if (!rows.length || rule.product && name !== rule.product ||
       !rows.some(row => row.includes(rule.match))) throw new Error("Missing named BookVisit day pass");
+  if (rule.familyPriceCard) {
+    // The booking product displays adult/child prices together in a named
+    // card; match within the verified, revealed product rather than treating
+    // the calendar's unselected total or optional treatments as entrance.
+    const { heading, conditions, childLabel } = rule.familyPriceCard;
+    const escape = value => value.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
+    const pattern = new RegExp(escape(heading) + "(\\d+):- vuxen\\s*\\|\\s*(\\d+):- barn" + escape(conditions), "gu");
+    const prices = rows.flatMap(row => [...row.matchAll(pattern)]);
+    if (prices.length !== 1) throw Error("Missing unique BookVisit family admission card");
+    return { prices: ["Vuxen – " + prices[0][1] + " kr", childLabel + " – " + prices[0][2] + " kr"], terms: [conditions] };
+  }
   const price = new RegExp(rule.priceRows, "u");
   let candidates = rule.priceInTitle ? [name.replace(/(\d)kr$/u, "$1 kr")] : rows;
   if (rule.fromPricePrefix) {

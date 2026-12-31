@@ -3,6 +3,7 @@ import { bookedSpaVenuesForRefresh } from "./iceland-booked-spa-hours.mjs";
 import { bryggjusaunaForRefresh } from "./bryggjusauna-hours.mjs";
 import { vikForRefresh } from "./vik-winter-hours.mjs";
 import { parliamentSpaForRefresh } from "./parliament-spa-hours.mjs";
+import { editionSpaForRefresh } from "./iceland-edition-spa-hours.mjs";
 import { akranesHolidayVenues } from "./akranes-holiday-hours.mjs";
 import { hreyfingForRefresh } from "./hreyfing-spa-hours.mjs";
 // Wired registry — scripts/prepare-nordic-catalogue.mjs refreshes exactly
@@ -103,6 +104,7 @@ const slugToId = {
   "laugar-spa":"is-laugar-spa",
   "bryggjusauna":"is-bryggjusauna",
   "parliament-spa": "is-parliament-spa",
+  "reykjavik-edition-spa":"is-reykjavik-edition-spa",
   "hreyfing-spa": "is-hreyfing-spa",
   ...Object.fromEntries(icelandWinterPools.map(({slug}) => [slug, "is-" + slug])),
   ...Object.fromEntries(partialWinterPools.map(({slug}) => [slug, "is-" + slug])),
@@ -258,6 +260,7 @@ const descriptors = [
   ...sjalfsbjorgForRefresh(),
   hreyfingForRefresh(),
   parliamentSpaForRefresh(),
+  editionSpaForRefresh(),
   ...rangarthingYtraVenuesForRefresh(),
   ...reykjanesbaerVenuesForRefresh(),
   ...seltjarnarnesVenuesForRefresh(),

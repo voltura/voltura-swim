@@ -7,12 +7,21 @@ import {fetchSourceResponse,readSourceResponse} from "./source-response.mjs";
 // heading and table reference; a later edition requires another review.
 const plan="https://pub.framsikt.net/2027/surnadal/bm-2027-okha2730ks";
 export const surnadalTariffUrl=plan+"#/generic/summary/feesmanagemant?scrollTo=t-137";
+const bomloPlan="https://pub.framsikt.net/2027/bomlo/bm-2027-okplan2027-30vedtak";
+export const bomloTariffUrl=bomloPlan+"#/generic/summary/feesmanagemant?scrollTo=t-13";
 const profiles=new Map([[surnadalTariffUrl,{
   plan,municipal:"https://www.surnadal.kommune.no/aktuelt/okonomi-og-handlingsplan-2027-2030.19805.aspx",
   heading:"Økonomi- og handlingsplan 2027 - 2030",
   adoption:"Økonomi- og handlingsplan 2027 - 2030 vart vedtatt i kommunestyremøte 17.12.2026 sak 71/26.",
   title:"Økonomi - og handlingsplan 2027-2030",subtitle:"Vedteke i kommunestyremøte 17.12.2026 sak 71/26",
   section:"t-137",label:"Leigesatsar for gymsalar, symjehall og idrett",table:"feemangementcitylevel-8568-25805",
+  columns:["Gebyr","Sats 2026","Sats 2027","Endring i kr","Endring i %","Merknad"],
+}],[bomloTariffUrl,{
+  plan:bomloPlan,municipal:"https://www.bomlo.kommune.no/aktuelt-og-kunngjeringar/kommunebudsjettet-i-hamn-til-jul.21641.aspx",
+  heading:"Kommunebudsjettet i hamn til jul",
+  adoption:"Kommunestyret vedtok samrøystes årsbudsjett 2027 og økonomiplan for åra 2028–2030 med vedtekne endringar og verbalforslag.",
+  title:"Økonomiplan 2027-2030",subtitle:"Kommunestyrets vedtak 14.12.2026",
+  section:"t-13",label:"Symjehall",table:"feemangementcitylevel-7928-24020",
   columns:["Gebyr","Sats 2026","Sats 2027","Endring i kr","Endring i %","Merknad"],
 }]]);
 export const framsiktTariffUrls=[...profiles.keys()];

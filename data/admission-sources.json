@@ -4665,6 +4665,21 @@
       "title": "Boka dagspa"
     }
   ],
+  "himmelsby-spa": [
+    {
+      "title": "FamiljeMYS – dagspa söndagar och utvalda lov 14–17",
+      "url": "https://boka.himmelsbyspa.se/sv/extras/afe8ef60-daf4-46d7-aab3-1e8cc5353828",
+      "format": "bookVisit",
+      "product": "FamiljeMYS | SPA med barn | Söndagar & utvalda lov",
+      "match": "Söndagar 14.00–17.00 & utvalda lov",
+      "familyPriceCard": {
+        "heading": "FamiljeMYS – priser",
+        "childLabel": "Barn 6–15 år",
+        "conditions": "Barn 6–15 år. Max 2 barn per betalande vuxen."
+      },
+      "requiredPriceRows": 2
+    }
+  ],
   "hotell-havsbaden-grisslehamn": [
     {
       "url": "https://secure.techotel.dk/Halls/HallsStart.aspx?bookmode=23&lang=sv&hotelid=98536&trackno=301",
@@ -11873,6 +11888,19 @@
     }
   ],
   "smygehus-havsbad-spa": [
+    {
+      "title": "Spa & Bubbel – dagspa 14–18 med dryck",
+      "url": "https://smygehushavsbad.se/paket/spabubbel/",
+      "selector": "html:has(head link[rel=canonical][href='https://smygehushavsbad.se/paket/spabubbel/']) body:has(h1:contains('Spa & Bubbel')) .elementor-widget-text-editor:has(p:contains('Entré till hela vår spaavdelning'))",
+      "match": "1 glas mousserande med eller utan alkohol",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^Pris från: \\d+ kr per person$",
+      "terms": "^(?:Tid: kl[.] 14:00 [–-] 18:00|✅ 1 glas mousserande med eller utan alkohol|✅ Entré till hela vår spaavdelning [–-] varma pooler, bastu, vilolounge och gym|✅ Lån av sköna badrockar, badlakan och badtofflor)$",
+      "requiredPriceRows": 1,
+      "requireTerms": true
+    },
     {
       "title": "Bokning och pris",
       "url": "https://smygehushavsbad.se/paket/bara-spa/",

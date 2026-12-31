@@ -1,8 +1,27 @@
-import {surnadalTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
+import {surnadalTariffUrl,bomloTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
 import {sonSpaPriceReview,svettSjoPriceReview} from "./norwegian-son-spa-prices.mjs";
 import {rjukanPriceReview} from "./norwegian-rjukan-price.mjs";
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const norwegianTicketReviews = [
+  // Bømlo's own named 2026 tariff matches the 2026 column of the
+  // council-approved 2027 "Symjehall" table exactly for all day tickets.
+  // The old site calls cards 13 clips while the new council table says
+  // 12 clips; display only individually verified ordinary admission.
+  {sectionId:"no-bomlo-symjehall",website:"https://www.bomlo.kommune.no/tenester/kultur-idrett-og-frivilligheit/symjehallar-og-basseng/bomlo-symjehall/",
+    destination:["Bømlo symjehall","Bømlo kommune","4613","Bømlo symjehall","Idrettsvegen 89, 5430 Bremnes","indoor",false],
+    url:"https://www.bomlo.kommune.no/tenester/kultur-idrett-og-frivilligheit/symjehallar-og-basseng/bomlo-symjehall/prisar-i-symjehallen/",
+    checkedAt:"2026-12-31T17:35:00Z",until:"2026-12-31T23:00:00Z",digest:"c26fb4b4a37c71277d7aa6655a95a731a44391a82a19004d737b958f2ce6a967",
+    proofs:["Prisar Bømlo symjehall 2026","Eingangsbillett Vaksen 95,- 105,-","Eingangsbillett Barn 60,- 65,-","Eingangsbillett Student/Honnør 75,- 85,-","Eingangsbillett Familie 275,- 300,-"],
+    offer:{title:"Billettprisar 2026",scope:"Eingangsbillett · kvardag / helg",prices:["Vaksne 95 / 105 kr","Barn 0–16 år 60 / 65 kr","Student/honnør 75 / 85 kr","Familie (2 vaksne og 2 barn i same husstand) 275 / 300 kr · ekstra barn 50 kr"],
+      terms:["2 timar badetid dersom ikkje anna er opplyst. Fulltidsstudent under 34 år med gyldig bevis, uføretrygda og pensjonistar over 67 år. Avklar billett for 17–18-åringar med symjehallen."]}},
+  {sectionId:"no-bomlo-symjehall",website:"https://www.bomlo.kommune.no/tenester/kultur-idrett-og-frivilligheit/symjehallar-og-basseng/bomlo-symjehall/",
+    destination:["Bømlo symjehall","Bømlo kommune","4613","Bømlo symjehall","Idrettsvegen 89, 5430 Bremnes","indoor",false],
+    url:bomloTariffUrl,checkedAt:"2026-12-31T17:35:59Z",from:"2026-12-31T23:00:00Z",until:"2027-12-31T23:00:00Z",framsiktTariff:true,
+    digest:"d10396923f4b50c84966139f39c52e3df383c0f17cdd7245cb19d8f8e800634f",
+    proofs:["Kommunestyrets vedtak 14.12.2026","Sats 2027","Ordinær billett kvardag (måndag-fredag), Vaksen","Ordinær billett helg (laurdag-søndag), Vaksen","Familiebillett helg (laurdag-søndag)","Familiebillett kvardag (måndag-fredag)"],
+    previous:{url:"https://www.bomlo.kommune.no/tenester/kultur-idrett-og-frivilligheit/symjehallar-og-basseng/bomlo-symjehall/prisar-i-symjehallen/",checkedAt:"2026-12-31T17:35:00Z",title:"Billettprisar 2026",scope:"Eingangsbillett · kvardag / helg",prices:["Vaksne 95 / 105 kr","Barn 0–16 år 60 / 65 kr","Student/honnør 75 / 85 kr","Familie (2 vaksne og 2 barn i same husstand) 275 / 300 kr · ekstra barn 50 kr"],terms:["2 timar badetid dersom ikkje anna er opplyst. Fulltidsstudent under 34 år med gyldig bevis, uføretrygda og pensjonistar over 67 år. Avklar billett for 17–18-åringar med symjehallen."]},
+    offer:{title:"Vedtekne billettprisar 2027",scope:"Ordinær billett · kvardag / helg",prices:["Vaksne 100 / 110 kr","Barn 0–16 år 65 / 70 kr","Student/honnør 80 / 90 kr","Familie (2 vaksne og 2 barn i same husstand) 290 / 310 kr · ekstra barn 50 kr"],
+      terms:["Kommunestyret vedtok økonomiplanen 14. desember 2026. Honnør/student: over 67 år, uføre med bevis og fulltidsstudentar med studentbevis. Avklar gjeldande badetid og aldersgrensa for vaksenbillett med symjehallen."]}},
   // The November 2026 municipal pool article republishes the rates effective
   // 1 January 2025 without an end date. Preserve the effective-date wording;
   // never relabel them as newly adopted 2027 prices.

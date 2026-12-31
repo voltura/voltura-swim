@@ -67,6 +67,13 @@ function matchOffer(item, section, checkedAt) {
       url === item.formerUrl && item.formerOffer &&
       Date.parse(entry.checkedAt) < Date.parse(checkedAt) &&
       isDeepStrictEqual(item.formerOffer, terms)) return entry;
+  // Oulu's ordinary 2026 shared tariff may be rechecked before New Year.
+  // Match its exact terms, not an already superseded observation timestamp.
+  if (item.from === "2027-01-01" && item.url === "https://www.ouka.fi/media/21678/download" &&
+      ["fi-haukiputaan-uimahalli-vesi-jatuli", "fi-raatin-uimahalli"].includes(item.section) &&
+      url === "https://www.ouka.fi/en/sport-services-price-list" && url === item.formerUrl &&
+      Date.parse(entry.checkedAt) < Date.parse(checkedAt) && item.formerOffer &&
+      isDeepStrictEqual(terms, item.formerOffer)) return entry;
   if (url === item.formerUrl && digest(JSON.stringify(entry, Object.keys(entry).sort())) === item.formerDigest) {
     return entry;
   }

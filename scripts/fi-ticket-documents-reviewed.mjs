@@ -322,17 +322,17 @@ export const finnishTicketDocumentReviews = [
     "address": "Virkakuja 1, 90570",
     "environment": "indoor",
     "market": "fi",
-    "url": "https://www.ouka.fi/en/media/21037/download",
-    "listing": "https://www.ouka.fi/en/sport-services-price-list",
+    "url": "https://www.ouka.fi/media/21678/download",
+    "listing": "https://www.ouka.fi/liikuntapalveluiden-hinnasto-ja-yhteystiedot",
     "type": "application/pdf",
-    "checkedAt": "2026-12-31T12:45:57.935Z",
-    "verifiedAt": "2026-12-31T12:45:57.935Z",
-    "digest": "8cd39e0b769067c9db267d370aee808d029939b56447db38036a2ac2a52722dc",
-    "sha256": "cdb1cdde01202a47aa1d7fc994c12b5ba8c44e703c5d01f946633f42c1a97707",
+    "checkedAt": "2026-12-31T17:37:04.764Z",
+    "verifiedAt": "2026-12-31T17:37:04.764Z",
+    "digest": "b67045c8b84799fa8bda494608815c4dbbaeeca394778c0dc1ca8afc16224458",
+    "sha256": "51ab364851e13335947b369731d16d3b43c18c06349b54ccfe881ef6dfc5572b",
     "from": "2027-01-01",
     "through": "2027-12-31",
     "evidence": [
-      "Price List 2027 pdf 140.46 KB SwimTicketDocumentLink"
+      "Liikuntapalveluiden hinnasto 1.1.2027 alkaen pdf 93.85 KB SwimTicketDocumentLink"
     ],
     "formerUrl": "https://www.ouka.fi/en/sport-services-price-list",
     "formerDigest": "3bc6843b0b9640e4fdb49eede4c5a8f2cbcb29a46872d08b0fb5efa709935e44",
@@ -340,19 +340,21 @@ export const finnishTicketDocumentReviews = [
       "title": "Hinnasto 2027",
       "prices": [
         "Aikuinen 6 €",
-        "Alennusryhmät 3,50 €",
+        "Alennusryhmät (mm. 5–17-vuotiaat lapset) 3,50 €",
         "Perhelippu (2 aikuista + 1–2 lasta) 14 €",
         "Sarjaliput aikuiset 10 kpl 49 €, 50 kpl 215 €; alennusryhmät 10 kpl 27 €",
         "Kuukausikortti uinti tai kuntosali: aikuiset 49 €, alennusryhmät 27 €",
-        "Liikuntakortti: aikuiset 70 €, alennusryhmät 38 €",
+        "Kuntoilukortti 30 pv: aikuiset 70 €, alennusryhmät 38 €",
         "Seniorikortti 65+ oululaisille 6 kk 33 €",
         "Päiväliikkuja uinti tai kuntosali 3 kk 33 €",
-        "Uusi OuluCard 3 €, pyyhkeen tai uima-asun vuokra 5,50 €, pefletti 0,20 €"
+        "Uusi OuluCard 3 €, pyyhkeen tai uima-asun vuokra 5,50 €, pefletti 0,20 €",
+        "Kaupungin uimakoulu 5 kertaa: aikuinen 46 €, lapsi 31 €"
       ],
       "terms": [
-        "Alle 5-vuotiaat maksutta maksavan aikuisen seurassa. Kertamaksu sisältää uinnin, kuntosalin ja sulkapallon.",
-        "Sarjaliput voimassa 10 vuotta ostopäivästä. Kuukausikortit erikseen uintiin tai kuntosalille, liikuntakortti sisältää molemmat ja sulkapallon.",
-        "Seniori- ja Päiväliikkuja-kortilla ma–pe klo 15.30 asti sekä viikonloppuna aukioloaikoina. Alennusoikeus tarkistetaan. Päiväliikkuja-kortti vain opiskelijoille, eläkeläisille, työttömille, varusmiehille, omaishoitajille sekä hinnastossa nimetyille etuusryhmille."
+        "Alle 5-vuotiaat maksutta maksavan aikuisen seurassa. Kertalipulla voi maksaa uintikäynnin; kuntosalin ja pallopelien käyttöpaikat vaihtelevat hallittain.",
+        "Sarjaliput voimassa 10 vuotta ostopäivästä. Kuukausikortit erikseen uintiin tai kuntosalille. Kuntoilukortin muut lajit vaihtelevat käyttöpaikan mukaan.",
+        "Seniori- ja Päiväliikkuja-kortilla ma–pe klo 15.30 asti sekä viikonloppuna aukioloaikoina. Alennusoikeus tarkistetaan. Päiväliikkuja-kortti vain opiskelijoille, eläkeläisille, työttömille, varusmiehille, omaishoitajille sekä hinnastossa nimetyille etuusryhmille.",
+        "Uimakoulujen saatavuus ja ryhmä ilmoittautumisen mukaan; hinnasto ei takaa tietyn hallin kurssia."
       ]
     }
   },
@@ -366,37 +368,40 @@ export const finnishTicketDocumentReviews = [
     "address": "Jokelantie 20, 90830 Haukipudas",
     "environment": "indoor",
     "market": "fi",
-    "url": "https://www.ouka.fi/en/media/21037/download",
-    "listing": "https://www.ouka.fi/en/sport-services-price-list",
+    "url": "https://www.ouka.fi/media/21678/download",
+    "listing": "https://www.ouka.fi/liikuntapalveluiden-hinnasto-ja-yhteystiedot",
     "type": "application/pdf",
-    "checkedAt": "2026-12-31T12:45:57.935Z",
-    "verifiedAt": "2026-12-31T12:45:57.935Z",
-    "digest": "8cd39e0b769067c9db267d370aee808d029939b56447db38036a2ac2a52722dc",
-    "sha256": "cdb1cdde01202a47aa1d7fc994c12b5ba8c44e703c5d01f946633f42c1a97707",
+    "checkedAt": "2026-12-31T17:37:04.764Z",
+    "verifiedAt": "2026-12-31T17:37:04.764Z",
+    "digest": "b67045c8b84799fa8bda494608815c4dbbaeeca394778c0dc1ca8afc16224458",
+    "sha256": "51ab364851e13335947b369731d16d3b43c18c06349b54ccfe881ef6dfc5572b",
     "from": "2027-01-01",
     "through": "2027-12-31",
     "evidence": [
-      "Price List 2027 pdf 140.46 KB SwimTicketDocumentLink"
+      "Liikuntapalveluiden hinnasto 1.1.2027 alkaen pdf 93.85 KB SwimTicketDocumentLink"
     ],
     "formerUrl": "https://www.ouka.fi/en/sport-services-price-list",
     "formerDigest": "595472bb58a3b4298882a0feb735d6a34c6b352cff96844967517d00d8d86217",
+    "formerOffer": { "title":"Hinnasto", "prices":["Aikuinen 6,00 €","Aleryhmät 3,50 €","Perhelippu (2+1–2) 14,00 €"], "terms":["Alle 5-vuotiaat maksutta maksavan aikuisen seurassa."] },
     "offer": {
       "title": "Hinnasto 2027",
       "prices": [
         "Aikuinen 6 €",
-        "Alennusryhmät 3,50 €",
+        "Alennusryhmät (mm. 5–17-vuotiaat lapset) 3,50 €",
         "Perhelippu (2 aikuista + 1–2 lasta) 14 €",
         "Sarjaliput aikuiset 10 kpl 49 €, 50 kpl 215 €; alennusryhmät 10 kpl 27 €",
         "Kuukausikortti uinti tai kuntosali: aikuiset 49 €, alennusryhmät 27 €",
-        "Liikuntakortti: aikuiset 70 €, alennusryhmät 38 €",
+        "Kuntoilukortti 30 pv: aikuiset 70 €, alennusryhmät 38 €",
         "Seniorikortti 65+ oululaisille 6 kk 33 €",
         "Päiväliikkuja uinti tai kuntosali 3 kk 33 €",
-        "Uusi OuluCard 3 €, pyyhkeen tai uima-asun vuokra 5,50 €, pefletti 0,20 €"
+        "Uusi OuluCard 3 €, pyyhkeen tai uima-asun vuokra 5,50 €, pefletti 0,20 €",
+        "Kaupungin uimakoulu 5 kertaa: aikuinen 46 €, lapsi 31 €"
       ],
       "terms": [
-        "Alle 5-vuotiaat maksutta maksavan aikuisen seurassa. Kertamaksu sisältää uinnin, kuntosalin ja sulkapallon.",
-        "Sarjaliput voimassa 10 vuotta ostopäivästä. Kuukausikortit erikseen uintiin tai kuntosalille, liikuntakortti sisältää molemmat ja sulkapallon.",
-        "Seniori- ja Päiväliikkuja-kortilla ma–pe klo 15.30 asti sekä viikonloppuna aukioloaikoina. Alennusoikeus tarkistetaan. Päiväliikkuja-kortti vain opiskelijoille, eläkeläisille, työttömille, varusmiehille, omaishoitajille sekä hinnastossa nimetyille etuusryhmille."
+        "Alle 5-vuotiaat maksutta maksavan aikuisen seurassa. Kertalipulla voi maksaa uintikäynnin; kuntosalin ja pallopelien käyttöpaikat vaihtelevat hallittain.",
+        "Sarjaliput voimassa 10 vuotta ostopäivästä. Kuukausikortit erikseen uintiin tai kuntosalille. Kuntoilukortin muut lajit vaihtelevat käyttöpaikan mukaan.",
+        "Seniori- ja Päiväliikkuja-kortilla ma–pe klo 15.30 asti sekä viikonloppuna aukioloaikoina. Alennusoikeus tarkistetaan. Päiväliikkuja-kortti vain opiskelijoille, eläkeläisille, työttömille, varusmiehille, omaishoitajille sekä hinnastossa nimetyille etuusryhmille.",
+        "Uimakoulujen saatavuus ja ryhmä ilmoittautumisen mukaan; hinnasto ei takaa tietyn hallin kurssia."
       ]
     }
   },
@@ -410,37 +415,40 @@ export const finnishTicketDocumentReviews = [
     "address": "Raatintie 2, 90100 OULU",
     "environment": "indoor",
     "market": "fi",
-    "url": "https://www.ouka.fi/en/media/21037/download",
-    "listing": "https://www.ouka.fi/en/sport-services-price-list",
+    "url": "https://www.ouka.fi/media/21678/download",
+    "listing": "https://www.ouka.fi/liikuntapalveluiden-hinnasto-ja-yhteystiedot",
     "type": "application/pdf",
-    "checkedAt": "2026-12-31T12:45:57.935Z",
-    "verifiedAt": "2026-12-31T12:45:57.935Z",
-    "digest": "8cd39e0b769067c9db267d370aee808d029939b56447db38036a2ac2a52722dc",
-    "sha256": "cdb1cdde01202a47aa1d7fc994c12b5ba8c44e703c5d01f946633f42c1a97707",
+    "checkedAt": "2026-12-31T17:37:04.764Z",
+    "verifiedAt": "2026-12-31T17:37:04.764Z",
+    "digest": "b67045c8b84799fa8bda494608815c4dbbaeeca394778c0dc1ca8afc16224458",
+    "sha256": "51ab364851e13335947b369731d16d3b43c18c06349b54ccfe881ef6dfc5572b",
     "from": "2027-01-01",
     "through": "2027-12-31",
     "evidence": [
-      "Price List 2027 pdf 140.46 KB SwimTicketDocumentLink"
+      "Liikuntapalveluiden hinnasto 1.1.2027 alkaen pdf 93.85 KB SwimTicketDocumentLink"
     ],
     "formerUrl": "https://www.ouka.fi/en/sport-services-price-list",
     "formerDigest": "595472bb58a3b4298882a0feb735d6a34c6b352cff96844967517d00d8d86217",
+    "formerOffer": { "title":"Hinnasto", "prices":["Aikuinen 6,00 €","Aleryhmät 3,50 €","Perhelippu (2+1–2) 14,00 €"], "terms":["Alle 5-vuotiaat maksutta maksavan aikuisen seurassa."] },
     "offer": {
       "title": "Hinnasto 2027",
       "prices": [
         "Aikuinen 6 €",
-        "Alennusryhmät 3,50 €",
+        "Alennusryhmät (mm. 5–17-vuotiaat lapset) 3,50 €",
         "Perhelippu (2 aikuista + 1–2 lasta) 14 €",
         "Sarjaliput aikuiset 10 kpl 49 €, 50 kpl 215 €; alennusryhmät 10 kpl 27 €",
         "Kuukausikortti uinti tai kuntosali: aikuiset 49 €, alennusryhmät 27 €",
-        "Liikuntakortti: aikuiset 70 €, alennusryhmät 38 €",
+        "Kuntoilukortti 30 pv: aikuiset 70 €, alennusryhmät 38 €",
         "Seniorikortti 65+ oululaisille 6 kk 33 €",
         "Päiväliikkuja uinti tai kuntosali 3 kk 33 €",
-        "Uusi OuluCard 3 €, pyyhkeen tai uima-asun vuokra 5,50 €, pefletti 0,20 €"
+        "Uusi OuluCard 3 €, pyyhkeen tai uima-asun vuokra 5,50 €, pefletti 0,20 €",
+        "Kaupungin uimakoulu 5 kertaa: aikuinen 46 €, lapsi 31 €"
       ],
       "terms": [
-        "Alle 5-vuotiaat maksutta maksavan aikuisen seurassa. Kertamaksu sisältää uinnin, kuntosalin ja sulkapallon.",
-        "Sarjaliput voimassa 10 vuotta ostopäivästä. Kuukausikortit erikseen uintiin tai kuntosalille, liikuntakortti sisältää molemmat ja sulkapallon.",
-        "Seniori- ja Päiväliikkuja-kortilla ma–pe klo 15.30 asti sekä viikonloppuna aukioloaikoina. Alennusoikeus tarkistetaan. Päiväliikkuja-kortti vain opiskelijoille, eläkeläisille, työttömille, varusmiehille, omaishoitajille sekä hinnastossa nimetyille etuusryhmille."
+        "Alle 5-vuotiaat maksutta maksavan aikuisen seurassa. Kertalipulla voi maksaa uintikäynnin; kuntosalin ja pallopelien käyttöpaikat vaihtelevat hallittain.",
+        "Sarjaliput voimassa 10 vuotta ostopäivästä. Kuukausikortit erikseen uintiin tai kuntosalille. Kuntoilukortin muut lajit vaihtelevat käyttöpaikan mukaan.",
+        "Seniori- ja Päiväliikkuja-kortilla ma–pe klo 15.30 asti sekä viikonloppuna aukioloaikoina. Alennusoikeus tarkistetaan. Päiväliikkuja-kortti vain opiskelijoille, eläkeläisille, työttömille, varusmiehille, omaishoitajille sekä hinnastossa nimetyille etuusryhmille.",
+        "Uimakoulujen saatavuus ja ryhmä ilmoittautumisen mukaan; hinnasto ei takaa tietyn hallin kurssia."
       ]
     }
   },

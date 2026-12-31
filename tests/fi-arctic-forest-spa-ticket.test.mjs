@@ -57,3 +57,38 @@ test("Arctic Forest Spa exact current official booking quotation",{skip:process.
     ordinaryDownload:true,canStartSource:()=>true,readPage:u=>fetchNordicSource(u,{retries:0}),fetchImpl:fetch});
   assert.equal(verifyArcticForestQuote(proof,now),true);assert.equal(applyFinnishTicketPage(page,f.sections[0],proof,now),true);
 });
+
+test("Arctic Forest dated facility offers bind independent product starts and do not widen the generic opening window",async()=>{
+  const {parseArcticForestSlots,arcticForestBookablePool}=await import("../scripts/fi-arctic-forest-spa-bookable-hours.mjs");
+  const {saunaHours,saunaDocument}=await import("../scripts/fi-sauna-hours.mjs"),{saunaReviews}=await import("../scripts/fi-reviewed-sauna-hours.mjs");
+  const source={url:item.url,checkedAt:at},p=quote(at,"2027-01-03");
+  Object.assign(p.activity,{timeZone:"Europe/Helsinki",durationHours:2,durationMinutes:0,meetingType:"MEET_ON_LOCATION_OR_PICK_UP",
+    startTimes:[{id:1,hour:11,minute:0,durationType:"H",duration:2,durationHours:2,durationMinutes:0,durationDays:0,durationWeeks:0},
+      {id:2,hour:19,minute:0,durationType:"H",duration:2,durationHours:2,durationMinutes:0,durationDays:0,durationWeeks:0}]});
+  Object.assign(p.calendar,{allowPast:false,isFlexible:false,cutoffMinutes:60});
+  Object.assign(p.calendar.rateInfos[0],{minParticipants:1,errors:[]});
+  const day=p.calendar.weeks[0].days[0],first=day.availabilities[0];
+  Object.assign(first.activityAvailability,{startTime:"11:00",startTimeId:1,flexible:false,comboActivity:false,dayOptions:[],comboStartTimes:[]});
+  const second=structuredClone(first);Object.assign(second.activityAvailability,{startTime:"19:00",startTimeId:2});day.availabilities.push(second);
+  const a=structuredClone(day);a.dateObj=Date.parse("2027-01-01");a.availabilities[1].closed=true;
+  const b={dateObj:Date.parse("2027-01-02"),activityAvailabilityStatus:"SOLD_OUT",availabilities:[]};
+  p.calendar.weeks[0].days.push(a,b);
+  const groups=parseArcticForestSlots(p,source);
+  assert.deepEqual(groups.map(g=>[g.validFrom,g.bookingSlots]),[["2027-01-01",true],["2027-01-02",undefined],["2027-01-03",true]]);
+  assert.ok(groups.every(g=>g.facilityOnly));
+  assert.deepEqual(groups[2].week[6].map(v=>[v.start,v.end]),[[660,780],[1140,1260]]);
+  assert.ok(groups[1].week.every(v=>v===null));
+  for(const edit of [q=>q.activity.startTimes[0].duration=3,q=>q.activity.timeZone="UTC",q=>q.calendar.weeks[0].days[0].availabilities[0].activityAvailability.startTime="10:00",q=>q.calendar.weeks[0].days[0].availabilities[0].activityAvailability.comboActivity=true]){
+    const bad=structuredClone(p);edit(bad);assert.throws(()=>parseArcticForestSlots(bad,source));}
+  const html='<title>Arctic Forest Spa</title><body>Official public booking programme</body>',review=saunaReviews.find(r=>r.id===item.section);
+  const legacy=saunaHours({...review,proof:saunaDocument(html).digest}),route=arcticForestBookablePool(legacy);
+  const base=legacy.parse(html,source,item.section),result=route.parse(html,source,item.section,p);
+  assert.deepEqual(result.hours[0],base.hours[0]); // regular 12–20 programme preserved
+  assert.ok(result.exceptions.some(x=>x.from==="2027-01-01"&&x.kind==="entry"&&x.unconfirmed));
+  assert.ok(result.exceptions.some(x=>x.from==="2027-01-03"&&x.label==="Arctic Spa 2 h (varaus)"&&x.unconfirmed));
+  const owned={hours:base.hours,exceptions:base.exceptions,holidays:[],sources:{hours:source}};
+  assert.ok(route.ownsPrevious(owned,result,at));
+  const updated={hours:result.hours,exceptions:result.exceptions,holidays:[],sources:{hours:source,hoursSupplement:result.hoursSupplement}};
+  assert.ok(route.ownsPrevious(updated,result,at));
+  updated.hours[0].notes.push("Independent changed programme");assert.equal(route.ownsPrevious(updated,result,at),false);
+});

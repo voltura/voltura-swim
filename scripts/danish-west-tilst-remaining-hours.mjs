@@ -186,7 +186,63 @@ export function brandeSupportingIdentity(contact,swim) {
   if(!links.length||links.toArray().some(node=>node.attribs.href!==urls.brande)) throw reason("Brande pool timetable is no longer linked");
   return {name:clean(heading.text()),address:clean(addressNode.text())};
 }
+const brandeHolidayPoster="https://www.brande-hallerne.dk/wp-content/uploads/2026/12/Svoem-juleaabent-26.png";
+const brandeWinterReview=Date.parse("2026-12-31T17:34:38.685Z");
+const brandeWinterThrough="2027-01-31";
+const christmasPublic="Offentlig svømning – jul og nytår";
+const christmasMorning="Morgensvømning – jul og nytår";
+const hDate=n=>n<=3?`2027-01-0${n}`:`2026-12-${n}`;
+const hSpan=(start,end,note)=>({start,end:end-20,...(note&&{note})});
+// Current posted ordinary rule calls bathers out 20 minutes before closing.
+// Holiday morning sessions expressly say +17 years. Do not copy that age
+// to the separate, unqualified morning rows in the normal poster.
+export function brandeWinterProgramme(source){
+  const holidaySource={url:brandeHolidayPoster,checkedAt:source.checkedAt};
+  const holidayPeriod={validFrom:"2026-12-21",validTo:"2027-01-03",source:holidaySource};
+  const exceptions=[];
+  for(const n of [21,22,23,24,25,26,27,28,29,30,31,1,2,3]){
+    const closed=[25,26,31,1].includes(n);
+    const morning=closed||[27,3].includes(n)?[]:[{...hSpan(n===2?390:360,n===2?510:480,"Kun personer over 17 år (+17 år)."),restricted:true}];
+    const publicRows=closed||n===24?[]:[([22,23,29,30].includes(n)?hSpan(840,1080,[22,29].includes(n)?"Helsebassinet er optaget 14.30–16.00.":undefined):hSpan(600,900))];
+    for(const [label,intervals] of [[christmasPublic,publicRows],[christmasMorning,morning]])exceptions.push({from:hDate(n),to:hDate(n),kind:"swim",label,intervals});
+  }
+  const ordinary=brandeProjection(source).hours.map(group=>({...group,validFrom:"2027-01-04",validTo:brandeWinterThrough}));
+  return {hours:[
+    ...[christmasPublic,christmasMorning].map(label=>({...holidayPeriod,kind:"swim",label,facilityOnly:true,week:Array(7).fill(null),notes:[]})),
+    {...holidayPeriod,kind:"entry",label:"Sidste indgang ikke oplyst",week:Array(7).fill(null),notes:["Den almindelige plakat angiver opkald 20 minutter før lukketid."]},
+    ...ordinary,
+  ],exceptions,hoursSupplement:{url:urls.poster,checkedAt:source.checkedAt}};
+}
+function brandeWinterOwned(section,source){
+  const old=section.sources?.hours,supplement=section.sources?.hoursSupplement;
+  if(old?.url===sites.brande.website&&old.checkedAt===""&&!supplement&&!section.hours.length&&!section.exceptions.length)return true;
+  if(old?.url!==urls.brande||!Number.isFinite(Date.parse(old.checkedAt))||Date.parse(old.checkedAt)>Date.parse(source.checkedAt)||
+    supplement?.url!==urls.poster||supplement.checkedAt!==old.checkedAt)return false;
+  const previous=Date.parse(old.checkedAt)>=brandeWinterReview?brandeWinterProgramme(old):brandeProjection(old);
+  return same(previous.hours,section.hours)&&same(previous.exceptions,section.exceptions);
+}
+async function collectBrandeWinter({facility,section,source,fetchImpl=globalThis.fetch}){
+  const day=homeZone.format(new Date(source.checkedAt)),v=sites.brande;
+  if(facility.id!==supported.brande||facility.name!==v.name||facility.operator!==v.operator||facility.municipality!==v.municipality||
+    facility.municipalityCode!=="756"||facility.sections.length!==1||facility.sections[0]!==section||section.id!==supported.brande||section.name!==v.name||
+    section.website!==v.website||section.address!==v.address||!same(section.location,v.point)||section.environment!=="indoor"||section.reservationOnly||
+    section.memberSwimming||section.closure||section.nonPublicAccess||section.notices?.length||section.holidays?.length||section.sources.specialHours||
+    source.url!==urls.brande||Date.parse(source.checkedAt)<brandeWinterReview||day>brandeWinterThrough||!brandeWinterOwned(section,source))throw reason("unowned Brande winter programme");
+  const [html,normal,holiday,contact,swim]=await Promise.all([
+    extraRead(urls.brande,"text",fetchImpl),extraRead(urls.poster,"bytes",fetchImpl),extraRead(brandeHolidayPoster,"bytes",fetchImpl),
+    extraRead(urls.brandeContact,"text",fetchImpl),extraRead(urls.brandeSwim,"text",fetchImpl),
+  ]);
+  const $=canonical(html,urls.brande);
+  if(westTilstEvidence(html)!=="374c6b2f2afbff9e95329487cc6d0aef99a0d1cc6c6cae25115a35cca2319a10"||
+    digest(normal)!==reviewedPoster||digest(holiday)!=="deac73cea54fa5c6076776568973038012b976408be357d54f1659a24db130e2")throw reason("Brande winter poster or visible edition changed");
+  for(const url of [urls.poster,brandeHolidayPoster]){
+    const mounted=$("article.single-page-content img[data-src]").filter((_,e)=>$(e).attr("data-src")===url&&visible($,e)&&$(e).hasClass("lazyload"));
+    if(mounted.length!==1)throw reason("Brande winter poster no longer mounted");
+  }
+  return {...brandeWinterProgramme(source),identity:brandeSupportingIdentity(contact,swim)};
+}
 async function collectBrande(args) {
+  if(Date.parse(args.source?.checkedAt)>=brandeWinterReview)return collectBrandeWinter(args);
   guardDestination("brande",args);
   const {source,facility,fetchImpl=globalThis.fetch}=args;
   const html=await extraRead(urls.brande,"text",fetchImpl);

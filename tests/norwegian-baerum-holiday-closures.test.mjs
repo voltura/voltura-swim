@@ -64,8 +64,15 @@ test("Changed, crossed or expired Bærum editions do not replace last-good hours
   const seed = await fixture();
   const good = await refreshNordicCatalogue(seed, { now, fetchImpl: async url => new Response(html(banners[url === source.url ? 0 : 1])) });
   // 23:00 UTC on Jan 1 is Jan 2 in Oslo: do not contact an expired edition.
+  const expiredHolidayUrls = new Set(baerumHolidayPools.map(pool => pool.url(pool.id)));
+  const annualTariffUrl = "https://www.baerum.kommune.no/globalassets/om-barum-kommune/organisasjon/styrende-dokumenter/handlingsprogram/vedlegg---priser-og-gebyrsatser-for-kommunale-tjenester-2027-2030.pdf";
   const expired = await refreshNordicCatalogue(good, { now: new Date("2027-01-01T23:00:00Z"),
-    report: () => assert.fail("Expired edition was attempted"), fetchImpl: async () => assert.fail("Fetched expired edition") });
+    report: message => assert.ok(String(message).includes(annualTariffUrl), "Unexpected expired-edition failure"),
+    fetchImpl: async url => {
+      assert.ok(!expiredHolidayUrls.has(url), "Fetched expired holiday edition");
+      assert.equal(url, annualTariffUrl, "Only the independent new-year tariff can be due");
+      return new Response(null, { status: 404 });
+    } });
   assert.deepEqual(expired, good);
   for (const response of [() => new Response(null, { status: 404 }), () => new Response(html("Åpningstider julen 2026 er endret"))]) {
     const next = await refreshNordicCatalogue(good, { now: new Date("2026-12-11T00:00:00Z"), report: () => {}, fetchImpl: async () => response() });
