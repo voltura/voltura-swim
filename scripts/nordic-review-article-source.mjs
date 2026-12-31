@@ -1,3 +1,4 @@
+import { federationCoursePages, federationCourseFingerprint } from "./norwegian-federation-courses.mjs";
 import { vestfoldCourses, vestfoldBabyCourses, vestfoldCourseFingerprint } from "./norwegian-vestfold-courses.mjs";
 import {odsherredTariffUrl,odsherredTariffFingerprint} from "./danish-odsherred-tariff-source.mjs";
 import {sauna85NexoeUrl,sauna85NexoeAgeUrl,sauna85NexoeFingerprint} from "./sauna85-nexoe-source.mjs";
@@ -158,6 +159,7 @@ function dgiVejleSwimTariffArticle(html,url) {
 }
 
 export function reviewedArticleFingerprint(html, url) {
+  if (federationCoursePages.has(url)) return federationCourseFingerprint(html,url);
   if (url === vestfoldCourses || url === vestfoldBabyCourses) return vestfoldCourseFingerprint(html,url);
   if(url===odsherredTariffUrl)return odsherredTariffFingerprint(html,url);
   if(url===sauna85NexoeUrl||url===sauna85NexoeAgeUrl)return sauna85NexoeFingerprint(html,url);

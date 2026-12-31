@@ -7,7 +7,9 @@ const slotsPerHalfDay=24;
 // baseline and every existing future hash assignment remain unchanged.
 // The new 2027 Jyväskylä PDF likewise hashes to full slot 9; keep both
 // established sources there and assign the new URL once to spare slot 4.
-const newDocumentSlots = new Map([["UPxfr2yfaT8LZ34c",2],["ADE7qZyDmnyhu6pU",4],["QEyRMkXxSLCPV-hE",13],["Or2614_ivBlO8WEw",15]]);
+// The approved 2027 Salo edition uses the prior Salo slot 10; their
+// date-active windows are disjoint, so no existing assignment moves.
+const newDocumentSlots = new Map([["UPxfr2yfaT8LZ34c",2],["ADE7qZyDmnyhu6pU",4],["QEyRMkXxSLCPV-hE",13],["Or2614_ivBlO8WEw",15],["tVN9qmgnnXRH-fsJ",10]]);
 const baselines=new Map(Object.entries(finnishTariffBaseline).map(([kind,groups])=>{
   if(groups.length!==slotsPerHalfDay)throw Error("Invalid Finnish tariff baseline");
   const map=new Map();

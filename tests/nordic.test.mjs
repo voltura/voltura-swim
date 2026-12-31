@@ -1647,6 +1647,7 @@ test("Finnish wiring registry covers the validated venues", async () => {
     "fi-matinkylan-talviuintipaikka-espoo",
     "fi-metsalehdon-sauna-uusikaupunki",
     "fi-munkkiniemen-talviuintipaikka-helsinki",
+    "fi-myllysaaren-sauna-lappeenranta",
     "fi-naantalin-kylpyla",
     "fi-naarjarven-talviuintipaikka-salo",
     "fi-nakkilan-verstaan-avantosauna",

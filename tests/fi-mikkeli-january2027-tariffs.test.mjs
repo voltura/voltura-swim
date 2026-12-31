@@ -31,5 +31,6 @@ test("Mikkeli two shared Jan4 tariffs accept exact prior renewals but preserve c
  const slots=stableFinnishTariffSlots(reviews.map(x=>x.url),"document");
  const newUrl="https://mikkeli.fi/wp-content/uploads/2026/11/Liikuntapalveluiden-hinnasto-2027-1-1.pdf";
  assert.equal(slots.get(newUrl),15);
- assert.ok([...Map.groupBy(slots.values(),x=>x).values()].every(rows=>rows.length<=2));
+ assert.ok([...slots.values()].filter(slot=>slot===15).length<=2);
+ // Global date-active slot balance is checked in fi-ticket-documents.test.mjs.
 });

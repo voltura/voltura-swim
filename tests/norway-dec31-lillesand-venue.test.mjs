@@ -27,7 +27,8 @@ test("Lillesand public pool is distinct from other Møglestu facilities",()=>{
   assert.match(s.visit.notes[0],/Barn 0–2 år gratis/);
   assert.match(s.visit.notes[0],/2027 er ikke bekreftet/);
   const pages=nordicReviewedArticles("no",f,now.toISOString(),true);
-  assert.equal(pages.length,1);assert.equal(pages[0].rules.length,2);
+  assert.equal(pages.length,2);assert.equal(pages.find(page=>page.url===s.website).rules.length,2);
+  assert.ok(pages.some(page=>page.keys.includes("classes")));
 });
 test("Lillesand winter public schedule preserves age and gender restrictions and one-hour visits",()=>{
   const {sections:[s]}=get(),read=d=>hoursFor(s,s.hours[0],d)?.map(x=>[x.start,x.end,x.note??"",x.restricted??false]);

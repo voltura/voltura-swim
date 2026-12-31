@@ -2791,21 +2791,142 @@ export const danishTicketReviews = [
     },
   },
   {
-    sectionId: "dk-sportium-svoemmehal",
-    url: "https://sportium.dk/sport-og-fritid/svoemmehal-og-wellness-spa/",
-    checkedAt: "2026-12-30T04:22:00.687Z",
-    proofs: ["Priser fra 1. januar 2027","Alle billetter og kort gælder i alle vores offentlige åbningstider, og alle priser er fortsat inkl. Wellness. Enkeltbillet Barn, 0-2 år: 40,00 kr. Barn, 3-13 år: 60,00 kr. Pensionist: 65,00 kr. Voksen: 75,00 kr."],
-    previous: {"url":"https://sportium.dk/aabningstider/","checkedAt":"2026-12-11T12:00:00.000Z","title":"Entré","scope":"Voksen enkelt dag/aften incl wellness; morning/Sun eve all ages 75; child0-2 40,3-13 60, pensionist65; new structure 1 Jan 2027 announced","prices":["Voksen: 75 kr"],"terms":[]},
-    from: "2026-12-31T23:00:00Z",
-    until: "2027-12-30T23:00:00Z",
-    destination: ["Sportium Svømmehal","Sportium","573","Sportium Svømmehal","Lerpøtvej 55, 6800 Varde","mixed",false],
-    digest: "b74ad7a263c26902ccae0a59958d93d599aacc69733a02d062ad53f536a77c31",
-    offer: {
-      title: "Entré",
-      scope: "Enkeltbillet fra 1. januar 2027",
-      prices: ["Voksen 75 kr.","Pensionist 65 kr.","Børn 3–13 år 60 kr.","Børn 0–2 år 40 kr."],
-      terms: ["Wellness er med i prisen. Billetterne gælder i alle offentlige åbningstider."],
+    "sectionId": "dk-sportium-svoemmehal",
+    "url": "https://sportium.dk/sport-og-fritid/svoemmehal-og-wellness-spa/",
+    "checkedAt": "2026-12-31T13:47:20.352Z",
+    "destination": [
+      "Sportium Svømmehal",
+      "Sportium",
+      "573",
+      "Sportium Svømmehal",
+      "Lerpøtvej 55, 6800 Varde",
+      "mixed",
+      false
+    ],
+    "digest": "b74ad7a263c26902ccae0a59958d93d599aacc69733a02d062ad53f536a77c31",
+    "proofs": [
+      "Priser - Svømmehal & Wellness Alle priser er inkl. Wellness. Nyt fra 1. januar 2027",
+      "Enkeltbillet - dag/aften svømning Barn, 0 til og med 2 år: 40,00 kr. Barn, 3 til og med 13 år: 60,00 kr. Pensionist: 65,00 kr. Voksen: 75,00 kr.",
+      "Enkeltbillet - morgensvømning/søndag aften Alle aldersgrupper: 75,00 kr.",
+      "Guldkort - alle åbningstider Årskort barn/pensionist: 2.500 kr. Årskort voksen: 3.100 kr."
+    ],
+    "previous": {
+      "url": "https://sportium.dk/aabningstider/",
+      "checkedAt": "2026-12-11T12:00:00.000Z",
+      "title": "Entré",
+      "scope": "Voksen enkelt dag/aften incl wellness; morning/Sun eve all ages 75; child0-2 40,3-13 60, pensionist65; new structure 1 Jan 2027 announced",
+      "prices": [
+        "Voksen: 75 kr"
+      ],
+      "terms": []
     },
+    "until": "2026-12-31T23:00:00Z",
+    "offer": {
+      "title": "Entré",
+      "scope": "Dag/aften og morgensvømning til og med 31. december 2026",
+      "prices": [
+        "Dag/aften voksen 75 kr.",
+        "Dag/aften pensionist 65 kr.",
+        "Dag/aften barn 3–13 år 60 kr.; barn 0–2 år 40 kr.",
+        "Morgensvømning/søndag aften alle aldersgrupper 75 kr.",
+        "Dag/aften 10 ture voksen/pensionist/barn 0–13 år 650/600/550 kr.",
+        "Dag/aften 6 måneder voksen 1.750 kr., barn/pensionist 1.400 kr.",
+        "Morgensvømning/søndag aften 6 måneder voksen 1.600 kr., barn/pensionist 1.400 kr.; 12 måneder 2.600/2.100 kr.",
+        "Guldkort alle åbningstider år voksen 3.100 kr., barn/pensionist 2.500 kr."
+      ],
+      "terms": [
+        "Wellness er med i prisen. Én gratis ledsager med ledsagerkort. Børn under 3 år skal anvende både badeble og neoprenbadebukser; børn skal være under opsyn af en voksen.",
+        "10-turskort gyldige ét år. De gamle abonnementer kan ikke længere forlænges, men fortsætter til udløbsdatoen, også i 2027. Privat wellness 1.500 kr./time; gusmester 250 kr./time."
+      ]
+    }
+  },
+  {
+    "sectionId": "dk-sportium-svoemmehal",
+    "url": "https://sportium.dk/sport-og-fritid/svoemmehal-og-wellness-spa/",
+    "checkedAt": "2026-12-31T13:47:20.352Z",
+    "destination": [
+      "Sportium Svømmehal",
+      "Sportium",
+      "573",
+      "Sportium Svømmehal",
+      "Lerpøtvej 55, 6800 Varde",
+      "mixed",
+      false
+    ],
+    "digest": "b74ad7a263c26902ccae0a59958d93d599aacc69733a02d062ad53f536a77c31",
+    "proofs": [
+      "Priser fra 1. januar 2027",
+      "Alle billetter og kort gælder i alle vores offentlige åbningstider, og alle priser er fortsat inkl. Wellness. Enkeltbillet Barn, 0-2 år: 40,00 kr. Barn, 3-13 år: 60,00 kr. Pensionist: 65,00 kr. Voksen: 75,00 kr.",
+      "20-turskort NYHED Barn, 0–13 år: 1.050 kr. Pensionist: 1.150 kr. Voksen: 1.200 kr.",
+      "Årskort Barn/pensionist: 2.650 kr. Voksen: 3.100 kr."
+    ],
+    "previous": {
+      "url": "https://sportium.dk/sport-og-fritid/svoemmehal-og-wellness-spa/",
+      "checkedAt": "2026-12-31T13:47:20.352Z",
+      "title": "Entré",
+      "scope": "Dag/aften og morgensvømning til og med 31. december 2026",
+      "prices": [
+        "Dag/aften voksen 75 kr.",
+        "Dag/aften pensionist 65 kr.",
+        "Dag/aften barn 3–13 år 60 kr.; barn 0–2 år 40 kr.",
+        "Morgensvømning/søndag aften alle aldersgrupper 75 kr.",
+        "Dag/aften 10 ture voksen/pensionist/barn 0–13 år 650/600/550 kr.",
+        "Dag/aften 6 måneder voksen 1.750 kr., barn/pensionist 1.400 kr.",
+        "Morgensvømning/søndag aften 6 måneder voksen 1.600 kr., barn/pensionist 1.400 kr.; 12 måneder 2.600/2.100 kr.",
+        "Guldkort alle åbningstider år voksen 3.100 kr., barn/pensionist 2.500 kr."
+      ],
+      "terms": [
+        "Wellness er med i prisen. Én gratis ledsager med ledsagerkort. Børn under 3 år skal anvende både badeble og neoprenbadebukser; børn skal være under opsyn af en voksen.",
+        "10-turskort gyldige ét år. De gamle abonnementer kan ikke længere forlænges, men fortsætter til udløbsdatoen, også i 2027. Privat wellness 1.500 kr./time; gusmester 250 kr./time."
+      ]
+    },
+    "previousAlternatives": [
+      {
+        "url": "https://sportium.dk/aabningstider/",
+        "checkedAt": "2026-12-11T12:00:00.000Z",
+        "title": "Entré",
+        "scope": "Voksen enkelt dag/aften incl wellness; morning/Sun eve all ages 75; child0-2 40,3-13 60, pensionist65; new structure 1 Jan 2027 announced",
+        "prices": [
+          "Voksen: 75 kr"
+        ],
+        "terms": []
+      },
+      {
+        "url": "https://sportium.dk/sport-og-fritid/svoemmehal-og-wellness-spa/",
+        "checkedAt": "2026-12-30T04:22:00.687Z",
+        "title": "Entré",
+        "scope": "Enkeltbillet fra 1. januar 2027",
+        "prices": [
+          "Voksen 75 kr.",
+          "Pensionist 65 kr.",
+          "Børn 3–13 år 60 kr.",
+          "Børn 0–2 år 40 kr."
+        ],
+        "terms": [
+          "Wellness er med i prisen. Billetterne gælder i alle offentlige åbningstider."
+        ]
+      }
+    ],
+    "until": "2027-12-30T23:00:00Z",
+    "offer": {
+      "title": "Entré",
+      "scope": "Enkeltbillet fra 1. januar 2027",
+      "prices": [
+        "Voksen 75 kr.",
+        "Pensionist 65 kr.",
+        "Børn 3–13 år 60 kr.",
+        "Børn 0–2 år 40 kr.",
+        "10 ture voksen/pensionist/barn 0–13 år 650/600/550 kr.",
+        "20 ture voksen/pensionist/barn 0–13 år 1.200/1.150/1.050 kr.",
+        "6 måneder voksen 1.750 kr., barn/pensionist 1.400 kr.",
+        "Årskort voksen 3.100 kr., barn/pensionist 2.650 kr."
+      ],
+      "terms": [
+        "Wellness er med i prisen. Én gratis ledsager med ledsagerkort. Børn under 3 år skal anvende både badeble og neoprenbadebukser; børn skal være under opsyn af en voksen.",
+        "Alle billetter og kort gælder i alle offentlige åbningstider. 10- og 20-turskort gyldige ét år. Gamle abonnementer fortsætter til deres udløbsdato. Privat wellness 1.500 kr./time; gusmester 250 kr./time."
+      ]
+    },
+    "from": "2026-12-31T23:00:00Z"
   },
   {
     sectionId: "dk-sportscenter-danmark",
@@ -2826,18 +2947,19 @@ export const danishTicketReviews = [
   {
     sectionId: "dk-sportspark-blaavandshuk",
     url: "https://sportspark.dk/svoemmehal-badeland/",
-    checkedAt: "2026-12-30T04:22:00.851Z",
-    proofs: ["Nedsat pris, mens badelandet er lukket — priser pr. person Voksne 50 kr.enkeltbillet Børn 3-12 år 30 kr.enkeltbillet Børn 0-2 år Gratisenkeltbillet","Morgensvømning · Voksne 45 kr.Hverdage kl. 06:00–08:00 Morgensvømning · 0–12 år 35 kr.Hverdage kl. 06:00–08:00"],
-    previous: {"url":"https://sportspark.dk/svoemmehal-badeland/","checkedAt":"2026-12-11T09:00:00.000Z","title":"Entré","scope":"Reduced while badeland closed; child3-12 30,0-2 free, morning adult45/child35 weekdays06-08; saunagus +25","prices":["Voksen: 50 kr"],"terms":[]},
+    checkedAt: "2026-12-31T13:47:20.734Z",
+    // Planned May reopening: recheck reduced prices before May, not an opening promise.
+    until: "2027-04-30T22:00:00Z",
+    proofs: ["Nedsat pris, mens badelandet er lukket — priser pr. person Voksne 50 kr.enkeltbillet Børn 3-12 år 30 kr.enkeltbillet Børn 0-2 år Gratisenkeltbillet", "Morgensvømning · Voksne 45 kr.Hverdage kl. 06:00–08:00 Morgensvømning · 0–12 år 35 kr.Hverdage kl. 06:00–08:00", "10-turskort voksne 640 kr.over 12 år 10-turskort børn 440 kr.0-12 år Årskort 2.100 kr.ubegrænset", "Kræver gusbillet — 25 kr. oveni indgangen", "Du får 10 kr. retur når du aflevere nøglen efter dit besøg."],
+    previous: {"url": "https://sportspark.dk/svoemmehal-badeland/", "checkedAt": "2026-12-30T04:22:00.851Z", "title": "Entré", "scope": "Nedsat pris, mens badelandet er lukket", "prices": ["Voksen 50 kr.", "Barn 3–12 år 30 kr.", "Barn 0–2 år gratis", "Morgensvømning på hverdage kl. 06–08 koster 45 kr. for voksne og 35 kr. for børn 0–12 år"], "terms": []},
+    previousAlternatives: [{"url": "https://sportspark.dk/svoemmehal-badeland/", "checkedAt": "2026-12-11T09:00:00.000Z", "title": "Entré", "scope": "Reduced while badeland closed; child3-12 30,0-2 free, morning adult45/child35 weekdays06-08; saunagus +25", "prices": ["Voksen: 50 kr"], "terms": []}],
     destination: ["Sportspark Blåvandshuk","","573","Sportspark Blåvandshuk","Strandvejen 2, 6840 Oksbøl","indoor",false],
-    // Same observations; dynamic gus-clock projection re-reviewed 2026-12-31T11:09:29.435Z.
-    // Retain the original observation date until a successful collector refresh.
     digest: "26d0bd149ea59c70b02ff3115e4a37855c57b4965b095abec62440e43902271e",
     offer: {
       title: "Entré",
       scope: "Nedsat pris, mens badelandet er lukket",
-      prices: ["Voksen 50 kr.","Barn 3–12 år 30 kr.","Barn 0–2 år gratis","Morgensvømning på hverdage kl. 06–08 koster 45 kr. for voksne og 35 kr. for børn 0–12 år"],
-      terms: [],
+      prices: ["Voksen 50 kr.", "Barn 3–12 år 30 kr.", "Barn 0–2 år gratis", "Morgensvømning på hverdage kl. 06–08 koster 45 kr. for voksne og 35 kr. for børn 0–12 år", "10 ture voksen over 12 år 640 kr., barn 0–12 år 440 kr.", "Årskort 2.100 kr.", "Udvalgte saunagus kræver tillægsbillet 25 kr."],
+      terms: ["Fri adgang med Fitness+Aqua-medlemskab. Ingen forhåndsbooking til offentligt bad; børn under 12 år med voksen. Nøgle til skab 20 kr., 10 kr. tilbage ved aflevering. Blebørn skal bruge badeble og blebadebukser. Nedsatte enkeltpriser mens badelandet er lukket; ved genåbning i maj 2027 skal taksterne bekræftes igen."],
     },
   },
   {

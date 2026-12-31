@@ -19,7 +19,7 @@ function sameOffer(active, review) {
 // if the operator changed its URL, ticket title or conditions.
 export function isSupersededNordicTicket(section, entry) {
   return (nordicTicketReviews.get(section.id) ?? []).some(review =>
-    review.previous && isDeepStrictEqual(entry, review.previous) &&
+    [review.previous, ...(review.previousAlternatives ?? [])].some(prior => prior && isDeepStrictEqual(entry, prior)) &&
     section.admission?.some(offer => sameOffer(offer, review)));
 }
 
@@ -36,10 +36,10 @@ export function recordNordicTicket(section, review, source, rechecked = false) {
     const [active] = previous;
     // A prior collector may have checked the same old ticket again.
     // Replacing a newer timestamp requires a fresh article match.
-    const replacesReviewed = review.previous && (rechecked
-      ? isDeepStrictEqual(active, { ...review.previous, checkedAt: active.checkedAt }) &&
+    const replacesReviewed = [review.previous, ...(review.previousAlternatives ?? [])].some(prior => prior && (rechecked
+      ? isDeepStrictEqual(active, { ...prior, checkedAt: active.checkedAt }) &&
         Date.parse(active.checkedAt) <= Date.parse(source.checkedAt)
-      : isDeepStrictEqual(active, review.previous) && Date.parse(active.checkedAt) < Date.parse(review.checkedAt));
+      : isDeepStrictEqual(active, prior) && Date.parse(active.checkedAt) < Date.parse(review.checkedAt)));
     if (!replacesReviewed && (!rechecked || !sameOffer(active, review) ||
         !(Date.parse(active.checkedAt) <= Date.parse(source.checkedAt)))) return false;
   }

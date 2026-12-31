@@ -1,5 +1,19 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  { sectionId:"no-lillesand-svommehall",
+    website:"https://www.lillesand.kommune.no/svommehall.html",
+    destination:["Lillesand svømmehall","Lillesand kommune","4215","Lillesand svømmehall","Prestholt 30, 4790 Lillesand","indoor",false],
+    url:"https://tryggivann.no/finnkursklubb.aspx?arr=180&kurstype=-1",
+    checkedAt:"2026-12-31T13:50:39.939Z",digest:"50c445c59dcd4e61feff0e593311f706811ebc58bfb26cee5b55fb63780a824c",
+    amenities:{classes:"214653 | Sjøløve | Møglestuhallen Lillesand | 04.01.2027 - 12.04.2027 | Lillesand IL"},
+    visitLinkTitle:"Svømmekurs i Møglestuhallen – Lillesand IL",visitProof:"214663 | Hvalmerket | Møglestuhallen Lillesand | 04.01.2027 - 12.04.2027 | Lillesand IL" },
+  { sectionId:"no-ostersund-svommehall",
+    website:"https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/ostersund-svommehall/",
+    destination:["Østersund svømmehall","Fet Svømmeklubb","3205","Østersund svømmehall","Kirkeveien 97, 1900 Fetsund","indoor",false],
+    url:"https://tryggivann.no/finnkursklubb.aspx?arr=100&kurstype=-1",
+    checkedAt:"2026-12-31T13:50:40.896Z",digest:"c226f093039b6282203416278efb8f139c0b85904f899df9fce5d5a1fe23cbf8",
+    amenities:{classes:"212924 | Hval - mandag 18:30 - Østersund | Østersund skole | 11.01.2027 - 24.05.2027 | Fet SK"},
+    visitLinkTitle:"Svømmekurs på Østersund – Fet Svømmeklubb",visitProof:"212925 | Skilpadde - mandag 18:30 - Østersund | Østersund skole | 11.01.2027 - 24.05.2027 | Fet SK" },
   // NLS Vestfold currently lists individual future courses in public named tabs.
   // Revetal's course provider uses the adjacent school address. Municipality
   // describes the same Revetalhallen pool beside that school; the public

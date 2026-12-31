@@ -99,8 +99,36 @@ test("each approved document or municipal tariff is scheduled twice daily with o
     assert.deepEqual(page.keys, ["admission"]);
   }
   assert.equal(firstSlot.size, urls.size);
-  for (const group of Map.groupBy([...firstSlot.values()], slot => slot).values()) {
-    assert.ok(group.length <= Math.ceil(urls.size / 24));
+  // Multiple historical editions may share one slot, but only when the
+  // real planner excludes their disjoint date-active windows. Test the
+  // instant before and at every transition, including local midnight and
+  // the complete 24-hour display cutoff (also across DST changes).
+  const day = new Intl.DateTimeFormat("sv-SE", { timeZone:"Europe/Helsinki" });
+  const localMidnight = date => {
+    const midnight = Date.parse(date + "T00:00:00Z");
+    return [midnight-10_800_000,midnight-7_200_000].find(value=>day.format(new Date(value))===date);
+  };
+  const transition = new Set();
+  const boundary = ms=>{assert.ok(Number.isFinite(ms));transition.add(ms-1);transition.add(ms);};
+  for (const item of reviews) {
+    boundary(Date.parse(item.verifiedAt ?? item.checkedAt));
+    if (item.from) boundary(localMidnight(item.from));
+    if (item.through) {
+      const next = shift(item.through + "T00:00:00Z",86_400_000).slice(0,10);
+      boundary(localMidnight(next)-86_400_000);
+    }
+  }
+  const sites=reviews.map(item=>[item,site(item).facility]);
+  for(const ms of transition) {
+    const active = new Map();
+    for(const [item,facility] of sites) {
+      if(finnishTicketDocuments(item.market,facility,new Date(ms).toISOString(),true).some(p=>p.item===item)){
+        const slot=firstSlot.get(item.url);
+        if(!active.has(slot))active.set(slot,new Set());
+        active.get(slot).add(item.url);
+      }
+    }
+    for(const [slot,group] of active)assert.ok(group.size<=2,new Date(ms).toISOString()+" slot "+slot+" active URLs: "+group.size);
   }
 });
 

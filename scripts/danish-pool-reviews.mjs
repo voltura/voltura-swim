@@ -1105,6 +1105,21 @@ export const danishPoolReviews = [
     ],
   },
   {
+    sectionId: "dk-sportspark-blaavandshuk",
+    url: "https://sportspark.dk/svoemmehal-badeland/",
+    checkedAt: "2026-12-31T13:48:20.946Z",
+    destination: ["Sportspark Blåvandshuk","","573","Sportspark Blåvandshuk","Strandvejen 2, 6840 Oksbøl","indoor",false],
+    digest: "26d0bd149ea59c70b02ff3115e4a37855c57b4965b095abec62440e43902271e",
+    geometryPriorSource: {url:"https://sportspark.dk/svoemmehal-badeland/",checkedAt:"2026-12-11T09:00:00.000Z"},
+    geometryPrior: [{name:"25m bassin",kind:"lap",length:25},{name:"Varmtvandsbassin",kind:"leisure"},{name:"Soppebassin",kind:"leisure"},{name:"Spabad",kind:"leisure"}],
+    pools: [
+      {name:"25m bassin",kind:"lap",measuredLength:25,depth:[1.2,3.8],proof:"25m Svømmebaner 27° · 120–380 cm dybt"},
+      {name:"Varmtvandsbassin",kind:"leisure",depth:[0.6,0.85],proof:"32° Varmvandsbassin 60–85 cm dybt"},
+      {name:"Soppebassin",kind:"leisure",depth:[0.25,0.25],proof:"32° Soppebassin 25 cm dybt"},
+      {name:"Spabad",kind:"leisure"},
+    ],
+  },
+  {
     sectionId: "dk-stevnsbadet",
     url: "https://www.stevns.dk/oplev-stevns/fritid-and-foreningsliv/stevnsbadet",
     checkedAt: "2026-12-30T04:22:00.858Z",

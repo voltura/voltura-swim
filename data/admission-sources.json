@@ -5341,6 +5341,16 @@
       "heading": "PRISER",
       "rows": "p,li",
       "priceRows": "^(?:Vuxen|Barn 0[-–]2 år|3[-–]9 år|10[-–]17 år)"
+    },
+    {
+      "url": "https://www.folketshuslovanger.se/badhus-lovanger/",
+      "title": "Klippkort och periodkort – Lövångers badhus",
+      "prices": true,
+      "heading": "PRISER",
+      "rows": "p,li",
+      "priceRows": "^(?:15-kort|3 mån|6 mån|Årskort)\\b",
+      "terms": "^Med reservation för ändring \\(okt 2025\\)$",
+      "requiredPriceRows": 4
     }
   ],
   "ludvikabadet": [
@@ -10475,11 +10485,23 @@
       "url": "https://kiruna.se/uppleva--gora/idrott-motion-och-friluftsliv/simhallar/svappavaara-simhall.html",
       "title": "Priser och badentré",
       "prices": true,
-      "selector": "table:has(tr:contains('Badentré'))",
+      "selector": "table:has(tr:contains('Badentré')):has(tr:contains('Säsongskort'))",
+      "requiredPriceRows": 2,
       "rows": "tbody > tr:not(tr:has(td:contains('Säsongskort')) ~ tr)",
       "priceRows": "^(?:Vuxna|Barn)\\b",
       "priceColumn": "Kr",
       "labelColumn": "Badentré"
+    },
+    {
+      "url": "https://kiruna.se/uppleva--gora/idrott-motion-och-friluftsliv/simhallar/svappavaara-simhall.html",
+      "title": "Säsongskort – Svappavaara simhall",
+      "prices": true,
+      "selector": "table:has(tr:contains('Badentré')):has(tr:contains('Säsongskort'))",
+      "rows": "tbody > tr:has(td:contains('Säsongskort')) ~ tr",
+      "priceRows": "^(?:Barn och ung(?:d|s)om 7-20år|Vuxna|Familjekort)\\b",
+      "priceColumn": "Kr",
+      "labelColumn": "Badentré",
+      "requiredPriceRows": 3
     }
   ],
   "vittangi-simhall": [
@@ -10487,9 +10509,19 @@
       "url": "https://kiruna.se/uppleva--gora/idrott-motion-och-friluftsliv/simhallar/vittangi-simhall.html",
       "title": "Priser och badentré",
       "prices": true,
-      "selector": "table:has(tr:contains('Badentré'))",
+      "selector": "table:has(tr:contains('Badentré')):has(tr:contains('Säsongskort'))",
+      "requiredPriceRows": 2,
       "rows": "tbody > tr:not(tr:has(td:contains('Säsongskort')) ~ tr)",
       "priceRows": "^(?:Vuxna|Barn)\\b"
+    },
+    {
+      "url": "https://kiruna.se/uppleva--gora/idrott-motion-och-friluftsliv/simhallar/vittangi-simhall.html",
+      "title": "Säsongskort – Vittangi simhall",
+      "prices": true,
+      "selector": "table:has(tr:contains('Badentré')):has(tr:contains('Säsongskort'))",
+      "rows": "tbody > tr:has(td:contains('Säsongskort')) ~ tr",
+      "priceRows": "^(?:Barn och ungdom 7-20år|Vuxna|Familjekort)\\b",
+      "requiredPriceRows": 3
     }
   ],
   "vivallabadet": [

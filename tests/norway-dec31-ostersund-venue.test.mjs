@@ -27,7 +27,8 @@ test("Østersund public pool is not merged with Dalen on the club's shared page"
   assert.deepEqual(s.admission[0].prices,["Vaksne 30 kr","Barn og honnør 20 kr","Familie inntil fem personar 70 kr"]);
   assert.match(s.visit.notes[0],/temperaturen er oppgitt ulikt/i);
   const pages=nordicReviewedArticles("no",f,now.toISOString(),true);
-  assert.equal(pages.length,1);assert.equal(pages[0].rules.length,3);
+  assert.equal(pages.length,2);assert.equal(pages.find(page=>page.url==="https://www.fetsk.no/folkebad/").rules.length,3);
+  assert.ok(pages.some(page=>page.keys.includes("classes")));
   assert.equal(r.extraUrl,s.website);
 });
 test("Østersund resumes 9 Jan on Saturday, independent of Dalen Sunday's programme",()=>{
