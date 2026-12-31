@@ -38,10 +38,10 @@ for (const market of ["dk", "no", "is"]) {
 }
 
 function articleKeys(rule) {
-  const keys = Object.keys(rule.amenities ?? {});
+  const keys = [...Object.keys(rule.amenities ?? {}), ...Object.keys(rule.withdraw ?? {})];
   if (rule.note || rule.visitLinkTitle) keys.push("visitor");
   if (rule.offer) keys.push("admission");
-  if (rule.pools?.some(pool => pool.measuredLength || pool.width || pool.depth || pool.depthMaximum)) keys.push("dimensions");
+  if (rule.pools?.some(pool => pool.measuredLength || pool.width || pool.depth || pool.depthMaximum || pool.lanes)) keys.push("dimensions");
   if (rule.pools?.some(pool => pool.temperature || pool.temperatureRangeApproximate || pool.temperatureMinimum != null ||
       pool.temperatureApproximate != null)) keys.push("temperature");
   return keys;

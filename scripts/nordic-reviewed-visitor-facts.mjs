@@ -61,6 +61,17 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
     section.sources.visit = source;
     changed = true;
   }
+  // A previously positive filter may have been too broad. Withdraw only
+  // the exact legacy claim, and never turn missing public evidence into false.
+  for (const [key, prior] of Object.entries(review.withdraw ?? {})) {
+    const current = section.amenities[key];
+    if (prior.proof && current?.available === true && current.source?.url === review.url &&
+        current.source.checkedAt === prior.checkedAt && source.url === review.url &&
+        Date.parse(source.checkedAt) >= Date.parse(review.checkedAt)) {
+      section.amenities[key] = { available: null, source };
+      changed = true;
+    }
+  }
   for (const [key, proof] of Object.entries(review.amenities ?? {})) {
     const current = section.amenities[key];
     const available = !review.absent?.includes(key);

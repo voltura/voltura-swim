@@ -68,13 +68,28 @@ function recordFirstLayout(section, review, source, rechecked) {
         review.pools.some(pool => pool.name === preserved.name)) return false;
   }
   const layout = prior ? section.pools.slice(1) : section.pools;
+  // An independently sourced lane count may be added after a first layout.
+  // Preserve it on a geometry recheck; never attribute it to this page.
+  const independentLanes = layout.map((pool, i) => {
+    const rule = review.pools[i];
+    const laneSource = pool.lanesSource;
+    if (rule?.lanes === undefined && Number.isInteger(pool.lanes) && pool.lanes > 0 &&
+        laneSource?.url && laneSource.url !== source.url && Number.isFinite(Date.parse(laneSource.checkedAt))) {
+      return { lanes: pool.lanes, lanesSource: laneSource };
+    }
+  });
+  const layoutGeometry = layout.map((pool,i) => {
+    if (!independentLanes[i]) return pool;
+    const { lanes: _lanes, lanesSource: _laneSource, ...geometry } = pool;
+    return geometry;
+  });
   if (layout.length || (prior ? !isDeepStrictEqual(current, prior.source) : current)) {
     if (!rechecked || current?.url !== source.url ||
         !(Date.parse(current.checkedAt) >= Date.parse(review.checkedAt)) ||
         !(Date.parse(current.checkedAt) <= Date.parse(source.checkedAt)) ||
-        !isDeepStrictEqual(layout, review.pools.map(rule => measuredPool(rule, current)))) return false;
+        !isDeepStrictEqual(layoutGeometry, review.pools.map(rule => measuredPool(rule, current)))) return false;
   }
-  section.pools = review.pools.map(rule => measuredPool(rule, source));
+  section.pools = review.pools.map((rule,i) => ({...measuredPool(rule, source), ...independentLanes[i]}));
   if (preserved) section.pools.unshift(preserved);
   section.sources.poolMeasurements = source;
   recordOebroConditions(section, review, source);

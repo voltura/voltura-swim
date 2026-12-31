@@ -12,6 +12,16 @@ export const norwegianPoolReviews = [
       proof:"Svømmehallen har eit 25 m basseng."}],
   },
   {
+    sectionId:"no-brattvag-svommehall",
+    website:"https://bra-svom.com/",
+    destination:["Brattvåg svømmehall","Brattvåg Svømmeklubb","1508","Brattvåg svømmehall","Dalevegen, 6270 Brattvåg","indoor",false],
+    url:"https://bra-svom.com/fredager",
+    checkedAt:"2026-12-31T03:42:00.000Z",
+    digest:"e7a1323f69d3ce608ce974ee75ae94a6f882dc6f384015de9e4055e5fe575bab",
+    pools:[{name:"Hovedbasseng",kind:"lap",length:25,lanes:6,
+      proof:"Rekrutt Svømmetrening BSK (Bane 1-2) kl.17.15 - 18.45 - B Svømmetrening BSK (Bane 3-4) kl.17.15 - 20.00 - A Svømmetrening BSK (Bane 5-6)"}],
+  },
+  {
     sectionId: "no-nordlysbadet",
     website: "https://www.nordlysbadet.no/",
     destination: ["Nordlysbadet","Nordlysbadet","5601","Nordlysbadet","Markedsgata 27, 9600 Alta","indoor",false],
