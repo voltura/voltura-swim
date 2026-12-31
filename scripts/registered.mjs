@@ -13094,10 +13094,14 @@ function parseSaxnasSummer($, _venue, source, today) {
 
 function pirateIslandCalendarQuery(today) {
   const year = Number(today.slice(0, 4));
-  return { start_date: year + "-01-01", end_date: year + 1 + "-12-31", per_page: 100 };
+  // This feed filters on event start, not interval overlap. The reviewed
+  // 2026–27 winter closure begins October 1 and is still in force through
+  // April 30. Include its start in a single bounded request.
+  const start = today >= "2027-01-01" && today <= "2027-04-30" ? "2026-10-01" : year + "-01-01";
+  return { start_date: start, end_date: year + 1 + "-12-31", per_page: 100 };
 }
 
-async function fetchPirateIslandCalendar(hours, today, fetchOfficial) {
+export async function fetchPirateIslandCalendar(hours, today, fetchOfficial) {
   const url = new URL("/wp-json/tribe/events/v1/events", hours);
   url.search = new URLSearchParams(pirateIslandCalendarQuery(today));
   return fetchOfficial(url.href, "json");
@@ -13130,11 +13134,16 @@ function parsePirateIslandCalendar(calendar, _venue, source, today) {
     if (/stängt för säsongen/iu.test(title) && from <= today && to >= today) {
       closure = { from, to, text: "Stängt för säsongen", url: source.url };
     }
+    // A closure spanning the year is current, but the wider request must
+    // not reintroduce last year's admission sessions into the current year.
+    const currentYearStart = today.slice(0, 4) + "-01-01";
+    if (to < currentYearStart) continue;
+    const currentFrom = from < currentYearStart ? currentYearStart : from;
     const $ = load(description ?? "");
     const hours = lines($, $("body")).filter(row => /(?:äventyrsbad(?:et)?|vattenland(?:et)?)\s*(?:är\s+)?(?:öppet\s+)?kl\.?\s*\d/iu.test(row))
       .map(row => clockRanges(fullClock(row.replace(/\.$/u, "")))).find(value => value?.length);
     if (!hours) continue;
-    exceptions.push({ from, to, label: group.label, kind: group.kind, intervals: hours });
+    exceptions.push({ from: currentFrom, to, label: group.label, kind: group.kind, intervals: hours });
   }
   return { hours: [group], exceptions, closure };
 }
@@ -22972,10 +22981,11 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
         : parsers[venue.format](published, venue, source, today, supportingPage, previousSection, eveningHtml && load(eveningHtml)));
   applySwedishDayPass(venue, published, parsedFactsPage, supportingPage, source, timetable, today);
   applyStromstadHolidays(venue, published, supportingPage, today, checkedAt, timetable);
-  if (timetable.hours?.length && !timetable.closure) {
-    const holiday = lateSwedishHoliday(venue, published, supportingPage, today, checkedAt, timetable.hours, previousSection);
+  if ((timetable.hours?.length || venue.id === "badet-vargarda" && venue.format === "datedVargardaWeek" &&
+      today >= "2027-01-01" && today <= "2027-01-08") && !timetable.closure) {
+    const holiday = lateSwedishHoliday(venue, published, supportingPage, today, checkedAt, timetable.hours ?? [], previousSection);
     if (holiday) {
-      timetable.hours = [...timetable.hours, ...holiday.extra];
+      timetable.hours = [...(timetable.hours ?? []), ...holiday.extra];
       timetable.exceptions = [...(timetable.exceptions ?? []), ...holiday.exceptions];
       timetable.notices = [...(timetable.notices ?? []), ...holiday.notices];
       timetable.hoursSource = holiday.source;

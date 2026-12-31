@@ -4,6 +4,7 @@ import { load } from "cheerio";
 import { addDays, hoursFor, publicHoursFor, weekday } from "../src/availability.ts";
 import registry from "../data/registered-venues.json" with { type: "json" };
 import { collectLateSwedishBabyCourse, lateSwedishHoliday } from "../scripts/swedish-late-holiday.mjs";
+import { parseRegistered } from "../scripts/registered.mjs";
 
 const stamp = "2026-12-20T11:30:00Z", today = "2026-12-20";
 const make = (label, kind = "swim") => ({ label, kind, week: Array(7).fill([{ start: 360, end: 1215 }]), notes: [] });
@@ -66,6 +67,31 @@ test("Vårgårda keeps aquafitness out of public swim and does not invent times 
   assert.deepEqual(pick(parsed,"2026-12-25","Allmänhetens bad").intervals,[]);
   assert.equal(pick(parsed,"2026-12-24","Allmänhetens bad").unconfirmed,true);
   assert.equal(pick(parsed,"2027-01-07","Motionssim och varmbad").intervals[0].restricted,true);
+
+  const calendar = document(v.hoursCalendarUrl, "Öppettider Jul och Nyår 26/27", markup).html();
+  const oldOrdinary = "<main><h1>Öppettider 2026</h1></main>";
+  const january = "2026-12-31T23:08:00Z";
+  const januarySection = (date, html, prior, checkedAt = january) =>
+    parseRegistered(v, oldOrdinary, undefined, date, checkedAt, undefined, prior, html).sections[0];
+  const section = januarySection("2027-01-01", calendar);
+  assert.equal(section.hours.length, 3);
+  assert(section.hours.every(group => group.week.every(day => day === null) &&
+    group.validFrom === "2027-01-01" && group.validTo === "2027-01-08"));
+  assert.equal(section.exceptions.length, 24);
+  assert.deepEqual(section.sources.hours, { url: v.hoursCalendarUrl, checkedAt: january });
+  assert.deepEqual(publicHoursFor(section, section.hours[0], "2027-01-01"), []);
+  assert.equal(publicHoursFor(section, section.hours[0], "2027-01-02"), null);
+  assert.deepEqual(publicHoursFor(section, section.hours[0], "2027-01-05"), [{ start: 840, end: 1110 }]);
+  assert.equal(publicHoursFor(section, section.hours[0], "2027-01-09"), null);
+  const outage = januarySection("2027-01-02", undefined, section, "2027-01-01T04:08:00Z");
+  assert.deepEqual(outage.sources.hours, section.sources.hours);
+  assert.deepEqual(outage.exceptions, section.exceptions.filter(row => row.to >= "2027-01-02"));
+  const absent = januarySection("2027-01-01", undefined);
+  assert.deepEqual(absent.hours, []);
+  assert.deepEqual(absent.exceptions, []);
+  const after = januarySection("2027-01-09", calendar, section);
+  assert.deepEqual(after.hours, []);
+  assert.deepEqual(after.exceptions, []);
 });
 
 test("Gimo preserves the gap, separates concurrent basin programmes, and requires agreeing layouts", () => {

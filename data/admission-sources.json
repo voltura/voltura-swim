@@ -6068,8 +6068,13 @@
     {
       "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Utomhusbassanger/Lindangsbadet/Priser.html",
       "title": "Priser för utebadet",
-      "heading": "Pris för engångsentré",
-      "prices": true
+      "heading": "Engångsentré",
+      "prices": true,
+      "selector": "html:has(head link[rel='canonical'][href='https://malmo.se/Uppleva-och-gora/Bada-och-simma/Utomhusbassanger/Lindangsbadet/Priser.html']) main",
+      "rows": "tr",
+      "priceRows": "^(?:Vuxen \\(från 18 år\\)|Ungdom \\(12–17 år\\)|Barn \\(4–11 år\\)) – \\d+ kr$",
+      "pairedPriceLabels": ["Vuxen (från 18 år)", "Ungdom (12–17 år)", "Barn (4–11 år)"],
+      "requiredPriceRows": 3
     }
   ],
   "linneabassangen-uppsala": [
@@ -8506,8 +8511,13 @@
     {
       "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Utomhusbassanger/Rosengardsbadet/Priser.html",
       "title": "Priser för utebadet",
-      "heading": "Pris för engångsentré",
-      "prices": true
+      "heading": "Engångsentré",
+      "prices": true,
+      "selector": "html:has(head link[rel='canonical'][href='https://malmo.se/Uppleva-och-gora/Bada-och-simma/Utomhusbassanger/Rosengardsbadet/Priser.html']) main",
+      "rows": "tr",
+      "priceRows": "^(?:Vuxen \\(från 18 år\\)|Ungdom \\(12–17 år\\)|Barn \\(4–11 år\\)) – \\d+ kr$",
+      "pairedPriceLabels": ["Vuxen (från 18 år)", "Ungdom (12–17 år)", "Barn (4–11 år)"],
+      "requiredPriceRows": 3
     }
   ],
   "rosenlundsbadet": [

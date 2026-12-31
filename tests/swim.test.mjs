@@ -7,7 +7,7 @@ import { isCatalogue } from "../src/catalogue-schema.mjs";
 import { parseWeek, outdoorLandingClosure, applyOutdoorDirectoryClosure, outdoorDirectory, parseOutdoorStatus, parseContact, parseSection, indoorDirectory, indoorNotices, applyIndoorStatus,
   refreshEriksdalAdventure, refreshStockholmFacilityAmenities, refreshStockholmRenovation, refreshStockholmSupportAdmission } from "../scripts/stockholm.mjs";
 import { importMedley, medleyHours, medleyRoster, parseMedley } from "../scripts/medley.mjs";
-import { fetchFalkenbergCalendar, importRegistered, parseRegistered, registeredImages, stromsundPoolBooking } from "../scripts/registered.mjs";
+import { fetchFalkenbergCalendar, fetchPirateIslandCalendar, importRegistered, parseRegistered, registeredImages, stromsundPoolBooking } from "../scripts/registered.mjs";
 import { botkyrkaPoolDetails, midgardsbadetOutdoorDetails, refreshNamedPoolLaneCounts, refreshNamedPoolTemperatures, skellefteaPoolDetails, vallentunaPoolDetails } from "../scripts/registered-pool-details.mjs";
 import { norrtaljePoolDetails } from "../scripts/norrtalje-pools.mjs";
 import { sourceTexts } from "../scripts/source-text.mjs";
@@ -5675,6 +5675,32 @@ test("Pirate Island preserves dated admission and bounds its calendar to the req
   assert.throws(() => parse([event("2027-02-29", "2027-03-03")]), /Invalid Pirate Island calendar dates/u);
   assert.throws(() => parse(Array.from({ length: 101 }, () => event("2027-07-01", "2027-07-01"))),
     /Incomplete Pirate Island calendar/u);
+});
+
+test("Pirate Island requests the reviewed spanning winter closure without republishing prior-year swim rows", async () => {
+  const venue = { id: "pirate-pool", name: "Pirate pool", municipalityCode: "0840", operator: "Fixture",
+    url: "https://example.com/", format: "datedPirateIslandCalendar" };
+  const old = { title: "Badöppet", start_date: "2026-11-01", end_date: "2026-11-05",
+    description: "<p>Vattenland öppet kl. 11:00–17:00.</p>" };
+  const crossing = { title: "Stängt för säsongen. Men håll ut vi öppnar i maj",
+    start_date: "2026-10-01 00:00:00", end_date: "2027-04-30 23:59:59" };
+  const fresh = { ...old, start_date: "2027-05-01", end_date: "2027-05-07" };
+  const calls = [], reader = async (url, kind) => {
+    calls.push({url, kind});
+    return { events: [old, crossing, fresh], total_pages: 1 };
+  };
+  const payload = await fetchPirateIslandCalendar(venue.url, "2027-01-01", reader);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].kind, "json");
+  assert.deepEqual(Object.fromEntries(new URL(calls[0].url).searchParams),
+    { start_date: "2026-10-01", end_date: "2028-12-31", per_page: "100" });
+  const parse = day => parseRegistered(venue, payload, undefined, day, "2026-12-31T23:08:00Z").sections[0];
+  const section = parse("2027-01-01");
+  assert.deepEqual(section.closure, { from: "2026-10-01", to: "2027-04-30", text: "Stängt för säsongen", url: venue.url });
+  assert.deepEqual(section.exceptions.map(({ from, to }) => [from, to]), [["2027-05-01", "2027-05-07"]]);
+  assert.equal(parse("2027-05-01").closure, undefined);
+  await fetchPirateIslandCalendar(venue.url, "2027-05-01", reader);
+  assert.equal(new URL(calls[1].url).searchParams.get("start_date"), "2027-01-01");
 });
 
 test("Gothenburg calendars preserve dates, admission and age-restricted sessions", () => {

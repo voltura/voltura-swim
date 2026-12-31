@@ -185,13 +185,23 @@ export function lateSwedishHoliday(venue, page, calendar, today, checkedAt, hour
   const text = noticesText.get(venue.id);
   const sectionNotice = { from: first, to: last, text, url };
   const general = onsite ? venue.id === "osterbybruks-simhall" : url === herrljunga;
-  const generalGroup = source => general ? [makeGroup({ label: poolLabel, kind: "swim" }, emptyWeek().map(() => []), source)] : [];
+  // The annual Vårgårda ordinary timetable may still be the old year while
+  // its independently verified holiday edition explicitly covers January 1–8.
+  // Date-only owners must never imply any ordinary weekly or post-edition hours.
+  const vargardaDatedOnly = url === vargarda && today >= "2027-01-01" && !hours.length;
+  const generalGroup = source => vargardaDatedOnly ? [
+    { label: "Allmänhetens bad", kind: "swim" },
+    { label: "Motionssim och varmbad", kind: "swim", poolKind: "lap", poolLength: 16.5 },
+    { label: "Babybad", kind: "swim" },
+  ].map(spec => ({ ...makeGroup(spec, emptyWeek(), source), validFrom: "2027-01-01", validTo: last }))
+    : general ? [makeGroup({ label: poolLabel, kind: "swim" }, emptyWeek().map(() => []), source)] : [];
   try {
     if (!calendar) fail(label);
     const rows = onsite ? parseOsthammar(venue, page, calendar, today, edition)
       : url === herrljunga ? parseHerrljunga(calendar, today, edition) : parseVargarda(calendar, today, edition);
     const source = { url: proof, checkedAt };
     const extra = generalGroup(source);
+    if (vargardaDatedOnly) hours = extra;
     const exceptions = [];
     // The operator warns that ordinary hours may vary during school holidays.
     // If its holiday edition omits a date, do not claim drop-in or a closure.
