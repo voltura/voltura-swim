@@ -3102,6 +3102,44 @@
       "priceRows": "^Entré (?:Vuxen|Senior|Barn|Familj)\\b"
     }
   ],
+  "hestraviken-riverside-spa": [
+    {
+      "url": "https://www.hestraviken.se/spa-isaberg-smaland/dagspa-pa-riverside-spa-hestraviken-smaland/",
+      "title": "Förmiddagsspa 09:00–12:30 med mat",
+      "selector": "html:has(head link[rel=canonical][href='https://www.hestraviken.se/spa-isaberg-smaland/dagspa-pa-riverside-spa-hestraviken-smaland/']) .text-content:has(>h5:contains('Starta dagen med avkoppling')):has(>h4:contains('9:00–12:30')):has(>p:contains('Ett rabatterat erbjudande för seniorer 65+ år.')):has(>p:contains('Starta med vår lantfrukostbuffé')):has(>p:contains('Njut av en räksmörgås i spacaféet eller på söndagar'))",
+      "rows": "p",
+      "audienceHeading": "h4",
+      "prices": true,
+      "priceRows": "^(?:Vardag [(]Mån–Fre[)]|Senior Deal [(]Mån–Onsd[)]|Lördag, Söndag & Helgdag) – Pris från [0-9]+ kr$",
+      "terms": "^(?:Starta med vår lantfrukostbuffé|Ett rabatterat erbjudande för seniorer 65[+] år|Njut av en räksmörgås i spacaféet eller på söndagar)",
+      "requireTerms": true,
+      "requiredPriceRows": 3
+    },
+    {
+      "url": "https://www.hestraviken.se/spa-isaberg-smaland/dagspa-pa-riverside-spa-hestraviken-smaland/",
+      "title": "Eftermiddagsspa 13:30–16:30 med mat",
+      "selector": "html:has(head link[rel=canonical][href='https://www.hestraviken.se/spa-isaberg-smaland/dagspa-pa-riverside-spa-hestraviken-smaland/']) .text-content:has(>h5:contains('En avkopplande eftermiddag i spa')):has(>h4:contains('13:30–16:30')):has(>p:contains('Starta med vår läckra brunch')):has(>p:contains('räksmörgås i spacaféet'))",
+      "rows": "p",
+      "audienceHeading": "h4",
+      "prices": true,
+      "priceRows": "^(?:Söndag ”Lazy Sunday” med brunch|Eftermiddag med mat [(]Mån–Lör[)]) – Pris:? [0-9]+ kr$",
+      "terms": "^(?:Starta med vår läckra brunch|Välj mellan en räksmörgås i spacaféet)",
+      "requireTerms": true,
+      "requiredPriceRows": 2
+    },
+    {
+      "url": "https://www.hestraviken.se/spa-isaberg-smaland/dagspa-pa-riverside-spa-hestraviken-smaland/",
+      "title": "Kvällsspa 17:00–20:00 med mat",
+      "selector": "html:has(head link[rel=canonical][href='https://www.hestraviken.se/spa-isaberg-smaland/dagspa-pa-riverside-spa-hestraviken-smaland/']) .text-content:has(>h5:contains('Avkoppling & middag i en magisk miljö')):has(>h4:contains('17:00–20:00')):has(>p:contains('Börja kvällen i spa och avsluta')):has(>p:contains('Unna dig en avkopplande kväll i spa och njut av en räksmörgås'))",
+      "rows": "p",
+      "audienceHeading": "h4",
+      "prices": true,
+      "priceRows": "^(?:Kväll med middag [(]Mån–Lör[)] – Pris från [0-9]+ kr|Kväll med räksmörgås [(]Mån–Lör[)] – Pris: Mån–Tors: [0-9]+ kr Fre–Lör: [0-9]+ kr)$",
+      "terms": "^(?:Börja kvällen i spa och avsluta|Unna dig en avkopplande kväll i spa och njut av en räksmörgås)",
+      "requireTerms": true,
+      "requiredPriceRows": 2
+    }
+  ],
   "hoganas-sportcenter": [
     {
       "url": "https://www.hoganas.se/besok--upplev/hoganas-sportcenter/priser-for-bad-och-gym.html",
@@ -5144,6 +5182,35 @@
     {
       "url": "https://www.svenljunga.se/uppleva--gora/idrott-motion-och-friluftsliv/simhall-badhus",
       "title": "Information om renovering och entré"
+    }
+  ],
+  "mossbylund-spa": [
+    {
+      "url": "https://mossbylund.se/spa/",
+      "title": "Dagspapaket (frånpris per person)",
+      "selector": "html:has(head link[rel=canonical][href='https://mossbylund.se/spa/']) .et_pb_column.et_pb_column_1_2:has(h3:contains('VARDAGSLYX PÅ RIKTIGT!')):has(a[href='https://boka.mossbylund.se/extras?category=Dagspa'])",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^från [0-9]+:-/person$",
+      "requiredPriceRows": 1
+    },
+    {
+      "url": "https://mossbylund.se/spa/",
+      "title": "Kvällsspapaket (frånpris per person)",
+      "selector": "html:has(head link[rel=canonical][href='https://mossbylund.se/spa/']) .et_pb_column.et_pb_column_1_2:has(h3:contains('Avsluta dagen med ett kvällsdopp')):has(a[href='https://boka.mossbylund.se/extras?category=Kv%C3%A4llsspa'])",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^från [0-9]+:-/person$",
+      "requiredPriceRows": 1
+    },
+    {
+      "url": "https://mossbylund.se/spa/",
+      "title": "Helgspapaket (frånpris per person)",
+      "selector": "html:has(head link[rel=canonical][href='https://mossbylund.se/spa/']) .et_pb_column.et_pb_column_1_2:has(h3:contains('maxa helgkänslan')):has(a[href='https://boka.mossbylund.se/extras?category=Helgspa'])",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^från [0-9]+:-/person$",
+      "requiredPriceRows": 1
     }
   ],
   "mora-simhall": [
@@ -7922,7 +7989,12 @@
   "vallentuna-spirit-spa": [
     {
       "url": "https://spiritspa.se/spa-uplevelser/dag-spa-for-tva/",
-      "title": "Pris och bokning för privat dagspa"
+      "title": "Privat dagspa (4 timmar, pris för två personer)",
+      "selector": "html:has(head link[rel=canonical][href='https://spiritspa.se/spa-uplevelser/dag-spa-for-tva/']):has(h1:contains('Privat spa för två personer')) .post_wrapper",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^[0-9 ]+kr för 2 personer /4 tim[.]$",
+      "requiredPriceRows": 1
     }
   ],
   "vallingby-simhall": [

@@ -6868,6 +6868,68 @@ function parseOverkalixSummer($, _venue, source, today) {
   return {};
 }
 
+// The municipality publishes one article for multiple sports facilities.
+// Extract only the swimming hall's complete, explicitly dated programme.
+const haparandaHolidayEnd = "2027-01-10";
+function haparandaChristmas(venue, html, today, hours) {
+  const end = haparandaHolidayEnd;
+  if (today > end) return { exceptions: [], notices: [] };
+  const $ = load(html);
+  $("script,style,template,noscript,[hidden],[aria-hidden=true i],[inert],[style*='display:none' i],[style*='display: none' i]").remove();
+  const canonical = $("link[rel=canonical]");
+  const href = canonical.attr("href");
+  const heading = $("main h2#h-Simhallen");
+  const title = $("main h1");
+  if (canonical.length !== 1 || !href || !URL.canParse(href, venue.exceptionsUrl) ||
+      new URL(href, venue.exceptionsUrl).href !== venue.exceptionsUrl ||
+      title.length !== 1 || normal(title.text()) !== "Öppettider för sport och aktiviteter under jul och nyår" ||
+      heading.length !== 1 || normal(heading.text()) !== "Simhallen" || hours.length !== 1) {
+    throw Error("Unrecognized Haparanda swimming hall holiday article");
+  }
+  const rows = heading.nextUntil("h2").filter("p,h3").toArray().map(node => normal($(node).text()));
+  const free = "Fritt inträde till badet för barn och ungdomar upp till 19 år mellan klockan 10-14, under hela jullovet!";
+  const expected = ["29/12", "30/12", "31/12", ...Array.from({ length: 10 }, (_, i) => (i + 1) + "/1")];
+  const dates = new Map();
+  let active, january = false;
+  if (rows.shift() !== free) throw Error("Missing Haparanda holiday admission scope");
+  for (const row of rows) {
+    if (row === "2027") {
+      if (january || active !== "31/12") throw Error("Unexpected Haparanda holiday year");
+      january = true;
+      continue;
+    }
+    const header = /^(\d{1,2}\/\d{1,2})(?:, | )(.+)$/u.exec(row);
+    let text = row;
+    if (header) {
+      if (header[1] !== expected[dates.size] || january !== header[1].endsWith("/1")) throw Error("Incomplete Haparanda holiday dates");
+      active = header[1]; text = header[2];
+      dates.set(active, []);
+    }
+    if (!active) throw Error("Missing Haparanda holiday day");
+    const intervals = dates.get(active);
+    if (text === "STÄNGT") {
+      if (!header || intervals.length) throw Error("Conflicting Haparanda holiday closure");
+      dates.set(active, null);
+      continue;
+    }
+    if (intervals === null) throw Error("Conflicting Haparanda holiday hours");
+    const match = /^(morgonsim klockan |klockan |Jullovskul |Eftermiddag\/kvällsbad klockan )(\d{2}:\d{2}-\d{2}:\d{2})(?:, möjlighet till roliga aktiviteter)?$/u.exec(text);
+    if (!match) throw Error("Unexpected Haparanda holiday activity");
+    const slot = clockRanges(match[2])?.[0];
+    if (!slot || intervals.some(existing => existing.end > slot.start)) throw Error("Conflicting Haparanda holiday activity times");
+    intervals.push(match[1] === "morgonsim klockan " ? { ...slot, note: "Morgonsim" } : slot);
+  }
+  if (!january || dates.size !== expected.length) throw Error("Missing Haparanda holiday date");
+  const exceptions = [];
+  for (const [label, intervals] of dates) {
+    const [day, month] = label.split("/");
+    const date = (month === "12" ? "2026" : "2027") + "-" + month.padStart(2, "0") + "-" + day.padStart(2, "0");
+    if (date >= today) addOverride(exceptions, hours[0], date, intervals ?? []);
+  }
+  return { exceptions, notices: [{ from: "2026-12-29", to: end, url: venue.exceptionsUrl,
+    text: "Under jullovet har barn och ungdomar upp till 19 år fri entré kl. 10–14 på öppna dagar. Se simhallens avvikande tider." }] };
+}
+
 function parseHaparandaHours($, _venue, source) {
   const timetable = $("main p").filter((_, node) => /^Måndagar$/iu.test(lines($, node)[0] ?? "")).first().parent();
   const week = emptyWeek();
@@ -22180,6 +22242,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     statusRequired: venue.format === "horbyIndoor" ? horbyHolidayStatusRequired(today)
       : venue.format === orkelljungaFormat ? orkelljungaHolidayRelevant(today)
       : venue.format === "malaHours" ? malaWinterStatusRequired(today)
+      : venue.format === "haparandaHours" ? today <= haparandaHolidayEnd
       : Boolean(venue.exceptionsUrl) && !["datedArenaSkovde", "tanumHorisontHours", "datedUlricehamnSimhall", "bjurholmHours"].includes(venue.format),
     ...((timetable.reservationOnly ?? venue.reservationOnly) && { reservationOnly: true }),
     ...(venue.memberSwimming && { memberSwimming: true }),
@@ -22291,6 +22354,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
 }
 
 function registeredExceptions(venue, html, today, hours, admissionLead, checkedAt, opening, previous) {
+  if (venue.format === "haparandaHours") return haparandaChristmas(venue, html, today, hours);
   if (venue.format === "bjurholmHours" && hours.length) return bjurholmChristmas(venue, html, today, hours, previous);
   if (venue.id === "navet-umea") return navetWinterHours(venue, html, today, hours, opening);
   if (venue.format === "radahallenWeek") return radahallenHolidayHours(html, today, hours);
@@ -22993,7 +23057,8 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
             : venue.format === "datedHjortvikenPass" ? hjortvikenDatesRead ??= opening.then(html =>
               collectHjortvikenDates(venue, html, today, fetchOfficial, readHjortvikenDate, bookVisitPace))
             : venue.hoursCalendarUrl ? trySource(venue.hoursCalendarUrl, () => fetchOfficial(venue.hoursCalendarUrl)) : undefined,
-          venue.exceptionsUrl ? trySource(venue.exceptionsUrl, () => fetchRegisteredExceptions(venue, fetchOfficial)) : undefined,
+          venue.exceptionsUrl && (venue.format !== "haparandaHours" || today <= haparandaHolidayEnd)
+            ? trySource(venue.exceptionsUrl, () => fetchRegisteredExceptions(venue, fetchOfficial)) : undefined,
           venue.eveningBookingUrl ? trySource(venue.eveningBookingUrl, () => fetchOfficial(venue.eveningBookingUrl))
             : venue.id === halmstadSimhallsbadetId && today >= halmstadNormalHoursFrom ? trySource(halmstadBath, () => fetchOfficial(halmstadBath)) : undefined,
           gymUrl ? trySource(gymUrl, async () => {

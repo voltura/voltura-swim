@@ -22,7 +22,7 @@ const section = (id, sectionId) => {
 const exc = (id, date, kind, sectionId) => section(id, sectionId).exceptions
   .find(e => e.from <= date && e.to >= date && e.kind === kind);
 
-test("Tervakoski closure parser fails closed and registry wires it", () => {
+test("Tervakoski historical closure parser fails closed; active registry uses the reopening timetable", () => {
   const source = { url: tervakoskiClosureUrl, checkedAt: "2026-12-14T02:57:00.000Z" };
   const html = `<main><h1>Tervakosken uimahalli avataan halkeamien korjaamisen jälkeen</h1>
 <p>Tervakosken uimahalli suljettiin 13.11.2026 turvallisuussyistä allasalueen rakenteissa havaittujen halkeamien vuoksi.</p>
@@ -35,10 +35,7 @@ test("Tervakoski closure parser fails closed and registry wires it", () => {
     html.replace("suljettiin 13.11.2026", "suljettiin 14.11.2026"), source, tervakoskiId));
   const wired = finnishPools.filter(entry => entry.id === tervakoskiId);
   assert.equal(wired.length, 1);
-  assert.equal(wired[0].url, tervakoskiClosureUrl);
-  const seed = section(tervakoskiId);
-  assert.equal(seed.closure.url, tervakoskiClosureUrl);
-  assert.ok(seed.hours.every(h => h.week.every(day => day.length === 0)));
+  assert.equal(wired[0].url, "https://www.janakkala.fi/vapaa-aika-ja-matkailu/liikunta/tervakosken-uimahalli/");
 });
 
 test("urgent Christmas seed rows no longer assert normal hours", () => {

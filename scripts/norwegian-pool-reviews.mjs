@@ -439,7 +439,7 @@ export const norwegianPoolReviews = [
     checkedAt: "2026-12-30T04:21:43.922Z",
     inventory: [],
     destination: ["Sivdammen helsebasseng","Time kommune","1121","Sivdammen helsebasseng","Røyrvika 10, 4340 Bryne, Norge","indoor",false],
-    digest: "608ac1963652d5d749e25eaacdce2cfb83e4c81e8efed35ba1030701156000ac",
+    digest: "d2fdaa73777fc166f3d8116edde2147bcb1fc382495b8e23ac0cd73243d60c7f",
     pools: [
       { name: "Helsebasseng", add: true, measuredLength: 12.5, proof: "Bassenget er 12,5 meter, 1,8 meter djupt og temperaturen i vatnet er 34 grader.", depth: [1.8,1.8], temperature: [34,34] },
     ],

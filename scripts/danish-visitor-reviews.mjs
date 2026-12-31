@@ -1966,4 +1966,13 @@ export const danishVisitorReviews = [
     url: "https://vojenshallerne.dk/svommehal/aktiviteter",
     checkedAt: "2026-12-30T06:03:55.209Z",
   },
+  {
+    sectionId:"dk-svendborg-svoemmeland",
+    website:"https://www.svendborgsvoemmeland.dk/da/",
+    destination:["Svendborg Svømmeland","","479","Svendborg Svømmeland","Ryttervej 7, 5700 Svendborg","indoor",false],
+    url:"https://www.svendborgidraetscenter.dk/da/svoemmeland/",
+    checkedAt:"2026-12-31T10:00:00.000Z",
+    digest:"9098c7cd50696dffeec371eb9e5c358c1abc26183541b54b2ab7a6e9f7c22463",
+    amenities:{sauna:"Efter en tur i saunaen kan du mærke roen brede sig"},
+  },
 ];

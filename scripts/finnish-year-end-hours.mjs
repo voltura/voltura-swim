@@ -17,7 +17,8 @@ export function finnishPreviousProgramme(section) {
   return createHash("sha256").update(JSON.stringify([hours, section.exceptions], canonical)).digest("hex");
 }
 
-const date = key => Number(key) >= 30 ? "2026-12-" + key : "2027-01-" + String(key).padStart(2, "0");
+const date = key => /^\d{4}-\d{2}-\d{2}$/u.test(key) ? key :
+  Number(key) >= 30 ? "2026-12-" + key : "2027-01-" + String(key).padStart(2, "0");
 const day = (value, offset = 0) => {
   if (value === null) return null;
   if (value === "") return [];
@@ -634,7 +635,9 @@ function rauma() {
 function seinajoki() {
   return {
     week: ["8-21", "6.30-20.15", "8-21", "6.30-20.15", "8-21", "10-18", "10-18"],
-    changes: { 31: "6.30-18", 1: "", 5: "6.30-18", 6: "" },
+    changes: { 31: "6.30-18", 1: "", 5: "6.30-18", 6: "",
+      "2027-03-25": "6.30-18", "2027-03-26": "", "2027-03-27": "", "2027-03-28": "", "2027-03-29": "",
+      "2027-04-30": "8-18", "2027-05-01": "", "2027-05-05": "8-18", "2027-05-06": "" },
     waterOffset: -15, ticketOffset: -45, entryLabel: "Sisäänpääsy", facilityOnly: true,
     notes: [
       "Uintilipulla käyttöaika on kaksi tuntia ja uinti- ja kuntosalilipulla kolme tuntia saunominen ja pukeutuminen mukaan lukien.",
@@ -1085,11 +1088,12 @@ export const finnishYearEndEditions = [
     schedule: rauma },
   { id: "fi-seinajoen-uimahalli", code: "743", name: "Seinäjoen uimahalli",
     url: "https://www.seinajoki.fi/kulttuuri-ja-liikunta/liikunta/liikunta-ja-ulkoilupaikat/liikuntahallit-ja-uimahalli/uimahalli-urheilutalo/",
-    proof: "8bdbecc141fea4d595105206dc21ec444dad5e342797f134b9836c8d6287408f",
+    proof: "15a5f6d2698624660a75cf16469aae2ff0b018ce49357dfa9428513bb178671e",
     extraUrl: "https://www.seinajoki.fi/kulttuuri-ja-liikunta/liikunta/liikunta-ja-ulkoilupaikat/liikuntahallit-ja-uimahalli/uimahalli-urheilutalo/ohjeita-uimahalliin/",
-    extraProof: "96c4e22ebcbf37b2ac519d1ce30cc1372db6e2df347424b2e1553c605da3ff9b",
+    extraProof: "d2c7e8116cc1e3ad38246bef0b04b27c8a1854641df9525e3237396b971b37c1",
     previous: "9e2387245390096e3ace540f94ae784743117b2e79304d168fde0a22be3efbe5",
-    schedule: seinajoki },
+    previousEdition: "312fb4d3cd8bc1750bce0803ce17fc48e634393fce2aab191f0f11e9a7a5df47",
+    through: "2027-05-06", schedule: seinajoki },
   { id: "fi-siuntion-uimahalli", code: "755", name: "Siuntion uimahalli",
     url: "https://www.siuntio.fi/vapaa-aika-ja-liikunta/liikunta-ja-ulkoilu/uimahalli/",
     proof: "7822d436d061e8d39958293ddd508675dbf4593a30b46e2eb413c622d6903e27",

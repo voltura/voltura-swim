@@ -2542,8 +2542,38 @@ export const danishTicketReviews = [
     },
   },
   {
+    "sectionId": "dk-vallensbaek-vand-og-idraetsby",
+    "url": "https://vandogidraetsby.vallensbaek.dk/svoemmehallen/aabningstider-og-priser",
+    "checkedAt": "2026-12-31T10:02:00.000Z",
+    "until": "2026-12-31T23:00:00Z",
+    "destination": [
+      "Vallensbæk Vand- og Idrætsby",
+      "Vallensbæk Kommune",
+      "187",
+      "Vallensbæk Vand- og Idrætsby",
+      "Idræts Alle 2, 2625 Vallensbæk",
+      "indoor",
+      false
+    ],
+    "digest": "4c480e6d70bf2b9289a7ea7868d3f85fae6898aa1168dc2ce2619eb2e0a23aad",
+    "proofs": [
+      "Priser Billettype Børn (0-15 år) Voksne (16-64 år) Pensionist pris Enkel Enkeltbillet 30,- 50,- 30,-",
+      "Priser 2027 Billettype Børn (0-15 år) Voksne (16-64 år) Pensionist pris Enkel Enkeltbillet 32,- 53,- 32,-"
+    ],
+    "offer": {
+      "title": "Entré",
+      "scope": "Enkeltbillet til og med 31. december 2026",
+      "prices": [
+        "Voksen 16–64 år 50 kr.",
+        "Barn 0–15 år eller pensionist 30 kr."
+      ],
+      "terms": []
+    }
+  },
+  {
     sectionId: "dk-vallensbaek-vand-og-idraetsby",
     url: "https://vandogidraetsby.vallensbaek.dk/svoemmehallen/aabningstider-og-priser",
+    previous: {"url":"https://vandogidraetsby.vallensbaek.dk/svoemmehallen/aabningstider-og-priser","checkedAt":"2026-12-31T10:02:00.000Z","title":"Entré","scope":"Enkeltbillet til og med 31. december 2026","prices":["Voksen 16–64 år 50 kr.","Barn 0–15 år eller pensionist 30 kr."],"terms":[]},
     checkedAt: "2026-12-30T04:21:41.198Z",
     proofs: ["Priser 2027 Billettype Børn (0-15 år) Voksne (16-64 år) Pensionist pris Enkel Enkeltbillet 32,- 53,- 32,-"],
     from: "2026-12-31T23:00:00Z",
@@ -2949,6 +2979,123 @@ export const danishTicketReviews = [
         "Betaling fysisk ved billetautomat.",
         "Gratis ledsager til person med handicap med ledsagekort.",
         "Blebørn skal bruge både engangsbadeble og tætsluttende badebukser."
+      ]
+    }
+  },
+  {
+    sectionId:"dk-egtved-svoemmehal",
+    website:"https://www.vejle.dk/da/fritid-og-faellesskaber/svoemmehaller-og-friluftsbade/",
+    url:"https://egtvedimc.dk/faciliteter/svoemmehal",
+    checkedAt:"2026-12-31T09:57:00.000Z",
+    destination:["Egtved Svømmehal","Vejle Kommune","630","Egtved Svømmehal","Hjelmdrupvej 13, 6040 Egtved","indoor",false],
+    digest:"9d090eafb8cdfbc1f55e8f179a63961077bce507c3aedaf855859240d4a8d578",
+    proofs:["Dagsbillet 50 kr. 10 turskort 450 kr. 6 måneder 1200 kr. 12 måneder 2000 kr. incl. morgensvømning",
+      "Dagsbillet 30 kr. 10 turskort 250 kr. 6 måneder 700 kr. 12 måneder 1200 kr.","Dagsbillet 50 kr. 10 turskort 325 kr. 12 måneder 1500 kr.",
+      "Børn 0-1 år Gratis Børn 2-15 år Unge over 16 år og voksne Morgensvømning","Dagsbilletter og 10 turs kort kan kun købes i caféen",
+      "Børn under 3 år skal bruge både svømmeble og Happy Nappy."],
+    offer:{title:"Entré",scope:"Dagsbillet",
+      prices:["Unge over 16 år og voksne 50 kr.","Barn 2–15 år 30 kr.","Barn 0–1 år gratis.","Morgensvømning 50 kr."],
+      terms:["Dagsbillet og 10-turskort kan kun købes i caféen.","Børn under 3 år skal bruge både svømmeble og Happy Nappy.","Operatørens offentliggjorte aldersgrupper angiver ikke særskilt pris for 16-årige."]},
+  },
+  {
+    "sectionId": "dk-naestved-svoemmehal",
+    "url": "https://www.naestvedsvoemmehal.dk/planlaeg-dit-besoeg",
+    "checkedAt": "2026-12-31T10:02:00.000Z",
+    "until": "2026-12-31T23:00:00Z",
+    "destination": [
+      "Næstved Svømmehal",
+      "Næstved Kommune",
+      "370",
+      "Næstved Svømmehal",
+      "Vandets Kvarter 1, 4700 Næstved",
+      "indoor",
+      false
+    ],
+    "digest": "f01a9b558f59bbbdc4b40004a7be656db254fed10821977d4b33d02a6a8534d3",
+    "proofs": [
+      "Billetter og priser gældende til 31. december 2026",
+      "Lige nu kører vi en kampagne for børn i alderen 0–3 år, som kan komme ind i svømmehallen for kun 30 kr.",
+      "Billettype Børn (0-17 år) Voksne (18-64 år) Reduceret pris* Enkel Enkeltbillet 40,- 75,- 55,-",
+      "Gruppe 2 voksne og 2 børn, 2 voksne og 1 barn eller 1 voksen og 3 børn 180,-",
+      "Reduceret pris gælder for mennesker med handicap med ledsagerkort, +65 år, pensionister, studerende og veteraner.",
+      "Hvis du har ledsagerkort, skal du kun betale for din egen billet.",
+      "Børn under 10 år skal have en badende voksen med i svømmehallen."
+    ],
+    "offer": {
+      "title": "Entré",
+      "scope": "Enkeltbillet til og med 31. december 2026",
+      "prices": [
+        "Voksen 18–64 år 75 kr.",
+        "Barn 0–17 år 40 kr.",
+        "Kampagne: barn 0–3 år 30 kr.",
+        "Reduceret pris 55 kr.",
+        "Gruppebillet 180 kr. (2 voksne + 1–2 børn eller 1 voksen + 3 børn)."
+      ],
+      "terms": [
+        "Reduceret pris for personer med handicap med ledsagerkort, +65 år, pensionister, studerende og veteraner; dokumentation kræves for pensionist/studerende/veteran.",
+        "Gratis ledsager med ledsagerkort; egen billet betales.",
+        "Børn under 10 år skal have en badende voksen med.",
+        "Børn til og med 3 år skal benytte badeble og neoprenbadebukser."
+      ]
+    }
+  },
+  {
+    "sectionId": "dk-naestved-svoemmehal",
+    "url": "https://www.naestvedsvoemmehal.dk/planlaeg-dit-besoeg",
+    "checkedAt": "2026-12-31T10:02:00.000Z",
+    "from": "2026-12-31T23:00:00Z",
+    "until": "2027-12-31T23:00:00Z",
+    "destination": [
+      "Næstved Svømmehal",
+      "Næstved Kommune",
+      "370",
+      "Næstved Svømmehal",
+      "Vandets Kvarter 1, 4700 Næstved",
+      "indoor",
+      false
+    ],
+    "digest": "f01a9b558f59bbbdc4b40004a7be656db254fed10821977d4b33d02a6a8534d3",
+    "proofs": [
+      "Billetter og priser pr. 1. januar 2027",
+      "Enkeltbilletter Hverdage Weekend / Ferie Bemærkning Senior 65+ 50,- 65,- Voksen 18-64 år 65,- 80,- Ung 11-17 år 40,- 50,- Barn 4-10 år 35,- 40,- Mini 0-3 år 30,- 30,- Skal bruge badeble og neoprenbuks SvømFamilie 180,- 220,- Op til 4 personer - mindst én barn/ung og én voksen",
+      "Hvis du har ledsagerkort, skal du kun betale for din egen billet.",
+      "Børn under 10 år skal have en badende voksen med i svømmehallen."
+    ],
+    "previous": {
+      "url": "https://www.naestvedsvoemmehal.dk/planlaeg-dit-besoeg",
+      "checkedAt": "2026-12-31T10:02:00.000Z",
+      "title": "Entré",
+      "scope": "Enkeltbillet til og med 31. december 2026",
+      "prices": [
+        "Voksen 18–64 år 75 kr.",
+        "Barn 0–17 år 40 kr.",
+        "Kampagne: barn 0–3 år 30 kr.",
+        "Reduceret pris 55 kr.",
+        "Gruppebillet 180 kr. (2 voksne + 1–2 børn eller 1 voksen + 3 børn)."
+      ],
+      "terms": [
+        "Reduceret pris for personer med handicap med ledsagerkort, +65 år, pensionister, studerende og veteraner; dokumentation kræves for pensionist/studerende/veteran.",
+        "Gratis ledsager med ledsagerkort; egen billet betales.",
+        "Børn under 10 år skal have en badende voksen med.",
+        "Børn til og med 3 år skal benytte badeble og neoprenbadebukser."
+      ]
+    },
+    "offer": {
+      "title": "Entré",
+      "scope": "Enkeltbillet 2027 – hverdag / weekend og ferie",
+      "prices": [
+        "Voksen 18–64 år 65 / 80 kr.",
+        "Senior 65+ 50 / 65 kr.",
+        "Ung 11–17 år 40 / 50 kr.",
+        "Barn 4–10 år 35 / 40 kr.",
+        "Mini 0–3 år 30 kr.",
+        "SvømFamilie 180 / 220 kr. (op til 4 personer, mindst én barn/ung og én voksen)."
+      ],
+      "terms": [
+        "Billetten er et armbånd; købes i reception eller selvbetjeningsautomat.",
+        "Gratis ledsager med ledsagerkort; egen billet betales.",
+        "Børn under 10 år skal have en badende voksen med.",
+        "Mini skal bruge badeble og neoprenbuks."
       ]
     }
   },

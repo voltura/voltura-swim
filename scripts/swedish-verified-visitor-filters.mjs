@@ -41,6 +41,14 @@ const vocoSpa = {
   pageTitle: "Spa, Pool & Sauna in Kista, Stockholm | voco Stockholm - Kista", title: "SPA & Gym",
 };
 const reviewed = new Map([
+  ["lillhagsbadet", [
+    { key: "babysim", url: "https://slsgavleborg.se/babysim/", pageTitle: "Babysim - SLS Gävleborg",
+      title: "Babysim", identitySelector: "h2", rowSelector: "p",
+      proof: [/^Svenska Livräddningssällskapets babysim är från 3 månader och upp till cirka 2 – 2½ års ålder[.]$/u,
+        /^Babysim anordnas\s*söndagsförmiddagar på Lillhagsbadet i Bomhus, Gävle[.]$/u],
+      note: "SLS Gävleborg anordnar babysim på söndagsförmiddagar i Lillhagsbadet. Från 3 månader till cirka 2–2½ år; föranmälan till kurs krävs.",
+      linkTitle: "Babysim hos SLS Gävleborg" },
+  ]],
   ["scandic-karlskrona-wellness", [
     { key: "babysim", available: false, url: "https://www.scandichotels.com/sv/hotels/scandic-karlskrona/wellness",
       title: "Wellness", pageTitle: "Wellness | Scandic Hotels", rowSelector: "p",
@@ -494,6 +502,13 @@ const reviewed = new Map([
       linkTitle: "Simhallens bastu och relax" },
   ]],
   ["borgholms-badhus", [
+    { key: "classes", sectionId: "borgholms-badhus", url: "https://borgholmsbadhus.se/gym-traning/aktuella-pass/", pageTitle: "Aktuella pass - Borgholms Badhus",
+      title: "Se alla våra träningspass!", identitySelector: "h2",
+      rowSelector: "h4:contains('Vattengympa') + p,h4:contains('Vattenfys') + p",
+      proof: [/^Måndag: 10:00-10[.]45 Fredag: 10:00-10[.]45$/u,
+        /^Måndag: 19:30-20[.]15 Torsdag: 19:30-20:15$/u],
+      note: "Borgholms Badhus publicerar vattengympa och vattenfys i sitt eget träningsschema. Se aktuella tider och boka vid behov.",
+      linkTitle: "Aktuella träningspass på Borgholms Badhus" },
     { key: "hotTub", available: false, sectionId: "borgholms-badhus", url: "https://borgholmsbadhus.se/driftstatus/",
       pageTitle: "Driftstatus - Borgholms Badhus", identitySelector: "h2",
       title: "Driftstatus", heading: "Driftstatus",

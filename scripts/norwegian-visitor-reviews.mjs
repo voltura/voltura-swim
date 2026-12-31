@@ -564,12 +564,14 @@ export const norwegianVisitorReviews = [
   },
   {
     sectionId: "no-grevlingen-svommehall",
-    visitProof: "Barn under 10 år, må ha tilsyn av foresatte/voksne i hallen. Dersom barna ikke er godt svømmedyktige, må den voksne være i bassenget sammen med barna.",
-    note: "En voksen må holde oppsyn med barn under 10 år. Hvis barna ikke svømmer godt, må den voksne være i bassenget sammen med dem.",
     destination: ["Grevlingen svømmehall ","Vestby kommune","3216","Grevlingen svømmehall ","Sonsveien 53, 1555 Son","indoor",false],
-    digest: "783955a7a941d7ce4cbd4f76569013099a9ced9f40f26e170779f530f7f00074",
     url: "https://www.vestby.kommune.no/tjenester/kultur-og-idrett/svommehall",
-    checkedAt: "2026-12-30T04:22:04.822Z",
+    checkedAt: "2026-12-31T09:59:00.000Z",
+    digest: "783955a7a941d7ce4cbd4f76569013099a9ced9f40f26e170779f530f7f00074",
+    amenities: { accessible: "Det er tre merkede HC‑parkeringsplasser nær hovedinngangene. Det finnes HC‑toaletter inne i anlegget. Adkomsten til hallflatene er trinnfri, slik at det er enkelt å komme inn i både svømmehallen og flerbrukshallen." },
+    visitProof: "Gratis for alle som går i 1., 2. og 3. klasse, i følge med en voksen. Voksenpersonen som følger barnet har også gratis inngang. Gratistilbudet gjelder for 1 time per åpningsdag i de vanlige åpningstidene. Barn under 10 år, må ha tilsyn av foresatte/voksne i hallen. Dersom barna ikke er godt svømmedyktige, må den voksne være i bassenget sammen med barna.",
+    previousVisitNote: "En voksen må holde oppsyn med barn under 10 år. Hvis barna ikke svømmer godt, må den voksne være i bassenget sammen med dem.",
+    note: "En voksen må holde oppsyn med barn under 10 år. Hvis barna ikke svømmer godt, må den voksne være i bassenget sammen med dem. Gratis folkebad i én time per åpningsdag for elever på 1.–3. trinn i Vestby og en voksen ledsager. Tre HC-parkeringsplasser, HC-toalett og trinnfri adgang til svømmehallen; adgang ned i vannet er ikke bekreftet.",
   },
   {
     sectionId: "no-grottebadet",

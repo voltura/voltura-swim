@@ -220,7 +220,7 @@ import {
 } from "./finnish-pool-hours-kotka-tammisaari.mjs";
 import { huovinrinnePool } from "./fi-huovinrinne-closure.mjs";
 import { renovationClosurePools } from "./fi-renovation-closures.mjs";
-import { tervakoskiPool } from "./fi-tervakoski-closure.mjs";
+import { tervakoskiReopeningPool } from "./fi-tervakoski-reopening.mjs";
 
 import { publicSaunaHours } from "./fi-sauna-hours.mjs";
 import { winterSaunaHours, nakkilaPool } from "./fi-more-reviewed-sauna-hours.mjs";
@@ -396,10 +396,9 @@ single("fi-virkistysuimala-neidonkeidas", neidonkeidasPoolUrl("fi-virkistysuimal
   // 14.12.2025 (Senaatti owner notice); closed programme + visitor
   // scrub so the Retkikohteet tourist URL never returns on refresh.
   huovinrinnePool,
-  // Tervakoski: closed 13.11.2026 until further notice (Janakkala news;
-  // structural cracks). The hall page still prints the season timetable,
-  // so the closure notice governs, never the printed hours.
-  tervakoskiPool,
+  // Tervakoski reopened 21.11.2026 after the structural repairs. The
+  // new route requires both the reopening and current holiday notices.
+  tervakoskiReopeningPool(),
   // Keuruu + Simmari: renovation-closed pools (closed swim programme +
   // closure record, Huovinrinne pattern); gym/sauna-evening/card-desk
   // services are never encoded as swim hours.

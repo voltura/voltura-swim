@@ -1639,6 +1639,7 @@ test("Finnish wiring registry covers the validated venues", async () => {
     "fi-someron-uimahalli-loiske",
     "fi-suolahden-uimahalli",
     "fi-tampereen-uintikeskus",
+    "fi-tervakosken-uimahalli",
     "fi-tornion-uimahalli-kylpyla",
     "fi-tropiclandia",
     "fi-tykkimaen-sauna-kouvola",

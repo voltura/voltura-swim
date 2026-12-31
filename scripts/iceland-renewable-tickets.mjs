@@ -96,6 +96,9 @@ const tariffs = [
     url: "https://www.ry.is/is/mannlif/sundlaugar-og-ithrottahus/sundlaugar",
     checkedAt: "2026-12-30T09:22:18.725Z",
     digest: "a98d78ebf47213281bb836b3553ba833c40af2886f3337d7f4131b8fb4813e38",
+    // The official 2027 tariff PDF supersedes the still-displayed 1,500
+    // ISK amount on the ordinary public pools page from January.
+    until: "2026-12-31T00:00:00Z",
     proofs: ["Sundlaugar eru á Hellu og að Laugalandi. Aðgangur 16 ára og eldri 1500 kr Aðgangur 10 til 15 ára 500 kr Aldraðir og öryrkjar 750 kr","Börn og ungmenni yngri en 18 ára með lögheimili í Rangárþingi ytra og Ásahreppi fá gefins árskort í sund.","Aldraðir og öryrkjar með lögheimili í Rangárþingi ytra og Ásahrepp fá gefins árskort í sund."],
     previous: {"url":"https://www.ry.is/is/mannlif/sundlaugar-og-ithrottahus/sundlaugar","checkedAt":"2026-12-11T11:33:38.825Z","title":"Gjaldskrá sundlaugar","scope":"Stakur sundmiði","prices":["16 ára og eldri 1.500 ISK","10–15 ára 500 ISK","Eldri borgarar og öryrkjar 750 ISK"],"terms":["Ókeypis árskort fyrir gjaldgenga íbúa Rangárþings ytra og Ásahrepps samkvæmt reglum sveitarfélagsins."]},
     venues: [
@@ -105,6 +108,31 @@ const tariffs = [
       },
       {
         sectionId: "is-sundlaugin-laugalandi",
+        destination: ["Sundlaugin Laugalandi","","8614","Sundlaugin Laugalandi","Laugalandi, 851 Hellu (dreifbýli)","outdoor",false],
+      },
+    ],
+  },
+  {
+    url: "https://www.ry.is/static/files/2027/Gjaldskrar_2027/gjaldskra-ithrottamannvirkja-2027.pdf",
+    checkedAt: "2026-12-31T10:06:08.552Z",
+    digest: "0cfb92a9035a11cbd053d529c4660fa63cdac6e79e8ca878619635c68fc6a074",
+    proofs: ["Sundlaug - Íþróttahús 2027 Aðgangur 16 ára og eldri 1.550 Aðgangur 10 til 15 ára 500 Aðgangur aldraðir og öryrkjar 750",
+      "Börn og ungmenni yngri en 18 ára með lögheimili í Rangárþingi ytra og Ásahreppi fá gefins árskort í sund. Aldraðir og öryrkjar með lögheimili í Rangárþingi ytra og Ásahrepp fá gefins árskort í sund.",
+      "Íþróttamiðstöð Rangárþingi ytra Hella - Laugaland - Þykkvibær Gjaldskrá 2027"],
+    pdfPage: 1,
+    from: "2027-01-01T00:00:00Z",
+    until: "2027-12-31T00:00:00Z",
+    previous: {"url":"https://www.ry.is/is/mannlif/sundlaugar-og-ithrottahus/sundlaugar","checkedAt":"2026-12-11T11:33:38.825Z","title":"Gjaldskrá sundlaugar","scope":"Stakur sundmiði","prices":["16 ára og eldri 1.500 ISK","10–15 ára 500 ISK","Eldri borgarar og öryrkjar 750 ISK"],"terms":["Ókeypis árskort fyrir gjaldgenga íbúa Rangárþings ytra og Ásahrepps samkvæmt reglum sveitarfélagsins."]},
+    offer: {"title":"Gjaldskrá íþróttamannvirkja Rangárþings ytra 2027","scope":"Stakur sundmiði 2027","prices":["16 ára og eldri 1.550 ISK","10–15 ára 500 ISK","Eldri borgarar og öryrkjar 750 ISK"],"terms":["Ókeypis árskort fyrir börn og ungmenni yngri en 18 ára, eldri borgara og öryrkja með lögheimili í Rangárþingi ytra eða Ásahreppi."]},
+    venues: [
+      {
+        sectionId: "is-sundlaugin-hellu",
+        website: "https://www.ry.is/is/mannlif/sundlaugar-og-ithrottahus/sundlaugar",
+        destination: ["Sundlaugin Hellu","","8614","Sundlaugin Hellu","Útskálum 4, 850 Hellu","mixed",false],
+      },
+      {
+        sectionId: "is-sundlaugin-laugalandi",
+        website: "https://www.ry.is/is/mannlif/sundlaugar-og-ithrottahus/sundlaugar",
         destination: ["Sundlaugin Laugalandi","","8614","Sundlaugin Laugalandi","Laugalandi, 851 Hellu (dreifbýli)","outdoor",false],
       },
     ],

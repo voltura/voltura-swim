@@ -68,6 +68,7 @@ import { parseSavoyClosure, savoyPoolUrl, savoyStatusUrl } from "./aland-savoy-s
 import { newerSource, isDanish42, preserveVerifiedClosures, retainsNamedVerifiedClosures, addReviewedVenues, matchesReviewedIcelandDestination, applyReviewedSections } from "./nordic-reviewed-sections.mjs";
 import { fetchFinnishPage } from "./fi-browser-source.mjs";
 import { refreshNordicFilters } from "./nordic-filters.mjs";
+import { finnishAdmissionRecoveryGroups, FI_ADMISSION_RECOVERY_MS } from "./fi-admission-recovery.mjs";
 import { fetchedAdmissionChanges } from "./nordic-fetched-admission.mjs";
 import { nordicRoute, planNordicSections } from "./nordic-routes.mjs";
 
@@ -87,7 +88,8 @@ const norwegianHolidayProgramme = "Avvikende åpningstider";
 export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, now = new Date(), report = console.warn,
   reviewedSeed, fetchImpl = snapshot.market === "dk" ? withSlagelseFallback(withStrandparkFallback(globalThis.fetch)) : globalThis.fetch,
   norwegianBrowser = norwegianBrowserSource, canStartSource = () => true,
-  plan, resumeAt, onBudgetReached = () => {}, onDanishTimetableSource = () => {}, onDanishFilterSource = () => {} } = {}) {
+  plan, resumeAt, onBudgetReached = () => {}, onDanishTimetableSource = () => {}, onDanishFilterSource = () => {},
+  enableAdmissionRecovery = download === sourceHtml && fetchImpl === globalThis.fetch } = {}) {
   validateMarketCatalogue(snapshot.market, snapshot);
   const candidate = structuredClone(snapshot);
   const checkedAt = now.toISOString();
@@ -146,14 +148,34 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     if (!sharedPages.has(url)) sharedPages.set(url, load(url));
     return sharedPages.get(url);
   };
+  const recoveryAttempted = new Set();
   const refreshFilters = async (facility, index, independentOnly = false) => {
     if (await refreshNordicFilters({ candidate, facility, index, checkedAt, plan, canStartSource, independentOnly,
       sharedDownload, ordinaryDownload: download === sourceHtml, requiredPage, fetchImpl,
-      finnishFailures, danishFailures, norwegianFailures, icelandFailures, report, onDanishFilterSource })) return true;
+      finnishFailures, danishFailures, norwegianFailures, icelandFailures, report, onDanishFilterSource, recoveryAttempted })) return true;
     onBudgetReached(facility.id);
     report(`Nordic ${snapshot.market}: filter refresh budget reached; preserving unprocessed venues`);
     return false;
   };
+  // Recover a small, deterministic batch of nearing-expiry single-page
+  // admissions independently of the rotating venue cursor and ticket slots.
+  // Reuse the ordinary cache and verification; reserve time for the regular
+  // hours/filters pass. The overall publisher deadline still controls every
+  // source start, including the recovery pass.
+  if (enableAdmissionRecovery && reviewedSeed && !plan && snapshot.market === "fi") {
+    const until = performance.now() + FI_ADMISSION_RECOVERY_MS;
+    const mayRecover = () => performance.now() < until && canStartSource();
+    recover: for (const group of finnishAdmissionRecoveryGroups(candidate,checkedAt)) {
+      if (performance.now() >= until) break;
+      for (const [index, entries] of Map.groupBy(group.entries, entry => entry.index)) {
+        const facility = structuredClone(candidate.facilities[index]);
+        if (!await refreshNordicFilters({ candidate, facility, index, checkedAt,
+          canStartSource: mayRecover, sharedDownload, ordinaryDownload: download === sourceHtml, requiredPage, fetchImpl,
+          finnishFailures, danishFailures, norwegianFailures, icelandFailures, report, onDanishFilterSource,
+          recoveryPages: entries, recoveryAttempted })) break recover;
+      }
+    }
+  }
   // An exact reviewed tariff can recover after a missed schedule slot
   // whenever its public article is already in hand. Validate and publish
   // it independently before the timetable parser; a changed timetable

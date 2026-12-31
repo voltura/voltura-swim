@@ -150,11 +150,21 @@ function majvik({ body }) {
     exceptions: [exception("2026-12-12", day("15-21")), exception("2026-12-13", [], "2027-01-10")] };
 }
 
-function rokua({ body }) {
+function rokua({ body }, _extra, source) {
   const [work, fri, sat, sun] = requireOne(body, /Kylpylä MA-TO ([\d.-]+) PE ([\d.-]+) LA ([\d.-]+) SU ([\d.-]+) Huomioithan, että uintiaika päättyy 30 minuuttia ennen sulkemisaikaa\./u);
+  const weekly=[...repeat(4,work,30),day(fri,30),day(sat,30),day(sun,30)];
+  // The operator removed only elapsed Christmas rows. Require the exact
+  // remaining spa (not hotel) exceptions and the current holiday rule.
+  if(dateIn(source)>="2026-12-31"&&body.includes("Kylpylän poikkeusaukioloajat 31.12.2026-17.1.2027:")){
+    requireOne(body,/Uintiaika on 2 tuntia\/hlö\/vierailu\. Pidätämme oikeuden äkillisiin aikataulumuutoksiin\. Huomioithan, että arkipyhinä on sunnuntaiaukioloajat, lukuun ottamatta erikseen ilmoitettuja poikkeusaukioloaikoja\./u);
+    const [last]=requireOne(body,/Kylpylän poikkeusaukioloajat 31\.12\.2026-17\.1\.2027: 31\.12\. avoinna klo ([\d.-]+) 1\.-17\.1\.2027 suljettu huoltotauon vuoksi Kuntosali/u);
+    return {label:"Kylpylän uintiaika",validFrom:"2026-12-31",week:weekly,
+      exceptions:[exception("2026-12-31",day(last,30)),exception("2027-01-01",[],"2027-01-17")],
+      notes:["Uintiaika 2 tuntia. Arkipyhinä sunnuntaiaukioloajat, ellei erikseen ilmoiteta muuta."]};
+  }
   const [first, before, eve, christmasDay, boxingDay, last] = requireOne(body, /Kylpylän poikkeusaukioloajat 18\.12\.2026-17\.1\.2027: 18\.12\. avoinna klo ([\d.-]+) 19\.-22\.12\. suljettu 23\.12\. avoinna klo ([\d.-]+) 24\.12\. avoinna klo ([\d.-]+) 25\.12\. avoinna klo ([\d.-]+) 26\.12\. avoinna klo ([\d.-]+) 27\.-30\.12\. suljettu 31\.12\. avoinna klo ([\d.-]+) 1\.-17\.1\.2027 suljettu huoltotauon vuoksi Kuntosali/u);
   const open = (date, range) => exception("2026-12-" + date, day(range, 30));
-  return { label: "Kylpylän uintiaika", week: [...repeat(4, work, 30), day(fri, 30), day(sat, 30), day(sun, 30)],
+  return { label: "Kylpylän uintiaika", week: weekly,
     exceptions: [open(18, first), exception("2026-12-19", [], "2026-12-22"), open(23, before), open(24, eve),
       open(25, christmasDay), open(26, boxingDay), exception("2026-12-27", [], "2026-12-30"),
       open(31, last), exception("2027-01-01", [], "2027-01-17")] };

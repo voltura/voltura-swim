@@ -1,5 +1,29 @@
 // Reviewed public programmes. A changed document, season or previous timetable needs a fresh review.
+// Rauma publishes public summer sessions for each named lakeside sauna.
+// The winter closure concerns only walk-in public sauna sessions; private
+// hires are separate and their availability is not inferred.
+const raumaPublicSaunas=[
+  ["fi-lillonkarin-rantasauna-rauma","Lillonkarin rantasauna","5e59a2ed78408e328bcf3628dba190fd54d5229239d8f9250f61cef4b8bf12fc","18-21","16-20",
+    "Maksuton yleisövuoro. Sauna on vuokrattavissa 1.5.–30.9.; uimaranta käytettävissä myös yksityisvuorojen aikana."],
+  ["fi-noitajarven-rantasauna-rauma","Noitajärven rantasauna","7753bac2cb275eead62bc8cbc373e397752366798472a79d6e284b53eaf415f6","18-21","14-18",
+    "Kertamaksu 2 €, alle 10-vuotiaat maksutta; käteismaksu. Yksityisvuoron aikana alue ei ole muiden uimareiden käytettävissä."],
+  ["fi-pitkajarven-rantasauna-rauma","Pitkäjärven rantasauna","96f73e99fb7b1064523fc68f3cd0c7caf28e724847449f2b12cea557b65cca9f","18-20.30","14-18",
+    "Maksuton yleisövuoro. Yksityisvuoron aikana uimaranta ei ole yleisessä käytössä."],
+  ["fi-tenhonperan-rantasauna-rauma","Tenhonperän rantasauna","2a1ae419229d0a04ad3d69ca9c7bb179a7ea7c17e783820770563df78ab4d6fc","18-20.30","16-18.30",
+    "Maksuton yleisövuoro."],
+].map(([id,name,prior,weekday,sunday,note])=>({
+  id,name,prior,code:"684",environment:"indoor",through:"2027-08-31",
+  url:"https://www.rauma.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntatilat-ja-paikat/uimapaikat-ja-rantasaunat/",
+  proof:"6870a431b593b4b06aa38191dcdb7ab06b70d15193059130e918a0d4ed10f91e",
+  sessions:[
+    {label:"Yleiset rantasaunavuorot",times:"- - - - - - -",end:"2027-05-31",
+      notes:["Yleisövuoroja vain kesä–elokuussa; yksityisvaraukset erikseen."]},
+    {label:"Yleiset rantasaunavuorot",times:"- "+weekday+" - "+weekday+" - - "+sunday,start:"2027-06-01",notes:[note]},
+  ],
+}));
+
 export const saunaReviews = [
+  ...raumaPublicSaunas,
   {
     id: "fi-saunaravintola-kaarna-kaarina", code: "202", name: "Saunaravintola Kaarna",
     environment: "mixed", url: "https://saunaravintolakaarna.fi/sauna/",

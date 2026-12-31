@@ -55,8 +55,11 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
   const priorVisit = review.emptyVisit;
   const emptyVisit = priorVisit && !notes.length && isDeepStrictEqual(priorVisit.source, visit) &&
     isDeepStrictEqual(priorVisit.links, links) && Date.parse(visit?.checkedAt) <= Date.parse(source.checkedAt);
+  // Replace only the explicitly reviewed legacy note from the same source.
+  const priorNote = review.previousVisitNote && visit?.url === source.url && replaceable(visit) &&
+    notes.length === 1 && notes[0] === review.previousVisitNote;
   if (review.note && review.visitProof && (replaceable(visit) || emptyVisit) &&
-      (!notes.length || same(visit) && notes.length === 1 && notes[0] === review.note)) {
+      (!notes.length || priorNote || same(visit) && notes.length === 1 && notes[0] === review.note)) {
     section.visit = { ...section.visit, notes: [review.note] };
     section.sources.visit = source;
     changed = true;

@@ -2,6 +2,15 @@
 // operator, venue and complete visible article before updating its date.
 export const icelandOperatorAmenities = [
   {
+    sectionId: "is-sundlaugin-hellu",
+    destination: ["Sundlaugin Hellu","","8614","Sundlaugin Hellu","Útskálum 4, 850 Hellu","mixed",false],
+    website: "https://www.ry.is/is/mannlif/sundlaugar-og-ithrottahus/sundlaugar",
+    url: "https://www.ry.is/is/mannlif/sundlaugar-og-ithrottahus/sundlaugar/sundlaugin-hellu-1",
+    checkedAt: "2026-12-31T10:06:08.552Z",
+    digest: "3d8629b6b899057a03e2acf836eb1e1fdb55136de1f8351968ad399443bdd8e8",
+    amenities: { relaxArea: "Eimbað er við laugina og sólbaðsaðstaða." },
+  },
+  {
     sectionId: "is-heidarbaer",
     destination: ["Heiðarbær","","6100","Heiðarbær","Heiðarbæ, 641 Húsavík (dreifbýli)","outdoor",false],
     url: "https://www.heidarbaer.is/sundlaug",
@@ -296,10 +305,11 @@ export const icelandOperatorPools = [
     destination: ["Heydalur","","4803","Heydalur","Mjóafirði, 401 Ísafirði (dreifbýli)","mixed",false],
     website: "https://www.heydalur.is/",
     url: "https://heydalur.is/en/activities",
-    checkedAt: "2026-12-30T04:24:24.045Z",
+    checkedAt: "2026-12-31T10:06:08.552Z",
     digest: "5c4adbc8e387f56c42fe4d620439c54dd06415d5771e6bd16c6033e69520ec80",
     pools: [
       { name: "Sundlaug í gróðurhúsi", kind: "leisure", temperature: [23,28], proof: "The temperature is between 23 and 28 °C." },
+      { name: "Galtarhryggslaug (náttúrulaug)", kind: "leisure", temperatureApproximate: 40, proof: "The natural thermal spring This hot pot situated across the river is known since the 12th century and was blessed at that time by the bishop Gudmundur the Good. Enjoy a relaxing warm bath in the middle of wild nature. The temperature is around 40°C depending on the outside temperature." },
     ],
   },
   {

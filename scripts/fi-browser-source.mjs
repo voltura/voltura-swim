@@ -74,6 +74,14 @@ const municipalPages = new Set([
   "https://www.valkeakoski.fi/kulttuuri-ja-liikunta/liikunta/liikuntapaikat/uimahalli/",
 ]);
 
+// Recovery is a small direct-request budget, not a second chance to launch
+// Chromium or make fallback network attempts before the ordinary pass.
+export function finnishPlainAdmissionSource(url) {
+  return !turkuPages.has(url) && !kotkaPages.has(url) && !laplandSpaPages.has(url) &&
+    !scandicPages.has(url) && !municipalPages.has(url) &&
+    ![vesihiisiTariff, vesihiisiUrl, vesihiisiEventUrl].includes(url);
+}
+
 export async function fetchFinnishPage(url, options) {
   try {
     const timeoutMs = turkuPages.has(url) ? 3000 : undefined;

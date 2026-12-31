@@ -53,6 +53,28 @@ function aireAgeArticle(html, url) {
   return article;
 }
 
+const egtvedPrice = "https://egtvedimc.dk/faciliteter/svoemmehal";
+function egtvedPriceArticle(html,url) {
+  const $=load(html),norm=s=>s.replace(/\s+/gu," ").trim();
+  // The page uses separate absolutely positioned tables for each tariff and
+  // its heading. Bind the exact reviewed vertical layout so a position-only
+  // edit cannot silently associate a different audience with the same text.
+  const cells=[["Børn 0-1 år",0],["Gratis",51],["Børn 2-15 år",99],["Dagsbillet30kr.10 turskort250kr.6 måneder700kr.12 måneder1200kr.",142],
+    ["Unge over 16 år og voksne",305],["Dagsbillet50kr.10 turskort450kr.6 måneder1200kr.12 måneder2000kr.incl. morgensvømning",340],
+    ["Morgensvømning",501],["Dagsbillet50kr.10 turskort325kr.12 måneder1500kr.",552]];
+  let row;
+  for(const [text,top] of cells){
+    const table=$("table").filter((_,n)=>norm($(n).text())===text),cell=table.closest(".float"),owner=cell.closest(".row");
+    const style=cell.attr("style")??"",topRule=/\btop:\s*(\d+)(?:px)?(?:;|$)/u.exec(style),leftRule=/\bleft:\s*(\d+)px(?:;|$)/u.exec(style);
+    if(table.length!==1||cell.length!==1||owner.length!==1||!topRule||+topRule[1]!==top||!leftRule||+leftRule[1]!==40||
+      table.closest("[hidden],[inert],[aria-hidden=true i],template").length||
+      [table,...table.parents().toArray().map(n=>$(n))].some(n=>/display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse)/iu.test(n.attr("style")??""))||
+      row&&row!==owner[0])throw Error("Changed Egtved public tariff layout");
+    row=owner[0];
+  }
+  return nordicPageFingerprint(html,url);
+}
+
 const vestamagerArticle = "https://www.taarnby.dk/kultur-og-fritid/vandet-i-byen/svommehaller/vestamager-svommehal/";
 function vestamagerPublicArticle(html,url) {
   const $=load(html);
@@ -98,6 +120,7 @@ function boerkopPriceArticle(html,url) {
 // These operator templates keep their title, visible content or public FAQ
 // outside the usual article. Scope each exception to its documented structure.
 export function reviewedArticleFingerprint(html, url) {
+  if (url === egtvedPrice) return egtvedPriceArticle(html,url);
   if (url === vestamagerArticle) return vestamagerPublicArticle(html,url);
   if (url === boerkopPrice) return boerkopPriceArticle(html,url);
   if (url === kopavogurTicketUrl) return kopavogurTicketFingerprint(html);

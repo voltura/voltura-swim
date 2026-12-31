@@ -53,10 +53,19 @@ function validateSection({ source, facility, section }) {
       notes: approvedNotes[i], source: section.sources.hours,
     }));
   const proof = section.sources?.hours;
+  const lap=section?.pools?.[0], warm=section?.pools?.[1];
+  // The separate official VisitVejle destination review may add the exact
+  // warm basin, without changing the venue-level ordinary public timetable.
+  const knownWarm=warm && warm.name==="Varmtvandsbassin" && warm.kind==="leisure" &&
+    isDeepStrictEqual(warm.temperature,[32,32]) &&
+    warm.temperatureSource?.url==="https://www.visitdenmark.dk/danmark/explore/boerkop-svoemmehal-gdk1077835" &&
+    Date.parse(warm.temperatureSource.checkedAt)<=Date.parse(source.checkedAt) &&
+    Object.keys(warm).every(key=>["name","kind","temperature","temperatureSource"].includes(key));
   const compatiblePools = Array.isArray(section?.pools) && (section.pools.length === 0 ||
-    section.pools.length === 1 && section.pools[0].kind === "lap" && section.pools[0].length === 25 &&
-    (section.pools[0].swimLength === undefined || section.pools[0].swimLength === 25) && !section.pools[0].restricted &&
-    (section.pools[0].quantity === undefined || section.pools[0].quantity === 1));
+    (section.pools.length === 1 || section.pools.length === 2 && knownWarm) &&
+    lap?.kind === "lap" && lap.length === 25 &&
+    (lap.swimLength === undefined || lap.swimLength === 25) && !lap.restricted &&
+    (lap.quantity === undefined || lap.quantity === 1));
   if (source.url !== url || facility?.id !== id || facility.name !== "Børkop Svømmehal" ||
       facility.municipality !== "Vejle" || facility.municipalityCode !== "630" || facility.operator !== "Vejle Kommune" ||
       facility.directory !== directory || facility.hotel || facility.upcoming || facility.sections?.length !== 1 ||

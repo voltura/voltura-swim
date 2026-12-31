@@ -31,6 +31,15 @@ test("Børkop refuses another venue, missing evidence, and later operating editi
   assert.throws(() => pool.extra({ source: { ...source, checkedAt: "2027-01-01T23:00:00Z" }, facility, section: reviewedSection }), /expired/);
 });
 
+test("Børkop accepts only the independently reviewed exact additional warm basin",async()=>{
+  const seed=JSON.parse(await readFile(new URL("../public/pilots/dk/catalog.v1.json",import.meta.url),"utf8"));
+  const f=get(seed),s=f.sections[0],source={url:pool.url,checkedAt:"2026-12-31T12:00:00Z"};
+  s.pools=[{name:"25 m bassin",kind:"lap",length:25},{name:"Varmtvandsbassin",kind:"leisure",temperature:[32,32],
+    temperatureSource:{url:"https://www.visitdenmark.dk/danmark/explore/boerkop-svoemmehal-gdk1077835",checkedAt:"2026-12-31T09:58:00Z"}}];
+  assert.equal(pool.extra({source,facility:f,section:s}),true);
+  s.pools[1].temperature=[33,33];assert.throws(()=>pool.extra({source,facility:f,section:s}),/catalogue identity/);
+});
+
 test("Actual Børkop and Ølstykke replay preserves failed records while healthy neighbours advance",
   { skip: !process.env.BOERKOP_LIVE }, async () => {
     const headers = { "user-agent": "VolturaSwim/1.0 (+https://swim.voltura.se)" };

@@ -1,5 +1,6 @@
 // Only the operator's named, openable answers belong to the review.
 // Nearby hidden answers can describe another pool in the municipality.
+const sivdammen = "https://www.time.kommune.no/tenester/kultur/symjehallar/sivdammen-helsebasseng/";
 const dysjaland = "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/dysjalandshallen/";
 const moa = "https://alesund.kommune.no/kultur-idrett-og-fritid/idrett-friluftsliv-og-fysisk-aktivitet/svommehallar/";
 const tonsberg = "https://www.tonsberg.kommune.no/tjenester/kultur-idrett-og-fritid/svommehall/tonsberg-svommehall/";
@@ -12,6 +13,7 @@ const avedoere = "https://aic.hvidovre.dk/svoemmehallen";
 const kildeskov = "https://kildeskovshallen.gentofte.dk/svoemmehal/entrepriser/";
 
 const names = new Map([
+  [sivdammen, ["Kjøp billett"]],
   [kildeskov, ["Baby","Børn","Voksen","Pensionist","Studerende","Borgere med handicap"]],
   ["https://moasvommehall.no/apningstider/", ["Helligdager", "Påske", "Sommerstengt", "Høstferien og vinterferien", "Arrangement i helger"]],
   ["https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/naroysund-arena-kolvereid-svommehall/", ["Ordensregler svømmehaller"]],
@@ -71,7 +73,18 @@ function controlledPanel($, url, title) {
 
 export function includeReviewedPanels($, url) {
   for (const title of names.get(url) ?? []) {
-    if (url === karasjok) {
+    if (url === sivdammen) {
+      // This municipal legacy accordion uses the question div itself.
+      // Only this known public payment panel is expandable for review.
+      const card = $('article.artikkel .faqWrapper.js-faq > .faq[data-id="faqsporsmal-352"]');
+      const control = card.children(".divFaqSporsmal"), answer = card.children("div.divFaqSvar[aria-hidden=true]");
+      if (card.length !== 1 || control.length !== 1 || control.text().trim() !== title ||
+          control.closest('[hidden],[inert],[disabled],[aria-hidden=true i],[aria-disabled=true i]').length ||
+          answer.length !== 1 || !/^faq_[a-f0-9-]+_svar_1$/u.test(answer.attr("id")) ||
+          answer.is('[hidden],[inert]') || !answer.text().trim().startsWith("Betal med kort i døra eller kjøp billett på førehand via nettsal:"))
+        throw Error("Missing or changed Sivdammen ticket panel");
+      answer.removeAttr("aria-hidden");
+    } else if (url === karasjok) {
       // The municipality's older template turns the question div itself
       // into a toggle. The swimming hall is distinct from the ski area.
       const card = $('article.artikkel .faqWrapper.js-faq > .faq[data-id="faqsporsmal-117"]');
