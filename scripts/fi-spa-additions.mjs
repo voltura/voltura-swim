@@ -685,13 +685,15 @@ function kumpeli({ body }) {
 }
 
 function adapter(id, url, title, through, read, options = {}) {
-  const ametistiOld = section => id === "fi-ametistikylpyla" && section.name === "Ametistikylpylä" &&
+  const ametistiIdentity = section => id === "fi-ametistikylpyla" && section.name === "Ametistikylpylä" &&
     section.website === url && section.environment === "indoor" && section.address === "Luostontie 1, 99555 Luosto" &&
     section.sources?.facts?.url === "https://api.lipas.fi/v1/sports-places/508109" && section.sources?.hours?.url === url &&
-    section.sources.hours.checkedAt === "2026-12-07T17:43:22.149Z" && section.location?.length === 2 &&
+    section.location?.length === 2 &&
     section.location.every((n,i)=>Number.isFinite(n)&&Math.abs(n-[67.1573276638508,26.9148106027163][i])<0.0001) &&
     !section.closure && !section.holidays?.length && !section.sources.hoursSupplement && !section.sources.specialHours &&
-    !section.reservationOnly && !section.memberSwimming && !section.nonPublicAccess &&
+    !section.reservationOnly && !section.memberSwimming && !section.nonPublicAccess;
+  const ametistiOld = section => ametistiIdentity(section) &&
+    section.sources.hours.checkedAt === "2026-12-07T17:43:22.149Z" &&
     (finnishPreviousProgramme(section)==="3521db6372713a989c4de49f9cb83e25e247cb33f31da42ce51bcac997492afe" ||
       finnishPreviousProgramme(section)==="f564c6d990cf51253fcb82c65342e61d4b649f35368f98f56c287d5706b98b22");
   const owns = section => {
@@ -726,6 +728,14 @@ function adapter(id, url, title, through, read, options = {}) {
       const today = now ? dateIn({ checkedAt: now }) : "";
       if (now && Date.parse(section.sources?.hours?.checkedAt) > +new Date(now)) return false;
       if (today >= "2026-12-31" && ametistiOld(section)) return true;
+      // The old seed's unsourced holiday rows were restored by the generic
+      // December overlay after this operator's verified renewal. Remove only
+      // that exact merged shape; current page does not confirm holiday hours.
+      if(today >= "2026-12-31" && ametistiIdentity(section) &&
+        Date.parse(section.sources.hours.checkedAt)>Date.parse("2026-12-07T17:43:22.149Z") &&
+        section.hours.every(h=>h.source?.url===url&&h.source.checkedAt===section.sources.hours.checkedAt) &&
+        finnishPreviousProgramme(section)==="5a1e55fbcf069f81f717983d6a635380527991440c1874fcbf1186c79d7354ba" &&
+        finnishPreviousProgramme(result)==="0602eea29cb0dd8ce8e71005be1fb75502634e46347e78a7c65c39465eeb764d")return true;
       if (id === "fi-tahko-spa" && section.hours?.some(h => h.kind === "entry"))
         return today >= renewal && owns(section);
       if (id === "fi-naantalin-kylpyla" && section.hours?.some(h => h.kind === "entry") &&

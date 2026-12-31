@@ -118,6 +118,14 @@ export function applyDecemberReview(candidate, seed, checkedAt) {
         }
       }
       if (!holidays.has(s.id) || today > "2027-01-06") continue;
+      // Ametisti's current day-visitor source confirms ordinary daily hours,
+      // not a holiday edition. Do not restore the old seed's inferred holiday
+      // rows over the exact newly reviewed programme.
+      if(s.id==="fi-ametistikylpyla"&&s.sources.hours?.url===row.sources.hours?.url&&
+        Date.parse(s.sources.hours.checkedAt)>Date.parse(row.sources.hours?.checkedAt)&&
+        Date.parse(s.sources.hours.checkedAt)<=Date.parse(checkedAt)&&
+        ["0602eea29cb0dd8ce8e71005be1fb75502634e46347e78a7c65c39465eeb764d",
+          "5a1e55fbcf069f81f717983d6a635380527991440c1874fcbf1186c79d7354ba"].includes(finnishPreviousProgramme(s)))continue;
       // Porvoo's exact current spring programme keeps the ticket-desk
       // cutoff separate from unknown prepaid entry. The old seed's
       // Christmas/epiphany desk windows must not become entry gates again.

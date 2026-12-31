@@ -708,3 +708,19 @@ test("Lauritsala baby swimming re-points only expired city proof to named curren
   assert.equal(s.amenities.babysim.source.url,d.url);
   assert.match(s.amenities.babysim.note,/Ilmoittaudu etukäteen/);
 });
+
+test("Arajärvi holiday headline and Kiilopää gym headline retain exact current identity",()=>{
+  for(const [id,key,body] of [
+    ["fi-arajarven-sauna-akaa","sauna","Alasauna on avoinna itselämmitysperiaatteella ympäri vuoden joka KE ja SU klo 14-20."],
+    ["fi-kiilopaan-savusauna-inari","gym","It is also possible to purchase a single visit to the gym from our reception."]
+  ]){
+    const f=structuredClone(venue(id)),s=f.sections[0];
+    const d=[finnishPoolFilterSource("fi",f,s),...finnishPoolFilterSources("fi",f,s)].find(p=>p?.amenities[key]);
+    s.amenities[key]={available:null};
+    const title=d.revisedIdentity.title, headings=d.revisedIdentity.headings.map(h=>'<h1>'+h+'</h1>').join("");
+    const html='<head><title>'+title+'</title><link rel="canonical" href="'+d.url+'"></head><main>'+headings+body+'</main>';
+    assert.throws(()=>applyFinnishPoolFilters(d,s,html.replace(title,"Other venue"),checkedAt),/identity changed/);
+    applyFinnishPoolFilters(d,s,html,checkedAt);
+    assert.equal(s.amenities[key].available,true);
+  }
+});

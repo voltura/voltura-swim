@@ -31,7 +31,9 @@ export const saunaRenewals = [
     name: "Forum Sauna",
     environment: "indoor",
     url: "https://forumsauna.fi/",
-    proof: "4e35e0f7c67d37dd834c0b0c431104d125b47eef5b9325acf4e0499521289666",
+    // Current visible homepage (including the dated social captions)
+    // reconfirms the Friday public sauna; Jan 1 remains unconfirmed.
+    proof: "e7d0c7f8a5f3b939697314a56de7c2d2f7974c299db26b6517c45184cf90037b",
     prior: "f4b91a8b20a1a64087913a99419ebde09ea5f78d399af7f57dc1a101631cfa5a",
     through: "2027-01-31",
     sessions: [

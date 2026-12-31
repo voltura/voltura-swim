@@ -2,6 +2,16 @@
 // A validTo limit keeps a term-specific offering from becoming a standing amenity.
 export const swimOrganiserReviews = [
   {
+    market:"dk",facilityId:"dk-vildbjerg-sports-og-kulturcenter",sectionId:"dk-vildbjerg-sports-og-kulturcenter",key:"classes",
+    destination:["Vildbjerg Sports- og Kulturcenter","","657","Vildbjerg Sports- og Kulturcenter","Stadionvej 3, 7480 Vildbjerg","indoor",false],
+    website:"https://www.sportscenter.dk/svoemmehal/svoemmehallen",
+    url:"https://aof.dk/motion-og-bevaegelse/motion-i-vand/vandgymnastik-vildbjerg-1-3327104030",
+    checkedAt:"2026-12-31T16:41:12.537Z",validTo:"2027-01-31",
+    digest:"8f016fa0408e0b5248b4e78ff9b0459c1fd01819b1072cbeee21e7c2106f10af",
+    proof:"Kursusdetaljer Vildbjerg Sports &Kulturcenter, Stadionvej 3 , 7480 Vildbjerg Tirsdag, 10:00 - 11:00 17 lektioner, 17 mødegange Tirsdag 12. januar, 2027",
+    guidance:"AOF annoncerer vandgymnastik i Vildbjerg Sports- og Kulturcenter for personer med nedsat bevægelighed, rygproblemer eller muskelinfiltrationer. Start 12. januar 2027, tirsdag 10.00–11.00, 17 mødegange, pris 975 kr. Tjek aktuelle holdvilkår og plads hos AOF; dette er ikke offentlig åbningstid.",
+  },
+  {
     market:"dk",facilityId:"dk-ebeltoft-svoemmehal",sectionId:"dk-ebeltoft-svoemmehal",key:"classes",
     destination:["Ebeltoft Svømmehal","","706","Ebeltoft Svømmehal","Østeralle 17, 8400 Ebeltoft","indoor",false],
     website:"https://www.ebic.dk/",url:"https://www.ebeltoftsk.dk/",

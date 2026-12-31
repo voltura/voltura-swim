@@ -1,5 +1,20 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  // Regional destination listings led to these exact operator pages,
+  // with independent current proof rather than tourism timetable guesses.
+  { sectionId:"no-sunndal-svommehall",website:"https://www.sunndal.kommune.no/toppmeny/apningstider/sunndal-svommehall/",
+    destination:["Sunndal svømmehall","Sunndal kommune","1563","Sunndal svømmehall",null,"indoor",false],
+    url:"https://www.sunndal.kommune.no/tjenester/kultur-idrett-og-fritid/svommehall-idrett-og-fritid/sunndal-svommehall/",
+    checkedAt:"2026-12-31T16:49:51.612Z",digest:"06d09d1b85de38729ad9b9fea4d10bb665f7046909f09790802d3e00d13881b7",
+    amenities:{cafe:"Kiosksalg",accessible:"Tilpasset bevegelseshemmede Kiosksalg"},
+    visitLinkTitle:"Kommunens fasiliteter, adgangsregler og parkering",
+    visitProof:"Barn må være 10 år og svømmedyktige for å kunne bade alene. Hvis barna er under 10 år og/eller ikke er svømmedyktige må foreldre være med i bassenget.",
+    note:"Barn må være minst 10 år og svømmedyktige for å bade alene. Hvis barnet er yngre eller ikke svømmedyktig må foreldre være med i bassenget. Kommunen oppgir tilrettelegging for bevegelseshemmede og egen parkering ved HC-inngangen; bassengheis er ikke spesifisert. Kiosksalg, stellebord og babystoler i garderoben." },
+  { sectionId:"no-saudahallen",website:"https://saudahallen.no/",
+    destination:["Saudahallen","Saudahallen","1135","Saudahallen","Skulegata 23, 4200 Sauda","indoor",false],
+    url:"https://saudahallen.no/utebad-innebad/",
+    checkedAt:"2026-12-31T16:49:51.444Z",digest:"3d1771571606c5af093aaf1d15344fc3adef58af77031971f91cf079f78a393d",
+    amenities:{divingTower:"Svømmehallen vår har blant annet 25 meters basseng, hoppetårn og sklie."} },
   // NSF's dated public course rows identify the exact two pools. Tasta
   // varmtvann is the separately used warm basin at Tastahallen, confirmed
   // by Stavanger SK's venue guide and the municipal facility page.

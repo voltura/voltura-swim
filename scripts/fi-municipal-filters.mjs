@@ -1888,6 +1888,7 @@ export const municipalFilters = [
               cafe:/Kammi ravintolamme on avoinna klo 21 asti/u,
               relaxArea:/Saunajuomia voit nauttia savusaunan terassilla/u },
  extraSources:[{h1:"Minimarket & Gym - Suomen Latu Kiilopää",
+  revisedIdentity:{title:"Minimarket & Gym - Suomen Latu Kiilopää",headings:["Minimarket & Gym"]},
   url:"https://www.kiilopaa.fi/en/minimarket-gym",
   amenities:{gym:/purchase a single visit to the gym/u}}]}],
 ["fi-rukatonttu-kuusamo", { name:"Rukatonttu", operator:"Hotelli-ravintola Rukatonttu", operatorAlias:"", code:"305", headings:[],

@@ -457,3 +457,20 @@ test("Vierumäki public swim excludes guest-only weekend hour",()=>{
   assert.throws(()=>route.parse(html.replace("klo 9–10","klo 8–10"),{url:route.url,checkedAt:"2026-12-12T12:00:00Z"},route.id),/guest-only|Changed/);
   assert.throws(()=>route.parse(html.replace("Jouluna ja välipäivinä","Jouluna"),{url:route.url,checkedAt:"2026-12-12T12:00:00Z"},route.id),/Changed/);
 });
+
+test("Ametisti verified ordinary day tickets do not resurrect prior inferred holiday hours",async()=>{
+  const {default:seed}=await import("../public/pilots/fi/catalog.v1.json",{with:{type:"json"}});
+  const {applyDecemberReview}=await import("../scripts/fi-december-review.mjs");
+  const a=venue("ametistikylpyla"),f=structuredClone(seed.facilities.find(f=>f.id===a.id)),s=f.sections[0];
+  const stamp="2026-12-31T16:48:00Z",source={url:a.url,checkedAt:stamp};
+  const p=a.parse(html(a,"Kylpylän aukioloajat ja hinnasto Kylpylä avoinna päivittäin klo 10-21. Ametistikylpyläkäynnin hinnat klo 15-21: Aikuiset 18 € Happy hour-hinta klo 10-15: Aikuiset 15 € Lapset 4-12 v. 9 € Perhelippu 41 €"),source,a.id);
+  Object.assign(s,structuredClone(p));s.sources.hours=source;
+  const c={market:"fi",facilities:[f]};
+  applyDecemberReview(c,seed,stamp);
+  assert.ok(s.exceptions.every(e=>e.unconfirmed));
+  const mutated=structuredClone(s);
+  mutated.exceptions=mutated.exceptions.map(e=>({from:e.from,to:e.to,kind:e.kind,intervals:[{start:600,end:1260}]}));
+  assert.ok(a.ownsPrevious(mutated,p,new Date(stamp)));
+  mutated.exceptions[0].intervals[0].end=1200;
+  assert.equal(a.ownsPrevious(mutated,p,new Date(stamp)),false);
+});

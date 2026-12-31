@@ -285,6 +285,8 @@ export const publicFilters = [
   // Akaa/Sastamala/Salo saunas verified raw official 2026-12-12 (r99).
   ["fi-arajarven-sauna-akaa", { name:"Arajärven sauna", operator:"Vaara & Maa", code:"020",
     headings:["Saunapäivät ja Arajärven Majan vuokraus","Yrityksemme"],
+    revisedIdentity:{title:"Vaara & Maa | Nolla Cabins Akaa",
+      headings:["Arajärvellä saunotaan myös uudenvuodenaattona klo 14-20 Tervetuloa!","Yrityksemme"]},
     url:"https://www.vaaramaa.com/",
     amenities:{ sauna:[/Alasauna on avoinna itsel/u,/joka KE ja SU klo 14-20/u] } }],
   ["fi-toijalan-sataman-sauna-akaa", { name:"Toijalan sataman sauna", operator:"Elämyspuisto GoPark", code:"020",

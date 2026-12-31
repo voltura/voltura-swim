@@ -1,3 +1,4 @@
+import { icelandCurrentVisitorAccess } from "./iceland-current-visitor-access.mjs";
 import { icelandDirectoryVisitorBatch } from "./iceland-directory-visitor-batch.mjs";
 import {alandInventoryReviews} from "./aland-inventory-snacko.mjs";
 import {icelandCapitalVisitorReviews} from "./iceland-capital-pool-directory.mjs";
@@ -20,7 +21,7 @@ import { norwegianVisitorReviews } from "./norwegian-visitor-reviews.mjs";
 import { icelandVisitorReviews } from "./iceland-visitor-reviews.mjs";
 
 export const nordicVisitorReviews = Map.groupBy([...danishVisitorReviews, ...danishDestinationAmenities, ...norwegianVisitorReviews,
-  ...norwegianSupplementAmenities, ...icelandVisitorReviews, ...icelandOperatorAmenities, ...icelandDirectoryVisitorBatch, ...icelandWorldClassGymReviews, ...alandLappoReviews, ...alandPoolVisitorReviews, ...alandInventoryReviews, ...icelandCapitalVisitorReviews],
+  ...norwegianSupplementAmenities, ...icelandVisitorReviews, ...icelandOperatorAmenities, ...icelandCurrentVisitorAccess, ...icelandDirectoryVisitorBatch, ...icelandWorldClassGymReviews, ...alandLappoReviews, ...alandPoolVisitorReviews, ...alandInventoryReviews, ...icelandCapitalVisitorReviews],
   review => review.sectionId);
 
 // These are individual, dated observations. A timetable refresh cannot
@@ -124,7 +125,9 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
       isDeepStrictEqual(current,previous)&&Date.parse(current.source.checkedAt)<=Date.parse(source.checkedAt);
     if (!proof || (!replaceable(current?.source) && !sameUnknown) || current?.available != null &&
         !(same(current.source) && current.available === available || sameEarlier)) continue;
-    section.amenities[key] = { ...current, available, source };
+    const guidance = review.amenityGuidance?.[key];
+    section.amenities[key] = { ...current, available, source,
+      ...(guidance && (!current?.guidance || current.guidance === guidance) && { guidance }) };
     changed = true;
   }
   return changed;
