@@ -7,6 +7,7 @@
     "dev": "vite --host 127.0.0.1",
     "import": "node scripts/import.mjs",
     "build": "tsc --noEmit && vite build && node scripts/publish.mjs",
+    "check:secrets": "node scripts/check-secret-material.mjs --staged",
     "lint": "oxlint -D correctness src scripts deploy/lenovo-refresh tests vite.config.ts",
     "test": "node --test tests/*.test.mjs",
     "test:browser": "node --test tests/browser/smoke.test.mjs"

@@ -19,6 +19,12 @@ Keep requested animations and visual effects enabled when the operating system o
 - Reuse a matching source format in [the registered-venue importer](scripts/registered.mjs). Check parser changes with representative source content and an explicit Stockholm date, as shown in [the fixture tests](tests/swim.test.mjs). Run one case with `node --test --test-name-pattern="dated municipal calendars" tests/swim.test.mjs` and substitute your test name. A full `npm run import` fetches live data and rewrites the checked-in catalogue.
 - Brand assets live in [public/operators](public/operators) and [src/assets/operators](src/assets/operators). Register logos and facility aliases in [operator-branding.ts](src/operator-branding.ts).
 
+## Source safety and secret material
+
+- Never commit, push or publish API keys, access tokens, private keys or other credentials, including values embedded in public operator pages, downloaded HTML, source maps, scripts, fixtures and test recordings. Publicly visible does not mean permitted to redistribute.
+- Prefer minimal source fixtures: retain only the necessary visible evidence and identity, strip unrelated scripts/attributes and provider credentials, and verify sanitization does not change the parser proof. A secret-like match must be reviewed and removed before publication; do not print the value.
+- Enable the versioned Git hooks in every checkout with `git config core.hooksPath .githooks` and never bypass them. Run `npm run check:secrets` before pushing; the pre-push hook checks every outgoing commit, including secrets removed by a later commit.
+
 ## WSL filesystem
 
 - Run Git, dependency installs, builds, and tests in WSL's native Linux filesystem (for example, in the existing Linux checkout or a separate Linux worktree). Never run those tools against a checkout or Git bundle under /mnt/c or another Windows-mounted drive.

@@ -18,6 +18,8 @@ jobs:
           node-version-file: .node-version
           cache: npm
       - run: npm install --global --ignore-scripts "$(node -p 'require("./package.json").packageManager')"
+      - name: Reject credential material in the checked-out tree
+        run: node scripts/check-secret-material.mjs --tree
       - run: npm ci
       - run: npm audit --audit-level=low
       - run: npm run lint
