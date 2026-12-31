@@ -132,7 +132,12 @@ export async function collectCopperhillAdultSlots(section, prior, today, checked
   const matchesFamily = group => group.kind === "swim" && group.label === familyLabel &&
     group.facilityOnly && group.source.url === copperhillEntrance && group.validFrom === group.validTo;
   const priorFamily = (prior?.hours ?? []).filter(group => matchesFamily(group) &&
-    group.validFrom >= today && group.validTo <= addDays(today, days - 1));
+    group.validFrom >= today && group.validTo <= addDays(today, days - 1)).map(group => {
+    // Older uncommitted candidate editions carried the reservation-only
+    // group flag. Dated public offers do not imply that all visits need booking.
+    const { bookingSlots: _bookingOnly, ...datedOffer } = group;
+    return datedOffer;
+  });
   const family = candidate !== undefined ? await trySource(copperhillEntrance, async () => {
     const [main, category] = await Promise.all([fetchOfficial(spaPage), fetchOfficial(copperhillEntrance)]);
     const page = load(main), catalog = load(category);
@@ -161,7 +166,7 @@ export async function collectCopperhillAdultSlots(section, prior, today, checked
     return [...available.entries()].sort(([a],[b]) => a.localeCompare(b)).map(([date, intervals]) => {
       const week = emptyWeek();
       week[weekday(date)] = intervals;
-      return { label:familyLabel, kind:"swim", facilityOnly:true, bookingSlots:true, notes:[], week,
+      return { label:familyLabel, kind:"swim", facilityOnly:true, notes:[], week,
         validFrom:date, validTo:date, source:{ url:copperhillEntrance, checkedAt } };
     });
   }) : undefined;

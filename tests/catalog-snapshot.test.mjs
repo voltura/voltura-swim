@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { assertOpeningHoursCoverage, isCatalogSnapshot, newerCompatibleSnapshot, openingHoursChecked } from "../scripts/catalog-snapshot.mjs";
+import { assertOpeningHoursCoverage, invalidCatalogSnapshotSummary, isCatalogSnapshot, newerCompatibleSnapshot, openingHoursChecked } from "../scripts/catalog-snapshot.mjs";
 import { applyReviewedAbsences, applyReviewedSpas, facilityAmenity } from "../src/model.ts";
 import reviewedSpas from "../data/reviewed-spas.json" with { type: "json" };
 
@@ -150,4 +150,19 @@ test("visitor guidance can explain a confirmed restriction but cannot qualify an
     section.amenities.babysim = { ...entry, ...change };
     assert.equal(isCatalogSnapshot(catalogue), false);
   }
+});
+
+test("invalid candidate diagnostics report only safe record identifiers and retain fail-closed validation", () => {
+  const bad = structuredClone(checkedIn);
+  const original = bad.facilities[0], invalid = original.sections[0];
+  invalid.hours = "must-not-print-an-untrusted-value";
+  const duplicate = bad.facilities[1];
+  duplicate.sections[0].id = bad.facilities[2].sections[0].id;
+  const summary = invalidCatalogSnapshotSummary(bad);
+  assert.match(summary, new RegExp("invalid=" + original.id + "/" + invalid.id));
+  assert.match(summary, new RegExp("duplicate-sections=" + duplicate.sections[0].id));
+  assert.doesNotMatch(summary, /must-not-print|https:/u);
+  assert.equal(isCatalogSnapshot(bad), false);
+  assert.match(invalidCatalogSnapshotSummary({ facilities: [{ id: "https://not-an-id" }] }), /<invalid-id>/u);
+  assert.doesNotMatch(invalidCatalogSnapshotSummary({ facilities: [{ id: "https://not-an-id" }] }), /https:/u);
 });
