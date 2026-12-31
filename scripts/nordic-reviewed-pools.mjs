@@ -1,3 +1,4 @@
+import {frederiksbergCompositeReviews,recordFrederiksbergLayout} from "./danish-frederiksberg-layout.mjs";
 import { danishDestinationPools } from "./danish-destination-reviews.mjs";
 import { icelandOperatorPools } from "./iceland-operator-reviews.mjs";
 import { isDeepStrictEqual } from "node:util";
@@ -6,7 +7,7 @@ import { danishPoolReviews } from "./danish-pool-reviews.mjs";
 import { norwegianPoolReviews } from "./norwegian-pool-reviews.mjs";
 import { icelandPoolReviews } from "./iceland-pool-reviews.mjs";
 
-export const nordicPoolReviews = Map.groupBy([...danishPoolReviews, ...danishDestinationPools, ...norwegianPoolReviews, ...icelandPoolReviews, ...icelandOperatorPools],
+export const nordicPoolReviews = Map.groupBy([...danishPoolReviews, ...frederiksbergCompositeReviews, ...danishDestinationPools, ...norwegianPoolReviews, ...icelandPoolReviews, ...icelandOperatorPools],
   review => review.sectionId);
 
 function sameBasin(pool, rule) {
@@ -214,6 +215,7 @@ function normalizeLysulaugarMainPool(section, review, source) {
 }
 
 export function recordNordicPoolReview(section, review, source, rechecked = false) {
+  if(review.compositeFrederiksberg)return recordFrederiksbergLayout(section,review,source,rechecked);
   if (review.geometryPrior) return recordGeometryEdition(section, review, source, rechecked);
   if (review.inventory?.length === 0) return recordFirstLayout(section, review, source, rechecked);
   // A new basin may be appended only to the reviewed layout. A renamed or

@@ -1,0 +1,32 @@
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import test from "node:test";
+import {nordicReviewedArticles,applyNordicReviewedArticle} from "../scripts/nordic-reviewed-articles.mjs";
+import {refreshNordicCatalogue} from "../scripts/prepare-nordic-catalogue.mjs";
+import {fetchNordicSource} from "../scripts/nordic-source-resilience.mjs";
+import {reviewedArticleFingerprint} from "../scripts/nordic-review-article-source.mjs";
+const seed=JSON.parse(await readFile(new URL("../public/pilots/is/catalog.v1.json",import.meta.url),"utf8"));
+const id="is-reykjabod",now="2026-12-31T13:43:08Z",get=d=>d.facilities.find(f=>f.id===id),f=get(seed),s=f.sections[0];
+const page=f=>nordicReviewedArticles("is",f,now,true).find(p=>p.rules.some(r=>r.replaceVisit));
+const p=page(f),r=p.rules.find(r=>r.replaceVisit),edit=r.replaceVisit;
+test("Replace only the exact old supervision claim with attributed conflicting current guidance",async()=>{
+ const run=d=>refreshNordicCatalogue(d,{reviewedSeed:seed,now:new Date(now),canStartSource:()=>false,report:()=>{}});
+ const first=await run(seed),second=await run(first),t=get(first).sections[0];
+ assert.ok(!t.visit.notes.includes(edit.old)&&t.visit.notes.includes(edit.note));
+ for(const n of s.visit.notes.filter(n=>n!==edit.old))assert.ok(t.visit.notes.includes(n));
+ assert.equal(get(second).sections[0].visit.notes.filter(n=>n===edit.note).length,1);
+ assert.deepEqual(t.sources.visit,s.sources.visit);assert.deepEqual(t.hours,s.hours);
+ assert.ok(t.visit.links.some(l=>l.url==="https://reykjabod.is/bathhouse")&&t.visit.links.some(l=>l.url===p.url)&&t.visit.links.some(l=>l.url==="https://reykjabod.is/safety-rules"));
+ const wrong=structuredClone(f);wrong.sections[0].address="Other site";assert.equal(page(wrong),undefined);
+});
+test("Current bathhouse and terms and safety pages conflict on age threshold",{skip:process.env.IS_REYKJABOD_AGE_LIVE!=="1"},async()=>{
+ const body=await fetchNordicSource(p.url);
+ assert.ok(reviewedArticleFingerprint(body,p.url).text.includes(edit.proof));
+ const b="https://reykjabod.is/bathhouse",bath=reviewedArticleFingerprint(await fetchNordicSource(b),b);
+ assert.ok(bath.text.includes("All guests under the age of 18 must be accompanied and supervised by a parent or legal guardian. One adult may supervise a maximum of two children."));
+ const safety="https://reykjabod.is/safety-rules",rules=reviewedArticleFingerprint(await fetchNordicSource(safety),safety);
+ assert.ok(rules.text.includes("Children under the age of 16 must be accompanied by an adult (18 years or older)."));
+ const t=structuredClone(s);applyNordicReviewedArticle(p,t,body,now);assert.ok(t.visit.notes.includes(edit.note));
+ const independent=structuredClone(s);independent.sources.visit.checkedAt=now;applyNordicReviewedArticle(p,independent,body,now);
+ assert.ok(independent.visit.notes.includes(edit.old)&&!independent.visit.notes.includes(edit.note));
+});

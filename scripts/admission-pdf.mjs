@@ -45,7 +45,10 @@ export function admissionTableRows(items, table) {
   if (table.inlineAmount) {
     const prices = new Map();
     for (const cell of labelCells.sort((a,b)=>b.y-a.y)) {
-      const row = /^(.+?): (\d+(?: \d{3})*(?:[.,]\d{1,2})?) (?:kr|kronor)$/u.exec(cell.text);
+      const suffix = table.inlineAmountSuffix ?? "";
+      if (suffix && !cell.text.endsWith(suffix)) continue;
+      const text = suffix ? cell.text.slice(0, -suffix.length) : cell.text;
+      const row = /^(.+?): (\d+(?: \d{3})*(?:[.,]\d{1,2})?) (?:kr|kronor)$/u.exec(text);
       if (!row || !labelPattern.test(row[1])) continue;
       const [, label, value] = row;
       if (prices.has(label)) throw new Error("Ambiguous inline admission PDF row: " + label);

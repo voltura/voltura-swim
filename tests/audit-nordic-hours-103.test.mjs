@@ -1591,7 +1591,8 @@ test("Finnish cold-water schedules preserve timed, reserved, seasonal and cashie
   assert.equal(sipoo.week[5][0].start,840);
   const kiilo = saunaSession("fi-kiilopaan-savusauna-inari").result.hours.filter(h => h.kind === "swim");
   assert.deepEqual(kiilo.flatMap(h => h.week[0].map(t => t.start)).sort((a,b) => a-b),[870,900,990,1020,1110,1140]);
-  assert.ok(kiilo.flatMap(h => h.week[0]).every(t => t.end - t.start === 90));
+  assert.ok(kiilo.flatMap(h => h.week[0]).every(t => t.end - t.start === 90 && t.restricted && t.publicBookable));
+  assert.ok(kiilo.every(h=>h.facilityOnly===undefined && h.week[6].length===0));
   const marine = saunaSession("fi-marine-sauna-rauma").result;
   assert.deepEqual(marine.hours[0].week[2], [{start:360,end:660},{start:900,end:1320}]);
   assert.ok(marine.hours[1].week.every(t => t === null));
@@ -1757,6 +1758,12 @@ test("Finnish sauna schedules separate private evenings, early gates and split m
   const koti = get("kotiharjun-sauna-helsinki");
   assert.deepEqual(koti.hours.map(g => g.week[1][0].end),[1290,1200]);
   const kaupi = get("kaupinojan-sauna-tampere");
+  assert.equal(kaupi.hours[0].facilityOnly,undefined);
+  const niihama = get("niihaman-sauna-tampere");
+  assert.equal(niihama.hours[0].facilityOnly,undefined);
+  assert.deepEqual(niihama.hours[0].week[1],[{start:960,end:1140}]);
+  assert.equal(hoursFor(niihama,niihama.hours[0],"2027-01-06","fi"),null);
+  assert.ok(niihama.hours[1].week.every(day=>day===null));
   assert.deepEqual(kaupi.hours.map(g => hoursFor(kaupi,g,"2027-01-06","fi")[0].end),[1275,1230]);
   assert.deepEqual(kaupi.hours.map(g => hoursFor(kaupi,g,"2027-01-12","fi")),[[],[]]);
   const kat = get("katismaan-saaren-sauna-sakyla");

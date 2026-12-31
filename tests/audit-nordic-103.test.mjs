@@ -289,6 +289,28 @@ for (const catalogue of [denmark, norway, iceland]) {
         const entry = { facility: owner, section: original };
         publicDaySpaAccess(section);
         section.website = id === "is-skeidalaug" ? original.website : rule.website ?? rule.url;
+        // These two multi-document inventories are live-only; the exact
+        // original geometry and child-source temperatures are separately
+        // validated, never assigned by an unverified static seed pass.
+        if(rule.compositeFrederiksberg){
+          section.pools=structuredClone(rule.priorGeometry);
+          section.sources.poolMeasurements=structuredClone(rule.priorSource);
+          const source={url:rule.url,checkedAt:after};
+          const old=structuredClone(section);
+          assert.equal(recordNordicPoolReview(section,rule,source),false);
+          assert.deepEqual(section,old);
+          assert.equal(recordNordicPoolReview(section,rule,source,true),true);
+          for(const p of rule.pools){
+            const observed=section.pools.find(x=>x.name===p.name);
+            assert.deepEqual(observed.depth,p.depth);
+            if(p.temperature!==undefined||p.temperatureApproximate!==undefined)
+              assert.equal(observed.temperatureSource.url,rule.details[p.detail][0]);
+          }
+          const published=structuredClone(section);
+          assert.equal(recordNordicPoolReview(section,rule,source,true),true);
+          assert.deepEqual(section,published);
+          continue;
+        }
         section.pools = (rule.inventory ?? []).map(name => ({ name }));
         const existing = rule.pools.filter(p => !p.add);
         for (const observation of existing) {

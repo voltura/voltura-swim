@@ -40,7 +40,16 @@ test("Finnish table checks use exact offers, venue and municipality, with two ch
       assert.ok(item.evidence.length && item.evidence.every(v => v.trim()), section.id);
       assert.match(item.digest, /^[0-9a-f]{64}$/u);
     }
-    assert.ok(item.offers.length && (item.updated ?? item.offers).every(x => x.prices.length));
+    assert.ok(item.offers.length);
+    if (item.section === "fi-lenkkisauna-asikkala") {
+      // This precise municipal source establishes that the former free-price
+      // inference applied to courts, not the sauna. Withdraw it; never
+      // substitute a numeric price or count the unresolved fee as confirmed.
+      assert.equal(item.updated.length, 1);
+      assert.deepEqual(item.updated[0].prices, []);
+      assert.equal(item.updated[0].title, "Lenkkisaunan hinta ei ole vahvistettu");
+      assert.ok(item.updated[0].terms.some(text => text.includes("tenniskenttiä ja padelkenttää")));
+    } else assert.ok((item.updated ?? item.offers).every(x => x.prices.length));
     assert.equal(planned(facility, when), true, section.id);
     assert.equal(planned({ ...facility, operator: "Other owner" }, when), false);
     assert.equal(planned({ ...facility, municipalityCode: "changed" }, when), false);

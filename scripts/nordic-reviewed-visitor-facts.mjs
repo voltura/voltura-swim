@@ -83,11 +83,10 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
     section.visit.notes = [...notes, supplemental.note];
     changed = true;
   }
-  // Correct only Njarðvíkur's exact contradictory legacy note. The
-  // note describes municipal terminology, not independently verified
-  // dry-sauna availability, and does not retime unrelated visit guidance.
+  // Correct only the explicitly reviewed conflicting legacy notes. Keep
+  // independent access and amenity proof and do not retime other guidance.
   const replace = review.replaceVisit;
-  if (section.id === "is-sundlaug-njardvikur" && replace?.note && replace.proof &&
+  if (["is-sundlaug-njardvikur","is-reykjabod"].includes(section.id) && replace?.note && replace.proof &&
       source.url === review.url && isDeepStrictEqual(replace.prior, visit) &&
       notes.includes(replace.old) && !notes.includes(replace.note)) {
     section.visit.notes = notes.map(note => note === replace.old ? replace.note : note);

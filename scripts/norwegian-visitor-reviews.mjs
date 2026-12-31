@@ -1,5 +1,35 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  // NLS Vestfold currently lists individual future courses in public named tabs.
+  // Revetal's course provider uses the adjacent school address. Municipality
+  // describes the same Revetalhallen pool beside that school; the public
+  // swimming entrance retains its separately verified Kåpeveien 24 address.
+  {
+    sectionId:"no-revetal-svommehall",
+    website:"https://www.tonsberg.kommune.no/tjenester/kultur-idrett-og-fritid/svommehall/revetal-svommehall/",
+    destination:["Revetal svømmehall","Tønsberg kommune","3905","Revetal svømmehall","Kåpeveien 24, 3174 Revetal","indoor",false],
+    url:"https://www.svommeopplaering.no/svommeopplaering-kurs/svommeopplaering-kurs-fra-6-aar/",
+    checkedAt:"2026-12-31T13:45:40.136Z",digest:"89a2615b46473c96dd84a8933f1f5b695adbaec01d9aba0913a682a4847171c0",
+    amenities:{classes:"Revetal Re svømmehall Skoleveien 3, 3174 Revetal Kursdag: Onsdag Oppstart nye grupper: 6. JANUAR – 2. JUNI 2027"},
+    visitLinkTitle:"Svømmeopplæring på Revetal – NLS Vestfold",
+    visitProof:"Oppstart nye grupper: 6. JANUAR – 2. JUNI 2027 NB! Deltagerne født før og i 2020" },
+  {
+    sectionId:"no-revetal-svommehall",
+    website:"https://www.tonsberg.kommune.no/tjenester/kultur-idrett-og-fritid/svommehall/revetal-svommehall/",
+    destination:["Revetal svømmehall","Tønsberg kommune","3905","Revetal svømmehall","Kåpeveien 24, 3174 Revetal","indoor",false],
+    url:"https://www.svommeopplaering.no/babysvomming/babysvom-8-uker-3-ar/",
+    checkedAt:"2026-12-31T13:45:40.287Z",digest:"3e53fa8f686047f4513e31d929b1b1d9f1d12d9e21e443dc4f18ffdaa864674b",
+    amenities:{babysim:"Nybegynnere alder fra 8 uker til +-6 mnd"},
+    visitLinkTitle:"Babysvømming på Revetal – NLS Vestfold",visitProof:"NY KURS FRA 4. Januar – 15. Mars 2027" },
+  {
+    sectionId:"no-brunla-svommehall",
+    website:"https://www.larvik.kommune.no/kultur-idrett-og-frivillighet/idrettsanlegg-og-svoemmehaller/gratis-svoemmetilbud-paa-brunla-og-hedrum/",
+    destination:["Brunla svømmehall","Larvik kommune","3909","Brunla svømmehall","Vardeveien 34, 3292 Stavern","indoor",false],
+    url:"https://www.svommeopplaering.no/svommeopplaering-kurs/svommeopplaering-kurs-fra-6-aar/",
+    checkedAt:"2026-12-31T13:45:40.136Z",digest:"89a2615b46473c96dd84a8933f1f5b695adbaec01d9aba0913a682a4847171c0",
+    amenities:{classes:"OPPSTART NYE GRUPPE, NYE/LITT ØVET FRA 7. Januar 2027"},
+    visitLinkTitle:"Svømmeopplæring på Brunla – NLS Vestfold",
+    visitProof:"Svømmeopplæring med foreldrene i vannet 5 – åringer" },
   { sectionId:"no-valle-kultursenter-symjehall",
     destination:["Valle kultursenter symjehall","Valle kommune","4221","Valle kultursenter symjehall","Harstadvegen 67, 4747 Valle","indoor",false],
     url:"https://www.valle.kommune.no/tenester/kultur-og-fritid/fritidsbading-og-badstova/",checkedAt:"2026-12-31T13:31:20.595Z",

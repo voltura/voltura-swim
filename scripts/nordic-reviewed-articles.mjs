@@ -1,3 +1,4 @@
+import {readFrederiksbergLayout} from "./danish-frederiksberg-layout.mjs";
 import {vejleTariffUrl,readVejleTariffDocument} from "./danish-vejle-tariff-source.mjs";
 import {sauna85TariffUrl,readSauna85Tariff} from "./danish-spa-ticket-source.mjs";
 import { herningPricePosters, readHerningTariffPoster } from "./danish-herning-ishoej-tariff-source.mjs";
@@ -28,6 +29,7 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
       bySection.get(id).push(page);
     }
     const page = pages.get(token);
+    if(rule.compositeFrederiksberg)page.readDocument=readFrederiksbergLayout;
     if(rule.url===sauna85TariffUrl&&rule.cssTariff===true)page.readDocument=readSauna85Tariff;
     if(rule.url===hobroPricePoster&&rule.imagePoster===true)page.readDocument=readHobroTariffPoster;
     if(rule.imagePoster===true&&herningPricePosters.includes(rule.url))page.readDocument=readHerningTariffPoster;
@@ -48,7 +50,7 @@ for (const market of ["ax", "dk", "no", "is"]) {
 
 function articleKeys(rule) {
   const keys = [...Object.keys(rule.amenities ?? {}), ...Object.keys(rule.withdraw ?? {})];
-  if (rule.note || rule.visitLinkTitle || rule.supplementalVisit || rule.replaceVisit) keys.push("visitor");
+  if (rule.note || rule.visitLinkTitle || rule.supplementalVisit || rule.replaceVisit || rule.compositeFrederiksberg) keys.push("visitor");
   if (rule.offer) keys.push("admission");
   if (rule.pools?.some(pool => pool.measuredLength || pool.width || pool.depth || pool.depthMaximum || pool.depthApproximate || pool.lanes)) keys.push("dimensions");
   if (rule.pools?.some(pool => pool.temperature || pool.temperatureRangeApproximate || pool.temperatureMinimum != null ||

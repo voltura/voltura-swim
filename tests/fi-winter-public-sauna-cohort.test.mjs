@@ -36,6 +36,8 @@ test("Lauteet booking-only migration only accepts the reviewed old programme, no
   assert.equal(r.matches({...f,sections:[changed]},changed),false);
   const result=read(r);
   assert.deepEqual(result.hours[0].week[0],[{start:870,end:1320,restricted:true,note:"Varaus vaaditaan",publicBookable:true}]);
+  assert.equal(result.hours[0].facilityOnly,undefined);
+  assert.ok(result.hours[1].week.every(day=>day===null));
   assert.ok(result.exceptions.find(e=>e.from==="2027-01-01").unconfirmed);
   assert.equal(r.ownsPrevious(old,result,now),true);
   Object.assign(old,{hours:result.hours,exceptions:result.exceptions,sources:{hours:result.hours[0].source,hoursSupplement:result.hoursSupplement}});

@@ -10,6 +10,7 @@ import { collectMonaCourseAdmission } from "./mona-course-admission.mjs";
 import { collectTrampoolinCourseAdmission } from "./trampoolin-course-admission.mjs";
 import { collectAquaBarnCourseAdmission } from "./aquabarn-course-admission.mjs";
 import { collectMedleyCourseAdmission } from "./medley-course-admission.mjs";
+import { collectAndrumRetreatAdmission } from "./andrum-retreat-admission.mjs";
 
 const headings = "h1,h2,h3,h4,h5,h6";
 const defaultRows = "tr,p,li";
@@ -310,6 +311,8 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
   } else if (active && rule.format === "hogbyDaySpa") {
     const { from } = hogbyDaySpaService(await fetchOfficial(rule.url), "badpaket");
     values = { prices: ["Från " + from + " kr"], terms: [] };
+  } else if (active && rule.format === "andrumRetreat") {
+    values = await collectAndrumRetreatAdmission(rule, fetchOfficial, today);
   } else if (active && rule.format === "medleyCourse") {
     values = await collectMedleyCourseAdmission(rule, fetchOfficial, stamp, today);
   } else if (active && rule.format === "aquaBarnCourse") {

@@ -339,6 +339,58 @@
       "title": "Priser och bokning för dagspa",
       "prices": false,
       "advertisedAt": "https://akersberg.se/andrum/"
+    },
+    {
+      "title": "Dagretreat Yoga & spa 2027",
+      "url": "https://akersberg.se/dagretreat-yoga-spa-21-mars/",
+      "format": "andrumRetreat",
+      "andrumRetreat": {
+        "kind": "Yoga",
+        "programmeHeading": "Dagretreat: Yoga & spa - En dag för dig",
+        "programmeDateLine": "24 januari, 21 februari, 21 mars, 18 april, 23 maj 2027",
+        "detailHeading": "Dagretreat: Yoga & spa",
+        "detailDateLine": "Vårens datum: 24 januari, 21 februari, 21 mars, 18 april, 23 maj.",
+        "waterLine": "09:30 Lättare frukost10:00 Yoga12:00 Lunch med gårdens sallad13:00 Tre timmar spa",
+        "bookingText": "Boka dagretreat",
+        "pricePattern": "^En dagsretreat med yoga och spa innebär en söndag när du unnar dig att hitta stillhet och balans i ditt liv\\. Endast (\\d+)kr$",
+        "terms": "Frukost, yoga, lunch och tre timmars spa från kl. 13.00.",
+        "dates": [
+          "2027-01-24",
+          "2027-02-21",
+          "2027-03-21",
+          "2027-04-18",
+          "2027-05-23"
+        ]
+      },
+      "validTo": "2027-05-23"
+    },
+    {
+      "title": "Dagretreat Skogsvila & spa 2027",
+      "url": "https://akersberg.se/dagsretreat-skogsvila-spa-20-juni/",
+      "format": "andrumRetreat",
+      "andrumRetreat": {
+        "kind": "Skogsvila",
+        "programmeHeading": "Dagretreat: Skogsvila & spa",
+        "programmeDateLine": "9 maj, 20 juni, 19 september 2027",
+        "detailHeading": "Dagretreat - Skogsvila & Spa",
+        "detailDateLine": "Datum 2027: 9 maj, 20 juni, 19 september.",
+        "waterLine": "13-16. Spavistelse",
+        "requiredLines": [
+          "9.30 Incheckning & lättare frukost på Andrum Spa",
+          "10.00 Skogsvila – meditativ vistelse i naturen",
+          "12.00 Soppa vid elden",
+          "Vi rör oss i kuperad terräng och på skogsstigar, ej tillgänglighetsanpassat"
+        ],
+        "bookingText": "Boka Skogsvila & Spa",
+        "pricePattern": "^Pris: (\\d+) kr\\.$",
+        "terms": "Frukost, skogsvila, soppa och spa kl. 13.00–16.00. Skogsvilan sker på kuperade, ej tillgänglighetsanpassade stigar.",
+        "dates": [
+          "2027-05-09",
+          "2027-06-20",
+          "2027-09-19"
+        ]
+      },
+      "validTo": "2027-09-19"
     }
   ],
   "akeshovs-simhall": [
@@ -3705,7 +3757,20 @@
     {
       "url": "https://hindasgarden.se/wp-content/uploads/2026/04/nya-2026spa-meny.pdf#page=2",
       "title": "Aktuell prislista för gym och bad",
-      "format": "pdf"
+      "format": "pdf",
+      "advertisedAt": "https://hindasgarden.se/spa/spameny/",
+      "pdfTable": {
+        "page": 2,
+        "start": "Välkommen på gym och bad:",
+        "end": "Kom i god tid före behandlingen. Meddela vid",
+        "labelX": [28, 31],
+        "labels": "^Pris$",
+        "inlineAmount": true,
+        "inlineAmountSuffix": " för 3 timmar",
+        "labelSuffixes": {"Pris": " (gym och bad, 3 timmar)"},
+        "count": 1
+      },
+      "requiredPriceRows": 1
     }
   ],
   "hjortviken-pool-club": [
