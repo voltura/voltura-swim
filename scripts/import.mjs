@@ -12,7 +12,7 @@ import { city, indoorDirectory, outdoorDirectory, indoorStatus, outdoorStatus, o
   refreshStockholmRenovation, refreshStockholmSupportAdmission } from "./stockholm.mjs";
 import { refreshHogdalenDiving } from "./stockholm-hogdalen-diving.mjs";
 import { parseDivingPdf, parseLanePdf } from "./lanes.mjs";
-import { assertOpeningHoursCoverage, invalidCatalogueFacilities, isCatalogSnapshot, openingHoursChecked } from "./catalog-snapshot.mjs";
+import { assertOpeningHoursCoverage, isCatalogSnapshot, openingHoursChecked } from "./catalog-snapshot.mjs";
 import { bookVisitHost, bookVisitPacing, fetchSourceResponse, readSourceResponse, retryAfterMilliseconds,
   sourceDiagnostic, sourceDownloadGroup, SourceWriteRedirect } from "./source-response.mjs";
 import { sollefteaBrowserSource } from "./solleftea-browser-source.mjs";
@@ -392,12 +392,7 @@ assertOpeningHoursCoverage(freshHours, sourceFailures.size, baseline, local, pre
 await mkdir(new URL(".", target), { recursive: true });
 const temp = new URL("catalog.v1.tmp", target);
 const catalogue = { version: 1, generatedAt: stamp, directories, facilities, coverage };
-if (!isCatalogSnapshot(catalogue)) {
-  const invalid = invalidCatalogueFacilities(catalogue);
-  throw new Error("The refreshed catalogue is invalid." + (invalid.length
-    ? " Invalid or duplicate facility IDs: " + invalid.slice(0, 30).join(", ") + (invalid.length > 30 ? " … (" + invalid.length + " total)" : "")
-    : " Check catalogue metadata or minimum coverage."));
-}
+if (!isCatalogSnapshot(catalogue)) throw new Error("The refreshed catalogue is invalid.");
 await writeFile(temp, JSON.stringify(catalogue));
 await rename(temp, target);
 await monitorCandidate(catalogue, previous, new Date(stamp),

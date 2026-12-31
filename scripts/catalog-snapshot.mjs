@@ -8,29 +8,6 @@ export function isCatalogSnapshot(data) {
   return isCatalogue(data, 19);
 }
 
-// Only called after a candidate fails validation. Report affected public
-// venue IDs without dumping records or weakening the publication guard.
-export function invalidCatalogueFacilities(data) {
-  if (!Array.isArray(data?.facilities)) return [];
-  const invalid = new Set(), facilities = new Map(), sections = new Map();
-  const id = (value, fallback) => typeof value === "string" && /^[a-z0-9][a-z0-9-]{0,99}$/u.test(value) ? value : fallback;
-  for (const [index, facility] of data.facilities.entries()) {
-    const name = id(facility?.id, "facility-index-" + index);
-    if (!isCatalogue({version: 1, generatedAt: data.generatedAt, directories: [], facilities: [facility]})) invalid.add(name);
-    if (facilities.has(name)) invalid.add(name);
-    facilities.set(name, index);
-    for (const section of Array.isArray(facility?.sections) ? facility.sections : []) {
-      if (typeof section?.id !== "string") continue;
-      if (sections.has(section.id)) {
-        invalid.add(name);
-        invalid.add(sections.get(section.id));
-      }
-      sections.set(section.id, name);
-    }
-  }
-  return [...invalid];
-}
-
 export function openingHoursChecked(facilities, stamp) {
   return facilities.filter(facility => facility.sections.some(section => section.sources.hours.checkedAt === stamp)).length;
 }

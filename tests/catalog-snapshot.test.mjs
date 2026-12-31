@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { assertOpeningHoursCoverage, invalidCatalogueFacilities, isCatalogSnapshot, newerCompatibleSnapshot, openingHoursChecked } from "../scripts/catalog-snapshot.mjs";
+import { assertOpeningHoursCoverage, isCatalogSnapshot, newerCompatibleSnapshot, openingHoursChecked } from "../scripts/catalog-snapshot.mjs";
 import { applyReviewedAbsences, applyReviewedSpas, facilityAmenity } from "../src/model.ts";
 import reviewedSpas from "../data/reviewed-spas.json" with { type: "json" };
 
@@ -150,14 +150,4 @@ test("visitor guidance can explain a confirmed restriction but cannot qualify an
     section.amenities.babysim = { ...entry, ...change };
     assert.equal(isCatalogSnapshot(catalogue), false);
   }
-});
-
-test("failed catalogue validation reports exact bad venue and cross-venue duplicates",()=>{
-  const candidate=structuredClone(checkedIn);
-  assert.deepEqual(invalidCatalogueFacilities(candidate),[]);
-  const a=candidate.facilities[0],b=candidate.facilities[1];
-  a.sections[0].exceptions=[{from:"2026-12-31",to:"2026-12-31",kind:"swim",intervals:[{start:600,end:1140,restricted:true,ticketSalesClosed:true}]}];
-  assert.deepEqual(invalidCatalogueFacilities(candidate),[a.id]);
-  b.sections[0].id=a.sections[0].id;
-  assert.deepEqual(new Set(invalidCatalogueFacilities(candidate)),new Set([a.id,b.id]));
 });
