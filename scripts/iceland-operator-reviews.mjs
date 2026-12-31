@@ -2,6 +2,33 @@
 // operator, venue and complete visible article before updating its date.
 export const icelandOperatorAmenities = [
   {
+    sectionId: "is-laugar-spa",
+    destination: ["Laugar Spa","Laugar Spa","0000","Laugar Spa","Sundlaugavegur 30a, 105 Reykjavík","indoor",true],
+    url: "https://laugarspa.is/en/badstofa",
+    checkedAt: "2026-12-31T06:00:11.320Z",
+    digest: "80ed403d0b6d15d5b2517b256b35a74360741f09e285352e6f1c7dc4d3bd19fb",
+    amenities: { babysim: "The spa is for guests 18 and over." },
+    absent: ["babysim"],
+  },
+  {
+    sectionId: "is-kef-spa",
+    destination: ["KEF SPA & Fitness","Hotel Keflavík","2000","KEF SPA & Fitness","Vatnsnesvegur 12–14, 230 Keflavík","indoor",false],
+    website: "https://en.kef.is/kefspa",
+    url: "https://www.kef.is/oryggis-og-umgengisreglur",
+    checkedAt: "2026-12-31T06:00:11.360Z",
+    digest: "f3d6b7cb8e49114b05d23867e0a6b9085231d1c66f790fd7f1a1ba4240d636d8",
+    amenities: { babysim: "Lágmarksaldur er 20 ár." },
+    absent: ["babysim"],
+  },
+  {
+    sectionId: "is-stefanslaug",
+    destination: ["Stefánslaug Norfirði","","7300","Stefánslaug Norfirði","Miðstræti 15, 740 Neskaupstaður","outdoor",false],
+    url: "https://www.fjardabyggd.is/ibuar/ithrottir-og-tomstundir/sundlaugar",
+    checkedAt: "2026-12-31T06:00:11.268Z",
+    digest: "c90b6ff7e9c2840b6798c5232ce4dc59ba43242dc7da2993892f80855b02293a",
+    amenities: { relaxArea: "Stefánslaug Neskaupstað á Norðfirði Útilaug, pottar, gufubað og frábær sólbaðsaðstaða" },
+  },
+  {
     sectionId: "is-blue-lagoon",
     destination: ["Bláa Lónið","","2300","Bláa Lónið","Norðurljósavegur 9, 240 Grindavík","outdoor",true],
     website: "https://www.bluelagoon.com/day-visit/the-blue-lagoon",

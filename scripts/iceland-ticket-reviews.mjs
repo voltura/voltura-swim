@@ -3,6 +3,21 @@ import { icelandRenewableTickets } from "./iceland-renewable-tickets.mjs";
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const icelandTicketReviews = [
   {
+    sectionId: "is-myvatn-nature-baths",
+    destination: ["Earth Lagoon Mývatn","","6613","Earth Lagoon Mývatn","Jarðbaðshólum, 660 Mývatni","mixed",false],
+    website: "https://www.earthlagoon.is/is",
+    url: "https://www.earthlagoon.is/",
+    checkedAt: "2026-12-31T06:00:11.789Z",
+    digest: "1de727f69831c28f875a7dc77fb64c73b9f4414540819af4c7f07a666af4195a",
+    proofs: ["Prices may vary depending on the time of day & attendance.","Earth essential From 7.900 ISK Access to the lagoon, hot tub and steam bath","EARTH SIGNATURE From 9.900 ISK Access to the lagoon, hot tub and steam bath","Free entrance for children 5 years and younger accompanied by an adult","Pricing From 7.400 ISK for adults"],
+    offer: {
+      title: "Birt frá-verð hjá Earth Lagoon Mývatn",
+      scope: "Kjarni (Earth Essential) og Kvika (Earth Signature)",
+      prices: ["Kjarni frá 7.900 ISK","Kvika frá 9.900 ISK","Börn 5 ára og yngri frítt í fylgd fullorðins samkvæmt almennu verðskránni"],
+      terms: ["Verð breytist eftir tíma dags og aðsókn. Á forsíðunni er einnig auglýst almennt frá-verð 7.400 ISK án þess að tilgreina pakka; pakka-verðin hér að ofan eru birt sérstaklega. Athugið verð við bókun.", "Kyrrð (Earth Exclusive) er sérstakur pakki."],
+    },
+  },
+  {
     sectionId: "is-bylta",
     website: "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/bylta/",
     url: "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/bylta/verdskra/",

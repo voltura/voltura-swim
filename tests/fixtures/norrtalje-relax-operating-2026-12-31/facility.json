@@ -1,0 +1,577 @@
+{
+  "id": "norrtalje-badhus",
+  "name": "Norrtälje badhus",
+  "operator": "Norrtälje kommun",
+  "municipality": "Norrtälje",
+  "municipalityCode": "0188",
+  "sections": [
+    {
+      "id": "norrtalje-badhus",
+      "name": "Norrtälje badhus",
+      "environment": "indoor",
+      "website": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/",
+      "address": "Idrottsbacken 11",
+      "location": [
+        59.7548858,
+        18.7009316
+      ],
+      "contact": {
+        "phone": "0176-746 35",
+        "email": "norrtalje.badhus@norrtalje.se",
+        "facebook": "https://www.facebook.com/norrtaljebadhus/",
+        "source": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/",
+        "phoneSource": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/"
+      },
+      "photos": [
+        {
+          "url": "https://www.norrtalje.se/contentassets/807267b037514977afa8dc9f01cf338a/221116norrtaljebadhus3.jpg",
+          "source": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/fakta-norrtalje-badhus/",
+          "publisher": "Norrtälje kommun",
+          "caption": "Norrtälje badhusFoto: Per Groth",
+          "cover": true
+        },
+        {
+          "url": "https://www.norrtalje.se/contentassets/807267b037514977afa8dc9f01cf338a/221017norrtalje15.jpg",
+          "source": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/fakta-norrtalje-badhus/",
+          "publisher": "Norrtälje kommun",
+          "caption": "Norrtälje BadhusFoto: Per Groth"
+        },
+        {
+          "url": "https://www.norrtalje.se/contentassets/807267b037514977afa8dc9f01cf338a/221017norrtalje4.jpg",
+          "source": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/fakta-norrtalje-badhus/",
+          "publisher": "Norrtälje kommun",
+          "caption": "Norrtälje BadhusFoto: Per Groth"
+        },
+        {
+          "url": "https://www.norrtalje.se/contentassets/807267b037514977afa8dc9f01cf338a/221017norrtalje2.jpg",
+          "source": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/fakta-norrtalje-badhus/",
+          "publisher": "Norrtälje kommun",
+          "caption": "Norrtälje BadhusFoto: Per Groth"
+        },
+        {
+          "url": "https://www.norrtalje.se/contentassets/807267b037514977afa8dc9f01cf338a/221017norrtalje3.jpg",
+          "source": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/fakta-norrtalje-badhus/",
+          "publisher": "Norrtälje kommun",
+          "caption": "Norrtälje BadhusFoto: Per Groth"
+        }
+      ],
+      "hours": [
+        {
+          "label": "Stora bassängen",
+          "kind": "swim",
+          "poolKind": "lap",
+          "week": [
+            [
+              {
+                "start": 390,
+                "end": 600
+              },
+              {
+                "start": 600,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 390,
+                "end": 600
+              },
+              {
+                "start": 600,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 390,
+                "end": 600
+              },
+              {
+                "start": 600,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 1020
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 1020
+              }
+            ]
+          ],
+          "source": {
+            "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/oppettider-norrtalje-badhus/",
+            "checkedAt": "2026-12-31T05:38:00.773Z"
+          },
+          "notes": []
+        },
+        {
+          "label": "Familjedelen",
+          "kind": "swim",
+          "poolKind": "leisure",
+          "week": [
+            [
+              {
+                "start": 600,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 1200
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 1020
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 1020
+              }
+            ]
+          ],
+          "source": {
+            "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/oppettider-norrtalje-badhus/",
+            "checkedAt": "2026-12-31T05:38:00.773Z"
+          },
+          "notes": []
+        },
+        {
+          "label": "Insläpp",
+          "kind": "entry",
+          "week": [
+            [
+              {
+                "start": 390,
+                "end": 1170
+              }
+            ],
+            [
+              {
+                "start": 390,
+                "end": 1170
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 1170
+              }
+            ],
+            [
+              {
+                "start": 390,
+                "end": 1170
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 1170
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 990
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 990
+              }
+            ]
+          ],
+          "source": {
+            "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/oppettider-norrtalje-badhus/",
+            "checkedAt": "2026-12-31T05:38:00.773Z"
+          },
+          "notes": []
+        }
+      ],
+      "exceptions": [
+        {
+          "from": "2026-12-31",
+          "to": "2026-12-31",
+          "label": "Stora bassängen",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 600,
+              "end": 1020
+            }
+          ]
+        },
+        {
+          "from": "2026-12-31",
+          "to": "2026-12-31",
+          "label": "Insläpp",
+          "kind": "entry",
+          "intervals": [
+            {
+              "start": 600,
+              "end": 990
+            }
+          ]
+        },
+        {
+          "from": "2026-12-31",
+          "to": "2026-12-31",
+          "label": "Familjedelen",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 600,
+              "end": 1020
+            }
+          ]
+        },
+        {
+          "from": "2027-01-01",
+          "to": "2027-01-01",
+          "label": "Stora bassängen",
+          "kind": "swim",
+          "intervals": []
+        },
+        {
+          "from": "2027-01-01",
+          "to": "2027-01-01",
+          "label": "Insläpp",
+          "kind": "entry",
+          "intervals": []
+        },
+        {
+          "from": "2027-01-01",
+          "to": "2027-01-01",
+          "label": "Familjedelen",
+          "kind": "swim",
+          "intervals": []
+        },
+        {
+          "from": "2027-01-05",
+          "to": "2027-01-05",
+          "label": "Stora bassängen",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 390,
+              "end": 1080
+            }
+          ]
+        },
+        {
+          "from": "2027-01-05",
+          "to": "2027-01-05",
+          "label": "Insläpp",
+          "kind": "entry",
+          "intervals": [
+            {
+              "start": 390,
+              "end": 1050
+            }
+          ]
+        },
+        {
+          "from": "2027-01-05",
+          "to": "2027-01-05",
+          "label": "Familjedelen",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 600,
+              "end": 1080
+            }
+          ]
+        },
+        {
+          "from": "2027-01-06",
+          "to": "2027-01-06",
+          "label": "Stora bassängen",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 600,
+              "end": 1020
+            }
+          ]
+        },
+        {
+          "from": "2027-01-06",
+          "to": "2027-01-06",
+          "label": "Insläpp",
+          "kind": "entry",
+          "intervals": [
+            {
+              "start": 600,
+              "end": 990
+            }
+          ]
+        },
+        {
+          "from": "2027-01-06",
+          "to": "2027-01-06",
+          "label": "Familjedelen",
+          "kind": "swim",
+          "intervals": [
+            {
+              "start": 600,
+              "end": 1020
+            }
+          ]
+        },
+        {
+          "from": "2027-01-11",
+          "to": "2027-01-11",
+          "label": "Familjedelen",
+          "kind": "swim",
+          "intervals": []
+        },
+        {
+          "from": "2027-01-12",
+          "to": "2027-01-12",
+          "label": "Familjedelen",
+          "kind": "swim",
+          "intervals": []
+        }
+      ],
+      "holidays": [],
+      "notices": [
+        {
+          "text": "Måndag 11 januari, familjedel, hopplagun, vattenrutschbana och varmpool i relaxavdelning stängda för tekniskt underhåll",
+          "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/oppettider-norrtalje-badhus/alla-planerade-avvikande-oppettider-pa-norrtalje-badhus/",
+          "from": "2027-01-11",
+          "to": "2027-01-11"
+        },
+        {
+          "text": "Tisdag 12 januari, familjedel, hopplagun, vattenrutschbana och varmpool i relaxavdelning stängda för tekniskt underhåll",
+          "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/oppettider-norrtalje-badhus/alla-planerade-avvikande-oppettider-pa-norrtalje-badhus/",
+          "from": "2027-01-12",
+          "to": "2027-01-12"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Stora bassängen",
+          "kind": "lap",
+          "length": 25,
+          "lanes": 8,
+          "width": 20.5,
+          "temperature": [
+            27,
+            28
+          ],
+          "temperatureSource": {
+            "url": "https://www.norrtalje.se/globalassets/dokument/dokument-kultur--fritid/badhus_broschyr_241011.pdf#page=6",
+            "checkedAt": "2026-12-03T20:25:12Z"
+          }
+        },
+        {
+          "name": "Hopplagunen",
+          "kind": "diving"
+        },
+        {
+          "name": "Rekreationsbassäng",
+          "kind": "leisure"
+        },
+        {
+          "name": "Lillpoolen",
+          "kind": "leisure"
+        },
+        {
+          "name": "Bubbelpool",
+          "kind": "leisure"
+        },
+        {
+          "name": "Varmpool",
+          "kind": "leisure"
+        },
+        {
+          "name": "Undervisningsbassäng",
+          "kind": "teaching",
+          "length": 10,
+          "width": 6,
+          "temperature": [
+            32,
+            33
+          ],
+          "temperatureSource": {
+            "url": "https://www.norrtalje.se/globalassets/dokument/dokument-kultur--fritid/badhus_broschyr_241011.pdf#page=6",
+            "checkedAt": "2026-12-03T20:25:12Z"
+          }
+        }
+      ],
+      "amenities": {
+        "relaxArea": {
+          "available": true,
+          "source": {
+            "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/fakta-norrtalje-badhus/",
+            "checkedAt": "2026-12-31T05:38:00.773Z"
+          }
+        },
+        "sauna": {
+          "available": true
+        },
+        "hotTub": {
+          "available": true
+        },
+        "gym": {
+          "available": null
+        },
+        "classes": {
+          "available": true,
+          "source": {
+            "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/vattenfys/",
+            "checkedAt": "2026-12-31T05:38:00.773Z"
+          }
+        },
+        "accessible": {
+          "available": true,
+          "source": {
+            "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/fakta-norrtalje-badhus/",
+            "checkedAt": "2026-12-31T05:38:00.773Z"
+          }
+        },
+        "babysim": {
+          "available": true,
+          "source": {
+            "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/babysim-pa-norrtalje-badhus/",
+            "checkedAt": "2026-12-31T05:38:00.773Z"
+          }
+        },
+        "divingTower": {
+          "available": true,
+          "source": {
+            "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/oppettider-norrtalje-badhus/",
+            "checkedAt": "2026-12-31T05:38:00.773Z"
+          }
+        },
+        "cafe": {
+          "available": true
+        }
+      },
+      "statusRequired": true,
+      "schedules": [],
+      "booking": [],
+      "sources": {
+        "hours": {
+          "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/oppettider-norrtalje-badhus/",
+          "checkedAt": "2026-12-31T05:38:00.773Z"
+        },
+        "facts": {
+          "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/",
+          "checkedAt": "2026-12-31T05:38:00.773Z"
+        },
+        "status": {
+          "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/oppettider-norrtalje-badhus/alla-planerade-avvikande-oppettider-pa-norrtalje-badhus/",
+          "checkedAt": "2026-12-31T05:38:00.773Z"
+        },
+        "amenities": {
+          "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/fakta-norrtalje-badhus/",
+          "checkedAt": "2026-12-31T05:38:00.773Z"
+        },
+        "details": {
+          "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/fakta-norrtalje-badhus/",
+          "checkedAt": "2026-12-31T05:38:00.773Z"
+        }
+      },
+      "visit": {
+        "notes": [
+          "Barnpoolen ingår i familjedelen. Följ familjedelens tider.",
+          "Bastu ingår i badentrén.",
+          "I relaxavdelningen finns varmpool med bubblor, ångbastu och torrbastu.",
+          "Relaxen har 19-årsgräns på vardagar, även under lov och röda dagar. På helger är alla åldrar välkomna och barn under 12 år behöver en vuxen.",
+          "Tillgänglighet – En mobil lift kan användas i motionsbassängen, rekreationsbassängen, bubbelpoolen och varmpoolen. Undervisningsbassängen har en egen lyftplattform. Kontakta badhuset för att få veta när undervisningsbassängen är ledig.",
+          "Ett enskilt omklädningsrum för cirka tre personer med egen dusch och toalett kan bokas hos badhuset.",
+          "Kontakta badhuset för besked om när undervisningsbassängen är ledig.",
+          "Undervisningsbassängen är 10 × 6 meter och har höj- och sänkbar botten.",
+          "Familjedelens rekreationsbassäng är 58 m² och 1,20 meter djup.",
+          "Bubbelpoolen i familjedelen har plats för cirka sex personer."
+        ],
+        "links": [
+          {
+            "title": "Bad- och bastuentré",
+            "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/priser-pa-norrtalje-badhus/"
+          },
+          {
+            "title": "Badhusbroschyr med vattentemperaturer",
+            "url": "https://www.norrtalje.se/globalassets/dokument/dokument-kultur--fritid/badhus_broschyr_241011.pdf#page=6"
+          },
+          {
+            "title": "Varmpool och bastur i relaxen",
+            "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/fakta-norrtalje-badhus/"
+          },
+          {
+            "title": "Tider för familjedel, hopptorn, vattenrutschbana och relax",
+            "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/oppettider-norrtalje-badhus/"
+          },
+          {
+            "title": "Vattenfys och bokning",
+            "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/vattenfys/"
+          }
+        ]
+      },
+      "admission": [
+        {
+          "title": "Priser och badentré",
+          "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/priser-pa-norrtalje-badhus/",
+          "checkedAt": "2026-12-31T05:38:00.773Z",
+          "scope": "Priser för enkelbad",
+          "prices": [
+            "Vuxen från 19 år – 125 kr (2027: 130 kr)",
+            "Pensionär–arbetslös–studerande – 85 kr (2027: 90 kr)",
+            "Barn 3–18 år – 50 kr",
+            "Familj en vuxen och två barn/ungdom under 19 år – 195 kr",
+            "Familj två vuxna och två barn/ungdom under 19 år – 290 kr"
+          ],
+          "terms": []
+        }
+      ]
+    }
+  ],
+  "directory": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/",
+  "babysim": {
+    "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/babysim-pa-norrtalje-badhus/",
+    "checkedAt": "2026-12-31T05:38:00.773Z"
+  }
+}
