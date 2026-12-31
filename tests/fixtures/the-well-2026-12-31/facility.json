@@ -1,0 +1,281 @@
+{
+  "id": "no-the-well",
+  "name": "The Well",
+  "municipality": "Nordre Follo",
+  "municipalityCode": "3207",
+  "operator": "The Well",
+  "directory": "https://thewell.no/en/spa/your-spa-visit/prices-and-opening-hours/",
+  "sections": [
+    {
+      "id": "no-the-well",
+      "name": "The Well",
+      "website": "https://thewell.no/en/spa/your-spa-visit/prices-and-opening-hours/",
+      "environment": "mixed",
+      "address": "Kongeveien 65, 1412 Sofiemyr",
+      "spaSource": "https://thewell.no/en/spa/your-spa-visit/prices-and-opening-hours/",
+      "spaName": "The Well",
+      "hours": [
+        {
+          "kind": "swim",
+          "label": "The Well",
+          "facilityOnly": true,
+          "week": [
+            [
+              {
+                "start": 600,
+                "end": 1320
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 1320
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 1320
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 1320
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 1320
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 1320
+              }
+            ],
+            [
+              {
+                "start": 600,
+                "end": 1320
+              }
+            ]
+          ],
+          "validFrom": "2026-12-12",
+          "validTo": "2027-01-31",
+          "notes": [
+            "Tidene gjelder dagspass til spaet. Andre pakker kan ha kortere adgang."
+          ],
+          "source": {
+            "url": "https://thewell.no/en/spa/your-spa-visit/prices-and-opening-hours/",
+            "checkedAt": "2026-12-30T23:45:44.171Z"
+          }
+        }
+      ],
+      "holidays": [],
+      "exceptions": [
+        {
+          "from": "2026-12-21",
+          "to": "2027-01-03",
+          "unconfirmed": true
+        }
+      ],
+      "notices": [],
+      "pools": [
+        {
+          "name": "Wellness Pool",
+          "kind": "leisure",
+          "length": 30,
+          "temperatureApproximate": 32,
+          "temperatureSource": {
+            "url": "https://thewell.no/en/spa/pools-showers/",
+            "checkedAt": "2026-12-12T12:03:49.646Z"
+          }
+        },
+        {
+          "name": "Jacuzzi",
+          "kind": "leisure",
+          "quantity": 4,
+          "temperatureApproximate": 36,
+          "temperatureSource": {
+            "url": "https://thewell.no/en/spa/pools-showers/",
+            "checkedAt": "2026-12-12T12:03:49.646Z"
+          }
+        },
+        {
+          "name": "Cold Plunge Pool",
+          "kind": "leisure",
+          "temperatureApproximate": 16,
+          "temperatureSource": {
+            "url": "https://thewell.no/en/spa/pools-showers/",
+            "checkedAt": "2026-12-12T12:03:49.646Z"
+          }
+        },
+        {
+          "name": "Hot Spring Bath",
+          "kind": "leisure",
+          "temperatureApproximate": 36,
+          "temperatureSource": {
+            "url": "https://thewell.no/en/spa/pools-showers/",
+            "checkedAt": "2026-12-12T12:03:49.646Z"
+          }
+        },
+        {
+          "name": "Onsen",
+          "kind": "leisure",
+          "temperatureApproximate": 36,
+          "temperatureSource": {
+            "url": "https://thewell.no/en/spa/pools-showers/",
+            "checkedAt": "2026-12-12T12:03:49.646Z"
+          }
+        },
+        {
+          "name": "Caldarium",
+          "kind": "leisure",
+          "temperatureApproximate": 36,
+          "temperatureSource": {
+            "url": "https://thewell.no/en/spa/pools-showers/",
+            "checkedAt": "2026-12-12T12:03:49.646Z"
+          }
+        },
+        {
+          "name": "Outdoor Warm Pool",
+          "kind": "leisure",
+          "temperatureApproximate": 36,
+          "temperatureSource": {
+            "url": "https://thewell.no/en/spa/pools-showers/",
+            "checkedAt": "2026-12-12T12:03:49.646Z"
+          }
+        },
+        {
+          "name": "Outdoor Pool",
+          "kind": "leisure"
+        }
+      ],
+      "amenities": {
+        "sauna": {
+          "available": true,
+          "source": {
+            "url": "https://thewell.no/en/about-the-well/faq/",
+            "checkedAt": "2026-12-12T13:41:24.069Z"
+          }
+        },
+        "hotTub": {
+          "available": true,
+          "source": {
+            "url": "https://thewell.no/en/about-the-well/faq/",
+            "checkedAt": "2026-12-12T13:41:24.069Z"
+          }
+        },
+        "gym": {
+          "available": null
+        },
+        "classes": {
+          "available": true,
+          "source": {
+            "url": "https://thewell.no/en/spa/your-spa-visit/weekly-sauna-program/",
+            "checkedAt": "2026-12-30T04:35:14.306Z"
+          }
+        },
+        "relaxArea": {
+          "available": true,
+          "source": {
+            "url": "https://thewell.no/en/about-the-well/faq/",
+            "checkedAt": "2026-12-12T13:41:24.069Z"
+          }
+        },
+        "accessible": {
+          "available": true,
+          "source": {
+            "url": "https://thewell.no/en/about-the-well/faq/",
+            "checkedAt": "2026-12-12T13:41:24.069Z"
+          }
+        },
+        "cafe": {
+          "available": true,
+          "source": {
+            "url": "https://thewell.no/en/food-beverage/",
+            "checkedAt": "2026-12-12T13:41:24.069Z"
+          }
+        },
+        "babysim": {
+          "available": false,
+          "source": {
+            "url": "https://thewell.no/en/about-the-well/faq/",
+            "checkedAt": "2026-12-30T04:23:12.360Z"
+          }
+        }
+      },
+      "schedules": [],
+      "booking": [
+        {
+          "title": "Bestill adgang",
+          "url": "https://checkout.thewell.no/spa"
+        }
+      ],
+      "sources": {
+        "hours": {
+          "url": "https://thewell.no/en/spa/your-spa-visit/prices-and-opening-hours/",
+          "checkedAt": "2026-12-30T23:45:44.171Z"
+        },
+        "facts": {
+          "url": "https://thewell.no/en/spa/your-spa-visit/prices-and-opening-hours/",
+          "checkedAt": "2026-12-07T16:28:21.617Z"
+        },
+        "poolMeasurements": {
+          "url": "https://thewell.no/en/spa/pools-showers/",
+          "checkedAt": "2026-12-12T12:03:49.646Z"
+        },
+        "visit": {
+          "url": "https://thewell.no/en/spa/pools-showers/",
+          "checkedAt": "2026-12-12T12:03:49.646Z"
+        }
+      },
+      "visit": {
+        "notes": [
+          "Outdoor Pool holder 10 °C om høsten og vinteren og 28 °C om sommeren. Outdoor Warm Pool er et annet basseng. To av boblebadene er inne i første etasje og to ute i tredje etasje."
+        ],
+        "links": [
+          {
+            "title": "Se åpningstider og adgang",
+            "url": "https://thewell.no/en/spa/your-spa-visit/prices-and-opening-hours/"
+          },
+          {
+            "title": "Praktisk informasjon",
+            "url": "https://thewell.no/en/spa/pools-showers/"
+          }
+        ]
+      },
+      "location": [
+        59.791640786919345,
+        10.820034533546908
+      ],
+      "photos": [
+        {
+          "url": "https://thewell.no/media/vngbdc5u/japansk-sauna-the-well.jpg",
+          "source": "https://thewell.no/en/spa/your-spa-visit/prices-and-opening-hours/",
+          "publisher": "The Well",
+          "caption": "Bastu",
+          "cover": true
+        }
+      ],
+      "admission": [
+        {
+          "url": "https://thewell.no/spa/ditt-spabesoek/priser-og-aapningstider/",
+          "checkedAt": "2026-12-30T23:45:44.171Z",
+          "title": "Priser og billetter",
+          "scope": "Spa · fra-priser",
+          "prices": [
+            "Dagspass kl. 10–22 fra 645 kr · kl. 11–15 eller kl. 17–22 fra 545 kr",
+            "Spa og frokost kl. 08–12 fra 595 kr"
+          ],
+          "terms": [
+            "Ved kjøp i resepsjonen ved ankomst tilkommer 100 kr. Leie av badekåpe, tøfler og håndklær er inkludert."
+          ]
+        }
+      ]
+    }
+  ]
+}

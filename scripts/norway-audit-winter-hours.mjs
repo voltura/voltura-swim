@@ -297,7 +297,7 @@ function edition(id, code, name, website, title, hash, through, schedule, page =
       const body = text($("main").length ? $("main") : $("body"));
       if (key !== id || source.url !== page || stamp < from || stamp > through || text($("title")) !== title ||
         $("meta[http-equiv=refresh i]").length || text($("[role=alert]")) ||
-        createHash("sha256").update(body).digest("hex") !== hash) {
+        !(Array.isArray(hash) ? hash : [hash]).includes(createHash("sha256").update(body).digest("hex"))) {
         throw Error(id + " winter timetable or identity needs review");
       }
       return norwayAuditProgramme(schedule(), source, name, from, through);
@@ -437,7 +437,7 @@ export const norwayAuditPools = [
   edition("no-the-well", "3207", "The Well",
     "https://thewell.no/en/spa/your-spa-visit/prices-and-opening-hours/",
     "Prices and Opening Hours | The Well – Scandinavia’s Largest Spa Near Oslo | The Well",
-    "a067dfd6173ce9574acb9aa4a9fe6826ef3eb26cba79fc74318e43619c408e18", "2027-01-31", theWell),
+    ["a067dfd6173ce9574acb9aa4a9fe6826ef3eb26cba79fc74318e43619c408e18","aa263df44308ef78e48e4b9c5a243424ce27ad404ef6509bf0a14e5b2074f714"], "2027-01-31", theWell),
   memberEdition("no-montebello-bad-og-trim", "0301", "Montebello bad og trim",
     "https://montebellobad.no/",
     "Åpningstider : Montebello Trimog Bad",
