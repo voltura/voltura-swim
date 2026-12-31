@@ -3450,10 +3450,10 @@
           "name": "Dalen svømmehall",
           "website": "https://www.fetsk.no/folkebad/",
           "environment": "indoor",
-          "address": "Kinnveien 56, 1903 Gan",
+          "address": "Dalheimveien 55, 1903 Gan",
           "location": [
-            59.8765615,
-            11.2199557
+            59.876773149930244,
+            11.218512569537264
           ],
           "hours": [],
           "holidays": [],
@@ -3488,6 +3488,10 @@
             "directory": {
               "url": "https://svom.no/svommehall/dalen-svommehall",
               "checkedAt": "2026-12-07T16:28:21.617Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Dalheimveien%2055&kommunenummer=3205&treffPerSide=10",
+              "checkedAt": "2026-12-31T12:14:00.110Z"
             }
           },
           "visit": {

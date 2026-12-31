@@ -50,8 +50,30 @@ const poriSpring=[
       ...(row.through>"2027-05-01"&&{"2027-04-30":null,"2027-05-01":null,"2027-05-06":null,"2027-05-16":null})},
     notes:["Uintiaika on kaksi tuntia. Lipunmyynti päättyy tuntia ennen sulkemista, vaikka kassa palvelee muissa asioissa sulkemiseen asti."]})
 }));
+const porvoo={
+  id:"fi-porvoon-uimahalli",name:"Porvoon uimahalli",code:"638",
+  website:"https://api.lipas.fi/v1/sports-places/505944",
+  url:"https://www.porvoo.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/porvoon-uimahalli/",
+  proof:"1a36e07169971602c07348285b66cb60117b6784980150226dbefc23de894f41",
+  extraUrl:"https://www.porvoo.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/porvoon-uimahalli/uimahallin-poikkeavat-aukioloajat/",
+  extraProof:"d1d835e671d3a703200a6d75e78f15a4e8a630074cd67d78e5be26e98e75bb1a",
+  previous:"29eaae02342c7f0a0ce46e67156dadeaa997f88ec5a92737fd14d307196e1e43",
+  from,through:"2027-08-02",
+  schedule(){
+    const changes={"2026-12-31":"6:15-16","2027-01-01":"","2027-01-04":"","2027-01-06":"10:30-18",
+      "2027-03-25":"6:15-21","2027-03-26":"","2027-03-27":"10:30-18","2027-03-28":"10:30-18","2027-03-29":"",
+      "2027-04-30":"6:15-21","2027-05-01":"","2027-05-05":"","2027-05-06":"10:30-18","2027-05-16":null,
+      "2027-06-05":"","2027-06-06":"","2027-06-12":"","2027-06-13":"","2027-06-19":"","2027-06-20":"",
+      "2027-06-24":"6:15-21","2027-06-25":"","2027-06-26":"","2027-06-27":"","2027-08-02":""};
+    for(let d=new Date("2027-06-28");d<=new Date("2027-08-01");d.setUTCDate(d.getUTCDate()+1))changes[d.toISOString().slice(0,10)]="";
+    return {week:["6:15-21","6:15-21","6:15-21","6:15-21","6:15-21","10:30-18","10:30-18"],waterOffset:-20,changes,
+      entry:Array(7).fill(null),entryLabel:"Sisäänpääsy",entryChanges:Object.fromEntries(Object.entries(changes).map(([k,v])=>[k,v===""?"":null])),
+      entryNotes:["Uimahallin kassa sulkeutuu tuntia ennen hallin sulkemista (arkisin klo 20, viikonloppuna klo 17). Kassa-aika ei vahvista viimeistä pääsyä etukäteen ladatulla lipulla."],
+      notes:["Uimahallivierailu kestää enintään 2 tuntia. Altaista poistutaan 20 minuuttia ennen hallin sulkemista.", "AquaWibit 5.1.2027 klo 10–18; kuntouinnille on varattu radat 4–5 ja vesijuoksulle rata 6."]};
+  }
+};
 export function municipalSpring2027Route(legacy,now,proofs={}){
-  const spec=[wintteri,tammisaari,...poriSpring].find(x=>x.id===legacy?.id);
+  const spec=[wintteri,tammisaari,...poriSpring,porvoo].find(x=>x.id===legacy?.id);
   if(!spec||dateIn({checkedAt:now})<from)return legacy;
   const pool=finnishYearEndPool({...spec,proof:proofs[spec.id]??spec.proof,extraProof:proofs.extra??spec.extraProof});
   return {...pool,destination:legacy.destination,reviewedFrom:from,matches(f,s){return pool.matches(f,s)&&(!legacy.matches||legacy.matches(f,s));}};

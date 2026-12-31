@@ -1593,6 +1593,7 @@ export const swimOrganiserReviews = [
   {
     market: "no", facilityId: "no-dalen-svommehall", sectionId: "no-dalen-svommehall", key: "classes",
     destination: ["Dalen svømmehall","Dalen svømmehall","3205","Dalen svømmehall","Kinnveien 56, 1903 Gan","indoor",false],
+    alternateAddress:"Dalheimveien 55, 1903 Gan",
     website: "https://www.fetsk.no/folkebad/",
     url: "https://www.fetsk.no/crawlkurs/",
     checkedAt: "2026-12-30T07:07:40.717Z",

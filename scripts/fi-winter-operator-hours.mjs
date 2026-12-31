@@ -34,10 +34,11 @@ export const winterOperatorReviews = {
   "fi-merry-camping-avantosauna-merikarvia": {
     proof: "2ad11a75e5fd865a050ef0b388137b4016768c2569b9f6666b4179afbe470e32",
     prior: "f6a4580133e485c2308cbfaeb9e476f2b2857e8675a476cffc5ca63296a08895",
+    currentPrior:["e8a7777005cf3774129458ab7eff97d9d294956d01a3fd209330e8d12050efd1"],
     through: "2027-04-30",
     normalize: merryCampingDocument,
     sessions: [{
-      label: "Avantosauna",
+      label: "Avantosauna", waterOpen:true,
       times: "- - - 17-19 - - 17-19",
       notes: ["Yhteinen sauna ja erilliset pukuhuoneet. Mene veteen aina kaverin kanssa."],
     }],

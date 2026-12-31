@@ -1,6 +1,7 @@
 import {createHash} from "node:crypto";
 import {isDeepStrictEqual as same} from "node:util";
 import {load} from "cheerio";
+import {correctedDalenDestination} from "./norwegian-reviewed-location.mjs";
 import {fetchNordicSource} from "./nordic-source-resilience.mjs";
 
 const municipality="https://www.lillestrom.kommune.no/";
@@ -83,7 +84,8 @@ export function lillestromVenue(market,facility,section) {
   const reviewedMelvold = key === "m" && same(section.pools, [{name:"Svømmebasseng",kind:"lap",length:25}]);
   if(facility.sections.length!==1||section.id!==r.id||section.name!==r.name||facility.name!==r.name||
     facility.operator!==r.operator||facility.municipality!=="Lillestrøm"||facility.municipalityCode!=="3205"||
-    section.website!==src[key]||section.address!==r.address||!same(section.location,r.point)||section.environment!=="indoor"||
+    section.website!==src[key]||(!(section.address===r.address&&same(section.location,r.point))&&
+      !(key==="d"&&correctedDalenDestination(facility,section,r.address)))||section.environment!=="indoor"||
     facility.hotel||facility.upcoming||section.poolCount!==undefined||section.reservationOnly||section.memberSwimming||
     section.statusRequired||section.outdoorStatusRequired||section.closure||section.holidays.length||
     !(section.pools.length===0||reviewedDalen||reviewedMelvold||r.pool&&same(section.pools,[r.pool]))) return undefined;

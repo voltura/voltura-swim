@@ -92,7 +92,17 @@ function recordFirstLayout(section, review, source, rechecked) {
     const priorLayout = review.priorLayout;
     const priorEdition = owned && priorLayout && Date.parse(current.checkedAt) >= Date.parse(priorLayout.checkedAt) &&
       isDeepStrictEqual(layoutGeometry, priorLayout.pools.map(rule => measuredPool(rule, current)));
-    if (!sameEdition && !priorEdition) return false;
+    // Older directory entries may contain one exact unproven size. An
+    // explicit reviewed predecessor can expand that layout only if every
+    // old basin remains identical in identity and measured length and
+    // there is no independent measurement or temperature to overwrite.
+    const unmeasured = review.unmeasuredPrior;
+    const directoryEdition = !current && Array.isArray(unmeasured) && unmeasured.length &&
+      isDeepStrictEqual(layoutGeometry, unmeasured) &&
+      unmeasured.every((pool,i) => Object.keys(pool).every(key=>["name","kind","length"].includes(key)) &&
+        pool.name===review.pools[i]?.name && pool.kind===review.pools[i]?.kind &&
+        pool.length===review.pools[i]?.measuredLength);
+    if (!sameEdition && !priorEdition && !directoryEdition) return false;
   }
   section.pools = review.pools.map((rule,i) => ({...measuredPool(rule, source), ...independentLanes[i]}));
   if (preserved) section.pools.unshift(preserved);
@@ -129,7 +139,14 @@ function recordGeometryEdition(section, review, source, rechecked) {
   // A later verified edition of precisely the same source may fill missing
   // dimensions on an exact, dated predecessor inventory. Existing measured
   // values cannot be changed by this additive path.
-  const sameSourceExpansion = review.geometryPriorSource && current?.url === source.url &&
+  // Vesturbæjarlaug's original city facility page directly links its detailed
+  // measurements. This one reviewed source transfer does not open a generic
+  // cross-owner migration route.
+  const vesturbaerTechnicalPage = section.id === "is-vesturbaejarlaug" &&
+    current?.url === "https://reykjavik.is/vesturbaejarlaug" &&
+    source.url === "https://reykjavik.is/vesturbaejarlaug/um-vesturbaejarlaug" &&
+    review.digest === "77097e0a4a4b9503db1d3c1ca49f8ca6add9acbc96abcf16924d683b40606e44";
+  const sameSourceExpansion = review.geometryPriorSource && (current?.url === source.url || vesturbaerTechnicalPage) &&
     isDeepStrictEqual(current, review.geometryPriorSource) &&
     Date.parse(current.checkedAt) <= Date.parse(source.checkedAt) && isDeepStrictEqual(before, prior) &&
     prior.every((pool,i) => Object.entries(pool).every(([key,value]) => isDeepStrictEqual(next[i][key],value)));
@@ -244,7 +261,8 @@ export function recordNordicPoolReview(section, review, source, rechecked = fals
         section.id === review.sectionId &&
         source.url === review.url && Date.parse(source.checkedAt) >= Date.parse(review.checkedAt) &&
         Number.isFinite(estimate) && isDeepStrictEqual(pool.temperature, [estimate, estimate]) &&
-        !pool.temperatureSource && !pool.temperatureMinimumSource && pool.temperatureMinimum == null &&
+        (!pool.temperatureSource || rule.qualifiedSourcePrior && isDeepStrictEqual(pool.temperatureSource,rule.qualifiedSourcePrior)) &&
+        !pool.temperatureMinimumSource && pool.temperatureMinimum == null &&
         pool.temperatureApproximate == null && !pool.temperatureRangeApproximate &&
         (!current || Date.parse(current.checkedAt) <= Date.parse(source.checkedAt))) {
       delete pool.temperature;

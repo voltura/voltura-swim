@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
 import { load } from "cheerio";
 import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
+import { correctedDalenDestination } from "./norwegian-reviewed-location.mjs";
 import { matchesNordicReviewPin } from "./nordic-review-destination.mjs";
 import { fetchSourceResponse, readSourceResponse } from "./source-response.mjs";
 
@@ -62,7 +63,7 @@ function offerProof(facility) {
   const s = facility.sections[0];
   return hash(JSON.stringify([
     facility.id, facility.name, facility.operator, facility.municipalityCode,
-    s.id, s.name, s.address, s.website, s.environment,
+    s.id, s.name, correctedDalenDestination(facility,s,"Kinnveien 56, 1903 Gan")?"Kinnveien 56, 1903 Gan":s.address, s.website, s.environment,
     Object.entries(s.admission[0]).filter(([key]) => key !== "checkedAt").sort(([a], [b]) => a.localeCompare(b)),
   ]));
 }

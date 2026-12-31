@@ -288,7 +288,7 @@ for (const catalogue of [denmark, norway, iceland]) {
         const section = facility.sections.find(s => s.id === id);
         const entry = { facility: owner, section: original };
         publicDaySpaAccess(section);
-        section.website = rule.website ?? rule.url;
+        section.website = id === "is-skeidalaug" ? original.website : rule.website ?? rule.url;
         section.pools = (rule.inventory ?? []).map(name => ({ name }));
         const existing = rule.pools.filter(p => !p.add);
         for (const observation of existing) {
@@ -310,7 +310,8 @@ for (const catalogue of [denmark, norway, iceland]) {
           section.sources.poolMeasurements = structuredClone(prior.source);
         } else if (rule.geometryPrior) {
           section.pools = structuredClone(rule.geometryPrior);
-          delete section.sources.poolMeasurements;
+          if (rule.geometryPriorSource) section.sources.poolMeasurements = structuredClone(rule.geometryPriorSource);
+          else delete section.sources.poolMeasurements;
         } else if (rule.inventory?.length === 0) delete section.sources.poolMeasurements;
         else section.sources.poolMeasurements = { url: rule.url, checkedAt: before };
         const apply = date => applyNordicPoolReview(market, facility, section, entry, date);

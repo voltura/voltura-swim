@@ -66,9 +66,12 @@ function owns(spec, section, now) {
   if (section.holidays.length || source?.url !== spec.url || !(Date.parse(source.checkedAt) <= +now)) return false;
   if (spec.closure) return (!section.closure || same(section.closure, spec.closure)) &&
     (!section.sources.status || section.sources.status.url === spec.url && Date.parse(section.sources.status.checkedAt) <= +now);
-  if (section.closure || section.sources.hoursSupplement && section.sources.hoursSupplement.url !== spec.extraUrl) return false;
-  if (section.hours.every(h => h.validTo && h.validTo < from && h.source?.url === spec.url) &&
-      section.exceptions.every(ex => ex.to < from || ex.unconfirmed && ex.to <= newYear)) return true;
+  const expired = section.hours.every(h => h.validTo && h.validTo < from && h.source?.url === spec.url) &&
+    section.exceptions.every(ex => ex.to < from || ex.unconfirmed && ex.to <= newYear);
+  const oldSupplement = spec.previousExtraUrl && expired && section.sources.hoursSupplement?.url === spec.previousExtraUrl &&
+    section.sources.hoursSupplement.checkedAt === source.checkedAt;
+  if (section.closure || section.sources.hoursSupplement && section.sources.hoursSupplement.url !== spec.extraUrl && !oldSupplement) return false;
+  if (expired) return true;
   const next = programme(spec, source);
   return same(section.hours, next.hours) && same(section.exceptions, next.exceptions);
 }
@@ -326,6 +329,34 @@ function sunnmore() {
   };
 }
 
+function revisedSunnmore() {
+  const morning = "6:30-8:30+", all = "15-20", late = all + "+20-21|Vaksenbading";
+  return {
+    // The operator identifies January 4 explicitly as an all-day opening.
+    // Other Mondays are not confirmed by the new dated announcement.
+    swim: week(null, all + "+20-22|Vaksenbading", morning + late,
+      "12:30-14|Seniorbading+" + late, morning + late, "10-18", "10-18"),
+    changes: [special(eve, "10-14"), period(newYear, sunday, "10-18"),
+      special("2027-01-04", "6:30-8:30~Morgonbading+8:30-20+20-22|Damebading")],
+    notes: [
+      "Måndag 4. januar er det ope heile dagen på grunn av skuleferie og planleggingsdag. Andre måndagar må stadfestast.",
+      "Vassgymnastikk er ikkje med i opningstidene.",
+      "Stupetårna er stengde når hinderløypa er i bruk 1. januar kl. 12–14. Deltakarane må vere minst 6 år og symjedyktige.",
+    ],
+  };
+}
+
+function sunndalYearEnd() {
+  // The autumn timetable explicitly marks Friday and weekend of week 1
+  // closed. Its other weekday hours are not a spring 2027 programme.
+  return {
+    swim: Array(7).fill(null),
+    changes: [special(from, "17-19+19-20|18 år"), closed(eve, newYear),
+      closed("2027-01-08", "2027-01-10")],
+    notes: ["Ordinære åpningstider for våren 2027 er ikke publisert. Kommunens høstprogram oppgir stengt fredag og helg i uke 1. Siste innslipp er ikke oppgitt."],
+  };
+}
+
 function kvinabadet() {
   // The operator shows just the current week. No January extrapolation.
   return { swim: Array(7).fill(null), changes: [special(from, "12-17"), special(eve, ""), period(newYear, sunday, "12-17")] };
@@ -423,12 +454,20 @@ export const norwegianWinterEditions = [
     url: "https://www.rauma.kommune.no/tjenester/kultur-fritid-og-friluftsliv/fritid-idrett-og-friluftsliv/idrett/svommehall/",
     proof: "a163e67f81880428e7979fbeb1a7426b21f1eea109c7420ef3d16386d94cde3a",
     schedule: andalsnes },
+  { id: "no-sunndal-svommehall", code: "1563", name: "Sunndal svømmehall", operator: "Sunndal kommune",
+    url: "https://www.sunndal.kommune.no/toppmeny/apningstider/sunndal-svommehall/",
+    proof: "663327b5d97151ee2191b678c3bd2d9890f6221a83d2617cee9dd92281042e23",
+    previousExtraUrl: "https://www.sunndal.kommune.no/aktuelt/",
+    extraUrl: "https://www.sunndal.kommune.no/aktuelt/apningstider-jula-2026.24789.aspx",
+    extraProof: "7ebfc06aca28f11b55b28fe21aa1380d465fbc74345d29d956bbaf40c729ba7e",
+    schedule: sunndalYearEnd, through: "2027-01-10" },
   { id: "no-sunnmorsbadet-fosnavag-as", code: "1515", name: "Sunnmørsbadet Fosnavåg",
     website: "https://www.sunnmorsbadet.no/",
     url: "https://www.sunnmorsbadet.no/opningstider",
     proof: "691d77dc740fb07b4790f6e12bd63afe254b27409c29032ed2b127c2c1107152",
     extraUrl: "https://www.sunnmorsbadet.no/opningstider-i-feriar",
     extraProof: "d70c04ae40733c462666ee9f0c8371a486f1533a390c9479f6e205fab3e800db",
+    latest: { from: eve, proof: "71ea474061f88f131874a8f618a55a6fbe040044f036930d723887af18f46042", schedule: revisedSunnmore },
     label: "Sunnmørsbadet Fosnavåg", schedule: sunnmore },
   { id: "no-kvinabadet", code: "4227", name: "Kvinabadet",
     website: "https://kvinabadet.no/",

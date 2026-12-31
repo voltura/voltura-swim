@@ -3952,13 +3952,54 @@ function parseLjungandalensHours($, _venue, source) {
   return { hours };
 }
 
-function parseMonsterasHours($, venue, source) {
+function parseMonsterasHours($, venue, source, today) {
   const hours = venue.groups.map(group => {
     const timetable = heading($, "^" + group.heading + "$").nextUntil("h2,h3,h4", "ul").first();
     const rows = lines($, timetable.children("li")).map(row => row.replace(/\bkl\.?\s*/iu, " "));
-    return makeGroup(group, parseWeek(rows), source);
+    const week = parseWeek(rows);
+    if (group.label === "Motionssim" && week[6]?.length === 1 && week[6][0].note === "lördag bred bana crawl") {
+      week[6] = [{ start: week[6][0].start, end: week[6][0].end }];
+    }
+    return makeGroup(group, week, source);
   });
-  return { hours };
+  const title = heading($, "^Anpassade öppettider v[.]52-v[.]1$");
+  if (!title.length || today > "2027-01-10") return { hours };
+  const holidayParagraphs = title.nextUntil("h2,h3,h4", "p");
+  const rows = lines($, holidayParagraphs);
+  const edition = "Mer äventyrsbad under jul och Nyår 2026/2027";
+  const ordinary = heading($, "^Ordinarie Öppettider$");
+  if (title.length !== 1 || normal($("h1").first().text()) !== "Badets öppettider och priser" ||
+      !rows.includes(edition) || !rows.includes("Motionssim Äventyrsbad") ||
+      !lines($, ordinary.next("p")).includes("gäller från och med måndag 11 januari.")) {
+    throw Error("Unrecognized Mönsterås Christmas edition");
+  }
+  const dated = rows.filter(row => /^[^\d]+ \d{1,2}\/\d{1,2} /u.test(row));
+  if (dated.length !== 21) throw Error("Incomplete Mönsterås Christmas edition");
+  for (const group of hours) group.validFrom = "2027-01-11";
+  const exceptions = [];
+  for (const [index, row] of dated.entries()) {
+    const date = addDays("2026-12-21", index);
+    const [, month, day] = date.split("-");
+    const match = row.match(/^([^\d]+) (\d{1,2})\/(\d{1,2}) (.+)$/u);
+    if (!match || Number(match[2]) !== Number(day) || Number(match[3]) !== Number(month)) {
+      throw Error("Unexpected Mönsterås Christmas date");
+    }
+    const [, , , , value] = match;
+    const closed = value === "STÄNGT STÄNGT";
+    const columns = value.match(/^((?:\d{2}:\d{2}-\d{2}:\d{2})(?:, \d{2}:\d{2}-\d{2}:\d{2})?) (\d{2}:\d{2}-\d{2}:\d{2})$/u);
+    // The Friday row has only one visually aligned adventure timetable.
+    // Without separate published motionssim hours do not infer them.
+    const friday = date === "2027-01-08" && value === "09:00-20:30";
+    const fridayAdventure = friday && /Fredag 8\/1[\u00a0 ]{40,}09:00-20:30/u.test(holidayParagraphs.text());
+    if (!closed && !columns && !friday) throw Error("Unrecognized Mönsterås Christmas timings");
+    for (const [n, group] of hours.entries()) {
+      if (closed) addOverride(exceptions, group, date, []);
+      else if (columns && n < 2) addOverride(exceptions, group, date, clockRanges(columns[n + 1]));
+      else if (fridayAdventure && n === 1) addOverride(exceptions, group, date, clockRanges(value));
+      else exceptions.push({ from: date, to: date, label: group.label, kind: group.kind, unconfirmed: true });
+    }
+  }
+  return { hours, exceptions };
 }
 
 function parseTarnabadet($, _venue, source, today) {
@@ -21208,7 +21249,7 @@ function parseSkonvikWarmWeek($, _venue, source, _today, facts) {
   return { hours };
 }
 
-function parseRonnebyTable($, venue, source) {
+function parseRonnebyTable($, venue, source, today) {
   const place = $("main button").filter((_, node) => normal($(node).text()) === venue.name).first();
   const rows = place.closest(".sv-text-portlet").find("table").toArray().map(table => tableRows($, table))
     .find(table => table[0]?.join("|") === "Dag|Aktivitet|Tid");
@@ -21225,7 +21266,63 @@ function parseRonnebyTable($, venue, source) {
     week[day].push(...intervals.map(window => ({ ...window, note: activity, ...(senior && { restricted: true }) })));
   }
   if (!week.some(day => day.length)) throw new Error("No recognized swim sessions in Ronneby timetable");
-  return { hours: [makeGroup({ label: venue.swimLabel ?? "Bad", kind: "swim" }, week, source)] };
+  const swim = makeGroup({ label: venue.swimLabel ?? "Bad", kind: "swim" }, week, source);
+  return { hours: [swim], exceptions: ronnebyChristmas($,venue,source,today,swim) };
+}
+
+function ronnebyChristmas($,venue,source,today,swim) {
+  const from="2026-12-21",to="2027-01-10",exceptions=[];
+  if(today>to)return exceptions;
+  const heading = $("main h2").filter((_,node)=>normal($(node).text())==="Avvikande öppettider V 52 - V 1");
+  if(!heading.length)return exceptions;
+  if(heading.length!==1||normal($("main h1").text())!=="Öppettider simhallar"||
+      !/Uppdaterad:\s*2026-12-22/u.test(normal($("body").text()))||
+      !["ronneby-simhall","kallinge-simhall"].includes(venue.id))throw Error("Unrecognized Ronneby Christmas edition");
+  const h3=$("main h3").toArray(), relevant=[];
+  let active;
+  for(const node of h3){
+    const text=normal($(node).text());
+    if(text==="Ronneby simhall"||text==="Kallinge simhall"){active=text;continue;}
+    if(active===venue.name&&/^V (?:52|53|1|52-1)$/u.test(text))relevant.push([text,$(node).next("table")]);
+  }
+  const main=venue.id==="ronneby-simhall";
+  if(relevant.map(([title])=>title).join("|")!==(main?"V 52|V 53|V 1":"V 52-1")||
+      relevant.some(([,table])=>table.length!==1))throw Error("Missing named Ronneby Christmas timetable");
+  const dates=new Map();
+  for(const [index,[,table]] of relevant.entries()){
+    const rows=tableRows($,table);
+    if(!["Dag|Aktivitet|Tid","Dag|Ativitet|Tid","Dag|Aktivitet|Dag"].includes(rows[0]?.join("|")))
+      throw Error("Unexpected Ronneby Christmas headers");
+    let date;
+    for(const [label,activity,time] of rows.slice(1)){
+      if(label){
+        const match=/^(\p{L}+) (\d{1,2})\/(12|1)$/u.exec(label);
+        date=match&&dateOf(match[2]+"/"+match[3],today,match[3]==="12"?2026:2027);
+        if(!date||weekdays[weekday(date)]!==match[1].toLowerCase()||date<from||date>to||dates.has(date)||
+            main&&addDays(date,-weekday(date))!==addDays(from,index*7)||
+            !main&&weekday(date)!==3)throw Error("Conflicting Ronneby Christmas date");
+        dates.set(date,[]);
+      }
+      if(!date)throw Error("Missing Ronneby Christmas day");
+      const windows=dates.get(date);
+      if(activity==="Stängt"&&!time&&!windows.length){dates.set(date,null);continue;}
+      if(windows===null)throw Error("Conflicting Ronneby Christmas closure");
+      if(!/^(?:Motionssim|Allmänbad(?: med hinderbana)?|Pensionärsbad|Vattenträning)$/u.test(activity))
+        throw Error("Unknown Ronneby Christmas activity");
+      const intervals=clockRanges(time);
+      if(intervals?.length!==1)throw Error("Invalid Ronneby Christmas hours");
+      if(activity==="Vattenträning")continue;
+      windows.push({...intervals[0],note:activity,...(activity==="Pensionärsbad"&&{restricted:true})});
+    }
+  }
+  if(dates.size!==(main?21:3))throw Error("Incomplete Ronneby Christmas days");
+  for(let date=from;date<=to;date=addDays(date,1)){
+    if(!dates.has(date)&&main)throw Error("Missing holiday date");
+    // Kallinge publishes only three Thursdays when its senior programme
+    // normally operates. Other days remain closed to public swimming.
+    addOverride(exceptions,swim,date,dates.get(date)??[]);
+  }
+  return exceptions;
 }
 
 function applyRonnebyAdmission(venue, prices, timetable, prior, checkedAt) {
@@ -21242,6 +21339,13 @@ function applyRonnebyAdmission(venue, prices, timetable, prior, checkedAt) {
   const entry = makeGroup({ label: "Insläpp", kind: "entry" }, week, previous?.source ?? { url, checkedAt });
   entry.notes.push(note);
   timetable.hours.push(entry);
+  const swimming = (timetable.exceptions ?? []).filter(row=>row.kind==="swim"&&row.label===timetable.hours[0].label);
+  for(const row of swimming){
+    if(row.unconfirmed){timetable.exceptions.push({from:row.from,to:row.to,label:entry.label,kind:entry.kind,unconfirmed:true});continue;}
+    const windows=combineSwimWindows(row.intervals??[]).map(({start,end,restricted})=>
+      ({start,end:end-Number(minutes),...(restricted&&{restricted:true})})).filter(window=>window.start<window.end);
+    timetable.exceptions.push({from:row.from,to:row.to,label:entry.label,kind:entry.kind,intervals:windows});
+  }
 }
 
 function parseSoderhamnAquarena($, venue, source, today, schoolPage, prior) {

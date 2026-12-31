@@ -4,6 +4,52 @@ import { danishFederationPoolReviews } from "./danish-federation-pool-reviews.mj
 export const danishPoolReviews = [
   ...danishFederationPoolReviews,
   {
+    sectionId:"dk-fisketorvet",website:"https://svoemkbh.kk.dk/swimming-facilities/harbour/harbour-pools/fisketorvet",
+    url:"https://svoemkbh.kk.dk/swimming-facilities/harbour/harbour-pools/fisketorvet",checkedAt:"2026-12-31T12:22:04.685Z",
+    destination:["Havnebadet Fisketorvet","Københavns Kommune","101","Havnebadet Fisketorvet","Kalvebod Brygge 55, 1560 København V","outdoor",false],
+    digest:"72bf27918b5d7aebdd9ced4d8fc18eec7d1acc0828b9cdd8924ba956508eda92",inventory:[],
+    unmeasuredPrior:[{name:"50 m bassin",kind:"lap",length:50}],
+    pools:[{name:"50 m bassin",kind:"lap",add:true,measuredLength:50,width:12.5,depth:[2.5,2.5],proof:"Motionsbassin 50x12,5m 625 2,5m"},
+      {name:"Springbassin",kind:"diving",add:true,measuredLength:12.5,width:12.5,depth:[5,5],proof:"Springbassin 12,5x12,5m 156 5m"},
+      {name:"Småbørnsbassin",kind:"leisure",add:true,measuredLength:4,width:5,depth:[0.6,0.6],proof:"Småbørnsbassin 4x5m 35 0,6m"}],
+  },
+  {
+    sectionId:"dk-islands-brygge",website:"https://svoemkbh.kk.dk/swimming-facilities/harbour/harbour-pools/islands-brygge",
+    url:"https://svoemkbh.kk.dk/swimming-facilities/harbour/harbour-pools/islands-brygge",checkedAt:"2026-12-31T12:22:04.431Z",
+    destination:["Havnebadet Islands Brygge","Københavns Kommune","101","Havnebadet Islands Brygge","Islands Brygge 14, 2300 København S","outdoor",false],
+    digest:"a092bc1d94b60416467de3a06628a40d54f8278e232dae7df6382cddd3b5f012",inventory:[],
+    unmeasuredPrior:[{name:"75 m bassin",kind:"lap",length:75}],
+    pools:[{name:"75 m bassin",kind:"lap",add:true,measuredLength:75,width:8,depth:[3,3],proof:"Motionsbassin 75x8m 600 3m"},
+      {name:"Springbassin",kind:"diving",add:true,measuredLength:17,width:12,depth:[5,5],proof:"Springbassin 17x12m 204 5m"},
+      {name:"Legebassin",kind:"leisure",add:true,measuredLength:18,width:12,depth:[1.2,1.2],proof:"Legebassin 18x12m 216 1,2m"},
+      {name:"Småbørnsbassin",kind:"leisure",add:true,measuredLength:18,width:6,depth:[0.1,0.7],proof:"Småbørnsbassin 18x6m 108 0,1-0,7m"}],
+  },
+  ...[
+    ["dk-bavnehoej","Bavnehøj Friluftsbad","Enghavevej 90, 2450 København SV","bavnehoej","2026-12-31T12:22:49.360Z",
+      "4358ea3b1e777906188d7864f035c998b0dba43760ece0219386eb95b09d45b0","lap",22,
+      "25m med 6 baner 25x12,5m 312 1,5-3,3m 22","Legebassin 25x12,5m 313 0,2-0,9m 20 Vandtemperaturene er vejledende."],
+    ["dk-bellahoej","Bellahøj Friluftsbad","Bellahøjvej 1–3, 2700 Brønshøj","bellahoej","2026-12-31T12:21:26.631Z",
+      "6a5143379582f085751fddb58363d4e00c7c87baa1a3b92f5ace806e96000ce7","leisure",20,
+      "Svømmebassin med rutsjebane 25x12,5m 312 0,9m 20","Legebassin 25x12,5m 312 0,7m 20 Vandtemperaturene er vejledende."],
+  ].map(([sectionId,name,address,slug,checkedAt,digest,kind,temp,first,second])=>{
+    const url="https://svoemkbh.kk.dk/swimming-facilities/open-air-pools/"+slug;
+    const qualifiedSourcePrior={url,checkedAt:"2026-12-07T18:34:10.479Z"};
+    return {sectionId,website:url,url,checkedAt,digest,destination:[name,"Københavns Kommune","101",name,address,"outdoor",false],
+      inventory:["Svømmebassin","Legebassin"],pools:[
+        {name:"Svømmebassin",kind,length:25,temperatureApproximate:temp,qualifiedPrior:true,qualifiedSourcePrior,proof:first+" "+second},
+        {name:"Legebassin",kind:"leisure",length:25,temperatureApproximate:20,qualifiedPrior:true,qualifiedSourcePrior,proof:second},
+      ]};
+  }),
+  {
+    sectionId:"dk-feriecenter-samso",website:"https://feriecentersamso.dk/aktiviteter/",
+    url:"https://feriecentersamso.dk/aktiviteter/gratis-aktiviteter/",checkedAt:"2026-12-31T12:17:15.044Z",
+    destination:["Camping og Feriecenter Samsø","Camping og Feriecenter Samsø","741","Camping og Feriecenter Samsø","Kåsenvejen 5, 8305 Samsø","outdoor",false],
+    digest:"2055e0ca3d1ca1e14f7b4c8de2477ec992b250cf0fd1509360ff37ca4b933f6c",
+    geometryPrior:[{name:"Udendørs swimmingpool",kind:"leisure"},{name:"Børnebassin",kind:"leisure"}],
+    pools:[{name:"Udendørs swimmingpool",kind:"leisure",depth:[1.4,1.4],proof:"Poolen er 16 m i diameter og med en vanddybde på 1,4 m."},
+      {name:"Børnebassin",kind:"leisure",depth:[0.7,0.7],proof:"I poolen er der etableret er børnebassin med en vanddybde på 0,7 m."}],
+  },
+  {
     sectionId: "dk-herfoelge-svoemmehal",
     website: "https://svoemmeland.dk/herfoelge-svoemmehal.16879.aspx",
     destination: ["Herfølge Svømmehal","Køge Svømmeklub","259","Herfølge Svømmehal","Scheelsvej 2A, 4681 Herfølge","indoor",false],

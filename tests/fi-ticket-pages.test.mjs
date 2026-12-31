@@ -10,7 +10,7 @@ function site(item) {
     reservationOnly: item.reservationOnly,
     admission: item.offers.map(row => ({ ...structuredClone(row), url: item.url, checkedAt: "2026-12-01T10:00:00Z" })),
   };
-  const facility = { id: item.facility ?? item.section, municipalityCode: item.code, sections: [section] };
+  const facility = { id: item.facility ?? item.section, name: item.owner, operator: item.operator, municipalityCode: item.code, sections: [section] };
   return { section, facility, catalogue: { market: item.section.slice(0, 2), facilities: [facility] } };
 }
 

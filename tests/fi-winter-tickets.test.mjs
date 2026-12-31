@@ -215,7 +215,7 @@ test("Finnish winter routes preserve unrelated changes and keep regular sessions
     assert.throws(() => parse(at, (location ?? html).replace("<title>", '<meta http-equiv="refresh" content="0"><title>')));
     const result = parse();
     const regular=result.hours[0],entry=result.hours.at(-1);
-    assert.equal(regular.facilityOnly, true);
+    assert.equal(regular.facilityOnly, item.section === "fi-merry-camping-avantosauna-merikarvia" ? undefined : true);
     assert.equal(regular.kind, "swim");
     assert.equal(entry.kind, "entry");
     assert.deepEqual(entry.week, Array(7).fill(null));

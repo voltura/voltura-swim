@@ -1,3 +1,4 @@
+import {tykkimakiJanuaryRoute} from "./fi-tykkimaki-january-programme.mjs";
 import { saunaHours, saunaTimetableKey } from "./fi-sauna-hours.mjs";
 import { dateIn } from "./finnish-pool-hours-shared.mjs";
 
@@ -116,9 +117,10 @@ export const saunaRenewals = [
     url: "https://teivaanhehku.fi/",
     proof: "d3c9c197543aedc4a1d9f9b611ccb8fa1de4fbcc780b141addde3bb6057d176d",
     prior: "60128f40e8242f10a7b8c792005474a098e3c961b8f1ac7c76f3f803165c11d7",
+    additionalPrior:["5d9ccbaf64c71de51a6b4c601b899706bd01575b160992d2ad511650a106a5fe"],
     through: "2027-01-31",
     sessions: [
-      { label: "Yleinen saunavuoro", times: "14-21 14-21 14-21 14-21 6.30-22 8.30-22 11-21",
+      { label: "Yleinen saunavuoro", waterOpen:true, times: "14-21 14-21 14-21 14-21 6.30-22 8.30-22 11-21",
         notes: ["Suosittelemme varaamaan kahden tunnin vuoron etukäteen. Auringonottovuorot eivät ole saunavuoroja.",
           "Puusauna lämpenee noin tunnin kuluttua avaamisesta, jos sitä ei ole varattu yksityiskäyttöön."] },
     ],
@@ -399,6 +401,6 @@ export function winterSaunaRenewal(review) {
 
 export function finnishSaunaRoute(original, now) {
   const review = original && saunaRenewals.find(r => r.id === original.id);
-  if (!review || dateIn({checkedAt: now}) < "2026-12-30") return original;
+  if (!review || dateIn({checkedAt: now}) < "2026-12-30") return tykkimakiJanuaryRoute(original,now);
   return winterSaunaRenewal(review);
 }

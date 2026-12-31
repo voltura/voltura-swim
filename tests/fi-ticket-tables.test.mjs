@@ -31,8 +31,15 @@ test("Finnish table checks use exact offers, venue and municipality, with two ch
     const end = item.through ? Date.parse(item.through) - 86_400_000 : Infinity;
     const when = at(begin);
     const planned = (f, stamp) => finnishTicketPages("fi", f, stamp, true).some(x => x.item === item);
-    assert.ok(item.evidence.length && item.evidence.every(v => v.trim()), section.id);
-    assert.match(item.digest, /^[0-9a-f]{64}$/u);
+    if (item.section === "fi-mallassauna-oulu") {
+      // The exact venue subsection is verified by its dedicated scoped verifier,
+      // not a digest of rotating unrelated regional content.
+      assert.equal(typeof item.verify, "function");
+      assert.throws(() => applyFinnishTicketPage({item, url: item.url, sectionId: section.id}, section, "<main>Changed</main>", when));
+    } else {
+      assert.ok(item.evidence.length && item.evidence.every(v => v.trim()), section.id);
+      assert.match(item.digest, /^[0-9a-f]{64}$/u);
+    }
     assert.ok(item.offers.length && (item.updated ?? item.offers).every(x => x.prices.length));
     assert.equal(planned(facility, when), true, section.id);
     assert.equal(planned({ ...facility, operator: "Other owner" }, when), false);

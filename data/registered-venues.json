@@ -1,5 +1,27 @@
 [
   {
+    "id": "monas-gashaga-lidingo",
+    "name": "Monas simskola – Gåshaga",
+    "operator": "Monas simskola",
+    "municipalityCode": "0186",
+    "format": "factsOnly",
+    "reservationOnly": true,
+    "requiredSourceHeading": "Gåshaga – Lidingö",
+    "requiredText": "Varm bassäng på Lidingö. 12 gånger 6 meter och 32 grader i vattnet. I anläggningen finns det också bastu.",
+    "url": "https://monasimskola.com/platser/simskola-lidingo/mona-simskola-gashaga-lidingo/",
+    "directory": "https://monasimskola.com/platser/simskola-lidingo/",
+    "address": "Värdshusvägen 7",
+    "district": "Gåshaga",
+    "location": [59.356907, 18.2253886],
+    "pools": [{"name": "Varmbassäng", "kind": "teaching", "length": 12, "width": 6, "temperature": [32, 32]}],
+    "amenities": ["sauna"],
+    "booking": [{"title": "Boka simkurs i Gåshaga", "url": "https://mona.on-courze.app/sv/schedule?facilities=28"}],
+    "visit": {
+      "notes": ["Simkurser bokas i förväg; ordinarie allmänbadstider är inte publicerade.", "Bassängen är 12 × 6 meter och 32 °C.", "Bassängen ligger i Rahmqvist AB:s byggnad."],
+      "links": [{"title": "Kursbokning och aktuella priser", "url": "https://mona.on-courze.app/sv/schedule?facilities=28"},{"title": "Anläggningen och besöksadress", "url": "https://monasimskola.com/platser/simskola-lidingo/mona-simskola-gashaga-lidingo/"}]
+    }
+  },
+  {
     "id": "arvika-simhall",
     "amenitiesPages": [
       {

@@ -1,6 +1,6 @@
 import { reviewedPaanuAddition } from "./fi-paanu-section.mjs";
 import { migrateNordicSite } from "./nordic-site-moves.mjs";
-import { applyJessheimLocation } from "./norwegian-reviewed-location.mjs";
+import { applyJessheimLocation, applyDalenLocation } from "./norwegian-reviewed-location.mjs";
 import { allowMariebadAmenityReview } from "./mariebad.mjs";
 import { isSupersededNordicTicket } from "./nordic-reviewed-tickets.mjs";
 import { applyNordicVisitorReview } from "./nordic-reviewed-visitor-facts.mjs";
@@ -285,6 +285,8 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
     }
     if (candidate.market === "no" && facility.id === "no-oppkok-elnesvagen" &&
       migrateElnesvagenPage(candidate, seed, facility, section, reviewedEntry)) changed = true;
+    if (candidate.market === "no" && seed.market === "no" &&
+        applyDalenLocation(facility, section, reviewedEntry, checkedAt)) changed = true;
     // Some municipalities publish one price list for several venues. Match the
     // physical site before seeding Norwegian tariffs and their associated facts.
     if (candidate.market === "no" && reviewed?.admission?.length) {

@@ -92,6 +92,13 @@ test("Løkken publishes the complete dated Christmas programme, not members or s
   assert.throws(()=>parseLoekkenPool(html,dateSource,loekkenId));
   const result=await refreshNordicCatalogue(seed,{now:at,report:assert.fail,fetchImpl:async()=>new Response(holiday)});
   const prior=result.facilities[0].sections[0];
-  const jan=await refreshNordicCatalogue(result,{now:new Date("2027-01-02T10:00:00Z"),report:assert.fail,fetchImpl:async()=>new Response(html)});
-  assert.deepEqual(jan.facilities[0].sections[0].exceptions,prior.exceptions);
+  const warnings=[];
+  const jan=await refreshNordicCatalogue(result,{now:new Date("2027-01-02T10:00:00Z"),report:message=>warnings.push(message),fetchImpl:async()=>new Response(html)});
+  // The shortened fixture contains the timetable, not the independently
+  // reviewed full venue article. A rejected filter refresh keeps those facts.
+  for(const warning of warnings)assert.match(warning,/Løkken Idrætscenter · filters · https:\/\/lic.dk\/svoemmehal · Missing or ambiguous venue article identity/u);
+  const updated=jan.facilities[0].sections[0];
+  assert.deepEqual(updated.exceptions,prior.exceptions);
+  assert.deepEqual(updated.pools,prior.pools);
+  assert.deepEqual(updated.amenities,prior.amenities);
 });

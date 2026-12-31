@@ -389,7 +389,7 @@ test("Norwegian winter renewals bind exact venue, evidence and previous programm
       id, name: spec.name, website: spec.website ?? spec.url, environment: "indoor", holidays: [],
       hours: [], exceptions: [], sources: { hours: { ...source, checkedAt: "2026-12-10T12:00:00Z" } },
     };
-    const f = { id, name: spec.name, municipalityCode: spec.code, sections: [section] };
+    const f = { id, name: spec.name, operator: spec.operator, municipalityCode: spec.code, sections: [section] };
     const route = nordicRoute("no", f, new Date(checkedAt));
     assert.equal(route.norwegian.id, id);
     const plan = [];

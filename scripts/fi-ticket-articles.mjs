@@ -151,3 +151,15 @@ export function finnishTicketArticle(html, url) {
   }
   return nordicPageFingerprint(html, url);
 }
+
+// Visit Oulu renders unrelated rotating content around this article. Pin
+// only the unique named sauna subsection, not other destinations or ads.
+export function mallassaunaTicketProof(html) {
+  const url="https://visitoulu.fi/saunat-ja-saunalautat-oulussa/";
+  const {text,title,canonical,headings}=finnishTicketArticle(html,url);
+  if(title!=="Sauno kuin paikallinen – Oulun yleiset saunat ja saunalautat - Visit Oulu"||canonical!==url||
+      headings.length!==1||headings[0]!=="Sauno kuin paikallinen – Oulun yleiset saunat ja saunalautat")return false;
+  const hits=[...text.matchAll(/Mallassauna Pikisaaressa sijaitseva Mallassauna.+?(?= Black Sauna)/gu)];
+  return hits.length===1 && hits[0][0].includes("Asiakkaat pääsevät saunaan ilmaiseksi") &&
+    createHash("sha256").update(hits[0][0]).digest("hex")==="7e4b341f2f8d506d5e2de104a6a1edf7aba05a62ed062ccf3c339a0510b9e4e9";
+}

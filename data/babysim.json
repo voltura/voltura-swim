@@ -1,4 +1,14 @@
 {
+  "monas-gashaga-lidingo": {
+    "url": "https://monasimskola.com/platser/simskola-lidingo/mona-simskola-gashaga-lidingo/",
+    "monaFacility": {
+      "number": 28,
+      "name": "Monasimskola Gåshaga Lidingö",
+      "city": "Lidingö",
+      "address": "Värdshusvägen 7",
+      "heading": "Gåshaga – Lidingö"
+    }
+  },
   "medley-sollentuna-sim-och-sporthall": {
     "url": "https://www.medley.se/sollentuna-sim-och-sporthall/babysimskola/",
     "evidence": "Simskola för baby Sollentuna Simhall.{0,2200}Babysimskola 3 månader\\s*[-–]\\s*11 månader.{0,160}Babysimskola\\s*[-–]\\s*steg 1"

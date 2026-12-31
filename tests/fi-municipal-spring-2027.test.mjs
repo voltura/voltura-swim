@@ -73,3 +73,23 @@ test("Virkku named autumn-to-April swim programme does not promote admission or 
   assert.equal(get(result,"2027-01-06","swim").intervals.length,0);
   assert.throws(()=>r.parse(html,source,id));
 });
+test("Porvoo publishes exact spring holidays and summer closure, not unverified late-summer recurrence",()=>{
+  const id="fi-porvoon-uimahalli",extra=html.replace("Deterministic parser","Porvoo holiday parser");
+  const f=structuredClone(fixture.facilities.find(f=>f.id===id)),s=f.sections[0];
+  const r=municipalSpring2027Route({id},now,{[id]:winterDocument(html).digest,extra:winterDocument(extra).digest}),source={url:r.url,checkedAt:now};
+  assert.ok(r.matches(f,s));
+  const result=r.parse(html,source,id,extra);
+  assert.equal(r.through,"2027-08-02");
+  assert.deepEqual(get(result,"2027-03-26","swim").intervals,[]);
+  assert.deepEqual(get(result,"2027-03-27","swim").intervals,[{start:630,end:1060}]);
+  assert.deepEqual(get(result,"2027-05-05","swim").intervals,[]);
+  assert.equal(get(result,"2027-05-06","entry").unconfirmed,true);
+  assert.deepEqual(get(result,"2027-06-28","swim").intervals,[]);
+  assert.deepEqual(get(result,"2027-08-01","swim").intervals,[]);
+  assert.deepEqual(get(result,"2027-08-02","entry").intervals,[]);
+  assert.ok(result.hours.find(h=>h.kind==="entry").week.every(d=>d===null));
+  assert.throws(()=>r.parse(html,source,id));
+  Object.assign(s,{hours:result.hours,exceptions:result.exceptions,sources:{...s.sources,hours:source,hoursSupplement:result.hoursSupplement}});
+  assert.equal(r.ownsPrevious(s,r.parse(html,source,id,extra),now),true);
+  assert.equal(isCatalogue({version:1,generatedAt:now,directories:[],facilities:[f]}),true);
+});

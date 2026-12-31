@@ -69,8 +69,10 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
   // must match; the supplemental article cannot retime unrelated notes.
   const supplemental = review.supplementalVisit;
   if (supplemental?.note && supplemental.proof && source.url === review.url &&
-      isDeepStrictEqual(supplemental.prior, visit) && Array.isArray(links) &&
-      links.some(link => link.url === source.url) && !notes.includes(supplemental.note)) {
+      isDeepStrictEqual(supplemental.prior, visit) &&
+      (!supplemental.priorNotes || isDeepStrictEqual(notes, supplemental.priorNotes)) &&
+      Array.isArray(section.visit?.links) &&
+      section.visit.links.some(link => link.url === source.url) && !notes.includes(supplemental.note)) {
     section.visit.notes = [...notes, supplemental.note];
     changed = true;
   }

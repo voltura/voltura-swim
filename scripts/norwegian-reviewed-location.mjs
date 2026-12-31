@@ -32,3 +32,30 @@ export function applyJessheimLocation(facility, section, entry, checkedAt) {
   section.sources.location = { ...proof };
   return true;
 }
+
+// Fet Svømmeklubb's current contact page and the municipal Dalen school
+// both name Dalheimveien 55; GeoNorge has this address, not Kinnveien 56.
+// https://www.fetsk.no/kontakt/
+// https://www.lillestrom.kommune.no/skole-og-utdanning/skoler-og-skolegrenser/skolene-i-lillestrom/dalen-skole/
+const dalenOld="Kinnveien 56, 1903 Gan",dalenOldPoint=[59.8765615,11.2199557];
+const dalenNew="Dalheimveien 55, 1903 Gan",dalenNewPoint=[59.876773149930244,11.218512569537264];
+const dalenProof={url:"https://ws.geonorge.no/adresser/v1/sok?sok=Dalheimveien%2055&kommunenummer=3205&treffPerSide=10",checkedAt:"2026-12-31T12:14:00.110Z"};
+function dalenPlace(facility,section,address,point) {
+  return facility?.id==="no-dalen-svommehall"&&facility.name==="Dalen svømmehall"&&
+    facility.operator==="Dalen svømmehall"&&facility.municipalityCode==="3205"&&facility.municipality==="Lillestrøm"&&
+    facility.sections.length===1&&section?.id===facility.id&&section.name===facility.name&&section.environment==="indoor"&&
+    section.website==="https://www.fetsk.no/folkebad/"&&section.address===address&&
+    section.location?.length===2&&point.every((x,i)=>section.location[i]===x)&&!section.reservationOnly;
+}
+export function correctedDalenDestination(facility,section,priorAddress) {
+  return priorAddress===dalenOld&&dalenPlace(facility,section,dalenNew,dalenNewPoint)&&
+    section.sources.location?.url===dalenProof.url&&section.sources.location.checkedAt===dalenProof.checkedAt;
+}
+export function applyDalenLocation(facility,section,entry,checkedAt) {
+  if(!(Date.parse(checkedAt)>=Date.parse(dalenProof.checkedAt))||
+    !dalenPlace(facility,section,dalenOld,dalenOldPoint)||section.sources.location||
+    !(dalenPlace(entry?.facility,entry?.section,dalenOld,dalenOldPoint)&&!entry.section.sources.location||
+      correctedDalenDestination(entry?.facility,entry?.section,dalenOld)))return false;
+  section.location=[...dalenNewPoint];section.address=dalenNew;section.sources.location={...dalenProof};
+  return true;
+}

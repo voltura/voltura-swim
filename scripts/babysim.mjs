@@ -36,11 +36,53 @@ async function medleyBabysim(businessUnitId, url, fetchOfficial, today) {
   return dates.sort().at(-1);
 }
 
+const monaBase = "https://mona.on-courze.app";
+const monaRosterUrl = monaBase + "/api/oncourse-facilities-map?database=mona";
+const monaInventoryUrl = monaBase + "/api/oncourse-schedule/load";
+
+async function monaBabysim(spec, url, fetchOfficial, today) {
+  if (new URL(url).origin !== "https://monasimskola.com" || !Number.isSafeInteger(spec.number) ||
+      spec.number < 1 || typeof spec.name !== "string" || typeof spec.city !== "string" || typeof spec.address !== "string" ||
+      typeof spec.heading !== "string") throw Error("Invalid Mona babysim source");
+  const booking = monaBase + "/sv/schedule?facilities=" + spec.number;
+  const $ = load(await fetchOfficial(url));
+  if ($("link[rel=canonical]").attr("href") !== url || $("h1").first().text().trim() !== spec.heading ||
+      !$("a[href]").toArray().some(node=>$(node).attr("href")===booking)) throw Error("Missing exact Mona venue booking link");
+  const roster=await fetchOfficial(monaRosterUrl,"json");
+  const candidates=Array.isArray(roster)&&roster.length===1&&Array.isArray(roster[0])?
+    roster[0].filter(row=>row?.facility_no===spec.number||row?.facility_name===spec.name):[];
+  if(candidates.length!==1||candidates[0].facility_no!==spec.number||candidates[0].facility_name!==spec.name||
+      candidates[0].facility_city!==spec.city||candidates[0].facility_address1!==spec.address)throw Error("Mona facility identity not verified");
+  const inventory=await fetchOfficial(monaInventoryUrl,"json",{
+    method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({database:"mona",facilities:String(spec.number)}),
+  });
+  if(!Array.isArray(inventory)||inventory.length!==6||!Array.isArray(inventory[0])||inventory[0].length>5000)
+    throw Error("Unexpected Mona booking inventory");
+  const dates=[];
+  for(const row of inventory[0]){
+    if(row?.facility!==spec.name||row.facility_city!==spec.city||
+      row.group_no!==1||row.group!=="Babysim steg 1"||row.course?.trim()!=="Babysim steg 1")continue;
+    if(row.age_min?.months!==3||row.age_max?.months!==6||row.timetable!==true||row.wait_only!==false||
+      row.group_is_product!==false||row.group_current_cust_only===true||!Array.isArray(row.prerequisites)||row.prerequisites.length||
+      !Number.isSafeInteger(row.course_no)||row.course_no<=0)continue;
+    const start=courseDay(row.course_start),end=courseDay(row.course_end);
+    const first=courseDay(row.first_timeslot_start),saleFrom=courseDay(row.web_start),saleTo=courseDay(row.web_end);
+    if(!start||!end||!first||!saleFrom||!saleTo||end<start||first<start||first>end||saleTo<saleFrom)
+      throw Error("Missing valid Mona course dates");
+    if(end>=today&&saleFrom<=today&&saleTo>=today)dates.push(end);
+  }
+  return dates.sort().at(-1);
+}
+
 export async function refreshBabysim(id, source, prior, fetchOfficial, trySource, checkedAt, today) {
   if (source.validTo && source.validTo < today) return null;
-  const { url, evidence, medleyBusinessUnitId, validTo: publishedEnd } = source;
+  const { url, evidence, medleyBusinessUnitId, monaFacility, validTo: publishedEnd } = source;
   const evidenceUrl = medleyBusinessUnitId === undefined ? url : medleyEventsUrl(medleyBusinessUnitId);
   const verified = await trySource("Babysim at " + id + " " + evidenceUrl, async () => {
+    if (monaFacility !== undefined) {
+      const validTo = await monaBabysim(monaFacility,url,fetchOfficial,today);
+      return validTo ? {url,checkedAt,validTo} : null;
+    }
     if (medleyBusinessUnitId !== undefined) {
       if (!Number.isSafeInteger(medleyBusinessUnitId) || medleyBusinessUnitId < 1) throw new Error("Invalid Medley business unit");
       const validTo = await medleyBabysim(medleyBusinessUnitId, evidenceUrl, fetchOfficial, today);
@@ -55,7 +97,7 @@ export async function refreshBabysim(id, source, prior, fetchOfficial, trySource
       : null;
   });
   if (verified !== undefined || prior?.url !== url) return verified;
-  if (medleyBusinessUnitId === undefined) {
+  if (medleyBusinessUnitId === undefined && monaFacility === undefined) {
     const validTo = [prior.validTo, publishedEnd].filter(Boolean).sort()[0];
     return !validTo || validTo >= today ? (validTo ? { ...prior, validTo } : prior) : null;
   }

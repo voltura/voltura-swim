@@ -35,3 +35,23 @@ export const danishOutdoorSeasonStatus = seasonSources.map(entry => ({
     } };
   },
 }));
+
+// The waterpark, not the wider amusement park, has its own published
+// dated 2027 season. No daily bathing clocks are published on this page.
+const djursUrl = "https://djurssommerland.dk/forlystelser/vandland/";
+danishOutdoorSeasonStatus.push({
+  id:"dk-djurs",url:djursUrl,
+  parse(html,source) {
+    const $=load(html);
+    $("script,style,noscript").remove();
+    const today=localDate.format(new Date(source.checkedAt));
+    if(normalize($("title").text())!=="Vandland - Djurs Sommerland" ||
+       normalize($("h1").text())!=="Vandland" ||
+       !normalize($("body").text()).includes("Vandland åbent 5. juni - 22. august 2027.") ||
+       today<"2026-12-31" || today>"2027-06-04") {
+      throw new Error("Djurs Vandland season needs review");
+    }
+    return {hours:[],closure:{from:"2026-12-31",to:"2027-06-04",url:djursUrl,
+      text:"Vandlandet er sæsonlukket. Operatøren angiver åbning fra 5. juni til 22. august 2027; daglige tider er ikke bekræftet."}};
+  },
+});

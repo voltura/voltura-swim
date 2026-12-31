@@ -79,7 +79,7 @@ test("Skeiðalaug 2027 checks accept only the two reviewed destinations for the 
     section.website = website;
     const page = pageFor(facility);
     assert.equal(page.url, municipal);
-    assert.deepEqual(page.rules[0].offer.prices, ["Fullorðnir 3.000 ISK", "11–18 ára 500 ISK", "0–10 ára frítt",
+    assert.deepEqual(page.rules.find(r => r.offer).offer.prices, ["Fullorðnir 3.000 ISK", "11–18 ára 500 ISK", "0–10 ára frítt",
       "67 ára og eldri og öryrkjar 1.500 ISK"]);
     assert.equal(pageFor(facility, "2026-12-31T23:59:59Z"), undefined);
   }

@@ -535,9 +535,10 @@ test("reviewed Åland and Finnish ticket articles only renew the exact service a
         { title: "Other", prices: ["95 €"], terms: [], checkedAt: item.checkedAt, url: "https://example.com/" },
       ],
     };
-    const f = { id: item.facility ?? item.section, municipalityCode: item.code, sections: [section] };
+    const f = { id: item.facility ?? item.section, name: item.owner, operator: item.operator, municipalityCode: item.code, sections: [section] };
     const market = item.section.slice(0, 2);
-    const stamps = Array.from({ length: 48 }, (_, i) => new Date(Date.parse(now) + 1_800_000 * i).toISOString());
+    const firstSlot = Math.ceil(Math.max(Date.parse(now), Date.parse(item.checkedAt)) / 1_800_000) * 1_800_000;
+    const stamps = Array.from({ length: 48 }, (_, i) => new Date(firstSlot + 1_800_000 * i).toISOString());
     const due = stamps.filter(stamp => finnishTicketPages(market, f, stamp).some(page => page.item === item));
     assert.equal(due.length, 2, section.id);
     assert.equal(Date.parse(due[1]) - Date.parse(due[0]), 43_200_000);

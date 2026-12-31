@@ -23,6 +23,36 @@ const raumaPublicSaunas=[
 }));
 
 export const saunaReviews = [
+  // The actual outdoor pool season has ended; the next opening has not
+  // been announced. These finite reviewed windows are not reopening dates.
+  ...[
+    {id:"fi-pirttikylan-maauimala",name:"Pirttikylän maauimala",code:"545",
+      url:"https://www.narpes.fi/kultur-fritid-och-unga/idrott/portom-utomhusbassang/",
+      proof:"95283e22a074f9c30654ca5b4faf1bec2b20879b66a7154c51fc9cafd350935c",
+      through:"2027-05-31",prior:"f6a4580133e485c2308cbfaeb9e476f2b2857e8675a476cffc5ca63296a08895",
+      note:"Maauimala on avoinna vain kesäkuukausina. Altaalla ja allasalueella oleskelu kaupungin ilmoittamien aukioloaikojen ulkopuolella on kielletty. Kesän 2027 aukioloaikoja ei ole vielä julkaistu."},
+    {id:"fi-tampereen-maauimala",name:"Tampereen Maauimala",code:"837",
+      url:"https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/tampereen-maauimala",
+      proof:"4e0cb1d0ae7952b850ee818e08064249c4ab304e8aecf4efaf9876f165b9da5f",
+      through:"2027-02-28",prior:"954ca485b11d732829491e38436d57010c968d61ca96a588d6a77ecfb4e8389b",
+      note:"Kaupungin mukaan maauimalan kausi 2026 on päättynyt. Kauden 2027 avaamispäivää ei ole vielä vahvistettu. Uintikeskuksen sisäaltaiden aukiolo on erillinen."},
+    {id:"fi-tapioland",name:"Tapioland",code:"208",url:"https://tapiontupa.fi/nae-ja-koe/tapioland/",
+      proof:"db0a831770334cd637023e17a8d7c31f0d1237317926d3e25574d75df41092c6",
+      through:"2027-02-28",prior:"f6a4580133e485c2308cbfaeb9e476f2b2857e8675a476cffc5ca63296a08895",
+      note:"Julkaistu maauimalan kesäkausi 2026 päättyi 5.8.2026. Uutta kautta ei ole ilmoitettu. Tapion Tuvan ravintolan aukioloajat eivät koske allasaluetta."}
+  ].map(({note,...review})=>({...review,environment:"outdoor",entry:"- - - - - - -",entryLabel:"Sisäänpääsy maauimalaan",
+    sessions:[{label:"Maauimala, kausisulku",times:"- - - - - - -",waterOpen:true,notes:[note]}]})),
+  {
+    id:"fi-keinonkankaan-maauimala",name:"Keinonkankaan maauimala",code:"791",environment:"outdoor",
+    url:"https://www.suomi.fi/palvelut/palvelupiste/keinonkankaan-maauimala-rantsila-siikalatvan-kunta/900211d4-8a02-4c46-981d-3e813e17483f",
+    proof:"f563198c8bcc36ac7ee62c79f9e70b0e41346d9f13c12ef8fc70507b48fb87ac",
+    supplement:{url:"https://siikalatva.fi/vapaa-aika/liikuntapalvelut/uimapaikat/",proof:"7914fdd2b12acb7860731ae10c5170cd8e07049763b3ecd655844dd087421095"},
+    prior:"f6a4580133e485c2308cbfaeb9e476f2b2857e8675a476cffc5ca63296a08895",through:"2027-01-31",
+    sessions:[{label:"Avantouintipaikka",times:"0-24 0-24 0-24 0-24 0-24 0-24 0-24",waterOpen:true,
+      notes:["Kunnan palvelupaikkatiedon mukaan avoinna ympäri vuorokauden. Kunta vahvistaa talviuintipaikan ja lämpimän pukutilan; pukutilan avain on avainlokerossa, jonka koodin saa virka-aikana kunnalta. Vesivessat toimivat vain kesäisin. Pukutilan erillisiä aukioloaikoja ei ole ilmoitettu."]}],
+    normal:["2026-12-31","2027-01-01","2027-01-06"],
+  },
+
   {
     id:"fi-sannan-sauna-helsinki",name:"Sannan sauna",code:"091",environment:"indoor",
     url:"https://kaupunginosat.fi/vuosaari/sannan-sauna/",
@@ -517,11 +547,12 @@ export const saunaReviews = [
     proof: "fd82e4872670d1825ce2566be617c1518561c1f2183e09da09abce9e4471d443",
     supplement: { url: "https://www.cafekuusijarvi.fi/", proof: "f36b08fb76100b948f597bd371d0fd69491c5b6e5805b86fd3f56e4887a585bb" },
     prior: "e057218ec9552e618ebcbaf57756506ef0c6980909f7cde23939391f785c4b98",
+    currentPrior:["4e59130f31ed50acebec2dc671b7c758b159c0f07ef7c7c61f0f2a421046e6d1"],
     through: "2027-01-31",
     sessions: [
-      { label: "Sähkösaunat", times: "9-20.30 9-20.30 9-20.30 9-20.30 9-20.30 9-20.30 9-20.30", notes: ["Saunat ovat lämpiminä klo 20.30 asti. Tiloista tulee poistua klo 21 mennessä. Sisään pääsee älyrannekkeella."] },
-      { label: "Pieni savusauna", times: "13-20.30 13-20.30 13-20.30 13-20.30 13-20.30 13-20.30 13-20.30", notes: ["Lipunmyynti alkaa klo 12.30."] },
-      { label: "Iso rantasavusauna sekä Havu ja Pihka", times: "14-20.30 14-20.30 14-20.30 14-20.30 14-20.30 14-20.30 14-20.30", notes: ["Lipunmyynti alkaa klo 13.30."] },
+      { label: "Sähkösaunat", waterOpen:true, times: "9-20.30 9-20.30 9-20.30 9-20.30 9-20.30 9-20.30 9-20.30", notes: ["Saunat ovat lämpiminä klo 20.30 asti. Tiloista tulee poistua klo 21 mennessä. Sisään pääsee älyrannekkeella."] },
+      { label: "Pieni savusauna", waterOpen:true, times: "13-20.30 13-20.30 13-20.30 13-20.30 13-20.30 13-20.30 13-20.30", notes: ["Lipunmyynti alkaa klo 12.30."] },
+      { label: "Iso rantasavusauna sekä Havu ja Pihka", waterOpen:true, times: "14-20.30 14-20.30 14-20.30 14-20.30 14-20.30 14-20.30 14-20.30", notes: ["Lipunmyynti alkaa klo 13.30."] },
     ],
     entry: "9-20 9-20 9-20 9-20 9-20 9-20 9-20",
   },
@@ -805,9 +836,10 @@ export const saunaReviews = [
     url: "https://rauhasauna.fi/sauna-ja-lounge/paasymaksut/",
     proof: "fc68579f3e99c584e5e203ad45167aa3cdce287a164542974c9dab484448a157",
     prior: "df9dfe371a461b2b75193a76a5ac1efbc3e89496f6ec62533f8c410e17b29ebb",
+    additionalPrior:["c28887048badeffb4eff9c859e6c4bc212a6ab89d4634aace0e0b4090a1dfd2c"],
     through: "2027-01-31",
     sessions: [
-      { label: "Yleinen saunavuoro", times: "15-22 7-10+15-22 15-22 15-22 15-23 11-18 11-22", notes: ["Lauantaisin avoinna klo 23 asti vain erillisellä ilmoituksella."] },
+      { label: "Yleinen saunavuoro", waterOpen:true, times: "15-22 7-10+15-22 15-22 15-22 15-23 11-18 11-22", notes: ["Lauantaisin avoinna klo 23 asti vain erillisellä ilmoituksella."] },
     ],
     changes: { "2026-12-31": "12-24", "2027-01-01": "0-0.30+12-23", "2027-01-02": "11-20", "2027-01-06": "11-22" },
   },
@@ -1191,9 +1223,10 @@ export const saunaReviews = [
     url: "https://strandis.fi/experience/winter-bath",
     proof: "00c3883214d92386034d3ee2189706c87e066cff7e8b991061f2c6cc16d42120",
     prior: "f6a4580133e485c2308cbfaeb9e476f2b2857e8675a476cffc5ca63296a08895",
-    through: "2027-01-31",
+    additionalPrior:["85ce42b934afc8e588ecfa454651190bcf3c15371d5e0e3d55dbd5d459acccc9"],
+    through: "2027-04-30",
     sessions: [
-      { label: "Talviuinti ja sauna", times: "14-20.30 14-16.30/women+16.30-20.30 14-20.30 14-20.30 14-20.30 11-12/women+12-18 ?", notes: ["Vuoroille ei tarvitse varata paikkaa. Tiistaisin klo 14–16.30 ja lauantaisin klo 11–12 vain naisille."] },
+      { label: "Talviuinti ja sauna", waterOpen:true, times: "14-20.30 14-16.30/women+16.30-20.30 14-20.30 14-20.30 14-20.30 11-12/women+12-18 ?", notes: ["Vuoroille ei tarvitse varata paikkaa. Tiistaisin klo 14–16.30 ja lauantaisin klo 11–12 vain naisille."] },
     ],
     changes: { "2026-12-30": "12-20.30", "2026-12-31": "12-18.30", "2027-01-01": "-" },
   },
