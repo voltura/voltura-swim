@@ -1,7 +1,7 @@
 import { isDeepStrictEqual } from "node:util";
 import { finnishTicketDocuments } from "./fi-ticket-documents.mjs";
 import { finnishTicketPages, finnishTicketMigrationAge } from "./fi-ticket-pages.mjs";
-import { finnishPlainAdmissionSource } from "./fi-browser-source.mjs";
+import { finnishDirectMunicipalAdmissionSource, finnishPlainAdmissionSource } from "./fi-browser-source.mjs";
 
 const halfHourMs = 30 * 60 * 1000;
 const recoveryAgeMs = 18 * 60 * 60 * 1000;
@@ -40,7 +40,8 @@ export function finnishAdmissionRecoveryGroups(candidate, checkedAt, limit = FI_
       const {adapter,page} = entry;
       // Document bundles and other custom/browser readers keep their ordinary
       // schedule. Only the explicitly reviewed direct migration is eligible.
-      if (page.readDocument || !finnishPlainAdmissionSource(page.url)) continue;
+      if (page.readDocument || !(finnishPlainAdmissionSource(page.url) ||
+          adapter === "finnishTicket" && finnishDirectMunicipalAdmissionSource(page.url))) continue;
       const customRead = page.item.read !== undefined;
       if (customRead && (page.item.recoveryRead !== "direct" ||
           page.sectionId !== "fi-apparan-rantasauna-hameenlinna")) continue;
@@ -81,7 +82,7 @@ export function finnishAdmissionRecoveryGroups(candidate, checkedAt, limit = FI_
   for(let i=0;i<sorted.length&&selected.length<limit;i++){
     const [url,entries]=sorted[(start+i)%sorted.length];
     const due=entries.filter(entry=>Date.parse(checkedAt)-entry.at>=recoveryAgeMs);
-    if(due.length)selected.push({url,entries:due});
+    if(due.length)selected.push({url,entries:due,...(finnishDirectMunicipalAdmissionSource(url)?{directMunicipal:true}:{})});
   }
   // A shortened pass still starts the same first ordinary source, even on a
   // custom cadence; the custom migration must not starve its rotation.
@@ -108,5 +109,23 @@ export function boundedApparaRecoveryFetch(fetchImpl, until, canStartSource) {
     signal.throwIfAborted();
     count++;
     return fetchImpl(url,{...options,signal:options.signal ? AbortSignal.any([signal,options.signal]) : signal});
+  };
+}
+
+// The reviewed Finnish-header representation is a single direct public GET.
+// Enforce the remaining recovery deadline over response body consumption,
+// reject redirects/other URLs and never allow a second request.
+export function boundedMunicipalRecoveryFetch(fetchImpl, url, until, canStartSource) {
+  if (!finnishDirectMunicipalAdmissionSource(url)) throw Error("Unexpected municipal recovery source");
+  const signal=AbortSignal.timeout(Math.max(0,Math.floor(until-performance.now())));
+  let started=false;
+  return (destination,options={})=>{
+    if (started || String(destination)!==url || options.method && options.method!=="GET" ||
+        options.body || performance.now()>=until || !canStartSource()) {
+      throw Error("Municipal recovery request budget reached");
+    }
+    signal.throwIfAborted();
+    started=true;
+    return fetchImpl(destination,{...options,signal:options.signal ? AbortSignal.any([signal,options.signal]) : signal});
   };
 }

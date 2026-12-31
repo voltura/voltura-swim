@@ -1,5 +1,15 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  { sectionId:"no-sivdammen-helsebasseng",
+    destination:["Sivdammen helsebasseng","Time kommune","1121","Sivdammen helsebasseng","Røyrvika 10, 4340 Bryne, Norge","indoor",false],
+    url:"https://www.time.kommune.no/tenester/kultur/symjehallar/sivdammen-helsebasseng/",checkedAt:"2026-12-31T16:33:48.644Z",digest:"d2fdaa73777fc166f3d8116edde2147bcb1fc382495b8e23ac0cd73243d60c7f",
+    visitProof:"Grunna låg kapasitet i bassenget er det ikkje mogleg å bada meir enn ein time. Ny badeøkt startar kvar heile time.",
+    note:"Maks éin time i bassenget. Ny badeøkt startar kvar heile time. Betal med kort i døra eller kjøp billett på førehand. Billettar til familiebading onsdag, laurdag og sundag vert lagde ut måndag kl. 12 for éi veke om gongen. Andre badetimar vert lagde ut for kvart halvår; sjekk aktuelle tider og ledig kapasitet før besøk." },
+  { sectionId:"no-austevollbadet",website:"https://www.austevollbadet.no/",
+    destination:["Austevollbadet","Austevollbadet","4625","Austevollbadet","Prestanesvegen 51, 5392 Storebø","indoor",false],
+    url:"https://www.austevollbadet.no/badereglar",checkedAt:"2026-12-31T16:33:02.797Z",digest:"054948d2bc2991305b3d6bf346d16c3d9bd3d2a3d8f533f688165b6c0f4fb44b",
+    visitLinkTitle:"Badereglar og tryggleik",visitProof:"Du må vera 12 år og symjedyktig for å bade aleine i Austevollbadet.",
+    note:"Du må vere minst 12 år og symjedyktig for å bade åleine. Born under 12 år må ha med ein symjedyktig person over 18 år; ein slik vaksen kan ha med maks tre born under 12 år eller tre personar som ikkje kan symje. I hovudbassenget kan ingen ikkje-symjedyktige vere åleine. Bleieborn må bruke badebleie med tett lag utanpå. Fotografering er forbode i dusj-, garderobe- og bassengområda. Sjå badereglane for WiBit og andre aktivitetar." },
   // The operator redesigned its public page. Its earlier price/time details
   // are no longer displayed; keep the prior source, but flag the uncertainty.
   ...[undefined,{url:"https://www.tritonlillestrom.no/folkebad",checkedAt:"2026-12-11T15:46:36.177Z"}].map(prior=>({

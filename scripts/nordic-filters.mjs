@@ -16,7 +16,7 @@ import { finnishVisitorPages, applyFinnishVisitorPage } from "./fi-visitor-pages
 import { lipasPage, applyLipasPage } from "./lipas-filters.mjs";
 import { applyNordicReviewedArticle, nordicReviewedArticles } from "./nordic-reviewed-articles.mjs";
 import { mariebadDocuments, verifyMariebadDocument } from "./aland-mariebad-documents.mjs";
-import { fetchFinnishPage } from "./fi-browser-source.mjs";
+import { fetchFinnishAdmissionRecoveryPage, fetchFinnishPage } from "./fi-browser-source.mjs";
 import { validateMarketCatalogue } from "./market-catalogue.mjs";
 import { spaFilterSources, applySpaFilters } from "./fi-spa-filters.mjs";
 import { amenityPages, applyAmenityPage } from "./nordic-amenity-pages.mjs";
@@ -33,7 +33,7 @@ export async function refreshNordicFilters({ independentOnly = false, candidate,
   sharedDownload, ordinaryDownload, requiredPage, fetchImpl, finnishFailures, danishFailures, norwegianFailures, icelandFailures, report, onDanishFilterSource,
   recoveryPages, recoveryAttempted }) {
   const { market } = candidate;
-  let articleReader = recoveryPages ? fetchNordicSource : ({ fi: fetchFinnishPage, is: fetchIcelandicArticle, no: fetchNorwegianArticle }[market] ?? fetchNordicSource);
+  let articleReader = recoveryPages ? fetchFinnishAdmissionRecoveryPage : ({ fi: fetchFinnishPage, is: fetchIcelandicArticle, no: fetchNorwegianArticle }[market] ?? fetchNordicSource);
   const section = facility.sections[0];
   const copenhagenFilters = copenhagenPoolFilterSource(market, facility, section);
   const aarhusFilters = aarhusPoolFilterSource(market, facility, section);

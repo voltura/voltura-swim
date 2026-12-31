@@ -19,6 +19,17 @@ export const outdoorClosureSpecs=[
   website:"https://palvelukartta.hel.fi/fi/unit/41047",url:"https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/uimarannat/maauimalat/uimastadion",title:"Uimastadion | Helsingin kaupunki",proof:"8fd996716a71aacba7d1386068370c113f7ceea356ddea3cd5c3ed684f03807d",evidence:"Kiitos kesästä 2026!",through:"2027-04-30",
   extraUrl:stadiumProject,extraTitle:"Uimastadionin allasalueen peruskorjaus | Helsingin kaupunki",extraProof:"a87941a1b8bd9706a5f30252b4eb53a2c3610f855d4154b30f2ba0385212888c",extraEvidence:"Uimastadion on tavoitteena avata yleisölle toukokuussa 2027.",
   note:"Uimastadion on suljettu allasalueen peruskorjauksen vuoksi. Tavoitteena on avata yleisölle toukokuussa 2027; tarkkaa avauspäivää ei ole vahvistettu."},
+ {id:"fi-otanmaen-maauimala",name:"Otanmäen maauimala",operator:"Kajaani",code:"205",lipas:98172,address:"Rullaajantie 4, 88200 OTANMÄKI",point:[64.1075309277131,27.1026321867076],
+  url:"https://kajaani.fi/kulttuuri-ja-liikunta/liikunta/ulkoliikuntapaikat/otanmaen-maauimala/",title:"Otanmäen maauimala | Kajaani",
+  proof:"3005b250db1d5554919815e52e4e772e8f625c39d3ece70e4aa5b4a9f6333343",evidence:"palvelee iltapäivisin koulujen kesäloman ajan.",through:"2027-01-31",
+  note:"Otanmäen maauimala palvelee koulujen kesäloman aikana ja on talvikaudella suljettu. Vuoden 2027 tarkkoja aukioloaikoja ei ole julkaistu."},
+ {id:"fi-kumpulan-maauimala",name:"Kumpulan maauimala",operator:"Helsinki",code:"091",lipas:98177,address:"Allastie 1, 00560 Helsinki",point:[60.208602800813686,24.958114566282497],
+  website:"https://liikunta.hel.fi/fi/pages/liikuntapaikat/uimahallit",url:"https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/uimarannat/maauimalat/kumpulan-maauimala",
+  title:"Kumpulan maauimala | Helsingin kaupunki",proof:"5d37c5455670ca4588820f5fa818638e829fa9bd81e23c75c36c208f58c04774",evidence:"Kesällä Kumpulan maauimala on avoinna 25.5.-21.8.2026.",through:"2027-01-31",
+  extraUrl:"https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/uimarannat/maauimalat",extraTitle:"Maauimalat | Helsingin kaupunki",
+  extraProof:"b6d64d4ca2b48bc895a4b7aed44bda8fc29e081ac0af8118f3f1057d205a6aa5",extraEvidence:"Uimastadion ja Kumpulan maauimala. Maauimalat ovat auki kesäisin.",
+  note:"Kumpulan maauimala palvelee kesäisin ja on talvikaudella suljettu. Vuoden 2027 tarkkoja aukioloaikoja ei ole julkaistu. Ulkokuntosali on avoinna erikseen ympäri vuoden."},
+
 ];
 const website=s=>s.website??s.url;
 const checked=(s,now)=>Number.isFinite(Date.parse(s?.checkedAt))&&Date.parse(s.checkedAt)<=+new Date(now);

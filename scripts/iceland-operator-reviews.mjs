@@ -276,6 +276,16 @@ export const icelandOperatorAmenities = [
     absent: ["babysim"],
   },
   {
+    sectionId: "is-hilton-reykjavik-spa",
+    destination: ["Hilton Reykjavík Spa","Hilton Reykjavík Nordica","0000","Hilton Reykjavík Spa","Suðurlandsbraut 2, 108 Reykjavík","mixed",false],
+    url: "https://www.hiltonreykjavikspa.is/en/spa",
+    checkedAt: "2026-12-31T16:25:00.000Z",
+    digest: "3e75c613235e0a4dc7b8b788f416accfc38c4d5a22aef7cada3930c2d0b9b3ee",
+    amenities:{cafe:"Enhance your relaxation with wine, beer, or soda in the hot tubs, or refuel post-workout with our energizing smoothies."},
+    visitLinkTitle:"Drykkir og boozt í heilsulindinni",
+    visitProof:"or refuel post-workout with our energizing smoothies.",
+  },
+  {
     sectionId: "is-hvammsvik",
     destination: ["Sjóböðin í Hvammsvík","","1606","Sjóböðin í Hvammsvík","Hvammsvík, 276 Mosfellsbæ","outdoor",false],
     website: "https://hvammsvik.com/",

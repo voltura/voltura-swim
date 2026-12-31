@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { load } from "cheerio";
 import { fetchNordicSource } from "./nordic-source-resilience.mjs";
+import { fetchSourceResponse, readSourceResponse } from "./source-response.mjs";
 import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
 import { arcticForestSpaTicket } from "./fi-arctic-forest-spa-ticket.mjs";
 
@@ -10,16 +11,10 @@ const product = "https://verkkokauppa.appara.fi/api/Pages/appara/tuotteet/saunav
 const harriniva = "https://harriniva.fi/en/arctic-sauna-world/";
 const channel = "8e257c5b-fc54-4242-a659-5a51941d9ba8";
 const arctic = "https://widgets.bokun.io/online-sales/" + channel + "/experience/240249";
-const widget = "/widgets/" + channel;
-const activity = widget + "/activity/240249";
+const activity = "https://widgets.bokun.io/widgets/" + channel + "/activity/240249";
 const through = "2027-04-11";
 const day = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Helsinki" });
-const english = options => new Intl.DateTimeFormat("en-GB", { ...options, timeZone: "UTC" });
-const longDate = english({ dateStyle: "long" });
-const weekday = english({ weekday: "short" });
-const month = english({ month: "long", year: "numeric" });
 const sha256 = value => createHash("sha256").update(value).digest("hex");
-const normalize = text => text.normalize("NFC").replace(/\s+/gu, " ").trim();
 
 function exactSource(url, type, fetchImpl) {
   return fetchNordicSource(url, { retries: 0, timeoutMs: 8000, fetchImpl: async (target, options) => {
@@ -92,130 +87,82 @@ function sampleDays(checkedAt) {
   return result;
 }
 
-function verifyArctic(proof, checkedAt) {
-  if (proof?.checkedAt !== checkedAt || proof?.operator !== resortArticle ||
-      proof.intro !== "a9661b30c161c53db5ea8acf87e2f752b97f58735a9fac753df32a3329d1e738" ||
-      typeof proof.quote !== "string" || proof.quote.length > 3000) return false;
-  const [detail, calendar, extra] = proof.quote.split(" Back to calendar Choose a date ");
-  const participants = "Adults Age 12+ 1 Children Age 4 - 11 1 ";
-  const date = sampleDays(checkedAt).find(d => detail.startsWith(participants + longDate.format(d) + " Choose a time "));
-  if (!date || !calendar || extra !== undefined) return false;
-  const times = detail.slice((participants + longDate.format(date) + " Choose a time ").length).split(" ");
-  if (!times.every(time => /^(?:[01]\d|2[0-3]):[0-5]\d$/u.test(time))) return false;
-  let rest = calendar;
-  const header = month.format(date) + " Mon Tue Wed Thu Fri Sat Sun ";
-  if (!rest.startsWith(header)) return false;
-  rest = rest.slice(header.length);
-  const count = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 0)).getUTCDate();
-  for (let i = 1; i <= count; i++) {
-    if (!rest.startsWith(i + " ")) return false;
-    rest = rest.slice(String(i).length + 1);
-    if (rest.startsWith("€ 72.00 ")) rest = rest.slice("€ 72.00 ".length);
-    else if (i === date.getUTCDate()) return false;
+const arcticRate=1252798, adultId=176639, childId=15981;
+const eur=(value,amount)=>value?.amount===amount&&value.currency==="EUR";
+const pair='{"pricingCategories":[{"id":176639,"quantity":1},{"id":15981,"quantity":1}]}';
+
+function validArcticActivity(a){
+  return a?.id===240249&&a.actualId===240249&&a.title===" Arctic Sauna World"&&
+    a.vendor?.id===2513&&a.vendor.title==="Harriniva Hotels & Safaris"&&a.privateActivity===false&&
+    a.bookingType==="DATE_AND_TIME"&&a.minAge===0&&a.duration===2&&a.durationType==="HOURS"&&
+    a.defaultRateId===arcticRate&&a.rates?.length===1&&a.rates[0].id===arcticRate&&
+    a.pricingCategories?.length===2&&a.pricingCategories.every((p,i)=>i===0
+      ? p.id===adultId&&p.title==="Adults"&&p.defaultCategory===true&&p.minAge===12&&p.maxAge===0
+      : p.id===childId&&p.title==="Children"&&p.defaultCategory===false&&p.minAge===4&&p.maxAge===11)&&
+    a.nextDefaultPrice===45&&eur(a.nextDefaultPriceMoney,45);
+}
+function verifyArctic(proof,checkedAt){
+  const dates=sampleDays(checkedAt);
+  const a=proof?.activity,c=proof?.calendar;
+  if(!dates.length||proof?.checkedAt!==checkedAt||proof.operator!==resortArticle||!validArcticActivity(a)||
+    c?.rateInfos?.length!==1||c.rateInfos[0].rateId!==arcticRate||c.rateInfos[0].available!==true||!Array.isArray(c.weeks))return false;
+  const allowed=new Set(dates.filter(d=>d.getUTCFullYear()===c.year&&d.getUTCMonth()+1===c.month).map(d=>d.valueOf()));
+  const days=c.weeks.flatMap(w=>w?.days??[]);
+  return days.some(d=>{
+    if(!d||!allowed.has(d.dateObj)||days.filter(x=>x?.dateObj===d.dateObj).length!==1||
+      d.activityAvailabilityStatus!=="AVAILABLE"||d.totalPriceByRate?.length!==1||!Array.isArray(d.availabilities))return false;
+    const p=d.totalPriceByRate[0];
+    return p.rateId===arcticRate&&p.price==="€72.00"&&eur(p.priceDetails,72)&&
+      p.originalPrice==="€72.00"&&p.hasDiscount===false&&eur(p.additionalItemsPriceDetails,0)&&
+      p.priceByPricingCategory?.length===2&&p.priceByPricingCategory.every((v,i)=>i===0
+        ? v.pricingCategoryId===adultId&&v.categoryPrice==="€45.00"&&v.categoryTotalPrice==="€45.00"
+        : v.pricingCategoryId===childId&&v.categoryPrice==="€27.00"&&v.categoryTotalPrice==="€27.00")&&
+      d.availabilities.some(v=>{
+        const x=v.activityAvailability;
+        return v.closed===false&&v.availabilityCount>=2&&x?.activityId===240249&&x.availabilityStatus==="AVAILABLE"&&
+          x.minParticipants===1&&x.minParticipantsToBookNow===1&&x.ratesAvailable?.includes(arcticRate);
+      });
+  });
+}
+async function arcticJson(url,options,fetchImpl){
+  const r=await fetchSourceResponse(url,{...options,signal:AbortSignal.timeout(6000),headers:{
+    "User-Agent":"VolturaSwim/1.0 (+https://swim.voltura.se)",...options.headers,
+  }},(target,init)=>{
+    if(target.href!==url)throw Error("Unexpected Arctic Sauna World API redirect");
+    return fetchImpl(target.href,init);
+  });
+  if(r.status!==200||r.url!==url||r.redirected||r.headers.has("refresh")||
+    r.headers.get("content-type")?.split(";")[0].trim()!=="application/json"||Number(r.headers.get("content-length"))>2000000){
+    await r.body?.cancel();throw Error("Unexpected Arctic Sauna World API response");
   }
-  // Match the itemised ticket, its date and the full total. A different
-  // currency, a surcharge or a price from a neighbouring day is insufficient.
-  const before = "Showing prices in EUR (Euro) Booking Summary TEAR HERE Arctic Sauna World Adults:1 x €45.00 Children:1 x €27.00 ";
-  const after = " " + weekday.format(date) + ", " + longDate.format(date) + " Total: €72.00 Add to cart Powered by";
-  return times.some(time => rest === before + time + after);
+  const text=await readSourceResponse(r,"text");
+  if(text.length>2000000)throw Error("Oversized Arctic Sauna World availability");
+  return JSON.parse(text);
 }
 
-// The widget requests public availability by month, using a count of guests.
-// Never forward its separate shopping-cart request, analytics or any booking.
-const oneAdult = '{"pricingCategories":[{"id":176639,"quantity":1}]}';
-const pair = '{"pricingCategories":[{"id":176639,"quantity":1},{"id":15981,"quantity":1}]}';
-const calendarPath = date => activity + "/" + date.getUTCFullYear() + "/" + (date.getUTCMonth() + 1);
-
-export function arcticPriceRequest(request, paths) {
-  const target = new URL(request.url());
-  if (target.protocol !== "https:" || target.port || target.username || target.password || request.redirectedFrom()) return false;
-  const get = request.method() === "GET";
-  if (request.isNavigationRequest()) return get && target.href === arctic;
-  const type = request.resourceType();
-  if (target.hostname === "static.bokun.io") return get && type === "script" && !target.search &&
-    /^\/(?:[0-9]+|OnlineSalesAvo|OnlineSalesRenderer|OnlineSalesContent|WidgetProductPageChunk)\.[0-9a-f]{20}\.js$/u.test(target.pathname);
-  if (target.hostname !== "widgets.bokun.io" || !["xhr", "fetch"].includes(type) ||
-      ![...target.searchParams.keys()].every(k => ["availabilityRequired", "currency", "sessionId", "lang"].includes(k))) return false;
-  const path = target.pathname;
-  if (get) return ["/locales/en-GB/frontend.json", widget + "/mainConfig/false", widget + "/config/conversionRate",
-    activity, activity + "/options"].includes(path);
-  if (request.method() !== "POST" || type !== "xhr") return false;
-  return path === activity + "/-1/-1" ? request.postData() === '{"pricingCategories":[]}' :
-    paths.has(path) && [oneAdult, pair].includes(request.postData());
-}
-
-async function quoteArctic(checkedAt, dates) {
-  const today = new Date(day.format(Date.parse(checkedAt)));
-  const paths = new Set([today, ...dates].map(calendarPath));
-  const { chromium } = await import("playwright");
-  const browser = await chromium.launch({ timeout: 8000 });
-  const timer = setTimeout(() => browser.close().catch(() => {}), 20000);
-  try {
-    const page = await browser.newPage({ serviceWorkers: "block", acceptDownloads: false,
-      locale: "en-GB", timezoneId: "Europe/Helsinki" });
-    page.setDefaultTimeout(6000);
-    let requests = 0, bytes = 0;
-    await page.context().routeWebSocket("**/*", socket => socket.close());
-    await page.context().route("**/*", async route => {
-      try {
-        const request = route.request();
-        if (request.frame() !== page.mainFrame() || !arcticPriceRequest(request, paths) || ++requests > 75)
-          return await route.abort();
-        const response = await route.fetch({ maxRedirects: 0, timeout: 6500 });
-        try {
-          if (response.status() !== 200 || response.url() !== request.url() ||
-              response.headers().refresh !== undefined || Number(response.headers()["content-length"]) > 6000000)
-            return await route.abort();
-          bytes += (await response.body()).length;
-          if (bytes > 9000000) return await route.abort();
-          await route.fulfill({ response });
-        } finally { await response.dispose(); }
-      } catch { await route.abort().catch(() => {}); }
-    });
-    const res = await page.goto(arctic, { waitUntil: "domcontentloaded", timeout: 10000 });
-    if (res?.status() !== 200 || res.url() !== arctic || !/^text\/html\b/iu.test(res.headers()["content-type"] ?? ""))
-      throw Error("Unexpected Arctic Sauna World response");
-    // Selecting a date and time displays an itemised price before checkout.
-    // Wait for the calendar for *both* participants before reading any dates.
-    const priced = async (control, date) => {
-      await Promise.all([
-        page.waitForResponse(r => r.status() === 200 && new URL(r.url()).pathname === calendarPath(date) &&
-          r.request().postData() === pair),
-        control.click(),
-      ]);
-      await page.getByTestId("Children-selector").getByTestId("total-selected").filter({ hasText: /^1$/u }).waitFor();
-      await page.locator(".CalendarHeader").getByText(month.format(date), { exact: true }).waitFor();
-    };
-    await priced(page.getByTestId("Children-selector").getByTestId("plus-button"), today);
-    const available = page.locator('button[data-testid="Available"]:enabled, button[data-testid="SellingOut"]:enabled');
-    let current = today;
-    for (const date of dates) {
-      if (calendarPath(date) !== calendarPath(current)) {
-        await priced(page.getByRole("button", { name: "Go forward 1 month" }), date);
-        current = date;
-      }
-      const cell = available.filter({ has: page.getByTestId("day-of-month-" + date.getUTCDate()) });
-      if (await cell.count() !== 1) continue;
-      await cell.click();
-      await page.locator('button[data-testid="start-time-button"]:enabled').first().click();
-      await page.getByTestId("summary-date").waitFor();
-      const text = await page.locator("body").innerText();
-      if (page.url() !== arctic || (await page.title()).trim() !== "Arctic Sauna World" ||
-          text.length > 20000 || bytes > 9000000 || requests > 75) break;
-      const [intro, quote, extra] = normalize(text).split(" Participants ");
-      if (!quote || extra !== undefined) break;
-      return { intro: sha256(intro), quote };
-    }
-    throw Error("Missing Arctic Sauna World public price for a nearby date");
-  } finally {
-    clearTimeout(timer);
-    await browser.close();
+// The same public Bókun product/calendar JSON that powers the displayed
+// booking quote. No browser, client credentials, cart or checkout. At most
+// one product GET and two monthly read-only availability POSTs.
+export async function fetchArcticAvailability(checkedAt,fetchImpl,canStartSource){
+  const dates=sampleDays(checkedAt);
+  if(!dates.length||!canStartSource())throw Error("Missing Arctic Sauna World review budget");
+  const {activity:a}=await arcticJson(activity+"?availabilityRequired=true&currency=EUR&lang=EN",{},fetchImpl);
+  if(!validArcticActivity(a))throw Error("Arctic Sauna World product changed");
+  const months=new Set(dates.map(d=>d.getUTCFullYear()+"/"+(d.getUTCMonth()+1)));
+  for(const month of months){
+    if(!canStartSource())throw Error("Arctic Sauna World review budget reached");
+    const {calendar}=await arcticJson(activity+"/"+month+"?currency=EUR&lang=EN",{
+      method:"POST",headers:{"content-type":"application/json"},body:pair,
+    },fetchImpl);
+    const proof={checkedAt,operator:resortArticle,activity:a,calendar};
+    if(verifyArctic(proof,checkedAt))return proof;
   }
+  throw Error("No matching Arctic Sauna World nearby two-person price");
 }
 
 async function readArctic({ url, html, checkedAt, canStartSource, fetchImpl, ordinaryDownload, readPage }) {
   const dates = sampleDays(checkedAt);
-  if (url !== arctic || !ordinaryDownload || fetchImpl !== globalThis.fetch || !dates.length ||
+  if (url !== arctic || !ordinaryDownload || typeof fetchImpl !== "function" || !dates.length ||
       typeof html !== "string" || html.length > 200000 ||
       nordicPageFingerprint(html, url).digest !== "ff51fc828805dc061b607078729b9549dbff8a1926663669f8b8f6c5de0a0250" ||
       !canStartSource()) throw Error("Unexpected Arctic Sauna World ticket page");
@@ -225,7 +172,7 @@ async function readArctic({ url, html, checkedAt, canStartSource, fetchImpl, ord
   if (!load(official)('a[href="' + arctic + '"]').length ||
       operator !== resortArticle ||
       !canStartSource()) throw Error("Arctic Sauna World terms or booking link changed");
-  return { checkedAt, operator, ...await quoteArctic(checkedAt, dates) };
+  return { ...await fetchArcticAvailability(checkedAt, fetchImpl, canStartSource), operator };
 }
 
 const originalAppara = { title: "Kertalippu", prices: ["Kertalippu 8,90 €/hlö (1 h, sama aikuisille ja lapsille, max 12 hlö/vuoro; etusivulla alk. 8,90 €)"], terms: ["Sauna lämpimänä keskiviikosta sunnuntaihin; yleiset sekasaunavuorot kaikille halukkaille, paikka varataan etukäteen varauskalenterista.", "Varauskalenterista saa koodin sähkölukkoon ja alakerran pukuhuoneisiin; saunalla ei ole henkilökuntaa.", "Tarkat vuoroajat ja hinnat varauskalenterissa.", "5 ja 10 kerran sarjaliput edullisemmin (hintoja ei julkaistu sivulla).", "Vuoroajat vain varauskalenterissa — aukioloajat tuntemattomat, tarkista 20.–22.12."] };

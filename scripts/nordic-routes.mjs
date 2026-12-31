@@ -1,3 +1,5 @@
+import {vollaHolidayRoute} from "./norwegian-volla-holiday.mjs";
+import { adlonGuestRoute, adlonId } from "./aland-adlon-guest-hours.mjs";
 import { vandhallaYearEndRoute } from "./danish-vandhalla-yearend.mjs";
 import { glamsbjergBudgetRoute } from "./glamsbjerg-closure-budget.mjs";
 import { islevPublicRoute } from "./islevbadet-public-hours.mjs";
@@ -105,6 +107,7 @@ export function nordicRoute(market, facility, now, frederiksbergInScope) {
   const section = facility.sections[0];
   if (market === "ax" && isReviewedAlandSite(facility.id) && !matchesAlandSite(facility)) return;
   if (market === "ax" && facility.id === "ax-karingsund-resort") return karingsundSeasonRoute(facility, now);
+  if (market === "ax" && facility.id === adlonId) return adlonGuestRoute(facility,now);
   if (market === "ax" && facility.id === "ax-havsvidden-poolhus") return havsviddenRoute(facility, now);
   const finnishCity = market === "fi" && finnishCityPoolUrl(facility.id);
   const oulu = market === "fi" && ouluPoolUrl(facility.id);
@@ -140,7 +143,7 @@ export function nordicRoute(market, facility, now, frederiksbergInScope) {
   const finstrom = market === "ax" && facility.id === "ax-alands-idrottscenter" && section.website === godby;
   const drammen = market === "no" && drammenPools.get(facility.id);
   const norwegian = market === "no"
-    ? aukraJanuaryRoute(facility,now) ?? roykenbadetJanuaryRoute(facility,now) ?? oygardenJanuaryRoute(facility,now) ?? kippermoenCurrentRoute(facility,now) ?? meloyCurrentRoute(facility,now) ?? austrattCurrentRoute(facility,now) ?? bjorkebadetYearEndRoute(facility,now) ?? nittedalCalendarRoute(facility,now) ?? tromsoCalendarRoute(facility,now) ?? solaCurrentRoute(facility,now) ?? lambertseterCurrentRoute(facility,now) ?? kragero2027Route(facility,now) ?? vannkantenCurrentRoute(facility,now) ?? jessheimCurrentRoute(facility,now) ?? brattvagWinterRoute(facility,now) ?? theWellHolidayRoute(facility,now) ?? nordnesCurrentRoute(facility,now) ?? aquaramaWinterRoute(facility,now) ?? oppkokRoute(facility,section,now) ?? skienSeasonalRoute(facility,section,now) ?? norwegianWinterRoute(facility.id, now) ??
+    ? vollaHolidayRoute(facility,now) ?? aukraJanuaryRoute(facility,now) ?? roykenbadetJanuaryRoute(facility,now) ?? oygardenJanuaryRoute(facility,now) ?? kippermoenCurrentRoute(facility,now) ?? meloyCurrentRoute(facility,now) ?? austrattCurrentRoute(facility,now) ?? bjorkebadetYearEndRoute(facility,now) ?? nittedalCalendarRoute(facility,now) ?? tromsoCalendarRoute(facility,now) ?? solaCurrentRoute(facility,now) ?? lambertseterCurrentRoute(facility,now) ?? kragero2027Route(facility,now) ?? vannkantenCurrentRoute(facility,now) ?? jessheimCurrentRoute(facility,now) ?? brattvagWinterRoute(facility,now) ?? theWellHolidayRoute(facility,now) ?? nordnesCurrentRoute(facility,now) ?? aquaramaWinterRoute(facility,now) ?? oppkokRoute(facility,section,now) ?? skienSeasonalRoute(facility,section,now) ?? norwegianWinterRoute(facility.id, now) ??
       norwegianAuditRenewal(facility.id, now) ?? norwegianPools.find(entry => entry.id === facility.id)
     : undefined;
   if (norwegian?.id === "no-bakkenteigen-svommehall" && !isBakkenteigenIdentity(facility, section)) return;
@@ -188,7 +191,7 @@ export function planNordicSections(route, facility, plan) {
   const vantaaStatus = route.finnishCity && reviewedVantaaStatusUrl(facility,section);
   if(vantaaStatus)plan(section.id,"status","finnishCity",vantaaStatus);
   if (route.supplementaryUrl && !route.savoy) {
-    plan(section.id, "hoursSupplement", route.havsvidden ? "havsvidden" : route.kai ? "kai" : route.oulu ? "oulu" : "exceptions", route.supplementaryUrl);
+    plan(section.id, "hoursSupplement", route.adlon ? "adlon" : route.havsvidden ? "havsvidden" : route.kai ? "kai" : route.oulu ? "oulu" : "exceptions", route.supplementaryUrl);
   }
   for (const key of ["finnish","norwegian","iceland"]) {
     const entry = route[key];
@@ -213,7 +216,7 @@ export function planNordicSections(route, facility, plan) {
   }
   const adapter = ["oulu", "reykjavik", "finnishCity", "kopavogur", "hafnarfjordur", "bergen",
     "stavanger", "aarhus", "drammen", "norwegian", "iceland", "danish", "finnish", "mariehamn",
-    "finstrom", "havsvidden", "copenhagen", "odense"].find(key => route[key]) ?? "oslo";
+    "finstrom", "havsvidden", "adlon", "copenhagen", "odense"].find(key => route[key]) ?? "oslo";
   plan(section.id, "hours", adapter, url, undefined, route[adapter]?.through);
   for (const field of route[adapter]?.fields ?? []) plan(section.id, field, adapter, url, undefined, route[adapter].through);
   for (const id of route[adapter]?.additionalHours ?? []) {

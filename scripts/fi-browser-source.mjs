@@ -84,6 +84,19 @@ export function finnishPlainAdmissionSource(url) {
     ![vesihiisiTariff, vesihiisiUrl, vesihiisiEventUrl].includes(url);
 }
 
+// These exact municipal pages already have a reviewed ordinary Finnish
+// HTML response. Recovery can use that representation directly, once;
+// never probe the failing default request or invoke browser/403 fallbacks.
+export function finnishDirectMunicipalAdmissionSource(url) {
+  return municipalPages.has(url);
+}
+
+export function fetchFinnishAdmissionRecoveryPage(url, options) {
+  return finnishDirectMunicipalAdmissionSource(url)
+    ? readNordicHtml(url, { ...options, retries: 0 }, "municipal pool")
+    : fetchNordicSource(url, { ...options, retries: 0 });
+}
+
 export async function fetchFinnishPage(url, options) {
   try {
     const timeoutMs = turkuPages.has(url) ? 3000 : undefined;

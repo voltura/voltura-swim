@@ -18,10 +18,29 @@ function group(source, times, validFrom, validTo) {
 
 // These are arrival/booking windows, not proof of available swimming slots.
 // Only the two announced low-season periods are included for external guests.
-export function havsvidden2027Hours(source) {
+function havsvidden2027EntryHours(source) {
   return [
     group(source, week2027, "2027-04-02", springThrough),
     group(source, week2027, "2027-08-27", autumnThrough),
+  ];
+}
+
+// Keep ordinary day access separate from restricted overnight guests, including
+// New Year packages. The "until Easter" wording supplies no exact reopening day;
+// end the winter scope before Good Friday and leave the Easter period unconfirmed.
+export function havsvidden2027Hours(source) {
+  return [
+    ...havsvidden2027EntryHours(source),
+    {label: "Poolhuset · ordinarie dagsbesök vinter", kind: "swim", facilityOnly: true,
+      week: Array.from({length: 7}, () => []), validFrom: "2026-12-31", validTo: "2027-03-25", source,
+      notes: ["Ordinarie dagsbesök är vinterstängda från jul till påsk. Separata paket för boendegäster kan ge tillgång; kontrollera tiderna i din bokning."]},
+    {label: "Inomhuspool · hotellgäster sommar", kind: "swim", poolName: "Inomhuspool",
+      week: Array.from({length: 7}, () => [{start: 600, end: 1320, restricted: true, note: "Hotellgäster"}]),
+      validFrom: "2027-06-04", validTo: "2027-08-22", source,
+      notes: ["Poolhuset är reserverat för hotellgäster under högsäsong. Boende i gästhamnen behöver bekräfta tillgången med Havsvidden."]},
+    {label: "Poolhuset · dagsbesök sommar", kind: "swim", facilityOnly: true,
+      week: Array.from({length: 7}, () => []), validFrom: "2027-06-04", validTo: "2027-08-22", source,
+      notes: ["Inga ordinära externa badpaket under högsäsong."]},
   ];
 }
 
@@ -35,7 +54,8 @@ export function havsviddenRoute(facility, now) {
   const old = isDeepStrictEqual(section.hours, [group(source, week, "2026-12-07", through)]);
   if (old && day >= "2026-12-07" && day <= through) return { havsvidden: { through }, url, supplementaryUrl };
   if (day >= "2026-12-31" && day <= autumnThrough &&
-      (old || isDeepStrictEqual(section.hours, havsvidden2027Hours(source))))
+      (old || isDeepStrictEqual(section.hours, havsvidden2027EntryHours(source)) ||
+        isDeepStrictEqual(section.hours, havsvidden2027Hours(source))))
     return { havsvidden: { through: autumnThrough, edition: 2027 }, url, supplementaryUrl };
   return { filtersOnly: true };
 }

@@ -104,17 +104,21 @@ function season({ $, venue, source, today }) {
     : i === 5 ? [pass(480, 660, note)] : null), source, [note], { validFrom: "2027-01-11" })] : [];
   if (today > "2027-01-10") return ordinary.length ? { hours: ordinary } : undefined;
   const terms = published($, '.sp-faq details:has(p:contains("Jul och nyår 2026")) .sp-answer p');
+  const christmasEveningsClosed = published($, "body").includes("Season Spa är stängt den 24 & 25 december kl. 17.00–20.00 båda dagarna.");
   if (terms[0] !== "18-årsgräns gäller i spa. Gäster från 14 år är välkomna i målsmans sällskap." ||
       !terms[1]?.startsWith("Barn 4–13 år är välkomna med förälder ") ||
       terms[2] !== "Jul och nyår 2026/2027: Barn är välkomna kl. 08.00–17.00 den 14 december 2026–10 januari 2027. På nyårsafton gäller kl. 08.00–11.00 för barn. Under perioden är kvällstiden kl. 17.00–20.00 från 18 år." ||
-      !published($, "body").includes("Season Spa är stängt den 24 & 25 december kl. 17.00–20.00 båda dagarna.")) return;
+      (!christmasEveningsClosed && today <= "2026-12-25")) return;
   const day = pass(480, 1020, note);
   const evening = pass(1020, 1200, "Endast från 18 år.");
   const times = group("Jul och nyår", weekOf(() => [day, evening]), source,
-    ["Familje- och kvällstider. Välj en ledig tid i bokningen."], { validFrom: "2026-12-14", validTo: "2027-01-10" });
+    ["Familje- och kvällstider. Välj en ledig tid i bokningen."],
+    { validFrom: christmasEveningsClosed ? "2026-12-14" : "2026-12-26", validTo: "2027-01-10" });
   // Do not infer the hours between the two reported New Year's Eve windows.
   return { hours: [times, ...ordinary], exceptions: [
-    { from: "2026-12-24", to: "2026-12-25", kind: "swim", label: times.label, intervals: [day] },
+    // The operator may retire the completed Christmas notice while the New
+    // Year programme remains in force. Do not recertify the old days.
+    ...(christmasEveningsClosed ? [{ from: "2026-12-24", to: "2026-12-25", kind: "swim", label: times.label, intervals: [day] }] : []),
     { from: "2026-12-31", to: "2026-12-31", kind: "swim", label: times.label, intervals: [pass(480, 660, note), evening] },
   ] };
 }

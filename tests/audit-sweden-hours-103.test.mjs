@@ -1791,6 +1791,14 @@ test("Season Spa dates the holiday programme including the two evening closures 
   assert.match(on(section, reviewed)[1].note, /18 år/u);
   assert.equal(on(section, "2027-01-11"), null);
   assert.equal(parse(id, html.replace("08.00–11.00", "08.00–10.00")).hours.length, 0);
+  const remaining = html.replace("<p>Season Spa är stängt den 24 &amp; 25 december kl. 17.00–20.00 båda dagarna.</p>", "");
+  const rolled = parse(id, remaining, { today: "2026-12-31" });
+  assertPass(rolled, 14);
+  assert.equal(on(rolled, "2026-12-25"), null);
+  assert.deepEqual(spans(rolled, "2026-12-31"), [[480, 660], [1020, 1200]]);
+  assert.deepEqual(spans(rolled, "2027-01-10"), [[480, 1020], [1020, 1200]]);
+  assert.equal(on(rolled, "2027-01-11"), null);
+  assert.equal(parse(id, remaining, { today: "2026-12-24" }).hours.length, 0);
 });
 
 test("Mösseberg pairs separate day admission with the spa week without certifying the private pool", () => {

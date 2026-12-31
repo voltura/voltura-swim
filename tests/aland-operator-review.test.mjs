@@ -5,6 +5,7 @@ import test from "node:test";
 import { mariebadDocuments, verifyMariebadDocument } from "../scripts/aland-mariebad-documents.mjs";
 import { amenityPages, applyAmenityPage } from "../scripts/nordic-amenity-pages.mjs";
 import { havsviddenRoute, confirmHavsviddenHours, confirmHavsvidden2027 } from "../scripts/aland-havsvidden.mjs";
+import { hoursFor, publicHoursFor, plannedSwimWindows } from "../src/availability.ts";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 import { fetchSourceResponse, readSourceResponse } from "../scripts/source-response.mjs";
 
@@ -87,7 +88,7 @@ test("Havsvidden only renews owned booking hours through the final Åland Sunday
   assert.ok(havsviddenRoute(facility, now).filtersOnly);
 });
 
-test("Havsvidden renews the announced 2027 low-season entry periods, never summer guest-only access", async () => {
+test("Havsvidden renews public booking periods and keeps summer hotel and winter package access scoped", async () => {
   const facility = structuredClone(get(seed, "havsvidden-poolhus"));
   const time = new Date("2026-12-30T23:20:00Z");
   const source = { url: "https://www.havsvidden.com/en/information", checkedAt: time.toISOString() };
@@ -97,6 +98,7 @@ test("Havsvidden renews the announced 2027 low-season entry periods, never summe
   const expected = confirmHavsvidden2027(english, swedish, source);
   assert.deepEqual(expected.map(({ kind, validFrom, validTo }) => [kind, validFrom, validTo]), [
     ["entry", "2027-04-02", "2027-06-03"], ["entry", "2027-08-27", "2027-12-19"],
+    ["swim", "2026-12-31", "2027-03-25"], ["swim", "2027-06-04", "2027-08-22"], ["swim", "2027-06-04", "2027-08-22"],
   ]);
   assert.deepEqual(expected[0].week, [[], [], [], [],
     [{ start: 900, end: 1260 }], [{ start: 540, end: 1260 }], [{ start: 540, end: 660 }]]);
@@ -113,6 +115,18 @@ test("Havsvidden renews the announced 2027 low-season entry periods, never summe
   assert.deepEqual(section.hours, expected);
   assert.deepEqual(section.sources.hours, source);
   assert.equal(section.reservationOnly, true);
+  assert.equal(section.closure, undefined);
+  const [, , winter, hotel, summerPublic] = section.hours;
+  assert.deepEqual(hoursFor(section, winter, "2027-01-05"), []);
+  assert.ok(winter.notes[0].includes("Separata paket för boendegäster"));
+  assert.deepEqual(hoursFor(section, hotel, "2027-06-05"), [{start: 600, end: 1320, restricted: true, note: "Hotellgäster"}]);
+  assert.equal(publicHoursFor(section, hotel, "2027-06-05"), null);
+  assert.deepEqual(hoursFor(section, summerPublic, "2027-06-05"), []);
+  assert.deepEqual(plannedSwimWindows(section, hotel, time, {date: "2027-06-05", minute: 700, duration: 30}), []);
+  assert.ok(havsviddenRoute(result.facilities[0],time).havsvidden);
+  const legacy = structuredClone(result.facilities[0]);
+  legacy.sections[0].hours = expected.slice(0,2);
+  assert.ok(havsviddenRoute(legacy,time).havsvidden);
   assert.deepEqual((await run(result)).facilities, result.facilities);
   const later = new Date("2026-12-31T00:20:00Z");
   for (const [sv, en] of [[swedish, ""], ["", english],

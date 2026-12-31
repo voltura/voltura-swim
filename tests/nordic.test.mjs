@@ -1627,6 +1627,7 @@ test("Finnish wiring registry covers the validated venues", async () => {
     "fi-kontiolahden-avantouimarit",
     "fi-kristiinankaupungin-uimahalli",
     "fi-kruunupuiston-kylpyla",
+    "fi-kumpulan-maauimala",
     "fi-kuopion-saana",
     "fi-kuusankosken-uimahalli",
     "fi-kuusijarven-saunat-vantaa",

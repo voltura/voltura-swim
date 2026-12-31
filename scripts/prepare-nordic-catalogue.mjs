@@ -1,3 +1,5 @@
+import {parseAdlonGuestHours,ownsAdlonGuestHours,adlonTicket} from "./aland-adlon-guest-hours.mjs";
+import {recordNordicTicket} from "./nordic-reviewed-tickets.mjs";
 import { reviewedVantaaCurrentCalendar, applyVantaaCurrentDetails } from "./fi-vantaa-current-calendar.mjs";
 import { reviewedEspooCurrentCalendar } from "./fi-espoo-current-calendar.mjs";
 import { refreshNorefjellBoseter, refreshNorefjellSpa } from "./norwegian-norefjell-boseter.mjs";
@@ -71,7 +73,7 @@ import { parseSavoyClosure, savoyPoolUrl, savoyStatusUrl } from "./aland-savoy-s
 import { newerSource, isDanish42, preserveVerifiedClosures, retainsNamedVerifiedClosures, addReviewedVenues, matchesReviewedIcelandDestination, applyReviewedSections } from "./nordic-reviewed-sections.mjs";
 import { fetchFinnishPage } from "./fi-browser-source.mjs";
 import { refreshNordicFilters } from "./nordic-filters.mjs";
-import { finnishAdmissionRecoveryGroups, FI_ADMISSION_RECOVERY_MS, boundedApparaRecoveryFetch } from "./fi-admission-recovery.mjs";
+import { finnishAdmissionRecoveryGroups, FI_ADMISSION_RECOVERY_MS, boundedApparaRecoveryFetch, boundedMunicipalRecoveryFetch } from "./fi-admission-recovery.mjs";
 import { fetchedAdmissionChanges } from "./nordic-fetched-admission.mjs";
 import { secondaryOutdoorRoute, applySecondaryOutdoorClosure } from "./fi-secondary-outdoor-closures.mjs";
 import { paanuAdditionalRoute, applyPaanuProgramme } from "./fi-paanu-section.mjs";
@@ -172,10 +174,11 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     const mayRecover = () => performance.now() < until && canStartSource();
     recover: for (const group of finnishAdmissionRecoveryGroups(candidate,checkedAt)) {
       if (performance.now() >= until) break;
-      if (group.custom && download !== sourceHtml) continue;
+      if ((group.custom || group.directMunicipal) && download !== sourceHtml) continue;
       const groupUntil = group.custom ? Math.min(until,performance.now()+24_000) : until;
       const mayStartGroup = () => performance.now() < groupUntil && mayRecover();
-      const recoveryFetch = group.custom ? boundedApparaRecoveryFetch(fetchImpl,groupUntil,mayStartGroup) : fetchImpl;
+      const recoveryFetch = group.custom ? boundedApparaRecoveryFetch(fetchImpl,groupUntil,mayStartGroup) :
+        group.directMunicipal ? boundedMunicipalRecoveryFetch(fetchImpl,group.url,groupUntil,mayStartGroup) : fetchImpl;
       for (const [index, entries] of Map.groupBy(group.entries, entry => entry.index)) {
         const facility = structuredClone(candidate.facilities[index]);
         if (!await refreshNordicFilters({ candidate, facility, index, checkedAt,
@@ -1117,6 +1120,13 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         const closure=parseKaringsundSeason(opening,pool,source);
         if (!newerSource(source,section.sources.status)) continue;
         Object.assign(section,{closure,sources:{...section.sources,status:source}});
+      } else if (route.adlon) {
+        const [pool,hotel]=await Promise.all([requiredPage(url),requiredPage(supplementaryUrl)]);
+        const parsed=parseAdlonGuestHours(pool,hotel,source);
+        if(!ownsAdlonGuestHours(section,source))continue;
+        Object.assign(section,{hours:parsed.hours,exceptions:parsed.exceptions,sources:{...section.sources,hours:source}});
+        // Same exact fingerprint already proves the current admission offer.
+        recordNordicTicket(section,adlonTicket,source,true);
       } else if (route.havsvidden) {
         const [english, swedish] = await Promise.all([requiredPage(url), requiredPage(supplementaryUrl)]);
         if (route.havsvidden.edition === 2027) {
