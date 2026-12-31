@@ -4,6 +4,7 @@ import { marketInventoryDigest } from "../../scripts/market-catalogue.mjs";
 
 // A replay may target the immutable 216-venue release that supplied these
 // fixtures or the current national review. Check identities and assignments.
+const december31TwentyFourth = "7a23acb36d792a9b8c4c120a5cf9e0487a2394d151f0284866ac990d06737cb2";
 const december31TwentyThird = "5b31b8d446f006b7eacdeb594be5e74b1a2570697aa143bde7f411a05408c735";
 const december31TwentySecond = "a4b4e719a75a91ba7ba40b600408c1a88f81d7f17add9dcf5050194c1f733811";
 const december31TwentyFirst = "6a80278c45932e091f3d9d3516e4c76a95ed26afb2e5333e55e2b203b8bc46e5";
@@ -32,6 +33,6 @@ const december8 = "30a8ecbbc3a1171fc2bafd4b21791aa8150215e10090ae3fa214ae22bff8e
 
 export function assertNorwegianReplay(catalogue) {
   assert.equal(catalogue.market, "no");
-  assert.ok([december8, december12, december31First, december31Second, december31Third, december31Fourth, december31Fifth, december31Sixth, december31Seventh, december31Eighth, december31Ninth, december31Tenth, december31Eleventh, december31Twelfth, december31Thirteenth, december31Fourteenth, december31Fifteenth, december31Sixteenth, december31Seventeenth, december31Eighteenth, december31Nineteenth, december31Twentieth, december31TwentyFirst, december31TwentySecond, december31TwentyThird, reviews.no.inventorySha256].includes(marketInventoryDigest(catalogue)),
+  assert.ok([december8, december12, december31First, december31Second, december31Third, december31Fourth, december31Fifth, december31Sixth, december31Seventh, december31Eighth, december31Ninth, december31Tenth, december31Eleventh, december31Twelfth, december31Thirteenth, december31Fourteenth, december31Fifteenth, december31Sixteenth, december31Seventeenth, december31Eighteenth, december31Nineteenth, december31Twentieth, december31TwentyFirst, december31TwentySecond, december31TwentyThird, december31TwentyFourth, reviews.no.inventorySha256].includes(marketInventoryDigest(catalogue)),
     "Unexpected Norwegian replay inventory");
 }

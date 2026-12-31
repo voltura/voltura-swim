@@ -25,7 +25,7 @@ const collect = async (input = seed, { rewrite, reject, at = now } = {}) => {
   const output = await refreshNordicCatalogue(input, { now: at, reviewedSeed: seed, report: warning => warnings.push(warning), fetchImpl: async url => {
     const path = new URL(url).pathname;
     calls.push(path);
-    if (reject === path) return new Response("Not found", { status: 404 });
+    if (reject === path || path === "/kultur-og-fritid/vandet-i-byen/svommehaller/vestamager-svommehal/priser/" && !fixtures[path]) return new Response("Not found", { status: 404 });
     assert.ok(fixtures[path], `Unexpected source: ${path}`);
     const markup = html(fixtures[path]);
     return new Response(rewrite ? rewrite(path, markup) : markup, { headers: { "content-type": "text/html" } });
@@ -171,6 +171,9 @@ test("changed weeks, venue mix-ups, missing holiday/cashier pages, and altered i
     section(expected, entry).admission = [{ ...rule.offer, url: rule.url, checkedAt: rule.checkedAt }];
   }
   const expired = await collect(prior, { at: new Date("2027-01-18T10:00:00Z") });
-  assert.equal(expired.warnings.length, 2);
+  const hoursWarnings=expired.warnings.filter(warning=>warning.includes(" · hours · "));
+  assert.equal(hoursWarnings.length, 2, JSON.stringify(expired.warnings));
+  for (const warning of expired.warnings.filter(w=>!hoursWarnings.includes(w)))
+    assert.match(warning,/Vestamager Svømmehal · filters · https:\/\/www\.taarnby\.dk\/kultur-og-fritid\/vandet-i-byen\/svommehaller\/vestamager-svommehal\/priser\/ · .*404/u);
   assert.deepEqual(expired.output.facilities, expected.facilities);
 });

@@ -11,7 +11,7 @@ const get=()=>structuredClone(seed.facilities.find(f=>f.id===id));
 
 test("Oppdal Kulturhus maps the distinct public pool, exact address and newly adopted 2027 prices",()=>{
   validateMarketCatalogue("no",seed,true);
-  const old=structuredClone(seed); old.facilities=old.facilities.filter(f=>f.id!==id&&f.id!=="no-borkenes-svommehall"&&f.id!=="no-lillesand-svommehall"&&f.id!=="no-bomlo-symjehall"&&f.id!=="no-lundbadet"&&f.id!=="no-melkarn-svommehall"&&f.id!=="no-skjak-svommehall"&&f.id!=="no-dalebadet"&&f.id!=="no-ostersund-svommehall");
+  const old=structuredClone(seed); old.facilities=old.facilities.filter(f=>f.id!=="no-brunla-svommehall"&&f.id!==id&&f.id!=="no-borkenes-svommehall"&&f.id!=="no-lillesand-svommehall"&&f.id!=="no-bomlo-symjehall"&&f.id!=="no-lundbadet"&&f.id!=="no-melkarn-svommehall"&&f.id!=="no-skjak-svommehall"&&f.id!=="no-dalebadet"&&f.id!=="no-ostersund-svommehall");
   assert.equal(marketInventoryDigest(old),"64700273fdf7304f346592c2d65f1881cacf516eaea195d94baa929b1221a5e2");
   assertNorwegianReplay(old);
   const f=get(),s=f.sections[0],r=nordicRoute("no",f,now).norwegian;

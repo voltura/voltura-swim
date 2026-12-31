@@ -55274,6 +55274,131 @@
       ]
     },
     {
+      "id": "dk-sauna85-nexoe",
+      "name": "Sauna85 Nexø",
+      "directory": "https://www.sauna85.dk/saunagus-bornholm/",
+      "municipality": "Bornholm",
+      "municipalityCode": "400",
+      "operator": "Sauna85",
+      "sections": [
+        {
+          "id": "dk-sauna85-nexoe",
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.sauna85.dk/lokationer/",
+                "checkedAt": "2026-12-31T12:33:23.664Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "babysim": {
+              "available": false,
+              "source": {
+                "url": "https://www.sauna85.dk/en/billetter-klippekort/",
+                "checkedAt": "2026-12-31T12:37:43.814Z"
+              }
+            }
+          },
+          "schedules": [],
+          "booking": [
+            {
+              "title": "Book saunagus",
+              "url": "https://www.sauna85.dk/booking/"
+            }
+          ],
+          "name": "Sauna85 Nexø",
+          "website": "https://www.sauna85.dk/saunagus-bornholm/",
+          "address": "Sdr. Hammer 3, 3730 Nexø",
+          "environment": "mixed",
+          "spaName": "Sauna85 Nexø",
+          "spaSource": "https://www.sauna85.dk/saunagus-bornholm/",
+          "reservationOnly": true,
+          "sources": {
+            "hours": {
+              "url": "https://www.sauna85.dk/saunagus-bornholm/",
+              "checkedAt": ""
+            },
+            "facts": {
+              "url": "https://www.sauna85.dk/saunagus-bornholm/",
+              "checkedAt": "2026-12-31T12:33:21.873Z"
+            },
+            "contact": {
+              "url": "https://www.sauna85.dk/kontakt/",
+              "checkedAt": "2026-12-31T12:34:24.344Z"
+            }
+          },
+          "admission": [
+            {
+              "url": "https://www.sauna85.dk/saunagus-bornholm/",
+              "checkedAt": "2026-12-31T12:37:42.677Z",
+              "title": "Saunagus og medlemskab",
+              "scope": "Nexø – booket saunagus; særskilt medlemskab",
+              "prices": [
+                "Saunagus normalpris 160 kr. pr. person",
+                "Bornholmeren medlemskab 250 kr. pr. måned",
+                "Ekstra saunagus for medlemmer 100 kr. pr. person"
+              ],
+              "terms": [
+                "Medlemskabet starter 1. januar 2027 og inkluderer én saunagus og ét vennepas pr. måned. Ingen binding, 30 dages opsigelse.",
+                "Åben sauna kl. 7–10 og 17–21 er kun for medlemmer; ved booket gus er saunaen optaget. Gæster booker saunagus og ser aktuelle pladser i operatørens booking."
+              ]
+            }
+          ],
+          "visit": {
+            "links": [
+              {
+                "title": "Om stedet og medlemskab",
+                "url": "https://www.sauna85.dk/saunagus-bornholm/"
+              },
+              {
+                "title": "Bestil tid",
+                "url": "https://www.sauna85.dk/booking/"
+              },
+              {
+                "title": "Billetter og aldersgrænse",
+                "url": "https://www.sauna85.dk/en/billetter-klippekort/"
+              }
+            ],
+            "notes": [
+              "Saunagus fra 15 år. Saunaen på Nexø Havn er åben og har plads til 18 gæster, omklædningsfaciliteter og mulighed for et havdyp. Dette er en booket saunaoplevelse, ikke offentlig svømmehallstid eller en bekræftet badevandsstatus.",
+              "Medlemskabets åbne saunatider er for medlemmer; offentlige gæster booker konkrete gus. Kontakt Sauna85 for aktuelle pladser og adgangsforhold.",
+              "Operatøren annoncerede en tidsbegrænset intropris på 100 kr. til og med 31. december 2026."
+            ]
+          },
+          "contact": {
+            "phone": "+45 53 63 68 65",
+            "email": "silke@sauna85.dk",
+            "phoneSource": "https://www.sauna85.dk/kontakt/",
+            "emailSource": "https://www.sauna85.dk/kontakt/",
+            "source": "https://www.sauna85.dk/kontakt/"
+          },
+          "photos": [
+            {
+              "url": "https://www.sauna85.dk/wp-content/uploads/2026/11/sauna85-bornholm-18.webp",
+              "source": "https://www.sauna85.dk/saunagus-bornholm/",
+              "publisher": "Sauna85",
+              "caption": "Sauna85 Bornholm",
+              "cover": true
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "dk-sauna85-nordvest",
       "name": "Sauna85 Nordvest",
       "directory": "https://www.sauna85.dk/lokationer/#nordvest",
@@ -56139,7 +56264,8 @@
         "https://gudhjemsvoemmehal.dk/",
         "https://ronnesvommehal.dk/",
         "https://svomning.dk/haller/",
-        "https://www.braendesgaardshaven.com/pages/planlaeg-besoget"
+        "https://www.braendesgaardshaven.com/pages/planlaeg-besoget",
+        "https://www.sauna85.dk/saunagus-bornholm/"
       ],
       "reviewedAt": "2026-12-07"
     },

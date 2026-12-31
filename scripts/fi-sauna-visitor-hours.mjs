@@ -39,9 +39,18 @@ function winterParkPage(html) {
   if (!banner.length) return html;
   const links = banner.find("a[href]");
   banner.find("script").remove();
-  if (banner.length !== 1 || banner.find("[role=alert]").length !== 1 || banner.find("img,iframe,object").length ||
-      links.length !== 1 || links.attr("href") !== "https://laplandwinterpark.com/special-offers/" ||
-      banner.text().trim().replace(/\s+/gu, " ") !== "Notification was closed. Undo IN DECEMBER: ADDITIONAL ACTIVITIES SELL OUT FAST! Please book your additional activities in advance to avoid disappointment.") {
+  const message=banner.text().trim().replace(/\s+/gu," ");
+  const december="Notification was closed. Undo IN DECEMBER: ADDITIONAL ACTIVITIES SELL OUT FAST! Please book your additional activities in advance to avoid disappointment.";
+  const prior=banner.find("[role=alert]").length===1&&links.length===1&&
+    links.attr("href")==="https://laplandwinterpark.com/special-offers/"&&message===december;
+  // Dec31 adds the general park hours. The banner's "12 AM" is inconsistent
+  // with the expressly named sauna starts and the 12:00–19:00 hours page.
+  // Both of those independent complete documents still have to match.
+  const current=banner.find("[role=alert]").length===2&&links.length===2&&
+    links.eq(0).attr("href")==="https://laplandwinterpark.com/experiences/"&&
+    links.eq(1).attr("href")==="https://laplandwinterpark.com/opening-times/"&&
+    message===december+" Notification was closed. Undo We are open from 11:00 AM to 6:00 PM and Rovaniemi Sauna World 12 AM - 7 PM.";
+  if (banner.length!==1||banner.find("img,iframe,object").length||(!prior&&!current)) {
     throw Error("Lapland Winter Park announcement needs review");
   }
   banner.remove();

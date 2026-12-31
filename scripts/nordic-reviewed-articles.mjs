@@ -1,3 +1,4 @@
+import {sauna85TariffUrl,readSauna85Tariff} from "./danish-spa-ticket-source.mjs";
 import { herningPricePosters, readHerningTariffPoster } from "./danish-herning-ishoej-tariff-source.mjs";
 import { hobroPricePoster, readHobroTariffPoster } from "./mariagerfjord-pool-hours.mjs";
 import { aalborgTariffUrl, readAalborgTariffDocument } from "./danish-aalborg-tariff-source.mjs";
@@ -26,6 +27,7 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
       bySection.get(id).push(page);
     }
     const page = pages.get(token);
+    if(rule.url===sauna85TariffUrl&&rule.cssTariff===true)page.readDocument=readSauna85Tariff;
     if(rule.url===hobroPricePoster&&rule.imagePoster===true)page.readDocument=readHobroTariffPoster;
     if(rule.imagePoster===true&&herningPricePosters.includes(rule.url))page.readDocument=readHerningTariffPoster;
     if (rule.pdfPage) page.readDocument = rule.url === roedbyTariffUrl ? readRoedbyTariffDocument : rule.url === aalborgTariffUrl ? readAalborgTariffDocument : readNordicVisitorDocument;

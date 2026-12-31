@@ -95,8 +95,14 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
     const prior = review.unknownPrior?.[key];
     const sameUnknown = prior && current?.available === null && current.source?.url === prior.url &&
       current.source?.checkedAt === prior.checkedAt && Date.parse(prior.checkedAt) <= Date.parse(source.checkedAt);
+    const previous=review.previousAvailable?.[key];
+    // A new source projection can have the same verified availability.
+    // Only a fresh exact article match may redate that specific old proof.
+    const sameEarlier=rechecked&&previous&&current?.available===available&&
+      previous.available===available&&previous.source?.url===source.url&&
+      isDeepStrictEqual(current,previous)&&Date.parse(current.source.checkedAt)<=Date.parse(source.checkedAt);
     if (!proof || (!replaceable(current?.source) && !sameUnknown) || current?.available != null &&
-        !(same(current.source) && current.available === available)) continue;
+        !(same(current.source) && current.available === available || sameEarlier)) continue;
     section.amenities[key] = { ...current, available, source };
     changed = true;
   }

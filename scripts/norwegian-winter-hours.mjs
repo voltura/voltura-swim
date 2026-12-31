@@ -980,6 +980,16 @@ const ostersundPool=()=>({
   entryNotes:["Ytterdøra stenger kl. 15.15."],
 });
 export const norwegianFirstProgrammes = [
+  { id: "no-brunla-svommehall", code: "3909", name: "Brunla svømmehall", operator: "Larvik kommune",
+    address: "Vardeveien 34, 3292 Stavern", location: [59.003369506396616,10.021929269057495],
+    url: "https://www.larvik.kommune.no/kultur-idrett-og-frivillighet/idrettsanlegg-og-svoemmehaller/gratis-svoemmetilbud-paa-brunla-og-hedrum/",
+    proof: "b9ec0860a08d7719f9dfa897484c968e6574e99b7e57dd5acc308221b292a3ef",
+    extraUrl: "https://brunla.larvik.kommune.no/om-skolen/fakta-om-skolen/",
+    extraProof: "3ac1390c17985745ea5838d3824054f2f0623a20b1ef525a4024cd106e29bd8b",
+    through: "2027-06-27",
+    schedule: () => ({ swim: week("", "18-20~Familiebad+20-21|Voksenbad", "", "", "", "", ""),
+      changes: [closed(from,"2027-01-17"),closed("2027-02-22","2027-02-28"),closed("2027-03-22","2027-03-28")],
+      notes: ["Gratis svømmetilbud fra uke 3 til uke 25. Maks én time badetid; svømmedyktige eller i følge med voksen. Stengt i uke 8 og 12. Siste innslipp er ikke oppgitt."] }) },
   { id:"no-ostersund-svommehall",code:"3205",name:"Østersund svømmehall",operator:"Fet Svømmeklubb",
     address:"Kirkeveien 97, 1900 Fetsund",location:[59.92103646963835,11.167540461934351],
     website:"https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/ostersund-svommehall/",

@@ -1,7 +1,7 @@
 {
   "dk": {
     "reviewedAt": "2026-12-12",
-    "inventorySha256": "233b2249ee0514be6756c05441311231d8ae808a32f57088771818a4b2610afa"
+    "inventorySha256": "0f0b7080bf72bdc6f76dda8fd79def4151e089f83edd52efe8d834b8b383bdbd"
   },
   "fi": {
     "reviewedAt": "2026-12-31",
@@ -13,6 +13,6 @@
   },
   "no": {
     "reviewedAt": "2026-12-31",
-    "inventorySha256": "7a23acb36d792a9b8c4c120a5cf9e0487a2394d151f0284866ac990d06737cb2"
+    "inventorySha256": "19d289598a6d30aa1af5a5f6b01f5bf32aa3cfe34658d76d7c7dbec5eaad0c79"
   }
 }

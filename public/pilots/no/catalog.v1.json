@@ -2547,6 +2547,158 @@
       ]
     },
     {
+      "id": "no-brunla-svommehall",
+      "name": "Brunla svømmehall",
+      "municipality": "Larvik",
+      "municipalityCode": "3909",
+      "operator": "Larvik kommune",
+      "directory": "https://www.larvik.kommune.no/kultur-idrett-og-frivillighet/idrettsanlegg-og-svoemmehaller/gratis-svoemmetilbud-paa-brunla-og-hedrum/",
+      "aliases": [
+        "Brunla folkebad",
+        "Brunla ungdomsskole svømmehall",
+        "Stavern Brunla"
+      ],
+      "sections": [
+        {
+          "id": "no-brunla-svommehall",
+          "name": "Brunla svømmehall",
+          "website": "https://www.larvik.kommune.no/kultur-idrett-og-frivillighet/idrettsanlegg-og-svoemmehaller/gratis-svoemmetilbud-paa-brunla-og-hedrum/",
+          "environment": "indoor",
+          "address": "Vardeveien 34, 3292 Stavern",
+          "location": [
+            59.003369506396616,
+            10.021929269057495
+          ],
+          "hours": [
+            {
+              "source": {
+                "url": "https://www.larvik.kommune.no/kultur-idrett-og-frivillighet/idrettsanlegg-og-svoemmehaller/gratis-svoemmetilbud-paa-brunla-og-hedrum/",
+                "checkedAt": "2026-12-31T12:34:45.250Z"
+              },
+              "validFrom": "2026-12-30",
+              "validTo": "2027-06-27",
+              "kind": "swim",
+              "label": "Publikumsbading",
+              "week": [
+                [],
+                [
+                  {
+                    "start": 1080,
+                    "end": 1200,
+                    "note": "Familiebad"
+                  },
+                  {
+                    "start": 1200,
+                    "end": 1260,
+                    "note": "Voksenbad",
+                    "restricted": true
+                  }
+                ],
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "facilityOnly": true,
+              "notes": [
+                "Gratis svømmetilbud fra uke 3 til uke 25. Maks én time badetid; svømmedyktige eller i følge med voksen. Stengt i uke 8 og 12. Siste innslipp er ikke oppgitt."
+              ]
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2026-12-30",
+              "to": "2027-01-17",
+              "intervals": [],
+              "kind": "swim"
+            },
+            {
+              "from": "2027-02-22",
+              "to": "2027-02-28",
+              "intervals": [],
+              "kind": "swim"
+            },
+            {
+              "from": "2027-03-22",
+              "to": "2027-03-28",
+              "intervals": [],
+              "kind": "swim"
+            }
+          ],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": null
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://www.larvik.kommune.no/kultur-idrett-og-frivillighet/idrettsanlegg-og-svoemmehaller/gratis-svoemmetilbud-paa-brunla-og-hedrum/",
+              "checkedAt": "2026-12-31T12:32:05.505Z"
+            },
+            "directory": {
+              "url": "https://brunla.larvik.kommune.no/om-skolen/fakta-om-skolen/",
+              "checkedAt": "2026-12-31T12:33:02.358Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Vardeveien%2034%20Stavern&treffPerSide=5",
+              "checkedAt": "2026-12-31T12:33:03.092Z"
+            },
+            "hours": {
+              "url": "https://www.larvik.kommune.no/kultur-idrett-og-frivillighet/idrettsanlegg-og-svoemmehaller/gratis-svoemmetilbud-paa-brunla-og-hedrum/",
+              "checkedAt": "2026-12-31T12:34:45.250Z"
+            },
+            "hoursSupplement": {
+              "url": "https://brunla.larvik.kommune.no/om-skolen/fakta-om-skolen/",
+              "checkedAt": "2026-12-31T12:34:45.250Z"
+            },
+            "visit": {
+              "url": "https://www.larvik.kommune.no/kultur-idrett-og-frivillighet/idrettsanlegg-og-svoemmehaller/gratis-svoemmetilbud-paa-brunla-og-hedrum/",
+              "checkedAt": "2026-12-31T12:32:05.505Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Gratis svømmetilbud på Brunla sammen med Larvik Svømmeklubb. Maks én time badetid. Du må være svømmedyktig eller følge med en voksen."
+            ],
+            "links": [
+              {
+                "title": "Gratis svømmetilbud og tider",
+                "url": "https://www.larvik.kommune.no/kultur-idrett-og-frivillighet/idrettsanlegg-og-svoemmehaller/gratis-svoemmetilbud-paa-brunla-og-hedrum/"
+              },
+              {
+                "title": "Brunla ungdomsskole",
+                "url": "https://brunla.larvik.kommune.no/om-skolen/fakta-om-skolen/"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
       "id": "no-bryne-svommehall",
       "name": "Bryne svømmehall",
       "municipality": "Time",

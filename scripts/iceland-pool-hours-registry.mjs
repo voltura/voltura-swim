@@ -64,6 +64,7 @@ import { nordurthingVenuesForRefresh } from "./nordurthing-pool-hours.mjs";
 import { olfusVenuesForRefresh } from "./olfus-pool-hours.mjs";
 import { outdoorBathingVenuesForRefresh } from "./iceland-outdoor-bathing-hours.mjs";
 import { icelandSpaVenuesForRefresh } from "./iceland-spa-hours.mjs";
+import { bodathingiForRefresh } from "./iceland-bodathingi-hours.mjs";
 import { newIcelandSpaVenuesForRefresh } from "./iceland-new-spa-hours.mjs";
 import { rangarthingYtraVenuesForRefresh } from "./rangarthing-ytra-pool-hours.mjs";
 import { reykjanesbaerVenuesForRefresh } from "./reykjanesbaer-pool-hours.mjs";
@@ -154,6 +155,7 @@ const slugToId = {
   "kef-spa": "is-kef-spa",
   "fosshotel-reykholt-spa":"is-fosshotel-reykholt-spa",
   "silfra-spa":"is-silfra-spa",
+  "sundlaugin-bodathingi":"is-sundlaugin-bodathingi",
   lindin: "is-husafell",
   "hella": "is-sundlaugin-hellu",
   "laugaland": "is-sundlaugin-laugalandi",
@@ -238,6 +240,7 @@ const descriptors = [
   ...outdoorBathingVenuesForRefresh(),
   ...icelandSpaVenuesForRefresh(),
   ...newIcelandSpaVenuesForRefresh(),
+  ...bodathingiForRefresh(),
   hreyfingForRefresh(),
   parliamentSpaForRefresh(),
   ...rangarthingYtraVenuesForRefresh(),

@@ -1,6 +1,7 @@
 // Verified, section-specific statements from public operators and swimming schools.
 // A validTo limit keeps a term-specific offering from becoming a standing amenity.
 export const swimOrganiserReviews = [
+  {"market":"no","facilityId":"no-gimse-svommehall","sectionId":"no-gimse-svommehall","key":"classes","destination":["Gimse svømmehall","Melhus kommune","5028","Gimse svømmehall","Gammelbakkan 17","indoor",false],"website":"https://www.melhus.kommune.no/tjenester/kultur-og-fritidsaktiviteter/haller-og-samfunnshus/svommehaller/gimse-svommehall","url":"https://learntoswim.no/venteliste/","checkedAt":"2026-12-31T12:37:31.901Z","validTo":"2027-01-31","proof":"Melhus: Gimse svømmehall (Svømmepartner). Mellom kl. 16.30-19.30","guidance":"Svømmepartner tar imot interessepåmelding til svømmekurs i Gimse. Arrangørens kursinformasjon gjelder barn fra 5 år. Det er ikke en bekreftet kursstart eller ledig plass; kontakt arrangøren.","digest":"9888520665959a13a2a8b483654cab369d05854750ae621067c2f5be16a560e3"},
   {
     market: "fi", facilityId: "fi-oltermannikeskuksen-uima-allas", sectionId: "fi-oltermannikeskuksen-uima-allas", key: "classes",
     destination: ["Oltermannikeskuksen uima-allas", "Kiinteistö Oy Oltermannintie 8", "091", "Oltermannikeskuksen uima-allas", "Oltermannintie 8, 00620 Helsinki", "indoor", true],

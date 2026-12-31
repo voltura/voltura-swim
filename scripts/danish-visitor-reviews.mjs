@@ -1,6 +1,21 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const danishVisitorReviews = [
   {
+    sectionId:"dk-sauna85-nexoe",website:"https://www.sauna85.dk/saunagus-bornholm/",url:"https://www.sauna85.dk/lokationer/",
+    checkedAt:"2026-12-31T12:33:23.664Z",
+    destination:["Sauna85 Nexø","Sauna85","400","Sauna85 Nexø","Sdr. Hammer 3, 3730 Nexø","mixed",true],
+    digest:"c011ac1d191f9ca68363a8829eff4ed347abd2e5bccc5f061805075d6ce98ffc",
+    amenities:{sauna:"Sauna85 er nu åben på Nexø Havn, Sdr. Hammer 3, 3730 Nexø."},
+  },
+  {
+    sectionId:"dk-sauna85-nexoe",website:"https://www.sauna85.dk/saunagus-bornholm/",url:"https://www.sauna85.dk/en/billetter-klippekort/",
+    checkedAt:"2026-12-31T12:37:43.814Z",
+    destination:["Sauna85 Nexø","Sauna85","400","Sauna85 Nexø","Sdr. Hammer 3, 3730 Nexø","mixed",true],
+    digest:"4bd288c8e56c5d68ca670519f0c21a59e73bff1f01386f73f5fa837d95f702e1",
+    amenities:{babysim:"Bornholm vouchers can only be used in Nexø. Minimum age: 15 years."},
+    absent:["babysim"],
+  },
+  {
     sectionId:"dk-fisketorvet",website:"https://svoemkbh.kk.dk/swimming-facilities/harbour/harbour-pools/fisketorvet",
     url:"https://svoemkbh.kk.dk/node/144/",checkedAt:"2026-12-31T12:21:26.878Z",
     destination:["Havnebadet Fisketorvet","Københavns Kommune","101","Havnebadet Fisketorvet","Kalvebod Brygge 55, 1560 København V","outdoor",false],
@@ -888,6 +903,16 @@ export const danishVisitorReviews = [
     checkedAt: "2026-12-30T04:21:57.792Z",
   },
   {
+    sectionId:"dk-hornsyld-idraetscenter",
+    website:"https://www.hicenter.dk/svoemmehal.aspx",url:"https://www.hicenter.dk/cafe.aspx",
+    checkedAt:"2026-12-31T12:36:46.839Z",
+    destination:["Hornsyld Idrætscenter","","766","Hornsyld Idrætscenter","Nørremarksvej 3, 8783 Hornsyld","indoor",false],
+    digest:"9dac94c641d35581075842adc24cb15289061f685ad82608a803636e74f63650",
+    amenities:{cafe:"Du finder Caféen midt i Hornsyld Idrætscentret. Udover det daglige traktement"},
+    visitProof:"Du finder Caféen midt i Hornsyld Idrætscentret.",
+    visitLinkTitle:"Center Caféen – kontakt og menu",
+  },
+  {
     sectionId: "dk-hornsyld-idraetscenter",
     visitProof: "1+3 m. vipper samt rutschebane",
     note: "Det store bassin har vipper på 1 og 3 meter samt en rutsjebane.",
@@ -1199,9 +1224,10 @@ export const danishVisitorReviews = [
   {
     sectionId: "dk-manon",
     destination: ["Manon Les Suites JungleFish Pool & Spa","Guldsmeden Hotels","101","Manon Les Suites JungleFish Pool & Spa","Gyldenløvesgade 19, 1600 København","indoor",false],
-    digest: "708e581ccafc5668ddf2d8d25ccb6bb77df3c77ca121418a2c0f1b38e81dc928",
+    digest: "b18c6d9f69f5945172ea52a058ed09d50acdd694d3af125ea278e5a2d333f337",
     url: "https://guldsmedenhotels.com/spa-day-pass-at-manon-les-suites/",
-    checkedAt: "2026-12-30T04:21:58.964Z",
+    checkedAt: "2026-12-31T12:29:56.659Z",
+    previousAvailable:{gym:{available:true,source:{url:"https://guldsmedenhotels.com/spa-day-pass-at-manon-les-suites/",checkedAt:"2026-12-30T04:21:58.964Z"}}},
     amenities: {
       gym: "Add access to our jungle gym for 100 DKK per person",
     },

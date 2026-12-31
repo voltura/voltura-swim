@@ -111,6 +111,13 @@ test("Rovaniemi uses the three daily 90-minute sessions and requires the separat
   const announced = sessions.replace("</div>", notice + "</div>");
   assert.deepEqual(parse(announced), parse());
   assert.throws(() => parse(announced.replace("IN DECEMBER", "CLOSED")));
+  const doubleNotice=notice.replace("special-offers/","experiences/").replace("</section>",
+    ' <div role="alert">Notification was closed. Undo </div><a href="https://laplandwinterpark.com/opening-times/">We are open from 11:00 AM to 6:00 PM and Rovaniemi Sauna World 12 AM - 7 PM.</a></section>');
+  const current=sessions.replace("</div>",doubleNotice+"</div>");
+  assert.deepEqual(parse(current),parse());
+  assert.throws(()=>parse(current.replace("12 AM - 7 PM","12 AM - 5 PM")));
+  assert.throws(()=>parse(current.replace("opening-times/","other/")));
+
 });
 
 test("registered sauna collectors preserve unrelated venues, newer evidence and changed exceptions", () => {

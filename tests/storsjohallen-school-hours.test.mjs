@@ -49,3 +49,24 @@ test("Storsjöhallen retains dated evidence without restamping on bad sources", 
   assert.equal(wrongVenue.exceptions.length, 0);
   assert.throws(() => storsjohallenBreaks(calendar.replace("2027-01-08</p></main>", "2027-01-09</p></main>"), date), /Conflicting/u);
 });
+
+test("Storsjöhallen December 22 edition supersedes older school-calendar morning and evening assumptions", async()=>{
+ const rows=["Måndag 21 dec 11.00-19.00","Tisdag 22 dec 11.00-19.00","Onsdag 23 dec 11.00-16.00",
+ "Julafton 09.00-13.00","Juldagen 11.00-15.00","Annandag jul 11.00-15.00","Söndag 27 dec 11.00-16.00",
+ "Måndag 28 dec 11.00-19.00","Tisdag 29 dec 11.00-19.00","Onsdag 30 dec 11.00-19.00",
+ "Nyårsafton 11.00-15.00","Nyårsdagen 11.00-15.00","Lördag 2 jan 11.00-16.00","Söndag 3 jan 11.00-16.00",
+ "Måndag 4 jan 11.00-19.00","Tisdag 5 jan 11.00-19.00","Trettondag jul 11.00-15.00","Torsdag 7 jan 11.00-19.00",
+ "Fredag 8 jan 11.00-19.00","Lördag 9 jan 11.00-16.00","Söndag 10 jan 11.00-16.00"];
+ const winter=site.replace("</main>","<p>Öppettider under jullovet:</p>"+rows.map(row=>"<p>"+row+"</p>").join("")+
+ "<p>Under jullovet 2026/2027 har vi begränsade tider för motionssim.</p><p>Vardagar kl. 11-12</p>"+
+ "<p>21-22 december, 4-5 januari samt 7 januari har vi även motionssim kl. 20-21</p></main>");
+ const s=candidate();s.exceptions.push({from:"2026-12-31",to:"2026-12-31",label:lap,kind:"swim",intervals:[early,evening]});
+ await collectStorsjohallenBreaks(s,undefined,winter,"2026-12-31",stamp,async()=>assert.fail("old calendar consulted"),use);
+ assert.deepEqual(lookup(s,"2026-12-31",main),[minutes(660,900)]);
+ assert.equal(s.exceptions.find(row=>row.from==="2026-12-31"&&row.label===lap).unconfirmed,true);
+ assert.deepEqual(lookup(s,"2027-01-01",lap),[]);
+ assert.deepEqual(lookup(s,"2027-01-04",lap),[minutes(660,720),evening]);
+ assert.deepEqual(lookup(s,"2027-01-06",main),[minutes(660,900)]);
+ assert.deepEqual(lookup(s,"2027-01-04",toddler),[]);
+ assert.equal(s.exceptions.filter(row=>row.from==="2026-12-31"&&row.label===lap).length,1);
+});

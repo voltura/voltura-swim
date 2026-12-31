@@ -10,7 +10,7 @@ const id="no-skjak-svommehall",now=new Date("2026-12-31T14:00:00Z");
 const get=()=>structuredClone(seed.facilities.find(f=>f.id===id));
 test("Skjåk's newly renovated public pool uses the actual hall address rather than the municipal office",()=>{
   validateMarketCatalogue("no",seed,true);
-  const old=structuredClone(seed); old.facilities=old.facilities.filter(f=>f.id!==id&&f.id!=="no-dalebadet"&&f.id!=="no-ostersund-svommehall");
+  const old=structuredClone(seed); old.facilities=old.facilities.filter(f=>f.id!=="no-brunla-svommehall"&&f.id!==id&&f.id!=="no-dalebadet"&&f.id!=="no-ostersund-svommehall");
   assert.equal(marketInventoryDigest(old),"6a80278c45932e091f3d9d3516e4c76a95ed26afb2e5333e55e2b203b8bc46e5");
   assertNorwegianReplay(old);
   const f=get(),s=f.sections[0],r=nordicRoute("no",f,now).norwegian;

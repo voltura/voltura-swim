@@ -114,6 +114,7 @@ test("Stöðvarfjörður accepts the first length only for the unchanged single 
 
 test("Danish destination guides require a reviewed site, explicit tower or platform and current page", () => {
   for (const review of [...danishDestinationAmenities, ...danishDestinationPools]) {
+    const at = new Date(Math.max(Date.parse("2026-12-31T12:00:00Z"), Date.parse(review.checkedAt))).toISOString();
     const facility = structuredClone(danishSeed.facilities.find(f => f.sections.some(s => s.id === review.sectionId)));
     const section = facility.sections.find(s => s.id === review.sectionId);
     const planned = () => nordicReviewedArticles("dk", facility, at, true).some(p => p.rules.includes(review));

@@ -10,7 +10,7 @@ const id="no-lillesand-svommehall",now=new Date("2026-12-31T14:00:00Z");
 const get=()=>structuredClone(seed.facilities.find(f=>f.id===id));
 test("Lillesand public pool is distinct from other Møglestu facilities",()=>{
   validateMarketCatalogue("no",seed,true);
-  const old=structuredClone(seed); old.facilities=old.facilities.filter(f=>f.id!==id&&f.id!=="no-bomlo-symjehall"&&f.id!=="no-lundbadet"&&f.id!=="no-melkarn-svommehall"&&f.id!=="no-skjak-svommehall"&&f.id!=="no-dalebadet"&&f.id!=="no-ostersund-svommehall");
+  const old=structuredClone(seed); old.facilities=old.facilities.filter(f=>f.id!=="no-brunla-svommehall"&&f.id!==id&&f.id!=="no-bomlo-symjehall"&&f.id!=="no-lundbadet"&&f.id!=="no-melkarn-svommehall"&&f.id!=="no-skjak-svommehall"&&f.id!=="no-dalebadet"&&f.id!=="no-ostersund-svommehall");
   assert.equal(marketInventoryDigest(old),"44032b068336dc7646b679ef987124c41a38f2d383ea70bbf4fcbbec9240c306");
   assertNorwegianReplay(old);
   const f=get(),s=f.sections[0],r=nordicRoute("no",f,now).norwegian;

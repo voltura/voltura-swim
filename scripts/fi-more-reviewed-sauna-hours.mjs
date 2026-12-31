@@ -110,9 +110,10 @@ export const winterSaunaReviews = [
     url: "https://juttusauna.fi/suolijarven-sauna/",
     proof: "47328270cd34271fb4b8aad6db538794693aa6b5a43b4f5f12c6dd2b40381dbf",
     prior: "fb3e5f073e0c45cc13283b2b09e0f87c88c60bcba35902b2596a673495181a7a",
+    additionalPrior:["f3d4c611e767affc4cb9fff25d1a726766cdf915dd8dac0bd37d8b0afcd83e14"],
     through: "2027-01-31",
     sessions: [
-      { label: "Yleinen saunavuoro", times: "- 16.25-20.45 16.25-20.45 16.25-20.45 16.25-20.45 13.25-17.45 13.25-18.45",
+      { label: "Yleinen saunavuoro", waterOpen:true, times: "- 16.25-20.45 16.25-20.45 16.25-20.45 16.25-20.45 13.25-17.45 13.25-18.45",
         notes: ["Varaa tunnin laudepaikka etukäteen tai kysy vapaata vuoroa paikan päällä.",
           "Pukuhuoneet ja suihkut ovat käytettävissä myös ennen vuoroa ja sen jälkeen. Pukutilat sulkeutuvat klo 21."] },
     ],

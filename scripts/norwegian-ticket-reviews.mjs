@@ -1,5 +1,11 @@
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const norwegianTicketReviews = [
+  { sectionId:"no-brunla-svommehall",destination:["Brunla svømmehall","Larvik kommune","3909","Brunla svømmehall","Vardeveien 34, 3292 Stavern","indoor",false],
+    url:"https://www.larvik.kommune.no/kultur-idrett-og-frivillighet/idrettsanlegg-og-svoemmehaller/gratis-svoemmetilbud-paa-brunla-og-hedrum/",
+    checkedAt:"2026-12-31T12:32:05.505Z",digest:"f93e6a96a525921e0ba44cef4ab1efbe5c22524b5e856be463077069c44762fc",from:"2027-01-18T23:00:00Z",until:"2027-06-22T22:00:00Z",
+    proofs:["Larvik kommune og Larvik Svømmeklubb samarbeider om gratis svømmetilbud på Brunla og Hedrum. Det er maks 1 time badetid, og alle som benytter seg av tilbudet må være svømmedyktige eller følges av en voksen.","Svømmebassenget på Brunla holder åpent på følgende tirsdager gjennom høsten 2026 og våren 2027:"],
+    offer:{title:"Priser",scope:"Gratis familiebad og voksenbad på Brunla · utvalgte tirsdager våren 2027",prices:["Gratis inngang"],terms:["Maks én time badetid. Du må være svømmedyktig eller følge med en voksen. Kun oppgitte tirsdager i uke 3–25; stengt i vinterferien uke 8 og påskeferien uke 12."]} },
+  {"sectionId":"no-furumo-svommehall","website":"https://furumo-svommehall.no/","url":"https://furumo-svommehall.no/priser/","checkedAt":"2026-12-31T12:29:30.215Z","destination":["Furumo svømmehall","Furumo svømmehall","3316","Furumo svømmehall","Furumoveien, 3360 Geithus","indoor",false],"digest":"ba2198bfeacfb19bcaa7e34da49cd552288e5cee13a9bf29decb17b414e7bb91","proofs":["Priser Småbarn (0-2 år) Kr 50,- Barn(3-12år) Kr 80,- Ungdom (13-19år) Kr 95,- Honnør / student Kr 105,- Voksen Kr 130,- Badstue Kr 50,-","Familie: 10,- pr billett i rabatt ved minst 3 personer fra samme husstand Morgenbad (06:15-09:00): 15,- i rabatt pr billett"],"previous":{"url":"https://furumo-svommehall.no/priser/","checkedAt":"2026-12-12T11:48:54.055Z","title":"Priser og billetter","scope":"Enkeltbillett","prices":["Voksen 130 kr · honnør og student 105 kr · ungdom 13–19 år 95 kr","Barn 3–12 år 80 kr · småbarn 0–2 år 50 kr"],"terms":["Barn må ha fylt 10 år og kunne svømme for å bade alene."]},"offer":{"title":"Priser og billetter","scope":"Enkeltbillett","prices":["Voksen 130 kr · honnør og student 105 kr · ungdom 13–19 år 95 kr","Barn 3–12 år 80 kr · småbarn 0–2 år 50 kr"],"terms":["Badstue 50 kr. Familierabatt 10 kr per billett ved minst tre fra samme husstand. Morgenbad kl. 06.15–09.00: 15 kr rabatt per billett.","Tidligere aldersregel for å bade alene var fylte 10 år og svømmedyktighet; avklar dagens regel med badet."]}},
   { sectionId:"no-ostersund-svommehall",website:"https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/ostersund-svommehall/",destination:["Østersund svømmehall","Fet Svømmeklubb","3205","Østersund svømmehall","Kirkeveien 97, 1900 Fetsund","indoor",false],
     url:"https://www.fetsk.no/folkebad/",checkedAt:"2026-12-31T12:11:43.077Z",digest:"27c136a730a74743c377050307789e93d29fd3f177eb7cfdc89ad778747b822b",
     proofs:["Barn og honnør: kr 20,- Voksne: kr 30,- Familie, inntil 5 personer: kr 70,-","Foreldre/foresatte som følger barn (eller andre som trenger tilsyn) og sitter på kanten og passer på, behøver ikke løse billett."],
@@ -1671,7 +1677,7 @@ export const norwegianTicketReviews = [
   {
     sectionId: "no-bakkenteigen-svommehall",
     url: "https://www.ssn.no/trening/vestfold/studentidrettssenteret-i-vestfold",
-    checkedAt: "2026-12-30T09:23:47.837Z",
+    checkedAt: "2026-12-31T12:29:30.547Z",
     from: "2027-01-03T23:00:00Z",
     proofs: ["Drop-in-besøk koster 50 kroner","Tilgang til svømmehallen gis til studentkortet/ansattkortet ditt","å kjøpe denne dagen før"],
     previous: {"url":"https://www.ssn.no/trening/vestfold/studentidrettssenteret-i-vestfold","checkedAt":"2026-12-13T11:45:59.273Z","title":"Priser og billetter","scope":"Drop-in til svømmehallen","prices":["Enkeltbillett 50 kr"],"terms":["Kjøp billetten hos SSNs servicekontor på Fagerlund. Ved morgenbad kjøpes den dagen før. Spør SSN om adgang uten student- eller ansattkort."]},
@@ -1681,7 +1687,7 @@ export const norwegianTicketReviews = [
       title: "Priser og billetter",
       scope: "Drop-in til svømmehallen",
       prices: ["Enkeltbillett 50 kr"],
-      terms: ["Kjøp billetten hos SSN på Fagerlund og ta med student- eller ansattkortet som gir adgang. Ved morgenbad må billetten kjøpes dagen før."],
+      terms: ["Kjøp billetten hos SSN på Fagerlund og ta med student- eller ansattkortet som gir adgang. Ved morgenbad må billetten kjøpes dagen før. Avklar adgang uten slikt kort med SSN."],
     },
   },
   {
@@ -1722,7 +1728,7 @@ export const norwegianTicketReviews = [
   {
     sectionId: "no-hedrum-svommehall",
     url: "https://www.larvik.kommune.no/kultur-idrett-og-frivillighet/idrettsanlegg-og-svoemmehaller/gratis-svoemmetilbud-paa-brunla-og-hedrum/",
-    checkedAt: "2026-12-30T09:23:48.259Z",
+    checkedAt: "2026-12-31T12:32:05.505Z",
     from: "2027-01-17T23:00:00Z",
     until: "2027-06-23T22:00:00Z",
     proofs: ["gratis svømmetilbud på Brunla og Hedrum","Fra og med uke 3 til og med uke 25","maks 1 time badetid"],
@@ -1756,7 +1762,7 @@ export const norwegianTicketReviews = [
     sectionId: "no-krakstad-svommehall",
     website: "https://www.nordrefollo.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/Krakstad-bad/",
     url: "https://www.krakstad-il.no/next/blog/post/286386/folkebadet-hoest-2026---vaar-2027?ispage=true",
-    checkedAt: "2026-12-30T09:23:48.450Z",
+    checkedAt: "2026-12-31T12:29:30.398Z",
     from: "2027-01-15T23:00:00Z",
     until: "2027-06-11T22:00:00Z",
     proofs: ["fra uke 2 til uke 23 i 2027","40 kr pr barn/pensjonist og 60 kr pr voksen.","Vipps på forhånd"],
@@ -1767,7 +1773,7 @@ export const norwegianTicketReviews = [
       title: "Priser og billetter",
       scope: "Folkebad lørdager i uke 2–23 våren 2027 utenom skoleferier",
       prices: ["Voksen 60 kr · barn og pensjonist 40 kr"],
-      terms: ["Kun Vipps. Betal på forhånd for barn som kommer alene."],
+      terms: ["Kun Vipps. Betal på forhånd for barn som kommer alene. Arrangøren oppgir svømmedyktige barn fra 5. klasse; se også kommunens aldersregel."],
     },
   },
   {
@@ -1838,7 +1844,7 @@ export const norwegianTicketReviews = [
   {
     sectionId: "no-muritunet-svommebasseng",
     url: "https://www.muritunet.no/offentleg-bading",
-    checkedAt: "2026-12-30T09:23:49.948Z",
+    checkedAt: "2026-12-31T12:32:06.103Z",
     from: "2027-01-06T23:00:00Z",
     proofs: ["Prisar Vaksne 80 ,- Born 40 ,-","til 6.januar."],
     previous: {"url":"https://www.muritunet.no/offentleg-bading","checkedAt":"2026-12-15T12:46:37.305Z","title":"Priser og billetter","scope":"Offentleg bading","prices":["Vaksen 80 kr · barn 40 kr"],"terms":[]},

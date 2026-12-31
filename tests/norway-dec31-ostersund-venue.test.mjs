@@ -10,7 +10,7 @@ const id="no-ostersund-svommehall",now=new Date("2026-12-31T14:00:00Z");
 const get=()=>structuredClone(seed.facilities.find(f=>f.id===id));
 test("Østersund public pool is not merged with Dalen on the club's shared page",()=>{
   validateMarketCatalogue("no",seed,true);
-  const old=structuredClone(seed); old.facilities=old.facilities.filter(f=>f.id!==id);
+  const old=structuredClone(seed); old.facilities=old.facilities.filter(f=>f.id!=="no-brunla-svommehall"&&f.id!==id);
   assert.equal(marketInventoryDigest(old),"5b31b8d446f006b7eacdeb594be5e74b1a2570697aa143bde7f411a05408c735");
   assertNorwegianReplay(old);
   const f=get(),s=f.sections[0],r=nordicRoute("no",f,now).norwegian;

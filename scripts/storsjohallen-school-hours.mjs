@@ -55,6 +55,54 @@ export async function collectStorsjohallenBreaks(section, previous, html, today,
   const identity = pool && pool("link[rel=canonical]").attr("href") === canonical &&
     normal(pool("main h1").text()) === "Öppettider, priser";
   const evidence = identity ? lines(pool, pool("main p")) : [];
+  const christmas = evidence.includes("Under jullovet 2026/2027 har vi begränsade tider för motionssim.");
+  if (identity && christmas && today <= "2027-01-10") {
+    const expected = ["Måndag 21 dec 11.00-19.00", "Tisdag 22 dec 11.00-19.00", "Onsdag 23 dec 11.00-16.00",
+      "Julafton 09.00-13.00", "Juldagen 11.00-15.00", "Annandag jul 11.00-15.00", "Söndag 27 dec 11.00-16.00",
+      "Måndag 28 dec 11.00-19.00", "Tisdag 29 dec 11.00-19.00", "Onsdag 30 dec 11.00-19.00",
+      "Nyårsafton 11.00-15.00", "Nyårsdagen 11.00-15.00", "Lördag 2 jan 11.00-16.00", "Söndag 3 jan 11.00-16.00",
+      "Måndag 4 jan 11.00-19.00", "Tisdag 5 jan 11.00-19.00", "Trettondag jul 11.00-15.00", "Torsdag 7 jan 11.00-19.00",
+      "Fredag 8 jan 11.00-19.00", "Lördag 9 jan 11.00-16.00", "Söndag 10 jan 11.00-16.00"];
+    const first = evidence.indexOf("Öppettider under jullovet:");
+    const main = section.hours.find(group => group.kind === "swim" && group.label === "Simhall och upplevelsebad");
+    if (main && first >= 0 && evidence.slice(first + 1, first + 22).join("|") === expected.join("|") &&
+        evidence.includes("Vardagar kl. 11-12") &&
+        evidence.includes("21-22 december, 4-5 januari samt 7 januari har vi även motionssim kl. 20-21") &&
+        evidence.includes("Under skolornas lovveckor är det dock öppettider och entrépriser till Aquarean som gäller.")) {
+      const explicit = [];
+      const eveningDates = new Set([0, 1, 14, 15, 17]);
+      const ambiguousEves = new Set([3, 10]);
+      const redDays = new Set([4, 5, 11, 16]);
+      for (const [index, sentence] of expected.entries()) {
+        const date = addDays("2026-12-21", index);
+        if (date < today) continue;
+        const match = sentence.match(/(\d{2})[.](\d{2})-(\d{2})[.](\d{2})$/u);
+        const start = Number(match[1]) * 60 + Number(match[2]), end = Number(match[3]) * 60 + Number(match[4]);
+        const override = (group, value) => ({ from: date, to: date, kind: group.kind, label: group.label,
+          ...(value === null ? { unconfirmed: true } : { intervals: value }) });
+        explicit.push(override(main, [{ start, end }]), override(toddlerGroup, []));
+        // Weekday sessions are not guaranteed on Christmas Eve or New Year's Eve.
+        const laps = ambiguousEves.has(index) ? null : redDays.has(index) || weekday(date) >= 5 ? [] :
+          [{ start: 660, end: 720 }, ...(eveningDates.has(index) ? [{ start: 1200, end: 1260 }] : [])];
+        explicit.push(override(lapGroup, laps));
+      }
+      // Exact published pool holiday timings supersede older general school-calendar estimates.
+      section.exceptions = section.exceptions.filter(row => !explicit.some(replacement =>
+        row.from === replacement.from && row.to === replacement.to && row.label === replacement.label && row.kind === replacement.kind));
+      section.exceptions.push(...explicit);
+      section.sources.status = { url: canonical, checkedAt: stamp };
+      return;
+    }
+    // A changed named holiday edition is still evidence that ordinary timings
+    // are not applicable. Refuse an obsolete school-calendar estimate.
+    for (let date = today < "2026-12-21" ? "2026-12-21" : today; date <= "2027-01-10"; date = addDays(date, 1)) {
+      for (const group of [main, lapGroup, toddlerGroup].filter(Boolean)) {
+        section.exceptions.push({ from: date, to: date, kind: group.kind, label: group.label, unconfirmed: true });
+      }
+    }
+    section.sources.status = { url: canonical, checkedAt: stamp };
+    return;
+  }
   const lapRule = evidence.some(row => /^Under lov- och helgdagar gäller motionssim morgon och kväll[.] Passen måndag[–-]torsdag klockan 10[–-]15 och fredag klockan 10[–-]14 utgår då[.]$/u.test(row));
   const toddlerRule = evidence.some(row => /^Under skolornas lovveckor är det dock öppettider och entrépriser till Aquarean som gäller[.]$/u.test(row));
   const school = (lapRule && toddlerRule) && await trySource(storsjohallenSchoolCalendar, async () =>

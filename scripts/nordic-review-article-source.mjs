@@ -1,3 +1,5 @@
+import {sauna85NexoeUrl,sauna85NexoeAgeUrl,sauna85NexoeFingerprint} from "./sauna85-nexoe-source.mjs";
+import {manonSpaTariffUrl,manonSpaTariffFingerprint} from "./danish-spa-ticket-source.mjs";
 import { slotsoebadetPriceUrl, slotsoebadetTariffFingerprint } from "./danish-slotsoebadet-tariff-source.mjs";
 import { taarnbyPriceUrls, taarnbyPriceFingerprint } from "./danish-taarnby-tariff-source.mjs";
 import { ishoejPrice, ishoejTariffFingerprint } from "./danish-herning-ishoej-tariff-source.mjs";
@@ -154,6 +156,8 @@ function dgiVejleSwimTariffArticle(html,url) {
 }
 
 export function reviewedArticleFingerprint(html, url) {
+  if(url===sauna85NexoeUrl||url===sauna85NexoeAgeUrl)return sauna85NexoeFingerprint(html,url);
+  if(url===manonSpaTariffUrl)return manonSpaTariffFingerprint(html,url);
   if(url===slotsoebadetPriceUrl)return slotsoebadetTariffFingerprint(html);
   if(taarnbyPriceUrls.includes(url))return taarnbyPriceFingerprint(html,url);
   if(url===ishoejPrice)return ishoejTariffFingerprint(html);
