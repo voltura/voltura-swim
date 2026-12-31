@@ -78,6 +78,8 @@ import { fetchedAdmissionChanges } from "./nordic-fetched-admission.mjs";
 import { secondaryOutdoorRoute, applySecondaryOutdoorClosure } from "./fi-secondary-outdoor-closures.mjs";
 import { paanuAdditionalRoute, applyPaanuProgramme } from "./fi-paanu-section.mjs";
 import { nordicRoute, planNordicSections } from "./nordic-routes.mjs";
+import { recoverReviewedArticles } from "./nordic-reviewed-recovery.mjs";
+import { sharedFinnishHoursUrls, finnishHoursPageReader } from "./fi-hours-source-cache.mjs";
 
 async function sourceHtml(url) {
   const response = await fetchSourceResponse(url, { signal: AbortSignal.timeout(15000), headers: { accept: "text/html" } });
@@ -96,7 +98,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   reviewedSeed, fetchImpl = snapshot.market === "dk" ? withSlagelseFallback(withStrandparkFallback(globalThis.fetch)) : globalThis.fetch,
   norwegianBrowser = norwegianBrowserSource, canStartSource = () => true, sourceDeadline=Infinity,
   plan, resumeAt, onBudgetReached = () => {}, onDanishTimetableSource = () => {}, onDanishFilterSource = () => {},
-  enableAdmissionRecovery = download === sourceHtml && fetchImpl === globalThis.fetch } = {}) {
+  enableAdmissionRecovery = download === sourceHtml && fetchImpl === globalThis.fetch, enableReviewedRecovery = false } = {}) {
   validateMarketCatalogue(snapshot.market, snapshot);
   const candidate = structuredClone(snapshot);
   const checkedAt = now.toISOString();
@@ -155,6 +157,10 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     if (!sharedPages.has(url)) sharedPages.set(url, load(url));
     return sharedPages.get(url);
   };
+  const directFinnishHoursPage=finnishHoursPageReader(
+    snapshot.market==="fi"&&!plan&&download===sourceHtml
+      ? sharedFinnishHoursUrls(candidate.facilities,facility=>nordicRoute("fi",facility,now,false))
+      : new Set(),address=>fetchFinnishPage(address,{fetchImpl}));
   const recoveryAttempted = new Set();
   const refreshFilters = async (facility, index, independentOnly = false) => {
     if (await refreshNordicFilters({ candidate, facility, index, checkedAt, plan, canStartSource, independentOnly,
@@ -1091,7 +1097,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         const parsed = await tryNordicSource(sourceName, async () => {
           const read = async address => {
             const cached = await priorPage(address);
-            return typeof cached === "string" ? cached : fetchFinnishPage(address, { fetchImpl });
+            return typeof cached === "string" ? cached : directFinnishHoursPage(address);
           };
           const [html, extraHtml] = finnish.readPages
             ? await finnish.readPages({ fetchImpl, canStartSource, source, priorPage })
@@ -1209,6 +1215,15 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       report(`Reykjavík swimming pools · ${reykjavikAdmissionUrl} · ${sourceDiagnostic(error.message)}`);
     }
   }
+  // Opportunistically confirm outstanding already-reviewed ordinary articles after
+  // the normal sources. No schedule change or extra browser/PDF work.
+  if (enableReviewedRecovery && reviewedSeed && download === sourceHtml && canStartSource()) {
+    try {
+      await recoverReviewedArticles(candidate, {checkedAt, canStartSource, sourceDeadline, fetchImpl:globalThis.fetch, priorPage, report});
+    } catch (error) {
+      report("Reviewed article recovery · " + sourceDiagnostic(error.message));
+    }
+  }
   // No coverage threshold: publish whatever refreshed. A failed venue
   // kept its prior section verbatim above, so a partial run still
   // improves the catalogue — blocking the whole publish would protect
@@ -1260,7 +1275,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const now = new Date();
   const candidate = await refreshNordicCatalogue(snapshot, {
     now, report(message) { diagnostics.push(message); console.warn(message); },
-    reviewedSeed, sourceDeadline, canStartSource: () => performance.now() < sourceDeadline,
+    reviewedSeed, sourceDeadline, enableReviewedRecovery:true, canStartSource: () => performance.now() < sourceDeadline,
     resumeAt, onBudgetReached: id => { next = id; },
   });
   const index = { version: 1, generatedAt: candidate.generatedAt, statistics: poolStatistics(candidate.facilities), ids: candidate.facilities.map(({ id }) => id).sort() };
