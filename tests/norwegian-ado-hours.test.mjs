@@ -1,0 +1,47 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { load } from "cheerio";
+import { adoPool, parseAdoPool } from "../scripts/norwegian-ado-hours.mjs";
+import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
+import { hoursFor } from "../src/availability.ts";
+const seed=JSON.parse(readFileSync(new URL("../public/pilots/no/catalog.v1.json",import.meta.url),"utf8"));
+const current=seed.facilities.find(f=>f.id===adoPool.id);
+const time=new Date("2026-12-31T01:20:00Z");
+const url=adoPool.url(adoPool.id),source={url,checkedAt:time.toISOString()};
+const html=readFileSync(new URL("./fixtures/ado-arena-hours-2026-12-31.html",import.meta.url),"utf8");
+test("AdO renews ordinary opening hours and exact current holiday exceptions without assuming entry or lane times",async()=>{
+  const snapshot={...seed,facilities:[structuredClone(current)],cardThumbnails:undefined};
+  const run=(data,input,now)=>refreshNordicCatalogue(data,{now,reviewedSeed:snapshot,report:()=>{},download:async()=>{throw Error("fixture only");},fetchImpl:async address=>{
+    if(address!==url)throw Error("unrelated");
+    return Object.defineProperty(new Response(input,{headers:{"content-type":"text/html"}}),"url",{value:address});
+  }});
+  assert.ok(adoPool.matches(current,current.sections[0]));
+  const result=await run(snapshot,html,time),f=result.facilities[0],s=f.sections[0],[pool,entry]=s.hours;
+  assert.equal(s.sources.hours.url,url);assert.equal(s.sources.hours.checkedAt,time.toISOString());assert.ok(adoPool.matches(f,s));
+  assert.equal(pool.facilityOnly,true);
+  assert.deepEqual(hoursFor(s,pool,"2026-12-31","no"),[]);
+  assert.deepEqual(hoursFor(s,pool,"2027-01-01","no"),[]);
+  assert.deepEqual(hoursFor(s,pool,"2027-01-02","no"),[{start:600,end:1080}]);
+  assert.deepEqual(hoursFor(s,pool,"2027-01-06","no"),[{start:660,end:1260}]);
+  assert.deepEqual(hoursFor(s,pool,"2027-01-04","no"),[{start:375,end:1260}]);
+  assert.equal(hoursFor(s,entry,"2027-01-04","no"),null);
+  assert.equal(hoursFor(s,entry,"2027-01-02","no"),null);
+  const failed=await run(result,html.replace("11:00 - 21:00","10:00 - 21:00"),new Date("2026-12-31T12:00:00Z"));
+  assert.deepEqual(failed.facilities[0].sections[0].hours,s.hours);
+  assert.deepEqual(failed.facilities[0].sections[0].sources.hours,s.sources.hours);
+});
+test("AdO rejects changed and hidden dates but expired holiday rows may disappear",()=>{
+  assert.throws(()=>parseAdoPool(html.replace("11:00 - 21:00","10:00 - 21:00"),source,adoPool.id),/ordinary/);
+  assert.throws(()=>parseAdoPool(html.replace("<td>Mandag</td>","<td hidden>Mandag</td>"),source,adoPool.id),/hidden/);
+  const $=load(html);$("tr").filter((_,e)=>$(e).text().includes("Nyttårsaften")).remove();
+  assert.throws(()=>parseAdoPool($.html(),source,adoPool.id),/special/);
+  assert.doesNotThrow(()=>parseAdoPool($.html(),{...source,checkedAt:"2027-01-01T10:00:00Z"},adoPool.id));
+  $("table").filter((_,e)=>$(e).text().includes("Spesielle åpningstider")).remove();
+  assert.throws(()=>parseAdoPool($.html(),{...source,checkedAt:"2027-01-03T10:00:00Z"},adoPool.id),/Spesielle/);
+  assert.doesNotThrow(()=>parseAdoPool($.html(),{...source,checkedAt:"2027-01-04T10:00:00Z"},adoPool.id));
+  assert.throws(()=>parseAdoPool(html,source,"no-vardo-svommehall"),/edition/);
+  assert.throws(()=>parseAdoPool(html,{...source,checkedAt:"2027-02-01T10:00:00Z"},adoPool.id),/edition/);
+  const independent=structuredClone(current);independent.sections[0].hours[0].validTo="2027-02-01";
+  assert.equal(adoPool.matches(independent,independent.sections[0]),false);
+});
