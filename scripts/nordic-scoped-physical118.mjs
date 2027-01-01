@@ -319,6 +319,33 @@ export const nordicScopedPhysical118Reviews=[
     amenityGuidance:{gym:"Við afmarkaða baðstaðinn Grettislaug og Jarlslaug á Reykjaströnd eru tvær litlar hlaðnar heitar setlaugar við sjóinn, ekki sérstök líkamsræktarstöð. Kaffihús, gisting og tjaldstæði eru sérstök þjónusta á Reykjum. Þetta segir ekkert um opnun eða búnings- og sturtuaðstöðu.",divingTower:"Grettislaug og Jarlslaug á Reykjaströnd eru tvær litlar hlaðnar heitar setlaugar við sjóinn. Enginn sérstakur fastur stökkturn eða stökkpallur er hluti af þessu afmarkaða baðsvæði; þetta segir ekkert um öryggi við sund eða köfun, eða um náttúrulegt vatn utan baðsvæðisins."},
   },
 
+
+  // 127 Illugastaðir: owner construction history records the complete fenced
+  // bath complex built in 1988, with hot pots, changing and steam bath.
+  // Current owner bath inventory https://www.illugastadir.is/sundlaugin
+  // 2027-01-01 23:16:36.491Z SHA064eb4b8e56be6c0942ab10f0c4018d16ac8674800a988af7932fd7d2c7fbd0b
+  // confirms the outdoor pool, two hot pots and cold pot. Owner separate
+  // event hall kitchen/banqueting premises with Sep2026 refurbishment:
+  // https://www.illugastadir.is/tleiga-%C3%A1-sal
+  // 23:16:36.606Z SHA11d3b1b07ecfd420bf06ba0298406b8846e72059ef96e0b0eb0e3ad90f27d753.
+  // Current municipality independently identifies small pool/two hot pots:
+  // https://www.thingeyjarsveit.is/is/thjonusta/stofnanir/sundlaugar-og-ithrottahus
+  // 23:16:36.921Z SHA889c23b605597c38f6e7a66cfaeaa16609bd749c675034715df34e3d5aa47602.
+  // Co-owner confirms same bath separately from accommodation:
+  // https://www.fvsa.is/is/orlofsmal/orlofshus/orlofshus/illugastadir-nr-19
+  // 23:16:37.279Z SHA827f136c3e21ba9ae428d9be333b1b19b413de4897efb91f4066b8ebbd88456a.
+  {
+    sectionId:"is-illugastadir",
+    destination:["Illugastaðir","","6613","Illugastaðir","Illugastöðum, 607 Akureyri (dreifbýli)","outdoor",false],
+    website:"https://www.illugastadir.is/sundlaugin",
+    url:"https://www.illugastadir.is/sagan",
+    checkedAt:"2027-01-01T23:16:36.558Z",digest:"05b43e13c0ed141975dd4c2d87d843f0464a2c6b44bdf38d6c6db9f40187d180",
+    poolNames:["Útilaug"],scopedPhysical118:true,validTo,until,
+    prior:{gym:{available:null,source:{url:"https://www.illugastadir.is/sundlaugin",checkedAt:"2026-12-10T21:30:00.000Z"}}},
+    absent:["gym"],amenities:{gym:"sundlagar og tilheyrandi mannvirkja"},
+    amenityGuidance:{gym:"Afmarkaða sundlaugarsvæðið á Illugastöðum er með útilaug, heitum og köldum potti og búningsaðstöðu, ekki sérstakri líkamsræktarstöð. Þetta á aðeins við um sundlaugarsvæðið, ekki orlofshúsin, samkomusal eða aðra þjónustu á staðnum. Opnun sumarsins 2027 er ekki staðfest."},
+  },
+
 ];
 const byId=Map.groupBy(nordicScopedPhysical118Reviews,r=>r.sectionId);
 export function recordNordicScopedPhysical118(section,review,source){
