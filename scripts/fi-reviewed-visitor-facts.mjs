@@ -27,7 +27,64 @@ const narvijokiSchoolHistory = {url:"https://www.narvijoki.com/ajankohtaista2/",
   sectionId:"fi-narvijoen-maauimala",
   scopedNote:"Närvijoen kyläseuran kalenterissa on merkitty lasten uimakoulujen ajankohdat 1.–11.7.2024, 30.6.–10.7.2025 sekä Kurikan liikuntatoimen uimakoulu heinäkuussa 2026. Kesän 2027 uimakoulun järjestämistä, päivämääriä tai ilmoittautumista ei ole vahvistettu; tarkista mahdollinen uusi ohjelma kaupungilta ja kyläseuralta."};
 
+// City Tilakeskus 11.2.2026 project plan p.8 describes EXISTING four indoor halls,
+// not the future centre. Its exhaustive inventory counts exactly one whirlpool
+// (Lahden), two cold pools (Kivimaa and Nastola), four main and four teaching
+// pools, and one therapy pool (Lahden). It expressly says only Lahden has a
+// fixed diving tower. Current exact city profiles corroborated every inventory
+// including Lahden's sole separate whirlpool, on 1.1.2027 at 11:40 UTC:
+// https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/kivimaan-uimahalli/
+// 0a2713e1d4b3b42926cd9b88b849d33a2428c3fd88cbdc13d1591aaa69ea4d34
+// https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/lahden-uimahalli/
+// 428d2275fdab55c85b514222d518eeaf802cd65cb8cf4c2578e02d79d164f723
+// https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/nastolan-uimahalli/
+// eb6b8a490ab3bf7e392fe493ed5b439d0ac26b9ecd3ad0ba5a4bead2b4f6e497
+// https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/saksalan-uimahalli/
+// 791766b94aacb72a0588fccb8276482a69a4d485b499e19664e6ed02775e6881
+const lahtiExistingInventory = [
+  ["fi-kivimaan-uimahalli", "Kivimaan uimahalli", "Katajapolku 4, 15210 Lahti", true],
+  ["fi-nastolan-uimahalli", "Nastolan uimahalli", "Urheilutie 4, 15550 Nastola", true],
+  ["fi-saksalan-uimahalli", "Saksalan uimahalli", "Pyökkipolku 2, 15520 LAHTI", false],
+].map(([section,name,address,cold])=>({section,name,address,code:"398",environment:"indoor",
+  website:"https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/",
+  entries:[{url:"https://www.lahti.fi/app/uploads/2026/05/lahden-vesiliikuntakeskus-hankesuunnitelma-11022026.pdf",
+    checkedAt:"2027-01-01T11:40:23.008Z",digest:"334d584bf3007500954e210ceab17a0b02f4fc7855133bdfb25469bda349eb53",pdf:true,
+    sectionId:section,negativeProofThrough:"2027-06-30",
+    amenities:{hotTub:false,...(section==="fi-nastolan-uimahalli"&&{divingTower:false})},
+    amenityNotes:{hotTub:`Lahden kaupungin 11.2.2026 hankesuunnitelman sivun 8 nykyisten neljän uimahallin allasluettelon mukaan erillinen poreallas on vain Lahden uimahallissa. ${name.replace("uimahalli","uimahallissa")} on 1.1.2027 tarkistetun kaupungin kohdesivun mukaan kunto- ja lastenallas${cold?" sekä kylmäallas":""}, ei poreallasta.`,
+      ...(section==="fi-nastolan-uimahalli"&&{divingTower:"Lahden kaupungin 11.2.2026 hankesuunnitelman nykytilaselvityksen mukaan kiinteä hyppytorni on neljästä uimahallista vain Lahden uimahallissa. Nastolan nykyisen hallin allasluettelo tarkistettiin 1.1.2027; tieto ei koske altaan reunalta hyppäämisen tai lähtötelineiden sääntöjä."})}}]}));
+
 const reviewedVisitorFacts = [
+  ...lahtiExistingInventory,
+  {section:"fi-veteraanitalon-uima-allas",name:"Veteraanitalon uima-allas",code:"106",reservationOnly:true,
+    environment:"indoor",address:"Asemakatu 42 A, 05900 Hyvinkää",website:"https://veteraanitalo.fi/tilat/",
+    entries:[
+      // The national organiser's exact two spring events name this
+      // reserved pool and Asemakatu 42 A. The owner confirms warm pool
+      // and sauna hire; this is a registered course, not drop-in swimming.
+      // https://veteraanitalo.fi/ 2027-01-01T11:11:17.195Z 4d544bf4c5a812d45762660be7ad4b7ff2d836acf751698e168b354f6ee1917f
+      // https://nivel.fi/tapahtumat/vesijumppa-hyvinkaa-11-2027-01-12/ 2027-01-01T11:11:15.571Z ed0b88edc06eb86e938e1d20d00491a0db058b3365c48affcbd465106938deb3
+      // Thursday page has both course times but conflicting optional
+      // pool-use hours. Do not copy those into the public timetable.
+      {url:"https://nivel.fi/tapahtumat/vesijumppa-hyvinkaa-10-2027-01-14/",checkedAt:"2027-01-01T11:11:16.047Z",
+        digest:"be1be9f78035fee78b5bd8829a3eff6b1cb97a32c6d2bd274fe503ca19eb586b",
+        sectionId:"fi-veteraanitalon-uima-allas",courseValidTo:"2027-04-29",amenities:{classes:true},
+        classGuidance:"Suomen Nivelyhdistyksen Hyvinkään nivelpiirin ilmoittautumista edellyttävät vesijumpparyhmät keväällä 2027: ti 12.1.–27.4. klo 17.15–17.45 (ei 30.3.) ja to 14.1.–29.4. klo 16.15–16.45 (ei 25.3.). Hinta päivittyy järjestäjän mukaan myöhemmin. Tarkista ilmoittautuminen, mahdolliset osallistumisehdot, vapaat paikat ja saapumisaika järjestäjältä. Ei yleisöuintivuoro."},
+    ]},
+  {section:"fi-laguuni-mustikkamaa-talviuintipaikka",name:"Laguuni Mustikkamaa – talviuintipaikka",code:"091",
+    environment:"outdoor",address:"Mustikkamaantie 8, 00570 Helsinki",website:"https://laguuniin.fi/mustikkamaa/",
+    entries:[
+      // The owner's current winter storefront explicitly locates its own
+      // saunas at Keilaniemi and advertises winter swimming at Mustikkamaa.
+      // Exact independent operator facility pages corroborate this offer:
+      // https://laguuniin.fi/mustikkamaa/ 2027-01-01T11:04:16.883Z 7c8d4ed4be58e545058e61a34772e7473ff644843ce99ea3c862eec2f2e0c58c
+      // https://laguuniin.fi/talviuinti-avanto/ 2027-01-01T11:04:17.858Z b620e9de1dbf55c9a3355bab4a508f228ef9c996ffe9227438ec0dd4445f148d
+      // https://laguuniin.fi/laguunin-infopaketti-ryhmille/ 2027-01-01T11:04:18.868Z ed8603794961715f2a6f3097d5237dfac0357a8a7885d639426b153e59cbdf45
+      {url:"https://shop.laguuniin.fi/fi_FI",checkedAt:"2027-01-01T11:04:15.734Z",
+        digest:"59abab42d9e837b8d552ed0ec8c5dd0e239bddb96dd854c82a701260c4c06195",
+        sectionId:"fi-laguuni-mustikkamaa-talviuintipaikka",negativeProofThrough:"2027-04-11",amenities:{sauna:false},
+        amenityNotes:{sauna:"Laguunin talvikaudella 11.10.2026–11.4.2027 Mustikkamaan toimipiste tarjoaa talviuinnin ja pukuhuoneet; Laguunin saunat sijaitsevat Espoon Keilaniemessä. Mustikkamaan talviuintipalveluun ei kuulu sauna. Tieto koskee vain Laguunin omaa tarjontaa tällä talvikaudella; tarkista seuraava kausi erikseen."}},
+    ]},
   { section:"fi-pikisaaren-sauna-masku",name:"Pikisaaren sauna",code:"481",environment:"indoor",address:"Pikisaarentie, Askainen",
     website:"https://masku.fi/vapaa-aika-ja-hyvinvointi/ulkoilu-ja-uimarannat/uimarannat",
     entries:[
@@ -803,6 +860,20 @@ const reviewedVisitorFacts = [
         note: "Saunamaailma on yhteinen naisille ja miehille. Pue uima-asu jo pukuhuoneessa.",
         classGuidance: "Aamu-uimarit ja kylpylävieraat voivat seurata vesijumppaa näytöltä omaan tahtiin. Näyttö ei ole käytössä perjantaisin eikä lauantaisin klo 20–22.",
         amenities: { classes: true } },
+      // PKO's completed 30 August 2017 reopening explicitly measures the
+      // main swimming pool. Its current spa page still names the same basin
+      // (32 °C); the subsequent completed 2024 hotel expansion added hotel
+      // rooms, restaurant and meeting spaces, not new pool dimensions.
+      // Keep the original basin-level temperature proofs and do not claim a
+      // complete inventory, width or depth from the historic article.
+      { url: "https://pko.fi/artikkeli/break-sokos-hotel-bomban-kylpyla-aukesi-30-8",
+        checkedAt: "2027-01-01T11:19:03.223Z",
+        digest: "82cad320e992a6fb27d288d5c51937e6af7f8a0b3c49f1099df81617fa2aa8a6",
+        geometry: true, sectionId: "fi-bomba-spa",
+        geometryPriorSource: { url: "https://www.sokoshotels.fi/hotellit/nurmes/break-sokos-hotel-bomba/kylpyla",
+          checkedAt: "2026-12-12T09:45:00.000Z" },
+        geometryPrior: [{ name: "Pääallas" }, { name: "Kylmä allas" }, { name: "Kuuma allas" }, { name: "Lasten allas" }],
+        pools: [{ name: "Pääallas", measuredLength: 25 }, { name: "Kylmä allas" }, { name: "Kuuma allas" }, { name: "Lasten allas" }] },
     ] },
   { section: "fi-elonkierron-savusauna-jokioinen", name: "Elonkierron savusauna",
     code: "169", environment: "mixed", address: "Ojaistentie 40, 31600 Jokioinen",
@@ -834,9 +905,10 @@ const reviewedVisitorFacts = [
       {url:"https://espoo.oncloudos.com/cgi/DREQUEST.PHP?id=20261606-3&page=meetingitem",
         checkedAt:"2027-01-01T10:42:31.155Z",digest:"0f1bc2a890e9d0a9e963c06c703f17af8505aaee0e13ed9ecb86d52f97a35b6b",
         sectionId:"fi-espoonlahden-uimahalli",negativeProofThrough:"2027-06-30",
-        amenities:{divingTower:false,hotTub:false},
+        amenities:{divingTower:false,hotTub:false,babysim:false},
         amenityNotes:{divingTower:"Espoon liikunta- ja hyvinvointilautakunnan 5.2.2026 pöytäkirjan mukaan nykyisessä Espoonlahden uimahallissa ei ole syvää hyppytasoallasta. Kaupungin 1.1.2027 tarkistettu allasluettelo sisältää ainoastaan 50 m kilpa-altaan sekä lastenaltaan. Kiinteää hyppytornia ei ole nykyisissä tiloissa; tieto ei koske tulevaa uudisrakennusta eikä lähtötelineiden tai altaan reunalta hyppäämisen sääntöjä.",
-          hotTub:"Espoon liikunta- ja hyvinvointilautakunnan 5.2.2026 pöytäkirjan mukaan nykyisessä hallissa ei ole lämminvesialtaita. Kaupungin 1.1.2027 tarkistettu allasluettelo sisältää vain 27 °C kilpa-altaan ja 28 °C lastenaltaan. Erillistä poreallasta ei ole nykyisissä tiloissa; aiempien suunnitelmien porealtaita ei ole toteutettu tähän halliin."}},
+          hotTub:"Espoon liikunta- ja hyvinvointilautakunnan 5.2.2026 pöytäkirjan mukaan nykyisessä hallissa ei ole lämminvesialtaita. Kaupungin 1.1.2027 tarkistettu allasluettelo sisältää vain 27 °C kilpa-altaan ja 28 °C lastenaltaan. Erillistä poreallasta ei ole nykyisissä tiloissa; aiempien suunnitelmien porealtaita ei ole toteutettu tähän halliin.",
+          babysim:"Espoon liikunta- ja hyvinvointilautakunnan 5.2.2026 pöytäkirjan mukaan ohjattua vauvauintia ei nykyisessä Espoonlahden uimahallissa pystytä järjestämään lainkaan. Hallin kahden altaan kokoonpano oli ennallaan 1.1.2027. Tieto ei koske tulevaa uudisrakennusta eikä tavallista lasten uintia huoltajan seurassa."}},
     ] },
   { section: "fi-euran-uimahalli", name: "Euran uimahalli",
     code: "050", environment: "indoor", address: "Eurantie 33, 27510 Eura",
@@ -1514,6 +1586,17 @@ const reviewedVisitorFacts = [
         checkedAt: "2026-12-30T04:23:35.769Z",
         digest: "0af99bb03d78d017111fd34dde067d74b51df4e0c3adbbfc9fc1690e6eeadcf3",
         note: "Uimashortseissa saa uida. Urheilushortsit eivät sovi uintiin." },
+      // City 3.3.2026 comparative article explicitly calls the existing
+      // recreation basin colloquially a whirlpool. The existing operating
+      // hall's 1.1.2027 profile confirms 30 °C and a bubble bench, not a
+      // standalone spa tub. Current owner profile digest verified at
+      // 2027-01-01T11:42:38.609Z: 0af99bb03d78d017111fd34dde067d74b51df4e0c3adbbfc9fc1690e6eeadcf3.
+      // Adopted 2.9.2026 decision places the old hall closure 1.5.2027:
+      // https://kemi.oncloudos.com/cgi/DREQUEST.PHP?id=2026813-13&page=meetingitem
+      {url:"https://www.kemi.fi/tiedotteet/kemin-uuden-uimahallin-hankesuunnittelu-valmistui/",
+        checkedAt:"2027-01-01T11:42:38.609Z",digest:"7f04a900e79036631c731ec2cff1d9ff79419efa74f29cfe3553ac1d736ef36a",
+        sectionId:"fi-kemin-uimahalli",positiveProofThrough:"2027-04-30",amenities:{hotTub:true},
+        amenityNotes:{hotTub:"Nykyisen Kemin uimahallin 30 °C virkistysaltaassa on neljä vesihierontapistettä sekä porepenkki. Kaupungin 3.3.2026 hanketiedotteessa nykyistä virkistysallasta kutsutaan myös porealtaaksi. Kyseessä on lämmin virkistysallas porepenkkeineen, ei erillinen poreamme. Nykyisen hallin käyttökatko on päätöksen mukaan tarkoitus aloittaa 1.5.2027; tieto koskee vain nykyistä allasta, ei tulevaa hallia."}},
     ] },
   { section: "fi-keravan-maauimala", name: "Keravan maauimala",
     facility: "fi-keravan-uimahalli",
@@ -2114,6 +2197,18 @@ const reviewedVisitorFacts = [
         checkedAt: "2026-12-30T04:24:09.504Z",
         digest: "22acde3c2b8c5e695c7b116f4e6b4cf1e0bd4e89561dafcf29923aca131fb9f6",
         note: "Ystävänkortilla tukihenkilö pääsee maksutta. Kortinhaltija maksaa oman lippunsa." },
+      // The named municipal wellbeing committee chair explicitly described
+      // baby-swimming as an unimplemented plan in a 4 Dec 2026 interview.
+      // It still requires warmer water, testing and a trained instructor.
+      // The current municipal swim-programme page was also checked 1 Jan
+      // 2027, without a newer announced baby-swimming offer. One-time
+      // browser-reviewed evidence (the article requires JS), not a standing
+      // annual negative. Requeue at the end of January; no opening date.
+      { url: "https://www.kyronmaa-lehti.fi/uutiset/laihia-pohtii-uimahallin-aukioloaikojen-karsimista--paatoksia-ei-viela-ole-tehty-6.152.630876.96b69d1516",
+        checkedAt: "2027-01-01T11:25:57.319Z",
+        sectionId: "fi-laihian-uimahalli", negativeProofThrough: "2027-01-31",
+        amenityNotes: { babysim: "Kunnan ohjattua vauvauintia vasta suunniteltiin 4.12.2026 hyvinvointilautakunnan puheenjohtajan mukaan. Aloitusaikaa ei ole luvattu. Tarkista ajankohtainen tilanne uimahallilta; tämä ei ole arvio altaiden soveltuvuudesta tai muiden toimijoiden palveluista." },
+        amenities: { babysim: false } },
     ] },
   { section: "fi-lainesauna", name: "Lainesauna",
     reservationOnly: false,

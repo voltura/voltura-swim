@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { finnishTicketTables } from "../scripts/fi-ticket-tables.mjs";
 import { finnishTicketDocumentReviews } from "../scripts/fi-ticket-documents-reviewed.mjs";
 import { finnishTicketArticle } from "../scripts/fi-ticket-articles.mjs";
+import { applyReviewedFinnishTickets } from "../scripts/fi-ticket-pages.mjs";
 import { finnishAdmissionRecoveryGroups } from "../scripts/fi-admission-recovery.mjs";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 
@@ -76,4 +77,22 @@ test("Helsinki closed outdoor tariffs use the same one fetched article, preserve
         offer.terms.includes("Maauimalassa lippu on käytettävissä kesäkauden aukioloaikoina.")));
     }
   }finally{items.forEach((item,i)=>{item.digest=original[i];});}
+});
+
+
+test("dated current Turku shared proof restores outdoor rates without an opening or indoor family ticket",()=>{
+ const [url,active,closed]=cases[1],{c,items}=sample(url,active,closed);
+ const current=items[0].currentProof.checkedAt;
+ const precheck=new Date(Date.parse(current)-1).toISOString();
+ const prior=structuredClone(c);
+ assert.equal(applyReviewedFinnishTickets(c,precheck),false);
+ assert.deepEqual(c,prior);
+ assert.equal(applyReviewedFinnishTickets(c,current),true);
+ for(const id of closed){
+   const s=c.facilities.find(f=>f.id===id).sections[0],old=prior.facilities.find(f=>f.id===id).sections[0];
+   assert.deepEqual(s.closure,old.closure);
+   assert.deepEqual(s.hours,old.hours);
+   assert.deepEqual(s.admission,[{title:"Kertamaksut 1.1.2027 alkaen",prices:["Aikuiset 8,60 €","Alennusryhmät 4,30 €"],terms:["Hinnasto koskee maauimalaa sen aukioloaikoina."],url,checkedAt:current}]);
+ }
+ assert.equal(applyReviewedFinnishTickets(c,current),false);
 });

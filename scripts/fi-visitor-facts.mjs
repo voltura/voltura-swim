@@ -116,20 +116,33 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
     // A named dated course/event is not a permanent amenity. It may add
     // a bound only to its own exact reviewed section and never extend that
     // bound on rechecks or overwrite an independently established activity.
-    const courseEnd = entry.courseValidTo;
+    const kemiExistingBubble = entry.url === "https://www.kemi.fi/tiedotteet/kemin-uuden-uimahallin-hankesuunnittelu-valmistui/" &&
+      section.id === "fi-kemin-uimahalli" && key === "hotTub";
+    if (entry.positiveProofThrough !== undefined && (!kemiExistingBubble || entry.courseValidTo !== undefined ||
+        entry.negativeProofThrough !== undefined || entry.positiveProofThrough !== "2027-04-30")) continue;
+    const courseEnd = entry.courseValidTo ?? entry.positiveProofThrough;
     // A negative proof horizon is a review-by date, not an asserted change
     // date. Retain the source timestamp for a dated baby-swim pause and the
-    // two explicitly reviewed existing Espoo pool configurations. Expired
+    // two explicitly reviewed existing Espoo pool configurations or the
+    // exact current Mustikkamaa winter-swim offer. Expired
     // evidence becomes unknown; unchanged historical evidence cannot renew it.
     const negativeEnd = entry.negativeProofThrough;
-    const espooConfiguration = entry.url === "https://espoo.oncloudos.com/cgi/DREQUEST.PHP?id=20261606-3&page=meetingitem" &&
+    const espooCouncil = entry.url === "https://espoo.oncloudos.com/cgi/DREQUEST.PHP?id=20261606-3&page=meetingitem";
+    const espooConfiguration = espooCouncil &&
       (key === "divingTower" && ["fi-espoonlahden-uimahalli", "fi-matinkylan-uimahalli"].includes(section.id) ||
-        key === "hotTub" && section.id === "fi-espoonlahden-uimahalli");
-    if (negativeEnd !== undefined && (available !== false || !(key === "babysim" || espooConfiguration) ||
+        ["hotTub","babysim"].includes(key) && section.id === "fi-espoonlahden-uimahalli");
+    const seasonalBabySwim = !espooCouncil && key === "babysim";
+    const laguuniWinterOffer = entry.url === "https://shop.laguuniin.fi/fi_FI" && key === "sauna" &&
+      section.id === "fi-laguuni-mustikkamaa-talviuintipaikka";
+    const lahtiInventory = entry.url === "https://www.lahti.fi/app/uploads/2026/05/lahden-vesiliikuntakeskus-hankesuunnitelma-11022026.pdf";
+    const lahtiConfiguration = lahtiInventory &&
+      (key === "hotTub" && ["fi-kivimaan-uimahalli", "fi-nastolan-uimahalli", "fi-saksalan-uimahalli"].includes(section.id) ||
+       key === "divingTower" && section.id === "fi-nastolan-uimahalli");
+    if (negativeEnd !== undefined && (available !== false || !((seasonalBabySwim && !lahtiInventory) || espooConfiguration || laguuniWinterOffer || lahtiConfiguration) ||
         entry.sectionId !== section.id || !/^\d{4}-\d{2}-\d{2}$/u.test(negativeEnd) ||
         !Number.isFinite(Date.parse(negativeEnd)) || prior?.validTo && prior.validTo !== negativeEnd)) continue;
     const negativeExpired = negativeEnd && dateIn({checkedAt}) > negativeEnd;
-    if (courseEnd !== undefined && (!available || !["classes", "babysim"].includes(key) ||
+    if (courseEnd !== undefined && (!available || !(["classes", "babysim"].includes(key) || kemiExistingBubble && entry.positiveProofThrough !== undefined) ||
         entry.sectionId !== section.id || !/^\d{4}-\d{2}-\d{2}$/u.test(courseEnd) ||
         !Number.isFinite(Date.parse(courseEnd)) || dateIn({checkedAt}) > courseEnd ||
         prior?.validTo && prior.validTo !== courseEnd)) continue;
@@ -140,7 +153,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       Date.parse(prior.source.checkedAt) <= Date.parse(entry.checkedAt);
     const missing = !negativeExpired && prior?.available == null && !prior?.source && !prior?.note && !prior?.guidance &&
       !prior?.validTo && !(key === "accessible" && section.sources.accessibility);
-    const sameProof = !negativeEnd && prior?.available === available && prior.note === note &&
+    const sameProof = !negativeEnd && !entry.positiveProofThrough && prior?.available === available && prior.note === note &&
       (courseEnd ? prior.validTo === courseEnd : !prior.validTo) &&
       prior.guidance === guidance && renewing(prior.source);
     // An explicitly reviewed obsolete description may be amended without

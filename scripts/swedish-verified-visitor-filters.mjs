@@ -1,3 +1,10 @@
+import { collectOverkalixMainGeometry } from "./swedish-overkalix-main-geometry.mjs";
+import { collectHestravikenDoorAccess } from "./swedish-hestraviken-door-access.mjs";
+import { collectBosonAccess } from "./swedish-boson-access.mjs";
+import { collectKlaralvenRelax } from "./swedish-klaralven-relax.mjs";
+import { collectSportsClubRelax } from "./swedish-sportsclub-relax.mjs";
+import { collectRamundbergetRelax } from "./swedish-ramundberget-relax.mjs";
+import { collectSydpoolenRelax } from "./swedish-sydpoolen-relax.mjs";
 import { collectNasakerGymVisitor } from "./swedish-nasaker-gym-visitor.mjs";
 import { collectArjangCafe } from "./swedish-arjang-cafe.mjs";
 import { collectVaggerydGym } from "./swedish-vaggeryd-gym.mjs";
@@ -1140,6 +1147,7 @@ export async function collectVerifiedSwedishFilters(facility, previous, stamp, f
   facility = await collectSwedishProjectGeometry(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectPartialOutdoorGeometry(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectDaftoMainGeometry(facility, previous, stamp, fetchOfficial, tryOptional);
+  facility = await collectOverkalixMainGeometry(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectHarslovMainGeometry(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectHafstenWaterProvenance(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectParkbadetCourseWater(facility, previous, stamp, today, fetchOfficial, tryOptional);
@@ -1154,6 +1162,12 @@ export async function collectVerifiedSwedishFilters(facility, previous, stamp, f
   facility = await collectVaggerydGym(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectArjangCafe(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectNasakerGymVisitor(facility, previous, stamp, fetchOfficial, tryOptional);
+  facility = await collectSydpoolenRelax(facility, previous, stamp, fetchOfficial, tryOptional);
+  facility = await collectRamundbergetRelax(facility, previous, stamp, fetchOfficial, tryOptional);
+  facility = await collectSportsClubRelax(facility, previous, stamp, fetchOfficial, tryOptional);
+  facility = await collectKlaralvenRelax(facility, previous, stamp, fetchOfficial, tryOptional);
+  facility = await collectBosonAccess(facility, previous, stamp, fetchOfficial, tryOptional);
+  facility = await collectHestravikenDoorAccess(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectKalkGroupTraining(facility, previous, stamp, today, fetchOfficial, tryOptional);
   facility = await collectCampingMemberPool(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectVillaLovikWinterWater(facility, previous, stamp, fetchOfficial, tryOptional);

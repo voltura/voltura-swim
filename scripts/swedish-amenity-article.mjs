@@ -19,6 +19,7 @@ export function swedishAmenityArticle(html, url) {
     return a;
   }
   const municipalTitles = {
+    "https://www.dorotea.se/nyheter/seniordagen-2026/": ["Seniordagen 2026 | Dorotea Kommun", "Seniordagen 2026"],
     "https://www.dorotea.se/uppleva-och-gora/aktiviteter-anlaggningar-och-oppettider/grupptraningar/": ["Gruppträningar | Dorotea Kommun", "Gruppträningar"],
     "https://www.asele.se/fritid-turism-och-kultur/idrott-och-motion/schema-uthyrningar-simhall-sporthall-gym/": ["Schema uthyrningar simhall, sporthall, gym. | Åsele Kommun", "Schema uthyrningar simhall, sporthall, gym."],
   };

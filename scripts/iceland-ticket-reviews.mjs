@@ -161,6 +161,9 @@ export const icelandTicketReviews = [
     website: "https://www.geosea.is/",
     url: "https://www.geosea.is/prices",
     checkedAt: "2026-12-30T04:23:26.292Z",
+    // Superseded as of the first verified changed price observation, not
+    // a claim about when the operator changed its price.
+    until: "2027-01-01T11:24:17.795Z",
     proofs: ["Börn 6-16 ára (0-5 ára og yngri frítt í fylgd með fullorðnum) 3.990 krónur Fullorðnir 7.490 krónur"],
     destination: ["GeoSea Sjóböð","","6100","GeoSea Sjóböð","Vitaslóð 1, 640 Húsavík","indoor",false],
     digest: "eaed1b3a15a7110f9b3a2db20ae8cee44b89a54b6c091db9760805d65d962f1e",
@@ -170,6 +173,20 @@ export const icelandTicketReviews = [
       prices: ["Fullorðnir 7.490 kr.","Börn 6–16 ára 3.990 kr.","Börn 0–5 ára í fylgd fullorðins fá frítt."],
       terms: [],
     },
+  },
+
+  {
+    sectionId: "is-geosea",
+    website: "https://www.geosea.is/",
+    url: "https://www.geosea.is/prices",
+    checkedAt: "2027-01-01T11:24:17.795Z",
+    destination: ["GeoSea Sjóböð","","6100","GeoSea Sjóböð","Vitaslóð 1, 640 Húsavík","indoor",false],
+    digest: "afc7ab2b3002f591c3b5cdda4adee590bec18ed731dd174c808d4161f8fce608",
+    proofs: ["Börn 6- 16 ára (Frítt fyrir 0-5 ára) 4.900 krónur Fullorðnir 8.900 krónur", "Börn 6-16 ára (0-5 ára og yngri frítt í fylgd með fullorðnum) 4.900 krónur Fullorðnir 8.900 krónur"],
+    previous: {url:"https://www.geosea.is/prices",checkedAt:"2026-12-31T08:46:06.447Z",title:"Aðgangseyrir",scope:"Stakur aðgangur",prices:["Fullorðnir 7.490 kr.","Börn 6–16 ára 3.990 kr.","Börn 0–5 ára í fylgd fullorðins fá frítt."],terms:[]},
+    // The operator's two languages agree on ordinary adult and child
+    // amounts, but ambiguous discount entries are intentionally excluded.
+    offer: {title:"Aðgangseyrir",scope:"Stakur aðgangur",prices:["Fullorðnir 8.900 ISK","Börn 6–16 ára 4.900 ISK","Börn 0–5 ára frítt í fylgd fullorðins"],terms:["Staðfestið afsláttarverð hjá GeoSea; verðskrá birtir ósamræmdar upphæðir fyrir afsláttarhópa."]},
   },
   {
     sectionId: "is-gudlaug",
@@ -402,6 +419,7 @@ export const icelandTicketReviews = [
     website: "https://www.vokbaths.is/",
     url: "https://www.vokbaths.is/hours-prices",
     checkedAt: "2026-12-30T04:24:33.049Z",
+    until: "2027-01-01T11:39:13.005Z",
     proofs: ["Adults (16+) ISK 7.690 Students ISK 5.290 Seniors (67+) ISK 5.290 Disabled ISK 5.290 Youth (6-15) ISK 3.590 Children (0-5) Free"],
     destination: ["Vök Baths","","7400","Vök Baths","Vök, við Urriðavatn, 701 Egilsstöðum (dreifbýli)","outdoor",false],
     digest: "568e73ea491940ac36fd82d9aaf2fdaa225529cbb2e5357d41bc2353d3f28079",
@@ -411,6 +429,21 @@ export const icelandTicketReviews = [
       prices: ["Fullorðnir frá 16 ára aldri 7.690 kr.","Námsmenn, fólk 67 ára og eldra og fatlað fólk 5.290 kr.","6–15 ára 3.590 kr.","0–5 ára frítt."],
       terms: [],
     },
+  },
+  {
+    // Both current operator languages match in the actual rendered cards.
+    // Native visible edition digest: 53758431d84d32f420439ef10c99ad61ef2835d26e877fd24438fd7fa63ce6bf
+    // https://www.vokbaths.is/is/pricing checked 2027-01-01T11:39:13.375Z.
+    sectionId: "is-vok-baths",
+    website: "https://www.vokbaths.is/",
+    url: "https://www.vokbaths.is/hours-prices",
+    checkedAt: "2027-01-01T11:39:13.005Z",
+    vokVisibleTariff: true,
+    destination: ["Vök Baths","","7400","Vök Baths","Vök, við Urriðavatn, 701 Egilsstöðum (dreifbýli)","outdoor",false],
+    digest: "fd9b87704843e20f1033124b83a020640de5b20916a8b7293b0fad901ff30f69",
+    proofs: ["Infants (0-5 years old): Free Children (6-15 years old): ISK 3,990 ISK 8,990 Book Now The essential Vök Baths experience","Slaka - Relax ISK 10,190 Book Now Enhanced relaxation package"],
+    previous: {url:"https://www.vokbaths.is/hours-prices",checkedAt:"2026-12-31T14:46:59.814Z",title:"Aðgangseyrir",scope:"Stakur aðgangur",prices:["Fullorðnir frá 16 ára aldri 7.690 kr.","Námsmenn, fólk 67 ára og eldra og fatlað fólk 5.290 kr.","6–15 ára 3.590 kr.","0–5 ára frítt."],terms:[]},
+    offer: {title:"Aðgangseyrir",scope:"Stakur aðgangur",prices:["Almennur Slaka-miði 8.990 ISK","Börn 6–15 ára 3.990 ISK","Börn 0–5 ára frítt"],terms:["Njóta og Dekra eru sérstakir pakkar. Nýtt verð fyrir aðra afsláttarhópa er ekki staðfest á birtu verðskránni."]},
   },
   {
     sectionId: "is-thelamork",

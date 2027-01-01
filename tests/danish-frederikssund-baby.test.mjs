@@ -25,5 +25,14 @@ test("Frederikssund official venue crosswalk preserves the catalogue address and
   assert.deepEqual(section.hours,f.sections[0].hours);
   assert.equal(section.address,f.sections[0].address);
   assert.equal(isCatalogue(candidate),true);
-  await run("2027-02-01T10:00:00Z");assert.deepEqual(section.amenities.babysim,{available:null});
+  await run("2027-02-01T10:00:00Z");assert.equal(section.amenities.babysim.available,true);
+  assert.equal(section.amenities.babysim.source.url,"https://www.frederikssundswim.dk/team/276");
+  assert.equal(section.amenities.babysim.validTo,"2027-03-08");
+  assert.match(section.amenities.babysim.guidance,/2–6 måneder/u);
+  await run("2027-03-09T10:00:00Z");assert.deepEqual(section.amenities.babysim,{available:null});
+  await run("2027-03-17T10:00:00Z");assert.equal(section.amenities.babysim.available,true);
+  assert.equal(section.amenities.babysim.source.url,"https://www.frederikssundswim.dk/team/237");
+  assert.equal(section.amenities.babysim.validTo,"2027-06-16");
+  assert.match(section.amenities.babysim.guidance,/6–12 måneder/u);
+  await run("2027-06-17T10:00:00Z");assert.deepEqual(section.amenities.babysim,{available:null});
 });

@@ -25,3 +25,18 @@ test("Lapinlahti undated tariff may renew only after actual new-year article che
   assert.match(s.admission[0].terms.join(" "),/Tarkista ajankohtaiset yleisövuorot/u);
   assert.doesNotMatch(s.admission[0].terms.join(" "),/kassaan|käteinen|2027/u);
 });
+
+test("dated current sauna tariff restores visibility, never the outdated January-labelled programme",()=>{
+ const proof=next.currentProof,at=proof.checkedAt;
+ const hours=[{validFrom:"2026-12-30",validTo:"2026-12-31",notes:["December only"]}];
+ const s={id:old.section,name:old.name,website:old.website,address:old.address,environment:old.environment,
+   hours:structuredClone(hours),admission:old.offers.map(r=>({...structuredClone(r),url:old.url,checkedAt:"2026-12-12T04:02:00.000Z"}))};
+ const f={id:old.section,name:old.owner,operator:old.operator,municipalityCode:old.code,sections:[s]};
+ const c={market:"fi",facilities:[f]};
+ assert.equal(applyReviewedFinnishTickets(c,new Date(Date.parse(at)-1).toISOString()),false);
+ assert.equal(applyReviewedFinnishTickets(c,at),true);
+ assert.deepEqual(s.hours,hours);
+ assert.deepEqual(s.admission,next.updated.map(r=>({...r,url:next.url,checkedAt:at})));
+ assert.doesNotMatch(s.admission[0].terms.join(" "),/kassaan|käteinen|2027/u);
+ assert.equal(applyReviewedFinnishTickets(c,at),false);
+});

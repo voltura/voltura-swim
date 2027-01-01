@@ -188,9 +188,16 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
         assert.ok(proof.trim(), name);
         assert.equal(seen.has(name), false, name);
         seen.add(name);
+        if (review.physicalReviewValidTo !== undefined) {
+          assert.equal(name,"no-smia-svommehall.sauna");
+          assert.equal(review.url,"https://leksvikil.no/svomming/folkebad-hostvinter-2025");
+          assert.equal(review.physicalReviewValidTo,"2027-03-31");
+          assert.equal(review.until,"2027-03-31T22:00:00Z");
+        }
         assert.deepEqual(section.amenities[key], {
           available: !review.absent?.includes(key), source: { url: review.url, checkedAt: review.checkedAt },
           ...(review.courseValidTo && {validTo:review.courseValidTo}),
+          ...(name==="no-smia-svommehall.sauna" && {validTo:"2027-03-31"}),
           ...(review.amenityGuidance?.[key] && {guidance:review.amenityGuidance[key]}),
         }, name);
         section.amenities[key].available = !section.amenities[key].available;

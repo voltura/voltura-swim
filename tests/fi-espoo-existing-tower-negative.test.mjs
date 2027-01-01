@@ -69,3 +69,25 @@ test("Espoonlahti's explicitly absent warm basin resolves its hot tub only, with
   s.amenities.hotTub={available:null};recordFinnishVisitorFacts(s,entry,"2027-07-01T00:00:00Z");
   assert.deepEqual(s.amenities.hotTub,{available:null});
 });
+
+test("Existing Espoonlahti cannot organise guided baby swimming, without restricting ordinary children or other pools",async()=>{
+  const f=structuredClone(fi.facilities.find(f=>f.id===ids[0])),s=f.sections[0];
+  const m=structuredClone(fi.facilities.find(f=>f.id===ids[1])),ms=m.sections[0];
+  const independent={available:true,source:{url:ms.website,checkedAt:"2026-12-30T00:00:00Z"}};
+  delete s.amenities.babysim;ms.amenities.babysim=structuredClone(independent);
+  const cat={...fi,facilities:[f,m]},pools=structuredClone(s.pools),admission=structuredClone(s.admission),hours=structuredClone(s.hours);
+  applyFinnishVisitorFacts(cat,"2027-01-01T10:43:00Z");
+  const proof=structuredClone(s.amenities.babysim),entry=finnishVisitorReviews.find(r=>r.section===ids[0]).entries.find(e=>e.url===council);
+  assert.equal(proof.available,false);assert.equal(proof.validTo,"2027-06-30");
+  assert.match(proof.note,/ohjattua vauvauintia ei nykyisessä Espoonlahden uimahallissa pystytä järjestämään lainkaan/u);
+  assert.match(proof.note,/eikä tavallista lasten uintia huoltajan seurassa/u);
+  assert.deepEqual(ms.amenities.babysim,independent);
+  assert.deepEqual(s.pools,pools);assert.deepEqual(s.hours,hours);assert.deepEqual(s.admission,admission);
+  delete ms.amenities.babysim;recordFinnishVisitorFacts(ms,{...entry,sectionId:ms.id},"2027-01-01T10:43:00Z");assert.equal(ms.amenities.babysim,undefined);
+  assert.equal(documentedAmenity(s,"babysim","2027-07-01").available,null);
+  const h=await collectionHealth(cat,new Date("2027-07-01T10:00:00Z"));assert.ok(h.queue.some(q=>q.section===s.id&&q.field==="babysim"));
+  recordFinnishVisitorFacts(s,entry,"2027-04-01T10:00:00Z",true);assert.deepEqual(s.amenities.babysim,proof);
+  s.amenities.babysim={available:null};recordFinnishVisitorFacts(s,entry,"2027-07-01T10:00:00Z",true);assert.deepEqual(s.amenities.babysim,{available:null});
+  const newer={available:true,source:{url:s.website,checkedAt:"2027-02-01T00:00:00Z"}};
+  s.amenities.babysim=structuredClone(newer);applyFinnishVisitorFacts(cat,"2027-02-02T10:00:00Z");assert.deepEqual(s.amenities.babysim,newer);
+});

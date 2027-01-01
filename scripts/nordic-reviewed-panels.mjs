@@ -1,6 +1,7 @@
 // Only the operator's named, openable answers belong to the review.
 // Nearby hidden answers can describe another pool in the municipality.
 const sivdammen = "https://www.time.kommune.no/tenester/kultur/symjehallar/sivdammen-helsebasseng/";
+const sivdammenCafe = "https://www.time.kommune.no/tenester/kultur/time-frivilligsenter/";
 const dysjaland = "https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/dysjalandshallen/";
 const moa = "https://alesund.kommune.no/kultur-idrett-og-fritid/idrett-friluftsliv-og-fysisk-aktivitet/svommehallar/";
 const tonsberg = "https://www.tonsberg.kommune.no/tjenester/kultur-idrett-og-fritid/svommehall/tonsberg-svommehall/";
@@ -22,6 +23,7 @@ const names = new Map([
   ["https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/bokemoa-svommebasseng.1066.aspx", ["Åpningstider", "Om svømmebassenget", "Kontakt oss"]],
   ["https://www.ha.no/kultur-og-fritid/fritid/symjehallar/stampen-terapibasseng/", ["Kjøp av billettar", "Opningstider", "Prisar", "Reglar og nyttig info", "Babysymjing og gravidbading"]],
   [sivdammen, ["Kjøp billett"]],
+  [sivdammenCafe, ["Kafe og middagsservering"]],
   [kildeskov, ["Baby","Børn","Voksen","Pensionist","Studerende","Borgere med handicap"]],
   ["https://moasvommehall.no/apningstider/", ["Helligdager", "Påske", "Sommerstengt", "Høstferien og vinterferien", "Arrangement i helger"]],
   ["https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/naroysund-arena-kolvereid-svommehall/", ["Ordensregler svømmehaller"]],
@@ -112,6 +114,18 @@ export function includeReviewedPanels($, url) {
           answer.length !== 1 || !/^faq_[a-f0-9-]+_svar_1$/u.test(answer.attr("id")) ||
           answer.is('[hidden],[inert]') || !answer.text().trim().startsWith("Betal med kort i døra eller kjøp billett på førehand via nettsal:"))
         throw Error("Missing or changed Sivdammen ticket panel");
+      answer.removeAttr("aria-hidden");
+    } else if (url === sivdammenCafe) {
+      // Only the visible, named public cafeteria accordion, not any other
+      // volunteer centre panel (some concern restricted health programmes).
+      const card = $('article.artikkel .faqWrapper.js-faq > .faq[data-id="faqsporsmal-399"]');
+      const control = card.children(".divFaqSporsmal"), answer = card.children("div.divFaqSvar[aria-hidden=true]");
+      const hidden = '[hidden],[inert],[disabled],[aria-hidden=true i],[aria-disabled=true i]';
+      if (card.length !== 1 || control.length !== 1 || control.text().trim() !== title ||
+          control.closest(hidden).length || answer.parent().closest(hidden).length ||
+          answer.length !== 1 || answer.attr("id") !== "faq_ca2858a7-12e5-4c8c-a77a-44ae3bd1e682_svar_1" ||
+          answer.is('[hidden],[inert]') || !answer.text().trim().startsWith("Kafeen er open for alle."))
+        throw Error("Missing or changed Sivdammen public café panel");
       answer.removeAttr("aria-hidden");
     } else if (url === karasjok) {
       // The municipality's older template turns the question div itself

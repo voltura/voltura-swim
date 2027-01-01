@@ -21,6 +21,17 @@ export function matchesNordicReviewPin(facility, section, destination) {
 // Two older destination articles still identify Jetsmark by its retired
 // opening-hours page. Only the same pinned pool has this replacement.
 export function matchesReviewWebsite(section, expected) {
+  // Mariehamn moved the same public bath to a new municipal navigation
+  // path. On 2027-01-01 the former page returned HTTP 301 directly to the
+  // new canonical Badhuset Mariebad page, which still names Österleden 68.
+  // This narrowly scoped alias preserves the reviewed seed and live site
+  // identities without admitting other baths or similarly named sections.
+  const mariebadFormer="https://www.mariehamn.ax/idrott-och-fritid/badhuset-mariebad";
+  const mariebadCurrent="https://www.mariehamn.ax/uppleva-och-gora/idrott-motion-och-anlaggningar/badhuset-mariebad";
+  if(section.id==="ax-mariebad"&&section.name==="Mariebad"&&section.address==="Österleden 68, 22100 Mariehamn"&&
+      section.environment==="indoor"&&!section.reservationOnly&&(
+        section.website===mariebadCurrent&&expected===mariebadFormer||
+        section.website===mariebadFormer&&expected===mariebadCurrent))return true;
   // The Skeiðalaug 2027 tariff is pinned to the same Brautarholt pool as
   // the existing municipal and directory access records. No other slug.
   if (section.id === "is-skeidalaug" && (

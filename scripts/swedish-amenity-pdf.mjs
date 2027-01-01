@@ -16,6 +16,22 @@ export const bollnasTowerReview = {
   proof:"I anslutning till stora bassängen finns hopptorn (3 m) samt enmeterssvikt",
   guidance:"Kommunens anläggningsförteckning i gällande bokningsregler anger ett fast hopptorn på 3 m och en separat enmeterssvikt vid stora bassängen. Kontrollera med simhallen när hoppning är tillåten; dokumentet bekräftar inte aktuella öppettider för hopptornet."
 };
+// Regional activity inventory Jan 15 2026 explicitly names this pool
+// and its sauna. Municipal public advisory notes Sep 14 2026 corroborate
+// the pool sauna, independently identified by the same published pool phone.
+// https://www.storuman.se/contentassets/75e196c34c864dc58c4a32904e4dd034/minnesanteckningar-2026/motesanteckningar-14-september-2026-pdf.pdf#page=2
+// Neither dated record establishes current access or a continuing FaR benefit.
+export const storumanSaunaReview = {
+  market:"se",facilityId:"storumans-simhall",sectionId:"storumans-simhall",
+  key:"sauna",available:true,
+  destination:["Storumans simhall","Storumans kommun","2421","Storumans simhall","Norrlandgatan 1","indoor",false],
+  website:"https://www.storuman.se/kommun/kultur-fritid/idrott-friluftsliv-och-motion/simhallen-i-storuman/",
+  url:"https://regionvasterbotten.se/VLL/Filer/Aktivitetslista%20f%C3%B6r%20S%C3%B6dra%20Lappland%20v%C3%A5ren%202026.pdf#page=8",
+  checkedAt:"2027-01-01T11:14:00.000Z",validTo:"2027-03-31",
+  digest:"0eeea20189bd112541e2f20f36fd3f1fae8b8eb4dd89726a7c599c66a08578ed",
+  proof:"Storuman - simhall FaR-erbjudande Beskrivning Motionssim, vattengympa, bad-vattenlek. Bastu.",
+  guidance:"Region Västerbottens aktivitetslista från 15 januari 2026 och kommunens mötesanteckningar från 14 september 2026 dokumenterar bastu vid Storumans simhall. Aktuell bastutillgång, ordinarie öppettider och särskilda FaR-erbjudanden är inte bekräftade. Ny granskning senast 31 mars 2027."
+};
 const normal = value => String(value??"").normalize("NFC").replace(/\s+/gu," ").trim();
 export function verifyBollnasTowerText(pages) {
   if (!Array.isArray(pages) || pages.length !== 26) throw Error("Changed Bollnäs inventory page count");
@@ -36,12 +52,36 @@ async function readBollnasPdf(bytes) {
   const {text:pages}=await extractText(bytes.slice(),{mergePages:false});
   return {digest,text:verifyBollnasTowerText(pages)};
 }
+export function verifyStorumanSaunaText(pages) {
+  if (!Array.isArray(pages) || pages.length !== 12) throw Error("Changed Storuman activity inventory page count");
+  const cover=normal(pages[0]), text=normal(pages[7]);
+  if (!cover.includes("2026-01-15 Aktivitetslista Södra Lappland våren 2026") ||
+      !text.includes(storumanSaunaReview.proof) ||
+      !text.includes("Kontaktuppgifter 0951-141 50 Plats Ringvägen 2, Storuman") ||
+      !text.includes("simhallenstoruman")) throw Error("Changed Storuman activity inventory identity");
+  return text;
+}
+async function readStorumanPdf(bytes) {
+  if (!(bytes instanceof Uint8Array) || bytes.byteLength > 4_000_000 ||
+      Buffer.from(bytes.subarray(0,5)).toString("ascii") !== "%PDF-") throw Error("Invalid Storuman inventory PDF");
+  const digest=createHash("sha256").update(bytes).digest("hex");
+  if (digest !== storumanSaunaReview.digest) throw Error("Changed Storuman inventory PDF; review sauna and date");
+  const {text:pages}=await extractText(bytes.slice(),{mergePages:false});
+  return {digest,text:verifyStorumanSaunaText(pages)};
+}
 const pdfAmenities=reviewedFilterArticles([bollnasTowerReview], (article,url) => {
   if (url !== bollnasTowerReview.url || article?.digest !== bollnasTowerReview.digest ||
       typeof article.text !== "string") throw Error("Unverified Bollnäs PDF review");
   return article;
 }, "swedishAmenities");
-export const swedishPdfAmenityPages=pdfAmenities.pages;
-export function refreshSwedishPdfAmenities(facilities,previousSections,fetchOfficial,trySource,stamp,today) {
-  return pdfAmenities.refreshSweden(facilities,previousSections,async url => readBollnasPdf(await fetchOfficial(url,"bytes")),trySource,stamp,today);
+const storumanPdfAmenities=reviewedFilterArticles([storumanSaunaReview], (article,url) => {
+  if (url !== storumanSaunaReview.url || article?.digest !== storumanSaunaReview.digest ||
+      typeof article.text !== "string") throw Error("Unverified Storuman PDF review");
+  return article;
+}, "swedishAmenities");
+export const swedishPdfAmenityPages=(...args)=>[...pdfAmenities.pages(...args),...storumanPdfAmenities.pages(...args)];
+export async function refreshSwedishPdfAmenities(facilities,previousSections,fetchOfficial,trySource,stamp,today) {
+  const b=await pdfAmenities.refreshSweden(facilities,previousSections,async url => readBollnasPdf(await fetchOfficial(url,"bytes")),trySource,stamp,today);
+  const s=await storumanPdfAmenities.refreshSweden(facilities,previousSections,async url => readStorumanPdf(await fetchOfficial(url,"bytes")),trySource,stamp,today);
+  return b||s;
 }

@@ -32,3 +32,20 @@ test("Rokua's explicit 2027 price edition is not current before Finnish New Year
   assert.equal(applyFinnishTicketPage(page, section, fixture, after), false);
   assert.equal(finnishTicketPages("fi", facility, "2027-12-31T00:00:00Z", true).some(page => page.item === item), false);
 });
+
+test("dated current Rokua 2027 tariff replaces the stale edition without opening the spa",()=>{
+ const {facility,section}=destination(),proof=item.currentProof,at=proof.checkedAt;
+ const precheck=new Date(Date.parse(at)-1).toISOString();
+ const exceptions=[{from:"2027-01-01",to:"2027-01-17",kind:"swim",intervals:[]}];
+ section.exceptions=structuredClone(exceptions);
+ const other={title:"Distinct programme",prices:["19 €"],terms:[],url:"https://example.org/programme",checkedAt:"2026-12-31T12:00:00Z"};
+ section.admission.push(structuredClone(other));
+ const c={market:"fi",facilities:[facility]};
+ assert.equal(applyReviewedFinnishTickets(c,precheck),false);
+ assert.equal(applyReviewedFinnishTickets(c,at),true);
+ assert.deepEqual(section.admission,[...item.updated.map(r=>({...r,url:item.url,checkedAt:at})),other]);
+ assert.deepEqual(section.exceptions,exceptions);
+ assert.equal(applyReviewedFinnishTickets(c,at),false);
+ const edited=destination();edited.section.admission[0].prices=["Independent edit"];
+ assert.equal(applyReviewedFinnishTickets({market:"fi",facilities:[edited.facility]},at),false);
+});

@@ -1,3 +1,5 @@
+import { vokVisibleProjection } from "./iceland-vok-visible-prices.mjs";
+import { isVokCurrentReview, vokJan1Exceptions, retainVokPriorExceptions } from "./iceland-vok-current-holiday.mjs";
 import { load } from "cheerio";
 import {
   assertCapturedLines, checkEdition, EDITION_END, interval, pageLines, regularHours,
@@ -36,13 +38,19 @@ export function parseKraumaHours(html, source) {
 
 export function parseVokHours(html, faq, source) {
   const today = checkEdition(source);
-  const lines = pageLines(load(html));
+  const current = isVokCurrentReview(source.checkedAt);
+  const lines = pageLines(load(current ? vokVisibleProjection(html,vokUrl) : html));
   const heading = lines.indexOf("Vök Baths Hours");
   const bistro = lines.indexOf("Vök Bistro Hours");
   if (heading < 0 || bistro <= heading) throw new Error("Missing Vök Baths hours section");
   assertCapturedLines(lines.slice(heading, bistro), [
-    "September 16th – June 14th :", "Every day from 12:00-22:00",
+    current ? "September 16th – June 14th:" : "September 16th – June 14th :",
+    current ? "Every day from 12:00 – 22:00*" : "Every day from 12:00-22:00",
     "*Guests can stay in the pools until 15 minutes before the closing time of the baths.",
+  ]);
+  if(current) assertCapturedLines(lines.slice(heading,bistro), [
+    "Holiday opening Hours", "December 24th: 10:00 – 15:00", "December 25th: 17:00 – 22:00",
+    "December 31st: 10:00 – 15:00", "January 1st: 17:00 – 22:00",
   ]);
   assertCapturedLines(pageLines(load(faq)), [
     "When is the last slot to enter? The last entrance is 45 minutes before closing. Guests must leave the pools 15 minutes before closing.",
@@ -54,14 +62,15 @@ export function parseVokHours(html, faq, source) {
       { ...regularHours("Aðgangur háður framboði", "entry", everyDay(null), today, EDITION_END, source),
         notes: ["Síðasti bókanlegi tími er 45 mínútum fyrir auglýsta lokun (21:15 á venjulegum vetrardegi)."] },
     ],
-    exceptions: festiveDates.map(date => ({ from: date, to: date, unconfirmed: true })),
+    exceptions: festiveDates.flatMap(date => current && date === "2027-01-01" ? vokJan1Exceptions(source) :
+      [{ from: date, to: date, unconfirmed: true }]),
   };
 }
 
 export function kraumaAndVokForRefresh() {
   return [
     { slug: "krauma", url: kraumaUrl, parse: parseKraumaHours },
-    { slug: "vok-baths", url: vokUrl, extraUrl: vokFaqUrl,
+    { slug: "vok-baths", url: vokUrl, extraUrl: vokFaqUrl, retainPriorExceptions: retainVokPriorExceptions,
       parse: (html, source, _slug, faq) => parseVokHours(html, faq, source) },
   ];
 }

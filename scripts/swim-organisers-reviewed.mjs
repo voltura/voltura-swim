@@ -1,3 +1,4 @@
+import {alhedeConventusPage,alhedeConventusProof} from "./danish-alhede-conventus.mjs";
 import { adultEducationSwimReviews } from "./fi-adult-education-swim-reviewed.mjs";
 // Verified, section-specific statements from public operators and swimming schools.
 // A validTo limit keeps a term-specific offering from becoming a standing amenity.
@@ -228,6 +229,26 @@ export const swimOrganiserReviews = [
     digest:"0a6e1d59daaa15ac7379f84fa7e7426a18c3744e6b976b80c9879f310fd5f320",
     proof:"Frederikssund ny svømmehal Wellness bassin Bonderupvej 2, 3600 Frederikssund Mandag Tirsdag Onsdag Torsdag Fredag Lørdag Søndag baby 2-6 måneder - Mandag 16:00 - 16:30",
     guidance:"Frederikssund Svømmeklub tilbyder instruktørledede babyhold (2–6 og 6–12 måneder) i wellnessbassinet ved den nye Frederikssund Svømmehal. Klubben holder juleferie til og med 3. januar 2027; se aktuelle hold efter ferien. Tilmeld hos klubben, kontrollér pris, tider og ledige pladser. Dette er ikke offentlig åbningstid.",
+  },
+  // Exact dated team pages extend the existing Jan4–31 reviewed window.
+  // Retain the Christmas break and do not bridge the two published terms.
+  {
+    market:"dk",facilityId:"dk-frederikssund-svoemmehal",sectionId:"dk-frederikssund-svoemmehal",key:"babysim",
+    destination:["Frederikssund Svømmehal","Frederikssund Idrætsanlæg","250","Frederikssund Svømmehal","Kornvænget 2c, 3600 Frederikssund","indoor",false],
+    website:"https://idraet.frederikssund.dk/Svoemmehaller/Aabningstider",
+    url:"https://www.frederikssundswim.dk/team/276",checkedAt:"2027-01-01T11:08:59.497Z",validFrom:"2027-02-01",validTo:"2027-03-08",
+    digest:"e21e421dfd95d98669c122534c015d75fff3c81bc1fa1a743cacf1ca76b3f350",
+    proof:"30/11/2026 - 08/03/2027 Frederikssund ny svømmehal Wellness bassin Mandag 16:00-16:30",
+    guidance:"Frederikssund Svømmeklub har et babyhold for børn på 2–6 måneder med en voksen i vandet, i wellnessbassinet ved den nye Frederikssund Svømmehal. Det annoncerede forløb er 30. november 2026–8. marts 2027, mandag kl. 16–16.30; tjek konkret undervisningsdag, tilmelding og eventuelle ferier eller ledige pladser hos klubben. Dette er ikke offentlig åbningstid.",
+  },
+  {
+    market:"dk",facilityId:"dk-frederikssund-svoemmehal",sectionId:"dk-frederikssund-svoemmehal",key:"babysim",
+    destination:["Frederikssund Svømmehal","Frederikssund Idrætsanlæg","250","Frederikssund Svømmehal","Kornvænget 2c, 3600 Frederikssund","indoor",false],
+    website:"https://idraet.frederikssund.dk/Svoemmehaller/Aabningstider",
+    url:"https://www.frederikssundswim.dk/team/237",checkedAt:"2027-01-01T11:08:59.740Z",validFrom:"2027-03-17",validTo:"2027-06-16",
+    digest:"3de07d248d7207630ed3d98ac5dc30307d7a154ad938140ce9be05c683ce9acf",
+    proof:"17/03/2027 - 16/06/2027 Frederikssund ny svømmehal Wellness bassin Onsdag 16:30-17:00",
+    guidance:"Frederikssund Svømmeklub annoncerer et babyhold for børn på 6–12 måneder med en voksen i vandet, i wellnessbassinet ved den nye Frederikssund Svømmehal. Forløbet annonceres 17. marts–16. juni 2027, onsdag kl. 16.30–17; tjek konkret undervisningsdag, tilmelding og eventuelle ferier eller ledige pladser hos klubben. Dette er ikke offentlig åbningstid.",
   },
   {
     market:"dk",facilityId:"dk-bagsvaerd-svoemmehal",sectionId:"dk-bagsvaerd-svoemmehal",key:"babysim",
@@ -3097,4 +3118,13 @@ export const swimOrganiserReviews = [
   {"market":"dk","facilityId":"dk-bov-svoemmehal","sectionId":"dk-bov-svoemmehal","website":"https://aktivaabenraa.dk/svoemmehaller/bov-svoemmehal","destination":["Bov Svømmehal","Aabenraa Kommune","580","Bov Svømmehal","Plantagevej 2B, 6330 Padborg","indoor",false],"url":"https://aktivaabenraa.dk/svoemmehaller/bov-svoemmehal/babysvoemning-i-bov-svoemmehal","checkedAt":"2027-01-01T02:33:46.542Z","digest":"cc386d8579e89e0c6aa156d6d59d41dbe8b249630651ef4fa53000360e6efff5","key":"babysim","validTo":"2027-01-31","proof":"Aktiv Aabenraa tilbyder desværre ikke babysvømning i Bov Svømmehal i øjeblikket.","guidance":"Aktiv Aabenraa angiver pause i babysvømning i Bov Svømmehal og henviser til egne babyhold i Rødekro. Tjek genoptagelse hos kommunen, især efter renoveringen.","available":false},
   {"market":"dk","facilityId":"dk-lyngby-svoemmehal","sectionId":"dk-lyngby-svoemmehal","website":"https://lyngbyidraetsby.ltk.dk/svoemmehal","destination":["Lyngby Svømmehal","","173","Lyngby Svømmehal","Lundtoftevej 53C, 2800 Kgs. Lyngby","indoor",false],"url":"https://lsk.dk/page/babyhold","checkedAt":"2027-01-01T02:33:47.132Z","digest":"fd6ececd006e576d446fb4c0c31da62da1d546653b6abf05e1609c7e7e16caca","key":"babysim","validTo":"2027-01-31","proof":"har vi desværre ikke mulighed for at tilbyde babysvømning på Gubbi 1 og Gubbi 2 i renoveringsperioden.","guidance":"Lyngby Svømmeklub angiver, at Gubbi 1 og 2 er på pause, mens Lyngby Svømmehal (Stadion) renoveres. Det gælder ikke andre svømmehaller; kontakt klubben om genoptagelse og alternativer.","available":false},
   // End Denmark Jan 1 seventh cohort.
+
+  {
+    market:"dk",facilityId:"dk-alhede-hallernes-svoemmehal",sectionId:"dk-alhede-hallernes-svoemmehal",key:"babysim",
+    destination:["Alhede-Hallernes Svømmehal","","791","Alhede-Hallernes Svømmehal","Trehusevej 7, 7470 Karup J","indoor",false],
+    website:"https://alhede-hallerne.dk/svoemmehal/",url:alhedeConventusPage,
+    checkedAt:"2027-01-01T11:43:46.549Z",validTo:"2027-03-16",
+    digest:"42f85cc151aa83a2ee4aee1006630ae50969737ef622de6ea5cf69f1ca0ccbae",proof:alhedeConventusProof,
+    guidance:"Karup–Kølvrå Idrætsklub udbyder holdet Far/Mor & Barn for 0–3-årige i det lille bassin i Alhedehallernes svømmehal i Frederiks, med vandtilvænning gennem leg og øvelser. Den oplyste sæson er 1. september 2026–16. marts 2027, tirsdag kl. 17.00–17.40, og sæsonprisen er 550 kr. Kontakt klubben om barnets minimumsalder, resterende sæson, pris og tilmelding; ikke almindelig offentlig svømning eller garanti for plads.",
+  },
 ];

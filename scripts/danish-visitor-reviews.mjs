@@ -1,3 +1,6 @@
+import {ringkoebingAccessUrl,ringkoebingAccessDigest,ringkoebingAccessProof} from "./danish-ringkoebing-access-source.mjs";
+import {slotsoebadetRestUrl,slotsoebadetRestDigest,slotsoebadetRestProof} from "./danish-slotsoebadet-rest-source.mjs";
+import {kokkedalRestUrl,kokkedalRestDigest,kokkedalRestProof} from "./danish-kokkedal-rest-source.mjs";
 import {agerskovSupplierUrl,agerskovSupplierDigest,agerskovSupplierProof} from "./danish-agerskov-supplier.mjs";
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const danishVisitorReviews = [
@@ -3781,4 +3784,71 @@ export const danishVisitorReviews = [
     amenityGuidance:{accessible:"Leverandøren Aqua-Teknik dokumenterer montering af en handicaptrappe i Agerskov Ungdomsskoles svømmehal; det konkrete bassin er ikke angivet. Skolen beskriver fortsat samme svømmehal med offentlig svømning. Spørg skolen om trappens aktuelle anvendelse, adgangsvej og behov for ledsager; en trappe er ikke en kørestolslift eller en garanti for selvstændig adgang til vandet."},
   },
 
+  // Current owner gallery shows exact poolside loungers, corroborated by the
+  // Danish canonical page and separately visible photographed seating.
+  // Photo manually inspected in memory; no raw image retained. Booking required.
+  {
+    sectionId:"dk-kokkedal-slot-spa",website:"https://kokkedalslotcopenhagen.dk/wellness",
+    destination:["Kokkedal Slot Wellness","Kokkedal Slot Copenhagen","223","Kokkedal Slot Wellness","Kokkedal Allé 6, 2970 Hørsholm","indoor",true],
+    url:kokkedalRestUrl,checkedAt:"2027-01-01T11:14:01.299Z",digest:kokkedalRestDigest,kokkedalRest:true,
+    amenities:{relaxArea:kokkedalRestProof},
+    amenityGuidance:{relaxArea:"Kokkedal Slots aktuelle officielle wellnessgalleri viser liggestole ved selve indendørsbassinet. Det er hvilepladser til gæster med aftalt adgang til wellnessområdet. Al adgang kræver forhåndsreservation og bekræftelse; ikke offentlig drop-in eller garanti for adgang via enhver behandling eller overnatning."},
+  },
+
+  // Current owner public outdoor pool page includes entry-ticket access and
+  // a clear 2024 photo of terrace seating. ClubSyd independently describes
+  // the visitor rest areas and outdoor terrace (2027-01-01T11:15:50.092Z,
+  // SHA 1d39e3c691508bb3c8f2bc64e76d1b57424d56035414a4958c4bf4dec2ff7130).
+  // Only the single catalogue facility shares this ordinary bathing ticket;
+  // do not attribute the terrace to its indoor pool or separate spa.
+  {
+    sectionId:"dk-slotsoebadet",website:"https://akturum.dk/slotssobadet/",
+    destination:["Slotsøbadet","","621","Slotsøbadet","Hospitalsgade 16, 6000 Kolding","indoor",false],
+    url:slotsoebadetRestUrl,checkedAt:"2027-01-01T11:16:20.565Z",digest:slotsoebadetRestDigest,slotsoebadetRest:true,
+    amenities:{relaxArea:slotsoebadetRestProof},
+    amenityGuidance:{relaxArea:"Slotssøbadets almindelige badeanlæg har en udendørs terrasse ved årstidsbassinet, hvor operatørens foto viser siddepladser og små borde til pauser. Adgang til vinterbadning følger entrébilletten. Siddepladsernes aktuelle opstilling og adgang afhænger af sæson, vejr og drift. Ikke en dokumenteret indendørs lounge eller adgang til den særskilte Dronning Dorotheas Badstue."},
+  },
+
+  // Current destination description of the adjoining outdoor lawn, not a
+  // claim that resting on the floating pool structure is permitted. DAC
+  // completed permanent design reference 2027-01-01T11:18:42.829Z SHA
+  // 54fab3974d24cede78d7b4880f432d0aca6528e00b2f326b89b69b276fea0f34;
+  // same-site municipality current official venue 2027-01-01T11:18:43.008Z
+  // SHA a092bc1d94b60416467de3a06628a40d54f8278e232dae7df6382cddd3b5f012
+  // links completed funding project. Do not use any proposed extension.
+  {
+    sectionId:"dk-islands-brygge",website:"https://svoemkbh.kk.dk/swimming-facilities/harbour/harbour-pools/islands-brygge",
+    destination:["Havnebadet Islands Brygge","Københavns Kommune","101","Havnebadet Islands Brygge","Islands Brygge 14, 2300 København S","outdoor",false],
+    url:"https://www.visitcopenhagen.com/copenhagen/planning/islands-brygge-harbour-bath-gdk482346",checkedAt:"2027-01-01T11:18:40.947Z",
+    digest:"6b51f658503b36ee8ed640d1bb035196ba10c4b4d2b51da40e352487523fcd27",
+    amenities:{relaxArea:"There is a lawn in front of the pool where you find lots of room for sunbathing, picnics, ball games, etc."},
+    amenityGuidance:{relaxArea:"VisitCopenhagen beskriver græsarealet foran Havnebadet Islands Brygge som et sted for solbadning, picnic og pauser. Det er det tilstødende offentlige udendørs opholdsareal, ikke en indendørs lounge, liggestole eller dokumentation for solbadning på selve bassinkonstruktionen. Følg aktuelle regler og varsler ved havnebadet."},
+  },
+
+  // Current municipal facility page explicitly states shared outdoor roof
+  // terrace access, and the 2025 municipal leisure handbook
+  // p111 describes enjoying the view on the public roof terrace at Valhal:
+  // 2027-01-01T11:20:15.127Z SHA 1bf91f221459387fee44360197ed88e298c59f7474160e65ac9c07292e99c7a2.
+  {
+    sectionId:"dk-valhal-havbad",website:"https://vandogidraetsby.vallensbaek.dk/valhal/faciliteter",
+    destination:["Valhal havbad","Vallensbæk Kommune","187","Valhal havbad","Vallensbæk Strandpark, 2665 Vallensbæk Strand","outdoor",false],
+    url:"https://vandogidraetsby.vallensbaek.dk/valhal/faciliteter",checkedAt:"2027-01-01T11:19:51.934Z",
+    digest:"2e1a14526ad3c674c30f16606b79c09c70bcd859f90c3cdc5789a911762724bd",
+    amenities:{relaxArea:"Valhal har et udendørs bassin, en kold bruser, tagterrasse og toilet, som er åbne for alle."},
+    amenityGuidance:{relaxArea:"Valhal har en offentlig udendørs tagterrasse til ophold med udsigt over vandet. Det er et udendørs opholdsområde, ikke dokumentation for liggestole eller adgang til fælleslokalet, saunaen eller andre indendørs foreningsfaciliteter. Kontrollér aktuelle vejr- og badeforhold."},
+  },
+
+
+  {
+    // Commissioned completed audit corroborates the original purpose of the
+    // post-renovation physical stair; no historical lift or ramp claim.
+    // https://loa-fonden.dk/wp-content/uploads/2022/11/evalueringen-af-svoemmeanlaeg_niras_2018-1.pdf#page=57
+    // Native bounded PDF p57 reviewed 2027-01-01T11:38:09.182Z, SHA
+    // 3890697eaa8215252b679e0b4f98aaa929fcede6790df9967b465e52bef76fef.
+    sectionId:"dk-ringkoebing-svoemmehal",website:"https://www.ringkobingsvommehal.dk/",
+    destination:["Ringkøbing Svømmehal","","760","Ringkøbing Svømmehal","Kongevejen 52, 6950 Ringkøbing","indoor",false],
+    url:ringkoebingAccessUrl,checkedAt:"2027-01-01T11:37:27.038Z",digest:ringkoebingAccessDigest,ringkoebingAccess:true,
+    amenities:{accessible:ringkoebingAccessProof},
+    amenityGuidance:{accessible:"Operatørens foto ved genåbningen i juli 2025 viser en bred nedsænket bassinindgang med trin og faste håndlister på begge sider efter renoveringen. En tidligere evaluering af anlægget beskriver trappen som en tilpasning til dårligt gående. Kontakt svømmehallen om konkret bassin, adgangsvej, trappens aktuelle anvendelse og eventuelt behov for ledsager; dette er ikke dokumentation for kørestolslift, rampe eller adgang til alle bassiner."},
+  },
 ];

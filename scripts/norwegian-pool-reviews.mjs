@@ -1,5 +1,41 @@
 // Individual basin details as shown on the operator page at the listed review date.
 export const norwegianPoolReviews = [
+  // Current municipal inventory: exact four named school/public halls,
+  // same historically recorded 25m main basin. Add only published widths
+  // and depth limits, preserving independent admission, temperature and hours.
+  {sectionId:"no-garnes",website:"https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",
+    destination:["Garnes svømmehall","Bergen kommune","4601","Garnes svømmehall","Garnesstølen 63","indoor",false],
+    url:"https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",checkedAt:"2027-01-01T11:18:01.519Z",
+    digest:"f08b37276acd334078a63959a3327ee87721a01cb7ac5e213eaeddba04c63cc0",
+    geometryPriorSource:{url:"https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",checkedAt:"2026-12-07T18:50:06.463Z"},
+    geometryPrior:[{name:"Hovedbasseng",kind:"lap",length:25}],
+    pools:[{name:"Hovedbasseng",kind:"lap",measuredLength:25,width:8,depth:[1,3.10],
+      proof:"Garnesstølen 63, ved Garnes ungdomsskule Bassenglengde: 25 meter Bassengbredde: 8 meter Bassengdybde: 100–310 cm"}]},
+  {sectionId:"no-slatthaughallen",website:"https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",
+    destination:["Slåtthaughallen","Bergen kommune","4601","Slåtthaughallen","Slåtthaugvegen 142, 5222 Nesttun","indoor",false],
+    url:"https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",checkedAt:"2027-01-01T11:18:01.519Z",
+    digest:"f08b37276acd334078a63959a3327ee87721a01cb7ac5e213eaeddba04c63cc0",
+    geometryPriorSource:{url:"https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",checkedAt:"2026-12-07T18:50:06.463Z"},
+    geometryPrior:[{name:"Hovedbasseng",kind:"lap",length:25}],
+    pools:[{name:"Hovedbasseng",kind:"lap",measuredLength:25,depth:[0.9,1.8],
+      proof:"Bassenglengde: 25 meter Bassengdybde : 90-180 cm"}]},
+  {sectionId:"no-stemmemyren-svommehall",website:"https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",
+    destination:["Stemmemyren svømmehall","Bergen kommune","4601","Stemmemyren svømmehall","Øyjordsveien 2, 5038 Bergen","indoor",false],
+    url:"https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",checkedAt:"2027-01-01T11:18:01.519Z",
+    digest:"f08b37276acd334078a63959a3327ee87721a01cb7ac5e213eaeddba04c63cc0",
+    geometryPriorSource:{url:"https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",checkedAt:"2026-12-07T18:50:06.463Z"},
+    geometryPrior:[{name:"Hovedbasseng",kind:"lap",length:25}],
+    pools:[{name:"Hovedbasseng",kind:"lap",measuredLength:25,depth:[1,2],
+      proof:"Bassenglengde: 25 meter Bassengdybde : 100-200 cm"}]},
+  {sectionId:"no-astveit-svommehall",website:"https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",
+    destination:["Åstveit svømmehall","Bergen kommune","4601","Åstveit svømmehall","Tertnesveien 31, 5113 Bergen","indoor",false],
+    url:"https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",checkedAt:"2027-01-01T11:18:01.519Z",
+    digest:"f08b37276acd334078a63959a3327ee87721a01cb7ac5e213eaeddba04c63cc0",
+    geometryPriorSource:{url:"https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",checkedAt:"2026-12-07T18:50:06.463Z"},
+    geometryPrior:[{name:"Hovedbasseng",kind:"lap",length:25}],
+    pools:[{name:"Hovedbasseng",kind:"lap",measuredLength:25,depth:[1.15,1.55],
+      proof:"Bassenglengde: 25 meter Bassengdybde: 115-155 cm"}]},
+
   // Both passages on the current municipal operator's Andebu school pool
   // page agree on width10 m. They disagree on length12/12.5 and water
   // temperature approx28/28–32°C. Publish only the common physical width.

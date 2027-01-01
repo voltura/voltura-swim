@@ -13,7 +13,15 @@ test("Exact legacy and current Mariebad website identities share one prior-owned
     const f=venue(rule),s=f.sections[0],before=structuredClone(s),page=pageFor(f,rule);
     assert.ok(page);
     assert.throws(()=>page.readDocument(rule.url.replace("#page=2","#page=3"),fetch),/Wrong Mariebad guide citation/);
-    assert.equal(page.rules.length,1);
+    assert.equal(nordicReviewedArticles("ax",f,rule.checkedAt,true).filter(p=>p.url===rule.url).length,1);
+    assert.deepEqual(page.rules,rules);
+    assert.deepEqual(page.rules.map(r=>r.website),[
+      "https://www.mariehamn.ax/idrott-och-fritid/badhuset-mariebad",
+      "https://www.mariehamn.ax/uppleva-och-gora/idrott-motion-och-anlaggningar/badhuset-mariebad"
+    ]);
+    const [{website:oldWebsite,...oldProof},{website:currentWebsite,...currentProof}]=page.rules;
+    assert.notEqual(oldWebsite,currentWebsite);
+    assert.deepEqual(oldProof,currentProof);
     assert.throws(()=>applyNordicReviewedArticle(page,s,Buffer.from("Changed PDF"),rule.checkedAt),/changed/);
     assert.deepEqual(s,before);
     const wrong=venue(rule);wrong.sections[0].address="Wrong address";

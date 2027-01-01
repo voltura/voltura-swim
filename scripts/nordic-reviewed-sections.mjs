@@ -1,3 +1,4 @@
+import { applyVokCurrentHoliday } from "./iceland-vok-current-holiday.mjs";
 import {hiltonId,oldHiltonUrl,hiltonTransitionAt,hiltonCurrentUrl,matchesCurrentHilton} from "./iceland-hilton-transition.mjs";
 import { norefjellBathAddition } from "./norwegian-norefjell-boseter.mjs";
 import { reviewedPaanuAddition } from "./fi-paanu-section.mjs";
@@ -619,6 +620,7 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
     if (isDanish42(candidate.market, facility, section) &&
       applyReviewedDanishAdmission(section, reviewed?.admission, checkedAt)) changed = true;
     if (applyHeidarborgNotice(candidate.market, facility, section, checkedAt)) changed = true;
+    if (applyVokCurrentHoliday(candidate.market, facility, section, checkedAt)) changed = true;
     if (applyPorvooLegacyPoolCorrection(candidate.market, facility, section, reviewed, checkedAt)) changed = true;
     if (applyOdensePoolAccessReview(candidate.market, facility, section, reviewed, checkedAt)) changed = true;
     if (retireLandalBookingPlaceholder(candidate.market, facility, section, reviewed, checkedAt)) changed = true;

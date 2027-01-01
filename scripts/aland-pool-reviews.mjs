@@ -70,9 +70,14 @@ export const alandPoolVisitorReviews=mariebadWebsites.map(website=>({
   sectionId:"ax-mariebad",
   destination:mariebadDestination,
   website,
-  url:"https://www.mariehamn.ax/idrott-och-fritid/mariebad/rekreationsbad-och-bassanger",
-  checkedAt:"2026-12-31T14:09:05.146Z",
-  digest:"0460d2122a768c0013bae75361afd1552b16e01666b1b46a84c47be2da9ebe1f",
+  // Former article URL returned HTTP 301 to this precise replacement.
+  // Read the replacement itself and retain its independently verified
+  // content receipt rather than refreshing the old URL's digest.
+  url:"https://www.mariehamn.ax/uppleva-och-gora/idrott-motion-och-anlaggningar/badhuset-mariebad/bad-bassanger-och-sandstrand",
+  checkedAt:"2027-01-01T11:06:57.717Z",
+  digest:"e320cbaf11bfa0cd7d9d956ba144488448a7d1aeac47fcca5fde8eef7228ce20",
+  visitLinkTitle:"Bad, bassänger och sandstrand",
+  visitProof:"I terapibassängen kan både vattentemperaturen och vattennivån anpassas.",
   supplementalVisit:{
     note:"Staden anger att både vattentemperaturen och vattennivån i terapibassängen kan anpassas. Fråga om den inställning som gäller för ditt besök eller din bokade tid; fasta värden är inte publicerade.",
     proof:"I terapibassängen kan både vattentemperaturen och vattennivån anpassas.",
@@ -102,4 +107,20 @@ export const alandPoolVisitorReviews=mariebadWebsites.map(website=>({
   amenityGuidance:{relaxArea:"Solstolar finns vid de säsongsöppna utepoolerna enligt resortens bokningsprofil. Resortens uthyrningslista anger solstol som betalt tillval; fråga om pris och tillgång. Detta innebär inte att poolområdet är öppet vintertid eller att privata stugterrasser ingår."},
   visitLinkTitle:"Käringsund – uthyrning av solstol",
   visitProof:"Solstol 10 €",
-});
+}).concat(mariebadWebsites.map(website=>({
+  // The city's outdoor gym is a neighboring facility, not part of the
+  // bath's indoor gym or ticket. Keep the gym question unanswered.
+  sectionId:"ax-mariebad",
+  destination:mariebadDestination,
+  website,
+  url:"https://www.mariehamn.ax/uppleva-och-gora/idrott-motion-och-anlaggningar/utegym",
+  checkedAt:"2027-01-01T11:04:43.471Z",
+  digest:"430b1cd90e353d80bc528dc86aab1b10fdcbe1a4c8ed44148ce608f80a95ec0b",
+  visitLinkTitle:"Mariehamns stads utegym vid Mariebad",
+  visitProof:"Precis bredvid Mariebad finns ett utegym med sju olika träningsredskap.",
+  supplementalVisit:{
+    note:"Precis intill Mariebad finns enligt stadens utegymssida ett separat offentligt utegym med sju träningsredskap, gratis för alla. Utegymmet kräver ingen badbiljett. Ett eventuellt gym inne i badhuset är inte bekräftat.",
+    proof:"Gymmen är öppna för alla och gratis att använda.",
+    prior:{url:"https://handicampen.ax/app/uploads/2025/05/rapport-mariebad.pdf#page=20",checkedAt:"2026-12-11T05:06:00.000Z"},
+  },
+})));

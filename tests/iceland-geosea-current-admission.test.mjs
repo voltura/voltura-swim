@@ -1,0 +1,34 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync as read} from "node:fs";
+import {icelandTicketReviews} from "../scripts/iceland-ticket-reviews.mjs";
+import {applyNordicTicketReview} from "../scripts/nordic-reviewed-tickets.mjs";
+import {nordicReviewedArticles,applyNordicReviewedArticle} from "../scripts/nordic-reviewed-articles.mjs";
+import {reviewedArticleFingerprint} from "../scripts/nordic-review-article-source.mjs";
+const id="is-geosea",rules=icelandTicketReviews.filter(r=>r.sectionId===id),[old,current]=rules;
+const seed=JSON.parse(read(new URL("../public/pilots/is/catalog.v1.json",import.meta.url),"utf8")).facilities.find(f=>f.id===id);
+const at=current.checkedAt,before=new Date(Date.parse(at)-1).toISOString();
+function fixture(){const f=structuredClone(seed),s=f.sections.find(s=>s.id===id);s.admission=[structuredClone(current.previous)];return {f,s}};
+const source=(f,t)=>nordicReviewedArticles("is",f,t,true).find(p=>p.url===current.url);
+test("exact GeoSea current rate supersedes its older adult/child evidence only at the actual observation",()=>{
+ const {f,s}=fixture(),entry={facility:seed,section:seed.sections.find(s=>s.id===id)};
+ assert.deepEqual(source(f,before).rules,[old]);assert.deepEqual(source(f,at).rules,[current]);
+ assert.equal(applyNordicTicketReview("is",f,s,entry,before),false);
+ assert.equal(applyNordicTicketReview("is",f,s,entry,at),true);
+ assert.deepEqual(s.admission,[{...current.offer,url:current.url,checkedAt:at}]);
+ assert.doesNotMatch(s.admission[0].prices.join(" "),/6\.200|4\.790|2\.700/u);
+ assert.equal(applyNordicTicketReview("is",f,s,entry,at),false);
+ const independently=fixture();independently.s.admission.push({title:"Other product",prices:["100 ISK"],terms:[],url:"https://example.org/other",checkedAt:before});
+ const prior=structuredClone(independently.s.admission);
+ assert.equal(applyNordicTicketReview("is",independently.f,independently.s,entry,at),false);
+ assert.deepEqual(independently.s.admission,prior);
+});
+test("current GeoSea collector rejects the previous or altered price fingerprint",()=>{
+ const {f,s}=fixture(),p=source(f,at);
+ const html='<title>GeoSea rates</title><link rel="canonical" href="'+current.url+'"><main><h1>Verðskrá</h1><p>'+current.proofs.join(" ")+'</p></main>';
+ const proof={...p,rules:[{...current,digest:reviewedArticleFingerprint(html,current.url).digest}]};
+ assert.throws(()=>applyNordicReviewedArticle(proof,s,html,before),/changed/u);
+ assert.throws(()=>applyNordicReviewedArticle(proof,s,html.replace("8.900 krónur","7.490 krónur"),at),/changed/u);
+ applyNordicReviewedArticle(proof,s,html,at);
+ assert.deepEqual(s.admission,[{...current.offer,url:current.url,checkedAt:at}]);
+});

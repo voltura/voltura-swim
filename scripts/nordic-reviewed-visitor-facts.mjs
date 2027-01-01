@@ -178,6 +178,23 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
         !(Date.parse(source.checkedAt)<Date.parse(review.until))||
         current?.validTo&&current.validTo>agePolicyEnd)continue;
     }
+    // A previously documented physical sauna in the exact Smia
+    // building is not proof of present heating/access. Pin its finite
+    // review horizon and do not refresh its stamp from the old article.
+    const physicalEnd=review.physicalReviewValidTo;
+    if(physicalEnd!==undefined){
+      if(!available||key!=="sauna"||section.id!=="no-smia-svommehall"||review.sectionId!==section.id||
+        source.url!==review.url||review.url!=="https://leksvikil.no/svomming/folkebad-hostvinter-2025"||
+        review.digest!=="bf8c285ef975f5191c7b16a5297a083a11562a444bdb034aeab09d49297233c5"||
+        proof!=="Vi har treningsbasseng på 25 meter, 3-meters stupetårn, stupebrett, terapibad på 12,5 meter med regulerbar dybde og badstue som kan benyttes."||
+        physicalEnd!=="2027-03-31"||review.until!=="2027-03-31T22:00:00Z"||
+        !(Date.parse(source.checkedAt)>=Date.parse(review.checkedAt))||!(Date.parse(source.checkedAt)<Date.parse(review.until))||
+        current?.available!=null)continue;
+      if(current?.source&&current.source.url!==source.url)continue;
+      section.amenities[key]={...current,available:true,source:{url:source.url,checkedAt:review.checkedAt},validTo:physicalEnd,
+        ...(review.amenityGuidance?.[key]&&{guidance:review.amenityGuidance[key]})};
+      changed=true;continue;
+    }
     // A previous page can explicitly leave this filter unanswered. A
     // different article may complete only that pinned, still-unknown slot.
     const prior = review.unknownPrior?.[key];

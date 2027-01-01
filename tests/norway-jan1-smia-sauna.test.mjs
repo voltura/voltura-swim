@@ -1,0 +1,40 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import catalogue from "../public/pilots/no/catalog.v1.json" with {type:"json"};
+import { norwegianVisitorReviews } from "../scripts/norwegian-visitor-reviews.mjs";
+import { recordNordicVisitorFacts } from "../scripts/nordic-reviewed-visitor-facts.mjs";
+import { reviewedArticleFingerprint } from "../scripts/nordic-review-article-source.mjs";
+import { nordicReviewedArticles, applyNordicReviewedArticle } from "../scripts/nordic-reviewed-articles.mjs";
+import { validateMarketCatalogue } from "../scripts/market-catalogue.mjs";
+import { documentedAmenity } from "../src/model.ts";
+import { collectionHealth } from "../scripts/collection-health.mjs";
+const id="no-smia-svommehall",at="2027-01-01T11:30:00Z",rule=norwegianVisitorReviews.find(r=>r.sectionId===id && r.physicalReviewValidTo);
+const source={url:rule.url,checkedAt:rule.checkedAt};
+async function verify(c){
+ const f=c.facilities.find(f=>f.id===id),s=f.sections[0],before=structuredClone(s);
+ const route=nordicReviewedArticles("no",f,at,true).find(p=>p.rules.includes(rule));assert.ok(route);
+ assert.ok(recordNordicVisitorFacts(s,rule,source));
+ before.amenities.sauna={available:true,source,validTo:"2027-03-31",guidance:rule.amenityGuidance.sauna};assert.deepEqual(s,before);
+ assert.equal(recordNordicVisitorFacts(s,rule,{url:rule.url,checkedAt:"2027-02-01T10:00:00Z"},true),false);
+ assert.deepEqual(s,before);
+ assert.equal(documentedAmenity(s,"sauna","2027-03-31").available,true);
+ assert.equal(documentedAmenity(s,"sauna","2027-04-01").available,null);
+ assert.ok(nordicReviewedArticles("no",f,"2027-03-31T10:00:00Z",true).some(p=>p.rules.includes(rule)));
+ assert.ok(!nordicReviewedArticles("no",f,"2027-03-31T22:00:00Z",true).some(p=>p.rules.includes(rule)));
+ const h=await collectionHealth({...c,facilities:[f]},new Date("2027-04-01T10:00:00Z"));assert.ok(h.queue.some(q=>q.section===id&&q.field==="sauna"));
+ assert.throws(()=>applyNordicReviewedArticle(route,s,"<main>Sauna</main>",at));
+ validateMarketCatalogue("no",c,true);
+ s.amenities.sauna={available:null};assert.equal(recordNordicVisitorFacts(s,rule,{url:rule.url,checkedAt:"2027-04-01T00:00:00Z"},true),false);
+ const newer={available:false,source:{url:s.website,checkedAt:"2027-02-20T08:00:00Z"}};s.amenities.sauna=structuredClone(newer);
+ assert.equal(recordNordicVisitorFacts(s,rule,{url:rule.url,checkedAt:"2027-02-21T08:00:00Z"},true),false);assert.deepEqual(s.amenities.sauna,newer);
+}
+test("Smia physical sauna prior operator witness has finite independent review horizon, no restamp or new service promise",()=>verify(structuredClone(catalogue)));
+if(process.env.VOLTURA_NORWAY_SNAPSHOT)test("Actual Smia closure preserves independent fields and reopens after March31",()=>verify(JSON.parse(readFileSync(process.env.VOLTURA_NORWAY_SNAPSHOT,"utf8"))));
+if(process.env.VOLTURA_LIVE_NORWAY)test("Live exact operator's prior sauna description and current municipality venue identity",async()=>{
+ const response=await fetch(rule.url,{redirect:"error",signal:AbortSignal.timeout(15000)});assert.equal(response.status,200);
+ const p=reviewedArticleFingerprint(await response.text(),rule.url);assert.equal(p.digest,rule.digest);
+ for(const proof of [rule.amenities.sauna,"Badeanlegget er lokalisert i Hallveien i Smia flerbrukshus i Leksvik."])assert.ok(p.text.includes(proof));
+ const city=await fetch(rule.website,{redirect:"error",signal:AbortSignal.timeout(15000)});assert.equal(city.status,200);
+ const c=reviewedArticleFingerprint(await city.text(),rule.website);assert.match(c.text,/Folkebadet arrangeres av Leksvik idrettslag/u);assert.match(c.text,/25 meters svømmebasseng og et 12,5 meters terapibasseng/u);
+});

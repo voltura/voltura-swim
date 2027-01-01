@@ -138,3 +138,165 @@ test("Arena Moliden historical physical inventory is scoped, expires and cannot 
   assert.equal(await refreshSweden([venue], new Map(), assert.fail, read, at, at.slice(0,10)),false);
   assert.equal(section.amenities.divingTower.available,false);
 });
+
+test("Dorotea municipal event and Kvänum association sessions establish only physical sauna equipment", async () => {
+  for (const id of ["dorotea-simhall","nastegardsbadet"]) {
+    const review = swedishAmenityReviews.find(row => row.sectionId === id && row.key === "sauna");
+    assert.ok(review.available);
+    assert.match(review.guidance,/inte bekräftad/u);
+    const at = "2027-01-01T11:15:00Z";
+    const [name,operator,municipalityCode,sName,address,environment,reservationOnly] = review.destination;
+    const section = {id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{}};
+    const sibling = {...structuredClone(section), id:"another-pool"};
+    const venue = {id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+    const {refreshSweden} = reviewedFilterArticles([review], swedishAmenityArticle, "swedishAmenities");
+    assert.equal(await refreshSweden([venue], new Map(), assert.fail, read, at, at.slice(0,10)),true);
+    assert.deepEqual(section.amenities.sauna,{available:true,source:{url:review.url,checkedAt:review.checkedAt},guidance:review.guidance,validTo:review.validTo});
+    assert.deepEqual(sibling.amenities,{});
+    const expired = "2027-04-12T11:15:00Z";
+    assert.equal(await refreshSweden([venue], new Map(), assert.fail, read, expired, expired.slice(0,10)),true);
+    assert.deepEqual(section.amenities.sauna,{available:null});
+    section.amenities.sauna = {available:false,source:{url,checkedAt}};
+    assert.equal(await refreshSweden([venue], new Map(), assert.fail, read, at, at.slice(0,10)),false);
+    assert.equal(section.amenities.sauna.available,false);
+  }
+  const target = "https://www.dorotea.se/nyheter/seniordagen-2026/";
+  const title = "<title>Seniordagen 2026 | Dorotea Kommun</title><title>Seniordagen 2026</title>";
+  const body = title + '<link rel="canonical" href="' + target + '"><main><h1>Seniordagen 2026</h1><p>Simhallen öppen, bastun är varm</p></main>';
+  assert.match(swedishAmenityArticle(body,target).text,/bastun är varm/u);
+  assert.throws(() => swedishAmenityArticle(body.replace("Seniordagen 2026</title>","Ett annat evenemang</title>"),target));
+});
+
+test("Vilhelmina building inventory adds only the sauna and never replaces an existing hot tub fact", async () => {
+  const review = swedishAmenityReviews.find(row => row.sectionId === "vilhelmina-simhall" && row.key === "sauna");
+  assert.ok(review.available);
+  assert.match(review.proof,/bubbelpool och bastu/u);
+  const at = "2027-01-01T11:22:00Z";
+  const [name,operator,municipalityCode,sName,address,environment,reservationOnly] = review.destination;
+  const hotTub = {available:true,source:{url,checkedAt}};
+  const section = {id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{hotTub}};
+  const venue = {id:review.facilityId,name,operator,municipalityCode,sections:[section]};
+  const {refreshSweden} = reviewedFilterArticles([review], swedishAmenityArticle, "swedishAmenities");
+  assert.equal(await refreshSweden([venue], new Map(), assert.fail, read, at, at.slice(0,10)),true);
+  assert.deepEqual(section.amenities.sauna,{available:true,source:{url:review.url,checkedAt:review.checkedAt},guidance:review.guidance});
+  assert.deepEqual(section.amenities.hotTub,hotTub);
+});
+
+test("Malmabadet venue-specific sauna rules do not fill unknown hot tub or any sibling", async () => {
+  const review = swedishAmenityReviews.find(row => row.sectionId === "malmabadet" && row.key === "sauna");
+  assert.ok(review.available);
+  assert.match(review.proof,/Sitt på en handduk i bastun/u);
+  const at = "2027-01-01T11:19:00Z";
+  const [name,operator,municipalityCode,sName,address,environment,reservationOnly] = review.destination;
+  const section = {id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{hotTub:{available:null}}};
+  const sibling = {...structuredClone(section), id:"another-pool"};
+  const venue = {id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+  const {refreshSweden} = reviewedFilterArticles([review], swedishAmenityArticle, "swedishAmenities");
+  assert.equal(await refreshSweden([venue], new Map(), assert.fail, read, at, at.slice(0,10)),true);
+  assert.deepEqual(section.amenities.sauna,{available:true,source:{url:review.url,checkedAt:review.checkedAt},guidance:review.guidance});
+  assert.deepEqual(section.amenities.hotTub,{available:null});
+  assert.equal(sibling.amenities.sauna,undefined);
+});
+
+test("Upper House outdoor pool has integrated bubbles, not a separately verified tub", async () => {
+  const review = swedishAmenityReviews.find(row => row.sectionId === "upper-house-spa" && row.key === "hotTub");
+  assert.ok(review.available);
+  assert.match(review.proof,/slå på härliga bubblor/u);
+  assert.match(review.guidance,/Ett separat bubbelkar.*inte bekräftade/u);
+  const at = "2027-01-01T11:25:00Z";
+  const [name,operator,municipalityCode,sName,address,environment,reservationOnly] = review.destination;
+  const section = {id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{sauna:{available:null}}};
+  const sibling = {...structuredClone(section), id:"another-pool"};
+  const venue = {id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+  const {refreshSweden} = reviewedFilterArticles([review], swedishAmenityArticle, "swedishAmenities");
+  assert.equal(await refreshSweden([venue], new Map(), assert.fail, read, at, at.slice(0,10)),true);
+  assert.deepEqual(section.amenities.hotTub,{available:true,source:{url:review.url,checkedAt:review.checkedAt},guidance:review.guidance});
+  assert.deepEqual(section.amenities.sauna,{available:null});
+  assert.equal(sibling.amenities.hotTub,undefined);
+  section.amenities.hotTub = {available:false,source:{url,checkedAt}};
+  assert.equal(await refreshSweden([venue], new Map(), assert.fail, read, at, at.slice(0,10)),false);
+  assert.equal(section.amenities.hotTub.available,false);
+});
+
+test("Frösö Park private spa suite bubble bath never implies ordinary spa entry", async () => {
+  const review = swedishAmenityReviews.find(row => row.sectionId === "froso-park-spa" && row.key === "hotTub");
+  assert.ok(review.available);
+  assert.match(review.proof,/eget bubbelbad.*spaentré ingår ej/u);
+  assert.match(review.guidance,/privata, separat bokningsbara.*ordinarie.*inte bekräftad/u);
+  const at = "2027-01-01T11:26:00Z";
+  const [name,operator,municipalityCode,sName,address,environment,reservationOnly] = review.destination;
+  const section = {id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{sauna:{available:null}}};
+  const sibling = {...structuredClone(section), id:"another-pool"};
+  const venue = {id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+  const {refreshSweden} = reviewedFilterArticles([review], swedishAmenityArticle, "swedishAmenities");
+  assert.equal(await refreshSweden([venue], new Map(), assert.fail, read, at, at.slice(0,10)),true);
+  assert.deepEqual(section.amenities.hotTub,{available:true,source:{url:review.url,checkedAt:review.checkedAt},guidance:review.guidance});
+  assert.deepEqual(section.amenities.sauna,{available:null});
+  assert.equal(sibling.amenities.hotTub,undefined);
+});
+
+test("Named spa guided activities are exact dated packages and expire independently", async () => {
+  const ids = ["strand-oland-the-treat-club","mossebergs-kurort-spa"];
+  for (const id of ids) {
+    const review = swedishAmenityReviews.find(row => row.sectionId === id && row.key === "classes");
+    assert.ok(review.available && review.validTo);
+    assert.match(review.guidance,/Separat bokad|separat bokade/u);
+    const at = "2027-01-01T11:30:00Z";
+    const [name,operator,municipalityCode,sName,address,environment,reservationOnly] = review.destination;
+    const section = {id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{classes:{available:null}}};
+    const sibling = {...structuredClone(section), id:"another-pool"};
+    const venue = {id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+    const {refreshSweden} = reviewedFilterArticles([review], swedishAmenityArticle, "swedishAmenities");
+    assert.equal(await refreshSweden([venue], new Map(), assert.fail, read, at, at.slice(0,10)),true);
+    assert.deepEqual(section.amenities.classes,{available:true,source:{url:review.url,checkedAt:review.checkedAt},validTo:review.validTo,guidance:review.guidance});
+    assert.deepEqual(sibling.amenities.classes,{available:null});
+    const expired = "2027-01-21T11:30:00Z";
+    assert.equal(await refreshSweden([venue], new Map(), assert.fail, read, expired, expired.slice(0,10)),true);
+    assert.deepEqual(section.amenities.classes,{available:null});
+  }
+});
+
+test("IKSU sport only membership lists its physical hot tub, not a chain-wide facility promise", async () => {
+  const review = swedishAmenityReviews.find(row => row.sectionId === "iksu-sport" && row.key === "hotTub");
+  const [name,operator,municipalityCode,sName,address,environment,reservationOnly] = review.destination;
+  const section = {id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{hotTub:{available:null},sauna:{available:true}}};
+  const sibling = {...structuredClone(section), id:"iksu-spa"};
+  const venue = {id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+  const {refreshSweden} = reviewedFilterArticles([review], swedishAmenityArticle, "swedishAmenities");
+  const at="2027-01-01T11:40:00Z";
+  assert.equal(await refreshSweden([venue], new Map(), assert.fail, read, at, at.slice(0,10)),true);
+  assert.deepEqual(section.amenities.hotTub,{available:true,source:{url:review.url,checkedAt:review.checkedAt},guidance:review.guidance});
+  assert.match(review.guidance,/separat dagentré/);
+  assert.deepEqual(section.amenities.sauna,{available:true});
+  assert.deepEqual(sibling.amenities.hotTub,{available:null});
+});
+
+test("Arena Moliden sauna evidence from its former name is exact and finite", async () => {
+  const review = swedishAmenityReviews.find(row => row.sectionId === "arena-moliden-simhall" && row.key === "sauna");
+  const [name,operator,municipalityCode,sName,address,environment,reservationOnly] = review.destination;
+  const section = {id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{sauna:{available:null},divingTower:{available:true}}};
+  const sibling = {...structuredClone(section), id:"another-pool"};
+  const venue = {id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+  const {refreshSweden} = reviewedFilterArticles([review], swedishAmenityArticle, "swedishAmenities");
+  const at="2027-01-01T11:42:00Z";
+  assert.equal(await refreshSweden([venue], new Map(), assert.fail, read, at, at.slice(0,10)),true);
+  assert.deepEqual(section.amenities.sauna,{available:true,source:{url:review.url,checkedAt:review.checkedAt},validTo:review.validTo,guidance:review.guidance});
+  assert.deepEqual(section.amenities.divingTower,{available:true});
+  assert.deepEqual(sibling.amenities.sauna,{available:null});
+  const expired="2027-04-01T11:42:00Z";
+  assert.equal(await refreshSweden([venue], new Map(), assert.fail, read, expired, expired.slice(0,10)),true);
+  assert.deepEqual(section.amenities.sauna,{available:null});
+});
+
+test("Strömstad saltwater swimming hall sauna never transfers to the separately described kallbadhus", async () => {
+  const review = swedishAmenityReviews.find(row => row.sectionId === "stromstads-badanstalt" && row.key === "sauna");
+  const [name,operator,municipalityCode,sName,address,environment,reservationOnly] = review.destination;
+  const section = {id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{sauna:{available:null}}};
+  const sibling = {...structuredClone(section), id:"stromstad-kallbadhus"};
+  const venue = {id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+  const {refreshSweden} = reviewedFilterArticles([review], swedishAmenityArticle, "swedishAmenities");
+  const at="2027-01-01T11:45:00Z";
+  assert.equal(await refreshSweden([venue], new Map(), assert.fail, read, at, at.slice(0,10)),true);
+  assert.deepEqual(section.amenities.sauna,{available:true,source:{url:review.url,checkedAt:review.checkedAt},validTo:review.validTo,guidance:review.guidance});
+  assert.deepEqual(sibling.amenities.sauna,{available:null});
+});

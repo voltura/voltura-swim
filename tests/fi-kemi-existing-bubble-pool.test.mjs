@@ -1,0 +1,26 @@
+import {readFileSync} from "node:fs";
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {applyFinnishVisitorFacts,recordFinnishVisitorFacts} from "../scripts/fi-visitor-facts.mjs";
+import {finnishVisitorPages} from "../scripts/fi-visitor-pages.mjs";
+import {finnishVisitorReviews} from "../scripts/fi-reviewed-visitor-facts.mjs";
+import {documentedAmenity} from "../src/model.ts";
+import {collectionHealth} from "../scripts/collection-health.mjs";
+const fi=JSON.parse(readFileSync(new URL("../public/pilots/fi/catalog.v1.json",import.meta.url),"utf8"));
+const id="fi-kemin-uimahalli",url="https://www.kemi.fi/tiedotteet/kemin-uuden-uimahallin-hankesuunnittelu-valmistui/",now="2027-01-01T11:43:00Z";
+test("Kemi existing integrated warm bubble basin is evidenced and expires before new construction",async()=>{
+  const f=structuredClone(fi.facilities.find(f=>f.id===id)),s=f.sections[0],cat={...fi,facilities:[f]};
+  const entry=finnishVisitorReviews.find(r=>r.section===id).entries.find(e=>e.url===url);
+  s.amenities.hotTub={available:null};let before=structuredClone(s);
+  applyFinnishVisitorFacts(cat,now);const proof=structuredClone(s.amenities.hotTub);
+  assert.equal(proof.available,true);assert.equal(proof.validTo,"2027-04-30");assert.equal(proof.source.url,url);assert.match(proof.note,/ei erillinen poreamme/u);assert.match(proof.note,/ei tulevaa hallia/u);assert.equal(proof.source.checkedAt,entry.checkedAt);
+  const after=structuredClone(s);delete before.amenities.hotTub;delete after.amenities.hotTub;assert.deepEqual(after,before);
+  recordFinnishVisitorFacts(s,entry,"2027-03-01T10:00:00Z",true);assert.deepEqual(s.amenities.hotTub,proof);
+  assert.equal(documentedAmenity(s,"hotTub","2027-04-30").available,true);assert.equal(documentedAmenity(s,"hotTub","2027-05-01").available,null);
+  assert.ok(finnishVisitorPages("fi",f,"2027-04-30T12:00:00Z",true).some(p=>p.url===url));assert.ok(!finnishVisitorPages("fi",f,"2027-05-01T12:00:00Z",true).some(p=>p.url===url));
+  const h=await collectionHealth(cat,new Date("2027-05-01T12:00:00Z"));assert.ok(h.queue.some(q=>q.section===id&&q.field==="hotTub"));
+  s.amenities.hotTub={available:null};recordFinnishVisitorFacts(s,entry,"2027-05-01T12:00:00Z",true);assert.deepEqual(s.amenities.hotTub,{available:null});
+  s.amenities.gym={available:null};recordFinnishVisitorFacts(s,{...entry,amenities:{gym:true}},now);assert.deepEqual(s.amenities.gym,{available:null});
+  const other=structuredClone(fi.facilities.find(f=>f.id==="fi-nastolan-uimahalli").sections[0]);other.amenities.hotTub={available:null};recordFinnishVisitorFacts(other,{...entry,sectionId:other.id},now);assert.deepEqual(other.amenities.hotTub,{available:null});
+  const newer={available:false,source:{url:s.website,checkedAt:"2027-02-01T00:00:00Z"}};s.amenities.hotTub=structuredClone(newer);applyFinnishVisitorFacts(cat,"2027-02-02T10:00:00Z");assert.deepEqual(s.amenities.hotTub,newer);
+});

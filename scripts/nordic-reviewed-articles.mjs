@@ -1,3 +1,7 @@
+import {ringkoebingAccessUrl,readRingkoebingAccess} from "./danish-ringkoebing-access-source.mjs";
+import {slotsoebadetRestUrl,readSlotsoebadetRest} from "./danish-slotsoebadet-rest-source.mjs";
+import {kokkedalRestUrl,readKokkedalRest} from "./danish-kokkedal-rest-source.mjs";
+import { vokVisiblePriceFingerprint } from "./iceland-vok-visible-prices.mjs";
 import {olafsfjordurRampUrl,readOlafsfjordurRamp} from "./iceland-olafsfjordur-ramp.mjs";
 import {agerskovSupplierUrl,agerskovSupplierFingerprint} from "./danish-agerskov-supplier.mjs";
 import {sommarland2027CardsUrl,readSommarland2027Cards} from "./norwegian-sommarland-2027-season-cards.mjs";
@@ -109,6 +113,9 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     if(rule.tysvertunetAccess===true&&rule.url===tysvertunetAccessUrl)page.readDocument=readTysvertunetAccess;
     if(rule.lustrabadetAccess===true&&rule.url===lustrabadetAccessUrl)page.readDocument=readLustrabadetAccess;
     if(rule.solabadetRamp===true&&rule.url===solabadetAccessUrl)page.readDocument=readSolabadetRamp;
+    if(rule.ringkoebingAccess===true&&rule.url===ringkoebingAccessUrl)page.readDocument=readRingkoebingAccess;
+    if(rule.slotsoebadetRest===true&&rule.url===slotsoebadetRestUrl)page.readDocument=readSlotsoebadetRest;
+    if(rule.kokkedalRest===true&&rule.url===kokkedalRestUrl)page.readDocument=readKokkedalRest;
     if(rule.humlehoejTowerPhoto===true&&rule.url===humlehoejTowerUrl)page.readDocument=readHumlehoejTower;
     if(rule.fredericiaTowerPhoto===true&&rule.url===fredericiaTowerPhoto)page.readDocument=readFredericiaTower;
     if(rule.roxDaypassCalendar===true&&rule.url===roxDaypassUrl)page.readDocument=readRoxDaypass;
@@ -244,7 +251,7 @@ export function applyNordicReviewedArticle(page, section, data, checkedAt) {
     ? createHash("sha256").update(data).digest("hex")
     : agerskov ? agerskovSupplierFingerprint(data,page.url).digest : reviewedArticleFingerprint(data, page.url).digest;
   if (page.sectionId !== section.id || page.rules.some(rule => rule.sectionId !== section.id ||
-      rule.url !== page.url || !matchesReviewedArticleDigest(rule, registry ? registeredPoolDigest(data,rule.registryId) : rule.gardabaerTariff2027 ? gardabaer2027TariffDigest(data,page.url) : digest, checkedAt) ||
+      rule.url !== page.url || !matchesReviewedArticleDigest(rule, registry ? registeredPoolDigest(data,rule.registryId) : rule.gardabaerTariff2027 ? gardabaer2027TariffDigest(data,page.url) : rule.vokVisibleTariff === true ? vokVisiblePriceFingerprint(data,page.url).digest : digest, checkedAt) ||
       rule.from && !(Date.parse(checkedAt) >= Date.parse(rule.from)) ||
       rule.until && !(Date.parse(checkedAt) < Date.parse(rule.until)) ||
       !matchesReviewWebsite(section, rule.website ?? rule.url) || !matchesHustadvikaArticleSection(rule.url,section) ||

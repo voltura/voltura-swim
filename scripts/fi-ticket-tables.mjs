@@ -83,6 +83,13 @@ export const finnishTicketTables = [
     checkedAt: "2026-12-31T10:38:19.597Z",
     digest: "71ad73c4634cdeee6d8fbda79c59208c523a6b28e4765bb8f599ee5a7a495935",
     evidence: ["Petreliuksen uimahalli ja kuntosali", "8,60 € 1.1.2027 alk.", "4,30 € 1.1.2027 alk.", "Perhelippu 17 €"],
+    // The January edition was checked again after it took effect. Preserve
+    // the December announcement and its historic activation ownership.
+    currentProof: {
+      checkedAt: "2027-01-01T11:12:52.647Z",
+      digest: "51920c0cbec0949935c02bb7d6b660eff4e6f916daf0189bc266bc495faf14e7",
+      evidence: ["Petreliuksen uimahalli ja kuntosali", "Aikuiset 8,40 € (8,60 € 1.1.2027 alk.)", "Alennusryhmät 4,20 € (4,30 € 1.1.2027 alk.)", "Perhelippu 17 € (vain uimahallit,1 aikuinen ja 1–4 lasta tai 2 aikuista ja 1–3 lasta)"],
+    },
     from: "2027-01-01",
     offers: [{ title: "Hinnasto", prices: ["Aikuiset 8,40 €", "Alennusryhmät 4,20 €", "Perhelippu (1 aikuinen + 1–4 lasta tai 2 aikuista + 1–3 lasta) 17 €", "Sarjalataus 10 kertaa: aikuiset 65 €, alennusryhmät 32,50 €", "Kausilataus 4 kk: aikuiset 84 €, alennusryhmät 42 €"], terms: ["Sisältää uinnin ja kuntosalin."] }],
     seedOffers: [{ title: "Hinnasto", prices: ["Aikuiset 8,40 €", "Alennusryhmät 4,20 €", "Perhelippu (1 aikuinen + 1–4 lasta tai 2 aikuista + 1–3 lasta) 17 €", "Sarjalataus 10 kertaa: aikuiset 65 €, alennusryhmät 32,50 €", "Kausilataus 4 kk: aikuiset 84 €, alennusryhmät 42 €", "Senioriranneke yli 65-vuotiaille turkulaisille 4 kk 42 €", "Kimmoke-ranneke 6 kk 45 €"], terms: ["Sisältää uinnin ja kuntosalin.", "Senioriranneke on henkilökohtainen ja käytettävissä kerran päivässä; ensimmäisellä ostokerralla lisäksi 8 € rannekemaksu.", "Kimmoke-ranneke on 18–64-vuotiaille turkulaisille, jotka saavat tiettyjä Kelan etuisuuksia; henkilökohtainen, käytettävissä kerran päivässä."] }],
@@ -1908,6 +1915,13 @@ export const finnishTicketTables = [
     checkedAt: "2026-12-30T09:26:52.431Z",
     digest: "71ad73c4634cdeee6d8fbda79c59208c523a6b28e4765bb8f599ee5a7a495935",
     evidence: ["Aikuiset 8,40 € (8,60 € 1.1.2027 alk.)", "Alennusryhmät 4,20 € (4,30 € 1.1.2027 alk.)"],
+    // Independently checked on the January effective date together with
+    // Petrelius; the outdoor site is still closed for the winter.
+    currentProof: {
+      checkedAt: "2027-01-01T11:12:52.647Z",
+      digest: "51920c0cbec0949935c02bb7d6b660eff4e6f916daf0189bc266bc495faf14e7",
+      evidence: ["Kupittaan maauimala", "Aikuiset 8,40 € (8,60 € 1.1.2027 alk.)", "Alennusryhmät 4,20 € (4,30 € 1.1.2027 alk.)", "Perhelippu 17 € (vain uimahallit,1 aikuinen ja 1–4 lasta tai 2 aikuista ja 1–3 lasta)"],
+    },
     offers: [{ title: "Kertamaksut", prices: ["Aikuiset 8,40 €", "Alennusryhmät 4,20 €"], terms: ["Hinnat nousevat 1.1.2027: aikuiset 8,60 €, alennusryhmät 4,30 € — tarkista ennen vuodenvaihdetta.", "Maauimala avoinna kesäkaudella (2026: 5.6.–13.9.)."] }],
     updated: [{ title: "Kertamaksut 1.1.2027 alkaen", prices: ["Aikuiset 8,60 €", "Alennusryhmät 4,30 €"], terms: ["Hinnasto koskee maauimalaa sen aukioloaikoina."] }],
     from: "2027-01-01",
@@ -2322,6 +2336,14 @@ export const finnishTicketTables = [
     checkedAt: "2026-12-31T14:30:17.383Z",
     digest: "d4892b95f9a6679b28da387d0e7ec341c6fb6e46cba914a3e1c1c0d78ec8f28f",
     evidence: ["Tavallinen 12 € Alennus 6 € Alennusryhmään kuuluvat: Opiskelijat, työttömät ja eläkeläiset. Pyyhevuokra 5 €", "Yleisvuorot eivät ole varattavissa.", "Saunamaksu oikeuttaa enimmillään 2h oleskeluun saunan tiloissa."],
+    // Genuine January price recheck. Both language versions still show
+    // December dates below a January heading, so no programme or cash terms
+    // are renewed with this standing tariff.
+    currentProof: {
+      checkedAt: "2027-01-01T11:21:56.957Z",
+      digest: "83c1fdc6522b1ef4614b79ce8160f0c0abb593b91204c4f6bb67987f909123f1",
+      evidence: ["Tavallinen 12 € Alennus 6 € Alennusryhmään kuuluvat: Opiskelijat, työttömät ja eläkeläiset. Pyyhevuokra 5 €", "Yleisvuorot eivät ole varattavissa.", "Saunamaksu oikeuttaa enimmillään 2h oleskeluun saunan tiloissa.", "Lapinlahdenpolku 8"],
+    },
     offers: [{ title: "Hinnat", prices: ["Tavallinen 12 €", "Alennus (opiskelijat, työttömät, eläkeläiset) 6 €"], terms: ["Saunamaksu oikeuttaa enintään 2 h oleskeluun.", "Yleisvuorot eivät ole varattavissa; maksu Kahvila Lähteen kassaan tai saunavastaavalle.", "Pyyhevuokra 5 €."] }],
     // The rate section itself is undated. Require a genuine new-year check;
     // do not treat the December timetable as a January opening programme.
@@ -3551,6 +3573,13 @@ export const finnishTicketTables = [
     checkedAt: "2026-12-30T09:26:52.431Z",
     digest: "71ad73c4634cdeee6d8fbda79c59208c523a6b28e4765bb8f599ee5a7a495935",
     evidence: ["Aikuiset 8,40 € (8,60 € 1.1.2027 alk.)", "Alennusryhmät 4,20 € (4,30 € 1.1.2027 alk.)"],
+    // Independently checked on the January effective date together with
+    // Petrelius; the outdoor site is still closed for the winter.
+    currentProof: {
+      checkedAt: "2027-01-01T11:12:52.647Z",
+      digest: "51920c0cbec0949935c02bb7d6b660eff4e6f916daf0189bc266bc495faf14e7",
+      evidence: ["Samppalinnan maauimala", "Aikuiset 8,40 € (8,60 € 1.1.2027 alk.)", "Alennusryhmät 4,20 € (4,30 € 1.1.2027 alk.)", "Perhelippu 17 € (vain uimahallit,1 aikuinen ja 1–4 lasta tai 2 aikuista ja 1–3 lasta)"],
+    },
     offers: [{ title: "Kertamaksut", prices: ["Aikuiset 8,40 €", "Alennusryhmät 4,20 €"], terms: ["Hinnat nousevat 1.1.2027: aikuiset 8,60 €, alennusryhmät 4,30 € — tarkista ennen vuodenvaihdetta."] }],
     updated: [{ title: "Kertamaksut 1.1.2027 alkaen", prices: ["Aikuiset 8,60 €", "Alennusryhmät 4,30 €"], terms: ["Hinnasto koskee maauimalaa sen aukioloaikoina."] }],
     from: "2027-01-01",
@@ -6264,6 +6293,21 @@ export const finnishTicketTables = [
       "Kylpyläpäivä aikuiset ma-pe 37 € la-su 43 € sis. aterian noutopöydästä ja kylpylälipun.",
       "Kylpyläpäivä lapset ma-pe 18,50 € la-su 21,50 € sis. aterian noutopöydästä ja kylpylälipun.",
     ],
+    // Current January edition rechecked while the operator separately
+    // reports the 1–17 January maintenance closure.
+    currentProof: {
+      checkedAt: "2027-01-01T11:19:37.006Z",
+      digest: "50ee1db13281cc51affac803f09509e6ddc05c4f5c32b370ed5d51ae12bff9d5",
+      evidence: [
+        "Hinnat 2027: Aikuinen 21 € Lapsi 4-14 v. 10,50 € Lapsi 0-3 v. 0 €",
+        "Sarjalippu (x10), aikuinen (henkilökohtainen) 185 € Sarjalippu (x10), lapsi 4-14 v. (henkilökohtainen) 100 €",
+        "Perhelippu (2+2) 54 € Yhteislippu kylpylä ja kuntosali (yli 14v) 31 €",
+        "Uimapuvun tai pyyheliinan vuokra 6 € Uintiaika 2 tuntia. Sarjalippu on henkilökohtainen.",
+        "hotellimajoitukseen sisältyy kylpylän vapaa käyttö",
+        "Kylpyläpäivä aikuiset ma-pe 37 € la-su 43 € sis. aterian noutopöydästä ja kylpylälipun.",
+        "Kylpyläpäivä lapset ma-pe 18,50 € la-su 21,50 € sis. aterian noutopöydästä ja kylpylälipun.",
+      ],
+    },
     offers: [{ title: "Kylpylän hinnat 2026", prices: ["Aikuinen 21 €", "Lapsi 4–14 vuotta 12,50 €", "Lapsi 0–3 vuotta 0 €", "Perhelippu (2+2) 54 €", "Yhteislippu kylpylä ja kuntosali (yli 14 v) 31 €"], terms: ["Uintiaika 2 tuntia.", "Hotellimajoitukseen sisältyy kylpylän vapaa käyttö."] }],
     updated: [{ title: "Kylpylän hinnat 2027", prices: ["Aikuinen 21 €", "Lapsi 4–14 vuotta 10,50 €", "Lapsi 0–3 vuotta 0 €", "Sarjalippu 10 kertaa aikuinen 185 €, lapsi 4–14 v. 100 €", "Perhelippu (2+2) 54 €", "Yhteislippu kylpylä ja kuntosali (yli 14 v) 31 €", "Uimapuvun tai pyyheliinan vuokra 6 €"], terms: ["Uintiaika 2 tuntia.", "Sarjaliput henkilökohtaisia; sarjalippuja, perhelippuja ja yhteislippuja ei myydä jälleenmyyjille.", "Hotellimajoitukseen sisältyy kylpylän vapaa käyttö."] }, {title:"Kylpyläpäivä ja noutopöytäateria",scope:"Kylpylälipun ja buffetaterian yhdistelmä",prices:["Aikuinen ma–pe 37 €, la–su 43 €","Lapsi ma–pe 18,50 €, la–su 21,50 €"],terms:["Ei voimassa juhlapyhinä tai tapahtumaviikonloppuina. Lapsen pakettihinnan ikärajaa ei eritellä hinnastossa."]}],
     from: "2027-01-01",

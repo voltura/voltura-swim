@@ -1,3 +1,4 @@
+import {readAlhedeConventus,alhedeConventusPage} from "./danish-alhede-conventus.mjs";
 import { reviewedFilterArticles } from "./reviewed-filter-articles.mjs";
 import { swimOrganiserArticle } from "./swim-organisers-source.mjs";
 import { fetchSuomisportSwimEvent, savonlinnaPublicEvent, suomisportSwimArticle } from "./suomisport-public-swim.mjs";
@@ -11,15 +12,17 @@ export function swimOrganiserCollector(reviews) {
   const documents = new Map(reviews.filter(r => r.market !== "se" && /\.pdf$/iu.test(r.url)).map(r => [r.url, r.digest]));
   const publicEvents = new Set(reviews.filter(r => r.url===savonlinnaPublicEvent && r.market==="fi").map(r=>r.url));
   const boler=reviews.some(r=>r.market==="no"&&r.url===badenymfeneBolerUrl);
+  const alhede=reviews.some(r=>r.market==="dk"&&r.url===alhedeConventusPage);
   const toerring=reviews.some(r=>r.market==="dk"&&r.url===toerringConventusPage);
   const adultCourses = new Set(reviews.filter(r => r.market === "fi" && isAdultEducationCourse(r.url)).map(r => r.url));
-  const inspect = (body, url) => toerring&&url===toerringConventusPage ? body : documents.has(url) || adultCourses.has(url) || publicEvents.has(url) || boler&&url===badenymfeneBolerUrl ? body : swimOrganiserArticle(body, url);
+  const inspect = (body, url) => (alhede&&url===alhedeConventusPage)||(toerring&&url===toerringConventusPage) ? body : documents.has(url) || adultCourses.has(url) || publicEvents.has(url) || boler&&url===badenymfeneBolerUrl ? body : swimOrganiserArticle(body, url);
   const { pages, refreshSweden, refreshNordic } = reviewedFilterArticles(reviews, inspect, "swimOrganisers");
 
   function refreshNordicSwimOrganisers(options) {
     // The article collector groups every pool using the same programme into
     // one request. Keep binary documents out of the catalogue's HTML cache.
     const sharedDownload = async url => {
+      if(alhede&&url===alhedeConventusPage)return readAlhedeConventus(options.sharedDownload,options.canStartSource);
       if(toerring&&url===toerringConventusPage)return readToerringConventus(options.sharedDownload,options.canStartSource);
       if (adultCourses.has(url)) return options.ordinaryDownload
         ? fetchAdultEducationCourse(url, options.fetchImpl)

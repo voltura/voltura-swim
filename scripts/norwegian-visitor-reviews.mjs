@@ -6,6 +6,74 @@ import {fordeSaunaTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
 import {rjukanAccessUrl,rjukanAccessProof} from "./norwegian-rjukan-access.mjs";
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  // Current Badelandet operator expressly designates Stranda for
+  // family relaxation; its 2026 historical article corroborates the
+  // completed sandy beach with sun loungers. Outdoor seasonal rest
+  // only, no current opening, furniture, lifeguard or ticket guarantee.
+  {sectionId:"no-badelandet-i-dyreparken",
+    destination:["Badelandet i Dyreparken","Badelandet i Dyreparken","4204","Badelandet i Dyreparken","Badelandet, Kardemomme By, Kristiansand, Norge","mixed",false],
+    url:"https://www.dyreparken.no/badelandet/",checkedAt:"2027-01-01T11:40:34.266Z",
+    digest:"6ecd79ff5b4a8700fd0b035a81b9fb5fcc651cb489dc8d0b7f18ad77a949d8fa",
+    amenities:{relaxArea:"Stranda er et perfekt sted for hele familien som vil slappe av noen timer ved Grashavets bredd."},
+    amenityGuidance:{relaxArea:"Badelandet oppgir Stranda som et eget sted for familieavslapning ved Grashavet. Dette gjelder det sesongavhengige uteområdet, ikke en innendørs velværeavdeling. Sjekk aktuell åpning og kjøp nødvendig inngang; møblering og badevaktforhold er ikke bekreftet."}},
+  // Current Asker municipal facts page explicitly identifies the
+  // roof recreation area; FutureBuilt confirmed the completed grassy
+  // roof in the 2017 opening report. No indoor rest/spa, furniture, or
+  // current weather/access hours are implied.
+  {sectionId:"no-holmen-svommehall",website:"https://www.asker.kommune.no/kultur-idrett-og-fritid/idrett/svommehaller/holmen-svommehall/",
+    destination:["Holmen svømmehall","Asker kommune","3203","Holmen svømmehall","Devikveien 6, 1394 Nesbru","indoor",false],
+    url:"https://www.asker.kommune.no/kultur-idrett-og-fritid/idrett/svommehaller/holmen-svommehall/fakta-om-holmen-svommehall/",checkedAt:"2027-01-01T11:38:44.658Z",
+    digest:"9cce48c5d3d9baa0571bcb33906f50836f0763549887124e9f837b840a9f1e96",
+    amenities:{relaxArea:"Svømmehallen er utformet slik at du ta i bruk deler av taket som et rekreasjonsområde."},
+    amenityGuidance:{relaxArea:"Asker kommune oppgir rekreasjonsområde på deler av taket. Dette er et utendørs takområde, ikke en dokumentert innendørs velværeavdeling. Dagens adgang, møblering og værforhold må avklares."}},
+  // The national sports-facility completed case from NTNU partners
+  // documents the actual Gamlingen outdoor recreation area and sheltered
+  // seating zone. The current municipality still operates the same venue.
+  // This is a physical outdoor rest area, not proof of working grills.
+  {sectionId:"no-gamlingen",website:"https://www.stavanger.kommune.no/gamlingen/",
+    destination:["Gamlingen","Stavanger kommune","1103","Gamlingen","Mosvangen 18, 4021 Stavanger","outdoor",false],
+    url:"https://www.godeidrettsanlegg.no/forbildeanlegg/nye-gamlingen",checkedAt:"2027-01-01T11:37:07.422Z",
+    digest:"eed50630e462ddc55a55d5594d639bbfb96f9cc1bd12ea41a3bd6ca593228be5",
+    amenities:{relaxArea:"I den vestre delen av tomten er det tilrettelagt for et utendørs grillområde med sitteplasser under tak."},
+    amenityGuidance:{relaxArea:"Det ferdigstilte anlegget har utendørs oppholdsarealer lagt til rette for sol og et eget skjermet uteområde med overdekkede sitteplasser. Dagens møblering og bruk av grill er ikke bekreftet; dette er ikke en innendørs velværeavdeling."}},
+  // Hav Eiendom's own completed Sørenga development identifies the
+  // large sea-bath floating structure expressly for sunbathing, bathing
+  // and diving. The Oslo architecture award documents fixed loungers,
+  // but no assurance of today's particular furniture or weather.
+  // Current municipal same-site identity and independent 2026 OsloS
+  // publication corroborate the recreational deck/lawn.
+  {sectionId:"no-sorenga-sjobad",website:"https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/badeplasser/sorenga-sjobad",
+    destination:["Sørenga sjøbad","Oslo kommune","0301","Sørenga sjøbad","Sørengkaia, Oslo","outdoor",false],
+    url:"https://haveiendom.no/portefolje/sorenga/",checkedAt:"2027-01-01T11:35:16.347Z",
+    digest:"942009a747f9e2d4999f0bfc2d523911c552d675ed679086012a640deb445474",
+    amenities:{relaxArea:"Sjøbadet på Sørenga kunne dermed anlegges med både strand og en stor flyter for soling, bading og stuping"},
+    amenityGuidance:{relaxArea:"Utendørs oppholds- og solingsområde på den store flytende bryggen ved sjøbadet, dokumentert av utbygger. Ikke innendørs velværeavdeling, og dagens møblering og værforhold er ikke bekreftet."}},
+  // Leksvik IL (the municipality's linked folkebad operator) explicitly
+  // documented the physical sauna in its published autumn/winter 2025
+  // venue description. The 2026 closure was a seasonal cost saving;
+  // the current municipality still identifies the same two basins,
+  // same public swim organiser and Sunday service. No present sauna
+  // heating or access schedule is asserted. Require a fresh review by
+  // March 31, not an actual service end date.
+  {sectionId:"no-smia-svommehall",website:"https://www.indrefosen.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/",
+    destination:["Smia svømmehall","Indre Fosen kommune","5054","Smia svømmehall","Hallveien 24, 7120 Leksvik","indoor",false],
+    url:"https://leksvikil.no/svomming/folkebad-hostvinter-2025",checkedAt:"2027-01-01T11:29:03.621Z",
+    digest:"bf8c285ef975f5191c7b16a5297a083a11562a444bdb034aeab09d49297233c5",
+    physicalReviewValidTo:"2027-03-31",until:"2027-03-31T22:00:00Z",
+    amenities:{sauna:"Vi har treningsbasseng på 25 meter, 3-meters stupetårn, stupebrett, terapibad på 12,5 meter med regulerbar dybde og badstue som kan benyttes."},
+    amenityGuidance:{sauna:"Leksvik IL dokumenterte badstue ved folkebadet i Smia høsten/vinteren 2025. Den samme svømmehallen og arrangøren er fortsatt oppgitt av kommunen. Spør arrangøren om aktuell tilgang; ny vurdering senest 31. mars 2027, ikke en stengingsdato."}},
+  // Current municipal volunteer centre and separate public pool share
+  // Sivdamsenteret (Røyrvika 10); dated municipal contact page confirms
+  // continued café/meal service December 2026. Mattilsynet's public
+  // exact site record additionally corroborates on-premises food service.
+  // Café is independent access/purchase, not part of the swim ticket.
+  {sectionId:"no-sivdammen-helsebasseng",
+    website:"https://www.time.kommune.no/tenester/kultur/symjehallar/sivdammen-helsebasseng/",
+    destination:["Sivdammen helsebasseng","Time kommune","1121","Sivdammen helsebasseng","Røyrvika 10, 4340 Bryne, Norge","indoor",false],
+    url:"https://www.time.kommune.no/tenester/kultur/time-frivilligsenter/",
+    checkedAt:"2027-01-01T11:20:15.774Z",digest:"957db773828d1bda10672eb47397bc51274081d9abb21e63a4bfde0afc8b09c6",
+    amenities:{cafe:"Kafeen er open for alle. Her kan du nyta eit godt måltid i eit triveleg miljø."},
+    amenityGuidance:{cafe:"Time frivilligsenter har offentleg kafé i same Sivdamsenteret, via hovudinngangen til høgre. Separat kjøp og opningstider; sjekk kaféens tider før besøk, ikkje garantert under familiebading."}},
   // The actual club/operator separates competition catering from the
   // ongoing volunteer staffing of its public weekend swimming cafeteria.
   // Its current public calendar independently confirms the same facility:
@@ -1027,6 +1095,17 @@ export const norwegianVisitorReviews = [
     supplementalVisit:{priorNotes,proof:"Tilbudet varer så lenge gavepotten rekker (til midlene er brukt opp).",
       note:"Fra 1. januar 2027 kan barn og unge bosatt i Sandnes, til og med kalenderåret de fyller 18 år, og én svømmedyktig ledsager få gratis inngang så lenge gavepotten varer. Reserver gavekort-billett i Friskus og aktiver ved ankomst. Ordinære åpningstider og kapasitet gjelder; reservasjon garanterer ikke plass. Se kommunens side for status."}
   })),
+  // The volunteer-run Mulen café is in Forsand kulturhus, confirmed by
+  // its 2026 organiser's public school holiday programme naming the same
+  // swimming hall and café. The ordinary café is explicitly closed; only
+  // a public recurring soup event survives. Do not set café availability.
+  {sectionId:"no-forsand-svommehall",website:"https://svom.no/svommehall/forsand-svommehall",
+    destination:["Forsand svømmehall","Sandnes kommune","1108","Forsand svømmehall","Espedalsvegen 156, 4110 Forsand","indoor",false],
+    url:"https://forsand.frivilligsentral.no/aktivitet?Id=18423",checkedAt:"2027-01-01T11:24:25.484Z",
+    digest:"797144bdd4715e46397d81a3ccc900ea954b214b5b98891157f2b6ba1bccb844",
+    visitLinkTitle:"Kafé Mulen – begrenset tilbud",visitProof:"Kafeen er midlertidig stengt utenom suppeonsdag hver første onsdag i måneden",
+    supplementalVisit:{proof:"Kafeen er midlertidig stengt utenom suppeonsdag hver første onsdag i måneden",
+      note:"Forsand Frivilligsentral opplyste 1. januar 2027 at ordinær kafédrift i Mulen på kulturhuset er midlertidig stengt, med suppeonsdag første onsdag i måneden (helligdager utgår). Sjekk aktuell servering direkte; ikke garantert under publikumsbading."}},
   // The completed 2020 project explicitly contains saunas; the
   // municipality's present pay-and-use page also publishes sauna rules.
   { sectionId:"no-austratt-svommehall",website:"https://austratt.actorsmartbook.no/",

@@ -37,3 +37,31 @@ test("Vök publishes ordinary water-out and withholds conflicting holidays and t
   assert.throws(() => vok.parse(vokHtml, source(vok), vok.slug, ""), /Missing captured/);
   assert.throws(() => vok.parse(vokHtml.replace("Vök Baths Hours", "Vök Bistro Hours"), source(vok), vok.slug, faq), /Missing Vök/);
 });
+
+import { readFileSync as read } from "node:fs";
+import { applyVokCurrentHoliday, vokCurrentAt, retainVokPriorExceptions } from "../scripts/iceland-vok-current-holiday.mjs";
+import { preserveVerifiedClosures } from "../scripts/nordic-reviewed-sections.mjs";
+const currentSource={url:vok.url,checkedAt:vokCurrentAt};
+const hiddenAll='data-auto="flex-section" data-hidden-on-desktop="true" data-hidden-on-mobile="true" data-hidden-on-tablet="true"';
+const projectedVok=`<html><head><title>Vök</title><link rel="canonical" href="${vok.url}"></head><body><main class="dmContent"><div ${hiddenAll}><p>January 1st: 16:00 – 22:00</p></div><div data-auto="flex-section">${blocks("Vök Baths Hours","September 16th – June 14th:","Every day from 12:00 – 22:00*","*Guests can stay in the pools until 15 minutes before the closing time of the baths.","Holiday opening Hours","December 24th: 10:00 – 15:00","December 25th: 17:00 – 22:00","December 31st: 10:00 – 15:00","January 1st: 17:00 – 22:00","Vök Bistro Hours")}</div></main></body></html>`;
+const jan1={from:"2027-01-01",to:"2027-01-01",unconfirmed:true};
+test("Vök visible current New Year confirmation is exact date only and retains gate uncertainty",()=>{
+ const parsed=vok.parse(projectedVok,currentSource,vok.slug,faq);
+ assert.deepEqual(parsed.exceptions.filter(x=>x.from==="2027-01-01"),[{from:"2027-01-01",to:"2027-01-01",kind:"swim",intervals:[{start:1020,end:1305}],source:currentSource},{from:"2027-01-01",to:"2027-01-01",kind:"entry",unconfirmed:true,source:currentSource}]);
+ assert.ok(parsed.exceptions.filter(x=>x.from.startsWith("2026")).every(x=>x.unconfirmed));
+ assert.deepEqual(preserveVerifiedClosures(retainVokPriorExceptions({id:"is-vok-baths",exceptions:[jan1]},currentSource),parsed.exceptions,parsed.hours),parsed.exceptions);
+ assert.throws(()=>vok.parse(projectedVok.replace("January 1st: 17:00","January 1st: 18:00"),currentSource,vok.slug,faq),/Missing captured/);
+ assert.throws(()=>vok.parse(projectedVok.replace(hiddenAll,'data-auto="flex-section"'),currentSource,vok.slug,faq),/identity|hidden/);
+});
+test("Vök actual dated correction only replaces exact prior unknown, preserves unrelated decisions",()=>{
+ const catalogue=JSON.parse(read(new URL("../public/pilots/is/catalog.v1.json",import.meta.url),"utf8"));
+ const f=catalogue.facilities.find(x=>x.id==="is-vok-baths"),s=f.sections[0];
+ const priorOther={from:"2026-12-31",to:"2026-12-31",unconfirmed:true};
+ s.exceptions=[priorOther,jan1];s.sources.hours={url:vok.url,checkedAt:"2027-01-01T11:16:51.210Z"};
+ assert.equal(applyVokCurrentHoliday("is",f,s,"2027-01-01T11:38:00Z"),false);
+ assert.equal(applyVokCurrentHoliday("is",f,s,vokCurrentAt),true);
+ assert.deepEqual(s.exceptions[0],priorOther);assert.equal(s.exceptions[1].intervals[0].start,1020);
+ assert.equal(applyVokCurrentHoliday("is",f,s,vokCurrentAt),false);
+ const other=structuredClone(s);other.exceptions=[{...jan1,kind:"swim",intervals:[],unconfirmed:false}];
+ assert.equal(applyVokCurrentHoliday("is",f,other,vokCurrentAt),false);
+});

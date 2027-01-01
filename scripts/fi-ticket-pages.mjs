@@ -125,6 +125,16 @@ export function finnishTicketPages(market, facility, checkedAt, planning = false
   return result;
 }
 
+// Announcements can later be independently re-reviewed after their effective
+// date. Retain the original evidence for historical planning, but never
+// replay a newer proof before its own actual observation time.
+function ticketProofAt(item, checkedAt) {
+  const proof = item.currentProof;
+  if (proof && Date.parse(proof.checkedAt) > Date.parse(item.checkedAt) &&
+      Date.parse(proof.checkedAt) <= Date.parse(checkedAt) && current(item, proof.checkedAt)) return proof;
+  return item;
+}
+
 export function applyFinnishTicketPage(page, section, html, checkedAt) {
   const { item } = page;
   if (page.url !== item.url || !matchesSection(item, section) || page.sectionId !== section.id ||
@@ -133,7 +143,8 @@ export function applyFinnishTicketPage(page, section, html, checkedAt) {
     if (item.verify(html, checkedAt) !== true) throw Error("Finnish ticket evidence changed");
   } else {
     const article = finnishTicketArticle(html, item.url);
-    if (article.digest !== item.digest || !item.evidence.every(phrase =>
+    const proof = ticketProofAt(item, checkedAt);
+    if (article.digest !== proof.digest || !proof.evidence.every(phrase =>
       article.text.toLowerCase().includes(phrase.toLowerCase()))) {
       throw Error("Finnish entry price or ticket conditions changed");
     }
@@ -151,13 +162,14 @@ export function applyReviewedFinnishTickets(catalogue, checkedAt, report = conso
   for (const facility of catalogue.facilities) {
     for (const { sectionId, item } of finnishTicketPages(catalogue.market, facility, checkedAt, true)) {
       // An announced price needs an actual check on or after its effective date.
-      if (liveChecks.has(item) || !current(item, item.checkedAt) || !admissionVisible(item, now)) continue;
+      const proof = ticketProofAt(item, checkedAt);
+      if (liveChecks.has(item) || !current(item, proof.checkedAt) || !admissionVisible(proof, now)) continue;
       const section = facility.sections.find(s => s.id === sectionId);
       // A malformed authored rule must not invalidate the entire market
       // or erase its previous verified section. Commit this static mutation
       // only after checking the resulting admission rows.
       const draft = structuredClone(section);
-      if (updateOffers(item, draft, item.checkedAt)) {
+      if (updateOffers(item, draft, proof.checkedAt)) {
         if (!Array.isArray(draft.admission) || !draft.admission.every(validOfferShape)) {
           report(section.id + " · reviewed Finnish ticket · invalid admission shape; previous prices retained");
           continue;

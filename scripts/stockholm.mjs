@@ -1090,6 +1090,31 @@ function splitStockholmPlayOnly($, item, source, heading, hours, exceptions, not
   }
 }
 
+// The unchanged five-item competition list was the November–December
+// 2026 programme. Its dates are also corroborated by the 2026 Hammarby
+// calendar and Svensk Simidrott season programme; do not make a new 2027 event.
+// https://www.hammarbysimidrott.se/kalender/2026/november
+// https://www.hammarbysimidrott.se/kalender/2026/december
+// https://svensksimidrott.se/download/18.648bafd71a1a170d2926aef3/1793957591032/Sasongskalender%202026-2027_6_nov_2026.pdf
+const eriksdal2026CompetitionTexts = [
+  "14–15 november: Movember Cup vattenpolo (50 meter)",
+  "21–22 november: Nordiskt mästerskap, U18 vattenpolo (50 meter)",
+  "28–29 november: USM-Regional simning (25 meter)",
+  "5–6 december: USM grundserie vattenpolo (50 meter)",
+  "12–13 december: Nordic Waterpolo League (50 meter)",
+];
+function anchorEriksdalCompetitionNotices(item, heading, notices) {
+  if (item.id !== "eriksdalsbadet" || item.environment !== "indoor" ||
+      item.url !== city + "/trana-gymma-simma/eriksdalsbadet/" || heading !== "Eriksdalsbadet" ||
+      !eriksdal2026CompetitionTexts.every(text => notices.some(n => n.url === item.url && n.text === text))) return;
+  for (const notice of notices) {
+    if (notice.url === item.url && eriksdal2026CompetitionTexts.includes(notice.text)) {
+      // Historical published planned restriction, not a claim of actual closure.
+      [notice.from, notice.to] = dateSpan(notice.text, 2026);
+    }
+  }
+}
+
 export function parseSection(html, item, checkedAt, extras = {}) {
   const $ = load(html);
   const main = $("main");
@@ -1140,6 +1165,7 @@ export function parseSection(html, item, checkedAt, extras = {}) {
         const [from, to] = dateSpan(text, year);
         return { text, url: item.url, ...(from ? { from, to } : {}) };
       }));
+  anchorEriksdalCompetitionNotices(item, heading, notices);
   const alertDetails = [];
   let saunaOperatingNormally = false;
   for (const top of main.find("h2").toArray()) {
@@ -1760,6 +1786,14 @@ function farstaUndatedMusic(id,notice){
   return undated;
 }
 
+const eriksdal2026ChangingRoom = "Omklädningsrum DAM stängt fr.o.m. måndag 23 november och ca 4 veckor framåt .";
+function anchorEriksdalChangingRoom(id, notice) {
+  if (id !== "eriksdalsbadet" || notice.url !== indoorStatus || notice.text !== eriksdal2026ChangingRoom) return notice;
+  // The explicitly published Monday 23 November was in 2026, not 2027.
+  // Keep the advertised approximate four-week duration, not a reopening guarantee.
+  return { ...notice, from:"2026-11-23", to:"2026-12-20" };
+}
+
 export function applyIndoorStatus(section, entries, checkedAt, prior) {
   section.statusRequired = true;
   let notices;
@@ -1772,7 +1806,7 @@ export function applyIndoorStatus(section, entries, checkedAt, prior) {
     if (prior.closure?.url === indoorStatus) section.closure ??= prior.closure;
   }
   if (!notices) return;
-  notices=notices.map(notice=>farstaUndatedMusic(section.id,notice));
+  notices=notices.map(notice=>anchorEriksdalChangingRoom(section.id,farstaUndatedMusic(section.id,notice)));
   section.notices.push(...notices);
   const closures = notices.flatMap(notice => {
     const qualifier = wholeIndoorClosure(notice.text);
@@ -1794,6 +1828,8 @@ export function indoorNotices(status, item, year) {
     const datedClosure = entireVenue
       && !/(?:tills vidare|tillsvidare|fram till|ca \d|fr\.o\.m\.)/iu.test(text);
     const notice = { text, url: indoorStatus };
+    const historical = anchorEriksdalChangingRoom(item.id, notice);
+    if (historical !== notice) return historical;
     const dated = text.match(/^20\d{2}-\d{2}-\d{2}\b/u)?.[0] ?? from;
     const weeks = Number(text.match(/\bca\.?\s+(\d{1,2})\s+veck(?:or|a)\b/iu)?.[1]);
     if (!entireVenue && dated && weeks > 0) {

@@ -51,3 +51,37 @@ test("actual import wrapper routes only the identified pool and never overrides 
   await refreshSwedishPdfAmenities([venue],new Map(),assert.fail,read,"2028-07-01T10:00:00Z","2028-07-01");
   assert.deepEqual(section.amenities.divingTower,{available:null});
 });
+
+test("Storuman dated physical sauna evidence is uniquely scoped with finite expiry",async()=>{
+  const {storumanSaunaReview:s,verifyStorumanSaunaText}=await import("../scripts/swedish-amenity-pdf.mjs");
+  const pages=Array(12).fill("");
+  pages[0]="2026-01-15 Aktivitetslista Södra Lappland våren 2026";
+  pages[7]=s.proof+" simhallenstoruman Kontaktuppgifter 0951-141 50 Plats Ringvägen 2, Storuman";
+  assert.match(verifyStorumanSaunaText(pages),/Bastu/u);
+  for (const [i,value] of [[0,pages[0].replace("2026-01-15","2027-01-15")],[7,pages[7].replace("Bastu","Gym")],[7,pages[7].replace("0951-141 50","000-000")]]) {
+    const changed=[...pages];changed[i]=value;assert.throws(()=>verifyStorumanSaunaText(changed));
+  }
+  const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=s.destination;
+  const section={id:s.sectionId,name:sName,address,environment,reservationOnly,website:s.website,amenities:{}};
+  const sibling={...structuredClone(section),id:"other-pool"};
+  const venue={id:s.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+  const at="2027-01-01T11:24:00Z";
+  assert.ok(swedishAmenityPages(venue,section,at.slice(0,10)).some(p=>p.url===s.url&&p.keys.includes("sauna")));
+  assert.ok(!swedishAmenityPages(venue,sibling,at.slice(0,10)).some(p=>p.url===s.url));
+  assert.equal(await refreshSwedishAmenities([venue],new Map(),assert.fail,read,at,at.slice(0,10)),true);
+  const evidence={available:true,source:{url:s.url,checkedAt:s.checkedAt},validTo:s.validTo,guidance:s.guidance};
+  assert.deepEqual(section.amenities.sauna,evidence);
+  assert.deepEqual(sibling.amenities,{});
+  const slot=weeklyReviewSlots([s.url]).get(s.url);
+  let later=new Date("2027-01-04T00:00:00Z");
+  while(reviewSlot(later.toISOString())!==slot)later=new Date(+later+1800000);
+  const stamp=later.toISOString();
+  let failed=false;
+  await refreshSwedishPdfAmenities([venue],new Map([[section.id,structuredClone(section)]]),async (url,format)=>{
+    assert.equal(url,s.url);assert.equal(format,"bytes");return Buffer.from("%PDF-synthetic");
+  },async (_,fn)=>{await assert.rejects(fn);failed=true;},stamp,stamp.slice(0,10));
+  assert.ok(failed);
+  assert.deepEqual(section.amenities.sauna,evidence);
+  await refreshSwedishPdfAmenities([venue],new Map(),assert.fail,read,"2027-04-01T10:00:00Z","2027-04-01");
+  assert.deepEqual(section.amenities.sauna,{available:null});
+});

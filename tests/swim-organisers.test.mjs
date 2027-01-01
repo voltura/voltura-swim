@@ -136,10 +136,27 @@ test("Aqua Barn's displaced document identity must still identify the exact swim
 
 test("reviewed course data has one source per section and field, scoped to an approved activity", () => {
   const typed = new Set();
+  const frederikssundToken="dk/dk-frederikssund-svoemmehal/babysim";
+  const terms=swimOrganiserReviews.filter(r=>[r.market,r.sectionId,r.key].join("/")===frederikssundToken);
+  assert.deepEqual(terms.map(r=>[r.url,r.validFrom,r.validTo]),[
+    ["https://www.frederikssundswim.dk/lokationer","2027-01-04","2027-01-31"],
+    ["https://www.frederikssundswim.dk/team/276","2027-02-01","2027-03-08"],
+    ["https://www.frederikssundswim.dk/team/237","2027-03-17","2027-06-16"]
+  ]);
+  assert.match(terms[0].guidance,/2–6 og 6–12 måneder/u);
+  assert.match(terms[1].guidance,/2–6 måneder/u);
+  assert.match(terms[2].guidance,/6–12 måneder/u);
+  for(const [index,term] of terms.entries()){
+    assert.deepEqual(term.destination,terms[0].destination);
+    assert.equal(term.website,terms[0].website);
+    assert.equal(term.facilityId,term.sectionId);
+    if(index)assert.ok(terms[index-1].validTo < term.validFrom);
+  }
   for (const review of swimOrganiserReviews) {
     const { market, facilityId, sectionId, key, website: site, destination, checkedAt, validTo: limit } = review;
     const token = [market, sectionId, key].join("/");
-    assert.ok(!typed.has(token), token);
+    if (token===frederikssundToken) assert.ok(terms.includes(review),token);
+    else assert.ok(!typed.has(token), token);
     typed.add(token);
     if (key === "sauna") {
       // Only a Finnish live adult-education swimming course can document

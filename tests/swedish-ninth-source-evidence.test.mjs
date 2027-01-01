@@ -119,7 +119,17 @@ test("reviewed primary supplier and operator amenities require exact destination
     assert.deepEqual(s.amenities[r.key],prior);
   }
   assert.ok(!swedishAmenityReviews.some(r=>r.sectionId==="arbra-simhall"&&r.key==="accessible"));
-  assert.ok(!swedishAmenityReviews.some(r=>r.sectionId==="upper-house-spa"&&r.key==="hotTub"));
+  const upperHouse=swedishAmenityReviews.filter(r=>r.sectionId==="upper-house-spa"&&r.key==="hotTub");
+  assert.equal(upperHouse.length,1);
+  const [bubble]=upperHouse;
+  assert.equal(bubble.url,"https://upperhouse.se/hotell-med-pool/");
+  assert.equal(bubble.checkedAt,"2027-01-01T11:23:19.722Z");
+  assert.equal(bubble.digest,"ffbf3c63195611f7fad68b4af57ba1e5aedcef4a45c5db62368b4c31c10ee1e2");
+  assert.equal(bubble.available,true);
+  assert.match(bubble.proof,/utomhuspool.*slå på härliga bubblor i poolen/u);
+  assert.match(bubble.guidance,/integrerad bubbelfunktion.*varma utanpåhängande utomhuspool/u);
+  assert.match(bubble.guidance,/Inomhuspoolens jetstream ger massage eller simmotstånd/u);
+  assert.match(bubble.guidance,/Ett separat bubbelkar, vattentemperatur och aktuell funktion är inte bekräftade/u);
   assert.match(swedishPartialAccessNotes.find(r=>r.sectionId==="arbra-simhall").guidance,/ingen bassänglift bekräftad/);
   const goCo=rules.find(r=>r.sectionId==="medley-goco");
   const heading="GoCo Health Innovation Center i Mölndal";
