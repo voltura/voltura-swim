@@ -17,6 +17,19 @@ const austevoll="https://www.austevollbadet.no/";
 const austratt="https://www.sandnes.kommune.no/artikkel/austraatt-svoemmehall";
 const rows=[
   ...kvinnheradAbsenceRows,
+  // Current municipal public pool inventory (native23:50:42.958Z
+  // 61fb128ccc3ac342f1fe29220f2c76ce99684fd3aaf292d381097fa1ada740e3)
+  // identifies precisely the same two public pools, nominal 28/32°C.
+  // Local built-history documentation of the complete Idrettens Hus site
+  // independently identifies those pools and the integrated slide/tower.
+  // Do not change any geometry from historical dimensions.
+  {sectionId:"no-narvik-svommehall",website:"https://www.narvik.kommune.no/innbygger/tjenester/kultur-idrett-og-fritid/idrett-og-fritid/svommehaller/narvik-svommehall/",
+    destination:["Narvik svømmehall","Narvik kommune","1806","Narvik svømmehall","Brugata 8, 8517 Narvik","indoor",false],
+    url:"https://www.ofotingen.no/16087/katalog/idrettens-hus",checkedAt:"2027-01-01T23:50:42.667Z",digest:"849039ead36e43c247d583caf23ab2f81a085325886f88544273ab3a2514b5f6",
+    proof:"Svømmehallen har hovedbassen (25 × 12,5 m) og barnebasseng/ opplæringsbasseng (12,5 m × 5,5 m).",
+    basinSource:"https://www.narvik.kommune.no/innbygger/tjenester/kultur-idrett-og-fritid/idrett-og-fritid/svommehaller/narvik-svommehall/",
+    basins:[["25 m basseng","lap",25,[28,28]],["Barnebasseng","teaching",undefined,[32,32]]],
+    guidance:"Kommunen og den uavhengige anleggsbeskrivelsen av Idrettens Hus beskriver to ordinære basseng: 25-meters hovedbasseng og eget barne-/opplæringsbasseng. Eget varmt boblekar eller boblebasseng er ikke en del av det dokumenterte ordinære anlegget. Stupetårn og sklie er dokumenterte attraksjoner, ikke et boblekar. Dette sier ikke om vanlige massasjedyser finnes, eller dagens temperatur og drift. Ny kontroll senest 30. juni 2027."},
   // The current operator explicitly inventories the swimming pool,
   // integrated massage station and separate children's pool with
   // bubble bench/current channel, plus sauna, steam, solarium and gym.
@@ -877,7 +890,8 @@ export function recordNorwegianOrdinaryPoolAbsence(section,review,source,evaluat
   const hardanger=pin?.sectionId==="no-hardangerbadet";
   const holmen=pin?.sectionId==="no-holmen-svommehall";
   const hap=pin?.sectionId==="no-hap-i-havet";
-  const currentReceipt=hap||hardanger||holmen||tysvaer||nesodden||fyri||frolandia||kongsten||moheia||exactSingle||sunndal||stord||rakkestad||undarheim||stavanger||fjordline;
+  const narvik=pin?.sectionId==="no-narvik-svommehall";
+  const currentReceipt=narvik||hap||hardanger||holmen||tysvaer||nesodden||fyri||frolandia||kongsten||moheia||exactSingle||sunndal||stord||rakkestad||undarheim||stavanger||fjordline;
   const validReceipt=(receipt,url)=>receipt?.url===url&&Number.isFinite(Date.parse(receipt.checkedAt))&&
     Date.parse(receipt.checkedAt)<=Date.parse(evaluatedAt);
   const hokksundLap=section.pools?.[0],hokksundFacts=section.sources?.facts;
@@ -951,7 +965,7 @@ export function recordNorwegianOrdinaryPoolAbsence(section,review,source,evaluat
         ...(lap?{lanes:hardanger?6:8,lanesSource:pool.lanesSource}:{})};
       if(!isDeepStrictEqual(pool,exact)||!validReceipt(pool.temperatureSource,pin.basinSource)||
         (lap&&!validReceipt(pool.lanesSource,pin.basinSource)))return false;
-    }else if(nesodden||tysvaer){
+    }else if(nesodden||tysvaer||narvik){
       if(!isDeepStrictEqual(pool,{name,kind,...(length!==undefined?{length}:{}),temperature:temp,temperatureSource:pool.temperatureSource})||!validReceipt(pool.temperatureSource,pin.basinSource))return false;
     }else if(stinta||undarheim){
       if(field!=="unknown"||!isDeepStrictEqual(pool,pin.exactSinglePool))return false;
