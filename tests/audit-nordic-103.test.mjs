@@ -189,13 +189,27 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
         assert.equal(seen.has(name), false, name);
         seen.add(name);
         if (review.physicalReviewValidTo !== undefined) {
-          assert.equal(name,"no-smia-svommehall.sauna");
-          assert.equal(review.url,"https://leksvikil.no/svomming/folkebad-hostvinter-2025");
-          assert.equal(review.physicalReviewValidTo,"2027-03-31");
-          assert.equal(review.until,"2027-03-31T22:00:00Z");
+          if(name==="no-elnesvagen-svommehall.sauna"){
+            assert.equal(review.url,"https://hustadvika.kommune.no/tjenester/kultur-og-fritid/tur-og-friluftsliv/aktiv-pa-dagtid/");
+            assert.equal(review.physicalReviewValidTo,"2027-03-19");
+            assert.equal(review.until,"2027-03-19T23:00:00Z");
+          }else if(name==="no-lier-svommehall.sauna"){
+            assert.equal(review.url,"https://www.naturist.no/event/naturistbading-i-lier/2027-04-10/");
+            assert.equal(review.physicalReviewValidTo,"2027-04-10");
+            assert.equal(review.until,"2027-04-10T22:00:00Z");
+          }else if(name==="dk-tinglev-svoemmehal.sauna"){
+            assert.equal(review.url,"https://aktivaabenraa.dk/svoemmehaller/tinglev-svoemmehal/bevaegelse-i-vand-i-tinglev-svoemmehal");
+            assert.equal(review.physicalReviewValidTo,"2027-02-28");
+            assert.equal(review.until,"2027-02-28T23:00:00Z");
+          }else{
+            assert.equal(name,"no-smia-svommehall.sauna");
+            assert.equal(review.url,"https://leksvikil.no/svomming/folkebad-hostvinter-2025");
+            assert.equal(review.physicalReviewValidTo,"2027-03-31");
+            assert.equal(review.until,"2027-03-31T22:00:00Z");
+          }
         }
         if (review.norwegianCoolPoolValidTo !== undefined) {
-          assert.ok(["no-tananger-svommehall.hotTub","no-finnoy-svommebasseng.hotTub","no-okern-bad.hotTub","no-bjerkvik-svommehall.hotTub","no-nordby-svommehall.hotTub","no-remmen-svommehall.hotTub","no-skjetten-svommehall.hotTub","no-volla-svommehall.hotTub","no-langhusbadet.hotTub","no-knapstad-svommehall.hotTub","no-riska-svommehall.hotTub","no-asnes-svommehall.hotTub","no-hetlandshallen.hotTub","no-kvernevik-svommehall.hotTub","no-hundvag-svommehall.hotTub","no-dysjaland-svommehall.hotTub","no-bryne-svommehall.hotTub","no-fjellhamar.hotTub","no-sarpsborg-svommehall.hotTub","no-grevlingen-svommehall.hotTub","no-grimstad-svommehall.hotTub","no-horten-svommehall.hotTub","no-kjenn-folkebad.hotTub","no-libadet.hotTub","no-ardalshallen.hotTub"].includes(name));
+          assert.ok(["no-tananger-svommehall.hotTub","no-finnoy-svommebasseng.hotTub","no-okern-bad.hotTub","no-bjerkvik-svommehall.hotTub","no-nordby-svommehall.hotTub","no-remmen-svommehall.hotTub","no-skjetten-svommehall.hotTub","no-volla-svommehall.hotTub","no-langhusbadet.hotTub","no-knapstad-svommehall.hotTub","no-riska-svommehall.hotTub","no-asnes-svommehall.hotTub","no-hetlandshallen.hotTub","no-kvernevik-svommehall.hotTub","no-hundvag-svommehall.hotTub","no-dysjaland-svommehall.hotTub","no-bryne-svommehall.hotTub","no-fjellhamar.hotTub","no-sarpsborg-svommehall.hotTub","no-grevlingen-svommehall.hotTub","no-grimstad-svommehall.hotTub","no-horten-svommehall.hotTub","no-kjenn-folkebad.hotTub","no-libadet.hotTub","no-ardalshallen.hotTub","no-bokemoa-svommehall.hotTub","no-vestfossen-folkebad.hotTub"].includes(name));
           assert.equal(review.norwegianCoolPoolValidTo,"2027-06-30");
           assert.equal(review.until,"2027-06-30T22:00:00Z");
           assert.deepEqual(review.absent,["hotTub"]);
@@ -207,6 +221,15 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
             assert.deepEqual(section.pools,[]);
             assert.deepEqual(section.amenities[key],{available:null});
             continue;
+          }
+          if(name==="no-vestfossen-folkebad.hotTub"){
+            assert.deepEqual(section.pools,[]);
+            assert.deepEqual(section.amenities[key],{available:null});
+            continue;
+          }
+          if(name==="no-bokemoa-svommehall.hotTub"){
+            assert.deepEqual(section.pools[0].temperatureRangeApproximate,[26,28]);
+            assert.equal(section.pools[0].temperature,undefined);
           }
           if(name==="no-bryne-svommehall.hotTub"){
             assert.equal(section.pools[0].name,"Hovedbasseng");
@@ -221,10 +244,24 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           available: !review.absent?.includes(key), source: { url: review.url, checkedAt: review.checkedAt },
           ...(review.courseValidTo && {validTo:review.courseValidTo}),
           ...(name==="no-smia-svommehall.sauna" && {validTo:"2027-03-31"}),
+          ...(name==="no-lier-svommehall.sauna" && {validTo:"2027-04-10"}),
+          ...(name==="dk-tinglev-svoemmehal.sauna" && {validTo:"2027-02-28"}),
+          ...(name==="no-elnesvagen-svommehall.sauna" && {validTo:"2027-03-19"}),
           ...(review.norwegianCoolPoolValidTo && {validTo:"2027-06-30"}),
           ...(review.amenityGuidance?.[key] && {guidance:review.amenityGuidance[key]}),
         }, name);
         section.amenities[key].available = !section.amenities[key].available;
+      }
+      // Thyregod's archived seed has no pool inventory. A first pass adds
+      // its measured lap basin; a subsequent independent pool review can
+      // then add the separately documented leisure basin. Preserve that
+      // exact prerequisite sequence while verifying the sauna is not changed.
+      if(section.id==="dk-center-thyregod"&&review.url==="https://saunakortet.dk/sauna/center-thyregod-vejle/"){
+        const sauna=structuredClone(section.amenities.sauna);
+        assert.deepEqual(section.pools.map(p=>p.name),["25 m bassin"]);
+        assert.equal(apply(observed),true);
+        assert.deepEqual(section.pools.map(p=>p.name),["25 m bassin","Badelandets tropiske bassin"]);
+        assert.deepEqual(section.amenities.sauna,sauna);
       }
       const result = structuredClone(draft);
       assert.equal(apply(observed), false, section.id + " " + review.url);

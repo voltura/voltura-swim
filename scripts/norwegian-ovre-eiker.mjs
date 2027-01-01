@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { norwegianCoolPoolReviews,recordNorwegianCoolPoolAbsence } from "./norwegian-cool-pool-inventory.mjs";
 import { isDeepStrictEqual } from "node:util";
 import { load } from "cheerio";
 import { fetchSourceResponse, readSourceResponse } from "./source-response.mjs";
@@ -227,6 +228,10 @@ export function applyOvreEikerFacts(id,html,section,checkedAt) {
   for(const key of id==="h"?["sauna","accessible"]:["sauna"]) if(section.amenities[key]?.available==null&&newer(checkedAt,section.amenities[key]?.source)) {
     section.amenities={...section.amenities,[key]:{available:true,source}};
     changed=true;
+  }
+  if(id==="v"){
+    const review=norwegianCoolPoolReviews.find(r=>r.sectionId===section.id&&r.ovreEikerDigest===proof.vvenue);
+    if(review&&recordNorwegianCoolPoolAbsence(section,review,source))changed=true;
   }
   return changed;
 }

@@ -573,3 +573,239 @@ test("Nackstabadet standing association class is distinct from sponsorship, admi
   await refreshSweden([venue],new Map(),assert.fail,read,"2027-06-01T00:00:00Z","2027-06-01");
   assert.deepEqual(section.amenities.classes,{available:null});
 });
+
+test("Bråhögsbadet FAQ expands exactly the linked public course answer",()=>{
+  const r=swedishAmenityReviews.find(row=>row.sectionId==="brahogsbadet-friluftsbad"&&row.key==="classes");
+  const question="Jag skulle vilja anmäla mina barn till simskola hos er. Men även jag som förälder skulle vilja gå en simkurs. Hur många lektionstillfälle är era simkurser? Hur går jag tillväga?";
+  const html='<title>FAQ - Kultur och förening - Staffanstorps kommun</title><link rel="canonical" href="'+r.url+'"><main><h1>FAQ – Kultur och förening</h1><h2>Bråhögsbadet</h2><div><div class="c-accordion"><div class="c-accordion__section" id="question"><a class="c-accordion__button" href="#question" aria-controls="answer" aria-expanded="false">'+question+'</a><div class="c-accordion__content" id="answer" aria-hidden="true">Synthetic course answer.</div><div aria-hidden="true">Hidden unrelated</div></div></div></div></main>';
+  const a=swedishAmenityArticle(html,r.url);
+  assert.match(a.text,/Synthetic course answer/u);
+  assert.doesNotMatch(a.text,/Hidden unrelated/u);
+  for(const changed of [html.replace('aria-controls="answer"','aria-controls="wrong"'),html.replace('<h2>Bråhögsbadet','<h2>Other pool'),html.replace('id="answer"','id="wrong"'),html.replace('aria-expanded="false"','aria-expanded="true"')])
+    assert.throws(()=>swedishAmenityArticle(changed,r.url),/Unverified Bråhögsbadet/u);
+});
+
+test("Bråhögsbadet standing outdoor courses cannot set indoor sibling evidence",async()=>{
+  const review=swedishAmenityReviews.find(row=>row.sectionId==="brahogsbadet-friluftsbad"&&row.key==="classes");
+  const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=review.destination;
+  const section={id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{classes:{available:null}}};
+  const sibling={...structuredClone(section),id:"brahogsbadet",name:"Bråhögsbadet",environment:"indoor"};
+  const venue={id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+  const {refreshSweden}=reviewedFilterArticles([review],swedishAmenityArticle,"swedishAmenities");
+  const at="2027-01-01T13:18:00Z";
+  assert.equal(await refreshSweden([venue],new Map(),assert.fail,read,at,at.slice(0,10)),true);
+  assert.deepEqual(section.amenities.classes,{available:true,source:{url:review.url,checkedAt:review.checkedAt},validTo:review.validTo,guidance:review.guidance});
+  assert.deepEqual(sibling.amenities.classes,{available:null});
+  await refreshSweden([venue],new Map(),assert.fail,read,"2027-06-01T00:00:00Z","2027-06-01");
+  assert.deepEqual(section.amenities.classes,{available:null});
+});
+
+test("Skurup delegated standing outdoor swim school is not the future indoor facility or 2027 enrolment",async()=>{
+  const review=swedishAmenityReviews.find(row=>row.sectionId==="skurups-friluftsbad"&&row.key==="classes");
+  const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=review.destination;
+  const section={id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{classes:{available:null}}};
+  const sibling={...structuredClone(section),id:"vattnets-hus-skurup",name:"Vattnets Hus Skurup",environment:"indoor"};
+  const venue={id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+  const {refreshSweden}=reviewedFilterArticles([review],swedishAmenityArticle,"swedishAmenities");
+  const at="2027-01-01T13:18:00Z";
+  assert.equal(await refreshSweden([venue],new Map(),assert.fail,read,at,at.slice(0,10)),true);
+  assert.deepEqual(section.amenities.classes,{available:true,source:{url:review.url,checkedAt:review.checkedAt},validTo:review.validTo,guidance:review.guidance});
+  assert.deepEqual(sibling.amenities.classes,{available:null});
+  await refreshSweden([venue],new Map(),assert.fail,read,"2027-06-01T00:00:00Z","2027-06-01");
+  assert.deepEqual(section.amenities.classes,{available:null});
+});
+
+test("Landskrona current 2027 summer programme scopes both independently identified outdoor facilities",async()=>{
+  const reviews=swedishAmenityReviews.filter(row=>["citadellbadet","harslovsbadet"].includes(row.sectionId)&&row.key==="classes");
+  assert.equal(reviews.length,2);
+  const venues=reviews.map(review=>{
+    const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=review.destination;
+    const section={id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{classes:{available:null}}};
+    return {id:review.facilityId,name,operator,municipalityCode,sections:[section,{...structuredClone(section),id:"landskrona-tillfalliga-simhall",environment:"indoor"}]};
+  });
+  const {refreshSweden}=reviewedFilterArticles(reviews,swedishAmenityArticle,"swedishAmenities");
+  const at="2027-01-01T13:18:00Z";
+  assert.equal(await refreshSweden(venues,new Map(),assert.fail,read,at,at.slice(0,10)),true);
+  for(const [i,venue] of venues.entries()){
+    const review=reviews[i];
+    assert.deepEqual(venue.sections[0].amenities.classes,{available:true,source:{url:review.url,checkedAt:review.checkedAt},validTo:review.validTo,guidance:review.guidance});
+    assert.deepEqual(venue.sections[1].amenities.classes,{available:null});
+  }
+  await refreshSweden(venues,new Map(),assert.fail,read,"2027-06-01T00:00:00Z","2027-06-01");
+  assert.ok(venues.every(v=>v.sections[0].amenities.classes.available===null));
+});
+
+test("Lugnet's recurring outdoor school does not extend an expired term or alter indoor sibling",async()=>{
+  const review=swedishAmenityReviews.find(row=>row.sectionId==="lugnets-utebad"&&row.key==="classes");
+  const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=review.destination;
+  const section={id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{classes:{available:null}}};
+  const sibling={...structuredClone(section),id:"lugnets-badhus",name:"Lugnets badhus",environment:"indoor",amenities:{classes:{available:true}}};
+  const venue={id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+  const {refreshSweden}=reviewedFilterArticles([review],swedishAmenityArticle,"swedishAmenities");
+  const at="2027-01-01T13:18:00Z";
+  assert.equal(await refreshSweden([venue],new Map(),assert.fail,read,at,at.slice(0,10)),true);
+  assert.deepEqual(section.amenities.classes,{available:true,source:{url:review.url,checkedAt:review.checkedAt},validTo:review.validTo,guidance:review.guidance});
+  assert.deepEqual(sibling.amenities.classes,{available:true});
+  await refreshSweden([venue],new Map(),assert.fail,read,"2027-06-01T00:00:00Z","2027-06-01");
+  assert.deepEqual(section.amenities.classes,{available:null});
+});
+
+test("Kosta Bad & Camping municipal summer school is scoped, without projecting operator or admission",async()=>{
+  const review=swedishAmenityReviews.find(row=>row.sectionId==="kosta-bad-och-camping"&&row.key==="classes");
+  const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=review.destination;
+  const section={id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{classes:{available:null}}};
+  const sibling={...structuredClone(section),id:"kosta-lodge-poolomrade"};
+  const venue={id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+  const {refreshSweden}=reviewedFilterArticles([review],swedishAmenityArticle,"swedishAmenities");
+  const at="2027-01-01T13:18:00Z";
+  assert.equal(await refreshSweden([venue],new Map(),assert.fail,read,at,at.slice(0,10)),true);
+  assert.deepEqual(section.amenities.classes,{available:true,source:{url:review.url,checkedAt:review.checkedAt},validTo:review.validTo,guidance:review.guidance});
+  assert.deepEqual(sibling.amenities.classes,{available:null});
+  await refreshSweden([venue],new Map(),assert.fail,read,"2027-06-01T00:00:00Z","2027-06-01");
+  assert.deepEqual(section.amenities.classes,{available:null});
+});
+
+test("Kosta Bad single ordinary outdoor basin does not imply jets or wellness at the distinct lodge",async()=>{
+  const review=swedishAmenityReviews.find(row=>row.sectionId==="kosta-bad-och-camping"&&row.key==="hotTub");
+  const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=review.destination;
+  const section={id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{hotTub:{available:null},classes:{available:true}},pools:[{name:"Ordinary pool",length:25,temperature:[25,28]}]};
+  const sibling={...structuredClone(section),id:"kosta-lodge-poolomrade",amenities:{hotTub:{available:true}}};
+  const venue={id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+  const {refreshSweden}=reviewedFilterArticles([review],swedishAmenityArticle,"swedishAmenities");
+  const at="2027-01-01T13:18:00Z";
+  assert.equal(await refreshSweden([venue],new Map(),assert.fail,read,at,at.slice(0,10)),true);
+  assert.deepEqual(section.amenities.hotTub,{available:false,source:{url:review.url,checkedAt:review.checkedAt},validTo:review.validTo,guidance:review.guidance});
+  assert.deepEqual(section.amenities.classes,{available:true});
+  assert.deepEqual(sibling.amenities.hotTub,{available:true});
+  assert.deepEqual(section.pools,[{name:"Ordinary pool",length:25,temperature:[25,28]}]);
+  await refreshSweden([venue],new Map(),assert.fail,read,"2027-06-01T00:00:00Z","2027-06-01");
+  assert.deepEqual(section.amenities.hotTub,{available:null});
+});
+
+test("Citadellbadet complete cool-purpose pool inventory excludes separate warm whirlpool but not children's play bubbles",async()=>{
+  const review=swedishAmenityReviews.find(row=>row.sectionId==="citadellbadet"&&row.key==="hotTub");
+  const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=review.destination;
+  const section={id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{hotTub:{available:null},classes:{available:true}},pools:[{name:"Children pool",features:["Play bubbles"]}]};
+  const sibling={...structuredClone(section),id:"harslovsbadet",amenities:{hotTub:{available:null}}};
+  const venue={id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+  const {refreshSweden}=reviewedFilterArticles([review],swedishAmenityArticle,"swedishAmenities");
+  const at="2027-01-01T13:18:00Z";
+  assert.equal(await refreshSweden([venue],new Map(),assert.fail,read,at,at.slice(0,10)),true);
+  assert.deepEqual(section.amenities.hotTub,{available:false,source:{url:review.url,checkedAt:review.checkedAt},validTo:review.validTo,guidance:review.guidance});
+  assert.deepEqual(section.amenities.classes,{available:true});
+  assert.deepEqual(sibling.amenities.hotTub,{available:null});
+  assert.deepEqual(section.pools,[{name:"Children pool",features:["Play bubbles"]}]);
+  await refreshSweden([venue],new Map(),assert.fail,read,"2027-06-01T00:00:00Z","2027-06-01");
+  assert.deepEqual(section.amenities.hotTub,{available:null});
+});
+
+test("Lund's five exact named recurring outdoor schools are independently scoped, not projected summer dates",async()=>{
+  const ids=["dalbybadet","genarpsbadet","kallbybadet","sandbybadet","veberodsbadet"];
+  const reviews=swedishAmenityReviews.filter(row=>ids.includes(row.sectionId)&&row.key==="classes");
+  assert.equal(reviews.length,5);
+  const venues=reviews.map(review=>{
+    const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=review.destination;
+    const section={id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{classes:{available:null}}};
+    const sibling={...structuredClone(section),id:"unreviewed-"+section.id};
+    return {id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+  });
+  const {refreshSweden}=reviewedFilterArticles(reviews,swedishAmenityArticle,"swedishAmenities");
+  const at="2027-01-01T13:18:00Z";
+  assert.equal(await refreshSweden(venues,new Map(),assert.fail,read,at,at.slice(0,10)),true);
+  for(const [i,venue] of venues.entries()){
+    const review=reviews[i];
+    assert.deepEqual(venue.sections[0].amenities.classes,{available:true,source:{url:review.url,checkedAt:review.checkedAt},validTo:review.validTo,guidance:review.guidance});
+    assert.deepEqual(venue.sections[1].amenities.classes,{available:null});
+  }
+  await refreshSweden(venues,new Map(),assert.fail,read,"2027-06-01T00:00:00Z","2027-06-01");
+  for(const venue of venues)assert.deepEqual(venue.sections[0].amenities.classes,{available:null});
+});
+
+test("Two complete ordinary outdoor inventories exclude separate warm whirlpools without inferring jets or sibling equipment",async()=>{
+  for(const id of ["ardalabadet","tangabadet"]){
+    const review=swedishAmenityReviews.find(row=>row.sectionId===id&&row.key==="hotTub");
+    const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=review.destination;
+    const section={id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{hotTub:{available:null},classes:{available:true}},pools:[{name:"Ordinary pool"},{name:"Children pool"}]};
+    const sibling={...structuredClone(section),id:"unreviewed-"+section.id,amenities:{hotTub:{available:true}}};
+    const venue={id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+    const {refreshSweden}=reviewedFilterArticles([review],swedishAmenityArticle,"swedishAmenities");
+    const at="2027-01-01T13:18:00Z";
+    assert.equal(await refreshSweden([venue],new Map(),assert.fail,read,at,at.slice(0,10)),true);
+    assert.deepEqual(section.amenities.hotTub,{available:false,source:{url:review.url,checkedAt:review.checkedAt},validTo:review.validTo,guidance:review.guidance});
+    assert.deepEqual(section.amenities.classes,{available:true});
+    assert.deepEqual(sibling.amenities.hotTub,{available:true});
+    assert.deepEqual(section.pools,[{name:"Ordinary pool"},{name:"Children pool"}]);
+    await refreshSweden([venue],new Map(),assert.fail,read,"2027-06-01T00:00:00Z","2027-06-01");
+    assert.deepEqual(section.amenities.hotTub,{available:null});
+  }
+});
+
+test("Tångabadet's separately announced 2027 badge course does not update ordinary admission",async()=>{
+  const review=swedishAmenityReviews.find(row=>row.sectionId==="tangabadet"&&row.key==="classes");
+  const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=review.destination;
+  const section={id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{classes:{available:null},hotTub:{available:false}},admission:{prices:[]}};
+  const sibling={...structuredClone(section),id:"vargarda-simhall",environment:"indoor",amenities:{classes:{available:true}}};
+  const venue={id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+  const {refreshSweden}=reviewedFilterArticles([review],swedishAmenityArticle,"swedishAmenities");
+  const at="2027-01-01T13:18:00Z";
+  assert.equal(await refreshSweden([venue],new Map(),assert.fail,read,at,at.slice(0,10)),true);
+  assert.deepEqual(section.amenities.classes,{available:true,source:{url:review.url,checkedAt:review.checkedAt},validTo:review.validTo,guidance:review.guidance});
+  assert.deepEqual(section.amenities.hotTub,{available:false});
+  assert.deepEqual(sibling.amenities.classes,{available:true});
+  assert.deepEqual(section.admission,{prices:[]});
+  await refreshSweden([venue],new Map(),assert.fail,read,"2027-06-01T00:00:00Z","2027-06-01");
+  assert.deepEqual(section.amenities.classes,{available:null});
+});
+
+test("Brottet's completed three cool-pool inventory is distinct from other Halmstad outdoor halls and their towers",async()=>{
+  const review=swedishAmenityReviews.find(row=>row.sectionId==="simstadion-brottet"&&row.key==="hotTub");
+  const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=review.destination;
+  const section={id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{hotTub:{available:null},classes:{available:true},divingTower:{available:null}},pools:[{name:"Large pool"},{name:"Teaching pool"},{name:"Children pool"}]};
+  const sibling={...structuredClone(section),id:"getingebadet",amenities:{hotTub:{available:null},divingTower:{available:true}}};
+  const venue={id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+  const {refreshSweden}=reviewedFilterArticles([review],swedishAmenityArticle,"swedishAmenities");
+  const at="2027-01-01T13:18:00Z";
+  assert.equal(await refreshSweden([venue],new Map(),assert.fail,read,at,at.slice(0,10)),true);
+  assert.deepEqual(section.amenities.hotTub,{available:false,source:{url:review.url,checkedAt:review.checkedAt},validTo:review.validTo,guidance:review.guidance});
+  assert.deepEqual(section.amenities.divingTower,{available:null});
+  assert.deepEqual(section.amenities.classes,{available:true});
+  assert.deepEqual(sibling.amenities,{hotTub:{available:null},divingTower:{available:true}});
+  assert.equal(section.pools.length,3);
+  await refreshSweden([venue],new Map(),assert.fail,read,"2027-06-01T00:00:00Z","2027-06-01");
+  assert.deepEqual(section.amenities.hotTub,{available:null});
+});
+
+test("Lugnet outdoor ordinary pool inventory preserves a warm toddler fountain and separate indoor hot tub",async()=>{
+  const review=swedishAmenityReviews.find(row=>row.sectionId==="lugnets-utebad"&&row.key==="hotTub");
+  const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=review.destination;
+  const section={id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{hotTub:{available:null},classes:{available:true}},pools:[{name:"Children pool",temperature:34,features:["Fountain"]}]};
+  const sibling={...structuredClone(section),id:"lugnets-relax",environment:"indoor",amenities:{hotTub:{available:true}}};
+  const venue={id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+  const {refreshSweden}=reviewedFilterArticles([review],swedishAmenityArticle,"swedishAmenities");
+  const at="2027-01-01T13:18:00Z";
+  assert.equal(await refreshSweden([venue],new Map(),assert.fail,read,at,at.slice(0,10)),true);
+  assert.deepEqual(section.amenities.hotTub,{available:false,source:{url:review.url,checkedAt:review.checkedAt},validTo:review.validTo,guidance:review.guidance});
+  assert.deepEqual(section.amenities.classes,{available:true});
+  assert.deepEqual(sibling.amenities.hotTub,{available:true});
+  assert.deepEqual(section.pools,[{name:"Children pool",temperature:34,features:["Fountain"]}]);
+  await refreshSweden([venue],new Map(),assert.fail,read,"2027-06-01T00:00:00Z","2027-06-01");
+  assert.deepEqual(section.amenities.hotTub,{available:null});
+});
+
+test("Hälleviksbadet complete three ordinary outdoor basins do not override existing classes or sauna",async()=>{
+  const review=swedishAmenityReviews.find(row=>row.sectionId==="halleviksbadet"&&row.key==="hotTub");
+  const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=review.destination;
+  const section={id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{hotTub:{available:null},classes:{available:true},sauna:{available:true}},pools:[{name:"Ordinary pool",temperature:26},{name:"Teaching pool"},{name:"Children pool"}]};
+  const sibling={...structuredClone(section),id:"unreviewed-"+section.id,amenities:{hotTub:{available:true}}};
+  const venue={id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+  const {refreshSweden}=reviewedFilterArticles([review],swedishAmenityArticle,"swedishAmenities");
+  const at="2027-01-01T13:18:00Z";
+  assert.equal(await refreshSweden([venue],new Map(),assert.fail,read,at,at.slice(0,10)),true);
+  assert.deepEqual(section.amenities.hotTub,{available:false,source:{url:review.url,checkedAt:review.checkedAt},validTo:review.validTo,guidance:review.guidance});
+  assert.deepEqual(section.amenities.classes,{available:true});
+  assert.deepEqual(section.amenities.sauna,{available:true});
+  assert.deepEqual(sibling.amenities.hotTub,{available:true});
+  assert.equal(section.pools.length,3);
+  await refreshSweden([venue],new Map(),assert.fail,read,"2027-06-01T00:00:00Z","2027-06-01");
+  assert.deepEqual(section.amenities.hotTub,{available:null});
+});

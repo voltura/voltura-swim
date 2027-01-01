@@ -146,6 +146,10 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
       const frisinnWitness=review.sectionId==="no-hetlandshallen"&&review.url==="https://www.frisinn.no/treningogkonkurranse"&&
         review.digest==="9cd11dd93ee74eaaa45781a15ef56054af7e23db32a6b3739d9b6b4970259943"&&
         courseEnd==="2027-01-31"&&review.until==="2027-01-31T23:00:00Z"&&key==="classes";
+      const rorvikWitness=review.sectionId==="no-rorvikhallen"&&
+        review.url==="https://www.revmatiker.no/ditt-lokallag/trondelag-nord/naeroy-og-vikna-revmatikerforening/"&&
+        review.digest==="8519bbab79aed847ad8a335da4c2d83a16416801ed352c068cc5c64c5dc6d72b"&&
+        courseEnd==="2027-01-31"&&review.until==="2027-01-31T23:00:00Z"&&key==="classes";
       const borupgaardWitness=review.sectionId==="dk-borupgaard"&&
         review.url==="https://www.comwell.com/hoteller/comwell-hotel-borupgaard/spa"&&
         review.digest==="554224512d87733ce6f526773586aa5fe69eb4ad21895170f5286f8f2ad9d81b"&&
@@ -155,7 +159,7 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
         review.digest==="3ffa984a14370a94e2a8d8d1fc041e9fed5d382b0d0a4668733e0f9efe08dac2"&&
         courseEnd==="2027-02-01"&&review.until==="2027-02-01T23:00:00Z"&&key==="classes";
       if(!available||!proof||!["classes","babysim"].includes(key)||review.sectionId!==section.id||
-          source.url!==review.url||(!federationCoursePages.has(review.url)&&!bskWitness&&!norefjellWitness&&!fjordgaardenWitness&&!frisinnWitness&&!borupgaardWitness&&!oebroFofWitness)||
+          source.url!==review.url||(!federationCoursePages.has(review.url)&&!bskWitness&&!norefjellWitness&&!fjordgaardenWitness&&!frisinnWitness&&!rorvikWitness&&!borupgaardWitness&&!oebroFofWitness)||
           !/^\d{4}-\d{2}-\d{2}$/u.test(courseEnd)||!Number.isFinite(Date.parse(courseEnd))||
           !Number.isFinite(timestamp)||timestamp<Date.parse(review.checkedAt)||
           new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(new Date(timestamp))>courseEnd||
@@ -186,11 +190,30 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
     // review horizon and do not refresh its stamp from the old article.
     const physicalEnd=review.physicalReviewValidTo;
     if(physicalEnd!==undefined){
-      if(!available||key!=="sauna"||section.id!=="no-smia-svommehall"||review.sectionId!==section.id||
-        source.url!==review.url||review.url!=="https://leksvikil.no/svomming/folkebad-hostvinter-2025"||
-        review.digest!=="bf8c285ef975f5191c7b16a5297a083a11562a444bdb034aeab09d49297233c5"||
-        proof!=="Vi har treningsbasseng på 25 meter, 3-meters stupetårn, stupebrett, terapibad på 12,5 meter med regulerbar dybde og badstue som kan benyttes."||
-        physicalEnd!=="2027-03-31"||review.until!=="2027-03-31T22:00:00Z"||
+      const smiaPhysical=section.id==="no-smia-svommehall"&&
+        review.url==="https://leksvikil.no/svomming/folkebad-hostvinter-2025"&&
+        review.digest==="bf8c285ef975f5191c7b16a5297a083a11562a444bdb034aeab09d49297233c5"&&
+        proof==="Vi har treningsbasseng på 25 meter, 3-meters stupetårn, stupebrett, terapibad på 12,5 meter med regulerbar dybde og badstue som kan benyttes."&&
+        physicalEnd==="2027-03-31"&&review.until==="2027-03-31T22:00:00Z";
+      const lierPhysical=section.id==="no-lier-svommehall"&&
+        review.url==="https://www.naturist.no/event/naturistbading-i-lier/2027-04-10/"&&
+        review.digest==="08364c0faf226f3b393ade37b917c577288ce5df44c8d0edf63b1c4cc7ca1e69"&&
+        proof==="2 badstuer for de som vil ha påfyll av varme"&&
+        physicalEnd==="2027-04-10"&&review.until==="2027-04-10T22:00:00Z";
+      // Sauna during an exact current course, not assured beyond the
+      // conservative February recheck horizon or in ordinary public hours.
+      const tinglevCourse=section.id==="dk-tinglev-svoemmehal"&&
+        review.url==="https://aktivaabenraa.dk/svoemmehaller/tinglev-svoemmehal/bevaegelse-i-vand-i-tinglev-svoemmehal"&&
+        review.digest==="731b9c0d8ec14c0d696ed8820519ac1535b315fdb33a69cdfba558bd0b1803ae"&&
+        proof==="En session varer ca. 30 minutter, hvorefter du har ca. 15 minutters fri svømning eller afslapning. Saunaen er tændt."&&
+        physicalEnd==="2027-02-28"&&review.until==="2027-02-28T23:00:00Z";
+      const franaPhysical=section.id==="no-elnesvagen-svommehall"&&
+        review.url==="https://hustadvika.kommune.no/tjenester/kultur-og-fritid/tur-og-friluftsliv/aktiv-pa-dagtid/"&&
+        review.digest==="2a0fd6de93b43621bc327a54bdb032d4d01a354d57451a8bce0bd6dbf0038aec"&&
+        proof==="Svømmehallen v/Fræna ungdomsskole Her kan du bare bade, delta på vanngym eller svømme lengder dersom du ønsker det. Vannet er ekstra oppvarmet og det er badstue."&&
+        physicalEnd==="2027-03-19"&&review.until==="2027-03-19T23:00:00Z";
+      if(!available||key!=="sauna"||review.sectionId!==section.id||
+        source.url!==review.url||(!smiaPhysical&&!lierPhysical&&!tinglevCourse&&!franaPhysical)||
         !(Date.parse(source.checkedAt)>=Date.parse(review.checkedAt))||!(Date.parse(source.checkedAt)<Date.parse(review.until))||
         current?.available!=null)continue;
       if(current?.source&&current.source.url!==source.url)continue;

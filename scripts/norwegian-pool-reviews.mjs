@@ -1,5 +1,18 @@
 // Individual basin details as shown on the operator page at the listed review date.
 export const norwegianPoolReviews = [
+  // The named health warm-water pool is explicitly separate from the
+  // public 25m pool on Stavanger's current Tastahallen facility page.
+  // Owner health page explicitly gives nominal 33°C; current federation
+  // course location independently identifies Tastahallen (Varmtvann).
+  // No 2026 hours or general drop-in access transfer; restricted basin.
+  {sectionId:"no-tastahallen",
+    website:"https://www.stavanger.kommune.no/kultur-og-fritid/svommehaller/tastahallen/",
+    destination:["Tastahallen","Stavanger kommune","1103","Tastahallen","Fredtunveien 10","indoor",false],
+    url:"https://www.stavanger.kommune.no/helse-og-omsorg/helsehuset-stavanger/apent-tilbud-i-varmtvannsbasseng/",
+    checkedAt:"2027-01-01T12:51:27.843Z",digest:"0b5b4bbd7cda82f5521fc206337d6164412dfd33486d85197aa6e311ee25d637",
+    inventory:["Hovedbasseng"],
+    pools:[{name:"Varmtvannsbasseng (begrenset adgang)",kind:"leisure",restricted:true,add:true,temperatureApproximate:33,
+      proof:"Bassenget holder en temperatur på 33 grader."}]},
   // Current operator and Bergen municipal bathing-site directory agree
   // on the nominal temperature of this one heated 25m saltwater basin.
   // Regional tourism describes 29 degrees in an older summary; the

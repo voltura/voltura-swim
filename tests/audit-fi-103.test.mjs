@@ -39,6 +39,13 @@ function snapshot(review) {
       section.sources.visit = { url: entry.url, checkedAt: entry.priorVisitDate };
     }
     for (const key of Object.keys(entry.amenities ?? {})) section.amenities[key] = { available: null };
+    // Kruunupuisto's completed reconstruction and fourth named basin are
+    // partial enrichments of the exact old three independently measured pools,
+    // not replacement inventory. Keep all existing temperature provenance.
+    if (section.id === "fi-kruunupuiston-kylpyla" && (entry.geometryPrior || entry.inventory)) {
+      assert.deepEqual(section.pools.map(p=>p.name), ["Monitoimiallas","Kylmäallas","Lasten kahluuallas"]);
+      continue;
+    }
     if (entry.newPool || entry.inventory) {
       section.pools = [];
       delete section.poolCount;
@@ -114,6 +121,23 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       assert.ok(["https://api.lipas.fi/v1/sports-places/98169", "https://www.narvijoki.com/vapaa-ajanalue/"].includes(review.website));
       reviewId += ":" + review.website;
     }
+    if (section.id === "fi-saariselan-sauna") {
+      assert.equal(review.entries.length,1);
+      const entry=review.entries[0];
+      if (entry.inventory) {
+        assert.equal(entry.checkedAt,"2027-01-01T12:47:28.952Z");
+        assert.deepEqual(entry.inventory,[]);
+        assert.deepEqual(entry.pools.map(p=>p.name),["Drop-poreallas","Kylmäallas ulkona"]);
+        assert.equal(entry.admission,undefined);
+        reviewId+=":inventory";
+      } else {
+        assert.equal(entry.checkedAt,"2026-12-30T04:26:03.433Z");
+        assert.equal(entry.admission.title,"Saunapassi");
+        assert.deepEqual(entry.admission.prices,["8 saunakertaa 160 €"]);
+        assert.equal(entry.pools,undefined);
+        reviewId+=":pass";
+      }
+    }
     assert.ok(!ids.has(reviewId), reviewId);
     ids.add(reviewId);
     assert.equal(applyDecemberReview(catalogue, fi, now), true, section.id);
@@ -188,6 +212,12 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       for (const rule of entry.pools ?? []) {
         const pool = section.pools.find(p => p.name === rule.name);
         assert.ok(pool, section.id + " " + rule.name);
+        if (section.id === "fi-kruunupuiston-kylpyla" && entry.geometryPrior) {
+          const prior = fi.facilities.find(f=>f.id===section.id).sections[0].pools.find(p=>p.name===rule.name);
+          assert.deepEqual(pool, {...prior,...(rule.measuredLength?{length:rule.measuredLength}:{}),...(rule.width?{width:rule.width}:{})});
+          assert.deepEqual(section.sources.poolMeasurements,{url,checkedAt});
+          continue;
+        }
         // The catalogue can distinguish exact, approximate, ranged and
         // minimum-only temperatures. Their provenance must match their own
         // field rather than treating every non-exact measurement as absent.
@@ -227,12 +257,22 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
     assert.deepEqual(facility.sections.filter(s => s !== section), others);
     validateMarketCatalogue("fi", catalogue);
     const applied = structuredClone(catalogue);
-    applyDecemberReview(catalogue, fi, "2027-01-02T18:00:00Z");
+    // The historical Saariselän pass review predates the new named pool
+    // inventory; its repeated application must still be identical before the
+    // separately evidenced January edition. All other rules keep the usual
+    // post-publication idempotence check.
+    if(reviewId==="fi-saariselan-sauna:inventory") {
+      assert.equal(section.admission.filter(a=>a.title==="Saunapassi").length,1);
+      assert.deepEqual(section.admission.find(a=>a.title==="Saunapassi").prices,["8 saunakertaa 160 €"]);
+    }
+    applyDecemberReview(catalogue, fi, reviewId==="fi-saariselan-sauna:pass"?"2027-01-01T12:47:28.951Z":"2027-01-02T18:00:00Z");
     assert.deepEqual(catalogue, applied, section.id);
   }
   assert.ok(ids.size);
   assert.ok(ids.has("fi-koivurannan-saunalautta-oulu:reserved"));
   assert.ok(ids.has("fi-koivurannan-saunalautta-oulu:public"));
+  assert.ok(ids.has("fi-saariselan-sauna:pass"));
+  assert.ok(ids.has("fi-saariselan-sauna:inventory"));
 });
 
 test("Finnish visit reviews do not overwrite other guidance, mismatched venues or future data", () => {

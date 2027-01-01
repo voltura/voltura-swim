@@ -1,10 +1,34 @@
 import { load } from "cheerio";
 import { reviewedFilterArticles } from "./reviewed-filter-articles.mjs";
 import { swedishAmenityReviews, swedishPartialAccessNotes } from "./swedish-amenity-reviews.mjs";
+import { refreshGetingeClosure } from "./swedish-getingebadet-closure.mjs";
 import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
 import { swedishPdfAmenityPages, refreshSwedishPdfAmenities } from "./swedish-amenity-pdf.mjs";
 
 export function swedishAmenityArticle(html, url) {
+  if (url === "https://staffanstorp.se/kommun-och-politik/kontakt/faq-kommun/faq-kultur-och-fritid/") {
+    const $ = load(html);
+    const question = "Jag skulle vilja anmäla mina barn till simskola hos er. Men även jag som förälder skulle vilja gå en simkurs. Hur många lektionstillfälle är era simkurser? Hur går jag tillväga?";
+    const controls = $('main .c-accordion__section a.c-accordion__button[aria-controls]').filter((_, node) => $(node).text().replace(/\s+/gu," ").trim() === question);
+    const control = controls.first();
+    const section = control.closest(".c-accordion__section");
+    const id = section.attr("id"), target = control.attr("aria-controls");
+    const panels = section.find(".c-accordion__content").filter((_, node) => $(node).attr("id") === target);
+    const panel = panels.first();
+    if (controls.length !== 1 || !id || control.attr("href") !== "#" + id ||
+        !target || panel.length !== 1 || panels.length !== 1 || $('[id]').filter((_, node) => $(node).attr("id") === target).length !== 1 ||
+        section.parent().parent().prev().text().trim() !== "Bråhögsbadet" ||
+        control.attr("aria-expanded") !== "false" || panel.attr("aria-hidden") !== "true" ||
+        $('head link[rel~="canonical" i]').length !== 1 || $('head link[rel~="canonical" i]').attr("href") !== url ||
+        $("h1").length !== 1 || $("h1").text().trim() !== "FAQ – Kultur och förening" ||
+        $("head > title").length !== 1 || $("head > title").text().trim() !== "FAQ - Kultur och förening - Staffanstorps kommun") {
+      throw new Error("Unverified Bråhögsbadet public FAQ answer");
+    }
+    // Only the uniquely linked public answer is expanded. Other hidden content
+    // remains excluded by the general fingerprint.
+    panel.removeAttr("aria-hidden");
+    return nordicPageFingerprint($.html(), url);
+  }
   if (url === "https://www.slsgotland.se/w/sommarsimskola/") {
     const $ = load(html);
     // Exact legacy WordPress programme has no title. Require its canonical
@@ -82,5 +106,6 @@ export async function refreshSwedishAmenities(...args) {
   const changed=await amenities.refreshSweden(...args);
   const noted=await partialAccess.refreshSweden(...args);
   const pdf=await refreshSwedishPdfAmenities(...args);
-  return changed||noted||pdf;
+  const closure=await refreshGetingeClosure(...args);
+  return changed||noted||pdf||closure;
 }

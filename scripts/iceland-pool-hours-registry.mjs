@@ -19,9 +19,8 @@ import { hreyfingForRefresh } from "./hreyfing-spa-hours.mjs";
 // parser dispatches on, and `parse` is wrapped so the caller passes the
 // catalogue id (Norway's contract) while the slug is translated inside.
 //
-// NOT wired (2 slugs):
-// - sundlaugin-i-grimsey (Grímsey): winter hours need phone verification,
-//   461 3155.
+// Grímsey now uses the newer corroborated municipal operating programme.
+// NOT wired:
 // - borgarnes-outdoor: same catalogue section as borgarnes-indoor
 //   (is-sundlaugin-borgarnesi); both parsers return the identical week
 //   (Mon–Fri 06:30–22:00, Sat–Sun 09:00–18:00, see
@@ -39,6 +38,7 @@ import { hreyfingForRefresh } from "./hreyfing-spa-hours.mjs";
 // registry is the complete record of validated venues; the 3
 // Hafnarfjörður entries refresh via the pre-existing handler, not here.
 
+import { grimseyCurrentRoute } from "./iceland-grimsey-current-hours.mjs";
 import { akureyriVenuesForRefresh } from "./akureyri-pool-hours.mjs";
 import { icelandWinterPools } from "./iceland-winter-hours.mjs";
 import { partialWinterPools } from "./iceland-partial-winter-hours.mjs";
@@ -215,7 +215,6 @@ const slugToId = {
 };
 
 const excludedSlugs = new Set([
-  "sundlaugin-i-grimsey",
   "borgarnes-outdoor",
   "solgardar", // Barðslaug's contract-aware source supplies this venue.
 ]);
@@ -229,7 +228,7 @@ const descriptors = [
   nautholsvik,
   selfossSpa,
   skyLagoon,
-  ...akureyriVenuesForRefresh(),
+  ...akureyriVenuesForRefresh().map(entry=>entry.slug==="sundlaugin-i-grimsey"?grimseyCurrentRoute():entry),
   ...arborgVenuesForRefresh(),
   ...blonduosVenuesForRefresh(),
   ...bolungarvikVenuesForRefresh(),
@@ -307,6 +306,7 @@ export const icelandPools = descriptors
       ...(entry.through ? { through: entry.through } : {}),
       ...(entry.extraUrl ? { extraUrl: entry.extraUrl } : {}),
       ...(entry.destination || entry.matches ? { destination: entry.destination ?? entry.matches } : {}),
+      ...(entry.reviewedDestination ? { reviewedDestination: entry.reviewedDestination } : {}),
       ...(entry.owns ? { owns: entry.owns } : {}),
       ...(entry.retainPriorExceptions ? { retainPriorExceptions:entry.retainPriorExceptions } : {}),
       ...(entry.extra ? { extra: entry.extra } : {}),

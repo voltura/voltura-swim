@@ -57,6 +57,96 @@ const lahtiExistingInventory = [
 const reviewedVisitorFacts = [
   ...lahtiExistingInventory,
 
+  {section:"fi-eskolan-maauimala",name:"Eskolan maauimala",code:"217",environment:"outdoor",
+    address:"Leppilammentie 9, 69150 Eskola",website:"https://kannus.fi/vapaa-aika/liikunta/liikuntapaikat-ja-tilat/",
+    entries:[
+      // City 16.1.2025 safety self-monitoring §7 p22 lists the complete
+      // physical buildings at Leppilammentie9; the current city site
+      // profile updated 12.5.2026 repeats exactly dressing huts, docks,
+      // fixed diving tower and WC. Same named site, distinct from
+      // Leppilampi; city sports directory also uses Leppilammentie11.
+      // https://kannus.fi/asuminen-ja-ymparisto/kadut-tiet-ja-yleiset-alueet/uimapaikat/
+      // Checked 2027-01-01T13:09:13.139Z, 86a686ef5b2dda28cd08f3f605a50b03643fa42c05aebe34d2d86c9b5f354abd.
+      // https://kannus.fi/vapaa-aika/liikunta/liikuntapaikat-ja-tilat/
+      // Checked 2027-01-01T13:09:14.271Z, 003a8c6d46c7b980386ada2bf80fe38a37570a429b005e361bddc967ad9b8763.
+      {url:"https://kannus.fi/wp-content/uploads/2025/01/Turvallisuusasiakirja-2025.pdf",sectionId:"fi-eskolan-maauimala",
+        checkedAt:"2027-01-01T13:09:11.277Z",digest:"a5ce7895ca268fff048f07dccc22f582592c3c0558486e3248f6fd21e18dbe7b",pdf:true,
+        negativeProofThrough:"2027-05-31",amenities:{sauna:false},
+        amenityNotes:{sauna:"Kannuksen kaupungin 16.1.2025 turvallisuusasiakirjan ja 12.5.2026 päivitetyn uimapaikkasivun (tarkistettu 1.1.2027) mukaan kaupungin Eskolan maauimalan rakennuksiin kuuluvat uimakopit, laiturit, hyppytorni ja WC; kaupungin uimapaikalla ei ole saunaa. Tieto ei koske muita tai yksityisiä saunoja lähialueella."}},
+    ]},
+
+
+  {section:"fi-oriveden-uimahalli",name:"Oriveden uimahalli",code:"562",environment:"indoor",
+    address:"Koulutie 3, 35300 Orivesi",website:"https://orivesi.fi/asukkaalle/liikunta/uimahalli/",
+    entries:[
+      // City's 17 Oct 2025 building technical census §§5.8.2 and 5.9.2
+      // explicitly distinguishes existing separate Uimahalli and
+      // Liikuntahalli. Current city service pages independently confirm
+      // pool building Koulutie3 and separate gym Kääjäntie4; compatible
+      // tickets except morning single entry, not guaranteed two entries.
+      // https://orivesi.fi/asukkaalle/liikunta/uimahalli/
+      // Checked 2027-01-01T13:04:08.397Z, 61cff9a0bfd412d1eb0a19133194bd867587b6713ac89c671a2ecade74208127.
+      // https://orivesi.fi/asukkaalle/liikunta/liikuntahalli/
+      // Checked 2027-01-01T13:04:08.822Z, 3420944d6bf98ad71fdeaddb06ee66004cac9e4d2cc9e208c0172c5d078ffcee.
+      { url:"https://orivesid10.oncloudos.com/kokous/2026494-4-17734.PDF",sectionId:"fi-oriveden-uimahalli",
+        checkedAt:"2027-01-01T13:04:08.985Z",digest:"d0143d15c8c7aef480cc1d2ee85cab01088a4a91fcc1af35ee3d5f27ef380d9d",pdf:true,
+        negativeProofThrough:"2027-06-30",amenities:{gym:false},
+        amenityNotes:{gym:"Kuntosali sijaitsee eri rakennuksessa Oriveden liikuntahallilla, Kääjäntie 4. Uimahallin rakennuksessa (Koulutie 3) ei kaupungin nykytilakuvauksen mukaan ole omaa kuntosalia. Kaupungin 1.1.2027 tarkistettujen sivujen mukaan uimahallin lipputuotteet käyvät myös liikuntahallilla, paitsi aamu-uinnin kertamaksu. Tarkista erillisen käynnin ehdot; tieto ei tarkoita kahta käyntiä yhdellä kertalipulla."} },
+    ]},
+
+  {section:"fi-kampin-liikuntakeskuksen-uima-allas",name:"Kampin liikuntakeskuksen uima-allas",
+    code:"091",environment:"indoor",reservationOnly:true,address:"Malminkatu 3, 00100 Helsinki",
+    website:"https://palvelukartta.hel.fi/fi/unit/45928",
+    entries:[
+      // City's 24 Feb 2026 adopted opinion describes the complete EXISTING
+      // five-floor facility (two activity halls, pool and support spaces),
+      // expressly no individual entry/independent exercise. The city's
+      // current exact PTV profile repeats the restriction and two halls.
+      // https://www.suomi.fi/palvelut/palvelupiste/kampin-liikuntakeskus-helsingin-kaupunki-kulttuurin-ja-vapaa-ajan-toimiala/677e9f86-ef42-42d6-aaaf-033abd06224e
+      // Reviewed 2027-01-01T13:02:02.180Z, 672a3dca7636737968a695d35f09a517345e57d3b89da264ae377c7ac42b10f1.
+      { url:"https://paatokset.hel.fi/fi/asia/hel-2026-000565",sectionId:"fi-kampin-liikuntakeskuksen-uima-allas",
+        checkedAt:"2027-01-01T13:02:01.497Z",digest:"703e2ac1e0de912b2fc186ccef2b1d424fe03b85e745e1213a7b6451f209adfd",
+        negativeProofThrough:"2027-05-31",amenities:{gym:false},
+        amenityNotes:{gym:"Helsingin kaupungin nykytilakuvauksen mukaan Kampin liikuntakeskuksessa on kaksi liikuntasalia ja allasosasto, ei erillistä yleisökuntosalia. Yksittäistä sisäänpääsyä tai vapaaharjoittelua ei ole; ryhmien ja seurojen varatut liikuntavuorot ovat erikseen. Tarkistettu 1.1.2027, ennen suunniteltua peruskorjausta."},
+        plannedNotice:{from:"2027-01-01",ongoing:true,
+          text:"Helsingin kulttuuri- ja vapaa-aikalautakunnan 24.2.2026 lausunnossa Kampin liikuntakeskuksen arvioitu rakennustöiden aikainen sulku on kesäkuu 2027 – elokuu 2028. Tarkkoja sulkemis- tai avaamispäiviä ei ole vahvistettu; tarkista aikataulu kaupungilta. Tämä ei ole nykyinen sulkuilmoitus."} },
+    ]},
+
+  {section:"fi-saariselan-sauna",name:"Saariselän Sauna",code:"148",environment:"mixed",
+    address:"Koivupolku 1, 99830 Saariselkä",website:"https://www.saariselkavillas.fi/saariselansauna/",
+    entries:[
+      // Current exact owner's public fell-spa inventory identifies
+      // the indoor lounge Drop whirlpool and separate outdoor cold
+      // plunge; English owner and public product confirm same site.
+      // No model, dimensions or numerical temperature published;
+      // do not transfer the private villas' individual tubs.
+      {url:"https://www.saariselkavillas.fi/saariselansauna/",sectionId:"fi-saariselan-sauna",
+        checkedAt:"2027-01-01T12:47:28.952Z",digest:"7a49af7378bda23622b08f468e4e59c5c7fb5423c727a14cb7403b510b86c774",
+        inventory:[],pools:[
+          {name:"Drop-poreallas",kind:"leisure",add:true},
+          {name:"Kylmäallas ulkona",kind:"leisure",add:true}
+        ]},
+    ]},
+
+
+  {section:"fi-arctic-forest-spa-rovaniemi",name:"Arctic Forest Spa",code:"698",environment:"mixed",reservationOnly:true,
+    address:"Ketavaarantie 21, 96900 Rovaniemi",website:"https://invisibleforestlodge.com/fi/kylpyla",
+    entries:[
+      // Current exact owner's detailed English facility inventory
+      // explicitly names four outdoor hot tubs and the separate warm
+      // outdoor Blue Lagoon pool; all in every shared spa experience.
+      // Native Finnish venue and https://invisibleforestlodge.com/blue-lagoon
+      // independently confirm the same named public outdoor lagoon.
+      // No numerical water temperature/dimensions were published.
+      {url:"https://invisibleforestlodge.com/invisible-spa",sectionId:"fi-arctic-forest-spa-rovaniemi",
+        checkedAt:"2027-01-01T12:43:48.574Z",digest:"b8e9be0411115be320d3ed5699de0a20fb9562023e2ca7cf0c2cc1a11814dc67",
+        inventory:[],pools:[
+          {name:"Blue Lagoon -lämmin ulkoallas",kind:"leisure",add:true},
+          {name:"Ulkoporeammeet",kind:"leisure",quantity:4,add:true}
+        ]},
+    ]},
+
+
   {section:"fi-oltermannikeskuksen-uima-allas",name:"Oltermannikeskuksen uima-allas",
     code:"091",environment:"indoor",reservationOnly:true,address:"Oltermannintie 8, 00620 Helsinki",website:"https://oltermanni.fi/tilat/",
     entries:[
@@ -2191,6 +2281,25 @@ const reviewedVisitorFacts = [
     code: "740", environment: "indoor", address: "Vaahersalontie 44, 58450 PUNKAHARJU",
     website: "https://www.kruunupuisto.fi/kruunupuisto-spa/",
     entries: [
+      // Completed 2023 reconstruction, on-site interview with owner CEO and
+      // hotel director: main basin measured 10.5 x 10.7 m. The current
+      // owner names the same multipurpose/aqua-exercise basin at 30 C.
+      // Owner page checked 2027-01-01T12:52:08.487Z, digest
+      // 1d21f088b5c4e978cff610f99f03079e1f3a433b1799529911137085e73735a3.
+      // Use the longer physical side as length, not a lane/swim length.
+      // This is a partial geometry review, not a complete pool census.
+      { url:"https://savonmaa.fi/articles/article/kruunupuiston-suururakka-on-valmis",
+        sectionId:"fi-kruunupuiston-kylpyla",checkedAt:"2027-01-01T12:52:08.270Z",
+        digest:"33a89df197ee8d8c2c65d597efce689a045e94f5e3c32920df5cc6ec2b34e3ca",
+        geometryPriorSource:{url:"https://www.kruunupuisto.fi/kruunupuisto-spa/",checkedAt:"2026-12-12T09:45:00.000Z"},
+        geometryPrior:[{name:"Monitoimiallas"},{name:"Kylmäallas"},{name:"Lasten kahluuallas"}],
+        pools:[{name:"Monitoimiallas",measuredLength:10.7,width:10.5},{name:"Kylmäallas"},{name:"Lasten kahluuallas"}] },
+      // Current owner explicitly describes a distinct 30 C Poreallas in
+      // addition to the three recorded basins (no geometry published).
+      { url:"https://www.kruunupuisto.fi/kruunupuisto-spa/",sectionId:"fi-kruunupuiston-kylpyla",
+        checkedAt:"2027-01-01T12:52:08.487Z",digest:"1d21f088b5c4e978cff610f99f03079e1f3a433b1799529911137085e73735a3",
+        inventory:["Monitoimiallas","Kylmäallas","Lasten kahluuallas"],
+        pools:[{name:"Poreallas",kind:"leisure",add:true,temperature:[30,30]}] },
       { url: "https://www.kruunupuisto.fi/kruunupuisto-spa/",
         checkedAt: "2026-12-30T07:49:07.924Z",
         panel: { button: "Esteettömyys" },
@@ -2511,6 +2620,19 @@ const reviewedVisitorFacts = [
     code: "399", environment: "indoor", address: "Reiniuksentie 8, 66400 LAIHIA",
     website: "https://laihia.fi/hyvinvointi-ja-vapaa-aika/liikunta/liikuntatilat-ja-alueet/sisaliikuntapaikat/vesiliikunta-uimahalli/",
     entries: [
+      // Municipal property-company manager and custodian on-site in Sept
+      // 2026 document the completed HVAC replacement, and the 2018–19
+      // finished renovation that expanded the public saunas/changing rooms.
+      // Municipal reopening 1 October 2026, checked 2027-01-01T13:02:02.817Z,
+      // digest c9ebfe0325e9f5889dbb5d98fac29b1637b2c70ea5288a588f7433b61af0bd9d.
+      // Current exact community directory corroborates use of same hall's
+      // saunas (not a new tariff/hours source): https://saunahaaste.fi/saunat/laihian-uimahalli
+      // Reviewed 2027-01-01T13:02:03.374Z, c445f8b03bee28bf5ca71ac8fd14665edb7c8622f5ccdd8d69569d5b877230eb.
+      // Owner interview manually reviewed; article requires JS, no guessed
+      // fingerprint or automatic timestamp renewal.
+      { url:"https://www.kyronmaa-lehti.fi/uutiset/kun-ilmanvaihto-petti-piti-turvautua-erikoisratkaisuun-nain-laihian-uimahallia-pidettiin-toimintakunnossa-6.152.628224.56c1956d8f",
+        sectionId:"fi-laihian-uimahalli",checkedAt:"2027-01-01T13:02:02.817Z",
+        amenities:{sauna:true},amenityNotes:{sauna:"Hallin saunat ja pukutilat laajennettiin 2018–2019. Kiinteistöpäällikön ja kiinteistönhoitajan syyskuun 2026 haastattelun mukaan uusin remontti koski ilmanvaihtokoneita; kunta avasi saman uimahallin 1.10.2026. Julkisten saunojen nykyinen käyttö varmistettiin 1.1.2027 myös kohdekohtaisesta saunahakemistosta; tarkista ajankohtainen käyttö hallilta."} },
       { url: "https://laihia.fi/hyvinvointi-ja-vapaa-aika/liikunta/liikuntatilat-ja-alueet/sisaliikuntapaikat/uimahalli/uimahallin-hinnasto/",
         checkedAt: "2026-12-30T04:24:09.504Z",
         digest: "22acde3c2b8c5e695c7b116f4e6b4cf1e0bd4e89561dafcf29923aca131fb9f6",
@@ -2908,6 +3030,17 @@ const reviewedVisitorFacts = [
     code: "678", environment: "mixed", address: "Pikkulahti, Raahe",
     website: "https://mustansauna.fi/",
     entries: [
+      // City decision identifies the exact Pikkulahti ice hole maintained
+      // by the municipality and new changing rooms managed by Mustan Sauna.
+      // https://raahe10.oncloudos.com/cgi/DREQUEST.PHP?id=2025640-13&page=meetingitem
+      // Reviewed 2027-01-01T12:58:22.070Z, 1b9d03ddf4624220c88d37ded8edad59589a80dfb170a0d7037ce4cfed294ccd.
+      // City tourism corroborates exact same winter swimming location.
+      // This current city warning concerns swimming, not sauna/changing-room access.
+      { url:"https://www.liikkuvaraahe.fi/ajankohtaista/avantouinti-kielletty-oisin-klo-2300-500",
+        sectionId:"fi-mustan-sauna-raahe",checkedAt:"2027-01-01T12:58:21.842Z",
+        digest:"5a9953b6553e0a09226d4bc3cf0472b76e1eb2d872a40bbcc476a80fa19c7efc",
+        plannedNotice:{from:"2026-11-27",ongoing:true,
+          text:"TURVALLISUUS: Raahen kaupungin 27.11.2026 tiedotteen (päivitetty 17.12., tarkistettu 1.1.2027) mukaan Pikkulahden avannossa käynti on ehdottomasti kielletty joka yö klo 23–05 tehokkaiden pumppujen ollessa käynnissä. Päivällä avantoa ylläpitäviä pulputtimia ei tarvitse sammuttaa. Kausirannekkeen pukutilojen käyttö 24/7 ei tarkoita uintilupaa öisin. Tarkista kaupungin ajantasainen ohje."} },
       { url: "https://visitraahe.fi/mustan-sauna-ja-avantouinti",
         checkedAt: "2026-12-31T23:48:08.478Z",
         digest: "0477841be12292aae425f5ad4416874cc3303af0e49da8b8b6f3d86178aa8488",

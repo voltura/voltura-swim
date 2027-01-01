@@ -9,6 +9,39 @@ import {agerskovSupplierUrl,agerskovSupplierDigest,agerskovSupplierProof} from "
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const danishVisitorReviews = [
   {
+    // The old basin is already excluded from the current pool inventory and
+    // public timetable. Keep the separately sourced update visible even when
+    // January holiday exceptions expire; no reopening date is confirmed.
+    sectionId:"dk-birkeroed-svoemmehal",website:"https://rudersdal.dk/kultur-og-fritid/idraetsanlaeg/birkeroed-idraetscenter",
+    destination:["Birkerød Svømmehal","Rudersdal Kommune","230","Birkerød Svømmehal","Bistrupvej 7, 3460 Birkerød","indoor",false],
+    url:"https://rudersdal.dk/nyheder/birkeroed-svoemmehal-vil-kraeve-en-stoerre-renovering",checkedAt:"2027-01-01T12:53:56.651Z",
+    digest:"c0403ce5703ac968ccd7fb102a3751171665f9367cb9f295d8d0726aaf85edd0",
+    visitProof:"Det står samtidig klart, at det gamle bassin desværre ikke kan åbne efter nytår.",
+    visitLinkTitle:"Bassin fra 1965 forbliver lukket efter nytår – ingen genåbningsdato",
+  },
+  {
+    // Planned temporary sauna, not current opening hours or an existing
+    // sauna replacement. Preserve renovation/accessibility guidance.
+    sectionId:"dk-kildeskovshallen",website:"https://kildeskovshallen.gentofte.dk/",
+    destination:["Kildeskovshallen","","157","Kildeskovshallen","Adolphsvej 25, 2820 Gentofte","indoor",false],
+    url:"https://kildeskovshallen.gentofte.dk/om-kildeskovshallen/aktuelt/andet/ny-sauna-paa-vej/",checkedAt:"2027-01-01T12:53:56.770Z",
+    digest:"8c478b31a966bbf447c9b84e029f6dda2e454e2dcbeb54ca81a77204223b4f8c",
+    visitProof:"Periode 11.01.2027 10.00 -30.12.2027 05.00 Varme nyheder i Kildeskovshallen",
+    visitLinkTitle:"Planlagt midlertidig fællessauna fra 11. januar kl. 10 – saunagustider afventer",
+  },
+  {
+    // Municipal ticket policy explicitly includes changing-room sauna for all ticket types.
+    // Same operator confirms warm-water entry is swimming admission plus supplement:
+    // https://kai.kk.dk/vand checked 2027-01-01T12:52:42.636Z fingerprint 20bd41b50b8a6d7b55a70d9c10c0048c60582c1164a561e8a37cf00f5949d4a8.
+    sectionId:"dk-kai-vandkulturhuset-papiroeen-varmtvand",facilityId:"dk-kai-vandkulturhuset-papiroeen",
+    website:"https://kai.kk.dk/vand/opvarmede-udendoersbassiner",
+    destination:["KAI Vandkulturhuset på Papirøen","Københavns Kommune","101","Opvarmede bassiner","Papirøen 47, 1436 København K","mixed",false],
+    url:"https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai",checkedAt:"2027-01-01T12:52:36.364Z",
+    digest:"696b4b320a433a766d9559a5c1c7b801fd568e745f1d3331a62ffbc2b897cf7f",
+    amenities:{sauna:"Der er adgang til saunaen i omklædningerne for alle billettyper"},
+    amenityGuidance:{sauna:"Svømmebillet med varmtvandstillæg giver adgang til den fælles omklædningssauna. Det er ikke en sauna ved selve de opvarmede bassiner, og særskilt KAI Wellness er ikke inkluderet. Aktuel drift bør bekræftes hos KAI."},
+  },
+  {
     // Official pool-specific family room; municipality's course programme
     // independently confirms the facilities (https://by-bevaegelse.aarhus.dk/faciliteter/,
     // 2027-01-01T09:38:32.356Z digest d361bef2ca298f5d47044a6283595cec96e2dcd54ea7f5f3227ef63b39a93719).
@@ -3933,5 +3966,44 @@ export const danishVisitorReviews = [
       proof:"I begge omklædninger er der et handicapvenligt bruserum samt toilet.",
       note:"Kurbadets gæster benytter svømmehallens fælles omklædningsrum i kælderen. Operatøren angiver handicapvenligt bruserum og toilet i begge omklædninger, men beskriver også trapper på adgangsvejen til selve kurbadet. Aftal din konkrete adgangsvej med personalet; dette er ikke dokumentation for trinløs adgang til kurbadet eller adgang til vandet.",
     },
+  },
+  {
+    // The current official English visitor page expressly identifies lifts
+    // in both named pools, which the Danish page does not describe.
+    sectionId:"dk-haarby-svoemmehal",website:"https://haarby-hallerne.dk/",
+    destination:["Haarby Svømmehal","","420","Haarby Svømmehal","Svinget 1, 5683 Haarby","indoor",false],
+    url:"https://haarby-hallerne.dk/english/swimming-pool.aspx",checkedAt:"2027-01-01T12:40:33.962Z",
+    digest:"11b7977dc46b86b864fb5bffc731ceac655d4f607db687b7c4c8667ad14462c7",
+    amenities:{accessible:"A lift is available for people with disabilities in both the warm water pool and the 25-meter pool."},
+    amenityGuidance:{accessible:"Operatørens engelske besøgsvejledning oplyser, at der er lift til personer med handicap ved både varmtvandsbassinet og 25-meterbassinet. Kontakt hallen om aktuel drift, egnet lift og behov for hjælper. Adgangsvej, omklædning og selvstændig adgang til vandet er ikke bekræftet."},
+  },
+  {
+    // Current operator's separately registered January 2027 programme.
+    // 2024 maintenance notice also names saunas in both changing rooms:
+    // https://aktivaabenraa.dk/aktiviteter-for-alle/nyheder/2024/saunaer-i-tinglev-svoemmehal-er-lukket-i-uge-7-og-8
+    // Do not infer use outside the current guided group.
+    sectionId:"dk-tinglev-svoemmehal",website:"https://aktivaabenraa.dk/svoemmehaller/tinglev-svoemmehal/",
+    destination:["Tinglev Svømmehal","","580","Tinglev Svømmehal","Nørreagervej 58, 6360 Tinglev","indoor",false],
+    url:"https://aktivaabenraa.dk/svoemmehaller/tinglev-svoemmehal/bevaegelse-i-vand-i-tinglev-svoemmehal",
+    checkedAt:"2027-01-01T12:46:44.720Z",digest:"731b9c0d8ec14c0d696ed8820519ac1535b315fdb33a69cdfba558bd0b1803ae",
+    physicalReviewValidTo:"2027-02-28",until:"2027-02-28T23:00:00Z",
+    amenities:{sauna:"En session varer ca. 30 minutter, hvorefter du har ca. 15 minutters fri svømning eller afslapning. Saunaen er tændt."},
+    amenityGuidance:{sauna:"Aktiv Aabenraa oplyser, at saunaen er tændt under det særskilt tilmeldte hold Bevægelse i vand i den kommunale Tinglev Svømmehal (nyt hold fra 5. januar 2027, ti gange). Det er dokumentation for sauna ved dette hold, ikke for almindelige offentlige saunatider eller adgang uden tilmelding; bekræft aktuel adgang med operatøren."},
+  },
+  {
+    // Venue-confirmed public directory statement (15 October 2026).
+    // Methodology https://saunakortet.dk/om/ says listings are unconfirmed
+    // until reviewed by the venue itself (SHA e8febdf5a328c2f77fc048a350b1cf96b538a89afeb42011efa0a2a1c062465f).
+    // Corroboration: centerleader co-authored 10 Nov 2025 announcement
+    // (VORES LokalAvis week 46 p4, indexed public PDF) reports completed
+    // permission for use; installer DuoLine public 2026 company post names
+    // completed sauna, and Vejle municipality identifies same facility.
+    // No directory review score, prices, hours or future facilities used.
+    sectionId:"dk-center-thyregod",website:"https://centerthyregod.dk/svommehal-badeland",
+    destination:["Center Thyregod Svømmehal og Badeland","Vejle Kommune","630","Center Thyregod Svømmehal og Badeland","Søndergade 27E, 7323 Give","indoor",false],
+    url:"https://saunakortet.dk/sauna/center-thyregod-vejle/",checkedAt:"2027-01-01T12:48:57.969Z",
+    digest:"d7978943147554f6e31e90508d8b79b782b08e05d32416b7538ba7b653dd7cd8",
+    amenities:{sauna:"I vores wellness hus er der fællessauna, dampbad og infrarødsauna."},
+    amenityGuidance:{sauna:"Center Thyregod har ifølge stedets egen verificerede beskrivelse på Saunakortet (15. oktober 2026) fællessauna og infrarød sauna i det særskilte wellnesshus, hvor der også beskrives gus. Bekræft adgang, eventuelt tillæg og aktuel drift hos centret; dette er ikke en garanti for adgang på en almindelig svømmebillet."},
   },
 ];

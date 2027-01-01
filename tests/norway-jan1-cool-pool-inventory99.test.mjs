@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import {createHash} from "node:crypto";
 import {readKnapstadBookup} from "../scripts/norwegian-knapstad-bookup.mjs";
 import catalogue from "../public/pilots/no/catalog.v1.json" with {type:"json"};
-import { norwegianCoolPoolReviews } from "../scripts/norwegian-cool-pool-inventory.mjs";
+import { norwegianCoolPoolReviews as allCoolPoolReviews } from "../scripts/norwegian-cool-pool-inventory.mjs";
 import { recordNordicVisitorFacts,applyNordicVisitorReview } from "../scripts/nordic-reviewed-visitor-facts.mjs";
 import { reviewedArticleFingerprint } from "../scripts/nordic-review-article-source.mjs";
 import { nordicReviewedArticles, applyNordicReviewedArticle } from "../scripts/nordic-reviewed-articles.mjs";
@@ -12,6 +12,7 @@ import { validateMarketCatalogue } from "../scripts/market-catalogue.mjs";
 import {documentedAmenity} from "../src/model.ts";
 import {collectionHealth} from "../scripts/collection-health.mjs";
 const at="2027-01-01T12:48:00Z",expiry="2027-06-30T22:00:00Z";
+const norwegianCoolPoolReviews=allCoolPoolReviews.filter(r=>r.checkedAt<=at);
 const src=r=>({url:r.url,checkedAt:r.checkedAt});
 async function verify(c,hydrateSeed=false){
  if(hydrateSeed){

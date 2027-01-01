@@ -1146,7 +1146,7 @@ test("Icelandic wiring registry covers the validated venues", async () => {
   // Supplemental evidence is restricted to the exact reviewed venues. Municipal holiday families share their bulletin.
   assert.deepEqual(
     icelandPools.filter(entry => entry.extraUrl).map(entry => entry.slug).sort(),
-    ["alftaneslaug", "asgardslaug", "bardslaug", "bjarnalaug", "bolungarvik", "brattahlid", "bylta", "djupivogur", "egilsstadir", "eskifjordur", "faskrudsfjordur", "fosshotel-reykholt-spa", "grandi-spa", "grettislaug", "grundarfjordur", "gudlaug", "gvendarlaug", "heydalur", "hreyfing-spa", "husavik", "hvammsvik", "lindin", "meisauna-akureyri", "midgardur-spa", "natura-spa", "nautholsvik", "raufarhofn", "reykjabod", "riverside-spa-selfoss", "selarlaug", "seydisfjordur-sundholl", "skogarbod", "stefanslaug-nordfjordur", "sundholl-selfoss", "sundlaug-stokkseyrar", "sundlaugin-a-flateyri", "sundlaugin-a-sudureyri", "sundlaugin-a-thingeyri", "talknafjordur", "thingholt-spa", "thorlakshofn", "urridaholtslaug", "vogar", "vok-baths"],
+    ["alftaneslaug", "asgardslaug", "bardslaug", "bjarnalaug", "bolungarvik", "brattahlid", "bylta", "djupivogur", "egilsstadir", "eskifjordur", "faskrudsfjordur", "fosshotel-reykholt-spa", "grandi-spa", "grettislaug", "grundarfjordur", "gudlaug", "gvendarlaug", "heydalur", "hreyfing-spa", "husavik", "hvammsvik", "lindin", "meisauna-akureyri", "midgardur-spa", "natura-spa", "nautholsvik", "raufarhofn", "reykjabod", "riverside-spa-selfoss", "selarlaug", "seydisfjordur-sundholl", "skogarbod", "stefanslaug-nordfjordur", "sundholl-selfoss", "sundlaug-stokkseyrar", "sundlaugin-a-flateyri", "sundlaugin-a-sudureyri", "sundlaugin-a-thingeyri", "sundlaugin-i-grimsey", "talknafjordur", "thingholt-spa", "thorlakshofn", "urridaholtslaug", "vogar", "vok-baths"],
   );
   for (const slugs of [
     ["eskifjordur", "faskrudsfjordur", "stefanslaug-nordfjordur"],
@@ -1166,12 +1166,10 @@ test("Icelandic wiring registry covers the validated venues", async () => {
 });
 
 test("Icelandic wiring excludes the unwired slugs", () => {
-  for (const slug of ["laugarvatn-gym", "sundlaugin-i-grimsey", "solgardar"]) {
+  for (const slug of ["laugarvatn-gym", "solgardar"]) {
     assert.ok(!icelandPools.some(entry => entry.slug === slug), slug);
   }
-  for (const id of ["is-sundlaugin-i-grimsey"]) {
-    assert.ok(!icelandPools.some(entry => entry.id === id), id);
-  }
+  assert.ok(icelandPools.some(entry=>entry.id==="is-sundlaugin-i-grimsey"&&entry.extraUrl));
   assert.equal(icelandPools.find(entry => entry.slug === "bardslaug").id, "is-sundlaugin-solgordum");
 });
 

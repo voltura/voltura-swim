@@ -8,6 +8,52 @@ import {rjukanAccessUrl,rjukanAccessProof} from "./norwegian-rjukan-access.mjs";
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
   ...norwegianCoolPoolReviews,
+  // Current separately operated gym explicitly sells membership with
+  // access to swimming pool and sauna at the named Gulsethallen.
+  // Municipal 2025 place report names the same hall's SKY Fitness gym
+  // and public pool, current MYO FAQ confirms rebrand; municipal pool
+  // page verifies Gulsethallen basseng independently. No swim-ticket
+  // gym or ordinary sauna hours/inclusion implied.
+  // https://www.skien.kommune.no/media/xpsfg2ws/2025-sluttrapport-sosiaokulturell-stedsanalyse-1-compressed.pdf
+  // https://myotrening.no/ofte-stilte-sporsmal/ (2027-01-01T13:06:34.789Z)
+  {sectionId:"no-gulset-svommehall",website:"https://skienfritidspark.no/aktiviteter/haller-og-utleie/kommunale-haller",
+    destination:["Gulset svømmehall","Gulset svømmehall","4003","Gulset svømmehall","Gulsetringen 165, 3727 Skien, Norge","indoor",false],
+    url:"https://myotrening.no/senter/gulsethallen/",checkedAt:"2027-01-01T13:06:34.966Z",
+    digest:"0578004853ee8c8ef9f6ab2fea7a98a090ef322e3d1cb4e5fdaeba9cc5323441",
+    amenities:{gym:"MYO Trening Gulsethallen er et moderne treningssenter",sauna:"Medlemmer på Myo Gulsethallen får gratis tilgang til svømmehall og badstue."},
+    amenityGuidance:{gym:"MYO Trening Gulsethallen driver eget treningssenter i samme hall under eget medlemskap eller separat drop-in. Avklar treningssenterets vilkår direkte; vanlig badebillett gir ikke bekreftet adgang til treningssenteret.",sauna:"MYO Trening Gulsethallen oppgir tilgang til svømmehall og badstue for sine medlemmer. Badstue er dermed dokumentert i det navngitte anlegget. Ordinær badstueadgang, driftstid og eventuell inkludering ved kjøp av vanlig badebillett er ikke bekreftet."}},
+  // Openable public Svømming panel, named separate Fræna row. Its
+  // current standing autumn/spring programme is separate from folkebad.
+  // Eide has its own existing evidence; never propagate to that hall.
+  {sectionId:"no-elnesvagen-svommehall",website:"https://hustadvika.kommune.no/tjenester/kultur-og-fritid/idrettsanlegg/svommehaller/elnesvagen-svommehall/",
+    destination:["Elnesvågen svømmehall","Hustadvika kommune","1579","Elnesvågen svømmehall","Bøen 18","indoor",false],
+    url:"https://hustadvika.kommune.no/tjenester/kultur-og-fritid/tur-og-friluftsliv/aktiv-pa-dagtid/",
+    checkedAt:"2027-01-01T13:03:02.710Z",digest:"2a0fd6de93b43621bc327a54bdb032d4d01a354d57451a8bce0bd6dbf0038aec",
+    physicalReviewValidTo:"2027-03-19",until:"2027-03-19T23:00:00Z",
+    amenities:{sauna:"Svømmehallen v/Fræna ungdomsskole Her kan du bare bade, delta på vanngym eller svømme lengder dersom du ønsker det. Vannet er ekstra oppvarmet og det er badstue."},
+    amenityGuidance:{sauna:"Hustadvika kommunes Aktiv på Dagtid omtaler badstue ved Fræna ungdomsskole, Elnesvågen, i sitt særskilte organiserte svømmetilbud. Avklar deltakelse og tilgjengelighet med arrangøren; ordinær badstueåpning eller adgang er ikke bekreftet. Ny kontroll senest 19. mars 2027 før påske, ikke en angitt sluttdato."}},
+  // Municipal hall listing explicitly distinguishes the one Rørvik hall
+  // from Kolvereid. Rørvik current named warm-water basin, and the 2026
+  // reopening confirm the same facility; NRF's standing group names
+  // the town separately. Confirm exact venue with organizer; no new
+  // term dates, fees, open public swimming or individual admission.
+  {sectionId:"no-rorvikhallen",website:"https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/rorvik-svommehall/",
+    destination:["Rørvikhallen","Nærøysund kommune","5060","Rørvikhallen","Ingebrigt Østnes gate 25, 7900 Rørvik","indoor",false],
+    url:"https://www.revmatiker.no/ditt-lokallag/trondelag-nord/naeroy-og-vikna-revmatikerforening/",
+    checkedAt:"2027-01-01T12:55:13.057Z",digest:"8519bbab79aed847ad8a335da4c2d83a16416801ed352c068cc5c64c5dc6d72b",
+    courseValidTo:"2027-01-31",until:"2027-01-31T23:00:00Z",
+    amenities:{classes:"Vi har varmtvannstrening 5 dager i uka. Tirsdag og torsdag kl 15.30 på Kolvereid og Søndag og tirsdag kl 19 og fredag kl 15.15 på Rørvik"},
+    amenityGuidance:{classes:"Nærøy og Vikna Revmatikerforening oppgir organisert varmtvannstrening for sine medlemmer i Rørvik, adskilt fra gruppene på Kolvereid. Nærøysund kommune oppgir Rørvikhallen som badet i Rørvik med eget varmtvannsbasseng. Arrangøren oppgir tettstedet; avklar nøyaktig sted, aktuell sesong og adgang med arrangøren før oppmøte. Ikke ordinær publikumsbading. Ny kontroll senest 31. januar 2027, ikke en oppgitt sesongslutt."}},
+  // Current 2026–27 independent organizer named hall and exact address;
+  // municipal 2022 public report corroborates installed saunas and the
+  // current municipal venue remains operating. No ordinary opening claim.
+  {sectionId:"no-lier-svommehall",website:"https://www.lier.kommune.no/kultur-og-fritid/lierhallen/",
+    destination:["Lier svømmehall","Lier kommune","3312","Lier svømmehall","Jensvollveien 44, 3400 Lier, Norge","indoor",false],
+    url:"https://www.naturist.no/event/naturistbading-i-lier/2027-04-10/",
+    checkedAt:"2027-01-01T12:56:09.621Z",digest:"08364c0faf226f3b393ade37b917c577288ce5df44c8d0edf63b1c4cc7ca1e69",
+    physicalReviewValidTo:"2027-04-10",until:"2027-04-10T22:00:00Z",
+    amenities:{sauna:"2 badstuer for de som vil ha påfyll av varme"},
+    amenityGuidance:{sauna:"Arrangørens 2026–2027-program for Lier svømmehall beskriver to badstuer ved 25-metersbassenget under egne organiserte badelørdager. Lier kommune har tidligere bekreftet badstuene ved samme svømmehall. Ordinære badstuetider eller tilgang på vanlig badebillett er ikke bekreftet. Ny kontroll senest 10. april 2027."}},
   // Current municipal facility inventory explicitly lists integrated
   // bubble seating in the warm activity pool, distinct from the separate
   // therapy and baby pools; the already reviewed basin inventory agrees.

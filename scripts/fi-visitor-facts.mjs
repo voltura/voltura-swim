@@ -111,6 +111,15 @@ function appendCoolInventoryBasins(section,entry,source,checkedAt) {
 
 function sameAddress(section, review) {
   if ((section.address ?? null) === review.address) return true;
+  // Eskola's own complete safety/current waterside inventories use 9,
+  // while the same municipality's current sports directory/production
+  // uses 11 for the same named maauimala. Do not equate other addresses.
+  if(review.section==="fi-eskolan-maauimala"&&review.address==="Leppilammentie 9, 69150 Eskola"&&
+      review.website==="https://kannus.fi/vapaa-aika/liikunta/liikuntapaikat-ja-tilat/"&&
+      section.address==="Leppilammentie 11, 69150 Eskola"&&section.website===review.website&&
+      review.entries.some(e=>e.url==="https://kannus.fi/wp-content/uploads/2025/01/Turvallisuusasiakirja-2025.pdf"&&
+        e.digest==="a5ce7895ca268fff048f07dccc22f582592c3c0558486e3248f6fd21e18dbe7b"))return true;
+
   if (review.address === null) {
     // The place migration runs before this review in a full refresh.
     const place = finnishPlaces[section.id];
@@ -236,6 +245,23 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
     const seasonalBabySwim = !espooCouncil && key === "babysim";
     const laguuniWinterOffer = entry.url === "https://shop.laguuniin.fi/fi_FI" && key === "sauna" &&
       section.id === "fi-laguuni-mustikkamaa-talviuintipaikka";
+    // Current Helsinki building census and expressly booked-only access.
+    // Review before the planned June 2027 construction closure.
+    const kamppiCurrentGym = entry.url === "https://paatokset.hel.fi/fi/asia/hel-2026-000565" &&
+      entry.digest === "703e2ac1e0de912b2fc186ccef2b1d424fe03b85e745e1213a7b6451f209adfd" &&
+      section.id === "fi-kampin-liikuntakeskuksen-uima-allas" && key === "gym" &&
+      section.website === "https://palvelukartta.hel.fi/fi/unit/45928" && section.address === "Malminkatu 3, 00100 Helsinki" &&
+      section.environment === "indoor" && section.reservationOnly === true && negativeEnd === "2027-05-31";
+    const orivesiSeparateGym = entry.url === "https://orivesid10.oncloudos.com/kokous/2026494-4-17734.PDF" &&
+      entry.digest === "d0143d15c8c7aef480cc1d2ee85cab01088a4a91fcc1af35ee3d5f27ef380d9d" &&
+      section.id === "fi-oriveden-uimahalli" && key === "gym" &&
+      section.website === "https://orivesi.fi/asukkaalle/liikunta/uimahalli/" && section.address === "Koulutie 3, 35300 Orivesi" &&
+      section.environment === "indoor" && negativeEnd === "2027-06-30";
+    const eskolaCitySite = entry.url === "https://kannus.fi/wp-content/uploads/2025/01/Turvallisuusasiakirja-2025.pdf" &&
+      entry.digest === "a5ce7895ca268fff048f07dccc22f582592c3c0558486e3248f6fd21e18dbe7b" &&
+      section.id === "fi-eskolan-maauimala" && key === "sauna" && section.environment === "outdoor" &&
+      section.website === "https://kannus.fi/vapaa-aika/liikunta/liikuntapaikat-ja-tilat/" &&
+      ["Leppilammentie 9, 69150 Eskola","Leppilammentie 11, 69150 Eskola"].includes(section.address) && negativeEnd === "2027-05-31";
     const lahtiInventory = entry.url === "https://www.lahti.fi/app/uploads/2026/05/lahden-vesiliikuntakeskus-hankesuunnitelma-11022026.pdf";
     const lahtiConfiguration = lahtiInventory &&
       (key === "hotTub" && ["fi-kivimaan-uimahalli", "fi-nastolan-uimahalli", "fi-saksalan-uimahalli"].includes(section.id) ||
@@ -251,7 +277,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       negativeEnd===(exactCoolInventory[2]??"2027-06-30") && section.environment==="indoor" &&
       (!coolInventoryAdditions[section.id] || section.poolCount===undefined) && section.pools?.length===exactCoolInventory[1].length &&
       exactCoolInventory[1].every(expected=>section.pools.some(p=>sameCoolInventoryPool(p,expected)));
-    if (negativeEnd !== undefined && (available !== false || !((seasonalBabySwim && !lahtiInventory && !liprakkaInventory && !coolInventorySource) || espooConfiguration || laguuniWinterOffer || lahtiConfiguration || liprakkaConfiguration || coolConfiguration) ||
+    if (negativeEnd !== undefined && (available !== false || !((seasonalBabySwim && !lahtiInventory && !liprakkaInventory && !coolInventorySource) || espooConfiguration || laguuniWinterOffer || lahtiConfiguration || liprakkaConfiguration || coolConfiguration || kamppiCurrentGym || orivesiSeparateGym || eskolaCitySite) ||
         entry.sectionId !== section.id || !/^\d{4}-\d{2}-\d{2}$/u.test(negativeEnd) ||
         !Number.isFinite(Date.parse(negativeEnd)) || prior?.validTo && prior.validTo !== negativeEnd)) continue;
     const negativeExpired = negativeEnd && dateIn({checkedAt}) > negativeEnd;

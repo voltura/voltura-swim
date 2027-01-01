@@ -154,6 +154,7 @@ import { parseHoglandPackages } from "./hogland-wellness.mjs";
 import { collectAlftaClosure } from "./alfta-public-closure.mjs";
 import { collectGullringenHoliday, fetchGullringenOpening, gullringenReviewedOrdinary, gullringenOrdinaryResume } from "./gullringen-holiday-edition.mjs";
 import { cloudSpaSourceReader, collectCloudPoolFacts } from "./cloud-spa-pool-facts.mjs";
+import { collectCloudBuildingAccess } from "./swedish-cloud-building-access.mjs";
 import { collectCloudSpaDayVisit } from "./cloud-spa-day-visit.mjs";
 import { collectHydrotrimDropInPrice } from "./hydrotrim-visitor.mjs";
 import { collectHogevallHolidayDiving } from "./hogevall-holiday-diving.mjs";
@@ -24700,6 +24701,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       }
       if (facility?.sections[0]?.id === "hotell-ostersund-cloud-spa") {
         await collectCloudSpaDayVisit(facility.sections[0], previousSection, fetchOfficial, trySource, stamp, today);
+        facility = await collectCloudBuildingAccess(facility, previousSection, stamp, cloudRead ?? fetchOfficial, trySource);
       }
       if (facility?.sections[0]?.id === "hydrotrim-eskilstuna") {
         if (!verified && venue.visitPages) {

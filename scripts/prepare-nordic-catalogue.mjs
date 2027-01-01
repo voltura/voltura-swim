@@ -1,3 +1,4 @@
+import {applyReviewedGrimseyProgramme} from "./iceland-grimsey-current-hours.mjs";
 import {applyOlosaunaJanuaryHours} from "./fi-olosauna-january-hours.mjs";
 import {applyLahtiFebruaryClosure} from "./fi-lahti-february-closure.mjs";
 import {applyHollolaSpringProgramme} from "./fi-hollola-spring-programme.mjs";
@@ -1347,6 +1348,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       ? "append-only" : "skip";
   })) candidate.generatedAt = checkedAt;
   if (applyDecemberReview(candidate, reviewedSeed, checkedAt)) candidate.generatedAt = checkedAt;
+  if (reviewedSeed && applyReviewedGrimseyProgramme(candidate,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyReviewedOrimattilaProgramme(candidate,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyPeurunkaHolidayProgramme(candidate,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyViiluHolidayProgramme(candidate,checkedAt)) candidate.generatedAt=checkedAt;

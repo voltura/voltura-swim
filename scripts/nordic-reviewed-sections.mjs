@@ -190,9 +190,10 @@ function addReviewedVenues(candidate, seed) {
 // non-empty basin inventory or apply another venue's reviewed overlay.
 function matchesReviewedIcelandDestination(adapter, facility, section, reviewedFacility, reviewed) {
   if (!adapter?.destination) return true;
-  if (adapter.destination(facility,section)) return !reviewed || adapter.destination(reviewedFacility,reviewed);
+  const matches = adapter.reviewedDestination ?? adapter.destination;
+  if (matches(facility,section)) return !reviewed || matches(reviewedFacility,reviewed);
   return Boolean(!section.pools?.length && reviewed?.pools?.length &&
-    adapter.destination(reviewedFacility,reviewed) && adapter.destination(facility,{...section,pools:reviewed.pools}));
+    matches(reviewedFacility,reviewed) && matches(facility,{...section,pools:reviewed.pools}));
 }
 
 // OPPKOK moved this venue's page. Repair its references without advancing

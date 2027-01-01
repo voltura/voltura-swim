@@ -298,6 +298,32 @@ const rows = [
     proof:"Oppvarma 25-meters innandørs symjebasseng Vasstemperatur 25-27 grader Stupebrett 1 meter, Stupetårn 3 og 5 meter Dame- og herregarderobar med eigne dusjanlegg Badstover",
     guidance:"Årdal kommune oppgir eitt oppvarma 25 m innandørs symjebasseng med varierande vasstemperatur 25–27 °C, stupeutstyr, garderobar og badstover. Anleggsregisteret stadfestar dette eksisterande bassenget. Eige varmt boblebad eller boblekar er ikkje ein del av det dokumenterte anlegget. Dette seier ikkje om vanlege massasjedyser finst; ny kontroll seinast 30. juni 2027."},
 
+  // Sandefjord current sole municipal pool plus delegated operator Stokke IL
+  // (2027-01-01T12:51:28.406Z digest dd82985f7765b286ff12fd2f4cdb4b8acfcdf648f0573dbd2d4b64f31a7010f9).
+  // Anleggsregisteret active sole named Bokemoa skole svømmebasseng ID16185,
+  // Sandefjord kommune owner/drifter, 59.221208,10.289163, length12 coarse
+  // vs owner 12.5m, width8, verified public search 12:40:49.310Z. No course inference.
+  {sectionId:"no-bokemoa-svommehall",
+    destination:["Bokemoa svømmehall","Stokke IL","3907","Bokemoa svømmehall","Frydenbergveien 14, 3160 Stokke","indoor",false],
+    website:"https://stokkeil.no/bokemoa-svommehall",
+    url:"https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/bokemoa-svommebasseng.1066.aspx",
+    checkedAt:"2027-01-01T12:51:28.406Z",digest:"29b29a513109c2c43e47d0a3cea47bbc414e566529556539ab930f2800b14ad6",
+    basin:["Svømmebasseng",12.5,[26,28],"temperatureRangeApproximate","teaching"],
+    proof:"Om svømmebassenget Svømmebassenget er 12,5 meter. Vanntemperatur: 27 grader C (+/- 1 grad).",
+    guidance:"Sandefjord kommune beskriver ett 12,5 m basseng (27 °C ± 1) og én badstue; Stokke IL bekrefter dette eksisterende bassenget, og Anleggsregisteret bekrefter det kommunale opplæringsbassenget. Eget varmt boblebasseng eller boblekar er ikke en del av det dokumenterte anlegget. Dette sier ikke om vanlige massasjedyser finnes; ny kontroll senest 30. juni 2027."},
+  // Existing named native accordion projection verified again 12:51:27.826Z;
+  // no new generic article request for this shared municipality URL.
+  // Active public registry sole exact Vestfossen Folkebad ID37758 owner/drifter
+  // Øvre Eiker kommune, 59.730212,9.869184, length17 rounded vs owner16.5;
+  // 12:38:37.888Z. Existing exact 16.5m named basin is retained.
+  {sectionId:"no-vestfossen-folkebad",
+    destination:["Vestfossen folkebad","Øvre Eiker kommune","3314","Vestfossen folkebad","Skolegata, 3320 Vestfossen","indoor",false],
+    url:"https://ovre-eiker.kommune.no/tjenester/kultur-og-fritid/idrett-og-aktivitet/svommehaller/",
+    checkedAt:"2027-01-01T12:51:27.826Z",ovreEikerDigest:"dccdb2a503f75e86f687f8b6efecc948112a382da1986169c459d7071ee80296",
+    basin:["Folkebadbasseng",16.5,28,"temperature","leisure"],
+    proof:"Basseng på 16,5 meter",
+    guidance:"Øvre Eiker kommune beskriver ett 16,5 m folkebadbasseng (28 °C) og badstue i Vestfossen. Anleggsregisteret bekrefter dette eksisterende bassenget. Eget varmt boblebasseng eller boblekar er ikke en del av det dokumenterte anlegget. Dette sier ikke om vanlige massasjedyser finnes; ny kontroll senest 30. juni 2027."},
+
 ];
 export const norwegianCoolPoolReviews=rows.map(({basin,basins,proof,guidance,...row})=>({
   ...row,website:row.website??row.url,until,norwegianCoolPoolValidTo:validTo,
@@ -322,9 +348,12 @@ export function recordNorwegianCoolPoolAbsence(section,review,source) {
   const pool=matching[0];
   const exactField=field==="temperature"
     ? pool.temperatureApproximate===undefined&&(Array.isArray(temp)?isDeepStrictEqual(pool.temperature,temp):pool.temperature===temp||isDeepStrictEqual(pool.temperature,[temp,temp]))
-    : field==="temperatureApproximate"&&pool.temperature===undefined&&pool.temperatureApproximate===temp;
+    : field==="temperatureApproximate"
+    ? pool.temperature===undefined&&pool.temperatureApproximate===temp
+    : pin.sectionId==="no-bokemoa-svommehall"&&field==="temperatureRangeApproximate"&&
+      pool.temperature===undefined&&pool.temperatureApproximate===undefined&&isDeepStrictEqual(pool.temperatureRangeApproximate,temp);
   if(pool.name!==name||pool.length!==length||pool.kind!==(kind??undefined)||(pool.quantity??1)!==1||
-      pool.swimLength!==undefined||pool.temperatureRangeApproximate!==undefined||pool.temperatureMinimum!==undefined||!exactField||
+      pool.swimLength!==undefined||(field!=="temperatureRangeApproximate"&&pool.temperatureRangeApproximate!==undefined)||pool.temperatureMinimum!==undefined||!exactField||
       pool.temperatureSource?.url!==temperatureUrl||!Number.isFinite(Date.parse(pool.temperatureSource?.checkedAt))||
       Date.parse(pool.temperatureSource.checkedAt)>Date.parse(source.checkedAt))return false;
   }

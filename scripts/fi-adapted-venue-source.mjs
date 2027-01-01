@@ -16,6 +16,35 @@ const registryRows=["Esteetön pysäköintimahdollisuus","Esteetön sisäänpä�
 // University of Jyväskylä, CC BY 4.0. In each case preserve the exact scope
 // and corroborate today's venue identity/continued facilities independently.
 export const adaptedAccessSpecs={
+  "fi-riihimaen-maauimala":{
+    name:"Riihimäen maauimala",owner:"Riihimäki",code:"694",address:"Salpausseläntie 16, 11100 Riihimäki",
+    website:"https://www.riihimaki.fi/ela-ja-voi-hyvin/liikunta/ulkoliikuntapaikat/maauimala/",point:[60.7416146574165,24.7684653288837],
+    environment:"outdoor",kind:"dated-outdoor-level-html",
+    url:"https://yle.fi/a/74-20138837",
+    primaryTitle:"Hyviä uutisia uimareille: liki kaksi vuotta remontissa ollut Riihimäen uimahalli avataan helmikuun lopussa | Kanta-Häme | Yle",
+    primaryHeading:"Hyviä uutisia uimareille: liki kaksi vuotta remontissa ollut Riihimäen uimahalli avataan helmikuun lopussa",
+    primaryPublished:"2025-01-23T17:08:55+02:00",
+    primaryEvidence:["Uimalan hissi on siirretty ja hissillä pääsee myös maauimalan tasolle, jonne on rakennettu ensi kesänä maauimalassa käyttöön otettava sauna."],
+    supplement:"https://www.epressi.com/tiedotteet/kaupungit-ja-kunnat/riihimaen-maauimala-aukeaa-3.-kesakuuta.html",
+    secondaryTitle:"Riihimäen maauimala aukeaa 3. kesäkuuta - ePressi",secondaryHeading:"Riihimäen maauimala aukeaa 3. kesäkuuta",
+    evidence:["Riihimäen kaupunki 1.6.2026, 13:15","Maauimalan tasolle rakennettu sauna on sekasauna ja saunominen tapahtuu uimapuku tai pyyhe päällä.","Maauimala sijaitsee osoitteessa Salpausseläntie 16 (siirry Riihimäen karttapalveluun)."],
+    seasonalClosure:{from:"2026-12-31",to:"2027-01-31",text:"Maauimalan kesäkausi 2026 päättyi 16.8. Talvikaudella uimahalli palvelee erikseen. Kauden 2027 aukioloa ei ole julkaistu.",url:"https://www.riihimaki.fi/ela-ja-voi-hyvin/liikunta/ulkoliikuntapaikat/maauimala/"},
+    note:"Ylen 23.1.2025 valmistunutta perusparannusta koskevassa uutisessa hissi on siirretty ja sillä pääsee maauimalan tasolle. Riihimäen kaupungin 1.6.2026 tiedote vahvistaa maauimalan ja sille rakennetun saunan käyttöönoton. Tämä koskee kulkua maauimalan tasolle, ei ulkoaltaisiin siirtymistä, saunan sisätiloja tai WC-/suihkutiloja. Varmista hissin nykyinen toimivuus ja kesäkauden 2027 aukiolo kaupungilta; maauimala on talvikaudella suljettu.",
+  },
+  "fi-villa-vihta-ikaalinen":{
+    name:"Villa Vihta",owner:"Saunaseura Löylynlyöjät ry",code:"143",address:null,
+    website:"https://www.saunafestivaalit.fi/villa-vihta/yleiset-vuorot",point:[61.77929,23.04471],
+    environment:"indoor",kind:"club-history-html",
+    url:"https://www.saunafestivaalit.fi/historiaa",
+    primaryTitle:"Historiaa · Saunaseura Löylynlyöjät Ry",primaryHeading:"Historiaa",
+    primaryEvidence:["Villa Vihta on Saunaseura Löylynlyöjät ry:n omistama, talkoovoimin rakennettu ja ylläpidetty sauna kauniilla Kyrösjärven rannalla. Sauna avattiin yleisölle 1.7.2020. Saunamme tuhoutui osittain kesän 2023 tulipalossa. Kokonainen vuosi saunaa remontoitiin. Villa Vihta avattiin komeasti pe 19.7.2024 kaikelle yleisölle saunafestareiden yhteydessä.",
+      "Villa Vihta sijaitsee Toivolansaaren leirialueella, mutta on täysin irrallinen toimija.",
+      "Villa Vihdasta löytyy iso, liki 30 paikkainen saunatila, naisille ja miehille omat isot pukuhuoneet ja suihkutilat sekä vessat (myös inva-wc). Yleistä tilaa on käytävä ja avokeittiö/ kokoustila/tupa."],
+    supplement:"https://www.saunafestivaalit.fi/villa-vihta/yleiset-vuorot",
+    secondaryTitle:"Yleiset vuorot · Saunaseura Löylynlyöjät Ry",secondaryHeading:"VILLA VIHDAN YLEISET VUOROT",
+    evidence:["VILLA VIHDAN YLEISET VUOROT","tervetuloa saunomaan"],
+    note:"Saunaseura Löylynlyöjien nykyisessä historiakuvauksessa kerrotaan, että tulipalon jälkeen 19.7.2024 uudelleen avatussa Villa Vihdan saunarakennuksessa on inva-WC. Esteetöntä kulkua saunahuoneeseen, lauteille tai veteen ei ole vahvistettu; tarkista tarvitsemasi järjestelyt toimijalta. Tieto ei koske erillistä Toivolansaaren leirintäaluetta.",
+  },
   "fi-nokian-kylpylahotelli-eden":{
     name:"Nokian kylpylähotelli Eden",owner:"",code:"536",address:"Paratiisikatu 2, 37120 Nokia",
     website:"https://www.scandichotels.com/fi/hotellit/scandic-eden-nokia/kylpyla",point:[61.4678827382423,23.5309348766811],
@@ -212,7 +241,7 @@ export const adaptedAccessSpecs={
 export function adaptedAccessSectionMatches(id,section){
   const r=adaptedAccessSpecs[id];
   return Boolean(r&&section&&section.id===id&&section.name===r.name&&(section.address??null)===r.address&&section.website===r.website&&section.environment===(r.environment??"indoor")&&
-    (r.point?nearby(section.location,r.point):section.location==null)&&!section.closure&&!section.nonPublicAccess&&Boolean(section.reservationOnly)===Boolean(r.reservationOnly)&&!section.memberSwimming);
+    (r.point?nearby(section.location,r.point):section.location==null)&&(!section.closure||r.seasonalClosure&&Object.keys(section.closure).length===Object.keys(r.seasonalClosure).length&&Object.entries(r.seasonalClosure).every(([k,v])=>section.closure[k]===v))&&!section.nonPublicAccess&&Boolean(section.reservationOnly)===Boolean(r.reservationOnly)&&!section.memberSwimming);
 }
 export function adaptedAccessMatches(id,facility,section){
   const r=adaptedAccessSpecs[id];
@@ -285,6 +314,18 @@ export function adaptedAccessPairFingerprint(id,url,data){
       !$("main a[href]").toArray().some(el=>el.attribs.href==="https://www.jarvela.fi/"&&visible($,$(el))))
       throw Error("Järvelä's municipal accessibility statement or exact venue changed");
     first=primary.digest;
+  }else if(r.kind==="dated-outdoor-level-html"){
+    const primary=nordicPageFingerprint(data.primary,r.url),$=load(data.primary),dated=$('head meta[property="article:published_time"]');
+    if(primary.canonical!==r.url||primary.title!==r.primaryTitle||!primary.headings.includes(r.primaryHeading)||dated.length!==1||
+       dated.attr("content")!==r.primaryPublished||!r.primaryEvidence.every(v=>primary.text.includes(v)&&visible($,$("p").filter((_,el)=>norm($(el).text())===v))))
+      throw Error("Riihimäki completed outdoor level elevator or precise historical date changed");
+    first=hash([primary.canonical,primary.title,r.primaryPublished,r.primaryEvidence]);
+  }else if(r.kind==="club-history-html"){
+    const primary=nordicPageFingerprint(data.primary,r.url),$=load(data.primary);
+    if(primary.canonical!==""&&primary.canonical!==r.url||primary.title!==r.primaryTitle||
+       !primary.headings.includes(r.primaryHeading)||!r.primaryEvidence.every(v=>primary.text.includes(v)&&visible($,$("p").filter((_,el)=>norm($(el).text())===v))))
+      throw Error("Villa Vihta operator post-rebuild adaptation or exact venue changed");
+    first=hash([r.url,primary.title,r.primaryEvidence]);
   }else if(r.kind==="municipal-spa-access-html"){
     const primary=nordicPageFingerprint(data.primary,r.url),$=load(data.primary),dated=$('head meta[property="article:published_time"]');
     if(primary.canonical!==r.url||primary.title!==r.primaryTitle||!primary.headings.includes(r.primaryHeading)||
@@ -385,6 +426,22 @@ export function adaptedAccessPairFingerprint(id,url,data){
      !r.evidence.every(v=>secondary.text.includes(v)))throw Error("Adapted venue current official evidence changed");
   if(r.kind==="lipas-neva"&&(secondary.canonical!==r.supplement||secondary.title!=="Neva-Lyly - Willi Karvia"||
     !secondary.headings.includes("Neva-Lyly")))throw Error("Neva-Lyly current local tourism identity changed");
+  if(r.kind==="dated-outdoor-level-html"){
+    const $=load(data.secondary);
+    if(secondary.canonical!==r.supplement||secondary.title!==r.secondaryTitle||!secondary.headings.includes(r.secondaryHeading)||
+       !visible($,$("h1").filter((_,el)=>norm($(el).text())===r.secondaryHeading))||
+       !r.evidence.slice(1).every(v=>$("p").toArray().some(el=>visible($,$(el))&&norm($(el).text()).includes(v))))
+      throw Error("Riihimäki municipal 2026 reopening and exact outdoor level changed");
+    return hash([first,secondary.canonical,secondary.title,r.secondaryHeading,r.evidence]);
+  }
+  if(r.kind==="club-history-html"){
+    const $=load(data.secondary);
+    if(secondary.canonical!==""&&secondary.canonical!==r.supplement||secondary.title!==r.secondaryTitle||
+       !secondary.headings.includes(r.secondaryHeading)||!visible($,$("h1").filter((_,el)=>norm($(el).text())===r.secondaryHeading)))
+      throw Error("Villa Vihta current public sauna venue changed");
+    // Current public identity is independent of holiday and tariff editions.
+    return hash([first,r.supplement,secondary.title,r.secondaryHeading,r.evidence]);
+  }
   if(r.kind==="municipal-tourism-interview-html"){
     const $=load(data.secondary),dated=$('head meta[property="article:published_time"]');
     if(secondary.canonical!==r.supplement||secondary.title!==r.secondaryTitle||
@@ -453,6 +510,8 @@ export async function readAdaptedAccessPair(id,url,fetchImpl){
 // The two observations per review were completed at these times; never
 // advance the initial proof timestamp on an offline catalogue build.
 const reviewed={
+  "fi-riihimaen-maauimala":["2027-01-01T13:07:59.746Z","06f22dff0abf6425582ee9029a06eff557e8ee7788bced0b425130bad50eda51"],
+  "fi-villa-vihta-ikaalinen":["2027-01-01T13:03:20.670Z","d2f3cab208cb874e85ec7af574891a9c3eb1f96c736d849f38ae5da5560d80e2"],
   "fi-nokian-kylpylahotelli-eden":["2027-01-01T10:24:24.000Z","ca08d180be6a6385ded45c30fea6d7c5011fa4e65d93d60b51a67d084778a9a5"],
   "fi-runnin-kylpyla":["2027-01-01T10:22:33.361Z","140dc42dfb88f308bfada646f284d80637bd4f5192b874ac388d0a45cab2d5f3"],
   "fi-koivurannan-saunalautta-oulu":["2027-01-01T10:10:13.008Z","636d9ec562e30a11d1a4a9a74ab0b7e7e8a050059d351bce535b51dfce0ece60"],
