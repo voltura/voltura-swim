@@ -874,10 +874,15 @@ export const saunaReviews = [
     code: "609",
     name: "Rauha Sauna & Lounge",
     environment: "mixed",
-    url: "https://rauhasauna.fi/sauna-ja-lounge/paasymaksut/",
-    proof: "fc68579f3e99c584e5e203ad45167aa3cdce287a164542974c9dab484448a157",
-    prior: "df9dfe371a461b2b75193a76a5ac1efbc3e89496f6ec62533f8c410e17b29ebb",
-    additionalPrior:["c28887048badeffb4eff9c859e6c4bc212a6ab89d4634aace0e0b4090a1dfd2c"],
+    // The operator's dedicated Finnish hours/contact page explicitly gives
+    // both the winter programme and all four New Year exceptions. Keep the
+    // independently owned admission page and migrate only reviewed hours.
+    website: "https://rauhasauna.fi/sauna-ja-lounge/paasymaksut/",
+    before: "https://rauhasauna.fi/sauna-ja-lounge/paasymaksut/",
+    url: "https://rauhasauna.fi/yhteystiedot/",
+    proof: "b5149388f8d7f1873b1f578ddb935d91700d976b5b096dcc1d3823c9031966be",
+    prior: "e58ddd33dec1266ff17f843099a8cc98c0498bfb866c597686bf6d2866e78527",
+    additionalPrior:["df9dfe371a461b2b75193a76a5ac1efbc3e89496f6ec62533f8c410e17b29ebb","c28887048badeffb4eff9c859e6c4bc212a6ab89d4634aace0e0b4090a1dfd2c"],
     through: "2027-01-31",
     sessions: [
       { label: "Yleinen saunavuoro", waterOpen:true, times: "15-22 7-10+15-22 15-22 15-22 15-23 11-18 11-22", notes: ["Lauantaisin avoinna klo 23 asti vain erillisellä ilmoituksella."] },

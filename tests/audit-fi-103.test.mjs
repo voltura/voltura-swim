@@ -62,6 +62,9 @@ function snapshot(review) {
 }
 
 test("reviewed Finnish visitor facts fill only the identified section, with the original proof date", () => {
+  // Include all actual visitor reviews on this date; later tests retain
+  // their historical midday clock for date-specific behaviours.
+  const now = "2026-12-31T23:59:59.999Z";
   const ids = new Set();
   for (const review of finnishVisitorReviews) {
     const { facility, section, catalogue } = snapshot(review);

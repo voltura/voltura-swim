@@ -51,8 +51,14 @@ test("Varberg's renovation is separate from the old tariff, and April does not i
   assert.deepEqual(calls, [project]);
   assert.deepEqual(section.hours, []);
   assert.equal(section.closure?.to, "2027-03-31");
+  assert.deepEqual(section.sources.hours, { url: owner, checkedAt: "" });
+  assert.deepEqual(section.sources.status, { url: project, checkedAt: clock });
+  const last = structuredClone(section);
+  await collectVarbergColdBath(section, last, async () => { throw Error("offline"); }, soft, "2027-01-04T10:00:00Z", "2027-01-04");
+  assert.deepEqual(section.sources.status, last.sources.status);
   await collectVarbergColdBath(section, section, reader, soft, clock, "2027-04-01");
   assert.deepEqual(calls, [project]);
   assert.deepEqual(section.hours, []);
   assert.equal(section.closure, undefined);
+  assert.equal(section.sources.status, undefined);
 });

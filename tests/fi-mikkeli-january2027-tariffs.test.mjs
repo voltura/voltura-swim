@@ -31,6 +31,13 @@ test("Mikkeli two shared Jan4 tariffs accept exact prior renewals but preserve c
  const slots=stableFinnishTariffSlots(reviews.map(x=>x.url),"document");
  const newUrl="https://mikkeli.fi/wp-content/uploads/2026/11/Liikuntapalveluiden-hinnasto-2027-1-1.pdf";
  assert.equal(slots.get(newUrl),15);
- assert.ok([...slots.values()].filter(slot=>slot===15).length<=2);
- // Global date-active slot balance is checked in fi-ticket-documents.test.mjs.
+ // Historical and successor tariffs can share a slot; cap the simultaneous
+ // document transfers, not the total number of distinct past/future URLs.
+ const slot15=reviews.filter(item=>slots.get(item.url)===15);
+ const dates=new Set(slot15.flatMap(item=>[item.from,item.through,item.through&&new Date(Date.parse(item.through)+86_400_000).toISOString().slice(0,10)]).filter(Boolean));
+ for(const day of dates){
+  const active=new Set(slot15.filter(item=>(!item.from||day>=item.from)&&(!item.through||day<=item.through)).map(item=>item.url));
+  assert.ok(active.size<=2,day+" slot 15 active URLs: "+active.size);
+ }
+ // Global date-active slot balance is also checked in fi-ticket-documents.test.mjs.
 });

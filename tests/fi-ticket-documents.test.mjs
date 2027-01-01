@@ -60,7 +60,8 @@ test("Finnish document reviews retain their actual observation and never extend 
       assert.equal(applyReviewedFinnishTicketDocuments(catalogue, at(1_800_000)), false);
       continue;
     }
-    const later = item.from && item.from > item.checkedAt.slice(0, 10);
+    const day = new Intl.DateTimeFormat("sv-SE", { timeZone:"Europe/Helsinki" });
+    const later = item.from && item.from > day.format(new Date(item.checkedAt));
     if (later) {
       assert.equal(applyReviewedFinnishTicketDocuments(catalogue, at(1_800_000)), false);
       assert.equal(applyReviewedFinnishTicketDocuments(catalogue, item.from + "T12:00:00Z"), false);

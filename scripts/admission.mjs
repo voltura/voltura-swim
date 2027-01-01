@@ -20,6 +20,9 @@ import { parseStockholmSwimPasses } from "./stockholm-swim-pass-admission.mjs";
 import { isTransientSourceError } from "./source-response.mjs";
 import { admissionVisible } from "../src/model.ts";
 import { ulricehamnPublicDayAdmission } from "./swedish-public-kallbad.mjs";
+import { cachedBorasApprovedAdmission, collectBorasApprovedAdmission } from "./boras-adopted-2027-admission.mjs";
+import { cachedFagerstaApprovedAdmission, collectFagerstaApprovedAdmission } from "./fagersta-adopted-2027-admission.mjs";
+import { cachedOsthammarApprovedAdmission, collectOsthammarApprovedAdmission } from "./osthammar-adopted-2027-admission.mjs";
 
 const headings = "h1,h2,h3,h4,h5,h6";
 const defaultRows = "tr,p,li";
@@ -326,6 +329,12 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
     if (rule.pdfTable && active) {
       values.prices = await readAdmissionPdf(bytes, rule.pdfTable);
     }
+  } else if (rule.format === "osthammarAdopted2027") {
+    if (active) values = await collectOsthammarApprovedAdmission(rule, fetchOfficial, today);
+  } else if (rule.format === "fagerstaAdopted2027") {
+    if (active) values = await collectFagerstaApprovedAdmission(rule, fetchOfficial, today);
+  } else if (rule.format === "borasAdopted2027") {
+    if (active) values = await collectBorasApprovedAdmission(rule, fetchOfficial, today);
   } else if (rule.format === "filbornaFaq" || rule.format === "filbornaNews") {
     if (active) values = await collectFilbornaAdmission(rule, fetchOfficial);
   } else if (active && rule.format === "hogbyDaySpa") {
@@ -421,7 +430,27 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
           throw error;
         }
       } : fetchOfficial;
-      const current = await trySource(`${facility.name} admission · ${rule.advertisedAt ?? rule.url}`, () => verifiedAdmission(rule, read, stamp, today));
+      const current = await trySource(`${facility.name} admission · ${rule.advertisedAt ?? rule.url}`, () => {
+        if (rule.format === "osthammarAdopted2027") {
+          if (section.id !== rule.osthammarVenue) throw Error("Incorrect Östhammar annual tariff attachment");
+          const matching = previousSections.get(section.id)?.admission?.filter(offer => offer.url === rule.url && offer.title === rule.title) ?? [];
+          const cached = matching.length === 1 ? cachedOsthammarApprovedAdmission(section.id, rule, matching[0], stamp, today) : undefined;
+          if (cached) return cached;
+        }
+        if (rule.format === "fagerstaAdopted2027") {
+          if (section.id !== "fagerstahallen") throw Error("Incorrect Fagersta annual tariff attachment");
+          const matching = previousSections.get(section.id)?.admission?.filter(offer => offer.url === rule.url && offer.title === rule.title) ?? [];
+          const cached = matching.length === 1 ? cachedFagerstaApprovedAdmission(section.id, rule, matching[0], stamp, today) : undefined;
+          if (cached) return cached;
+        }
+        if (rule.format === "borasAdopted2027") {
+          if (section.id !== rule.borasVenue) throw Error("Incorrect Borås annual tariff attachment");
+          const matching = previousSections.get(section.id)?.admission?.filter(offer => offer.url === rule.url && offer.title === rule.title) ?? [];
+          const cached = matching.length === 1 ? cachedBorasApprovedAdmission(section.id, rule, matching[0], stamp, today) : undefined;
+          if (cached) return cached;
+        }
+        return verifiedAdmission(rule, read, stamp, today);
+      });
       if (current !== undefined) return current;
       const matching = previousSections.get(section.id)?.admission?.filter(source => source.url === rule.url) ?? [];
       const previous = matching.find(source => source.title === rule.title)

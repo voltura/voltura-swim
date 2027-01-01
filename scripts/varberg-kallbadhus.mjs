@@ -52,6 +52,13 @@ export async function collectVarbergColdBath(section, prior, fetchOfficial, tryS
   delete section.closure;
   if (holidayCheck === true || (holidayCheck === undefined && oldClosure?.url === varbergColdBathProject &&
       oldClosure.from === closedFrom && oldClosure.to === closedTo)) section.closure = projectClosure;
+  // A confirmed renovation is status evidence; it cannot refresh expired ordinary hours.
+  const oldStatus = prior?.sources?.status;
+  if (today >= closedFrom && today <= closedTo && section.closure) {
+    if (holidayCheck === true) section.sources.status = { url: varbergColdBathProject, checkedAt };
+    else if (oldStatus?.url === varbergColdBathProject && oldStatus.checkedAt) section.sources.status = oldStatus;
+  } else if (section.sources.status?.url === varbergColdBathProject) delete section.sources.status;
+
 
   const verified = today >= from && today <= to ? await trySource(varbergColdBathPdf, async () => {
     const $ = load(await fetchOfficial(varbergColdBathOwner));

@@ -170,9 +170,11 @@ async function requestSource(url, options, request) {
 }
 
 // The municipal guidance for Landbadet (11,428,573 bytes) and Norsjö
-// (11,943,264 bytes) appears in these long public documents.
+// (11,943,264 bytes), and Östhammar adopted tariffs (11,513,961 bytes),
+// appear in these exact long public documents.
 // Bound them by the existing text limit, with the normal PDF cap elsewhere.
 const largeVisitorDocuments = new Set([
+  "https://www.osthammar.se/globalassets/dokument/moteshandlingar/kommunfullmaktige/2026/2026-12-15/protokoll-kf-2026-12-15.pdf",
   "https://www.uddevalla.se/download/18.41021bd81a04241005f6093/1788504836960/Kultur%20och%20fritidsn%C3%A4mndens%20kallelse%2010%20september%202026.pdf",
   "https://norsjo.se/wp-content/uploads/2022/10/samtalsunderlag-om-simning-och-bad-a5-folder.pdf",
 ]);
@@ -180,7 +182,13 @@ const largeVisitorDocuments = new Set([
 export async function readSourceResponse(response, format) {
   const municipalPdf = format === "bytes" && response.status === 200 && largeVisitorDocuments.has(response.url)
     && /^application\/pdf(?:;|$)/iu.test(response.headers.get("content-type") ?? "");
-  const limit = format === "bytes" && !municipalPdf ? 10_000_000 : 12_000_000;
+  // Only this exact adopted municipal meeting attachment is 15,723,074
+  // bytes. Its collector checks the reviewed SHA-256 and reuses genuine
+  // proof for up to 23 hours; no broader byte limit or extra retries.
+  const borasTariff = format === "bytes" && response.status === 200 &&
+    response.url === "https://www.boras.se/download/18.320be1bb1a0862bc6e0501ef/1790232363014/Fritids-%20och%20folkh%C3%A4lson%C3%A4mnden%202026-09-22%20handlingar.pdf" &&
+    /^application\/pdf(?:;|$)/iu.test(response.headers.get("content-type") ?? "");
+  const limit = borasTariff ? 16_000_000 : format === "bytes" && !municipalPdf ? 10_000_000 : 12_000_000;
   const reader = response.body?.getReader();
   const chunks = [];
   let total = 0;

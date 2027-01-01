@@ -1,5 +1,25 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  // Exact equipment announced after Valle's renovation, separate from the
+  // already recorded timetable and adult/child public visitor restrictions.
+  { sectionId:"no-valle-kultursenter-symjehall",website:"https://www.valle.kommune.no/tenester/kultur-og-fritid/fritidsbading-og-badstova/",
+    destination:["Valle kultursenter symjehall","Valle kommune","4221","Valle kultursenter symjehall","Harstadvegen 67, 4747 Valle","indoor",false],
+    url:"https://www.valle.kommune.no/aktuelt/hypermoderne-teknologi-i-valle-kultursenter.7987.aspx",
+    checkedAt:"2026-12-31T23:49:40.763Z",digest:"3bbd76a3795385fd77a9ac5f04e4b0c2215d12145ffbce94d29db2dcf3422269",
+    amenities:{accessible:"Til bassenget er det også kjøpt inn bassengheis for rørslehemma, den kan lyfte 150 kg og er oppladbar."},
+    amenityGuidance:{accessible:"Kommunen oppgir bassengheis for rørslehemma (maks 150 kg). Avklar aktuelle assistansebehov med kommunen før besøket."} },
+  { sectionId:"no-bykle-samfunnshus-symjehall",website:"https://bykle.friskus.com/events/54d6bded-d2ac-4f73-b6c5-de7e23529513",
+    destination:["Bykle samfunnshus symjehall","Bykle kommune","4222","Bykle samfunnshus symjehall","Sarvsvegen 18, 4754 Bykle","indoor",false],
+    url:"https://img5.custompublish.com/getfile.php/4752999.2245.kzjnjp7s7z7l7a/Lokaler%2Bi%2BBykle%2Bsamfunnshus%2B-%2Binfo%2Bog%2Bbilder.pdf",
+    checkedAt:"2026-12-31T23:50:18.318Z",digest:"a02eb166b027a12ab94d0b03e9a8cd52c4460d8f76c5c18fd887ab00031f40e4",pdfPage:6,
+    amenities:{sauna:"BASSENG OG BADSTOGE"},
+    amenityGuidance:{sauna:"Kommunens romoversikt oppgir badstove i bassengdelen. Stadfest om badstova er open under den aktuelle folkebadinga."} },
+  { sectionId:"no-bykle-samfunnshus-symjehall",website:"https://bykle.friskus.com/events/54d6bded-d2ac-4f73-b6c5-de7e23529513",
+    destination:["Bykle samfunnshus symjehall","Bykle kommune","4222","Bykle samfunnshus symjehall","Sarvsvegen 18, 4754 Bykle","indoor",false],
+    url:"https://img5.custompublish.com/getfile.php/4752999.2245.kzjnjp7s7z7l7a/Lokaler%2Bi%2BBykle%2Bsamfunnshus%2B-%2Binfo%2Bog%2Bbilder.pdf",
+    checkedAt:"2026-12-31T23:50:18.318Z",digest:"a02eb166b027a12ab94d0b03e9a8cd52c4460d8f76c5c18fd887ab00031f40e4",pdfPage:5,
+    amenities:{gym:"Treningsrom for drop in trening utanom faste aktivitetar."},
+    amenityGuidance:{gym:"Separat trimrom i samfunnshuset, utanom faste aktivitetar. Avklar adgangsavtale og gjeldande aldersgrenser med kultur og fritid; ikkje del av bassengbilletten."} },
   // Existing Stavanger tariff articles independently document visitor
   // equipment and payment. Append narrow guidance without changing the
   // positive filter, existing price, or the other note's source receipt.
@@ -2391,5 +2411,12 @@ export const norwegianVisitorReviews = [
     digest:"acd21633000a1db889484ac99c911666d4bbb6141ca3e0e8e9ea79c53383d952",
     visitLinkTitle:"Anleggsregisteret – søk på anleggsnr. 51814",visitProof:"Sørlandsbadet 25m basseng · anleggsnummer 51814",
   },
+
+  { sectionId:"no-nesodden-folkebad",website:"https://nesodden.friskus.com/events/2a14f6c6-f27c-466a-8043-37bf2d5416e4",
+    destination:["Nesodden folkebad","Nesodden kommune","3212","Nesodden folkebad","Bjørnemyrveien 11, 1453 Bjørnemyr","indoor",false],
+    url:"https://www.sjostjerna.com/svommeskolen/",
+    checkedAt:"2026-12-31T23:54:16.184Z",digest:"e28f45c2087eee9e837b1f520d90d053790e0e231322a58c044d8bc7c000aa70",
+    amenities:{classes:"Svømmeskole på Sunnaas og Myklerud er åpen for kontinuerlig påmelding på Trygg-i-vann kursportalen."},
+    amenityGuidance:{classes:"Sjøstjerna SLK tilbyr svømmeskole i bassenget på Sunnaas med kvalifiserte instruktører. Velg Sunnaas ved påmelding; Myklerud er et annet basseng. Ikke ordinært folkebad."} },
 
 ];

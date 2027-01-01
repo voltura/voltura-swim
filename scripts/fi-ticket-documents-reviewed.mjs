@@ -2624,4 +2624,32 @@ export const finnishTicketDocumentReviews = [
       ],
     },
   },
+  // HEL 2026-017207, § 46, 19.11.2026: the approved 2027 municipal tariff
+  // separately names both Pihlajasaari rental saunas in the current-year
+  // inclusive-tax column (PDF pages 8 and 9). Do not extend 2026 booking dates.
+  ...[
+    {section:"fi-pihlajasaaren-aalto-sauna-helsinki",name:"Aalto-sauna (Pihlajasaari)",address:"Itäinen Pihlajasaari, Helsinki",
+      formerDigest:"cdce9478f7c84a97a1317752c157fd0576674ef362e3592d157a8a43a075ba00",
+      offer:{title:"Aalto-saunan vuokra 2027",scope:"Tilaussauna (kesäkausi)",prices:["32 € / tunti"],
+        terms:["Kaupungin vuodelle 2027 vahvistama tilaussaunan tuntihinta arvonlisäveroineen.",
+          "Ei yleisövuoroja. Vuoden 2027 tarkat saunavuorot ja varauskesto eivät vielä ole vahvistettuja; tarkista Varaamosta."]}},
+    {section:"fi-pihlajasaaren-rantasauna-helsinki",name:"Rantasauna (Pihlajasaari)",address:"Pihlajasaari, Helsinki",
+      formerDigest:"3457ce473ea6b51af261e5942fa248a6f3bf5d498f3b8a67600a4f01cd4dc726",
+      offer:{title:"Rantasaunan vuokra 2027",scope:"Tilaussauna (kesäkausi)",prices:["54 € / tunti, vähintään 3 tuntia (162 €)"],
+        terms:["Kaupungin vuodelle 2027 vahvistama tilaussaunan tuntihinta arvonlisäveroineen.",
+          "Ei yleisövuoroja. Vuoden 2027 tarkat saunavuorot eivät vielä ole vahvistettuja; tarkista Varaamosta."]}},
+  ].map(item=>({
+    market:"fi",owner:item.name,operator:"Helsingin kaupunki",code:"091",environment:"indoor",reservationOnly:true,
+    website:"https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/saaret/pihlajasaari",
+    listing:"https://paatokset.hel.fi/fi/asia/hel-2026-017207/a9e27b86-dba1-c019-847c-a1f760b00000",
+    url:"https://ahjojulkaisu.hel.fi/60281E97-4672-CCD1-8F73-A1E9DCF00001.pdf",type:"application/pdf",
+    sha256:"3983f8a07c3cb2604ce6793b0f73965c34a7592dcaf34f9e07b2d86074d78a66",
+    digest:"ff6c7bf055082253502355842ca09c6fcab53fb9e99b35a8fddb16a3fb860a1c",
+    checkedAt:"2026-12-31T23:34:08.031Z",verifiedAt:"2026-12-31T23:34:08.999Z",
+    from:"2027-01-01",through:"2027-12-31",
+    evidence:["Toimialajohtaja päätti toimialan hinnastosta","vuodelle 2027 liitteiden 1–12 mukaisesti",
+      "6. Liikuntapalvelukokonaisuus_hinnasto 2027 SwimTicketDocumentLink"],
+    formerUrl:"https://www.hel.fi/fi/uutiset/kaunissaaren-ja-pihlajasaaren-mokit-huvilat-ja-saunat-varataan-varaamosta",
+    ...item,
+  })),
 ];

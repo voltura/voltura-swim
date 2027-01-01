@@ -1,5 +1,19 @@
 // Individual basin details as shown on the operator page at the listed review date.
 export const norwegianPoolReviews = [
+  // Municipal room inventory names the same operating Bykle community hall.
+  // Its current organizer calendar confirms the venue, not the measurements.
+  { sectionId:"no-bykle-samfunnshus-symjehall",website:"https://bykle.friskus.com/events/54d6bded-d2ac-4f73-b6c5-de7e23529513",
+    destination:["Bykle samfunnshus symjehall","Bykle kommune","4222","Bykle samfunnshus symjehall","Sarvsvegen 18, 4754 Bykle","indoor",false],
+    url:"https://img5.custompublish.com/getfile.php/4752999.2245.kzjnjp7s7z7l7a/Lokaler%2Bi%2BBykle%2Bsamfunnshus%2B-%2Binfo%2Bog%2Bbilder.pdf",
+    checkedAt:"2026-12-31T23:50:18.318Z",digest:"a02eb166b027a12ab94d0b03e9a8cd52c4460d8f76c5c18fd887ab00031f40e4",pdfPage:6,
+    inventory:[],pools:[{name:"Symjebasseng",add:true,measuredLength:12.5,width:8,proof:"Basseng på 12,5 x 8 meter"}] },
+  // One basin's operator describes a weekly heating pattern, not a second
+  // warmer basin or constant exact 32°C. The existing note explains it.
+  { sectionId:"no-velledalen-symjehall",
+    destination:["Velledalen Symjehall","Driftsstyret Velledalen Symjehall","1528","Velledalen Symjehall","Vallavegen 243, 6220 Straumgjerde","indoor",false],
+    url:"https://symjehall.satli.net/index.html",
+    checkedAt:"2026-12-31T23:49:40.881Z",digest:"400eb7bf69822c29807e2ef452e56e425ed55a3c8e27828091a426895fc0de2f",
+    inventory:[],pools:[{name:"Symjebasseng",add:true,temperatureRangeApproximate:[28,32],proof:"Laurdagar og søndagar blir vatnet varma opp til 32 grader. På vekedagane ligg temperaturen på ca 28 grader."}] },
   // Senja municipality’s 2023–26 sector plan, p. 11, names these already
   // existing 12.5 m basins; the current operator directory confirms their
   // identities. Geometry is durable, not evidence of present-day opening,

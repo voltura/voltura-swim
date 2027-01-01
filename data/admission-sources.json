@@ -432,6 +432,17 @@
     {
       "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/taxorochavgifter2026badhussimhallar/taxorochavgifter2026stadsparksbadet.4.15e7a81f18af3fa5d90d8.html",
       "title": "Badkort som även gäller på Alidebergsbadet"
+    },
+    {
+      "url": "https://www.boras.se/download/18.320be1bb1a0862bc6e0501ef/1790232363014/Fritids-%20och%20folkh%C3%A4lson%C3%A4mnden%202026-09-22%20handlingar.pdf#page=180",
+      "title": "Beslutad entrétaxa 2027",
+      "heading": "Entré",
+      "format": "borasAdopted2027",
+      "borasVenue": "alidebergsbadet",
+      "prices": true,
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 3
     }
   ],
   "allehallen": [
@@ -544,6 +555,17 @@
       ],
       "priceRows": "^Bad/ ggr",
       "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://www.osthammar.se/globalassets/dokument/moteshandlingar/kommunfullmaktige/2026/2026-12-15/protokoll-kf-2026-12-15.pdf#page=196",
+      "title": "Beslutad entrétaxa 2027",
+      "heading": "Dagsinträde",
+      "format": "osthammarAdopted2027",
+      "osthammarVenue": "alundabadet",
+      "prices": true,
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 5
     }
   ],
   "almunge-simhall": [
@@ -1673,6 +1695,17 @@
       "validTo": "2026-12-31",
       "caption": "Ordinarie priser",
       "priceColumn": "Engångsbiljett"
+    },
+    {
+      "url": "https://www.boras.se/download/18.320be1bb1a0862bc6e0501ef/1790232363014/Fritids-%20och%20folkh%C3%A4lson%C3%A4mnden%202026-09-22%20handlingar.pdf#page=177",
+      "title": "Beslutad entrétaxa 2027",
+      "heading": "Entré",
+      "format": "borasAdopted2027",
+      "borasVenue": "boras-simarena",
+      "prices": true,
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 8
     }
   ],
   "borgholms-kallbadhus": [
@@ -2653,6 +2686,16 @@
       ],
       "priceRows": "^Enkelbiljett \\(",
       "terms": "Barn 0–2 år går in gratis"
+    },
+    {
+      "url": "https://docs.netpublicator.com/api/public/r72030401/document/e78e1bc1c7d77ed6c556-cc1a-49aa-a02f-f18692733767?hash=fbe00a3f5f36102-529b787fb1479824645-c4b44e6b575310416260-99bb4f05692110416279#page=1",
+      "title": "Beslutad entrétaxa 2027",
+      "heading": "Bad",
+      "format": "fagerstaAdopted2027",
+      "prices": true,
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 5
     }
   ],
   "falkenberg-strandbad": [
@@ -3246,6 +3289,17 @@
       ],
       "priceRows": "^Bad/ ggr",
       "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://www.osthammar.se/globalassets/dokument/moteshandlingar/kommunfullmaktige/2026/2026-12-15/protokoll-kf-2026-12-15.pdf#page=196",
+      "title": "Beslutad entrétaxa 2027",
+      "heading": "Dagsinträde",
+      "format": "osthammarAdopted2027",
+      "osthammarVenue": "gimo-simhall",
+      "prices": true,
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 5
     }
   ],
   "gislebadet": [
@@ -8030,6 +8084,17 @@
       ],
       "priceRows": "^Bad/ ggr",
       "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://www.osthammar.se/globalassets/dokument/moteshandlingar/kommunfullmaktige/2026/2026-12-15/protokoll-kf-2026-12-15.pdf#page=196",
+      "title": "Beslutad entrétaxa 2027",
+      "heading": "Dagsinträde",
+      "format": "osthammarAdopted2027",
+      "osthammarVenue": "osterbybruks-simhall",
+      "prices": true,
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 5
     }
   ],
   "osterlenbadet": [
@@ -9494,6 +9559,17 @@
       "rows": "tr",
       "priceColumn": "Engångsbiljett",
       "priceRows": "^(?:Vuxen|Ungdom|Barn|Familjebad|Studerande|Ålderspensionärer)"
+    },
+    {
+      "url": "https://www.boras.se/download/18.320be1bb1a0862bc6e0501ef/1790232363014/Fritids-%20och%20folkh%C3%A4lson%C3%A4mnden%202026-09-22%20handlingar.pdf#page=175",
+      "title": "Beslutad entrétaxa 2027",
+      "heading": "Entré",
+      "format": "borasAdopted2027",
+      "borasVenue": "stadsparksbadet",
+      "prices": true,
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 8
     }
   ],
   "starby-spa": [

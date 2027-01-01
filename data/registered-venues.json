@@ -19923,6 +19923,18 @@
     ],
     "amenitiesPages": [
       {
+        "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/minisim.html",
+        "selector": "main:has(h1:contains(\"Minisim\")) .sv-text-portlet-content:has(p:contains(\"Minisim vt 2027\")):has(p:contains(\"Kurs 2: Vecka 15-22\")) > p:contains(\"Plats och dag: Hertsö badhus på onsdagar\")",
+        "visibleOnly": true,
+        "keys": [
+          "classes"
+        ],
+        "evidence": {
+          "classes": "^Plats och dag: Hertsö badhus på onsdagar$"
+        },
+        "validTo": "2027-06-06"
+      },
+      {
         "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/babysim.html",
         "selector": "main:has(h1:contains(\"Babysim\")) .sv-text-portlet-content:has(a[href=\"https://lulea.entryevent.se/membersapp/sv\"]) > p:contains(\"Hertsö badhus vecka 14-21\")",
         "keys": [
@@ -22202,6 +22214,18 @@
   {
     "id": "bassangen-pa-hedens-by",
     "amenitiesPages": [
+      {
+        "url": "https://boka.aquabarn.se/bokning/kurstyper/13",
+        "selector": "main:has(h1:contains(\"Välj bassäng\")):has(p:contains(\"Bröstsimskola 5-8 år\")) div.card:has(> div.card-header > h3:contains(\"Hönö Hedens by HÖNÖ - Varmbassäng\")):has(> div.card-header > p:contains(\"Strandvägen 35, 475 40, Hönö\")) li div:contains(\"14 mars–9 maj 2027\")",
+        "visibleOnly": true,
+        "keys": [
+          "classes"
+        ],
+        "evidence": {
+          "classes": "14 mars[–-]9 maj 2027"
+        },
+        "validTo": "2027-05-09"
+      },
       {
         "url": "https://www.spfseniorerna.se/distrikt/vgvastradistriktet/foreningslista/spf-seniorerna-tio-oar-i-ockero-kommun/aktiviteter/vattengympa/",
         "validTo": "2026-12-31",
@@ -69379,6 +69403,11 @@
       "prefixes": { "Privat massagepool": "I vår privata relaxavdelning kan du njuta av en massagepool med " }
     },
     "spaAmenityPages": [{
+      "url": "https://www.hestraviken.se/aktiviteter/litet-gym-pa-hestraviken-hotell-smaland/",
+      "selector": "html:has(head link[rel=canonical][href='https://www.hestraviken.se/aktiviteter/litet-gym-pa-hestraviken-hotell-smaland/']):has(h1:contains('Gym')):has(p:contains('Gymmet är tillgängligt utan extra kostnad för våra hotellgäster')) p:contains('Som gäst hos oss har du tillgång till vårt minigym, beläget i Herrgårdsvillan.')",
+      "keys": ["gym"],
+      "evidence": { "gym": "^Som gäst hos oss har du tillgång till vårt minigym, beläget i Herrgårdsvillan[.]" }
+    }, {
       "url": "https://www.hestraviken.se/aktiviteter/privat-massagepool-bastu-hestraviken-smaland/",
       "selector": "p:contains('I vår privata relaxavdelning kan du njuta av en massagepool med')",
       "keys": ["sauna", "hotTub", "relaxArea"],
@@ -69399,6 +69428,14 @@
       ]
     },
     "visitPages": [{
+      "url": "https://www.hestraviken.se/aktiviteter/litet-gym-pa-hestraviken-hotell-smaland/",
+      "title": "Gym i Herrgårdsvillan",
+      "selector": "html:has(head link[rel=canonical][href='https://www.hestraviken.se/aktiviteter/litet-gym-pa-hestraviken-hotell-smaland/']):has(h1:contains('Gym')):has(p:contains('Som gäst hos oss har du tillgång till vårt minigym, beläget i Herrgårdsvillan.')) p:contains('Gymmet är tillgängligt utan extra kostnad för våra hotellgäster')",
+      "rules": [{
+        "pattern": "^Gymmet är tillgängligt utan extra kostnad för våra hotellgäster och är öppet till kl 21[.]00$",
+        "text": "Herrgårdsvillans gym ingår för hotellgäster. Gymtillträde vid enbart privat relax är inte bekräftat."
+      }]
+    }, {
       "url": "https://www.hestraviken.se/aktiviteter/privat-massagepool-bastu-hestraviken-smaland/",
       "title": "Barn i Herrgårdsvillans privata relax",
       "selector": "h2:contains('Privat badupplevelse för hela familjen') + .text-content > p",

@@ -10,6 +10,7 @@ import { recoverSkeidalaugTemperature } from "./is-skeidalaug-temperature-recove
 import { applyKlausturHotTubNotice } from "./iceland-klaustur-hot-tub-notice.mjs";
 import { retireExpiredIcelandicPriceNotes } from "./iceland-expired-price-notes.mjs";
 import { isDeepStrictEqual } from "node:util";
+import { norwegianJan1AlternateVisitorReviews } from "./norwegian-jan1-alternate-visitor-reviews.mjs";
 import { norwegianSupplementAmenities } from "./norwegian-supplement-reviews.mjs";
 import { danishDestinationAmenities } from "./danish-destination-reviews.mjs";
 import { icelandOperatorAmenities } from "./iceland-operator-reviews.mjs";
@@ -22,7 +23,7 @@ import { norwegianVisitorReviews } from "./norwegian-visitor-reviews.mjs";
 import { icelandVisitorReviews } from "./iceland-visitor-reviews.mjs";
 
 export const nordicVisitorReviews = Map.groupBy([...danishVisitorReviews, ...danishDestinationAmenities, ...norwegianVisitorReviews,
-  ...norwegianSupplementAmenities, ...icelandVisitorReviews, ...icelandOperatorAmenities, ...icelandCurrentVisitorAccess, ...icelandDirectoryVisitorBatch, ...icelandWorldClassGymReviews, ...alandLappoReviews, ...alandPoolVisitorReviews, ...alandInventoryReviews, ...icelandCapitalVisitorReviews],
+  ...norwegianSupplementAmenities, ...norwegianJan1AlternateVisitorReviews, ...icelandVisitorReviews, ...icelandOperatorAmenities, ...icelandCurrentVisitorAccess, ...icelandDirectoryVisitorBatch, ...icelandWorldClassGymReviews, ...alandLappoReviews, ...alandPoolVisitorReviews, ...alandInventoryReviews, ...icelandCapitalVisitorReviews],
   review => review.sectionId);
 
 // These are individual, dated observations. A timetable refresh cannot

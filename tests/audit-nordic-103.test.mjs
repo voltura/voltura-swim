@@ -25,6 +25,7 @@ import { applyNordicReviewedArticle, nordicReviewedArticles } from "../scripts/n
 import { applyNordicPoolReview, nordicPoolReviews, recordNordicPoolReview } from "../scripts/nordic-reviewed-pools.mjs";
 import { applyNordicTicketReview, nordicTicketReviews, recordNordicTicket } from "../scripts/nordic-reviewed-tickets.mjs";
 import { applyNordicVisitorReview, recordNordicVisitorFacts } from "../scripts/nordic-reviewed-visitor-facts.mjs";
+import { isNordicReviewDestination } from "../scripts/nordic-review-destination.mjs";
 import { applyNordicContactReview } from "../scripts/nordic-reviewed-contacts.mjs";
 import { applyReviewedSections } from "../scripts/nordic-reviewed-sections.mjs";
 import { validateMarketCatalogue } from "../scripts/market-catalogue.mjs";
@@ -121,6 +122,8 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
   test(seed.market + " section-specific operator evidence only fills unknown answers", () => {
     const seen = new Set();
     for (const review of reviews) {
+      // A late-evening observation cannot be applied at the older common test clock.
+      const observed = new Date(Math.max(Date.parse(after), Date.parse(review.checkedAt))).toISOString();
       const owner = seed.facilities.find(f => f.id === (review.facilityId ?? review.sectionId));
       const entry = { facility: owner, section: owner.sections.find(s => s.id === review.sectionId) };
       const draft = structuredClone(owner);
@@ -138,10 +141,16 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
       const links = structuredClone(section.visit?.links);
       for (const key of Object.keys(review.amenities ?? {})) section.amenities[key] = { available: null };
       assert.equal(apply(before), false);
+      if (Date.parse(review.checkedAt) > Date.parse(after)) {
+        const early = new Date(Date.parse(review.checkedAt)-1).toISOString();
+        assert.equal(isNordicReviewDestination(seed.market,draft,section,entry,review,early),false);
+        if (review.digest) assert.ok(!nordicReviewedArticles(seed.market,draft,early,true)
+          .some(page=>page.rules.includes(review)));
+      }
       section.website = "https://example.org/";
-      assert.equal(apply(after), false);
+      assert.equal(apply(observed), false);
       section.website = entry.section.website;
-      assert.equal(apply(after), true, section.id);
+      assert.equal(apply(observed), true, section.id);
       if (linkOnly) {
         const linkedReviews = seed.market === "dk" ? [...reviews, ...danishDestinationAmenities] : reviews;
         const extra = linkedReviews.filter(other => other.sectionId === review.sectionId && other.visitLinkTitle &&
@@ -183,7 +192,7 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
         section.amenities[key].available = !section.amenities[key].available;
       }
       const result = structuredClone(draft);
-      assert.equal(apply(after), false, section.id + " " + review.url);
+      assert.equal(apply(observed), false, section.id + " " + review.url);
       assert.deepEqual(draft, result);
     }
   });
@@ -437,16 +446,22 @@ for (const catalogue of [denmark, norway, iceland]) {
         // Verify a superseded evidence edition during its own valid
         // observation period; a later independently verified edition of
         // the same basin may otherwise win on an unproven test basin.
-        const at = rule.until && Date.parse(rule.until) <= Date.parse(after)
-          ? new Date(Date.parse(rule.until) - 1).toISOString() : after;
+        const observed = new Date(Math.max(Date.parse(after), Date.parse(rule.checkedAt))).toISOString();
+        if (Date.parse(rule.checkedAt) > Date.parse(after)) {
+          const early = new Date(Date.parse(rule.checkedAt)-1).toISOString();
+          assert.equal(isNordicReviewDestination(market,facility,section,entry,rule,early),false,id);
+          assert.ok(!nordicReviewedArticles(market,facility,early,true).some(page=>page.rules.includes(rule)),id);
+        }
+        const at = rule.until && Date.parse(rule.until) <= Date.parse(observed)
+          ? new Date(Date.parse(rule.until) - 1).toISOString() : observed;
         assert.equal(apply(at), true, id);
         const result = structuredClone(section);
         assert.equal(apply(at), false, id);
         assert.deepEqual(section, result, id);
-        if (at !== after) {
+        if (at !== observed) {
           // A newer edition may not restamp the already proven historical
           // basin through a static seed application.
-          assert.equal(apply(after), false, id);
+          assert.equal(apply(observed), false, id);
           assert.deepEqual(section, result, id);
           assert.ok(!nordicReviewedArticles(market, facility, rule.until, true)
             .some(page => page.rules.includes(rule)), id);
@@ -622,8 +637,14 @@ for (const seed of [denmark, norway, iceland]) {
         section.website = entry.section.website;
         // A superseded edition can end before the common test clock.
         // Test the historical rule while it was valid, not after its cutoff.
-        const at = rule.from ?? (rule.until && Date.parse(rule.until) <= Date.parse(after)
-          ? new Date(Date.parse(rule.until) - 1).toISOString() : after);
+        const observed = new Date(Math.max(Date.parse(after), Date.parse(rule.checkedAt))).toISOString();
+        if (Date.parse(rule.checkedAt) > Date.parse(after)) {
+          const early = new Date(Date.parse(rule.checkedAt)-1).toISOString();
+          assert.equal(isNordicReviewDestination(seed.market,draft,section,entry,rule,early),false,id);
+          assert.ok(!nordicReviewedArticles(seed.market,draft,early,true).some(page=>page.rules.includes(rule)),id);
+        }
+        const at = rule.from ?? (rule.until && Date.parse(rule.until) <= Date.parse(observed)
+          ? new Date(Date.parse(rule.until) - 1).toISOString() : observed);
         if (rule.from) {
           const early = new Date(Date.parse(rule.from) - 1).toISOString();
           const planned = date => nordicReviewedArticles(seed.market, draft, date, true)
@@ -648,7 +669,7 @@ for (const seed of [denmark, norway, iceland]) {
         }
         assert.deepEqual(section.admission, [{ url: rule.url, checkedAt: rule.from ?? rule.checkedAt, ...rule.offer }], id);
         assert.ok(rule.proofs.length && rule.offer.prices.length && rule.offer.scope.trim());
-        assert.equal(apply(after), false);
+        assert.equal(apply(observed), false);
         const source = { url: rule.url, checkedAt: at };
         assert.equal(recordNordicTicket(section, rule, source, true), true);
         assert.equal(section.admission[0].checkedAt, at);

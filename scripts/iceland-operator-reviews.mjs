@@ -2,6 +2,77 @@ import {icelandLateOperatorFacts} from "./iceland-late-operator-facts.mjs";
 // Dated, section-specific observations. The recurring check requires the same
 // operator, venue and complete visible article before updating its date.
 export const icelandOperatorAmenities = [
+  // Dining on the exact hotel property, separately from spa admission.
+  // Never claim that café service is inside the bathing area or that
+  // independently published restaurant hours establish spa access.
+  {
+    sectionId:"is-hvanndalir-spa",destination:["Hvanndalir Lodge – heilsulind","Hvanndalir Lodge","6250","Hvanndalir Lodge – heilsulind","Aðalgata 14, 625 Ólafsfjörður","mixed",false],
+    website:"https://hvanndalir.is/is/",url:"https://hvanndalir.is/",
+    checkedAt:"2026-12-31T23:48:18.530Z",digest:"d579e5a31dc79f068cc468902b83b608cdc136180761ad3d069629a58f88aa19",
+    amenities:{cafe:"At our restaurant, we offer a seasonal menu"},
+    amenityGuidance:{cafe:"Veitingastaður hótelsins býður árstíðabundinn matseðil og tekur við borðapöntunum. Veitingar eru ekki staðfestar innan sjálfrar heilsulindarinnar."},
+    visitLinkTitle:"Veitingastaður hótelsins og borðapantanir",visitProof:"Table reservations by phone",
+  },
+  {
+    sectionId:"is-fosshotel-reykholt-spa",destination:["Fosshotel Reykholt – heilsulind","Íslandshótel","3609","Fosshotel Reykholt – heilsulind","Hálsasveitarvegur, 320 Reykholt","mixed",false],
+    website:"https://www.islandshotel.is/hotels-in-iceland/fosshotel-reykholt/spa/",url:"https://www.islandshotel.is/hotels-in-iceland/fosshotel-reykholt/restaurant/",
+    checkedAt:"2026-12-31T23:48:17.927Z",digest:"aad98ad330a05ea850789385fe1650936046599cdb685cd669d3ee8b9d190296",
+    amenities:{cafe:"Dinner menu"},
+    amenityGuidance:{cafe:"Veitingastaður og bar eru á Fosshotel Reykholti; ekki innifalið í aðgangi að heilsulind. Hótelið hefur tilkynnt vetrarhlé til 20. janúar 2027; staðfestið opnun fyrir heimsókn."},
+    visitLinkTitle:"Veitingastaður og bar hótelsins",visitProof:"Book a table",
+  },
+  {
+    sectionId:"is-thingholt-spa",destination:["Þingholt Spa","Center Hotels","0000","Þingholt Spa","Þingholtsstræti 3–5, 101 Reykjavík","indoor",false],
+    website:"https://www.centerhotels.com/is/hotel-thingholt-reykjavik-thingholt-spa",url:"https://www.thingholtbar.com/",
+    checkedAt:"2026-12-31T23:48:17.758Z",digest:"92cfc2d7d03e74ef12105fa683e518ef11df411c64f35603ae1b5166d66af2c7",
+    unknownPrior:{cafe:{url:"https://www.centerhotels.com/is/hotel-thingholt-reykjavik-thingholt-spa",checkedAt:"2026-12-08T00:00:00.000Z"}},
+    amenities:{cafe:"Our tasty bites on our bar snack menu are the perfect companion to our drinks"},
+    amenityGuidance:{cafe:"Þingholt Lounge & Bar er innan sama hótels og býður drykki og léttar veitingar; sérstakt kaffihús innan heilsulindarinnar er ekki staðfest."},
+    visitLinkTitle:"Þingholt Lounge & Bar",visitProof:"within the luxurious Þingholt by Center Hotels",
+  },
+  {
+    sectionId:"is-skalakot-spa",destination:["Skálakot – heilsulind","Skálakot Manor Hotel","8613","Skálakot – heilsulind","Skálakoti, 861 Hvolsvöllur","indoor",false],
+    website:"https://skalakot.is/spa/",url:"https://skalakot.is/restaurant/",
+    checkedAt:"2026-12-31T23:48:28.678Z",digest:"0f4dea1dab8ee68860d27317bc44aff08dd56835878c840896105b7e207bcc88",
+    amenities:{cafe:"Lunch Menu Dinner Menu"},
+    amenityGuidance:{cafe:"Veitingastaður á Skálakoti birtir hádegis- og kvöldverðarmatseðil. Veitingar eru ekki staðfestar innan sjálfrar heilsulindarinnar."},
+    visitLinkTitle:"Veitingastaður Skálakots",visitProof:"Lunch Menu Dinner Menu",
+  },
+  {
+    sectionId:"is-sundlaugin-skagastrond",destination:["Sundlaugin Skagaströnd","","5609","Sundlaugin Skagaströnd","Einbúastíg 2, 545 Skagaströnd","outdoor",false],
+    website:"https://www.skagastrond.is/is/thjonusta/sundlaug",url:"https://www.skagastrond.is/is/thjonusta/sundlaug",
+    checkedAt:"2026-12-31T23:47:15.307Z",digest:"05ff1d16d977b5deee4b66e07c785ac10bf69449eca67dadbb407840c2a1adb7",
+    amenities:{cafe:"Landsfræg er orðin sú hefð að gestum í heita pottinum er færður kaffisopi."},
+    amenityGuidance:{cafe:"Sveitarfélagið lýsir hefð fyrir kaffiveitingum í heita pottinum; sérstakt kaffihús er ekki staðfest."},
+  },
+  // Direct operator restrictions and the municipal sauna notice. These
+  // are scoped facts, not permission to extend hours, replace tariffs or
+  // extrapolate equipment from a translation of steam bath.
+  {
+    sectionId:"is-husafell",destination:["Lindin í Húsafelli","","3609","Lindin í Húsafelli","Húsafelli, 320 Reykholti","outdoor",false],
+    website:"https://www.husafell.com/activities/thermal-baths",url:"https://www.husafell.is/afthreying/lindin",
+    checkedAt:"2026-12-31T23:34:36.367Z",digest:"11cc4ba6275863c7d6ac137f32f83734424d634f3ffc4cd033781bac23f11113",
+    amenities:{divingTower:"Bannað er að stinga sér í laugarnar."},absent:["divingTower"],
+    amenityGuidance:{divingTower:"Dýfingar í laugarnar eru bannaðar samkvæmt reglum Lindarinnar á Húsafelli."},
+  },
+  {
+    sectionId:"is-reykjabod",destination:["Reykjaböð","Reykjaböð","8717","Reykjaböð","Reykjadalur, 810 Hveragerði","mixed",false],
+    website:"https://reykjabod.is/",url:"https://reykjabod.is/safety-rules",
+    checkedAt:"2026-12-31T23:34:37.868Z",digest:"512d060c1201c5dcc31b8675c11388088fa962b8bf4a7ed0a5156407f1c02225",
+    amenities:{divingTower:"Diving and jumping into the lagoon are not permitted."},absent:["divingTower"],
+    amenityGuidance:{divingTower:"Dýfingar og stökk í baðlónið eru bönnuð samkvæmt öryggisreglum Reykjabaða."},
+  },
+  {
+    sectionId:"is-sundlaugin-holmavik",destination:["Sundlaugin Hólmavík","","4911","Sundlaugin Hólmavík","Jakobinutúni 3, 510 Hólmavík","outdoor",false],
+    website:"https://www.strandabyggd.is/thjonusta/ithrottamidstodin-a-holmavik",
+    url:"https://www.strandabyggd.is/frettir/sundlaugin-a-holmavik-lokud-vegna-bilunar",
+    checkedAt:"2026-12-31T23:34:36.584Z",digest:"c7750ec12d46ddc612b6bc6fe645ab3da7b6b1463ee3bd6ab1cbd979ea51ecc5",
+    unknownPrior:{sauna:{url:"https://www.strandabyggd.is/thjonusta/ithrottamidstodin-a-holmavik",checkedAt:"2026-12-31T13:46:04.435Z"}},
+    amenities:{sauna:"Íþróttasalur, Flosaból og sauna er opið samkvæmt opnunartíma Íþróttamiðstöðvar Strandabyggðar."},
+    amenityGuidance:{sauna:"Sveitarfélagið nefnir sauna sérstaklega í tilkynningu 27.01.2026. Nákvæm gerð og hitastig eru óstaðfest; staðfestið núverandi opnun við íþróttamiðstöðina."},
+    visitLinkTitle:"Tilkynning sveitarfélags um sauna og sundlaug (27.01.2026)",
+    visitProof:"Íþróttasalur, Flosaból og sauna er opið samkvæmt opnunartíma Íþróttamiðstöðvar Strandabyggðar.",
+  },
   // These operator restrictions establish that the specific visitor
   // activity is unavailable, rather than assuming equipment is absent.
   {
@@ -75,6 +146,13 @@ export const icelandOperatorAmenities = [
   {"sectionId":"is-sundlaug-budardals","destination":["Sundlaugin í Búðardal","Dalabyggð","3811","Sundlaugin í Búðardal","Miðbraut 8b, 370 Búðardalur","outdoor",false],"website":"https://dalir.is/ithrottamidstodin-i-budardal/","url":"https://dalir.is/ithrottir-og-tomstundir/eldri-borgarar/","checkedAt":"2026-12-31T17:01:00.000Z","digest":"ecca44e995a50d13c7b1d54953e6cc62404bc661b2fe99620ead55a334339a63","amenities":{"classes":"Líkamsræktartímar: Lína verður með líkamsræktartíma í nýju Íþróttamiðstöðinni í Búðardal alla mánudaga og miðvikudaga kl. 14:30 fyrir 60+."},"visitLinkTitle":"Líkamsræktartímar 60+ í íþróttamiðstöðinni – staðfestið nýjustu dagskrá hjá Dalabyggð","visitProof":"Líkamsræktartímar: Lína verður með líkamsræktartíma í nýju Íþróttamiðstöðinni í Búðardal"},
   ...icelandLateOperatorFacts,
   {"sectionId":"is-kria-fargufa","destination":["Kría fargufa","Kría fargufa","0000","Kría fargufa","Við bryggjuna í Gufunesi, 112 Reykjavík","mixed",true],"website":"https://www.kriafargufa.is/","url":"https://www.kriafargufa.is/","checkedAt":"2026-12-31T14:30:19.831Z","digest":"5354ba4094c4a6a6ce9e98c7b4f9dc65e6368e66fc3f4426c3bcc993db5a649d","amenities":{"relaxArea":"Á útisvæði Kríunnar eru útistólar"},"visitLinkTitle":"Algengar spurningar um aðstöðu og opnun","visitProof":"Á útisvæði Kríunnar eru útistólar"},
+  {
+    sectionId:"is-kria-fargufa",destination:["Kría fargufa","Kría fargufa","0000","Kría fargufa","Við bryggjuna í Gufunesi, 112 Reykjavík","mixed",true],
+    website:"https://www.kriafargufa.is/",url:"https://www.kriafargufa.is/",
+    checkedAt:"2026-12-31T23:51:38.889Z",digest:"5354ba4094c4a6a6ce9e98c7b4f9dc65e6368e66fc3f4426c3bcc993db5a649d",
+    amenities:{cafe:"Á útisvæði Kríunnar eru útistólar og þar er vatn og snarl í boði fyrir gestina."},
+    amenityGuidance:{cafe:"Vatn og snarl eru í boði fyrir gesti á útisvæði Kríu fargufu. Sérstakt kaffihús er ekki staðfest."},
+  },
   {"sectionId":"is-kria-fargufa","destination":["Kría fargufa","Kría fargufa","0000","Kría fargufa","Við bryggjuna í Gufunesi, 112 Reykjavík","mixed",true],"website":"https://www.kriafargufa.is/","url":"https://www.kriafargufa.is/","checkedAt":"2026-12-31T14:30:19.831Z","digest":"5354ba4094c4a6a6ce9e98c7b4f9dc65e6368e66fc3f4426c3bcc993db5a649d","supplementalVisit":{"note":"Algengar spurningar Kríu fargufu lýsa útistólum á útisvæði. 60 mínútna almennir tímar eru á breytilegum tímum alla daga nema mánudaga; tilgreindir 30 mínútna hádegishraðtímar á föstudögum kl. 11:30, 12:00 og 12:30. Staðfestið stundaskrá og laus pláss í bókunarvélinni; tímar geta breyst milli daga og árstíma.","proof":"Alla daga nema mánudaga á breytilegum tímum. 30 mín hádegis- hraðgufur: Fös. kl. 11:30 / 12:00 / 12:30 Opnunartími getur verið breytilegur milli daga og árstíma.","prior":{"url":"https://www.kriafargufa.is/","checkedAt":"2026-12-31T10:45:49.029Z"}}},
   {"sectionId":"is-kria-fargufa","destination":["Kría fargufa","Kría fargufa","0000","Kría fargufa","Við bryggjuna í Gufunesi, 112 Reykjavík","mixed",true],"website":"https://www.kriafargufa.is/","url":"https://www.kriafargufa.is/bokunarskilmalar-og-reglur-kriu-fargufu","checkedAt":"2026-12-31T14:30:37.904Z","digest":"ad42ca1c983d28cc3cc0bff146dd3110e4efd8ccc62ef90adb2a3563fdb12f4b","supplementalVisit":{"note":"Bókunarskilmálar Kríu fargufu setja 18 ára aldurstakmark. Rekstraraðili getur fellt niður auglýstan tíma ef færri en þrír hafa bókað eða veðurspá er slæm; þá er boðið upp á annan tíma eða fulla endurgreiðslu.","proof":"Ef færri en 3 eiga bókað í gufu eða ef veðurspá er slæm. Það er 18 ára aldurstakmark í Kríu fargufu.","prior":{"url":"https://www.kriafargufa.is/","checkedAt":"2026-12-31T10:45:49.029Z"}}},
   {"sectionId":"is-bryggjusauna","destination":["Bryggjusauna","Bryggjusauna","4200","Bryggjusauna","Kristjánsgata 23, 400 Ísafjörður","mixed",true],"website":"https://www.bryggjusauna.is/","url":"https://bookings.brafasystems.com/book/bryggjusauna-isafirdi","checkedAt":"2026-12-31T14:25:31.891Z","digest":"b16ec45a41f5f6c20b0a1495e382b82bcd162dc3ba9140e434ae6391469440c9","visitLinkTitle":"Bókunarvél og birt frá-verð","visitProof":"Stakur tími/ Single ticket Bryggjusauna 60–120 mínfrá 3.900 kr.","replaceVisit":{"old":"Kaldur sjór er náttúrulegur. Verð staks tíma og einkaleigu er óstaðfest.","note":"Kaldur sjór er náttúrulegur. Bókunarvélin birtir frá-verð fyrir staka 60–120 mínútna tíma og 60–240 mínútna einkaleigu; endanlegt verð og laus sæti sjást við bókun.","proof":"Stakur tími/ Single ticket Bryggjusauna 60–120 mínfrá 3.900 kr. Einkasauna / private sauna Bryggjusauna 60–240 mínfrá 35.000 kr.","prior":{"url":"https://www.bryggjusauna.is/","checkedAt":"2026-12-31T10:45:37.575Z"}}},

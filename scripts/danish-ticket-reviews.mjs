@@ -469,6 +469,26 @@ export const danishTicketReviews = [
         "Dankort, MobilePay og kontanter; online enkeltbillet til ferie/weekend."]},
   },
   {
+    // The operator's shop was independently checked after Danish midnight.
+    // These are current purchasable web tickets, not the expired 2026 general
+    // price list; make no claim about weekday tickets or other categories.
+    sectionId:"dk-koege-svoemmeland",website:"https://svoemmeland.dk/",
+    url:"https://shop.svoemmeland.dk/DK/heldagsbillet-ferietid",checkedAt:"2026-12-31T23:34:03.660Z",
+    destination:["Køge Svømmeland","","259","Køge Svømmeland","Ølbycenter 104, 4600 Køge","indoor",false],
+    digest:"359773ed08b06a10e423205fd0c85769929df742fc600ce018ca5100ffcc32ca",
+    proofs:["I ferietid eller i weekender sælges enkeltbilletter online til voksne, unge/studerende og børn.",
+      "Voksen Webbillet Ferietid Enkeltbillet gyldig til og med datoen angivet under QR-koden . Scan din billet direkte i vores adgangsmøller fra din mobilskærm eller udskriv og medbring din billet på papir. 93,00 kr.",
+      "Ung (16-20 år) Webbillet Ferietid Enkeltbillet for ungdom 16-20 år. Gyldig til og med datoen angivet under QR-koden . Scan din billet direkte i vores adgangsmøller fra din mobilskærm eller udskriv og medbring din billet på papir. 61,00 kr.",
+      "Barn (0-15 år) Webbillet Ferietid Enkeltbillet for barn under 16 år. Gyldig til og med datoen angivet under QR-koden . Scan din billet direkte i vores adgangsmøller fra din mobilskærm eller udskriv og medbring din billet på papir. 47,00 kr.",
+      "Pensionist (67+) Webbillet Ferietid Enkeltbillet gyldig til og med datoen angivet under QR-koden . Scan din billet direkte i vores adgangsmøller fra din mobilskærm eller udskriv og medbring din billet på papir. Pensionister skal forevise dokumentation for alder 67+ eller pensionsbevis fra kommunen efter adgang gennem møllesystem ved receptionen i Køge Svømmeland. 61,00 kr.",
+      "Køge Svømmeland Ølbycenter 104 4600 Køge"],
+    offer:{title:"Entré",scope:"Web-heldagsbillet – ferietid eller weekend",
+      prices:["Voksen 93 kr.","Ung 16–20 år 61 kr.","Barn 0–15 år 47 kr.","Pensionist fra 67 år 61 kr."],
+      terms:["Billet købes online og gælder til og med datoen på QR-koden. Pensionister skal fremvise dokumentation for alder eller pensionsbevis.",
+        "Garderobeskab kræver 10 kr. i pant. Andre takster er ikke bekræftet af denne webbillet."],
+    },
+  },
+  {
     sectionId:"dk-kraftvaerket-videbaek-svoemmehal",url:"https://kraftvaerket-videbaek.dk/traen-bevaeg-dig/svoemmehal/",
     checkedAt:"2026-12-31T12:04:29.236Z",
     destination:["Kraftværket Videbæk Svømmehal","Kraftværket Videbæk","760","Kraftværket Videbæk Svømmehal","Vestervang 28, 6920 Videbæk","indoor",false],
