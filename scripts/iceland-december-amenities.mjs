@@ -187,12 +187,6 @@ export const icelandDecemberPages = [
     priorUnknownSource: { cafe: "https://www.marriott.com/en-gb/hotels/hotel-information/fitness-spa-services/rekeb-the-reykjavik-edition/" },
     proof: { cafe: "The relaxed lounge and spa bar serve dry snacks, detoxifying elixirs, and curated teas" },
   }],
-  ["is-riverside-spa-selfoss", {
-    website: "https://www.hotelselfoss.is/is/spa",
-    url: "https://www.hotelselfoss.is/food", title: "DINING",
-    priorUnknownSource: { cafe: "https://www.hotelselfoss.is/is/spa" },
-    proof: { cafe: "Ós Restaurant warmly welcomes all guests, whether staying at the hotel or simply joining us for a memorable dining experience." },
-  }],
   ["is-grandi-spa", {
     website: "https://www.centerhotels.com/is/spa",
     url: "https://www.centerhotels.com/en/hotel-grandi-reykjavik",

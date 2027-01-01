@@ -363,6 +363,12 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           assert.equal(review.danishScopedPhysical114ValidTo,section.id==="dk-bavnehoej"?"2027-05-31":"2027-06-30");
           assert.equal(review.until,review.danishScopedPhysical114ValidTo+"T22:00:00Z");
         }
+        if(review.danishScopedPhysical115ValidTo!==undefined){
+          assert.ok(["dk-struer-svoemmehal.hotTub","dk-durup-svoemmehal.hotTub","dk-forum-faaborg-svoemmehal.hotTub","dk-svoemmecenter-nordfalster.hotTub","dk-taastrup-svoemmehal.hotTub","dk-herfoelge-svoemmehal.hotTub","dk-aarhus-svoemmestadion.hotTub","dk-gellerupbadet.hotTub","dk-lyseng-svoemmebad.hotTub","dk-dronning-ingrid-hallerne.hotTub","dk-hilleroedgade.hotTub","dk-valby.hotTub","dk-bellahoej-svoemmestadion.hotTub","dk-oebro-hallen.hotTub"].includes(name));
+          assert.ok(review.absent.includes(key));
+          assert.equal(review.danishScopedPhysical115ValidTo,section.id==="dk-herfoelge-svoemmehal"?"2027-05-31":"2027-06-30");
+          assert.equal(review.until,review.danishScopedPhysical115ValidTo+"T22:00:00Z");
+        }
         if(review.danishScopedPhysical110ValidTo!==undefined){
           assert.ok(["dk-lem-svoemmebad.hotTub","dk-lem-svoemmebad.divingTower","dk-hvidovre-friluftsbad.gym","dk-vandhalla.hotTub","dk-vandhalla.divingTower"].includes(name));
           assert.ok(review.absent.includes(key));
@@ -438,9 +444,9 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           assert.equal(review.destination.at(-1),true);
         }
         if (review.norwegianOrdinaryPoolValidTo !== undefined) {
-          assert.ok(["no-baerum-idrettspark-svommehall.hotTub","no-holmlia-bad.hotTub","no-bomlo-symjehall.hotTub","no-skjak-svommehall.hotTub","no-boler-bad.hotTub","no-hitrahallen-svommebasseng.hotTub","no-austevollbadet.hotTub","no-austratt-svommehall.hotTub","no-naeroysund-arena-svommehall.hotTub","no-smia-svommehall.hotTub","no-mjosbadet.hotTub","no-vossabadet.hotTub","no-otta-svommehall.hotTub","no-heidal-svommehall.hotTub","no-as-svommehall.hotTub","no-revetal-svommehall.hotTub","no-sivdammen-helsebasseng.hotTub","no-smola-svommehall.hotTub","no-rennesoyhallen.hotTub","no-nesset-folkebad.hotTub","no-kjolnesbadet.hotTub","no-hjeltefjorden-arena-svommehall.hotTub","no-elverum-svommehall.hotTub","no-hokksund-svommehall.hotTub","no-ostersund-svommehall.hotTub","no-senjahopen-svommehall.hotTub","no-husoy-svommebasseng.hotTub","no-vangsvik-svommebasseng.hotTub","no-gibostad-svommebasseng.hotTub","no-ortun.hotTub","no-dalebadet.hotTub","no-elvetangenbadet.hotTub","no-tastahallen.hotTub","no-furuset-bad.hotTub","no-romsas-bad.hotTub","no-hatlestrand-svommehall.hotTub","no-rosendal-svommehall.hotTub","no-oyatun-svommehall.hotTub","no-fyri-pool-club.hotTub","no-frolandia-bad.hotTub","no-kongstenbadet.hotTub","no-moheia-bad.hotTub","no-agotnes.hotTub","no-andalsnes-svommehall.hotTub","no-drag-svommebasseng.hotTub","no-bykle-samfunnshus-symjehall.hotTub","no-sor-odal-svommehall.hotTub","no-sunndal-svommehall.hotTub","no-stord-svommehall.hotTub","no-tynset-svommehall.hotTub","no-sor-aurdal-folkebad.hotTub","no-snasa-svommebasseng.hotTub","no-stemmemyren-svommehall.hotTub","no-rorvikhallen.hotTub","no-rakkestad-folkebad.hotTub"].includes(name));
-          assert.equal(review.norwegianOrdinaryPoolValidTo,"2027-06-30");
-          assert.equal(review.until,"2027-06-30T22:00:00Z");
+          assert.ok(["no-baerum-idrettspark-svommehall.hotTub","no-holmlia-bad.hotTub","no-bomlo-symjehall.hotTub","no-skjak-svommehall.hotTub","no-boler-bad.hotTub","no-hitrahallen-svommebasseng.hotTub","no-austevollbadet.hotTub","no-austratt-svommehall.hotTub","no-naeroysund-arena-svommehall.hotTub","no-smia-svommehall.hotTub","no-mjosbadet.hotTub","no-vossabadet.hotTub","no-otta-svommehall.hotTub","no-heidal-svommehall.hotTub","no-as-svommehall.hotTub","no-revetal-svommehall.hotTub","no-sivdammen-helsebasseng.hotTub","no-smola-svommehall.hotTub","no-rennesoyhallen.hotTub","no-nesset-folkebad.hotTub","no-kjolnesbadet.hotTub","no-hjeltefjorden-arena-svommehall.hotTub","no-elverum-svommehall.hotTub","no-hokksund-svommehall.hotTub","no-ostersund-svommehall.hotTub","no-senjahopen-svommehall.hotTub","no-husoy-svommebasseng.hotTub","no-vangsvik-svommebasseng.hotTub","no-gibostad-svommebasseng.hotTub","no-ortun.hotTub","no-dalebadet.hotTub","no-elvetangenbadet.hotTub","no-tastahallen.hotTub","no-furuset-bad.hotTub","no-romsas-bad.hotTub","no-hatlestrand-svommehall.hotTub","no-rosendal-svommehall.hotTub","no-oyatun-svommehall.hotTub","no-fyri-pool-club.hotTub","no-frolandia-bad.hotTub","no-kongstenbadet.hotTub","no-moheia-bad.hotTub","no-agotnes.hotTub","no-andalsnes-svommehall.hotTub","no-drag-svommebasseng.hotTub","no-bykle-samfunnshus-symjehall.hotTub","no-sor-odal-svommehall.hotTub","no-sunndal-svommehall.hotTub","no-stord-svommehall.hotTub","no-tynset-svommehall.hotTub","no-sor-aurdal-folkebad.hotTub","no-snasa-svommebasseng.hotTub","no-stemmemyren-svommehall.hotTub","no-rorvikhallen.hotTub","no-rakkestad-folkebad.hotTub","no-stinta-svommehall.hotTub","no-undarheim-svommehall.hotTub"].includes(name));
+          assert.equal(review.norwegianOrdinaryPoolValidTo,name==="no-undarheim-svommehall.hotTub"?"2027-05-30":"2027-06-30");
+          assert.equal(review.until,name==="no-undarheim-svommehall.hotTub"?"2027-05-30T22:00:00Z":"2027-06-30T22:00:00Z");
           assert.deepEqual(review.absent,["hotTub"]);
         }
         if (review.norwegianOutdoorPoolValidTo !== undefined) {
@@ -541,11 +547,12 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           ...(review.danishScopedPhysical112ValidTo&&{validTo:"2027-06-30"}),
           ...(review.danishScopedPhysical113ValidTo&&{validTo:review.danishScopedPhysical113ValidTo}),
           ...(review.danishScopedPhysical114ValidTo&&{validTo:review.danishScopedPhysical114ValidTo}),
+          ...(review.danishScopedPhysical115ValidTo&&{validTo:review.danishScopedPhysical115ValidTo}),
           ...(review.danishScopedPhysical110ValidTo&&{validTo:"2027-06-30"}),
           ...(review.sofiebadetScopeValidTo&&{validTo:"2027-06-30"}),
           ...(review.norwegianCoolPoolValidTo && {validTo:"2027-06-30"}),
           ...(review.norwegianOutdoorPoolValidTo && {validTo:review.norwegianOutdoorPoolValidTo}),
-          ...(review.norwegianOrdinaryPoolValidTo && {validTo:"2027-06-30"}),
+          ...(review.norwegianOrdinaryPoolValidTo && {validTo:name==="no-undarheim-svommehall.hotTub"?"2027-05-30":"2027-06-30"}),
           ...(review.norwegianStandaloneSaunaValidTo && {validTo:"2027-06-30"}),
           ...(name==="no-baerum-idrettspark-svommehall.gym" && {validTo:"2027-03-31"}),
           ...(name==="dk-naestved-svoemmehal.gym" && {validTo:"2027-06-30"}),

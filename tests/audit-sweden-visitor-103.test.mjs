@@ -450,7 +450,7 @@ test("Seasonal and on-site amenities require the reviewed venue heading and visi
     const header = heading ? "<" + tag + ">" + heading + "</" + tag + ">" : "";
     const html = official(url ?? venues.find(v => v.id === id).url, title, header + "<p>" + content + "</p>");
     const current = await readFilters(id, html);
-    if(key==="cafe"&&["kusthotellet-styrso-havskuren","hotell-hogland-wellness","hotel-strana-ocean-spa"].includes(id)){
+    if(key==="cafe"&&["kusthotellet-styrso-havskuren","hotell-hogland-wellness","hotel-strana-ocean-spa","gyllene-hornet-pool"].includes(id)){
       // Exact former restaurant/package wording still does not establish
       // an ordinary on-site café. The dedicated current multi-source
       // scope tests preserve those historical package/restaurant notes

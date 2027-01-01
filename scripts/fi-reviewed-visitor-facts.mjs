@@ -327,6 +327,9 @@ const reviewedVisitorFacts = [
         amenityNotes:{sauna:"Toivakan kunnan nykyisen Uimalan talviuintipaikan palvelukuvauksen ja vuosien 2025–2029 liikuntapaikkasuunnitelman mukaan yleinen talviuintipaikka on luonnonvesikohde, jossa on erillinen talviuintikoppi, ei yleiseksi talviuimapalveluksi tarkoitettua saunaa. Tieto koskee vain tätä kohdetta, ei muita saunoja.",
           gym:"Kunnan liikuntapaikkasuunnitelman ja nykyisen talviuintipaikan kuvauksen mukaan Uimalan alueella ei ole itsenäistä yleistä sisäkuntosalia. Kunnan erillisen kuntosalisivun mukaan kuntosalipalveluja on koulukeskuksessa (Salomonintie 3) ja Soivakassa (Jussilantie 13); tarkista niiden ehdot erikseen.",
           hotTub:"Kunnan vuosien 2025–2029 liikuntapaikkasuunnitelman ja nykyisen Uimalan kohdekuvauksen perusteella yleisen talviuintipaikan palveluna on luonnonvesiuinti pukutiloineen, ei erillistä lämmintä poreallasta. Tieto koskee vain tätä kohdetta, ei muita tai yksityisiä palveluja."}},
+      // Current exact winter changing key-only cabin and previously same-day adopted complete municipal sports facility plan 2025–29 p15 names exact beach all
+      // structures/change/outdoor WC/swing/rescue/rug wash; independent completed cabin refurbishment verified 105. No separate commercial or summer transfer.
+      {"url":"https://www.toivakka.fi/vapaa-aika-ja-kulttuuri/vapaa-aika/keskustan-liikuntapaikat/uimaranta/","sectionId":"fi-toivakan-avantouintipaikka","checkedAt":"2027-01-01T18:50:00.000Z","digest":"9a2219fef5e556b771d1a19b4b207670d3a7436ac5dccc68f0a84a7f17b9d95b","scoped115Amenity":true,"negativeProofThrough":"2027-04-30","amenities":{"cafe":false},"amenityNotes":{"cafe":"Toivakan Uimalan nykyisessä julkisessa omatoimisessa talviuintipaikan pukukopissa ei ole kahvilapalvelua. Avaimen noutopaikka K-Marketissa ja muut kunnan palvelut ovat erillisiä."}},
     ]},
   {section:"fi-lamminjarven-talviuintipaikka-kirkkonummi",name:"Lamminjärven talviuintipaikka",code:"257",environment:"mixed",
     address:"Hyvänmielentie 9, 02880 Veikkola",website:"https://www.suomi.fi/palvelut/avantouintipaikat-kirkkonummen-kunta/98bf6bd8-3ef4-4334-9789-4e35d36ca1c7",entries:[
@@ -480,6 +483,10 @@ const reviewedVisitorFacts = [
         checkedAt:"2027-01-01T14:58:56.709Z",digest:"892d26b90aac4da68a015c3c33bf1bd29e704928f09da5b5930a645c2b45ef3b",
         negativeProofThrough:"2027-04-30",amenities:{sauna:false},
         amenityNotes:{sauna:"Kaupungin maksuttomalla Sisäsataman talviuintipaikalla on kaksi lämmitettyä pukukoppia, mutta ei saunaa. Ylen 23.4.2024 uutinen ja kaupungin 23.10.2026 kausitiedote kuvaavat saman uintipaikan. Hietasaaren Vaasan Pingviinien sauna on erillinen kohde."}},
+      // Exact current city winter facility two heated changing cabins changing lockers/benches/dock only, same-day reviewed and native earlier; independent YLE
+      // municipal manager exact actual two existing structures and city acquisition, separate club and harbour businesses. https://yle.fi/a/74-20116021 SHA
+      // ee5bba4dbdf3213d05b060a7ff19c31ef748178d8b40602a1e3ae074fc1aee01
+      {"url":"https://www.vaasa.fi/asu-ja-ela/vapaa-aika/meri-ja-rannat/sisasataman-talviuintipaikka/","sectionId":"fi-vaasan-sisasataman-avantouintipaikka","checkedAt":"2027-01-01T18:50:00.000Z","digest":"892d26b90aac4da68a015c3c33bf1bd29e704928f09da5b5930a645c2b45ef3b","scoped115Amenity":true,"negativeProofThrough":"2027-04-30","amenities":{"cafe":false},"amenityNotes":{"cafe":"Vaasan kaupungin maksuttoman Sisäsataman talviuintipaikan kahdessa lämmitetyssä pukukopissa ei ole kahvilapalvelua. Muut satama-alueen yritykset ja erillinen Vaasan Pingviinien sauna eivät kuulu tähän arvioon."}},
     ]},
   {section:"fi-vartiokylan-talviuintipaikka-helsinki",name:"Vartiokylän talviuintipaikka",code:"091",environment:"outdoor",
     address:"Varjakanvalkama 21 A, 00950 Helsinki",website:"https://www.vrvk.fi/talviuinti-2024-2025",entries:[
@@ -4447,6 +4454,11 @@ const reviewedVisitorFacts = [
       // independent state inventory planned major project2027 https://maaseutuverkosto.fi/projects/nummilampi-saunaan-uimaan-ja-virkistymaan/ digest
       // 804abd8cdfe8d53a708c83839b97363014129209e712a1ad173aa262c703f010. Preserve booking-only and no predicted dates.
       {"url":"https://rusko.fi/osallistu-ja-vaikuta/tilavaraukset-verkkokauppa","sectionId":"fi-nummilammen-sauna-rusko","checkedAt":"2027-01-01T17:14:00.000Z","digest":"0c89294571c416c667445ac62209af0111b5c0ed60a30ae25c96da0495e3fc89","scoped109Amenity":true,"negativeProofThrough":"2027-03-31","amenities":{"gym":false,"hotTub":false},"amenityNotes":{"gym":"Nummilammen nykyisessä yksityisesti varattavassa saunassa ja tuvassa ei ole itsenäistä sisäkuntosalia. Yleisiä talviuintisaunavuoroja ei tällä varauksella vahvisteta.","hotTub":"Nummilammen nykyisessä yksityisesti varattavassa rantasaunassa ei ole erillistä lämmintä poreallasta. Pesuvesi lämmitetään padassa ja uiminen tapahtuu lammessa."}},
+      // Exact current complete municipal rented sauna/tupa self-service room/equipment inventory and current repaired building still privately reservable; state planned
+      // rehabilitation explicitly existing configuration. https://rusko.fi/nummilammen-sauna-on-kaytettavissa-talviuinnin-jarjestamista-selvitetaan SHA
+      // 9703203481ed49cc75d90a040c3d1a78cc8a2febcd581b88b59e5af61a25fd1c; https://maaseutuverkosto.fi/projects/nummilampi-saunaan-uimaan-ja-virkistymaan/ SHA
+      // 804abd8cdfe8d53a708c83839b97363014129209e712a1ad173aa262c703f010
+      {"url":"https://rusko.fi/osallistu-ja-vaikuta/tilavaraukset-verkkokauppa","sectionId":"fi-nummilammen-sauna-rusko","checkedAt":"2027-01-01T18:50:00.000Z","digest":"0c89294571c416c667445ac62209af0111b5c0ed60a30ae25c96da0495e3fc89","scoped115Amenity":true,"negativeProofThrough":"2027-03-31","amenities":{"cafe":false},"amenityNotes":{"cafe":"Nummilammen nykyisessä yksityisesti varattavassa omatoimisessa saunassa ja tuvassa ei ole kahvilapalvelua. Kävijät huolehtivat itse saunomisesta ja omista tarjoiluistaan. Tällä ei vahvisteta yleisiä talviuintivuoroja eikä suunnitellun vuoden 2027 peruskorjauksen aikataulua."}},
     ] },
   { section: "fi-oittaan-talviuintipaikka-espoo", name: "Oittaan talviuintipaikka",
     code: "049", environment: "outdoor", address: "Kunnarlantie 33-39, 02740 Espoo",
@@ -4664,6 +4676,13 @@ const reviewedVisitorFacts = [
           prices: ["15 € tunnilta, vähintään 2 tuntia"],
           terms: ["Täysi-ikäinen varaaja vastaa saunan lämmityksestä ja siivouksesta."],
         } },
+      // Exact existing review admission and public filter Pappilansauna cross-match same municipality generic booking section, reservationOnly true. Current exact full
+      // municipal physical completed building, official Oct1 notice renovation completed reopened July2026, winter pause and explicit spring calendar reopening without
+      // date; authorized public Julius exact same named rentable building independently confirms no running water and own water/equipment. No current winter active
+      // promise, no address or timing changes. https://pielavesi.fi/pappilansauna-on-siirtynyt-talvitauolle/ SHA
+      // 79e73c29de253abbcfabf6282b7923fdeeb6b76e205a56d34bb593e54233f6cc; https://juliusvaraus.fi/julius/faces/public/calendar.jspx?targetId=5657 SHA
+      // fd103a8233c585e3ec5bb1327a0986fac6cdc60387cac5fcb5c34dc76ad66aff
+      {"url":"https://pielavesi.fi/vapaa-aika-ja-matkailu/rantasauna/","sectionId":"fi-pielaveden-rantasauna-pielavesi","checkedAt":"2027-01-01T18:50:00.000Z","digest":"c20ae4c8f66209ab60b273015e9f405ebecc0c86a0d42f62b2d241b697e81854","scoped115Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false,"hotTub":false,"cafe":false},"amenityNotes":{"gym":"Pielaveden Pappilansaunan kesäkaudella erikseen varattavassa omatoimisessa saunarakennuksessa ja tuvassa ei ole omatoimikuntosalia. Talvitauko on voimassa, eikä vuoden 2027 varauskalenterin tarkkaa avaamispäivää ole vahvistettu.","hotTub":"Pappilansaunan erikseen varattavassa puulämmitteisessä saunarakennuksessa ja sen omalla terassilla ei ole erillistä lämmintä poreallasta. Uinti tapahtuu luonnonvedessä; saunalla ei ole juoksevaa vettä ja rakennus on talvitauolla.","cafe":"Pappilansaunan omatoimisessa kesäkaudella varattavassa saunarakennuksessa ei ole kahvilapalvelua. Varaaja lämmittää saunan ja tuo omat tarvikkeensa ja juomaveden. Sauna on talvitauolla, eikä varauskalenterin tarkkaa avaamispäivää vahvisteta."}},
     ] },
   { section: "fi-pietarsaaren-uimahalli", name: "Pietarsaaren Uimahalli",
     code: "598", environment: "indoor", address: "Pietarinpuistikko 8, 68620 Pietarsaari",
@@ -5469,6 +5488,11 @@ const reviewedVisitorFacts = [
       // https://www.pohjois-savo.fi/viestinta/uutiset/2026/08/lekunniemen-vierasvenesatama-uudistuu-tervossa.html digest
       // 022018ab433eaa1e8d33bb4d988bd4b5f3b2cbe5767d086424ccdeb8cbfbe337. Preserve sauna access unknown and no construction/availability projection.
       {"url":"https://www.tervo.fi/vapaa-aika-ja-hyvinvointi/liikunta/uimarannat-ja-avantouinti/","sectionId":"fi-tervon-avantouintipaikka","checkedAt":"2027-01-01T17:14:00.000Z","digest":"de1a7ee77b3681bbf54320720e644ecf79008513d670a90efcce116805ac4bcb","scoped109Amenity":true,"negativeProofThrough":"2027-04-30","amenities":{"gym":false,"hotTub":false},"amenityNotes":{"gym":"Tervonsalmen venesataman nykyisen kunnan talviuintipaikan pukutilassa ei ole itsenäistä sisäkuntosalia. Muut sataman ja kunnan palvelut ovat erillisiä.","hotTub":"Tervonsalmen venesataman nykyisen kunnan talviuintipaikan pukutila- ja avantoalueella ei ole erillistä lämmintä poreallasta. Sataman muiden saunapalvelujen käyttöä ei vahvisteta tällä tiedolla."}},
+      // Current exact public winter key changing only and municipal complete existing harbor structures sauna/shower/WC/grill, independently exact 2026 JTF authority
+      // documented scope previous109; planned 2027 works not completed.
+      // https://www.tervo.fi/kunta-ja-paatoksenteko/hankkeet/tervon-vierasvenesataman-matkailukayton-kehittaminen/ SHA
+      // efda459a91f0e9dcf77455347b5e24116e18c8ce5a03193e1a351316b3da5c04
+      {"url":"https://www.tervo.fi/vapaa-aika-ja-hyvinvointi/liikunta/uimarannat-ja-avantouinti/","sectionId":"fi-tervon-avantouintipaikka","checkedAt":"2027-01-01T18:50:00.000Z","digest":"de1a7ee77b3681bbf54320720e644ecf79008513d670a90efcce116805ac4bcb","scoped115Amenity":true,"negativeProofThrough":"2027-04-30","amenities":{"cafe":false},"amenityNotes":{"cafe":"Tervonsalmen venesataman nykyisen kunnan talviuintipaikan omassa pukutila- ja avantoalueessa ei ole kahvilapalvelua. Muut sataman saunapalvelut, Tervon keskustan yritykset ja suunniteltu sataman kunnostus ovat erillisiä."}},
     ] },
   { section: "fi-tesoman-uimahalli", name: "Tesoman uimahalli",
     code: "837", environment: "indoor", address: "Tuomarinkatu 7, 33310 TAMPERE",
@@ -6570,12 +6594,25 @@ const reviewedVisitorFacts = [
       // 2f8c394393685811395b218bde20b6519b95854c48b5eeb3992fc821e42c11b6; current summer separate https://kaupunginosat.fi/vuosaari/sannan-sauna/. Preserve summer sauna
       // and other providers.
       {"url":"https://kaupunginosat.fi/vuosaari/talviuinti/","sectionId":"fi-sannan-sauna-helsinki","checkedAt":"2027-01-01T16:43:00.000Z","digest":"97df2e97d89495a737a661aebd055eb15e32c6c1e9fc1ac6222a10e77a36978d","scoped108Amenity":true,"negativeProofThrough":"2027-04-30","amenities":{"gym":false,"hotTub":false},"amenityNotes":{"gym":"Sannan saunan nykyisen talviuintikauden lämmitetyssä pukutilassa ei ole sisäkuntosalia. Kesäsaunan ja muiden alueen toimijoiden palvelut ovat erillisiä.","hotTub":"Sannan saunan nykyisessä talviuintipalvelussa on lämmitetty pukutila ja meriuinti, ei erillistä lämmintä poreallasta. Kesäsaunan toiminta on erillinen."}},
+      // Exact current municipal leased 46m² sauna/change unit, WC, woodshed, area and dock; city current winter sauna unavailable, owner winter-only exact same day
+      // native; independent current direct winter report and 2025 nature association firsthand own snacks/thermos.
+      // https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/ulkoilualueet/kallahden-ulkoilualue SHA
+      // 742120aa0f177ba37746923c7b8adbca0f3b7e208183dc08a5b494a50bf66056; https://kaupunginosat.fi/vuosaari/talviuinti/ SHA
+      // 97df2e97d89495a737a661aebd055eb15e32c6c1e9fc1ac6222a10e77a36978d; https://vuosaarilehti.fi/2026/02/04/talviuintia-vuosaaressa/ SHA
+      // dacf7d5e664d689f327c5aa98e447aceae23157b34ccfd60836f511056da1509;
+      // https://www.sll.fi/helsinki/tapahtuma/helsyn-kellujien-avantouinti-sannan-saunalla-vuosaaressa/ SHA
+      // 53f64fc6ba48ec246c2cb20a60c61b29cf6b14b64a17eeedb6d397c97e55f7d4
+      {"url":"https://paatokset.hel.fi/fi/asia/hel-2025-014548","sectionId":"fi-sannan-sauna-helsinki","checkedAt":"2027-01-01T18:50:00.000Z","digest":"10f3ce882ef22572a340456821e16d82df54523c329bb337010619c119253612","scoped115Amenity":true,"negativeProofThrough":"2027-04-30","amenities":{"cafe":false},"amenityNotes":{"cafe":"Sannan saunan nykyisen talviuintipaikan lämmitetyissä pukutiloissa ei ole kahvilapalvelua. Talviuimarit voivat tuoda omat eväät ja juomat. Kesäsauna, yleinen uimaranta ja muiden toimijoiden palvelut ovat erillisiä."}},
     ]},
   {"section":"fi-neva-lylyn-sauna-karvia","name":"Neva-Lylyn sauna","code":"230","address":"Alkkiantie 1454, 39990 Karvia","website":"https://karvia.fi/wp-content/uploads/2025/06/Matkailukansio.pdf","environment":"mixed",entries:[
       // Municipal completed Sep2023–Dec2024 project added sauna, hut, WC and fires. Exact 2025 municipal booklet p8 explicitly entire built site sauna, well, two huts,
       // fires, dry WC https://karvia.fi/wp-content/uploads/2025/06/Matkailukansio.pdf; current site tourism https://willikarvia.fi/kohde/neva-lyly/ digest
       // 29413b86a1ad380aa6363200e81962bbb0ed3a7b8fab4eee78e009a184e7a0c1. Independent Leader completed site 2024. No opening or safety guarantee.
       {"url":"https://karvia.fi/wp-content/uploads/2024/09/Neva-Lylyn-hankeselvitys.pdf","sectionId":"fi-neva-lylyn-sauna-karvia","checkedAt":"2027-01-01T16:43:00.000Z","digest":"821fa8b0c18b4f4a27d212a78f0471de1673910b74bc7156ffeb197285ff5ee1","scoped108Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false,"hotTub":false},"amenityNotes":{"gym":"Neva-Lylyn yleisen eräsaunan yhteydessä ei ole sisäkuntosalia. Alueen kodat ja ulkoilureitti ovat käytettävissä omien ehtojensa mukaan.","hotTub":"Neva-Lylyn yleisen eräsaunan ja luonnonjärven alueella ei ole erillistä lämmintä poreallasta. Porakaivo ja kodat ovat muuta alueen varustusta."}},
+      // Exact completed municipal project whole new sauna/hut/WC/fires; current direct tourism same site. Official municipal 2025 booklet p8 entire facility and free
+      // self-service (oversized native PDF not retained); previous same-day exact 108 reviewed construction. https://willikarvia.fi/kohde/neva-lyly/ SHA
+      // 29413b86a1ad380aa6363200e81962bbb0ed3a7b8fab4eee78e009a184e7a0c1
+      {"url":"https://karvia.fi/wp-content/uploads/2024/09/Neva-Lylyn-hankeselvitys.pdf","sectionId":"fi-neva-lylyn-sauna-karvia","checkedAt":"2027-01-01T18:50:00.000Z","digest":"821fa8b0c18b4f4a27d212a78f0471de1673910b74bc7156ffeb197285ff5ee1","scoped115Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"cafe":false},"amenityNotes":{"cafe":"Neva-Lylyn vapaasti käytettävän omatoimisen eräsaunan ja sen omien retkeilyrakenteiden yhteydessä ei ole kahvilaa. Alueella on porakaivo, kodat, nuotiopaikka ja kuivakäymälä; muut retkeilykohteet ovat erillisiä."}},
     ]},
   {"section":"fi-lapinlahden-sauna-helsinki","name":"Lapinlahden Sauna","code":"091","address":"Lapinlahdenpolku 8, 00180 Helsinki","website":"https://lapinlahdenlahde.fi/en/the-lahde-sauna/","environment":"indoor",entries:[
       // City engineering condition report pp42–43 confirms separate original sauna/maintenance structure, named wash/löyly and shower annex. Current exact operator
@@ -6671,6 +6708,12 @@ const reviewedVisitorFacts = [
       {"url":"https://woodprogram.fi/portfolios/koe-sauna-2/","sectionId":"fi-pihlajasaaren-aalto-sauna-helsinki","checkedAt":"2027-01-01T16:43:00.000Z","digest":"72357d7d6088d131b70e6cd5f79d6bdf7f473ad60ee8ad27419139a10a7c97e2","scoped108Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false,"hotTub":false},"amenityNotes":{"gym":"Pihlajasaaren nykyinen kesäkaudella varattava Aalto-sauna on yksittäinen pieni saunarakennus, eikä siihen kuulu sisäkuntosalia. Saaren muut ulkoilupalvelut ovat erillisiä.","hotTub":"Pihlajasaaren Aalto-saunan nykyisessä pienessä saunarakennuksessa ei ole erillistä lämmintä poreallasta. Saari tarjoaa erilliset uimarannat."}},
       // Designer explicitly intended the sloped entry stair for resting and viewing the sea, not an indoor spa lounge.
       {"url":"https://woodprogram.fi/portfolios/koe-sauna-2/","sectionId":"fi-pihlajasaaren-aalto-sauna-helsinki","checkedAt":"2027-01-01T16:43:00.000Z","digest":"72357d7d6088d131b70e6cd5f79d6bdf7f473ad60ee8ad27419139a10a7c97e2","positiveProofThrough":"2027-06-30","amenities":{"relaxArea":true},"amenityNotes":{"relaxArea":"Aalto-saunan arkkitehtien tarkoituksella lepoon ja merinäköalan katseluun suunnittelema ulkoporras tarjoaa ulkona lyhyen levähdyspaikan. Ei erillistä sisärentoutumistilaa; kesäkauden varaukset ja saatavuus varmistettava."}},
+      // Exact built original academic design complete stand-alone sauna; current city six-seat exact East island electric sauna and separate seasonal restaurant/kiosks,
+      // independent ferry operator current distinct building. No annual calendar guarantee.
+      // https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/saaret/pihlajasaari SHA
+      // 756b37fd125a360f27bebf7613f14ba23c3487cffc61f281a51035c38f346c9e; https://www.jt-line.fi/pihlajasaari/ SHA
+      // 7d138b4077ca8b4875f7f0511df67df85d8ea29dc8e7279856d4a3cc07d51b53
+      {"url":"https://woodprogram.fi/portfolios/koe-sauna-2/","sectionId":"fi-pihlajasaaren-aalto-sauna-helsinki","checkedAt":"2027-01-01T18:50:00.000Z","digest":"72357d7d6088d131b70e6cd5f79d6bdf7f473ad60ee8ad27419139a10a7c97e2","scoped115Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"cafe":false},"amenityNotes":{"cafe":"Itäisen Pihlajasaaren pienessä erikseen varattavassa Aalto-saunassa ei ole kahvilapalvelua. Saaren ravintola, kioski ja muut palvelut ovat erillisiä; niiden kausittaista aukioloa ei tällä tiedolla vahvisteta."}},
     ]},
   {"section":"fi-kauhtuan-sauna-hameenkyro","name":"Kauhtuan sauna","code":"108","address":"Kauhtuantie 6, 39200 Kyröskoski","website":"https://hameenkyrontalviuimarit.fi/","environment":"indoor",entries:[
       // Finnish Sauna Society firsthand 2024 exact two fixed saunas post2023 major wood sauna remodel. Owner history/current https://hameenkyrontalviuimarit.fi/ digest
@@ -6686,6 +6729,13 @@ const reviewedVisitorFacts = [
       // https://maaseutu.fi/tarina/metsalehdon-sauna-kalannissa-tarjoaa-upeat-puitteet-talviuinnille/ digest
       // 4383a9d37a110e638cb51b54752c4b21b85ae95fed05ec0948416754dbd0f5e3. No ordinary opening/availability guarantee.
       {"url":"https://vakkasuomenlatu.suomenlatu.org/metsalehdon-sauna/metsalehdon-sauna-kuvina/","sectionId":"fi-metsalehdon-sauna-uusikaupunki","checkedAt":"2027-01-01T16:43:00.000Z","digest":"bd95c282c3536be7258a070ae0561d4b5e16e701d235546fbd7927fa05d6eb6e","scoped108Amenity":true,"negativeProofThrough":"2027-04-30","amenities":{"gym":false,"hotTub":false},"amenityNotes":{"gym":"Metsälehdon yleisen talviuintisaunan sauna-, takka- ja pukuhuonetiloissa ei ole sisäkuntosalia. Kota, grilli ja ulkoilu ovat alueen erillistä toimintaa.","hotTub":"Metsälehdon yleisen talviuintisaunan yhteydessä ei ole erillistä lämmintä poreallasta. Uinti tapahtuu Velhoveteen kuuluvassa Pahalahdessa."}},
+      // Exact current actual full built 2016 sauna/change/fireplace and detailed operator current room inventory, same latest current Suomen Latu April2027 ordinary
+      // winter swim specifies only sauna service. Operator explicitly separated dated September2026 event buffet and occasional festive servings; no regular cafe. Prior
+      // independent completed site verified108. https://vakkasuomenlatu.suomenlatu.org/metsalehdon-sauna/metsalehdon-sauna-kuvina/ SHA
+      // bd95c282c3536be7258a070ae0561d4b5e16e701d235546fbd7927fa05d6eb6e; https://vakkasuomenlatu.suomenlatu.org/2026/08/30/avoimet-lauteet-saunapaiva-19-9-2026/ SHA
+      // 1d283d2057984c9d3cd408c1d0016d740509fa101e4c872271a198d74c8c00fe; https://www.suomenlatu.fi/tapahtumat/talviuinti-metsalehdon-saunalla-3/ SHA
+      // c3dcd063059ee657c7da7ee6eaf7ca475cebf9a85b934ba75238210b0e5f0184
+      {"url":"https://vakkasuomenlatu.suomenlatu.org/metsalehdon-sauna/","sectionId":"fi-metsalehdon-sauna-uusikaupunki","checkedAt":"2027-01-01T18:50:00.000Z","digest":"0b64a536e2cf23f916ecee2d7052ae61366da57db6a54e8e5243f83a1039c777","scoped115Amenity":true,"negativeProofThrough":"2027-04-30","amenities":{"cafe":false},"amenityNotes":{"cafe":"Metsälehdon tavallisessa yleisessä talviuintisaunapalvelussa ei ole erillistä kahvilaa. Rakennuksessa on takkatupa, sauna ja pukutilat. Yhdistyksen erillisissä tapahtumissa voidaan järjestää puffetti tai muuta tarjoilua; niitä ei luvata tavalliselle saunavuorolle."}},
     ]},
   {"section":"fi-sauna-hermanni-helsinki","name":"Sauna Hermanni","code":"091","address":"Hämeentie 63, 00550 Helsinki","website":"https://www.saunahermanni.fi/","environment":"indoor",entries:[
       // Current Helsinki TPR exact two separate sauna sides and changing/kiosk. Current direct owner https://www.saunahermanni.fi/ digest
@@ -6767,6 +6817,11 @@ const reviewedVisitorFacts = [
       // 58fcc0c1b0d06bbc46bb392dfe8dc5f1cd18b6fa5a3f1410a8d63e1ff46fa6ae and official Dec2026 municipal bulletin p9
       // https://kustavi.fi/wp-content/uploads/2026/12/Kuntatiedote-1226.pdf (oversized native PDF not retained). No tower transfer.
       {"url":"https://kustavi.fi/hyvinvointi/uimarannat/","sectionId":"fi-klipunkarin-sauna-kustavi","checkedAt":"2027-01-01T17:14:00.000Z","digest":"dcdf38838d0e92e3138de08ad7e8df16389db0d34883c39a285d708675561e92","scoped109Amenity":true,"negativeProofThrough":"2027-04-30","amenities":{"gym":false,"hotTub":false},"amenityNotes":{"gym":"Klipunkarin nykyisessä yleisessä rantasaunassa ja sen puku- ja pesutiloissa ei ole itsenäistä sisäkuntosalia. Kunnan kuntosali sijaitsee erillisessä liikuntatilassa.","hotTub":"Klipunkarin nykyisessä yleisessä rantasaunapalvelussa ei ole erillistä lämmintä poreallasta. Uiminen tapahtuu rannalla."}},
+      // Current municipal exact facility inventory and self-service key checks, independently current local accommodation operator exact visited public community sauna
+      // room/wash scope, adopted municipal physical plan p5 matches same one sauna and pier springboard. No other private service transfer.
+      // https://www.kalliokumpu.com/fi/kustavi-highlights SHA b6f035b4e76a95a71fc4b8d40e48660f987a51ebae8868ee8263b8f722a61044;
+      // https://kustavi.fi/wp-content/uploads/2024/01/Liikunnan-edistamisen-ohjelma-23-25.pdf SHA 7250e88c0d907d0d365ed35281d984e708ebb773b4926fce12a5050db8280505
+      {"url":"https://kustavi.fi/hyvinvointi/uimarannat/","sectionId":"fi-klipunkarin-sauna-kustavi","checkedAt":"2027-01-01T18:50:00.000Z","digest":"dcdf38838d0e92e3138de08ad7e8df16389db0d34883c39a285d708675561e92","scoped115Amenity":true,"negativeProofThrough":"2027-04-30","amenities":{"cafe":false},"amenityNotes":{"cafe":"Klipunkarin nykyisen yleisen talviuinti- ja rantasaunapalvelun saunan, pukutilojen ja pesutilojen yhteydessä ei ole kahvilapalvelua. Tieto koskee tätä omatoimista kunnan talviuintipalvelua; muu alueen matkailu ja kesäpalvelut ovat erillisiä."}},
     ]},
   {"section":"fi-forum-sauna-turku","name":"Forum Sauna","code":"853","address":"Kurjenmäenkatu 17, 20720 Turku","website":"https://forumsauna.fi/","environment":"indoor",entries:[
       // Current native owner all ordinary and separately booked treatment offerings; city tourism exact physical two sauna/wash/changing both sides
@@ -6899,12 +6954,21 @@ const reviewedVisitorFacts = [
       // https://visituusikaupunki.fi/fi/ajankohtaista/tasmavinkit-juhannuksen-viettoon-19-2162026 digest
       // ac1e0e24cd86adbbc1115adbbd6adee5899c51a63afe46ab8ccd40df04eac4a8. Preserve other private/seasonal services.
       {"url":"https://haimionsaunat.fi/vapaasauna","sectionId":"fi-haimion-vapaasauna-uusikaupunki","checkedAt":"2027-01-01T17:14:00.000Z","digest":"ee771812c906667fc0b475f974ea56ea0ef237d6a570cedb02e26f53b3e43b8b","scoped109Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false,"hotTub":false},"amenityNotes":{"gym":"Haimion nykyisessä yleisessä vapaasaunassa ei ole itsenäistä sisäkuntosalia. Alueen erillinen vuokrasauna ja muut ulkoilupalvelut ovat omia palvelujaan.","hotTub":"Haimion nykyisessä yleisessä vapaasaunassa ei ole erillistä lämmintä poreallasta. Uiminen tapahtuu makeanvedenaltaassa."}},
+      // Current exact standing self-service free sauna first visitor heats, and prior same-day native complete municipal actual renovated detached public site
+      // https://visituusikaupunki.fi/fi/ajankohtaista/haimion-vapaasauna-kutsuu-kesasaunojia-remontti-valmis SHA
+      // ed47e251c951e122a018ac9a60d7c6ddbe00ce780db0c6568a1c57b62d3930ff; separate operator named Pikkusauna. Preserve outdoor grill/seats and private scope.
+      {"url":"https://haimionsaunat.fi/vapaasauna","sectionId":"fi-haimion-vapaasauna-uusikaupunki","checkedAt":"2027-01-01T18:50:00.000Z","digest":"ee771812c906667fc0b475f974ea56ea0ef237d6a570cedb02e26f53b3e43b8b","scoped115Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"cafe":false},"amenityNotes":{"cafe":"Haimion kaikille avoimessa omatoimisessa Vapaasaunassa ei ole kahvilapalvelua. Saunan ensimmäinen kävijä aloittaa lämmityksen ja muut tuovat tarvittaessa polttopuita. Erillinen vuokrattava Pikkusauna ja muut palvelut eivät kuulu tähän arvioon."}},
     ]},
   {"section":"fi-havukkalammen-kylasauna-kontiolahti","name":"Havukkalammen kyläsauna","code":"276","address":"Havukkavaarantie 7b, 81235 Lehtoi","website":"https://www.selkie.fi/wp-content/uploads/2026/03/Havukkalammen_sauna_ohjeet.pdf","environment":"mixed",entries:[
       // Current exact association single wood/off-grid10 sauna and changing/wood gas heater; independent state completed whole sauna site improvements report
       // https://maaseutuverkosto.fi/sv/projekt/havukkalammen-kylasauna-alueen-kunnostus-2/ digest 1e4bdb6372b9c1133f645768559a71b038be7829c0473720521bc7ab21864b3e one
       // existing sauna/dock/compost WC/shelter. Stored usage PDF404 held, not relied upon. Preserve private booking/occasional public and no availability.
       {"url":"https://www.selkie.fi/kylasauna/","sectionId":"fi-havukkalammen-kylasauna-kontiolahti","checkedAt":"2027-01-01T17:14:00.000Z","digest":"2d898fa2f7edafa6d6a35d3d13af709a907a369680efd36f1e3dd2bc88a6f79d","scoped109Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false,"hotTub":false},"amenityNotes":{"gym":"Havukkalammen nykyisessä sähköttömässä kyläsaunassa ja sen pukutilassa ei ole itsenäistä sisäkuntosalia. Muut kylän ulkoilu- ja retkeilypalvelut ovat erillisiä.","hotTub":"Havukkalammen nykyisessä kyläsaunassa ei ole erillistä lämmintä poreallasta. Uiminen tapahtuu lammessa."}},
+      // Current direct exact one off-grid sauna/kammari and self-service carry-water/wood, detailed current actual PDF (different official Feb2026 path) and previously
+      // native state completed whole sauna site scope https://maaseutuverkosto.fi/sv/projekt/havukkalammen-kylasauna-alueen-kunnostus-2/
+      // SHA1e4bdb6372b9c1133f645768559a71b038be7829c0473720521bc7ab21864b3e. https://www.selkie.fi/wp-content/uploads/2026/02/Havukkalammen_sauna_ohjeet.pdf SHA
+      // 96fd0f97f59c9695cbe1edbac2a8d336a98827a195e93847b7bbac337b04e73a
+      {"url":"https://www.selkie.fi/kylasauna/","sectionId":"fi-havukkalammen-kylasauna-kontiolahti","checkedAt":"2027-01-01T18:50:00.000Z","digest":"2d898fa2f7edafa6d6a35d3d13af709a907a369680efd36f1e3dd2bc88a6f79d","scoped115Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"cafe":false},"amenityNotes":{"cafe":"Selkien Havukkalammen sähköttömässä omatoimisessa kyläsaunassa ja sen pukutilassa ei ole kahvilapalvelua. Saunan lämmitys, pesuvesi ja oma varustus hoidetaan ohjeen mukaan; muut kylän palvelut eivät kuulu arvioon."}},
     ]},
   {"section":"fi-simpukka-sauna-tuuri","name":"Simpukka-sauna","code":"010","address":"Riihontie 200, 63610 Tuuri","website":"https://en.tuuriresorts.fi/about-1","environment":"mixed",entries:[
       // Current exact named standalone sauna12, showers and gender changing, separate nearby event rooms and separately rented tub; current operator public
@@ -7039,6 +7103,44 @@ const reviewedVisitorFacts = [
       // independent regional tourism confirms same named resort and separate rentable shore saunas. No reliance on inaccessible regional secondary page, no drop-in or
       // seating promise. https://www.visitmikkeli.fi/palvelut/tommolansalmen-camping-alue SHA c62ae6905843222420daa926c14be30cef7aaf87ca4ebec88562d30b19ab53fa
       {"url":"https://www.tommolansalmi.fi/palvelut/lomakeskuspalvelut/rantasauna/","sectionId":"fi-tommolansalmen-sahkorantasauna-mantyharju","checkedAt":"2027-01-01T18:35:00.000Z","digest":"2e928caad657dae871dc237de0cce1230a0039ef9ba933ba397ba8d841485e05","scoped114Positive":true,"positiveProofThrough":"2027-06-30","amenities":{"relaxArea":true},"amenityNotes":{"relaxArea":"Tommolansalmen erikseen varattavan sähkölämmitteisen rantasaunan asiakkaat voivat saunomisen välissä viettää aikaa ja nauttia omia virvokkeita saunan ulkoterassilla. Tieto koskee varatun rantasaunan terassia, ei yleistä sisäloungea, erillistä puusaunaa tai camping-alueen muita palveluja."}},
+    ]},
+
+  {"section":"fi-turarannan-rantasauna-eura","name":"Turarannan rantasauna","code":"050","address":"Etelärannantie 239, Turajärvi","website":"https://www.eura.fi/kulttuuri-ja-vapaa-aika/luonto-ja-ulkoilu/rantasaunat-ja-uimarannat/","environment":"mixed",entries:[
+      // Exact 2023 municipal comparative official p1 names Turaranta jumping pontoon vs Vähäjärvi fixed tower; 2024 independent state first-hand completed Vähäjärvi
+      // only deep enough confirms specific tower, current 14 Oct2026 adopted maintenance no major investments and Turaranta exact stove/terrace only, independent
+      // firsthand 2025 confirms jumping pier. No winter Kiperi transfer. https://www.eura.fi/wp-content/uploads/2023/06/euran_kesa_2023.pdf SHA
+      // 9015379284e03835ee0ec9e787df708ce849360c828e68900d430569703a6379;
+      // https://maaseutu.fi/tarina/sukellus-syviin-vesiin-toi-vahajarven-rantasaunan-hyppytornin-takaisin/ SHA
+      // aa72930eced68c2a68645bf74232119fa755fc6d795af98cd5fbd8870a2a273d; https://www.hagerlund.net/fi/node/4072 SHA
+      // 67f582ff0d115abc4eb75819de4f9347dceb1d2e56d4c89e3c1211c475c61604
+      {"url":"https://eura10.oncloudos.com/cgi/DREQUEST.PHP?id=2026414-8&page=meetingitem","sectionId":"fi-turarannan-rantasauna-eura","checkedAt":"2027-01-01T18:50:00.000Z","digest":"c53c5103e5a3017da0b5c3d5fbf7ff9620ad8b75ddfce11034e2105081964241","scoped115Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"divingTower":false},"amenityNotes":{"divingTower":"Turarannan nykyisen uimaranta- ja rantasaunakohteen yhteydessä ei ole kiinteää hyppytornia. Vuoden 2023 kunnan kuvauksessa Turarannalla on hyppyponttoni, ja Vähäjärven kiinteä hyppytorni on erillinen. Kunnan 14.10.2026 katsaus kuvaa Turarannassa kiukaan vaihdon ja terassin huollon, ei uutta hyppytornia. Ponttonin nykyistä käytettävyyttä ei taata."}},
+    ]},
+  {"section":"fi-pihlajasaaren-rantasauna-helsinki","name":"Rantasauna (Pihlajasaari)","code":"091","address":"Pihlajasaari, Helsinki","website":"https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/saaret/pihlajasaari","environment":"indoor","reservationOnly":true,entries:[
+      // Independent owner-attributed exact complete sauna single room/water pot/no shower/small changing and external ordered catering restaurant; current municipality
+      // names same small self-heated south shore booked sauna, separately island restaurant/kiosk, ferry operator distinct. No reliance native inaccessible booking
+      // endpoint or 2027 schedule. https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/saaret/pihlajasaari SHA
+      // 756b37fd125a360f27bebf7613f14ba23c3487cffc61f281a51035c38f346c9e; https://www.jt-line.fi/pihlajasaari/ SHA
+      // 7d138b4077ca8b4875f7f0511df67df85d8ea29dc8e7279856d4a3cc07d51b53
+      {"url":"https://saunat.co/saunatila/pihlajasaaren-rantasauna/","sectionId":"fi-pihlajasaaren-rantasauna-helsinki","checkedAt":"2027-01-01T18:50:00.000Z","digest":"850cb21d8e96277425e923111848791d8f20031c665de6ce8eae8daf7fd1de90","scoped115Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"cafe":false},"amenityNotes":{"cafe":"Pihlajasaaren erikseen varattavassa pienessä puulämmitteisessä rantasaunassa ei ole omaa kahvilapalvelua. Saaren erillinen ravintola voi toimittaa tarjoiluja tilauksesta; asiakkaat voivat myös tuoda omat tarjoilunsa. Muiden saaripalvelujen aukioloa ei vahvisteta."}},
+    ]},
+  {"section":"fi-sotainvalidien-sauna-helsinki","name":"Sotainvalidien sauna","code":"091","address":"Länsiulapanpolku 29, Helsinki","website":"https://www.soke.fi/kesasaunat","environment":"indoor",entries:[
+      // Exact current owner actual exhaustive standing inventory of single sauna/shower/change/terrace/own food fridge microwave/fireplace and external WC, own
+      // snacks/drinks rules. Independent municipal exact historic property distinguishes separate club kitchen and sauna, neighboring association transfer identifies
+      // same actual sauna+dock vs Veljesmaja. Current member same structure. No old or future time/fee claim. https://www.soke.fi/tietoa-mokkilaisille/sauna SHA
+      // 6315bdd5bf72d0ab4ebe06ba0ecdb55c2ffebff817774790db618a25953aae5d; https://www.hel.fi/static/hkr/julkaisut/2007/siirtolapuutarhojen_vesihuolto_2007_5.pdf SHA
+      // be026bcd63d96322d3524b1d4f7822e11c17535051add86f5ec3e50ef0ff7613; https://www.poliisimajalaiset.fi/lehti/pm2012.pdf SHA
+      // e689817e5a3666cb59731497e780099d2e7d963788134a58f2f8c0eed0877f21
+      {"url":"https://www.soke.fi/kesasaunat","sectionId":"fi-sotainvalidien-sauna-helsinki","checkedAt":"2027-01-01T18:50:00.000Z","digest":"32b0447847d111d363ded2dd4d4d0d0e65f962dc8efe2d9326ed118d931924f3","scoped115Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false,"hotTub":false,"cafe":false},"amenityNotes":{"gym":"Länsiulapanniemen Sotainvalidien erillisessä 1952 valmistuneessa rantasaunassa ei ole omaa omatoimikuntosalia. Saunassa on yksi pukuhuone, pesuhuone ja vilvoitteluterassi; Veljesmaja ja muut mökkialueen rakennukset ovat erillisiä. Vuoden 2027 yleisövuoroja ei tällä tiedolla vahvisteta.","hotTub":"Sotainvalidien erillisessä rantasaunassa ei ole erillistä lämmintä poreallasta. Uimaan pääsee luonnonveteen laiturilta tai hiekkarannalta; tieto ei koske muita rakennuksia eikä vahvista vuoden 2027 saunavuoroja.","cafe":"Sotainvalidien rantasaunassa on omien eväiden ja juomien käyttöön jääkaappi, mikro ja takka eikä erillistä kahvilapalvelua. Erillinen Veljesmaja ja muut alueen palvelut eivät kuulu arvioon."}},
+    ]},
+  {"section":"fi-varkauden-avantouintipaikka","name":"Varkauden avantouintipaikka","code":"915","address":"Wredenkatu, 78250 Varkaus","website":"https://varkaus.fi/fi/sivu/lajiliikunta","environment":"outdoor",entries:[
+      // Current municipality and official tourism exact Varkauden Latu one heated changing hut and own dock/pump; authoritative safety document p33 exact Wredenkatu
+      // property one warm changing building only. Separate commercial Lissee Löylyä Oy Tyyskän Sauna project independent state and current distinct operator; no
+      // transfer. https://visitvarkaus.fi/fi/sivu/talviaktiviteetit SHA 3aecb530e1a293b905366ca5fccaa8e3d0276710d8d724553a262b2f9994039d;
+      // https://varkaus.fi/sites/default/files/2023-03/varkaus-turvallisuusasiakirja-uimarannat-2020-1.pdf SHA
+      // fc80582b70fa4249cd112e39f3615b76675be97a94ab41eae3e854eeb8de040a; https://maaseutuverkosto.fi/projects/avantosauna-tyyskan-sauna/ SHA
+      // 636e48d9d70f513b5bef4e773e3bc9be33babed40ad10e3805056a766730a023; https://www.tyyskansauna.fi/ SHA
+      // 3c6ceba002c2c76b68ec3b016256a7d1dc37d629f292bd850bcebeb66fc0abd4
+      {"url":"https://varkaus.fi/fi/sivu/lajiliikunta","sectionId":"fi-varkauden-avantouintipaikka","checkedAt":"2027-01-01T18:50:00.000Z","digest":"4f298e9bddf69ed3c16f570452b7bade71a38cd02a2ae0784b1cc34e75c3b9f5","scoped115Amenity":true,"negativeProofThrough":"2027-04-30","amenities":{"cafe":false},"amenityNotes":{"cafe":"Varkauden Ladun nykyisen Tyyskän kunnallisen talviuintipaikan lämmitetyssä pukukopissa ja oman laiturin alueella ei ole kahvilapalvelua. Erillinen Tyyskän Sauna ja uimahalli Ilopisara eivät kuulu tähän arvioon."}},
     ]},
 
 ];

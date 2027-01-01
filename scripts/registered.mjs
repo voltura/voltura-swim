@@ -3746,6 +3746,31 @@ function parseBorgholmHours($, venue, source, today, _support, previous) {
   return { hours, exceptions, datedOnly };
 }
 
+// The operator's date-bound public header alerts are independent of the
+// holiday widget, which may be incomplete or internally contradictory.
+export function refreshBorgholmJanuaryNotices(section, previous, opening, today) {
+  const url = "https://borgholmsbadhus.se/oppettider/";
+  if (section.id !== "borgholms-badhus") return;
+  const child = {from:"2027-01-02",to:"2027-01-03",url,text:"Barnpoolen är avstängd 2–3 januari på grund av fekalieolycka. Uppgiften gäller barnpoolen, inte hela badhuset."};
+  const lap = {from:"2027-01-04",to:"2027-01-08",url,text:"Vecka 1 erbjuder badhuset även motionssim kl. 06–11 på vardagar. Kontrollera helgdagar och övriga tider med badhuset; uppgiften gäller motionssim."};
+  const owned = x => [child,lap].some(row=>row.url===x.url && row.from===x.from && row.to===x.to && row.text===x.text);
+  const keep = (section.notices ?? []).filter(x=>!owned(x));
+  const old = (previous?.notices ?? []).filter(x=>owned(x) && x.to>=today);
+  let confirmed=[];
+  if (today >= "2027-01-01" && today <= "2027-01-08" && typeof opening === "string") {
+    const $=load(opening);
+    const header=$("header.wp-block-template-part p.has-text-align-center");
+    const title=heading($,"^Öppettider$");
+    const current=lines($,header);
+    const year=current.some(text=>text.includes("Start 11 januari 2027"));
+    if(title.length && year) {
+      if(current.includes("Barnpoolen avstängd 2/1 samt 3/1 pga fekalieolycka") && today<=child.to) confirmed.push(child);
+      if(current.some(text=>text.startsWith("Vecka 1 har motionssimmet även öppet 06-11 på vardagar.")) && today<=lap.to) confirmed.push(lap);
+    } else confirmed=old;
+  } else if (today <= "2027-01-08") confirmed=old;
+  section.notices=[...keep,...confirmed];
+}
+
 function borgholmNotices(venue, html) {
   const $ = load(html);
   const body = $(".wp-block-post-content").first();
@@ -24200,7 +24225,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
             return parsed;
           }) : undefined]);
         if (venue.format === "almungeEvents") almungeIndex = hoursCalendar ?? null;
-        if (["hannabadet", "flens-simhall", "savar-simhall", "storsjohallen-aquarena", "obbolabadet", "umelagun", "oxievangsbadet", "luftabadet"].includes(venue.id)) supplementalOpeningPage = openingHtml;
+        if (["hannabadet", "flens-simhall", "savar-simhall", "storsjohallen-aquarena", "obbolabadet", "umelagun", "oxievangsbadet", "luftabadet", "borgholms-badhus"].includes(venue.id)) supplementalOpeningPage = openingHtml;
         const visitorUrl=publicVisitorGuidanceRoute({id:venue.id,operator:venue.operator,municipalityCode:venue.municipalityCode}, {id:venue.id,name:venue.name,website:venue.url,address:venue.address,environment:venue.environment??"indoor"});
         if(visitorUrl&&visitorUrl.split("#")[0]===hours.split("#")[0]&&typeof openingHtml==="string")publicVisitorRead={url:visitorUrl,html:openingHtml};
         else if(visitorUrl&&visitorUrl.split("#")[0]===facts.split("#")[0]&&typeof factsHtml==="string")publicVisitorRead={url:visitorUrl,html:factsHtml};
@@ -24593,6 +24618,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const reviewed = { ...section };
         await refreshRegisteredVisitPages(reviewed, previousSection, venue.visitPages, fetchOfficial, trySource, today);
         facility = { ...facility, sections: [reviewed] };
+      }
+      if (facility && venue.id === "borgholms-badhus") {
+        refreshBorgholmJanuaryNotices(facility.sections[0], previousSection, supplementalOpeningPage, today);
       }
       if (facility && venue.id === "hannabadet") {
         await collectHannabadetHoliday(facility.sections[0], previousSection, supplementalOpeningPage, today, fetchOfficial, trySource);

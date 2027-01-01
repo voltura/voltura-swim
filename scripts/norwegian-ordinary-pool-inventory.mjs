@@ -17,6 +17,37 @@ const austevoll="https://www.austevollbadet.no/";
 const austratt="https://www.sandnes.kommune.no/artikkel/austraatt-svoemmehall";
 const rows=[
   ...kvinnheradAbsenceRows,
+  // Current municipality ordinary public Stinta single 25m and sauna
+  // explicitly distinct from Bjorbekktunet warm rehabilitation and local
+  // rentals: native current 18:58:59.484Z c0f232452c7755f3c0d2bc4efcf289ce679ccffd1bd6262114fd2cf773d186a0,
+  // entire municipal listing 18:58:59.621Z 7f3296fd9a235ed6ae9db7de78731c9c689da8781b5a9a47d309ff5277498faa.
+  // Independent current whole-building account confirms ordinary 25m
+  // pool beside sports hall, no inference from planned future folkebad.
+  {sectionId:"no-stinta-svommehall",website:"https://www.arendal.kommune.no/tjenester/kultur-og-fritid/idrettsanlegg/svommehaller-og-basseng/stinta-svommehall/",
+    destination:["Stinta svømmehall","Arendal kommune","4203","Stinta svømmehall","Stinteveien 4, 4836 Arendal","indoor",false],
+    url:"https://www.idrettsarena.no/9-fylke/aust-agder/145-stintahallen-arendal.html",
+    checkedAt:"2027-01-01T18:59:00.203Z",digest:"40fdb2de3e5be42c7e18667b7c6af0fa1e91af22b87660007d548d7816fe5e9c",
+    proof:"I dag består Stintahallen av en vanlig idrettshall og en svømmehall med 25-metersbasseng.",
+    basins:[["25 m basseng","lap",25,undefined,"unknown"]],
+    exactSinglePool:{name:"25 m basseng",length:25,kind:"lap"},
+    guidance:"Arendal kommune beskriver Stinta som ett ordinært offentlig 25-metersbasseng med badstue, adskilt fra Bjorbekktunet varmtvannsbasseng og andre basseng. En uavhengig beskrivelse av hele eksisterende Stintahallen bekrefter dette. Eget varmt boblekar eller boblebasseng er ikke en del av det dokumenterte anlegget. Dette sier ikke om vanlige massasjedyser finnes eller om dagens temperatur og drift. Ny kontroll senest 30. juni 2027."},
+  // Current municipal Undarheim exact named seasonal pool 18:59:34.844Z
+  // 5e5855ddf13fa15dde5889a51b80e113a25f852c4011920d5d2b0a8dde51c212,
+  // 2026 opening news distinguishes it from other municipal pools
+  // 18:59:35.590Z fd4f7c2f250711f3ecc7623f664ee35d4efdf2d29d4e1faffe47447e48bd68cf.
+  // Independent resident club current 25m / 6 lanes and already active
+  // registry #44581 exact sole existing school pool; do not transfer the
+  // nearby Husnes warm therapy facility or newly built school.
+  {sectionId:"no-undarheim-svommehall",website:"https://www.kvinnherad.kommune.no/tenester/kultur-og-fritid/symjehallar-og-offentleg-bading/symjehallar",
+    destination:["Undarheim symjehall","Kvinnherad kommune","4617","Undarheim symjehall","Røsslandsvegen 5, 5460 Husnes","indoor",false],
+    url:"https://il-trio.no/idrettsgreiner/svomming/",checkedAt:"2027-01-01T18:59:35.590Z",
+    digest:"e519059b75085a98cc813966c13f0120f3d38319659223de892d2a38e6575dbf",
+    proof:"Symjinga går føre seg i bassenget ved Undarheim skule på Husnes (25 m / 6 banar).",
+    basinSource:"https://backoffice.anleggsregisteret.no/map-search",
+    basins:[["Treningsbasseng","lap",25,undefined,"unknown"]],
+    exactSinglePool:{name:"Treningsbasseng",length:25,kind:"lap"},
+    until:"2027-05-30T22:00:00Z",validTo:"2027-05-30",
+    guidance:"Kvinnherad kommune og den lokale symjeklubben oppgir eitt ordinært basseng ved Undarheim skule, stadfesta som 25-metersbasseng i Anleggsregisteret. Varmebassenget på Husnes er eit anna anlegg. Eige varmt boblekar eller boblebasseng er ikkje del av det dokumenterte ordinære bassenget. Dette seier ikkje om vanlege massasjedyser finst eller dagens temperatur og drift. Ny kontroll seinast 30. mai 2027."},
   // Existing exhaustive municipal asset plan p26 names one municipal
   // swim hall, exact Rakkestad 12.5m ordinary teaching basin. Its
   // independently measured geometry review already owns the source.
@@ -697,8 +728,8 @@ const rows=[
     basins:[["25-meters basseng","lap",25,[28,28]],["Opplæringsbasseng","teaching",undefined,undefined,"unknown"],["Stupebasseng","diving",undefined,[28,28]]],
     guidance:"Vossabadet oppgir tre ordinære basseng: 25-metersbasseng, opplæringsbasseng og eige stupebasseng. Den ferdigstilte hallen er uavhengig dokumentert med dei same tre bassenga. Eige varmt boblebasseng eller boblekar er ikkje ein del av det dokumenterte anlegget. Dette seier ikkje om vanlege massasjedyser finst; vanntemperaturen i opplæringsbassenget er ikkje avklart. Ny kontroll seinast 30. juni 2027."},
 ];
-export const norwegianOrdinaryPoolReviews=rows.map(({proof,guidance,...row})=>({
-  ...row,until,norwegianOrdinaryPoolValidTo:validTo,absent:["hotTub"],
+export const norwegianOrdinaryPoolReviews=rows.map(({proof,guidance,until:rowUntil=until,validTo:rowValidTo=validTo,...row})=>({
+  ...row,until:rowUntil,norwegianOrdinaryPoolValidTo:rowValidTo,absent:["hotTub"],
   amenities:{hotTub:proof},amenityGuidance:{hotTub:guidance}
 }));
 export function recordNorwegianOrdinaryPoolAbsence(section,review,source,evaluatedAt=source.checkedAt){
@@ -722,11 +753,13 @@ export function recordNorwegianOrdinaryPoolAbsence(section,review,source,evaluat
   const kongsten=pin?.sectionId==="no-kongstenbadet";
   const moheia=pin?.sectionId==="no-moheia-bad";
   const exactSingle=["no-agotnes","no-andalsnes-svommehall","no-drag-svommebasseng","no-bykle-samfunnshus-symjehall","no-sor-odal-svommehall","no-tynset-svommehall","no-sor-aurdal-folkebad","no-snasa-svommebasseng","no-stemmemyren-svommehall"].includes(pin?.sectionId);
+  const stinta=pin?.sectionId==="no-stinta-svommehall";
+  const undarheim=pin?.sectionId==="no-undarheim-svommehall";
   const rorvik=pin?.sectionId==="no-rorvikhallen";
   const rakkestad=pin?.sectionId==="no-rakkestad-folkebad";
   const sunndal=pin?.sectionId==="no-sunndal-svommehall";
   const stord=pin?.sectionId==="no-stord-svommehall";
-  const currentReceipt=fyri||frolandia||kongsten||moheia||exactSingle||sunndal||stord||rakkestad;
+  const currentReceipt=fyri||frolandia||kongsten||moheia||exactSingle||sunndal||stord||rakkestad||undarheim;
   const validReceipt=(receipt,url)=>receipt?.url===url&&Number.isFinite(Date.parse(receipt.checkedAt))&&
     Date.parse(receipt.checkedAt)<=Date.parse(evaluatedAt);
   const hokksundLap=section.pools?.[0],hokksundFacts=section.sources?.facts;
@@ -742,6 +775,8 @@ export function recordNorwegianOrdinaryPoolAbsence(section,review,source,evaluat
       isDeepStrictEqual(hokksundLap.lanesSource,{url:pin.basinSource,checkedAt:"2026-12-07T22:48:28.115Z"})&&
       hokksundFacts?.url===pin.basinSource&&Number.isFinite(Date.parse(hokksundFacts.checkedAt))&&
       section.pools.every(pool=>isDeepStrictEqual(pool.temperatureSource,hokksundFacts))
+    : stinta ? measurements===undefined&&Date.parse(evaluatedAt)<Date.parse(pin.until)&&
+      isDeepStrictEqual(section.pools,[pin.exactSinglePool])
     : rorvik ? measurements===undefined&&Date.parse(evaluatedAt)<Date.parse(until)&&
       isDeepStrictEqual(section.pools,[{name:"Hovedbasseng",kind:"lap",length:25},{name:"Varmtvannsbasseng",kind:"leisure"}])
     : ostersund ? measurements?.url===pin.basinSource&&
@@ -750,13 +785,13 @@ export function recordNorwegianOrdinaryPoolAbsence(section,review,source,evaluat
       isDeepStrictEqual(section.pools,[{name:"Svømmebasseng",kind:"lap",length:16+2/3,depth:[1.3,2.5]}])
     : measurements?.url===pin?.basinSource&&Number.isFinite(Date.parse(measurements?.checkedAt))&&
       Date.parse(measurements.checkedAt)<=Date.parse(currentReceipt?evaluatedAt:elverum?"2027-01-01T16:55:16.848Z":pin.checkedAt)&&
-      (!currentReceipt||Date.parse(evaluatedAt)<Date.parse(until));
+      (!currentReceipt||Date.parse(evaluatedAt)<Date.parse(pin.until));
   if(!pin||!isDeepStrictEqual(pin,review)||section.environment!==(fyri?"mixed":"indoor")||
     section.website!==pin.website||section.name!==pin.destination[3]||
     (["no-andalsnes-svommehall","no-sunndal-svommehall"].includes(pin.sectionId)?(section.address??null)!==pin.destination[4]:section.address!==pin.destination[4])||
     Boolean(section.reservationOnly)!==pin.destination[6]||section.poolCount!==pin.count||
     !measurementWitness||
-    source.url!==pin.url||!(Date.parse(source.checkedAt)>=Date.parse(pin.checkedAt))||!(Date.parse(source.checkedAt)<Date.parse(until)))return false;
+    source.url!==pin.url||!(Date.parse(source.checkedAt)>=Date.parse(pin.checkedAt))||!(Date.parse(source.checkedAt)<Date.parse(pin.until)))return false;
   const pools=section.pools;
   if(!Array.isArray(pools)||pools.length!==pin.basins.length)return false;
   for(const [name,kind,length,temp,field="temperature"] of pin.basins){
@@ -778,7 +813,9 @@ export function recordNorwegianOrdinaryPoolAbsence(section,review,source,evaluat
     // Kolvereid's exact complete two named conventional basins have no
     // stated nominal temperature either. Allow only these exact missing
     // observations, never a generic unknown-temperature exception.
-    if(exactSingle){
+    if(stinta||undarheim){
+      if(field!=="unknown"||!isDeepStrictEqual(pool,pin.exactSinglePool))return false;
+    }else if(exactSingle){
       // These five exact currently verified sole conventional pools have
       // no independent nominal temperature record. Do not invent one,
       // admit additional basin geometry, or broaden any other rule.
@@ -869,5 +906,5 @@ export function recordNorwegianOrdinaryPoolAbsence(section,review,source,evaluat
   const prior=section.amenities.hotTub;
   if(prior?.available!=null||prior?.source||prior?.validTo||prior?.guidance)return false;
   section.amenities.hotTub={available:false,source:{url:pin.url,checkedAt:pin.checkedAt},
-    validTo,guidance:pin.amenityGuidance.hotTub};return true;
+    validTo:pin.norwegianOrdinaryPoolValidTo,guidance:pin.amenityGuidance.hotTub};return true;
 }

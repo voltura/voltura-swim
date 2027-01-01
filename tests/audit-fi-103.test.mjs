@@ -366,6 +366,25 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
         assert.deepEqual(oldSection.amenities.gym,{available:null});
       }
     }
+    if(section.id==="fi-sotainvalidien-sauna-helsinki"){
+      // Archived seed was reservation-only; actual normal collection at
+      // 18:55 has the exact ordinary listing. Never accept the old mode.
+      assert.equal(section.reservationOnly,true);
+      assert.equal(Boolean(review.reservationOnly),false);
+      assert.equal(section.address,"Länsiulapanpolku 29, Helsinki");
+      assert.equal(section.website,"https://www.soke.fi/kesasaunat");
+      assert.deepEqual(section.pools,[]);
+      assert.equal(review.entries.length,1);
+      assert.deepEqual(review.entries[0].amenities,{gym:false,hotTub:false,cafe:false});
+      const old=structuredClone(catalogue),oldSection=old.facilities[0].sections.find(s=>s.id===section.id);
+      const oldAmenities=structuredClone(oldSection.amenities);
+      assert.equal(applyDecemberReview(old,fi,now),false);
+      assert.deepEqual(oldSection.amenities,oldAmenities);
+      assert.equal(oldSection.reservationOnly,true);
+      // Exercise the precise current ordinary identity in the generic
+      // positive test as well as dedicated scope/expiry/actual tests.
+      delete section.reservationOnly;
+    }
     assert.equal(applyDecemberReview(catalogue, fi, now), true, section.id);
     for (const entry of review.entries) {
       const { url, checkedAt } = entry;

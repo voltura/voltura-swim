@@ -16,6 +16,38 @@ import {sonSpaPriceReview,svettSjoPriceReview} from "./norwegian-son-spa-prices.
 import {rjukanPriceReview} from "./norwegian-rjukan-price.mjs";
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const norwegianTicketReviews = [
+  // Current public day-spa category (native 18:52:36.855Z) linked
+  // directly by the owner from https://www.krageroresort.no/spa
+  // (18:52:49.630Z c79f9dcb80b0b13e2332295f8631d9285d01fdcab2dbaba4f33d2276fe93dfa0).
+  // The three public item pages explicitly label the prices "From NOK":
+  // https://krageroresort.try.be/items/69395f53e35b7a0cb10a844a/spa-inngang-for-sma-barn-0-3-ar
+  // 18:52:48.875Z 8b5440c75ce467baebde646b471947728cdeceabb9826fd82c6631a11f4a505d,
+  // https://krageroresort.try.be/items/69397e0d15c539e639036468/spa-inngang-for-barn-og-ungdom-4-15-ar
+  // 18:52:49.106Z a626fc3b5d76be5b70f5f4e042d64d11f9532f8819eee9a25627d398bd871c12,
+  // https://krageroresort.try.be/items/693a9b6c6c6594c67401c769/spa-inngang-fra-16-ar
+  // 18:52:49.350Z ab3581e65ad7cb96b33114053735af6500c31fdf41e0fda9893a0999cf14d158.
+  // Read only ordinary catalogue and public individual item screens, not
+  // selected dates, booking availability, cart or checkout. Do not copy
+  // the items' generic older hours into the operator's current hours.
+  {sectionId:"no-kragero-resort-spa",website:"https://www.krageroresort.no/en/spa-2/",
+    destination:["Kragerø Resort Spa","Kragerø Resort","4014","Kragerø Resort Spa","Stabbestadveien 1, 3788 Stabbestad","indoor",false],
+    url:"https://krageroresort.try.be/offerings/categories/692da37d50cc14ce5e09499a/dagspa",
+    checkedAt:"2027-01-01T18:52:49.630Z",until:"2027-06-30T22:00:00Z",
+    digest:"f7384e99b5ebbd4b4d927ee44ca9d73771793d5d23cb04f90fb56f51926796b6",
+    proofs:["Spa-inngang for små barn (0–3 år) NOK 75.00 Bookable for 180 minutes",
+      "Spa-inngang for barn og ungdom (4–15 år) NOK 155.00 Bookable for 180 minutes",
+      "Spa-inngang fra 16 år NOK 310.00 Bookable for 180 minutes"],
+    previous:{url:"https://krageroresort.try.be/offerings/categories/692da37d50cc14ce5e09499a/dagspa#results",checkedAt:"2026-12-12T11:37:20.264Z",
+      title:"Priser og billetter",scope:"Dagspa · 180 minutter",prices:["Fra 16 år 310 kr · 4–15 år 155 kr · 0–3 år 75 kr"],
+      terms:["Forhåndsbestill. Ved ledig kapasitet koster drop-in 100 kr ekstra. Barn har adgang til kl. 15. På lørdager gjelder 18-årsgrense fra kl. 15."]},
+    previousAlternatives:[{url:"https://krageroresort.try.be/offerings/categories/692da37d50cc14ce5e09499a/dagspa#results",checkedAt:"2026-12-31T17:46:19.241Z",
+      title:"Priser og billetter",scope:"Dagspa · 180 minutter",prices:["Fra 16 år 310 kr · 4–15 år 155 kr · 0–3 år 75 kr"],
+      terms:["Forhåndsbestill. Ved ledig kapasitet koster drop-in 100 kr ekstra. Barn har adgang til kl. 15. På lørdager gjelder 18-årsgrense fra kl. 15."]}],
+    offer:{title:"Publiserte fra-priser for dagspa",scope:"180 minutter · tre annonserte alderskategorier, ingen valgt besøksdato",
+      prices:["0–3 år fra 75 kr","4–15 år fra 155 kr","16 år og eldre fra 310 kr"],
+      terms:["Forhåndsbestill. Operatøren oppgir drop-in kun ved ledig kapasitet, med tillegg på 100 kr.",
+        "Barn har tilgang til kl. 15. Lørdag fra kl. 15 gjelder 18-årsgrense; sjekk aktuelle tider og vilkår hos operatøren.",
+        "Annonserte fra-priser før valg av dato; ingen fast pris eller garanti for ledig tid på en valgt besøksdato."]}},
   // Namsos municipality links its named Oasen public ticket catalogue from
   // the official facility page. These are the visible named product
   // cards before any date or checkout selection, not a calendar quote.

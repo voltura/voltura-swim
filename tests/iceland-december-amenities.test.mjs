@@ -34,7 +34,6 @@ const samples = [
   ["is-reykjavik-edition-spa", "cafe", "<p>The relaxed lounge and spa bar serve dry snacks, detoxifying elixirs, and curated teas</p>"],
   ["is-grandi-spa", "cafe", "<p>With a lively bar, restaurant, spa, and cozy rooms</p>"],
   ["is-midgardur-spa", "cafe", "<p>The hotel features Jörgensen Kitchen & Bar, known for its local flavors and live music, as well as a spa</p>"],
-  ["is-riverside-spa-selfoss", "cafe", "<p>Ós Restaurant warmly welcomes all guests, whether staying at the hotel or simply joining us for a memorable dining experience.</p>"],
   ["is-djupidalur", "hotTub", "<p>Lítil innisundlaug með heitum potti er á staðnum.</p>"],
   ["is-reykjabod", "accessible", "<p>A private changing room with 8 lockers is fully equipped for families or guests with disabilities or special needs.</p>"],
   ["is-stapalaug", "sauna", "<ul><li>Gufubað</li><li>Infrarauður klefi</li></ul>"],

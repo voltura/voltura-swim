@@ -138,8 +138,6 @@ export const icelandOperatorAmenities = [
     sectionId:"is-fosshotel-reykholt-spa",destination:["Fosshotel Reykholt – heilsulind","Íslandshótel","3609","Fosshotel Reykholt – heilsulind","Hálsasveitarvegur, 320 Reykholt","mixed",false],
     website:"https://www.islandshotel.is/hotels-in-iceland/fosshotel-reykholt/spa/",url:"https://www.islandshotel.is/hotels-in-iceland/fosshotel-reykholt/restaurant/",
     checkedAt:"2026-12-31T23:48:17.927Z",digest:"aad98ad330a05ea850789385fe1650936046599cdb685cd669d3ee8b9d190296",
-    amenities:{cafe:"Dinner menu"},
-    amenityGuidance:{cafe:"Veitingastaður og bar eru á Fosshotel Reykholti; ekki innifalið í aðgangi að heilsulind. Hótelið hefur tilkynnt vetrarhlé til 20. janúar 2027; staðfestið opnun fyrir heimsókn."},
     visitLinkTitle:"Veitingastaður og bar hótelsins",visitProof:"Book a table",
   },
   {
@@ -155,8 +153,6 @@ export const icelandOperatorAmenities = [
     sectionId:"is-skalakot-spa",destination:["Skálakot – heilsulind","Skálakot Manor Hotel","8613","Skálakot – heilsulind","Skálakoti, 861 Hvolsvöllur","indoor",false],
     website:"https://skalakot.is/spa/",url:"https://skalakot.is/restaurant/",
     checkedAt:"2026-12-31T23:48:28.678Z",digest:"0f4dea1dab8ee68860d27317bc44aff08dd56835878c840896105b7e207bcc88",
-    amenities:{cafe:"Lunch Menu Dinner Menu"},
-    amenityGuidance:{cafe:"Veitingastaður á Skálakoti birtir hádegis- og kvöldverðarmatseðil. Veitingar eru ekki staðfestar innan sjálfrar heilsulindarinnar."},
     visitLinkTitle:"Veitingastaður Skálakots",visitProof:"Lunch Menu Dinner Menu",
   },
   {

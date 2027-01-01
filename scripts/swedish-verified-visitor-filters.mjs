@@ -503,7 +503,8 @@ const reviewedEntries = [
       note: "Kiosken säljer bland annat kaffe, glass, varmkorv och pizza.", linkTitle: "Kiosk på Vallabadet" },
   ]],
   ["gyllene-hornet-pool", [
-    { key: "cafe", url: "https://www.gyllenehornet.se/sv/relaxavdelning",
+    // Selected pool-bar refreshments are visitor guidance, not an ordinary café.
+    { url: "https://www.gyllenehornet.se/sv/relaxavdelning",
       identitySelector: "h1",
       title: "Pool, bastu och relax i Tällberg", heading: "Stor inomhuspool på Gyllene Hornet",
       proof: [/Poolbaren håller öppet vid utvalda tillfällen med dryck och enklare tilltugg\./u],

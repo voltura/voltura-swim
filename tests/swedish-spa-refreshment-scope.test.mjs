@@ -98,3 +98,43 @@ test("real registered collection order does not resurrect the three retired snac
   assert.equal((await refreshSpaAmenities(early.sections[0],old,revised,revisedRead,attempt,now)).cafe.available,true,"new independently explicit café proof is not retired");
  }
 });
+
+test("Gyllene Hornet legacy reviewed pool-bar rule cannot resurrect café late in the registered collection",async()=>{
+ const {readFileSync}=await import("node:fs");
+ const {refreshSpaAmenities}=await import("../scripts/visitor-amenities.mjs");
+ const {collectVerifiedSwedishFilters}=await import("../scripts/swedish-verified-visitor-filters.mjs");
+ const r=spaRefreshmentRules.find(x=>x.id==="gyllene-hornet-pool"),f=target(r),s=f.sections[0];
+ const venue=JSON.parse(readFileSync(new URL("../data/registered-venues.json",import.meta.url),"utf8")).find(x=>x.id===r.id);
+ // Include the legacy rule's exact public heading and same selected poolbar
+ // paragraph as the native source, in addition to the current identity proof.
+ const read=async u=>{
+  if(u===r.pages[0].url)return html(r.pages[0]).replace("<p>Poolbaren","<h2>Stor inomhuspool på Gyllene Hornet</h2><p>Poolbaren");
+  if(map.has(u))return map.get(u);
+  throw Error("unrelated transport");
+ };
+ s.sources={facts:{checkedAt:now}};
+ s.amenities.sauna={available:true};
+ s.amenities.gym={available:true};
+ s.pools=[{name:"Inomhuspoolen",kind:"lap",length:20}];
+ const legacyNote="Vid utvalda tillfällen serverar poolbaren dryck och enklare tilltugg.";
+ const early=await collectVerifiedSwedishFilters(f,s,now,read,attempt,now.slice(0,10));
+ assert.deepEqual(early.sections[0].amenities.cafe,{available:null});
+ assert.ok(early.sections[0].visit.notes.includes(legacyNote));
+ for(const note of r.notes)assert.ok(early.sections[0].visit.notes.includes(note));
+ assert.deepEqual(early.sections[0].pools,s.pools);
+ const late=await refreshSpaAmenities(early.sections[0],s,venue,read,attempt,now);
+ assert.deepEqual(late,{...s.amenities,cafe:{available:null}});
+ const offline=(await collectVerifiedSwedishFilters(early,early.sections[0],now,async()=>{throw Error("transport");},attempt,now.slice(0,10))).sections[0];
+ assert.deepEqual(offline.amenities.cafe,{available:null});
+ assert.ok(offline.visit.notes.includes(legacyNote));
+ for(const available of [true,false]){
+  const cafe={available,source:{url:"https://example.test/actual-cafe",checkedAt:now}};
+  const prior={...s,amenities:{...s.amenities,cafe}};
+  const current={...f,sections:[prior]};
+  const a=await collectVerifiedSwedishFilters(current,prior,now,read,attempt,now.slice(0,10));
+  assert.deepEqual(a.sections[0].amenities.cafe,cafe);
+  const b=await collectVerifiedSwedishFilters(f,prior,now,read,attempt,now.slice(0,10));
+  assert.deepEqual(b.sections[0].amenities.cafe,cafe);
+  assert.deepEqual((await refreshSpaAmenities(b.sections[0],prior,venue,read,attempt,now)).cafe,cafe);
+ }
+});

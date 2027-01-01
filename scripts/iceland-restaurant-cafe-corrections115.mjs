@@ -1,0 +1,49 @@
+import {isDeepStrictEqual} from "node:util";
+
+// Restaurant/bar service elsewhere at a hotel is not proof of a café at
+// the bathing destination. Keep the actual service and link in the
+// visitor guidance; retire only the exact old source-owned classification.
+const rule=(sectionId,destination,website,url,checkedAt,digest,priorFrom,priorGuidance,visitProof,visitLinkTitle,note)=>({
+  sectionId,destination,website,url,checkedAt,digest,priorFrom,priorGuidance,
+  restaurantCafeCorrection115:true,visitProof,visitLinkTitle,note,
+});
+export const icelandRestaurantCafeCorrections115=[
+  rule("is-skalakot-spa",["Skálakot – heilsulind","Skálakot Manor Hotel","8613","Skálakot – heilsulind","Skálakoti, 861 Hvolsvöllur","indoor",false],
+    "https://skalakot.is/spa/","https://skalakot.is/restaurant/","2027-01-01T18:52:09.397Z","0f4dea1dab8ee68860d27317bc44aff08dd56835878c840896105b7e207bcc88",
+    "2026-12-31T23:48:28.678Z","Veitingastaður á Skálakoti birtir hádegis- og kvöldverðarmatseðil. Veitingar eru ekki staðfestar innan sjálfrar heilsulindarinnar.",
+    "Lunch Menu Dinner Menu","Veitingastaður Skálakots","Skálakot birtir hádegis- og kvöldverðarmatseðil veitingastaðar hótelsins (1. janúar 2027). Sérstök kaffiaðstaða innan heilsulindarinnar er óstaðfest; athugið opnun og bókun veitingastaðar sérstaklega."),
+  // The separate current hotel page confirms the winter break:
+  // https://www.islandshotel.is/hotels-in-iceland/fosshotel-reykholt/
+  // 2027-01-01T18:52:10.235Z 49ee489b534cf0d032bc673e7b98946cc3289e7356f5db7ffd058cb3ff4151fe
+  rule("is-fosshotel-reykholt-spa",["Fosshotel Reykholt – heilsulind","Íslandshótel","3609","Fosshotel Reykholt – heilsulind","Hálsasveitarvegur, 320 Reykholt","mixed",false],
+    "https://www.islandshotel.is/hotels-in-iceland/fosshotel-reykholt/spa/","https://www.islandshotel.is/hotels-in-iceland/fosshotel-reykholt/restaurant/","2027-01-01T18:52:10.110Z","aad98ad330a05ea850789385fe1650936046599cdb685cd669d3ee8b9d190296",
+    "2026-12-31T23:48:17.927Z","Veitingastaður og bar eru á Fosshotel Reykholti; ekki innifalið í aðgangi að heilsulind. Hótelið hefur tilkynnt vetrarhlé til 20. janúar 2027; staðfestið opnun fyrir heimsókn.",
+    "Book a table","Veitingastaður og bar hótelsins","Fosshotel Reykholt auglýsir veitingastað og bar hótelsins (1. janúar 2027), ekki innifalið í aðgangi að heilsulind. Sérstök kaffiaðstaða heilsulindarinnar er óstaðfest. Hótelið hefur tilkynnt vetrarhlé til 20. janúar 2027; staðfestið opnun fyrir heimsókn."),
+  rule("is-riverside-spa-selfoss",["Riverside Spa","Hótel Selfoss","8200","Riverside Spa","Eyravegur 2, 800 Selfoss","indoor",true],
+    "https://www.hotelselfoss.is/is/spa","https://www.hotelselfoss.is/food","2027-01-01T18:52:10.427Z","bb00534fe2fc8455b4e8eb9c3311f09289857d0469660117a28ae21b3cf316b3",
+    "2026-12-12T10:56:12.482Z",undefined,"Ós Restaurant warmly welcomes all guests","Ós Restaurant – Hótel Selfoss","Hótel Selfoss auglýsir Ós Restaurant, opinn einnig öðrum en hótelgestum, með hádegis- og kvöldverði (1. janúar 2027). Sérstök kaffiaðstaða í heilsulindinni er óstaðfest; opnun og bókun veitingastaðar eru aðskilin frá heilsulind."),
+];
+const byId=new Map(icelandRestaurantCafeCorrections115.map(r=>[r.sectionId,r]));
+export function recordIcelandRestaurantCafeCorrection115(section,review,source){
+  const pin=byId.get(section.id);
+  if(!pin||!isDeepStrictEqual(review,pin)||section.name!==pin.destination[3]||
+      section.address!==pin.destination[4]||section.environment!==pin.destination[5]||
+      Boolean(section.reservationOnly)!==pin.destination[6]||section.website!==pin.website||
+      section.poolCount!=null||!isDeepStrictEqual(section.pools,[])||source.url!==pin.url||
+      !(Date.parse(source.checkedAt)>=Date.parse(pin.checkedAt)))return false;
+  let changed=false;
+  const old=section.amenities.cafe;
+  if(old?.source?.url===pin.url&&Date.parse(old.source.checkedAt)>=Date.parse(pin.priorFrom)&&
+      Date.parse(old.source.checkedAt)<=Date.parse(pin.checkedAt)){
+    // Only the reviewed source-owned positive pattern is retired, never
+    // a separate owner, newer evidence or independent contrary receipt.
+    const expected={available:true,source:{url:pin.url,checkedAt:old.source.checkedAt}};
+    if(pin.priorGuidance!==undefined)expected.guidance=pin.priorGuidance;
+    if(isDeepStrictEqual(old,expected)){section.amenities.cafe={available:null};changed=true;}
+  }
+  if(Array.isArray(section.visit?.notes)&&Array.isArray(section.visit?.links)){
+    if(!section.visit.notes.includes(pin.note)){section.visit.notes.push(pin.note);changed=true;}
+    if(!section.visit.links.some(l=>l.url===pin.url)){section.visit.links.push({title:pin.visitLinkTitle,url:pin.url});changed=true;}
+  }
+  return changed;
+}
