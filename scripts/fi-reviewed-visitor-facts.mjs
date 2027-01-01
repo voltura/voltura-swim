@@ -5803,6 +5803,10 @@ const reviewedVisitorFacts = [
         },
         amenities: { accessible: false },
         retireNotes: ["Yleiset saunavuorot ti–to, la ja su; ma ja pe ei vuoroa."] },
+      // 2026 Yle firsthand old temporary barrel+small changing building; existing operator current exact native evidence d2185af590d704b7693933443422586acefc78dac666f25dc398c70a3843eb3c.
+      // Native city adopted new building decision 23:21:22.159Z digest 02e722c9fce888bb7ea1e9ae2d457daa058f196ca60d9d3c398301ac723d9f63 distinguishes future café possibility.
+      // Separate beach summer service-building kiosk at Epilänkatu 64, firsthand native 23:21:24.531Z digest 53f53e90b8cd239ea5ecbe56ad910429a1e3514c3ed7ecbfea003895821d07a8.
+      {"url":"https://yle.fi/a/74-20214339","sectionId":"fi-tohlopin-tynnyrisauna-tampere","checkedAt":"2027-01-01T23:21:26.171Z","digest":"1c09495a3595b4dad03ec0e3abdc9af8baa3dfc4450436441aef819d9309cc3c","scoped123Amenity":true,"negativeProofThrough":"2027-03-31","amenities":{"cafe":false},"amenityNotes":{"cafe":"Tohlopin nykyinen yleinen tynnyrisauna ja lämmitetty uimakoppi eivät sisällä omaa kahvilaa tai kioskikahvilapalvelua. Rannan erillinen kesähuoltorakennuksen kioski ei kuulu sauna- ja talviuintipalveluun. Suunnitteilla oleva uusi Laulujoutsen-saunarakennus on eri hanke; tästä ei päätellä sen avautumisaikaa."}},
       // Current exact association single barrel sauna, heated swim cabin and lake, seasonal public WC; transfer July1 2026 to Laulujoutsen operator explicitly
       // unchanged. Current city exact winter site and adopted lease separate new building
       // https://tampere.cloudnc.fi/fi-FI/Viranhaltijat/Kiinteistoumljohtaja/Tohlopin_uimarannan_yleisen_saunan_raken%28490218%29 digest
@@ -7077,6 +7081,10 @@ const reviewedVisitorFacts = [
       {"url":"https://marttila.fi/investointihanke-kaynnissa-palaisten-sauna-esteettomaksi/","sectionId":"fi-palaisten-sauna-marttila","checkedAt":"2027-01-01T16:43:00.000Z","digest":"4833fc0f00ea0d74c9bca49144d6352bf1648321922d9b79e203a49b858ab590","scoped108Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false,"hotTub":false},"amenityNotes":{"gym":"Palaisten uuden yleisen saunarakennuksen sauna-, puku-, pesu- ja WC-tiloihin ei kuulu sisäkuntosalia. Vanhan osan erilliset tilat eivät kuulu tähän arvioon.","hotTub":"Palaisten uuden yleisen saunan yhteydessä ei ole erillistä lämmintä poreallasta. Uinti tapahtuu luonnon uimapaikassa."}},
     ]},
   {"section":"fi-apian-sauna-valkeakoski","name":"Apian sauna","code":"908","address":"Saunapolku 7 / Urheilukatu 20, Valkeakoski","website":"https://apianavantouimarit.fi/","environment":"indoor",entries:[
+      // Seasonally operating kiosk/café of the same sauna building: native Dec3 2026 firsthand visit and exact address.
+      // Native official regulated profile p7 already verified in cohort108 d5bd57e925e7b39ce7a46cc6abdcafaf527ede83068403f656c2a317176a61aa.
+      // Current city Dec1 updated public beach profile explicitly summer kiosk and building inventory; native city route earlier unavailable, not retried.
+      {"url":"https://www.hagerlund.net/fi/valkeakosken-uimarannat/apian-uimaranta","sectionId":"fi-apian-sauna-valkeakoski","checkedAt":"2027-01-01T23:20:43.427Z","digest":"be4e89eb766ce22525a5cd773597cc942ab6909f0055946a924ca03ee27be92c","scoped125Positive":true,"positiveProofThrough":"2027-06-30","amenities":{"cafe":true},"amenityNotes":{"cafe":"Apian samassa rantasaunarakennuksessa on kesäkaudella toimiva kioski-kahvila. Kaupungin uimavesiprofiili vahvistaa rakennuksen kioskitilan; joulukuussa 2026 julkaistu kohdekäyntikuvaus vahvistaa kesäkioskin. Talvikauden yhdistyksen sauna- ja avantokäynnillä kioskin aukioloa ei ole vahvistettu eikä kesän 2027 tarkkoja aikoja ole vielä ilmoitettu."}},
       // Official regulated exact beach profile p7 complete building office, sauna, showers, changing, WC, kiosk, info; lake docks with separate outdoor sports and
       // adjacent summer lagoon. Current city Dec1 2026 https://www.valkeakoski.fi/kulttuuri-ja-liikunta/ulkoilu-ja-veneily/uimarannat/ same comprehensive building,
       // current operator https://apianavantouimarit.fi/ digest 46056d75c41b7a08ba0cbf357911d2a180fa8e700283ace6230b186be2bb4c32 Sept27 season same lake access. No
