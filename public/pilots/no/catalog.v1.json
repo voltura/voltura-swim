@@ -45634,6 +45634,134 @@
           }
         }
       ]
+    },
+    {
+      "id": "no-lavik-symjehall",
+      "name": "Lavik symjehall",
+      "operator": "Høyanger kommune",
+      "municipality": "Høyanger",
+      "municipalityCode": "4638",
+      "directory": "https://www.hoyanger.kommune.no/tenester/helse-og-omsorg/frisklivssentralen-hoyanger/treningstilbod/",
+      "sections": [
+        {
+          "id": "no-lavik-symjehall",
+          "name": "Lavik symjehall",
+          "environment": "indoor",
+          "website": "https://hoyanger.friskus.com/events/c294b2c3-b7b9-481e-8ce9-cc380195e274",
+          "address": "Kvamsvegen 7, 6947 Lavik",
+          "location": [
+            61.10380540342125,
+            5.513848681240201
+          ],
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Terapibasseng",
+              "kind": "leisure"
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": null
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": true,
+              "source": {
+                "url": "https://hoyanger.friskus.com/events/c294b2c3-b7b9-481e-8ce9-cc380195e274",
+                "checkedAt": "2027-01-01T22:49:35.833Z"
+              },
+              "validTo": "2027-06-15",
+              "guidance": "Frisklivssentralen Høyanger tilbyr organisert styrke- og kondisjonstrening i terapibassenget i Lavik. Vårprogrammet 2027 gjeld vaksne frå 18 år og kostar 50 kr per gong. Sjekk aktuell dato og eventuelle vilkår med arrangøren; ordinær publikumsbading utanom gruppa er ikkje stadfesta."
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            },
+            "accessible": {
+              "available": null
+            },
+            "relaxArea": {
+              "available": null
+            }
+          },
+          "schedules": [
+            {
+              "title": "Frisklivssentralen – bassengtrening i Lavik",
+              "url": "https://hoyanger.friskus.com/events/c294b2c3-b7b9-481e-8ce9-cc380195e274",
+              "validFrom": "2027-01-05",
+              "validTo": "2027-06-15",
+              "checkedAt": "2027-01-01T22:49:35.833Z"
+            }
+          ],
+          "booking": [],
+          "admission": [
+            {
+              "url": "https://hoyanger.friskus.com/events/c294b2c3-b7b9-481e-8ce9-cc380195e274",
+              "checkedAt": "2027-01-01T22:49:35.833Z",
+              "title": "Bassengtrening – Lavik",
+              "scope": "Organisert vaksengruppe, vårprogram fram til 15. juni 2027",
+              "prices": [
+                "50 kr per deltakar per gong"
+              ],
+              "terms": [
+                "Frå 18 år etter arrangementet. Sjekk dato og eventuelle vilkår hos Frisklivssentralen. Ingen ordinær badebillett eller utleige stadfesta."
+              ]
+            }
+          ],
+          "sources": {
+            "facts": {
+              "url": "https://hoyanger.friskus.com/events/c294b2c3-b7b9-481e-8ce9-cc380195e274",
+              "checkedAt": "2027-01-01T22:49:35.833Z"
+            },
+            "directory": {
+              "url": "https://www.hoyanger.kommune.no/tenester/helse-og-omsorg/frisklivssentralen-hoyanger/treningstilbod/",
+              "checkedAt": "2027-01-01T22:49:36.655Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Kvamsvegen%207&kommunenummer=4638&treffPerSide=10",
+              "checkedAt": "2027-01-01T22:49:19.768Z"
+            },
+            "hours": {
+              "url": "https://hoyanger.friskus.com/events/c294b2c3-b7b9-481e-8ce9-cc380195e274",
+              "checkedAt": ""
+            },
+            "visit": {
+              "url": "https://hoyanger.friskus.com/events/c294b2c3-b7b9-481e-8ce9-cc380195e274",
+              "checkedAt": "2027-01-01T22:49:35.833Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Frisklivssentralen Høyanger tilbyr organisert styrke- og kondisjonstrening i terapibassenget i Lavik. Vårprogrammet 2027 gjeld vaksne frå 18 år og kostar 50 kr per gong. Sjekk aktuell dato og eventuelle vilkår med arrangøren; ordinær publikumsbading utanom gruppa er ikkje stadfesta.",
+              "Berre organisert bassengtrening i regi av Frisklivssentralen er stadfesta. Arrangøren oppgir tysdagar til 15. juni 2027 og at ein møter 12.30 for å vera klar i bassenget 12.45. Sjekk aktuell aktivitetskalender; dette er ikkje ordinær opningstid for fri bading."
+            ],
+            "links": [
+              {
+                "title": "Aktuell organisert bassengtrening",
+                "url": "https://hoyanger.friskus.com/events/c294b2c3-b7b9-481e-8ce9-cc380195e274"
+              },
+              {
+                "title": "Kommunens Frisklivstilbod",
+                "url": "https://www.hoyanger.kommune.no/tenester/helse-og-omsorg/frisklivssentralen-hoyanger/treningstilbod/"
+              }
+            ]
+          }
+        }
+      ]
     }
   ],
   "coverage": [

@@ -38,6 +38,7 @@ import { applyKarmoyBryneFacts, applyKarmoyBryneHours, fetchBryneSchoolDigest, k
 import { applyRandabergTysvaerFacts, applyRandabergTysvaerHours, randabergTysvaerParts, randabergTysvaerSources, randabergTysvaerVenue } from "./norwegian-randaberg-tysvaer.mjs";
 import { applyOvreEikerFacts, applyOvreEikerHours, fetchOvreEikerSchoolDigest, ovreEikerSources, ovreEikerThrough, ovreEikerVenue } from "./norwegian-ovre-eiker.mjs";
 import { collectTelemark, telemarkReader, telemarkSources, telemarkVenue, telemarkThrough, telemarkSchoolUrl, telemarkInEdition } from "./norwegian-telemark-pool-hours.mjs";
+import {lavikVenue,lavikDue,lavikSources,applyLavikReceipt} from "./norwegian-lavik-inventory127.mjs";
 import {heimVenue,heimDue,heimReviewSources,applyHeimHours} from "./norwegian-heim-inventory125.mjs";
 import { sandvikenVenue, sandvikenSources, sandvikenDue, applySandvikenReceipt, skuretId } from "./norwegian-sandviken-sjobad124.mjs";
 import { applyUllensvang, ullensvangVenue, ullensvangInEdition, ullensvangUrl, ullensvangSchoolUrl } from "./norwegian-ullensvang-public-pools.mjs";
@@ -343,6 +344,28 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           candidate.generatedAt = checkedAt;
         }
       }
+    }
+    if(lavikVenue(snapshot.market,facility)){
+      // The public 18+ guided group is not an ordinary public swimming
+      // timetable. No transfer from the other Høyanger facility.
+      if(!lavikDue(checkedAt))continue;
+      if(plan){
+        plan(section.id,"filters","lavik-guided",lavikSources.event.url,["classes"],"2027-06-15");
+        plan(section.id,"admission","lavik-guided",lavikSources.event.url,undefined,"2027-06-15");
+        plan(section.id,"visitor","lavik-guided",lavikSources.directory.url,undefined,"2027-06-15");
+        continue;
+      }
+      if(!canStartSource()){onBudgetReached(facility.id);break;}
+      try{
+        const read=url=>sharedDownload(url,download===sourceHtml?address=>fetchNordicSource(address,{fetchImpl,retries:0}):requiredPage);
+        const first=await read(lavikSources.event.url);
+        if(!canStartSource()){onBudgetReached(facility.id);break;}
+        if(applyLavikReceipt(facility,checkedAt,first,await read(lavikSources.directory.url))){
+          validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[facility]});
+          candidate.facilities[index]=structuredClone(facility);candidate.generatedAt=checkedAt;
+        }
+      }catch(error){report(section.id+" · "+sourceDiagnostic(error.message));}
+      continue;
     }
     const heim=heimVenue(snapshot.market,facility);
     if(heim){

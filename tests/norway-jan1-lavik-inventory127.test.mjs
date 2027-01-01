@@ -1,0 +1,32 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import seed from "../public/pilots/no/catalog.v1.json" with {type:"json"};
+import {lavikId,lavikReviewedSeed,lavikVenue,lavikDue,lavikSources,applyLavikReceipt} from "../scripts/norwegian-lavik-inventory127.mjs";
+import {marketInventoryDigest,validateMarketCatalogue} from "../scripts/market-catalogue.mjs";
+import {addReviewedVenues} from "../scripts/nordic-reviewed-sections.mjs";
+import {refreshNordicCatalogue} from "../scripts/prepare-nordic-catalogue.mjs";
+import {collectionHealth} from "../scripts/collection-health.mjs";
+const at="2027-01-02T02:00:00Z";
+test("Lavik is a distinct municipality guided group-only pool; prior 293 facilities preserved, no public timetable or unsupported amenities",async()=>{
+ validateMarketCatalogue("no",seed,true);
+ const previous=structuredClone(seed);previous.facilities=previous.facilities.filter(f=>f.id!==lavikId);
+ assert.equal(previous.facilities.length,293);assert.equal(marketInventoryDigest(previous),"a709ce6881f042536133566cca5ab4cbb6aaeecd2ca6be54cf34ccda8638f7a0");
+ const prior=structuredClone(previous.facilities);assert.equal(addReviewedVenues(previous,seed),true);assert.deepEqual(previous.facilities.slice(0,293),prior);assert.equal(addReviewedVenues(previous,seed),false);
+ const f=previous.facilities.at(-1),s=f.sections[0];assert.deepEqual(f,lavikReviewedSeed());assert.ok(lavikVenue("no",f));
+ assert.deepEqual(s.hours,[]);assert.deepEqual(s.pools,[{name:"Terapibasseng",kind:"leisure"}]);assert.equal(s.reservationOnly,undefined);
+ assert.ok(s.schedules[0].validTo==="2027-06-15");assert.equal(s.amenities.classes.available,true);assert.equal(s.amenities.classes.validTo,"2027-06-15");
+ assert.equal(s.admission[0].prices[0],"50 kr per deltakar per gong");assert.match(s.admission[0].scope,/Organisert vaksengruppe/u);
+ assert.equal(s.amenities.gym.available,null);assert.equal(s.amenities.babysim.available,null);assert.equal(s.amenities.hotTub.available,null);
+ const health=await collectionHealth(previous,new Date(at));assert.ok(health.queue.some(q=>q.section===lavikId&&q.field==="hours"));
+});
+test("Exact current group source route rechecks two official pages, refuses mismatch and preserves all previous fields offline",async()=>{
+ const f=lavikReviewedSeed(),wrong=structuredClone(f);wrong.sections[0].address="Kvamsvegen 7A, 6947 Lavik";assert.equal(lavikVenue("no",wrong),false);
+ assert.equal(lavikDue("2026-12-31T23:59:00Z"),false);assert.equal(lavikDue("2027-06-16T00:00:00Z"),false);assert.ok(lavikDue(at));
+ const before=structuredClone(f);assert.throws(()=>applyLavikReceipt(f,at,"<main>Other facility</main>","<main>Other provider</main>"));assert.deepEqual(f,before);
+ const snap={...structuredClone(seed),cardThumbnails:undefined,facilities:[f]},plan=[],calls=[],off=async()=>{throw Error("offline")};
+ await refreshNordicCatalogue(snap,{now:new Date("2026-12-31T23:59:00Z"),plan:(...a)=>plan.push(a),download:off,fetchImpl:off});assert.equal(plan.length,0);
+ await refreshNordicCatalogue(snap,{now:new Date(at),plan:(...a)=>plan.push(a),download:off,fetchImpl:off});
+ assert.deepEqual(plan.filter(a=>a[2]==="lavik-guided").map(a=>[a[0],a[1],a[3]]),[[lavikId,"filters",lavikSources.event.url],[lavikId,"admission",lavikSources.event.url],[lavikId,"visitor",lavikSources.directory.url]]);
+ const result=await refreshNordicCatalogue(snap,{now:new Date(at),download:async u=>{calls.push(u);throw Error("offline");},fetchImpl:off,report:()=>{}});
+ assert.deepEqual(result.facilities,snap.facilities);assert.deepEqual(calls,[lavikSources.event.url]);
+});

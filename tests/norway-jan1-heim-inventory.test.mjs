@@ -9,12 +9,12 @@ import {collectionHealth} from "../scripts/collection-health.mjs";
 const at="2027-01-02T00:30:00Z";
 test("Heim two distinct current venues append only, no historical tariff or infant course copied",async()=>{
  validateMarketCatalogue("no",seed,true);
- const previous=structuredClone(seed);previous.facilities=previous.facilities.filter(f=>!heimIds.includes(f.id));
+ const previous=structuredClone(seed);previous.facilities=previous.facilities.filter(f=>![...heimIds,"no-lavik-symjehall"].includes(f.id));
  assert.equal(previous.facilities.length,291);
  assert.equal(marketInventoryDigest(previous),"37e71f24aafd01952414711bc4f75d898556503f9884d439f61de46a9a766f10");
  const before=structuredClone(previous.facilities);
  assert.equal(addReviewedVenues(previous,seed),true);assert.deepEqual(previous.facilities.slice(0,291),before);
- assert.equal(addReviewedVenues(previous,seed),false);const added=previous.facilities.slice(291);
+ assert.equal(addReviewedVenues(previous,seed),false);const added=previous.facilities.slice(291,293);
  assert.deepEqual(added,heimReviewedSeed());
  assert.equal(new Set(added.map(f=>f.sections[0].address)).size,2);assert.equal(new Set(added.map(f=>f.sections[0].location.join(","))).size,2);
  for(const f of added){const s=f.sections[0];assert.ok(heimVenue("no",f));assert.equal(s.amenities.babysim.available,null);assert.equal(s.admission,undefined);assert.equal(s.hours[0].validTo,"2027-01-31");assert.ok(s.pools.every(p=>p.temperature===undefined));assert.equal(s.amenities.classes.available,true);}
