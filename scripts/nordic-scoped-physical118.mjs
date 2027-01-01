@@ -271,6 +271,29 @@ export const nordicScopedPhysical118Reviews=[
     amenityGuidance:{gym:"Afmarkað baðsvæði Heydals er sundlaug í gróðurhúsi og heitar laugar og pottar utandyra, ekki sérstök líkamsræktarstöð. Gisting, veitingar, hestaferðir og önnur útivist eru aðskildar; þetta á aðeins við baðsvæðið.",divingTower:"Í núverandi sundlaugar- og baðaðstöðu Heydals er lítil sundlaug í gróðurhúsi og heitar laugar og pottar utandyra. Enginn sérstakur fastur stökkturn eða stökkpallur er hluti af þessari baðaðstöðu. Þetta segir ekkert um öryggi við sund eða köfun, eða um náttúrulegt vatn utan baðsvæðisins."},
   },
 
+  // 127 Hraunsnef new completed 2025 standalone bath beside hotel
+  // restaurant, not former hotel tubs. Onsite proprietor construction
+  // account https://saltylava.de/neues-geothermalbad-in-westisland-an-der-ringstrasse-hraunsnef-natturuboed-eroeffnet-mitte-august/
+  // native 22:56:19.913Z SHAe978d8fbff4327d2b93588be272cca4b696de5f268d5267dc7dc816b4d2a0b98.
+  // Independent contemporary exact plan hot/cold/shallow/sauna/changing
+  // and reception https://www.icelandreview.com/news/icelandic-hotel-marks-20-years-with-new-outdoor-spa/
+  // native 22:56:21.429Z SHA68d4875bd41587e3ac5dde8ee3e9e6e1ea062c6c5ebb0ab0ffb170391d8dd900.
+  // Independent post-opening Oct2026 actual visitor account
+  // https://islandsmjoll.is/blogs/news/hraunsnef native 22:56:20.418Z
+  // SHA5b8f9d1e4e8c23407d6394ec31292bb21ccb7e3736ec770b4a66178408e675ff
+  // plus current complete installed bath footprint below. Current owner's
+  // winter closure and all other independent fields unchanged.
+  {
+    sectionId:"is-hraunsnef-natturubod",
+    destination:["Hraunsnef Náttúruböð","Hraunsnef Sveitahótel","3609","Hraunsnef Náttúruböð","Hraunsnef, 311 Borgarnes","outdoor",false],
+    website:"https://www.hraunsnef.is/nature-baths",url:"https://www.fartravel.is/iceland/attractions/hraunsnef",
+    checkedAt:"2027-01-01T22:56:18.501Z",digest:"570c05df92491ee60eee41ddceca92cfe84b862db6ee7babd7763c51357a7a0d",
+    poolNames:["Heit náttúrulaug","Kaldur pottur"],scopedPhysical118:true,validTo,until,
+    prior:{gym:blank,divingTower:undefined},absent:["gym","divingTower"],
+    amenities:{gym:"a hot geothermal pool, a cold tub, a shallow wading area, a sauna and new changing rooms with showers and a reception",divingTower:"a hot geothermal pool, a cold tub, a shallow wading area, a sauna and new changing rooms with showers and a reception"},
+    amenityGuidance:{gym:"Afmörkuð náttúruböð á Hraunsnefi voru byggð 2025 með jarðhitabaði, köldu keri, grunnu baðsvæði, sánu og móttöku- og búningsaðstöðu, ekki sérstakri líkamsræktarstöð. Hótel, veitingastaður, bú og önnur útivist eru aðskilin; þetta segir ekkert um opnun.",divingTower:"Í núverandi afmörkuðum náttúruböðum Hraunsnefs eru heitt jarðhitabað, kalt ker og grunnt baðsvæði. Enginn sérstakur fastur stökkturn eða stökkpallur er hluti af þessari baðaðstöðu. Þetta segir ekkert um öryggi við sund eða köfun eða um aðra aðstöðu utan baðsvæðisins."},
+  },
+
 ];
 const byId=Map.groupBy(nordicScopedPhysical118Reviews,r=>r.sectionId);
 export function recordNordicScopedPhysical118(section,review,source){
