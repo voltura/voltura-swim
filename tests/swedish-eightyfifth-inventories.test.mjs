@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import { reviewedFilterArticles } from "../scripts/reviewed-filter-articles.mjs";
 import { swedishAmenityArticle } from "../scripts/swedish-amenity-article.mjs";
 import { swedishAmenityReviews } from "../scripts/swedish-amenity-reviews.mjs";
-const expected = [["obie-spa-goteborg","gym",false,"2027-06-30"]];
+const expected = [["obie-spa-goteborg","gym",false,"2027-06-30"],["vanadisbadet","relaxArea",true,"2027-05-31"]];
 const read = async (_key, fn) => { try { return await fn(); } catch { return undefined; } };
-for (const [id,key,value,validTo] of expected) test(id+" exact reviewed current complete own spa gym scope preserves independent records and expires",async()=>{
+for (const [id,key,value,validTo] of expected) test(id+" exact reviewed current physical own facility scope preserves independent records and expires",async()=>{
  const review=swedishAmenityReviews.find(r=>r.sectionId===id&&r.key===key);
  assert.ok(review); assert.equal(review.available,value); assert.equal(review.validTo,validTo);
  const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=review.destination;
