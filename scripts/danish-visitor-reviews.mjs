@@ -1,3 +1,4 @@
+import {danishScopedPhysical110Reviews} from "./danish-scoped-physical110.mjs";
 import {sofiebadetScopeReview} from "./danish-sofiebadet-scope.mjs";
 import {naestvedPublicGymUrl,naestvedPublicGymDigest,naestvedPublicGymProof} from "./danish-naestved-public-gym.mjs";
 import {aarhusBookingSaunaUrl,aarhusBookingSaunaDigest,aarhusBookingSauna} from "./danish-aarhus-booking-sauna.mjs";
@@ -23,6 +24,7 @@ import {kokkedalRestUrl,kokkedalRestDigest,kokkedalRestProof} from "./danish-kok
 import {agerskovSupplierUrl,agerskovSupplierDigest,agerskovSupplierProof} from "./danish-agerskov-supplier.mjs";
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const danishVisitorReviews = [
+  ...danishScopedPhysical110Reviews,
   sofiebadetScopeReview,
   {
     sectionId:"dk-naestved-svoemmehal",website:"https://www.naestvedsvoemmehal.dk/planlaeg-dit-besoeg",

@@ -141,6 +141,17 @@ const reviewedVisitorFacts = [
       // ac36fcabfeb0f9091ec503724528e3ffdd516e3635030fe09162cf22b9b1484e; use stable documentary source for periodic fingerprint, no dynamic booking snapshot or
       // duplicate closure article renewal.
       {"url":"https://www.espoo.fi/fi/toimipisteet/loylykontti-kivenlahti","sectionId":"fi-loylykontti-espoo","checkedAt":"2027-01-01T15:41:35.630Z","digest":"76d266e3775b563090a005b0068015351a0cad8bf048699ebed155d841518409","scoped106Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false},"amenityNotes":{"gym":"Kohteen nykyisen Löylykontin palvelu- ja tilakuvauksen mukaan saunakäynnin käytössä ovat saunakontti, rannan erilliset pukutilat, WC ja luonnonvesiuinti. Itsenäistä sisäkuntosalia ei ole tämän Löylykontin saunapalvelussa. Tieto ei koske muita lähellä olevia liikuntapaikkoja."}},
+      // Independent Finnvera owner interview confirms containers built as saunas/dressing facilities
+      // https://www.finnvera.fi/finnvera/uutishuone/artikkelit/finnveran-laina-vauhdittaa-konttisaunayrityksen-kasvua-uusia-saunoja-rakenteilla-ympari-suomen
+      // 2027-01-01T15:41:35.814Z 66168106ae132df90536163e58a2ed9c201d3b7afa5dc2690cbd78e19372edbb. Independent exact
+      // https://www.espoo.fi/fi/toimipisteet/loylykontti-kivenlahti 2027-01-01T15:41:35.630Z 76d266e3775b563090a005b0068015351a0cad8bf048699ebed155d841518409. Current
+      // exact owner corroboration https://www.loylykontti.fi/fi/saunas/espoo/kivenlahti 2027-01-01T15:41:44.337Z
+      // ac36fcabfeb0f9091ec503724528e3ffdd516e3635030fe09162cf22b9b1484e; use stable documentary source for periodic fingerprint, no dynamic booking snapshot or
+      // duplicate closure article renewal. Current owner FAQ https://www.loylykontti.fi/fi/faq digest edac9ad9624c412953e1dd2d0aa5f96de043fc61506683e96f3c341a3198c623
+      // confirms bring own full bottle and remote access. Independent municipal beach separate summer kiosk/terrace
+      // https://www.espoo.fi/fi/liikunta-ja-luonto/ulkoliikuntapaikat/uimapaikat/uimarannat/kivenlahden-uimaranta
+      // 0c1e28bd23908dbd7f90898f50d0ec427b487b7f7c0107843707ad14cf575f67.
+      {"url":"https://www.espoo.fi/fi/toimipisteet/loylykontti-kivenlahti","sectionId":"fi-loylykontti-espoo","checkedAt":"2027-01-01T15:41:35.630Z","digest":"76d266e3775b563090a005b0068015351a0cad8bf048699ebed155d841518409","scoped110Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"cafe":false},"amenityNotes":{"cafe":"Tämän Löylykontin omatoimisessa, ennakkoon varattavassa saunakonttipalvelussa ei ole yleistä kahvilaa. Ota oma juomapullo mukaan. Kivenlahden uimarannan kioski ja kesäterassi ovat erillisiä rannan palveluja. Tieto ei koske muita toimijoita tai myyntiautomaatteja."}},
     ]},
   {"section":"fi-loylykontti-laaksolahti","name":"Löylykontti Laaksolahti","code":"049","address":"Lähdepurontie 1, 02720 Espoo","website":"https://www.loylykontti.fi/fi/saunas/espoo/laaksolahti","environment":"indoor","reservationOnly":true,entries:[
       // Independent Finnvera owner interview confirms containers built as saunas/dressing facilities
@@ -152,6 +163,17 @@ const reviewedVisitorFacts = [
       // https://www.loylykontti.fi/fi/saunas/espoo/laaksolahti 2027-01-01T15:41:44.525Z 5b40c5d25b56620cf1c8bc9fc258c68240efbc08673db29d050eb737b2a5373f; use stable
       // documentary source for periodic fingerprint, no dynamic booking snapshot or duplicate closure article renewal.
       {"url":"https://www.espoo.fi/fi/liikunta-ja-luonto/ulkoliikuntapaikat/uimapaikat/uimarannat/laaksolahden-uimaranta","sectionId":"fi-loylykontti-laaksolahti","checkedAt":"2027-01-01T15:41:37.824Z","digest":"446ae135d26436e2bfbf14bdcfc16702319801319ca80231c6f953fe4c66e154","scoped106Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false},"amenityNotes":{"gym":"Kohteen nykyisen Löylykontin palvelu- ja tilakuvauksen mukaan saunakäynnin käytössä ovat saunakontti, suihku, pukutilat, WC ja järviuinti. Itsenäistä sisäkuntosalia ei ole tämän Löylykontin saunapalvelussa. Tieto ei koske muita lähellä olevia liikuntapaikkoja. Kaupungin erillinen Laaksolahden urheilupuiston kuntosali sijaitsee läheisyydessä; tarkista sen ehdot erikseen."}},
+      // Independent Finnvera owner interview confirms containers built as saunas/dressing facilities
+      // https://www.finnvera.fi/finnvera/uutishuone/artikkelit/finnveran-laina-vauhdittaa-konttisaunayrityksen-kasvua-uusia-saunoja-rakenteilla-ympari-suomen
+      // 2027-01-01T15:41:35.814Z 66168106ae132df90536163e58a2ed9c201d3b7afa5dc2690cbd78e19372edbb. Independent exact
+      // https://www.espoo.fi/fi/toimipisteet/loylykontti-laaksolahti 2027-01-01T15:41:37.728Z 89a70c022521d924bcea514ec7e4054cef30b96f8a2babc3cf9036aec38988f5.
+      // Municipal exact separate neighbouring sports-park gym https://www.espoo.fi/fi/liikunta-ja-luonto/ulkoliikuntapaikat/uimapaikat/uimarannat/laaksolahden-uimaranta
+      // 2027-01-01T15:41:37.824Z 446ae135d26436e2bfbf14bdcfc16702319801319ca80231c6f953fe4c66e154. Current exact owner corroboration
+      // https://www.loylykontti.fi/fi/saunas/espoo/laaksolahti 2027-01-01T15:41:44.525Z 5b40c5d25b56620cf1c8bc9fc258c68240efbc08673db29d050eb737b2a5373f; use stable
+      // documentary source for periodic fingerprint, no dynamic booking snapshot or duplicate closure article renewal. Current owner FAQ
+      // https://www.loylykontti.fi/fi/faq digest edac9ad9624c412953e1dd2d0aa5f96de043fc61506683e96f3c341a3198c623 confirms bring own full bottle and remote access.
+      // Current separate public sports park/dressing building; explicit self-service container scope.
+      {"url":"https://www.espoo.fi/fi/liikunta-ja-luonto/ulkoliikuntapaikat/uimapaikat/uimarannat/laaksolahden-uimaranta","sectionId":"fi-loylykontti-laaksolahti","checkedAt":"2027-01-01T15:41:37.824Z","digest":"446ae135d26436e2bfbf14bdcfc16702319801319ca80231c6f953fe4c66e154","scoped110Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"cafe":false},"amenityNotes":{"cafe":"Tämän Löylykontin omatoimisessa, ennakkoon varattavassa saunakonttipalvelussa ei ole yleistä kahvilaa. Ota oma juomapullo mukaan. Muut Laaksolahden urheilupuiston palvelut ovat erillisiä. Tieto ei koske muita toimijoita tai myyntiautomaatteja."}},
     ]},
   {"section":"fi-loylykontti-matinkyla-espoo","name":"Löylykontti Matinkylä","code":"049","address":"Nokkalanpolku 3, Espoo","website":"https://www.loylykontti.fi/fi/saunas/espoo/matinkyla","environment":"indoor","reservationOnly":true,entries:[
       // Independent Finnvera owner interview confirms containers built as saunas/dressing facilities
@@ -161,6 +183,17 @@ const reviewedVisitorFacts = [
       // https://www.loylykontti.fi/fi/saunas/espoo/matinkyla 2027-01-01T15:41:46.680Z 4cb903a57f35a35e2df089ccf0ad0c835a78f5bf981e8286847ddd608003737e; use stable
       // documentary source for periodic fingerprint, no dynamic booking snapshot or duplicate closure article renewal.
       {"url":"https://www.espoo.fi/en/units/loylykontti-matinkyla","sectionId":"fi-loylykontti-matinkyla-espoo","checkedAt":"2027-01-01T15:41:35.908Z","digest":"be170457272b4e7e7611c10d0e414011101f943c84bc85e56fabf23143b4eb6e","scoped106Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false},"amenityNotes":{"gym":"Kohteen nykyisen Löylykontin palvelu- ja tilakuvauksen mukaan saunakäynnin käytössä ovat saunakontti, kaupungin erilliset rantapukutilat, WC ja luonnonvesiuinti. Itsenäistä sisäkuntosalia ei ole tämän Löylykontin saunapalvelussa. Tieto ei koske muita lähellä olevia liikuntapaikkoja."}},
+      // Independent Finnvera owner interview confirms containers built as saunas/dressing facilities
+      // https://www.finnvera.fi/finnvera/uutishuone/artikkelit/finnveran-laina-vauhdittaa-konttisaunayrityksen-kasvua-uusia-saunoja-rakenteilla-ympari-suomen
+      // 2027-01-01T15:41:35.814Z 66168106ae132df90536163e58a2ed9c201d3b7afa5dc2690cbd78e19372edbb. Independent exact https://www.espoo.fi/en/units/loylykontti-matinkyla
+      // 2027-01-01T15:41:35.908Z be170457272b4e7e7611c10d0e414011101f943c84bc85e56fabf23143b4eb6e. Current exact owner corroboration
+      // https://www.loylykontti.fi/fi/saunas/espoo/matinkyla 2027-01-01T15:41:46.680Z 4cb903a57f35a35e2df089ccf0ad0c835a78f5bf981e8286847ddd608003737e; use stable
+      // documentary source for periodic fingerprint, no dynamic booking snapshot or duplicate closure article renewal. Current owner FAQ
+      // https://www.loylykontti.fi/fi/faq digest edac9ad9624c412953e1dd2d0aa5f96de043fc61506683e96f3c341a3198c623 confirms bring own full bottle and remote access.
+      // Independent municipal regulated private beach café/kiosk outside container
+      // https://admin.espoo.fi/sites/default/files/2024-05/Matinkyl%C3%A4n%20uimavesiprofiilit%202024.pdf
+      // 889df7070f42525617674c8f9f046c4cae2c1fe1d35ed72d76c86e12ee7d83a7.
+      {"url":"https://www.espoo.fi/en/units/loylykontti-matinkyla","sectionId":"fi-loylykontti-matinkyla-espoo","checkedAt":"2027-01-01T15:41:35.908Z","digest":"be170457272b4e7e7611c10d0e414011101f943c84bc85e56fabf23143b4eb6e","scoped110Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"cafe":false},"amenityNotes":{"cafe":"Tämän Löylykontin omatoimisessa, ennakkoon varattavassa saunakonttipalvelussa ei ole yleistä kahvilaa. Ota oma juomapullo mukaan. Matinkylän uimarannan yksityinen kahvila ja kioski ovat erillisiä rannan palveluja. Tieto ei koske muita toimijoita tai myyntiautomaatteja."}},
     ]},
   {"section":"fi-loylykontti-sornainen-helsinki","name":"Löylykontti Sörnäinen","code":"091","address":"Sörnäisten Rantapromenadi 2, 00530 Helsinki","website":"https://www.loylykontti.fi/fi/saunas/helsinki/sornainen","environment":"indoor","reservationOnly":true,entries:[
       // Independent Finnvera owner interview confirms containers built as saunas/dressing facilities
@@ -171,6 +204,17 @@ const reviewedVisitorFacts = [
       // 2027-01-01T15:41:46.710Z a8326707cf94eb1264093bf1f04094d4bb2b5fb4fe39ad576de231fae2e47905; use stable documentary source for periodic fingerprint, no dynamic
       // booking snapshot or duplicate closure article renewal.
       {"url":"https://paatokset.hel.fi/fi/asia/hel-2024-009870?paatos=abb2be6f-2a09-4e88-84e0-f321cdf603dd","sectionId":"fi-loylykontti-sornainen-helsinki","checkedAt":"2027-01-01T15:41:38.543Z","digest":"32303781a94666e64661cb3f9dfd51d31698f39436b83a150c57c1cf25cf2fcf","scoped106Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false},"amenityNotes":{"gym":"Kohteen nykyisen Löylykontin palvelu- ja tilakuvauksen mukaan saunakäynnin käytössä ovat kaksi konttisaunaa Meri ja Suvi, pesu-, puku- ja WC-tilat sekä meressä uiminen. Itsenäistä sisäkuntosalia ei ole tämän Löylykontin saunapalvelussa. Tieto ei koske muita lähellä olevia liikuntapaikkoja. Vieressä toimivat erilliset Rautarannan kuntosali- ja padelpalvelut, joiden ehdot tarkistettava erikseen."}},
+      // Independent Finnvera owner interview confirms containers built as saunas/dressing facilities
+      // https://www.finnvera.fi/finnvera/uutishuone/artikkelit/finnveran-laina-vauhdittaa-konttisaunayrityksen-kasvua-uusia-saunoja-rakenteilla-ympari-suomen
+      // 2027-01-01T15:41:35.814Z 66168106ae132df90536163e58a2ed9c201d3b7afa5dc2690cbd78e19372edbb. Independent exact
+      // https://paatokset.hel.fi/fi/asia/hel-2024-009870?paatos=abb2be6f-2a09-4e88-84e0-f321cdf603dd 2027-01-01T15:41:38.543Z
+      // 32303781a94666e64661cb3f9dfd51d31698f39436b83a150c57c1cf25cf2fcf. Current exact owner corroboration https://www.loylykontti.fi/fi/saunas/helsinki/sornainen
+      // 2027-01-01T15:41:46.710Z a8326707cf94eb1264093bf1f04094d4bb2b5fb4fe39ad576de231fae2e47905; use stable documentary source for periodic fingerprint, no dynamic
+      // booking snapshot or duplicate closure article renewal. Current owner FAQ https://www.loylykontti.fi/fi/faq digest
+      // edac9ad9624c412953e1dd2d0aa5f96de043fc61506683e96f3c341a3198c623 confirms bring own full bottle and remote access. Independent firsthand current unchanged sauna
+      // automated no staff https://www.vastaisku.fi/2026/01/tammikuun-2026-sauna-sorkan-loylykontissa/ 2754308804aad3995bbcb24169a7ac3f380ccf23329b813df98be59f005a6861;
+      // separate restaurant named on current owner property article, no transfer.
+      {"url":"https://paatokset.hel.fi/fi/asia/hel-2024-009870?paatos=abb2be6f-2a09-4e88-84e0-f321cdf603dd","sectionId":"fi-loylykontti-sornainen-helsinki","checkedAt":"2027-01-01T15:41:38.543Z","digest":"32303781a94666e64661cb3f9dfd51d31698f39436b83a150c57c1cf25cf2fcf","scoped110Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"cafe":false},"amenityNotes":{"cafe":"Tämän Löylykontin omatoimisessa, ennakkoon varattavassa saunakonttipalvelussa ei ole yleistä kahvilaa. Ota oma juomapullo mukaan. Suvilahden erilliset ravintola- ja kulttuuripalvelut eivät kuulu saunakonttiin. Tieto ei koske muita toimijoita tai myyntiautomaatteja."}},
     ]},
   {"section":"fi-loylykontti-tahko-kuopio","name":"Löylykontti Tahko","code":"297","address":"Sääskiniementie 560, Kuopio","website":"https://www.loylykontti.fi/fi/saunas/kuopio/tahko","environment":"indoor","reservationOnly":true,entries:[
       // Independent Finnvera owner interview confirms containers built as saunas/dressing facilities
@@ -180,6 +224,15 @@ const reviewedVisitorFacts = [
       // https://www.loylykontti.fi/fi/saunas/kuopio/tahko 2027-01-01T15:41:48.937Z 010229c6284e3c88cbadb2296b1b8cfc5b8e688da5fd64a3a6977b21d16bd8e2; use stable
       // documentary source for periodic fingerprint, no dynamic booking snapshot or duplicate closure article renewal.
       {"url":"https://www.tahko.com/yritys/loylykontti-tahko/","sectionId":"fi-loylykontti-tahko-kuopio","checkedAt":"2027-01-01T15:41:40.776Z","digest":"976dfe9cf0c023530359c6ded5cb13569bf72eef787296840fdfff41739a3efc","scoped106Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false},"amenityNotes":{"gym":"Kohteen nykyisen Löylykontin palvelu- ja tilakuvauksen mukaan saunakäynnin käytössä ovat saunakontti, suihkut, erilliset pukuhuoneet ja WC sekä Syvärin luonnonvesiuinti. Itsenäistä sisäkuntosalia ei ole tämän Löylykontin saunapalvelussa. Tieto ei koske muita lähellä olevia liikuntapaikkoja."}},
+      // Independent Finnvera owner interview confirms containers built as saunas/dressing facilities
+      // https://www.finnvera.fi/finnvera/uutishuone/artikkelit/finnveran-laina-vauhdittaa-konttisaunayrityksen-kasvua-uusia-saunoja-rakenteilla-ympari-suomen
+      // 2027-01-01T15:41:35.814Z 66168106ae132df90536163e58a2ed9c201d3b7afa5dc2690cbd78e19372edbb. Independent exact https://www.tahko.com/yritys/loylykontti-tahko/
+      // 2027-01-01T15:41:40.776Z 976dfe9cf0c023530359c6ded5cb13569bf72eef787296840fdfff41739a3efc. Current exact owner corroboration
+      // https://www.loylykontti.fi/fi/saunas/kuopio/tahko 2027-01-01T15:41:48.937Z 010229c6284e3c88cbadb2296b1b8cfc5b8e688da5fd64a3a6977b21d16bd8e2; use stable
+      // documentary source for periodic fingerprint, no dynamic booking snapshot or duplicate closure article renewal. Current owner FAQ
+      // https://www.loylykontti.fi/fi/faq digest edac9ad9624c412953e1dd2d0aa5f96de043fc61506683e96f3c341a3198c623 confirms bring own full bottle and remote access.
+      // Independent current destination confirms complete self-service booked container and changing/shower/WC, separate resort services.
+      {"url":"https://www.tahko.com/yritys/loylykontti-tahko/","sectionId":"fi-loylykontti-tahko-kuopio","checkedAt":"2027-01-01T15:41:40.776Z","digest":"976dfe9cf0c023530359c6ded5cb13569bf72eef787296840fdfff41739a3efc","scoped110Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"cafe":false},"amenityNotes":{"cafe":"Tämän Löylykontin omatoimisessa, ennakkoon varattavassa saunakonttipalvelussa ei ole yleistä kahvilaa. Ota oma juomapullo mukaan. Muut Tahkon matkailu- ja ravintolapalvelut ovat erillisiä. Tieto ei koske muita toimijoita tai myyntiautomaatteja."}},
     ]},
   {"section":"fi-loylykontti-tuira-oulu","name":"Löylykontti Tuira","code":"564","address":"Koskitie 58, Oulu","website":"https://www.loylykontti.fi/en/saunas/oulu/tuira","environment":"mixed","reservationOnly":true,entries:[
       // Independent Finnvera owner interview confirms containers built as saunas/dressing facilities
@@ -1482,6 +1535,15 @@ const reviewedVisitorFacts = [
         digest: "2d91a5d83b957f308977c393ed99faafe049f3feaa22f093a9b72dff77b93c2b",
         amenities: { relaxArea: true },
         amenityNotes: { relaxArea: "Rantasaunan kahden saunaosaston välissä on yhteinen takkatupa, jossa voi oleskella." } },
+      // Current exact named shoreline sauna entrance ramp and accessible WC.
+      // Same current winter public programme checked 2027-01-01T17:35:02.486Z:
+      // https://vasatokka.fi/ajankohtaista/vasatokan-avanto-ja-sauna/
+      // e2553420cc64a7a06186cb09a4f048d070ba5d52444478b690dff4074968f701.
+      {url:"https://vasatokka.fi/esteettomat-palvelut/",checkedAt:"2027-01-01T17:35:02.232Z",
+        digest:"e1ad1f69f65834fdcdff97cd4d83800cb21a0b19faf2b9050e716c79edcd02b1",
+        sectionId:"fi-vasatokan-avantosauna-inari",positiveProofThrough:"2027-06-30",
+        amenities:{accessible:true},
+        amenityNotes:{accessible:"Rantasaunalla on sisäänkäyntiä helpottava luiska ja esteetön WC. Lauteille siirtymistä, avannon tai järven esteetöntä käyttöä eikä itsenäistä kulkua kaikkiin tiloihin ole vahvistettu; tarkista omat tarpeesi järjestäjältä."}},
     ] },
 
   { section: "fi-monninkylan-maauimala", name: "Monninkylän maauimala", code: "018",
@@ -4045,6 +4107,12 @@ const reviewedVisitorFacts = [
         digest: "0477841be12292aae425f5ad4416874cc3303af0e49da8b8b6f3d86178aa8488",
         amenityNotes: { accessible: "Raahen kaupungin matkailusivu merkitsee kohteen esteettömäksi. Lauteille ja uintipaikkaan siirtymisen yksityiskohtaisia järjestelyjä ei ole vahvistettu; tarkista ne saunalta." },
         amenities: { accessible: true } },
+      // Current owner complete current rooms and sea swimming; exact completed supplier https://cihaus.fi/mustan-sauna/ digest
+      // 9400deb967181a8bc07444088fbf178044c59071385bf687d1099f180823e92c; adopted municipal decision distinguishes old changing building reserved for separate private
+      // events https://raahe10.oncloudos.com/cgi/DREQUEST.PHP?id=2025640-13&page=meetingitem digest 1b9d03ddf4624220c88d37ded8edad59589a80dfb170a0d7037ce4cfed294ccd;
+      // current exact municipality tourism https://visitraahe.fi/mustan-sauna-ja-avantouinti 0477841be12292aae425f5ad4416874cc3303af0e49da8b8b6f3d86178aa8488. Existing
+      // safety notice untouched.
+      {"url":"https://mustansauna.fi/","sectionId":"fi-mustan-sauna-raahe","checkedAt":"2027-01-01T17:29:00.000Z","digest":"dca201cbf0c3a2a0059a860f45062aec2a50287dbbabe4c75aef4513a596e5fa","scoped110Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false,"hotTub":false},"amenityNotes":{"gym":"Mustan uuden yleisen saunarakennuksen tiloihin kuuluu yhteissauna, kaksi pukutilaa suihkuineen ja WC. Tässä yleisessä saunassa ei ole itsenäistä sisäkuntosalia; erillinen vanha tila on kaupungin päätöksen mukaan tarkoitettu yksityistilaisuuksiin ja kokouksiin.","hotTub":"Mustan uuden yleisen saunarakennuksen ja Pikkulahden nykyisessä yleisessä saunapalvelussa ei ole erillistä lämmintä poreallasta. Uinti tapahtuu luonnonmeressä; noudata voimassa olevia uintirajoituksia. Erillinen vanha yksityistilaisuustila ei kuulu tähän tietoon."}},
     ] },
   { section: "fi-mustajarven-rantasauna", name: "Mustajärven rantasauna",
     code: "400", environment: "outdoor", address: "Padontie 822, 23800 Laitila",
@@ -5894,6 +5962,11 @@ const reviewedVisitorFacts = [
         digest: "0633188f804823c09d4087f4ba23c3faf80059d8f28cb2efa56f2f90d6103c25",
         amenityNotes: { hotTub: "Kylpytynnyrin voi vuokrata vain saunavarauksen yhteydessä." },
         amenities: { hotTub: true } },
+      // Exact current owner equipment covered terrace seating; independent current municipal tourism exact ordinary public 140m² villa and terrace
+      // https://visitikaalinen.fi/artikkelit/saunominen-on-aitoa-ikaalislaisuutta/ digest d35a995b801ee69efbe8b0b2698e440c2df45f269b74ffdd42b794b300681e79; current
+      // owner exact independent campsite operator separation and continuing public rooms https://www.saunafestivaalit.fi/historiaa digest
+      // 948a935cbda25a43e33e1448822d8f64ad40fcc3aa13ce8212511f94d048fed8. No private booking or other facilities transfer.
+      {"url":"https://www.saunafestivaalit.fi/villa-vihta/villa-vihta-varustelu","sectionId":"fi-villa-vihta-ikaalinen","checkedAt":"2027-01-01T17:29:00.000Z","digest":"adc5e4bdbecd6a796289a1a1f9022a44fc26fd5cee1f6623449c4b34a00410ea","scoped110Positive":true,"positiveProofThrough":"2027-06-30","amenities":{"relaxArea":true},"amenityNotes":{"relaxArea":"Villa Vihdan ulkoterassilla on katettu istuskelualue, jossa varustekuvauksen mukaan on kolme pöytää ja yhteensä 12 istumapaikkaa. Terassi kuvataan yleisen saunan vierailukohteena. Ei erillistä sisärentoutumistilaa tai takuuta vapaista istumapaikoista."}},
     ] },
   { section: "fi-villa-wuorion-rantasauna-helsinki", name: "Villa Wuorion rantasauna",
     reservationOnly: true,
@@ -6454,6 +6527,12 @@ const reviewedVisitorFacts = [
       // independent https://www.timeout.com/fi/helsinki/tekemista/helsinki-sauna confirms three. No adjacent facilities, winter dock construction or safety/availability
       // guarantees.
       {"url":"https://paatokset.hel.fi/fi/asia/hel-2026-019877","sectionId":"fi-sompasauna","checkedAt":"2027-01-01T16:43:00.000Z","digest":"f9d243b05347d0ee51e2c52e80655713b39fed16931cc72bfc51f1f20cc35dde","scoped108Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false,"hotTub":false},"amenityNotes":{"gym":"Sompasaunan Mustikkamaan nykyisessä yhteisöllisessä omatoimisauna-alueessa ei ole itsenäistä yleistä sisäkuntosalia. Läheiset kaupungin ulkoliikuntapaikat ovat erillisiä.","hotTub":"Sompasaunan Mustikkamaan nykyisessä omatoimisauna-alueessa ei ole erillistä lämmintä poreallasta. Uinti tapahtuu meressä omalla vastuulla, eikä saunalla ole juoksevaa vettä."}},
+      // Current adopted city lease effective Jan1 2027, exact Mustikkamaa Kansanpuistonpolku5 whole 2147m2 site 58m2 permitted sauna and utility buildings. Current
+      // operator https://sompasauna.fi/ digest 7f54d2d1ef3a50e74538ab2465ca5fab3966208afcaadc35276ab3a3826ddc6b self-service no staff/running water, bring drinking
+      // water, own lock. Current city service map exact same site; independent completed move Yle https://yle.fi/a/74-20169238 initially two, current Dec2026
+      // independent https://www.timeout.com/fi/helsinki/tekemista/helsinki-sauna confirms three. No adjacent facilities, winter dock construction or safety/availability
+      // guarantees. Exact operator expressly no staff and bring own water; city current permitted support buildings, no service transfer.
+      {"url":"https://paatokset.hel.fi/fi/asia/hel-2026-019877","sectionId":"fi-sompasauna","checkedAt":"2027-01-01T16:43:00.000Z","digest":"f9d243b05347d0ee51e2c52e80655713b39fed16931cc72bfc51f1f20cc35dde","scoped110Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"cafe":false},"amenityNotes":{"cafe":"Sompasaunan Mustikkamaan nykyisellä yhteisöllisellä omatoimisauna-alueella ei ole yleistä kahvilaa. Saunalla ei ole henkilökuntaa eikä juoksevaa vettä; tuo oma juomavesi. Ei tietoa muualla Mustikkamaalla toimivista kahviloista tai myyntiautomaateista."}},
     ]},
 
   {"section":"fi-furuvikin-rantasauna-helsinki","name":"Furuvikin rantasauna","code":"091","address":"Furuvikintie 5, 00870 Helsinki","website":"https://saunat.fi/public-sauna-shifts","environment":"indoor","reservationOnly":true,entries:[
@@ -6655,6 +6734,22 @@ const reviewedVisitorFacts = [
       // https://www.alavus.fi/fi/vapaa-aika/liikunta/talviliikunta/avantouinti.html digest 5daf9d08a1430050374580122dc5073eaba4d836655b0d5001b0ebafb8a2e072. Preserve
       // separate resort/lodging and existing warm tub.
       {"url":"https://www.tuuriresorts.fi/kokous-ja-juhlatilat","sectionId":"fi-simpukka-sauna-tuuri","checkedAt":"2027-01-01T17:14:00.000Z","digest":"ca4e4cab3a6969d31f73ca0100c9c92540ec5109a3a89caba7e9794f725c9831","scoped109Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false},"amenityNotes":{"gym":"Tuuri Resortsin nykyisen Simpukka-savuaromisaunan omassa sauna-, suihku- ja pukutilakokonaisuudessa ei ole itsenäistä sisäkuntosalia. Lomakylän muut tilat ja aktiviteetit ovat erillisiä."}},
+    ]},
+
+  {"section":"fi-zoolandian-savusauna-lieto","name":"Zoolandian savusauna ja lankkusauna","code":"423","address":"Eläintarhantie 51, 21360 Lieto as.","website":"https://zoolandia.fi/savusauna/","environment":"mixed",entries:[
+      // Current native owner homepage explicitly public winter sauna Wed/Thu with cafe and pancake cafe operation; same current exact sauna own
+      // https://zoolandia.fi/savusauna/ digest b69dfd45882aaecaaf4772a10f03532566a4e0f33bd614109b8242d9e9b24843 and exact current info https://zoolandia.fi/info/ digest
+      // 9eb10655c676b0347a158a8a61eea924faa37fa40fc6606900910e50154a0bed season Nov4–Mar25; actual dedicated cafe and food https://zoolandia.fi/ravintola/ digest
+      // 20401fba60cac16b2dbabf705c8e7f8b270797df3b752824e470b1a800adbb30. No private lounge or summer admission inference.
+      {"url":"https://zoolandia.fi/","sectionId":"fi-zoolandian-savusauna-lieto","checkedAt":"2027-01-01T17:23:00.000Z","digest":"d1ec543ad580cddf93960950f1f6ad977889bc7f693707fb3b526e6c91d6b273","scoped110Positive":true,"positiveProofThrough":"2027-03-25","amenities":{"cafe":true},"amenityNotes":{"cafe":"Zoolandian yleisösaunojen talvikaudella 4.11.2026–25.3.2027 on normaalisti avoinna myös kahvila ja lettukahvila keskiviikkoisin ja torstaisin saunavuorojen yhteydessä; ne sulkeutuvat noin puoli tuntia ennen saunaa. Lettukahvilaan ei tarvita huvipuiston sisäänpääsymaksua. Ei tietoa kesän aukiolosta tai tarjoilun sisältymisestä saunalippuun."}},
+    ]},
+  {"section":"fi-honkalinna-sauna-vuokatti","name":"Honkalinna sauna","code":"765","address":"Suvikkaantie 8, Vuokatti","website":"https://vuokattibooking.fi/es/servicios/sauna-de-honkalinna","environment":"mixed",entries:[
+      // Regional exact current Hotel Aateli gym in separate Suvikkaantie6, while public Honkalinna sauna/pool at Suvikkaantie8 is current owner
+      // https://vuokattibooking.fi/en/services/honkalinna-sauna digest fcd14b36f87b40c9f13d67ea676de62eecd9fad02b745d3c20cca8313d1c6f97. Regional exact separate booking
+      // operator https://vuokatti.fi/yritys/vuokatti-booking/ digest 17370971ba46e1e90a3f787290e392b23df5eea90b33373ac94b1aae31aa23dd. Independent owner-listed
+      // neighbouring hotel separate gym https://www.nettimokki.com/vuokatti/lomahuoneisto-kivilinna-vuokatti/52403/ digest
+      // a0cfd4b208ede4d3c9422fa81f06679f4af139a86ebacd1d0b98e10e0f1e1815. No hotel access/price/hotTub inference.
+      {"url":"https://vuokatti.fi/aktiviteetti/kuntosali-ja-jumpat/","sectionId":"fi-honkalinna-sauna-vuokatti","checkedAt":"2027-01-01T17:37:00.000Z","digest":"00099aa4636b2ea90e073d6a8b71ef44bf9519910bac6f9e8935a21aa6cdcb24","scoped110Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false},"amenityNotes":{"gym":"Honkalinnan yleisen panoraamasaunan ja ulkoaltaan käyntiin ei kuulu itsenäistä sisäkuntosalia tässä saunarakennuksessa. Hotel Aateli Lakesiden erillinen kuntosali sijaitsee Suvikkaantie 6:ssa; tarkista sen omat käyttöehdot."}},
     ]},
 
 ];

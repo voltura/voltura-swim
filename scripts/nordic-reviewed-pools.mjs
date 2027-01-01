@@ -1,3 +1,4 @@
+import {recordKvinnheradNamedPool} from "./norwegian-kvinnherad-pool-inventory.mjs";
 import {oelgodPermitReview,recordOelgodPermit,recordOelgodTemperatureReview} from "./danish-oelgod-permit.mjs";
 import {saudahallenOutdoorGeometryReview,recordSaudahallenOutdoorGeometry} from "./norwegian-saudahallen-outdoor-geometry.mjs";
 import {jesperhusGeometryReview,recordJesperhusGeometry,recordJesperhusTemperatureReview} from "./danish-jesperhus-geometry.mjs";
@@ -335,6 +336,7 @@ function recordFroyaTherapyExpansion(section,review,source){
 }
 
 export function recordNordicPoolReview(section, review, source, rechecked = false) {
+  if(review.kvinnheradNamedTeaching===true)return recordKvinnheradNamedPool(section,review,source);
   if(review.geometryOelgodPermit)return recordOelgodPermit(section,review,source,rechecked);
   const oelgodTemperature=recordOelgodTemperatureReview(section,review,source,rechecked);
   if(oelgodTemperature!==undefined)return oelgodTemperature;

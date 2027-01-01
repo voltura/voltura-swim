@@ -1,3 +1,4 @@
+import {danishScopedPhysical110Readers} from "./danish-scoped-physical110.mjs";
 import {sofiebadetScopeUrl,readSofiebadetScope} from "./danish-sofiebadet-scope.mjs";
 import {naestvedPublicGymUrl,readNaestvedPublicGym} from "./danish-naestved-public-gym.mjs";
 import {aalborgPublicSaunaUrl,readAalborgPublicSauna} from "./danish-aalborg-public-sauna.mjs";
@@ -163,6 +164,7 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     if(rule.imagePoster===true&&herningPricePosters.includes(rule.url))page.readDocument=readHerningTariffPoster;
     if (rule.pdfPage) page.readDocument = rule.url === mariebadPdf ? readMariebadPoolGuide : rule.url === vejleTariffUrl ? readVejleTariffDocument : rule.url === roedbyTariffUrl ? readRoedbyTariffDocument : rule.url === aalborgTariffUrl ? readAalborgTariffDocument : readNordicVisitorDocument;
     if(rule.naestvedPublicGym===true&&rule.url===naestvedPublicGymUrl&&rule.pdfPage===1)page.readDocument=readNaestvedPublicGym;
+    if(rule.danishScopedPhysical110ValidTo!==undefined&&danishScopedPhysical110Readers.has(rule.url))page.readDocument=danishScopedPhysical110Readers.get(rule.url);
     if(rule.oebroKurbadMap===true&&rule.url===oebroKurbadMap)page.readDocument=readOebroKurbadMap;
     if(rule.url===hvidovreTariffUrl&&rule.pdfPage===9)page.readDocument=readHvidovreTariff;
     if(rule.heidarborgPhysicalGeometry&&rule.url===heidarborgGeometryUrl)page.readDocument=readHeidarborgGeometry;
@@ -172,7 +174,11 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     if(rule.olafsfjordurRamp===true&&rule.url===olafsfjordurRampUrl)page.readDocument=readOlafsfjordurRamp;
     if(rule.klausturWalletTicket&&rule.url===klausturPublicTicket)page.readDocument=readKlausturPublicTicket;
     if(rule.dalvikWalletTicket&&rule.url===dalvikPublicTicket)page.readDocument=readDalvikPublicTicket;
-    page.rules.push(rule);
+    // The exact Kvinnherad census provides the named physical row needed
+    // by its separate scoped absence. On the shared live PDF apply the
+    // row first, as the static review path already does.
+    if(rule.kvinnheradNamedTeaching===true)page.rules.unshift(rule);
+    else page.rules.push(rule);
     page.keys = [...new Set([...page.keys, ...articleKeys(rule)])];
   }
 }

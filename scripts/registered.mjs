@@ -25,6 +25,7 @@ import { collectLateSwedishBabyCourse, lateSwedishHoliday } from "./swedish-late
 import { vaggerydWinterEdition } from "./vaggeryd-winter-edition.mjs";
 import { weekdays, weekdayStart, months, bookingHidden, minutes, clockRanges, dateOf, lines, heading, addOverride, combineSwimWindows, weeklyCell, publicHolidays, emptyWeek, makeGroup, poolHoursWithin, fullClock, isoWeekStart, eslovClock } from "./swedish-timetable.mjs";
 import { refreshUmeaAdoptedSummerHours } from "./umea-adopted-summer-hours.mjs";
+import { refreshVenjanSpring } from "./venjan-spring-2027.mjs";
 import { refreshOxieSpringMotionHours } from "./oxie-spring-motion-hours.mjs";
 import { laholmMorningSwim } from "./laholm-morning-swim.mjs";
 import { applyKrokomEveningHoliday, isKrokomEveningVenue, krokomEveningHolidayUrl, parseKrokomEveningHoliday } from "./krokom-evening-holiday-closure.mjs";
@@ -11653,7 +11654,7 @@ function parseVenjanSwim($, _venue, source, today) {
   if (today.startsWith(year + "-07-")) {
     return { closure: { from: year + "-07-01", to: year + "-07-31", text: "Stängt under sommarlovet", url: source.url } };
   }
-  const firstYear = today < year + "-06-01" ? year - 1 : year;
+  const firstYear = (today >= "2027-01-01" && today <= "2027-06-10") || today < year + "-06-01" ? year - 1 : year;
   const validFrom = firstYear + "-09-01";
   const validTo = firstYear + 1 + "-05-31";
   const swim = { ...makeGroup({ label: "Simhall", kind: "swim" }, [[], [], [], women, men, [], []], source), validFrom, validTo };
@@ -20448,7 +20449,15 @@ function parseLeksandSommarland($, _venue, source, today, factsPage) {
     return { from: dateOf(first + " " + (firstMonth ?? lastMonth), today, year),
       to: dateOf(last + " " + lastMonth, today, year), week: weekdays.map(() => clockRanges(time)) };
   });
-  const result = publishedSummer(blocks, year, today, source, poolEnd || undefined);
+  // These are park gate times, not waterland operating intervals. The
+  // separate FAQ confirms only the high-season closing time.
+  const result = publishedSummer(blocks, year, today, source, 1440);
+  const swim=result.hours.find(g=>g.kind==="swim");
+  const entry=result.hours.find(g=>g.kind==="entry");
+  if(entry)entry.notes=["Sommarlandets öppettider, inte vattenlandets badtider."];
+  if(swim)swim.notes=["Vattenlandets fullständiga öppettider är inte bekräftade.",...(poolEnd===1050?["FAQ anger att badet stänger kl. 17.30 under högsäsong."]:[])];
+  result.exceptions=result.exceptions?.map(e=>e.kind==="swim"&&e.intervals?.length?
+    {from:e.from,to:e.to,label:e.label,kind:e.kind,unconfirmed:true}:e)??[];
   if (result.closure && result.closure.from > today) result.closure.from = today;
   if (today.startsWith(String(year)) || today < blocks[0].from) {
     for (const [index, block] of blocks.entries()) {
@@ -24504,6 +24513,11 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       if(facility&&["obbolabadet","umelagun"].includes(venue.id)) {
         const [section]=facility.sections;
         const reviewed=await refreshUmeaAdoptedSummerHours(section,previousSection,supplementalOpeningPage,fetchOfficial,trySource,stamp,today);
+        facility={...facility,sections:[reviewed,...facility.sections.slice(1)]};
+      }
+      if(facility&&venue.id==="venjans-simhall") {
+        const [section]=facility.sections;
+        const reviewed=await refreshVenjanSpring(section,previousSection,fetchOfficial,trySource,stamp,today);
         facility={...facility,sections:[reviewed,...facility.sections.slice(1)]};
       }
       if(facility&&venue.id==="oxievangsbadet") {

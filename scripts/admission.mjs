@@ -1,3 +1,4 @@
+import { isVenjanSpringRule, parseVenjanSpringAdmission } from "./venjan-spring-2027.mjs";
 import {currentErsbodaAdmission} from "./ersboda-public-admission.mjs";
 import { collectKusthotelletSpaBrunch } from "./kusthotellet-spa-brunch-admission.mjs";
 import { collectCommonSeasonalOutdoorAdmission, isCommonSeasonalOutdoorOwner } from "./common-seasonal-outdoor-admission.mjs";
@@ -365,6 +366,8 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
     if (rule.pdfTable && active) {
       values.prices = await readAdmissionPdf(bytes, rule.pdfTable);
     }
+  } else if (rule.format === "venjanSpring2027") {
+    if(active) values=parseVenjanSpringAdmission(await fetchOfficial(rule.url),rule,today);
   } else if (rule.format === "jan1GoteborgCommon2027") {
     if (active) values = await collectGoteborgCommonAdmission(rule, fetchOfficial, today);
   } else if (rule.format === "jan1GoteborgOutdoorDay") {
@@ -540,6 +543,7 @@ const publicDayEditionPairs = new Map([
   ["strandangsbadet",{url:"https://www.kalix.se/Uppleva/Friluftsliv-motion-och-idrott/Idrottsanlaggningar-och-bad/Avgifter/",oldTitle:"Dagkort 2026 – Strandängsbadet",currentTitle:"Publicerad kommunal dagkortstaxa"}],
 ]);
 function inactivePublicDayEdition(facility,section,rule,today) {
+  if(isVenjanSpringRule(facility.id,section.id,rule))return today<rule.validFrom||today>rule.validTo;
   if(isHoganasFamilyLoanRule(facility.id,section.id,rule))return today<rule.validFrom||today>rule.validTo;
   if(rule.format==="osterasScoped2027"&&isOsterasScopedOwner(facility.id,section.id,rule))return today<rule.validFrom||today>rule.validTo;
   if(isSpringWaterTrainingRule(facility.id,section.id,rule))return today<rule.validFrom||today>rule.validTo;
@@ -603,6 +607,7 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
         if (rule.format === "maryhillPassTerms" && !isMaryhillPassRule(facility.id, section.id, rule)) throw Error("Incorrect Maryhill day-pass attachment");
         if (rule.format === "starbyDepartureAddon" && !isStarbyDepartureRule(facility.id, section.id, rule)) throw Error("Incorrect Starby departure add-on attachment");
         if (rule.format === "springWaterTraining2027" && !isSpringWaterTrainingRule(facility.id, section.id, rule)) throw Error("Incorrect water training attachment");
+        if (rule.format === "venjanSpring2027" && !isVenjanSpringRule(facility.id,section.id,rule)) throw Error("Incorrect Venjan spring admission attachment");
         if (rule.format === "cloudSpaCurrentDay" && (facility.id !== "hotell-ostersund-cloud-spa" || section.id !== "hotell-ostersund-cloud-spa")) throw Error("Incorrect Cloud Spa admission attachment");
         if (rule.format === "hjortvikenSession2027" && (facility.id !== "hjortviken-pool-club" || !["hjortviken-pool-club", "hjortviken-pool-club-utomhus"].includes(section.id))) throw Error("Incorrect Hjortviken day-session attachment");
         if (rule.format === "steamPoolClubFrom" && (facility.id !== "steam-hotel-voltage-lounge" || section.id !== "steam-hotel-voltage-lounge")) throw Error("Incorrect Steam Hotel day-spa attachment");

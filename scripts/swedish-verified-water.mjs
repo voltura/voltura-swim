@@ -1,3 +1,4 @@
+import {collectKnownPoolGeometry} from "./swedish-known-pool-geometry.mjs";
 import {collectMaryhillInventory} from "./swedish-maryhill-inventory.mjs";
 import { createHash } from "node:crypto";
 
@@ -156,7 +157,7 @@ const sourceEntries = [
     url: "https://trampoolin.com/simskola-helsingborg-actic/",
     title: "Simskola i Helsingborg, Simhallsbadet", rowSelector: "p",
     proof: [/^Vi har simlektionerna i Undervisningsbassängen på Simhallsbadet[.] Det är den mindre och grundare poolen[.] Vi har även vissa lektioner i stora bassängen[.]$/u],
-    readings: [{ name: "Undervisningsbassäng",
+    readings: [{ name: "Undervisningsbassäng", reviewedLength: 14,
       reading: /^Vattnet är (\d{2})-(\d{2}) grader, något varmare än en ”vanlig” pool[.] Bassängen är 14 x 5,5 m och 0,7-0,8 djup[.]$/u }],
   }],
   ["badcenter-norrkoping", {
@@ -1620,7 +1621,7 @@ export async function collectVerifiedWater(facility, previous, stamp, fetchOffic
   let maryhillHtml;
   for (const rule of page.readings) {
     const matches = pool => pool.name === rule.name &&
-      (pool.length === rule.length || page.measurements?.name === rule.name && pool.kind === "leisure");
+      (pool.length === rule.length || rule.reviewedLength!==undefined&&pool.length===rule.reviewedLength&&(!pool.temperatureSource||pool.temperatureSource.url===(rule.url??page.url)) || page.measurements?.name === rule.name && pool.kind === "leisure");
     const pool = pools.find(matches);
     if (!pool || pools.filter(matches).length !== 1) continue;
     const url = rule.url ?? page.url;
@@ -1651,6 +1652,7 @@ export async function collectVerifiedWater(facility, previous, stamp, fetchOffic
   let updated = page.measurements
     ? await measurePool({ ...section, pools }, previous, page, stamp, fetchOfficial, trySource, confirmed)
     : { ...section, pools };
+  updated=collectKnownPoolGeometry(facility,updated,previous,headings,stamp);
   if (page.nominalGuidance && pools.some(p => p.temperatureRangeApproximate && p.temperatureSource?.url === page.url)) {
     const visit = updated.visit ?? { notes: [], links: [] };
     updated = { ...updated, visit: { ...visit, notes: [...new Set([...visit.notes, page.nominalGuidance])],

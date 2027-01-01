@@ -1,4 +1,5 @@
 import {isDeepStrictEqual} from "node:util";
+import {kvinnheradAbsenceRows,isKvinnheradNamedPool} from "./norwegian-kvinnherad-pool-inventory.mjs";
 
 // Complete ordinary basin inventories after independently documented
 // completed construction. This separate rule does not broaden the existing
@@ -15,6 +16,7 @@ const hitra="https://www.hitrahallen.com/svommehall/";
 const austevoll="https://www.austevollbadet.no/";
 const austratt="https://www.sandnes.kommune.no/artikkel/austraatt-svoemmehall";
 const rows=[
+  ...kvinnheradAbsenceRows,
   // Current landlord Furusetbyen exact complete public premises, and
   // MOVA independently confirms the same two public pools/sauna in
   // its linked member offer. City venue identity is unchanged; preserve
@@ -507,9 +509,10 @@ export function recordNorwegianOrdinaryPoolAbsence(section,review,source){
       const elverumUnknown=elverum&&name==="Barnebasseng";
       const ostersundUnknown=pin.sectionId==="no-ostersund-svommehall"&&name==="Svømmebasseng"&&isDeepStrictEqual(pool.depth,[1.3,2.5]);
       const senjaUnknown=["no-senjahopen-svommehall","no-husoy-svommebasseng","no-vangsvik-svommebasseng","no-gibostad-svommebasseng"].includes(pin.sectionId)&&name==="Svømmebasseng";
+      const kvinnheradUnknown=isKvinnheradNamedPool(pin.sectionId)&&name==="Opplæringsbasseng"&&isDeepStrictEqual(pool,{name:"Opplæringsbasseng",kind:"teaching"});
       const daleUnknown=pin.sectionId==="no-dalebadet"&&name==="Svømmebasseng";
       const elvetangenUnknown=pin.sectionId==="no-elvetangenbadet"&&["Treningsbasseng","Opplæringsbasseng"].includes(name);
-      if((!austrattUnknown&&!naroysundUnknown&&!vossUnknown&&!hjeltefjordUnknown&&!elverumUnknown&&!ostersundUnknown&&!senjaUnknown&&!daleUnknown&&!elvetangenUnknown)||pool.temperatureSource!==undefined||((senjaUnknown||daleUnknown||elvetangenUnknown)&&pool.temperatureMinimumSource!==undefined))return false;
+      if((!austrattUnknown&&!naroysundUnknown&&!vossUnknown&&!hjeltefjordUnknown&&!elverumUnknown&&!ostersundUnknown&&!senjaUnknown&&!daleUnknown&&!elvetangenUnknown&&!kvinnheradUnknown)||pool.temperatureSource!==undefined||((senjaUnknown||daleUnknown||elvetangenUnknown)&&pool.temperatureMinimumSource!==undefined))return false;
     }else if(elverum&&name==="Svømmebasseng"){
       if(pool.width!==12.5||!isDeepStrictEqual(pool[field],temp)||
         pool.temperatureSource?.url!=="https://www.medley.no/dokumenter/innbydelser/2026/Desember/20261205ElverumSvOmmingJulesvOm2026I.pdf"||

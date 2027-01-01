@@ -43,7 +43,23 @@ export const spaRefreshmentRules=[
    "Spaet har en spabar där snacks kan beställas. Ett ordinarie café är inte bekräftat.",
    "Smygehus har en separat restaurang med lunch, middag och brunch."
   ],
-  links:[{title:"Spaets snacks och bar",url:"https://smygehushavsbad.se/nyheter/ny-snacksmeny/"},{title:"Smygehus restaurang",url:"https://smygehushavsbad.se/restaurang/"}]}
+  links:[{title:"Spaets snacks och bar",url:"https://smygehushavsbad.se/nyheter/ny-snacksmeny/"},{title:"Smygehus restaurang",url:"https://smygehushavsbad.se/restaurang/"}]},
+ {id:"gyllene-hornet-pool",name:"Gyllene Hornets pool",operator:"Gyllene Hornet",code:"2029",address:"Tällbergsvägen 28",environment:"indoor",site:"https://www.gyllenehornet.se/sv/spa",
+  pages:[
+   {url:"https://www.gyllenehornet.se/sv/relaxavdelning",title:"Pool, bastu & relax i Tällberg | Gyllene Hornet | Gyllene Hornet",headings:["Relaxavdelning","Pool, bastu och relax i Tällberg"],evidence:[
+    "Poolbaren håller öppet vid utvalda tillfällen med dryck och enklare tilltugg.",
+    "När den är stängd går det bra att köpa med sig dryck i plastglas från hotellets bar."]},
+   {url:"https://www.gyllenehornet.se/sv/kontaktaoss",title:"Kontakta oss | Gyllene Hornet | Gyllene Hornet",headings:["Kontakta oss"],evidence:[
+    "Hotell Gyllene Hornet är en del av koncernen Tällbergsgruppen med tre hotell och ett kafé i Tällberg."]},
+   {url:"https://www.klockargarden.com/sv/dalmal",title:"Dalmål Kafé & Hantverk – Fika & shopping i Tällberg | Klockargården",headings:["Dalmål Kafé & Hantverk"],evidence:[
+    "Dalmål Kafé & Hantverk Siljansvägen 479, 793 70 Tällberg"]}
+  ],
+  notes:[
+   "När poolbaren är stängd får gäster köpa med sig dryck i plastglas från hotellets bar. Ett ordinarie café vid poolen är inte bekräftat.",
+   "Gyllene Hornet tillhör Tällbergsgruppen, som driver tre hotell och ett kafé i Tällberg.",
+   "Dalmål Kafé & Hantverk ligger på Siljansvägen 479, separat från Gyllene Hornets pool på Tällbergsvägen 28."
+  ],
+  links:[{title:"Poolbaren och hotellets bar",url:"https://www.gyllenehornet.se/sv/relaxavdelning"},{title:"Gyllene Hornet – hotellgruppen",url:"https://www.gyllenehornet.se/sv/kontaktaoss"},{title:"Dalmål kafé på separat adress",url:"https://www.klockargarden.com/sv/dalmal"}]}
 ];
 export function verifySpaRefreshmentPage(html,p){
  let a;
