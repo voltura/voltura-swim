@@ -120,6 +120,54 @@
     }
   },
   {
+    "id": "kramforsviken-bastu",
+    "name": "Kramforsviken",
+    "operator": "Kramforsviken Camping & Båthamn",
+    "municipalityCode": "2282",
+    "format": "factsOnly",
+    "requiredText": "Vedeldad bastu, 3 timmar",
+    "url": "https://kramforsviken.se/aktiviteter/",
+    "directory": "https://xn--btliv-mra.kramfors.se/",
+    "address": "Kajvägen, Kramforsviken Camping & Båthamn",
+    "district": "Kramfors",
+    "location": [
+      62.9395,
+      17.7753
+    ],
+    "environment": "indoor",
+    "pools": [],
+    "amenities": [
+      "sauna"
+    ],
+    "reservationOnly": true,
+    "photoSources": [],
+    "booking": [
+      {
+        "title": "Bokning av vedeldad bastu",
+        "url": "https://kramforsviken.se/aktiviteter/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Vedeldad bastu som hyrs i sin helhet för förbokad tid vid Kramforsviken. Bad sker i älven, inte i en konstruerad pool; kontrollera lokala förhållanden. Kartnålen avser campingområdet, inte bastuns exakta dörr."
+      ],
+      "links": [
+        {
+          "title": "Kramforsviken – bastubokning och aktuella priser",
+          "url": "https://kramforsviken.se/aktiviteter/"
+        },
+        {
+          "title": "Besök och bad vid båthamnen",
+          "url": "https://kramforsviken.se/bathamn/"
+        },
+        {
+          "title": "Kommunens information om Kramforsviken",
+          "url": "https://xn--btliv-mra.kramfors.se/"
+        }
+      ]
+    }
+  },
+  {
     "id": "monas-gashaga-lidingo",
     "name": "Monas simskola – Gåshaga",
     "operator": "Monas simskola",

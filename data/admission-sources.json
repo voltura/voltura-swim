@@ -3303,6 +3303,16 @@
       "priceRows": "^(?:Vuxen|Ungdom|Barn)"
     }
   ],
+  "folkbastu-castor-pollux": [
+    {
+      "url": "https://folkbastu.se/",
+      "title": "Folkbastu – publicerade prisintervall",
+      "heading": "Castor & Pollux – gemensamt bastupass eller hel bastu",
+      "format": "registeredBooking127",
+      "venue": "folkbastu-castor-pollux",
+      "requiredPriceRows": 2
+    }
+  ],
   "folkhalsocentrum-laholm": [
     {
       "url": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall",
@@ -6255,6 +6265,16 @@
       "format": "pdf"
     }
   ],
+  "kramforsviken-bastu": [
+    {
+      "url": "https://kramforsviken.se/aktiviteter/",
+      "title": "Vedeldad bastu – 3 timmar",
+      "heading": "Hela bastun, upp till fyra personer",
+      "format": "registeredBooking127",
+      "venue": "kramforsviken-bastu",
+      "requiredPriceRows": 3
+    }
+  ],
   "kristiansborgsbadet": [
     {
       "url": "https://www.actic.se/hitta-gym/gym-i-vasteras/vasteras-kristiansborgsbadet/",
@@ -6739,6 +6759,16 @@
       "selector": "main:has(h1:contains('Öppet hus – simma, lek och träna i Långbrohallen')):has(p:contains('alla barn och ungdomar upp till 20 år')):has(p:contains('Fredagar kl. 17.00–18.00')):has(p:contains('Öppet hus kostar inget och ingen föranmälan behövs.'))",
       "rows": "p",
       "terms": "^(?:Gratis, ingen anmälan|Fredagar kl[.] 17[.]00–18[.]00)$"
+    }
+  ],
+  "lannalodge-spa": [
+    {
+      "url": "https://lannalodge.se/spapaket/",
+      "title": "Spaentré – publicerat frånpris",
+      "heading": "Lannalodge Spa & Bastuvärld",
+      "format": "registeredBooking127",
+      "venue": "lannalodge-spa",
+      "requiredPriceRows": 1
     }
   ],
   "larkans-familjebad": [
