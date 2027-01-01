@@ -6681,6 +6681,11 @@ const reviewedVisitorFacts = [
     ]},
 
   {"section":"fi-kaukajarven-sauna-tampere","name":"Kaukajärven sauna","code":"837","address":"Kangasalantie 80, 33730 Tampere","website":"https://www.kaukajarvensauna.fi/","environment":"indoor",entries:[
+      // Current exact operator site with 31.12.2026 and 1.1.2027 notices explicitly identifies continuing open-water swimming tuition.
+      // Same club named exact annual summer course site https://www.uita.fi/kesan-tapahtumat/ native 200 23:17:02.038Z
+      // digest a2ed172cc202266c36a42853c6e941301d16839e08ce47719e183f2720b3aeed; exact 2026 course listing hosted by club
+      // https://uita.myclub.fi/flow/events/10333363 native 200 23:17:03.672Z digest 64b6d703998873b70d5e6539802fe1bcfaeb11e15363f3ce33680cdeab074fd6. No 2027 course dates.
+      {"url":"https://www.kaukajarvensauna.fi/","sectionId":"fi-kaukajarven-sauna-tampere","checkedAt":"2027-01-01T23:17:00.349Z","digest":"83049acfb57cd877856540a1c8ac52b8a9d0e299bf7ad32599cd1e5b816f9419","scoped125Positive":true,"positiveProofThrough":"2027-05-31","amenities":{"classes":true},"amenityNotes":{"classes":"Saunaa ylläpitävän Uinti Tampere ry:n jatkuvaan toimintaan kuuluu avovesiuinnin opetus. Yhdistyksen kesäohjelmassa juuri Kaukajärven saunan rannassa järjestetään lasten rantauimakouluja ja aikuisten avovesiuintikursseja eri taitotasoille; vuoden 2026 kurssit on dokumentoitu. Vuoden 2027 kesäkurssien päivät, ilmoittautuminen ja maksut eivät ole vielä vahvistettuja. Kyse on erillisestä kausittaisesta opetuksesta luonnonvedessä, ei tavallisen saunalipun sisältyvästä ryhmäliikunnasta."}},
       // Finnish Sauna Society firsthand 2025 p62 explicit entire existing old building all rooms 2 saunas, showers, changing; Sept2024 added completed new building
       // single sauna, 3 showers, men/women changing, total 3. Current exact operator both buildings and ordinary sauna offer, separate rowing/canoe stadium and summer
       // kiosk, current city named facility. No transfer from adjacent sports activities. Native current operator https://www.kaukajarvensauna.fi/ digest
