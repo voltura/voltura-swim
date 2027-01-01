@@ -188,7 +188,18 @@ export async function readSourceResponse(response, format) {
   const borasTariff = format === "bytes" && response.status === 200 &&
     response.url === "https://www.boras.se/download/18.320be1bb1a0862bc6e0501ef/1790232363014/Fritids-%20och%20folkh%C3%A4lson%C3%A4mnden%202026-09-22%20handlingar.pdf" &&
     /^application\/pdf(?:;|$)/iu.test(response.headers.get("content-type") ?? "");
-  const limit = borasTariff ? 16_000_000 : format === "bytes" && !municipalPdf ? 10_000_000 : 12_000_000;
+  // An exact road authority report measures the small natural Hellulaug
+  // basin on page 25. This known 18,266,670 byte PDF is a weekly physical
+  // evidence check, never a routine tariff request. Keep every other cap.
+  const hellulaugGeometry = format === "bytes" && response.status === 200 &&
+    response.url === "https://vesturbyggd.oneportal.is/meetingsearch2/displaydocument.aspx?filename=Vegager%C3%B0in_60_34-38_Mau_2020.03.16_Matsskyrsla_hluti-2.pdf.pdf&itemid=FVw0oBrRUGCtUkJHkX_ug&meetingid=xbGQ1z0OwkS6xJnZKOOPNw1" &&
+    /^application\/pdf(?:;|$)/iu.test(response.headers.get("content-type") ?? "");
+  // Only the archived Hrunalaug archaeological survey (14,175,561 bytes),
+  // alongside the current owner's exact historic pool identity.
+  const hrunalaugGeometry = format === "bytes" && response.status === 200 &&
+    response.url === "https://skraning.minjastofnun.is/Verkefni_2285.pdf" &&
+    /^application\/pdf(?:;|$)/iu.test(response.headers.get("content-type") ?? "");
+  const limit = hellulaugGeometry ? 19_000_000 : hrunalaugGeometry ? 15_000_000 : borasTariff ? 16_000_000 : format === "bytes" && !municipalPdf ? 10_000_000 : 12_000_000;
   const reader = response.body?.getReader();
   const chunks = [];
   let total = 0;

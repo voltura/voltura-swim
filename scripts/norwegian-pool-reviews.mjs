@@ -1,5 +1,12 @@
 // Individual basin details as shown on the operator page at the listed review date.
 export const norwegianPoolReviews = [
+  // The regional tourism authority identifies the exact public single
+  // basin and its approximate operating range; no geometry is restamped.
+  {sectionId:"no-holmestrand-svommehall",website:"https://www.holmestrandif.no/svomming/",
+    destination:["Holmestrand svømmehall","Holmestrand svømmehall","3903","Holmestrand svømmehall","Vesthøyveien 7A, 3080 Holmestrand","indoor",false],
+    url:"https://visitvestfold.com/no/aktivitet/holmestrand-svommehall",checkedAt:"2027-01-01T04:30:12.860Z",
+    digest:"3090e01069c65a21be7cd8d725f534645d8f25e414f26171536624cd90376bd3",
+    pools:[{name:"Svømmebasseng",kind:"lap",length:25,temperatureRangeApproximate:[27,28],proof:"Vanntemperaturen i bassenget ligger på rundt 27 – 28 grader."}]},
   // Municipality's existing-hall inventory names the same Rakkestad
   // public bath. Its independently sourced weekday temperatures survive.
   {sectionId:"no-rakkestad-folkebad",website:"https://www.rakkestad.kommune.no/kommunen-var/kultur-og-fritidstilbud/badet",

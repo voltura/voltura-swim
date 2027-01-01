@@ -70,7 +70,7 @@ test("Admission collection scopes exact facilities, excludes expired season and 
 });
 
 import { parseExperiumAnnualAdmission, collectWineryDaycationAdmission, parseStrandbadenMorningAdmission } from "../scripts/swedish-resort-public-products.mjs";
-const experiumRule = rules["experium-aventyrsbad"][0];
+const experiumRule = rules["experium-aventyrsbad"].find(r=>r.format==="experiumAnnual");
 const skistarTable = (prices) => '<table><tr><th>Vuxen</th><th>Senior (65+)</th><th>Ungdom (7–17)</th><th>Barn (3–6)</th><th>Familj (två vuxna, två barn/ungdomar)</th></tr><tr>' + prices.map(price=>'<td>'+price+' SEK</td>').join('') + '</tr></table>';
 const skistar = page(experiumRule.url, "Experium Äventyrsbad i Sälen | För hela familjen",
   '<main><h1>Experium äventyrsbad</h1><button class="c-collapse__toggle" aria-controls="annual">Experiumkort – badkort och priser</button><div class="c-collapse__body" id="annual"><p>Bada så mycket du vill under ett helt år!</p>' +

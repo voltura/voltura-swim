@@ -498,6 +498,13 @@
     {
       "url": "https://www.hallsberg.se/kultur-och-fritid/allehallens-simhall-och-gym/oppettider-och-priser.html#svid10_4c13c32f16cb95447744a0c6",
       "title": "Priser och badentré"
+    },
+    {
+      "url": "https://www.hallsberg.se/kultur-och-fritid/allehallens-simhall-och-gym/oppettider-och-priser.html",
+      "title": "Publicerad ordinarie badentré – Alléhallen",
+      "heading": "Priser, badet",
+      "format": "allehallenOutdoorDay",
+      "requiredPriceRows": 6
     }
   ],
   "alnobadet": [
@@ -2902,6 +2909,13 @@
   ],
   "experium-aventyrsbad": [
     {
+      "url": "https://www.skistar.com/sv/boka-online/Events?r=1",
+      "title": "Dagentré – aktuellt frånpris",
+      "format": "skistarPublicDay",
+      "skistarVenue": "experium-aventyrsbad",
+      "requiredPriceRows": 1
+    },
+    {
       "url": "https://www.skistar.com/sv/experium/aventyrsbad-surf/aventyrsbad/",
       "title": "Experium årsbadkort (enstaka besök separat)",
       "format": "experiumAnnual",
@@ -4957,6 +4971,18 @@
       "prices": true,
       "heading": "Entrépriser för bad",
       "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://olofstrom.se/uppleva-och-gora/idrott-motion-och-friluftsliv/holjebadet/priser",
+      "title": "Priser och badentré 2027",
+      "prices": true,
+      "heading": "Entrépriser för bad",
+      "validTo": "2027-12-31",
+      "match": "Här hittar ni Holjebadets taxor för 2027.",
+      "rows": "li",
+      "priceRows": "^(?:Vuxen 18 år|Pensionär 65 år|Ungdom 10[–-]17 år|Barn 1[–-]9 år|Barn 0[–-]1 år)\\s+-\\s+\\d+ kr$",
+      "requiredPriceRows": 5,
+      "validFrom": "2027-01-01"
     }
   ],
   "hoors-bad-och-sportcentrum": [
@@ -5484,6 +5510,18 @@
       "title": "Daggäster – kontrollera aktuellt pris i bokningen",
       "selector": "p:contains(\"Daggäster välkomnas vid förbokning\"):contains(\"Öppettider för daggäster\")",
       "rows": "p"
+    },
+    {
+      "url": "https://kallanhotel.com/relax",
+      "title": "Daggäster – frånpris för relax",
+      "prices": true,
+      "selector": "html:has(head link[rel=\"canonical\"][href=\"https://kallanhotel.com/relax\"]):has(h1:contains(\"AVKOPPLING & VÄLBEFINNANDE\")) section p:contains(\"Daggäster är välkomna med förbokning via vår hemsida.\")",
+      "rows": "p",
+      "priceStart": "Pris från",
+      "priceRows": "^Pris från \\d+ kr/person, barn upp till 6 år halva priset\\. Öppettider för daggäster: 13:00-18:00$",
+      "terms": "^Daggäster är välkomna med förbokning via vår hemsida\\.$",
+      "requiredPriceRows": 1,
+      "requireTerms": true
     }
   ],
   "kallbybadet": [
@@ -5871,7 +5909,18 @@
       "prices": true,
       "heading": "Priser Korsavads simhall",
       "priceColumn": "Entré",
-      "priceRows": "^(?:Barn|Vuxen|Pensionär|Student|Senior)"
+      "priceRows": "^(?:Barn|Vuxen|Pensionär|Student|Senior)",
+      "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://www.simrishamn.se/om-kommunen/ekonomi/taxor",
+      "title": "Beslutad entrétaxa 2027",
+      "heading": "Korsavads simhall",
+      "format": "simrishamn2027",
+      "simrishamnVenue": "korsavads-simhall",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 7
     }
   ],
   "kosta-lodge-poolomrade": [
@@ -11491,6 +11540,16 @@
     {
       "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/valbobadet/valkommen-till-valbobadets-utomhusbad/",
       "title": "Sommarbadkort och utomhusentré"
+    },
+    {
+      "url": "https://meetingsplus.gavle.se/welcome-sv/namnder-styrelser/kultur-och-fritidsnamnden/mote-2026-09-22/agenda/bilaga-ordinarie-grundpriser-2027-pdf?downloadMode=open#page=6",
+      "title": "Beslutat sommarbadkort 2027",
+      "heading": "Valbobadet, sommarbadkort",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "valbobadet-utomhus",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 3
     }
   ],
   "valhallabadet": [
@@ -13424,6 +13483,18 @@
       "priceRows": "^(?:Vuxna från 20 år |Ungdomar 10-19 år |Barn 3-9 år |Barn 0[–-]2 år )(?:\\d+:-|Gratis)$",
       "requiredPriceRows": 4,
       "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://lidkoping.se/kultur-och-fritid/fritid-och-aktiviteter/framnas-utomhusbad",
+      "title": "Priser och badentré 2027",
+      "prices": true,
+      "selector": "#svid12_991a3e31808d91d909c532:has(p:contains(\"Pris 2027\"))",
+      "rows": "p:nth-of-type(n+3):nth-of-type(-n+6)",
+      "lineBreakRows": true,
+      "priceRows": "^(?:Vuxna från 20 år |Ungdomar 10-19 år |Barn 3-9 år |Barn 0[–-]2 år )(?:\\d+:-|Gratis)$",
+      "requiredPriceRows": 4,
+      "validTo": "2027-12-31",
+      "validFrom": "2027-01-01"
     }
   ],
   "solviken-gamleby": [
@@ -14282,6 +14353,23 @@
       "validFrom": "2027-01-01",
       "validTo": "2027-12-31",
       "requiredPriceRows": 4
+    }
+  ],
+  "sense-spa-lulea": [
+    {
+      "url": "https://sensespa.se/",
+      "title": "Dagspa – frånpris för externa gäster",
+      "format": "senseSpaFrom",
+      "requiredPriceRows": 1
+    }
+  ],
+  "frost-spa-hundfjallet": [
+    {
+      "url": "https://www.skistar.com/sv/boka-online/Events?r=1",
+      "title": "Dagentré – aktuellt frånpris",
+      "format": "skistarPublicDay",
+      "skistarVenue": "frost-spa-hundfjallet",
+      "requiredPriceRows": 2
     }
   ]
 }

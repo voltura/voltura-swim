@@ -2,6 +2,57 @@ import {fordeSaunaTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
 import {rjukanAccessUrl,rjukanAccessProof} from "./norwegian-rjukan-access.mjs";
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  // The gym operator names the exact culture house and its equipped
+  // strength room; the bath operates in the same Tysværtunet complex.
+  {sectionId:"no-tysvaertunet-badeanlegg",website:"https://www.tysvertunet.kulturhus.no/bad",
+    destination:["Tysværtunet Badeanlegg","Tysværtunet Badeanlegg","1146","Tysværtunet Badeanlegg","Aksdalsvegen 157, 5570 Aksdal","indoor",true],
+    url:"https://tysvervk.no/nyheter/",checkedAt:"2027-01-01T04:41:57.370Z",
+    digest:"868bb7b9df7cc7ba2e35260064f22ef7d7f8abf067a4cdd5d50cda38a86c8219",
+    amenities:{gym:"Vi disponerer et flott treningslokale i Tysværtunet kulturhus, her finner du tredemøller, ergometersykler, diverse apparater, manualer og vekter."},
+    amenityGuidance:{gym:"Tysvær vektløfterklubb har treningsrom med apparater og frivekter i samme kulturhus som badeanlegget. Separat klubbmedlemskap og nøkkelbrikke kreves; vanlig badebillett inkluderer ikke gymadgang."}},
+  // The local club's current standing programme lists January and
+  // September course rounds; its 2026 annual report confirms that
+  // displaced Lom courses did not continue after Skjåk reopened.
+  {sectionId:"no-skjak-svommehall",website:"https://www.skjaak.kommune.no/kultur-idrett-og-fritid/idrett/svommehall/",
+    destination:["Skjåk svømmehall","Skjåk kommune","3433","Skjåk svømmehall","Ålmenningsvegen 4, 2690 Skjåk","indoor",false],
+    url:"https://skjakil.no/symjegruppa/",checkedAt:"2027-01-01T04:39:37.766Z",
+    digest:"84602c81af134f19685a3aa87d2b8986f6f5f041753b26469a480d073351555c",
+    amenities:{classes:"Våre kurs startar i januar og i september og går over 8 kurskveldar."},
+    amenityGuidance:{classes:"Skjåk IL tilbyr organiserte svømmekurs i ordinære januar- og septemberrunder. Påmelding hos arrangøren via Trygg i vann; medlemskap kreves. Sjekk aktuell kursdato, nivå og ledig plass; dette er ikke del av vanlig badebillett."}},
+  // The national diving federation's current directory carries Husøy IL's
+  // own standing aquatic programme; Senja municipality names the same club
+  // as operator of the village's single public school pool.
+  {sectionId:"no-husoy-svommebasseng",website:"https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+    destination:["Husøy svømmebasseng","Husøy IL","5530","Husøy svømmebasseng","Skolebakken 24, 9389 Husøy i Senja","indoor",false],
+    url:"https://ndf.no/klubb/klubboversikt/troms-og-finnmark/",checkedAt:"2027-01-01T04:32:15.788Z",
+    digest:"6c912a408949f9348890d710eef906a3832ada3f922b5112e9d830da0059dffe",
+    amenities:{classes:"Vi har idrettsskole en gang i uka med forskjellige aktiviteter, og ukentlig svømmetrening, vanntrim og familiesvømming."},
+    amenityGuidance:{classes:"Husøy IL oppgir ukentlig svømmetrening og organisert vanntrim i sin presentasjon hos Norges Dykkeforbund. Kommunen oppgir klubben som drifter av Husøy svømmebasseng. Avklar aktuell sesong, tider og adgang med klubben; ingen konkret kursdato er bekreftet."}},
+  // NTNU's facility profile was supplied by Orkland municipality and the
+  // bath operator. It identifies a separate whirlpool, not ordinary
+  // wellness-pool bubble benches; the municipal site confirms boblebad.
+  {sectionId:"no-orklandbadet",website:"https://www.orklandbadet.no/",
+    destination:["Orklandbadet","Orklandbadet","5059","Orklandbadet","Tverradkomsten 61, 7300 Orkanger","indoor",false],
+    url:"https://www.godeidrettsanlegg.no/forbildeanlegg/orklandbadet",checkedAt:"2027-01-01T04:25:07.040Z",
+    digest:"6f53b1b5476c82d191000e78b31ce30552ea1bbd4870926ca3807ec1710a20ed",
+    amenities:{hotTub:"Boblebad med plass til 8-10 personer, med bobler og massasjedyser i sete og rygg."},
+    amenityGuidance:{hotTub:"Gode idrettsanlegg oppgir et eget boblebad for 8–10 personer, adskilt fra velværebassenget med boblebenker. Sjekk aktuell tilgang med Orklandbadet."}},
+  // Bruce is the public pass provider for the exact same wellness area;
+  // the current bath operator independently lists two warm plunge pools.
+  {sectionId:"no-roa-bad",website:"https://www.roabadet.no/",
+    destination:["Røabadet","Røabadet","0301","Røabadet","Tore Hals Mejdells vei 18, 0751 Oslo, Norge","indoor",false],
+    url:"https://www.brucestudios.com/nb/studio/roabadet-velvaere-8990",checkedAt:"2027-01-01T04:25:07.142Z",
+    digest:"cd09ddff31ac443edf4f610c4bf64ae0b360ff3fcd6253a437de417d37869027",
+    amenities:{hotTub:"slappe av i to jacuzzi og finne roen langs en komfortabel bassengkant."},
+    amenityGuidance:{hotTub:"Bruce beskriver to jacuzzi i Røabadets velværeavdeling, adskilt fra terapibassenget. Egen velværeadgang kreves; vanlig badelandbillett inkluderer ikke velvære."}},
+  // SATS's operator-transition notice confirms that the public gym and
+  // independent bath share the same changing rooms, not a joint membership.
+  {sectionId:"no-roa-bad",website:"https://www.roabadet.no/",
+    destination:["Røabadet","Røabadet","0301","Røabadet","Tore Hals Mejdells vei 18, 0751 Oslo, Norge","indoor",false],
+    url:"https://www.sats.no/artikler/sats-roa-bad-faq",checkedAt:"2027-01-01T04:25:07.363Z",
+    digest:"312a099a897b52db5248a430f46c0948ccd88cc3b825ad50ce980a0b8fbcca37",
+    amenities:{gym:"treningssenteret og badeanlegget fortsatt deler garderobe."},
+    amenityGuidance:{gym:"SATS Røa og Røabadet er separate virksomheter på samme adresse og deler garderobe. Treningssenteret krever separat medlemskap eller adgang; badebillett inkluderer ikke SATS-trening."}},
   // Municipal hall listing plus IL Jotun's 2026 strength-club report
   // (same facility, treadmills and exercise bikes in the strength room).
   {sectionId:"no-ardalshallen",website:"https://www.ardal.kommune.no/tenester/kultur-idrett-og-fritid/idrett/idrett-og-fritid/idrettsanlegg/basseng/ardalshallen/",

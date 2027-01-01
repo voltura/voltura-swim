@@ -9,8 +9,8 @@ import { fetchNordicSource } from "../scripts/nordic-source-resilience.mjs";
 import { validateMarketCatalogue } from "../scripts/market-catalogue.mjs";
 const seed=JSON.parse(readFileSync(new URL("../public/pilots/no/catalog.v1.json",import.meta.url),"utf8"));
 const expected=["no-nes-svommehall","no-valle-kultursenter-symjehall","no-borkenes-svommehall","no-grevlingen-svommehall","no-tysvaertunet-badeanlegg","no-tronderhallen"];
-const rules=expected.map(id=>norwegianVisitorReviews.find(r=>r.sectionId===id&&r.checkedAt>="2027-01-01T01:13:00Z"));
 const at="2027-01-01T01:19:00Z";
+const rules=expected.map(id=>norwegianVisitorReviews.find(r=>r.sectionId===id&&r.checkedAt>="2027-01-01T01:13:00Z"&&Date.parse(r.checkedAt)<=Date.parse(at)));
 const get=(c,r)=>{const facility=c.facilities.find(f=>f.id===(r.facilityId??r.sectionId));return {facility,section:facility.sections.find(s=>s.id===r.sectionId)};};
 test("Independent gyms, cafe and club training respect facility and admission scope",()=>{
   assert.ok(rules.every(Boolean));assert.equal(rules.reduce((n,r)=>n+Object.keys(r.amenities).length,0),6);

@@ -1,3 +1,7 @@
+import {hvidovreTariffUrl,readHvidovreTariff} from "./danish-hvidovre-tariff-source.mjs";
+import {bskSeasonUrl,readBskSeason} from "./danish-bsk-baby-source.mjs";
+import {klausturPublicTicket,readKlausturPublicTicket,dalvikPublicTicket,readDalvikPublicTicket} from "./iceland-public-wallet-tickets.mjs";
+import {hrunalaugGeometryUrl,readHrunalaugGeometry} from "./iceland-hrunalaug-geometry.mjs";
 import {hotelNorgeAdmissionUrl,readHotelNorgeAdmission} from "./norwegian-hotel-norge-admission.mjs";
 import {saudaAdmissionUrl,readSaudaAdmission} from "./norwegian-sauda-admission.mjs";
 import {senjaAdmissionUrl,readSenjaAdmission} from "./norwegian-senja-admission.mjs";
@@ -63,11 +67,16 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     if(rule.worldClassGym===true)page.readDocument=readWorldClassGym;
     if(rule.compositeFrederiksberg)page.readDocument=readFrederiksbergLayout;
     if(rule.url===saebyTariffUrl&&rule.saebyPosters===true)page.readDocument=readSaebyTariff;
+    if(rule.url===bskSeasonUrl&&rule.bskSeasonPoster===true)page.readDocument=readBskSeason;
     if(rule.url===vorbasseTariffUrl&&rule.vorbassePoster===true)page.readDocument=readVorbasseTariff;
     if(rule.url===sauna85TariffUrl&&rule.cssTariff===true)page.readDocument=readSauna85Tariff;
     if(rule.url===hobroPricePoster&&rule.imagePoster===true)page.readDocument=readHobroTariffPoster;
     if(rule.imagePoster===true&&herningPricePosters.includes(rule.url))page.readDocument=readHerningTariffPoster;
     if (rule.pdfPage) page.readDocument = rule.url === mariebadPdf ? readMariebadPoolGuide : rule.url === vejleTariffUrl ? readVejleTariffDocument : rule.url === roedbyTariffUrl ? readRoedbyTariffDocument : rule.url === aalborgTariffUrl ? readAalborgTariffDocument : readNordicVisitorDocument;
+    if(rule.url===hvidovreTariffUrl&&rule.pdfPage===9)page.readDocument=readHvidovreTariff;
+    if(rule.hrunalaugPhysicalGeometry&&rule.url===hrunalaugGeometryUrl)page.readDocument=readHrunalaugGeometry;
+    if(rule.klausturWalletTicket&&rule.url===klausturPublicTicket)page.readDocument=readKlausturPublicTicket;
+    if(rule.dalvikWalletTicket&&rule.url===dalvikPublicTicket)page.readDocument=readDalvikPublicTicket;
     page.rules.push(rule);
     page.keys = [...new Set([...page.keys, ...articleKeys(rule)])];
   }

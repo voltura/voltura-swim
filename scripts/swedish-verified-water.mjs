@@ -25,6 +25,48 @@ const vattenhuset = [
 }]);
 
 const sourceEntries = [
+  ...[
+    ["dalbybadet", "Dalbybadet", 50], ["genarpsbadet", "Genarpsbadet", 25],
+    ["kallbybadet", "Källbybadet", 50], ["sandbybadet", "Sandbybadet", 25],
+    ["veberodsbadet", "Veberödsbadet", 25],
+  ].map(([id, name, length]) => [id, {
+    website: "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad",
+    url: "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad",
+    title: "Här hittar du äventyr- och friluftsbad, simhallar och naturbadplatser",
+    pageTitle: "Bad", region: "#svid94_5d8a5cd41793ff87c4e18d1a", identitySelector: "h1",
+    rowSelector: "h3,p",
+    // The operator identifies all five municipal outdoor installations
+    // and gives a common approximate weather-dependent temperature. Use
+    // it for the named site's main swimming pool only; the source does
+    // not distinguish independently heated child or teaching basins.
+    proof: [new RegExp("^" + name + "$", "u"), /^Våra friluftsbad$/u, /^Vattentemperatur$/u],
+    readings: [{
+      name: length + "-metersbassäng", length, approximate: true,
+      reading: /^Temperaturen på friluftsbaden är generellt (\d{2}) grader men det är väderberoende[.]$/u,
+    }],
+  }]),
+  ["tobisviksbadet", {
+    website: "https://www.simrishamn.se/kultur/fritid-och-forening/bad/friluftsbad#svid12_46efd5d5196c8e877443a167",
+    url: "https://www.simrishamn.se/kultur/fritid-och-forening/bad/friluftsbad#svid12_46efd5d5196c8e877443a167",
+    canonical: "https://www.simrishamn.se/kultur/fritid-och-forening/bad/friluftsbad",
+    title: "Tobisviksbadet", pageTitle: "Friluftsbad - Simrishamns kommun",
+    region: "#svid12_46efd5d5196c8e877443a167", identitySelector: "h2", rowSelector: "li",
+    proof: [
+      /^En 50-meter lång tävlingsbassäng utrustad med /u,
+      /^En undervisningsbassäng för barn där /u,
+      /^En lekfull plaskbassäng för de allra minsta /u,
+    ],
+    // The operator publishes a common summer heating target, not a sensor
+    // reading: weather can change the temperature in any of these pools.
+    readings: [
+      {name: "50-metersbassäng", length: 50},
+      {name: "Undervisningsbassäng"},
+      {name: "Plaskbassäng"},
+    ].map(pool => ({
+      ...pool, approximate: true,
+      reading: /^Poolerna värms upp till (\d{2}) grader, men påverkas av lufttemperatur över dygnet, väder och vind[.] När det är varmt och sol värms de upp ytterligare[.]$/u,
+    })),
+  }],
   ["vana-spa-eskilstuna", {
     website: "https://www.elite.se/vana-spa/eskilstuna/vana-spa-eskilstuna/",
     url: "https://ladingen.se/projekt/vana-spa",

@@ -70,7 +70,23 @@ const falkopingOutdoorCommon={
   prices:["Vuxen – 43 kr","Barn/ungdom 3–17 år – 33 kr","Familj (2 vuxna, 2 barn/ungdom) – 116 kr","Minifamilj (1 vuxen, 2 barn/ungdom) – 74 kr"],
   terms:["Beslutad engångsentré under öppen sommarsäsong; kontrollera utebadets aktuella öppettider."],
 };
+const gavle2027Tariff="https://meetingsplus.gavle.se/welcome-sv/namnder-styrelser/kultur-och-fritidsnamnden/mote-2026-09-22/agenda/bilaga-ordinarie-grundpriser-2027-pdf?downloadMode=open";
+const gavle2027Docs=[
+  ["https://meetingsplus.gavle.se/committees/kultur-och-fritidsnamnden/mote-2026-09-22/protocol/protokoll-kfn-2026-09-22pdf?downloadMode=open","dd69f696a9b441a8975757a43c7960f00359670a9de5e722600eea54f652f797"],
+  [gavle2027Tariff,"9060999f082a6f90b32758f71785e616c07a63f6fee0bbf396bf6689c81870f3"],
+];
+// Gävle's KFN §93 (22 September, pp14–15) explicitly adopted
+// the 2027 tariff; official outdoor visitor page offers the summer card.
+// This is not a single-entry ticket and does not establish one.
+const gavleValboSummer={
+  facility:"valbobadet",url:gavle2027Tariff+"#page=6",title:"Beslutat sommarbadkort 2027",
+  scope:"Valbobadet, sommarbadkort",docs:gavle2027Docs,
+  prices:["Vuxen – 1 020 kr","12–20 år, student och pensionär – 765 kr","7–11 år – 440 kr"],
+  terms:["Sommarbadkort, inte engångsentré. Beslutad prislista anger giltighet 1 juni–31 augusti; kommunen anger att utomhusbadets exakta öppningsdatum publiceras när sommarsäsongen närmar sig. Kontrollera aktuella köp- och giltighetsvillkor.","Ordinarie engångsentré specifikt för utomhusbadet har inte bekräftats."],
+  corroboration:"https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/valbobadet/valkommen-till-valbobadets-utomhusbad/",
+};
 const owned = new Map([
+  ["valbobadet-utomhus",gavleValboSummer],
   ["flobybadet",falkopingOutdoorCommon],["stenstorpsbadet",falkopingOutdoorCommon],
   ["odenbadet-utebad",{
     facility:"odenbadet",url:falkoping2027Tariff+"#page=58",scope:"Utomhusbad – Odenbadet",docs:falkopingDocs,
@@ -126,7 +142,7 @@ const period = today => today >= "2027-01-01" && today <= "2027-12-31";
 function exact(rule) {
   const product = owned.get(rule.approvedMunicipalVenue);
   if (!product || rule.format !== "jan1ApprovedMunicipal2027" || rule.url !== product.url ||
-      rule.title !== "Beslutad entrétaxa 2027" || rule.heading !== product.scope ||
+      rule.title !== (product.title??"Beslutad entrétaxa 2027") || rule.heading !== product.scope ||
       rule.validFrom !== "2027-01-01" || rule.validTo !== "2027-12-31" ||
       rule.requiredPriceRows !== product.prices.length) throw Error("Unexpected municipal 2027 admission owner");
   return product;
@@ -152,6 +168,14 @@ export async function collectJan1ApprovedMunicipalAdmission(rule, fetchOfficial,
         new URL($(node).attr("href"), product.catalogue).href === product.docs[0][0]; }
       catch { return false; }
     }).length !== 1) throw Error("Current Arjeplog tariff link was withdrawn or changed");
+  }
+  if (product.corroboration) {
+    const $=load(await fetchOfficial(product.corroboration));
+    if (normal($("h1").text())!=="Välkommen till Valbobadets utomhusbad" ||
+        !$("h2").toArray().some(node=>normal($(node).text())==="Sommarbadkort – bada hela sommaren!") ||
+        !$("p").toArray().some(node=>normal($(node).text()).includes("Sommarbadkortet är giltigt mellan juni och augusti."))) {
+      throw Error("Outdoor summer pass is no longer corroborated");
+    }
   }
   // Only the exact reviewed PDFs, at most daily after verified success. The
   // 7.52 MB Hultsfred attachment stays below the existing normal 10 MB cap.

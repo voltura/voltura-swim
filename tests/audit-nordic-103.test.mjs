@@ -445,6 +445,50 @@ for (const catalogue of [denmark, norway, iceland]) {
           assert.deepEqual(section,retained);
           continue;
         }
+        if (rule.hrunalaugPhysicalGeometry || rule.hellulaugPhysicalGeometry) {
+          // A physical survey may enrich only its exact incumbent inventory,
+          // not the generic synthetic basin built for ordinary article rows.
+          const hrunalaug = rule.hrunalaugPhysicalGeometry;
+          section.pools = hrunalaug
+            ? ["Þvottapollur (Laundry pool, c.1890)","Fjárpollur (Sheep pool, 1935)","Ferðamannapollur (Tourists pool, 2017, rebuilt 2023)"].map(name=>({name,kind:"leisure"}))
+            : [{name:"Náttúrulaugin",kind:"leisure",depthApproximate:0.6}];
+          section.sources.poolMeasurements = hrunalaug
+            ? {url:"https://hrunalaug.is/faq.html",checkedAt:"2026-12-10T22:30:00.000Z"}
+            : {url:"https://www.vestfjardaleidin.is/is/moya/travel-vest/place/hellulaug",checkedAt:"2026-12-31T12:13:43.635Z"};
+          if (hrunalaug) {
+            section.pools[2].temperatureRangeApproximate=[37,38];
+            section.pools[2].temperatureSource={url:"https://www.south.is/en/travel-info/newsblog/hrunalaug-a-family-run-hot-spring-with-130-years-of-history",checkedAt:"2027-01-01T00:11:45.639Z"};
+          }
+          const initial=structuredClone(section),at=rule.checkedAt,source={url:rule.url,checkedAt:at};
+          assert.equal(recordNordicPoolReview(section,rule,{...source,checkedAt:new Date(Date.parse(at)-1).toISOString()}),false,id);
+          assert.deepEqual(section,initial,id);
+          assert.equal(recordNordicPoolReview(section,rule,source),true,id);
+          assert.deepEqual(section.pools[0],{...initial.pools[0],length:rule.pools[0].measuredLength,width:rule.pools[0].width,depthApproximate:rule.pools[0].depthApproximate},id);
+          assert.deepEqual(section.pools.slice(1),initial.pools.slice(1),id);
+          assert.deepEqual(section.sources.poolMeasurements,source,id);
+          const retained=structuredClone(section);
+          assert.equal(recordNordicPoolReview(section,rule,source),false,id);
+          assert.deepEqual(section,retained,id);
+          continue;
+        }
+        if(id==="dk-fredericia-idraetscenter"&&rule.checkedAt==="2027-01-01T04:25:05.756Z"){
+          const earlier=reviews.find(r=>r.url===rule.url&&r.digest===rule.digest&&r.checkedAt<rule.checkedAt);
+          assert.ok(earlier,id);
+          const lap={name:"25 m bassin",kind:"lap",length:25};
+          section.pools=[structuredClone(lap)];
+          const independent={url:"https://example.org/verified-pool-geometry",checkedAt:"2027-01-01T04:20:00Z"};
+          section.sources.poolMeasurements=structuredClone(independent);
+          const initial=structuredClone(section);
+          assert.equal(recordNordicPoolReview(section,earlier,{url:earlier.url,checkedAt:earlier.checkedAt}),false,id);
+          assert.deepEqual(section,initial,id);
+          assert.equal(recordNordicPoolReview(section,rule,{url:rule.url,checkedAt:rule.checkedAt}),true,id);
+          assert.deepEqual(section.pools,[lap,{name:rule.pools[0].name,kind:"leisure",temperature:[35,35],temperatureSource:{url:rule.url,checkedAt:rule.checkedAt}}],id);
+          assert.deepEqual(section.sources.poolMeasurements,independent,id);
+          const retained=structuredClone(section);
+          assert.equal(recordNordicPoolReview(section,rule,{url:rule.url,checkedAt:rule.checkedAt}),false,id);
+          assert.deepEqual(section,retained,id);
+          continue;
+        }
         section.pools = (rule.inventory ?? []).map(name => ({ name }));
         const existing = rule.pools.filter(p => !p.add);
         for (const observation of existing) {

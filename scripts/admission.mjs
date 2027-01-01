@@ -1,9 +1,11 @@
+import { collectSimrishamn2027Admission } from "./simrishamn-adopted-2027-admission.mjs";
+import { collectAllehallenOutdoorDay } from "./allehallen-outdoor-admission.mjs";
 import { load } from "cheerio";
 import { collectOsterasOutdoorDayAdmission, collectFagerstaOutdoorDayAdmission, cachedFagerstaOutdoorDayAdmission, collectGoteborgOutdoorDayAdmission, cachedGoteborgOutdoorDayAdmission, collectGoteborgCommonAdmission, cachedGoteborgCommonAdmission } from "./jan1-extension-current-admission.mjs";
 import { collectJan1CurrentPublicAdmission } from "./jan1-current-public-admission.mjs";
 import { parseAnsia2027Admission, parseSaby2027Admission, parseOrkelljungaHolidayOffer, collectSkepparholmenBreakfastOffer } from "./jan1-seasonal-admission.mjs";
 import { cachedJan1ApprovedMunicipalAdmission, collectJan1ApprovedMunicipalAdmission, isJan1ApprovedMunicipalOwner } from "./jan1-approved-municipal-admission.mjs";
-import { parseExperiumAnnualAdmission, collectWineryDaycationAdmission, parseStrandbadenMorningAdmission } from "./swedish-resort-public-products.mjs";
+import { parseExperiumAnnualAdmission, collectWineryDaycationAdmission, parseStrandbadenMorningAdmission, collectSenseSpaPublicAdmission, collectSkistarPublicDayAdmission } from "./swedish-resort-public-products.mjs";
 import { parseBarnensGard2027Admission } from "./barnens-gard-2027-admission.mjs";
 import { parseElementsUmeaAdmission } from "./elements-umea-admission.mjs";
 import { parseBillingehusDaySpaAdmission } from "./billingehus-day-spa-admission.mjs";
@@ -37,6 +39,7 @@ const resortAdmissionOwners = new Map([
   ["experiumAnnual", "experium-aventyrsbad"],
   ["wineryDaycation", "the-winery-hotel-rooftop-pool"],
   ["strandbadenMorning", "falkenberg-strandbad"],
+  ["senseSpaFrom", "sense-spa-lulea"],
 ]);
 const headings = "h1,h2,h3,h4,h5,h6";
 const defaultRows = "tr,p,li";
@@ -404,6 +407,14 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
     values = parseExperiumAnnualAdmission(await fetchOfficial(rule.url), rule);
   } else if (active && rule.format === "wineryDaycation") {
     values = await collectWineryDaycationAdmission(rule, fetchOfficial);
+  } else if (active && rule.format === "allehallenOutdoorDay") {
+    values = await collectAllehallenOutdoorDay(rule, fetchOfficial);
+  } else if (active && rule.format === "simrishamn2027") {
+    values = await collectSimrishamn2027Admission(rule, fetchOfficial, today);
+  } else if (active && rule.format === "skistarPublicDay") {
+    values = await collectSkistarPublicDayAdmission(rule, fetchOfficial, today);
+  } else if (active && rule.format === "senseSpaFrom") {
+    values = await collectSenseSpaPublicAdmission(rule, fetchOfficial);
   } else if (active && rule.format === "strandbadenMorning") {
     values = parseStrandbadenMorningAdmission(await fetchOfficial(rule.url), rule);
   } else if (rule.format === "barnensGard2027") {
@@ -481,6 +492,9 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
       const current = await trySource(`${facility.name} admission · ${rule.advertisedAt ?? rule.url}`, () => {
         const resortAdmissionOwner = resortAdmissionOwners.get(rule.format);
         if (resortAdmissionOwner && (facility.id !== resortAdmissionOwner || section.id !== resortAdmissionOwner)) throw Error("Incorrect resort admission product attachment");
+        if (rule.format === "skistarPublicDay" && (facility.id !== rule.skistarVenue || section.id !== rule.skistarVenue)) throw Error("Incorrect SkiStar day admission product attachment");
+        if (rule.format === "allehallenOutdoorDay" && (facility.id!=="allehallen"||section.id!=="allehallen-utomhuspool")) throw Error("Incorrect Alléhallen common admission attachment");
+        if (rule.format === "simrishamn2027" && (facility.id !== rule.simrishamnVenue || section.id !== rule.simrishamnVenue)) throw Error("Incorrect Simrishamn 2027 admission attachment");
         if (rule.format === "barnensGard2027" && (facility.id !== "barnens-gard-vattenland" || section.id !== "barnens-gard-vattenland")) throw Error("Incorrect Barnens Gård admission attachment");
         if (rule.format === "elementsUmeaSpa" && (facility.id !== "elements-spa-umea" || section.id !== "elements-spa-umea")) throw Error("Incorrect Elements Spa admission attachment");
         if (rule.format === "billingehusDaySpa" && (facility.id !== "billingehus-elevation-spa" || section.id !== "billingehus-elevation-spa")) throw Error("Incorrect Billingehus day-package attachment");

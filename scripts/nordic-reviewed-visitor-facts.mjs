@@ -1,3 +1,4 @@
+import {bskSeasonUrl,bskSeasonDigest} from "./danish-bsk-baby-source.mjs";
 import {applyForestBookingObservation} from "./forest-lagoon-booking-ticket.mjs";
 import { federationCoursePages } from "./norwegian-federation-courses.mjs";
 import { icelandCurrentVisitorAccess } from "./iceland-current-visitor-access.mjs";
@@ -116,14 +117,16 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
   for (const [key, proof] of Object.entries(review.amenities ?? {})) {
     const current = section.amenities[key];
     const available = !review.absent?.includes(key);
-    // A federation's exact, dated course is not a permanent amenity.
+    // A federation's or the reviewed club's exact, dated course is not a permanent amenity.
     // Only the pinned named course rules may set this term end. An older
     // rule must not truncate an independently verified future offer.
     const courseEnd = review.courseValidTo;
     if(courseEnd!==undefined){
       const timestamp=Date.parse(source.checkedAt);
+      const bskWitness=review.sectionId==="dk-sportspark-blaavandshuk"&&review.url===bskSeasonUrl&&
+        review.digest===bskSeasonDigest&&review.bskSeasonPoster===true&&courseEnd==="2027-03-31"&&key==="babysim";
       if(!available||!proof||!["classes","babysim"].includes(key)||review.sectionId!==section.id||
-          source.url!==review.url||!federationCoursePages.has(review.url)||
+          source.url!==review.url||(!federationCoursePages.has(review.url)&&!bskWitness)||
           !/^\d{4}-\d{2}-\d{2}$/u.test(courseEnd)||!Number.isFinite(Date.parse(courseEnd))||
           !Number.isFinite(timestamp)||timestamp<Date.parse(review.checkedAt)||
           new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(new Date(timestamp))>courseEnd||

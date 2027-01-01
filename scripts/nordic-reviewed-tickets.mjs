@@ -31,8 +31,16 @@ export function recordNordicTicket(section, review, source, rechecked = false) {
       (review.from && (!rechecked || !(Date.parse(source.checkedAt) >= Date.parse(review.from)))) ||
       (review.until && !(Date.parse(source.checkedAt) < Date.parse(review.until)))) return false;
   const previous = section.admission ?? [];
-  if (previous.length) {
-    if (previous.length !== 1) return false;
+  if (previous.length > 1) {
+    // An individually reviewed, exact set of duplicate legacy receipts may
+    // be replaced together. Unknown, changed or independent receipts fail
+    // closed; normal ticket rules can never replace multiple offers.
+    const expected = [review.previous, ...(review.previousAlternatives ?? [])];
+    if (review.exactPreviousSet !== true || expected.length !== previous.length ||
+      expected.some(prior => !prior || Date.parse(prior.checkedAt) > Date.parse(source.checkedAt) ||
+        previous.filter(active => isDeepStrictEqual(active, prior)).length !== 1) ||
+      previous.some(active => expected.filter(prior => isDeepStrictEqual(active, prior)).length !== 1)) return false;
+  } else if (previous.length === 1) {
     const [active] = previous;
     // A prior collector may have checked the same old ticket again.
     // Replacing a newer timestamp requires a fresh article match.

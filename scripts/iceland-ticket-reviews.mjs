@@ -1,8 +1,10 @@
+import {klausturTicketReview,dalvikWalletTicketReview} from "./iceland-public-wallet-tickets.mjs";
 import { hiltonCurrentOffer,hiltonCurrentPin,hiltonCurrentUrl,hiltonCurrentDigest,hiltonTransitionAt } from "./iceland-hilton-transition.mjs";
 import { icelandRenewableTickets } from "./iceland-renewable-tickets.mjs";
 
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const icelandTicketReviews = [
+  klausturTicketReview,dalvikWalletTicketReview,
   {sectionId:"is-hilton-reykjavik-spa",destination:hiltonCurrentPin,url:hiltonCurrentUrl,checkedAt:hiltonTransitionAt,digest:hiltonCurrentDigest,
     proofs:["Reykjavík Spa Hilton - Admission Spa admission: ISK 6.900 Hotel guest rate: ISK 4.590","The minimum age for access to Reykjavík Spa Hilton and massage treatments is 16 years."],
     offer:hiltonCurrentOffer},
