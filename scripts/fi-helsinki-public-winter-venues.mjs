@@ -16,6 +16,10 @@ export const helsinkiWinterSpecs=[
   admission:{title:"Seuran jäsenyys, kausi 2026–2027",prices:["Kausimaksu 100 €","Liittymismaksu 90 € (sisältää rannekkeen 10 €)"],terms:["Jäsenpaikat hakujärjestyksessä, vapaita paikkoja ei ole vahvistettu. Kertalipun hintaa tai kellonaikaa ei ole vahvistettu."]}},
  {id:"fi-vartiokylan-talviuintipaikka-helsinki",name:"Vartiokylän talviuintipaikka",operator:"Vartiokylän Ranta- ja Venekerho",address:"Varjakanvalkama 21 A, 00950 Helsinki",point:[60.21485,25.118338],
   facts:"https://api.hel.fi/servicemap/v2/unit/72031/",map:"https://palvelukartta.hel.fi/fi/unit/72031",url:"https://www.vrvk.fi/talviuinti-2024-2025",proof:"20f9d66c4f9afcf25cb35ad46b7a0fa8696839072b9eba02868e8d1834d2b544",cityLink:"https://liikunta.hel.fi/fi/paikat/tprek:72031",cityLabel:"Vartiokylänrannan talviuintipaikka",through:"2027-04-30",changing:true,
+  // Current native ISO-8859-1 article decoded by the existing source reader;
+  // exact same seasonal €55 bracelet and changing-room-only timetable,
+  // corroborated by the unchanged exact current municipal public list.
+  currentProof:{checkedAt:"2027-01-01T22:43:31.208Z",digest:"1e6d9674bec1a95c01459075e04cc2bca022a9a9641881674fcb6ad30fcc3eba"},
   note:"Kausi lokakuusta 2026 30.4.2027 asti. Lämmin pukukoppi avoinna päivittäin klo 6–21 kausirannekkeella; alueelta poistuttava klo 21. Pukukopin aukioloa ei tulkita veden varsinaiseksi aukioloajaksi.",
   admission:{title:"Talviuintikausi 2026–2027",prices:["Kausimaksu 55 € (sisältää rannekkeen)"],terms:["Ilmoittaudu etukäteen, maksa kortilla rannekkeen noudon yhteydessä. Ensikertalaisille turvaohjeistus. Kertalipun hintaa tai kellonaikaa ei ole vahvistettu."]}},
 ];
@@ -42,7 +46,11 @@ export function helsinkiWinterWaterPool(spec,proofs={}){
       s.id===spec.id&&s.name===spec.name&&s.address===spec.address&&s.website===spec.url&&s.environment==="outdoor"&&s.sources?.facts?.url===spec.facts&&same(s.location,spec.point)&&
       !s.closure&&!s.reservationOnly&&!s.memberSwimming&&!s.nonPublicAccess&&!f.upcoming;},
     parse(html,source,key,extra){
-      if(key!==spec.id||source.url!==spec.url||dateIn(source)<from||dateIn(source)>spec.through||saunaDocument(html).digest!==(proofs.main??spec.proof)||
+      const reviewedProof=spec.id==="fi-vartiokylan-talviuintipaikka-helsinki"&&
+        spec.url==="https://www.vrvk.fi/talviuinti-2024-2025"&&spec.currentProof&&
+        Date.parse(source.checkedAt)>=Date.parse(spec.currentProof.checkedAt)
+        ?spec.currentProof.digest:spec.proof;
+      if(key!==spec.id||source.url!==spec.url||dateIn(source)<from||dateIn(source)>spec.through||saunaDocument(html).digest!==(proofs.main??reviewedProof)||
         !extra||!hasPublicLink(extra,spec)||saunaDocument(extra).digest!==(proofs.city??cityProof))throw Error("Helsinki public day admission or operator season needs review");
       return project(spec,source);
     },

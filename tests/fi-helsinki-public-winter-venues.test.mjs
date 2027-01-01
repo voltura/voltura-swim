@@ -51,3 +51,19 @@ test("Vartiokylä season changing-room clock is restricted and never treated as 
   assert.deepEqual(hoursFor(s,changing,"2027-01-06","fi"),[{start:360,end:1260,restricted:true,note:"Kausirannekkeella"}]);
   assert.deepEqual(s.admission[0].prices,["Kausimaksu 55 € (sisältää rannekkeen)"]);
 });
+
+test("Vartiokylä independently observed current edition never accepts historical or changed tariff after review",()=>{
+  const base=helsinkiWinterSpecs[2],latest="<title>Public visitor programme</title><article>Current season reviewed</article>";
+  const spec={...base,proof:saunaDocument(main).digest,currentProof:{...base.currentProof,digest:saunaDocument(latest).digest}};
+  const city='<title>Municipal day swim</title><div><h2>Talviuintia kertamaksulla</h2><div>Talvella 2026–2027 pääset uimaan kertamaksulla <a href="'+spec.cityLink+'">'+spec.cityLabel+'</a></div></div>';
+  const r=helsinkiWinterWaterPool(spec,{city:saunaDocument(city).digest});
+  const old={url:r.url,checkedAt:now.toISOString()},current={url:r.url,checkedAt:"2027-01-02T01:00:00Z"};
+  const a=r.parse(main,old,spec.id,city),b=r.parse(latest,current,spec.id,city);
+  assert.deepEqual(a.admission.prices,b.admission.prices);
+  assert.equal(b.hours[1].facilityOnly,true);
+  assert.equal(b.hours[0].week[0],null);
+  assert.throws(()=>r.parse(main,current,spec.id,city));
+  assert.throws(()=>r.parse(latest,old,spec.id,city));
+  assert.throws(()=>r.parse(latest+"<p>New fee</p>",current,spec.id,city));
+  assert.throws(()=>r.parse(latest,current,spec.id,city.replace(spec.cityLink,"https://other.invalid")));
+});
