@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import seed from "../public/pilots/no/catalog.v1.json" with {type:"json"};
 import {fyriCafeScope123 as r} from "../scripts/norwegian-fyri-cafe-scope123.mjs";
-import {recordNordicVisitorFacts} from "../scripts/nordic-reviewed-visitor-facts.mjs";
+import {recordNordicVisitorFacts,applyNordicVisitorReview} from "../scripts/nordic-reviewed-visitor-facts.mjs";
 import {applyReviewedSections} from "../scripts/nordic-reviewed-sections.mjs";
 import {nordicReviewedArticles} from "../scripts/nordic-reviewed-articles.mjs";
 import {collectionHealth} from "../scripts/collection-health.mjs";
@@ -28,14 +28,15 @@ async function verify(c){
   priorReceipt(find(c).sections[0]);
   applyReviewedSections(c,seed,before);applyReviewedSections(c,seed,before);
   const old=structuredClone(c),b=await collectionHealth(c,new Date(now));
-  applyReviewedSections(c,seed,now);
-  const s=find(c).sections[0],prior=find(old).sections[0];
+  const f=find(c);
+  applyNordicVisitorReview("no",f,f.sections[0],{facility:structuredClone(f),section:structuredClone(f.sections[0])},now);
+  const s=f.sections[0],prior=find(old).sections[0];
   prior.amenities.cafe={available:null};prior.visit.notes.push(r.note);prior.visit.links.push({url:r.visitLinkUrl,title:r.visitLinkTitle});
   assert.deepEqual(s,prior);assert.deepEqual(c.facilities,old.facilities);
   const a=await collectionHealth(c,new Date(now)),key=q=>q.section+"|"+q.field,ak=new Set(a.queue.map(key)),bk=new Set(b.queue.map(key));
   assert.deepEqual([...bk].filter(k=>!ak.has(k)),[]);
   assert.deepEqual([...ak].filter(k=>!bk.has(k)),[r.sectionId+"|cafe"]);
-  const once=structuredClone(c);applyReviewedSections(c,seed,now);assert.deepEqual(c,once);
+  const once=structuredClone(c);applyNordicVisitorReview("no",f,s,{facility:structuredClone(f),section:structuredClone(s)},now);assert.deepEqual(c,once);
   validateMarketCatalogue("no",c);
 }
 test("Fýri exact collector order reopens only the unsupported café",()=>verify(structuredClone(seed)));

@@ -1,0 +1,46 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import seed from "../public/pilots/no/catalog.v1.json" with {type:"json"};
+import {sagenePass123 as r} from "../scripts/norwegian-sagene-pass123.mjs";
+import {recordNordicTicket,applyNordicTicketReview,isSupersededNordicTicket} from "../scripts/nordic-reviewed-tickets.mjs";
+import {nordicReviewedArticles,applyNordicReviewedArticle} from "../scripts/nordic-reviewed-articles.mjs";
+import {applyReviewedSections} from "../scripts/nordic-reviewed-sections.mjs";
+import {collectionHealth} from "../scripts/collection-health.mjs";
+import {validateMarketCatalogue} from "../scripts/market-catalogue.mjs";
+const now="2027-01-01T23:30:00Z",before="2027-01-01T21:36:51.036Z";
+const get=c=>c.facilities.find(f=>f.id===r.sectionId);
+const offer={url:r.url,checkedAt:r.checkedAt,...r.offer};
+const receipt={url:r.website,checkedAt:"2026-12-31T13:20:57.908Z",title:"Priser",scope:"Fellesbadstue, oppgitt i 2026",prices:["Medlem 150 kr","Ikke-medlem 260 kr"],
+ terms:["Basseng er bare inkludert på utvalgte økter. Se bestillingssidens aktuelle priser og familievilkår."]};
+test("Sagene current separate membership pass never renews historic single admission",()=>{
+ const f=structuredClone(get(seed)),s=f.sections[0];s.admission=[structuredClone(receipt)];
+ const e={facility:structuredClone(f),section:structuredClone(s)},old=structuredClone(s);
+ assert.equal(applyNordicTicketReview("no",f,s,e,before),false);
+ assert.equal(applyNordicTicketReview("no",f,s,e,now),true);
+ assert.deepEqual(s.admission,[receipt,offer]);assert.equal(isSupersededNordicTicket(s,receipt),false);
+ const after=structuredClone(s);after.admission=old.admission;assert.deepEqual(after,old);
+ assert.equal(applyNordicTicketReview("no",f,s,e,now),false);
+ const page=nordicReviewedArticles("no",f,now,true).find(p=>p.url===r.url);
+ assert.ok(page.rules.includes(r));assert.throws(()=>applyNordicReviewedArticle(page,s,"<title>Other club</title><p>999 kr</p>",now));
+ const independent=structuredClone(s);independent.admission[1].prices=["Independent updated membership"];
+ assert.equal(recordNordicTicket(independent,r,{url:r.url,checkedAt:now},true),false);
+ const other=structuredClone(s);other.address="Other address";
+ assert.equal(recordNordicTicket(other,r,{url:r.url,checkedAt:now},true),false);
+ assert.equal(recordNordicTicket(s,r,{url:r.url,checkedAt:r.until},true),false);
+ assert.equal(recordNordicTicket(s,r,{url:r.url,checkedAt:now},true),true);
+ assert.deepEqual(s.admission,[receipt,{...offer,checkedAt:now}]);
+ validateMarketCatalogue("no",{...seed,facilities:[f],cardThumbnails:undefined});
+});
+if(process.env.VOLTURA_NORWAY_SNAPSHOT)test("Actual stale single admission remains intact, membership pass restores only Sagene price question",async()=>{
+ const c=JSON.parse(readFileSync(process.env.VOLTURA_NORWAY_SNAPSHOT,"utf8"));
+ applyReviewedSections(c,seed,before);applyReviewedSections(c,seed,before);
+ const b=await collectionHealth(c,new Date(now)),old=structuredClone(c),f=get(c),s=f.sections[0],entry={facility:structuredClone(f),section:structuredClone(s)};
+ assert.deepEqual(s.admission,[receipt]);
+ assert.equal(applyNordicTicketReview("no",f,s,entry,now),true);
+ get(old).sections[0].admission=[receipt,offer];assert.deepEqual(c.facilities,old.facilities);
+ const a=await collectionHealth(c,new Date(now)),key=q=>q.section+"|"+q.field,ak=new Set(a.queue.map(key)),bk=new Set(b.queue.map(key));
+ assert.deepEqual([...bk].filter(k=>!ak.has(k)),[r.sectionId+"|admission"]);
+ assert.deepEqual([...ak].filter(k=>!bk.has(k)),[]);
+ validateMarketCatalogue("no",c);
+});

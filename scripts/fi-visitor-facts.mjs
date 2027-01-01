@@ -130,6 +130,8 @@ function appendCoolInventoryBasins(section,entry,source,checkedAt) {
 // the exact existing configuration; do not duplicate seeded records,
 // claim temperatures, alter admission or imply a new amenity.
 const namedPhysicalInventoryRules = {
+  // Current owner three distinct basins and active exact LIPAS505853 row (geometry only; older registry temperature superseded by city).
+  "fi-kokemaen-uimahalli":{"url":"https://kokemaki.fi/vapaa-aika/uimahalli/","digest":"eddf5c40c67c657b751ea72f520f6ea01faa4be7084ca00678a6c0d85f264528","website":"https://kokemaki.fi/vapaa-aika/uimahalli/","address":"Koulupolku 5, 32800 Kokemäki","existing":[{"name":"Pääallas","length":25,"kind":"lap","temperature":27,"temperatureSource":{"url":"https://api.lipas.fi/v1/sports-places/505853","checkedAt":"2026-12-07T17:43:22.149Z"},"lanes":4,"lanesSource":{"url":"https://kokemaki.fi/vapaa-aika/uimahalli/","checkedAt":"2026-12-07T22:48:28.115Z"}},{"name":"Allas 2","length":8,"temperature":30,"temperatureSource":{"url":"https://api.lipas.fi/v1/sports-places/505853","checkedAt":"2026-12-07T17:43:22.149Z"}}],"extra":[{"name":"Kylmävesiallas","kind":"leisure","length":2,"width":1,"depth":[1.35,1.35],"temperature":13,"temperatureSource":{"url":"https://kokemaki.fi/vapaa-aika/uimahalli/","checkedAt":"2027-01-01T21:35:57.170Z"},"note":"Mitat: LIPAS 505853 (11.9.2024 päivitetty allastieto); kaupungin nykyinen ilmoitus 13 °C, aiempi LIPASin nimellisarvo 7 °C."}]},
   // Current owner complete six named physical basins, corroborated active full LIPAS505782.
   // Cold nominal values conflict; preserve existing four and do not infer new dimensions or temperatures.
   "fi-virkistysuimala-virkku":{"url":"https://kauhajoki.fi/hyvinvointi-ja-vapaa-aika/liikuntapalvelut/virkistysuimala-urheilutalo-virkku/uimala/","digest":"834a93ab720c19341ddcc57cedce1d0b39ef67a5d33c06dfbd8b4a269fb5cb30","website":"https://api.lipas.fi/v1/sports-places/505782","address":"Urheilutie 3, 61800 KAUHAJOKI","existing":[{"name":"Pääallas","length":25,"kind":"lap","temperature":28,"temperatureSource":{"url":"https://api.lipas.fi/v1/sports-places/505782","checkedAt":"2026-12-07T17:43:22.149Z"}},{"name":"Allas 2","length":8.75,"temperature":32,"temperatureSource":{"url":"https://api.lipas.fi/v1/sports-places/505782","checkedAt":"2026-12-07T17:43:22.149Z"}},{"name":"Allas 3","length":8.75,"temperature":32,"temperatureSource":{"url":"https://api.lipas.fi/v1/sports-places/505782","checkedAt":"2026-12-07T17:43:22.149Z"}},{"name":"Allas 4","length":8.75,"temperature":32,"temperatureSource":{"url":"https://api.lipas.fi/v1/sports-places/505782","checkedAt":"2026-12-07T17:43:22.149Z"}}],"extra":[{"name":"Kylmäallas","kind":"leisure"},{"name":"Poreallas","kind":"leisure"}]},
@@ -373,6 +375,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
 
   const physicalInventory=namedPhysicalInventoryRules[section.id];
   if(entry.namedPhysicalInventory&&physicalInventory&&entry.sectionId===section.id&&
+      (section.id!=="fi-kokemaen-uimahalli"||section.name==="Kokemäen uimahalli")&&
       section.website===physicalInventory.website&&section.address===physicalInventory.address&&
       section.environment==="indoor"&&!section.reservationOnly&&section.poolCount===undefined&&
       entry.url===physicalInventory.url&&entry.digest===physicalInventory.digest&&
@@ -1031,12 +1034,18 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       ["fi-furuvikin-rantasauna-helsinki","Furuvikin rantasauna","https://saunat.fi/public-sauna-shifts","Furuvikintie 5, 00870 Helsinki","indoor",true,"https://villafuruvik.fi/furuvikin-rantasauna/avoimet-saunavuorot/","b60d03ce55c478b286f1e850586448978becdcd2c87079f69af7f60faf73a766","2027-06-30",["cafe"],[]],
       ["fi-mustan-sauna-raahe","Mustan Sauna","https://mustansauna.fi/","Pikkulahti, Raahe","mixed",false,"https://www.raahe.fi/ajankohtaista/haluatko-rakentaa-raaheen-uuden-vesiurheilun-ja-matkailun-vetonaulan","7361d9f29b30d429ad8c23bd450e7c16b477d9ec89b6af60ecb0260667932d50","2027-04-30",["cafe"],[]],
       ["fi-merry-camping-avantosauna-merikarvia","Merry Camping avantosauna","https://merikarvia.fi/en/vapaa-aika-ja-hyvinvointi/ulkoilu/ulkoliikuntapaikat/","Palosaarentie 67, Merikarvia","mixed",false,"https://merrycamping.fi/palvelut/","93870bff4581dadb86bc35a24f050b476253046038edd0912fd1796957b203bc","2027-04-30",["cafe"],[]],
+      ["fi-saksalan-uimahalli","Saksalan uimahalli","https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/","Pyökkipolku 2, 15520 LAHTI","indoor",false,"https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/saksalan-uimahalli/","791766b94aacb72a0588fccb8276482a69a4d485b499e19664e6ed02775e6881","2027-06-30",["cafe"],[["Pääallas","lap",1],["Allas 2",null,1]]],
+      ["fi-kokemaen-uimahalli","Kokemäen uimahalli","https://kokemaki.fi/vapaa-aika/uimahalli/","Koulupolku 5, 32800 Kokemäki","indoor",false,"https://kokemaki.fi/vapaa-aika/uimahalli/","eddf5c40c67c657b751ea72f520f6ea01faa4be7084ca00678a6c0d85f264528","2027-06-30",["cafe"],[["Pääallas","lap",1],["Allas 2",null,1]]],
+      ["fi-kokemaen-uimahalli","Kokemäen uimahalli","https://kokemaki.fi/vapaa-aika/uimahalli/","Koulupolku 5, 32800 Kokemäki","indoor",false,"https://kokemaki.fi/vapaa-aika/uimahalli/","eddf5c40c67c657b751ea72f520f6ea01faa4be7084ca00678a6c0d85f264528","2027-06-30",["cafe","hotTub"],[["Pääallas","lap",1],["Allas 2",null,1],["Kylmävesiallas","leisure",1]]],
     ].some(([id,venueName,website,address,environment,reservationOnly,url,digest,reviewBy,keys,shape])=>
       section.id===id&&section.name===venueName&&section.website===website&&(section.address??null)===address&&section.environment===environment&&
       Boolean(section.reservationOnly)===reservationOnly&&entry.sectionId===id&&entry.url===url&&entry.digest===digest&&
       negativeEnd===reviewBy&&keys.includes(key)&&Boolean(note)&&available===false&&section.pools?.length===shape.length&&
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
-    if(entry.scoped123Amenity&&!scoped123Amenity)continue;
+    if(entry.scoped123Amenity&&(!scoped123Amenity||
+        section.id==="fi-kokemaen-uimahalli"&&key==="hotTub"&&
+          (!entry.namedPhysicalInventory||section.poolCount!==undefined||section.sources.poolMeasurements||
+           !isDeepStrictEqual(section.pools,[...namedPhysicalInventoryRules[section.id].existing,...namedPhysicalInventoryRules[section.id].extra]))))continue;
     const seasonalBabySwim = !entry.scoped105Amenity && !espooCouncil && key === "babysim";
     const laguuniWinterOffer = entry.url === "https://shop.laguuniin.fi/fi_FI" && key === "sauna" &&
       section.id === "fi-laguuni-mustikkamaa-talviuintipaikka";

@@ -5,6 +5,7 @@ import { refreshGetingeClosure } from "./swedish-getingebadet-closure.mjs";
 import { refreshSwedishFutureClosures, refreshEmmabodaClosureNote } from "./swedish-future-closures.mjs";
 import { refreshKampementPlan } from "./swedish-kampementsbadet-plan.mjs";
 import { refreshLognasJanuaryClosure } from "./swedish-lognas-january-closure.mjs";
+import { refreshNayaJanuaryClosure } from "./swedish-naya-january-closure.mjs";
 import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
 import { swedishPdfAmenityPages, refreshSwedishPdfAmenities } from "./swedish-amenity-pdf.mjs";
 import { swedishPhotoAmenityPages, refreshSwedishPhotoAmenities } from "./swedish-amenity-photo.mjs";
@@ -117,6 +118,7 @@ export async function refreshSwedishAmenities(...args) {
   const future=await refreshSwedishFutureClosures(...args,swedishAmenityArticle);
   const emmaboda=refreshEmmabodaClosureNote(...args);
   const lognas=await refreshLognasJanuaryClosure(...args);
+  const naya=await refreshNayaJanuaryClosure(...args,swedishAmenityArticle);
   const jobtech=await refreshSwedishJobtechCafes(...args);
-  return changed||noted||pdf||photo||closure||plan||future||emmaboda||lognas||jobtech;
+  return changed||noted||pdf||photo||closure||plan||future||emmaboda||lognas||naya||jobtech;
 }

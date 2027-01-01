@@ -189,7 +189,19 @@ const current119Vierumaki={
 const liperi123Observed="2027-01-01T21:34:51.437Z";
 const liperi123Digest="d00ab34d7d057c57e036afc1e7e3062e03cd04b369c0682b3f15d177eb4d9d7e";
 const liperi123Previous="d878028cbbdc7505d1cf7ff15cf04e80359d807ae47fb8828bb53c2b6892c3b1";
+// Kuhmo current native January edition, exact dates through January 17.
+// No ordinary programme after that date is established.
+const kuhmo123Observed="2027-01-01T21:37:33.308Z";
+const kuhmo123Digest="23bb7ad4d20b48cde3b9ed380da03ce7c77401abf69efba38cbc1f3c3c790cc7";
+const kuhmo123Previous="1cff1b3f463935d9199549cb674b5b34a2b6f31b4afe497bef4d8a52a219e21c";
 export function finnishJan1Current119Spec(spec,now){
+  if(spec?.id==="fi-kuhmon-uimahalli"&&Date.parse(now)>=Date.parse(kuhmo123Observed)){
+    return {...spec,from:current119From,proof:undefined,alternate:kuhmo123Digest,alternateFrom:kuhmo123Observed,
+      currentPrevious:kuhmo123Previous,schedule:()=>{
+        const calendar=kuhmo();
+        return {...calendar,changes:Object.fromEntries(Object.entries(calendar.changes).filter(([day])=>Number(day)<=17))};
+      }};
+  }
   if(spec?.id==="fi-liperin-uimahalli-liprakka"&&Date.parse(now)>=Date.parse(liperi123Observed)){
     return {...spec,from:current119From,proof:undefined,alternate:liperi123Digest,alternateFrom:liperi123Observed,
       currentPrevious:liperi123Previous,schedule:()=>({week:Array(7).fill(null),

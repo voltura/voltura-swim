@@ -1,0 +1,21 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {municipalSpring2027Route} from "../scripts/fi-municipal-spring-2027.mjs";
+import {winterDocument} from "../scripts/nordic-winter-document.mjs";
+const id="fi-porvoon-uimahalli",observed="2027-01-01T21:37:08.999Z",now="2027-01-01T23:30:00Z";
+const html="<title>Porvoo</title><main><h1>Porvoo</h1><p>Reviewed current article</p></main>";
+const extra="<title>Porvoo exceptions</title><main><h1>Exceptions</h1><p>Reviewed separate article</p></main>";
+const proof={[id]:winterDocument(html).digest,extra:winterDocument(extra).digest};
+test("Porvoo Jan1 main digest maintenance keeps exact current complete timetable and unknown entry scope",()=>{
+ const before=municipalSpring2027Route({id},"2027-01-01T21:37:08.998Z",proof),after=municipalSpring2027Route({id},now,proof);
+ const prior=before.parse(html,{url:before.url,checkedAt:"2027-01-01T03:16:19.710Z"},id,extra);
+ const source={url:after.url,checkedAt:observed};const renewed=after.parse(html,source,id,extra);
+ assert.equal(renewed.hours.length,2);
+ assert.deepEqual(renewed.hours[0].week,prior.hours[0].week);assert.deepEqual(renewed.hours[1].week,Array(7).fill(null));
+ assert.deepEqual(renewed.exceptions,prior.exceptions);assert.ok(renewed.exceptions.some(x=>x.from==="2027-05-16"&&x.intervals===undefined));
+ const s={hours:prior.hours,exceptions:prior.exceptions,holidays:[],sources:{hours:prior.hours[0].source,hoursSupplement:prior.hoursSupplement}};
+ assert.ok(after.ownsPrevious(s,renewed,new Date(now)));assert.throws(()=>after.parse(html.replace("current","changed"),source,id,extra));
+ assert.throws(()=>after.parse(html,source,id,extra.replace("separate","changed")));
+ const changed=structuredClone(s);changed.hours[0].week[0][0].end=1000;
+ assert.ok(!after.ownsPrevious(changed,after.parse(html,source,id,extra),new Date(now)));
+});

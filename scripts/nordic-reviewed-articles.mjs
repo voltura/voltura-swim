@@ -1,3 +1,4 @@
+import {isEknesTariff123} from "./norwegian-eknes-tariff123.mjs";
 import {isDalenTariff121} from "./norwegian-dalen-tariff121.mjs";
 import {matchesStavangerTariff121} from "./norwegian-stavanger-tariffs121.mjs";
 import {morudTariffUrl,readMorudTariff} from "./danish-morud-tariff120.mjs";
@@ -338,7 +339,7 @@ export function applyNordicReviewedArticle(page, section, data, checkedAt) {
   let applicable=page.rules;
   if(verified.length!==page.rules.length){
     const tariff=page.rules.find(rule=>matchesStavangerTariff121(rule,data,checkedAt)||
-      isDalenTariff121(rule)&&verified.includes(rule));
+      (isDalenTariff121(rule)||isEknesTariff123(rule))&&verified.includes(rule));
     if(!tariff)throw new Error("Operator article changed. Review the current wording before refreshing these facts.");
     // Only the named reviewed tariffs may survive changing weekly
     // calendar content; unrelated stale rules keep their original receipts.

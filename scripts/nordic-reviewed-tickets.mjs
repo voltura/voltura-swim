@@ -1,3 +1,4 @@
+import {recordSagenePass123} from "./norwegian-sagene-pass123.mjs";
 import {matchesHellulaugAccessSection} from "./iceland-hellulaug-access.mjs";
 import {matchesSeljavallalaugAccessSection} from "./iceland-seljavallalaug-access.mjs";
 import { isDeepStrictEqual } from "node:util";
@@ -28,6 +29,7 @@ export function isSupersededNordicTicket(section, entry) {
 // Do not replace an independent tariff, add a second interpretation of a
 // ticket, or recheck a price outside the years covered by the tariff table.
 export function recordNordicTicket(section, review, source, rechecked = false) {
+  if(review.sagenePass123===true)return recordSagenePass123(section,review,source,rechecked);
   if (!review.proofs?.length || !review.offer.prices?.length || section.id !== review.sectionId ||
       review.seljavallalaugAccess && !matchesSeljavallalaugAccessSection(section) ||
       review.hellulaugAccess && !matchesHellulaugAccessSection(section) ||

@@ -1,3 +1,5 @@
+import {sagenePass123} from "./norwegian-sagene-pass123.mjs";
+import {eknesTariff123} from "./norwegian-eknes-tariff123.mjs";
 import {grimstadTariff2027} from "./norwegian-grimstad-2027-tariff.mjs";
 import {dalenTariff121} from "./norwegian-dalen-tariff121.mjs";
 import {hitra2027TariffUrl,hitra2027TariffProofs} from "./norwegian-hitra-2027-tariff.mjs";
@@ -18,6 +20,8 @@ import {sonSpaPriceReview,svettSjoPriceReview} from "./norwegian-son-spa-prices.
 import {rjukanPriceReview} from "./norwegian-rjukan-price.mjs";
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const norwegianTicketReviews = [
+  eknesTariff123,
+  sagenePass123,
   grimstadTariff2027,
   dalenTariff121,
   // Current public day-spa category (native 18:52:36.855Z) linked
@@ -957,7 +961,8 @@ export const norwegianTicketReviews = [
     proofs: ["Priser 2027 Enkeltbillett: Voksen fra 18 år: 143 kr Honnør/Student: 80 kr Barn/ungdom 6 – 17 år: 70 kr Barn 3 – 5 år: 40 kr Små barn 0 – 2 år: GRATIS"],
     previous: {"url":"https://drammensbadet.no/eknes-svommehall/","checkedAt":"2026-12-29T10:45:49.307Z","title":"Priser og billetter","scope":"Enkeltbillett 2026","prices":["Voksen fra 16 år 138 kr · barn 4–15 år 69 kr · barn under 4 år gratis · honnør fra 67 år 74 kr"],"terms":[]},
     from: "2026-12-31T23:00:00Z",
-    until: "2027-12-30T23:00:00Z",
+    // Superseded by the exact expanded 2027 table observed on 1 January.
+    until: "2027-01-01T21:36:24.736Z",
     destination: ["Eknes svømmehall","Eknes svømmehall","3301","Eknes svømmehall","Gamle Riksvei 246 B, 3055 Krokstadelva","indoor",false],
     digest: "9e92ad901b96c13351f171d709861a068dce064685e91b2d4b06aab501317041",
     offer: {

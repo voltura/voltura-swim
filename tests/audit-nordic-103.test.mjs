@@ -259,6 +259,33 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
         assert.equal(apply(observed),false);assert.deepEqual(section,original);
         continue;
       }
+      if(review.fyriCafeScope123===true){
+        // Own restaurant-package receipt only; preserve independent facts and
+        // separate food guidance instead of treating it as a new café.
+        assert.equal(seed.market,"no");assert.equal(section.id,"no-fyri-pool-club");
+        assert.equal(review.withdraw.cafe.url,review.url);
+        assert.equal(review.withdraw.cafe.proof,"Breakfast & Pool Club Ease into the day with a mountain-view breakfast at Restaurant Liv");
+        const receipt={url:review.url,checkedAt:review.checkedAt};
+        const tooEarly=new Date(Date.parse(review.checkedAt)-1).toISOString();
+        assert.equal(isNordicReviewDestination(seed.market,draft,section,entry,review,tooEarly),false);
+        section.amenities.cafe={available:true,source:{url:review.url,checkedAt:review.withdraw.cafe.checkedAt}};
+        const original=structuredClone(section);
+        assert.equal(recordNordicVisitorFacts(section,review,{url:review.url,checkedAt:tooEarly}),false);
+        assert.deepEqual(section,original);
+        section.website="https://example.test/other";
+        assert.equal(recordNordicVisitorFacts(section,review,receipt),false);
+        section.website=original.website;
+        assert.ok(recordNordicVisitorFacts(section,review,receipt));
+        original.amenities.cafe={available:null};
+        if(!original.visit.notes.includes(review.note))original.visit.notes.push(review.note);
+        if(!original.visit.links.some(x=>x.url===review.visitLinkUrl))original.visit.links.push({url:review.visitLinkUrl,title:review.visitLinkTitle});
+        assert.deepEqual(section,original);
+        assert.equal(recordNordicVisitorFacts(section,review,receipt),false);
+        section.amenities.cafe={available:true,source:{url:"https://example.test/independent-cafe",checkedAt:observed}};
+        const independent=structuredClone(section);
+        assert.equal(recordNordicVisitorFacts(section,review,receipt),false);assert.deepEqual(section,independent);
+        continue;
+      }
       if(review.romskogCafeScope121===true){
         // A restaurant-only false positive is an exact owned-value correction,
         // not an ordinary new visitor-note proof. Keep historical and independent
@@ -1366,6 +1393,30 @@ for (const seed of [denmark, norway, iceland]) {
         const draft = structuredClone(owner);
         const section = draft.sections.find(s => s.id === id);
         publicDaySpaAccess(section);
+        if(rule.sagenePass123===true){
+          assert.equal(seed.market,"no");assert.equal(id,"no-sagene-folkebad");
+          const historical=ordered.find(candidate=>candidate!==rule);
+          assert.ok(historical.until&&Date.parse(historical.until)<Date.parse(rule.checkedAt));
+          const old={...historical.offer,url:historical.url,checkedAt:historical.checkedAt};
+          section.admission=[structuredClone(old)];
+          const original=structuredClone(section);
+          const early=new Date(Date.parse(rule.checkedAt)-1).toISOString();
+          assert.equal(applyNordicTicketReview(seed.market,draft,section,entry,early),false);
+          assert.ok(!nordicReviewedArticles(seed.market,draft,early,true).some(page=>page.rules.includes(rule)));
+          assert.equal(recordNordicTicket(section,rule,{url:rule.url,checkedAt:rule.checkedAt}),true);
+          const current={...rule.offer,url:rule.url,checkedAt:rule.checkedAt};
+          assert.deepEqual(section.admission,[old,current]);
+          original.admission=[old,current];assert.deepEqual(section,original);
+          assert.equal(recordNordicTicket(section,rule,{url:rule.url,checkedAt:rule.checkedAt},true),false);
+          const later=new Date(Date.parse(rule.checkedAt)+1000).toISOString();
+          assert.equal(recordNordicTicket(section,rule,{url:rule.url,checkedAt:later},true),true);
+          assert.deepEqual(section.admission,[old,{...current,checkedAt:later}]);
+          section.admission[1].prices=["Independent correction"];
+          const prior=structuredClone(section);
+          assert.equal(recordNordicTicket(section,rule,{url:rule.url,checkedAt:later},true),false);
+          assert.deepEqual(section,prior);
+          continue;
+        }
         delete section.admission;
         const apply = at => applyNordicTicketReview(seed.market, draft, section, entry, at);
         assert.equal(apply(before), false);

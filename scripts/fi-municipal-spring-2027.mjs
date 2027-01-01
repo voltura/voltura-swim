@@ -79,9 +79,19 @@ const porvoo={
       notes:["Uimahallivierailu kestää enintään 2 tuntia. Altaista poistutaan 20 minuuttia ennen hallin sulkemista.", "AquaWibit 5.1.2027 klo 10–18; kuntouinnille on varattu radat 4–5 ja vesijuoksulle rata 6."]};
   }
 };
+// January 1 main venue article changed its product/visitor content while
+// ordinary swim hours, the January event, and all cutoff semantics remained
+// unchanged. The separate published exception article was independently read
+// again at 2027-01-01T21:37:09.398Z and retains its exact reviewed digest.
+// Do not use the cashier closing as a universal prepaid entry deadline.
+const porvoo123Observed="2027-01-01T21:37:08.999Z";
+const porvoo123Digest="7c5caa5d9af93974e8bbdc314ba40b10589c36972b7429e1053a64843d2500af";
+const porvoo123Previous="894df0eaeb5e21b0d95431a909dcec2023d2a5a3844edd263544665e26789e9d";
 export function municipalSpring2027Route(legacy,now,proofs={}){
-  const spec=[wintteri,tammisaari,...poriSpring,porvoo].find(x=>x.id===legacy?.id);
-  if(!spec||dateIn({checkedAt:now})<from)return legacy;
+  const found=[wintteri,tammisaari,...poriSpring,porvoo].find(x=>x.id===legacy?.id);
+  if(!found||dateIn({checkedAt:now})<from)return legacy;
+  const spec=found===porvoo&&Date.parse(now)>=Date.parse(porvoo123Observed)?
+    {...found,proof:porvoo123Digest,currentPrevious:porvoo123Previous}:found;
   const pool=finnishYearEndPool({...spec,proof:proofs[spec.id]??spec.proof,extraProof:proofs.extra??spec.extraProof});
   return {...pool,destination:legacy.destination,reviewedFrom:from,matches(f,s){return pool.matches(f,s)&&(!legacy.matches||legacy.matches(f,s));}};
 }

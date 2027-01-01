@@ -56,7 +56,13 @@ const lahtiExistingInventory = [
     sectionId:section,negativeProofThrough:"2027-06-30",
     amenities:{hotTub:false,...(section==="fi-nastolan-uimahalli"&&{divingTower:false})},
     amenityNotes:{hotTub:`Lahden kaupungin 11.2.2026 hankesuunnitelman sivun 8 nykyisten neljän uimahallin allasluettelon mukaan erillinen poreallas on vain Lahden uimahallissa. ${name.replace("uimahalli","uimahallissa")} on 1.1.2027 tarkistetun kaupungin kohdesivun mukaan kunto- ja lastenallas${cold?" sekä kylmäallas":""}, ei poreallasta.`,
-      ...(section==="fi-nastolan-uimahalli"&&{divingTower:"Lahden kaupungin 11.2.2026 hankesuunnitelman nykytilaselvityksen mukaan kiinteä hyppytorni on neljästä uimahallista vain Lahden uimahallissa. Nastolan nykyisen hallin allasluettelo tarkistettiin 1.1.2027; tieto ei koske altaan reunalta hyppäämisen tai lähtötelineiden sääntöjä."})}}]}));
+      ...(section==="fi-nastolan-uimahalli"&&{divingTower:"Lahden kaupungin 11.2.2026 hankesuunnitelman nykytilaselvityksen mukaan kiinteä hyppytorni on neljästä uimahallista vain Lahden uimahallissa. Nastolan nykyisen hallin allasluettelo tarkistettiin 1.1.2027; tieto ei koske altaan reunalta hyppäämisen tai lähtötelineiden sääntöjä."})}},
+    // Current exact city full facility and independent current regional comparative all four sites: https://hyvinvointiopas.paijatha.fi/palveluhakemisto/uimahallit-2/
+    // SHA d660b465ed0daa34b3da2f676642bf3412f651fcf5512bfb7f0d38e139409eaf explicitly describes cafés at Kivimaa, Lahden, Nastola separately.
+    // Historic exact technical facility with completed renovation 2006-07 explicitly Kahvila Ei, https://www.uimahalliportaali.fi/SwimmingHalls/Details/119 SHA a1ede855c70b16231c5418c10be1680a520c74ace6b8f73a2c8cce2e4d682dd7;
+    // current city adopts future closure on new centre completion, existing 2007 renovated facility still operating https://www.lahti.fi/uutiset/kaupunginvaltuuston-paatokset-14-12-valtuusto-paatti-aluepalveluohjelmasta/ SHA 60cfa94fc56e5a15caa682f9c66b5c6069c3217d9ea62b1eb6d57f5447e77182.
+    // Own hall only, no vending or nearby retail denial.
+    ...(section==="fi-saksalan-uimahalli"?[{"url":"https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/saksalan-uimahalli/","sectionId":"fi-saksalan-uimahalli","checkedAt":"2027-01-01T21:35:49.844Z","digest":"791766b94aacb72a0588fccb8276482a69a4d485b499e19664e6ed02775e6881","scoped123Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"cafe":false},"amenityNotes":{"cafe":"Saksalan uimahallissa ei ole omaa varsinaista kahvilaa. Hallin nykyiseen palvelutarjontaan kuuluu altaiden ja sauna- ja pesutilojen lisäksi erillismaksullinen kuntosali; Kivimaan, Lahden ja Nastolan hallien kahviot ovat erillisiä kohteita. Viereinen K-Market Saksala on oma liiketilansa."}}]:[])]}));
 
 const reviewedVisitorFacts = [
   // Exact Finnish-language operator describes the winter ice hole's
@@ -3308,6 +3314,13 @@ const reviewedVisitorFacts = [
         correctedAddress: "Koulupolku 5, 32800 Kokemäki",
         classGuidance: "Uimahallissa voit seurata virtuaalivesijumppaa näytöltä.",
         amenities: { classes: true } },
+      // Historic exact post-2005 technical owner record explicitly Kahvila Ei https://www.uimahalliportaali.fi/SwimmingHalls/Details/47 SHA 7843f6b91cb05d099ecdc8ae5439a4853a3dabd8bab961223cf4f2cc50fa73bf.
+      // Current exact municipal full public service roster and current city commissioned actual 2023 on-site building inventory p23-24 https://kokemaki.fi/wp-content/uploads/2025/07/Rakennettu-kulttuuriymparisto-1.pdf SHA ae59ad324b5c2e9640902eb2018b951188ebcb021776b8f3561912124300e308.
+      // Current independent explicit own hall no cafe https://retkikohteet.fi/kohde/kokemaen-liikuntapaikat/ SHA b46745c9cd0a1f099a46e01d89f03bf9b0f54d7225b956bbf8731952b10bca0d; independent named manager actual 2005 completed extension
+      // https://alueviesti.fi/2021/05/11/kokemaellakin-on-se-mika-sastamalasta-puuttuu-uimahalli-se-on-tarkea-hyvinvointipalvelu/ SHA 2d53ff380b6910e27a32c8ab1fc19b36426762fe97be1a872550fc7b9a14a996. No gym or nearby/vending inference.
+      {"url":"https://kokemaki.fi/vapaa-aika/uimahalli/","sectionId":"fi-kokemaen-uimahalli","checkedAt":"2027-01-01T21:35:57.170Z","digest":"eddf5c40c67c657b751ea72f520f6ea01faa4be7084ca00678a6c0d85f264528","scoped123Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"cafe":false},"amenityNotes":{"cafe":"Kokemäen nykyisessä uimahallissa (Koulupolku 5) ei ole omaa varsinaista kahvilaa. Keskustan kahvilat ja muut palvelut ovat erillisiä kohteita; mahdollisista myyntiautomaateista ei ole vahvistettua tietoa."}},
+      // Exact current three-basin city inventory; active LIPAS https://api.lipas.fi/v2/sports-sites/505853 SHA 9b3e81c2dbe605c6aa762c3d58940d93f208f56bc6df68c24bf964df5e90c474 (active update 2024-09-11) corroborates complete 250 m² and scope; current city 13°C supersedes registry nominal 7°C.
+      {"url":"https://kokemaki.fi/vapaa-aika/uimahalli/","sectionId":"fi-kokemaen-uimahalli","checkedAt":"2027-01-01T21:35:57.170Z","digest":"eddf5c40c67c657b751ea72f520f6ea01faa4be7084ca00678a6c0d85f264528","namedPhysicalInventory":true,"scoped123Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"hotTub":false},"amenityNotes":{"hotTub":"Kokemäen nykyisessä uimahallissa on kolme allasta: iso allas, lastenallas ja 13 °C kylmävesiallas. Neljä vesihierontasuihkua ovat käytettävissä; erillistä lämmintä poreallasta ei ole. Kylmävesialtaan mitat perustuvat LIPASin nykyiseen allasinventaarioon (505853), lämpötila kaupungin ilmoitukseen."}},
     ] },
   { section: "fi-koli-relax-spa", name: "Koli Relax Spa",
     code: "422", environment: "indoor", address: "Ylä-Kolintie 39, 83960 Lieksa",
