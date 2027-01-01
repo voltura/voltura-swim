@@ -14,7 +14,7 @@ const seed=r=>structuredClone(catalogue(r).facilities.find(f=>f.id===r.sectionId
 const source=r=>({url:r.url,checkedAt:r.checkedAt});
 for(const r of rules){
   const keys=Object.keys(r.amenities),late=r.until;
-  const now=["is-sundholl-isafjardar","is-sundlaugin-hofsosi","is-gvendarlaug","is-heydalur","is-hraunsnef-natturubod","is-grettislaug-reykjastrond","is-illugastadir"].includes(r.sectionId)?"2027-01-02T02:00:00Z":["is-sjalfsbjorg-sundlaug","is-landmannalaugar","is-laugarfell","is-pollurinn","is-sundlaugin-i-grimsey"].includes(r.sectionId)?"2027-01-02T01:00:00Z":r.sectionId==="ax-saunax"&&keys.length===1&&keys[0]==="cafe"?"2027-01-02T00:30:00Z":historicalNow;
+  const now=["is-sundlaugin-hlodum","is-sundlaugin-faskrudsfirdi"].includes(r.sectionId)?"2027-01-02T02:30:00Z":["is-sundholl-isafjardar","is-sundlaugin-hofsosi","is-gvendarlaug","is-heydalur","is-hraunsnef-natturubod","is-grettislaug-reykjastrond","is-illugastadir"].includes(r.sectionId)?"2027-01-02T02:00:00Z":["is-sjalfsbjorg-sundlaug","is-landmannalaugar","is-laugarfell","is-pollurinn","is-sundlaugin-i-grimsey"].includes(r.sectionId)?"2027-01-02T01:00:00Z":r.sectionId==="ax-saunax"&&keys.length===1&&keys[0]==="cafe"?"2027-01-02T00:30:00Z":historicalNow;
   test(r.sectionId+" scoped physical "+keys.join(", "),async()=>{
     const f=seed(r),s=f.sections[0],before=structuredClone(s),cat={...catalogue(r),facilities:[f]};
     const pre=await collectionHealth(cat,new Date(now));

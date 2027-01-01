@@ -346,6 +346,56 @@ export const nordicScopedPhysical118Reviews=[
     amenityGuidance:{gym:"Afmarkaða sundlaugarsvæðið á Illugastöðum er með útilaug, heitum og köldum potti og búningsaðstöðu, ekki sérstakri líkamsræktarstöð. Þetta á aðeins við um sundlaugarsvæðið, ekki orlofshúsin, samkomusal eða aðra þjónustu á staðnum. Opnun sumarsins 2027 er ekki staðfest."},
   },
 
+
+  // 128 Hlaðir: current operator direct aquatic inventory confirmed in 119
+  // https://www.hladirsund.is/ at 2027-01-01 20:04:28.236Z
+  // SHA d7cc80e083b232dacb896ebf50c62432af7421dbccd7abc727119454783a9055.
+  // Current camping partner https://utilegukortid.is/tjaldsvaedid-ad-hlodum/
+  // 23:19:19.891Z SHA7662ca125861814e10c6fb6685abcd10f6f1be054d8e17a0cd98eca13fd761dd
+  // distinguishes camping service and community building from the pool.
+  // Independent full site https://www.islandihnotskurn.is/place/sundlaug-hladir
+  // 23:19:20.483Z SHAbb8d4d601c20f34af7b31ed0dcaaa55bccb882678efc8668f79d0ecc324d2a21
+  // and regional tourism https://www.west.is/is/thjonusta/sundlaugar/hladir-sundlaug
+  // 23:19:20.784Z SHAd8a46c8b767913b7b3469dcacfe4071cc7982ef410e30cf9c401b7c8dcaba8c6
+  // describe bath east of community hall with changing and steam facilities
+  // in basement/outdoor. Only exact ordinary pool, not community building.
+  {
+    sectionId:"is-sundlaugin-hlodum",
+    destination:["Sundlaugin Hlöðum","","3511","Sundlaugin Hlöðum","Hlöðum, 301 Akranesi (dreifbýli)","outdoor",false],
+    website:"https://www.hvalfjardarsveit.is/is/thjonusta/ithrottir-og-tomstundamal/sundlaugin-ad-hlodum",
+    url:"https://www.islandihnotskurn.is/place/sundlaug-hladir",
+    checkedAt:"2027-01-01T23:19:20.483Z",digest:"bb8d4d601c20f34af7b31ed0dcaaa55bccb882678efc8668f79d0ecc324d2a21",
+    poolNames:["Sundlaug","Vaðlaug"],scopedPhysical118:true,validTo,until,
+    prior:{gym:blank},absent:["gym"],amenities:{gym:"Sundlaugin er austan við félagsheimilið Hlaðir"},
+    amenityGuidance:{gym:"Sundlaugin að Hlöðum er afmörkuð útilaug við félagsheimilið; með heitum og köldum pottum, saunu og búningsaðstöðu innan- og utandyra, en ekki sérstakri líkamsræktarstöð á baðsvæðinu. Þetta á ekki við um félagsheimilið sjálft, tjaldstæðið eða aðra útivist. Opnun sumarsins 2027 er ekki staðfest."},
+  },
+  // 128 Fáskrúðsfjörður: current exact municipality identifies indoor pool
+  // and outdoor hot pot at Skólavegur 41:
+  // https://www.fjardabyggd.is/ibuar/ithrottir-og-tomstundir/sundlaugar
+  // 2027-01-01 23:20:46.143Z SHAc90b6ff7e9c2840b6798c5232ce4dc59ba43242dc7da2993892f80855b02293a.
+  // Independent gym operator Leiknir names own separate sports hall at
+  // Óseyri 1, with fitness room: https://leiknirfask.is/ithrottahus
+  // 23:20:46.549Z SHAfb2d4a920c7618e5b886765effc508ca2488f3f79b852599ffca0016221f28a8.
+  // Own gym service https://leiknirfask.is/taekjasalur
+  // 23:20:46.713Z SHAc5ef59517724dbc8f7fcca2e0136f428ce340f1fee3e434d1aeccd0c0bb44f9a.
+  // Current municipal partner Janus specifically trains at the sports hall:
+  // https://www.janusheilsuefling.is/heilsuefling/faskrudsfjordur
+  // 23:20:47.001Z SHA6726e7e8df0f78dcb90c4f2469a3fe9da07b607c45889ad53a3c93a61a5875cc.
+  // Club history https://leiknirfask.is/sundlaug 23:20:47.186Z
+  // SHA7deae3a1a1898fcedb1a015b015f23813ce8618932be6e5ad8dec36ad6c89bf3
+  // confirms distinct original 1947 pool building still standing.
+  {
+    sectionId:"is-sundlaugin-faskrudsfirdi",
+    destination:["Sundlaugin Fáskrúðsfirði","","7300","Sundlaugin Fáskrúðsfirði","Skólavegur 41, 750 Fáskrúðsfjörður","indoor",false],
+    website:"https://www.fjardabyggd.is/ibuar/ithrottir-og-tomstundir/sundlaugar#accordion-sundlaug-faskrudsfjardar",
+    url:"https://leiknirfask.is/ithrottahus",
+    checkedAt:"2027-01-01T23:20:46.549Z",digest:"fb2d4a920c7618e5b886765effc508ca2488f3f79b852599ffca0016221f28a8",
+    poolNames:["Innilaug"],scopedPhysical118:true,validTo,until,
+    prior:{gym:{available:null,source:{url:"https://www.fjardabyggd.is/ibuar/ithrottir-og-tomstundir/sundlaugar",checkedAt:"2026-12-10T21:30:00Z"}}},
+    absent:["gym"],amenities:{gym:"Líkamsræktarstöð er í íþróttahúsinu"},
+    amenityGuidance:{gym:"Gamla innilaugin á Skólavegi 41 á Fáskrúðsfirði er með heitum útipotti, ekki sérstakri líkamsræktarstöð í sundlaug­arhúsinu. Líkamsrækt Leiknis er í aðskildu íþróttahúsi við Óseyri 1. Ekki er fullyrt um opnun eða gjald í þeirri stöð."},
+  },
+
 ];
 const byId=Map.groupBy(nordicScopedPhysical118Reviews,r=>r.sectionId);
 export function recordNordicScopedPhysical118(section,review,source){
