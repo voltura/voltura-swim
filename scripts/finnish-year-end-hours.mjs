@@ -182,7 +182,21 @@ const current119Vierumaki={
   observed:"2027-01-01T20:00:34.649Z",
   previous:"52a60d514d8d8ffbb1d9e2ac6b56894dd29a070dcd91ea594363f9fbb787d66d",
 };
+// Current municipal Finnish page on January 1 removed the old pool-week
+// heading and past holiday weeks. The remaining weekly block is gym-only.
+// Renew just the explicitly dated pool programme through January 6;
+// laterHours retains the independently reviewed Jan7–31 week unchanged.
+const liperi123Observed="2027-01-01T21:34:51.437Z";
+const liperi123Digest="d00ab34d7d057c57e036afc1e7e3062e03cd04b369c0682b3f15d177eb4d9d7e";
+const liperi123Previous="d878028cbbdc7505d1cf7ff15cf04e80359d807ae47fb8828bb53c2b6892c3b1";
 export function finnishJan1Current119Spec(spec,now){
+  if(spec?.id==="fi-liperin-uimahalli-liprakka"&&Date.parse(now)>=Date.parse(liperi123Observed)){
+    return {...spec,from:current119From,proof:undefined,alternate:liperi123Digest,alternateFrom:liperi123Observed,
+      currentPrevious:liperi123Previous,schedule:()=>({week:Array(7).fill(null),
+        changes:{1:"",2:"13-17",3:"13-17",4:"9-18.30",5:"9-20.30",6:""},
+        waterOffset:-20,facilityOnly:true,
+        notes:["Yleisöuinti 4.1. klo 9–13, sen jälkeen vesipeuhupäivä klo 13–18.30 tavallisella uintimaksulla. Uintiaika päättyy klo 18.10."]})};
+  }
   const current=[current119Virkku,current119Vierumaki].find(r=>r.id===spec?.id);
   if(!current||!(Date.parse(now)>=Date.parse(current.observed)))return spec;
   return {...spec,from:current119From,proof:undefined,alternate:current.digest,alternateFrom:current.observed,

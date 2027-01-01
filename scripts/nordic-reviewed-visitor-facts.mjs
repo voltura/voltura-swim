@@ -1,3 +1,4 @@
+import {recordFyriCafeScope123} from "./norwegian-fyri-cafe-scope123.mjs";
 import {recordRomskogCafeScope121} from "./norwegian-romskog-cafe-scope121.mjs";
 import {recordNorwegianScoped118} from "./norwegian-scoped-physical118.mjs";
 import {matchesNorwegianPublicGym117} from "./norwegian-public-gym-117.mjs";
@@ -14,6 +15,7 @@ import {recordDanishScopedPhysical119} from "./danish-scoped-physical119.mjs";
 import {recordDanishScopedPhysical120} from "./danish-scoped-physical120.mjs";
 import {recordDanishScopedPhysical121} from "./danish-scoped-physical121.mjs";
 import {recordDanishScopedPhysical122} from "./danish-scoped-physical122.mjs";
+import {recordDanishScopedPhysical123} from "./danish-scoped-physical123.mjs";
 import {recordDanishScopedPhysical110} from "./danish-scoped-physical110.mjs";
 import {recordSofiebadetScope} from "./danish-sofiebadet-scope.mjs";
 import {naestvedPublicGymUrl,naestvedPublicGymDigest,naestvedPublicGymProof} from "./danish-naestved-public-gym.mjs";
@@ -37,6 +39,7 @@ import {olafsfjordurRampReview} from "./iceland-olafsfjordur-ramp.mjs";
 import {vogarAccessReview} from "./iceland-vogar-access.mjs";
 import {fontanaAreaNote} from "./iceland-fontana-area-note.mjs";
 import {byltaAccessReview} from "./iceland-bylta-access.mjs";
+import {applyFlakeDatePrice123} from "./norwegian-flake-date-price123.mjs";
 import {applySuldalBookingObservation} from "./norwegian-suldal-booking-ticket.mjs";
 import {bskSeasonUrl,bskSeasonDigest} from "./danish-bsk-baby-source.mjs";
 import {applyForestBookingObservation} from "./forest-lagoon-booking-ticket.mjs";
@@ -69,6 +72,9 @@ import {nordicScopedPhysical118Reviews,recordNordicScopedPhysical118} from "./no
 import {icelandScopedPhysical120Reviews,recordIcelandScopedPhysical120} from "./iceland-scoped-physical120.mjs";
 import {icelandScopedPhysical121Reviews,recordIcelandScopedPhysical121} from "./iceland-scoped-physical121.mjs";
 import {icelandScopedPhysical122Reviews,recordIcelandScopedPhysical122} from "./iceland-scoped-physical122.mjs";
+import {icelandScopedPhysical123Reviews,recordIcelandScopedPhysical123} from "./iceland-scoped-physical123.mjs";
+import {icelandScopedPhysical123NeslaugReviews,recordIcelandScopedPhysical123Neslaug} from "./iceland-scoped-physical123-neslaug.mjs";
+import {husavikSaunaCommissioning123,recordHusavikSaunaCommissioning123} from "./iceland-husavik-sauna-commissioning123.mjs";
 import {hladirCafeCorrection119,recordHladirCafeCorrection119} from "./iceland-hladir-cafe119.mjs";
 import {icelandScopedPhysical115Reviews,recordIcelandScopedPhysical115} from "./iceland-scoped-physical115.mjs";
 import {icelandScopedPhysical114Reviews,recordIcelandScopedPhysical114} from "./iceland-scoped-physical114.mjs";
@@ -81,7 +87,7 @@ import { norwegianVisitorReviews } from "./norwegian-visitor-reviews.mjs";
 import { icelandVisitorReviews } from "./iceland-visitor-reviews.mjs";
 
 export const nordicVisitorReviews = Map.groupBy([...danishVisitorReviews, ...danishDestinationAmenities, ...norwegianVisitorReviews,
-  ...norwegianSupplementAmenities, ...norwegianJan1AlternateVisitorReviews, ...icelandVisitorReviews, ...icelandOperatorAmenities, ...icelandRestaurantCafeCorrections115, ...icelandScopedCorrections116, kriaLicensedSaunaReview, ...icelandScopedPhysical109Reviews, ...icelandScopedPhysical110Reviews, ...icelandScopedPhysical113Reviews, ...icelandScopedPhysical114Reviews, ...icelandScopedPhysical115Reviews, ...icelandDivingScope116Reviews, ...icelandScopedPhysical117Reviews, ...nordicScopedPhysical118Reviews, ...icelandScopedPhysical120Reviews, ...icelandScopedPhysical121Reviews, ...icelandScopedPhysical122Reviews, hladirCafeCorrection119, stokkseyriCafeCorrection117, kriaGuidedProgrammeReview, byltaAccessReview, vogarAccessReview, olafsfjordurRampReview, ...hellaDrySaunaReviews, fontanaAreaNote, ...icelandCurrentVisitorAccess, ...icelandDirectoryVisitorBatch, ...icelandWorldClassGymReviews, ...alandLappoReviews, ...alandPoolVisitorReviews, ...alandInventoryReviews, snackoVisitorReview, ...icelandCapitalVisitorReviews],
+  ...norwegianSupplementAmenities, ...norwegianJan1AlternateVisitorReviews, ...icelandVisitorReviews, ...icelandOperatorAmenities, ...icelandRestaurantCafeCorrections115, ...icelandScopedCorrections116, kriaLicensedSaunaReview, ...icelandScopedPhysical109Reviews, ...icelandScopedPhysical110Reviews, ...icelandScopedPhysical113Reviews, ...icelandScopedPhysical114Reviews, ...icelandScopedPhysical115Reviews, ...icelandDivingScope116Reviews, ...icelandScopedPhysical117Reviews, ...nordicScopedPhysical118Reviews, ...icelandScopedPhysical120Reviews, ...icelandScopedPhysical121Reviews, ...icelandScopedPhysical122Reviews, ...icelandScopedPhysical123Reviews, ...icelandScopedPhysical123NeslaugReviews, husavikSaunaCommissioning123, hladirCafeCorrection119, stokkseyriCafeCorrection117, kriaGuidedProgrammeReview, byltaAccessReview, vogarAccessReview, olafsfjordurRampReview, ...hellaDrySaunaReviews, fontanaAreaNote, ...icelandCurrentVisitorAccess, ...icelandDirectoryVisitorBatch, ...icelandWorldClassGymReviews, ...alandLappoReviews, ...alandPoolVisitorReviews, ...alandInventoryReviews, snackoVisitorReview, ...icelandCapitalVisitorReviews],
   review => review.sectionId);
 
 // These are individual, dated observations. A timetable refresh cannot
@@ -90,6 +96,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   let changed = applyNordicPoolReview(market, facility, section, entry, checkedAt);
   if(market==="is"&&applyForestBookingObservation(facility,section,entry,checkedAt))changed=true;
   if(market==="no"&&applySuldalBookingObservation(facility,section,entry,checkedAt))changed=true;
+  if(market==="no"&&applyFlakeDatePrice123(facility,section,entry,checkedAt))changed=true;
   if (recoverSkeidalaugTemperature(market, facility, section, entry, checkedAt)) changed = true;
   if (retireExpiredIcelandicPriceNotes(market, facility, section, entry, checkedAt)) changed = true;
   if (applyKlausturHotTubNotice(market, facility, section, entry, checkedAt)) changed = true;
@@ -117,6 +124,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
     if(review.danishScopedPhysical120ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.danishScopedPhysical121ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.danishScopedPhysical122ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
+    if(review.danishScopedPhysical123ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.danishScopedPhysical110ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.sofiebadetScopeValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.naestvedPublicGym===true&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
@@ -126,7 +134,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
     if(review.norwegianScoped118 && !(Date.parse(checkedAt)<Date.parse(review.until))) continue;
     if(review.norwegianOrdinaryPoolValidTo!==undefined && !(Date.parse(checkedAt)<Date.parse(review.until))) continue;
     if(["dk-islands-brygge","dk-bogense-soebad","dk-give-friluftsbad","dk-jelling-friluftsbad","dk-vestbad-friluftsbad","dk-svoemmecenter-nordvest","dk-nyborg-svoemme-og-badeland","dk-lyseng-svoemmebad","dk-hilleroed-svoemmehal","dk-koege-svoemmeland","dk-braendesgaardshaven",...aalborgPublicSaunaIds,...aarhusBookingSauna.map(r=>r.id)].includes(review.sectionId)&&review.physicalReviewValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until))) continue;
-    if((review.kriaLicensedSauna||review.kriaGuidedProgramme||review.scopedPhysical109||review.scopedPhysical110||review.scopedPhysical113||review.scopedPhysical114||review.scopedPhysical115||review.scopedDiving116||review.scopedPhysical117||review.scopedPhysical118||review.scopedPhysical120||review.scopedPhysical121||review.scopedPhysical122)&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
+    if((review.kriaLicensedSauna||review.kriaGuidedProgramme||review.scopedPhysical109||review.scopedPhysical110||review.scopedPhysical113||review.scopedPhysical114||review.scopedPhysical115||review.scopedDiving116||review.scopedPhysical117||review.scopedPhysical118||review.scopedPhysical120||review.scopedPhysical121||review.scopedPhysical122||review.scopedPhysical123||review.scopedPhysical123Neslaug||review.husavikSaunaCommissioning)&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     const source = { url: review.url, checkedAt: review.checkedAt };
     if (recordNordicVisitorFacts(section, review, source, false, checkedAt)) changed = true;
   }
@@ -134,6 +142,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
 }
 
 export function recordNordicVisitorFacts(section, review, source, rechecked = false, evaluatedAt = source.checkedAt) {
+  if(review.fyriCafeScope123)return recordFyriCafeScope123(section,review,source);
   if(review.romskogCafeScope121)return recordRomskogCafeScope121(section,review,source);
   if(review.norwegianScoped118)return recordNorwegianScoped118(section,review,source,evaluatedAt);
   if(review.danishScopedPhysical111ValidTo!==undefined)return recordDanishScopedPhysical111(section,review,source);
@@ -148,6 +157,7 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
   if(review.danishScopedPhysical120ValidTo!==undefined)return recordDanishScopedPhysical120(section,review,source);
   if(review.danishScopedPhysical121ValidTo!==undefined)return recordDanishScopedPhysical121(section,review,source);
   if(review.danishScopedPhysical122ValidTo!==undefined)return recordDanishScopedPhysical122(section,review,source);
+  if(review.danishScopedPhysical123ValidTo!==undefined)return recordDanishScopedPhysical123(section,review,source);
   if(review.danishScopedPhysical110ValidTo!==undefined)return recordDanishScopedPhysical110(section,review,source);
   if(review.sofiebadetScopeValidTo!==undefined)return recordSofiebadetScope(section,review,source);
   if(review.norwegianCoolPoolValidTo!==undefined)return recordNorwegianCoolPoolAbsence(section,review,source);
@@ -166,6 +176,9 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
   if(review.scopedPhysical120)return recordIcelandScopedPhysical120(section,review,source);
   if(review.scopedPhysical121)return recordIcelandScopedPhysical121(section,review,source);
   if(review.scopedPhysical122)return recordIcelandScopedPhysical122(section,review,source);
+  if(review.scopedPhysical123)return recordIcelandScopedPhysical123(section,review,source);
+  if(review.scopedPhysical123Neslaug)return recordIcelandScopedPhysical123Neslaug(section,review,source);
+  if(review.husavikSaunaCommissioning)return recordHusavikSaunaCommissioning123(section,review,source);
   if(review.hladirCafeCorrection119)return recordHladirCafeCorrection119(section,review,source);
   if(review.scopedCorrection117)return recordStokkseyriCafeCorrection117(section,review,source);
   if(review.scopedPhysical115)return recordIcelandScopedPhysical115(section,review,source);

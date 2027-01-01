@@ -2583,6 +2583,13 @@ export const finnishTicketTables = [
     checkedAt: "2026-12-30T09:23:37.322Z",
     digest: "a12af664d520f4db6db7be872c7f658efdc78bd3da3274614d038cbd35e8adba",
     evidence: ["Kertalippu", "Aikuinen 6,5 € (1.1.2027 alkaen 7 €)", "työttömät 4 € (1.1.2027 alkaen 4,5 €)"],
+    // Current native bilingual venue tariff independently rechecked after
+    // activation. The old announced prices remain a historical receipt.
+    currentProof:{checkedAt:"2027-01-01T21:31:48.605Z",digest:"d52590040b9caf5cbca06eb766cd8a4f04573269ec6115103fcd0dae3a2517e5",
+      evidence:["Kertalipun käyntikerran aika 2 h, kertalipulla voit käydä uimahallissa ja/tai kuntosalilla",
+        "Aikuinen 6,5 € (1.1.2027 alkaen 7 €)","työttömät 4 € (1.1.2027 alkaen 4,5 €)",
+        "Lapset alle 5 v. vanhemman kanssa maksutta","10x 58 €, 30x 159 €","10x 37 €, 30x 101 €",
+        "henkilökohtaisen Liprakan kulkukortin (4 €)"]},
     offers: [{ title: "Kertalippu (hinnat nousevat 1.1.2027)", prices: ["Aikuinen 6,50 €", "Lapset 5–15 v., opiskelijat, varusmiehet, eläkeläiset, työttömät 4 €", "Lapset alle 5 v. vanhemman kanssa maksutta", "Sarjaliput: aikuiset 10x 57 € / 30x 156 €, muut ryhmät 10x 36 € / 30x 99 € (kulkukortti 4 €)"], terms: ["Kertalipun käyntikerran aika 2 h, käynti uimahallissa ja/tai kuntosalilla.", "1.1.2027 alkaen: aikuinen 7 €, lapset 5–15 v./alennusryhmät 4,50 €, sarjaliput aikuiset 10x 58 € / 30x 159 €, muut 10x 37 € / 30x 101 € — recheck before 2027."] }],
     updated: [{ title: "Kertalippu 1.1.2027 alkaen", prices: ["Aikuinen 7 €", "Lapset 5–15 v., opiskelijat, varusmiehet, eläkeläiset ja työttömät 4,50 €", "Alle 5-vuotiaat vanhemman kanssa maksutta", "10 / 30 kerran sarjaliput aikuisille 58 / 159 €, alennusryhmille 37 / 101 €. Kulkukortti 4 €."], terms: ["Kertalipun käyntikerran aika 2 h, käynti uimahallissa ja/tai kuntosalilla."] }],
     from: "2027-01-01",
@@ -6638,4 +6645,23 @@ finnishTicketTables.push({
     scope:"Yksityinen ryhmävaraus, koko suuri tai pieni rantasauna 1,5 tunniksi.",
     prices:["Suuri rantasauna, 10–15 henkilöä, alkaen 295 € / 1,5 h","Pieni rantasauna, 4–6 henkilöä, 215 € / 1,5 h","Pyyhevuokra etukäteen 5 €/pyyhe"],
     terms:["Yksityinen tilavaraus, ei yksittäisen kävijän pääsymaksu.","Sauna lämmitetty varausajan alkaessa; ilmoittautuminen Solvalla Centerin vastaanottoon."]}],
+});
+
+// The city published its January-only tariff. Ordinary prices and the other
+// three products are unchanged, but the golden-card customer card now costs
+// EUR 5.10, not EUR 5. Preserve the exact old active edition as predecessor.
+const porvooPrior123 = finnishTicketTables.find(item => item.section === "fi-porvoon-uimahalli");
+const porvooObserved123="2027-01-01T21:31:48.944Z";
+porvooPrior123.retiredAt=porvooObserved123;
+finnishTicketTables.push({...porvooPrior123,retiredAt:undefined,checkedAt:porvooObserved123,
+  digest:"1a1201f49409f88d6f9e745c29b98790ff9430868c60259ab9f22852141f94f5",
+  evidence:["aikuiset 6,80 euroa lapset (7–15-vuotiaat) 4,00 euroa","vammaiset (avustaja maksutta) 4,00 euroa",
+    "10 kertaa/aikuiset 61,60 euroa","omaishoitajat 35,40 euroa","30 kertaa/aikuiset 167,30 euroa","omaishoitajat 93,80 euroa",
+    "Erityisuimakortti 96,90 euroa","Kultainen kortti","31.12.2027","asiakaskortin (hinta 5,10 euroa)",
+    "43,60 euroa + uimahallin sisäänpääsymaksu/hlö (pyyheliinat eivät sisälly hintaan).",
+    "lapset, 5 kertaa 33,60 euroa","ulkokuntalaiset, 5 kertaa 67,70 euroa","aikuiset, 5 kertaa 61,90 euroa",
+    "uimapuku 3,90 euroa","pefletti 1,60 euroa","pyyhe 3,90 euroa"],
+  offers:porvooPrior123.updated,
+  updated:porvooPrior123.updated.map(row=>({...row,terms:row.terms.map(term=>
+    term.replace("asiakaskortti 5 €.","asiakaskortti 5,10 €."))})),
 });

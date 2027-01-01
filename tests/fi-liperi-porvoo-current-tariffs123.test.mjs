@@ -1,0 +1,43 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {finnishTicketTables} from "../scripts/fi-ticket-tables.mjs";
+import {finnishTicketPages,applyFinnishTicketPage,applyReviewedFinnishTickets} from "../scripts/fi-ticket-pages.mjs";
+import {finnishTicketArticle} from "../scripts/fi-ticket-articles.mjs";
+import {admissionVisible} from "../src/model.ts";
+const liperi=finnishTicketTables.find(x=>x.section==="fi-liperin-uimahalli-liprakka");
+const [prior,porvoo]=finnishTicketTables.filter(x=>x.section==="fi-porvoon-uimahalli");
+const oldAt="2026-12-31T22:45:51.494Z",now="2027-01-01T23:30:00Z";
+const row=(value,url,checkedAt)=>({...structuredClone(value),url,checkedAt});
+const fixture=(item,offers)=>{const s={id:item.section,name:item.name,address:item.address,website:item.website,environment:item.environment,
+ admission:offers.map(x=>row(x,item.url,oldAt))};
+ const f={id:item.section,name:item.owner,operator:item.operator,municipalityCode:item.code,sections:[s]};
+ return {s,f,c:{market:"fi",facilities:[f]}};};
+test("Liprakka Jan1 actual receipt renews exactly the already published rate after its observation",()=>{
+ const {s,c}=fixture(liperi,liperi.updated),proof=liperi.currentProof;
+ assert.ok(!admissionVisible(s.admission[0],new Date(now)));
+ assert.equal(applyReviewedFinnishTickets(c,new Date(Date.parse(proof.checkedAt)-1).toISOString()),false);
+ assert.equal(applyReviewedFinnishTickets(c,now),true);
+ assert.deepEqual(s.admission,liperi.updated.map(x=>row(x,liperi.url,proof.checkedAt)));
+ assert.ok(admissionVisible(s.admission[0],new Date(now)));
+ const edited=fixture(liperi,liperi.updated);edited.s.admission[0].terms.push("Different offer");
+ assert.equal(applyReviewedFinnishTickets(edited.c,now),false);
+});
+test("Porvoo exact current edition corrects only the Golden-card ancillary price and preserves all other products",()=>{
+ const {s,f,c}=fixture(porvoo,prior.updated),independent=row({title:"Independent swim",prices:["10 €"],terms:[]},"https://example.org/other",oldAt);
+ s.admission.push(independent);
+ const earlier=new Date(Date.parse(porvoo.checkedAt)-1).toISOString();
+ assert.deepEqual(finnishTicketPages("fi",f,earlier,true).map(x=>x.item),[prior]);
+ assert.deepEqual(finnishTicketPages("fi",f,now,true).map(x=>x.item),[porvoo]);
+ assert.equal(applyReviewedFinnishTickets(c,earlier),false);
+ assert.equal(applyReviewedFinnishTickets(c,now),true);
+ assert.deepEqual(s.admission,[...porvoo.updated.map(x=>row(x,porvoo.url,porvoo.checkedAt)),independent]);
+ assert.deepEqual(porvoo.updated.map(x=>({...x,terms:x.terms.map(t=>t.replace("asiakaskortti 5,10 €.","asiakaskortti 5 €."))})),prior.updated);
+ assert.ok(s.admission[0].terms.some(x=>x.endsWith("asiakaskortti 5,10 €.")));
+ assert.ok(admissionVisible(s.admission[0],new Date(now)));
+ const edited=fixture(porvoo,prior.updated);edited.s.admission[0].terms.push("Changed owner data");
+ assert.equal(applyReviewedFinnishTickets(edited.c,now),false);
+ const x=fixture(porvoo,prior.updated),html="<title>Prices</title><main><h1>Prices</h1><p>"+porvoo.evidence.join(" ")+"</p></main>";
+ const page={sectionId:porvoo.section,url:porvoo.url,item:{...porvoo,digest:finnishTicketArticle(html,porvoo.url).digest}};
+ assert.throws(()=>applyFinnishTicketPage(page,x.s,html.replace("5,10 euroa","5 euroa"),now),/changed/);
+ assert.equal(applyFinnishTicketPage(page,x.s,html,now),true);
+});

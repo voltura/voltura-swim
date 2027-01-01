@@ -1,3 +1,4 @@
+import {fyriCafeScope123} from "./norwegian-fyri-cafe-scope123.mjs";
 import {romskogCafeScope121} from "./norwegian-romskog-cafe-scope121.mjs";
 import {norwegianScoped118Reviews} from "./norwegian-scoped-physical118.mjs";
 import {norwegianPublicGym117Reviews} from "./norwegian-public-gym-117.mjs";
@@ -2006,16 +2007,7 @@ export const norwegianVisitorReviews = [
     url: "https://fronbadeland.no/praktisk-info/",
     checkedAt: "2026-12-30T04:34:25.340Z",
   },
-  {
-    sectionId: "no-fyri-pool-club",
-    destination: ["Fýri Pool Club","Fýri Resort","3326","Fýri Pool Club","Totteskogen 55, 3560 Hemsedal","mixed",true],
-    digest: "2afe2b2b91bfaf9e1659b5d4063cd4fac305023a72bf20836ecf463990970f8f",
-    url: "https://fyrinorway.com/pool-club/",
-    checkedAt: "2026-12-30T04:22:04.721Z",
-    amenities: {
-      cafe: "Breakfast & Pool Club Ease into the day with a mountain-view breakfast at Restaurant Liv",
-    },
-  },
+  fyriCafeScope123,
   {
     sectionId: "no-gamlingen",
     visitProof: "Alle barn under ti år skal ha en voksen svømmedyktig med seg i bassenget. Om den voksne går ut av bassenget, må barna opp av vannet frem til den voksne er tilbake i bassenget.",

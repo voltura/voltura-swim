@@ -468,6 +468,12 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           assert.equal(review.danishScopedPhysical119ValidTo,"2027-05-31");
           assert.equal(review.until,"2027-05-31T22:00:00Z");
         }
+        if(review.danishScopedPhysical123ValidTo!==undefined){
+          assert.ok(["dk-vandhuset-hjoerring.gym","dk-flintholm-svoemmehal.divingTower","dk-flintholm-svoemmehal-kurbad.divingTower","dk-sydthy.gym","dk-kurbad-limfjorden.gym","dk-laeso.gym","dk-give-friluftsbad.hotTub"].includes(name));
+          assert.ok(review.absent.includes(key));
+          assert.equal(review.danishScopedPhysical123ValidTo,["dk-laeso","dk-give-friluftsbad"].includes(section.id)?"2027-05-31":"2027-06-30");
+          assert.equal(review.until,review.danishScopedPhysical123ValidTo+"T22:00:00Z");
+        }
         if(review.danishScopedPhysical122ValidTo!==undefined){
           assert.ok(["dk-spjald-fritidscenter.hotTub","dk-spjald-fritidscenter.divingTower","dk-blovstroed-svoemmehal.hotTub","dk-engholm-svoemmehal.hotTub","dk-snedsted-hallen.hotTub","dk-braedstrup-svoemmehal.hotTub","dk-gudskov-svoemmehal-fyzfit.hotTub","dk-gudskov-svoemmehal-fyzfit.relaxArea","dk-arndal-spa.hotTub","dk-arndal-spa.divingTower"].includes(name));
           assert.equal(review.absent.includes(key),key!=="relaxArea"&&name!=="dk-arndal-spa.hotTub");
@@ -699,6 +705,7 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           ...(review.danishScopedPhysical120ValidTo&&{validTo:review.danishScopedPhysical120ValidTo}),
           ...(review.danishScopedPhysical121ValidTo&&{validTo:review.danishScopedPhysical121ValidTo}),
           ...(review.danishScopedPhysical122ValidTo&&{validTo:review.danishScopedPhysical122ValidTo}),
+          ...(review.danishScopedPhysical123ValidTo&&{validTo:review.danishScopedPhysical123ValidTo}),
           ...(review.danishScopedPhysical110ValidTo&&{validTo:"2027-06-30"}),
           ...(review.sofiebadetScopeValidTo&&{validTo:"2027-06-30"}),
           ...(review.norwegianCoolPoolValidTo && {validTo:"2027-06-30"}),

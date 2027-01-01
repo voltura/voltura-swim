@@ -1,0 +1,30 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {finnishYearEndEditions,finnishJan1Current119Spec,finnishYearEndPool,finnishPreviousProgramme} from "../scripts/finnish-year-end-hours.mjs";
+import {winterDocument} from "../scripts/nordic-winter-document.mjs";
+const id="fi-liperin-uimahalli-liprakka",old=finnishYearEndEditions.find(x=>x.id===id);
+const now="2027-01-01T23:30:00Z",spec=finnishJan1Current119Spec(old,now);
+const html="<title>Liperi</title><title>Liperi</title><main><h1>Liperi</h1><p>Current dated pool timetable</p></main>";
+const proof=winterDocument(html,{allowRepeatedTitle:true}).digest;
+const priorAt="2026-12-31T22:45:51.494Z",nextAt="2026-12-14T07:41:43.225Z";
+const source={url:spec.url,checkedAt:now};
+test("Liprakka Jan1 published dated pool hours do not restamp the gym week or historical dates",()=>{
+ const previous=finnishJan1Current119Spec(old,new Date(Date.parse(spec.alternateFrom)-1).toISOString());
+ assert.equal(previous,old);assert.equal(spec.from,"2027-01-01");assert.equal(spec.through,"2027-01-06");
+ const pool=finnishYearEndPool({...spec,alternate:proof});
+ assert.throws(()=>pool.parse(html,{url:source.url,checkedAt:priorAt},id));
+ assert.throws(()=>pool.parse(html.replace("Current","Future"),source,id));
+ const result=pool.parse(html,source,id);assert.equal(result.hours.length,1);const [h]=result.hours;
+ assert.equal(h.kind,"swim");assert.equal(h.facilityOnly,true);assert.equal(h.validFrom,"2027-01-01");assert.equal(h.validTo,"2027-01-06");
+ assert.deepEqual(h.week,Array(7).fill(null));assert.deepEqual(result.exceptions.map(e=>e.from),["2027-01-01","2027-01-02","2027-01-03","2027-01-04","2027-01-05","2027-01-06"]);
+ assert.deepEqual(result.exceptions.map(e=>e.intervals),[[],[{start:780,end:1000}],[{start:780,end:1000}],[{start:540,end:1090}],[{start:540,end:1210}],[]]);
+ const later={label:"Yleisöuinti",kind:"swim",validFrom:"2027-01-07",validTo:"2027-01-31",
+ week:[[],[{start:780,end:1210}],[{start:780,end:1150}],[{start:780,end:1210}],[{start:780,end:1150}],[{start:720,end:1000}],[{start:720,end:1000}]],source:{url:source.url,checkedAt:nextAt},notes:[]};
+ const older=finnishYearEndPool({...old,proof});const oldProgramme=older.parse(html,{url:source.url,checkedAt:priorAt},id);
+ const section={hours:[...oldProgramme.hours,later],exceptions:oldProgramme.exceptions,holidays:[],sources:{hours:{url:source.url,checkedAt:priorAt}}};
+ const currentPrevious=finnishPreviousProgramme(section),continuation=finnishPreviousProgramme({hours:[later],exceptions:[]});
+ const guarded=finnishYearEndPool({...spec,alternate:proof,currentPrevious,continuation});
+ const repl=guarded.parse(html,source,id);assert.ok(guarded.ownsPrevious(section,repl,new Date(now)));assert.deepEqual(repl.hours[1],later);
+ const changed=structuredClone(section);changed.hours[1].week[1][0].end=1200;
+ const rejected=guarded.parse(html,source,id);assert.equal(guarded.ownsPrevious(changed,rejected,new Date(now)),false);
+});
