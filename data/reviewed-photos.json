@@ -17238,6 +17238,61 @@
       "cover": true
     }
   ],
+  "no-sandviken-sjobad": [
+    {
+      "url": "https://www.bergen.kommune.no/api/rest/bilder/V62289940?scaleWidth=1400&cropX1=0&cropY1=280&cropX2=3072&cropY2=2022",
+      "source": "https://www.bergen.kommune.no/hvaskjer/tema/badevann-og-parker/badeplasser/bergenhus/sandviken-sjobad",
+      "publisher": "Bergen kommune",
+      "credit": "Trude Haugen",
+      "caption": "Sandviken Sjøbad",
+      "cover": true
+    }
+  ],
+  "no-skuret-sauna": [
+    {
+      "url": "https://adoarena-no.s3.amazonaws.com/images/Sandviken_sauna_SKURET_1.width-800.jpg",
+      "source": "https://adoarena.no/kurs-aktiviteter/sandviken-sjobad/skuret-sauna-felles-booking/",
+      "publisher": "AdO arena",
+      "caption": "Skuret Sauna ved Sandviken Sjøbad",
+      "cover": true
+    }
+  ],
+  "no-halsa-svommehall": [
+    {
+      "url": "https://www.heim.kommune.no/images/200.53ba96b0196c4355226cff/1747208065574/Sv%C3%B8mmehall%20Halsa.jpg",
+      "source": "https://www.heim.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/halsa-svommehall",
+      "publisher": "Heim kommune",
+      "caption": "Halsa svømmehall",
+      "cover": true
+    }
+  ],
+  "no-kyrksaeterora-svommehall": [
+    {
+      "url": "https://www.heim.kommune.no/images/18.53ba96b0196c4355226d53/1747209384302/Basseng+p%C3%A5+Kyrks%C3%A6ter%C3%B8ra.png",
+      "source": "https://www.heim.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/svommehall-kyrksaeterora",
+      "publisher": "Heim kommune",
+      "caption": "Svømmehall på Kyrksæterøra",
+      "cover": true
+    }
+  ],
+  "no-askoy-arena": [
+    {
+      "url": "https://askoyhallene.no/wp-content/uploads/bb-plugin/cache/Askoy-Arena-svommebasseng-3-scaled-panorama-80babffd28221a52a1ffd8ed9745f6a1-0uykaizd98p7.jpg",
+      "source": "https://askoyhallene.no/arenaer/askoy-arena/",
+      "publisher": "Askøyhallene",
+      "caption": "Svømmebassenget i Askøy Arena",
+      "cover": true
+    }
+  ],
+  "no-askoy-terapibad": [
+    {
+      "url": "https://askoyhallene.no/wp-content/uploads/2026/01/Askoy-Terapibad-Basseng-3.jpg",
+      "source": "https://askoyhallene.no/arenaer/askoy-terapibad/",
+      "publisher": "Askøyhallene",
+      "caption": "Stille vann i Askøy Terapibad",
+      "cover": true
+    }
+  ],
   "no-oltedal-svommehall": [
     {
       "url": "https://res.cloudinary.com/ssp/image/fetch/w_1250,h_610,c_fill/https://prokomsaas.blob.core.windows.net/bookup/Private/qlelwfgzxu/Oltedal-skole-svmmehall-x_a76101.jpg",
