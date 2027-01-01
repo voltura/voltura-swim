@@ -522,6 +522,12 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           assert.equal(review.danishScopedPhysical119ValidTo,"2027-05-31");
           assert.equal(review.until,"2027-05-31T22:00:00Z");
         }
+        if(review.danishScopedPhysical126ValidTo!==undefined){
+          assert.ok(["dk-haderslev-svoemmehal.sauna","dk-haderslev-svoemmehal.hotTub","dk-haderslev-svoemmehal.divingTower"].includes(name));
+          assert.equal(review.absent.includes(key),key!=="sauna");
+          assert.equal(review.danishScopedPhysical126ValidTo,"2027-06-30");
+          assert.equal(review.until,"2027-06-30T22:00:00Z");
+        }
         if(review.danishScopedPhysical125ValidTo!==undefined){
           assert.ok(["dk-jyderup-svoemmehal.hotTub","dk-jyderup-svoemmehal.gym","dk-moens-svoemmehal.hotTub","dk-vig-svoemmehal.hotTub","dk-asnaes-svoemmehal.hotTub","dk-dgi-huset-vordingborg.accessible"].includes(name));
           assert.equal(review.absent.includes(key),name!=="dk-dgi-huset-vordingborg.accessible");
@@ -774,6 +780,7 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           ...(review.danishScopedPhysical123ValidTo&&{validTo:review.danishScopedPhysical123ValidTo}),
           ...(review.danishScopedPhysical124ValidTo&&{validTo:review.danishScopedPhysical124ValidTo}),
           ...(review.danishScopedPhysical125ValidTo&&{validTo:review.danishScopedPhysical125ValidTo}),
+          ...(review.danishScopedPhysical126ValidTo&&{validTo:review.danishScopedPhysical126ValidTo}),
           ...(review.danishScopedPhysical110ValidTo&&{validTo:"2027-06-30"}),
           ...(review.sofiebadetScopeValidTo&&{validTo:"2027-06-30"}),
           ...(review.norwegianCoolPoolValidTo && {validTo:"2027-06-30"}),
