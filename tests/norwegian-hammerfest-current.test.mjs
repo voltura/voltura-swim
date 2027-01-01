@@ -35,3 +35,20 @@ test("Hammerfest municipal holiday programmes renew the ordinary weeks without g
   }
   assert.equal(isCatalogue({version:1,generatedAt:at,directories:[],facilities:fs}),true);
 });
+
+test("Isbjørnhallen exact independent nominal temperature retains municipal hours identity",()=>{
+  const f=structuredClone(fixture.find(f=>f.id==="no-isbjornhallen")),s=f.sections[0];
+  const proof={url:"https://www.medley.no/dokumenter/innbydelser/2026/April/20260425HammerfestSLKIsbjOrnsvOmI.pdf",checkedAt:"2027-01-01T13:29:03.787Z"};
+  assert.equal(hammerfestVenue("no",f,s),"i");
+  Object.assign(s.pools[0],{temperatureApproximate:27,temperatureSource:proof});
+  assert.equal(hammerfestVenue("no",f,s),"i");
+  const pool=structuredClone(s.pools);
+  assert.equal(applyHammerfest("i",{index:html("index"),venue:html("i")},s,"2027-01-01T13:47:00Z"),true);
+  assert.deepEqual(s.pools,pool);
+  assert.equal(hammerfestInEdition("2027-02-01T00:00:00Z"),false);
+  for(const change of [p=>p[0].temperatureApproximate=28,p=>p[0].temperatureSource.url="https://other.invalid/",p=>p[0].length=50,p=>p[1].length=12.5,p=>p[0].temperatureSource.checkedAt="2026-12-31T00:00:00Z"]){
+    s.pools=structuredClone(pool);change(s.pools);assert.equal(hammerfestVenue("no",f,s),undefined);
+  }
+  s.pools=structuredClone(pool);s.pools[0].temperatureSource.checkedAt="2027-01-02T00:00:00Z";
+  assert.equal(hammerfestVenue("no",f,s),"i");
+});

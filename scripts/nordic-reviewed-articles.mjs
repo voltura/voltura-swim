@@ -1,3 +1,4 @@
+import {themRampUrl,readThemRamp} from "./danish-them-ramp-source.mjs";
 import {sauna85RestReviews,readSauna85Rest} from "./danish-sauna85-rest-source.mjs";
 import {oebroKurbadMap,readOebroKurbadMap} from "./danish-oebro-kurbad-map.mjs";
 import {samsoRestPhoto,readSamsoRest} from "./danish-samso-rest-source.mjs";
@@ -120,6 +121,7 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     if(rule.sauna85Rest===true&&sauna85RestReviews.some(r=>r.url===rule.url))page.readDocument=readSauna85Rest;
     if(rule.samsoRest===true&&rule.url===samsoRestPhoto)page.readDocument=readSamsoRest;
     if(rule.ringkoebingAccess===true&&rule.url===ringkoebingAccessUrl)page.readDocument=readRingkoebingAccess;
+    if(rule.themRamp===true&&rule.url===themRampUrl)page.readDocument=readThemRamp;
     if(rule.slotsoebadetRest===true&&rule.url===slotsoebadetRestUrl)page.readDocument=readSlotsoebadetRest;
     if(rule.kokkedalRest===true&&rule.url===kokkedalRestUrl)page.readDocument=readKokkedalRest;
     if(rule.humlehoejTowerPhoto===true&&rule.url===humlehoejTowerUrl)page.readDocument=readHumlehoejTower;

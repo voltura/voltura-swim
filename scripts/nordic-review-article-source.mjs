@@ -1,3 +1,4 @@
+import {munkeboPreviewUrl,munkeboPreviewFingerprint} from "./danish-munkebo-reopening-source.mjs";
 import {kastrupSaunaOperatorArticle,kastrupSaunaOperatorUrl} from "./kastrup-sauna-operator-source.mjs";
 import {jesperhusGeometryUrl,jesperhusGeometryFingerprint} from "./danish-jesperhus-geometry.mjs";
 import {taarnbySunflowerUrl,taarnbySunflowerLaunch,taarnbySunflowerFingerprint} from "./danish-taarnby-sunflower-source.mjs";
@@ -226,6 +227,28 @@ function sortlandGibbsPoolFingerprint(html,url){
 }
 
 export function reviewedArticleFingerprint(html, url) {
+  // This exact municipal complex profile has two head title tags, one
+  // with and one without the publisher suffix. Validate both and the
+  // canonical heading before selecting the canonical title; other
+  // destinations keep the normal strict ambiguous-identity rejection.
+  if(url==="https://www.baerum.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/idrett-idrettsanlegg-og-treningstider2/idrettsanlegg/barum-idrettspark/"){
+    const $=load(html);
+    const titles=$("head title").map((_,node)=>$(node).text().trim()).get();
+    const expected="Bærum idrettspark, Hauger skolevei 36, 1351 RUD";
+    if(titles.length!==2||titles[0]!==expected+" | Bærum kommune"||titles[1]!==expected||
+      $("link[rel=canonical]").length!==1||$("link[rel=canonical]").attr("href")!==url||
+      $("main h1").length!==1||$("main h1").text().trim()!=="Bærum idrettspark")
+      throw Error("Bærum municipal facility identity changed");
+    $("head title").eq(1).remove();
+    const page=nordicPageFingerprint($.html(),url);
+    if(!page.text.includes("Innendørshallene er forbehold skolebruk og organisert trening gjennom idrettslag, kretser og forbund.")||
+      !page.text.includes("Svømmehallen er også åpen for alle")||
+      !page.text.includes("treningspark er åpne for alle, hele døgnet"))
+      throw Error("Bærum current public access scope changed");
+    return page;
+  }
+
+  if(url===munkeboPreviewUrl)return munkeboPreviewFingerprint(html,url);
   if(url===sortlandGibbsPoolUrl)return sortlandGibbsPoolFingerprint(html,url);
   if(url===jesperhusGeometryUrl)return jesperhusGeometryFingerprint(html,url);
   if(url===stordClubArticleUrl)return stordClubArticle(html,url);

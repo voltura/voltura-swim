@@ -56,6 +56,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   for (const review of nordicVisitorReviews.get(section.id) ?? []) {
     if (!isNordicReviewDestination(market, facility, section, entry, review, checkedAt)) continue;
     if(review.norwegianCoolPoolValidTo!==undefined && !(Date.parse(checkedAt)<Date.parse(review.until))) continue;
+    if(review.sectionId==="dk-islands-brygge"&&review.physicalReviewValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until))) continue;
     const source = { url: review.url, checkedAt: review.checkedAt };
     if (recordNordicVisitorFacts(section, review, source)) changed = true;
   }
@@ -146,6 +147,10 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
       const frisinnWitness=review.sectionId==="no-hetlandshallen"&&review.url==="https://www.frisinn.no/treningogkonkurranse"&&
         review.digest==="9cd11dd93ee74eaaa45781a15ef56054af7e23db32a6b3739d9b6b4970259943"&&
         courseEnd==="2027-01-31"&&review.until==="2027-01-31T23:00:00Z"&&key==="classes";
+      const haraldshallenWitness=review.sectionId==="no-haraldshallen-svommehall"&&
+        review.url==="https://htri.idrettenonline.no/p/73715/treningstider"&&
+        review.digest==="1e9563a53c4f863cec0f8aaae2741be0392c91e712fe1a810b0c9bf615ee09d3"&&
+        courseEnd==="2027-01-31"&&review.until==="2027-01-31T23:00:00Z"&&key==="classes";
       const rorvikWitness=review.sectionId==="no-rorvikhallen"&&
         review.url==="https://www.revmatiker.no/ditt-lokallag/trondelag-nord/naeroy-og-vikna-revmatikerforening/"&&
         review.digest==="8519bbab79aed847ad8a335da4c2d83a16416801ed352c068cc5c64c5dc6d72b"&&
@@ -159,7 +164,7 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
         review.digest==="3ffa984a14370a94e2a8d8d1fc041e9fed5d382b0d0a4668733e0f9efe08dac2"&&
         courseEnd==="2027-02-01"&&review.until==="2027-02-01T23:00:00Z"&&key==="classes";
       if(!available||!proof||!["classes","babysim"].includes(key)||review.sectionId!==section.id||
-          source.url!==review.url||(!federationCoursePages.has(review.url)&&!bskWitness&&!norefjellWitness&&!fjordgaardenWitness&&!frisinnWitness&&!rorvikWitness&&!borupgaardWitness&&!oebroFofWitness)||
+          source.url!==review.url||(!federationCoursePages.has(review.url)&&!bskWitness&&!norefjellWitness&&!fjordgaardenWitness&&!frisinnWitness&&!rorvikWitness&&!haraldshallenWitness&&!borupgaardWitness&&!oebroFofWitness)||
           !/^\d{4}-\d{2}-\d{2}$/u.test(courseEnd)||!Number.isFinite(Date.parse(courseEnd))||
           !Number.isFinite(timestamp)||timestamp<Date.parse(review.checkedAt)||
           new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(new Date(timestamp))>courseEnd||
@@ -175,6 +180,19 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
     }
     // A dated rate-card age restriction is not a permanent negative.
     // Scope the validity extension solely to the pinned Highland Baths PDF.
+    // Current organized-only access is a finite policy answer, not an
+    // absence of the strength room itself. Keep this one exact named
+    // venue and evidence independent of other gym or city destinations.
+    const publicGymEnd=review.publicGymValidTo;
+    if(publicGymEnd!==undefined){
+      if(available||key!=="gym"||section.id!=="no-baerum-idrettspark-svommehall"||review.sectionId!==section.id||
+        source.url!==review.url||review.url!=="https://www.baerum.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/idrett-idrettsanlegg-og-treningstider2/idrettsanlegg/barum-idrettspark/"||
+        review.digest!=="0de36d55bf16352a486ed6ecad17c6b1b47d94e1e697753424199f8e98d6d680"||
+        proof!=="Innendørshallene er forbehold skolebruk og organisert trening gjennom idrettslag, kretser og forbund."||
+        publicGymEnd!=="2027-03-31"||review.until!=="2027-03-31T22:00:00Z"||
+        !(Date.parse(source.checkedAt)>=Date.parse(review.checkedAt))||!(Date.parse(source.checkedAt)<Date.parse(review.until))||
+        current?.validTo&&current.validTo>publicGymEnd)continue;
+    }
     const agePolicyEnd=review.agePolicyValidTo;
     if(agePolicyEnd!==undefined){
       if(available||key!=="babysim"||section.id!=="is-highland-baths"||review.sectionId!==section.id||
@@ -212,8 +230,25 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
         review.digest==="2a0fd6de93b43621bc327a54bdb032d4d01a354d57451a8bce0bd6dbf0038aec"&&
         proof==="Svømmehallen v/Fræna ungdomsskole Her kan du bare bade, delta på vanngym eller svømme lengder dersom du ønsker det. Vannet er ekstra oppvarmet og det er badstue."&&
         physicalEnd==="2027-03-19"&&review.until==="2027-03-19T23:00:00Z";
+      // Exact separately booked Danish sauna access, not an ordinary
+      // sauna opening schedule or entitlement to general admission.
+      const engholmEvent=section.id==="dk-engholm-svoemmehal"&&
+        review.url==="https://dn-nordsjaelland.dk/kalender/noegensvoemning-i-engholm-badet-2026-2027/2027-01-17/"&&
+        review.digest==="84e49c01fbec8488aa7263a790958b553a02e0781c130d0b30eaa9866a566d4d"&&
+        proof==="Engholm Svømmehal har et 25m bassin og vi har adgang til den ene sauna, men der må ikke laves gus eller sprøjtes med vand på ovnen!"&&
+        physicalEnd==="2027-01-17"&&review.until==="2027-01-17T23:00:00Z";
+      const blovstroedCourse=section.id==="dk-blovstroed-svoemmehal"&&
+        review.url==="https://lofkurser.dk/kurser/motion-sundhed/bevaegelse-i-vand/gyldenspjaet-vandgymnastik-blovstrod-id-54952/"&&
+        review.digest==="a11ece4e4b2b51c9d94da1a944d47339bdf3fce3ba64284d98881c077e2108a4"&&
+        proof==="Der er adgang til sauna og gode parkeringsforhold."&&
+        physicalEnd==="2027-05-28"&&review.until==="2027-05-28T22:00:00Z";
+      const islandsGuest=section.id==="dk-islands-brygge"&&
+        review.url==="https://www.vinterbadbryggen.com/gaester-og-private-arrangement"&&
+        review.digest==="81fa715b41b99e7e959efc85bb96dd6f2e948674a7103f78cfd1a60737c7c6e4"&&
+        proof==="ét til at sidde på i saunaen, og ét til at tørre sig med efterfølgende."&&
+        physicalEnd==="2027-03-31"&&review.until==="2027-03-31T22:00:00Z";
       if(!available||key!=="sauna"||review.sectionId!==section.id||
-        source.url!==review.url||(!smiaPhysical&&!lierPhysical&&!tinglevCourse&&!franaPhysical)||
+        source.url!==review.url||(!smiaPhysical&&!lierPhysical&&!tinglevCourse&&!franaPhysical&&!engholmEvent&&!blovstroedCourse&&!islandsGuest)||
         !(Date.parse(source.checkedAt)>=Date.parse(review.checkedAt))||!(Date.parse(source.checkedAt)<Date.parse(review.until))||
         current?.available!=null)continue;
       if(current?.source&&current.source.url!==source.url)continue;
@@ -235,7 +270,7 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
     if (!proof || (!replaceable(current?.source) && !sameUnknown) || current?.available != null &&
         !(same(current.source) && current.available === available || sameEarlier)) continue;
     const guidance = review.amenityGuidance?.[key];
-    section.amenities[key] = { ...current, available, source, ...((courseEnd||agePolicyEnd)&&{validTo:courseEnd||agePolicyEnd}),
+    section.amenities[key] = { ...current, available, source, ...((courseEnd||agePolicyEnd||publicGymEnd)&&{validTo:courseEnd||agePolicyEnd||publicGymEnd}),
       ...(guidance && (!current?.guidance || current.guidance === guidance) && { guidance }) };
     changed = true;
   }

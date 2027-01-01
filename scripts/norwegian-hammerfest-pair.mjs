@@ -32,6 +32,17 @@ export function hammerfestInEdition(checkedAt) {
 const tidy = t => t.replace(/\s+/gu," ").trim();
 const hash = text => createHash("sha256").update(text).digest("hex");
 const fail = why => { throw Error("Hammerfest reviewed pool evidence: " + why); };
+// Only Isbjørnhallen's separately verified nominal temperature may augment
+// the pinned pool inventory. A different source, value or basin still fails
+// the original exact municipal-hours identity guard.
+function exactHammerfestPools(key,pools,expected) {
+  if(same(pools,expected)) return true;
+  if(key!=="i"||pools.length!==expected.length) return false;
+  const proof=pools[0]?.temperatureSource,stamp=Date.parse(proof?.checkedAt);
+  return proof?.url==="https://www.medley.no/dokumenter/innbydelser/2026/April/20260425HammerfestSLKIsbjOrnsvOmI.pdf" &&
+    Number.isFinite(stamp)&&stamp>=Date.parse("2027-01-01T13:29:03.787Z") &&
+    same(pools,[{...expected[0],temperatureApproximate:27,temperatureSource:{url:proof.url,checkedAt:proof.checkedAt}},...expected.slice(1)]);
+}
 export function hammerfestVenue(market,facility,section) {
   const key=profile.get(facility.id), v=records[key];
   if (!v || market!=="no" || facility.sections.length!==1 || facility.sections[0]!==section ||
@@ -41,7 +52,7 @@ export function hammerfestVenue(market,facility,section) {
       section.website!==v.website || section.address!==v.address || !same(section.location??null,v.point) ||
       section.environment!=="indoor" || section.reservationOnly || section.memberSwimming ||
       section.statusRequired || section.outdoorStatusRequired || section.poolCount!==undefined ||
-      !same(section.pools,v.pools)) return undefined;
+      !exactHammerfestPools(key,section.pools,v.pools)) return undefined;
   return key;
 }
 

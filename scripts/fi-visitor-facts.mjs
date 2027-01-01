@@ -58,11 +58,13 @@ const coolInventorySources = new Set(Object.values(relatedCoolInventories).map((
 // thermal/physical relationship is not fully verified. Its complete
 // basin inventory is independently useful and cannot set hotTub.
 const basinOnlyInventories = {
+  "fi-haukiputaan-uimahalli-vesi-jatuli": ["https://www.ouka.fi/uimahallit/uimahalli-vesi-jatuli", [["Pääallas",25,27],["Allas 2",17,30],["Allas 3",12,28],["Allas 4",6,33],["Kylmävesiallas",undefined,[6,14]]]],
   "fi-toolon-uimahalli": ["https://www.urheiluhallit.fi/hallit/toolo/", [["Pääallas",25,28],["Allas 2",8,30.5],["Allas 3",8,30.5],["Allas 4",6,30.5],["Kahluuallas",3,30],["Kylmävesiallas",2,[6,8]]], "2027-06-30", {count:6,measurements:{url:"https://www.urheiluhallit.fi/hallit/toolo/",checkedAt:"2026-12-10T23:10:00.000Z"}}],
   "fi-urheiluhallit-kallio": ["https://www.urheiluhallit.fi/hallit/kallio/", [["Pääallas",25,27],["Allas 2",12,30],["Vesihieronta-allas",undefined,30],["Kylmävesiallas",undefined,[6,8]]], "2027-06-30", {count:4,measurements:{url:"https://www.urheiluhallit.fi/hallit/kallio/",checkedAt:"2026-12-10T23:10:00.000Z"}}],
   "fi-haapaveden-uimahalli": ["https://www.suomi.fi/palvelut/palvelupiste/haapaveden-uimahalli-haapaveden-kaupunki/595050ae-0a06-474f-ad40-1207ec61b897", [["Pääallas",25,27],["Allas 2",8,27],["Allas 3",7,28],["Kylmäallas",1.8,10]]],
 };
 const coolInventoryAdditions = {
+  "fi-haukiputaan-uimahalli-vesi-jatuli": [{name:"Kylmävesiallas",kind:"leisure",depth:[1.1,1.1],temperature:[6,14]}],
   "fi-toolon-uimahalli": [
     {name:"Kahluuallas",kind:"leisure",length:3,width:2,depth:[0.2,0.2],temperature:[30,30]},
     {name:"Kylmävesiallas",kind:"leisure",length:2,width:2,depth:[0.7,1.4],temperature:[6,8]},
@@ -109,8 +111,89 @@ function appendCoolInventoryBasins(section,entry,source,checkedAt) {
   return true;
 }
 
+// Individually verified outdoor physical inventories. The registered
+// swimming basin count must match the complete owner inventory to
+// support any negative; Uimastadion's unmatched fifth registry basin
+// permits only the explicitly named physical additions, no amenity.
+const outdoorInventoryRules={
+  "fi-kumpulan-maauimala":{
+    website:"https://liikunta.hel.fi/fi/pages/liikuntapaikat/uimahallit",address:"Allastie 1, 00560 Helsinki",
+    url:"https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/uimarannat/maauimalat/kumpulan-maauimala",
+    digest:"46f9f256a2eede9fa808751d0748690e919aba1cb136a64575717b940ff499fd",
+    existing:[["Pääallas","lap",25,27]],extra:[{name:"Lastenallas",kind:"leisure"},{name:"Kahluuallas",kind:"leisure"},{name:"Hyppyallas",kind:"diving",depth:[4.5,4.5]}],negative:true,
+  },
+  "fi-uimastadion-maauimala":{
+    website:"https://palvelukartta.hel.fi/fi/unit/41047",address:"Hammarskjöldintie 5, 00250 Helsinki",
+    url:"https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/uimarannat/maauimalat/uimastadion",
+    digest:"8a9780ef4f94c3c555327e24227f201ecb742c0b3bf4e58ccc83218497a2add6",
+    existing:[["Pääallas","lap",50,27]],extra:[{name:"Lastenallas",kind:"leisure"},{name:"Kahluuallas",kind:"leisure"},{name:"Hyppyallas",kind:"diving",depth:[4.5,4.5]}],
+  },
+  "fi-porin-maauimala":{
+    website:"https://www.pori.fi/vapaa-aika/liikunta/liikuntapaikat/uimahallit-ja-rannat/maauimala/",address:"Metsämiehenkatu 8, 28500 Pori",
+    url:"https://www.pori.fi/vapaa-aika/liikunta/liikuntapaikat/uimahallit-ja-rannat/maauimala/",
+    digest:"93de62c64e60f6a29b5e0995c11e5ba662b387fd69a2e17e1b1dfde7c810127d",
+    existing:[["Pääallas","lap",50,26]],extra:[{name:"Lastenallas 1",kind:"leisure",length:25,width:7,depth:[0.1,0.6]},{name:"Lastenallas 2",kind:"leisure",length:25,width:10,depth:[0.5,1.1]}],negative:true,
+  },
+  "fi-tampereen-maauimala":{
+    website:"https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/tampereen-maauimala",address:"Joukahaisenkatu 7 B, 33540",
+    url:"https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/tampereen-maauimala",
+    digest:"b723ecab720fe8ed11af196e59ef83a22fc3651a22628a60eb3f1b43dbac4358",
+    existing:[["Pääallas","lap",50,27],["Lastenallas","leisure",undefined,30],["Kahluuallas","leisure",undefined,undefined],["Hyppyallas","diving",undefined,27]],extra:[],negative:true,
+  },
+  "fi-ahveniston-maauimala":{
+    website:"https://api.lipas.fi/v1/sports-places/515409",priorWebsite:"https://www.appara.fi/ahveniston-maauimala",address:"Olympiakatu 18-20, 13130 Hämeenlinna",
+    url:"https://www.appara.fi/ahveniston-maauimala",digest:"dc15ddd403f212f0b5cd414834ea8c525f07d8466044442236956d962a6781ce",
+    existing:[["Pääallas","lap",50,25]],alternateMainTemperature:26,extra:[],negative:true,
+  },
+  "fi-otanmaen-maauimala":{
+    website:"https://kajaani.fi/kulttuuri-ja-liikunta/liikunta/ulkoliikuntapaikat/otanmaen-maauimala/",address:"Rullaajantie 4, 88200 OTANMÄKI",
+    url:"https://kajaani.fi/kulttuuri-ja-liikunta/liikunta/ulkoliikuntapaikat/otanmaen-maauimala/",
+    digest:"f663b89b5c47fd1f1126d6a159881605f61504227a6f3200590aea77f805b070",
+    existing:[["Pääallas","lap",25,26]],extra:[{name:"Lasten allas",kind:"leisure",depth:[0.2,1]}],
+    priorChildTemperature:{temperature:[24,26],temperatureSource:{url:"https://kajaani.fi/en/culture-and-sports/sports/outdoor-sports-facilities/otanmaki-outdoor-swimming-pool/",checkedAt:"2026-12-12T23:37:00.000Z"}},negative:true,
+  },
+  "fi-monninkylan-maauimala":{
+    website:"https://askola.fi/vapaa-aika-ja-kulttuuri/liikunta/maauimala/",address:"Helkamäentie 32, 07230 Monninkylä",
+    url:"https://askola.fi/visitaskola/luontoon/uimaan/",digest:"1c4cb7699b596a4533def4b9a9588398dab6843595042df350b927e24046ad83",
+    existing:[["Pääallas","lap",25,undefined]],extra:[{name:"Lastenallas",kind:"leisure"}],
+  },
+};
+function exactOutdoorInventoryRule(section,entry){
+  const r=outdoorInventoryRules[section.id];
+  if(!r||!entry.outdoorInventory||entry.sectionId!==section.id||section.environment!=="outdoor"||section.reservationOnly||
+      (section.website!==r.website&&section.website!==r.priorWebsite)||section.address!==r.address||entry.url!==r.url||entry.digest!==r.digest||section.poolCount!==undefined||
+      !r.existing.every(([name,kind,length,temp])=>section.pools?.some(p=>p.kind===kind&&(sameCoolInventoryPool(p,[name,length,temp])||r.alternateMainTemperature!==undefined&&sameCoolInventoryPool(p,[name,length,r.alternateMainTemperature])))))return undefined;
+  return r;
+}
+function appendOutdoorInventory(section,entry,checkedAt){
+  const r=exactOutdoorInventoryRule(section,entry);
+  if(!r||!r.extra.length||section.sources.poolMeasurements||dateIn({checkedAt})>"2027-06-30")return false;
+  // The older Otanmäki seed retains independently sourced child water
+  // characteristics. Current geometry may be added without removing
+  // that proof, or without restoring it to runtime if already absent.
+  if(r.priorChildTemperature&&section.pools.length===r.existing.length+1){
+    const child=section.pools.find(p=>p.name===r.extra[0].name);
+    if(!isDeepStrictEqual(child,{name:r.extra[0].name,kind:r.extra[0].kind,...r.priorChildTemperature}))return false;
+    child.depth=[...r.extra[0].depth];section.sources.poolMeasurements={url:entry.url,checkedAt:entry.checkedAt};return true;
+  }
+  if(section.pools.length!==r.existing.length)return false;
+  section.pools.push(...structuredClone(r.extra));
+  section.sources.poolMeasurements={url:entry.url,checkedAt:entry.checkedAt};
+  return true;
+}
+function exactOutdoorNegative(section,entry,key,negativeEnd){
+  const r=exactOutdoorInventoryRule(section,entry);
+  return key==="hotTub"&&negativeEnd==="2027-06-30"&&r?.negative===true&&section.pools.length===r.existing.length+r.extra.length&&
+    r.extra.every(expected=>section.pools.some(p=>isDeepStrictEqual(p,expected)||r.priorChildTemperature&&isDeepStrictEqual(p,{...expected,...r.priorChildTemperature})));
+}
+
 function sameAddress(section, review) {
   if ((section.address ?? null) === review.address) return true;
+  if(review.section==="fi-allas-pool"&&review.address==="Katajanokanlaituri 2, 00160 Helsinki"&&
+      section.address==="Katajanokanlaituri 2 A, 00160 Helsinki"&&section.website==="https://allaspool.fi/"&&
+      review.entries.some(e=>e.url==="https://www.allaspool.fi/uima-altaat/"&&
+        e.digest==="c98e79cb9b3f3fc67b4dafa9b52e8c0acd5f80f4ece70927adad739ef64d0ae1"))return true;
+
   // Eskola's own complete safety/current waterside inventories use 9,
   // while the same municipality's current sports directory/production
   // uses 11 for the same named maauimala. Do not equate other addresses.
@@ -149,6 +232,24 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
   const renewing = prior => rechecked && prior?.url === entry.url &&
     Date.parse(prior.checkedAt) >= Date.parse(entry.checkedAt) && Date.parse(prior.checkedAt) < Date.parse(checkedAt);
   let changed = false;
+
+  // Existing named Allas seawater basin, exact prior operator geometry
+  // source and completed three-basin installation. Restoring its
+  // dimensions must not restore a legacy 0–22 nominal temperature range
+  // as a fixed water temperature, or alter the two other basins.
+  if(entry.allasSeaGeometry&&entry.sectionId==="fi-allas-pool"&&section.id===entry.sectionId&&
+      section.website==="https://allaspool.fi/"&&section.address==="Katajanokanlaituri 2 A, 00160 Helsinki"&&
+      entry.url==="https://www.allaspool.fi/uima-altaat/"&&entry.digest==="c98e79cb9b3f3fc67b4dafa9b52e8c0acd5f80f4ece70927adad739ef64d0ae1"&&
+      section.environment==="outdoor"&&section.poolCount===undefined&&section.pools?.length===3&&
+      isDeepStrictEqual(section.sources.poolMeasurements,{url:"https://www.allaspool.fi/en/pools/",checkedAt:"2026-12-12T09:55:00.000Z"})&&
+      section.pools[0].name==="Lämminvesiallas"&&section.pools[0].length===25&&section.pools[0].kind==="lap"&&
+      section.pools[2].name==="Lastenallas"&&section.pools[2].length===17&&section.pools[2].kind==="leisure"){
+    const sea=section.pools[1];
+    if(sea.name==="Merivesiallas"&&sea.kind==="leisure"&&(sea.length===undefined||sea.length===11)&&
+        !sea.quantity&&sea.depth===undefined&&sea.depthMaximum===undefined&&sea.depthApproximate===undefined&&sea.swimLength===undefined){
+      sea.length=11;sea.depth=[1.8,1.8];section.sources.poolMeasurements={url:entry.url,checkedAt:entry.checkedAt};changed=true;
+    }
+  }
   // A dated review such as Katinkulta must match its original source.
   // Some older saunas have no review date. Require their exact timetable
   // link and no newer evidence before withdrawing expired announcements.
@@ -219,6 +320,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
     section.notices.push({ from, ...(to && { to }), ...(ongoing === true && { ongoing }), text, url: entry.url });
     changed = true;
   }
+  if (entry.outdoorInventory && appendOutdoorInventory(section,entry,checkedAt)) changed=true;
   if ((entry.completeCoolInventory||entry.basinInventoryOnly) && appendCoolInventoryBasins(section,entry,source,checkedAt)) changed=true;
   for (const [key, available] of Object.entries(entry.basinInventoryOnly ? {} : entry.amenities ?? {})) {
     const prior = section.amenities[key];
@@ -229,8 +331,15 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
     // bound on rechecks or overwrite an independently established activity.
     const kemiExistingBubble = entry.url === "https://www.kemi.fi/tiedotteet/kemin-uuden-uimahallin-hankesuunnittelu-valmistui/" &&
       section.id === "fi-kemin-uimahalli" && key === "hotTub";
-    if (entry.positiveProofThrough !== undefined && (!kemiExistingBubble || entry.courseValidTo !== undefined ||
-        entry.negativeProofThrough !== undefined || entry.positiveProofThrough !== "2027-04-30")) continue;
+    const siilasPhysicalSauna = entry.url === "https://lappi.metsastajaliitto.fi/kilpailut/hirvenhiihdon-sm-kilpailut-2026/kilpailuohjeet" &&
+      entry.digest==="98e5de2d19542fedb6619b61f13c2747462120ecce27deedfd7e7e2cc8e09fbe" &&
+      section.id==="fi-siilashallin-uimahalli" && key==="sauna" && section.environment==="indoor" &&
+      section.address==="Siilastie 20, 99600 SODANKYLÄ" &&
+      section.website==="https://www.sodankyla.fi/vapaa-aika-ja-hyvinvointi/liikunta/sisaliikuntapaikat/";
+    if (entry.positiveProofThrough !== undefined && (entry.courseValidTo !== undefined ||
+        entry.negativeProofThrough !== undefined ||
+        !(kemiExistingBubble && entry.positiveProofThrough === "2027-04-30" ||
+          siilasPhysicalSauna && entry.positiveProofThrough === "2027-03-31"))) continue;
     const courseEnd = entry.courseValidTo ?? entry.positiveProofThrough;
     // A negative proof horizon is a review-by date, not an asserted change
     // date. Retain the source timestamp for a dated baby-swim pause and the
@@ -238,6 +347,12 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
     // exact current Mustikkamaa winter-swim offer. Expired
     // evidence becomes unknown; unchanged historical evidence cannot renew it.
     const negativeEnd = entry.negativeProofThrough;
+    const solbackaPoolLadder = entry.adaptedAccessPair === "fi-solbackan-uima-allas" &&
+      entry.url === "https://www.sipoo.fi/fi/vapaa-aika-ja-nuoret/liikunta/ohjatut-liikuntaryhmat/" &&
+      entry.digest === "9651b7ceb4708d88e136229a367334321a196ff20d4a617015594548194426ef" &&
+      section.id === "fi-solbackan-uima-allas" && key === "accessible" &&
+      section.website === "https://www.solbacka.fi/" && section.address === "Massbyntie 101, 01150 Söderkulla" &&
+      section.environment === "indoor" && section.reservationOnly === true && negativeEnd === "2027-04-02";
     const espooCouncil = entry.url === "https://espoo.oncloudos.com/cgi/DREQUEST.PHP?id=20261606-3&page=meetingitem";
     const espooConfiguration = espooCouncil &&
       (key === "divingTower" && ["fi-espoonlahden-uimahalli", "fi-matinkylan-uimahalli"].includes(section.id) ||
@@ -262,6 +377,25 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       section.id === "fi-eskolan-maauimala" && key === "sauna" && section.environment === "outdoor" &&
       section.website === "https://kannus.fi/vapaa-aika/liikunta/liikuntapaikat-ja-tilat/" &&
       ["Leppilammentie 9, 69150 Eskola","Leppilammentie 11, 69150 Eskola"].includes(section.address) && negativeEnd === "2027-05-31";
+    const ouluTower = key==="divingTower" && negativeEnd==="2027-06-30" &&
+      section.environment==="indoor" && (
+        section.id==="fi-raatin-uimahalli" && section.address==="Raatintie 2, 90100 OULU" &&
+        section.website==="https://www.ouka.fi/uimahallit/raatin-uimahalli" && entry.url===section.website &&
+        entry.digest==="a387d22ca5c471e5f9752d913bb6092fc52f298a735453aa2b3a5ad51b8ce8d5" &&
+        section.pools?.length===5 && section.pools.filter(p=>p.length===25).length===2 ||
+        section.id==="fi-linnanmaan-uimahalli" && section.address==="Virkakuja 1, 90570" &&
+        section.website==="https://www.ouka.fi/uimahallit/linnanmaan-uimahalli" && entry.url===section.website &&
+        entry.digest==="bba37c3779e49cb94ec04f125dbc3ab6314859e20d0dfd421eb364258ac47664" &&
+        section.pools?.length===4 && section.pools.some(p=>p.name==="Pääallas"&&p.length===25));
+    const allasOutdoorWhirlpool = key==="hotTub" && negativeEnd==="2027-06-30" &&
+      section.id==="fi-allas-pool" && section.environment==="outdoor" && section.website==="https://allaspool.fi/" &&
+      section.address==="Katajanokanlaituri 2 A, 00160 Helsinki" &&
+      entry.url==="https://www.allaspool.fi/uima-altaat/" &&
+      entry.digest==="c98e79cb9b3f3fc67b4dafa9b52e8c0acd5f80f4ece70927adad739ef64d0ae1" &&
+      section.poolCount===undefined && section.pools?.length===3 &&
+      section.pools.some(p=>p.name==="Lämminvesiallas"&&p.length===25&&isDeepStrictEqual(p.temperature,[27,27])) &&
+      section.pools.some(p=>p.name==="Merivesiallas"&&(p.length===undefined||p.length===11)) &&
+      section.pools.some(p=>p.name==="Lastenallas"&&p.length===17&&isDeepStrictEqual(p.temperature,[27,27]));
     const lahtiInventory = entry.url === "https://www.lahti.fi/app/uploads/2026/05/lahden-vesiliikuntakeskus-hankesuunnitelma-11022026.pdf";
     const lahtiConfiguration = lahtiInventory &&
       (key === "hotTub" && ["fi-kivimaan-uimahalli", "fi-nastolan-uimahalli", "fi-saksalan-uimahalli"].includes(section.id) ||
@@ -277,11 +411,11 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       negativeEnd===(exactCoolInventory[2]??"2027-06-30") && section.environment==="indoor" &&
       (!coolInventoryAdditions[section.id] || section.poolCount===undefined) && section.pools?.length===exactCoolInventory[1].length &&
       exactCoolInventory[1].every(expected=>section.pools.some(p=>sameCoolInventoryPool(p,expected)));
-    if (negativeEnd !== undefined && (available !== false || !((seasonalBabySwim && !lahtiInventory && !liprakkaInventory && !coolInventorySource) || espooConfiguration || laguuniWinterOffer || lahtiConfiguration || liprakkaConfiguration || coolConfiguration || kamppiCurrentGym || orivesiSeparateGym || eskolaCitySite) ||
+    if (negativeEnd !== undefined && (available !== false || !((seasonalBabySwim && !lahtiInventory && !liprakkaInventory && !coolInventorySource) || espooConfiguration || laguuniWinterOffer || lahtiConfiguration || liprakkaConfiguration || coolConfiguration || kamppiCurrentGym || orivesiSeparateGym || eskolaCitySite || ouluTower || allasOutdoorWhirlpool || exactOutdoorNegative(section,entry,key,negativeEnd) || solbackaPoolLadder) ||
         entry.sectionId !== section.id || !/^\d{4}-\d{2}-\d{2}$/u.test(negativeEnd) ||
         !Number.isFinite(Date.parse(negativeEnd)) || prior?.validTo && prior.validTo !== negativeEnd)) continue;
     const negativeExpired = negativeEnd && dateIn({checkedAt}) > negativeEnd;
-    if (courseEnd !== undefined && (!available || !(["classes", "babysim"].includes(key) || kemiExistingBubble && entry.positiveProofThrough !== undefined) ||
+    if (courseEnd !== undefined && (!available || !(["classes", "babysim"].includes(key) || (kemiExistingBubble || siilasPhysicalSauna) && entry.positiveProofThrough !== undefined) ||
         entry.sectionId !== section.id || !/^\d{4}-\d{2}-\d{2}$/u.test(courseEnd) ||
         !Number.isFinite(Date.parse(courseEnd)) || dateIn({checkedAt}) > courseEnd ||
         prior?.validTo && prior.validTo !== courseEnd)) continue;

@@ -23058,6 +23058,19 @@ function enrichFyrishovClosure(closure, project, previousClosure, today) {
   return updates.length ? { ...closure, text: [closure.text, ...updates].join(" "), url: fyrishovRenovationUrl } : closure;
 }
 
+// Källan's old JSON-LD location can override the exact registered destination.
+// Correct only the previously confirmed stale fingerprint before field-level
+// source ownership checks, as well as when carrying a last known fallback.
+function correctKallanDestination(facility,venue){
+  if(venue.id!=="kallan-hotell-spa"||facility?.sections[0]?.id!==venue.id)return facility;
+  const section=facility.sections[0];
+  const staleAddress=section.address==="Kallsjövägen 26";
+  const staleLocation=section.location?.[0]===64.9059&&section.location?.[1]===19.4795;
+  return staleAddress||staleLocation?{...facility,sections:[{...section,
+    ...(staleAddress&&{address:venue.address}),
+    ...(staleLocation&&{location:[...venue.location]})
+  }]}:facility;
+}
 export function parseRegistered(venue, opening, facts, today, checkedAt, specialHours, previousSection, hoursCalendar, eveningHtml) {
   const hoursUrl = new URL(venue.hoursUrl ?? venue.url, venue.url).href;
   const factsUrl = new URL(venue.factsUrl ?? venue.url, venue.url).href;
@@ -23399,7 +23412,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   };
   // Treat and Källan pool-water sources use the page already fetched for registered
   // swim/spa hours; reuse that response and never add another network read.
-  if(venue.id === "kallan-hotell-spa")return applyKallanWaterProvenance(facility, previousSection, checkedAt, hoursUrl === venue.url ? opening : factsUrl === venue.url ? facts : undefined);
+  if(venue.id === "kallan-hotell-spa")return applyKallanWaterProvenance(correctKallanDestination(facility,venue), previousSection, checkedAt, hoursUrl === venue.url ? opening : factsUrl === venue.url ? facts : undefined);
   return venue.id === "skonhetsfabriken-the-treat"
     ? applyTreatWaterProvenance(facility, previousSection, checkedAt, hoursUrl === venue.url ? opening : factsUrl === venue.url ? facts : undefined)
     : facility;
@@ -24505,17 +24518,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           today, stamp, fetchOfficial, trySource, readStenungsbadenSessions);
         facility = { ...facility, sections: [reviewed] };
       }
-      if (facility && venue.id === "kallan-hotell-spa") {
-        const section = facility.sections[0];
-        // Correct only the known obsolete address and pin, including during an outage.
-        // The operator identifies the venue as Åmliden 70; keep any unrelated current facts.
-        const staleAddress = section.address === "Kallsjövägen 26";
-        const staleLocation = section.location?.[0] === 64.9059 && section.location?.[1] === 19.4795;
-        if (staleAddress || staleLocation) facility = { ...facility, sections: [{ ...section,
-          ...(staleAddress && { address: venue.address }),
-          ...(staleLocation && { location: [...venue.location] }),
-        }] };
-      }
+      if (facility && venue.id === "kallan-hotell-spa") facility=correctKallanDestination(facility,venue);
       if (facility && venue.format === "clarionOstersundTickets") {
         const [section] = facility.sections;
         const amended = await collectOstersundTickets(section, previousSection, today, stamp, fetchOfficial, trySource);

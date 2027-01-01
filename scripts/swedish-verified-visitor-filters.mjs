@@ -1,5 +1,10 @@
 import { collectElementsStockholmWater } from "./swedish-elements-stockholm-water.mjs";
 import { collectAkerbladsWater } from "./swedish-akerblads-water.mjs";
+import { collectScandicRivertonBuildingAccess } from "./swedish-scandic-riverton-building-access.mjs";
+import { collectOtherHotelBuildingAccess } from "./swedish-other-hotel-building-access.mjs";
+import { collectStrawberryBuildingAccess } from "./swedish-strawberry-building-access.mjs";
+import { collectViitalizeBuildingAccess } from "./swedish-viitalize-building-access.mjs";
+import { collectVanaBuildingAccess } from "./swedish-vana-building-access.mjs";
 import { collectMarinaBuildingAccess } from "./swedish-marina-building-access.mjs";
 import { collectHogboBuildingAccess } from "./swedish-hogbo-building-access.mjs";
 import { collectKustBuildingAccess } from "./swedish-kust-building-access.mjs";
@@ -1176,6 +1181,11 @@ export async function collectVerifiedSwedishFilters(facility, previous, stamp, f
   facility = await collectRamundbergetRelax(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectSportsClubRelax(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectKlaralvenRelax(facility, previous, stamp, fetchOfficial, tryOptional);
+  facility = await collectScandicRivertonBuildingAccess(facility, previous, stamp, fetchOfficial, tryOptional);
+  facility = await collectOtherHotelBuildingAccess(facility, previous, stamp, fetchOfficial, tryOptional);
+  facility = await collectStrawberryBuildingAccess(facility, previous, stamp, fetchOfficial, tryOptional);
+  facility = await collectViitalizeBuildingAccess(facility, previous, stamp, fetchOfficial, tryOptional);
+  facility = await collectVanaBuildingAccess(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectMarinaBuildingAccess(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectHogboBuildingAccess(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectKustBuildingAccess(facility, previous, stamp, fetchOfficial, tryOptional);

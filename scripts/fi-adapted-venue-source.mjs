@@ -1,5 +1,6 @@
 import {createHash} from "node:crypto";
 import {load} from "cheerio";
+import {extractText} from "unpdf";
 import {nordicPageFingerprint} from "./nordic-page-fingerprint.mjs";
 import {fetchSourceResponse,readSourceResponse} from "./source-response.mjs";
 
@@ -16,6 +17,44 @@ const registryRows=["Esteetön pysäköintimahdollisuus","Esteetön sisäänpä�
 // University of Jyväskylä, CC BY 4.0. In each case preserve the exact scope
 // and corroborate today's venue identity/continued facilities independently.
 export const adaptedAccessSpecs={
+  "fi-solbackan-uima-allas":{
+    name:"Solbackan uima-allas",owner:"Fastighets Ab Sibbo Solbacka",code:"753",address:"Massbyntie 101, 01150 Söderkulla",
+    website:"https://www.solbacka.fi/",point:[60.2979834691274,25.297428707877998],environment:"indoor",reservationOnly:true,
+    kind:"municipal-pool-ladder-html",available:false,negativeProofThrough:"2027-04-02",
+    url:"https://www.sipoo.fi/fi/vapaa-aika-ja-nuoret/liikunta/ohjatut-liikuntaryhmat/",
+    primaryTitle:"Ohjatut liikuntaryhmät - Sipoo - Sibbo",primaryHeading:"Ohjatut liikuntaryhmät",
+    poolHeading:"Solbackan uima-allas (Massbyntie 101)",
+    primaryEvidence:["Huom! Jyrkät tikkaat altaaseen, joten ei sovellu liikuntarajoitteisille.","Syyskausi 7.9.2026-27.11.2026 Kevätkausi 11.1.2027-2.4.2027"],
+    supplement:"https://www.solbacka.fi/uima-allas",secondaryTitle:"Uima-allas | solbacka",
+    evidence:["Uimahalli vuokrataan ryhmille, joilla on oma vetäjä ja valvoja. Eripituiset käyttöoikeussopimukset ovat mahdollisia. Ne voivat vaihdella yhdestä tunnista monta viikkotuntia käsittäviin vuosisopimuksiin.","Uima-allas on 4,8x20 metriä ja soveetuu 20 hengelle. Syvyys vaihtelee matalan pään 1,2 metristä, syvään pään 2,0 metriin. Keskiosa on 1,5 metriä syvä. Vedenlämpötila on 28 astetta."],
+    note:"Sipoon kunnan kevään 2027 vesijumppatiedon mukaan altaaseen johtavat jyrkät tikkaat, eikä allas siksi sovellu liikuntarajoitteisille. Tämä koskee altaaseen pääsyä, ei muita rakennuksen tiloja tai kaikkia vammaryhmiä. Kunnan ohjelma on voimassa 2.4.2027 asti; varmista myöhempi tilanne suoraan tilan ylläpitäjältä.",
+  },
+  "fi-scandic-aulangon-kylpyla":{
+    name:"Scandic Aulangon kylpylä",owner:"",code:"109",address:"Aulangontie 93, 13220 Hämeenlinna",
+    website:"https://www.scandichotels.com/fi/hotellit/scandic-aulanko/kylpyla",point:[61.02266341180704,24.44277758239621],
+    environment:"mixed",kind:"dated-spa-lobby-route-html",
+    url:"https://www.vihreat.fi/puoluekokous-2025-esteettomyys/",
+    primaryTitle:"Puoluekokous 2025 - esteettömyys - Vihreät",primaryHeading:"Puoluekokous 2025 – esteettömyys",
+    primaryEvidence:["Hotellin sisäänkäynnissä on portaiden yhteydessä luiska (kuva hotellin sivuilta). Hotellin aula on rakennuksen 3. kerroksessa. Kulku kokoussaliin on 2. kerroksen kautta. Kerroksia yhdistää kaksi hissiä: aulasta tullessa ensimmäisen vapaa kulkuaukko on 890 mm ja korin syvyys 1550 mm, vapaa leveys 1230 mm, jälkimmäisessä vapaa kulkuaukko on 800 mm ja korin syvyys 1200 mm sekä vapaa leveys 850 mm. 2. kerroksesta saavutaan yhdyskäytävän kautta kylpylän aulaan, josta pääsee luiskaa pitkin kokouksen ilmoittautumisaulaan.",
+      "Kokoussali eli Aulanko-areena on hotellin lisäsiivessä (ajo Aulangonkujan kautta), jossa sijaitsee hotellin kylpylä. Lisäsiiven parkkialueelta pääsee kokoukseen suoraan tarvitsematta kulkea hotellin sisätilojen kautta."],
+    supplement:"https://www.scandichotels.com/fi/hotellit/scandic-aulanko/erityistarpeet",
+    secondaryTitle:"Esteettömyys Scandic Aulanko -hotellissa",secondaryHeading:"Esteettömyys Scandic Aulanko -hotellissa",
+    evidence:["Pääsisäänkäynnillä on tuloramppi tai hissi pyörätuolille.","Käytettävissä on vähintään yksi hissi, jonka oven leveys on 80 cm"],
+    operatorTitle:"Kylpylä Scandic Aulanko | Scandic Hotels",operatorHeading:"Kylpylä Scandic Aulanko",
+    operatorEvidence:["liikunnan ja tapahtumien monitoimimaailma Aulanko Areena.","kylpylän vastaanoton yhteydessä sijaitsevaa golfsimulaattoria."],
+    note:"Vuoden 2025 esteettömyysohje kuvaa kulun hotellin sisäänkäynnin luiskalta hissien kautta 2. kerroksen yhdyskäytävää pitkin kylpylän aulaan. Hissien oviaukot olivat 89 ja 80 cm. Scandicin nykyinen sivu vahvistaa hotellin pyörätuolille soveltuvan sisäänkäyntiluiskan tai hissin ja vähintään 80 cm hissin oviaukon. Varmista nykyinen reitti ja hissien toimivuus hotellilta. Esteetöntä pääsyä allas-, pesu- tai saunatiloihin ei tällä tiedolla vahvisteta.",
+  },
+  "fi-kylpyla-scandic-laajavuori":{
+    name:"Kylpylä Scandic Laajavuori",owner:"",code:"179",address:"Laajavuorentie 30, 40740 Jyväskylä",
+    website:"https://www.scandichotels.com/fi/hotellit/scandic-laajavuori/kylpyla",point:[62.2597232806606,25.6986562930026],
+    environment:"indoor",kind:"municipal-manager-pdf",
+    url:"https://www.jyvaskyla.fi/sites/default/files/2025-11/vammaisneuvoston_poytakirja_28.10.2025.pdf",
+    primaryDigest:"6c93186cda0a2a145771c72a8fa2d0f74c411cb99c9bc4f6f2c8e8cd01c938e1",
+    supplement:"https://www.scandichotels.com/fi/hotellit/scandic-laajavuori/kylpyla",
+    secondaryTitle:"Scandic Laajavuoren kylpylä Jyväskylässä | Scandic Hotels",secondaryHeading:"Scandic Laajavuoren kylpylä",
+    evidence:["800 m2 allasosastolta löytyy erilaisia altaita kuntouintialtaasta hemmottelevaan lämpimään vesilaguuni altaaseen ja porealtaisiin."],
+    note:"Jyväskylän vammaisneuvoston 28.10.2025 pöytäkirjaan kirjatussa hotellin johtajan 25.9.2025 vastauksessa kerrotaan, että kylpylän esteettömyyspukuhuoneita parannettiin kesällä 2025 ja tehtiin uusia kulkuaukkoja. Tieto koskee kylpylän pukuhuoneiden kulkua, ei esteetöntä pääsyä altaisiin tai kaikkiin saunoihin. Varmista nykyiset kulkureitit ja tarvitsemiesi apuvälineiden saatavuus kylpylästä.",
+  },
   "fi-riihimaen-maauimala":{
     name:"Riihimäen maauimala",owner:"Riihimäki",code:"694",address:"Salpausseläntie 16, 11100 Riihimäki",
     website:"https://www.riihimaki.fi/ela-ja-voi-hyvin/liikunta/ulkoliikuntapaikat/maauimala/",point:[60.7416146574165,24.7684653288837],
@@ -314,6 +353,20 @@ export function adaptedAccessPairFingerprint(id,url,data){
       !$("main a[href]").toArray().some(el=>el.attribs.href==="https://www.jarvela.fi/"&&visible($,$(el))))
       throw Error("Järvelä's municipal accessibility statement or exact venue changed");
     first=primary.digest;
+  }else if(r.kind==="municipal-pool-ladder-html"){
+    const primary=nordicPageFingerprint(data.primary,r.url),$=load(data.primary),heading=$("h4").filter((_,el)=>norm($(el).text())===r.poolHeading);
+    if(primary.canonical!==r.url||primary.title!==r.primaryTitle||!primary.headings.includes(r.primaryHeading)||
+       !visible($,heading)||!visible($,heading.next("p"))||norm(heading.next("p").text())!==r.primaryEvidence[0]||
+       !visible($,$("p").filter((_,el)=>norm($(el).text())===r.primaryEvidence[1])))
+      throw Error("Solbacka current pool-specific ladder or programme scope changed");
+    first=hash([primary.canonical,primary.title,r.primaryHeading,r.poolHeading,r.primaryEvidence]);
+  }else if(r.kind==="dated-spa-lobby-route-html"){
+    const primary=nordicPageFingerprint(data.primary,r.url),$=load(data.primary);
+    if(primary.canonical!==r.url||primary.title!==r.primaryTitle||
+       !visible($,$("h2").filter((_,el)=>norm($(el).text())===r.primaryHeading))||
+       !r.primaryEvidence.every(v=>primary.text.includes(v)&&visible($,$("p").filter((_,el)=>norm($(el).text())===v))))
+      throw Error("Aulanko dated physical lobby route changed");
+    first=hash([primary.canonical,primary.title,r.primaryHeading,r.primaryEvidence]);
   }else if(r.kind==="dated-outdoor-level-html"){
     const primary=nordicPageFingerprint(data.primary,r.url),$=load(data.primary),dated=$('head meta[property="article:published_time"]');
     if(primary.canonical!==r.url||primary.title!==r.primaryTitle||!primary.headings.includes(r.primaryHeading)||dated.length!==1||
@@ -407,6 +460,13 @@ export function adaptedAccessPairFingerprint(id,url,data){
        !r.primaryEvidence.every(v=>primary.text.includes(v))||!dates.length||!dates.some(el=>visible($,$(el))))
       throw Error("Viola-koti dated adapted water exercise or facility changed");
     first=hash([primary.digest,r.primaryPublished]);
+  }else if(r.kind==="municipal-manager-pdf"){
+    // The signed 2025 city council minutes record the manager's dated
+    // confirmation of completed changing-room adaptations, not a future plan.
+    // Pin the complete reviewed document text; PDF metadata may vary.
+    // Retain neither raw PDF nor participant data.
+    if(data.primary!==r.primaryDigest)throw Error("Laajavuori signed manager response changed");
+    first=hash([r.url,r.primaryDigest]);
   }else if(r.kind==="municipal-pdf"){
     // The authority's 2023 physical access guide has reviewed exact bytes.
     // PDF pages are never retained in the catalogue or a fixture. Current
@@ -426,6 +486,32 @@ export function adaptedAccessPairFingerprint(id,url,data){
      !r.evidence.every(v=>secondary.text.includes(v)))throw Error("Adapted venue current official evidence changed");
   if(r.kind==="lipas-neva"&&(secondary.canonical!==r.supplement||secondary.title!=="Neva-Lyly - Willi Karvia"||
     !secondary.headings.includes("Neva-Lyly")))throw Error("Neva-Lyly current local tourism identity changed");
+  if(r.kind==="municipal-pool-ladder-html"){
+    const $=load(data.secondary);
+    if(secondary.canonical!==r.supplement||secondary.title!==r.secondaryTitle||
+       !r.evidence.every(v=>visible($,$("p").filter((_,el)=>norm($(el).text())===v))))
+      throw Error("Solbacka exact current rented pool changed");
+    return hash([first,secondary.canonical,secondary.title,r.evidence]);
+  }
+  if(r.kind==="dated-spa-lobby-route-html"){
+    const $=load(data.secondary);
+    if(secondary.canonical!==r.supplement||secondary.title!==r.secondaryTitle||!secondary.headings.includes(r.secondaryHeading)||
+       !r.evidence.every(v=>secondary.text.includes(v)&&visible($,$("li").filter((_,el)=>norm($(el).text())===v)))||
+       typeof data.operator!=="string"||data.operator.length>3_000_000)
+      throw Error("Aulanko current accessible entrance or lift not corroborated");
+    const operator=nordicPageFingerprint(data.operator,r.website);
+    if(operator.canonical!==r.website||operator.title!==r.operatorTitle||!operator.headings.includes(r.operatorHeading)||
+       !r.operatorEvidence.every(v=>operator.text.includes(v)))throw Error("Aulanko current exact spa changed");
+    return hash([first,secondary.canonical,secondary.title,r.secondaryHeading,r.evidence,operator.canonical,operator.title,r.operatorHeading,r.operatorEvidence]);
+  }
+  if(r.kind==="municipal-manager-pdf"){
+    const $=load(data.secondary);
+    if(secondary.canonical!==r.supplement||secondary.title!==r.secondaryTitle||!secondary.headings.includes(r.secondaryHeading)||
+       !visible($,$("h1").filter((_,el)=>norm($(el).text())===r.secondaryHeading))||
+       !r.evidence.every(v=>$("p").toArray().some(el=>visible($,$(el))&&norm($(el).text()).includes(v))))
+      throw Error("Laajavuori current spa identity changed");
+    return hash([first,secondary.canonical,secondary.title,r.secondaryHeading,r.evidence]);
+  }
   if(r.kind==="dated-outdoor-level-html"){
     const $=load(data.secondary);
     if(secondary.canonical!==r.supplement||secondary.title!==r.secondaryTitle||!secondary.headings.includes(r.secondaryHeading)||
@@ -497,19 +583,28 @@ export async function readAdaptedAccessPair(id,url,fetchImpl){
     if(type==="application/pdf"){
       const bytes=await readSourceResponse(response,"bytes");
       if(bytes.length>1_500_000||bytes.length<5||Buffer.from(bytes.subarray(0,5)).toString()!=="%PDF-")
-        throw Error("Unexpected Kasnäs access document");
+        throw Error(r.kind==="municipal-pdf"?"Unexpected Kasnäs access document":"Unexpected adapted venue access document");
+      if(r.kind==="municipal-manager-pdf"){
+        const {text,totalPages}=await extractText(new Uint8Array(bytes),{mergePages:false});
+        if(totalPages!==4||!Array.isArray(text)||text.length!==4||text.some(p=>!norm(p)))
+          throw Error("Unexpected Laajavuori signed minutes pages");
+        return hash(text.map(norm));
+      }
       return createHash("sha256").update(bytes).digest("hex");
     }
     return readSourceResponse(response,"html");
   };
-  return {primary:await read(r.url,r.kind==="municipal-pdf"?"application/pdf":r.kind.startsWith("lipas")?"application/json":"text/html"),
-    secondary:await read(r.supplement,"text/html"),...(["municipal-spa-access-html","municipal-pdf","municipal-award-html","municipal-tourism-interview-html"].includes(r.kind)?{operator:await read(r.website,"text/html")}:{} )};
+  return {primary:await read(r.url,["municipal-pdf","municipal-manager-pdf"].includes(r.kind)?"application/pdf":r.kind.startsWith("lipas")?"application/json":"text/html"),
+    secondary:await read(r.supplement,"text/html"),...(["dated-spa-lobby-route-html","municipal-spa-access-html","municipal-pdf","municipal-award-html","municipal-tourism-interview-html"].includes(r.kind)?{operator:await read(r.website,"text/html")}:{} )};
 }
 
 
 // The two observations per review were completed at these times; never
 // advance the initial proof timestamp on an offline catalogue build.
 const reviewed={
+  "fi-solbackan-uima-allas":["2027-01-01T13:35:16.613Z","9651b7ceb4708d88e136229a367334321a196ff20d4a617015594548194426ef"],
+  "fi-scandic-aulangon-kylpyla":["2027-01-01T13:27:40.068Z","d293ea2e048f51c54e501e2f36b84a9c0bcb71046959c6c56204cc2a394490ff"],
+  "fi-kylpyla-scandic-laajavuori":["2027-01-01T13:23:05.595Z","3ec7d498ff94e2c1e5160bfb3c334e7566196549566d0c90f8e63402b59c7116"],
   "fi-riihimaen-maauimala":["2027-01-01T13:07:59.746Z","06f22dff0abf6425582ee9029a06eff557e8ee7788bced0b425130bad50eda51"],
   "fi-villa-vihta-ikaalinen":["2027-01-01T13:03:20.670Z","d2f3cab208cb874e85ec7af574891a9c3eb1f96c736d849f38ae5da5560d80e2"],
   "fi-nokian-kylpylahotelli-eden":["2027-01-01T10:24:24.000Z","ca08d180be6a6385ded45c30fea6d7c5011fa4e65d93d60b51a67d084778a9a5"],
@@ -532,5 +627,6 @@ const reviewed={
 export const adaptedAccessReviews=Object.entries(adaptedAccessSpecs).map(([id,r])=>({
   section:id,name:r.name,code:r.code,environment:r.environment??"indoor",address:r.address,website:r.website,adaptedAccess:true,...(r.reservationOnly&&{reservationOnly:true}),
   entries:[{url:r.url,checkedAt:reviewed[id][0],digest:reviewed[id][1],adaptedAccessPair:id,
-    amenities:{accessible:r.available??true},amenityNotes:{accessible:r.note}}],
+    amenities:{accessible:r.available??true},amenityNotes:{accessible:r.note},
+    ...(r.negativeProofThrough&&{sectionId:id,negativeProofThrough:r.negativeProofThrough})}],
 }));

@@ -19,6 +19,16 @@ const profiles = new Map([
     address:"Gulsetringen 165, 3727 Skien, Norge",point:[59.2136762,9.5531308],website:src.op,
     reviewedPool:{name:"Svømmebasseng",length:25,kind:"lap"},poolSource:"https://www.medley.no/stevne.aspx?stevneid=6214"}],
 ]);
+// Kragerø's exact independent regional nominal range does not invalidate
+// the original registry-owned measurement or the municipal hours route.
+function exactTelemarkPools(v,pools) {
+  if(same(pools,[v.reviewedPool])) return true;
+  if(v.key!=="k"||pools.length!==1) return false;
+  const proof=pools[0]?.temperatureSource,stamp=Date.parse(proof?.checkedAt);
+  return proof?.url==="https://www.visittelemark.info/kragero/ting-a-gjore/kragero-svommehall-p514183" &&
+    Number.isFinite(stamp)&&stamp>=Date.parse("2027-01-01T13:19:19.141Z") &&
+    same(pools,[{...v.reviewedPool,temperatureRangeApproximate:[27,32],temperatureSource:{url:proof.url,checkedAt:proof.checkedAt}}]);
+}
 export function telemarkVenue(market,facility,section) {
   const v = profiles.get(facility.id);
   if (!v || market !== "no" || facility.sections.length !== 1 || facility.sections[0] !== section ||
@@ -28,7 +38,7 @@ export function telemarkVenue(market,facility,section) {
       section.reservationOnly || section.memberSwimming || section.statusRequired || section.outdoorStatusRequired ||
       section.address !== v.address || section.website !== v.website || !same(section.location,v.point) ||
       section.poolCount !== undefined || section.pools.length &&
-        (!same(section.pools,[v.reviewedPool]) || section.sources.poolMeasurements?.url!==v.poolSource)) return undefined;
+        (!exactTelemarkPools(v,section.pools) || section.sources.poolMeasurements?.url!==v.poolSource)) return undefined;
   return v.key;
 }
 const from = "2026-12-11", legacyThrough = "2027-01-10", currentThrough="2027-01-31";

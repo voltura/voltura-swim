@@ -1,5 +1,19 @@
 // Individual basin details as shown on the operator page at the listed review date.
 export const norwegianPoolReviews = [
+  // The regional federation's invitation for 25–26 April 2026 generally
+  // describes the same 25m main basin and approximate water temperature,
+  // not a real-time measure or the warmer small basins. Current municipal
+  // operator's exact three-basin inventory (checked 2027-01-01T13:29:11.024Z,
+  // digest 88aad47472a3d3fc052bb87dc7e3d9f9cb12a4b4bef3f8eaf673e37a1c1bbd54)
+  // corroborates the exact same competition hall and distinct other pools.
+  {sectionId:"no-isbjornhallen",
+    website:"https://hammerfest.kommune.no/tjenester/kultur-fritid-friluftsliv/kff/svommehaller/isbjornhallen-svommebasseng/",
+    destination:["Isbjørnhallen","Hammerfest kommune","5603","Isbjørnhallen","Meridiangata 8, 9601 Hammerfest","indoor",false],
+    url:"https://www.medley.no/dokumenter/innbydelser/2026/April/20260425HammerfestSLKIsbjOrnsvOmI.pdf",
+    checkedAt:"2027-01-01T13:29:03.787Z",digest:"65576daec04403de1100f07072de2999c912e7a5dd4d98abc04ea03185f8a363",pdfPage:1,
+    pools:[{name:"Stor-bassenget",kind:"lap",length:25,temperatureApproximate:27,
+      proof:"Bassenget i Hammerfest er 25 m langt, har kloret ferskvann, 6 baner og bølgebrytende banetau. Vanntemperaturen er ca. 27 °C."}]},
+
   // The named health warm-water pool is explicitly separate from the
   // public 25m pool on Stavanger's current Tastahallen facility page.
   // Owner health page explicitly gives nominal 33°C; current federation
@@ -588,6 +602,20 @@ export const norwegianPoolReviews = [
       { name:"Boblebad", kind:"leisure", add:true, proof:"boblebad" },
     ],
   },
+  // The actual 2027 federation invitation and corresponding January
+  // 2026 invitation both give the approximate general nominal temperature
+  // of the exact 25m sports basin; the completed architect and municipal
+  // current facility identity corroborate the distinct other pools.
+  // 2026 corroboration checked 2027-01-01T13:36:49.873Z via
+  // https://www.medley.no/dokumenter/innbydelser/2026/Januar/20260124KirkenesSKKirkenesOpenI.pdf
+  // SHA256 6c9297b15601b5ef260fd7983a52769dcf92092e58c872801bc37a23ea50fd70.
+  {sectionId:"no-barentsbadet",
+    website:"https://sor-varanger.kommune.no/tjenester/kommunale-foretak/barentshallene-kf/anlegg-og-haller/barentsbadet/",
+    destination:["Barentsbadet","Barentshallene KF","5605","Barentsbadet","Presteveien 30, 9900 Kirkenes","indoor",false],
+    url:"https://www.medley.no/dokumenter/innbydelser/2027/Januar/20270130KirkenesSKKirkenesopenI.pdf",
+    checkedAt:"2027-01-01T13:36:35.783Z",digest:"ee64ecbd6d87ca8998f3cc7abd8b4047e5fb5ee1aed1aa8a7c3356625e698e91",pdfPage:2,
+    pools:[{name:"Idrettsbasseng",kind:"lap",length:25,temperatureApproximate:27,
+      proof:"Barentsbadet er 25m langt og har 6 baner. Kloret ferskvann med temperatur på ca. 27 grader."}]},
   {
     sectionId: "no-eknes-svommehall",
     destination: ["Eknes svømmehall","Eknes svømmehall","3301","Eknes svømmehall","Gamle Riksvei 246 B, 3055 Krokstadelva","indoor",false],
@@ -837,6 +865,17 @@ export const norwegianPoolReviews = [
       { name: "Svømmebasseng", add: true, measuredLength: 25, proof: "Elverum svømmehall har et svømmebasseng på 12,5 x 25 meter med stupetårn og barnebasseng.", width: 12.5 },
     ],
   },
+  // December 5, 2026 federation invitation describes the ordinary
+  // physical competition basin and its published temperature. The result
+  // is a nominal 27°C observation, not current measured water or an
+  // assumption about any other pool.
+  {sectionId:"no-elverum-svommehall",
+    website:"https://www.elverum.kommune.no/vare-tjenester/kultur-idrett-og-fritid/svommehallen/",
+    destination:["Elverum svømmehall","Elverum kommune","3420","Elverum svømmehall","Eivind Torps veg 6, 2408 Elverum","indoor",false],
+    url:"https://www.medley.no/dokumenter/innbydelser/2026/Desember/20261205ElverumSvOmmingJulesvOm2026I.pdf",
+    checkedAt:"2027-01-01T13:36:49.717Z",digest:"73ec09bcee1ac5e5be2b0f9dc946b9868b5cefb2f81665596104d75c5d726e62",pdfPage:1,
+    pools:[{name:"Svømmebasseng",length:25,temperatureApproximate:27,
+      proof:"Bassenget: 25 meter og 6 baner Ferskvann Bølgebrytende banetau Vanntemperatur 27oC"}]},
   {
     sectionId: "no-fron-badeland",
     website: "https://fronbadeland.no/",
@@ -1182,6 +1221,16 @@ export const norwegianPoolReviews = [
     digest:"184710d973c0694d2d952ccdfb42c4cdbaeb1f71165fcafa9e7b645c4595b3f6",
     pools:[{name:"Svømmebasseng",kind:"lap",add:true,measuredLength:25,width:12.5,proof:"25x12,5m basseng"}],
   },
+  // September 5–6, 2026 federation description corroborates the exact
+  // same municipal 25 x 12.5m basin, nominal ca.27°C, not a current
+  // thermometer reading or promise of event conditions.
+  {sectionId:"no-haraldshallen-svommehall",
+    website:"https://www.haugesund.kommune.no/kultur-og-fritid/fritid/svommehall/",
+    destination:["Haraldshallen svømmehall","Haugesund kommune","1106","Haraldshallen svømmehall","Hanne Hauglands veg 8, 5519 Haugesund","indoor",false],
+    url:"https://www.medley.no/dokumenter/innbydelser/2026/September/20260905HaugesundSKAraberswimI.pdf",
+    checkedAt:"2027-01-01T13:36:35.517Z",digest:"51f0b42dc69bf0db465c5f1bb1a5e0110a50648a2fd675c54999ef6230abf532",pdfPage:1,
+    pools:[{name:"Svømmebasseng",kind:"lap",length:25,temperatureApproximate:27,
+      proof:"Bassenget inneholder kloret ferskvann, er 25 meter langt, har 6 baner og holder en temperatur på ca. 27 grader."}]},
   {
     sectionId:"no-fjord-line-hallen",
     website:"https://www.eigersund.kommune.no/organisasjon/tekniske-tjenester/svommehaller",
@@ -1506,6 +1555,16 @@ export const norwegianPoolReviews = [
     url:"https://backoffice.anleggsregisteret.no/map-search",registryId:"29681",checkedAt:"2026-12-31T16:13:00.000Z",digest:"82ec6f9024f1ae5b41886f809aae2f5a23ea563de379b9618c717b7438d8c8c8",
     inventory:[],pools:[{name:"Treningsbasseng",kind:"lap",add:true,measuredLength:25,proof:"Kragerø svømmehall · anleggsnummer 29681 · Lengde: 25 m"}],
   },
+  // Current regional destination office and the municipality's own
+  // operating venue confirm the same sole, already registered 25m basin.
+  // The regional source publishes a variable nominal range, not a live
+  // measurement or a weekday-specific temperature.
+  {sectionId:"no-kragero-svommehall",website:"https://www.kragero.kommune.no/tjenester/kultur-idrett-og-fritid/idrett-og-friluftsliv/idrett/apningstider-svommehallen/",
+    destination:["Kragerø svømmehall","Kragerø kommune","4014","Kragerø svømmehall","Biørneveien 1, 3770 Kragerø","indoor",false],
+    url:"https://www.visittelemark.info/kragero/ting-a-gjore/kragero-svommehall-p514183",checkedAt:"2027-01-01T13:19:19.141Z",
+    digest:"40a15058b2997c435ead3418dcd728889c137bd57d82d8dca0454e04bc9af7c5",
+    pools:[{name:"Treningsbasseng",kind:"lap",length:25,temperatureRangeApproximate:[27,32],
+      proof:"Temperaturen i vannet vil være mellom 27 - 32 grader."}]},
   {
     sectionId:"no-stryn-symjehall",website:"https://www.strynkulturhus.no/informasjon/om-symjehallen",
     destination:["Stryn symjehall","Stryn symjehall","4651","Stryn symjehall","Tinggata 18","indoor",false],

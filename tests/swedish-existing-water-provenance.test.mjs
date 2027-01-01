@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readFileSync } from "node:fs";
-import { parseRegistered } from "../scripts/registered.mjs";
+import { parseRegistered, importRegistered } from "../scripts/registered.mjs";
 import { applyKallanWaterProvenance,applyTreatWaterProvenance,collectHafstenWaterProvenance,collectParkbadetCourseWater,existingWaterProvenanceRoute,verifyExistingWaterProvenance,verifyParkbadetCourseWater } from "../scripts/swedish-existing-water-provenance.mjs";
 const stamp="2027-01-01T08:49:00.000Z",later="2027-01-10T08:49:00.000Z";
 const hafsten="https://hafsten.se/faciliteter/poolomrade",treat="https://skonhetsfabriken.se/spa",park="https://sandviken.se/parkbadet",course="https://sandviken.se/kulturochfritid/idrotttraningochbad/parkbadet/babysimochminisim.9322.html";
@@ -79,7 +79,7 @@ test("Parkbadet preserves current and previous independent source-verified tempe
   assert.deepEqual(preserved.sections[0].pools[1],prior.pools[1]);
 });
 
-test("Källan reused rendered owner page verifies only the same nominal indoor pool; changed or hidden proof is not stamped",()=>{
+test("Källan reused rendered owner page verifies only the same nominal indoor pool; changed or hidden proof is not stamped",async()=>{
  const u="https://kallanhotel.com/relax",id="kallan-hotell-spa";
  const html=doc(u,"Spa i Norsjö - Källan Hotell | Källan Hotell","AVKOPPLING & VÄLBEFINNANDE",
   "<div><h2>37°</h2><p>UPPVÄRMD POOL</p></div><div><h2>90°</h2><p>BASTU</p></div><p>Unna dig avkoppling i vår relaxavdelning med uppvärmd pool, bastu, lounge och omklädningsrum.</p><p>Daggäster är välkomna med förbokning via vår hemsida. Öppettider för daggäster: 13:00-18:00</p>");
@@ -87,6 +87,29 @@ test("Källan reused rendered owner page verifies only the same nominal indoor p
  const v=venues.find(x=>x.id===id);
  const parsed=parseRegistered(v,html,html,"2027-01-01",stamp);
  assert.deepEqual(parsed.sections[0].pools,[{name:"Uppvärmd inomhuspool",kind:"leisure",temperature:[37,37],temperatureSource:{url:u,checkedAt:stamp}}]);
+ // The old JSON-LD street/pin is corrected by the final registered wrapper,
+ // but it used to block the earlier ownership guard. Keep expired hours unknown.
+ const stale=html.replace("</head>",'<script type="application/ld+json">'+JSON.stringify({geo:{latitude:64.9059,longitude:19.4795},address:{streetAddress:"Kallsjövägen 26"}})+'</script></head>');
+ const corrected=parseRegistered(v,stale,stale,"2027-01-01",stamp);
+ assert.equal(corrected.sections[0].address,"Åmliden 70");
+ assert.deepEqual(corrected.sections[0].location,[65.0273426,19.0249268]);
+ assert.deepEqual(corrected.sections[0].pools,parsed.sections[0].pools);
+ assert.equal(corrected.sections[0].sources.hours.checkedAt,"");
+ const other=stale.replace("Kallsjövägen 26","Other verified address").replace("64.9059","60.123").replace("19.4795","16.123");
+ const untouched=parseRegistered(v,other,other,"2027-01-01",stamp);
+ assert.equal(untouched.sections[0].address,"Other verified address");
+ assert.deepEqual(untouched.sections[0].location,[60.123,16.123]);
+ assert.equal(untouched.sections[0].pools[0].temperatureSource,undefined);
+ // The real venue wrapper receives the same rendered response once.
+ // All other source attempts are offline and cannot refresh its other fields.
+ const calls=[];
+ const read=async url=>{if(url!==u)throw Error("offline");calls.push(url);return stale;};
+ const imported=(await importRegistered(read,async(_,fn)=>{try{return await fn();}catch{return undefined;}},{facilities:[]} ,stamp,"2027-01-01")).find(x=>x.id===id);
+ assert.equal(imported.sections[0].address,"Åmliden 70");
+ assert.deepEqual(imported.sections[0].pools,parsed.sections[0].pools);
+ assert.equal(imported.sections[0].sources.hours.checkedAt,"");
+ // The new provenance rule reuses the already-read source and adds no fetch.
+ assert.equal(calls.length,2);
  for(const modified of [html.replace("37°","36°"),html.replace("UPPVÄRMD POOL","UTOMHUSJACUZZI"),html.replace("<h2>37°","<h2 hidden>37°")]){
   const changed=applyKallanWaterProvenance(parsed,undefined,later,modified);
   assert.equal(changed.sections[0].pools[0].temperatureSource,undefined);

@@ -55,3 +55,22 @@ test("Current municipal editions extend January programme and school calendar sa
     const later="2026-12-31T17:04:00Z";assert.equal(await collectTelemark(key,s,later,fetch,readPage),true);
   }
 });
+
+test("Kragerø exact nominal range leaves municipal January route and registry geometry intact",async()=>{
+  const f=get(ids[0]),s=withGeometry(f);
+  assert.equal(telemarkVenue("no",f,s),"k");
+  Object.assign(s.pools[0],{temperatureRangeApproximate:[27,32],temperatureSource:{url:"https://www.visittelemark.info/kragero/ting-a-gjore/kragero-svommehall-p514183",checkedAt:"2027-01-01T13:19:19.141Z"}});
+  const pools=structuredClone(s.pools),measurement=structuredClone(s.sources.poolMeasurements);
+  assert.equal(telemarkVenue("no",f,s),"k");
+  const seen=[];
+  await refreshNordicCatalogue({...seed,cardThumbnails:undefined,facilities:[f]},{now:new Date("2027-01-01T13:47:00Z"),plan:(...args)=>seen.push(args)});
+  assert.ok(seen.some(row=>row[0]===f.id&&row[1]==="venue"&&row[2]==="telemark"&&row[5]==="2027-01-31"));
+  assert.deepEqual(s.pools,pools);assert.deepEqual(s.sources.poolMeasurements,measurement);
+  for(const change of [p=>p[0].temperatureRangeApproximate=[27,33],p=>p[0].temperatureSource.url="https://other.invalid/",p=>p[0].length=50,p=>p.push({name:"Other",kind:"lap"}),p=>p[0].temperatureSource.checkedAt="2026-12-31T00:00:00Z"]){
+    s.pools=structuredClone(pools);change(s.pools);assert.equal(telemarkVenue("no",f,s),undefined);
+  }
+  s.pools=structuredClone(pools);s.pools[0].temperatureSource.checkedAt="2027-01-02T00:00:00Z";
+  assert.equal(telemarkVenue("no",f,s),"k");
+  s.sources.poolMeasurements.url="https://other.invalid/";assert.equal(telemarkVenue("no",f,s),undefined);
+  assert.equal(telemarkInEdition("2027-01-31T23:00:00Z"),false);
+});

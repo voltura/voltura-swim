@@ -7,6 +7,37 @@ import {fordeSaunaTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
 import {rjukanAccessUrl,rjukanAccessProof} from "./norwegian-rjukan-access.mjs";
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  // The actual club timetable explicitly defines HH as Haraldshallen and
+  // lists coached youth and adult swimming; the municipal current venue
+  // confirms club rentals at this exact pool. The age examples are the
+  // 2026 edition, not confirmation of current group ages/schedule.
+  {sectionId:"no-haraldshallen-svommehall",
+    website:"https://www.haugesund.kommune.no/kultur-og-fritid/fritid/svommehall/",
+    destination:["Haraldshallen svømmehall","Haugesund kommune","1106","Haraldshallen svømmehall","Hanne Hauglands veg 8, 5519 Haugesund","indoor",false],
+    url:"https://htri.idrettenonline.no/p/73715/treningstider",checkedAt:"2027-01-01T13:31:30.510Z",
+    digest:"1e9563a53c4f863cec0f8aaae2741be0392c91e712fe1a810b0c9bf615ee09d3",
+    courseValidTo:"2027-01-31",until:"2027-01-31T23:00:00Z",
+    amenities:{classes:"HH: Haraldshallen Mandag * 18:00-19:00 Svømming HH (U og B) § 19.00-20.00 Svømming HH"},
+    amenityGuidance:{classes:"Haugesund Triatlonklubb publiserer organiserte svømmetreninger med trener i Haraldshallen for barn/ungdom og voksne. Kontakt klubben for inneværende sesongs grupper, tidspunkt og tilgjengelighet; ikke ordinær drop-in."}},
+
+  // Current municipal complex inventory explicitly reserves indoor halls
+  // to schools/organized clubs, with pool and outdoor training stations
+  // the public exceptions. Current club allocations name the adjoining
+  // strength room; municipality's June 2024 Bæringen (p12) explicitly
+  // named this same strength room in its organized-only inventory.
+  // Current allocation independently checked 2027-01-01T13:24:08.643Z,
+  // https://www.baerum.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/idrett-idrettsanlegg-og-treningstider2/treningstid-i-idrettshaller/
+  // exact normalized digest 5130fdc8b66413e8b8ac823c32f2a522974a17861a9c9164627a36fa65344245.
+  {sectionId:"no-baerum-idrettspark-svommehall",
+    website:"https://www.baerum.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/svommehallene/barum-idrettspark-svommehall/",
+    destination:["Bærum idrettspark svømmehall","Bærum kommune","3201","Bærum idrettspark svømmehall","Hauger skolevei 36","indoor",false],
+    url:"https://www.baerum.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/idrett-idrettsanlegg-og-treningstider2/idrettsanlegg/barum-idrettspark/",
+    checkedAt:"2027-01-01T13:24:08.570Z",digest:"0de36d55bf16352a486ed6ecad17c6b1b47d94e1e697753424199f8e98d6d680",
+    publicGymValidTo:"2027-03-31",until:"2027-03-31T22:00:00Z",
+    absent:["gym"],
+    amenities:{gym:"Innendørshallene er forbehold skolebruk og organisert trening gjennom idrettslag, kretser og forbund."},
+    amenityGuidance:{gym:"Styrkerommet ved idrettshallen er til skolebruk og organisert klubbtrening, ikke et ordinært offentlig treningssenter for badegjester. Utetreningsparken er separat og åpen for publikum når den ikke er reservert."}},
+
   ...norwegianCoolPoolReviews,
   // Current separately operated gym explicitly sells membership with
   // access to swimming pool and sauna at the named Gulsethallen.

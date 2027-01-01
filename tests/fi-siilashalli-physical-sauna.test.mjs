@@ -1,0 +1,20 @@
+import {readFileSync} from "node:fs";
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {applyFinnishVisitorFacts,recordFinnishVisitorFacts} from "../scripts/fi-visitor-facts.mjs";
+import {finnishVisitorReviews} from "../scripts/fi-reviewed-visitor-facts.mjs";
+import {collectionHealth} from "../scripts/collection-health.mjs";
+const fi=JSON.parse(readFileSync(new URL("../public/pilots/fi/catalog.v1.json",import.meta.url),"utf8"));
+test("Siilashalli dated onsite physical sauna, ordinary access and fee still unconfirmed",async()=>{
+ const id="fi-siilashallin-uimahalli",f=structuredClone(fi.facilities.find(f=>f.id===id)),s=f.sections.find(s=>s.id===id),cat={...fi,facilities:[f]};
+ const e=finnishVisitorReviews.find(r=>r.section===id).entries[0],old=structuredClone(s),at="2027-01-01T13:48:00Z";
+ assert.ok((await collectionHealth(cat,new Date(at))).queue.some(q=>q.field==="sauna"));applyFinnishVisitorFacts(cat,at);
+ assert.equal(s.amenities.sauna.available,true);assert.equal(s.amenities.sauna.validTo,"2027-03-31");
+ assert.match(s.amenities.sauna.note,/13.–15.3.2026/);assert.match(s.amenities.sauna.note,/ei ole vahvistettu/);
+ assert.deepEqual(s.hours,old.hours);assert.deepEqual(s.admission,old.admission);assert.deepEqual(s.pools,old.pools);
+ assert.deepEqual({...s.amenities,sauna:old.amenities.sauna},old.amenities);
+ assert.ok(!(await collectionHealth(cat,new Date(at))).queue.some(q=>q.field==="sauna"));
+ assert.ok((await collectionHealth(cat,new Date("2027-04-01T00:00:00Z"))).queue.some(q=>q.field==="sauna"));
+ s.amenities.sauna={available:false,source:{url:"https://example.com/new",checkedAt:"2027-01-02T00:00:00Z"}};recordFinnishVisitorFacts(s,e,"2027-01-03T00:00:00Z",true);assert.equal(s.amenities.sauna.available,false);
+ s.amenities.sauna={available:null};s.address="Other address";recordFinnishVisitorFacts(s,e,"2027-01-03T00:00:00Z");assert.equal(s.amenities.sauna.available,null);
+});

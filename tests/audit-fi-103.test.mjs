@@ -31,7 +31,13 @@ function snapshot(review) {
   if (!review.entries.some(e => e.retireNotes && !e.priorVisitDate)) section.visit.notes = [];
   delete section.sources.visit;
   for (const entry of review.entries) {
-    if (entry.priorListing) section.sources.facts = { ...entry.priorListing };
+    if (entry.priorListing === true) {
+      // Ahvenisto's boolean is a narrowly pinned website alias, not a
+      // source object. Keep the actual independent seed facts intact.
+      assert.equal(section.id, "fi-ahveniston-maauimala");
+      assert.equal(entry.url, "https://www.appara.fi/ahveniston-maauimala");
+      assert.deepEqual(section.sources.facts,fi.facilities.find(f=>f.id===section.id).sections[0].sources.facts);
+    } else if (entry.priorListing) section.sources.facts = { ...entry.priorListing };
     if (entry.admission) section.admission = entry.priorAdmission ? [structuredClone(entry.priorAdmission)] : [];
     if (entry.priorNote) section.visit.notes = [entry.priorNote];
     if (entry.retireNotes && entry.priorVisitDate && section.id !== "fi-katinkullan-kylpyla") {
@@ -255,6 +261,7 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       assert.ok(section.visit.links.some(l => l.url === (replacement?.url ?? link.url)));
     }
     assert.deepEqual(facility.sections.filter(s => s !== section), others);
+    if(section.id==="fi-ahveniston-maauimala")assert.deepEqual(section.sources.facts,fi.facilities.find(f=>f.id===section.id).sections[0].sources.facts);
     validateMarketCatalogue("fi", catalogue);
     const applied = structuredClone(catalogue);
     // The historical Saariselän pass review predates the new named pool

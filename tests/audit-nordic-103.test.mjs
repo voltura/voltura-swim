@@ -201,12 +201,30 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
             assert.equal(review.url,"https://aktivaabenraa.dk/svoemmehaller/tinglev-svoemmehal/bevaegelse-i-vand-i-tinglev-svoemmehal");
             assert.equal(review.physicalReviewValidTo,"2027-02-28");
             assert.equal(review.until,"2027-02-28T23:00:00Z");
+          }else if(name==="dk-engholm-svoemmehal.sauna"){
+            assert.equal(review.url,"https://dn-nordsjaelland.dk/kalender/noegensvoemning-i-engholm-badet-2026-2027/2027-01-17/");
+            assert.equal(review.physicalReviewValidTo,"2027-01-17");
+            assert.equal(review.until,"2027-01-17T23:00:00Z");
+          }else if(name==="dk-islands-brygge.sauna"){
+            assert.equal(review.url,"https://www.vinterbadbryggen.com/gaester-og-private-arrangement");
+            assert.equal(review.physicalReviewValidTo,"2027-03-31");
+            assert.equal(review.until,"2027-03-31T22:00:00Z");
+          }else if(name==="dk-blovstroed-svoemmehal.sauna"){
+            assert.equal(review.url,"https://lofkurser.dk/kurser/motion-sundhed/bevaegelse-i-vand/gyldenspjaet-vandgymnastik-blovstrod-id-54952/");
+            assert.equal(review.physicalReviewValidTo,"2027-05-28");
+            assert.equal(review.until,"2027-05-28T22:00:00Z");
           }else{
             assert.equal(name,"no-smia-svommehall.sauna");
             assert.equal(review.url,"https://leksvikil.no/svomming/folkebad-hostvinter-2025");
             assert.equal(review.physicalReviewValidTo,"2027-03-31");
             assert.equal(review.until,"2027-03-31T22:00:00Z");
           }
+        }
+        if (review.publicGymValidTo !== undefined) {
+          assert.equal(name,"no-baerum-idrettspark-svommehall.gym");
+          assert.deepEqual(review.absent,["gym"]);
+          assert.equal(review.publicGymValidTo,"2027-03-31");
+          assert.equal(review.until,"2027-03-31T22:00:00Z");
         }
         if (review.norwegianCoolPoolValidTo !== undefined) {
           assert.ok(["no-tananger-svommehall.hotTub","no-finnoy-svommebasseng.hotTub","no-okern-bad.hotTub","no-bjerkvik-svommehall.hotTub","no-nordby-svommehall.hotTub","no-remmen-svommehall.hotTub","no-skjetten-svommehall.hotTub","no-volla-svommehall.hotTub","no-langhusbadet.hotTub","no-knapstad-svommehall.hotTub","no-riska-svommehall.hotTub","no-asnes-svommehall.hotTub","no-hetlandshallen.hotTub","no-kvernevik-svommehall.hotTub","no-hundvag-svommehall.hotTub","no-dysjaland-svommehall.hotTub","no-bryne-svommehall.hotTub","no-fjellhamar.hotTub","no-sarpsborg-svommehall.hotTub","no-grevlingen-svommehall.hotTub","no-grimstad-svommehall.hotTub","no-horten-svommehall.hotTub","no-kjenn-folkebad.hotTub","no-libadet.hotTub","no-ardalshallen.hotTub","no-bokemoa-svommehall.hotTub","no-vestfossen-folkebad.hotTub"].includes(name));
@@ -246,8 +264,12 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           ...(name==="no-smia-svommehall.sauna" && {validTo:"2027-03-31"}),
           ...(name==="no-lier-svommehall.sauna" && {validTo:"2027-04-10"}),
           ...(name==="dk-tinglev-svoemmehal.sauna" && {validTo:"2027-02-28"}),
+          ...(name==="dk-engholm-svoemmehal.sauna" && {validTo:"2027-01-17"}),
+          ...(name==="dk-islands-brygge.sauna" && {validTo:"2027-03-31"}),
+          ...(name==="dk-blovstroed-svoemmehal.sauna" && {validTo:"2027-05-28"}),
           ...(name==="no-elnesvagen-svommehall.sauna" && {validTo:"2027-03-19"}),
           ...(review.norwegianCoolPoolValidTo && {validTo:"2027-06-30"}),
+          ...(name==="no-baerum-idrettspark-svommehall.gym" && {validTo:"2027-03-31"}),
           ...(review.amenityGuidance?.[key] && {guidance:review.amenityGuidance[key]}),
         }, name);
         section.amenities[key].available = !section.amenities[key].available;

@@ -1,3 +1,5 @@
+import {munkeboPreviewUrl,munkeboAccessProof} from "./danish-munkebo-reopening-source.mjs";
+import {themRampUrl,themRampDigest,themRampProof} from "./danish-them-ramp-source.mjs";
 import {sauna85RestReviews} from "./danish-sauna85-rest-source.mjs";
 import {oebroKurbadMap} from "./danish-oebro-kurbad-map.mjs";
 import {samsoRestPhoto,samsoRestDigest,samsoRestProof} from "./danish-samso-rest-source.mjs";
@@ -4005,5 +4007,100 @@ export const danishVisitorReviews = [
     digest:"d7978943147554f6e31e90508d8b79b782b08e05d32416b7538ba7b653dd7cd8",
     amenities:{sauna:"I vores wellness hus er der fællessauna, dampbad og infrarødsauna."},
     amenityGuidance:{sauna:"Center Thyregod har ifølge stedets egen verificerede beskrivelse på Saunakortet (15. oktober 2026) fællessauna og infrarød sauna i det særskilte wellnesshus, hvor der også beskrives gus. Bekræft adgang, eventuelt tillæg og aktuel drift hos centret; dette er ikke en garanti for adgang på en almindelig svømmebillet."},
+  },
+
+  {
+    // Current operator parking guidance explicitly names level access to
+    // the existing swimming hall. Future replacement pool is distinct.
+    sectionId:"dk-arena-aabenraa",website:"https://arenaaabenraa.dk/svoemmehal/",
+    destination:["Arena Aabenraa","","580","Arena Aabenraa","Hjelmalle 3, 6200 Aabenraa","indoor",false],
+    url:"https://arenaaabenraa.dk/parkering/",checkedAt:"2027-01-01T13:11:00.000Z",
+    digest:"ebf8248ef7033a99bd82576d9903ddbe835f758faf207329a64bee78c6ade507",
+    amenities:{accessible:"Handicap p-pladser er markeret, og findes tættest på svømmehallen. Adgang til svømmehal og hallen med niveaufri adgang."},
+    amenityGuidance:{accessible:"Arena Aabenraas aktuelle parkeringsvejledning angiver afmærkede handicappladser nærmest svømmehallen og niveaufri adgang til svømmehallen. Spørg personalet om omklædning, adgang til det enkelte bassin og hjælpemidler; dette dokumenterer ikke adgang til vandet eller den fremtidige svømmehal."},
+  },
+  {
+    // The existing visitor link already records wheelchair entrance and
+    // companion-card policy. Project the additional expressly advertised
+    // physical adaptations (wide doors, accessible toilets) separately.
+    // The elevator is to the arena, not proven to serve the swimming hall.
+    sectionId:"dk-grindsted-svoemmehal",website:"https://www.magion.dk/svoemmehallen/",
+    destination:["Grindsted Svømmehal","","530","Grindsted Svømmehal","Tinghusgade 11A, 7200 Grindsted","indoor",false],
+    url:"https://www.magion.dk/velkommen-til/praktisk-information/",checkedAt:"2027-01-01T13:11:00.000Z",
+    digest:"59c26b24ef06c84543c99ae36697b28ee20b9c2fa1a81644fcbc70d1ddeea3c4",
+    amenities:{accessible:"Kørestolsbrugere har adgang til MAGION via alle indgange. Der er elevator til Vestjysk Bank Arena, brede døre og handicap-venlige toiletter."},
+    amenityGuidance:{accessible:"MAGION oplyser, at alle centrets indgange kan benyttes med kørestol, og at centret har brede døre og handicapvenlige toiletter. Ledsagerbevis accepteres i svømmehallen. Spørg om den konkrete vej til omklædning og bassiner, og om hjælpemidler; den nævnte elevator er til Vestjysk Bank Arena, ikke bekræftet til svømmehallen."},
+  },
+  {
+    // Dated public visible newspaper teaser describes the new completed
+    // room with a sliding door to the large basin. Owner opening notice
+    // independently confirms the new changing rooms opened 13 Nov 2026:
+    // https://www.kertemindesport.dk/nyhed-2/ digest
+    // 5bce03b65b7b9ccb24bf6c8b9807a2ff531fd82141dff12f8dbd1a7bd73f7126.
+    // The subscription article body is not used.
+    sectionId:"dk-munkebo-idraetscenter",website:"https://www.kertemindesport.dk/",
+    destination:["Munkebo Idrætscenter","","440","Munkebo Idrætscenter","Mosevangen 2, 5330 Munkebo","indoor",false],
+    url:munkeboPreviewUrl,checkedAt:"2027-01-01T13:12:30.000Z",
+    digest:"451d499346b51674485a3b6d67a7d4f61630103eae8996be149236afba2b16c6",
+    amenities:{accessible:munkeboAccessProof},
+    amenityGuidance:{accessible:"Ved renoveringen i november 2026 blev der ifølge den offentliggjorte billedtekst i Kjerteminde Avis indrettet handicap- og familieomklædning med skydedør direkte ud til det store bassinområde. Operatøren annoncerede åbning af de nye omklædningsrum den 13. november. Kontakt svømmehallen om den konkrete adgang; ingen selvstændig adgang til vandet eller bassinslift er bekræftet."},
+  },
+  {
+    // Specific booked organiser event, not ordinary sauna entitlement.
+    // Current municipal pool page confirms the exact Engholm venue:
+    // https://alleroed.dk/borger/kultur-og-fritid/svoemmehaller digest
+    // 1f33f004d31c298b1a5c9991ebf495af96201f63bb5ae643b585cb61b13236cf.
+    sectionId:"dk-engholm-svoemmehal",website:"https://alleroed.dk/borger/kultur-og-fritid/svoemmehaller",
+    destination:["Engholm Svømmehal","Allerød Kommune","201","Engholm Svømmehal","Rådhusvej 5, 3450 Allerød","indoor",false],
+    url:"https://dn-nordsjaelland.dk/kalender/noegensvoemning-i-engholm-badet-2026-2027/2027-01-17/",
+    checkedAt:"2027-01-01T13:15:30.000Z",digest:"84e49c01fbec8488aa7263a790958b553a02e0781c130d0b30eaa9866a566d4d",
+    physicalReviewValidTo:"2027-01-17",until:"2027-01-17T23:00:00Z",
+    amenities:{sauna:"Engholm Svømmehal har et 25m bassin og vi har adgang til den ene sauna, men der må ikke laves gus eller sprøjtes med vand på ovnen!"},
+    amenityGuidance:{sauna:"Danske Naturister Nordsjælland annoncerer adgang til én sauna ved det særskilte naturistsvømmearrangement den 17. januar 2027; saunagus og vand på ovnen er ikke tilladt. Arrangementet har særskilt billetsalg for medlemmer og øvrige. Dette bekræfter ikke almindelige offentlige saunatider eller sauna inkluderet i almindelig svømmebillet. Tjek arrangementets aktuelle status med arrangøren."},
+  },
+  {
+    // Current separately registered 60+ water gymnastics term through May
+    // 28 verifies sauna during this exact course, not ordinary day entry.
+    // Municipality confirms same Blovstrød venue/address; older God Adgang
+    // records independently name the sauna in this hall.
+    sectionId:"dk-blovstroed-svoemmehal",website:"https://alleroed.dk/borger/kultur-og-fritid/svoemmehaller",
+    destination:["Blovstrød Svømmehal","Allerød Kommune","201","Blovstrød Svømmehal","Byagervej 12, 3450 Allerød","indoor",false],
+    url:"https://lofkurser.dk/kurser/motion-sundhed/bevaegelse-i-vand/gyldenspjaet-vandgymnastik-blovstrod-id-54952/",
+    checkedAt:"2027-01-01T13:15:30.000Z",digest:"a11ece4e4b2b51c9d94da1a944d47339bdf3fce3ba64284d98881c077e2108a4",
+    physicalReviewValidTo:"2027-05-28",until:"2027-05-28T22:00:00Z",
+    amenities:{sauna:"Der er adgang til sauna og gode parkeringsforhold."},
+    amenityGuidance:{sauna:"LOF Øresunds særskilt tilmeldte hold Gyldenspjæt vandgymnastik i Blovstrød Svømmehal angiver saunaadgang i holdets praktiske oplysninger (sæson 4. september 2026–28. maj 2027). Holdet er for selvhjulpne svømmere på 60 år og derover. Bekræft ledig plads og saunaens adgang med arrangøren. Der er ingen bekræftelse af almindelige offentlige saunatider eller adgang uden tilmelding."},
+  },
+  {
+    // Current owner describes the same warm basin (34°C), independently
+    // corroborating the completed lining project whose after-photo shows
+    // its ramp. https://themhallerne.dk/faciliteter/svoemmehallen digest
+    // 0b3c9d943988a7e1b2cc3e2d6cd7d84ca2773b96ea89064afeda5e5260f368f4.
+    // Historical association report explicitly names the wheelchair ramp:
+    // https://www.muskelsvindfonden.dk/wp-content/uploads/2023/10/Nr.-6-1989-17.-aargang.pdf#page=9.
+    // Native bounded PDF p9 SHA 28110266007b8e5f9702c66aaa3532706bdd4c06a71b83bc6e504bef9b640365.
+    // Do not assume the former lift survives or independent transfer.
+    sectionId:"dk-them-svoemmehal",website:"https://themhallerne.dk/",
+    destination:["Them Svømmehal","","740","Them Svømmehal","Frisholmvej 13B, 8653 Them","indoor",false],
+    url:themRampUrl,checkedAt:"2027-01-01T13:22:05.000Z",digest:themRampDigest,themRamp:true,
+    amenities:{accessible:themRampProof},
+    amenityGuidance:{accessible:"Det udførende firmas foto af det færdigrenoverede varmtvandsbassin i Them Svømmehal viser en lang nedsænket bassinrampe med faste håndlister på begge sider. En tidligere beskrivelse af anlægget identificerer rampen som kørestolsrampe. Spørg hallen om den aktuelle adgangsvej, rampens anvendelse og eventuelt behov for ledsager; billedet dokumenterer ikke en fungerende lift, selvstændig adgang til vandet eller adgang til de øvrige bassiner."},
+  },
+
+  {
+    // Municipality currently lists Vinterbad Bryggen as the winter bathing
+    // association at this exact harbour bath, digest a092bc1d94b60416467de3a06628a40d54f8278e232dae7df6382cddd3b5f012.
+    // Association own sauna page confirms two saunas in trailers at
+    // Havnebadet 14, https://www.vinterbadbryggen.com/sauna-og-omklaedning,
+    // digest 36b4b16f73e8a0af6ff398e041b5fdf90894ab4fe4e567d36219e9e2a40e7b73.
+    // Public guest days only: the activity calendar is not independently
+    // verified, so no exact upcoming dates or ordinary sauna hours.
+    sectionId:"dk-islands-brygge",website:"https://svoemkbh.kk.dk/swimming-facilities/harbour/harbour-pools/islands-brygge",
+    destination:["Havnebadet Islands Brygge","Københavns Kommune","101","Havnebadet Islands Brygge","Islands Brygge 14, 2300 København S","outdoor",false],
+    url:"https://www.vinterbadbryggen.com/gaester-og-private-arrangement",checkedAt:"2027-01-01T13:32:45.000Z",
+    digest:"81fa715b41b99e7e959efc85bb96dd6f2e948674a7103f78cfd1a60737c7c6e4",
+    physicalReviewValidTo:"2027-03-31",until:"2027-03-31T22:00:00Z",
+    amenities:{sauna:"ét til at sidde på i saunaen, og ét til at tørre sig med efterfølgende."},
+    amenityGuidance:{sauna:"Vinterbad Bryggen har to saunaer i vogne ved havnebadet, normalt kun for medlemmer. På udvalgte gæstebadedage i vintersæsonen er gæster fra 18 år velkomne gratis uden tilmelding eller medlemskab. Foreningen angiver første søndag i november, december, februar, marts og april; bekræft aktuel dato, adgang og aflysninger i foreningens aktivitetskalender. Sauna indgår ikke i havnebadets almindelige frie adgang, og foreningen sælger ikke dagsbilletter."},
   },
 ];

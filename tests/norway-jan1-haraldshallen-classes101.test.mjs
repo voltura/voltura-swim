@@ -1,0 +1,38 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import catalogue from "../public/pilots/no/catalog.v1.json" with {type:"json"};
+import { norwegianVisitorReviews } from "../scripts/norwegian-visitor-reviews.mjs";
+import { applyNordicVisitorReview,recordNordicVisitorFacts } from "../scripts/nordic-reviewed-visitor-facts.mjs";
+import { nordicReviewedArticles } from "../scripts/nordic-reviewed-articles.mjs";
+import { collectionHealth } from "../scripts/collection-health.mjs";
+import { validateMarketCatalogue } from "../scripts/market-catalogue.mjs";
+import { documentedAmenity } from "../src/model.ts";
+const at="2027-01-01T13:48:00Z",id="no-haraldshallen-svommehall";
+const r=norwegianVisitorReviews.find(r=>r.sectionId===id&&r.courseValidTo);
+async function verify(c,hydrate){
+ const f=c.facilities.find(f=>f.id===id),s=f.sections.find(s=>s.id===id),o={facility:f,section:s};
+ if(hydrate)applyNordicVisitorReview("no",f,s,o,"2027-01-01T13:20:00Z");
+ const prior=structuredClone(s),before=await collectionHealth(c,new Date(at));
+ assert.deepEqual(s.amenities.classes,{available:null});
+ assert.ok(nordicReviewedArticles("no",f,at,true).some(p=>p.rules.includes(r)));
+ const classOnlyAt="2027-01-01T13:35:00Z";
+ assert.ok(applyNordicVisitorReview("no",f,s,o,classOnlyAt));
+ prior.amenities.classes={available:true,source:{url:r.url,checkedAt:r.checkedAt},validTo:"2027-01-31",guidance:r.amenityGuidance.classes};
+ assert.deepEqual(s,prior);
+ assert.ok(applyNordicVisitorReview("no",f,s,o,at));
+ const main=prior.pools.find(p=>p.name==="Svømmebasseng");
+ assert.ok(main);assert.equal(main.temperatureApproximate,undefined);
+ main.temperatureApproximate=27;
+ main.temperatureSource={checkedAt:"2027-01-01T13:36:35.517Z",url:"https://www.medley.no/dokumenter/innbydelser/2026/September/20260905HaugesundSKAraberswimI.pdf"};
+ assert.deepEqual(s,prior);
+ assert.equal(documentedAmenity(s,"classes","2027-02-01").available,null);
+ const expired=structuredClone(s);expired.amenities.classes={available:null};
+ assert.equal(recordNordicVisitorFacts(expired,r,{url:r.url,checkedAt:"2027-01-31T23:00:00Z"}),false);
+ assert.ok(before.queue.some(q=>q.section===id&&q.field==="classes"));
+ assert.ok(!(await collectionHealth(c,new Date(at))).queue.some(q=>q.section===id&&q.field==="classes"));
+ assert.ok((await collectionHealth(c,new Date("2027-02-01T12:00:00Z"))).queue.some(q=>q.section===id&&q.field==="classes"));
+ validateMarketCatalogue("no",c,true);
+}
+test("Haraldshallen exact club swim standing programme, no schedule claim and finite recheck",()=>verify(structuredClone(catalogue),true));
+if(process.env.VOLTURA_NORWAY_SNAPSHOT)test("Actual Haraldshallen classes answer",()=>verify(JSON.parse(readFileSync(process.env.VOLTURA_NORWAY_SNAPSHOT,"utf8"))));

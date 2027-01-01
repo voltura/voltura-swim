@@ -57,6 +57,135 @@ const lahtiExistingInventory = [
 const reviewedVisitorFacts = [
   ...lahtiExistingInventory,
 
+  {section:"fi-kumpulan-maauimala",name:"Kumpulan maauimala",code:"091",environment:"outdoor",
+    address:"Allastie 1, 00560 Helsinki",website:"https://liikunta.hel.fi/fi/pages/liikuntapaikat/uimahallit",
+    entries:[
+      // Current exact owner lists four physical basins, corroborated by
+      // active LIPAS 98177, event 2026-12-02, count4/793m². No separate
+      // warm whirlpool within this seasonal outdoor pool inventory.
+      {url:"https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/uimarannat/maauimalat/kumpulan-maauimala",
+        sectionId:"fi-kumpulan-maauimala",checkedAt:"2027-01-01T13:28:07.165Z",digest:"46f9f256a2eede9fa808751d0748690e919aba1cb136a64575717b940ff499fd",
+        outdoorInventory:true,negativeProofThrough:"2027-06-30",amenities:{hotTub:false},
+        amenityNotes:{hotTub:"Helsingin kaupungin ja LIPASin 1.1.2027 tarkistamien tietojen mukaan Kumpulan maauimalassa on neljä allasta: 25 m:n uima-allas, lastenallas, kahluuallas ja hyppyallas. Erillistä lämmintä poreallasta tai poreammetta ei ole. Tieto koskee maauimalan kesäkäyttöä, ei uima-altaiden aukioloa tai hierontavarusteita."}},
+    ]},
+  {section:"fi-uimastadion-maauimala",name:"Uimastadion / Maauimala",code:"091",environment:"outdoor",
+    address:"Hammarskjöldintie 5, 00250 Helsinki",website:"https://palvelukartta.hel.fi/fi/unit/41047",
+    entries:[
+      // Current owner describes four named swimming pools; active LIPAS
+      // 98185 count5 does not reconcile with this partial list. Add
+      // only three independently named omissions, no negative/count.
+      {url:"https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/uimarannat/maauimalat/uimastadion",
+        sectionId:"fi-uimastadion-maauimala",checkedAt:"2027-01-01T13:28:07.220Z",digest:"8a9780ef4f94c3c555327e24227f201ecb742c0b3bf4e58ccc83218497a2add6",
+        outdoorInventory:true},
+    ]},
+  {section:"fi-porin-maauimala",name:"Porin maauimala",code:"609",environment:"outdoor",
+    address:"Metsämiehenkatu 8, 28500 Pori",website:"https://www.pori.fi/vapaa-aika/liikunta/liikuntapaikat/uimahallit-ja-rannat/maauimala/",
+    entries:[
+      // Owner's three ordinary swimming basins total 1425m² exactly;
+      // active LIPAS98163 event 2026-10-19 confirms count3/1425m².
+      // City's 17.6.2026 article separately identifies the slide catch
+      // basin (not a whirlpool): reviewed 2027-01-01T13:29:09.284Z
+      // https://www.pori.fi/uutinen/maauimalan-vesiliukumaki-on-toistaiseksi-suljettu-bakteeriloydoksen-takia/17/06/2026/
+      // bb91e27629ce21077577bb988563bbc1391bcd6253628ea6ac63fc595e85f692.
+      {url:"https://www.pori.fi/vapaa-aika/liikunta/liikuntapaikat/uimahallit-ja-rannat/maauimala/",
+        sectionId:"fi-porin-maauimala",checkedAt:"2027-01-01T13:28:26.475Z",digest:"93de62c64e60f6a29b5e0995c11e5ba662b387fd69a2e17e1b1dfde7c810127d",
+        outdoorInventory:true,negativeProofThrough:"2027-06-30",amenities:{hotTub:false},
+        amenityNotes:{hotTub:"Porin kaupungin ja LIPASin 1.1.2027 tarkistamien tietojen mukaan maauimalan kolme varsinaista uima-allasta ovat 50 m:n iso allas ja kaksi lastenallasta. Vesiliukumäellä on lisäksi alastuloallas. Erillistä lämmintä poreallasta tai poreammetta ei ole; tieto ei koske liukumäen aukioloa tai hierontavarusteita."}},
+    ]},
+  {section:"fi-tampereen-maauimala",name:"Tampereen Maauimala",code:"837",environment:"outdoor",
+    address:"Joukahaisenkatu 7 B, 33540",website:"https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/tampereen-maauimala",
+    entries:[
+      // Current city explicitly enumerates all four pools; active LIPAS
+      // 602802 event2024-06-06 count4, same exact venue. City's current
+      // nominal temperatures 30 children, 27 other pools, 7 cold pool
+      // where present; no nominal-temperature transfer between basins.
+      // https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/hyva-tietaa-uimahallien-ja-maauimalan-kaytosta
+      // Reviewed 2027-01-01T13:29:08.714Z, b0ef0dc8a815d01f518d342d2d3ea2b1701f2a67910207d168be1ba0f52e917e.
+      {url:"https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/tampereen-maauimala",
+        sectionId:"fi-tampereen-maauimala",checkedAt:"2027-01-01T13:28:07.376Z",digest:"b723ecab720fe8ed11af196e59ef83a22fc3651a22628a60eb3f1b43dbac4358",
+        outdoorInventory:true,negativeProofThrough:"2027-06-30",amenities:{hotTub:false},
+        amenityNotes:{hotTub:"Tampereen kaupungin ja LIPASin 1.1.2027 tarkistamien tietojen mukaan maauimalassa on neljä allasta: 50 m:n uintiallas, lastenallas, kahluuallas ja hyppyallas. Erillistä lämmintä poreallasta tai poreammetta ei ole. Tieto koskee maauimalaa, ei viereisen uintikeskuksen sisäaltaita tai yksittäisten varusteiden käyttöä."}},
+    ]},
+
+  {section:"fi-ahveniston-maauimala",name:"Ahveniston maauimala",code:"109",environment:"outdoor",
+    address:"Olympiakatu 18-20, 13130 Hämeenlinna",website:"https://api.lipas.fi/v1/sports-places/515409",
+    entries:[
+      // Direct operator explicitly describes ONE large 26°C pool. Current
+      // city tourism updated13.10.2026 corroborates same one:
+      // https://www.hameenlinna.fi/matkailukohteet/ahveniston-maauimala/
+      // checked 2027-01-01T13:31:32.148Z, a7a1a89c843e4cbc4b52241ec043af039b407ac49c67cb5f366d6a1f457ad515.
+      // Active LIPAS515409 event2026-12-22 count1/900m² nominal25.
+      // Preserve source discrepancy and do not transfer adjacent lake sauna.
+      {url:"https://www.appara.fi/ahveniston-maauimala",sectionId:"fi-ahveniston-maauimala",priorListing:true,
+        checkedAt:"2027-01-01T13:31:32.096Z",digest:"dc15ddd403f212f0b5cd414834ea8c525f07d8466044442236956d962a6781ce",
+        outdoorInventory:true,negativeProofThrough:"2027-06-30",amenities:{hotTub:false},
+        amenityNotes:{hotTub:"Apparan Elämyskeskuksen ja Hämeenlinnan kaupungin 1.1.2027 tarkistamien tietojen mukaan maauimalassa on yksi suuri 50 m:n allas, jonka ilmoitettu lämpötila on noin 26 °C (LIPASissa 25 °C). Erillistä lämmintä poreallasta tai poreammetta ei ole. Tieto koskee maauimalaa, ei erillistä rantasaunaa tai järviuintia."}},
+    ]},
+  {section:"fi-otanmaen-maauimala",name:"Otanmäen maauimala",code:"205",environment:"outdoor",
+    address:"Rullaajantie 4, 88200 OTANMÄKI",website:"https://kajaani.fi/kulttuuri-ja-liikunta/liikunta/ulkoliikuntapaikat/otanmaen-maauimala/",
+    entries:[
+      // Exact current city main25 and child depth0.2–1.0; active
+      // LIPAS98172 event2026-01-30 count2/330m² nominal26. Actual
+      // outdoor temperature varies according to city's 2024 notice;
+      // no current measured or child nominal value is inferred.
+      // https://kajaani.fi/tiedotteet/otanmaen-maauimalan-veden-lampotilasta/
+      // checked 2027-01-01T13:31:56.482Z, e2b503e402fc8b9c1f51660db796fad49cb39edfd9d2d9e55705285f00c0159f.
+      {url:"https://kajaani.fi/kulttuuri-ja-liikunta/liikunta/ulkoliikuntapaikat/otanmaen-maauimala/",sectionId:"fi-otanmaen-maauimala",
+        checkedAt:"2027-01-01T13:31:32.413Z",digest:"f663b89b5c47fd1f1126d6a159881605f61504227a6f3200590aea77f805b070",
+        outdoorInventory:true,negativeProofThrough:"2027-06-30",amenities:{hotTub:false},
+        amenityNotes:{hotTub:"Kajaanin kaupungin ja LIPASin 1.1.2027 tarkistamien tietojen mukaan maauimalassa on 25 m:n pääallas ja 0,2–1,0 m syvä lastenallas. Erillistä lämmintä poreallasta tai poreammetta ei ole. Ulkoaltaan todellinen lämpötila vaihtelee; tarkista se uimalasta."}},
+    ]},
+
+  {section:"fi-siilashallin-uimahalli",name:"Siilashallin uimahalli",code:"758",environment:"indoor",
+    address:"Siilastie 20, 99600 SODANKYLÄ",website:"https://www.sodankyla.fi/vapaa-aika-ja-hyvinvointi/liikunta/sisaliikuntapaikat/",
+    entries:[
+      // Onsite March 2026 event organizer explicitly identifies exact
+      // Siilastie20 sports hall and available washrooms/saunas and pool.
+      // Current exact municipality public swim venue corroborates identity
+      // and use of the same pool, not sauna admission inclusion/availability.
+      // https://www.sodankyla.fi/vapaa-aika-ja-hyvinvointi/liikunta/sisaliikuntapaikat/
+      // Checked 2027-01-01T13:19:06.711Z, 5c36295c15cc427b774ead96a20632b1940f34a0c849dc03506968325f65000e.
+      {url:"https://lappi.metsastajaliitto.fi/kilpailut/hirvenhiihdon-sm-kilpailut-2026/kilpailuohjeet",
+        sectionId:"fi-siilashallin-uimahalli",checkedAt:"2027-01-01T13:19:06.553Z",
+        digest:"98e5de2d19542fedb6619b61f13c2747462120ecce27deedfd7e7e2cc8e09fbe",
+        positiveProofThrough:"2027-03-31",amenities:{sauna:true},
+        amenityNotes:{sauna:"Siilashallissa oli 13.–15.3.2026 järjestetyn tapahtuman järjestäjän mukaan puku- ja pesutilojen yhteydessä saunat sekä uimahalli. Sodankylän kunnan 1.1.2027 tarkistama sivu vahvistaa saman uimahallin nykyisen yleisöuintikäytön. Varmista sauna- ja kulkuoikeus omalle uintivuorollesi; saunan aukioloa tai sisältymistä uintimaksuun ei ole vahvistettu."}},
+    ]},
+
+
+  {section:"fi-haukiputaan-uimahalli-vesi-jatuli",name:"Haukiputaan uimahalli Vesi-Jatuli",code:"564",environment:"indoor",
+    address:"Jokelantie 20, 90830 Haukipudas",website:"https://www.ouka.fi/uimahallit/uimahalli-vesi-jatuli",
+    entries:[
+      // Current exact Oulu pool owner lists five entirely named basins;
+      // city Jatuli activity centre profile corroborates total five.
+      // https://www.ouka.fi/sisaliikuntapaikat/jatulin-liikuntakeskus
+      // Checked 2027-01-01T13:12:20.775Z, 5068b77dd411950fee0d0f0df2bb0ab71c915a4837f652f52d1ec7cacd7e5ddc.
+      // Current cold basin nominal6–14°C and depth1.1; preserve four
+      // registry basins, no classification of warm multipurpose bubble seat.
+      {url:"https://www.ouka.fi/uimahallit/uimahalli-vesi-jatuli",sectionId:"fi-haukiputaan-uimahalli-vesi-jatuli",
+        checkedAt:"2027-01-01T13:12:20.738Z",digest:"37ae041ef7e81fba5e5dbbaeb2090b221559f067f818f3823bf51371cbb57603",
+        basinInventoryOnly:true},
+    ]},
+  {section:"fi-raatin-uimahalli",name:"Raatin uimahalli",code:"564",environment:"indoor",
+    address:"Raatintie 2, 90100 OULU",website:"https://www.ouka.fi/uimahallit/raatin-uimahalli",
+    entries:[
+      // Kaleva's public headline and lead 27.9.2024 (not paid contents):
+      // https://www.kaleva.fi/oulun-uimahyppaajat-jaavat-vuosiksi-ilman-hyppytor/11345835
+      // City stays without fixed diving tower after Raksila, Raatti
+      // gets 1m springboard, higher does not fit. The public lead
+      // attributes installation of the board to the city's facility manager,
+      // not the headline's wording. Current city five-basin exact profile
+      // verifies installation in deep pool, public use Mo/Thu/Sat.
+      // Current local diving club corroborates all groups train at Raatti.
+      // https://www.oulunuinti.fi/uimahypyt/
+      // Checked 2027-01-01T13:12:21.098Z, 002f31c2ca98bea5d79480421247097bf5b5da575eb86cefff9abb17e75c4d58.
+      {url:"https://www.ouka.fi/uimahallit/raatin-uimahalli",sectionId:"fi-raatin-uimahalli",
+        checkedAt:"2027-01-01T13:12:20.806Z",digest:"a387d22ca5c471e5f9752d913bb6092fc52f298a735453aa2b3a5ad51b8ce8d5",
+        negativeProofThrough:"2027-06-30",amenities:{divingTower:false},
+        amenityNotes:{divingTower:"Raatin uimahallissa on metrin ponnahduslauta, ei kiinteää hyppytornia. 27.9.2024 julkaistun Kalevan uutisen mukaan korkeampi hyppypaikka ei mahdu halliin. Kaupungin 1.1.2027 tarkistaman sivun mukaan ponnahduslaudan yleisövuorot ovat ma ja to klo 17–18 sekä la klo 14–15. Tarkista mahdolliset poikkeukset kaupungilta."}},
+    ]},
+
+
   {section:"fi-eskolan-maauimala",name:"Eskolan maauimala",code:"217",environment:"outdoor",
     address:"Leppilammentie 9, 69150 Eskola",website:"https://kannus.fi/vapaa-aika/liikunta/liikuntapaikat-ja-tilat/",
     entries:[
@@ -791,6 +920,7 @@ const reviewedVisitorFacts = [
       // The municipality's visitor page identifies the diving tower at this
       // exact outdoor pool. Summer service; not a winter-use claim.
       { url: "https://askola.fi/visitaskola/luontoon/uimaan/", checkedAt: "2027-01-01T05:23:06.383Z",
+        sectionId:"fi-monninkylan-maauimala",outdoorInventory:true,
         digest: "1c4cb7699b596a4533def4b9a9588398dab6843595042df350b927e24046ad83",
         amenities: { divingTower: true },
         amenityNotes: { divingTower: "Maauimalassa on hyppytorni kesäkauden uintia varten. Varmista aukiolo ja valvojan ohjeet." } },
@@ -1158,6 +1288,23 @@ const reviewedVisitorFacts = [
       { url: "https://www.allaspool.fi/",
         checkedAt: "2026-12-30T04:24:49.421Z",
         correctedAddress: "Katajanokanlaituri 2 A, 00160 Helsinki" },
+
+      // The current operator's detailed page names exactly three fixed
+      // physical basins (25m warm 27 C, 11m sea variable with season,
+      // 17m seasonal children's 27 C). Original float construction
+      // supplier confirms all three physical basins on one platform.
+      // https://marinetek.net/fi/references/allas-sea-pool/
+      // Checked 2027-01-01T13:24:02.281Z, 9bce7bdca94dc27c0ca7d67cf9b949c924ce3fbc23763d4748dd1299ea39e823.
+      // Current exact public owner address 2A and independent city facility
+      // catalogue confirms three. Do not mix with future Allas Pool II.
+      // Add only actual missing sea-basin geometry; the current operator
+      // independently confirms the two pre-existing lengths too.
+      {url:"https://www.allaspool.fi/uima-altaat/",sectionId:"fi-allas-pool",
+        checkedAt:"2027-01-01T13:23:59.651Z",digest:"c98e79cb9b3f3fc67b4dafa9b52e8c0acd5f80f4ece70927adad739ef64d0ae1",
+        negativeProofThrough:"2027-06-30",amenities:{hotTub:false},
+        amenityNotes:{hotTub:"Allas Poolin 1.1.2027 tarkistettu allasluettelo sisältää 25 m:n lämminvesialtaan (27 °C), 11 m:n merivesialtaan (lämpötila vaihtelee vuodenajan mukaan) ja 17 m:n lastenaltaan (27 °C, vain kesäkaudella). Nykyisessä merikylpylässä ei ole erillistä lämmintä poreallasta tai poreammetta."},
+        allasSeaGeometry:true },
+
       { url: "https://www.allaspool.fi/info/",
         checkedAt: "2026-12-30T04:33:12.349Z",
         digest: "a3a8482a799268c997262db1338e3b4d30365095a42ecd6d5a8f6f8c8deb4f14",
@@ -2772,6 +2919,18 @@ const reviewedVisitorFacts = [
     code: "564", environment: "indoor", address: "Virkakuja 1, 90570",
     website: "https://www.ouka.fi/uimahallit/linnanmaan-uimahalli",
     entries: [
+
+      // The public lead of 27.9.2024 Kaleva identifies Linnanmaa
+      // as having no diving areas when opened; the city confirmed
+      // completed exact four physical basins 14.1.2025 and current
+      // venue inventory matches. Diving club all groups at Raatti.
+      // https://www.ouka.fi/uutiset/linnanmaan-uimahalli-ja-peruskorjattu-linnanmaan-liikuntahalli-aukeavat-322025
+      // Checked 2027-01-01T13:12:20.960Z, c961ea62808aa0140d2f715f00f14ca6b254661d9bf175bdc78c1a13bd4f0473.
+      {url:"https://www.ouka.fi/uimahallit/linnanmaan-uimahalli",sectionId:"fi-linnanmaan-uimahalli",
+        checkedAt:"2027-01-01T13:12:20.832Z",digest:"bba37c3779e49cb94ec04f125dbc3ab6314859e20d0dfd421eb364258ac47664",
+        negativeProofThrough:"2027-06-30",amenities:{divingTower:false},
+        amenityNotes:{divingTower:"Linnanmaan uimahallissa ei ole kiinteää hyppytornia. Kalevan 27.9.2024 julkisen uutiskuvauksen mukaan uuden uimahallin altaiden syvyydet eivät riitä hyppypaikkojen avaamiseen. Kaupungin 14.1.2025 valmistumistiedotteen neljän altaan luettelo vastaa 1.1.2027 tarkistettua nykyistä hallia. Oulun Uinnin uimahyppyryhmät harjoittelevat Raatin uimahallissa. Tieto ei koske altaan reunalta hyppäämisen sääntöjä."}},
+
       { url: "https://www.ouka.fi/uimahallit/linnanmaan-uimahalli",
         checkedAt: "2026-12-30T04:23:01.664Z",
         digest: "6c14c985cd372bd6fcf461431a0b8298f1c575826c7ba8f8f5fd36a604ff3af8",

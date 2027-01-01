@@ -34,7 +34,9 @@ test("Monninkylä's exact municipal summer tower is a physical amenity only",()=
   assert.equal(s.amenities.divingTower.available,true);
   assert.match(s.amenities.divingTower.note,/kesäkauden/);
   assert.equal(s.amenities.cafe.available,old.amenities.cafe.available);
-  for(const key of ["hours","schedules","admission","pools"])assert.deepEqual(s[key],old[key]);
+  for(const key of ["hours","schedules","admission"])assert.deepEqual(s[key],old[key]);
+  assert.deepEqual(s.pools,[...old.pools,{name:"Lastenallas",kind:"leisure"}]);
+  assert.deepEqual(s.sources.poolMeasurements,{url:"https://askola.fi/visitaskola/luontoon/uimaan/",checkedAt:"2027-01-01T05:23:06.383Z"});
   assert.ok(finnishVisitorPages("fi",f,at,true).some(p=>p.keys.includes("divingTower")&&p.url==="https://askola.fi/visitaskola/luontoon/uimaan/"));
   const wrong=getFacility(f.id);wrong.sections[0].address="Other street";
   assert.equal(applyFinnishVisitorFacts({market:"fi",facilities:[wrong]},at),false);

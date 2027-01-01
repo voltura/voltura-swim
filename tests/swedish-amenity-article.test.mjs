@@ -809,3 +809,54 @@ test("Hälleviksbadet complete three ordinary outdoor basins do not override exi
   await refreshSweden([venue],new Map(),assert.fail,read,"2027-06-01T00:00:00Z","2027-06-01");
   assert.deepEqual(section.amenities.hotTub,{available:null});
 });
+
+test("complete named public outdoor inventories never populate nearby hot tubs or alter pool geometry",async()=>{
+  const keys=["guldkroksbadet","ekuddens-utebassanger","norr-malarstrands-bassang","soder-malarstrands-badbrygga","marieviksbadet","inre-hamnens-bassangbad",
+    "lundbybadet-mjolby-utomhus","byske-utebad","spjutstorpsbadet","smedstorpsbadet","billingebadet","valkebobadet","backagardsbadet","kungabergsbadet",
+    "tobisviksbadet","sankt-olofsbadet","bara-badsjo","svedala-friluftsbad",
+    "midgardsbadet-outdoor","alundabadet","fjardhundrabadet","flammabadet","kumlabybadet","brunstorpsbadet","landbadet-uddevalla",
+    "vara-utomhusbad","flogstabadet","skantzobadet"];
+  const reviews=swedishAmenityReviews.filter(row=>keys.includes(row.sectionId)&&row.key==="hotTub");
+  assert.equal(reviews.length,keys.length);
+  const at="2027-01-01T13:47:00Z";
+  for(const review of reviews){
+    const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=review.destination;
+    const pools=[{name:"Ordinary pool",temperature:25,features:["Water play"]}];
+    const section={id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{hotTub:{available:null},classes:{available:true},sauna:{available:true}},pools:structuredClone(pools)};
+    const sibling={...structuredClone(section),id:"unreviewed-"+section.id,environment:"indoor",amenities:{hotTub:{available:true}}};
+    const venue={id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+    const {pages,refreshSweden}=reviewedFilterArticles([review],swedishAmenityArticle,"swedishAmenities");
+    assert.ok(pages(venue,section,at.slice(0,10)).some(x=>x.url===review.url&&x.keys.includes("hotTub")));
+    assert.deepEqual(pages(venue,{...section,address:address+" ändrad"},at.slice(0,10)),[]);
+    assert.deepEqual(pages(venue,sibling,at.slice(0,10)),[]);
+    assert.equal(await refreshSweden([venue],new Map(),assert.fail,read,at,at.slice(0,10)),true);
+    assert.deepEqual(section.amenities.hotTub,{available:false,source:{url:review.url,checkedAt:review.checkedAt},validTo:review.validTo,guidance:review.guidance});
+    assert.deepEqual(section.amenities.classes,{available:true});
+    assert.deepEqual(section.amenities.sauna,{available:true});
+    assert.deepEqual(section.pools,pools);
+    assert.deepEqual(sibling.amenities.hotTub,{available:true});
+    await refreshSweden([venue],new Map(),assert.fail,read,"2027-06-01T00:00:00Z","2027-06-01");
+    assert.deepEqual(section.amenities.hotTub,{available:null});
+    section.amenities.hotTub={available:true,source:{url:"https://example.test/independent",checkedAt:at}};
+    await refreshSweden([venue],new Map(),assert.fail,read,at,at.slice(0,10));
+    assert.deepEqual(section.amenities.hotTub,{available:true,source:{url:"https://example.test/independent",checkedAt:at}});
+  }
+});
+
+test("Hammerdal standing association class applies only to its named swim hall and expires",async()=>{
+  const review=swedishAmenityReviews.find(row=>row.sectionId==="hammerdals-simhall"&&row.key==="classes");
+  const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=review.destination;
+  const section={id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{classes:{available:null},hotTub:{available:null}}};
+  const sibling={...structuredClone(section),id:"hotings-simhall"};
+  const venue={id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+  const {pages,refreshSweden}=reviewedFilterArticles([review],swedishAmenityArticle,"swedishAmenities");
+  const at="2027-01-01T13:47:00Z";
+  assert.ok(pages(venue,section,at.slice(0,10)).some(x=>x.url===review.url&&x.keys.includes("classes")));
+  assert.deepEqual(pages(venue,sibling,at.slice(0,10)),[]);
+  assert.equal(await refreshSweden([venue],new Map(),assert.fail,read,at,at.slice(0,10)),true);
+  assert.deepEqual(section.amenities.classes,{available:true,source:{url:review.url,checkedAt:review.checkedAt},validTo:review.validTo,guidance:review.guidance});
+  assert.deepEqual(section.amenities.hotTub,{available:null});
+  assert.deepEqual(sibling.amenities.classes,{available:null});
+  await refreshSweden([venue],new Map(),assert.fail,read,"2027-04-01T00:00:00Z","2027-04-01");
+  assert.deepEqual(section.amenities.classes,{available:null});
+});
