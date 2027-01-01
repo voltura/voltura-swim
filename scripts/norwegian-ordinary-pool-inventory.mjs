@@ -17,6 +17,22 @@ const austevoll="https://www.austevollbadet.no/";
 const austratt="https://www.sandnes.kommune.no/artikkel/austraatt-svoemmehall";
 const rows=[
   ...kvinnheradAbsenceRows,
+  // The current operator explicitly inventories the swimming pool,
+  // integrated massage station and separate children's pool with
+  // bubble bench/current channel, plus sauna, steam, solarium and gym.
+  // Native23:35:29.976Z 44c133f45b90f30977cf9023c0c93dfa7d5542782e7cd3ca877f7091f8c2bd17.
+  // Independent current municipal exact same named inventory:
+  // https://alesund.kommune.no/kultur-idrett-og-fritid/idrett-friluftsliv-og-fysisk-aktivitet/svommehallar/
+  // native23:36:04.913Z 6d3518ee678f56226c173807bb81d71766992e19676d964eab9549489e786661.
+  // Regional DMO independently identifies the same public offering.
+  // No nominal temperatures have been established for either basin.
+  {sectionId:"no-hap-i-havet",website:"https://finnoybryggehotell.no/hap-i-havet/",
+    destination:["Håp i Havet – bad og velvære","Finnøy Bryggehotell","1508","Håp i Havet – bad og velvære","Finnøyvegen 209, 6296 Harøy","indoor",false],
+    url:"https://bo.visitmr.com/artikler/femten-friske-i-host-2",checkedAt:"2027-01-01T23:35:30.634Z",digest:"96abcbed50b61aeb9e998e93c34a37f200dcea676596bf1902c0eb3f5a0f4a2e",
+    proof:"Håp i Havet har fantastisk utsikt mot havgapet, med svømmebasseng, barnebasseng, boblebenk og vannstrøm.",
+    basinSource:"https://finnoybryggehotell.no/hap-i-havet/",
+    basins:[["Svømmebasseng","leisure",12.5,undefined,"unknown"],["Barnebasseng","leisure",undefined,undefined,"unknown"]],
+    guidance:"Operatøren, kommunen og regional reiselivsinformasjon beskriver svømmebasseng og eget barnebasseng i Håp i Havet. Boblebenk og strømkanal i barnebassenget samt massasjestasjon er dokumentert; eget varmt boblekar eller boblebasseng er ikke en del av det beskrevne ordinære badeanlegget. Dette sier ikke om vanlige massasjedyser finnes, eller dagens temperatur og drift. Ny kontroll senest 30. juni 2027."},
   // Independent current hotel partner confirms the three ordinary
   // conventional pools at Hardangerbadet (native23:20:11.389Z
   // 08d5bccf5499d6bf7051cdc18a53c00aa3411c33ebabb3857eb826604999dcf0).
@@ -860,7 +876,8 @@ export function recordNorwegianOrdinaryPoolAbsence(section,review,source,evaluat
   const tysvaer=pin?.sectionId==="no-tysvaertunet-badeanlegg";
   const hardanger=pin?.sectionId==="no-hardangerbadet";
   const holmen=pin?.sectionId==="no-holmen-svommehall";
-  const currentReceipt=hardanger||holmen||tysvaer||nesodden||fyri||frolandia||kongsten||moheia||exactSingle||sunndal||stord||rakkestad||undarheim||stavanger||fjordline;
+  const hap=pin?.sectionId==="no-hap-i-havet";
+  const currentReceipt=hap||hardanger||holmen||tysvaer||nesodden||fyri||frolandia||kongsten||moheia||exactSingle||sunndal||stord||rakkestad||undarheim||stavanger||fjordline;
   const validReceipt=(receipt,url)=>receipt?.url===url&&Number.isFinite(Date.parse(receipt.checkedAt))&&
     Date.parse(receipt.checkedAt)<=Date.parse(evaluatedAt);
   const hokksundLap=section.pools?.[0],hokksundFacts=section.sources?.facts;
@@ -925,6 +942,9 @@ export function recordNorwegianOrdinaryPoolAbsence(section,review,source,evaluat
         ...(name==="Konkurransebasseng"?{lanes:8,lanesSource:pool.lanesSource}:{})};
       if(field!=="unknown"||!isDeepStrictEqual(pool,shape)||
         name==="Konkurransebasseng"&&!validReceipt(pool.lanesSource,pin.basinSource))return false;
+    }else if(hap){
+      const shape=name==="Svømmebasseng"?{name,kind,length,width:8.5}:{name,kind};
+      if(field!=="unknown"||!isDeepStrictEqual(pool,shape))return false;
     }else if(hardanger||holmen){
       const lap=name===(hardanger?"Treningsbasseng":"Hovedbasseng");
       const exact={name,kind,...(length!==undefined?{length}:{}),[field]:temp,temperatureSource:pool.temperatureSource,
