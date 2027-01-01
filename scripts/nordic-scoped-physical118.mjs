@@ -72,6 +72,30 @@ export const nordicScopedPhysical118Reviews=[
     amenities:{cafe:"Ni ska självklart ta med er det ni gillar att äta och dricka"},
     amenityGuidance:{cafe:"Den privat bokade bastuflotten M/S Sauna Marin har lounge och kylskåp. Operatören uppger att gäster tar med egen mat och dryck; inget särskilt kafé ombord. Detta gäller endast själva flotten, inte serveringar eller tjänster i land."},
   },
+  // 126 exact ordinary public pool at Hátún 12, separately named public
+  // sports provider ÍFR gym at Hátún 14, not the shared property/clinical
+  // rehab or other separately operated businesses. Main pool operator
+  // https://sjalfsbjorg.is/starfsemin/sundlaugin/ native 22:30:57.379Z
+  // SHA fe7344e8855239a2a77ab0aa1fa95b55e567cf42101fe8c3c4a3a47ca2760b2e.
+  // Independent actual gym operator https://ifr.is/lyftingar/ native
+  // 22:31:00.077Z SHA e166c4961fedae7e2664d5685dba49414b9a2057f40f9f1f4cbfff3691a931f8
+  // explicitly says their fitness/weights are at Hátún 14. Owner construction
+  // chronology https://sjalfsbjorg.is/starfsemin/sagan/afangar/ native
+  // 22:31:01.654Z SHA 6477685cf493f35bb9265eb16e4dd72d5bb7534a24e26d800245b2311fe797cd
+  // distinguishes the 1981 pool wing from the separate 1992 sports hall.
+  // Owner's December 2026 magazine physical actual rehabilitation use,
+  // https://sjalfsbjorg.is/wp-content/uploads/2026/12/Klifur_2026.pdf
+  // native bounded 6.51MB 22:31:04.622Z SHA b84740a1eeeaf7ab0c6a5c1fd585e51af56796fa7cd8219b2de138dfcf9f37c5
+  // explicitly distinguishes pool-based exercises and equipment room at ÍFR.
+  {
+    sectionId:"is-sjalfsbjorg-sundlaug",
+    destination:["Sundlaug Sjálfsbjargar","Sjálfsbjörg landssamband hreyfihamlaðra","0000","Sundlaug Sjálfsbjargar","Hátún 12, Reykjavík","indoor",false],
+    website:"https://sjalfsbjorg.is/starfsemin/sundlaugin/",url:"https://sjalfsbjorg.is/likamsraekt-lyftingar-og-bordtennis/",
+    checkedAt:"2027-01-01T22:30:59.309Z",digest:"303bb7b6178f9c5f47aaac9a5778b8e17ff661bf88e90d27570b0faf658acb7c",
+    poolNames:["Innilaug"],scopedPhysical118:true,validTo,until,prior:{gym:blank},absent:["gym"],
+    amenities:{gym:"Hjá ÍFR Hátúni 14"},
+    amenityGuidance:{gym:"Almenningsaðgangur að innilaug Sjálfsbjargar í Hátúni 12 nær til sundlaugarinnar, ekki sérstaks líkamsræktarsalar í þeirri baðaðstöðu. ÍFR rekur tækja- og íþróttasal í Hátúni 14. Endurhæfing Kjarks og önnur þjónusta á lóðinni eru aðskilin; þetta segir ekki til um aðgengi eða gjaldskrá ÍFR."},
+  },
 ];
 const byId=Map.groupBy(nordicScopedPhysical118Reviews,r=>r.sectionId);
 export function recordNordicScopedPhysical118(section,review,source){
