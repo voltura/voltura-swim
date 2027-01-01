@@ -1532,6 +1532,10 @@ const reviewedVisitorFacts = [
     environment:"outdoor",address:"Vantaanlaaksontie 3, 01610 Vantaa",
     website:"https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/vetokannaksen-talviuimapaikka",
     entries:[
+      // Exact statutory 2026 beach facility inventory §3.6 and same current municipal winter swimming place; independent native June 8 2026 councillor initiative
+      // https://www.espoo.fi/fi/kaupunki-ja-paatoksenteko/paatoksenteko/valtuusto/valtuustoaloite-uimaranta-nuuksion-pitkajarvelle SHA256 17c31064ec847b1fb27f86347282a74b5c76cb0c10566a2b4ba00b139196e1d1 explicitly no capital-region public beach fixed tower (not adopted technical finding).
+      // Earlier direct native exact 2026 profile p12 one dock and 2 pontoons, current winter operator and Dec29 2026 notice corroborate unchanged covered structure, dredging and restrictions separate. Retain all current safety guidance.
+      {"url":"https://www.vantaa.fi/sites/default/files/document/Uimavesiprofiili_Vetokannas_2026.pdf","sectionId":"fi-vetokannaksen-talviuimapaikka","checkedAt":"2027-01-01T09:47:33.296Z","digest":"3faed37404f7910232a8c9e62f1c6b33e94b7454124e9f004f5ff1bcf1486513","scoped123Amenity":true,"negativeProofThrough":"2027-04-30","amenities":{"divingTower":false},"amenityNotes":{"divingTower":"Vetokannaksen talviuimapaikan ja saman uimarannan rakenteissa ei ole kiinteää uimahyppytornia. Vuoden 2026 uimavesiprofiilissa on laituri ja kaksi ponttonilaituria; tarkista nykyiset käytettävissä olevat kulkuväylät ja kaupungin talviuintitiedotteet. Tieto ei anna hyppylupaa."}},
       // City decision VD/2244/00.01.02.02/2022 of 8.9.2022 compares both
       // city-managed winter swimming sites: both have heated changing
       // rooms and toilets; only Kuusijärvi additionally has a sauna.
@@ -1577,6 +1581,11 @@ const reviewedVisitorFacts = [
     environment:"outdoor",address:"Kuusijärventie 3, 01260 Vantaa",
     website:"https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/kuusijarven-talviuimapaikka",
     entries:[
+      // Exact statutory 2026 beach facility inventory §3.6 and same current municipal winter swimming place; independent native June 8 2026 councillor initiative
+      // https://www.espoo.fi/fi/kaupunki-ja-paatoksenteko/paatoksenteko/valtuusto/valtuustoaloite-uimaranta-nuuksion-pitkajarvelle SHA256 17c31064ec847b1fb27f86347282a74b5c76cb0c10566a2b4ba00b139196e1d1 explicitly no capital-region public beach fixed tower (not adopted technical finding).
+      // Native exact city beach rules https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/kuusijarven-uimaranta SHA ad87a47647c48f50a283b7ca7f75109daa1ee825b160c98e7e6b0344cb9aff01 explicitly jump only from marked pier ends.
+      // Native 23 Oct 2026 work notice SHA edebc238a0d72036e23dcca50a78eebf5b20a65332c18169e7036c1204af1652 new accessible jetty east of existing, not a tower. Planned May end not guaranteed; no safety scope transfer.
+      {"url":"https://www.vantaa.fi/sites/default/files/document/Uimavesiprofiili_Kuusij%C3%A4rvi_2026.pdf","sectionId":"fi-kuusijarven-talviuimapaikka","checkedAt":"2027-01-01T23:35:28.688Z","digest":"2babdc11ea2bbc93238755e4bc84d675b59c49ccd491d4ec0f84b4289cb961c9","scoped123Amenity":true,"negativeProofThrough":"2027-04-30","amenities":{"divingTower":false},"amenityNotes":{"divingTower":"Kuusijärven kaupungin talviuimapaikan ja saman uimarannan rakenteissa ei ole kiinteää uimahyppytornia. Kesäuimarannan ohjeen sallitut hyppypaikat ovat laiturien päädyissä; talvikäyttöä ei ole vahvistettu. Vuoden 2026–2027 esteettömän uimapaikan rakennustyöt voivat rajoittaa talviuintia; seuraa kaupungin tiedotteita."}},
       // The exact city winter-swimming page explicitly links the named
       // café, and the city's food-services page confirms its public
       // year-round location in the recreation area's main building.
