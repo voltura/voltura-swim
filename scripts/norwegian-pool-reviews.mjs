@@ -1614,6 +1614,15 @@ export const norwegianPoolReviews = [
     inventory:[],pools:[{name:"Treningsbasseng",kind:"lap",add:true,measuredLength:25,proof:"Undarheim skule, Husnes symjebasseng · anleggsnummer 44581 · Lengde: 25 m"}],
   },
 
+  // The current public national registry's exact active named 25m basin
+  // is within four metres of the reviewed Bygdarbøen 2 civic entrance.
+  // Current municipal Folkebading programme independently identifies the
+  // same operating site. Future extension plans are not part of this row.
+  {sectionId:"no-odda-folkebad",website:"https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+    destination:["Odda folkebad","Ullensvang kommune","4618","Odda folkebad","Bygdarbøen 2, 5750 Odda","indoor",false],
+    url:"https://backoffice.anleggsregisteret.no/map-search",registryId:"14374",checkedAt:"2027-01-01T22:06:51.892Z",
+    digest:"51214015fe733bddd6880c463ec7866cf0fcc13c90ad335dcbef9b2ff34641d5",
+    inventory:[],pools:[{name:"Treningsbasseng",kind:"lap",add:true,measuredLength:25,proof:"Odda folkebad 25m basseng · anleggsnummer 14374 · Lengde: 25 m"}]},
   // The operator identifies Idrettsbasseng amongst these six basins;
   // the exact government record names Sørlandsbadet 25m basseng. Retain
   // all other independently sourced basins; only fill this missing length.

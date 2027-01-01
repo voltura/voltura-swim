@@ -1,3 +1,4 @@
+import {norwegianCafeScope125Reviews} from "./norwegian-cafe-scope125.mjs";
 import {fyriCafeScope123} from "./norwegian-fyri-cafe-scope123.mjs";
 import {romskogCafeScope121} from "./norwegian-romskog-cafe-scope121.mjs";
 import {norwegianScoped118Reviews} from "./norwegian-scoped-physical118.mjs";
@@ -15,6 +16,7 @@ import {fordeSaunaTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
 import {rjukanAccessUrl,rjukanAccessProof} from "./norwegian-rjukan-access.mjs";
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  ...norwegianCafeScope125Reviews,
   ...norwegianScoped118Reviews,
   ...norwegianPublicGym117Reviews,
   // Current operator entire aquatic/service offer (native 19:13:31.407Z
@@ -918,18 +920,12 @@ export const norwegianVisitorReviews = [
     checkedAt:"2027-01-01T00:44:20.959Z",digest:"a7867d36cdddd6cd05ae6bf65ce29fb93344064015289d03da8f21749e59f7f1",
     amenities:{cafe:"I første etasje ved Hotel Norge ligger Café Norge!"},
     amenityGuidance:{cafe:"Café Norge ligger i første etasje på Hotel Norge. Servering og eventuell bordreservasjon er separat fra Viva Spas adgang."}},
-  { sectionId:"no-norefjell-boseter-bad-trening",facilityId:"no-norefjell-velvaere-spa",website:"https://www.norefjellskiogspa.no/aktiviteter/badogtrening/",
-    destination:["Norefjell Velvære Spa","Norefjell Ski & Spa","3318","Bøseter Bad & Trening","Bøseterveien 155, 3536 Noresund","indoor",false],
-    url:"https://www.norefjellskiogspa.no/pakke/vinterspa/",
-    checkedAt:"2027-01-01T00:46:40.254Z",digest:"a2aa1859334e5bc23f7ab92f1630773a8850f06e97399e7672387355aaf2aca2",
-    amenities:{cafe:"Middagen serveres i Non, hvor du kan velge mellom en 2-retters og en 3-retters fra Øyeblikkets Meny."},
-    amenityGuidance:{cafe:"Restaurant Non på hotellet tilbyr måltider, også i oppholdspakker med Bøseter Bad & Trening. Ingen servering inne i Bøseter-bassenget er bekreftet; avklar separat."}},
   { sectionId:"no-roros-hotell-badeanlegg",website:"https://www.roroshotellene.no/roroshotell/basseng",
     destination:["Røros Hotell badeanlegg","Røros Hotell AS","5025","Røros Hotell badeanlegg","An-Magritt-veien 120, 7374 Røros","indoor",false],
     url:"https://www.roroshotellene.no/roroshotell/om-hotellet",
     checkedAt:"2027-01-01T00:46:40.490Z",digest:"2e401541415d9f598282b851735d30629a086d0c3b3a782a59a3d24271197a24",
-    amenities:{cafe:"Røros Hotell, det største hotellet i Røros-regionen, tilbyr 160 komfortable rom, bar, restaurant, samt badeanlegg med innendørs og utendørs basseng og lekeland for barna.",gym:"Vi har et velutstyrt treningsrom, utendørs lekeplass, stor parkeringsplass med ladestasjoner for elbil og moderne konferansefasiliteter."},
-    amenityGuidance:{cafe:"Lobbybaren og Bergrosa på hotellet serverer mat. Servering er separat fra badeanlegget.",gym:"Hotellets treningsrom ligger ved badeanlegget og er tilgjengelig for hotellgjester. Adgang med vanlig badebillett er ikke bekreftet."}},
+    amenities:{gym:"Vi har et velutstyrt treningsrom, utendørs lekeplass, stor parkeringsplass med ladestasjoner for elbil og moderne konferansefasiliteter."},
+    amenityGuidance:{gym:"Hotellets treningsrom ligger ved badeanlegget og er tilgjengelig for hotellgjester. Adgang med vanlig badebillett er ikke bekreftet."}},
   // Federation technical organizers describe the installed access routes
   // at named current public pools. The evidence is poolside/garderobe only,
   // not proof of a water-entry lift, universal access or the meet schedule.
@@ -2556,12 +2552,6 @@ export const norwegianVisitorReviews = [
     url:"https://badeparken.no/",checkedAt:"2026-12-31T15:27:05.972Z",digest:"d1f8614c42e731c6a80d64e548775c4bd7a5529f201e2245541d839eda02d912",
     amenities:{classes:"tilbyr vi vannaerobic med gruppetimer på mandager kl. 14 og fredager kl. 10."},
     visitLinkTitle:"Vannaerobic – se aktiviteter og vilkår",visitProof:"tilbyr vi vannaerobic med gruppetimer på mandager kl. 14 og fredager kl. 10." },
-  // The spa refreshments bar is in the 18+ Velvære Spa, not the
-  // separately accessible Bøseter swimming and training section.
-  { sectionId:"no-norefjell-velvaere-spa",website:"https://www.norefjellskiogspa.no/apningstider/",
-    destination:["Norefjell Velvære Spa","Norefjell Ski & Spa","3318","Norefjell Velvære Spa","Bøseterveien 155, 3536 Noresund","indoor",true],
-    url:"https://www.norefjellskiogspa.no/spa/",checkedAt:"2026-12-31T15:27:05.949Z",digest:"e5eeeff16c2757115842346cdb14640a73fdb9f6d3263b8effe5c817b71d6c3d",
-    amenities:{cafe:"Spabar med forfriskninger"} },
   {
     sectionId: "no-norefjell-velvaere-spa",
     website: "https://www.norefjellskiogspa.no/apningstider/",
@@ -3340,6 +3330,11 @@ export const norwegianVisitorReviews = [
   },
 
   // Link to the public source with the searchable registered venue ID.
+  {sectionId:"no-odda-folkebad",website:"https://ullensvang.kommune.no/tenester/kultur-idrett-og-fritid/folkebading/",
+    destination:["Odda folkebad","Ullensvang kommune","4618","Odda folkebad","Bygdarbøen 2, 5750 Odda","indoor",false],
+    url:"https://backoffice.anleggsregisteret.no/map-search",registryId:"14374",checkedAt:"2027-01-01T22:06:51.892Z",
+    digest:"51214015fe733bddd6880c463ec7866cf0fcc13c90ad335dcbef9b2ff34641d5",
+    visitLinkTitle:"Anleggsregisteret – søk på anleggsnr. 14374",visitProof:"Odda folkebad 25m basseng · anleggsnummer 14374"},
   {
     sectionId:"no-kragero-svommehall",website:"https://www.kragero.kommune.no/tjenester/kultur-idrett-og-fritid/idrett-og-friluftsliv/idrett/apningstider-svommehallen/",
     destination:["Kragerø svømmehall","Kragerø kommune","4014","Kragerø svømmehall","Biørneveien 1, 3770 Kragerø","indoor",false],

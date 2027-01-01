@@ -1,0 +1,31 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import seed from "../public/pilots/no/catalog.v1.json" with {type:"json"};
+import {nordicReviewedArticles,applyNordicReviewedArticle} from "../scripts/nordic-reviewed-articles.mjs";
+import {norwegianRegistryUrl,norwegianRegistryPins,registeredPoolProjection,registeredPoolDigest} from "../scripts/norwegian-registered-pools.mjs";
+import {refreshNordicCatalogue} from "../scripts/prepare-nordic-catalogue.mjs";
+const id="no-odda-folkebad",at="2027-01-02T00:30:00Z",pin=norwegianRegistryPins.find(p=>p[0]==="14374");
+const f=()=>structuredClone(seed.facilities.find(f=>f.id===id));
+const txt=["Anleggsnummer",pin[0],"Kommune",pin[2],"Anleggskategori","Svømme- og stupeanlegg","Anleggstype","Trenings-/konkurransebasseng (inne)","Eier",pin[3],"Drifter",pin[3],"Mål","Lengde: 25 m","Bredde: 8 m","Tilskudd","Kartkoordinater",pin[4],"Status","Eksisterende"].join("\n");
+const encode=x=>new TextEncoder().encode(JSON.stringify(x));
+test("Exact active registered Odda main length 25m only, no projected facility expansion",()=>{
+ const venue=f(),s=venue.sections[0],before=structuredClone(s),page=nordicReviewedArticles("no",venue,at,true).find(p=>p.url===norwegianRegistryUrl);
+ assert.ok(page.keys.includes("dimensions"));
+ const projection=registeredPoolProjection(pin,pin[1],txt),data=encode([projection]);
+ assert.equal(registeredPoolDigest(data,pin[0]),page.rules[0].digest);
+ applyNordicReviewedArticle(page,s,data,at);
+ assert.deepEqual(s.pools,[{name:"Treningsbasseng",kind:"lap",length:25}]);assert.ok(s.visit.links.some(l=>l.url===norwegianRegistryUrl&&l.title.includes("14374")));
+ assert.deepEqual(s.hours,before.hours);assert.deepEqual(s.admission,before.admission);assert.deepEqual(s.amenities,before.amenities);assert.deepEqual(s.visit.notes,before.visit.notes);
+ assert.throws(()=>registeredPoolProjection(pin,pin[1],txt.replace("25 m","12 m")),/Changed/);
+ assert.throws(()=>registeredPoolProjection(pin,pin[1],txt.replace(pin[4],"60.0, 6.0")),/Changed/);
+ assert.throws(()=>registeredPoolProjection(pin,pin[1],txt.replace("Eksisterende","Planlagt")),/Changed/);
+ assert.equal(nordicReviewedArticles("no",venue,"2027-01-01T22:00:00Z",true).some(p=>p.url===norwegianRegistryUrl),false);
+});
+test("Actual exact Ullensvang importer plans the independent registry review only after its observation",async()=>{
+ const snapshot={...structuredClone(seed),cardThumbnails:undefined,facilities:[f()]},old=[],next=[],offline=async()=>{throw Error("network not expected")};
+ await refreshNordicCatalogue(snapshot,{now:new Date("2027-01-01T22:00:00Z"),plan:(...a)=>old.push(a),download:offline,fetchImpl:offline});
+ await refreshNordicCatalogue(snapshot,{now:new Date(at),plan:(...a)=>next.push(a),download:offline,fetchImpl:offline});
+ assert.equal(old.some(a=>a[3]===norwegianRegistryUrl),false);
+ assert.ok(next.some(a=>a[0]===id&&a[3]===norwegianRegistryUrl&&a[4].includes("dimensions")));
+ assert.ok(next.some(a=>a[2]==="ullensvang-public-pools"&&a[1]==="venue"));
+});

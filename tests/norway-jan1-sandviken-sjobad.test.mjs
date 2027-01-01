@@ -11,12 +11,12 @@ const at="2027-01-02T00:00:00Z";
 const f=()=>sandvikenReviewedSeed();
 test("One exact independently reviewed Sandviken site appends to 290 old unchanged venue records, distinct free sea bath and separately booked sauna",async()=>{
  validateMarketCatalogue("no",seed,true);
- const previous=structuredClone(seed);previous.facilities=previous.facilities.filter(x=>x.id!==sandvikenId);
+ const previous=structuredClone(seed);previous.facilities=previous.facilities.filter(x=>![sandvikenId,"no-halsa-svommehall","no-kyrksaeterora-svommehall"].includes(x.id));
  assert.equal(previous.facilities.length,290);
  assert.equal(marketInventoryDigest(previous),"2b8440f900d7e9e6e3b214ff04fc3e6e806acf85b7a54ed5644f7b5833a9d92e");
  const before=structuredClone(previous.facilities);
  assert.equal(addReviewedVenues(previous,seed),true);assert.deepEqual(previous.facilities.slice(0,290),before);assert.equal(addReviewedVenues(previous,seed),false);
- const added=previous.facilities.at(-1);assert.deepEqual(added,f());assert.ok(sandvikenVenue("no",added));
+ const added=previous.facilities[290];assert.deepEqual(added,f());assert.ok(sandvikenVenue("no",added));
  const [outdoor,indoor]=added.sections;
  assert.deepEqual(outdoor.pools,[]);assert.deepEqual(indoor.pools,[]);
  assert.equal(outdoor.amenities.divingTower.available,true);assert.equal(outdoor.amenities.sauna.available,null);

@@ -45317,6 +45317,323 @@
           }
         }
       ]
+    },
+    {
+      "id": "no-halsa-svommehall",
+      "name": "Halsa svømmehall",
+      "operator": "Heim kommune",
+      "municipality": "Heim",
+      "municipalityCode": "5055",
+      "directory": "https://www.heim.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/halsa-svommehall",
+      "sections": [
+        {
+          "id": "no-halsa-svommehall",
+          "name": "Halsa svømmehall",
+          "environment": "indoor",
+          "website": "https://www.heim.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/halsa-svommehall",
+          "address": "Glåmsmyrvegen 63, 6683 Vågland",
+          "location": [
+            63.12009915259172,
+            8.322739353563671
+          ],
+          "hours": [
+            {
+              "label": "Familiebading",
+              "kind": "swim",
+              "facilityOnly": true,
+              "week": [
+                [],
+                [],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1200
+                  }
+                ],
+                [],
+                [],
+                [
+                  {
+                    "start": 660,
+                    "end": 840
+                  }
+                ],
+                []
+              ],
+              "validFrom": "2027-01-06",
+              "validTo": "2027-01-31",
+              "notes": [
+                "Klubben oppgir ordinære tider august–juni; sjekk aktuell kalender for endringer og skoleferier."
+              ],
+              "source": {
+                "url": "https://www.heimsvommeklubb.no/apningstider",
+                "checkedAt": "2027-01-01T22:16:16.680Z"
+              }
+            }
+          ],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Treningsbasseng",
+              "kind": "lap",
+              "length": 25
+            },
+            {
+              "name": "Opplæringsbasseng",
+              "kind": "teaching",
+              "length": 12.5
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.heim.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/halsa-svommehall",
+                "checkedAt": "2027-01-01T22:13:30.265Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": true,
+              "source": {
+                "url": "https://iheim.no/forening?heim-svomme--livredningsklubb=&id=347979",
+                "checkedAt": "2027-01-01T22:16:16.378Z"
+              },
+              "guidance": "Klubben viser AquaFitness ved Svømmehallen Liabø i aktuell januarplan; bekreft påmelding, pris og tidspunkt med klubben."
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            },
+            "accessible": {
+              "available": null
+            },
+            "relaxArea": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://www.heim.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/halsa-svommehall",
+              "checkedAt": "2027-01-01T22:13:30.265Z"
+            },
+            "directory": {
+              "url": "https://www.heim.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/halsa-svommehall",
+              "checkedAt": "2027-01-01T22:13:30.265Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Gl%C3%A5msmyrvegen%2063&kommunenummer=5055&treffPerSide=10",
+              "checkedAt": "2027-01-01T22:17:52.160Z"
+            },
+            "hours": {
+              "url": "https://www.heimsvommeklubb.no/apningstider",
+              "checkedAt": "2027-01-01T22:16:16.680Z"
+            },
+            "visit": {
+              "url": "https://www.heim.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/halsa-svommehall",
+              "checkedAt": "2027-01-01T22:13:30.265Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.heimsvommeklubb.no/omklubben",
+              "checkedAt": "2027-01-01T22:13:30.768Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Halsa svømmehall ved Halsahallen på Liabø. Treningsbasseng 25 m, opplæringsbasseng 12,5 m med hev-/senkbar bunn og badstue. Kommunen oppgir 27 °C i treningsbassenget under trening; ordinær badetemperatur er ikke bekreftet.",
+              "Offentlig familiebading onsdag og lørdag etter klubbens ordinære plan. AquaFitness og svømmetrening er egne klubbaktiviteter; se aktuell kalender og avklar påmelding og pris."
+            ],
+            "links": [
+              {
+                "title": "Kommunens svømmehall",
+                "url": "https://www.heim.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/halsa-svommehall"
+              },
+              {
+                "title": "Klubbens bassenger",
+                "url": "https://www.heimsvommeklubb.no/omklubben"
+              },
+              {
+                "title": "Klubbens ordinære familiebading",
+                "url": "https://www.heimsvommeklubb.no/apningstider"
+              },
+              {
+                "title": "Aktuelle offentlige bad og klubbaktiviteter",
+                "url": "https://iheim.no/forening?heim-svomme--livredningsklubb=&id=347979"
+              },
+              {
+                "title": "Besøksadresse",
+                "url": "https://www.heimsvommeklubb.no/kontaktoss"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "no-kyrksaeterora-svommehall",
+      "name": "Svømmehall Kyrksæterøra",
+      "operator": "Heim kommune",
+      "municipality": "Heim",
+      "municipalityCode": "5055",
+      "directory": "https://www.heim.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/svommehall-kyrksaeterora",
+      "sections": [
+        {
+          "id": "no-kyrksaeterora-svommehall",
+          "name": "Svømmehall Kyrksæterøra",
+          "environment": "indoor",
+          "website": "https://www.heim.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/svommehall-kyrksaeterora",
+          "address": "Trondheimsveien 22B, 7200 Kyrksæterøra",
+          "location": [
+            63.290384864504325,
+            9.076492433274797
+          ],
+          "hours": [
+            {
+              "label": "Familiebading",
+              "kind": "swim",
+              "facilityOnly": true,
+              "week": [
+                [],
+                [],
+                [],
+                [
+                  {
+                    "start": 1080,
+                    "end": 1125,
+                    "note": "Familiebading – økt 1"
+                  },
+                  {
+                    "start": 1125,
+                    "end": 1170,
+                    "note": "Familiebading – økt 2"
+                  }
+                ],
+                [],
+                [],
+                []
+              ],
+              "validFrom": "2027-01-06",
+              "validTo": "2027-01-31",
+              "notes": [
+                "Klubben oppgir ordinære tider august–juni; sjekk aktuell kalender for endringer og skoleferier."
+              ],
+              "source": {
+                "url": "https://www.heimsvommeklubb.no/apningstider",
+                "checkedAt": "2027-01-01T22:16:16.680Z"
+              }
+            }
+          ],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Basseng",
+              "kind": "leisure"
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": null
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": true,
+              "source": {
+                "url": "https://www.revmatiker.no/ditt-lokallag/trondelag-sor/heim-revmatikerforening/",
+                "checkedAt": "2027-01-01T22:16:17.060Z"
+              },
+              "guidance": "Heim Revmatikerforening tilbyr organisert bassengtrening ved Hemne; avklar medlemsvilkår, tid og påmelding hos foreningen."
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            },
+            "accessible": {
+              "available": null
+            },
+            "relaxArea": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://www.heim.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/svommehall-kyrksaeterora",
+              "checkedAt": "2027-01-01T22:13:30.505Z"
+            },
+            "directory": {
+              "url": "https://www.heim.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/svommehall-kyrksaeterora",
+              "checkedAt": "2027-01-01T22:13:30.505Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Trondheimsveien%2022B&kommunenummer=5055&treffPerSide=10",
+              "checkedAt": "2027-01-01T22:17:52.240Z"
+            },
+            "hours": {
+              "url": "https://www.heimsvommeklubb.no/apningstider",
+              "checkedAt": "2027-01-01T22:16:16.680Z"
+            },
+            "visit": {
+              "url": "https://www.heim.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/svommehall-kyrksaeterora",
+              "checkedAt": "2027-01-01T22:13:30.505Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Svømmehallen ligger ved Hemne Samfunnshus. Kommunen oppgir at hallen er stengt i skoleferiene. Familiebading torsdag er delt i to økter; sjekk aktuell klubbkalender.",
+              "Småbarnsvømming 3–5 år og dame-/herresvømming er egne klubbtilbud. Heim Revmatikerforening har separat organisert bassengtrening; avklar adgang og oppdaterte vilkår med arrangøren."
+            ],
+            "links": [
+              {
+                "title": "Kommunens svømmehall",
+                "url": "https://www.heim.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/svommehall-kyrksaeterora"
+              },
+              {
+                "title": "Klubbens ordinære familiebading",
+                "url": "https://www.heimsvommeklubb.no/apningstider"
+              },
+              {
+                "title": "Aktuell klubbkalender",
+                "url": "https://iheim.no/forening?heim-svomme--livredningsklubb=&id=347979"
+              },
+              {
+                "title": "Separat organisert bassengtrening",
+                "url": "https://www.revmatiker.no/ditt-lokallag/trondelag-sor/heim-revmatikerforening/"
+              },
+              {
+                "title": "Besøksadresse",
+                "url": "https://www.heimsvommeklubb.no/kontaktoss"
+              }
+            ]
+          }
+        }
+      ]
     }
   ],
   "coverage": [

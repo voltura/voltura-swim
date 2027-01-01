@@ -38,6 +38,7 @@ import { applyKarmoyBryneFacts, applyKarmoyBryneHours, fetchBryneSchoolDigest, k
 import { applyRandabergTysvaerFacts, applyRandabergTysvaerHours, randabergTysvaerParts, randabergTysvaerSources, randabergTysvaerVenue } from "./norwegian-randaberg-tysvaer.mjs";
 import { applyOvreEikerFacts, applyOvreEikerHours, fetchOvreEikerSchoolDigest, ovreEikerSources, ovreEikerThrough, ovreEikerVenue } from "./norwegian-ovre-eiker.mjs";
 import { collectTelemark, telemarkReader, telemarkSources, telemarkVenue, telemarkThrough, telemarkSchoolUrl, telemarkInEdition } from "./norwegian-telemark-pool-hours.mjs";
+import {heimVenue,heimDue,heimReviewSources,applyHeimHours} from "./norwegian-heim-inventory125.mjs";
 import { sandvikenVenue, sandvikenSources, sandvikenDue, applySandvikenReceipt, skuretId } from "./norwegian-sandviken-sjobad124.mjs";
 import { applyUllensvang, ullensvangVenue, ullensvangInEdition, ullensvangUrl, ullensvangSchoolUrl } from "./norwegian-ullensvang-public-pools.mjs";
 import { applyNaeroysund, naeroysundSources, naeroysundInEdition, naeroysundVenue, naeroysundClosureUrl, naeroysundClosureRequired } from "./norwegian-naeroysund-pair.mjs";
@@ -343,6 +344,25 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         }
       }
     }
+    const heim=heimVenue(snapshot.market,facility);
+    if(heim){
+      // These independently reviewed family-only hours are finite; the old
+      // municipal tariff/course notices are not ordinary current prices.
+      if(!heimDue(heim,checkedAt))continue;
+      const urls=heimReviewSources(heim);
+      if(plan){for(const url of urls)plan(section.id,"hoursSupplement","heim-exact",url,undefined,"2027-01-31");continue;}
+      if(!canStartSource()){onBudgetReached(facility.id);break;}
+      try{
+        const read=url=>sharedDownload(url,download===sourceHtml?address=>fetchNordicSource(address,{fetchImpl,retries:0}):requiredPage);
+        const first=await read(urls[0]);
+        if(!canStartSource()){onBudgetReached(facility.id);break;}
+        if(applyHeimHours(facility,checkedAt,first,await read(urls[1]))){
+          validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[facility]});
+          candidate.facilities[index]=structuredClone(facility);candidate.generatedAt=checkedAt;
+        }
+      }catch(error){report(section.id+" · "+sourceDiagnostic(error.message));}
+      continue;
+    }
     if (sandvikenVenue(snapshot.market,facility)) {
       // The public seawater site and separately booked sauna have distinct
       // source ownership. Do not feed either through generic basin/price parsing.
@@ -370,6 +390,9 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     }
     const ullensvang = ullensvangVenue(snapshot.market,facility,section);
     if (ullensvang) {
+      // Odda independently owns a verified national-registry 25m basin.
+      // Keep that source's normal weekly slot separate from public hours.
+      if(section.id==="no-odda-folkebad"&&checkedAt>="2027-01-01T22:06:51.892Z"&&!await refreshFilters(facility,index,true))break;
       // The exact six public panels share one current municipal page; no generic
       // whole-page amenity parsing or cross-venue transfer is allowed.
       if (!ullensvangInEdition(checkedAt)) continue;

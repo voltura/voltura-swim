@@ -497,6 +497,7 @@ register(["indoor", "short"], "Indendørs kortbane");
 register(["indoor", "temp"], "Tempererad inomhuspool");
 register(["indoors"], "Inomhuspooler");
 register(["infinity"], "Infinitypool", "Horisontpoolen", "Infinitypoolen");
+register(["infinity", "warmWater"], "Varm infinitypool");
 register(["infinity", "=Mälaren"], "Infinitypool vid Mälaren");
 register(["infinity", "cinema"], "Infinitypool med poolbio");
 register(["infinity", "in"], "Infinitypool inomhus");

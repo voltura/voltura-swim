@@ -615,9 +615,20 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       entry.positiveProofThrough===reviewBy&&keys.includes(key)&&Boolean(note)&&available===true&&section.pools?.length===shape.length&&
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
     if(entry.scoped122MonninkylaPositive&&!scoped122MonninkylaPositive)continue;
+    const scoped125Positive=entry.scoped125Positive===true && [
+      ["fi-vahajarven-rantasauna-eura","Vähäjärven rantasauna","https://www.eura.fi/kulttuuri-ja-vapaa-aika/luonto-ja-ulkoilu/rantasaunat-ja-uimarannat/","Äimäröntie 66, Honkilahti","mixed",false,"https://www.honkilahdenvesat.com/vahajarvenrantasauna","d359009ab9a4dac6f96feac5c0bf01561183ba52ca399d39067ce1d6f3db703b","2027-06-30",["cafe"],[]],
+      ["fi-leppavaaran-maauimala","Leppävaaran maauimala","https://www.espoo.fi/fi/liikunta-ja-luonto","Veräjäpellonkatu 15, 02650 Espoo","outdoor",false,"https://windyday.fi/kahvilat/vaara/","1ef9af32bc10b917f5a8700052be06436deca965da4146b09ddcbe47927a4c20","2027-06-30",["cafe"],[["Pääallas","lap",1],["Monitoimiallas","leisure",1],["Kahluuallas","leisure",1]]],
+      ["fi-leppavaaran-maauimala","Leppävaaran maauimala","https://www.espoo.fi/fi/liikunta-ja-luonto","Veräjäpellonkatu 15, 02650 Espoo","outdoor",false,"https://www.rakennuslehti.fi/2016/05/espoo-sai-uuden-maauimalan-kavijoita-odotetaan-paljon/","e2fea3403516629ae5be23d49d57d9605eeb18ac00d2d997cf1a108bb3c3f5a9","2027-06-30",["relaxArea"],[["Pääallas","lap",1],["Monitoimiallas","leisure",1],["Kahluuallas","leisure",1]]],
+      ["fi-verkkorannan-rantasauna-eurajoki","Verkkorannan rantasauna","https://luviantalviuimarit.fi/","Verkkorannantie 95, 29100 Luvia","indoor",false,"https://visiteurajoki.fi/wp-content/uploads/2025/01/Eurajoki-esite-2025.pdf","5f242ca88dba6e1d02000ecb963d5bd6a0a60507c0b077487a01dcee0c17daf3","2027-04-28",["relaxArea"],[]],
+    ].some(([id,venueName,website,address,environment,reservationOnly,url,digest,reviewBy,keys,shape])=>
+      section.id===id&&section.name===venueName&&section.website===website&&(section.address??null)===address&&section.environment===environment&&
+      Boolean(section.reservationOnly)===reservationOnly&&entry.sectionId===id&&entry.url===url&&entry.digest===digest&&
+      entry.positiveProofThrough===reviewBy&&keys.includes(key)&&Boolean(note)&&available===true&&section.pools?.length===shape.length&&
+      shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
+    if(entry.scoped125Positive&&!scoped125Positive)continue;
     if (entry.positiveProofThrough !== undefined && (entry.courseValidTo !== undefined ||
         entry.negativeProofThrough !== undefined ||
-        !(scoped122MonninkylaPositive || scoped118Positive || scoped117Positive || scoped114Positive || scoped111Positive || scoped110Positive || kemiExistingBubble && entry.positiveProofThrough === "2027-04-30" ||
+        !(scoped125Positive || scoped122MonninkylaPositive || scoped118Positive || scoped117Positive || scoped114Positive || scoped111Positive || scoped110Positive || kemiExistingBubble && entry.positiveProofThrough === "2027-04-30" ||
           siilasPhysicalSauna && entry.positiveProofThrough === "2027-03-31" ||
           vahajarviSeasonalTower && entry.positiveProofThrough === "2027-06-30" ||
           vartiokylaSeasonalSauna && entry.positiveProofThrough === "2027-04-30" ||
@@ -1047,6 +1058,8 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       ["fi-munkkiniemen-talviuintipaikka-helsinki","Munkkiniemen talviuintipaikka","https://www.munkkiniemenavantouimarit.com/hae-j%C3%A4seneksi","Munkkiniemenranta 44, 00330 Helsinki","outdoor",false,"https://www.munkkiniemenavantouimarit.com/meist%C3%A4","c01760cb71d27293561c66b2becc9034b6dda6ecc1b421028db75cbeb6b440b8","2027-04-30",["cafe"],[]],
       ["fi-rastilan-talviuintipaikka-helsinki","Rastilan talviuintipaikka","https://helsinginlatu.fi/talviuinti-rastilassa/","Vuoraitti 2, 00980 Helsinki","outdoor",false,"https://rastilacamping.hel.fi/saunat/sauna-2-ryhmasauna/","caa7b4bd0a0444a266dfad8110b9b073be87d14d1fe9d1dacce4958dedac5441","2027-04-30",["cafe"],[]],
       ["fi-veneskosken-avantosauna","Veneskosken avantosauna","https://veneskoski.fi/avantosauna/","Kuortaneentie 905, 60640 Isokoski","outdoor",false,"https://veneskoski.fi/avantosauna/","41e9bb783d509c7a59fb06e8c2a297063deae7bf1ba2f47d4fd93f2e39e47a02","2027-04-30",["hotTub","cafe"],[]],
+      ["fi-turarannan-rantasauna-eura","Turarannan rantasauna","https://www.eura.fi/kulttuuri-ja-vapaa-aika/luonto-ja-ulkoilu/rantasaunat-ja-uimarannat/","Etelärannantie 239, Turajärvi","mixed",false,"https://eura10.oncloudos.com/cgi/DREQUEST.PHP?id=2026414-8&page=meetingitem","c53c5103e5a3017da0b5c3d5fbf7ff9620ad8b75ddfce11034e2105081964241","2027-06-30",["gym","hotTub"],[]],
+      ["fi-paljakka-saunapiha","Paljakka Saunapiha","https://paljakka.fi/en/company/sauna-garden/","Hoikanvaarantie, 89140 Kotila","outdoor",false,"https://paljakka.fi/yritys/saunapihan-kota-tilausravintola/","3788211dd82979333b14befe41e5e35a5175ebe4ec1c1eb8ec05553bc7a323a8","2027-06-30",["cafe"],[]],
     ].some(([id,venueName,website,address,environment,reservationOnly,url,digest,reviewBy,keys,shape])=>
       section.id===id&&section.name===venueName&&section.website===website&&(section.address??null)===address&&section.environment===environment&&
       Boolean(section.reservationOnly)===reservationOnly&&entry.sectionId===id&&entry.url===url&&entry.digest===digest&&
@@ -1195,7 +1208,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
         entry.sectionId !== section.id || !/^\d{4}-\d{2}-\d{2}$/u.test(negativeEnd) ||
         !Number.isFinite(Date.parse(negativeEnd)) || prior?.validTo && prior.validTo !== negativeEnd)) continue;
     const negativeExpired = negativeEnd && dateIn({checkedAt}) > negativeEnd;
-    if (courseEnd !== undefined && (!available || !(["classes", "babysim"].includes(key) || (kemiExistingBubble || siilasPhysicalSauna || vahajarviSeasonalTower || vartiokylaSeasonalSauna || stGeorgeAccessibleRoute || aaltoOutdoorRest || apparaOutdoorRest || scoped110Positive || scoped111Positive || scoped114Positive || scoped117Positive || scoped118Positive || scoped122MonninkylaPositive || vasatokkaAccessibleRoute) && entry.positiveProofThrough !== undefined) ||
+    if (courseEnd !== undefined && (!available || !(["classes", "babysim"].includes(key) || (kemiExistingBubble || siilasPhysicalSauna || vahajarviSeasonalTower || vartiokylaSeasonalSauna || stGeorgeAccessibleRoute || aaltoOutdoorRest || apparaOutdoorRest || scoped110Positive || scoped111Positive || scoped114Positive || scoped117Positive || scoped118Positive || scoped122MonninkylaPositive || scoped125Positive || vasatokkaAccessibleRoute) && entry.positiveProofThrough !== undefined) ||
         entry.sectionId !== section.id || !/^\d{4}-\d{2}-\d{2}$/u.test(courseEnd) ||
         !Number.isFinite(Date.parse(courseEnd)) || dateIn({checkedAt}) > courseEnd ||
         prior?.validTo && prior.validTo !== courseEnd)) continue;

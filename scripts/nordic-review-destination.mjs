@@ -32,6 +32,13 @@ export function matchesReviewWebsite(section, expected) {
       section.environment==="indoor"&&!section.reservationOnly&&(
         section.website===mariebadCurrent&&expected===mariebadFormer||
         section.website===mariebadFormer&&expected===mariebadCurrent))return true;
+  // The former Vig municipal route was observed resolving normally to HTTP 200
+  // on the exact new public route on 2027-01-01. Preserve seed/live identity.
+  const vigFormer="https://www.odsherred.dk/da/kultur-og-fritid/fritid/svoemmehaller/vig/";
+  const vigCurrent="https://www.odsherred.dk/da/kultur-fritid-og-foreninger/fritid/svoemmehaller/vig/";
+  if(section.id==="dk-vig-svoemmehal"&&section.name==="Vig Svømmehal"&&section.address==="Ravnsbjergvej 25, 4560 Vig"&&
+      section.environment==="indoor"&&!section.reservationOnly&&(
+        section.website===vigCurrent&&expected===vigFormer||section.website===vigFormer&&expected===vigCurrent))return true;
   // The Skeiðalaug 2027 tariff is pinned to the same Brautarholt pool as
   // the existing municipal and directory access records. No other slug.
   if (section.id === "is-skeidalaug" && (

@@ -259,6 +259,33 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
         assert.equal(apply(observed),false);assert.deepEqual(section,original);
         continue;
       }
+      if(review.norwegianCafeScope125===true){
+        // Three separately scoped current bars/restaurants are exact
+        // source-owned corrections, not new amenities or whole-site absence.
+        assert.equal(seed.market,"no");
+        assert.ok(["no-roros-hotell-badeanlegg","no-norefjell-boseter-bad-trening","no-norefjell-velvaere-spa"].includes(section.id));
+        const prior=review.withdraw.cafe,receipt={url:review.url,checkedAt:review.checkedAt};
+        assert.equal(prior.url,review.url);
+        const tooEarly=new Date(Date.parse(review.checkedAt)-1).toISOString();
+        assert.equal(isNordicReviewDestination(seed.market,draft,section,entry,review,tooEarly),false);
+        section.amenities.cafe={available:true,source:{url:prior.url,checkedAt:prior.checkedAt},...(prior.guidance?{guidance:prior.guidance}:{})};
+        const original=structuredClone(section);
+        assert.equal(recordNordicVisitorFacts(section,review,{url:review.url,checkedAt:tooEarly}),false);
+        assert.deepEqual(section,original);
+        section.website="https://example.test/other";
+        assert.equal(recordNordicVisitorFacts(section,review,receipt),false);
+        section.website=original.website;
+        assert.ok(recordNordicVisitorFacts(section,review,receipt));
+        original.amenities.cafe={available:null};
+        if(!original.visit.notes.includes(review.note))original.visit.notes.push(review.note);
+        if(!original.visit.links.some(x=>x.url===review.visitLinkUrl))original.visit.links.push({url:review.visitLinkUrl,title:review.visitLinkTitle});
+        assert.deepEqual(section,original);
+        assert.equal(recordNordicVisitorFacts(section,review,receipt),false);
+        section.amenities.cafe={available:true,source:{url:"https://example.test/independent-cafe",checkedAt:observed}};
+        const independent=structuredClone(section);
+        assert.equal(recordNordicVisitorFacts(section,review,receipt),false);assert.deepEqual(section,independent);
+        continue;
+      }
       if(review.fyriCafeScope123===true){
         // Own restaurant-package receipt only; preserve independent facts and
         // separate food guidance instead of treating it as a new café.
@@ -494,6 +521,12 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           assert.equal(review.absent.includes(key),key==="hotTub");
           assert.equal(review.danishScopedPhysical119ValidTo,"2027-05-31");
           assert.equal(review.until,"2027-05-31T22:00:00Z");
+        }
+        if(review.danishScopedPhysical125ValidTo!==undefined){
+          assert.ok(["dk-jyderup-svoemmehal.hotTub","dk-jyderup-svoemmehal.gym","dk-moens-svoemmehal.hotTub","dk-vig-svoemmehal.hotTub","dk-asnaes-svoemmehal.hotTub","dk-dgi-huset-vordingborg.accessible"].includes(name));
+          assert.equal(review.absent.includes(key),name!=="dk-dgi-huset-vordingborg.accessible");
+          assert.equal(review.danishScopedPhysical125ValidTo,section.id==="dk-moens-svoemmehal"?"2027-05-31":"2027-06-30");
+          assert.equal(review.until,review.danishScopedPhysical125ValidTo+"T22:00:00Z");
         }
         if(review.danishScopedPhysical124ValidTo!==undefined){
           assert.ok(["dk-bagsvaerd-svoemmehal.gym","dk-stevnsbadet.gym","dk-dragoer-svoemmehal.gym","dk-emdrup-bad.gym","dk-hilleroedgade.gym","dk-kastrup-sobad.cafe","dk-odense-havnebad.cafe","dk-sluseholmen.cafe"].includes(name));
@@ -740,6 +773,7 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           ...(review.danishScopedPhysical122ValidTo&&{validTo:review.danishScopedPhysical122ValidTo}),
           ...(review.danishScopedPhysical123ValidTo&&{validTo:review.danishScopedPhysical123ValidTo}),
           ...(review.danishScopedPhysical124ValidTo&&{validTo:review.danishScopedPhysical124ValidTo}),
+          ...(review.danishScopedPhysical125ValidTo&&{validTo:review.danishScopedPhysical125ValidTo}),
           ...(review.danishScopedPhysical110ValidTo&&{validTo:"2027-06-30"}),
           ...(review.sofiebadetScopeValidTo&&{validTo:"2027-06-30"}),
           ...(review.norwegianCoolPoolValidTo && {validTo:"2027-06-30"}),

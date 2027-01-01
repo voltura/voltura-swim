@@ -9,6 +9,7 @@ export const norwegianRegistryPins=[
   ["2082","Stryn symjehall, treningsbasseng","Stryn","STRYN KOMMUNE","61.904785, 6.718404"],
   ["44581","Undarheim skule, Husnes symjebasseng","Kvinnherad","KVINNHERAD KOMMUNE","59.85247, 5.744896"],
   ["51814","Sørlandsbadet 25m basseng","Lyngdal","SØRLANDSBADET IKS","58.122416, 7.05287","SØRLANDSBADET AS"],
+  ["14374","Odda folkebad 25m basseng","Ullensvang","ULLENSVANG KOMMUNE","60.065729, 6.546111"],
 ];
 export function registeredPoolProjection(pin, name, text){
   const [id,expectedName,municipality,owner,coordinates,drifter=owner]=pin;

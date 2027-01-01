@@ -1,5 +1,6 @@
 import { parseBohusgardenSlots, scopeBohusgardenSection } from "./swedish-bohusgarden.mjs";
 import { scopeRegisteredStockholmSauna } from "./swedish-stockholm-sauna-124.mjs";
+import { scopeLannalodge125 } from "./swedish-lannalodge-125.mjs";
 import { refreshLuftaVisitor } from "./swedish-luftabadet-visitor.mjs";
 import { linkedMetropoolenPoster, metropoolenHolidayTable, metropoolenPosterExceptions, verifyMetropoolenPoster } from "./metropoolen-christmas-poster.mjs";
 import { datedPoolHours, holidayBoard } from "./swedish-holiday-board.mjs";
@@ -23395,6 +23396,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   if (venue.id === "osterasbadet-utebadet") scopeOsterasFamilyTerrace(section.amenities);
   if (venue.format === "bohusgardenSlots") scopeBohusgardenSection(published,venue,section,source,today);
   scopeRegisteredStockholmSauna(published,venue,section,checkedAt,previousSection);
+  scopeLannalodge125(published,venue,section,checkedAt,previousSection);
   if (venue.id === "hotell-lappland-sele-spa-club") {
     // Sele Spa Club and Pool & Relax are different independently sold
     // products in the same hotel. Do not extend the latter's facts here.

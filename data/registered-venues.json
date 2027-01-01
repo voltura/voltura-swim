@@ -79413,5 +79413,98 @@
         }
       ]
     }
+  },
+  {
+    "facilityId": "lannalodge",
+    "operator": "Lannalodge",
+    "hotel": "Lannalodge Golfresort",
+    "municipalityCode": "1814",
+    "directory": "https://lekeberg.se/upplevaochgora/besoklekeberg.4.56557acb18a8d1da96d24305.html",
+    "format": "factsOnly",
+    "address": "Lanna Golfbana 4",
+    "district": "Lanna",
+    "location": [
+      59.24067,
+      14.90417
+    ],
+    "reservationOnly": true,
+    "photoSources": [],
+    "id": "lannalodge-spa",
+    "name": "Lannalodge Spa & Bastuvärld",
+    "environment": "mixed",
+    "requiredText": "I vår spa- och wellness avdelning hittar ni följande upplevelser",
+    "url": "https://lannalodge.se/spapaket/",
+    "pools": [],
+    "amenities": [
+      "sauna",
+      "relaxArea"
+    ],
+    "booking": [
+      {
+        "title": "Boka spa",
+        "url": "https://lannalodge.se/spapaket/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Separat spa och bastuvärld med dagspa även utan övernattning. På balkongen finns kallbad; en utomhusjacuzzi och varm infinitypool finns på bottenvåningen enligt anläggningen. Kontrollera ledig sittning och pris."
+      ],
+      "links": [
+        {
+          "title": "Spa & besöksvillkor",
+          "url": "https://lannalodge.se/spapaket/"
+        },
+        {
+          "title": "Separat Beach Club",
+          "url": "https://lannalodge.se/beach-club/"
+        }
+      ]
+    }
+  },
+  {
+    "facilityId": "lannalodge",
+    "operator": "Lannalodge",
+    "hotel": "Lannalodge Golfresort",
+    "municipalityCode": "1814",
+    "directory": "https://lekeberg.se/upplevaochgora/besoklekeberg.4.56557acb18a8d1da96d24305.html",
+    "format": "factsOnly",
+    "address": "Lanna Golfbana 4",
+    "district": "Lanna",
+    "location": [
+      59.24067,
+      14.90417
+    ],
+    "reservationOnly": true,
+    "photoSources": [],
+    "id": "lannalodge-beach-club",
+    "name": "Lannalodge Beach Club",
+    "environment": "outdoor",
+    "requiredText": "Infinitypool 3 x 14 meter med ett vattenfall",
+    "url": "https://lannalodge.se/beach-club/",
+    "pools": [],
+    "amenities": [
+      "relaxArea"
+    ],
+    "booking": [
+      {
+        "title": "Boka solbädd",
+        "url": "https://lannalodge.se/beach-club/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Separat säsongsöppen beach club med uppvärmd infinitypool och 17 solbäddar. Åldersgräns 18 år. Operatören anger sommartid 11.00–18.00, bokade förmiddags- eller eftermiddagspass; kontrollera 2027 års aktuella säsong, pris och ledighet."
+      ],
+      "links": [
+        {
+          "title": "Beach Club – bokning och priser",
+          "url": "https://lannalodge.se/beach-club/"
+        },
+        {
+          "title": "Separat Spa & Bastuvärld",
+          "url": "https://lannalodge.se/spapaket/"
+        }
+      ]
+    }
   }
 ]
