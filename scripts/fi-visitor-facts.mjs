@@ -126,6 +126,15 @@ function appendCoolInventoryBasins(section,entry,source,checkedAt) {
 // the exact existing configuration; do not duplicate seeded records,
 // claim temperatures, alter admission or imply a new amenity.
 const namedPhysicalInventoryRules = {
+  "fi-seinajoen-uimahalli":{
+    // Current named Kylmäallas and exact independent water-circuit listing.
+    // Preserve all existing rows and their independent measured evidence.
+    url:"https://www.seinajoki.fi/kulttuuri-ja-liikunta/liikunta/liikunta-ja-ulkoilupaikat/liikuntahallit-ja-uimahalli/uimahalli-urheilutalo/tilat/uimahallin-tilat/",digest:"035f8baf271c84d172012eda907aad2330c8a57f0c1e3559984426953b630349",
+    website:"https://www.seinajoki.fi/kulttuuri-ja-liikunta/liikunta/liikunta-ja-ulkoilupaikat/liikuntahallit-ja-uimahalli/uimahalli-urheilutalo/",address:"Kirkkokatu 15, 60100 Seinäjoki",
+    measurements:{"url":"https://www.seinajoki.fi/en/culture-and-sports/sports-and-exercise-services/sporting-facilities-and-reservations/swimming-hall-sports-centre/","checkedAt":"2026-12-12T08:41:00.000Z"},
+    existing:[{"name":"Pääallas","length":25,"kind":"lap","temperature":27,"temperatureSource":{"url":"https://api.lipas.fi/v1/sports-places/505991","checkedAt":"2026-12-07T17:43:22.149Z"},"lanes":8,"lanesSource":{"url":"https://www.seinajoki.fi/en/culture-and-sports/sports-and-exercise-services/sporting-facilities-and-reservations/swimming-hall-sports-centre/","checkedAt":"2026-12-12T08:41:00.000Z"}},{"name":"Allas 2","length":12,"temperature":28,"temperatureSource":{"url":"https://api.lipas.fi/v1/sports-places/505991","checkedAt":"2026-12-07T17:43:22.149Z"}},{"name":"Allas 3","length":12,"temperature":32,"temperatureSource":{"url":"https://api.lipas.fi/v1/sports-places/505991","checkedAt":"2026-12-07T17:43:22.149Z"}},{"name":"Allas 4","length":12,"temperature":27,"temperatureSource":{"url":"https://api.lipas.fi/v1/sports-places/505991","checkedAt":"2026-12-07T17:43:22.149Z"}},{"name":"Allas 5","length":10,"temperature":32,"temperatureSource":{"url":"https://api.lipas.fi/v1/sports-places/505991","checkedAt":"2026-12-07T17:43:22.149Z"}}],
+    extra:[{"name":"Kylmäallas","kind":"leisure"}],
+  },
   "fi-oriveden-uimahalli":{
     url:"https://orivesi.fi/asukkaalle/liikunta/uimahalli/",digest:"61cff9a0bfd412d1eb0a19133194bd867587b6713ac89c671a2ecade74208127",
     website:"https://orivesi.fi/asukkaalle/liikunta/uimahalli/",address:"Koulutie 3, 35300 Orivesi",
@@ -500,12 +509,20 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       section.website==="https://www.vrvk.fi/talviuinti-2024-2025" &&
       entry.url==="https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/uimarannat/talviuintipaikat" &&
       entry.digest==="09ea80490cadb24b26b9f2ac300e6d9c6259b679189fd107ff480deb92332844";
+    const stGeorgeAccessibleRoute = key === "accessible" && section.id === "fi-st-george-care" &&
+      section.environment === "indoor" && section.reservationOnly === true &&
+      section.address === "Lönnrotinkatu 4, 00120 Helsinki" &&
+      section.website === "https://www.stgeorgehelsinki.com/care/spa-and-gym" &&
+      entry.url === "https://www.stgeorgehelsinki.com/hotel/accessibility" &&
+      entry.checkedAt === "2027-01-01T16:13:09.347Z" &&
+      entry.digest === "2f5cfbd887dcce1a3842d37d34c29c3850a42e3b43f8fc77be39903aea69839d";
     if (entry.positiveProofThrough !== undefined && (entry.courseValidTo !== undefined ||
         entry.negativeProofThrough !== undefined ||
         !(kemiExistingBubble && entry.positiveProofThrough === "2027-04-30" ||
           siilasPhysicalSauna && entry.positiveProofThrough === "2027-03-31" ||
           vahajarviSeasonalTower && entry.positiveProofThrough === "2027-06-30" ||
-          vartiokylaSeasonalSauna && entry.positiveProofThrough === "2027-04-30"))) continue;
+          vartiokylaSeasonalSauna && entry.positiveProofThrough === "2027-04-30" ||
+          stGeorgeAccessibleRoute && entry.positiveProofThrough === "2027-06-30"))) continue;
     const courseEnd = entry.courseValidTo ?? entry.positiveProofThrough;
     // A negative proof horizon is a review-by date, not an asserted change
     // date. Retain the source timestamp for a dated baby-swim pause and the
@@ -579,6 +596,42 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       Boolean(section.reservationOnly)===reservationOnly&&entry.sectionId===id&&entry.url===url&&entry.digest===digest&&
       negativeEnd===reviewBy&&keys.includes(key)&&Boolean(note)&&available===false);
     if(entry.scoped106Amenity&&!scoped106Amenity)continue;
+    // Current independent visitor-room evidence, with explicit physical
+    // scope and bounded review horizon. Recorded built basins are not
+    // themselves evidence of a gym; preserve exact reviewed shape.
+    const scoped107Amenity=entry.scoped107Amenity===true && [
+      ["fi-kaukajarven-sauna-tampere","https://www.kaukajarvensauna.fi/","Kangasalantie 80, 33730 Tampere","indoor",false,"https://sauna.fi/wp-content/uploads/2025/03/Sauna-lehti_1-2025_VERKKOON.pdf","c5d72f223cdd41210490c3686f153a35876a12d6dc3b9e906858119fcc94eb56","2027-06-30",["gym","hotTub"],[[]]],
+      ["fi-suomensaaren-sauna-tampere","https://lielahdenkipina.fi/suomensaarensauna/","Suomensaarenkatu 7, 33410 Tampere","indoor",false,"https://www.tampere.fi/sites/default/files/2024-02/8987_Suomensaaren_ja_Alasenjarven_maisema-_ja_kulttuuriymparistos_2020021.pdf","f41cec9c8458f1f9e275e968cfd22f1902336b008e40cdcd2bbc567c60662e61","2027-06-30",["gym","hotTub"],[[]]],
+      ["fi-rastilan-talviuintipaikka-helsinki","https://helsinginlatu.fi/talviuinti-rastilassa/","Vuoraitti 2, 00980 Helsinki","outdoor",false,"https://rastilacamping.hel.fi/saunat/sauna-2-ryhmasauna/","caa7b4bd0a0444a266dfad8110b9b073be87d14d1fe9d1dacce4958dedac5441","2027-04-30",["gym","hotTub"],[[]]],
+      ["fi-hanikan-talviuintipaikka-espoo","https://www.espoo.fi/fi/toimipisteet/73337","Suvisaarentie 9, 02380 Espoo","outdoor",false,"https://admin.espoo.fi/sites/default/files/2025-08/Uimavesiprofiili_Hanikan_uimaranta_saavutettava_0.pdf","19ca8785b3517edda29248027a2193bbded53bec41f73a12489231852a5f9cb7","2027-05-31",["gym","hotTub"],[[]]],
+      ["fi-haukilahden-talviuintipaikka-espoo","https://www.espoo.fi/fi/toimipisteet/44522","Mellstenintie 6, 02170 Espoo","outdoor",false,"https://admin.espoo.fi/sites/default/files/2025-08/Uimavesiprofiili_Haukilahden_uimaranta_saavutettava_0.pdf","1c6f61b9bc40ba63839bc85f2deefae59cd6c042c52b6a259ad6310ce05a1df7","2027-05-31",["gym","hotTub"],[[]]],
+      ["fi-kallvikin-talviuintipaikka-espoo","https://www.espoo.fi/fi/toimipisteet/44510","Makasiinitie 25, 02780 Espoo","outdoor",false,"https://www.hel.fi/static/liv/2023/Helsingin%20talviuintiselvitys_KUVA_2023_taitto.pdf","2f8c394393685811395b218bde20b6519b95854c48b5eeb3992fc821e42c11b6","2027-05-31",["gym","hotTub"],[[]]],
+      ["fi-klobbenin-talviuintipaikka-espoo","https://www.espoo.fi/fi/toimipisteet/44521","Soukanlahdentie 15, 02360 Espoo","outdoor",false,"https://admin.espoo.fi/sites/default/files/2025-09/Uimavesiprofiili_Klobbenin_uimaranta_saavutettava.pdf","d4d1687892f0e3abeb266996cb721ae9437dec76a4ccc822eba6010f385776fd","2027-05-31",["gym","hotTub"],[[]]],
+      ["fi-tyrskyvuoren-talviuintipaikka-espoo","https://www.espoo.fi/fi/toimipisteet/69116","Espoonlahdenranta 17, 02320 Espoo","outdoor",false,"https://www.hel.fi/static/liv/2023/Helsingin%20talviuintiselvitys_KUVA_2023_taitto.pdf","2f8c394393685811395b218bde20b6519b95854c48b5eeb3992fc821e42c11b6","2027-05-31",["gym","hotTub"],[[]]],
+      ["fi-westendin-talviuintipaikka-espoo","https://www.espoo.fi/fi/toimipisteet/67840","Westendintie 4, 02160 Espoo","outdoor",false,"https://admin.espoo.fi/sites/default/files/2025-09/Uimavesiprofiili_Westendin_uimaranta_saavutettava.pdf","ec2cbce8c71affaac902a08d8ff3f61606854bb992a8215aa7e1b314c80cdac7","2027-05-31",["gym","hotTub"],[[]]],
+      ["fi-laajalahden-talviuintipaikka-espoo","https://www.espoo.fi/fi/toimipisteet/39627","Ruukinrannantie 29, 02600 Espoo","outdoor",false,"https://www.hel.fi/static/liv/2023/Helsingin%20talviuintiselvitys_KUVA_2023_taitto.pdf","2f8c394393685811395b218bde20b6519b95854c48b5eeb3992fc821e42c11b6","2027-04-30",["gym","hotTub"],[[]]],
+      ["fi-laaksolahden-talviuintipaikka-espoo","https://www.espoo.fi/fi/toimipisteet/44509","Lähdepurontie 1, 02720 Espoo","outdoor",false,"https://admin.espoo.fi/sites/default/files/2025-09/Uimavesiprofiili_Laaksolahden_uimaranta_saavutettava.pdf","dd351f985e25c06ec4a3bc19186eee21176db94deea5cbf43cd3e64fc869d340","2027-05-31",["gym","hotTub"],[[]]],
+      ["fi-munkkiniemen-talviuintipaikka-helsinki","https://www.munkkiniemenavantouimarit.com/hae-j%C3%A4seneksi","Munkkiniemenranta 44, 00330 Helsinki","outdoor",false,"https://www.hel.fi/static/ymk/uimavedet/uimavesiprofiili-munkkiniemi.pdf","7932f76e46896f89bdf85b71149b71c3185cc169b08d478d06088908bcc8ba0a","2027-04-30",["gym","hotTub"],[[]]],
+      ["fi-oittaan-saunat","https://www.oittaanetti.fi/","Kunnarlantie 33–39, 02740 Espoo","indoor",false,"https://www.espoo.fi/fi/hankkeet/oittaan-virkistysalue","121f0f56e7082c99c56341ec814b1a8963e1b8e8b444027f3b4d2d2ba3ad8b4d","2027-06-30",["gym"],[[]]],
+      ["fi-kivenlahden-talviuintipaikka-espoo","https://www.espoo.fi/fi/toimipisteet/44545","Merivalkama 11, 02320 Espoo","outdoor",false,"https://admin.espoo.fi/sites/default/files/2025-08/Uimavesiprofiili_Kivenlahden_uimaranta_saavutettava.pdf","2697f188effc95441aefa22bd572ece21be2c84f6be613522b3ac8c46b25b39f","2027-05-31",["gym"],[[]]],
+      ["fi-matinkylan-talviuintipaikka-espoo","https://www.espoo.fi/fi/toimipisteet/44523","Koukkuniementie 1, 02230 Espoo","outdoor",false,"https://admin.espoo.fi/sites/default/files/2025-09/Uimavesiprofiili_Matinkyl%C3%A4n_uimaranta_saavutettava.pdf","9072828a27512e8f85934bbb67b1a0db3bdd86804ead062df47e7ab578d8c4fd","2027-05-31",["gym"],[[]]],
+      ["fi-oittaan-talviuintipaikka-espoo","https://www.espoo.fi/fi/toimipisteet/44524","Kunnarlantie 33-39, 02740 Espoo","outdoor",false,"https://admin.espoo.fi/sites/default/files/2025-09/Uimavesiprofiili_Oittaan_uimaranta_saavutettava.pdf","7ec0d5eb4fd3f0dce4194ab9a90728b8f8382fe146fdb54a859e27f5458baa60","2027-05-31",["gym"],[[]]],
+      ["fi-kiulu-rantasauna-vihti","https://www.otalampi.fi/kiulu-rantasauna/","Rantatie 14, Otalampi","indoor",false,"https://ikikiuas.fi/portfolio/kiulu-otalammen-rantasauna/","2405ee66d967d3f5859eaa782a59d0116573998a8b78d145fa221f56b4e8d2cf","2027-06-30",["gym","hotTub"],[[]]],
+      ["fi-kiulu-rantasauna-vihti","https://www.otalampi.fi/kiulu-rantasauna/","Rantatie 14, Otalampi","indoor",true,"https://ikikiuas.fi/portfolio/kiulu-otalammen-rantasauna/","2405ee66d967d3f5859eaa782a59d0116573998a8b78d145fa221f56b4e8d2cf","2027-06-30",["gym","hotTub"],[[]]],
+      ["fi-kuopion-saana","https://www.kuopionsaana.fi/sauna-kylpyla/","Siikaranta 12, 70620 Kuopio","mixed",false,"https://honka.com/en/b2b-architects/gallery-b2b-projects/saana-of-kuopio/","c2c11ff91f7d5a71ab423d695eb62b21d775154c57aa172912d430977e7181c2","2027-06-30",["gym"],[[["Kylmävesiallas","leisure",1],["Lämminvesiallas","leisure",1]]]],
+      ["fi-luoto-kuopio","https://www.luotokuopio.fi/fi/tilat-ja-palvelut","Makasiininkatu 5, 70100 Kuopio","indoor",false,"https://studiopuisto.fi/work/sauna-restaurant-luoto-2/","73c0646eb1109fbebb00b7f8956fc7678b437bd819e06f59ed904afcede6d7a3","2027-06-30",["gym","hotTub"],[[]]],
+      ["fi-sataman-viilu-sauna-jyvaskyla","https://satamanviilu.fi/saunaan/","Satamakatu 10, 40100 Jyväskylä","indoor",false,"https://www.alonenoy.fi/referenssit/sataman-viilu","3e907f578867b3d7746634ac0eb4e3edc6f9caa305d2168fa038d531d7bb262e","2027-06-30",["gym"],[[],[["Järvivesiallas (Jyväsjärven vesi)","leisure",1],["Porealtaat","leisure",2]]]],
+      ["fi-saunaravintola-kuuma-tampere","https://www.saunaravintolakuuma.fi/saunat/","Laukontori 21, 33100 Tampere","indoor",false,"https://www.honkatalot.fi/referenssit/projektirakentaminen/saunaravintola-kuuma/","c9c9b8136f10bf7ce219d3e14487396da43c418f5307fb8c853d91fd15919b9e","2027-06-30",["gym","hotTub"],[[]]],
+      ["fi-lauteet-hameenlinna","https://lauteethameenlinna.fi/en/","Loimalahdentie 80, 13500 Hämeenlinna","indoor",true,"https://www.epressi.com/tiedotteet/kaupungit-ja-kunnat/tervaniemen-saunan-toimijaksi-on-valittu-lauteet-hameenlinna-oy.html","65b75cb247b78f611687cb955ec7b418989e01ec479886ec033a64f8cf855de6","2027-06-30",["gym","hotTub"],[[]]],
+      ["fi-lempee-sauna-lempaala","https://lempeesauna.fi/sauna/","Vanha Rantatie 107, 37500 Lempäälä","mixed",false,"https://lempaala10.oncloudos.com/kokous/2025489-13-66198.PDF","e402c331d19e09832e48b7ab23d71724dee892659529007f5f1f6e4c9bb0f206","2027-06-30",["gym"],[[]]],
+      ["fi-avantosauna-lauteet-siilinjarvi","https://lauteetsauna.fi/","Jokisuuntie 16, 71800 Siilinjärvi","mixed",false,"https://kalakukkory.fi/rahoitusesimerkkeja-yritykset-ja-maatilat/yrittajana-entisella-kylakoululla/","5536f62950ae476bb9db35f550bc0d0aa6c4c1d1e3246187b1fe63f579369aee","2027-06-30",["gym","hotTub"],[[]]],
+    ].some(([id,website,address,environment,reservationOnly,url,digest,reviewBy,keys,shapes])=>
+      section.id===id&&section.website===website&&section.address===address&&section.environment===environment&&
+      Boolean(section.reservationOnly)===reservationOnly&&entry.sectionId===id&&entry.url===url&&entry.digest===digest&&
+      negativeEnd===reviewBy&&keys.includes(key)&&Boolean(note)&&available===false&&
+      shapes.some(shape=>section.pools?.length===shape.length&&shape.every(([name,kind,quantity])=>
+        section.pools.some(p=>p.name===name&&p.kind===kind&&(p.quantity??1)===quantity))));
+    if(entry.scoped107Amenity&&!scoped107Amenity)continue;
     const seasonalBabySwim = !entry.scoped105Amenity && !espooCouncil && key === "babysim";
     const laguuniWinterOffer = entry.url === "https://shop.laguuniin.fi/fi_FI" && key === "sauna" &&
       section.id === "fi-laguuni-mustikkamaa-talviuintipaikka";
@@ -714,11 +767,11 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       negativeEnd===(exactCoolInventory[2]??"2027-06-30") && section.environment==="indoor" &&
       (!coolInventoryAdditions[section.id] || section.poolCount===undefined) && section.pools?.length===exactCoolInventory[1].length &&
       exactCoolInventory[1].every(expected=>section.pools.some(p=>sameCoolInventoryPool(p,expected)));
-    if (negativeEnd !== undefined && (available !== false || !((seasonalBabySwim && !lahtiInventory && !liprakkaInventory && !coolInventorySource) || espooConfiguration || laguuniWinterOffer || lahtiConfiguration || liprakkaConfiguration || coolConfiguration || kamppiCurrentGym || orivesiSeparateGym || kurikkaPublicGym || laitilaSeparateGym || separatePublicGym || heinavesiSeparateGym || distinctGymVisitorScope || ohrasaariSeparateGym || vaasaSeparateClubSauna || sotkuWinterAmenities || scoped105Amenity || scoped106Amenity || eskolaCitySite || ouluTower || allasOutdoorWhirlpool || kuhmoPadasjokiWhirlpool || piispalaWhirlpool || matchesReviewedSeparateIndoorWhirlpool(section,entry,key,negativeEnd) || exactOutdoorNegative(section,entry,key,negativeEnd) || solbackaPoolLadder) ||
+    if (negativeEnd !== undefined && (available !== false || !((seasonalBabySwim && !lahtiInventory && !liprakkaInventory && !coolInventorySource) || espooConfiguration || laguuniWinterOffer || lahtiConfiguration || liprakkaConfiguration || coolConfiguration || kamppiCurrentGym || orivesiSeparateGym || kurikkaPublicGym || laitilaSeparateGym || separatePublicGym || heinavesiSeparateGym || distinctGymVisitorScope || ohrasaariSeparateGym || vaasaSeparateClubSauna || sotkuWinterAmenities || scoped105Amenity || scoped106Amenity || scoped107Amenity || eskolaCitySite || ouluTower || allasOutdoorWhirlpool || kuhmoPadasjokiWhirlpool || piispalaWhirlpool || matchesReviewedSeparateIndoorWhirlpool(section,entry,key,negativeEnd) || exactOutdoorNegative(section,entry,key,negativeEnd) || solbackaPoolLadder) ||
         entry.sectionId !== section.id || !/^\d{4}-\d{2}-\d{2}$/u.test(negativeEnd) ||
         !Number.isFinite(Date.parse(negativeEnd)) || prior?.validTo && prior.validTo !== negativeEnd)) continue;
     const negativeExpired = negativeEnd && dateIn({checkedAt}) > negativeEnd;
-    if (courseEnd !== undefined && (!available || !(["classes", "babysim"].includes(key) || (kemiExistingBubble || siilasPhysicalSauna || vahajarviSeasonalTower || vartiokylaSeasonalSauna) && entry.positiveProofThrough !== undefined) ||
+    if (courseEnd !== undefined && (!available || !(["classes", "babysim"].includes(key) || (kemiExistingBubble || siilasPhysicalSauna || vahajarviSeasonalTower || vartiokylaSeasonalSauna || stGeorgeAccessibleRoute) && entry.positiveProofThrough !== undefined) ||
         entry.sectionId !== section.id || !/^\d{4}-\d{2}-\d{2}$/u.test(courseEnd) ||
         !Number.isFinite(Date.parse(courseEnd)) || dateIn({checkedAt}) > courseEnd ||
         prior?.validTo && prior.validTo !== courseEnd)) continue;
@@ -794,7 +847,16 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       changed = true;
     }
   }
-  if (entry.pools && recordNordicPoolReview(section, entry, source, rechecked)) changed = true;
+  const exactViiluInventory = !entry.viiluPoolInventory ||
+    section.id==="fi-sataman-viilu-sauna-jyvaskyla" && section.address==="Satamakatu 10, 40100 Jyväskylä" &&
+    section.website==="https://satamanviilu.fi/saunaan/" && section.environment==="indoor" && !section.reservationOnly &&
+    entry.sectionId===section.id && entry.url===section.website &&
+    entry.digest==="a935c7a8906091f8c480183ce8a754af05954b9682897926d3d10cbc630d35e3" &&
+    isDeepStrictEqual(entry.inventory,[]) && isDeepStrictEqual(entry.pools,[
+      {name:"Järvivesiallas (Jyväsjärven vesi)",kind:"leisure",add:true},
+      {name:"Porealtaat",kind:"leisure",quantity:2,add:true}
+    ]);
+  if (entry.pools && exactViiluInventory && recordNordicPoolReview(section, entry, source, rechecked)) changed = true;
   if (entry.flamingoSportLane && recordFlamingoSportLane(section, entry, source, rechecked)) changed = true;
   if (entry.leviFitnessLane && recordLeviFitnessLane(section, entry, source, rechecked)) changed = true;
   if (entry.lieksaTemperatureCorrection && recordLieksaPoolTemperatures(section, entry, source, rechecked)) changed = true;

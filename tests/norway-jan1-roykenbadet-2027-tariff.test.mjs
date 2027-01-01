@@ -1,0 +1,41 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import catalogue from "../public/pilots/no/catalog.v1.json" with {type:"json"};
+import {nordicTicketReviews,recordNordicTicket,applyNordicTicketReview} from "../scripts/nordic-reviewed-tickets.mjs";
+import {nordicReviewedArticles,applyNordicReviewedArticle} from "../scripts/nordic-reviewed-articles.mjs";
+import {reviewedArticleFingerprint} from "../scripts/nordic-review-article-source.mjs";
+import {fetchNordicSource} from "../scripts/nordic-source-resilience.mjs";
+import {validateMarketCatalogue} from "../scripts/market-catalogue.mjs";
+const id="no-roykenbadet",rule=nordicTicketReviews.get(id).find(r=>r.offer.title==="Priser 2027 – bad"),at="2027-01-01T16:44:00Z";
+const seed=()=>structuredClone(catalogue.facilities.find(f=>f.id===id));
+test("Røykenbadet exact 2026 receipt yields only to current verified 2027 swimming tariff",()=>{
+  const f=seed(),s=f.sections[0],entry={facility:seed(),section:seed().sections[0]},before=structuredClone(s);
+  assert.equal(applyNordicTicketReview("no",f,s,entry,"2027-01-01T16:30:00Z"),false);assert.deepEqual(s,before);
+  assert.equal(applyNordicTicketReview("no",f,s,entry,at),true);
+  assert.deepEqual(s.admission,[{url:rule.url,checkedAt:rule.checkedAt,...rule.offer}]);
+  before.admission=structuredClone(s.admission);assert.deepEqual(s,before);
+  assert.match(s.admission[0].prices[0],/185 \/ 200/u);
+  assert.match(s.admission[0].prices[3],/115 kr/u);
+  assert.match(s.admission[0].terms[0],/ikke i skoleferier eller høytider/u);
+  const old=seed(),t=old.sections[0];t.admission[0].prices=["Independent changed offer"];
+  assert.equal(recordNordicTicket(t,rule,{url:rule.url,checkedAt:at}),false);
+  assert.ok(!nordicReviewedArticles("no",f,rule.until,true).some(p=>p.rules.includes(rule)));
+  const bad=nordicReviewedArticles("no",f,at,true).find(p=>p.rules.includes(rule));
+  assert.throws(()=>applyNordicReviewedArticle(bad,s,"<html><title>Røykenbadet</title><body>priser 2026</body></html>",at));
+  assert.deepEqual(s,before);
+});
+if(process.env.VOLTURA_NORWAY_SNAPSHOT)test("Actual expired Røykenbadet receipt replaced only with verified exact current price",()=>{
+  const c=JSON.parse(readFileSync(process.env.VOLTURA_NORWAY_SNAPSHOT,"utf8")),f=c.facilities.find(f=>f.id===id),s=f.sections[0],before=structuredClone(s);
+  assert.deepEqual(s.admission,[rule.previous]);
+  assert.ok(recordNordicTicket(s,rule,{url:rule.url,checkedAt:rule.checkedAt}));
+  before.admission=structuredClone(s.admission);assert.deepEqual(s,before);
+  validateMarketCatalogue("no",c,true);
+});
+if(process.env.VOLTURA_LIVE_NORWAY)test("Live exact 2027 heading and all named tariff rows current",async()=>{
+  const data=await fetchNordicSource(rule.url,{retries:0});const fingerprint=reviewedArticleFingerprint(data,rule.url);
+  assert.equal(fingerprint.digest,rule.digest);
+  for(const proof of rule.proofs)assert.ok(fingerprint.text.includes(proof),proof);
+  const f=seed(),s=f.sections[0],page=nordicReviewedArticles("no",f,at,true).find(p=>p.rules.includes(rule));
+  applyNordicReviewedArticle(page,s,data,at);assert.deepEqual(s.admission,[{url:rule.url,checkedAt:at,...rule.offer}]);
+});

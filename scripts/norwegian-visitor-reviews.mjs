@@ -1,3 +1,4 @@
+import {norwegianStandaloneSaunaReviews} from "./norwegian-standalone-sauna-inventory.mjs";
 import {norwegianOrdinaryPoolReviews} from "./norwegian-ordinary-pool-inventory.mjs";
 import {norwegianOutdoorPoolReviews} from "./norwegian-outdoor-pool-inventory.mjs";
 import {norwegianCoolPoolReviews} from "./norwegian-cool-pool-inventory.mjs";
@@ -96,6 +97,7 @@ export const norwegianVisitorReviews = [
     amenities:{gym:"Steambad, sauna, isdusj, boblebasseng for inntil 8 personer, solplass med dusj og sosial sone mellom bassengene med 4–5 sittegrupper."},
     amenityGuidance:{gym:"Fron Badeland på Glasmestermoen 10 tilbyr vannaktiviteter, velvære og Hydrohex, ikke et eget ordinært offentlig tørrtreningssenter som del av badebesøket. Sør-Fron IL har et separat medlemsbasert treningsrom på Flatmoen, Prestmovegen 10. Dette sier ikke at alt treningsutstyr eller organiserte tørraktiviteter er fraværende. Ny kontroll senest 30. juni 2027."}},
   ...norwegianOrdinaryPoolReviews,
+  ...norwegianStandaloneSaunaReviews,
   ...norwegianOutdoorPoolReviews,
   // Same-building, separately purchased current membership. The municipal
   // bath page independently names Elvetangen's operational public hall

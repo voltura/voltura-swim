@@ -1,3 +1,6 @@
+import {koegeRest,readKoegeRest} from "./danish-koege-rest-source.mjs";
+import {hillerodTower,readHillerodTower} from "./danish-hillerod-tower-source.mjs";
+import {lysengTower,readLysengTower} from "./danish-lyseng-tower-source.mjs";
 import {hitra2027TariffUrl,readHitra2027Tariff} from "./norwegian-hitra-2027-tariff.mjs";
 import {nyborgRest,readNyborgRest} from "./danish-nyborg-rest-source.mjs";
 import {nordvestAccess,readNordvestAccess} from "./danish-nordvest-access-source.mjs";
@@ -132,6 +135,9 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     if(rule.nordvestAccess===true&&rule.url===nordvestAccess.url)page.readDocument=readNordvestAccess;
     if(rule.vestbadTower===true&&rule.url===vestbadTower.url)page.readDocument=readVestbadTower;
     if(rule.nyborgRest===true&&rule.url===nyborgRest.url)page.readDocument=readNyborgRest;
+    if(rule.lysengTower===true&&rule.url===lysengTower.url)page.readDocument=readLysengTower;
+    if(rule.hillerodTower===true&&rule.url===hillerodTower.url)page.readDocument=readHillerodTower;
+    if(rule.koegeRest===true&&rule.url===koegeRest.url)page.readDocument=readKoegeRest;
     if(rule.jellingGallery===true&&jellingGalleryReviews.some(r=>r.url===rule.url))page.readDocument=readJellingGallery;
     if(rule.ringkoebingAccess===true&&rule.url===ringkoebingAccessUrl)page.readDocument=readRingkoebingAccess;
     if(rule.themRamp===true&&rule.url===themRampUrl)page.readDocument=readThemRamp;

@@ -104,9 +104,24 @@ export function parseSkreaPool($, venue, source, today) {
     return list;
   });
   const firstOpen = dates.sort()[0];
-  const lastOpen = dates.sort().at(-1);
+  const lastOpen = dates.at(-1);
   if (lastOpen !== lastDate) throw new Error("Skrea Camping pool season end does not match the published dates");
-  const group = { label: spec.label, kind: spec.kind, week: Array(7).fill(null), source, notes: [] };
+  // The explicit "stängd övriga dagar" is part of this dated timetable.
+  // Leave the weekly template unknown so the 2027 closure never repeats
+  // into another year. Encode unlisted dates as bounded closed overrides.
+  const openDates = new Set(dates);
+  let gapStart;
+  for (let date = `${year}-01-01`; date <= `${year}-12-31`; date = addDays(date, 1)) {
+    if (!openDates.has(date)) gapStart ??= date;
+    else if (gapStart) {
+      override(gapStart, addDays(date, -1), []);
+      gapStart = undefined;
+    }
+  }
+  if (gapStart) override(gapStart, `${year}-12-31`, []);
+  const notes = /Öppettiderna kan ändras vid dåligt väder eller särskilda evenemang[.]/u.test(section)
+    ? ["Öppettiderna kan ändras vid dåligt väder eller särskilda evenemang."] : [];
+  const group = { label: spec.label, kind: spec.kind, week: Array(7).fill(null), source, notes };
   const closure = today < firstOpen
     ? { from: year > Number(today.slice(0, 4)) ? today : `${year}-01-01`, to: addDays(firstOpen, -1), text: "Stängt för säsongen", url: source.url }
     : today > lastOpen

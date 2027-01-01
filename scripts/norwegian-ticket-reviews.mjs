@@ -16,6 +16,43 @@ import {sonSpaPriceReview,svettSjoPriceReview} from "./norwegian-son-spa-prices.
 import {rjukanPriceReview} from "./norwegian-rjukan-price.mjs";
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const norwegianTicketReviews = [
+  // Namsos municipality links its named Oasen public ticket catalogue from
+  // the official facility page. These are the visible named product
+  // cards before any date or checkout selection, not a calendar quote.
+  {sectionId:"no-oasen-svomme-og-miljosenter",website:"https://namsos.kommune.no/oasen-namsos/",
+    destination:["Oasen svømme- og miljøsenter","Namsos kommune","5007","Oasen svømme- og miljøsenter","Jarle Hildrums veg 6, 7800 Namsos","indoor",false],
+    url:"https://billett.oasennamsos.no/",checkedAt:"2027-01-01T16:35:03.211Z",until:"2027-06-30T22:00:00Z",
+    digest:"44074be908ea63bbf633fd65309fcbbe03f1b5455c67fecc7185b6158130d025",
+    proofs:["Velkommen til Oasen Svømme- og miljøsenter.","Voksen NOK 155.00","Honnør NOK 125.00","Barn fra 5. klasse NOK 95.00",
+      "Student NOK 125.00","Barn t.o.m 4.klasse Gratis","Familiebillett 2v+2b NOK 420.00","Ledsager Gratis"],
+    offer:{title:"Publiserte nettbilletter",scope:"Oasen bad · annonserte billettkategorier, ikke valgt besøksdato",
+      prices:["Voksen 155 kr; honnør 125 kr; student 125 kr","Barn fra 5. klasse 95 kr; barn til og med 4. klasse gratis",
+        "Familie (2 voksne + 2 barn) 420 kr","Ledsager gratis"],
+      terms:["Kontroller krav til ledsagerbevis, student-/honnørvilkår og øvrige betingelser hos badet. Kategoriene for barn er oppgitt etter klassetrinn, ikke alder.",
+        "Nettbutikkens annonserte priser før valg av dato; ingen bekreftelse på ledig tid, åpent bad på en valgt dag eller særskilt inkludert aktivitet."]}},
+  // Current official operator page now explicitly says "priser 2027".
+  // It independently publishes the weekday/weekend table, named ticket
+  // groups and separate swim-only period products. Keep prior 2026 receipt
+  // exact; do not renew it from the changed edition or import the old PDF.
+  {sectionId:"no-roykenbadet",website:"https://www.roykenbadet.no/",
+    destination:["Røykenbadet","Røykenbadet","3203","Røykenbadet","Bassengveien 1, 3440 Røyken","indoor",false],
+    url:"https://www.roykenbadet.no/priser",checkedAt:"2027-01-01T16:31:21.151Z",until:"2027-12-30T23:00:00Z",
+    digest:"edf7f36409fdf63f71d92bbd7df6b35a8e1776c8bb39bde01b9e05919c03d20a",
+    proofs:["priser 2027","Enkeltbilletter bad Hverdag / Helg","Barn under 3 år (godkjent badetruse eller badebleie* påbudt) gratis",
+      "Barn/student 135,- / 155,- Honnør 150,- / 165,- Voksen 185,- / 200,-",
+      "For hvert ekstra barn i familien utover dine 2 betaler du kr 70,- hverdager og kr 75,- helg. 545,- / 615,- Røde dager = helgepris",
+      "Klippekort bad 10 klipp Barn, Student 1120,- Honnør 1230,- Voksen 1550,-"],
+    previous:{url:"https://www.roykenbadet.no/priser",checkedAt:"2026-12-30T11:16:28.142Z",title:"Priser og billetter",scope:"2026 · hverdag / helg",prices:["Voksen 185 / 200 kr · barn og student 135 / 155 kr · honnør 150 / 165 kr"],terms:["Helgepris på røde dager. Barn under 3 år bader gratis med påbudt badetruse eller badebleie."]},
+    previousAlternatives:[{url:"https://www.roykenbadet.no/priser",checkedAt:"2026-12-12T09:53:08.512Z",title:"Priser og billetter",scope:"2026 · hverdag / helg",prices:["Voksen 185 / 200 kr · barn og student 135 / 155 kr · honnør 150 / 165 kr"],terms:["Helgepris på røde dager. Barn under 3 år bader gratis med påbudt badetruse eller badebleie."]}],
+    offer:{title:"Priser 2027 – bad",scope:"Enkeltbillett hverdag / helg · klippekort bad",prices:[
+      "Voksen 185 / 200 kr; barn/student 135 / 155 kr; honnør 150 / 165 kr",
+      "Familie (2 voksne + 2 barn) 545 / 615 kr; ekstra barn i familien 70 / 75 kr",
+      "Barn under 3 år gratis; godkjent badetruse eller badebleie påbudt, selges separat 30 kr/stk.",
+      "Enkeltbillett før 12.00 eller etter 19.30 på hverdager 115 kr",
+      "10 klipp bad: barn/student 1 120 kr; honnør 1 230 kr; voksen 1 550 kr"],
+      terms:["Røde dager har helgepris. Tidsrabatten gjelder kun mandag til fredag og ikke i skoleferier eller høytider.",
+        "Klippekortet er upersonlig og kan brukes av flere, gyldig i 12 måneder fra kjøpsdato. Medlemskap, trening og klatring har separate priser.",
+        "Aldersgrenser for de andre billettkategoriene er ikke angitt i pristabellen. Kontroller øvrige vilkår og tilgjengelighet hos Røykenbadet."]}},
   // The adopted list has an August note on several other categories and
   // its youth rate differs from the older facility page. Only the two
   // unambiguous currently adopted categories are renewed.

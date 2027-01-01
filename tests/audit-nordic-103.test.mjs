@@ -214,6 +214,21 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
             assert.ok(review.url.startsWith("https://cdn.moliri.dk/image/moliri-public/silkeborgkommune/"));
             assert.equal(review.physicalReviewValidTo,"2027-06-30");
             assert.equal(review.until,"2027-06-30T22:00:00Z");
+          }else if(name==="dk-koege-svoemmeland.relaxArea"){
+            assert.equal(review.koegeRest,true);
+            assert.equal(review.url,"https://files.guidedanmark.org/files/473/199927_Svmmeland---Panorama.jpg");
+            assert.equal(review.physicalReviewValidTo,"2027-06-30");
+            assert.equal(review.until,"2027-06-30T22:00:00Z");
+          }else if(name==="dk-hilleroed-svoemmehal.divingTower"){
+            assert.equal(review.hillerodTower,true);
+            assert.equal(review.url,"https://files.guidedanmark.org/files/408/207838_Hilsvom5.jpg");
+            assert.equal(review.physicalReviewValidTo,"2027-06-30");
+            assert.equal(review.until,"2027-06-30T22:00:00Z");
+          }else if(name==="dk-lyseng-svoemmebad.divingTower"){
+            assert.equal(review.lysengTower,true);
+            assert.equal(review.url,"https://files.guidedanmark.org/files/484/161555_Lyseng-Svmmebad-3-Aarhus-Kommunes-Idrtcentre.jpg");
+            assert.equal(review.physicalReviewValidTo,"2027-06-30");
+            assert.equal(review.until,"2027-06-30T22:00:00Z");
           }else if(name==="dk-nyborg-svoemme-og-badeland.relaxArea"){
             assert.equal(review.nyborgRest,true);
             assert.equal(review.url,"https://ni-f.dk/wp-content/uploads/2025/04/Badeland-2-1024x768.jpg");
@@ -290,6 +305,13 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
             assert.equal(review.until,"2027-03-31T22:00:00Z");
           }
         }
+        if (review.norwegianStandaloneSaunaValidTo !== undefined) {
+          assert.ok(["no-oppkok-molde-fjordhotell","no-oppkok-valldal","no-oppkok-sagafjord","no-oppkok-kviltorp-camping","no-oppkok-geiranger","no-oppkok-andalsnes","no-oppkok-nausta","no-oppkok-lubbenes","no-oppkok-elnesvagen","no-bud-sauna"].includes(review.sectionId));
+          assert.ok(["hotTub","gym"].includes(key));
+          assert.equal(review.norwegianStandaloneSaunaValidTo,"2027-06-30");
+          assert.equal(review.until,"2027-06-30T22:00:00Z");
+          assert.equal(review.destination.at(-1),true);
+        }
         if (review.norwegianOrdinaryPoolValidTo !== undefined) {
           assert.ok(["no-baerum-idrettspark-svommehall.hotTub","no-holmlia-bad.hotTub","no-bomlo-symjehall.hotTub","no-skjak-svommehall.hotTub","no-boler-bad.hotTub","no-hitrahallen-svommebasseng.hotTub","no-austevollbadet.hotTub","no-austratt-svommehall.hotTub","no-naeroysund-arena-svommehall.hotTub","no-smia-svommehall.hotTub","no-mjosbadet.hotTub","no-vossabadet.hotTub","no-otta-svommehall.hotTub","no-heidal-svommehall.hotTub","no-as-svommehall.hotTub","no-revetal-svommehall.hotTub","no-sivdammen-helsebasseng.hotTub","no-smola-svommehall.hotTub","no-rennesoyhallen.hotTub","no-nesset-folkebad.hotTub","no-kjolnesbadet.hotTub"].includes(name));
           assert.equal(review.norwegianOrdinaryPoolValidTo,"2027-06-30");
@@ -354,11 +376,12 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           ...(name==="dk-blovstroed-svoemmehal.sauna" && {validTo:"2027-05-28"}),
           ...(name==="dk-bogense-soebad.relaxArea" && {validTo:"2027-06-30"}),
           ...(["dk-give-friluftsbad.sauna","dk-give-friluftsbad.relaxArea"].includes(name)&&{validTo:"2027-06-30"}),
-          ...(["dk-nyborg-svoemme-og-badeland.relaxArea","dk-svoemmecenter-nordvest.accessible","dk-vestbad-friluftsbad.divingTower","dk-jelling-friluftsbad.sauna","dk-jelling-friluftsbad.divingTower"].includes(name)&&{validTo:"2027-06-30"}),
+          ...(["dk-koege-svoemmeland.relaxArea","dk-hilleroed-svoemmehal.divingTower","dk-lyseng-svoemmebad.divingTower","dk-nyborg-svoemme-og-badeland.relaxArea","dk-svoemmecenter-nordvest.accessible","dk-vestbad-friluftsbad.divingTower","dk-jelling-friluftsbad.sauna","dk-jelling-friluftsbad.divingTower"].includes(name)&&{validTo:"2027-06-30"}),
           ...(name==="no-elnesvagen-svommehall.sauna" && {validTo:"2027-03-19"}),
           ...(review.norwegianCoolPoolValidTo && {validTo:"2027-06-30"}),
           ...(review.norwegianOutdoorPoolValidTo && {validTo:"2027-06-30"}),
           ...(review.norwegianOrdinaryPoolValidTo && {validTo:"2027-06-30"}),
+          ...(review.norwegianStandaloneSaunaValidTo && {validTo:"2027-06-30"}),
           ...(name==="no-baerum-idrettspark-svommehall.gym" && {validTo:"2027-03-31"}),
           ...(name==="no-bybadet.gym" && {validTo:"2027-06-30"}),
           ...(name==="no-naeroysund-arena-svommehall.gym" && {validTo:"2027-06-30"}),

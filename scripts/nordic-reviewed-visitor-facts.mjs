@@ -1,3 +1,7 @@
+import {recordNorwegianStandaloneSaunaAbsence} from "./norwegian-standalone-sauna-inventory.mjs";
+import {koegeRest} from "./danish-koege-rest-source.mjs";
+import {hillerodTower} from "./danish-hillerod-tower-source.mjs";
+import {lysengTower} from "./danish-lyseng-tower-source.mjs";
 import {nyborgRest} from "./danish-nyborg-rest-source.mjs";
 import {recordNorwegianOrdinaryPoolAbsence} from "./norwegian-ordinary-pool-inventory.mjs";
 import {recordNorwegianOutdoorPoolAbsence} from "./norwegian-outdoor-pool-inventory.mjs";
@@ -64,8 +68,9 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
     if (!isNordicReviewDestination(market, facility, section, entry, review, checkedAt)) continue;
     if(review.norwegianCoolPoolValidTo!==undefined && !(Date.parse(checkedAt)<Date.parse(review.until))) continue;
     if(review.norwegianOutdoorPoolValidTo!==undefined && !(Date.parse(checkedAt)<Date.parse(review.until))) continue;
+    if(review.norwegianStandaloneSaunaValidTo!==undefined && !(Date.parse(checkedAt)<Date.parse(review.until))) continue;
     if(review.norwegianOrdinaryPoolValidTo!==undefined && !(Date.parse(checkedAt)<Date.parse(review.until))) continue;
-    if(["dk-islands-brygge","dk-bogense-soebad","dk-give-friluftsbad","dk-jelling-friluftsbad","dk-vestbad-friluftsbad","dk-svoemmecenter-nordvest","dk-nyborg-svoemme-og-badeland"].includes(review.sectionId)&&review.physicalReviewValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until))) continue;
+    if(["dk-islands-brygge","dk-bogense-soebad","dk-give-friluftsbad","dk-jelling-friluftsbad","dk-vestbad-friluftsbad","dk-svoemmecenter-nordvest","dk-nyborg-svoemme-og-badeland","dk-lyseng-svoemmebad","dk-hilleroed-svoemmehal","dk-koege-svoemmeland"].includes(review.sectionId)&&review.physicalReviewValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until))) continue;
     const source = { url: review.url, checkedAt: review.checkedAt };
     if (recordNordicVisitorFacts(section, review, source)) changed = true;
   }
@@ -75,6 +80,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
 export function recordNordicVisitorFacts(section, review, source, rechecked = false) {
   if(review.norwegianCoolPoolValidTo!==undefined)return recordNorwegianCoolPoolAbsence(section,review,source);
   if(review.norwegianOutdoorPoolValidTo!==undefined)return recordNorwegianOutdoorPoolAbsence(section,review,source);
+  if(review.norwegianStandaloneSaunaValidTo!==undefined)return recordNorwegianStandaloneSaunaAbsence(section,review,source);
   if(review.norwegianOrdinaryPoolValidTo!==undefined)return recordNorwegianOrdinaryPoolAbsence(section,review,source);
   let changed = false;
   const replaceable = old => !old || old.url === source.url && Date.parse(old.checkedAt) <= Date.parse(source.checkedAt);
@@ -336,11 +342,24 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
       const nyborgPhysical=section.id==="dk-nyborg-svoemme-og-badeland"&&review.nyborgRest===true&&
         key===nyborgRest.field&&review.url===nyborgRest.url&&review.digest===nyborgRest.digest&&proof===nyborgRest.proof&&
         physicalEnd==="2027-06-30"&&review.until==="2027-06-30T22:00:00Z";
-      if(!available||(!nyborgPhysical&&!givePhysical&&!jellingPhysical&&!vestbadPhysical&&!nordvestPhysical&&key!==(bogenseRest?"relaxArea":"sauna"))||review.sectionId!==section.id||
-        source.url!==review.url||(!smiaPhysical&&!lierPhysical&&!tinglevCourse&&!franaPhysical&&!engholmEvent&&!blovstroedCourse&&!islandsGuest&&!bogenseRest&&!givePhysical&&!jellingPhysical&&!vestbadPhysical&&!nordvestPhysical&&!nyborgPhysical)||
+      const lysengPhysical=section.id==="dk-lyseng-svoemmebad"&&review.lysengTower===true&&
+        key===lysengTower.field&&review.url===lysengTower.url&&review.digest===lysengTower.digest&&proof===lysengTower.proof&&
+        physicalEnd==="2027-06-30"&&review.until==="2027-06-30T22:00:00Z";
+      const hillerodPhysical=section.id==="dk-hilleroed-svoemmehal"&&review.hillerodTower===true&&
+        key===hillerodTower.field&&review.url===hillerodTower.url&&review.digest===hillerodTower.digest&&proof===hillerodTower.proof&&
+        physicalEnd==="2027-06-30"&&review.until==="2027-06-30T22:00:00Z";
+      const koegePhysical=section.id==="dk-koege-svoemmeland"&&review.koegeRest===true&&
+        key===koegeRest.field&&review.url===koegeRest.url&&review.digest===koegeRest.digest&&proof===koegeRest.proof&&
+        physicalEnd==="2027-06-30"&&review.until==="2027-06-30T22:00:00Z";
+      if(!available||(!koegePhysical&&!hillerodPhysical&&!lysengPhysical&&!nyborgPhysical&&!givePhysical&&!jellingPhysical&&!vestbadPhysical&&!nordvestPhysical&&key!==(bogenseRest?"relaxArea":"sauna"))||review.sectionId!==section.id||
+        source.url!==review.url||(!smiaPhysical&&!lierPhysical&&!tinglevCourse&&!franaPhysical&&!engholmEvent&&!blovstroedCourse&&!islandsGuest&&!bogenseRest&&!givePhysical&&!jellingPhysical&&!vestbadPhysical&&!nordvestPhysical&&!nyborgPhysical&&!lysengPhysical&&!hillerodPhysical&&!koegePhysical)||
         !(Date.parse(source.checkedAt)>=Date.parse(review.checkedAt))||!(Date.parse(source.checkedAt)<Date.parse(review.until))||
         current?.available!=null)continue;
-      if(current?.source&&current.source.url!==source.url)continue;
+      // The exact Lyseng prior was deliberately cleared from ambiguous
+      // "vipper" text. The new image can resolve that pinned null only.
+      const lysengUnknown=lysengPhysical&&current?.available===null&&
+        current.source?.url===lysengTower.unknownPrior.url&&current.source?.checkedAt===lysengTower.unknownPrior.checkedAt;
+      if(current?.source&&current.source.url!==source.url&&!lysengUnknown)continue;
       section.amenities[key]={...current,available:true,source:{url:source.url,checkedAt:review.checkedAt},validTo:physicalEnd,
         ...(review.amenityGuidance?.[key]&&{guidance:review.amenityGuidance[key]})};
       changed=true;continue;

@@ -1,3 +1,6 @@
+import {koegeRest} from "./danish-koege-rest-source.mjs";
+import {hillerodTower} from "./danish-hillerod-tower-source.mjs";
+import {lysengTower} from "./danish-lyseng-tower-source.mjs";
 import {nyborgRest} from "./danish-nyborg-rest-source.mjs";
 import {nordvestAccess} from "./danish-nordvest-access-source.mjs";
 import {vestbadTower} from "./danish-vestbad-tower-source.mjs";
@@ -4204,5 +4207,31 @@ export const danishVisitorReviews = [
     physicalReviewValidTo:"2027-06-30",until:"2027-06-30T22:00:00Z",
     amenities:{relaxArea:nyborgRest.proof},
     amenityGuidance:{relaxArea:"Det aktuelle offentlige galleri fra Nyborg Idræts- og Fritidscenter viser liggestole på det tørre område ved badelandets store vandrutsjebane. VisitNyborg viser samme motiv. Dette dokumenterer et sted at hvile ved bassinet, ikke et separat spaområde eller at bestemte møbler altid er til rådighed. Spørg operatøren om de aktuelle faciliteter."},
+  },
+  // The municipal operator's current gallery and the directly linked
+  // VisitAarhus owner-credited uncropped version depict the same spring pool.
+  // Fixed structural tower, not operating availability or platform height.
+  {sectionId:"dk-lyseng-svoemmebad",website:"https://vigirbyenpuls.dk/svoemmehaller/lyseng-svoemmebad/",
+    destination:["Lyseng Svømmebad","Aarhus Kommune","751","Lyseng Svømmebad","Lysengvej 4C, 8270 Højbjerg","indoor",false],
+    url:lysengTower.url,checkedAt:"2027-01-01T16:13:52Z",digest:lysengTower.digest,lysengTower:true,
+    physicalReviewValidTo:"2027-06-30",until:"2027-06-30T22:00:00Z",
+    amenities:{divingTower:lysengTower.proof},
+    amenityGuidance:{divingTower:"De aktuelle billeder fra Aarhus Kommune og VisitAarhus viser et fast udspringstårn med stiv platform, rækværk og stige ved det runde springbassin, adskilt fra vipperne. Tårnets konkrete højde og aktuelle adgang eller drift er ikke bekræftet; spørg badeværterne om mulighederne ved dit besøg."},
+  },
+  // Exact current operator spring basin and owner-credited DMO gallery.
+  {sectionId:"dk-hilleroed-svoemmehal",website:"https://hillerodsvommehal.dk/",
+    destination:["Hillerød Svømmehal","","219","Hillerød Svømmehal","Milnersvej 37B, 3400 Hillerød","indoor",false],
+    url:hillerodTower.url,checkedAt:"2027-01-01T16:30:45Z",digest:hillerodTower.digest,hillerodTower:true,
+    physicalReviewValidTo:"2027-06-30",until:"2027-06-30T22:00:00Z",
+    amenities:{divingTower:hillerodTower.proof},
+    amenityGuidance:{divingTower:"VisitNordsjællands aktuelle galleri med foto krediteret FrederiksborgCentret viser en fast udspringsplatform med bærende konstruktion og rækværk ved springbassinet, særskilt fra vipperne. Tårnets konkrete højde og aktuelle adgang eller drift er ikke bekræftet. Se de særskilte driftsoplysninger om lukninger og den midlertidigt fastlåste bassinbro; spørg hallen før besøg."},
+  },
+  // Exact current operator leisure pool and product-credited DMO gallery.
+  {sectionId:"dk-koege-svoemmeland",website:"https://svoemmeland.dk/",
+    destination:["Køge Svømmeland","","259","Køge Svømmeland","Ølbycenter 104, 4600 Køge","indoor",false],
+    url:koegeRest.url,checkedAt:"2027-01-01T16:35:10Z",digest:koegeRest.digest,koegeRest:true,
+    physicalReviewValidTo:"2027-06-30",until:"2027-06-30T22:00:00Z",
+    amenities:{relaxArea:koegeRest.proof},
+    amenityGuidance:{relaxArea:"VisitKøges aktuelle galleri viser en række liggestole på det tørre opholdsområde ved badelandets bassiner. Dette dokumenterer et sted at hvile ved bassinet, ikke et separat spaområde eller at bestemte møbler altid er til rådighed. Spørg svømmehallen om aktuelle faciliteter."},
   },
 ];

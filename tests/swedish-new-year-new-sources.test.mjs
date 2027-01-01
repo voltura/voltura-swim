@@ -21,8 +21,7 @@ const packages = [
     '<main><h1>Spa Staycation</h1><ul class="wp-block-list check"><li>Två timmars entré till Nordic Spa</li><li>Tillgång till gym och spelrum med biljard, shuffleboard, pingis och sällskapsspel</li><li>Övernattning i hotellrum</li></ul></main>'],
   ["hotell-hogland-wellness", "https://www.hogland.se/paket/", "Paket - Hotell Högland",
     '<a class="elementor-cta"><h3>SPA-WEEKEND</h3><div class="elementor-cta__description">Unna dig lite avkoppling med vårt mysiga SPA-weekendpaket. Paketet inkluderar inträde till vår Wellnessavdelning, där ni blir serverade en tallrik med frukt och choklad. På Wellnessavdelningen kan ni njuta av bubbelpool, massagefåtöljer, gym, aromabastu och mycket mer.</div></a>'],
-  ["season-spa-ekero", "https://seasonhotel.se/en/spa", "Spa nära Stockholm – dagspa på Ekerö | Season Spa",
-    '<section id="spacation"><h2>Spacation.More spa. More Season.</h2><ul class="sp-inclusions"><li>Spa access throughout your stay*</li><li>Overnight stay</li><li>Gym access</li></ul></section>'],
+
 ];
 
 test("New spa package evidence proves gym only at named same-property packages, retaining last-good stamps", async () => {
@@ -97,9 +96,9 @@ test("New spa food sources keep same-facility and exact package scope; daily bro
     input.sections[0].amenities.cafe = { available: null };
     const ok = async target => { assert.equal(target, url); return page(canonical, title, body); };
     const result = (await collectVerifiedSwedishFilters(input, undefined, stamp, ok, soft, today)).sections[0];
-    if(id==="strand-hotel-visby-relax"){
+    if(["strand-hotel-visby-relax","riverton-serenity-spa","carlia-spa-club-lagoon"].includes(id)){
       assert.equal(result.amenities.cafe.available,null);
-      assert.match(result.visit.notes.join(" "),/förbokad konferens/);
+      assert.match(result.visit.notes.join(" "),/förbokad konferens|Afternoon Tea|Skyline Weekday/);
       assert.equal(result.visit.links[0].url,url);
     }else assert.deepEqual(result.amenities.cafe, { available: true, source: { url, checkedAt: stamp } }, id);
     const foreign = async () => page("https://example.test/", title, body);

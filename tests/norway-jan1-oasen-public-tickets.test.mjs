@@ -1,0 +1,40 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import catalogue from "../public/pilots/no/catalog.v1.json" with {type:"json"};
+import {nordicTicketReviews,recordNordicTicket,applyNordicTicketReview} from "../scripts/nordic-reviewed-tickets.mjs";
+import {nordicReviewedArticles,applyNordicReviewedArticle} from "../scripts/nordic-reviewed-articles.mjs";
+import {reviewedArticleFingerprint} from "../scripts/nordic-review-article-source.mjs";
+import {fetchNordicSource} from "../scripts/nordic-source-resilience.mjs";
+import {validateMarketCatalogue} from "../scripts/market-catalogue.mjs";
+const id="no-oasen-svomme-og-miljosenter",rule=nordicTicketReviews.get(id).find(r=>r.offer.title==="Publiserte nettbilletter"),at="2027-01-01T16:44:00Z";
+const seed=()=>structuredClone(catalogue.facilities.find(f=>f.id===id));
+test("Oasen public advertised category cards fill only empty ticket ownership, not a calendar-specific offer",()=>{
+  const f=seed(),s=f.sections[0],entry={facility:seed(),section:seed().sections[0]},before=structuredClone(s);
+  assert.equal(applyNordicTicketReview("no",f,s,entry,"2027-01-01T16:34:00Z"),false);assert.deepEqual(s,before);
+  assert.equal(applyNordicTicketReview("no",f,s,entry,at),true);
+  assert.deepEqual(s.admission,[{url:rule.url,checkedAt:rule.checkedAt,...rule.offer}]);
+  before.admission=structuredClone(s.admission);assert.deepEqual(s,before);
+  assert.match(s.admission[0].prices[1],/5. klasse 95 kr.*4. klasse gratis/u);
+  assert.match(s.admission[0].terms[0],/klassetrinn, ikke alder/u);
+  assert.ok(!nordicReviewedArticles("no",f,rule.until,true).some(p=>p.rules.includes(rule)));
+  const old=seed(),t=old.sections[0];t.admission=[{url:rule.url,checkedAt:at,title:"Independent offer",scope:"Different product",prices:["Independent changed offer"],terms:[]}];
+  assert.equal(recordNordicTicket(t,rule,{url:rule.url,checkedAt:at}),false);
+  const page=nordicReviewedArticles("no",f,at,true).find(p=>p.rules.includes(rule));
+  assert.throws(()=>applyNordicReviewedArticle(page,s,"<html><title>Other bath</title><body>Voksen NOK 155.00</body></html>",at));
+  assert.deepEqual(s,before);
+});
+if(process.env.VOLTURA_NORWAY_SNAPSHOT)test("Actual Oasen missing admission gains only seven exact named prices, current classes retained",()=>{
+  const c=JSON.parse(readFileSync(process.env.VOLTURA_NORWAY_SNAPSHOT,"utf8")),f=c.facilities.find(f=>f.id===id),s=f.sections[0],before=structuredClone(s);
+  assert.ok(!s.admission?.length);assert.equal(s.amenities.classes.available,true);
+  assert.ok(recordNordicTicket(s,rule,{url:rule.url,checkedAt:rule.checkedAt}));
+  before.admission=structuredClone(s.admission);assert.deepEqual(s,before);
+  validateMarketCatalogue("no",c,true);
+});
+if(process.env.VOLTURA_LIVE_NORWAY)test("Live exact public advertised ticket catalogue before date selection",async()=>{
+  const data=await fetchNordicSource(rule.url,{retries:0});const fingerprint=reviewedArticleFingerprint(data,rule.url);
+  assert.equal(fingerprint.digest,rule.digest);
+  for(const proof of rule.proofs)assert.ok(fingerprint.text.includes(proof),proof);
+  const f=seed(),s=f.sections[0],page=nordicReviewedArticles("no",f,at,true).find(p=>p.rules.includes(rule));
+  applyNordicReviewedArticle(page,s,data,at);assert.deepEqual(s.admission,[{url:rule.url,checkedAt:at,...rule.offer}]);
+});

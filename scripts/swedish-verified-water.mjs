@@ -1,3 +1,4 @@
+import {collectMaryhillInventory} from "./swedish-maryhill-inventory.mjs";
 import { createHash } from "node:crypto";
 
 // Some registered pools carry a one-time reading. Recheck the named pool on
@@ -1616,6 +1617,7 @@ export async function collectVerifiedWater(facility, previous, stamp, fetchOffic
   // must not give an old temperature the main pool's check time.
   const pools = [...section.pools];
   const headings = new Map();
+  let maryhillHtml;
   for (const rule of page.readings) {
     const matches = pool => pool.name === rule.name &&
       (pool.length === rule.length || page.measurements?.name === rule.name && pool.kind === "leisure");
@@ -1630,6 +1632,7 @@ export async function collectVerifiedWater(facility, previous, stamp, fetchOffic
     const value = await trySource(url, async () => {
       if (!headings.has(key)) {
         const html = await fetchOfficial(url);
+        if(facility.id==="maryhill-estate-pool-club"&&url===page.url)maryhillHtml=html;
         headings.set(key, confirmed(html, { proof: [], ...page, url, title, heading }));
       }
       return degrees(headings.get(key), rule);
@@ -1653,5 +1656,6 @@ export async function collectVerifiedWater(facility, previous, stamp, fetchOffic
     updated = { ...updated, visit: { ...visit, notes: [...new Set([...visit.notes, page.nominalGuidance])],
       links: visit.links.some(link => link.url === page.url) ? visit.links : [...visit.links, { title: "Badets mål för vattentemperatur", url: page.url }] } };
   }
+  if(facility.id==="maryhill-estate-pool-club")updated=await collectMaryhillInventory(facility,updated,previous,stamp,maryhillHtml,fetchOfficial,trySource);
   return { ...facility, sections: facility.sections.map(item => item === section ? updated : item) };
 }

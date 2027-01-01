@@ -111,11 +111,38 @@ const inventory = [
     poolCount:undefined,shapes:[[["Pääallas",25,"lap"],["Allas 2",11,null],["Allas 3",10,null]]],
     url:"https://www.jyvaskyla.fi/liikunta/liikuntapaikat/uimahallit/wellamo/wellamon-altaat-ja-muut-tilat",checkedAt:"2027-01-01T15:58:05.495Z",digest:"74212b9ee87af128654bc7b9b53336bd09d1c3fb311d4fd0c95ff8318a3bc375",
     note:"Jyväskylän kaupungin nykyinen Wellamon allasluettelo nimeää 25 metrin altaan, monitoimialtaan, lastenaltaan ja kylmäaltaan. Monitoimialtaassa on kolme vesihierontapistettä. Erillistä lämmintä poreallasta tai poreammetta ei ole. Tiedot tarkistettu 1.1.2027."},
+
+  // City exact PTV https://www.suomi.fi/palvelut/palvelupiste/alajarven-uimahalli-alajarven-kaupunki/f604b94a-0f6b-41c7-8b8a-8c8b2819549c 07519cff292699d18932a82738c7b62c56a7310a722d2369aedf6917becdc49f explicitly four separate basins. Active LIPAS508188 2024-09-11 comment explicitly counts diving recess within main; the fifth registry record is size accounting only. Yle completed 2013 https://yle.fi/a/3-6769833.
+  {section:"fi-alajarven-uimahalli",website:"https://alajarvi.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/",address:"Urheilutie 2, 62900 Alajärvi",
+    poolCount:undefined,shapes:[[["Pääallas",25,"lap"],["Allas 2",9,null],["Allas 3",9,null],["Allas 4",8,null],["Allas 5",5,null]]],
+    url:"https://alajarvi.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/allastietoa/",checkedAt:"2027-01-01T15:44:33.946Z",digest:"42574597a599d538a0792cd376b51104517338534deb554ecf1330beaab0233a",
+    note:"Alajärven kaupungin allasluettelo nimeää neljä erillistä allasta: kuntouintiallas (hyppyallas on sen osa), opetusallas, terapia-allas ja kahluuallas. Terapia-altaassa on hieronta- ja porepisteitä. LIPAS luetteloi hyppyosan erikseen pinta-alan laskentaa varten. Erillistä lämmintä poreallasta tai poreammetta ei ole. Tiedot tarkistettu 1.1.2027."},
+  // Completed February 2025 municipal Wintteri https://uusikaupunki.fi/fi/uutiset/uudenkaupungin-suurin-investointi-monitoimijatalo-wintteri-valmistunut-toiminta-kaynnistyy c60030200be0f5f2dcbdc66348962ed7602ceca60cae19ad612210ef4950ccb3; independent as-built supplier https://pool4youpro.fi/referenssi/wintteri/ 67ea64e2f648726e5be04394d8e15288f0b5ace9389fe3b6b43e3dd2be419693 exact basin inventory. Current city identifies slide landing separately.
+  {section:"fi-wintterin-uimahalli",website:"https://uusikaupunki.fi/fi/uimahalli?p=liikunta",address:"Pohjoistullitie 3, 23500 Uusikaupunki",
+    poolCount:undefined,shapes:[[["Rata-allas",25,"lap"],["Hyppyallas",null,"diving"],["Opetusallas",null,null],["Kahluuallas",null,null],["Monitoimiallas",null,null],["Kylmävesiallas",null,null]]],
+    url:"https://www.uudenkaupunginwintteri.fi/tilat-ja-palvelut/liikuntatilat/uimahalli",checkedAt:"2027-01-01T16:11:05.994Z",digest:"0363e31397a4346f269a54c96228529ee06ef22071b8b13c391c7bf25a1289a2",
+    note:"Wintterin nykyinen allasluettelo ja vuoden 2025 valmistuneen hallin teknisen toimittajan tiedot nimeävät rata-, hyppy-, opetus-, kahluu-, monitoimi- ja kylmäaltaan sekä liukumäen. Monitoimialtaassa on hierontapisteet ja vastavirta; liukumäellä on oma jarruallas. Erillistä lämmintä poreallasta tai poreammetta ei ole. Tiedot tarkistettu 1.1.2027."},
+  // Active LIPAS v2 621903 updated 2026-12-16 exact swimming-pool-count 1, length12, Sairaalantie4. Current municipal booking scheme is one named pool unit, not wider health-care facility.
+  {section:"fi-heinaveden-allasosasto",website:"https://www.heinavesi.fi/vapaa-aika-ja-kulttuuri/liikunta/allas-osaston-varaus/",address:"Sairaalantie 4, 79700 Heinävesi",reservationOnly:true,
+    poolCount:undefined,shapes:[[["Pääallas",12,null]]],
+    url:"https://www.suomi.fi/palvelut/palvelupiste/palvelukeskuksen-uima-allas-heinaveden-kunta/7697a709-d64e-40cb-be8f-b602bcfeb7a8",checkedAt:"2027-01-01T16:10:51.411Z",digest:"f7623790ee5729abd113caff27dd1d38433f391f10223d624f7e39efda9d9e97",
+    note:"Heinäveden kunnan ja LIPASin mukaan palvelukeskuksen varattavassa allastilassa on yksi 12 metrin uima-allas. Erillistä lämmintä poreallasta tai poreammetta ei ole. Tieto koskee varattavaa allastilaa, ei terveydenhuollon muita tiloja; allasvaraus vähintään kahdelle. Tiedot tarkistettu 1.1.2027."},
+  // Current full pool/sauna inventory https://www.stgeorgehelsinki.com/hotel/faq 75a579135ba7b99edca7ae2669b968d0b6f5396e953a633db15eb58086ab40cc; operator private inventory exact 8m and cold dip and independent 2018 opening overview https://www.roseandivyjournal.com/stories/2018/11/11/escape-to-helsinki-stay-at-st-george-hotel 1d0aec7297b49bb099ab4e810fd1d67441d29709846fa54316b1a1465203cbb2.
+  {section:"fi-st-george-care",website:"https://www.stgeorgehelsinki.com/care/spa-and-gym",address:"Lönnrotinkatu 4, 00120 Helsinki",reservationOnly:true,
+    poolCount:undefined,shapes:[[["Uima-allas",8,"leisure"],["Kylmäallas",null,"leisure"]]],
+    url:"https://www.stgeorgehelsinki.com/care/spa-and-gym",checkedAt:"2027-01-01T16:11:06.901Z",digest:"94d5eb9024df4ebe28875429d637c43e2f17ed04251b9139f1b6d941cb70d353",
+    note:"St. George Caren nykyisen palveluvalikoiman mukaan kylpylässä on tavallinen lämmin 8 metrin uima-allas ja erillinen kylmäallas. Erillistä lämmintä poreallasta tai poreammetta ei ole. Tieto ei laajenna kylpylän nykyisiä varaus- tai jäsenyysehtoja. Tiedot tarkistettu 1.1.2027."},
+  // City engineering complete three circuits and named basins https://www.seinajoki.fi/kulttuuri-ja-liikunta/liikunta/liikunta-ja-ulkoilupaikat/liikuntahallit-ja-uimahalli/uimahalli-urheilutalo/tilat/uimahallin-tilat/veden-puhdistus/ e7dad77a0cf150cb2d0acd8555a41258e10dd85b3dcb572303aa2f1f5acfda94. Older incomplete registry not relied on.
+  {section:"fi-seinajoen-uimahalli",website:"https://www.seinajoki.fi/kulttuuri-ja-liikunta/liikunta/liikunta-ja-ulkoilupaikat/liikuntahallit-ja-uimahalli/uimahalli-urheilutalo/",address:"Kirkkokatu 15, 60100 Seinäjoki",
+    poolCount:undefined,shapes:[[["Pääallas",25,"lap"],["Allas 2",12,null],["Allas 3",12,null],["Allas 4",12,null],["Allas 5",10,null]]],
+    url:"https://www.seinajoki.fi/kulttuuri-ja-liikunta/liikunta/liikunta-ja-ulkoilupaikat/liikuntahallit-ja-uimahalli/uimahalli-urheilutalo/tilat/uimahallin-tilat/",checkedAt:"2027-01-01T16:17:55.680Z",digest:"035f8baf271c84d172012eda907aad2330c8a57f0c1e3559984426953b630349",
+    note:"Seinäjoen kaupungin allasluettelo ja vedenpuhdistuksen kolmen vesikierron kuvaus nimeävät ison altaan, hyppy-, opetus-, monitoimi-, tenava- ja kylmäaltaan sekä liukumäen jarrualtaan. Monitoimialtaassa on kaksi vesihieronta-asemaa ja kaksi niskahierontasuihkua. Erillistä lämmintä poreallasta tai poreammetta ei ole. Tiedot tarkistettu 1.1.2027."},
 ];
 
 // Only separately named omitted basins proven by the same completed
 // inventories. Do not assign nominal temperature or dimensions.
 const separateNamedInventorySections = {
+  "fi-seinajoen-uimahalli":[["Kylmäallas",null,"leisure"]],
   "fi-oriveden-uimahalli":[["Kylmävesiallas",null,"leisure"]],
   "fi-outokummun-uimahalli":[["Kylmäallas",null,"leisure"]],
   "fi-huittisten-uimahalli":[["Kahluuallas",null,"leisure"]],
@@ -136,11 +163,17 @@ export function withReviewedSeparateIndoorWhirlpool(review) {
 
 const valkeala=bySection.get("fi-valkealatalon-uimahalli");
 const raahe=bySection.get("fi-kuntokeidas-vesipekka");
+const alajarvi=bySection.get("fi-alajarven-uimahalli");
+const wintteri=bySection.get("fi-wintterin-uimahalli");
 export const reviewedSeparateIndoorWhirlpoolAdditionalReviews=[
   {section:valkeala.section,name:"Valkealatalon uimahalli",code:"286",environment:"indoor",
     address:valkeala.address,website:valkeala.website,entries:[]},
   {section:raahe.section,name:"Kuntokeidas Vesipekka",code:"678",environment:"indoor",
     address:raahe.address,website:raahe.website,entries:[]},
+  {section:alajarvi.section,name:"Alajärven uimahalli",code:"005",environment:"indoor",
+    address:alajarvi.address,website:alajarvi.website,entries:[]},
+  {section:wintteri.section,name:"Wintterin uimahalli",code:"895",environment:"indoor",
+    address:wintteri.address,website:wintteri.website,entries:[]},
 ];
 
 // The exact Raahe historic seed owner site and current registry identity
@@ -156,7 +189,7 @@ export function matchesReviewedSeparateIndoorWhirlpool(section,entry,key,negativ
   const r=bySection.get(section.id);
   if(!r||key!=="hotTub"||negativeEnd!=="2027-06-30"||entry.sectionId!==section.id||
     entry.url!==r.url||entry.digest!==r.digest||entry.checkedAt!==r.checkedAt||
-    section.environment!=="indoor"||section.reservationOnly||
+    section.environment!=="indoor"||Boolean(section.reservationOnly)!==Boolean(r.reservationOnly)||
     (section.website!==r.website&&!r.aliases?.includes(section.website))||
     section.address!==r.address||section.poolCount!==r.poolCount)return false;
   const pools=section.pools?.map(p=>[p.name,p.length??null,p.kind??null]);

@@ -32,6 +32,11 @@ function snapshot(review) {
   // Koivuranta has two deliberately disjoint reviewed editions: the
   // old reserved/no-address relaxation and the current public adaptation.
   if (section.id === "fi-koivurannan-saunalautta-oulu") section.reservationOnly = Boolean(review.reservationOnly);
+  // The actual current Lauteet rental and both Kiulu access modes have
+  // separate exact physical inventory guards; exercise the recorded mode.
+  if (["fi-lauteet-hameenlinna","fi-kiulu-rantasauna-vihti"].includes(section.id))
+    section.reservationOnly = Boolean(review.reservationOnly);
+
   // Current independently verified Lehtimäki pool is restricted to arranged school/therapy sessions.
   if (section.id === "fi-lehtimaen-opiston-uimahalli") section.reservationOnly = true;
   if (section.id === "fi-oulun-saunalautta-hehku") delete section.reservationOnly;
@@ -212,6 +217,66 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       assert.equal(review.entries[0].negativeProofThrough,"2027-04-30");
       reviewId += review.reservationOnly ? ":reserved" : ":public";
     }
+    if (section.id==="fi-luoto-kuopio"||section.id==="fi-lauteet-hameenlinna") {
+      const luoto=section.id==="fi-luoto-kuopio";
+      const historical=luoto?"Kuopio":"Tervaniemen uimaranta, Hämeenlinna";
+      const current=luoto?"Makasiininkatu 5, 70100 Kuopio":"Loimalahdentie 80, 13500 Hämeenlinna";
+      const modes=finnishVisitorReviews.filter(r=>r.section===section.id);
+      assert.equal(modes.length,2);
+      assert.deepEqual(modes.map(r=>r.address),[historical,current]);
+      assert.equal(review.entries.length,1);
+      const entry=review.entries[0];
+      if(review.address===historical){
+        assert.equal(entry.correctedAddress,current);
+        assert.equal(Boolean(review.reservationOnly),false);
+        assert.equal(entry.checkedAt,luoto?"2026-12-30T04:25:16.183Z":"2026-12-30T04:25:11.146Z");
+        reviewId+=":historical";
+      }else{
+        assert.equal(review.address,current);
+        assert.equal(Boolean(review.reservationOnly),!luoto);
+        assert.deepEqual(entry.amenities,{gym:false,hotTub:false});
+        assert.equal(entry.checkedAt,luoto?"2027-01-01T16:12:16.000Z":"2027-01-01T16:16:56.000Z");
+        assert.equal(entry.negativeProofThrough,"2027-06-30");
+        assert.equal(entry.url,luoto?"https://studiopuisto.fi/work/sauna-restaurant-luoto-2/":"https://www.epressi.com/tiedotteet/kaupungit-ja-kunnat/tervaniemen-saunan-toimijaksi-on-valittu-lauteet-hameenlinna-oy.html");
+        reviewId+=":current";
+      }
+    }
+    if(section.id==="fi-sataman-viilu-sauna-jyvaskyla"){
+      const modes=finnishVisitorReviews.filter(r=>r.section===section.id);
+      assert.equal(modes.length,2);
+      assert.deepEqual(modes.map(r=>r.address),[null,"Satamakatu 10, 40100 Jyväskylä"]);
+      if(review.address===null){
+        assert.equal(review.entries.length,1);
+        assert.deepEqual(review.entries[0].amenities,{accessible:true});
+        assert.equal(review.entries[0].checkedAt,"2026-12-30T06:51:13.056Z");
+        assert.equal(review.entries[0].url,"https://satamanviilu.fi/saunainfo/");
+        reviewId+=":historical";
+      }else{
+        assert.equal(review.address,"Satamakatu 10, 40100 Jyväskylä");
+        assert.equal(review.entries.length,2);
+        assert.deepEqual(review.entries[0].amenities,{gym:false});
+        assert.equal(review.entries[0].checkedAt,"2027-01-01T16:12:16.000Z");
+        assert.equal(review.entries[0].negativeProofThrough,"2027-06-30");
+        assert.equal(review.entries[0].url,"https://www.alonenoy.fi/referenssit/sataman-viilu");
+        assert.equal(review.entries[1].checkedAt,"2027-01-01T16:14:00.000Z");
+        assert.equal(review.entries[1].url,"https://satamanviilu.fi/saunaan/");
+        assert.deepEqual(review.entries[1].pools,[{name:"Järvivesiallas (Jyväsjärven vesi)",kind:"leisure",add:true},{name:"Porealtaat",kind:"leisure",quantity:2,add:true}]);
+        reviewId+=":current";
+      }
+    }
+    if(section.id==="fi-kiulu-rantasauna-vihti"){
+      const modes=finnishVisitorReviews.filter(r=>r.section===section.id);
+      assert.equal(modes.length,2);
+      assert.deepEqual(modes.map(r=>Boolean(r.reservationOnly)),[false,true]);
+      assert.equal(review.address,"Rantatie 14, Otalampi");
+      assert.equal(review.entries.length,1);
+      assert.deepEqual(modes[0].entries,modes[1].entries);
+      assert.deepEqual(review.entries[0].amenities,{gym:false,hotTub:false});
+      assert.equal(review.entries[0].checkedAt,"2027-01-01T16:12:16.000Z");
+      assert.equal(review.entries[0].negativeProofThrough,"2027-06-30");
+      assert.equal(review.entries[0].url,"https://ikikiuas.fi/portfolio/kiulu-otalammen-rantasauna/");
+      reviewId+=review.reservationOnly?":reserved":":public";
+    }
     assert.ok(!ids.has(reviewId), reviewId);
     ids.add(reviewId);
     const pierBefore = section.id === "fi-muukonsaaren-sauna-lappeenranta" && review.entries.some(e => e.correctMuukonsaariPierVisit) ? structuredClone(section) : null;
@@ -369,8 +434,21 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
     }
     applyDecemberReview(catalogue, fi, reviewId==="fi-saariselan-sauna:pass"?"2027-01-01T12:47:28.951Z":
       reviewId==="fi-aurajarvi-sastamala:historical"?"2027-01-01T14:04:39.879Z":
-      reviewId==="fi-loyly-helsinki:historical"?"2027-01-01T15:55:29.288Z":"2027-01-02T18:00:00Z");
+      reviewId==="fi-loyly-helsinki:historical"?"2027-01-01T15:55:29.288Z":
+      reviewId==="fi-luoto-kuopio:historical"?"2027-01-01T16:12:15.999Z":"2027-01-02T18:00:00Z");
     assert.deepEqual(catalogue, applied, section.id);
+    if(reviewId==="fi-luoto-kuopio:historical"){
+      const expected=structuredClone(applied),dest=expected.facilities[0].sections.find(s=>s.id===section.id);
+      const later=finnishVisitorReviews.find(r=>r.section===section.id&&r.address==="Makasiininkatu 5, 70100 Kuopio").entries[0];
+      assert.equal(dest.address,"Makasiininkatu 5, 70100 Kuopio");
+      for(const field of ["gym","hotTub"]){
+        assert.equal(dest.amenities[field].available,null);
+        dest.amenities[field]={available:false,source:{url:later.url,checkedAt:later.checkedAt},validTo:"2027-06-30",
+          note:later.amenityNotes[field],guidance:later.amenityNotes[field]};
+      }
+      applyDecemberReview(catalogue,fi,"2027-01-02T18:00:00Z");
+      assert.deepEqual(catalogue,expected,section.id);
+    }
     if (reviewId==="fi-loyly-helsinki:historical") {
       const expected=structuredClone(applied),dest=expected.facilities[0].sections.find(s=>s.id===section.id);
       const later=finnishVisitorReviews.find(r=>r.section===section.id&&r.address==="Hernesaarenranta 4, 00150 Helsinki").entries[0];
@@ -402,6 +480,12 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
   assert.ok(ids.has("fi-saariselan-sauna:inventory"));
   assert.ok(ids.has("fi-aurajarvi-sastamala:historical"));
   assert.ok(ids.has("fi-aurajarvi-sastamala:adapted"));
+  for(const id of ["fi-luoto-kuopio","fi-lauteet-hameenlinna","fi-sataman-viilu-sauna-jyvaskyla"]){
+    assert.ok(ids.has(id+":historical"));assert.ok(ids.has(id+":current"));
+  }
+  assert.ok(ids.has("fi-kiulu-rantasauna-vihti:public"));
+  assert.ok(ids.has("fi-kiulu-rantasauna-vihti:reserved"));
+
 });
 
 test("Finnish visit reviews do not overwrite other guidance, mismatched venues or future data", () => {

@@ -149,17 +149,24 @@ test("Skrea Camping pool turns the dated 2027 list into per-date exceptions and 
     + "<p>24 juni–15 augusti</p><p>10.00–19.30, dagligen</p><p>16–22 augusti</p><p>11.00–16.00, dagligen</p>"
     + "<p>Eftersäsong</p><p>28 augusti, 4 september och 11 september</p><p>Kl. 11.00–16.00.</p>"
     + "<p>Poolen är stängd övriga dagar och stänger för säsongen efter den 11 september.</p>"
+    + "<p>Öppettiderna kan ändras vid dåligt väder eller särskilda evenemang.</p>"
     + "<h2>Sweet – glass och godis</h2></main>";
   const before = parseRegistered(venue, html, undefined, "2026-12-10", "2026-12-10T12:00:00Z").sections[0];
   assert.deepEqual(before.closure, { from: "2026-12-10", to: "2027-05-05", text: "Stängt för säsongen", url: "https://www.skreacamping.se/Om" });
-  assert.equal(before.exceptions.length, 17);
+  assert.equal(before.exceptions.filter(row=>row.intervals.length).length, 17);
   const [group] = before.hours;
+  assert.deepEqual(group.notes, ["Öppettiderna kan ändras vid dåligt väder eller särskilda evenemang."]);
   assert.deepEqual(hoursFor(before, group, "2027-05-06"), [{ start: 660, end: 960 }]);
   assert.deepEqual(hoursFor(before, group, "2027-05-09"), [{ start: 540, end: 720 }]);
   assert.deepEqual(hoursFor(before, group, "2027-07-01"), [{ start: 600, end: 1170 }]);
   assert.deepEqual(hoursFor(before, group, "2027-09-11"), [{ start: 660, end: 960 }]);
   const during = parseRegistered(venue, html, undefined, "2027-07-01", "2027-07-01T12:00:00Z").sections[0];
   assert.equal(during.closure, undefined);
+  assert.deepEqual(hoursFor(during, during.hours[0], "2027-05-10"), []);
+  assert.deepEqual(hoursFor(during, during.hours[0], "2027-06-13"), []);
+  assert.deepEqual(hoursFor(during, during.hours[0], "2027-08-23"), []);
+  assert.deepEqual(hoursFor(during, during.hours[0], "2027-09-12"), []);
+  assert.equal(hoursFor(during, during.hours[0], "2028-01-01"), null);
   const after = parseRegistered(venue, html, undefined, "2027-09-12", "2027-09-12T12:00:00Z").sections[0];
   assert.deepEqual(after.closure, { from: "2027-09-12", to: "2027-12-31", text: "Stängt för säsongen", url: "https://www.skreacamping.se/Om" });
 });

@@ -1,3 +1,8 @@
+import { collectBjornbadetInventory } from "./swedish-bjornbadet-inventory.mjs";
+import { collectBjornbadetCafe } from "./swedish-bjornbadet-cafe.mjs";
+import { collectRivieraDayAccess } from "./swedish-riviera-day-access.mjs";
+import { collectSeasonPartnerGym } from "./swedish-season-partner-gym.mjs";
+import { collectElisefarmAccess } from "./swedish-elisefarm-common-access.mjs";
 import { collectUppsalaLiftNotice } from "./swedish-uppsala-lift-notice.mjs";
 import { collectParkmollanCourseAccess } from "./swedish-parkmollan-course-access.mjs";
 import { collectDjuronasetInventory } from "./swedish-djuronaset-inventory.mjs";
@@ -148,7 +153,7 @@ const reviewedEntries = [
       linkTitle: "Winery Rooftop Bar" },
   ]],
   ["riverton-serenity-spa", [
-    { key: "cafe", url: "https://www.riverton.se/paket-och-erbjudanden-i-goteborg/afternoon-tea-spa", region: "body",
+    { url: "https://www.riverton.se/paket-och-erbjudanden-i-goteborg/afternoon-tea-spa", region: "body",
       title: "Afternoon Tea & Spa", pageTitle: "Afternoon Tea & Spa på söndagar i Göteborg | Hotel Riverton", rowSelector: "p,li",
       proof: [/^Kombinera Afternoon Tea med avkoppling i vårt fina Serenity Spa & Gym[.] Börja eller avsluta med vår Afternoon Tea som serveras från kl[.] 15:00 på söndagar i View Skybar & Restaurant på våning 12[.]$/u,
         /^Afternoon Tea$/u, /^Dagspa i Serenity Spa & Gym$/u],
@@ -163,7 +168,7 @@ const reviewedEntries = [
       linkTitle: "Strand Hotels förbokade relaxservering" },
   ]],
   ["carlia-spa-club-lagoon", [
-    { key: "cafe", url: "https://www.carlia.com/sv/vibe-gym",
+    { url: "https://www.carlia.com/sv/vibe-gym",
       title: "Vibe Gym", pageTitle: "Vibe Gym i Uddevalla | Hotellgym på Carlia Hotel & Resort | Carlia", rowSelector: "p",
       proof: [/^Byt vardagstempo mot hotellkänsla, spa och middag mitt i veckan[.] Skyline Weekday passar dig som vill checka in, träna i Vibe Gym, varva ner i Spa Club Lagoon och avsluta dagen med en 3-rätters middag på Pub 1803[.]$/u],
       note: "Carlia erbjuder Skyline Weekday med hotellvistelse, Spa Club Lagoon och middag på Pub 1803. Servering inne i Lagoon är inte bekräftad.",
@@ -208,14 +213,6 @@ const reviewedEntries = [
       proof: [/^Två timmars entré till Nordic Spa$/u, /^Tillgång till gym och spelrum med biljard, shuffleboard, pingis och sällskapsspel$/u, /^Övernattning i hotellrum$/u],
       note: "Skytteholms Spa Staycation innehåller gym, övernattning och två timmars Nordic Spa. Gymtillträde vid enbart dagspa är inte bekräftat.",
       linkTitle: "Skytteholms Spa Staycation" },
-  ]],
-  ["season-spa-ekero", [
-    { key: "gym", url: "https://seasonhotel.se/en/spa",
-      region: "#spacation", identitySelector: "h2,h3", title: "Spacation.More spa. More Season.",
-      pageTitle: "Spa nära Stockholm – dagspa på Ekerö | Season Spa", rowSelector: ".sp-inclusions li",
-      proof: [/^Spa access throughout your stay[*]$/u, /^Overnight stay$/u, /^Gym access$/u],
-      note: "Season Spa anger gym i Spacation-paketet med övernattning. Gymtillträde vid enbart dagspa är inte bekräftat.",
-      linkTitle: "Season Spas Spacation-paket" },
   ]],
   ["monas-gashaga-lidingo", [
     { key: "classes", url: "https://monasimskola.com/platser/simskola-lidingo/",
@@ -1196,6 +1193,16 @@ export async function collectVerifiedSwedishFilters(facility, previous, stamp, f
   facility = await collectSportsClubRelax(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectKlaralvenRelax(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectAdditionalHotelBuildingAccess(facility, previous, stamp, fetchOfficial, tryOptional);
+  if(facility.id==="bjornbadet"){
+    let bookingRead;
+    const readBjorn=(url,type)=>url==="https://boka.se/bjornrikeskiclub/om"&&(!type||type==="text")
+      ? bookingRead??=fetchOfficial(url,type):fetchOfficial(url,type);
+    facility = await collectBjornbadetCafe(facility, previous, stamp, readBjorn, tryOptional);
+    facility = await collectBjornbadetInventory(facility, previous, stamp, readBjorn, tryOptional);
+  }
+  facility = await collectRivieraDayAccess(facility, previous, stamp, fetchOfficial, tryOptional);
+  facility = await collectSeasonPartnerGym(facility, previous, stamp, fetchOfficial, tryOptional);
+  facility = await collectElisefarmAccess(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectVoteBuildingAccess(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectScandicRivertonBuildingAccess(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectOtherHotelBuildingAccess(facility, previous, stamp, fetchOfficial, tryOptional);
@@ -1230,6 +1237,31 @@ export async function collectVerifiedSwedishFilters(facility, previous, stamp, f
     const owned=x=>x?.available===true&&x.source?.url===url;
     const verified=x=>typeof x?.available==="boolean"&&x.source?.url&&x.source.url!==url&&
       Number.isFinite(Date.parse(x.source.checkedAt));
+    if(fits(s)){
+      const current=s.amenities?.cafe,prior=fits(previous)?previous.amenities?.cafe:undefined;
+      const value=owned(current)?(verified(prior)?prior:{available:null}):
+        current?.available==null&&verified(prior)?prior:undefined;
+      if(value)facility={...facility,sections:[{...s,amenities:{...s.amenities,cafe:value}}]};
+    }
+  }
+  // These exact package sources locate the meal in a separate restaurant,
+  // not in an ordinary café. Current owner descriptions distinguish the
+  // spa lounge (tea/water at Riverton, bubbly/beer at Lagoon). Preserve
+  // those separate visitor facts; retire only a value owned by the package.
+  const restaurantPackages = [
+    {id:"riverton-serenity-spa",name:"Serenity Spa – Hotel Riverton",operator:"Hotel Riverton",code:"1480",
+      address:"Stora Badhusgatan 26",site:"https://www.riverton.se/spa-gym-i-goteborg",
+      url:"https://www.riverton.se/paket-och-erbjudanden-i-goteborg/afternoon-tea-spa"},
+    {id:"carlia-spa-club-lagoon",name:"Spa Club Lagoon",operator:"Quality Hotel Carlia",code:"1485",
+      address:"Norra Drottninggatan 26",site:"https://www.carlia.com/sv/lagoon",url:"https://www.carlia.com/sv/vibe-gym"}
+  ];
+  const packageRule=restaurantPackages.find(r=>r.id===facility.id);
+  if(packageRule&&facility.name===packageRule.name&&facility.operator===packageRule.operator&&
+     facility.municipalityCode===packageRule.code&&facility.sections.length===1){
+    const r=packageRule,s=facility.sections[0];
+    const fits=x=>x?.id===r.id&&x.name===r.name&&x.address===r.address&&x.website===r.site&&x.environment==="indoor";
+    const owned=x=>x?.available===true&&x.source?.url===r.url;
+    const verified=x=>typeof x?.available==="boolean"&&x.source?.url&&x.source.url!==r.url&&Number.isFinite(Date.parse(x.source.checkedAt));
     if(fits(s)){
       const current=s.amenities?.cafe,prior=fits(previous)?previous.amenities?.cafe:undefined;
       const value=owned(current)?(verified(prior)?prior:{available:null}):

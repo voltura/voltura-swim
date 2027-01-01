@@ -66,7 +66,16 @@ test("reviewed new visitor amenities have unique destination keys and preserve p
 test("Scoped visit warnings preserve independent evidence and never claim accessible pools or ordinary café",async()=>{
   const oldNotes=swedishPartialAccessNotes.filter(r=>r.sectionId!=="kaitumbadet");
   const kaitum=swedishPartialAccessNotes.filter(r=>r.sectionId==="kaitumbadet");
-  assert.deepEqual(oldNotes.map(r=>r.sectionId).sort(), ["arbra-simhall","blommenhof-skogens-ro","brosarps-gastgifveri-spa","farna-herrgard-spa","jarvsobaden-spa","marstrands-havshotell-kontrasternas-spa","skonhetsfabriken-the-treat","the-nest-downtown-camper"]);
+  assert.deepEqual(oldNotes.filter(r=>r.sectionId!=="skrea-camping-pool").map(r=>r.sectionId).sort(), ["arbra-simhall","blommenhof-skogens-ro","brosarps-gastgifveri-spa","farna-herrgard-spa","jarvsobaden-spa","marstrands-havshotell-kontrasternas-spa","skonhetsfabriken-the-treat","the-nest-downtown-camper"]);
+  const skrea=oldNotes.filter(r=>r.sectionId==="skrea-camping-pool");
+  assert.equal(skrea.length,1);
+  assert.equal(skrea[0].url,"https://www.skreacamping.se/Nyhet/poolpremi%C3%A4r_%E2%80%93_vi_smygstartar_sommaren");
+  assert.equal(skrea[0].checkedAt,"2027-01-01T16:14:06.306Z");
+  assert.equal(skrea[0].validTo,"2027-05-09");
+  assert.equal(skrea[0].noteOnly,true);assert.equal(skrea[0].key,"visitor");
+  assert.equal(skrea[0].proof,"Pool & poolbar 6–8 maj: kl. 10.45–16.00 9 maj: kl. 09.00–12.00");
+  assert.match(skrea[0].guidance,/pool och poolbar tillsammans 6–8 maj. Den ordinarie tidtabellen för själva poolen anger kl. 11.00–16.00/u);
+
   for(const id of ["blommenhof-skogens-ro","skonhetsfabriken-the-treat","the-nest-downtown-camper"])assert.ok(!swedishAmenityReviews.some(r=>r.sectionId===id&&r.key==="cafe"));
   const {refreshSweden,pages}=reviewedFilterArticles(oldNotes,html=>html,"swedishAmenities");
   for(const row of oldNotes){
