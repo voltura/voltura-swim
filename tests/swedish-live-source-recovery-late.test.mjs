@@ -7,7 +7,7 @@ import venues from "../data/registered-venues.json" with { type: "json" };
 import rules from "../data/admission-sources.json" with { type: "json" };
 
 const ansia = venues.find(item => item.id === "ansia-badpark");
-const ansiaPage = `<main><h2>Öppettider 2027</h2><div class="paragraph">Ansia Badpark är öppen alla dagar i veckan från 21 juni. Stängt midsommarafton 25/6.<br><br>Högsäsong 21 juni - 8 augusti<br><br>10.00 - 17.30 (kassan stänger 17.00)<br><br>Lågsäsong 9 augusti - 15 augusti<br>\u200b<br>12.00 - 16.30 (kassan stänger 16.00)</div></main>`;
+const ansiaPage = `<head><title>Öppettider</title></head><main><h2>Öppettider 2027</h2><div class="paragraph">Ansia Badpark är öppen alla dagar i veckan från 21 juni. Stängt midsommarafton 25/6.<br><br>Högsäsong 21 juni - 8 augusti<br><br>10.00 - 17.30 (kassan stänger 17.00)<br><br>Lågsäsong 9 augusti - 15 augusti<br>\u200b<br>12.00 - 16.30 (kassan stänger 16.00)</div><div class="paragraph">Ansia Badpark<br>Sorselevägen 1<br>921 41 Lycksele</div></main>`;
 const parseAnsia = (day, html = ansiaPage) => parseRegistered(ansia, html, undefined, day, day + "T12:00:00Z").sections[0];
 
 test("Ansia reads published 2027 seasons around formatting-only lines and explicit midsummer exception", () => {
@@ -21,7 +21,7 @@ test("Ansia reads published 2027 seasons around formatting-only lines and explic
     [{ start: 720, end: 990 }], [{ start: 720, end: 960 }],
   ]);
   assert.equal(parseAnsia("2027-08-16").closure.from, "2027-08-16");
-  assert.throws(() => parseAnsia("2027-06-25", ansiaPage.replace("25/6", "26/6")), /Unclear Ansia midsummer closure/);
+  assert.throws(() => parseAnsia("2027-06-25", ansiaPage.replace("25/6", "26/6")), /Unclear Ansia daily programme or midsummer closure/);
   assert.throws(() => parseAnsia("2027-06-25", ansiaPage.replace("12.00 - 16.30", "Tider saknas")), /Invalid Ansia season/);
 });
 

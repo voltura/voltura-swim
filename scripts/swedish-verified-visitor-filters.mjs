@@ -2,6 +2,7 @@ import { load } from "cheerio";
 import { municipalAccordionRows } from "./municipal-accordion.mjs";
 import { bookVisitProductRows } from "./swedish-day-pass-hours.mjs";
 import { collectVerifiedWater } from "./swedish-verified-water.mjs";
+import { collectVitaNetworkWater } from "./swedish-pool-network-water.mjs";
 import { collectSwedishProjectGeometry } from "./swedish-reviewed-project-geometry.mjs";
 import { collectAskimCompetitionNotice } from "./askim-competition-notice.mjs";
 import { collectCampingMemberPool } from "./swedish-camping-member-pool.mjs";
@@ -1114,6 +1115,7 @@ export async function collectVerifiedSwedishFilters(facility, previous, stamp, f
   const tryOptional = (url, read) => optionalEvidence(trySource, url, read);
   facility = await collectAskimCompetitionNotice(facility, previous, stamp, today, fetchOfficial, tryOptional);
   facility = await collectVerifiedWater(facility, previous, stamp, fetchOfficial, tryOptional, confirmed);
+  facility = await collectVitaNetworkWater(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectSwedishProjectGeometry(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectCampingMemberPool(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectVillaLovikWinterWater(facility, previous, stamp, fetchOfficial, tryOptional);

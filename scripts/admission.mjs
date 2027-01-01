@@ -1,3 +1,4 @@
+import {currentErsbodaAdmission} from "./ersboda-public-admission.mjs";
 import { collectKusthotelletSpaBrunch } from "./kusthotellet-spa-brunch-admission.mjs";
 import { collectCommonSeasonalOutdoorAdmission, isCommonSeasonalOutdoorOwner } from "./common-seasonal-outdoor-admission.mjs";
 import { collectVilanOutdoorDay } from "./vilan-outdoor-admission.mjs";
@@ -525,6 +526,7 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
         }
       } : fetchOfficial;
       const current = await trySource(`${facility.name} admission · ${rule.advertisedAt ?? rule.url}`, () => {
+        if(rule.format==="ersbodaVerifiedOpening")return currentErsbodaAdmission(facility,section,rule,stamp,today);
         const resortAdmissionOwner = resortAdmissionOwners.get(rule.format);
         if (resortAdmissionOwner && (facility.id !== resortAdmissionOwner || section.id !== resortAdmissionOwner)) throw Error("Incorrect resort admission product attachment");
         if (rule.format === "skistarPublicDay" && (facility.id !== rule.skistarVenue || section.id !== rule.skistarVenue)) throw Error("Incorrect SkiStar day admission product attachment");

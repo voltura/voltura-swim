@@ -192,7 +192,7 @@ function metres(value) {
 }
 
 const cardFields = ["Pool types", "Water surface", "Construction", "Dimensions", "Year of completion", "Construction time"];
-export function verifiedProjectDimensions(html, rule) {
+function verifiedProjectCards(html, rule) {
   const $ = load(html);
   if ($("head > title").length !== 1 || normal($("head > title").text()) !== rule.title + " | Berndorf Bäderbau" ||
       $('link[rel="canonical"]').length !== 1 || $('link[rel="canonical"]').attr("href") !== reference(rule.project) ||
@@ -215,6 +215,11 @@ export function verifiedProjectDimensions(html, rule) {
     }
     return Object.fromEntries(data);
   });
+  return cards;
+}
+
+export function verifiedProjectDimensions(html, rule) {
+  const cards = verifiedProjectCards(html,rule);
   return rule.pools.map(([name,kind,type,raw]) => {
     const matches = cards.filter(c=>c["Pool types"]===type && c["Year of completion"]===rule.year);
     // Exact edition and uniqueness are important: the manufacturer may
@@ -299,7 +304,84 @@ function targetPools(section, rule) {
   });
 }
 
+// The builder documents all three completed installations as the same
+// type, and today's public operator separately confirms precisely three
+// warm springs. Their informal names are not published, so label dimensions
+// as measured rather than guessing which pool is called what or assigning
+// a jet/temperature feature to any individual basin.
+const obie = {
+  project:2351, title:"Hotel Draken Spa", address:"., 41300, Göteborg, Schweden", year:"2023",
+  operator:"https://obiespa.se/om-oss",
+  operatorTitle:"Om oss - Obie Spa",operatorHeading:"Om oss",
+  operatorProof:[
+    "Obie Spa ligger i Göteborg, Clarion Hotel Draken och är öppet både för dig som bor på hotellet och för dig som endast vill besöka Obie.",
+    "Det finns tre varma källor i spat och ett tvagningsutrymme där man kan göra en sparitual för ansikte och händer.",
+  ],
+  measurements:[
+    ["3,7 x 3,2 m","12 m²"],
+    ["3 x 3,2 m","10 m²"],
+    ["4,5 x 2,9 m","13 m²"],
+  ],
+};
+const obieUrl=reference(obie.project);
+const obiePools=obie.measurements.map(([raw])=>({
+  name:"Varm källa ("+raw.replace(" x "," × ")+")",kind:"leisure",...metres(raw),
+}));
+export function verifiedObieDimensions(html) {
+  const cards=verifiedProjectCards(html,obie);
+  if(cards.length!==3||!obie.measurements.every(([raw,area])=>cards.filter(c=>
+    c["Pool types"]==="Warmsprudelbecken"&&c["Year of completion"]===obie.year&&
+    c["Construction"]==="New construction"&&c.Dimensions===raw&&c["Water surface"]===area).length===1))
+    throw new Error("Missing exact set of three completed Draken spa basins");
+  return obiePools.map(p=>({...p}));
+}
+function obieSectionIdentity(s){
+  return s?.id==="obie-spa-goteborg"&&s.name==="Obie Spa"&&s.website===obie.operator&&
+    s.address==="Olof Palmes plats 2"&&s.environment==="indoor";
+}
+function obieExactPools(s) {
+  return s.pools?.length===3&&obiePools.every(p=>s.pools.filter(q=>
+    q.name===p.name&&q.kind===p.kind&&q.length===p.length&&q.width===p.width&&(q.quantity??1)===1).length===1);
+}
+export function obieGeometryRoute(f,s) {
+  if(f.id!=="obie-spa-goteborg"||f.name!=="Obie Spa"||f.operator!=="Clarion Hotel Draken"||
+      f.municipalityCode!=="1480"||f.sections.length!==1||!obieSectionIdentity(s))return;
+  const p=s.pools?.[0];
+  const grouped=s.pools?.length===1&&p.name==="Tre varma källor"&&p.kind==="leisure"&&
+    (p.quantity===undefined||p.quantity===3)&&Object.keys(p).every(k=>["name","kind","quantity"].includes(k));
+  if(grouped||obieExactPools(s))return obieUrl;
+}
+async function collectObieGeometry(f,previous,stamp,fetchOfficial,trySource) {
+  const s=f.sections[0];
+  if(!obieGeometryRoute(f,s))return f;
+  const source=s.sources?.poolMeasurements;
+  const priorSource=obieSectionIdentity(previous)?previous.sources?.poolMeasurements:undefined;
+  if([source,priorSource].some(v=>v&&(v.url!==obieUrl||!Number.isFinite(Date.parse(v.checkedAt))||Date.parse(v.checkedAt)>Date.parse(stamp))))return f;
+  const prior=[s,previous].find(v=>obieSectionIdentity(v)&&obieExactPools(v)&&v.sources?.poolMeasurements?.url===obieUrl);
+  const recent=prior&&Date.parse(stamp)-Date.parse(prior.sources.poolMeasurements.checkedAt)<7*86400000;
+  const live=recent?undefined:await trySource(obieUrl,async()=>{
+    // Preserve prior measurements only on transport failure; a successfully
+    // read but changed manufacturer/identity page requires a fresh review.
+    const projectPage=await fetchOfficial(obieUrl);
+    const operatorPage=await fetchOfficial(obie.operator);
+    try {
+      const pools=verifiedObieDimensions(projectPage);
+      verifyCurrentPoolIdentity(operatorPage,obie);
+      return {pools};
+    } catch {return {changed:true};}
+  });
+  if(live?.changed)return f;
+  const evidence=live?.pools?{url:obieUrl,checkedAt:stamp}:prior?.sources.poolMeasurements;
+  if(!evidence)return f;
+  const pools=obiePools.map(p=>({...s.pools.find(q=>q.name===p.name)??prior?.pools.find(q=>q.name===p.name),...p}));
+  const visit=s.visit??{notes:[],links:[]},links=[...visit.links];
+  for(const l of [{title:"Bassängtillverkarens dokumenterade mått (2023)",url:obieUrl},
+    {title:"Obie Spas aktuella badutbud",url:obie.operator}])if(!links.some(x=>x.url===l.url))links.push(l);
+  return {...f,sections:[{...s,pools,visit:{...visit,links},sources:{...s.sources,poolMeasurements:evidence}}]};
+}
+
 export async function collectSwedishProjectGeometry(facility, previous, stamp, fetchOfficial, trySource) {
+  if(facility.id==="obie-spa-goteborg")return collectObieGeometry(facility,previous,stamp,fetchOfficial,trySource);
   const rule = rules.get(facility.id);
   if (!rule || facility.sections.length!==1) return facility;
   const section=facility.sections[0];

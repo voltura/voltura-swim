@@ -20,6 +20,7 @@ const pairs = [
   ["fi-yrjonkatu","offers","https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/liikunta/yrjonkadun-uimahalli/hinnasto"],
   ...["fi-espoonlahden-uimahalli","fi-keski-espoon-uimahalli","fi-leppavaaran-uimahalli","fi-matinkylan-uimahalli"].map(id=>
     [id,"offer","https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit"]),
+  ["fi-haapaveden-uimahalli","offer","https://www.haapavesi.fi/sites/default/files/Hinnasto%202027.pdf"],
   ["fi-pieksamaen-uimahalli","offer","https://sport.pieksamaki.fi/wp-content/uploads/2026/11/Liikuntatoimenhinnasto2027.pdf"],
   ...["fi-vaajakosken-uimahalli-wellamo","fi-vesiliikuntakeskus-aaltoalvari"].map(id=>
     [id,"offer","https://www.jyvaskyla.fi/sites/default/files/2026-12/liikuntapalveluiden-hinnasto-2027.pdf"]),

@@ -61,3 +61,21 @@ test("Oxie supplemental programme never renews the expired gate or overwrites pr
  assert.deepEqual(await refreshOxieSpringMotionHours(next,undefined,read,attempt,stamp,today),next);
  assert.deepEqual(await refreshOxieSpringMotionHours(next,main.replace("2 maj 2027","2 maj 2026"),read,attempt,stamp,today),s);
 });
+test("registered import forwards the exact Oxie primary page to its spring supplement",async()=>{
+ const {importRegistered}=await import("../scripts/registered.mjs");
+ const {readFile}=await import("node:fs/promises");
+ const venue=JSON.parse(await readFile(new URL("../data/registered-venues.json",import.meta.url),"utf8")).find(v=>v.id==="oxievangsbadet");
+ const facts=page(venue.url,"Oxievångsbadet","<p>Välkommen till Oxievångsbadet.</p>");
+ const oldStamp="2026-12-31T12:00:00Z";
+ const prior={id:venue.id,name:venue.name,sections:[{id:venue.id,name:venue.name,hours:[{label:"Simhall",kind:"swim",validTo:"2026-12-31",week:Array.from({length:7},()=>[{start:540,end:1080}]),source:{url:mainUrl,checkedAt:oldStamp},notes:[]}],exceptions:[],holidays:[],schedules:[],amenities:{},sources:{hours:{url:mainUrl,checkedAt:oldStamp},facts:{url:venue.url,checkedAt:oldStamp}},visit:{notes:[],links:[]},photos:[]}]};
+ const pages=new Map([[mainUrl,main],[schoolUrl,school],[motionUrl,motion],[morningUrl,morning],[venue.url,facts]]);
+ const calls=[];
+ const read=async url=>{calls.push(url);if(!pages.has(url))throw Error("offline fixture");return pages.get(url);};
+ const attempt=async (label,fn)=>{if(label===venue.name||label.includes("Oxievångsbadet")||label.includes("Oxievangsbadet")||label===schoolUrl)try{return await fn()}catch{return undefined;}};
+ const next=(await importRegistered(read,attempt,{facilities:[prior]},stamp,today)).find(f=>f.id===venue.id).sections[0];
+ const group=next.hours.find(g=>g.validFrom==="2027-01-11"&&g.validTo==="2027-05-02");
+ assert.ok(group,"production importer must publish the partial plan, not only direct helper calls");
+ assert.equal(group.week[5],null);
+ assert.ok(calls.includes(schoolUrl)&&calls.includes(motionUrl)&&calls.includes(morningUrl));
+ assert.equal(calls.filter(u=>u===mainUrl).length>=1,true);
+});

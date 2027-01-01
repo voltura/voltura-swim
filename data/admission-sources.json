@@ -2932,8 +2932,11 @@
   ],
   "ersbodabadet": [
     {
-      "url": "https://umesim.web.sportadmin.se/sida/?ID=594388",
-      "title": "Boka badentré"
+      "url": "https://ersbodabadet.valei.com/",
+      "title": "Priser för allmänbad och motionssim",
+      "scope": "Allmänbad och motionssim – engångsentré",
+      "format": "ersbodaVerifiedOpening",
+      "requiredPriceRows": 2
     }
   ],
   "eyrabadet": [

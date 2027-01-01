@@ -3,6 +3,21 @@
 import {stGeorgeEventProof} from "./fi-st-george-events.mjs";
 
 export const finnishVisitorReviews = [
+  { section:"fi-sulvan-maauimala",name:"Sulvan maauimala",code:"499",
+    environment:"outdoor",address:"Idrottsgränden 6, 65450 Solf",
+    website:"https://korsholm.fi/valfard/fritidsverksamhet/simstrander-och-friluftsbad/solf-friluftsbad",
+    entries:[
+      // The local association directly states that it regularly organizes
+      // summer swimming schools at this exact outdoor pool. Korsholm's
+      // current municipal page independently names the annual programme
+      // at its one outdoor pool; no 2027 dates or enrollment confirmed.
+      // https://korsholm.fi/valfard/fritidsverksamhet/simstrander-och-friluftsbad
+      // Reviewed 2027-01-01T07:46:11.354Z: 6eff7f2cc8db882a647c5c38279b2dea850921bcdc2cbacb934f7878932de1c6
+      {url:"https://www.folkhalsan.fi/halsoframjande-arbete/foreningsverksamhet/lokalforeningar/folkhalsan-i-solf-sundom",
+        checkedAt:"2027-01-01T07:46:09.741Z",digest:"2e7f7e316d56ffa9066e62c27314d062a6dedd57dfc4e00a05a5a910a6b2816f",
+        amenities:{classes:true},
+        classGuidance:"Folkhälsan i Solf-Sundom järjestää säännöllisesti lasten uimakouluja kesäisin Sulvan maauimalassa. Kesän 2027 päivämääriä tai ilmoittautumista ei ole vielä vahvistettu; tarkista kesäkauden kurssit järjestäjältä."},
+    ]},
   { section:"fi-aurinkolahden-talviuintipaikka-helsinki",name:"Aurinkolahden talviuintipaikka",code:"091",
     environment:"outdoor",address:"Lohikallionranta 31, 00990 Helsinki",
     website:"https://aurinkolahti.fi/talviuinti",

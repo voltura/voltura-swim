@@ -1,6 +1,79 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const danishVisitorReviews = [
   {
+    sectionId:"dk-jesperhus",website:"https://www.jesperhus.dk/priser/entrepriser/",
+    destination:["Hugos Badeland i Jesperhus","Jesperhus","773","Hugos Badeland i Jesperhus","Legindvej 30, 7900 Nykøbing Mors","mixed",false],
+    url:"https://www.jesperhus.dk/planlaeg-besoeg/gaester-med-saerlige-behov-eller-handicap/",checkedAt:"2027-01-01T07:56:18.880Z",
+    digest:"3e9c36fdc39d04145dcc13b14faf529446c2528d34140344869ad9df61783d56",
+    amenities:{accessible:"Hugos Badeland: Indgang ved den store parkeringsplads, med mulighed for at køre en kørestol direkte ind. Ved hovedindgangen er der et handicaptoilet med mulighed for omklædning, bad og med plads til en hjælper."},
+    amenityGuidance:{accessible:"Kørestole kan køre direkte ind i Hugos Badeland fra den store parkeringsplads. Ved hovedindgangen er handicaptoilet med omklædning, bad og plads til hjælper; begge almindelige omklædningsrum har også handicapfaciliteter. Kørestol må medbringes i badelandet, men meget snavsede hjul skal skylles. Ét gyldigt ledsagerkort giver én ledsager fra 18 år fri almindelig entré, ikke adgang til betalingsaktiviteter. Spørg om adgang til de enkelte bassiner; en bassinlift er ikke bekræftet."},
+    visitProof:"Det er tilladt at tage evt. kørestol med ind i Badeland for at komme rundt",visitLinkTitle:"Jesperhus – adgangsforhold og ledsagerkort",
+  },
+  {
+    // Official destination editor VisitLangeland (Langeland Kommune)
+    // explicitly identifies wheelchair access to the named newly built spa.
+    // Operator corroborates the exact day-spa venue and public booking:
+    // https://brolokke.dk/ophold/dagsspa/
+    sectionId:"dk-brolokke",website:"https://brolokke.dk/ophold/dagsspa/",
+    destination:["Broløkke Spa & Wellness","Broløkke Herregård","482","Broløkke Spa & Wellness","Hedevejen 33, 5932 Humble","indoor",false],
+    url:"https://www.visitdenmark.dk/danmark/explore/broloekke-spa-eksklusivt-wellnessophold-paa-langeland-gdk1155504",checkedAt:"2027-01-01T07:55:33.343Z",
+    digest:"a68887e3bb4e8c6327e6d9752bf00f777ff7d5a470c0ac9c3d01c5ea91a37fad",
+    amenities:{accessible:"Broløkke Spa er opført med fokus på tilgængelighed, og der er gode adgangsforhold for kørestolsbrugere."},
+    amenityGuidance:{accessible:"VisitLangeland (Langeland Kommune) oplyser, at den nybyggede Broløkke Spa har gode adgangsforhold for kørestolsbrugere, også som daggæst. Kontakt Broløkke om omklædning, adgang til de enkelte bassiner og eventuelle hjælpemidler; ingen bestemt lift eller uhindret adgang til alle faciliteter er dokumenteret."},
+  },
+  {
+    // The municipal complex's own list records the weight-training room,
+    // alongside the named swimming hall at the same address.
+    sectionId:"dk-rundforbi-svoemmehal",website:"https://rudersdal.dk/kultur-og-fritid/svoemmehaller/rundforbi-svoemmehal",
+    destination:["Rundforbi Svømmehal","Rudersdal Kommune","230","Rundforbi Svømmehal","Egebækvej 118, 2850 Nærum","indoor",false],
+    url:"https://rudersdal.dk/kultur-og-fritid/idraetsanlaeg/rundforbi-idraetsanlaeg",checkedAt:"2027-01-01T07:52:50.946Z",
+    digest:"d79653842b86c3c110b01ac4238b13f7940a70b82a5534c4c55943a3feec1b2b",
+    visitProof:"Vægttræningslokale Rundforbi Svømmehal",
+    visitLinkTitle:"Vægttræningslokale ved Rundforbi – spørg om adgang",
+  },
+  {
+    sectionId:"dk-lyngby-svoemmehal",website:"https://lyngbyidraetsby.ltk.dk/svoemmehal",
+    destination:["Lyngby Svømmehal","","173","Lyngby Svømmehal","Lundtoftevej 53C, 2800 Kgs. Lyngby","indoor",false],
+    url:"https://www.lsk.dk/page/hold-for-boern-med-saerlige-behov",checkedAt:"2027-01-01T07:45:22.310Z",
+    digest:"71de3e40cd5754e0d6a4db8314774cfd3b8570cc240ba1cac96f0b46ba1c8943",
+    amenities:{accessible:"Undervisningen foregår i Lyngby Svømmehal (Stadion) med vandtemperatur 26,5 grader. Bassinet er 50 meter og har 6 baner, hvor det laveste punkt er 0,9 meter og det dybeste punkt er 1,8 meter. Hallen er udstyret med en handicapvenlig familieomklædning"},
+    amenityGuidance:{accessible:"Lyngby Svømmeklub oplyser for Rising Stars-holdene i Lyngby Svømmehal (Stadion), at hallen er udstyret med handicapvenlig familieomklædning. Kontakt hallen om konkret adgang fra omklædning til bassin og hjælpemidler ved offentlig svømning; liften beskrevet på samme klubside er i Baunehøj, ikke Lyngby Svømmehal."},
+    visitProof:"Hallen er udstyret med en handicapvenlig familieomklædning",visitLinkTitle:"Lyngby Svømmeklub – hold for børn med særlige behov",
+  },
+  {
+    // Recurring four-season water training at Lübker Square is separately
+    // enrolled; the currently published programme begins week 3 of 2027.
+    // The existing 15+ spa admission and babysim restriction remain intact.
+    sectionId:"dk-lubker",website:"https://www.lubker.com/spa-wellness/dagspa/",
+    destination:["Lübker Spa & Wellness","Lübker Golf & Spa Resort","706","Lübker Spa & Wellness","Lübker Allé 123, 8581 Nimtofte","mixed",true],
+    url:"https://www.lubker.com/spa-wellness/fitness-holdtraening/",checkedAt:"2027-01-01T07:37:36.176Z",
+    digest:"49531a01c7a91d093da5b9c6c7bd924aac79e098a8d094c37fda35c32ad4a34d",
+    visitProof:"Vi starter ny sæson af holdtræning op i Lübker Square 4 gange om året. På programmet er blandt andet Aqua Fitness, Babysvømning og meget mere. En sæson består af 8 undervisningsgange.",
+    visitLinkTitle:"Lübker Square (ikke almindelig spaentré) – særskilt tilmelding til hold",
+  },
+  {
+    // Municipality's standing public visitor description, corroborated by
+    // the bath's own seasonal sunbed rental notice:
+    // https://xn--badesen-u1a.albertslund.dk/nyheder/2026/solsenge
+    // 2027-01-01 observed digest 3ac9a7bbf3cdc4ad12f954db1561f4a0aa286c5bb53243b30f1d4421b2354df6
+    sectionId:"dk-friluftsbadet-badesoeen",website:"https://xn--badesen-u1a.albertslund.dk/",
+    destination:["Friluftsbadet Badesøen","Albertslund Kommune","165","Friluftsbadet Badesøen","Skallerne 14, 2620 Albertslund","outdoor",false],
+    url:"https://vildmed.albertslund.dk/",checkedAt:"2027-01-01T07:40:29.829Z",
+    digest:"6c9ff2bca4a2cd209e5ce056a7edf0c1453787a334e4a3a8e07f981f04758d82",
+    amenities:{relaxArea:"Når det er sommer, er der ikke noget bedre end en tur til Friluftsbadet Badesøen. Vestegnens Mallorca som mange kalder det. Det er et fantastisk sted - en oplevelsesarena med et hav af muligheder for hele familien. Vandrutsjebaner, bassiner til leg og banesvømning, hoppepude, børneområde, bordtennis, minigolf, streetbasket, petanque, beachvolley og -fodbold, palmesus, solsenge"},
+    amenityGuidance:{relaxArea:"Albertslund Kommune beskriver solsenge i friluftsbadet, og badets særskilte besked bekræfter udlejning i badesæsonen. Anlægget er vinterlukket; tjek aktuelle priser, adgang og forhold under renoveringen. Ingen garanti for ledig solseng."},
+  },
+  {
+    // Current named adaptive swim club reports actual aids on its own
+    // programme, not a guarantee of lift access for other bathers.
+    sectionId:"dk-spektrum-odder-svoemmehal",website:"https://spektrumodder.dk/svoemmehallen/",
+    destination:["Spektrum Odder Svømmehal","Spektrum Odder","727","Spektrum Odder Svømmehal","Nølevvej 6, 8300 Odder","indoor",false],
+    url:"https://lavia-odder.dk/svomning/",checkedAt:"2027-01-01T07:41:25.973Z",
+    digest:"075cd1e9635de7bd91f2e57ec4ad2921db452b5ba02316f33bd53df1827de845",
+    visitProof:"Lavia Odder har svømmehallen Odder Spektrum for sig selv, det vil sige legebassinet i midten med 25 meters svømmebaner og varmtvandsbassinet – og efter behov vandrutsjebanen. Der er adgang til forskellige hjælpemidler både i svømmehal og omklædningsrum",
+    visitLinkTitle:"LaVIA Odder – hjælpemidler ved særskilte parasvømningshold",
+  },
+  {
     // Standing club instruction is corroborated by the December report on
     // the municipal 2027 booking allocation; neither is a public timetable.
     // https://egedaldagblad.dk/article/ganlose-svommeklub-rykker-til-kl-16-i-friluftsbadet-saa-badet-er-aabent-for-alle-69655

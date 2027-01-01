@@ -1,0 +1,36 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {registerHooks} from "node:module";
+import {parseErsbodaHoliday,refreshErsbodaHolidayHours} from "../scripts/ersboda-holiday-hours.mjs";
+registerHooks({resolve(specifier,context,next){if(context.parentURL?.includes("/src/")&&/^\.\/[a-z0-9-]+$/.test(specifier))return next(specifier+".ts",context);return next(specifier,context);}});
+const {hoursFor}=await import("../src/availability.ts");
+const url="https://ersbodabadet.valei.com/",schoolUrl="https://www.umea.se/forskolaskolaochutbildning/grundskola/lasarstiderochlov.4.27a2de8b172da059ace1ee0.html";
+const today="2027-01-01",stamp=today+"T08:03:00Z";
+const booking=`<head><title>Boka tid hos Ersbodabadet</title></head><div><h2>Välkommen till Ersbodabadet, Umeå simsällskap.</h2><p>v 53 och v 1</p><p>3-6/1 Allmänbad 110 cm djupt 10-11:30</p><p>Baddisco 90 cm djupt 12-14, 14-16</p><p>7/1 Babybad (upp till 5 år) 10-11,11-12</p><p>8/1 Motionssim 11:30-12:45 (OBS ny tid)</p><p>V2 ordinarie tider se:</p><p>Torsdag motionssim 7:40-8:10,8:10-8:40 132 cm djupt</p></div>`;
+const school=`<head><link rel="canonical" href="${schoolUrl}"></head><main><h1>Läsårstider och lov</h1><div><h2>Grundskola 2026/2027</h2><h3>Vårterminen 2027</h3><p>Elever: 2027-01-11–2027-06-09<br>Lärare: 2027-01-08–2027-06-16</p><h3>Lovdagar</h3><p>Jullov: 2026-12-21–2027-01-08</p></div></main>`;
+test("Ersboda dates match verified school edition and ISO weeks without assuming unstated disco dates",()=>{
+ const ex=parseErsbodaHoliday(booking,school,today);
+ assert.deepEqual(ex.map(e=>[e.from,e.to,e.label]),[["2027-01-03","2027-01-06","Allmänbad"],["2027-01-07","2027-01-07","Babybad"],["2027-01-08","2027-01-08","Motionssim"]]);
+ assert.equal(ex[1].intervals.every(i=>i.restricted),true);
+ assert.throws(()=>parseErsbodaHoliday(booking.replace("3-6/1","2-6/1"),school,today),/programme/);
+ assert.throws(()=>parseErsbodaHoliday(booking,school.replace("2027-01-11","2027-01-12"),today),/calendar/);
+ assert.throws(()=>parseErsbodaHoliday(booking,school,"2028-01-01"),/expired/);
+});
+test("weekly hours start in week 2; positive holiday activities are scoped, other dates stay unknown",async()=>{
+ const source={url,checkedAt:stamp};
+ const week=Array.from({length:7},()=>[{start:600,end:900}]);
+ const s={id:"ersbodabadet",hours:["Allmänbad","Babybad","Motionssim"].map(label=>({label,kind:"swim",source,week,notes:[]})),sources:{hours:source},exceptions:[],holidays:[]};
+ const attempt=async(_,fn)=>{try{return await fn()}catch{return undefined;}};
+ const next=await refreshErsbodaHolidayHours(s,booking,async()=>school,attempt,stamp,today);
+ const [general,baby,motion]=next.hours;
+ assert.equal(general.validFrom,"2027-01-11");
+ assert.equal(hoursFor(next,general,"2027-01-01"),null);assert.equal(hoursFor(next,general,"2027-01-02"),null);
+ assert.deepEqual(hoursFor(next,general,"2027-01-03"),[{start:600,end:690}]);
+ assert.equal(hoursFor(next,general,"2027-01-07"),null);
+ assert.deepEqual(hoursFor(next,baby,"2027-01-07"),[{start:600,end:660,restricted:true},{start:660,end:720,restricted:true}]);
+ assert.deepEqual(hoursFor(next,motion,"2027-01-08"),[{start:690,end:765}]);
+ assert.equal(hoursFor(next,motion,"2027-01-10"),null);
+ assert.deepEqual(hoursFor(next,motion,"2027-01-11"),[{start:600,end:900}]);
+ const failed=await refreshErsbodaHolidayHours(s,booking,async()=>{throw Error("offline");},attempt,stamp,today);
+ assert.equal(hoursFor(failed,failed.hours[0],"2027-01-03"),null);assert.equal(failed.exceptions.length,0);
+});

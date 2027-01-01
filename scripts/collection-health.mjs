@@ -1,3 +1,5 @@
+import { vitaNetworkWaterRoute } from "./swedish-pool-network-water.mjs";
+import { obieGeometryRoute } from "./swedish-reviewed-project-geometry.mjs";
 import { askimCompetitionNoticeRoute } from "./askim-competition-notice.mjs";
 import { kantarellGeometryRoute, tanumstrandGeometryRoute } from "./swedish-venue-geometry-followup.mjs";
 import { campingMemberPoolRoute } from "./swedish-camping-member-pool.mjs";
@@ -55,6 +57,10 @@ export async function collectionRoutes(catalogue, now, refresh) {
       if(tanumPool)plan(s.id,"dimensions","tanumstrandPoolGeometry",tanumPool);
       const kantarellPool=kantarellGeometryRoute(f,s);
       if(kantarellPool)plan(s.id,"dimensions","kantarellPoolGeometry",kantarellPool);
+      const obiePool=obieGeometryRoute(f,s);
+      if(obiePool)plan(s.id,"dimensions","obieCompletedProjectGeometry",obiePool);
+      const vitaWater=vitaNetworkWaterRoute(f,s);
+      if(vitaWater)plan(s.id,"temperature","vitaNetworkWater",vitaWater);
       const campingPool=campingMemberPoolRoute(f,s);
       if(campingPool)plan(s.id,"dimensions","campingMemberPool",campingPool);
       const programme = ornskoldsvikProgrammeRoute(f,s);
