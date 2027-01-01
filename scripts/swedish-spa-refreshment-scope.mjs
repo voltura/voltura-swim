@@ -30,7 +30,20 @@ export const spaRefreshmentRules=[
    "Paviljongens spa har en bar med öl, vin, cider och snacks. Ett ordinarie café är inte bekräftat.",
    "Afternoon Tea erbjuds separat i herrgården på lördagar med bordsbokning, inte som café i spat."
   ],
-  links:[{title:"Havs-SPA:s bar",url:"https://hogberga.se/weekend-stockholm/havsspa/"},{title:"Högbergas Afternoon Tea i herrgården",url:"https://hogberga.se/restaurang/afternoon-tea/"}]}
+  links:[{title:"Havs-SPA:s bar",url:"https://hogberga.se/weekend-stockholm/havsspa/"},{title:"Högbergas Afternoon Tea i herrgården",url:"https://hogberga.se/restaurang/afternoon-tea/"}]},
+ {id:"smygehus-havsbad-spa",name:"Smygehus Havsbad – Spa & Relax",operator:"Smygehus Havsbad",code:"1287",address:"Smyge Strandväg 136",environment:"mixed",site:"https://smygehushavsbad.se/paket/bara-spa/",
+  pages:[
+   {url:"https://smygehushavsbad.se/nyheter/ny-snacksmeny/",title:"Snacksmeny | Smygehus Havsbad",headings:["Snacksmeny"],evidence:[
+    "– perfekt att njuta av tillsammans med en riktigt god drink.",
+    "Beställ enkelt i matsalen, baren eller i spabaren – varje dag från kl. 14.00."]},
+   {url:"https://smygehushavsbad.se/restaurang/",title:"Restaurang vid havet hos Smygehus Havsbad i Skåne",headings:["Restaurang Smygehus"],evidence:[
+    "Vi serverar luncher, middagar och bruncher med smaker som följer säsongen."]}
+  ],
+  notes:[
+   "Spaet har en spabar där snacks kan beställas. Ett ordinarie café är inte bekräftat.",
+   "Smygehus har en separat restaurang med lunch, middag och brunch."
+  ],
+  links:[{title:"Spaets snacks och bar",url:"https://smygehushavsbad.se/nyheter/ny-snacksmeny/"},{title:"Smygehus restaurang",url:"https://smygehushavsbad.se/restaurang/"}]}
 ];
 export function verifySpaRefreshmentPage(html,p){
  let a;

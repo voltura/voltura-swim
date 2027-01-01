@@ -1,3 +1,5 @@
+import {sofiebadetScopeUrl,readSofiebadetScope} from "./danish-sofiebadet-scope.mjs";
+import {naestvedPublicGymUrl,readNaestvedPublicGym} from "./danish-naestved-public-gym.mjs";
 import {aalborgPublicSaunaUrl,readAalborgPublicSauna} from "./danish-aalborg-public-sauna.mjs";
 import {braendesgaardRest,readBraendesgaardRest} from "./danish-braendesgaard-rest-source.mjs";
 import {koegeRest,readKoegeRest} from "./danish-koege-rest-source.mjs";
@@ -141,6 +143,7 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     if(rule.hillerodTower===true&&rule.url===hillerodTower.url)page.readDocument=readHillerodTower;
     if(rule.koegeRest===true&&rule.url===koegeRest.url)page.readDocument=readKoegeRest;
     if(rule.braendesgaardRest===true&&rule.url===braendesgaardRest.url)page.readDocument=readBraendesgaardRest;
+    if(rule.sofiebadetScopeValidTo!==undefined&&rule.url===sofiebadetScopeUrl)page.readDocument=readSofiebadetScope;
     if(rule.aalborgPublicSauna===true&&rule.url===aalborgPublicSaunaUrl)page.readDocument=readAalborgPublicSauna;
     if(rule.jellingGallery===true&&jellingGalleryReviews.some(r=>r.url===rule.url))page.readDocument=readJellingGallery;
     if(rule.ringkoebingAccess===true&&rule.url===ringkoebingAccessUrl)page.readDocument=readRingkoebingAccess;
@@ -159,6 +162,7 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     if(rule.url===alhedeHolidayPoster&&rule.imagePoster===true)page.readDocument=readAlhedeHolidayPoster;
     if(rule.imagePoster===true&&herningPricePosters.includes(rule.url))page.readDocument=readHerningTariffPoster;
     if (rule.pdfPage) page.readDocument = rule.url === mariebadPdf ? readMariebadPoolGuide : rule.url === vejleTariffUrl ? readVejleTariffDocument : rule.url === roedbyTariffUrl ? readRoedbyTariffDocument : rule.url === aalborgTariffUrl ? readAalborgTariffDocument : readNordicVisitorDocument;
+    if(rule.naestvedPublicGym===true&&rule.url===naestvedPublicGymUrl&&rule.pdfPage===1)page.readDocument=readNaestvedPublicGym;
     if(rule.oebroKurbadMap===true&&rule.url===oebroKurbadMap)page.readDocument=readOebroKurbadMap;
     if(rule.url===hvidovreTariffUrl&&rule.pdfPage===9)page.readDocument=readHvidovreTariff;
     if(rule.heidarborgPhysicalGeometry&&rule.url===heidarborgGeometryUrl)page.readDocument=readHeidarborgGeometry;

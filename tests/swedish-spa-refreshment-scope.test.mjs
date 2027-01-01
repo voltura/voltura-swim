@@ -46,3 +46,16 @@ test("independent true/false proof survives, source change removes only own note
   assert.equal(transport.sections[0].visit.notes.length,1);
  }
 });
+
+test("Smygehus exact registered café source is retired during Swedish visitor filter stage, preserving bar and restaurant guidance",async()=>{
+ const {collectVerifiedSwedishFilters}=await import("../scripts/swedish-verified-visitor-filters.mjs");
+ const r=spaRefreshmentRules.find(x=>x.id==="smygehus-havsbad-spa"),f=target(r);
+ const out=await collectVerifiedSwedishFilters(f,f.sections[0],now,async u=>{
+  if(!map.has(u))throw Error("unrelated fixture");
+  return map.get(u);
+ },attempt);
+ assert.deepEqual(out.sections[0].amenities.cafe,{available:null});
+ assert.ok(out.sections[0].visit.notes.includes(r.notes[0]));
+ assert.ok(out.sections[0].visit.notes.includes(r.notes[1]));
+ assert.deepEqual(out.sections[0].amenities.relaxArea,f.sections[0].amenities.relaxArea);
+});

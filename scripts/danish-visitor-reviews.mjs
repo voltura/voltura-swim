@@ -1,3 +1,5 @@
+import {sofiebadetScopeReview} from "./danish-sofiebadet-scope.mjs";
+import {naestvedPublicGymUrl,naestvedPublicGymDigest,naestvedPublicGymProof} from "./danish-naestved-public-gym.mjs";
 import {aarhusBookingSaunaUrl,aarhusBookingSaunaDigest,aarhusBookingSauna} from "./danish-aarhus-booking-sauna.mjs";
 import {aalborgPublicSaunaUrl,aalborgPublicSaunaDigest,aalborgPublicSaunaProof} from "./danish-aalborg-public-sauna.mjs";
 import {braendesgaardRest} from "./danish-braendesgaard-rest-source.mjs";
@@ -21,6 +23,15 @@ import {kokkedalRestUrl,kokkedalRestDigest,kokkedalRestProof} from "./danish-kok
 import {agerskovSupplierUrl,agerskovSupplierDigest,agerskovSupplierProof} from "./danish-agerskov-supplier.mjs";
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const danishVisitorReviews = [
+  sofiebadetScopeReview,
+  {
+    sectionId:"dk-naestved-svoemmehal",website:"https://www.naestvedsvoemmehal.dk/planlaeg-dit-besoeg",
+    destination:["Næstved Svømmehal","Næstved Kommune","370","Næstved Svømmehal","Vandets Kvarter 1, 4700 Næstved","indoor",false],
+    url:naestvedPublicGymUrl,checkedAt:"2027-01-01T17:17:00Z",digest:naestvedPublicGymDigest,pdfPage:1,naestvedPublicGym:true,
+    publicGymValidTo:"2027-06-30",until:"2027-06-30T22:00:00Z",
+    absent:["gym"],amenities:{gym:naestvedPublicGymProof},
+    amenityGuidance:{gym:"Svømmehallens egne offentlige gæstefaciliteter omfatter ikke et særskilt motionscenter ifølge den gennemgåede plantegning, færdigbyggede projektbeskrivelse og aktuelle bassinoversigt. Aquafitness er træning i vand. Dette siger ikke noget om andre træningssteder i nærheden."},
+  },
   {
     sectionId:"dk-solbjerg-svoemmehal",website:"https://xn--svm-1na.solbjerg-if.dk/%C3%A5ben-svoemmehal/",
     destination:["Solbjerg Svømmehal","Solbjerg IF Svømning","751","Solbjerg Svømmehal","Kærgårdsvej 4, 8355 Solbjerg","indoor",false],

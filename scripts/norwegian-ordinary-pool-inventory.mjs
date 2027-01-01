@@ -15,6 +15,105 @@ const hitra="https://www.hitrahallen.com/svommehall/";
 const austevoll="https://www.austevollbadet.no/";
 const austratt="https://www.sandnes.kommune.no/artikkel/austraatt-svoemmehall";
 const rows=[
+  // Current landlord Furusetbyen exact complete public premises, and
+  // MOVA independently confirms the same two public pools/sauna in
+  // its linked member offer. City venue identity is unchanged; preserve
+  // existing public pool and separate gym access and both temperatures.
+  {sectionId:"no-furuset-bad",website:"https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/furuset-bad/",
+    destination:["Furuset bad","Oslo kommune","0301","Furuset bad","Trygve Lies plass 1","indoor",false],
+    url:"https://www.furusetbyen.no/livet-pa-furuset/",checkedAt:"2027-01-01T17:21:21.906Z",digest:"04a48574cab92730becfdd7d59ab495a2ece4e8d5778d6b26ba13be400ec89ea",
+    proof:"Furuset Bad består av et hovedbasseng på 25 m og et barnebasseng på 10 m.",
+    basinSource:"https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/furuset-bad/",
+    basins:[["Hovedbasseng","lap",25,28],["Barnebasseng","leisure",10,28]],
+    guidance:"Furuset bad består av et ordinært 25-meters hovedbasseng og et 10-meters barnebasseng. Eiendomseierens komplette lokaleside og MOVAs aktuelle medlemsbeskrivelse bekrefter dette. Eget varmt boblebasseng eller boblekar er ikke en del av det dokumenterte svømmeanlegget. Dette sier ikke om vanlige massasjedyser finnes, eller dagens temperatur og drift. MOVA-tilbudet forblir separat. Ny kontroll senest 30. juni 2027."},
+  // Current Oslo operator complete inventory (native) and full 2024
+  // municipal existing facilities census, p144. Independently completed
+  // whole 2017 bath-building scope recounted by building owner
+  // https://kommunikasjon.ntb.no/pressemelding/16215381/romsas-bad-har-fatt-bevegelig-stalbasseng?publisherId=12550484
+  // native17:22:01.478Z digest6e747ff40ced5c77c6a0cacb5df3e398e190ae577facf59f0489c2cf01bf5353.
+  // Current building child length4, not old 3×3; preserve temperature
+  // and lane-source exactly, no operation or current measurement claim.
+  {sectionId:"no-romsas-bad",website:"https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/romsas-bad/",
+    destination:["Romsås bad","Oslo kommune","0301","Romsås bad","Romsås Senter 1, 0970 OSLO","indoor",false],
+    url:"https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/romsas-bad/",checkedAt:"2027-01-01T17:22:35.535Z",digest:"6bf7424ac54f6e56d48b460842a5440241a38b692858f732fbb1357a4a5972c9",
+    proof:"Plaskebasseng Lengde: 4 meter Bredde: 3 meter Dybde: 0,50 meter Temperatur: 33 grader",
+    basinSource:"https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/romsas-bad/",
+    basins:[["Hovedbasseng","lap",25,32],["Plaskebasseng","leisure",4,33]],
+    guidance:"Romsås bad har et ordinært 25-meters hovedbasseng med hev-/senkebunn og et separat plaskebasseng. Kommunens aktuelle badside og fullstendige anleggsoversikt, samt byggeierens ferdigstilte rehabilitering, dokumenterer de samme to bassengene. Eget varmt boblebasseng eller boblekar er ikke en del av det dokumenterte anlegget. Dette sier ikke om vanlige massasjedyser finnes eller dagens temperatur og drift. Ny kontroll senest 30. juni 2027."},
+  // Current complete Tasta facility inventory plus independently named
+  // active national pool registry 24743 (competition) and 24745 (warm
+  // teaching), native 17:16:53Z, Stavanger municipality owner/drifter.
+  // Historical completed rehabilitation and later rebuild document the
+  // same two separate structures; do not treat generic city child rules
+  // as a third basin. Restricted warm therapy remains separate.
+  {sectionId:"no-tastahallen",website:"https://www.stavanger.kommune.no/kultur-og-fritid/svommehaller/tastahallen/",
+    destination:["Tastahallen","Stavanger kommune","1103","Tastahallen","Fredtunveien 10","indoor",false],
+    url:"https://www.stavanger.kommune.no/kultur-og-fritid/svommehaller/tastahallen/",checkedAt:"2027-01-01T17:19:26.240Z",digest:"c1aadd3ed0e3a3457c2e76ff673f3a982f2659784ff555ddce0705e882263357",
+    proof:"25-meters basseng, temperatur 28 grader Ingen barnebasseng, men grunner på 90 cm som kan brukes av barn Tilpasset bevegelseshemmede",
+    basinSource:"https://www.stavanger.kommune.no/kultur-og-fritid/svommehaller/tastahallen/",
+    basins:[["Hovedbasseng","lap",25,[28,28]],["Varmtvannsbasseng (begrenset adgang)","leisure",undefined,33,"temperatureApproximate"]],
+    guidance:"Stavanger kommune beskriver ett ordinært 25-metersbasseng og et separat varmtvannsbasseng med begrenset adgang på Tastahallen. Det nasjonale Anleggsregisteret bekrefter de to eksisterende bassengene. Eget varmt boblebasseng eller boblekar er ikke en del av det dokumenterte anlegget. Dette gir ikke vanlig adgang til varmtvannsbassenget og sier ikke om vanlige massasjedyser finnes, eller dagens temperatur og drift. Ny kontroll senest 30. juni 2027."},
+  // Four exactly matched active school pools in current national
+  // Anleggsregisteret public UI (17:06:31–43Z, Senja kommune owner/drifter).
+  // Municipal sector plan 2023–26 p11 enumerates sole pools in each
+  // village, and the current June/season owner page confirms each local
+  // delegated public bath separately. Keep nominal temperatures unknown.
+  {sectionId:"no-senjahopen-svommehall",website:"https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+    destination:["Senjahopen svømmehall","UIL Havørn","5530","Senjahopen svømmehall","Skoleveien 12, 9386 Senjahopen","indoor",false],
+    url:"https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",checkedAt:"2027-01-01T17:07:01.128Z",digest:"11cb0764ec035b918acd060efdecf935afbf03c6d87365f7225f60a161512f8e",
+    proof:"Svømmebassenget i Senjahopen driftes av UIL Havørn.",
+    basinSource:"https://www.senja.kommune.no/_f/p1/ib3d01d46-c500-4ca7-82e4-7080529d97c9/sektorplan-idrett-kultur-og-frivillighet-2023-2026.pdf",
+    basins:[["Svømmebasseng",undefined,12.5,undefined,"unknown"]],
+    guidance:"Senja kommunes komplette bassengoversikt og det eksisterende registrerte skoleanlegget (Anleggsregisteret 24801) dokumenterer ett ordinært 12,5-metersbasseng i Senjahopen. Kommunen oppgir lokal drift ved UIL Havørn. Eget varmt boblebasseng eller boblekar er ikke en del av det dokumenterte svømmeanlegget. Dette sier ikke om vanlige massasjedyser finnes, eller dagens temperatur og drift. Ny kontroll senest 30. juni 2027."},
+  {sectionId:"no-husoy-svommebasseng",website:"https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+    destination:["Husøy svømmebasseng","Husøy IL","5530","Husøy svømmebasseng","Skolebakken 24, 9389 Husøy i Senja","indoor",false],
+    url:"https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",checkedAt:"2027-01-01T17:07:01.128Z",digest:"11cb0764ec035b918acd060efdecf935afbf03c6d87365f7225f60a161512f8e",
+    proof:"Svømmebassenget på Husøy driftes av Husøy IL.",
+    basinSource:"https://www.senja.kommune.no/_f/p1/ib3d01d46-c500-4ca7-82e4-7080529d97c9/sektorplan-idrett-kultur-og-frivillighet-2023-2026.pdf",
+    basins:[["Svømmebasseng",undefined,12.5,undefined,"unknown"]],
+    guidance:"Senja kommunes komplette bassengoversikt og det eksisterende registrerte skoleanlegget (Anleggsregisteret 43474) dokumenterer ett ordinært 12,5-metersbasseng på Husøy. Kommunen oppgir lokal drift ved Husøy IL. Eget varmt boblebasseng eller boblekar er ikke en del av det dokumenterte svømmeanlegget. Dette sier ikke om vanlige massasjedyser finnes, eller dagens temperatur og drift. Ny kontroll senest 30. juni 2027."},
+  {sectionId:"no-vangsvik-svommebasseng",website:"https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+    destination:["Vangsvik svømmebasseng","Vangsvik IL","5530","Vangsvik svømmebasseng","Vikstrandveien 3, 9304 Vangsvik","indoor",false],
+    url:"https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",checkedAt:"2027-01-01T17:07:01.128Z",digest:"11cb0764ec035b918acd060efdecf935afbf03c6d87365f7225f60a161512f8e",
+    proof:"Svømmebassenget i Vangsvik driftes av Vangsvik IL.",
+    basinSource:"https://www.senja.kommune.no/_f/p1/ib3d01d46-c500-4ca7-82e4-7080529d97c9/sektorplan-idrett-kultur-og-frivillighet-2023-2026.pdf",
+    basins:[["Svømmebasseng",undefined,12.5,undefined,"unknown"]],
+    guidance:"Senja kommunes komplette bassengoversikt og det eksisterende registrerte anlegget ved Vikstranda skole (Anleggsregisteret 39621) dokumenterer ett ordinært 12,5-metersbasseng i Vangsvik. Kommunen oppgir lokal drift ved Vangsvik IL. Eget varmt boblebasseng eller boblekar er ikke en del av det dokumenterte svømmeanlegget. Dette sier ikke om vanlige massasjedyser finnes, eller dagens temperatur og drift. Ny kontroll senest 30. juni 2027."},
+  {sectionId:"no-gibostad-svommebasseng",website:"https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+    destination:["Gibostad svømmebasseng","Gibostad IF","5530","Gibostad svømmebasseng","Lysnesveien 28, 9372 Gibostad","indoor",false],
+    url:"https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",checkedAt:"2027-01-01T17:07:01.128Z",digest:"11cb0764ec035b918acd060efdecf935afbf03c6d87365f7225f60a161512f8e",
+    proof:"Gibostad Svømmebassenget driftes av Gibostad IF.",
+    basinSource:"https://www.senja.kommune.no/_f/p1/ib3d01d46-c500-4ca7-82e4-7080529d97c9/sektorplan-idrett-kultur-og-frivillighet-2023-2026.pdf",
+    basins:[["Svømmebasseng",undefined,12.5,undefined,"unknown"]],
+    guidance:"Senja kommunes komplette bassengoversikt og det eksisterende registrerte skoleanlegget (Anleggsregisteret 31115) dokumenterer ett ordinært 12,5-metersbasseng på Gibostad. Kommunen oppgir lokal drift ved Gibostad IF. Eget varmt boblebasseng eller boblekar er ikke en del av det dokumenterte svømmeanlegget. Dette sier ikke om vanlige massasjedyser finnes, eller dagens temperatur og drift. Ny kontroll senest 30. juni 2027."},
+  // Whole completed standalone building delivered July2022. Current
+  // Bergen public listing names these same two conventional basins;
+  // municipal architecture account independently identifies both.
+  {sectionId:"no-ortun",website:"https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",
+    destination:["Ortun svømmehall","Bergen kommune","4601","Ortun svømmehall","Torgny Segerstedts vei 14, 5143 Fyllingsdalen","indoor",false],
+    url:"https://www.ulveseth.no/prosjekter/ortun-badeanlegg/",checkedAt:"2027-01-01T17:05:50.163Z",digest:"5ee0ad9c3d25ce10f7217ad1d067b99acd2a8ccccb28dc500e43191d77cb41ff",
+    proof:"Det nye anlegget består av et treningsbasseng på 25x12,5 meter og et opplærings- og terapibasseng på 16,75 x 10,6 meter.",
+    basinSource:"https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",
+    basins:[["Treningsbasseng","lap",25,[27,27]],["Opplæringsbasseng","teaching",16.75,30,"temperatureMinimum"]],
+    guidance:"Ortun svømmehall har to ordinære bassenger: treningsbasseng og eget varmt opplærings-/terapibasseng, dokumentert av kommunen og entreprenøren for det ferdige anlegget. Eget varmt boblebasseng eller boblekar er ikke en del av det dokumenterte anlegget. Det varme bassenget beholdes. Dette sier ikke om vanlige massasjedyser finnes, eller dagens drift og temperatur. Ny kontroll senest 30. juni 2027."},
+  // Complete school aquatic wing, completed 2020 general contractor/
+  // architect and installed Pooltech one main swimming basin, current
+  // Vaksdal public operation at named same school. Owner precise
+  // existing 8.5 width retained (supplier has inconsistent 8.5 vs 10).
+  {sectionId:"no-dalebadet",website:"https://www.vaksdal.kommune.no/artikkel/dalebadet-paa-dale-skule",
+    destination:["Dalebadet","Vaksdal kommune","4628","Dalebadet","Dalseidvegen 7, 5722 Dalekvam","indoor",false],
+    url:"https://pooltech.no/dale-svommehall/",checkedAt:"2027-01-01T17:13:03.945Z",digest:"8a6138444aac44b56c86edba6725f480e66e1580a3349e89967962a6dce78666",
+    proof:"Bassenget er 25×8,5 meter samt en rampe for enkel adgang til bassenget i tillegg.",
+    basinSource:"https://pooltech.no/dale-svommehall/",basins:[["Svømmebasseng","lap",25,undefined,"unknown"]],
+    guidance:"Dalebadet ved Dale skule har eitt ordinært 25-meters treningsbasseng, dokumentert i det ferdige skulebygget av arkitekt, entreprenør og bassengleverandør. Kommunen stadfestar at det same bassenget er i bruk. Eige varmt boblebasseng eller boblekar er ikkje ein del av det dokumenterte anlegget. Dette seier ikkje om vanlege massasjedyser finst eller om dagens temperatur og drift. Ny kontroll seinast 30. juni 2027."},
+  // Current municipal complete two-pool inventory and independent
+  // completed architect and current named club's same two steel basins.
+  {sectionId:"no-elvetangenbadet",website:"https://www.nittedal.kommune.no/artikkel/folkebadet",
+    destination:["Elvetangenbadet","Nittedal kommune","3232","Elvetangenbadet","Sloraveien 9, 1488 Hakadal","indoor",false],
+    url:"https://www.arklf.no/elvetangen",checkedAt:"2027-01-01T17:13:43.303Z",digest:"d3cd350726dd75408506ce58b49e3dfafbe86a970e9f918cac3ea0042880b6de",
+    proof:"Svømmehallen har to stålbasseng: et opplæringsbasseng med hev-/senk-bunn og et treningsbasseng (12,5 × 25 m) med dybde tilpasset undervannsrugby.",
+    basinSource:"https://www.nittedal.kommune.no/artikkel/folkebadet",basins:[["Treningsbasseng","lap",25,undefined,"unknown"],["Opplæringsbasseng","teaching",12.5,undefined,"unknown"]],
+    guidance:"Nittedal kommune oppgir to bassenger på Elvetangenbadet, et treningsbasseng og et eget opplæringsbasseng med hev-/senk-funksjon; arkitekten og svømmeklubben dokumenterer de samme to. Det er ikke et eget varmt boblebasseng eller boblekar i det dokumenterte anlegget. Dette sier ikke om vanlige massasjedyser finnes, eller dagens temperatur og åpning. Ny kontroll senest 30. juni 2027."},
   // Complete municipal existing basin inventory as of 1 Jan 2026,
   // p7. Current municipal specific Østersund page and separately
   // delegated Fet club confirm this same hall with one swimming basin,
@@ -388,6 +487,11 @@ export function recordNorwegianOrdinaryPoolAbsence(section,review,source){
     if(pin.sectionId==="no-kjolnesbadet"&&(pool.width!==25||pool.lanes!==10||
       pool.lanesSource?.url!==pin.basinSource||!Number.isFinite(Date.parse(pool.lanesSource.checkedAt))||
       Date.parse(pool.lanesSource.checkedAt)>Date.parse(pin.checkedAt)))return false;
+    if(["no-furuset-bad","no-romsas-bad"].includes(pin.sectionId)&&name==="Hovedbasseng"&&
+      (pool.lanes!==(pin.sectionId==="no-furuset-bad"?5:4)||
+      !isDeepStrictEqual(pool.lanesSource,{url:"https://www.oslo.kommune.no/get-file/1122656/3c643686920a04b1d511fca5aaa16f191c43d95016505073a9a76535e78eedc4#page=144",checkedAt:"2026-12-07T22:48:28.115Z"})))return false;
+    if(pin.sectionId==="no-dalebadet"&&(pool.width!==8.5||!isDeepStrictEqual(pool.depth,[0.9,1.6])))return false;
+    if(pin.sectionId==="no-elvetangenbadet"&&pool.width!==(name==="Treningsbasseng"?12.5:9.5))return false;
     if(pool.kind!==kind||pool.length!==length||(pool.quantity??1)!==1||pool.swimLength!==undefined||
       ["temperature","temperatureApproximate","temperatureRangeApproximate","temperatureMinimum"].some(k=>k!==field&&pool[k]!==undefined))return false;
     // The independently described third Austrått basin is explicitly
@@ -402,12 +506,24 @@ export function recordNorwegianOrdinaryPoolAbsence(section,review,source){
       const hjeltefjordUnknown=pin.sectionId==="no-hjeltefjorden-arena-svommehall"&&["Hovudbasseng","Barnebasseng"].includes(name);
       const elverumUnknown=elverum&&name==="Barnebasseng";
       const ostersundUnknown=pin.sectionId==="no-ostersund-svommehall"&&name==="Svømmebasseng"&&isDeepStrictEqual(pool.depth,[1.3,2.5]);
-      if((!austrattUnknown&&!naroysundUnknown&&!vossUnknown&&!hjeltefjordUnknown&&!elverumUnknown&&!ostersundUnknown)||pool.temperatureSource!==undefined)return false;
+      const senjaUnknown=["no-senjahopen-svommehall","no-husoy-svommebasseng","no-vangsvik-svommebasseng","no-gibostad-svommebasseng"].includes(pin.sectionId)&&name==="Svømmebasseng";
+      const daleUnknown=pin.sectionId==="no-dalebadet"&&name==="Svømmebasseng";
+      const elvetangenUnknown=pin.sectionId==="no-elvetangenbadet"&&["Treningsbasseng","Opplæringsbasseng"].includes(name);
+      if((!austrattUnknown&&!naroysundUnknown&&!vossUnknown&&!hjeltefjordUnknown&&!elverumUnknown&&!ostersundUnknown&&!senjaUnknown&&!daleUnknown&&!elvetangenUnknown)||pool.temperatureSource!==undefined||((senjaUnknown||daleUnknown||elvetangenUnknown)&&pool.temperatureMinimumSource!==undefined))return false;
     }else if(elverum&&name==="Svømmebasseng"){
       if(pool.width!==12.5||!isDeepStrictEqual(pool[field],temp)||
         pool.temperatureSource?.url!=="https://www.medley.no/dokumenter/innbydelser/2026/Desember/20261205ElverumSvOmmingJulesvOm2026I.pdf"||
         !(Date.parse(pool.temperatureSource.checkedAt)>=Date.parse("2027-01-01T13:36:49.717Z"))||
         !(Date.parse(pool.temperatureSource.checkedAt)<=Date.parse(pin.checkedAt)))return false;
+    }else if(pin.sectionId==="no-tastahallen"&&name==="Varmtvannsbasseng (begrenset adgang)"){
+      if(pool.restricted!==true||field!=="temperatureApproximate"||!isDeepStrictEqual(pool[field],temp)||
+        pool.temperatureSource?.url!=="https://www.stavanger.kommune.no/helse-og-omsorg/helsehuset-stavanger/apent-tilbud-i-varmtvannsbasseng/"||
+        !(Date.parse(pool.temperatureSource.checkedAt)>=Date.parse("2027-01-01T12:51:27.843Z"))||
+        !(Date.parse(pool.temperatureSource.checkedAt)<=Date.parse(pin.checkedAt)))return false;
+    }else if(pin.sectionId==="no-ortun"&&name==="Opplæringsbasseng"){
+      if(field!=="temperatureMinimum"||pool.temperatureSource!==undefined||!isDeepStrictEqual(pool[field],temp)||
+        pool.temperatureMinimumSource?.url!==pin.basinSource||!Number.isFinite(Date.parse(pool.temperatureMinimumSource.checkedAt))||
+        Date.parse(pool.temperatureMinimumSource.checkedAt)>Date.parse(pin.checkedAt))return false;
     }else if(!isDeepStrictEqual(pool[field],temp)||pool.temperatureSource?.url!==pin.basinSource||
       !Number.isFinite(Date.parse(pool.temperatureSource.checkedAt))||
       Date.parse(pool.temperatureSource.checkedAt)>Date.parse(pin.checkedAt))return false;

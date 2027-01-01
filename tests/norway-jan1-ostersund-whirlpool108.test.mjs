@@ -9,7 +9,7 @@ import {nordicReviewedArticles} from "../scripts/nordic-reviewed-articles.mjs";
 import {collectionHealth} from "../scripts/collection-health.mjs";
 import {validateMarketCatalogue} from "../scripts/market-catalogue.mjs";
 import {documentedAmenity} from "../src/model.ts";
-const r=norwegianOrdinaryPoolReviews.find(r=>r.sectionId==="no-ostersund-svommehall"),src={url:r.url,checkedAt:r.checkedAt},at="2027-01-01T17:14:00Z",before="2027-01-01T16:59:36.853Z";
+const r=norwegianOrdinaryPoolReviews.find(r=>r.sectionId==="no-ostersund-svommehall"),src={url:r.url,checkedAt:r.checkedAt},at="2027-01-01T17:04:59Z",before="2027-01-01T16:59:36.853Z";
 async function verify(c){
  applyReviewedSections(c,catalogue,before);
  applyReviewedSections(c,catalogue,before);

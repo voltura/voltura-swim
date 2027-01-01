@@ -49,7 +49,19 @@ function snapshot(review) {
   // Current independently verified Lehtimäki pool is restricted to arranged school/therapy sessions.
   if (section.id === "fi-lehtimaen-opiston-uimahalli") section.reservationOnly = true;
   if (section.id === "fi-oulun-saunalautta-hehku") delete section.reservationOnly;
-  if (review.address === null) delete section.address;
+  if (section.id === "fi-paasauna-ahtari" && review.entries.some(e => e.scoped109Amenity)) {
+    assert.equal(review.address,null);
+    assert.equal(section.address,"Karhunkierros 167, 63920 Ähtäri");
+    assert.equal(section.sources.address,undefined);
+    assert.deepEqual(section.pools,[]);
+    // The historical admission rule intentionally permits an addressless
+    // listing, whereas the new independent physical proof pins the address.
+  } else if (section.id === "fi-teivaan-hehku-lahti" && review.entries.some(e => e.scoped109Amenity)) {
+    assert.equal(review.address,null);
+    assert.equal(section.address,"Jalkarannantie 19, 15900 Lahti");
+    assert.equal(section.sources.address,undefined);
+    assert.deepEqual(section.pools,[]);
+  } else if (review.address === null) delete section.address;
   else section.address = review.address;
   if (section.id === "fi-muukonsaaren-sauna-lappeenranta" && review.entries.some(e => e.correctMuukonsaariPierVisit)) {
     assert.equal(facility.operator, "Etelä-Karjalan virkistysaluesäätiö");
@@ -305,6 +317,36 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
     assert.ok(!ids.has(reviewId), reviewId);
     ids.add(reviewId);
     const pierBefore = section.id === "fi-muukonsaaren-sauna-lappeenranta" && review.entries.some(e => e.correctMuukonsaariPierVisit) ? structuredClone(section) : null;
+    if (section.id === "fi-paasauna-ahtari") {
+      const prior=review.entries.find(e=>e.admission), next=review.entries.find(e=>e.scoped109Amenity);
+      assert.equal(prior.checkedAt,"2026-12-30T04:25:21.589Z");
+      assert.equal(next.checkedAt,"2027-01-01T17:14:00.000Z");
+      assert.deepEqual(next.amenities,{gym:false,hotTub:false});
+      for (const address of [undefined,"Different address"]) {
+        const old=structuredClone(catalogue), oldSection=old.facilities[0].sections.find(s=>s.id===section.id);
+        if(address===undefined)delete oldSection.address;else oldSection.address=address;
+        applyDecemberReview(old,fi,address===undefined?"2026-12-31T12:00:00.000Z":now);
+        if(address===undefined)assert.deepEqual(oldSection.admission[0],{...prior.admission,url:prior.url,checkedAt:prior.checkedAt});
+        else assert.deepEqual(oldSection.admission,[]);
+        assert.deepEqual(oldSection.amenities.gym,{available:null});
+        assert.deepEqual(oldSection.amenities.hotTub,{available:null});
+      }
+    }
+    if (section.id === "fi-teivaan-hehku-lahti") {
+      const prior=review.entries.find(e=>e.pools),next=review.entries.find(e=>e.scoped109Amenity);
+      assert.equal(prior.checkedAt,"2026-12-30T04:25:58.780Z");
+      assert.deepEqual(prior.pools,[{name:"Lämminvesiallas",kind:"leisure",add:true,temperature:[34,34]}]);
+      assert.equal(next.checkedAt,"2027-01-01T17:14:00.000Z");
+      assert.deepEqual(next.amenities,{gym:false});
+      for (const address of [undefined,"Different address"]) {
+        const old=structuredClone(catalogue),oldSection=old.facilities[0].sections.find(s=>s.id===section.id);
+        if(address===undefined)delete oldSection.address;else oldSection.address=address;
+        applyDecemberReview(old,fi,address===undefined?"2026-12-31T12:00:00.000Z":now);
+        if(address===undefined)assert.deepEqual(oldSection.pools,[{name:"Lämminvesiallas",kind:"leisure",temperature:[34,34],temperatureSource:{url:prior.url,checkedAt:prior.checkedAt}}]);
+        else assert.deepEqual(oldSection.pools,[]);
+        assert.deepEqual(oldSection.amenities.gym,{available:null});
+      }
+    }
     assert.equal(applyDecemberReview(catalogue, fi, now), true, section.id);
     for (const entry of review.entries) {
       const { url, checkedAt } = entry;

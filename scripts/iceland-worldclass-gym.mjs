@@ -41,6 +41,10 @@ const specs=[
   },
 ];
 const byUrl=new Map(specs.map(spec=>[urls(spec.key),spec]));
+// Separate premises; eligible for the narrowly scoped negative review only,
+ // not for the existing positive same-building reviews above.
+byUrl.set(urls("arbaer"),{heading:"Árbær",address:"Fylkisvegi 6, 110 Reykjavík",
+  proof:"Árbæjarlaug er beint á móti og korthafar hafa aðgang að henni."});
 const normalize=text=>text.normalize("NFC").replace(/\s+/gu," ").trim();
 export const icelandWorldClassGymReviews=specs.map(spec=>({
   sectionId:spec.sectionId,destination:spec.destination,website:spec.website,url:urls(spec.key),checkedAt,

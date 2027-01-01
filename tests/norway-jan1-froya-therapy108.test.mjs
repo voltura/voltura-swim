@@ -7,7 +7,7 @@ import {applyReviewedSections} from "../scripts/nordic-reviewed-sections.mjs";
 import {collectionHealth} from "../scripts/collection-health.mjs";
 import {validateMarketCatalogue} from "../scripts/market-catalogue.mjs";
 const id="no-froya-svommehall",r=nordicPoolReviews.get(id).find(r=>r.froyaTherapyExpansion),
- src={url:r.url,checkedAt:r.checkedAt},at="2027-01-01T17:14:00Z",before="2027-01-01T17:03:00.694Z";
+ src={url:r.url,checkedAt:r.checkedAt},at="2027-01-01T17:04:59Z",before="2027-01-01T17:03:00.694Z";
 async function verify(c){
  applyReviewedSections(c,catalogue,before);applyReviewedSections(c,catalogue,before);
  const s=c.facilities.find(f=>f.id===id).sections[0],old=structuredClone(s),b=await collectionHealth(c,new Date(at));

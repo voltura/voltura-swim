@@ -1,3 +1,5 @@
+import {recordSofiebadetScope} from "./danish-sofiebadet-scope.mjs";
+import {naestvedPublicGymUrl,naestvedPublicGymDigest,naestvedPublicGymProof} from "./danish-naestved-public-gym.mjs";
 import {aarhusBookingSaunaUrl,aarhusBookingSaunaDigest,aarhusBookingSauna} from "./danish-aarhus-booking-sauna.mjs";
 import {aalborgPublicSaunaUrl,aalborgPublicSaunaDigest,aalborgPublicSaunaProof,aalborgPublicSaunaIds} from "./danish-aalborg-public-sauna.mjs";
 import {braendesgaardRest} from "./danish-braendesgaard-rest-source.mjs";
@@ -38,6 +40,7 @@ import { norwegianSupplementAmenities } from "./norwegian-supplement-reviews.mjs
 import { danishDestinationAmenities } from "./danish-destination-reviews.mjs";
 import { icelandOperatorAmenities } from "./iceland-operator-reviews.mjs";
 import {kriaLicensedSaunaReview,recordKriaLicensedSauna} from "./iceland-kria-licensed-sauna.mjs";
+import {icelandScopedPhysical109Reviews,recordIcelandScopedPhysical109} from "./iceland-scoped-physical109.mjs";
 import { applyNordicTicketReview } from "./nordic-reviewed-tickets.mjs";
 import { applyNordicPoolReview } from "./nordic-reviewed-pools.mjs";
 import { danishBoardReviews } from "./danish-diving-reviews.mjs";
@@ -47,7 +50,7 @@ import { norwegianVisitorReviews } from "./norwegian-visitor-reviews.mjs";
 import { icelandVisitorReviews } from "./iceland-visitor-reviews.mjs";
 
 export const nordicVisitorReviews = Map.groupBy([...danishVisitorReviews, ...danishDestinationAmenities, ...norwegianVisitorReviews,
-  ...norwegianSupplementAmenities, ...norwegianJan1AlternateVisitorReviews, ...icelandVisitorReviews, ...icelandOperatorAmenities, kriaLicensedSaunaReview, byltaAccessReview, vogarAccessReview, olafsfjordurRampReview, ...hellaDrySaunaReviews, fontanaAreaNote, ...icelandCurrentVisitorAccess, ...icelandDirectoryVisitorBatch, ...icelandWorldClassGymReviews, ...alandLappoReviews, ...alandPoolVisitorReviews, ...alandInventoryReviews, snackoVisitorReview, ...icelandCapitalVisitorReviews],
+  ...norwegianSupplementAmenities, ...norwegianJan1AlternateVisitorReviews, ...icelandVisitorReviews, ...icelandOperatorAmenities, kriaLicensedSaunaReview, ...icelandScopedPhysical109Reviews, byltaAccessReview, vogarAccessReview, olafsfjordurRampReview, ...hellaDrySaunaReviews, fontanaAreaNote, ...icelandCurrentVisitorAccess, ...icelandDirectoryVisitorBatch, ...icelandWorldClassGymReviews, ...alandLappoReviews, ...alandPoolVisitorReviews, ...alandInventoryReviews, snackoVisitorReview, ...icelandCapitalVisitorReviews],
   review => review.sectionId);
 
 // These are individual, dated observations. A timetable refresh cannot
@@ -70,12 +73,14 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   }
   for (const review of nordicVisitorReviews.get(section.id) ?? []) {
     if (!isNordicReviewDestination(market, facility, section, entry, review, checkedAt)) continue;
+    if(review.sofiebadetScopeValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
+    if(review.naestvedPublicGym===true&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.norwegianCoolPoolValidTo!==undefined && !(Date.parse(checkedAt)<Date.parse(review.until))) continue;
     if(review.norwegianOutdoorPoolValidTo!==undefined && !(Date.parse(checkedAt)<Date.parse(review.until))) continue;
     if(review.norwegianStandaloneSaunaValidTo!==undefined && !(Date.parse(checkedAt)<Date.parse(review.until))) continue;
     if(review.norwegianOrdinaryPoolValidTo!==undefined && !(Date.parse(checkedAt)<Date.parse(review.until))) continue;
     if(["dk-islands-brygge","dk-bogense-soebad","dk-give-friluftsbad","dk-jelling-friluftsbad","dk-vestbad-friluftsbad","dk-svoemmecenter-nordvest","dk-nyborg-svoemme-og-badeland","dk-lyseng-svoemmebad","dk-hilleroed-svoemmehal","dk-koege-svoemmeland","dk-braendesgaardshaven",...aalborgPublicSaunaIds,...aarhusBookingSauna.map(r=>r.id)].includes(review.sectionId)&&review.physicalReviewValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until))) continue;
-    if(review.kriaLicensedSauna&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
+    if((review.kriaLicensedSauna||review.scopedPhysical109)&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     const source = { url: review.url, checkedAt: review.checkedAt };
     if (recordNordicVisitorFacts(section, review, source)) changed = true;
   }
@@ -83,10 +88,12 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
 }
 
 export function recordNordicVisitorFacts(section, review, source, rechecked = false) {
+  if(review.sofiebadetScopeValidTo!==undefined)return recordSofiebadetScope(section,review,source);
   if(review.norwegianCoolPoolValidTo!==undefined)return recordNorwegianCoolPoolAbsence(section,review,source);
   if(review.norwegianOutdoorPoolValidTo!==undefined)return recordNorwegianOutdoorPoolAbsence(section,review,source);
   if(review.norwegianStandaloneSaunaValidTo!==undefined)return recordNorwegianStandaloneSaunaAbsence(section,review,source);
   if(review.kriaLicensedSauna)return recordKriaLicensedSauna(section,review,source);
+  if(review.scopedPhysical109)return recordIcelandScopedPhysical109(section,review,source);
   if(review.norwegianOrdinaryPoolValidTo!==undefined)return recordNorwegianOrdinaryPoolAbsence(section,review,source);
   let changed = false;
   const replaceable = old => !old || old.url === source.url && Date.parse(old.checkedAt) <= Date.parse(source.checkedAt);
@@ -214,6 +221,11 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
     // venue and evidence independent of other gym or city destinations.
     const publicGymEnd=review.publicGymValidTo;
     if(publicGymEnd!==undefined){
+      const naestvedGym=section.id==="dk-naestved-svoemmehal"&&section.name==="Næstved Svømmehal"&&
+        section.website==="https://www.naestvedsvoemmehal.dk/planlaeg-dit-besoeg"&&
+        section.address==="Vandets Kvarter 1, 4700 Næstved"&&section.environment==="indoor"&&!section.reservationOnly&&
+        review.naestvedPublicGym===true&&review.url===naestvedPublicGymUrl&&review.digest===naestvedPublicGymDigest&&
+        review.pdfPage===1&&proof===naestvedPublicGymProof&&publicGymEnd==="2027-06-30"&&review.until==="2027-06-30T22:00:00Z";
       const baerumGym=section.id==="no-baerum-idrettspark-svommehall"&&
         review.url==="https://www.baerum.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/idrett-idrettsanlegg-og-treningstider2/idrettsanlegg/barum-idrettspark/"&&
         review.digest==="0de36d55bf16352a486ed6ecad17c6b1b47d94e1e697753424199f8e98d6d680"&&
@@ -276,7 +288,13 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
         review.digest==="428f8c7b801a49b548e61dabdb79ceabcf131a534f11ea2297d6883a912934a3"&&
         proof==="Badehuset Stod ferdig i 2017 og rommar bad, garderobe, toalett og sauna."&&
         publicGymEnd==="2027-06-30"&&review.until==="2027-06-30T22:00:00Z";
-      if(available||key!=="gym"||review.sectionId!==section.id||source.url!==review.url||(!meretesGym&&!baerumGym&&!bybadetGym&&!naroysundGym&&!kongsbadetGym&&!oppdalGym&&!vossGym&&!fronGym&&!kvinaGym&&!norefjellSpaGym&&!tropicanaGym)||
+      const ortunGym=section.id==="no-ortun"&&section.name==="Ortun svømmehall"&&
+        section.website==="https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller"&&
+        section.address==="Torgny Segerstedts vei 14, 5143 Fyllingsdalen"&&section.environment==="indoor"&&!section.reservationOnly&&
+        review.url==="https://www.ulveseth.no/prosjekter/ortun-badeanlegg/"&&review.digest==="5ee0ad9c3d25ce10f7217ad1d067b99acd2a8ccccb28dc500e43191d77cb41ff"&&
+        proof==="Anlegget har videre to sett med garderober, vaktrom, møterom, badstuer, lagerrom, personalsoner og et stort teknisk rom i kjeller."&&
+        publicGymEnd==="2027-06-30"&&review.until==="2027-06-30T22:00:00Z";
+      if(available||key!=="gym"||review.sectionId!==section.id||source.url!==review.url||(!naestvedGym&&!ortunGym&&!meretesGym&&!baerumGym&&!bybadetGym&&!naroysundGym&&!kongsbadetGym&&!oppdalGym&&!vossGym&&!fronGym&&!kvinaGym&&!norefjellSpaGym&&!tropicanaGym)||
         !(Date.parse(source.checkedAt)>=Date.parse(review.checkedAt))||!(Date.parse(source.checkedAt)<Date.parse(review.until))||
         current?.validTo&&current.validTo>publicGymEnd)continue;
     }

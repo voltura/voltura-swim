@@ -1,3 +1,5 @@
+import { collectSibbarpAccess } from "./swedish-sibbarp-access.mjs";
+import { collectColdBathRelax } from "./swedish-coldbath-relax.mjs";
 import { collectSpaRefreshmentScope } from "./swedish-spa-refreshment-scope.mjs";
 import { collectFagerstaOutdoorGym } from "./swedish-fagersta-outdoor-gym.mjs";
 import { collectSundstaActivityAccess } from "./swedish-sundsta-activity-access.mjs";
@@ -1161,6 +1163,8 @@ async function optionalEvidence(trySource, url, read) {
 
 export async function collectVerifiedSwedishFilters(facility, previous, stamp, fetchOfficial, trySource, today = stamp.slice(0, 10)) {
   const tryOptional = (url, read) => optionalEvidence(trySource, url, read);
+  facility = await collectSibbarpAccess(facility, previous, stamp, fetchOfficial, tryOptional);
+  facility = await collectColdBathRelax(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectAskimCompetitionNotice(facility, previous, stamp, today, fetchOfficial, tryOptional);
   facility = await collectFagerstaOutdoorGym(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectSpaRefreshmentScope(facility, previous, stamp, fetchOfficial, tryOptional);

@@ -10,6 +10,16 @@ import {fordeSaunaTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
 import {rjukanAccessUrl,rjukanAccessProof} from "./norwegian-rjukan-access.mjs";
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  // Ortun is a separate completed aquatic building, not the adjacent
+  // school's gym facilities. Current SATS Oasen's public gym has separate
+  // location Folke Bernadottes Vei 52 (native 17:12:33.521Z
+  // https://www.sats.no/treningssenter/bergen/oasen e1375490fe29b2737eb45cae3ddfef2eb260f92d6e7ff3dfaee009c46794becf).
+  {sectionId:"no-ortun",website:"https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",
+    destination:["Ortun svømmehall","Bergen kommune","4601","Ortun svømmehall","Torgny Segerstedts vei 14, 5143 Fyllingsdalen","indoor",false],
+    url:"https://www.ulveseth.no/prosjekter/ortun-badeanlegg/",checkedAt:"2027-01-01T17:05:50.163Z",digest:"5ee0ad9c3d25ce10f7217ad1d067b99acd2a8ccccb28dc500e43191d77cb41ff",
+    publicGymValidTo:"2027-06-30",until:"2027-06-30T22:00:00Z",absent:["gym"],
+    amenities:{gym:"Anlegget har videre to sett med garderober, vaktrom, møterom, badstuer, lagerrom, personalsoner og et stort teknisk rom i kjeller."},
+    amenityGuidance:{gym:"Den separate svømmehallbygningen ved Ortun har bassenger, garderober, personal-/møterom og badstuer, men ikke et dokumentert eget ordinært tørrtreningssenter. Skolens øvrige fasiliteter og SATS Oasen (Folke Bernadottes Vei 52) er separate tilbud. Dette gjelder badeanlegget, ikke alle aktiviteter eller treningsutstyr ved skolen. Ny kontroll senest 30. juni 2027."}},
   // Current owner describes the complete standalone bathhouse; its 2017
   // building history separately identifies the greenhouse yoga venue.
   // Independent firsthand visit to the completed new sauna/shower/
