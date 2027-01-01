@@ -1,3 +1,4 @@
+import {norwegianHotelAccess126Reviews,recordNorwegianHotelAccess126} from "./norwegian-hotel-access126.mjs";
 import {recordNorwegianCafeScope125} from "./norwegian-cafe-scope125.mjs";
 import {recordFyriCafeScope123} from "./norwegian-fyri-cafe-scope123.mjs";
 import {recordRomskogCafeScope121} from "./norwegian-romskog-cafe-scope121.mjs";
@@ -95,7 +96,7 @@ import { norwegianVisitorReviews } from "./norwegian-visitor-reviews.mjs";
 import { icelandVisitorReviews } from "./iceland-visitor-reviews.mjs";
 
 export const nordicVisitorReviews = Map.groupBy([...danishVisitorReviews, ...danishDestinationAmenities, ...norwegianVisitorReviews,
-  ...norwegianSupplementAmenities, ...norwegianJan1AlternateVisitorReviews, ...icelandVisitorReviews, ...icelandOperatorAmenities, ...icelandRestaurantCafeCorrections115, ...icelandScopedCorrections116, kriaLicensedSaunaReview, ...icelandScopedPhysical109Reviews, ...icelandScopedPhysical110Reviews, ...icelandScopedPhysical113Reviews, ...icelandScopedPhysical114Reviews, ...icelandScopedPhysical115Reviews, ...icelandDivingScope116Reviews, ...icelandScopedPhysical117Reviews, ...nordicScopedPhysical118Reviews, ...icelandScopedPhysical120Reviews, ...icelandScopedPhysical121Reviews, ...icelandScopedPhysical122Reviews, ...icelandScopedPhysical123Reviews, ...icelandScopedPhysical123NeslaugReviews, laugarfellConstructedSoaking124, hveravellirConstructedSoaking124, ...icelandStoneSoaking124Reviews, kraumaConstructedSoaking124, ...icelandHotTubScope125Reviews, husavikSaunaCommissioning123, hladirCafeCorrection119, stokkseyriCafeCorrection117, kriaGuidedProgrammeReview, byltaAccessReview, vogarAccessReview, olafsfjordurRampReview, ...hellaDrySaunaReviews, fontanaAreaNote, ...icelandCurrentVisitorAccess, ...icelandDirectoryVisitorBatch, ...icelandWorldClassGymReviews, ...alandLappoReviews, ...alandPoolVisitorReviews, ...alandInventoryReviews, snackoVisitorReview, ...icelandCapitalVisitorReviews],
+  ...norwegianSupplementAmenities, ...norwegianJan1AlternateVisitorReviews, ...norwegianHotelAccess126Reviews, ...icelandVisitorReviews, ...icelandOperatorAmenities, ...icelandRestaurantCafeCorrections115, ...icelandScopedCorrections116, kriaLicensedSaunaReview, ...icelandScopedPhysical109Reviews, ...icelandScopedPhysical110Reviews, ...icelandScopedPhysical113Reviews, ...icelandScopedPhysical114Reviews, ...icelandScopedPhysical115Reviews, ...icelandDivingScope116Reviews, ...icelandScopedPhysical117Reviews, ...nordicScopedPhysical118Reviews, ...icelandScopedPhysical120Reviews, ...icelandScopedPhysical121Reviews, ...icelandScopedPhysical122Reviews, ...icelandScopedPhysical123Reviews, ...icelandScopedPhysical123NeslaugReviews, laugarfellConstructedSoaking124, hveravellirConstructedSoaking124, ...icelandStoneSoaking124Reviews, kraumaConstructedSoaking124, ...icelandHotTubScope125Reviews, husavikSaunaCommissioning123, hladirCafeCorrection119, stokkseyriCafeCorrection117, kriaGuidedProgrammeReview, byltaAccessReview, vogarAccessReview, olafsfjordurRampReview, ...hellaDrySaunaReviews, fontanaAreaNote, ...icelandCurrentVisitorAccess, ...icelandDirectoryVisitorBatch, ...icelandWorldClassGymReviews, ...alandLappoReviews, ...alandPoolVisitorReviews, ...alandInventoryReviews, snackoVisitorReview, ...icelandCapitalVisitorReviews],
   review => review.sectionId);
 
 // These are individual, dated observations. A timetable refresh cannot
@@ -152,6 +153,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
 }
 
 export function recordNordicVisitorFacts(section, review, source, rechecked = false, evaluatedAt = source.checkedAt) {
+  if(review.norwegianHotelAccess126)return recordNorwegianHotelAccess126(section,review,source,evaluatedAt);
   if(review.norwegianCafeScope125)return recordNorwegianCafeScope125(section,review,source);
   if(review.fyriCafeScope123)return recordFyriCafeScope123(section,review,source);
   if(review.romskogCafeScope121)return recordRomskogCafeScope121(section,review,source);
