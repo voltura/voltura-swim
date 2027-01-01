@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { finnishTicketArticle } from "../scripts/fi-ticket-articles.mjs";
 import { finnishTicketTables } from "../scripts/fi-ticket-tables.mjs";
+import { tampere2027IndoorTickets,tampere2027OutdoorTicket } from "../scripts/fi-tampere-2027-ticket.mjs";
 import { applyFinnishTicketPage, applyReviewedFinnishTickets, finnishTicketPages } from "../scripts/fi-ticket-pages.mjs";
 import { finnishBrowserFallback, fetchFinnishPage } from "../scripts/fi-browser-source.mjs";
 import { fetchNordicSource } from "../scripts/nordic-source-resilience.mjs";
@@ -25,10 +26,11 @@ function fixture(item) {
 
 test("Finnish table checks use exact offers, venue and municipality, with two checks per day per URL", () => {
   const seen = new Map();
-  for (const item of finnishTicketTables) {
+  for (const item of [...finnishTicketTables,...tampere2027IndoorTickets,tampere2027OutdoorTicket]) {
     const { facility, section } = fixture(item);
     const begin = Math.max(Date.parse(item.checkedAt) + 1, item.from ? Date.parse(item.from) : 0);
-    const end = item.through ? Date.parse(item.through) - 86_400_000 : Infinity;
+    const successor=finnishTicketTables.includes(item)?tampere2027IndoorTickets.find(next=>next.section===item.section):undefined;
+    const end = Math.min(item.through ? Date.parse(item.through) - 86_400_000 : Infinity, successor?Date.parse(successor.checkedAt)-1:Infinity);
     const when = at(begin);
     const planned = (f, stamp) => finnishTicketPages("fi", f, stamp, true).some(x => x.item === item);
     if (item.section === "fi-mallassauna-oulu") {

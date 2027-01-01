@@ -46,9 +46,15 @@ test("Tampere outdoor seasonal closure retires only exact legacy redundant holid
   const {saunaReviews}=await import("../scripts/fi-reviewed-sauna-hours.mjs");
   const spec=saunaReviews.find(r=>r.id==="fi-tampereen-maauimala");
   const doc="<title>Outdoor pool</title><article>Season ended</article>";
-  const r=saunaHours({...spec,proof:saunaDocument(doc).digest}),source={url:r.url,checkedAt:"2026-12-31T12:15:00Z"};
-  const result=r.parse(doc,source,r.id),old={...result,sources:{hours:source},exceptions:["2026-12-31","2027-01-01","2027-01-06"].flatMap(from=>["entry","swim"].map(kind=>({from,to:from,kind,intervals:[]})))};
-  assert.equal(saunaTimetableKey(old),spec.currentPrior[0]);
+  const adopted="<title>Adopted opening season</title><article>2027 dates</article>";
+  const source={url:spec.url,checkedAt:"2026-12-31T12:15:00Z"};
+  const legacy=saunaHours({...spec,supplement:undefined,through:"2027-02-28",proof:saunaDocument(doc).digest,
+    sessions:[{label:"Maauimala, kausisulku",times:"- - - - - - -",waterOpen:true,
+      notes:["Kaupungin mukaan maauimalan kausi 2026 on päättynyt. Kauden 2027 avaamispäivää ei ole vielä vahvistettu. Uintikeskuksen sisäaltaiden aukiolo on erillinen."]}]});
+  const old={...legacy.parse(doc,source,legacy.id),sources:{hours:source},exceptions:["2026-12-31","2027-01-01","2027-01-06"].flatMap(from=>["entry","swim"].map(kind=>({from,to:from,kind,intervals:[]})))};
+  assert.equal(saunaTimetableKey(old),"177b2a0fc7f054144ffbaf82d3c929a27a466e88725707a1962d7da2fe4acef1");
+  assert.ok(spec.additionalPrior.includes(saunaTimetableKey(old)));
+  const r=saunaHours({...spec,proof:saunaDocument(doc).digest,supplement:{...spec.supplement,proof:saunaDocument(adopted).digest}}),result=r.parse(doc,source,r.id,adopted);
   assert.equal(r.ownsPrevious(old,result,new Date(source.checkedAt)),true);
   assert.ok(result.hours.every(h=>h.week.every(v=>Array.isArray(v)&&v.length===0)));
   old.exceptions.pop();

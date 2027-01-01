@@ -1,6 +1,40 @@
 // Dated, section-specific observations. The recurring check requires the same
 // operator, venue and complete visible article before updating its date.
 export const norwegianSupplementAmenities = [
+  // The local association's standing programme identifies the exact
+  // public facility; these are separately organized classes, not admission.
+  { sectionId:"no-meloy-fritidsbad",website:"https://www.meloy.kommune.no/fritidsbad",
+    destination:["Meløy fritidsbad","Meløy kommune","1837","Meløy fritidsbad","Ørnesveien 9, 8160 Glomfjord","indoor",false],
+    url:"https://www.revmatiker.no/ditt-lokallag/nordland/meloy/",
+    checkedAt:"2027-01-01T00:13:01.780Z",digest:"eccd83db0942d8e659bebe076ee1885cc609d3cd15a75f90fe4938e2c8edf4fa",
+    amenities:{classes:"Hver torsdag klokken 19.00 i varmtvannbassenget i Meløy fritidsbad, Glomfjord. Dette er øvelser under ledelse av instruktør"},
+    amenityGuidance:{classes:"Meløy Revmatikerforening tilbyr instruktørledet varmtvannstrening. Avklar aktuell trening, oppstart og deltakervilkår med foreningen."} },
+  // The municipality explicitly identifies the Engerdal Barne- og
+  // ungdomsskole (EBUS) pool; the local association describes its training
+  // there, and the municipal association calendar lists January 2027 dates.
+  { sectionId:"no-engerdal-svommehall",website:"https://www.engerdal.kommune.no/kultur/tjenester/engerdalshallen-og-svommehallen/svommehallen/",
+    destination:["Engerdal svømmehall","Engerdal kommune","3425","Engerdal svømmehall","Skoleveien 17, 2440 Engerdal","indoor",false],
+    url:"https://www.revmatiker.no/ditt-lokallag/hedmark/engerdal/",
+    checkedAt:"2027-01-01T00:13:01.860Z",digest:"156e682fdf1abd87a993215677aea44f2edf87765a516a4809985d25f4db2009",
+    amenities:{classes:"Vi har trening i varmt vann i bassenget på ungdomsskolen"},
+    amenityGuidance:{classes:"Engerdal Revmatikerforening tilbyr organisert varmtvannstrening i skolebassenget. Avklar deltakelse og treningsdatoer med foreningen."} },
+  // This recurrent local association programme is distinct from the
+  // separately expired municipal autumn timetable and does not renew it.
+  { sectionId:"no-rjukanbadet",website:"https://rjukanbadet.no/",
+    destination:["Rjukanbadet","Rjukanbadet","4026","Rjukanbadet","Svaddevegen 6, 3660 Rjukan","mixed",false],
+    url:"https://www.revmatiker.no/ditt-lokallag/telemark/tinn-og-rjukan/",
+    checkedAt:"2027-01-01T00:13:01.945Z",digest:"9fec5cd0dce36fe26c98bed9666c39e2d80dae1f531ef9f12e84bc88f13b4513",
+    amenities:{classes:"Bassengtrening i varmtvann Rjukanbadet – onsdag: 10.00 –11.00 og 11.30-12.30"},
+    amenityGuidance:{classes:"Tinn og Rjukan Revmatikerlag beskriver organisert varmtvannstrening. Avklar oppstart, treningstid og deltakervilkår med laget."} },
+  // Local club explicitly identifies Nærøysund Arena as its standing pool
+  // training venue; its separate 2026/27 registration confirms current
+  // coached skill groups, with limited places. No admission tariff is inferred.
+  { sectionId:"no-naeroysund-arena-svommehall",website:"https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/naroysund-arena-kolvereid-svommehall/",
+    destination:["Nærøysund Arena Svømmehall","Nærøysund kommune","5060","Nærøysund Arena Svømmehall","Sentrumsgata 12","indoor",false],
+    url:"https://www.kolvereidil.no/om-oss",
+    checkedAt:"2027-01-01T00:23:03.919Z",digest:"295d79a284eda375cab2407c0b8e4ab777d7eea381e8ab371ff283b30c3e547e",
+    amenities:{classes:"Nærøysund Arena: Vi bruker arenaen til hallaktiviteter som håndball, fotball, badminton, basistreninger og allidrett. Turngruppa benytter basishallen, og svømmegruppa holder til i den nye svømmehallen med sine to bassenger."},
+    amenityGuidance:{classes:"Kolvereid IL har organisert svømmetrening for barn i begge bassengene. Avklar nivå, ledig plass, sesong og påmelding med klubben."}},
   {
     sectionId: "no-farris-bad",
     destination: ["Farris Bad Spa","Farris Bad","3909","Farris Bad Spa","Fritzøe Brygge 2, 3264 Larvik","indoor",true],
@@ -163,6 +197,20 @@ export const norwegianSupplementAmenities = [
     amenities: { classes: "Luster: Onsdag kl.13.30-14.30 i Lustrabadet." },
     amenityGuidance: { classes: "Frisklivssentralen tilbyr bassengtrening for alle i Lustrabadet. Gjeldande program hos Frisklivssentralen; ordinær inngangspris hos badet." },
   },
+  // These separate standing association programmes are explicit at the
+  // named operating pools. Do not copy times or charges into public admission.
+  { sectionId:"no-kvinabadet",website:"https://kvinabadet.no/",
+    destination:["Kvinabadet","Kvinabadet","4227","Kvinabadet","Gullestadveien 6, 4480 Kvinesdal","indoor",false],
+    url:"https://www.revmatiker.no/ditt-lokallag/agder/flekkefjordogkvinesdal/",
+    checkedAt:"2027-01-01T00:14:51.071Z",digest:"6ef85ebb3124366bacf9c215e019d26089d487e320ed69c8b8a6ceeea2b5f3f1",
+    amenities:{classes:"Varmtvannsbasseng trening med fysioterapeut : Mandager klokken 17.30-18.30 og 18.30-19.30, Kvinabadet i Kvinesdal"},
+    amenityGuidance:{classes:"Flekkefjord og Kvinesdal Revmatikerforening tilbyr varmtvannstrening med fysioterapeut, etter skoleruta. Avklar deltakelse og oppstart med foreningen."} },
+  { sectionId:"no-moheia-bad",website:"https://www.rana.kommune.no/vare-tjenester/kultur-park-og-fritid/moheia-bad-og-fritidspark/moheia-bad/",
+    destination:["Moheia bad","Rana kommune","1833","Moheia bad","Øvre Idrettsvei 4, Mo i Rana","indoor",false],
+    url:"https://www.revmatiker.no/ditt-lokallag/nordland/rana/",
+    checkedAt:"2027-01-01T00:14:51.501Z",digest:"fa573910cd2bfafda95fff3771e5bc9a79b2105fb97fbda4cf91ea5e8cf42ad7",
+    amenities:{classes:"Vi har bassengtrening hver tirsdag og torsdag ved Moheia Bad"},
+    amenityGuidance:{classes:"Rana Revmatikerforening tilbyr bassengtrening med utdannede instruktører. Se gjeldende tider, oppstart og deltakervilkår hos foreningen."} },
 ];
 
 export const norwegianSupplementPools = [

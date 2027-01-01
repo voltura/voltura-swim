@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { collectVerifiedSwedishFilters } from "../scripts/swedish-verified-visitor-filters.mjs";
+import { reviewedKrokomNominalWater } from "../scripts/swedish-verified-water.mjs";
 import { refreshRegisteredAmenityPages } from "../scripts/registered.mjs";
 import { refreshSpaAmenities } from "../scripts/visitor-amenities.mjs";
 import venues from "../data/registered-venues.json" with { type: "json" };
@@ -74,4 +75,88 @@ test("Herrgårdsvillan's own gym evidence is attached only to the private-relax 
   assert.deepEqual(result.gym, { available: true, source: { url, checkedAt: stamp } });
   const wrong = await refreshSpaAmenities(section, undefined, scoped, async () => html.replace("Herrgårdsvillan", "Annan anläggning"), soft, stamp);
   assert.equal(wrong.gym.available, null);
+});
+
+test("New spa food sources keep same-facility and exact package scope; daily browser cache never renews a stamp", async () => {
+  const cases = [
+    ["hotell-havsbaden-grisslehamn", "https://hotellhavsbaden.se/spa/spabaren", "Spabaren | Hotell Havsbaden Grisslehamn",
+      '<h1>Spabarenrefections &amp; snacks</h1><p>Mackor, sallader, snacks, drinkar och smoothies — serverat mitt i spaupplevelsen. Slå dig ner mellan baden och unna dig en paus.</p><p>I Spabaren möts härliga smaker och avkoppling. Här hittar du allt från räkmacka och charkbricka till handgjorda drinkar, smoothies från SoGoNice och ett noggrant utvalt vinurval. Allt serveras direkt i spat så du kan njuta utan att kläs om.</p>', true],
+    ["sense-spa-lulea", "https://sensespa.se/en", "Sense Spa Luleå | Day spa with relaxation pool, saunas and lounge",
+      '<main><h1>Sense Spa</h1><p>Rest with a view over Luleå. Fruit and water are provided, and the bar serves smoothies, cava and beer.</p></main>', true],
+    ["the-winery-hotel-rooftop-pool", "https://www.thewineryhotel.se/wine-food/rooftop-bar", "Winery Rooftop Bar | The Winery Hotel",
+      '<h1>WINERY ROOFTOP BAR</h1><p>Här kan du njuta av ett glas vin, framställt i hotellets vineri i lobbyn eller på den egna toskanska vingården Terreno, medan du ser solen gå ner över hustaken. I takbaren serveras även utvalda drinkar, öl, cider, goda alkoholfria drycker och lättare mat.</p><p>Poolen är enbart öppen för hotellets gäster. Det bästa sättet att njuta av vår rooftop pool är därför att checka in och göra besöket till en hotellvistelse.</p>'],
+    ["riverton-serenity-spa", "https://www.riverton.se/paket-och-erbjudanden-i-goteborg/afternoon-tea-spa", "Afternoon Tea & Spa på söndagar i Göteborg | Hotel Riverton",
+      '<h1>Afternoon Tea & Spa</h1><p>Kombinera Afternoon Tea med avkoppling i vårt fina Serenity Spa & Gym. Börja eller avsluta med vår Afternoon Tea som serveras från kl. 15:00 på söndagar i View Skybar & Restaurant på våning 12.</p><ul><li>Afternoon Tea</li><li>Dagspa i Serenity Spa & Gym</li></ul>'],
+    ["strand-hotel-visby-relax", "https://www.strandhotel.se/skraddarsydda-konferenspaket/", "Konferenspaket Gotland - Skräddarsytt | Strand Hotel i Visby",
+      '<main><h1>Konferenspaket Gotland</h1><p>För er som vill avsluta dagen i vår relax med pool och bastu går det att boka till. Det finns även möjlighet att få ost och charkbricka serverad till relaxen.</p></main>'],
+    ["carlia-spa-club-lagoon", "https://www.carlia.com/sv/vibe-gym", "Vibe Gym i Uddevalla | Hotellgym på Carlia Hotel & Resort | Carlia",
+      '<main><h1>Vibe Gym</h1><p>Byt vardagstempo mot hotellkänsla, spa och middag mitt i veckan. Skyline Weekday passar dig som vill checka in, träna i Vibe Gym, varva ner i Spa Club Lagoon och avsluta dagen med en 3-rätters middag på Pub 1803.</p></main>'],
+  ];
+  for (const [id, url, title, body, daily, canonical = url] of cases) {
+    const input = fake(id);
+    input.sections[0].amenities.cafe = { available: null };
+    const ok = async target => { assert.equal(target, url); return page(canonical, title, body); };
+    const result = (await collectVerifiedSwedishFilters(input, undefined, stamp, ok, soft, today)).sections[0];
+    assert.deepEqual(result.amenities.cafe, { available: true, source: { url, checkedAt: stamp } }, id);
+    const foreign = async () => page("https://example.test/", title, body);
+    assert.equal((await collectVerifiedSwedishFilters(input, undefined, stamp, foreign, soft, today)).sections[0].amenities.cafe.available, null, id);
+    if (daily) {
+      const calls = [], offline = async src => { calls.push(src); throw Error("offline"); };
+      const now = "2027-01-01T20:00:00Z";
+      const cached = (await collectVerifiedSwedishFilters(input, result, now, offline, soft, today)).sections[0];
+      assert.deepEqual(calls, [], id);
+      assert.deepEqual(cached.amenities.cafe.source, result.amenities.cafe.source);
+      const expired = (await collectVerifiedSwedishFilters(input, result, "2027-01-02T00:00:00Z", offline, soft, "2027-01-02")).sections[0];
+      assert.deepEqual(calls, [url], id);
+      assert.deepEqual(expired.amenities.cafe.source, result.amenities.cafe.source);
+    }
+  }
+});
+
+test("Sankt Jörgen's English ritual spa explicitly identifies the ice plunge temperature, never neighboring saunas or pools", async () => {
+  const input = fake("sankt-jorgen-park-spa");
+  input.sections[0].pools = ["Uppvärmd inomhuspool", "Varm utomhuskälla", "Utomhuspool (sommartid)", "Isvak i ritualspaet"].map(name => ({ name, kind: "leisure" }));
+  const url = "https://www.sanktjorgenpark.se/en/spa";
+  const body = '<main><h1>Our Spa</h1><p>- 60° Aroma sauna, dry sauna - 70° Aufguss sauna (the sauna ritual is performed twice a day) - Kneipp bath - 14° ice plunge pool - Waterfall shower - Relaxing fire room - Foot bath - Marble spring for classical ablution - 40° Caldarium - Steam bath with eucalyptus The age limit for the ritual spa is 18. In the company of a guardian, the age limit is 13.</p></main>';
+  const html = page(url, "Spa in Gothenburg – Sankt Jörgen Park", body);
+  const read = async target => { if (target !== url) throw Error("offline"); return html; };
+  const result = (await collectVerifiedSwedishFilters(input, undefined, stamp, read, soft, today)).sections[0];
+  assert.deepEqual(result.pools.slice(0,3), input.sections[0].pools.slice(0,3));
+  assert.deepEqual(result.pools[3].temperature, [14,14]);
+  assert.deepEqual(result.pools[3].temperatureSource, {url, checkedAt: stamp});
+  const foreign = async () => html.replace(url, "https://example.test/");
+  assert.deepEqual((await collectVerifiedSwedishFilters(input, undefined, stamp, foreign, soft, today)).sections[0].pools, input.sections[0].pools);
+  assert.deepEqual((await collectVerifiedSwedishFilters(input, result, "2027-01-02T00:00:00Z", foreign, soft, "2027-01-02")).sections[0].pools, result.pools);
+});
+
+test("Högberga's conference yoga confirms a named prebooked class and not drop-in access", async () => {
+  const input = fake("hogberga-gard-havsspa");
+  const url = "https://hogberga.se/konferens/aktiviteter/yoga/";
+  const body = '<h1>Yoga med njutsikt</h1><p>Efter en lång arbetsdag behöver kroppen få landa och hjärnan lugnas. I en stilla yoga-session kommer ni ner i varv samtidigt som vi får i gång blodcirkulationen och tillåter oss att vara här och nu. Efter passet tar ni på era morgonrockar och går ner till Högberga Havs-SPA för att riktigt koppla av och njuta tillsammans innan middagen.</p>';
+  const read = async target => { if (target !== url) throw Error("offline"); return page(url, "Yoga med njutsikt - Högberga Gård", body); };
+  const result = (await collectVerifiedSwedishFilters(input, undefined, stamp, read, soft, today)).sections[0];
+  assert.deepEqual(result.amenities.classes, { available: true, source: {url, checkedAt: stamp} });
+  assert.match(result.visit.notes[0], /förbokad konferensyoga.*Inget ordinarie drop-in/u);
+});
+
+test("Krokom's nominal temperature rejects changed PDFs, retains exact evidence by pool and leaves closed Föllinge unclaimed", async () => {
+  assert.throws(() => reviewedKrokomNominalWater(new TextEncoder().encode("modified official PDF")), /Unrecognized Krokom/u);
+  const url = "https://diariet.krokom.se/download/document?filename=UHJvdG9rb2xsIHNhbWjkbGxzYnlnZ25hZHNu5G1uZGVuLnB1Yi5wZGY%3D&id=1313#page=36";
+  for (const id of ["alsens-badhus", "ange-badhus", "krokoms-badhus", "follinge-badhus"]) {
+    const input = fake(id);
+    const pool = { name: "Simbassängen", ...(id === "alsens-badhus" ? {} : {length: 16.67}) };
+    input.sections[0].pools = [pool];
+    const previous = { ...input.sections[0], pools: [{ ...pool, temperatureApproximate: 27, temperatureSource: {url, checkedAt: stamp}}] };
+    const offline = async () => { throw Error("offline"); };
+    const parsed = (await collectVerifiedSwedishFilters(input, previous, "2027-01-03T00:00:00Z", offline, soft, today)).sections[0];
+    if (id === "follinge-badhus") { assert.deepEqual(parsed.pools, [pool]); continue; }
+    assert.deepEqual(parsed.pools, previous.pools);
+    assert.match(parsed.visit.notes[0], /riktvärde, inte en aktuell temperaturmätning/u);
+    const foreign = {...previous, id: "wrong-pool"};
+    assert.deepEqual((await collectVerifiedSwedishFilters(input, foreign, stamp, offline, soft, today)).sections[0].pools, [pool]);
+    const newer = structuredClone(input);
+    newer.sections[0].pools[0] = {...pool, temperature: [29,29], temperatureSource: {url:"https://operator.test",checkedAt:stamp}};
+    assert.deepEqual((await collectVerifiedSwedishFilters(newer, previous, stamp, offline, soft, today)).sections[0].pools, newer.sections[0].pools);
+    assert.deepEqual((await collectVerifiedSwedishFilters(input, previous, "2027-04-01T00:00:00Z", offline, soft, "2027-04-01")).sections[0].pools, [pool]);
+  }
 });

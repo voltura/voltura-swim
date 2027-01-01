@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+
 // Some registered pools carry a one-time reading. Recheck the named pool on
 // the operator's page before giving its water temperature a new timestamp.
 const vattenhuset = [
@@ -23,6 +25,12 @@ const vattenhuset = [
 }]);
 
 const sources = new Map([
+  ["sankt-jorgen-park-spa", {
+    url: "https://www.sanktjorgenpark.se/en/spa",
+    title: "Our Spa", pageTitle: "Spa in Gothenburg – Sankt Jörgen Park", rowSelector: "p",
+    readings: [{ name: "Isvak i ritualspaet",
+      reading: /^- 60° Aroma sauna, dry sauna - 70° Aufguss sauna \(the sauna ritual is performed twice a day\) - Kneipp bath - (\d{2})° ice plunge pool - Waterfall shower - Relaxing fire room - Foot bath - Marble spring for classical ablution - 40° Caldarium - Steam bath with eucalyptus The age limit for the ritual spa is 18[.] In the company of a guardian, the age limit is 13[.]$/u }],
+  }],
   ["helsingborg-simhallsbadet", {
     url: "https://trampoolin.com/simskola-helsingborg-actic/",
     title: "Simskola i Helsingborg, Simhallsbadet", rowSelector: "p",
@@ -1393,7 +1401,47 @@ async function measurePool(section, previous, page, stamp, fetchOfficial, trySou
   };
 }
 
+// The municipal council reaffirmed the common nominal 27°C policy in
+// September 2026. It is a target, not a contemporaneous pool measurement.
+// Do not assign it to Föllinge while that pool's reopening remains unknown.
+const krokomNominalWater = new Map([
+  ["alsens-badhus", undefined],
+  ["ange-badhus", 16.67],
+  ["krokoms-badhus", 16.67],
+]);
+const krokomDecision = "https://diariet.krokom.se/download/document?filename=UHJvdG9rb2xsIHNhbWjkbGxzYnlnZ25hZHNu5G1uZGVuLnB1Yi5wZGY%3D&id=1313";
+const krokomProof = krokomDecision + "#page=36";
+const krokomEdition = "5efe8f7a90af2b1a8bb94405c41ac31ad26bce36faea30a87861fb9f9be9120d";
+const krokomNote = "Kommunens riktvärde för badhusens vatten är 27 °C enligt protokoll 24 september 2026 (§ 84). Detta är ett riktvärde, inte en aktuell temperaturmätning.";
+export function reviewedKrokomNominalWater(bytes) {
+  if (!(bytes instanceof Uint8Array) || bytes.byteLength > 1_000_000 ||
+      createHash("sha256").update(bytes).digest("hex") !== krokomEdition) throw new Error("Unrecognized Krokom nominal temperature decision");
+  return 27;
+}
+async function collectKrokomNominalWater(facility, previous, stamp, fetchOfficial, trySource) {
+  const section = facility.sections.length === 1 && facility.sections[0];
+  if (!section || section.id !== facility.id || !krokomNominalWater.has(section.id) || stamp.slice(0,10) > "2027-03-31") return facility;
+  const matches = p => p.name === "Simbassängen" && p.length === krokomNominalWater.get(section.id);
+  if (section.pools?.length !== 1 || !matches(section.pools[0])) return facility;
+  const pool = section.pools[0];
+  // A newer independently measured value wins over the nominal policy.
+  if (pool.temperatureSource?.url && pool.temperatureSource.url !== krokomProof || pool.temperatureMinimumSource) return facility;
+  const read = await trySource(krokomDecision, async () => reviewedKrokomNominalWater(await fetchOfficial(krokomDecision, "bytes")));
+  const old = previous?.id === section.id && previous.pools?.find(p => matches(p) && p.temperatureApproximate === 27 && p.temperatureSource?.url === krokomProof);
+  if (!read && !old) return facility;
+  const source = read ? { url: krokomProof, checkedAt: stamp } : old.temperatureSource;
+  const newPool = waterProperties(pool, { approximate: true }, 27, source);
+  const visit = section.visit ?? { notes: [], links: [] };
+  const link = { title: "Krokoms kommun – beslutat riktvärde för badhusens temperatur", url: krokomProof };
+  const note = krokomNote + (section.id === "alsens-badhus" ? " Vid protokollets kontroll visade flödesgivaren i Alsen 28 °C." : "");
+  return { ...facility, sections: [{ ...section, pools: [newPool], visit: {
+    ...visit, notes: [...new Set([...visit.notes, note])],
+    links: visit.links.some(l => l.url === link.url) ? visit.links : [...visit.links, link],
+  } }] };
+}
+
 export async function collectVerifiedWater(facility, previous, stamp, fetchOfficial, trySource, confirmed) {
+  if (krokomNominalWater.has(facility.id)) return collectKrokomNominalWater(facility, previous, stamp, fetchOfficial, trySource);
   const section = facility.sections.length === 1 ? facility.sections[0] : facility.sections.find(item => item.id === facility.id);
   const page = section && sources.get(section.id);
   if (!page || !Array.isArray(section.pools) || facility.sections.length !== 1 && page.sectionId !== section.id ||

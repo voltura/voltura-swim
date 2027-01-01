@@ -1,5 +1,21 @@
 // Individual basin details as shown on the operator page at the listed review date.
 export const norwegianPoolReviews = [
+  // Independent hotel-chain statement identifies the already measured
+  // Riviera Pool, not the two hot tubs or the cold plunge; keep geometry.
+  { sectionId:"no-riviera-pool-wellness",website:"https://hotelriviera.no/en/day-spa",
+    destination:["Riviera Pool & Wellness","Hotel Riviera","3103","Riviera Pool & Wellness","Bernt Ankers gate 2, 1534 Moss","mixed",true],
+    url:"https://www.strawberry.no/hotell/norge/moss/hotel-riviera/",
+    checkedAt:"2027-01-01T00:08:07.209Z",digest:"36ba943d669cb6ff343c52fe800245afa02efee7c589cccd7e3df736b24cb981",
+    pools:[{name:"Riviera Pool",kind:"leisure",length:34,temperature:[34,34],
+      proof:"et unikt Riviera-pool som holder en konstant temperatur på 34 grader året rundt"}] },
+  // This operator statement identifies the cold plunge only; no transfer
+  // to the wellness pool, nor any claim about current day access.
+  { sectionId:"no-sola-strand-spa",website:"https://www.solastrandhotel.no/sola-strand-spa",
+    destination:["Sola Strand Spa","Sola Strand Hotel","1124","Sola Strand Spa","Axel Lunds veg 27, 4055 Sola","indoor",false],
+    url:"https://www.solastrandhotel.no/basseng-stavanger",
+    checkedAt:"2027-01-01T00:08:07.310Z",digest:"8d85a726e9f2a325407fc96eac0d36c95dc5de9f293484fee2e27b6aba77fc13",
+    pools:[{name:"Kaldtvannskulp",temperature:[4,4],
+      proof:"Senk deg ned i kjølige fire grader og kjenn hvordan kroppen reagerer på temperaturendringen."}] },
   // Municipal room inventory names the same operating Bykle community hall.
   // Its current organizer calendar confirms the venue, not the measurements.
   { sectionId:"no-bykle-samfunnshus-symjehall",website:"https://bykle.friskus.com/events/54d6bded-d2ac-4f73-b6c5-de7e23529513",

@@ -1708,6 +1708,7 @@ test("Finnish wiring registry covers the validated venues", async () => {
     "fi-st-george-care",
     "fi-stansvikin-kartanon-rantasauna-helsinki",
     "fi-suolahden-uimahalli",
+    "fi-tampereen-maauimala",
     "fi-tampereen-uintikeskus",
     "fi-tervakosken-uimahalli",
     "fi-tervanokan-sauna",

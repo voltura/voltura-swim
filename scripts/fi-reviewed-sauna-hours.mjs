@@ -31,18 +31,28 @@ export const saunaReviews = [
       proof:"95283e22a074f9c30654ca5b4faf1bec2b20879b66a7154c51fc9cafd350935c",
       through:"2027-05-31",prior:"f6a4580133e485c2308cbfaeb9e476f2b2857e8675a476cffc5ca63296a08895",
       note:"Maauimala on avoinna vain kesäkuukausina. Altaalla ja allasalueella oleskelu kaupungin ilmoittamien aukioloaikojen ulkopuolella on kielletty. Kesän 2027 aukioloaikoja ei ole vielä julkaistu."},
-    {id:"fi-tampereen-maauimala",name:"Tampereen Maauimala",code:"837",
-      url:"https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/tampereen-maauimala",
-      proof:"4e0cb1d0ae7952b850ee818e08064249c4ab304e8aecf4efaf9876f165b9da5f",
-      through:"2027-02-28",prior:"954ca485b11d732829491e38436d57010c968d61ca96a588d6a77ecfb4e8389b",
-      currentPrior:["177b2a0fc7f054144ffbaf82d3c929a27a466e88725707a1962d7da2fe4acef1"],
-      note:"Kaupungin mukaan maauimalan kausi 2026 on päättynyt. Kauden 2027 avaamispäivää ei ole vielä vahvistettu. Uintikeskuksen sisäaltaiden aukiolo on erillinen."},
     {id:"fi-tapioland",name:"Tapioland",code:"208",url:"https://tapiontupa.fi/nae-ja-koe/tapioland/",
       proof:"db0a831770334cd637023e17a8d7c31f0d1237317926d3e25574d75df41092c6",
       through:"2027-02-28",prior:"f6a4580133e485c2308cbfaeb9e476f2b2857e8675a476cffc5ca63296a08895",
       note:"Julkaistu maauimalan kesäkausi 2026 päättyi 5.8.2026. Uutta kautta ei ole ilmoitettu. Tapion Tuvan ravintolan aukioloajat eivät koske allasaluetta."}
   ].map(({note,...review})=>({...review,environment:"outdoor",entry:"- - - - - - -",entryLabel:"Sisäänpääsy maauimalaan",
     sessions:[{label:"Maauimala, kausisulku",times:"- - - - - - -",waterOpen:true,notes:[note]}]})),
+  {
+    // The operator's current visitor page still describes the completed
+    // 2026 season. The adopted city decision (§ 83, 6.7.2026) confirms the
+    // 2027 season, not ordinary daily hours. Keep the two sources separate
+    // and publish only the period of confirmed closure before opening.
+    id:"fi-tampereen-maauimala",name:"Tampereen Maauimala",code:"837",environment:"outdoor",
+    url:"https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/tampereen-maauimala",
+    proof:"4e0cb1d0ae7952b850ee818e08064249c4ab304e8aecf4efaf9876f165b9da5f",
+    supplement:{url:"https://tampere.cloudnc.fi/fi-FI/Viranhaltijat/Liikunta_ja_nuorisojohtaja/Uimahallien_poikkeukselliset_aukioloajat(514106)",
+      proof:"328ab939a420b87c69076dd817e69927e5ea6ce3a6a3ac5b8af9f39a2b0e5d08"},
+    through:"2027-05-06",prior:"e37c5f3b1fa972c4fbb3a0ed5b954556e5ec25bb3a585bfbd3ec1dd72a6b7ffe",
+    additionalPrior:["954ca485b11d732829491e38436d57010c968d61ca96a588d6a77ecfb4e8389b","177b2a0fc7f054144ffbaf82d3c929a27a466e88725707a1962d7da2fe4acef1"],
+    entry:"- - - - - - -",entryLabel:"Sisäänpääsy maauimalaan",
+    sessions:[{label:"Maauimala, kausisulku",times:"- - - - - - -",waterOpen:true,useSupplement:true,
+      notes:["Kaupungin päätöksen 6.7.2026 (§ 83) mukaan maauimalan kesäkausi on 7.5.–26.9.2027. Päivittäisiä aukioloaikoja ei ole vielä vahvistettu tällä sivulla. Uintikeskuksen sisäaltaiden aukiolo on erillinen."]}],
+  },
   {
     id:"fi-keinonkankaan-maauimala",name:"Keinonkankaan maauimala",code:"791",environment:"outdoor",
     url:"https://www.suomi.fi/palvelut/palvelupiste/keinonkankaan-maauimala-rantsila-siikalatvan-kunta/900211d4-8a02-4c46-981d-3e813e17483f",

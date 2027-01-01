@@ -1,3 +1,6 @@
+import {icelandJanuaryClasses} from "./iceland-january-classes.mjs";
+import {icelandJanuaryMunicipalClasses} from "./iceland-january-municipal-classes.mjs";
+import {icelandJanuaryTemperatures} from "./iceland-january-temperature.mjs";
 import {icelandLateOperatorFacts} from "./iceland-late-operator-facts.mjs";
 // Dated, section-specific observations. The recurring check requires the same
 // operator, venue and complete visible article before updating its date.
@@ -144,6 +147,8 @@ export const icelandOperatorAmenities = [
   },
   // Municipal programme names the on-site exercise classes for 60+; no current 2027 timetable asserted.
   {"sectionId":"is-sundlaug-budardals","destination":["Sundlaugin í Búðardal","Dalabyggð","3811","Sundlaugin í Búðardal","Miðbraut 8b, 370 Búðardalur","outdoor",false],"website":"https://dalir.is/ithrottamidstodin-i-budardal/","url":"https://dalir.is/ithrottir-og-tomstundir/eldri-borgarar/","checkedAt":"2026-12-31T17:01:00.000Z","digest":"ecca44e995a50d13c7b1d54953e6cc62404bc661b2fe99620ead55a334339a63","amenities":{"classes":"Líkamsræktartímar: Lína verður með líkamsræktartíma í nýju Íþróttamiðstöðinni í Búðardal alla mánudaga og miðvikudaga kl. 14:30 fyrir 60+."},"visitLinkTitle":"Líkamsræktartímar 60+ í íþróttamiðstöðinni – staðfestið nýjustu dagskrá hjá Dalabyggð","visitProof":"Líkamsræktartímar: Lína verður með líkamsræktartíma í nýju Íþróttamiðstöðinni í Búðardal"},
+  ...icelandJanuaryClasses,
+  ...icelandJanuaryMunicipalClasses,
   ...icelandLateOperatorFacts,
   {"sectionId":"is-kria-fargufa","destination":["Kría fargufa","Kría fargufa","0000","Kría fargufa","Við bryggjuna í Gufunesi, 112 Reykjavík","mixed",true],"website":"https://www.kriafargufa.is/","url":"https://www.kriafargufa.is/","checkedAt":"2026-12-31T14:30:19.831Z","digest":"5354ba4094c4a6a6ce9e98c7b4f9dc65e6368e66fc3f4426c3bcc993db5a649d","amenities":{"relaxArea":"Á útisvæði Kríunnar eru útistólar"},"visitLinkTitle":"Algengar spurningar um aðstöðu og opnun","visitProof":"Á útisvæði Kríunnar eru útistólar"},
   {
@@ -572,11 +577,14 @@ export const icelandOperatorAmenities = [
     amenities: { babysim: "Börn eldri en 12 ára eru velkomin í valdar heilsulindir" },
     absent: ["babysim"],
   },
+  // Hotel camping admission explicitly names separate hot tubs beside pool and sauna.
+  {"sectionId":"is-reykjanes-isafjardardjupi","destination":["Reykjanes Ísafjarðardjúpi","","4803","Reykjanes Ísafjarðardjúpi","Reykjanesi, 401 Ísafirði (dreifbýli)","outdoor",false],"website":"https://laug.is/laug/reykjanes-isafjardardjupi","url":"https://rnes.is/camping/","checkedAt":"2027-01-01T00:18:53.364Z","digest":"44715a969b85441b11567e3491918184a620faad84c94219b1033f5b75cc1843","unknownPrior":{"hotTub":{"url":"https://rnes.is/wellness/","checkedAt":"2026-12-10T21:30:00.000Z"}},"amenities":{"hotTub":"The showers are open to all our camping guests as well as the geothermal swimming pool that is one of a kind, along with tha old green sauna and our hot tubs."},"amenityGuidance":{"hotTub":"Rekstraraðili nefnir heita potta ásamt sundlauginni og gufubaðinu fyrir gesti tjaldsvæðisins. Aðgangur annarra daggesta, staðsetning pottanna og gjald eru ekki staðfest."},"visitLinkTitle":"Tjaldsvæðisgestir – heitir pottar og sund","visitProof":"The showers are open to all our camping guests as well as the geothermal swimming pool that is one of a kind, along with tha old green sauna and our hot tubs."},
   // Separately booked company or group exercise; not an included spa-day class.
   {"sectionId":"is-hreyfing-spa","destination":["Hreyfing Spa","Hreyfing","0000","Hreyfing Spa","Álfheimum 74, 104 Reykjavík","mixed",false],"website":"https://www.hreyfing.is/gjafakort/spa-adgangur/","url":"https://www.hreyfing.is/thjonusta/vidburdir/","checkedAt":"2026-12-31T16:54:50.000Z","digest":"677879dcc2ef521f41ddf612c66e2574466cd3aa33860362ceb4f24338fb4736","unknownPrior":{"classes":{"url":"https://www.hreyfing.is/gjafakort/spa-adgangur/","checkedAt":"2026-12-08T00:00:00.000Z"}},"amenities":{"classes":"Njóttu þess að koma með hópinn þinn til okkar í hressandi hóptíma og notalega slökun í Hreyfing spa."},"visitLinkTitle":"Bókaðir hóptímar fyrir fyrirtæki og hópa – ekki staðfest innifalið í almennum spa-aðgangi","visitProof":"heilsutengdar lausnir fyrir fyrirtæki og hópa."},
 ];
 
 export const icelandOperatorPools = [
+  ...icelandJanuaryTemperatures,
   // The national pool directory names the exact 10 × 25 m main pool; the
   // separate operator-linked sundlaugar.is venue description corroborates ca. 30°C.
   {"sectionId":"is-sundlaugin-hrafnagili","destination":["Sundlaugin Hrafnagili","","6513","Sundlaugin Hrafnagili","Skólatröð 1, 605 Akureyri (dreifbýli)","outdoor",false],"website":"https://www.esveit.is/eyjafjardarsveit/thjonusta/ferdathjonusta/sundlaug-eyjafjardarsveitar","url":"https://laug.is/laug/sundlaugin-hrafnagili","checkedAt":"2026-12-31T19:05:10.928Z","digest":"fac1e3ac11ccc9b7adeeb3a9de5a4bcc0096ecaa45ba6462dfc0dbefda8c5718","pools":[{"name":"25 m laug","kind":"lap","length":25,"temperatureApproximate":30,"proof":"Aðal sundlaugin er 10 x 25 metrar með um 30° heitu vatni."}]},

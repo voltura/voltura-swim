@@ -2,6 +2,16 @@
 // A validTo limit keeps a term-specific offering from becoming a standing amenity.
 export const swimOrganiserReviews = [
   {
+    market:"dk",facilityId:"dk-svoemmehallen-i-gudenaacenteret",sectionId:"dk-svoemmehallen-i-gudenaacenteret",key:"babysim",
+    destination:["Svømmehallen i Gudenåcenteret","","766","Svømmehallen i Gudenåcenteret","Kirkevej 10, 7160 Tørring","indoor",false],
+    website:"https://gudenaacenteret.dk/svoemmehal/",
+    url:"https://www.toerring-if.dk/svomning/#tilmeld",
+    checkedAt:"2027-01-01T00:02:42.436Z",validTo:"2027-04-30",
+    digest:"cb1e3b5a1b479262d4208b989207d2b7d3b2477349fc47fd467a226094070331",
+    proof:"Svøm. 26/27 Babysvøm 0 - 24 mdr Mandag 16.00-16.30 400 DKK 24-08-2026 - 30-04-2027",
+    guidance:"Tørring IF's tilmeldingsoversigt for sæsonen 2026/27 viser babysvømning for 0–24 måneder i Gudenåcenteret med en ledsagende voksen. Mandag kl. 16–16.30, sidste sæsondato 30. april 2027. Kontrollér plads og aktuelt kontingent hos klubben. Dette er ikke offentlig åbningstid.",
+  },
+  {
     market:"dk",facilityId:"dk-kongeaabadet",sectionId:"dk-kongeaabadet",key:"babysim",
     destination:["Kongeåbadet","Akturum","621","Kongeåbadet","Idrætsvej 3, 6580 Vamdrup","indoor",false],
     website:"https://akturum.dk/kongeabadet/priser/",
@@ -2921,4 +2931,5 @@ export const swimOrganiserReviews = [
     digest: "10cfcf364dae30f17c12c2b6c7d4dc5344904b54bae70ac8864fac0b421b81da",
     guidance: "Hangon kaupungin ohjattu Junior Lifesaver 10–13-vuotiaille 14.1.–11.2.2027 sekä viiden kerran vesijuoksutreeni 18.2.–18.3.2027 (to klo 16.30–17.15). Ilmoittaudu kaupungin sivulta; tarkista hinta ja vapaat paikat.",
   },
+  {"market":"ax","facilityId":"ax-karingsund-resort","sectionId":"ax-karingsund-resort","key":"classes","destination":["Käringsund Resort – utepooler","Käringsund Resort & Conference","043","Käringsund Resort – utepooler","Käringsundsvägen 194, 22270 Eckerö","outdoor",true],"website":"https://www.karingsund.ax/aktiviteter/bastu-bad-chillax","url":"https://www.karingsund.ax/aktiviteter/veckoprogram","checkedAt":"2027-01-01T00:20:17.843Z","validTo":"2027-08-07","digest":"51dc2a82932263585ad6577d146328e34861d37fb544675eb119cc78d9ac6bfc","proof":"Yoga med Teresa. Yogan sker utomhus vid fint väder och anpassas efter gruppen. Samling kl. 10:15 vid receptionen.","guidance":"Resortens publicerade veckoprogram 25 juni–7 augusti 2027 omfattar ledd yoga på land. Pass utan angivet pris är gratis för resortens gäster; avgiftsbelagda aktiviteter förhandsbokas i receptionen. Kontrollera tillträde, dagsprogram och eventuell avgift före besöket. Detta är inte vattengymnastik eller poolens öppettid."},
 ];

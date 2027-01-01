@@ -62,11 +62,11 @@ function snapshot(review) {
 }
 
 test("reviewed Finnish visitor facts fill only the identified section, with the original proof date", () => {
-  // Include all actual visitor reviews on this date; later tests retain
-  // their historical midday clock for date-specific behaviours.
-  const now = "2026-12-31T23:59:59.999Z";
+  // Review each venue just after its latest reviewed source, without moving
+  // independent historical date-boundary tests into the future.
   const ids = new Set();
   for (const review of finnishVisitorReviews) {
+    const now = new Date(Math.max(Date.parse("2026-12-31T23:59:59.999Z"), ...review.entries.map(entry => Date.parse(entry.checkedAt) + 1))).toISOString();
     const { facility, section, catalogue } = snapshot(review);
     // A site may have two independently reviewed sections. Hold the
     // sibling's own review here to verify this section cannot change it.

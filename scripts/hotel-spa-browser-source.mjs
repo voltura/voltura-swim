@@ -27,6 +27,16 @@ const sources = new Map([
     contentApis: ["page_visibility", "theme_settings", "seo_metadata", "site_content", "spa_packages"]
       .map(path => havsbadenPublicApi + path),
   }],
+  ["https://hotellhavsbaden.se/spa/spabaren", {
+    marker: "h1", title: "Spabaren",
+    shellTitle: "Hotell Havsbaden | Spahotell nära Stockholm i Roslagen",
+    contentApis: ["page_visibility", "theme_settings", "seo_metadata", "site_content"]
+      .map(path => havsbadenPublicApi + path),
+  }],
+  ["https://sensespa.se/en", {
+    marker: "h1", title: "Sense Spa",
+    shellTitle: "Sense Spa Luleå | Day spa with relaxation pool, saunas and lounge",
+  }],
   [kallanRelaxUrl, { marker: "section p", title: "Daggäster är välkomna" }],
 ]);
 

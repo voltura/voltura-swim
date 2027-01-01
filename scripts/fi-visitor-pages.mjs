@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 import { readNordicVisitorDocument } from "./nordic-visitor-document.mjs";
 import { stGeorgeEventFingerprint, stGeorgeEventUrl } from "./fi-st-george-events.mjs";
 import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
+import { paaluCafeDirectoryFingerprint, tgCafeDirectoryFingerprint } from "./fi-operator-cafe-directory.mjs";
 import { reviewSlot, weeklyReviewSlots } from "./nordic-review-slots.mjs";
 import { stableFinnishTariffSlots } from "./fi-stable-tariff-slots.mjs";
 import { finnishVisitorReviews } from "./fi-reviewed-visitor-facts.mjs";
@@ -52,7 +53,9 @@ export function finnishVisitorPages(market, facility, checkedAt, planning = fals
 export function applyFinnishVisitorPage(page, section, data, checkedAt) {
   if (page.skyPool) return applySkyPoolPage(section, data, checkedAt);
   const { entry, review } = page;
-  const digest = entry.pdf ? createHash("sha256").update(data).digest("hex") :
+  const digest = entry.paaluCafe ? paaluCafeDirectoryFingerprint(data, page.url, entry.paaluCafe) :
+    entry.tgCafePanel ? tgCafeDirectoryFingerprint(data, page.url, entry.tgCafePanel).digest :
+    entry.pdf ? createHash("sha256").update(data).digest("hex") :
     entry.panel ? finnishAccordionArticle(data, page.url, entry.panel).digest :
     page.sectionId === "fi-st-george-care" && page.url === stGeorgeEventUrl ? stGeorgeEventFingerprint(data, page.url).digest :
     nordicPageFingerprint(data, page.url).digest;

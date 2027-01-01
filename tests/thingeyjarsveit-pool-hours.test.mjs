@@ -86,6 +86,18 @@ test("Changed primary or shared municipality keeps per-venue last-good hours and
         url: "https://www.northiceland.is/en/experiences/bathing-wellness/swimming-pools/laugar-swimming-pool",
         checkedAt: "2026-12-30T05:53:47.684Z",
       };
+      // Independent, dated Janus classes are neither public swimming
+      // hours nor a renewal of either municipal timetable.
+      const programme = {
+        url: "https://www.janusheilsuefling.is/heilsuefling/thingeyjarsveit-laugar",
+        checkedAt: "2027-01-01T00:05:55.953Z",
+      };
+      assert.equal(expected.sections[0].amenities.classes.available,null);
+      expected.sections[0].amenities.classes = {
+        available: true, source: programme,
+        guidance: "Janus heilsuefling býður skipulagða styrktar- og þolþjálfun í íþróttamiðstöðinni. Sérskráning og skilmálar hjá Janusi; venjulegur sundmiði staðfestir ekki aðgang.",
+      };
+      expected.sections[0].visit.links.push({title:"Janus heilsuefling – æfingaáætlun og skráning",url:programme.url});
       const pools = expected.sections[0].pools;
       Object.assign(pools[0], { temperatureApproximate: 30, temperatureSource });
       pools.push(

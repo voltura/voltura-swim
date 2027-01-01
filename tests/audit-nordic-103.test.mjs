@@ -154,7 +154,7 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
       if (linkOnly) {
         const linkedReviews = seed.market === "dk" ? [...reviews, ...danishDestinationAmenities] : reviews;
         const extra = linkedReviews.filter(other => other.sectionId === review.sectionId && other.visitLinkTitle &&
-          !links.some(link => link.url === other.url)).filter((other, index, list) => list.findIndex(first => first.url === other.url) === index).map(other => ({ title: other.visitLinkTitle, url: other.url }));
+          Date.parse(other.checkedAt) <= Date.parse(observed) && !links.some(link => link.url === other.url)).filter((other, index, list) => list.findIndex(first => first.url === other.url) === index).map(other => ({ title: other.visitLinkTitle, url: other.url }));
         assert.deepEqual(section.visit.links, [...links, ...extra]);
       }
       if (review.note) {
@@ -174,7 +174,7 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
         } else assert.deepEqual(section.visit.notes, [review.note]);
         const linkedReviews = seed.market === "dk" ? [...reviews, ...danishDestinationAmenities] : reviews;
         const extra = linkedReviews.filter(other => other.sectionId === review.sectionId && other.visitLinkTitle &&
-          !links.some(link => link.url === other.url)).filter((other, index, list) => list.findIndex(first => first.url === other.url) === index).map(other => ({ title: other.visitLinkTitle, url: other.url }));
+          Date.parse(other.checkedAt) <= Date.parse(observed) && !links.some(link => link.url === other.url)).filter((other, index, list) => list.findIndex(first => first.url === other.url) === index).map(other => ({ title: other.visitLinkTitle, url: other.url }));
         assert.deepEqual(section.visit.links, extra.length ? [...links, ...extra] : links);
         assert.deepEqual(section.sources.visit, { url: review.url, checkedAt: review.checkedAt });
         section.visit.notes = ["Independent visitor note."];
@@ -197,6 +197,33 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
     }
   });
 }
+
+test("Farsø membership link is withheld until its observed time and pinned to the exact hall", () => {
+  const owner = denmark.facilities.find(f => f.id === "dk-dronning-ingrid-hallerne");
+  const entry = { facility: owner, section: owner.sections[0] };
+  const draft = structuredClone(owner), section = draft.sections[0];
+  const rule = danishVisitorReviews.find(r => r.sectionId === section.id &&
+    r.url === "https://www.farsoemotionsklub.dk/" && r.amenities?.gym);
+  assert.ok(rule);
+  section.amenities.gym = { available: null };
+  section.visit.links = section.visit.links.filter(link => link.url !== rule.url);
+  const old = new Date(Date.parse(rule.checkedAt)-1).toISOString();
+  applyNordicVisitorReview("dk",draft,section,entry,old);
+  assert.ok(!section.visit.links.some(link=>link.url===rule.url));
+  assert.equal(section.amenities.gym.available,null);
+  const incorrect = structuredClone(draft);
+  incorrect.sections[0].address = "Different address";
+  applyNordicVisitorReview("dk",incorrect,incorrect.sections[0],entry,rule.checkedAt);
+  assert.ok(!incorrect.sections[0].visit.links.some(link=>link.url===rule.url));
+  assert.equal(incorrect.sections[0].amenities.gym.available,null);
+  const priorVisit = structuredClone(section.visit.notes);
+  const priorOwner = structuredClone(section.sources.visit);
+  assert.ok(applyNordicVisitorReview("dk",draft,section,entry,rule.checkedAt));
+  assert.ok(section.visit.links.some(link=>link.url===rule.url && link.title===rule.visitLinkTitle));
+  assert.deepEqual(section.amenities.gym,{available:true,source:{url:rule.url,checkedAt:rule.checkedAt},guidance:rule.amenityGuidance.gym});
+  assert.deepEqual(section.visit.notes,priorVisit);
+  assert.deepEqual(section.sources.visit,priorOwner);
+});
 
 test("Only the exact historical springboard observation loses its unsupported tower claim", () => {
   for (const [id, review] of Object.entries(danishBoardReviews)) {

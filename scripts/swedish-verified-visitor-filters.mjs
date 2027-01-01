@@ -4,6 +4,7 @@ import { bookVisitProductRows } from "./swedish-day-pass-hours.mjs";
 import { collectVerifiedWater } from "./swedish-verified-water.mjs";
 import { normal } from "./stockholm.mjs";
 import { facilityPageText } from "./visitor-amenities.mjs";
+import { hotelSpaBrowserSource } from "./hotel-spa-browser-source.mjs";
 
 const hidden = "[hidden],[aria-hidden=true i],[inert],template,noscript,script,style";
 const accessibleNote = "Multibassängen har hissplan ner i vattnet och ett tillgänglighetsanpassat omklädningsrum.";
@@ -68,6 +69,58 @@ const vocoSpa = {
   pageTitle: "Spa, Pool & Sauna in Kista, Stockholm | voco Stockholm - Kista", title: "SPA & Gym",
 };
 const reviewed = new Map([
+  ["hotell-havsbaden-grisslehamn", [
+    { key: "cafe", url: "https://hotellhavsbaden.se/spa/spabaren", render: true, cacheDaily: true,
+      region: "body", title: "Spabarenrefections & snacks", pageTitle: "Spabaren | Hotell Havsbaden Grisslehamn", rowSelector: "p",
+      proof: [/^Mackor, sallader, snacks, drinkar och smoothies — serverat mitt i spaupplevelsen[.] Slå dig ner mellan baden och unna dig en paus[.]$/u,
+        /^I Spabaren möts härliga smaker och avkoppling[.].+Allt serveras direkt i spat så du kan njuta utan att kläs om[.]$/u],
+      note: "Hotell Havsbaden har en spabar med bland annat smörgåsar, sallader, snacks och smoothies. Maten serveras i spabaren och loungen, inte i bassängerna.",
+      linkTitle: "Havsbadens spabar och meny" },
+  ]],
+  ["sense-spa-lulea", [
+    { key: "cafe", url: "https://sensespa.se/en", render: true, cacheDaily: true,
+      title: "Sense Spa", pageTitle: "Sense Spa Luleå | Day spa with relaxation pool, saunas and lounge", rowSelector: "p,li",
+      proof: [/^Rest with a view over Luleå[.] Fruit and water are provided, and the bar serves smoothies, cava and beer[.]$/u],
+      note: "Sense Spa erbjuder frukt och vatten i relaxloungen samt en bar med bland annat smoothies. Kontrollera serveringstider.",
+      linkTitle: "Sense Spas relaxlounge och bar" },
+  ]],
+  ["the-winery-hotel-rooftop-pool", [
+    { key: "cafe", url: "https://www.thewineryhotel.se/wine-food/rooftop-bar", region: "body",
+      title: "WINERY ROOFTOP BAR", pageTitle: "Winery Rooftop Bar | The Winery Hotel", rowSelector: "p",
+      proof: [/^Här kan du njuta av ett glas vin, framställt i hotellets vineri i lobbyn eller på den egna toskanska vingården Terreno, medan du ser solen gå ner över hustaken[.] I takbaren serveras även utvalda drinkar, öl, cider, goda alkoholfria drycker och lättare mat[.]/u,
+        /^Poolen är enbart öppen för hotellets gäster[.] Det bästa sättet att njuta av vår rooftop pool är därför att checka in och göra besöket till en hotellvistelse[.]/u],
+      note: "Winery Rooftop Bar serverar lättare mat och dryck vid takpoolen. Kontrollera takbarens öppettider; bad i poolen är endast för hotellgäster.",
+      linkTitle: "Winery Rooftop Bar" },
+  ]],
+  ["riverton-serenity-spa", [
+    { key: "cafe", url: "https://www.riverton.se/paket-och-erbjudanden-i-goteborg/afternoon-tea-spa", region: "body",
+      title: "Afternoon Tea & Spa", pageTitle: "Afternoon Tea & Spa på söndagar i Göteborg | Hotel Riverton", rowSelector: "p,li",
+      proof: [/^Kombinera Afternoon Tea med avkoppling i vårt fina Serenity Spa & Gym[.] Börja eller avsluta med vår Afternoon Tea som serveras från kl[.] 15:00 på söndagar i View Skybar & Restaurant på våning 12[.]$/u,
+        /^Afternoon Tea$/u, /^Dagspa i Serenity Spa & Gym$/u],
+      note: "På söndagar kan Rivertons dagspa bokas med Afternoon Tea i View Skybar & Restaurant. Serveringen sker i restaurangen, inte inne i spat.",
+      linkTitle: "Rivertons Afternoon Tea & Spa" },
+  ]],
+  ["strand-hotel-visby-relax", [
+    { key: "cafe", url: "https://www.strandhotel.se/skraddarsydda-konferenspaket/",
+      title: "Konferenspaket Gotland", pageTitle: "Konferenspaket Gotland - Skräddarsytt | Strand Hotel i Visby", rowSelector: "p",
+      proof: [/^För er som vill avsluta dagen i vår relax med pool och bastu går det att boka till[.] Det finns även möjlighet att få ost och charkbricka serverad till relaxen[.]/u],
+      note: "Strand Hotel erbjuder ost- och charkbricka serverad till relaxen vid förbokad konferens. Ingen ordinarie servering i relaxen är bekräftad.",
+      linkTitle: "Strand Hotels förbokade relaxservering" },
+  ]],
+  ["carlia-spa-club-lagoon", [
+    { key: "cafe", url: "https://www.carlia.com/sv/vibe-gym",
+      title: "Vibe Gym", pageTitle: "Vibe Gym i Uddevalla | Hotellgym på Carlia Hotel & Resort | Carlia", rowSelector: "p",
+      proof: [/^Byt vardagstempo mot hotellkänsla, spa och middag mitt i veckan[.] Skyline Weekday passar dig som vill checka in, träna i Vibe Gym, varva ner i Spa Club Lagoon och avsluta dagen med en 3-rätters middag på Pub 1803[.]$/u],
+      note: "Carlia erbjuder Skyline Weekday med hotellvistelse, Spa Club Lagoon och middag på Pub 1803. Servering inne i Lagoon är inte bekräftad.",
+      linkTitle: "Carlia Skyline Weekday" },
+  ]],
+  ["hogberga-gard-havsspa", [
+    { key: "classes", url: "https://hogberga.se/konferens/aktiviteter/yoga/", region: "body",
+      title: "Yoga med njutsikt", pageTitle: "Yoga med njutsikt - Högberga Gård", rowSelector: "p",
+      proof: [/I en stilla yoga-session kommer ni ner i varv samtidigt som vi får i gång blodcirkulationen och tillåter oss att vara här och nu[.] Efter passet tar ni på era morgonrockar och går ner till Högberga Havs-SPA för att riktigt koppla av och njuta tillsammans innan middagen[.]$/u],
+      note: "Högberga Gård erbjuder förbokad konferensyoga följd av besök i Havs-SPA. Inget ordinarie drop-in-pass är bekräftat.",
+      linkTitle: "Högbergas konferensyoga" },
+  ]],
   ["marholmen-spa", [
     { key: "gym", url: "https://marholmen.se/aktiviteter/gym/",
       region: "body", identitySelector: "h1", title: "Gym", rowSelector: "p",
@@ -925,7 +978,17 @@ export async function collectVerifiedSwedishFilters(facility, previous, stamp, f
   for (const rule of rules) {
     if (rule.destination && (facility.operator !== "First Camp" ||
         !base.website?.startsWith("https://firstcamp.se/destinationer/" + rule.destination + "/"))) continue;
-    const checked = await tryOptional(rule.url, async () => confirmed(await fetchOfficial(rule.url), rule));
+    // Render the two exact client-side menu sources only when their prior
+    // independently verified evidence is due. Reuse the original timestamp.
+    const priorValue = previous?.id === base.id ? previous.amenities?.[rule.key] : undefined;
+    const age = Date.parse(stamp) - Date.parse(priorValue?.source?.checkedAt);
+    const cached = rule.cacheDaily && priorValue?.available === true && priorValue.source?.url === rule.url &&
+      age >= 0 && age < 23 * 60 * 60_000 && previous?.visit?.notes.includes(rule.note) &&
+      previous.visit.links.some(link => link.url === rule.url);
+    const checked = cached ? undefined : await tryOptional(rule.url, async () => {
+      const html = await fetchOfficial(rule.url);
+      return confirmed(rule.render ? await (hotelSpaBrowserSource(rule.url, html) ?? html) : html, rule);
+    });
     // Remove a temporary override when the operator clears the status.
     // On download failure, preserve the last verified status and its timestamp.
     if (checked && rule.closedWhile && !checked.some(line => rule.closedWhile.test(line))) continue;

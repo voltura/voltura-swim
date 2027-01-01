@@ -26,6 +26,7 @@ import { isReviewedDanishFederationPopup } from "./danish-federation-pool-review
 import { hasReviewedPanels, includeReviewedPanels } from "./nordic-reviewed-panels.mjs";
 import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
 import { selfossRestArticle, selfossRestFingerprint } from "./iceland-selfoss-rest-source.mjs";
+import { brammingFitnessUrl, brammingFitnessArticle } from "./danish-bramming-fitness-source.mjs";
 
 const smia = "https://www.indrefosen.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/";
 const farsoe = "https://farsoehallerne.dk/dronning-ingrid-hallerne/svoemmehallen";
@@ -183,6 +184,7 @@ function kjolnesTourismFingerprint(html,url){
 }
 
 export function reviewedArticleFingerprint(html, url) {
+  if (url === brammingFitnessUrl) return brammingFitnessArticle(html, url);
   if (url === selfossRestArticle) return selfossRestFingerprint(html, url);
   // Kulturbadet publishes its named kiosk article without a title tag.
   // Require the exact canonical identity, heading and swimming-ticket
