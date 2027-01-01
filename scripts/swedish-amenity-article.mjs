@@ -1,6 +1,6 @@
 import { load } from "cheerio";
 import { reviewedFilterArticles } from "./reviewed-filter-articles.mjs";
-import { swedishAmenityReviews } from "./swedish-amenity-reviews.mjs";
+import { swedishAmenityReviews, swedishPartialAccessNotes } from "./swedish-amenity-reviews.mjs";
 import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
 
 export function swedishAmenityArticle(html, url) {
@@ -32,5 +32,11 @@ export function swedishAmenityArticle(html, url) {
   return nordicPageFingerprint($.html(), url);
 }
 
-export const { pages: swedishAmenityPages, refreshSweden: refreshSwedishAmenities } =
-  reviewedFilterArticles(swedishAmenityReviews, swedishAmenityArticle, "swedishAmenities");
+const amenities = reviewedFilterArticles(swedishAmenityReviews, swedishAmenityArticle, "swedishAmenities");
+const partialAccess = reviewedFilterArticles(swedishPartialAccessNotes, swedishAmenityArticle, "swedishAmenities");
+export const swedishAmenityPages = (...args) => [...amenities.pages(...args),...partialAccess.pages(...args)];
+export async function refreshSwedishAmenities(...args) {
+  const changed=await amenities.refreshSweden(...args);
+  const noted=await partialAccess.refreshSweden(...args);
+  return changed||noted;
+}

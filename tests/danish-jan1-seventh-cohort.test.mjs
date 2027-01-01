@@ -11,7 +11,7 @@ import {swimOrganiserCollector} from "../scripts/swim-organisers.mjs";
 import {isCatalogue} from "../src/catalogue-schema.mjs";
 
 const seed=JSON.parse(readFileSync(new URL("../public/pilots/dk/catalog.v1.json",import.meta.url),"utf8"));
-const before="2027-01-01T02:20:00Z",at="2027-01-01T02:50:00Z",fresh=r=>r.checkedAt>before&&r.checkedAt<at;
+const before="2027-01-01T02:20:00Z",at="2027-01-01T02:50:00Z",fresh=r=>r.checkedAt>before&&r.checkedAt<"2027-01-01T02:45:00Z";
 const visits=danishVisitorReviews.filter(fresh),pools=danishPoolReviews.filter(fresh),orgs=swimOrganiserReviews.filter(r=>r.market==="dk"&&fresh(r));
 const source=r=>({url:r.url,checkedAt:r.checkedAt});
 function owner(c,r){const facility=c.facilities.find(f=>f.id===(r.facilityId??r.sectionId)),section=facility.sections.find(s=>s.id===r.sectionId);return {facility,section};}

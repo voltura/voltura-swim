@@ -22,6 +22,19 @@ const sunndalPlan="https://pub.framsikt.net/2027/sunndal/bm-2027-2027-2030";
 export const sunndalTariffUrl=sunndalPlan+"#/generic/summary/feesmanagemant?scrollTo=t-16";
 const aurskogPlan="https://pub.framsikt.net/2027/nyeaurskog-holand/bm-2027-okonomiplan_2027-2030_kommunestyrets_vedtak";
 export const bjorkebadetTariffUrl=aurskogPlan+"#/generic/summary/feesmanagemant?scrollTo=t-43";
+const voldaPlan="https://pub.framsikt.net/2027/volda/bm-2027-2027-2030";
+export const voldabadetTariffUrl=voldaPlan+"#/generic/summary/feesmanagemant?scrollTo=t-185";
+const sunnfjordPlan="https://pub.framsikt.net/2027/sunnfjord/bm-2027-aaboeh2027_2030";
+export const fordeOnlineTariffUrl=sunnfjordPlan+"#/generic/summary/feesmanagemant?scrollTo=t-184";
+export const fordeSaunaTariffUrl=sunnfjordPlan+"#/generic/summary/feesmanagemant?scrollTo=t-181";
+const fordeProfile={
+  plan:sunnfjordPlan,planLink:sunnfjordPlan+"#/home",municipal:"https://www.sunnfjord.kommune.no/aktuelt-fra-kommunen/kommunestyret-har-vedteke-budsjett-og-okonomiplan-for-2027-2030.37851.aspx",
+  heading:"Kommunestyret har vedteke budsjett og økonomiplan for 2027–2030",
+  adoption:"Kommunestyret vedtok årsbudsjettet og økonomi- og handlingsplanen for 2027–2030 i møtet 17. desember, i samsvar med framlegget frå kommunedirektøren.",
+  title:"Årsbudsjett, økonomi- og handlingsplan 2027-2030",subtitle:"Sunnfjord kommune",
+  columns:["Gebyr","Eining","Sats 2026","Sats 2027","Endring i kr","Endring i %"],
+};
+const fordeOnlineScope=[["t-177","Symjehall, nettkjøp"],["t-172","Symjehall"],["t-169","Ekstrautstyr"],["t-167","Idrettsdel - Førdehuset"]];
 const profiles=new Map([[surnadalTariffUrl,{
   plan,municipal:"https://www.surnadal.kommune.no/aktuelt/okonomi-og-handlingsplan-2027-2030.19805.aspx",
   heading:"Økonomi- og handlingsplan 2027 - 2030",
@@ -100,6 +113,19 @@ const profiles=new Map([[surnadalTariffUrl,{
   section:"t-43",label:"Bjørkebadet ",table:"feemangementcitylevel-3846-11096",
   caption:"Betalingsregulativ",trendColumn:6,
   columns:["Gebyr","Enhet","Sats 2026","Sats 2027","Endring i kr","Endring i %","Trendpil","Merknad"],
+}],[voldabadetTariffUrl,{
+  plan:voldaPlan,municipal:"https://www.volda.kommune.no/aktuelt/vedteken-okonomiplan-2027-2030-og-arsbudsjett-2027.207068.aspx",
+  heading:"Vedteken økonomiplan 2027–2030 og årsbudsjett 2027",
+  adoption:"Kommunestyret vedtok økonomiplanen for 2027–2030 og årsbudsjettet for 2027 i møtet 17. desember 2026.",
+  title:"Økonomiplan 2027-2030 og Årsbudsjett 2027",subtitle:"Vedtatt i kommunestyret 17.12.2026 - Sak 102/26",
+  parentSection:"t-183",parentLabel:"Voldabadet",section:"t-185",label:"Dagskort",
+  table:"feemangementcitylevel-7969-24223",caption:"Betalingssatsar",trendColumn:6,
+  columns:["Gebyr","Eining","Sats 2026","Sats 2027","Endring i kr","Endring i %","Trendpil","Merknad"],
+}],[fordeOnlineTariffUrl,{
+  ...fordeProfile,section:"t-184",label:"Offentleg bading",table:"feemangementcitylevel-5511-15859",
+  scopeChain:[["t-181","Badstue"],...fordeOnlineScope],
+}],[fordeSaunaTariffUrl,{
+  ...fordeProfile,section:"t-181",label:"Badstue",table:"feemangementcitylevel-5511-15908",scopeChain:fordeOnlineScope,
 }]]);
 export const framsiktTariffUrls=[...profiles.keys()];
 const clean=t=>t.normalize("NFC").replace(/\s+/gu," ").trim();
@@ -131,8 +157,17 @@ export function framsiktTariffEvidence(url,municipalHtml,title,chapterHtml,table
     }
   }
   if(p.supportingPdf&&supportingDigest!==p.supportingPdf.digest)reject();
-  const c=load(chapterHtml),section=c("section").filter((_,n)=>c(n).attr("tooltiptext")===p.label);
+  const c=load(chapterHtml),section=c("section").filter((_,n)=>c(n).attr("tooltiptext")===p.label&&
+    (!p.scopeChain||c(n).attr("id")===p.section));
   const reference=section.find("div[type=table][dataid]");
+  if(p.scopeChain){
+    // Førdehuset publishes identically named tariff subsections for
+    // different sales channels. Verify the complete preceding section
+    // chain, not merely the matching label or an unrelated pool.
+    const scope=section.prevAll("section[tooltiptext]").slice(0,p.scopeChain.length);
+    if(scope.length!==p.scopeChain.length||!same(scope.map((_,n)=>[[c(n).attr("id"),c(n).attr("tooltiptext")]]).get(),p.scopeChain)||
+      scope.toArray().some((n,i)=>hidden(c,n)||c(n).find("[role=heading]").filter((_,h)=>clean(c(h).text())===p.scopeChain[i][1]).length!==1))reject();
+  }
   if(p.parentSection){
     const parent=section.prevAll("section[tooltiptext]").first();
     if(parent.length!==1||parent.attr("id")!==p.parentSection||parent.attr("tooltiptext")!==p.parentLabel||hidden(c,parent[0])||
@@ -146,10 +181,28 @@ export function framsiktTariffEvidence(url,municipalHtml,title,chapterHtml,table
      !Array.isArray(table.column)||table.column.length!==p.columns.length||
      !same(table.column.map(x=>[x.title,x.field]),p.columns.map((x,i)=>[x,"column"+i]))||
      !Array.isArray(table.data)||!table.data.length||table.data.length>100)reject();
-  const rows=table.data.map(row=>p.columns.map((_,i)=>{
+  const rows=table.data.map((row,rowIndex)=>p.columns.map((_,i)=>{
     const html=row?.["column"+i];
     if(typeof html!=="string"||html.length>2000)reject();
-    const cell=load(html,null,false),span=cell("span");
+    const cell=load(html,null,false);
+    // Volda places a decorative info icon beside two named age labels;
+    // Førdehuset does likewise for the unclaimed family discount.
+    // Review only the visibly published tariff and Merknad fields; the
+    // tooltip's executable attributes and IDs must never be serialized.
+    const tooltipLabel=i===0?(url===voldabadetTariffUrl?["Baby 0-2 år","Born 3-17 år"][rowIndex]:
+      url===fordeOnlineTariffUrl&&rowIndex===2?"Familie":undefined):undefined;
+    if(tooltipLabel){
+      const outer=cell.root().children("span.content2.left"),tip=outer.children("span.grid-tooltip"),
+        anchor=tip.children("a.kendo-tooltip-style"),icon=anchor.children("img.margin-right5");
+      if(outer.length!==1||cell.root().children().length!==1||outer.children().length!==1||
+        tip.length!==1||tip.children().length!==1||tip.attr("data-role")!=="tooltip"||clean(tip.text())||
+        anchor.length!==1||anchor.children().length!==1||anchor.attr("href")!=="javascript:void(0)"||
+        icon.length!==1||icon.attr("alt")!=="info"||icon.attr("src")!=="images/icon-tooltip.png"||
+        hidden(cell,outer[0])||hidden(cell,tip[0]))reject();
+      tip.remove();
+      if(clean(outer.text())!==tooltipLabel)reject();
+    }
+    const span=cell("span");
     if(i===p.trendColumn){
       if(cell.root().children().length!==1||!cell.root().children().is("span.content2.left")||clean(cell.root().text()))reject();
       return "";

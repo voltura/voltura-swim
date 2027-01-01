@@ -1,5 +1,27 @@
+import {fordeSaunaTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
+import {rjukanAccessUrl,rjukanAccessProof} from "./norwegian-rjukan-access.mjs";
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  // Named sauna ticket under the Førdehuset pool's own online
+  // admission chapter, in the current adopted municipal tariff.
+  {sectionId:"no-fordehuset-svommehall",website:"https://fordehuset.no/symjehallen",
+    destination:["Førdehuset svømmehall","Førdehuset svømmehall","4647","Førdehuset svømmehall","Angedalsvegen 5","indoor",false],
+    url:fordeSaunaTariffUrl,checkedAt:"2027-01-01T03:09:23.726Z",until:"2027-12-30T23:00:00Z",
+    framsiktTariff:true,digest:"b18bb896fff68ff247cf37737558db52085cf59068775d9145d9d82019ae9b06",
+    amenities:{sauna:"Badstue Vaksen Alle"},amenityGuidance:{sauna:"Kommunens vedtatte gebyrliste for 2027 har egen badstubillett under Førdehusets svømmehall. Avklar aktuelle åpningstider og om badstubillett kreves separat ved ditt besøk."}},
+  {sectionId:"no-rjukanbadet",website:"https://rjukanbadet.no/",
+    destination:["Rjukanbadet","Rjukanbadet","4026","Rjukanbadet","Svaddevegen 6, 3660 Rjukan","mixed",false],
+    url:rjukanAccessUrl,checkedAt:"2027-01-01T03:07:49.788Z",
+    rjukanAccess:true,digest:"c94b6f59dd0aaf757957a66815f2bf7a296b2fc9e837b8799708a21e19bdce55",
+    amenities:{accessible:rjukanAccessProof},amenityGuidance:{accessible:"Operatøren oppgir stolheis til velvære-, ute- og idrettsbassenget og tilrettelagt garderobe med toalettheis, stellebord og utlån av rullestol. Avklar hjelpemidlenes aktuelle tilgjengelighet før besøk."}},
+  // Local official destination listing identifies the bath's physical
+  // sauna independently of the municipal opening programme.
+  {sectionId:"no-froya-svommehall",website:"https://www.froya.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/froyahallene/svommehall/",
+    destination:["Frøya svømmehall","Frøya kommune","5014","Frøya svømmehall","Rådhusgata 15, 7260 Sistranda","indoor",false],
+    url:"https://visitfroya.no/opplevelser/sv%C3%B8mmehallen",checkedAt:"2027-01-01T03:00:49.238Z",
+    digest:"9c94886d08d7a8d77c7ac70774909f4d7b6eb94876b7d193415065a3e569af7c",
+    amenities:{sauna:"Her finner du et moderne badeanlegg med 25-meters basseng, barnebasseng og badstue."},
+    amenityGuidance:{sauna:"Visitfrøya oppgir badstue i svømmehallen. Avklar om badstuen er i drift og tilgjengelig under ditt besøk; terapibadet har en separat stengningsmelding."}},
   {sectionId:"no-vardo-svommehall",website:"https://www.vardo.kommune.no/tjenester/kultur-idrett-og-fritid/idrettsanlegg/svommehall",
     destination:["Vardø svømmehall","Vardø kommune","5634","Vardø svømmehall","Kirkegata 4, 9950 Vardø","indoor",false],
     url:"https://www.vardo.kommune.no/snarveier/apningstider",

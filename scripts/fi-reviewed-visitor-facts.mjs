@@ -3,6 +3,66 @@
 import {stGeorgeEventProof} from "./fi-st-george-events.mjs";
 
 export const finnishVisitorReviews = [
+  { section: "fi-levi-hotel-spa", name: "Levi Hotel Spa", code: "261",
+    environment: "indoor", address: "Levintie 1590, 99130 Sirkka",
+    website: "https://www.levihotelspa.fi",
+    entries: [
+      // Water World Levi's official 3 December 2026 visitor PDF names the
+      // fitness pool's exact 20 m lane; independent current HTML confirms.
+      // Keep other basins' already sourced temperature measurements.
+      { url: "https://www.levihotelspa.fi/wp-content/uploads/2026/10/LeviHotelSpaResort_Water_World_info_A4_FI.pdf",
+        checkedAt: "2027-01-01T03:04:39.566Z",
+        digest: "1b869205a98e6a06065e4c991119750bc2307e6dc4580c251238027621506824",
+        // The visitor PDF prohibits jumping into pools. This is a rule,
+        // not proof that no physical diving platform exists.
+        pdf: true, geometry: true, sectionId: "fi-levi-hotel-spa", leviFitnessLane: true },
+      { url: "https://www.levi.fi/info/palvelut/esteeton-levi/",
+        checkedAt: "2027-01-01T03:05:40.702Z",
+        digest: "005eb750b61f4a187777400c6bcc1ef563f2ef0914e4085106993facfa553564",
+        amenities: { accessible: true },
+        amenityNotes: { accessible: "Water World Levin etuovi on esteetön, sivu- ja takaovilla luiskat. Etualtaaseen pääsee kiinteällä allashissillä, kuntouintialtaaseen luiskalla suihkupyörätuolilla avustajan kanssa. Suihkupyörätuoli lainattavissa. EU-vammaiskortilla (A) avustaja maksutta; tarkista pukuhuonejärjestelyt etukäteen." } },
+    ] },
+
+  { section: "fi-kimmel-spa-joensuu", name: "Kimmel Spa", code: "167",
+    environment: "indoor", address: "Itäranta 1, 80100 Joensuu",
+    website: "https://www.sokoshotels.fi/hotellit/joensuu/original-sokos-hotel-kimmel/kylpyla",
+    entries: [
+      // Hotel's own Finnish event text is available at this localized URL.
+      // Organizer's two Liveto listings independently identify this exact
+      // address and spa. The programme is an advance-booked package, not an
+      // ordinary weekly aquatic class.
+      { url: "https://www.sokoshotels.fi/et/uudised/12298-kimmelin-hyvinvointipaivat",
+        checkedAt: "2027-01-01T02:58:21.657Z",
+        digest: "470c1f5c946b889149f6821b7c604021654a7019950c8de5c2d24a6ec2451e16",
+        sectionId: "fi-kimmel-spa-joensuu", courseValidTo: "2027-03-07",
+        amenities: { classes: true },
+        amenityNotes: { classes: "Kimmelin erikseen varattavat hyvinvointipäivät 17.1. ja 7.3.2027: ohjattu aamujooga 10–11.15, yin-jooga ja äänimaljarentoutus 13–14.30, spa-käynti 14.30–16.30. Sisältää brunssin; ei säännöllinen allasjumppa eikä tavallinen kylpylälippu." } },
+      // The pool equipment installer identifies the exact 2022 spa
+      // delivery and the accessibility lift; no claim that all basins
+      // or sauna rooms support the same transfer.
+      { url: "https://pool4youpro.fi/referenssi/kimmel-spa/",
+        checkedAt: "2027-01-01T03:00:58.947Z",
+        digest: "7bf88b4252e08c1fc0309402c6b3b411c2cea4d174b285d331e763bdedae98a2",
+        amenities: { accessible: true },
+        amenityNotes: { accessible: "Kylpylän tekniikan toimittaja vahvistaa, että Kimmel Spahan toimitettiin vuonna 2022 esteettömyyttä parantava allasnostin. Varmista hotellilta nostimen käyttö, mitkä altaat ovat saavutettavia ja mahdollinen avustajan tarve." } },
+    ] },
+
+  { section: "fi-sotkamon-talviuintipaikka", name: "Sotkamon talviuintipaikka", code: "765",
+    environment: "outdoor", address: "Niemeläntie 1 A, 88600 Sotkamo",
+    website: "https://www.sotkamo.fi/vapaa-aika-ja-liikunta/liikuntapalvelut/liikuntapaikat/talviuintipaikka/",
+    entries: [
+      // Municipality's 20 May 2025 demolition notice states the old sauna
+      // building was replaced by changing rooms and WC. Its opening notice
+      // confirms that replacement, and current access is to those rooms.
+      // https://www.sotkamo.fi/uutiset/niemelantien-vanha-saunarakennus-puretaan-viikolla-21/
+      // https://www.sotkamo.fi/uutiset/sotkamon-kunnan-uusi-talviuintipaikka-avautuu-1-10/
+      { url: "https://www.sotkamo.fi/vapaa-aika-ja-liikunta/liikuntapalvelut/liikuntapaikat/talviuintipaikka/",
+        checkedAt: "2027-01-01T02:57:15.576Z",
+        digest: "425b43e7b29458c0eeff3725c68ef5a74cffa3837b33b92a86d000c4e68f5e70",
+        amenities: { sauna: false },
+        amenityNotes: { sauna: "Vanha saunarakennus purettiin toukokuussa 2025. Tilalle avattiin 1.10.2025 uusi talviuintipaikka, jonka rakennuksessa on miesten ja naisten pukuhuoneet sekä WC, ei saunaa." } },
+    ] },
+
   { section: "fi-mynamaen-uimahalli", name: "Mynämäen uimahalli", code: "503",
     environment: "indoor", address: "Virastotie 1, 23100 Mynämäki",
     website: "https://api.lipas.fi/v1/sports-places/505823",
@@ -311,6 +371,12 @@ export const finnishVisitorReviews = [
           { name: "Vastavirta-allas", kind: "leisure", add: true, temperature: [32, 32] },
           { name: "Hyppyallas", kind: "diving", add: true, temperature: [32, 32] },
         ] },
+      // The public Sporttiallas card opens its paired inline details.
+      // It identifies a 25 m swim lane (2.5 m wide), not the basin length.
+      { url: "https://www.flamingospa.fi/tutustu-kylpylaan/vesipuisto/",
+        checkedAt: "2027-01-01T02:47:34.045Z",
+        digest: "b1ad759b1a095f1d63289f0a2a2653ee66a791b15de95557099e1dde59672d5a",
+        flamingoSportLane: true, geometry: true },
       { url: "https://www.flamingospa.fi/en/sports/",
         checkedAt: "2026-12-30T04:33:03.091Z",
         digest: "2afc042ebe5e25e707cbca7e7395257569aa80681ae433b7e00527b50cb2552f",
@@ -336,6 +402,16 @@ export const finnishVisitorReviews = [
     code: "091", environment: "indoor", address: "Mannerheimintie 50, 00260 Helsinki",
     website: "https://www.foreverclub.fi/toimipisteet/helsinki/toolo/",
     entries: [
+      // The hotel operator identifies Forever Töölö on its lower level
+      // and the daily restaurant/bar in the same building. The restaurant
+      // accepts outside visitors; the pool's separate membership remains.
+      // https://finland.ihg.com/crowne-plaza-helsinki-hesperia/
+      // Its dedicated restaurant page explicitly invites coffee-only visitors.
+      { url: "https://finland.ihg.com/crowne-plaza-helsinki-hesperia/ravintola-baari/",
+        checkedAt: "2027-01-01T03:11:36.361Z",
+        digest: "839d78aedf3bd627731f393af2af9abb47c7128b335c173a3993d2598ccc35db",
+        amenities: { cafe: true },
+        amenityNotes: { cafe: "Samassa hotellirakennuksessa on katukerroksen Hesperia Restaurant & Bar, jossa voi käydä myös kahvilla ilman hotellimajoitusta. Ei allasalueen kahvila; tarkista ravintolan omat aukioloajat." } },
       { url: "https://www.foreverclub.fi/toimipisteet/helsinki/toolo/",
         checkedAt: "2026-12-30T04:25:54.414Z",
         digest: "849a3dc13a55ce02fe5fc246183b63b8a1c35e2ac4a09aabe9df813c6b13ba97",
@@ -2455,6 +2531,24 @@ export const finnishVisitorReviews = [
     code: "091", environment: "indoor", address: "Lönnrotinkatu 4, 00120 Helsinki",
     website: "https://www.stgeorgehelsinki.com/care/spa-and-gym",
     entries: [
+      // The operator identifies the same spa's 8 m pool and distinct
+      // cold plunge. These physical details do not confer public access.
+      { url: "https://www.stgeorgehelsinki.com/private-parties-at-st-george-sare-spa",
+        checkedAt: "2027-01-01T02:44:23.340Z",
+        digest: "e1a11e6fdaa76e6751d72843dd0d52ff6da49e2f0c5a699ae8819e9b5829e681",
+        geometry: true, sectionId: "fi-st-george-care", inventory: [],
+        pools: [
+          { name: "Uima-allas", kind: "leisure", add: true, measuredLength: 8 },
+          { name: "Kylmäallas", kind: "leisure", add: true },
+        ] },
+      // The hotel's own dated maintenance notice does not overlap any of
+      // the four listed public Moonlight Swim sessions. It changes no
+      // general access condition or gym opening.
+      { url: "https://www.stgeorgehelsinki.com/",
+        checkedAt: "2027-01-01T02:44:23.608Z",
+        digest: "a2eece7e84c620078e1fc8f13c3d9da5ed0d4d24f30af105c1eba4b1f708259f",
+        plannedNotice: { from: "2027-02-22", to: "2027-02-26",
+          text: "St. George Care -kylpylä on suljettu vuosihuollon vuoksi 22.–26.2.2027. Kuntosalin käyttöä ei ole ilmoitettu suljettavaksi. Tarkista tiedot hotellilta." } },
       { url: "https://www.stgeorgehelsinki.com/care/spa-etiquette-and-cancellations",
         checkedAt: "2026-12-30T06:51:38.232Z",
         digest: "00526d53bdbd1cbbf82cddfa76c6d41741e4800dc8bedc0d4793529978d54263",

@@ -65,6 +65,34 @@ export function reviewedFilterArticles(reviews, article, adapter) {
       for (const r of bySection.get(section.id) ?? []) {
         if (r.market !== market || !matches(r, facility, section) || !(Date.parse(r.checkedAt) <= Date.parse(checkedAt))) continue;
         const { key, url, validTo } = r;
+        // An explicitly reviewed partial-access note is not a filter.
+        // Preserve the operator's actionable warning without promoting
+        // wheelchair access or changing another source's evidence date.
+        if (r.noteOnly) {
+          if (key !== "visitor" || market !== "se" || !datesCover(r,today) || !r.guidance || !r.linkTitle) continue;
+          if (seed) {
+            const target = seed.get(section.id);
+            if (!target || !matches(r,target.f,target.s)) continue;
+          }
+          const visit = section.visit ?? {notes:[],links:[]};
+          const notes = visit.notes ?? [], links = visit.links ?? [];
+          const visitSource = section.sources?.visit;
+          if (!notes.includes(r.guidance) || !links.some(l=>l.url===url)) {
+            section.visit = {
+              ...visit, notes:[...new Set([...notes,r.guidance])],
+              links:links.some(l=>l.url===url)?links:[...links,{url,title:r.linkTitle}],
+            };
+            // Only own an otherwise empty visit record; never restamp
+            // unrelated existing visitor information.
+            if (!visitSource && !notes.length && section.sources)
+              section.sources.visit={url,checkedAt:r.checkedAt};
+            changed=true;
+          }
+          if (slots.get(market).get(url) !== slot || visitSource?.checkedAt === checkedAt) continue;
+          if (!pending.has(url)) pending.set(url,[]);
+          pending.get(url).push({section,review:r});
+          continue;
+        }
         const current = section.amenities[key];
         if (!datesCover(r, today)) {
           // A rebuilt section can still carry yesterday's last-known result.
@@ -116,7 +144,11 @@ export function reviewedFilterArticles(reviews, article, adapter) {
       });
       if (!verified) continue;
       for (const { section, review } of entries) {
-        section.amenities[review.key] = { ...section.amenities[review.key], source: { url, checkedAt } };
+        if (review.noteOnly) {
+          if (section.sources?.visit?.url === url && section.visit?.notes?.length === 1 &&
+              section.visit.notes[0] === review.guidance)
+            section.sources.visit={url,checkedAt};
+        } else section.amenities[review.key] = { ...section.amenities[review.key], source: { url, checkedAt } };
       }
       changed = true;
     }

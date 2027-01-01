@@ -2,6 +2,9 @@ import { isDeepStrictEqual } from "node:util";
 import { finnishPlaces } from "./finnish-places.mjs";
 import { finnishVisitorReviews } from "./fi-reviewed-visitor-facts.mjs";
 import { recordNordicPoolReview } from "./nordic-reviewed-pools.mjs";
+import { recordFlamingoSportLane } from "./fi-flamingo-sport-lane.mjs";
+import {recordLeviFitnessLane} from "./fi-levi-fitness-lane.mjs";
+import {dateIn} from "./finnish-pool-hours-shared.mjs";
 
 function sameAddress(section, review) {
   if ((section.address ?? null) === review.address) return true;
@@ -96,24 +99,34 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
     const prior = section.amenities[key];
     const note = entry.amenityNotes?.[key];
     const guidance = key === "classes" ? entry.classGuidance : note;
+    // A named dated course/event is not a permanent amenity. It may add
+    // a bound only to its own exact reviewed section and never extend that
+    // bound on rechecks or overwrite an independently established activity.
+    const courseEnd = entry.courseValidTo;
+    if (courseEnd !== undefined && (!available || !["classes", "babysim"].includes(key) ||
+        entry.sectionId !== section.id || !/^\d{4}-\d{2}-\d{2}$/u.test(courseEnd) ||
+        !Number.isFinite(Date.parse(courseEnd)) || dateIn({checkedAt}) > courseEnd ||
+        prior?.validTo && prior.validTo !== courseEnd)) continue;
     // Older class proofs often omitted that visitors follow the exercise
     // on screen. Only annotate the same operator's untimed class record.
-    const addGuidance = guidance && prior?.available === available && !prior.validTo && prior.note === note &&
+    const addGuidance = !courseEnd && guidance && prior?.available === available && !prior.validTo && prior.note === note &&
       !prior.guidance && prior.source?.url === entry.url &&
       Date.parse(prior.source.checkedAt) <= Date.parse(entry.checkedAt);
     const missing = prior?.available == null && !prior?.source && !prior?.note && !prior?.guidance &&
       !prior?.validTo && !(key === "accessible" && section.sources.accessibility);
-    const sameProof = prior?.available === available && prior.note === note && !prior.validTo &&
+    const sameProof = prior?.available === available && prior.note === note &&
+      (courseEnd ? prior.validTo === courseEnd : !prior.validTo) &&
       prior.guidance === guidance && renewing(prior.source);
     // An explicitly reviewed obsolete description may be amended without
     // broad source replacement. Exact old proof + complete field identity
     // protect newer, independently recorded amenity information.
     const priorAmenity = entry.priorAmenities?.[key];
-    const amend = priorAmenity && priorAmenity.available === available &&
+    const amend = !courseEnd && priorAmenity && priorAmenity.available === available &&
       isDeepStrictEqual(prior, priorAmenity) &&
       Date.parse(priorAmenity.source?.checkedAt) < Date.parse(entry.checkedAt) && Boolean(note);
     if (missing || addGuidance || sameProof || amend) {
-      section.amenities[key] = { ...prior, available, source, ...(note && { note }), ...(guidance && { guidance }) };
+      section.amenities[key] = { ...prior, available, source, ...(courseEnd && { validTo: courseEnd }),
+        ...(note && { note }), ...(guidance && { guidance }) };
       changed = true;
     }
   }
@@ -128,6 +141,8 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
     changed = true;
   }
   if (entry.pools && recordNordicPoolReview(section, entry, source, rechecked)) changed = true;
+  if (entry.flamingoSportLane && recordFlamingoSportLane(section, entry, source, rechecked)) changed = true;
+  if (entry.leviFitnessLane && recordLeviFitnessLane(section, entry, source, rechecked)) changed = true;
   return changed;
 }
 

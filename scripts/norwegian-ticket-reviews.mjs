@@ -1,10 +1,41 @@
+import {senjaAdmissionUrl,senjaAdmissionProofs} from "./norwegian-senja-admission.mjs";
 import {melkarnTariffUrl} from "./norwegian-melkarn-tariff.mjs";
 import {kippermoenAdmissionUrl} from "./norwegian-kippermoen-admission.mjs";
-import {surnadalTariffUrl,bomloTariffUrl,nesTariffUrl,rakkestadTariffUrl,vardoTariffUrl,sunndalTariffUrl,bjorkebadetTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
+import {surnadalTariffUrl,bomloTariffUrl,nesTariffUrl,rakkestadTariffUrl,vardoTariffUrl,sunndalTariffUrl,bjorkebadetTariffUrl,voldabadetTariffUrl,fordeOnlineTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
 import {sonSpaPriceReview,svettSjoPriceReview} from "./norwegian-son-spa-prices.mjs";
 import {rjukanPriceReview} from "./norwegian-rjukan-price.mjs";
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const norwegianTicketReviews = [
+  // The council adopted the plan in its proposed form on 17 December.
+  // These are web-purchase ordinary tickets; the reception and family
+  // discount tables have separate conditions and are not inferred.
+  {sectionId:"no-fordehuset-svommehall",website:"https://fordehuset.no/symjehallen",
+    destination:["Førdehuset svømmehall","Førdehuset svømmehall","4647","Førdehuset svømmehall","Angedalsvegen 5","indoor",false],
+    url:fordeOnlineTariffUrl,checkedAt:"2027-01-01T03:10:37.464Z",until:"2027-12-30T23:00:00Z",
+    framsiktTariff:true,digest:"d8f9bcbcdce0c3b6afee3217eb9205d2d4782bf55fbc89bb7937c7043128a08d",
+    proofs:["Kommunestyret vedtok årsbudsjettet og økonomi- og handlingsplanen for 2027–2030 i møtet 17. desember","Offentleg bading","Born 2 - 16 år/student","Born under 2 år","Honnør","Vaksen"],
+    offer:{title:"Vedtatte billettpriser 2027",scope:"Offentlig bading · nettkjøp",
+      prices:["Voksen 100 kr","Barn 2–16 år/student 65 kr","Honnør 80 kr","Barn under 2 år gratis"],
+      terms:["Kommunestyret vedtok budsjettet 17. desember 2026. Disse prisene gjelder nettkjøp; kjøp i resepsjonen kan ha andre priser. Se Førdehuset for familieordninger og øvrige vilkår."]}},
+  // Named public Folkebadet in Finnsnes only: rural Senja swimming
+  // pools are operated by separate volunteer organizations.
+  {sectionId:"no-finnsnes-folkebad",website:"https://www.senja.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng-og-apningstid/",
+    destination:["Folkebadet Finnsnes","Senja kommune","5530","Folkebadet Finnsnes","Øvre Hamna 48, 9300 Finnsnes","indoor",false],
+    url:senjaAdmissionUrl,checkedAt:"2027-01-01T03:07:48.967Z",until:"2027-12-30T23:00:00Z",
+    senjaAdmission:true,digest:"1f5b2a1e9cb43156dc72720501743af8d70cbed09e3abd4007aac037d2ec0fca",proofs:senjaAdmissionProofs,
+    offer:{title:"Vedtatte billettpriser 2027",scope:"Folkebadet Finnsnes · offentlig bading",
+      prices:["Voksen 85 kr","Barn 40 kr","Honnør/student 60 kr","10 klipp: voksen 760 kr / barn under 16 år 310 kr / honnør/student 520 kr"],
+      terms:["Kommunestyret vedtok gebyrregulativet 17. desember 2026, sak 105/2026. Se Folkebadet for aldersgrenser og øvrige vilkår; andre basseng i Senja kan ha egne priser."]}},
+  // Adopted Volda budget, municipal case 102/26, not the old
+  // 2026 visitor price article; only the named ordinary daily passes.
+  {sectionId:"no-voldabadet",website:"https://www.volda.kommune.no/voldabadet/aktuelt/opningstider-2026.202677.aspx",
+    destination:["Voldabadet","Volda kommune","1577","Voldabadet","Joplassvegen 1, 6103 Volda","indoor",false],
+    url:voldabadetTariffUrl,checkedAt:"2027-01-01T03:04:24.201Z",until:"2027-12-30T23:00:00Z",
+    framsiktTariff:true,digest:"0adad644e0a3d086eda3d0e993fb138bf5c3b901fdae2b65bf89dbd25ac18d34",
+    proofs:["Vedtatt i kommunestyret 17.12.2026 - Sak 102/26","Dagskort","Sats 2027","Baby 0-2 år","Born 3-17 år","Born under 12 år må vere saman med vaksen","Vaksen 18-67 år"],
+    offer:{title:"Vedtatte billettpriser 2027",scope:"Offentlig bading · dagskort",
+      prices:["Voksen 18–67 år 140 kr","Barn 3–17 år 100 kr","Baby 0–2 år 50 kr (inkludert badebleie)","Honnør fra 68 år og student 120 kr"],
+      terms:["Kommunestyret vedtok årsbudsjettet 17. desember 2026, sak 102/26. Barn under 12 år må være sammen med voksen. Se Voldabadet for øvrige vilkår og adgang."]}},
   // The actual 16 December municipal fee decision explicitly freezes
   // swimming hall prices at their 2026 level, rather than adopting the
   // proposed increases. The separately published named hall lists them.

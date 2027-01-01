@@ -24,7 +24,30 @@ const vattenhuset = [
     .map(name => ({ name, length, reading, minimum: id === "saltskog" })),
 }]);
 
-const sources = new Map([
+const sourceEntries = [
+  ["skara-sommarland-vattenpark", {
+    url: "https://www.sommarland.se/tips-information/sakerhet",
+    title: "Trygghet & Säkerhet", identitySelector: "h2", rowSelector: "p",
+    // The operator's waterpark safety guide sets one nominal heating target
+    // for the pools and explicitly says actual water temperature varies.
+    readings: ["Vågpoolen", "Övre Sagopool", "Mellan Sagopool"].map(name => ({
+      name, approximate: true,
+      reading: /^· Poolerna är uppvärmda till (\d{2}) grader, temperaturen kan variera beroende på väder[.] · Vi förbehåller oss rätten att stänga av delar eller hela vattenparken/u,
+    })),
+  }],
+  ["kvidinge-friluftsbad", {
+    url: "https://astorp.se/uppleva-och-gora/turism/hemester.html",
+    title: "Hemester", pageTitle: "Hemester - Åstorp", rowSelector: "p.font-normal",
+    // The municipal tourism guide groups the three pools and publishes
+    // their 25–26°C operating range; do not reduce it to one fixed reading.
+    readings: [
+      { name: "25-metersbassängen", length: 25 },
+      { name: "Barn- och undervisningsbassängen" }, { name: "Plaskdammen" },
+    ].map(pool => ({
+      ...pool, approximateRange: true,
+      reading: /^På Kvidinge Friluftsbad finns en 25-metersbassäng, en barn- och undervisningsbassäng och en plaskdamm för de minsta barnen[.]Temperaturen i badet är mellan (\d{2}) och (\d{2}) grader[.]$/u,
+    })),
+  }],
   ["kustparksbadet", {
     url: "https://www.gotlandsidrottscenter.se/tr%C3%A4na/simhallen-21361321",
     title: "Vår simhall", pageTitle: "Simhallen | Gotlands IdrottsCenter",
@@ -1324,7 +1347,9 @@ const sources = new Map([
         reading: /^Temperaturen är, beroende på väderleken – vi värmer vattnet till (\d{2}) grader[.]$/u },
     ],
   }],
-]);
+];
+const sources = new Map(sourceEntries);
+if (sources.size !== sourceEntries.length) throw new Error("Duplicate reviewed Swedish water facility");
 
 function degrees(lines, rule) {
   // Some hotel templates repeat the same text in desktop and mobile layouts.
@@ -1450,7 +1475,48 @@ async function collectKrokomNominalWater(facility, previous, stamp, fetchOfficia
   } }] };
 }
 
+// The municipality reported on 9 November 2026 that Överkalix's
+// swimming pool had returned to a constant nominal 27°C. The authority
+// subsequently scheduled a new review on 8 February 2027, so this exact
+// historical edition is deliberately not treated as an indefinite policy.
+const overkalixDecision = "https://www.overkalix.se/media/2v5lfa2k/au-2026-11-09-109-141.pdf";
+const overkalixProof = overkalixDecision + "#page=29";
+const overkalixEdition = "226df165b7fdbb7961d9f77359c0ab13a2196d03de3cb6dd0d01512f8c1d7b37";
+const overkalixNote = "Kommunens protokoll 9 november 2026 (§ 124) anger att badhusets simbassäng håller 27 °C. Detta är angiven driftstemperatur, inte en aktuell mätning.";
+export function reviewedOverkalixNominalWater(bytes) {
+  if (!(bytes instanceof Uint8Array) || bytes.byteLength > 1_000_000 ||
+      createHash("sha256").update(bytes).digest("hex") !== overkalixEdition) throw new Error("Unrecognized Överkalix pool temperature decision");
+  return 27;
+}
+async function collectOverkalixNominalWater(facility, previous, stamp, fetchOfficial, trySource) {
+  const section = facility.sections.length === 1 && facility.sections[0];
+  if (!section || section.id !== facility.id || stamp.slice(0,10) > "2027-02-08") return facility;
+  const matches = p => p.name === "Simbassängen" && p.kind === "lap";
+  if (section.pools?.length !== 1 || !matches(section.pools[0]) ||
+      section.website !== "https://www.overkalix.se/kultur-och-fritid/fritidsanlaggningar/badhuset/") return facility;
+  const pool = section.pools[0];
+  if ((pool.temperatureSource?.url && pool.temperatureSource.url !== overkalixProof) || pool.temperatureMinimumSource ||
+      Date.parse(pool.temperatureSource?.checkedAt) > Date.parse(stamp)) return facility;
+  // This is a fixed, signed minutes edition, not a sensor reading. Preserve
+  // its genuine first-observed timestamp rather than re-downloading a
+  // 637 KB document and claiming new evidence every collection cycle.
+  const old = [pool, ...(previous?.id === section.id ? previous.pools ?? [] : [])].find(p =>
+    matches(p) && p.temperatureApproximate === 27 && p.temperatureSource?.url === overkalixProof &&
+    Number.isFinite(Date.parse(p.temperatureSource.checkedAt)) && Date.parse(p.temperatureSource.checkedAt) <= Date.parse(stamp));
+  const read = old ? 27 : await trySource(overkalixDecision, async () => reviewedOverkalixNominalWater(await fetchOfficial(overkalixDecision, "bytes")));
+  if (!read) return facility;
+  const source = old ? old.temperatureSource : { url: overkalixProof, checkedAt: stamp };
+  const newPool = waterProperties(pool, { approximate: true }, 27, source);
+  const visit = section.visit ?? { notes: [], links: [] };
+  const link = { title: "Överkalix kommun – badhusets driftstemperatur", url: overkalixProof };
+  return { ...facility, sections: [{ ...section, pools: [newPool], visit: {
+    ...visit, notes: [...new Set([...visit.notes, overkalixNote])],
+    links: visit.links.some(l => l.url === link.url) ? visit.links : [...visit.links, link],
+  } }] };
+}
+
 export async function collectVerifiedWater(facility, previous, stamp, fetchOfficial, trySource, confirmed) {
+  if (facility.id === "badhuset-overkalix") return collectOverkalixNominalWater(facility, previous, stamp, fetchOfficial, trySource);
   if (krokomNominalWater.has(facility.id)) return collectKrokomNominalWater(facility, previous, stamp, fetchOfficial, trySource);
   const section = facility.sections.length === 1 ? facility.sections[0] : facility.sections.find(item => item.id === facility.id);
   const page = section && sources.get(section.id);

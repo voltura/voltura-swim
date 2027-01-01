@@ -1,5 +1,13 @@
 // Individual basin details as shown on the operator page at the listed review date.
 export const norwegianPoolReviews = [
+  // Municipality's existing-hall inventory names the same Rakkestad
+  // public bath. Its independently sourced weekday temperatures survive.
+  {sectionId:"no-rakkestad-folkebad",website:"https://www.rakkestad.kommune.no/kommunen-var/kultur-og-fritidstilbud/badet",
+    destination:["Rakkestad folkebad","Rakkestad kommune","3120","Rakkestad folkebad","Skoleveien 12, 1890 Rakkestad","indoor",false],
+    url:"https://www.rakkestad.kommune.no/download/18.a771114197625840062655a/1750157386227/Plan%2Bfor%2Bidrett%2Bog%2Bfysisk%2Baktivtet%2B2019%2B-%2B2023.pdf",
+    checkedAt:"2027-01-01T03:00:48.646Z",digest:"c1fc56af381f2f82cbaaee4a50caf926c727bbdc804b3cc0f587477efd495250",pdfPage:26,
+    geometryPrior:[{name:"Svømmebasseng",kind:"teaching"}],
+    pools:[{name:"Svømmebasseng",kind:"teaching",measuredLength:12.5,proof:"Rakkestad bad er et 12,5m basseng som tilbyr undervisning til skolebarn og barnehagebarn på dagtid."}]},
   // Independent hotel-chain statement identifies the already measured
   // Riviera Pool, not the two hot tubs or the cold plunge; keep geometry.
   { sectionId:"no-riviera-pool-wellness",website:"https://hotelriviera.no/en/day-spa",

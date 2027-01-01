@@ -1,4 +1,8 @@
 import { load } from "cheerio";
+import { parseExperiumAnnualAdmission, collectWineryDaycationAdmission, parseStrandbadenMorningAdmission } from "./swedish-resort-public-products.mjs";
+import { parseBarnensGard2027Admission } from "./barnens-gard-2027-admission.mjs";
+import { parseElementsUmeaAdmission } from "./elements-umea-admission.mjs";
+import { parseBillingehusDaySpaAdmission } from "./billingehus-day-spa-admission.mjs";
 import { parseTosselilla2027Admission } from "./tosselilla-2027-admission.mjs";
 import { parseSturebadetMembership } from "./sturebadet-membership-admission.mjs";
 import { hogbyDaySpaService } from "./hogby-day-spa-services.mjs";
@@ -25,6 +29,11 @@ import { cachedBorasApprovedAdmission, collectBorasApprovedAdmission } from "./b
 import { cachedFagerstaApprovedAdmission, collectFagerstaApprovedAdmission } from "./fagersta-adopted-2027-admission.mjs";
 import { cachedOsthammarApprovedAdmission, collectOsthammarApprovedAdmission } from "./osthammar-adopted-2027-admission.mjs";
 
+const resortAdmissionOwners = new Map([
+  ["experiumAnnual", "experium-aventyrsbad"],
+  ["wineryDaycation", "the-winery-hotel-rooftop-pool"],
+  ["strandbadenMorning", "falkenberg-strandbad"],
+]);
 const headings = "h1,h2,h3,h4,h5,h6";
 const defaultRows = "tr,p,li";
 const money = /\b\d[\d\s]*(?:[.,]\d{1,2})?\s*(?:kr\b|kronor\b|SEK\b|:-)/giu;
@@ -367,6 +376,18 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
     values = await collectMonaCourseAdmission(rule, fetchOfficial, today);
   } else if (active && rule.format === "bokaSeCards") {
     values = bokaSeAdmission(await fetchOfficial(rule.url), rule);
+  } else if (active && rule.format === "experiumAnnual") {
+    values = parseExperiumAnnualAdmission(await fetchOfficial(rule.url), rule);
+  } else if (active && rule.format === "wineryDaycation") {
+    values = await collectWineryDaycationAdmission(rule, fetchOfficial);
+  } else if (active && rule.format === "strandbadenMorning") {
+    values = parseStrandbadenMorningAdmission(await fetchOfficial(rule.url), rule);
+  } else if (rule.format === "barnensGard2027") {
+    if (active) values = parseBarnensGard2027Admission(await fetchOfficial(rule.url), rule);
+  } else if (active && rule.format === "elementsUmeaSpa") {
+    values = parseElementsUmeaAdmission(await fetchOfficial(rule.url), rule);
+  } else if (active && rule.format === "billingehusDaySpa") {
+    values = parseBillingehusDaySpaAdmission(await fetchOfficial(rule.url), rule);
   } else if (active && rule.format === "havsbadenDaySpa") {
     values = parseHavsbadenAdmission(await fetchOfficial(rule.url), rule);
   } else if (active && rule.format === "bookVisitLink") {
@@ -434,6 +455,11 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
         }
       } : fetchOfficial;
       const current = await trySource(`${facility.name} admission · ${rule.advertisedAt ?? rule.url}`, () => {
+        const resortAdmissionOwner = resortAdmissionOwners.get(rule.format);
+        if (resortAdmissionOwner && (facility.id !== resortAdmissionOwner || section.id !== resortAdmissionOwner)) throw Error("Incorrect resort admission product attachment");
+        if (rule.format === "barnensGard2027" && (facility.id !== "barnens-gard-vattenland" || section.id !== "barnens-gard-vattenland")) throw Error("Incorrect Barnens Gård admission attachment");
+        if (rule.format === "elementsUmeaSpa" && (facility.id !== "elements-spa-umea" || section.id !== "elements-spa-umea")) throw Error("Incorrect Elements Spa admission attachment");
+        if (rule.format === "billingehusDaySpa" && (facility.id !== "billingehus-elevation-spa" || section.id !== "billingehus-elevation-spa")) throw Error("Incorrect Billingehus day-package attachment");
         if (rule.format === "osthammarAdopted2027") {
           if (section.id !== rule.osthammarVenue) throw Error("Incorrect Östhammar annual tariff attachment");
           const matching = previousSections.get(section.id)?.admission?.filter(offer => offer.url === rule.url && offer.title === rule.title) ?? [];

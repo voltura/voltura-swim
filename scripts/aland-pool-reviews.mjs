@@ -78,4 +78,15 @@ export const alandPoolVisitorReviews=mariebadWebsites.map(website=>({
     proof:"I terapibassängen kan både vattentemperaturen och vattennivån anpassas.",
     prior:{url:"https://handicampen.ax/app/uploads/2025/05/rapport-mariebad.pdf#page=20",checkedAt:"2026-12-11T05:06:00.000Z"},
   },
-}));
+})).concat({
+  sectionId:"ax-havsvidden-poolhus",
+  destination:["Havsviddens poolhus","Havsvidden","065","Havsviddens poolhus","Havsviddsvägen 90, 22340 Geta","indoor",true],
+  website:"https://www.havsvidden.com/sv/information",
+  url:"https://destination.eckerolinjen.se/sv/havsvidden",
+  checkedAt:"2027-01-01T03:06:43.835Z",
+  digest:"3600813c213ed01d767b0b17c373524f8149ebf0beebcd8c2120cd1b63f5035e",
+  amenities:{gym:"Rum för allergiker Gym Fiske Biljard"},
+  amenityGuidance:{gym:"Havsviddens bokningsprofil hos Eckerö Linjen anger gym bland hotellets faciliteter. Gymmets placering, öppettider och eventuell tillgång för poolhusets dagsbesökare behöver bekräftas med hotellet."},
+  visitLinkTitle:"Havsviddens hotellfaciliteter",
+  visitProof:"Rum för allergiker Gym Fiske Biljard",
+});

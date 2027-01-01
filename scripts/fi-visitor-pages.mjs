@@ -1,4 +1,5 @@
 import { finnishAccordionArticle } from "./fi-visitor-accordion.mjs";
+import { flamingoSportLaneFingerprint } from "./fi-flamingo-sport-lane.mjs";
 import { applySkyPoolPage, skyPoolPage } from "./fi-sky-pool.mjs";
 import { finnishTariffFallback } from "./fi-browser-source.mjs";
 import { createHash } from "node:crypto";
@@ -10,6 +11,7 @@ import { syotePuikkariFingerprint } from "./fi-datahub-tourism-product.mjs";
 import { reviewSlot, weeklyReviewSlots } from "./nordic-review-slots.mjs";
 import { stableFinnishTariffSlots } from "./fi-stable-tariff-slots.mjs";
 import { finnishVisitorReviews } from "./fi-reviewed-visitor-facts.mjs";
+import {dateIn} from "./finnish-pool-hours-shared.mjs";
 import { matchesFinnishVisitorReview, matchesFinnishVisitorSite, recordFinnishVisitorFacts } from "./fi-visitor-facts.mjs";
 
 const byFacility = Map.groupBy(finnishVisitorReviews, r => r.facility ?? r.section);
@@ -38,6 +40,7 @@ export function finnishVisitorPages(market, facility, checkedAt, planning = fals
     for (const entry of review.entries) {
       if (!entry.digest || !(Date.parse(entry.digestCheckedAt ?? entry.checkedAt) <= Date.parse(checkedAt)) ||
           (entry.lastAdmission && Date.parse(checkedAt) >= Date.parse(entry.lastAdmission)) ||
+          (entry.courseValidTo && dateIn({checkedAt}) > entry.courseValidTo) ||
           (!planning && !scheduled(entry, checkedAt))) continue;
       const keys = Object.keys(entry.amenities ?? {});
       if (entry.note || entry.plannedNotice) keys.push("visitor");
@@ -54,7 +57,8 @@ export function finnishVisitorPages(market, facility, checkedAt, planning = fals
 export function applyFinnishVisitorPage(page, section, data, checkedAt) {
   if (page.skyPool) return applySkyPoolPage(section, data, checkedAt);
   const { entry, review } = page;
-  const digest = entry.paaluCafe ? paaluCafeDirectoryFingerprint(data, page.url, entry.paaluCafe) :
+  const digest = entry.flamingoSportLane ? flamingoSportLaneFingerprint(data, page.url).digest :
+    entry.paaluCafe ? paaluCafeDirectoryFingerprint(data, page.url, entry.paaluCafe) :
     entry.tgCafePanel ? tgCafeDirectoryFingerprint(data, page.url, entry.tgCafePanel).digest :
     entry.syotePuikkari ? syotePuikkariFingerprint(data, page.url).digest :
     entry.pdf ? createHash("sha256").update(data).digest("hex") :

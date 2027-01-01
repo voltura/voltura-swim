@@ -1361,7 +1361,16 @@
       "url": "https://barnensgard.se/priser-biljetter/",
       "title": "Priser och biljetter",
       "prices": false,
-      "match": "Boka sommarens äventyr"
+      "match": "Priser & biljetter 2027"
+    },
+    {
+      "url": "https://barnensgard.se/priser-biljetter/",
+      "title": "Valfri dag 2027 – förköp",
+      "format": "barnensGard2027",
+      "heading": "Valfri dag",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-08-15",
+      "requiredPriceRows": 1
     }
   ],
   "bastad-hotel-skansen-spa": [
@@ -1472,6 +1481,15 @@
       "priceRows": "^(?:Barn/ungdom|Vuxen)",
       "requiredPriceRows": 2,
       "terms": "^Ett årskort gäller under 365 dagar från inköpstillfället"
+    }
+  ],
+  "billingehus-elevation-spa": [
+    {
+      "url": "https://billingehus.com/erbjudanden/hela-dig-hela-dagen/",
+      "title": "Dagspa: Hela dig, hela dagen",
+      "format": "billingehusDaySpa",
+      "heading": "Hela dig, Hela dagen",
+      "requiredPriceRows": 1
     }
   ],
   "billesholms-simhall": [
@@ -2375,6 +2393,40 @@
       "prices": true
     }
   ],
+  "elements-spa-umea": [
+    {
+      "url": "https://clarionhotelumea.try.be/items/696e2421aa3c358f960e7af3/elements-spa-entre",
+      "title": "Ordinarie spaentré",
+      "format": "elementsUmeaSpa",
+      "advertisedAt": "https://clarionhotelumea.try.be/",
+      "heading": "ELEMENTS SPA - ENTRÉ",
+      "requiredPriceRows": 1
+    },
+    {
+      "url": "https://clarionhotelumea.try.be/items/698099cb126c03ce3d0782f6/elements-spa-hotellgast",
+      "title": "Spaentré hotellgäst",
+      "format": "elementsUmeaSpa",
+      "advertisedAt": "https://clarionhotelumea.try.be/",
+      "heading": "ELEMENTS SPA - HOTELLGÄST",
+      "requiredPriceRows": 1
+    },
+    {
+      "url": "https://clarionhotelumea.try.be/items/69809773cf2ebd3b8406e6c3/elements-spa-strawberry-medlem",
+      "title": "Spaentré Strawberry-medlem",
+      "format": "elementsUmeaSpa",
+      "advertisedAt": "https://clarionhotelumea.try.be/",
+      "heading": "ELEMENTS SPA - STRAWBERRY MEDLEM",
+      "requiredPriceRows": 1
+    },
+    {
+      "url": "https://clarionhotelumea.try.be/items/6985b35d6d6ca001580b5108/elements-spa-barnentre",
+      "title": "Spaentré barn",
+      "format": "elementsUmeaSpa",
+      "advertisedAt": "https://clarionhotelumea.try.be/",
+      "heading": "ELEMENTS SPA - BARNENTRÉ",
+      "requiredPriceRows": 1
+    }
+  ],
   "ekangsbadet": [
     {
       "url": "https://surahammar.se/kultur-fritid-och-turism/ekangsbadet/prislista.html",
@@ -2724,6 +2776,15 @@
       "requiredPriceRows": 5
     }
   ],
+  "experium-aventyrsbad": [
+    {
+      "url": "https://www.skistar.com/sv/experium/aventyrsbad-surf/aventyrsbad/",
+      "title": "Experium årsbadkort (enstaka besök separat)",
+      "format": "experiumAnnual",
+      "heading": "Experiumkort – badkort och priser",
+      "requiredPriceRows": 5
+    }
+  ],
   "falkenberg-strandbad": [
     {
       "url": "https://www.strandbaden.se/pool-club-spa/",
@@ -2734,6 +2795,13 @@
       "title": "Boka dagspa",
       "prices": false,
       "advertisedAt": "https://www.strandbaden.se/pool-club-spa/"
+    },
+    {
+      "url": "https://www.strandbaden.se/pool-club-spa/day-retreat/",
+      "title": "Morning Retreat månadskort (30 dagar)",
+      "format": "strandbadenMorning",
+      "heading": "Månadskort på Morning Retreat",
+      "requiredPriceRows": 1
     }
   ],
   "familjebadet-savsjo": [
@@ -10430,6 +10498,15 @@
       "requiredPriceRows": 3,
       "retainLastGoodOnFailure": true,
       "priceRows": "^(?:Måndag[ -]+torsdag|Fredag[ -]+lördag|Söndag):\\s*\\d+ kr\\s*/\\s*person$"
+    }
+  ],
+  "the-winery-hotel-rooftop-pool": [
+    {
+      "url": "https://www.thewineryhotel.se/erbjudanden",
+      "title": "Winery Daycation – dagspaket med rooftop pool",
+      "format": "wineryDaycation",
+      "heading": "Winery Daycation",
+      "requiredPriceRows": 1
     }
   ],
   "tibro-badhus": [
