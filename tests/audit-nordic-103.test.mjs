@@ -343,6 +343,35 @@ for (const catalogue of [denmark, norway, iceland]) {
         const entry = { facility: owner, section: original };
         publicDaySpaAccess(section);
         section.website = id === "is-skeidalaug" ? original.website : rule.website ?? rule.url;
+        if (rule.geometryOelgodPermit) {
+          // The exact approved DK permit extends a separately reviewed
+          // two-basin inventory, not the generic synthetic new URL fixture.
+          assert.equal(id,"dk-oelgod-svoemmehal");
+          const heat={url:"https://www.oelgod-hallerne.dk/svm/nr-du-har-baby-med-i-svmmehallen",checkedAt:"2026-12-30T04:56:05.901Z"};
+          section.sources.poolMeasurements={url:"https://www.oelgod-hallerne.dk/svm/bningstider1",checkedAt:"2026-12-11T09:00:00.000Z"};
+          section.pools=[{name:"25m konkurrencebassin",kind:"lap",length:25,lanes:6},
+            {name:"Børne-/opvarmet bassin",kind:"leisure",temperatureApproximate:33,temperatureSource:heat}];
+          delete section.poolCount;
+          const initial=structuredClone(section),stamp=rule.checkedAt,source={url:rule.url,checkedAt:stamp};
+          const early=new Date(Date.parse(stamp)-1).toISOString();
+          assert.equal(applyNordicPoolReview(market,facility,section,entry,early),false);
+          assert.deepEqual(section,initial);
+          assert.ok(!nordicReviewedArticles(market,facility,early,true).some(page=>page.rules.includes(rule)));
+          assert.equal(applyNordicPoolReview(market,facility,section,entry,stamp),true);
+          assert.deepEqual(section.pools,[{...initial.pools[0],width:12.5,depth:[1.1,2],lanesSource:{url:"https://svomning.dk/haller/hallerne.php",checkedAt:stamp}},
+            {...initial.pools[1],length:12.5,width:6,depth:[0.65,0.8]}]);
+          assert.deepEqual(section.sources.poolMeasurements,source);
+          const comparable=structuredClone(section);comparable.pools=initial.pools;comparable.sources.poolMeasurements=initial.sources.poolMeasurements;
+          assert.deepEqual(comparable,initial);
+          const published=structuredClone(section);
+          assert.equal(applyNordicPoolReview(market,facility,section,entry,stamp),false);
+          assert.deepEqual(section,published);
+          const refreshed=new Date(Date.parse(stamp)+86400000).toISOString();
+          assert.equal(recordNordicPoolReview(section,rule,{url:rule.url,checkedAt:refreshed},true),true);
+          assert.deepEqual(section.pools,published.pools);
+          assert.deepEqual(section.sources.poolMeasurements,{url:rule.url,checkedAt:refreshed});
+          continue;
+        }
         if (rule.saudahallenOutdoorGeometry) {
           // This exact inventory extension depends on the supplier's
           // observation and the existing four independently named basins.

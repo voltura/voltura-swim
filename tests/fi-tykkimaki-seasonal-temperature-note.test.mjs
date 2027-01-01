@@ -1,0 +1,20 @@
+import {readFileSync} from "node:fs";
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {applyFinnishVisitorFacts} from "../scripts/fi-visitor-facts.mjs";
+const fi=JSON.parse(readFileSync(new URL("../public/pilots/fi/catalog.v1.json",import.meta.url),"utf8"));
+test("Tykkimäki's same seasonal plunge basin stays scoped guidance, not a continuous temperature range or duplicate basin",()=>{
+  const f=structuredClone(fi.facilities.find(f=>f.id==="fi-tykkimaen-sauna-kouvola")),s=f.sections[0];
+  const cat={market:"fi",facilities:[f]};
+  applyFinnishVisitorFacts(cat,"2027-01-01T10:37:00Z");
+  const poolBefore=structuredClone(s.pools),amenityBefore=structuredClone(s.amenities);
+  applyFinnishVisitorFacts(cat,"2027-01-01T10:39:00Z");
+  assert.deepEqual(s.pools,poolBefore);
+  assert.deepEqual(s.amenities,amenityBefore);
+  const note=s.visit.notes.find(x=>x.includes("terassin sama pulahdusallas"));
+  assert.match(note,/kesällä \+5 °C.*talvella \+39 °C/u);
+  assert.match(note,/Nämä eivät ole Käyrälammen luonnonveden lämpötiloja/u);
+  const other=structuredClone(fi.facilities.find(f=>f.id==="fi-tykkimaen-sauna-kouvola"));other.sections[0].address="Different venue";
+  applyFinnishVisitorFacts({market:"fi",facilities:[other]},"2027-01-01T10:39:00Z");
+  assert.doesNotMatch(JSON.stringify(other),/terassin sama pulahdusallas/u);
+});

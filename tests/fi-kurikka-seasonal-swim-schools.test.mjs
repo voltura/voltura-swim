@@ -1,0 +1,35 @@
+import {readFileSync} from "node:fs";
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {applyFinnishVisitorFacts} from "../scripts/fi-visitor-facts.mjs";
+const fi=JSON.parse(readFileSync(new URL("../public/pilots/fi/catalog.v1.json",import.meta.url),"utf8"));
+test("Niemenkylä's exact published standing summer swim school is not a confirmed 2027 registration; Närvijoki only historical",()=>{
+  const n=structuredClone(fi.facilities.find(f=>f.id==="fi-niemenkylan-maauimala")),s=n.sections[0];
+  const r=structuredClone(fi.facilities.find(f=>f.id==="fi-narvijoen-maauimala")),rs=r.sections[0];
+  delete s.amenities.classes;delete rs.amenities.classes;
+  applyFinnishVisitorFacts({market:"fi",facilities:[n,r]},"2027-01-01T10:53:00Z");
+  assert.equal(s.amenities.classes.available,true);
+  assert.match(s.amenities.classes.guidance,/julkaistu 2021/u);
+  assert.match(s.amenities.classes.guidance,/kesäisin/u);
+  assert.match(s.amenities.classes.guidance,/2027 päivämääriä tai ilmoittautumista ei ole vielä vahvistettu/u);
+  assert.equal(rs.amenities.classes,undefined);
+  assert.match(JSON.stringify(rs.visit.notes),/1.–11.7.2024.*30.6.–10.7.2025.*heinäkuussa 2026/u);
+  assert.match(JSON.stringify(rs.visit.notes),/2027 uimakoulun järjestämistä.*ei ole vahvistettu/u);
+  delete s.amenities.classes;s.address="Wrong facility";
+  applyFinnishVisitorFacts({market:"fi",facilities:[n]},"2027-01-01T10:53:00Z");
+  assert.equal(s.amenities.classes,undefined);
+});
+test("Legacy exact LIPAS identity with verified corrected address receives only matching scoped proof",()=>{
+  const n=structuredClone(fi.facilities.find(f=>f.id==="fi-niemenkylan-maauimala")),s=n.sections[0];
+  const r=structuredClone(fi.facilities.find(f=>f.id==="fi-narvijoen-maauimala")),rs=r.sections[0];
+  s.website="https://api.lipas.fi/v1/sports-places/98178";
+  s.sources.address={url:"https://kurikka.fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/liikuntapaikat-kaikenikaisille/uimapaikat/maauimalat/niemenkylan-maauimala/",checkedAt:"2026-12-30T04:23:07.314Z"};
+  rs.website="https://api.lipas.fi/v1/sports-places/98169";
+  delete s.amenities.classes;
+  applyFinnishVisitorFacts({market:"fi",facilities:[n,r]},"2027-01-01T10:53:00Z");
+  assert.equal(s.amenities.classes.available,true);
+  assert.match(JSON.stringify(rs.visit.notes),/heinäkuussa 2026/u);
+  delete s.amenities.classes;s.sources.address.checkedAt="2026-12-29T04:23:07.314Z";
+  applyFinnishVisitorFacts({market:"fi",facilities:[n]},"2027-01-01T10:53:00Z");
+  assert.equal(s.amenities.classes,undefined);
+});

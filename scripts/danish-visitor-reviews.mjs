@@ -1,3 +1,4 @@
+import {agerskovSupplierUrl,agerskovSupplierDigest,agerskovSupplierProof} from "./danish-agerskov-supplier.mjs";
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const danishVisitorReviews = [
   {
@@ -3689,6 +3690,95 @@ export const danishVisitorReviews = [
     digest:"78d11343be3d3f24b7621dbb3d47b3c69efbba0be7d3f388b39a0afe161292ad",
     amenities:{relaxArea:"Om sommeren kan pontonerne bruges til solbadning."},
     amenityGuidance:{relaxArea:"Koralbadets udendørs flydepontoner er indrettet til bl.a. solbadning og pauser om sommeren. Det er ikke en indendørs wellnesslounge eller en bekræftelse af sæsondatoer, liggestole eller ledige pladser. Følg kommunens ordensregler og aktuelle anvisninger for havnebadet."},
+  },
+
+
+  // The current operator has a public pupil enrolment page at
+  // /undervisning/tilmeld (2027-01-01T10:55:03.268Z, SHA
+  // 0c2a4cf09c7032b0700f6c2f324ced62026c482d2ef327d24a0e53d43ee817f7).
+  // The standing leisure course is seasonal and eligibility-specific;
+  // no 2027 programme dates or booking availability were published.
+  {
+    sectionId:"dk-morud-friluftsbad",website:"https://www.visitfyn.dk/fyn/oplevelser/morud-friluftsbad-gdk623265",
+    destination:["Morud Friluftsbad","Morud Friluftsbad","480","Morud Friluftsbad","Idrætsvej 9, 5462 Morud","outdoor",false],
+    url:"https://www.friluftsbad.dk/undervisning",checkedAt:"2027-01-01T10:55:08.946Z",
+    digest:"c3585164e118978343497cfdeb950f5c5c51d54e8c6a22f1a26092d7e0ed92e5",
+    amenities:{classes:"Afvikling af svømmeundervisning i Morud Friluftsbad for elever i Nordfyns Kommunes skoler fra og med 2. klassetrin til og med 7. klassetrin. Svømmeundervisningen er gratis for eleverne."},
+    amenityGuidance:{classes:"Morud Friluftsbad tilbyder sæsonbestemt svømmeundervisning for elever i Nordfyns Kommunes skoler fra 2. til 7. klasse; undervisningen er gratis for de omfattede elever. Spørg operatøren om program og tilmelding for 2027. Ikke almindelig offentlig drop-in eller voksenhold."},
+    visitProof:"Tilmeld til svømmeundervisning",
+    visitLinkTitle:"Morud – svømmeundervisning for skoleelever",
+  },
+  {
+    sectionId:"dk-morud-friluftsbad",website:"https://www.visitfyn.dk/fyn/oplevelser/morud-friluftsbad-gdk623265",
+    destination:["Morud Friluftsbad","Morud Friluftsbad","480","Morud Friluftsbad","Idrætsvej 9, 5462 Morud","outdoor",false],
+    url:"https://www.friluftsbad.dk/regler",checkedAt:"2027-01-01T10:55:26.135Z",
+    digest:"0438c88a5d59c399aa7b780bc0a7d363329ab2fbe706a192496bc6f393ba0f9a",
+    amenities:{relaxArea:"Hold dig på fliserne, mens du bader og benyt kun græsset, når du tager solbad eller i hvilepauserne."},
+    amenityGuidance:{relaxArea:"Friluftsbadets egne ordensregler anviser græsarealet i badeområdet til solbadning og hvilepauser; brug fliserne under badning. Udendørs sæsonbestemt hvileareal, ikke dokumenterede liggestole, siddemøbler eller indendørs wellness."},
+  },
+  // As reviewed on January 1, all three current operator pages agree on
+  // week 32 only for ordinary day visitors: day guest SHA 58f8d49c...
+  // (2027-01-01T10:53:29.613Z); waterpark SHA b1b21c9238c... .
+  // Keep the unresolved week 27–31 access conflict and variable low-season
+  // schedule explicit. This is a dated visit note, never full weekly hours.
+  {
+    sectionId:"dk-sandager-naes-badeland",website:"https://www.sandagernaes.dk/dagsgaest/",
+    destination:["Sandager Næs Badeland","Sandager Næs Camping","420","Sandager Næs Badeland","Strandgårdsvej 12, 5610 Assens","outdoor",false],
+    url:"https://www.sandagernaes.dk/praktisk/info/aabningstider/",checkedAt:"2027-01-01T10:53:17.406Z",
+    digest:"5853c9569c8a21c0c4f153c5f1dbd51666cb3957432a56baf0b4207ad10fb7b8",
+    visitProof:"Badeland Åbningsperiode: 5. maj til 11. september 2027 Åbningstider uge 27-32 8.00–10.00: Voksen svømning (kun for voksne – rolig morgensvømning) 10.00–21.00: Åbent for hele familien",
+    visitLinkTitle:"Sandager Næs – sæsonprogram 2027",
+    supplementalVisit:{prior:undefined,priorNotes:["Dagsgæster kan købe adgang til badelandet i receptionen. I uge 29–31 er adgang normalt forbeholdt overnattende gæster.","Badelandets egen side (kontrolleret 1. januar 2027) angiver som udgangspunkt kun adgang for overnattende gæster i uge 27–31, mens dagsgæstesiden angiver uge 29–31. Kontakt receptionen før et dagsbesøg i uge 27–31."],
+      proof:"Uden for højsæsonen vil badelandets åbningstider være tilpasset efter behov – information opdateres løbende på pladsen og online.",
+      note:"Badelandets daterede 2027-sæson er 5. maj–11. september. Ved gennemgangen 1. januar var operatørens tre sider enige om uge 32 (9.–15. august): kl. 8–10 kun voksne, kl. 10–21 for hele familien; dagsgæster bør bekræfte adgang og vejr/drift med receptionen. I uge 27–31 er dagsadgang uafklaret som nævnt ovenfor, og lavsæsonens daglige tider kan ændres. Dette er ikke et fuldt ugeprogram for 2027."},
+  },
+
+
+  // HSK published the same seasonal programme repeatedly: annual report
+  // 2024 p9 confirms it was offered again at Fisketorvet, independently
+  // read 2027-01-01T10:58:05.014Z (SHA a77a13be79d5408faa36801ebfa7107685861ae28df5b2f52f30f20faaa4199a).
+  // The standing course description states eligible adult crawl swimmers;
+  // the displayed timetable includes dates from the old season and is not
+  // imported. Confirm the next season with HSK and municipal bath status.
+  {
+    sectionId:"dk-fisketorvet",website:"https://svoemkbh.kk.dk/swimming-facilities/harbour/harbour-pools/fisketorvet",
+    destination:["Havnebadet Fisketorvet","Københavns Kommune","101","Havnebadet Fisketorvet","Kalvebod Brygge 55, 1560 København V","outdoor",false],
+    url:"https://www.hsk.dk/voksne/udendoersaktiviteter-for-voksne/svoemmetraening-i-havnebadet-fisketorvet/",
+    checkedAt:"2027-01-01T10:57:14.262Z",digest:"35597a08ebcdc27dc724ae1031f4828f9afd24aa83230cd132c9eae0110d6b40",
+    amenities:{classes:"Ønsker du at svømme crawl udendørs og samtidig deltage i et struktureret træningsforløb? Hvis du er fyldt 18 år, kan svømme 100m crawl og ellers er sund og rask, så kan du deltage i et af vores åbent vand trænings tilbud."},
+    amenityGuidance:{classes:"Hovedstadens Svømmeklub har et tilbagevendende sommerforløb med struktureret crawltræning i Fisketorvet Havnebad for voksne 18+ som kan svømme mindst 100 m crawl. Særskilt klubtilmelding; den viste plan er fra en tidligere sæson. Bekræft 2027-hold, tilmelding, badevand og havnebadets drift hos klubben/kommunen. Ikke offentlig drop-in, børnebegynderhold eller garanti for træning på besøgsdagen."},
+    visitProof:"Udenfor svømmer vi her: Fisketorvet Havnebad her skal man kunne svømme minimum 100m crawl.",
+    visitLinkTitle:"Hovedstadens Svømmeklub – sommertræning ved Fisketorvet",
+  },
+
+
+  // Completed biological pool design at Ruds Vedby; current municipality
+  // separately confirms the same biological pool (2027-01-01T10:59:25.458Z,
+  // SHA 2dec3a926f9e93aef171aca43b77392d60f0771b6702c43b1deafe6860bc9837)
+  // and tables/grass around the pool in its visitor rules (SHA
+  // 7c44b6b8a7e6959c53a5d59257ea389ab03ca759e1122fedd20aa5fad387a693).
+  {
+    sectionId:"dk-ruds-vedby-friluftsbad",website:"https://rvfriluftsbad.soroe.dk/aabningstider",
+    destination:["Ruds Vedby Friluftsbad","Sorø Kommune","340","Ruds Vedby Friluftsbad","Skolegade 15, 4291 Ruds Vedby","outdoor",false],
+    url:"https://www.polyplan-kreikenbaum.eu/natural-swimming-pool-ruds-vedby/",checkedAt:"2027-01-01T10:59:24.533Z",
+    digest:"bbd195c4344c81effa334bdb3ae1488a5ac70a21e8d3d8624ea0ec804334b63b",
+    amenities:{relaxArea:"The wooden decks and the sunbathing areas around the sand-filled non-swimmer area and the swimmer area"},
+    amenityGuidance:{relaxArea:"Den udførende specialist beskriver trædæk og områder til solbadning omkring det klorfrie svømmebad og børneområdet. Kommunens aktuelle ordensregler beskriver også græs og borde omkring bassinområdet; følg reglerne om medbragt mad og drikke. Det er udendørs sæsonbestemte hvilearealer, ikke dokumenterede liggestole eller en indendørs wellnesslounge."},
+  },
+
+
+  // Completed supplier reference in the ordinary public Further references
+  // popup, independently verified by headless normal click (no raw HTML or
+  // screenshot retained). Current school operation same venue checked
+  // 2027-01-01T11:00:09.845Z SHA fd1b7003616a5d639807fd1fbd2f38e0d1fead7ce50195654b192371e5b372bc.
+  // DGI 4 Dec 2025 confirms special-needs activities in this exact hall;
+  // that does not establish a separate physical adaptation.
+  {
+    sectionId:"dk-agerskov-ungdomsskoles-svoemmehal",website:"https://agerskovungdomsskole.dk/faciliteter/svoemmehal/",
+    destination:["Agerskov Ungdomsskoles Svømmehal","Agerskov Ungdomsskole","550","Agerskov Ungdomsskoles Svømmehal","Vellerupvej 25, 6534 Agerskov","indoor",false],
+    url:agerskovSupplierUrl,checkedAt:"2027-01-01T11:00:11.335Z",digest:agerskovSupplierDigest,agerskovSupplier:true,
+    amenities:{accessible:agerskovSupplierProof},
+    amenityGuidance:{accessible:"Leverandøren Aqua-Teknik dokumenterer montering af en handicaptrappe i Agerskov Ungdomsskoles svømmehal; det konkrete bassin er ikke angivet. Skolen beskriver fortsat samme svømmehal med offentlig svømning. Spørg skolen om trappens aktuelle anvendelse, adgangsvej og behov for ledsager; en trappe er ikke en kørestolslift eller en garanti for selvstændig adgang til vandet."},
   },
 
 ];

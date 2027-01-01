@@ -117,12 +117,15 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
     // a bound only to its own exact reviewed section and never extend that
     // bound on rechecks or overwrite an independently established activity.
     const courseEnd = entry.courseValidTo;
-    // A temporary negative needs a proof horizon, not an asserted reopening
-    // date. For a dated baby-swim pause only, attach the operator's reviewed
-    // horizon and retain the evidence timestamp. Expired evidence becomes
-    // unknown via documentedAmenity; do not renew it from an unchanged page.
+    // A negative proof horizon is a review-by date, not an asserted change
+    // date. Retain the source timestamp for a dated baby-swim pause and the
+    // two explicitly reviewed existing Espoo pool configurations. Expired
+    // evidence becomes unknown; unchanged historical evidence cannot renew it.
     const negativeEnd = entry.negativeProofThrough;
-    if (negativeEnd !== undefined && (available !== false || key !== "babysim" ||
+    const espooConfiguration = entry.url === "https://espoo.oncloudos.com/cgi/DREQUEST.PHP?id=20261606-3&page=meetingitem" &&
+      (key === "divingTower" && ["fi-espoonlahden-uimahalli", "fi-matinkylan-uimahalli"].includes(section.id) ||
+        key === "hotTub" && section.id === "fi-espoonlahden-uimahalli");
+    if (negativeEnd !== undefined && (available !== false || !(key === "babysim" || espooConfiguration) ||
         entry.sectionId !== section.id || !/^\d{4}-\d{2}-\d{2}$/u.test(negativeEnd) ||
         !Number.isFinite(Date.parse(negativeEnd)) || prior?.validTo && prior.validTo !== negativeEnd)) continue;
     const negativeExpired = negativeEnd && dateIn({checkedAt}) > negativeEnd;

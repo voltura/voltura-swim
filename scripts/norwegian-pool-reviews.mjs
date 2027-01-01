@@ -1,5 +1,14 @@
 // Individual basin details as shown on the operator page at the listed review date.
 export const norwegianPoolReviews = [
+  // Both passages on the current municipal operator's Andebu school pool
+  // page agree on width10 m. They disagree on length12/12.5 and water
+  // temperature approx28/28–32°C. Publish only the common physical width.
+  {sectionId:"no-andebu-svommehall",website:"https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/andebu-svommehall.30739.aspx",
+    destination:["Andebu svømmehall","Sandefjord kommune","3907","Andebu svømmehall","Andebu Sentrum 8, 3158 Andebu","indoor",false],
+    url:"https://www.sandefjord.kommune.no/kultur-idrett-fritid/idrett-og-idrettsanlegg/idrettshaller-og-idrettsanlegg/svommehaller/andebu-svommehall.30739.aspx",
+    checkedAt:"2027-01-01T10:58:31.351Z",digest:"380ec11394716d99a12b4c0f40de3485a429ff1a58349e75a021fea274cb079d",inventory:[],
+    pools:[{name:"Svømmebasseng",add:true,width:10,proof:"Svømmebasseng er 12,5 x 10 m."}]},
+
   // Meløy kommune's own local profiling programme ("Meløy tett på")
   // reports around 34°C specifically in the therapy pool. The current
   // municipal operator names that same warm/therapy pool as 12.5 m.
@@ -922,6 +931,17 @@ export const norwegianPoolReviews = [
       { name: "Babybasseng", kind: "leisure", add: true, depth: [0.3,0.3], proof: "Babybasseng: Med en babysklie, 30 cm dypt. 32-34C", temperature: [32,34] },
     ],
   },
+  // The current municipal operator describes the exact same main 25 m
+  // basin and 1/3/5 m fixed platforms. The commissioned architect's
+  // completed 2017 project explicitly identifies the six-lane training
+  // basin. Lane count only: no promise that all six are open simultaneously.
+  {sectionId:"no-nes-svommehall",website:"https://www.nes.kommune.no/tjenester/kultur-og-aktivitet/nes-svommehall/",
+    destination:["Nes svømmehall","Nes kommune","3228","Nes svømmehall","Kjuushagen 9, 2150 Årnes","indoor",false],
+    url:"https://nunoarkitektur.no/prosjekter/bad/nes-sv%C3%B8mmehall",checkedAt:"2027-01-01T10:58:31.547Z",
+    digest:"686b2a7ec2a0b506daa15c8a3a1f4afe9a93af3ea768af5722008002b6d1e013",
+    pools:[{name:"25 m basseng",length:25,lanes:6,
+      proof:"Svømmehallen inneholder treningsbasseng med 6 baner, stupetårn med en, tre og fem meter"}]},
+
   {
     sectionId: "no-orland-svommehall",
     url: "https://www.orland.no/idrett-og-aktiviteter/svomming",
@@ -1215,6 +1235,16 @@ export const norwegianPoolReviews = [
       { name: "Plaske-basseng", kind: "leisure", add: true, temperatureApproximate: 31, proof: "Plaske-basseng: ca. 31 grader" },
     ],
   },
+  // Municipal swimming page links its public rental catalogue. The exact
+  // pool object confirms the same 25m main basin has six lanes, with a
+  // distinct splash pool. No claim about public lane allocations.
+  {sectionId:"no-sortlandshallen-svommehall",
+    website:"https://www.sortland.kommune.no/tjenester/kultur-idrett-og-fritid/idrett-og-friluftsliv/svommehall/",
+    destination:["Sortlandshallen svømmehall","Sortland kommune","1870","Sortlandshallen svømmehall","Skolegata 5, 8400 Sortland, Norge","indoor",false],
+    url:"https://www.gibbs.no/listing/sortlandshallen-basseng/",checkedAt:"2027-01-01T10:58:33.334Z",
+    digest:"9a54b06a8f98dde30cf1f33cc40680040ced0c6ab921a63bf334c4b1ed3e2624",
+    pools:[{name:"25-meters basseng",length:25,lanes:6,proof:"25 meters basseng med 6 baner + plaskebasseng"}]},
+
   {
     sectionId: "no-stord-svommehall",
     url: "https://stord.kulturhus.no/symjehallen",

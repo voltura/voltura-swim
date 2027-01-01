@@ -1,6 +1,32 @@
 // Exact independent current programme and visitor information. No inferred
 // public opening times, water entry equipment, or general admission tariffs.
 export const norwegianJan1AlternateVisitorReviews = [
+  // Club-maintained local profile explicitly separates beginner/youth
+  // courses at Sunde school from other swimming-club activity at Ueneshallen.
+  // Its own September 2026 training programme corroborates active groups,
+  // and current municipality says clubs use the Ueneshallen pool all year.
+  {
+    sectionId:"no-ueneshallen",website:"https://www.flekkefjord.kommune.no/tjenester/kultur-idrett-og-fritid/idrett-og-friluftsliv/idrettsanlegg/svommehall/",
+    destination:["Ueneshallen","Flekkefjord kommune","4207","Ueneshallen","Tunveien 18, 4400 Flekkefjord","indoor",false],
+    url:"https://flekkefjord.foreningsportal.no/forening?flekkefjord-svommeklubb&id=287796",
+    checkedAt:"2027-01-01T10:58:30.820Z",
+    digest:"07ee5fe3c4258b365742248b055088f133972d470fe394e200084c696884d371",
+    amenities:{classes:"Svømmekurs og treninger for de yngste foregår i svømmehallen på Sunde skole, mens annen aktivitet er lagt til Ueneshallen."},
+    amenityGuidance:{classes:"Flekkefjord Svømmeklubb oppgir annen organisert svømmeklubbaktivitet i Ueneshallen, mens kurs og trening for de yngste foregår på Sunde skole. Avklar aktuelt treningsparti og deltakelse direkte med klubben; ikke ordinær publikumsbading."},
+  },
+  // Club-maintained directory profile, explicitly updated 28 Sep 2026,
+  // identifies Kvæfjordhallen (Husbyvegen 3) and organized in-water skills
+  // groups. Current municipal public page separately confirms club rental.
+  // Never extrapolate to public admission, exact availability or enrolment.
+  {
+    sectionId:"no-borkenes-svommehall",website:"https://www.kvafjord.kommune.no/tjenester/kultur-og-fritid/borkenes-svommehall",
+    destination:["Borkenes svømmehall","Kvæfjord kommune","5510","Borkenes svømmehall","Husbyveien 3, 9475 Borkenes","indoor",false],
+    url:"https://xn--ikvfjord-l0a.no/forening?kvefjord-svommeklubb&id=428890",
+    checkedAt:"2027-01-01T10:58:31.014Z",
+    digest:"73ec05a6407c34f27457c1c84bc3d9133d0464c8c94e79b6204cb03e8d0fa034",
+    amenities:{classes:"Svømmeopplæring og trening for barn og ungdom."},
+    amenityGuidance:{classes:"Kvæfjord Svømmeklubb tilbyr organiserte svømmegrupper for barn og unge etter ferdighetsnivå samt trimgruppe for voksne i Kvæfjordhallen. Kontakt klubben om medlemskap og aktuell deltakelse; ikke ordinær folkesvømming."},
+  },
   {
     sectionId: "no-klepphallen-symjehall",
     destination: ["Klepphallen symjehall","Klepp kommune","1120","Klepphallen symjehall","Stasjonsvegen 26A, 4350 Kleppe","indoor",true],

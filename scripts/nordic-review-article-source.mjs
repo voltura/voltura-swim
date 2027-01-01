@@ -203,7 +203,29 @@ function stordClubArticle(html,url){
   return nordicPageFingerprint($.html(),url);
 }
 
+// Municipal rental catalogue has a dynamic booking shell. Only the exact
+// named public pool listing's title and complete overview describe physical
+// lanes; no availability, session/account details or booking data retained.
+const sortlandGibbsPoolUrl="https://www.gibbs.no/listing/sortlandshallen-basseng/";
+function sortlandGibbsPoolFingerprint(html,url){
+  const $=load(html),title=$("head > title"),main=$("main#main");
+  const heading=main.find("#titlebar .listing-titlebar-title h1"),overview=main.find("#listing-overview");
+  const para=overview.children("p"),plain=node=>node.text().replace(/\s+/gu," ").trim();
+  const hidden="[hidden],[inert],[disabled],[aria-hidden=true i],[aria-disabled=true i],template,s,del,strike";
+  const concealed=node=>node.closest(hidden).length||node.find(hidden).length||[node,...node.parents().toArray().map(n=>$(n)),...node.find("*").toArray().map(n=>$(n))]
+    .some(n=>/display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse)|opacity\s*:\s*0(?:\.0+)?(?:;|$)/iu.test(n.attr("style")??""));
+  if(title.length!==1||plain(title)!=="Sortlandshallen basseng - Gibbs.no - Bookingsystem"||main.length!==1||
+    heading.length!==1||plain(heading)!=="Sortlandshallen basseng"||overview.length!==1||
+    para.length!==1||overview.find("p").length!==1||plain(para)!=="25 meters basseng med 6 baner + plaskebasseng"||
+    concealed(heading)||concealed(para))
+    throw Error("Changed Sortlandshallen pool identity or physical overview");
+  $("body").empty().append("<main></main>");
+  $("main").append(heading,para);
+  return nordicPageFingerprint($.html(),url);
+}
+
 export function reviewedArticleFingerprint(html, url) {
+  if(url===sortlandGibbsPoolUrl)return sortlandGibbsPoolFingerprint(html,url);
   if(url===jesperhusGeometryUrl)return jesperhusGeometryFingerprint(html,url);
   if(url===stordClubArticleUrl)return stordClubArticle(html,url);
   if(url===bagnGymUrl||url===bagnClassesUrl)return sorAurdalVisitorFingerprint(html,url);

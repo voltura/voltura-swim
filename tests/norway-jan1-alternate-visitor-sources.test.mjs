@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { norwegianJan1AlternateVisitorReviews as rules } from "../scripts/norwegian-jan1-alternate-visitor-reviews.mjs";
+import { norwegianJan1AlternateVisitorReviews as allRules } from "../scripts/norwegian-jan1-alternate-visitor-reviews.mjs";
 import { isNordicReviewDestination } from "../scripts/nordic-review-destination.mjs";
 import { recordNordicVisitorFacts } from "../scripts/nordic-reviewed-visitor-facts.mjs";
 import { nordicReviewedArticles, applyNordicReviewedArticle } from "../scripts/nordic-reviewed-articles.mjs";
@@ -9,8 +9,13 @@ import { fetchNordicSource } from "../scripts/nordic-source-resilience.mjs";
 import { validateMarketCatalogue } from "../scripts/market-catalogue.mjs";
 const seed=JSON.parse(readFileSync(new URL("../public/pilots/no/catalog.v1.json",import.meta.url),"utf8"));
 const at="2026-12-31T23:49:00Z";
+const rules=allRules.filter(r=>Date.parse(r.checkedAt)<=Date.parse(at));
 test("alternative primary evidence fills only the specific venue and field",()=>{
   assert.equal(rules.length,5);
+  assert.deepEqual(rules.map(r=>r.sectionId).sort(),["no-enebakk-folkebad","no-klepphallen-symjehall","no-sagene-folkebad","no-sagene-folkebad","no-svommehallen-gol"]);
+  assert.deepEqual(allRules.filter(r=>Date.parse(r.checkedAt)>Date.parse(at)).map(r=>[r.sectionId,r.checkedAt]).sort(),[
+    ["no-borkenes-svommehall","2027-01-01T10:58:31.014Z"],["no-ueneshallen","2027-01-01T10:58:30.820Z"],
+  ]);
   for(const rule of rules){
     const facility=seed.facilities.find(f=>f.id===rule.sectionId),section=facility.sections[0],entry={facility,section};
     assert.ok(isNordicReviewDestination("no",facility,section,entry,rule,at),rule.sectionId);

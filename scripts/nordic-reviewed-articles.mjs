@@ -1,3 +1,5 @@
+import {olafsfjordurRampUrl,readOlafsfjordurRamp} from "./iceland-olafsfjordur-ramp.mjs";
+import {agerskovSupplierUrl,agerskovSupplierFingerprint} from "./danish-agerskov-supplier.mjs";
 import {sommarland2027CardsUrl,readSommarland2027Cards} from "./norwegian-sommarland-2027-season-cards.mjs";
 import {bolgenPeriodCardsUrl,readBolgenPeriodCards} from "./norwegian-bolgen-period-cards.mjs";
 import {ostfoldbadet2027TariffUrl,readOstfoldbadet2027Tariff} from "./norwegian-ostfoldbadet-2027-tariff.mjs";
@@ -123,6 +125,7 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     if(rule.hrunalaugPhysicalGeometry&&rule.url===hrunalaugGeometryUrl)page.readDocument=readHrunalaugGeometry;
     if(rule.seljavallalaugAccess&&rule.url===seljavallalaugAccessUrl)page.readDocument=readSeljavallalaugAccess;
     if(rule.hellulaugAccess&&rule.url===hellulaugAccessUrl)page.readDocument=readHellulaugAccess;
+    if(rule.olafsfjordurRamp===true&&rule.url===olafsfjordurRampUrl)page.readDocument=readOlafsfjordurRamp;
     if(rule.klausturWalletTicket&&rule.url===klausturPublicTicket)page.readDocument=readKlausturPublicTicket;
     if(rule.dalvikWalletTicket&&rule.url===dalvikPublicTicket)page.readDocument=readDalvikPublicTicket;
     page.rules.push(rule);
@@ -236,9 +239,10 @@ export function applyNordicReviewedArticle(page, section, data, checkedAt) {
   // A municipal facility inventory can cover multiple pool buildings. Only
   // the exact edition reviewed for each named venue confirms its facts.
   const registry=page.url===norwegianRegistryUrl&&page.readDocument===readNorwegianRegistry;
+  const agerskov=page.url===agerskovSupplierUrl&&page.rules.length===1&&page.rules[0].agerskovSupplier===true;
   const digest = registry ? undefined : page.readDocument
     ? createHash("sha256").update(data).digest("hex")
-    : reviewedArticleFingerprint(data, page.url).digest;
+    : agerskov ? agerskovSupplierFingerprint(data,page.url).digest : reviewedArticleFingerprint(data, page.url).digest;
   if (page.sectionId !== section.id || page.rules.some(rule => rule.sectionId !== section.id ||
       rule.url !== page.url || !matchesReviewedArticleDigest(rule, registry ? registeredPoolDigest(data,rule.registryId) : rule.gardabaerTariff2027 ? gardabaer2027TariffDigest(data,page.url) : digest, checkedAt) ||
       rule.from && !(Date.parse(checkedAt) >= Date.parse(rule.from)) ||

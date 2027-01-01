@@ -104,6 +104,16 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
         reviewId+=":public";
       }
     }
+    // Kurikka has a legacy LIPAS identity and a current official owner URL
+    // for the two exact same outdoor venues. Verify the disjoint versions
+    // individually without weakening the duplicate-section rule elsewhere.
+    if (section.id === "fi-niemenkylan-maauimala") {
+      assert.ok(["https://api.lipas.fi/v1/sports-places/98178", "https://kurikka.fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/liikuntapaikat-kaikenikaisille/uimapaikat/maauimalat/niemenkylan-maauimala/"].includes(review.website));
+      reviewId += ":" + review.website;
+    } else if (section.id === "fi-narvijoen-maauimala") {
+      assert.ok(["https://api.lipas.fi/v1/sports-places/98169", "https://www.narvijoki.com/vapaa-ajanalue/"].includes(review.website));
+      reviewId += ":" + review.website;
+    }
     assert.ok(!ids.has(reviewId), reviewId);
     ids.add(reviewId);
     assert.equal(applyDecemberReview(catalogue, fi, now), true, section.id);

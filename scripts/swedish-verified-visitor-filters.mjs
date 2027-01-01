@@ -1,3 +1,8 @@
+import { collectNasakerGymVisitor } from "./swedish-nasaker-gym-visitor.mjs";
+import { collectArjangCafe } from "./swedish-arjang-cafe.mjs";
+import { collectVaggerydGym } from "./swedish-vaggeryd-gym.mjs";
+import { collectBjurholmGym } from "./swedish-bjurholm-gym.mjs";
+import { collectFyrishovTenantGym } from "./swedish-fyrishov-tenant-gym.mjs";
 import { collectSanktJorgenPoolWater } from "./swedish-sankt-jorgen-pool-water.mjs";
 import { collectKungalvAccess } from "./swedish-kungalv-outdoor-access.mjs";
 import { collectSatraBrunnPoolAccess } from "./swedish-satra-brunn-pool-access.mjs";
@@ -1144,6 +1149,11 @@ export async function collectVerifiedSwedishFilters(facility, previous, stamp, f
   facility = await collectKungalvAccess(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectArbraAccess(facility, previous, stamp, today, fetchOfficial, tryOptional);
   facility = await collectNaasDayGym(facility, previous, stamp, fetchOfficial, tryOptional);
+  facility = await collectFyrishovTenantGym(facility, previous, stamp, fetchOfficial, tryOptional);
+  facility = await collectBjurholmGym(facility, previous, stamp, fetchOfficial, tryOptional);
+  facility = await collectVaggerydGym(facility, previous, stamp, fetchOfficial, tryOptional);
+  facility = await collectArjangCafe(facility, previous, stamp, fetchOfficial, tryOptional);
+  facility = await collectNasakerGymVisitor(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectKalkGroupTraining(facility, previous, stamp, today, fetchOfficial, tryOptional);
   facility = await collectCampingMemberPool(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectVillaLovikWinterWater(facility, previous, stamp, fetchOfficial, tryOptional);

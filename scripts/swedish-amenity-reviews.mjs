@@ -1,6 +1,13 @@
 // A section, its reviewed source and the visible article checked on that date.
 // Keep minimum-age rules scoped to the named spa, including its family hours.
 export const swedishAmenityReviews = [
+  // Archived public municipal workplace inventory identifies physical equipment only.
+  // Current municipal visitor page and rules corroborate the same operating site.
+  {"market":"se","sectionId":"arena-moliden-simhall","facilityId":"arena-moliden-simhall","key":"divingTower","available":true,"destination":["Simhall Arena Moliden","Karlsborgs kommun","1446","Simhall Arena Moliden","Flottiljvägen 1","indoor",false],"website":"https://karlsborg.se/kultur--fritid/arena-moliden/molidens-sim-anlaggning/","url":"https://karlsborg.varbi.com/se/what%3Ajob/jobID%3A936593/","checkedAt":"2027-01-01T11:06:00.000Z","validTo":"2027-03-31","proof":"Simhallen har en 25-metersbassäng med fyra banor, hopptorn och svikt samt en undervisningsbassäng.","digest":"292d959dafa0bc43575389f60fc838b41451f159b720055ba7b6322bca11723b","guidance":"Karlsborgs kommun beskrev den 19 maj 2026 ett hopptorn och en separat svikt vid Molidens 25-metersbassäng. Uppgiften avser den fysiska anläggningen; kontrollera aktuell tillgång och hopphöjd med simhallen. Ny granskning senast 31 mars 2027, inte ett öppnings- eller stängningsdatum."},
+  // Municipality confirms Willes as an external provider at Eyrabadet; the provider names the pool.
+  // https://www.orebro.se/kultur--fritid/fritid--aktiviteter/simskola/simskola-pa-eyrabadet.html
+  // No course term, available place or price is inferred.
+  {"market":"se","sectionId":"eyrabadet","facilityId":"eyrabadet","key":"babysim","available":true,"destination":["Eyrabadet","Örebro kommun","1880","Eyrabadet","Eyragatan 3","indoor",false],"website":"https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/eyrabadet.html","url":"https://www.willessimskola.se/babysim-0-5-2-%C3%A5r","checkedAt":"2027-01-01T10:50:00.000Z","proof":"Babysim i Örebro Babysim för barn mellan 3 och 18 månader.","digest":"024da74840f2ea432bcf3ce5201498e249cd902f530c24bb1f76abf3f32dfd30","guidance":"Willes Simskola erbjuder instruktörsledda grupplektioner i babysim på Eyrabadet. Introduktionen anger 3–18 månader, medan en grupp anges för 12–24 månader. Kontakta arrangören för aktuell åldersgrupp, kursstart och plats; inget ordinarie badpass eller tillgänglig plats bekräftas."},
   // The official 2022-11-03 technical committee agenda, p22, confirms the old tower
   // was dismantled. The May 2026 municipal update explicitly describes reinstatement
   // as a wish, and the 24 Sep 2026 renovation update is still at investigation/decision

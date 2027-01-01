@@ -95,3 +95,46 @@ test("each Swedish review has a unique section and filter, HTTPS article and wee
       .some(page => page.url === r.url && page.keys.includes(r.key)),token);
   }
 });
+
+test("Eyrabadet external baby programme preserves conflicting ages and does not infer a class date", async () => {
+  const review = swedishAmenityReviews.find(row => row.sectionId === "eyrabadet" && row.key === "babysim");
+  assert.ok(review.available);
+  assert.match(review.guidance,/3–18 månader.*12–24 månader/u);
+  assert.match(review.guidance,/aktuell åldersgrupp, kursstart och plats/u);
+  const at = "2027-01-01T10:52:00Z";
+  const [name,operator,municipalityCode,sName,address,environment,reservationOnly] = review.destination;
+  const section = {id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{}};
+  const sibling = {...structuredClone(section), id:"another-pool"};
+  const venue = {id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+  const {refreshSweden} = reviewedFilterArticles([review], swedishAmenityArticle, "swedishAmenities");
+  assert.equal(await refreshSweden([venue], new Map(), assert.fail, read, at, at.slice(0,10)),true);
+  assert.deepEqual(section.amenities.babysim,{available:true,source:{url:review.url,checkedAt:review.checkedAt},guidance:review.guidance});
+  assert.deepEqual(sibling.amenities,{});
+  assert.equal(venue.babysim,undefined);
+  section.amenities.babysim = {available:false,source:{url,checkedAt}};
+  assert.equal(await refreshSweden([venue], new Map(), assert.fail, read, at, at.slice(0,10)),false);
+  assert.equal(section.amenities.babysim.available,false);
+});
+
+test("Arena Moliden historical physical inventory is scoped, expires and cannot override contrary evidence", async () => {
+  const review = swedishAmenityReviews.find(row => row.sectionId === "arena-moliden-simhall" && row.key === "divingTower");
+  assert.ok(review.available);
+  assert.match(review.proof,/hopptorn och svikt/u);
+  assert.match(review.guidance,/19 maj 2026.*separat svikt/u);
+  assert.match(review.guidance,/kontrollera aktuell tillgång och hopphöjd/u);
+  const at = "2027-01-01T11:08:00Z";
+  const [name,operator,municipalityCode,sName,address,environment,reservationOnly] = review.destination;
+  const section = {id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{}};
+  const sibling = {...structuredClone(section), id:"another-pool"};
+  const venue = {id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+  const {refreshSweden} = reviewedFilterArticles([review], swedishAmenityArticle, "swedishAmenities");
+  assert.equal(await refreshSweden([venue], new Map(), assert.fail, read, at, at.slice(0,10)),true);
+  assert.deepEqual(section.amenities.divingTower,{available:true,source:{url:review.url,checkedAt:review.checkedAt},guidance:review.guidance,validTo:review.validTo});
+  assert.deepEqual(sibling.amenities,{});
+  const expired = "2027-04-01T11:08:00Z";
+  assert.equal(await refreshSweden([venue], new Map(), assert.fail, read, expired, expired.slice(0,10)),true);
+  assert.deepEqual(section.amenities.divingTower,{available:null});
+  section.amenities.divingTower = {available:false,source:{url,checkedAt}};
+  assert.equal(await refreshSweden([venue], new Map(), assert.fail, read, at, at.slice(0,10)),false);
+  assert.equal(section.amenities.divingTower.available,false);
+});

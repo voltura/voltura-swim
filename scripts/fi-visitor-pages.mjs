@@ -49,6 +49,7 @@ export function finnishVisitorPages(market, facility, checkedAt, planning = fals
       if (!entry.digest || !(Date.parse(entry.digestCheckedAt ?? entry.checkedAt) <= Date.parse(checkedAt)) ||
           (entry.lastAdmission && Date.parse(checkedAt) >= Date.parse(entry.lastAdmission)) ||
           (entry.courseValidTo && dateIn({checkedAt}) > entry.courseValidTo) ||
+          (entry.negativeProofThrough && dateIn({checkedAt}) > entry.negativeProofThrough) ||
           (!planning && !scheduled(entry, checkedAt))) continue;
       const keys = Object.keys(entry.amenities ?? {});
       if (entry.note || entry.scopedNote || entry.plannedNotice) keys.push("visitor");

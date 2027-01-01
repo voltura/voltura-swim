@@ -2,6 +2,7 @@ import { load } from "cheerio";
 import { reviewedFilterArticles } from "./reviewed-filter-articles.mjs";
 import { swedishAmenityReviews, swedishPartialAccessNotes } from "./swedish-amenity-reviews.mjs";
 import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
+import { swedishPdfAmenityPages, refreshSwedishPdfAmenities } from "./swedish-amenity-pdf.mjs";
 
 export function swedishAmenityArticle(html, url) {
   if (url === "https://malmsten.com/n/nyheter/2026-08-17/goco-health-innovation-center-i-moelndal") {
@@ -62,9 +63,10 @@ export function swedishAmenityArticle(html, url) {
 
 const amenities = reviewedFilterArticles(swedishAmenityReviews, swedishAmenityArticle, "swedishAmenities");
 const partialAccess = reviewedFilterArticles(swedishPartialAccessNotes, swedishAmenityArticle, "swedishAmenities");
-export const swedishAmenityPages = (...args) => [...amenities.pages(...args),...partialAccess.pages(...args)];
+export const swedishAmenityPages = (...args) => [...amenities.pages(...args),...partialAccess.pages(...args),...swedishPdfAmenityPages(...args)];
 export async function refreshSwedishAmenities(...args) {
   const changed=await amenities.refreshSweden(...args);
   const noted=await partialAccess.refreshSweden(...args);
-  return changed||noted;
+  const pdf=await refreshSwedishPdfAmenities(...args);
+  return changed||noted||pdf;
 }

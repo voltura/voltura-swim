@@ -1,3 +1,4 @@
+import {oelgodPermitReview,recordOelgodPermit,recordOelgodTemperatureReview} from "./danish-oelgod-permit.mjs";
 import {saudahallenOutdoorGeometryReview,recordSaudahallenOutdoorGeometry} from "./norwegian-saudahallen-outdoor-geometry.mjs";
 import {jesperhusGeometryReview,recordJesperhusGeometry,recordJesperhusTemperatureReview} from "./danish-jesperhus-geometry.mjs";
 import {greatNorthernGeometryReview,recordGreatNorthernGeometry,recordGreatNorthernTemperatureReview} from "./danish-great-northern-geometry.mjs";
@@ -16,7 +17,7 @@ import { danishPoolReviews } from "./danish-pool-reviews.mjs";
 import { norwegianPoolReviews } from "./norwegian-pool-reviews.mjs";
 import { icelandPoolReviews } from "./iceland-pool-reviews.mjs";
 
-export const nordicPoolReviews = Map.groupBy([...danishPoolReviews, greatNorthernGeometryReview, jesperhusGeometryReview, ...frederiksbergCompositeReviews, ...danishDestinationPools, ...norwegianPoolReviews, saudahallenOutdoorGeometryReview, ...icelandPoolReviews, ...icelandOperatorPools, hellulaugGeometryReview, hrunalaugGeometryReview, heidarborgGeometryReview, fjorubodinTemperatureReview, ...icelandDirectoryPoolBatch, ...alandPoolReviews],
+export const nordicPoolReviews = Map.groupBy([...danishPoolReviews, oelgodPermitReview, greatNorthernGeometryReview, jesperhusGeometryReview, ...frederiksbergCompositeReviews, ...danishDestinationPools, ...norwegianPoolReviews, saudahallenOutdoorGeometryReview, ...icelandPoolReviews, ...icelandOperatorPools, hellulaugGeometryReview, hrunalaugGeometryReview, heidarborgGeometryReview, fjorubodinTemperatureReview, ...icelandDirectoryPoolBatch, ...alandPoolReviews],
   review => review.sectionId);
 
 function sameBasin(pool, rule) {
@@ -297,6 +298,9 @@ function recordKellersExpansion(section,review,source,rechecked){
 }
 
 export function recordNordicPoolReview(section, review, source, rechecked = false) {
+  if(review.geometryOelgodPermit)return recordOelgodPermit(section,review,source,rechecked);
+  const oelgodTemperature=recordOelgodTemperatureReview(section,review,source,rechecked);
+  if(oelgodTemperature!==undefined)return oelgodTemperature;
   if(review.saudahallenOutdoorGeometry)return recordSaudahallenOutdoorGeometry(section,review,source,rechecked);
   if(review.greatNorthernGeometry)return recordGreatNorthernGeometry(section,review,source,rechecked);
   const greatNorthernTemperature=recordGreatNorthernTemperatureReview(section,review,source,rechecked);

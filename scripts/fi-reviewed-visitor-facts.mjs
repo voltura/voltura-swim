@@ -4,6 +4,29 @@ import {stGeorgeEventProof} from "./fi-st-george-events.mjs";
 
 import { adaptedAccessReviews } from "./fi-adapted-venue-source.mjs";
 
+// Kurikka's exact standing village profile (published 2021) says the
+// city organizes children's swimming school at this pool in summer.
+// Its 2024 annual report indexed p.101 names Niemenkylä, while the
+// still-published municipal 2026 programme covers Jurva outdoor pools.
+// Current exact facility identity and seasonal operation corroborated.
+// https://kurikka.fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/liikuntapaikat-kaikenikaisille/uimapaikat/maauimalat/niemenkylan-maauimala/
+// Reviewed 2027-01-01T10:51:15.226Z: 4deaa638302bde4b97d90b6e39071713e1e8e2e3d4bfc24b7de816c7fcb269b1
+// https://kurikka.fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/liikuntapaikat-kaikenikaisille/uimapaikat/uimahallit/uimakoulut/
+// Reviewed 2027-01-01T10:51:14.600Z: bee45fcc409f0a8b279faa1b4f7ed12920fe3f86bd9c6a961038d4e4ebfb6a76
+const niemenkylaSummerSchool = {url:"https://unelmienkaupunki.fi/kylaesittelyt/niemenkyla/",
+  checkedAt:"2027-01-01T10:51:14.967Z",digest:"6d5c274724c7a5191beee64eebd186f484cf91a6b214d9efd300de7b4e5da32f",
+  amenities:{classes:true},
+  classGuidance:"Kurikan kaupungin kyläesittelyssä (julkaistu 2021, tarkistettu 1.1.2027) kerrotaan, että kaupungin liikuntatoimi järjestää Niemenkylän maauimalassa lasten uimakoulun kesäisin. Kesän 2027 päivämääriä tai ilmoittautumista ei ole vielä vahvistettu; tarkista kesän uimakoulut kaupungilta."};
+
+// The village operator names the exact venue and previous dates;
+// the historical events are not a confirmed new summer programme.
+// https://www.narvijoki.com/vapaa-ajanalue/
+// Reviewed 2027-01-01T10:53:00.240Z: 99542dd511b0de1c2a9f0e8d309050765c7006255e5b0681a2f55457565bc6b9
+const narvijokiSchoolHistory = {url:"https://www.narvijoki.com/ajankohtaista2/",
+  checkedAt:"2027-01-01T10:51:14.336Z",digest:"42b1e7c876bce8501ac56a2d489b3c5fd8f75f78c86410cb25070b0687d7d772",
+  sectionId:"fi-narvijoen-maauimala",
+  scopedNote:"Närvijoen kyläseuran kalenterissa on merkitty lasten uimakoulujen ajankohdat 1.–11.7.2024, 30.6.–10.7.2025 sekä Kurikan liikuntatoimen uimakoulu heinäkuussa 2026. Kesän 2027 uimakoulun järjestämistä, päivämääriä tai ilmoittautumista ei ole vahvistettu; tarkista mahdollinen uusi ohjelma kaupungilta ja kyläseuralta."};
+
 const reviewedVisitorFacts = [
   { section:"fi-pikisaaren-sauna-masku",name:"Pikisaaren sauna",code:"481",environment:"indoor",address:"Pikisaarentie, Askainen",
     website:"https://masku.fi/vapaa-aika-ja-hyvinvointi/ulkoilu-ja-uimarannat/uimarannat",
@@ -800,6 +823,20 @@ const reviewedVisitorFacts = [
         note: "Syvän veden Hydrohex-virtuaalivesijumppa sisältyy uimahallin pääsymaksuun.",
         classGuidance: "Syvän veden Hydrohex-virtuaalivesijumppa sisältyy uintimaksuun.",
         amenities: { classes: true } },
+      // Adopted 5.2.2026 council service-network minutes explicitly say the
+      // existing hall has no deep platform-bearing basin, listing its only
+      // two basins. Current exact operator inventory (lap + children's)
+      // matches: 2027-01-01T10:42:31.952Z
+      // 9a09c53efbb3dde7b01d779ef33a882ecda495ccb93ac9c866a5105de3f41722.
+      // Same main deck corroborated by municipal and Cetus photography.
+      // https://www.cetus.fi/uutiset/cetus-huolissaan-olosuhteiden-puolesta/
+      // Reviewed 2027-01-01T10:44:08.521Z: fd019bbddbfdee33266b197071d6735b318dacb8191a921c2e2e0927f0b06464
+      {url:"https://espoo.oncloudos.com/cgi/DREQUEST.PHP?id=20261606-3&page=meetingitem",
+        checkedAt:"2027-01-01T10:42:31.155Z",digest:"0f1bc2a890e9d0a9e963c06c703f17af8505aaee0e13ed9ecb86d52f97a35b6b",
+        sectionId:"fi-espoonlahden-uimahalli",negativeProofThrough:"2027-06-30",
+        amenities:{divingTower:false,hotTub:false},
+        amenityNotes:{divingTower:"Espoon liikunta- ja hyvinvointilautakunnan 5.2.2026 pöytäkirjan mukaan nykyisessä Espoonlahden uimahallissa ei ole syvää hyppytasoallasta. Kaupungin 1.1.2027 tarkistettu allasluettelo sisältää ainoastaan 50 m kilpa-altaan sekä lastenaltaan. Kiinteää hyppytornia ei ole nykyisissä tiloissa; tieto ei koske tulevaa uudisrakennusta eikä lähtötelineiden tai altaan reunalta hyppäämisen sääntöjä.",
+          hotTub:"Espoon liikunta- ja hyvinvointilautakunnan 5.2.2026 pöytäkirjan mukaan nykyisessä hallissa ei ole lämminvesialtaita. Kaupungin 1.1.2027 tarkistettu allasluettelo sisältää vain 27 °C kilpa-altaan ja 28 °C lastenaltaan. Erillistä poreallasta ei ole nykyisissä tiloissa; aiempien suunnitelmien porealtaita ei ole toteutettu tähän halliin."}},
     ] },
   { section: "fi-euran-uimahalli", name: "Euran uimahalli",
     code: "050", environment: "indoor", address: "Eurantie 33, 27510 Eura",
@@ -2347,6 +2384,20 @@ const reviewedVisitorFacts = [
         ],
         classGuidance: "Terapia-altaan Hydrohex-virtuaalivesijumppa sisältyy uintimaksuun.",
         amenities: { classes: true } },
+      // Same adopted council minutes explicitly say Matinkylä was built
+      // without the deep platform-bearing basin. Completed contractor
+      // confirms exactly five installed basins; current city inventory
+      // lists the same five, all physically corroborated by completed
+      // main-deck photography (LPV and Lujatalo).
+      // https://saipu.fi/referenssit/matinkyl-n-uimahalli-espoo/
+      // Reviewed 2027-01-01T10:44:07.008Z: e8d2ca7440cb153ac9df7ad3b8ac2fe57888e82b97cea35b0e700bd14b7986c4
+      // Current exact operator inventory, 2027-01-01T10:44:09.046Z:
+      // 439a701d688854ab6641f18acbc5dd74129cc42d00b4d68364a2ff991213d779
+      {url:"https://espoo.oncloudos.com/cgi/DREQUEST.PHP?id=20261606-3&page=meetingitem",
+        checkedAt:"2027-01-01T10:42:31.155Z",digest:"0f1bc2a890e9d0a9e963c06c703f17af8505aaee0e13ed9ecb86d52f97a35b6b",
+        sectionId:"fi-matinkylan-uimahalli",negativeProofThrough:"2027-06-30",
+        amenities:{divingTower:false},
+        amenityNotes:{divingTower:"Espoon liikunta- ja hyvinvointilautakunnan 5.2.2026 pöytäkirja vahvistaa, että Matinkylän uimahalli rakennettiin ilman syvää hyppytasoallasta. Urakoitsijan ja kaupungin 1.1.2027 tarkistetut viiden altaan luettelot vastaavat toisiaan. Kiinteää hyppytornia ei ole nykyisissä tiloissa; tieto ei koske lähtötelineiden tai altaan reunalta hyppäämisen sääntöjä."}},
     ] },
   { section: "fi-meri-porin-uimahalli", name: "Meri-Porin uimahalli",
     code: "609", environment: "indoor", address: "Mustalammentie 14, 28800 Pori",
@@ -2503,7 +2554,25 @@ const reviewedVisitorFacts = [
       { url: "https://kurikka.fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/liikuntapaikat-kaikenikaisille/uimapaikat/maauimalat/niemenkylan-maauimala/",
         checkedAt: "2026-12-30T04:23:07.314Z",
         correctedAddress: "Uimalantie 14, 66300 Jurva" },
+      niemenkylaSummerSchool,
     ] },
+  {section:"fi-narvijoen-maauimala",name:"Närvijoen maauimala",code:"301",
+    environment:"outdoor",address:"Mäntylänkuja 36, 66370 Närvijoki",
+    website:"https://api.lipas.fi/v1/sports-places/98169",
+    entries:[
+      narvijokiSchoolHistory,
+    ]},
+  // The newer public seed uses these exact current operator URLs. Older
+  // physical catalogues retain the precise LIPAS IDs above; neither matches
+  // an arbitrary website or address.
+  {section:"fi-niemenkylan-maauimala",name:"Niemenkylän maauimala",code:"301",
+    environment:"outdoor",address:"Uimalantie 14, 66300 Jurva",
+    website:"https://kurikka.fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/liikuntapaikat-kaikenikaisille/uimapaikat/maauimalat/niemenkylan-maauimala/",
+    entries:[niemenkylaSummerSchool]},
+  {section:"fi-narvijoen-maauimala",name:"Närvijoen maauimala",code:"301",
+    environment:"outdoor",address:"Mäntylänkuja 36, 66370 Närvijoki",
+    website:"https://www.narvijoki.com/vapaa-ajanalue/",
+    entries:[narvijokiSchoolHistory]},
   { section: "fi-niihaman-sauna-tampere", name: "Niihaman sauna",
     code: "837", environment: "indoor", address: null,
     website: "https://www.niihamanulkoilumaja.fi/sauna/",
@@ -3787,6 +3856,14 @@ const reviewedVisitorFacts = [
         checkedAt: "2027-01-01T04:05:59.537Z",
         digest: "87e99a6b69dcc5c41808befafb6c7890c94c9b893a4e18984e6062b93168b41d",
         newPool: { name: "Käyrälammen luonnonveden 25 m uintirata (ympärivuotinen; uintiolosuhteet varmistettava)", kind: "lap", swimLength: 25, restricted: true } },
+      // One physical terrace plunge basin: operator switches its target
+      // between summer cold water and winter hot water, without publishing
+      // exact switch dates. Keep seasonal temperatures as visitor guidance,
+      // not a continuous range, duplicate basin, or hot-tub claim.
+      {url:"https://tykkimaensauna.fi/saunanpalvelut/saunaan-uimaan/",
+        checkedAt:"2027-01-01T10:38:16.493Z",digest:"87e99a6b69dcc5c41808befafb6c7890c94c9b893a4e18984e6062b93168b41d",
+        sectionId:"fi-tykkimaen-sauna-kouvola",
+        scopedNote:"Saunan terassin sama pulahdusallas toimii kesällä +5 °C kylmävesialtaana ja talvella +39 °C kuumavesialtaana. Tarkkoja vaihtopäiviä ei ole julkaistu; varmista altaan senhetkinen käyttötapa toimijalta. Nämä eivät ole Käyrälammen luonnonveden lämpötiloja."},
     ] },
   { facility: "fi-harman-kylpyla", section: "fi-paanu-relax-spa", name: "Paanu Relax Spa",
     code: "233", environment: "indoor", address: "Vaasantie 22, 62375 Ylihärmä",
