@@ -5,6 +5,7 @@ import {isDeepStrictEqual} from "node:util";
 import {readNordicVisitorDocument} from "./nordic-visitor-document.mjs";
 import {fetchNordicSource} from "./nordic-source-resilience.mjs";
 import {nordicPageFingerprint} from "./nordic-page-fingerprint.mjs";
+import {reviewedArticleFingerprint} from "./nordic-review-article-source.mjs";
 
 const hash=x=>createHash("sha256").update(x).digest("hex");
 const checkedAt="2027-01-01T22:51:00Z";
@@ -125,6 +126,56 @@ const rows=[
   "cafe",
   "relaxArea"
  ]
+},
+ {
+ "sectionId": "dk-ebeltoft-svoemmehal",
+ "website": "https://www.ebic.dk/",
+ "destination": [
+  "Ebeltoft Svømmehal",
+  "",
+  "706",
+  "Ebeltoft Svømmehal",
+  "Østeralle 17, 8400 Ebeltoft",
+  "indoor",
+  false
+ ],
+ "poolNames": [
+  "25 m bassin",
+  "Varmtvandsbassin"
+ ],
+ "url": "https://aabendagsorden.syddjurs.dk/meeting/attachment/72920",
+ "validTo": "2027-06-30",
+ "checkedAt": "2027-01-01T23:07:00Z",
+ "pages": [
+  [
+   "https://www.ebic.dk/faciliteter/svoemmehallen/",
+   "71f6c546835f7a1f067bb0d6a6c321d95d82a7fd41b13af92d871dc2403dd062"
+  ],
+  [
+   "https://www.syddjurs.dk/oplev-syddjurs/sport-og-fritid/idraetsfaciliteter/svoemmehaller",
+   "ebe95af00a22f591d832ebcf42600bb0eda9b5e56810d84d797c0310db3be020"
+  ],
+  [
+   "https://aabendagsorden.syddjurs.dk/meeting/agendaitem/print/19900/44648",
+   "9282fdf2b792fdf7e090ad4211b94226905a41e8bad2468f515dbfa7f24449b8"
+  ],
+  [
+   "https://aabendagsorden.syddjurs.dk/meeting/attachment/72920",
+   "b96c56fb8cb81984ce89f0b1885181c8cd0ebbc5689ae52f4498c261fc533c2f",
+   null,
+   "pdf",
+   6997045
+  ]
+ ],
+ "amenities": {
+  "hotTub": "Den kommunale helhedsplan, vedtaget 26. juni 2024, dokumenterer hele den daværende svømmehal med ét konkurrencebassin og to børnebassiner (s. 17); wellnessudvidelse var kun et muligt fremtidsscenarie. Den aktuelle operatør bekræfter alle tre bassiner og beskriver massagedyserne som integreret i varmtvandsbassinet. Kommunens aktuelle facilitetsbeskrivelse bekræfter samme varmtvandsbassin med integrerede dyser."
+ },
+ "amenityGuidance": {
+  "hotTub": "Den dokumenterede almindelige svømmehal i Ebeltoft har ikke et særskilt varmt spabad ud over de tre almindelige bassiner. Massagedyserne er integreret i varmtvandsbassinet. Dette siger ikke noget om andre faciliteter eller om udstyrets drift på en given dag."
+ },
+ "absent": [
+  "hotTub"
+ ]
 }
 ];
 // Exact composite proofs bind the complete ordinary physical scope, and do
@@ -146,7 +197,7 @@ async function checkedPage(rule,fetchImpl,prior){
  if(type?.startsWith("image/")){const html=prior.get(owner);if(typeof html!=="string")throw Error("Missing exact image owner");if(!exactPhysical127PhotoLink(html,owner,url))throw Error("Changed exact linked photo");const response=await fetchSourceResponse(url,{headers:{accept:type},signal:AbortSignal.timeout(16000)},fetchImpl);if(response.status!==200||response.url!==url||response.headers.has("refresh")||(response.headers.get("content-type")??"").split(";")[0]!==type){await response.body?.cancel();throw Error("Wrong exact photo representation");}const bytes=await readSourceResponse(response,"bytes");if(bytes.length!==size||hash(bytes)!==digest)throw Error("Changed exact photo");return bytes;}
  if(type==="pdf"){const bytes=await readNordicVisitorDocument(url,fetchImpl);if(bytes.length!==size||hash(bytes)!==digest)throw Error("Changed exact physical document "+url);return bytes;}
  const html=await fetchNordicSource(url,{fetchImpl,retries:0});
- const p=nordicPageFingerprint(html,url);
+ const p=url==="https://www.ebic.dk/faciliteter/svoemmehallen/"?reviewedArticleFingerprint(html,url):nordicPageFingerprint(html,url);
  // This site's visible contact card sits outside the fingerprinted article.
  if(url==="https://www.haderslevic.dk/cafe-hic"&&!exactPhysical127CafeLocation(html))throw Error("Changed exact separate cafe location");
 

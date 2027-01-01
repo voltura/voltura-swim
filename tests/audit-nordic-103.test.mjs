@@ -529,7 +529,7 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           assert.equal(review.until,"2027-06-30T22:00:00Z");
         }
         if(review.danishScopedPhysical127ValidTo!==undefined){
-          assert.ok(["dk-gammelbro-camping-badeland.divingTower","dk-haderslev-svoemmehal.cafe","dk-haderslev-svoemmehal.relaxArea"].includes(name));
+          assert.ok(["dk-gammelbro-camping-badeland.divingTower","dk-haderslev-svoemmehal.cafe","dk-haderslev-svoemmehal.relaxArea","dk-ebeltoft-svoemmehal.hotTub"].includes(name));
           assert.equal(review.absent.includes(key),true);
           const validTo=review.sectionId==="dk-gammelbro-camping-badeland"?"2027-05-31":"2027-06-30";
           assert.equal(review.danishScopedPhysical127ValidTo,validTo);
