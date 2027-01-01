@@ -5,7 +5,7 @@ import { join } from "node:path";
 import test from "node:test";
 import { brotliDecompressSync } from "node:zlib";
 import { expired, inspectRelease, nextRelease, publish, publishWithRetry, sftpRequest, verifyHttps } from "../deploy/lenovo-refresh/publish-release.mjs";
-import { verifyHostedMarket } from "../scripts/check-nordic-publication.mjs";
+import { awaitHostedMarkets, verifyHostedMarket } from "../scripts/check-nordic-publication.mjs";
 import { facilityThumbnails } from "../src/photos.ts";
 
 test("an Åland candidate is isolated from Sweden and staging keeps the production review gate", async t => {
@@ -77,6 +77,60 @@ test("Pages requires the hosted market, venue index, and cache headers to match 
   await assert.rejects(verifyHostedMarket("ax", expected, { staging: true, request: request() }), /inventory differs/u);
   await assert.rejects(verifyHostedMarket("ax", catalogue, { staging: true,
     request: request({}, { "content-type": "text/html" }) }), /unexpected content type/u);
+});
+
+test("Pages waits for a consistent previous catalogue, never accepts a wrong inventory or invalid review", async () => {
+  const catalogue = JSON.parse(await readFile(new URL("../public/pilots/fi/catalog.v1.json", import.meta.url), "utf8"));
+  const old = { ...catalogue, facilities: catalogue.facilities.slice(1) };
+  const expected = new Map([["fi", catalogue]]);
+  const release = "20261208T050000000Z";
+  const request = (choose, badIndex = false) => async (url, options) => {
+    const current = choose();
+    const generatedAt = current.generatedAt;
+    const ids = current.facilities.map(({ id }) => id).sort();
+    const data = url.endsWith("/current.v1.json")
+      ? { version: 1, release, generatedAt, publishedAt: generatedAt }
+      : url.endsWith("/catalog.v1.json") ? current : { version: 1, generatedAt, ids: badIndex ? ids.slice(1) : ids };
+    return Response.json(data, { headers: {
+      "access-control-allow-origin": options.headers.Origin,
+      "cache-control": url.endsWith("/current.v1.json") ? "no-cache" : "immutable",
+    } });
+  };
+  let clock = 0;
+  let live = old;
+  const delays = [], verified = [], pending = [], errors = [];
+  const opts = { now: () => clock, waitMs: 120_000,
+    pause: async ms => { delays.push(ms); clock += ms; live = catalogue; },
+    onVerified: (market, result) => verified.push([market, result.count]),
+    onPending: (market, error) => pending.push([market, error.message]),
+    onError: (market, error) => errors.push([market,error.message]) };
+  assert.equal(await awaitHostedMarkets(expected, { ...opts, request: request(() => live) }), true);
+  assert.deepEqual(delays, [60_000]);
+  assert.deepEqual(verified, [["fi", catalogue.facilities.length]]);
+  assert.equal(pending.length, 1);
+  assert.match(pending[0][1], /inventory differs/u);
+  assert.deepEqual(errors, []);
+
+  // Deadline expiry may never turn the internally consistent wrong inventory into success.
+  clock = 0; delays.length = 0; errors.length = 0; verified.length = 0;
+  assert.equal(await awaitHostedMarkets(expected, { ...opts, waitMs: 60_000, request: request(() => old) }), false);
+  assert.deepEqual(delays, [60_000]);
+  assert.deepEqual(verified, []);
+  assert.match(errors[0][1], /inventory differs/u);
+
+  // The actual pointer/index disagreement is a hard failure, not a pending release.
+  clock = 0; delays.length = 0; errors.length = 0;
+  assert.equal(await awaitHostedMarkets(expected, { ...opts, request: request(() => catalogue, true) }), false);
+  assert.deepEqual(delays, []);
+  assert.match(errors[0][1], /index disagree/u);
+
+  // The current correct inventory still requires its full dated-source review.
+  const unreviewed = structuredClone(catalogue);
+  delete unreviewed.facilities[0].sections[0].sources.facts.checkedAt;
+  errors.length = 0;
+  assert.equal(await awaitHostedMarkets(expected, { ...opts, request: request(() => unreviewed) }), false);
+  assert.deepEqual(delays, []);
+  assert.match(errors[0][1], /Invalid Swim catalogue|Missing dated source/u);
 });
 
 test("the Brotli catalogue must have the right encoding, MIME type and decoded bytes", async () => {

@@ -7,6 +7,9 @@ import { marketInventoryDigest, validateMarketCatalogue } from "./market-catalog
 const markets = ["ax", "dk", "fi", "is", "no"];
 const origin = "https://swim.voltura.se";
 const releaseId = /^\d{8}T\d{9}Z$/u;
+const transientNetworkCodes = new Set(["UND_ERR_CONNECT_TIMEOUT", "UND_ERR_HEADERS_TIMEOUT", "UND_ERR_BODY_TIMEOUT",
+  "UND_ERR_SOCKET", "ECONNRESET", "ECONNREFUSED", "ETIMEDOUT", "EAI_AGAIN"]);
+class HostedPublicationPendingError extends Error {}
 
 export async function hostedJson(url, cacheDirective, request) {
   const options = {
@@ -28,7 +31,9 @@ export async function hostedJson(url, cacheDirective, request) {
     } catch (error) {
       if (attempt === 3 || (error.message !== "fetch failed" && error.name !== "TimeoutError")) {
         const detail = error.cause?.code ?? error.cause?.message ?? error.name;
-        throw new Error(`${url}: ${error.message} (${detail})`, { cause: error });
+        const Transient = transientNetworkCodes.has(error.cause?.code) || error.name === "TimeoutError"
+          ? HostedPublicationPendingError : Error;
+        throw new Transient(`${url}: ${error.message} (${detail})`, { cause: error });
       }
     }
     await sleep(wait);
@@ -55,7 +60,7 @@ export async function verifyHostedMarket(market, expected, { staging = false, re
   const release = data + "releases/" + pointer.release + "/";
   const catalogue = await hostedJson(release + "catalog.v1.json", "immutable", request);
   const index = await hostedJson(release + "facility-ids.v1.json", "immutable", request);
-  validateMarketCatalogue(market, catalogue, true);
+  validateMarketCatalogue(market, catalogue);
   const ids = catalogue.facilities.map(({ id }) => id).sort();
   if (catalogue.generatedAt !== pointer.generatedAt ||
       index?.version !== 1 || index.generatedAt !== pointer.generatedAt ||
@@ -63,27 +68,61 @@ export async function verifyHostedMarket(market, expected, { staging = false, re
     throw new Error(`Hosted pointer, catalogue and venue index disagree for ${market}`);
   }
   if (marketInventoryDigest(catalogue) !== marketInventoryDigest(expected)) {
-    throw new Error(`Hosted inventory differs from the Pages build for ${market}`);
+    throw new HostedPublicationPendingError(`Hosted inventory differs from the Pages build for ${market} (${ids.length} hosted venues, ${expected.facilities.length} expected)`);
   }
+  // An old, internally consistent release can have a different national
+  // review digest. Only the exact expected inventory may pass the full gate.
+  validateMarketCatalogue(market, catalogue, true);
   return { release: pointer.release, count: ids.length };
 }
 
+// Pages builds and independently scheduled collectors can legitimately overlap.
+// Wait only for matching inventory or a transient connection failure. Invalid
+// schema, pointer/index disagreement, review, cache or CORS remains fatal.
+export async function awaitHostedMarkets(expected, { staging = false, waitMs = 0, request = fetch,
+  pause = sleep, now = Date.now, onVerified = () => {}, onPending = () => {}, onError = () => {} } = {}) {
+  const deadline = now() + waitMs;
+  const pending = new Map(expected);
+  let failed = false;
+  while (pending.size) {
+    for (const [market, seed] of pending) {
+      try {
+        const result = await verifyHostedMarket(market, seed, { staging, request });
+        pending.delete(market);
+        onVerified(market, result);
+      } catch (error) {
+        if (error instanceof HostedPublicationPendingError && now() < deadline) onPending(market, error);
+        else {
+          failed = true;
+          pending.delete(market);
+          onError(market, error);
+        }
+      }
+    }
+    if (pending.size) await pause(Math.max(0, Math.min(60_000, deadline - now())));
+  }
+  return !failed;
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const staging = process.argv[2] === "--staging";
+  const staging = process.argv.includes("--staging");
+  const waitMs = process.argv.includes("--wait-for-publication") ? 25 * 60_000 : 0;
   const configured = process.env.VITE_SWIM_PUBLISHED_MARKETS;
   const requested = configured === undefined && staging ? markets : (configured ?? "").split(",").filter(Boolean);
   if (requested.some(market => !markets.includes(market)) || new Set(requested).size !== requested.length) {
     throw new Error("Invalid published markets");
   }
+  const expected = new Map();
   for (const market of requested) {
-    try {
-      const seed = JSON.parse(await readFile(new URL(`../public/pilots/${market}/catalog.v1.json`, import.meta.url), "utf8"));
-      validateMarketCatalogue(market, seed, true);
-      const result = await verifyHostedMarket(market, seed, { staging });
-      console.log(`${market}: ${result.release}, ${result.count} venues verified`);
-    } catch (error) {
-      console.error(error.message);
-      process.exitCode = 1;
-    }
+    const seed = JSON.parse(await readFile(new URL(`../public/pilots/${market}/catalog.v1.json`, import.meta.url), "utf8"));
+    validateMarketCatalogue(market, seed, true);
+    expected.set(market, seed);
   }
+  const ok = await awaitHostedMarkets(expected, {
+    staging, waitMs,
+    onVerified: (market, result) => console.log(`${market}: ${result.release}, ${result.count} venues verified`),
+    onPending: (market, error) => console.log(`${market}: waiting for publication or connectivity: ${error.message}`),
+    onError: (market, error) => console.error(`${market}: ${error.message}`),
+  });
+  if (!ok) process.exitCode = 1;
 }

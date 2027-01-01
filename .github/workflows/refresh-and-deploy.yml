@@ -14,7 +14,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     permissions:
       contents: read
       pages: read
@@ -42,7 +42,7 @@ jobs:
           php tests/swim-ratings.test.php
       - name: Verify the Nordic catalogue releases used by Pages
         if: vars.SWIM_PUBLISHED_MARKETS != ''
-        run: node scripts/check-nordic-publication.mjs
+        run: node scripts/check-nordic-publication.mjs --wait-for-publication
         env:
           VITE_SWIM_PUBLISHED_MARKETS: ${{ vars.SWIM_PUBLISHED_MARKETS }}
       - name: Build site and facility pages
