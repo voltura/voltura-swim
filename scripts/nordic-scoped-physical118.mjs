@@ -158,6 +158,35 @@ export const nordicScopedPhysical118Reviews=[
     amenityGuidance:Object.fromEntries(Object.entries({gym:"Enginn sérstakur líkamsræktarsalur",sauna:"Engin sérstök gufubaðsaðstaða",cafe:"Ekkert sérstakt kaffihús"}).map(([field,label])=>[field,label+" við afmarkaða baðstaðinn Pollinn við Tálknafjörð. Núverandi lýsingar staðfesta þrjá steinsteypta potta og litla búningsaðstöðu eftir endurbætur; sundlaugin og önnur þjónusta í þorpinu eru aðskilin. Þetta segir ekkert um opnun, öryggi eða framtíðarframkvæmdir."])),
   },
 
+  // 126 exact ordinary pool at Vallargötu, Grímsey; separate island gym
+  // is in Múli community house, south of the village, not in this bath.
+  // Current municipal pool and Dec2026 sports inventory proof already
+  // pinned in iceland-grimsey-current-hours.mjs; never re-stamp those.
+  // Municipality's exact community-house scope current native
+  // https://www.akureyri.is/grimsey-en/muli-community-house 22:46:12.877Z
+  // SHA109061256aa146291842b50bb5a983b0ba43d527aafeca38f04200e0a6e19021;
+  // municipal 2024 account of gym installed in a Múli classroom
+  // https://www.akureyri.is/islandsmeistari-i-grimsey native 22:46:13.348Z
+  // SHA6e7095528a8f0827a6e02340a1afab6853179bbf7c9e9361aa3016bcf6b140ce.
+  // Independent reported completed pool maintenance 2021
+  // https://www.akureyri.net/is/frettir/nyrsta-sundlaugin-opnud-eftir-vidhald
+  // native 22:46:13.893Z SHA258c71ad29a5043a8119d37eeecbb7908530f551a4a506e8c07c06f30fed9b77
+  // and former municipal whole pool footprint listing hot tub, showers,
+  // toilets and wardrobes as historical 2013 scope:
+  // https://www.akureyri.is/swimming-pool native 22:46:14.325Z
+  // SHA88aebc4526ed5814d31733cf014a1e54cb98e8f95481611b9cba9fe8753b0419.
+  {
+    sectionId:"is-sundlaugin-i-grimsey",
+    destination:["Sundlaugin í Grímsey","","6000","Sundlaugin í Grímsey","Vallargötu, 611 Grímsey","indoor",false],
+    website:"https://www.akureyri.is/grimsey/afthreying/sundlaug",
+    url:"https://www.akureyri.is/grimsey-en/services/gym",
+    checkedAt:"2027-01-01T22:46:11.802Z",digest:"236a86d29b9ba37cefdf5b04e64e9963d5e15eb6b8afef2d14c1c206d80ce22b",
+    poolNames:["12,5 m innilaug"],scopedPhysical118:true,validTo,until,
+    prior:{gym:{available:null,source:{url:"https://www.akureyri.is/ithrottir/sundlaugar/sundlaugin-i-grimsey",checkedAt:"2026-12-08T00:00:00.000Z"}}},absent:["gym"],
+    amenities:{gym:"The gym at the Múli community center in Grímsey"},
+    amenityGuidance:{gym:"Enginn sérstakur líkamsræktarsalur er hluti af almennri sundlaugaraðstöðu við Vallargötu í Grímsey. Akureyrarbær tilgreinir sérstaka líkamsræktarstöð í félagsheimilinu Múla sunnarlega í þorpinu, þar sem eru m.a. þrek- og styrktartæki. Þetta segir ekkert um opnun, verð eða aðgengi Múla."},
+  },
+
 ];
 const byId=Map.groupBy(nordicScopedPhysical118Reviews,r=>r.sectionId);
 export function recordNordicScopedPhysical118(section,review,source){
