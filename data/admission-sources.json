@@ -11095,6 +11095,31 @@
         ],
         "count": 3
       }
+    },
+    {
+      "url": "https://nybro.se/wp-content/uploads/2026/12/Taxa-for-kommunala-sport-och-fritidsanlaggningar-2027.pdf#page=6",
+      "title": "2027 års hyrestaxa – hela bassängen (kr per timme/tillfälle)",
+      "format": "pdf",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "advertisedAt": "https://nybro.se/kommun-politik/ekonomi-budget/taxor-avgifter/",
+      "heading": "Strandvägens varmvattenbassäng – hyra av hela bassängen",
+      "pdfTable": {
+        "page": 6,
+        "start": "Strandvägens varmvattenbassäng",
+        "end": "Övrigt",
+        "labels": "^(Förening|Privatperson eller företag|Kund från annan kommun)$",
+        "labelX": [
+          65,
+          70
+        ],
+        "amountX": [
+          547,
+          550
+        ],
+        "count": 3
+      },
+      "requiredPriceRows": 3
     }
   ],
   "streteredsbadet": [
