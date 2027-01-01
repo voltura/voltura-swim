@@ -62,3 +62,18 @@ test("adult education registration is scoped to exact section and weekly verific
   await refreshNordicSwimOrganisers({...args,checkedAt:"2027-03-14T08:00:00.000Z",fetchImpl:()=>assert.fail("Expired fetch")});
   assert.deepEqual(section.amenities.babysim,{available:null});
 });
+
+test("municipal Linnunrata exact course labels accept combined venue/street but not another pool",async()=>{
+  const municipalId="tampere.kuntapalvelut.fi-12915", page=adultEducationCourseUrl(municipalId);
+  assert.equal(page,"https://linnunrata.fi/fi/course/tampere.kuntapalvelut.fi-12915");
+  const course={...body,id:municipalId,tenant:"tampere.kuntapalvelut.fi",location:{name:"Tesoman Uimahalli, Tuomarinkatu 7",address:null,city:null,postalcode:null}};
+  const proof=adultEducationCourseArticle(JSON.stringify(course),page);
+  assert(proof.text.includes("Tesoman Uimahalli, Tuomarinkatu 7"));
+  assert.throws(()=>adultEducationCourseArticle(JSON.stringify({...course,location:{...course.location,name:"Another pool, Tuomarinkatu 7"}}),page));
+  assert.throws(()=>adultEducationCourseArticle(JSON.stringify(course),page.replace("linnunrata.fi","kurssit.kansalaisopistot.fi")));
+  const payload=await fetchAdultEducationCourse(page,async requested=>{
+    assert.equal(requested,"https://linnunrata.fi/v1/fi/courses/"+municipalId);
+    return Object.defineProperty(new Response(JSON.stringify(course),{headers:{"content-type":"application/json"}}),"url",{value:requested});
+  });
+  assert.deepEqual(payload,proof);
+});

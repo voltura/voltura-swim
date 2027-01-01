@@ -9,7 +9,7 @@ import {collectionHealth} from "../scripts/collection-health.mjs";
 const now=new Date("2026-12-31T23:50:00Z");
 const ids=["is-hvanndalir-spa","is-fosshotel-reykholt-spa","is-thingholt-spa","is-skalakot-spa","is-sundlaugin-skagastrond","is-husafell","is-reykjabod","is-sundlaugin-holmavik"];
 for(const id of ids){
- const rule=icelandOperatorAmenities.find(r=>r.sectionId===id&&r.checkedAt>="2026-12-31T23:34:00Z");
+ const rule=icelandOperatorAmenities.find(r=>r.sectionId===id&&r.checkedAt>="2026-12-31T23:34:00Z"&&Date.parse(r.checkedAt)<=now.getTime());
  test(id+" exact named visitor rule resolves only the intended field",async()=>{
   const f=structuredClone(catalogue.facilities.find(f=>f.id===id)),s=f.sections.find(s=>s.id===id);
   const field=Object.keys(rule.amenities)[0];

@@ -578,7 +578,11 @@ function kerava() {
     week: [normal, "11-21", normal, normal, normal, sat, sat],
     changes: { 31: "6-16", 1: "", 5: "11-21", 6: "11-18", 7: "" },
     entryLabel: "Lipunmyynti", waterOffset: -30, ticketOffset: -60,
-    notes: ["Uimahalli on suljettu 7.1.2027 korjaustöiden vuoksi."],
+    notes: [
+      "Uimahalli on suljettu 7.1.2027 korjaustöiden vuoksi.",
+      "Miesten höyrysauna on kaupungin 22.12.2026 tiedotteen mukaan tilapäisesti pois käytöstä. Uudelleenavausaikaa ei ole ilmoitettu.",
+      "Keijo-kuntosali on kaupungin 29.12.2026 tiedotteen mukaan tilapäisesti pois käytöstä vesivuotojen vuoksi. Muista kuntosaleista ei ole tässä ilmoituksessa sulkutietoa.",
+    ],
   };
 }
 
@@ -1089,6 +1093,7 @@ export const finnishYearEndEditions = [
     url: "https://www.kerava.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/",
     proof: "031c53e4b2019d7f005b5322369da5480c894596064ae68739e48a5ea614ab1a",
     previous: "4c70d07174ad6ae405241e734786251834c391a2c1348fa3b5db11b8e5c0dfac",
+    currentPrevious: "31ccc976970b84b89772dc50d56a4bdee5703d9de9de0963b2a62cab54d5013c",
     schedule: kerava },
   { id: "fi-kristiinankaupungin-uimahalli", code: "287", name: "Kristiinankaupungin uimahalli",
     website: "https://api.lipas.fi/v1/sports-places/505860",

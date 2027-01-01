@@ -6,6 +6,9 @@ import { helsinkiPageData } from "./fi-helsinki-filters.mjs";
 import { finnishTicketArticle } from "./fi-ticket-articles.mjs";
 import { violaBabyUrl, violaBabyOffers, violaSchoolUrl, violaSchoolOffers } from "./fi-viola-course-offers.mjs";
 import { vaalaWinterSwimTicket } from "./fi-vaala-ticket.mjs";
+import { sinetanPrivateTicket } from "./fi-sinetan-private-ticket.mjs";
+import { pelloRitavalkeaTicket } from "./fi-pello-ritavalkea-ticket.mjs";
+import { arajarvi2027SpringPass } from "./fi-arajarvi-2027-spring-pass.mjs";
 import { bombaScardTicket } from "./fi-bomba-scard-ticket.mjs";
 import { keravaSenior2027Pass } from "./fi-kerava-2027-senior-pass.mjs";
 import { saariselkaHotelSaunaTicket } from "./fi-saariselka-hotel-sauna-ticket.mjs";
@@ -464,4 +467,4 @@ const keilisCold={
   },
 };
 
-export const finnishMissingTickets = [pajulahti, tervo, ykslammi, ykslammi2027, liminka, kamppi, violaBaby, kiikoinen, keilisCold, pajulahtiHall, vaalaWinterSwimTicket, vihkosaariSwimTicket, ...finnishMunicipalSpringTickets, haikusauna2027Ticket, lauteetCurrentTicket, lauttasaari2027Ticket, saariselkaHotelSaunaTicket, keravaSenior2027Pass, bombaScardTicket];
+export const finnishMissingTickets = [pajulahti, tervo, ykslammi, ykslammi2027, liminka, kamppi, violaBaby, kiikoinen, keilisCold, pajulahtiHall, vaalaWinterSwimTicket, vihkosaariSwimTicket, ...finnishMunicipalSpringTickets, haikusauna2027Ticket, lauteetCurrentTicket, lauttasaari2027Ticket, saariselkaHotelSaunaTicket, keravaSenior2027Pass, bombaScardTicket, arajarvi2027SpringPass, pelloRitavalkeaTicket, sinetanPrivateTicket];

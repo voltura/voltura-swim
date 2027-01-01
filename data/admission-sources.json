@@ -140,6 +140,32 @@
       "requiredPriceRows": 2
     }
   ],
+  "skara-sommarland-vattenpark": [
+    {
+      "url": "https://www.sommarland.se/biljetter/sommarlandskortet",
+      "title": "Sommarlandskortet 2027 – säsongskort med vattenpark",
+      "prices": true,
+      "selector": "html:has(head > link[rel=canonical][href='https://www.sommarland.se/biljetter/sommarlandskortet']) main:has(label:contains('Sommarlandskortet')):has(li:contains('Obegränsad tillgång till Skandinaviens största vattenpark'))",
+      "match": "under säsongen 2027!",
+      "heading": "Sommarlandskortet ☀️",
+      "rows": "p,li",
+      "priceRows": "^\\d+(?: \\d{3})* kr/st$",
+      "terms": "^(?:Beställ Sommarlandskortet idag|Obs! Barn under 1 meter går in gratis i parken|Entré varje dag under hela sommarsäsongen|Obegränsad tillgång till Skandinaviens största vattenpark|Fria åk i alla attraktioner på tivolit)",
+      "requiredPriceRows": 1,
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31"
+    }
+  ],
+  "tosselilla-vattenlandet": [
+    {
+      "url": "https://tosselilla.se/biljetter-priser/",
+      "title": "Tosselilla 2027 – parkentré inklusive vattenland",
+      "format": "tosselilla2027",
+      "requiredPriceRows": 9,
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31"
+    }
+  ],
   "villa-foresta-acqua-di-foresta": [
     {
       "url": "https://villaforesta.se/",
@@ -3095,6 +3121,19 @@
     {
       "url": "https://faq.furuvik.se/article/2263-vad-ingar-i-entrebiljetten",
       "title": "Det här ingår i parkentrén"
+    },
+    {
+      "url": "https://www.furuvik.se/furuvikskortet",
+      "title": "Furuvikskortet 2027 – säsongskort med vattenland",
+      "prices": true,
+      "selector": "html:has(head > link[rel=canonical][href='https://www.furuvik.se/furuvikskortet']) main:has(label:contains('Furuvikskortet')):has(li:contains('Fri tillgång till vårt plaskande vattenland'))",
+      "heading": "Furuvikskortet 2027 ✨",
+      "rows": "p,li",
+      "priceRows": "^\\d+(?: \\d{3})* kr/st$",
+      "terms": "^(?:Fri tillgång till vårt plaskande vattenland|Fri entré till parken varje öppetdag under sommarsäsongen 2027|Furuvikskortet gäller från 3 år och uppåt)",
+      "requiredPriceRows": 1,
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31"
     }
   ],
   "gaddede-simhall": [
@@ -6036,7 +6075,16 @@
   "leksand-sommarland": [
     {
       "url": "https://leksandsommarland.se/biljetter/",
-      "title": "Biljetter, priser och entré till vattenlandet"
+      "title": "Biljetter, priser och entré till vattenlandet",
+      "prices": true,
+      "selector": "html:has(head > link[rel=canonical][href='https://leksandsommarland.se/biljetter/']):has(head > title:contains('Biljetter & priser 2027 | Leksand Sommarland')) main",
+      "match": "Biljettförsäljningen inför sommaren 2027 öppnar i maj.",
+      "rows": "div.my-2.flex.flex-col.items-center.justify-center.gap-1,p",
+      "priceRows": "^(?:\\d+(?: \\d{3})* kr (?:Årskort Besök oss|Dagsbiljett För dig|2-dagarsbiljett För dig|Seniorbiljett 65\\+ Dagsbiljett|2-dagarsbiljett senior 65\\+ Två dagar|Duokort Ta med en vän))",
+      "terms": "^(?:Biljettförsäljningen inför sommaren 2027 öppnar i maj\\.|Ja, barn och vuxna som är 1 meter eller längre betalar samma entrépris\\.|Ja, våra 2-dagarsbiljetter gäller två dagar i följd|Ja, du behöver förköpa din entrébiljett online innan ditt besök)",
+      "requiredPriceRows": 6,
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31"
     }
   ],
   "leksandshallen": [

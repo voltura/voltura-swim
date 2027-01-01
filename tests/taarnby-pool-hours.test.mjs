@@ -155,6 +155,14 @@ test("changed weeks, venue mix-ups, missing holiday/cashier pages, and altered i
   section(expected, kas).amenities.babysim = { available: true, source, validTo: "2027-06-15" };
   section(expected, kas).amenities.classes = { available: true, source, validTo: "2027-06-14" };
   section(expected, vest).amenities.classes = { available: true, source, validTo: "2027-06-15" };
+  // The new independently dated clubhouse kiosk fact is not a change to
+  // either pool's municipal hours, rules, or public admissions.
+  const kioskUrl = "https://kvikkastrup.dk/klubhuset";
+  section(expected, kas).amenities.cafe = {
+    available:true, source:{url:kioskUrl,checkedAt:"2027-01-01T01:19:48.862Z"},
+    guidance:"KVIK Kastrups klubhus Den Klorfri ved svømmehallen sælger kaffe, te, sodavand og slik. Klubben drives af frivillige og er primært for medlemmer og deltagende familier. Spørg klubben om andre gæsters adgang; åbningen kan variere.",
+  };
+  section(expected, kas).visit.links.push({title:"KVIK Kastrup – Den Klorfri klubkiosk",url:kioskUrl});
   // Independent operator basin temperature review is effective by this
   // later date; the failed timetable refresh must keep all previous hours.
   for (const pool of section(expected, vest).pools.filter(p => ["25 meter bassin", "50 meter bassin"].includes(p.name))) {

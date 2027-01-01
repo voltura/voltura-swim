@@ -2,7 +2,47 @@ import { adultEducationSwimReviews } from "./fi-adult-education-swim-reviewed.mj
 // Verified, section-specific statements from public operators and swimming schools.
 // A validTo limit keeps a term-specific offering from becoming a standing amenity.
 export const swimOrganiserReviews = [
+  {
+    market:"dk",facilityId:"dk-oestervraa-svoemmehal",sectionId:"dk-oestervraa-svoemmehal",key:"babysim",
+    destination:["Østervrå Svømmehal","","813","Østervrå Svømmehal","Bredgade 6, 9750 Østervrå","indoor",false],
+    website:"https://www.oikc.dk/",
+    url:"https://oevi.dk/svoemning/0-3-ar-plask-og-leg/",checkedAt:"2027-01-01T01:10:43.972Z",validTo:"2027-01-31",
+    digest:"9ba055ffcbed472b3b474b105bde4a0a08fc9c9f88c0925c2514dd67c3afb89f",
+    proof:"Aldersgruppe: 0-3 år Niveau: Begynder Holdet træner tirsdage kl. 17:00-17:40",
+    guidance:"ØVI Svømning beskriver Plask og leg for 0–3-årige med forældre, vandtilvænning, motorik og sang. Tirsdag kl. 17–17.40. Spørg klubben om barnets konkrete minimumsalder, aktuelle sæson og tilmelding; dette er ikke offentlig åbningstid.",
+  },
+  {
+    market:"dk",facilityId:"dk-boerkop-svoemmehal",sectionId:"dk-boerkop-svoemmehal",key:"babysim",
+    destination:["Børkop Svømmehal","Vejle Kommune","630","Børkop Svømmehal","Skolebakken 1, 7080 Børkop","indoor",false],
+    website:"https://www.vejle.dk/da/fritid-og-faellesskaber/svoemmehaller-og-friluftsbade/boerkop-svoemmehal/",
+    url:"https://vejlesvommeklub.dk/team/821",checkedAt:"2027-01-01T01:09:44.717Z",validTo:"2027-04-08",
+    digest:"9fbb393d1c5352016b66c9c4e78be4cf078fc16e61ba3d7b479facee1021ddd7",
+    proof:"03/09/2026 - 08/04/2027 Børkop Svømmehal (BØ Varmtvandsbassin) Torsdag 16:15-16:45",
+    guidance:"Vejle Svømmeklub tilbyder instruktørledet tumlingesvømning for 1–3-årige med én forælder i Børkops varmtvandsbassin. Torsdag 16.15–16.45 frem til 8. april 2027; samlet sæsonpris 1.590 kr. i to rater. Tjek tilmelding og pris for resten af sæsonen. Ikke et hold for babyer under 1 år og ikke offentlig åbningstid.",
+  },
+  {
+    market:"dk",facilityId:"dk-humlehoej-svoemmehal",sectionId:"dk-humlehoej-svoemmehal",key:"babysim",
+    destination:["Humlehøj Svømmehal","Sønderborg Kommune","540","Humlehøj Svømmehal","Stråbjergvej 1, 6400 Sønderborg","indoor",false],
+    website:"https://sonderborg.dk/kultur/svoemmehal/",
+    url:"https://www.sks-svoem.dk/team/931",checkedAt:"2027-01-01T01:08:45.388Z",validTo:"2027-05-28",
+    digest:"bca2c6b98fb5092ea0cd864c2799d20db670f8dc45c0a81e0779d4ca1f474d1d",
+    proof:"22/01/2027 - 28/05/2027 Humlehøj Undervisningsbassin Fredag 17:00-18:00",
+    guidance:"Svømmeklubben Sønderborg tilbyder instruktørledet familiehold for børn fra 1 til 5 år med en forælder i vandet, fredag kl. 17–18, 22. januar–28. maj 2027, 925 kr. Ikke et hold for babyer under 1 år og ikke offentlig åbningstid. Se tilmelding og eventuel venteliste hos klubben.",
+  },
   ...adultEducationSwimReviews,
+  {"market":"is","facilityId":"is-sundlaugin-i-vogum","sectionId":"is-sundlaugin-i-vogum","key":"classes","destination":["Sundlaugin í Vogum","","2506","Sundlaugin í Vogum","Hafnargötu 17, 190 Vogum","indoor",false],"website":"https://www.vogar.is/is/thjonusta/irottir-og-tomstundir/ithrottamidstod-og-sundlaug","url":"https://www.throtturvogum.is/sund/yngri-flokkur","checkedAt":"2027-01-01T01:02:19.231Z","validTo":"2027-01-31","digest":"f4b30c411feaf1093c83a06f79c886d3feb96c0ce82994f05d27bb5c2ce19b22","proof":"Yngri flokkur sund 2026-27 Skráning í sund","guidance":"Sunddeild Þróttar í Vogum (Hafnargötu 17) auglýsir skipulagðar sundæfingar barna og unglinga 2026–2027. Vefur félagsins og lifandi æfingatafla sýna mismunandi tímasetningar; staðfestið nýjustu dagskrá, skráningu og gjald hjá Þrótti. Þetta er ekki almennur opnunartími."},
+  {
+    market:"fi",facilityId:"fi-ratevan-allasosasto",sectionId:"fi-ratevan-allasosasto",key:"classes",
+    destination:["Ratevan allasosasto","Palveluyhdistys Rateva","489","Ratevan allasosasto","Keskustie 5 a, 49700 Miehikkälä","indoor",false],
+    website:"https://www.rateva.fi/Allasosasto-k%C3%A4yt%C3%B6ss%C3%A4/",
+    url:"https://www.rateva.fi/Liikuntapalvelut/",
+    checkedAt:"2027-01-01T01:18:17.722Z",validTo:"2027-01-31",
+    digest:"981d7e1529b1ebfacefc424ba0c32f6b60dcddbbdbbf2ce78762c7f25843ef38",
+    proof:"HINNAT vuonna 2027: Kunto- ja kehonhuoltojumpat: 6 €/kerta tai 50 €/10-kortti Vesiliikunnat: 90 €/kevätkausi, 70 €/syyskausi, kertamaksu 9 €.",
+    reviewedPredecessor:{available:true,source:{url:"https://www.suomi.fi/palvelut/hydrobic-r2-tehokas-vesijumppa-palveluyhdistys-rateva-ry/b87269ef-2579-4196-bb24-b354bc8eb0f1",checkedAt:"2026-12-13T00:38:00.000Z"},note:"Ohjattu Hydrobic-vesijumppa (45 min) maanantaisin klo 18.00 Toimintakeskus Ratevan allasosastolla. Ilmoittautuminen pakollinen; kausilippu 85 €, kertamaksu 9 € (eläkeläinen 7 €)."},
+    guidance:"Ratevan ohjatun vesiliikunnan kevätkausi 2027 alkaa viikolla 2, viikolla 9 ei ole jumppaa. Julkaistu vesiliikunnan kevätkausimaksu 90 €, kertamaksu 9 €. Ilmoittautuminen ja vähintään viisi osallistujaa; tarkista ryhmäajat ja vapaat paikat Ratevan kevään lukkarista. Ei yleisöuintiaika.",
+  },
+
   {"market":"is","facilityId":"is-nautholsvik","sectionId":"is-nautholsvik","key":"classes","destination":["Ylströndin í Nauthólsvík","","0000","Ylströndin í Nauthólsvík","Nauthólsvegi 106, 102 Reykjavík","outdoor",false],"website":"https://reykjavik.is/ylstrondin","url":"https://sjor.is/naestu-vidburdir/","checkedAt":"2027-01-01T00:53:03.765Z","validTo":"2027-05-15","digest":"921a3d9391f0a452b0437ec00b2cd22d746fd5c9c0514eb95b9481c20cad9bf1","proof":"Stjórn og nefndir félagsins skiptast á að hafa umsjón með æfingunum. Æfingarnar eru fyrir félagsmenn SJÓR, en nýliðar eru velkomnir í prufutíma.","guidance":"SJÓR auglýsir skipulagðar sjósundsæfingar á Ylströndinni laugardaga veturinn 2026–2027, með umsjón félagsins og öryggisleiðbeiningum. Æfingar eru fyrir félagsmenn; nýliðar velkomnir í prufutíma. Skráning í Abler. Staðfestið nýjustu dagskrá, aðstæður og gjald hjá SJÓR. Þetta er ekki almennur opnunartími."},
   {"market":"is","facilityId":"is-sundlaugin-blonduosi","sectionId":"is-sundlaugin-blonduosi","key":"classes","destination":["Sundlaugin Blönduósi","","5613","Sundlaugin Blönduósi","Melabraut 2, 540 Blönduósi","outdoor",false],"website":"https://imb.is/","url":"https://imb.is/wp-content/uploads/2026/09/Stundatafla_2026-2027_sundlaug.pdf","checkedAt":"2027-01-01T00:30:27.590Z","validTo":"2027-05-31","digest":"f173cc81d64c43ab7e8df3483bd5851b29e51176fa540e4ba542ea7f28443dbe","proof":"1 · Sundleikfimi eldri borgara","guidance":"Stundaskrá sundlaugar 2026–2027 sýnir sundleikfimi eldri borgara, sundæfingar barna og sundnámskeið fyrir 4–5 ára. Þetta eru skipulagðir tímar; athugið skráningu, gjald, frídaga og nýjustu dagskrá hjá íþróttamiðstöðinni. Venjulegur sundmiði staðfestir ekki aðgang."},
   {

@@ -6,16 +6,26 @@ import { sourceChecks } from "./source-response.mjs";
 // course records from the same-origin JSON endpoint. Only reviewed IDs are
 // fetched; no credentials, authenticated interface, registrations or search.
 const base = "https://kurssit.kansalaisopistot.fi";
-export const adultEducationCourseUrl = id => base + "/fi/course/" + id;
+const municipalBase = "https://linnunrata.fi";
+// The full public Linnunrata catalogue also publishes municipality-owned
+// Kuntapalvelut courses. Pin the exact identity where the venue and street
+// are supplied together in one public location label.
+const municipalLocations = new Map([
+  ["tampere.kuntapalvelut.fi-12915", "Tesoman Uimahalli, Tuomarinkatu 7"],
+  ["tampere.kuntapalvelut.fi-12931", "Tampereen uintikeskus, Joukahaisenkatu 7"],
+]);
+const baseFor = id => municipalLocations.has(id) ? municipalBase : base;
+export const adultEducationCourseUrl = id => baseFor(id) + "/fi/course/" + id;
 const reviewed = new Set([
   "sataopisto.opistopalvelut.fi-13425",
   "revontuliopisto.opistopalvelut.fi-18718",
   "ilmajoki.opistopalvelut.fi-6232",
   "taivalkoski.opistopalvelut.fi-4264",
+  ...municipalLocations.keys(),
 ]);
 export const isAdultEducationCourse = url =>
   typeof url === "string" && [...reviewed].some(id => adultEducationCourseUrl(id) === url);
-const idFrom = url => isAdultEducationCourse(url) ? url.slice((base + "/fi/course/").length) : null;
+const idFrom = url => isAdultEducationCourse(url) ? [...reviewed].find(id => adultEducationCourseUrl(id) === url) : null;
 const maxBytes = 65_536;
 const scalar = value => typeof value === "string" ? value.normalize("NFC").replace(/\s+/gu," ").trim() : "";
 function visible(value) {
@@ -40,7 +50,8 @@ export function adultEducationCourseArticle(payload, url) {
       !Array.isArray(c.statuses) || c.statuses.length !== 1 ||
       !["NOT_YET_STARTED","IN_PROGRESS"].includes(c.statuses[0]) ||
       !scalar(c.name) || !scalar(c.code) || !date(c.begins) || !date(c.ends) || c.begins > c.ends ||
-      !["name","address","city","postalcode"].every(key => scalar(c.location?.[key])) ||
+      !(municipalLocations.has(id) ? c.location?.name === municipalLocations.get(id) :
+        ["name","address","city","postalcode"].every(key => scalar(c.location?.[key]))) ||
       !Array.isArray(c.periods) || !c.periods.length || !Array.isArray(c.days) || !c.days.length ||
       !Array.isArray(c.notifications) || !Array.isArray(c.prices))
     throw Error("Public adult education course identity or availability changed");
@@ -66,7 +77,7 @@ export function adultEducationCourseArticle(payload, url) {
 export async function fetchAdultEducationCourse(url, fetchImpl=globalThis.fetch) {
   const id = idFrom(url);
   if (!id) throw Error("Unknown adult education course");
-  const endpoint = base + "/v1/fi/courses/" + id;
+  const endpoint = baseFor(id) + "/v1/fi/courses/" + id;
   const response = await fetchImpl(endpoint,{headers:{accept:"application/json"},redirect:"error",signal:AbortSignal.timeout(10_000)});
   sourceChecks.publish({key:url,status:response.status,ok:response.ok});
   if (response.status !== 200 || response.url !== endpoint ||

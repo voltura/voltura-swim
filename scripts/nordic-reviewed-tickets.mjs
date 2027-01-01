@@ -44,7 +44,7 @@ export function recordNordicTicket(section, review, source, rechecked = false) {
         !(Date.parse(active.checkedAt) <= Date.parse(source.checkedAt)))) return false;
   }
   section.admission = [{ ...source, ...structuredClone(review.offer) }];
-  if (rechecked) retirePriceNote(section, review, source.checkedAt);
+  if (rechecked || review.retireOnVerifiedImport === true && !review.from) retirePriceNote(section, review, source.checkedAt);
   return true;
 }
 

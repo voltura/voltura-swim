@@ -3,6 +3,37 @@
 import {stGeorgeEventProof} from "./fi-st-george-events.mjs";
 
 export const finnishVisitorReviews = [
+  { section: "fi-kurikan-uimahalli-molskis", name: "Kurikan uimahalli Molskis",
+    code: "301", environment: "indoor", address: "Keskuspuistikko 24, 61300 KURIKKA",
+    website: "https://api.lipas.fi/v1/sports-places/505871",
+    entries: [
+      { url: "https://visitkurikka.fi/esittelyssa-kurikan-uimahallit/",
+        checkedAt: "2027-01-01T01:06:36.593Z",
+        digest: "474a6001e9d9b99c8c10fedc17a94109b4582e7ed775cde9a373f07cae2d9c5f",
+        amenities: { cafe: true },
+        amenityNotes: { cafe: "Visit Kurikka kertoo, että Molskiksen kahvio palvelee uimahallin aukioloaikoina. Tarkista erikseen kesäkauden palvelu." } }
+    ] },
+
+  { section: "fi-kalettoman-talviuintipaikka-virrat", name: "Kalettoman talviuintipaikka",
+    code: "936", environment: "mixed", address: null,
+    website: "https://www.virrat.fi/english/activities/hiking-and-nature-trails/off-road-trails/?accordionid=81",
+    entries: [
+      // The municipal Laivaranta section explicitly names Kalettomanlahti's
+      // winter swimming operator; the club specifies the exact street address.
+      { url: "https://www.virtainvaeltajat.fi/talviuinti",
+        checkedAt: "2027-01-01T01:03:45.754Z",
+        digest: "575cc77290e482bfee238ad7a1928d61d8116740e78c6a13a09c010806090cdc",
+        missingAddress: true, correctedAddress: "Pohjolantie 5, 34800 Virrat",
+        priorListing: { url: "https://www.virrat.fi/english/activities/hiking-and-nature-trails/off-road-trails/?accordionid=81", checkedAt: "2026-12-12T05:31:00.000Z" },
+        priorNotes: [
+          "Kalettomanlahden rannalla sataman ja rantapuiston yhteydessä; talviuintipaikkaa ylläpitää Virtain Vaeltajat.",
+          "Saunavuoroja/hintoja/katuosoitetta ei ole julkaistu kaupungin sivulla — tarkista ylläpitäjältä."
+        ],
+        note: "Virtain Vaeltajien avantosauna on Laivarannassa Rantaterassin takana. Yhdistyksen talviuintisivulla ilmoitetaan sauna ma ja ke klo 17–21, pe klo 16–21; muulloin avain R-kioskilta pelkkää uintia varten. Vuosikohtaiset kevään 2027 vuorot ja hinnat eivät ole vahvistuneet; tarkista yhdistykseltä.",
+        amenityNotes: { sauna: "Yhdistyksellä on erilliset saunavuorot. Muulloin sivu neuvoo noutamaan avaimen R-kioskilta pelkkää uintia varten. Tarkista ajantasaiset kevätkauden vuorot yhdistykseltä." },
+        amenities: { sauna: true } }
+    ] },
+
   { section: "fi-aanekosken-uimahalli-vesivelho", name: "Äänekosken uimahalli VesiVelho",
     code: "992", environment: "indoor", address: "Koulumäenkatu 2, 44100 ÄÄNEKOSKI",
     website: "https://api.lipas.fi/v1/sports-places/506032",
@@ -2270,6 +2301,11 @@ export const finnishVisitorReviews = [
         digest: "57dfdb3958ca4695fe1499965a1333d434c2c09feddff80fe8a6ee9aad9dd73c",
         amenityNotes: { relaxArea: "Uimarannalla on 2 000 m²:n nurmialue auringonottoon kesäisin." },
         amenities: { relaxArea: true } },
+      { url: "https://kirkkonummi.fi/liikunta/ulkoilu-ja-virkistys/avantouintipaikat/",
+        checkedAt: "2027-01-01T01:05:21.112Z",
+        digest: "0076dd3504e10b50d0e669f619966fb76809ffda9622316aec7fa53a7f6b6402",
+        priorNote: "Kunnan talviuintikausi kestää lokakuun lopusta huhtikuun loppuun. Lämmitetyn pukukontin avaimen saa kunnan palvelupisteestä. Paikalla ei ole saunaa.",
+        note: "Kunnan talviuintikausi kestää lokakuun lopusta huhtikuun loppuun. Lämmitetyn pukukontin avaimen saa kunnan palvelupisteestä. Kunta ilmoittaa talviuintipaikan kulkuosoitteeksi Upinniementie 230, 02480 Kirkkonummi; uimarannan yleinen palvelupaikka on Suomi.fi-sivulla Upinniementie 238. Kaupungin talviuintisivulla ei mainita saunaa. Pidä avain mukanasi myös uinnin aikana." },
     ] },
   { section: "fi-tahko-spa", name: "Tahko Spa",
     code: "297", environment: "indoor", address: "Keitaankatu 1, 73310 Tahkovuori",

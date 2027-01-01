@@ -8,7 +8,7 @@ function sameAddress(section, review) {
   if (review.address === null) {
     // The place migration runs before this review in a full refresh.
     const place = finnishPlaces[section.id];
-    return place?.website === section.website && place.address === section.address;
+    if (place?.website === section.website && place.address === section.address) return true;
   }
   return review.entries.some(e => e.correctedAddress && e.correctedAddress === section.address &&
     section.sources.address?.url === e.url && section.sources.address.checkedAt === e.checkedAt);
@@ -69,8 +69,8 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       changed = true;
     }
   }
-  const replaceNote = entry.priorNote && section.visit?.notes?.length === 1 &&
-    section.visit.notes[0] === entry.priorNote;
+  const replaceNote = (entry.priorNote && section.visit?.notes?.length === 1 &&
+    section.visit.notes[0] === entry.priorNote) || (entry.priorNotes && isDeepStrictEqual(section.visit?.notes, entry.priorNotes));
   if (entry.note && (replaceNote || !section.visit?.notes?.length) && !section.sources.visit) {
     const links = [...(section.visit?.links ?? [])];
     if (!links.some(link => link.url === entry.url)) links.push({ title: "Käyntitiedot", url: entry.url });
@@ -147,7 +147,8 @@ export function applyFinnishVisitorFacts(catalogue, checkedAt) {
         }
         changed = true;
       }
-      if (entry.correctedAddress && review.address && section.address === review.address && !section.sources.address) {
+      if (entry.correctedAddress && !section.sources.address &&
+          (review.address && section.address === review.address || entry.missingAddress === true && review.address === null && section.address == null)) {
         section.address = entry.correctedAddress;
         section.sources.address = { url: entry.url, checkedAt: entry.checkedAt };
         changed = true;

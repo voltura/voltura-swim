@@ -1,4 +1,5 @@
 import { load } from "cheerio";
+import { parseTosselilla2027Admission } from "./tosselilla-2027-admission.mjs";
 import { parseSturebadetMembership } from "./sturebadet-membership-admission.mjs";
 import { hogbyDaySpaService } from "./hogby-day-spa-services.mjs";
 import { municipalAccordionRows } from "./municipal-accordion.mjs";
@@ -344,6 +345,8 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
     values = parseSturebadetMembership(await fetchOfficial(rule.url), rule);
   } else if (active && rule.format === "ulricehamnDayAdmission") {
     values = ulricehamnPublicDayAdmission(load(await fetchOfficial(rule.url)), { url: rule.url });
+  } else if (active && rule.format === "tosselilla2027") {
+    values = parseTosselilla2027Admission(await fetchOfficial(rule.url), rule);
   } else if (active && rule.format === "stockholmSwimPasses") {
     values = parseStockholmSwimPasses(await fetchOfficial(rule.url), rule);
   } else if (active && rule.format === "andrumRetreat") {

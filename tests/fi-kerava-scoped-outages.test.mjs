@@ -1,0 +1,24 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {finnishYearEndEditions,finnishYearEndPool,finnishPreviousProgramme} from "../scripts/finnish-year-end-hours.mjs";
+import {winterDocument} from "../scripts/nordic-winter-document.mjs";
+const spec=finnishYearEndEditions.find(s=>s.id==="fi-keravan-uimahalli");
+const html='<html><head><title>Uimahalli - Kerava</title></head><body><main><h1>Uimahalli</h1><p>29.12.2026 klo 14:45 Keijo kuntosali väliaikaisesti pois käytöstä vesivuotojen vuoksi.</p><p>22.12.2026 klo 11:00 Miesten höyrysauna väliaikaisesti pois käytöstä.</p></main></body></html>';
+const source={url:spec.url,checkedAt:"2027-01-01T01:15:08.967Z"};
+test("Kerava partial sauna and gym notices never mark the complete facility closed",()=>{
+  const descriptor=finnishYearEndPool({...spec,proof:winterDocument(html).digest});
+  const result=descriptor.parse(html,source,spec.id);
+  assert(result.hours[0].notes.some(n=>n.includes("Miesten höyrysauna")));
+  assert(result.hours[0].notes.some(n=>n.includes("Keijo-kuntosali")));
+  assert.equal(result.hours[0].week[1].length,1);
+  assert.equal(result.hours[0].week[0].length,1);
+  assert.deepEqual(result.exceptions.filter(e=>e.from==="2027-01-07").map(e=>e.intervals),[[],[]]);
+  assert.throws(()=>descriptor.parse(html.replace("väliaikaisesti pois käytöstä","käytössä"),source,spec.id));
+  const old=structuredClone(result);
+  old.hours[0].notes=old.hours[0].notes.slice(0,1);
+  const section={hours:old.hours,exceptions:old.exceptions,holidays:[],sources:{hours:source}};
+  assert.equal(finnishPreviousProgramme(section),spec.currentPrevious);
+  assert(descriptor.ownsPrevious(section,result,source.checkedAt));
+  section.hours[0].notes.push("Other independently added note");
+  assert(!descriptor.ownsPrevious(section,result,source.checkedAt));
+});

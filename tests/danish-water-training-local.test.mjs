@@ -12,6 +12,6 @@ for(const id of ["dk-hadsund-svoemmehal","dk-alhede-hallernes-svoemmehal","dk-hu
  assert.equal(api.swimOrganiserPages(f,s,"2026-12-31").length,1);
  assert.deepEqual(api.swimOrganiserPages(f,{...s,address:"Different venue"},"2026-12-31"),[]);
  assert.equal(await api.refreshNordicSwimOrganisers({candidate,reviewedSeed:structuredClone(candidate),checkedAt:"2026-12-31T16:34:10Z",sharedDownload:async()=>assert.fail("Unexpected download"),report:assert.fail,canStartSource:()=>false}),true);
- const r=rules[0],endDate=new Date(r.validTo);endDate.setUTCDate(endDate.getUTCDate()+1);assert.equal(documentedAmenity(s,r.key,r.validTo).available,true);assert.equal(documentedAmenity(s,r.key,endDate.toISOString().slice(0,10)).available,null);
+ const r=rules.find(rule=>rule.key==="classes"&&rule.checkedAt<="2026-12-31T16:34:10Z");assert.ok(r);const endDate=new Date(r.validTo);endDate.setUTCDate(endDate.getUTCDate()+1);assert.equal(documentedAmenity(s,r.key,r.validTo).available,true);assert.equal(documentedAmenity(s,r.key,endDate.toISOString().slice(0,10)).available,null);
  assert.notEqual(s.amenities.babysim?.available,true);assert.deepEqual(s.hours,preserve);assert.ok(isCatalogue(d));
 });

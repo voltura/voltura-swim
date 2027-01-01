@@ -9,6 +9,7 @@ const samples={
     ["https://olkkolanhovi.fi/",6],
     ["https://www.tampere.fi/en/current/2026/12/30/new-swimming-pool-season-ticket-4-16-year-olds-start-2027",13],
     ["https://www.tervo.fi/vapaa-aika-ja-hyvinvointi/liikunta/uimarannat-ja-avantouinti/",22],
+    ["https://saunahuone.fi/aloitussivu/hinnasto",10],
   ]),
   document:new Map([
     ["https://www.jyvaskyla.fi/liikunta/hinnasto-ja-yhteystiedot/hinnasto",0],

@@ -94,6 +94,14 @@ test("Strandpark keeps last-good data on failure, changed identity, lost externa
   // The later dated minimum-age review is independent of holiday-hours
   // evidence. It may add that fact but must not re-stamp the old timetable.
   expected.amenities.babysim = { available:false,source:{url,checkedAt:"2026-12-31T09:44:00.000Z"} };
+  // This later, independently reviewed hotel café does not renew or alter
+  // the failed wellness holiday timetable.
+  const cafeUrl = "https://www.scandichotels.com/da/hoteller/scandic-cph-strandpark";
+  expected.amenities.cafe = {
+    available:true, source:{url:cafeUrl,checkedAt:"2027-01-01T01:18:23.247Z"},
+    guidance:"Scandic CPH Strandpark har GOODY Coffee & Snacks med kager og desserter samt restaurant og bar i hotellet. Tjek serveringstider; forplejning købes separat, medmindre den er angivet som inkluderet i en wellnesspakke.",
+  };
+  expected.visit.links.push({title:"Scandic CPH Strandpark – café og restaurant i hotellet",url:cafeUrl});
   assert.deepEqual(section(next.result), expected);
 });
 
