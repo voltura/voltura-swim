@@ -1,3 +1,6 @@
+import { daftoMainGeometryRoute } from "./swedish-dafto-main-geometry.mjs";
+import { partialOutdoorGeometryRoute } from "./swedish-partial-outdoor-geometry.mjs";
+import { mossebergWaterRoute, snackvikenWaterRoute, snackvikenWaterReviewBy } from "./swedish-dated-spa-water.mjs";
 import { vitaNetworkWaterRoute } from "./swedish-pool-network-water.mjs";
 import { obieGeometryRoute } from "./swedish-reviewed-project-geometry.mjs";
 import { askimCompetitionNoticeRoute } from "./askim-competition-notice.mjs";
@@ -59,8 +62,16 @@ export async function collectionRoutes(catalogue, now, refresh) {
       if(kantarellPool)plan(s.id,"dimensions","kantarellPoolGeometry",kantarellPool);
       const obiePool=obieGeometryRoute(f,s);
       if(obiePool)plan(s.id,"dimensions","obieCompletedProjectGeometry",obiePool);
+      const partialOutdoor=partialOutdoorGeometryRoute(f,s);
+      if(partialOutdoor)plan(s.id,"dimensions","partialOutdoorCompletedGeometry",partialOutdoor);
+      const daftoMain=daftoMainGeometryRoute(f,s);
+      if(daftoMain)plan(s.id,"dimensions","daftoCompletedMainGeometry",daftoMain);
       const vitaWater=vitaNetworkWaterRoute(f,s);
       if(vitaWater)plan(s.id,"temperature","vitaNetworkWater",vitaWater);
+      const snackvikenWater=snackvikenWaterRoute(f,s,today);
+      if(snackvikenWater)plan(s.id,"temperature","snackvikenDatedWater",snackvikenWater,undefined,snackvikenWaterReviewBy);
+      const mossebergWater=mossebergWaterRoute(f,s);
+      if(mossebergWater)plan(s.id,"temperature","mossebergPublicPoolWater",mossebergWater);
       const campingPool=campingMemberPoolRoute(f,s);
       if(campingPool)plan(s.id,"dimensions","campingMemberPool",campingPool);
       const programme = ornskoldsvikProgrammeRoute(f,s);

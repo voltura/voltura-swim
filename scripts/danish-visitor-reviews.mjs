@@ -1,6 +1,79 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const danishVisitorReviews = [
   {
+    // Exact day-visitor badeland operator's accessibility FAQ, explicitly
+    // distinguishes alternative entrance and adapted bathroom from changing
+    // rooms which are not optimally arranged for wheelchair users.
+    sectionId:"dk-loekken-klit-badeland",website:"https://loekkenklit.dk/aktiviteter/camping-med-badeland/",
+    destination:["Løkken Klit Badeland","Løkken Klit Camping","849","Løkken Klit Badeland","Jørgen Jensensvej 2, 9480 Løkken","outdoor",false],
+    url:"https://loekkenklit.dk/praktisk/praktisk-information/",checkedAt:"2027-01-01T08:35:34.311Z",
+    digest:"eef77da257f3c9f6b34140e23ae7c1276135331dbd768b91f2efb2ee8c151732",
+    amenities:{accessible:"Badelandets omklædningsrum er desværre ikke optimalt indrettet til kørestolsbrugere. Det er dog muligt at få adgang til området. Hvis vores Bistro har åbent, kan I få adgang gennem den. Ellers kan I kontakte receptionen, så hjælper vi jer gerne."},
+    amenityGuidance:{accessible:"Handicapbadeværelse i servicebygningen ved badelandet. Badelandets egne omklædningsrum er ikke optimalt indrettet til kørestolsbrugere; alternativ adgang til området via bistroen, når den har åbent, ellers kontakt receptionen for hjælp. Ingen bekræftet kørestolsadgang til vandet eller bassinlift. Badelandet er sæsonåbent."},
+    visitProof:"Vi har et handicapbadeværelse i servicebygningen ved badelandet.",visitLinkTitle:"Løkken Klit – badelandets adgangsforhold og handicapbadeværelse",
+  },
+  {
+    // Aarhus municipality currently republishes named God Adgang certification
+    // categories with a direct report link; no mobility/wheelchair certification.
+    sectionId:"dk-badeanstalten-spanien",website:"https://vigirbyenpuls.dk/svoemmehaller/badeanstalten-spanien/",
+    destination:["Badeanstalten Spanien","Aarhus Kommune","751","Badeanstalten Spanien","Spanien 1, 8000 Århus C","indoor",false],
+    url:"https://vigirbyenpuls.dk/svoemmehaller/badeanstalten-spanien/praktisk-info/tilgaengelighed-i-svoemmebadet",checkedAt:"2027-01-01T08:34:18.706Z",
+    digest:"8d812aa300ef770c41cadf180635d3e5b1ad4f8774117ecc3500b5cf52fbea7a",
+    amenities:{accessible:"God Adgang vurderer, at svømmehalsfaciliteterne i Badeanstalten Spanien opfylder kravene inden for følgende fem handicapgrupper: Synshandicappede Hørehandicappede Personer med astma og allergi Udviklingshandicappede Personer med læsevanskeligheder"},
+    amenityGuidance:{accessible:"Aarhus Kommune oplyser, at God Adgangs mærkning omfatter syns- og hørehandicap, astma/allergi, udviklingshandicap og læsevanskeligheder. Kørestolsbrugere og gang-, arm- og håndhandicappede er ikke blandt de certificerede grupper. Se den detaljerede rapport, og kontakt badet om konkrete behov; ingen garanti for trin- eller niveaufri adgang."},
+  },
+  {
+    // The local association's current town guide independently identifies rest
+    // spots in the existing hall. The operator's facilities page corroborates:
+    // https://gudhjemsvoemmehal.dk/faciliteter/
+    // observed 2027-01-01 digest 93960d095899da2de30281c3faf8b72d28d503d054f21a16146dbea5698fa4a2
+    sectionId:"dk-gudhjem-svoemmehal",website:"https://gudhjemsvoemmehal.dk/",
+    destination:["Gudhjem Svømmehal","","400","Gudhjem Svømmehal","Sportsvænget 16, 3760 Gudhjem","indoor",false],
+    url:"https://gudhjemmuseum.dk/sport-og-motion/",checkedAt:"2027-01-01T08:27:24.484Z",
+    digest:"08541bdf8d73552d8386d869d6e366770717a4562641c6fe6d04e8b0a86c96e9",
+    amenities:{relaxArea:"vandlegetøj, varmtvandsbaljer og hyggelige sidde- og hvilepladser i hallen."},
+    amenityGuidance:{relaxArea:"Gudhjem By- og Museumsforening og svømmehallen selv beskriver sidde- og hvilepladser inde i den eksisterende svømmehal. Det er ikke den planlagte nye wellnessafdeling eller varmtvandsbassin; disse er ikke bekræftet åbnet."},
+  },
+  {
+    // National association's 2027 programme expressly open to nonmembers;
+    // recreational choices alone do not establish an instructor-led class.
+    // FysioDanmark Løgstør separately lists adult pool sessions in Rønbjerg,
+    // but does not name this specific Landal pool, so classes stays unknown.
+    sectionId:"dk-landal-ronbjerg",website:"https://www.landal.dk/park/ronbjerg/dagsgaester",
+    destination:["Landal Rønbjerg Badeland","Landal","820","Landal Rønbjerg Badeland","Livøvej 80, 9681 Ranum","indoor",false],
+    url:"https://www.aeldresagen.dk/aktiviteter-og-kurser/kommune/vesthimmerland/loegstoer/827404538-sport-frit-valg-i-roenbjerg",checkedAt:"2027-01-01T08:23:07.682Z",
+    digest:"fd29cd2f1e1187505b328a0d7db2d0022dd0293004f9a9fdbee06573c01d55a0",
+    visitProof:"Bestem selv dit program: Badminton, motionscenter, svømning, vandgymnastik, varmtvandsbassin eller bowling.",
+    visitLinkTitle:"Ældre Sagen – selvvalgt motion i Rønbjerg, særskilt 2027-tilmelding",
+  },
+  {
+    // Current enrolled adaptive programme at the uniquely named municipal
+    // site (street 6 per municipality, 6A at entrance in the catalogue).
+    // Operator corroborates the shallow-end staircase and loan rollators:
+    // https://faxehallerne.dk/faxe_svoemmehal/
+    // observed 2027-01-01 digest 8f48ec387cb007dcebdac4558065706c99063afd9a00b6239f6a28db13e3f505
+    // Municipality: https://www.faxekommune.dk/da/borger/kultur-fritid/kulturelle-institutioner/svoemmehaller
+    sectionId:"dk-faxe-svoemmehal",website:"https://faxehallerne.dk/",
+    destination:["Faxe Svømmehal","","320","Faxe Svømmehal","Rådhusvej 6A, 4640 Faxe","indoor",false],
+    url:"https://lof.dk/faxe/kurser/motion-bevaegelse/hensyntagende-bevaegelse-i-vand/vandgymnastik-hensyntagende-id-271618/",checkedAt:"2027-01-01T08:10:57.254Z",
+    digest:"8c58a2239d04f1ac3058f68e18efab03c6f246fb94e0fa7e3428bafbb1906465",
+    amenities:{accessible:"Bassin stort: 27* med skrå trappe og gelænder"},
+    amenityGuidance:{accessible:"LOF Faxes tilmeldingshold fra 8. januar 2027 beskriver en skrå trappe med gelænder i det store bassin. Svømmehallen bekræfter en trappe i den lave ende og har to rollatorer til lån i hal og vådrum/omklædning; egen rollator må ikke bruges ved adgang. Spørg hallen om dine konkrete behov og eventuel bassinlift; der er ingen aktuel liftgaranti."},
+    visitProof:"Faxe Svømmehal, Rådhusvej 6, 4640, Faxe (Bassin)",visitLinkTitle:"LOF Faxe – hensyntagende vandgymnastik og adgang",
+  },
+  {
+    // Official event programme independently confirms the named wellness
+    // balcony; the hall's public tariff and specifications corroborate
+    // separately ticketed balcony access and two loungers, not standard entry.
+    // https://odense-idraetspark.dk/aabningstider-og-info/svoemmehallen-klosterbakken
+    // observed 2027-01-01 digest 48aa0862a2b074068e1c1caf7588ac5a29db4c9e83dd186bcfbecb2f947ec49e
+    sectionId:"dk-klosterbakken-svoemmehal",website:"https://odense-idraetspark.dk/aabningstider-og-info/svoemmehallen-klosterbakken",
+    destination:["Klosterbakken Svømmehal","Odense Idrætspark","461","Klosterbakken Svømmehal","Klosterbakken 5, 5000 Odense C","indoor",false],
+    url:"https://odense-idraetspark.dk/arrangementer",checkedAt:"2027-01-01T08:09:39.120Z",
+    digest:"335d42e7c00244d37b973524a1fea9f2e174867504970883b2023fa719d6f235",
+    visitProof:"Helseaften foregår i Klosterbakkens Svømmehal, hvor der tilbydes adskillige former for kropspleje, i rolige og afstressende omgivelser på Relax balkonen.",visitLinkTitle:"Odense Idrætspark – Helseaften på Relax-balkonen, særskilt booking",
+  },
+  {
     sectionId:"dk-jesperhus",website:"https://www.jesperhus.dk/priser/entrepriser/",
     destination:["Hugos Badeland i Jesperhus","Jesperhus","773","Hugos Badeland i Jesperhus","Legindvej 30, 7900 Nykøbing Mors","mixed",false],
     url:"https://www.jesperhus.dk/planlaeg-besoeg/gaester-med-saerlige-behov-eller-handicap/",checkedAt:"2027-01-01T07:56:18.880Z",

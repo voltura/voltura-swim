@@ -192,7 +192,7 @@ function metres(value) {
 }
 
 const cardFields = ["Pool types", "Water surface", "Construction", "Dimensions", "Year of completion", "Construction time"];
-function verifiedProjectCards(html, rule) {
+export function verifiedProjectCards(html, rule) {
   const $ = load(html);
   if ($("head > title").length !== 1 || normal($("head > title").text()) !== rule.title + " | Berndorf Bäderbau" ||
       $('link[rel="canonical"]').length !== 1 || $('link[rel="canonical"]').attr("href") !== reference(rule.project) ||

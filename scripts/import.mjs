@@ -190,7 +190,8 @@ async function downloadOfficial(url, format, init, bookVisit) {
   };
   try {
     const value = await request();
-    if ((![kallanRelaxUrl, vidaSpaUrl, havsbadenSpaUrl].includes(url)) || format !== "text" || options.method && options.method !== "GET") return value;
+    // Share Cloud Spa’s existing bounded public renderer across admission, slots and pool facts.
+    if ((![kallanRelaxUrl, vidaSpaUrl, havsbadenSpaUrl, "https://www.hotellostersund.se/spa"].includes(url)) || format !== "text" || options.method && options.method !== "GET") return value;
     return await (hotelSpaBrowserSource(url, value) ?? value);
   } catch (error) {
     if (error instanceof SourceWriteRedirect) throw error;

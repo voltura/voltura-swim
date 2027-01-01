@@ -1,3 +1,7 @@
+import {sorengaAdmissionUrl,readSorengaAdmission} from "./norwegian-sorenga-admission.mjs";
+import {grottebadetAccessUrl,readGrottebadetAccess} from "./norwegian-grottebadet-access.mjs";
+import {venneslaTariffUrl,readVenneslaTariff} from "./norwegian-vennesla-tariff.mjs";
+import {seljavallalaugAccessUrl,readSeljavallalaugAccess,matchesSeljavallalaugAccessSection} from "./iceland-seljavallalaug-access.mjs";
 import {bellahoejOutdoorTariffUrl,readBellahoejOutdoorTariff} from "./danish-bellahoej-outdoor-tariff.mjs";
 import {ado2027TariffUrl,readAdo2027Tariff} from "./norwegian-ado-2027-tariff.mjs";
 import {lillesandBookupUrl,readLillesandBookup} from "./norwegian-lillesand-bookup.mjs";
@@ -81,6 +85,9 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     if(rule.knapstadBookup===true&&rule.url===knapstadBookupUrl)page.readDocument=readKnapstadBookup;
     if(rule.lillesandBookup===true&&rule.url===lillesandBookupUrl)page.readDocument=readLillesandBookup;
     if(rule.ado2027Tariff===true&&rule.url===ado2027TariffUrl)page.readDocument=readAdo2027Tariff;
+    if(rule.venneslaTariff===true&&rule.url===venneslaTariffUrl)page.readDocument=readVenneslaTariff;
+    if(rule.sorengaAdmission===true&&rule.url===sorengaAdmissionUrl)page.readDocument=readSorengaAdmission;
+    if(rule.grottebadetAccess===true&&rule.url===grottebadetAccessUrl)page.readDocument=readGrottebadetAccess;
     if(rule.humlehoejTowerPhoto===true&&rule.url===humlehoejTowerUrl)page.readDocument=readHumlehoejTower;
     if(rule.fredericiaTowerPhoto===true&&rule.url===fredericiaTowerPhoto)page.readDocument=readFredericiaTower;
     if(rule.roxDaypassCalendar===true&&rule.url===roxDaypassUrl)page.readDocument=readRoxDaypass;
@@ -95,6 +102,7 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     if(rule.url===hvidovreTariffUrl&&rule.pdfPage===9)page.readDocument=readHvidovreTariff;
     if(rule.heidarborgPhysicalGeometry&&rule.url===heidarborgGeometryUrl)page.readDocument=readHeidarborgGeometry;
     if(rule.hrunalaugPhysicalGeometry&&rule.url===hrunalaugGeometryUrl)page.readDocument=readHrunalaugGeometry;
+    if(rule.seljavallalaugAccess&&rule.url===seljavallalaugAccessUrl)page.readDocument=readSeljavallalaugAccess;
     if(rule.klausturWalletTicket&&rule.url===klausturPublicTicket)page.readDocument=readKlausturPublicTicket;
     if(rule.dalvikWalletTicket&&rule.url===dalvikPublicTicket)page.readDocument=readDalvikPublicTicket;
     page.rules.push(rule);
@@ -125,6 +133,7 @@ function matches(rule, facility, section, checkedAt) {
   return facility.id === (rule.facilityId ?? rule.sectionId) && section.id === rule.sectionId &&
     matchesReviewWebsite(section, rule.website ?? rule.url) && matchesNordicReviewPin(facility, section, rule.destination) &&
     matchesHustadvikaArticleSection(rule.url,section) &&
+    (!rule.seljavallalaugAccess || matchesSeljavallalaugAccessSection(section)) &&
     (!rule.from || Date.parse(checkedAt) >= Date.parse(rule.from)) &&
     (!rule.until || Date.parse(checkedAt) < Date.parse(rule.until)) &&
     Date.parse(rule.checkedAt) <= Date.parse(checkedAt);
@@ -213,7 +222,8 @@ export function applyNordicReviewedArticle(page, section, data, checkedAt) {
       rule.url !== page.url || !matchesReviewedArticleDigest(rule, registry ? registeredPoolDigest(data,rule.registryId) : rule.gardabaerTariff2027 ? gardabaer2027TariffDigest(data,page.url) : digest, checkedAt) ||
       rule.from && !(Date.parse(checkedAt) >= Date.parse(rule.from)) ||
       rule.until && !(Date.parse(checkedAt) < Date.parse(rule.until)) ||
-      !matchesReviewWebsite(section, rule.website ?? rule.url) || !matchesHustadvikaArticleSection(rule.url,section) || !(Date.parse(rule.checkedAt) <= Date.parse(checkedAt)))) {
+      !matchesReviewWebsite(section, rule.website ?? rule.url) || !matchesHustadvikaArticleSection(rule.url,section) ||
+      rule.seljavallalaugAccess && !matchesSeljavallalaugAccessSection(section) || !(Date.parse(rule.checkedAt) <= Date.parse(checkedAt)))) {
     throw new Error("Operator article changed. Review the current wording before refreshing these facts.");
   }
   const source = { url: page.url, checkedAt };

@@ -1,3 +1,5 @@
+import {sorengaAdmissionUrl,sorengaWebsite,sorengaAdmissionProofs} from "./norwegian-sorenga-admission.mjs";
+import {venneslaTariffUrl,venneslaTariffProofs} from "./norwegian-vennesla-tariff.mjs";
 import {hotelNorgeWebsite,hotelNorgeAdmissionUrl,hotelNorgeAdmissionProofs} from "./norwegian-hotel-norge-admission.mjs";
 import {saudaAdmissionUrl,saudaAdmissionProofs} from "./norwegian-sauda-admission.mjs";
 import {senjaAdmissionUrl,senjaAdmissionProofs} from "./norwegian-senja-admission.mjs";
@@ -8,6 +10,30 @@ import {sonSpaPriceReview,svettSjoPriceReview} from "./norwegian-son-spa-prices.
 import {rjukanPriceReview} from "./norwegian-rjukan-price.mjs";
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const norwegianTicketReviews = [
+  // Exact current free public sea bath, with operator identity confirmed.
+  // Regional VisitOSLO guide (updated 24 Nov 2026) and Strawberry's
+  // named bathing listing independently corroborate free admission.
+  {sectionId:"no-sorenga-sjobad",website:sorengaWebsite,
+    destination:["Sørenga sjøbad","Oslo kommune","0301","Sørenga sjøbad","Sørengkaia, Oslo","outdoor",false],
+    url:sorengaAdmissionUrl,checkedAt:"2027-01-01T08:36:00.000Z",
+    sorengaAdmission:true,digest:"19260d5743db803747ca4d72fa467cde45ac7f550854f7e0132a6b962d54c915",proofs:sorengaAdmissionProofs,
+    offer:{title:"Gratis adgang",scope:"Offentlig sjøbad · sjøbading ved Sørenga",
+      prices:["Gratis adgang til sjøbadet"],
+      terms:["Oslo kommune oppgir åpningstid kl. 07–22. Gjelder selve den offentlige badeplassen, ikke eventuelle separate badstuer, parkering eller andre tjenester. Sjekk kommunens badevannsinformasjon før du bader."]}},
+
+
+  // The official Dec 17 council vote adopted the coalition's amendments
+  // to the administrator's fee schedule. Its exact tariff rows on
+  // pp.145–146 remain unchanged; the operator still labels its own
+  // direct table 2026. Do not copy the 2026 wristband or discount terms.
+  {sectionId:"no-vennesla-svommehall",website:"https://www.vennesla.kommune.no/kulturhuset/tjenester/svommehall-og-idrettsanlegg/svommehall/",
+    destination:["Vennesla Svømmehall","Vennesla kommune","4223","Vennesla Svømmehall","Skolevegen 7, 4700 Vennesla","indoor",false],
+    url:venneslaTariffUrl,checkedAt:"2027-01-01T08:12:00.000Z",until:"2027-12-31T23:00:00Z",
+    venneslaTariff:true,digest:"b3e1982c09834793a6e64a9e233588d25f43cf2c14b83f0c2bb062ae6948f4ff",proofs:venneslaTariffProofs,
+    offer:{title:"Vedtatte billettpriser 2027",scope:"Offentlig svømming · enkeltbilletter, klippekort og årskort",
+      prices:["Voksen 125 kr","Barn 0–17 år 75 kr","Honnør 95 kr","10 klipp – voksen 1 100 kr, barn 500 kr, honnør 760 kr","Årskort – voksen 4 000 kr, barn 1 700 kr, honnør 2 600 kr"],
+      terms:["Vennesla kommunestyre vedtok budsjettet 17. desember 2026, sak 94/26. Satsene gjelder 2027.","Svømmehallens egen prisside er fortsatt merket 2026. Eventuell armbåndsavgift og særskilte rabattvilkår for 2027 er ikke bekreftet; spør hallen om disse før besøk."]}},
+
 
   // Operator published the new 2027 table after the earlier year rollover
   // checks. Validate only the exact single-entry table and related terms,

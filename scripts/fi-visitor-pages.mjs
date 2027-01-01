@@ -8,6 +8,7 @@ import { createHash } from "node:crypto";
 import { readNordicVisitorDocument } from "./nordic-visitor-document.mjs";
 import { stGeorgeEventFingerprint, stGeorgeEventUrl } from "./fi-st-george-events.mjs";
 import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
+import {adaptedAccessPairFingerprint,adaptedAccessSectionMatches,adaptedAccessMatches,adaptedAccessReviews,readAdaptedAccessPair} from "./fi-adapted-venue-source.mjs";
 import { lieksaIndoorFingerprint } from "./fi-lieksa-indoor-article.mjs";
 import { paaluCafeDirectoryFingerprint, tgCafeDirectoryFingerprint } from "./fi-operator-cafe-directory.mjs";
 import { syotePuikkariFingerprint } from "./fi-datahub-tourism-product.mjs";
@@ -18,14 +19,17 @@ import {dateIn} from "./finnish-pool-hours-shared.mjs";
 import { matchesFinnishVisitorReview, matchesFinnishVisitorSite, recordFinnishVisitorFacts } from "./fi-visitor-facts.mjs";
 
 const byFacility = Map.groupBy(finnishVisitorReviews, r => r.facility ?? r.section);
-const pages = finnishVisitorReviews.flatMap(r => r.entries.filter(e => e.digest));
+const pages = finnishVisitorReviews.flatMap(r => r.entries.filter(e => e.digest&&!e.adaptedAccessPair));
 const slots = weeklyReviewSlots(pages.map(e => e.url));
+// Separate weekly source lane: new accessibility pairs never shift an existing source slot.
+const adaptedAccessSlots=weeklyReviewSlots(adaptedAccessReviews.flatMap(r=>r.entries.map(e=>e.url)));
 const tariffs = stableFinnishTariffSlots(pages.filter(e => e.admission).map(e => e.url), "visitor");
 
 function scheduled(entry, checkedAt) {
   // Published prices are hidden after 24 hours. Reserve a half-hour slot
   // twice a day per tariff, leaving time to recover after a missed run.
   const slot = reviewSlot(checkedAt);
+  if(entry.adaptedAccessPair)return slot===adaptedAccessSlots.get(entry.url);
   return tariffs.has(entry.url) ? slot % 24 === tariffs.get(entry.url) % 24 : slot === slots.get(entry.url);
 }
 
@@ -41,6 +45,7 @@ export function finnishVisitorPages(market, facility, checkedAt, planning = fals
     const section = facility.sections.find(s => s.id === review.section);
     if (!section || !matchesFinnishVisitorReview(review, facility, section)) continue;
     for (const entry of review.entries) {
+      if(entry.adaptedAccessPair&&!adaptedAccessMatches(entry.adaptedAccessPair,facility,section))continue;
       if (!entry.digest || !(Date.parse(entry.digestCheckedAt ?? entry.checkedAt) <= Date.parse(checkedAt)) ||
           (entry.lastAdmission && Date.parse(checkedAt) >= Date.parse(entry.lastAdmission)) ||
           (entry.courseValidTo && dateIn({checkedAt}) > entry.courseValidTo) ||
@@ -52,7 +57,8 @@ export function finnishVisitorPages(market, facility, checkedAt, planning = fals
       if (entry.lieksaTemperatureCorrection || entry.pools?.some(p => p.temperature || p.temperatureMinimum !== undefined ||
           p.temperatureApproximate !== undefined || p.temperatureRangeApproximate)) keys.push("temperature");
       result.push({ sectionId: section.id, url: entry.url, keys, review, entry,
-        ...(entry.pdf && { readDocument: visitorDocument }) });
+        ...(entry.pdf && { readDocument: visitorDocument }),
+        ...(entry.adaptedAccessPair && {readDocument:(url,fetchImpl)=>readAdaptedAccessPair(entry.adaptedAccessPair,url,fetchImpl)}) });
     }
   }
   return result;
@@ -61,7 +67,8 @@ export function finnishVisitorPages(market, facility, checkedAt, planning = fals
 export function applyFinnishVisitorPage(page, section, data, checkedAt) {
   if (page.skyPool) return applySkyPoolPage(section, data, checkedAt);
   const { entry, review } = page;
-  const digest = entry.lieksaIndoor ? lieksaIndoorFingerprint(data, page.url).digest :
+  const digest = entry.adaptedAccessPair ? adaptedAccessPairFingerprint(entry.adaptedAccessPair,page.url,data) :
+    entry.lieksaIndoor ? lieksaIndoorFingerprint(data, page.url).digest :
     entry.hayrylaCourse ? hayrylaCourseFingerprint(data, page.url) :
     entry.vierumakiAccessibility ? vierumakiAccessibilityFingerprint(data, page.url).digest :
     entry.flamingoSportLane ? flamingoSportLaneFingerprint(data, page.url).digest :
@@ -73,6 +80,7 @@ export function applyFinnishVisitorPage(page, section, data, checkedAt) {
     page.sectionId === "fi-st-george-care" && page.url === stGeorgeEventUrl ? stGeorgeEventFingerprint(data, page.url).digest :
     nordicPageFingerprint(data, page.url).digest;
   if (page.sectionId !== section.id || !matchesFinnishVisitorSite(review, section) || page.url !== entry.url ||
+      (entry.adaptedAccessPair&&!adaptedAccessSectionMatches(entry.adaptedAccessPair,section)) ||
       !(Date.parse(entry.digestCheckedAt ?? entry.checkedAt) <= Date.parse(checkedAt)) ||
       (entry.lastAdmission && Date.parse(checkedAt) >= Date.parse(entry.lastAdmission)) ||
       digest !== entry.digest) {

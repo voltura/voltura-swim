@@ -6,6 +6,7 @@ import { recordFlamingoSportLane } from "./fi-flamingo-sport-lane.mjs";
 import {recordLeviFitnessLane} from "./fi-levi-fitness-lane.mjs";
 import {recordLieksaPoolTemperatures} from "./fi-lieksa-indoor-article.mjs";
 import {dateIn} from "./finnish-pool-hours-shared.mjs";
+import {adaptedAccessMatches} from "./fi-adapted-venue-source.mjs";
 
 function sameAddress(section, review) {
   if ((section.address ?? null) === review.address) return true;
@@ -170,6 +171,7 @@ export function applyFinnishVisitorFacts(catalogue, checkedAt) {
     const section = facility?.sections.find(s => s.id === review.section);
     if (!section || !matchesFinnishVisitorReview(review, facility, section)) continue;
     for (const entry of review.entries) {
+      if(entry.adaptedAccessPair&&!adaptedAccessMatches(entry.adaptedAccessPair,facility,section))continue;
       if (!(Date.parse(entry.checkedAt) <= Date.parse(checkedAt))) continue;
       // An expired event may still be linked as the venue's homepage.
       // Keep other links and the proof dates of unrelated fields intact.

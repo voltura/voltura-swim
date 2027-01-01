@@ -1609,6 +1609,17 @@ export const norwegianVisitorReviews = [
     note: "En voksen må holde oppsyn med barn under 10 år. Hvis barna ikke svømmer godt, må den voksne være i bassenget sammen med dem. Gratis folkebad i én time per åpningsdag for elever på 1.–3. trinn i Vestby og en voksen ledsager. Tre HC-parkeringsplasser, HC-toalett og trinnfri adgang til svømmehallen; adgang ned i vannet er ikke bekreftet.",
   },
   {
+    // The operator's own interactive Fasiliteter map publishes this
+    // changing-room tooltip to visitors. Direct public UI hover confirmed.
+    sectionId:"no-grottebadet",website:"https://grottebadet.no/",
+    destination:["Grottebadet","Grottebadet","5503","Grottebadet","Håkons gate 7, 9405 Harstad","indoor",false],
+    url:"https://grottebadet.no/fasiliteter/",checkedAt:"2027-01-01T08:23:00.000Z",
+    digest:"afc909121cde30350ad9f96eca5599a7e805f45f99fb84625e6edebde5c92655",grottebadetAccess:true,
+    amenities:{accessible:"Handikapp-garderoben er utstyrt med to dusjer, stelle- og dusjbenk, krakk, håndtak i veggen samt rullestol som kan også benyttes i bassengområdet."},
+    amenityGuidance:{accessible:"Tilrettelagte garderober ved både dame- og herregarderoben, med dusjer, stelle-/dusjbenk, krakk og håndtak. Rullestol kan benyttes i bassengområdet. Spør i resepsjonen om adgang; garderoben kan ikke reserveres. Heis ned i vannet er ikke bekreftet."},
+    visitProof:"Handikapp-garderoben er utstyrt med to dusjer, stelle- og dusjbenk",visitLinkTitle:"Grottebadet – velg Garderober på fasilitetskartet",
+  },
+  {
     sectionId: "no-grottebadet",
     website: "https://grottebadet.no/",
     destination: ["Grottebadet","Grottebadet","5503","Grottebadet","Håkons gate 7, 9405 Harstad","indoor",false],

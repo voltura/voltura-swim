@@ -1,3 +1,4 @@
+import {matchesSeljavallalaugAccessSection} from "./iceland-seljavallalaug-access.mjs";
 import { isDeepStrictEqual } from "node:util";
 import { retirePriceNote } from "./nordic-ticket-notes.mjs";
 import { isNordicReviewDestination, matchesNordicReviewPin, matchesReviewWebsite } from "./nordic-review-destination.mjs";
@@ -27,6 +28,7 @@ export function isSupersededNordicTicket(section, entry) {
 // ticket, or recheck a price outside the years covered by the tariff table.
 export function recordNordicTicket(section, review, source, rechecked = false) {
   if (!review.proofs?.length || !review.offer.prices?.length || section.id !== review.sectionId ||
+      review.seljavallalaugAccess && !matchesSeljavallalaugAccessSection(section) ||
       source.url !== review.url || !(Date.parse(source.checkedAt) >= Date.parse(review.checkedAt)) ||
       (review.from && (!rechecked || !(Date.parse(source.checkedAt) >= Date.parse(review.from)))) ||
       (review.until && !(Date.parse(source.checkedAt) < Date.parse(review.until)))) return false;

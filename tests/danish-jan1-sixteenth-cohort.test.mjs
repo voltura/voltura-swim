@@ -19,39 +19,37 @@ function destination(rule,pools,previous){
  return [{id:rule.facilityId??rule.sectionId,name,operator,municipalityCode,sections:[section]},section];
 }
 const route=(facility,rule)=>nordicReviewedArticles("dk",facility,at,true).find(p=>p.url===rule.url&&p.sectionId===rule.sectionId);
-function row(cells,element){return "<tr>"+cells.map(s=>"<"+element+">"+s+"</"+element+">").join("")+"</tr>";}
-const name="Jesperhus Blomsterpark, svømmehal";
-const html="<html><head><title>Svømmetider | "+name+"</title></head><body><h3 class='k-content__head-title'>"+name+"</h3>"+
- "<div class='k-portlet'><h3 class='k-portlet__head-title'>Information om "+name+"</h3><div class='k-portlet__body'>"+name+" Legindvej 30 7900 Nykøbing Mors Danmark Website: <a href='http://www.jesperhus.dk/'>http://www.jesperhus.dk/</a> Hjælp os med at sikre at oplysningerne stemmer</div></div>"+
- "<div class='k-portlet'><h3 class='k-portlet__head-title'>Bassiner tilknyttet "+name+"</h3><div class='k-portlet__body'><table>"+
- row(["Bassintype","Indendørs","Baner","Max personer","Temperatur","Vanddybde","Skamler"],"th")+
- row(["25m Kortbane","Indendørs","6 baner","-","-","-","-"],"td")+
- "</table></div></div><div>Genereret på 0.001 sekund</div></body></html>";
+const geometryAt="2027-01-01T08:48:00Z";
+const html="<html><head><title>Swimming Facilities | AQUA-TEKNIK A/S</title></head><body><h1>Swimming Facilities</h1>"+
+ "<div class='backRef'>Further references</div><div class='refPop'><div class='refPopWrap'><h3>Jesperhus Feriepark</h3>"+
+ "<p>Projektering, levering og installation af komplette vandbehandlingsanlæg for 2 eksisterende bassiner i forbindelse med energioptimering.</p>"+
+ "<ul><li>Bassin 1 25 m Bassin</li><li>Bassin 2 Børnebassin</li></ul><p>Unchanged unrelated equipment.</p></div></div></body></html>";
 
-test("Jesperhus current exact federation record pins address and six-lane physical geometry; untrusted changes fail",()=>{
+test("Jesperhus exact primary contractor geometry replaces restricted predecessor; no lane assumption",()=>{
  const rule=jesperhusGeometryReview;
  const fp=jesperhusGeometryFingerprint(html,jesperhusGeometryUrl);
  assert.equal(fp.digest,rule.digest);
- assert.equal(jesperhusGeometryFingerprint(html.replace("0.001","0.005"),jesperhusGeometryUrl).digest,fp.digest);
+ assert.equal(jesperhusGeometryFingerprint(html.replace("Unchanged","Changed"),jesperhusGeometryUrl).digest,fp.digest);
  for(const changed of [
-   html.replace("Legindvej 30","Legindvej 32"),html.replace("25m Kortbane","50m Langbane"),
-   html.replace("6 baner","5 baner"),html.replace("<table>","<table hidden>"),
-   html.replace("<td>6 baner","<td style='display:none'>6 baner"),
-   html.replace("Information om","Anden information"),html.replace("</head>","<meta http-equiv='refresh' content='0;url=https://example.com'></head>"),
-   html.replace("</table>",row(["25m Kortbane","Indendørs","6 baner","-","-","-","-"],"td")+"</table>"),
+   html.replace("Jesperhus Feriepark","Other Feriepark"),html.replace("25 m Bassin","50 m Bassin"),
+   html.replace("Børnebassin","Andet bassin"),html.replace("<ul>","<ul hidden>"),
+   html.replace("<li>Bassin 1","<li style='display:none'>Bassin 1"),
+   html.replace("Further references","Other references"),html.replace("</head>","<meta http-equiv='refresh' content='0;url=https://example.com'></head>"),
+   html.replace("</ul>","<li>Other basin</li></ul>"),
  ])assert.throws(()=>jesperhusGeometryFingerprint(changed,jesperhusGeometryUrl));
  assert.throws(()=>jesperhusGeometryFingerprint(html,"https://example.com/"));
  const [facility,section]=destination(rule,prior,source);
- const page=route(facility,rule);
+ const page=nordicReviewedArticles("dk",facility,geometryAt,true).find(p=>p.url===rule.url&&p.sectionId===rule.sectionId);
  assert.ok(page.rules.includes(rule));
- applyNordicReviewedArticle(page,section,html,at);
+ assert.ok(!nordicReviewedArticles("dk",facility,geometryAt,true).some(p=>p.url.includes("svmmetider-1cb.dk")));
+ applyNordicReviewedArticle(page,section,html,geometryAt);
  assert.deepEqual(section.pools.slice(0,3),prior);
- assert.deepEqual(section.pools[3],{name:"Svømmebassin",kind:"lap",length:25,lanes:6,lanesSource:{url:rule.url,checkedAt:at}});
- assert.deepEqual(section.sources.poolMeasurements,{url:rule.url,checkedAt:at});
+ assert.deepEqual(section.pools[3],{name:"Svømmebassin",kind:"lap",length:25});
+ assert.deepEqual(section.sources.poolMeasurements,{url:rule.url,checkedAt:geometryAt});
  const next="2027-01-02T07:18:00Z";
  applyNordicReviewedArticle(page,section,html,next);
  assert.deepEqual(section.pools.slice(0,3),prior);
- assert.equal(section.pools[3].lanesSource.checkedAt,next);
+ assert.equal(section.sources.poolMeasurements.checkedAt,next);
  const tRule=nordicPoolReviews.get(rule.sectionId).find(r=>r.url===owner);
  const geometrySource=structuredClone(section.sources.poolMeasurements);
  assert.equal(recordNordicPoolReview(section,tRule,{url:owner,checkedAt:next},true),true);
@@ -62,7 +60,16 @@ test("Jesperhus current exact federation record pins address and six-lane physic
  const newer=structuredClone(section);newer.pools[3].lanes=5;
  assert.equal(recordNordicPoolReview(newer,rule,{url:rule.url,checkedAt:next},true),false);
  const wrong=destination(rule,prior,{...source,checkedAt:"2027-01-01T00:00:00Z"})[1];
- assert.equal(recordNordicPoolReview(wrong,rule,{url:rule.url,checkedAt:at},true),false);
+ assert.equal(recordNordicPoolReview(wrong,rule,{url:rule.url,checkedAt:geometryAt},true),false);
+ const retired={url:"https://xn--svmmetider-1cb.dk/facilitet/?id=176",checkedAt:"2027-01-01T06:57:20.770Z"};
+ const previous=[...prior,{name:"Svømmebassin",kind:"lap",length:25,lanes:6,lanesSource:retired}];
+ const [,legacy]=destination(rule,previous,retired);
+ assert.ok(recordNordicPoolReview(legacy,rule,{url:rule.url,checkedAt:rule.checkedAt}));
+ assert.deepEqual(legacy.pools, [...prior,{name:"Svømmebassin",kind:"lap",length:25}]);
+ assert.deepEqual(legacy.sources.poolMeasurements,{url:rule.url,checkedAt:rule.checkedAt});
+ const independent=destination(rule,previous,retired)[1];
+ independent.pools[3].lanesSource={url:"https://independent.example/",checkedAt:geometryAt};
+ assert.equal(recordNordicPoolReview(independent,rule,{url:rule.url,checkedAt:geometryAt}),false);
 });
 
 test("Landal layout updates preserve exact prior pools and reject independent changes",()=>{

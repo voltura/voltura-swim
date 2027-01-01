@@ -2,7 +2,42 @@
 // proof timestamp. The catalogue refresh never dates these facts as new evidence.
 import {stGeorgeEventProof} from "./fi-st-george-events.mjs";
 
-export const finnishVisitorReviews = [
+import { adaptedAccessReviews } from "./fi-adapted-venue-source.mjs";
+
+const reviewedVisitorFacts = [
+  { section:"fi-teuvan-uimahalli",name:"Teuvan uimahalli",code:"846",
+    environment:"indoor",address:"Rivakantie 8, 64700 TEUVA",
+    website:"https://api.lipas.fi/v1/sports-places/505981",
+    entries:[
+      // Municipal 22 August 2026 visitor programme identifies the exact
+      // pool ticket desk/café, and the region's current tourism directory
+      // separately lists its food-service facility (not merely a cashier).
+      // https://visitsuupohja.fi/majoitus-ja-ruoka/
+      // Reviewed 2027-01-01T08:15:41.412Z: e2af950a62f5c689684c034f9e5969a790e26b2524ad979312fa58f613c54d4b
+      {url:"https://teuva.fi/ohjatut-vesijumpat-ja-juoksut-syksy-2026/",
+        checkedAt:"2027-01-01T08:15:41.412Z",digestCheckedAt:"2027-01-01T08:15:41.117Z",
+        digest:"404465e3dc5853dd966a9dbffd92c2e5a29fbfd7c56dcd016051b5437c284b75",
+        amenities:{cafe:true},
+        amenityNotes:{cafe:"Uimahallin yhteydessä toimii kahvio. Kunnan syksyn 2026 käyntiohje nimeää lipunmyynnin ja kahvion yhteisen palvelupisteen, ja alueen matkailutiedot listaavat kahvion. Tarkista kahvion aukiolo ennen käyntiä."}},
+    ]},
+  { section:"fi-kupittaan-uimala",name:"Kupittaan uimala",code:"853",
+    environment:"outdoor",address:"Blomberginaukio 12, 20520 TURKU",
+    website:"https://www.turku.fi/kupittaan-maauimala",
+    entries:[
+      // City of Turku's own 27 November 2024 release explicitly confirms
+      // the lack of saunas at the present outdoor facility.
+      // https://www.epressi.com/tiedotteet/kaupungit-ja-kunnat/kupittaan-maauimalan-korjaamiseen-tai-korvaamiseen-etsitaan-nyt-yhteistyokumppaneita.html
+      // Reviewed 2027-01-01T08:11:26.680Z: 21c6c8e5854978e9348a308e6a643b945b07f8cf2a8c3c317a163251bf4a32a8
+      // Current exact facility inventory confirms the same bathroom, pool
+      // and kiosk scope; the city's project remains at the planning stage.
+      // https://www.turku.fi/hanke/kupittaan-maauimala-peruskorjaus
+      // Reviewed 2027-01-01T08:13:17.815Z: 79c34438e9874971b0392cf256f4c0bd3d5ea23ad2d2b574e2e051f93826781e
+      {url:"https://www.turku.fi/kupittaan-maauimala/kupittaan-maauimalan-altaat-tilat-ja-palvelut",
+        checkedAt:"2027-01-01T08:13:17.815Z",digestCheckedAt:"2027-01-01T08:12:41.894Z",
+        digest:"6a9e3d43d33f619fe7b76b6e9848619ea2c3cd39208c3ba7940ddf7b83ba7340",
+        amenities:{sauna:false},
+        amenityNotes:{sauna:"Nykyisessä Kupittaan maauimalassa ei ole saunaa (kaupungin tiedote 27.11.2024). Kaupungin tilatiedot ja 1.1.2027 tarkistettu peruskorjaushankkeen suunnitteluvaihe koskevat nykyistä ulkouimalaa; tulevia suunnitelmia ei lasketa avoimiksi palveluiksi."}},
+    ]},
   { section:"fi-sulvan-maauimala",name:"Sulvan maauimala",code:"499",
     environment:"outdoor",address:"Idrottsgränden 6, 65450 Solf",
     website:"https://korsholm.fi/valfard/fritidsverksamhet/simstrander-och-friluftsbad/solf-friluftsbad",
@@ -1498,6 +1533,11 @@ export const finnishVisitorReviews = [
           prices: ["Aikuinen 5,50 €", "Eläkeläinen, koululainen, opiskelija, varusmies, työtön tai rauhanturvaajaveteraani 2,80 €"],
           terms: ["Kertamaksu sisältää kuntosalin."],
         },
+        // The same exact city article was rechecked 2027-01-01T08:12:42.418Z.
+        // Restore the advance notice that can be lost when rebuilding from
+        // live collection. No exact closure day or outdoor closure is stated.
+        plannedNotice: { from: "2027-01-01", ongoing: true,
+          text: "Katariinan sisäuimahalli on suunniteltu suljettavaksi syyskuussa 2027 purkutöiden alkaessa. Tarkempi aikataulu vahvistuu lähempänä ajankohtaa. Huomioi suunnitelma vuosikorttia hankkiessasi." },
         classGuidance: "Terapia-altaassa voi tehdä virtuaalivesijumppaa, kun allasta ei ole varattu.",
         amenities: { classes: true } },
     ] },
@@ -1630,6 +1670,19 @@ export const finnishVisitorReviews = [
         digest: "c08fbcdb971eae2ec094dd77512af89c521ef5cee1c532ff5f461648ec76b45a",
         amenities: { accessible: true },
         amenityNotes: { accessible: "Uuden uintikeskuksen allasvarusteiden toimittaja vahvistaa toimitukseen sisältyneen Splash-allasnostimen (7.8.2026). Tarkista nostimen sijainti, käyttö yleisövuorolla ja pukutilojen esteettömyys uintikeskuksesta." } },
+      // Municipality's exact NokiPosti issue 1/2026, 18 February, pp.8–9,
+      // explicitly restricts the swim centre gym to the training centre
+      // (competitive swimmers). The current operator lists the public
+      // gym in separate Kuortanehalli, not the public aquatic offering.
+      // https://kuortane.fi/wp-content/uploads/2026/08/Nokiposti_1_2026.pdf#page=8
+      // Reviewed 2027-01-01T08:19:24.649Z: a05298f37e37605391899926ad457a87611daef60f3868da4b8e8cd262affcf0
+      // Exact pool public visitor page 2027-01-01T08:18:08.153Z:
+      // 7ff24c7a6fb66923dc713d313ce072095ca43dad30d7ffce54c864a1718c7239
+      {url:"https://www.kuortane.com/liikuntatilat.html",
+        checkedAt:"2027-01-01T08:19:24.649Z",digestCheckedAt:"2027-01-01T08:18:08.052Z",
+        digest:"0490dbb5b38858ebe0ebe879699e916bb536d9319c724a125f275635e64047f9",
+        amenities:{gym:false},
+        amenityNotes:{gym:"Uintikeskuksen kuntosali on olemassa, mutta Kuortaneen kunnan 18.2.2026 tiedotteen mukaan se on rajattu valmennuskeskuksen käyttöön eikä yleisöuinnin asiakkaiden käytössä. Urheiluopiston 1.1.2027 tarkistetuissa käyntitiedoissa yleinen kuntosali on erillisessä Kuortanehallissa."}},
     ] },
   { section: "fi-kylpyla-sanifani", name: "Kylpylä SaniFani",
     code: "208", environment: "indoor", address: "Jukupolku 3, 85100 Kalajoki",
@@ -1833,6 +1886,14 @@ export const finnishVisitorReviews = [
     code: "405", environment: "indoor", address: "Pohjolankatu 29, 53100 Lappeenranta",
     website: "https://lappeenranta.fi/fi/palvelupaikat/lappeenrannan-uimahalli",
     entries: [
+      // Exact current spring restrictions are weekly reservations, not
+      // closure of the main pool, or loss of the three amenity filters.
+      // The unusual Monday diving-pool end time 17.17 is as published.
+      {url:"https://www.lappeenranta.fi/fi/palvelupaikat/lappeenrannan-uimahalli",
+        checkedAt:"2027-01-01T08:27:46.093Z",
+        digest:"7a29be7998e41f462d5f2d1f07a67a03417a00bd8420232ec2ae567aeee2c7c3",
+        plannedNotice:{from:"2027-01-11",to:"2027-05-02",
+          text:"11.1.–2.5.2027: vesijumppanäyttö ei ole käytössä ma 10.30–11.10, ke 9–10.40, to 10.30–11.10 ja 14.30–15.10. Hyppyallas ei ole käytössä ma 16.45–17.17 (kaupungin ilmoittama aika), ke 6.15–6.45 ja 16.45–17.15, to 16.30–17.15. Kuntosali on varattu ryhmille ma 9–10 ja 12–14, ke 10–11, to 14.30–15.30. Tarkista mahdolliset muutokset kaupungin sivulta."}},
       { url: "https://www.lappeenranta.fi/fi/kulttuuri-ja-liikunta/liikunta/liikuntapaikat/saunat/lappeenrannan-uimahallin-tilaussaunat",
         checkedAt: "2026-12-30T04:33:36.504Z",
         digest: "99c09975db3edebd29c00f0ead2fc6ce8315a014bf544e9d70c72507471f9118",
@@ -1961,6 +2022,14 @@ export const finnishVisitorReviews = [
         digest: "9126b3ec422a07c0d756874c4e770e2b1edc059e4a03c79006e663fdff6ac071",
         classGuidance: "Virtuaalivesijumppaa voi tehdä kuntoaltaan matalassa päässä.",
         amenities: { classes: true } },
+      // City + bankruptcy estate explicitly warn against misleading
+      // websites selling accommodation at the separate, closed hotel.
+      // The municipality confirms Loiske remains a separate open pool.
+      {url:"https://www.ahtari.fi/index.php/ajankohtaista/1381-aehtaerin-kaupungin-ja-hotelli-mesikaemmenen-konkurssipesaen-tiedote",
+        checkedAt:"2027-01-01T08:22:20.040Z",
+        digest:"23a9b1e918f51a41f687526b91950d5145768215a22385c0c970d25147cbd005",
+        plannedNotice:{from:"2027-01-01",ongoing:true,
+          text:"Ähtärin kaupungin ja konkurssipesän tiedotteen 12.6.2026 mukaan viereinen Hotelli Mesikämmen on suljettu eikä tarjoa majoitus- tai ravintolapalveluita. Kaupunki varoittaa harhaanjohtavista varausverkkosivuista. Loiske on erillinen kaupungin uimahalli, jota hotellin sulku ei koske; tarkista uimahallin omat aukioloajat."}},
     ] },
   { section: "fi-loyly-helsinki", name: "Löyly",
     code: "091", environment: "indoor", address: "Hernesaarenranta 4, Helsinki",
@@ -3709,4 +3778,21 @@ export const finnishVisitorReviews = [
         amenityNotes: { hotTub: "Poreallas on varattavissa 4. kerroksen tilaussaunan yhteydessä." },
         amenities: { hotTub: true } },
     ] },
+];
+
+
+// Keep one canonical venue review even when the new adaptation evidence has
+// its own composite collector. The pre-existing venue/date proofs remain
+// independently owned and keep their original ordering and timestamps.
+const adaptedBySection=new Map(adaptedAccessReviews.map(r=>[r.section,r]));
+export const finnishVisitorReviews=[
+  ...reviewedVisitorFacts.map(r=>{
+    const a=adaptedBySection.get(r.section);
+    if(!a)return r;
+    if(r.name!==a.name||r.code!==a.code||r.address!==a.address||r.environment!==a.environment||r.website!==a.website||r.reservationOnly)
+      throw Error("Adapted Finnish review conflicts with existing venue identity: "+r.section);
+    adaptedBySection.delete(r.section);
+    return {...r,entries:[...r.entries,...a.entries]};
+  }),
+  ...adaptedBySection.values(),
 ];

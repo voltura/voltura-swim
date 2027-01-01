@@ -4879,14 +4879,41 @@
   ],
   "hjortviken-pool-club": [
     {
+      "url": "https://booking.hjortviken.se/extras/70347fd4-ba53-464a-896e-9c0b1a8a4a8f?category=POOL+CLUB+SESSION",
+      "title": "Day Session Pool Club 2027 – annonserade frånpriser",
+      "format": "hjortvikenSession2027",
+      "caption": "Annonserade dagpass 2027 till den gemensamma inomhus- och utomhuspoolklubben",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 5
+    },
+    {
       "url": "https://booking.hjortviken.se/extras?category=POOL+CLUB+SESSION",
       "title": "Boka pool club"
     }
   ],
   "hjortviken-pool-club-utomhus": [
     {
+      "url": "https://booking.hjortviken.se/extras/70347fd4-ba53-464a-896e-9c0b1a8a4a8f?category=POOL+CLUB+SESSION",
+      "title": "Day Session Pool Club 2027 – annonserade frånpriser",
+      "format": "hjortvikenSession2027",
+      "caption": "Annonserade dagpass 2027 till den gemensamma inomhus- och utomhuspoolklubben",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 5
+    },
+    {
       "url": "https://booking.hjortviken.se/extras?category=POOL+CLUB+SESSION",
       "title": "Boka pool club"
+    }
+  ],
+  "hotell-ostersund-cloud-spa": [
+    {
+      "url": "https://www.hotellostersund.se/spa",
+      "title": "Dagspa och separata barn- och hotellgästpriser",
+      "format": "cloudSpaCurrentDay",
+      "caption": "Publicerad prisöversikt för bokade dagspapass",
+      "requiredPriceRows": 5
     }
   ],
   "hoforshallens-simhall": [
@@ -10736,6 +10763,15 @@
       "rows": "p",
       "priceRows": "^(?:Barn under 4 år|4 - 12 år|13 år och äldre|Familj, 2 vuxna och 2 barn)(?: gratis| \\d)",
       "match": "Entré allmänhetens bad:"
+    }
+  ],
+  "steam-hotel-voltage-lounge": [
+    {
+      "url": "https://kokpunkten.se/biljetter-erbjudanden/",
+      "title": "Dagspa till Steam Hotel inklusive gym",
+      "format": "steamPoolClubFrom",
+      "caption": "Annonserat frånpris för Kokpunktens bokningsbara dagspapaket med gym",
+      "requiredPriceRows": 1
     }
   ],
   "stromsnasbadet": [
