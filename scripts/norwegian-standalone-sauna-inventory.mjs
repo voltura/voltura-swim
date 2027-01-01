@@ -7,6 +7,22 @@ import {isDeepStrictEqual} from "node:util";
 // access entitlement, shower availability or other hotel fact is inferred.
 const validTo="2027-06-30",until="2027-06-30T22:00:00Z";
 const rows=[
+  // The completed Fiksdal facility identifies its actual separate
+  // sauna and gym; current operator's other service listing native
+  // 23:31:25.848Z 4c717f767c4ac0a44a7c39b8a3dd84257dbc69cfe7717f0068630d821229a8ea.
+  // Independent intermunicipal grant agenda names exactly this applicant,
+  // Fiksdal project, gym, sauna and sea access (page20, 1,217,216 bytes,
+  // native23:31:44.757Z d93f08e850509d450789e48d53545e0e3be614e19f4a216cc315956fa489cd29):
+  // https://gassror.no/wp-content/uploads/2025/10/Innkalling-og-dagsorden-S0625_komplett.pdf#page=20
+  // Current owner confirms completed premises; planned ladder is not a
+  // current guarantee. Gym is independently positive and never suppressed.
+  {sectionId:"no-fryserie-badehus",website:"https://fryserie.no/",onlyHotTub:true,
+    destination:["Fryserie badehus","Sjøbakken Vel","1535","Fryserie badehus","Sjøbakken, 6394 Fiksdal","indoor",true],
+    url:"https://fryserie.no/om-oss/",checkedAt:"2027-01-01T23:31:25.895Z",digest:"41db69d0040d6ecd31e4d0ecd0cbfccc721b4106d93b8dd2c2aad9980a938c38",
+    proof:"I Fryserie finn du dusj, WC, omkledningsrom, elektrisk badstue med kapasitet til 8 personer, og fullt utstyrt treningsrom med kapasitet til 5 personer.",
+    place:"Fryserie badehus i Sjøbakken",scope:"andre tilbud ved sjøen eller i Fiksdal",
+    booking:"separat booket badstue med garderobe og eget separat booket treningsrom",
+    water:"Eget varmt boblekar er ikke en del av det dokumenterte ordinære badstuetilbudet. Dette sier ikke om sjøbading eller badeplattform er tilgjengelig."},
   // The operator's current binding service definition explicitly
   // enumerates the offered sauna, dressing space and sea bathing area.
   // Its current public homepage confirms the actual completed named
@@ -151,11 +167,11 @@ const rows=[
 
 
 ];
-export const norwegianStandaloneSaunaReviews=rows.map(({proof,place,water,scope="hotellets øvrige tilbud",booking="frittstående, separat booket badstue",gymBooking="separat booket badstue med enkel garderobe",...row})=>({
-  ...row,until,norwegianStandaloneSaunaValidTo:validTo,absent:["hotTub","gym"],amenities:{hotTub:proof,gym:proof},
+export const norwegianStandaloneSaunaReviews=rows.map(({proof,place,water,onlyHotTub=false,scope="hotellets øvrige tilbud",booking="frittstående, separat booket badstue",gymBooking="separat booket badstue med enkel garderobe",...row})=>({
+  ...row,until,norwegianStandaloneSaunaValidTo:validTo,absent:onlyHotTub?["hotTub"]:["hotTub","gym"],amenities:{hotTub:proof,...(!onlyHotTub?{gym:proof}:{})},
   amenityGuidance:{
     hotTub:place+" er en "+booking+". "+water+" Opplysningen gjelder bare badstua, ikke "+scope+" eller tilgjengelighet ved besøk. Ny kontroll senest 30. juni 2027.",
-    gym:place+" beskrives som en "+gymBooking+", ikke et eget ordinært treningssenter. Opplysningen gjelder bare badstua, ikke "+scope+". Ny kontroll senest 30. juni 2027."
+    ...(!onlyHotTub?{gym:place+" beskrives som en "+gymBooking+", ikke et eget ordinært treningssenter. Opplysningen gjelder bare badstua, ikke "+scope+". Ny kontroll senest 30. juni 2027."}:{})
   }
 }));
 export function recordNorwegianStandaloneSaunaAbsence(section,review,source){

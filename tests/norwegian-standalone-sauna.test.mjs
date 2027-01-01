@@ -20,9 +20,10 @@ for(const review of norwegianStandaloneSaunaReviews)test(review.sectionId+" scop
   assert.equal(recordNorwegianStandaloneSaunaAbsence(fresh(),review,{...source,checkedAt:review.until}),false);
   const independent=fresh();independent.amenities.hotTub={available:true,source:{url:"https://example.org/independent",checkedAt:source.checkedAt}};
   const prior=structuredClone(independent.amenities.hotTub);
-  assert.ok(recordNorwegianStandaloneSaunaAbsence(independent,review,source));
+  assert.equal(recordNorwegianStandaloneSaunaAbsence(independent,review,source),review.absent.includes("gym"));
   assert.deepEqual(independent.amenities.hotTub,prior);
   const candidate=structuredClone(owner),atEnd=fresh();candidate.sections=candidate.sections.map(s=>s.id===review.sectionId?atEnd:s);
   applyNordicVisitorReview("no",candidate,atEnd,{facility:owner,section:old},review.until);
-  assert.equal(atEnd.amenities.hotTub.available,null);assert.equal(atEnd.amenities.gym.available,null);
+  for(const key of review.absent)assert.equal(atEnd.amenities[key].available,null);
+  if(review.sectionId==="no-fryserie-badehus"){assert.deepEqual(review.absent,["hotTub"]);assert.equal(s.amenities.gym.available,true);assert.deepEqual(s.amenities.gym,old.amenities.gym);assert.deepEqual(atEnd.amenities.gym,old.amenities.gym);assert.deepEqual(independent.amenities.gym,old.amenities.gym);}
 });
