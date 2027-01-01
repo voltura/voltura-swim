@@ -1,3 +1,4 @@
+import {norwegianSpaInventory126,recordNorwegianSpaInventory126} from "./norwegian-spa-pool-inventory126.mjs";
 import { recordRomskogNamedPartial121 } from "./norwegian-hitra-romskog-physical121.mjs";
 import {recordKvinnheradNamedPool} from "./norwegian-kvinnherad-pool-inventory.mjs";
 import {oelgodPermitReview,recordOelgodPermit,recordOelgodTemperatureReview} from "./danish-oelgod-permit.mjs";
@@ -19,7 +20,7 @@ import { danishPoolReviews } from "./danish-pool-reviews.mjs";
 import { norwegianPoolReviews } from "./norwegian-pool-reviews.mjs";
 import { icelandPoolReviews } from "./iceland-pool-reviews.mjs";
 
-export const nordicPoolReviews = Map.groupBy([...danishPoolReviews, oelgodPermitReview, greatNorthernGeometryReview, jesperhusGeometryReview, ...frederiksbergCompositeReviews, ...danishDestinationPools, ...norwegianPoolReviews, saudahallenOutdoorGeometryReview, ...icelandPoolReviews, ...icelandOperatorPools, hellulaugGeometryReview, hrunalaugGeometryReview, heidarborgGeometryReview, fjorubodinTemperatureReview, ...icelandDirectoryPoolBatch, ...alandPoolReviews],
+export const nordicPoolReviews = Map.groupBy([...danishPoolReviews, oelgodPermitReview, greatNorthernGeometryReview, jesperhusGeometryReview, ...frederiksbergCompositeReviews, ...danishDestinationPools, ...norwegianPoolReviews, ...norwegianSpaInventory126, saudahallenOutdoorGeometryReview, ...icelandPoolReviews, ...icelandOperatorPools, hellulaugGeometryReview, hrunalaugGeometryReview, heidarborgGeometryReview, fjorubodinTemperatureReview, ...icelandDirectoryPoolBatch, ...alandPoolReviews],
   review => review.sectionId);
 
 function sameBasin(pool, rule) {
@@ -360,6 +361,7 @@ function recordFordeNamedExpansion116(section,review,source){
 }
 
 export function recordNordicPoolReview(section, review, source, rechecked = false) {
+  if(review.norwegianSpaInventory126)return recordNorwegianSpaInventory126(section,review,source,rechecked);
   if(review.romskogPartialInventory121)return recordRomskogNamedPartial121(section,review,source,rechecked);
   if(review.fordehusetNamedExpansion116)return recordFordeNamedExpansion116(section,review,source);
   if(review.kvinnheradNamedTeaching===true)return recordKvinnheradNamedPool(section,review,source);
@@ -489,6 +491,7 @@ export function applyNordicPoolReview(market, facility, section, entry, checkedA
   let changed = false;
   for (const review of nordicPoolReviews.get(section.id) ?? []) {
     if (!isNordicReviewDestination(market, facility, section, entry, review, checkedAt)) continue;
+    if(review.norwegianSpaInventory126&&review.from&&!(Date.parse(checkedAt)>=Date.parse(review.from)))continue;
     if (recordNordicPoolReview(section, review, { url: review.url, checkedAt: review.checkedAt })) changed = true;
   }
   return changed;
