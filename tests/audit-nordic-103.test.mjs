@@ -529,7 +529,7 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           assert.equal(review.until,"2027-06-30T22:00:00Z");
         }
         if(review.danishScopedPhysical128ValidTo!==undefined){
-          assert.ok(["dk-grindsted-svoemmehal.hotTub","dk-frederikssund-svoemmehal.cafe","dk-kastrup-sobad.sauna"].includes(name));
+          assert.ok(["dk-grindsted-svoemmehal.hotTub","dk-frederikssund-svoemmehal.cafe","dk-kastrup-sobad.sauna","dk-sydthy-svoemmebad.gym"].includes(name));
           assert.equal(review.absent.includes(key),true);
           const validTo=section.id==="dk-grindsted-svoemmehal"?"2027-04-30":"2027-06-30";
           assert.equal(review.danishScopedPhysical128ValidTo,validTo);

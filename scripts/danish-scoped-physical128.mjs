@@ -155,6 +155,59 @@ const rows=[
  "absent": [
   "sauna"
  ]
+},
+{
+ "sectionId": "dk-sydthy-svoemmebad",
+ "website": "https://www.sydthy-svbad.dk/",
+ "destination": [
+  "Sydthy Svømmebad",
+  "Sydthy Svømmebad",
+  "787",
+  "Sydthy Svømmebad",
+  "Idrætsvej 5, 7760 Hurup",
+  "indoor",
+  false
+ ],
+ "poolNames": [
+  "Det store svømme- og springbassin",
+  "Varmtvandsbassin",
+  "Babybassin",
+  "Undervisnings-/børnebassin",
+  "Grottebassin",
+  "Koldtvandsbassin"
+ ],
+ "url": "https://cdn.ast.dk/ankestyrelsen/media/16226/260_Thisted_Kommune_-_Udtalelse_-_En_kommunes_drift_af_et_kurbad.pdf",
+ "validTo": "2027-06-30",
+ "checkedAt": "2027-01-01T23:45:00Z",
+ "pages": [
+  [
+   "https://www.sydthy-svbad.dk/faciliteter-sydthy-svoemmebad",
+   "18a951e2feaf9a52c50a54583dbfd18006675e13ce664d52fd5ab0ca9d2d19ad"
+  ],
+  [
+   "https://godadgang.dk/faktaark/sydthy-svoemmebad-9804",
+   "dadd232237dcf56f844bb5c51bb35e2fc773824e826780514c089bd53018d087"
+  ],
+  [
+   "https://cdn.ast.dk/ankestyrelsen/media/16226/260_Thisted_Kommune_-_Udtalelse_-_En_kommunes_drift_af_et_kurbad.pdf",
+   "bf33a1c2cb6499093a3eb00a7c40260cdead86507131c160632f45e1321b8d07",
+   "pdf",
+   219868
+  ],
+  [
+   "https://sportogfitness.dk/jylland/hurup/",
+   "753b368102878fa1778b9cba1e273de5a5f0c161a7668d7f3a4853ac9bf35702"
+  ]
+ ],
+ "amenities": {
+  "gym": "Den aktuelle operatør gennemgår de dokumenterede almindelige bassiner, sauna, dampbad og omklædning. Den uafhængige fysisk registrerede adgangsoversigt kortlægger billetområde med toiletter i forhallen, café, omklædning og bassiner. Ankestyrelsens tilsynsudtalelse fra januar 2024 afgrænser hele den kommunale svømmebadsdrift fra det særskilte Sydthy Kurbad og bekræfter bassin- og badefaciliteterne, inklusive de aktuelle grotte- og strandbadsbassiner. Det særskilte motionscenter Sport og Fitness Hurup ligger ifølge sin aktuelle operatør i Hurup Hallerne på Idrætsvej 7 med egen indgang og adgangsordning."
+ },
+ "amenityGuidance": {
+  "gym": "Det dokumenterede almindelige Sydthy Svømmebad på Idrætsvej 5 har ikke et særskilt tørt fitnesscenter med træningsudstyr. Sport og Fitness Hurup i Hurup Hallerne på Idrætsvej 7 har egen adgang; dette gælder alene svømmebadets almindelige gæsteområde, ikke det særskilte Sydthy Kurbad eller andre nabofaciliteter."
+ },
+ "absent": [
+  "gym"
+ ]
 }
 ];
 // Exact composite proofs bind the complete ordinary physical scope, and do
