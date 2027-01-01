@@ -1,3 +1,4 @@
+import {nyborgRest} from "./danish-nyborg-rest-source.mjs";
 import {nordvestAccess} from "./danish-nordvest-access-source.mjs";
 import {vestbadTower} from "./danish-vestbad-tower-source.mjs";
 import {jellingGalleryArticle,jellingGalleryReviews} from "./danish-jelling-gallery-source.mjs";
@@ -4194,5 +4195,14 @@ export const danishVisitorReviews = [
     physicalReviewValidTo:"2027-06-30",until:"2027-06-30T22:00:00Z",
     amenities:{accessible:nordvestAccess.proof},
     amenityGuidance:{accessible:"Silkeborg Kommunes billedgalleri viser brede trin med lange faste gelændere ned i varmtvandsbassinet samt flere badestole med hjul ved bassinet. Varmtvandsbassinet og det tilhørende omklædningsrum er ifølge hallens ordensregler forbeholdt børnefamilier og genoptræning. Spørg operatøren om adgang, aktuelle hjælpemidler og nødvendig hjælp; ingen selvstændig vandadgang eller tilgængelighed til andre bassiner er bekræftet."},
+  },
+  // The current owner's gallery and VisitNyborg both show this same
+  // poolside reclining seating. This is not a separate wellness area.
+  {sectionId:"dk-nyborg-svoemme-og-badeland",website:"https://ni-f.dk/",
+    destination:["Nyborg Svømme- og Badeland","Nyborg Idræts- & Fritidscenter","450","Nyborg Svømme- og Badeland","Storebæltsvej 15, 5800 Nyborg","indoor",false],
+    url:nyborgRest.url,checkedAt:"2027-01-01T15:42:00Z",digest:nyborgRest.digest,nyborgRest:true,
+    physicalReviewValidTo:"2027-06-30",until:"2027-06-30T22:00:00Z",
+    amenities:{relaxArea:nyborgRest.proof},
+    amenityGuidance:{relaxArea:"Det aktuelle offentlige galleri fra Nyborg Idræts- og Fritidscenter viser liggestole på det tørre område ved badelandets store vandrutsjebane. VisitNyborg viser samme motiv. Dette dokumenterer et sted at hvile ved bassinet, ikke et separat spaområde eller at bestemte møbler altid er til rådighed. Spørg operatøren om de aktuelle faciliteter."},
   },
 ];

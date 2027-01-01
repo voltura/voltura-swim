@@ -181,6 +181,37 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
         reviewId+=":adapted";
       }
     }
+    if (section.id === "fi-loyly-helsinki") {
+      const modes=finnishVisitorReviews.filter(r=>r.section===section.id);
+      assert.equal(modes.length,2);
+      assert.deepEqual(modes.map(r=>r.address),["Hernesaarenranta 4, Helsinki","Hernesaarenranta 4, 00150 Helsinki"]);
+      if (review.address==="Hernesaarenranta 4, Helsinki") {
+        assert.equal(review.entries.length,2);
+        assert.equal(review.entries[0].correctedAddress,"Hernesaarenranta 4, 00150 Helsinki");
+        assert.deepEqual(review.entries[1].amenities,{accessible:false});
+        reviewId+=":historical";
+      } else {
+        assert.equal(review.address,"Hernesaarenranta 4, 00150 Helsinki");
+        assert.equal(review.entries.length,1);
+        assert.deepEqual(review.entries[0].amenities,{gym:false});
+        assert.equal(review.entries[0].checkedAt,"2027-01-01T15:55:29.289Z");
+        reviewId+=":current";
+      }
+    }
+    if (section.id === "fi-lonnan-sauna") {
+      const modes=finnishVisitorReviews.filter(r=>r.section===section.id);
+      assert.equal(modes.length,2);
+      assert.deepEqual(modes.map(r=>Boolean(r.reservationOnly)),[false,true]);
+      assert.equal(review.address,"Lonnan saari, Helsinki");
+      assert.equal(review.website,"https://www.lonna.fi/saaren-palvelut/sauna/");
+      assert.equal(review.entries.length,1);
+      assert.deepEqual(modes[0].entries,modes[1].entries);
+      assert.deepEqual(review.entries[0].amenities,{gym:false,hotTub:false});
+      assert.equal(review.entries[0].url,"https://oopeaa.com/portfolio/lonna-sauna/");
+      assert.equal(review.entries[0].checkedAt,"2027-01-01T15:54:40.114Z");
+      assert.equal(review.entries[0].negativeProofThrough,"2027-04-30");
+      reviewId += review.reservationOnly ? ":reserved" : ":public";
+    }
     assert.ok(!ids.has(reviewId), reviewId);
     ids.add(reviewId);
     const pierBefore = section.id === "fi-muukonsaaren-sauna-lappeenranta" && review.entries.some(e => e.correctMuukonsaariPierVisit) ? structuredClone(section) : null;
@@ -197,7 +228,18 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
         assert.deepEqual(section.visit.notes, pierBefore.visit.notes.map(n => n === oldNote ? newNote : n));
         assert.deepEqual(section.visit.links.slice(0,-1), pierBefore.visit.links);
         assert.equal(section.visit.links.at(-1).url, url);
-        assert.deepEqual({...section,visit:pierBefore.visit}, pierBefore);
+        const independent = review.entries.find(e => e.scoped106Amenity && e.checkedAt === "2027-01-01T15:40:08.872Z");
+        assert.ok(independent);
+        assert.equal(independent.url, "https://ekvas.fi/saunat/");
+        assert.equal(independent.negativeProofThrough, "2027-04-30");
+        assert.deepEqual(independent.amenities, {gym:false,hotTub:false});
+        const historical = structuredClone(section);
+        for (const key of ["gym","hotTub"]) {
+          assert.deepEqual(section.amenities[key], {available:false,source:{url:independent.url,checkedAt:independent.checkedAt},
+            validTo:"2027-04-30",note:independent.amenityNotes[key],guidance:independent.amenityNotes[key]});
+          historical.amenities[key]=structuredClone(pierBefore.amenities[key]);
+        }
+        assert.deepEqual({...historical,visit:pierBefore.visit}, pierBefore);
       }
       if (entry.retireNotes && !entry.priorVisitDate) {
         assert.ok(entry.retireNotes.every(note => notes.includes(note)));
@@ -326,8 +368,23 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       assert.deepEqual(section.admission.find(a=>a.title==="Saunapassi").prices,["8 saunakertaa 160 €"]);
     }
     applyDecemberReview(catalogue, fi, reviewId==="fi-saariselan-sauna:pass"?"2027-01-01T12:47:28.951Z":
-      reviewId==="fi-aurajarvi-sastamala:historical"?"2027-01-01T14:04:39.879Z":"2027-01-02T18:00:00Z");
+      reviewId==="fi-aurajarvi-sastamala:historical"?"2027-01-01T14:04:39.879Z":
+      reviewId==="fi-loyly-helsinki:historical"?"2027-01-01T15:55:29.288Z":"2027-01-02T18:00:00Z");
     assert.deepEqual(catalogue, applied, section.id);
+    if (reviewId==="fi-loyly-helsinki:historical") {
+      const expected=structuredClone(applied),dest=expected.facilities[0].sections.find(s=>s.id===section.id);
+      const later=finnishVisitorReviews.find(r=>r.section===section.id&&r.address==="Hernesaarenranta 4, 00150 Helsinki").entries[0];
+      assert.equal(dest.address,"Hernesaarenranta 4, 00150 Helsinki");
+      assert.equal(dest.amenities.accessible.available,false);
+      assert.equal(dest.amenities.gym.available,null);
+      assert.equal(later.url,"https://tpr.hel.fi/TPRalusta/notification/info/2541/");
+      assert.equal(later.checkedAt,"2027-01-01T15:55:29.289Z");
+      assert.equal(later.negativeProofThrough,"2027-06-30");
+      dest.amenities.gym={available:false,source:{url:later.url,checkedAt:later.checkedAt},validTo:"2027-06-30",
+        note:later.amenityNotes.gym,guidance:later.amenityNotes.gym};
+      applyDecemberReview(catalogue,fi,"2027-01-02T18:00:00Z");
+      assert.deepEqual(catalogue,expected,section.id);
+    }
     if(reviewId==="fi-aurajarvi-sastamala:historical"){
       // The separate current male-door corroboration appears only after
       // its own review. The previous address and visitor note stay exact.

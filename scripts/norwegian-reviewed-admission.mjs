@@ -521,7 +521,7 @@ const lastChecks = new Map([
   ["no-gimse-svommehall", "2027-04-29"],
   ["no-grottebadet", "2027-12-30"],
   ["no-hardangerbadet", "2027-12-30"],
-  ["no-hitrahallen-svommebasseng", "2027-12-30"],
+  ["no-hitrahallen-svommebasseng", "2026-12-31"],
   ["no-hovden-badeland", "2027-12-30"],
   ["no-hoyangerbadet", "2027-12-30"],
   ["no-jorekstad-fritidsbad", "2027-12-30"],
@@ -624,6 +624,10 @@ export function applyVerifiedNorwegianTariff(section, urls, checkedAt, verified)
     if (section.id !== "no-lustrabadet" || day < "2027-01-01" || day > "2027-12-30") return;
     const { url, title, scope, prices, terms } = luster2027;
     section.admission = [{ url, checkedAt, title, scope, prices: [...prices], terms: [...terms] }];
+  } else if (section.id === "no-hitrahallen-svommebasseng" && urls[0] === "https://www.hitrahallen.com/svommehall/" &&
+      oslo.format(new Date(checkedAt)) >= "2027-01-01") {
+    // The independently adopted 2027 edition supersedes this exact old operator table.
+    return;
   } else if (section.id === "no-dalen-svommehall" &&
       (oslo.format(new Date(checkedAt)) < "2027-01-10" || oslo.format(new Date(checkedAt)) > "2027-01-31")) {
     return;

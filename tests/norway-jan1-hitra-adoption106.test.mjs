@@ -1,0 +1,66 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {readFileSync} from "node:fs";
+import catalogue from "../public/pilots/no/catalog.v1.json" with {type:"json"};
+import {hitra2027TariffEvidence,readHitra2027Tariff,hitra2027TariffUrl} from "../scripts/norwegian-hitra-2027-tariff.mjs";
+import {nordicTicketReviews,recordNordicTicket,applyNordicTicketReview,isSupersededNordicTicket} from "../scripts/nordic-reviewed-tickets.mjs";
+import {nordicReviewedArticles,applyNordicReviewedArticle} from "../scripts/nordic-reviewed-articles.mjs";
+import {isNordicReviewDestination} from "../scripts/nordic-review-destination.mjs";
+import {norwegianTariffRoute,applyVerifiedNorwegianTariff} from "../scripts/norwegian-reviewed-admission.mjs";
+import {validateMarketCatalogue} from "../scripts/market-catalogue.mjs";
+const id="no-hitrahallen-svommebasseng",rule=nordicTicketReviews.get(id).find(r=>r.url===hitra2027TariffUrl);
+const at="2027-01-01T16:17:00Z",seed=()=>structuredClone(catalogue.facilities.find(f=>f.id===id));
+const decision="86cee03f793016d9c840f083272b2599fb054a2ad6b3a13452accd4b6a674fd6";
+const annex="a67a978a426c169da60a117e076bc2da72a7ab2a92278db271b9e5de1d45ba69";
+const evidence=(a=annex,d=decision)=>hitra2027TariffEvidence(rule.url,a,d);
+const hash=bytes=>createHash("sha256").update(bytes).digest("hex");
+test("Hitra requires exact signed 2027 adoption and exact fee annex",()=>{
+  assert.equal(hash(evidence()),rule.digest);
+  for(const proof of rule.proofs)assert.ok(evidence().toString().includes(proof));
+  assert.throws(()=>evidence("draft",decision));
+  assert.throws(()=>evidence(annex,"draft resolution"));
+  assert.throws(()=>hitra2027TariffEvidence("https://example.invalid",annex,decision));
+});
+test("Hitra scoped adopted ordinary ticket only, date and identity guarded",()=>{
+  const f=seed(),s=f.sections[0],entry={facility:seed(),section:seed().sections[0]};
+  assert.ok(isNordicReviewDestination("no",f,s,entry,rule,at));
+  assert.ok(!nordicReviewedArticles("no",f,"2027-01-01T15:43:22.571Z",true).some(p=>p.rules.includes(rule)));
+  assert.ok(!nordicReviewedArticles("no",f,rule.until,true).some(p=>p.rules.includes(rule)));
+  assert.ok(!applyNordicTicketReview("no",f,s,entry,"2026-12-31T22:00:00Z"));
+  const old=structuredClone(s);
+  const page=nordicReviewedArticles("no",f,at,true).find(p=>p.rules.includes(rule));
+  assert.equal(page.readDocument,readHitra2027Tariff);
+  applyNordicReviewedArticle(page,s,evidence(),at);
+  assert.deepEqual(s.admission,[{...rule.offer,url:rule.url,checkedAt:at}]);
+  assert.ok(isSupersededNordicTicket(s,old.admission[0]));
+  old.admission=structuredClone(s.admission);
+  assert.deepEqual(s,old);
+  assert.ok(!recordNordicTicket(s,rule,{url:rule.url,checkedAt:rule.until},true));
+  const other=seed(),bad=other.sections[0];
+  bad.address="Other address";
+  assert.ok(!applyNordicTicketReview("no",other,bad,entry,at));
+  const independent=seed().sections[0];independent.admission[0].title="Other independent product";
+  assert.ok(!recordNordicTicket(independent,rule,{url:rule.url,checkedAt:at},true));
+});
+test("Old exact Hitra route remains historical and cannot renew the 2026 rates in 2027",()=>{
+  const f=seed(),s=f.sections[0],old=s.admission[0];
+  assert.deepEqual(norwegianTariffRoute(f,new Date("2026-12-31T15:00:00Z")),[old.url]);
+  assert.equal(norwegianTariffRoute(f,new Date("2026-12-31T23:00:00Z")),undefined);
+  const copy=structuredClone(old);
+  applyVerifiedNorwegianTariff(s,[old.url],"2026-12-31T22:59:59Z");
+  assert.deepEqual(s.admission[0],{...copy,checkedAt:"2026-12-31T22:59:59Z"});
+  applyVerifiedNorwegianTariff(s,[old.url],"2026-12-31T23:00:00Z");
+  assert.deepEqual(s.admission[0],{...copy,checkedAt:"2026-12-31T22:59:59Z"});
+});
+if(process.env.VOLTURA_NORWAY_SNAPSHOT)test("Actual Hitra old ordinary receipt replaced, all other observations preserved",()=>{
+  const c=JSON.parse(readFileSync(process.env.VOLTURA_NORWAY_SNAPSHOT,"utf8")),f=c.facilities.find(f=>f.id===id),s=f.sections[0],old=structuredClone(s);
+  assert.ok(applyNordicTicketReview("no",f,s,{facility:seed(),section:seed().sections[0]},at));
+  assert.deepEqual(s.admission,[{...rule.offer,url:rule.url,checkedAt:rule.checkedAt}]);
+  old.admission=structuredClone(s.admission);
+  assert.deepEqual(s,old);
+  validateMarketCatalogue("no",c,true);
+});
+if(process.env.VOLTURA_LIVE_NORWAY)test("Live final Hitra council and annex source hashes agree",async()=>{
+  assert.equal(hash(await readHitra2027Tariff(rule.url)),rule.digest);
+});

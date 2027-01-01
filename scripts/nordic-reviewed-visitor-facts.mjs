@@ -1,3 +1,4 @@
+import {nyborgRest} from "./danish-nyborg-rest-source.mjs";
 import {recordNorwegianOrdinaryPoolAbsence} from "./norwegian-ordinary-pool-inventory.mjs";
 import {recordNorwegianOutdoorPoolAbsence} from "./norwegian-outdoor-pool-inventory.mjs";
 import {nordvestAccess} from "./danish-nordvest-access-source.mjs";
@@ -64,7 +65,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
     if(review.norwegianCoolPoolValidTo!==undefined && !(Date.parse(checkedAt)<Date.parse(review.until))) continue;
     if(review.norwegianOutdoorPoolValidTo!==undefined && !(Date.parse(checkedAt)<Date.parse(review.until))) continue;
     if(review.norwegianOrdinaryPoolValidTo!==undefined && !(Date.parse(checkedAt)<Date.parse(review.until))) continue;
-    if(["dk-islands-brygge","dk-bogense-soebad","dk-give-friluftsbad","dk-jelling-friluftsbad","dk-vestbad-friluftsbad","dk-svoemmecenter-nordvest"].includes(review.sectionId)&&review.physicalReviewValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until))) continue;
+    if(["dk-islands-brygge","dk-bogense-soebad","dk-give-friluftsbad","dk-jelling-friluftsbad","dk-vestbad-friluftsbad","dk-svoemmecenter-nordvest","dk-nyborg-svoemme-og-badeland"].includes(review.sectionId)&&review.physicalReviewValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until))) continue;
     const source = { url: review.url, checkedAt: review.checkedAt };
     if (recordNordicVisitorFacts(section, review, source)) changed = true;
   }
@@ -246,7 +247,18 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
         review.digest==="a0e0682f95fbaf11954efc1cfeb3078fca6d3b91e941b1f7ea847bb47bc5036a"&&
         proof==="Idrettsbasseng Skal du svømme og trene, så er idrettsbassenget plassen."&&
         publicGymEnd==="2027-06-30"&&review.until==="2027-06-30T22:00:00Z";
-      if(available||key!=="gym"||review.sectionId!==section.id||source.url!==review.url||(!baerumGym&&!bybadetGym&&!naroysundGym&&!kongsbadetGym&&!oppdalGym&&!vossGym&&!fronGym&&!kvinaGym)||
+      const norefjellSpaGym=section.id==="no-norefjell-velvaere-spa"&&section.name==="Norefjell Velvære Spa"&&
+        section.website==="https://www.norefjellskiogspa.no/apningstider/"&&section.address==="Bøseterveien 155, 3536 Noresund"&&
+        section.environment==="indoor"&&section.reservationOnly===true&&review.url==="https://www.norefjellskiogspa.no/aktiviteter/badogtrening/"&&
+        review.digest==="f66b96a066d90ca1af4cafa13a6e98cb3a811f7f4c915a5c5a52d63fa6542442"&&
+        proof==="Bøseter Bad & Trening er ikke en del av vårt spa."&&publicGymEnd==="2027-06-30"&&review.until==="2027-06-30T22:00:00Z";
+      const tropicanaGym=section.id==="no-tropicana-badeland"&&section.name==="Tropicana Badeland"&&
+        section.website==="https://pers.no/tropicana-badeland/"&&section.address==="Dalevegen 1, 3550 Gol"&&
+        section.environment==="indoor"&&!section.reservationOnly&&review.url==="https://pers.no/aktiviteter/"&&
+        review.digest==="ce5b33c105c413bcee91e5a8d53b3d2ae8032900b684d5cfdbc00c580536c6a0"&&
+        proof==="Pers Hotell ligger 5 minutters gange fra Tibia Trening som tilbyr en stor apparatsal, dansesal, spinningsal, powercross-sal og frivektsområde."&&
+        publicGymEnd==="2027-06-30"&&review.until==="2027-06-30T22:00:00Z";
+      if(available||key!=="gym"||review.sectionId!==section.id||source.url!==review.url||(!baerumGym&&!bybadetGym&&!naroysundGym&&!kongsbadetGym&&!oppdalGym&&!vossGym&&!fronGym&&!kvinaGym&&!norefjellSpaGym&&!tropicanaGym)||
         !(Date.parse(source.checkedAt)>=Date.parse(review.checkedAt))||!(Date.parse(source.checkedAt)<Date.parse(review.until))||
         current?.validTo&&current.validTo>publicGymEnd)continue;
     }
@@ -321,8 +333,11 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
       const nordvestPhysical=section.id==="dk-svoemmecenter-nordvest"&&review.nordvestAccess===true&&
         key===nordvestAccess.field&&review.url===nordvestAccess.url&&review.digest===nordvestAccess.digest&&proof===nordvestAccess.proof&&
         physicalEnd==="2027-06-30"&&review.until==="2027-06-30T22:00:00Z";
-      if(!available||(!givePhysical&&!jellingPhysical&&!vestbadPhysical&&!nordvestPhysical&&key!==(bogenseRest?"relaxArea":"sauna"))||review.sectionId!==section.id||
-        source.url!==review.url||(!smiaPhysical&&!lierPhysical&&!tinglevCourse&&!franaPhysical&&!engholmEvent&&!blovstroedCourse&&!islandsGuest&&!bogenseRest&&!givePhysical&&!jellingPhysical&&!vestbadPhysical&&!nordvestPhysical)||
+      const nyborgPhysical=section.id==="dk-nyborg-svoemme-og-badeland"&&review.nyborgRest===true&&
+        key===nyborgRest.field&&review.url===nyborgRest.url&&review.digest===nyborgRest.digest&&proof===nyborgRest.proof&&
+        physicalEnd==="2027-06-30"&&review.until==="2027-06-30T22:00:00Z";
+      if(!available||(!nyborgPhysical&&!givePhysical&&!jellingPhysical&&!vestbadPhysical&&!nordvestPhysical&&key!==(bogenseRest?"relaxArea":"sauna"))||review.sectionId!==section.id||
+        source.url!==review.url||(!smiaPhysical&&!lierPhysical&&!tinglevCourse&&!franaPhysical&&!engholmEvent&&!blovstroedCourse&&!islandsGuest&&!bogenseRest&&!givePhysical&&!jellingPhysical&&!vestbadPhysical&&!nordvestPhysical&&!nyborgPhysical)||
         !(Date.parse(source.checkedAt)>=Date.parse(review.checkedAt))||!(Date.parse(source.checkedAt)<Date.parse(review.until))||
         current?.available!=null)continue;
       if(current?.source&&current.source.url!==source.url)continue;

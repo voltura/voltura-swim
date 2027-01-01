@@ -1,3 +1,5 @@
+import {hitra2027TariffUrl,readHitra2027Tariff} from "./norwegian-hitra-2027-tariff.mjs";
+import {nyborgRest,readNyborgRest} from "./danish-nyborg-rest-source.mjs";
 import {nordvestAccess,readNordvestAccess} from "./danish-nordvest-access-source.mjs";
 import {vestbadTower,readVestbadTower} from "./danish-vestbad-tower-source.mjs";
 import {jellingGalleryReviews,readJellingGallery} from "./danish-jelling-gallery-source.mjs";
@@ -98,6 +100,7 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     if(rule.rjukanPrice===true)page.readDocument=readRjukanPrice;
     if(rule.rjukanAccess===true&&rule.url===rjukanAccessUrl)page.readDocument=readRjukanAccess;
     if(rule.senjaAdmission===true&&rule.url===senjaAdmissionUrl)page.readDocument=readSenjaAdmission;
+    if(rule.hitra2027Tariff===true&&rule.url===hitra2027TariffUrl)page.readDocument=readHitra2027Tariff;
     if(rule.saudaAdmission===true&&rule.url===saudaAdmissionUrl)page.readDocument=readSaudaAdmission;
     if(rule.hotelNorgeAdmission===true&&rule.url===hotelNorgeAdmissionUrl)page.readDocument=readHotelNorgeAdmission;
     if(rule.melkarnTariff===true&&rule.url===melkarnTariffUrl)page.readDocument=readMelkarnTariff;
@@ -128,6 +131,7 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     if(rule.giveGallery===true&&giveGalleryReviews.some(r=>r.url===rule.url))page.readDocument=readGiveGallery;
     if(rule.nordvestAccess===true&&rule.url===nordvestAccess.url)page.readDocument=readNordvestAccess;
     if(rule.vestbadTower===true&&rule.url===vestbadTower.url)page.readDocument=readVestbadTower;
+    if(rule.nyborgRest===true&&rule.url===nyborgRest.url)page.readDocument=readNyborgRest;
     if(rule.jellingGallery===true&&jellingGalleryReviews.some(r=>r.url===rule.url))page.readDocument=readJellingGallery;
     if(rule.ringkoebingAccess===true&&rule.url===ringkoebingAccessUrl)page.readDocument=readRingkoebingAccess;
     if(rule.themRamp===true&&rule.url===themRampUrl)page.readDocument=readThemRamp;

@@ -7,6 +7,8 @@ import {fetchSourceResponse,readSourceResponse} from "./source-response.mjs";
 // own static chapter/index and JSON data. No login or private API is used.
 // Every profile pins the municipal adoption notice, exact approved plan,
 // heading and table reference; a later edition requires another review.
+const vallePlan="https://pub.framsikt.net/2027/valle/bm-2027-vedtekegebyrliste2027";
+export const valleTariffUrl=vallePlan+"#/generic/summary/feesmanagemant?scrollTo=t-7";
 const plan="https://pub.framsikt.net/2027/surnadal/bm-2027-okha2730ks";
 export const surnadalTariffUrl=plan+"#/generic/summary/feesmanagemant?scrollTo=t-137";
 const bomloPlan="https://pub.framsikt.net/2027/bomlo/bm-2027-okplan2027-30vedtak";
@@ -40,7 +42,13 @@ const fordeProfile={
   columns:["Gebyr","Eining","Sats 2026","Sats 2027","Endring i kr","Endring i %"],
 };
 const fordeOnlineScope=[["t-177","Symjehall, nettkjøp"],["t-172","Symjehall"],["t-169","Ekstrautstyr"],["t-167","Idrettsdel - Førdehuset"]];
-const profiles=new Map([[surnadalTariffUrl,{
+const profiles=new Map([[valleTariffUrl,{
+  plan:vallePlan,planLink:vallePlan,municipal:"https://www.valle.kommune.no/tenester/tekniske-tenester/prisar-og-gebyr/",
+  heading:"Prisar og gebyr",adoption:"Gebyrregulativ 2026 og 2027",
+  linkText:"Her finn du gebyrlista for 2026 og 2027",title:"Gebyrliste 2027",subtitle:"",
+  section:"t-7",label:"Familiebading/vaksenbading/badstove",table:"feemangementcitylevel-4044-11701",
+  columns:["Gebyr","Sats 2026","Sats 2027","Endring i kr","Endring i %","Merknad"],
+}],[surnadalTariffUrl,{
   plan,municipal:"https://www.surnadal.kommune.no/aktuelt/okonomi-og-handlingsplan-2027-2030.19805.aspx",
   heading:"Økonomi- og handlingsplan 2027 - 2030",
   adoption:"Økonomi- og handlingsplan 2027 - 2030 vart vedtatt i kommunestyremøte 17.12.2026 sak 71/26.",
@@ -223,7 +231,8 @@ export function framsiktTariffEvidence(url,municipalHtml,title,chapterHtml,table
     // Review only the visibly published tariff and Merknad fields; the
     // tooltip's executable attributes and IDs must never be serialized.
     const tooltipLabel=i===0?(url===voldabadetTariffUrl?["Baby 0-2 år","Born 3-17 år"][rowIndex]:
-      url===fordeOnlineTariffUrl&&rowIndex===2?"Familie":undefined):undefined;
+      url===fordeOnlineTariffUrl&&rowIndex===2?"Familie":
+      url===valleTariffUrl?[undefined,"Enkeltbillett, Ungdom, vgs.-alder","Enkeltbillett, vaksen","Årskort, familie",undefined,"Årskort, ungdom - vgs.-alder","Årskort, vaksen"][rowIndex]:undefined):undefined;
     if(tooltipLabel){
       const outer=cell.root().children("span.content2.left"),tip=outer.children("span.grid-tooltip"),
         anchor=tip.children("a.kendo-tooltip-style"),icon=anchor.children("img.margin-right5");

@@ -9,6 +9,38 @@ import {fordeSaunaTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
 import {rjukanAccessUrl,rjukanAccessProof} from "./norwegian-rjukan-access.mjs";
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  // Pers Hotell's complete activity offer places its partner dry gym
+  // five minutes away; Tibia independently confirms Furuvegen 5, distinct
+  // from the operator's complete Tropicana pool premises at Dalevegen 1.
+  {sectionId:"no-tropicana-badeland",website:"https://pers.no/tropicana-badeland/",
+    destination:["Tropicana Badeland","Tropicana Badeland","3324","Tropicana Badeland","Dalevegen 1, 3550 Gol","indoor",false],
+    url:"https://pers.no/aktiviteter/",checkedAt:"2027-01-01T16:06:10.608Z",digest:"ce5b33c105c413bcee91e5a8d53b3d2ae8032900b684d5cfdbc00c580536c6a0",
+    publicGymValidTo:"2027-06-30",until:"2027-06-30T22:00:00Z",absent:["gym"],
+    amenities:{gym:"Pers Hotell ligger 5 minutters gange fra Tibia Trening som tilbyr en stor apparatsal, dansesal, spinningsal, powercross-sal og frivektsområde."},
+    amenityGuidance:{gym:"Tropicana Badeland har ikke et dokumentert eget ordinært tørrtreningssenter i badeanlegget. Pers Hotell oppgir separat treningspartner Tibia Trening, Furuvegen 5, fem minutters gange fra hotellet; hotellets gjester kan hente adgangsbrikke i resepsjonen. Avklar vilkår og betaling; dette er ikke tilgang med vanlig badebillett og sier ikke at alt treningsutstyr er fraværende. Ny kontroll senest 30. juni 2027."}},
+  // The combined spa/hotel destination has a separate hotel-guest gym.
+  // Regional Visit Greater Oslo independently confirms the hotel access.
+  {sectionId:"no-the-well",website:"https://thewell.no/en/spa/your-spa-visit/prices-and-opening-hours/",
+    destination:["The Well","The Well","3207","The Well","Kongeveien 65, 1412 Sofiemyr","mixed",false],
+    url:"https://thewell.no/en/hotel/your-hotel-stay/",checkedAt:"2027-01-01T16:04:18.044Z",digest:"179342f1b88f477b107e47d874862c819af398ee83a35daf678e0b0ccd94c55f",
+    amenities:{gym:"Both the gym and meditation room at The Well are located on the 2nd floor."},
+    amenityGuidance:{gym:"The Wells hotell har treningsrom i andre etasje for hotellgjester. Dette gjelder hotellopphold, ikke bekreftet tilgang for ordinære dagspagjester; avklar vilkårene med hotellet."}},
+  // Bøseter is a separately catalogued sibling section with its own gym.
+  // The operator's FAQ confirms spa and pool/training products are distinct.
+  {sectionId:"no-norefjell-velvaere-spa",website:"https://www.norefjellskiogspa.no/apningstider/",
+    destination:["Norefjell Velvære Spa","Norefjell Ski & Spa","3318","Norefjell Velvære Spa","Bøseterveien 155, 3536 Noresund","indoor",true],
+    url:"https://www.norefjellskiogspa.no/aktiviteter/badogtrening/",checkedAt:"2027-01-01T16:04:18.388Z",digest:"f66b96a066d90ca1af4cafa13a6e98cb3a811f7f4c915a5c5a52d63fa6542442",
+    publicGymValidTo:"2027-06-30",until:"2027-06-30T22:00:00Z",absent:["gym"],
+    amenities:{gym:"Bøseter Bad & Trening er ikke en del av vårt spa."},
+    amenityGuidance:{gym:"Gymmet hører til Bøseter Bad & Trening i hotellet, et separat tilbud som ikke er en del av Velvære Spa. Vanlig bestilt spainngang gir ikke bekreftet gymadgang. Dette sier ikke at hotellet mangler et treningsrom; avklar separat adgang og ny kontroll senest 30. juni 2027."}},
+  // The actual club identifies its current basement training centre at
+  // Åstveithallen. Bergen's public municipal sports inventory separately
+  // names the strength room, and the club contact address matches the hall.
+  {sectionId:"no-astveit-svommehall",website:"https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",
+    destination:["Åstveit svømmehall","Bergen kommune","4601","Åstveit svømmehall","Tertnesveien 31, 5113 Bergen","indoor",false],
+    url:"https://www.aavk.no/om-oss/om-asane-vektlofterklubb",checkedAt:"2027-01-01T15:59:54.231Z",digest:"b5a3a041dc6a7c10e409540a3f7ebb6d420188e3a6c827388fce6e2fb502993a",
+    amenities:{gym:"Klubblokalet - treningssenteret ligger i kjelleren til Åstveithallen på Tertnes i Åsane."},
+    amenityGuidance:{gym:"Åsane Vektløfterklubb har eit treningssenter for vektløfting og styrketrening i kjellaren til Åstveithallen. Klubben er open for alle, med nedre aldersgrense 14 år (yngre må kontakte klubben), og betalt medlemskap krevst for trening. Dette er eit separat klubbtilbod, ikkje inkludert i vanleg badebillett; kontroller tilgang og vilkår hos klubben."}},
   // Current comprehensive municipal pool inventory and local destination
   // description agree. Separate ordinary public dry gyms are Spinnvill
   // Industrigata 2 (https://www.spinnvilltrening.no/vare-sentere-/kvinesdal)

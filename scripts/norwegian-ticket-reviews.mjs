@@ -1,3 +1,4 @@
+import {hitra2027TariffUrl,hitra2027TariffProofs} from "./norwegian-hitra-2027-tariff.mjs";
 import {sommarland2027CardsUrl} from "./norwegian-sommarland-2027-season-cards.mjs";
 import {bolgenPeriodCardsUrl} from "./norwegian-bolgen-period-cards.mjs";
 import {ostfoldbadet2027TariffUrl} from "./norwegian-ostfoldbadet-2027-tariff.mjs";
@@ -10,11 +11,32 @@ import {saudaAdmissionUrl,saudaAdmissionProofs} from "./norwegian-sauda-admissio
 import {senjaAdmissionUrl,senjaAdmissionProofs} from "./norwegian-senja-admission.mjs";
 import {melkarnTariffUrl} from "./norwegian-melkarn-tariff.mjs";
 import {kippermoenAdmissionUrl} from "./norwegian-kippermoen-admission.mjs";
-import {surnadalTariffUrl,bomloTariffUrl,nesTariffUrl,rakkestadTariffUrl,vardoTariffUrl,sunndalTariffUrl,bjorkebadetTariffUrl,voldabadetTariffUrl,fordeOnlineTariffUrl,kongsbergTariffUrl,kongstenAdultTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
+import {valleTariffUrl,surnadalTariffUrl,bomloTariffUrl,nesTariffUrl,rakkestadTariffUrl,vardoTariffUrl,sunndalTariffUrl,bjorkebadetTariffUrl,voldabadetTariffUrl,fordeOnlineTariffUrl,kongsbergTariffUrl,kongstenAdultTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
 import {sonSpaPriceReview,svettSjoPriceReview} from "./norwegian-son-spa-prices.mjs";
 import {rjukanPriceReview} from "./norwegian-rjukan-price.mjs";
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const norwegianTicketReviews = [
+  // The adopted list has an August note on several other categories and
+  // its youth rate differs from the older facility page. Only the two
+  // unambiguous currently adopted categories are renewed.
+  {sectionId:"no-valle-kultursenter-symjehall",website:"https://www.valle.kommune.no/tenester/kultur-og-fritid/fritidsbading-og-badstova/",
+    destination:["Valle kultursenter symjehall","Valle kommune","4221","Valle kultursenter symjehall","Harstadvegen 67, 4747 Valle","indoor",false],
+    url:valleTariffUrl,checkedAt:"2027-01-01T15:54:03.553Z",until:"2027-12-30T23:00:00Z",
+    framsiktTariff:true,digest:"47a8065bf7da07024ecc7440b68cb22aa7808b4d140a16db22997a379325e341",
+    proofs:["Gebyrregulativ 2026 og 2027","Gebyrliste 2027","Familiebading/vaksenbading/badstove","Enkeltbillett, under 16 år","Årskort, familie","Gratis for familiar."],
+    previous:{url:"https://www.valle.kommune.no/tenester/kultur-og-fritid/fritidsbading-og-badstova/",checkedAt:"2026-12-31T13:31:20.595Z",title:"Prisar",scope:"Basseng og badstove · oppgitt 2026",prices:["Barn og ungdom til og med vgs. 20 kr","Vaksne 45 kr","Familiekort gratis"],terms:["Kontroller prisar for 2027 hos kommunen."]},
+    offer:{title:"Vedtatte delprisar 2027",scope:"Familie- og vaksenbading/badstove · to stadfesta kategoriar",
+      prices:["Enkeltbillett under 16 år 20 kr","Årskort for familie gratis"],
+      terms:["Vedteken gebyrliste 2027. Andre kategoriar har merknad om 1. august; ungdomsprisen skil seg dessutan frå den eldre informasjonen. Kontroller gjeldande vaksen- og ungdomspris, familiekrav, badstovetilgang og opningstider hos kommunen."]}},
+  // Adopted 2027 schedule; the legacy operator price is not the current rate.
+  {sectionId:"no-hitrahallen-svommebasseng",website:"https://www.hitrahallen.com/svommehall/",
+    destination:["Hitrahallen svømmehall","Hitrahallen","5056","Hitrahallen svømmehall","Fv714 1350, 7240 Hitra","indoor",false],
+    url:hitra2027TariffUrl,checkedAt:"2027-01-01T15:43:22.572Z",until:"2027-12-30T23:00:00Z",
+    hitra2027Tariff:true,digest:"49e8fe756541e89c9fa2298497b9fce49ad9d75cc82c2077eefd43ac974d6ca1",proofs:hitra2027TariffProofs,
+    previous:{url:"https://www.hitrahallen.com/svommehall/",checkedAt:"2026-12-31T11:45:55.767Z",title:"Priser og billetter",scope:"Enkeltbillett",prices:["Voksen 18–66 år 76 kr · barn 4–17 år 44 kr","Familie med to voksne og to barn 151 kr"],terms:["Du må ha fylt 12 år og kunne svømme for å bade alene."]},previousAlternatives:[{url:"https://www.hitrahallen.com/svommehall/",checkedAt:"2026-12-12T10:55:33.509Z",title:"Priser og billetter",scope:"Enkeltbillett",prices:["Voksen 18–66 år 76 kr · barn 4–17 år 44 kr","Familie med to voksne og to barn 151 kr"],terms:["Du må ha fylt 12 år og kunne svømme for å bade alene."]}],
+    offer:{title:"Vedtatte billettpriser 2027",scope:"Hitra svømmehall · ordinære enkeltbilletter",
+      prices:["Voksen 85 kr","Barn 49 kr","Familie 179 kr","Honnør/student 65 kr"],
+      terms:["Hitra kommunestyre vedtok 10. desember 2026 sak 95/2026 gebyrregulativet for 2027, med særskilt økning for svømmehallen. Kontroller aldersgrenser, familiekrav og øvrige vilkår hos Hitrahallen."]}},
   // Ordinary season cards are explicitly published for 2027, independently
   // from the ordinary day table that still says 2026. A transient Christmas
   // promotion and all ordinary single-day prices are deliberately excluded.

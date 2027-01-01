@@ -226,7 +226,27 @@ function sortlandGibbsPoolFingerprint(html,url){
   return nordicPageFingerprint($.html(),url);
 }
 
+const astveitGymUrl="https://www.aavk.no/om-oss/om-asane-vektlofterklubb";
+function astveitGymFingerprint(html,url){
+  // The club's Joomla template duplicates a canonical tag. Validate the
+  // exact pair and the single visible club article, excluding site chrome.
+  const $=load(html),canonical=$("head link[rel=canonical]"),article=$("#t3-content .item-page > article"),
+    heading=article.find("h1"),content=article.children("section.article-content.clearfix");
+  const clean=node=>$(node).text().replace(/\s+/gu," ").trim();
+  const concealed=node=>$(node).closest("[hidden],[inert],[aria-hidden=true i],template").length||
+    [node,...$(node).parents().toArray()].some(n=>/display\s*:\s*none|visibility\s*:\s*hidden/iu.test($(n).attr("style")??""));
+  if($("head title").length!==1||$("head title").text().trim()!=="Om Åsane vektløfterklubb"||
+    canonical.length!==2||canonical.toArray().some(n=>$(n).attr("href")!=="https://aavk.no//om-oss/om-asane-vektlofterklubb")||
+    article.length!==1||heading.length!==1||clean(heading[0])!=="Treningssenter vektløfting og styrketrening"||
+    content.length!==1||[article[0],heading[0],content[0]].some(concealed))throw Error("Changed Åstveithallen club identity");
+  canonical.eq(1).remove();
+  $("body").empty().append("<main></main>");
+  $("main").append(heading,content);
+  return nordicPageFingerprint($.html(),url);
+}
+
 export function reviewedArticleFingerprint(html, url) {
+  if(url===astveitGymUrl)return astveitGymFingerprint(html,url);
   // This exact municipal complex profile has two head title tags, one
   // with and one without the publisher suffix. Validate both and the
   // canonical heading before selecting the canonical title; other

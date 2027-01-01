@@ -95,6 +95,18 @@ test("the dated Umeå yoga and spa course expires after the last published sessi
 // 2026 programme. Varberg's summer campaign specifies one past date
 // window and does not establish a recurring 2027 programme.
 test("expired or unconfirmed summer classes do not become current facility filters",()=>{
-  for(const id of ["varbergs-kusthotell-spa","jarpens-badhus","morsils-badhus"])
+  for(const id of ["varbergs-kusthotell-spa","morsils-badhus"])
     assert.ok(!swedishAmenityReviews.some(r=>r.sectionId===id&&r.key==="classes"&&r.checkedAt>="2027-01-01T02:35:00Z"));
+  const jarpen=swedishAmenityReviews.filter(r=>r.sectionId==="jarpens-badhus"&&r.key==="classes"&&r.checkedAt>="2027-01-01T02:35:00Z");
+  // A separately verified standing municipal summer programme now names
+  // Järpen, not confirmed 2027 dates, fees, enrolment or open aqua training.
+  assert.ok(!jarpen.some(r=>r.checkedAt<"2027-01-01T15:58:42.895Z"));
+  assert.equal(jarpen.length,1);
+  assert.equal(jarpen[0].checkedAt,"2027-01-01T15:58:42.895Z");
+  assert.equal(jarpen[0].url,"https://are.se/kultur-och-fritid/idrott-motion-och-friluftsliv/bada-och-simma/simskola");
+  assert.equal(jarpen[0].proof,"Platser och tider Järpen – Järpens badhus");
+  assert.equal(jarpen[0].validTo,"2027-05-31");
+  assert.equal(jarpen[0].available,true);
+  assert.match(jarpen[0].guidance,/2027 års kursdatum, avgifter, åldersgränser och platstillgång är ännu inte bekräftade/u);
+  assert.match(jarpen[0].guidance,/ingen öppen anmälan/u);
 });

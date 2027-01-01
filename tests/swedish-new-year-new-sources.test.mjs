@@ -97,7 +97,11 @@ test("New spa food sources keep same-facility and exact package scope; daily bro
     input.sections[0].amenities.cafe = { available: null };
     const ok = async target => { assert.equal(target, url); return page(canonical, title, body); };
     const result = (await collectVerifiedSwedishFilters(input, undefined, stamp, ok, soft, today)).sections[0];
-    assert.deepEqual(result.amenities.cafe, { available: true, source: { url, checkedAt: stamp } }, id);
+    if(id==="strand-hotel-visby-relax"){
+      assert.equal(result.amenities.cafe.available,null);
+      assert.match(result.visit.notes.join(" "),/förbokad konferens/);
+      assert.equal(result.visit.links[0].url,url);
+    }else assert.deepEqual(result.amenities.cafe, { available: true, source: { url, checkedAt: stamp } }, id);
     const foreign = async () => page("https://example.test/", title, body);
     assert.equal((await collectVerifiedSwedishFilters(input, undefined, stamp, foreign, soft, today)).sections[0].amenities.cafe.available, null, id);
     if (daily) {

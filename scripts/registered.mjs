@@ -1,3 +1,4 @@
+import { refreshLuftaVisitor } from "./swedish-luftabadet-visitor.mjs";
 import { linkedMetropoolenPoster, metropoolenHolidayTable, metropoolenPosterExceptions, verifyMetropoolenPoster } from "./metropoolen-christmas-poster.mjs";
 import { datedPoolHours, holidayBoard } from "./swedish-holiday-board.mjs";
 import { malungWinterWeek, verifyMalungPosters } from "./malung-winter-hours.mjs";
@@ -7258,7 +7259,44 @@ function parseKrokomCalendar($, venue, source, today) {
   return { hours: [group], exceptions };
 }
 
-function parseAreMunicipal($, venue, source) {
+function parseAreMunicipal($, venue, source, today, _support, previous) {
+  if (venue.id === "morsils-badhus" && today >= "2026-12-21" &&
+      source.url === "https://www.are.se/kultur-och-fritid/idrott-motion-och-friluftsliv/bada-och-simma/morsils-badhus") {
+    const canonical = $('head link[rel="canonical"]');
+    const exactPage = canonical.length === 1 && URL.canParse(canonical.attr("href"), source.url) &&
+      new URL(canonical.attr("href"), source.url).href === source.url &&
+      $("main h1").length === 1 && normal($("main h1").text()) === "Mörsils badhus";
+    const closure = $("main p").filter((_, node) =>
+      !$(node).closest('[hidden], [aria-hidden="true"], nav, header, footer, aside').length &&
+      !$(node).find('[hidden], [aria-hidden="true"]').length &&
+      normal($(node).text()) === "Obs! För närvarande (den 21 december 2026 och framåt) saknar vi badvakt. Därför behöver badhuset hålla stängt tills vidare.");
+    const text = "Allmänbadet är stängt tills vidare från 21 december 2026 på grund av att badvakt saknas. Ingen återöppningsdag är meddelad. Kontrollera eventuell privat bokning separat.";
+    const owned = previous?.closure?.url === source.url && previous.closure.from === "2026-12-21" &&
+      previous.closure.text === text && previous.sources?.hours?.url === source.url;
+    if (exactPage && closure.length === 1) {
+      // The explicit current public closure supersedes the older weekday
+      // timetable on the same municipal article; private rental is not verified.
+      return { closure: { from: "2026-12-21", text, url: source.url } };
+    }
+    if (owned) {
+      if (!exactPage) throw new Error("Unrecognized Mörsils badhus article");
+      const modified = $('head meta[name="rek:moddate"]');
+      const changed = modified.length === 1 && Number.isFinite(Date.parse(modified.attr("content"))) &&
+        modified.attr("content") > "2026-12-21T23:59:59.999Z" &&
+        Date.parse(modified.attr("content")) <= Date.parse(source.checkedAt);
+      const open = $("main p").filter((_, node) =>
+        !$(node).closest('[hidden], [aria-hidden="true"], nav, header, footer, aside').length &&
+        !$(node).find('[hidden], [aria-hidden="true"]').length &&
+        normal($(node).text()) === "Mörsils badhus är öppet för allmännheten varje måndag.").length === 1;
+      // An omitted or altered banner is not enough to re-open a dated closure
+      // on a stale/partial article. A newly modified complete municipal page
+      // with the ordinary public opening statement can supersede it.
+      const otherClosure = $("main p").filter((_, node) =>
+        !$(node).closest('[hidden], [aria-hidden="true"], nav, header, footer, aside').length &&
+        /(?:badhus|simhall|allmänbad).*?stäng[dt]|stäng[dt].*?(?:badhus|simhall|allmänbad)/iu.test(normal($(node).text()))).length;
+      if (!changed || !open || closure.length || otherClosure) return { closure: previous.closure, hoursSource: previous.sources.hours };
+    }
+  }
   const table = $("main table").filter((_, node) => /^badtider på /iu.test(normal($(node).text()))).first();
   const week = Array.from({ length: 7 }, () => []);
   for (const row of table.find("tr")) {
@@ -24153,7 +24191,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
             return parsed;
           }) : undefined]);
         if (venue.format === "almungeEvents") almungeIndex = hoursCalendar ?? null;
-        if (["hannabadet", "flens-simhall", "savar-simhall", "storsjohallen-aquarena", "obbolabadet", "umelagun", "oxievangsbadet"].includes(venue.id)) supplementalOpeningPage = openingHtml;
+        if (["hannabadet", "flens-simhall", "savar-simhall", "storsjohallen-aquarena", "obbolabadet", "umelagun", "oxievangsbadet", "luftabadet"].includes(venue.id)) supplementalOpeningPage = openingHtml;
         const visitorUrl=publicVisitorGuidanceRoute({id:venue.id,operator:venue.operator,municipalityCode:venue.municipalityCode}, {id:venue.id,name:venue.name,website:venue.url,address:venue.address,environment:venue.environment??"indoor"});
         if(visitorUrl&&visitorUrl.split("#")[0]===hours.split("#")[0]&&typeof openingHtml==="string")publicVisitorRead={url:visitorUrl,html:openingHtml};
         else if(visitorUrl&&visitorUrl.split("#")[0]===facts.split("#")[0]&&typeof factsHtml==="string")publicVisitorRead={url:visitorUrl,html:factsHtml};
@@ -24462,6 +24500,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       }
       if (!verified && venue.id === martenslundPensionerId) fallback = removeObsoleteMartenslundHours(fallback);
       let facility = verified ?? fallback;
+      if (facility && venue.id === "luftabadet") facility = refreshLuftaVisitor(facility, previousSection, stamp, today, supplementalOpeningPage);
       if(facility&&["obbolabadet","umelagun"].includes(venue.id)) {
         const [section]=facility.sections;
         const reviewed=await refreshUmeaAdoptedSummerHours(section,previousSection,supplementalOpeningPage,fetchOfficial,trySource,stamp,today);

@@ -214,6 +214,11 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
             assert.ok(review.url.startsWith("https://cdn.moliri.dk/image/moliri-public/silkeborgkommune/"));
             assert.equal(review.physicalReviewValidTo,"2027-06-30");
             assert.equal(review.until,"2027-06-30T22:00:00Z");
+          }else if(name==="dk-nyborg-svoemme-og-badeland.relaxArea"){
+            assert.equal(review.nyborgRest,true);
+            assert.equal(review.url,"https://ni-f.dk/wp-content/uploads/2025/04/Badeland-2-1024x768.jpg");
+            assert.equal(review.physicalReviewValidTo,"2027-06-30");
+            assert.equal(review.until,"2027-06-30T22:00:00Z");
           }else if(name==="dk-vestbad-friluftsbad.divingTower"){
             assert.equal(review.vestbadTower,true);
             assert.equal(review.url,"https://cdn.rk.dk/roedovrekommune/Media/639177281981005259/vestbad.jpg?width=480");
@@ -268,6 +273,15 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
             assert.equal(review.until,"2027-06-30T22:00:00Z");
           }else if(name==="no-kvinabadet.gym"){
             assert.equal(review.url,"https://kvinabadet.no/informasjon/innhold-i-badet/");
+            assert.equal(review.publicGymValidTo,"2027-06-30");
+            assert.equal(review.until,"2027-06-30T22:00:00Z");
+          }else if(name==="no-norefjell-velvaere-spa.gym"){
+            assert.equal(review.url,"https://www.norefjellskiogspa.no/aktiviteter/badogtrening/");
+            assert.equal(review.publicGymValidTo,"2027-06-30");
+            assert.equal(review.until,"2027-06-30T22:00:00Z");
+            assert.equal(review.destination.at(-1),true);
+          }else if(name==="no-tropicana-badeland.gym"){
+            assert.equal(review.url,"https://pers.no/aktiviteter/");
             assert.equal(review.publicGymValidTo,"2027-06-30");
             assert.equal(review.until,"2027-06-30T22:00:00Z");
           }else{
@@ -340,7 +354,7 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           ...(name==="dk-blovstroed-svoemmehal.sauna" && {validTo:"2027-05-28"}),
           ...(name==="dk-bogense-soebad.relaxArea" && {validTo:"2027-06-30"}),
           ...(["dk-give-friluftsbad.sauna","dk-give-friluftsbad.relaxArea"].includes(name)&&{validTo:"2027-06-30"}),
-          ...(["dk-svoemmecenter-nordvest.accessible","dk-vestbad-friluftsbad.divingTower","dk-jelling-friluftsbad.sauna","dk-jelling-friluftsbad.divingTower"].includes(name)&&{validTo:"2027-06-30"}),
+          ...(["dk-nyborg-svoemme-og-badeland.relaxArea","dk-svoemmecenter-nordvest.accessible","dk-vestbad-friluftsbad.divingTower","dk-jelling-friluftsbad.sauna","dk-jelling-friluftsbad.divingTower"].includes(name)&&{validTo:"2027-06-30"}),
           ...(name==="no-elnesvagen-svommehall.sauna" && {validTo:"2027-03-19"}),
           ...(review.norwegianCoolPoolValidTo && {validTo:"2027-06-30"}),
           ...(review.norwegianOutdoorPoolValidTo && {validTo:"2027-06-30"}),
@@ -351,6 +365,7 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           ...(name==="no-kongsbadet.gym" && {validTo:"2027-06-30"}),
           ...(name==="no-oppdal-kulturhus-badeanlegg.gym" && {validTo:"2027-06-30"}),
           ...(["no-vossabadet.gym","no-fron-badeland.gym","no-kvinabadet.gym"].includes(name) && {validTo:"2027-06-30"}),
+          ...(["no-norefjell-velvaere-spa.gym","no-tropicana-badeland.gym"].includes(name) && {validTo:"2027-06-30"}),
           ...(review.amenityGuidance?.[key] && {guidance:review.amenityGuidance[key]}),
         }, name);
         section.amenities[key].available = !section.amenities[key].available;

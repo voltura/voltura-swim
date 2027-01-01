@@ -3,6 +3,7 @@ import { collectParkmollanCourseAccess } from "./swedish-parkmollan-course-acces
 import { collectDjuronasetInventory } from "./swedish-djuronaset-inventory.mjs";
 import { collectLognasInventory } from "./swedish-lognas-inventory.mjs";
 import { collectAdditionalHotelBuildingAccess } from "./swedish-additional-hotel-building-access.mjs";
+import { collectVoteBuildingAccess } from "./swedish-vote-building-access.mjs";
 import { collectElementsStockholmWater } from "./swedish-elements-stockholm-water.mjs";
 import { collectAkerbladsWater } from "./swedish-akerblads-water.mjs";
 import { collectScandicRivertonBuildingAccess } from "./swedish-scandic-riverton-building-access.mjs";
@@ -155,7 +156,7 @@ const reviewedEntries = [
       linkTitle: "Rivertons Afternoon Tea & Spa" },
   ]],
   ["strand-hotel-visby-relax", [
-    { key: "cafe", url: "https://www.strandhotel.se/skraddarsydda-konferenspaket/",
+    { url: "https://www.strandhotel.se/skraddarsydda-konferenspaket/",
       title: "Konferenspaket Gotland", pageTitle: "Konferenspaket Gotland - Skräddarsytt | Strand Hotel i Visby", rowSelector: "p",
       proof: [/^För er som vill avsluta dagen i vår relax med pool och bastu går det att boka till[.] Det finns även möjlighet att få ost och charkbricka serverad till relaxen[.]/u],
       note: "Strand Hotel erbjuder ost- och charkbricka serverad till relaxen vid förbokad konferens. Ingen ordinarie servering i relaxen är bekräftad.",
@@ -1195,6 +1196,7 @@ export async function collectVerifiedSwedishFilters(facility, previous, stamp, f
   facility = await collectSportsClubRelax(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectKlaralvenRelax(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectAdditionalHotelBuildingAccess(facility, previous, stamp, fetchOfficial, tryOptional);
+  facility = await collectVoteBuildingAccess(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectScandicRivertonBuildingAccess(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectOtherHotelBuildingAccess(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectStrawberryBuildingAccess(facility, previous, stamp, fetchOfficial, tryOptional);
@@ -1217,6 +1219,24 @@ export async function collectVerifiedSwedishFilters(facility, previous, stamp, f
   facility = await collectVillaLovikWinterWater(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectSwedishCurrentSeasonWater(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectReviewedVenueGeometry(facility, previous, stamp, fetchOfficial, tryOptional);
+  // The exact Strand conference add-on is preordered food, not an
+  // ordinary café. Keep the separately sourced visitor note, and retire
+  // only the previous affirmative value owned by this reviewed rule.
+  if(facility.id==="strand-hotel-visby-relax" && facility.name==="Strand Hotel Relax" &&
+      facility.operator==="Strand Hotel i Visby" && facility.municipalityCode==="0980" && facility.sections.length===1){
+    const s=facility.sections[0],url="https://www.strandhotel.se/skraddarsydda-konferenspaket/";
+    const fits=x=>x?.id===facility.id&&x.name===facility.name&&x.address==="Strandgatan 34"&&
+      x.website==="https://www.strandhotel.se/relax/"&&x.environment==="indoor";
+    const owned=x=>x?.available===true&&x.source?.url===url;
+    const verified=x=>typeof x?.available==="boolean"&&x.source?.url&&x.source.url!==url&&
+      Number.isFinite(Date.parse(x.source.checkedAt));
+    if(fits(s)){
+      const current=s.amenities?.cafe,prior=fits(previous)?previous.amenities?.cafe:undefined;
+      const value=owned(current)?(verified(prior)?prior:{available:null}):
+        current?.available==null&&verified(prior)?prior:undefined;
+      if(value)facility={...facility,sections:[{...s,amenities:{...s.amenities,cafe:value}}]};
+    }
+  }
   const rules = reviewed.get(facility.id);
   if (!rules) return facility;
   const base = facility.sections.find(section => section.id === facility.id);
