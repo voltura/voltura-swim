@@ -495,6 +495,31 @@ export const nordicScopedPhysical118Reviews=[
     amenityGuidance:{gym:"Hotell Savoys avgränsade bastu- och poolavdelning består av bastu, en inomhuspool och loungen Gillestugan, inte ett särskilt gym inom denna avdelning. Detta gäller inte andra hotell eller aktiviteter.",hotTub:"Hotell Savoys bastu- och poolavdelning har bastu och vanlig inomhuspool samt Gillestugan, ingen separat uppvärmd badtunna. Avdelningen hålls öppen endast när hotellet är bemannat. Kontrollera tillgång vid bokning; uppgiften överförs inte till Hotell Pommern."},
   },
 
+
+  // 128 Godby: current exactly complete operator list
+  // https://www.idrottscenter.com/simhall/ 2027-01-01 23:32:18.634Z
+  // SHAfd9634cf8b731150c0dd99d936219730b16c683af5c3d545dd83e831ae2c1734
+  // specifies motions-, therapy- and children's basins (2004 complex).
+  // Independent active official LIPAS type3110 Godbyn uimahalli, city60,
+  // Bärvägen 5, event 2024-09-11, exact three typed installed basins:
+  // https://api.lipas.fi/v2/sports-sites/505793 23:31:55.799Z
+  // SHA5e69eeb8a52dbde55e967cbeeb7fb1a139e589073eafc29553a861c335fa30a5.
+  // Regional DMO independently repeats same complete named list:
+  // https://visitaland.com/upplev/aktiv-utomhus/sport/
+  // 23:32:19.413Z SHAe03d643ac1aad2603eae5b2bbfd012c31f3790ecf353ecc007f9ffa65d561bc2.
+  // Do not import differing geometry or nominal water temperatures, do
+  // not deny integrated massage or normal warm therapy pool.
+  {
+    sectionId:"ax-alands-idrottscenter",
+    destination:["Ålands Idrottscenter","Ålands Idrottscenter","060","Ålands Idrottscenter","Bärvägen 5, 22410 Godby","indoor",false],
+    website:"https://www.idrottscenter.com/simhall/",url:"https://visitaland.com/upplev/aktiv-utomhus/sport/",
+    checkedAt:"2027-01-01T23:32:19.413Z",digest:"e03d643ac1aad2603eae5b2bbfd012c31f3790ecf353ecc007f9ffa65d561bc2",
+    poolNames:["Motionsbassäng","Terapibassäng","Barnbassäng"],scopedPhysical118:true,validTo,until,
+    prior:{hotTub:blank},absent:["hotTub"],
+    amenities:{hotTub:"består av motionsbassäng, varmvatten-/terapibassäng, barnbassäng samt bastu"},
+    amenityGuidance:{hotTub:"Ålands Idrottscenters ordinarie simhall i Godby omfattar motionsbassäng, varm terapibassäng och barnbassäng; den aktiva LIPAS-anläggningsposten bekräftar samma tre separata bassänger. Ingen separat uppvärmd bubbelpool eller badtunna inom denna simhall. Uppgiften avser inte eventuell integrerad vattenmassage, temperatur eller bassängernas aktuella drift."},
+  },
+
 ];
 const byId=Map.groupBy(nordicScopedPhysical118Reviews,r=>r.sectionId);
 export function recordNordicScopedPhysical118(section,review,source){
