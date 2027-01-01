@@ -1,5 +1,8 @@
 import { dateIn, parseInterval, weekdayOf } from "./finnish-pool-hours-shared.mjs";
 import { winterDocument } from "./nordic-winter-document.mjs";
+import { fetchNordicSource } from "./nordic-source-resilience.mjs";
+import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
+import { isDeepStrictEqual as same } from "node:util";
 export { winterDocument };
 
 const day = value => value == null ? null : value === "" ? [] :
@@ -308,4 +311,73 @@ export const winterAccessEditions = [
   },
 ];
 
-export const winterAccessPools = winterAccessEditions.map(winterPool);
+// A private reservation announced in the current English operator article
+// changes one Wednesday, not the weekly programme or the general age limits.
+// Keep the separately verified FAQ (15-minute exit rule) as hoursSupplement.
+const kakolaExceptionUrl = "https://kakolaspa.fi/en/special-opening-hours/";
+const kakolaExceptionProof = "6e2f99862c0da34888ef8e6b44e27ad0f27d26f534704c6a5f43d8eedcc88248";
+const kakolaReviewedAt = "2027-01-01T02:31:31.192Z";
+const kakolaPrivateDate = "2027-01-13";
+const kakolaException = { from: kakolaPrivateDate, to: kakolaPrivateDate, intervals: [{ start: 840, end: 945 }] };
+const kakolaEventNote = "13.1.2027 spa avoinna yleisölle klo 14–16; allas- ja sauna-aika päättyy klo 15.45. Yksityistilaisuus klo 16 alkaen.";
+const kakolaEventLink = { title: "13.1. yksityistilaisuus", url: kakolaExceptionUrl };
+export function kakolaEventPool(spec, proof = kakolaExceptionProof) {
+  const ordinary = winterPool(spec);
+  const eventActive = source => Date.parse(source.checkedAt) >= Date.parse(kakolaReviewedAt) &&
+    dateIn(source) <= kakolaPrivateDate;
+  return { ...ordinary,
+    matches(facility, section) {
+      return ordinary.matches(facility, section) && section.address === "Graniittilinnankatu 2 F, 20100 Turku" &&
+        section.environment === "indoor" && !section.holidays?.length && !section.sources?.specialHours &&
+        (!section.sources?.hoursExceptions || section.sources.hoursExceptions.url === kakolaExceptionUrl);
+    },
+    async readPages({ fetchImpl, canStartSource, source, priorPage }) {
+      const read = async url => {
+        const previous = await priorPage?.(url);
+        if (typeof previous === "string") return previous;
+        if (!canStartSource()) throw Error("Kakola supplementary hours review deferred");
+        return fetchNordicSource(url, { fetchImpl });
+      };
+      return [await read(spec.url), { conditions: await read(spec.extraUrl),
+        ...(eventActive(source) && { event: await read(kakolaExceptionUrl) }) }];
+    },
+    parse(html, source, id, extra) {
+      const result = ordinary.parse(html, source, id, extra?.conditions);
+      if (!eventActive(source)) return result;
+      const event = nordicPageFingerprint(extra?.event, kakolaExceptionUrl);
+      if (event.digest !== proof || event.title !== "Special opening hours - Kakola Spa" ||
+        !event.text.includes("January 13, 2027, 14:00–16:00; private event in the Spa from 16:00 onwards.")) {
+        throw Error("Kakola private event needs review");
+      }
+      result.exceptions.push(structuredClone(kakolaException));
+      result.hours[0].notes.push(kakolaEventNote);
+      result.eventSource = { url: kakolaExceptionUrl, checkedAt: source.checkedAt };
+      return result;
+    },
+    ownsPrevious(section, replacement, now) {
+      if (!ordinary.ownsPrevious(section, replacement, now)) return false;
+      const previous = section.sources?.hoursExceptions;
+      if (previous && (previous.url !== kakolaExceptionUrl || Date.parse(previous.checkedAt) < Date.parse(kakolaReviewedAt) ||
+          !(Date.parse(previous.checkedAt) <= Date.parse(now)))) return false;
+      if (!replacement.eventSource) return true;
+      if (section.exceptions.some(e => e.to >= kakolaPrivateDate && e.from <= kakolaPrivateDate &&
+          !(same(e,kakolaException) && previous || e.unconfirmed && e.from === kakolaPrivateDate && e.to === kakolaPrivateDate))) return false;
+      return true;
+    },
+    applyDetails(_facility, section, result) {
+      if (result.eventSource) {
+        section.sources.hoursExceptions = result.eventSource;
+        if (section.visit && Array.isArray(section.visit.links) &&
+            !section.visit.links.some(l => l.url === kakolaExceptionUrl)) section.visit.links.push({...kakolaEventLink});
+      } else if (section.sources?.hoursExceptions?.url === kakolaExceptionUrl &&
+          result.hours[0].validFrom <= kakolaPrivateDate && dateIn(result.hours[0].source) > kakolaPrivateDate) {
+        // The ended event no longer describes current opening. Retire only
+        // this exact old supplemental citation, never another venue notice.
+        delete section.sources.hoursExceptions;
+        if (Array.isArray(section.visit?.links)) section.visit.links = section.visit.links.filter(l => !same(l,kakolaEventLink));
+      }
+    },
+  };
+}
+
+export const winterAccessPools = winterAccessEditions.map(spec => spec.id === "fi-kakola-spa" ? kakolaEventPool(spec) : winterPool(spec));

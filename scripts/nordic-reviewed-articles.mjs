@@ -1,5 +1,6 @@
 import {gardabaer2027TariffDigest} from "./gardabaer-2027-tariff-proof.mjs";
 import {kippermoenAdmissionUrl,readKippermoenAdmission} from "./norwegian-kippermoen-admission.mjs";
+import {melkarnTariffUrl,readMelkarnTariff} from "./norwegian-melkarn-tariff.mjs";
 import {framsiktTariffUrls,readFramsiktTariff} from "./norwegian-framsikt-tariff-source.mjs";
 import {norwegianRegistryUrl,readNorwegianRegistry,registeredPoolDigest} from "./norwegian-registered-pools.mjs";
 import {readAlandInventory,readSnackoSaunaTicket} from "./aland-inventory-snacko.mjs";
@@ -47,6 +48,7 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     if(rule.snackoComposite===true)page.readDocument=readSnackoSaunaTicket;
     if(rule.url===norwegianRegistryUrl&&rule.registryId)page.readDocument=readNorwegianRegistry;
     if(rule.rjukanPrice===true)page.readDocument=readRjukanPrice;
+    if(rule.melkarnTariff===true&&rule.url===melkarnTariffUrl)page.readDocument=readMelkarnTariff;
     if(rule.kippermoenAdmission===true&&rule.url===kippermoenAdmissionUrl){page.readDocument=readKippermoenAdmission;page.shareParent=true;}
     if(rule.framsiktTariff===true&&framsiktTariffUrls.includes(rule.url))page.readDocument=readFramsiktTariff;
     if(rule.capitalDirectory===true)page.readDocument=readCapitalDirectory;

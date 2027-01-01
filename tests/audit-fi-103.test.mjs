@@ -35,6 +35,11 @@ function snapshot(review) {
       delete section.poolCount;
       delete section.sources.poolMeasurements;
     } else if (entry.pools) {
+      // The current normal collection has a single measured Kämp basin
+      // after its catalogue normalisation. The archived pilot instead
+      // includes bilingual labels and an independently named cold plunge;
+      // the new exact prior-geometry review must not rewrite that layout.
+      if (section.id === "fi-kamp-spa" && entry.geometryPrior) section.pools = structuredClone(entry.geometryPrior);
       if (section.id === "fi-linnanmaan-uimahalli") section.pools[3].name = "Lastenallas";
       // The released copy still has the old generic main-pool label.
       if (section.id === "fi-matinkylan-uimahalli") {

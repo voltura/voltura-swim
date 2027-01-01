@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import seed from "../public/pilots/ax/catalog.v1.json" with {type:"json"};
-import {alandInventoryReviews,snackoSaunaTicket,readAlandInventory,readSnackoSaunaTicket} from "../scripts/aland-inventory-snacko.mjs";
+import {alandInventoryReviews,snackoVisitorReview,snackoSaunaTicket,readAlandInventory,readSnackoSaunaTicket} from "../scripts/aland-inventory-snacko.mjs";
 import {nordicReviewedArticles,applyNordicReviewedArticle} from "../scripts/nordic-reviewed-articles.mjs";
 import {refreshNordicCatalogue} from "../scripts/prepare-nordic-catalogue.mjs";
 import {collectionHealth} from "../scripts/collection-health.mjs";
@@ -33,4 +33,20 @@ test("live Åland accessibility inventory links, PDFs and three sauna booking li
     if(rule.offer){assert.equal(s.admission[0].prices[0],"Bastu (1 timme): 30 €");assert.ok(s.visit.notes.includes(rule.remainingNote));}
     else{assert.equal(s.amenities.accessible.available,true);assert.ok(s.visit.notes.includes(rule.supplementalVisit.note));const independent=site(rule).sections[0];independent.amenities.accessible={available:false,source:{url:"https://independent.example/",checkedAt:at}};applyNordicReviewedArticle(p,independent,b,at);assert.equal(independent.amenities.accessible.available,false);}
   }
+});
+
+test("Snäckö operator dining FAQ confirms no on-site sales for the raft, preserving lodging and other facts",async()=>{
+  const rule=snackoVisitorReview,f=site(rule),[s]=f.sections,checkedAt="2027-01-01T02:45:00.000Z";
+  assert.equal(pageFor(rule,f),undefined);
+  const p=nordicReviewedArticles("ax",f,checkedAt,true).find(page=>page.rules.includes(rule));
+  assert.ok(p); assert.deepEqual(p.keys,["cafe","visitor"]); assert.deepEqual(rule.absent,["cafe"]);
+  const before=structuredClone(s);
+  assert.throws(()=>applyNordicReviewedArticle(p,s,"<html><title>Changed FAQ</title><article>Not a match</article></html>",checkedAt));
+  assert.deepEqual(s,before);
+  const result=await refreshNordicCatalogue({...seed,facilities:[f]},{now:new Date(checkedAt),reviewedSeed:{...seed,facilities:[f]},canStartSource:()=>false,report:()=>{}});
+  const [raft]=result.facilities.find(i=>i.id===rule.sectionId).sections;
+  assert.equal(raft.amenities.cafe.available,false); assert.match(raft.amenities.cafe.guidance,/glamping/i);
+  assert.equal(raft.reservationOnly,true); assert.deepEqual(raft.hours,s.hours); assert.deepEqual(raft.pools,s.pools);
+  assert.equal(raft.amenities.sauna.available,true);
+  f.sections[0].address="Other address";assert.equal(nordicReviewedArticles("ax",f,checkedAt,true).some(page=>page.rules.includes(rule)),false);
 });

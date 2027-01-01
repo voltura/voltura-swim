@@ -39,6 +39,10 @@ import { helsinkiFamilyTickets } from "./fi-helsinki-family-tickets.mjs";
 import { hehkuTicket } from "./fi-hehku-ticket.mjs";
 import { finnishAnnualPredecessor } from "./fi-expired-annual-tickets.mjs";
 import { ronolaYogaTickets } from "./fi-ronola-yoga-ticket.mjs";
+import { scandicPublicVouchers } from "./fi-scandic-public-vouchers.mjs";
+import { niskalampiJan2EventTicket } from "./fi-niskalampi-jan2-event-ticket.mjs";
+import { narvijokiVoluntaryTicket } from "./fi-narvijoki-voluntary-ticket.mjs";
+import { pirttikylaFreeTickets } from "./fi-pirttikyla-free-ticket.mjs";
 
 // A replacement link or booking quote must be read successfully on the
 // publisher before it can supersede an earlier price, even on the first run.
@@ -73,7 +77,7 @@ const tampere2027Ids=new Set(tampere2027IndoorTickets.map(item=>item.section));
 // The previous tariffs were current until the new edition was actually
 // reviewed; preserve all historical object identities and slots.
 const tamperePredecessors=new Set(finnishTicketTables.filter(item=>tampere2027Ids.has(item.section)));
-const reviews = [...finnishTicketReviews, ...finnishTicketTables, ...ronolaYogaTickets, ...liveChecks];
+const reviews = [...finnishTicketReviews, ...finnishTicketTables, ...ronolaYogaTickets, ...pirttikylaFreeTickets, narvijokiVoluntaryTicket, niskalampiJan2EventTicket, ...scandicPublicVouchers, ...liveChecks];
 export function finnishTicketRuleOfferSchemaFailures() {
   const failures = [];
   for (const item of reviews) {

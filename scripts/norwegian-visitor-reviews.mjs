@@ -1,5 +1,12 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  {sectionId:"no-vardo-svommehall",website:"https://www.vardo.kommune.no/tjenester/kultur-idrett-og-fritid/idrettsanlegg/svommehall",
+    destination:["Vardø svømmehall","Vardø kommune","5634","Vardø svømmehall","Kirkegata 4, 9950 Vardø","indoor",false],
+    url:"https://www.vardo.kommune.no/snarveier/apningstider",
+    checkedAt:"2027-01-01T02:39:24.185Z",digest:"26bd725218696c6dbde4225f8cf737a1fea5f7acd3c1c093e1e2223ffe979d87",
+    amenities:{babysim:"Helsebad og babytilbud Offentlig bad"},
+    amenityGuidance:{babysim:"Kommunen oppgir egne babytilbud i svømmehallen. Avklar gjeldende tider, alder og adgang hos kommunen; instruktørkurs er ikke bekreftet."}},
+
   // Independent completed-project and operator/club sources. Actual
   // access remains distinct from ordinary bathing tickets.
   {sectionId:"no-ortun",website:"https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",
@@ -2645,6 +2652,13 @@ export const norwegianVisitorReviews = [
     checkedAt:"2027-01-01T01:13:48.774Z",digest:"374d4f1450a0e564b082c8acfe91a95248a8f81e46c77a2cbe2806ed29b091b1",
     amenities:{gym:"treningsrom med treningsapparater, svømmehall"},
     amenityGuidance:{gym:"Kvæfjordhallen har et eget treningsrom med treningsapparater i samme bygg som svømmehallen. Avklar adgang og eventuell leie med kommunen; ordinær badebillett er ikke bekreftet å gi tilgang."} },
+  {sectionId:"no-borkenes-svommehall",website:"https://www.kvafjord.kommune.no/tjenester/kultur-og-fritid/borkenes-svommehall",
+    destination:["Borkenes svømmehall","Kvæfjord kommune","5510","Borkenes svømmehall","Husbyveien 3, 9475 Borkenes","indoor",false],
+    url:"https://www.kvafjord.kommune.no/tjenester/kultur-og-fritid/kvaefjordhallen",
+    checkedAt:"2027-01-01T02:39:24.371Z",digest:"374d4f1450a0e564b082c8acfe91a95248a8f81e46c77a2cbe2806ed29b091b1",
+    amenities:{cafe:"svømmehall, kafeteria, skolerom"},
+    amenityGuidance:{cafe:"Kommunen oppgir kafeteria i Kvæfjordhallen, samme bygg som svømmehallen. Avklar egne åpningstider; servering under vanlig folkebad er ikke bekreftet."}},
+
   { sectionId:"no-grevlingen-svommehall",website:"https://www.vestby.kommune.no/tjenester/kultur-og-idrett/svommehall",
     destination:["Grevlingen svømmehall ","Vestby kommune","3216","Grevlingen svømmehall ","Sonsveien 53, 1555 Son","indoor",false],
     url:"https://www.soontriathlonklubb.no/p/99507/bli-medlem",

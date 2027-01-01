@@ -49,6 +49,20 @@ export const alandInventoryReviews=[
   },
 ].map(rule=>({...rule,checkedAt}));
 
+// The operator’s on-site dining information refers to its own address.
+export const snackoVisitorReview={
+  sectionId:"ax-snacko-canvas-bastuflotte",
+  destination:["Snäckö Canvas – bastuflotte","Snäckö Canvas Hotell & Kajak","065","Snäckö Canvas – bastuflotte","Snäckövägen 100, 22340 Geta","mixed",true],
+  website:"https://www.snackocanvashotell.com/blank",
+  url:"https://www.snackocanvashotell.com/s%C3%A5-funkar-det",
+  checkedAt:"2027-01-01T02:36:06.166Z",
+  digest:"373e7873e926bf1ce8516fa66edb55777c37171fe003d3b570942efd3b0d8a1e",
+  amenities:{cafe:"Dryck går ej att köpa på plats så ta med det ni önskar."},absent:["cafe"],
+  amenityGuidance:{cafe:"Operatörens besöksinformation anger att dryck inte säljs på området och hänvisar till grannen Lolo’s Seaside Café för mat. Ta med egen dryck till bastuflotten. Glampinggästernas frukost är en separat boendetjänst."},
+  visitLinkTitle:"Snäckö Canvas – mat och dryck inför besöket",
+  visitProof:"Därför rekommenderar vi att äta hos vår granne Lolo´s Seaside Café.",
+};
+
 // The named sauna-raft page links the service list, not a separate hotel
 // product. The price card links the matching wood-fired sauna service.
 const raft="https://www.snackocanvashotell.com/blank";

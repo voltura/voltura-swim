@@ -1,9 +1,71 @@
+import {melkarnTariffUrl} from "./norwegian-melkarn-tariff.mjs";
 import {kippermoenAdmissionUrl} from "./norwegian-kippermoen-admission.mjs";
-import {surnadalTariffUrl,bomloTariffUrl,nesTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
+import {surnadalTariffUrl,bomloTariffUrl,nesTariffUrl,rakkestadTariffUrl,vardoTariffUrl,sunndalTariffUrl,bjorkebadetTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
 import {sonSpaPriceReview,svettSjoPriceReview} from "./norwegian-son-spa-prices.mjs";
 import {rjukanPriceReview} from "./norwegian-rjukan-price.mjs";
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const norwegianTicketReviews = [
+  // The actual 16 December municipal fee decision explicitly freezes
+  // swimming hall prices at their 2026 level, rather than adopting the
+  // proposed increases. The separately published named hall lists them.
+  {sectionId:"no-melkarn-svommehall",website:"https://www.batsfjord.kommune.no/alle-tjenester/kultur-idrett-og-fritid/basseng",
+    destination:["Melkarn svømmehall","Båtsfjord kommune","5632","Melkarn svømmehall","Skolegata 62, 9990 Båtsfjord","indoor",false],
+    url:melkarnTariffUrl,checkedAt:"2027-01-01T02:43:17.547Z",until:"2027-12-30T23:00:00Z",
+    melkarnTariff:true,digest:"390d9c77f38ed88230a7a36e7d5e6a25bd323d0b7cde977831aae57aa5e59cd1",
+    proofs:["Svømmehallen, samtlige priser foreslås uendret til 2026 nivå","Priser oppdatert januar 2026:","Voksenbilletter: 60,- pr stk","Barnebilletter: 40,- pr stk","Honnør billett: 50,- pr stk"],
+    offer:{title:"Vedtatte billettpriser 2027",scope:"Offentlig bading · ordinære enkeltbilletter",
+      prices:["Voksen 60 kr","Barn 40 kr","Honnør 50 kr"],
+      terms:["Kommunestyret vedtok 16. desember 2026 i sak 92/2026 at alle svømmehallpriser videreføres på 2026-nivå. Aldersgrenser og øvrige billettvilkår må avklares hos Melkarn svømmehall."]}},
+
+  // Adopted 2027 municipal tariff. The bath's own visitor article
+  // explicitly says its previous price list is for January 2026.
+  // Show only matching ordinary single-ticket categories.
+  {sectionId:"no-bjorkebadet",website:"https://www.bjorkebadet.no/",
+    destination:["Bjørkebadet","Aurskog-Høland kommune","3226","Bjørkebadet","Bassengveien 2, 1940 Bjørkelangen","indoor",false],
+    url:bjorkebadetTariffUrl,checkedAt:"2027-01-01T02:41:36.651Z",until:"2027-12-30T23:00:00Z",
+    framsiktTariff:true,digest:"45c63de82d752ac756c974d1bfde3c0a4b324d6667ce385699e3467107b7011b",
+    proofs:["Kommunestyrets vedtatte budsjett og økonomiplan for 2027","Bjørkebadet","Sats 2027","Enkeltbillett voksen","Enkeltbillett barn, ungdom","Enkeltbillett familie (inntil fem personer)","Enkeltbillett student, honnør"],
+    offer:{title:"Vedtatte ordinære billettpriser 2027",scope:"Offentlig bading · ordinære enkeltbilletter",
+      prices:["Voksen 135 kr","Barn/ungdom 70 kr","Student/honnør 95 kr","Familie (inntil fem personer) 390 kr"],
+      terms:["Kommunestyret vedtok økonomiplanen 9. desember 2026. Aldersgrenser, særordninger og øvrige billettvilkår må avklares hos Bjørkebadet."]}},
+
+  // Adopted case 80/26, not the superseded facility price page.
+  // The actual 2027 tariff appears in the exact attached council plan.
+  {sectionId:"no-sunndal-svommehall",website:"https://www.sunndal.kommune.no/toppmeny/apningstider/sunndal-svommehall/",
+    destination:["Sunndal svømmehall","Sunndal kommune","1563","Sunndal svømmehall",null,"indoor",false],
+    url:sunndalTariffUrl,checkedAt:"2027-01-01T02:36:18.836Z",until:"2027-12-30T23:00:00Z",
+    framsiktTariff:true,digest:"10cf4ba35d6bcaee9f1d984c77b1cf48016ad3e765f29f606ca5050ac880e3ad",
+    proofs:["Sunndal kommune","Svømmehall","Sats 2027","Barn under 3 år","Barn/ungdom 3-17 år","Honør - eldre over 67 år, samt uføre","Rabattblokk 10 ganger","Må vise studentbevis"],
+    offer:{title:"Vedtatte billettpriser 2027",scope:"Offentlig bading · enkeltbilletter og kort",
+      prices:["Voksen 140 kr · barn/ungdom 3–17 år 65 kr · barn under 3 år gratis","Student/honnør 90 kr · medlemmer av Sunndal Ungdomssenter 50 kr","Dusj/badstue 90 kr · tilskuer 35 kr","10-besøkskort: voksen 1 120 kr / barn 3–17 år 520 kr","Halvårskort: barn 3–18 år 930 kr / student/honnør 1 315 kr / voksne over 18 år 2 090 kr","Årskort: barn 3–18 år 1 860 kr / student/honnør 2 630 kr / voksne over 18 år 4 175 kr"],
+      terms:["Honnør gjelder eldre over 67 år og uføre. Legitimasjon, studentbevis eller gyldig medlemskort må vises ved rabatt. Kommunestyret vedtok økonomiplanen 10. desember 2026, sak 80/26. Sjekk gjeldende åpningstider og vilkår." ]}},
+
+  // The actual 3 November council decision, case 52/26, adopts the
+  // submitted plan with unrelated amendments. Its case annex identifies
+  // this exact Framsikt plan. No inferred under-3 or family rates.
+  {sectionId:"no-vardo-svommehall",website:"https://www.vardo.kommune.no/tjenester/kultur-idrett-og-fritid/idrettsanlegg/svommehall",
+    destination:["Vardø svømmehall","Vardø kommune","5634","Vardø svømmehall","Kirkegata 4, 9950 Vardø","indoor",false],
+    url:vardoTariffUrl,checkedAt:"2027-01-01T02:34:02.461Z",until:"2027-12-30T23:00:00Z",
+    framsiktTariff:true,digest:"dcc32bd3c9bbcfa42a8b62055db4b8b3795e705cedccf7563307d00763918870",
+    proofs:["Vardø kommune","Svømmebassenget","Sats 2027","Enkeltbillett 3-16 år","Enkeltbillett Voksen 17+","Morgensvømming Voksen 17+","Klippekort - 10 besøk Voksen 17+"],
+    offer:{title:"Vedtatte billettpriser 2027",scope:"Offentlig svømming · enkeltbilletter, morgensvømming og kort",
+      prices:["Enkeltbillett: voksen 17+ 130 kr · barn 3–16 år 32 kr · student/honnør 65 kr","Morgensvømming: voksen 17+ 108 kr · barn 3–16 år 32 kr · student/honnør 54 kr","10-besøkskort: voksen 1 166 kr · barn 275 kr · student/honnør 582 kr","Årskort: voksen 4 141 kr · barn 770 kr · student/honnør 1 930 kr"],
+      terms:["Bystyret vedtok økonomiplanen 3. november 2026, sak 52/26. Sjekk billettvilkår og eventuelle særordninger hos svømmehallen."]}},
+
+  // Council's actual decision (minutes page 30, point 3) explicitly
+  // adopted the fee list in the exact attached plan named on page 35.
+  // The direct 2026 hall price has not yet been updated.
+  {sectionId:"no-rakkestad-folkebad",website:"https://www.rakkestad.kommune.no/kommunen-var/kultur-og-fritidstilbud/badet",
+    destination:["Rakkestad folkebad","Rakkestad kommune","3120","Rakkestad folkebad","Skoleveien 12, 1890 Rakkestad","indoor",false],
+    url:rakkestadTariffUrl,checkedAt:"2027-01-01T02:28:29.897Z",until:"2027-12-30T23:00:00Z",
+    framsiktTariff:true,digest:"c09f46c14351a233b6f20908df92fdda7562e4af3462e8ed54697019265ba931",
+    proofs:["Rakkestad kommunestyre vedtok Budsjett 2027 og Økonomiplan 2027 – 2030","Badet","Sats 2027","Familiebillett","Ledsager og bruker må ankomme sammen","Skoleelev t.o.m videregående skole"],
+    retireOnVerifiedImport:true,
+    retiredPriceNote:"Vannet holder 34 °C onsdag, ca. 32 °C torsdag og ca. 28 °C de andre åpningsdagene. Barn kan komme alene i barnetiden; fredag for gutter bare 16.30–18.30. Onsdag må barn til og med 7. klasse ha følge av voksen. Aldersgrensen for barn av annet kjønn på dame-/herretider er 6 år. Prissiden viser bare 2026-satser; pris for 2027 er ikke bekreftet.",
+    remainingNote:"Vannet holder 34 °C onsdag, ca. 32 °C torsdag og ca. 28 °C de andre åpningsdagene. Barn kan komme alene i barnetiden; fredag for gutter bare 16.30–18.30. Onsdag må barn til og med 7. klasse ha følge av voksen. Aldersgrensen for barn av annet kjønn på dame-/herretider er 6 år.",
+    offer:{title:"Vedtatte billettpriser 2027",scope:"Offentlig bading · enkeltbilletter og klippekort",
+      prices:["Voksen 90 kr · barn/honnør 45 kr · skoleelev til og med videregående 40 kr","Barn under 1 år gratis","Familiebillett (2 voksne og 2 barn) 200 kr","Klippekort barn/honnør: 12 klipp 450 kr / 24 klipp 850 kr","Klippekort voksen: 6 klipp 500 kr / 12 klipp 850 kr","Ledsager gratis"],
+      terms:["Kommunestyret vedtok gebyrlisten 10. desember 2026. Ledsager og bruker må komme sammen. Se badets øvrige adgangsvilkår."]}},
   // Nes posted its adopted 2027 budget today. The independent facility
   // tariff still explicitly says 2026; use only the adopted named ordinary
   // ticket table, no inferred eligibility or pricing of the other products.

@@ -3,6 +3,68 @@
 import {stGeorgeEventProof} from "./fi-st-george-events.mjs";
 
 export const finnishVisitorReviews = [
+  { section: "fi-mynamaen-uimahalli", name: "Mynämäen uimahalli", code: "503",
+    environment: "indoor", address: "Virastotie 1, 23100 Mynämäki",
+    website: "https://api.lipas.fi/v1/sports-places/505823",
+    entries: [
+      // City-maintained public service record identifies the single
+      // Irjantalo pool, unchanged location, and its exact dimensions.
+      { url: "https://www.suomi.fi/palvelut/palvelupiste/uimahalli-mynamaen-kunta/7c09d632-4987-4dcc-afdc-93ef27b2bc82",
+        checkedAt: "2027-01-01T02:39:45.351Z",
+        digest: "a0547b82c48b1dbf73bfbd30ffca36188a82eee2db4905b4a0800690f7a3b12c",
+        geometry: true, sectionId: "fi-mynamaen-uimahalli",
+        geometryPriorSource: { url: "https://www.suomi.fi/palvelut/palvelupiste/uimahalli-mynamaen-kunta/7c09d632-4987-4dcc-afdc-93ef27b2bc82",
+          checkedAt: "2026-12-12T08:48:00.000Z" },
+        geometryPrior: [{ name: "Pääallas", length: 17 }],
+        pools: [{ name: "Pääallas", measuredLength: 17, width: 8, depth: [0.8,1.8] }] },
+    ] },
+
+  { section: "fi-saaren-uimahalli", name: "Saaren uimahalli", code: "580",
+    environment: "indoor", address: "Akapohjantie 19, 59510 Saari",
+    website: "https://parikkala.fi/vapaa-aika/liikunta-ja-hyvinvointipalvelut/liikuntapaikat/saaren-uimahalli-ja-kuntosali/",
+    entries: [
+      // The municipal public-service point describes the one 12.5 x 6 m
+      // basin and its exact depth range. Keep its independent temperature
+      // source as previously witnessed, not a side effect of geometry.
+      { url: "https://www.suomi.fi/palvelut/palvelupiste/saaren-uimahalli-ja-kuntosali-parikkalan-kunta/3660b015-2de9-4a25-9879-ad12e09c5c13",
+        checkedAt: "2027-01-01T02:38:44.071Z",
+        digest: "9ba4c76407d5e33aee9c3ee054ffc5eb4089b356a2e10afa1a5377bdf8f6c795",
+        geometry: true, sectionId: "fi-saaren-uimahalli",
+        geometryPriorSource: { url: "https://www.suomi.fi/palvelut/palvelupiste/saaren-uimahalli-ja-kuntosali-parikkalan-kunta/3660b015-2de9-4a25-9879-ad12e09c5c13",
+          checkedAt: "2026-12-12T08:48:00.000Z" },
+        geometryPrior: [{ name: "Pääallas", length: 12.5 }],
+        pools: [{ name: "Pääallas", measuredLength: 12.5, width: 6, depth: [0.95,1.55] }] },
+    ] },
+
+  { section: "fi-konneveden-terapia-allas", name: "Konneveden terapia-allas", code: "275",
+    environment: "indoor", reservationOnly: true, address: "Maijankuja 2, 44300 Konnevesi",
+    website: "https://konnevesi.fi/vapaa-aika-ja-kulttuuri/vapaa-aika/sisaliikuntapaikat/terapia-allas/",
+    entries: [
+      // The municipality's public booking link identifies exactly one
+      // therapy pool at the same address, confirming the 6 x 3.5 m size.
+      // Depth adjusts to two settings; neither numeric depth is published.
+      { url: "https://varaus.asio.fi/onlinekalenteri/konnevesi/guest.php?kt=tila&laji=Liikunta&sijainti=%2A&ctila=126",
+        checkedAt: "2027-01-01T02:36:07.629Z",
+        digest: "78a5ff88468f55ee3ec7846f86a4732e448952d4788ec8c30684f4624331693f",
+        geometry: true, sectionId: "fi-konneveden-terapia-allas",
+        geometryPrior: [{ name: "Pääallas", length: 6 }],
+        pools: [{ name: "Pääallas", measuredLength: 6, width: 3.5 }] },
+    ] },
+
+  { section: "fi-kamp-spa", name: "Kämp Spa", code: "091", environment: "indoor", reservationOnly: true,
+    address: "Pohjoisesplanadi 29, 00100 Helsinki", website: "https://kampspa.com/opening-hours",
+    entries: [
+      // The current FAQ explicitly gives a maximum, not a constant depth.
+      // The Finnish spa etiquette independently corroborates the large pool
+      // measurement. Do not assign this depth to the separate cold plunge.
+      { url: "https://kampspa.com/faq", checkedAt: "2027-01-01T02:25:58.615Z",
+        digest: "90f52824a5cb3755b7351ebe5b6fbb56171f528bf82463d46574eea67b5bf343",
+        geometry: true, sectionId: "fi-kamp-spa",
+        geometryPriorSource: { url: "https://kampspa.com/faq", checkedAt: "2026-12-12T09:54:00.000Z" },
+        geometryPrior: [{ name: "Virkistysallas", kind: "leisure", length: 10 }],
+        pools: [{ name: "Virkistysallas", kind: "leisure", measuredLength: 10, depthMaximum: 1.2 }] },
+    ] },
+
   { section: "fi-suolahden-uimahalli", name: "Suolahden uimahalli",
     code: "992", environment: "indoor", address: "Telakkakatu 15, 44200 SUOLAHTI",
     website: "https://api.lipas.fi/v1/sports-places/505968",
@@ -297,6 +359,15 @@ export const finnishVisitorReviews = [
     code: "071", environment: "indoor", address: "Urheilutie 56, 86600 Haapavesi",
     website: "https://haapavesi.fi/uimahalli",
     entries: [
+      // The national public service directory is explicitly maintained by
+      // the city and confirms the 25 m main pool has four lanes. Its
+      // main depth 1.2–1.9 m is not applied as a section-wide measurement
+      // source: the two other stored pool lengths are independently sourced.
+      { url: "https://www.suomi.fi/palvelut/palvelupiste/haapaveden-uimahalli-haapaveden-kaupunki/595050ae-0a06-474f-ad40-1207ec61b897",
+        checkedAt: "2027-01-01T02:34:16.813Z",
+        digest: "2ad566ae1c76bf0167ae8e83953b840f74bbc968bb032759720b8237446dce9b",
+        geometry: true, sectionId: "fi-haapaveden-uimahalli",
+        pools: [{ name: "Pääallas", kind: "lap", length: 25, lanes: 4 }] },
       { url: "https://haapavesi.fi/uimahalli",
         checkedAt: "2026-12-30T04:25:53.424Z",
         digest: "00e1504ee95b4e899f94256429d4f51fc8569c9a10ce3c042e3c16c4192f0266",
@@ -827,6 +898,30 @@ export const finnishVisitorReviews = [
     code: "245", environment: "indoor", address: "Tuusulantie 45, 04200 Kerava",
     website: "https://www.kerava.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/",
     entries: [
+      // The city's technical page identifies all six indoor basins.
+      // Five fixed depths are explicit; the multipurpose pool's variable
+      // water level is adjustable, not a confirmed geometric slope.
+      // Existing per-basin temperature and lane sources are independent.
+      { url: "https://www.kerava.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/uimahallin-altaat/",
+        checkedAt: "2027-01-01T02:37:00.425Z",
+        digest: "810f8e41f750102c57b2d661d42703004bc30bc46a0d5b4b0aa6292fdd55373e",
+        geometry: true, sectionId: "fi-keravan-uimahalli",
+        geometryPrior: [
+          { name: "25 metrin allas", kind: "lap", length: 25 },
+          { name: "Monitoimiallas", kind: "leisure" },
+          { name: "Hieronta-allas", kind: "leisure" },
+          { name: "Opetusallas", kind: "teaching" },
+          { name: "Tenava-allas", kind: "leisure" },
+          { name: "Kylmäallas", kind: "leisure" },
+        ],
+        pools: [
+          { name: "25 metrin allas", kind: "lap", measuredLength: 25, depth: [2,2] },
+          { name: "Monitoimiallas", kind: "leisure" },
+          { name: "Hieronta-allas", kind: "leisure", depth: [1.2,1.2] },
+          { name: "Opetusallas", kind: "teaching", depth: [0.9,0.9] },
+          { name: "Tenava-allas", kind: "leisure", depth: [0.3,0.3] },
+          { name: "Kylmäallas", kind: "leisure", depth: [1.1,1.1] },
+        ] },
       { url: "https://www.kerava.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/",
         checkedAt: "2026-12-30T04:22:24.504Z",
         digest: "ff57c00f1c1e568d2ea4c182ad2371ae86729cefae841c264e7ecc1d26ae78c0",
@@ -864,6 +959,14 @@ export const finnishVisitorReviews = [
     code: "250", environment: "indoor", address: "Kivinevantie 11-13, 39820 Kihniö",
     website: "https://www.kihnio.fi/fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/sisaliikuntapaikat",
     entries: [
+      // The exact health-centre pool is 10 m long and 1–1.5 m deep.
+      // Width is described as approximately 5 m, not an exact measurement.
+      { url: "https://www.kihnio.fi/fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/sisaliikuntapaikat",
+        checkedAt: "2027-01-01T02:37:55.579Z",
+        digest: "991f171938d67a675350ca2d629523f6232a6554b2c570f00126783d08d1f284",
+        geometry: true, sectionId: "fi-kihnion-terapia-allas",
+        geometryPrior: [{ name: "Uima-allas", length: 10 }],
+        pools: [{ name: "Uima-allas", measuredLength: 10, depth: [1,1.5] }] },
       { url: "https://www.kihnio.fi/fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/sisaliikuntapaikat",
         checkedAt: "2026-12-30T04:25:54.992Z",
         digest: "991f171938d67a675350ca2d629523f6232a6554b2c570f00126783d08d1f284",
@@ -1150,6 +1253,23 @@ export const finnishVisitorReviews = [
     code: "179", environment: "indoor", address: "Laajavuorentie 30, 40740 Jyväskylä",
     website: "https://www.scandichotels.com/fi/hotellit/scandic-laajavuori/kylpyla",
     entries: [
+      // Independent English and German operator editions corroborate the
+      // Finnish pool depths. Keep the existing five named basins and their
+      // temperature evidence; no length or exact total count is stated.
+      { url: "https://www.scandichotels.com/en/hotels/scandic-laajavuori/spa",
+        checkedAt: "2027-01-01T02:23:30.239Z",
+        digest: "ba11ff1bc0bbb73945caa1243ccc47d52ec92d26704a64a214067d1de36b7df1",
+        geometry: true, sectionId: "fi-kylpyla-scandic-laajavuori",
+        geometryPriorSource: { url: "https://www.scandichotels.com/fi/hotellit/scandic-laajavuori/kylpyla", checkedAt: "2026-12-12T09:45:00.000Z" },
+        geometryPrior: [{ name: "Panorama-allas" }, { name: "Lasten allas" }, { name: "Lämmin vesilaguuni" }, { name: "Kylmäallas" }, { name: "Kuntouintiallas", kind: "lap" }],
+        pools: [
+          { name: "Panorama-allas", depth: [1.4,1.4] },
+          { name: "Lasten allas", depth: [0.32,0.32] },
+          { name: "Lämmin vesilaguuni", depth: [0.8,1.3] },
+          { name: "Kylmäallas", depth: [1.3,1.3] },
+          { name: "Kuntouintiallas", kind: "lap", depth: [1.5,1.5] },
+        ] },
+
       { url: "https://www.scandichotels.com/fi/hotellit/scandic-laajavuori/kylpyla",
         checkedAt: "2026-12-30T07:03:42.714Z",
         digest: "a7d6ef3c03c67b9b40b931bd8c8472edbc8a8f383d79325c2720a5f4a19df57c",
@@ -2316,6 +2436,13 @@ export const finnishVisitorReviews = [
     code: "761", environment: "indoor", address: "Kiiruuntie 6, 31400 Somero",
     website: "https://www.somero.fi/vapaa-aika-ja-matkailu/someron-uimahalli-loiske/",
     entries: [
+      // The city's public-service point identifies Kiiruuntie 6 and
+      // explicitly confirms six lanes for this 25 m main pool.
+      { url: "https://www.suomi.fi/palvelut/palvelupiste/someron-uimahalli-loiske-someron-kaupunki/ea197243-5c87-438f-9da3-9fa093072280",
+        checkedAt: "2027-01-01T02:40:26.580Z",
+        digest: "bdc05e54ab0c340aac58559027da76804a5c4e984abac0aa18f0255b1e4cc1bd",
+        geometry: true, sectionId: "fi-someron-uimahalli-loiske",
+        pools: [{ name: "Pääallas", kind: "lap", length: 25, lanes: 6 }] },
       { url: "https://www.somero.fi/vapaa-aika-ja-matkailu/someron-uimahalli-loiske/allastilat-ja-virtuaalivesijumppa/",
         checkedAt: "2026-12-30T04:24:34.920Z",
         digest: "09f98592b1a746ce5833c3f73ad6cc445ec8f5a79a5a80969b89166b0dfe7c07",

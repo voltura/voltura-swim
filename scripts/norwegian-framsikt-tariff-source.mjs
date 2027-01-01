@@ -1,4 +1,6 @@
 import {load} from "cheerio";
+import {createHash} from "node:crypto";
+import {readNordicVisitorDocument} from "./nordic-visitor-document.mjs";
 import {fetchSourceResponse,readSourceResponse} from "./source-response.mjs";
 
 // A municipality's public adopted plan renders this fee table from its
@@ -11,6 +13,15 @@ const bomloPlan="https://pub.framsikt.net/2027/bomlo/bm-2027-okplan2027-30vedtak
 export const bomloTariffUrl=bomloPlan+"#/generic/summary/feesmanagemant?scrollTo=t-13";
 const nesPlan="https://pub.framsikt.net/2027/nes/bm-2027-okonomiplan_2027-2030_med_budsjett_2027";
 export const nesTariffUrl=nesPlan+"#/generic/summary/feesmanagemant?scrollTo=t-87";
+const rakkestadPlan="https://pub.framsikt.net/2027/rakkestad/bm-2027-budsjett2027og_okonimiplan2027_2030";
+export const rakkestadTariffUrl=rakkestadPlan+"#/generic/summary/feesmanagemant?scrollTo=t-34";
+const rakkestadMinutesPath="/download/18.580f3e481a23a662a9b232b/1796997167197/Samlet%20saksfremstilling%20(endelig)%20-%20Budsjett%202027%20og%20%C3%98konomiplan%202027%20-%202030.PDF";
+const vardoPlan="https://pub.framsikt.net/2027/vardo/bm-2027-budsjett_2027";
+export const vardoTariffUrl=vardoPlan+"#/generic/summary/feesmanagemant?scrollTo=t-82";
+const sunndalPlan="https://pub.framsikt.net/2027/sunndal/bm-2027-2027-2030";
+export const sunndalTariffUrl=sunndalPlan+"#/generic/summary/feesmanagemant?scrollTo=t-16";
+const aurskogPlan="https://pub.framsikt.net/2027/nyeaurskog-holand/bm-2027-okonomiplan_2027-2030_kommunestyrets_vedtak";
+export const bjorkebadetTariffUrl=aurskogPlan+"#/generic/summary/feesmanagemant?scrollTo=t-43";
 const profiles=new Map([[surnadalTariffUrl,{
   plan,municipal:"https://www.surnadal.kommune.no/aktuelt/okonomi-og-handlingsplan-2027-2030.19805.aspx",
   heading:"Økonomi- og handlingsplan 2027 - 2030",
@@ -36,6 +47,59 @@ const profiles=new Map([[surnadalTariffUrl,{
   // serialize its embedded client-side event attributes or IDs.
   trendColumn:6,
   columns:["Gebyr","Enhet","Sats 2026","Sats 2027","Endring i kr","Endring i %","Trendpil","Merknad"],
+}],[rakkestadTariffUrl,{
+  plan:rakkestadPlan,municipal:"https://www.rakkestad.kommune.no/nyhetsarkiv/nyheter-forside/2026-12-11-budsjett-2027-og-okonomiplan-2027---20230-vedtatt",
+  heading:"Budsjett 2027 og økonomiplan 2027 - 20230 vedtatt",
+  adoption:"Rakkestad kommunestyre vedtok Budsjett 2027 og Økonomiplan 2027 – 2030, torsdag 10. desember 2026.",
+  title:"Budsjett 2027 og Økonomiplan 2027-2030",subtitle:"Kommunedirektørens forslag",
+  // The title of the linked plan remains the director's proposal. Its
+  // separately published final council minutes explicitly adopt the
+  // fee list (p.30, point 3) and identify this exact plan (p.35, annex 1).
+  // Hash the exact reviewed public minutes, never copy PDF content.
+  adoptionPdf:{path:rakkestadMinutesPath,url:"https://www.rakkestad.kommune.no"+rakkestadMinutesPath,
+    digest:"6207c7116b9046a7b00120d323a944d3d111a2a45d71eb6bf3d2947ef3670d89"},
+  section:"t-34",label:"Badet",table:"feemangementcitylevel-5636-16062",
+  columns:["Gebyr","Sats 2026","Sats 2027","Endring i kr","Endring i %","Merknad"],
+}],[vardoTariffUrl,{
+  plan:vardoPlan,municipal:"https://www.vardo.kommune.no/nyheter/2026-10-20-budsjett--2027--og-okonomiplan-2027-2030",
+  heading:"Budsjett2027og økonomiplan 2027-2030",headings:["Budsjett","2027","og økonomiplan 2027-2030"],
+  adoption:"Vardø formannskap har lagt ut budsjettforslaget til offentlig ettersyn",
+  title:"Budsjett og økonomiplan 2027-2030",subtitle:"Vardø kommune",
+  // The municipal article announces only a proposal. Case 52/26's
+  // final public council resolution (p.4) adopts the submitted plan.
+  // Its matching case annex (p.2) explicitly links this Framsikt plan.
+  // None of the adopted amendments changes pool prices.
+  adoptionPdf:{url:"https://opengov.360online.com/Meetings/Vardo/File/Details/436052.pdf",
+    digest:"6f5df3af8b4c8c0a0ec291437788f3c81810759064f68988b2825436db3ec5f5"},
+  supportingPdf:{url:"https://opengov.360online.com/Meetings/Vardo/File/Details/434751.pdf",
+    digest:"36201d48cb77ec57d3316a3d68d200993279813ed0e65f806de033c2dc2e8da4"},
+  section:"t-82",label:"Svømmebassenget",table:"feemangementcitylevel-5019-14208",
+  trendColumn:6,
+  columns:["Gebyr","Enhet","Sats 2026","Sats 2027","Endring i kr","Endring i %","Trendpil","Merknad"],
+}],[sunndalTariffUrl,{
+  plan:sunndalPlan,municipal:"https://www.sunndal.kommune.no/toppmeny/kunngjoring-horing/offentlig-ettersyn-okonomi-og-handlingsplan-2027-2030.24761.aspx",
+  heading:"Offentlig ettersyn - økonomi- og handlingsplan 2027- 2030",
+  adoption:"Økonomi- og handlingsplan for perioden 2027-2030 behandles i Sunndal kommunestyre 10. desember 2026.",
+  title:"Økonomi- og handlingsplan 2027-2030",subtitle:"Sunndal kommune ",
+  // Official final case 80/26, p.22, adopts the director's plan.
+  // Case submission p.4 identifies this exact plan and p.11 its PDF
+  // annex 549041, whose p.108 was checked against the live tariff.
+  // No adopted amendment alters the named swimming hall tariff.
+  adoptionPdf:{url:"https://opengov.360online.com/Meetings/sunndal/File/Details/556207.pdf",
+    digest:"11a571af5eed6533813276d0474d78d1e81e05504d0c7e970c433ab6663617c6"},
+  supportingPdf:{url:"https://opengov.360online.com/Meetings/sunndal/File/Details/552045.pdf",
+    digest:"f81b5897075dd952e6acb75ba7e1de3f985678961eaea2a54aebbb39091c3985"},
+  section:"t-16",label:"Svømmehall",table:"feemangementcitylevel-8478--1",
+  columns:["Gebyr","Enhet","Sats 2026","Sats 2027","Endring i kr","Endring i %","Merknad"],
+}],[bjorkebadetTariffUrl,{
+  plan:aurskogPlan,planLink:aurskogPlan,
+  municipal:"https://www.aurskog-holand.kommune.no/nyheter2/kommunestyrets-vedtatte-budsjett-og-okonomiplan-for-2027/",
+  heading:"Kommunestyrets vedtatte budsjett og økonomiplan for 2027",
+  adoption:"Kommunestyret i Aurskog-Høland vedtok 9. desember årsbudsjettet for 2027 og økonomiplanen for 2027–2030.",
+  title:"Økonomiplan 2027-2030 Kommunestyrets vedtak",subtitle:"",
+  section:"t-43",label:"Bjørkebadet ",table:"feemangementcitylevel-3846-11096",
+  caption:"Betalingsregulativ",trendColumn:6,
+  columns:["Gebyr","Enhet","Sats 2026","Sats 2027","Endring i kr","Endring i %","Trendpil","Merknad"],
 }]]);
 export const framsiktTariffUrls=[...profiles.keys()];
 const clean=t=>t.normalize("NFC").replace(/\s+/gu," ").trim();
@@ -49,16 +113,24 @@ const paths=p=>[
   p.plan+"/content/html/summary/feesmanagemant/content.html",
   p.plan+"/content/data/summary/feesmanagemant/"+p.table+".json",
 ];
-export function framsiktTariffEvidence(url,municipalHtml,title,chapterHtml,table){
+export function framsiktTariffEvidence(url,municipalHtml,title,chapterHtml,table,adoptionDigest,supportingDigest){
   const p=profiles.get(url);if(!p)reject();
   const $=load(municipalHtml),main=$("main"),h=main.find("h1");
   $("script,style,noscript,template,nav,[hidden],[inert],[aria-hidden=true i],s,strike,del").remove();
   $("[style]").filter((_,n)=>hidden($,n)).remove();
-  const links=main.find("a[href]").filter((_,n)=>$(n).attr("href")===p.plan+"#/"&&
+  const links=main.find("a[href]").filter((_,n)=>$(n).attr("href")===(p.planLink??p.plan+"#/")&&
     (!p.linkText||clean($(n).text())===p.linkText));
-  if(main.length!==1||h.length!==1||hidden($,h[0])||clean(h.text())!==p.heading||
+  if(main.length!==1||!same(h.map((_,n)=>clean($(n).text())).get(),p.headings??[p.heading])||h.toArray().some(n=>hidden($,n))||clean(h.text())!==p.heading||
      links.length!==1||hidden($,links[0])||!clean(main.text()).includes(p.adoption)||
      $("meta[http-equiv=refresh i]").length||title?.documentTitle1!==p.title||title?.documentTitle2!==p.subtitle)reject();
+  if(p.adoptionPdf){
+    if(adoptionDigest!==p.adoptionPdf.digest)reject();
+    if(p.adoptionPdf.path){
+      const minutes=main.find("a[href]").filter((_,n)=>$(n).attr("href")===p.adoptionPdf.path);
+      if(minutes.length!==1||hidden($,minutes[0]))reject();
+    }
+  }
+  if(p.supportingPdf&&supportingDigest!==p.supportingPdf.digest)reject();
   const c=load(chapterHtml),section=c("section").filter((_,n)=>c(n).attr("tooltiptext")===p.label);
   const reference=section.find("div[type=table][dataid]");
   if(p.parentSection){
@@ -67,10 +139,10 @@ export function framsiktTariffEvidence(url,municipalHtml,title,chapterHtml,table
        parent.find("[role=heading]").filter((_,n)=>clean(c(n).text())===p.parentLabel).length!==1)reject();
   }
   if(section.length!==1||section.attr("id")!==p.section||hidden(c,section[0])||
-     section.find("[role=heading]").filter((_,n)=>clean(c(n).text())===p.label).length!==1||
+     section.find("[role=heading]").filter((_,n)=>clean(c(n).text())===clean(p.label)).length!==1||
      reference.length!==1||hidden(c,reference[0])||
      reference.attr("dataid")!=="/summary/feesmanagemant/"+p.table||
-     c("meta[http-equiv=refresh i]").length||table?.caption!=="Gebyrliste"||table?.tableName!==p.table||table?.type!=="table"||
+     c("meta[http-equiv=refresh i]").length||table?.caption!==(p.caption??"Gebyrliste")||table?.tableName!==p.table||table?.type!=="table"||
      !Array.isArray(table.column)||table.column.length!==p.columns.length||
      !same(table.column.map(x=>[x.title,x.field]),p.columns.map((x,i)=>[x,"column"+i]))||
      !Array.isArray(table.data)||!table.data.length||table.data.length>100)reject();
@@ -88,11 +160,14 @@ export function framsiktTariffEvidence(url,municipalHtml,title,chapterHtml,table
   }));
   // Hash all rows, headings, the adopted plan and exact table reference;
   // no unrelated tariff rows, scripts or private data are emitted.
-  return Buffer.from(JSON.stringify([url,p.municipal,p.heading,p.adoption,p.title,p.subtitle,p.label,p.table,p.columns,rows]));
+  const evidence=[url,p.municipal,p.heading,p.adoption,p.title,p.subtitle,p.label,p.table,p.columns,rows];
+  if(p.adoptionPdf)evidence.push([p.adoptionPdf.url,p.adoptionPdf.digest]);
+  if(p.supportingPdf)evidence.push([p.supportingPdf.url,p.supportingPdf.digest]);
+  return Buffer.from(JSON.stringify(evidence));
 }
 export async function readFramsiktTariff(url,fetchImpl=globalThis.fetch){
   const profile=profiles.get(url);if(!profile)reject();
-  const results=await Promise.all(paths(profile).map(async (u,i)=>{
+  const pending=paths(profile).map(async (u,i)=>{
     const response=await fetchSourceResponse(u,{signal:AbortSignal.timeout(12000)},(destination,options)=>fetchImpl(destination.href,options));
     const format=i===0||i===2?"html":"json";
     if(response.status!==200||response.url!==u||response.headers.has("refresh")||
@@ -101,6 +176,11 @@ export async function readFramsiktTariff(url,fetchImpl=globalThis.fetch){
     }
     const text=await readSourceResponse(response,"html");
     return format==="json"?JSON.parse(text):text;
-  }));
+  });
+  if(profile.adoptionPdf)pending.push(readNordicVisitorDocument(profile.adoptionPdf.url,
+    (destination,options)=>fetchImpl(destination.href,options)).then(bytes=>createHash("sha256").update(bytes).digest("hex")));
+  if(profile.supportingPdf)pending.push(readNordicVisitorDocument(profile.supportingPdf.url,
+    (destination,options)=>fetchImpl(destination.href,options)).then(bytes=>createHash("sha256").update(bytes).digest("hex")));
+  const results=await Promise.all(pending);
   return framsiktTariffEvidence(url,...results);
 }

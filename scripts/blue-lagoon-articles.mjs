@@ -1,11 +1,13 @@
 import { sourceChecks } from "./source-response.mjs";
 import { fetchNordicSource } from "./nordic-source-resilience.mjs";
 
-// On 30 December 2026 both ordinary requests and HTML headers returned
-// HTTP 403 on Lenovo. Chromium loaded these two exact operator articles.
+// Exact public guidance pages on the operator support site require
+// the existing headless browser reader when ordinary requests return 403.
 const articles = new Set([
   "https://support.bluelagoon.com/hc/en-us/articles/360005869277-Children-and-the-Blue-Lagoon",
   "https://support.bluelagoon.com/hc/en-us/articles/360006000897-What-is-the-minimum-age-for-using-the-Retreat-Spa",
+  "https://support.bluelagoon.com/hc/en-us/articles/360005996957-Accessibility-at-the-Retreat",
+  "https://support.bluelagoon.com/hc/en-us/articles/360005870237-Can-I-swim-laps-in-the-Blue-Lagoon-and-do-I-need-goggles",
 ]);
 
 export function blueLagoonFallback(url, error, read = readArticle) {

@@ -130,3 +130,26 @@ export function retirePublishedBomloPriceNote(candidate, checkedAt) {
   });
   return true;
 }
+
+// A seed merge can restore the historical 2026-only price warning after
+// the adopted 2027 price was imported. Remove the exact text only while
+// the verified tariff is current, not if its independent successor differs.
+export function retirePublishedRakkestadPriceNote(candidate,checkedAt) {
+  if(candidate.market!=="no")return false;
+  const facility=candidate.facilities.find(f=>f.id==="no-rakkestad-folkebad");
+  if(facility?.sections.length!==1)return false;
+  const section=facility.sections[0],rule=nordicTicketReviews.get(section.id)?.find(r=>r.retireOnVerifiedImport&&r.retiredPriceNote&&r.framsiktTariff);
+  const at=Date.parse(checkedAt),active=section.admission?.[0],verified=Date.parse(active?.checkedAt);
+  if(!rule||section.id!==facility.id||!Number.isFinite(at)||!Number.isFinite(verified)||at<verified||at-verified>86400000||
+    !sameOffer(active,rule)||section.admission.length!==1||!matchesNordicReviewPin(facility,section,rule.destination)||
+    !matchesReviewWebsite(section,rule.website)||Date.parse(section.sources?.visit?.checkedAt)>verified||
+    !section.visit?.notes.includes(rule.retiredPriceNote))return false;
+  const before=section.visit.notes;
+  let seen=before.includes(rule.remainingNote);
+  section.visit.notes=before.flatMap(note=>{
+    if(note!==rule.retiredPriceNote)return [note];
+    if(seen)return [];
+    seen=true;return [rule.remainingNote];
+  });
+  return true;
+}
