@@ -595,6 +595,32 @@ export const nordicScopedPhysical118Reviews=[
     amenityGuidance:{divingTower:"Pohjanrannan vuonna 2015 valmistuneessa matalassa kylpylärakennuksessa on kolmen altaan kokonaisuus: monitoimiallas, lastenallas ja poreallas. Toteutuneen allasosaston ja nykyisten allastietojen perusteella tähän rajattuun kylpyläosastoon ei kuulu erillistä kiinteää hyppytornia. Tämä ei koske Kemijokea tai muita lähialueen kohteita eikä ole ohje hyppäämisen turvallisuudesta."},
   },
 
+  // 129 Onni: exact current municipality full physical sauna/pool
+  // room inventory (one basic 12.5 x 5.5 m pool, integrated massage).
+  // Independent actual complete building design by its architect
+  // https://www.ark-sievanen.fi/vanhusten-palvelutalot-ja-muu-terveydenhuolto.html
+  // 2027-01-01 23:49:00.727Z SHAc5ef3899dff9f38c44e6862ff7f83e40ec0e500e18e17650cf21304470bda8eb
+  // names exact Onni therapy-department for swim instruction (2007).
+  // Independent completed design review Ikäinstituutti
+  // https://www.ikainstituutti.fi/hyvinvointikeskus-onni-pukkila/
+  // 23:49:00.917Z SHAbb2a0c948f2e147ec0c7cd637efc817ead4581905f6dc4114ec67d62b78f0246.
+  // Active exact LIPAS621847 already natively verified 11:55:38.353Z
+  // SHA43f60ab9d2241b02fdf0be6bb4ddb46ff926a925ae19c8c8fa9c9aff1c3b0d6b:
+  // one basin, 68.75m², 28 C. Contemporary university PDF rejected403;
+  // not relied on. Existing independent dimensions/temperature/therapy
+  // massage preserved; no prohibition-only or depth-only inference.
+  {
+    sectionId:"fi-hyvinvointikeskus-onnin-uima-allas",
+    destination:["Hyvinvointikeskus Onnin uima-allas","Pukkila","616","Hyvinvointikeskus Onnin uima-allas","Onnintie 3, 07560 Pukkila","indoor",false],
+    website:"https://www.pukkila.fi/hyvinvointi-ja-kulttuuri/liikuntapalvelut/vesiliikunta/",
+    url:"https://www.pukkila.fi/hyvinvointikeskus-onni/palvelupiste/hyvinvointikeskus-onnin-tilojen-vuokraus/",
+    checkedAt:"2027-01-01T23:49:00.351Z",digest:"5f65fa0de6f5b525bc1b39ff83b87a3242326bdd0acbe7aef3ff7dc46bf3e852",
+    poolNames:["Pääallas"],scopedPhysical118:true,validTo,until,
+    prior:{divingTower:undefined},absent:["divingTower"],
+    amenities:{divingTower:"Allasosastossa yksi perusallas mitoiltaan 12,5 x 5,5 m"},
+    amenityGuidance:{divingTower:"Onnin rajatulla sauna- ja allasosastolla on yksi 12,5 × 5,5 metrin perusallas, jonka yhteydessä on vesihierontapisteitä. Kunnan tilakuvauksen, toteutuneen terapeutisen allastilan suunnittelun ja aktiivisen LIPAS-inventaarion mukaan tähän allasosastoon ei kuulu erillistä kiinteää hyppytornia. Tämä ei koske muita rakennuksia eikä ole hyppäämisen turvallisuusohje."},
+  },
+
 ];
 const byId=Map.groupBy(nordicScopedPhysical118Reviews,r=>r.sectionId);
 export function recordNordicScopedPhysical118(section,review,source){
