@@ -17,6 +17,22 @@ const austevoll="https://www.austevollbadet.no/";
 const austratt="https://www.sandnes.kommune.no/artikkel/austraatt-svoemmehall";
 const rows=[
   ...kvinnheradAbsenceRows,
+  // The actual hospital explicitly identifies exactly two physical basins;
+  // the smaller therapy basin is for patients. The public operator's own
+  // current Friskus listing independently specifies the 25m / 27°C
+  // public basin (22:41:04.574Z digest
+  // 664f5c15ce21e09a05d527c43087641ab8c8a4279aee57091ac5d95fd3e97c7d).
+  // Municipal public pool page native22:41:03.182Z edd9b207… corroborates
+  // the singular public pool, address and existing practical entry scope.
+  {sectionId:"no-nesodden-folkebad",website:"https://nesodden.friskus.com/events/2a14f6c6-f27c-466a-8043-37bf2d5416e4",
+    destination:["Nesodden folkebad","Nesodden kommune","3212","Nesodden folkebad","Bjørnemyrveien 11, 1453 Bjørnemyr","indoor",false],
+    url:"https://www.sunnaas.no/avdelinger/klinikk/avdeling-for-poliklinikk-inntak-og-ambulant-tjeneste/poliklinikk-nesodden/",
+    checkedAt:"2027-01-01T22:41:02.632Z",digest:"97fec565cb6b41814c5d7fa244d6b4b8b77ec97dbf72348d3658fa32eafc3a4b",
+    proof:"Sykehuset har to basseng, store basseng (25 meter) og lille basseng (terapibasseng).",
+    basinSource:"https://nesodden.friskus.com/events/2a14f6c6-f27c-466a-8043-37bf2d5416e4",
+    basins:[["Svømmebasseng","lap",25,[27,27]]],
+    guidance:"Nesodden folkebad oppgir ett ordinært offentlig 25-metersbasseng med publisert vanntemperatur 27 °C. Sunnaas sykehus oppgir to basseng totalt; det separate lille terapibassenget er for pasienter. Eget varmt boblekar eller boblebasseng er ikke en del av det dokumenterte ordinære folkebadet. Dette sier ikke om vanlige massasjedyser eller behandlingsutstyr finnes, eller dagens temperatur og drift. Ny kontroll senest 30. juni 2027."},
+
   // Current municipal whole Stavanger pool inventory native
   // 19:07:54.953Z 3ee3ab281ff5ae2d71ace830e7fd5c07d272a6bc50d72d2d9c57d9004f630938
   // and 2026 completed whole-building rehab case both enumerate the
@@ -789,7 +805,8 @@ export function recordNorwegianOrdinaryPoolAbsence(section,review,source,evaluat
   const rakkestad=pin?.sectionId==="no-rakkestad-folkebad";
   const sunndal=pin?.sectionId==="no-sunndal-svommehall";
   const stord=pin?.sectionId==="no-stord-svommehall";
-  const currentReceipt=fyri||frolandia||kongsten||moheia||exactSingle||sunndal||stord||rakkestad||undarheim||stavanger||fjordline;
+  const nesodden=pin?.sectionId==="no-nesodden-folkebad";
+  const currentReceipt=nesodden||fyri||frolandia||kongsten||moheia||exactSingle||sunndal||stord||rakkestad||undarheim||stavanger||fjordline;
   const validReceipt=(receipt,url)=>receipt?.url===url&&Number.isFinite(Date.parse(receipt.checkedAt))&&
     Date.parse(receipt.checkedAt)<=Date.parse(evaluatedAt);
   const hokksundLap=section.pools?.[0],hokksundFacts=section.sources?.facts;
@@ -853,6 +870,8 @@ export function recordNorwegianOrdinaryPoolAbsence(section,review,source,evaluat
         ...(name==="Konkurransebasseng"?{lanes:8,lanesSource:pool.lanesSource}:{})};
       if(field!=="unknown"||!isDeepStrictEqual(pool,shape)||
         name==="Konkurransebasseng"&&!validReceipt(pool.lanesSource,pin.basinSource))return false;
+    }else if(nesodden){
+      if(!isDeepStrictEqual(pool,{name,kind,length,temperature:temp,temperatureSource:pool.temperatureSource})||!validReceipt(pool.temperatureSource,pin.basinSource))return false;
     }else if(stinta||undarheim){
       if(field!=="unknown"||!isDeepStrictEqual(pool,pin.exactSinglePool))return false;
     }else if(exactSingle){
