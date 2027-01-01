@@ -1,4 +1,4 @@
-import { withoutUllensvangAdditions, ullensvangAdditionIds } from "./helpers/norwegian-replay.mjs";
+import { withoutUllensvangAdditions, ullensvangAdditionIds, postUllensvangAdditionIds } from "./helpers/norwegian-replay.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {extractText} from "unpdf";
@@ -11,7 +11,7 @@ const ids=["no-velledalen-symjehall","no-hap-i-havet"],at="2026-12-31T15:22:16Z"
 const get=id=>structuredClone(seed.facilities.find(f=>f.id===id));
 test("Velledalen and Håp i Havet are distinct reviewed venues; public restarts not invented",()=>{
  validateMarketCatalogue("no",seed,true);const old=structuredClone(seed);old.facilities=old.facilities.filter(f=>!ids.includes(f.id)&&f.id!=="no-volla-svommehall");old.facilities=withoutUllensvangAdditions(old.facilities);
-  assert.equal(marketInventoryDigest(old),"10cd7b2665cc3fefe83908c05aca12c0e46870cdac2ec97b52ab6b7cc3199f50");const before=structuredClone(old.facilities);assert.equal(addReviewedVenues(old,seed),true);assert.deepEqual(old.facilities.slice(0,before.length),before);assert.equal(old.facilities.length,before.length+2+1+ullensvangAdditionIds.length);assert.equal(addReviewedVenues(old,seed),false);
+  assert.equal(marketInventoryDigest(old),"10cd7b2665cc3fefe83908c05aca12c0e46870cdac2ec97b52ab6b7cc3199f50");const before=structuredClone(old.facilities);assert.equal(addReviewedVenues(old,seed),true);assert.deepEqual(old.facilities.slice(0,before.length),before);assert.equal(old.facilities.length,before.length+2+1+ullensvangAdditionIds.length+postUllensvangAdditionIds.length);assert.equal(addReviewedVenues(old,seed),false);
  const [v,h]=ids.map(get),sv=v.sections[0],sh=h.sections[0];assert.equal(v.municipalityCode,"1528");assert.equal(h.municipalityCode,"1508");assert.equal(sv.address,"Vallavegen 243, 6220 Straumgjerde");assert.equal(sh.address,"Finnøyvegen 209, 6296 Harøy");assert.deepEqual(sv.location,[62.291492947374394,6.646217695234489]);assert.deepEqual(sh.location,[62.803540308602784,6.509805126977635]);
  for(const s of [sv,sh]){assert.deepEqual(s.hours,[]);assert.equal(s.sources.hours.checkedAt,"");assert.equal(s.admission,undefined);assert.equal(s.reservationOnly,undefined);}
  assert.equal(sv.amenities.babysim.available,true);assert.match(sv.visit.notes[0],/oppstart i 2027 er ikkje oppgitt/u);assert.match(sv.visit.notes[2],/2018/u);

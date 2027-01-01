@@ -1,5 +1,6 @@
 import {olosaunaJanuaryHours} from "./fi-olosauna-january-hours.mjs";
 import {hollolaSpringProgramme} from "./fi-hollola-spring-programme.mjs";
+import {yrjonkatuPtvRoute} from "./fi-yrjonkatu-ptv-current-hours.mjs";
 import {roiskeVisitorProgramme} from "./fi-roiske-visitor-programme.mjs";
 import {helsinkiTourismHolidayRoute} from "./fi-helsinki-tourism-holiday-hours.mjs";
 import {viiluHolidayRoute} from "./fi-viilu-holiday-hours.mjs";
@@ -178,7 +179,7 @@ export function nordicRoute(market, facility, now, frederiksbergInScope) {
     ? randersWaterwellnessRoute(facility, now) ?? hornsyldHolidayRoute(facility, now) ?? vandhallaYearEndRoute(facility, now) ?? glamsbjergBudgetRoute(facility, now) ?? islevPublicRoute(facility, now) ?? danishBraendesgaardSeasonRoute(facility, now) ?? danishKattegatSeasonRoute(facility, now) ?? danishHvidovreSeasonRoute(facility, now) ?? danishArndalBrolokkeGrenaaRoute(facility, now) ?? danishWinterSaunaRoute(facility, now) ?? danishCurrentSpaScopeRoute(facility, now) ?? kjellerupMemberRoute(facility, now) ?? oelgodPosterRoute(facility, now) ?? sportsparkWinterRoute(facility, now) ?? danishP1ResumptionRoute(facility, now) ?? lalandiaJanuaryRoute(facility, now) ?? danishSpaBookableHoursRoute(facility, now) ?? virumSubscriptionRoute(facility, now) ?? fladsaaJanuaryRoute(facility, now) ?? danishFinalLocalRoute(facility, now) ?? danishSpecialJanuaryRoute(facility, now) ?? danishJanuaryRenewalRoute(facility, now) ?? danishJyllingeRenovationRoute(facility, now) ?? danishJanuaryRoute(facility, now) ?? danishCurrentWinterRoute(facility, now) ?? maglegaardSchoolRoute(facility, now) ?? slagelseHolidayRoute(facility, now) ?? boseiPublicHoursRoute(facility, now) ?? videbaekClosureRoute(facility, now) ?? odsherredYearEndRoute(facility, now) ?? danishDetailedRoute(facility, now) ?? brammingRoute(facility, now) ?? tommerupRoute(facility, now) ?? vordingborgRoute(facility, now) ?? moenaRoute(facility, now) ?? munkeboHolidayRoute(facility, now) ?? billundRoute(facility, now) ?? kildeskovRoute(jetsmarkRoute(danishPools.find(entry => entry.id === facility.id), now), now)
     : undefined;
   if (danish?.matches && !danish.matches(facility, section)) return { filtersOnly: true };
-  const finnishPool = market === "fi" ? roiskeVisitorProgramme(facility,now) ?? finnishPools.find(entry => entry.id === facility.id &&
+  const finnishPool = market === "fi" ? yrjonkatuPtvRoute(facility,now) ?? roiskeVisitorProgramme(facility,now) ?? finnishPools.find(entry => entry.id === facility.id &&
     (!entry.reviewedFrom || new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Helsinki" }).format(now) >= entry.reviewedFrom)) : undefined;
   const localEdition = hollolaSpringProgramme(peurunkaHolidayRoute(orimattila2027Route(savitaipaleCurrentRoute(winterPostersCurrentRoute(pieksamakiSpringRoute(publicJanuaryRoute(vesihiisiRoute(finnishPool, now), now), now), now), now), now), now), now);
   const finnish = localEdition

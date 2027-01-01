@@ -26,12 +26,12 @@ const f=id=>structuredClone(seed.facilities.find(x=>x.id===id));
 
 test("Six distinct official Ullensvang public pools append to the exact 284-venue inventory, preserving prior facilities and no invented geometry",()=>{
  validateMarketCatalogue("no",seed,true);
- const previous=structuredClone(seed);previous.facilities=previous.facilities.filter(x=>!ids.includes(x.id));
+ const previous=structuredClone(seed);previous.facilities=previous.facilities.filter(x=>!ids.includes(x.id)&&x.id!=="no-sandviken-sjobad");
  assert.equal(previous.facilities.length,284);
  assert.equal(marketInventoryDigest(previous),"21cd860a6a178276a9d5d767ee0fad80ce199a614f6c610eba03bd2597a1dd3a");
  const prior=structuredClone(previous.facilities);assert.equal(addReviewedVenues(previous,seed),true);assert.deepEqual(previous.facilities.slice(0,prior.length),prior);
- assert.equal(previous.facilities.length,290);assert.equal(addReviewedVenues(previous,seed),false);
- const added=previous.facilities.slice(prior.length);assert.deepEqual(added,ullensvangReviewedSeed());
+ assert.equal(previous.facilities.length,291);assert.equal(addReviewedVenues(previous,seed),false);
+ const added=previous.facilities.slice(prior.length,prior.length+ids.length);assert.deepEqual(added,ullensvangReviewedSeed());
  assert.equal(new Set(added.map(v=>v.sections[0].address)).size,6);
  assert.equal(new Set(added.map(v=>v.sections[0].location.join(","))).size,6);
  for(const v of added){const s=v.sections[0];assert.equal(v.municipalityCode,"4618");assert.equal(v.operator,"Ullensvang kommune");assert.ok(ullensvangVenue("no",v));

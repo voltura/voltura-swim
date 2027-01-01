@@ -1,4 +1,4 @@
-import { withoutUllensvangAdditions, ullensvangAdditionIds } from "./helpers/norwegian-replay.mjs";
+import { withoutUllensvangAdditions, ullensvangAdditionIds, postUllensvangAdditionIds } from "./helpers/norwegian-replay.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import seed from "../public/pilots/no/catalog.v1.json" with {type:"json"};
@@ -19,7 +19,7 @@ test("Three distinct Kvinnherad public swimming destinations preserve the prior 
   assert.equal(addReviewedVenues(old,seed),true);
   assert.deepEqual(old.facilities.slice(0,original.length),original);
   assert.equal(addReviewedVenues(old,seed),false);
-  assert.equal(old.facilities.length,original.length+3+2+1+ullensvangAdditionIds.length);
+  assert.equal(old.facilities.length,original.length+3+2+1+ullensvangAdditionIds.length+postUllensvangAdditionIds.length);
   const [a,b,c]=ids.map(get).map(f=>f.sections[0]);
   assert.deepEqual([a.address,b.address,c.address],["Tongavegen 20, 5635 Hatlestrand","Øyro 20, 5470 Rosendal","Røsslandsvegen 5, 5460 Husnes"]);
   assert.deepEqual([a.location,b.location,c.location],[[60.05827286866517,5.917926325373733],[59.98321689756353,6.009012382413539],[59.85361828257312,5.7472190016578475]]);

@@ -38,6 +38,7 @@ import { applyKarmoyBryneFacts, applyKarmoyBryneHours, fetchBryneSchoolDigest, k
 import { applyRandabergTysvaerFacts, applyRandabergTysvaerHours, randabergTysvaerParts, randabergTysvaerSources, randabergTysvaerVenue } from "./norwegian-randaberg-tysvaer.mjs";
 import { applyOvreEikerFacts, applyOvreEikerHours, fetchOvreEikerSchoolDigest, ovreEikerSources, ovreEikerThrough, ovreEikerVenue } from "./norwegian-ovre-eiker.mjs";
 import { collectTelemark, telemarkReader, telemarkSources, telemarkVenue, telemarkThrough, telemarkSchoolUrl, telemarkInEdition } from "./norwegian-telemark-pool-hours.mjs";
+import { sandvikenVenue, sandvikenSources, sandvikenDue, applySandvikenReceipt, skuretId } from "./norwegian-sandviken-sjobad124.mjs";
 import { applyUllensvang, ullensvangVenue, ullensvangInEdition, ullensvangUrl, ullensvangSchoolUrl } from "./norwegian-ullensvang-public-pools.mjs";
 import { applyNaeroysund, naeroysundSources, naeroysundInEdition, naeroysundVenue, naeroysundClosureUrl, naeroysundClosureRequired } from "./norwegian-naeroysund-pair.mjs";
 import { applyHustadvika, fetchHustadvikaExact, hustadvikaSources, hustadvikaVenue } from "./norwegian-hustadvika-pool-hours.mjs";
@@ -341,6 +342,31 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           candidate.generatedAt = checkedAt;
         }
       }
+    }
+    if (sandvikenVenue(snapshot.market,facility)) {
+      // The public seawater site and separately booked sauna have distinct
+      // source ownership. Do not feed either through generic basin/price parsing.
+      const keys=["site","free","shared","private"].filter(key=>sandvikenDue(key,checkedAt));
+      if (plan) {
+        for(const key of keys) {
+          const id=key==="site"||key==="free"?section.id:skuretId;
+          if(key==="site"||key==="shared")plan(id,"filters","sandviken-exact",sandvikenSources[key].url,[key==="site"?"divingTower":"sauna"],sandvikenSources[key].through);
+          if(key!=="site")plan(id,"admission","sandviken-exact",sandvikenSources[key].url,undefined,sandvikenSources[key].through);
+        }
+        continue;
+      }
+      if (!canStartSource()) { onBudgetReached(facility.id); break; }
+      for(const key of keys){
+        if(!canStartSource())break;
+        try{
+          const read=url=>sharedDownload(url,download===sourceHtml?address=>fetchNordicSource(address,{fetchImpl,retries:0}):requiredPage);
+          if(applySandvikenReceipt(facility,key,checkedAt,await read(sandvikenSources[key].url))){
+            validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[facility]});
+            candidate.facilities[index]=structuredClone(facility);candidate.generatedAt=checkedAt;
+          }
+        }catch(error){report(section.id+" · "+key+" · "+sourceDiagnostic(error.message));}
+      }
+      continue;
     }
     const ullensvang = ullensvangVenue(snapshot.market,facility,section);
     if (ullensvang) {

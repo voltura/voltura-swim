@@ -1,4 +1,4 @@
-import { withoutUllensvangAdditions, ullensvangAdditionIds } from "./helpers/norwegian-replay.mjs";
+import { withoutUllensvangAdditions, ullensvangAdditionIds, postUllensvangAdditionIds } from "./helpers/norwegian-replay.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import seed from "../public/pilots/no/catalog.v1.json" with {type:"json"};
@@ -17,7 +17,7 @@ test("Eight Senja public venues are distinct, registry- and map-pinned, with no 
   assert.equal(addReviewedVenues(old,seed),true);
   assert.deepEqual(old.facilities.slice(0,original.length),original);
   assert.equal(addReviewedVenues(old,seed),false);
-  assert.equal(old.facilities.length,original.length+ids.length+6+2+1+ullensvangAdditionIds.length);
+  assert.equal(old.facilities.length,original.length+ids.length+6+2+1+ullensvangAdditionIds.length+postUllensvangAdditionIds.length);
   const found=ids.map(id=>old.facilities.find(f=>f.id===id));
   assert.equal(new Set(found.map(f=>f.sections[0].address)).size,ids.length);
   assert.equal(new Set(found.map(f=>f.sections[0].location.join(","))).size,ids.length);

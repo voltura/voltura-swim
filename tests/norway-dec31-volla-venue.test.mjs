@@ -1,4 +1,4 @@
-import { withoutUllensvangAdditions, ullensvangAdditionIds } from "./helpers/norwegian-replay.mjs";
+import { withoutUllensvangAdditions, ullensvangAdditionIds, postUllensvangAdditionIds } from "./helpers/norwegian-replay.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import seed from "../public/pilots/no/catalog.v1.json" with {type:"json"};
@@ -17,7 +17,7 @@ test("Volla is not Skjetten; new municipal listing preserves conditional public 
   const old=structuredClone(seed); old.facilities=old.facilities.filter(f=>f.id!==id);
   old.facilities=withoutUllensvangAdditions(old.facilities);
   assert.equal(marketInventoryDigest(old),"263b0c8fd069efadaac9043ce87df2c3f25c27a4d209190e672ce1edf25f8452");
-  const prior=structuredClone(old.facilities);assert.equal(addReviewedVenues(old,seed),true);assert.deepEqual(old.facilities.slice(0,prior.length),prior);assert.equal(old.facilities.length,prior.length+1+ullensvangAdditionIds.length);assert.equal(addReviewedVenues(old,seed),false);
+  const prior=structuredClone(old.facilities);assert.equal(addReviewedVenues(old,seed),true);assert.deepEqual(old.facilities.slice(0,prior.length),prior);assert.equal(old.facilities.length,prior.length+1+ullensvangAdditionIds.length+postUllensvangAdditionIds.length);assert.equal(addReviewedVenues(old,seed),false);
   const f=get(id),s=f.sections[0];assert.equal(f.municipalityCode,"3205");assert.equal(s.address,"Nittedalsgata 59, 2000 Lillestrøm");assert.deepEqual(s.location,[59.95850299497062,11.040807075798213]);
   assert.equal(s.pools[0].length,25);assert.deepEqual(s.pools[0].depth,[1,2]);assert.equal(s.pools[0].temperatureApproximate,28);assert.deepEqual(s.hours,[]);assert.equal(s.sources.hours.checkedAt,"");assert.equal(s.reservationOnly,undefined);
   assert.ok(Object.values(s.amenities).every(v=>v.available===null));

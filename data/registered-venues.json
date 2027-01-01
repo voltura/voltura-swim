@@ -79281,5 +79281,137 @@
         ]
       }
     ]
+  },
+  {
+    "id": "folkbastu-eldhasten",
+    "name": "Folkbastu – Eldhästen",
+    "operator": "Folkbastu",
+    "municipalityCode": "0180",
+    "format": "factsOnly",
+    "requiredText": "Bastuvagnen Eldhästen står på Söder Mälarstrand 250.",
+    "url": "https://folkbastu.se/se/eldh-sten",
+    "directory": "https://thatsup.se/stockholm/aktivitet/folkbastu-eldhasten",
+    "address": "Söder Mälarstrand 250",
+    "district": "Södermalm",
+    "location": [
+      59.3206,
+      18.0425
+    ],
+    "environment": "indoor",
+    "pools": [],
+    "amenities": [
+      "sauna"
+    ],
+    "reservationOnly": true,
+    "photoSources": [],
+    "booking": [
+      {
+        "title": "Boka plats eller hela bastun",
+        "url": "https://folkbastu.se/se/eldh-sten"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Vedeldad bastuvagn på kajen. Boka en plats på gemensamt bastupass eller hela bastun; digital nyckel via appen Parakey. Kallbad sker vid den separata kommunala badbryggan. Kontrollera aktuellt läge och lediga bastupass."
+      ],
+      "links": [
+        {
+          "title": "Eldhästen – bokning och besöksvillkor",
+          "url": "https://folkbastu.se/se/eldh-sten"
+        },
+        {
+          "title": "Intilliggande kommunal badbrygga",
+          "url": "https://parker.stockholm/hitta-badplats/badplats/soder-malarstrands-badbrygga/"
+        }
+      ]
+    }
+  },
+  {
+    "id": "folkbastu-castor-pollux",
+    "name": "Folkbastu – Castor & Pollux",
+    "operator": "Folkbastu",
+    "municipalityCode": "0180",
+    "format": "factsOnly",
+    "requiredText": "Just nu står Castor & Pollux nedanför Eriksdalsbadet i Årstaviken, Södermalm, Stockholm.",
+    "url": "https://folkbastu.se/",
+    "directory": "https://thatsup.se/stockholm/aktivitet/folkbastu-castor-pollux",
+    "address": "Vid Årstaviken nedanför Eriksdalsbadet",
+    "district": "Södermalm",
+    "location": [
+      59.3037,
+      18.0708
+    ],
+    "environment": "indoor",
+    "pools": [],
+    "amenities": [
+      "sauna"
+    ],
+    "reservationOnly": true,
+    "photoSources": [],
+    "booking": [
+      {
+        "title": "Boka plats eller hela bastun",
+        "url": "https://folkbastu.se/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Två vedeldade bastuvagnar vid Årstaviken, nedanför Eriksdalsbadet. Boka plats i gemensamt bastupass eller hela bastun. Vagnarna kan flyttas; kontrollera aktuellt läge och bokning hos Folkbastu. Detta är inte en del av Eriksdalsbadets entré."
+      ],
+      "links": [
+        {
+          "title": "Folkbastu – aktuellt läge och bokning",
+          "url": "https://folkbastu.se/"
+        },
+        {
+          "title": "Castor & Pollux – besöksvillkor",
+          "url": "https://folkbastu.se/se/tvillingarna-castor-och-pollux"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lilla-sauna-sodermalm",
+    "name": "Lilla Sauna – Södermalm",
+    "operator": "Lilla Sauna AB",
+    "municipalityCode": "0180",
+    "format": "factsOnly",
+    "requiredText": "Söder Mälarstrand 24, 118 25 Stockholm",
+    "url": "https://lillasauna.se/bastu-stockholm",
+    "directory": "https://www.visitstockholm.se/o/lilla-sauna/",
+    "address": "Söder Mälarstrand 24",
+    "district": "Södermalm",
+    "location": [
+      59.3212,
+      18.0583
+    ],
+    "environment": "indoor",
+    "pools": [],
+    "amenities": [
+      "sauna"
+    ],
+    "reservationOnly": true,
+    "photoSources": [],
+    "booking": [
+      {
+        "title": "Boka hela bastun",
+        "url": "https://lillasauna.se/bastu-stockholm"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Privat vedeldad bastu för förbokad tid. Omklädningsrum och kylskåp med dryck och snacks finns; dusch saknas. Kallbad sker från intilliggande kommunal brygga. Kontrollera lediga tider och aktuellt pris i bokningen."
+      ],
+      "links": [
+        {
+          "title": "Lilla Sauna Södermalm – bokning och besöksvillkor",
+          "url": "https://lillasauna.se/bastu-stockholm"
+        },
+        {
+          "title": "Visit Stockholm",
+          "url": "https://www.visitstockholm.se/o/lilla-sauna/"
+        }
+      ]
+    }
   }
 ]

@@ -40,20 +40,21 @@ const december8 = "30a8ecbbc3a1171fc2bafd4b21791aa8150215e10090ae3fa214ae22bff8e
 
 export function assertNorwegianReplay(catalogue) {
   assert.equal(catalogue.market, "no");
-  assert.ok([january1BeforeUllensvang, december8, december12, december31First, december31Second, december31Third, december31Fourth, december31Fifth, december31Sixth, december31Seventh, december31Eighth, december31Ninth, december31Tenth, december31Eleventh, december31Twelfth, december31Thirteenth, december31Fourteenth, december31Fifteenth, december31Sixteenth, december31Seventeenth, december31Eighteenth, december31Nineteenth, december31Twentieth, december31TwentyFirst, december31TwentySecond, december31TwentyThird, december31TwentyFourth, december31TwentyFifth, december31TwentySixth, december31TwentySeventh, december31TwentyEighth, december31TwentyNinth, december31ThirtyFirst, "263b0c8fd069efadaac9043ce87df2c3f25c27a4d209190e672ce1edf25f8452", reviews.no.inventorySha256].includes(marketInventoryDigest(catalogue)),
+  assert.ok(["2b8440f900d7e9e6e3b214ff04fc3e6e806acf85b7a54ed5644f7b5833a9d92e", january1BeforeUllensvang, december8, december12, december31First, december31Second, december31Third, december31Fourth, december31Fifth, december31Sixth, december31Seventh, december31Eighth, december31Ninth, december31Tenth, december31Eleventh, december31Twelfth, december31Thirteenth, december31Fourteenth, december31Fifteenth, december31Sixteenth, december31Seventeenth, december31Eighteenth, december31Nineteenth, december31Twentieth, december31TwentyFirst, december31TwentySecond, december31TwentyThird, december31TwentyFourth, december31TwentyFifth, december31TwentySixth, december31TwentySeventh, december31TwentyEighth, december31TwentyNinth, december31ThirtyFirst, "263b0c8fd069efadaac9043ce87df2c3f25c27a4d209190e672ce1edf25f8452", reviews.no.inventorySha256].includes(marketInventoryDigest(catalogue)),
     "Unexpected Norwegian replay inventory");
 }
 
 // The six exact January 1 Ullensvang additions did not exist in December's
 // historical inventory fixtures; keep those immutable historical digests.
 export const ullensvangAdditionIds=["no-hauso-folkebading","no-jondal-symjehall","no-kinsarvik-folkebading","no-odda-folkebad","no-roldal-folkebading","no-skare-folkebading"];
+export const postUllensvangAdditionIds=["no-sandviken-sjobad"];
 export function withoutUllensvangAdditions(facilities) {
-  return facilities.filter(f=>!ullensvangAdditionIds.includes(f.id));
+  return facilities.filter(f=>![...ullensvangAdditionIds,...postUllensvangAdditionIds].includes(f.id));
 }
 
 // Older venue-addition tests reconstruct their historical inventories.
 // Remove only the specifically reviewed later additions (one new section, Sagene, the Senja cohort Valle/Frøya/Bykle and Kvinnherad).
 export function withoutLaterNorwegianAdditions(facilities) {
-  const later=new Set([...ullensvangAdditionIds,"no-sagene-folkebad","no-finnsnes-folkebad","no-senjahopen-svommehall","no-husoy-svommebasseng","no-vangsvik-svommebasseng","no-stonglandseidet-svommebasseng","no-gibostad-svommebasseng","no-medby-svommehall","no-fjordgard-svommebasseng","no-valle-kultursenter-symjehall","no-froya-svommehall","no-bykle-samfunnshus-symjehall","no-hatlestrand-svommehall","no-rosendal-svommehall","no-undarheim-svommehall","no-velledalen-symjehall","no-hap-i-havet","no-volla-svommehall"]);
+  const later=new Set([...ullensvangAdditionIds,...postUllensvangAdditionIds,"no-sagene-folkebad","no-finnsnes-folkebad","no-senjahopen-svommehall","no-husoy-svommebasseng","no-vangsvik-svommebasseng","no-stonglandseidet-svommebasseng","no-gibostad-svommebasseng","no-medby-svommehall","no-fjordgard-svommebasseng","no-valle-kultursenter-symjehall","no-froya-svommehall","no-bykle-samfunnshus-symjehall","no-hatlestrand-svommehall","no-rosendal-svommehall","no-undarheim-svommehall","no-velledalen-symjehall","no-hap-i-havet","no-volla-svommehall"]);
   return facilities.filter(f=>!later.has(f.id)).map(f=>f.id==="no-norefjell-velvaere-spa"?{...f,sections:f.sections.filter(s=>s.id!=="no-norefjell-boseter-bad-trening")}:f);
 }

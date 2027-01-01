@@ -1,4 +1,4 @@
-import { withoutUllensvangAdditions, ullensvangAdditionIds } from "./helpers/norwegian-replay.mjs";
+import { withoutUllensvangAdditions, ullensvangAdditionIds, postUllensvangAdditionIds } from "./helpers/norwegian-replay.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import seed from "../public/pilots/no/catalog.v1.json" with {type:"json"};
@@ -16,7 +16,7 @@ test("Sagene is a new public venue with booking-scoped swimming, exact geometry 
   assert.equal(addReviewedVenues(old,seed),true);
   assert.deepEqual(old.facilities.slice(0,original.length),original);
   assert.equal(addReviewedVenues(old,seed),false);
-  assert.equal(old.facilities.length,original.length+1+14+2+1+ullensvangAdditionIds.length);
+  assert.equal(old.facilities.length,original.length+1+14+2+1+ullensvangAdditionIds.length+postUllensvangAdditionIds.length);
   const f=old.facilities.find(f=>f.id===id),s=f.sections[0];
   assert.deepEqual(s.location,[59.9314009804829,10.759245082930647]);
   assert.deepEqual(s.pools,[{name:"Svømmebasseng",kind:"leisure",length:12.5,width:6}]);

@@ -1,4 +1,4 @@
-import { withoutUllensvangAdditions, ullensvangAdditionIds } from "./helpers/norwegian-replay.mjs";
+import { withoutUllensvangAdditions, ullensvangAdditionIds, postUllensvangAdditionIds } from "./helpers/norwegian-replay.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import seed from "../public/pilots/no/catalog.v1.json" with {type:"json"};
@@ -18,7 +18,7 @@ test("Three independently located public pools preserve prior inventory without 
   assert.equal(addReviewedVenues(old,seed),true);
   assert.deepEqual(old.facilities.slice(0,original.length),original);
   assert.equal(addReviewedVenues(old,seed),false);
-  assert.equal(old.facilities.length,original.length+3+3+2+1+ullensvangAdditionIds.length);
+  assert.equal(old.facilities.length,original.length+3+3+2+1+ullensvangAdditionIds.length+postUllensvangAdditionIds.length);
   const [v,f,b]=ids.map(get),sv=v.sections[0],sf=f.sections[0],sb=b.sections[0];
   assert.equal(sv.address,"Harstadvegen 67, 4747 Valle");
   assert.equal(sf.address,"Rådhusgata 15, 7260 Sistranda");
