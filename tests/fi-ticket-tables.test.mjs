@@ -42,7 +42,15 @@ test("Finnish table checks use exact offers, venue and municipality, with two ch
       assert.ok(item.evidence.length && item.evidence.every(v => v.trim()), section.id);
       assert.match(item.digest, /^[0-9a-f]{64}$/u);
     }
-    assert.ok(item.offers.length);
+    if (item.section === "fi-kaupunkisillan-maauimala") {
+      // Explicit municipal free entry resolves the exact previously unknown
+      // tariff; there was no verified ordinary offer to seed this fixture.
+      assert.deepEqual(item.offers, []);
+      assert.deepEqual(item.initialAdmission[0].prices, []);
+      assert.equal(item.initialAdmission[0].title,"Kaupunkisillan maauimala");
+      assert.deepEqual(item.updated[0].prices,["Maksuton sisäänpääsy"]);
+      assert.equal(item.updated[0].scope,"Yleisöuinti kesäkaudella uimalan ollessa avoinna.");
+    } else assert.ok(item.offers.length);
     if (item.section === "fi-lenkkisauna-asikkala") {
       // This precise municipal source establishes that the former free-price
       // inference applied to courts, not the sauna. Withdraw it; never
