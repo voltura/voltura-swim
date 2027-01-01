@@ -1,3 +1,4 @@
+import {readNordicVisitorDocument} from "./nordic-visitor-document.mjs";
 import {createHash} from "node:crypto";
 import {isDeepStrictEqual} from "node:util";
 import {fetchNordicSource} from "./nordic-source-resilience.mjs";
@@ -54,6 +55,56 @@ const rows=[
  "absent": [
   "hotTub"
  ]
+},
+ {
+ "sectionId": "dk-frederikssund-svoemmehal",
+ "website": "https://idraet.frederikssund.dk/Svoemmehaller/Aabningstider",
+ "destination": [
+  "Frederikssund Svømmehal",
+  "Frederikssund Idrætsanlæg",
+  "250",
+  "Frederikssund Svømmehal",
+  "Kornvænget 2c, 3600 Frederikssund",
+  "indoor",
+  false
+ ],
+ "poolNames": [
+  "25 m bassin",
+  "Familiebassin",
+  "Wellnessbassin"
+ ],
+ "url": "https://www.koebenhavnsautomatsalg.dk/cases",
+ "validTo": "2027-06-30",
+ "checkedAt": "2027-01-01T23:28:00Z",
+ "pages": [
+  [
+   "https://idraet.frederikssund.dk/Svoemmehaller/boernefoedselsdag",
+   "43e0c6d50eb657fbaab12322a49945e761387460d14bd637817c108f9e46916e"
+  ],
+  [
+   "https://idraet.frederikssund.dk/Svoemmehaller/Faciliteter",
+   "33b917610690e724b6a01d5497b5b08bf0b1a2f4aa62131a5dfc6f0c91a61b22"
+  ],
+  [
+   "https://stadsarkivet.frederikssund.dk/media/dcb499d0-a3a5-4388-822a-75cc3055fc77/AdbC4Q/Diverse%20institutioner/Stadsarkivet%20for%20Frederikssund%20Kommune/Dokumenter/Kilder%20p%C3%A5%20nettet/Frederikssund%20Kommune%202007-/5.2.1_FR-Kom_2007-/4.1.2_Udvalg_raad_naevn/Kultur%20og%20fritidsudvalget%202007-2009%20og%202018-/2020/Fritids-%20og%20Kulturudvalget_2020-09-10_Referat.pdf",
+   "05b3496b19b79b2d273b7c1704370f7ead4118bfc29a94c79ca54437f7a43fc9",
+   "pdf",
+   294940
+  ],
+  [
+   "https://www.koebenhavnsautomatsalg.dk/cases",
+   "8c8eea93bbec06073b2aa9cb42fa1cd0425a729edfddcce7c5f1e071586c0456"
+  ]
+ ],
+ "amenities": {
+  "cafe": "Kommunens åbningsorientering fra september 2020 dokumenterer, at den nye svømmehal ved åbningen ikke havde salg af mad eller drikke, og automater var under overvejelse; en fremtidig kiosk/café afhang af idrætsbyens udbygning og kundegrundlag. Den aktuelle kommunale side skelner udtrykkeligt mellem et loungelokale til medbragt mad i Frederikssund og caféen i Slangerup. Den nuværende facilitetsbeskrivelse nævner den tilknyttede café alene ved Slangerup. Den installerende leverandørs aktuelle case dokumenterer selvbetjente kaffe- og snackautomater i Frederikssund Svømmehal."
+ },
+ "amenityGuidance": {
+  "cafe": "I den dokumenterede almindelige Frederikssund Svømmehal er der ikke en særskilt bemandet café. Der er leverandørdokumenterede selvbetjeningsautomater til kaffe, drikkevarer og snacks; tjek aktuel drift med hallen. Loungelokalet kan reserveres til medbragt mad ved børnefødselsdage. Slangerup Svømmehal har sin egen café, som ikke ligger i Frederikssund Svømmehal."
+ },
+ "absent": [
+  "cafe"
+ ]
 }
 ];
 // Exact composite proofs bind the complete ordinary physical scope, and do
@@ -61,7 +112,8 @@ const rows=[
 export const scopedPhysical128Tuples=Object.fromEntries(rows.map(r=>[r.sectionId,r.pages.map(p=>p[1])]));
 export const danishScopedPhysical128Reviews=rows.map(r=>({sectionId:r.sectionId,...(r.facilityId&&{facilityId:r.facilityId}),website:r.website,destination:r.destination,poolNames:r.poolNames,url:r.url,absent:r.absent,amenities:r.amenities,amenityGuidance:r.amenityGuidance,checkedAt:r.checkedAt??checkedAt,digest:hash(JSON.stringify(scopedPhysical128Tuples[r.sectionId])),danishScopedPhysical128ValidTo:r.validTo,until:r.validTo+"T22:00:00Z"}));
 async function checkedPage(rule,fetchImpl){
- const [url,digest]=rule;
+ const [url,digest,type,size]=rule;
+ if(type==="pdf"){const b=await readNordicVisitorDocument(url,fetchImpl);if(b.length!==size||hash(b)!==digest)throw Error("Changed exact physical document "+url);return b;}
  const html=await fetchNordicSource(url,{fetchImpl,retries:0});
  const p=nordicPageFingerprint(html,url);
  if(p.digest!==digest)throw Error("Changed exact physical page "+url);

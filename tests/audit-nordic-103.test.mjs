@@ -529,10 +529,11 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           assert.equal(review.until,"2027-06-30T22:00:00Z");
         }
         if(review.danishScopedPhysical128ValidTo!==undefined){
-          assert.ok(["dk-grindsted-svoemmehal.hotTub"].includes(name));
+          assert.ok(["dk-grindsted-svoemmehal.hotTub","dk-frederikssund-svoemmehal.cafe"].includes(name));
           assert.equal(review.absent.includes(key),true);
-          assert.equal(review.danishScopedPhysical128ValidTo,"2027-04-30");
-          assert.equal(review.until,"2027-04-30T22:00:00Z");
+          const validTo=section.id==="dk-grindsted-svoemmehal"?"2027-04-30":"2027-06-30";
+          assert.equal(review.danishScopedPhysical128ValidTo,validTo);
+          assert.equal(review.until,validTo+"T22:00:00Z");
         }
         if(review.danishScopedPhysical127ValidTo!==undefined){
           assert.ok(["dk-gammelbro-camping-badeland.divingTower","dk-haderslev-svoemmehal.cafe","dk-haderslev-svoemmehal.relaxArea","dk-ebeltoft-svoemmehal.hotTub","dk-hornslet-svoemmehal.hotTub"].includes(name));
