@@ -2027,9 +2027,15 @@ export const danishTicketReviews = [
     },
   },
   {
+    // Current undated ordinary public price panel independently re-read
+    // after the 2027 rollover; not a new tariff amount.
     sectionId: "dk-hedenstedcentret",
     url: "https://hedenstedcentret.dk/svoemmehal/",
-    checkedAt: "2026-12-30T04:21:56.719Z",
+    checkedAt: "2027-01-01T10:30:47.945Z",
+    previous:{url:"https://hedenstedcentret.dk/svoemmehal/",checkedAt:"2026-12-31T10:45:07.980Z",
+      title:"Entré",scope:"Dagsbillet i den offentlige åbningstid",prices:["Voksen 79 kr.","Barn 59 kr."],terms:[]},
+    previousAlternatives:[{url:"https://hedenstedcentret.dk/svoemmehal/",checkedAt:"2026-12-30T04:21:56.719Z",
+      title:"Entré",scope:"Dagsbillet i den offentlige åbningstid",prices:["Voksen 79 kr.","Barn 59 kr."],terms:[]}],
     proofs: ["Dagsbillet Entre til svømmehallen i offentlig åbningstid Voksen kr. 79,- Barn kr. 59,-"],
     destination: ["Hedenstedcentret","","766","Hedenstedcentret","Gesagervej 68, 8722 Hedensted","indoor",false],
     digest: "cae2ec9283fca7b34309702f1b0eb625d2eb28c8374921478754dcb417a87e46",

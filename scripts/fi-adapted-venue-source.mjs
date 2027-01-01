@@ -16,6 +16,36 @@ const registryRows=["Esteetön pysäköintimahdollisuus","Esteetön sisäänpä�
 // University of Jyväskylä, CC BY 4.0. In each case preserve the exact scope
 // and corroborate today's venue identity/continued facilities independently.
 export const adaptedAccessSpecs={
+  "fi-nokian-kylpylahotelli-eden":{
+    name:"Nokian kylpylähotelli Eden",owner:"",code:"536",address:"Paratiisikatu 2, 37120 Nokia",
+    website:"https://www.scandichotels.com/fi/hotellit/scandic-eden-nokia/kylpyla",point:[61.4678827382423,23.5309348766811],
+    environment:"mixed",kind:"municipal-spa-access-html",
+    url:"https://visitnokia.fi/kohteet/scandic-eden-nokia/",
+    primaryTitle:"Scandic Eden Nokia - Visit Nokia",primaryHeading:"Scandic Eden Nokia",
+    primaryPublished:"2025-04-20T06:01:00+00:00",
+    primaryEvidence:["Liikkuminen on helppoa hotellissa, ravintoloissa sekä kylpylän pesu- ja saunatiloissa.","Altaaseen pääsee helposti pyörätuolilla.","Paratiisikatu 2, 37120 Nokia"],
+    providerLink:"http://www.scandichotels.fi/hotellit/suomi/nokia/scandic-eden-nokia",
+    supplement:"https://www.palmuasema.fi/esteeton-kylpylaloma-scandic-eden-nokiassa/",
+    secondaryTitle:"Esteetön kylpyläloma Scandic Eden Nokiassa | Palmuasema",
+    secondaryPublished:"2021-02-21T13:26:20+00:00",
+    evidence:["Allasosaston isoin allas syveni rantamaisen loivasti siten, että veteen oli helppo mennä myös pyörätuolilla.","Reunassa ei ole minkäänlaista kynnystä","Muihin altaisiin ei ole esteetöntä pääsyä ja esimerkiksi porealtaisiin on portaita.","Saunoja oli naisten puolella kolme: Höyrysauna, tavallinen sauna ja hemmottelusauna. Kaikkiin pääsi myös suihkupyörätuolilla."],
+    operatorTitle:"Scandic Eden Nokia Kylpylä | Scandic Hotels",
+    operatorEvidence:["Rentoudu kylpylän kolmessa porealtaassa","Kylpylän aukioloajat ja info"],
+    note:"Visit Nokian vuonna 2025 julkaistun kohdetiedon mukaan allas sekä kylpylän pesu- ja saunatilat ovat pyörätuolilla saavutettavissa. Helmikuun 2021 esteettömyyskuvauksessa pääaltaan sisäänmeno oli loiva ja kynnyksetön, naisten kolmeen saunaan pääsi suihkupyörätuolilla, mutta muihin altaisiin ei ollut esteetöntä kulkua ja porealtaisiin oli portaita. Selvitä nykyinen veteen siirtyminen, apuvälineiden saatavuus ja muiden altaiden kulku henkilökunnalta; ei takaa itsenäistä käyttöä.",
+  },
+  "fi-runnin-kylpyla":{
+    name:"Runnin kylpylä",owner:"",code:"140",address:"Runnintie 407, 74595 Runni",
+    website:"https://spahotelrunni.fi/",point:[63.58975264615897,26.85730833572756],
+    environment:"indoor",kind:"municipal-tourism-provider-html",
+    url:"https://www.iisalmijatienoot.fi/fi_FI/majoitu/rentoudu-hotellissa/spahotelrunniisalmi-spa-hotel-runni-iisalmi",
+    primaryTitle:"Spa Hotel Runni, Iisalmi, Kokous-ja Hyvinvointihotelli - Iisalmi ja tienoot",
+    primaryHeading:"Kokous -ja Hyvinvointihotelli Spa Hotel Runni Iisalmessa",
+    primaryEvidence:["Pääovilla ja hotellin sisätiloissa ei ole kynnyksiä. Hotellihuoneiden, kylpylän ja kuntosalin ovet ovat tavallisia ulospäin aukeavia ovia.","Isoon uima-altaaseen on neljä leveää porrasta, muuten spa-osastolla ei ole portaita.","ALtaan ympäröi tukikaiteet ja se on loiveneva."],
+    providerLink:"https://spahotelrunni.fi/majoitus-kylpylahotelli-hotelli/kylpylahotelli/",
+    supplement:"https://spahotelrunni.fi/",secondaryTitle:"Spa Hotel Runni",
+    evidence:["Spa Hotel Runnin kylpyläosasto kutsuu sinut virkistävälle uinnille ja rentoutumaan vesihieronta-altaisiin","Kylpyläosaston yhteydessä voit nauttia Hydrohex vesijumpasta sekä porealtaista."],
+    note:"Iisalmen matkailun toimijan omalla kohde-esittelyllä ilmoitetaan kylpyläosaston olevan portaaton lukuun ottamatta neljää leveää porrasta isoon altaaseen. Altaassa on tukikaiteet ja loiveneva pohja. Varmista henkilökunnalta altaaseen siirtymiseen tarvittava apu ja mahdolliset apuvälineet; itsenäistä pyörätuolilla veteen pääsyä ei ole vahvistettu. Erillisen savusaunan pääsy- ja lippuehdot ovat erillisiä.",
+  },
   "fi-koivurannan-saunalautta-oulu":{
     name:"Koivurannan saunalautta",owner:"KS-Lautta Oy",code:"564",address:"Kasarmintie 31, 90230 Oulu",
     website:"https://koivurannansaunalautta.fi/",point:[65.01851,25.52415],environment:"indoor",kind:"boat-operator-product-html",
@@ -255,6 +285,24 @@ export function adaptedAccessPairFingerprint(id,url,data){
       !$("main a[href]").toArray().some(el=>el.attribs.href==="https://www.jarvela.fi/"&&visible($,$(el))))
       throw Error("Järvelä's municipal accessibility statement or exact venue changed");
     first=primary.digest;
+  }else if(r.kind==="municipal-spa-access-html"){
+    const primary=nordicPageFingerprint(data.primary,r.url),$=load(data.primary),dated=$('head meta[property="article:published_time"]');
+    if(primary.canonical!==r.url||primary.title!==r.primaryTitle||!primary.headings.includes(r.primaryHeading)||
+       dated.length!==1||dated.attr("content")!==r.primaryPublished||!r.primaryEvidence.every(v=>primary.text.includes(v))||
+       !$("a[href]").toArray().some(el=>el.attribs.href===r.providerLink&&visible($,$(el)))||
+       typeof data.operator!=="string"||data.operator.length>3_000_000)
+      throw Error("Eden municipality exact spa access or dated venue changed");
+    const operator=nordicPageFingerprint(data.operator,r.website);
+    if(operator.canonical!==r.website||operator.title!==r.operatorTitle||!r.operatorEvidence.every(v=>operator.text.includes(v)))
+      throw Error("Eden current exact operator spa changed");
+    first=hash([primary.canonical,primary.title,r.primaryPublished,r.primaryEvidence,r.providerLink,operator.canonical,operator.title,r.operatorEvidence]);
+  }else if(r.kind==="municipal-tourism-provider-html"){
+    const primary=nordicPageFingerprint(data.primary,r.url),$=load(data.primary);
+    if(primary.canonical!==r.url||primary.title!==r.primaryTitle||!primary.headings.includes(r.primaryHeading)||
+       !r.primaryEvidence.every(v=>primary.text.includes(v))||
+       !$("a[href]").toArray().some(el=>el.attribs.href===r.providerLink&&visible($,$(el))))
+      throw Error("Runni exact provider's spa adaptations or identity changed");
+    first=hash([primary.canonical,primary.title,r.primaryEvidence,r.providerLink]);
   }else if(r.kind==="municipal-tourism-interview-html"){
     const primary=nordicPageFingerprint(data.primary,r.url),$=load(data.primary);
     if(primary.canonical!==r.url||primary.title!==r.primaryTitle||!primary.headings.includes(r.primaryHeading)||
@@ -352,6 +400,18 @@ export function adaptedAccessPairFingerprint(id,url,data){
     // The booking calendar and weekly schedules have separate provenance.
     return hash([first,secondary.canonical,secondary.title,r.evidence,r.publicLink]);
   }
+  if(r.kind==="municipal-spa-access-html"){
+    const $=load(data.secondary),dated=$('head meta[property="article:published_time"]');
+    if(secondary.canonical!==r.supplement||secondary.title!==r.secondaryTitle||dated.length!==1||
+       dated.attr("content")!==r.secondaryPublished)
+      throw Error("Eden dated firsthand exact pool access limitations changed");
+    return hash([first,secondary.canonical,secondary.title,r.secondaryPublished,r.evidence]);
+  }
+  if(r.kind==="municipal-tourism-provider-html"){
+    if(secondary.canonical!==r.supplement||secondary.title!==r.secondaryTitle)
+      throw Error("Runni current exact operator changed");
+    return hash([first,secondary.canonical,secondary.title,r.evidence]);
+  }
   if(r.kind==="club-programme-html"&&(secondary.canonical!==r.supplement||secondary.title!==r.secondaryTitle))
       throw Error("Viola-koti current pool identity changed");
   if(r.kind==="operator-list-html"){
@@ -386,13 +446,15 @@ export async function readAdaptedAccessPair(id,url,fetchImpl){
     return readSourceResponse(response,"html");
   };
   return {primary:await read(r.url,r.kind==="municipal-pdf"?"application/pdf":r.kind.startsWith("lipas")?"application/json":"text/html"),
-    secondary:await read(r.supplement,"text/html"),...(["municipal-pdf","municipal-award-html","municipal-tourism-interview-html"].includes(r.kind)?{operator:await read(r.website,"text/html")}:{} )};
+    secondary:await read(r.supplement,"text/html"),...(["municipal-spa-access-html","municipal-pdf","municipal-award-html","municipal-tourism-interview-html"].includes(r.kind)?{operator:await read(r.website,"text/html")}:{} )};
 }
 
 
 // The two observations per review were completed at these times; never
 // advance the initial proof timestamp on an offline catalogue build.
 const reviewed={
+  "fi-nokian-kylpylahotelli-eden":["2027-01-01T10:24:24.000Z","ca08d180be6a6385ded45c30fea6d7c5011fa4e65d93d60b51a67d084778a9a5"],
+  "fi-runnin-kylpyla":["2027-01-01T10:22:33.361Z","140dc42dfb88f308bfada646f284d80637bd4f5192b874ac388d0a45cab2d5f3"],
   "fi-koivurannan-saunalautta-oulu":["2027-01-01T10:10:13.008Z","636d9ec562e30a11d1a4a9a74ab0b7e7e8a050059d351bce535b51dfce0ece60"],
   "fi-viola-kodin-uima-allas":["2027-01-01T10:05:51.095Z","d5c3c910cea1bc53f321f2bccfd1c29819647e41f9489a8078026ddbab15dc8d"],
   "fi-neva-lylyn-sauna-karvia":["2027-01-01T09:51:23.213Z","bacfb421dd3ae67aab52542f2d498d6a03c9f1ac62ec1823a5b1d338180deb64"],

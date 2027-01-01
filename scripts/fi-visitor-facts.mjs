@@ -117,18 +117,27 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
     // a bound only to its own exact reviewed section and never extend that
     // bound on rechecks or overwrite an independently established activity.
     const courseEnd = entry.courseValidTo;
+    // A temporary negative needs a proof horizon, not an asserted reopening
+    // date. For a dated baby-swim pause only, attach the operator's reviewed
+    // horizon and retain the evidence timestamp. Expired evidence becomes
+    // unknown via documentedAmenity; do not renew it from an unchanged page.
+    const negativeEnd = entry.negativeProofThrough;
+    if (negativeEnd !== undefined && (available !== false || key !== "babysim" ||
+        entry.sectionId !== section.id || !/^\d{4}-\d{2}-\d{2}$/u.test(negativeEnd) ||
+        !Number.isFinite(Date.parse(negativeEnd)) || prior?.validTo && prior.validTo !== negativeEnd)) continue;
+    const negativeExpired = negativeEnd && dateIn({checkedAt}) > negativeEnd;
     if (courseEnd !== undefined && (!available || !["classes", "babysim"].includes(key) ||
         entry.sectionId !== section.id || !/^\d{4}-\d{2}-\d{2}$/u.test(courseEnd) ||
         !Number.isFinite(Date.parse(courseEnd)) || dateIn({checkedAt}) > courseEnd ||
         prior?.validTo && prior.validTo !== courseEnd)) continue;
     // Older class proofs often omitted that visitors follow the exercise
     // on screen. Only annotate the same operator's untimed class record.
-    const addGuidance = !courseEnd && guidance && prior?.available === available && !prior.validTo && prior.note === note &&
+    const addGuidance = !courseEnd && !negativeEnd && guidance && prior?.available === available && !prior.validTo && prior.note === note &&
       !prior.guidance && prior.source?.url === entry.url &&
       Date.parse(prior.source.checkedAt) <= Date.parse(entry.checkedAt);
-    const missing = prior?.available == null && !prior?.source && !prior?.note && !prior?.guidance &&
+    const missing = !negativeExpired && prior?.available == null && !prior?.source && !prior?.note && !prior?.guidance &&
       !prior?.validTo && !(key === "accessible" && section.sources.accessibility);
-    const sameProof = prior?.available === available && prior.note === note &&
+    const sameProof = !negativeEnd && prior?.available === available && prior.note === note &&
       (courseEnd ? prior.validTo === courseEnd : !prior.validTo) &&
       prior.guidance === guidance && renewing(prior.source);
     // An explicitly reviewed obsolete description may be amended without
@@ -142,15 +151,26 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
     // resolved by a review explicitly pinning that exact unknown field
     // and section. Preserve source-bearing facts and even independently
     // modified guidance; no ordinary note may be blindly overwritten.
+    // A prior release may already have the exact corrected programme note
+    // but no horizon. Add the date only to that same complete field, not to
+    // independently sourced or changed evidence, without restamping it.
+    const addNegativeHorizon = negativeEnd && note && isDeepStrictEqual(prior, {
+      ...priorAmenity, source: {url:entry.url,checkedAt:entry.checkedAt}, note, guidance,
+    });
+    if (addNegativeHorizon) {
+      section.amenities[key] = {...prior, validTo:negativeEnd};
+      changed = true;
+      continue;
+    }
     const priorUnknown = entry.priorUnknownAmenities?.[key];
-    const resolveUnknown = !courseEnd && entry.sectionId === section.id &&
+    const resolveUnknown = !courseEnd && !negativeExpired && entry.sectionId === section.id &&
       typeof available === "boolean" && Boolean(note) &&
       priorUnknown?.available === null && !priorUnknown.source &&
       !priorUnknown.guidance && !priorUnknown.validTo &&
       typeof priorUnknown.note === "string" && Boolean(priorUnknown.note) &&
       isDeepStrictEqual(prior, priorUnknown);
     if (missing || addGuidance || sameProof || amend || resolveUnknown) {
-      section.amenities[key] = { ...prior, available, source, ...(courseEnd && { validTo: courseEnd }),
+      section.amenities[key] = { ...prior, available, source, ...((courseEnd || negativeEnd) && { validTo: courseEnd || negativeEnd }),
         ...(note && { note }), ...(guidance && { guidance }) };
       changed = true;
     }

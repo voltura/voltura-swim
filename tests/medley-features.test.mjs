@@ -699,3 +699,16 @@ test("GoCo pool measurements require its exact swimming page and retain last-goo
   assert.ok(outage.visit.notes.includes(note));
   assert.deepEqual(outage.hours, section.hours);
 });
+
+test("Simstadion fixed tower is distinguished from a springboard and remains exact to the outdoor venue", () => {
+  const v = { id: "simstadion", name: "Simstadion", url: "https://www.medley.se/simstadion/", environment: "outdoor" };
+  const page = (label, attrs = "", canonical = v.url, title = "Simstadion UTEBAD", extra = "") =>
+    site([], canonical, extra).replace('</ul></header>', '<li ' + attrs + '><i class="icon-diving-board"></i><span title="' + label + '">' + label + '</span></li></ul></header>').replace('<ul class="feature-list">','<h1>' + title + '</h1><ul class="feature-list">');
+  const parse = (html, venue = v) => parseMedley(venue, html, week, "", date, checkedAt).sections[0].amenities.divingTower;
+  assert.deepEqual(parse(page("Hopptorn & trampolin")), {available:true,source:{url:v.url,checkedAt}});
+  assert.equal(parse(page("Trampolin"))?.available, undefined);
+  assert.equal(parse(page("Hopptorn & trampolin","hidden"))?.available, undefined);
+  assert.equal(parse(page("Hopptorn & trampolin",'style="display: none"'))?.available, undefined);
+  assert.equal(parse(page("Hopptorn & trampolin","",v.url,"Annan anläggning"))?.available, undefined);
+  assert.equal(parse(page("Hopptorn & trampolin"), {...v, environment:"indoor"})?.available, undefined);
+});

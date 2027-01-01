@@ -3,6 +3,7 @@ import {test} from "node:test";
 import assert from "node:assert/strict";
 import {applyFinnishVisitorFacts} from "../scripts/fi-visitor-facts.mjs";
 import {finnishVisitorReviews} from "../scripts/fi-reviewed-visitor-facts.mjs";
+import {documentedAmenity} from "../src/model.ts";
 import {finnishPoolFilterSources,applyFinnishPoolFilters} from "../scripts/finnish-pool-filters.mjs";
 const fi=JSON.parse(readFileSync(new URL("../public/pilots/fi/catalog.v1.json",import.meta.url),"utf8"));
 const facility=fi.facilities.find(f=>f.id==="fi-impivaaran-uimahalli");
@@ -17,6 +18,9 @@ test("Impivaara January children’s lessons are a scoped notice; exact baby pau
   assert.equal(s.amenities.babysim.available,false);
   assert.equal(s.amenities.babysim.source.checkedAt,entry.checkedAt);
   assert.match(s.amenities.babysim.note,/helmikuun alkuun 2027/u);
+  assert.equal(s.amenities.babysim.validTo,"2027-01-31");
+  assert.equal(documentedAmenity(s,"babysim","2027-01-31").available,false);
+  assert.equal(documentedAmenity(s,"babysim","2027-02-01").available,null);
   assert.deepEqual(s.closure,closure);assert.deepEqual(s.hours,hours);
   const amended=structuredClone(s.amenities);delete amended.babysim;assert.deepEqual(amended,others);
   const notice=s.notices.find(n=>n.url===entry.url);
@@ -36,4 +40,23 @@ test("Impivaara source matcher recognizes the precise renewed baby/adult hiatus,
   applyFinnishPoolFilters(route,s,html,now);assert.deepEqual(s.amenities.babysim,{available:null});
   applyFinnishPoolFilters(route,s,html.replace("</p></main>"," Vauvauintia ja aikuisten uimakouluja ei valitettavasti remontin aikana pystytä järjestämään.</p></main>"),now);
   assert.equal(s.amenities.babysim.available,false);assert.equal(s.amenities.babysim.source.url,entry.url);
+  assert.equal(s.amenities.babysim.validTo,"2027-01-31");
+  s.amenities.babysim={available:null};
+  applyFinnishPoolFilters(route,s,html.replace("</p></main>"," Vauvauintia ja aikuisten uimakouluja ei valitettavasti remontin aikana pystytä järjestämään.</p></main>"),"2027-02-01T10:00:00Z");
+  assert.deepEqual(s.amenities.babysim,{available:null});
+});
+
+test("Impivaara exact old corrected note gains a proof horizon without restamp; expired uncertainty survives refresh",()=>{
+  const f=structuredClone(facility),s=f.sections[0],cat={market:"fi",facilities:[f]};
+  const note=entry.amenityNotes.babysim;
+  s.amenities.babysim={available:false,source:{url:entry.url,checkedAt:entry.checkedAt},note,guidance:note};
+  applyFinnishVisitorFacts(cat,"2027-02-01T10:00:00Z");
+  assert.equal(s.amenities.babysim.validTo,"2027-01-31");
+  assert.equal(s.amenities.babysim.source.checkedAt,entry.checkedAt);
+  assert.equal(documentedAmenity(s,"babysim","2027-02-01").available,null);
+  s.amenities.babysim={available:null};applyFinnishVisitorFacts(cat,"2027-02-01T10:00:00Z");
+  assert.deepEqual(s.amenities.babysim,{available:null});
+  s.amenities.babysim=structuredClone(entry.priorAmenities.babysim);applyFinnishVisitorFacts(cat,"2027-02-01T10:00:00Z");
+  assert.equal(s.amenities.babysim.validTo,"2027-01-31");
+  assert.equal(documentedAmenity(s,"babysim","2027-02-01").available,null);
 });

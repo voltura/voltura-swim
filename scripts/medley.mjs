@@ -1443,6 +1443,25 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
         : "Medley anger simskola och simkurser vid utebadet. Kontrollera säsong och kursbokning.");
       section.visit.links.push({ title: "Simskolor och simkurser", url: venue.url + "simskola-simkurser/" });
     }
+    // This exact sole outdoor section explicitly lists both a fixed tower and a springboard.
+    // The springboard-only label elsewhere is not evidence of a fixed diving tower.
+    if (venue.id === "simstadion" && venue.environment === "outdoor" &&
+      venue.url === medley + "/simstadion/" && $("link[rel=canonical]").length === 1 &&
+      $("link[rel=canonical]").attr("href") === venue.url &&
+      $(".header-v2-facility-hero h1").length === 1 &&
+      normal($(".header-v2-facility-hero h1").text()) === "Simstadion UTEBAD" &&
+      section.amenities.divingTower?.available == null &&
+      !facilityLines.some(line => /hopptorn(?:et)? (?:är )?(?:stängt|avstängt|ur funktion|borttaget|rivet)/iu.test(line))) {
+      const badge = $(".header-v2-facility-hero .feature-list li:has(> i.icon-diving-board) > span[title='Hopptorn & trampolin']");
+      if (badge.length === 1 && normal(badge.text()) === "Hopptorn & trampolin" &&
+        !badge.closest("[hidden],[aria-hidden=true i],[inert],template").length &&
+        !badge.parents().addBack().toArray().some(node =>
+          /(?:display\s*:\s*none|visibility\s*:\s*hidden)/iu.test($(node).attr("style") ?? ""))) {
+        const source = { url: venue.url, checkedAt };
+        section.amenities.divingTower = { available: true, source };
+        section.sources.amenities = source;
+      }
+    }
     if (venue.id === "norskogsbadet" && venue.environment === "outdoor" &&
       venue.url === medley + "/norskogsbadet/" && $("link[rel=canonical]").attr("href") === venue.url &&
       $(".header-v2-facility-hero .feature-list li:has(> i.icon-outdoor-gym) > span[title=Utomhusgym]")

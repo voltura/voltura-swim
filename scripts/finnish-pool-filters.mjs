@@ -2,6 +2,7 @@ import { load } from "cheerio";
 import { helsinkiFilterProof } from "./fi-helsinki-filters.mjs";
 import { publicFilters } from "./fi-public-filters.mjs";
 import { municipalFilters } from "./fi-municipal-filters.mjs";
+import { dateIn } from "./finnish-pool-hours-shared.mjs";
 
 // Finnish municipal pool filter refresh, independent of the hours refresh
 // (the Aarhus/Copenhagen/Funen pattern): each venue's own official page is
@@ -464,9 +465,13 @@ export function applyFinnishPoolFilters(venue, section, html, checkedAt) {
   }
   for (const [key, evidence] of Object.entries(venue.absent ?? {})) {
     const previous = section.amenities[key];
+    const negativeEnd = venue.temporaryAbsenceThrough?.[key];
+    if (negativeEnd && (key !== "babysim" || section.id !== venue.sectionId ||
+        !/^\d{4}-\d{2}-\d{2}$/u.test(negativeEnd) || !Number.isFinite(Date.parse(negativeEnd)) ||
+        dateIn({checkedAt}) > negativeEnd || previous?.validTo && previous.validTo !== negativeEnd)) continue;
     if (previous?.available === true && previous.source?.url !== venue.url) continue;
     if (!canUpdate(previous) || !matches(evidence, text)) continue;
     if (previous?.available === false && previous.source?.url === venue.url) continue;
-    section.amenities[key] = { ...previous, available: false, source };
+    section.amenities[key] = { ...previous, available: false, source, ...(negativeEnd && { validTo:negativeEnd }) };
   }
 }

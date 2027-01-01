@@ -39,6 +39,7 @@ const reviewedVisitorFacts = [
       { url:"https://www.turku.fi/impivaaran-uimahalli/uimakoulut-ja-vauvauinti-impivaarassa",
         checkedAt:"2027-01-01T10:03:36.181Z",
         digest:"40ea1ae4462c02719b6a01229a1c261a77841bfbd2aea761f9be0b1cda77e109",
+        sectionId:"fi-impivaaran-uimahalli", negativeProofThrough:"2027-01-31",
         priorAmenities:{babysim:{available:false,source:{url:"https://www.turku.fi/impivaaran-uimahalli/uimakoulut-ja-vauvauinti-impivaarassa",checkedAt:"2026-12-12T22:30:00.000Z"},note:"Vauvauintia (3–12 kk) normaalisti; ei järjestetä remontin aikana (syksy 2026)."}},
         amenities:{babysim:false},
         amenityNotes:{babysim:"Vauvauinti ja aikuisten uimakoulut ovat tauolla remontin päättymiseen asti. Kaupungin 29.12.2026 arvion mukaan remontti jatkuu helmikuun alkuun 2027; tarkista ryhmien uusi aloitus kaupungilta."},
@@ -245,6 +246,23 @@ const reviewedVisitorFacts = [
         priorUnknownAmenities:{sauna:{available:null,note:"Mahdolliset erilliset saunapalvelut eivät ole tämän kaupungin talviuintipaikan palveluja."}},
         amenities:{sauna:false},amenityNotes:{sauna:"Vantaan kaupungin Vetokannaksen talviuintipaikalla on lämmin pukuhuone- ja wc-rakennus, ei kaupungin talviuintisaunaa. Kaupungin 8.9.2022 vastauksessa sauna kuuluu Kuusijärven talviuintipaikkaan; 1.1.2027 tarkistettu Vetokannaksen palvelukuvaus vahvistaa saman pukutilapalvelun. Mahdolliset erilliset saunapalvelut eivät kuulu tähän talviuintipaikkaan."}},
     ]},
+  { section:"fi-kuusijarven-saunat-vantaa",name:"Kuusijärven saunat",code:"092",
+    environment:"indoor",address:"Kuusijärventie 3, 01260 Vantaa",
+    website:"https://www.cafekuusijarvi.fi/saunat",
+    entries:[
+      // Architect's commissioned, completed 2025 project explicitly identifies
+      // cooling terraces for Havu and Pihka. Recent architecture journal
+      // (Dec 2026) confirms the finished terraces provide cooling-off spaces:
+      // https://www.ark.fi/en/2026/12/kuusijarvi-smoke-saunas-and-visitor-pavilion/
+      // SHA 27e44955dc548fe39ab1697f4be54a9e34820f5b87e0e931b589794dbb5a36fa
+      // checked 2027-01-01T10:24:45.295Z. Current public operator confirms
+      // named Havu/Pihka at exact facility: 53da100c437cb4a77e8af618ed1b94b0fa9953d191bcc42d2763659a2bd796b3
+      // checked 10:24:45.700Z; municipal same site at
+      // https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/kuusijarven-saunat .
+      {url:"https://merarkkitehdit.fi/en/ajankohtainen/kuusijarvi-smoke-saunas/",checkedAt:"2027-01-01T10:24:44.992Z",
+       digest:"5923a25b2c82a9947b982843163f4238d49de28424ce41fcc598873d6540fca2",
+       amenities:{relaxArea:true},amenityNotes:{relaxArea:"Havu- ja Pihka-savusaunojen yhteydessä on maastoon sovitetut ulkovilvoitteluterassit. Tämä koskee savusaunojen asiakkaita, ei erillistä talviuintipaikkaa tai pelkkää sähkösaunalippua; ei erillistä sisätilojen relax-osastoa."}},
+    ] },
   { section:"fi-kuusijarven-talviuimapaikka",name:"Kuusijärven talviuimapaikka",code:"092",
     environment:"outdoor",address:"Kuusijärventie 3, 01260 Vantaa",
     website:"https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/kuusijarven-talviuimapaikka",
@@ -1269,6 +1287,23 @@ const reviewedVisitorFacts = [
     code: "285", environment: "indoor", address: "Karhulantie 46, 48600 KARHULA",
     website: "https://api.lipas.fi/v1/sports-places/505837",
     entries: [
+      // Kotka's 2024 existing-facility inventory p.19 explicitly lists a
+      // 3 m tower and 1 m springboard; this is pre-renovation evidence.
+      // https://www.kotka.fi/wp-content/uploads/2024/12/Liikuntapaikkojen-palveluverkkoselvitys-ja-toimenpide_ehdotuksia-vuosille-2025_2030.pdf
+      // Checked 2027-01-01T10:15:20.291Z, PDF SHA-256:
+      // c13c5bdbba327b78d574ddb975fbe23376dc81adfd45d9376b5530f2ea26a05b
+      // The city-credited photo of the completed main pool, published by Yle
+      // 5 May 2025, visibly retains a fixed elevated platform with stairs
+      // and guardrails. The May 19 reopening report independently shows
+      // the same platform. https://yle.fi/a/74-20162292
+      // The current operator's own page (checked 10:14:14.654Z; same old
+      // independent 82d2f... digest below) confirms the 25 m, 3.8 m basin.
+      // No claim that jumps are permitted, or that its old 3 m height
+      // remains the publicly available jumping height. No image copied.
+      { url:"https://yle.fi/a/74-20159800",checkedAt:"2027-01-01T10:14:15.269Z",
+        digest:"724ec81362518c723d8334d93b3ceb493bbe1e4abc61f2c7acbe999cc58f487b",
+        amenities:{divingTower:true},
+        amenityNotes:{divingTower:"Kotkan kaupungin vuonna 2024 julkaistussa selvityksessä hallin hyppytorni oli 3 m. Kaupungin 5.5.2025 julkaistussa kuva-aineistossa hyppytorni näkyy peruskorjauksen jälkeen. Tarkista henkilökunnalta tornin nykyinen käyttömahdollisuus ja sallittu hyppykorkeus."}},
       { url: "https://www.kotka.fi/vapaa-aika/liikunta/uimahallit/karhulan-uimahalli/",
         checkedAt: "2026-12-30T04:51:22.551Z",
         digest: "82d2f04fe6de833e2d3415b3e22a9d48d5b2d95dfdc48cc88e93166b2b3ce3ab",
@@ -3590,6 +3625,10 @@ const reviewedVisitorFacts = [
     code: "790", environment: "mixed", address: "Iisankatu 6, 38200 Sastamala",
     website: "https://sastamala.fi/arki-ja-vapaa-aika/liikunta/rantasaunat/yleisovuorot/",
     entries: [
+      {url:"https://sastamala.fi/arki-ja-vapaa-aika/liikunta/rantasaunat/vammalan-ja-kiikoisten-rantasaunat/",checkedAt:"2027-01-01T10:28:41.830Z",
+       digest:"f75bee997f8c66d5e139bbad45755f46cb0dfc99498a1b41ff098725cd8ece1e",
+       sectionId:"fi-vammalan-rantasauna-sastamala",
+       scopedNote:"Vammalan rantasaunan uimaranta on yleisön käytössä vain yleisövuorojen aikana; muulloin se ei ole julkinen uimaranta. Tämä ei koske Kiikoisten rantasaunan erillistä julkista uimarantaa."},
       { url: "https://www.vammalanretkeilijat.net/avantouinti",
         checkedAt: "2026-12-30T07:09:53.991Z",
         digest: "e4cc593a9b2dd1e7d71b2a796554f50d057239f29d86a23d21852c30b7c3988b",

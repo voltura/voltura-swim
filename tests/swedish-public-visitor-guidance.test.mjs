@@ -155,3 +155,20 @@ test("Odenbadet only outdoor section, signed decision read once, no fabricated s
   await assert.rejects(readOdenStandingDecision(async()=>new Uint8Array(2000001)),/Invalid/);
   await assert.rejects(readOdenStandingDecision(async()=>new TextEncoder().encode("not pdf")),/Invalid/);
 });
+
+test("Ekobadet payment is scoped to outdoor panel, preserves cash acceptance and changes no season dates",async()=>{
+  const id="ekobadet-overtornea";
+  const terms="Vi tar emot kort, swish och kontanter som betalmetod på Ekobadet. Ifall möjligt, önskar vi att alla som kan använder kort eller swish i första hand.";
+  const scope='<div id="ekobadet"><h2>Ekobadet OBS! STÄNGT FÖR SÄSONGEN!</h2><p>Utebassängen Ekobadet finns vid hembygdsmuseet och campingen i Övertorneå.</p><p>'+terms+'</p><p>Ekobadet öppnar fredag 12 juni kl. 12:00.</p></div>';
+  assert.equal(verifyPublicVisitorGuidance(id,page(ot,"Öppettider",scope)),true);
+  assert.equal(verifyPublicVisitorGuidance(id,page(ot,"Öppettider",scope.replace(" OBS! STÄNGT FÖR SÄSONGEN!",""))),true);
+  assert.throws(()=>verifyPublicVisitorGuidance(id,page(ot,"Öppettider",scope.replace('id="ekobadet"','id="simhallaroppettider"'))));
+  assert.throws(()=>verifyPublicVisitorGuidance(id,page(ot,"Öppettider",scope.replace(" och kontanter",""))));
+  const f=bath({id,operator:"Övertorneå kommun",code:"2518",name:"Ekobadet",site:ot+"#ekobadet",address:"Matarengivägen 62",env:"outdoor"});
+  f.sections[0].closure={text:"Stängt för säsongen",url:ot+"#ekobadet"};
+  const verified=await collectPublicVisitorGuidance(f,undefined,"2027-01-01T10:00:00Z",()=>{throw Error("Unexpected read")},async(_,fn)=>fn(),{url:ot,html:page(ot,"Öppettider",scope)});
+  assert.match(verified.sections[0].visit.notes[0],/kort, Swish och kontanter/);
+  assert.doesNotMatch(verified.sections[0].visit.notes[0],/12 juni|2027/);
+  assert.deepEqual(verified.sections[0].closure,f.sections[0].closure);
+  assert.equal(verified.sections[0].sources.visit.url,ot);
+});

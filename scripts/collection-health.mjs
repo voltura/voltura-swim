@@ -1,3 +1,5 @@
+import { satraBrunnRoutes } from "./swedish-satra-brunn-pool-access.mjs";
+import { vastervikClubRoutes } from "./swedish-vastervik-club-amenities.mjs";
 import { sharedBuildingCafeRoute } from "./swedish-shared-building-cafes.mjs";
 import { arbraAccessRoute } from "./swedish-arbra-access.mjs";
 import { naasDayGymRoute } from "./swedish-naas-day-gym.mjs";
@@ -77,6 +79,9 @@ export async function collectionRoutes(catalogue, now, refresh) {
       if(harslovMain)plan(s.id,"dimensions","harslovAdoptedPlanGeometry",harslovMain);
       const daftoMain=daftoMainGeometryRoute(f,s);
       if(daftoMain)plan(s.id,"dimensions","daftoCompletedMainGeometry",daftoMain);
+      for(const club of vastervikClubRoutes(f,s))plan(s.id,"filters","vastervikClubCurrentAmenities",club.url,[club.key]);
+      const satra=satraBrunnRoutes(f,s);
+      if(satra){plan(s.id,"dimensions","satraBrunnDocumentedWarmPool",satra.measurement);plan(s.id,"filters","satraBrunnCurrentBathAccess",satra.accessible,["accessible"]);}
       const buildingCafe=sharedBuildingCafeRoute(f,s);
       if(buildingCafe)plan(s.id,"filters","sharedBuildingPublicCafe",buildingCafe,["cafe"]);
       const arbraAccess=arbraAccessRoute(f,s,today);

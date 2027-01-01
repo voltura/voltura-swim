@@ -28,6 +28,7 @@ import { refreshOxieSpringMotionHours } from "./oxie-spring-motion-hours.mjs";
 import { laholmMorningSwim } from "./laholm-morning-swim.mjs";
 import { applyKrokomEveningHoliday, isKrokomEveningVenue, krokomEveningHolidayUrl, parseKrokomEveningHoliday } from "./krokom-evening-holiday-closure.mjs";
 import { applyVastervikReviewedSeniorAdmission } from "./vastervik-reviewed-senior-admission.mjs";
+import { applyFlenReviewedBubbleFunction } from "./flen-reviewed-bubble-function.mjs";
 import { refreshBadholmarnaPublicHours } from "./badholmarna-public-access.mjs";
 import { parseSeason, parseSatraBrunnSwim, parseSpaDayHours, martenslundPensionerId, removeObsoleteMartenslundHours, parseMoraHotelSpa, parseHallstabergetSpa, parseStrawberrySpaHours, parseArlandaPool, parseElementsSundsvall, parseSanktJorgenPoolClub, parseVanaSpa, parseElementsGoteborg, parseHotelSkansenSpa, parseElementsUmea, parseElementsStockholm, parseRonnebyGardenSpa } from "./swedish-spa-season.mjs";
 import { hallstavikHolidayNotices, hallstavikHolidayUrl, listedAdmission, municipalExceptions, rimboHolidayNotice, rimboRestrictedHolidayNotice } from "./municipal-exceptions.mjs";
@@ -41,6 +42,7 @@ import { collectWellboxAdultSlots } from "./wellbox-adult-booking-slots.mjs";
 import { collectFrosoAdultSlots } from "./froso-native-booking-slots.mjs";
 import { collectStenungsbadenSlots } from "./stenungsbaden-native-booking-slots.mjs";
 import { collectDuvaFamilySwim } from "./swedish-duva-family-swim.mjs";
+import { collectNordmalingWinterProgramme } from "./swedish-nordmaling-winter-programme.mjs";
 import { collectLinneaHydrohex } from "./swedish-linnea-hydrohex.mjs";
 import { collectHagastrandBookings } from "./swedish-hagastrand-bookings.mjs";
 import { parseSkjulstabastun } from "./swedish-skjulstabastun.mjs";
@@ -24710,6 +24712,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       if (venue.id === "hagastrand-spa" && facility?.sections[0]) {
         await collectHagastrandBookings(facility.sections[0], previousSection, fetchOfficial, trySource, stamp);
       }
+      if (venue.id === "hammarhallens-simhall" && facility?.sections[0]) {
+        await collectNordmalingWinterProgramme(facility.sections[0], previousSection, fetchOfficial, trySource, stamp, today);
+      }
       if (venue.id === "duva-pool-motion" && facility?.sections[0]) {
         await collectDuvaFamilySwim(facility.sections[0], previousSection, fetchOfficial, trySource, stamp, today);
       }
@@ -24763,6 +24768,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
   for (const [index, facility] of results.entries()) {
     if (!facility) continue;
     for(const section of facility.sections)applyVastervikReviewedSeniorAdmission(facility,section,today);
+    for (const section of facility.sections) applyFlenReviewedBubbleFunction(facility, section, today);
     const venue = venues[index];
     const id = venue.facilityId ?? venue.id;
     if (facilities.has(id)) facilities.get(id).sections.push(...facility.sections);

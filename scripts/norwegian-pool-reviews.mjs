@@ -1190,6 +1190,19 @@ export const norwegianPoolReviews = [
       { name: "Svømmebasseng", add: true, measuredLength: 25, proof: "består av et basseng på 25 meter." },
     ],
   },
+  // Current municipal facility/rental pages independently identify the
+  // same 25 m hall at the former Sør-Odal school, while the municipality's
+  // public object-information catalogue publishes exact width and depth.
+  // This is not the separately bookable health-centre therapy pool.
+  {sectionId:"no-sor-odal-svommehall",
+    website:"https://www.sor-odal.kommune.no/kultur-idrett-fritid/idrett-og-aktivitetstilbud/svommehallen/",
+    destination:["Sør-Odal svømmehall","Sør-Odal kommune","3415","Sør-Odal svømmehall","Skolevegen 8, 2100 Skarnes","indoor",false],
+    url:"https://booking.sor-odal.kommune.no/objektinformation.aspx?objekt=20",
+    checkedAt:"2027-01-01T10:35:00.000Z",digest:"0ad6b109c82fd3d045ad500d1b22ce112072c94ea65929e4914bc0a7b2c5f4cb",
+    geometryPriorSource:{url:"https://www.sor-odal.kommune.no/kultur-idrett-fritid/idrett-og-aktivitetstilbud/svommehallen/",checkedAt:"2026-12-30T04:22:07.752Z"},
+    geometryPrior:[{name:"Svømmebasseng",length:25}],
+    pools:[{name:"Svømmebasseng",measuredLength:25,width:12.5,depth:[0.9,2.35],
+      proof:"Object : Sør-Odal Svømmehall Area : Skarnes Bassenget : Lengde (m) : 25 Bredde (m) : 12,5 Dybde (m) : 0,90-2,35"}]},
   {
     sectionId: "no-sortlandshallen-svommehall",
     url: "https://www.sortland.kommune.no/tjenester/kultur-idrett-og-fritid/idrett-og-friluftsliv/svommehall/",

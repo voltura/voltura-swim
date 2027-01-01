@@ -10,6 +10,7 @@ const royken = "https://www.roykenbadet.no/info-om-bad-/-faq";
 const jessheim = "https://www.jessheimbadet.no/faq/";
 const hvidovre = "https://friluftsbadet.hvidovre.dk/friluftsbadet";
 const hvidovreKiosk = hvidovre + "/";
+const hvidovreLoan = "https://friluftsbadet.hvidovre.dk/salg-and-udlaan";
 const avedoere = "https://aic.hvidovre.dk/svoemmehallen";
 
 const kildeskov = "https://kildeskovshallen.gentofte.dk/svoemmehal/entrepriser/";
@@ -34,6 +35,7 @@ const names = new Map([
   [royken, ["Spørsmål: Kan ledsagere som er avhengig av rullestol etc. benytte egne tilpassede hjelpemidler i svømmehallen?"]],
   [hvidovre, ["Bassiner", "Vandtempertatur", "Tilgængelighed"]],
   [hvidovreKiosk, ["Kiosken"]],
+  [hvidovreLoan, ["Udlån"]],
   [avedoere, ["Billetpriser", "Bassiner, saunaer, spa, dampkabine mm", "Ordensregler i svømmehallen"]],
 ]);
 
@@ -76,7 +78,7 @@ function controlledPanel($, url, title) {
       throw new Error("Missing or changed Kildeskov admission panel for "+title);
     return answer;
   }
-  const tabs = url === avedoere || url === hvidovre || url === hvidovreKiosk;
+  const tabs = url === avedoere || url === hvidovre || url === hvidovreKiosk || url === hvidovreLoan;
   const selector = url === jessheim ? "main .accordion-section > .accordion-header[role=button]" :
     tabs ? ".accordion-and-tabs .section-header [role=button]" :
       "article.artikkel .faqWrapper.js-faq > .faq > .divFaqSporsmal button.js-toggle-faq-button";
@@ -89,7 +91,7 @@ function controlledPanel($, url, title) {
       control.closest('[hidden], [inert], [disabled], [aria-hidden=true i], [aria-disabled=true i]').length ||
       !answer.text().trim()) throw new Error("Missing or changed public panel for " + title);
   if (!tabs) return answer;
-  const labels = url === hvidovre ? ["Bassin", "Vandtempertatur", "Tilgængelighed"] : url === hvidovreKiosk ? ["Kioskvarer"] : ["Priser", "Bassiner mm", "Praktiske oplysninger"];
+  const labels = url === hvidovre ? ["Bassin", "Vandtempertatur", "Tilgængelighed"] : url === hvidovreKiosk ? ["Kioskvarer"] : url === hvidovreLoan ? ["Udlån"] : ["Priser", "Bassiner mm", "Praktiske oplysninger"];
   const index = names.get(url).indexOf(title);
   const panels = answer.find('[role="tabpanel"]');
   if (panels.length !== (url === avedoere && index === 0 ? 8 : 1) || panels.toArray().some(node => $(node).attr("aria-label") !== labels[index])) {

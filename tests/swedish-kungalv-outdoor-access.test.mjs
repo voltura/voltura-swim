@@ -1,0 +1,42 @@
+import assert from "node:assert/strict";
+import {test} from "node:test";
+import {collectKungalvAccess,kungalvAccessRoute,verifyKungAlvCurrent,verifyKungAlvToiletPage} from "../scripts/swedish-kungalv-outdoor-access.mjs";
+const site="https://www.kungalv.se/kultur--fritid/bada/utebadet/",plan="https://www.kungalv.se/siteassets/dokument/kommun-och-politik/kvalitet-och-uppfoljning/social-hallbarhet-uppfoljning-2022/uppfoljning-2022-funktionshinderplan.pdf#page=8",lift="https://www.kungalv.se/siteassets/dokument/kommun-och-politik/kvalitet-och-uppfoljning/social-hallbarhet---uppfoljning-2024/uppfoljning-2024-plan-for-okad-delaktighet.pdf#page=9";
+const now="2027-01-01T10:00:00Z",later="2027-01-10T10:00:00Z";
+const html='<html><head><title>Utebadet i Kungälv - kungalv.se</title></head><body><main><h1>Utebadet i Kungälv</h1><p>Utebadet ligger vid bandyarenan Skarpe Nord i centrala Kungälv.</p><p>50-metersbassäng med 8 banor.</p><p>Rund lekbassäng, 13 meter i diameter.</p><p>Du som har en funktionsnedsättning och har följa-med-kortet kan använda det till entrén till badet.</p></main></body></html>';
+const report="Utveckla tillgängligheten vid utesimbadet i Kungälv. Ombyggnaden av toalettbyggnad på utesimbadet färdigställdes under 2022 med tillgänglighetsanpassad toalett med ramp.";
+const current=()=>({id:"utebadet-kungalv",name:"Utebadet i Kungälv",operator:"Kungälvs Handbollklubb",municipalityCode:"1482",sections:[{id:"utebadet-kungalv",name:"Utebadet i Kungälv",website:site,address:"Simbadsgatan 2",environment:"outdoor",pools:[{name:"50-metersbassäng",kind:"lap",length:50},{name:"Rund lekbassäng",kind:"leisure"}],amenities:{accessible:{available:null,source:{url:lift,checkedAt:now}}},visit:{notes:["Följa-med-kort gäller enligt villkoren.","I uppföljningen för 2024 angavs en inköpt mobil lift."],links:[{title:"Tidigare lyftuppgift",url:lift}]}}]});
+const attempt=async(_u,fn)=>{try{return await fn()}catch{return undefined;}};
+test("Kungälv exact current public outdoor identity and completed permanent adapted toilet only",()=>{
+  assert.equal(verifyKungAlvCurrent(html),true);
+  assert.equal(verifyKungAlvCurrent(html.replace("Skarpe Nord","Oasen")),false);
+  assert.equal(verifyKungAlvCurrent(html.replace("<p>Rund","<p hidden>Rund")),false);
+  assert.equal(verifyKungAlvToiletPage(report,16),true);
+  assert.throws(()=>verifyKungAlvToiletPage(report.replace("färdigställdes","planeras"),16));
+  assert.throws(()=>verifyKungAlvToiletPage(report,15));
+  assert.throws(()=>verifyKungAlvToiletPage(report.replace("utesimbadet i Kungälv","Oasen"),16));
+});
+test("new permanent ramp evidence resolves previous lift-only unknown without asserting current lift",async()=>{
+  const f=current(),r=await collectKungalvAccess(f,undefined,now,async()=>html,attempt,async()=>verifyKungAlvToiletPage(report,16)),s=r.sections[0];
+  assert.equal(s.amenities.accessible.available,true);
+  assert.equal(s.amenities.accessible.source.url,plan);
+  assert.match(s.amenities.accessible.guidance,/toalett med ramp färdigställdes.*2022.*2024.*köpts in.*inte bekräftad/);
+  assert.deepEqual(s.visit.notes.slice(0,2),f.sections[0].visit.notes);
+  assert.deepEqual(s.pools,f.sections[0].pools);
+  assert.equal(kungalvAccessRoute(f,s),plan);
+  assert.equal(kungalvAccessRoute({...f,municipalityCode:"0000"},s),undefined);
+  assert.equal(s.visit.links.filter(l=>l.url===lift).length,1);
+});
+test("current site rechecked after historical verification, failed proof not positive and independent source preserved",async()=>{
+  const f=current(),r=await collectKungalvAccess(f,undefined,now,async()=>html,attempt,async()=>true);
+  const a=await collectKungalvAccess(f,r.sections[0],later,async()=>html,attempt,async()=>{throw Error("Historical page must not be fetched again")});
+  assert.equal(a.sections[0].amenities.accessible.source.checkedAt,later);
+  const b=await collectKungalvAccess(r,r.sections[0],later,async()=>html.replace("Skarpe Nord","Oasen"),attempt,async()=>true);
+  assert.equal(b.sections[0].amenities.accessible.available,null);
+  assert.deepEqual(b.sections[0].visit.notes,f.sections[0].visit.notes);
+  const bad=await collectKungalvAccess(f,undefined,now,async()=>html,attempt,async()=>{throw Error("Incomplete proof")});
+  assert.equal(bad.sections[0].amenities.accessible.available,null);
+  const old=current();old.sections[0].amenities.accessible={available:false,source:{url:"https://example.org/",checkedAt:now}};
+  const retained=await collectKungalvAccess(f,old.sections[0],later,async()=>html,attempt,async()=>true);
+  assert.deepEqual(retained.sections[0].amenities.accessible,old.sections[0].amenities.accessible);
+});

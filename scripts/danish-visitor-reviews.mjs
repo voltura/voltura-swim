@@ -3623,4 +3623,72 @@ export const danishVisitorReviews = [
     amenityGuidance:{relaxArea:"Egedal Kommune angiver solstole, parasoller og bord-/bænkesæt ved friluftsbadet; det er udendørs afslapning i badesæsonen, ikke en indendørs wellnesslounge. Tjek den aktuelle sæson og åbning hos kommunen."},
   },
 
+
+  {
+    sectionId:"dk-spektrum-odder-svoemmehal",website:"https://spektrumodder.dk/svoemmehallen/",
+    destination:["Spektrum Odder Svømmehal","Spektrum Odder","727","Spektrum Odder Svømmehal","Nølevvej 6, 8300 Odder","indoor",false],
+    url:"https://spektrumodder.dk/svoemmehallen/",checkedAt:"2027-01-01T10:09:58.620Z",
+    digest:"b765d1d60583f4c839c4e978b4f0d4a3c3ca37d66f05d0bf255a4160c17cf2f1",
+    amenities:{relaxArea:"Amning kan ske i siddemiljøerne i svømmehallen eller i fællesrummet ved indgangen, hvor der er mikroovn og elkedel til fri afbenyttelse. Bemærk, at fællesrummet lejlighedsvis kan være udlejet – i så fald henvises der til foyeren."},
+    amenityGuidance:{relaxArea:"Svømmehallen har siddemiljøer til pauser og amning samt et fællesrum ved indgangen med mikroovn og elkedel til fri brug. Fællesrummet kan lejlighedsvis være udlejet; da henvises til foyeren. Dette er familie-/hvilepladser, ikke en dokumenteret wellnesslounge eller caféservering."},
+  },
+
+
+  {
+    sectionId:"dk-hvidovre-friluftsbad",website:"https://friluftsbadet.hvidovre.dk/",
+    destination:["Hvidovre Friluftsbad","Hvidovre Kommune","167","Hvidovre Friluftsbad","Præstemosen 209B, 2650 Hvidovre","outdoor",false],
+    url:"https://friluftsbadet.hvidovre.dk/salg-and-udlaan",checkedAt:"2027-01-01T10:19:49.614Z",
+    digest:"ecae769057eadf0e8cc6d28d7a70f0a2c618670aa27bf454351305c3031566ad",
+    amenities:{relaxArea:"Solvogne; som venligst skal sættes på plads efter brug."},
+    amenityGuidance:{relaxArea:"Præstemosen oplyser, at man kan låne solvogne til udendørs afslapning og skal sætte dem på plads efter brug. Gælder friluftsbadet i badesæsonen; ingen indendørs wellnesslounge eller garanti for ledige solvogne på besøgsdagen."},
+  },
+
+
+  // Completed 2026 total advisor documentation; contractor independently
+  // confirms project completion (SHA d2edef5ed3ffd7233ea8125f78e23d1cd6d971c60010fa7f7ae1728b92eefaff).
+  // Municipal opening and operator ventilation outage remain independently scoped.
+  {
+    sectionId:"dk-helsingoer-svoemmearena",website:"https://www.helsingor.dk/borger/idraets-og-foreningsliv/helsingoer-svoemmearena",
+    destination:["Helsingør Svømmearena","Helsingør Kommune","217","Helsingør Svømmearena","Borgmester P. Christensens Vej 14, 3000 Helsingør","indoor",false],
+    url:"https://www.sweco.dk/showroom/helsingoer-svoemmehal/",checkedAt:"2027-01-01T10:20:55.673Z",
+    digest:"ba95b4eb5c67125a48f270cc7d5a55f7b99a555c01d5eee65717eeba997ecc32",
+    amenities:{accessible:"Omklædningsrummene er renoveret, så de kan rumme flere brugere og kapaciteten er udvidet yderligere ved at klubfaciliteterne er ombygget til gruppeomklædning og HC/familieomklædning."},
+    amenityGuidance:{accessible:"Totalrådgiver Sweco beskriver ombygning afsluttet i 2026 med handicap-/familieomklædning og varmtvandsbassin placeret, så der er ro og diskretion for bl.a. brugere med handicap. Der er ikke dokumenteret trinløs adgang til vand, lift eller selvstændig adgang til alle bassiner. Driftsmeddelelsen kontrolleret 1. januar 2027 angav midlertidigt lukket pga. ventilation; tjek genåbning og konkrete adgangsbehov hos operatøren før besøg."},
+  },
+
+
+  // Completed physical rest benches described by the municipality in
+  // 2017, at the same still-operating ship-shaped deck independently
+  // confirmed by VisitOdense (2027-01-01T10:37:50.744Z, SHA
+  // b3b99c3bca9978d7ba7784f6f920fd63ed244ca3eddb5f37142afc2bec0c4ab8).
+  // Current operator 2027-01-01T10:38:04.083Z SHA
+  // b04d43989181d344fb01a82da1754f2af13a2f6d20e15b7fff7f3ca36f37759f
+  // explicitly says no sunbathing on the deck; never imply otherwise.
+  {
+    sectionId:"dk-odense-havnebad",website:"https://odense-idraetspark.dk/aabningstider-og-info/odense-havnebad",
+    destination:["Odense Havnebad","Odense Idrætspark","461","Odense Havnebad","Gamle Havnekaj 3, 5000 Odense C","outdoor",false],
+    url:"https://www.odense.dk/presse/pressemeddelelser/pressemeddelelser-2017/praemiering-af-godt-og-smukt-byggeri-2017",
+    checkedAt:"2027-01-01T10:37:50.620Z",digest:"cd8a1263917e4a5010c5b96de5523690ccbe33514baeb1b85ab883de8f7ee48f",
+    amenities:{relaxArea:"dæk, der er indrettet med lange bænke langs"},
+    amenityGuidance:{relaxArea:"Kommunens færdige havnebad har udendørs bænke langs rælingen til korte pauser for badende og andre besøgende. Operatøren oplyser, at solbadning på dækket ikke er tilladt. Dette er offentlig udendørs siddeplads, ikke wellnesslounge eller garanti for adgang eller ledige bænke på besøgsdagen."},
+  },
+
+
+  // Current named municipal public facility and current municipal rules
+  // reviewed 2027-01-01T10:38:55.282Z / 10:39:09.526Z (SHA
+  // 62ec55f041ce739759299a068984c8cdf2db06f36d6f375dad3abe104477f6f0 /
+  // 26b0b74b8a2540286f071f0b0db38c29833a2029bb34f8ca167ec28563930c4c).
+  // Adjacent operator club independently preserves the exact intended
+  // seasonal pontoon sunbathing description (SHA
+  // c8a786507aeff59320b45372dbe346450621dd3568ef6fac2bb96cb190c92576).
+  // Their historic winter access descriptions are not imported.
+  {
+    sectionId:"dk-sluseholmen",website:"https://svoemkbh.kk.dk/swimming-facilities/harbour/harbour-pools/sluseholmen",
+    destination:["Havnebadet Sluseholmen","Københavns Kommune","101","Havnebadet Sluseholmen","Ben Websters Vej 69, 2450 København SV","outdoor",false],
+    url:"https://dac.dk/magazine/steder/koralbadet-268",checkedAt:"2027-01-01T10:38:54.602Z",
+    digest:"78d11343be3d3f24b7621dbb3d47b3c69efbba0be7d3f388b39a0afe161292ad",
+    amenities:{relaxArea:"Om sommeren kan pontonerne bruges til solbadning."},
+    amenityGuidance:{relaxArea:"Koralbadets udendørs flydepontoner er indrettet til bl.a. solbadning og pauser om sommeren. Det er ikke en indendørs wellnesslounge eller en bekræftelse af sæsondatoer, liggestole eller ledige pladser. Følg kommunens ordensregler og aktuelle anvisninger for havnebadet."},
+  },
+
 ];

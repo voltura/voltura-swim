@@ -1,3 +1,7 @@
+import { collectSanktJorgenPoolWater } from "./swedish-sankt-jorgen-pool-water.mjs";
+import { collectKungalvAccess } from "./swedish-kungalv-outdoor-access.mjs";
+import { collectSatraBrunnPoolAccess } from "./swedish-satra-brunn-pool-access.mjs";
+import { collectVastervikClubAmenities } from "./swedish-vastervik-club-amenities.mjs";
 import { collectSharedBuildingCafe } from "./swedish-shared-building-cafes.mjs";
 import { collectArbraAccess } from "./swedish-arbra-access.mjs";
 import { collectNaasDayGym } from "./swedish-naas-day-gym.mjs";
@@ -1124,6 +1128,7 @@ export async function collectVerifiedSwedishFilters(facility, previous, stamp, f
   const tryOptional = (url, read) => optionalEvidence(trySource, url, read);
   facility = await collectAskimCompetitionNotice(facility, previous, stamp, today, fetchOfficial, tryOptional);
   facility = await collectVerifiedWater(facility, previous, stamp, fetchOfficial, tryOptional, confirmed);
+  facility = await collectSanktJorgenPoolWater(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectVitaNetworkWater(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectSnackvikenWater(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectMossebergWater(facility, previous, stamp, fetchOfficial, tryOptional);
@@ -1134,6 +1139,9 @@ export async function collectVerifiedSwedishFilters(facility, previous, stamp, f
   facility = await collectHafstenWaterProvenance(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectParkbadetCourseWater(facility, previous, stamp, today, fetchOfficial, tryOptional);
   facility = await collectSharedBuildingCafe(facility, previous, stamp, fetchOfficial, tryOptional);
+  facility = await collectVastervikClubAmenities(facility, previous, stamp, fetchOfficial, tryOptional, today);
+  facility = await collectSatraBrunnPoolAccess(facility, previous, stamp, fetchOfficial, tryOptional);
+  facility = await collectKungalvAccess(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectArbraAccess(facility, previous, stamp, today, fetchOfficial, tryOptional);
   facility = await collectNaasDayGym(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectKalkGroupTraining(facility, previous, stamp, today, fetchOfficial, tryOptional);

@@ -219,7 +219,21 @@ function recordGeometryEdition(section, review, source, rechecked) {
     isDeepStrictEqual(current, review.geometryPriorSource) &&
     Date.parse(current.checkedAt) <= Date.parse(source.checkedAt) && isDeepStrictEqual(before, prior) &&
     prior.every((pool,i) => Object.entries(pool).every(([key,value]) => isDeepStrictEqual(next[i][key],value)));
-  if (!blankPrior && !sameSourceExpansion && (!current ? !isDeepStrictEqual(before, prior) : !rechecked || current.url !== source.url ||
+  // The municipal public object-information catalogue independently
+  // names the same hall, with the exact incumbent 25 m length. Permit
+  // only this source transfer from the original guarded municipal rule
+  // (whose ordinary rechecks may already have advanced its timestamp).
+  const sorOdalMunicipalBookingPage = section.id === "no-sor-odal-svommehall" &&
+    section.website === "https://www.sor-odal.kommune.no/kultur-idrett-fritid/idrett-og-aktivitetstilbud/svommehallen/" &&
+    section.address === "Skolevegen 8, 2100 Skarnes" &&
+    current?.url === section.website && source.url === "https://booking.sor-odal.kommune.no/objektinformation.aspx?objekt=20" &&
+    review.digest === "0ad6b109c82fd3d045ad500d1b22ce112072c94ea65929e4914bc0a7b2c5f4cb" &&
+    Date.parse(current.checkedAt) >= Date.parse("2026-12-30T04:22:07.752Z") &&
+    Date.parse(current.checkedAt) <= Date.parse(source.checkedAt) &&
+    isDeepStrictEqual(before,[{name:"Svømmebasseng",length:25}]) &&
+    isDeepStrictEqual(prior,before) &&
+    isDeepStrictEqual(next,[{name:"Svømmebasseng",length:25,width:12.5,depth:[0.9,2.35]}]);
+  if (!blankPrior && !sameSourceExpansion && !sorOdalMunicipalBookingPage && (!current ? !isDeepStrictEqual(before, prior) : !rechecked || current.url !== source.url ||
       !(Date.parse(current.checkedAt) >= Date.parse(review.checkedAt)) ||
       !(Date.parse(current.checkedAt) <= Date.parse(source.checkedAt)) ||
       !isDeepStrictEqual(before, next))) return false;

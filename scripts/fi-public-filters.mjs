@@ -717,6 +717,8 @@ export const publicFilters = [
     {h1:"Uimakoulut ja vauvauinti Impivaarassa",
      url:"https://www.turku.fi/impivaaran-uimahalli/uimakoulut-ja-vauvauinti-impivaarassa",
      amenities:{},
+     sourceTitle:"Uimakoulut ja vauvauinti Impivaarassa | Turku.fi",
+     temporaryAbsenceThrough:{babysim:"2027-01-31"},
      absent:{babysim:/Vauvauintia ja aikuisten uimakouluja ei valitettavasti remontin aikana pystytä järjestämään/u}},
     {h1:"Pools, water games, and diving times in Impivaara",
      url:"https://www.turku.fi/en/impivaara-swimming-centre/pools-water-games-and-diving-times-impivaara",

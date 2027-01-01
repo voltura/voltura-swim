@@ -1,0 +1,54 @@
+import {readFileSync} from "node:fs";
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {applyFinnishVisitorFacts} from "../scripts/fi-visitor-facts.mjs";
+import {finnishVisitorReviews} from "../scripts/fi-reviewed-visitor-facts.mjs";
+const fi=JSON.parse(readFileSync(new URL("../public/pilots/fi/catalog.v1.json",import.meta.url),"utf8"));
+const review=finnishVisitorReviews.find(r=>r.section==="fi-karhulan-uimahalli");
+const entry=review.entries.find(e=>e.amenities?.divingTower);
+const now="2027-01-01T10:18:00Z";
+test("Karhula physical tower evidence is scoped to the retained post-renovation structure, not guaranteed jumping use",()=>{
+  const facility=structuredClone(fi.facilities.find(f=>f.id===review.section)),s=facility.sections[0];
+  // The actual 09:54 catalogue has no tower field; reproduce that shape.
+  delete s.amenities.divingTower;
+  const other=structuredClone(s.amenities),pools=structuredClone(s.pools);
+  applyFinnishVisitorFacts({market:"fi",facilities:[facility]},now);
+  assert.equal(s.amenities.divingTower.available,true);
+  assert.equal(s.amenities.divingTower.source.url,entry.url);
+  assert.match(s.amenities.divingTower.note,/vuonna 2024.*3 m/u);
+  assert.match(s.amenities.divingTower.note,/peruskorjauksen jälkeen/u);
+  assert.match(s.amenities.divingTower.note,/Tarkista henkilökunnalta/u);
+  assert.deepEqual(s.pools,pools);
+  const next=structuredClone(s.amenities);delete next.divingTower;assert.deepEqual(next,other);
+  const unchanged={available:false,source:{url:review.entries[1].url,checkedAt:"2027-01-01T10:15:00Z"}};
+  s.amenities.divingTower=structuredClone(unchanged);
+  applyFinnishVisitorFacts({market:"fi",facilities:[facility]},now);assert.deepEqual(s.amenities.divingTower,unchanged);
+  delete s.amenities.divingTower;s.address="Wrong venue";
+  applyFinnishVisitorFacts({market:"fi",facilities:[facility]},now);assert.equal(s.amenities.divingTower,undefined);
+});
+test("completed Havu/Pihka outdoor cooling terraces stay scoped to the smoke-sauna venue",()=>{
+  const r=finnishVisitorReviews.find(r=>r.section==="fi-kuusijarven-saunat-vantaa");
+  const e=r.entries.find(e=>e.amenities?.relaxArea);
+  const f=structuredClone(fi.facilities.find(f=>f.id===r.section)),s=f.sections.find(s=>s.id===r.section);
+  const winter=structuredClone(fi.facilities.find(f=>f.id==="fi-kuusijarven-talviuimapaikka"));
+  const at="2027-01-01T10:25:00Z";
+  delete s.amenities.relaxArea;delete winter.sections[0].amenities.relaxArea;
+  applyFinnishVisitorFacts({market:"fi",facilities:[f,winter]},at);
+  assert.equal(s.amenities.relaxArea.available,true);assert.equal(s.amenities.relaxArea.source.url,e.url);
+  assert.match(s.amenities.relaxArea.note,/Havu- ja Pihka/u);assert.match(s.amenities.relaxArea.note,/ei erillistä talviuintipaikkaa tai pelkkää sähkösaunalippua/u);
+  assert.equal(winter.sections[0].amenities.relaxArea,undefined);
+  delete s.amenities.relaxArea;s.name="Other sauna";
+  applyFinnishVisitorFacts({market:"fi",facilities:[f]},at);assert.equal(s.amenities.relaxArea,undefined);
+});
+test("Sastamala's beach restriction is explicit at Vammala, not Kiikoinen",()=>{
+  const r=finnishVisitorReviews.find(r=>r.section==="fi-vammalan-rantasauna-sastamala");
+  const e=r.entries.find(e=>e.scopedNote?.includes("ei ole julkinen uimaranta"));
+  const f=structuredClone(fi.facilities.find(f=>f.id===r.section)),s=f.sections.find(s=>s.id===r.section);
+  const k=structuredClone(fi.facilities.find(f=>f.id==="fi-kiikoisten-rantasauna-sastamala"));
+  const at="2027-01-01T10:29:00Z";
+  applyFinnishVisitorFacts({market:"fi",facilities:[f,k]},at);
+  const str=JSON.stringify(s);
+  assert.match(str,/uimaranta on yleisön käytössä vain yleisövuorojen aikana/u);
+  assert.ok(str.includes(e.url));
+  assert.doesNotMatch(JSON.stringify(k),/Vammalan rantasaunan uimaranta on yleisön käytössä vain/u);
+});

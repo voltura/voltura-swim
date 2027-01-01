@@ -38,6 +38,10 @@ const rules=new Map([
     panelTitle:"Entréavgift",
     proofs:["Avgiften gäller under alla tider då simhallen är öppen för allmänheten och gäller dig som vill nyttja dusch, bastu och/eller bad (morgonsim, allmänbad, motionssim och lovbad). Föräldrar/vårdnadshavare som inte använder bad/dusch/bastu betalar inte inträde.","Betalning via swish eller digital banköverföring. Betalningsinfo finns i simhallen."],
     note:"Föräldrar och vårdnadshavare som inte använder bad, dusch eller bastu betalar ingen entré. Betalning sker med Swish eller digital banköverföring; betalningsinformation finns i simhallen.",link:"Besöks- och betalningsregler för Övertorneå simhall"}],
+  ["ekobadet-overtornea",{name:"Ekobadet",operator:"Övertorneå kommun",code:"2518",address:"Matarengivägen 62",environment:"outdoor",site:overtornea+"#ekobadet",url:overtornea,
+    h1:"Öppettider",region:"#ekobadet",headingPattern:/^Ekobadet(?: OBS! STÄNGT FÖR SÄSONGEN!)?$/u,
+    proofs:["Utebassängen Ekobadet finns vid hembygdsmuseet och campingen i Övertorneå.","Vi tar emot kort, swish och kontanter som betalmetod på Ekobadet. Ifall möjligt, önskar vi att alla som kan använder kort eller swish i första hand."],
+    note:"Kommunens senast publicerade betalningsinformation för sommaröppna Ekobadet anger kort, Swish och kontanter; i första hand önskas kort eller Swish. Se kommunens aktuella säsongsinformation före besök.",link:"Besöks- och betalningsinformation för Ekobadet"}],
   ["medley-skarblackabadet",{name:"Skärblackabadet",operator:"Medley",code:"0581",municipality:"Norrköping",address:"Mosstorpsvägen 56",environment:"indoor",site:"https://www.medley.se/skarblackabadet/",url:"https://www.medley.se/skarblackabadet/infor-besoket/",
     h1:"Inför besöket på Skärblackabadet",region:"main article",heading:"Regler - badsäkerhet",
     proofs:["Max 2 barn 0-11 år per betalande, ombytt och simkunnig vuxen.","Barn under 12 år måste, oavsett simkunnighet, alltid ha sällskap av ombytt, simkunnig och betalande vuxen. För att kunna upprätthålla säkerheten för våra gäster i våra anläggningar har personalen rätt att begära att gäst kan styrka sin ålder via legitimation eller av medföljande förälder. Personalen har även rätt att kontrollera att gäst uppfyller den simkunnighet som krävs för att få bada själv. För att få bada själv i våra anläggningar måste man ha fyllt 12 år och vara simkunnig. Simkunnig innebär att man kan simma 200 meter sammanhållande.","Alla icke simkunniga över 12 år ska medföljas av ansvarig simkunnig betalande vuxen.","På vår anläggning går det att betala med kort, Swish eller våra presentkort"],
@@ -80,7 +84,7 @@ export function verifyPublicVisitorGuidance(id,html){
   let scope=$(r.region);
   if(r.cardTitle)scope=scope.filter((_,el)=>$(el).find("a,button").toArray().some(x=>normal($(x).text())===r.cardTitle));
   if(r.panelTitle)scope=scope.filter((_,el)=>$(el).find("a,button").toArray().some(x=>normal($(x).text())===r.panelTitle));
-  if(r.heading)scope=scope.filter((_,el)=>$(el).find("h2,h3,h4").toArray().some(x=>normal($(x).text())===r.heading&&(!r.sectionHeading||$(x).attr("id")===r.sectionHeading)));
+  if(r.heading||r.headingPattern)scope=scope.filter((_,el)=>$(el).find("h2,h3,h4").toArray().some(x=>(r.headingPattern?r.headingPattern.test(normal($(x).text())):normal($(x).text())===r.heading)&&(!r.sectionHeading||$(x).attr("id")===r.sectionHeading)));
   if(scope.length!==1)throw Error("Changed visitor guidance scope");
   let rows=scope.find("p,td,li").toArray().map(x=>normal($(x).text()));
   if(["Utomhusbassäng","Utomhuspoolen"].includes(r.heading)||r.heading?.startsWith("Här kan du bada")){

@@ -210,7 +210,10 @@ function identity(v,facility,s) {
     s.memberSwimming||s.statusRequired||s.outdoorStatusRequired||s.closure||s.holidays?.length!==0||s.notices?.length!==0||
     s.sources.specialHours||s.pools.some(p=>p.restricted||p.swimLength!==undefined||(p.quantity??1)!==1)) return false;
   return spaSide ? s.spaSource===expected && s.spaName===spa.name &&
-      (s.pools.length===0||same(poolSig(s.pools),spaPoolList)) :
+      (s.pools.length===0||same(poolSig(s.pools),spaPoolList)||
+        s.sources.poolMeasurements?.url==="https://cdn.bornholm.dk/bornholmsregionskommune/Media/639046682677283241/godkendelse-griffen-spahotel.pdf" &&
+        same(poolSig(s.pools),[["Varmtvandspool","leisure",8.5],...spaPoolList.slice(1)]) &&
+        s.pools[0].width===4 && same(s.pools[0].depth,[1.22,1.32])) :
     !s.spaSource && s.pools[0]?.lanes===10 && s.pools[0]?.lanesSource?.url===federation &&
       (same(poolSig(s.pools),holPoolList.slice(0,1))||same(poolSig(s.pools),holPoolList));
 }

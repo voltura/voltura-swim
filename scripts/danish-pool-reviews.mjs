@@ -2,6 +2,25 @@ import { danishFederationPoolReviews } from "./danish-federation-pool-reviews.mj
 
 // Individual basin details as shown on the operator page at the listed review date.
 export const danishPoolReviews = [
+  // The regional municipal active 19 November 2021 revised permit
+  // documents the indoor rectangular warm pool (pp. 13–14). Current
+  // operator experiences article reviewed 2027-01-01T10:23:41.381Z
+  // (12b70f2b7098d877fc0316770e317e32d532db7b6954fc6ff4317b29ea9cce6c)
+  // confirms this indoor basin; the 2026 press release explicitly
+  // distinguishes its outdoor rebuild. No outdoor geometry or permit
+  // temperature category is a present-day operating temperature.
+  {
+    sectionId:"dk-griffen",website:"https://bornholmhotels.dk/griffen-spa-hotel/spa-wellness/priser/",
+    destination:["Griffen Spa","Bornholm Hotels","400","Griffen Spa","Ndr. Kystvej 34, 3700 Rønne","indoor",true],
+    url:"https://cdn.bornholm.dk/bornholmsregionskommune/Media/639046682677283241/godkendelse-griffen-spahotel.pdf",
+    checkedAt:"2027-01-01T10:22:56.659Z",pdfPage:14,
+    digest:"188867d936d11f132c9f77782621c4593b7f619669b1fdd299e8a85823e8902c",
+    geometryPriorSource:{url:"https://bornholmhotels.dk/griffen-spa-hotel/spa-wellness/oplevelser-i-spaen/",checkedAt:"2026-12-11T11:13:00.000Z"},
+    geometryPrior:[{name:"Varmtvandspool",kind:"leisure"},{name:"Koldtvandsbrønd",kind:"leisure"},{name:"Udendørs jacuzzi",kind:"leisure"}],
+    pools:[{name:"Varmtvandspool",kind:"leisure",measuredLength:8.5,width:4,depth:[1.22,1.32],proof:"2021 revideret godkendelse, indendørs varmtvandsbassin: 4,0 x 8,5 m, dybde 1,22–1,32 m"},
+      {name:"Koldtvandsbrønd",kind:"leisure"},{name:"Udendørs jacuzzi",kind:"leisure"}],
+  },
+
   {
     sectionId:"dk-skodsborg",website:"https://skodsborg.dk/spaoplevelser-spa-day/",
     destination:["Kurhotel Skodsborg Spa","Kurhotel Skodsborg","230","Kurhotel Skodsborg Spa","Skodsborg Strandvej 139, 2942 Skodsborg","mixed",false],
