@@ -294,6 +294,31 @@ export const nordicScopedPhysical118Reviews=[
     amenityGuidance:{gym:"Afmörkuð náttúruböð á Hraunsnefi voru byggð 2025 með jarðhitabaði, köldu keri, grunnu baðsvæði, sánu og móttöku- og búningsaðstöðu, ekki sérstakri líkamsræktarstöð. Hótel, veitingastaður, bú og önnur útivist eru aðskilin; þetta segir ekkert um opnun.",divingTower:"Í núverandi afmörkuðum náttúruböðum Hraunsnefs eru heitt jarðhitabað, kalt ker og grunnt baðsvæði. Enginn sérstakur fastur stökkturn eða stökkpallur er hluti af þessari baðaðstöðu. Þetta segir ekkert um öryggi við sund eða köfun eða um aðra aðstöðu utan baðsvæðisins."},
   },
 
+  // 127 Grettislaug and Jarlslaug on Reykjaströnd, not Reykhólar.
+  // Current native regional operator entry identifies two natural hot
+  // pots, separate café/guesthouse/camping at Reykir:
+  // https://www.northiceland.is/en/food-accommodation/camping/camping/reykir-reykjastrond-guesthouse
+  // 22:59:34.481Z SHA874a25ff46201b3cfe82e9ac406772a538e17e37456509bf6e20f02a19922b81.
+  // Current independent historical site verification Sep2026 explicitly
+  // confirms 1992 rebuilt stone basin:
+  // https://www.islandihnotskurn.is/place/grettislaug native 22:59:47.079Z
+  // SHA43dbb24af80aad76b69210f71d499167d33a30683f86b2e4901221d8efa0f9a8.
+  // Independent current contextual source https://amazingiceland.is/destination/grettislaug-at-reykir/
+  // 22:59:35.077Z SHAb36fa3ec18bc6f3d8d2b347424364bc871ed4be6164c4168c479d4d36a269332.
+  // Shower/changing detail conflicting and ongoing work possible; short
+  // Mar31 review. No claims about those facilities or operation/safety.
+  {
+    sectionId:"is-grettislaug-reykjastrond",
+    destination:["Grettislaug og Jarlslaug á Reykjaströnd","Grettis Café","5716","Grettislaug og Jarlslaug á Reykjaströnd","Reykir, Reykjaströnd, 551 Sauðárkrókur","outdoor",false],
+    website:"https://www.northiceland.is/en/experiences/bathing-wellness/geothermal-baths/reykir-reykjastrond-guesthouse",
+    url:"https://www.gocampers.is/nature/hot-springs/grettislaug-geothermal-pool/",
+    checkedAt:"2027-01-01T22:59:32.678Z",digest:"a0f10c7c286a2cf3ee4c23166f80b801b4b806354a93d3bc2966a92794b67112",
+    poolNames:["Grettislaug","Jarlslaug"],scopedPhysical118:true,validTo:"2027-03-31",until:"2027-04-01T00:00:00Z",
+    prior:{gym:blank,divingTower:undefined},absent:["gym","divingTower"],
+    amenities:{gym:"no showers or extra spa facilities",divingTower:"no showers or extra spa facilities"},
+    amenityGuidance:{gym:"Við afmarkaða baðstaðinn Grettislaug og Jarlslaug á Reykjaströnd eru tvær litlar hlaðnar heitar setlaugar við sjóinn, ekki sérstök líkamsræktarstöð. Kaffihús, gisting og tjaldstæði eru sérstök þjónusta á Reykjum. Þetta segir ekkert um opnun eða búnings- og sturtuaðstöðu.",divingTower:"Grettislaug og Jarlslaug á Reykjaströnd eru tvær litlar hlaðnar heitar setlaugar við sjóinn. Enginn sérstakur fastur stökkturn eða stökkpallur er hluti af þessu afmarkaða baðsvæði; þetta segir ekkert um öryggi við sund eða köfun, eða um náttúrulegt vatn utan baðsvæðisins."},
+  },
+
 ];
 const byId=Map.groupBy(nordicScopedPhysical118Reviews,r=>r.sectionId);
 export function recordNordicScopedPhysical118(section,review,source){
