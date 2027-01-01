@@ -155,6 +155,27 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
           assert.ok(Date.parse(superseding.checkedAt)>Date.parse(checkedAt));
         }
         const expected = superseding ?? entry;
+        // This archived fixture deliberately strips Saari's independent
+        // temperature to test geometry alone, while Karhula still has the
+        // old 7°C cold pool. Neither matches the new exact cool inventory.
+        // The separate current-configuration tests prove both negative
+        // answers with the current independent basin temperatures.
+        if (key === "hotTub" && expected.negativeProofThrough === "2027-06-30" &&
+            ((section.id === "fi-saaren-uimahalli" && expected.checkedAt === "2027-01-01T11:52:01.116Z") ||
+             (section.id === "fi-karhulan-uimahalli" && expected.url === "https://www.suomi.fi/palvelut/palvelupiste/karhulan-uimahalli-kotkan-kaupunki/7e06efb5-bd57-492e-820a-f35450a5912f"))) {
+          if (section.id === "fi-saaren-uimahalli") {
+            assert.equal(section.pools[0].name, "Pääallas");
+            assert.equal(section.pools[0].length, 12.5);
+            assert.equal(section.pools[0].temperature, undefined);
+            assert.equal(section.pools[0].temperatureSource, undefined);
+          } else {
+            const cold = section.pools.find(p => p.name === "Kylmävesiallas");
+            assert.deepEqual(cold.temperature, [7,7]);
+            assert.deepEqual(cold.temperatureSource, {url:"https://www.kotka.fi/vapaa-aika/liikunta/uimahallit/karhulan-uimahalli/",checkedAt:"2026-12-12T12:25:00.000Z"});
+          }
+          assert.deepEqual(section.amenities[key], {available:null}, section.id);
+          continue;
+        }
         assert.equal(section.amenities[key].available, expected.amenities[key], section.id);
         assert.equal(section.amenities[key].note, expected.amenityNotes?.[key], section.id);
         assert.equal(section.amenities[key].guidance, key === "classes" ? expected.classGuidance : expected.amenityNotes?.[key], section.id);

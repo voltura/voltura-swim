@@ -3127,4 +3127,14 @@ export const swimOrganiserReviews = [
     digest:"42f85cc151aa83a2ee4aee1006630ae50969737ef622de6ea5cf69f1ca0ccbae",proof:alhedeConventusProof,
     guidance:"Karup–Kølvrå Idrætsklub udbyder holdet Far/Mor & Barn for 0–3-årige i det lille bassin i Alhedehallernes svømmehal i Frederiks, med vandtilvænning gennem leg og øvelser. Den oplyste sæson er 1. september 2026–16. marts 2027, tirsdag kl. 17.00–17.40, og sæsonprisen er 550 kr. Kontakt klubben om barnets minimumsalder, resterende sæson, pris og tilmelding; ikke almindelig offentlig svømning eller garanti for plads.",
   },
+
+  {
+    market:"dk",facilityId:"dk-oebro-hallen",sectionId:"dk-oebro-hallen-kurbad",key:"babysim",available:false,
+    destination:["Øbro-Hallen","Københavns Kommune","101","Øbro-Hallens Kurbad","Gunnar Nu Hansens Plads 3, 2100 København Ø","indoor",true],
+    website:"https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/oebro-hallen/spa",
+    url:"https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/oebro-hallen/kurbad",checkedAt:"2027-01-01T11:47:51.209Z",validTo:"2027-06-30",
+    digest:"a8f04aa364ef6c57dc3984409a3c88fce8df4402b3a0f462440b18812a91ddaa",
+    proof:"Øbro-Hallens kurbad tilbyder en række muligheder for afslapning, forkælelse og stimulering af sanserne. Du skal være mindst 15 år.",
+    guidance:"Øbro-Hallens særskilte Kurbad har ifølge Københavns Kommune minimumsalder 15 år. Babysvømning er derfor ikke en mulighed i kurbadets almindelige adgang. Alderskravet gælder ikke automatisk resten af Øbro-Hallen eller dens særskilte svømmetilbud; se hallens egne oplysninger for børn.",
+  },
 ];

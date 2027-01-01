@@ -1,6 +1,10 @@
+import {sauna85RestReviews,readSauna85Rest} from "./danish-sauna85-rest-source.mjs";
+import {oebroKurbadMap,readOebroKurbadMap} from "./danish-oebro-kurbad-map.mjs";
+import {samsoRestPhoto,readSamsoRest} from "./danish-samso-rest-source.mjs";
 import {ringkoebingAccessUrl,readRingkoebingAccess} from "./danish-ringkoebing-access-source.mjs";
 import {slotsoebadetRestUrl,readSlotsoebadetRest} from "./danish-slotsoebadet-rest-source.mjs";
 import {kokkedalRestUrl,readKokkedalRest} from "./danish-kokkedal-rest-source.mjs";
+import { earthLagoonVisiblePriceFingerprint } from "./iceland-earth-lagoon-visible-prices.mjs";
 import { vokVisiblePriceFingerprint } from "./iceland-vok-visible-prices.mjs";
 import {olafsfjordurRampUrl,readOlafsfjordurRamp} from "./iceland-olafsfjordur-ramp.mjs";
 import {agerskovSupplierUrl,agerskovSupplierFingerprint} from "./danish-agerskov-supplier.mjs";
@@ -113,6 +117,8 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     if(rule.tysvertunetAccess===true&&rule.url===tysvertunetAccessUrl)page.readDocument=readTysvertunetAccess;
     if(rule.lustrabadetAccess===true&&rule.url===lustrabadetAccessUrl)page.readDocument=readLustrabadetAccess;
     if(rule.solabadetRamp===true&&rule.url===solabadetAccessUrl)page.readDocument=readSolabadetRamp;
+    if(rule.sauna85Rest===true&&sauna85RestReviews.some(r=>r.url===rule.url))page.readDocument=readSauna85Rest;
+    if(rule.samsoRest===true&&rule.url===samsoRestPhoto)page.readDocument=readSamsoRest;
     if(rule.ringkoebingAccess===true&&rule.url===ringkoebingAccessUrl)page.readDocument=readRingkoebingAccess;
     if(rule.slotsoebadetRest===true&&rule.url===slotsoebadetRestUrl)page.readDocument=readSlotsoebadetRest;
     if(rule.kokkedalRest===true&&rule.url===kokkedalRestUrl)page.readDocument=readKokkedalRest;
@@ -127,6 +133,7 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     if(rule.url===hobroPricePoster&&rule.imagePoster===true)page.readDocument=readHobroTariffPoster;
     if(rule.imagePoster===true&&herningPricePosters.includes(rule.url))page.readDocument=readHerningTariffPoster;
     if (rule.pdfPage) page.readDocument = rule.url === mariebadPdf ? readMariebadPoolGuide : rule.url === vejleTariffUrl ? readVejleTariffDocument : rule.url === roedbyTariffUrl ? readRoedbyTariffDocument : rule.url === aalborgTariffUrl ? readAalborgTariffDocument : readNordicVisitorDocument;
+    if(rule.oebroKurbadMap===true&&rule.url===oebroKurbadMap)page.readDocument=readOebroKurbadMap;
     if(rule.url===hvidovreTariffUrl&&rule.pdfPage===9)page.readDocument=readHvidovreTariff;
     if(rule.heidarborgPhysicalGeometry&&rule.url===heidarborgGeometryUrl)page.readDocument=readHeidarborgGeometry;
     if(rule.hrunalaugPhysicalGeometry&&rule.url===hrunalaugGeometryUrl)page.readDocument=readHrunalaugGeometry;
@@ -251,7 +258,7 @@ export function applyNordicReviewedArticle(page, section, data, checkedAt) {
     ? createHash("sha256").update(data).digest("hex")
     : agerskov ? agerskovSupplierFingerprint(data,page.url).digest : reviewedArticleFingerprint(data, page.url).digest;
   if (page.sectionId !== section.id || page.rules.some(rule => rule.sectionId !== section.id ||
-      rule.url !== page.url || !matchesReviewedArticleDigest(rule, registry ? registeredPoolDigest(data,rule.registryId) : rule.gardabaerTariff2027 ? gardabaer2027TariffDigest(data,page.url) : rule.vokVisibleTariff === true ? vokVisiblePriceFingerprint(data,page.url).digest : digest, checkedAt) ||
+      rule.url !== page.url || !matchesReviewedArticleDigest(rule, registry ? registeredPoolDigest(data,rule.registryId) : rule.gardabaerTariff2027 ? gardabaer2027TariffDigest(data,page.url) : rule.vokVisibleTariff === true ? vokVisiblePriceFingerprint(data,page.url).digest : rule.earthVisibleTariff === true ? earthLagoonVisiblePriceFingerprint(data,page.url).digest : digest, checkedAt) ||
       rule.from && !(Date.parse(checkedAt) >= Date.parse(rule.from)) ||
       rule.until && !(Date.parse(checkedAt) < Date.parse(rule.until)) ||
       !matchesReviewWebsite(section, rule.website ?? rule.url) || !matchesHustadvikaArticleSection(rule.url,section) ||

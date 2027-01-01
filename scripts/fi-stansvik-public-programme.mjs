@@ -63,3 +63,49 @@ export function stansvikCurrentPool(bundleDigest=reviewedDigest){
     },
   };
 }
+
+// The public static price cards were visible on desktop, phone and tablet
+// in both languages on 1 January. A normal render with XHR/fetch disabled
+// also showed the same cards, so they are bound to this exact public bundle,
+// not an ephemeral booking quote or a dynamic availability result.
+export function stansvikWinterTicket(bundleDigest=reviewedDigest) {
+  const route=stansvikCurrentPool(bundleDigest);
+  const checkedAt="2027-01-01T12:00:21.389Z";
+  const old=[{title:"Yleinen saunavuoro ja avanto (1,5 h)",prices:["Kertalippu 15 €"],
+    terms:["Poikkeustapahtumien liput voivat olla erikseen."]}];
+  return {
+    section:stansvikIdentity.id,owner:stansvikIdentity.name,operator:"Stansvikin kartano",
+    code:stansvikIdentity.code,name:stansvikIdentity.name,website:url,address:stansvikIdentity.address,
+    environment:"mixed",url,checkedAt,through:"2027-05-02",
+    offers:old,
+    updated:[
+      {title:"Yleinen saunavuoro ja avanto (1,5 h)",scope:"Talvikausi 1.10.2026–2.5.2027",
+        prices:["Kertalippu 15 €"],terms:["Yleinen 1,5 h saunavuoro ja avanto. Uimapuku pakollinen; henkilökohtainen ovikoodi.",
+          "Poikkeustapahtumien liput voivat olla erikseen. Vapaa aika on tarkistettava erikseen."]},
+      {title:"Saunallinen talvikausikortti",scope:"1.10.2026–2.5.2027",prices:["299 €"],
+        terms:["Rajaton pääsy yleisille vuoroille koko talven; pukuhuone, lämmin suihku, sauna, juomavesi ja WC.",
+          "Henkilökohtainen käyttöoikeus; yksityisvaraukset voivat muuttaa yleisövuoroja."]},
+      {title:"Yksityinen sauna",scope:"Erikseen varattava 3 h",prices:["Alkaen 250 € / 3 h"],
+        terms:["Valitse aika kalenterista ja maksa verkossa. Ei yleisen saunavuoron kertalippu."]},
+    ],
+    matchesExactSection(section) {
+      return section.sources?.facts?.url===stansvikIdentity.facts&&section.location?.length===2&&
+        section.location.every((n,i)=>Number.isFinite(n)&&Math.abs(n-stansvikIdentity.point[i])<0.000001);
+    },
+    async read({url:address,html,checkedAt:observed,canStartSource,readPage}){
+      if(address!==url||typeof html!=="string"||typeof readPage!=="function"||
+          Date.parse(observed)<Date.parse(checkedAt)||!canStartSource())throw Error("Stansvik tariff read deferred");
+      // Reuse the already reviewed, exact public programme reader and
+      // shared source download; no alternate URL or booking writes.
+      const pages=await route.readPages({priorPage:async target=>target===url?html:
+        target===route.extraUrl?await readPage(target):undefined,canStartSource});
+      if(!canStartSource())throw Error("Stansvik tariff review deadline reached");
+      route.parse(pages[0],{url,checkedAt:observed},route.id,pages[1]);
+      return {url,checkedAt:observed,digest:createHash("sha256").update(pages[1]).digest("hex")};
+    },
+    verify(receipt,observed){
+      return receipt?.url===url&&receipt.checkedAt===observed&&Date.parse(observed)>=Date.parse(checkedAt)&&
+        receipt.digest===bundleDigest;
+    },
+  };
+}

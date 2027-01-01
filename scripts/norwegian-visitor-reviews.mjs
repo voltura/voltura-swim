@@ -6,6 +6,82 @@ import {fordeSaunaTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
 import {rjukanAccessUrl,rjukanAccessProof} from "./norwegian-rjukan-access.mjs";
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  // Current municipal facility inventory explicitly lists integrated
+  // bubble seating in the warm activity pool, distinct from the separate
+  // therapy and baby pools; the already reviewed basin inventory agrees.
+  {sectionId:"no-nes-svommehall",website:"https://www.nes.kommune.no/tjenester/kultur-og-aktivitet/nes-svommehall/",
+    destination:["Nes svømmehall","Nes kommune","3228","Nes svømmehall","Kjuushagen 9, 2150 Årnes","indoor",false],
+    url:"https://www.nes.kommune.no/tjenester/kultur-og-aktivitet/nes-svommehall/tilbud/fasiliteter-i-nes-svommehall/",checkedAt:"2027-01-01T12:05:07.119Z",
+    digest:"d7c88465685a0d4e481ad79ecf4407b1bc40144db2d14497874b682318c75b7e",
+    amenities:{hotTub:"Aktivitets basseng: Klatrevegg, Boblebenk, 1,2 meter dypt. 32-34C"},
+    amenityGuidance:{hotTub:"Nes kommune oppgir en integrert boblebenk i det varme aktivitetsbassenget, ikke et frittstående boblekar. Opplysningen gjelder ikke terapibassenget eller babybassenget. Avklar aktuell drift og bruk av funksjonen med badet."}},
+  // Clarify the nominal temperature without retiming the old visitor
+  // guidance or changing the independently recorded facility closure.
+  {sectionId:"no-ballangen-svommehall",website:"https://www.narvik.kommune.no/innbygger/tjenester/kultur-idrett-og-fritid/idrett-og-fritid/svommehaller/ballangen-svommehall/",
+    destination:["Ballangen svømmehall","Narvik kommune","1806","Ballangen svømmehall","Ørnåsveien 37","indoor",false],
+    url:"https://www.narvik.kommune.no/innbygger/tjenester/kultur-idrett-og-fritid/idrett-og-fritid/svommehaller/ballangen-svommehall/",checkedAt:"2027-01-01T12:01:49.898Z",
+    digest:"78ae8d0e6c6cfd3b1a40c759d07a98524c6a2037807730d07057781b491399d3",
+    supplementalVisit:{prior:{url:"https://www.narvik.kommune.no/innbygger/tjenester/kultur-idrett-og-fritid/idrett-og-fritid/svommehaller/ballangen-svommehall/",checkedAt:"2026-12-10T23:10:00.000Z"},
+      priorNotes:["I tillegg fellesbad siste laurdag i månaden. Sjå kommunen for unntak.","Kommunen oppgir vannet til 31 °C, uten å angi et bestemt basseng.","Treningssenteret I Godt Driv ligger i samme flerbrukshall, men drives separat. Trening og drop-in betales hos treningssenteret."],
+      proof:"STENGT: Ballangen svømmehall er stengt inntil videre (les pressemelding fra 15.12.26)",
+      note:"31 °C er kommunens oppgitte normale bassengtemperatur, ikke en aktuell måling. Svømmehallen er stengt inntil videre; ingen gjenåpningsdato er meldt."}},
+  // Current park operator identifies the dedicated sun-lounger and
+  // parasol rest area in Te Tonga; its separate rental page confirms
+  // that available free loungers are first-come, first-served.
+  {sectionId:"no-bo-sommerland",website:"https://www.sommarland.no/",
+    destination:["Bø Sommarland","Bø Sommarland","4020","Bø Sommarland","Bø Sommarland, Steintjønnvegen, Bø, Norge","outdoor",false],
+    url:"https://www.sommarland.no/hva-du-kan-gjore/omrader-i-parken/te-tonga",checkedAt:"2027-01-01T11:58:18.149Z",
+    digest:"fad13428561f964ac9d2380e18a6160d06c4816cbe4c35fd3ba3381172870b61",
+    amenities:{relaxArea:"I Te Tonga kan du låne solsenger og parasoller helt gratis. Området er også utstyrt med VIP-Cabanas til leie."},
+    amenityGuidance:{relaxArea:"I det sesongåpne uteområdet Te Tonga oppgir Bø Sommarland gratis utlån av solsenger og parasoller etter tilgjengelighet. VIP-cabanaer er et separat leietilbud. Dette er ikke et innendørs velværeområde; ingen garanti for nåværende åpning, møbler eller ledig plass."}},
+  // Separate municipal outdoor-basin page explicitly supplies sun
+  // loungers/chairs/tables in the summer area. The regional DMO
+  // independently identifies the sun loungers; its contrary nominal
+  // water temperature is not adopted here.
+  {sectionId:"no-hoyangerbadet",website:"https://www.hoyanger.kommune.no/hoyangerbadet/",
+    destination:["Høyangerbadet","Høyanger kommune","4638","Høyangerbadet","Hjetland 4, 6993 Høyanger","mixed",false],
+    url:"https://www.hoyanger.kommune.no/hoyangerbadet/fasilitetar/utebasseng.27793.aspx",checkedAt:"2027-01-01T11:56:26.960Z",
+    digest:"12fb53babd58cc06496c0ec38625eb8eafecc6db79444b5a607deec87716bff1",
+    amenities:{relaxArea:"Her finst solsenger og ein del stolar og bord ein kan nytte."},
+    amenityGuidance:{relaxArea:"Kommunen oppgir solsenger, stolar og bord i uteområdet. Utebassenget er sesongope om sommaren; kommunen annonserer opning, så sjekk aktuell sesong og tilgjenge. Innandørs kvilesone og møblering den enkelte dagen er ikkje stadfesta."}},
+  // Høyanger's municipal facility inventory explicitly names the
+  // integrated bubble seating in the separate warm therapy basin.
+  // Regional Visit Sognefjord also names the Boblekanten relaxation
+  // feature. Do not infer a separate tub or today’s operation.
+  {sectionId:"no-hoyangerbadet",
+    destination:["Høyangerbadet","Høyanger kommune","4638","Høyangerbadet","Hjetland 4, 6993 Høyanger","mixed",false],
+    url:"https://www.hoyanger.kommune.no/hoyangerbadet/",checkedAt:"2027-01-01T11:56:09.414Z",
+    digest:"9bd45049f3c3a37e714a53b7427c0c1cab767925e71197112ad8558a7b0e8fc1",
+    amenities:{hotTub:"Terapibasseng Her kan ein slappe av i 34 grader.Her er rullestolrampe og sittebenk med bobler."},
+    amenityGuidance:{hotTub:"Høyangerbadet oppgir ein integrert sittebenk med bobler i det varme terapibassenget. Dette er ikkje eit dokumentert frittståande boblekar; avklar aktuell drift og bruk av funksjonen med badet."}},
+  // Current owner describes its seasonal outdoor leisure space with
+  // sun loungers and green areas; the direct pool-area description also
+  // identifies parasols and seating at the same facility.
+  {sectionId:"no-jorekstad-fritidsbad",website:"https://jorekstad.no/",
+    destination:["Jorekstad Fritidsbad","Jorekstad Fritidsbad","3405","Jorekstad Fritidsbad","Jørstadmoveien 690, 2625 Fåberg","indoor",false],
+    url:"https://jorekstad.no/om-jorekstad/",checkedAt:"2027-01-01T11:55:26.236Z",
+    digest:"c541b4956d90f5f0ebed253521d8ad25f1276989d59a27e18937c360dfa71464",
+    amenities:{relaxArea:"spesielt i sommerhalvåret når uteområdet med solsenger og grøntområder også er åpent."},
+    amenityGuidance:{relaxArea:"Jorekstad beskriver et eget uteområde med solsenger og grøntområder ved sommeråpent bad. Utendørs og sesongavhengig; dagens åpning, møbler og servering må avklares, ingen innendørs hvileavdeling bekreftet."}},
+  // Saudahallen's operator explicitly identifies multiple bubble and
+  // massage functions in the distinct warm year-round outdoor leisure
+  // basin, also corroborated by the regional destination organisation.
+  // No standalone tub or specific operating/access condition implied.
+  {sectionId:"no-saudahallen",website:"https://saudahallen.no/",
+    destination:["Saudahallen","Saudahallen","1135","Saudahallen","Skulegata 23, 4200 Sauda","indoor",false],
+    url:"https://saudahallen.no/utebad-innebad/",checkedAt:"2027-01-01T11:51:04.639Z",
+    digest:"3d1771571606c5af093aaf1d15344fc3adef58af77031971f91cf079f78a393d",
+    amenities:{hotTub:"Ei trapp leder ned i helårs bassenget som er 1.2m dypt og inneholder både massasjedyser og bobler i forskjellige varianter."},
+    amenityGuidance:{hotTub:"Saudahallen oppgir flere boblefunksjoner og massasjedyser i det separate helårsbassenget ute. Det er en integrert funksjon i utebassenget, ikke et dokumentert frittstående boblekar. Sjekk aktuell funksjon, adgang og driftsinformasjon."}},
+  // Commissioned landscape architects describe the completed outdoor
+  // sun terraces. The current visitor page confirms own loungers may
+  // be brought; venue-provided loungers are explicitly unavailable.
+  {sectionId:"no-toyenbadet",website:"https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/toyenbadet/",
+    destination:["Tøyenbadet","Oslo kommune","0301","Tøyenbadet","Helgesens gate 90, 0563 Oslo","indoor",false],
+    url:"https://landskapsarkitektur.no/prosjekter/nye-toyenbadet",checkedAt:"2027-01-01T11:51:46.423Z",
+    digest:"1eaab32f8320a97c01d23fa3198d1c8f3a8924e9e8758f94f1413eebabe22d70",
+    amenities:{relaxArea:"Skråningen ned til badeplatået er utformet som gresskledde solterrasser."},
+    amenityGuidance:{relaxArea:"Ferdigstilt uteområde har gresskledde solterrasser. Oslo kommune oppga 1. januar 2027 at badet ikke har solsenger til utlån, men at du kan ta med din egen. Sesongavhengig uteområde; dette er ikke innendørs velværeavdeling, og dagens adgang og værforhold må avklares."}},
   // Current Badelandet operator expressly designates Stranda for
   // family relaxation; its 2026 historical article corroborates the
   // completed sandy beach with sun loungers. Outdoor seasonal rest

@@ -1,5 +1,15 @@
 // Individual basin details as shown on the operator page at the listed review date.
 export const norwegianPoolReviews = [
+  // Current operator and Bergen municipal bathing-site directory agree
+  // on the nominal temperature of this one heated 25m saltwater basin.
+  // Regional tourism describes 29 degrees in an older summary; the
+  // operator's own present stated nominal value is not a live reading.
+  {sectionId:"no-nordnes-sjobad",website:"https://nordnessjobad.no/",
+    destination:["Nordnes sjøbad","Nordnes sjøbad","4601","Nordnes sjøbad","Nordnesparken 30, 5005 Bergen","outdoor",false],
+    url:"https://nordnessjobad.no/om-nordnes-sjobad/",checkedAt:"2027-01-01T11:43:57.341Z",
+    digest:"c6c7ac57bf60c0f2022e3afd6aa7eada88f7095272dba52cd4cda25a14cb57d7",
+    pools:[{name:"25 m basseng",length:25,kind:"lap",temperatureApproximate:30,
+      proof:"Dette er et utendørs oppvarmet 25-meters saltvannsbasseng som holder deilige 30 grader"}]},
   // Current municipal inventory: exact four named school/public halls,
   // same historically recorded 25m main basin. Add only published widths
   // and depth limits, preserving independent admission, temperature and hours.
@@ -196,6 +206,15 @@ export const norwegianPoolReviews = [
     checkedAt:"2026-12-31T15:08:42.659Z",digest:"6bd6b2918769840e6c93a2b3bc4231243fc4803d2df24b757db97ce74eef3489",pdfPage:7,
     inventory:[],pools:[{name:"Svømmebasseng",kind:"lap",add:true,measuredLength:25,width:8.5,
       proof:"Ballangen svømmehall ble oppført i 2012 og består av en svømmeflate på 25 m x 8,5 m"}] },
+  // The current municipality describes this single existing basin's
+  // normal nominal temperature and explicitly reports indefinite closure.
+  // This is a published normal-operation figure, not a current reading.
+  {sectionId:"no-ballangen-svommehall",website:"https://www.narvik.kommune.no/innbygger/tjenester/kultur-idrett-og-fritid/idrett-og-fritid/svommehaller/ballangen-svommehall/",
+    destination:["Ballangen svømmehall","Narvik kommune","1806","Ballangen svømmehall","Ørnåsveien 37","indoor",false],
+    url:"https://www.narvik.kommune.no/innbygger/tjenester/kultur-idrett-og-fritid/idrett-og-fritid/svommehaller/ballangen-svommehall/",checkedAt:"2027-01-01T12:01:49.898Z",
+    digest:"78ae8d0e6c6cfd3b1a40c759d07a98524c6a2037807730d07057781b491399d3",
+    pools:[{name:"Svømmebasseng",kind:"lap",length:25,temperatureApproximate:31,
+      proof:"Med en behagelig vanntemperatur på 31 °C og tilrettelagte aktiviteter som babybad, aqua aerobic og voksensvømming"}]},
   // The November 2026 invitation identifies this exact pool and street.
   // Five competition lanes are not proof of total permanent lane inventory.
   { sectionId:"no-holmestrand-svommehall",website:"https://www.holmestrandif.no/svomming/",

@@ -85,3 +85,60 @@ test("Storuman dated physical sauna evidence is uniquely scoped with finite expi
   await refreshSwedishPdfAmenities([venue],new Map(),assert.fail,read,"2027-04-01T10:00:00Z","2027-04-01");
   assert.deepEqual(section.amenities.sauna,{available:null});
 });
+
+test("Övertorneå current spring allocation proves scoped classes, not other pool access or future seasons",async()=>{
+  const {overtorneaClassesReview:s,verifyOvertorneaClassesText}=await import("../scripts/swedish-amenity-pdf.mjs");
+  const pages=["SCHEMA ÖVERTORNEÅ SIMHALL HT. 2026 + VT. 2027; MÅNDAG TISDAG ONSDAG TORSDAG FREDAG LÖRDAG SÖNDAG; "+s.proof+"; Vattengympa 16:00-17:00",""];
+  assert.match(verifyOvertorneaClassesText(pages),/Vattengympa/u);
+  for (const value of [pages[0].replace("2027","2026"),pages[0].replace("ÖVERTORNEÅ","HEDENÄSET"),pages[0].replace("Vattengympa 16:00-17:00","Motionssim 16:00-17:00")]) {
+    assert.throws(()=>verifyOvertorneaClassesText([value,""]));
+  }
+  const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=s.destination;
+  const section={id:s.sectionId,name:sName,address,environment,reservationOnly,website:s.website,amenities:{classes:{available:null}}};
+  const sibling={...structuredClone(section),id:"hedenaset-simhall"};
+  const venue={id:s.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+  const at="2027-01-01T12:18:00Z";
+  assert.ok(swedishAmenityPages(venue,section,at.slice(0,10)).some(p=>p.url===s.url&&p.keys.includes("classes")));
+  assert.ok(!swedishAmenityPages(venue,sibling,at.slice(0,10)).some(p=>p.url===s.url));
+  assert.equal(await refreshSwedishAmenities([venue],new Map(),assert.fail,read,at,at.slice(0,10)),true);
+  const evidence={available:true,source:{url:s.url,checkedAt:s.checkedAt},validTo:s.validTo,guidance:s.guidance};
+  assert.deepEqual(section.amenities.classes,evidence);
+  assert.deepEqual(sibling.amenities.classes,{available:null});
+  const slot=weeklyReviewSlots([s.url]).get(s.url);
+  let later=new Date("2027-01-04T00:00:00Z");
+  while(reviewSlot(later.toISOString())!==slot)later=new Date(+later+1800000);
+  const stamp=later.toISOString();
+  let failed=false;
+  await refreshSwedishPdfAmenities([venue],new Map([[section.id,structuredClone(section)]]),async (url,format)=>{
+    assert.equal(url,s.url);assert.equal(format,"bytes");return Buffer.from("%PDF-synthetic");
+  },async (_,fn)=>{await assert.rejects(fn);failed=true;},stamp,stamp.slice(0,10));
+  assert.ok(failed);
+  assert.deepEqual(section.amenities.classes,evidence);
+  await refreshSwedishPdfAmenities([venue],new Map(),assert.fail,read,"2027-06-01T10:00:00Z","2027-06-01");
+  assert.deepEqual(section.amenities.classes,{available:null});
+});
+
+test("Östra named recurring association water exercise is scoped and expires without spring availability assumptions",async()=>{
+  const {ostraJokkmokkClassesReview:s,verifyOstraJokkmokkClassesText}=await import("../scripts/swedish-amenity-pdf.mjs");
+  const pages=Array(8).fill("");
+  pages[0]="Aktivitetskatalog Jokkmokk Höstterminen 2026";
+  pages[4]="Nivå 2 Aktiviteterna är bra lämpade för FaR deltagare i aktörernas ordinarie utbud. Alla ledare är inte FaR-utbildade. Nivå 3 Fysisk aktivitet på egen hand.";
+  pages[5]=s.proof+"; Motionsim 3";
+  assert.match(verifyOstraJokkmokkClassesText(pages),/Östra simhallen/u);
+  for (const [i,value] of [[0,pages[0].replace("2026","2025")],[4,pages[4].replace("Alla ledare","Deltagare")],[5,pages[5].replace("Östra simhallen","Kaitumgården")],[5,pages[5].replace("Vattengympa 2","Vattengympa 3")]]) {
+    const changed=[...pages];changed[i]=value;assert.throws(()=>verifyOstraJokkmokkClassesText(changed));
+  }
+  const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=s.destination;
+  const section={id:s.sectionId,name:sName,address,environment,reservationOnly,website:s.website,amenities:{classes:{available:null}}};
+  const sibling={...structuredClone(section),id:"kaitumbadet"};
+  const venue={id:s.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+  const at="2027-01-01T12:18:00Z";
+  assert.ok(swedishAmenityPages(venue,section,at.slice(0,10)).some(p=>p.url===s.url&&p.keys.includes("classes")));
+  assert.ok(!swedishAmenityPages(venue,sibling,at.slice(0,10)).some(p=>p.url===s.url));
+  assert.equal(await refreshSwedishAmenities([venue],new Map(),assert.fail,read,at,at.slice(0,10)),true);
+  const evidence={available:true,source:{url:s.url,checkedAt:s.checkedAt},validTo:s.validTo,guidance:s.guidance};
+  assert.deepEqual(section.amenities.classes,evidence);
+  assert.deepEqual(sibling.amenities.classes,{available:null});
+  await refreshSwedishPdfAmenities([venue],new Map(),assert.fail,read,"2027-04-01T10:00:00Z","2027-04-01");
+  assert.deepEqual(section.amenities.classes,{available:null});
+});

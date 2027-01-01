@@ -56,6 +56,104 @@ const lahtiExistingInventory = [
 
 const reviewedVisitorFacts = [
   ...lahtiExistingInventory,
+
+  {section:"fi-kuusamon-uimahalli",name:"Kuusamon uimahalli",code:"305",environment:"indoor",
+    address:"Kitkantie 42, 93600 KUUSAMO",website:"https://api.lipas.fi/v1/sports-places/505872",
+    entries:[
+      // City-authored regional public service profile identifies two
+      // ordinary basins: 25 m main 27.5 °C and children 28.5 °C.
+      // Manual bounded visible expanded-text block, exactly one match;
+      // 2027-01-01T12:06:09.587Z SHA256 a428e3a0381c8d86583e3fca51f41adee5c6947339707e15d6661bef60c1c075.
+      // Generic page fingerprint reads the collapsed summary, so keep
+      // the manual proof finite, not an automatically renewable digest.
+      // Active LIPAS v2 505872 event 2024-09-11 total290 m² =250+40,
+      // names main and teaching types, registry temperatures 28 and29.
+      // 2027-01-01T12:01:39.951Z SHA256 ecd6645587ce57ef1485e662ac3074b506a0f5e2cbec77b9f95b8a51d53bb8b4.
+      // Preserve current city-sourced independent temperatures27.5/28.5.
+      {url:"https://pohde.fi/hyvinvoinnin-tueksi/uimahalli-2/",sectionId:"fi-kuusamon-uimahalli",
+        checkedAt:"2027-01-01T12:06:09.587Z",negativeProofThrough:"2027-06-30",amenities:{hotTub:false},
+        amenityNotes:{hotTub:"Kuusamon kaupungin 1.1.2027 tarkistetussa Reittis-palvelukuvauksessa sekä LIPASin nykyisessä allasluettelossa on 25 m iso allas (kaupungin ilmoittama lämpötila 27,5 °C) ja lastenallas (28,5 °C). Erillistä lämmintä poreallasta tai poreammetta ei ole."}},
+    ]},
+  {section:"fi-korson-uimahalli",name:"Korson uimahalli",code:"092",environment:"indoor",
+    address:"Kisatie 29, 01450 VANTAA",website:"https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/korson-uimahalli",
+    entries:[
+      // Vantaa's current comparative indoor facility inventory explicitly
+      // identifies one 25 m basin; the current exact hall page confirms it.
+      // https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/korson-uimahalli
+      // 2027-01-01T11:57:16.326Z 71a62f8aaff2fb4736120574e2c3acca1eabb9a4ec41abcd0cffb1cceb6b0d0a.
+      // Active LIPAS v2 505857 event 2026-01-27 total/sole basin 200 m²,
+      // 28 °C. 2027-01-01T11:57:17.527Z SHA256
+      // 9839aeb2116be8ed5d73aa2297c716afffd3820a2055bd44c9dcee44dbce5c73.
+      // Current Korson facility only; planned permanent closure 31 March,
+      // no transfer to the future Elmon facility.
+      {url:"https://www.vantaa.fi/fi/vapaa-aika-ja-harrastukset/liikunta-ja-ulkoilu/sisaliikuntatilat",
+        checkedAt:"2027-01-01T11:57:15.871Z",digest:"051ee91c494dc03cc445708a742741475a7dbd20d6effb7cab7fda77e2dac89e",
+        sectionId:"fi-korson-uimahalli",negativeProofThrough:"2027-03-31",amenities:{hotTub:false},
+        amenityNotes:{hotTub:"Vantaan kaupungin nykyisten hallien allasluettelon ja LIPASin 1.1.2027 tarkistettujen tietojen mukaan Korson nykyisessä uimahallissa on yksi 25 m allas (28 °C). Erillistä lämmintä poreallasta tai poreammetta ei ole. Tieto koskee vain tätä maaliskuun lopussa suljettavaa hallia, ei tulevaa Elmon uimahallia."}},
+    ]},
+  {section:"fi-pirkkolan-uimahalli",name:"Pirkkolan uimahalli",code:"091",environment:"indoor",
+    address:"Pirkkolan metsätie 6, 00630 Helsinki",website:"https://palvelukartta.hel.fi/fi/unit/40774",
+    entries:[
+      // Official open city Service Map API exact unit/name/address explicitly
+      // states three pools; current city TPR inventory identifies each.
+      // https://tpr.hel.fi/TPRalusta/notification/info/3628/
+      // 2027-01-01T11:57:16.715Z b981eed21117a5c817a0a4fc41689b9a6b19e318ffe061d6318ed8de73e8785c.
+      // Active LIPAS v2 505943 event 2026-12-02, count3, total575 m²
+      // main400 at27, teaching112 at27, children63 at28. Existing city
+      // independent recorded temperatures 26/26/28 are not changed.
+      // 2027-01-01T11:57:17.544Z SHA256 946b3cd8ae9d721fe5b0a8b4c53f7c3b78f6fcacfb0ad4f77c8e9e381ea0142a.
+      // Direct bounded public Service Map JSON corroboration (unit 40774, exact
+      // owner, address and complete three pools), 2027-01-01T11:58:39.428Z SHA256:
+      // 97c334c1c4805724b6316721f86b45af105059177e519a0652a65dd5b6504191.
+      {url:"https://www.suomi.fi/palvelut/palvelupiste/pirkkolan-liikuntapuisto-uimahalli-helsingin-kaupunki-kulttuurin-ja-vapaa-ajan-toimiala/8e7d22cc-893a-49eb-b63b-3936741f162a",sectionId:"fi-pirkkolan-uimahalli",
+        checkedAt:"2027-01-01T12:01:02.425Z",digest:"d67e0767d912f989a52336bd07d573e8bafa32387477853cc27a5086742916f6",negativeProofThrough:"2027-06-30",amenities:{hotTub:false},
+        amenityNotes:{hotTub:"Helsingin kaupungin ja LIPASin 1.1.2027 tarkistettujen nykyisten allasluetteloiden mukaan Pirkkolan uimahallissa on kolme uima-allasta: isoallas, opetusallas ja lastenallas (kaupungin ilmoittamat lämpötilat 26, 26 ja 28 °C). Erillistä lämmintä poreallasta tai poreammetta ei ole. Tieto koskee uimahallia, ei erillistä kesäuintipaikkaa Plottia."}},
+    ]},
+  {section:"fi-vetelin-uimahalli",name:"Vetelin uimahalli",code:"924",environment:"indoor",
+    address:"Lehtisaarentie 9, 69700 Veteli",website:"https://api.lipas.fi/v1/sports-places/506006",
+    entries:[
+      // Owner's current exact complete swimming hall facility inventory:
+      // changing rooms, showers, saunas, large 25 m pool and small 7 m pool.
+      // Active LIPAS v2 506006 event 2024-09-12, total249 m² equals main200
+      // and teaching49, both 28 °C. 2027-01-01T11:57:17.576Z SHA256
+      // 205dfea9647bcdc86b1ee3054d4ed887247cc99e41315c09cb49648f6181ad1f.
+      {url:"https://veteli.fi/vapaa-aika-ja-matkailu/liikuntakeskus/",
+        checkedAt:"2027-01-01T11:58:21.606Z",digest:"81227e07b7289733111974b030f2330670e127186c6ecbc7c7ea5c232fdb3cf4",
+        sectionId:"fi-vetelin-uimahalli",negativeProofThrough:"2027-06-30",amenities:{hotTub:false},
+        amenityNotes:{hotTub:"Vetelin kunnan ja LIPASin 1.1.2027 tarkistetussa nykyisen hallin allasluettelossa on 25 m iso allas ja 7 m pikkuallas, molemmat 28 °C. Erillistä lämmintä poreallasta tai poreammetta ei ole."}},
+    ]},
+  {section:"fi-hervannan-uimahalli",name:"Hervannan uimahalli",code:"837",environment:"indoor",
+    address:"Torisevanraitti 7, 33720 TAMPERE",website:"https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala",
+    entries:[
+      // Current exact renovated venue and municipal public facility profile
+      // expressly describe one 25 m lap pool and children's pool.
+      // https://www.tampere.fi/kulttuuri-ja-museot/tampereen-kulttuuriraitit/hervanta-raitti/05-maanalainen-maailma-uimahalli
+      // 2027-01-01T11:55:37.258Z 9d4dfddc24e6fccb811cea7313a5f962a1907d38a5ffcee2500705ca0f696caf.
+      // Active LIPAS v2 505804 event 2024-09-12, total 350 m² exactly
+      // matched by main 300 m² 27 °C and children 50 m² 28 °C.
+      // 2027-01-01T11:55:38.249Z SHA256 63f1fe26a2943cdf5a9ba1c55dc65b028a3d5beca011295ea33b429fed029538.
+      {url:"https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/hervannan-uimahalli",
+        checkedAt:"2027-01-01T11:55:36.638Z",digest:"92dc67e44af0177373bfbda987122de29ed01093921390650799343be1202809",
+        sectionId:"fi-hervannan-uimahalli",negativeProofThrough:"2027-06-30",amenities:{hotTub:false},
+        amenityNotes:{hotTub:"Tampereen kaupungin 1.1.2027 tarkistettujen kohdesivujen ja LIPASin mukaan tässä nykyisessä hallissa on yksi 25 m kuntoallas (27 °C) sekä 10 m lastenallas (28 °C). Erillistä lämmintä poreallasta tai poreammetta ei ole."}},
+    ]},
+  {section:"fi-petreliuksen-uimahalli",name:"Petreliuksen uimahalli",code:"853",environment:"indoor",
+    address:"Ruiskatu 2, 20720 TURKU",website:"https://www.turku.fi/petreliuksen-uimahalli",
+    entries:[
+      // Current exact municipal programme describes the swimming basin (25 m,
+      // 27 °C). Municipality-authored PTV confirms the same current facility.
+      // https://www.suomi.fi/palvelut/palvelupiste/petreliuksen-uimahalli-turun-kaupunki/172783d3-8388-4c7a-9f73-0733c4248a72
+      // 2027-01-01T11:53:52.883Z 10a224f785ecaba8e5c6bd073189b4e053a6cd507a3fffd7f36c2b78ec5b62ec.
+      // Active LIPAS v2 sports-site 505939 event 2026-06-02, count one, total and
+      // single main pool area 250 m², temp27. 2027-01-01T11:55:38.337Z
+      // SHA256 55b1744cc2f5a7552340308bc31f6a931a60572ae134a1c8b78b6f8596b0cdc8.
+      {url:"https://www.turku.fi/petreliuksen-uimahalli/vesijumpat-petreliuksen-uimahallissa",
+        checkedAt:"2027-01-01T11:54:56.994Z",digest:"58ef1b8ea003f71e928f98527a99651e3ab42afe293d4f5df583207545fc44a6",
+        sectionId:"fi-petreliuksen-uimahalli",negativeProofThrough:"2027-06-30",amenities:{hotTub:false},
+        amenityNotes:{hotTub:"Turun kaupungin ja LIPASin 1.1.2027 tarkistettujen tietojen mukaan Petreliuksen uimahallissa on yksi 25 m uima-allas (27 °C). Erillistä lämmintä poreallasta tai poreammetta ei ole."},
+        scopedNote:"Turun kaupungin 23.12.2026 päivittämän ohjelman mukaan osa ohjatuista vesijumpista alkaa Petreliuksessa jälleen 11.1.2027: vesijumpat ma, ke ja to klo 19.30–20.15, reipas vesijuoksutreeni su klo 9–9.45. Paikat avautuvat varattaviksi edellisen viikon pe klo 17. Muut ryhmät käynnistyvät vasta Impivaaran allasalueen valmistuttua; tarkista ohjelma, maksut ja ilmoittautuminen kaupungilta."},
+    ]},
+
   {section:"fi-veteraanitalon-uima-allas",name:"Veteraanitalon uima-allas",code:"106",reservationOnly:true,
     environment:"indoor",address:"Asemakatu 42 A, 05900 Hyvinkää",website:"https://veteraanitalo.fi/tilat/",
     entries:[
@@ -130,6 +228,16 @@ const reviewedVisitorFacts = [
     environment:"indoor",address:"Luukkaankatu 51, 53300 Lappeenranta",
     website:"https://www.lappeenranta.fi/fi/palvelupaikat/lauritsalan-uimahalli",
     entries:[
+      // Current exact owner ordinary facility services list main and children;
+      // municipal new-resident comparative guide p19 lists the same two.
+      // Active LIPAS v2 505885 event2024-09-11 total370=315+55 m²,
+      // ordinary temperatures 26/27 °C. 2027-01-01T12:03:41.262Z SHA256
+      // f4a0669e32649a035cc186a789c8534608850f7891834eeda63cc5ed1fa505e2.
+      // No invariant water temperature asserted during separately arranged
+      // infant-swimming sessions; no impact on guided baby swimming.
+      {url:"https://www.lappeenranta.fi/fi/palvelupaikat/lauritsalan-uimahalli",checkedAt:"2027-01-01T12:03:40.714Z",
+        digest:"7513bef2ddbabbde3473a3ca0057c086fc090da48c6ed3f65df0e974a26d42c9",sectionId:"fi-lauritsalan-uimahalli",negativeProofThrough:"2027-06-30",
+        amenities:{hotTub:false},amenityNotes:{hotTub:"Lappeenrannan kaupungin ja LIPASin 1.1.2027 tarkistetuissa Lauritsalan uimahallin nykyisissä allasluetteloissa on 25 m iso allas ja lastenallas (LIPASin normaalitiedot 26 ja 27 °C). Erillistä lämmintä poreallasta tai poreammetta ei ole. Tämä ei koske vauvauinnin tai muiden erikseen järjestettyjen vuorojen mahdollisia lämpötilajärjestelyitä."}},
       // The exact 2026 visitor note still appears in the live collection
       // after its December events occurred. The current municipality page
       // instead announces separate January–April child swimming events.
@@ -614,6 +722,12 @@ const reviewedVisitorFacts = [
     environment: "indoor", address: "Akapohjantie 19, 59510 Saari",
     website: "https://parikkala.fi/vapaa-aika/liikunta-ja-hyvinvointipalvelut/liikuntapaikat/saaren-uimahalli-ja-kuntosali/",
     entries: [
+      // Current municipal site and exact public service point above describe one basin.
+      // LIPAS v2 sports-site 505935 active 2026-11-23: one pool, area 75 m², 27 °C.
+      // 2027-01-01T11:48:33.795Z SHA256 26eadc9fbbf79d8f419940cecb25493c6b7542a72229ce84c305b00d26b8ac53.
+      {url:"https://parikkala.fi/vapaa-aika/liikunta-ja-hyvinvointipalvelut/liikuntapaikat/saaren-uimahalli-ja-kuntosali/",checkedAt:"2027-01-01T11:52:01.116Z",
+        digest:"970a64cd1d00e226b044d147bda00d8da682fd750e29e311c00295468c9d9fc2",sectionId:"fi-saaren-uimahalli",negativeProofThrough:"2027-06-30",
+        amenities:{hotTub:false},amenityNotes:{hotTub:"Saaren uimahallin nykyisessä allasosastossa on kunnan ja LIPASin 1.1.2027 tarkistettujen tietojen mukaan yksi 12,5 × 6 m uima-allas (27–28 °C). Erillistä lämmintä poreallasta tai poreammetta ei ole."}},
       // The municipal public-service point describes the one 12.5 x 6 m
       // basin and its exact depth range. Keep its independent temperature
       // source as previously witnessed, not a side effect of geometry.
@@ -1118,6 +1232,13 @@ const reviewedVisitorFacts = [
     code: "091", environment: "indoor", address: "Isonnevantie 8, 00320 Helsinki",
     website: "https://syk.fi/palvelut/uimahalli/",
     entries: [
+      // The same adopted decision and school owner explicitly name both basins.
+      // https://syk.fi/palvelut/uimahalli/ 2027-01-01T11:52:17.760Z a485732dcf64ccf92b7cfb8c1eb7b299ff633707d0e9292928d8f41a590ba948.
+      // LIPAS v2 505802 active, count two, total 242 m² (200+42), both 27 °C.
+      // Checked 2027-01-01T11:52:18.256Z SHA256 8e668ea9240d5ed56616635d37c77f7de4c03afb58db21d433603cc8cfe0b8df.
+      {url:"https://paatokset.hel.fi/fi/asia/hel-2026-009691/e9517f0b-0bd6-c966-8eec-a2509e100007",checkedAt:"2027-01-01T11:52:17.046Z",
+        digest:"00257192a7ab06f7dc1a828587eacc71d12213355c919b3bf670e740c65fa534",sectionId:"fi-helsingin-suomalaisen-yhteiskoulun-uimahalli",negativeProofThrough:"2027-06-30",
+        amenities:{hotTub:false},amenityNotes:{hotTub:"Helsingin kaupungin joulukuun 2026 päätöksen ja koulun 1.1.2027 tarkistetun kohdesivun mukaan SYK:n uimahallissa on 25 m uima-allas ja harjoitteluallas (10,5 m). LIPASin nykyisissä tiedoissa molemmat ovat 27 °C. Erillistä lämmintä poreallasta tai poreammetta ei ole."}},
       { url: "https://syk.fi/palvelut/uimahalli/",
         checkedAt: "2026-12-30T04:25:53.568Z",
         digest: "a485732dcf64ccf92b7cfb8c1eb7b299ff633707d0e9292928d8f41a590ba948",
@@ -1207,6 +1328,12 @@ const reviewedVisitorFacts = [
     code: "616", environment: "indoor", address: "Onnintie 3, 07560 Pukkila",
     website: "https://www.pukkila.fi/hyvinvointi-ja-kulttuuri/liikuntapalvelut/vesiliikunta/",
     entries: [
+      // Current exact municipal owner explicitly one basic basin with water massage points.
+      // LIPAS v2 sports-site 621847 active 2026-12-01: count one, area 68.75 m², 28 °C.
+      // 2027-01-01T11:55:38.353Z SHA256 43f60ab9d2241b02fdf0be6bb4ddb46ff926a925ae19c8c8fa9c9aff1c3b0d6b.
+      {url:"https://www.pukkila.fi/asuminen-ja-ymparisto/kunnan-vuokratilat/onnin-sauna-ja-allasosasto/",checkedAt:"2027-01-01T11:52:18.060Z",
+        digest:"6fa0b06947adafe165d4800d2d2f9a9cf3881f693fdc17a8911fd55a2b0c3b2f",sectionId:"fi-hyvinvointikeskus-onnin-uima-allas",negativeProofThrough:"2027-06-30",
+        amenities:{hotTub:false},amenityNotes:{hotTub:"Onnin allasosastolla on 1.1.2027 tarkistettujen kunnan ja LIPASin tietojen mukaan yksi 12,5 × 5,5 m perusallas (28 °C), jonka yhteydessä on vesihierontapisteitä. Erillistä lämmintä poreallasta tai poreammetta ei ole; perusaltaan vesihierontapisteet ovat eri asia."}},
       { url: "https://www.pukkila.fi/hyvinvointi-ja-kulttuuri/liikuntapalvelut/vesiliikunta/",
         checkedAt: "2026-12-30T04:25:54.180Z",
         digest: "d36230de34785f620b726c5bfa760a3ef06a6ae8e90694790b4e861bba81d0d8",
@@ -1396,6 +1523,14 @@ const reviewedVisitorFacts = [
     code: "285", environment: "indoor", address: "Karhulantie 46, 48600 KARHULA",
     website: "https://api.lipas.fi/v1/sports-places/505837",
     entries: [
+      // Current municipal PTV Allasosasto lists exactly main, children's and cold pool.
+      // Current city owner corroboration previously checked 2027-01-01T10:14:14.654Z.
+      // Active LIPAS v2 505837 event 2026-12-16 count3, total397 m² =313+75+9.
+      // 2027-01-01T11:57:17.608Z SHA256 2dc63f10bbfae199a8be429fb1a3e682a9ae8cbc627113e4637db50012f4806f.
+      // Preserve current independent municipal temperatures 26.5/27/5 °C.
+      {url:"https://www.suomi.fi/palvelut/palvelupiste/karhulan-uimahalli-kotkan-kaupunki/7e06efb5-bd57-492e-820a-f35450a5912f",checkedAt:"2027-01-01T11:58:20.475Z",
+        digest:"490582e3028f05f5bf9c470ae0069d6b9cc59866907600d656838ab8bc077017",sectionId:"fi-karhulan-uimahalli",negativeProofThrough:"2027-06-30",
+        amenities:{hotTub:false},amenityNotes:{hotTub:"Kotkan kaupungin ja LIPASin 1.1.2027 tarkistettujen nykyisten allasluetteloiden mukaan Karhulan uimahallissa on 25 m uima-allas, lastenallas ja kylmäallas (kaupungin ilmoittamat lämpötilat 26,5, 27 ja 5 °C). Erillistä lämmintä poreallasta tai poreammetta ei ole."}},
       // Kotka's 2024 existing-facility inventory p.19 explicitly lists a
       // 3 m tower and 1 m springboard; this is pre-renovation evidence.
       // https://www.kotka.fi/wp-content/uploads/2024/12/Liikuntapaikkojen-palveluverkkoselvitys-ja-toimenpide_ehdotuksia-vuosille-2025_2030.pdf
@@ -1510,6 +1645,18 @@ const reviewedVisitorFacts = [
           { name: "Lastenallas", kind: "leisure", length: 8, temperature: [28, 28] },
           { name: "Kesäisin avoinna oleva ulkokahluuallas", kind: "leisure", temperature: [28, 28] },
         ] },
+      // Current municipal facility and FAQ explicitly identify the two indoor
+      // pools and seasonal round outdoor wading pool, temperatures 26/28/28
+      // (outdoor temperature stated while indoor hall is open).
+      // https://www.kauniainen.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/
+      // 2027-01-01T12:01:02.165Z 01ae4255f0e58f9caa2dd7769c874804f7c55b6f7d91cf517557293feb358c7b.
+      // Active LIPAS v2 505838 event2024-09-11 total476 m² equals main300,
+      // child56, seasonal outdoor child120. 2027-01-01T12:01:02.529Z SHA256
+      // e0d030098fbcf0c69a68487cd012fb2b70105dec5daf554bdb0edda27e659e45.
+      // Current FAQ overrides older registry temperatures; do not rewrite them.
+      {url:"https://www.kauniainen.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/usein-kysytyt-kysymykset/",checkedAt:"2027-01-01T12:01:02.229Z",
+        digest:"d6609746645cb44149eb43b87e23d2d6af6f559ab7fe049de48caf2036a34bb6",sectionId:"fi-kauniaisten-uimahalli",negativeProofThrough:"2027-06-30",
+        amenities:{hotTub:false},amenityNotes:{hotTub:"Kauniaisten kaupungin 1.1.2027 tarkistetuissa nykyisissä allastiedoissa on 25 m iso allas (26 °C), lastenallas (28 °C) sekä kesäisin käytettävä ulkokahluuallas (28 °C hallin ollessa auki). LIPASin nykyinen allasluettelo vahvistaa nämä kolme allasta. Erillistä lämmintä poreallasta tai poreammetta ei ole. Ulkoallas on kausiluonteinen kahluuallas."}},
       { url: "https://www.kauniainen.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/",
         checkedAt: "2026-12-30T04:25:54.600Z",
         digest: "01ae4255f0e58f9caa2dd7769c874804f7c55b6f7d91cf517557293feb358c7b",
@@ -2262,6 +2409,15 @@ const reviewedVisitorFacts = [
     code: "405", environment: "indoor", address: "Pohjolankatu 29, 53100 Lappeenranta",
     website: "https://lappeenranta.fi/fi/palvelupaikat/lappeenrannan-uimahalli",
     entries: [
+      // Current municipal exact ordinary facility services enumerate main,
+      // diving and children's basins. The city's new-resident comparative
+      // guide p19 also identifies these three (not the future new hall).
+      // Active LIPAS v2 505882 event 2024-09-11 total509.5 m² =388+112+9.5,
+      // all 27 °C. 2027-01-01T12:03:41.243Z SHA256
+      // 9f54df44827ac3a34f88b7260471d9e9767c8e6ce34bbcdb1892e183e3f5c523.
+      {url:"https://www.lappeenranta.fi/fi/palvelupaikat/lappeenrannan-uimahalli",checkedAt:"2027-01-01T12:03:41.011Z",
+        digest:"7a29be7998e41f462d5f2d1f07a67a03417a00bd8420232ec2ae567aeee2c7c3",sectionId:"fi-lappeenrannan-uimahalli",negativeProofThrough:"2027-06-30",
+        amenities:{hotTub:false},amenityNotes:{hotTub:"Lappeenrannan kaupungin ja LIPASin 1.1.2027 tarkistetuissa nykyisen keskustan uimahallin allasluetteloissa on 25 m iso allas, hyppyallas ja lastenallas (LIPASin ilmoittamat lämpötilat 27 °C). Erillistä lämmintä poreallasta tai poreammetta ei ole. Tieto koskee nykyistä keskustan uimahallia, ei suunniteltua uutta hallia."}},
       // Exact current spring restrictions are weekly reservations, not
       // closure of the main pool, or loss of the three amenity filters.
       // The unusual Monday diving-pool end time 17.17 is as published.
@@ -2288,6 +2444,13 @@ const reviewedVisitorFacts = [
     code: "091", environment: "indoor", address: "Isokaari 19, 00200 Helsinki",
     website: "https://lauttasaarenyhteiskoulu.fi/uimahalli/",
     entries: [
+      // Helsinki 7 Dec 2026 adopted decision expressly one 25 m basin.
+      // Current school owner 2027-01-01T11:52:17.646Z d50f7e2347aba7ff7abf1f2955b92beb920cc6fe7c252169aab0086f0d4336b3.
+      // LIPAS v2 sports-site 505887 active 2026-02-20: one basin, 250 m², 28 °C.
+      // 2027-01-01T11:55:38.320Z SHA256 18fc879f944abc106f5ec13662c1e73579d7d7ce2ffb1b96906dd9d51bedeafe.
+      {url:"https://paatokset.hel.fi/fi/asia/hel-2026-009691/e9517f0b-0bd6-c966-8eec-a2509e100007",checkedAt:"2027-01-01T11:52:17.046Z",
+        digest:"00257192a7ab06f7dc1a828587eacc71d12213355c919b3bf670e740c65fa534",sectionId:"fi-lauttasaaren-uimahalli-lauttasaaren-yhteiskoulu",negativeProofThrough:"2027-06-30",
+        amenities:{hotTub:false},amenityNotes:{hotTub:"Helsingin kaupungin joulukuun 2026 päätöksen mukaan Lauttasaaren yhteiskoulun uimahallissa on yksi 25 m uima-allas. Nykyisen hallin LIPAS-tiedoissa allas on 28 °C. Erillistä lämmintä poreallasta tai poreammetta ei ole (tarkistettu 1.1.2027)."}},
       { url: "https://api.lipas.fi/v1/sports-places/505887",
         checkedAt: "2026-12-30T04:22:43.653Z",
         note: "Halli on arkipäivisin päiväsaikaan koulun käytössä. Tarkista erilliset yleisövuorot ennen käyntiä." },
@@ -2345,6 +2508,18 @@ const reviewedVisitorFacts = [
       { url: "https://www.liperi.fi/vapaa-aika/liikunta-ja-ulkoilu/sisaliikuntapaikat/uimahalli/",
         checkedAt: "2026-12-30T04:25:56.141Z",
         note: "Kertalipun mukana saat PIN-koodin pukuhuoneeseen, uimaan ja kuntosalille. Koodi toimii kaksi tuntia ensimmäisestä käyttökerrasta." },
+      // Current exact owner article explicitly lists two basins, BOTH 27 °C,
+      // main 25 m with two massage points and toddler basin with slide.
+      // The public page has two HTML titles, so keep this manual bounded
+      // review rather than weakening the generic fingerprint's identity check.
+      // Exact h1 + two relevant visible paragraphs fingerprint at
+      // 2027-01-01T11:47:05.303Z: 8f89f08b9f1cb5be07317ae279300ae0fffb73a03ca999b5f2914d53a5d39eee.
+      // Municipal PTV corroborates both pools, 27 °C and massage points:
+      // https://www.suomi.fi/palvelut/uimahalli-liprakka-liperin-kunta/f06fefa9-ef84-4217-b8c7-3e3e3645721a
+      // Checked 2027-01-01T11:46:52.420Z: 891745da4ec27e74adbfb5234be04e2822ea8173271c07f632a01c7054c1258f.
+      {url:"https://www.liperi.fi/vapaa-aika/liikunta-ja-ulkoilu/sisaliikuntapaikat/uimahalli/",
+        checkedAt:"2027-01-01T11:47:05.303Z",sectionId:"fi-liperin-uimahalli-liprakka",negativeProofThrough:"2027-06-30",
+        amenities:{hotTub:false},amenityNotes:{hotTub:"Liperin kunnan 1.1.2027 tarkistetussa allasluettelossa on kaksi 27 °C allasta: 25 m kuntoallas ja tenava-allas. Kuntoaltaassa on kaksi vesihierontapistettä, mutta nykyisessä hallissa ei ole erillistä lämmintä poreallasta tai poreammetta. Tieto ei sulje pois kuntoaltaan vesihierontaa."}},
     ] },
   { section: "fi-lippumaen-uimahalli", name: "Lippumäen uimahalli",
     code: "297", environment: "indoor", address: "Petosentie 8, 70820 KUOPIO",
@@ -3024,6 +3199,16 @@ const reviewedVisitorFacts = [
     code: "167", environment: "indoor", address: "Pataluodonkatu 2, 80160 JOENSUU",
     website: "https://www.joensuu.fi/vapaa-aika/liikunta-ja-ulkoilupaikat/rantakylan-uimahalli/",
     entries: [
+      // Current city exact pool service profile names main and children's pools,
+      // gym and separate physiotherapy business. PTV confirms exact current site:
+      // https://www.suomi.fi/palvelut/palvelupiste/rantakylan-uimahalli-joensuun-kaupunki/b984f8ef-2d9b-4398-bb8f-2ed91509b869
+      // 2027-01-01T11:58:21.298Z 0d40917c3a1a7277774270315914c1361a9868461e21e88eb3a8c830fc976201.
+      // Active LIPAS v2 505954 event2024-09-11 total380 m² = main317+child63,
+      // both 27 °C; city reports 26 °C. 2027-01-01T11:57:17.592Z SHA256
+      // c4f50defc7fcee8751ac6c7380abe71adc448aba85c0efa14beb2952e6507619.
+      {url:"https://www.joensuu.fi/en/leisure/sports-and-outdoor-facilities/rantakyla-swimming-hall/",checkedAt:"2027-01-01T11:57:17.424Z",
+        digest:"96d2f16848ecd2db7f4515197a94d4960e2e097a2d569e31bb085400638b6c81",sectionId:"fi-rantakylan-uimahalli",negativeProofThrough:"2027-06-30",
+        amenities:{hotTub:false},amenityNotes:{hotTub:"Joensuun kaupungin ja LIPASin 1.1.2027 tarkistetuissa nykyisen uimahallin tiedoissa on iso 25 m uima-allas ja lastenallas (kaupungin ilmoittama lämpötila 26 °C). Erillistä lämmintä poreallasta tai poreammetta ei ole. Tieto koskee kaupungin uimahallin allasosastoa eikä erillisen fysioterapiayrityksen palveluita."}},
       { url: "https://www.joensuu.fi/vapaa-aika/liikunta-ja-ulkoilupaikat/rantakylan-uimahalli/",
         checkedAt: "2026-12-30T04:25:22.368Z",
         digest: "8789d7a33ecf9f8982b2e51164cbaaa6c14520dc9189cc9c5b6a57c00ddbeb74",
@@ -3322,6 +3507,16 @@ const reviewedVisitorFacts = [
     code: "755", environment: "indoor", address: "Lepopirtintie 80, 02570 Siuntio kk",
     website: "https://www.siuntio.fi/vapaa-aika-ja-liikunta/liikunta-ja-ulkoilu/uimahalli/",
     entries: [
+      // Current exact public municipal pool profile expressly says two
+      // pools, names ordinary exercise and lap pools, 28 and 27 °C.
+      // LIPAS v2 505865 active event 2026-04-07, count2, total428 m²
+      // equals 240+188, exact two 25 m basins. 2027-01-01T12:01:39.933Z
+      // SHA256 48982590ac9253f37063b4b7cc2b294a8c688cb0e9752343ee6f634a501adf17.
+      {url:"https://www.siuntio.fi/vapaa-aika-ja-liikunta/liikunta-ja-ulkoilu/uimahalli/",
+        checkedAt:"2027-01-01T12:01:39.533Z",digest:"b0d72ab5e723a2235f3fb5591db63e4eeae4b36173d54a4dbad5fb01f55a9791",
+        sectionId:"fi-siuntion-uimahalli",negativeProofThrough:"2027-06-30",amenities:{hotTub:false},
+        amenityNotes:{hotTub:"Siuntion kunnan ja LIPASin 1.1.2027 tarkistettujen nykyisten allasluetteloiden mukaan kunnan uimahallissa on kaksi allasta: vesiliikunta-allas (28 °C) ja kuntouintiallas (27 °C), molemmissa 25 m pitkä osuus. Erillistä lämmintä poreallasta tai poreammetta ei ole. Tieto koskee kunnan uimahallia, ei hotellin muita palveluita."}},
+
       { url: "https://www.siuntio.fi/vapaa-aika-ja-liikunta/liikunta-ja-ulkoilu/uimahalli/",
         checkedAt: "2026-12-30T04:25:27.993Z",
         digest: "428f0b07b32524691877cb0c7e34431bd9ca82fece8ba5de148c7daa76dfd347",
@@ -3574,6 +3769,16 @@ const reviewedVisitorFacts = [
     code: "092", environment: "indoor", address: "Läntinen Valkoisenlähteentie 50, 01300 VANTAA",
     website: "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/tikkurilan-uimahalli",
     entries: [
+      // Current municipal PTV and Vantaa's comparative indoor facility inventory
+      // explicitly identify main 50 m, teaching and diving pools.
+      // https://www.vantaa.fi/fi/vapaa-aika-ja-harrastukset/liikunta-ja-ulkoilu/sisaliikuntatilat
+      // 2027-01-01T11:57:15.871Z 051ee91c494dc03cc445708a742741475a7dbd20d6effb7cab7fda77e2dac89e.
+      // Active LIPAS v2 505983 event 2026-01-27 total800 m² =660+60+80,
+      // all 28 °C. 2027-01-01T12:01:02.511Z SHA256
+      // 5f6f6f949d2832fd202ee1d64a7bec8ed87f72985dd356a589690b1b7b2e6272.
+      {url:"https://www.suomi.fi/palvelut/palvelupiste/tikkurilan-uimahalli-vantaan-kaupunki/dbb3ab94-82c7-494a-833b-dde561ad9eb7",checkedAt:"2027-01-01T12:01:02.002Z",
+        digest:"1c41d2b12d5a340ea6ee4d5089f26dac802dcd85b713bf01b2ab5998e903e3c0",sectionId:"fi-tikkurilan-uimahalli",negativeProofThrough:"2027-06-30",
+        amenities:{hotTub:false},amenityNotes:{hotTub:"Vantaan kaupungin ja LIPASin 1.1.2027 tarkistettujen nykyisten allasluetteloiden mukaan Tikkurilan uimahallissa on 50 m iso allas, opetusallas ja hyppyallas (28 °C). Erillistä lämmintä poreallasta tai poreammetta ei ole. Hyppyallas on erillinen uimahyppyihin tarkoitettu allas."}},
       { url: "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/tikkurilan-uimahalli",
         checkedAt: "2026-12-30T04:22:57.112Z",
         digest: "194ea41d3eb8e6a32b51fce5196b61374a361671d723c1910ffa9290352af241",
@@ -3726,6 +3931,12 @@ const reviewedVisitorFacts = [
     code: "890", environment: "indoor", address: "Utsjoentie 48, 99980 Utsjoki",
     website: "https://www.utsjoki.fi/vapaa-aika-ja-hyvinvointi/liikuntapaikat/uimahalli/",
     entries: [
+      // Current owner explicitly describes one 16.7 m basin.
+      // LIPAS v2 sports-site 506007 active 2026-05-25: total and sole basin area 134 m², 23 °C.
+      // 2027-01-01T11:48:33.850Z SHA256 cfc7f631e3e6d37d467967d82acbc7631fda9e63a3ca00a9d807f584f9f0fe7e.
+      {url:"https://www.utsjoki.fi/vapaa-aika-ja-hyvinvointi/liikuntapaikat/uimahalli/",checkedAt:"2027-01-01T11:52:01.465Z",
+        digest:"a42fa63065c0ba6e2955c8077277259a915d7fe47e1eb11251157bbd5de3ae04",sectionId:"fi-utsjoen-uimahalli",negativeProofThrough:"2027-06-30",
+        amenities:{hotTub:false},amenityNotes:{hotTub:"Utsjoen uimahallin 1.1.2027 tarkistettu kunnan kohdesivu kertoo yhdestä 16,7 m uima-altaasta. LIPASin nykyinen ainoa allas on 23 °C, eli erillistä lämmintä poreallasta tai poreammetta ei ole."}},
       { url: "https://www.utsjoki.fi/vapaa-aika-ja-hyvinvointi/liikuntapaikat/uimahalli/",
         checkedAt: "2026-12-30T04:25:58.784Z",
         digest: "a42fa63065c0ba6e2955c8077277259a915d7fe47e1eb11251157bbd5de3ae04",

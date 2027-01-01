@@ -127,6 +127,7 @@ export const icelandTicketReviews = [
     website: "https://www.earthlagoon.is/is",
     url: "https://www.earthlagoon.is/",
     checkedAt: "2026-12-31T06:00:11.789Z",
+    until: "2027-01-01T11:47:02.422Z",
     digest: "1de727f69831c28f875a7dc77fb64c73b9f4414540819af4c7f07a666af4195a",
     proofs: ["Prices may vary depending on the time of day & attendance.","Earth essential From 7.900 ISK Access to the lagoon, hot tub and steam bath","EARTH SIGNATURE From 9.900 ISK Access to the lagoon, hot tub and steam bath","Free entrance for children 5 years and younger accompanied by an adult","Pricing From 7.400 ISK for adults"],
     offer: {
@@ -135,6 +136,22 @@ export const icelandTicketReviews = [
       prices: ["Kjarni frá 7.900 ISK","Kvika frá 9.900 ISK","Börn 5 ára og yngri frítt í fylgd fullorðins samkvæmt almennu verðskránni"],
       terms: ["Verð breytist eftir tíma dags og aðsókn. Á forsíðunni er einnig auglýst almennt frá-verð 7.400 ISK án þess að tilgreina pakka; pakka-verðin hér að ofan eru birt sérstaklega. Athugið verð við bókun.", "Kyrrð (Earth Exclusive) er sérstakur pakki."],
     },
+  },
+  {
+    // Both operator pages reviewed in desktop, iPhone and iPad layouts.
+    // Old 7,400 responsive copies are hidden across all devices.
+    // Native visible edition 45bad445dcbb363bba93a93b36a8da87222a5d8b7463f3ad4d212b44922656f5
+    // https://www.earthlagoon.is/is checked 2027-01-01T11:47:04.807Z.
+    sectionId: "is-myvatn-nature-baths",
+    destination: ["Earth Lagoon Mývatn","","6613","Earth Lagoon Mývatn","Jarðbaðshólum, 660 Mývatni","mixed",false],
+    website: "https://www.earthlagoon.is/is",
+    url: "https://www.earthlagoon.is/",
+    checkedAt: "2027-01-01T11:47:02.422Z",
+    earthVisibleTariff: true,
+    digest: "2abc2bbe1ed21307faebf505b0b00000e60e39343b24dd5ff4832567db127f30",
+    proofs: ["Prices may vary depending on the time of day & attendance.","Earth essential From 7.900 ISK Access to the lagoon, hot tub and steam bath","EARTH SIGNATURE From 9.900 ISK Access to the lagoon, hot tub and steam bath","Free entrance for children 5 years and younger accompanied by an adult","Pricing From 7.900 ISK for adults"],
+    previous: {url:"https://www.earthlagoon.is/",checkedAt:"2027-01-01T08:45:47.444Z",title:"Birt frá-verð hjá Earth Lagoon Mývatn",scope:"Kjarni (Earth Essential) og Kvika (Earth Signature)",prices:["Kjarni frá 7.900 ISK","Kvika frá 9.900 ISK","Börn 5 ára og yngri frítt í fylgd fullorðins samkvæmt almennu verðskránni"],terms:["Verð breytist eftir tíma dags og aðsókn. Á forsíðunni er einnig auglýst almennt frá-verð 7.400 ISK án þess að tilgreina pakka; pakka-verðin hér að ofan eru birt sérstaklega. Athugið verð við bókun.", "Kyrrð (Earth Exclusive) er sérstakur pakki."]},
+    offer: {title:"Birt frá-verð hjá Earth Lagoon Mývatn",scope:"Kjarni (Earth Essential) og Kvika (Earth Signature)",prices:["Kjarni frá 7.900 ISK","Kvika frá 9.900 ISK","Börn 5 ára og yngri frítt í fylgd fullorðins samkvæmt almennu verðskránni"],terms:["Verð breytist eftir tíma dags og aðsókn. Athugið verð við bókun.", "Kyrrð (Earth Exclusive) er sérstakur pakki."]},
   },
   {
     // Final 2027 tariff approved unanimously; p. 2 names each venue and age group.

@@ -1,3 +1,4 @@
+import {kastrupSaunaOperatorArticle,kastrupSaunaOperatorUrl} from "./kastrup-sauna-operator-source.mjs";
 import {jesperhusGeometryUrl,jesperhusGeometryFingerprint} from "./danish-jesperhus-geometry.mjs";
 import {taarnbySunflowerUrl,taarnbySunflowerLaunch,taarnbySunflowerFingerprint} from "./danish-taarnby-sunflower-source.mjs";
 import {bagnGymUrl,bagnClassesUrl,sorAurdalVisitorFingerprint} from "./norwegian-sor-aurdal-visitor-source.mjs";
@@ -274,6 +275,7 @@ export function reviewedArticleFingerprint(html, url) {
     const text=proof.join("\n");return {text,digest:createHash("sha256").update(text).digest("hex")};
   }
   if(url===grenaaUrl)return grenaaProgrammeFingerprint(html);
+  if (url === kastrupSaunaOperatorUrl) return kastrupSaunaOperatorArticle(html,url);
   if (url === kastrupHarbourSaunaUrl) return kastrupHarbourSaunaArticle(html, url);
   if (url === kjellerupEnrolmentUrl) return kjellerupMultikortArticle(html, url);
   if (url === sportsparkUrl) return sportsparkArticle(html, url);

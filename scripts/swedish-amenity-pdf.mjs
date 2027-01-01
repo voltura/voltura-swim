@@ -69,6 +69,76 @@ async function readStorumanPdf(bytes) {
   const {text:pages}=await extractText(bytes.slice(),{mergePages:false});
   return {digest,text:verifyStorumanSaunaText(pages)};
 }
+// Municipality's November 2026 hall-booking PDF expressly covers HT2026
+// and VT2027. The regional RF-SISU autumn catalogue identifies separate
+// member and pensioner water-exercise activities at this same hall:
+// https://www.rfsisu.se/download/18.6ef210c81a0f13d1b2319ab/1790757037934/%C3%96vertorne%C3%A5%20HT%202026.pdf
+// A new municipal weekly allocation is not confirmation of drop-in access.
+export const overtorneaClassesReview = {
+  market:"se",facilityId:"overtornea-sim-och-sporthall",sectionId:"overtornea-sim-och-sporthall",
+  key:"classes",available:true,
+  destination:["Övertorneå sim- och sporthall","Övertorneå kommun","2518","Övertorneå sim- och sporthall","Skolvägen 15","indoor",false],
+  website:"https://overtornea.se/oppettider/#simhallar",
+  url:"https://overtornea.se/wp-content/uploads/2026/11/Overtornea-simhall-ht.-26-vt.-27.pdf#page=1",
+  checkedAt:"2027-01-01T12:07:28.866Z",validTo:"2027-05-31",
+  digest:"d6654b7d0252462c782c7854a9cd7ef678cbcd4c6a16e96a3ed388aac812e11c",
+  proof:"Vattengympa 14:00-15:00",
+  guidance:"Kommunens bokningsschema för höstterminen 2026 och vårterminen 2027 visar två schemalagda vattengympapass i Övertorneå simhall. RF-SISU:s förteckning för hösten 2026 beskriver föreningsledd vattengympa och särskild pensionärsvattengympa. Kontrollera aktuell grupp, behörighet, bokning och tider med arrangören; schemat bekräftar inte allmän drop-in eller att ett visst pass genomförs. Ny granskning senast 31 maj 2027."
+};
+export function verifyOvertorneaClassesText(pages) {
+  if (!Array.isArray(pages) || pages.length !== 2) throw Error("Changed Övertorneå schedule page count");
+  const text=normal(pages[0]);
+  if (!text.includes("SCHEMA ÖVERTORNEÅ SIMHALL HT. 2026 + VT. 2027") ||
+      !text.includes("MÅNDAG TISDAG ONSDAG TORSDAG FREDAG LÖRDAG SÖNDAG") ||
+      !text.includes(overtorneaClassesReview.proof) || !text.includes("Vattengympa 16:00-17:00")) {
+    throw Error("Changed Övertorneå spring water-exercise schedule");
+  }
+  return text;
+}
+async function readOvertorneaPdf(bytes) {
+  if (!(bytes instanceof Uint8Array) || bytes.byteLength > 4_000_000 ||
+      Buffer.from(bytes.subarray(0,5)).toString("ascii") !== "%PDF-") throw Error("Invalid Övertorneå schedule PDF");
+  const digest=createHash("sha256").update(bytes).digest("hex");
+  if (digest !== overtorneaClassesReview.digest) throw Error("Changed Övertorneå schedule PDF; review scope and dates");
+  const {text:pages}=await extractText(bytes.slice(),{mergePages:false});
+  return {digest,text:verifyOvertorneaClassesText(pages)};
+}
+// Regional RF-SISU autumn 2026 catalogue identifies the site and
+// distinguishes leader activity (level 2) from self-directed swimming.
+// The signed municipal protocols confirm a standing Sep–June annual
+// programme with leaders and continuation in the Feb 2026 grant:
+// https://www.jokkmokk.se/media/giugpkun/protokoll-kof-2025-06-04.pdf#page=14
+// https://www.jokkmokk.se/media/b1aitu4l/protokoll-kultur-och-fritidsnaemnden-2026-02-24-signerat.pdf#page=22
+export const ostraJokkmokkClassesReview = {
+  market:"se",facilityId:"ostra-simhall-jokkmokk",sectionId:"ostra-simhall-jokkmokk",
+  key:"classes",available:true,
+  destination:["Östra simhall","Jokkmokks kommun","2510","Östra simhall","Kyrkogatan 4","indoor",false],
+  website:"https://www.jokkmokk.se/kultur-och-fritid/allmaent-bad-oestra-simhall/",
+  url:"https://www.rfsisu.se/download/18.6ef210c81a0f13d1b2319a9/1790757037855/Jokkmokk%20HT%202026.pdf#page=6",
+  checkedAt:"2027-01-01T12:07:28.710Z",validTo:"2027-03-31",
+  digest:"53419c5d3f943409f0a97991a7c170909c8b921e50f48bca814bceccddb8d988",
+  proof:"Jokkmokks simsällskap Vattengympa 2 Östra simhallen",
+  guidance:"Jokkmokks simsällskaps ledarledda vattengymnastik beskrivs i kommunens protokoll från 4 juni 2025 som återkommande september–juni och i protokollet från 24 februari 2026 som en mångårig verksamhet. RF-SISU:s höstförteckning 2026 anger Östra simhallen som plats. Fråga föreningen om aktuella vårterminstider, villkor och platser; det är inte ett bekräftat allmänt badpass. Ny granskning senast 31 mars 2027."
+};
+export function verifyOstraJokkmokkClassesText(pages) {
+  if (!Array.isArray(pages) || pages.length !== 8) throw Error("Changed Jokkmokk activity catalogue page count");
+  const cover=normal(pages[0]), levels=normal(pages[4]), text=normal(pages[5]);
+  if (!cover.includes("Aktivitetskatalog Jokkmokk Höstterminen 2026") ||
+      !levels.includes("Nivå 2 Aktiviteterna är bra lämpade för FaR deltagare i aktörernas ordinarie utbud. Alla ledare är inte FaR-utbildade.") ||
+      !levels.includes("Nivå 3 Fysisk aktivitet på egen hand.") ||
+      !text.includes(ostraJokkmokkClassesReview.proof) || !text.includes("Motionsim 3")) {
+    throw Error("Changed Jokkmokk association programme or venue");
+  }
+  return text;
+}
+async function readOstraJokkmokkPdf(bytes) {
+  if (!(bytes instanceof Uint8Array) || bytes.byteLength > 4_000_000 ||
+      Buffer.from(bytes.subarray(0,5)).toString("ascii") !== "%PDF-") throw Error("Invalid Jokkmokk catalogue PDF");
+  const digest=createHash("sha256").update(bytes).digest("hex");
+  if (digest !== ostraJokkmokkClassesReview.digest) throw Error("Changed Jokkmokk catalogue PDF; review scope and dates");
+  const {text:pages}=await extractText(bytes.slice(),{mergePages:false});
+  return {digest,text:verifyOstraJokkmokkClassesText(pages)};
+}
 const pdfAmenities=reviewedFilterArticles([bollnasTowerReview], (article,url) => {
   if (url !== bollnasTowerReview.url || article?.digest !== bollnasTowerReview.digest ||
       typeof article.text !== "string") throw Error("Unverified Bollnäs PDF review");
@@ -79,9 +149,21 @@ const storumanPdfAmenities=reviewedFilterArticles([storumanSaunaReview], (articl
       typeof article.text !== "string") throw Error("Unverified Storuman PDF review");
   return article;
 }, "swedishAmenities");
-export const swedishPdfAmenityPages=(...args)=>[...pdfAmenities.pages(...args),...storumanPdfAmenities.pages(...args)];
+const overtorneaPdfAmenities=reviewedFilterArticles([overtorneaClassesReview], (article,url) => {
+  if (url !== overtorneaClassesReview.url || article?.digest !== overtorneaClassesReview.digest ||
+      typeof article.text !== "string") throw Error("Unverified Övertorneå PDF review");
+  return article;
+}, "swedishAmenities");
+const ostraJokkmokkPdfAmenities=reviewedFilterArticles([ostraJokkmokkClassesReview], (article,url) => {
+  if (url !== ostraJokkmokkClassesReview.url || article?.digest !== ostraJokkmokkClassesReview.digest ||
+      typeof article.text !== "string") throw Error("Unverified Jokkmokk PDF review");
+  return article;
+}, "swedishAmenities");
+export const swedishPdfAmenityPages=(...args)=>[...pdfAmenities.pages(...args),...storumanPdfAmenities.pages(...args),...overtorneaPdfAmenities.pages(...args),...ostraJokkmokkPdfAmenities.pages(...args)];
 export async function refreshSwedishPdfAmenities(facilities,previousSections,fetchOfficial,trySource,stamp,today) {
   const b=await pdfAmenities.refreshSweden(facilities,previousSections,async url => readBollnasPdf(await fetchOfficial(url,"bytes")),trySource,stamp,today);
   const s=await storumanPdfAmenities.refreshSweden(facilities,previousSections,async url => readStorumanPdf(await fetchOfficial(url,"bytes")),trySource,stamp,today);
-  return b||s;
+  const o=await overtorneaPdfAmenities.refreshSweden(facilities,previousSections,async url => readOvertorneaPdf(await fetchOfficial(url,"bytes")),trySource,stamp,today);
+  const j=await ostraJokkmokkPdfAmenities.refreshSweden(facilities,previousSections,async url => readOstraJokkmokkPdf(await fetchOfficial(url,"bytes")),trySource,stamp,today);
+  return b||s||o||j;
 }

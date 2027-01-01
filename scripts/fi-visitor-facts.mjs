@@ -8,6 +8,32 @@ import {recordLieksaPoolTemperatures} from "./fi-lieksa-indoor-article.mjs";
 import {dateIn} from "./finnish-pool-hours-shared.mjs";
 import {adaptedAccessMatches} from "./fi-adapted-venue-source.mjs";
 
+// Individually reviewed current owner inventories, independently
+// corroborated by the full active LIPAS basin inventory. Never infer
+// absence from an unlisted amenity or propagate between facilities.
+const helsinkiExistingInventory = "https://paatokset.hel.fi/fi/asia/hel-2026-009691/e9517f0b-0bd6-c966-8eec-a2509e100007";
+const relatedCoolInventories = {
+  "fi-kuusamon-uimahalli": ["https://pohde.fi/hyvinvoinnin-tueksi/uimahalli-2/", [["Pääallas",25,27.5],["Allas 2",10,28.5]]],
+  "fi-lappeenrannan-uimahalli": ["https://www.lappeenranta.fi/fi/palvelupaikat/lappeenrannan-uimahalli", [["Pääallas",25,27],["Allas 2",12,27],["Allas 3",8,27]]],
+  "fi-lauritsalan-uimahalli": ["https://www.lappeenranta.fi/fi/palvelupaikat/lauritsalan-uimahalli", [["Pääallas",25,26],["Allas 2",11,27]]],
+  "fi-siuntion-uimahalli": ["https://www.siuntio.fi/vapaa-aika-ja-liikunta/liikunta-ja-ulkoilu/uimahalli/", [["Pääallas",25,28],["Allas 2",25,27]]],
+  "fi-tikkurilan-uimahalli": ["https://www.suomi.fi/palvelut/palvelupiste/tikkurilan-uimahalli-vantaan-kaupunki/dbb3ab94-82c7-494a-833b-dde561ad9eb7", [["Pääallas",50,28],["Allas 2",20,28],["Allas 3",10,28]]],
+  "fi-kauniaisten-uimahalli": ["https://www.kauniainen.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/usein-kysytyt-kysymykset/", [["25 m allas",25,26],["Lastenallas",8,28],["Kesäisin avoinna oleva ulkokahluuallas",undefined,28]]],
+  "fi-korson-uimahalli": ["https://www.vantaa.fi/fi/vapaa-aika-ja-harrastukset/liikunta-ja-ulkoilu/sisaliikuntatilat", [["Pääallas",25,28]], "2027-03-31"],
+  "fi-karhulan-uimahalli": ["https://www.suomi.fi/palvelut/palvelupiste/karhulan-uimahalli-kotkan-kaupunki/7e06efb5-bd57-492e-820a-f35450a5912f", [["Pääallas",25,26.5],["Allas 2",13,27],["Kylmävesiallas",undefined,5]]],
+  "fi-pirkkolan-uimahalli": ["https://www.suomi.fi/palvelut/palvelupiste/pirkkolan-liikuntapuisto-uimahalli-helsingin-kaupunki-kulttuurin-ja-vapaa-ajan-toimiala/8e7d22cc-893a-49eb-b63b-3936741f162a", [["Iso allas",25,26],["Opetusallas",16,26],["Lasten allas",9,28]]],
+  "fi-vetelin-uimahalli": ["https://veteli.fi/vapaa-aika-ja-matkailu/liikuntakeskus/", [["Pääallas",25,28],["Allas 2",7,28]]],
+  "fi-rantakylan-uimahalli": ["https://www.joensuu.fi/en/leisure/sports-and-outdoor-facilities/rantakyla-swimming-hall/", [["Pääallas",25,26],["Allas 2",9,26]]],
+  "fi-hervannan-uimahalli": ["https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/hervannan-uimahalli", [["Pääallas",25,27],["Allas 2",10,28]]],
+  "fi-petreliuksen-uimahalli": ["https://www.turku.fi/petreliuksen-uimahalli/vesijumpat-petreliuksen-uimahallissa", [["Pääallas",25,27]]],
+  "fi-saaren-uimahalli": ["https://parikkala.fi/vapaa-aika/liikunta-ja-hyvinvointipalvelut/liikuntapaikat/saaren-uimahalli-ja-kuntosali/", [["Pääallas",12.5,[27,28]]]],
+  "fi-utsjoen-uimahalli": ["https://www.utsjoki.fi/vapaa-aika-ja-hyvinvointi/liikuntapaikat/uimahalli/", [["Pääallas",16.7,23]]],
+  "fi-hyvinvointikeskus-onnin-uima-allas": ["https://www.pukkila.fi/asuminen-ja-ymparisto/kunnan-vuokratilat/onnin-sauna-ja-allasosasto/", [["Pääallas",12.5,28]]],
+  "fi-lauttasaaren-uimahalli-lauttasaaren-yhteiskoulu": [helsinkiExistingInventory, [["Pääallas",25,28]]],
+  "fi-helsingin-suomalaisen-yhteiskoulun-uimahalli": [helsinkiExistingInventory, [["Pääallas",25,27],["Allas 2",10.5,27]]],
+};
+const coolInventorySources = new Set(Object.values(relatedCoolInventories).map(([url])=>url));
+
 function sameAddress(section, review) {
   if ((section.address ?? null) === review.address) return true;
   if (review.address === null) {
@@ -123,7 +149,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
     const courseEnd = entry.courseValidTo ?? entry.positiveProofThrough;
     // A negative proof horizon is a review-by date, not an asserted change
     // date. Retain the source timestamp for a dated baby-swim pause and the
-    // two explicitly reviewed existing Espoo pool configurations or the
+    // individually reviewed existing pool configurations and the
     // exact current Mustikkamaa winter-swim offer. Expired
     // evidence becomes unknown; unchanged historical evidence cannot renew it.
     const negativeEnd = entry.negativeProofThrough;
@@ -138,7 +164,19 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
     const lahtiConfiguration = lahtiInventory &&
       (key === "hotTub" && ["fi-kivimaan-uimahalli", "fi-nastolan-uimahalli", "fi-saksalan-uimahalli"].includes(section.id) ||
        key === "divingTower" && section.id === "fi-nastolan-uimahalli");
-    if (negativeEnd !== undefined && (available !== false || !((seasonalBabySwim && !lahtiInventory) || espooConfiguration || laguuniWinterOffer || lahtiConfiguration) ||
+    const liprakkaInventory = entry.url === "https://www.liperi.fi/vapaa-aika/liikunta-ja-ulkoilu/sisaliikuntapaikat/uimahalli/";
+    const liprakkaConfiguration = liprakkaInventory && section.id === "fi-liperin-uimahalli-liprakka" && key === "hotTub" &&
+      negativeEnd === "2027-06-30" && section.environment === "indoor" && section.pools?.length === 2 && section.pools.some(p=>p.name === "Iso allas" && p.length === 25 && p.kind === "lap") &&
+      section.pools.some(p=>p.name === "Tenava-allas" && p.kind === "leisure") &&
+      section.pools.every(p=>p.temperature === 27 || isDeepStrictEqual(p.temperature,[27,27]));
+    const exactCoolInventory = relatedCoolInventories[section.id];
+    const coolInventorySource = coolInventorySources.has(entry.url);
+    const coolConfiguration = key==="hotTub" && exactCoolInventory && exactCoolInventory[0]===entry.url &&
+      negativeEnd===(exactCoolInventory[2]??"2027-06-30") && section.environment==="indoor" &&
+      section.pools?.length===exactCoolInventory[1].length && exactCoolInventory[1].every(([name,length,temperature])=>
+        section.pools.some(p=>p.name===name && p.length===length && (p.quantity??1)===1 &&
+          (isDeepStrictEqual(p.temperature,temperature) || typeof temperature==="number"&&isDeepStrictEqual(p.temperature,[temperature,temperature]))));
+    if (negativeEnd !== undefined && (available !== false || !((seasonalBabySwim && !lahtiInventory && !liprakkaInventory && !coolInventorySource) || espooConfiguration || laguuniWinterOffer || lahtiConfiguration || liprakkaConfiguration || coolConfiguration) ||
         entry.sectionId !== section.id || !/^\d{4}-\d{2}-\d{2}$/u.test(negativeEnd) ||
         !Number.isFinite(Date.parse(negativeEnd)) || prior?.validTo && prior.validTo !== negativeEnd)) continue;
     const negativeExpired = negativeEnd && dateIn({checkedAt}) > negativeEnd;

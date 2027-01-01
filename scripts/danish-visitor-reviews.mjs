@@ -1,3 +1,7 @@
+import {sauna85RestReviews} from "./danish-sauna85-rest-source.mjs";
+import {oebroKurbadMap} from "./danish-oebro-kurbad-map.mjs";
+import {samsoRestPhoto,samsoRestDigest,samsoRestProof} from "./danish-samso-rest-source.mjs";
+import {kastrupSaunaOperatorUrl} from "./kastrup-sauna-operator-source.mjs";
 import {ringkoebingAccessUrl,ringkoebingAccessDigest,ringkoebingAccessProof} from "./danish-ringkoebing-access-source.mjs";
 import {slotsoebadetRestUrl,slotsoebadetRestDigest,slotsoebadetRestProof} from "./danish-slotsoebadet-rest-source.mjs";
 import {kokkedalRestUrl,kokkedalRestDigest,kokkedalRestProof} from "./danish-kokkedal-rest-source.mjs";
@@ -3850,5 +3854,84 @@ export const danishVisitorReviews = [
     url:ringkoebingAccessUrl,checkedAt:"2027-01-01T11:37:27.038Z",digest:ringkoebingAccessDigest,ringkoebingAccess:true,
     amenities:{accessible:ringkoebingAccessProof},
     amenityGuidance:{accessible:"Operatørens foto ved genåbningen i juli 2025 viser en bred nedsænket bassinindgang med trin og faste håndlister på begge sider efter renoveringen. En tidligere evaluering af anlægget beskriver trappen som en tilpasning til dårligt gående. Kontakt svømmehallen om konkret bassin, adgangsvej, trappens aktuelle anvendelse og eventuelt behov for ledsager; dette er ikke dokumentation for kørestolslift, rampe eller adgang til alle bassiner."},
+  },
+
+  {
+    // Official municipality links this season-ticket portal for sauna access.
+    // The operator's visitor page explicitly describes physical barriers.
+    sectionId:"dk-kastrup-lystbadehavns-sauna",website:"https://www.taarnby.dk/oplevelser-havnen/",
+    destination:["Kastrup Lystbådehavns Sauna","Tårnby Kommune","185","Kastrup Lystbådehavns Sauna","Kastrup Lystbådehavn, 2770 Kastrup","mixed",true],
+    url:kastrupSaunaOperatorUrl,checkedAt:"2027-01-01T11:53:35.797Z",until:"2027-04-30T22:00:00Z",
+    digest:"7c6056bb24831b23351e97eb5814aaad69465f6df2a063a9e282e946fa2a9091",
+    visitProof:"Tilgængelighed Vi gør opmærksom på, at der er trin op til saunaen.",
+    visitLinkTitle:"Tårnby Kommune – saunaens trin og adgang til badebro",
+    supplementalVisit:{
+      prior:undefined,priorNotes:["Dagsbillet giver en adgangskode. Der er badebro ved saunaen."],
+      proof:"Badebro Badebroen er ca. 15 meter fra saunaen. Man skal gå på ujævnt underlag, så det er en god ide at have sko/badesko på.",
+      note:"Kommunens saunaportal oplyser, at der er trin op til saunaen. Badebroen ligger ca. 15 meter derfra, og stien går over ujævnt underlag; medbring sko/badesko. Kontakt operatøren om adgang med konkrete mobilitetsbehov. Dette beskriver ikke adgangsforholdene til alle havnens øvrige områder.",
+    },
+  },
+
+  {
+    // Owner's current pool article identifies its surrounding terrace and
+    // links the exact pool photo: sun loungers and umbrellas on the deck.
+    // Preserve the existing independently reviewed HTML article source.
+    sectionId:"dk-feriecenter-samso",website:"https://feriecentersamso.dk/aktiviteter/",
+    destination:["Camping og Feriecenter Samsø","Camping og Feriecenter Samsø","741","Camping og Feriecenter Samsø","Kåsenvejen 5, 8305 Samsø","outdoor",false],
+    url:samsoRestPhoto,checkedAt:"2027-01-01T11:56:57.643Z",digest:samsoRestDigest,samsoRest:true,
+    amenities:{relaxArea:samsoRestProof},
+    amenityGuidance:{relaxArea:"Feriecentrets egen poolside beskriver en stor terrasse hele vejen rundt om poolen. Det tilknyttede poolfoto viser liggestole og parasoller på terrassen. Det er et udendørs, sæsonbetonet opholdsområde ved poolen; tjek aktuelle åbningstider, adgang og møblering hos feriecentret. Ikke en indendørs wellnesslounge."},
+  },
+
+  {
+    // Official Kurbad page currently links the exact one-page facility map.
+    // Native bounded PDF reviewed 2027-01-01. Map positions explicitly show
+    // "Elevator" near the warm pool/sauna at upper centre, four accessible
+    // toilet labels at both sides and two separately labelled Kurbad entries.
+    // Do not infer the continuous route or basin transfer from this plan.
+    // https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/oebro-hallen/kurbad
+    // current article SHA a8f04aa364ef6c57dc3984409a3c88fce8df4402b3a0f462440b18812a91ddaa
+    facilityId:"dk-oebro-hallen",sectionId:"dk-oebro-hallen-kurbad",website:"https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/oebro-hallen/spa",
+    destination:["Øbro-Hallen","Københavns Kommune","101","Øbro-Hallens Kurbad","Gunnar Nu Hansens Plads 3, 2100 København Ø","indoor",true],
+    url:oebroKurbadMap,oebroKurbadMap:true,
+    checkedAt:"2027-01-01T12:02:30.000Z",digest:"2a6a1ae864615722501d05859b8d2d23f18bb90fb7b466431cb8e149074844f3",pdfPage:1,
+    amenities:{accessible:"Elevator; Toilet og handicaptoilet"},
+    amenityGuidance:{accessible:"Kommunens aktuelt linkede kort over Øbro-Hallens Kurbad markerer en elevator samt handicaptoiletter ved de angivne omklædnings- og adgangsområder. Kontakt receptionen om den aktuelle adgangsvej, elevatorens drift og toiletternes placering. Kortet dokumenterer ikke en sammenhængende trinløs rute, selvstændig adgang til vandet eller adgang til alle kurbadsfaciliteter."},
+  },
+
+  // Exact current location cards and separately named published Apr 2026
+  // pool/sauna deck photos, reviewed in memory. The standing programme
+  // describes cooling and hydration during the pauses between rounds.
+  // These are outdoor furnished pause areas, not indoor lounges; furniture
+  // or individual session access cannot be guaranteed.
+  ...sauna85RestReviews.map(r=>({
+    sectionId:"dk-sauna85-"+r.slug,website:"https://www.sauna85.dk/lokationer/#"+r.slug,
+    destination:[r.name,"Sauna85","101",r.name,r.address,"mixed",true],
+    url:r.url,checkedAt:r.slug==="amager"?"2027-01-01T12:07:12.544Z":"2027-01-01T12:07:13.581Z",
+    digest:r.digest,sauna85Rest:true,
+    amenities:{relaxArea:r.proof},
+    amenityGuidance:{relaxArea:r.slug==="amager"?
+      "Sauna85 Amagers aktuelle, navngivne stedfoto viser en udendørs træterrasse med bænk og bord ved sauna og koldtvandskar i haven. Operatøren beskriver pauser til afkøling og væske mellem gus-runderne. Det er almindelige udendørs siddepladser til pause, ikke en indendørs lounge; tjek aktuel møblering og adgang ved booking.":
+      "Sauna85 Nordvests aktuelle, navngivne stedfoto viser en udendørs træterrasse med stol, bord og øvrige siddepladser ved saunaen i gården. Operatøren beskriver pauser til afkøling og væske mellem gus-runderne. Det er almindelige udendørs siddepladser til pause, ikke en indendørs lounge; tjek aktuel møblering og adgang ved booking."},
+  })),
+
+  {
+    // Current Kurbad operator page explicitly requires the ordinary
+    // basement changing rooms and describes stairs to the Kurbad:
+    // https://frederiksbergbadene.frederiksberg.dk/flintholm-svoemmehal/flintholm-kurbad
+    // digest d14d7e32c630268b14696717c6fef5bb87bb2d7c3ee24c01c7143e0bf82d910c.
+    // Shared changing adaptations do not establish the route to Kurbad.
+    facilityId:"dk-flintholm-svoemmehal",sectionId:"dk-flintholm-svoemmehal-kurbad",
+    website:"https://frederiksbergbadene.frederiksberg.dk/aabningstider",
+    destination:["Flintholm Svømmehal","Frederiksberg Badene","147","Flintholm Kurbad","Bernhard Bangs Alle 41, 2000 Frederiksberg","indoor",false],
+    url:"https://frederiksbergbadene.frederiksberg.dk/flintholm-svoemmehal/omklaedning",checkedAt:"2027-01-01T12:04:35.000Z",
+    digest:"d1eb8b228a37a4b5a38da28d01bf562b3565d348609378464830980e286b32d6",
+    visitProof:"I begge omklædninger er der et handicapvenligt bruserum samt toilet.",
+    visitLinkTitle:"Flintholm – fælles omklædningsrum med tilpasset bruserum og toilet",
+    supplementalVisit:{
+      prior:undefined,priorNotes:["Særskilt adgang til kurbadet. Tjek billetregler og ledige tider hos operatøren."],
+      proof:"I begge omklædninger er der et handicapvenligt bruserum samt toilet.",
+      note:"Kurbadets gæster benytter svømmehallens fælles omklædningsrum i kælderen. Operatøren angiver handicapvenligt bruserum og toilet i begge omklædninger, men beskriver også trapper på adgangsvejen til selve kurbadet. Aftal din konkrete adgangsvej med personalet; dette er ikke dokumentation for trinløs adgang til kurbadet eller adgang til vandet.",
+    },
   },
 ];

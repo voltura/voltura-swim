@@ -1,0 +1,40 @@
+import assert from "node:assert/strict";
+import {test} from "node:test";
+import {akerbladsWaterOwner as owner,akerbladsWaterPdf as pdf,akerbladsWaterSource as source,verifyAkerbladsWaterOwner,verifyAkerbladsPdfText,verifyAkerbladsWaterPdf,collectAkerbladsWater} from "../scripts/swedish-akerblads-water.mjs";
+const html='<html><head><title>Spa-paket utan logi - Åkerblads</title></head><body><main><h1>Spa-paket utan logi</h1><p>bad i varm utomhuskälla (Ej öppen vid -15°C eller kallare), inomhuspool, hydromassagepool, bastu och relax i spaloungen eller i poolområdet.</p><p>Önskar ni besöka vårt SPA, utan att övernatta hos oss gäller följande entrépriser</p></main></body></html>';
+const pages=Array(16).fill("");
+pages[0]="Åkerblads Sjögattu 2, 793 70 Tällberg";
+pages[2]="Spa Gatutjärnen inomhuspool med hydromassagepool. Den varma utomhuskällan med 37 gradigt vatten. Under sommartid sänker vi denna temperatur något, och vintertid stänger vi den om minusgraderna blir för många.";
+pages[10]="During summer we lower this temperature slightly.";
+const create=()=>({id:"akerblads-spa",name:"Åkerblads Spa",operator:"Åkerblads Hotell",municipalityCode:"2029",sections:[{id:"akerblads-spa",name:"Åkerblads Spa",website:owner,environment:"mixed",address:"Sjögattu 2",pools:[{name:"Inomhuspool",kind:"leisure"},{name:"Uppvärmd utomhuspool",kind:"leisure"},{name:"Hydromassagepool",kind:"leisure"}],amenities:{gym:{available:true}},visit:{notes:["Annan uppgift","Utomhuskällan håller normalt 37 °C. Temperaturen sänks något under sommaren."],links:[{url:source,title:"Utomhuspoolens temperatur"}]}}]});
+const stamp="2027-01-01T10:00:00Z",today="2027-01-01",later="2027-01-09T10:00:00Z";
+const attempt=async(_u,fn)=>{try{return await fn()}catch{return undefined;}};
+const bytes=new Uint8Array([37,80,68,70,45,1]);
+const read=async u=>u===owner?html:bytes;
+const synthetic=async b=>b===bytes&&verifyAkerbladsPdfText(pages);
+test("exact owner day spa, outdoor temperature and seasonal exception plus pinned PDF validation",async()=>{
+  assert.equal(verifyAkerbladsWaterOwner(html),true);
+  assert.equal(verifyAkerbladsWaterOwner(html.replace("utomhuskälla","inomhuskälla")),false);
+  assert.equal(verifyAkerbladsWaterOwner(html.replace("<head>","<head><link rel='canonical' href='https://other.example/'>")),false);
+  assert.equal(verifyAkerbladsPdfText(pages),true);
+  const a=pages.slice();a[2]=a[2].replace("37 gradigt","38 gradigt");assert.equal(verifyAkerbladsPdfText(a),false);
+  const b=pages.slice();b[2]=b[2].replace("Under sommartid sänker vi denna temperatur något,","");assert.equal(verifyAkerbladsPdfText(b),false);
+  assert.equal(await verifyAkerbladsWaterPdf(bytes),false);
+});
+test("only outdoor approximate37, existing note and links reused, no other temperature or source inferred",async()=>{
+  const f=create(),seen=[],r=await collectAkerbladsWater(f,undefined,stamp,today,async(u,t)=>{seen.push([u,t]);return read(u)},attempt,synthetic),s=r.sections[0];
+  assert.deepEqual(seen,[[owner,undefined],[pdf,"bytes"]]);
+  assert.deepEqual(s.pools[0],f.sections[0].pools[0]);assert.deepEqual(s.pools[2],f.sections[0].pools[2]);
+  assert.equal(s.pools[1].temperatureApproximate,37);assert.equal(s.pools[1].temperature,undefined);
+  assert.deepEqual(s.pools[1].temperatureSource,{url:source,checkedAt:stamp});assert.deepEqual(s.visit,f.sections[0].visit);assert.deepEqual(s.amenities,f.sections[0].amenities);
+  const wrong=create();wrong.sections[0].address="Other";assert.deepEqual(await collectAkerbladsWater(wrong,undefined,stamp,today,read,attempt,synthetic),wrong);
+});
+test("review expiry, changed PDF and independent temperature; bounded source-failure carry only",async()=>{
+  const f=create(),r=await collectAkerbladsWater(f,undefined,stamp,today,read,attempt,synthetic);
+  const offline=await collectAkerbladsWater(f,r.sections[0],later,"2027-01-09",()=>{throw Error("transport")},attempt,synthetic);
+  assert.equal(offline.sections[0].pools[1].temperatureSource.checkedAt,stamp);
+  const changed=await collectAkerbladsWater(r,r.sections[0],later,"2027-01-09",read,attempt,async()=>false);assert.equal(changed.sections[0].pools[1].temperatureApproximate,undefined);assert.deepEqual(changed.sections[0].visit,r.sections[0].visit);
+  const expired=await collectAkerbladsWater(r,r.sections[0],"2027-06-01T10:00:00Z","2027-06-01",read,attempt,synthetic);assert.equal(expired.sections[0].pools[1].temperatureSource,undefined);
+  const prior=create();prior.sections[0].pools[1].temperatureApproximate=36;prior.sections[0].pools[1].temperatureSource={url:owner,checkedAt:stamp};
+  assert.deepEqual(await collectAkerbladsWater(f,prior.sections[0],later,"2027-01-09",read,attempt,synthetic),prior);
+});

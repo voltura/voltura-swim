@@ -47,17 +47,29 @@ test("reviewed new visitor amenities have unique destination keys and preserve p
   }
   assert.ok(rules.find(r=>r.sectionId==="vimmerby-stadshotell-spa").guidance.includes("150 meter"));
   for(const [id,key] of [
-    ["nynas-havsbad-spa","hotTub"],["dufweholms-herrgard-rosenbadet","cafe"],
+    ["dufweholms-herrgard-rosenbadet","cafe"],
     ["myrvikens-simhall","cafe"],["svenstaviks-simhall","cafe"],
     ["marstrands-havshotell-kontrasternas-spa","accessible"],["farna-herrgard-spa","accessible"],
   ])assert.ok(!swedishAmenityReviews.some(r=>r.sectionId===id&&r.key===key&&r.checkedAt>="2027-01-01T02:58:00Z"));
+  // The earlier Nynäs proof did not establish bubbles; the later exact
+  // operator page explicitly identifies the integrated warm indoor pool.
+  const nynas=swedishAmenityReviews.filter(r=>r.sectionId==="nynas-havsbad-spa"&&r.key==="hotTub");
+  assert.equal(nynas.length,1);
+  assert.equal(nynas[0].checkedAt,"2027-01-01T11:42:06.249Z");
+  assert.equal(nynas[0].url,"https://nynashavsbad.se/sv/om-badet");
+  assert.equal(nynas[0].proof,"Varm inomhuspool med mjuka champagnebubblor för en avkopplande stund");
+  assert.match(nynas[0].guidance,/Ett separat bubbelkar, bubbelfunktion i utomhuspoolen, vattentemperatur och aktuell funktion är inte bekräftade/u);
+  assert.ok(!nynas.some(r=>r.checkedAt>="2027-01-01T02:58:00Z"&&r.checkedAt<"2027-01-01T11:42:06.249Z"));
+
 });
 
 test("Scoped visit warnings preserve independent evidence and never claim accessible pools or ordinary café",async()=>{
-  assert.deepEqual(swedishPartialAccessNotes.map(r=>r.sectionId).sort(), ["arbra-simhall","blommenhof-skogens-ro","brosarps-gastgifveri-spa","farna-herrgard-spa","jarvsobaden-spa","marstrands-havshotell-kontrasternas-spa","skonhetsfabriken-the-treat","the-nest-downtown-camper"]);
+  const oldNotes=swedishPartialAccessNotes.filter(r=>r.sectionId!=="kaitumbadet");
+  const kaitum=swedishPartialAccessNotes.filter(r=>r.sectionId==="kaitumbadet");
+  assert.deepEqual(oldNotes.map(r=>r.sectionId).sort(), ["arbra-simhall","blommenhof-skogens-ro","brosarps-gastgifveri-spa","farna-herrgard-spa","jarvsobaden-spa","marstrands-havshotell-kontrasternas-spa","skonhetsfabriken-the-treat","the-nest-downtown-camper"]);
   for(const id of ["blommenhof-skogens-ro","skonhetsfabriken-the-treat","the-nest-downtown-camper"])assert.ok(!swedishAmenityReviews.some(r=>r.sectionId===id&&r.key==="cafe"));
-  const {refreshSweden,pages}=reviewedFilterArticles(swedishPartialAccessNotes,html=>html,"swedishAmenities");
-  for(const row of swedishPartialAccessNotes){
+  const {refreshSweden,pages}=reviewedFilterArticles(oldNotes,html=>html,"swedishAmenities");
+  for(const row of oldNotes){
     const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=row.destination;
     const source={url:"https://other.example/visitor",checkedAt:"2026-12-31T12:00:00Z"};
     const s={id:row.sectionId,name:sName,address,environment,reservationOnly,website:row.website,amenities:{accessible:{available:null},cafe:{available:null}},
@@ -72,6 +84,26 @@ test("Scoped visit warnings preserve independent evidence and never claim access
     assert.deepEqual(pages(f,s,now.slice(0,10))[0].keys,["visitor"]);
     assert.deepEqual(pages(f,{...s,address:address+" unrelated"},now.slice(0,10)),[]);
   }
+  assert.deepEqual(kaitum.map(r=>r.url).sort(),[
+    "https://pro.se/distrikt/norrbotten/kommun/jokkmokk/pro-jokkmokk/vara-aktiviteter/aktivitet?id=271572",
+    "https://pro.se/distrikt/norrbotten/kommun/jokkmokk/pro-jokkmokk/vara-aktiviteter/aktivitet?id=271593"]);
+  assert.ok(kaitum.every(r=>r.noteOnly&&r.key==="visitor"&&r.validTo==="2027-01-21"&&r.guidance===kaitum[0].guidance));
+  const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=kaitum[0].destination;
+  const source={url:"https://other.example/visitor",checkedAt:"2026-12-31T12:00:00Z"};
+  const s={id:"kaitumbadet",name:sName,address,environment,reservationOnly,website:kaitum[0].website,
+    amenities:{accessible:{available:null},cafe:{available:null},classes:{available:null}},sources:{visit:source},visit:{notes:["Independent visit note"],links:[]}};
+  const f={id:"kaitumbadet",name,operator,municipalityCode,sections:[s]};
+  const revision=reviewedFilterArticles(kaitum,html=>html,"swedishAmenities"),at="2027-01-01T12:18:00Z";
+  await revision.refreshSweden([f],new Map(),async()=>assert.fail("no network"),async()=>false,at,at.slice(0,10));
+  assert.deepEqual(s.amenities,{accessible:{available:null},cafe:{available:null},classes:{available:null}});
+  assert.deepEqual(s.sources.visit,source);
+  assert.deepEqual(s.visit.notes,["Independent visit note",kaitum[0].guidance]);
+  assert.deepEqual(s.visit.links.map(l=>l.url).sort(),kaitum.map(r=>r.url).sort());
+  assert.deepEqual(revision.pages(f,s,at.slice(0,10)).map(p=>p.keys),[["visitor"],["visitor"]]);
+  assert.deepEqual(revision.pages(f,{...s,address:address+" unrelated"},at.slice(0,10)),[]);
+  const classes=swedishAmenityReviews.filter(r=>r.sectionId==="kaitumbadet"&&r.key==="classes");
+  assert.equal(classes.length,1);assert.equal(classes[0].checkedAt,"2027-01-01T12:06:43.452Z");
+  assert.equal(classes[0].validTo,"2027-01-21");
 });
 
 const stamp="2027-01-01T03:04:00Z";

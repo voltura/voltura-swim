@@ -657,6 +657,16 @@ export const finnishTicketReviews = [
     url: "https://kulttuurisauna.fi/",
     checkedAt: "2026-12-31T05:40:46.825Z",
     digest: "ff9f3891ca19b4c85139551009bc00935d26da05013495b691d66207765a1a1d",
+    // Actual January review confirms the standing public sauna tariff.
+    currentProof: {
+      checkedAt: "2027-01-01T11:54:05.282Z",
+      reservationOnly: false, // public walk-in mornings, booked evenings
+      digest: "ff9f3891ca19b4c85139551009bc00935d26da05013495b691d66207765a1a1d",
+      evidence: ["Saunavuoro on 90 min.", "Emme vastaanota käteistä rahaa.",
+        "Aikuinen / Adults 17 € Opiskelija, eläkeläinen, työtön / Student, pensioner, unemployed 13 €",
+        "Seven-entry ticket 77 €", "Emme vastaanota ryhmiä. Yli kahden hengen seurue on ryhmä.",
+        "OPEN HOURS from Wed 13 January 2027!"],
+    },
     evidence: ["Saunavuoro on 90 min.", "Emme vastaanota käteistä rahaa.", "Aikuinen / Adults 17 € Opiskelija, eläkeläinen, työtön / Student, pensioner, unemployed 13 €", "Seven-entry ticket 77 €", "Emme vastaanota ryhmiä. Yli kahden hengen seurue on ryhmä."],
     offers: [{ title: "Saunavuoro 90 min", prices: ["Aikuinen 17 €", "Opiskelija, eläkeläinen, työtön 13 €"], terms: ["Seitsemän kerran sarjalippu 77 €. Ei käteistä."] }],
     updated: [{ title: "Saunavuoro 90 min", prices: ["Aikuinen 17 €", "Opiskelija, eläkeläinen, työtön 13 €"], terms: ["Seitsemän kerran sarjalippu 77 €. Ei käteistä.", "Yli kahden hengen seurueita ei vastaanoteta. Ensikertalaisille suositellaan yksin saapumista."] }],

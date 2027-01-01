@@ -1153,6 +1153,17 @@ export const finnishTicketTables = [
     url: "https://saunakyla.fi/fi/talvisaunat-2026-2027/",
     checkedAt: "2026-12-30T09:23:29.044Z",
     digest: "6fe75bad19fe31b50fe3f3aed74ec4a947b2a224d1744b1fa7a76dbfce9ef0a2",
+    // Current named January event, pre-registration only; no other date
+    // or availability is confirmed by this exact published ticket.
+    currentProof: {
+      checkedAt: "2027-01-01T12:04:41.414Z",
+      reservationOnly: true,
+      digest: "6fe75bad19fe31b50fe3f3aed74ec4a947b2a224d1744b1fa7a76dbfce9ef0a2",
+      evidence: ["30.1.2027 klo 15-17.", "Ilmoittautuminen torstaihin 22.1.2027 mennessä.",
+        "Hinta: 30 €/hlö. Alle 16-vuotiaat ilmaiseksi. Lahjakortit eivät käy talvisaunaan.",
+        "Maksa vasta 28.1.2027, koska silloin tiedetään salliiko sää lämmityksen.",
+        "Minimi: 20 maksanutta osallistujaa."],
+    },
     evidence: ["30.1.2027 klo 15-17.", "Hinta: 30 €/hlö. Alle 16-vuotiaat ilmaiseksi."],
     offers: [{ title: "Talvisaunat 2026-2027", prices: ["Talvisauna 30 €/hlö", "Alle 16-vuotiaat ilmaiseksi"], terms: ["Talvikaudella joka kuukauden viimeisenä lauantaina klo 15–17.", "Maksu vain etukäteen; minimi 20 maksanutta osallistujaa; lahjakortit eivät käy talvisaunaan."] }],
     updated: [{ title: "Talvisaunat 2026-2027", prices: ["Talvisauna 30 €/hlö", "Alle 16-vuotiaat ilmaiseksi"], terms: ["Sauna 30.1.2027 klo 15–17. Ilmoittaudu viimeistään 22.1.2027.", "Maksa vasta 28.1.2027, kun säästä riippuva lämmitys on varmistunut. Vähintään 20 maksanutta osallistujaa. Lahjakortit eivät käy."] }],
@@ -1568,6 +1579,18 @@ export const finnishTicketTables = [
     url: "https://koivurannansaunalautta.fi/palvelut/yleinen-sauna/",
     checkedAt: "2026-12-30T09:23:30.614Z",
     digest: "d75cb56a08b2b1a880776a21307ab849db5f7f54b15e450f4c1993436805b34f",
+    // Actual January review confirms the same explicitly dated winter edition.
+    currentProof: {
+      checkedAt: "2027-01-01T11:54:37.219Z",
+      reservationOnly: false, // public slots and a separate walk-in ice swim
+      digest: "d75cb56a08b2b1a880776a21307ab849db5f7f54b15e450f4c1993436805b34f",
+      evidence: [
+        "Talvikaudella 01.11.2026-30.04.2027 saunaliput varataan nettisivulta. Varauksen pituus eli saunomisaika on 1.5 h.",
+        "Sauna Aikuiset 13,00 € Opiskelijat 11,50 € Lapset (6-15 v.) 9,50 € Lapset 0-5 v. aikuisen mukana veloituksetta. Pelkkä avanto 3€/kerta. Poreamme saunan yhteydessä 4 €/hlö.",
+        "Avanto kuuluu aina saunan hintaan.",
+        "uimapuku päällä ja myös oma pyyhe mukaan. Lautalta löytyy vuokrattavaksi pyyhkeitä 3€/kpl.",
+      ],
+    },
     evidence: ["Sauna Aikuiset 13,00 € Opiskelijat 11,50 € Lapset (6-15 v.) 9,50 €", "Talvikaudella 01.11.2026-30.04.2027"],
     offers: [{ title: "Yleinen sauna", prices: ["Aikuiset 13,00 €", "Opiskelijat 11,50 €", "Lapset 6–15 v. 9,50 €", "Lapset 0–5 v. aikuisen mukana veloituksetta", "Pelkkä avanto 3,00 €/kerta"], terms: ["Avanto kuuluu saunan hintaan.", "Poreamme saunan yhteydessä 4,00 €/hlö, maksu paikan päällä.", "Yleisillä vuoroilla uimapuku ja oma pyyhe; pyyhevuokra 3,00 €/kpl."] }],
     updated: [{ title: "Yleinen sauna", prices: ["Aikuiset 13,00 €", "Opiskelijat 11,50 €", "Lapset 6–15 v. 9,50 €", "Lapset 0–5 v. aikuisen mukana veloituksetta", "Pelkkä avanto 3,00 €/kerta"], terms: ["Varaa 1,5 tunnin saunavuoro verkossa.", "Avanto kuuluu saunan hintaan.", "Poreamme saunan yhteydessä 4,00 €/hlö, maksu paikan päällä.", "Yleisillä vuoroilla uimapuku ja oma pyyhe; pyyhevuokra 3,00 €/kpl."] }],
@@ -6365,3 +6388,44 @@ finnishTicketTables.push(...finnishTicketTables.filter(item =>
     }],
   };
 }));
+
+// Current publisher's native and English venue cards independently agree
+// on these revised private hourly ranges. Preserve the historic reviewed
+// edition up to the actual new observation; never renew the replaced range.
+const currentLoylykonttiRanges=[
+  {section:"fi-loylykontti-laaksolahti",checkedAt:"2027-01-01T12:05:42.709Z",
+    digest:"0d1eceaba15faa6fa7a6a629936705bc1ce9b23e90a30c5017333dd9677ae72c",
+    evidence:["7.00 – 13.00 € / person / hour","22.00 – 109.00 € / hour"],
+    oldPrice:"Koko sauna 22–129 €/tunti",newPrice:"Koko sauna 22–109 €/tunti"},
+  {section:"fi-loylykontti-tuira-oulu",checkedAt:"2027-01-01T12:05:43.032Z",
+    digest:"97987d7551bd896289dfaa9508e95e53dc5c317308c33ebcde9f15c25fb8545c",
+    evidence:["8.00 – 13.00 € / person / hour","39.00 – 119.00 € / hour"],
+    oldPrice:"Yksityissauna 39,00–129,00 € / h",newPrice:"Yksityissauna 39,00–119,00 € / h"},
+  {section:"fi-loylykontti-matinkyla-espoo",checkedAt:"2027-01-01T12:07:34.138Z",
+    digest:"0709cfb28457773f62f163d839b0de9a81e13dd8e6b0c534f3ba1a5121116648",capacity:8,
+    evidence:["8.00 – 13.00 € / person / hour","22.00 – 99.00 € / hour"],
+    oldPrice:"Koko sauna 22–119 €/tunti",newPrice:"Koko sauna 22–99 €/tunti"},
+  {section:"fi-loylykontti-tahko-kuopio",checkedAt:"2027-01-01T12:07:25.257Z",
+    digest:"010229c6284e3c88cbadb2296b1b8cfc5b8e688da5fd64a3a6977b21d16bd8e2",native:true,
+    evidence:["7,00–12,00 € / hlö / tunti","25,00–89,00 € / tunti","10 henkeä Saunomisaika","1 tunti Koko käynti",
+      "noin 90 min","Kaikki vuorot ovat sekavuoroja.","Uima-asu on pakollinen.",
+      "Näet tarkan hinnan ja vapaat ajat kalenterista ennen maksua."],
+    changes:{"Laudepaikka yhteiseltä saunavuorolta 7,00–13,00 €/hlö/tunti":"Laudepaikka yhteiseltä saunavuorolta 7,00–12,00 €/hlö/tunti",
+      "Koko sauna omalle porukalle 25,00–129,00 €/tunti":"Koko sauna omalle porukalle 25,00–89,00 €/tunti"}},
+];
+for(const revision of currentLoylykonttiRanges){
+  const original=finnishTicketTables.find(item=>item.section===revision.section);
+  original.retiredAt=revision.checkedAt;
+  // The exact current whole venue booking classification is true; public
+  // shared sessions remain available to book, not walk-in access.
+  const changes=revision.changes??{[revision.oldPrice]:revision.newPrice};
+  const current={...original,retiredAt:undefined,reservationOnly:true,checkedAt:revision.checkedAt,
+    digest:revision.digest,from:"2027-01-01",previousUrl:undefined,seedOffers:undefined,
+    evidence:revision.native?revision.evidence:[...revision.evidence,
+      "The sauna fits Maximum on a single shift. "+(revision.capacity??10)+" people Sauna time You can book several hours in a row. 1 hour",
+      "Every shift is mixed. A swimsuit is required.","The exact price and open times are in the calendar, before you pay."],
+    offers:original.updated,
+    updated:original.updated.map(row=>({...row,prices:row.prices.map(p=>changes[p]??p)})),
+  };
+  finnishTicketTables.push(current);
+}

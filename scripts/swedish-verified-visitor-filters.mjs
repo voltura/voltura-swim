@@ -1,3 +1,7 @@
+import { collectAkerbladsWater } from "./swedish-akerblads-water.mjs";
+import { collectBollnasBuildingAccess } from "./swedish-bollnas-building-access.mjs";
+import { collectOrebroFamilyVisitor } from "./swedish-orebro-family-visitor.mjs";
+import { collectSoderkopingVisitor } from "./swedish-soderkoping-visitor.mjs";
 import { collectOverkalixMainGeometry } from "./swedish-overkalix-main-geometry.mjs";
 import { collectHestravikenDoorAccess } from "./swedish-hestraviken-door-access.mjs";
 import { collectBosonAccess } from "./swedish-boson-access.mjs";
@@ -1168,6 +1172,10 @@ export async function collectVerifiedSwedishFilters(facility, previous, stamp, f
   facility = await collectKlaralvenRelax(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectBosonAccess(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectHestravikenDoorAccess(facility, previous, stamp, fetchOfficial, tryOptional);
+  facility = await collectSoderkopingVisitor(facility, previous, stamp, fetchOfficial, tryOptional);
+  facility = await collectOrebroFamilyVisitor(facility, previous, stamp, fetchOfficial, tryOptional);
+  facility = await collectBollnasBuildingAccess(facility, previous, stamp, today, fetchOfficial, tryOptional);
+  facility = await collectAkerbladsWater(facility, previous, stamp, today, fetchOfficial, tryOptional);
   facility = await collectKalkGroupTraining(facility, previous, stamp, today, fetchOfficial, tryOptional);
   facility = await collectCampingMemberPool(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectVillaLovikWinterWater(facility, previous, stamp, fetchOfficial, tryOptional);

@@ -21,6 +21,7 @@ import { puuharyhmaPresaleTickets } from "./fi-puuharyhma-presale.mjs";
 import { goparkSummerPresale } from "./fi-gopark-summer-presale.mjs";
 import { kirjosieppoTicket } from "./fi-kamppi-kirjosieppo-ticket.mjs";
 import { finnishTicketTables } from "./fi-ticket-tables.mjs";
+import { stansvikWinterTicket } from "./fi-stansvik-public-programme.mjs";
 
 import { finnishSaunaVisitorTickets } from "./fi-sauna-visitor-tickets.mjs";
 
@@ -79,7 +80,7 @@ const tampere2027Ids=new Set(tampere2027IndoorTickets.map(item=>item.section));
 // The previous tariffs were current until the new edition was actually
 // reviewed; preserve all historical object identities and slots.
 const tamperePredecessors=new Set(finnishTicketTables.filter(item=>tampere2027Ids.has(item.section)));
-const reviews = [...vitorenFreeTickets, ...espooLakeWaterTickets, ...finnishTicketReviews, ...finnishTicketTables, ...ronolaYogaTickets, ...pirttikylaFreeTickets, narvijokiVoluntaryTicket, niskalampiJan2EventTicket, ...scandicPublicVouchers, ...liveChecks];
+const reviews = [...vitorenFreeTickets, ...espooLakeWaterTickets, ...finnishTicketReviews, ...finnishTicketTables, stansvikWinterTicket(), ...ronolaYogaTickets, ...pirttikylaFreeTickets, narvijokiVoluntaryTicket, niskalampiJan2EventTicket, ...scandicPublicVouchers, ...liveChecks];
 export function finnishTicketRuleOfferSchemaFailures() {
   const failures = [];
   for (const item of reviews) {
@@ -99,16 +100,21 @@ const slots = stableFinnishTariffSlots(reviews.map(item => item.url), "page");
 const venues = Map.groupBy(reviews, item => item.facility ?? item.section);
 const day = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Helsinki" });
 const current = (item, checkedAt) => Date.parse(checkedAt) >= Date.parse(item.checkedAt) &&
+  (!item.retiredAt || Date.parse(checkedAt) < Date.parse(item.retiredAt)) &&
   !(tamperePredecessors.has(item) && Date.parse(checkedAt)>=Date.parse(tampere2027OutdoorTicket.checkedAt)) &&
   (!item.from || day.format(new Date(checkedAt)) >= item.from) &&
   (!item.expiresAt || Date.parse(checkedAt) + 86_400_000 < Date.parse(item.expiresAt)) &&
   // Never let a full 24-hour price window extend beyond a seasonal tariff.
   (!item.through || day.format(new Date(Date.parse(checkedAt) + 86_400_000)) <= item.through);
 
-function matchesSection(item, section) {
+function matchesSection(item, section, checkedAt) {
+  // Public bookable sessions can replace an older reservation-only listing.
+  // Only an explicitly reviewed current identity may change the expected
+  // guard; the collector never changes the section's access classification.
+  const reservationOnly = ticketProofAt(item, checkedAt).reservationOnly ?? item.reservationOnly;
   return section?.id === item.section && section.website === item.website && section.environment === item.environment &&
     section.name === item.name && (section.address ?? null) === item.address &&
-    Boolean(section.reservationOnly) === Boolean(item.reservationOnly) &&
+    Boolean(section.reservationOnly) === Boolean(reservationOnly) &&
     (!item.matchesExactSection || item.matchesExactSection(section));
 }
 
@@ -117,7 +123,7 @@ export function finnishTicketPages(market, facility, checkedAt, planning = false
   const result = [];
   for (const item of venues.get(facility.id) ?? []) {
     const section = facility.sections.find(s => s.id === item.section);
-    if (facility.municipalityCode !== item.code || !matchesSection(item, section) || !current(item, checkedAt) ||
+    if (facility.municipalityCode !== item.code || !matchesSection(item, section, checkedAt) || !current(item, checkedAt) ||
         (item.owner && (facility.name !== item.owner || (facility.operator ?? null) !== item.operator)) ||
         (!planning && reviewSlot(checkedAt) % 24 !== slots.get(item.url))) continue;
     result.push({ sectionId: section.id, url: item.url, keys: ["admission"], item });
@@ -137,7 +143,7 @@ function ticketProofAt(item, checkedAt) {
 
 export function applyFinnishTicketPage(page, section, html, checkedAt) {
   const { item } = page;
-  if (page.url !== item.url || !matchesSection(item, section) || page.sectionId !== section.id ||
+  if (page.url !== item.url || !matchesSection(item, section, checkedAt) || page.sectionId !== section.id ||
       !current(item, checkedAt)) throw Error("Unexpected Finnish ticket destination or date");
   if (item.verify) {
     if (item.verify(html, checkedAt) !== true) throw Error("Finnish ticket evidence changed");
