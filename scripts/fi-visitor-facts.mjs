@@ -13,6 +13,22 @@ import {adaptedAccessMatches} from "./fi-adapted-venue-source.mjs";
 // absence from an unlisted amenity or propagate between facilities.
 const helsinkiExistingInventory = "https://paatokset.hel.fi/fi/asia/hel-2026-009691/e9517f0b-0bd6-c966-8eec-a2509e100007";
 const relatedCoolInventories = {
+  "fi-oltermannikeskuksen-uima-allas": ["https://oltermanni.fi/tilat/", [["Pääallas",16.75,29]]],
+  "fi-viola-kodin-uima-allas": ["https://tatu.fi/uintipaikat/", [["Pääallas",12,29]]],
+  "fi-siltamaen-uimahalli": ["https://www.urheiluhallit.fi/hallit/siltamaki/", [["Pääallas",17,30],["Allas 2",6,30]]],
+  "fi-jakomaen-uimahalli": ["https://www.suomi.fi/palvelut/palvelupiste/jakomaen-uimahalli-helsingin-kaupunki-kulttuurin-ja-vapaa-ajan-toimiala/0cdad3f9-6e81-4175-a631-3143ea2e28be", [["Iso allas",25,28],["Opetusallas",14.5,30]]],
+  "fi-ylojarven-urheilutalon-uimahalli": ["https://www.suomi.fi/palvelut/palvelupiste/ylojarven-urheilutalo-uimahalli-ylojarven-kaupunki/01515197-033d-4e32-a394-0216a260c5df", [["Pääallas",25,27],["Allas 2",25,27],["Allas 3",10,29],["Allas 4",9,29],["Kylmäallas",undefined,10]]],
+  "fi-ulvilan-uimahalli": ["https://www.suomi.fi/palvelut/palvelupiste/ulvilan-uimahalli-ulvilan-kaupunki/4e384366-ead5-44d9-8899-376af04ecb8f", [["Pääallas",25,28],["Allas 2",25,28],["Allas 3",7.5,28],["Kahluuallas",3.5,28]]],
+  "fi-mantan-uimahalli": ["https://manttavilppula.fi/kulttuuri-ja-vapaa-aika/liikuntapalvelut/uimahalli/", [["Pääallas",25,27],["Allas 2",9,29],["Allas 3",8,27]]],
+  "fi-pyhajarven-uimahalli": ["https://www.pyhajarvi.fi/fi/uimahalli-ja-kuntosali", [["Pääallas",25,27],["Allas 2",8,29]]],
+  "fi-karkolan-uimahalli": ["https://karkola.fi/vapaa-aika/liikunta/uimahalli/", [["Pääallas",25,28],["Allas 2",10,28],["Kylmäallas",undefined,8]]],
+  "fi-euran-uimahalli": ["https://www.euranurheilutalo.fi/uimahalli/esittely", [["Pääallas",25,27],["Allas 2",16,29],["Allas 3",10,29],["Allas 4",10,29],["Kylmäallas",undefined,[6,8]]]],
+  "fi-vaasan-uimahalli": ["https://www.vaasa.fi/liikunta/uimahalli/altaat-tilat-ja-palvelut/", [["Pääallas",50,27],["Allas 2",25,29],["Allas 3",8.5,29],["Vauva-allas",undefined,{approximate:[30,32]}]]],
+  "fi-tampereen-uintikeskus": ["https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/tampereen-uintikeskus", [["Pääallas",50,27],["Allas 2",25,27],["Allas 3",15,27],["Allas 4",14,27],["Kahluuallas",undefined,28],["Kylmäallas",undefined,7]]],
+  "fi-kilon-uimahalli": ["https://www.fitpit.fi/fi/kilon-uimahalli", [["Uima-allas",25,[27,28]]]],
+  "fi-martinlaakson-uimahalli": ["https://www.vantaa.fi/fi/vapaa-aika-ja-harrastukset/liikunta-ja-ulkoilu/sisaliikuntatilat", [["Pääallas",25,28],["Allas 2",12,29]]],
+  "fi-imatran-uimahalli": ["https://www.suomi.fi/palvelut/palvelupiste/imatran-uimahalli-urheilutalo-imatran-kaupunki/df5a321b-3ad8-4520-a52e-234149b2c05f", [["Pääallas",25,28],["Allas 2",14,28],["Allas 3",9,28],["Allas 4",4,28]], "2027-04-25"],
+  "fi-vihdin-uimahalli": ["https://www.vihti.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/", [["Pääallas",25,28],["Allas 2",10,28]], "2027-06-24"],
   "fi-kuusamon-uimahalli": ["https://pohde.fi/hyvinvoinnin-tueksi/uimahalli-2/", [["Pääallas",25,27.5],["Allas 2",10,28.5]]],
   "fi-lappeenrannan-uimahalli": ["https://www.lappeenranta.fi/fi/palvelupaikat/lappeenrannan-uimahalli", [["Pääallas",25,27],["Allas 2",12,27],["Allas 3",8,27]]],
   "fi-lauritsalan-uimahalli": ["https://www.lappeenranta.fi/fi/palvelupaikat/lauritsalan-uimahalli", [["Pääallas",25,26],["Allas 2",11,27]]],
@@ -33,6 +49,65 @@ const relatedCoolInventories = {
   "fi-helsingin-suomalaisen-yhteiskoulun-uimahalli": [helsinkiExistingInventory, [["Pääallas",25,27],["Allas 2",10.5,27]]],
 };
 const coolInventorySources = new Set(Object.values(relatedCoolInventories).map(([url])=>url));
+
+// These independently corroborated complete facility inventories
+// expose previously omitted distinct basin types. Append only against
+// the full matching old layout, never replace an independent existing
+// basin, duplicate a future inventory, or transfer to the outdoor pool.
+// Haapavesi's bubble recess belongs to the main pool, but the
+// thermal/physical relationship is not fully verified. Its complete
+// basin inventory is independently useful and cannot set hotTub.
+const basinOnlyInventories = {
+  "fi-toolon-uimahalli": ["https://www.urheiluhallit.fi/hallit/toolo/", [["Pääallas",25,28],["Allas 2",8,30.5],["Allas 3",8,30.5],["Allas 4",6,30.5],["Kahluuallas",3,30],["Kylmävesiallas",2,[6,8]]], "2027-06-30", {count:6,measurements:{url:"https://www.urheiluhallit.fi/hallit/toolo/",checkedAt:"2026-12-10T23:10:00.000Z"}}],
+  "fi-urheiluhallit-kallio": ["https://www.urheiluhallit.fi/hallit/kallio/", [["Pääallas",25,27],["Allas 2",12,30],["Vesihieronta-allas",undefined,30],["Kylmävesiallas",undefined,[6,8]]], "2027-06-30", {count:4,measurements:{url:"https://www.urheiluhallit.fi/hallit/kallio/",checkedAt:"2026-12-10T23:10:00.000Z"}}],
+  "fi-haapaveden-uimahalli": ["https://www.suomi.fi/palvelut/palvelupiste/haapaveden-uimahalli-haapaveden-kaupunki/595050ae-0a06-474f-ad40-1207ec61b897", [["Pääallas",25,27],["Allas 2",8,27],["Allas 3",7,28],["Kylmäallas",1.8,10]]],
+};
+const coolInventoryAdditions = {
+  "fi-toolon-uimahalli": [
+    {name:"Kahluuallas",kind:"leisure",length:3,width:2,depth:[0.2,0.2],temperature:[30,30]},
+    {name:"Kylmävesiallas",kind:"leisure",length:2,width:2,depth:[0.7,1.4],temperature:[6,8]},
+  ],
+  "fi-urheiluhallit-kallio": [
+    {name:"Vesihieronta-allas",kind:"leisure",depth:[1,1],temperature:[30,30]},
+    {name:"Kylmävesiallas",kind:"leisure",depth:[1,1],temperature:[6,8]},
+  ],
+  "fi-haapaveden-uimahalli": [{name:"Kylmäallas",kind:"leisure",length:1.8,width:1.8,depth:[1.2,1.2],temperature:[10,10],
+    temperatureSource:{url:"https://api.lipas.fi/v2/sports-sites/505796",checkedAt:"2027-01-01T12:32:09.866Z"}}],
+  "fi-ylojarven-urheilutalon-uimahalli": [{name:"Kylmäallas",kind:"leisure",temperature:[10,10],
+    temperatureSource:{url:"https://api.lipas.fi/v2/sports-sites/506005",checkedAt:"2027-01-01T12:27:04.816Z"}}],
+  "fi-ulvilan-uimahalli": [{name:"Kahluuallas",kind:"leisure",length:3.5,temperature:[28,28],
+    temperatureSource:{url:"https://api.lipas.fi/v2/sports-sites/506002",checkedAt:"2027-01-01T12:28:58.908Z"}}],
+  "fi-karkolan-uimahalli": [{name:"Kylmäallas",kind:"leisure",temperature:[8,8]}],
+  "fi-euran-uimahalli": [{name:"Kylmäallas",kind:"leisure",temperature:[6,8]}],
+  "fi-vaasan-uimahalli": [{name:"Vauva-allas",kind:"leisure",depth:[0.1,0.25],
+    temperatureRangeApproximate:[30,32]}],
+  "fi-tampereen-uintikeskus": [
+    {name:"Kahluuallas",kind:"leisure",depth:[0.3,0.3],temperature:[28,28],
+      temperatureSource:{url:"https://api.lipas.fi/v2/sports-sites/505972",checkedAt:"2027-01-01T12:13:46.460Z"}},
+    {name:"Kylmäallas",kind:"leisure",temperature:[7,7],
+      temperatureSource:{url:"https://api.lipas.fi/v2/sports-sites/505972",checkedAt:"2027-01-01T12:13:46.460Z"}},
+  ],
+};
+function sameCoolInventoryPool(pool, [name,length,temperature]) {
+  const ordinary = !temperature?.approximate;
+  return pool.name===name && pool.length===length && (pool.quantity??1)===1 &&
+    (ordinary ? isDeepStrictEqual(pool.temperature,temperature) ||
+      typeof temperature==="number"&&isDeepStrictEqual(pool.temperature,[temperature,temperature]) :
+      pool.temperature===undefined&&isDeepStrictEqual(pool.temperatureRangeApproximate,temperature.approximate));
+}
+function appendCoolInventoryBasins(section,entry,source,checkedAt) {
+  const rule=entry.basinInventoryOnly ? basinOnlyInventories[section.id] : relatedCoolInventories[section.id], additions=coolInventoryAdditions[section.id];
+  if (!rule||!additions||entry.sectionId!==section.id||entry.url!==rule[0]||
+      !(entry.completeCoolInventory||entry.basinInventoryOnly)||section.environment!=="indoor"||
+      (rule[3] ? section.poolCount!==rule[3].count||!isDeepStrictEqual(section.sources.poolMeasurements,rule[3].measurements) :
+        section.poolCount!==undefined||section.sources.poolMeasurements)||
+      dateIn({checkedAt})>(rule[2]??"2027-06-30")||
+      section.pools?.length!==rule[1].length-additions.length||
+      !rule[1].slice(0,-additions.length).every(expected=>section.pools.some(p=>sameCoolInventoryPool(p,expected)))||
+      additions.some(a=>section.pools.some(p=>p.name===a.name))) return false;
+  section.pools.push(...additions.map(a=>({...structuredClone(a),temperatureSource:a.temperatureSource??{url:source.url,checkedAt:entry.checkedAt}})));
+  return true;
+}
 
 function sameAddress(section, review) {
   if ((section.address ?? null) === review.address) return true;
@@ -135,7 +210,8 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
     section.notices.push({ from, ...(to && { to }), ...(ongoing === true && { ongoing }), text, url: entry.url });
     changed = true;
   }
-  for (const [key, available] of Object.entries(entry.amenities ?? {})) {
+  if ((entry.completeCoolInventory||entry.basinInventoryOnly) && appendCoolInventoryBasins(section,entry,source,checkedAt)) changed=true;
+  for (const [key, available] of Object.entries(entry.basinInventoryOnly ? {} : entry.amenities ?? {})) {
     const prior = section.amenities[key];
     const note = entry.amenityNotes?.[key];
     const guidance = key === "classes" ? entry.classGuidance : note;
@@ -173,9 +249,8 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
     const coolInventorySource = coolInventorySources.has(entry.url);
     const coolConfiguration = key==="hotTub" && exactCoolInventory && exactCoolInventory[0]===entry.url &&
       negativeEnd===(exactCoolInventory[2]??"2027-06-30") && section.environment==="indoor" &&
-      section.pools?.length===exactCoolInventory[1].length && exactCoolInventory[1].every(([name,length,temperature])=>
-        section.pools.some(p=>p.name===name && p.length===length && (p.quantity??1)===1 &&
-          (isDeepStrictEqual(p.temperature,temperature) || typeof temperature==="number"&&isDeepStrictEqual(p.temperature,[temperature,temperature]))));
+      (!coolInventoryAdditions[section.id] || section.poolCount===undefined) && section.pools?.length===exactCoolInventory[1].length &&
+      exactCoolInventory[1].every(expected=>section.pools.some(p=>sameCoolInventoryPool(p,expected)));
     if (negativeEnd !== undefined && (available !== false || !((seasonalBabySwim && !lahtiInventory && !liprakkaInventory && !coolInventorySource) || espooConfiguration || laguuniWinterOffer || lahtiConfiguration || liprakkaConfiguration || coolConfiguration) ||
         entry.sectionId !== section.id || !/^\d{4}-\d{2}-\d{2}$/u.test(negativeEnd) ||
         !Number.isFinite(Date.parse(negativeEnd)) || prior?.validTo && prior.validTo !== negativeEnd)) continue;

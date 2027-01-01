@@ -1,0 +1,41 @@
+import assert from "node:assert/strict";
+import {test} from "node:test";
+import {collectElementsStockholmWater,verifyElementsStockholmOwner,verifyElementsStockholmTerms,elementsStockholmOwner as owner,elementsStockholmTerms as terms} from "../scripts/swedish-elements-stockholm-water.mjs";
+const html=(title,heading,body,canonical="")=>'<html><head><title>'+title+'</title>'+ (canonical?'<link rel="canonical" href="'+canonical+'">':"")+'</head><body><main><h1>'+heading+'</h1>'+body+'</main></body></html>';
+const a=html("Öppettider & Kontakt - Elements Spa Stockholm","Öppettider & Kontakt",'<p>Poolen är 10 meter lång och 1,2 m djup.</p><p>En uppvärmd relax-pool med en inne och utomhusdel, ångbastu, torrbastu, relaxrum, tillgång till hotellets gym, servering av mat och dryck.</p><a href="https://elementsspastockholm.try.be/">Boka</a>',owner);
+const b=html("Clarion Hotel Stockholm","Terms & Conditions",'<p>I din spaentré ingår tillgång till in- och utomhuspool, ång- och torrbastu, gym, lån av morgonrock, handduk och tofflor.</p><p>Poolen är 32-35 grader varmt året om, 10 meter lång och 1,2 m djup.</p>');
+const make=()=>({id:"elements-spa-stockholm",name:"Elements Spa Stockholm",operator:"Clarion Hotel Stockholm",municipalityCode:"0180",sections:[{id:"elements-spa-stockholm",name:"Elements Spa Stockholm",website:owner,environment:"mixed",address:"Ringvägen 98",pools:[{name:"Relaxpool med inne- och utomhusdel",kind:"leisure",length:10}],amenities:{gym:{available:true}},visit:{notes:["Annan uppgift"],links:[{title:"Besöksida",url:owner}]}}]});
+const stamp="2027-01-01T12:19:00Z",later="2027-01-09T12:19:00Z",old="2027-01-20T12:19:00Z";
+const attempt=async(_u,fn)=>{try{return await fn()}catch{return undefined}};
+const read=async u=>u===owner?a:b;
+test("Exact operator linked tenant and same connected pool in public terms",()=>{
+  assert.equal(verifyElementsStockholmOwner(a),true);assert.equal(verifyElementsStockholmTerms(b),true);
+  assert.equal(verifyElementsStockholmOwner(a.replace("elementsspastockholm.try.be","other.try.be")),false);
+  assert.equal(verifyElementsStockholmOwner(a.replace("en inne och utomhusdel","två separata pooler")),false);
+  assert.equal(verifyElementsStockholmOwner(a.replace("<a href=","<a hidden href=")),false);
+  assert.equal(verifyElementsStockholmTerms(b.replace("32-35","32-36")),false);
+  assert.equal(verifyElementsStockholmTerms(b.replace("10 meter","12 meter")),false);
+  assert.equal(verifyElementsStockholmTerms(b.replace("<p>Poolen","<p hidden>Poolen")),false);
+  assert.equal(verifyElementsStockholmTerms(b.replace("<head>","<head><link rel='canonical' href='https://other.example/'>")),false);
+});
+test("One existing singular basin gains range, non-instant guidance, never split or transfer",async()=>{
+  const f=make(),seen=[],v=await collectElementsStockholmWater(f,undefined,stamp,async u=>{seen.push(u);return read(u)},attempt),s=v.sections[0];
+  assert.deepEqual(seen,[owner,terms]);assert.equal(s.pools.length,1);assert.equal(s.pools[0].length,10);
+  assert.deepEqual(s.pools[0].temperature,[32,35]);assert.deepEqual(s.pools[0].temperatureSource,{url:terms,checkedAt:stamp});
+  assert.equal(s.pools[0].temperatureMinimum,undefined);assert.equal(s.pools[0].temperatureApproximate,undefined);
+  assert.deepEqual(s.amenities,f.sections[0].amenities);assert.ok(s.visit.notes.includes("Annan uppgift"));
+  assert.ok(s.visit.notes.some(n=>n.includes("inte en aktuell mätning")));assert.ok(s.visit.links.some(l=>l.url===terms));
+  const other=make();other.sections[0].pools.push({name:"Andra bassängen",kind:"leisure"});assert.deepEqual(await collectElementsStockholmWater(other,undefined,stamp,read,attempt),other);
+  const mismatch=make();mismatch.sections[0].address="Other";assert.deepEqual(await collectElementsStockholmWater(mismatch,undefined,stamp,read,attempt),mismatch);
+});
+test("Independent values preserved; source change retires only owned range, transport carry remains old and bounded",async()=>{
+  const f=make(),v=await collectElementsStockholmWater(f,undefined,stamp,read,attempt);
+  const no=async()=>{throw Error("transport")};
+  const held=await collectElementsStockholmWater(f,v.sections[0],later,no,attempt);assert.deepEqual(held.sections[0].pools,v.sections[0].pools);
+  const changed=await collectElementsStockholmWater(v,v.sections[0],later,async u=>u===owner?a:b.replace("32-35","32-36"),attempt);
+  assert.deepEqual(changed,f);
+  const gone=await collectElementsStockholmWater(v,v.sections[0],old,no,attempt);assert.deepEqual(gone,f);
+  const independent=make();independent.sections[0].pools[0].temperature=[33,34];independent.sections[0].pools[0].temperatureSource={url:"https://example.org/source",checkedAt:stamp};
+  assert.deepEqual(await collectElementsStockholmWater(independent,undefined,later,read,attempt),independent);
+  assert.deepEqual(await collectElementsStockholmWater(f,independent.sections[0],later,read,attempt),independent);
+});

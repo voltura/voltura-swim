@@ -1131,6 +1131,7 @@ export const finnishTicketDocumentReviews = [
     environment: "indoor",
     address: "Kalliontie 59, 85500 Nivala",
     digest: "a19520c655f0029282ae21b9517bb6a46168610b8f2b5ce569442a93b0cfde1f",
+    retiredAt: "2027-01-01T12:26:57.526Z",
     evidence: [
       "Hinnasto 1.1.2025 alkaen Aikuiset 6,50 €",
       "Perhelippu (2+2 tai 1+3) 17,50€",
@@ -2690,3 +2691,25 @@ export const finnishTicketDocumentReviews = [
     ...item,
   })),
 ];
+
+// Current Nivala operator article still uses its older tariff-heading date.
+// The revised amounts were observed today; no claim about when prices changed.
+const nivalaPriorTicket=finnishTicketDocumentReviews.find(item=>item.section==="fi-nivalan-uimahalli-uikko");
+finnishTicketDocumentReviews.push({
+  ...nivalaPriorTicket,
+  owner:"Nivalan uimahalli Uikko", operator:"Nivala",
+  retiredAt:undefined, formerUrl:undefined, formerDigest:undefined,
+  checkedAt:"2027-01-01T12:26:57.526Z", from:"2027-01-01",
+  digest:"76c239659204f3d554a2a3f1f98605acb9296857aaaf621d71bf4c42b36d8598",
+  evidence:[
+    "Hinnasto 1.1.2025 alkaen Aikuiset 7 € /kerta Eläkeläiset 5,50 € /kerta Opiskelijat, Työttömät 5,00 € /kerta",
+    "Lapset (3-15 v). 4€ /kerta Perhelippu (2+2 /1+3) 18€ Alle 3-vuotiaat Ilmainen",
+    "Uintiaika peseytymisineen ja pukeutumisineen on 2 h.",
+  ],
+  previousOffer:nivalaPriorTicket.offer,
+  offer:{
+    title:"Kertauinnit (ylläpitäjän hinnasto)",
+    prices:["Aikuiset 7 €","Eläkeläiset 5,50 €","Työttömät, opiskelijat 5,00 €","Lapset 3–15 v. 4,00 €","Alle 3-vuotiaat maksutta","Perhelippu (2+2 tai 1+3) 18 €"],
+    terms:["Uintiaika peseytymisineen ja pukeutumisineen 2 h; ylimenevästä ajasta peritään uusi uintimaksu."],
+  },
+});

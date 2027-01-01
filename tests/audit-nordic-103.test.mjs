@@ -194,10 +194,34 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           assert.equal(review.physicalReviewValidTo,"2027-03-31");
           assert.equal(review.until,"2027-03-31T22:00:00Z");
         }
+        if (review.norwegianCoolPoolValidTo !== undefined) {
+          assert.ok(["no-tananger-svommehall.hotTub","no-finnoy-svommebasseng.hotTub","no-okern-bad.hotTub","no-bjerkvik-svommehall.hotTub","no-nordby-svommehall.hotTub","no-remmen-svommehall.hotTub","no-skjetten-svommehall.hotTub","no-volla-svommehall.hotTub","no-langhusbadet.hotTub","no-knapstad-svommehall.hotTub","no-riska-svommehall.hotTub","no-asnes-svommehall.hotTub","no-hetlandshallen.hotTub","no-kvernevik-svommehall.hotTub","no-hundvag-svommehall.hotTub","no-dysjaland-svommehall.hotTub","no-bryne-svommehall.hotTub","no-fjellhamar.hotTub","no-sarpsborg-svommehall.hotTub","no-grevlingen-svommehall.hotTub","no-grimstad-svommehall.hotTub","no-horten-svommehall.hotTub","no-kjenn-folkebad.hotTub","no-libadet.hotTub","no-ardalshallen.hotTub"].includes(name));
+          assert.equal(review.norwegianCoolPoolValidTo,"2027-06-30");
+          assert.equal(review.until,"2027-06-30T22:00:00Z");
+          assert.deepEqual(review.absent,["hotTub"]);
+          // The archived Skjetten seed has no pool inventory at all; its
+          // earlier temperature review requires the already identified
+          // basin from production collection. Missing prerequisite must
+          // remain unknown, not be transformed into a false absence.
+          if(name==="no-skjetten-svommehall.hotTub"){
+            assert.deepEqual(section.pools,[]);
+            assert.deepEqual(section.amenities[key],{available:null});
+            continue;
+          }
+          if(name==="no-bryne-svommehall.hotTub"){
+            assert.equal(section.pools[0].name,"Hovedbasseng");
+            assert.equal(section.pools[0].length,25);
+            assert.equal(section.pools[0].temperature,undefined);
+            assert.equal(section.pools[0].temperatureSource,undefined);
+            assert.deepEqual(section.amenities[key],{available:null});
+            continue;
+          }
+        }
         assert.deepEqual(section.amenities[key], {
           available: !review.absent?.includes(key), source: { url: review.url, checkedAt: review.checkedAt },
           ...(review.courseValidTo && {validTo:review.courseValidTo}),
           ...(name==="no-smia-svommehall.sauna" && {validTo:"2027-03-31"}),
+          ...(review.norwegianCoolPoolValidTo && {validTo:"2027-06-30"}),
           ...(review.amenityGuidance?.[key] && {guidance:review.amenityGuidance[key]}),
         }, name);
         section.amenities[key].available = !section.amenities[key].available;

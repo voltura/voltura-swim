@@ -1,3 +1,4 @@
+import {recordNorwegianCoolPoolAbsence} from "./norwegian-cool-pool-inventory.mjs";
 import {hellaDrySaunaReviews} from "./iceland-hella-dry-sauna.mjs";
 import {olafsfjordurRampReview} from "./iceland-olafsfjordur-ramp.mjs";
 import {vogarAccessReview} from "./iceland-vogar-access.mjs";
@@ -54,6 +55,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
   }
   for (const review of nordicVisitorReviews.get(section.id) ?? []) {
     if (!isNordicReviewDestination(market, facility, section, entry, review, checkedAt)) continue;
+    if(review.norwegianCoolPoolValidTo!==undefined && !(Date.parse(checkedAt)<Date.parse(review.until))) continue;
     const source = { url: review.url, checkedAt: review.checkedAt };
     if (recordNordicVisitorFacts(section, review, source)) changed = true;
   }
@@ -61,6 +63,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
 }
 
 export function recordNordicVisitorFacts(section, review, source, rechecked = false) {
+  if(review.norwegianCoolPoolValidTo!==undefined)return recordNorwegianCoolPoolAbsence(section,review,source);
   let changed = false;
   const replaceable = old => !old || old.url === source.url && Date.parse(old.checkedAt) <= Date.parse(source.checkedAt);
   const same = old => rechecked && old?.url === source.url && Date.parse(old.checkedAt) >= Date.parse(review.checkedAt);

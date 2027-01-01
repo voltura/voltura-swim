@@ -1,3 +1,4 @@
+import {norwegianCoolPoolReviews} from "./norwegian-cool-pool-inventory.mjs";
 import {solabadetAccessUrl,solabadetRampDigest} from "./norwegian-solabadet-access.mjs";
 import {lustrabadetAccessUrl,lustrabadetAccessProof} from "./norwegian-lustrabadet-access.mjs";
 import {tysvertunetAccessUrl,tysvertunetAccessProof} from "./norwegian-tysvertunet-access.mjs";
@@ -6,6 +7,7 @@ import {fordeSaunaTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
 import {rjukanAccessUrl,rjukanAccessProof} from "./norwegian-rjukan-access.mjs";
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  ...norwegianCoolPoolReviews,
   // Current municipal facility inventory explicitly lists integrated
   // bubble seating in the warm activity pool, distinct from the separate
   // therapy and baby pools; the already reviewed basin inventory agrees.

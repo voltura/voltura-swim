@@ -4,6 +4,18 @@ import {oldImpivaaraOffer,correctedImpivaaraOffer} from "./fi-impivaara-admissio
 import {mallassaunaTicketProof} from "./fi-ticket-articles.mjs";
 
 export const finnishTicketTables = [
+  // Current native operator and public shop corroborate the exact 2026–27
+  // Vasatokka ticket and check-in terms. Public shop observed 2027-01-01
+  // 12:40:45.045Z digest763bac1c92381515188a0ef004450311d473a216db0f33fff1f0217dc1f182c6.
+  {
+    section:"fi-vasatokan-avantosauna-inari",owner:"Vasatokan avantosauna",operator:"Nuoriso- ja luontomatkailukeskus Vasatokka",code:"148",
+    name:"Vasatokan avantosauna",website:"https://vasatokka.fi/ajankohtaista/vasatokan-avanto-ja-sauna/",address:"Angelintie 696, 99870 Inari",environment:"mixed",reservationOnly:true,
+    url:"https://vasatokka.fi/ajankohtaista/vasatokan-avanto-ja-sauna/",checkedAt:"2027-01-01T12:40:45.045Z",digest:"e2553420cc64a7a06186cb09a4f048d070ba5d52444478b690dff4074968f701",
+    evidence:["avannon jälleen kaudelle 2026–2027.","Osta käynti etukäteen verkkokaupasta","skannaa ovessa oleva qr-koodi ja kirjaa käyntisi.","Käynnin voi ostaa myös Vasatokan vastaanoton aukioloaikoina","Hinnasto: Sarjakortti 5 kertaa 60€ Kertakäynti 14€"],
+    offers:[{title:"Avanto ja sauna",prices:["Kertakäynti 14 €","Sarjakortti 5 kertaa 60 €"],terms:["Osta käynti etukäteen verkkokaupasta tai vastaanoton aukioloaikana; kirjaa käynti QR-koodilla."]}],
+    through:"2027-03-28",
+  },
+
   {
     section:"fi-elonkierron-savusauna-jokioinen",
     owner:"Elonkierron savusauna",operator:"Elonkierto",code:"169",
@@ -2174,6 +2186,12 @@ export const finnishTicketTables = [
     url: "https://www.rauhalahti.fi/kylpyla/aukioloajat-hinnat-ja-allasinfo/",
     checkedAt: "2026-12-31T11:06:23.200Z",
     digest: "bc1fee9739e081cde64ceb555d7c8808dfd4f9967997f18ee0969cb52c8c1672",
+    // Exact current ordinary visitor tariff independently reviewed on Jan 1.
+    currentProof: {
+      checkedAt: "2027-01-01T12:34:58.741Z",
+      digest: "65315e9c97ca282da905db26ee96bb8b5f0778b5db8d25592b2b81376718ffb6",
+      evidence: ["Uudenvuoden päivän pe 1.1.2027 aukioloajat:", "Aikuiset 17 € / käynti tai 10 kerran kortti 120 € / aikuinen", "Lapsi (4-12 v) 9 € / käynti tai 10 kerran kortti 65 € / lapsi", "Perhelippu 42 € (enintään 4 hlöä: aikuisia 1-2 ja lapset 4-12 v.)", "Koululaiset, opiskelijat, eläkeläiset, työttömät 12 € / käynti tai 10 kerran kortti 100 €", "Kuntosali + kylpyläkäynti 20 €", "Kuukausikortti kylpylään 49 € Kortti käy ma-pe klo 9-15 ja se on henkilökohtainen.", "Kortilla maksaessa uimaan on saavuttava ennen klo 15.", "Kylpylään yksin tai keskenään tulevien lasten ikäraja on 10 vuotta. Edellyttää hyvää uimataitoa."],
+    },
     evidence: ["Aikuiset 17 € / käynti tai 10 kerran kortti 120 € / aikuinen", "Lapsi (4-12 v) 9 € / käynti tai 10 kerran kortti 65 € / lapsi", "Perhelippu 42 € (enintään 4 hlöä: aikuisia 1-2 ja lapset 4-12 v.)", "Koululaiset, opiskelijat, eläkeläiset, työttömät 12 € / käynti tai 10 kerran kortti 100 €", "Kuntosali + kylpyläkäynti 20 €", "Kuukausikortti kylpylään 49 € Kortti käy ma-pe klo 9-15 ja se on henkilökohtainen.", "Kortilla maksaessa uimaan on saavuttava ennen klo 15.", "Kylpylään yksin tai keskenään tulevien lasten ikäraja on 10 vuotta. Edellyttää hyvää uimataitoa."],
     offers: [{ title: "Kylpyläkäynti", prices: ["Aikuinen 17 €", "Lapsi 4–12 v 9 €", "Perhelippu (enintään 4 hlöä) 42 €", "Koululainen/opiskelija/eläkeläinen/työtön 12 €"], terms: ["Kuntosali + kylpylä 20 €.", "Kuukausikortti 49 €, voimassa ma-pe klo 9-15."] }],
     previousUrl: "https://www.rauhalahti.fi/kylpyla/aukioloajat-hinnat-ja-allasinfo/",
@@ -3344,6 +3362,10 @@ export const finnishTicketTables = [
     url: "https://kauppa.kolmekampusta.fi/tuote/rantasauna-kk-yleisovuorot/",
     checkedAt: "2026-12-31T11:08:56.676Z",
     digest: "a28fdac4f87979a0c73c548728a2a5485ff719bc3d3e012a2a2505341a550aa4",
+    // Exact current seasonal webshop product independently checked Jan 1.
+    currentProof: { checkedAt: "2027-01-01T12:37:35.646Z", digest: "56a79d7a74984c5a7f45824c200e38bc3bac905e857e9ac6509d910592b23d97",
+      evidence: ["Avantouinnit ja saunavuorot 7 €/hlö", "Yleisövuorot 3.10.2026 – 31.3.2027 MA: klo 7-9 (vain pukuhuoneet, ei saunaa) KE: klo 7-9 (vain pukuhuoneet, ei saunaa)", "LA: Sauna lämmin klo 14-15.30 SU: Sauna lämmin klo 14-15.30", "Kaksi rantasaunaa (miesten puoli ja naisten puoli) Henkilömäärä per sauna: 15 henkilöä.", "vastaanotosta. Sijainti: Kisakallio, Kaarina Karin tie 4, 08360 Lohja."],
+    },
     evidence: ["Avantouinnit ja saunavuorot 7 €/hlö", "Yleisövuorot 3.10.2026 – 31.3.2027 MA: klo 7-9 (vain pukuhuoneet, ei saunaa) KE: klo 7-9 (vain pukuhuoneet, ei saunaa)", "LA: Sauna lämmin klo 14-15.30 SU: Sauna lämmin klo 14-15.30", "Kaksi rantasaunaa (miesten puoli ja naisten puoli) Henkilömäärä per sauna: 15 henkilöä.", "vastaanotosta. Sijainti: Kisakallio, Kaarina Karin tie 4, 08360 Lohja."],
     offers: [{ title: "Rantasaunan yleisövuorot 3.10.2026–31.3.2027", prices: ["Avantouinti ja saunavuoro 7,00 €/henkilö"], terms: ["Yleisövuorot la–su klo 14–15.30; lippu verkkokaupasta tai vastaanotosta"] }],
     previousUrl: "https://kauppa.kolmekampusta.fi/tuote/rantasauna-kk-yleisovuorot/",
@@ -3363,6 +3385,10 @@ export const finnishTicketTables = [
     url: "https://kauppa.kolmekampusta.fi/tuote/kisakallion-talviuinnin-kausikortti/",
     checkedAt: "2026-12-31T11:09:08.601Z",
     digest: "b76ba77f7afdd889596e3c20858cf1f91978067acc6b58f8fd29648a0bbb24f3",
+    // Exact current seasonal webshop product independently checked Jan 1.
+    currentProof: { checkedAt: "2027-01-01T12:37:36.874Z", digest: "7a220c897642126dce59e04de507387020e87d4ab54311f96a3594c2b9ea75d5",
+      evidence: ["Kisakallion talviuinnin kausikortti", "80,00 € Määrä", "Tervetuloa nauttimaan kylmäuinnista 3.10.2026-28.3.2027 Kisakallion rantasaunoille.", "Kausikortti on voimassa maaliskuun 2027 loppuun asti.", "Maksun jälkeen tulostuva tilausvahvistus on heti käyttövalmis pääsylippusi.", "Kaarina Karin tie 4, 08360 Lohja."],
+    },
     evidence: ["Kisakallion talviuinnin kausikortti", "80,00 € Määrä", "Tervetuloa nauttimaan kylmäuinnista 3.10.2026-28.3.2027 Kisakallion rantasaunoille.", "Kausikortti on voimassa maaliskuun 2027 loppuun asti.", "Maksun jälkeen tulostuva tilausvahvistus on heti käyttövalmis pääsylippusi.", "Kaarina Karin tie 4, 08360 Lohja."],
     supplementalAdmission: { url: "https://kauppa.kolmekampusta.fi/tuote/rantasauna-kk-yleisovuorot/", offers: [{title: "Rantasaunan yleisövuorot", prices: ["Avantouinti ja saunavuoro 7,00 €/henkilö"], terms: ["Sauna on lämmin la–su klo 14–15.30. Ma ja ke klo 7–9 käytössä ovat vain pukuhuoneet.", "Lippu verkkokaupasta tai Kisakallion vastaanotosta.", "Miesten ja naisten erilliset saunat, 15 henkilöä/sauna."]}] },
     alternateSupplementalAdmissions: [{ url: "https://kauppa.kolmekampusta.fi/tuote/rantasauna-kk-yleisovuorot/", offers: [{ title: "Rantasaunan yleisövuorot", prices: ["Avantouinti ja saunavuoro 7,00 €/henkilö"], terms: ["Sauna on lämmin la–su klo 14–15.30. Ma ja ke klo 7–9 käytössä ovat vain pukuhuoneet.", "Lippu verkkokaupasta tai Kisakallion vastaanotosta."] }] }],
@@ -3666,6 +3692,23 @@ export const finnishTicketTables = [
     url: "https://satamanviilu.fi/saunaan/",
     checkedAt: "2026-12-30T09:23:36.273Z",
     digest: "32b3a27a1e5785c2ef48355ad0e16c512601b83c32a990200e6f398261c47c36",
+    // Current Jan–Feb programme and complete ordinary tariff independently rechecked.
+    currentProof: {
+      checkedAt: "2027-01-01T12:23:37.716Z",
+      digest: "a935c7a8906091f8c480183ce8a754af05954b9682897926d3d10cbc630d35e3",
+      evidence: [
+        "Aukioloajat voimassa 1.1.-28.2.2027",
+        "Klo 7–9 alkavat saunavuorot vain 7 €/hlö, hintaan sisältyvät Sisu- ja Valo-saunat sekä järvivesialtaan käyttö.",
+        "PÄIVÄSAUNA MA-PE ennen klo 16 2 h saunavuoro S-Etukortilla 12 € (norm. 16 €)",
+        "ILTASAUNA MA-TO klo 16 alkaen ja SU koko päivän 2 h saunavuoro S-Etukortilla 17 € (norm. 21 €)",
+        "VIIKONLOPPUSAUNA PE klo 16 alkaen ja LA koko päivän 2 h saunavuoro S-Etukortilla 21 € (norm. 25 €)",
+        "Lisätunnit +8 €/tunti Pyyhevuokra 4 €",
+        "Lapset: 3–12 v 5 € (samassa pukukopissa vanhemman kanssa) alle 3 v veloituksetta Voimassaolevalla opiskelijakortilla 2h saunavuoro -10%.",
+        "Anniskeluaikoina (ke-la) saunatilamme ovat K18.",
+        "Voit varata saunavuorosi max. 14 vrk etukäteen.",
+        "Maksu tapahtuu paikan päällä.",
+      ],
+    },
     evidence: ["Klo 7–9 alkavat saunavuorot vain 7 €/hlö", "Lapset: 3–12 v 5 € (samassa pukukopissa vanhemman kanssa)"],
     offers: [{ title: "Saunavuoron hinnat (2 h)", prices: ["Aamusauna to–pe klo 7–9 alkavat vuorot 7 €/henkilö", "Päiväsauna ma–pe ennen klo 16: 16 €", "Iltasauna ma–to klo 16 alkaen ja su koko päivän: 21 €", "Viikonloppusauna pe klo 16 alkaen ja la koko päivän: 25 €", "Lapset 3–12 vuotta 5 €", "Alle 3-vuotiaat veloituksetta"], terms: ["S-Etukortilla päiväsauna 12 €, iltasauna 17 €, viikonloppusauna 21 €.", "Voimassaolevalla opiskelijakortilla 2 tunnin saunavuoro −10 %.", "Lisätunti 8 €/tunti; pyyhevuokra 4 €.", "Laudepaikka varataan ennakkoon (enintään 14 vrk etukäteen); maksu paikan päällä.", "Anniskeluaikoina (ke–la) saunatilat ovat K18."] }],
     updated: [{ title: "Saunavuoron hinnat (2 h)", prices: ["Aamusauna joulu–helmikuussa to–pe klo 7–9 alkavat vuorot 7 €/henkilö", "Päiväsauna ma–pe ennen klo 16: 16 €", "Iltasauna ma–to klo 16 alkaen ja su koko päivän: 21 €", "Viikonloppusauna pe klo 16 alkaen ja la koko päivän: 25 €", "Lapset 3–12 vuotta 5 € vanhemman kanssa samassa pukukopissa", "Alle 3-vuotiaat veloituksetta"], terms: ["S-Etukortilla päiväsauna 12 €, iltasauna 17 €, viikonloppusauna 21 €.", "Voimassaolevalla opiskelijakortilla 2 tunnin saunavuoro −10 %.", "Lisätunti 8 €/tunti; pyyhevuokra 4 €.", "Laudepaikka varataan ennakkoon (enintään 14 vrk etukäteen); maksu paikan päällä.", "Anniskeluaikoina (ke–la) saunatilat ovat K18."] }],
@@ -4011,6 +4054,17 @@ export const finnishTicketTables = [
     url: "https://tanhuvaara.fi/sport-spa/",
     checkedAt: "2026-12-30T09:23:38.739Z",
     digest: "4b2da08ace24f52083d770586dd30917904c0b75619ba74a20695cf2124ebe55",
+    // Current January programme and ordinary tariff re-reviewed independently.
+    currentProof: {
+      checkedAt: "2027-01-01T12:28:07.477Z",
+      digest: "0e2f6b3e85e1a9980a6577e55ecd7aad263c2b680e5b5fd13f5807f3fc5d2d22",
+      evidence: [
+        "Pe 1.1.2027 klo 11:00-17:30",
+        "Sport Spa suljettuna 11.-12.1.2027 huoltotöiden vuoksi.",
+        "Arkisin Aikuiset 8 € Eläkeläinen /työtön /opiskelija 6 € Lapset 4.-14v. 4 € Viikonloppuisin ja pyhäpäivinä Aikuiset 10 € Eläkeläinen /työtön /opiskelija 7,5 € Lapset 4.-14v. 5 €",
+        "Uintiaika päättyy 30 minuuttia ennen sulkemista.",
+      ],
+    },
     evidence: ["Arkisin Aikuiset 8 € Eläkeläinen /työtön /opiskelija 6 € Lapset 4.-14v. 4 € Viikonloppuisin ja pyhäpäivinä Aikuiset 10 €"],
     offers: [{ title: "Sport Spa pääsyliput", prices: ["Aikuiset arkisin 8 €, viikonloppuisin ja pyhinä 10 €", "Lapset 4–14 v. arkisin 4 €, viikonloppuisin ja pyhinä 5 €", "Opiskelijat, työttömät, eläkeläiset arkisin 6 €, viikonloppuisin ja pyhinä 7,50 €", "Perhe (2+2) arkisin 20 €, viikonloppuisin ja pyhinä 25 €", "Spa + kuntosali yhteislippu arkisin 12 €, viikonloppuisin ja pyhinä 14 €"], terms: ["Alle 10-vuotiaat vain aikuisen seurassa.", "Uintiaika päättyy 30 minuuttia ennen sulkemista."] }],
     updated: [{ title: "Sport Spa pääsyliput", prices: ["Aikuiset arkisin 8 €, viikonloppuisin ja pyhinä 10 €", "Lapset 4–14 v. arkisin 4 €, viikonloppuisin ja pyhinä 5 €", "Opiskelijat, työttömät, eläkeläiset arkisin 6 €, viikonloppuisin ja pyhinä 7,50 €"], terms: ["Uintiaika päättyy 30 minuuttia ennen sulkemista."] }],
@@ -4528,6 +4582,17 @@ export const finnishTicketTables = [
     url: "https://vierumaki.fi/liikuntapalveluiden-paasivu/liikuntatilat-ja-liikuntapaikat/uimahalli",
     checkedAt: "2026-12-31T11:08:58.003Z",
     digest: "f8880f491561b70711aecaf6e520658ab315e7e326ab6f66b49b795aaa12b6c4",
+    // Current January native tariff re-review. The changed article also
+    // contains separate holiday hours; those are not altered by this rule.
+    currentProof: {
+      checkedAt: "2027-01-01T12:11:23.575Z",
+      digest: "f8aaef2225c9fad896202406a010ef9b83ee64df91c190c5ecfdf7c7ffafdd0a",
+      evidence: ["Aikuinen 12,50 €/kertalippu Alle 16-vuotias 6,25 €/kertalippu Alle 5-vuotiaat polskivat ilmaiseksi Eläkeläiskorttia tai opiskelijakorttia esittämällä 6,25 €/kertalippu Kertalippu perhe 30 € (2 aikuista ja 3 lasta)",
+        "Yhdistelmälippu oikeuttaa rajattomat käynnit päivän aikana sekä urheiluhalliin että uimahalliin.",
+        "Alennusryhmiin kuuluvat opiskelijat, eläkeläiset ja lapset*.",
+        "1 päivä 25 €/12,50 €*, perhe 60 € 2 päivää 40 €/22,50 €*, perhe 100 € 3 päivää 50 €/30 €*, perhe 130 €",
+        "Esitäthän alennuksiin ja erityisryhmien lipunhintoihin oikeuttavat kortit kassalla ennen maksutapahtumaa."],
+    },
     evidence: ["Aikuinen 12,50 €/kertalippu Alle 16-vuotias 6,25 €/kertalippu Alle 5-vuotiaat polskivat ilmaiseksi Eläkeläiskorttia tai opiskelijakorttia esittämällä 6,25 €/kertalippu Kertalippu perhe 30 € (2 aikuista ja 3 lasta)", "Yhdistelmälippu oikeuttaa rajattomat käynnit päivän aikana sekä urheiluhalliin että uimahalliin.", "Alennusryhmiin kuuluvat opiskelijat, eläkeläiset ja lapset*.", "1 päivä 25 €/12,50 €*, perhe 60 € 2 päivää 40 €/22,50 €*, perhe 100 € 3 päivää 50 €/30 €*, perhe 130 €", "Esitäthän alennuksiin ja erityisryhmien lipunhintoihin oikeuttavat kortit kassalla ennen maksutapahtumaa."],
     offers: [{ title: "Uinnin kertaliput", prices: ["Aikuiset 12,50 €", "Alle 16-vuotiaat 6,25 €", "Alennusryhmät 6,25 €", "Perhelippu (2+3) 30 €"], terms: ["Alle 5-vuotiaat maksutta."] }],
     previousUrl: "https://vierumaki.fi/liikuntapalveluiden-paasivu/liikuntatilat-ja-liikuntapaikat/uimahalli",
@@ -4678,6 +4743,7 @@ export const finnishTicketTables = [
     url: "https://www.tervanokansatama.com/",
     checkedAt: "2026-12-30T09:23:40.098Z",
     digest: "6a710b1b9bf0a25111a29ee793b187337c411b2773ddde450eca8e3223e79502",
+    retiredAt: "2027-01-01T12:30:57.724Z",
     evidence: ["Saunalippujen Hinnat 10€ / hlö / 1,5 tuntia 10 kerran kortti 80€"],
     offers: [{ title: "Saunalippujen hinnat", prices: ["Saunalippu 10 € / hlö / 1,5 tuntia", "10 kerran kortti 80 €"], terms: ["Laudepaikka yleiselle saunavuorolle varataan verkkopalvelusta.", "Talviuintilippu 20 €/kk, koko kausi 100 €; kausilipulla 20 % alennus saunavuoroista."] }],
     updated: [{ title: "Saunalippujen hinnat", prices: ["Saunalippu 10 € / hlö / 1,5 tuntia", "10 kerran kortti 80 €"], terms: ["Laudepaikka yleiselle saunavuorolle varataan verkkopalvelusta."] }],
@@ -5420,6 +5486,8 @@ export const finnishTicketTables = [
     url: "https://aurlahdensauna.fi/",
     checkedAt: "2026-12-31T11:00:31.561Z",
     digest: "ff0e9c0db4ccced36fdd04fd05b4b05023ec8d7558500f877621222bd2d4d1fb",
+    // Exact current reservation tariff independently checked Jan 1.
+    currentProof: { checkedAt: "2027-01-01T12:39:02.591Z", digest: "7be484ab1b58b25d2b7f719ea309bba7a1a2738b0715bec8359573e8b8ce06fe", evidence: ["arkisin 8,80 € / henkilö viikonloppuisin 9,80 € / henkilö", "Alle 12-vuotias pääsee ilmaiseksi vanhemman seurassa", "Muita lapsi-, opiskelija- tai eläkeläisalennuksia ei ole.", "90 minuuttia ja maksaa arkisin 8,80 € ja viikonloppuisin 9,80 €", "Alle 12-vuotias pääsee ilmaiseksi vanhemman seurassa (1 lapsi per vanhempi), eikä hänelle varata paikkaa.", "Alle 15-vuotiaat saunovat aikuisen seurassa", "Enintään 14 saunojaa vuorossa Maksu verkossa"] },
     evidence: ["arkisin 8,80 € / henkilö viikonloppuisin 9,80 € / henkilö", "Alle 12-vuotias pääsee ilmaiseksi vanhemman seurassa", "Muita lapsi-, opiskelija- tai eläkeläisalennuksia ei ole."],
     offers: [{ title: "Saunavuoro 90 min", prices: ["Arkisin 9,80 € / henkilö", "Viikonloppuisin 11,90 € / henkilö"], terms: ["Sama hinta kaikille; ei erillisiä lapsi-/opiskelija-/eläkeläisalennuksia. Hinnat sisältävät alv 25,5 %.", "Sarja- ja kausikortti ostettavissa verkosta; kausikortti voimassa kauden loppuun.", "Alle 15-vuotiaat aikuisen seurassa. Koko saunan voi vuokrata myös yksityiskäyttöön."] }],
     seedOffers: [{ title: "Saunavuoro 90 min", prices: ["Arkisin 8,80 € / henkilö", "Viikonloppuisin 9,80 € / henkilö", "Alle 12-vuotias maksutta vanhemman seurassa (1 lapsi / vanhempi)"], terms: ["Alle 15-vuotiaat aikuisen seurassa. Maksutta tulevalle lapselle ei varata omaa paikkaa.", "Varaa ja maksa vuoro verkossa. Enintään 14 saunojaa kerrallaan."] }],
@@ -5838,6 +5906,8 @@ export const finnishTicketTables = [
     url: "https://www.urpolankartano.fi/in-english/saunas/",
     checkedAt: "2026-12-30T09:23:44.735Z",
     digest: "e9b499df448734e0244be4dba804019d3e130ae87e3ca2e3cd7aafe45b315100",
+    // Exact current reservation tariff independently checked Jan 1.
+    currentProof: { checkedAt: "2027-01-01T12:39:02.903Z", digest: "435968762edd719c7a83f0a633c7317dc4b009e184d3ff5a6e3be3ff021af210", evidence: ["Smoke Sauna heating 550€ Boat Sauna heating 390€", "Back Sauna heating 300€", "Hot Tub Helka 240€", "Guest fee 9€", "Treehouse Sauna heating 300€ /Available from May to September Back Sauna heating 300€ Panoramic Sauna heating 300€ Pellet Sauna heating 300€ Swing Sauna heating 300€ / Available from May to September", "Guest fee 9€ per person / Includes a towel, shampoo and soap"] },
     evidence: ["Smoke Sauna heating 550€ Boat Sauna heating 390€", "Back Sauna heating 300€", "Hot Tub Helka 240€", "Guest fee 9€"],
     offers: [{ title: "Sauna price list", prices: ["Savusaunan lämmitys 550 €", "Laivasauna 390 €", "Pienemmät saunat 300 €", "Kylpytynnyri Helka 240 €", "Vierasmaksu 9 €/henkilö"], terms: ["Varaus ennakkoon; vierasmaksu sisältää pyyhkeen, shampoon ja saippuan."] }],
     updated: [{ title: "Saunojen varaus", prices: ["Savusaunan lämmitys 550 €", "Laivasauna 390 €", "Pienemmät saunat 300 €/sauna", "Kylpytynnyri Helka 240 €", "Vierasmaksu 9 €/henkilö"], terms: ["Varaa etukäteen. Vierasmaksuun sisältyvät pyyhe, shampoo ja saippua.", "Puumaja- ja keinusauna ovat käytettävissä vain touko–syyskuussa."] }],
@@ -6429,3 +6499,69 @@ for(const revision of currentLoylykonttiRanges){
   };
   finnishTicketTables.push(current);
 }
+
+// Exact current ordinary bookable sauna tariff; the municipality's tourism
+// listing independently confirms the 1-hour maximum-15 sessions and online payment.
+finnishTicketTables.push({
+  section: "fi-saunalaituri-hoyry-uusikaupunki",
+  owner: "Saunalaituri Höyry", operator: "Saunalaituri Höyry", code: "895",
+  name: "Saunalaituri Höyry", website: "https://saunalaiturihoyry.fi/hinnasto/",
+  address: "Pilssitie 23, 23500 Uusikaupunki", environment: "mixed", reservationOnly: true,
+  url: "https://saunalaiturihoyry.fi/hinnasto/",
+  checkedAt: "2027-01-01T12:25:02.673Z",
+  digest: "d95d15f2a3b167fb9f408e4782692c5b183004f9dbb74ae1bfd2698fb6d832e0",
+  through: "2027-01-31",
+  evidence: [
+    "Ajankohta Aikuinen 5-17 v. 0-4 v. Ma–su klo 10–15 7 € 5 € Maksuton Ma–to klo 15–22 8 € 5 € Maksuton Pe–su klo 15–22 9 € 5 € Maksuton",
+    "Vuoro kestää 1 tunnin, ja ne alkavat porrastetusti puolen tunnin välein",
+    "Yhdellä vuorolla on tilaa jopa 15 hengelle.",
+    "Pilssitie 23, 23500 Uusikaupunki.",
+    "Käytössä avantouintikauden ulkopuolella. Sisältyy yleisövuoron hintaan.",
+  ],
+  offers: [{title:"Yleisövuoro (1 h)",prices:["Aikuinen ma–su klo 10–15: 7 €","Aikuinen ma–to klo 15–22: 8 €","Aikuinen pe–su klo 15–22: 9 €","5–17 v 5 €, 0–4 v maksuton"],terms:["Varaus ja maksu verkossa. Enintään 15 hlöä/vuoro."]}],
+});
+
+// Current named maintainer and municipal public tariff agree for Tyyskä.
+// Use the maintainer's own standing price page, retaining the exact scope.
+finnishTicketTables.push({
+  section: "fi-varkauden-avantouintipaikka",
+  owner: "Varkauden avantouintipaikka", operator: "Varkauden Latu ry", code: "915",
+  name: "Varkauden avantouintipaikka", website: "https://varkaus.fi/fi/sivu/lajiliikunta",
+  address: "Wredenkatu, 78250 Varkaus", environment: "outdoor",
+  previousUrl: "https://varkaus.fi/fi/sivu/lajiliikunta",
+  url: "https://varkaudenlatu.fi/talviuinti/",
+  checkedAt: "2027-01-01T12:29:47.781Z",
+  digest: "f7bb4da0c71e78446da4c595afe7f28982893b13f578ea1d7ff14f3779d06b71",
+  through: "2027-01-31",
+  evidence: [
+    "Tyyskän talviuintipaikan portailla on talvisin lämpömatto",
+    "Kausihinnat: Ladun jäsen 50€ Ei jäsen 80€",
+    "Avaimen pantti 20 €, joka maksetaan takaisin, kun avain palautetaan.",
+  ],
+  offers:[{title:"Talviuintikausi",prices:["Jäsen 50 €/kausi","Ei jäsen 80 €/kausi"],terms:["Pukukopin avaimen pantti 20 €, palautetaan avaimen palautuksen yhteydessä. Avaimen luovutus Varkauden Ladulta."]}],
+});
+
+// Current seasonal pass is separate from the year-round ordinary sauna.
+// Retain the old exact sauna receipt up to the actual observations above.
+const tervanokkaPrior=finnishTicketTables.find(item=>item.section==="fi-tervanokan-sauna");
+finnishTicketTables.push({
+  ...tervanokkaPrior,
+  retiredAt:undefined, checkedAt:"2027-01-01T12:30:57.724Z",
+  from:"2027-01-01", through:"2027-04-30",
+  digest:"86330e3804eae39c8840c8e3b36256a0e0319c289959a11536cae2bb6d2e0d33",
+  evidence:[
+    "Saunalippujen Hinnat 10€ / hlö / 1,5 tuntia 10 kerran kortti 80€",
+    "Varaa laudepaikkasi yleiselle saunavuorolle verkkopalvelusta",
+    "Talviuintiliput 20€ / kuukausi, koko kausi 100€",
+    "Talviuinnin lipulla käytät lämmitettyjä puku- ja suihkuhuoneita sekä valaistua avantoa 18.9.2026 - 30.4.2027.",
+    "Talviuinnin kausilipulla 20% alennus saunavuoroista.",
+    "joka oikeuttaa pukuhuoneiden ja pesutilojen käytön ilman saunaa",
+  ],
+  offers:tervanokkaPrior.updated,
+  updated:[
+    ...tervanokkaPrior.updated,
+    {title:"Talviuintiliput (18.9.2026–30.4.2027)",scope:"Talviuinti ja pukuhuoneet/suihkut ilman saunavuoroa.",
+      prices:["Kuukausilippu 20 €","Kausilippu 100 €"],
+      terms:["Talviuinnin kausilipulla 20 % alennus saunavuoroista; sauna ei sisälly talviuintilippuun.","Valaistu avanto sekä lämmitetyt pukuhuoneet ja suihkut; tarkista olosuhteet ja aukiolo erikseen."]},
+  ],
+});

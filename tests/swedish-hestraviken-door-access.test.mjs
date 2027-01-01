@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
+import {importRegistered} from "../scripts/registered.mjs";
+import catalog from "../public/data/catalog.v1.json" with {type:"json"};
 import {collectHestravikenDoorAccess,verifyHestravikenBuilding,verifyHestravikenDaySpa} from "../scripts/swedish-hestraviken-door-access.mjs";
 const id="hestraviken-riverside-spa",site="https://www.hestraviken.se/spa-isaberg-smaland/dagspa-pa-riverside-spa-hestraviken-smaland/",url="https://www.hestraviken.se/hotell-smaland-isaberg/hotellrum/",regional="https://www.hestraviken.se/om-hestraviken/praktisk-information-hestraviken-smaland/";
 const now="2027-01-01T11:00:00Z",later="2027-01-03T11:00:00Z",doors="entrédörrarna till Spavillan, restaurangen, konferensvillan och receptionen är utrustade med dörrautomatik för enkel och smidig åtkomst.";
@@ -35,4 +37,21 @@ test("owned scope invalidation, bounded transport retention and independent evid
  const old=create();old.sections[0].amenities.accessible={available:false,source:{url:"https://example.org/",checkedAt:now}};
  const kept=await collectHestravikenDoorAccess(f,old.sections[0],later,read,trySource);
  assert.deepEqual(kept.sections[0].amenities.accessible,old.sections[0].amenities.accessible);
+});
+test("the registered importer collects Riverside before internally aggregating its separate private villa",async()=>{
+ const existing=catalog.facilities.find(f=>f.id===id);
+ assert.ok(existing);
+ const prior={...existing,sections:existing.sections.map(s=>s.id===id?{...s,amenities:{...s.amenities,accessible:{available:null}}}:s)};
+ const only=await collectHestravikenDoorAccess({...prior,sections:[prior.sections.find(s=>s.id===id)]},undefined,now,read,trySource);
+ assert.equal(only.sections[0].amenities.accessible.available,true);
+ const wrong={...prior,sections:[{...prior.sections[0],id:"hestraviken-herrgardsvillan-relax"}]};
+ assert.deepEqual(await collectHestravikenDoorAccess(wrong,undefined,now,read,trySource),wrong);
+ const merged=await importRegistered(async u=>{if(u in pages)return pages[u];throw Error("Outside synthetic source scope");},trySource,{facilities:[prior]},now,"2027-01-01");
+ const result=merged.find(f=>f.id===id);
+ assert.ok(result);
+ assert.equal(result.sections[0].id,id);
+ assert.equal(result.sections[0].amenities.accessible.available,true);
+ assert.equal(result.sections[0].amenities.accessible.source.url,url);
+ assert.equal(result.sections[0].amenities.accessible.source.checkedAt,now);
+ for(const other of result.sections.slice(1))assert.notEqual(other.amenities?.accessible?.source?.url,url);
 });

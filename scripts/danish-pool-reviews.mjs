@@ -2,6 +2,24 @@ import { danishFederationPoolReviews } from "./danish-federation-pool-reviews.mj
 
 // Individual basin details as shown on the operator page at the listed review date.
 export const danishPoolReviews = [
+  // Snedsted's 2022 municipal commissioned analysis identifies one shared
+  // warm pool, public use when not in physiotherapy (pp. 34, 62):
+  // https://www.idan.dk/media/t1cpx1kn/analyse-af-svoemmeanlaeg-i-thisted-kommune.pdf
+  // PDF SHA256 33d9b5e96f767396c573e9aeae8827dc61545c5270b812293557e721aaa7d9ff.
+  // Current hall page explicitly names evening/weekend public use and excludes
+  // the warm basin on Wednesday mornings (article 1b22ef372342607937823aaf251b97f3abc71d4db8a3990aaffbe4edbb0c7e52).
+  // https://thyfys.dk/snedsted/ (9be569165304cef5502d8ae44cb7b0ed12cc9f60fc1db8960ebf88344f5b9a98)
+  // confirms the current physiotherapy operator is physically located in the
+  // same Snedsted Hallen. The clinic gives the nominal regulated warm-pool
+  // temperature; the main lap pool's current temperature is not established.
+  {
+    sectionId:"dk-snedsted-hallen",website:"https://snedstedhallen.dk/",
+    destination:["Snedsted Hallen","","787","Snedsted Hallen","Øster Alle 10, 7752 Snedsted","indoor",false],
+    url:"https://thyfys.dk/bassin/",checkedAt:"2027-01-01T12:29:30.000Z",
+    digest:"ee92ce6418156e0fca602a24ba255d2faeb03817539b7c13f2a35fc53738a04a",
+    pools:[{name:"Varmtvandsbassin",temperature:[34,34],
+      proof:"Hos Fysioklinik Snedsted har vi vores eget 34 grader varmt varmtvandsbassin"}],
+  },
   // The regional municipal active 19 November 2021 revised permit
   // documents the indoor rectangular warm pool (pp. 13–14). Current
   // operator experiences article reviewed 2027-01-01T10:23:41.381Z

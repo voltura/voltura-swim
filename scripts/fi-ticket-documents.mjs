@@ -25,7 +25,8 @@ function validWindow(item, checkedAt) {
 function current(item, checkedAt) {
   // The oldest observation controls expiry. Every supporting request
   // must already have completed.
-  return Date.parse(checkedAt) >= Date.parse(item.verifiedAt ?? item.checkedAt) && validWindow(item, checkedAt);
+  return Date.parse(checkedAt) >= Date.parse(item.verifiedAt ?? item.checkedAt) &&
+    (!item.retiredAt || Date.parse(checkedAt) < Date.parse(item.retiredAt)) && validWindow(item, checkedAt);
 }
 
 function matches(item, section) {

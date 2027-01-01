@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { verifyKeilisShop,verifyMustikkamaaShop,mustikkamaaShop } from "../scripts/fi-mustikkamaa-current-programme.mjs";
+import { verifyKeilisShop,verifyMustikkamaaShop,mustikkamaaShop,mustikkamaaCurrentTicket } from "../scripts/fi-mustikkamaa-current-programme.mjs";
 import { finnishMissingTickets } from "../scripts/fi-missing-tickets.mjs";
 import { applyFinnishTicketPage,finnishTicketPages,applyReviewedFinnishTickets } from "../scripts/fi-ticket-pages.mjs";
 const at="2026-12-31T12:30:00Z";
@@ -40,4 +40,25 @@ test("live proof supplements exact sauna offer without re-dating or overwriting 
   assert.equal(applyFinnishTicketPage(page,section,{winter,data:proof()},at),false);
   assert.throws(()=>applyFinnishTicketPage(page,s,{winter:{...winter,text:"changed"},data:proof()},at));
   assert.equal(s.admission[1].checkedAt,at);
+});
+
+test("current Mustikkamaa exact ownership restores seasonal admission and leaves unrelated programme alone",()=>{
+  const i=mustikkamaaCurrentTicket,now=i.checkedAt;
+  const s={id:i.section,name:i.name,website:i.website,address:i.address,environment:i.environment,hours:[{notes:["Independent programme"]}],
+    admission:i.offers.map(row=>({...structuredClone(row),url:i.url,checkedAt:"2026-12-31T12:01:44.544Z"}))};
+  const f={id:i.section,name:i.owner,operator:i.operator,municipalityCode:i.code,sections:[s]};
+  const c={market:"fi",facilities:[f]},before=structuredClone(s);
+  assert.equal(applyReviewedFinnishTickets(c,new Date(Date.parse(now)-1).toISOString()),false);
+  assert.equal(applyReviewedFinnishTickets(c,now),true);
+  assert.deepEqual(s.admission,i.offers.map(row=>({...row,url:i.url,checkedAt:now})));
+  assert.deepEqual(s.hours,before.hours);
+  assert.equal(finnishTicketPages("fi",f,"2027-04-11T12:00:00Z",true).filter(p=>p.item===i).length,0);
+  const page=finnishTicketPages("fi",f,now,true).find(p=>p.item===i);
+  const payload={shop:{digest:"97faec833eb117fb832e0f89b19db35b2a7409d4b5cbd50cbc68d64976477cb0"},winter,data:proof()};
+  assert.equal(applyFinnishTicketPage(page,s,payload,"2027-01-02T12:00:00Z"),true);
+  const changed=proof();changed.categories[0].products[1].product.price="100";
+  assert.throws(()=>applyFinnishTicketPage(page,s,{...payload,data:changed},"2027-01-03T12:00:00Z"));
+  assert.throws(()=>applyFinnishTicketPage(page,s,{...payload,shop:{digest:"new"}},"2027-01-03T12:00:00Z"));
+  assert.equal(finnishTicketPages("fi",{...f,sections:[{...s,address:"Other"}]},now,true).length,0);
+  assert.match(s.admission[0].terms[0],/ei ole vahvistettu kertalipun/);
 });

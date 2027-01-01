@@ -4,7 +4,7 @@ const url="https://www.hestraviken.se/hotell-smaland-isaberg/hotellrum/",regiona
 const note="Hestraviken uppger dörrautomatik vid entrédörrarna till Spavillan, som inrymmer Riverside Spa på plan 1. Uppgiften avser byggnadens entrédörrar; en helt stegfri väg inne i spaet, hiss till spaet och tillgänglighet i själva bassängerna är inte verifierade. Fråga spaet före besöket. Den privata relaxen i Herrgårdsvillan omfattas inte av uppgiften.";
 const links=[{title:"Hestraviken – dörrautomatik till Spavillan",url},{title:"Hestraviken – praktisk information om Riverside Spa",url:regional}];
 function fits(s){return s?.id===id&&s.name==="Hestraviken Riverside Spa"&&s.website===site&&s.address==="Hestraviken"&&s.environment==="outdoor";}
-function identity(f,s){return f?.id===id&&f.name==="Hestraviken Riverside Spa"&&f.operator==="Hestraviken"&&f.municipalityCode==="0662"&&f.sections.length===2&&f.sections.some(x=>x.id==="hestraviken-herrgardsvillan-relax")&&fits(s);}
+function identity(f,s){return f?.id===id&&f.name==="Hestraviken Riverside Spa"&&f.operator==="Hestraviken"&&f.municipalityCode==="0662"&&(f.sections.length===1||f.sections.length===2&&f.sections[1].id==="hestraviken-herrgardsvillan-relax")&&fits(s);}
 const unavailable=/(?:dörrautomatik(?:en)?|dörröppnaren) (?:är|har) (?:tillfälligt |permanent )?(?:avstäng|stäng|ur funktion|tagits bort)|Spavillan saknar dörrautomatik/iu;
 export function verifyHestravikenBuilding(html){
  const a=nordicPageFingerprint(html,url);

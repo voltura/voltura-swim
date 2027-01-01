@@ -13,12 +13,18 @@ import {validateMarketCatalogue} from "../scripts/market-catalogue.mjs";
 const seed=JSON.parse(readFileSync(new URL("../public/pilots/no/catalog.v1.json",import.meta.url),"utf8"));
 const at="2027-01-01T02:25:00Z";
 const ids=["no-ortun","no-sarpsborg-svommehall","no-finnsnes-folkebad","no-kjenn-folkebad","no-nordby-svommehall","no-voldabadet"];
-const rules=norwegianVisitorReviews.filter(r=>ids.includes(r.sectionId)&&r.checkedAt>="2027-01-01T02:10:00Z");
+const rules=norwegianVisitorReviews.filter(r=>ids.includes(r.sectionId)&&r.checkedAt>="2027-01-01T02:10:00Z"&&r.checkedAt<=at);
 const tariff=nordicTicketReviews.get("no-nes-svommehall").find(r=>r.url===nesTariffUrl);
 const get=(c,r)=>{const facility=c.facilities.find(f=>f.id===(r.facilityId??r.sectionId));return {facility,section:facility.sections.find(s=>s.id===r.sectionId)};};
 const source=r=>({url:r.url,checkedAt:r.checkedAt});
 test("Six independent Norwegian sources add seven scoped amenity facts without changing other fields",()=>{
   assert.equal(rules.length,6);assert.equal(rules.reduce((n,r)=>n+Object.keys(r.amenities).length,0),7);
+  const laterFinite=norwegianVisitorReviews.filter(r=>ids.includes(r.sectionId)&&r.checkedAt>at&&r.norwegianCoolPoolValidTo);
+  assert.deepEqual(laterFinite.map(r=>r.sectionId).sort(),["no-kjenn-folkebad","no-nordby-svommehall","no-sarpsborg-svommehall"]);
+  for(const later of laterFinite){
+    assert.deepEqual(later.absent,["hotTub"]);assert.equal(later.norwegianCoolPoolValidTo,"2027-06-30");
+    assert.ok(later.checkedAt>at);
+  }
   for(const rule of rules){
     const original=get(seed,rule),facility=structuredClone(original.facility),section=facility.sections.find(s=>s.id===rule.sectionId);
     assert.ok(isNordicReviewDestination("no",facility,section,original,rule,at),rule.sectionId);

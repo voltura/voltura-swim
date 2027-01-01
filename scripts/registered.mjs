@@ -49,7 +49,7 @@ import { parseSkjulstabastun } from "./swedish-skjulstabastun.mjs";
 import { load } from "cheerio";
 import { collectPublicVisitorGuidance, publicVisitorGuidanceRoute } from "./swedish-public-visitor-guidance.mjs";
 import { collectVerifiedSwedishFilters } from "./swedish-verified-visitor-filters.mjs";
-import { applyTreatWaterProvenance } from "./swedish-existing-water-provenance.mjs";
+import { applyKallanWaterProvenance, applyTreatWaterProvenance } from "./swedish-existing-water-provenance.mjs";
 import { arjeplogConsolidatedWeek } from "./arjeplog-swim-editions.mjs";
 import { collectGoteborgAccessibility, goteborgContact, goteborgPoolDetails } from "./goteborg-pools.mjs";
 import { applyAccessibilityGuide, sitevisionAccessibility } from "./municipal-accessibility.mjs";
@@ -23396,8 +23396,9 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     id: venue.id, name: venue.name, operator: venue.operator, municipality: municipalityNames.get(venue.municipalityCode),
     municipalityCode: venue.municipalityCode, sections: [section], directory: venue.directory ?? venue.url,
   };
-  // Treat's pool-water source is the same page already fetched for registered
+  // Treat and Källan pool-water sources use the page already fetched for registered
   // swim/spa hours; reuse that response and never add another network read.
+  if(venue.id === "kallan-hotell-spa")return applyKallanWaterProvenance(facility, previousSection, checkedAt, hoursUrl === venue.url ? opening : factsUrl === venue.url ? facts : undefined);
   return venue.id === "skonhetsfabriken-the-treat"
     ? applyTreatWaterProvenance(facility, previousSection, checkedAt, hoursUrl === venue.url ? opening : factsUrl === venue.url ? facts : undefined)
     : facility;

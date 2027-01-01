@@ -7,6 +7,7 @@ import { finnishTicketArticle } from "./fi-ticket-articles.mjs";
 import { retirePriceNote } from "./nordic-ticket-notes.mjs";
 import { reviewSlot } from "./nordic-review-slots.mjs";
 import { stableFinnishTariffSlots } from "./fi-stable-tariff-slots.mjs";
+import { mustikkamaaCurrentTicket } from "./fi-mustikkamaa-current-programme.mjs";
 import { finnishTicketReviews } from "./fi-reviewed-tickets.mjs";
 import { yrjonkatu2027Ticket } from "./fi-yrjonkatu-2027-ticket.mjs";
 import { impivaaraClosureTicket } from "./fi-impivaara-admission-note.mjs";
@@ -80,7 +81,7 @@ const tampere2027Ids=new Set(tampere2027IndoorTickets.map(item=>item.section));
 // The previous tariffs were current until the new edition was actually
 // reviewed; preserve all historical object identities and slots.
 const tamperePredecessors=new Set(finnishTicketTables.filter(item=>tampere2027Ids.has(item.section)));
-const reviews = [...vitorenFreeTickets, ...espooLakeWaterTickets, ...finnishTicketReviews, ...finnishTicketTables, stansvikWinterTicket(), ...ronolaYogaTickets, ...pirttikylaFreeTickets, narvijokiVoluntaryTicket, niskalampiJan2EventTicket, ...scandicPublicVouchers, ...liveChecks];
+const reviews = [...vitorenFreeTickets, ...espooLakeWaterTickets, mustikkamaaCurrentTicket, ...finnishTicketReviews, ...finnishTicketTables, stansvikWinterTicket(), ...ronolaYogaTickets, ...pirttikylaFreeTickets, narvijokiVoluntaryTicket, niskalampiJan2EventTicket, ...scandicPublicVouchers, ...liveChecks];
 export function finnishTicketRuleOfferSchemaFailures() {
   const failures = [];
   for (const item of reviews) {

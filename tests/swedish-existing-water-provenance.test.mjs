@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readFileSync } from "node:fs";
 import { parseRegistered } from "../scripts/registered.mjs";
-import { applyTreatWaterProvenance,collectHafstenWaterProvenance,collectParkbadetCourseWater,existingWaterProvenanceRoute,verifyExistingWaterProvenance,verifyParkbadetCourseWater } from "../scripts/swedish-existing-water-provenance.mjs";
+import { applyKallanWaterProvenance,applyTreatWaterProvenance,collectHafstenWaterProvenance,collectParkbadetCourseWater,existingWaterProvenanceRoute,verifyExistingWaterProvenance,verifyParkbadetCourseWater } from "../scripts/swedish-existing-water-provenance.mjs";
 const stamp="2027-01-01T08:49:00.000Z",later="2027-01-10T08:49:00.000Z";
 const hafsten="https://hafsten.se/faciliteter/poolomrade",treat="https://skonhetsfabriken.se/spa",park="https://sandviken.se/parkbadet",course="https://sandviken.se/kulturochfritid/idrotttraningochbad/parkbadet/babysimochminisim.9322.html";
 const doc=(u,title,h,body)=>'<html><head><title>'+title+'</title><link rel="canonical" href="'+u+'"></head><body><main><h1>'+h+'</h1>'+body+'</main></body></html>';
@@ -77,4 +77,23 @@ test("Parkbadet preserves current and previous independent source-verified tempe
   const offline=async()=>{throw Error("offline")};
   const preserved=await collectParkbadetCourseWater(base,prior,later,"2027-01-10",offline,attempt);
   assert.deepEqual(preserved.sections[0].pools[1],prior.pools[1]);
+});
+
+test("Källan reused rendered owner page verifies only the same nominal indoor pool; changed or hidden proof is not stamped",()=>{
+ const u="https://kallanhotel.com/relax",id="kallan-hotell-spa";
+ const html=doc(u,"Spa i Norsjö - Källan Hotell | Källan Hotell","AVKOPPLING & VÄLBEFINNANDE",
+  "<div><h2>37°</h2><p>UPPVÄRMD POOL</p></div><div><h2>90°</h2><p>BASTU</p></div><p>Unna dig avkoppling i vår relaxavdelning med uppvärmd pool, bastu, lounge och omklädningsrum.</p><p>Daggäster är välkomna med förbokning via vår hemsida. Öppettider för daggäster: 13:00-18:00</p>");
+ const venues=JSON.parse(readFileSync(new URL("../data/registered-venues.json",import.meta.url),"utf8"));
+ const v=venues.find(x=>x.id===id);
+ const parsed=parseRegistered(v,html,html,"2027-01-01",stamp);
+ assert.deepEqual(parsed.sections[0].pools,[{name:"Uppvärmd inomhuspool",kind:"leisure",temperature:[37,37],temperatureSource:{url:u,checkedAt:stamp}}]);
+ for(const modified of [html.replace("37°","36°"),html.replace("UPPVÄRMD POOL","UTOMHUSJACUZZI"),html.replace("<h2>37°","<h2 hidden>37°")]){
+  const changed=applyKallanWaterProvenance(parsed,undefined,later,modified);
+  assert.equal(changed.sections[0].pools[0].temperatureSource,undefined);
+  assert.deepEqual(changed.sections[0].pools[0].temperature,[37,37]);
+ }
+ const independent=structuredClone(parsed); independent.sections[0].pools[0].temperatureSource={url:"https://example.org/verified",checkedAt:stamp};
+ assert.deepEqual(applyKallanWaterProvenance(independent,undefined,later,html),independent);
+ const wrong=structuredClone(parsed);wrong.sections[0].pools[0].name="Utomhusjacuzzi";
+ assert.equal(existingWaterProvenanceRoute(wrong,wrong.sections[0]),undefined);
 });

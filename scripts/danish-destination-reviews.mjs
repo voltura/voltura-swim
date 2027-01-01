@@ -522,16 +522,6 @@ export const danishDestinationAmenities = [
     amenities: { cafe: "Restaurant/Cafe" },
   },
   {
-    sectionId: "dk-kurbad-limfjorden",
-    destination: ["Kurbad Limfjorden","Kurbad Limfjorden","671","Kurbad Limfjorden","Ved Fjorden 6A, 7600 Struer","mixed",false],
-    website: "https://kurbadlimfjorden.dk/dagspa/dagspa-entre/",
-    url: "https://kurbadlimfjorden.dk/abningstider/",
-    checkedAt: "2026-12-30T04:24:12.813Z",
-    digest: "c854290d344baa33a780830fc0333186ad9583acc92a38743925614585a34fa6",
-    amenities: { babysim: "Unge mellem 16–17 år har adgang i følge med" },
-    absent: ["babysim"],
-  },
-  {
     sectionId: "dk-laeso",
     destination: ["Læsø Kur","Læsø Kur","825","Læsø Kur","Vesterø Havnegade 28, 9940 Læsø","mixed",false],
     url: "https://saltkur.dk/booking/",

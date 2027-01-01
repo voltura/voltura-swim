@@ -5,6 +5,19 @@ import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
 import { swedishPdfAmenityPages, refreshSwedishPdfAmenities } from "./swedish-amenity-pdf.mjs";
 
 export function swedishAmenityArticle(html, url) {
+  if (url === "https://www.slsgotland.se/w/sommarsimskola/") {
+    const $ = load(html);
+    // Exact legacy WordPress programme has no title. Require its canonical
+    // and one visible article heading rather than allow empty titles globally.
+    if ($("head > title").length !== 0 || $('head link[rel~="canonical" i]').length !== 1 ||
+        $('head link[rel~="canonical" i]').attr("href") !== url ||
+        $("h1").length !== 1 || $("h1").text().trim() !== "Simskola") {
+      throw new Error("Unverified SLS Gotland programme identity");
+    }
+    const a = nordicPageFingerprint(html, url, { allowEmptyTitle: true });
+    if (a.headings.length !== 1 || a.headings[0] !== "Simskola") throw new Error("Missing SLS programme heading");
+    return a;
+  }
   if (url === "https://malmsten.com/n/nyheter/2026-08-17/goco-health-innovation-center-i-moelndal") {
     const $ = load(html);
     if ($("h2").length !== 1 || $("h2").text().trim() !== "GoCo Health Innovation Center i Mölndal" ||

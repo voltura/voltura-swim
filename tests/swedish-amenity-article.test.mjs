@@ -408,3 +408,168 @@ test("Kaitum dated member programme now has independent leader corroboration wit
   await refreshSweden([venue], new Map(), assert.fail, read, "2027-01-22T00:00:00Z","2027-01-22");
   assert.deepEqual(section.amenities.classes,{available:null});
 });
+
+test("Landskrona temporary single-basin building excludes a separate warm whirlpool within its review scope", async () => {
+  const review = swedishAmenityReviews.find(row => row.sectionId === "landskrona-tillfalliga-simhall" && row.key === "hotTub");
+  const [name,operator,municipalityCode,sName,address,environment,reservationOnly] = review.destination;
+  const section = {id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{hotTub:{available:null}}};
+  const sibling = {...structuredClone(section), id:"citadellbadet"};
+  const venue = {id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+  const {refreshSweden} = reviewedFilterArticles([review], swedishAmenityArticle, "swedishAmenities");
+  const at="2027-01-01T12:48:00Z";
+  assert.equal(await refreshSweden([venue], new Map(), assert.fail, read, at, at.slice(0,10)),true);
+  assert.deepEqual(section.amenities.hotTub,{available:false,source:{url:review.url,checkedAt:review.checkedAt},validTo:review.validTo,guidance:review.guidance});
+  assert.deepEqual(sibling.amenities.hotTub,{available:null});
+  await refreshSweden([venue],new Map(),assert.fail,read,"2027-04-01T00:00:00Z","2027-04-01");
+  assert.deepEqual(section.amenities.hotTub,{available:null});
+  const contradictory={available:true,source:{url:"https://pool.example/update",checkedAt:at}};
+  section.amenities.hotTub=contradictory;
+  assert.equal(await refreshSweden([venue], new Map(), assert.fail, read, at, at.slice(0,10)),false);
+  assert.deepEqual(section.amenities.hotTub,contradictory);
+});
+
+test("Björna IF spring 2027 courses are scoped to this existing hall and do not infer public hours", async () => {
+  const review = swedishAmenityReviews.find(row => row.sectionId === "bjorna-simhall" && row.key === "classes");
+  const [name,operator,municipalityCode,sName,address,environment,reservationOnly] = review.destination;
+  const section = {id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{classes:{available:null}},hours:{weekly:null}};
+  const sibling = {...structuredClone(section), id:"bjorna-replacement-hall"};
+  const venue = {id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+  const {refreshSweden} = reviewedFilterArticles([review], swedishAmenityArticle, "swedishAmenities");
+  const at="2027-01-01T12:48:00Z";
+  assert.equal(await refreshSweden([venue], new Map(), assert.fail, read, at, at.slice(0,10)),true);
+  assert.deepEqual(section.amenities.classes,{available:true,source:{url:review.url,checkedAt:review.checkedAt},validTo:review.validTo,guidance:review.guidance});
+  assert.deepEqual(section.hours,{weekly:null});
+  assert.deepEqual(sibling.amenities.classes,{available:null});
+  await refreshSweden([venue],new Map(),assert.fail,read,"2027-01-29T00:00:00Z","2027-01-29");
+  assert.deepEqual(section.amenities.classes,{available:null});
+});
+
+test("SLS Gotland exact title-less programme still requires canonical and visible heading; scope is the sole public Fårösund hall", async () => {
+  const review = swedishAmenityReviews.find(row => row.sectionId === "kustparksbadet" && row.key === "classes");
+  const url=review.url;
+  const html='<head><link rel="canonical" href="'+url+'"></head><main><h1>Simskola</h1><p>'+review.proof+'</p></main>';
+  assert.ok(swedishAmenityArticle(html,url).text.includes(review.proof));
+  for (const bad of [html.replace(url,"https://other.example/"),html.replace("<h1>","<h1 hidden>"),html.replace("Simskola</h1>","Other</h1>"),html.replace("</head>","<title>Other</title></head>")]) {
+    assert.throws(()=>swedishAmenityArticle(bad,url));
+  }
+  const [name,operator,municipalityCode,sName,address,environment,reservationOnly] = review.destination;
+  const section = {id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{classes:{available:null}}};
+  const sibling = {...structuredClone(section), id:"hemsebadet"};
+  const venue = {id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+  const {refreshSweden} = reviewedFilterArticles([review], swedishAmenityArticle, "swedishAmenities");
+  const at="2027-01-01T12:48:00Z";
+  assert.equal(await refreshSweden([venue], new Map(), assert.fail, read, at, at.slice(0,10)),true);
+  assert.deepEqual(section.amenities.classes,{available:true,source:{url:review.url,checkedAt:review.checkedAt},validTo:review.validTo,guidance:review.guidance});
+  assert.deepEqual(sibling.amenities.classes,{available:null});
+});
+
+test("Karlstad annual outdoor swim school is scoped to the named Parkbadet, not confirmed 2027 course dates", async () => {
+  const review = swedishAmenityReviews.find(row => row.sectionId === "parkbadet-kronan" && row.key === "classes");
+  const [name,operator,municipalityCode,sName,address,environment,reservationOnly] = review.destination;
+  const section = {id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{classes:{available:null}}};
+  const sibling = {...structuredClone(section), id:"another-outdoor-pool"};
+  const venue = {id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+  const {refreshSweden} = reviewedFilterArticles([review], swedishAmenityArticle, "swedishAmenities");
+  const at="2027-01-01T12:48:00Z";
+  assert.equal(await refreshSweden([venue], new Map(), assert.fail, read, at, at.slice(0,10)),true);
+  assert.deepEqual(section.amenities.classes,{available:true,source:{url:review.url,checkedAt:review.checkedAt},validTo:review.validTo,guidance:review.guidance});
+  assert.deepEqual(sibling.amenities.classes,{available:null});
+  await refreshSweden([venue],new Map(),assert.fail,read,"2027-06-01T00:00:00Z","2027-06-01");
+  assert.deepEqual(section.amenities.classes,{available:null});
+});
+
+test("Falköping's standing summer swim schools are scoped independently to Floby and Stenstorp", async () => {
+  const reviews=swedishAmenityReviews.filter(row=>["flobybadet","stenstorpsbadet"].includes(row.sectionId)&&row.key==="classes");
+  assert.equal(reviews.length,2);
+  const venues=reviews.map(review=>{
+    const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=review.destination;
+    const section={id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{classes:{available:null}}};
+    return {id:review.facilityId,name,operator,municipalityCode,sections:[section,{...structuredClone(section),id:section.id+"-other"}]};
+  });
+  const {refreshSweden}=reviewedFilterArticles(reviews,swedishAmenityArticle,"swedishAmenities");
+  const at="2027-01-01T12:48:00Z";
+  assert.equal(await refreshSweden(venues,new Map(),assert.fail,read,at,at.slice(0,10)),true);
+  for(const [i,venue] of venues.entries()){
+    const review=reviews[i];
+    assert.deepEqual(venue.sections[0].amenities.classes,{available:true,source:{url:review.url,checkedAt:review.checkedAt},validTo:review.validTo,guidance:review.guidance});
+    assert.deepEqual(venue.sections[1].amenities.classes,{available:null});
+  }
+  await refreshSweden(venues,new Map(),assert.fail,read,"2027-06-01T00:00:00Z","2027-06-01");
+  assert.ok(venues.every(v=>v.sections[0].amenities.classes.available===null));
+});
+
+test("Parkbadet's two-basin inventory excludes a separate warm whirlpool but not other bath or water features", async () => {
+  const review = swedishAmenityReviews.find(row=>row.sectionId==="parkbadet-kronan"&&row.key==="hotTub");
+  const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=review.destination;
+  const section={id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{hotTub:{available:null},classes:{available:true}}};
+  const sibling={...structuredClone(section),id:"sundstabadet",amenities:{hotTub:{available:true}}};
+  const venue={id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+  const {refreshSweden}=reviewedFilterArticles([review],swedishAmenityArticle,"swedishAmenities");
+  const at="2027-01-01T12:48:00Z";
+  assert.equal(await refreshSweden([venue],new Map(),assert.fail,read,at,at.slice(0,10)),true);
+  assert.deepEqual(section.amenities.hotTub,{available:false,source:{url:review.url,checkedAt:review.checkedAt},validTo:review.validTo,guidance:review.guidance});
+  assert.deepEqual(section.amenities.classes,{available:true});
+  assert.deepEqual(sibling.amenities.hotTub,{available:true});
+  await refreshSweden([venue],new Map(),assert.fail,read,"2027-06-01T00:00:00Z","2027-06-01");
+  assert.deepEqual(section.amenities.hotTub,{available:null});
+});
+
+test("Järvabadet standing Spårvägen summer programme does not promise a 2027 season or sibling pool", async () => {
+  const review = swedishAmenityReviews.find(row=>row.sectionId==="jarvabadet"&&row.key==="classes");
+  const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=review.destination;
+  const section={id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{classes:{available:null}}};
+  const sibling={...structuredClone(section),id:"other-pool"};
+  const venue={id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+  const {refreshSweden}=reviewedFilterArticles([review],swedishAmenityArticle,"swedishAmenities");
+  const at="2027-01-01T12:48:00Z";
+  assert.equal(await refreshSweden([venue],new Map(),assert.fail,read,at,at.slice(0,10)),true);
+  assert.deepEqual(section.amenities.classes,{available:true,source:{url:review.url,checkedAt:review.checkedAt},validTo:review.validTo,guidance:review.guidance});
+  assert.deepEqual(sibling.amenities.classes,{available:null});
+  await refreshSweden([venue],new Map(),assert.fail,read,"2027-06-01T00:00:00Z","2027-06-01");
+  assert.deepEqual(section.amenities.classes,{available:null});
+});
+
+test("Hälleviksbadet standing municipal summer school is not a renewed course or open enrolment",async()=>{
+  const review=swedishAmenityReviews.find(row=>row.sectionId==="halleviksbadet"&&row.key==="classes");
+  const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=review.destination;
+  const section={id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{classes:{available:null}}};
+  const sibling={...structuredClone(section),id:"other-pool"};
+  const venue={id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+  const {refreshSweden}=reviewedFilterArticles([review],swedishAmenityArticle,"swedishAmenities");
+  const at="2027-01-01T12:48:00Z";
+  assert.equal(await refreshSweden([venue],new Map(),assert.fail,read,at,at.slice(0,10)),true);
+  assert.deepEqual(section.amenities.classes,{available:true,source:{url:review.url,checkedAt:review.checkedAt},validTo:review.validTo,guidance:review.guidance});
+  assert.deepEqual(sibling.amenities.classes,{available:null});
+  await refreshSweden([venue],new Map(),assert.fail,read,"2027-06-01T00:00:00Z","2027-06-01");
+  assert.deepEqual(section.amenities.classes,{available:null});
+});
+
+test("Strömsnäsbadet recurring municipal summer class is scoped separately from school swimming",async()=>{
+  const review=swedishAmenityReviews.find(row=>row.sectionId==="stromsnasbadet"&&row.key==="classes");
+  const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=review.destination;
+  const section={id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{classes:{available:null}}};
+  const sibling={...structuredClone(section),id:"hannabadet",name:"Hannabadet",environment:"indoor"};
+  const venue={id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+  const {refreshSweden}=reviewedFilterArticles([review],swedishAmenityArticle,"swedishAmenities");
+  const at="2027-01-01T12:48:00Z";
+  assert.equal(await refreshSweden([venue],new Map(),assert.fail,read,at,at.slice(0,10)),true);
+  assert.deepEqual(section.amenities.classes,{available:true,source:{url:review.url,checkedAt:review.checkedAt},validTo:review.validTo,guidance:review.guidance});
+  assert.deepEqual(sibling.amenities.classes,{available:null});
+  await refreshSweden([venue],new Map(),assert.fail,read,"2027-06-01T00:00:00Z","2027-06-01");
+  assert.deepEqual(section.amenities.classes,{available:null});
+});
+
+test("Nackstabadet standing association class is distinct from sponsorship, admission and sibling facilities",async()=>{
+  const review=swedishAmenityReviews.find(row=>row.sectionId==="nackstabadet"&&row.key==="classes");
+  const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=review.destination;
+  const section={id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{classes:{available:null}}};
+  const sibling={...structuredClone(section),id:"malandsbadet",name:"Malandsbadet"};
+  const venue={id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+  const {refreshSweden}=reviewedFilterArticles([review],swedishAmenityArticle,"swedishAmenities");
+  const at="2027-01-01T12:48:00Z";
+  assert.equal(await refreshSweden([venue],new Map(),assert.fail,read,at,at.slice(0,10)),true);
+  assert.deepEqual(section.amenities.classes,{available:true,source:{url:review.url,checkedAt:review.checkedAt},validTo:review.validTo,guidance:review.guidance});
+  assert.deepEqual(sibling.amenities.classes,{available:null});
+  await refreshSweden([venue],new Map(),assert.fail,read,"2027-06-01T00:00:00Z","2027-06-01");
+  assert.deepEqual(section.amenities.classes,{available:null});
+});

@@ -1,5 +1,6 @@
 import {load} from "cheerio";
 import {saunaHours,saunaDocument} from "./fi-sauna-hours.mjs";
+import {finnishTicketArticle} from "./fi-ticket-articles.mjs";
 import {fetchNordicSource} from "./nordic-source-resilience.mjs";
 export const mustikkamaa={
   id:"fi-laguuni-mustikkamaa-talviuintipaikka",name:"Laguuni Mustikkamaa – talviuintipaikka",code:"091",environment:"outdoor",
@@ -69,3 +70,31 @@ export function mustikkamaaCurrentPool(proofs={}){
     },
   };
 }
+
+// Current public season-card catalogue independently verified 2027-01-01.
+// This restores the exact historical Mustikkamaa receipt; the Keilaniemi
+// product and public hours remain independent.
+const mustikkamaaPriceProofAt="2027-01-01T12:36:38.896Z";
+const mustikkamaaPriceProofDigest="97faec833eb117fb832e0f89b19db35b2a7409d4b5cbd50cbc68d64976477cb0";
+const mustikkamaaWinterProofDigest="b620e9de1dbf55c9a3355bab4a508f228ef9c996ffe9227438ec0dd4445f148d";
+export const mustikkamaaCurrentTicket={
+  section:mustikkamaa.id,owner:mustikkamaa.name,operator:mustikkamaa.operator,code:mustikkamaa.code,
+  name:mustikkamaa.name,website:mustikkamaa.website,address:mustikkamaa.address,environment:mustikkamaa.environment,
+  url:mustikkamaaShop,checkedAt:mustikkamaaPriceProofAt,through:mustikkamaa.through,
+  offers:[{title:"Talviuintikausi 11.10.2026–11.4.2027",prices:["Mustikkamaan kausikortti 99 €","Keilaniemi ja Mustikkamaa yhdistelmäkausikortti 120 €"],
+    terms:["Kausikortilla itsenäinen pääsy Mustikkamaan talviuintiin ja lämmitettyihin pukutiloihin. Kertakäyntejä mainitaan tiedotteessa, mutta nykyisestä verkkokauppalistasta ei ole vahvistettu kertalipun saatavuutta eikä hintaa."]}],
+  async read({url,html,readPage,canStartSource}){
+    if(url!==mustikkamaaShop||typeof html!=="string"||!canStartSource())throw Error("Unconfirmed Mustikkamaa shop");
+    const shop=finnishTicketArticle(html,url);
+    const winter=finnishTicketArticle(await readPage(mustikkamaa.supplement.url),mustikkamaa.supplement.url);
+    if(!canStartSource())throw Error("Mustikkamaa shop check deferred");
+    return {shop,winter,data:JSON.parse(await readPage(mustikkamaaShopData))};
+  },
+  verify({shop,winter,data},checkedAt){
+    if(shop?.digest!==mustikkamaaPriceProofDigest||winter?.digest!==mustikkamaaWinterProofDigest||
+       !winter.text.includes("Keilaniemessä klo 6–22 ja Mustikkamaalla klo 6–21"))return false;
+    const {title,prices,terms}=verifyMustikkamaaShop(data,checkedAt);
+    const expected=mustikkamaaCurrentTicket.offers[0];
+    return title===expected.title&&JSON.stringify(prices)===JSON.stringify(expected.prices)&&JSON.stringify(terms)===JSON.stringify(expected.terms);
+  },
+};

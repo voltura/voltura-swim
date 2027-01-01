@@ -11,6 +11,16 @@ const rules = new Map([
       "Vi välkomnar naturligtvis även dagsgäster, som inte bor på anläggningen, till poolområdet.",
     ],
   }],
+  ["kallan-hotell-spa", {
+    name:"Källan Hotell Spa",owner:"Källan Hotel Spa & Konferens",municipality:"2417",address:"Åmliden 70",environment:"indoor",
+    url:"https://kallanhotel.com/relax",title:"Spa i Norsjö - Källan Hotell | Källan Hotell",heading:"AVKOPPLING & VÄLBEFINNANDE",
+    names:["Uppvärmd inomhuspool"],temperature:37,
+    proof:[
+      "37° UPPVÄRMD POOL 90° BASTU",
+      "Unna dig avkoppling i vår relaxavdelning med uppvärmd pool, bastu, lounge och omklädningsrum.",
+      "Daggäster är välkomna med förbokning via vår hemsida.",
+    ],
+  }],
   ["skonhetsfabriken-the-treat", {
     name:"Skönhetsfabriken – The Treat Spa",owner:"Clarion Hotel Post",municipality:"1480",address:"Stampgatan 4",environment:"indoor",
     url:"https://skonhetsfabriken.se/spa",title:"Spa i Göteborg | Skönhetsfabriken",heading:"The Treat Spa",
@@ -65,6 +75,10 @@ function applyWater(f,previous,stamp,html){
     return source?{...p,temperatureSource:source}:p;
   });
   return {...f,sections:[{...s,pools}]};
+}
+export function applyKallanWaterProvenance(f,previous,stamp,html){
+  if(f.id!=="kallan-hotell-spa")return f;
+  return applyWater(f,previous,stamp,html);
 }
 export function applyTreatWaterProvenance(f,previous,stamp,html){
   if(f.id!=="skonhetsfabriken-the-treat")return f;

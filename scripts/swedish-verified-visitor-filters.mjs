@@ -1,3 +1,4 @@
+import { collectElementsStockholmWater } from "./swedish-elements-stockholm-water.mjs";
 import { collectAkerbladsWater } from "./swedish-akerblads-water.mjs";
 import { collectBollnasBuildingAccess } from "./swedish-bollnas-building-access.mjs";
 import { collectOrebroFamilyVisitor } from "./swedish-orebro-family-visitor.mjs";
@@ -1176,6 +1177,7 @@ export async function collectVerifiedSwedishFilters(facility, previous, stamp, f
   facility = await collectOrebroFamilyVisitor(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectBollnasBuildingAccess(facility, previous, stamp, today, fetchOfficial, tryOptional);
   facility = await collectAkerbladsWater(facility, previous, stamp, today, fetchOfficial, tryOptional);
+  facility = await collectElementsStockholmWater(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectKalkGroupTraining(facility, previous, stamp, today, fetchOfficial, tryOptional);
   facility = await collectCampingMemberPool(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectVillaLovikWinterWater(facility, previous, stamp, fetchOfficial, tryOptional);
