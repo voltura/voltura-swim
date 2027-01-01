@@ -1,11 +1,12 @@
 # Photo attribution
 
-Only add photos with a verified right to display them. Use `source` for the
-public item or credit page, `publisher` for the credited creator, and
-`caption` for the title and archive year where relevant. Set `license` to an
-object with the exact licence name and HTTPS URL for licensed material.
+Use actual available public photos of the exact facility. Use `source` for the
+public item or credit page, `publisher` for the credited creator or publisher,
+and `caption` for the title and archive year where relevant. When the source
+provides a licence, set `license` to its exact name and HTTPS URL; do not
+invent a licence or require an affirmative licence entry for every venue photo.
 
-Use the reviewed original when possible. If an adapted image is permitted,
+Use the reviewed original when possible. If using a cropped or adapted image,
 identify the change in the caption and comply with the applicable licence.
 Set `cover: false` on licensed gallery-only items so the publisher won't
 make them uncredited directory thumbnails when the current photo is absent.

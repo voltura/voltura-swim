@@ -15,7 +15,7 @@ Bring Denmark, Finland, Åland, Iceland and Norway up to Sweden's standard for t
 
 ## Facility photos
 
-Check more than the cover. Prefer distinct views that explain the facility, such as a basin, sauna, spa area, accessible entrance or exterior. Use reviewed photo entries with the original source, creator and licence or recorded permission. Attribution identifies a source; it does not replace permission. Avoid misleading old photos (date them when still useful) and photos centered on identifiable swimmers. Link to the public source gallery instead of embedding when reuse terms are unclear. Photo counts in the audit count distinct displayed URLs, not verified viewing angles or licence status.
+Check more than the cover. Prefer distinct views that explain the facility, such as a basin, sauna, spa area, accessible entrance or exterior. Use an actual available public venue photo with the exact source page and creator or publisher credit; record the licence or permission when the source provides it. Do not invent a licence or require an affirmative licence entry for every venue photo. Avoid misleading old photos (date them when still useful) and photos centered on identifiable swimmers. If a facility has no usable pool or exterior photo, a clearly captioned actual aerial of its verified site can supply a cover. Never substitute a generic or unrelated photograph. Photo counts in the audit count distinct displayed URLs, not verified viewing angles or licence status.
 
 ## Next source batches
 
