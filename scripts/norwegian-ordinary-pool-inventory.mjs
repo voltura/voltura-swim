@@ -26,9 +26,15 @@ const rows=[
   // is not included in the ordinary public waterpark.
   {sectionId:"no-tysvaertunet-badeanlegg",website:"https://www.tysvertunet.kulturhus.no/bad",
     destination:["Tysværtunet Badeanlegg","Tysværtunet Badeanlegg","1146","Tysværtunet Badeanlegg","Aksdalsvegen 157, 5570 Aksdal","indoor",true],
-    url:"https://www.fjordnorway.com/no/se-og-gjore/tysvaertunet-badeanlegg",
-    checkedAt:"2027-01-01T23:17:22.694Z",digest:"467c6f78acb09a249867e1227a0fe4d6a33f34f4dae7cc8e9bb6d3f7ef1199f1",
-    proof:"Badeanlegget har to basseng, hvor ett er barnebasseng, stupetårn, rutsjebane og sauna.",
+    // The DMO URL is already reserved for the exact three-document
+    // accessibility projection. Keep that route independent; use the
+    // current owner's complete physical offering as the ordinary proof.
+    // Independent DMO native23:17:22.694Z
+    // 467c6f78acb09a249867e1227a0fe4d6a33f34f4dae7cc8e9bb6d3f7ef1199f1
+    // explicitly identifies two ordinary public bodies.
+    url:"https://www.tysvertunet.kulturhus.no/om-vare-tilbud",
+    checkedAt:"2027-01-01T23:17:22.216Z",digest:"50d2da2e5189b1b98ac0aadfdba1a7a09cdf7584b287e249ed28e646386a5e00",
+    proof:"25 meter basseng - 30 grader Barnebasseng med strandsone - 34 grader",
     basinSource:"https://www.tysvertunet.kulturhus.no/om-vare-tilbud",
     basins:[["Hovedbasseng","lap",25,[30,30]],["Barnebasseng","leisure",undefined,[34,34]]],
     guidance:"Operatøren og regional reiselivsinformasjon beskriver to ordinære basseng i Tysværtunet Badeanlegg: 25-metersbasseng og eget barnebasseng med massasjedusj/vannfontene. Eget varmt boblekar eller boblebasseng er ikke del av det dokumenterte ordinære badeanlegget. Det separat utleide terapibassenget i kulturhuset er ikke inkludert i denne vurderingen. Dette sier ikke om vanlige massasjedyser finnes, eller dagens temperatur og drift. Ny kontroll senest 30. juni 2027."},

@@ -31,6 +31,22 @@ test("Tysværtunet accessible changing room requires exact venue and current ope
   before.amenities.accessible=structuredClone(s.amenities.accessible);assert.deepEqual(s,before);
   s.reservationOnly=false;assert.ok(!nordicReviewedArticles("no",f,at,true).some(p=>p.rules.includes(rule)));
 });
+test("Ordinary two-pool proof uses a separate owner article without shadowing the exact accessibility projection",()=>{
+  const f=seed(),s=f.sections[0],at="2027-01-02T02:00:00Z";
+  const ordinary=nordicVisitorReviews.get(id).find(r=>r.norwegianOrdinaryPoolValidTo&&r.sectionId===id);
+  assert.equal(ordinary.url,tysvertunetFacilitiesUrl);
+  assert.equal(ordinary.digest,"50d2da2e5189b1b98ac0aadfdba1a7a09cdf7584b287e249ed28e646386a5e00");
+  assert.notEqual(ordinary.url,rule.url);assert.notEqual(ordinary.digest,rule.digest);
+  const pages=nordicReviewedArticles("no",f,at,true),accessPage=pages.find(p=>p.rules.includes(rule)),poolPage=pages.find(p=>p.rules.includes(ordinary));
+  assert.equal(accessPage.readDocument,readTysvertunetAccess);
+  assert.ok(!accessPage.rules.includes(ordinary));
+  assert.ok(poolPage&&!poolPage.readDocument&&!poolPage.rules.includes(rule));
+  assert.deepEqual(s.amenities.hotTub,{available:null});
+  const data=tysvertunetAccessProjection(rule.url,docs);assert.equal(createHash("sha256").update(data).digest("hex"),rule.digest);
+  applyNordicReviewedArticle(accessPage,s,data,at);
+  assert.equal(s.amenities.accessible.available,true);
+  assert.deepEqual(s.amenities.hotTub,{available:null});
+});
 test("Tysværtunet only publishes current counter-purchased period passes and never ordinary entry",()=>{
   const f=seed(),s=f.sections[0],before=structuredClone(s);s.admission=[];before.admission=[];
   assert.ok(isNordicReviewDestination("no",f,s,{facility:seed(),section:seed().sections[0]},pass,at));
