@@ -2017,7 +2017,7 @@ export const municipalFilters = [
   amenities:{ sauna:/kesäkaudella 2026 järjestämme yleisiä saunavuoroja/u,
               relaxArea:/terassi vilvoitteluun/u },
   absent:{ accessible:/Tilat soveltuvat liikuntarajoitteisille erittäin rajoitetusti/u } }],
-["fi-pikisaaren-sauna-masku", { name:"Pikisaaren sauna", operator:"Nousiaisten kunta", operatorAlias:"", code:"481",
+["fi-pikisaaren-sauna-masku", { name:"Pikisaaren sauna", operator:"", operatorAlias:"Nousiaisten kunta", code:"481",
   h1:"Uimarannat",
   url:"https://masku.fi/vapaa-aika-ja-hyvinvointi/ulkoilu-ja-uimarannat/uimarannat",
   amenities:{ sauna:[/Pikisaaren ranta on Louhisaaren kartanon läheisyydessä/u,/Palvelut: Alueella on väliaikainen sauna Grillauspaikka/u],

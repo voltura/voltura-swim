@@ -1,3 +1,4 @@
+import {isSaudahallenExpandedInventory} from "./norwegian-saudahallen-outdoor-geometry.mjs";
 import { createHash } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
 import { load } from "cheerio";
@@ -32,7 +33,7 @@ export function ryfylkeVenue(market, facility, section) {
       {name:"Opplæringsbasseng inne",kind:"teaching"},
       {name:"Helårsbasseng ute",kind:"leisure",temperature:[32,33],temperatureSource:measurement},
     ]);
-  if (section.poolCount!==undefined || (section.pools.length && !reviewedSauda &&
+  if (section.poolCount!==undefined || (section.pools.length && !reviewedSauda && !(match[0]==="sa" && isSaudahallenExpandedInventory(section)) &&
       (match[0]!=="su" || section.sources.facts?.url!==ryfylkeSources.sf ||
         !isDeepStrictEqual(section.pools,suldalPools(section.sources.facts))))) return undefined;
   return match[0];

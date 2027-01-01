@@ -1,0 +1,21 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { applyFinnishVisitorFacts } from "../scripts/fi-visitor-facts.mjs";
+import { finnishVisitorPages, applyFinnishVisitorPage } from "../scripts/fi-visitor-pages.mjs";
+import seed from "../public/pilots/fi/catalog.v1.json" with {type:"json"};
+const id="fi-vetokannaksen-talviuimapaikka",url="https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/vetokannaksen-talviuimapaikka",at="2027-01-01T09:45:00Z";
+const get=(idArg=id)=>structuredClone(seed.facilities.find(f=>f.id===idArg));
+const apply=f=>applyFinnishVisitorFacts({market:"fi",facilities:[f]},at);
+test("City comparison establishes no municipal sauna at Vetokannas only",()=>{
+ const f=get(),s=f.sections.find(x=>x.id===id),before=structuredClone(s);
+ apply(f); assert.equal(s.amenities.sauna.available,false);
+ assert.match(s.amenities.sauna.note,/8.9.2022/);assert.match(s.amenities.sauna.note,/erilliset saunapalvelut/);
+ assert.equal(s.amenities.sauna.source.url,url);
+ for(const key of ["hours","exceptions","closure","pools"])assert.deepEqual(s[key],before[key]);
+ const page=finnishVisitorPages("fi",f,at,true).find(p=>p.url===url&&p.keys.includes("sauna"));assert.ok(page);
+ const wrong=get();wrong.sections[0].address="Other street 2";apply(wrong);assert.notEqual(wrong.sections[0].amenities.sauna.available,false);
+ const changed=get();changed.sections[0].amenities.sauna.note="Independent updated guidance";apply(changed);assert.equal(changed.sections[0].amenities.sauna.available,null);
+ const independent=get();independent.sections[0].amenities.sauna={available:true,source:{url:"https://example.com/new",checkedAt:"2027-01-01T09:44:00Z"}};apply(independent);assert.equal(independent.sections[0].amenities.sauna.available,true);
+ const k=get("fi-kuusijarven-talviuimapaikka");apply(k);assert.notEqual(k.sections[0].amenities.sauna.available,false);
+ const old=structuredClone(s.amenities.sauna);assert.throws(()=>applyFinnishVisitorPage(page,s,"<title>Changed article</title><article>New edition</article>",at),/changed/);assert.deepEqual(s.amenities.sauna,old);
+});

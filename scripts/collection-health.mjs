@@ -1,3 +1,7 @@
+import { sharedBuildingCafeRoute } from "./swedish-shared-building-cafes.mjs";
+import { arbraAccessRoute } from "./swedish-arbra-access.mjs";
+import { naasDayGymRoute } from "./swedish-naas-day-gym.mjs";
+import { harslovMainGeometryRoute } from "./swedish-harslov-main-geometry.mjs";
 import { publicVisitorGuidanceRoute } from "./swedish-public-visitor-guidance.mjs";
 import { kalkGroupRoute } from "./swedish-kalk-group-training.mjs";
 import { existingWaterProvenanceRoute } from "./swedish-existing-water-provenance.mjs";
@@ -69,8 +73,16 @@ export async function collectionRoutes(catalogue, now, refresh) {
       if(obiePool)plan(s.id,"dimensions","obieCompletedProjectGeometry",obiePool);
       const partialOutdoor=partialOutdoorGeometryRoute(f,s);
       if(partialOutdoor)plan(s.id,"dimensions","partialOutdoorCompletedGeometry",partialOutdoor);
+      const harslovMain=harslovMainGeometryRoute(f,s);
+      if(harslovMain)plan(s.id,"dimensions","harslovAdoptedPlanGeometry",harslovMain);
       const daftoMain=daftoMainGeometryRoute(f,s);
       if(daftoMain)plan(s.id,"dimensions","daftoCompletedMainGeometry",daftoMain);
+      const buildingCafe=sharedBuildingCafeRoute(f,s);
+      if(buildingCafe)plan(s.id,"filters","sharedBuildingPublicCafe",buildingCafe,["cafe"]);
+      const arbraAccess=arbraAccessRoute(f,s,today);
+      if(arbraAccess)plan(s.id,"filters","arbraRegionalAndCompletedAccess",arbraAccess,["accessible"],"2027-08-31");
+      const naasGym=naasDayGymRoute(f,s);
+      if(naasGym)plan(s.id,"filters","naasDayPackageOutdoorGym",naasGym,["gym"]);
       const kalkGroup=kalkGroupRoute(f,s);
       if(kalkGroup)plan(s.id,"filters","kalkSeparateGroupTraining",kalkGroup,["classes"]);
       const existingWater=existingWaterProvenanceRoute(f,s);

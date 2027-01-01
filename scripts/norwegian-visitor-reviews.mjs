@@ -6,6 +6,19 @@ import {fordeSaunaTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
 import {rjukanAccessUrl,rjukanAccessProof} from "./norwegian-rjukan-access.mjs";
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  // The actual club/operator separates competition catering from the
+  // ongoing volunteer staffing of its public weekend swimming cafeteria.
+  // Its current public calendar independently confirms the same facility:
+  // https://www.lsvk.no/publikumsbading-2/ checked 2027-01-01T09:57:00.000Z,
+  // exact digest 7c20b3efc3ab58b32c9481fca62b9c33af32ea7efba759b06f64a015a853d9c1.
+  {sectionId:"no-lambertseter-bad",website:"https://www.lsvk.no/publikumsbading-2/",
+    destination:["Lambertseter bad","Lambertseter Svømmeklubb","0301","Lambertseter bad","Langbølgen 24, 1155 Oslo","indoor",false],
+    url:"https://www.lsvk.no/om-klubben/konkurranse/dugnad-konkurranseavdelingen/",
+    checkedAt:"2027-01-01T09:57:00.000Z",digest:"de9a760094e44329254871c62089fbf9a3e309b93ac9291ab5a618e5168a316b",
+    amenities:{cafe:"Kafeteria drives på dugnad i helgene"},
+    amenityGuidance:{cafe:"Lambertseter Svømmeklubb oppgir at kafeteriaen drives på dugnad i forbindelse med publikumsbading i helgene. Åpningstid, meny og faktisk bemanning den enkelte dagen er ikke bekreftet; sjekk med klubben."},
+    visitLinkTitle:"Lambertseter – kafeteria under helgens publikumsbading",
+    visitProof:"Dette driftsansvaret medfører alle foreldre i konkurranseavdelingen må påregne noe dugnadsinnsats i forbindelse publikumsbading i helgene, ca en gang pr. halvår."},
   // The completed venue photograph shows an in-water ramp with paired
   // rails; city opening notice confirms the same public facility.
   {sectionId:"no-solabadet",website:"https://www.sola.kommune.no/kultur-fritid-og-idrett/idrettsanlegg-og-lokaler/svommehaller/solabadet/",

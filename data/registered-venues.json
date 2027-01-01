@@ -21480,6 +21480,19 @@
             "text": "Från året du fyller 12 får du bada utan vuxen om du kan simma 200 meter, varav 50 meter på rygg."
           }
         ]
+      },
+      {
+        "url": "https://www.hylte.se/uppleva-och-gora/ornahallens-halsocenter/ornahallen/2026-12-03-andrade-oppettider-jul-och-nyar",
+        "title": "Örnahallens julöppettider – återgång 7 januari",
+        "validTo": "2027-01-07",
+        "selector": "html:has(head link[rel=canonical][href=\"https://www.hylte.se/uppleva-och-gora/ornahallens-halsocenter/ornahallen/2026-12-03-andrade-oppettider-jul-och-nyar\"]) main:has(h1:contains(\"Ändrade öppettider jul och nyår\")):has(a[href=\"/uppleva-och-gora/ornahallens-halsocenter/kontakt-och-oppettider\"]) p",
+        "requiredText": "^Publicerad: 2026-12-17$",
+        "rules": [
+          {
+            "pattern": "^Under jul, mellandagarna och nyår har vi avvikande öppettider[.] Från och med torsdag den 7 januari återgår vi till ordinarie öppettider[.]$",
+            "text": "Örnahallen meddelar återgång till ordinarie öppettider torsdag 7 januari 2027. Vårens ordinarie klockslag är ännu inte bekräftade på den länkade öppettidssidan."
+          }
+        ]
       }
     ],
     "amenitiesPage": {
@@ -34065,6 +34078,20 @@
   {
     "id": "broby-simhall",
     "visitPages": [
+      {
+        "url": "https://www.ostragoinge.se/uppleva-och-gora/idrott-och-motion/simhall-och-friluftsbad",
+        "title": "Ordinarie öppettider återstartar i Broby",
+        "validTo": "2027-01-25",
+        "selector": "html:has(head link[rel=canonical][href=\"https://ostragoinge.se/uppleva-och-gora/idrott-och-motion/simhall-och-friluftsbad\"]) main:has(.page-information dd:contains(\"19 december 2026\")) #svid12_9c47fbc19ab647c600d9532:has(h4#h-Julochnyarsoppet) h2",
+        "requiredText": "^Simhallens öppettider$",
+        "rules": [
+          {
+            "selector": "html:has(head link[rel=canonical][href=\"https://ostragoinge.se/uppleva-och-gora/idrott-och-motion/simhall-och-friluftsbad\"]) main:has(.page-information dd:contains(\"19 december 2026\")) #svid12_9c47fbc19ab647c600d9532:has(h4#h-Julochnyarsoppet) p",
+            "pattern": "^Ordinarie öppettider gäller igen från den 5 januari[.] Vattengympa startar igen vecka 4[.]$",
+            "text": "Broby simhall meddelar återgång till ordinarie öppettider 5 januari 2027 och start för vattengympa vecka 4. Vårens ordinarie klockslag och tider för vattengympan är ännu inte publicerade på sidan."
+          }
+        ]
+      },
       {
         "url": "https://www.ostragoinge.se/uppleva-och-gora/idrott-och-motion/simhall-och-friluftsbad",
         "title": "Kassa och tid att lämna Broby simhall",

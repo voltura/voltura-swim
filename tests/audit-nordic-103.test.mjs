@@ -343,6 +343,32 @@ for (const catalogue of [denmark, norway, iceland]) {
         const entry = { facility: owner, section: original };
         publicDaySpaAccess(section);
         section.website = id === "is-skeidalaug" ? original.website : rule.website ?? rule.url;
+        if (rule.saudahallenOutdoorGeometry) {
+          // This exact inventory extension depends on the supplier's
+          // observation and the existing four independently named basins.
+          assert.equal(id,"no-saudahallen");
+          const initial=structuredClone(section);
+          const early=new Date(Date.parse(rule.checkedAt)-1).toISOString();
+          assert.equal(applyNordicPoolReview(market,facility,section,entry,early),false);
+          assert.deepEqual(section,initial);
+          assert.ok(!nordicReviewedArticles(market,facility,early,true).some(page=>page.rules.includes(rule)));
+          const stamp=rule.checkedAt,source={url:rule.url,checkedAt:stamp};
+          assert.equal(applyNordicPoolReview(market,facility,section,entry,stamp),true);
+          assert.deepEqual(section.pools.slice(0,3),initial.pools.slice(0,3));
+          assert.deepEqual(section.pools[3],{...initial.pools[3],length:14.5,width:8.5,depth:[1.2,1.2]});
+          assert.deepEqual(section.pools.slice(4),[
+            {name:"Barnebasseng ute (sesong)",kind:"leisure",length:14,width:3,depth:[0.2,0.4]},
+            {name:"Hoppebasseng ute (sesong)",kind:"diving",depth:[3.6,3.6]},
+          ]);
+          assert.equal(section.poolCount,initial.poolCount);
+          assert.deepEqual(section.sources.poolMeasurements,source);
+          const comparable=structuredClone(section);comparable.pools=initial.pools;comparable.sources.poolMeasurements=initial.sources.poolMeasurements;comparable.visit=initial.visit;
+          assert.deepEqual(comparable,initial);
+          const published=structuredClone(section);
+          assert.equal(applyNordicPoolReview(market,facility,section,entry,stamp),false);
+          assert.deepEqual(section,published);
+          continue;
+        }
         if (rule.liveOnly && rule.geometryPrior) {
           // A dedicated operator detail can add geometry but must leave
           // static predecessor records and independent basin dates intact.

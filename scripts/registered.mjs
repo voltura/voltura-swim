@@ -26,6 +26,7 @@ import { weekdays, weekdayStart, months, bookingHidden, minutes, clockRanges, da
 import { refreshUmeaAdoptedSummerHours } from "./umea-adopted-summer-hours.mjs";
 import { refreshOxieSpringMotionHours } from "./oxie-spring-motion-hours.mjs";
 import { laholmMorningSwim } from "./laholm-morning-swim.mjs";
+import { applyKrokomEveningHoliday, isKrokomEveningVenue, krokomEveningHolidayUrl, parseKrokomEveningHoliday } from "./krokom-evening-holiday-closure.mjs";
 import { applyVastervikReviewedSeniorAdmission } from "./vastervik-reviewed-senior-admission.mjs";
 import { refreshBadholmarnaPublicHours } from "./badholmarna-public-access.mjs";
 import { parseSeason, parseSatraBrunnSwim, parseSpaDayHours, martenslundPensionerId, removeObsoleteMartenslundHours, parseMoraHotelSpa, parseHallstabergetSpa, parseStrawberrySpaHours, parseArlandaPool, parseElementsSundsvall, parseSanktJorgenPoolClub, parseVanaSpa, parseElementsGoteborg, parseHotelSkansenSpa, parseElementsUmea, parseElementsStockholm, parseRonnebyGardenSpa } from "./swedish-spa-season.mjs";
@@ -23866,7 +23867,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
   const results = [];
   const collectKristianstadClasses = kristianstadPrivateSwimCollector(fetchOfficial, trySource, stamp);
   let next = 0;
-  let piggelinsIndexRead, hjortvikenDatesRead;
+  let piggelinsIndexRead, hjortvikenDatesRead, krokomEveningHolidayRead;
   const fetchPiggelins = (url, ...args) => url === piggelinsCourseIndex
     ? piggelinsIndexRead ??= Promise.resolve().then(() => fetchOfficial(url, ...args))
     : fetchOfficial(url, ...args);
@@ -24046,7 +24047,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const { closure: _closure, ...section } = fallback.sections[0];
         fallback = { ...fallback, sections: [section] };
       }
-      if (fallback && ["karlsrobadet", "skepparholmen-nacka-spa", "brosarps-gastgifveri-spa", "elisefarm-spa", "froso-park-spa", "sundstabadet", "pepparrotsbadet", "steam-hotel-voltage-lounge", "farna-herrgard-spa", "hallstavik-badhus", "hallstavik-utomhusbad", "gustavsbergsbadet", "blommenhof-skogens-ro", "marholmen-spa", "hamnbadet-jubileumsparken", "forshallen", "arena-alvhogsborg", "parydsbadet", "selma-city-spa-stockholm", "paloma-pool-club-spa", "holjebadet", "orkelljunga-simhall", "arken-art-garden-spa", "vann-spa", "ojeby-simhall", "rimbo-badhus"].includes(venue.id)) {
+      if (fallback && ["karlsrobadet", "skepparholmen-nacka-spa", "brosarps-gastgifveri-spa", "elisefarm-spa", "froso-park-spa", "sundstabadet", "pepparrotsbadet", "steam-hotel-voltage-lounge", "farna-herrgard-spa", "hallstavik-badhus", "hallstavik-utomhusbad", "gustavsbergsbadet", "blommenhof-skogens-ro", "marholmen-spa", "hamnbadet-jubileumsparken", "forshallen", "arena-alvhogsborg", "parydsbadet", "selma-city-spa-stockholm", "paloma-pool-club-spa", "holjebadet", "ornahallens-halsocenter", "broby-simhall", "orkelljunga-simhall", "arken-art-garden-spa", "vann-spa", "ojeby-simhall", "rimbo-badhus"].includes(venue.id)) {
         const section = fallback.sections[0];
         const expired = venue.visitPages?.filter(page => page.validTo && page.validTo < today) ?? [];
         if (section.visit && expired.length) {
@@ -24735,6 +24736,13 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           await refreshRegisteredVisitPages(facility.sections[0], previousSection, venue.visitPages, fetchOfficial, trySource, today);
         }
         await collectVarbergColdBath(facility.sections[0], previousSection, fetchOfficial, trySource, stamp, today);
+      }
+      if (isKrokomEveningVenue(venue.id) && facility?.sections[0] && today >= "2026-12-17" && today <= "2027-01-10") {
+        const confirmed = await trySource(krokomEveningHolidayUrl, async () => {
+          krokomEveningHolidayRead ??= Promise.resolve().then(() => fetchOfficial(krokomEveningHolidayUrl));
+          return parseKrokomEveningHoliday(await krokomEveningHolidayRead) ?? null;
+        });
+        applyKrokomEveningHoliday(facility, facility.sections[0], confirmed, today, stamp);
       }
       if (venue.municipalityCode === "1290" && facility?.sections[0]) {
         await collectKristianstadClasses(facility.sections[0], previousSection);

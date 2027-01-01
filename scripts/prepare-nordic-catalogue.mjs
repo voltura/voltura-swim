@@ -1,4 +1,5 @@
 import {applyOlosaunaJanuaryHours} from "./fi-olosauna-january-hours.mjs";
+import {applyLahtiFebruaryClosure} from "./fi-lahti-february-closure.mjs";
 import {applyHollolaSpringProgramme} from "./fi-hollola-spring-programme.mjs";
 import {applyRoiskeVisitorProgramme} from "./fi-roiske-visitor-programme.mjs";
 import {applyHelsinkiTourismHolidayHours} from "./fi-helsinki-tourism-holiday-hours.mjs";
@@ -1353,6 +1354,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   if (reviewedSeed && applyRoiskeVisitorProgramme(candidate,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyHollolaSpringProgramme(candidate,checkedAt)) candidate.generatedAt=checkedAt;
   if (reviewedSeed && applyOlosaunaJanuaryHours(candidate,checkedAt)) candidate.generatedAt=checkedAt;
+  if (reviewedSeed && applyLahtiFebruaryClosure(candidate,checkedAt)) candidate.generatedAt=checkedAt;
   if (retireExpiredDanishYearTickets(candidate, checkedAt)) candidate.generatedAt = checkedAt;
   if (reviewedSeed && applyReviewedFinnishTickets(candidate, checkedAt, report)) candidate.generatedAt = checkedAt;
   if (reviewedSeed && applyReviewedFinnishTicketDocuments(candidate, checkedAt, report)) candidate.generatedAt = checkedAt;

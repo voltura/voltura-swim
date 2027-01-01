@@ -138,7 +138,18 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
     const amend = !courseEnd && priorAmenity && priorAmenity.available === available &&
       isDeepStrictEqual(prior, priorAmenity) &&
       Date.parse(priorAmenity.source?.checkedAt) < Date.parse(entry.checkedAt) && Boolean(note);
-    if (missing || addGuidance || sameProof || amend) {
+    // A prior cautious note without a verified value can only be
+    // resolved by a review explicitly pinning that exact unknown field
+    // and section. Preserve source-bearing facts and even independently
+    // modified guidance; no ordinary note may be blindly overwritten.
+    const priorUnknown = entry.priorUnknownAmenities?.[key];
+    const resolveUnknown = !courseEnd && entry.sectionId === section.id &&
+      typeof available === "boolean" && Boolean(note) &&
+      priorUnknown?.available === null && !priorUnknown.source &&
+      !priorUnknown.guidance && !priorUnknown.validTo &&
+      typeof priorUnknown.note === "string" && Boolean(priorUnknown.note) &&
+      isDeepStrictEqual(prior, priorUnknown);
+    if (missing || addGuidance || sameProof || amend || resolveUnknown) {
       section.amenities[key] = { ...prior, available, source, ...(courseEnd && { validTo: courseEnd }),
         ...(note && { note }), ...(guidance && { guidance }) };
       changed = true;
@@ -206,6 +217,16 @@ export function applyFinnishVisitorFacts(catalogue, checkedAt) {
           (review.address && section.address === review.address || entry.missingAddress === true && review.address === null && section.address == null)) {
         section.address = entry.correctedAddress;
         section.sources.address = { url: entry.url, checkedAt: entry.checkedAt };
+        changed = true;
+      }
+      // Masku's completed September 2026 transfer supersedes the
+      // inherited Nousiainen owner/manager label. The current temporary
+      // sauna operator is unconfirmed; never substitute the property owner.
+      if (entry.retireFormerOperator && facility.id === "fi-pikisaaren-sauna-masku" &&
+          facility.name === "Pikisaaren sauna" && facility.sections.length === 1 &&
+          facility.operator === "Nousiaisten kunta" &&
+          entry.url === "https://masku.fi/pikisaari-siirtyi-kokonaan-maskun-kunnan-omistukseen-nousiaisten-kanssa-tehty-kauppa-edistaa-alueen-kehittamista") {
+        facility.operator = "";
         changed = true;
       }
       if (recordFinnishVisitorFacts(section, entry, checkedAt)) changed = true;

@@ -1,10 +1,13 @@
 import { load } from "cheerio";
+import { extractText } from "unpdf";
 
 // Exact practical visitor guidance. These are section-specific policies,
 // not inferences from a neighbouring pool or a past summer schedule.
 const borgholm="https://www.borgholm.se/akerbobadet/";
 const vaggeryd="https://www.vaggeryd.se/uppleva-och-gora/idrott-motion-och-friluftsliv/";
 const overtornea="https://overtornea.se/oppettider/";
+const odenDecision="https://www.falkoping.se/download/18.776f65f5193732fee2e1b5c/1734004892029/Protokoll%20kultur-och%20fritidsn%C3%A4mnden%202024-12-10%2C%20signerat.pdf";
+const odenDecisionLink={url:odenDecision+"#page=8",title:"Kultur- och fritidsnämndens beslut om ensambad, § 96 (2024-12-10)"};
 const rules=new Map([
   ["akerbobadet-utomhus",{root:"akerbobadet",name:"Åkerbobadets utomhusbad",operator:"Borgholms kommun",code:"0885",address:"Badringen 8",environment:"outdoor",site:borgholm,url:borgholm,
     h1:"Åkerbobadet",region:".page-content",heading:"Utomhusbassäng",
@@ -52,6 +55,11 @@ const rules=new Map([
     canonical:"https://www.solleftea.se/Uppleva--gora/fritid/bad",h1:"Bad",region:".lp-expandable-content",sectionHeading:"h-TempereratbadiSollefteaRisobadet",heading:"Tempererat bad i Sollefteå - Risöbadet",
     proofs:["Vi har stängt för säsongen! Välkommen åter 2027.","Nu är vi en kontantfri anläggning, betalning sker med kort eller swish."],
     note:"Risöbadet är kontantfritt; betalning sker med kort eller Swish. Kommunen anger att badet återkommer 2027 utan att här ange exakt öppningsdatum.",link:"Risöbadets besöks- och betalningsinformation"}],
+  ["odenbadet-utebad",{root:"odenbadet",name:"Odenbadets utebad",operator:"Falköpings kommun",code:"1499",address:"Götavägen 30",environment:"outdoor",site:"https://www.falkoping.se/odenbadet/utebad-pa-odenbadet",
+    h1Pattern:/^Utebad på Odenbadet(?: 20\d{2})?$/u,region:".pagecontent",heading:"Bra att veta inför ditt besök",
+    proofs:["Barn som inte är simkunniga behöver bada tillsammans med en badande vuxen över 18 år. Simkunniga barn får bada utan vuxens sällskap från och med det år de fyller 12 år. Med simkunnig menas att kunna simma 200 meter, varav 50 meter på rygg."],
+    note:"På Odenbadets utebad får simkunniga barn bada utan vuxen från det kalenderår de fyller 12 år. Simkunnighet innebär att kunna simma 200 meter, varav 50 meter på rygg. Barn som inte kan simma behöver bada tillsammans med en badande vuxen över 18 år. Åldersregeln gäller enligt kommunens beslut från 1 januari 2025.",
+    link:"Odenbadets utebad – säkerhetsregler",decision:odenDecisionLink}],
 ]);
 const normal=s=>String(s??"").replace(/\s+/gu," ").trim();
 const hidden="script,style,noscript,template,[hidden],[inert],[aria-hidden=true i]";
@@ -68,7 +76,7 @@ export function verifyPublicVisitorGuidance(id,html){
   const $=load(html),canon=$("link[rel=canonical]"),href=canon.attr("href"),url=sourceUrl(r);
   if(canon.length!==1||!href||!URL.canParse(href,url)||new URL(href,url).href!==(r.canonical??url))throw Error("Changed visitor guidance source");
   $(hidden).remove();
-  if($("h1").filter((_,h)=>normal($(h).text())===r.h1).length!==(r.identityCount??1))throw Error("Changed visitor guidance identity");
+  if($("h1").filter((_,h)=>r.h1Pattern?r.h1Pattern.test(normal($(h).text())):normal($(h).text())===r.h1).length!==(r.identityCount??1))throw Error("Changed visitor guidance identity");
   let scope=$(r.region);
   if(r.cardTitle)scope=scope.filter((_,el)=>$(el).find("a,button").toArray().some(x=>normal($(x).text())===r.cardTitle));
   if(r.panelTitle)scope=scope.filter((_,el)=>$(el).find("a,button").toArray().some(x=>normal($(x).text())===r.panelTitle));
@@ -83,12 +91,30 @@ export function verifyPublicVisitorGuidance(id,html){
   if(!r.proofs.every(p=>rows.includes(p)))throw Error("Changed reviewed visitor text");
   return true;
 }
-export async function collectPublicVisitorGuidance(f,previous,stamp,fetchOfficial,trySource,alreadyRead){
+export function verifyOdenStandingDecision(text,pages){
+  const t=normal(text);
+  if(pages!==17||typeof text!=="string"||text.length>12000||
+    !["Kultur- och fritidsnämnden SAMMANTRÄDESPROTOKOLL Sida 7 (16) Sammanträdesdatum 2024-12-10",
+      "Digital justering Protokollsutdraget bestyrks § 96 Dnr 2024/00104 Åldersgräns för ensambad vid Odenbadet, Stenstorpsbadet och Flobybadet Kultur- och fritidsnämndens beslut",
+      "1 Kultur- och fritidsnämnden beslutar att barn som under innevarande år fyller 12 år och är simkunniga får gå in på Odenbadet, Stenstorpsbadet och Flobybadet utan vuxet sällskap.",
+      "2 Beslutet börjar gälla från och med den 1 januari 2025 och ersätter kultur- och fritidsnämndens beslut den 27 mars 2012 § 10 punkt 1."].every(p=>t.split(p).length===2))
+    throw Error("Changed signed Odenbadet standing safety decision");
+  return true;
+}
+export async function readOdenStandingDecision(fetchOfficial){
+  const bytes=await fetchOfficial(odenDecision,"bytes");
+  if(!(bytes instanceof Uint8Array)||bytes.length>2000000||bytes.length<5||String.fromCharCode(...bytes.slice(0,5))!=="%PDF-")
+    throw Error("Invalid Odenbadet signed decision document");
+  const parsed=await extractText(bytes);
+  return verifyOdenStandingDecision(parsed.text[7],parsed.totalPages);
+}
+export async function collectPublicVisitorGuidance(f,previous,stamp,fetchOfficial,trySource,alreadyRead,readDecision=readOdenStandingDecision){
   const now=Date.parse(stamp);if(!Number.isFinite(now))return f;
   let changed=false;
   const sections=await Promise.all(f.sections.map(async s=>{
     const r=rules.get(s.id),url=publicVisitorGuidanceRoute(f,s);if(!r||!url)return s;
-    const owner=old=>old?.id===s.id&&old.visit?.notes.includes(r.note)&&old.sources?.visit?.url===url&&Number.isFinite(Date.parse(old.sources.visit.checkedAt));
+    const owner=old=>old?.id===s.id&&old.visit?.notes.includes(r.note)&&old.sources?.visit?.url===url&&Number.isFinite(Date.parse(old.sources.visit.checkedAt))&&
+      (!r.decision||old.visit.links.some(l=>l.url===r.decision.url&&l.title===r.decision.title));
     const prior=[s,previous].filter(owner).sort((a,b)=>Date.parse(b.sources.visit.checkedAt)-Date.parse(a.sources.visit.checkedAt))[0];
     const age=now-Date.parse(prior?.sources.visit.checkedAt);
     let live;
@@ -99,10 +125,13 @@ export async function collectPublicVisitorGuidance(f,previous,stamp,fetchOfficia
         try{return verifyPublicVisitorGuidance(s.id,h)}catch{return false}
       });}catch{live=undefined}
     }
+    if(live===true&&r.decision&&!prior){
+      try{live=await trySource(r.decision.url,()=>readDecision(fetchOfficial))===true?true:undefined;}catch{live=undefined;}
+    }
     const source=live===true?{url,checkedAt:stamp}:live===undefined&&prior&&age>=0&&age<7*86400000?prior.sources.visit:undefined;
     if(!source&&!s.visit?.notes.includes(r.note))return s;
-    const v=s.visit??{notes:[],links:[]},notes=v.notes.filter(n=>n!==r.note),links=v.links.filter(l=>!(l.url===url&&l.title===r.link));
-    if(source){notes.push(r.note);if(!links.some(l=>l.url===url))links.push({url,title:r.link});}
+    const v=s.visit??{notes:[],links:[]},notes=v.notes.filter(n=>n!==r.note),links=v.links.filter(l=>!(l.url===url&&l.title===r.link)&&!(r.decision&&l.url===r.decision.url&&l.title===r.decision.title));
+    if(source){notes.push(r.note);if(!links.some(l=>l.url===url))links.push({url,title:r.link});if(r.decision&&!links.some(l=>l.url===r.decision.url))links.push(r.decision);}
     let sources={...s.sources};
     if(source&&(!sources.visit||sources.visit.url===url))sources.visit=source;
     else if(!source&&sources.visit?.url===url&&!links.some(l=>l.url===url))delete sources.visit;

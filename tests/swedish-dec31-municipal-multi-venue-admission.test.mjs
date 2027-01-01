@@ -58,7 +58,18 @@ const tariffHtml = '<link rel="canonical" href="' + tariff + '"><main><h1>Våra 
 
 test("Gävle monthly memberships and 2027 baby courses retain shared location and booking scope", async () => {
   for (const id of ["fjarran-hojderbadet","valbobadet"]) {
-    const selected = rules[id].slice(-4), pages = {[tariff]:tariffHtml,[booking]:bookingHtml};
+    const titles=[
+      "Badkort 1 och 4 månader – gäller Fjärran Höjderbadet och Valbobadet",
+      "Badkort 12 månader – gäller Fjärran Höjderbadet och Valbobadet",
+      "Babysim våren 2027, omgång 1 – kursavgift för 8 tillfällen",
+      "Babysim våren 2027, omgång 2 – kursavgift för 8 tillfällen",
+    ];
+    const selected=titles.map(title=>{
+      const matches=rules[id].filter(rule=>rule.title===title&&rule.url===tariff);
+      assert.equal(matches.length,1,id+" "+title);
+      return matches[0];
+    }), pages = {[tariff]:tariffHtml,[booking]:bookingHtml};
+    assert.deepEqual(selected.map(rule=>rule.title),titles);
     const result = await read(id,selected,pages);
     assert.deepEqual(result.admission.map(a=>a.prices.length),[10,5,2,2]);
     assert.match(result.admission[0].terms.join(" "),/80 kronor/u);

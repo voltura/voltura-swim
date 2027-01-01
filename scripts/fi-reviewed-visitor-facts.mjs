@@ -5,6 +5,46 @@ import {stGeorgeEventProof} from "./fi-st-george-events.mjs";
 import { adaptedAccessReviews } from "./fi-adapted-venue-source.mjs";
 
 const reviewedVisitorFacts = [
+  { section:"fi-pikisaaren-sauna-masku",name:"Pikisaaren sauna",code:"481",environment:"indoor",address:"Pikisaarentie, Askainen",
+    website:"https://masku.fi/vapaa-aika-ja-hyvinvointi/ulkoilu-ja-uimarannat/uimarannat",
+    entries:[
+      // The municipality's current beach page explicitly names the
+      // temporary sauna, but its ownership text is superseded by the
+      // September 2026 completed transfer below.
+      {url:"https://masku.fi/vapaa-aika-ja-hyvinvointi/ulkoilu-ja-uimarannat/uimarannat",
+        checkedAt:"2027-01-01T09:37:15.962Z",digest:"ec76dc3a468e9fa0ce1c52b15342ae3cbd8c4761812549c6fc80b5950542a53e",
+        priorNote:"Yleinen saunavuoro. Tarkista vuorot, hinnat ja mahdollinen varaus ylläpitäjältä.",
+        note:"Pikisaaren rannalla on kunnan tietojen mukaan väliaikainen sauna. Nykyisiä yleisiä vuoroja, hintoja, lämmitystä tai varausehtoja ei ole vahvistettu. Kunnan maksuttomiksi ilmoittamat yleiset kesäsaunat ovat Kuurnanpäällä ja Vähä-Joumossa, eivät Pikisaaressa. Tarkista tilanne ennen sauna- ja uintikäyntiä."},
+      {url:"https://masku.fi/vapaa-aika-ja-hyvinvointi/ulkoilu-ja-uimarannat/uimarannat",
+        checkedAt:"2027-01-01T09:37:15.962Z",digest:"ec76dc3a468e9fa0ce1c52b15342ae3cbd8c4761812549c6fc80b5950542a53e",
+        priorNotes:["Pikisaaren ranta on Maskun ja Nousiaisten yhteisomistuksessa; aluetta hoitaa Nousiaisten kunta.",
+          "Rannalla on väliaikainen sauna ja grillauspaikka, mutta yleisiä saunavuoroja, hintaa tai varausehtoja ei ole julkaistu — julkinen ohjelma on vahvistamatta.",
+          "Maskun maksuttomat yleiset saunat ovat Kuurnanpään rannalla ja Vähä-Joumossa, eivät Pikisaaressa.",
+          "Joulunajan 23.12.–6.1. ohjelmaa ei ole julkaistu."],
+        note:"Pikisaaren rannalla on kunnan tietojen mukaan väliaikainen sauna. Nykyisiä yleisiä vuoroja, hintoja, lämmitystä tai varausehtoja ei ole vahvistettu. Kunnan maksuttomiksi ilmoittamat yleiset kesäsaunat ovat Kuurnanpäällä ja Vähä-Joumossa, eivät Pikisaaressa. Tarkista tilanne ennen sauna- ja uintikäyntiä."},
+      {url:"https://masku.fi/pikisaari-siirtyi-kokonaan-maskun-kunnan-omistukseen-nousiaisten-kanssa-tehty-kauppa-edistaa-alueen-kehittamista",
+        checkedAt:"2027-01-01T09:37:16.206Z",digest:"2ba3035ae9f8ad16087fa2f2ca0ccf01c03e2f7c92ea959a560e9b09e1168b4b",
+        sectionId:"fi-pikisaaren-sauna-masku",retireFormerOperator:true,scopedNote:"Pikisaaren alue siirtyi yksin Maskun kunnan omistukseen 28.9.2026 (kunnan tiedote 29.9.2026). Kunta haluaa säilyttää uimaranta-alueen avoimessa virkistyskäytössä, mutta ei vahvistanut uuden saunan rakentamista tai nykyisiä saunavuoroja."},
+      {url:"https://www.vakka.fi/uutiset/pikisaaren-saunaa-ei-korjata-6.221.165898.1b627ddc92",
+        checkedAt:"2027-01-01T09:37:39.982Z",digest:"6588df820747c1b24465dbbd0b8e0e692f6728aa5c439fdacd0ff6da770634d3",
+        sectionId:"fi-pikisaaren-sauna-masku",scopedNote:"Vanha saunarakennus vaurioitui tulipalossa 3.7.2025 ja poistettiin käytöstä. Vakka-Suomen Sanomat kertoi 9.9.2025 Nousiaisten kunnanhallituksen päätöksestä olla korjaamatta vanhaa saunaa. Tieto ei koske rannalla nyt ilmoitettua väliaikaista saunaa."},
+    ]},
+  { section:"fi-impivaaran-uimahalli",name:"Impivaaran uimahalli",code:"853",
+    environment:"indoor", address:"Uimahallinpolku 4, 20320 TURKU",
+    website:"https://www.turku.fi/impivaaran-uimahalli",
+    entries:[
+      // City updated this page 29 December 2026. Preserve the existing
+      // dated renovation closure and independent classes proof. Children's
+      // lessons resume under supervised arrangements, not ordinary swimming.
+      { url:"https://www.turku.fi/impivaaran-uimahalli/uimakoulut-ja-vauvauinti-impivaarassa",
+        checkedAt:"2027-01-01T10:03:36.181Z",
+        digest:"40ea1ae4462c02719b6a01229a1c261a77841bfbd2aea761f9be0b1cda77e109",
+        priorAmenities:{babysim:{available:false,source:{url:"https://www.turku.fi/impivaaran-uimahalli/uimakoulut-ja-vauvauinti-impivaarassa",checkedAt:"2026-12-12T22:30:00.000Z"},note:"Vauvauintia (3–12 kk) normaalisti; ei järjestetä remontin aikana (syksy 2026)."}},
+        amenities:{babysim:false},
+        amenityNotes:{babysim:"Vauvauinti ja aikuisten uimakoulut ovat tauolla remontin päättymiseen asti. Kaupungin 29.12.2026 arvion mukaan remontti jatkuu helmikuun alkuun 2027; tarkista ryhmien uusi aloitus kaupungilta."},
+        plannedNotice:{from:"2027-01-01",to:"2027-01-31",
+          text:"Lasten uimakoulut käynnistyvät tammikuussa remontista huolimatta. Ilmoittautuminen turkulaisille 3.1.2027 klo 12 ja muille 5.1. Erilliset perheuintikerrat varataan kaupungin ohjausviikkokalenterista; ohjatuissa kulkujärjestelyissä perheuinnin saunat ja esteetön pukutila eivät ole käytössä. Vauvauinti ja aikuisten uimakoulut ovat edelleen tauolla."}},
+    ]},
   { section:"fi-lauritsalan-uimahalli",name:"Lauritsalan uimahalli",code:"405",
     environment:"indoor",address:"Luukkaankatu 51, 53300 Lappeenranta",
     website:"https://www.lappeenranta.fi/fi/palvelupaikat/lauritsalan-uimahalli",
@@ -136,6 +176,74 @@ const reviewedVisitorFacts = [
         digest:"e6b16887ce6d45767f5b2e8c1b597135a5889953239757a8813241b1f3fbe451",
         plannedNotice:{from:"2027-01-01",ongoing:true,
           text:"Kartanon 1.1.2027 tarkistetulla tiedotesivulla Rantakahvila Bellevue ilmoitetaan suljetuksi toistaiseksi. Kahvilan uudelleenavautumisesta ei ole vahvistettua päivää; rantasaunan omat varaus- ja aukioloehdot ovat erilliset."}},
+    ]},
+  { section:"fi-avantosauna-lauteet-siilinjarvi",name:"Avantosauna Lauteet",code:"749",
+    environment:"mixed",address:"Jokisuuntie 16, 71800 Siilinjärvi",
+    website:"https://lauteetsauna.fi/",
+    entries:[
+      // Operator's building history describes a generously sized terrace
+      // expressly for sauna cooling and seated rest after swimming.
+      // https://lauteetsauna.fi/tarina/
+      // Reviewed 2027-01-01T09:54:12.558Z:
+      // 48a89ff49682eca6fe934255b45aae971325406dc9213eb11407c02244bc5aa1
+      // Government-funded delivered case confirms the terrace was built
+      // and is used for cooling off, not just future plans.
+      // https://maaseutu.fi/tarina/avantomaakari-kutsuu-lauteille/
+      // Reviewed 2027-01-01T09:54:13.120Z:
+      // 751678e947ad8ba9dd6830ccd364b59307f82317310e52e72353fd8763072b04
+      // Current public day and season wristband rules cover the terrace.
+      {url:"https://lauteetsauna.fi/ohjeet-saunomaan-tulijalle/saunaetiketti/",
+        checkedAt:"2027-01-01T09:54:12.025Z",digest:"e4d75576a47f2cdc456407f86d5a622d0fa61ec2f0d0bb3eb2f7023b4070bc52",
+        amenities:{relaxArea:true},amenityNotes:{relaxArea:"Saunojien käytössä on tilava ulkoterassi, joka on suunniteltu vilvoitteluun ja istuskeluun uinnin jälkeen. Toimijan saunaetiketissä myös terassilla käytetään saunan kertaranneketta tai kausimerkkiä. Erillistä sisäoleskelutilaa ei ole vahvistettu."}},
+    ]},
+  { section:"fi-tervakosken-uimahalli",name:"Tervakosken uimahalli",code:"165",
+    environment:"indoor",address:"Tervajoentie 4, 12400 TERVAKOSKI",
+    website:"https://www.janakkala.fi/vapaa-aika-ja-matkailu/liikunta/tervakosken-uimahalli/",
+    entries:[
+      // Municipality's own current 2026–27 visitor programme names both
+      // jumping structures. The November municipal maintenance official
+      // explicitly identified the physical diving tower in an on-site
+      // Yle interview, with surface cracks and repair plans.
+      // https://yle.fi/a/74-20258174
+      // Reviewed 2027-01-01T09:51:48.967Z:
+      // 229f7530e45e094d7d814c371eec34f237131e49bc65a472d7e1123c5c71a43f
+      // The municipality confirms the facility reopened on 21.11.2026
+      // after safety repairs; neither source confirms a tower height or
+      // specifically when its own separate repair was completed.
+      // https://www.janakkala.fi/uutiset/uimahalli-avautuu-lauantaina/
+      // Reviewed 2027-01-01T09:52:08.102Z:
+      // 517109bde0a7d76d7a3708e89e6925e1bad0722522aa86a6e362313f0883c67e
+      {url:"https://www.janakkala.fi/vapaa-aika-ja-matkailu/liikunta/tervakosken-uimahalli/",
+        checkedAt:"2027-01-01T09:51:48.613Z",digest:"66bdf1c2f1d312c02320aab9f160c56c9dde6c9930dae63f0f8859b0bcf98579",
+        amenities:{divingTower:true},amenityNotes:{divingTower:"Uimahallissa on hyppytorni. Kunnan kiinteistöpäällikkö kuvasi sen korjaustarvetta marraskuussa 2026, ja kauden 2026–2027 ohjelmassa on hyppytunteja ja hyppytelineitä. Tarkista hyppytornin käytettävyys ja sallitut hyppykorkeudet henkilökunnalta; tornin erillisen korjauksen valmistumista ei ole vahvistettu."}},
+    ]},
+  { section:"fi-vetokannaksen-talviuimapaikka",name:"Vetokannaksen talviuimapaikka",code:"092",
+    environment:"outdoor",address:"Vantaanlaaksontie 3, 01610 Vantaa",
+    website:"https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/vetokannaksen-talviuimapaikka",
+    entries:[
+      // City decision VD/2244/00.01.02.02/2022 of 8.9.2022 compares both
+      // city-managed winter swimming sites: both have heated changing
+      // rooms and toilets; only Kuusijärvi additionally has a sauna.
+      // https://www.kuntalaisaloite.fi/decision/attachment/2128/Vastaus_kuntalaisaloitteeseen_pdf
+      // Reviewed 2027-01-01T09:43:16.170Z, PDF digest
+      // 9f1dcbea3a357fc359970130c3625a053606b0df2015348e7b541cdac1dabbf0.
+      // Current exact winter service description and December 2026 notice
+      // corroborate the same heated changing-room/WC building. The 2026
+      // statutory water profile p.12 explicitly inventories the entire
+      // beach, including changing/showers/WC building, with no sauna.
+      // https://www.vantaa.fi/sites/default/files/document/Uimavesiprofiili_Vetokannas_2026.pdf
+      // Checked 2027-01-01T09:47:33.296Z SHA256
+      // 3faed37404f7910232a8c9e62f1c6b33e94b7454124e9f004f5ff1bcf1486513.
+      // The distinct Kuusijärvi city operating saunas remain confirmed:
+      // https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/kuusijarven-saunat
+      // Checked 2027-01-01T09:47:36.731Z digest
+      // b23a980672f88e1fd30ba1b085c2264fe0d8c10eb89ffe9dc01cb1fba073942a.
+      // Do not extend the negative to any separate sauna.
+      {url:"https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/vetokannaksen-talviuimapaikka",
+        checkedAt:"2027-01-01T09:43:16.170Z",digest:"9d1b26a681d8836778863907f0bb4378bd911f7a85c30b731a3c2690c6032625",
+        sectionId:"fi-vetokannaksen-talviuimapaikka",
+        priorUnknownAmenities:{sauna:{available:null,note:"Mahdolliset erilliset saunapalvelut eivät ole tämän kaupungin talviuintipaikan palveluja."}},
+        amenities:{sauna:false},amenityNotes:{sauna:"Vantaan kaupungin Vetokannaksen talviuintipaikalla on lämmin pukuhuone- ja wc-rakennus, ei kaupungin talviuintisaunaa. Kaupungin 8.9.2022 vastauksessa sauna kuuluu Kuusijärven talviuintipaikkaan; 1.1.2027 tarkistettu Vetokannaksen palvelukuvaus vahvistaa saman pukutilapalvelun. Mahdolliset erilliset saunapalvelut eivät kuulu tähän talviuintipaikkaan."}},
     ]},
   { section:"fi-kuusijarven-talviuimapaikka",name:"Kuusijärven talviuimapaikka",code:"092",
     environment:"outdoor",address:"Kuusijärventie 3, 01260 Vantaa",
@@ -516,7 +624,18 @@ const reviewedVisitorFacts = [
         checkedAt: "2027-01-01T01:44:41.799Z",
         digest: "d1132dff066a03feba0f1db97a686282faff29bdc08523f5f3e1c09badd5d797",
         amenities: { accessible: true },
-        amenityNotes: { accessible: "Uuden yleisen löylyhuoneen laajennukseen suunniteltiin esteetön kulku ja leveät oviaukot. Invaluiska asennettiin 28.11.2025 ja WC on esteetön; hanke valmistui tammikuussa 2026. Lauteille siirtymistä tai esteetöntä veteenmenoa ei ole vahvistettu, joten tarkista yksityiskohdat saunalta." } }
+        amenityNotes: { accessible: "Uuden yleisen löylyhuoneen laajennukseen suunniteltiin esteetön kulku ja leveät oviaukot. Invaluiska asennettiin 28.11.2025 ja WC on esteetön; hanke valmistui tammikuussa 2026. Lauteille siirtymistä tai esteetöntä veteenmenoa ei ole vahvistettu, joten tarkista yksityiskohdat saunalta." } },
+      // Municipal tourism's 27.8.2026 post-renovation visitor listing
+      // expressly describes the outdoor terrace and cooling benches.
+      // The club's current drop-in visitor page confirms the same site
+      // and use by day guests, and the funding report above confirms the
+      // completed extension without any terrace change.
+      // https://www.nokiantalviuimarit.net/
+      // Reviewed 2027-01-01T09:55:33.285Z:
+      // 2b6a7343c011a92cf5f7f408ca31bb7228b6bcbaa05e8534937fc300d5f48ec8.
+      {url:"https://visitnokia.fi/kohteet/halkoniemen-sauna/",
+        checkedAt:"2027-01-01T09:55:33.619Z",digest:"6fa03bf5f46d187de0f9bd10ffbd35d362a9594d98da8c20fb12b32564a24f52",
+        amenities:{relaxArea:true},amenityNotes:{relaxArea:"Halkoniemen saunojille on ulkona terassi ja penkkejä vilvoitteluun (Nokian kaupungin matkailutieto, päivitetty 27.8.2026). Tämä on ulkona oleva vilvoittelutila; erillistä sisäloungea ei ole vahvistettu."}}
     ] },
 
   { section: "fi-ykslammin-talviuimapaikka-hausjarvi", name: "Ykslammin talviuimapaikka",
@@ -832,11 +951,19 @@ const reviewedVisitorFacts = [
       { url: "https://harmankylpyla.fi/kylpyla/",
         checkedAt: "2026-12-30T04:22:58.673Z",
         digest: "9b8a9c81641b16964db67695370996714b4143f69b19111aaab176d3abb86ec3",
-        note: "Vaippaikäisillä on käytettävä uimavaippaa. Niitä saa hotellin vastaanotosta." },
+        note: "Vaippaikäisillä on käytettävä uimavaippaa. Niitä saa hotellin vastaanotosta.",
+        // Both existing owner page digests were independently rechecked
+        // 2027-01-01T09:40:01Z. Retain the original visitor/temperature
+        // source dates; these two maintenance notices affect only the
+        // named basins in the main pool section, not Paanu.
+        plannedNotice: { from: "2027-01-04", to: "2027-01-10",
+          text: "Keidasallas ja sen lastenallas ovat vuosihuollossa 4.–10.1.2027. Muut altaat ovat käytössä." } },
       { url: "https://harmankylpyla.fi/altaat-ja-saunat/",
         checkedAt: "2026-12-30T04:23:00.204Z",
         digest: "9a22a9306833be15605e03efcd7d50acabcfa6b1e63afb06cb1f8c029cce44e4",
         sectionId: "fi-harman-kylpyla",
+        plannedNotice: { from: "2027-01-18", to: "2027-01-24",
+          text: "16 metrin allas on vuosihuollossa 18.–24.1.2027. Muut altaat ovat käytössä." },
         pools: [
           { name: "Pääallas", kind: "lap", length: 25, temperature: [27, 27] },
         ] },
@@ -1357,7 +1484,11 @@ const reviewedVisitorFacts = [
       { url: "https://www.kerava.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/",
         checkedAt: "2026-12-30T04:22:24.504Z",
         digest: "ff57c00f1c1e568d2ea4c182ad2371ae86729cefae841c264e7ecc1d26ae78c0",
-        note: "Lipunmyynti ja sisäänpääsy päättyvät tuntia ennen sulkemista. Altaista on poistuttava puoli tuntia ennen sulkemista." },
+        note: "Lipunmyynti ja sisäänpääsy päättyvät tuntia ennen sulkemista. Altaista on poistuttava puoli tuntia ennen sulkemista.",
+        // Same exact content rechecked 1.1.2027 at 09:49:00.286 UTC;
+        // keep the original ticket/exit guidance evidence unchanged.
+        plannedNotice: { from: "2026-12-22", ongoing: true,
+          text: "Keravan uimahallin 1.1.2027 tarkistetut tiedotteet: miesten höyrysauna on väliaikaisesti pois käytöstä 22.12.2026 alkaen. Keijo-kuntosali on väliaikaisesti pois käytöstä 29.12.2026 alkaen vesivuotojen vuoksi. Tarkkoja uudelleenavauspäiviä ei ole vahvistettu; tiedotteet eivät koske uimahallin kaikkia saunoja, kuntosaleja tai altaita." } },
       { url: "https://paalupartners.fi/toimipaikat",
         checkedAt: "2027-01-01T00:01:25.587Z",
         digest: "97ce164c4f586b387c71ed2d6c3118a9035af09d3d06f3e09f1263a744ae58df",
@@ -2942,6 +3073,15 @@ const reviewedVisitorFacts = [
         },
         amenities: { babysim: true, classes: true },
         classGuidance: "Vesijumpan voit tehdä itsenäisesti videon mukana. Marixir järjestää lisäksi uimakouluja sekä vauva- ja perheuintia." },
+      // 2020 firsthand accessible travel assessment. Current exact spa
+      // still lists these same two pools, but its accessibility page is
+      // about the hotel generally; current lift operation is unconfirmed.
+      // https://www.scandichotels.com/fi/hotellit/scandic-aulanko/kylpyla
+      // Current exact spa checked 2027-01-01T09:37:20.138Z.
+      {url:"https://www.palmuasema.fi/esteeton-kylpylaloma-scandic-aulangossa/",
+        checkedAt:"2027-01-01T09:37:20.138Z",digestCheckedAt:"2027-01-01T09:37:19.872Z",
+        digest:"f5a49febf95f7e28d2396a0e22e12628a83c407a5db2aa51d3131916e43b4a28",
+        sectionId:"fi-scandic-aulangon-kylpyla",scopedNote:"Palmuaseman 13.12.2020 julkaistussa omakohtaisessa esteettömyysarviossa Aulangon monitoimialtaassa ja kuntouintialtaassa oli levyallasnostimet suihkupyörätuolia varten. Naisten pukutiloissa oli esteetön wc, ja suihkupyörätuoleja oli lainattavana. Molemmat altaat löytyvät myös nykyisestä kylpyläkuvauksesta. Nostinten ja apuvälineiden nykyistä saatavuutta tai toimintaa ei ole vahvistettu; kysy kylpylästä ennen käyntiä."},
       // Current Finnish and English operator editions agree on April 3.
       // An older Norwegian search edition reported April 16; do not extend
       // a closure from that conflicting cache. Scope a future notice and
@@ -3896,7 +4036,13 @@ export const finnishVisitorReviews=[
   ...reviewedVisitorFacts.map(r=>{
     const a=adaptedBySection.get(r.section);
     if(!a)return r;
-    if(r.name!==a.name||r.code!==a.code||r.address!==a.address||r.environment!==a.environment||r.website!==a.website||r.reservationOnly)
+    // Koivuranta's earlier scoped relaxation observation belongs to the
+    // old reservation-only identity. Retain its exact scope; the current
+    // public venue adaptation has a disjoint access-mode guard.
+    if(r.section==="fi-koivurannan-saunalautta-oulu"&&r.name===a.name&&r.code===a.code&&
+      r.address===null&&a.address==="Kasarmintie 31, 90230 Oulu"&&r.environment===a.environment&&
+      r.website===a.website&&r.reservationOnly===true&&!a.reservationOnly)return r;
+    if(r.name!==a.name||r.code!==a.code||r.address!==a.address||r.environment!==a.environment||r.website!==a.website||Boolean(r.reservationOnly)!==Boolean(a.reservationOnly))
       throw Error("Adapted Finnish review conflicts with existing venue identity: "+r.section);
     adaptedBySection.delete(r.section);
     return {...r,entries:[...r.entries,...a.entries]};

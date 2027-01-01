@@ -16,6 +16,41 @@ const registryRows=["Esteetön pysäköintimahdollisuus","Esteetön sisäänpä�
 // University of Jyväskylä, CC BY 4.0. In each case preserve the exact scope
 // and corroborate today's venue identity/continued facilities independently.
 export const adaptedAccessSpecs={
+  "fi-koivurannan-saunalautta-oulu":{
+    name:"Koivurannan saunalautta",owner:"KS-Lautta Oy",code:"564",address:"Kasarmintie 31, 90230 Oulu",
+    website:"https://koivurannansaunalautta.fi/",point:[65.01851,25.52415],environment:"indoor",kind:"boat-operator-product-html",
+    url:"https://koivurannansaunalautta.johku.com/fi_FI/risteily-ja-saunatila/risteily",
+    primaryTitle:"Risteily kesällä / saunatila talvella - Risteily, Sauna Oulu, Saunalautta, saunalauttaristeily, saunatila, saunatilat - Koivurannan Saunalautan verkkokauppa",
+    primaryHeading:"Risteily kesällä / saunatila talvella",
+    primaryEvidence:["Koivurannan Saunalautta on seikkailu ja elämys.","Tiedustelut KS-Lautta Oy","Y-tunnus: 3496433-4"],
+    rows:[["Sijainti","OuluKasarmintie 51 kohdalla, 90230 Oulu"],["Varustelu","Takka, sisäsauna, julkinen sauna, wc"],["Saavutettavuus","Pääsy pyörätuolilla, soveltuu lapsille"]],
+    supplement:"https://koivurannansaunalautta.fi/",
+    secondaryTitle:"Koivurannan Saunalautta - Perinteisen puusaunan lämpö ympäri vuoden Oulujoen upeassa maisemassa.",
+    evidence:["Koivurannan Saunalautta on seikkailu ja elämys.","RISTEILYILLÄ, SAUNATILANA, JA SAUNAVUOROILLA","Risteily Varaa Yleinen Sauna Tutustu"],
+    publicLink:"https://koivurannansaunalautta.fi/palvelut/yleinen-sauna/",
+    note:"KS-Lautta Oy ilmoittaa saman Koivurannan Saunalautan risteily- ja saunatilatuotteelle pyörätuolilla pääsyn. Julkisia saunavuoroja järjestetään samalla lautalla, mutta tuotetieto ei vahvista kaikkien kulkusiltojen, saunalauteiden, pukutilojen tai veteen siirtymisen esteettömyyttä. Varmista lauttaan nousun olosuhteet, avustajan tarve ja sopiva vuoro toimijalta ennen vierailua.",
+  },
+  "fi-viola-kodin-uima-allas":{
+    name:"Viola-kodin uima-allas",owner:"Viola-kotiyhdistys ry",code:"837",address:"Juhlatalonkatu 4, 33100 Tampere",
+    website:"https://api.lipas.fi/v1/sports-places/525517",point:[61.5036731341063,23.765166111684],
+    environment:"indoor",reservationOnly:true,kind:"club-programme-html",
+    url:"https://snary.org/uncategorized/syksyn-vesijumppaa-tampereella/",
+    primaryTitle:"Syksyn vesijumppaa Tampereella – Suomen Nuoret Amputoidut ry",
+    primaryHeading:"Syksyn vesijumppaa Tampereella",primaryPublished:"2025-11-06T18:13:44+02:00",
+    primaryEvidence:["Paikka: Viola-koti, Juhlatalonkatu 4, Tampere. Viola-kodin kellarikerros.","Tiloihin pääsee esteettömästi, myös puku- /pesu-/saunatiloihin sekä altaalle jossa on allashissi."],
+    supplement:"https://tatu.fi/uintipaikat/",secondaryTitle:"(Uimakoulut) Uimakoulut - Uintipaikat | TaTU Tampere",
+    evidence:["Viola-Koti Juhlatalonkatu 4, 33100 Tampere","TaTU-Nalle on saanut aivan uuden uintipaikan Viola-Kodista alkaen tammikuusta 2026. Uintipaikasta löytyy yksi uima-allas"],
+    note:"Suomen Nuoret Amputoidut ry:n 6.11.2025 julkaisemassa Viola-kodin allasryhmän ohjeessa ilmoitettiin esteetön kulku kellarikerroksen puku-, pesu- ja saunatiloihin sekä altaalle, jossa oli allashissi. TaTU:n nykyinen uintipaikkasivu vahvistaa samassa osoitteessa olevan yhden käytössä olevan altaan. Kohde toimii varattavilla vuoroilla; varmista nykyinen allashissin toimivuus ja avustajan tarve vuoron järjestäjältä. Ei yleistä vapaata sisäänpääsyä.",
+  },
+  "fi-neva-lylyn-sauna-karvia":{
+    name:"Neva-Lylyn sauna",owner:"Karvian kunta",code:"230",address:"Alkkiantie 1454, 39990 Karvia",
+    website:"https://karvia.fi/wp-content/uploads/2025/06/Matkailukansio.pdf",
+    point:[62.1950967,22.8426354],environment:"mixed",kind:"lipas-neva",available:false,
+    url:"https://api.lipas.fi/v2/sports-sites/620484",
+    supplement:"https://willikarvia.fi/kohde/neva-lyly/",
+    evidence:["Neva-Lyly on Karvian Alkkiassa sijaitseva järvi","Alueelta löytyy myös sauna ja ulkohuussi."],
+    note:"Karvian kunnan LIPAS-liikuntapaikkarekisterin 26.6.2026 kohdetiedon mukaan saunaan ei ole esteetöntä pääsyä. Samassa kohdetiedossa ilmoitetaan saunan vieressä olevan esteetön ulkokäymälä ja kaivo. Tieto koskee saunarakennuksen sisäänpääsyä; ei arvioi koko alueen kulkureittiä, lauteita tai veteen siirtymistä. Varmista olosuhteet ennen käyntiä.",
+  },
   "fi-tykkimaen-sauna-kouvola":{
     name:"Tykkimäen Sauna",owner:"Reporanka Oy",code:"286",address:"Kuumakuja 10, 45200 Kouvola",
     website:"https://tykkimaensauna.fi/",point:null,environment:"mixed",kind:"municipal-tourism-interview-html",
@@ -147,7 +182,7 @@ export const adaptedAccessSpecs={
 export function adaptedAccessSectionMatches(id,section){
   const r=adaptedAccessSpecs[id];
   return Boolean(r&&section&&section.id===id&&section.name===r.name&&(section.address??null)===r.address&&section.website===r.website&&section.environment===(r.environment??"indoor")&&
-    (r.point?nearby(section.location,r.point):section.location==null)&&!section.closure&&!section.nonPublicAccess&&!section.reservationOnly&&!section.memberSwimming);
+    (r.point?nearby(section.location,r.point):section.location==null)&&!section.closure&&!section.nonPublicAccess&&Boolean(section.reservationOnly)===Boolean(r.reservationOnly)&&!section.memberSwimming);
 }
 export function adaptedAccessMatches(id,facility,section){
   const r=adaptedAccessSpecs[id];
@@ -175,6 +210,20 @@ function registryProof(text,r){
 function lipasProof(text,r){
   if(typeof text!=="string"||text.length>500000)throw Error("Unexpected LIPAS accessibility response");
   const j=JSON.parse(text),location=j.location;
+  if(r.kind==="lipas-neva"){
+    const features=location?.geometries?.features,geometry=features?.[0]?.geometry;
+    const recreation=j.activities?.["outdoor-recreation-facilities"];
+    const access=norm(recreation?.accessibility?.fi),alts=Array.isArray(recreation?.images)?
+      recreation.images.map(image=>norm(image?.["alt-text"]?.fi)):[];
+    const toilet="Saunan vieressä on esteetön ulkokäymälä ja kaivo.";
+    if(j["lipas-id"]!==620484||j.name!=="Neva-Lylyn saunatupa (avoin)"||j.status!=="active"||
+      j.owner!=="city"||j.type?.["type-code"]!==302||location?.city?.["city-code"]!==230||
+      location.address!=="Alkkiantie 1454"||location["postal-code"]!=="39750"||location["postal-office"]!=="Karvia"||
+      features?.length!==1||geometry?.type!=="Point"||!nearby(geometry.coordinates,[r.point[1],r.point[0]])||
+      j["event-date"]!=="2026-06-26T12:53:59.710Z"||access!=="Saunaan ei ole esteetöntä pääsyä."||
+      alts.filter(alt=>alt===toilet).length!==1)throw Error("Neva-Lyly sauna accessibility or location changed");
+    return hash([j["event-date"],access,toilet]);
+  }
   if(r.kind==="lipas-v1"){
     const info=norm(j.properties?.infoFi),phrase="Erillispukuhuoneet, pesuhuoneet ja saunat soveltuvat liikuntaesteisille ja ovat varattavissa käyttöön avustajan kanssa tai itsenäisesti.";
     const p=location?.coordinates?.wgs84;
@@ -250,6 +299,25 @@ export function adaptedAccessPairFingerprint(id,url,data){
       dated.length!==1||dated.attr("content")!==r.primaryPublished||!r.primaryEvidence.every(v=>primary.text.includes(v)))
       throw Error("Uusi Sauna proprietor interview or its limitations changed");
     first=hash([primary.digest,r.primaryPublished]);
+  }else if(r.kind==="boat-operator-product-html"){
+    const primary=nordicPageFingerprint(data.primary,r.url),$=load(data.primary);
+    if(primary.canonical!==r.url||primary.title!==r.primaryTitle||!primary.headings.includes(r.primaryHeading)||
+      !r.primaryEvidence.every(v=>primary.text.includes(v)))throw Error("Koivuranta operator or exact product changed");
+    const rows=r.rows.map(([label,value])=>{
+      const row=$(".product-content-inforow").filter((_,el)=>norm($(el).children(".product-content-infolabel").text())===label),
+        val=row.children(".product-content-infovalue");
+      if(!visible($,row)||!visible($,val)||row.children().length!==2||norm(val.text())!==value)
+        throw Error("Koivuranta product accessibility row changed");
+      return [label,value];
+    });
+    first=hash([r.url,primary.title,primary.canonical,r.primaryEvidence,rows]);
+  }else if(r.kind==="club-programme-html"){
+    const primary=nordicPageFingerprint(data.primary,r.url),$=load(data.primary);
+    const dates=$('time[datetime]').toArray().filter(el=>$(el).attr("datetime")===r.primaryPublished);
+    if(primary.canonical!==r.url||primary.title!==r.primaryTitle||!primary.headings.includes(r.primaryHeading)||
+       !r.primaryEvidence.every(v=>primary.text.includes(v))||!dates.length||!dates.some(el=>visible($,$(el))))
+      throw Error("Viola-koti dated adapted water exercise or facility changed");
+    first=hash([primary.digest,r.primaryPublished]);
   }else if(r.kind==="municipal-pdf"){
     // The authority's 2023 physical access guide has reviewed exact bytes.
     // PDF pages are never retained in the catalogue or a fixture. Current
@@ -267,12 +335,25 @@ export function adaptedAccessPairFingerprint(id,url,data){
      r.kind==="signed-letter-html"&&(secondary.title!=="Yhteystiedot - Ylöjärven Avantouimarit ry"||secondary.canonical!==r.supplement||!secondary.headings.includes("Yhteystiedot"))||
      r.kind==="municipal-award-html"&&(secondary.title!=="Kaarina-päivää juhlistettiin perinteisin menoin | Kaarina"||secondary.canonical!==r.supplement||!secondary.headings.includes("Kaarina-päivää juhlistettiin perinteisin menoin"))||
      !r.evidence.every(v=>secondary.text.includes(v)))throw Error("Adapted venue current official evidence changed");
+  if(r.kind==="lipas-neva"&&(secondary.canonical!==r.supplement||secondary.title!=="Neva-Lyly - Willi Karvia"||
+    !secondary.headings.includes("Neva-Lyly")))throw Error("Neva-Lyly current local tourism identity changed");
   if(r.kind==="municipal-tourism-interview-html"){
     const $=load(data.secondary),dated=$('head meta[property="article:published_time"]');
     if(secondary.canonical!==r.supplement||secondary.title!==r.secondaryTitle||
        dated.length!==1||dated.attr("content")!==r.secondaryPublished)
        throw Error("Tykkimäki dated historical interview changed");
   }
+  if(r.kind==="boat-operator-product-html"){
+    const $=load(data.secondary);
+    if(secondary.canonical!==r.supplement||secondary.title!==r.secondaryTitle||
+       !$("a[href]").toArray().some(el=>el.attribs.href===r.publicLink&&visible($,$(el))))
+      throw Error("Koivuranta current public sauna venue changed");
+    // Only the stable named product rows and operator identity are reviewed.
+    // The booking calendar and weekly schedules have separate provenance.
+    return hash([first,secondary.canonical,secondary.title,r.evidence,r.publicLink]);
+  }
+  if(r.kind==="club-programme-html"&&(secondary.canonical!==r.supplement||secondary.title!==r.secondaryTitle))
+      throw Error("Viola-koti current pool identity changed");
   if(r.kind==="operator-list-html"){
     const $=load(data.secondary);
     if(secondary.canonical!==r.supplement||secondary.title!=="Saunaravintola KAIHU | Mikkelipuisto"||
@@ -312,6 +393,9 @@ export async function readAdaptedAccessPair(id,url,fetchImpl){
 // The two observations per review were completed at these times; never
 // advance the initial proof timestamp on an offline catalogue build.
 const reviewed={
+  "fi-koivurannan-saunalautta-oulu":["2027-01-01T10:10:13.008Z","636d9ec562e30a11d1a4a9a74ab0b7e7e8a050059d351bce535b51dfce0ece60"],
+  "fi-viola-kodin-uima-allas":["2027-01-01T10:05:51.095Z","d5c3c910cea1bc53f321f2bccfd1c29819647e41f9489a8078026ddbab15dc8d"],
+  "fi-neva-lylyn-sauna-karvia":["2027-01-01T09:51:23.213Z","bacfb421dd3ae67aab52542f2d498d6a03c9f1ac62ec1823a5b1d338180deb64"],
   "fi-tykkimaen-sauna-kouvola":["2027-01-01T09:30:14.471Z","0b7031d1ec0881d6e6a00a2d0fded2c8b187da0a05b0150d15abad9e625cadac"],
   "fi-saunaravintola-kaarna-kaarina":["2027-01-01T09:02:44.892Z","730d31a5001025fe16dd39de5c3be5c6bd4ec9e8e52261101342d8a22d290c40"],
   "fi-veittijarven-sauna-ylojarvi":["2027-01-01T09:00:32.411Z","7c2fca890a1fb0d41d76149e114f573cd04bc80f9a0621444e5bbd211ffff9c8"],
@@ -325,7 +409,7 @@ const reviewed={
   "fi-lapland-hotels-saagan-kylpyla":["2027-01-01T08:13:26.556Z","61981ad624beafb8567d33489f515c303a5d9677a953c94d97f9d95930328860"],
 };
 export const adaptedAccessReviews=Object.entries(adaptedAccessSpecs).map(([id,r])=>({
-  section:id,name:r.name,code:r.code,environment:r.environment??"indoor",address:r.address,website:r.website,adaptedAccess:true,
+  section:id,name:r.name,code:r.code,environment:r.environment??"indoor",address:r.address,website:r.website,adaptedAccess:true,...(r.reservationOnly&&{reservationOnly:true}),
   entries:[{url:r.url,checkedAt:reviewed[id][0],digest:reviewed[id][1],adaptedAccessPair:id,
     amenities:{accessible:r.available??true},amenityNotes:{accessible:r.note}}],
 }));

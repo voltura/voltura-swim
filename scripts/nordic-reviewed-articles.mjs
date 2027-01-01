@@ -1,3 +1,4 @@
+import {sommarland2027CardsUrl,readSommarland2027Cards} from "./norwegian-sommarland-2027-season-cards.mjs";
 import {bolgenPeriodCardsUrl,readBolgenPeriodCards} from "./norwegian-bolgen-period-cards.mjs";
 import {ostfoldbadet2027TariffUrl,readOstfoldbadet2027Tariff} from "./norwegian-ostfoldbadet-2027-tariff.mjs";
 import {nordnes2027TariffUrl,readNordnes2027Tariff} from "./norwegian-nordnes-2027-tariff.mjs";
@@ -39,6 +40,7 @@ import { matchesHustadvikaArticleSection } from "./norwegian-hustadvika-pool-hou
 import {vorbasseTariffUrl,readVorbasseTariff} from "./danish-vorbasse-tariff-source.mjs";
 import {saebyTariffUrl,readSaebyTariff} from "./danish-saeby-tariff-source.mjs";
 import {saebyProgrammeUrl,readSaebyProgramme} from "./danish-saeby-programme-source.mjs";
+import {herningMapUrl,readHerningMap} from "./danish-herning-map-source.mjs";
 import { mariebadPdf, readMariebadPoolGuide } from "./aland-pool-reviews.mjs";
 import { isDeepStrictEqual } from "node:util";
 import {readFrederiksbergLayout} from "./danish-frederiksberg-layout.mjs";
@@ -90,6 +92,7 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     if(rule.compositeFrederiksberg)page.readDocument=readFrederiksbergLayout;
     if(rule.url===saebyTariffUrl&&rule.saebyPosters===true)page.readDocument=readSaebyTariff;
     if(rule.url===saebyProgrammeUrl&&rule.saebyProgrammePosters===true)page.readDocument=readSaebyProgramme;
+    if(rule.url===herningMapUrl&&rule.herningMap===true)page.readDocument=readHerningMap;
     if(rule.url===bskSeasonUrl&&rule.bskSeasonPoster===true)page.readDocument=readBskSeason;
     if(rule.knapstadBookup===true&&rule.url===knapstadBookupUrl)page.readDocument=readKnapstadBookup;
     if(rule.lillesandBookup===true&&rule.url===lillesandBookupUrl)page.readDocument=readLillesandBookup;
@@ -97,6 +100,7 @@ for (const collection of [nordicVisitorReviews, nordicPoolReviews, nordicTicketR
     if(rule.nordnes2027Tariff===true&&rule.url===nordnes2027TariffUrl)page.readDocument=readNordnes2027Tariff;
     if(rule.ostfoldbadet2027Tariff===true&&rule.url===ostfoldbadet2027TariffUrl)page.readDocument=readOstfoldbadet2027Tariff;
     if(rule.bolgenPeriodCards===true&&rule.url===bolgenPeriodCardsUrl)page.readDocument=readBolgenPeriodCards;
+    if(rule.sommarland2027Cards===true&&rule.url===sommarland2027CardsUrl)page.readDocument=readSommarland2027Cards;
     if(rule.venneslaTariff===true&&rule.url===venneslaTariffUrl)page.readDocument=readVenneslaTariff;
     if(rule.sorengaAdmission===true&&rule.url===sorengaAdmissionUrl)page.readDocument=readSorengaAdmission;
     if(rule.grottebadetAccess===true&&rule.url===grottebadetAccessUrl)page.readDocument=readGrottebadetAccess;

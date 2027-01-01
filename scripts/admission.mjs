@@ -17,7 +17,10 @@ import { parseBillingehusDaySpaAdmission } from "./billingehus-day-spa-admission
 import { parseSteamPoolClubAdmission } from "./steam-pool-club-admission.mjs";
 import { parseHjortvikenSessionAdmission } from "./hjortviken-session-admission.mjs";
 import { parseCloudSpaAdmission } from "./cloud-spa-admission.mjs";
+import { isSpringWaterTrainingRule, parseSpringWaterTraining } from "./swedish-spring-water-training-admission.mjs";
+import { isMaryhillPassRule, parseMaryhillPassTerms, isStarbyDepartureRule, parseStarbyDepartureAddon } from "./maryhill-starby-admission.mjs";
 import { collectKristinedalValueCards } from "./kristinedal-value-card-admission.mjs";
+import { isGavleLoanRule, collectGavleLibraryLoan } from "./gavle-library-loan-admission.mjs";
 import { isHoganasFamilyLoanRule, parseHoganasFamilyLoan } from "./hoganas-family-loan-admission.mjs";
 import { isHudikRelaxRule, parseHudikRelaxEvent } from "./hudik-relax-events-admission.mjs";
 import { isLaholmAnniversaryRule, parseLaholmAnniversary } from "./laholm-anniversary-admission.mjs";
@@ -444,6 +447,8 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
     if (active) values = parseBarnensGard2027Admission(await fetchOfficial(rule.url), rule);
   } else if (active && rule.format === "elementsUmeaSpa") {
     values = parseElementsUmeaAdmission(await fetchOfficial(rule.url), rule);
+  } else if (rule.format === "gavleLibraryLoan") {
+    if (active) values = await collectGavleLibraryLoan(rule, fetchOfficial);
   } else if (rule.format === "hoganasFamilyLoan2027") {
     if (active) values = parseHoganasFamilyLoan(await fetchOfficial(rule.url), rule, today);
   } else if (rule.format === "hudikRelaxEvent2027") {
@@ -458,6 +463,12 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
     values = await collectBokameraPrivateHire(rule, fetchOfficial);
   } else if (active && rule.format === "kristinedalValueCards") {
     values = await collectKristinedalValueCards(rule, fetchOfficial);
+  } else if (active && rule.format === "maryhillPassTerms") {
+    values = parseMaryhillPassTerms(await fetchOfficial(rule.url), rule);
+  } else if (active && rule.format === "starbyDepartureAddon") {
+    values = parseStarbyDepartureAddon(await fetchOfficial(rule.url), rule);
+  } else if (active && rule.format === "springWaterTraining2027") {
+    values = parseSpringWaterTraining(await fetchOfficial(rule.url), rule);
   } else if (active && rule.format === "cloudSpaCurrentDay") {
     values = parseCloudSpaAdmission(await fetchOfficial(rule.url), rule);
   } else if (rule.format === "hjortvikenSession2027") {
@@ -523,6 +534,7 @@ const publicDayEditionPairs = new Map([
 ]);
 function inactivePublicDayEdition(facility,section,rule,today) {
   if(isHoganasFamilyLoanRule(facility.id,section.id,rule))return today<rule.validFrom||today>rule.validTo;
+  if(isSpringWaterTrainingRule(facility.id,section.id,rule))return today<rule.validFrom||today>rule.validTo;
   if(isHudikRelaxRule(facility.id,section.id,rule))return today<rule.validFrom||today>rule.validTo;
   if(isLaholmAnniversaryRule(facility.id,section.id,rule))return today<rule.validFrom||today>rule.validTo;
   if(rule.format==="gislavedYouthSummer"&&facility.id===rule.gislavedVenue&&section.id===rule.gislavedVenue&&
@@ -572,6 +584,7 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
         if (rule.format === "simrishamn2027" && (facility.id !== rule.simrishamnVenue || section.id !== rule.simrishamnVenue)) throw Error("Incorrect Simrishamn 2027 admission attachment");
         if (rule.format === "barnensGard2027" && (facility.id !== "barnens-gard-vattenland" || section.id !== "barnens-gard-vattenland")) throw Error("Incorrect Barnens Gård admission attachment");
         if (rule.format === "elementsUmeaSpa" && (facility.id !== "elements-spa-umea" || section.id !== "elements-spa-umea")) throw Error("Incorrect Elements Spa admission attachment");
+        if (rule.format === "gavleLibraryLoan" && !isGavleLoanRule(facility.id,section.id,rule)) throw Error("Incorrect Gävle library loan attachment");
         if (rule.format === "hoganasFamilyLoan2027" && !isHoganasFamilyLoanRule(facility.id,section.id,rule)) throw Error("Incorrect Höganäs family loan attachment");
         if (rule.format === "hudikRelaxEvent2027" && !isHudikRelaxRule(facility.id,section.id,rule)) throw Error("Incorrect Hudik relax event attachment");
         if (rule.format === "laholmAnniversary2027" && !isLaholmAnniversaryRule(facility.id,section.id,rule)) throw Error("Incorrect Laholm anniversary attachment");
@@ -579,6 +592,9 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
         if (rule.format === "sodertornPublicCards" && (facility.id !== rule.sodertornVenue || section.id !== rule.sodertornVenue)) throw Error("Incorrect Södertörn card attachment");
         if (rule.format === "bokameraPrivateHire" && (facility.id !== rule.privateHireVenue || section.id !== rule.privateHireVenue)) throw Error("Incorrect BokaMera private hire attachment");
         if (rule.format === "kristinedalValueCards" && (facility.id !== "kristinedals-simhall" || section.id !== "kristinedals-simhall")) throw Error("Incorrect Kristinedal card attachment");
+        if (rule.format === "maryhillPassTerms" && !isMaryhillPassRule(facility.id, section.id, rule)) throw Error("Incorrect Maryhill day-pass attachment");
+        if (rule.format === "starbyDepartureAddon" && !isStarbyDepartureRule(facility.id, section.id, rule)) throw Error("Incorrect Starby departure add-on attachment");
+        if (rule.format === "springWaterTraining2027" && !isSpringWaterTrainingRule(facility.id, section.id, rule)) throw Error("Incorrect water training attachment");
         if (rule.format === "cloudSpaCurrentDay" && (facility.id !== "hotell-ostersund-cloud-spa" || section.id !== "hotell-ostersund-cloud-spa")) throw Error("Incorrect Cloud Spa admission attachment");
         if (rule.format === "hjortvikenSession2027" && (facility.id !== "hjortviken-pool-club" || !["hjortviken-pool-club", "hjortviken-pool-club-utomhus"].includes(section.id))) throw Error("Incorrect Hjortviken day-session attachment");
         if (rule.format === "steamPoolClubFrom" && (facility.id !== "steam-hotel-voltage-lounge" || section.id !== "steam-hotel-voltage-lounge")) throw Error("Incorrect Steam Hotel day-spa attachment");
@@ -635,7 +651,7 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
         return verifiedAdmission(rule, read, stamp, today);
       });
       if (current !== undefined) return current;
-      if(rule.format==="laholmAnniversary2027"||rule.format==="hudikRelaxEvent2027"||rule.format==="hoganasFamilyLoan2027")return undefined;
+      if(rule.format==="laholmAnniversary2027"||rule.format==="hudikRelaxEvent2027"||rule.format==="hoganasFamilyLoan2027"||rule.format==="gavleLibraryLoan")return undefined;
       const matching = previousSections.get(section.id)?.admission?.filter(source => source.url === rule.url) ?? [];
       const previous = matching.find(source => source.title === rule.title)
         ?? (matching.length === 1 && sources.filter(other => other.url === rule.url).length === 1 ? matching[0] : undefined);

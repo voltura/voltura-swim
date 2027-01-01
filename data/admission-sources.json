@@ -727,6 +727,17 @@
       "validFrom": "2027-01-01",
       "validTo": "2027-12-31",
       "advertisedAt": "https://saffle.se/kommun-och-politik/moten-handlingar-protokoll/kallelser-handlingar-och-protokoll.html"
+    },
+    {
+      "url": "https://amal.se/uppleva-och-gora/idrott-friluftsliv-och-lek/simhall/grupptraning",
+      "title": "Aquapower vecka 3–11 2027 – separat träningsavgift",
+      "heading": "Aquapower våren 2027",
+      "format": "springWaterTraining2027",
+      "trainingProduct": "amal",
+      "prices": true,
+      "validFrom": "2027-01-01",
+      "validTo": "2027-03-16",
+      "requiredPriceRows": 1
     }
   ],
   "aminne-bassang": [
@@ -3244,6 +3255,13 @@
       "validTo": "2027-03-21",
       "format": "gavleBabysim",
       "gavleRound": 2
+    },
+    {
+      "url": "https://www.gavle.se/kultur-och-fritid/lana-ett-badkort/",
+      "gavleLibraryUrl": "https://www.gavle.se/kultur-och-fritid/bibliotek/stadsbiblioteket/",
+      "title": "Låna gratis badkort via Stadsbiblioteket",
+      "caption": "Villkorad fri entré på Fjärran Höjderbadet",
+      "format": "gavleLibraryLoan"
     }
   ],
   "fjarran-hojderbadet-utomhus": [
@@ -4352,6 +4370,20 @@
       "priceRows": "^(?:Barn|Vuxen|Pensionär|Familj:)",
       "requiredPriceRows": 4,
       "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://www.nordmaling.se/aktiv/idrott-motion-och-friluftsliv/idrottsanlaggningar-och-hallar/taxa-for-uthyrning-av-idrottsanlaggning",
+      "title": "Hyra Hammarhallens simhall – publicerad uthyrningstaxa",
+      "selector": "html:has(head link[rel=canonical][href=\"/aktiv/idrott-motion-och-friluftsliv/idrottsanlaggningar-och-hallar/taxa-for-uthyrning-av-idrottsanlaggning\"]) main #svid12_1790cb4617be6cdec0d2274:has(h2:contains(\"Avgifter uthyrning Hammarhallen\"))",
+      "heading": "Simhall",
+      "prices": true,
+      "priceRows": "^Hyra (?:utan|med) badvakter",
+      "requiredPriceRows": 3,
+      "exactPriceRows": {
+        "Hyra simhall utan personal (badvakter) – 534 kr/timme": "Hyra utan badvakter – 534 kr/timme",
+        "Hyra simhall med personal (badvakter) < 2 tim – 855 kr/timme": "Hyra med badvakter, kortare än 2 timmar – 855 kr/timme",
+        "Hyra simhall med personal (badvakter), > 2 tim – 748 kr/timme": "Hyra med badvakter, längre än 2 timmar – 748 kr/timme"
+      }
     }
   ],
   "hammenhogsbadet": [
@@ -7229,8 +7261,22 @@
   ],
   "maryhill-estate-pool-club": [
     {
+      "url": "https://booking.maryhillestate.com/se/extras/5d842aee-4d82-44a5-accf-aeae148d7204",
+      "title": "Pool Club Morning Pass",
+      "format": "maryhillPassTerms",
+      "pass": "morning"
+    },
+    {
       "url": "https://booking.maryhillestate.com/se/extras/0c8b4412-406c-4435-b395-e1e835188c41?currency=SEK",
-      "title": "Boka Pool Club-dagspass"
+      "title": "Pool Club Day Pass",
+      "format": "maryhillPassTerms",
+      "pass": "day"
+    },
+    {
+      "url": "https://booking.maryhillestate.com/se/extras/5c3a2799-3299-4d73-b349-a3cd07fa3a97",
+      "title": "Pool Club Evening Pass",
+      "format": "maryhillPassTerms",
+      "pass": "evening"
     }
   ],
   "maserhallen": [
@@ -9455,6 +9501,28 @@
       "validFrom": "2027-01-01",
       "validTo": "2027-12-31",
       "advertisedAt": "https://saffle.se/kommun-och-politik/moten-handlingar-protokoll/kallelser-handlingar-och-protokoll.html"
+    },
+    {
+      "url": "https://saffle.se/uppleva-och-gora/idrott-friluftsliv-och-lek/saffle-simhall/vattentraning.html",
+      "title": "Vattenträning från vecka 3 – separat träningsavgift",
+      "heading": "Separat träningsavgift",
+      "format": "springWaterTraining2027",
+      "trainingProduct": "saffle",
+      "prices": true,
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 1
+    },
+    {
+      "url": "https://saffle.se/uppleva-och-gora/idrott-friluftsliv-och-lek/saffle-simhall/vattentraning.html#TRANINGSEVENT",
+      "title": "Träningsevent 16 januari 2027",
+      "heading": "Träningsevent 16 januari 2027",
+      "format": "springWaterTraining2027",
+      "trainingProduct": "saffleEvent",
+      "prices": true,
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-16",
+      "requiredPriceRows": 1
     }
   ],
   "sandaredsbadet": [
@@ -10398,6 +10466,14 @@
       "title": "Boka dagspa",
       "prices": false,
       "advertisedAt": "https://starbyhotell.se/dagspa/"
+    },
+    {
+      "url": "https://starbyhotell.se/spa/",
+      "title": "Extra spa på avresedagen (tillval)",
+      "heading": "Tillval på avresedagen",
+      "format": "starbyDepartureAddon",
+      "prices": true,
+      "requiredPriceRows": 1
     }
   ],
   "stenungsund-arena": [
@@ -11166,6 +11242,17 @@
       "validTo": "2026-12-31",
       "requiredPriceRows": 4,
       "retainLastGoodOnFailure": true
+    },
+    {
+      "url": "https://torsby.se/upplevagora/idrottmotionochfriluftsliv/simhallarbadhus/sysslebacksbadet/vattentraningpasysslebacksbadet.4.6951d58c158d286ef27145f8.html",
+      "title": "Vattenträning våren 2027 – separat träningsavgift",
+      "heading": "Vattenträning våren 2027",
+      "format": "springWaterTraining2027",
+      "trainingProduct": "syssle",
+      "prices": true,
+      "validFrom": "2027-01-01",
+      "validTo": "2027-06-30",
+      "requiredPriceRows": 2
     }
   ],
   "tangabadet": [

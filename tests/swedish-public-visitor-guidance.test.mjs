@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {publicVisitorGuidanceRoute,verifyPublicVisitorGuidance,collectPublicVisitorGuidance} from "../scripts/swedish-public-visitor-guidance.mjs";
+import {publicVisitorGuidanceRoute,verifyPublicVisitorGuidance,collectPublicVisitorGuidance,verifyOdenStandingDecision,readOdenStandingDecision} from "../scripts/swedish-public-visitor-guidance.mjs";
 
 const borgholm="https://www.borgholm.se/akerbobadet/";
 const park="https://kneippbyn.se/vanliga-fragor-svar/parkerna/";
@@ -122,4 +122,36 @@ test("Risöbadet uses only its own accordion, and no next season date is inferre
   assert.match(verified.sections[0].visit.notes[0],/kontantfritt/);
   assert.deepEqual(verified.sections[0].closure,f.sections[0].closure);
   assert.equal(verified.sections[0].sources.visit.url,url);
+});
+
+const odenSite="https://www.falkoping.se/odenbadet/utebad-pa-odenbadet";
+const odenRuleText="Barn som inte är simkunniga behöver bada tillsammans med en badande vuxen över 18 år. Simkunniga barn får bada utan vuxens sällskap från och med det år de fyller 12 år. Med simkunnig menas att kunna simma 200 meter, varav 50 meter på rygg.";
+const odenProof="Kultur- och fritidsnämnden SAMMANTRÄDESPROTOKOLL Sida 7 (16) Sammanträdesdatum 2024-12-10 Justerarnas signaturer Digital justering Protokollsutdraget bestyrks § 96 Dnr 2024/00104 Åldersgräns för ensambad vid Odenbadet, Stenstorpsbadet och Flobybadet Kultur- och fritidsnämndens beslut 1 Kultur- och fritidsnämnden beslutar att barn som under innevarande år fyller 12 år och är simkunniga får gå in på Odenbadet, Stenstorpsbadet och Flobybadet utan vuxet sällskap. 2 Beslutet börjar gälla från och med den 1 januari 2025 och ersätter kultur- och fritidsnämndens beslut den 27 mars 2012 § 10 punkt 1.";
+test("Odenbadet outdoor safety requires signed standing decision, not a proposal or summer date",()=>{
+  assert.equal(verifyOdenStandingDecision(odenProof,17),true);
+  assert.throws(()=>verifyOdenStandingDecision(odenProof.replace("nämndens beslut 1","nämndens förslag 1"),17));
+  assert.throws(()=>verifyOdenStandingDecision(odenProof.replace("1 januari 2025","1 januari 2026"),17));
+  assert.throws(()=>verifyOdenStandingDecision(odenProof,16));
+  const html=page(odenSite,"Utebad på Odenbadet 2026",'<div class="pagecontent"><h2>Bra att veta inför ditt besök</h2><p>'+odenRuleText+"</p></div>");
+  assert.equal(verifyPublicVisitorGuidance("odenbadet-utebad",html),true);
+  assert.equal(verifyPublicVisitorGuidance("odenbadet-utebad",html.replace("Odenbadet 2026","Odenbadet 2027")),true);
+  assert.throws(()=>verifyPublicVisitorGuidance("odenbadet-utebad",html.replace("200 meter","100 meter")));
+});
+test("Odenbadet only outdoor section, signed decision read once, no fabricated seasonal opening",async()=>{
+  const f=bath({id:"odenbadet-utebad",operator:"Falköpings kommun",code:"1499",name:"Odenbadets utebad",site:odenSite,address:"Götavägen 30",env:"outdoor"});
+  f.id="odenbadet";f.sections[0].closure={text:"Stängt för säsongen",url:odenSite};
+  const html=page(odenSite,"Utebad på Odenbadet 2026",'<div class="pagecontent"><h2>Bra att veta inför ditt besök</h2><p>'+odenRuleText+"</p></div>");
+  const now="2027-01-01T10:00:00Z",fetchOfficial=async()=>html,attempt=async(_,fn)=>{try{return await fn()}catch{return undefined}};
+  const noDecision=await collectPublicVisitorGuidance(f,undefined,now,fetchOfficial,attempt,undefined,async()=>false);
+  assert.equal(noDecision.sections[0].visit.notes.length,0);
+  let checked=0;
+  const yes=await collectPublicVisitorGuidance(f,undefined,now,fetchOfficial,attempt,undefined,async()=>{checked++;return true});
+  assert.equal(checked,1);assert.equal(yes.sections[0].visit.notes.length,1);
+  assert.equal(yes.sections[0].visit.links.length,2);
+  assert.deepEqual(yes.sections[0].closure,f.sections[0].closure);
+  const old=await collectPublicVisitorGuidance(f,yes.sections[0],"2027-01-03T10:00:00Z",fetchOfficial,attempt,undefined,async()=>{throw Error("Historical signed PDF must not be reread")});
+  assert.equal(old.sections[0].sources.visit.checkedAt,"2027-01-03T10:00:00Z");
+  assert.equal(publicVisitorGuidanceRoute(f,{...f.sections[0],id:"odenbadet",environment:"indoor"}),undefined);
+  await assert.rejects(readOdenStandingDecision(async()=>new Uint8Array(2000001)),/Invalid/);
+  await assert.rejects(readOdenStandingDecision(async()=>new TextEncoder().encode("not pdf")),/Invalid/);
 });

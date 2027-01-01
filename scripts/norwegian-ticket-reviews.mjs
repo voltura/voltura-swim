@@ -1,3 +1,4 @@
+import {sommarland2027CardsUrl} from "./norwegian-sommarland-2027-season-cards.mjs";
 import {bolgenPeriodCardsUrl} from "./norwegian-bolgen-period-cards.mjs";
 import {ostfoldbadet2027TariffUrl} from "./norwegian-ostfoldbadet-2027-tariff.mjs";
 import {nordnes2027TariffUrl} from "./norwegian-nordnes-2027-tariff.mjs";
@@ -14,6 +15,34 @@ import {sonSpaPriceReview,svettSjoPriceReview} from "./norwegian-son-spa-prices.
 import {rjukanPriceReview} from "./norwegian-rjukan-price.mjs";
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const norwegianTicketReviews = [
+  // Ordinary season cards are explicitly published for 2027, independently
+  // from the ordinary day table that still says 2026. A transient Christmas
+  // promotion and all ordinary single-day prices are deliberately excluded.
+  {sectionId:"no-bo-sommerland",website:"https://www.sommarland.no/",
+    destination:["Bø Sommarland","Bø Sommarland","4020","Bø Sommarland","Bø Sommarland, Steintjønnvegen, Bø, Norge","outdoor",false],
+    url:sommarland2027CardsUrl,checkedAt:"2027-01-01T09:49:00.000Z",until:"2027-12-31T23:00:00Z",
+    sommarland2027Cards:true,digest:"21be6e711563128e4759a69eed0a89b8c4fffd6c98fc3f06ac87c8bb7a763f85",
+    proofs:["Sesongkort 2027","Ordinær pris 2027","1499,-","1399,-","Pris Honnør og Funksjonsnedsatt","799,-"],
+    previous:{url:"https://www.sommarland.no/priser-og-apningstider/priser",checkedAt:"2026-12-12T11:48:54.204Z",title:"Priser og billetter",scope:"Bø Sommarland · nett / billettluke",prices:["Over 140 cm fra 449 / 549 kr · 80–140 cm fra 409 / 509 kr · under 80 cm gratis","Honnør og gjest med ledsagerbevis 339 kr"],terms:["Ledsager over 18 år kommer gratis inn med gjest med ledsagerbevis."]},
+    offer:{title:"Ordinære sesongkort 2027",scope:"Bø Sommarland · sesongkort, ikke dagsbillett",
+      prices:["Platinum 1 499 kr","Junior (80–140 cm) 1 399 kr","Honnør eller funksjonsnedsatt med gyldig ledsagerbevis 799 kr"],
+      terms:["Personlige sesongkort for ordinære åpningsdager i 2027. Honnør gjelder gjester over 60 år eller med honnørkort. Ved gyldig ledsagerbevis har ledsager over 18 år fri inngang. Barn under 14 år må være med en voksen over 18 år.",
+                "Operatørens ordinære dagpristabell er merket 2026. Dagsbillett for 2027 og eksakt åpning er ikke bekreftet her."]}},
+
+  // The already reviewed municipal pool information independently and
+  // explicitly confirms free entry for ages 0–2. Numeric older-child/adult
+  // amounts are not confirmed because the linked price edition is 2026.
+  // Keep the shared generic article proof with the pool/visitor rules.
+  {sectionId:"no-lillesand-svommehall",
+    destination:["Lillesand svømmehall","Lillesand kommune","4215","Lillesand svømmehall","Prestholt 30, 4790 Lillesand","indoor",false],
+    url:"https://www.lillesand.kommune.no/svommehall.html",checkedAt:"2027-01-01T09:47:00.000Z",
+    digest:"703993f0c64670eefaf2567afbeb209f9d02d14759de71c70f4b54bff857a9c8",
+    proofs:["Barn 0-2 år er gratis","Barn 3-15 år betaler barnebillett","Voksen fra 16 år betaler voksenbillett","Kjøp av billett gir adgang til basseng og badstu i 1 time."],
+    offer:{title:"Publisert aldersregel – fri adgang 0–2 år",scope:"Barn 0–2 år; øvrige billettbeløp ukjent",
+      prices:["Barn 0–2 år gratis"],
+      terms:["Kommunen oppgir barnebillett fra 3 til 15 år og voksenbillett fra 16 år. Kjøp av billett gir adgang til basseng og badstu i én time. Barn som fyller 12 år og er svømmedyktige kan bade alene.",
+        "Lenket prisliste er merket 2026; nåværende beløp for eldre barn og voksne er ikke bekreftet. Sjekk operatørens åpningstider og vilkår før besøket."]}},
+
   // Current operator-linked public period cards, not the old 2026 drop-in
   // poster. Youth age wording differs between operator info and web shop.
   {sectionId:"no-bolgen-badebyen-drobak",website:"https://bolgenbad.no/",

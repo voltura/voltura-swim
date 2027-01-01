@@ -1,6 +1,42 @@
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const danishVisitorReviews = [
   {
+    // Official pool-specific family room; municipality's course programme
+    // independently confirms the facilities (https://by-bevaegelse.aarhus.dk/faciliteter/,
+    // 2027-01-01T09:38:32.356Z digest d361bef2ca298f5d47044a6283595cec96e2dcd54ea7f5f3227ef63b39a93719).
+    sectionId:"dk-badeanstalten-spanien",website:"https://vigirbyenpuls.dk/svoemmehaller/badeanstalten-spanien/",
+    destination:["Badeanstalten Spanien","Aarhus Kommune","751","Badeanstalten Spanien","Spanien 1, 8000 Århus C","indoor",false],
+    url:"https://vigirbyenpuls.dk/svoemmehaller/badeanstalten-spanien/svoemmehal-omklaedning-og-opholdsrum",checkedAt:"2027-01-01T09:38:12.004Z",
+    digest:"146e83cbd851470697a326932e48083f55e38ac974dd018234cbb56b97c22f16",
+    amenities:{relaxArea:"Opholdsrum I vores opholdsrum kan du nyde din medbragte mad. Her er både borde, stole, højstole og mikrobølgeovn samt et lille legehjørne til de mindste."},
+    amenityGuidance:{relaxArea:"Badeanstalten Spanien har et særskilt opholdsrum for svømmehallens gæster med borde, stole, højstole, mikrobølgeovn og legehjørne. Her kan familier holde pause og spise medbragt mad. Ikke en café eller wellnesslounge."},
+  },
+  {
+    // Same venue's current public page repeats the room:
+    // https://vigirbyenpuls.dk/svoemmehaller/lyseng-svoemmebad, checked
+    // 2027-01-01T09:38:32.607Z digest 005ed6b9f93f65ca6c31c66e3c94865ea7d1ec6f36ffabf84585ca8c329f7e51.
+    // Operator calls the address Lysengvej 4; catalogue retains 4C.
+    sectionId:"dk-lyseng-svoemmebad",website:"https://vigirbyenpuls.dk/svoemmehaller/lyseng-svoemmebad/",
+    destination:["Lyseng Svømmebad","Aarhus Kommune","751","Lyseng Svømmebad","Lysengvej 4C, 8270 Højbjerg","indoor",false],
+    url:"https://vigirbyenpuls.dk/svoemmehaller/lyseng-svoemmebad/bassiner-sauna-omklaedning-og-opholdsrum",checkedAt:"2027-01-01T09:38:31.806Z",
+    digest:"dc7ea3877436727b7044064f5b13538760506e028cc97763bf0ece376b727bdd",
+    amenities:{relaxArea:"Opholdsrum med tekøkken I vores opholdsrum kan du nyde din medbragte mad. Der er mikrobølgeovn, elkedel og højstole."},
+    amenityGuidance:{relaxArea:"Lyseng Svømmebad har et særskilt opholdsrum med tekøkken, mikrobølgeovn, elkedel og højstole til pauser og medbragt mad efter svømmeturen. Det er et almindeligt familieopholdsrum, ikke en café eller wellnesslounge."},
+  },
+  {
+    // The operator's updated 31 December 2026 venue page links this exact
+    // named room (https://vigirbyenpuls.dk/svoemmehaller/gellerupbadet/,
+    // 2027-01-01T09:38:44.192Z digest 7ae2581b4da96db1927118cde907441701ed661a6411198841f5c58905c249b5).
+    // The public By i Bevægelse municipal page additionally confirms sofa
+    // and play corner. Existing catalogue address alias is Dortesvej.
+    sectionId:"dk-gellerupbadet",website:"https://vigirbyenpuls.dk/svoemmehaller/gellerupbadet/",
+    destination:["Gellerupbadet","Aarhus Kommune","751","Gellerupbadet","Dortesvej 43, 8220 Brabrand","indoor",false],
+    url:"https://vigirbyenpuls.dk/svoemmehaller/gellerupbadet/bassiner-sauna-omklaedning-og-opholdsrum",checkedAt:"2027-01-01T09:38:43.882Z",
+    digest:"9da07897988b3f8864efec81dad7917eac34514df8a0dc9cb60d1c8724f66952",
+    amenities:{relaxArea:"Opholdsrum I opholdsrummet kan du nyde din medbragte mad med udsigt ind til svømmehallen."},
+    amenityGuidance:{relaxArea:"Gellerupbadet har et særskilt opholdsrum med udsigt til svømmehallen til pauser og medbragt mad. Kommunens familieprogram beskriver også et legehjørne med sofa, mikrobølgeovn, elkedel og højstole. Maden må ikke tages med ind i selve svømmehallen. Ikke en café eller wellnesslounge."},
+  },
+  {
     // Official dated notice of the completed 2026 sauna addition, connected
     // directly to the swimming hall, and public bookable gus confirmed by
     // https://www.eastkilbride.dk/saunagus/ 2027-01-01T09:29:13.185Z
@@ -1027,6 +1063,24 @@ export const danishVisitorReviews = [
     supplementalVisit:{prior:undefined,priorNotes:["Se badeforhold og eventuelle lukninger hos SvømKBH før besøget."],
       proof:"Der er adgang for offentligheden i udvalgte perioder. Oplysning om medlemskab, booking af tider og betaling foregår gennem Københavns Badeklub.",
       note:"Den flydende sauna ved havnebadet drives af Københavns Badeklub. Offentlig adgang kun i udvalgte perioder med særskilt booking og betaling; ikke en del af gratis havnebad."},
+  },
+  {
+    // Dated municipal description of the original 2002 installation, still
+    // identified by current SvømKBH as inaugurated 15 July 2002 (09:37:03.125Z
+    // digest 72bf27918b5d7aebdd9ced4d8fc18eec7d1acc0828b9cdd8924ba956508eda92).
+    // The planned accessible replacement remains on Byggeri København's
+    // public tender pipeline (09:37:02.868Z digest df3ba6f8a32228718e33bc03a198e750e4bc05e8755759d1e9db03b1790df116).
+    // No blanket accessibility=false; mobility warning only, preserve old
+    // access audit link, do not assert future installation date.
+    sectionId:"dk-fisketorvet",website:"https://svoemkbh.kk.dk/swimming-facilities/harbour/harbour-pools/fisketorvet",
+    destination:["Havnebadet Fisketorvet","Københavns Kommune","101","Havnebadet Fisketorvet","Kalvebod Brygge 55, 1560 København V","outdoor",false],
+    url:"https://www.kk.dk/dagsordener-og-referater/Kultur-%20og%20Fritidsudvalget/m%C3%B8de-31052022/referat/punkt-6",checkedAt:"2027-01-01T09:37:02.671Z",
+    digest:"2ce017770ecff2cba6c559610732c2dba18d0f010ac6ae56418bd1a4b2698d5b",
+    visitProof:"Det nuværende anlæg fra 2002 er meget nedslidt og trænger til en omfattende opgradering for at blive mere tidssvarende. Anlægget har ikke handicapadgang",
+    visitLinkTitle:"Kommunens beskrivelse af det oprindelige havnebad – adgangsbarrierer",
+    supplementalVisit:{prior:undefined,priorNotes:["Se badeforhold og eventuelle lukninger hos SvømKBH før besøget.","Den flydende sauna ved havnebadet drives af Københavns Badeklub. Offentlig adgang kun i udvalgte perioder med særskilt booking og betaling; ikke en del af gratis havnebad."],
+      proof:"Anlægget har ikke handicapadgang",
+      note:"For det nuværende havnebad fra 2002 beskriver kommunen i 2022 manglende handicapadgang. God Adgangs registrering viser stejle ramper og trin ved adgang samt ingen lift til vandet. Det nye havnebad med ramper er stadig et projekt; bekræft aktuelle forhold hos SvømKBH, især ved brug af kørestol eller ganghjælpemiddel. Andre handicaptilpasninger er ikke vurderet her."},
   },
   {
     sectionId:"dk-tingbjerg",website:"https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/tingbjerg",
@@ -3498,4 +3552,75 @@ export const danishVisitorReviews = [
     amenityGuidance:{classes:"Borupgaard annoncerer særskilt Nytårs Yoga, Saunagus og Soundbath Retreat 24. januar kl. 10–19 under dagspa-events. Aktuel booking og pris skal bekræftes; yoga på land, ikke vandgymnastik og ikke en del af almindelig dagbillet."},
     visitProof:"Book et event, der giver dig adgang til alle de dejlige spafaciliteter – nogle events er unikke oplevelser og afholdes kun på specifikke datoer.",visitLinkTitle:"Comwell Borupgaard – særlige dagspa-events med yoga",
   },
+  // Operator visitor map, linked JPEG directly reviewed in memory.
+  // Article SHA 187a7ed559e3a053c9afc83c48893085d91ad8e9203d3beb3dca04a7d2d07325
+  // JPEG SHA 1e24cfb6287214cdd45bfad76ae0fce3d69d475766fc97a5afc1c4edc5524291
+  {
+    sectionId:"dk-herning-svoemmehal",website:"https://herningbad.dk/",
+    destination:["Herning Svømmehal","","657","Herning Svømmehal","Brændgårdvej 20, 7400 Herning","indoor",false],
+    url:"https://herningbad.dk/kort-over-svoemmehallen",checkedAt:"2027-01-01T09:51:58.374Z",
+    digest:"0db698febf91f2173b6fdfe6e3b288f805ec2aeec1436045cbf612936d9e8cc8",herningMap:true,
+    amenities:{accessible:"Kortets LIFT ved kanten af 25 M BASSIN"},
+    amenityGuidance:{accessible:"Svømmehallens aktuelle besøgskort viser en lift ved kanten af 25 m bassinet. Spørg hallen om drift, betjening og egnethed til din forflytning; kortet bekræfter ikke trinløs adgang eller lift til andre bassiner. Kortet angiver desuden, at multisal på 1. sal ikke har elevator."},
+    visitProof:"Multisal på 1. sal (bemærk ingen elevator)",
+    visitLinkTitle:"Herning – oversigtskort med lift ved 25 m bassin",
+  },
+
+  // The completed architect's adaptation is still consistent with the
+  // reopened venue. Operator Apr 27 2026 specifies basement water treatment,
+  // 50 m pool lining, ceiling and lighting; no change to stair structure.
+  // https://kcskive.dk/nyheder/kcs-badeland-lukker-midlertidigt/
+  // SHA cf9764a60e2f35702d979bd74f34e5dbdb24fa085a9b3c9a25fe893fec2db829
+  // Current same 50 m public pool and assistant ticket https://kcskive.dk/badeland/
+  // SHA de327ea781856395f66ab52973a1165fd794844faddc76eaa606fa6cc2a83c8f
+  {
+    sectionId:"dk-skive-badeland",website:"https://kcskive.dk/badeland/",
+    destination:["KCS Badeland","KulturCenter Skive","779","KCS Badeland","Skyttevej 12, 7800 Skive","indoor",false],
+    url:"https://www.m-s.dk/portfolio/kultur-og-fritid/skive-badeland.htm",checkedAt:"2027-01-01T09:53:28.449Z",
+    digest:"167bc2ce366d9bf39a12ffea3c8561f43b764d17945c15beff55f06165157557",
+    amenities:{accessible:"Derudover er der stort 50 meter bassin inklusiv en handikaptrappe"},
+    amenityGuidance:{accessible:"Arkitekten beskriver en handicaptrappe ved 50 m bassinet. Operatørens renoveringsmeddelelse fra 2026 angiver teknisk vandbehandling samt ny folie, loft og lys, og badelandet er genåbnet. Spørg KCS om trappens aktuelle anvendelse, adgangsvej og behov for ledsager; en trappe er ikke en kørestolslift eller en garanti om selvstændig forflytning."},
+    visitProof:"Derudover er der stort 50 meter bassin inklusiv en handikaptrappe",
+    visitLinkTitle:"Skive – arkitektens beskrivelse af handicaptrappe ved 50 m bassin",
+  },
+
+  // The FAQ was already used for the hotel's fitness room; the exact
+  // separate accessibility answer was not previously published.
+  {
+    sectionId:"dk-vejlefjord",website:"https://www.hotelvejlefjord.dk/en/spa-and-treatments/spa-entrance",
+    destination:["Hotel Vejlefjord Spa","Hotel Vejlefjord","766","Hotel Vejlefjord Spa","Sanatorievej 26, 7140 Stouby","mixed",false],
+    url:"https://www.hotelvejlefjord.dk/info/faq-praktiske-oplysninger",checkedAt:"2027-01-01T09:54:59.354Z",
+    digest:"a58db528fa95d63911a5c3c1154e54206d1c0eafa3ba766b14bb6f6948248f9f",
+    amenities:{accessible:"Der er også mulighed for elevatoradgang til De Termiske Bade ved behov, hvor vores personale hjælper dig. Bassinerne har trapper ned i vandet, og de fleste er udstyret med gelænder."},
+    amenityGuidance:{accessible:"Hotellet tilbyder ved behov elevatoradgang til De Termiske Bade med hjælp fra personalet. Bassinerne har trapper ned i vandet, de fleste med gelænder. Der er ikke dokumenteret adgang direkte i vandet med kørestol eller lift til alle bassiner. Udendørsområdet er kuperet med niveauforskelle; aftal dine behov med receptionen inden besøget."},
+  },
+
+  // TST's 2027 season is explicit but the public description and rows
+  // conflict about Saturday and Sunday. The linked 2027 closing calendar
+  // returned an empty body; this is a programme note, not live hours.
+  // Club home SHA fe42a1a42ea426325db64588fe24173fb9039752c111438374ac7819b5665dbe;
+  // TST centre SHA 98d735c94bc7c646127a707617b4eb587fd78ceab131175f8bbf014506e9ff3c.
+  {
+    sectionId:"dk-tilst-skole-svoemmehal",website:"https://tstsvomning.klub-modul.dk/cms/TeamEnrollmentAlt.aspx?TeamNameID=1420",
+    destination:["Tilst Skole Svømmehal","TST Svømning","751","Tilst Skole Svømmehal","Tilst Skolevej 13A, 8381 Tilst","indoor",false],
+    url:"https://tstsvomning.klub-modul.dk/cms/TeamEnrollmentAlt.aspx?TeamNameID=1436",checkedAt:"2027-01-01T09:59:44.405Z",
+    digest:"3d6fcc3f9f4f3c7168a1862093661642f3e5ae3e0acbefe1bddbd22020843685",until:"2027-06-20T22:00:00Z",
+    visitProof:"Holdnummer: GÆS1 Periode: 04.01.2027 - 20.06.2027",visitLinkTitle:"Tilst – offentlig svømning, forår 2027",
+    supplementalVisit:{
+      prior:{url:"https://tstsvomning.klub-modul.dk/",checkedAt:"2026-12-11T09:00:00.000Z"},
+      priorNotes:["TST Svømning tilbyder offentlig svømning for børn og voksne med billet pr. besøg. Tjek den aktuelle åbningstid hos klubben, da den viste holdplan og teksten angiver forskellige tider.","Du kan møde op uden at bestille på forhånd.","Under 18 kun med forælder til offentligt åbent; 50 min pr billet"],
+      proof:"Onsdag Tid: 19:00 - 21:00 Sted: Tilst Svømmehal (hverdage), 25 meter bassin Lørdag Tid: 11:00 - 12:50 Sted: Tilst Svømmehal (weekend), 25 meter bassin",
+      note:"Klubbens forårsprogram GÆS1 er dateret 4. januar–20. juni 2027. Holdplanen og klubbens forside er enige om offentlig gæstesvømning onsdag kl. 19–21 og lørdag kl. 11–12.50; lørdagsteksten angiver også 10–13 og søndag 9–10 er kun angivet i teksten, ikke holdplanen. Tiderne gælder ikke på lukkedage eller uden for sæsonen. Da lukkekalenderen ikke kunne bekræftes, skal du kontrollere den ønskede dato hos klubben. Køb billet hos livredderen til 50 minutters svømning; gæster under 18 år skal være med forælder.",
+    },
+  },
+
+  {
+    sectionId:"dk-ganloese-friluftsbad",website:"https://www.egedalkommune.dk/mit-liv/kultur-fritid-og-idraet/idraetsanlaeg-og-svoemmehaller/ganloese-friluftsbad",
+    destination:["Ganløse Friluftsbad","Egedal Kommune","240","Ganløse Friluftsbad",null,"outdoor",false],
+    url:"https://www.egedalkommune.dk/mit-liv/kultur-fritid-og-idraet/idraetsanlaeg-og-svoemmehaller/ganloese-friluftsbad",checkedAt:"2027-01-01T10:02:05.103Z",
+    digest:"86638fae100dfbe1b7d25c8e215640e8551edc9aa035921a059841f98ec00c46",
+    amenities:{relaxArea:"Der er bord- og bænkesæt, parasoller, og solstole."},
+    amenityGuidance:{relaxArea:"Egedal Kommune angiver solstole, parasoller og bord-/bænkesæt ved friluftsbadet; det er udendørs afslapning i badesæsonen, ikke en indendørs wellnesslounge. Tjek den aktuelle sæson og åbning hos kommunen."},
+  },
+
 ];

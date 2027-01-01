@@ -20,6 +20,9 @@ function snapshot(review) {
   if (section.id === "fi-satamosaaren-sauna-lappeenranta") section.name = "Satamosaaren sauna";
   if (section.id === "fi-pielaveden-rantasauna-pielavesi") section.name = "Pielaveden rantasauna";
   if (section.id === "fi-lainesauna") section.reservationOnly = false;
+  // Koivuranta has two deliberately disjoint reviewed editions: the
+  // old reserved/no-address relaxation and the current public adaptation.
+  if (section.id === "fi-koivurannan-saunalautta-oulu") section.reservationOnly = Boolean(review.reservationOnly);
   // Current independently verified Lehtimäki pool is restricted to arranged school/therapy sessions.
   if (section.id === "fi-lehtimaen-opiston-uimahalli") section.reservationOnly = true;
   if (section.id === "fi-oulun-saunalautta-hehku") delete section.reservationOnly;
@@ -87,8 +90,22 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
     const others = structuredClone(facility.sections.filter(s => s !== section));
     const links = structuredClone(section.visit.links);
     const notes = [...section.visit.notes];
-    assert.ok(!ids.has(section.id), section.id);
-    ids.add(section.id);
+    let reviewId=section.id;
+    if(section.id==="fi-koivurannan-saunalautta-oulu"){
+      if(review.reservationOnly){
+        assert.equal(review.address,null);
+        assert.equal(review.entries.length,1);
+        assert.deepEqual(review.entries[0].amenities,{relaxArea:true});
+        reviewId+=":reserved";
+      }else{
+        assert.equal(review.address,"Kasarmintie 31, 90230 Oulu");
+        assert.equal(review.entries.length,1);
+        assert.deepEqual(review.entries[0].amenities,{accessible:true});
+        reviewId+=":public";
+      }
+    }
+    assert.ok(!ids.has(reviewId), reviewId);
+    ids.add(reviewId);
     assert.equal(applyDecemberReview(catalogue, fi, now), true, section.id);
     for (const entry of review.entries) {
       const { url, checkedAt } = entry;
@@ -159,7 +176,15 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
         }
       }
       if (entry.note) {
-        assert.deepEqual(section.visit.notes, [entry.note], section.id);
+        const expectedNotes=section.id==="fi-pikisaaren-sauna-masku"?[
+          entry.note,
+          "Pikisaaren alue siirtyi yksin Maskun kunnan omistukseen 28.9.2026 (kunnan tiedote 29.9.2026). Kunta haluaa säilyttää uimaranta-alueen avoimessa virkistyskäytössä, mutta ei vahvistanut uuden saunan rakentamista tai nykyisiä saunavuoroja.",
+          "Vanha saunarakennus vaurioitui tulipalossa 3.7.2025 ja poistettiin käytöstä. Vakka-Suomen Sanomat kertoi 9.9.2025 Nousiaisten kunnanhallituksen päätöksestä olla korjaamatta vanhaa saunaa. Tieto ei koske rannalla nyt ilmoitettua väliaikaista saunaa.",
+        ]:section.id==="fi-scandic-aulangon-kylpyla"?[
+          entry.note,
+          "Palmuaseman 13.12.2020 julkaistussa omakohtaisessa esteettömyysarviossa Aulangon monitoimialtaassa ja kuntouintialtaassa oli levyallasnostimet suihkupyörätuolia varten. Naisten pukutiloissa oli esteetön wc, ja suihkupyörätuoleja oli lainattavana. Molemmat altaat löytyvät myös nykyisestä kylpyläkuvauksesta. Nostinten ja apuvälineiden nykyistä saatavuutta tai toimintaa ei ole vahvistettu; kysy kylpylästä ennen käyntiä.",
+        ]:[entry.note];
+        assert.deepEqual(section.visit.notes, expectedNotes, section.id);
         assert.deepEqual(section.sources.visit, { url, checkedAt });
         assert.ok(section.visit.links.some(l => l.url === url), section.id);
       }
@@ -175,6 +200,8 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
     assert.deepEqual(catalogue, applied, section.id);
   }
   assert.ok(ids.size);
+  assert.ok(ids.has("fi-koivurannan-saunalautta-oulu:reserved"));
+  assert.ok(ids.has("fi-koivurannan-saunalautta-oulu:public"));
 });
 
 test("Finnish visit reviews do not overwrite other guidance, mismatched venues or future data", () => {

@@ -699,8 +699,9 @@ export const publicFilters = [
    extraSources:[{h1:"Ensikertalaiselle",url:"https://www.ylojarvenavantouimarit.fi/ensikertalaiselle/",
      amenities:{cafe:/saunalla on myös myynnissä virvoitusjuomia/u,
        relaxArea:/grillikota vasemmalla/u}}]}],
-  // r132 raw-verified 2026-12-12. Impivaara pool area closed for
-  // renovation to New Year 2026-27: sauna/babysim absent proofs self-clear.
+  // Impivaara pool area remains under renovation. December 29
+  // operator update distinguishes children’s lessons from paused baby/adult
+  // lessons; do not treat all swimming school activity as cancelled.
   ["fi-impivaaran-uimahalli",{name:"Impivaaran uimahalli",operator:"Turku",code:"853",h1:"Impivaaran uimahalli",
    url:"https://www.turku.fi/impivaaran-uimahalli",amenities:{},
    extraSources:[
@@ -716,7 +717,7 @@ export const publicFilters = [
     {h1:"Uimakoulut ja vauvauinti Impivaarassa",
      url:"https://www.turku.fi/impivaaran-uimahalli/uimakoulut-ja-vauvauinti-impivaarassa",
      amenities:{},
-     absent:{babysim:/Uimakouluja ja vauvauintia ei valitettavasti remontin aikana pystytä järjestämään/u}},
+     absent:{babysim:/Vauvauintia ja aikuisten uimakouluja ei valitettavasti remontin aikana pystytä järjestämään/u}},
     {h1:"Pools, water games, and diving times in Impivaara",
      url:"https://www.turku.fi/en/impivaara-swimming-centre/pools-water-games-and-diving-times-impivaara",
      amenities:{relaxArea:[/multi-purpose pool has hydro-massage points/u,/Cold water pool Eero/u]}}]}],
