@@ -187,6 +187,66 @@ export const nordicScopedPhysical118Reviews=[
     amenityGuidance:{gym:"Enginn sérstakur líkamsræktarsalur er hluti af almennri sundlaugaraðstöðu við Vallargötu í Grímsey. Akureyrarbær tilgreinir sérstaka líkamsræktarstöð í félagsheimilinu Múla sunnarlega í þorpinu, þar sem eru m.a. þrek- og styrktartæki. Þetta segir ekkert um opnun, verð eða aðgengi Múla."},
   },
 
+  // 127 municipality explicitly distinguishes the little sports hall
+  // in the pool building from privately operated fitness gyms in town.
+  // https://lifid.isafjordur.is/is/hreyfing-utivist/hreyfing/likamsraektarstodvar
+  // native 2027-01-01 22:48:05.041Z SHA2c356a080b9e9b5a91d5cbbd74728102881151be8073466c5d5e63a65f0d01d8
+  // names Stöðin gym Sindragata 2 and rehab Eyrargata 2. Current independent
+  // gym owner https://stodinheilsuraekt.is/um-okkur/ native 22:48:07.431Z
+  // SHA98bdf27d0742ca2a2ae1058d868722b27d1065aed96500a738c7fb416c9fc785;
+  // regional facility identity Austurvegur 9 and small sports hall
+  // https://www.westfjords.is/is/upplifun/afthreying/sundlaugar/sundholl-isafjardar
+  // native 22:48:07.748Z SHA62832e13fe9d4621981e77006617ef60a73e0dd8d7c6c7ea5a5b62f78a72e4fb.
+  {
+    sectionId:"is-sundholl-isafjardar",
+    destination:["Sundhöll Ísafjarðar","","4200","Sundhöll Ísafjarðar","Austurvegi 9, 400 Ísafirði","indoor",false],
+    website:"https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+    url:"https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/ithrottir-og-adstada/ithrottir-og-adstada-i-isafjardarbae",
+    checkedAt:"2027-01-01T22:48:04.511Z",digest:"c288e3697f41af19ae96c6dc9047803b5b37f4a329af4c8762b7a7ae23449c58",
+    poolNames:["Sundlaug"],scopedPhysical118:true,validTo,until,
+    prior:{gym:{available:null,source:{url:"https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",checkedAt:"2026-12-10T21:30:00.000Z"}}},absent:["gym"],
+    amenities:{gym:"Á þessum þremur stöðum (Suðureyri, Flateyri og Þingeyri) rekur Ísafjarðarbær líkamsræktarsali, en á Ísafirði er slík aðstaða í einkarekstri."},
+    amenityGuidance:{gym:"Í Sundhöll Ísafjarðar á Austurvegi 9 er lítill íþróttasalur, en ekki sérstök líkamsræktarstöð almennings í sundlauginni. Ísafjarðarbær greinir frá að líkamsræktarstöðvar á Ísafirði séu í einkarekstri; Stöðin er á Sindragötu 2 og endurhæfingaraðstaða á Eyrargötu 2. Þetta segir ekkert um tækjabúnað eða aðgang að íþróttasalnum."},
+  },
+  // 127 original complete built architect scope and independent structural/
+  // MEP/pool contractor with exact current 2026 pool identity, no current
+  // expansion reflected. Prior count of two Jacuzzis differs from newer
+  // singular description; do not change counts, temperature or sauna.
+  // https://verkis.is/verkefni/byggingar/sundlaug-hofsosi/ native 22:49:10.587Z
+  // SHAb3401b72500e078ba22ffca5842f934b6ab49bcf2865ba3fbec021997f12e115.
+  // https://laug.is/laug/sundlaugin-hofsosi native 22:49:10.777Z
+  // SHAb94e70d1c16290fc6d6deacd0f0b757450b858bf9e7ab6500ad3e412f3a8df83
+  // names the same facility and conventional changing rooms, while nearby
+  // tourism/food/accommodation facilities are elsewhere in the village.
+  {
+    sectionId:"is-sundlaugin-hofsosi",
+    destination:["Sundlaugin Hofsósi","","5716","Sundlaugin Hofsósi","Suðurbraut, 565 Hofsósi","outdoor",false],
+    website:"https://www.skagafjordur.is/is/thjonusta/ithrottir-og-utivera/sundlaugar",
+    url:"https://www.basalt.is/projects/swimmingpool-hofsos",
+    checkedAt:"2027-01-01T22:49:10.036Z",digest:"b05f1b5671bbcb6f92f669b8a9b744f41eefa556db51a8d70f498bb264ee3abe",
+    poolNames:["Útilaug"],scopedPhysical118:true,validTo,until,prior:{gym:blank},absent:["gym"],
+    amenities:{gym:"The building complex includes changing facilities, a swimming pool, and two jacuzzis."},
+    amenityGuidance:{gym:"Afmarkað sundlaugarmannvirki á Hofsósi er hannað sem útilaug með pottum og búningsaðstöðu, ekki sérstök líkamsræktarstöð. Núverandi lýsing staðfestir sömu almennu baðaðstöðu; þetta á aðeins við sundlaugina, ekki aðra afþreyingu eða þjónustu í þorpinu."},
+  },
+  // 127 current operator hotel rooms, restaurant, event hall and separate
+  // pool. Original school gymnasium repurposed for events, current named
+  // pool bathing footprint separately established by proprietor's complete
+  // natural-pool receipt (reviewed 2026-12-30), not entire hotel.
+  // Independent firsthand https://guidetoiceland.is/connect-with-locals/regina/laugarholl-at-strandir-in-the-westfjords-of-iceland-what-a-magical-place-sorcery-galore
+  // native 22:49:59.191Z SHAbd8dbcddfc76f308dff49e934426fb43859b3e6052026a7f53f871ca21e04213;
+  // independent municipality https://www.drangsnes.is/gvendarlaug-hins-goda
+  // native 22:50:00.773Z SHA6ed2283695dfddcfcad5d0f88bdd25e0044b02b12fe443de381a0c722e1aa3e7.
+  {
+    sectionId:"is-gvendarlaug",
+    destination:["Gvendarlaug í Bjarnarfirði","","4902","Gvendarlaug í Bjarnarfirði","Bjarnarfirði, 510 Hólmavík","outdoor",false],
+    website:"https://laugarholl.is/is/sundlaug",url:"https://laugarholl.is/laugarholl",
+    checkedAt:"2027-01-01T22:49:58.772Z",digest:"007d73d35cb4d5f9370e88ac135e918134ea9ec2314554217d050af4cb2249df",
+    poolNames:["25 m laug","Náttúrulaug og vaðlaug fyrir börn"],scopedPhysical118:true,validTo,until,
+    prior:{gym:{available:null,source:{url:"https://laugarholl.is/is/sundlaug",checkedAt:"2026-12-10T21:30:00.000Z"}}},absent:["gym"],
+    amenities:{gym:"Laugarhóll offers a multipurpose hall"},
+    amenityGuidance:{gym:"Almenna baðsvæðið Gvendarlaug í Bjarnarfirði er sundlaug með jarðhitapottum og búningsaðstöðu, ekki sérstök líkamsræktarstöð. Fyrrum íþróttasalur gamla skólans er í hótelinu og hefur verið nýttur sem fjölnota viðburðasalur. Þetta á aðeins við baðsvæðið, ekki aðstöðu hótelsins, gönguferðir eða aðra þjónustu."},
+  },
+
 ];
 const byId=Map.groupBy(nordicScopedPhysical118Reviews,r=>r.sectionId);
 export function recordNordicScopedPhysical118(section,review,source){

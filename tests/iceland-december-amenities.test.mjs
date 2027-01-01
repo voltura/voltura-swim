@@ -48,7 +48,6 @@ const samples = [
   ["is-sundholl-reykjavikur", "gym", "<p>heitir pottar, eimbað og stökkbretti auk aðstöðu til líkamsræktar.</p>"],
   ["is-sundlaugin-hrisey", "accessible", "<p>Í Hrísey er sérstakur búnings- og sturtuklefi fyrir fatlað fólk með góðu aðgengi út á sundlaugarsvæði fyrir hjólastóla. Engin lyfta er í laug eða pottum.</p>"],
   ["is-grettislaug-reykjastrond", "cafe", "<p>two natural hot pots, small café, guesthouse and camping.</p>"],
-  ["is-gvendarlaug", "cafe", "<p>Veitingastaður Við bjóðum upp á bragðgóðan mat úr héraðinu</p>"],
   ["is-heydalur", "cafe", "<p>Veitingastaður. Veitingar eru bornar fram samkvæmt matseðli</p>"],
   ["is-hveravellir", "cafe", "<p>the Hveravellir Restaurant & Café offers a warm and welcoming dining experience</p>"],
   ["is-laugarfell", "cafe", "<p>Café Relax in our café with a selection of coffee, tea, hot chocolate, homemade cakes</p>"],

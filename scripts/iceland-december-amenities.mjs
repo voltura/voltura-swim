@@ -298,11 +298,7 @@ export const icelandDecemberPages = [
     title: "Reykir Reykjastrond Guesthouse | Visit North Iceland", heading: "Reykir Reykjastrond Guesthouse",
     proof: { cafe: "two natural hot pots, small café, guesthouse and camping." },
   }],
-  ["is-gvendarlaug", {
-    website: "https://laugarholl.is/is/sundlaug", url: "https://laugarholl.is/is/veitingastadur",
-    title: "Veitingastaður — Laugarhóll",
-    proof: { cafe: "Veitingastaður Við bjóðum upp á bragðgóðan mat úr héraðinu" },
-  }],
+  // Gvendarlaug hotel restaurant-only receipt is retired in the exact 127 correction.
   ["is-heydalur", {
     website: "https://www.heydalur.is/", url: "https://www.heydalur.is/is/restaurant",
     title: "Heydalur — Veitingar", heading: "Velkomin!",

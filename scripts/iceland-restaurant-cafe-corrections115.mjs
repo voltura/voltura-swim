@@ -22,6 +22,19 @@ export const icelandRestaurantCafeCorrections115=[
   rule("is-riverside-spa-selfoss",["Riverside Spa","Hótel Selfoss","8200","Riverside Spa","Eyravegur 2, 800 Selfoss","indoor",true],
     "https://www.hotelselfoss.is/is/spa","https://www.hotelselfoss.is/food","2027-01-01T18:52:10.427Z","bb00534fe2fc8455b4e8eb9c3311f09289857d0469660117a28ae21b3cf316b3",
     "2026-12-12T10:56:12.482Z",undefined,"Ós Restaurant warmly welcomes all guests","Ós Restaurant – Hótel Selfoss","Hótel Selfoss auglýsir Ós Restaurant, opinn einnig öðrum en hótelgestum, með hádegis- og kvöldverði (1. janúar 2027). Sérstök kaffiaðstaða í heilsulindinni er óstaðfest; opnun og bókun veitingastaðar eru aðskilin frá heilsulind."),
+  // 127 prior exact restaurant-only receipt came from the Icelandic
+  // restaurant page. Current English owner explicitly describes seasonal
+  // hotel restaurant closure and lists coffee/tea in that restaurant.
+  // The bathing structure is separately described by owner natural-pools
+  // and current independent visitor account (see Gvendarlaug gym127).
+  {
+    ...rule("is-gvendarlaug",["Gvendarlaug í Bjarnarfirði","","4902","Gvendarlaug í Bjarnarfirði","Bjarnarfirði, 510 Hólmavík","outdoor",false],
+      "https://laugarholl.is/is/sundlaug","https://laugarholl.is/restaurant","2027-01-01T22:49:59.369Z","c8be16fc99b51e4daaf209b4d67165177cf91ab0ab798041a5d8a1a3f6119fbc",
+      "2026-12-12T09:48:29.983Z",undefined,"The restaurant is closed throughout the off season or from 1st October to 30th April.","Veitingastaður Hótels Laugarhóls","Á Hóteli Laugarhóli er veitingastaður með morgun- og kvöldverði; kaffi, te og aðrir drykkir eru á veitingamatseðli. Ensk síða hótelsins (skoðuð 1. janúar 2027) segir veitingastað lokaðan 1. október–30. apríl. Sérstök kaffiaðstaða við Gvendarlaug er óstaðfest; staðfestið veitingaþjónustu sérstaklega."),
+    priorUrl:"https://laugarholl.is/is/veitingastadur",
+    poolNames:["25 m laug","Náttúrulaug og vaðlaug fyrir börn"],
+  },
+
 ];
 const byId=new Map(icelandRestaurantCafeCorrections115.map(r=>[r.sectionId,r]));
 export function recordIcelandRestaurantCafeCorrection115(section,review,source){
@@ -29,15 +42,16 @@ export function recordIcelandRestaurantCafeCorrection115(section,review,source){
   if(!pin||!isDeepStrictEqual(review,pin)||section.name!==pin.destination[3]||
       section.address!==pin.destination[4]||section.environment!==pin.destination[5]||
       Boolean(section.reservationOnly)!==pin.destination[6]||section.website!==pin.website||
-      section.poolCount!=null||!isDeepStrictEqual(section.pools,[])||source.url!==pin.url||
+      section.poolCount!=null||!Array.isArray(section.pools)||!isDeepStrictEqual(section.pools.map(p=>p.name),pin.poolNames??[])||source.url!==pin.url||
       !(Date.parse(source.checkedAt)>=Date.parse(pin.checkedAt)))return false;
   let changed=false;
   const old=section.amenities.cafe;
-  if(old?.source?.url===pin.url&&Date.parse(old.source.checkedAt)>=Date.parse(pin.priorFrom)&&
+  const priorUrl=pin.priorUrl??pin.url;
+  if(old?.source?.url===priorUrl&&Date.parse(old.source.checkedAt)>=Date.parse(pin.priorFrom)&&
       Date.parse(old.source.checkedAt)<=Date.parse(pin.checkedAt)){
     // Only the reviewed source-owned positive pattern is retired, never
     // a separate owner, newer evidence or independent contrary receipt.
-    const expected={available:true,source:{url:pin.url,checkedAt:old.source.checkedAt}};
+    const expected={available:true,source:{url:priorUrl,checkedAt:old.source.checkedAt}};
     if(pin.priorGuidance!==undefined)expected.guidance=pin.priorGuidance;
     if(isDeepStrictEqual(old,expected)){section.amenities.cafe={available:null};changed=true;}
   }
