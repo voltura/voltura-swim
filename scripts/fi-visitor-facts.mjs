@@ -128,6 +128,9 @@ function appendCoolInventoryBasins(section,entry,source,checkedAt) {
 // the exact existing configuration; do not duplicate seeded records,
 // claim temperatures, alter admission or imply a new amenity.
 const namedPhysicalInventoryRules = {
+  // Current owner complete six named physical basins, corroborated active full LIPAS505782.
+  // Cold nominal values conflict; preserve existing four and do not infer new dimensions or temperatures.
+  "fi-virkistysuimala-virkku":{"url":"https://kauhajoki.fi/hyvinvointi-ja-vapaa-aika/liikuntapalvelut/virkistysuimala-urheilutalo-virkku/uimala/","digest":"834a93ab720c19341ddcc57cedce1d0b39ef67a5d33c06dfbd8b4a269fb5cb30","website":"https://api.lipas.fi/v1/sports-places/505782","address":"Urheilutie 3, 61800 KAUHAJOKI","existing":[{"name":"Pääallas","length":25,"kind":"lap","temperature":28,"temperatureSource":{"url":"https://api.lipas.fi/v1/sports-places/505782","checkedAt":"2026-12-07T17:43:22.149Z"}},{"name":"Allas 2","length":8.75,"temperature":32,"temperatureSource":{"url":"https://api.lipas.fi/v1/sports-places/505782","checkedAt":"2026-12-07T17:43:22.149Z"}},{"name":"Allas 3","length":8.75,"temperature":32,"temperatureSource":{"url":"https://api.lipas.fi/v1/sports-places/505782","checkedAt":"2026-12-07T17:43:22.149Z"}},{"name":"Allas 4","length":8.75,"temperature":32,"temperatureSource":{"url":"https://api.lipas.fi/v1/sports-places/505782","checkedAt":"2026-12-07T17:43:22.149Z"}}],"extra":[{"name":"Kylmäallas","kind":"leisure"},{"name":"Poreallas","kind":"leisure"}]},
   "fi-seinajoen-uimahalli":{
     // Current named Kylmäallas and exact independent water-circuit listing.
     // Preserve all existing rows and their independent measured evidence.
@@ -588,9 +591,18 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       entry.positiveProofThrough===reviewBy&&keys.includes(key)&&Boolean(note)&&available===true&&section.pools?.length===shape.length&&
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
     if(entry.scoped117Positive&&!scoped117Positive)continue;
+    const scoped118Positive=entry.scoped118Positive===true && [
+      ["fi-bodom-bar-sauna","Bodom Bar & Sauna","https://www.bodombar.com/","Merituulentie 35, 02200 Espoo","indoor",false,"https://www.visitespoo.fi/en/visitor/see-do/activities/3-unique-sauna-experiences-espoo","bd9242078e33a9a4a9e579b0949f82c14b634d21307c3ba87d57592f1958b895","2027-06-30",["relaxArea"],[]],
+      ["fi-kavalton-tilan-savusauna-kaarina","Kavalton tilan savusauna ja avanto","https://www.kavaltontila.com/avoimet-savusauna-avantouinti-illat-talvi-2027/","Saapumisreitin piste: Kavaltontie 11, 21500 Piikkiö (savusauna noin 700 m eteenpäin)","mixed",true,"https://www.kavaltontila.com/savusauna/","c8953453ca365f2f0a090e22481768731e812388911a8e547d37ec301daa3260","2027-03-16",["relaxArea"],[]],
+    ].some(([id,venueName,website,address,environment,reservationOnly,url,digest,reviewBy,keys,shape])=>
+      section.id===id&&section.name===venueName&&section.website===website&&(section.address??null)===address&&section.environment===environment&&
+      Boolean(section.reservationOnly)===reservationOnly&&entry.sectionId===id&&entry.url===url&&entry.digest===digest&&
+      entry.positiveProofThrough===reviewBy&&keys.includes(key)&&Boolean(note)&&available===true&&section.pools?.length===shape.length&&
+      shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
+    if(entry.scoped118Positive&&!scoped118Positive)continue;
     if (entry.positiveProofThrough !== undefined && (entry.courseValidTo !== undefined ||
         entry.negativeProofThrough !== undefined ||
-        !(scoped117Positive || scoped114Positive || scoped111Positive || scoped110Positive || kemiExistingBubble && entry.positiveProofThrough === "2027-04-30" ||
+        !(scoped118Positive || scoped117Positive || scoped114Positive || scoped111Positive || scoped110Positive || kemiExistingBubble && entry.positiveProofThrough === "2027-04-30" ||
           siilasPhysicalSauna && entry.positiveProofThrough === "2027-03-31" ||
           vahajarviSeasonalTower && entry.positiveProofThrough === "2027-06-30" ||
           vartiokylaSeasonalSauna && entry.positiveProofThrough === "2027-04-30" ||
@@ -945,6 +957,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       ["fi-varkauden-avantouintipaikka","Varkauden avantouintipaikka","https://varkaus.fi/fi/sivu/lajiliikunta","Wredenkatu, 78250 Varkaus","outdoor",false,"https://varkaus.fi/fi/sivu/lajiliikunta","4f298e9bddf69ed3c16f570452b7bade71a38cd02a2ae0784b1cc34e75c3b9f5","2027-04-30",["relaxArea"],[]],
       ["fi-halkoniemen-sauna-nokia","Halkoniemen sauna","https://nokiantalviuimarit.net/","Ojanteentie 16, Nokia","mixed",false,"https://maaseutuverkosto.fi/sv/projekt/halkoniemen-avantouinti-ja-saunan-laajennus-2/","71d08571f7701e49d98de0e633d666e9c1864786e2cccfe46a3beb12d2d875db","2027-06-30",["cafe"],[]],
       ["fi-virkistysuimala-virkku","Virkistysuimala Virkku","https://api.lipas.fi/v1/sports-places/505782","Urheilutie 3, 61800 KAUHAJOKI","indoor",false,"https://kauhajoki.fi/hyvinvointi-ja-vapaa-aika/liikuntapalvelut/virkistysuimala-urheilutalo-virkku/uimala/","834a93ab720c19341ddcc57cedce1d0b39ef67a5d33c06dfbd8b4a269fb5cb30","2027-06-30",["divingTower"],[["Pääallas","lap",1],["Allas 2",null,1],["Allas 3",null,1],["Allas 4",null,1]]],
+      ["fi-virkistysuimala-virkku","Virkistysuimala Virkku","https://api.lipas.fi/v1/sports-places/505782","Urheilutie 3, 61800 KAUHAJOKI","indoor",false,"https://kauhajoki.fi/hyvinvointi-ja-vapaa-aika/liikuntapalvelut/virkistysuimala-urheilutalo-virkku/uimala/","834a93ab720c19341ddcc57cedce1d0b39ef67a5d33c06dfbd8b4a269fb5cb30","2027-06-30",["divingTower"],[["Pääallas","lap",1],["Allas 2",null,1],["Allas 3",null,1],["Allas 4",null,1],["Kylmäallas","leisure",1],["Poreallas","leisure",1]]],
       ["fi-stallorenin-avantouintipaikka-raasepori","Stallörenin avantouintipaikka","https://www.raseborg.fi/fi/liikunta-ja-ulkoilu/talviuinti/","Rantapuistikko, 10600 Tammisaari","mixed",false,"https://www.raseborg.fi/fi/liikunta-ja-ulkoilu/talviuinti/","3889b1c8a1f2dd479cf44867fc230e31f9c958c69af7cb3468e3478f7f3ce87c","2027-04-30",["gym","hotTub","cafe"],[]],
       ["fi-saunakeidas-joensuu","Saunakeidas","https://www.saunakeidas.fi/en/","Siltakatu 1, 80100 Joensuu","mixed",true,"https://www.saunakeidas.fi/en/","837fe1cc33f87a20beb84aee1cf830f502bab3480e63080abe6c51f0e3b4e6f6","2027-06-30",["cafe"],[]],
     ].some(([id,venueName,website,address,environment,reservationOnly,url,digest,reviewBy,keys,shape])=>
@@ -953,6 +966,18 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       negativeEnd===reviewBy&&keys.includes(key)&&Boolean(note)&&available===false&&section.pools?.length===shape.length&&
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
     if(entry.scoped117Amenity&&!scoped117Amenity)continue;
+    // Exact public self-service/non-gym scopes, separate neighbouring facilities.
+    const scoped118Amenity=entry.scoped118Amenity===true && [
+      ["fi-veneskosken-avantosauna","Veneskosken avantosauna","https://veneskoski.fi/avantosauna/","Kuortaneentie 905, 60640 Isokoski","outdoor",false,"https://veneskoski.fi/toiminta/","fd5c550838ffce3eda940db81deed5ed44d08ae31a9ff0ea7b365187d97e905a","2027-04-30",["gym"],[]],
+      ["fi-lakeuden-avantouimarit-seinajoki","Lakeuden Avantouimarit","https://lakeudenavantouimarit.net/yhteystiedot-ja-hinnasto.html","Lampitie 8, 60510 Seinäjoki","mixed",false,"https://maaseutuverkosto.fi/projects/talviuinnin-kehittamishanke-taneli/","5871454e9a680b7ec6c654ed7ab51b6935367513b554bdcbd2e51390d1019338","2027-06-30",["cafe"],[]],
+      ["fi-maskun-jaakarhut","Maskun Jääkarhujen talviuintipaikka","https://www.maskunjaakarhut.fi/","Maskuntie 248, 21250 Masku","outdoor",false,"https://www.maskunjaakarhut.fi/seura/","4a32126a156ff5e3a1f66ca6df2f993d9fb16ec230aa714bfec98e17ef943369","2027-04-30",["gym","hotTub"],[]],
+      ["fi-loiske-ahtari","Loiske Ähtäri","https://api.lipas.fi/v1/sports-places/613252","Karhunkierros 147, 63920 Inha","indoor",false,"https://www.ahtari.fi/index.php/vapaa-aika-ja-liikunta/liikunta-ja-ulkoilu/uimahalli-loiske","9126b3ec422a07c0d756874c4e770e2b1edc059e4a03c79006e663fdff6ac071","2027-06-30",["cafe"],[["Pääallas","lap",1],["Allas 2",null,1],["Allas 3",null,1],["Kylmävesiallas",null,1]]],
+    ].some(([id,venueName,website,address,environment,reservationOnly,url,digest,reviewBy,keys,shape])=>
+      section.id===id&&section.name===venueName&&section.website===website&&(section.address??null)===address&&section.environment===environment&&
+      Boolean(section.reservationOnly)===reservationOnly&&entry.sectionId===id&&entry.url===url&&entry.digest===digest&&
+      negativeEnd===reviewBy&&keys.includes(key)&&Boolean(note)&&available===false&&section.pools?.length===shape.length&&
+      shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
+    if(entry.scoped118Amenity&&!scoped118Amenity)continue;
     const seasonalBabySwim = !entry.scoped105Amenity && !espooCouncil && key === "babysim";
     const laguuniWinterOffer = entry.url === "https://shop.laguuniin.fi/fi_FI" && key === "sauna" &&
       section.id === "fi-laguuni-mustikkamaa-talviuintipaikka";
@@ -1088,11 +1113,11 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       negativeEnd===(exactCoolInventory[2]??"2027-06-30") && section.environment==="indoor" &&
       (!coolInventoryAdditions[section.id] || section.poolCount===undefined) && section.pools?.length===exactCoolInventory[1].length &&
       exactCoolInventory[1].every(expected=>section.pools.some(p=>sameCoolInventoryPool(p,expected)));
-    if (negativeEnd !== undefined && (available !== false || !((seasonalBabySwim && !lahtiInventory && !liprakkaInventory && !coolInventorySource) || espooConfiguration || laguuniWinterOffer || lahtiConfiguration || liprakkaConfiguration || coolConfiguration || kamppiCurrentGym || orivesiSeparateGym || kurikkaPublicGym || laitilaSeparateGym || separatePublicGym || heinavesiSeparateGym || distinctGymVisitorScope || ohrasaariSeparateGym || vaasaSeparateClubSauna || sotkuWinterAmenities || scoped105Amenity || scoped106Amenity || scoped107Amenity || scoped108Amenity || scoped109Amenity || scoped110Amenity || scoped111Amenity || scoped112Amenity || scoped113Amenity || scoped114Amenity || scoped115Amenity || scoped116Amenity || scoped117Amenity || eskolaCitySite || ouluTower || allasOutdoorWhirlpool || kuhmoPadasjokiWhirlpool || piispalaWhirlpool || matchesReviewedSeparateIndoorWhirlpool(section,entry,key,negativeEnd) || exactOutdoorNegative(section,entry,key,negativeEnd) || solbackaPoolLadder) ||
+    if (negativeEnd !== undefined && (available !== false || !((seasonalBabySwim && !lahtiInventory && !liprakkaInventory && !coolInventorySource) || espooConfiguration || laguuniWinterOffer || lahtiConfiguration || liprakkaConfiguration || coolConfiguration || kamppiCurrentGym || orivesiSeparateGym || kurikkaPublicGym || laitilaSeparateGym || separatePublicGym || heinavesiSeparateGym || distinctGymVisitorScope || ohrasaariSeparateGym || vaasaSeparateClubSauna || sotkuWinterAmenities || scoped105Amenity || scoped106Amenity || scoped107Amenity || scoped108Amenity || scoped109Amenity || scoped110Amenity || scoped111Amenity || scoped112Amenity || scoped113Amenity || scoped114Amenity || scoped115Amenity || scoped116Amenity || scoped117Amenity || scoped118Amenity || eskolaCitySite || ouluTower || allasOutdoorWhirlpool || kuhmoPadasjokiWhirlpool || piispalaWhirlpool || matchesReviewedSeparateIndoorWhirlpool(section,entry,key,negativeEnd) || exactOutdoorNegative(section,entry,key,negativeEnd) || solbackaPoolLadder) ||
         entry.sectionId !== section.id || !/^\d{4}-\d{2}-\d{2}$/u.test(negativeEnd) ||
         !Number.isFinite(Date.parse(negativeEnd)) || prior?.validTo && prior.validTo !== negativeEnd)) continue;
     const negativeExpired = negativeEnd && dateIn({checkedAt}) > negativeEnd;
-    if (courseEnd !== undefined && (!available || !(["classes", "babysim"].includes(key) || (kemiExistingBubble || siilasPhysicalSauna || vahajarviSeasonalTower || vartiokylaSeasonalSauna || stGeorgeAccessibleRoute || aaltoOutdoorRest || apparaOutdoorRest || scoped110Positive || scoped111Positive || scoped114Positive || scoped117Positive || vasatokkaAccessibleRoute) && entry.positiveProofThrough !== undefined) ||
+    if (courseEnd !== undefined && (!available || !(["classes", "babysim"].includes(key) || (kemiExistingBubble || siilasPhysicalSauna || vahajarviSeasonalTower || vartiokylaSeasonalSauna || stGeorgeAccessibleRoute || aaltoOutdoorRest || apparaOutdoorRest || scoped110Positive || scoped111Positive || scoped114Positive || scoped117Positive || scoped118Positive || vasatokkaAccessibleRoute) && entry.positiveProofThrough !== undefined) ||
         entry.sectionId !== section.id || !/^\d{4}-\d{2}-\d{2}$/u.test(courseEnd) ||
         !Number.isFinite(Date.parse(courseEnd)) || dateIn({checkedAt}) > courseEnd ||
         prior?.validTo && prior.validTo !== courseEnd)) continue;

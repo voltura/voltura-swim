@@ -7,11 +7,11 @@ import { nordicVisitorReviews } from "../scripts/nordic-reviewed-visitor-facts.m
 import { fetchNordicSource } from "../scripts/nordic-source-resilience.mjs";
 
 const id="no-kippermoen-idrettssenter",url="https://kippermoen.no/artikler/alle-kan-leie-treningsrom-p%C3%A5-kippermoen",at="2026-12-31T18:08:00Z";
-const rule=nordicVisitorReviews.get(id).find(r=>r.url===url);
+const rule=nordicVisitorReviews.get(id).find(r=>r.url===url&&r.visitProof!==undefined&&!r.norwegianScoped118);
 const venue=()=>structuredClone(catalogue.facilities.find(f=>f.id===id));
 const plan=f=>nordicReviewedArticles("no",f,at,true).find(p=>p.rules.includes(rule));
 const html="<title>Treningsrom</title><article><h1>Kippermoen</h1><p>"+rule.visitProof+"</p></article>";
-test("Private rental is visitor guidance, not ordinary gym availability",()=>{
+test("Historical private rental evidence is visitor guidance before the separately reviewed gym scope",()=>{
   const f=venue(),s=f.sections[0],before=structuredClone(s),p=plan(f);
   assert.deepEqual(p.keys,["visitor"]);
   assert.ok(!rule.amenities);

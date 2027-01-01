@@ -201,6 +201,16 @@ test("changed weeks, venue mix-ups, missing holiday/cashier pages, and altered i
       "Betalingskort og MobilePay; begrænset kontantbetaling. Priserne er ikke mærket med et særskilt år."]);
     section(expected, entry).admission = [{ ...rule.offer, url: rule.url, checkedAt: rule.checkedAt }];
   }
+  // The same independently verified ordinary physical basin inventories
+  // remain valid when the municipal timetable is unavailable. Neither
+  // this evidence nor its publication changes the previous hours.
+  for(const [entry,url,guidance] of [
+    [kas,"https://www.taarnby.dk/kultur-og-fritid/vandet-i-byen/svommehaller/kastrup-svommehal/faciliteter/","Kastrup Svømmehals tre dokumenterede indendørs bassiner omfatter ikke et særskilt varmt boblebad. Varmtvandsbassinet og saunaen er andre faciliteter; Kastrup Søbad og Vestamager Svømmehal er ikke omfattet."],
+    [vest,"https://eriknord.dk/portfolios/vestamager-svoemmehal/","Vestamager Svømmehals tre dokumenterede fysiske svømmebassiner omfatter ikke et særskilt varmt boblebad. Den afskærmede del af banebassinet, varmtvandsbassinet og saunaen er andre funktioner."],
+  ]){
+    assert.deepEqual(section(prior,entry).amenities.hotTub,{available:null});
+    section(expected,entry).amenities.hotTub={available:false,source:{url,checkedAt:"2027-01-01T19:51:00Z"},validTo:"2027-06-30",guidance};
+  }
   const expired = await collect(prior, { at: new Date("2027-01-18T10:00:00Z") });
   const hoursWarnings=expired.warnings.filter(warning=>warning.includes(" · hours · "));
   assert.equal(hoursWarnings.length, 2, JSON.stringify(expired.warnings));

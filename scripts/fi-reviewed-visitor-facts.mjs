@@ -4104,6 +4104,18 @@ const reviewedVisitorFacts = [
       // digest 223f848b9eb1fc9143ee2e90dbd06393769a04318d307588896bc6f0874b8512; independent Bodyplace Yrittajantie7 https://www.bodyplace.fi/
       // digest e8426ae55fa94a23851dbb1f94a4a7fb7590ec8ac4048d9bb4d85bbe3eeb6701. Exact no ordinary gym within current hall building only.
       {"url":"https://www.ahtari.fi/index.php/vapaa-aika-ja-liikunta/liikunta-ja-ulkoilu/uimahalli-loiske","sectionId":"fi-loiske-ahtari","checkedAt":"2027-01-01T17:50:00.000Z","digest":"9126b3ec422a07c0d756874c4e770e2b1edc059e4a03c79006e663fdff6ac071","scoped111Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"divingTower":false,"gym":false},"amenityNotes":{"divingTower":"Loiskeen nykyisessä uimahallissa ei ole erillistä kiinteää hyppytornia. Kaupungin allaskuvauksen mukaan kuntoaltaan syvässä päädyssä on lähtötelineet, joista saa hypätä radalla 1. Turvallisuusohjeet rajoittavat hyppäämisen kuntoaltaan syvään päähän; noudata uimavalvojan ohjeita. Ei käyttöaikatakuuta.","gym":"Loiskeen nykyisessä uimahallirakennuksessa ei ole erillistä yleisölle tarkoitettua omatoimista kuivakuntosalia. Uimahallin kävijätilat ovat allas-, sauna-, pukeutumis- ja pesutiloja; kellari on tekninen tila. Kaupungin erillinen liikuntahalli on Lukiontiellä ja Bodyplace-kuntosali Yrittäjäntiellä. Vesijumppa ja kuntouinti kuuluvat Loiskeen omaan tarjontaan; kyseessä ei ole viereisen hotellin tai muiden palvelujen arvio."}},
+      // Exact current municipal Loiske public building and independent completed Studio Puisto whole 2024 actual visitor-room floorplan, same distinct construction
+      // footprint. New current municipality explicitly same adjacent separate bowling café Karhunkierros149 operational Jan2027, direct city+hotel bankruptcy
+      // administrator confirms hotel no public restaurant, separate still operational bowling and Loiske. Preserve all prior pool/gym/classes and separate venue facts,
+      // no price or access claim. https://www.ahtari.fi/index.php/vapaa-aika-ja-liikunta/liikunta-ja-ulkoilu/keilahalli SHA
+      // 1f4af5d045476cbab8f36bf3aebfac4cd13fee7beb9a2245cbc5ca28492a4dfd;
+      // https://www.ahtari.fi/index.php/ajankohtaista/1381-aehtaerin-kaupungin-ja-hotelli-mesikaemmenen-konkurssipesaen-tiedote SHA
+      // 23a9b1e918f51a41f687526b91950d5145768215a22385c0c970d25147cbd005 Current city full five named pools and explicit sole designated jumping area deep end starting
+      // blocks. Independent actual completed 2024 designer and exact hall https://studiopuisto.fi/work/loiske/ digest
+      // 20240eed171f525ee2d2b32fc45f7412bfbbf99ea181740e1275b1279693e084; official 2025 tourism brochure p7 full deep-end view three starting blocks 1/2/3
+      // https://visitahtari.fi/wp-content/uploads/2025/03/Ahtarin-matkailulehti-kesa-talvi.pdf; active LIPAS613252 https://api.lipas.fi/v2/sports-sites/613252 May31
+      // 2024 same five precise types and reported three 1m apparatus match documented start blocks, not elevated towers. No inference solely from pool depth or blanks.
+      {"url":"https://www.ahtari.fi/index.php/vapaa-aika-ja-liikunta/liikunta-ja-ulkoilu/uimahalli-loiske","sectionId":"fi-loiske-ahtari","checkedAt":"2027-01-01T19:37:00.000Z","digest":"9126b3ec422a07c0d756874c4e770e2b1edc059e4a03c79006e663fdff6ac071","scoped118Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"cafe":false},"amenityNotes":{"cafe":"Ähtärin Loiskeen omassa uimahallirakennuksessa (Karhunkierros 147) ei ole omaa kahvilapalvelua. Viereisen kaupungin keilahallin kahvio (Karhunkierros 149), hotellin erikseen päättynyt ravintolatoiminta ja matkailualueen muut palvelut ovat erillisiä."}},
     ] },
   { section: "fi-loyly-helsinki", name: "Löyly",
     code: "091", environment: "indoor", address: "Hernesaarenranta 4, Helsinki",
@@ -6352,6 +6364,8 @@ const reviewedVisitorFacts = [
       // https://api.lipas.fi/v2/sports-sites/505782 SHA 0e940016a224f3a78b058023c859fc53597ea108ca3a0db6445c6ca4aba25085 event2024-09-11 exact Kauhajoki232, count1 at
       // 1m and explicit zeros at 3/5/7.5/10m. Fixed tower only, not jumping restriction.
       {"url":"https://kauhajoki.fi/hyvinvointi-ja-vapaa-aika/liikuntapalvelut/virkistysuimala-urheilutalo-virkku/uimala/","sectionId":"fi-virkistysuimala-virkku","checkedAt":"2027-01-01T19:25:00.000Z","digest":"834a93ab720c19341ddcc57cedce1d0b39ef67a5d33c06dfbd8b4a269fb5cb30","scoped117Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"divingTower":false},"amenityNotes":{"divingTower":"Virkussa ei ole kiinteää hyppytornia. Ison altaan syvässä päässä on ponnahduslauta; sen käytöstä päättää uimala omien sääntöjensä mukaisesti."}},
+      // Exact current city six named physical basins; independent active LIPAS full census https://api.lipas.fi/v2/sports-sites/505782 SHA 0e940016a224f3a78b058023c859fc53597ea108ca3a0db6445c6ca4aba25085.
+      {"url":"https://kauhajoki.fi/hyvinvointi-ja-vapaa-aika/liikuntapalvelut/virkistysuimala-urheilutalo-virkku/uimala/","sectionId":"fi-virkistysuimala-virkku","checkedAt":"2027-01-01T19:17:00.000Z","digest":"834a93ab720c19341ddcc57cedce1d0b39ef67a5d33c06dfbd8b4a269fb5cb30","namedPhysicalInventory":true},
     ] },
   { section: "fi-visulahden-vesipuisto", name: "Visulahden vesipuisto",
     code: "491", environment: "outdoor", address: "Visulahdentie 1, 50180 Mikkeli",
@@ -7182,6 +7196,14 @@ const reviewedVisitorFacts = [
       // 14ad557bd0b314aa0e0e6a4e567e7c070050ee8b9452b7997dab885e21ba7266 confirms 2026 completed sauna and 2027 continuity; city exact same facility
       // https://www.seinajoki.fi/kulttuuri-ja-liikunta/liikunta/liikunta-ja-ulkoilupaikat/uimarannat-ja-avannot/. Preserve outdoor sports and no cafe/relax claim.
       {"url":"https://maaseutuverkosto.fi/projects/talviuinnin-kehittamishanke-taneli/","sectionId":"fi-lakeuden-avantouimarit-seinajoki","checkedAt":"2027-01-01T17:14:00.000Z","digest":"5871454e9a680b7ec6c654ed7ab51b6935367513b554bdcbd2e51390d1019338","scoped109Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false,"hotTub":false},"amenityNotes":{"gym":"Lakeuden Avantouimareiden Tanelinlammen nykyisessä kahden saunan rakennuksessa ja sen puku- ja pesutiloissa ei ole itsenäistä sisäkuntosalia. Rannan ulkoliikuntapalvelut ovat erillisiä.","hotTub":"Lakeuden Avantouimareiden Tanelinlammen nykyisen kahden saunan yleisessä palvelussa ei ole erillistä lämmintä poreallasta. Uinti tapahtuu lammessa."}},
+      // Independent completed government EU final May2026 approved final inspection, exact complete ~300m² current two sauna, 12 showers/4 changing,
+      // office/minikitchen/storage/technical/terrace. Owner current https://lakeudenavantouimarit.net/index.html digest
+      // 14ad557bd0b314aa0e0e6a4e567e7c070050ee8b9452b7997dab885e21ba7266 confirms 2026 completed sauna and 2027 continuity; city exact same facility
+      // https://www.seinajoki.fi/kulttuuri-ja-liikunta/liikunta/liikunta-ja-ulkoilupaikat/uimarannat-ja-avannot/. Preserve outdoor sports and no cafe/relax claim.
+      // Current independent completed official 2026 exact final inspection and complete mini-kitchen/office/sauna room scope; 2023 independent regional project office
+      // room listing explicitly self-catering small kitchen and nonalcoholic beverages sale, new 2025 addition same swimming/sauna scope. Preserve actual beverage
+      // service without promising sales. https://liiveri.net/juhlatalot/lakeuden-avantosauna/ SHA 17f3f2680d0a6a8882a64e010b7bc5a35a8e737db0d9622a9fb0fab4d1a2f926
+      {"url":"https://maaseutuverkosto.fi/projects/talviuinnin-kehittamishanke-taneli/","sectionId":"fi-lakeuden-avantouimarit-seinajoki","checkedAt":"2027-01-01T19:37:00.000Z","digest":"5871454e9a680b7ec6c654ed7ab51b6935367513b554bdcbd2e51390d1019338","scoped118Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"cafe":false},"amenityNotes":{"cafe":"Lakeuden Avantouimareiden Tanelinlammen nykyisessä yleisessä kahden saunan rakennuksessa ei ole erillistä kahvilapalvelua. Vanhan saunaosan pienessä keittiössä on kahvinkeitin ja mikroaaltouuni, ja alkoholittomia juomia on ollut myynnissä; tämä ei ole erillinen kahvila. Terassi ja grilli säilyvät erillisinä palveluina."}},
     ]},
   {"section":"fi-saunakeidas-joensuu","name":"Saunakeidas","code":"167","address":"Siltakatu 1, 80100 Joensuu","website":"https://www.saunakeidas.fi/en/","environment":"mixed","reservationOnly":true,entries:[
       // Current direct 2026–27 owner public exact two Pielinen/Pyhäselkä, changing showers, lobby, lake; independent authorized reseller exact architectural entire
@@ -7430,6 +7452,43 @@ const reviewedVisitorFacts = [
       // https://www.raseborg.fi/wp-content/uploads/2023/06/Badvattenprofil-for-KNIPAN_2023.pdf SHA ee80b61cb565b3f954a5b2ff408c90a65a302ba2e6fadef62604dbd878e6eee2;
       // https://www.raseborg.fi/artiklar/idrott/simmis-2/ SHA a402261582bde33239601cd73741cbb7b61a29af69199dc013125e7b1bf3e723
       {"url":"https://www.raseborg.fi/fi/liikunta-ja-ulkoilu/talviuinti/","sectionId":"fi-stallorenin-avantouintipaikka-raasepori","checkedAt":"2027-01-01T19:25:00.000Z","digest":"3889b1c8a1f2dd479cf44867fc230e31f9c958c69af7cb3468e3478f7f3ce87c","scoped117Amenity":true,"negativeProofThrough":"2027-04-30","amenities":{"gym":false,"hotTub":false,"cafe":false},"amenityNotes":{"gym":"Stallörenin Simmis-uimalan nykyisessä tavallisessa talviuinnin sauna-, pesu- ja pukutilapalvelussa ei ole omaa omatoimikuntosalia. Alueen muut ulkoliikuntapalvelut ovat erillisiä.","hotTub":"Stallörenin Simmis-uimalan nykyisessä tavallisessa talviuinnin sauna- ja pesutilapalvelussa ei ole erillistä lämmintä poreallasta. Esteetön merivesiallas ja muut rannan uintipalvelut ovat erillisiä.","cafe":"Stallörenin Simmis-uimalan nykyisessä tavallisessa talviuinnin sauna- ja pukutilapalvelussa ei ole omaa kahvilapalvelua. Rannan ja venesataman erilliset ravintolat, kesäjäätelökioski ja muut palvelut eivät kuulu arvioon."}},
+    ]},
+
+  {"section":"fi-bodom-bar-sauna","name":"Bodom Bar & Sauna","code":"049","address":"Merituulentie 35, 02200 Espoo","website":"https://www.bodombar.com/","environment":"indoor",entries:[
+      // Municipal firsthand exact Bodom public cooling balcony and authorized operator-attributed booking terrace; current exact municipal 2026–27 holiday bulletin and
+      // official band-owner public site same venue, independent Jan2027 announced event at same address. Owner legacy direct site suspended, no closure/opening
+      // inference or clock change. https://saunat.co/saunatila/bodom-bar-sauna/ SHA 525c6f5339135b2932c1602fcdb720ddff7640d4c7b1e685d1b956e90ae26de4;
+      // https://www.visitespoo.fi/matkailija/nae-ja-koe/joulunaika/joulunajan-aukioloajat-2026-2027 SHA
+      // 3edc777567a0320ee5027780c911e42da861a70c16aefaae59dadd827f875e02; https://www.cobhc.com/new-page SHA
+      // 53aaf4bd4fa1495c5fc816ce370f44c18596920e56c3d77658a34a53b15ea4e2; https://ykkostyypit.fi/t/espoo-afterwork/ SHA
+      // f57bcaa331cb91843db524d600abf45980b0c5a69e1d590d247417d3aec71da4
+      {"url":"https://www.visitespoo.fi/en/visitor/see-do/activities/3-unique-sauna-experiences-espoo","sectionId":"fi-bodom-bar-sauna","checkedAt":"2027-01-01T19:37:00.000Z","digest":"bd9242078e33a9a4a9e579b0949f82c14b634d21307c3ba87d57592f1958b895","scoped118Positive":true,"positiveProofThrough":"2027-06-30","amenities":{"relaxArea":true},"amenityNotes":{"relaxArea":"Bodom Bar & Saunan yleisten saunojen yhteydessä on suuri ulkoparveke/terassi, jossa saunojat voivat vilvoitella. Erillistä yksityistilaisuuksien Backstage-oleskelutilaa ei ole arvioitu tavalliseen saunakäyntiin kuuluvaksi."}},
+    ]},
+  {"section":"fi-veneskosken-avantosauna","name":"Veneskosken avantosauna","code":"743","address":"Kuortaneentie 905, 60640 Isokoski","website":"https://veneskoski.fi/avantosauna/","environment":"outdoor",entries:[
+      // Exact current operator jointly lists quarry sauna/changing/laavu and separately relocated association gym; current season direct Oct3 2026 to Apr30 and
+      // dedicated gym page. Current municipality distinguishes exact quarry winter sauna from village gym and nearby separate Venestalo.
+      // https://veneskoski.fi/kuntosali/ SHA 3d384ed62a1b82ba0cadea3b7eccc083f6f0c9dbcac8f11f90953412f395dba0; https://veneskoski.fi/ajankohtaista/ SHA
+      // 426ecf3ca7ac64e56b68542e3bae598606939b7bc2625e9b31c5033999f5e2d9;
+      // https://www.seinajoki.fi/asukkaaksi/muutto-seinajoelle/asuinalueet/kyla-ja-kaupunginosatarinoita-avaruudesta/veneskoski-viitala-kylalla-rupatellaan-saunassa-yhdessa-tekemisessa-piilee-voima/
+      // SHA d7a794b22829b094b5142d3483a40955d433b151498359ee576e24dd86246e54
+      {"url":"https://veneskoski.fi/toiminta/","sectionId":"fi-veneskosken-avantosauna","checkedAt":"2027-01-01T19:37:00.000Z","digest":"fd5c550838ffce3eda940db81deed5ed44d08ae31a9ff0ea7b365187d97e905a","scoped118Amenity":true,"negativeProofThrough":"2027-04-30","amenities":{"gym":false},"amenityNotes":{"gym":"Veneskosken louhoksen tavallisessa yleisessä avantosauna- ja pukutilapalvelussa ei ole omaa omatoimikuntosalia. Saman yhdistyksen kuntosali toimii erillisessä Venestalon sivurakennuksessa osoitteessa Viitalantie 221; sen käyttöehdot tarkistettava erikseen."}},
+    ]},
+  {"section":"fi-kavalton-tilan-savusauna-kaarina","name":"Kavalton tilan savusauna ja avanto","code":"202","address":"Saapumisreitin piste: Kavaltontie 11, 21500 Piikkiö (savusauna noin 700 m eteenpäin)","website":"https://www.kavaltontila.com/avoimet-savusauna-avantouinti-illat-talvi-2027/","environment":"mixed","reservationOnly":true,entries:[
+      // Current direct exact both smoke saunas physically have covered cooling terraces; detailed owner premises and independent firsthand Matka maalle visit confirms
+      // both complete. Current Dec30 2026 updated owner programme https://www.kavaltontila.com/avoimet-savusauna-avantouinti-illat-talvi-2027/ announces Jan5–Mar16
+      // public sauna (no external booking token stored), no event selection or availability claim. https://www.kavaltontila.com/tilat/ SHA
+      // a0423b87d792b86257f6d7b651207fdd3e1647144ff33a50dded922c5fcaa81b; https://matkamaalle.fi/kavalton-tila-sydamellista-palvelua-kansallismaisemissa/ SHA
+      // 512d195e71fc23319f88899be837c185a5ed17414572e23eb6591a5d96826701
+      {"url":"https://www.kavaltontila.com/savusauna/","sectionId":"fi-kavalton-tilan-savusauna-kaarina","checkedAt":"2027-01-01T19:37:00.000Z","digest":"c8953453ca365f2f0a090e22481768731e812388911a8e547d37ec301daa3260","scoped118Positive":true,"positiveProofThrough":"2027-03-16","amenities":{"relaxArea":true},"amenityNotes":{"relaxArea":"Kavalton tilan molempien savusaunojen yhteydessä on katettu terassi saunan jälkeiseen vilvoitteluun. Tieto koskee ulko-oleskelualuetta; erillisten sisä- ja majoitustilojen käyttöä ei ole vahvistettu tavalliselle yleisövuorolle."}},
+    ]},
+  {"section":"fi-maskun-jaakarhut","name":"Maskun Jääkarhujen talviuintipaikka","code":"481","address":"Maskuntie 248, 21250 Masku","website":"https://www.maskunjaakarhut.fi/","environment":"outdoor",entries:[
+      // Current exact club all public compound buildings (old log sauna, Lumi trailer from 2024, Siiri supervision/pay, changing cabins and WC), explicit no showers;
+      // independent firsthand Apu same rental club property and distinct Saunaparoni private owner complete separate three private saunas/catering, owner prohibits
+      // bringing hot tubs due groundwater, not sole absence basis. https://www.apu.fi/artikkelit/maskussa-on-talviuintipaikka-johon-liittyy-spede-ja-lauri-torni SHA
+      // da1ba8c2c425aaf0faeccdf23c576ca85b0f411bc4de9ef620eeb1645aa79cec; https://www.saunaparoni.fi/ota-yhteytta SHA
+      // 1cd25e8162c389c5823ff673f60846886e27fb763a8c324a3ac34ba348911a96; https://www.saunaparoni.fi/saunat SHA
+      // 1bb7506dd1817fb5318528a15e67e57829e6bafcd78a9f3c29ab78556055dd60
+      {"url":"https://www.maskunjaakarhut.fi/seura/","sectionId":"fi-maskun-jaakarhut","checkedAt":"2027-01-01T19:37:00.000Z","digest":"4a32126a156ff5e3a1f66ca6df2f993d9fb16ec230aa714bfec98e17ef943369","scoped118Amenity":true,"negativeProofThrough":"2027-04-30","amenities":{"gym":false,"hotTub":false},"amenityNotes":{"gym":"Maskun Jääkarhujen nykyiseen tavalliseen talviuintisaunapalveluun kuuluvat saunat ja omat pukutilat, mutta ei omaa omatoimikuntosalia. Saunaparonin muut erilliset tilat ja ulkoilupalvelut eivät kuulu arvioon.","hotTub":"Maskun Jääkarhujen nykyisessä tavallisessa yleisessä kahden saunan talviuintipalvelussa ei ole erillistä lämmintä poreallasta. Uinti tapahtuu luonnonvedessä; erikseen vuokrattavien muiden tilojen palveluja ei arvioida."}},
     ]},
 
 ];

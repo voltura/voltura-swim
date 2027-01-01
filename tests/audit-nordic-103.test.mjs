@@ -1,3 +1,4 @@
+import {migrateNordicSite} from "../scripts/nordic-site-moves.mjs";
 import { isDeepStrictEqual } from "node:util";
 import { createHash } from "node:crypto";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
@@ -155,6 +156,22 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
         assert.deepEqual(section,old);
         assert.ok(applyJessheimLocation(draft,section,entry,observed));
         assert.equal(section.address,"Kanalvegen 100, 2069 Jessheim");
+      }
+      if(review.norwegianScoped118){
+        assert.equal(seed.market,"no");assert.equal(section.id,"no-kippermoen-idrettssenter");
+        assert.equal(section.website,"https://www.fritidivefsn.no/aktivitet/svommehall/");
+        const old=structuredClone(section),receipt={url:review.url,checkedAt:review.checkedAt};
+        assert.equal(recordNordicVisitorFacts(section,review,receipt),false);assert.deepEqual(section,old);
+        assert.ok(migrateNordicSite(seed.market,draft,section,entry,observed));
+        assert.equal(section.website,"https://kippermoen.no/");
+        assert.ok(isNordicReviewDestination(seed.market,draft,section,entry,review,observed));
+        assert.ok(nordicReviewedArticles(seed.market,draft,observed,true).some(p=>p.rules.includes(review)));
+        const prior=structuredClone(section);assert.ok(recordNordicVisitorFacts(section,review,receipt));
+        prior.amenities.gym={available:false,source:receipt,validTo:"2027-06-30",guidance:review.amenityGuidance.gym};
+        assert.deepEqual(section,prior);assert.equal(recordNordicVisitorFacts(section,review,receipt),false);
+        section.amenities.gym={available:true,source:{url:"https://example.test/independent-gym",checkedAt:observed}};
+        const independent=structuredClone(section);assert.equal(recordNordicVisitorFacts(section,review,receipt),false);assert.deepEqual(section,independent);
+        continue;
       }
       assert.equal(section.website, review.website ?? review.url);
       assert.equal(new URL(review.url).protocol, "https:");
@@ -392,6 +409,12 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           assert.equal(review.danishScopedPhysical115ValidTo,section.id==="dk-herfoelge-svoemmehal"?"2027-05-31":"2027-06-30");
           assert.equal(review.until,review.danishScopedPhysical115ValidTo+"T22:00:00Z");
         }
+        if(review.danishScopedPhysical118ValidTo!==undefined){
+          assert.ok(["dk-hinnerupbadet.hotTub","dk-alhede-hallernes-svoemmehal.hotTub","dk-skals-idraetscenter.hotTub","dk-vestamager-svoemmehal.hotTub","dk-greve-svoemmehal.hotTub","dk-kastrup-svoemmehal.hotTub","dk-egtved-svoemmehal.hotTub","dk-dgi-huset-vordingborg.hotTub","dk-ulfborg-svoemmehal.hotTub","dk-vestbad-friluftsbad.hotTub","dk-maglegaardsbadet.hotTub"].includes(name));
+          assert.ok(review.absent.includes(key));
+          assert.equal(review.danishScopedPhysical118ValidTo,section.id==="dk-greve-svoemmehal"?"2027-04-30":"2027-06-30");
+          assert.equal(review.until,review.danishScopedPhysical118ValidTo+"T22:00:00Z");
+        }
         if(review.danishScopedPhysical117ValidTo!==undefined){
           assert.ok(["dk-spektrum-odder-svoemmehal.hotTub","dk-flintholm-svoemmehal.hotTub","dk-frederikssund-svoemmehal.hotTub","dk-ringsted-svoemmeland.hotTub","dk-tilst-skole-svoemmehal.hotTub","dk-dragoer-svoemmehal.hotTub"].includes(name));
           assert.ok(review.absent.includes(key));
@@ -594,6 +617,7 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           ...(review.danishScopedPhysical115ValidTo&&{validTo:review.danishScopedPhysical115ValidTo}),
           ...(review.danishScopedPhysical116ValidTo&&{validTo:review.danishScopedPhysical116ValidTo}),
           ...(review.danishScopedPhysical117ValidTo&&{validTo:review.danishScopedPhysical117ValidTo}),
+          ...(review.danishScopedPhysical118ValidTo&&{validTo:review.danishScopedPhysical118ValidTo}),
           ...(review.danishScopedPhysical110ValidTo&&{validTo:"2027-06-30"}),
           ...(review.sofiebadetScopeValidTo&&{validTo:"2027-06-30"}),
           ...(review.norwegianCoolPoolValidTo && {validTo:"2027-06-30"}),

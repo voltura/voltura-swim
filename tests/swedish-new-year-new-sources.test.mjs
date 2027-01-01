@@ -76,7 +76,7 @@ test("Herrgårdsvillan's own gym evidence is attached only to the private-relax 
   assert.equal(wrong.gym.available, null);
 });
 
-test("New spa food sources keep same-facility and exact package scope; daily browser cache never renews a stamp", async () => {
+test("New spa bar and package sources keep visitor notes without an unsupported café; daily browser cache never renews a stamp", async () => {
   const cases = [
     ["hotell-havsbaden-grisslehamn", "https://hotellhavsbaden.se/spa/spabaren", "Spabaren | Hotell Havsbaden Grisslehamn",
       '<h1>Spabarenrefections &amp; snacks</h1><p>Mackor, sallader, snacks, drinkar och smoothies — serverat mitt i spaupplevelsen. Slå dig ner mellan baden och unna dig en paus.</p><p>I Spabaren möts härliga smaker och avkoppling. Här hittar du allt från räkmacka och charkbricka till handgjorda drinkar, smoothies från SoGoNice och ett noggrant utvalt vinurval. Allt serveras direkt i spat så du kan njuta utan att kläs om.</p>', true],
@@ -92,26 +92,57 @@ test("New spa food sources keep same-facility and exact package scope; daily bro
       '<main><h1>Vibe Gym</h1><p>Byt vardagstempo mot hotellkänsla, spa och middag mitt i veckan. Skyline Weekday passar dig som vill checka in, träna i Vibe Gym, varva ner i Spa Club Lagoon och avsluta dagen med en 3-rätters middag på Pub 1803.</p></main>'],
   ];
   for (const [id, url, title, body, daily, canonical = url] of cases) {
+    const venue = venues.find(v => v.id === id);
     const input = fake(id);
+    const retired = ["hotell-havsbaden-grisslehamn", "sense-spa-lulea", "the-winery-hotel-rooftop-pool"].includes(id);
+    if (retired) {
+      Object.assign(input,{name:venue.name,operator:venue.operator,municipalityCode:venue.municipalityCode});
+      Object.assign(input.sections[0],{name:venue.name,address:venue.address,website:venue.url,environment:venue.environment,
+        pools:[{name:"Bassäng",kind:"leisure"}]});
+    }
     input.sections[0].amenities.cafe = { available: null };
     const ok = async target => { assert.equal(target, url); return page(canonical, title, body); };
     const result = (await collectVerifiedSwedishFilters(input, undefined, stamp, ok, soft, today)).sections[0];
-    if(["strand-hotel-visby-relax","riverton-serenity-spa","carlia-spa-club-lagoon"].includes(id)){
-      assert.equal(result.amenities.cafe.available,null);
-      assert.match(result.visit.notes.join(" "),/förbokad konferens|Afternoon Tea|Skyline Weekday/);
-      assert.equal(result.visit.links[0].url,url);
-    }else assert.deepEqual(result.amenities.cafe, { available: true, source: { url, checkedAt: stamp } }, id);
+    assert.equal(result.amenities.cafe.available,null,id);
+    assert.match(result.visit.notes.join(" "),/spabar|relaxloungen|Rooftop Bar|förbokad konferens|Afternoon Tea|Skyline Weekday/u);
+    assert.ok(result.visit.links.some(l => l.url === url));
     const foreign = async () => page("https://example.test/", title, body);
     assert.equal((await collectVerifiedSwedishFilters(input, undefined, stamp, foreign, soft, today)).sections[0].amenities.cafe.available, null, id);
-    if (daily) {
+    if (retired) {
+      const prior = structuredClone(result);
+      prior.amenities.cafe = {available:true,source:{url,checkedAt:stamp}};
+      const old = {...input,sections:[prior]}, now = "2027-01-01T20:00:00Z";
       const calls = [], offline = async src => { calls.push(src); throw Error("offline"); };
-      const now = "2027-01-01T20:00:00Z";
-      const cached = (await collectVerifiedSwedishFilters(input, result, now, offline, soft, today)).sections[0];
-      assert.deepEqual(calls, [], id);
-      assert.deepEqual(cached.amenities.cafe.source, result.amenities.cafe.source);
-      const expired = (await collectVerifiedSwedishFilters(input, result, "2027-01-02T00:00:00Z", offline, soft, "2027-01-02")).sections[0];
-      assert.deepEqual(calls, [url], id);
-      assert.deepEqual(expired.amenities.cafe.source, result.amenities.cafe.source);
+      const repaired = (await collectVerifiedSwedishFilters(old,prior,now,offline,soft,today)).sections[0];
+      assert.deepEqual(repaired.amenities.cafe,{available:null},id);
+      assert.deepEqual(repaired.visit,prior.visit);
+      assert.deepEqual(repaired.sources.visit,prior.sources.visit);
+      assert.deepEqual(repaired.pools,prior.pools);
+      const expected = {...prior.amenities,cafe:{available:null}};
+      const late = await refreshSpaAmenities(repaired,prior,{...venue,spaAmenityPages:venue.spaAmenityPages??[]},offline,soft,now);
+      assert.deepEqual(late,expected,id);
+      const wrong = {...old,sections:[{...prior,address:"Fel adress"}]};
+      assert.equal((await collectVerifiedSwedishFilters(wrong,prior,now,offline,soft,today)).sections[0].amenities.cafe.available,true);
+      for(const available of [true,false]){
+        const cafe={available,source:{url:"https://example.test/actual-cafe",checkedAt:stamp}};
+        const independent={...prior,amenities:{...prior.amenities,cafe}};
+        const inCurrent=await collectVerifiedSwedishFilters({...old,sections:[independent]},prior,now,offline,soft,today);
+        assert.deepEqual(inCurrent.sections[0].amenities.cafe,cafe);
+        const inPrevious=await collectVerifiedSwedishFilters(input,independent,now,offline,soft,today);
+        assert.deepEqual(inPrevious.sections[0].amenities.cafe,cafe);
+      }
+      const newer={...prior,amenities:{...prior.amenities,cafe:{available:true,source:{url,checkedAt:now}}}};
+      assert.deepEqual((await collectVerifiedSwedishFilters({...old,sections:[newer]},prior,now,offline,soft,today)).sections[0].amenities.cafe,newer.amenities.cafe);
+      if (daily) {
+        const cacheCalls=[], unavailable=async src => { cacheCalls.push(src); throw Error("offline"); };
+        const cached = (await collectVerifiedSwedishFilters(input, repaired, now, unavailable, soft, today)).sections[0];
+        assert.deepEqual(cacheCalls.filter(src=>src===url), [], id);
+        assert.deepEqual(cached.sources.visit, result.sources.visit);
+        const expired = (await collectVerifiedSwedishFilters(input, repaired, "2027-01-02T00:00:00Z", unavailable, soft, "2027-01-02")).sections[0];
+        assert.deepEqual(cacheCalls.filter(src=>src===url), [url], id);
+        assert.deepEqual(expired.sources.visit, result.sources.visit);
+        assert.deepEqual(expired.amenities.cafe,{available:null});
+      }
     }
   }
 });

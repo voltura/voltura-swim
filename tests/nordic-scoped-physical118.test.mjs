@@ -1,0 +1,75 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import isCatalogueSeed from "../public/pilots/is/catalog.v1.json" with {type:"json"};
+import axCatalogueSeed from "../public/pilots/ax/catalog.v1.json" with {type:"json"};
+import {nordicScopedPhysical118Reviews as rules} from "../scripts/nordic-scoped-physical118.mjs";
+import {recordNordicVisitorFacts,applyNordicVisitorReview} from "../scripts/nordic-reviewed-visitor-facts.mjs";
+import {nordicReviewedArticles} from "../scripts/nordic-reviewed-articles.mjs";
+import {collectionHealth} from "../scripts/collection-health.mjs";
+import {isCatalogue} from "../src/catalogue-schema.mjs";
+const now="2027-01-01T20:30:00Z";
+const market=r=>r.sectionId.split("-")[0];
+const catalogue=r=>market(r)==="is"?isCatalogueSeed:axCatalogueSeed;
+const seed=r=>structuredClone(catalogue(r).facilities.find(f=>f.id===r.sectionId));
+const source=r=>({url:r.url,checkedAt:r.checkedAt});
+for(const r of rules){
+  const keys=Object.keys(r.amenities),late=r.until;
+  test(r.sectionId+" scoped physical "+keys.join(", "),async()=>{
+    const f=seed(r),s=f.sections[0],before=structuredClone(s),cat={...catalogue(r),facilities:[f]};
+    const pre=await collectionHealth(cat,new Date(now));
+    for(const k of keys)assert.ok(pre.queue.some(q=>q.section===s.id&&q.field===k),k);
+    assert.ok(recordNordicVisitorFacts(s,r,source(r)));
+    for(const k of keys)assert.deepEqual(s.amenities[k],{available:!r.absent?.includes(k),source:source(r),validTo:r.validTo,guidance:r.amenityGuidance[k]});
+    const unchanged=structuredClone(s);
+    for(const k of keys){if(before.amenities[k]===undefined)delete unchanged.amenities[k];else unchanged.amenities[k]=before.amenities[k];}
+    if(r.note){
+      assert.deepEqual(s.visit.notes,[...before.visit.notes,r.note]);
+      assert.deepEqual(s.visit.links,[...before.visit.links,{url:r.url,title:r.visitLinkTitle}]);
+      unchanged.visit=before.visit;
+    }
+    assert.deepEqual(unchanged,before);
+    assert.ok(isCatalogue(cat));
+    const post=await collectionHealth(cat,new Date(now)),expired=await collectionHealth(cat,new Date(late));
+    for(const k of keys){
+      assert.ok(!post.queue.some(q=>q.section===s.id&&q.field===k),k);
+      assert.ok(expired.queue.some(q=>q.section===s.id&&q.field===k),k);
+    }
+    const exact=seed(r),section=exact.sections[0];
+    assert.ok(applyNordicVisitorReview(market(r),exact,section,{facility:exact,section},now));
+    for(const k of keys)assert.deepEqual(section.amenities[k],s.amenities[k]);
+    const pages=nordicReviewedArticles(market(r),exact,now,true).filter(p=>p.rules.includes(r));
+    assert.equal(pages.length,1);assert.ok(keys.every(k=>pages[0].keys.includes(k)));
+    assert.ok(pages[0].rules.every(other=>other.digest===r.digest));
+    assert.ok(!nordicReviewedArticles(market(r),exact,late,true).some(p=>p.rules.includes(r)));
+  });
+  test(r.sectionId+" scope, independent evidence and expiry "+keys.join(", "),()=>{
+    for(const alter of [
+      s=>s.address="Other address",s=>s.name="Other venue",s=>s.website="https://example.com/",
+      s=>s.reservationOnly=!s.reservationOnly,s=>s.poolCount=99,s=>s.pools.push({name:"Other basin"}),
+      s=>s.environment="different",
+    ]){
+      const s=seed(r).sections[0];alter(s);const b=structuredClone(s);
+      assert.ok(!recordNordicVisitorFacts(s,r,source(r)));assert.deepEqual(s,b);
+    }
+    const original=seed(r).sections[0],base=structuredClone(original);
+    for(const [review,proof] of [[{...r,digest:"0".repeat(64)},source(r)],
+      [r,{url:"https://example.com/other",checkedAt:r.checkedAt}],
+      [r,{url:r.url,checkedAt:late}],[r,{url:r.url,checkedAt:"2026-12-31T00:00:00Z"}]]){
+      assert.ok(!recordNordicVisitorFacts(original,review,proof));assert.deepEqual(original,base);
+    }
+    for(const replacement of [{available:true,source:{url:"https://example.com/new",checkedAt:now}},
+      {available:false,source:{url:"https://example.com/new",checkedAt:now}},
+      {available:null,source:{url:"https://example.com/new",checkedAt:now}}]){
+      const current=seed(r).sections[0];for(const k of keys)current.amenities[k]=structuredClone(replacement);
+      const b=structuredClone(current);
+      assert.equal(recordNordicVisitorFacts(current,r,source(r)),Boolean(r.note));
+      assert.deepEqual(current.amenities,b.amenities);
+      if(r.note)current.visit=b.visit;
+      assert.deepEqual(current,b);
+      assert.ok(!recordNordicVisitorFacts(current,r,{url:r.url,checkedAt:late}));
+    }
+    const f=seed(r),section=f.sections[0];
+    applyNordicVisitorReview(market(r),f,section,{facility:f,section},late);
+    for(const k of keys)assert.equal(section.amenities[k]?.available??null,null);
+  });
+}

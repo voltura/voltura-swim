@@ -11,7 +11,7 @@ import {documentedAmenity} from "../src/model.ts";
 const ids=["no-kulturbadet-sandnessjoen","no-boler-bad","no-kjenn-folkebad","no-fjellhamar","no-nannestad-svommehall","no-ulsteinbadet","no-toyenbadet"];
 const source=r=>({url:r.url,checkedAt:r.checkedAt});
 const target=(c,id)=>c.facilities.find(f=>f.id===id).sections[0];
-const before="2027-01-01T19:21:29.000Z",at="2027-01-01T20:30:00.000Z";
+const before="2027-01-01T19:21:29.000Z",at="2027-01-01T19:45:00.000Z";
 const expected=r=>({available:false,source:source(r),validTo:"2027-06-30",guidance:r.amenityGuidance.gym});
 async function verify(c){
  assert.deepEqual(norwegianPublicGym117Reviews.map(r=>r.sectionId).sort(),[...ids].sort());

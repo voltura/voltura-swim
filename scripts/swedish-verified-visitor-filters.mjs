@@ -140,7 +140,8 @@ const vocoSpa = {
 };
 const reviewedEntries = [
   ["hotell-havsbaden-grisslehamn", [
-    { key: "cafe", url: "https://hotellhavsbaden.se/spa/spabaren", render: true, cacheDaily: true,
+    { retiredCafe: { name: "Hotell Havsbaden i Grisslehamn", operator: "Hotell Havsbaden", code: "0188", address: "Skatuddsvägen 18", environment: "mixed", site: "https://hotellhavsbaden.se/spa" },
+      url: "https://hotellhavsbaden.se/spa/spabaren", render: true, cacheDaily: true,
       region: "body", title: "Spabarenrefections & snacks", pageTitle: "Spabaren | Hotell Havsbaden Grisslehamn", rowSelector: "p",
       proof: [/^Mackor, sallader, snacks, drinkar och smoothies — serverat mitt i spaupplevelsen[.] Slå dig ner mellan baden och unna dig en paus[.]$/u,
         /^I Spabaren möts härliga smaker och avkoppling[.].+Allt serveras direkt i spat så du kan njuta utan att kläs om[.]$/u],
@@ -148,14 +149,16 @@ const reviewedEntries = [
       linkTitle: "Havsbadens spabar och meny" },
   ]],
   ["sense-spa-lulea", [
-    { key: "cafe", url: "https://sensespa.se/en", render: true, cacheDaily: true,
+    { retiredCafe: { name: "Sense Spa Luleå", operator: "Clarion Hotel Sense", code: "2580", address: "Skeppsbrogatan 34", environment: "indoor", site: "https://www.strawberry.se/spa/sverige/lulea/sense-spa/" },
+      url: "https://sensespa.se/en", render: true, cacheDaily: true,
       title: "Sense Spa", pageTitle: "Sense Spa Luleå | Day spa with relaxation pool, saunas and lounge", rowSelector: "p,li",
       proof: [/^Rest with a view over Luleå[.] Fruit and water are provided, and the bar serves smoothies, cava and beer[.]$/u],
       note: "Sense Spa erbjuder frukt och vatten i relaxloungen samt en bar med bland annat smoothies. Kontrollera serveringstider.",
       linkTitle: "Sense Spas relaxlounge och bar" },
   ]],
   ["the-winery-hotel-rooftop-pool", [
-    { key: "cafe", url: "https://www.thewineryhotel.se/wine-food/rooftop-bar", region: "body",
+    { retiredCafe: { name: "The Winery Hotel Rooftop Pool", operator: "The Winery Hotel", code: "0184", address: "Rosenborgsgatan 20", environment: "outdoor", site: "https://www.thewineryhotel.se/besok/pool" },
+      url: "https://www.thewineryhotel.se/wine-food/rooftop-bar", region: "body",
       title: "WINERY ROOFTOP BAR", pageTitle: "Winery Rooftop Bar | The Winery Hotel", rowSelector: "p",
       proof: [/^Här kan du njuta av ett glas vin, framställt i hotellets vineri i lobbyn eller på den egna toskanska vingården Terreno, medan du ser solen gå ner över hustaken[.] I takbaren serveras även utvalda drinkar, öl, cider, goda alkoholfria drycker och lättare mat[.]/u,
         /^Poolen är enbart öppen för hotellets gäster[.] Det bästa sättet att njuta av vår rooftop pool är därför att checka in och göra besöket till en hotellvistelse[.]/u],
@@ -1298,11 +1301,42 @@ export async function collectVerifiedSwedishFilters(facility, previous, stamp, f
   for (const rule of rules) {
     if (rule.destination && (facility.operator !== "First Camp" ||
         !base.website?.startsWith("https://firstcamp.se/destinationer/" + rule.destination + "/"))) continue;
+    // The three former café keys were justified only by named bars or
+    // refreshments, not a dedicated café. Retire only the exact old receipt;
+    // a different current/previous source (or genuinely newer evidence) wins.
+    let retiredNoteSource;
+    if (rule.retiredCafe) {
+      const r = rule.retiredCafe;
+      const fits = item => item?.id === facility.id && item.name === r.name && item.address === r.address &&
+        item.website === r.site && item.environment === r.environment;
+      if (facility.name !== r.name || facility.operator !== r.operator || facility.municipalityCode !== r.code || !fits(base)) continue;
+      const receipt = item => {
+        const source = item?.sources?.visit;
+        return fits(item) && source?.url === rule.url && Number.isFinite(Date.parse(source.checkedAt)) &&
+          Date.parse(source.checkedAt) <= Date.parse(stamp) && item.visit?.notes.includes(rule.note) &&
+          item.visit.links.some(link => link.url === rule.url && link.title === rule.linkTitle) ? source : undefined;
+      };
+      retiredNoteSource = receipt(previous);
+      const old = fits(previous) ? previous.amenities?.cafe : undefined;
+      const current = section.amenities?.cafe;
+      const owned = (value, proof) => value?.available === true && proof && value.source?.url === proof.url &&
+        value.source.checkedAt === proof.checkedAt;
+      const oldOwned = owned(old, retiredNoteSource);
+      const currentOwned = owned(current, receipt(section)) || oldOwned && owned(current, retiredNoteSource);
+      const independent = value => typeof value?.available === "boolean" && value.source?.url &&
+        Number.isFinite(Date.parse(value.source.checkedAt));
+      const unknown = current?.available == null && !current?.source;
+      const preserved = !oldOwned && independent(old) ? old : undefined;
+      const next = currentOwned || unknown && oldOwned ? preserved ?? { available: null } : unknown ? preserved : undefined;
+      if (next) section = { ...section, amenities: { ...section.amenities, cafe: next } };
+    }
     // Render the two exact client-side menu sources only when their prior
-    // independently verified evidence is due. Reuse the original timestamp.
+    // independently verified evidence is due. After retiring the old café
+    // key the same note receipt, not a new fact timestamp, remains the cache.
     const priorValue = previous?.id === base.id ? previous.amenities?.[rule.key] : undefined;
-    const age = Date.parse(stamp) - Date.parse(priorValue?.source?.checkedAt);
-    const cached = rule.cacheDaily && priorValue?.available === true && priorValue.source?.url === rule.url &&
+    const cacheSource = retiredNoteSource ?? (priorValue?.available === true ? priorValue.source : undefined);
+    const age = Date.parse(stamp) - Date.parse(cacheSource?.checkedAt);
+    const cached = rule.cacheDaily && cacheSource?.url === rule.url &&
       age >= 0 && age < 23 * 60 * 60_000 && previous?.visit?.notes.includes(rule.note) &&
       previous.visit.links.some(link => link.url === rule.url);
     const checked = cached ? undefined : await tryOptional(rule.url, async () => {
