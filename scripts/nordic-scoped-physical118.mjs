@@ -447,6 +447,54 @@ export const nordicScopedPhysical118Reviews=[
     amenityGuidance:{gym:"Gröna Uddens två privat bokade strandbastubyggnader på den egna bryggan har bastu, ombyte och dusch, inte särskild träningslokal. Detta gäller bara bastubyggnaderna med brygga, inte campingens övriga aktiviteter.",hotTub:"Gröna Uddens strandbastur erbjuder naturliga bad i havet från bryggan, men ingen separat uppvärmd badtunna inom den privat bokade bastuprodukten. Inga uppgifter om badsäkerhet, vattentemperatur eller annan badanläggning."},
   },
 
+
+  // 128 Adlon: dedicated current hotel wet department, two saunas,
+  // one ordinary indoor pool and lounge, with independent current
+  // travel-partner room inventory and exact address corroboration.
+  // Swedish owner https://www.alandhotels.fi/sv/hotell-adlon/bastu-pool
+  // 2027-01-01 23:28:23.980Z SHA20335e9985a33e3eec8f59ecaee2e52f8405a9f1794cfc78fa691ddb998fc0c3.
+  // Independent room description https://www.imt.fi/maarianhamina/hotellit/hotelli-adlon/
+  // 23:28:24.846Z SHAad29f81916cd5976d91dc97add5d8b13779aa0f5575dc8a98d3e404207cae009
+  // names exact two saunas, one pool, lounge and separate named pizzeria.
+  // Its address differs; no transfer. Two exact current partners confirm
+  // Hamngatan 11 and named hotel/wet products:
+  // https://book.visitaland.com/en/hotel-adlon 23:28:24.971Z
+  // SHA6874eda0cf239d10ab552fe4f8cde2b69c8a65d0b6cd4d49c7d79607ca4a286c
+  // https://destination.eckerolinjen.se/sv/hotell-adlon 23:28:25.107Z
+  // SHA48e3b3fda8646ab8977bdb229e299ae812e50b5a27159ff98d03bab83b88b197.
+  {
+    sectionId:"ax-hotell-adlon",
+    destination:["Hotell Adlon – bastu och pool","Ålandhotels","478","Hotell Adlon – bastu och pool","Hamngatan 11, 22100 Mariehamn","indoor",true],
+    website:"https://www.alandhotels.fi/sv/hotell-adlon/bastu-pool",
+    url:"https://www.alandhotels.fi/en/hotel-adlon/sauna-pool",
+    checkedAt:"2027-01-01T23:28:24.046Z",digest:"72cfceffca69be4f6d28a104cb41739479d1b274bbc9720b6e85e825d589c041",
+    poolNames:["Inomhuspool"],scopedPhysical118:true,validTo,until,
+    prior:{gym:blank,hotTub:blank},absent:["gym","hotTub"],
+    amenities:{gym:"two saunas and lounge area",hotTub:"swimming in the pool"},
+    amenityGuidance:{gym:"Hotell Adlons avgränsade bastu- och poolavdelning har två bastur, en inomhuspool och lounge, inte ett särskilt gym inom denna avdelning. Detta gäller inte hotellets övriga lokaler eller aktiviteter.",hotTub:"Bastu- och poolavdelningen på Hotell Adlon har två bastur, en ordinarie inomhuspool och lounge, ingen separat uppvärmd badtunna. Dagsbesök ska bokas; uppgiften är inte en garanti om tillgång eller öppettider."},
+  },
+  // 128 Savoy: operator dedicated pool/sauna/Gillestugan, independently
+  // Viking Line current exact whole named wet department:
+  // https://www.vikingline.se/destinationer/aland/hotell/hotell-savoy/
+  // 2027-01-01 23:28:25.361Z SHA0575d75d62a15c5ca9d449581556150a76ee55aa231b411f3cbdb3a1bc834899
+  // names one sauna, pool, lounge and exact address Nygatan 12;
+  // old 2026 hours not transferred. Current Swedish owner
+  // https://www.alandhotels.fi/sv/hotell-savoy/bastu-pool 23:28:25.144Z
+  // SHAd66568a1de16f677483694058af9cd5a8e975a7df10889a9a1dffd11a4babc93
+  // and current independent DMO https://book.visitaland.com/en/hotel-savoy
+  // 23:28:25.450Z SHA8dd3c54235c7f5f67232fab949fb13636a457085b38781c25cb12e177bbfd229.
+  {
+    sectionId:"ax-hotell-savoy",
+    destination:["Hotell Savoy – bastu och pool","Ålandhotels","478","Hotell Savoy – bastu och pool","Nygatan 12, 22100 Mariehamn","indoor",true],
+    website:"https://www.alandhotels.fi/sv/hotell-savoy/bastu-pool",
+    url:"https://www.alandhotels.fi/en/hotel-savoy/sauna-pool",
+    checkedAt:"2027-01-01T23:28:25.177Z",digest:"3e0a7be5c8213eb4e82316b50e3247f1a20c035ec769b0e98a3c17373db9d8e2",
+    poolNames:["Inomhuspool"],scopedPhysical118:true,validTo,until,
+    prior:{gym:blank,hotTub:blank},absent:["gym","hotTub"],
+    amenities:{gym:"Then relax in the lounge we call Gillestugan.",hotTub:"cooling dip in the pool"},
+    amenityGuidance:{gym:"Hotell Savoys avgränsade bastu- och poolavdelning består av bastu, en inomhuspool och loungen Gillestugan, inte ett särskilt gym inom denna avdelning. Detta gäller inte andra hotell eller aktiviteter.",hotTub:"Hotell Savoys bastu- och poolavdelning har bastu och vanlig inomhuspool samt Gillestugan, ingen separat uppvärmd badtunna. Avdelningen hålls öppen endast när hotellet är bemannat. Kontrollera tillgång vid bokning; uppgiften överförs inte till Hotell Pommern."},
+  },
+
 ];
 const byId=Map.groupBy(nordicScopedPhysical118Reviews,r=>r.sectionId);
 export function recordNordicScopedPhysical118(section,review,source){
