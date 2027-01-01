@@ -8,7 +8,8 @@ import {applyReviewedSections} from "../scripts/nordic-reviewed-sections.mjs";
 import {collectionHealth} from "../scripts/collection-health.mjs";
 import {validateMarketCatalogue} from "../scripts/market-catalogue.mjs";
 import {documentedAmenity} from "../src/model.ts";
-const before="2027-01-01T19:51:50Z",at="2027-01-01T21:00:00Z";
+// Isolate the exact Kippermoen edition before later independent scopes.
+const before="2027-01-01T19:51:50Z",at="2027-01-01T19:52:10Z";
 const target=(c,id)=>c.facilities.find(f=>f.id===id).sections[0],source=r=>({url:r.url,checkedAt:r.checkedAt});
 async function verify(c){
  assert.deepEqual(norwegianScoped118Reviews.map(r=>[r.sectionId,...Object.keys(r.amenities)]),[["no-kippermoen-idrettssenter","gym"]]);

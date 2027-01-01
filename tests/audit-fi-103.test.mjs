@@ -522,6 +522,21 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
           assert.deepEqual(section.amenities.gym,{available:null});
           continue;
         }
+        if(section.id==="fi-aisti-sauna-spa"&&key==="divingTower"&&expected.spaPhysical121Extra===true){
+          // This historical geometry-only fixture intentionally removes
+          // the independent original pool temperature. The precise current
+          // tower scope must not apply until that complete prior is present;
+          // the dedicated spa-towers test exercises both current layouts.
+          assert.deepEqual(section.pools,[{name:"Lämmitetty ulkoallas",kind:"leisure",length:8,width:4}]);
+          assert.deepEqual(section.sources.poolMeasurements,{url:"https://hmpools.fi/referenssi/lehmonkarki-resort/",checkedAt:"2027-01-01T09:26:39.767Z"});
+          assert.deepEqual(section.amenities.divingTower,{available:null});
+          continue;
+        }
+        if(key==="divingTower"&&(expected.spaPhysical121Extra===true||expected.spaPhysical121==="xoTower")){
+          assert.equal(section.amenities[key].available,false,section.id);
+          assert.deepEqual(section.amenities[key],{available:false,source:{url:expected.url,checkedAt:expected.checkedAt},validTo:"2027-06-30",note:expected.amenityNotes[key]},section.id);
+          continue;
+        }
         assert.equal(section.amenities[key].available, expected.amenities[key], section.id);
         assert.equal(section.amenities[key].note, expected.amenityNotes?.[key], section.id);
         assert.equal(section.amenities[key].guidance, key === "classes" ? expected.classGuidance : expected.amenityNotes?.[key], section.id);
