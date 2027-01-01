@@ -44,6 +44,8 @@ import { load } from "cheerio";
 import { municipalAccordionRows } from "./municipal-accordion.mjs";
 import { bookVisitProductRows } from "./swedish-day-pass-hours.mjs";
 import { collectVerifiedWater } from "./swedish-verified-water.mjs";
+import { collectBadcenterDepth } from "./swedish-badcenter-depth.mjs";
+import { collectFilbornaWater } from "./swedish-filborna-water.mjs";
 import { collectVitaNetworkWater } from "./swedish-pool-network-water.mjs";
 import { collectMossebergWater, collectSnackvikenWater } from "./swedish-dated-spa-water.mjs";
 import { collectDaftoMainGeometry } from "./swedish-dafto-main-geometry.mjs";
@@ -1161,6 +1163,8 @@ export async function collectVerifiedSwedishFilters(facility, previous, stamp, f
   facility = await collectAskimCompetitionNotice(facility, previous, stamp, today, fetchOfficial, tryOptional);
   facility = await collectUppsalaLiftNotice(facility, previous, stamp, today, fetchOfficial, tryOptional);
   facility = await collectVerifiedWater(facility, previous, stamp, fetchOfficial, tryOptional, confirmed);
+  facility = await collectBadcenterDepth(facility, previous, stamp, fetchOfficial, tryOptional);
+  facility = await collectFilbornaWater(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectDjuronasetInventory(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectLognasInventory(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectSanktJorgenPoolWater(facility, previous, stamp, fetchOfficial, tryOptional);

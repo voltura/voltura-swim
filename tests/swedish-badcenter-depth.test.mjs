@@ -1,0 +1,31 @@
+import assert from "node:assert/strict";
+import {test} from "node:test";
+import {collectBadcenterDepth,verifyBadcenterDepth} from "../scripts/swedish-badcenter-depth.mjs";
+const id="badcenter-norrkoping",name="Badcenter – Norrköping",site="https://badcenter.se/bassanger",aqua="https://badcenter.se/vattengympa",adult="https://badcenter.se/vuxensimskola",now="2027-01-01T15:30:00Z";
+const address="Badcenter, Lindövägen 17, 602 28 Norrköping";
+const pages={[aqua]:["Vattengympa i Norrköping – 33° varm bassäng | Badcenter","Vattengympa i Norrköping – effektiv och skonsam träning i varmt vatten","Vattendjupet i vår bassäng varierar mellan cirka 125 och 150 cm."],[adult]:["Vuxensimskola i Norrköping – lär dig simma som vuxen | Badcenter","Vuxensimskola i Norrköping – lär dig simma i varmt vatten","Bassängdjup 125–150 cm Djupet varierar, så alla kan inte bottna överallt."]};
+const html=(u,change)=>'<html><head><title>'+pages[u][0]+'</title><link rel="canonical" href="'+u+'"></head><body><main><h1>'+pages[u][1]+'</h1><p>'+address+'</p><p>'+(change??pages[u][2])+'</p></main></body></html>';
+const read=async u=>html(u),attempt=async(_name,fn)=>{try{return await fn()}catch{return undefined;}};
+const f=()=>({id,name,operator:"Badcenter i Norrköping AB",municipalityCode:"0581",sections:[{id,name,website:site,address:"Lindövägen 17",environment:"indoor",pools:[{name:"Varmvattenbassäng",kind:"teaching",temperatureApproximate:33,temperatureSource:{url:site,checkedAt:now}}],sources:{facts:{url:site,checkedAt:now}},amenities:{gym:{available:null}},visit:{notes:["Annan uppgift"],links:[]}}]});
+test("two exact current owner programme pages confirm only approximate warm pool depth",async()=>{
+ assert.equal(verifyBadcenterDepth(html(aqua),0),true);
+ assert.equal(verifyBadcenterDepth(html(adult),1),true);
+ assert.equal(verifyBadcenterDepth(html(aqua).replace(address,"Annan gata"),0),false);
+ assert.equal(verifyBadcenterDepth(html(adult,"Bassängdjup 125–160 cm"),1),false);
+ const x=f(),out=await collectBadcenterDepth(x,undefined,now,read,attempt),s=out.sections[0];
+ assert.deepEqual(s.pools[0].depth,[1.25,1.5]);assert.equal(s.pools[0].length,undefined);
+ assert.equal(s.pools[0].temperatureApproximate,33);assert.deepEqual(s.pools[0].temperatureSource,x.sections[0].pools[0].temperatureSource);
+ assert.equal(s.sources.poolMeasurements.url,aqua);assert.match(s.visit.notes.join(" "),/cirka 1,25–1,50 m/);
+ assert.equal(s.visit.links.length,2);
+ for(const u of [aqua,adult])assert.equal((await collectBadcenterDepth(x,undefined,now,async url=>url===u?html(url,"Annan bassäng"):html(url),attempt)).sections[0].pools[0].depth,undefined);
+ const wrong=f();wrong.sections[0].pools.push({name:"Annan bassäng"});assert.deepEqual(await collectBadcenterDepth(wrong,undefined,now,read,attempt),wrong);
+});
+test("only owned exact depth survives a brief transport outage; contradiction does not persist it",async()=>{
+ const x=f(),out=await collectBadcenterDepth(x,undefined,now,read,attempt),s=out.sections[0];
+ const later="2027-01-02T15:30:00Z",offline=async()=>{throw Error("offline")};
+ const retained=await collectBadcenterDepth(x,s,later,offline,attempt);
+ assert.deepEqual(retained.sections[0].pools[0].depth,[1.25,1.5]);assert.deepEqual(retained.sections[0].sources.poolMeasurements,s.sources.poolMeasurements);
+ const changed=await collectBadcenterDepth(out,s,later,async u=>html(u,"Ny okänd mätning"),attempt);
+ assert.equal(changed.sections[0].pools[0].depth,undefined);assert.deepEqual(changed.sections[0].visit.notes,["Annan uppgift"]);
+ const independent=f();independent.sections[0].pools[0].depth=[1.1,1.4];assert.deepEqual(await collectBadcenterDepth(independent,undefined,now,read,attempt),independent);
+});

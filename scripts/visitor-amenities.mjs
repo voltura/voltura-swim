@@ -144,15 +144,37 @@ export async function refreshSpaAmenities(section, prior, venue, fetchOfficial, 
   })));
   const amenities = { ...section.amenities };
   for (const key of new Set(reports.flatMap(report => report.keys))) {
-    const sources = reports.filter(report => report.keys.includes(key));
     const current = amenities[key];
     const old = prior?.amenities[key];
+    // This exact private-rental offer is only a food/drink order, not a
+    // publicly operating café. Preserve its separate visitor guidance and
+    // lounge offer, and never let this legacy café rule win over independent
+    // evidence. Retire only the affirmative result owned by that exact rule.
+    const duvaFood = key === "cafe" && venue.id === "duva-pool-motion" &&
+      venue.name === "Duva Pool & Motion" && venue.operator === "Duva Pool & Motion" &&
+      venue.municipalityCode === "0580" && section.id === venue.id && section.name === venue.name &&
+      section.address === "Snickaregatan 34 B" && section.website === "https://duvapool.se/familjesim/" &&
+      reports.find(report => report.url === "https://duvapool.se/uthyrning/" &&
+        report.selector === '.et_pb_text_inner:has(>h2:contains("Boka privat spa"))' &&
+        report.evidence?.cafe === "^Möjlighet att beställa något enklare att äta och något gott i glasen$" &&
+        report.keys.includes("cafe"));
+    const sources = reports.filter(report => report.keys.includes(key) && report !== duvaFood);
+    if (duvaFood) {
+      const owned = value => value?.available === true && value.source?.url === duvaFood.url;
+      if (owned(current)) {
+        if (typeof old?.available === "boolean" && old.source?.url && !owned(old)) amenities[key] = old;
+        else delete amenities[key];
+      } else if (current?.available == null && typeof old?.available === "boolean" && old.source?.url && !owned(old)) {
+        amenities[key] = old;
+      }
+    }
+    if (!sources.length) continue;
     const oldSource = old?.source && sources.find(report => report.url === old.source.url);
     const confirmed = sources.find(report => report.offers?.[key]?.available === false)
       ?? sources.find(report => report.offers?.[key]?.available === true);
     if (confirmed) {
       const offer = confirmed.offers[key];
-      if (current?.count && !oldSource && offer.available && offer.count === undefined) continue;
+      if ((duvaFood ? amenities[key] : current)?.count && !oldSource && offer.available && offer.count === undefined) continue;
       amenities[key] = { ...offer, source: { url: confirmed.url, checkedAt } };
     } else if (oldSource && oldSource.offers === undefined) {
       amenities[key] = old;

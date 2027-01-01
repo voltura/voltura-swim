@@ -21,8 +21,8 @@ const pages=r=>({
 });
 const create=r=>({id:r.id,name:r.name,operator:r.operator,municipalityCode:r.municipalityCode,sections:[{id:r.id,name:r.name,website:r.site,address:r.address,environment:r.environment,amenities:{gym:{available:true}},pools:[{length:16}],hours:[],closure:{from:"2027-02-01",to:"2027-05-15",text:"Stängt för renovering."},visit:{notes:["Annan uppgift"],links:[]}}]});
 const attempt=async(_u,fn)=>{try{return await fn()}catch{return undefined;}};
-test("fourteen exact third-party declarations and current day/building routes, with distinct conference row scope",()=>{
- assert.equal(rules.length,14);
+test("seventeen exact third-party declarations and current day/building routes, with distinct conference row scope",()=>{
+ assert.equal(rules.length,17);
  for(const r of rules){
   const p=pages(r);
   for(const [u,verify] of [[r.url,verifyVanaBuildingDeclaration],[r.regional,verifyVanaBuildingContract],[r.spaUrl??r.site,verifyVanaBuildingSpa],[r.hotelUrl,verifyVanaBuildingHotel]])assert.equal(verify(p[u],r),true,r.id);
@@ -125,4 +125,20 @@ test("Mora hotel building declaration uses exact category 3 plus current hotel a
  const modified={...p,[extra.url]:p[extra.url].replace(extra.evidence[0],"Annan hyresgäst")};
  const held=await collectAdditionalHotelBuildingAccess(f,undefined,now,async u=>modified[u],attempt);
  assert.equal(held.sections[0].amenities.accessible,undefined);
+});
+
+test("Upper House, Arken and Orbaden require exact current shared hotel building and independent public day entry",async()=>{
+ for(const id of ["upper-house-spa","arken-art-garden-spa","orbaden-spa"]){
+  const r=rules.find(r=>r.id===id),f=create(r),p=pages(r);
+  const out=await collectAdditionalHotelBuildingAccess(f,undefined,now,async u=>p[u],attempt);
+  assert.equal(out.sections[0].amenities.accessible.available,true,id);
+  assert.match(out.sections[0].amenities.accessible.guidance,/gemensamma hotellbyggnaden och entrén; tillgänglig väg till spaet/);
+  assert.ok(out.sections[0].amenities.accessible.guidance.length<=500);
+  if(id==="upper-house-spa")assert.match(out.sections[0].amenities.accessible.guidance,/tillgänglig toalett i hotellobbyn/);
+  if(id==="arken-art-garden-spa")assert.match(out.sections[0].amenities.accessible.guidance,/anpassad toalett på plan 1/);
+  for(const extra of r.extraPages??[])for(const evidence of extra.evidence){
+   const held=await collectAdditionalHotelBuildingAccess(f,undefined,now,async u=>u===extra.url?p[u].replace(evidence,"Annan byggnad"):p[u],attempt);
+   assert.equal(held.sections[0].amenities.accessible,undefined,id);
+  }
+ }
 });

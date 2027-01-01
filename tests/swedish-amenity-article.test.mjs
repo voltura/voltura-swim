@@ -904,7 +904,7 @@ test("Nordpoolen standing association infant offering does not imply a January c
 
 
 test("Completed indoor ordinary basin inventories exclude separate warm whirlpools only at exact reviewed venues",async()=>{
-  for(const id of ["rimnersbadet","uppsala-simarena","medley-solna-simhall","burlovsbadet","boras-simarena","filborna-arena","hogdalens-simhall","tensta-simhall","forsgrenska-badet","medley-nackenbadet","akeshovs-simhall","lidkopings-badhus","strandbadet-karlskoga","sjoparksbadet"]){
+  for(const id of ["rimnersbadet","uppsala-simarena","medley-solna-simhall","burlovsbadet","boras-simarena","filborna-arena","hogdalens-simhall","tensta-simhall","forsgrenska-badet","medley-nackenbadet","akeshovs-simhall","lidkopings-badhus","strandbadet-karlskoga","sjoparksbadet","hertso-badhus","larslunda-simhall","medley-lidingo-simhall","sundbybergs-simhall","gottsundabadet","karra-simhall","stenungsund-arena","medley-nacka-simhall","simhallsbadet-malmo","arbra-simhall","vaggeryds-simhall","haparanda-simhall","furuboda-simhall"]){
     const review=swedishAmenityReviews.find(row=>row.sectionId===id&&row.key==="hotTub");
     assert.ok(review);
     const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=review.destination;
@@ -913,7 +913,7 @@ test("Completed indoor ordinary basin inventories exclude separate warm whirlpoo
     const sibling={...structuredClone(section),id:id+"-other",environment:"outdoor",amenities:{hotTub:{available:true}}};
     const venue={id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
     const {pages,refreshSweden}=reviewedFilterArticles([review],swedishAmenityArticle,"swedishAmenities");
-    const at="2027-01-01T15:18:00Z";
+    const at="2027-01-01T15:48:00Z";
     assert.ok(pages(venue,section,at.slice(0,10)).some(x=>x.url===review.url&&x.keys.includes("hotTub")));
     assert.deepEqual(pages(venue,{...section,address:address+" ändrad"},at.slice(0,10)),[]);
     assert.deepEqual(pages(venue,sibling,at.slice(0,10)),[]);
@@ -928,4 +928,26 @@ test("Completed indoor ordinary basin inventories exclude separate warm whirlpoo
     await refreshSweden([venue],new Map(),assert.fail,read,at,at.slice(0,10));
     assert.deepEqual(section.amenities.hotTub,{available:true,source:{url:"https://example.test/independent",checkedAt:at}});
   }
+});
+
+
+test("Ystad separately priced familybad warm hydromassage is scoped and expires",async()=>{
+  const review=swedishAmenityReviews.find(row=>row.sectionId==="ystad-arena-bad"&&row.key==="hotTub");
+  const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=review.destination;
+  const section={id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{hotTub:{available:null},classes:{available:true}},pools:[{name:"Ordinary pool"}],admission:[]};
+  const sibling={...structuredClone(section),id:"ystad-other",amenities:{hotTub:{available:null}}};
+  const venue={id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+  const {pages,refreshSweden}=reviewedFilterArticles([review],swedishAmenityArticle,"swedishAmenities");
+  const at="2027-01-01T15:48:00Z";
+  assert.ok(pages(venue,section,at.slice(0,10)).some(x=>x.url===review.url&&x.keys.includes("hotTub")));
+  assert.deepEqual(pages(venue,sibling,at.slice(0,10)),[]);
+  await refreshSweden([venue],new Map(),assert.fail,read,at,at.slice(0,10));
+  assert.deepEqual(section.amenities.hotTub,{available:true,source:{url:review.url,checkedAt:review.checkedAt},validTo:"2027-06-30",guidance:review.guidance});
+  assert.match(review.guidance,/luftbubblor är inte bekräftade/);
+  assert.match(review.guidance,/Familjebadet kräver särskild entré/);
+  assert.deepEqual(section.admission,[]);
+  assert.deepEqual(section.pools,[{name:"Ordinary pool"}]);
+  assert.deepEqual(sibling.amenities.hotTub,{available:null});
+  await refreshSweden([venue],new Map(),assert.fail,read,"2027-07-01T00:00:00Z","2027-07-01");
+  assert.deepEqual(section.amenities.hotTub,{available:null});
 });

@@ -9,6 +9,60 @@ import {fordeSaunaTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
 import {rjukanAccessUrl,rjukanAccessProof} from "./norwegian-rjukan-access.mjs";
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  // Current comprehensive municipal pool inventory and local destination
+  // description agree. Separate ordinary public dry gyms are Spinnvill
+  // Industrigata 2 (https://www.spinnvilltrening.no/vare-sentere-/kvinesdal)
+  // and Instinct Austerdalsvegen 9 (https://www.instinct.fit/kvinesdal).
+  {sectionId:"no-kvinabadet",website:"https://kvinabadet.no/",destination:["Kvinabadet","Kvinabadet","4227","Kvinabadet","Gullestadveien 6, 4480 Kvinesdal","indoor",false],
+    url:"https://kvinabadet.no/informasjon/innhold-i-badet/",checkedAt:"2027-01-01T15:27:06.266Z",digest:"a0e0682f95fbaf11954efc1cfeb3078fca6d3b91e941b1f7ea847bb47bc5036a",
+    publicGymValidTo:"2027-06-30",until:"2027-06-30T22:00:00Z",absent:["gym"],
+    amenities:{gym:"Idrettsbasseng Skal du svømme og trene, så er idrettsbassenget plassen."},
+    amenityGuidance:{gym:"Kvinabadets ordinære besøkstilbud omfatter bassenger, vanntrening, velvære og kafé, ikke et eget offentlig tørrtreningssenter. Spinnvill (Industrigata 2) og Instinct (Austerdalsvegen 9) er separate treningssentre. Dette sier ikke at alt treningsutstyr eller organiserte tørraktiviteter er fraværende. Ny kontroll senest 30. juni 2027."}},
+  // Completed 2020 public shared approach for the linked sports and
+  // swim buildings. Current municipality names exactly this public pool
+  // at Ternholmvegen 61; the 2021 municipal report confirms the indoor
+  // hall and grounds finished, and NLA's completed project corroborates
+  // the designed gradients, material contrasts and orientability.
+  {sectionId:"no-hjeltefjorden-arena-svommehall",website:"https://www.oygarden.kommune.no/tjenester/kultur-idrett-og-fritid/fritid/offentleg-bading/",destination:["Hjeltefjorden Arena svømmehall","Øygarden kommune","4626","Hjeltefjorden Arena svømmehall","Ternholmvegen 61","indoor",false],
+    url:"https://www.asplanviak.no/prosjekter/hjeltefjorden-arena/",checkedAt:"2027-01-01T15:25:39.169Z",digest:"555e4412ddc5c2c8968c94602f94e1d0d9914eb2879a865e7b15156f600ad234",
+    amenities:{accessible:"Fra parkeringen i sør ledes besøkende opp mot byggene på en slak asfaltert gangveg.",relaxArea:"I området mellom tjernet og atkomstveien, er det lagt til rette for aktivisering og opphold."},
+    amenityGuidance:{accessible:"Det ferdigstilte felles uteanlegget har en slak asfaltert gangvei fra parkeringen i sør opp til idretts- og svømmehallbygningene. Utformingen legger vekt på stigning, kontraster og orientering. Dette gjelder utvendig adkomst, ikke bekreftet trinnfri dørpassasje, garderobe, bassengheis eller vanninngang.",
+      relaxArea:"Hjeltefjorden Arena har et felles utendørs rekreasjons- og oppholdsområde mellom anlegget og tjernet, med opparbeidede og naturlige sittekanter og plass til å sitte ved vannet på fine dager. Det gjelder felles uteområdet ved svømme- og idrettshallen, ikke en egen innendørs relaxavdeling eller garanti om møbler, adgang eller åpning."}},
+  // Current January programme and complete ordinary visitor inventory.
+  // Voss's completed building is independently documented at
+  // https://www.godeidrettsanlegg.no/forbildeanlegg/vossabadet; the separate
+  // commercial dry gym is at Vossabygg 19 (https://www.mova.no/treningssenter/voss/vossabygg).
+  {sectionId:"no-vossabadet",website:"https://vossabadet.no/",destination:["Vossabadet","Vossabadet og Voss Idrettshall KF","4621","Vossabadet","Idrottsvegen 14, 5700 Voss","indoor",false],
+    url:"https://vossabadet.no/aktivitetar/babysymjing/",checkedAt:"2027-01-01T15:22:15.883Z",digest:"2b07ab59152da68055323b4d1331a2aa4a66bb35c7dee42275e2f50ba2d9b74c",
+    courseValidTo:"2027-01-31",until:"2027-01-31T23:00:00Z",
+    amenities:{babysim:"Vossababy 1 og Vossababy 2 oppstart 19. jan 2027"},
+    amenityGuidance:{babysim:"Vossabadet har eigne påmeldingskurs for babyar. Dei publiserte Vossababy 1 (3–8 månader) og Vossababy 2 (8–15 månader) har planlagd oppstart 19. januar 2027. Sjekk aktuell gruppe, pris, oppstart og plass hos arrangøren; ikkje vanleg drop-in. Ny kontroll seinast 31. januar."}},
+  {sectionId:"no-vossabadet",website:"https://vossabadet.no/",destination:["Vossabadet","Vossabadet og Voss Idrettshall KF","4621","Vossabadet","Idrottsvegen 14, 5700 Voss","indoor",false],
+    url:"https://vossabadet.no/aktivitetar/",checkedAt:"2027-01-01T15:22:15.297Z",digest:"d464e1efb0b4fe6fed707d870281c34724b4cd2a4be112612163241a7854ea5c",
+    publicGymValidTo:"2027-06-30",until:"2027-06-30T22:00:00Z",absent:["gym"],
+    amenities:{gym:"Enten du ynskjer å lære deg å symje, delta på ein Aquagym time eller vil delta på babysymjing med minsten, er Vossabadet staden for deg."},
+    amenityGuidance:{gym:"Den ordinære bassengverksemda og den ferdigstilte hallen ved Idrottsvegen 14 har symje-, stupe- og vassaktivitetar, ikkje eit eige ordinært offentleg tørrtreningssenter. MOVA Vossabygg (Vossabygg 19) er eit separat treningssenter. Dette utelukkar ikkje anna organisert trening eller fysisk utstyr i private rom; Aquagym er eit eige vasstilbod. Ny kontroll seinast 30. juni 2027."}},
+  // Actual completed 2025 Lofoten new hall, current owner and operator.
+  // The municipal opening confirms the finished facility and Asplan Viak
+  // confirms the separate diving and wellness areas; the operator's 2025
+  // opening inventory names the tower, not merely a springboard.
+  {sectionId:"no-leknes-svommehall",website:"https://www.vestvagoy.kommune.no/samfunn-og-fritid/fritid-frivillighet/svommehall-lofoten-arena/",destination:["Lofoten Arena svømmehall","Vestvågøy kommune","1860","Lofoten Arena svømmehall","Idrettsgata 56, 8370 Leknes","indoor",false],
+    url:"https://www.lofotenarena.com/nyheter/blog-post-title-four-tf8my",checkedAt:"2027-01-01T15:22:16.036Z",digest:"a6b49b88a3f0c5eb326a9d18d5ad538267e06fa481dc673a0a6eea090ff4ed14",
+    amenities:{divingTower:"tyrkisk Badstu, stupetårn, vannsklie, klubbrom."},
+    amenityGuidance:{divingTower:"I det nye badeanlegget som åpnet i oktober 2025 er det dokumentert stupetårn. Dagens tilgjengelighet, høyder og regler for bruk er ikke bekreftet; følg badevaktenes anvisninger."}},
+  {sectionId:"no-leknes-svommehall",website:"https://www.vestvagoy.kommune.no/samfunn-og-fritid/fritid-frivillighet/svommehall-lofoten-arena/",destination:["Lofoten Arena svømmehall","Vestvågøy kommune","1860","Lofoten Arena svømmehall","Idrettsgata 56, 8370 Leknes","indoor",false],
+    url:"https://www.asplanviak.no/prosjekter/lofoten-arena/",checkedAt:"2027-01-01T15:19:53.910Z",digest:"f6b705225707fb98c9506493f0d9b7c2f0d59e930131834f30280f8f6c8d30aa",
+    amenities:{relaxArea:"Svømmehallen inneholder konkurransebasseng, opplæringsbasseng, barnebasseng, stupeanlegg og velvære avdeling, og skal både være et folkebad og et idrettsanlegg."},
+    amenityGuidance:{relaxArea:"Den ferdigstilte svømmehallen har en egen velværeavdeling, og dagens operatør beskriver jacuzzi og kuldekulp i anlegget. Dette gjelder velværeområdet, ikke en garanti om separate tørre liggeplasser, adgang til alle fasiliteter eller dagens drift."}},
+  // Fron's current independent municipal listing and the operator's full
+  // premises inventory agree. The separately operated Flatmoen membership
+  // gym is https://sfil.no/klubben/treningsrom, with business premises
+  // Prestmovegen 10 (https://data.brreg.no/enhetsregisteret/api/underenheter/918155287).
+  {sectionId:"no-fron-badeland",website:"https://fronbadeland.no/",destination:["Fron Badeland","Fron Badeland","3438","Fron Badeland","Glasmestermoen 10, 2647 Sør-Fron","indoor",false],
+    url:"https://fronbadeland.no/om-oss/",checkedAt:"2027-01-01T15:22:14.516Z",digest:"896ce8d1536bdd64cffb44475e8242aa0632992793933026b7758fc539fac252",
+    publicGymValidTo:"2027-06-30",until:"2027-06-30T22:00:00Z",absent:["gym"],
+    amenities:{gym:"Steambad, sauna, isdusj, boblebasseng for inntil 8 personer, solplass med dusj og sosial sone mellom bassengene med 4–5 sittegrupper."},
+    amenityGuidance:{gym:"Fron Badeland på Glasmestermoen 10 tilbyr vannaktiviteter, velvære og Hydrohex, ikke et eget ordinært offentlig tørrtreningssenter som del av badebesøket. Sør-Fron IL har et separat medlemsbasert treningsrom på Flatmoen, Prestmovegen 10. Dette sier ikke at alt treningsutstyr eller organiserte tørraktiviteter er fraværende. Ny kontroll senest 30. juni 2027."}},
   ...norwegianOrdinaryPoolReviews,
   ...norwegianOutdoorPoolReviews,
   // Same-building, separately purchased current membership. The municipal

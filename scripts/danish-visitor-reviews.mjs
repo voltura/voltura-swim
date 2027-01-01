@@ -15,6 +15,14 @@ import {agerskovSupplierUrl,agerskovSupplierDigest,agerskovSupplierProof} from "
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const danishVisitorReviews = [
   {
+    sectionId:"dk-solbjerg-svoemmehal",website:"https://xn--svm-1na.solbjerg-if.dk/%C3%A5ben-svoemmehal/",
+    destination:["Solbjerg Svømmehal","Solbjerg IF Svømning","751","Solbjerg Svømmehal","Kærgårdsvej 4, 8355 Solbjerg","indoor",false],
+    url:"https://xn--svm-1na.solbjerg-if.dk/boernehold/",checkedAt:"2027-01-01T15:22:13.315Z",
+    digest:"2892f01612cfa89ef1c7096628083efaa2d7bf01d345cce717da476ce6c25dcb",
+    visitProof:"Vandtemperaturen er på ca. 26,5 grader.",
+    visitLinkTitle:"Solbjerg IF – ca. 26,5 °C ved børnehold, ikke en aktuel måling",
+  },
+  {
     // The old basin is already excluded from the current pool inventory and
     // public timetable. Keep the separately sourced update visible even when
     // January holiday exceptions expire; no reopening date is confirmed.

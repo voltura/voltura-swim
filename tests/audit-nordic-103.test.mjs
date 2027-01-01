@@ -262,6 +262,14 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
             assert.equal(review.url,"https://oppdalkulturhus.no/utleie");
             assert.equal(review.publicGymValidTo,"2027-06-30");
             assert.equal(review.until,"2027-06-30T22:00:00Z");
+          }else if(name==="no-vossabadet.gym"||name==="no-fron-badeland.gym"){
+            assert.equal(review.url,name==="no-vossabadet.gym"?"https://vossabadet.no/aktivitetar/":"https://fronbadeland.no/om-oss/");
+            assert.equal(review.publicGymValidTo,"2027-06-30");
+            assert.equal(review.until,"2027-06-30T22:00:00Z");
+          }else if(name==="no-kvinabadet.gym"){
+            assert.equal(review.url,"https://kvinabadet.no/informasjon/innhold-i-badet/");
+            assert.equal(review.publicGymValidTo,"2027-06-30");
+            assert.equal(review.until,"2027-06-30T22:00:00Z");
           }else{
             assert.equal(name,"no-baerum-idrettspark-svommehall.gym");
             assert.equal(review.publicGymValidTo,"2027-03-31");
@@ -269,7 +277,7 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           }
         }
         if (review.norwegianOrdinaryPoolValidTo !== undefined) {
-          assert.ok(["no-baerum-idrettspark-svommehall.hotTub","no-holmlia-bad.hotTub","no-bomlo-symjehall.hotTub","no-skjak-svommehall.hotTub","no-boler-bad.hotTub","no-hitrahallen-svommebasseng.hotTub","no-austevollbadet.hotTub","no-austratt-svommehall.hotTub","no-naeroysund-arena-svommehall.hotTub","no-smia-svommehall.hotTub","no-mjosbadet.hotTub","no-vossabadet.hotTub"].includes(name));
+          assert.ok(["no-baerum-idrettspark-svommehall.hotTub","no-holmlia-bad.hotTub","no-bomlo-symjehall.hotTub","no-skjak-svommehall.hotTub","no-boler-bad.hotTub","no-hitrahallen-svommebasseng.hotTub","no-austevollbadet.hotTub","no-austratt-svommehall.hotTub","no-naeroysund-arena-svommehall.hotTub","no-smia-svommehall.hotTub","no-mjosbadet.hotTub","no-vossabadet.hotTub","no-otta-svommehall.hotTub","no-heidal-svommehall.hotTub","no-as-svommehall.hotTub","no-revetal-svommehall.hotTub","no-sivdammen-helsebasseng.hotTub","no-smola-svommehall.hotTub","no-rennesoyhallen.hotTub","no-nesset-folkebad.hotTub","no-kjolnesbadet.hotTub"].includes(name));
           assert.equal(review.norwegianOrdinaryPoolValidTo,"2027-06-30");
           assert.equal(review.until,"2027-06-30T22:00:00Z");
           assert.deepEqual(review.absent,["hotTub"]);
@@ -342,6 +350,7 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           ...(name==="no-naeroysund-arena-svommehall.gym" && {validTo:"2027-06-30"}),
           ...(name==="no-kongsbadet.gym" && {validTo:"2027-06-30"}),
           ...(name==="no-oppdal-kulturhus-badeanlegg.gym" && {validTo:"2027-06-30"}),
+          ...(["no-vossabadet.gym","no-fron-badeland.gym","no-kvinabadet.gym"].includes(name) && {validTo:"2027-06-30"}),
           ...(review.amenityGuidance?.[key] && {guidance:review.amenityGuidance[key]}),
         }, name);
         section.amenities[key].available = !section.amenities[key].available;

@@ -15,6 +15,121 @@ const hitra="https://www.hitrahallen.com/svommehall/";
 const austevoll="https://www.austevollbadet.no/";
 const austratt="https://www.sandnes.kommune.no/artikkel/austraatt-svoemmehall";
 const rows=[
+  // Molde's August 2026 complete named folkebad inventory, same school
+  // and ordinary warm basin. Current active registry ID14194 at
+  // 15:36:41Z (MOLDE KOMMUNE owner/drifter), 62.777949,8.073759,
+  // rounded 12m vs owner's exact 12.5. The old catalogue has exact
+  // temperature provenance but no separate poolMeasurements stamp.
+  {sectionId:"no-nesset-folkebad",website:"https://www.molde.kommune.no/kultur-idrett-og-fritid/fritid/svommehall-eidsvag/",
+    destination:["Nesset folkebad","Molde kommune","1506","Nesset folkebad","Holtavegen 31, 6460 Eidsvåg","indoor",false],
+    url:"https://www.molde.kommune.no/kultur-idrett-og-fritid/fritid/svommehall-eidsvag/",
+    checkedAt:"2027-01-01T15:36:42.084Z",digest:"500002ff010957cc70ee6cd36c489c35dddeac61caa95240023cc59163af8d0a",
+    proof:"Nesset folkebad har 12,5 meter innendørs basseng. Temperatur i vannet er ca. 28–29 grader. Garderober med dusj og badstue.",
+    basinSource:"https://www.molde.kommune.no/kultur-idrett-og-fritid/fritid/svommehall-eidsvag/",
+    basins:[["Basseng",undefined,12.5,[28,29]]],
+    guidance:"Molde kommune beskriver ett 12,5-metersbasseng på Nesset folkebad, med oppgitt ca. 28–29 °C og garderober, dusj og badstue. Det nasjonale Anleggsregisteret bekrefter dette eksisterende svømmebassenget. Eget varmt boblebasseng eller boblekar er ikke en del av det dokumenterte anlegget. Dette sier ikke om vanlige massasjedyser finnes, eller om dagens vanntemperatur og drift; ny kontroll senest 30. juni 2027."},
+  // The actual installed supplier and a municipal 2021 completed site
+  // visit explicitly record one physical basin, subdivided with a movable
+  // wall. Current municipality confirms warmer lanes 8–9, and the active
+  // registry ID78500 at 15:36:41Z confirms the exact sole facility
+  // (PORSGRUNN KOMMUNE owner/drifter), 59.13900319200813,9.669687713909934.
+  // Preserve the independently published width25, not the supplier25.5.
+  // https://www.uppsala.se/contentassets/5f367861e018405a985f25a1f9816778/26.-ny-simidrottsanlaggning-i-granby-samt-utredningsuppdrag-avseende-genomforande-utifran-framtida-behov-av-ytterligare-badanlaggningar.pdf#page=73
+  {sectionId:"no-kjolnesbadet",website:"https://www.porsgrunn.kommune.no/kultur-idrett-fritid-og-frivillighet/idrett/svoemmehall/",
+    destination:["Kjølnesbadet","Porsgrunn kommune","4001","Kjølnesbadet","Kjølnes Ring 60","indoor",false],
+    url:"https://pooltech.no/porsgrunn-svommehall/",
+    checkedAt:"2027-01-01T15:36:42.922Z",digest:"60e232e893dd39bc7ed8d66bea4425e19676a240fd4d2e06148604fc3569d65c",
+    proof:"Anlegget har et 25×25,5 meteres basseng fra Myrtha Pool, med 2 stk hev/senk gulv fra Variopool på henholdsvis 2 og 4 baner.",
+    basinSource:"https://www.visittelemark.no/produkter/kjolnesbadet",
+    basins:[["Hovedbasseng","lap",25,[28,28]]],
+    guidance:"Kjølnesbadet har ett fysisk basseng med hev-/senkegulv og bevegelig skillevegg for en varmere opplæringssone. Leverandøren dokumenterer det ferdige anlegget, og kommunen oppgir varmere vann i bane 8 og 9 til enkelte tider. Eget varmt boblebasseng eller boblekar er ikke en del av anlegget. Den varmere sonen beholdes. Dette sier ikke om vanlige massasjedyser finnes eller om temperaturen og funksjonene er tilgjengelige nå. Ny kontroll senest 30. juni 2027."},
+  // Current municipal inventory and individually matched active public
+  // national pool registry records, each with a single ordinary basin.
+  // Ås's June 2024 municipal facility survey identifies the same one
+  // warm pool; current registry ID6228 (15:32:25Z), owner/drifter ÅS
+  // KOMMUNE, 59.669975,10.798768, coarse 13m vs owner's exact 12.5m.
+  {sectionId:"no-as-svommehall",website:"https://www.as.kommune.no/tjenester/idrett-og-folkehelse/as-svommehall",
+    destination:["Ås svømmehall","Ås kommune","3218","Ås svømmehall","Langbakken 45, 1434 Ås","indoor",false],
+    url:"https://www.as.kommune.no/tjenester/idrett-og-folkehelse/as-svommehall",
+    checkedAt:"2027-01-01T15:32:53.932Z",digest:"73ea59e9a200fa60105b5b926069ef0ab36c93d693d09b0d047595d23bf8905a",
+    proof:"Om svømmehallen 12,5 meters basseng Varmtvannsbad med vanntemperatur på 32 grader Badstu Dybde basseng: 1 - 1,5 meter HC heis i basseng og HC garderober Max 25 personer i bassenget samtidig",
+    basinSource:"https://www.as.kommune.no/tjenester/idrett-og-folkehelse/as-svommehall",
+    basins:[["Varmtvannsbasseng","teaching",12.5,[32,32]]],
+    guidance:"Ås kommune beskriver ett ordinært varmtvannsbasseng på 12,5 meter ved Ås ungdomsskole (oppgitt 32 °C). Kommunens anleggsoversikt og det nasjonale Anleggsregisteret bekrefter dette eksisterende bassenget. Eget varmt boblebasseng eller boblekar er ikke en del av det dokumenterte anlegget. Det vanlige varmtvannsbassenget beholdes; dette sier ikke om vanlige massasjedyser finnes. Ny kontroll senest 30. juni 2027."},
+  // Revetal's public and school municipal descriptions explicitly refer
+  // to the same sole basin (different temperatures by use). Registry
+  // ID37640 15:32:25Z, TØNSBERG KOMMUNE owner/drifter, 59.37413,
+  // 10.267614, coarse 17m vs owner's 16.7m.
+  {sectionId:"no-revetal-svommehall",website:"https://www.tonsberg.kommune.no/tjenester/kultur-idrett-og-fritid/svommehall/revetal-svommehall/",
+    destination:["Revetal svømmehall","Tønsberg kommune","3905","Revetal svømmehall","Kåpeveien 24, 3174 Revetal","indoor",false],
+    url:"https://www.tonsberg.kommune.no/tjenester/kultur-idrett-og-fritid/svommehall/revetal-svommehall/",
+    checkedAt:"2027-01-01T15:32:54.108Z",digest:"d4484c1d92763ebe2ee6c5ef0a6a36f1c17d2cc467c9e38e42b27111a9b13d1c",
+    proof:"Svømmehallen har ett basseng på 16,7 meter. Dybden er 95 cm på det grunneste og 3,1 m på det dypeste. Bassenget holder temperatur på mellom 32-33 grader.",
+    basinSource:"https://www.tonsberg.kommune.no/tjenester/kultur-idrett-og-fritid/svommehall/revetal-svommehall/",
+    basins:[["Svømmebasseng",undefined,16.7,[32,33]]],
+    guidance:"Tønsberg kommune beskriver uttrykkelig ett ordinært basseng på 16,7 meter, også bekreftet i det nasjonale Anleggsregisteret. Det er ikke dokumentert et eget varmt boblebasseng eller boblekar i svømmehallen. Publikumsbassengets oppgitte temperatur er 32–33 °C, mens skolesiden oppgir en annen temperatur; dette fastslår ikke temperaturen til enhver tid eller om vanlige massasjedyser finnes. Ny kontroll senest 30. juni 2027."},
+  // Sivdammen's current municipal page and 2026 reopening refer to the
+  // sole rehabilitated health pool. Registry ID55712 15:32:27Z,
+  // TIME KOMMUNE owner/drifter, 58.736669,5.654904, coarse 12m vs 12.5.
+  {sectionId:"no-sivdammen-helsebasseng",website:"https://www.time.kommune.no/tenester/kultur/symjehallar/sivdammen-helsebasseng/",
+    destination:["Sivdammen helsebasseng","Time kommune","1121","Sivdammen helsebasseng","Røyrvika 10, 4340 Bryne, Norge","indoor",false],
+    url:"https://www.time.kommune.no/tenester/kultur/symjehallar/sivdammen-helsebasseng/",
+    checkedAt:"2027-01-01T15:32:54.580Z",digest:"d2fdaa73777fc166f3d8116edde2147bcb1fc382495b8e23ac0cd73243d60c7f",
+    proof:"Sivdammen helsebasseng finn du i kjellaren i Sivdamsenteret på Bryne. Bassenget er 12,5 meter, 1,8 meter djupt og temperaturen i vatnet er 34 grader.",
+    basinSource:"https://www.time.kommune.no/tenester/kultur/symjehallar/sivdammen-helsebasseng/",
+    basins:[["Helsebasseng",undefined,12.5,[34,34]]],
+    guidance:"Time kommune beskriv eitt 12,5-meters helsebasseng i kjellaren på Sivdamsenteret, oppgitt 34 °C og rehabilitert før gjenopning i 2026. Det nasjonale Anleggsregisteret stadfestar dette eksisterande bassenget. Eige varmt boblebasseng eller boblekar er ikkje ein del av det dokumenterte bassengtilbodet. Dette seier ikkje om vanlege massasjedyser finst eller om dagens temperatur og drift. Ny kontroll seinast 30. juni 2027."},
+  // Smøla's exact rental page identifies Bakkamyra as the same Dyrnes
+  // Vestsmøla samfunnshus; state inspector's 2014 description confirms
+  // one 12m pool. Active registry ID23752 15:32:27Z, SMØLA KOMMUNE
+  // owner/drifter, 63.422898,7.850299, length12.
+  {sectionId:"no-smola-svommehall",website:"https://www.smola.kommune.no/tjenester/kultur-natur-og-fritid/idrett/idrettsanlegg/svommehallen-informasjon-og-apningstider/",
+    destination:["Smøla svømmehall","Smøla kommune","1573","Smøla svømmehall","Vestsideveien 2565, 6570 Smøla","indoor",false],
+    url:"https://www.smola.kommune.no/tjenester/kultur-natur-og-fritid/idrett/idrettsanlegg/svommehallen-informasjon-og-apningstider/",
+    checkedAt:"2027-01-01T15:32:54.797Z",digest:"f3e94989377d399075dda25d875d251b8400db402f750433d3d4da31a7d931a7",
+    proof:"Temperaturen i bassenget holder konstant 29,5 grader. Bassenget er 12 meter langt og 1 m og 40 cm på den dypeste delen.",
+    basinSource:"https://www.smola.kommune.no/tjenester/kultur-natur-og-fritid/idrett/idrettsanlegg/svommehallen-informasjon-og-apningstider/",
+    basins:[["Svømmebasseng",undefined,12,[29.5,29.5]]],
+    guidance:"Smøla kommune beskriver ett ordinært 12-metersbasseng på Dyrnes i Vestsmøla samfunnshus, også kalt Bakkamyra, med oppgitt temperatur 29,5 °C. Det nasjonale Anleggsregisteret bekrefter dette eksisterende bassenget. Eget varmt boblebasseng eller boblekar er ikke en del av det dokumenterte anlegget, hverken ved publikumstid eller avtalt leie. Dette sier ikke om vanlige massasjedyser finnes eller om dagens åpning og temperatur. Ny kontroll senest 30. juni 2027."},
+  // Rennesøy's dedicated facilities listing and exact sole active school
+  // pool registry ID37516 15:32:25Z, STAVANGER KOMMUNE owner/drifter,
+  // 59.105501,5.699075, coarse12m are consistent. The generic rules
+  // referring to child pools and Gamlingen/Stavanger strength rooms
+  // appear verbatim on other city pool pages, including Finnøy; do not
+  // import those unrelated facilities into this exact inventory.
+  {sectionId:"no-rennesoyhallen",website:"https://www.stavanger.kommune.no/kultur-og-fritid/svommehaller/rennesoysvommehall/",
+    destination:["Rennesøyhallen","Stavanger kommune","1103","Rennesøyhallen","Håvasteinveien 105","indoor",false],
+    url:"https://www.stavanger.kommune.no/kultur-og-fritid/svommehaller/rennesoysvommehall/",
+    checkedAt:"2027-01-01T15:32:54.402Z",digest:"5be73d70f46cd75757b3a502de9d6998010ccf4f8061dd62e6ef1f160b5986f7",
+    proof:"Fasiliteter 12,5 X 10 meters basseng med dybde på 0,9-1,7 meter Temperatur 28-32 grader 2 garderober og 1 HC garderobe Bassengheis",
+    basinSource:"https://www.stavanger.kommune.no/kultur-og-fritid/svommehaller/rennesoysvommehall/",
+    basins:[["Hovedbasseng","leisure",12.5,[28,32]]],
+    guidance:"Stavanger kommune beskriver ett ordinært 12,5 × 10 m basseng på Rennesøyhallen med oppgitt temperatur 28–32 °C, bekreftet av det nasjonale Anleggsregisteret. Eget varmt boblebasseng eller boblekar er ikke en del av det dokumenterte anlegget. Kommunens generelle regler om barnebasseng gjelder flere haller og dokumenterer ikke et ekstra basseng på Rennesøy. Dette sier ikke om vanlige massasjedyser eller dagens temperatur og drift. Ny kontroll senest 30. juni 2027."},
+  // Sel's current complete municipal inventory names a single ordinary
+  // pool at each separately addressed hall, independently corroborated
+  // by the municipality's 2015 public facility description and current
+  // public national Anleggsregisteret records. Native January 1 lookup
+  // 15:29:21Z Otta ID14612 existing, owner/drifter SEL KOMMUNE,
+  // coordinates 61.775448, 9.541087; 25 x 10m. Heidal ID48091
+  // 15:29:22Z existing, owner/drifter SEL KOMMUNE, 61.741898, 9.307321;
+  // 12m coarse registry length, owner exact 12.5m retained.
+  // https://backoffice.anleggsregisteret.no/map-search
+  {sectionId:"no-otta-svommehall",website:"https://www.sel.kommune.no/tjenester/kultur-og-fritid/svommehaller/",
+    destination:["Otta svømmehall","Sel kommune","3437","Otta svømmehall","Skansen 5A, 2670 Otta","indoor",false],
+    url:"https://www.sel.kommune.no/tjenester/kultur-og-fritid/svommehaller/",
+    checkedAt:"2027-01-01T15:29:53.084Z",digest:"06fa4f9d2743f84e82227eefe2880c3cfa25ad9074e49a87c6263990f95653b7",
+    proof:"Otta svømmehall er et 25 meters basseng. Dybde fra 0.9 meter til 1,8 meter. Temperaturen er 30 grader hele uken. Otta svømmehall har badstuer.",
+    basinSource:"https://www.sel.kommune.no/tjenester/kultur-og-fritid/svommehaller/",
+    basins:[["25 m basseng","lap",25,30]],
+    guidance:"Sel kommune beskriver ett 25-meters ordinært svømmebasseng med publisert vanntemperatur 30 °C og badstuer på Otta. Det nasjonale Anleggsregisteret bekrefter dette eksisterende svømmebassenget. Eget varmt boblebasseng eller boblekar er ikke en del av det dokumenterte anlegget. Dette sier ikke om vanlige massasjedyser finnes, eller om bassengtemperaturen faktisk er 30 °C til enhver tid; ny kontroll senest 30. juni 2027."},
+  {sectionId:"no-heidal-svommehall",website:"https://www.sel.kommune.no/tjenester/kultur-og-fritid/svommehaller/",
+    destination:["Heidal svømmehall","Sel kommune","3437","Heidal svømmehall","Heidalsvegen 1589, 2676 Heidal","indoor",false],
+    url:"https://www.sel.kommune.no/tjenester/kultur-og-fritid/svommehaller/",
+    checkedAt:"2027-01-01T15:29:53.084Z",digest:"06fa4f9d2743f84e82227eefe2880c3cfa25ad9074e49a87c6263990f95653b7",
+    proof:"Heidal svømmehall har et 12,5 meters basseng. Dybde fra 90 cm til 155 cm. Temperaturen er 33 grader hele uken.",
+    basinSource:"https://www.sel.kommune.no/tjenester/kultur-og-fritid/svommehaller/",
+    basins:[["12.5 m basseng","lap",12.5,33]],
+    guidance:"Sel kommune beskriver ett ordinært 12,5-metersbasseng i Heidal med publisert vanntemperatur 33 °C. Det nasjonale Anleggsregisteret bekrefter det eksisterende opplæringsbassenget. Eget varmt boblebasseng eller boblekar er ikke en del av det dokumenterte anlegget. Dette utelukker ikke vanlige massasjedyser eller temperaturvariasjon. Det ordinære varme bassenget beholdes; kontroller sesongens drift med kommunen. Ny kontroll senest 30. juni 2027."},
   // Current exact public owner page (native 200, visible primary heading
   // and inventory, corroborated public browser) states "Svømmehallen er
   // utstyrt med to basseng ... 50m x 25m ... 12.5 x 9.5m".
@@ -197,11 +312,15 @@ export function recordNorwegianOrdinaryPoolAbsence(section,review,source){
   // poolMeasurements or nominal temperatures have been established.
   const naroysund=pin?.sectionId==="no-naeroysund-arena-svommehall";
   const measurements=section.sources?.poolMeasurements;
+  const nesset=pin?.sectionId==="no-nesset-folkebad";
+  const nessetTemp=section.pools?.[0]?.temperatureSource;
   const naroysundLane=section.pools?.find(p=>p.name==="Hovedbasseng")?.lanesSource;
   const measurementWitness=naroysund
     ? measurements===undefined&&naroysundLane?.url===pin.website&&
       naroysundLane.checkedAt==="2026-12-07T22:48:28.115Z"&&
       section.pools.find(p=>p.name==="Hovedbasseng")?.lanes===6
+    : nesset ? measurements===undefined&&section.pools?.length===1&&
+      isDeepStrictEqual(nessetTemp,{url:pin.basinSource,checkedAt:"2026-12-07T23:49:15.803Z"})
     : measurements?.url===pin?.basinSource&&Number.isFinite(Date.parse(measurements?.checkedAt))&&
       Date.parse(measurements.checkedAt)<=Date.parse(pin.checkedAt);
   if(!pin||!isDeepStrictEqual(pin,review)||section.environment!=="indoor"||
@@ -215,6 +334,9 @@ export function recordNorwegianOrdinaryPoolAbsence(section,review,source){
     const same=pools.filter(p=>p.name===name);
     if(same.length!==1)return false;
     const pool=same[0];
+    if(pin.sectionId==="no-kjolnesbadet"&&(pool.width!==25||pool.lanes!==10||
+      pool.lanesSource?.url!==pin.basinSource||!Number.isFinite(Date.parse(pool.lanesSource.checkedAt))||
+      Date.parse(pool.lanesSource.checkedAt)>Date.parse(pin.checkedAt)))return false;
     if(pool.kind!==kind||pool.length!==length||(pool.quantity??1)!==1||pool.swimLength!==undefined||
       ["temperature","temperatureApproximate","temperatureRangeApproximate","temperatureMinimum"].some(k=>k!==field&&pool[k]!==undefined))return false;
     // The independently described third Austrått basin is explicitly

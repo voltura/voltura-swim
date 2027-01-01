@@ -165,6 +165,12 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
         review.url==="https://www.revmatiker.no/ditt-lokallag/trondelag-nord/naeroy-og-vikna-revmatikerforening/"&&
         review.digest==="8519bbab79aed847ad8a335da4c2d83a16416801ed352c068cc5c64c5dc6d72b"&&
         courseEnd==="2027-01-31"&&review.until==="2027-01-31T23:00:00Z"&&key==="classes";
+      const vossBabyWitness=review.sectionId==="no-vossabadet"&&section.name==="Vossabadet"&&
+        section.website==="https://vossabadet.no/"&&section.address==="Idrottsvegen 14, 5700 Voss"&&section.environment==="indoor"&&!section.reservationOnly&&
+        review.url==="https://vossabadet.no/aktivitetar/babysymjing/"&&
+        review.digest==="2b07ab59152da68055323b4d1331a2aa4a66bb35c7dee42275e2f50ba2d9b74c"&&
+        proof==="Vossababy 1 og Vossababy 2 oppstart 19. jan 2027"&&
+        courseEnd==="2027-01-31"&&review.until==="2027-01-31T23:00:00Z"&&key==="babysim";
       const borupgaardWitness=review.sectionId==="dk-borupgaard"&&
         review.url==="https://www.comwell.com/hoteller/comwell-hotel-borupgaard/spa"&&
         review.digest==="554224512d87733ce6f526773586aa5fe69eb4ad21895170f5286f8f2ad9d81b"&&
@@ -174,7 +180,7 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
         review.digest==="3ffa984a14370a94e2a8d8d1fc041e9fed5d382b0d0a4668733e0f9efe08dac2"&&
         courseEnd==="2027-02-01"&&review.until==="2027-02-01T23:00:00Z"&&key==="classes";
       if(!available||!proof||!["classes","babysim"].includes(key)||review.sectionId!==section.id||
-          source.url!==review.url||(!federationCoursePages.has(review.url)&&!bskWitness&&!norefjellWitness&&!fjordgaardenWitness&&!frisinnWitness&&!rorvikWitness&&!haraldshallenWitness&&!borupgaardWitness&&!oebroFofWitness)||
+          source.url!==review.url||(!federationCoursePages.has(review.url)&&!bskWitness&&!norefjellWitness&&!fjordgaardenWitness&&!frisinnWitness&&!rorvikWitness&&!haraldshallenWitness&&!vossBabyWitness&&!borupgaardWitness&&!oebroFofWitness)||
           !/^\d{4}-\d{2}-\d{2}$/u.test(courseEnd)||!Number.isFinite(Date.parse(courseEnd))||
           !Number.isFinite(timestamp)||timestamp<Date.parse(review.checkedAt)||
           new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(new Date(timestamp))>courseEnd||
@@ -225,7 +231,22 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
         review.digest==="b2e24c3e335219c27c372f0c8a4553f06b0737d966002ad60c63857a82a9a37b"&&
         proof==="Salen skal benyttes av skoler til fysisk aktivitet i skoletiden. I helg og på ettermiddag og kveld er salene ledig for utleie. Kan leies til trening og trimgrupper, dans, musikkøving, møter / konferanser, utstillinger og selskaper."&&
         publicGymEnd==="2027-06-30"&&review.until==="2027-06-30T22:00:00Z";
-      if(available||key!=="gym"||review.sectionId!==section.id||source.url!==review.url||(!baerumGym&&!bybadetGym&&!naroysundGym&&!kongsbadetGym&&!oppdalGym)||
+      const vossGym=section.id==="no-vossabadet"&&section.name==="Vossabadet"&&section.website==="https://vossabadet.no/"&&
+        section.address==="Idrottsvegen 14, 5700 Voss"&&section.environment==="indoor"&&!section.reservationOnly&&review.url==="https://vossabadet.no/aktivitetar/"&&
+        review.digest==="d464e1efb0b4fe6fed707d870281c34724b4cd2a4be112612163241a7854ea5c"&&
+        proof==="Enten du ynskjer å lære deg å symje, delta på ein Aquagym time eller vil delta på babysymjing med minsten, er Vossabadet staden for deg."&&
+        publicGymEnd==="2027-06-30"&&review.until==="2027-06-30T22:00:00Z";
+      const fronGym=section.id==="no-fron-badeland"&&section.name==="Fron Badeland"&&section.website==="https://fronbadeland.no/"&&
+        section.address==="Glasmestermoen 10, 2647 Sør-Fron"&&section.environment==="indoor"&&!section.reservationOnly&&review.url==="https://fronbadeland.no/om-oss/"&&
+        review.digest==="896ce8d1536bdd64cffb44475e8242aa0632992793933026b7758fc539fac252"&&
+        proof==="Steambad, sauna, isdusj, boblebasseng for inntil 8 personer, solplass med dusj og sosial sone mellom bassengene med 4–5 sittegrupper."&&
+        publicGymEnd==="2027-06-30"&&review.until==="2027-06-30T22:00:00Z";
+      const kvinaGym=section.id==="no-kvinabadet"&&section.name==="Kvinabadet"&&section.website==="https://kvinabadet.no/"&&
+        section.address==="Gullestadveien 6, 4480 Kvinesdal"&&section.environment==="indoor"&&!section.reservationOnly&&review.url==="https://kvinabadet.no/informasjon/innhold-i-badet/"&&
+        review.digest==="a0e0682f95fbaf11954efc1cfeb3078fca6d3b91e941b1f7ea847bb47bc5036a"&&
+        proof==="Idrettsbasseng Skal du svømme og trene, så er idrettsbassenget plassen."&&
+        publicGymEnd==="2027-06-30"&&review.until==="2027-06-30T22:00:00Z";
+      if(available||key!=="gym"||review.sectionId!==section.id||source.url!==review.url||(!baerumGym&&!bybadetGym&&!naroysundGym&&!kongsbadetGym&&!oppdalGym&&!vossGym&&!fronGym&&!kvinaGym)||
         !(Date.parse(source.checkedAt)>=Date.parse(review.checkedAt))||!(Date.parse(source.checkedAt)<Date.parse(review.until))||
         current?.validTo&&current.validTo>publicGymEnd)continue;
     }

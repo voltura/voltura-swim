@@ -218,6 +218,20 @@ export const danishPoolReviews = [
   },
 
   ...danishFederationPoolReviews,
+  // Solbjerg IF operates both the public school pool and the named
+  // children's programme, with only the exact existing 25m basin.
+  // Its current public-swim page links this children course: native
+  // 2027-01-01 digest fb09b8039e4c5a09e54e074183e6f8bedbf9ddeb74c0cfa5ec24d7a1247608b8.
+  // This is an approximate nominal course temperature, not a live value,
+  // and the independent federation geometry/lane source is unchanged.
+  {
+    sectionId:"dk-solbjerg-svoemmehal",website:"https://xn--svm-1na.solbjerg-if.dk/%C3%A5ben-svoemmehal/",
+    destination:["Solbjerg Svømmehal","Solbjerg IF Svømning","751","Solbjerg Svømmehal","Kærgårdsvej 4, 8355 Solbjerg","indoor",false],
+    url:"https://xn--svm-1na.solbjerg-if.dk/boernehold/",checkedAt:"2027-01-01T15:22:13.315Z",
+    digest:"2892f01612cfa89ef1c7096628083efaa2d7bf01d345cce717da476ce6c25dcb",
+    pools:[{name:"25 m bassin",kind:"lap",length:25,temperatureApproximate:26.5,
+      proof:"Vandtemperaturen er på ca. 26,5 grader."}],
+  },
   ...[[],["25 m bassin"]].map(inventory=>({
     sectionId:"dk-vandhalla",website:"https://www.vandhalla.dk/priser",url:"https://www.vandhalla.dk/aktivitetsmuligheder",
     checkedAt:"2026-12-31T15:12:24.833Z",

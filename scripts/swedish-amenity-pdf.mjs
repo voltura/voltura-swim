@@ -159,9 +159,40 @@ const ostraJokkmokkPdfAmenities=reviewedFilterArticles([ostraJokkmokkClassesRevi
       typeof article.text !== "string") throw Error("Unverified Jokkmokk PDF review");
   return article;
 }, "swedishAmenities");
-export const swedishPdfAmenityPages=(...args)=>[...pdfAmenities.pages(...args),...storumanPdfAmenities.pages(...args),...overtorneaPdfAmenities.pages(...args),...ostraJokkmokkPdfAmenities.pages(...args)];
+const conflictChecked="2027-01-01T15:17:42.900Z";
+const conflictNote="Bokningsreglerna från 2024 kallar den högre hoppanordningen ett hopptorn (3 m). Kommunens aktuella simhallssida anger i stället sviktar på 1 och 3 m. Fast hoppplattform är därför inte verifierad; kontrollera aktuell utrustning och tillgång med simhallen.";
+// Current named municipal page SHA256 21f29c47911fca0b6d0b16c9fdd729321cb520b222f9aefe31d67bdb427691e2.
+// Do not promote the historically ambiguous hopptorn wording again.
+function retireBollnasTower(facilities,previous,stamp) {
+  const r=bollnasTowerReview;
+  const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=r.destination;
+  const f=facilities.find(f=>f.id===r.facilityId&&f.name===name&&f.operator===operator&&f.municipalityCode===municipalityCode);
+  const fits=s=>s?.id===r.sectionId&&s.name===sName&&s.address===address&&s.environment===environment&&Boolean(s.reservationOnly)===reservationOnly&&s.website===r.website;
+  const s=f?.sections.find(fits);
+  if(!s)return false;
+  const owned=a=>a?.available===true&&a.source?.url===r.url&&a.validTo===r.validTo&&
+    Date.parse(a.source.checkedAt)>=Date.parse(r.checkedAt)&&Date.parse(a.source.checkedAt)<=Date.parse(stamp);
+  const previousSection=previous?.get(s.id);
+  const current=s.amenities?.divingTower,prior=fits(previousSection)?previousSection.amenities?.divingTower:undefined;
+  if(current?.available!=null&&!owned(current))return false;
+  // A stale reconstruction of our retired PDF cannot defeat a subsequent
+  // independent, exact-site and still-effective observation from last run.
+  if(owned(current)&&typeof prior?.available==="boolean"&&prior.source?.url&&prior.source.url!==r.url&&
+    Date.parse(prior.source.checkedAt)>Date.parse(conflictChecked)&&Date.parse(prior.source.checkedAt)<=Date.parse(stamp)&&
+    (!prior.validTo||prior.validTo>=stamp.slice(0,10))) {
+    s.amenities.divingTower=structuredClone(prior);
+    return true;
+  }
+  if(owned(current))s.amenities.divingTower={available:null};
+  const notes=s.visit?.notes??[],links=s.visit?.links??[];
+  if(!owned(current)&&!owned(prior)&&notes.includes(conflictNote))return false;
+  s.visit={...s.visit,notes:[...new Set([...notes,conflictNote])],links:[...links,
+    ...[{title:"Bokningsregler 2024",url:r.url},{title:"Aktuell simhallssida",url:r.website}].filter(l=>!links.some(x=>x.url===l.url))]};
+  return true;
+}
+export const swedishPdfAmenityPages=(...args)=>[...(args[2]<"2027-01-01"?pdfAmenities.pages(...args):[]),...storumanPdfAmenities.pages(...args),...overtorneaPdfAmenities.pages(...args),...ostraJokkmokkPdfAmenities.pages(...args)];
 export async function refreshSwedishPdfAmenities(facilities,previousSections,fetchOfficial,trySource,stamp,today) {
-  const b=await pdfAmenities.refreshSweden(facilities,previousSections,async url => readBollnasPdf(await fetchOfficial(url,"bytes")),trySource,stamp,today);
+  const b=Date.parse(stamp)<Date.parse(conflictChecked)?await pdfAmenities.refreshSweden(facilities,previousSections,async url => readBollnasPdf(await fetchOfficial(url,"bytes")),trySource,stamp,today):retireBollnasTower(facilities,previousSections,stamp);
   const s=await storumanPdfAmenities.refreshSweden(facilities,previousSections,async url => readStorumanPdf(await fetchOfficial(url,"bytes")),trySource,stamp,today);
   const o=await overtorneaPdfAmenities.refreshSweden(facilities,previousSections,async url => readOvertorneaPdf(await fetchOfficial(url,"bytes")),trySource,stamp,today);
   const j=await ostraJokkmokkPdfAmenities.refreshSweden(facilities,previousSections,async url => readOstraJokkmokkPdf(await fetchOfficial(url,"bytes")),trySource,stamp,today);

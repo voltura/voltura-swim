@@ -490,7 +490,27 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
     const espooConfiguration = espooCouncil &&
       (key === "divingTower" && ["fi-espoonlahden-uimahalli", "fi-matinkylan-uimahalli"].includes(section.id) ||
         ["hotTub","babysim"].includes(key) && section.id === "fi-espoonlahden-uimahalli");
-    const seasonalBabySwim = !espooCouncil && key === "babysim";
+    const scoped105Amenity = entry.scoped105Amenity===true && !section.reservationOnly && [
+      ["fi-toivakan-avantouintipaikka","https://www.toivakka.fi/vapaa-aika-ja-kulttuuri/vapaa-aika/keskustan-liikuntapaikat/uimaranta/","Toivakantie 62, 41660 Toivakka","outdoor","https://www.toivakka.fi/vapaa-aika-ja-kulttuuri/vapaa-aika/keskustan-liikuntapaikat/uimaranta/","9a2219fef5e556b771d1a19b4b207670d3a7436ac5dccc68f0a84a7f17b9d95b","2027-04-30",["sauna","gym","hotTub"]],
+      ["fi-lamminjarven-talviuintipaikka-kirkkonummi","https://www.suomi.fi/palvelut/avantouintipaikat-kirkkonummen-kunta/98bf6bd8-3ef4-4334-9789-4e35d36ca1c7","Hyvänmielentie 9, 02880 Veikkola","mixed","https://kirkkonummi.fi/liikunta/ulkoilu-ja-virkistys/avantouintipaikat/","0076dd3504e10b50d0e669f619966fb76809ffda9622316aec7fa53a7f6b6402","2027-04-30",["gym"]],
+      ["fi-aurinkolahden-talviuintipaikka-helsinki","https://aurinkolahti.fi/talviuinti","Lohikallionranta 31, 00990 Helsinki","outdoor","https://aurinkolahti.fi/","fe146a38a783fdb5743f4885c227adfcde41c91eb50ae5f5c9b4d300c92169a5","2027-01-07",["sauna"]],
+      ["fi-liinalammin-talviuintipaikka-janakkala","https://www.janakkala.fi/vapaa-aika-ja-matkailu/liikunta/ulkoliikuntapaikat/talviuinti/","Liinalammintie 3, 14200 Turenki","outdoor","https://www.janakkala.fi/vapaa-aika-ja-matkailu/liikunta/ulkoliikuntapaikat/talviuinti/","5a56c66b6c3c6a7aa2af78ac4a54fd9ed188acff6c24549a388d87ef49c3748e","2027-05-23",["sauna","gym"]],
+      ["fi-pyhajarven-uimahalli","https://api.lipas.fi/v1/sports-places/505946","Tunturitie 2, 86800 Pyhäsalmi","indoor","https://www.pyhajarvi.fi/fi/ohjattu-liikunta","9a6f579a63adb1f1d7bc409c5422cb938df2263a31828a3efeb7d32fc82212cc","2027-01-31",["babysim"]],
+      ["fi-paanu-relax-spa","https://harmankylpyla.fi/paanu/","Vaasantie 22, 62375 Ylihärmä","indoor","https://harmankylpyla.fi/ukk-paanu-relax-spa/","c06c03f95fa4a2f6350b994c1711f4f81a21d057e8e4be9178f417289e334a80","2027-06-30",["gym"]],
+      ["fi-tampereen-maauimala","https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/tampereen-maauimala","Joukahaisenkatu 7 B, 33540","outdoor","https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/tampereen-maauimala","b723ecab720fe8ed11af196e59ef83a22fc3651a22628a60eb3f1b43dbac4358","2027-06-30",["gym"]],
+      ["fi-porin-maauimala","https://www.pori.fi/vapaa-aika/liikunta/liikuntapaikat/uimahallit-ja-rannat/maauimala/","Metsämiehenkatu 8, 28500 Pori","outdoor","https://www.pori.fi/vapaa-aika/liikunta/liikuntapaikat/uimahallit-ja-rannat/maauimala/","93de62c64e60f6a29b5e0995c11e5ba662b387fd69a2e17e1b1dfde7c810127d","2027-06-30",["gym"]],
+      ["fi-ahveniston-maauimala","https://api.lipas.fi/v1/sports-places/515409","Olympiakatu 18-20, 13130 Hämeenlinna","outdoor","https://www.appara.fi/ahveniston-maauimala","dc15ddd403f212f0b5cd414834ea8c525f07d8466044442236956d962a6781ce","2027-06-30",["gym"]],
+      ["fi-koivusaaren-maauimala-kouvola","https://www.kouvola.fi/vapaa-aika/liikunta/liikuntapaikat/ulkoliikunta/uimarannat-ja-talviuintipaikat/","Suolasenkoskentie 18, 46800 Myllykoski","outdoor","https://www.kouvola.fi/vapaa-aika/liikunta/liikuntapaikat/ulkoliikunta/uimarannat-ja-talviuintipaikat/","c514f772380f6e4337365063c72f0641a096f08b6124f8ddc98a3589e27a22aa","2027-06-30",["sauna","gym","hotTub","divingTower"]],
+      ["fi-storsvikin-talviuintipaikka","https://www.siuntio.fi/2026/10/28/talviuimareiden-pukukoppi-on-avattu-storsvikissa/","Kotilahden satama, 02580 Siuntio","outdoor","https://www.siuntio.fi/2026/10/28/talviuimareiden-pukukoppi-on-avattu-storsvikissa/","378ade04a27c672551b7da1f7a2d74a3b6b49d75562733ad7d1901d813aa5bf9","2027-03-31",["sauna","gym"]],
+      ["fi-syvajarven-talviuintipaikka-kirkkonummi","https://www.suomi.fi/palvelut/palvelupiste/syvajarven-uimaranta-ja-talviuintipaikka-kirkkonummen-kunta/d29f28cc-6a38-407a-a0c1-bec729a87091","Upinniementie 238, 02400 Kirkkonummi","mixed","https://kirkkonummi.fi/liikunta/ulkoilu-ja-virkistys/avantouintipaikat/","0076dd3504e10b50d0e669f619966fb76809ffda9622316aec7fa53a7f6b6402","2027-04-30",["sauna","gym"]],
+      ["fi-hietamaan-talviuintipaikka","https://www.siikajoki.fi/talviuinti","Hietamaantie 96, 92400 Ruukki","outdoor","https://www.siikajoki.fi/talviuinti","b56b1331b96fa7b970c07fa969c404a61758364c4e99d389a313f19a783051f8","2027-04-30",["sauna","gym"]],
+    ].some(([id,website,address,environment,url,digest,reviewBy,keys])=>
+      section.id===id&&section.website===website&&section.address===address&&section.environment===environment&&
+      entry.sectionId===id&&entry.url===url&&entry.digest===digest&&negativeEnd===reviewBy&&keys.includes(key)&&
+      Boolean(note)&&available===false&&
+      (id!=="fi-koivusaaren-maauimala-kouvola"||!["hotTub","divingTower"].includes(key)||section.pools?.length===1&&section.pools[0].name==="Pääallas"&&section.pools[0].length===33));
+    if(entry.scoped105Amenity&&!scoped105Amenity)continue;
+    const seasonalBabySwim = !entry.scoped105Amenity && !espooCouncil && key === "babysim";
     const laguuniWinterOffer = entry.url === "https://shop.laguuniin.fi/fi_FI" && key === "sauna" &&
       section.id === "fi-laguuni-mustikkamaa-talviuintipaikka";
     // Current Helsinki building census and expressly booked-only access.
@@ -597,13 +617,35 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       negativeEnd === "2027-06-30" && section.environment === "indoor" && section.pools?.length === 2 && section.pools.some(p=>p.name === "Iso allas" && p.length === 25 && p.kind === "lap") &&
       section.pools.some(p=>p.name === "Tenava-allas" && p.kind === "leisure") &&
       section.pools.every(p=>p.temperature === 27 || isDeepStrictEqual(p.temperature,[27,27]));
+    // Exact current municipal full basin counts, corroborated by the named
+    // LIPAS records; no separate warm whirlpool rather than no therapy jets.
+    // Do not apply to a changed basin inventory or unrelated reservation.
+    const kuhmoPadasjokiWhirlpool = key==="hotTub" && negativeEnd==="2027-06-30" &&
+      section.environment==="indoor" && !section.reservationOnly && section.poolCount===undefined &&
+      section.pools?.length===2 && section.pools.some(p=>p.name==="Allas 2"&&p.length===(section.id==="fi-kuhmon-uimahalli"?10:12)) && (
+        section.id==="fi-kuhmon-uimahalli" && ["https://api.lipas.fi/v1/sports-places/505862","https://www.kuhmo.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntapaikat/uimahalli/"].includes(section.website) &&
+          section.address==="Kuntokatu 1, 88900 KUHMO" && section.pools.some(p=>p.name==="Pääallas"&&p.kind==="lap"&&p.length===25) &&
+          entry.url==="https://www.kuhmo.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntapaikat/uimahalli/" &&
+          entry.digest==="a30863c61df04d7b1a1eb9c51ab6d07c7f1d2acd32bc19999bb0f8c36c7f53e0" ||
+        section.id==="fi-padasjoen-uimahalli-jokihelmi" && ["https://api.lipas.fi/v1/sports-places/505931","https://www.padasjoki.fi/hyvinvointi-ja-kulttuuri/vapaa-aika-ja-liikunta/uimahalli-jokihelmi"].includes(section.website) &&
+          section.address==="Tammitie 7, 17500 Padasjoki" && section.pools.some(p=>p.name==="Pääallas"&&p.length===16.67) &&
+          entry.url==="https://www.padasjoki.fi/hyvinvointi-ja-kulttuuri/vapaa-aika-ja-liikunta/uimahalli-jokihelmi" &&
+          entry.digest==="65986ba470ecd17c9f3d17f7971f0e9389b15315e0b57d3a08d9309af6f46735");
+    const piispalaWhirlpool = key==="hotTub" && negativeEnd==="2027-06-30" &&
+      section.id==="fi-piispalan-uimahalli" && section.environment==="indoor" && !section.reservationOnly &&
+      section.address==="Kurssitie 40, 43300 Kannonkoski" &&
+      ["https://api.lipas.fi/v1/sports-places/505942","https://www.snk.fi/en/nuorisokeskukset/piispala-2/"].includes(section.website) &&
+      section.poolCount===undefined && section.pools?.length===4 &&
+      section.pools.some(p=>p.name==="Pääallas"&&p.kind==="lap"&&p.length===25) &&
+      [["Allas 2",12],["Allas 3",8],["Allas 4",7]].every(([name,length])=>section.pools.some(p=>p.name===name&&p.length===length)) &&
+      entry.url==="https://piispala.fi/liikuntatilat/" && entry.digest==="b71935c6a09c6fcdcffee1583f7a317a73df2c31e51a5485b518aad819bd743e";
     const exactCoolInventory = relatedCoolInventories[section.id];
     const coolInventorySource = coolInventorySources.has(entry.url);
     const coolConfiguration = key==="hotTub" && exactCoolInventory && exactCoolInventory[0]===entry.url &&
       negativeEnd===(exactCoolInventory[2]??"2027-06-30") && section.environment==="indoor" &&
       (!coolInventoryAdditions[section.id] || section.poolCount===undefined) && section.pools?.length===exactCoolInventory[1].length &&
       exactCoolInventory[1].every(expected=>section.pools.some(p=>sameCoolInventoryPool(p,expected)));
-    if (negativeEnd !== undefined && (available !== false || !((seasonalBabySwim && !lahtiInventory && !liprakkaInventory && !coolInventorySource) || espooConfiguration || laguuniWinterOffer || lahtiConfiguration || liprakkaConfiguration || coolConfiguration || kamppiCurrentGym || orivesiSeparateGym || kurikkaPublicGym || laitilaSeparateGym || separatePublicGym || heinavesiSeparateGym || distinctGymVisitorScope || ohrasaariSeparateGym || vaasaSeparateClubSauna || sotkuWinterAmenities || eskolaCitySite || ouluTower || allasOutdoorWhirlpool || exactOutdoorNegative(section,entry,key,negativeEnd) || solbackaPoolLadder) ||
+    if (negativeEnd !== undefined && (available !== false || !((seasonalBabySwim && !lahtiInventory && !liprakkaInventory && !coolInventorySource) || espooConfiguration || laguuniWinterOffer || lahtiConfiguration || liprakkaConfiguration || coolConfiguration || kamppiCurrentGym || orivesiSeparateGym || kurikkaPublicGym || laitilaSeparateGym || separatePublicGym || heinavesiSeparateGym || distinctGymVisitorScope || ohrasaariSeparateGym || vaasaSeparateClubSauna || sotkuWinterAmenities || scoped105Amenity || eskolaCitySite || ouluTower || allasOutdoorWhirlpool || kuhmoPadasjokiWhirlpool || piispalaWhirlpool || exactOutdoorNegative(section,entry,key,negativeEnd) || solbackaPoolLadder) ||
         entry.sectionId !== section.id || !/^\d{4}-\d{2}-\d{2}$/u.test(negativeEnd) ||
         !Number.isFinite(Date.parse(negativeEnd)) || prior?.validTo && prior.validTo !== negativeEnd)) continue;
     const negativeExpired = negativeEnd && dateIn({checkedAt}) > negativeEnd;

@@ -9,8 +9,14 @@ import { fetchNordicSource } from "../scripts/nordic-source-resilience.mjs";
 import { validateMarketCatalogue } from "../scripts/market-catalogue.mjs";
 const seed=JSON.parse(readFileSync(new URL("../public/pilots/no/catalog.v1.json",import.meta.url),"utf8"));
 const expected=["no-leknes-svommehall","no-nannestad-svommehall"];
-const rules=expected.map(id=>norwegianVisitorReviews.find(r=>r.sectionId===id&&r.checkedAt>="2027-01-01T01:18:00Z"));
 const at="2027-01-01T01:21:00Z";
+// These are the two historical changing-room observations. Lofoten's
+// separately verified afternoon tower must not replace the earlier rule.
+const rules=expected.map(id=>norwegianVisitorReviews.find(r=>r.sectionId===id&&r.amenities?.accessible&&r.checkedAt>="2027-01-01T01:18:00Z"&&r.checkedAt<=at));
+assert.deepEqual(rules.map(r=>[r.url,r.checkedAt]),[
+  ["https://www.lofotenarena.com/nyheter/blog-post-title-four-tf8my","2027-01-01T01:18:43.932Z"],
+  ["https://nordengen.no/referanser/nannestad-svommehall","2027-01-01T01:19:04.192Z"],
+]);
 const get=(c,r)=>{const facility=c.facilities.find(f=>f.id===(r.facilityId??r.sectionId));return {facility,section:facility.sections.find(s=>s.id===r.sectionId)};};
 test("Adapted changing rooms respect exact facilities and do not claim independent water access",()=>{
   assert.ok(rules.every(Boolean));assert.equal(rules.reduce((n,r)=>n+Object.keys(r.amenities).length,0),2);
@@ -23,6 +29,7 @@ test("Adapted changing rooms respect exact facilities and do not claim independe
     if(sibling)assert.ok(!isNordicReviewDestination("no",facility,sibling,original,rule,at));
     const pages=nordicReviewedArticles("no",facility,at,true);
     assert.ok(pages.some(p=>p.url===rule.url&&p.rules.includes(rule)));
+    if(rule.sectionId==="no-leknes-svommehall") assert.ok(!pages.some(p=>p.rules.some(r=>r.amenities?.divingTower)));
     for(const key of Object.keys(rule.amenities))section.amenities[key]={available:null};
     const before=structuredClone(facility),source={url:rule.url,checkedAt:rule.checkedAt};
     assert.ok(recordNordicVisitorFacts(section,rule,source));

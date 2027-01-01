@@ -630,6 +630,14 @@ export const finnishTicketReviews = [
     url: "https://forumsauna.fi/saunahoidot-hinnasto/",
     checkedAt: "2026-12-30T04:24:52.842Z",
     digest: "40a1d024ad86ab9c7bfc27bcef82e525687e2d6703ba2e3523224e438caa34d0",
+    // Independently re-reviewed the standing public sauna entry and optional services on January 1.
+    currentProof: {
+      checkedAt: "2027-01-01T15:19:23.945Z",
+      digest: "ba7196313f9dcb4ca712d08e6264094f131a98d6d8afbe7410332956d27e9df8",
+      evidence: ["YLEINEN SAUNA ON AVOINNA PERJANTAISIN KLO 15.00-18.00.",
+        "MUUT SAUNAVUOROT SEKÄ HOIDOT AJANVARAUKSELLA.",
+        "Yleinen sauna ja pesu, saunamaksu 20 € ja pesu 25 €, pyyhevuokra 2€"],
+    },
     evidence: ["YLEINEN SAUNA ON AVOINNA PERJANTAISIN KLO 15.00-18.00.", "Yleinen sauna ja pesu, saunamaksu 20 € ja pesu 20 €, pyyhevuokra 2€"],
     offers: [{ title: "Yleinen saunavuoro", prices: ["Yleinen sauna pe klo 15–18, 20 €"], terms: ["Muut saunavuorot ja hoidot ajanvarauksella.", "Pyyhevuokra 2 €."] }],
   },
