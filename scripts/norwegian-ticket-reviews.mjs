@@ -2197,12 +2197,33 @@ export const norwegianTicketReviews = [
       terms: [],
     },
   },
+  // The directly observed current ordinary price article changed since its
+  // previous edition, not just its timestamp. Preserve the earlier exact
+  // source receipts as history; separately name non-bathing products.
+  {
+    sectionId:"no-aquarama",website:"https://aquarama.no/badeland",url:"https://aquarama.no/badeland/priser",
+    checkedAt:"2027-01-01T22:47:12.286Z",digest:"d15a0c111b1d285d06f6dd6424d214c4609a67fd97a04cff0d21532fd392b60a",
+    proofs:["Baby (under 3 år)105,-","Barn/Student/Honnør236,-","Voksen (fra 16 år)269,-",
+      "Ikke badende105,-Kun dusj105,-","Familiebillett (4 personer)944,-","Inntil 4 personer (min. 1 voksen, 1 barn)","Påfølgene barn kr 225,-",
+      "Dag 2 til halv pris-50% på ordinær inngang","Må kjøpes samme dag som første besøk","Må benyttes innen 7 dager"],
+    previous:{url:"https://aquarama.no/badeland/priser",checkedAt:"2027-01-01T00:16:50.876Z",title:"Priser og billetter",scope:"Aquarama Bad · drop-in",prices:["Voksen fra 16 år 259 kr · barn, student og honnør 225 kr","Barn under 3 år 99 kr"],terms:["Kjøp nettbillett eller betal i resepsjonen ved ankomst. Barn under 11 år må ha med en badende voksen over 16 år."]},
+    previousAlternatives:[
+      {url:"https://aquarama.no/badeland/priser",checkedAt:"2026-12-16T02:16:57.289Z",title:"Priser og billetter",scope:"Aquarama Bad · drop-in",prices:["Voksen fra 16 år 259 kr · barn, student og honnør 225 kr","Barn under 3 år 99 kr"],terms:["Billett kjøpes i resepsjonen ved ankomst. Barn under 11 år må ha med en badende voksen over 16 år."]},
+      {url:"https://aquarama.no/badeland/priser",checkedAt:"2026-12-30T09:23:47.732Z",title:"Priser og billetter",scope:"Aquarama Bad · drop-in",prices:["Voksen fra 16 år 259 kr · barn, student og honnør 225 kr","Barn under 3 år 99 kr"],terms:["Kjøp nettbillett eller betal i resepsjonen ved ankomst. Barn under 11 år må ha med en badende voksen over 16 år."]}
+    ],
+    destination:["Aquarama","Aquarama","4204","Aquarama","Tangen 8, 4608 Kristiansand","indoor",false],
+    offer:{title:"Priser og billetter",scope:"Aquarama Bad · drop-in",
+      prices:["Voksen fra 16 år 269 kr · barn, student og honnør 236 kr","Barn under 3 år 105 kr","Familiebillett inntil fire personer 944 kr · påfølgende barn 225 kr","Ikke-badende 105 kr · kun dusj 105 kr (separate produkter, ikke ordinær badeinngang)"],
+      terms:["Familiebilletten krever minst én voksen og ett barn. Kjøp nettbillett eller betal i resepsjonen ved ankomst; ingen plass- eller timereservasjon, og du kan bade så lenge du vil. Barn under 11 år må ha med en badende voksen over 16 år.",
+       "Dag 2: 50 % avslag på ordinær inngang. Må kjøpes samme dag som første besøk, benyttes innen sju dager og krever fremvisning av fysisk kvittering."]}
+  },
   {
     sectionId: "no-aquarama",
     website: "https://aquarama.no/badeland",
     url: "https://aquarama.no/badeland/priser",
     checkedAt: "2026-12-30T09:23:47.732Z",
     from: "2026-12-30T09:23:47.732Z",
+    until: "2027-01-01T22:47:12.286Z",
     proofs: ["Baby (under 3 år) 99,-","Barn/Student/Honnør 225,-","Voksen (fra 16 år) 259,-","kan kjøpes på nett eller i resepsjonen"],
     previous: {"url":"https://aquarama.no/badeland/priser","checkedAt":"2026-12-16T02:16:57.289Z","title":"Priser og billetter","scope":"Aquarama Bad · drop-in","prices":["Voksen fra 16 år 259 kr · barn, student og honnør 225 kr","Barn under 3 år 99 kr"],"terms":["Billett kjøpes i resepsjonen ved ankomst. Barn under 11 år må ha med en badende voksen over 16 år."]},
     destination: ["Aquarama","Aquarama","4204","Aquarama","Tangen 8, 4608 Kristiansand","indoor",false],
