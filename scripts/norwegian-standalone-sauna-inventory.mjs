@@ -7,6 +7,18 @@ import {isDeepStrictEqual} from "node:util";
 // access entitlement, shower availability or other hotel fact is inferred.
 const validTo="2027-06-30",until="2027-06-30T22:00:00Z";
 const rows=[
+  // The host's own first-person agricultural-tourism member listing
+  // independently identifies the same current 8-person private sauna.
+  // Native operator 23:26:08.087Z bc15faadb998a426c594c413e0d22997f1050977fadb1f0c367f794d1f3c345c:
+  // named separate sauna booking, changing, floating jetty and sea ladder.
+  // Current regional DMO native23:26:09.547Z also identifies exactly the
+  // same sauna beside sea and jetty. The farm's cabin baths are distinct.
+  {sectionId:"no-oppkok-villsaugarden",website:"https://www.oppkokbadstue.no/badstuer/villsaugarden",
+    destination:["OPPKOK Villsaugården","OPPKOK","1573","OPPKOK Villsaugården",null,"indoor",true],
+    url:"https://www.hanen.no/bedrift/villsaugaarden/",checkedAt:"2027-01-01T23:26:08.814Z",digest:"d7175e8e2c188284d71a6da9776fda96064d34233b59f89c73671f355253de01",
+    proof:"Badstuen har plass til opptil 8 personer og bookes privat",
+    place:"OPPKOK Villsaugården på Smøla",scope:"gårdens øvrige overnattingstilbud og private badekar",
+    water:"Avkjøling skjer i sjøen fra flytebrygga; eget varmt boblekar er ikke en del av det dokumenterte badstuetilbudet."},
   // Native operator 16:20:50.143Z, e4138eb0cb8b09321d5738e8b50c19edf0144a51a7e51be094d498561706c2af:
   // https://oppkokbadstue.no/badstuer/molde-fjordhotell
   // Private sauna, changing room, warm/cold shower and cold plunge.

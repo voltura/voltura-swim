@@ -666,7 +666,7 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           }
         }
         if (review.norwegianStandaloneSaunaValidTo !== undefined) {
-          assert.ok(["no-oppkok-molde-fjordhotell","no-oppkok-valldal","no-oppkok-sagafjord","no-oppkok-kviltorp-camping","no-oppkok-geiranger","no-oppkok-andalsnes","no-oppkok-nausta","no-oppkok-lubbenes","no-oppkok-elnesvagen","no-bud-sauna"].includes(review.sectionId));
+          assert.ok(["no-oppkok-villsaugarden","no-oppkok-molde-fjordhotell","no-oppkok-valldal","no-oppkok-sagafjord","no-oppkok-kviltorp-camping","no-oppkok-geiranger","no-oppkok-andalsnes","no-oppkok-nausta","no-oppkok-lubbenes","no-oppkok-elnesvagen","no-bud-sauna"].includes(review.sectionId));
           assert.ok(["hotTub","gym"].includes(key));
           assert.equal(review.norwegianStandaloneSaunaValidTo,"2027-06-30");
           assert.equal(review.until,"2027-06-30T22:00:00Z");
