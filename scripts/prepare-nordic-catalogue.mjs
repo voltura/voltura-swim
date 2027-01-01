@@ -38,6 +38,7 @@ import { applyKarmoyBryneFacts, applyKarmoyBryneHours, fetchBryneSchoolDigest, k
 import { applyRandabergTysvaerFacts, applyRandabergTysvaerHours, randabergTysvaerParts, randabergTysvaerSources, randabergTysvaerVenue } from "./norwegian-randaberg-tysvaer.mjs";
 import { applyOvreEikerFacts, applyOvreEikerHours, fetchOvreEikerSchoolDigest, ovreEikerSources, ovreEikerThrough, ovreEikerVenue } from "./norwegian-ovre-eiker.mjs";
 import { collectTelemark, telemarkReader, telemarkSources, telemarkVenue, telemarkThrough, telemarkSchoolUrl, telemarkInEdition } from "./norwegian-telemark-pool-hours.mjs";
+import {northernSchoolVenue,northernSchoolDue,northernSchoolReviewSources,applyNorthernSchoolReceipts,northernSchoolIds} from "./norwegian-northern-school-pools127.mjs";
 import {askoyVenue,askoyDue,askoyReviewSources,applyAskoyPrices} from "./norwegian-askoy-inventory127.mjs";
 import {lavikVenue,lavikDue,lavikSources,applyLavikReceipt} from "./norwegian-lavik-inventory127.mjs";
 import {heimVenue,heimDue,heimReviewSources,applyHeimHours} from "./norwegian-heim-inventory125.mjs";
@@ -345,6 +346,27 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           candidate.generatedAt = checkedAt;
         }
       }
+    }
+    const northSchool=northernSchoolVenue(snapshot.market,facility);
+    if(northSchool){
+      // The Elvetun and Breivikbotn dated group/reopening attestations
+      // are not current recurring clocks and are not renewed by rereading
+      // an unchanged historical article. Only Skjervøy has a standing
+      // ordinary current owner timetable.
+      if(northSchool.id!==northernSchoolIds[2]||!northernSchoolDue(checkedAt))continue;
+      const urls=northernSchoolReviewSources(northSchool);
+      if(plan){for(const url of urls)plan(section.id,"hoursSupplement","northern-school-exact",url,undefined,"2027-01-31");continue;}
+      if(!canStartSource()){onBudgetReached(facility.id);break;}
+      try{
+        const read=url=>sharedDownload(url,download===sourceHtml?address=>fetchNordicSource(address,{fetchImpl,retries:0}):requiredPage);
+        const first=await read(urls[0]);
+        if(!canStartSource()){onBudgetReached(facility.id);break;}
+        if(applyNorthernSchoolReceipts(facility,checkedAt,[first,await read(urls[1])])){
+          validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[facility]});
+          candidate.facilities[index]=structuredClone(facility);candidate.generatedAt=checkedAt;
+        }
+      }catch(error){report(section.id+" · "+sourceDiagnostic(error.message));}
+      continue;
     }
     const askoy=askoyVenue(snapshot.market,facility);
     if(askoy){

@@ -46212,6 +46212,425 @@
           }
         }
       ]
+    },
+    {
+      "id": "no-elvetun-svommebasseng",
+      "name": "Elvetun svømmebasseng",
+      "municipality": "Dyrøy",
+      "municipalityCode": "5528",
+      "operator": "Dyrøy kommune",
+      "directory": "https://www.dyroy.kommune.no/selvbetjening/tjenester/barn-familie-og-skole/skole",
+      "sections": [
+        {
+          "id": "no-elvetun-svommebasseng",
+          "name": "Elvetun svømmebasseng",
+          "environment": "indoor",
+          "website": "https://www.dyroy.kommune.no/nyhetsarkiv/nyheter-forsiden/2026-11-30-bassengtrening",
+          "address": "Fossmoveien 1, 9311 Brøstadbotn",
+          "location": [
+            69.08820103737423,
+            17.697086847335203
+          ],
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Basseng",
+              "kind": "leisure"
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": null
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": true,
+              "source": {
+                "url": "https://www.dyroy.kommune.no/nyhetsarkiv/nyheter-forsiden/2026-11-30-bassengtrening",
+                "checkedAt": "2027-01-01T23:04:01.490Z"
+              },
+              "validTo": "2027-01-31",
+              "guidance": "Kommunen kunngjorde oppstart av åpen organisert bassengtrening 1. desember 2026 med øvelser til musikk. Bekreft neste økt i 2027 hos kommunen. Ikke ordinær fri svømmetid."
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            },
+            "accessible": {
+              "available": null
+            },
+            "relaxArea": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://www.dyroy.kommune.no/nyhetsarkiv/nyheter-forsiden/2026-11-30-bassengtrening",
+              "checkedAt": "2027-01-01T23:04:01.490Z"
+            },
+            "directory": {
+              "url": "https://www.dyroy.kommune.no/selvbetjening/tjenester/barn-familie-og-skole/skole",
+              "checkedAt": "2027-01-01T23:04:01.656Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Fossmoveien%201&kommunenummer=5528&treffPerSide=10",
+              "checkedAt": "2027-01-01T23:04:24.720Z"
+            },
+            "hours": {
+              "url": "https://www.dyroy.kommune.no/nyhetsarkiv/nyheter-forsiden/2026-11-30-bassengtrening",
+              "checkedAt": ""
+            },
+            "visit": {
+              "url": "https://www.dyroy.kommune.no/nyhetsarkiv/nyheter-forsiden/2026-11-30-bassengtrening",
+              "checkedAt": "2027-01-01T23:04:01.490Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Bassenget ligger i Elvetun skole. Skolebyggets adresse/punkt er benyttet; egen bassenginngang er ikke stadfestet.",
+              "Kommunen kunngjorde gjenoppstart av åpen bassengtrening med balanse, styrke og utholdenhet 1. desember 2026 kl. 15–16, garderobe fra 14.45, badehette. Bekreft neste organiserte økt i 2027. Ordinær fri bading, pris og fast uketid i 2027 er ikke stadfestet."
+            ],
+            "links": [
+              {
+                "title": "Kommunens bassengtrening",
+                "url": "https://www.dyroy.kommune.no/nyhetsarkiv/nyheter-forsiden/2026-11-30-bassengtrening"
+              },
+              {
+                "title": "Elvetun skole",
+                "url": "https://www.dyroy.kommune.no/selvbetjening/tjenester/barn-familie-og-skole/skole"
+              },
+              {
+                "title": "Offisielt registrert skoleadresse",
+                "url": "https://data.brreg.no/enhetsregisteret/api/underenheter/974550210"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "no-breivikbotn-folkebad",
+      "name": "Breivikbotn folkebad",
+      "municipality": "Hasvik",
+      "municipalityCode": "5616",
+      "operator": "Hasvik kommune",
+      "directory": "https://www.hasvik.kommune.no/nyheter/2026-09-17-bassenget-er-na-apnet",
+      "sections": [
+        {
+          "id": "no-breivikbotn-folkebad",
+          "name": "Breivikbotn folkebad",
+          "environment": "indoor",
+          "website": "https://www.hasvik.kommune.no/nyheter/2026-12-11-bassenget-er-na-i-orden-og-har-apnet-igjen",
+          "address": "Fjellveien 6, 9593 Breivikbotn",
+          "location": [
+            70.59154026898626,
+            22.302783258847207
+          ],
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Basseng",
+              "kind": "leisure"
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": null
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            },
+            "accessible": {
+              "available": null
+            },
+            "relaxArea": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://www.hasvik.kommune.no/nyheter/2026-12-11-bassenget-er-na-i-orden-og-har-apnet-igjen",
+              "checkedAt": "2027-01-01T23:04:02.156Z"
+            },
+            "directory": {
+              "url": "https://www.hasvik.kommune.no/nyheter/2026-09-17-bassenget-er-na-apnet",
+              "checkedAt": "2027-01-01T23:04:01.961Z"
+            },
+            "location": {
+              "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Fjellveien%206&kommunenummer=5616&treffPerSide=10",
+              "checkedAt": "2027-01-01T23:04:24.790Z"
+            },
+            "hours": {
+              "url": "https://www.hasvik.kommune.no/nyheter/2026-12-11-bassenget-er-na-i-orden-og-har-apnet-igjen",
+              "checkedAt": ""
+            },
+            "visit": {
+              "url": "https://www.hasvik.kommune.no/nyheter/2026-12-11-bassenget-er-na-i-orden-og-har-apnet-igjen",
+              "checkedAt": "2027-01-01T23:04:02.156Z"
+            }
+          },
+          "admission": [
+            {
+              "url": "https://www.hasvik.kommune.no/nyheter/2026-10-08-folkebad-",
+              "checkedAt": "2027-01-01T23:05:29.097Z",
+              "title": "Folkebad – Breivikbotn Grende- og Idrettslag",
+              "scope": "Organisert offentlig folkebad; bekreft neste åpning hos grendelaget",
+              "prices": [
+                "Gratis adgang"
+              ],
+              "terms": [
+                "Barn under 4. trinn må ha følge av ansvarlig voksen. Kommunen oppgir at bassengleietakere kan bruke tildelte tider igjen etter 11. desember 2026."
+              ]
+            }
+          ],
+          "visit": {
+            "notes": [
+              "Bassenget ligger ved Breivikbotn skole. Kommunen opplyste 11. desember 2026 at bassenget var i orden igjen og tildelte leietider kunne brukes. Skolebyggets adresse/punkt er benyttet, ikke en verifisert egen bassenginngang.",
+              "Breivikbotn Grende- og Idrettslag fikk tildelt fredager 18–20 til folkebad og kunngjorde gratis adgang fra 9. oktober 2026. Barn under 4. trinn i følge med ansvarlig voksen. Bekreft neste folkebad med grendelaget; tildelt bassengtid er ikke garanti om aktuell offentlig åpning."
+            ],
+            "links": [
+              {
+                "title": "Kommunens melding om gjenåpning",
+                "url": "https://www.hasvik.kommune.no/nyheter/2026-12-11-bassenget-er-na-i-orden-og-har-apnet-igjen"
+              },
+              {
+                "title": "Tildelt bassengtid",
+                "url": "https://www.hasvik.kommune.no/nyheter/2026-09-17-bassenget-er-na-apnet"
+              },
+              {
+                "title": "Folkebadets publiserte adgangsvilkår",
+                "url": "https://www.hasvik.kommune.no/nyheter/2026-10-08-folkebad-"
+              },
+              {
+                "title": "Offisielt registrert skoleadresse",
+                "url": "https://data.brreg.no/enhetsregisteret/api/underenheter/974601974"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "no-skjervoy-svommehall",
+      "name": "Skjervøy svømmehall",
+      "municipality": "Skjervøy",
+      "municipalityCode": "5542",
+      "operator": "Skjervøy kommune",
+      "directory": "https://www.skjervoy.kommune.no/nyheter/2026-10-29-skjervoy-svommehall-apner-mandag-2.november-2026",
+      "sections": [
+        {
+          "id": "no-skjervoy-svommehall",
+          "name": "Skjervøy svømmehall",
+          "environment": "indoor",
+          "website": "https://www.skjervoy.kommune.no/tjenester/kultur-og-fritid/idrettsanlegg-svommehall-og-treningstider/idretts--og-svommehall",
+          "address": "Mellomveien 1, 9180 Skjervøy",
+          "location": [
+            70.0334792,
+            20.970721
+          ],
+          "hours": [
+            {
+              "label": "Folkebad – kommunens ordinære plan",
+              "kind": "swim",
+              "facilityOnly": true,
+              "week": [
+                [
+                  {
+                    "start": 1020,
+                    "end": 1140,
+                    "note": "Familiesvømming"
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1260,
+                    "note": "Voksensvømming"
+                  }
+                ],
+                [],
+                [],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1140,
+                    "note": "Familiesvømming"
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1260,
+                    "note": "Voksensvømming"
+                  }
+                ],
+                [],
+                [],
+                []
+              ],
+              "validFrom": "2027-01-02",
+              "validTo": "2027-01-31",
+              "notes": [
+                "Kommunens stående ordinære plan. Sjekk ferieavvik og eventuell endring; ingen særskilt dato for neste bassengøkt er kunngjort her."
+              ],
+              "source": {
+                "url": "https://www.skjervoy.kommune.no/tjenester/kultur-og-fritid/idrettsanlegg-svommehall-og-treningstider/idretts--og-svommehall",
+                "checkedAt": "2027-01-01T23:04:02.367Z"
+              }
+            }
+          ],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [
+            {
+              "name": "25 m basseng",
+              "kind": "lap",
+              "length": 25,
+              "width": 12.5,
+              "depthMaximum": 3.4
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.skjervoy.kommune.no/tjenester/kultur-og-fritid/idrettsanlegg-svommehall-og-treningstider/idretts--og-svommehall",
+                "checkedAt": "2027-01-01T23:04:02.367Z"
+              },
+              "guidance": "Kommunen beskriver badstue i både herre- og damegarderoben. Avklar aktuell bruk med hallen."
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://www.skjervoy.kommune.no/nyheter/2026-10-29-skjervoy-svommehall-apner-mandag-2.november-2026",
+                "checkedAt": "2027-01-01T23:04:02.494Z"
+              },
+              "validTo": "2027-01-31",
+              "guidance": "Kommunens åpningmelding for svømmehallen beskriver salg i sportskafeen. Avklar aktuell åpning og servering."
+            },
+            "babysim": {
+              "available": null
+            },
+            "accessible": {
+              "available": null
+            },
+            "relaxArea": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "facts": {
+              "url": "https://www.skjervoy.kommune.no/tjenester/kultur-og-fritid/idrettsanlegg-svommehall-og-treningstider/idretts--og-svommehall",
+              "checkedAt": "2027-01-01T23:04:02.367Z"
+            },
+            "directory": {
+              "url": "https://www.skjervoy.kommune.no/nyheter/2026-10-29-skjervoy-svommehall-apner-mandag-2.november-2026",
+              "checkedAt": "2027-01-01T23:04:02.494Z"
+            },
+            "location": {
+              "url": "https://www.skjervoy.kommune.no/tjenester/kultur-og-fritid/idrettsanlegg-svommehall-og-treningstider/idretts--og-svommehall",
+              "checkedAt": "2027-01-01T23:04:02.367Z"
+            },
+            "hours": {
+              "url": "https://www.skjervoy.kommune.no/tjenester/kultur-og-fritid/idrettsanlegg-svommehall-og-treningstider/idretts--og-svommehall",
+              "checkedAt": "2027-01-01T23:04:02.367Z"
+            },
+            "visit": {
+              "url": "https://www.skjervoy.kommune.no/tjenester/kultur-og-fritid/idrettsanlegg-svommehall-og-treningstider/idretts--og-svommehall",
+              "checkedAt": "2027-01-01T23:04:02.367Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.skjervoy.kommune.no/tjenester/kultur-og-fritid/idrettsanlegg-svommehall-og-treningstider/idretts--og-svommehall",
+              "checkedAt": "2027-01-01T23:04:02.367Z"
+            }
+          },
+          "admission": [
+            {
+              "url": "https://www.skjervoy.kommune.no/nyheter/2026-10-29-skjervoy-svommehall-apner-mandag-2.november-2026",
+              "checkedAt": "2027-01-01T23:04:02.494Z",
+              "title": "Folkebad – Skjervøy svømmehall",
+              "scope": "Publiserte ordinære priser ved åpning 2. november 2026",
+              "prices": [
+                "Barn gratis",
+                "Voksne 75 kr"
+              ],
+              "terms": [
+                "Sjekk aktuell pris og åpning hos kommunen."
+              ]
+            }
+          ],
+          "visit": {
+            "notes": [
+              "Idretts- og svømmehallen ligger på Skjervøy ungdomsskole. Kartpunktet er kommunens lenkede skoleområde, ikke en verifisert bassenginngang. Skolens registrerte adresse er Mellomveien 1.",
+              "Svømmebasseng 25 × 12,5 m, maksimalt 3,4 m dypt; badstue i begge garderober. Ordinær plan mandag og torsdag med familiesvømming 17–19 og voksensvømming 19–21. Sjekk ferieavvik og aktuell åpning hos kommunen."
+            ],
+            "links": [
+              {
+                "title": "Kommunens idretts- og svømmehall",
+                "url": "https://www.skjervoy.kommune.no/tjenester/kultur-og-fritid/idrettsanlegg-svommehall-og-treningstider/idretts--og-svommehall"
+              },
+              {
+                "title": "Åpning og priser i vintersesongen",
+                "url": "https://www.skjervoy.kommune.no/nyheter/2026-10-29-skjervoy-svommehall-apner-mandag-2.november-2026"
+              },
+              {
+                "title": "Kommunens siste julemelding",
+                "url": "https://www.skjervoy.kommune.no/nyheter/2026-12-16-informasjon-om-apningstider-og-vakttelefon-i-romjula-2026"
+              },
+              {
+                "title": "Offisielt registrert skoleadresse",
+                "url": "https://data.brreg.no/enhetsregisteret/api/underenheter/975299821"
+              }
+            ]
+          }
+        }
+      ]
     }
   ],
   "coverage": [

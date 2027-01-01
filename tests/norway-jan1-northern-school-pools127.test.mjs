@@ -1,0 +1,33 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import seed from "../public/pilots/no/catalog.v1.json" with {type:"json"};
+import {northernSchoolIds,northernSchoolReviewedSeed,northernSchoolVenue,northernSchoolDue,northernSchoolReviewSources,applyNorthernSchoolReceipts} from "../scripts/norwegian-northern-school-pools127.mjs";
+import {marketInventoryDigest,validateMarketCatalogue} from "../scripts/market-catalogue.mjs";
+import {addReviewedVenues} from "../scripts/nordic-reviewed-sections.mjs";
+import {refreshNordicCatalogue} from "../scripts/prepare-nordic-catalogue.mjs";
+import {hoursFor} from "../src/availability.ts";
+const at="2027-01-02T02:00:00Z";
+test("Three distinct municipal school-pool venues append to exact 296 inventory; each scoped source and address, no schedule extrapolation",()=>{
+ validateMarketCatalogue("no",seed,true);const old=structuredClone(seed);old.facilities=old.facilities.filter(f=>!northernSchoolIds.includes(f.id));
+ assert.equal(old.facilities.length,296);assert.equal(marketInventoryDigest(old),"aa6c9df77297ddb306968401da4ffdd94576837f2c88318cf0b4b92eb5fb9ef0");
+ const previous=structuredClone(old.facilities);assert.equal(addReviewedVenues(old,seed),true);assert.deepEqual(old.facilities.slice(0,296),previous);assert.equal(addReviewedVenues(old,seed),false);
+ const added=old.facilities.slice(296);assert.deepEqual(added,northernSchoolReviewedSeed());assert.equal(old.facilities.length,299);
+ const [d,b,s]=added.map(f=>f.sections[0]);assert.equal(added.every(f=>northernSchoolVenue("no",f)),true);assert.equal(new Set(added.map(f=>f.municipalityCode)).size,3);
+ assert.deepEqual(d.hours,[]);assert.equal(d.admission,undefined);assert.equal(d.amenities.classes.available,true);assert.match(d.visit.notes.join(" "),/ikke stadfestet/);
+ assert.deepEqual(b.hours,[]);assert.equal(b.admission[0].prices[0],"Gratis adgang");assert.match(b.admission[0].scope,/bekreft neste/);assert.match(b.visit.notes.join(" "),/ikke garanti/);
+ assert.deepEqual(s.pools,[{name:"25 m basseng",kind:"lap",length:25,width:12.5,depthMaximum:3.4}]);assert.equal(s.amenities.sauna.available,true);assert.equal(s.amenities.cafe.available,true);assert.equal(s.admission[0].prices[1],"Voksne 75 kr");
+ const times=date=>hoursFor(s,s.hours[0],date,"no")?.map(({start,end,note})=>[start,end,note]);
+ assert.deepEqual(times("2027-01-04"),[[1020,1140,"Familiesvømming"],[1140,1260,"Voksensvømming"]]);assert.equal(times("2027-02-01"),undefined);assert.match(s.visit.notes.join(" "),/ikke en verifisert bassenginngang/);
+ for(const p of [d,b,s])assert.ok(p.pools.every(x=>x.temperature===undefined));
+});
+test("Only current Skjervøy standing owner timetable and prices are rechecked; old announcements not refreshed",async()=>{
+ const fs=northernSchoolReviewedSeed(),f=fs[2],before=structuredClone(f),wrong=structuredClone(f);wrong.sections[0].address="Mellomveien 1A, 9180 Skjervøy";
+ assert.equal(northernSchoolVenue("no",wrong),null);assert.ok(northernSchoolDue(at));assert.equal(northernSchoolDue("2026-12-31T23:59:00Z"),false);assert.equal(northernSchoolDue("2027-02-01T00:00:00Z"),false);
+ assert.equal(applyNorthernSchoolReceipts(fs[0],at,[]),false);assert.equal(applyNorthernSchoolReceipts(fs[1],at,[]),false);
+ assert.throws(()=>applyNorthernSchoolReceipts(f,at,["<main>Other bath</main>","<main>Other tariff</main>"]));assert.deepEqual(f,before);
+ const snap={...structuredClone(seed),cardThumbnails:undefined,facilities:fs},plan=[],calls=[],off=async()=>{throw Error("offline");};
+ await refreshNordicCatalogue(snap,{now:new Date("2026-12-31T23:59:00Z"),plan:(...a)=>plan.push(a),download:off,fetchImpl:off});assert.equal(plan.length,0);
+ await refreshNordicCatalogue(snap,{now:new Date(at),plan:(...a)=>plan.push(a),download:off,fetchImpl:off});
+ assert.deepEqual(plan.filter(a=>a[2]==="northern-school-exact").map(a=>[a[0],a[1],a[3]]),northernSchoolReviewSources(northernSchoolVenue("no",f)).map(u=>[f.id,"hoursSupplement",u]));
+ const result=await refreshNordicCatalogue(snap,{now:new Date(at),download:async u=>{calls.push(u);throw Error("offline")},fetchImpl:off,report:()=>{}});assert.deepEqual(result.facilities,snap.facilities);assert.deepEqual(calls,[f.sections[0].website]);
+});

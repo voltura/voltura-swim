@@ -9,10 +9,10 @@ import {hoursFor} from "../src/availability.ts";
 const at="2027-01-02T02:00:00Z";
 test("Two separate exact Askøy public pools preserve the prior 294 facilities and separate address, anatomy and admission",()=>{
  validateMarketCatalogue("no",seed,true);
- const previous=structuredClone(seed);previous.facilities=previous.facilities.filter(f=>!askoyIds.includes(f.id));
+ const previous=structuredClone(seed);previous.facilities=previous.facilities.filter(f=>![...askoyIds,"no-elvetun-svommebasseng","no-breivikbotn-folkebad","no-skjervoy-svommehall"].includes(f.id));
  assert.equal(previous.facilities.length,294);assert.equal(marketInventoryDigest(previous),"07135c16220bb7093ce8d51cadb341b758cab8c497236698c529d38654b8b269");
  const prior=structuredClone(previous.facilities);assert.equal(addReviewedVenues(previous,seed),true);assert.deepEqual(previous.facilities.slice(0,294),prior);assert.equal(addReviewedVenues(previous,seed),false);
- const added=previous.facilities.slice(294),[a,t]=added.map(f=>f.sections[0]);assert.deepEqual(added,askoyReviewedSeed());assert.equal(previous.facilities.length,296);
+ const added=previous.facilities.slice(294,296),[a,t]=added.map(f=>f.sections[0]);assert.deepEqual(added,askoyReviewedSeed());assert.equal(previous.facilities.length,299);
  assert.equal(added.every(f=>askoyVenue("no",f)),true);assert.notDeepEqual(a.location,t.location);assert.notEqual(a.address,t.address);
  assert.deepEqual(a.pools.map(p=>p.length),[25,12.5]);assert.ok(a.pools.every(p=>!p.temperature&&!p.width));
  assert.deepEqual(t.pools.map(p=>p.temperature),[[34,34],[34,34]]);assert.equal(t.pools[0].length,12);assert.equal(t.pools[0].width,7.5);assert.equal(t.pools[1].length,undefined);

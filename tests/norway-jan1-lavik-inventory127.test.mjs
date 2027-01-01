@@ -9,7 +9,7 @@ import {collectionHealth} from "../scripts/collection-health.mjs";
 const at="2027-01-02T02:00:00Z";
 test("Lavik is a distinct municipality guided group-only pool; prior 293 facilities preserved, no public timetable or unsupported amenities",async()=>{
  validateMarketCatalogue("no",seed,true);
- const previous=structuredClone(seed);previous.facilities=previous.facilities.filter(f=>![lavikId,"no-askoy-arena","no-askoy-terapibad"].includes(f.id));
+ const previous=structuredClone(seed);previous.facilities=previous.facilities.filter(f=>![lavikId,"no-askoy-arena","no-askoy-terapibad","no-elvetun-svommebasseng","no-breivikbotn-folkebad","no-skjervoy-svommehall"].includes(f.id));
  assert.equal(previous.facilities.length,293);assert.equal(marketInventoryDigest(previous),"a709ce6881f042536133566cca5ab4cbb6aaeecd2ca6be54cf34ccda8638f7a0");
  const prior=structuredClone(previous.facilities);assert.equal(addReviewedVenues(previous,seed),true);assert.deepEqual(previous.facilities.slice(0,293),prior);assert.equal(addReviewedVenues(previous,seed),false);
  const f=previous.facilities[293],s=f.sections[0];assert.deepEqual(f,lavikReviewedSeed());assert.ok(lavikVenue("no",f));
