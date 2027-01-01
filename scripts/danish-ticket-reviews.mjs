@@ -5568,4 +5568,40 @@ export const danishTicketReviews = [
   // Denmark Jan 1 ninth cohort.
   {"sectionId":"dk-brolokke","website":"https://brolokke.dk/ophold/dagsspa/","destination":["Broløkke Spa & Wellness","Broløkke Herregård","482","Broløkke Spa & Wellness","Hedevejen 33, 5932 Humble","indoor",false],"url":"https://brolokke.dk/tilbud/onsdagsyoga-og-spa/","checkedAt":"2027-01-01T03:24:46.702Z","digest":"d2f52e82ca7e9cbd839becf9b121ba23b66c14afdd870da080f9e3be006776a2","proofs":["Hver onsdag fra kl. 17.00–18.00 Efter yoga har du adgang til spaen frem til kl. 19.00.","Pris: 250 kr. pr. gang Adgang inkluderer frisk frugt og isvand, badehåndklæde og lille saunahåndklæde."],"offer":{"title":"Onsdagsyoga & Spa","scope":"Kun onsdagsyoga med efterfølgende spa – ikke almindelig spaentré","prices":["250 kr. pr. gang – yoga og efterfølgende spa"],"terms":["Onsdage yoga kl. 17–18, adgang til spa indtil kl. 19. Se booking hos operatøren.","Frisk frugt, isvand og håndklæder inkluderet. Medbring egne tøfler eller køb i spaen."]}},
   // End Denmark Jan 1 ninth cohort.
+  // Denmark Jan 1 tenth cohort: independently fetched after the effective date.
+  {"sectionId":"dk-gigantium-svoemmehal","website":"https://gigantium.dk/svoemmehal/","destination":["Gigantium Svømmehal","Aalborg Kommune","851","Gigantium Svømmehal","Willy Brandts Vej 31, 9220 Aalborg Ø","indoor",false],"url":"https://gigantium.dk/priser/","checkedAt":"2027-01-01T04:04:41.855Z","until":"2027-12-30T23:00:00Z","digest":"52f2a1337c3c3c177029968d5349be4290ffafcd02fcaf9b3d97d46479a777d0","proofs":["Enkeltbilletter Svømmehal Svømmehal + Wellness >18 år","Hverdage før kl. 14:00 Voksen 55,- Pensionist 39,- Barn 3-14 år 37,-","Hverdage efter kl. 14:00 + weekend/helligdage Voksen 63,- Pensionist 49,- Barn 3-14 år 47,-","Hverdage før kl. 14:00 Voksen 89,- Pensionist 71,-","Hverdage efter kl. 14:00 + weekend/helligdage Voksen 121,- Pensionist 106,-"],"offer":{"title":"Entré","scope":"Operatørens aktuelle 2027 enkeltbilletter","prices":["Svømmehal, hverdage før kl. 14: voksen 55 kr., pensionist 39 kr., barn 3–14 år 37 kr.","Svømmehal, hverdage efter kl. 14 samt weekend og helligdage: voksen 63 kr., pensionist 49 kr., barn 3–14 år 47 kr.","Svømmehal + wellness, hverdage før kl. 14: voksen 89 kr., pensionist 71 kr.","Svømmehal + wellness, hverdage efter kl. 14 samt weekend og helligdage: voksen 121 kr., pensionist 106 kr."],"terms":["Wellness for gæster over 18 år. Gyldigt pensionistbevis kræves. Rabatter kan ikke kombineres. Se aktuelle billetvilkår hos operatøren."]}},
+  {"sectionId":"dk-haraldslund-vand-og-kulturhus","website":"https://haraldslund.com/","destination":["Haraldslund Vand- og Kulturhus","Aalborg Kommune","851","Haraldslund Vand- og Kulturhus","Kastetvej 83, 9000 Aalborg","indoor",false],"url":"https://haraldslund.com/wp-content/uploads/2026/12/Prisliste-2027-2.pdf","pdfPage":2,"checkedAt":"2027-01-01T04:11:20.324Z","until":"2027-12-30T23:00:00Z","digest":"32e1bcd3ead5dc8c454d8e4960560ddafbdca91a9ef6a15c9fd9a3da4d760d10","proofs":["Barn 1 billet 10 klip 20 klip 40 klip *37 333 592 888 40 360 640 960","1 billet 10 klip 20 klip 40 klip *50 450 800 1200 56 504 896 1344","Pensionist 1 billet 10 klip 20 klip 40 klip *39 351 624 936 42 378 672 1008","Inden kl. 14 betyder, at du skal passere indgangsmøllen inden kl. 14.00","Børnebillet gælder børn i alderen 3-14 år. Voksenbillet indløses fra 15 år."],"offer":{"title":"Entré","scope":"Svømning – operatørens prisliste 2027","prices":["Hverdage før kl. 14: voksen 50 kr., pensionist 39 kr., barn 3–14 år 37 kr.","Hele dagen: voksen 56 kr., pensionist 42 kr., barn 3–14 år 40 kr."],"terms":["Den billige billet gælder ikke weekend og helligdage; indgangsmøllen skal passeres inden kl. 14. Voksenbillet fra 15 år. Gyldigt pensionistbevis kræves.","Se operatørens aktuelle prisliste og åbningstider."]}},
+  // End Denmark Jan 1 tenth cohort.
 ];
+
+// These two published 2027 tariffs were first reviewed in 2026, but the
+// normal collection still had no current offer. Recheck exact unchanged
+// source/proofs after the effective date; static import can now use that
+// dated observation without weakening the earlier future-date rules.
+// The current operator editions likewise succeed the earlier approved
+// municipal proposal-era observation; the effective-date rule is historical
+// after the directly verified operator tariff becomes applicable.
+for (const [sectionId,checkedAt] of [
+  ["dk-gigantium-svoemmehal","2027-01-01T04:04:41.855Z"],
+  ["dk-haraldslund-vand-og-kulturhus","2027-01-01T04:11:20.324Z"],
+]) {
+  const prior = danishTicketReviews.find(rule=>rule.sectionId===sectionId&&
+    rule.from==="2026-12-31T23:00:00Z"&&rule.url==="https://www.aalborg.dk/media/4a1on1wk/budget-2027-30_bind-1.pdf");
+  if(!prior||Date.parse(checkedAt)<=Date.parse(prior.from)||Date.parse(checkedAt)>=Date.parse(prior.until))throw Error("Missing exact superseded Aalborg annual tariff");
+  prior.until=checkedAt;
+}
+const januaryPostRollover = [
+  ["dk-greve-svoemmehal", "00792b2ba19662069d70a168e6f6ef3683e535ea51928f156ec34a54427e6b2c", "2027-01-01T04:07:37.987Z"],
+  ["dk-saeby-svoemmebad", "1cbeca2d2def52ee1734b254ceaf4c361018cfb690610ea85ed4f60e2927b1c9", "2027-01-01T04:08:32.262Z"],
+];
+for (const [sectionId,digest,checkedAt] of januaryPostRollover) {
+  const prior = danishTicketReviews.find(rule => rule.sectionId === sectionId &&
+    rule.digest === digest && rule.from === "2026-12-31T23:00:00Z");
+  if (!prior) throw new Error("Missing exact previously reviewed Danish annual tariff");
+  const { from: start, ...rule } = prior;
+  if (Date.parse(checkedAt) < Date.parse(start) || (prior.until && Date.parse(checkedAt) >= Date.parse(prior.until))) throw new Error("Annual tariff recheck outside edition");
+  // The recurring pre-effective edition is succeeded at the exact live
+  // recheck. Keep its original annual expiry only in the new rule.
+  prior.until=checkedAt;
+  danishTicketReviews.push({...rule,checkedAt});
+}

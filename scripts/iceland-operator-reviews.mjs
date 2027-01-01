@@ -1,3 +1,4 @@
+import {hiltonCurrentPin,hiltonCurrentUrl,hiltonTransitionAt,hiltonCurrentDigest,hiltonCurrentAmenityProofs} from "./iceland-hilton-transition.mjs";
 import {icelandJanuaryClasses} from "./iceland-january-classes.mjs";
 import {icelandJanuaryMunicipalClasses} from "./iceland-january-municipal-classes.mjs";
 import {icelandJanuaryTemperatures} from "./iceland-january-temperature.mjs";
@@ -5,6 +6,8 @@ import {icelandLateOperatorFacts} from "./iceland-late-operator-facts.mjs";
 // Dated, section-specific observations. The recurring check requires the same
 // operator, venue and complete visible article before updating its date.
 export const icelandOperatorAmenities = [
+  {sectionId:"is-hilton-reykjavik-spa",destination:hiltonCurrentPin,url:hiltonCurrentUrl,checkedAt:hiltonTransitionAt,digest:hiltonCurrentDigest,
+    amenities:hiltonCurrentAmenityProofs,absent:["babysim"]},
   // Ninth cohort: distinct outdoor sauna, not the existing indoor steam room.
   {"sectionId":"is-asvallalaug","destination":["Ásvallalaug","","1400","Ásvallalaug","Ásvöllum 2, 221 Hafnarfirði","indoor",false],"website":"https://hafnarfjordur.is/sundlaug/asvallalaug/","url":"https://hafnarfjordur.is/nytt-gufubad-a-utisvaedi-i-asvallalaug/","checkedAt":"2027-01-01T03:16:14.342Z","digest":"a67e449987bbbd1035c76f3c99ea44958e987366ffc3f959588d56f6ba5cd34c","unknownPrior":{"sauna":{"url":"https://hafnarfjordur.is/sundlaug/asvallalaug/","checkedAt":"2026-12-31T11:44:28.752Z"}},"amenities":{"sauna":"Utandyra eru tveir heitir pottar og góð sólbaðsaðstaða auk nýrrar saunu á útisvæði sem gengið er út á við hliðina á köldum potti laugarinnar."},"amenityGuidance":{"sauna":"Sveitarfélagið lýsir sérstakri saunu á útisvæði, við hlið kalda pottsins, aðgreindri frá gufubaðinu inni. Hún var opnuð 2024; ferðamálasíða höfuðborgarsvæðisins nefnir enn saunu. Staðfestið núverandi opnun við sundlaugina."},"visitLinkTitle":"Ásvallalaug – sauna á útisvæði","visitProof":"Utandyra eru tveir heitir pottar og góð sólbaðsaðstaða auk nýrrar saunu á útisvæði sem gengið er út á við hliðina á köldum potti laugarinnar."},
   // Eighth cohort. Named training sites, including separately booked on-site programmes.
@@ -492,6 +495,7 @@ export const icelandOperatorAmenities = [
   },
   {
     sectionId: "is-hilton-reykjavik-spa",
+    until: "2027-01-01T03:50:24.405Z",
     destination: ["Hilton Reykjavík Spa","Hilton Reykjavík Nordica","0000","Hilton Reykjavík Spa","Suðurlandsbraut 2, 108 Reykjavík","mixed",false],
     website: "https://www.hiltonreykjavikspa.is/en/spa",
     url: "https://www.hiltonreykjavikspa.is/heilsulind",
@@ -502,6 +506,7 @@ export const icelandOperatorAmenities = [
   },
   {
     sectionId: "is-hilton-reykjavik-spa",
+    until: "2027-01-01T03:50:24.405Z",
     destination: ["Hilton Reykjavík Spa","Hilton Reykjavík Nordica","0000","Hilton Reykjavík Spa","Suðurlandsbraut 2, 108 Reykjavík","mixed",false],
     url: "https://www.hiltonreykjavikspa.is/en/spa",
     checkedAt: "2026-12-31T16:25:00.000Z",

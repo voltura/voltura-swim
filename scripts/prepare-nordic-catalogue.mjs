@@ -1,3 +1,4 @@
+import {migrateHiltonSpaOperator,matchesFormerHilton,hiltonId,hiltonTransitionAt} from "./iceland-hilton-transition.mjs";
 import {parseAdlonGuestHours,ownsAdlonGuestHours,adlonTicket} from "./aland-adlon-guest-hours.mjs";
 import {recordNordicTicket, retireExpiredNorwegianYearTickets, retirePublishedBomloPriceNote, retirePublishedRakkestadPriceNote, retirePublishedSaudaPriceNote, retirePublishedKongsbergPriceNote} from "./nordic-reviewed-tickets.mjs";
 import { reviewedVantaaCurrentCalendar, applyVantaaCurrentDetails } from "./fi-vantaa-current-calendar.mjs";
@@ -106,6 +107,14 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   validateMarketCatalogue(snapshot.market, snapshot);
   const candidate = structuredClone(snapshot);
   const checkedAt = now.toISOString();
+  if (migrateHiltonSpaOperator(candidate,checkedAt)) candidate.generatedAt=checkedAt;
+  // Keep the reviewed seed and exact same-site live candidate on the same
+  // operator identity; leave the caller's seed unchanged.
+  if (reviewedSeed?.market==="is" && Date.parse(checkedAt)>=Date.parse(hiltonTransitionAt) &&
+      reviewedSeed.facilities.some(f=>f.id===hiltonId&&matchesFormerHilton(f,f.sections[0]))) {
+    const updated=structuredClone(reviewedSeed);
+    if(migrateHiltonSpaOperator(updated,checkedAt))reviewedSeed=updated;
+  }
   const requiredPage = async url => {
     const html = await download(url);
     if (typeof html !== "string" || !html.trim()) throw new Error("Missing required official source page: " + url);

@@ -9,6 +9,7 @@ import { recordNordicPoolReview } from "../scripts/nordic-reviewed-pools.mjs";
 import { applyNordicReviewedArticle, nordicReviewedArticles } from "../scripts/nordic-reviewed-articles.mjs";
 import { nordicPageFingerprint } from "../scripts/nordic-page-fingerprint.mjs";
 import { reviewSlot } from "../scripts/nordic-review-slots.mjs";
+import {migrateHiltonSpaOperator,hiltonCurrentUrl} from "../scripts/iceland-hilton-transition.mjs";
 
 const at = "2026-12-31T12:00:00Z";
 const target = id => {
@@ -22,7 +23,9 @@ test("Iceland operator articles stay pinned to the original venue and actual wee
   assert.ok(reviews.length >= 19);
   for (const review of reviews) {
     const at = new Date(Math.max(Date.parse("2026-12-31T12:00:00Z"), Date.parse(review.checkedAt))).toISOString();
-    const { facility, section } = target(review.sectionId);
+    const { facility } = target(review.sectionId);
+    if(review.url===hiltonCurrentUrl)assert.equal(migrateHiltonSpaOperator({market:"is",facilities:[facility]},at),true);
+    const section=facility.sections.find(s=>s.id===review.sectionId);
     assert.match(review.url, /^https:\/\//);
     assert.match(review.digest, /^[a-f0-9]{64}$/);
     const articles = nordicReviewedArticles("is", facility, at, true);

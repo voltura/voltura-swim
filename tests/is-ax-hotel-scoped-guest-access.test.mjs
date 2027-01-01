@@ -9,6 +9,7 @@ import { reviewedArticleFingerprint } from "../scripts/nordic-review-article-sou
 import { recordNordicTicket } from "../scripts/nordic-reviewed-tickets.mjs";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 import { collectionHealth } from "../scripts/collection-health.mjs";
+import {migrateHiltonSpaOperator,hiltonCurrentUrl,hiltonTransitionAt} from "../scripts/iceland-hilton-transition.mjs";
 import { hoursFor,publicHoursFor,plannedSwimWindows } from "../src/availability.ts";
 const now=new Date("2026-12-31T16:29:00Z");
 const getAdlon=()=>structuredClone(ax.facilities.find(f=>f.id===adlonId));
@@ -47,12 +48,15 @@ test("live official hotel sources protect day guests and verify the admission an
  assert.equal(hoursFor(s,s.hours[1],"2027-01-03","ax"),null);
  assert.equal(s.admission[0].prices[2],adlonTicket.offer.prices[2]);
  const health=await collectionHealth(result,realNow);assert.ok(health.queue.some(x=>x.facility===adlonId&&x.field==="hours"&&x.action==="verify-public-booking"));
- const f=getHilton(),[h]=f.sections;
- for(const p of nordicReviewedArticles("is",f,realNow.toISOString(),true).filter(p=>p.url.includes("hiltonreykjavikspa"))){
+ const f=getHilton();
+ const transitioned=realNow.toISOString()>=hiltonTransitionAt;
+ if(transitioned)assert.equal(migrateHiltonSpaOperator({market:"is",facilities:[f]},realNow.toISOString()),true);
+ const [h]=f.sections;
+ for(const p of nordicReviewedArticles("is",f,realNow.toISOString(),true).filter(p=>transitioned?p.url===hiltonCurrentUrl:p.url.includes("hiltonreykjavikspa"))){
   const response=await fetch(p.url,{signal:AbortSignal.timeout(15000)});assert.equal(response.url,p.url);assert.equal(response.status,200);
   const html=await response.text(),a=reviewedArticleFingerprint(html,p.url);for(const r of p.rules){assert.equal(a.digest,r.digest);for(const proof of r.proofs??Object.values(r.amenities??{}))assert.ok(a.text.includes(proof),proof);}
   applyNordicReviewedArticle(p,h,html,realNow.toISOString());
  }
- assert.equal(h.amenities.cafe.available,true);assert.equal(h.admission[0].prices.length,4);
- const hiltonHealth=await collectionHealth({...is,facilities:[f]},realNow);assert.ok(!hiltonHealth.queue.some(x=>x.facility===hiltonId&&x.field==="cafe"));
+ assert.equal(h.amenities.cafe.available,transitioned?null:true);assert.equal(h.admission[0].prices.length,transitioned?2:4);
+ const hiltonHealth=await collectionHealth({...is,facilities:[f]},realNow);assert.equal(hiltonHealth.queue.some(x=>x.facility===hiltonId&&x.field==="cafe"),transitioned);
 });

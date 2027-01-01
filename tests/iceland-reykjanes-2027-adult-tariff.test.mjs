@@ -1,0 +1,40 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import seed from "../public/pilots/is/catalog.v1.json" with { type: "json" };
+import { applyNordicTicketReview, recordNordicTicket, nordicTicketReviews } from "../scripts/nordic-reviewed-tickets.mjs";
+import { applyNordicReviewedArticle, nordicReviewedArticles } from "../scripts/nordic-reviewed-articles.mjs";
+
+const ids = ["is-stapalaug", "is-sundlaug-njardvikur", "is-vatnaverold-reykjanesbae"];
+const url = "https://www.reykjanesbaer.is/stjornsysla/stjornsyslan/fundargerdir/731-fundur-baejarstjornar-reykjanesbaejar";
+const now = "2027-01-01T04:17:00.000Z";
+const before = "2027-01-01T03:38:19.649Z";
+
+for (const id of ids) test(`${id} accepts only the confirmed post-rollover ordinary adult fare`, () => {
+  const owner = seed.facilities.find(f => f.id === id);
+  const facility = structuredClone(owner), section = facility.sections[0];
+  const entry = { facility: owner, section: owner.sections[0] };
+  const review = nordicTicketReviews.get(id).find(r=>r.url===url);
+  section.admission = [structuredClone(review.previous)];
+  const prior = structuredClone(section);
+  assert.equal(applyNordicTicketReview("is", facility, section, entry, before), false);
+  assert.deepEqual(section, prior);
+  assert.equal(applyNordicTicketReview("is", facility, section, entry, now), true);
+  assert.deepEqual(section.admission, [{...review.offer,checkedAt:review.checkedAt,url}]);
+  assert.deepEqual(section.admission[0].prices, ["Fullorðnir 1.350 ISK"]);
+  assert.match(section.admission[0].terms.join(" "), /önnur aldurs- og afsláttarkjör 2027 eru óstaðfest/u);
+  assert.deepEqual({...section,admission:prior.admission},prior);
+  const article = nordicReviewedArticles("is",facility,now,true).find(p=>p.url===url);
+  assert.ok(article);
+  assert.ok(!nordicReviewedArticles("is",facility,review.until,true).some(p=>p.url===url));
+  const accepted = structuredClone(section);
+  assert.throws(()=>applyNordicReviewedArticle(article, section, "<html><title>Changed price</title><article>1.300 ISK</article></html>",now));
+  assert.deepEqual(section,accepted);
+  section.admission = [{...review.previous,prices:["Other independent ticket"]}];
+  const other = structuredClone(section);
+  assert.equal(recordNordicTicket(section, review, {url,checkedAt:now},true),false);
+  assert.deepEqual(section,other);
+  section.admission = [structuredClone(review.previous)];
+  section.address += " (another site)";
+  assert.ok(!nordicReviewedArticles("is",facility,now,true).some(p=>p.url===url));
+  assert.equal(applyNordicTicketReview("is",facility,section,entry,now),false);
+});

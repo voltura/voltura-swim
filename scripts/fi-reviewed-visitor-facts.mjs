@@ -980,6 +980,13 @@ export const finnishVisitorReviews = [
         checkedAt: "2026-12-31T09:49:48.000Z",
         digest: "363054581d67e3875aed8af791a23b9b8cc4345a6ba842439ace0bb9cc7d016c",
         pools: [{ name: "Pääallas", kind: "lap", length: 25, lanes: 5 }] },
+      // Municipal visitor information identifies the swimming and therapy
+      // pools, changing, washing and sauna areas for reduced mobility.
+      { url: "https://visitkemijarvi.fi/nae-ja-koe/esteettomyys/",
+        checkedAt: "2027-01-01T03:45:29.280Z",
+        digest: "5f0b5fd33aaaab5e09e052f78130fe80468239b6f298fb15512fb9fc043adf40",
+        amenities: { accessible: true },
+        amenityNotes: { accessible: "Kemijärven matkailusivuston esteettömyystiedoissa Poukaman terapia- ja uima-altaat sekä puku-, suihku- ja saunatilat soveltuvat liikuntarajoitteisille. Kysy uimahallista altaaseen siirtymisen yksityiskohdista." } },
       { url: "https://kemijarvi.fi/wp-content/uploads/2026/12/Liikuntapalvelut_hinnasto_2027.pdf",
         checkedAt: "2026-12-30T04:47:39.962Z",
         digest: "17d82f2e59adbca6ccb2ecfd10c23bcf682af4452ec1adc355294be6d54f341b",
@@ -3150,6 +3157,61 @@ export const finnishVisitorReviews = [
         amenityNotes: { relaxArea: "Vieresniemen alueella on takkatupa." },
         amenities: { relaxArea: true } },
     ] },
+  { section: "fi-tykkimaen-sauna-kouvola", name: "Tykkimäen Sauna",
+    code: "286", environment: "mixed", address: "Kuumakuja 10, 45200 Kouvola",
+    website: "https://tykkimaensauna.fi/",
+    entries: [
+      // The exact operator swimming article identifies a marked 25m
+      // natural-water course, distinct from the separate terrace plunge
+      // pool. No year-round fixed temperature or built pool is inferred.
+      { url: "https://tykkimaensauna.fi/saunanpalvelut/saunaan-uimaan/",
+        checkedAt: "2027-01-01T04:05:59.537Z",
+        digest: "87e99a6b69dcc5c41808befafb6c7890c94c9b893a4e18984e6062b93168b41d",
+        newPool: { name: "Käyrälammen luonnonveden 25 m uintirata (ympärivuotinen; uintiolosuhteet varmistettava)", kind: "lap", swimLength: 25, restricted: true } },
+    ] },
+  { facility: "fi-harman-kylpyla", section: "fi-paanu-relax-spa", name: "Paanu Relax Spa",
+    code: "233", environment: "indoor", address: "Vaasantie 22, 62375 Ylihärmä",
+    website: "https://harmankylpyla.fi/paanu/",
+    entries: [
+      // Paanu has its own separate access and bathing area. This linked
+      // operator article documents three full-body water temperatures;
+      // the alternating-temperature foot-walking bath is not a swim pool.
+      { url: "https://harmankylpyla.fi/paanun-kylvyt/",
+        checkedAt: "2027-01-01T04:11:30.309Z",
+        digest: "a1561947858be720ef8a2cdee5414904e106953778e8f756d519b3763278d1f3",
+        sectionId: "fi-paanu-relax-spa", inventory: [],
+        pools: [
+          { name: "Paanun poreet", kind: "leisure", add: true, temperature: [34, 34] },
+          { name: "Kuumavesiallas", kind: "leisure", add: true, temperature: [38, 38] },
+          { name: "Kylmävesirooppi", kind: "leisure", add: true, temperature: [6, 8] },
+        ] },
+    ] },
+  { section: "fi-hayrylan-avantouintipaikka", name: "Häyrylän avantouintipaikka",
+    code: "275", environment: "outdoor", address: "Satamatie 60, 44300 Konnevesi",
+    website: "https://konnevesi.fi/vapaa-aika-ja-kulttuuri/vapaa-aika/ulkoliikuntapaikat/",
+    entries: [
+      // LIPAS owner register dated 9 Nov 2026: 25m one-way swimming
+      // distance, not a lane count or a built basin. Municipal source and
+      // LIPAS point agree; Satamatie 59/60 numbering is not migrated.
+      { url: "https://api.lipas.fi/v2/sports-sites/618026",
+        checkedAt: "2027-01-01T04:04:33.506Z",
+        digest: "c030bc09cb4c4490ca13fcbac27eb781fd95eecf466697de67693b04de3ddb58",
+        hayrylaCourse: true,
+        newPool: { name: "Luonnonveden yhdensuuntainen 25 m uintimatka (avantotilanne varmistettava)", swimLength: 25, restricted: true } },
+    ] },
+  { section: "fi-vihkosaaren-talviuintipaikka", name: "Vihkosaaren talviuintipaikka",
+    code: "139", environment: "outdoor", address: "Illinsaarentie 18, 91100 Ii",
+    website: "https://ii.fi/liikunta-leikkipaikat-ja-luontokohteet",
+    entries: [
+      // The municipal destination page describes the four rope-separated
+      // 25m natural-water swimming lanes and a year-round dock. It does not
+      // establish all lanes are cleared in winter. Keep this length in the
+      // details only, not public lane-length filters or card badges.
+      { url: "https://visitii.fi/vihkosaaren-uimaranta-ja-uimala",
+        checkedAt: "2027-01-01T04:00:00.000Z",
+        digest: "bf12d8747ac95fe21931b74967badbc3205e6f53b3115b36e21d6bf7d8033dd9",
+        newPool: { name: "Luonnonveden uintirata (4 köysillä erotettua rataa; talven käytössä olevat radat varmistettava)", kind: "lap", swimLength: 25, restricted: true } },
+    ] },
   { section: "fi-vierumaen-uimahalli", name: "Vierumäen uimahalli",
     code: "111", environment: "indoor", address: "Urheiluopistontie 400, 19120 VIERUMÄKI",
     website: "https://vierumaki.fi/sports-services-main-page/swimming",
@@ -3160,6 +3222,14 @@ export const finnishVisitorReviews = [
         note: "Uima-asuja voi vuokrata, mutta asuja ja kokoja on rajallisesti.",
         classGuidance: "Voit valita vesijumppaharjoituksen toiminta-altaan reunalla olevalta näytöltä ja harjoitella itsenäisesti.",
         amenities: { classes: true } },
+      // Operator's exact published Hyvä tietää / ESTEETTÖMYYS component,
+      // not the separate Holiday Club Vierumäki spa. Pool entry via stairs only.
+      { url: "https://vierumaki.fi/liikuntapalveluiden-paasivu/liikuntatilat-ja-liikuntapaikat/uimahalli",
+        checkedAt: "2027-01-01T03:50:53.555Z",
+        digest: "b560e8a878febfd2cf089e9cd232fb302959a4b015a6f88eab51c6be92beb79e",
+        vierumakiAccessibility: true,
+        amenities: { accessible: false },
+        amenityNotes: { accessible: "Allasalueelle pääsee esteettömästi, mutta kaikkiin altaisiin kuljetaan portaita pitkin eikä esteetöntä saunomismahdollisuutta ole. Allasalueella voi käyttää suihkupyörätuolia ja rollaattoria." } },
     ] },
   { section: "fi-viihdeuimala-rantakeidas", name: "Viihdeuimala Rantakeidas",
     code: "491", environment: "indoor", address: "Kunnanmäki 3, 50600 Mikkeli",

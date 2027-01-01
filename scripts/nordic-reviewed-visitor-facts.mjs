@@ -1,3 +1,4 @@
+import {applyForestBookingObservation} from "./forest-lagoon-booking-ticket.mjs";
 import { federationCoursePages } from "./norwegian-federation-courses.mjs";
 import { icelandCurrentVisitorAccess } from "./iceland-current-visitor-access.mjs";
 import { icelandDirectoryVisitorBatch } from "./iceland-directory-visitor-batch.mjs";
@@ -30,6 +31,7 @@ export const nordicVisitorReviews = Map.groupBy([...danishVisitorReviews, ...dan
 // reconfirm them, replace contrary evidence, or infer anything from silence.
 export function applyNordicVisitorReview(market, facility, section, entry, checkedAt) {
   let changed = applyNordicPoolReview(market, facility, section, entry, checkedAt);
+  if(market==="is"&&applyForestBookingObservation(facility,section,entry,checkedAt))changed=true;
   if (recoverSkeidalaugTemperature(market, facility, section, entry, checkedAt)) changed = true;
   if (retireExpiredIcelandicPriceNotes(market, facility, section, entry, checkedAt)) changed = true;
   if (applyKlausturHotTubNotice(market, facility, section, entry, checkedAt)) changed = true;

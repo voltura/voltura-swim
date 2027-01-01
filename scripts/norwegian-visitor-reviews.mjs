@@ -2,6 +2,51 @@ import {fordeSaunaTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
 import {rjukanAccessUrl,rjukanAccessProof} from "./norwegian-rjukan-access.mjs";
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  // Municipal hall listing plus IL Jotun's 2026 strength-club report
+  // (same facility, treadmills and exercise bikes in the strength room).
+  {sectionId:"no-ardalshallen",website:"https://www.ardal.kommune.no/tenester/kultur-idrett-og-fritid/idrett/idrett-og-fritid/idrettsanlegg/basseng/ardalshallen/",
+    destination:["Årdalshallen svømmebasseng","Årdal kommune","4643","Årdalshallen svømmebasseng","Jotunvegen 13","indoor",false],
+    url:"https://www.ardal.kommune.no/tenester/kultur-idrett-og-fritid/idrett/idrett-og-fritid/idrettsanlegg/idrettshallar/ardalshallen/",checkedAt:"2027-01-01T04:09:45.937Z",
+    digest:"3565e02ced5053238f8db967b393e3dbc67a86674f567c772dbe24b684f26787",
+    amenities:{gym:"Møterom med kjøkken Klatrevegg Buldrevegg Styrkerom"},
+    amenityGuidance:{gym:"Årdal kommune oppgir styrkerom i Årdalshallen; IL Jotun bruker det som treningssenter. Adgang må avklares separat med klubben eller kommunen, ikke som del av vanlig badebillett."}},
+  // Current fitness operator, with the same registered address and the
+  // national Antidoping Norge facility directory naming Haraldshallen.
+  {sectionId:"no-haraldshallen-svommehall",website:"https://www.haugesund.kommune.no/kultur-og-fritid/fritid/svommehall/",
+    destination:["Haraldshallen svømmehall","Haugesund kommune","1106","Haraldshallen svømmehall","Hanne Hauglands veg 8, 5519 Haugesund","indoor",false],
+    url:"https://www.mova.no/treningssenter/haugesund",checkedAt:"2027-01-01T04:08:14.568Z",
+    digest:"384691451f26a3c9c8a6c3c007448b7810efea6c4c2f4a8e0d60aed62d190332",
+    amenities:{gym:"Komplett treningssenter i Haugesund med eget svømmebasseng, spinningsal og et bredt gruppetilbud."},
+    amenityGuidance:{gym:"MOVA Haugesund ligger ved Haraldshallen, Hanne Hauglands veg 8. Treningssenteret har separat medlemskap med eget trenings- og badetilbud; kommunens gratis publikumsbading omfatter ikke gymadgang."}},
+  {sectionId:"no-randaberghallen",website:"https://randaberghallen.no/",
+    destination:["Randaberghallen","Randaberghallen","1127","Randaberghallen","Torvmyrveien 13, 4096 Randaberg","indoor",false],
+    url:"https://randaberghallen.no/trimrom/",checkedAt:"2027-01-01T04:05:51.051Z",
+    digest:"324c71ec5ab70f742ce49845cc4cf8cd8a60247591e9875e0006c8d8fed637b1",
+    amenities:{gym:"Trimrommet inneholder ulike styrketreningsapparater, tredemøller og ergometersykler."},
+    amenityGuidance:{gym:"Trimrommet har aldersgrense 16 år, separat halvårskort eller kombinert svømmehall- og trimromskort. Ingen garderobe/dusj for trimrombrukere. Bekreft åpningstider med hallen."}},
+  // Co-located, separately operated gyms with confirmed joint customer
+  // offers; ordinary swim admission alone does not include gym access.
+  {sectionId:"no-moldebadet",website:"https://www.moldebadet.no/",
+    destination:["Moldebadet","Moldebadet","1506","Moldebadet","Gideonvegen 1, 6412 Molde","indoor",false],
+    url:"https://bris-trening.no/medlemskap",checkedAt:"2027-01-01T04:03:36.790Z",
+    digest:"a95e16be420f8bfc6a2ccc256601aca1befa8f49f254779ac84f462ca6a23539",
+    amenities:{gym:"Vi er samlokalisert med Moldebadet, og har skreddersydd et eget medlemskap som inkluderer både egentrening, gruppetrening og bading."},
+    amenityGuidance:{gym:"BRIS Trening ligger i samme bygg som Moldebadet og tilbyr eget kombinasjonsmedlemskap med apparatsal, gruppetimer og bading. Gym er separat og er ikke inkludert i vanlig badebillett."}},
+  {sectionId:"no-pirbadet",website:"https://www.pirbadet.no/",
+    destination:["Pirbadet","Pirbadet","5001","Pirbadet","Havnegata 12, 7010 Trondheim","indoor",false],
+    url:"https://www.pirbadet.no/info-om-pirbadet",checkedAt:"2027-01-01T04:04:08.506Z",
+    digest:"86473aaf918aa04387f2833c37693140f44aefcb471ce7c97500e0c84ec62672",
+    amenities:{gym:"Pirbadet er samlokalisert med Impulse Treningssenter AS og Pirbadet Fysioterapi."},
+    amenityGuidance:{gym:"Impulse Treningssenter ligger i samme anlegg som Pirbadet, Havnegata 12. Det er et separat treningssenter med egne priser og medlemsvilkår; ordinær badebillett gir ikke automatisk gymadgang."}},
+  // Local experience organizer advertises the same named resort spa, with
+  // explicit physical whirlpool proof; independently corroborated by the
+  // Norwegian tourism bureau and hotel. No specific basin location promised.
+  {sectionId:"no-kragero-resort-spa",website:"https://www.krageroresort.no/en/spa-2/",
+    destination:["Kragerø Resort Spa","Kragerø Resort","4014","Kragerø Resort Spa","Stabbestadveien 1, 3788 Stabbestad","indoor",false],
+    url:"https://www.krageroevent.no/spa-velv%C3%A6re",checkedAt:"2027-01-01T04:02:29.541Z",
+    digest:"647bf3917b1a88fa3bbfb198efdc12e0240e48b5635130e6bc0699e348b50261",
+    amenities:{hotTub:"Her kan du nyte alt fra badstue med en rå utsikt, stim bad, ute og inn bassenger og boblebad."},
+    amenityGuidance:{hotTub:"Kragerø Event beskriver boblebad i spaavdelingen på Kragerø Resort. Dagspa har separat inngang; sjekk åpning og tilgjengelighet hos resorten."}},
   // The same hotel advertises recurring, independently bookable group
   // Yogalates sessions in its second-floor studio, not aquatic classes.
   {sectionId:"no-hotel-norge-pool-spa",website:"https://www.scandichotels.com/en/hotels/hotel-norge-by-scandic/the-pool-spa",

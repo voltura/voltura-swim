@@ -92,7 +92,7 @@ test("Söderköping nonresident tariffs and basin temperatures stay separate fro
   assert.deepEqual(section.admission,prior.admission);
 });
 
-test("Badhotellet bare day-spa prices do not include meal packages and the indoor temperature can refresh", async () => {
+test("Badhotellet bare day-spa prices do not include meal packages and both named temperatures can refresh", async () => {
   const id="badhotellet-tranas-spa",v=find(id),rule=rules[id][0];
   const html=page(rule.url,'<main><div class="wp-block-media-text__content"><p><strong>Dagspa</strong></p><p>Entré till SPA<br>fredag 795 kr<br>lördag 795 kr</p>' +
     '<p>tisdag/onsdag/torsdag 695 kr (kl- 16-19)<br>fredag 895 kr (kl. 17-20)</p>' +
@@ -102,8 +102,9 @@ test("Badhotellet bare day-spa prices do not include meal packages and the indoo
   await refreshAdmission(facilities,rules,new Map(),async()=>html,safe,now,today);
   assert.deepEqual(section.admission[0].prices,["fredag 795 kr","lördag 795 kr","tisdag/onsdag/torsdag 695 kr (kl- 16-19)","fredag 895 kr (kl. 17-20)"]);
   const temp=v.poolTemperatures;
-  refreshNamedPoolTemperatures(section,undefined,temp,page(temp.url,'<main><div class="wp-block-cover__inner-container"><p>Kryp ner i vår <strong>35 gradiga pool</strong>.</p></div></main>'),{url:temp.url,checkedAt:now});
+  refreshNamedPoolTemperatures(section,undefined,temp,page(temp.url,'<main><h1>Familjepaket under lov</h1><p><em>Inomhus finner ni en pool på 35° och utomhus har ni en underbar utomhuspool – Champagnepoolen på 38°, där kan ni även slå på bubblor!</em></p></main>'),{url:temp.url,checkedAt:now});
   assert.deepEqual(section.pools[0].temperature,[35,35]);
+  assert.deepEqual(section.pools[1].temperature,[38,38]);
 });
 
 test("Åkerblads keeps the package amenities alongside the separate visitor and café sources", async () => {

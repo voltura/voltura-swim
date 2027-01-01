@@ -136,7 +136,8 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
     section.sources.poolMeasurements = source;
     changed = true;
   } else if (pool && renewing(section.sources.poolMeasurements) &&
-      section.pools.some(p => p.name === pool.name && p.kind === pool.kind && p.length === pool.length)) {
+      section.pools.some(p => p.name === pool.name && p.kind === pool.kind && p.length === pool.length &&
+        (pool.swimLength === undefined || (p.swimLength === pool.swimLength && p.restricted === pool.restricted)))) {
     section.sources.poolMeasurements = source;
     changed = true;
   }

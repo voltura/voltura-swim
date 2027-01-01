@@ -1,3 +1,4 @@
+import {forestBookingTariff,applyForestBookingTariff} from "./forest-lagoon-booking-ticket.mjs";
 import { applyIcelandTicketEdition, icelandTicketEdition } from "./iceland-ticket-editions.mjs";
 import { load } from "cheerio";
 import { createHash } from "node:crypto";
@@ -86,6 +87,7 @@ const legacyNotes = new Map([
 ]);
 
 export function applyIcelandTariff(section, offer) {
+  if(section.id==="is-skogarbod")return applyForestBookingTariff(section,offer);
   if (!tariffs.has(section.id)) return applyIcelandTicketEdition(section, offer);
   section.admission = [offer];
   const [url, stamp, original, replacement] = legacyNotes.get(section.id);
@@ -95,6 +97,7 @@ export function applyIcelandTariff(section, offer) {
 }
 
 export function icelandTariff(facility, now, plan, allowBrowser = false) {
+  if(facility.id==="is-skogarbod")return forestBookingTariff(facility,now,plan,allowBrowser);
   const rule = tariffs.get(facility.id);
   if (!rule) return icelandTicketEdition(facility, now, plan, allowBrowser);
   if (facility.sections.length !== 1) return;

@@ -1,7 +1,8 @@
 import { load } from "cheerio";
+import { collectOsterasOutdoorDayAdmission, collectFagerstaOutdoorDayAdmission, cachedFagerstaOutdoorDayAdmission, collectGoteborgOutdoorDayAdmission, cachedGoteborgOutdoorDayAdmission, collectGoteborgCommonAdmission, cachedGoteborgCommonAdmission } from "./jan1-extension-current-admission.mjs";
 import { collectJan1CurrentPublicAdmission } from "./jan1-current-public-admission.mjs";
 import { parseAnsia2027Admission, parseSaby2027Admission, parseOrkelljungaHolidayOffer, collectSkepparholmenBreakfastOffer } from "./jan1-seasonal-admission.mjs";
-import { cachedJan1ApprovedMunicipalAdmission, collectJan1ApprovedMunicipalAdmission } from "./jan1-approved-municipal-admission.mjs";
+import { cachedJan1ApprovedMunicipalAdmission, collectJan1ApprovedMunicipalAdmission, isJan1ApprovedMunicipalOwner } from "./jan1-approved-municipal-admission.mjs";
 import { parseExperiumAnnualAdmission, collectWineryDaycationAdmission, parseStrandbadenMorningAdmission } from "./swedish-resort-public-products.mjs";
 import { parseBarnensGard2027Admission } from "./barnens-gard-2027-admission.mjs";
 import { parseElementsUmeaAdmission } from "./elements-umea-admission.mjs";
@@ -342,6 +343,14 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
     if (rule.pdfTable && active) {
       values.prices = await readAdmissionPdf(bytes, rule.pdfTable);
     }
+  } else if (rule.format === "jan1GoteborgCommon2027") {
+    if (active) values = await collectGoteborgCommonAdmission(rule, fetchOfficial, today);
+  } else if (rule.format === "jan1GoteborgOutdoorDay") {
+    if (active) values = await collectGoteborgOutdoorDayAdmission(rule, fetchOfficial, today);
+  } else if (rule.format === "jan1FagerstaOutdoorDay") {
+    if (active) values = await collectFagerstaOutdoorDayAdmission(rule, fetchOfficial, today);
+  } else if (rule.format === "jan1OsterasOutdoorDay") {
+    if (active) values = await collectOsterasOutdoorDayAdmission(rule, fetchOfficial, today);
   } else if (rule.format === "jan1OrkelljungaHoliday") {
     if (active) values = parseOrkelljungaHolidayOffer(await fetchOfficial(rule.url), rule);
   } else if (rule.format === "jan1SkepparholmenBreakfast") {
@@ -475,13 +484,32 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
         if (rule.format === "barnensGard2027" && (facility.id !== "barnens-gard-vattenland" || section.id !== "barnens-gard-vattenland")) throw Error("Incorrect Barnens Gård admission attachment");
         if (rule.format === "elementsUmeaSpa" && (facility.id !== "elements-spa-umea" || section.id !== "elements-spa-umea")) throw Error("Incorrect Elements Spa admission attachment");
         if (rule.format === "billingehusDaySpa" && (facility.id !== "billingehus-elevation-spa" || section.id !== "billingehus-elevation-spa")) throw Error("Incorrect Billingehus day-package attachment");
+        if (rule.format === "jan1GoteborgCommon2027") {
+          if (facility.id !== rule.goteborgVenue || section.id !== rule.goteborgVenue) throw Error("Incorrect Göteborg common tariff attachment");
+          const matching=previousSections.get(section.id)?.admission?.filter(offer=>offer.url===rule.url && offer.title===rule.title)??[];
+          const cached=matching.length===1 ? cachedGoteborgCommonAdmission(rule,section.id,matching[0],stamp,today):undefined;
+          if(cached) return cached;
+        }
+        if (rule.format === "jan1GoteborgOutdoorDay") {
+          if (facility.id !== "lundbybadet" || section.id !== "lundbybadet-utomhus") throw Error("Incorrect Göteborg outdoor admission attachment");
+          const matching=previousSections.get(section.id)?.admission?.filter(offer=>offer.url===rule.url && offer.title===rule.title)??[];
+          const cached=matching.length===1 ? cachedGoteborgOutdoorDayAdmission(rule,section.id,matching[0],stamp,today):undefined;
+          if(cached) return cached;
+        }
+        if (rule.format === "jan1FagerstaOutdoorDay") {
+          if (facility.id !== "fagerstahallen" || section.id !== "fagerstahallen-utebad") throw Error("Incorrect Fagersta outdoor admission attachment");
+          const matching = previousSections.get(section.id)?.admission?.filter(offer => offer.url === rule.url && offer.title === rule.title) ?? [];
+          const cached=matching.length===1 ? cachedFagerstaOutdoorDayAdmission(rule,section.id,matching[0],stamp,today) : undefined;
+          if (cached) return cached;
+        }
+        if (rule.format === "jan1OsterasOutdoorDay" && (facility.id !== "osterasbadet" || section.id !== "osterasbadet-utebadet")) throw Error("Incorrect Österåsbadet outdoor admission attachment");
         if (rule.format === "jan1OrkelljungaHoliday" && (facility.id !== "orkelljunga-simhall" || section.id !== "orkelljunga-simhall")) throw Error("Incorrect Örkelljunga holiday admission attachment");
         if (rule.format === "jan1SkepparholmenBreakfast" && (facility.id !== "skepparholmen-nacka-spa" || section.id !== "skepparholmen-nacka-spa")) throw Error("Incorrect Skepparholmen package attachment");
         if (rule.format === "jan1CurrentPublicAdmission" && (facility.id !== rule.currentPublicVenue || section.id !== rule.currentPublicVenue)) throw Error("Incorrect current public admission attachment");
         if (rule.format === "jan1Saby2027" && (facility.id !== "saby-sim-och-sporthall" || section.id !== "saby-sim-och-sporthall")) throw Error("Incorrect Säby admission attachment");
         if (rule.format === "jan1Ansia2027" && (facility.id !== "ansia-badpark" || section.id !== "ansia-badpark")) throw Error("Incorrect Ansia seasonal admission attachment");
         if (rule.format === "jan1ApprovedMunicipal2027") {
-          if (section.id !== rule.approvedMunicipalVenue || facility.id !== rule.approvedMunicipalVenue) throw Error("Incorrect municipal annual tariff attachment");
+          if (!isJan1ApprovedMunicipalOwner(facility.id, section.id, rule)) throw Error("Incorrect municipal annual tariff attachment");
           const matching = previousSections.get(section.id)?.admission?.filter(offer => offer.url === rule.url && offer.title === rule.title) ?? [];
           const cached = matching.length === 1 ? cachedJan1ApprovedMunicipalAdmission(section.id, rule, matching[0], stamp, today) : undefined;
           if (cached) return cached;

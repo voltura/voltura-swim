@@ -1,4 +1,6 @@
 import { finnishAccordionArticle } from "./fi-visitor-accordion.mjs";
+import { hayrylaCourseFingerprint } from "./fi-hayryla-course.mjs";
+import { vierumakiAccessibilityFingerprint } from "./fi-vierumaki-accessibility.mjs";
 import { flamingoSportLaneFingerprint } from "./fi-flamingo-sport-lane.mjs";
 import { applySkyPoolPage, skyPoolPage } from "./fi-sky-pool.mjs";
 import { finnishTariffFallback } from "./fi-browser-source.mjs";
@@ -58,7 +60,9 @@ export function finnishVisitorPages(market, facility, checkedAt, planning = fals
 export function applyFinnishVisitorPage(page, section, data, checkedAt) {
   if (page.skyPool) return applySkyPoolPage(section, data, checkedAt);
   const { entry, review } = page;
-  const digest = entry.flamingoSportLane ? flamingoSportLaneFingerprint(data, page.url).digest :
+  const digest = entry.hayrylaCourse ? hayrylaCourseFingerprint(data, page.url) :
+    entry.vierumakiAccessibility ? vierumakiAccessibilityFingerprint(data, page.url).digest :
+    entry.flamingoSportLane ? flamingoSportLaneFingerprint(data, page.url).digest :
     entry.paaluCafe ? paaluCafeDirectoryFingerprint(data, page.url, entry.paaluCafe) :
     entry.tgCafePanel ? tgCafeDirectoryFingerprint(data, page.url, entry.tgCafePanel).digest :
     entry.syotePuikkari ? syotePuikkariFingerprint(data, page.url).digest :

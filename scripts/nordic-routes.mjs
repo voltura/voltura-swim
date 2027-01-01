@@ -1,3 +1,4 @@
+import {hiltonId,hiltonTransitionAt,hiltonCurrentRoute,hiltonCurrentUrl} from "./iceland-hilton-transition.mjs";
 import {vollaHolidayRoute} from "./norwegian-volla-holiday.mjs";
 import { adlonGuestRoute, adlonId } from "./aland-adlon-guest-hours.mjs";
 import { vandhallaYearEndRoute } from "./danish-vandhalla-yearend.mjs";
@@ -160,7 +161,10 @@ export function nordicRoute(market, facility, now, frederiksbergInScope) {
   if (afterHeidarborgNotice && !heidarborgNoticeActive(facility, section, now.toISOString())) return { filtersOnly: true };
   const officialClosure = market === "is" && icelandOfficialClosures.find(entry => entry.id === facility.id &&
     (entry.id !== heidarborgNotice.id || afterHeidarborgNotice));
-  const iceland = market === "is" ? icelandPools.find(entry => entry.id === facility.id && (!entry.through || new Intl.DateTimeFormat("en-CA", { timeZone: "Atlantic/Reykjavik" }).format(now) <= entry.through)) : undefined;
+  const formerHiltonRetired=market==="is"&&facility.id===hiltonId&&now>=new Date(hiltonTransitionAt);
+  const iceland = market === "is" ? (formerHiltonRetired?hiltonCurrentRoute(facility,section,now):
+    icelandPools.find(entry => entry.id === facility.id && (!entry.through || new Intl.DateTimeFormat("en-CA", { timeZone: "Atlantic/Reykjavik" }).format(now) <= entry.through))) : undefined;
+  if (formerHiltonRetired && section.website!==hiltonCurrentUrl) return;
   if (iceland?.destination && !iceland.destination(facility,section)) return;
   const danish = market === "dk"
     ? randersWaterwellnessRoute(facility, now) ?? hornsyldHolidayRoute(facility, now) ?? vandhallaYearEndRoute(facility, now) ?? glamsbjergBudgetRoute(facility, now) ?? islevPublicRoute(facility, now) ?? danishBraendesgaardSeasonRoute(facility, now) ?? danishKattegatSeasonRoute(facility, now) ?? danishHvidovreSeasonRoute(facility, now) ?? danishArndalBrolokkeGrenaaRoute(facility, now) ?? danishWinterSaunaRoute(facility, now) ?? danishCurrentSpaScopeRoute(facility, now) ?? kjellerupMemberRoute(facility, now) ?? oelgodPosterRoute(facility, now) ?? sportsparkWinterRoute(facility, now) ?? danishP1ResumptionRoute(facility, now) ?? lalandiaJanuaryRoute(facility, now) ?? danishSpaBookableHoursRoute(facility, now) ?? virumSubscriptionRoute(facility, now) ?? fladsaaJanuaryRoute(facility, now) ?? danishFinalLocalRoute(facility, now) ?? danishSpecialJanuaryRoute(facility, now) ?? danishJanuaryRenewalRoute(facility, now) ?? danishJyllingeRenovationRoute(facility, now) ?? danishJanuaryRoute(facility, now) ?? danishCurrentWinterRoute(facility, now) ?? maglegaardSchoolRoute(facility, now) ?? slagelseHolidayRoute(facility, now) ?? boseiPublicHoursRoute(facility, now) ?? videbaekClosureRoute(facility, now) ?? odsherredYearEndRoute(facility, now) ?? danishDetailedRoute(facility, now) ?? brammingRoute(facility, now) ?? tommerupRoute(facility, now) ?? vordingborgRoute(facility, now) ?? moenaRoute(facility, now) ?? munkeboHolidayRoute(facility, now) ?? billundRoute(facility, now) ?? kildeskovRoute(jetsmarkRoute(danishPools.find(entry => entry.id === facility.id), now), now)

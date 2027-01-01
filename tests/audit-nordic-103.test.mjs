@@ -1,6 +1,7 @@
 import { isDeepStrictEqual } from "node:util";
 import { createHash } from "node:crypto";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
+import { hiltonCurrentUrl,migrateHiltonSpaOperator } from "../scripts/iceland-hilton-transition.mjs";
 import { applySvendborgLocation } from "../scripts/danish-reviewed-locations.mjs";
 import { applyJessheimLocation } from "../scripts/norwegian-reviewed-location.mjs";
 import { amenityPages, applyAmenityPage } from "../scripts/nordic-amenity-pages.mjs";
@@ -652,7 +653,11 @@ for (const seed of [denmark, norway, iceland]) {
         assert.ok(ordered[i-1].until && Date.parse(ordered[i-1].until) <= Date.parse(ordered[i].from ?? ordered[i].checkedAt),id);
       }
       for (const rule of ordered) {
-        const owner = seed.facilities.find(f => f.id === (rule.facilityId ?? id));
+        // A successor tenant has its own exact destination. Exercise that
+        // rule against the explicitly migrated fixture, not the former name.
+        const fixture = rule.url===hiltonCurrentUrl ? structuredClone(seed) : seed;
+        if (rule.url===hiltonCurrentUrl) assert.ok(migrateHiltonSpaOperator(fixture,rule.checkedAt));
+        const owner = fixture.facilities.find(f => f.id === (rule.facilityId ?? id));
         const entry = { facility: owner, section: owner.sections.find(s => s.id === id) };
         const draft = structuredClone(owner);
         const section = draft.sections.find(s => s.id === id);
@@ -668,7 +673,8 @@ for (const seed of [denmark, norway, iceland]) {
             .some(page => page.rules.includes(rule)), id);
           const successor = ordered.find(candidate => candidate !== rule && !candidate.from &&
             Date.parse(candidate.checkedAt) <= Date.parse(rule.until) &&
-            (!candidate.until || Date.parse(rule.until) < Date.parse(candidate.until)));
+            (!candidate.until || Date.parse(rule.until) < Date.parse(candidate.until)) &&
+            isNordicReviewDestination(seed.market,draft,section,entry,candidate,rule.until));
           assert.equal(apply(rule.until), Boolean(successor), id);
           if (successor) {
             assert.deepEqual(section.admission, [{ url: successor.url, checkedAt: successor.checkedAt, ...successor.offer }], id);

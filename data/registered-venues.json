@@ -55200,7 +55200,17 @@
         "kind": "leisure"
       },
       { "name": "Trippelpool", "kind": "leisure" },
-      { "name": "Kallpool", "kind": "leisure" }
+      { "name": "Kallpool", "kind": "leisure" },
+      {
+        "name": "Större utomhuspooler",
+        "kind": "leisure",
+        "quantity": 3
+      },
+      {
+        "name": "Mindre utomhuspooler",
+        "kind": "leisure",
+        "quantity": 2
+      }
     ],
     "amenities": [
       "sauna",
@@ -59203,7 +59213,7 @@
     "directory": "https://www.elite.se/vana-spa/",
     "requiredSourceHeading": "Vana Spa i Kiruna",
     "requiredText": "Ladda batterierna i vår uppvärmda pool",
-    "environment": "indoor",
+    "environment": "mixed",
     "district": "Kiruna",
     "address": "Torggatan 5",
     "location": [
@@ -72076,10 +72086,12 @@
       }
     ],
     "poolTemperatures": {
-      "url": "https://badhotellet.com/mer-om-vart-spa/",
-      "selector": "html:has(head link[rel=canonical][href=\"https://badhotellet.com/mer-om-vart-spa/\"]) main .wp-block-cover__inner-container p > strong:contains(\"gradiga pool\")",
-      "suffixes": {
-        "Uppvärmd inomhuspool": " gradiga pool"
+      "url": "https://badhotellet.com/spapaket_erbjudanden/familjepaket-under-lov/",
+      "selector": "html:has(head link[rel=canonical][href='https://badhotellet.com/spapaket_erbjudanden/familjepaket-under-lov/']):has(main h1:contains('Familjepaket under lov')) main p > em:contains('Inomhus finner ni en pool på'):contains(' och utomhus har ni en underbar utomhuspool – '):contains('Champagnepoolen på'):not([hidden],[aria-hidden=true],[inert],[hidden] *,[aria-hidden=true] *,[inert] *)",
+      "splitOn": " och utomhus har ni en underbar utomhuspool – ",
+      "prefixes": {
+        "Uppvärmd inomhuspool": "Inomhus finner ni en pool på ",
+        "Champagnepoolen utomhus": "Champagnepoolen på "
       }
     },
     "spaAmenityPages": [
@@ -72117,7 +72129,7 @@
     "url": "https://badhotellet.com/dagspapaket/",
     "factsUrl": "https://badhotellet.com/mer-om-vart-spa/",
     "requiredText": "Entré till SPA",
-    "environment": "indoor",
+    "environment": "mixed",
     "district": "Tranås",
     "address": "Ågatan 16",
     "location": [
@@ -72127,11 +72139,11 @@
     "pools": [
       {
         "name": "Uppvärmd inomhuspool",
-        "kind": "leisure",
-        "temperature": [
-          37,
-          37
-        ]
+        "kind": "leisure"
+      },
+      {
+        "name": "Champagnepoolen utomhus",
+        "kind": "leisure"
       }
     ],
     "amenities": [
@@ -72152,6 +72164,10 @@
         {
           "title": "Pooler och besöksinformation",
           "url": "https://badhotellet.com/mer-om-vart-spa/"
+        },
+        {
+          "title": "Beskrivning av inomhuspoolen och Champagnepoolen utomhus",
+          "url": "https://badhotellet.com/spapaket_erbjudanden/familjepaket-under-lov/"
         }
       ]
     },

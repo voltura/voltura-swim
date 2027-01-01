@@ -1,3 +1,4 @@
+import {hiltonId,oldHiltonUrl,hiltonTransitionAt,hiltonCurrentUrl,matchesCurrentHilton} from "./iceland-hilton-transition.mjs";
 import { norefjellBathAddition } from "./norwegian-norefjell-boseter.mjs";
 import { reviewedPaanuAddition } from "./fi-paanu-section.mjs";
 import { migrateNordicSite } from "./nordic-site-moves.mjs";
@@ -270,6 +271,10 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
     .flatMap(facility => facility.sections.map(section => [section.id, { facility, section }])));
   let changed = false;
   for (const facility of candidate.facilities) for (const section of facility.sections) {
+    // Unexpected older Hilton data with independent evidence is never
+    // overwritten by the departed tenant's reviewed seed after transition.
+    if(candidate.market==="is"&&facility.id===hiltonId&&section.id===hiltonId&&
+      section.website===oldHiltonUrl&&Date.parse(checkedAt)>=Date.parse(hiltonTransitionAt))continue;
     if (candidate.market === "dk" && facility.id === aarsId && !isAarsSuccessor(facility)) continue;
     const reviewedEntry = sections.get(section.id);
     if (candidate.market === seed.market && migrateNordicSite(candidate.market, facility, section, reviewedEntry, checkedAt)) changed = true;
@@ -330,7 +335,8 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
     if (candidate.market === "dk" && seed.market === "dk" &&
         migrateStrandpark(candidate, facility, section, reviewedEntry)) changed = true;
     const icelandAdapter = candidate.market === "is" && reviewed
-      ? icelandPools.find(entry=>entry.id===facility.id) : undefined;
+      ? facility.id===hiltonId&&section.website===hiltonCurrentUrl?{destination:matchesCurrentHilton}:
+        icelandPools.find(entry=>entry.id===facility.id) : undefined;
     // The operator's advance-booking requirement applies only to Grandi Spa, not all Center Hotels.
     // Carry it into the active catalogue without replacing timetables, notices or newer booking evidence.
     const grandiPolicy = "https://www.centerhotels.com/is/hotel-grandi-reykjavik/grandi-spa";

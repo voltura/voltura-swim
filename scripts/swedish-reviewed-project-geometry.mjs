@@ -1,4 +1,6 @@
 import { load } from "cheerio";
+import { createHash } from "node:crypto";
+import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
 
 // The pool builder identifies the completed installations by type, address,
 // year and dimensions. Each row has also been checked against the current
@@ -51,6 +53,60 @@ const entries = [
     operator: "https://nynashavsbad.se/sv/om-badet",
     outside: true,
     pools: [["Varm sittpool utomhus", "leisure", "Whirlpool", "5,91 x 4,72 m"]],
+  }],
+  ["selma-spa-sunne", {
+    website: "https://selmaspa.se/dagspa-selma-spa-sunne/",
+    source: "https://poolwater.se/spa-och-hotell/selma-spa/", title: "Selma Spa", year: "2019",
+    operator: "https://selmaspa.se/spa-i-varmland/vara-pooler-bastur/",
+    proof: [
+      "Selma Spa är ett av nordens största spahotell och har under 2019 byggt ut och utvecklat sin utomhusdel. Anläggningen har byggts ut med två nya varma pooler i rostfritt stål och nya utomhusmiljöer att slappna av i.",
+      "Den större utomhuspoolen är 11 x 5 m och har ett djup på 1,25 m. Längs ena kortsidan har poolen infinitykant med utsikt över Fryken.",
+      "Den lite mindre poolen är 4 x 5 m och grundare. Poolen har en lite högre kant att luta huvudet mot.",
+    ],
+    pools: [
+      ["Infinitypool", "leisure", "large outdoor infinity", "11 x 5 m"],
+      ["Varma källan", "leisure", "smaller outdoor pool", "4 x 5 m"],
+    ],
+  }],
+  ["fagelbro-sateri", {
+    website: "https://www.fagelbrosateri.se/spa/besok-oss-over-dagen/",
+    source: "https://poolwater.se/spa-och-hotell/fagelbrohus/", title: "Fågelbrohus", year: "2019",
+    operator: "https://www.fagelbrosateri.se/spa/",
+    proof: [
+      "Fågelbrohus har under 2019 utvecklat sitt spa med en ny varmkälla utomhus. Poolwater har levererat stålpool och vattenrening till utbyggnationen.",
+      "Den nya poolen har utförts i rostfritt stål med storleken 9 x 2,6 m (invändigt) och ett djup på 1,3 m.",
+    ],
+    pools: [["Uppvärmd utomhuspool", "leisure", "outdoor warm pool", "9 x 2,6 m"]],
+  }],
+  ["badhotellet-tranas-spa", {
+    website: "https://badhotellet.com/dagspapaket/",
+    source: "https://poolwater.se/spa-och-hotell/badhotellet-i-tranas/", title: "Badhotellet i Tranås",
+    operator: "https://badhotellet.com/spapaket_erbjudanden/familjepaket-under-lov/",
+    proof: [
+      "På Badhotellet i Tranås har vi projekterat och installerat en ny rostfri utomhuspool.",
+      "Poolen är 9 x 2,6 m (inv) med infinitykant, sittbänkar med luftmassage, integrerad trappa längs långsida och bassängtäcke som är dolt under en sittbänk.",
+    ],
+    pools: [["Champagnepoolen utomhus", "leisure", "outdoor champagne pool", "9 x 2,6 m"]],
+  }],
+  ["villa-lovik-spa", {
+    website: "https://www.lovik.se/spa/",
+    source: "https://www.hogsbyrf.se/api/projects.php",
+    display: "https://www.hogsbyrf.se/referenser",
+    title: "Villa Lovik Spa", projectId: "Villa Lovik Spa",
+    proof: [
+      "Infinity-varmvattenpool på 38°C med helautomatisk vattenrening. Poolen 7,0x3,0m djup 1,4m levererades färdig från fabrik med kakel, överloppsrännor och lamellpooltäckning.",
+    ],
+    pools: [["Uppvärmd utomhuspool", "leisure", "outdoor infinity pool", "7,0 x 3,0 m"]],
+  }],
+  ["bredbyns-simhall", {
+    website: "https://www.ornskoldsvik.se/fritid-och-kultur/idrott-och-motion/bada-och-simma",
+    source: "https://extra.skr.se/download/18.45167e4317e2b341b24acd02/1642679562507/7585-197-6.pdf#page=23",
+    documentSha: "acba923212b9d999f876a7c10c808d82757d3fc1143eac5a91484b0f37a628f8",
+    title: "SKR:s dokumenterade simhallsrenovering", cacheDays: 180,
+    operator: "https://www.ornskoldsvik.se/fritid-och-kultur/idrott-och-motion/bada-och-simma",
+    // The signed-off SKR case report names both completed renovations and
+    // separates Bredbyn's 20×6 from Husum's 20×8 metre basin on page 23.
+    pools: [["Simbassäng", "lap", "Bredbyn's renovated pool", "20 x 6 m"]],
   }],
 ];
 const rules = new Map(entries);
@@ -105,6 +161,47 @@ export function verifiedProjectDimensions(html, rule) {
   });
 }
 
+// A completed work in a supplier's public portfolio can document geometry,
+// but not today's water temperature, a different basin, or planned work.
+export function verifiedSupplierDimensions(content, rule) {
+  if (rule.documentSha) {
+    if (!(content instanceof Uint8Array)||content.byteLength>6_000_000||
+        createHash("sha256").update(content).digest("hex")!==rule.documentSha)throw new Error("Unrecognized fixed SKR edition");
+    return rule.pools.map(([name,kind,,raw])=>{
+      const size=metres(raw);
+      if(!size)throw new Error("Invalid reviewed SKR measurement");
+      return {name,kind,...size};
+    });
+  }
+  if (typeof content !== "string" || content.length > 3_000_000) throw new Error("Unrecognized supplier project");
+  let proofText;
+  if (rule.projectId) {
+    const records = JSON.parse(content);
+    if (!Array.isArray(records)) throw new Error("Unrecognized public project inventory");
+    const candidates = records.filter(r=>r?.id===rule.projectId || r?.name===rule.title);
+    if (candidates.length!==1 || candidates[0].id!==rule.projectId || candidates[0].name!==rule.title ||
+        candidates[0].category!=="pool" || typeof candidates[0].description!=="string") {
+      throw new Error("Missing exact completed supplier project");
+    }
+    proofText = normal(candidates[0].description);
+  } else {
+    const article = nordicPageFingerprint(content, rule.source);
+    if (article.canonical!==rule.source || article.title!==rule.title+" - Poolwater" ||
+        article.headings.length!==1 || article.headings[0]!==rule.title) {
+      throw new Error("Wrong supplier article identity");
+    }
+    // Related articles on this site are outside the completed installation's
+    // main description. Do not match text only present in a related teaser.
+    proofText=article.text.split("Teknisk information",1)[0].split("Liknande inlägg",1)[0];
+  }
+  if (!rule.proof.every(p=>proofText.split(p).length===2)) throw new Error("Missing or repeated exact installation proof");
+  return rule.pools.map(([name,kind,,raw])=>{
+    const size=metres(raw);
+    if (!size) throw new Error("Invalid reviewed supplier measurement");
+    return {name,kind,...size};
+  });
+}
+
 function targetPools(section, rule) {
   return rule.pools.map(([name,kind]) => {
     const matches = section.pools?.filter(p=>p.name===name&&p.kind===kind&&(p.quantity??1)===1);
@@ -117,7 +214,7 @@ export async function collectSwedishProjectGeometry(facility, previous, stamp, f
   if (!rule || facility.sections.length!==1) return facility;
   const section=facility.sections[0];
   if(section.id!==facility.id||section.website!==rule.website) return facility;
-  const url=reference(rule.project);
+  const url=rule.source??reference(rule.project);
   const targets=targetPools(section,rule);
   if(targets.some(p=>!p)) return facility;
   const currentSource=section.sources?.poolMeasurements;
@@ -134,8 +231,8 @@ export async function collectSwedishProjectGeometry(facility, previous, stamp, f
     targetPools(s,rule).every((p,i)=>p?.length===expected[i].length&&p?.width===expected[i].width))
     .sort((a,b)=>Date.parse(b.sources.poolMeasurements.checkedAt)-Date.parse(a.sources.poolMeasurements.checkedAt))[0];
   const age=Date.parse(stamp)-Date.parse(owned?.sources?.poolMeasurements?.checkedAt);
-  const cached=owned&&age>=0&&age<7*24*60*60_000;
-  let sizes=cached?undefined:await trySource(url,async()=>verifiedProjectDimensions(await fetchOfficial(url),rule));
+  const cached=owned&&age>=0&&age<(rule.cacheDays??7)*24*60*60_000;
+  let sizes=cached?undefined:await trySource(url,async()=>{const content=rule.documentSha?await fetchOfficial(url,"bytes"):await fetchOfficial(url);return rule.source?verifiedSupplierDimensions(content,rule):verifiedProjectDimensions(content,rule);});
   const source=sizes?{url,checkedAt:stamp}:owned?.sources.poolMeasurements;
   if(!source)return facility;
   sizes??=expected;
@@ -144,7 +241,7 @@ export async function collectSwedishProjectGeometry(facility, previous, stamp, f
     return i<0?p:{...p,length:sizes[i].length,width:sizes[i].width};
   });
   const visit=section.visit??{notes:[],links:[]};
-  const link={title:"Bassängtillverkarens installation ("+rule.year+")",url};
+  const link={title:rule.documentSha?rule.title:"Bassängtillverkarens installation"+(rule.year?" ("+rule.year+")":""),url:rule.display??url};
   const operatorLink=rule.operator&&{title:"Aktuellt badutbud på anläggningen",url:rule.operator};
   const links=[...visit.links];
   for(const l of [link,operatorLink].filter(Boolean))if(!links.some(x=>x.url===l.url))links.push(l);

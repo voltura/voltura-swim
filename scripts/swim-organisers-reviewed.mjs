@@ -1892,7 +1892,7 @@ export const swimOrganiserReviews = [
     destination: ["Hilton Reykjavík Spa","Hilton Reykjavík Nordica","0000","Hilton Reykjavík Spa","Suðurlandsbraut 2, 108 Reykjavík","mixed",false],
     website: "https://www.hiltonreykjavikspa.is/en/spa",
     url: "https://www.hiltonreykjavikspa.is/en/fitness",
-    checkedAt: "2026-12-30T05:59:34.637Z",
+    checkedAt: "2026-12-30T05:59:34.637Z", validTo: "2026-12-31",
     proof: "including Pilates, Yoga, Zumba",
     digest: "4aeb6661951811d5e2dabb9408e09b592d41ac40a64332480957241e7673d672",
   },
@@ -2756,7 +2756,7 @@ export const swimOrganiserReviews = [
   },
   {
     market: "se", facilityId: "badhotellet-tranas-spa", sectionId: "badhotellet-tranas-spa", key: "classes",
-    destination: ["Badhotellet Spa","Badhotellet","0687","Badhotellet Spa","Ågatan 16","indoor",true],
+    destination: ["Badhotellet Spa","Badhotellet","0687","Badhotellet Spa","Ågatan 16","mixed",true],
     website: "https://badhotellet.com/dagspapaket/",
     url: "https://www.hittahalsa.se/aktiviteter/yogamorgon/feb27",
     checkedAt: "2026-12-30T08:04:09.660Z", validTo: "2027-02-27",

@@ -768,7 +768,8 @@
       "prices": true,
       "selector": "table:has(td:contains('Barn 0–11 år'))",
       "caption": "Engångsbesök",
-      "priceRows": "^(?:Vuxen|Barn|Pensionär)"
+      "priceRows": "^(?:Vuxen|Barn|Pensionär)",
+      "validTo": "2026-12-31"
     },
     {
       "url": "https://goteborg.se/wps/portal/enheter/angered-arena/priser/vara-olika-kort",
@@ -780,7 +781,8 @@
         "Pensionärer, FaR, studenter, arbetslösa och personer med sjuk- eller aktivitetsersättning"
       ],
       "prices": true,
-      "requiredPriceRows": 11
+      "requiredPriceRows": 11,
+      "validTo": "2026-12-31"
     },
     {
       "url": "https://goteborg.se/wps/portal/enheter/angered-arena/priser/vara-olika-kort",
@@ -789,7 +791,8 @@
       "rows": "tr",
       "priceColumn": "Pris",
       "prices": true,
-      "requiredPriceRows": 5
+      "requiredPriceRows": 5,
+      "validTo": "2026-12-31"
     },
     {
       "url": "https://goteborg.se/wps/portal/enheter/angered-arena/priser/vara-olika-kort",
@@ -804,6 +807,39 @@
       "heading": "Fri entré i simhallen",
       "rows": "li",
       "terms": "^(?:Barn upp till det år de fyller 12 år går in gratis|Pensionärer har fri entré)"
+    },
+    {
+      "url": "https://www4.goteborg.se/prod/intraservice/namndhandlingar/samrumportal.nsf/CA80821757692BC0C1258EC900500270/$File/12.%20Bilaga%203.%20Priser%202027.pdf?OpenElement#page=1",
+      "title": "Beslutad badentré 2027",
+      "heading": "Badkort, engångsentré",
+      "format": "jan1GoteborgCommon2027",
+      "goteborgVenue": "angered-arena",
+      "goteborgProduct": "ordinary",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 4
+    },
+    {
+      "url": "https://www4.goteborg.se/prod/intraservice/namndhandlingar/samrumportal.nsf/CA80821757692BC0C1258EC900500270/$File/12.%20Bilaga%203.%20Priser%202027.pdf?OpenElement#page=2",
+      "title": "Beslutade badkort 2027 – vuxen och reducerat pris",
+      "heading": "Badkort",
+      "format": "jan1GoteborgCommon2027",
+      "goteborgVenue": "angered-arena",
+      "goteborgProduct": "adultPass",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 12
+    },
+    {
+      "url": "https://www4.goteborg.se/prod/intraservice/namndhandlingar/samrumportal.nsf/CA80821757692BC0C1258EC900500270/$File/12.%20Bilaga%203.%20Priser%202027.pdf?OpenElement#page=2",
+      "title": "Beslutade badkort 2027 – ungdom 12–17 år",
+      "heading": "Badkort",
+      "format": "jan1GoteborgCommon2027",
+      "goteborgVenue": "angered-arena",
+      "goteborgProduct": "youthPass",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 6
     },
     {
       "title": "Aqua Barn – kurspriser Krabban – Angered Arena AA - Varmbassäng",
@@ -1202,7 +1238,8 @@
       "selector": ".id-Z7_IA2C14412PV0106B5DV7KU34O4",
       "priceColumn": "Pris",
       "rows": "tr",
-      "prices": true
+      "prices": true,
+      "validTo": "2026-12-31"
     },
     {
       "url": "https://goteborg.se/wps/portal/enheter/askims-simhall/priser/vara-olika-kort",
@@ -1214,7 +1251,8 @@
         "Pensionärer, FaR, studenter, arbetslösa och personer med sjuk- eller aktivitetsersättning"
       ],
       "prices": true,
-      "requiredPriceRows": 11
+      "requiredPriceRows": 11,
+      "validTo": "2026-12-31"
     },
     {
       "url": "https://goteborg.se/wps/portal/enheter/askims-simhall/priser/vara-olika-kort",
@@ -1223,7 +1261,8 @@
       "rows": "tr",
       "priceColumn": "Pris",
       "prices": true,
-      "requiredPriceRows": 5
+      "requiredPriceRows": 5,
+      "validTo": "2026-12-31"
     },
     {
       "url": "https://goteborg.se/wps/portal/enheter/askims-simhall/priser/vara-olika-kort",
@@ -1238,6 +1277,39 @@
       "heading": "Fri entré",
       "rows": "li",
       "terms": "^(?:Fri entré gäller|Upp till det år barn fyller|Pensionärer har fri entré|Du betalar \\d+ kronor i deposition)"
+    },
+    {
+      "url": "https://www4.goteborg.se/prod/intraservice/namndhandlingar/samrumportal.nsf/CA80821757692BC0C1258EC900500270/$File/12.%20Bilaga%203.%20Priser%202027.pdf?OpenElement#page=1",
+      "title": "Beslutad badentré 2027",
+      "heading": "Badkort, engångsentré",
+      "format": "jan1GoteborgCommon2027",
+      "goteborgVenue": "askims-simhall",
+      "goteborgProduct": "ordinary",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 4
+    },
+    {
+      "url": "https://www4.goteborg.se/prod/intraservice/namndhandlingar/samrumportal.nsf/CA80821757692BC0C1258EC900500270/$File/12.%20Bilaga%203.%20Priser%202027.pdf?OpenElement#page=2",
+      "title": "Beslutade badkort 2027 – vuxen och reducerat pris",
+      "heading": "Badkort",
+      "format": "jan1GoteborgCommon2027",
+      "goteborgVenue": "askims-simhall",
+      "goteborgProduct": "adultPass",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 12
+    },
+    {
+      "url": "https://www4.goteborg.se/prod/intraservice/namndhandlingar/samrumportal.nsf/CA80821757692BC0C1258EC900500270/$File/12.%20Bilaga%203.%20Priser%202027.pdf?OpenElement#page=2",
+      "title": "Beslutade badkort 2027 – ungdom 12–17 år",
+      "heading": "Badkort",
+      "format": "jan1GoteborgCommon2027",
+      "goteborgVenue": "askims-simhall",
+      "goteborgProduct": "youthPass",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 6
     },
     {
       "title": "Aqua Barn – kurspriser Krabban – Askim simhall ASK - Varmbassäng",
@@ -1277,6 +1349,16 @@
     {
       "url": "https://www.jonkoping.se/fritid-kultur--natur/hyra-anlaggningar-arrangera-evenemang/boka-anlaggningar-och-lokaler/prislista-for-hyra-av-planer-hallar-lokaler-och-material#h-HelaAttarpsbadet",
       "title": "Taxa för privat hyra av badet"
+    },
+    {
+      "url": "https://docs.netpublicator.com/api/public/r86707370/document/e8bd0324ef11fd4caae3-dcc5-4ce1-99f1-c42fdd85cf98?hash=622e742871d759-ba31c2f4ad7e75096-2aae57951ebb10203674-ac80e27d571410203704#page=7",
+      "title": "Beslutad entrétaxa 2027",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "attarpsbadet",
+      "heading": "Attarp, Brunstorp, Kumlaby",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 6
     }
   ],
   "backagardsbadet": [
@@ -1952,6 +2034,16 @@
     {
       "url": "https://www.jonkoping.se/fritid-kultur--natur/hyra-anlaggningar-arrangera-evenemang/boka-anlaggningar-och-lokaler/prislista-for-hyra-av-planer-hallar-lokaler-och-material#h-HelaBrunstorpsbadet",
       "title": "Taxa för privat hyra av badet"
+    },
+    {
+      "url": "https://docs.netpublicator.com/api/public/r86707370/document/e8bd0324ef11fd4caae3-dcc5-4ce1-99f1-c42fdd85cf98?hash=622e742871d759-ba31c2f4ad7e75096-2aae57951ebb10203674-ac80e27d571410203704#page=7",
+      "title": "Beslutad entrétaxa 2027",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "brunstorpsbadet",
+      "heading": "Attarp, Brunstorp, Kumlaby",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 6
     }
   ],
   "bullsjons-bassang": [
@@ -2459,6 +2551,16 @@
       "rows": "tr",
       "editionHeading": "^Priser (20\\d{2})$",
       "priceRows": "^(?:\\d|Pensionär|Familjebad)"
+    },
+    {
+      "url": "https://arboga.se/download/18.416c453d1a1ce527151ee351/1795093215405/33.2%20Taxa%20Ekbacksbadet%202027.pdf#page=3",
+      "title": "Beslutad entrétaxa 2027",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "ekbacksbadet",
+      "heading": "Ekbacksbadet, inomhusbad",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 6
     }
   ],
   "ekbacksbadet-utebad": [
@@ -2471,6 +2573,16 @@
       "rows": "tr",
       "editionHeading": "^Priser (20\\d{2})$",
       "priceRows": "^(?:\\d|Pensionär|Familjebad)"
+    },
+    {
+      "url": "https://arboga.se/download/18.416c453d1a1ce527151ee351/1795093215405/33.2%20Taxa%20Ekbacksbadet%202027.pdf#page=3",
+      "title": "Beslutad entrétaxa 2027",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "ekbacksbadet-utebad",
+      "heading": "Ekbacksbadet, utebad",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 6
     }
   ],
   "ekero-badhus": [
@@ -4023,7 +4135,8 @@
       "url": "https://goteborg.se/wps/portal/enheter/hammarbadet/priser/entrepriser",
       "title": "Priser och badentré",
       "heading": "Bad",
-      "prices": true
+      "prices": true,
+      "validTo": "2026-12-31"
     },
     {
       "url": "https://goteborg.se/wps/portal/enheter/hammarbadet/priser/vara-olika-kort",
@@ -4035,7 +4148,8 @@
         "Pensionärer, FaR, studenter, arbetslösa och personer med sjuk- eller aktivitetsersättning"
       ],
       "prices": true,
-      "requiredPriceRows": 11
+      "requiredPriceRows": 11,
+      "validTo": "2026-12-31"
     },
     {
       "url": "https://goteborg.se/wps/portal/enheter/hammarbadet/priser/vara-olika-kort",
@@ -4044,7 +4158,8 @@
       "rows": "tr",
       "priceColumn": "Pris",
       "prices": true,
-      "requiredPriceRows": 5
+      "requiredPriceRows": 5,
+      "validTo": "2026-12-31"
     },
     {
       "url": "https://goteborg.se/wps/portal/enheter/hammarbadet/priser/vara-olika-kort",
@@ -4059,6 +4174,39 @@
       "heading": "Fri entré",
       "rows": "li",
       "terms": "^(?:Fri entré gäller|Upp till det år barn fyller|Pensionärer har fri entré|Du betalar \\d+ kronor i deposition)"
+    },
+    {
+      "url": "https://www4.goteborg.se/prod/intraservice/namndhandlingar/samrumportal.nsf/CA80821757692BC0C1258EC900500270/$File/12.%20Bilaga%203.%20Priser%202027.pdf?OpenElement#page=1",
+      "title": "Beslutad badentré 2027",
+      "heading": "Badkort, engångsentré",
+      "format": "jan1GoteborgCommon2027",
+      "goteborgVenue": "hammarbadet",
+      "goteborgProduct": "ordinary",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 4
+    },
+    {
+      "url": "https://www4.goteborg.se/prod/intraservice/namndhandlingar/samrumportal.nsf/CA80821757692BC0C1258EC900500270/$File/12.%20Bilaga%203.%20Priser%202027.pdf?OpenElement#page=2",
+      "title": "Beslutade badkort 2027 – vuxen och reducerat pris",
+      "heading": "Badkort",
+      "format": "jan1GoteborgCommon2027",
+      "goteborgVenue": "hammarbadet",
+      "goteborgProduct": "adultPass",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 12
+    },
+    {
+      "url": "https://www4.goteborg.se/prod/intraservice/namndhandlingar/samrumportal.nsf/CA80821757692BC0C1258EC900500270/$File/12.%20Bilaga%203.%20Priser%202027.pdf?OpenElement#page=2",
+      "title": "Beslutade badkort 2027 – ungdom 12–17 år",
+      "heading": "Badkort",
+      "format": "jan1GoteborgCommon2027",
+      "goteborgVenue": "hammarbadet",
+      "goteborgProduct": "youthPass",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 6
     }
   ],
   "hammarhallens-simhall": [
@@ -5459,7 +5607,8 @@
       "url": "https://goteborg.se/wps/portal/enheter/karra-simhall/priser/entrepriser",
       "title": "Priser och badentré",
       "heading": "Bad",
-      "prices": true
+      "prices": true,
+      "validTo": "2026-12-31"
     },
     {
       "url": "https://goteborg.se/wps/portal/enheter/karra-simhall/priser/vara-olika-kort",
@@ -5471,7 +5620,8 @@
         "Pensionärer, FaR, studenter, arbetslösa och personer med sjuk- eller aktivitetsersättning"
       ],
       "prices": true,
-      "requiredPriceRows": 11
+      "requiredPriceRows": 11,
+      "validTo": "2026-12-31"
     },
     {
       "url": "https://goteborg.se/wps/portal/enheter/karra-simhall/priser/vara-olika-kort",
@@ -5480,7 +5630,8 @@
       "rows": "tr",
       "priceColumn": "Pris",
       "prices": true,
-      "requiredPriceRows": 5
+      "requiredPriceRows": 5,
+      "validTo": "2026-12-31"
     },
     {
       "url": "https://goteborg.se/wps/portal/enheter/karra-simhall/priser/vara-olika-kort",
@@ -5495,6 +5646,39 @@
       "heading": "Fri entré",
       "rows": "li",
       "terms": "^(?:Fri entré gäller|Upp till det år barn fyller|Pensionärer har fri entré|Du betalar \\d+ kronor i deposition)"
+    },
+    {
+      "url": "https://www4.goteborg.se/prod/intraservice/namndhandlingar/samrumportal.nsf/CA80821757692BC0C1258EC900500270/$File/12.%20Bilaga%203.%20Priser%202027.pdf?OpenElement#page=1",
+      "title": "Beslutad badentré 2027",
+      "heading": "Badkort, engångsentré",
+      "format": "jan1GoteborgCommon2027",
+      "goteborgVenue": "karra-simhall",
+      "goteborgProduct": "ordinary",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 4
+    },
+    {
+      "url": "https://www4.goteborg.se/prod/intraservice/namndhandlingar/samrumportal.nsf/CA80821757692BC0C1258EC900500270/$File/12.%20Bilaga%203.%20Priser%202027.pdf?OpenElement#page=2",
+      "title": "Beslutade badkort 2027 – vuxen och reducerat pris",
+      "heading": "Badkort",
+      "format": "jan1GoteborgCommon2027",
+      "goteborgVenue": "karra-simhall",
+      "goteborgProduct": "adultPass",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 12
+    },
+    {
+      "url": "https://www4.goteborg.se/prod/intraservice/namndhandlingar/samrumportal.nsf/CA80821757692BC0C1258EC900500270/$File/12.%20Bilaga%203.%20Priser%202027.pdf?OpenElement#page=2",
+      "title": "Beslutade badkort 2027 – ungdom 12–17 år",
+      "heading": "Badkort",
+      "format": "jan1GoteborgCommon2027",
+      "goteborgVenue": "karra-simhall",
+      "goteborgProduct": "youthPass",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 6
     }
   ],
   "kilafors-simhall": [
@@ -5847,6 +6031,16 @@
     {
       "url": "https://www.jonkoping.se/fritid-kultur--natur/hyra-anlaggningar-arrangera-evenemang/boka-anlaggningar-och-lokaler/prislista-for-hyra-av-planer-hallar-lokaler-och-material#h-HelaKumlabybadet",
       "title": "Taxa för privat hyra av badet"
+    },
+    {
+      "url": "https://docs.netpublicator.com/api/public/r86707370/document/e8bd0324ef11fd4caae3-dcc5-4ce1-99f1-c42fdd85cf98?hash=622e742871d759-ba31c2f4ad7e75096-2aae57951ebb10203674-ac80e27d571410203704#page=7",
+      "title": "Beslutad entrétaxa 2027",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "kumlabybadet",
+      "heading": "Attarp, Brunstorp, Kumlaby",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 6
     }
   ],
   "kungabergsbadet": [
@@ -6233,7 +6427,19 @@
       "heading": "Priser",
       "priceColumn": "Pris",
       "rows": "tr",
-      "prices": true
+      "prices": true,
+      "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://www4.goteborg.se/prod/intraservice/namndhandlingar/samrumportal.nsf/CA80821757692BC0C1258EC900500270/$File/12.%20Bilaga%203.%20Priser%202027.pdf?OpenElement#page=2",
+      "title": "Beslutade säsongspriser 2027 – Lilla Amundön",
+      "heading": "Badkort Lilla Amundön",
+      "format": "jan1GoteborgCommon2027",
+      "goteborgVenue": "lilla-amundons-bad",
+      "goteborgProduct": "amundonSeason",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 4
     }
   ],
   "lillhagsbadet": [
@@ -6467,7 +6673,8 @@
       "url": "https://goteborg.se/wps/portal/enheter/lundbybadet/priser/entrepriser",
       "title": "Priser och badentré",
       "heading": "Bad",
-      "prices": true
+      "prices": true,
+      "validTo": "2026-12-31"
     },
     {
       "url": "https://goteborg.se/wps/portal/enheter/lundbybadet/priser/vara-olika-kort",
@@ -6479,7 +6686,8 @@
         "Pensionärer, FaR, studenter, arbetslösa och personer med sjuk- eller aktivitetsersättning"
       ],
       "prices": true,
-      "requiredPriceRows": 11
+      "requiredPriceRows": 11,
+      "validTo": "2026-12-31"
     },
     {
       "url": "https://goteborg.se/wps/portal/enheter/lundbybadet/priser/vara-olika-kort",
@@ -6488,7 +6696,8 @@
       "rows": "tr",
       "priceColumn": "Pris",
       "prices": true,
-      "requiredPriceRows": 5
+      "requiredPriceRows": 5,
+      "validTo": "2026-12-31"
     },
     {
       "url": "https://goteborg.se/wps/portal/enheter/lundbybadet/priser/vara-olika-kort",
@@ -6504,6 +6713,39 @@
       "rows": "li",
       "terms": "^(?:Fri entré gäller|Upp till det år barn fyller|Pensionärer har fri entré|Du betalar \\d+ kronor i deposition)",
       "termsStart": "Fri entré gäller bara"
+    },
+    {
+      "url": "https://www4.goteborg.se/prod/intraservice/namndhandlingar/samrumportal.nsf/CA80821757692BC0C1258EC900500270/$File/12.%20Bilaga%203.%20Priser%202027.pdf?OpenElement#page=1",
+      "title": "Beslutad badentré 2027",
+      "heading": "Badkort, engångsentré",
+      "format": "jan1GoteborgCommon2027",
+      "goteborgVenue": "lundbybadet",
+      "goteborgProduct": "ordinary",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 4
+    },
+    {
+      "url": "https://www4.goteborg.se/prod/intraservice/namndhandlingar/samrumportal.nsf/CA80821757692BC0C1258EC900500270/$File/12.%20Bilaga%203.%20Priser%202027.pdf?OpenElement#page=2",
+      "title": "Beslutade badkort 2027 – vuxen och reducerat pris",
+      "heading": "Badkort",
+      "format": "jan1GoteborgCommon2027",
+      "goteborgVenue": "lundbybadet",
+      "goteborgProduct": "adultPass",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 12
+    },
+    {
+      "url": "https://www4.goteborg.se/prod/intraservice/namndhandlingar/samrumportal.nsf/CA80821757692BC0C1258EC900500270/$File/12.%20Bilaga%203.%20Priser%202027.pdf?OpenElement#page=2",
+      "title": "Beslutade badkort 2027 – ungdom 12–17 år",
+      "heading": "Badkort",
+      "format": "jan1GoteborgCommon2027",
+      "goteborgVenue": "lundbybadet",
+      "goteborgProduct": "youthPass",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 6
     }
   ],
   "lundbybadet-mjolby": [
@@ -6512,6 +6754,18 @@
       "title": "Priser och badentré",
       "prices": true,
       "caption": "Priser för engångsentré"
+    }
+  ],
+  "lundbybadet-mjolby-utomhus": [
+    {
+      "url": "https://docs.netpublicator.com/api/public/r39954514/document/45197b8c566247482407-c9ee-4434-b429-a5175780fb87?hash=5431a22c5b08386-3ea99cc32fc12684937-190478232b7d10127139#page=5",
+      "title": "Beslutad entrétaxa 2027",
+      "heading": "Lundbybadet, sommarperiodens engångsentré",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "lundbybadet-mjolby-utomhus",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 3
     }
   ],
   "lundsbrunn-nova-spa": [
@@ -8032,7 +8286,30 @@
       "rows": "li,p",
       "audienceHeading": "h2,h3",
       "lineBreakRows": true,
-      "priceRows": "^(?:Barn och ungdom|Vuxen|Familj|Minifamilj|Pensionär).* – (?:Pris|Övriga barn):"
+      "priceRows": "^(?:Barn och ungdom|Vuxen|Familj|Minifamilj|Pensionär).* – (?:Pris|Övriga barn):",
+      "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://www.falkoping.se/download/18.1eb706c819e6eadae8abbb82/1786457199839/Handlingar%20kultur-%20och%20fritidsn%C3%A4mnden%202026-08-18.pdf#page=56",
+      "title": "Beslutad entrétaxa 2027",
+      "heading": "Inomhusbad – Odenbadet",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "odenbadet",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 6
+    }
+  ],
+  "odenbadet-utebad": [
+    {
+      "url": "https://www.falkoping.se/download/18.1eb706c819e6eadae8abbb82/1786457199839/Handlingar%20kultur-%20och%20fritidsn%C3%A4mnden%202026-08-18.pdf#page=58",
+      "title": "Beslutad entrétaxa 2027",
+      "heading": "Utomhusbad – Odenbadet",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "odenbadet-utebad",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 4
     }
   ],
   "ojeby-simhall": [
@@ -13488,6 +13765,17 @@
       "rows": "li",
       "prices": true,
       "priceRows": "^(?:Vuxen:|Barn/ungdom \\(3-17 år\\):|Familj \\(2\\+2\\):|Minifamilj)",
+      "requiredPriceRows": 4,
+      "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://www.falkoping.se/download/18.1eb706c819e6eadae8abbb82/1786457199839/Handlingar%20kultur-%20och%20fritidsn%C3%A4mnden%202026-08-18.pdf#page=59",
+      "title": "Beslutad entrétaxa 2027",
+      "heading": "Utomhusbad – Floby och Stenstorp",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "flobybadet",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
       "requiredPriceRows": 4
     }
   ],
@@ -13499,6 +13787,17 @@
       "rows": "li",
       "prices": true,
       "priceRows": "^(?:Vuxen:|Barn/ungdom \\(3-17 år\\):|Familj \\(2\\+2\\):|Minifamilj)",
+      "requiredPriceRows": 4,
+      "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://www.falkoping.se/download/18.1eb706c819e6eadae8abbb82/1786457199839/Handlingar%20kultur-%20och%20fritidsn%C3%A4mnden%202026-08-18.pdf#page=59",
+      "title": "Beslutad entrétaxa 2027",
+      "heading": "Utomhusbad – Floby och Stenstorp",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "stenstorpsbadet",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
       "requiredPriceRows": 4
     }
   ],
@@ -13937,6 +14236,52 @@
       "validFrom": "2027-01-01",
       "validTo": "2027-12-31",
       "requiredPriceRows": 3
+    }
+  ],
+  "osterasbadet-utebadet": [
+    {
+      "url": "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/osterasbadet/oppettider-och-entrepriser#h-PriserFamiljebadet",
+      "title": "Familjebadets enkelentré – Sommarbadet ingår",
+      "format": "jan1OsterasOutdoorDay",
+      "heading": "Priser: Familjebadet",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 7
+    }
+  ],
+  "medley-logarangsbadet-utomhusbad": [
+    {
+      "url": "https://www.medley.se/logarangsbadet/priser/",
+      "title": "Ordinarie badentré – utebad ingår",
+      "prices": true,
+      "format": "medley",
+      "heading": "BadEntré alla tider",
+      "match": "Biljetten ger dig tillgång till inomhusbadet & utomhusbadet.",
+      "terms": "^Biljetten ger dig tillgång till inomhusbadet & utomhusbadet[.]$",
+      "requireTerms": true,
+      "requiredPriceRows": 6
+    }
+  ],
+  "fagerstahallen-utebad": [
+    {
+      "url": "https://docs.netpublicator.com/api/public/r72030401/document/e78e1bc1c7d77ed6c556-cc1a-49aa-a02f-f18692733767?hash=fbe00a3f5f36102-529b787fb1479824645-c4b44e6b575310416260-99bb4f05692110416279#page=1",
+      "title": "Beslutad entrétaxa 2027 – utebad",
+      "heading": "Bad",
+      "format": "jan1FagerstaOutdoorDay",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 5
+    }
+  ],
+  "lundbybadet-utomhus": [
+    {
+      "url": "https://www4.goteborg.se/prod/intraservice/namndhandlingar/samrumportal.nsf/CA80821757692BC0C1258EC900500270/$File/12.%20Bilaga%203.%20Priser%202027.pdf?OpenElement#page=1",
+      "title": "Beslutad entrétaxa 2027 – utebad",
+      "heading": "Badkort, engångsentré",
+      "format": "jan1GoteborgOutdoorDay",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 4
     }
   ]
 }

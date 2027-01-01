@@ -1,0 +1,43 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import catalogue from "../public/pilots/no/catalog.v1.json" with {type:"json"};
+import {nordicVisitorReviews,recordNordicVisitorFacts} from "../scripts/nordic-reviewed-visitor-facts.mjs";
+import {nordicReviewedArticles,applyNordicReviewedArticle} from "../scripts/nordic-reviewed-articles.mjs";
+import {isNordicReviewDestination} from "../scripts/nordic-review-destination.mjs";
+import {validateMarketCatalogue} from "../scripts/market-catalogue.mjs";
+const id="no-kragero-resort-spa",url="https://www.krageroevent.no/spa-velv%C3%A6re";
+const rule=nordicVisitorReviews.get(id).find(r=>r.url===url),at="2027-01-01T04:05:00Z";
+const seed=()=>structuredClone(catalogue.facilities.find(f=>f.id===id)),source={url,checkedAt:rule.checkedAt};
+test("Local experience organizer explicitly identifies a whirlpool in the same resort spa",()=>{
+  const f=seed(),s=f.sections[0],entry={facility:seed(),section:seed().sections[0]};
+  assert.ok(isNordicReviewDestination("no",f,s,entry,rule,at));
+  assert.ok(!isNordicReviewDestination("no",{...f,operator:"Other hotel"},s,entry,rule,at));
+  assert.ok(!isNordicReviewDestination("no",f,{...s,address:"Other venue"},entry,rule,at));
+  s.amenities.hotTub={available:null};const before=structuredClone(s);
+  assert.ok(recordNordicVisitorFacts(s,rule,source));
+  assert.equal(s.amenities.hotTub.available,true);
+  assert.match(s.amenities.hotTub.guidance,/Dagspa har separat inngang/);
+  before.amenities.hotTub=s.amenities.hotTub;assert.deepEqual(s,before);
+  s.amenities.hotTub={available:false,source:{url:rule.website,checkedAt:at}};
+  assert.ok(!recordNordicVisitorFacts(s,rule,source));
+});
+if(process.env.VOLTURA_NORWAY_SNAPSHOT)test("Actual Kragerø spa whirlpool was unknown",()=>{
+  const c=JSON.parse(readFileSync(process.env.VOLTURA_NORWAY_SNAPSHOT,"utf8")),f=c.facilities.find(f=>f.id===id),s=f.sections[0];
+  assert.equal(s.amenities.hotTub.available,null);
+  assert.ok(recordNordicVisitorFacts(s,rule,source));
+  validateMarketCatalogue("no",c,true);
+});
+if(process.env.VOLTURA_LIVE_NORWAY)test("Live local organizer exact spa evidence and changed-content refusal",async()=>{
+  const f=seed(),s=f.sections[0],page=nordicReviewedArticles("no",f,at,true).find(p=>p.rules.includes(rule));
+  assert.ok(page);
+  const r=await fetch(url,{redirect:"manual",signal:AbortSignal.timeout(10000)});
+  assert.equal(r.status,200);assert.equal(r.url,url);
+  const html=await r.text();
+  s.amenities.hotTub={available:null};
+  applyNordicReviewedArticle(page,s,html,at);
+  assert.equal(s.amenities.hotTub.available,true);
+  s.amenities.hotTub={available:null};
+  assert.throws(()=>applyNordicReviewedArticle(page,s,html.replaceAll("boblebad","annet tilbud"),at),/article changed/);
+  assert.equal(s.amenities.hotTub.available,null);
+});

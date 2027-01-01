@@ -25,7 +25,69 @@ const laholmOutdoorPrice = {
   prices: ["Barn och ungdom (2–19 år) – 30 kr", "Vuxen – 55 kr", "Pensionär – 45 kr", "Familj (max 2 vuxna och 3 barn) – 130 kr"],
   terms: ["Entré under öppet säsong. Med pensionär avses 65+ eller person med sjuk- eller aktivitetsersättning."],
 };
+const arboga2027Tariff = "https://arboga.se/download/18.416c453d1a1ce527151ee351/1795093215405/33.2%20Taxa%20Ekbacksbadet%202027.pdf";
+const arbogaDocs = [
+  ["https://arboga.se/download/18.1451ae0f1a23a65c48eadbf/1796310190000/Kommunfullm%C3%A4ktiges%20protokoll%202026-11-26.pdf", "2980b62e8ec132c559e71c7ac3266c449567ae4663a0c250b28d2a16ce634afb"],
+  [arboga2027Tariff, "834dc191a3fc09ca070032947ab8b3cf8d4ce77c939e2a2eb0f8b5756aa2d95d"],
+];
+// The official council agenda published attachment 33.2 separately; the
+// adopted final protocol §128 p63 establishes 1 Jan 2027 effectiveness.
+const jonkoping2027Tariff = "https://docs.netpublicator.com/api/public/r86707370/document/e8bd0324ef11fd4caae3-dcc5-4ce1-99f1-c42fdd85cf98?hash=622e742871d759-ba31c2f4ad7e75096-2aae57951ebb10203674-ac80e27d571410203704";
+// Municipality's official public Netpublicator reader, Nov 11 KFN §120,
+// pp14–15 approved the supplied price table effective Jan 1. Its p7
+// explicitly lists the three outdoor pools and distinct 2026/2027 columns.
+// Family labels are as published, not inferred from accounting comments.
+const jonkopingOutdoor = {
+  url:jonkoping2027Tariff+"#page=7",scope:"Attarp, Brunstorp, Kumlaby",docs:[
+    ["https://docs.netpublicator.com/api/public/r86707370/document/3c5bb521b89198dc14fe-ec74-4336-a027-a28e2213914e?hash=622e742871d759-ba31c2f4ad7e75096-2aae57951ebb10203674","d27b95726859e0640f4b5871b48ae1bd84fa91612a4e931548145bf3b036452b"],
+    ["https://docs.netpublicator.com/api/public/r86707370/document/666499c061054ce5b49c-6216-42fe-ae34-392db8d53da7?hash=622e742871d759-ba31c2f4ad7e75096-2aae57951ebb10203674-ac80e27d571410203704","da0edee11ae69bc0469728372b928bd1ab422799864e5d5b443e4800818c026d"],
+    [jonkoping2027Tariff,"104cd31db43ce903534d780adee59584775add94d25a3db88ebd28071ed5b2e9"],
+  ],prices:["Vuxen – 90 kr","Pensionär/student – 60 kr","Ungdom 7–19 år – 45 kr","Barn 3–6 år – 30 kr","Familj – 240 kr","Minifamilj – 135 kr"],terms:["Beslutad enkelbesöksavgift för utomhusbaden under öppet säsong. Kontrollera familjevillkoren vid köp."],
+};
+const mjolby2027Tariff = "https://docs.netpublicator.com/api/public/r39954514/document/45197b8c566247482407-c9ee-4434-b429-a5175780fb87?hash=5431a22c5b08386-3ea99cc32fc12684937-190478232b7d10127139";
+// KFN §61 26 Oct p8 adopted the reviewed proposal effective Jan 1.
+// Attachment p5 contains both summer season cards and ordinary single
+// visits; these are the separate single-entry rows, not indoor p3 prices.
+const mjolbyOutdoor2027={
+  facility:"lundbybadet-mjolby",url:mjolby2027Tariff+"#page=5",scope:"Lundbybadet, sommarperiodens engångsentré",
+  docs:[
+    ["https://docs.netpublicator.com/api/public/r39954514/document/ef739b805793159bd484-ea32-4bc0-83a8-785e5d972128?hash=5431a22c5b08386-3ea99cc32fc12684937-190478232b7d10127139","806eaddab5c25804be0d03c7a071e5eb35fee88e7be0cb7c38ec9b15b08f44f7"],
+    [mjolby2027Tariff,"50b135531419409a7ffd9feb49ffac8c1616e5b5e54af02a724150d0ed835060"],
+  ],prices:["Vuxen – 55 kr","Vuxen, reducerat pris – 45 kr","Barn 0–16 år – 35 kr"],
+  terms:["Beslutad engångsentré under sommarperioden. Kontrollera utebadets öppettider och aktuell behörighet för reducerat pris."],
+};
+const falkoping2027Tariff="https://www.falkoping.se/download/18.1eb706c819e6eadae8abbb82/1786457199839/Handlingar%20kultur-%20och%20fritidsn%C3%A4mnden%202026-08-18.pdf";
+const falkopingDocs=[
+  ["https://www.falkoping.se/download/18.4548d0c1a2558f32cadaf/1796815432284/Protokoll%20-%20Kommunfullm%C3%A4ktige%202026-11-30,%20med%20signaturer.pdf","d24e51f58459c6076e650b2830e56d134cd99239ed328fd6e2b3f8ea61a19b87"],
+  [falkoping2027Tariff,"b14e623ca5507ec8fb3b6c5dfc5d98887e1916f6d5bd8998a2847c52f553ffef"],
+];
+// Signed KF §144 (Nov 30, pp19–22) accepted the Aug 18 §88
+// proposal unchanged. The packet has both the superseded May 2026 tariff
+// and 2027 proposal starting p48; pp56,58–59 show old/new figures.
+// Only the new 2027 figures from the reviewed proposal are used.
+const falkopingOutdoorCommon={
+  url:falkoping2027Tariff+"#page=59",scope:"Utomhusbad – Floby och Stenstorp",docs:falkopingDocs,
+  prices:["Vuxen – 43 kr","Barn/ungdom 3–17 år – 33 kr","Familj (2 vuxna, 2 barn/ungdom) – 116 kr","Minifamilj (1 vuxen, 2 barn/ungdom) – 74 kr"],
+  terms:["Beslutad engångsentré under öppen sommarsäsong; kontrollera utebadets aktuella öppettider."],
+};
 const owned = new Map([
+  ["flobybadet",falkopingOutdoorCommon],["stenstorpsbadet",falkopingOutdoorCommon],
+  ["odenbadet-utebad",{
+    facility:"odenbadet",url:falkoping2027Tariff+"#page=58",scope:"Utomhusbad – Odenbadet",docs:falkopingDocs,
+    prices:["Vuxen – 54 kr","Barn/ungdom 3–17 år – 38 kr","Familj (2 vuxna, 2 barn/ungdom) – 143 kr","Minifamilj (1 vuxen, 2 barn/ungdom) – 90 kr"],
+    terms:["Beslutad engångsentré under öppen sommarsäsong; kontrollera utebadets aktuella öppettider."],
+  }],
+  ["odenbadet",{
+    url:falkoping2027Tariff+"#page=56",scope:"Inomhusbad – Odenbadet",docs:falkopingDocs,
+    prices:["Vuxen – 80 kr","Barn/ungdom 3–17 år – 49 kr","Familj (2 vuxna, 2 barn/ungdom) – 208 kr","Minifamilj (1 vuxen, 2 barn/ungdom) – 128 kr","Övriga barn till familj/minifamilj – 33 kr","Pensionär – 64 kr"],
+    terms:[],
+  }],
+  ["lundbybadet-mjolby-utomhus",mjolbyOutdoor2027],
+  ["attarpsbadet",jonkopingOutdoor],["brunstorpsbadet",jonkopingOutdoor],["kumlabybadet",jonkopingOutdoor],
+  ["ekbacksbadet", {url:arboga2027Tariff+"#page=3",scope:"Ekbacksbadet, inomhusbad",docs:arbogaDocs,
+    prices:["Barn 0–2 år – gratis","Barn 3–6 år – 46 kr","Ungdom 7–19 år – 67 kr","Vuxen från 20 år – 98 kr","Pensionär – 52 kr","Familjebad (2 vuxna, 3 barn) – 262 kr"],terms:[]}],
+  ["ekbacksbadet-utebad", {facility:"ekbacksbadet",url:arboga2027Tariff+"#page=3",scope:"Ekbacksbadet, utebad",docs:arbogaDocs,
+    prices:["Barn 0–2 år – gratis","Barn 3–6 år – 39 kr","Ungdom 7–19 år – 47 kr","Vuxen från 20 år – 67 kr","Pensionär – 39 kr","Familjebad (2 vuxna, 3 barn) – 156 kr"],terms:["Entré när utebadet är öppet."]}],
   ["flammabadet", laholmOutdoorPrice],
   ["veingebadet", laholmOutdoorPrice],
   ["asele-simhall", {
@@ -56,6 +118,10 @@ const owned = new Map([
     [hultsfred2027Tariff, "4e985e409d968865c541d1ee9f3de3a1c109adb0a2a0e533506645b810389968"],
   ], prices: ["Vuxen – 64 kr", "Ungdom – 33 kr", "Familjebad (1 vuxen + 2 barn) – 105 kr", "Familjebad (2 vuxna + 2 barn) – 159 kr"], terms: [] }],
 ]);
+export function isJan1ApprovedMunicipalOwner(facility, section, rule) {
+  const product=owned.get(section);
+  return Boolean(product && section===rule.approvedMunicipalVenue && facility===(product.facility??section));
+}
 const period = today => today >= "2027-01-01" && today <= "2027-12-31";
 function exact(rule) {
   const product = owned.get(rule.approvedMunicipalVenue);
