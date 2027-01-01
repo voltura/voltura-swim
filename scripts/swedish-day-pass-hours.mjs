@@ -164,34 +164,90 @@ const baraVara = "https://varbergsstadshotell.com/erbjudanden/bara-vara-dagspa/"
 const baraVaraBooking = "https://boka.varbergsstadshotell.com/extras/f31ade60-d1d3-4d08-9423-725d56a8f811";
 const rydeback = "https://book.hotel1622.se/en/extras/21a6925c-fc91-48d1-b0cb-60254ab494a0";
 
-function rydebackPass({ $, calendar, group }) {
+function rydebackExternalGuests($) {
+  return has(published($, "body"), /I mån av plats kan man boka dag\/kväll-spapaket\./u,
+    /För daggäster finns omklädningsrum med dusch och toalett\./u);
+}
+
+function rydebackProduct(calendar) {
   const name = "DAY SPA // LATE SPA";
-  if (!canonical(calendar, rydeback) || !only(calendar("title"), name + " – Hotel 1622") ||
-      !has(published($, "body"), /I mån av plats kan man boka dag\/kväll-spapaket\./u,
-        /För daggäster finns omklädningsrum med dusch och toalett\./u)) return false;
+  if (!canonical(calendar, rydeback) || !only(calendar("title"), name + " – Hotel 1622")) return;
   const heading = calendar("h1").filter((_, node) => normal(calendar(node).text()) === name);
-  if (heading.length !== 1 || !shownBookVisitNode(calendar, heading)) return false;
+  if (heading.length !== 1) return;
   const data = calendar('script[type="application/ld+json"]').toArray().flatMap(node => {
     try { return [JSON.parse(calendar(node).text())]; } catch { return []; }
   });
   const property = data.filter(item => item?.["@type"] === "LodgingBusiness");
   const offers = data.filter(item => item?.["@type"] === "Product");
   if (property.length !== 1 || property[0].name !== "Hotel 1622" || property[0].url !== rydeback ||
-      offers.length !== 1 || offers[0].name !== name || typeof offers[0].description !== "string") return false;
+      offers.length !== 1 || offers[0].name !== name || typeof offers[0].description !== "string") return;
   const rows = offers[0].description.split("\n").map(normal).filter(Boolean);
   const title = rows.lastIndexOf(name);
   if (title < 1 || rows[title - 1] !== "Vänligen observera att endast tillgängliga tider är valbara för bokning." ||
-      !rows.some(row => row.includes("i vårt spa men inte vill spendera natten."))) return false;
+      !rows.some(row => row.includes("i vårt spa men inte vill spendera natten."))) return;
   const times = rows.slice(title + 1);
+  if (times.length !== 4 || !times.every(value => /^\d\d\.\d\d - \d\d\.\d\d$/u.test(value))) return;
+  let slots;
+  try { slots = times.map(clock => clockRanges(clock)[0]); } catch { return; }
+  if (slots.some((slot, i) => slot.end - slot.start !== 180 || i > 0 && slot.start <= slots[i - 1].start)) return;
   const live = lines(calendar, heading.parent().clone().find(hidden).remove().end());
   const position = live.lastIndexOf(name);
-  if (times.length !== 4 || position < 0 || !times.every((value, i) =>
-    /^\d\d\.\d\d - \d\d\.\d\d$/u.test(value) && live[position + i + 1] === value)) return false;
-  const slots = times.map(clock => clockRanges(clock)[0]);
-  if (slots.some((slot, i) => slot.end - slot.start !== 180 || i > 0 && slot.start <= slots[i - 1].start ||
-      group.week.some(day => !day?.some(window => slot.start >= window.start && slot.end <= window.end)))) return false;
-  group.week = group.week.map(() => slots);
+  // A contradictory rendered slot list is not a transient reveal failure.
+  if (position >= 0 && !times.every((value, i) => live[position + i + 1] === value)) return;
+  return { slots, shown: position >= 0 && shownBookVisitNode(calendar, heading) };
+}
+
+function rydebackPass({ $, calendar, group }) {
+  const product = rydebackProduct(calendar);
+  if (!rydebackExternalGuests($) || !product?.shown ||
+      product.slots.some(slot => group.week.some(day => !day?.some(window => slot.start >= window.start && slot.end <= window.end)))) return false;
+  group.week = group.week.map(() => product.slots);
   return true;
+}
+
+// The booking page can fail temporarily or arrive as an incomplete React
+// reveal. If the current operator page still confirms external access and
+// the same overall opening window, preserve only an exact previously
+// verified programme. Never refresh its timestamp or infer public access
+// from the hotel's generic hours; a changed product overrides our fallback.
+function retainRydebackPass(venue, $, calendar, source, table, previous) {
+  if (table.bookingSource || table.closure || source.url !== rules[venue.id].url ||
+      !(table.reservationOnly ?? venue.reservationOnly) || venue.nonPublicAccess || venue.hoursCalendarUrl !== rydeback ||
+      !only($("title"), rules[venue.id].title) || $("link[rel=canonical]").length && !canonical($, source.url) ||
+      !rydebackExternalGuests($) || previous?.id !== venue.id || previous.website !== venue.url ||
+      !previous.reservationOnly || previous.closure || !previous.booking?.some(item => item.url === rydeback) ||
+      previous.sources?.booking?.url !== rydeback || previous.sources.hours?.url !== source.url) return;
+  const groups = table.hours?.filter(row => row.kind === "swim" && row.label === "Spa");
+  const prior = previous.hours?.filter(row => row.kind === "swim" && row.label === "Spa");
+  if (groups?.length !== 1 || prior?.length !== 1) return;
+  const [group] = groups, [stored] = prior;
+  const checkedAt = stored.source?.checkedAt;
+  if (group.source?.url !== source.url || stored.source?.url !== source.url || !stored.facilityOnly ||
+      stored.validFrom || stored.validTo || !Number.isFinite(Date.parse(checkedAt)) ||
+      Date.parse(checkedAt) > Date.parse(source.checkedAt) ||
+      previous.sources.booking.checkedAt !== checkedAt || previous.sources.hours.checkedAt !== checkedAt) return;
+  const week = stored.week;
+  const first = week?.[0];
+  const exactSlot = slot => slot.restricted === true && slot.publicBookable === true && !slot.ticketSalesClosed &&
+    Number.isInteger(slot.start) && Number.isInteger(slot.end) && slot.start >= 0 && slot.end <= 1440 &&
+    slot.end - slot.start === 180;
+  if (week?.length !== 7 || first?.length !== 4 || !first.every((slot, index) =>
+      exactSlot(slot) && (!index || slot.start > first[index - 1].start)) ||
+      !week.every(day => day?.length === 4 && day.every((slot, index) => exactSlot(slot) &&
+        slot.start === first[index].start && slot.end === first[index].end)) ||
+      group.week?.length !== 7 || !group.week.every(day => day?.length === 1 && !day[0].restricted &&
+        !day[0].ticketSalesClosed && day[0].start === first[0].start && day[0].end === first.at(-1).end)) return;
+  // A response which identifies a different product, changes its listed
+  // times, or contradicts the structured list is not an outage. With the
+  // same exact structured offer but a missing reveal, keep old evidence.
+  if (calendar) {
+    const product = rydebackProduct(calendar);
+    if (!product || product.shown || !product.slots.every((slot, index) =>
+      slot.start === first[index].start && slot.end === first[index].end)) return;
+  }
+  table.hours = table.hours.map(item => item === group ? structuredClone(stored) : item);
+  table.hoursSource = { ...previous.sources.hours };
+  table.bookingSource = { ...previous.sources.booking };
 }
 
 function bookVisitLines($, node) {
@@ -618,9 +674,10 @@ const rules = {
   },
 };
 
-export function applySwedishDayPass(venue, $, facts, calendar, source, table, today) {
+export function applySwedishDayPass(venue, $, facts, calendar, source, table, today, previous) {
   if (venue.id === "kiviks-hotell-spa") applyOffer(morningSwim, venue, $, facts, calendar, source, table, today);
   applyOffer(rules[venue.id], venue, $, facts, calendar, source, table, today);
+  if (venue.id === "hotel-1622-spa") retainRydebackPass(venue, $, calendar, source, table, previous);
 }
 
 function applyOffer(rule, venue, $, facts, calendar, source, table, today) {

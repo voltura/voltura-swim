@@ -106,10 +106,22 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
         } else assert.equal(previous, undefined);
       }
       for (const [key, available] of Object.entries(entry.amenities ?? {})) {
-        assert.equal(section.amenities[key].available, available, section.id);
-        assert.equal(section.amenities[key].note, entry.amenityNotes?.[key], section.id);
-        assert.equal(section.amenities[key].guidance, key === "classes" ? entry.classGuidance : entry.amenityNotes?.[key], section.id);
-        assert.deepEqual(section.amenities[key].source, { url, checkedAt }, section.id);
+        const superseding = review.entries.find(later => later.priorAmenities?.[key]?.source?.url === url &&
+          later.priorAmenities[key].source.checkedAt === checkedAt);
+        if (superseding) {
+          // A genuine amendment must pin the complete superseded proof,
+          // not merely reuse a source URL or silently discard its assertions.
+          assert.deepEqual(superseding.priorAmenities[key], {
+            available, source: {url, checkedAt}, note: entry.amenityNotes?.[key],
+            guidance: key === "classes" ? entry.classGuidance : entry.amenityNotes?.[key],
+          }, section.id);
+          assert.ok(Date.parse(superseding.checkedAt)>Date.parse(checkedAt));
+        }
+        const expected = superseding ?? entry;
+        assert.equal(section.amenities[key].available, expected.amenities[key], section.id);
+        assert.equal(section.amenities[key].note, expected.amenityNotes?.[key], section.id);
+        assert.equal(section.amenities[key].guidance, key === "classes" ? expected.classGuidance : expected.amenityNotes?.[key], section.id);
+        assert.deepEqual(section.amenities[key].source, { url: expected.url, checkedAt: expected.checkedAt }, section.id);
       }
       if (entry.newPool) {
         assert.equal(section.pools[0].length, entry.newPool.length, section.id);

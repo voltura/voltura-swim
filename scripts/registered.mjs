@@ -22979,7 +22979,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
       : venue.format === "tanumHorisontHours"
         ? tanumHorisontHours(published, venue, source, today, supportingPage, specialHours)
         : parsers[venue.format](published, venue, source, today, supportingPage, previousSection, eveningHtml && load(eveningHtml)));
-  applySwedishDayPass(venue, published, parsedFactsPage, supportingPage, source, timetable, today);
+  applySwedishDayPass(venue, published, parsedFactsPage, supportingPage, source, timetable, today, previousSection);
   applyStromstadHolidays(venue, published, supportingPage, today, checkedAt, timetable);
   if ((timetable.hours?.length || venue.id === "badet-vargarda" && venue.format === "datedVargardaWeek" &&
       today >= "2027-01-01" && today <= "2027-01-08") && !timetable.closure) {

@@ -42,7 +42,7 @@ export function finnishVisitorPages(market, facility, checkedAt, planning = fals
       const keys = Object.keys(entry.amenities ?? {});
       if (entry.note || entry.plannedNotice) keys.push("visitor");
       if (entry.admission) keys.push("admission");
-      if (entry.newPool) keys.push("dimensions");
+      if (entry.newPool || entry.geometry) keys.push("dimensions");
       if (entry.pools?.some(p => p.temperature)) keys.push("temperature");
       result.push({ sectionId: section.id, url: entry.url, keys, review, entry,
         ...(entry.pdf && { readDocument: visitorDocument }) });

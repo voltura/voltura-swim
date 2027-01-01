@@ -15,7 +15,7 @@ test("Voldabadet gains measured main and teaching basins and separate cold/hot r
   assert.deepEqual(s.pools[4].temperature,[38,39]);
   assert.deepEqual(s.pools[4].temperatureSource,source);
   assert.deepEqual(s.hours,before.hours);
-  assert.equal(recordNordicVisitorFacts(s,nordicVisitorReviews.get(id)[0],source,true),true);
+  assert.equal(recordNordicVisitorFacts(s,nordicVisitorReviews.get(id).find(r=>r.visitLinkTitle?.includes("16-årsgrense")),source,true),true);
   assert.deepEqual(s.visit.notes,before.visit.notes);
   assert.match(s.visit.links.at(-1).title,/16-årsgrense/u);
   const mismatch=structuredClone(before);mismatch.pools=[{name:"Different pool"}];

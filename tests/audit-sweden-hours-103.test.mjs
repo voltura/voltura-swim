@@ -1720,6 +1720,38 @@ test("Hotel 1622 uses the four nonresident slots published in both the BookVisit
   assert.deepEqual(spans(section, reviewed), [[540, 720], [600, 780], [840, 1020], [1110, 1290]]);
   assert.equal(slots(parse(id, html, { calendar: calendar.replace("18.30", "18.00") })).length, 0);
   assert.equal(slots(parse(id, html, { calendar: calendar.replace("B:3", "B:9") })).length, 0);
+  const tomorrow = "2027-01-01";
+  for (const inconclusive of [undefined, calendar.replace('script>$RC("B:3","S:3")','script>$XX("B:3","S:3")')]) {
+    const retained = parse(id, html, { today: tomorrow, previous: section, calendar: inconclusive });
+    assertPass(retained, 28);
+    assert.deepEqual(spans(retained, tomorrow), spans(section, reviewed));
+    assert.deepEqual(retained.hours[0].source, section.hours[0].source);
+    assert.deepEqual(retained.sources.hours, section.sources.hours);
+    assert.deepEqual(retained.sources.booking, section.sources.booking);
+  }
+  const changed = parse(id, html, { today: tomorrow, previous: section,
+    calendar: calendar.replaceAll("18.30 - 21.30", "18.00 - 21.00") });
+  assertPass(changed, 28);
+  assert.deepEqual(spans(changed, tomorrow).at(-1), [1080, 1260]);
+  assert.equal(changed.sources.booking.checkedAt, tomorrow + "T04:20:00Z");
+  for (const contrary of [
+    calendar.replace("18.30", "18.00"),
+    calendar.replaceAll(name, "ANOTHER OFFER"),
+    calendar.replace(channel, "https://example.test/other"),
+  ]) {
+    const rejected = parse(id, html, { today: tomorrow, previous: section, calendar: contrary });
+    assert.equal(slots(rejected).length, 0);
+    assert.equal(rejected.sources.booking, undefined);
+  }
+  for (const wrong of [html.replace("09.00 - 21.30", "09.00 - 20.30"), html.replace("dag/kväll-spapaket", "endast övernattning")]) {
+    assert.equal(slots(parse(id, wrong, { today: tomorrow, previous: section })).length, 0);
+  }
+  const wrongPrior = structuredClone(section);
+  wrongPrior.hours[0].week[0][0].publicBookable = false;
+  assert.equal(slots(parse(id, html, { today: tomorrow, previous: wrongPrior })).length, 0);
+  const staleWrong = structuredClone(section);
+  staleWrong.sources.booking.url = "https://example.test/other";
+  assert.equal(slots(parse(id, html, { today: tomorrow, previous: staleWrong })).length, 0);
 });
 
 const djuron = "djuronaset";
