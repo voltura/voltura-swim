@@ -4,6 +4,8 @@ import registry from "../data/registered-venues.json" with {type:"json"};
 import {parseRegistered,importRegistered} from "../scripts/registered.mjs";
 import {isCatalogue} from "../src/catalogue-schema.mjs";
 import {collectionHealth} from "../scripts/collection-health.mjs";
+import {poolLabel} from "../src/pool-labels.ts";
+import {languages} from "../src/i18n.ts";
 const stamp="2027-01-02T00:30:00Z",today=stamp.slice(0,10);
 const fragments={
  "lannalodge-spa":["spaentré från 150 kr per person","I vår spa- och wellness avdelning hittar ni följande upplevelser","Aromångbastu 100 % fukt, 45 grader","Utomhusjacuzzi ( kallbad) på balkongen","Jacuzzin är ett kallbad i bastuvärld","Utomhusjacuzzi på bottenvåningen","Varm pool med infinity","Vinterträdgård"],
@@ -25,4 +27,8 @@ test("Lannalodge two separate product sections grouped under one exact venue",as
  const catalogue={version:1,market:"se",generatedAt:stamp,directories:[],facilities:own};assert.ok(isCatalogue(catalogue));
  const health=await collectionHealth(catalogue,new Date(stamp));assert.ok(health.queue.every(q=>venues.some(v=>v.id===q.section)));
  assert.equal(health.queue.length,21);console.log("New venue, separate product questions only:",health.queue.length);
+});
+
+test("Lannalodge new pool labels have translations in all supported languages",()=>{
+ for(const name of ["Varm infinitypool","Utomhusjacuzzi","Kallbad","Infinitypool"])for(const locale of Object.keys(languages))if(locale!=="sv")assert.ok(poolLabel(name,locale,"sv"),locale+" "+name);
 });

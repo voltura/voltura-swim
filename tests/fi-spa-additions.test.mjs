@@ -474,3 +474,32 @@ test("Ametisti verified ordinary day tickets do not resurrect prior inferred hol
   mutated.exceptions[0].intervals[0].end=1200;
   assert.equal(a.ownsPrevious(mutated,p,new Date(stamp)),false);
 });
+
+test("Vierumäki current verified lift outage displaces only the old lift instructions",async()=>{
+  const {default:seed}=await import("../public/pilots/fi/catalog.v1.json",{with:{type:"json"}});
+  const {applyDecemberReview}=await import("../scripts/fi-december-review.mjs");
+  const a=venue("vierumaen"),f=structuredClone(seed.facilities.find(f=>f.id===a.id)),s=f.sections[0];
+  const stamp="2027-01-01T21:46:38.637Z",source={url:a.url,checkedAt:stamp};
+  s.sources.hours=source;
+  s.hours=[{kind:"swim",label:"Kylpylä",validFrom:"2026-12-12",validTo:"2027-01-31",source,notes:["Allasnostin on tilapäisesti poissa käytöstä teknisen vian vuoksi."]}];
+  const before=structuredClone(s), c={market:"fi",facilities:[f]};
+  const unverified=structuredClone(c);unverified.facilities[0].sections[0].hours[0].notes=[];
+  const old=unverified.facilities[0].sections[0].amenities.accessible.note;
+  applyDecemberReview(unverified,seed,"2027-01-02T00:30:00Z");
+  assert.equal(unverified.facilities[0].sections[0].amenities.accessible.note,old);
+  const recent=structuredClone(c);recent.facilities[0].sections[0].amenities.accessible.source.checkedAt="2027-01-01T22:00:00Z";
+  applyDecemberReview(recent,seed,"2027-01-02T00:30:00Z");
+  assert.equal(recent.facilities[0].sections[0].amenities.accessible.note,old);
+  assert.equal(applyDecemberReview(c,seed,"2027-01-02T00:30:00Z"),true);
+  assert.match(s.amenities.accessible.note,/poissa käytöstä teknisen vian vuoksi/);
+  assert.equal(s.amenities.accessible.available,true);
+  assert.deepEqual(s.amenities.accessible.source,before.amenities.accessible.source);
+  assert.match(s.visit.notes[2],/Varmista nostimen tämänhetkinen käyttötilanne/);
+  assert.deepEqual(s.visit.notes.filter((_,i)=>i!==2),before.visit.notes.filter((_,i)=>i!==2));
+  assert.deepEqual(s.sources.visit,before.sources.visit);
+  assert.deepEqual(s.hours,before.hours);
+  assert.deepEqual(s.pools,before.pools);
+  const after=structuredClone(c);
+  applyDecemberReview(c,seed,"2027-01-02T00:30:00Z");
+  assert.deepEqual(c,after);
+});

@@ -1,0 +1,36 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {hoforsRehabRule as r,refreshHoforsRehab,verifyHoforsRehab} from "../scripts/swedish-hofors-rehab-water.mjs";
+const safe=async(_url,fn)=>{try{return await fn()}catch{return undefined}},offline=async()=>{throw Error("transport")},fp=v=>v;
+const verified={title:"Rehabbassäng - Hofors kommun",headings:["Rehabbassäng"],digest:r.digest,text:r.proof.join(" ")};
+const fixture=()=>{const s={id:r.id,name:r.name,address:r.address,website:r.website,environment:"indoor",hours:[],pools:[{name:"Simbassäng",length:25,kind:"lap"},{name:"Barnbassäng",kind:"leisure"}],visit:{notes:["existing note"]},admission:[],amenities:{classes:{available:true}}};return {s,f:{id:r.id,name:r.name,operator:r.operator,municipalityCode:r.municipalityCode,sections:[s]}};};
+const stamp="2027-01-02T00:30:00Z";
+test("Hofors only reserved rehab basin gets documented water temperature, original fields unchanged",async()=>{
+ const {f,s}=fixture(),before=structuredClone(s);
+ assert.equal(verifyHoforsRehab(verified,fp),true);
+ assert.equal(verifyHoforsRehab({...verified,digest:"changed"},fp),false);
+ assert.equal(await refreshHoforsRehab([f],new Map(),assert.fail,safe,stamp,"2027-01-02",fp),true);
+ const target={name:"Rehabbassäng",kind:"therapy",temperature:34,restricted:true,temperatureSource:{url:r.url,checkedAt:r.checkedAt}};
+ assert.deepEqual(s.pools,[...before.pools,target]);
+ assert.deepEqual({...s,pools:before.pools},before);
+ const prior=structuredClone(s);
+ s.pools=before.pools;
+ await refreshHoforsRehab([f],new Map([[s.id,prior]]),offline,safe,"2027-01-03T00:30:00Z","2027-01-03",fp);
+ assert.deepEqual(s.pools,prior.pools);
+ await refreshHoforsRehab([f],new Map(),async()=>({...verified,digest:"changed"}),safe,"2027-01-03T00:30:00Z","2027-01-03",fp);
+ assert.deepEqual(s,before);
+});
+test("Hofors exact current identity and independent pool inventory preserved; owned finite review expires only its own data",async()=>{
+ const {f,s}=fixture(),base=structuredClone(s);
+ s.pools.push({name:"Rehabbassäng",kind:"therapy",temperature:33,temperatureSource:{url:"https://example.test/independent",checkedAt:stamp}});
+ const independent=structuredClone(s);
+ assert.equal(await refreshHoforsRehab([f],new Map(),assert.fail,safe,stamp,"2027-01-02",fp),false);
+ assert.deepEqual(s,independent);
+ s.pools=base.pools;
+ s.address="different";
+ assert.equal(await refreshHoforsRehab([f],new Map(),assert.fail,safe,stamp,"2027-01-02",fp),false);
+ s.address=r.address;
+ await refreshHoforsRehab([f],new Map(),assert.fail,safe,stamp,"2027-01-02",fp);
+ assert.equal(await refreshHoforsRehab([f],new Map(),assert.fail,safe,"2027-07-01T00:30:00Z","2027-07-01",fp),true);
+ assert.deepEqual(s,base);
+});

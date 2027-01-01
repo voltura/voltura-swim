@@ -117,6 +117,35 @@ export function applyDecemberReview(candidate, seed, checkedAt) {
           changed = true;
         }
       }
+      // The exact current spa hours parser verifies the operator's temporary
+      // pool-lift outage together with the January smoke-sauna notice. Align
+      // only the two older source-owned lift instructions; other visit
+      // guidance and the physical adaptation itself keep their own proofs.
+      const vierumakiUrl="https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/vierumaki/kylpyla-ja-hoidot/";
+      const liftOutage="Allasnostin on tilapäisesti poissa käytöstä teknisen vian vuoksi.";
+      if(f.id==="fi-holiday-club-vierumaen-kylpyla"&&f.name==="Holiday Club Vierumäen kylpylä"&&f.municipalityCode==="111"&&
+          s.id===f.id&&s.name===f.name&&s.website===vierumakiUrl&&s.address==="Urheiluopistontie 400, 19120 Heinola"&&
+          s.environment==="mixed"&&!s.reservationOnly&&s.sources.hours?.url===vierumakiUrl&&
+          Date.parse(s.sources.hours.checkedAt)>=Date.parse("2027-01-01T00:00:00Z")&&
+          Date.parse(s.sources.hours.checkedAt)<=Date.parse(checkedAt)&&
+          s.hours?.some(h=>h.kind==="swim"&&h.label==="Kylpylä"&&h.validFrom==="2026-12-12"&&h.validTo==="2027-01-31"&&
+            h.source?.url===vierumakiUrl&&h.source.checkedAt===s.sources.hours.checkedAt&&h.notes?.includes(liftOutage))){
+        const access=s.amenities.accessible;
+        const oldAccess="Siirrettävä allashissi pyynnöstä vastaanotosta; porealtaat ja saunamaailman kylmäallas eivät ole esteettömiä, avustaja suositeltava.";
+        const oldVisit="Esteettömyys vaihtelee: siirrettävä allasnostin tiedusteltavissa vastaanotosta, avustaja maksutta; porealtaat ja saunamaailman kylmäallas eivät ole esteettömiä, tiloissa on tasoja ja portaita.";
+        const reported=new Date(s.sources.hours.checkedAt).toLocaleDateString("fi-FI",{timeZone:"Europe/Helsinki"});
+        const caution="Ylläpitäjän "+reported+" tarkistetussa käyntitiedossa allasnostin oli tilapäisesti poissa käytöstä teknisen vian vuoksi. Varmista nostimen tämänhetkinen käyttötilanne ennen käyntiä.";
+        if(access?.available===true&&access.note===oldAccess&&
+            access.source?.url==="https://www.holidayclubresorts.com/en/hotels-resorts/vierumaki/spa-and-treatments/"&&
+            access.source.checkedAt==="2026-12-12T23:04:00.000Z"){
+          access.note=caution+" Porealtaat ja saunamaailman kylmäallas eivät ole esteettömiä, avustaja suositeltava.";
+          changed=true;
+        }
+        if(s.sources.visit?.url===vierumakiUrl&&s.sources.visit.checkedAt==="2026-12-12T13:55:00.000Z"&&s.visit?.notes?.includes(oldVisit)){
+          s.visit.notes=s.visit.notes.map(n=>n===oldVisit?caution+" Esteettömyys vaihtelee: avustaja maksutta; porealtaat ja saunamaailman kylmäallas eivät ole esteettömiä, tiloissa on tasoja ja portaita.":n);
+          changed=true;
+        }
+      }
       if (!holidays.has(s.id) || today > "2027-01-06") continue;
       // Ametisti's current day-visitor source confirms ordinary daily hours,
       // not a holiday edition. Do not restore the old seed's inferred holiday

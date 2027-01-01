@@ -1,4 +1,5 @@
 import { load } from "cheerio";
+import { refreshHoforsRehab } from "./swedish-hofors-rehab-water.mjs";
 import { reviewedFilterArticles } from "./reviewed-filter-articles.mjs";
 import { swedishAmenityReviews, swedishPartialAccessNotes } from "./swedish-amenity-reviews.mjs";
 import { refreshGetingeClosure } from "./swedish-getingebadet-closure.mjs";
@@ -120,5 +121,6 @@ export async function refreshSwedishAmenities(...args) {
   const lognas=await refreshLognasJanuaryClosure(...args);
   const naya=await refreshNayaJanuaryClosure(...args,swedishAmenityArticle);
   const jobtech=await refreshSwedishJobtechCafes(...args);
-  return changed||noted||pdf||photo||closure||plan||future||emmaboda||lognas||naya||jobtech;
+  const hofors=await refreshHoforsRehab(...args,swedishAmenityArticle);
+  return changed||noted||pdf||photo||closure||plan||future||emmaboda||lognas||naya||jobtech||hofors;
 }
