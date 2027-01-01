@@ -24,7 +24,7 @@ test("live reviewed source pages exactly match retained proof and preserve indep
   assert.equal(a.digest,r.digest,r.url);
   for(const proof of r.amenities?Object.values(r.amenities):r.pools.map(p=>p.proof))assert.ok(a.text.includes(proof),r.url);
   const f=site(r),[s]=f.sections,p=pageFor(r,f);applyNordicReviewedArticle(p,s,html,at);
-  if(r.amenities){for(const k of Object.keys(r.amenities))assert.deepEqual(s.amenities[k],{available:true,source:{url:r.url,checkedAt:at}});const k=Object.keys(r.amenities)[0],independent=site(r).sections[0];independent.amenities[k]={available:false,source:{url:"https://independent.example/",checkedAt:at}};applyNordicReviewedArticle(p,independent,html,at);assert.equal(independent.amenities[k].available,false);}
+  if(r.amenities){for(const k of Object.keys(r.amenities))assert.deepEqual(s.amenities[k],{available:true,source:{url:r.url,checkedAt:at}});const k=Object.keys(r.amenities)[0];if(k!==undefined){const independent=site(r).sections[0];independent.amenities[k]={available:false,source:{url:"https://independent.example/",checkedAt:at}};applyNordicReviewedArticle(p,independent,html,at);assert.equal(independent.amenities[k].available,false);}else assert.ok(s.visit.links.some(l=>l.url===r.url));}
   else assert.equal(s.pools[0].length,16.7);
  }
 });

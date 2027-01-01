@@ -409,6 +409,12 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           assert.equal(review.danishScopedPhysical115ValidTo,section.id==="dk-herfoelge-svoemmehal"?"2027-05-31":"2027-06-30");
           assert.equal(review.until,review.danishScopedPhysical115ValidTo+"T22:00:00Z");
         }
+        if(review.danishScopedPhysical119ValidTo!==undefined){
+          assert.ok(["dk-djurs.accessible","dk-djurs.hotTub","dk-herlufmagle-friluftsbad.hotTub"].includes(name));
+          assert.equal(review.absent.includes(key),key==="hotTub");
+          assert.equal(review.danishScopedPhysical119ValidTo,"2027-05-31");
+          assert.equal(review.until,"2027-05-31T22:00:00Z");
+        }
         if(review.danishScopedPhysical118ValidTo!==undefined){
           assert.ok(["dk-hinnerupbadet.hotTub","dk-alhede-hallernes-svoemmehal.hotTub","dk-skals-idraetscenter.hotTub","dk-vestamager-svoemmehal.hotTub","dk-greve-svoemmehal.hotTub","dk-kastrup-svoemmehal.hotTub","dk-egtved-svoemmehal.hotTub","dk-dgi-huset-vordingborg.hotTub","dk-ulfborg-svoemmehal.hotTub","dk-vestbad-friluftsbad.hotTub","dk-maglegaardsbadet.hotTub"].includes(name));
           assert.ok(review.absent.includes(key));
@@ -618,6 +624,7 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           ...(review.danishScopedPhysical116ValidTo&&{validTo:review.danishScopedPhysical116ValidTo}),
           ...(review.danishScopedPhysical117ValidTo&&{validTo:review.danishScopedPhysical117ValidTo}),
           ...(review.danishScopedPhysical118ValidTo&&{validTo:review.danishScopedPhysical118ValidTo}),
+          ...(review.danishScopedPhysical119ValidTo&&{validTo:review.danishScopedPhysical119ValidTo}),
           ...(review.danishScopedPhysical110ValidTo&&{validTo:"2027-06-30"}),
           ...(review.sofiebadetScopeValidTo&&{validTo:"2027-06-30"}),
           ...(review.norwegianCoolPoolValidTo && {validTo:"2027-06-30"}),

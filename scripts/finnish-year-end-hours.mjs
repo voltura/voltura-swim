@@ -167,9 +167,63 @@ export function louhiCurrentHolidayRoute(legacy, proofs={main:"526a4f9874cd3eac9
     },
   };
 }
+// Three case-specific current January 1 editions. The venue has removed
+// elapsed December rows, so this is not merely a fresh stamp for the old
+// programme. The exact current observed editions still identify the complete
+// ordinary and remaining holiday schedules; other site modifications fail closed.
+const current119From="2027-01-01";
+const current119Virkku={
+  id:"fi-virkistysuimala-virkku",digest:"6dbe24ee5564e5c4b02662fd8bba9a4b000c19f8a8688f6093bf1a06ea2effa8",
+  observed:"2027-01-01T20:00:34.764Z",
+  previous:"5fa9c57f97127605499aa9edf3680c6ccd475765be1ccff6a7eba853cd255ce3",
+};
+const current119Vierumaki={
+  id:"fi-vierumaen-uimahalli",digest:"d40a6383fdffe95fab4e4bc9429ca9b047da804e818a938598c1955fff84e6e3",
+  observed:"2027-01-01T20:00:34.649Z",
+  previous:"52a60d514d8d8ffbb1d9e2ac6b56894dd29a070dcd91ea594363f9fbb787d66d",
+};
+export function finnishJan1Current119Spec(spec,now){
+  const current=[current119Virkku,current119Vierumaki].find(r=>r.id===spec?.id);
+  if(!current||!(Date.parse(now)>=Date.parse(current.observed)))return spec;
+  return {...spec,from:current119From,proof:undefined,alternate:current.digest,alternateFrom:current.observed,
+    currentPrevious:current.previous};
+}
+
+// The exact current Louhi main page alone now confirms all remaining ordinary
+// and holiday periods, including ticket and pool cutoff. Its December article
+// is not rechecked into today's hours and its old historical receipt is not
+// restamped. Only the exact previously owned programme may be migrated.
+const louhi119Observed="2027-01-01T20:00:33.174Z";
+const louhi119Digest="4426eaf87675925ecf406d939a85ce6981b6760492ca5f005b0cbc5e6ca3036d";
+const louhi119Previous="51f056adcce89618783fd80a6220021c468e6e8ccae035008e9f98d47cdb13b7";
+export function louhiCurrentJan1Route(legacy,proof=louhi119Digest){
+  const historical=louhiCurrentHolidayRoute(legacy),{id,url,extraUrl}=historical;
+  return {...historical,extraUrl:undefined,reviewedFrom:current119From,
+    parse(html,source,key){
+      if(key!==id||source.url!==url||!(Date.parse(source.checkedAt)>=Date.parse(louhi119Observed))||
+          dateIn(source)>through||winterDocument(html).digest!==proof)
+        throw Error("Louhi current January 1 publication changed");
+      const result=legacy.parse(html,source,key);
+      return {...result,hours:result.hours.map(h=>({...h,validFrom:current119From})),
+        exceptions:result.exceptions.filter(e=>e.from>=current119From)};
+    },
+    ownsPrevious(s,result,now){
+      const src=s.sources?.hours,supp=s.sources?.hoursSupplement;
+      if(s.closure||s.holidays?.length||s.sources?.specialHours||src?.url!==url||
+          !Number.isFinite(Date.parse(src.checkedAt))||Date.parse(src.checkedAt)>+new Date(now)||
+          s.hours.some(h=>h.source?.url!==url||h.source?.checkedAt!==src.checkedAt)||
+          supp&&(supp.url!==extraUrl||!(Date.parse(supp.checkedAt)<=Date.parse(src.checkedAt))))return false;
+      const previous=finnishPreviousProgramme(s);
+      return previous===louhi119Previous&&supp?.checkedAt===src.checkedAt||
+        previous===finnishPreviousProgramme(result);
+    },
+  };
+}
+
 export function finnishYearEndRoute(legacy, now) {
+  if(legacy?.id==="fi-vesimaailma-louhi"&&Date.parse(now)>=Date.parse(louhi119Observed))return louhiCurrentJan1Route(legacy);
   if(legacy?.id==="fi-vesimaailma-louhi"&&dateIn({checkedAt:now})>="2026-12-31")return louhiCurrentHolidayRoute(legacy);
-  const spec = legacy && finnishYearEndEditions.find(row => row.id === legacy.id);
+  const spec = finnishJan1Current119Spec(legacy && finnishYearEndEditions.find(row => row.id === legacy.id),now);
   if (!spec || spec.first || dateIn({ checkedAt: now }) < (spec.from ?? from)) return legacy;
   const pool = finnishYearEndPool(spec);
   // Keep the existing location, registry ID and facility checks for adapters

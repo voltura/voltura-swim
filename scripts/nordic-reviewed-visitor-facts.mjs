@@ -9,6 +9,7 @@ import {recordDanishScopedPhysical115} from "./danish-scoped-physical115.mjs";
 import {recordDanishScopedPhysical116} from "./danish-scoped-physical116.mjs";
 import {recordDanishScopedPhysical117} from "./danish-scoped-physical117.mjs";
 import {recordDanishScopedPhysical118} from "./danish-scoped-physical118.mjs";
+import {recordDanishScopedPhysical119} from "./danish-scoped-physical119.mjs";
 import {recordDanishScopedPhysical110} from "./danish-scoped-physical110.mjs";
 import {recordSofiebadetScope} from "./danish-sofiebadet-scope.mjs";
 import {naestvedPublicGymUrl,naestvedPublicGymDigest,naestvedPublicGymProof} from "./danish-naestved-public-gym.mjs";
@@ -61,6 +62,7 @@ import {icelandRestaurantCafeCorrections115,recordIcelandRestaurantCafeCorrectio
 import {icelandDivingScope116Reviews,recordIcelandDivingScope116} from "./iceland-diving-scope116.mjs";
 import {icelandScopedPhysical117Reviews,recordIcelandScopedPhysical117,stokkseyriCafeCorrection117,recordStokkseyriCafeCorrection117} from "./iceland-scoped-physical117.mjs";
 import {nordicScopedPhysical118Reviews,recordNordicScopedPhysical118} from "./nordic-scoped-physical118.mjs";
+import {hladirCafeCorrection119,recordHladirCafeCorrection119} from "./iceland-hladir-cafe119.mjs";
 import {icelandScopedPhysical115Reviews,recordIcelandScopedPhysical115} from "./iceland-scoped-physical115.mjs";
 import {icelandScopedPhysical114Reviews,recordIcelandScopedPhysical114} from "./iceland-scoped-physical114.mjs";
 import { applyNordicTicketReview } from "./nordic-reviewed-tickets.mjs";
@@ -72,7 +74,7 @@ import { norwegianVisitorReviews } from "./norwegian-visitor-reviews.mjs";
 import { icelandVisitorReviews } from "./iceland-visitor-reviews.mjs";
 
 export const nordicVisitorReviews = Map.groupBy([...danishVisitorReviews, ...danishDestinationAmenities, ...norwegianVisitorReviews,
-  ...norwegianSupplementAmenities, ...norwegianJan1AlternateVisitorReviews, ...icelandVisitorReviews, ...icelandOperatorAmenities, ...icelandRestaurantCafeCorrections115, ...icelandScopedCorrections116, kriaLicensedSaunaReview, ...icelandScopedPhysical109Reviews, ...icelandScopedPhysical110Reviews, ...icelandScopedPhysical113Reviews, ...icelandScopedPhysical114Reviews, ...icelandScopedPhysical115Reviews, ...icelandDivingScope116Reviews, ...icelandScopedPhysical117Reviews, ...nordicScopedPhysical118Reviews, stokkseyriCafeCorrection117, kriaGuidedProgrammeReview, byltaAccessReview, vogarAccessReview, olafsfjordurRampReview, ...hellaDrySaunaReviews, fontanaAreaNote, ...icelandCurrentVisitorAccess, ...icelandDirectoryVisitorBatch, ...icelandWorldClassGymReviews, ...alandLappoReviews, ...alandPoolVisitorReviews, ...alandInventoryReviews, snackoVisitorReview, ...icelandCapitalVisitorReviews],
+  ...norwegianSupplementAmenities, ...norwegianJan1AlternateVisitorReviews, ...icelandVisitorReviews, ...icelandOperatorAmenities, ...icelandRestaurantCafeCorrections115, ...icelandScopedCorrections116, kriaLicensedSaunaReview, ...icelandScopedPhysical109Reviews, ...icelandScopedPhysical110Reviews, ...icelandScopedPhysical113Reviews, ...icelandScopedPhysical114Reviews, ...icelandScopedPhysical115Reviews, ...icelandDivingScope116Reviews, ...icelandScopedPhysical117Reviews, ...nordicScopedPhysical118Reviews, hladirCafeCorrection119, stokkseyriCafeCorrection117, kriaGuidedProgrammeReview, byltaAccessReview, vogarAccessReview, olafsfjordurRampReview, ...hellaDrySaunaReviews, fontanaAreaNote, ...icelandCurrentVisitorAccess, ...icelandDirectoryVisitorBatch, ...icelandWorldClassGymReviews, ...alandLappoReviews, ...alandPoolVisitorReviews, ...alandInventoryReviews, snackoVisitorReview, ...icelandCapitalVisitorReviews],
   review => review.sectionId);
 
 // These are individual, dated observations. A timetable refresh cannot
@@ -104,6 +106,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
     if(review.danishScopedPhysical116ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.danishScopedPhysical117ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.danishScopedPhysical118ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
+    if(review.danishScopedPhysical119ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.danishScopedPhysical110ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.sofiebadetScopeValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.naestvedPublicGym===true&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
@@ -130,6 +133,7 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
   if(review.danishScopedPhysical116ValidTo!==undefined)return recordDanishScopedPhysical116(section,review,source);
   if(review.danishScopedPhysical117ValidTo!==undefined)return recordDanishScopedPhysical117(section,review,source);
   if(review.danishScopedPhysical118ValidTo!==undefined)return recordDanishScopedPhysical118(section,review,source);
+  if(review.danishScopedPhysical119ValidTo!==undefined)return recordDanishScopedPhysical119(section,review,source);
   if(review.danishScopedPhysical110ValidTo!==undefined)return recordDanishScopedPhysical110(section,review,source);
   if(review.sofiebadetScopeValidTo!==undefined)return recordSofiebadetScope(section,review,source);
   if(review.norwegianCoolPoolValidTo!==undefined)return recordNorwegianCoolPoolAbsence(section,review,source);
@@ -145,6 +149,7 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
   if(review.scopedDiving116)return recordIcelandDivingScope116(section,review,source);
   if(review.scopedPhysical117)return recordIcelandScopedPhysical117(section,review,source);
   if(review.scopedPhysical118)return recordNordicScopedPhysical118(section,review,source);
+  if(review.hladirCafeCorrection119)return recordHladirCafeCorrection119(section,review,source);
   if(review.scopedCorrection117)return recordStokkseyriCafeCorrection117(section,review,source);
   if(review.scopedPhysical115)return recordIcelandScopedPhysical115(section,review,source);
   if(review.scopedPhysical114)return recordIcelandScopedPhysical114(section,review,source);

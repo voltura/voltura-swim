@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {hoursFor} from "../src/availability.ts";
-import {saunaHours,saunaDocument} from "../scripts/fi-sauna-hours.mjs";
+import {saunaHours,saunaDocument,saunaTimetableKey} from "../scripts/fi-sauna-hours.mjs";
 import {saunaReviews} from "../scripts/fi-reviewed-sauna-hours.mjs";
 const now="2026-12-31T12:00:00Z";
 const html="<title>Named public programme</title><article>Sauna and cold water</article>",extra="<title>Public access</title><article>Lake and pier</article>";
@@ -34,11 +34,25 @@ test("Kovero known winter swimming does not imply summer water hours or unknown 
   assert.deepEqual(p.hours[0].week[6],[{start:960,end:1110,restricted:true,note:"Naisten vuoro"}]);
   assert.equal(p.hours[1].facilityOnly,true);
 });
-test("Halkoniemi public swimming does not imply members-only Friday smoke sauna availability",()=>{
+test("Halkoniemi current operator closes the named public electric sauna Fridays and Jan 1, not the members-only smoke sauna",()=>{
   const p=parsed("fi-halkoniemen-sauna-nokia");
   assert.equal(p.hours[0].facilityOnly,undefined);
-  assert.equal(p.hours[0].week[4],null);
-  assert.equal(hoursFor(p,p.hours[0],"2027-01-01","fi"),null);
+  assert.equal(p.hours[0].label,"Yleiset sähkösaunan vuorot");
+  assert.deepEqual(p.hours[0].week[4],[]);
+  assert.deepEqual(hoursFor(p,p.hours[0],"2027-01-01","fi"),[]);
+  assert.deepEqual(hoursFor(p,p.hours[0],"2027-01-08","fi"),[]);
+  assert.ok(p.hours[1].week.every(day=>day===null));
+  assert.deepEqual(p.hours[0].week[1],[{start:780,end:900,restricted:true,note:"Naisten vuoro"},{start:900,end:1380}]);
+  const review=saunaReviews.find(r=>r.id==="fi-halkoniemen-sauna-nokia");
+  const route=saunaHours({...review,proof:saunaDocument(html).digest});
+  const old=structuredClone(p);
+  old.hours[0].week[4]=null;
+  old.exceptions=old.exceptions.map(e=>e.from==="2027-01-01"?{from:e.from,to:e.to,unconfirmed:true}:e);
+  old.sources={hours:{url:review.url,checkedAt:"2026-12-31T21:45:57.953Z"}};
+  assert.ok(review.currentPrior.includes(saunaTimetableKey(old)));
+  assert.equal(route.ownsPrevious(old,p,new Date("2027-01-01T20:10:00Z")),true);
+  old.hours[0].week[1][0].end=890;
+  assert.equal(route.ownsPrevious(old,p,new Date("2027-01-01T20:10:00Z")),false);
 });
 test("Saunakeidas public sauna and water requires a booked 90-minute session",()=>{
   const p=parsed("fi-saunakeidas-joensuu");

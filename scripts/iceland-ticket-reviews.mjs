@@ -1,3 +1,4 @@
+import {icelandDigitalTickets119} from "./iceland-digital-tickets119.mjs";
 import {hellulaugTicketReview} from "./iceland-hellulaug-access.mjs";
 import {seljavallalaugTicketReview} from "./iceland-seljavallalaug-access.mjs";
 import {klausturTicketReview,dalvikWalletTicketReview} from "./iceland-public-wallet-tickets.mjs";
@@ -549,4 +550,5 @@ export const icelandTicketReviews = [
     },
   },
   ...icelandRenewableTickets,
+  ...icelandDigitalTickets119,
 ];

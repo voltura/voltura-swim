@@ -1020,7 +1020,9 @@ export const saunaReviews = [
     name: "Lampila",
     environment: "indoor",
     url: "https://saunalampila.fi/",
-    proof: "aaad1506893cf3f85a9b30b9edcabbc280bee9d2d4348a04cf8f0909acec5121",
+    // Jan 1 native edition: same ordinary week, Jan 1 closed and Jan 6 12–21 without morning sauna.
+    // Dec 30/31 exceptions remain historical previously reviewed evidence, not newly inferred.
+    proof: "cfa29f630141f2b0a4bf4afbaac6c88b80319aa8574a04329098cbf18903e916",
     prior: "fee5f0bb675cffc84350db397da52d2cf285d3ee0e735ead69df2c9f5d5aa83c",
     additionalPrior:["439ef98b5e8b72b636755ecbfb035d2dad3f55ab185a824f9ed81816835dfa7b"],
     supplement:{url:"https://saunalampila.fi/pages/hinnasto",proof:"c132af01e62374cc84d2f91092a7aa9c9197d188906f072d93f62ec8a8e21f16"},
@@ -1113,8 +1115,9 @@ export const saunaReviews = [
     name: "Pereensaaren sauna",
     environment: "mixed",
     url: "https://pereensaarensauna.fi/",
-    // Current New Year banner and all social captions confirm the same dates.
-    proof: "baceb12d91217b85d8405f8fa45a4b98621eb68a659873b28da5874e429374e0",
+    // Jan 1 native New Year banner and all retained social captions confirm identical dates.
+    // Current municipal Visit Pirkkala also corroborates the ordinary week.
+    proof: "163e16a667199b177035e88a541c4d3c2fefff838a724cc9b368bfeb572c1490",
     additionalPrior:["79f2d7155f0c3ffc77cfe98e2b130a16d9fd69db737975f3a24e5bf4b520256f"],
     prior: "ac5c4fdf0ad5b1d85b14a1a1b16fc0dd0447d13797ffd235f8b2dd488b7fb8f9",
     through: "2027-01-31",
@@ -1133,7 +1136,8 @@ export const saunaReviews = [
     proof: "68dcacb82879ad112ac823bad067e2406375bdf382a3e514b38ffd270ed6731a",
     prior: "4a2dbdf525099746e733d851945220c32aeeb88fbc7ce2e0c3aa0cdfe12377c2",
     currentPrior:["b4175d035c1bf4c5cdc051e05e8a849011826749133bc978278dd7a31df427ba"],
-    supplement:{url:"https://lempeesauna.fi/",proof:"517d06026a9ea04d3311394d304d3d0d744f5aa191b6173adecefee878f4f11e"},
+    // Jan 1 homepage edition retains identical dates and explicit pool/sauna close 15 minutes before 22.
+    supplement:{url:"https://lempeesauna.fi/",proof:"07e4fc2eae48a37003914486d372874d7089eb08d867e058f32c8c42fba3c8b0"},
     through: "2027-01-31",
     sessions: [
       { label: "Yleiset saunavuorot", waterOpen:true, times: "15-21.45 15-21.45 15-21.45 15-21.45 15-21.45 12-21.45 12-21.45", notes: ["Yhteisissä tiloissa käytetään uima-asua. Uima-asun ja pyyhkeen voi vuokrata paikan päältä. Sauna ja allasalue suljetaan 15 minuuttia ennen tilojen sulkemista klo 22."] },
@@ -1164,14 +1168,16 @@ export const saunaReviews = [
     url: "https://www.nokiantalviuimarit.net/",
     website: "https://nokiantalviuimarit.net/",
     before: "https://nokiantalviuimarit.net/",
-    proof: "cc31a49c80e75559b1f46bba54f60a198d35ca85e42b55659990eb3eff33f740",
+    // Jan 1 exact public electric sauna explicitly closed today and not heated Fridays.
+    // The members-only smoke sauna is separate; neither it nor lake access has been assessed here.
+    proof: "6dcbd7035e934949f9fc65555250c94f5eba7e6981e5274f4b246c528842745b",
     prior: "75ffc3028381da39ed0482fbbaa82309d3bbccfb1a6f6204148c7a230010560f",
-    currentPrior:["dfed78d36ab1e649ea6d5063847140081dca8a441df321abf95047b95fed737b"],
+    currentPrior:["dfed78d36ab1e649ea6d5063847140081dca8a441df321abf95047b95fed737b","d3621a36240925b523611dd0bd341bd27c6e964aac0f9e721d8a95bce0e45f86"],
     through: "2027-01-31",
     sessions: [
-      { label: "Yleiset sähkösaunan vuorot", waterOpen:true, times: "- 13-15/women+15-23 13-22.30 13-15/women+15-23 ? 13-22.30 13-22.30", notes: ["Perjantaisin, myös uudenvuodenpäivänä, sähkösauna ei lämpene. Kuumat löylyt keskiviikkoisin klo 21–22.30 ja torstaisin klo 22–23."] },
+      { label: "Yleiset sähkösaunan vuorot", waterOpen:true, times: "- 13-15/women+15-23 13-22.30 13-15/women+15-23 - 13-22.30 13-22.30", notes: ["Perjantaisin, myös uudenvuodenpäivänä, sähkösauna ei lämpene. Kuumat löylyt keskiviikkoisin klo 21–22.30 ja torstaisin klo 22–23."] },
     ],
-    changes: { "2026-12-31": "12-23", "2027-01-01": "?" },
+    changes: { "2026-12-31": "12-23", "2027-01-01": "-" },
   },
   {
     id: "fi-alisniemen-sauna-nokia",

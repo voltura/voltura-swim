@@ -70,6 +70,14 @@ function snapshot(review) {
     assert.equal(section.address,"Jalkarannantie 19, 15900 Lahti");
     assert.equal(section.sources.address,undefined);
     assert.deepEqual(section.pools,[]);
+  } else if (section.id === "fi-rantasauna-iitti" && review.entries.some(e => e.scoped119Amenity)) {
+    assert.equal(review.address,null);
+    assert.equal(section.address,"Uimarintie 1, 47400 Iitti");
+    assert.equal(section.sources.address,undefined);
+    assert.deepEqual(section.pools,[]);
+    // The historical accessible-WC rule accepts the old addressless
+    // review; the precise ordinary shore-sauna scope requires the actual
+    // independently established native seed address.
   } else if (review.address === null) delete section.address;
   else section.address = review.address;
   if (section.id === "fi-muukonsaaren-sauna-lappeenranta" && review.entries.some(e => e.correctMuukonsaariPierVisit)) {
@@ -325,8 +333,20 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       assert.equal(modes.length,2);
       assert.deepEqual(modes.map(r=>Boolean(r.reservationOnly)),[false,true]);
       assert.equal(review.address,"Rantatie 14, Otalampi");
-      assert.equal(review.entries.length,1);
-      assert.deepEqual(modes[0].entries,modes[1].entries);
+      // Both access modes retain exactly the same earlier gym/tub proof.
+      // Only the independently reviewed ordinary public mode acquires a
+      // separate current café determination; private reservations remain
+      // unchanged rather than transferring the public visitor scope.
+      assert.equal(modes[0].entries.length,2);
+      assert.equal(modes[1].entries.length,1);
+      assert.deepEqual(modes[0].entries[0],modes[1].entries[0]);
+      const cafe=modes[0].entries[1];
+      assert.equal(cafe.scoped119Amenity,true);
+      assert.deepEqual(cafe.amenities,{cafe:false});
+      assert.equal(cafe.checkedAt,"2027-01-01T20:01:00.000Z");
+      assert.equal(cafe.negativeProofThrough,"2027-06-30");
+      assert.equal(cafe.url,"https://ikikiuas.fi/portfolio/kiulu-otalammen-rantasauna/");
+      assert.equal(review.entries.length,review.reservationOnly?1:2);
       assert.deepEqual(review.entries[0].amenities,{gym:false,hotTub:false});
       assert.equal(review.entries[0].checkedAt,"2027-01-01T16:12:16.000Z");
       assert.equal(review.entries[0].negativeProofThrough,"2027-06-30");

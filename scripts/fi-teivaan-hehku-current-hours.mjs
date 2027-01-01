@@ -2,7 +2,8 @@ import { load } from "cheerio";
 import { saunaHours } from "./fi-sauna-hours.mjs";
 import { winterDocument } from "./nordic-winter-document.mjs";
 
-const fullProof = "4e9d68e694e6d008d7a046e37f09fe7c6faad830038c80b96e2d6bd102eee852";
+// Jan 1 native full footer still confirms all four exact dates and same booking restrictions.
+const fullProof = "f22fed142b7b2789bb21c80c2a6d42af7112e87a330db9d5356964b2c9cff61e";
 const previous = "b840b4e1310ff197cfc97aa5b48e8e8d3f51116f90e7d3644b60b5d1daae779a";
 const url = "https://teivaanhehku.fi/";
 const id = "fi-teivaan-hehku-lahti";

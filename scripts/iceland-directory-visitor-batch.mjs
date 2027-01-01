@@ -27,7 +27,7 @@ export const icelandDirectoryVisitorBatch=[
  {sectionId:"is-sundlaugin-hlodum",destination:["Sundlaugin Hlöðum","","3511","Sundlaugin Hlöðum","Hlöðum, 301 Akranesi (dreifbýli)","outdoor",false],
   website:"https://www.hvalfjardarsveit.is/is/thjonusta/ithrottir-og-tomstundamal/sundlaugin-ad-hlodum",
   url:"https://www.hladirsund.is/",digest:"d7cc80e083b232dacb896ebf50c62432af7421dbccd7abc727119454783a9055",
-  amenities:{cafe:"Eftir smá buslugang er næs að setjast í pottinn eða vaðlaugina og njóta þess að fá sér ís eða kaldan drykk. Hægt er að gera upp reikning þegar komið er upp úr lauginni."},
+  amenities:{}, // pool-deck refreshments are visitor guidance, not a dedicated café
   visitLinkTitle:"Ís og drykkir í sumarlauginni",visitProof:"Hægt er að gera upp reikning þegar komið er upp úr lauginni."},
 ].map(r=>({...r,checkedAt}));
 export const icelandDirectoryPoolBatch=[
