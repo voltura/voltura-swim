@@ -1194,6 +1194,21 @@ const reviewedVisitorFacts = [
   {section:"fi-petreliuksen-uimahalli",name:"Petreliuksen uimahalli",code:"853",environment:"indoor",
     address:"Ruiskatu 2, 20720 TURKU",website:"https://www.turku.fi/petreliuksen-uimahalli",
     entries:[
+      // 127 current exact public service inventory explicitly names lobby
+      // coffee/snack vending. Independent legacy technical physical registry
+      // https://uimahalliportaali.fi/SwimmingHalls/Details/102 native
+      // 2027-01-01T23:06:29.249Z SHA909f5d1415a5582e48069244dc7a557eb4a5d50b88d1d238df7d7b83c2548
+      // names Petreliuksen uimahalli, 1974 building, Kahvila Ei; historical
+      // other dimensions differ, do not transfer. Current city's complete
+      // English service page below expressly verifies vending, not staff.
+      // Finnish source timed out and regional dynamic body not verified;
+      // neither is used. Historic current-building municipal inventory
+      // p39 https://ah.turku.fi/kasopelk/2022/0215002x/Images/2078300.pdf
+      // corroborates identity only, not dimensions or current operation.
+      {url:"https://www.turku.fi/en/petrelius-swimming-hall/pools-facilities-and-services-petrelius-swimming-hall",
+        checkedAt:"2027-01-01T23:05:51.063Z",digest:"b90a8735b95d4fa03e1f57d01ccab671794f495ea8cf8d978f86f721f9b6f9e5",
+        sectionId:"fi-petreliuksen-uimahalli",scoped123Amenity:true,negativeProofThrough:"2027-06-30",amenities:{cafe:false},
+        amenityNotes:{cafe:"Petreliuksen uimahallin omissa yleisöuintitiloissa ei ole varsinaista henkilökunnan hoitamaa kahvilaa. Turun kaupungin ajantasainen tilojen ja palvelujen kuvaus kertoo aulan kahvi- ja välipala-automaatista. Tieto koskee omaa uimahallia, ei lähialueen kahviloita."}},
       // Current exact municipal programme describes the swimming basin (25 m,
       // 27 °C). Municipality-authored PTV confirms the same current facility.
       // https://www.suomi.fi/palvelut/palvelupiste/petreliuksen-uimahalli-turun-kaupunki/172783d3-8388-4c7a-9f73-0733c4248a72
