@@ -1214,8 +1214,7 @@ export const publicFilters = [
     url:"https://vanai.fi/sauna-ja-poreet/",
     amenities:{
       sauna:/perinteinen hirsisauna/u,
-      hotTub:/terassin poreammeessa/u,
-      cafe:/saunaravintola/u },
+      hotTub:/terassin poreammeessa/u },
     absent:{ relaxArea:/Erillistä oleskelutilaa ei saunarakennuksessa ole/u } }],
   // Herralan kyläsauna accessible verified 2026-12-13 (worker b48);
   // ramp/inva-WC scoped to sauna building, cold-pool entry unproven.

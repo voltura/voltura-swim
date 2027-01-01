@@ -17,6 +17,37 @@ const austevoll="https://www.austevollbadet.no/";
 const austratt="https://www.sandnes.kommune.no/artikkel/austraatt-svoemmehall";
 const rows=[
   ...kvinnheradAbsenceRows,
+  // Fredrikstad's current exact indoor owner page reconfirmed
+  // 18:04:47.363Z digest067a88d9e388627b4e20a01f0a56dc72903e8e269a517a84dec35876146d02d2.
+  // Its general and detailed nominal temperatures disagree; keep the
+  // existing detailed records and disclose the discrepancy, not an
+  // instantaneous reading. The specialist's completed indoor build has
+  // exactly two conventional pools; outdoor works remain out of scope.
+  {sectionId:"no-kongstenbadet",website:"https://www.fredrikstad.kommune.no/tjenester/idrett-aktivitet-og-friluftsliv/svoemmehaller/kongstenbadet-svoemmehall/",
+    destination:["Kongstenbadet svømmehall","Fredrikstad kommune","3107","Kongstenbadet svømmehall","Torsnesveien 12, 1630 Fredrikstad","indoor",false],
+    url:"https://enviroprocess.com/nb/reference/kongstenbadet",
+    checkedAt:"2027-01-01T18:04:49.039Z",digest:"f6f32ee2f948f8985c69c2308b2b1a4a686ab3cf78084b7f98a3228fc298b9f4",
+    proof:"Innendørsbassenget er nybygd med et svømmebasseng i stål og et barnebasseng i stål.",
+    basinSource:"https://www.fredrikstad.kommune.no/tjenester/idrett-aktivitet-og-friluftsliv/svoemmehaller/kongstenbadet-svoemmehall/",
+    basins:[["25 m basseng","lap",25,[28,28]],["Barne- og plaskebasseng","leisure",10,[34,34]]],
+    guidance:"Innendørsanlegget har ordinært svømmebasseng og barne-/plaskebasseng, dokumentert av kommunen og den ferdige bassenginstallasjonen. Eget varmt boblekar eller boblebasseng er ikke dokumentert som del av innendørsanlegget. Kommunens generelle temperaturer (27 og 30–32 °C) avviker fra detaljverdiene (28 og 34 °C); avklar dagens temperatur og drift. Ingen påstand om utendørsanlegget eller vanlige massasjedyser. Ny kontroll senest 30. juni 2027."},
+  // Current full owner four-pool inventory post renovation. Completed
+  // specialist rehabilitation native 18:07:30.464Z
+  // https://www.schwimmbadnord.com/no/prosjekt/rana-kommune-2
+  // digest021add8438d9926be9405b873a458fe2c2d3dd7f5578ba0b1507fa466f863970
+  // confirms three renovated pools and explicit therapy massage jets.
+  // Independent current Visit Helgeland all four, 18:07:32.210Z
+  // https://visithelgeland.com/en/product/moheia-bad-en/
+  // digest04f87a8fff86325fc5d6e86504a03004bed8a5b4ced7c3532028a8c301eb1646.
+  {sectionId:"no-moheia-bad",website:"https://www.rana.kommune.no/vare-tjenester/kultur-park-og-fritid/moheia-bad-og-fritidspark/moheia-bad/",
+    destination:["Moheia bad","Rana kommune","1833","Moheia bad","Øvre Idrettsvei 4, Mo i Rana","indoor",false],
+    url:"https://www.rana.kommune.no/vare-tjenester/kultur-park-og-fritid/moheia-bad-og-fritidspark/moheia-bad/",
+    checkedAt:"2027-01-01T18:07:30.066Z",digest:"3dce9570f18d964d49266ffda2e51a972d17d3b1085c23f753271b5c2cff1666",
+    proof:"totalt fire basseng og flere tilbud for ulike aldre og behov.",
+    basinSource:"https://www.rana.kommune.no/vare-tjenester/kultur-park-og-fritid/moheia-bad-og-fritidspark/moheia-bad/",
+    basins:[["Hovedbasseng","lap",25,27,"temperatureApproximate"],["Undervisningsbasseng","teaching",undefined,undefined,"unknown"],["Varmebasseng","leisure",undefined,[33,33]],["Plaskebasseng","leisure",undefined,undefined,"unknown"]],
+    guidance:"Moheia bad har fire ordinære basseng: hovedbasseng, undervisningsbasseng, 33 °C varmebasseng og plaskebasseng. Kommunen, den ferdige rehabiliteringen og aktuell regional omtale dokumenterer dette. Eget varmt boblekar eller boblebasseng utover disse er ikke del av det dokumenterte anlegget. Installatøren beskriver massasjedyser i terapibassenget; dette er ikke et separat boblekar. Dagens temperatur og drift er ikke bekreftet. Ny kontroll senest 30. juni 2027."},
+
   // Current Fýri exact public pool / business pages and independent
   // completed developer project identify ordinary indoor and outdoor
   // pools; SkiStar's current public conference offer explicitly confirms
@@ -496,6 +527,11 @@ export function recordNorwegianOrdinaryPoolAbsence(section,review,source,evaluat
   const ostersund=pin?.sectionId==="no-ostersund-svommehall";
   const fyri=pin?.sectionId==="no-fyri-pool-club";
   const frolandia=pin?.sectionId==="no-frolandia-bad";
+  const kongsten=pin?.sectionId==="no-kongstenbadet";
+  const moheia=pin?.sectionId==="no-moheia-bad";
+  const currentReceipt=fyri||frolandia||kongsten||moheia;
+  const validReceipt=(receipt,url)=>receipt?.url===url&&Number.isFinite(Date.parse(receipt.checkedAt))&&
+    Date.parse(receipt.checkedAt)<=Date.parse(evaluatedAt);
   const hokksundLap=section.pools?.[0],hokksundFacts=section.sources?.facts;
   const nessetTemp=section.pools?.[0]?.temperatureSource;
   const naroysundLane=section.pools?.find(p=>p.name==="Hovedbasseng")?.lanesSource;
@@ -514,8 +550,8 @@ export function recordNorwegianOrdinaryPoolAbsence(section,review,source,evaluat
       Date.parse(measurements.checkedAt)<=Date.parse(evaluatedAt)&&Date.parse(evaluatedAt)<Date.parse(until)&&
       isDeepStrictEqual(section.pools,[{name:"Svømmebasseng",kind:"lap",length:16+2/3,depth:[1.3,2.5]}])
     : measurements?.url===pin?.basinSource&&Number.isFinite(Date.parse(measurements?.checkedAt))&&
-      Date.parse(measurements.checkedAt)<=Date.parse((fyri||frolandia)?evaluatedAt:elverum?"2027-01-01T16:55:16.848Z":pin.checkedAt)&&
-      (!(fyri||frolandia)||Date.parse(evaluatedAt)<Date.parse(until));
+      Date.parse(measurements.checkedAt)<=Date.parse(currentReceipt?evaluatedAt:elverum?"2027-01-01T16:55:16.848Z":pin.checkedAt)&&
+      (!currentReceipt||Date.parse(evaluatedAt)<Date.parse(until));
   if(!pin||!isDeepStrictEqual(pin,review)||section.environment!==(fyri?"mixed":"indoor")||
     section.website!==pin.website||section.name!==pin.destination[3]||section.address!==pin.destination[4]||
     Boolean(section.reservationOnly)!==pin.destination[6]||section.poolCount!==pin.count||
@@ -542,7 +578,25 @@ export function recordNorwegianOrdinaryPoolAbsence(section,review,source,evaluat
     // Kolvereid's exact complete two named conventional basins have no
     // stated nominal temperature either. Allow only these exact missing
     // observations, never a generic unknown-temperature exception.
-    if(field==="unknown"){
+    if(kongsten||moheia){
+      // These two named inventories are already measured by independent
+      // sources. Require every exact shape and source URI, accepting only
+      // receipt renewal from the same source through the evaluation clock.
+      if(moheia&&field==="unknown"){
+        if(!isDeepStrictEqual(pool,{name,kind}))return false;
+      }else if(moheia&&name==="Hovedbasseng"){
+        const lanesUrl="https://www.medley.no/dokumenter/innbydelser/2026/November/20261121RanaSKHavmannCupI.pdf";
+        const tempUrl="https://www.medley.no/dokumenter/innbydelser/2026/Februar/20260221RanaSKSbhOpenI.pdf";
+        if(!isDeepStrictEqual(pool,{name,kind,length,lanes:6,lanesSource:pool.lanesSource,
+          temperatureApproximate:temp,temperatureSource:pool.temperatureSource})||
+          !validReceipt(pool.lanesSource,lanesUrl)||!validReceipt(pool.temperatureSource,tempUrl))return false;
+      }else{
+        const exact={name,kind,...(length!==undefined?{length}:{}),temperature:temp,temperatureSource:pool.temperatureSource,
+          ...(kongsten&&name==="25 m basseng"?{lanes:6,lanesSource:pool.lanesSource}:{})};
+        if(!isDeepStrictEqual(pool,exact)||!validReceipt(pool.temperatureSource,pin.basinSource)||
+          (kongsten&&name==="25 m basseng"&&!validReceipt(pool.lanesSource,pin.basinSource)))return false;
+      }
+    }else if(field==="unknown"){
       const austrattUnknown=pin.sectionId==="no-austratt-svommehall"&&name==="Hev og senk-basseng";
       const naroysundUnknown=naroysund&&["Hovedbasseng","Varmtvanns- og opplæringsbasseng"].includes(name);
       const vossUnknown=pin.sectionId==="no-vossabadet"&&name==="Opplæringsbasseng";

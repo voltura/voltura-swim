@@ -117,7 +117,11 @@ test("Koli Relax Spa temperature inventory represents named baths, not footbaths
 
 
 test("Saunatemppeli cashier guidance does not establish a separate cafe facility",()=>{
-  const review=finnishVisitorReviews.find(r=>r.section==="fi-saunatemppeli-tampere"),entry=review.entries.find(e=>e.checkedAt>="2027-01-01T03:15:00Z");
+  const review=finnishVisitorReviews.find(r=>r.section==="fi-saunatemppeli-tampere"),entry=review.entries.find(e=>e.url==="https://talviuimarit.fi/saunominen-2/"&&e.checkedAt==="2027-01-01T03:19:39.867Z");
+  const ritual=review.entries.find(e=>e.url==="https://www.saunatemppeli.fi/sauna-rituals");
+  assert.equal(ritual.checkedAt,"2027-01-01T18:05:02.263Z");
+  assert.equal(ritual.courseValidTo,"2027-03-20");
+  assert.deepEqual(ritual.amenities,{classes:true});
   const s=baseSection(review),f=makeFacility(review,s),before=structuredClone(s);
   const page=finnishVisitorPages("fi",f,now,true).find(p=>p.entry===entry);
   assert(!page.keys.includes("cafe"));

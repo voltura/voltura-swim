@@ -856,6 +856,11 @@ const reviewedVisitorFacts = [
           {name:"Drop-poreallas",kind:"leisure",add:true},
           {name:"Kylmäallas ulkona",kind:"leisure",add:true}
         ]},
+      // Current exact owner complete named public standalone sauna rooms and water facilities; independent Oct30 2026 on-site operator manager interview native 200
+      // exact article title and full visible text confirms same property/current same two pools and terraces
+      // https://www.saariselansanomat.fi/artikkeli/saariselan-sauna-tarjoaa-tunturiloylyja-kaikille-kylmaaltaaseen-paasee-pulahtamaan-myos-talvipakka. No unsupported
+      // native fingerprint for independent article; direct owner canonical digest only. Preserve current separate villas, both basins and all existing hours.
+      {"url":"https://www.saariselkavillas.fi/saariselansauna/","sectionId":"fi-saariselan-sauna","checkedAt":"2027-01-01T18:05:00.000Z","digest":"7a49af7378bda23622b08f468e4e59c5c7fb5423c727a14cb7403b510b86c774","scoped112Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false},"amenityNotes":{"gym":"Saariselän Saunan omassa nykyisessä yleisösaunassa ei ole erillistä omatoimista kuntosalia. Saunaa, pore- ja kylmäallasta sekä pukutiloja ja maisematerassia koskeva palvelu on erillinen Saariselkä Villas -majoituksesta ja muusta alueen liikunnasta."}},
     ]},
 
 
@@ -1499,6 +1504,11 @@ const reviewedVisitorFacts = [
         sectionId: "fi-saunaravintola-kaihu-mikkeli", courseValidTo: "2027-05-29",
         amenities: { classes: true },
         classGuidance: "Saunajoogaa Kaihulla lauantaisin 30.1., 27.2., 27.3., 24.4. ja 29.5.2027 klo 11–11.45. Hinta 20 €/hlö, paikat varattava etukäteen soittamalla; tarkista saatavuus. Joogan jälkeen voi saunoa ja vilvoitella klo 13 asti. Ei tavallinen saunavuoro." },
+      // Exact current full ordinary floating sauna owner and two independent completed 2024 suppliers full 270m2 sauna/restaurant/terrace physical structure, current
+      // chain corroboration https://novenberg.fi/projekti/saunaravintola-kaihu-mikkeli/ SHA b1d2f94600c11ad4c131347db5e86fb7deaba8a5e7059df757756d0c0a27b0c2;
+      // https://bluetfloatingsolutions.com/fi/uutiset/saunaravintola-kaihu SHA ac42b63cd3437b3eb99f37d38538af110ec26ab99d5a1154c49586bcfd191111;
+      // https://www.raflaamo.fi/fi/ravintola/mikkeli/saunaravintola-kaihu SHA f8432672d0bd8d21a3f8f5a0a64a6e7c4b3fe3281b9888a37b6560bf6bad27e0
+      {"url":"https://mikkelipuisto.fi/saunaravintola-kaihu/","sectionId":"fi-saunaravintola-kaihu-mikkeli","checkedAt":"2027-01-01T18:05:00.000Z","digest":"5fc2210190a05b5646ad96719cb631e7688ad543d20b410d2e25a6954977c73b","scoped112Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false},"amenityNotes":{"gym":"Kaihussa ei ole erillistä omatoimiseen harjoitteluun tarkoitettua kuntosalia nykyisen kelluvan saunaravintolan yleisösaunapalvelussa. Kohteessa on kaksi saunaa, vilvoitteluallas ja lounge sekä kesäterassi. Tämä ei koske Mikkelipuiston muita erillisiä palveluja tai ulkoliikuntaa."}},
     ] },
 
   { section: "fi-usva-spa-helsinki", name: "USVA Spa by Terhen", code: "091",
@@ -1610,9 +1620,30 @@ const reviewedVisitorFacts = [
         classGuidance: "Järviseudun Hengitysyhdistyksen ohjattu allasjumppa Lehtimäen Opiston uimahallissa tiistaisin klo 17–18 kevätkaudella 12.1.–6.4.2027. Myös ei-jäsenille 8 €/kerta (jäsenille 6 €); varmista osallistumisen ehdot ja tarkat päivät yhdistykseltä. Ei yleisöuintiaika." },
     ] },
 
+  { section:"fi-sipoonjoen-perinnesauna-sipoo",name:"Sipoonjoen perinnesauna",code:"753",
+    environment:"indoor",address:"Hindsbyntie 124, 04130 Sipoo",website:"https://saunotus.fi/",
+    entries:[
+      // Current exact public weekly programme and dated individual events.
+      // https://saunotus.fi/saunavuorot/ 2027-01-01T18:04:34.515Z
+      // cb9895dad8ed5e40902df9a526170f3bf698288531287f5f550f4ccb88dc7cc9.
+      {url:"https://saunotus.fi/tapahtumat/",checkedAt:"2027-01-01T18:04:34.436Z",
+        digest:"ad5b34d725953d5a225546a00e417721f77619d12fd8d361c57ac4cd7ea60391",
+        sectionId:"fi-sipoonjoen-perinnesauna-sipoo",courseValidTo:"2027-03-05",amenities:{classes:true},
+        classGuidance:"Sipoonjoen perinnesaunassa järjestetään ohjattuja Turvetorstaita ja perinnesaunotuksia. Julkaistut vuoden 2027 perinnesaunotuspäivät ovat mm. 22.1., 19.2. ja 5.3. Varmista tapahtuman osallistumisehdot, ajat ja vapaat paikat järjestäjältä. Ohjattu tapahtuma ei ole sama kuin tavallinen saunavuoro."},
+    ] },
   { section: "fi-saunatemppeli-tampere", name: "Saunatemppeli", code: "837",
     environment: "indoor", address: null, website: "https://www.saunatemppeli.fi/",
     entries: [
+      // Operator currently identifies Kaupinojan location, Kaupinpuistonkatu 1A.
+      // https://www.saunatemppeli.fi/ 2027-01-01T18:05:02.188Z
+      // b879788eec28d60d1c2a93d016e2559b4a5b8526f913f7aef5420b844d80a8ae.
+      // Independent Visit Tampere event listing, https://visittampere.fi/saunapaakaupunki/
+      // 2027-01-01T18:05:20.745Z 5c858501e11ad0eb314d4fba20a44f1ee91430c3e7a80e97a18392714b181fd3.
+      {url:"https://www.saunatemppeli.fi/sauna-rituals",checkedAt:"2027-01-01T18:05:02.263Z",
+        digest:"17037e77771c162a3462ad5f3434ddd2bda8b3835767ab9c653e51f76e556c41",
+        sectionId:"fi-saunatemppeli-tampere",courseValidTo:"2027-03-20",amenities:{classes:true},
+        classGuidance:"Saunatemppelin nykyisessä Kaupinojan jurttasaunassa (Kaupinpuistonkatu 1A, Tampere) järjestetään Saunakonkelin ohjattuja saunarituaaleja. Visit Tampere listaa rituaalikauden 9.1.–6.3.2027 sekä seremonioita 20.3.2027 asti. Tarkista ohjelma, tarkat ajankohdat ja vapaat paikat järjestäjältä; ei Rauhaniemen entisen sijainnin ohjelma."},
+
       // Jurttasauna at Kaupinojan sauna is explicitly served by Kaupinoja's
       // cashier/changing rooms; the same cashier sells drinks and food.
       // https://talviuimarit.fi/jurttasauna/
@@ -2171,6 +2202,13 @@ const reviewedVisitorFacts = [
         digest: "2afc042ebe5e25e707cbca7e7395257569aa80681ae433b7e00527b50cb2552f",
         classGuidance: "Vesipuiston pääsylippuun sisältyy virtuaalivesijumppa.",
         amenities: { classes: true } },
+      // Exact current distinct full public ticket/service inventory and current floor location same operator; current Jan4 2027 separate Wellness guided programme and
+      // independent same mall named ELIXIA operator and mall registry separate business. https://www.flamingospa.fi/en/info/contact-information/ SHA
+      // 883c74d455c2c2003b44e68e9dd05b1d9e258da90d7738431f6db9f59a4d710b; https://www.flamingospa.fi/uutinen/liikuntapalvelumme-uudistuvat-4-1-2027-alkaen/ SHA
+      // 0b8573bb71cc8d994bc0b621f57cd4625c96ecf91c5de78859302e5b1eb66d3d; https://www.elixia.fi/kuntosali/vantaa/flamingo SHA
+      // 43aad31eedf24e2668cb5798114ae66e6554b1634e042f944a9ff754070d5c12; https://jumbo.fi/en/stores/stores/elixia/ SHA
+      // ba7f6643f144f25ce5280569cffb3919f5998342c84970cae94d3aa754bb0845
+      {"url":"https://www.flamingospa.fi/","sectionId":"fi-flamingo-spa-vesipuisto","checkedAt":"2027-01-01T18:05:00.000Z","digest":"3c78f555ef46364020a4724ac0fec76c7773edd33e91bef549612baac353849b","scoped112Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false},"amenityNotes":{"gym":"Flamingon vesipuistoon ei kuulu erillistä omatoimiseen kuivaharjoitteluun tarkoitettua kuntosalia. Ohjatut ja virtuaaliset vesiliikunta- ja joogatunnit sekä muu hyvinvointiohjelma ovat eri palveluja. Samassa kauppakeskuksessa on erillinen ELIXIA Flamingo -kuntokeskus; kuntokeskus ei ole tämän kylpyläalueen kuntosali eikä tässä väitetä sen sisältyvän kylpylälippuun."}},
     ] },
   { section: "fi-fontanella-kylpyla", name: "Fontanella kylpylä",
     code: "749", environment: "indoor", address: "Kuiluntie 2, 71800 Siilinjärvi",
@@ -2375,6 +2413,13 @@ const reviewedVisitorFacts = [
         digest:"7636bd307c6f14996e5d840154dc953fcf0d420b4a0e8fa0e0bde03eb3170860",
         sectionId:"fi-holiday-club-salla",
         scopedNote:"Visit Sallan 1.1.2027 tarkistettujen tietojen mukaan Holiday Clubilla ei tällä hetkellä ole omaa ravintolaa. Kylpylän päärakennuksessa on elintarvikekioski, ja ravintolapalvelut ovat muissa Sallatunturin kohteissa. Tarkista ajantasaiset ruokailumahdollisuudet ennen käyntiä." },
+      // Exact current owner and city contracted named ordinary bathing/sauna facility, city separately located municipal gym and aquafit at Holiday Club; original
+      // operator site map shows distinct gym/centre vs spa. https://www.salla.fi/palvelut/liikunta-ja-nuorisopalvelut/kylpyla/ SHA
+      // 7090f23de9e2461dcd395e56803a1d8941e58e5454585fd74bb6775cfc77e78a; https://www.salla.fi/palvelut/liikunta-ja-nuorisopalvelut/liikuntakeskus/ SHA
+      // f3b1fbd47aeb5a5f302ef1d789350a30cec2ea851c599b6df55da49eb2729d3e;
+      // https://production.holidayclubresorts.com/contentassets/c9f38c5870194d8e812fcf9ceb1c26ad/aluekartta_salla_0321.pdf SHA
+      // 8853d0bd48990171997a4ef8adac2743e02a806f0ef7de782bc88a9dc868e3a2
+      {"url":"https://www.holidayclubresorts.com/fi/loma-asunnot/salla/kylpyla/","sectionId":"fi-holiday-club-salla","checkedAt":"2027-01-01T18:05:00.000Z","digest":"c9cc2e0034fb95da1c6b9734650c9dcd1adf1d085afa23007aa0e2cb169eaa72","scoped112Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false},"amenityNotes":{"gym":"Holiday Club Sallan Revontulentien kylpyläosastossa ei ole erillistä omatoimista kuivakuntosalia. Sallan kunnallinen liikuntakeskuksen varusteltu kuntosali ja voimailusali ovat erillinen liikuntapaikka osoitteessa Eraustie 5. Kylpylässä järjestetään allasjumppaa; tästä ei seuraa kuntosalin sisältymistä kylpylälippuun."}},
     ] },
   { section: "fi-hollolan-uimahalli", name: "Hollolan uimahalli",
     code: "098", environment: "indoor", address: "Terveystie 8, 15870 HOLLOLA",
@@ -2677,6 +2722,13 @@ const reviewedVisitorFacts = [
         pools: [
           { name: "Avantoallas", kind: "leisure", add: true, temperature: [4, 4] },
         ] },
+      // Current complete converted protected standalone sauna rooms; independent completed 2021 Sauna Society firsthand rebuild corroborates all interior, independent
+      // regional area map separates former fitness centre and sauna; current separate CrossFit private gym actual separate Sorastajantie1.
+      // https://kankaansauna.fi/saunatilat/ SHA 705e43492d261ce7bcc997154b29d0a3237244bd6c57b713fe479f4bddd4e032; https://sauna.fi/enemman-yhteisia-lauteita/ SHA
+      // 87f8e9ba635a94be3562eb9c6c8d70a04d132e835240ee464098843fe9137d9e; https://www.gradia.fi/sites/default/files/media/files/20230214-kankaan-alueen-opaskartta.pdf
+      // SHA 88fec0aeca25269caf72b154897f2516bd23207d52196476e15395120da6608a; https://www.crossfit.com/gym/8270/crossfit-40100 SHA
+      // d40c8c7199d59b45be98e8c1dd25adee85ca5ffe0bb63c2f394dbb5a619ef090 Preserve group sauna yoga and cold water.
+      {"url":"https://kankaansauna.fi/info/","sectionId":"fi-kankaan-sauna-jyvaskyla","checkedAt":"2027-01-01T18:05:00.000Z","digest":"8b68990b2d34510b3f6a6dbdfc5eded1a39d7c956796089dc5c3fd376f67ce25","scoped112Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false},"amenityNotes":{"gym":"Kankaan saunan omassa entisessä porttirakennuksessa ei ole erillistä yleisölle tarkoitettua omatoimista kuivakuntosalia. Saunat, kylmäallas, kahvila, oleskelutilat ja saunajooga kuuluvat omaan tarjontaan; kyseessä eivät ole alueen erilliset kuntokeskukset."}},
     ] },
   { section: "fi-karhulan-uimahalli", name: "Karhulan uimahalli",
     code: "285", environment: "indoor", address: "Karhulantie 46, 48600 KARHULA",
@@ -3120,6 +3172,16 @@ const reviewedVisitorFacts = [
           { name: "Kylmäallas", kind: "leisure", add: true, temperature: [7, 7] },
           { name: "Ulkopaljut", kind: "leisure", add: true, temperature: [34, 34] },
         ] },
+      // Exact current eight pool/three sauna visitor spa rooms; independent completed actual sauna/relax-room material supplier and current tourism exact first floor,
+      // same owner chain distinguishes actual separate Koli Kylä lodging gym and distance.
+      // https://news.cision.com/fi/tulikivi-oyj/r/tulikivi-rakensi-koli-relax-spa--hemmottelu--ja-maisemakylpylaan-suomen-ensimmaiset-vuolukivilauteet%2Cc9398021 SHA
+      // dfafe2d4bcfe4536c67de1bc550551c2808b5e293f1a45ce51de82ec3a16afe1;
+      // https://pko.fi/artikkeli/kolille-uusi-hotelli-jonka-suunnittelun-lahtokohtana-on-kestava-matkailu SHA
+      // 75a740a26269e81b35e182070bcc040708fcdbab25409bad549b4b04ba6c2dae; https://www.koli.fi/palvelu/koli-relax-spa/ SHA
+      // c93b3521dce13147ef585c0298b9545062096397e9cb3740e1f9bfe1e83f1187; https://www.sokoshotels.fi/hotellit/lieksa/break-sokos-hotel-koli-kyla/kuntohuone SHA
+      // 035c1fe5d1da29399ac4d41def8dcc55a7a755a5274237f3fa58a0d09286d38f; https://www.sokoshotels.fi/hotellit/lieksa/break-sokos-hotel-koli-kyla/koli-relax-spa SHA
+      // 518d3c77524e6602958d3fe5b06455318c0f64055cf07b2508103665b27158f4
+      {"url":"https://kolirelaxspa.fi/palvelut","sectionId":"fi-koli-relax-spa","checkedAt":"2027-01-01T18:05:00.000Z","digest":"55dae868cf4eca4c16102adced5b948203e3a2da3345d8a62cb5fb78e0f7d222","scoped112Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false},"amenityNotes":{"gym":"Koli Relax Span omassa Ukko-Kolin kylpyläosastossa ei ole erillistä itsenäiseen harjoitteluun tarkoitettua kuntosalia. Ketjun varusteltu kuntohuone sijaitsee erillisessä Break Sokos Hotel Koli Kylässä noin kolmen kilometrin päässä ja on molempien hotellien majoittujien käytössä. Kuntohuone ei ole kylpyläosaston kuntosali; ei väitettä muusta käyttöoikeudesta tai hinnasta."}},
     ] },
   { section: "fi-kolpan-talviuintipaikka", name: "Kolpan talviuintipaikka",
     code: "171", environment: "outdoor", address: "Tuohilahdentie 132, 79600 Joroinen",
@@ -5930,6 +5992,13 @@ const reviewedVisitorFacts = [
         digest: "1a1543003553ea250bcf884c9657aae25361f091d61421a29b488aef4fc6e79d",
         amenityNotes: { relaxArea: "Sauna- ja wellness-osastolla on vilvoitteluterassi. Kesällä osastolta pääsee suoraan hiekkarannalle." },
         amenities: { relaxArea: true } },
+      // Exact current owner named wellness and public sauna scope vs explicitly separate city gym building and hotel key purchase, independent fresh 2027 city venue
+      // package distinguishes hotel sauna from separate Sampo fitness. https://hotellikalevala.fi/saunat/ SHA
+      // f00281f290d19a8d075131379855dea393ffc46c562eb600cf6adfe30c753d9b; https://visitkuhmo.fi/yritys/kalevalan-liikuntakeskuksen-kuntosali/ SHA
+      // e2f98c8344baf6a92be8e6284a3e0f9e41ae3b314390273dbd7aab0c0f3cea43; https://www.kuhmo.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntapaikat/kalevalan-liikuntakeskus/
+      // SHA afc1654180ce500fc4b4097fab193cfa272424606f711a4915f220e5d3417476; https://kuhmotalo.fi/hotellipaketit/ SHA
+      // 7c54973383d302f5d77b8f43fcf511adebd3dc9e06d27fd9b08fcb5fa2b96689
+      {"url":"https://hotellikalevala.fi/wellness/","sectionId":"fi-hotel-kalevala","checkedAt":"2027-01-01T18:05:00.000Z","digest":"1a1543003553ea250bcf884c9657aae25361f091d61421a29b488aef4fc6e79d","scoped112Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false},"amenityNotes":{"gym":"Hotelli Kalevalan nykyisellä yleisellä sauna- ja wellness-osastolla ei ole erillistä omatoimista kuntosalia. Kalevalan liikuntakeskuksen kuntosali on erillisessä kaupungin hiihtokeskuksen huoltorakennuksessa; avaimen voi hankkia myös hotellin vastaanotosta. Tämä ei tarkoita kuntosalin sisältymistä saunalippuun eikä koske hotellin muita tiloja tai ulkoliikuntaa."}},
     ] },
   { section: "fi-hayrylan-avantouintipaikka", name: "Häyrylän avantouintipaikka",
     code: "275", environment: "outdoor", address: "Satamatie 60, 44300 Konnevesi",
@@ -6797,6 +6866,46 @@ const reviewedVisitorFacts = [
       // https://tampere.cloudnc.fi/download/noname/%7Bba8d0db8-48e6-4b06-9d47-5dee0b679c86%7D/8324108 SHA
       // 0c4690b1f715f42c77ab72bca3a77313c4b20ed109a95074751eb5cd4baa0cff. No private Premium tub or operating-time guarantee.
       {"url":"https://www.flousauna.fi/","sectionId":"fi-saunaravintola-flou-tampere","checkedAt":"2027-01-01T17:50:00.000Z","digest":"b4af02d171afdec54befc9615703afc0ad4e477935bb3f0465d0ae510eedec3a","scoped111Positive":true,"positiveProofThrough":"2027-06-30","amenities":{"relaxArea":true},"amenityNotes":{"relaxArea":"FLOU:n yhteisessä yleisessä saunapalvelussa on oleskeluun tarkoitettu takkahuone/lounge sekä saunojen vilvoitteluterassit. Kelluva kohde on talvella Pyynikin Rosendahlin laiturissa ja kesällä Ratinassa; tarkista kauden sijainti ja palvelut toimijalta. Erillinen yksityinen Premium-oleskelutila ei sisälly tähän väitteeseen eikä istumapaikkoja taata."}},
+      // Exact current same floating sauna and public lounge; complete municipal approved physical layout of sauna/restaurant/terraces/support and current operator same
+      // vessel in winter/summer. https://www.flousauna.fi/ SHA b4af02d171afdec54befc9615703afc0ad4e477935bb3f0465d0ae510eedec3a;
+      // https://tampere.cloudnc.fi/download/noname/%7Bba8d0db8-48e6-4b06-9d47-5dee0b679c86%7D/8324108 SHA
+      // 0c4690b1f715f42c77ab72bca3a77313c4b20ed109a95074751eb5cd4baa0cff
+      {"url":"https://www.flousauna.fi/sauna/","sectionId":"fi-saunaravintola-flou-tampere","checkedAt":"2027-01-01T18:05:00.000Z","digest":"f3b41a1410c06418fa1b24b9b40f3d657bec7ea765b46020232be59e096028d4","scoped112Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false},"amenityNotes":{"gym":"FLOU:n nykyisessä kelluvassa yleisessä saunapalvelussa ei ole itsenäistä omatoimiseen harjoitteluun tarkoitettua kuntosalia. Saunat, vilvoittelu- ja oleskelutilat sekä ravintola ovat erillisiä saunapalveluja. Alueen muut ulkoliikuntamahdollisuudet ja erillinen yksityinen Premium eivät kuulu tähän arvioon."}},
+    ]},
+
+  {"section":"fi-vanai-bastu-hameenlinna","name":"Vanai Bistro & Bastu","code":"109","address":"Mensanaukio 4, 13200 Hämeenlinna","website":"https://vanai.fi/sauna-ja-poreet/","environment":"mixed",entries:[
+      // Exact current owner detailed sauna support scope explicitly no other lounge room in detached building + public sauna route and municipal exact physical
+      // sauna/property corroboration. https://vanai.fi/saunaetiketti-yleinen/ SHA 238febe7ace0b56df218659843c7a144fae94828fd2ec6ce4a4c406b954d920a;
+      // https://www.hameenlinna.fi/matkailukohteet/vanai-sauna/ SHA 849f3426b6b3104cb47a2913431dbb487ea8aaec6cf9f6bac1e51a07d5ad5207;
+      // https://www.hameenlinna.fi/en/matkailukohteet/vanai-bistro-bastu-restaurant/ SHA 16ac0b509081163e4e6c9ab383fe9cc4870b23be847fcf996654bb56a25e076c
+      {"url":"https://vanai.fi/sauna-ja-poreet/","sectionId":"fi-vanai-bastu-hameenlinna","checkedAt":"2027-01-01T18:05:00.000Z","digest":"472e4c549deb1c26083a33fee9ac8b9e639a613996d8e4730a89bb2ebae168b2","scoped112Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false},"amenityNotes":{"gym":"Vanain yleisen rantasaunan erillisessä saunarakennuksessa ei ole erillistä omatoimista kuntosalia. Ravintolan tiskiltä saa pukukaapin avaimen ja saunan tukitilat ovat pukutilat, suihkut ja saunatila. Tämä ei koske erillisiä ravintola- tai muita alueen liikuntapalveluita; yksityisten saunapakettien poreammeen käyttöehto säilyy erillisenä."}},
+      // Current exact owner distinguishes Bistro/ravintola and summer bar
+      // terrace coffee/snacks from a dedicated ordinary cafe operation.
+      // https://vanai.fi/ravintola/ SHA b14984da32bb22e4dbc929ee96d377dba01843cc0cae5fca95149a972e6fb94d
+      // https://vanai.fi/baari/ SHA d06df94557d4c77c4a455055bd97b9d67083f185cdf3864aef0969d6efd831a9
+      // Current city tourism confirms same named bistro/bar/sauna property:
+      // https://www.hameenlinna.fi/en/matkailukohteet/vanai-bistro-bastu-restaurant/ SHA 16ac0b509081163e4e6c9ab383fe9cc4870b23be847fcf996654bb56a25e076c
+      {url:"https://vanai.fi/ravintola/",sectionId:"fi-vanai-bastu-hameenlinna",checkedAt:"2027-01-01T18:05:00.000Z",digest:"b14984da32bb22e4dbc929ee96d377dba01843cc0cae5fca95149a972e6fb94d",withdrawVanaiRestaurantCafe:true},
+    ]},
+  {"section":"fi-saunaravintola-kaarna-kaarina","name":"Saunaravintola Kaarna","code":"202","address":"Uimarannantie 58, 20780 Kaarina","website":"https://saunaravintolakaarna.fi/sauna/","environment":"mixed",entries:[
+      // Current exact completed city-owned joint single-storey sauna and restaurant building, independent restaurant fitting supplier current built scope, current
+      // operator rooms/public entrance, current distinct city outdoor gym official PTV.
+      // https://kaarina.fi/fi/kulttuuri-ja-vapaa-aika/kulttuuripalvelut/prosenttiperiaatteen-taidehankkeet/hovirinnan-rantasauna SHA
+      // 46a92d92c7d707a26e90db89d441e2edd7dfa30ce3d55f9ab9b0dbe85709f0f2; https://restatop.fi/ajankohtaista/saunaravintola-kaarna SHA
+      // 11d9ca6d31515bcff16bce4b047031513f2d2633e7a5db1fa10105f8e3a156c3; https://saunaravintolakaarna.fi/tilat/ SHA
+      // cbc6f35dfc87920222d22c57d69e0f4e5eb8b05df2487e2981349580b80a482a;
+      // https://www.suomi.fi/palvelut/palvelupiste/hovirinnan-rantapuiston-ulkokuntoilulaitteet-kaarinan-kaupunki/a7adf40b-702e-4384-9c2a-428895b4ae84 SHA
+      // 8119881fb9fb3385aaeaed5be5f457628b151db0a12550978a4db408d5d39232
+      {"url":"https://saunaravintolakaarna.fi/sauna/","sectionId":"fi-saunaravintola-kaarna-kaarina","checkedAt":"2027-01-01T18:05:00.000Z","digest":"e9ddd6727b922c069ec3815360d95999882059551b761014870743148663007a","scoped112Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false},"amenityNotes":{"gym":"Kaarnan omassa saunaravintolarakennuksessa ja saunapalvelussa ei ole erillistä omatoimista kuntosalia. Hovirinnan erilliset kaupungin ulkokuntoilulaitteet sijaitsevat Uimarannantie 33:ssa; tämä on eri palvelupaikka kuin saunaravintola Uimarannantie 58. Ulkoilu- ja uintipalvelut säilyvät erillisinä."}},
+    ]},
+  {"section":"fi-flamingo-spa","name":"Spa & saunamaailma","code":"092","address":"Tasetie 8, 01510 Vantaa","website":"https://www.flamingospa.fi/en/home-2/sauna-and-treatment-world-for-adults/","environment":"indoor",entries:[
+      // Exact current distinct full public ticket/service inventory and current floor location same operator; current Jan4 2027 separate Wellness guided programme and
+      // independent same mall named ELIXIA operator and mall registry separate business. https://www.flamingospa.fi/en/info/contact-information/ SHA
+      // 883c74d455c2c2003b44e68e9dd05b1d9e258da90d7738431f6db9f59a4d710b; https://www.flamingospa.fi/uutinen/liikuntapalvelumme-uudistuvat-4-1-2027-alkaen/ SHA
+      // 0b8573bb71cc8d994bc0b621f57cd4625c96ecf91c5de78859302e5b1eb66d3d; https://www.elixia.fi/kuntosali/vantaa/flamingo SHA
+      // 43aad31eedf24e2668cb5798114ae66e6554b1634e042f944a9ff754070d5c12; https://jumbo.fi/en/stores/stores/elixia/ SHA
+      // ba7f6643f144f25ce5280569cffb3919f5998342c84970cae94d3aa754bb0845
+      {"url":"https://www.flamingospa.fi/","sectionId":"fi-flamingo-spa","checkedAt":"2027-01-01T18:05:00.000Z","digest":"3c78f555ef46364020a4724ac0fec76c7773edd33e91bef549612baac353849b","scoped112Amenity":true,"negativeProofThrough":"2027-06-30","amenities":{"gym":false},"amenityNotes":{"gym":"Flamingon aikuisten Spa- ja saunamaailmaan ei kuulu erillistä omatoimiseen kuivaharjoitteluun tarkoitettua kuntosalia. Ohjatut ja virtuaaliset vesiliikunta- ja joogatunnit sekä muu hyvinvointiohjelma ovat eri palveluja. Samassa kauppakeskuksessa on erillinen ELIXIA Flamingo -kuntokeskus; kuntokeskus ei ole tämän kylpyläalueen kuntosali eikä tässä väitetä sen sisältyvän kylpylälippuun."}},
     ]},
 
 ];

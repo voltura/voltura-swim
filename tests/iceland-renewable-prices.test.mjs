@@ -200,7 +200,14 @@ test("Every annual Iceland tariff leaves a full day for the displayed price to e
   assert.ok(pageFor(venue, new Date(Date.parse(old.until) - 1).toISOString())?.rules.includes(old));
   assert.ok(!pageFor(venue, old.until)?.rules.includes(old));
   assert.ok(pageFor(venue, successor.from)?.rules.includes(successor));
-  const annual = icelandRenewableTickets.filter(r => r.until && r !== old);
+  // Grandi is likewise an exact independently observed article edition,
+  // not a calendar-year price boundary (the tariff itself is unchanged).
+  const grandi = icelandRenewableTickets.find(r=>r.sectionId==="is-grandi-spa"&&r.until);
+  assert.equal(grandi?.until,"2027-01-01T18:01:06.605Z");
+  const grandiSite=site("grandi-spa");
+  assert.ok(pageFor(grandiSite,new Date(Date.parse(grandi.until)-1).toISOString())?.rules.includes(grandi));
+  assert.ok(!pageFor(grandiSite,grandi.until)?.rules.includes(grandi));
+  const annual = icelandRenewableTickets.filter(r => r.until && r !== old && r !== grandi);
   assert.ok(annual.some(r => r.until.startsWith("2026")) && annual.some(r => r.until.startsWith("2027")));
   for (const rule of annual) {
     const facility = site(rule.sectionId.slice(3));

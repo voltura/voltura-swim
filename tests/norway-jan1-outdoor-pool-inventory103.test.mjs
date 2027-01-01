@@ -11,7 +11,9 @@ import {validateMarketCatalogue} from "../scripts/market-catalogue.mjs";
 import {documentedAmenity} from "../src/model.ts";
 const at="2027-01-01T14:48:00Z",expiry="2027-06-30T22:00:00Z",beforeAt="2027-01-01T14:23:57.082Z";
 const positive=norwegianVisitorReviews.find(r=>r.sectionId==="no-bo-sommerland"&&r.amenities?.hotTub);
-const rules=[...norwegianOutdoorPoolReviews,positive];
+const historicalOutdoor=norwegianOutdoorPoolReviews.filter(r=>Date.parse(r.checkedAt)<=Date.parse(at));
+assert.deepEqual(historicalOutdoor.map(r=>r.sectionId).sort(),["no-gamlingen","no-nordnes-sjobad"]);
+const rules=[...historicalOutdoor,positive];
 const src=r=>({url:r.url,checkedAt:r.checkedAt});
 async function verify(c){
  for(const r of rules){
@@ -61,7 +63,7 @@ async function verify(c){
  const beforeKeys=new Set(beforeHealth.queue.map(key)),afterKeys=new Set(afterHealth.queue.map(key));
  assert.deepEqual([...beforeKeys].filter(k=>!afterKeys.has(k)).sort(),rules.map(r=>r.sectionId+"|hotTub").sort());
  assert.deepEqual([...afterKeys].filter(k=>!beforeKeys.has(k)),[]);
- for(const r of norwegianOutdoorPoolReviews)assert.ok(atExpiry.queue.some(q=>q.section===r.sectionId&&q.field==="hotTub"));
+ for(const r of historicalOutdoor)assert.ok(atExpiry.queue.some(q=>q.section===r.sectionId&&q.field==="hotTub"));
  for(const r of rules){
   const p=beforeHealth.registry.find(row=>row.section===r.sectionId),q=afterHealth.registry.find(row=>row.section===r.sectionId);
   assert.equal(p.status,q.status);assert.deepEqual(p.sources.filter(s=>s.field==="venue"),q.sources.filter(s=>s.field==="venue"));

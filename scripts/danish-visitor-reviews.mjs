@@ -1,4 +1,5 @@
 import {danishScopedPhysical111Reviews} from "./danish-scoped-physical111.mjs";
+import {danishScopedPhysical112Reviews} from "./danish-scoped-physical112.mjs";
 import {danishScopedPhysical110Reviews} from "./danish-scoped-physical110.mjs";
 import {sofiebadetScopeReview} from "./danish-sofiebadet-scope.mjs";
 import {naestvedPublicGymUrl,naestvedPublicGymDigest,naestvedPublicGymProof} from "./danish-naestved-public-gym.mjs";
@@ -26,6 +27,7 @@ import {agerskovSupplierUrl,agerskovSupplierDigest,agerskovSupplierProof} from "
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const danishVisitorReviews = [
   ...danishScopedPhysical111Reviews,
+  ...danishScopedPhysical112Reviews,
   ...danishScopedPhysical110Reviews,
   sofiebadetScopeReview,
   {

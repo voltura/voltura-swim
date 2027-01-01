@@ -6,6 +6,20 @@ import { isDeepStrictEqual } from "node:util";
 // do not claim that common massage jets are absent or water is always open.
 const validTo="2027-06-30", until="2027-06-30T22:00:00Z";
 const rows=[
+  // Current Oslo municipal public sea bathing area 18:13:18.217Z
+  // digest850eb097c44855f4c5b34ed3c387a21f7bdefab59d5f03fbd30b1939e27b278f
+  // names beach, outdoor showers, toilet, diving tower and the open
+  // 50m/8 lane bath platform. Exact completed architect documents whole
+  // outdoor floating site and historic child/access pool and open water
+  // basin. Its current child-pool configuration is unconfirmed; do not
+  // add it or transfer nearby independently operated sauna services.
+  {sectionId:"no-sorenga-sjobad",website:"https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/badeplasser/sorenga-sjobad",
+   destination:["Sørenga sjøbad","Oslo kommune","0301","Sørenga sjøbad","Sørengkaia, Oslo","outdoor",false],
+   url:"https://www.lpo.no/prosjekter/sorenga-sjobad",
+   checkedAt:"2027-01-01T18:13:18.640Z",digest:"374e8a6de97400845bdccb8d84717ce42a55a3a863e8f22fd1895bac4658c943",
+   proof:"Det er etablert et konkurransebasseng, barne- og handicapbasseng i tillegg til vannbassenget mellom strand og flyter.",
+   guidance:"Sørenga sjøbad er et offentlig utendørs sjøbad med åpent 50-metersbasseng, strand og rekreasjonsområde. Kommunens aktuelle beskrivelse og arkitektens ferdigstilte anlegg dokumenterer ikke noe separat oppvarmet boblekar eller boblebasseng i dette sjøbadet. Dagens utforming av det historiske barne-/tilrettelagte bassenget er ikke bekreftet. Dette gjelder ikke andre badstue- eller badetilbud i havneområdet, og sier ikke om dagens temperatur eller drift. Ny kontroll senest 30. juni 2027."},
+
   // Current owner 2027-01-01T14:23:57.336Z (normalized article
   // b8b6aa94bf663bace7d3a61b0e6225fca9076075a14f9bb7c5ac9ebd7815ab69)
   // https://nordnessjobad.no/om-nordnes-sjobad/ independently confirms
@@ -36,7 +50,7 @@ export const norwegianOutdoorPoolReviews=rows.map(({proof,guidance,...row})=>({
   amenities:{hotTub:proof},amenityGuidance:{hotTub:guidance}
 }));
 
-export function recordNorwegianOutdoorPoolAbsence(section,review,source){
+export function recordNorwegianOutdoorPoolAbsence(section,review,source,evaluatedAt=source.checkedAt){
   const pin=norwegianOutdoorPoolReviews.find(r=>r.sectionId===section.id);
   if(!pin||!isDeepStrictEqual(pin,review)||section.environment!=="outdoor"||
     section.website!==pin.website||section.name!==pin.destination[3]||section.address!==pin.destination[4]||
@@ -51,6 +65,11 @@ export function recordNorwegianOutdoorPoolAbsence(section,review,source){
   if(pin.sectionId==="no-nordnes-sjobad"){
     if(pools.length!==1||!validPool(pools[0],"25 m basseng","lap",25)||pools[0].temperature!==undefined||
       pools[0].temperatureApproximate!==30||!validStamp(pools[0],"https://nordnessjobad.no/om-nordnes-sjobad/"))return false;
+  }else if(pin.sectionId==="no-sorenga-sjobad"){
+    const pool=pools[0],receipt=pool?.lanesSource;
+    if(pools.length!==1||!isDeepStrictEqual(pool,{name:"50 m basseng",length:50,kind:"lap",lanes:8,lanesSource:receipt})||
+      receipt?.url!==pin.website||!Number.isFinite(Date.parse(receipt.checkedAt))||
+      Date.parse(receipt.checkedAt)>Date.parse(evaluatedAt)||!(Date.parse(evaluatedAt)<Date.parse(until)))return false;
   }else if(pin.sectionId==="no-gamlingen"){
     if(pools.length!==3)return false;
     const expected=[["Hovedbasseng","lap",25,[27,28]],["Barnebasseng","leisure",undefined,[32,33]],["Plaskebasseng","leisure",undefined,[32,33]]];

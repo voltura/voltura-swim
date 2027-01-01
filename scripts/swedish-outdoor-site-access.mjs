@@ -61,12 +61,42 @@ export const outdoorSiteRules=[
   pages:[
    {url:"https://burgsvikshavsbastu.se/om-burgsviks-havsbastu-1.html",title:"Om Burgsviks havsabastu",headings:[],evidence:["Utanför finns ett soldäck och trappa ner till vattnet.","Burgsviks Hamn nr 6"]},
    {url:"https://www.burgsvikshamn.se/startsida",canonical:"",title:"Burgsviks Hamn",headings:["Välkommen till Burgsviks hamn","Vi utvecklar en förstklassig hamn i Burgsvik"],evidence:["I Hamnområdet hittar du krogen Guldkaggen och Burgsviks havsbastu båda med utsikt över havet."]}
-  ],guidance:"Burgsviks Havsbastu har ett särskilt soldäck utanför bastun med trappa ner till havet enligt föreningen. Uppgiften avser utomhusytan vid havsbastun, inte ett separat inomhusvilrum, den privata samlingslokalen eller tillgång till sittplats vid ett visst besök. Kontrollera de allmänna bastutiderna."}
+  ],guidance:"Burgsviks Havsbastu har ett särskilt soldäck utanför bastun med trappa ner till havet enligt föreningen. Uppgiften avser utomhusytan vid havsbastun, inte ett separat inomhusvilrum, den privata samlingslokalen eller tillgång till sittplats vid ett visst besök. Kontrollera de allmänna bastutiderna."},
+ {id:"malandsbadet",name:"Malandsbadet",operator:"Sundsvalls kommun",code:"2281",address:"Johannedalsvägen 57",site:"https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/utomhuspooler#h-Malandsbadet",field:"relaxArea",source:"https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/utomhuspooler#h-Malandsbadet",
+  pages:[
+   {url:"https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/utomhuspooler",title:"Utomhuspooler | Sundsvalls kommun",headings:["Utomhuspooler"],scope:{start:"Malandsbadet Efter en omfattande ombyggnation",end:"Nackstabadet Bada i Nackstas fina 25 metersbassäng"},evidence:["Solsegel ger skugga under varma dagar och bänkar i massiv ek från lokala hantverkare skapar en trivsam miljö för vila och picknick.","Området har även förbättrats med ny entré, restaurerad soltrappa"]},
+   {url:"https://destinationsundsvall.se/destination/se-och-gora/se-och-gora/2026-01-28-malandsbadet",title:"[2026-01-28] Malandsbadet | Destination Sundsvall",headings:["Malandsbadet"],evidence:["restaurerad soltrappa i tre nivåer.","Solsegel ger skugga under varma dagar och bänkar i massiv ek från lokala hantverkare skapar en trivsam miljö för vila och picknick.","Johannedalsvägen 57"]},
+   {url:"https://delasundsvall.se/kommun/nyheter/nyhetsarkiv/2025-06-17-nu-inviger-vi-nya-malandsbadet---en-sommardestination-for-hela-familjen",canonical:"https://sundsvall.se/kommun/nyheter/nyhetsarkiv/2025-06-17-nu-inviger-vi-nya-malandsbadet---en-sommardestination-for-hela-familjen",title:"Nu inviger vi nya Malandsbadet – en sommardestination för hela familjen | Sundsvalls kommun",headings:["Nu inviger vi nya Malandsbadet – en sommardestination för hela familjen"],evidence:["restaurerad soltrappa i tre nivåer.","Solsegel ger skugga under varma dagar och bänkar i massiv ek från lokala hantverkare skapar en trivsam miljö för vila och picknick."]}
+  ],guidance:"Malandsbadet har en restaurerad utomhussoltrappa i tre nivåer och särskilda sittplatser för vila och picknick med solsegel och ekbänkar enligt kommunen. Ombyggnaden invigdes 2025. Uppgiften avser dessa utomhusytor, inte separat inomhusrelax eller lediga sittplatser vid ett visst besök. Kontrollera badets säsong."},
+ {id:"fjarran-hojderbadet-utomhus",name:"Fjärran Höjderbadets utebad",operator:"Gävle kommun",code:"2180",address:"Lantmäterigatan 5",site:"https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/oppettider-och-kontakt/",field:"relaxArea",source:"https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/bada-och-simma/familjebad-och-simhall/",
+  parent:{id:"fjarran-hojderbadet",name:"Fjärran Höjderbadet",site:"https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/"},
+  pages:[
+   {url:"https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/bada-och-simma/familjebad-och-simhall/",title:"Familjebad och simhall – Gävle kommun",headings:["Familjebad och simhall"],scope:{start:"Bada utomhus För dig som vill bada ute",end:"Upptäck badet och ytorna utomhus"},evidence:["finns ett stort område med plats för både aktivitet och avkoppling.","soltrappa gröna ytor för picknick och lek."]},
+   {url:"https://www.gavlefastigheter.se/fastighet/fjarran-hojder/",title:"Fjärran Höjder – Gavlefastigheter",headings:["Fjärran Höjder"],evidence:["Ursprungligen var Fjärran Höjder ett utomhusbad med tre bassänger, invigt 1972."]},
+   {url:"https://www.visitgavle.se/sv/fjarran-hojderbadet",title:"Fjärran Höjderbadet | Visit Gävle",headings:["Fjärran Höjderbadet"],evidence:["På sommaren är utebadet öppet med stora gräsytor och lekparker och flera bassänger för både stora och små."]}
+  ],guidance:"Fjärran Höjderbadets sommaröppna utebad har en särskild soltrappa enligt Gävle kommun, i uteområdet för aktivitet och avkoppling. Uppgiften avser soltrappan utomhus, inte den separata inomhusrelaxen, dess entré eller lediga sittplatser vid ett visst besök. Kontrollera aktuella öppettider för utebadet."},
+ {id:"allehallen-utomhuspool",name:"Utomhuspoolen",operator:"Hallsbergs kommun",code:"1861",address:"Södra Allén 6",site:"https://www.hallsberg.se/kultur-och-fritid/allehallens-simhall-och-gym/badet.html",field:"relaxArea",source:"https://www.hallsberg.se/kultur-och-fritid/allehallens-simhall-och-gym/badet.html",
+  parent:{id:"allehallen",name:"Alléhallen",site:"https://www.hallsberg.se/kultur-och-fritid/allehallens-simhall-och-gym.html"},
+  pages:[
+   {url:"https://www.hallsberg.se/kultur-och-fritid/allehallens-simhall-och-gym/badet.html",title:"Badet - Hallsbergs kommun",headings:["Badet"],scope:{start:"Utomhuspoolen Vår utomhuspool är öppen under sommaren.",end:"Ordningsregler Det är viktigt att du som vuxen ansvarar"},evidence:["Poolen är oval och cirka 10 meter lång. Det finns också utedusch, soldäck och grönytor."]},
+   {url:"https://www.lanstrafiken.se/utflyktsmal/bada-inomhus/",canonical:"",title:"Ta bussen till bad och äventyrsbad i Örebro län | Länstrafiken Örebro",headings:["Bada inomhus? Vi tar dig dit!"],scope:{start:"Allébadet Allébadet i Hallsberg",end:"Djupadalsbadet Djupadalsbadet i Kumla"},evidence:["Under sommaren finns det också en utomhuspool som är cirka 10 meter lång. Det finns utedusch, soldäck och fina grönytor."]}
+  ],guidance:"Alléhallens sommaröppna utomhuspool har ett särskilt soldäck enligt Hallsbergs kommun och Länstrafiken Örebro. Uppgiften avser utomhusdäcket, inte en separat inomhusrelax eller lediga sittplatser vid ett visst besök. Kontrollera badets aktuella säsong."},
+ {id:"pite-havsbad",name:"Pite Havsbad",operator:"Pite Havsbad",code:"2581",address:"Hotellvägen 50",site:"https://pitehavsbad.se/se-gora/aventyrsbadet/",environment:"indoor",field:"relaxArea",source:"https://pitehavsbad.se/tillganglighet/",
+  companion:{id:"pite-havsbad-utomhuspool",name:"Pite Havsbad utomhuspool",site:"https://pitehavsbad.se/aktiviteter/utomhuspool/",environment:"outdoor"},
+  pages:[
+   {url:"https://pitehavsbad.se/tillganglighet/",title:"Tillgänglighet - Pite Havsbad",headings:[],evidence:["Inne i äventyrsbadet finns hiss för att ta sig till plan 2 där bl.a. solterrass, bar, bastu och bubbelpooler finns."]},
+   {url:"https://pitehavsbad.se/se-gora/",title:"Se & Göra på Pite Havsbad | Upplevelser för hela familjen",headings:["Mängder av upplevelser, året runt."],evidence:["Äventyrsbadet erbjuder mängder av rutschkanor och pooler samt en toppmodern solterrass."]}
+  ],guidance:"Pite Havsbads äventyrsbad har en särskild solterrass på plan 2 enligt operatören. Uppgiften avser solterrassen i äventyrsbadet, inte det separata spaet vid stranden. Solterrassens inomhus- eller utomhusläge, typ av solbelysning och lediga sittplatser vid ett visst besök är inte verifierade."}
 ];
 const fits=(s,r)=>s?.id===r.id&&s.name===r.name&&s.address===r.address&&s.website===r.site&&s.environment===(r.environment??"outdoor")&&!s.reservationOnly;
 function target(f,r){
  if(f?.operator!==r.operator||f.municipalityCode!==r.code)return -1;
  if(f.id===r.id&&f.name===r.name&&f.sections?.length===1&&fits(f.sections[0],r))return 0;
+ if(f.id===r.id&&f.name===r.name&&r.companion&&f.sections?.length===2){
+  const c=r.companion;
+  if(!f.sections.some(s=>s.id===c.id&&s.name===c.name&&s.website===c.site&&s.address===r.address&&s.environment===c.environment))return -1;
+  return f.sections.findIndex(s=>fits(s,r));
+ }
  const p=r.parent;
  if(!p||f.id!==p.id||f.name!==p.name||f.sections?.length!==2)return -1;
  const main=f.sections.find(s=>s.id===p.id&&s.name===p.name&&s.website===p.site&&s.address===r.address&&s.environment==="indoor");
@@ -76,7 +106,13 @@ const unavailable=/(?:utegymmet|gymmet|hissen) (?:är|har) (?:tillfälligt |perm
 export function verifyOutdoorSitePage(html,p){
  let a;
  try{a=nordicPageFingerprint(html,p.url);}catch{return false;}
- return a.canonical===(p.canonical??p.url)&&a.title===p.title&&JSON.stringify(a.headings)===JSON.stringify(p.headings)&&p.evidence.every(v=>a.text.includes(v))&&!unavailable.test(a.text)&&!(p.evidence.some(v=>/soldäck|solterrass/iu.test(v))&&/(?:soldäcket|solterrassen|takterrassen) (?:är|har) (?:tillfälligt |permanent )?(?:stäng|avstäng|upphör|tagits bort)/iu.test(a.text));
+ let scope=a.text;
+ if(p.scope){
+  const {start,end}=p.scope,first=scope.indexOf(start),last=scope.indexOf(end);
+  if(first<0||last<=first||scope.indexOf(start,first+start.length)!==-1||scope.indexOf(end,last+end.length)!==-1)return false;
+  scope=scope.slice(first,last);
+ }
+ return a.canonical===(p.canonical??p.url)&&a.title===p.title&&JSON.stringify(a.headings)===JSON.stringify(p.headings)&&p.evidence.every(v=>scope.includes(v))&&!unavailable.test(scope)&&!(p.evidence.some(v=>/soldäck|solterrass|soltrappa/iu.test(v))&&/(?:soldäcket|solterrassen|takterrassen|soltrappan) (?:är|har) (?:tillfälligt |permanent )?(?:stäng|avstäng|upphör|tagits bort)/iu.test(scope));
 }
 const owned=(s,r)=>fits(s,r)&&s.amenities?.[r.field]?.source?.url===r.source&&s.amenities[r.field].guidance===r.guidance;
 const independent=(s,r)=>fits(s,r)&&!owned(s,r)&&(typeof s.amenities?.[r.field]?.available==="boolean"||s.amenities?.[r.field]?.available===null&&s.amenities[r.field].source)?s.amenities[r.field]:undefined;
@@ -93,6 +129,7 @@ export async function collectOutdoorSiteAccess(f,previous,stamp,fetchOfficial,tr
  if(within&&!recent)checks=await Promise.all(r.pages.map(p=>trySource(p.url,async()=>verifyOutdoorSitePage(await fetchOfficial(p.url),p))));
  const value=within&&(checks?.every(v=>v===true)?{available:true,source:{url:r.source,checkedAt:stamp},validTo,guidance:r.guidance}:(!checks||checks.every(v=>v!==false))&&prior&&now-Date.parse(prior.source.checkedAt)<7*86400000?prior:undefined);
  const visit=s.visit??{notes:[],links:[]},links=r.pages.map(p=>({title:p.url===r.source?(r.field==="gym"?"Gym vid badanläggningen":r.field==="relaxArea"?"Soldäck eller solterrass vid badet":"Tillgänglighet vid utebadets entré"):"Aktuell information om anläggningen",url:p.url}));
+ if(!links.some(l=>l.url===r.source))links.push({title:"Soldäck eller solterrass vid badet",url:r.source});
  const notes=visit.notes.filter(n=>n!==r.guidance),vlinks=visit.links.filter(l=>!links.some(x=>x.url===l.url&&x.title===l.title));
  if(value){notes.push(r.guidance);for(const l of links)if(!vlinks.some(v=>v.url===l.url))vlinks.push(l);}
  if(!value&&!owned(s,r)&&!visit.notes.includes(r.guidance))return f;

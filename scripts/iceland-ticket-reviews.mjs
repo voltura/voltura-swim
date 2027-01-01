@@ -7,6 +7,18 @@ import { icelandRenewableTickets } from "./iceland-renewable-tickets.mjs";
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const icelandTicketReviews = [
   klausturTicketReview,dalvikWalletTicketReview,seljavallalaugTicketReview,hellulaugTicketReview,
+  // Exact current bilingual Grandi Spa tariff, independent native current
+  // review. Historical renewable article remains unchanged; no generic
+  // seed freshness is inferred. English owner page checked 18:00:57.303Z
+  // 99678c3931f1e47b5b38f2a995579c2e1010f62b2220dfdd979e2edcae2da922.
+  {sectionId:"is-grandi-spa",destination:["Grandi Spa","Center Hotels","0000","Grandi Spa","Seljavegur 2, 101 Reykjavík","indoor",true],
+    website:"https://www.centerhotels.com/is/spa",
+    url:"https://www.centerhotels.com/is/hotel-grandi-reykjavik/grandi-spa",checkedAt:"2027-01-01T18:01:06.605Z",
+    digest:"ebf95574f51887915585c74f0268a05b188c1045928cea8511034fa888ef173b",
+    proofs:["Aðgangur kostar 5.900 kr. á mann.","Bóka þarf aðgang að heilsulindinni með a.m.k. 24 klst. fyrirvara.","Aðgangur er innifalið með aðgangi að heilsulindinni."],
+    previous:{url:"https://www.centerhotels.com/is/hotel-grandi-reykjavik/grandi-spa",checkedAt:"2026-12-31T17:15:19.616Z",
+      title:"Verð hjá Granda spa",scope:"Stök heimsókn",prices:["Aðgangur 5.900 ISK"],terms:["Aðgangur að tækjasal er innifalinn. Bóka þarf með að minnsta kosti 24 klst. fyrirvara."]},
+    offer:{title:"Verð hjá Granda spa",scope:"Stök heimsókn",prices:["Aðgangur 5.900 ISK"],terms:["Aðgangur að tækjasal er innifalinn. Bóka þarf með að minnsta kosti 24 klst. fyrirvara."]}},
   {sectionId:"is-hilton-reykjavik-spa",destination:hiltonCurrentPin,url:hiltonCurrentUrl,checkedAt:hiltonTransitionAt,digest:hiltonCurrentDigest,
     proofs:["Reykjavík Spa Hilton - Admission Spa admission: ISK 6.900 Hotel guest rate: ISK 4.590","The minimum age for access to Reykjavík Spa Hilton and massage treatments is 16 years."],
     offer:hiltonCurrentOffer},

@@ -2686,6 +2686,9 @@ export const finnishTicketTables = [
     checkedAt: "2026-12-31T11:03:56.430Z",
     digest: "ac36fcabfeb0f9091ec503724528e3ffdd516e3635030fe09162cf22b9b1484e",
     evidence: ["7,00–12,00 € / hlö / tunti", "22,00–79,00 € / tunti", "7 henkeä Saunomisaika", "1 tunti Koko käynti", "noin 90 min", "Kaikki vuorot ovat sekavuoroja.", "Uima-asu on pakollinen.", "Näet tarkan hinnan ja vapaat ajat kalenterista ennen maksua."],
+    // Current operator Finnish and English booking ranges agree; physical scope remains reservation-only.
+    currentProof:{checkedAt:"2027-01-01T18:03:26.573Z",digest:"ac36fcabfeb0f9091ec503724528e3ffdd516e3635030fe09162cf22b9b1484e",reservationOnly:true,
+      evidence: ["7,00–12,00 € / hlö / tunti", "22,00–79,00 € / tunti", "7 henkeä Saunomisaika", "1 tunti Koko käynti", "noin 90 min", "Kaikki vuorot ovat sekavuoroja.", "Uima-asu on pakollinen.", "Näet tarkan hinnan ja vapaat ajat kalenterista ennen maksua."]},
     offers: [{ title: "Laudepaikka yhteiseltä saunavuorolta", prices: ["Laudepaikka 7,00–12,00 € / hlö / tunti", "Koko sauna omalle porukalle (enintään 7 henkeä) 29,00–99,00 € / tunti"], terms: ["Saunomisaika 1 tunti; koko käynti noin 90 min vaihtoaikoineen.", "Kaikki vuorot sekavuoroja, uima-asu pakollinen.", "Hinta vaihtelee vuoron mukaan; tarkka hinta varauskalenterissa."] }],
     previousUrl: "https://www.loylykontti.fi/fi/saunas/espoo/kivenlahti",
     seedOffers: [{ title: "Laudepaikka yhteiseltä saunavuorolta", prices: ["Laudepaikka 7,00–12,00 € / hlö / tunti", "Koko sauna omalle porukalle (enintään 7 henkeä) 22,00–89,00 € / tunti"], terms: ["Saunomisaika 1 tunti; koko käynti noin 90 min vaihtoaikoineen.", "Kaikki vuorot sekavuoroja, uima-asu pakollinen.", "Hinta vaihtelee vuoron mukaan; tarkka hinta varauskalenterissa."] }],

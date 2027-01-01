@@ -1,0 +1,37 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { reviewedFilterArticles } from "../scripts/reviewed-filter-articles.mjs";
+import { swedishAmenityArticle } from "../scripts/swedish-amenity-article.mjs";
+import { swedishAmenityReviews } from "../scripts/swedish-amenity-reviews.mjs";
+
+const ids=["stromstads-badanstalt","stromstads-rehabbassang","clarion-grand-ostersund-relax"];
+const read=async(_key,fn)=>{try{return await fn();}catch{return undefined;}};
+const at="2027-01-01T18:25:00.000Z";
+for(const id of ids) test(id+" narrow complete inventory only, finite evidence and independent preservation",async()=>{
+  const rows=swedishAmenityReviews.filter(r=>r.sectionId===id&&r.key==="hotTub");
+  assert.equal(rows.length,1);
+  const review=rows[0];
+  const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=review.destination;
+  const pools=[{name:"Warm pool",temperature:34,features:["Water play"]}];
+  const section={id,name:sName,address,environment,reservationOnly,website:review.website,amenities:{hotTub:{available:null},sauna:{available:true},classes:{available:true}},pools:structuredClone(pools),admission:[],hours:[]};
+  const sibling={...structuredClone(section),id:id+"-other",environment:"mixed",amenities:{hotTub:{available:true}}};
+  const facility={id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+  const {pages,refreshSweden}=reviewedFilterArticles([review],swedishAmenityArticle,"swedishAmenities");
+  assert.ok(pages(facility,section,"2027-01-01").some(x=>x.url===review.url&&x.keys.includes("hotTub")));
+  assert.deepEqual(pages(facility,{...section,address:address+" ändrad"},"2027-01-01"),[]);
+  assert.deepEqual(pages(facility,sibling,"2027-01-01"),[]);
+  assert.equal(await refreshSweden([facility],new Map(),assert.fail,read,at,"2027-01-01"),true);
+  assert.deepEqual(section.amenities.hotTub,{available:false,source:{url:review.url,checkedAt:review.checkedAt},validTo:review.validTo,guidance:review.guidance});
+  assert.deepEqual(section.amenities.sauna,{available:true});
+  assert.deepEqual(section.amenities.classes,{available:true});
+  assert.deepEqual(section.pools,pools);
+  assert.deepEqual(section.admission,[]);
+  assert.deepEqual(section.hours,[]);
+  assert.deepEqual(sibling.amenities.hotTub,{available:true});
+  const expiry=review.validTo==="2027-05-31"?"2027-06-01":"2027-07-01";
+  await refreshSweden([facility],new Map(),assert.fail,read,expiry+"T00:00:00.000Z",expiry);
+  assert.deepEqual(section.amenities.hotTub,{available:null});
+  section.amenities.hotTub={available:true,source:{url:"https://example.test/independent",checkedAt:at}};
+  await refreshSweden([facility],new Map(),assert.fail,read,at,"2027-01-01");
+  assert.deepEqual(section.amenities.hotTub,{available:true,source:{url:"https://example.test/independent",checkedAt:at}});
+});

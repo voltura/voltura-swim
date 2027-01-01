@@ -3,11 +3,12 @@ import test from "node:test";
 import {collectOutdoorSiteAccess,outdoorSiteRules,verifyOutdoorSitePage} from "../scripts/swedish-outdoor-site-access.mjs";
 const now="2027-01-01T17:41:00Z";
 const esc=s=>s.replace(/&/gu,"&amp;").replace(/</gu,"&lt;").replace(/>/gu,"&gt;");
-const html=(p,lines=p.evidence,canonical=p.canonical??p.url)=>"<html><head><title>"+esc(p.title)+"</title>"+(canonical?"<link rel='canonical' href='"+canonical+"'>":"")+"</head><body><main>"+p.headings.map(x=>"<h1>"+esc(x)+"</h1>").join("")+lines.map(x=>"<p>"+esc(x)+"</p>").join("")+"</main></body></html>";
+const html=(p,lines=p.evidence,canonical=p.canonical??p.url)=>"<html><head><title>"+esc(p.title)+"</title>"+(canonical?"<link rel='canonical' href='"+canonical+"'>":"")+"</head><body><main>"+p.headings.map(x=>"<h1>"+esc(x)+"</h1>").join("")+(p.scope?"<p>"+esc(p.scope.start)+"</p>":"")+lines.map(x=>"<p>"+esc(x)+"</p>").join("")+(p.scope?"<p>"+esc(p.scope.end)+"</p>":"")+"</main></body></html>";
 const map=new Map(outdoorSiteRules.flatMap(r=>r.pages.map(p=>[p.url,html(p)]))),fetch=async u=>map.get(u),attempt=async(u,fn)=>{try{return await fn()}catch{return undefined;}};
 function target(r,grouped=false){
  const s={id:r.id,name:r.name,website:r.site,environment:r.environment??"outdoor",address:r.address,amenities:{sauna:{available:true},cafe:{available:true}},visit:{notes:["Annan uppgift"],links:[{title:"Övrig info",url:r.site}]}};
  const f={id:r.id,name:r.name,operator:r.operator,municipalityCode:r.code,sections:[s]};
+ if(grouped&&r.companion){const c=r.companion;return {...f,sections:[s,{id:c.id,name:c.name,website:c.site,address:r.address,environment:c.environment,amenities:{gym:{available:true}}}]};}
  if(grouped&&r.parent){const p=r.parent;return {...f,id:p.id,name:p.name,sections:[{id:p.id,name:p.name,website:p.site,address:r.address,environment:"indoor",amenities:{gym:{available:true},accessible:{available:true}}},s]};}
  return f;
 }
@@ -22,6 +23,7 @@ test("exact public gym, outdoor rest deck and entry accessibility rules preserve
    assert.ok(a.sections[i].visit.notes.includes("Annan uppgift"));
    assert.ok(a.sections[i].visit.notes.includes(r.guidance));
    if(i===1)assert.deepEqual(a.sections[0],f.sections[0]);
+   if(grouped&&r.companion){assert.deepEqual(a.sections[1],f.sections[1]);const wrongCompanion={...f,sections:[s,{...f.sections[1],website:"https://example.com/"}]};assert.deepEqual(await collectOutdoorSiteAccess(wrongCompanion,s,now,()=>assert.fail("wrong companion"),attempt),wrongCompanion);}
    const wrong={...f,sections:f.sections.map((x,j)=>j===i?{...x,address:"Fel adress"}:x)};
    assert.deepEqual(await collectOutdoorSiteAccess(wrong,s,now,()=>assert.fail("wrong identity"),attempt),wrong);
   }
@@ -29,7 +31,11 @@ test("exact public gym, outdoor rest deck and entry accessibility rules preserve
    assert.equal(verifyOutdoorSitePage(html(p),p),true);
    assert.equal(verifyOutdoorSitePage(html(p,[]),p),false);
    assert.equal(verifyOutdoorSitePage(html(p,p.evidence,"https://example.com/"),p),false);
-   if(r.field==="relaxArea"&&/soldäck|solterrass/iu.test(p.evidence.join(" ")))assert.equal(verifyOutdoorSitePage(html(p,[...p.evidence,"Soldäcket är permanent stängt."]),p),false);
+   if(r.field==="relaxArea"&&/soldäck|solterrass|soltrappa/iu.test(p.evidence.join(" ")))assert.equal(verifyOutdoorSitePage(html(p,[...p.evidence,"Soldäcket är permanent stängt."]),p),false);
+   if(p.scope){
+    assert.equal(verifyOutdoorSitePage(html({...p,scope:undefined}),p),false);
+    assert.equal(verifyOutdoorSitePage(html(p,[]).replace("</main>",p.evidence.map(x=>"<p>"+esc(x)+"</p>").join("")+"</main>"),p),false);
+   }
   }
  }
 });

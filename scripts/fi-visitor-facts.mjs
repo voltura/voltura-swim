@@ -292,6 +292,16 @@ function exactOutdoorNegative(section,entry,key,negativeEnd){
 
 function sameAddress(section, review) {
   if ((section.address ?? null) === review.address) return true;
+  // The actual retained Saunatemppeli listing may lack the address while
+  // the current exact reviewed seed already has Kaupinojan location.
+  // Match only the operator-confirmed same yurt at its current address,
+  // not the old Rauhaniemi location or any host sauna.
+  if(review.section==="fi-saunatemppeli-tampere"&&review.address===null&&
+      review.website==="https://www.saunatemppeli.fi/"&&section.website===review.website&&
+      section.address==="Kaupinpuistonkatu 1A, 33500 Tampere"&&
+      review.entries.some(e=>e.url==="https://www.saunatemppeli.fi/sauna-rituals"&&
+        e.digest==="17037e77771c162a3462ad5f3434ddd2bda8b3835767ab9c653e51f76e556c41"))return true;
+
   if(review.section==="fi-allas-pool"&&review.address==="Katajanokanlaituri 2, 00160 Helsinki"&&
       section.address==="Katajanokanlaituri 2 A, 00160 Helsinki"&&section.website==="https://allaspool.fi/"&&
       review.entries.some(e=>e.url==="https://www.allaspool.fi/uima-altaat/"&&
@@ -795,6 +805,25 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       negativeEnd===reviewBy&&keys.includes(key)&&Boolean(note)&&available===false&&section.pools?.length===shape.length&&
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
     if(entry.scoped111Amenity&&!scoped111Amenity)continue;
+    // Exact public self-service/non-gym scopes, separate neighbouring facilities.
+    const scoped112Amenity=entry.scoped112Amenity===true && [
+      ["fi-saunaravintola-kaihu-mikkeli","Saunaravintola Kaihu","https://mikkelipuisto.fi/saunaravintola-kaihu/","Pursialankatu 5, 50100 Mikkeli","mixed",false,"https://mikkelipuisto.fi/saunaravintola-kaihu/","5fc2210190a05b5646ad96719cb631e7688ad543d20b410d2e25a6954977c73b","2027-06-30",["gym"],[]],
+      ["fi-kankaan-sauna-jyvaskyla","Kankaan sauna","https://kankaansauna.fi/info/","Kympinkatu 3, 40320 Jyväskylä","indoor",false,"https://kankaansauna.fi/info/","8b68990b2d34510b3f6a6dbdfc5eded1a39d7c956796089dc5c3fd376f67ce25","2027-06-30",["gym"],[["Avantoallas","leisure",1]]],
+      ["fi-vanai-bastu-hameenlinna","Vanai Bistro & Bastu","https://vanai.fi/sauna-ja-poreet/","Mensanaukio 4, 13200 Hämeenlinna","mixed",false,"https://vanai.fi/sauna-ja-poreet/","472e4c549deb1c26083a33fee9ac8b9e639a613996d8e4730a89bb2ebae168b2","2027-06-30",["gym"],[]],
+      ["fi-saunaravintola-kaarna-kaarina","Saunaravintola Kaarna","https://saunaravintolakaarna.fi/sauna/","Uimarannantie 58, 20780 Kaarina","mixed",false,"https://saunaravintolakaarna.fi/sauna/","e9ddd6727b922c069ec3815360d95999882059551b761014870743148663007a","2027-06-30",["gym"],[]],
+      ["fi-saunaravintola-flou-tampere","Saunaravintola FLOU","https://www.flousauna.fi/sauna/","Jalkasaarentie 7, 33230 Tampere","indoor",false,"https://www.flousauna.fi/sauna/","f3b41a1410c06418fa1b24b9b40f3d657bec7ea765b46020232be59e096028d4","2027-06-30",["gym"],[]],
+      ["fi-koli-relax-spa","Koli Relax Spa","https://kolirelaxspa.fi/aukiolo-ja-hinnat","Ylä-Kolintie 39, 83960 Lieksa","indoor",false,"https://kolirelaxspa.fi/palvelut","55dae868cf4eca4c16102adced5b948203e3a2da3345d8a62cb5fb78e0f7d222","2027-06-30",["gym"],[["Valo-ääniallas","leisure",1],["Poreallas","leisure",1],["Kylmäallas","leisure",1],["Ulkopaljut","leisure",1]]],
+      ["fi-hotel-kalevala","Hotel Kalevala","https://hotellikalevala.fi/en/saunas/","Väinämöinen 9, 88900 Kuhmo","mixed",false,"https://hotellikalevala.fi/wellness/","1a1543003553ea250bcf884c9657aae25361f091d61421a29b488aef4fc6e79d","2027-06-30",["gym"],[]],
+      ["fi-holiday-club-salla","Holiday Club Salla","https://www.holidayclubresorts.com/fi/loma-asunnot/salla/kylpyla/","Revontulentie 2, 98900 Salla","indoor",false,"https://www.holidayclubresorts.com/fi/loma-asunnot/salla/kylpyla/","c9cc2e0034fb95da1c6b9734650c9dcd1adf1d085afa23007aa0e2cb169eaa72","2027-06-30",["gym"],[["Kuntoallas","lap",1],["Lastenallas",null,1],["Poreallas",null,1]]],
+      ["fi-saariselan-sauna","Saariselän Sauna","https://www.saariselkavillas.fi/saariselansauna/","Koivupolku 1, 99830 Saariselkä","mixed",false,"https://www.saariselkavillas.fi/saariselansauna/","7a49af7378bda23622b08f468e4e59c5c7fb5423c727a14cb7403b510b86c774","2027-06-30",["gym"],[["Drop-poreallas","leisure",1],["Kylmäallas ulkona","leisure",1]]],
+      ["fi-flamingo-spa-vesipuisto","Vesipuisto","https://www.flamingospa.fi/en/","Tasetie 8, 01510 Vantaa","indoor",false,"https://www.flamingospa.fi/","3c78f555ef46364020a4724ac0fec76c7773edd33e91bef549612baac353849b","2027-06-30",["gym"],[["Sporttiallas","leisure",1],["Geysir ja Jaguzzi -porealtaat","leisure",1],["Attraktioallas","leisure",1],["Lastenallas","leisure",1],["Vastavirta-allas","leisure",1],["Hyppyallas","diving",1]]],
+      ["fi-flamingo-spa","Spa & saunamaailma","https://www.flamingospa.fi/en/home-2/sauna-and-treatment-world-for-adults/","Tasetie 8, 01510 Vantaa","indoor",false,"https://www.flamingospa.fi/","3c78f555ef46364020a4724ac0fec76c7773edd33e91bef549612baac353849b","2027-06-30",["gym"],[["Lämminvesiallas","leisure",1],["Mineraalivesiallas","leisure",1],["Avanto","leisure",1]]],
+    ].some(([id,venueName,website,address,environment,reservationOnly,url,digest,reviewBy,keys,shape])=>
+      section.id===id&&section.name===venueName&&section.website===website&&(section.address??null)===address&&section.environment===environment&&
+      Boolean(section.reservationOnly)===reservationOnly&&entry.sectionId===id&&entry.url===url&&entry.digest===digest&&
+      negativeEnd===reviewBy&&keys.includes(key)&&Boolean(note)&&available===false&&section.pools?.length===shape.length&&
+      shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
+    if(entry.scoped112Amenity&&!scoped112Amenity)continue;
     const seasonalBabySwim = !entry.scoped105Amenity && !espooCouncil && key === "babysim";
     const laguuniWinterOffer = entry.url === "https://shop.laguuniin.fi/fi_FI" && key === "sauna" &&
       section.id === "fi-laguuni-mustikkamaa-talviuintipaikka";
@@ -930,7 +959,7 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       negativeEnd===(exactCoolInventory[2]??"2027-06-30") && section.environment==="indoor" &&
       (!coolInventoryAdditions[section.id] || section.poolCount===undefined) && section.pools?.length===exactCoolInventory[1].length &&
       exactCoolInventory[1].every(expected=>section.pools.some(p=>sameCoolInventoryPool(p,expected)));
-    if (negativeEnd !== undefined && (available !== false || !((seasonalBabySwim && !lahtiInventory && !liprakkaInventory && !coolInventorySource) || espooConfiguration || laguuniWinterOffer || lahtiConfiguration || liprakkaConfiguration || coolConfiguration || kamppiCurrentGym || orivesiSeparateGym || kurikkaPublicGym || laitilaSeparateGym || separatePublicGym || heinavesiSeparateGym || distinctGymVisitorScope || ohrasaariSeparateGym || vaasaSeparateClubSauna || sotkuWinterAmenities || scoped105Amenity || scoped106Amenity || scoped107Amenity || scoped108Amenity || scoped109Amenity || scoped110Amenity || scoped111Amenity || eskolaCitySite || ouluTower || allasOutdoorWhirlpool || kuhmoPadasjokiWhirlpool || piispalaWhirlpool || matchesReviewedSeparateIndoorWhirlpool(section,entry,key,negativeEnd) || exactOutdoorNegative(section,entry,key,negativeEnd) || solbackaPoolLadder) ||
+    if (negativeEnd !== undefined && (available !== false || !((seasonalBabySwim && !lahtiInventory && !liprakkaInventory && !coolInventorySource) || espooConfiguration || laguuniWinterOffer || lahtiConfiguration || liprakkaConfiguration || coolConfiguration || kamppiCurrentGym || orivesiSeparateGym || kurikkaPublicGym || laitilaSeparateGym || separatePublicGym || heinavesiSeparateGym || distinctGymVisitorScope || ohrasaariSeparateGym || vaasaSeparateClubSauna || sotkuWinterAmenities || scoped105Amenity || scoped106Amenity || scoped107Amenity || scoped108Amenity || scoped109Amenity || scoped110Amenity || scoped111Amenity || scoped112Amenity || eskolaCitySite || ouluTower || allasOutdoorWhirlpool || kuhmoPadasjokiWhirlpool || piispalaWhirlpool || matchesReviewedSeparateIndoorWhirlpool(section,entry,key,negativeEnd) || exactOutdoorNegative(section,entry,key,negativeEnd) || solbackaPoolLadder) ||
         entry.sectionId !== section.id || !/^\d{4}-\d{2}-\d{2}$/u.test(negativeEnd) ||
         !Number.isFinite(Date.parse(negativeEnd)) || prior?.validTo && prior.validTo !== negativeEnd)) continue;
     const negativeExpired = negativeEnd && dateIn({checkedAt}) > negativeEnd;
@@ -1066,6 +1095,22 @@ export function applyFinnishVisitorFacts(catalogue, checkedAt) {
           entry.url === "https://masku.fi/pikisaari-siirtyi-kokonaan-maskun-kunnan-omistukseen-nousiaisten-kanssa-tehty-kauppa-edistaa-alueen-kehittamista") {
         facility.operator = "";
         changed = true;
+      }
+      // Withdraw only this legacy restaurant-only cafe attribution. Retain the
+      // actual bistro/bar visitor guidance, and never suppress newer or
+      // independent evidence of a dedicated cafe if one is later established.
+      const vanaiCafe=section.amenities.cafe;
+      if(entry.withdrawVanaiRestaurantCafe===true&&facility.id==="fi-vanai-bastu-hameenlinna"&&
+        facility.name==="Vanai Bistro & Bastu"&&facility.operator==="Vanai Bistro & Bastu"&&facility.municipalityCode==="109"&&
+        section.id===facility.id&&section.name===facility.name&&section.website==="https://vanai.fi/sauna-ja-poreet/"&&
+        section.address==="Mensanaukio 4, 13200 Hämeenlinna"&&section.environment==="mixed"&&!section.reservationOnly&&
+        section.pools?.length===0&&entry.url==="https://vanai.fi/ravintola/"&&
+        entry.digest==="b14984da32bb22e4dbc929ee96d377dba01843cc0cae5fca95149a972e6fb94d"&&
+        vanaiCafe?.available===true&&vanaiCafe.source?.url==="https://vanai.fi/sauna-ja-poreet/"&&
+        vanaiCafe.source.checkedAt==="2026-12-12T20:55:00.000Z"&&
+        vanaiCafe.note==="Bistro/ravintola samassa rakennuksessa; sauna on anniskelualuetta.") {
+        section.amenities.cafe={available:null,note:"Bistro/ravintola ja kesäbaarin terassilla myös kahvia ja pientä syötävää; sauna on anniskelualuetta. Erillistä kahvilapalvelua ei ole nykyisissä omistajan palvelukuvauksissa vahvistettu."};
+        changed=true;
       }
       if (recordFinnishVisitorFacts(section, entry, checkedAt)) changed = true;
     }

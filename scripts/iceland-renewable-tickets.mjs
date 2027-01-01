@@ -747,6 +747,7 @@ const tariffs = [
     url: "https://www.centerhotels.com/is/hotel-grandi-reykjavik/grandi-spa",
     checkedAt: "2026-12-30T09:22:11.614Z",
     digest: "8ee76bc4c86be7f57a3b211ed325c92d595a0f660618ae0c48e662dea01be153",
+    until: "2027-01-01T18:01:06.605Z", // Exact current operator receipt supersedes this article edition.
     proofs: ["Aðgangur kostar 5.900 kr. á mann.","Bóka þarf aðgang að heilsulindinni með a.m.k. 24 klst. fyrirvara.","Aðgangur er innifalið með aðgangi að heilsulindinni."],
     previous: {"url":"https://www.centerhotels.com/is/hotel-grandi-reykjavik/grandi-spa","checkedAt":"2026-12-11T12:57:48.394Z","title":"Verð hjá Granda spa","scope":"Stök heimsókn","prices":["Aðgangur 5.900 ISK"],"terms":["Aðgangur að tækjasal er innifalinn. Bóka þarf með að minnsta kosti 24 klst. fyrirvara."]},
     venues: [

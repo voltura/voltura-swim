@@ -207,15 +207,22 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
       reviewId += ":" + review.website;
     }
     if (section.id === "fi-saariselan-sauna") {
-      assert.equal(review.entries.length,1);
       const entry=review.entries[0];
       if (entry.inventory) {
+        assert.equal(review.entries.length,2);
+        const gym=review.entries[1];
+        assert.equal(gym.url,entry.url);
+        assert.equal(gym.digest,entry.digest);
+        assert.equal(gym.checkedAt,"2027-01-01T18:05:00.000Z");
+        assert.equal(gym.negativeProofThrough,"2027-06-30");
+        assert.deepEqual(gym.amenities,{gym:false});
         assert.equal(entry.checkedAt,"2027-01-01T12:47:28.952Z");
         assert.deepEqual(entry.inventory,[]);
         assert.deepEqual(entry.pools.map(p=>p.name),["Drop-poreallas","Kylmäallas ulkona"]);
         assert.equal(entry.admission,undefined);
         reviewId+=":inventory";
       } else {
+        assert.equal(review.entries.length,1);
         assert.equal(entry.checkedAt,"2026-12-30T04:26:03.433Z");
         assert.equal(entry.admission.title,"Saunapassi");
         assert.deepEqual(entry.admission.prices,["8 saunakertaa 160 €"]);
@@ -451,6 +458,18 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
             assert.deepEqual(cold.temperatureSource, {url:"https://www.kotka.fi/vapaa-aika/liikunta/uimahallit/karhulan-uimahalli/",checkedAt:"2026-12-12T12:25:00.000Z"});
           }
           assert.deepEqual(section.amenities[key], {available:null}, section.id);
+          continue;
+        }
+        // The historical Salla fixture deliberately reconstructs only
+        // the independently measured main pool. The later exact whole-spa
+        // scope requires all three named existing pools; preserve refusal
+        // on this incomplete fixture and the dedicated complete-scope test.
+        if(section.id==="fi-holiday-club-salla"&&key==="gym"&&expected.scoped112Amenity){
+          assert.equal(expected.url,"https://www.holidayclubresorts.com/fi/loma-asunnot/salla/kylpyla/");
+          assert.equal(expected.checkedAt,"2027-01-01T18:05:00.000Z");
+          assert.equal(expected.negativeProofThrough,"2027-06-30");
+          assert.deepEqual(section.pools,[{name:"Kuntoallas",kind:"lap",length:16}]);
+          assert.deepEqual(section.amenities.gym,{available:null});
           continue;
         }
         assert.equal(section.amenities[key].available, expected.amenities[key], section.id);
