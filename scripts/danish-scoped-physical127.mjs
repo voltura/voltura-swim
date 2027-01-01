@@ -73,6 +73,58 @@ const rows=[
  "absent": [
   "divingTower"
  ]
+},
+ {
+ "sectionId": "dk-haderslev-svoemmehal",
+ "website": "https://www.haderslevic.dk/faciliteter/haderslev-svoemmehal",
+ "destination": [
+  "Haderslev Svømmehal",
+  "Haderslev Idrætscenter",
+  "510",
+  "Haderslev Svømmehal",
+  "Clausensvej 1, 6100 Haderslev",
+  "indoor",
+  false
+ ],
+ "poolNames": [
+  "25 m bassin"
+ ],
+ "url": "https://www.haderslevic.dk/cafe-hic",
+ "validTo": "2027-06-30",
+ "checkedAt": "2027-01-01T22:58:00Z",
+ "pages": [
+  [
+   "https://www.haderslevic.dk/faciliteter/haderslev-svoemmehal",
+   "ac8a48ce58ad9fdf20bbab41e4ebdc89e7b127ca9a87f27b06dc498a4e4b25af"
+  ],
+  [
+   "https://www.haderslevic.dk/faciliteter/",
+   "113efddecd1a89e88a862b8a70b0dfab64ce61187480c46268533dd04d0ee751"
+  ],
+  [
+   "https://vojens.dk/wp-content/uploads/2022/06/Baggrundsrapport_behovs-og-potentialeanalyse_Haderslev-Kommune_marts2022.pdf",
+   "ba61790fc4bc717bd1a940555cfe310c00e38c1fd98a9aaa9c72274c4fbcef2c",
+   null,
+   "pdf",
+   3138424
+  ],
+  [
+   "https://www.haderslevic.dk/cafe-hic",
+   "6e3a76fa1994d5d2a372c9d8d8f6e82f63d7cad93562ef834d3d186ec4ecf8f6"
+  ]
+ ],
+ "amenities": {
+  "cafe": "Den aktuelle operatørs oversigt placerer den gamle svømmehal på Clausensvej 1 og Café HIC på Stadionvej 5. Den kommunalt bestilte tekniske gennemgang af hele den eksisterende svømmehal fra 2022 (s. 42, 71–72) dokumenterer ingen særskilt socialt opholdsareal eller café i svømmehallen; tidligere hovedadgang og foyer er lukket og bruges som depot. Den nuværende svømmehal beskrives på operatørens egen side fortsat som det samme lille anlæg med adgang fra syd.",
+  "relaxArea": "Den kommunalt bestilte tekniske gennemgang af den eksisterende svømmehal fra marts 2022 angiver udtrykkeligt, at der ikke er særlige opholdsarealer, bortset fra meget begrænsede siddemuligheder i bassinrummet og en stol på fordelingsgangen (s. 42, 71–72). Ombygning af depot til opholdsrum var et forslag, ikke en dokumenteret gennemført ændring. Aktuel operatør bekræfter samme eksisterende svømmehal og sydindgang."
+ },
+ "amenityGuidance": {
+  "cafe": "Der er ikke en selvstændig bemandet café i den dokumenterede almindelige, gamle svømmehal på Clausensvej 1. Operatørens Café HIC ligger særskilt på Stadionvej 5, ikke i svømmehallen. Dette siger ikke noget om andre spisesteder i nærheden.",
+  "relaxArea": "Den dokumenterede gamle svømmehal på Clausensvej 1 har ikke et særskilt gæsteopholds- eller afslapningsområde. Den kommunale gennemgang fra 2022 beskrev enkelte begrænsede siddemuligheder langs bassinvæggen og på fordelingsgangen. En fremtidig ombygning til opholdsrum var kun foreslået. Spørg personalet om aktuelle siddemuligheder."
+ },
+ "absent": [
+  "cafe",
+  "relaxArea"
+ ]
 }
 ];
 // Exact composite proofs bind the complete ordinary physical scope, and do
@@ -84,12 +136,20 @@ export function exactPhysical127PhotoLink(html,owner,url){
  $("img,source").each((_,e)=>{for(const attr of ["src","srcset","data-src","data-srcset"]){const v=$(e).attr(attr);if(!v)continue;const candidate=v.split(/\s+/)[0].replace(/\)$/,"");try{if(new URL(candidate,owner).href===url)linked=true;}catch{}}});
  return linked;
 }
+export function exactPhysical127CafeLocation(html){
+ const $=load(html);
+ const links=$(".card__hours__content__text a.btn__link").filter((_,e)=>$(e).text().trim().replace(/\s+/g," ")==="Stadionvej 5, 6100 Haderslev"&&!$(e).closest("[hidden],[aria-hidden=true]").length);
+ return links.length===1;
+}
 async function checkedPage(rule,fetchImpl,prior){
  const [url,digest,anchors,type,size,owner]=rule;
  if(type?.startsWith("image/")){const html=prior.get(owner);if(typeof html!=="string")throw Error("Missing exact image owner");if(!exactPhysical127PhotoLink(html,owner,url))throw Error("Changed exact linked photo");const response=await fetchSourceResponse(url,{headers:{accept:type},signal:AbortSignal.timeout(16000)},fetchImpl);if(response.status!==200||response.url!==url||response.headers.has("refresh")||(response.headers.get("content-type")??"").split(";")[0]!==type){await response.body?.cancel();throw Error("Wrong exact photo representation");}const bytes=await readSourceResponse(response,"bytes");if(bytes.length!==size||hash(bytes)!==digest)throw Error("Changed exact photo");return bytes;}
  if(type==="pdf"){const bytes=await readNordicVisitorDocument(url,fetchImpl);if(bytes.length!==size||hash(bytes)!==digest)throw Error("Changed exact physical document "+url);return bytes;}
  const html=await fetchNordicSource(url,{fetchImpl,retries:0});
  const p=nordicPageFingerprint(html,url);
+ // This site's visible contact card sits outside the fingerprinted article.
+ if(url==="https://www.haderslevic.dk/cafe-hic"&&!exactPhysical127CafeLocation(html))throw Error("Changed exact separate cafe location");
+
  let actual=p.digest;
  if(anchors){const [a,z]=anchors,i=p.text.indexOf(a),j=p.text.indexOf(z,i);if(i<0||j<=i||p.text.lastIndexOf(a)!==i)throw Error("Changed exact physical scope "+url);actual=hash(p.text.slice(i,j+z.length));}
  if(actual!==digest)throw Error("Changed exact physical page "+url);

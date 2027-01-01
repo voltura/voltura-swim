@@ -529,10 +529,11 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           assert.equal(review.until,"2027-06-30T22:00:00Z");
         }
         if(review.danishScopedPhysical127ValidTo!==undefined){
-          assert.equal(name,"dk-gammelbro-camping-badeland.divingTower");
+          assert.ok(["dk-gammelbro-camping-badeland.divingTower","dk-haderslev-svoemmehal.cafe","dk-haderslev-svoemmehal.relaxArea"].includes(name));
           assert.equal(review.absent.includes(key),true);
-          assert.equal(review.danishScopedPhysical127ValidTo,"2027-05-31");
-          assert.equal(review.until,"2027-05-31T22:00:00Z");
+          const validTo=review.sectionId==="dk-gammelbro-camping-badeland"?"2027-05-31":"2027-06-30";
+          assert.equal(review.danishScopedPhysical127ValidTo,validTo);
+          assert.equal(review.until,validTo+"T22:00:00Z");
         }
         if(review.danishScopedPhysical125ValidTo!==undefined){
           assert.ok(["dk-jyderup-svoemmehal.hotTub","dk-jyderup-svoemmehal.gym","dk-moens-svoemmehal.hotTub","dk-vig-svoemmehal.hotTub","dk-asnaes-svoemmehal.hotTub","dk-dgi-huset-vordingborg.accessible"].includes(name));

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {readFileSync} from "node:fs";
-import {danishScopedPhysical127Reviews as reviews,danishScopedPhysical127Readers as readers,scopedPhysical127Tuples,exactPhysical127PhotoLink} from "../scripts/danish-scoped-physical127.mjs";
+import {danishScopedPhysical127Reviews as reviews,danishScopedPhysical127Readers as readers,scopedPhysical127Tuples,exactPhysical127PhotoLink,exactPhysical127CafeLocation} from "../scripts/danish-scoped-physical127.mjs";
 import {recordNordicVisitorFacts,applyNordicVisitorReview} from "../scripts/nordic-reviewed-visitor-facts.mjs";
 import {nordicReviewedArticles,applyNordicReviewedArticle} from "../scripts/nordic-reviewed-articles.mjs";
 import {documentedAmenity} from "../src/model.ts";
@@ -72,4 +72,13 @@ test("Bound relative public photo links require the reviewed exact representatio
  assert.equal(exactPhysical127PhotoLink('<img src="/media/hall.jpg?rxy=0.1,0.2&amp;width=800">',owner,url),false);
  assert.equal(exactPhysical127PhotoLink('<img src="https://other.invalid/media/hall.jpg?rxy=0.1,0.2&amp;width=500">',owner,url),false);
  assert.equal(exactPhysical127PhotoLink('<div data-src="/media/hall.jpg?rxy=0.1,0.2&amp;width=500"></div>',owner,url),false);
+});
+
+test("Separate Haderslev cafe address must be in the exact visible contact card",()=>{
+ const card='<div class="card__hours__content__text"><a class="btn__link">Stadionvej 5, 6100 Haderslev</a></div>';
+ assert.equal(exactPhysical127CafeLocation(card),true);
+ assert.equal(exactPhysical127CafeLocation(card.replace("Stadionvej 5","Clausensvej 1")),false);
+ assert.equal(exactPhysical127CafeLocation('<div hidden>'+card+'</div>'),false);
+ assert.equal(exactPhysical127CafeLocation(card+card),false);
+ assert.equal(exactPhysical127CafeLocation('<p>Stadionvej 5, 6100 Haderslev</p>'),false);
 });
