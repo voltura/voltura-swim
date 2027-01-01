@@ -11,6 +11,97 @@ import {rjukanAccessUrl,rjukanAccessProof} from "./norwegian-rjukan-access.mjs";
 export const norwegianVisitorReviews = [
   ...norwegianOrdinaryPoolReviews,
   ...norwegianOutdoorPoolReviews,
+  // Same-building, separately purchased current membership. The municipal
+  // bath page independently names Elvetangen's operational public hall
+  // (native 2027-01-01T14:46:27.992Z, digest 985da4ca7738af0...).
+  {sectionId:"no-elvetangenbadet",website:"https://www.nittedal.kommune.no/artikkel/folkebadet",
+    destination:["Elvetangenbadet","Nittedal kommune","3232","Elvetangenbadet","Sloraveien 9, 1488 Hakadal","indoor",false],
+    url:"https://hakadal-il.no/gym/om-hil-gym",checkedAt:"2027-01-01T14:48:47.376Z",
+    digest:"132bbdeefab000e7eecb9e7ebbdaa30bb5868165dde9331aafbd8677a20afb98",
+    amenities:{gym:"HIL Gym er en selvbetjent Gym for medlemmer av Hakadal IL. Her finner du et område for egentrening innen kondisjon og styrke & cross-fit. Gymmen ligger sammen med den nye flerbrukshallen, svømmehallen og HIL sine lokaler på Elvetangen"},
+    amenityGuidance:{gym:"Hakadal IL driver et separat selvbetjent treningsrom på 200 m² i samme bygg på Elvetangen, med kondisjons- og styrkeutstyr for medlemmer. Sjekk medlemskap, adgangsbrikke og eventuelle reserverte tider; ordinær badebillett bekrefter ikke adgang til gymmen."}},
+  // Named pool club currently sells the combined fastbruker membership.
+  // Its current membership schedule independently rechecked
+  // https://www.lsvk.no/fastbruker/fastbrukertider-2/ at 14:47:43.411Z,
+  // digest 1bc3e98a9f5e7e3dfa193c86e9eb40be9a0a1b6bc5ae273492e3bc66a729569c.
+  {sectionId:"no-lambertseter-bad",website:"https://www.lsvk.no/publikumsbading-2/",
+    destination:["Lambertseter bad","Lambertseter Svømmeklubb","0301","Lambertseter bad","Langbølgen 24,\u00a01155 Oslo","indoor",false],
+    url:"https://www.lsvk.no/fastbruker/bli-medlem-2/",checkedAt:"2027-01-01T14:48:46.881Z",
+    digest:"0cff40d715536a0a717de8413108e8b881235f1a85e163882eb57e907cf1d80e",
+    amenities:{gym:"Som fastbruker på Lambertseter Bad har du fri tilgang til både svømmebasseng og styrkerom innenfor de tilgjengelige fastbrukertidene."},
+    amenityGuidance:{gym:"Lambertseter Svømmeklubb tilbyr separat fastbrukermedlemskap fra 18 år med tilgang til basseng og styrkerom innenfor oppgitte medlemstider. Ordinær badebillett omfatter ikke dokumentert tilgang til styrkerom; sjekk vilkår og aktuelle tider hos klubben."}},
+  // Current full public water park inventory, confirmed by its completed
+  // whole-site contractor reference (private apartments/parking separate):
+  // https://www.veidekke.no/prosjekter/alesund-bybad/ checked 14:44:34.219Z
+  // digest ec3c219fb0fb483a5317038e36f7ba4afc2af655b433269725703323a84e5023.
+  // Delta's own current page distinguishes aquatic classes at Bybadet
+  // https://www.deltaaktivt.no/bassengtrening/ checked14:50:24.343Z
+  // digest1c378f4dedb509feb9578e924db5fe645e209727dde03e1929cd398e0244d3f5.
+  // Its current membership/address footer separately identifies Nedre
+  // Klokkersundvegen 2, corroborated by public Brønnøysund underunit911662981.
+  // Bybadet current contact page independently names Parkgata 11B,
+  // checked14:50:24.243Z digest9998696d5b702fda457ab39ea0da50591b56dc99c35d1ac1174e57f072baf84d.
+  {sectionId:"no-bybadet",website:"https://bybadet.no/",
+    destination:["Bybadet","Bybadet","1508","Bybadet","Parkgata 11B, 6003 Ålesund","indoor",false],
+    url:"https://bybadet.no/om-bybadet",checkedAt:"2027-01-01T14:50:24.122Z",
+    digest:"4b973e837dd88ea451c28d2357412d206e1d917df02d1ca1512b9e32f7b83d71",
+    publicGymValidTo:"2027-06-30",until:"2027-06-30T22:00:00Z",absent:["gym"],
+    amenities:{gym:"Vi har sklier og stupetårn for de som vil leke og utfordre seg litt, og vi har velværeaktiviteter, terapibad og treningsbasseng for voksne og eldre som vil trene eller bare kose seg. Bybadet cafe og sydentemperatur vil gjøre at du kan være her lenge. Badebutikken ligger i resepsjonen, hvor du kan kjøpe badetøy og treningsutstyr."},
+    amenityGuidance:{gym:"Bybadet i Parkgata 11B har ikke eget ordinært offentlig treningssenter utenfor vannet i det dokumenterte badeanlegget. Delta Aktivt tilbyr egne organiserte vanntimer her, men treningssenteret for egentrening ligger separat i Nedre Klokkersundvegen 2. Avklar medlemskap og kursadgang hos Delta. Opplysningen gjelder ordinær adgang, ikke eventuelle andre utstyrsrom; ny kontroll senest 30. juni 2027."}},
+  // Whole municipal public venue now includes the youth club upstairs.
+  // Official group-rental scope (not an ordinary personal membership),
+  // https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/leie-av-idrettsanlegg/
+  // 14:53:13.427Z digest8ecf32abd8862f3362110c733f0dca10d3dd60c17a2ff07c67862793185520a8.
+  // Municipal decision announced conversion of the former strength room
+  // (14:53:13.766Z e7492acdb92e37a199e8d22373e8975a7113f33fb38e4dd563cb4f77d532311f),
+  // and Jan2026 municipal article verifies actual youth-club operation
+  // (14:53:13.970Z be607885d1f4930a74ada1ce6e8a9d7a52af9d755a047f60f5e9403383aa1fc8).
+  // Do not infer the equipment is removed; the shared group-rental tariff
+  // still mentions both arenas. Separate current ordinary dry public gym
+  // https://sentrumcampus.no/sporsmal-svar/ at Sentrumsgata 6 confirmed
+  // 14:53:17.424Z digest5abe81a45f23741398f0832fed00a7d2a282146772b21fa164f006e510e9fb82.
+  {sectionId:"no-naeroysund-arena-svommehall",
+    website:"https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/naroysund-arena-kolvereid-svommehall/",
+    destination:["Nærøysund Arena Svømmehall","Nærøysund kommune","5060","Nærøysund Arena Svømmehall","Sentrumsgata 12","indoor",false],
+    url:"https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/idrettshaller/naroysund-arena/",
+    checkedAt:"2027-01-01T14:53:13.217Z",digest:"2114d18088aa6c012e7f5af9d5369b5eec8b6993d56fbcd1a5deb3465b86d154",
+    publicGymValidTo:"2027-06-30",until:"2027-06-30T22:00:00Z",absent:["gym"],
+    amenities:{gym:"I etasjen over garderobene finnes det flere rom som kan benyttes til ulike formål. Det er et klubbrom, to møterom/sosiale rom samt tilholdssted for Kolvereid ungdomssklubb. Her er det også anretningskjøkken."},
+    amenityGuidance:{gym:"Nærøysund Arena har ikke et dokumentert ordinært offentlig treningssenter for individuelle badegjester. Kommunen oppgir egen leie av styrkerom til lag og foreninger ved arenaene; ungdomsklubben holder til i Nærøysund Arena. Dette avklarer ikke om eget styrketreningsutstyr eller organiserte tilbud finnes. Sentrum Campus er et separat treningssenter i Sentrumsgata 6 med eget medlemskap/drop-in. Ny kontroll senest 30. juni 2027."}},
+  // Kongsbadet's current municipal visitor inventory explicitly lists
+  // public bathing facilities incl. solarium, kiosk and aquatic classes.
+  // The formerly co-located commercial gym's own announced move to
+  // Kongssenteret Jan2024 (not a current shared facility):
+  // https://www.kongsvingertreningssenter.no/nyhetsbrev/en-spennende-framtid-vi-flytter-til-nye-romslige-og-moderne-lokaler
+  // 15:01:19.281Z digestc15f66df232155f92b520e68de9be34ee46ec12bab4651b8e730f1146cab1db8.
+  // Operator current Sept2026 expansion (15:01:19.434Z aa9603ec...)
+  // and explicit address Otto Wengs veg7 https://www.kongsvingertreningssenter.no/kontakt-oss
+  // 15:01:19.313Z digest174e5ac87e0eb27b2263d729b4fbcce87eeb40f222314206c601a37196ab5f4a;
+  // independently landlord https://kongssenteret.no/butikk/kongsvinger-treningssenter
+  // 15:01:19.611Z digest7b427aee1ad8841990c87ac396a311aceeb0bdeb14e41f2b294d38022576c358.
+  // No assertion about repurposed room, equipment or private group use.
+  {sectionId:"no-kongsbadet",website:"https://www.kongsvinger.kommune.no/kultur-idrett-fritid/kongsbadet-svommehall/",
+    destination:["Kongsbadet","Kongsvinger kommune","3401","Kongsbadet","Markensvegen 4, 2212 Kongsvinger, Norge","indoor",false],
+    url:"https://www.kongsvinger.kommune.no/kultur-idrett-fritid/kongsbadet-svommehall/",
+    checkedAt:"2027-01-01T15:01:19.125Z",digest:"2ef5cb44c0dcd35b780674694d849b00b2b3c83432e673a1b56f4854a7646b99",
+    publicGymValidTo:"2027-06-30",until:"2027-06-30T22:00:00Z",absent:["gym"],
+    amenities:{gym:"Kongssbadet kan også friste med: Stort svømmebasseng på 25 meter Stupetårn i tre høyder Terapibasseng Lekebasseng Babybasseng Boblebad Vannsklie 45m Badstuer Solarium Svømmekurs Kiosk/Kafé"},
+    amenityGuidance:{gym:"Kongsbadet har ikke eget ordinært offentlig treningssenter i det nåværende dokumenterte badetilbudet. Kongsvinger Treningssenter flyttet til Kongssenteret Vest og oppgir nå Otto Wengs veg 7 som adresse. Det er et separat tilbud med egne vilkår; opplysningen gjelder ordinær adgang, ikke eventuelle styrkerom eller gruppetilbud i svømmehallbygget. Ny kontroll senest 30. juni 2027."}},
+  // Exact current culture house lists complete room rental options,
+  // divided multi-use school/group exercise/dance rooms, not ordinary
+  // public self-use gym. Public property current same address
+  // https://oppdalkulturhus.no/kontakt-oss checked15:06:23.957Z 4e7b77d2f8d65917ec18bafc81477c90c0e471c9dc4d37443be46064467263d2.
+  // Regional whole building description corroborates current operation.
+  // Independent gym current address https://oppdaltreningssenter.no/kontakt
+  // 15:06:24.177Z digest1013b049aff6390836e96c748a81ccf060d18c1da693ffe1749bd46f9969efe8,
+  // its current own page explicitly gives separate pool discount for members,
+  // https://oppdaltreningssenter.no/ 15:06:24.299Z 78c6b6b3b968df6ed4bbaf9c97dd4b999c30685d333736bd643256a4e3daddb1.
+  {sectionId:"no-oppdal-kulturhus-badeanlegg",website:"https://oppdalkulturhus.no/badeanlegget",
+    destination:["Oppdal kulturhus badeanlegg","Oppdal kommune","5021","Oppdal kulturhus badeanlegg","Inge Krokanns veg 2, 7340 Oppdal","indoor",false],
+    url:"https://oppdalkulturhus.no/utleie",checkedAt:"2027-01-01T15:06:39.801Z",digest:"b2e24c3e335219c27c372f0c8a4553f06b0737d966002ad60c63857a82a9a37b",
+    publicGymValidTo:"2027-06-30",until:"2027-06-30T22:00:00Z",absent:["gym"],
+    amenities:{gym:"Salen skal benyttes av skoler til fysisk aktivitet i skoletiden. I helg og på ettermiddag og kveld er salene ledig for utleie. Kan leies til trening og trimgrupper, dans, musikkøving, møter / konferanser, utstillinger og selskaper."},
+    amenityGuidance:{gym:"Oppdal kulturhus har ikke eget ordinært offentlig treningssenter for individuelle badegjester. Hel- og delhaller kan benyttes til skole, gruppetrening, trim og utleie, med egne vilkår. Oppdal Treningssenter i Russervegen 5 er et separat tilbud, og oppgir egen rabatt på svømmehall for sine medlemmer. Dette er ikke dokumentasjon på at gymutstyr eller organiserte treningstilbud ikke finnes; ny kontroll senest 30. juni 2027."}},
   // Current operator explicitly names three seasonal outdoor warm tubs
   // at Bøverstranda; current park overview also independently confirms
   // the attraction. No particular temperature or opening guaranteed.

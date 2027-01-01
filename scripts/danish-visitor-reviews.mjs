@@ -1,3 +1,5 @@
+import {nordvestAccess} from "./danish-nordvest-access-source.mjs";
+import {vestbadTower} from "./danish-vestbad-tower-source.mjs";
 import {jellingGalleryArticle,jellingGalleryReviews} from "./danish-jelling-gallery-source.mjs";
 import {giveGalleryArticle,giveGalleryReviews} from "./danish-give-gallery-source.mjs";
 import {munkeboPreviewUrl,munkeboAccessProof} from "./danish-munkebo-reopening-source.mjs";
@@ -4167,4 +4169,22 @@ export const danishVisitorReviews = [
       "Vejle Kommunes offentlige billedgalleri for Jelling Friluftsbad viser en udendørs tøndesauna ved friluftsbadet. Billedet dokumenterer det fysiske anlæg, ikke at saunaen er i drift, tilgængelig eller inkluderet i entréen. Spørg operatøren om adgang og eventuelle særskilte priser i den kommende badesæson.":
       "Vejle Kommunes offentlige billedgalleri for Jelling Friluftsbad viser et fast udspringstårn med faste platforme i to niveauer. Højderne på de faste platforme er ikke dokumenteret særskilt fra de vipper, som andre beskrivelser omtaler. Spørg livredder eller operatør om aktuelt brug, adgang og åbning; ingen drift eller adgang til tårnet er garanteret."},
   })),
+  // The municipal October 2025 photo postdates the flood repair/reopening.
+  {facilityId:"dk-vestbad",sectionId:"dk-vestbad-friluftsbad",
+    website:"https://vestbad.halbooking.dk/newlook/proc_info.asp?side=25",
+    destination:["Vestbad","Vestbad","153","Vestbad Friluftsbad","Nykær 26, 2605 Brøndby","outdoor",false],
+    url:vestbadTower.url,checkedAt:"2027-01-01T15:00:15Z",digest:vestbadTower.digest,vestbadTower:true,
+    physicalReviewValidTo:"2027-06-30",until:"2027-06-30T22:00:00Z",
+    amenities:{divingTower:vestbadTower.proof},
+    amenityGuidance:{divingTower:"Rødovre Kommunes oktober 2025-billede, efter genåbningen af friluftsbadet, viser et fast udspringstårn med faste platforme i to niveauer. Der er ikke dokumenteret individuelle højder, gæsteadgang eller drift. Spørg Vestbad om aktuelle forhold og regler før brug."},
+  },
+  // The municipal gallery labels the exact warm pool. A 2019 Polio
+  // survey independently recorded bathing chairs; no current lift claim.
+  {sectionId:"dk-svoemmecenter-nordvest",website:"https://nordvestbadet.silkeborg.dk/",
+    destination:["Svømmecenter Nordvest","Silkeborg Kommune","740","Svømmecenter Nordvest","Nylandsvej 80, 8600 Silkeborg","indoor",false],
+    url:nordvestAccess.url,checkedAt:"2027-01-01T14:53:00Z",digest:nordvestAccess.digest,nordvestAccess:true,
+    physicalReviewValidTo:"2027-06-30",until:"2027-06-30T22:00:00Z",
+    amenities:{accessible:nordvestAccess.proof},
+    amenityGuidance:{accessible:"Silkeborg Kommunes billedgalleri viser brede trin med lange faste gelændere ned i varmtvandsbassinet samt flere badestole med hjul ved bassinet. Varmtvandsbassinet og det tilhørende omklædningsrum er ifølge hallens ordensregler forbeholdt børnefamilier og genoptræning. Spørg operatøren om adgang, aktuelle hjælpemidler og nødvendig hjælp; ingen selvstændig vandadgang eller tilgængelighed til andre bassiner er bekræftet."},
+  },
 ];

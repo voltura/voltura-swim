@@ -5,6 +5,7 @@ import { collectVilanOutdoorDay } from "./vilan-outdoor-admission.mjs";
 import { collectSimrishamn2027Admission } from "./simrishamn-adopted-2027-admission.mjs";
 import { collectAllehallenOutdoorDay } from "./allehallen-outdoor-admission.mjs";
 import { load } from "cheerio";
+import {collectOsterasScoped2027,isOsterasScopedOwner} from "./osteras-2027-scoped-admission.mjs";
 import { collectOsterasOutdoorDayAdmission, collectFagerstaOutdoorDayAdmission, cachedFagerstaOutdoorDayAdmission, collectGoteborgOutdoorDayAdmission, cachedGoteborgOutdoorDayAdmission, collectGoteborgCommonAdmission, cachedGoteborgCommonAdmission } from "./jan1-extension-current-admission.mjs";
 import { parseOxieAdmission } from "./oxie-current-admission.mjs";
 import { collectJan1CurrentPublicAdmission } from "./jan1-current-public-admission.mjs";
@@ -370,6 +371,8 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
     if (active) values = await collectGoteborgOutdoorDayAdmission(rule, fetchOfficial, today);
   } else if (rule.format === "jan1FagerstaOutdoorDay") {
     if (active) values = await collectFagerstaOutdoorDayAdmission(rule, fetchOfficial, today);
+  } else if (rule.format === "osterasScoped2027") {
+    if (active) values = await collectOsterasScoped2027(rule, fetchOfficial, today);
   } else if (rule.format === "jan1OsterasOutdoorDay") {
     if (active) values = await collectOsterasOutdoorDayAdmission(rule, fetchOfficial, today);
   } else if (rule.format === "jan1OrkelljungaHoliday") {
@@ -538,6 +541,7 @@ const publicDayEditionPairs = new Map([
 ]);
 function inactivePublicDayEdition(facility,section,rule,today) {
   if(isHoganasFamilyLoanRule(facility.id,section.id,rule))return today<rule.validFrom||today>rule.validTo;
+  if(rule.format==="osterasScoped2027"&&isOsterasScopedOwner(facility.id,section.id,rule))return today<rule.validFrom||today>rule.validTo;
   if(isSpringWaterTrainingRule(facility.id,section.id,rule))return today<rule.validFrom||today>rule.validTo;
   if(isHudikRelaxRule(facility.id,section.id,rule))return today<rule.validFrom||today>rule.validTo;
   if(isLaholmAnniversaryRule(facility.id,section.id,rule))return today<rule.validFrom||today>rule.validTo;
@@ -621,6 +625,7 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
           const cached=matching.length===1 ? cachedFagerstaOutdoorDayAdmission(rule,section.id,matching[0],stamp,today) : undefined;
           if (cached) return cached;
         }
+        if (rule.format === "osterasScoped2027" && !isOsterasScopedOwner(facility.id,section.id,rule)) throw Error("Incorrect Österåsbadet scoped 2027 admission attachment");
         if (rule.format === "jan1OsterasOutdoorDay" && (facility.id !== "osterasbadet" || section.id !== "osterasbadet-utebadet")) throw Error("Incorrect Österåsbadet outdoor admission attachment");
         if (rule.format === "jan1OrkelljungaHoliday" && (facility.id !== "orkelljunga-simhall" || section.id !== "orkelljunga-simhall")) throw Error("Incorrect Örkelljunga holiday admission attachment");
         if (rule.format === "jan1SkepparholmenBreakfast" && (facility.id !== "skepparholmen-nacka-spa" || section.id !== "skepparholmen-nacka-spa")) throw Error("Incorrect Skepparholmen package attachment");

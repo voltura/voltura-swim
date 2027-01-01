@@ -2,13 +2,15 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import catalogue from "../public/pilots/no/catalog.v1.json" with {type:"json"};
-import {norwegianOrdinaryPoolReviews as rules} from "../scripts/norwegian-ordinary-pool-inventory.mjs";
+import {norwegianOrdinaryPoolReviews} from "../scripts/norwegian-ordinary-pool-inventory.mjs";
 import {recordNordicVisitorFacts,applyNordicVisitorReview} from "../scripts/nordic-reviewed-visitor-facts.mjs";
 import {nordicReviewedArticles,applyNordicReviewedArticle} from "../scripts/nordic-reviewed-articles.mjs";
 import {collectionHealth} from "../scripts/collection-health.mjs";
 import {validateMarketCatalogue} from "../scripts/market-catalogue.mjs";
 import {documentedAmenity} from "../src/model.ts";
 const at="2027-01-01T14:48:00Z",expiry="2027-06-30T22:00:00Z",beforeAt="2027-01-01T14:28:04.392Z";
+const rules=norwegianOrdinaryPoolReviews.filter(r=>Date.parse(r.checkedAt)<=Date.parse(at));
+assert.deepEqual(rules.map(r=>r.sectionId).sort(),["no-austevollbadet","no-austratt-svommehall","no-baerum-idrettspark-svommehall","no-boler-bad","no-bomlo-symjehall","no-hitrahallen-svommebasseng","no-holmlia-bad","no-skjak-svommehall"]);
 const src=r=>({url:r.url,checkedAt:r.checkedAt});
 async function verify(c){
  for(const r of rules){

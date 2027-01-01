@@ -8918,6 +8918,39 @@
       "selector": "main:has(h2:contains('Priskategorier')) p:contains('Röd avgång'):contains('helgfria vardagar')",
       "rows": "p",
       "terms": "^Röd avgång Få rabatt på ordnarie entrépris på helgfria vardagar från kl[.] 11:00-14:00[.] Du behöver vara ombytt och ute i receptionen innan kl[.] 14:00[.] \\(Erbjudandet gäller ej under skollov\\)[.]?$"
+    },
+    {
+      "url": "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/osterasbadet/oppettider-och-entrepriser#h-PriserRelaxavdelningen",
+      "title": "Årskort till Relaxavdelningen 2027",
+      "heading": "Priser: Relaxavdelningen",
+      "format": "osterasScoped2027",
+      "osterasProduct": "relaxAnnual",
+      "prices": true,
+      "requiredPriceRows": 3,
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31"
+    },
+    {
+      "url": "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/osterasbadet/oppettider-och-entrepriser#h-PriserAktiviteter",
+      "title": "Vattengympa – drop-in och termin 2027",
+      "heading": "Priser: Aktiviteter",
+      "format": "osterasScoped2027",
+      "osterasProduct": "waterDropIn",
+      "prices": true,
+      "requiredPriceRows": 2,
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31"
+    },
+    {
+      "url": "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/osterasbadet/oppettider-och-entrepriser#h-Priskategorier",
+      "title": "Armband – köp och ersättning 2027",
+      "heading": "Priskategorier",
+      "format": "osterasScoped2027",
+      "osterasProduct": "band",
+      "prices": true,
+      "requiredPriceRows": 2,
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31"
     }
   ],
   "osterbybruks-simhall": [

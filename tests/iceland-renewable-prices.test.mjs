@@ -5,6 +5,8 @@ import { admissionVisible } from "../src/model.ts";
 import { reviewedArticleFingerprint } from "../scripts/nordic-review-article-source.mjs";
 import { collectionRoutes } from "../scripts/collection-health.mjs";
 import { applyIcelandTariff, icelandTariff } from "../scripts/iceland-reviewed-admission.mjs";
+import { secretLagoonCurrentEdition } from "../scripts/iceland-secret-lagoon-current-edition.mjs";
+import { matchesReviewedArticleDigest } from "../scripts/norwegian-roros-article-editions.mjs";
 import { icelandRenewableTickets } from "../scripts/iceland-renewable-tickets.mjs";
 import { nordicPageFingerprint } from "../scripts/nordic-page-fingerprint.mjs";
 import { applyNordicReviewedArticle, nordicReviewedArticles } from "../scripts/nordic-reviewed-articles.mjs";
@@ -210,6 +212,35 @@ test("Every annual Iceland tariff leaves a full day for the displayed price to e
     assert.equal(admissionVisible({ checkedAt: latest }, nextYear), false);
     assert.equal(admissionVisible({ checkedAt: latest }, new Date(+nextYear - 1)), true);
   }
+});
+
+test("Secret Lagoon accepts only the independently rechecked current successor projection from its observation", () => {
+  const edition = secretLagoonCurrentEdition;
+  const rule = icelandRenewableTickets.find(r => r.sectionId === edition.sectionId && r.from === edition.from);
+  const old = icelandRenewableTickets.find(r => r.sectionId === edition.sectionId && r.until === edition.from);
+  const before = new Date(Date.parse(edition.checkedAt) - 1).toISOString();
+  assert.ok(rule && old);
+  assert.equal(matchesReviewedArticleDigest(rule, edition.original, rule.from), true);
+  assert.equal(matchesReviewedArticleDigest(rule, edition.digest, before), false);
+  assert.equal(matchesReviewedArticleDigest(rule, edition.digest, edition.checkedAt), true);
+  assert.equal(matchesReviewedArticleDigest(old, edition.digest, edition.checkedAt), false);
+  assert.equal(matchesReviewedArticleDigest({...rule,sectionId:"other"}, edition.digest, edition.checkedAt), false);
+  assert.equal(matchesReviewedArticleDigest({...rule,url:edition.url+"other"}, edition.digest, edition.checkedAt), false);
+  assert.equal(matchesReviewedArticleDigest({...rule,from:before}, edition.digest, edition.checkedAt), false);
+  assert.equal(matchesReviewedArticleDigest(rule, edition.digest.replace(/^d/, "a"), edition.checkedAt), false);
+  assert.deepEqual(rule.offer.prices, ["Ages 15 and older 4,750 ISK","Ages 14 and younger 280 ISK",
+    "Seniors 67+ and people with disabilities 3,470 ISK with current ID"]);
+  assert.deepEqual(rule.offer.terms,["Maximum three children per parent. Advance booking recommended."]);
+  const facility = site("secret-lagoon");
+  assert.ok(pageFor(facility,edition.checkedAt).rules.includes(rule));
+  const section = structuredClone(facility.sections[0]);
+  section.admission = [{...rule.previous,checkedAt:"2026-12-31T17:45:06.105Z"}];
+  assert.equal(recordNordicTicket(section,rule,{url:rule.url,checkedAt:edition.checkedAt},true),true);
+  assert.deepEqual(section.admission,[{...rule.offer,url:rule.url,checkedAt:edition.checkedAt}]);
+  section.admission.push({title:"Independent product",scope:"Independent",prices:["100 ISK"],terms:[],url:rule.url,checkedAt:edition.checkedAt});
+  const unrelated = structuredClone(section.admission);
+  assert.equal(recordNordicTicket(section,rule,{url:rule.url,checkedAt:"2027-01-01T15:15:00Z"},true),false);
+  assert.deepEqual(section.admission,unrelated);
 });
 
 test("The enacted Snæfellsbær 2027 dates and youth prices stay attached to their own pools", () => {

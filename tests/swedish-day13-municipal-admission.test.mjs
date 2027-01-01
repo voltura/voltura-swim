@@ -42,7 +42,10 @@ test("Gävle lap and relax prices preserve morning cutoff and age scope", async 
 });
 
 test("Hässleholm's red departure rate changes exactly at 2027 year end, and expires the reviewed edition", async () => {
-  const id = "osterasbadet", rules = sources[id].slice(-3), url = rules[0].url, conditions = rules[2].url;
+  const id = "osterasbadet", titles = ["Röd avgång – rabatt till relaxen (t.o.m. 31 dec 2026)","Röd avgång – rabatt till relaxen (från 1 jan 2027)","Villkor för Röd avgång"];
+  const rules = sources[id].filter(r => titles.includes(r.title));
+  assert.deepEqual(rules.map(r => r.title), titles);
+  const url = rules[0].url, conditions = rules[2].url;
   const html = "<main><h1>Österåsbadet får nya årskort till relaxen och ändrade priser</h1><ul>" +
     "<li>Röd avgång på Relaxavdelningen höjs från 140 till 150 kr.</li><li>Vattengympa: Drop-in höjs från 100 till 150 kr per tillfälle.</li></ul>" +
     "<p>De nya priserna och avgifterna gäller från och med den 1 januari 2027.</p></main>";

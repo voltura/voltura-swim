@@ -818,10 +818,10 @@ test("complete named public outdoor inventories never populate nearby hot tubs o
     "vara-utomhusbad","flogstabadet","skantzobadet",
     "arkelstorpsbadet","forsakarsbadet","tollarpsbadet","vabadet","torsebrobadet","gamlegardsbadet",
     "jarvabadet","kampementsbadet","vanadisbadet","eriksdalsbadets-utomhusbassanger","nytorpsbadet",
-    "dalbybadet","genarpsbadet","kallbybadet","sandbybadet","veberodsbadet","segevangsbadet","lindangsbadet","karlsrobadet-utomhusbad","vinslovs-friluftsbad","medley-svedenbadet","medley-tinnerbacksbadet-utomhusbad","kvarnbadet","kvidinge-friluftsbad","ljungbyheds-friluftsbad","valbobadet-utomhus","nackstabadet","framnasbadet","skultunabadet","drottninghogsbadet","kvarnparksbadet","balingebadet","lammhultsbadet","sjovikens-badanlaggning-atran","melonenbadet","terra-novabadet","vaggabadet-utomhus","hargebadets-utomhuspool","first-camp-orsa-utomhusbad","rostanga-friluftsbad","mellanselsbadet","hassela-aventyrsland","breviksbadet","sannabadet","vannasbadet","soderkopings-friluftsbad","utebadet-kungalv","himmelstalundsbadet","tjarnhedsbadet","parydsbadet","medley-norskogsbadet","medley-logarangsbadet-utomhusbad","delsbo-utebad","malenbadet","medley-simstadion","ugglebadet-utomhus"];
+    "dalbybadet","genarpsbadet","kallbybadet","sandbybadet","veberodsbadet","segevangsbadet","lindangsbadet","karlsrobadet-utomhusbad","vinslovs-friluftsbad","medley-svedenbadet","medley-tinnerbacksbadet-utomhusbad","kvarnbadet","kvidinge-friluftsbad","ljungbyheds-friluftsbad","valbobadet-utomhus","nackstabadet","framnasbadet","skultunabadet","drottninghogsbadet","kvarnparksbadet","balingebadet","lammhultsbadet","sjovikens-badanlaggning-atran","melonenbadet","terra-novabadet","vaggabadet-utomhus","hargebadets-utomhuspool","first-camp-orsa-utomhusbad","rostanga-friluftsbad","mellanselsbadet","hassela-aventyrsland","breviksbadet","sannabadet","vannasbadet","soderkopings-friluftsbad","utebadet-kungalv","himmelstalundsbadet","tjarnhedsbadet","parydsbadet","medley-norskogsbadet","medley-logarangsbadet-utomhusbad","delsbo-utebad","malenbadet","medley-simstadion","ugglebadet-utomhus","ratansbadet","hallstavik-utomhusbad"];
   const reviews=swedishAmenityReviews.filter(row=>keys.includes(row.sectionId)&&row.key==="hotTub");
   assert.equal(reviews.length,keys.length);
-  const at="2027-01-01T14:47:00Z";
+  const at="2027-01-01T15:18:00Z";
   for(const review of reviews){
     const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=review.destination;
     const pools=[{name:"Ordinary pool",temperature:25,features:["Water play"]}];
@@ -880,4 +880,52 @@ test("Kvidinge standing summer swimming school is venue-specific and does not pr
   assert.deepEqual(section.admission,[]);
   await refreshSweden([venue],new Map(),assert.fail,read,"2027-06-01T00:00:00Z","2027-06-01");
   assert.deepEqual(section.amenities.classes,{available:null});
+});
+
+test("Nordpoolen standing association infant offering does not imply a January course or general entry",async()=>{
+  const review=swedishAmenityReviews.find(row=>row.sectionId==="nordpoolen"&&row.key==="babysim");
+  const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=review.destination;
+  const section={id:review.sectionId,name:sName,address,environment,reservationOnly,website:review.website,amenities:{babysim:{available:null},classes:{available:true}},admission:[]};
+  const sibling={...structuredClone(section),id:"other-pool"};
+  const venue={id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+  const {pages,refreshSweden}=reviewedFilterArticles([review],swedishAmenityArticle,"swedishAmenities");
+  const at="2027-01-01T15:18:00Z";
+  assert.ok(pages(venue,section,at.slice(0,10)).some(x=>x.url===review.url&&x.keys.includes("babysim")));
+  assert.deepEqual(pages(venue,sibling,at.slice(0,10)),[]);
+  assert.deepEqual(pages(venue,{...section,address:address+" ändrad"},at.slice(0,10)),[]);
+  assert.equal(await refreshSweden([venue],new Map(),assert.fail,read,at,at.slice(0,10)),true);
+  assert.deepEqual(section.amenities.babysim,{available:true,source:{url:review.url,checkedAt:review.checkedAt},validTo:review.validTo,guidance:review.guidance});
+  assert.deepEqual(section.amenities.classes,{available:true});
+  assert.deepEqual(section.admission,[]);
+  assert.deepEqual(sibling.amenities.babysim,{available:null});
+  await refreshSweden([venue],new Map(),assert.fail,read,"2027-04-01T00:00:00Z","2027-04-01");
+  assert.deepEqual(section.amenities.babysim,{available:null});
+});
+
+
+test("Completed indoor ordinary basin inventories exclude separate warm whirlpools only at exact reviewed venues",async()=>{
+  for(const id of ["rimnersbadet","uppsala-simarena","medley-solna-simhall","burlovsbadet","boras-simarena","filborna-arena","hogdalens-simhall","tensta-simhall","forsgrenska-badet","medley-nackenbadet","akeshovs-simhall","lidkopings-badhus","strandbadet-karlskoga","sjoparksbadet"]){
+    const review=swedishAmenityReviews.find(row=>row.sectionId===id&&row.key==="hotTub");
+    assert.ok(review);
+    const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=review.destination;
+    const pools=[{name:"Warm teaching pool",temperature:34,features:["Water play"]}];
+    const section={id,name:sName,address,environment,reservationOnly,website:review.website,amenities:{hotTub:{available:null},sauna:{available:true}},pools:structuredClone(pools)};
+    const sibling={...structuredClone(section),id:id+"-other",environment:"outdoor",amenities:{hotTub:{available:true}}};
+    const venue={id:review.facilityId,name,operator,municipalityCode,sections:[section,sibling]};
+    const {pages,refreshSweden}=reviewedFilterArticles([review],swedishAmenityArticle,"swedishAmenities");
+    const at="2027-01-01T15:18:00Z";
+    assert.ok(pages(venue,section,at.slice(0,10)).some(x=>x.url===review.url&&x.keys.includes("hotTub")));
+    assert.deepEqual(pages(venue,{...section,address:address+" ändrad"},at.slice(0,10)),[]);
+    assert.deepEqual(pages(venue,sibling,at.slice(0,10)),[]);
+    await refreshSweden([venue],new Map(),assert.fail,read,at,at.slice(0,10));
+    assert.deepEqual(section.amenities.hotTub,{available:false,source:{url:review.url,checkedAt:review.checkedAt},validTo:"2027-06-30",guidance:review.guidance});
+    assert.deepEqual(section.amenities.sauna,{available:true});
+    assert.deepEqual(section.pools,pools);
+    assert.deepEqual(sibling.amenities.hotTub,{available:true});
+    await refreshSweden([venue],new Map(),assert.fail,read,"2027-07-01T00:00:00Z","2027-07-01");
+    assert.deepEqual(section.amenities.hotTub,{available:null});
+    section.amenities.hotTub={available:true,source:{url:"https://example.test/independent",checkedAt:at}};
+    await refreshSweden([venue],new Map(),assert.fail,read,at,at.slice(0,10));
+    assert.deepEqual(section.amenities.hotTub,{available:true,source:{url:"https://example.test/independent",checkedAt:at}});
+  }
 });

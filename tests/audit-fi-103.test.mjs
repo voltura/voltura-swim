@@ -37,7 +37,13 @@ function snapshot(review) {
   if (section.id === "fi-oulun-saunalautta-hehku") delete section.reservationOnly;
   if (review.address === null) delete section.address;
   else section.address = review.address;
-  if (!review.entries.some(e => e.retireNotes && !e.priorVisitDate)) section.visit.notes = [];
+  if (section.id === "fi-muukonsaaren-sauna-lappeenranta" && review.entries.some(e => e.correctMuukonsaariPierVisit)) {
+    assert.equal(facility.operator, "Etelä-Karjalan virkistysaluesäätiö");
+    const prior = "Muukonsaaren (Lappeenranta/Joutseno) puulämmitteinen sauna, tilaa hyvin kymmenelle; saunanlaiturilta pääsee uimaan Saimaaseen. Vain vuokrauksella.";
+    assert.equal(section.visit.notes.filter(n => n === prior).length, 1);
+    assert.deepEqual(section.sources.facts, {url:"https://ekvas.fi/saunat/",checkedAt:"2026-12-12T00:00:00.000Z"});
+    assert.equal(section.sources.visit, undefined);
+  } else if (!review.entries.some(e => e.retireNotes && !e.priorVisitDate)) section.visit.notes = [];
   delete section.sources.visit;
   for (const entry of review.entries) {
     if (entry.priorListing === true) {
@@ -177,11 +183,22 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
     }
     assert.ok(!ids.has(reviewId), reviewId);
     ids.add(reviewId);
+    const pierBefore = section.id === "fi-muukonsaaren-sauna-lappeenranta" && review.entries.some(e => e.correctMuukonsaariPierVisit) ? structuredClone(section) : null;
     assert.equal(applyDecemberReview(catalogue, fi, now), true, section.id);
     for (const entry of review.entries) {
       const { url, checkedAt } = entry;
       assert.equal(new URL(url).protocol, "https:");
       assert.ok(Date.parse(checkedAt) < Date.parse(now));
+      if (entry.correctMuukonsaariPierVisit) {
+        assert.equal(section.id, "fi-muukonsaaren-sauna-lappeenranta");
+        assert.ok(pierBefore);
+        const oldNote = "Muukonsaaren (Lappeenranta/Joutseno) puulämmitteinen sauna, tilaa hyvin kymmenelle; saunanlaiturilta pääsee uimaan Saimaaseen. Vain vuokrauksella.";
+        const newNote = "Muukonsaaren puulämmitteinen vuokrasauna, tilaa hyvin kymmenelle. EKVAS ilmoitti 30.10.2026 lossin poistetuksi talveksi käytöstä ja saunan sekä mökkien seuraavan vuokrauskauden alkavan suunnitellusti toukokuussa 2027. Saunan uintilaituri rikkoutui kesällä 2026; tavoitteena on saada se käyttökuntoon kesäkaudelle 2027. Korjauksen valmistumista, turvallista veteenmenoa tai tarkkaa avauspäivää ei ole vahvistettu. Tarkista tilanne ylläpitäjältä ennen käyntiä.";
+        assert.deepEqual(section.visit.notes, pierBefore.visit.notes.map(n => n === oldNote ? newNote : n));
+        assert.deepEqual(section.visit.links.slice(0,-1), pierBefore.visit.links);
+        assert.equal(section.visit.links.at(-1).url, url);
+        assert.deepEqual({...section,visit:pierBefore.visit}, pierBefore);
+      }
       if (entry.retireNotes && !entry.priorVisitDate) {
         assert.ok(entry.retireNotes.every(note => notes.includes(note)));
         assert.deepEqual(section.visit.notes, notes.filter(note => !entry.retireNotes.includes(note)));

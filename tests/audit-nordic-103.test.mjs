@@ -209,6 +209,16 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
             assert.equal(review.url,"https://www.vinterbadbryggen.com/gaester-og-private-arrangement");
             assert.equal(review.physicalReviewValidTo,"2027-03-31");
             assert.equal(review.until,"2027-03-31T22:00:00Z");
+          }else if(name==="dk-svoemmecenter-nordvest.accessible"){
+            assert.equal(review.nordvestAccess,true);
+            assert.ok(review.url.startsWith("https://cdn.moliri.dk/image/moliri-public/silkeborgkommune/"));
+            assert.equal(review.physicalReviewValidTo,"2027-06-30");
+            assert.equal(review.until,"2027-06-30T22:00:00Z");
+          }else if(name==="dk-vestbad-friluftsbad.divingTower"){
+            assert.equal(review.vestbadTower,true);
+            assert.equal(review.url,"https://cdn.rk.dk/roedovrekommune/Media/639177281981005259/vestbad.jpg?width=480");
+            assert.equal(review.physicalReviewValidTo,"2027-06-30");
+            assert.equal(review.until,"2027-06-30T22:00:00Z");
           }else if(["dk-jelling-friluftsbad.sauna","dk-jelling-friluftsbad.divingTower"].includes(name)){
             assert.equal(review.jellingGallery,true);
             assert.ok(review.url.startsWith("https://www.vejle.dk/media/"));
@@ -235,13 +245,31 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           }
         }
         if (review.publicGymValidTo !== undefined) {
-          assert.equal(name,"no-baerum-idrettspark-svommehall.gym");
           assert.deepEqual(review.absent,["gym"]);
-          assert.equal(review.publicGymValidTo,"2027-03-31");
-          assert.equal(review.until,"2027-03-31T22:00:00Z");
+          if(name==="no-bybadet.gym"){
+            assert.equal(review.url,"https://bybadet.no/om-bybadet");
+            assert.equal(review.publicGymValidTo,"2027-06-30");
+            assert.equal(review.until,"2027-06-30T22:00:00Z");
+          }else if(name==="no-naeroysund-arena-svommehall.gym"){
+            assert.equal(review.url,"https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/idrettshaller/naroysund-arena/");
+            assert.equal(review.publicGymValidTo,"2027-06-30");
+            assert.equal(review.until,"2027-06-30T22:00:00Z");
+          }else if(name==="no-kongsbadet.gym"){
+            assert.equal(review.url,"https://www.kongsvinger.kommune.no/kultur-idrett-fritid/kongsbadet-svommehall/");
+            assert.equal(review.publicGymValidTo,"2027-06-30");
+            assert.equal(review.until,"2027-06-30T22:00:00Z");
+          }else if(name==="no-oppdal-kulturhus-badeanlegg.gym"){
+            assert.equal(review.url,"https://oppdalkulturhus.no/utleie");
+            assert.equal(review.publicGymValidTo,"2027-06-30");
+            assert.equal(review.until,"2027-06-30T22:00:00Z");
+          }else{
+            assert.equal(name,"no-baerum-idrettspark-svommehall.gym");
+            assert.equal(review.publicGymValidTo,"2027-03-31");
+            assert.equal(review.until,"2027-03-31T22:00:00Z");
+          }
         }
         if (review.norwegianOrdinaryPoolValidTo !== undefined) {
-          assert.ok(["no-baerum-idrettspark-svommehall.hotTub","no-holmlia-bad.hotTub","no-bomlo-symjehall.hotTub","no-skjak-svommehall.hotTub","no-boler-bad.hotTub","no-hitrahallen-svommebasseng.hotTub","no-austevollbadet.hotTub","no-austratt-svommehall.hotTub"].includes(name));
+          assert.ok(["no-baerum-idrettspark-svommehall.hotTub","no-holmlia-bad.hotTub","no-bomlo-symjehall.hotTub","no-skjak-svommehall.hotTub","no-boler-bad.hotTub","no-hitrahallen-svommebasseng.hotTub","no-austevollbadet.hotTub","no-austratt-svommehall.hotTub","no-naeroysund-arena-svommehall.hotTub","no-smia-svommehall.hotTub","no-mjosbadet.hotTub","no-vossabadet.hotTub"].includes(name));
           assert.equal(review.norwegianOrdinaryPoolValidTo,"2027-06-30");
           assert.equal(review.until,"2027-06-30T22:00:00Z");
           assert.deepEqual(review.absent,["hotTub"]);
@@ -284,6 +312,15 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
             continue;
           }
         }
+        // Archived Kolvereid seed intentionally contains only the lap pool.
+        // The separate recurring exact municipality handler supplies the
+        // teaching basin in current actual; never infer its absence here.
+        if(name==="no-naeroysund-arena-svommehall.hotTub"&&section.pools.length===1){
+          assert.equal(section.pools[0].name,"Hovedbasseng");
+          assert.equal(section.pools[0].length,25);assert.equal(section.pools[0].lanes,6);
+          assert.deepEqual(section.amenities[key],{available:null});
+          continue;
+        }
         assert.deepEqual(section.amenities[key], {
           available: !review.absent?.includes(key), source: { url: review.url, checkedAt: review.checkedAt },
           ...(review.courseValidTo && {validTo:review.courseValidTo}),
@@ -295,12 +332,16 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           ...(name==="dk-blovstroed-svoemmehal.sauna" && {validTo:"2027-05-28"}),
           ...(name==="dk-bogense-soebad.relaxArea" && {validTo:"2027-06-30"}),
           ...(["dk-give-friluftsbad.sauna","dk-give-friluftsbad.relaxArea"].includes(name)&&{validTo:"2027-06-30"}),
-          ...(["dk-jelling-friluftsbad.sauna","dk-jelling-friluftsbad.divingTower"].includes(name)&&{validTo:"2027-06-30"}),
+          ...(["dk-svoemmecenter-nordvest.accessible","dk-vestbad-friluftsbad.divingTower","dk-jelling-friluftsbad.sauna","dk-jelling-friluftsbad.divingTower"].includes(name)&&{validTo:"2027-06-30"}),
           ...(name==="no-elnesvagen-svommehall.sauna" && {validTo:"2027-03-19"}),
           ...(review.norwegianCoolPoolValidTo && {validTo:"2027-06-30"}),
           ...(review.norwegianOutdoorPoolValidTo && {validTo:"2027-06-30"}),
           ...(review.norwegianOrdinaryPoolValidTo && {validTo:"2027-06-30"}),
           ...(name==="no-baerum-idrettspark-svommehall.gym" && {validTo:"2027-03-31"}),
+          ...(name==="no-bybadet.gym" && {validTo:"2027-06-30"}),
+          ...(name==="no-naeroysund-arena-svommehall.gym" && {validTo:"2027-06-30"}),
+          ...(name==="no-kongsbadet.gym" && {validTo:"2027-06-30"}),
+          ...(name==="no-oppdal-kulturhus-badeanlegg.gym" && {validTo:"2027-06-30"}),
           ...(review.amenityGuidance?.[key] && {guidance:review.amenityGuidance[key]}),
         }, name);
         section.amenities[key].available = !section.amenities[key].available;

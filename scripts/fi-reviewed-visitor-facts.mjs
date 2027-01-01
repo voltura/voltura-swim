@@ -55,6 +55,120 @@ const lahtiExistingInventory = [
       ...(section==="fi-nastolan-uimahalli"&&{divingTower:"Lahden kaupungin 11.2.2026 hankesuunnitelman nykytilaselvityksen mukaan kiinteä hyppytorni on neljästä uimahallista vain Lahden uimahallissa. Nastolan nykyisen hallin allasluettelo tarkistettiin 1.1.2027; tieto ei koske altaan reunalta hyppäämisen tai lähtötelineiden sääntöjä."})}}]}));
 
 const reviewedVisitorFacts = [
+  {section:"fi-muukonsaaren-sauna-lappeenranta",name:"Muukonsaaren sauna",code:"405",environment:"indoor",
+    reservationOnly:true,address:"Muukonsaari, Lappeenranta",website:"https://ekvas.fi/saunat/",entries:[
+      // The exact EKVAS October 30 article is already collected by the
+      // reviewed sauna-hours route. The visitor copy alone retained an
+      // unsafe older pier statement. Rechecked 2027-01-01T14:59:07.390Z,
+      // article fingerprint 1c553255c2f30f320f6b6ed2e7890fedff48c53980f7ebd643e9c56b6f3b55ba.
+      // Keep that one collector; do not schedule a duplicate visitor fetch.
+      {url:"https://ekvas.fi/2026/10/30/muukonsaaren-lossi-otettu-talveksi-pois-kaytosta/",
+        checkedAt:"2027-01-01T14:59:07.390Z",sectionId:"fi-muukonsaaren-sauna-lappeenranta",correctMuukonsaariPierVisit:true},
+    ]},
+  {section:"fi-sotkun-talviuintipaikka",name:"Sotkun talviuintipaikka",code:"925",environment:"outdoor",
+    address:"Härköniementie 16, 74200 Vieremä",website:"https://vierema.fi/vapaa-aika-ja-hyvinvointi/liikunta/liikuntapaikat/",entries:[
+      // Current exact municipality complete beach equipment inventory
+      // (changing hut, outdoor WC, two piers, summer tower and rescue
+      // equipment) and 2026–27 winter access limited to left changing room.
+      // Same municipal owner PTV corroborates the exact physical site:
+      // https://www.suomi.fi/palvelut/palvelupiste/sotkun-uimaranta-viereman-kunta/1c91925d-9aa9-45a7-8f1a-1d56a6e3aeb2
+      // 2027-01-01T15:02:34.964Z 9dae91b7ee47e110672fa57f965c23ebd2469ea718a735c2350a74fd5c06e198
+      // https://vierema.fi/talviuintikausi-on-kaynnistynyt/
+      // 2027-01-01T15:02:34.869Z 670137cc91496016749910356a2491d73a5c26b2b3ac43b2600bfbbfc2adc441
+      // September10 current specific winter notice states active gym
+      // agreement includes winter-swim user fee, but independent actual
+      // municipal gym is in sports hall at Petterintie12.
+      // https://www.suomi.fi/palvelut/palvelupiste/viereman-liikuntahallin-kuntosali-viereman-kunta/806499e3-cbcb-4515-8542-f145fb291933
+      // 2027-01-01T15:02:34.930Z 1d0730f53b68b7d47fd9761810797d76e6999cd74cc5eecd7a8e761aedad9f54
+      {url:"https://vierema.fi/vapaa-aika-ja-hyvinvointi/liikunta/liikuntapaikat/",sectionId:"fi-sotkun-talviuintipaikka",
+        checkedAt:"2027-01-01T15:02:35.033Z",digest:"640a488854aebb2e729886752477aab0dddee244322c0fa847917c680c1cbe1c",
+        negativeProofThrough:"2027-04-30",amenities:{sauna:false,gym:false},
+        amenityNotes:{
+          sauna:"Kunnan uimarannan varusteluettelon ja kauden 2026–2027 talviuintitiedotteen (10.9.2026) mukaan Sotkun talviuintipaikalla on talviuimareille vasemmanpuoleinen pukuhuone, ei omaa saunaa. Tämä ei koske muita kunnan kohteita.",
+          gym:"Sotkun talviuintipaikalla ei ole omaa sisäkuntosalia. Kunnan liikuntahallin kuntosali sijaitsee Petterintie 12:ssa. Kunnan kausitiedotteen mukaan talviuinnin käyttömaksu kuuluu aktiiviseen kuntosalin käyttösopimukseen, mutta palvelut ovat eri paikoissa."}},
+    ]},
+  {section:"fi-vaasan-sisasataman-avantouintipaikka",name:"Sisäsataman avantouintipaikka",code:"905",environment:"outdoor",
+    address:"Hietasaarenkatu, 65100 Vaasa",website:"https://www.vaasa.fi/en/outdoors-and-nature/sea-and-shores/the-winter-swimming-area-in-vaasas-inner-harbour/",entries:[
+      // Yle 23.4.2024 on-location municipal manager article explicitly
+      // identifies no sauna at the free city site, separate club sauna.
+      // https://yle.fi/a/74-20085037
+      // 2027-01-01T14:58:56.160Z 1e6915675097885ee9f0fb8b082c06d6159cd56ead38fcbc52cf4e46478798b1
+      // City's 23.10.2026 issued press notice corroborates exact same
+      // facility and complete equipment for winter 2026–27:
+      // https://www.sttinfo.fi/tiedote/72437277/sisasataman-avantouintipaikka-aukeaa-611?lang=fi&publisherId=67975446
+      // Current city winter attractions distinguish Pingviinit club sauna
+      // at Hietasaari from exact free municipal facilities.
+      // https://www.vaasa.fi/koe-ja-nae/aktiviteetit-ja-luonto/talviaktiviteetit/
+      // 2027-01-01T14:58:56.042Z c6af6bda68488300c722353bdab128fb0e1182460931edfd5259233a8c208f10
+      {url:"https://www.vaasa.fi/asu-ja-ela/vapaa-aika/meri-ja-rannat/sisasataman-talviuintipaikka/",sectionId:"fi-vaasan-sisasataman-avantouintipaikka",
+        checkedAt:"2027-01-01T14:58:56.709Z",digest:"892d26b90aac4da68a015c3c33bf1bd29e704928f09da5b5930a645c2b45ef3b",
+        negativeProofThrough:"2027-04-30",amenities:{sauna:false},
+        amenityNotes:{sauna:"Kaupungin maksuttomalla Sisäsataman talviuintipaikalla on kaksi lämmitettyä pukukoppia, mutta ei saunaa. Ylen 23.4.2024 uutinen ja kaupungin 23.10.2026 kausitiedote kuvaavat saman uintipaikan. Hietasaaren Vaasan Pingviinien sauna on erillinen kohde."}},
+    ]},
+  {section:"fi-vartiokylan-talviuintipaikka-helsinki",name:"Vartiokylän talviuintipaikka",code:"091",environment:"outdoor",
+    address:"Varjakanvalkama 21 A, 00950 Helsinki",website:"https://www.vrvk.fi/talviuinti-2024-2025",entries:[
+      // Helsinki municipal list updated 16.12.2026 explicitly marks
+      // this exact site as saunallinen, confirmed English 16.11.2026.
+      // https://www.hel.fi/en/culture-and-leisure/outdoor-activities-parks-and-nature-destinations/public-beaches/winter-swimming-spots
+      // 2027-01-01T14:58:56.158Z a4947b94ae3b0f2d0573b832fbd72987dd7a1fe3672e04ab6a8b3e2958819e37
+      // Municipal 2023 winter swimming review p37 historically identifies
+      // separate mobile sauna at the same marina; do not carry old
+      // weekday/fee/provider to current season. Current club season
+      // through 30.4.2027, independently city service-map id72031.
+      // https://www.hel.fi/static/liv/2023/Helsingin%20talviuintiselvitys_KUVA_2023_taitto.pdf#page=37
+      {url:"https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/uimarannat/talviuintipaikat",sectionId:"fi-vartiokylan-talviuintipaikka-helsinki",
+        checkedAt:"2027-01-01T14:58:56.162Z",digest:"09ea80490cadb24b26b9f2ac300e6d9c6259b679189fd107ff480deb92332844",
+        positiveProofThrough:"2027-04-30",amenities:{sauna:true},
+        amenityNotes:{sauna:"Helsingin kaupungin 16.12.2026 päivitetty talviuintipaikkaluettelo merkitsee Vartiokylän talviuintipaikan saunalliseksi. Sauna on venesatamassa erillinen palvelu. Varmista saunavuorojen ajankohta, käyttöehdot ja saatavuus erikseen ennen käyntiä."}},
+    ]},
+  {section:"fi-ohrasaaren-sauna-sysma",name:"Ohrasaaren sauna",code:"781",environment:"mixed",reservationOnly:true,
+    address:"Ohrasaarentie 11, Sysmä",website:"https://sysma.fi/ohrasaari/",entries:[
+      // Current exact municipality separates the island outdoor gym
+      // and exercise route from this small independently bookable sauna.
+      // Current site directly links its 2022 municipal use rules, describing
+      // the basic sauna cabin, woodshed, swimming pier and outhouse.
+      // https://sysma.fi/wp-content/uploads/files/62cd5a9cc910580dba00026b/Ohrasaaren_saunan_s__nn_t_2022_220712092700.pdf
+      // 2027-01-01T14:54:55.777Z ba0bbb67b11b1037840c78a5898b69752cc73361fdec2d7cebae67540cd316b5
+      // https://sysma.fi/ohrasaaren-ulkoilualue/
+      // 2027-01-01T14:54:56.748Z 1968a55e8457cdcd30c144a08cd7637cf63364f78c24ee64234cce3817cb26e1
+      {url:"https://sysma.fi/ohrasaari/",sectionId:"fi-ohrasaaren-sauna-sysma",
+        checkedAt:"2027-01-01T14:54:55.766Z",digest:"e16ab450544a7a4fd7429459c3190de51e724968c2bbc76d4f76dcb52fffa685",
+        negativeProofThrough:"2027-06-30",amenities:{gym:false},
+        amenityNotes:{gym:"Kunnan saaripalvelukuvauksen ja saunan käyttösääntöjen perusteella varattavassa Ohrasaaren saunassa ei ole omaa yleisön sisäkuntosalia. Saarella on erillinen ulkokuntosali ja pururadan varrella kuntoiluvälineitä; nämä eivät ole saunamökin tiloja."}},
+    ]},
+  {section:"fi-kaunissaaren-niemen-sauna-helsinki",name:"Niemen sauna (Kaunissaari)",code:"091",environment:"indoor",
+    address:"Kaunissaari, Helsinki",website:"https://www.kaunissaarenravintola.fi/uusi-sivu",entries:[
+      // Exact city island inventory updated November 2026, operator comprehensive services + sauna rooms.
+      // https://www.uunisaari.fi/sauna/
+      // 2027-01-01T14:40:27.157Z c03f3ee60b274d8090e34ac2aaa2a80e4658f955d8d7b0d0cc49feb7b56b443d
+      // https://www.uunisaari.fi/
+      // 2027-01-01T14:40:27.308Z ba195fd1e0c83db87141fa5316d0fb0fb8cb87fa969bc72ad92781d048f25798
+      {url:"https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/saaret/kaunissaari",sectionId:"fi-kaunissaaren-niemen-sauna-helsinki",
+        checkedAt:"2027-01-01T14:40:26.244Z",digest:"7ab128768e5dbe845661e13360090abb13b2a1588afc9d9f33f15345394bb4f0",negativeProofThrough:"2027-04-30",
+        amenities:{gym:false},amenityNotes:{gym:"Kaupungin saaripalvelukuvauksen ja saunanpitäjän tilakuvauksen perusteella Niemen saunassa ei ole omaa yleisön omatoimikuntosalia. Tilat on tarkoitettu saunomiseen, peseytymiseen ja vilvoitteluun. Saaren muut ulkoilumahdollisuudet ovat erillisiä."}},
+    ]},
+  {section:"fi-kaunissaaren-perhesauna-helsinki",name:"Perhesauna (Kaunissaari)",code:"091",environment:"indoor",reservationOnly:true,
+    address:"Kaunissaari, Helsinki",website:"https://www.kaunissaarenravintola.fi/uusi-sivu",entries:[
+      // Exact city island inventory updated November 2026, operator comprehensive services + sauna rooms.
+      // https://www.uunisaari.fi/sauna/
+      // 2027-01-01T14:40:27.157Z c03f3ee60b274d8090e34ac2aaa2a80e4658f955d8d7b0d0cc49feb7b56b443d
+      // https://www.uunisaari.fi/
+      // 2027-01-01T14:40:27.308Z ba195fd1e0c83db87141fa5316d0fb0fb8cb87fa969bc72ad92781d048f25798
+      {url:"https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/saaret/kaunissaari",sectionId:"fi-kaunissaaren-perhesauna-helsinki",
+        checkedAt:"2027-01-01T14:40:26.244Z",digest:"7ab128768e5dbe845661e13360090abb13b2a1588afc9d9f33f15345394bb4f0",negativeProofThrough:"2027-04-30",
+        amenities:{gym:false},amenityNotes:{gym:"Kaupungin saaripalvelukuvauksen ja saunanpitäjän tilakuvauksen perusteella varattavassa Perhesaunassa ei ole omaa yleisön omatoimikuntosalia. Sauna, pesutila, pieni takkatila ja terassi ovat saunavarauksen tiloja; saaren muut ulkoilumahdollisuudet ovat erillisiä."}},
+    ]},
+  {section:"fi-uunisaaren-sauna-helsinki",name:"Uunisaaren sauna",code:"091",environment:"indoor",
+    address:"Pohjoinen Uunisaari 2, 00140 Helsinki",website:"https://www.uunisaari.fi/sauna/",entries:[
+      // Exact city island inventory updated November 2026, operator comprehensive services + sauna rooms.
+      // https://www.uunisaari.fi/sauna/
+      // 2027-01-01T14:40:27.157Z c03f3ee60b274d8090e34ac2aaa2a80e4658f955d8d7b0d0cc49feb7b56b443d
+      // https://www.uunisaari.fi/
+      // 2027-01-01T14:40:27.308Z ba195fd1e0c83db87141fa5316d0fb0fb8cb87fa969bc72ad92781d048f25798
+      {url:"https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/saaret/uunisaari",sectionId:"fi-uunisaaren-sauna-helsinki",
+        checkedAt:"2027-01-01T14:40:26.890Z",digest:"6967c981b8344f3e4fb9197df67523ef631339816c7de943f392f4b32ac4ea98",negativeProofThrough:"2027-06-30",
+        amenities:{gym:false},amenityNotes:{gym:"Kaupungin saaripalveluiden ja ravintolan saunatilojen kuvauksissa Uunisaaren saunoissa ei ole omaa yleisön omatoimikuntosalia. Iso- ja Pikku-Uunin saunatilat ja terassit ovat saunan palveluja; tämä ei koske saaren muita ulkoilu- tai tapahtumamahdollisuuksia."}},
+    ]},
   {section:"fi-haapajarven-uimahalli",name:"Haapajärven uimahalli",code:"069",environment:"indoor",
     address:"Ståhlberginkatu 10, 85800 Haapajärvi",website:"https://www.haapajarvi.fi/uimahalli",entries:[
       // Current exact indoor sports directory explicitly identifies the
@@ -1192,6 +1306,17 @@ const reviewedVisitorFacts = [
     environment: "indoor", reservationOnly: true, address: "Maijankuja 2, 44300 Konnevesi",
     website: "https://konnevesi.fi/vapaa-aika-ja-kulttuuri/vapaa-aika/sisaliikuntapaikat/terapia-allas/",
     entries: [
+      // Exact municipality pool-group use, separate school gym at Sirkantie 6,
+      // and current public booking directory with distinct facility products.
+      // https://konnevesi.fi/vapaa-aika-ja-kulttuuri/vapaa-aika/sisaliikuntapaikat/kuntosali/
+      // 2027-01-01T14:36:30.364Z 13957a49e0d67ce96ca61b77d9b9d51586b3fdec9468982df606cdb60a2eeddb
+      // https://konnevesi.fi/vapaa-aika-ja-kulttuuri/vapaa-aika/sisaliikuntapaikat/terapia-allas/
+      // 2027-01-01T14:36:30.414Z 5cf577774ac24767d1c73b277198507c9f27ca728d2f1ae4f12ba8aea989b093
+      // https://varaus.asio.fi/onlinekalenteri/konnevesi/guest.php
+      // 2027-01-01T14:36:30.546Z 8218a3dfd34f9db7b67fa8542afcdcf198514fb70109a84bf120659538c3f51e
+      {url:"https://konnevesi.fi/vapaa-aika-ja-kulttuuri/",sectionId:"fi-konneveden-terapia-allas",
+        checkedAt:"2027-01-01T14:36:30.211Z",digest:"8ba84b8c14dce008c8956e2d75d7ae1b87491c2cb0eecef78947631146003268",negativeProofThrough:"2027-06-30",
+        amenities:{gym:false},amenityNotes:{gym:"Kunnan liikuntapaikkaluettelossa ja varauskalenterissa terapia-allas ja Lapunmäen koulun kuntosali ovat erilliset palvelut. Omatoimikuntosali sijaitsee Sirkantie 6:ssa; ryhmän varattava terapia-allas ei sisällä omaa yleisön omatoimikuntosalia. Altaan ryhmävarauksen vastuuhenkilöltä edellytetään pelastustaitoa."}},
       // The municipality's public booking link identifies exactly one
       // therapy pool at the same address, confirming the 6 x 3.5 m size.
       // Depth adjusts to two settings; neither numeric depth is published.
@@ -2397,6 +2522,16 @@ const reviewedVisitorFacts = [
     code: "250", environment: "indoor", address: "Kivinevantie 11-13, 39820 Kihniö",
     website: "https://www.kihnio.fi/fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/sisaliikuntapaikat",
     entries: [
+      // Current exact municipality all indoor facilities and distinct safety files.
+      // https://www.kihnio.fi/media/vapaa-aika-ja-hyvinvointi/liikunta/kihnion-kuntosalin-turvallisuusasiakirja.pdf
+      // 2027-01-01T14:43:22.580Z 86905b5de425d71f0f327b4d5038ed052127af1fe4f3fdd3275fc704aad2f463
+      // https://www.kihnio.fi/media/vapaa-aika-ja-hyvinvointi/liikunta/kihnion-terveyskeskuksen-uima-allastilojen-turvallisuusasiaskirja.pdf
+      // 2027-01-01T14:43:22.631Z e0529047e6d826657d128e03e54a4af69fbe84b29490f7ec902fdd75670a74a7
+      // https://www.kihnio.fi/fi/ajankohtaista/kuntosalikayntien-hankkiminen-omatoimisesti
+      // 2027-01-01T14:36:43.136Z 6c75219164db82609216290433506689be07deb1149c61006590894b7ca73756
+      {url:"https://www.kihnio.fi/fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/sisaliikuntapaikat",sectionId:"fi-kihnion-terapia-allas",
+        checkedAt:"2027-01-01T14:36:31.720Z",digest:"991f171938d67a675350ca2d629523f6232a6554b2c570f00126783d08d1f284",negativeProofThrough:"2027-06-30",
+        amenities:{gym:false},amenityNotes:{gym:"Kunnan sisäliikuntapaikkaluettelossa ja turvallisuusasiakirjoissa terapia-altaan yleisöuinti ja GYM51-kuntosali ovat erilliset palvelut. GYM51 toimii Kihniöntie 51:ssä. Allasvuoroon ei kuulu omaa yleisön omatoimikuntosalia; tämä ei koske terveyskeskuksen muita palveluja."}},
       // The exact health-centre pool is 10 m long and 1–1.5 m deep.
       // Width is described as approximately 5 m, not an exact measurement.
       { url: "https://www.kihnio.fi/fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/sisaliikuntapaikat",
@@ -2762,6 +2897,16 @@ const reviewedVisitorFacts = [
     code: "300", environment: "indoor", address: "Opistotie 37, 63100 Kuortane",
     website: "https://www.kuortane.com/uintikeskus.html",
     entries: [
+      // Exact current operator confirms the main pool is uniformly 2m
+      // deep and names five other distinct basins. The completed supplier
+      // installation (Aug 2026) describes five filtration groups, with
+      // teaching and wading sharing one. Active LIPAS620322 independently
+      // confirms six physical basins at Opistotie37, total1379.2m².
+      // https://pool4youpro.fi/kuortaneen-uintikeskus/
+      // 2027-01-01T14:52:20.169Z c08fbcdb971eae2ec094dd77512af89c521ef5cee1c532ff5f461648ec76b45a
+      // https://api.lipas.fi/v2/sports-sites/620322 2027-01-01T14:52:19.984Z
+      {url:"https://www.kuortane.com/uintikeskus.html",sectionId:"fi-kuortaneen-uintikeskus-oy",
+        checkedAt:"2027-01-01T14:52:20.140Z",digest:"7ff24c7a6fb66923dc713d313ce072095ca43dad30d7ffce54c864a1718c7239",namedPhysicalInventory:true},
       { url: "https://www.kuortane.com/uintikeskus.html",
         checkedAt: "2026-12-30T04:25:55.677Z",
         digest: "7ff24c7a6fb66923dc713d313ce072095ca43dad30d7ffce54c864a1718c7239",
@@ -3267,6 +3412,16 @@ const reviewedVisitorFacts = [
     code: "441", environment: "indoor", address: "Patteritie 7, 54500 Taavetti",
     website: "https://www.luumaki.fi/fi/palvelut/palvelukeskus/allasosasto",
     entries: [
+      // Exact complete Mäntykoti service centre offering and pool separate visitor scope.
+      // https://www.luumaki.fi/fi/palvelut/palvelukeskus
+      // 2027-01-01T14:38:45.309Z b4bd5fd503c7593ef6004fdeacef1bea27c3308691a29a919ac77acbdac3fb8f
+      // https://www.luumaki.fi/fi/palvelut/palvelukeskus/allasosasto
+      // 2027-01-01T14:38:45.358Z 9b063b936594531ab3cba0d33ec10ab4640f75331e4969c256aa1ca299e008e7
+      // https://www.luumaki.fi/fi/palvelut-ja-asiointi/palvelupaikat/taavettihalli
+      // 2027-01-01T14:38:45.384Z cefc0c7b6bb9b716b83fd25f93f4a8bebf3eade34003debd4fe457134bd12392
+      {url:"https://www.luumaki.fi/fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/liikuntapaikat/kuntosalit",sectionId:"fi-luumaen-palvelukeskuksen-allasosasto",
+        checkedAt:"2027-01-01T14:38:45.259Z",digest:"a612ab5b11c22fe33ab49515883ba6821067e81df3a9f31e1eeb75b47a497056",negativeProofThrough:"2027-06-30",
+        amenities:{gym:false},amenityNotes:{gym:"Kunnan palvelukeskuksen ja liikuntapaikkojen kuvauksissa Mäntykodin allasosaston yleisöuintiin ei kuulu omaa yleisön omatoimikuntosalia. Kunnan kuntosalit sijaitsevat Taavettihallissa (Urheilukuja 1) ja Kangasvarren koululla (Suoanttilantie 166). Tämä ei rajoita allasosaston omatoimivesijumppaa."}},
       { url: "https://www.luumaki.fi/fi/palvelut/palvelukeskus/allasosasto",
         checkedAt: "2026-12-30T04:25:15.517Z",
         digest: "9b063b936594531ab3cba0d33ec10ab4640f75331e4969c256aa1ca299e008e7",
@@ -3834,6 +3989,18 @@ const reviewedVisitorFacts = [
     code: "598", environment: "indoor", address: "Pietarinpuistikko 8, 68620 Pietarsaari",
     website: "https://pietarsaari.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-urheilu/uimahalli",
     entries: [
+      // Complete city Urheilutalo inventory plus city visitor gym directory;
+      // all gym addresses distinct from this building. Current sports club
+      // names the separate gymnastics rooms, not independent gym access.
+      // https://pietarsaari.fi/nae-ja-koe/liikunta-ja-vapaa-aika
+      // 2027-01-01T14:44:44.361Z b301b17917285c80b7a77cc993f6697278b476e6026fdbacfaa73562c45a6f86
+      // https://pietarsaari.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-urheilu/uimahalli
+      // 2027-01-01T14:44:45.084Z a9dc41bb69085f2ca8a68b2fa3a5609873c87986e956bf93bce103f787b653b6
+      // https://jkg.fi/en/home/
+      // 2027-01-01T14:44:45.957Z 990b54af8033776b1c0028c4aaa97af5eefef519222eac0f5b54ee5ab9299adf
+      {url:"https://pietarsaari.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-urheilu/liikuntapaikat/sisaliikuntapaikat",sectionId:"fi-pietarsaaren-uimahalli",
+        checkedAt:"2027-01-01T14:44:43.578Z",digest:"bad02b3e4104720615a97459b9788789e0fecdd78231a6ce0ddac97db32d98c2",negativeProofThrough:"2027-06-30",
+        amenities:{gym:false},amenityNotes:{gym:"Kaupungin Urheilutalon tila- ja kuntosaliluetteloissa uimahallissa ei ole omaa yleisön omatoimikuntosalia. Samassa Urheilutalossa on useita muitakin liikunta- ja ryhmäliikuntatiloja, mutta kuntosalit on lueteltu erillisinä kohteina. Muiden liikuntatilojen käyttöehdot tarkistettava erikseen."}},
       { url: "https://pietarsaari.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-urheilu/uimahalli/uimahallin-hinnasto",
         checkedAt: "2026-12-30T05:00:51.420Z",
         digest: "67e988529f7cb0ba354bd0db42d80e693cae55e3213c1d6adb0265b4ce476db7",
@@ -4181,6 +4348,14 @@ const reviewedVisitorFacts = [
     code: "739", environment: "indoor", address: "Peltoinlahdentie 15, 54800 Savitaipale",
     website: "https://www.savitaipale.fi/media/ajankohtaista/kuntatiedote-2-26.pdf?v=KIHXmRbjYp0WF5v_6t6RjGl5gnvwP60jIqgMZf6R2pg#page=4",
     entries: [
+      // Current exact city service inventory: 20m main pool, distinct
+      // adjacent children's pool and therapy pool. Municipal 2023
+      // reopening brochure independently describes the same three.
+      // https://www.savitaipale.fi/media/liikunta/savitaipaleen-liikuntapuisto23.pdf#page=1
+      // Active LIPAS612085 exact site has no current basin count/measurements;
+      // therefore only those owner-named physical basins, no invented numbers.
+      {url:"https://savitaipale.fi/uimahalli",sectionId:"fi-savitaipaleen-uimahalli",
+        checkedAt:"2027-01-01T14:53:54.694Z",digest:"9d808226564447fe4be73cb7460a73806e56025c7b80e7cd8969c3385f394a36",namedPhysicalInventory:true},
       // Current full municipality indoor sport inventory places the
       // municipal gym in Liikuntatalo at Jonni Myyräntie 1, the private
       // Savikunto at Peltoinlahdentie 11, and the pool at number 15.
@@ -4407,6 +4582,14 @@ const reviewedVisitorFacts = [
     code: "781", environment: "indoor", address: "Toivolantie 8, 19700 SYSMÄ",
     website: "https://sysma.fi/",
     entries: [
+      // Nov24 2026 municipal completed-renovation announcement confirms
+      // the separate therapy pool was replaced in the 2022 completed work;
+      // current operator reopened after the 2026 pipe work.
+      // https://sysma.fi/2026/09/11/sysman-uimahalli-avataan-torstaina-17-9-2026/
+      // Active exact LIPAS505970 as of 2027-01-01T14:54:30.013Z confirms
+      // three basins, 144.25m². No numeric therapy dimensions or temp.
+      {url:"https://sysma.fi/2026/11/24/sysman-kunnalle-50-000-euron-valtionavustus-uimahallin-peruskorjauksesta/",sectionId:"fi-sysman-uimahalli",
+        checkedAt:"2027-01-01T14:54:30.745Z",digest:"376e0dedbc0bd52fea0ccf93364ae4162c4cd756d49f00224cf6384c3eddbae6",namedPhysicalInventory:true},
       { url: "https://sysma.fi/uimahalli/",
         checkedAt: "2026-12-30T04:23:49.378Z",
         digest: "44f5b396dd0509c4b1fd5285ab21357e740b78334107a7bb3e7d6459f24d30b6",
@@ -4654,6 +4837,18 @@ const reviewedVisitorFacts = [
     code: "256", environment: "indoor", address: "Jääjoentie 2, 43900 KINNULA",
     website: "https://www.kinnula.fi/hyvinvointi-liikunta-ja-sote-palvelut/liikuntapalvelut/uimahalli.html",
     entries: [
+      // Exact pool complete public basement spa, current school gym and public municipal
+      // booking directory. https://www.kinnula.fi/vapaa-aikapalvelut/liikuntapalvelut/kuntosali.html
+      // 2027-01-01T14:36:42.597Z e4d35540c4564e92ee3bd12ba103defceef2e8594b9c5279329e3ebdf8fdc1b4
+      // https://www.kinnula.fi/vapaa-aikapalvelut/liikuntapalvelut/liikuntasali.html
+      // 2027-01-01T14:36:42.773Z 60d1f88a55b4676333a94371edeebb713106817235b601f2937f39fe98d85ff0
+      // https://juliusvaraus.fi/julius/faces/public/unitsAndTargets.jspx?companyId=180
+      // 2027-01-01T14:47:13.006Z 01225c6d48698e557e5d013dddc72e953958384337a460f8fec7765efbf25eb2
+      // https://www.kinnulanseurakunta.fi/kirkko-ja-tilat/seurakuntakoti names parish-room services.
+      // https://www.kinnula.fi/tapahtumat/kuntopiiri-2.html documents separate school address.
+      {url:"https://www.kinnula.fi/vapaa-aikapalvelut/liikuntapalvelut/uimahalli.html",sectionId:"fi-uimahalli-heikinhalli",
+        checkedAt:"2027-01-01T14:36:29.814Z",digest:"059128374c99c38ba946039516ff9a796b3cb7956b3546c6314f2878a7a71bd0",negativeProofThrough:"2027-06-30",
+        amenities:{gym:false},amenityNotes:{gym:"Kunnan uimahallin tilakuvauksessa sekä erillisessä liikuntatilojen varauskalenterissa Heikinhallissa ei ole omaa yleisön omatoimikuntosalia. Kunnan kuntosali ja liikuntasali sijaitsevat koululla (Keskustie 27). Uimahallin ja seurakuntakodin muut tilat ovat eri palveluja."}},
       { url: "https://www.kinnula.fi/vapaa-aikapalvelut/liikuntapalvelut/uimahalli/hinnasto.html",
         checkedAt: "2026-12-30T04:47:28.618Z",
         digest: "676ecbbe4ad11c2f3ef2fbfb056921caedcc9781553fa9fbc194777b038d0fbd",

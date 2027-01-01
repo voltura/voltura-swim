@@ -1,0 +1,60 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import {collectOsterasScoped2027,isOsterasScopedOwner,parseOsterasScoped2027} from "../scripts/osteras-2027-scoped-admission.mjs";
+import {refreshAdmission} from "../scripts/admission.mjs";
+const rules=JSON.parse(await readFile(new URL("../data/admission-sources.json",import.meta.url),"utf8")).osterasbadet.filter(r=>r.format==="osterasScoped2027");
+const price=rules[0].url.split("#")[0],news="https://www.hassleholm.se/alla-nyheter/nyheter/2026-12-17-osterasbadet-far-nya-arskort-till-relaxen-och-andrade-priser";
+const page=(u,title,h,body)=>'<html><head><title>'+title+'</title><link rel="canonical" href="'+u+'"></head><body><main><h1>'+h+'</h1>'+body+'</main></body></html>';
+const section=(id,h,body)=>'<div class="sv-collapsible-content"><h2 id="'+id+'">'+h+'</h2>'+body+'</div>';
+const p=s=>'<p>'+s+'</p>';
+const h=s=>'<h3>'+s+'</h3>';
+const annual=section("h-PriserRelaxavdelningen","Priser: Relaxavdelningen",h("Årskort")+p("Vuxen 4000 kr")+p("Pensionär 3000 kr")+p("Funktionshinder 3000 kr")+p("Handduk och morgonrock ingår samt entré till Motionsbassängen och Familjebadet under dess öppettider.")+p("*Åldersgräns är 18 år. Barn och ungdomar är välkomna i sällskap med vuxen på Familjedagar, och då i max 3 timmar. Se information i samband med familjedagar."));
+const activities=section("h-PriserAktiviteter","Priser: Aktiviteter",h("Vattengympa: Drop-in")+p("Enkel 150 kr")+p("Säsong/termin 900 kr")+h("Vattengympa: Sluten grupp")+p("Säsong/termin 800 kr"));
+const conditions=section("h-Priskategorier","Priskategorier",p("Årskort Rabattkort för 1 person. Kan köpas max 1 gång per år. Frysningsavgift är 150 kr (gratis vid läkarintyg).")+p("Armband Köp av armband vid personligt kort samt ersättning för borttappat armband kostar 100 kr."));
+const html=page(price,"Öppettider och entrépriser | Hässleholms kommun","Öppettider och entrépriser",p("Här hittar du info om entrépriser och aktuella öppettider på Österåsbadet.")+annual+activities+conditions);
+const notice=page(news,"Österåsbadet får nya årskort till relaxen och ändrade priser | Hässleholms kommun","Österåsbadet får nya årskort till relaxen och ändrade priser",'<time datetime="2026-12-17T12:10:00+01:00"></time><h2 id="h-Dettaarnytt">Detta är nytt:</h2><ul><li>Röd avgång på Relaxavdelningen höjs från 140 till 150 kr.</li><li>Nytt årskort till Relaxavdelningen kommer att finnas. Vuxen kostar 4 000 kr och pensionär/person med funktionsnedsättning kostar 3 000 kr. Handduk och morgonrock ingår, liksom entré till Motionsbassängen och Familjebadet.</li><li>Vattengympa: Drop-in höjs från 100 till 150 kr per tillfälle. Terminspriset höjs från 800 till 900 kr. Klippkort 12 gånger till vattengympa drop-in och sluten grupp försvinner.</li><li>Köp av armband, ersättning för borttappat armband och personligt kort kostar 100 kr.</li><li>Tilläggsrabatterna som tidigare funnits när man har årskort och vill köpa enkel entrébiljett till övriga avdelningar försvinner.</li></ul>'+p("De nya priserna och avgifterna gäller från och med den 1 januari 2027."));
+const by=product=>rules.find(r=>r.osterasProduct===product);
+const read=async u=>u===price?html:u===news?notice:undefined;
+const attempt=async(_u,fn)=>{try{return await fn()}catch{return undefined;}};
+test("Österåsbadet exact 2027 annual, drop-in and band fees are separate scoped products",async()=>{
+ assert.equal(rules.length,3);
+ const a=await collectOsterasScoped2027(by("relaxAnnual"),read,"2027-01-01");
+ assert.deepEqual(a.prices,["Vuxen – 4 000 kr","Pensionär – 3 000 kr","Person med funktionsnedsättning – 3 000 kr"]);
+ assert.match(a.terms[0],/Handduk och morgonrock.*Motionsbassängen och Familjebadet/);
+ const w=await collectOsterasScoped2027(by("waterDropIn"),read,"2027-01-01");
+ assert.deepEqual(w.prices,["Drop-in, enkel – 150 kr","Drop-in, säsong/termin – 900 kr"]);
+ assert.match(w.terms[0],/Klippkort 12 gånger för vattengympa \(drop-in och sluten grupp\)/);
+ assert.ok(!w.prices.some(s=>s.includes("800")));
+ const b=await collectOsterasScoped2027(by("band"),read,"2027-01-01");
+ assert.deepEqual(b.prices,["Köp av armband vid personligt kort – 100 kr","Ersättning för borttappat armband – 100 kr"]);
+ for(const r of rules){
+  assert(isOsterasScopedOwner("osterasbadet","osterasbadet",r));
+  assert(!isOsterasScopedOwner("osterasbadet","osterasbadet-utebadet",r));
+  assert(!isOsterasScopedOwner("other","osterasbadet",r));
+  assert.deepEqual(await collectOsterasScoped2027(r,()=>{throw Error("unexpected read")},"2026-12-31"),{prices:[],terms:[]});
+ }
+});
+test("reject modified effective decision, wrong section, hidden prices or changed scope",()=>{
+ const a=by("relaxAnnual"),w=by("waterDropIn"),b=by("band");
+ assert.throws(()=>parseOsterasScoped2027(a,html.replace("Vuxen 4000","Vuxen 4500"),notice,"2027-01-01"),/changed/i);
+ assert.throws(()=>parseOsterasScoped2027(a,html.replace("h-PriserRelaxavdelningen","h-PriserFamiljebadet"),notice,"2027-01-01"),/changed/i);
+ assert.throws(()=>parseOsterasScoped2027(w,html.replace("Enkel 150 kr","Enkel 100 kr"),notice,"2027-01-01"),/changed/i);
+ assert.throws(()=>parseOsterasScoped2027(w,html.replace("<p>Enkel 150 kr","<p hidden>Enkel 150 kr"),notice,"2027-01-01"),/changed/i);
+ assert.throws(()=>parseOsterasScoped2027(b,html.replace("kostar 100 kr.","kostar 110 kr."),notice,"2027-01-01"),/changed/i);
+ assert.throws(()=>parseOsterasScoped2027(a,html,notice.replace("den 1 januari 2027","den 1 februari 2027"),"2027-01-01"),/changed/i);
+ assert.throws(()=>parseOsterasScoped2027({...a,title:"Other"},html,notice,"2027-01-01"),/incorrect/i);
+});
+test("registered admission integration attaches only exact indoor section and no historical/future placeholder",async()=>{
+ const make=(fid="osterasbadet",sid="osterasbadet")=>({id:fid,sections:[{id:sid}]});
+ const now="2027-01-01T14:50:00Z",f=make();
+ await refreshAdmission([f],{osterasbadet:rules},new Map(),read,attempt,now,"2027-01-01");
+ assert.equal(f.sections[0].admission.length,3);
+ assert.deepEqual(f.sections[0].admission.map(o=>o.scope),["Priser: Relaxavdelningen","Priser: Aktiviteter","Priskategorier"]);
+ const outdoor=make("osterasbadet","osterasbadet-utebadet");
+ await refreshAdmission([outdoor],{"osterasbadet-utebadet":rules},new Map(),read,attempt,now,"2027-01-01");
+ assert.equal(outdoor.sections[0].admission,undefined);
+ const old=make();
+ await refreshAdmission([old],{osterasbadet:rules},new Map(),()=>{throw Error("unexpected read")},attempt,"2026-12-31T12:00:00Z","2026-12-31");
+ assert.equal(old.sections[0].admission,undefined);
+});

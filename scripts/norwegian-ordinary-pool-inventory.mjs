@@ -123,6 +123,68 @@ const rows=[
     proof:"Svømmehallen rommer konkuransebasseng med internasjonale mål, terapi- og treningsbasseng, samt tilhørende garderober, badstuer og fellesareal.",
     basinSource:austratt,basins:[["25 m basseng","lap",25,[27.5,27.5]],["Hev og senk-basseng","teaching",undefined,undefined,"unknown"],["Terapibasseng","leisure",undefined,[34,34]]],
     guidance:"Sandnes kommune beskriver tre ordinære bassenger i Austrått svømmehall: 25-metersbasseng, hev- og senkbasseng og terapibasseng. Den ferdigstilte hallen er uavhengig dokumentert med de samme tre bassengene. Eget varmt boblebasseng eller boblekar er ikke en del av det dokumenterte anlegget. Dette sier ikke om vanlige massasjedyser finnes; temperatur i hev-/senkbassenget er ikke bekreftet. Ny kontroll senest 30. juni 2027."},
+  // Exact current Kolvereid owner pool page independently enumerates the
+  // same two basins (14:55:22.469Z digest06a60742280f6cc5dd148a12b3daae3b16a7bbe6e0efc17aecf75dbc5f3c8718).
+  // Completed supplier documents exactly two separate completed steel
+  // projects (lap and movable-floor) at named arena, adjacent street10:
+  // https://www.berndorf-baederbau.com/en/referenzen/2209
+  // 14:55:49.080Z digest1590b4aaf27780f72ccb49619ce6c1a8d48455617fe32969078ffc89068685e7.
+  // Current exact public address12 remains the owner identity, not supplier
+  // address. Preserve both unknown temperatures and existing lane proof.
+  {sectionId:"no-naeroysund-arena-svommehall",
+    website:"https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/naroysund-arena-kolvereid-svommehall/",
+    destination:["Nærøysund Arena Svømmehall","Nærøysund kommune","5060","Nærøysund Arena Svømmehall","Sentrumsgata 12","indoor",false],
+    url:"https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/idrettshaller/naroysund-arena/",
+    checkedAt:"2027-01-01T14:55:48.639Z",digest:"2114d18088aa6c012e7f5af9d5369b5eec8b6993d56fbcd1a5deb3465b86d154",
+    proof:"Lengst vest i bygget ligger svømmehallen med to basseng. Ett 25-meters basseng med seks svømmebaner og stupetårn på den dype delen av bassenget. Det er også et 12,5-meters varmtvannsbasseng med hev- og senkbar bunn og rullestolrampe.",
+    basins:[["Hovedbasseng","lap",25,undefined,"unknown"],["Varmtvanns- og opplæringsbasseng","teaching",12.5,undefined,"unknown"]],
+    guidance:"Nærøysund kommune beskriver to ordinære bassenger i svømmehallen på Kolvereid: 25-meters treningsbasseng og 12,5-meters varmtvanns- og opplæringsbasseng. Bassengleverandøren dokumenterer de samme to bassengene i ferdigstilt anlegg. Eget varmt boblebasseng eller boblekar er ikke en del av det dokumenterte anlegget. Dette sier ikke om vanlige massasjedyser finnes; de eksakte vanntemperaturene er ikke bekreftet. Ny kontroll senest 30. juni 2027."},
+  // Current municipality exact public Smia complete two physical pools.
+  // Delegated club post-opening November2025 actual public facility
+  // inventory independently names exactly lap and therapy (plus sauna),
+  // https://leksvikil.no/svomming/folkebad-hostvinter-2025
+  // native14:55:39.013Z digestbf8c285ef975f5191c7b16a5297a083a11562a444bdb034aeab09d49297233c5.
+  // Current owner confirms same two after 2019 completion; no scope change
+  // from 2026 seasonal closure. Retain normal therapy32 and lap27–28.
+  {sectionId:"no-smia-svommehall",
+    website:"https://www.indrefosen.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/",
+    destination:["Smia svømmehall","Indre Fosen kommune","5054","Smia svømmehall","Hallveien 24, 7120 Leksvik","indoor",false],
+    url:"https://www.indrefosen.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/",
+    checkedAt:"2027-01-01T14:55:58.873Z",digest:"d3cb0ae0920ea4281cd701718d519369d5b7948d4d3414beb074ef3f9846c827",
+    proof:"Her finner du et 25 meters svømmebasseng og et 12,5 meters terapibasseng. 25 meters-bassenget inneholder et meterhøyt sviktbrett og et tre meter høyt stupetårn. Temperaturen i 25 meters-bassenget ligger mellom 27 og 28 grader. Terapibassenget har 32 grader ved vanlig bruk.",
+    basinSource:"https://www.indrefosen.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/",
+    basins:[["25 m basseng","lap",25,[27,28]],["12.5 m basseng","teaching",12.5,32]],
+    guidance:"Indre Fosen kommune beskriver to ordinære bassenger i Smia: et 25-meters svømmebasseng og et 12,5-meters terapibasseng. Leksvik ILs egne besøkendeopplysninger beskriver samme to bassenger. Eget varmt boblebasseng eller boblekar er ikke en del av det dokumenterte anlegget. Dette sier ikke om vanlige massasjedyser finnes eller om terapibassenget er i drift ved besøk. Ny kontroll senest 30. juni 2027."},
+  // Municipal November19 current complete two steel basins and regional
+  // tourism likewise (14:59:34.177Z digest75d1a916832c5f00d6340865cad35836fb4e43af21208e7e559faeedfa97d8bb).
+  // Independent post-opening timber project report explicitly confirms
+  // public bathing consisting of two pools:
+  // https://www.tenktre.no/a/skyskraperen-i-brumunddal
+  // native14:59:33.207Z digestd4dbb482fb46c744cdd6d2c72ed69c8d80b5741db0c2d894c33f940da8b663e5.
+  // Hotel/apartments and dry gym are distinct uses, no transferred facts.
+  {sectionId:"no-mjosbadet",
+    website:"https://www.ringsaker.kommune.no/tjenester/kultur-natur-og-fritid/idrett-og-friluftsliv/svommebasseng/mjosbadet-i-brumunddal",
+    destination:["Mjøsbadet","Ringsaker kommune","3411","Mjøsbadet","Tårnvegen 57, 2380 Brumunddal","indoor",false],
+    url:"https://www.ringsaker.kommune.no/tjenester/kultur-natur-og-fritid/idrett-og-friluftsliv/svommebasseng/mjosbadet-i-brumunddal",
+    checkedAt:"2027-01-01T14:59:32.526Z",digest:"15da72dfced10e1551cd532fa0f45ddd2b55e5d3ffba2d6067d16e82e56900b9",
+    proof:"Mjøsbadet består av to svømmebasseng som begge er etablert i stål. Hovedbasseng/konkurransebasseng: 18 x 25 meter Dybde: 130 cm - 200 cm Temperatur: 27-28 °C. Kapasitet: 90 personer pr. time Terapibasseng: 12 x 25 meter Dybde: 80 cm - 160 cm Temperatur: 33-34 °C. Kapasitet: 69 personer pr. time",
+    basinSource:"https://www.ringsaker.kommune.no/tjenester/kultur-natur-og-fritid/idrett-og-friluftsliv/svommebasseng/mjosbadet-i-brumunddal",
+    basins:[["Konkurransebasseng","lap",25,[27,28]],["Terapibasseng","teaching",25,[33,34]]],
+    guidance:"Ringsaker kommune beskriver to ordinære stålbassenger i Mjøsbadet, et 25-meters konkurransebasseng og et 25-meters terapibasseng. Det offentlige badeanlegget er også uavhengig beskrevet med to bassenger etter åpningen. Eget varmt boblebasseng eller boblekar er ikke en del av det dokumenterte kommunale anlegget. Dette sier ikke om vanlige massasjedyser finnes, eller om hotelltilbud i Mjøstårnet; ny kontroll senest 30. juni 2027."},
+  // Current operator exact full public swimming areas, lap, teaching and
+  // separate diving pool (15:06:40.545Z a52dde9290e754a6039369ce869220df1f0d73fa06b303e1b67f15cd772244fe).
+  // Independently completed whole-building case study names three
+  // conventional steel pools, wet and dry public rooms, not a bubble bath.
+  // Teaching temperature remains unknown because independent older regional
+  // tourism and newer operator values conflict; do not resolve from this.
+  {sectionId:"no-vossabadet",website:"https://vossabadet.no/",
+    destination:["Vossabadet","Vossabadet og Voss Idrettshall KF","4621","Vossabadet","Idrottsvegen 14, 5700 Voss","indoor",false],
+    url:"https://www.godeidrettsanlegg.no/forbildeanlegg/vossabadet",
+    checkedAt:"2027-01-01T15:06:40.696Z",digest:"3e7fe222c06c9da606717a6b04c6d64e94bee7731844ac7a5c79a969580bb54b",
+    proof:"Det er stålbasseng i alle dei tre bassenga, og bassenget for opplæring har hev-/senk-botn med djupn frå 0-1600mm.",
+    basinSource:"https://vossabadet.no/fasiliteter/",
+    basins:[["25-meters basseng","lap",25,[28,28]],["Opplæringsbasseng","teaching",undefined,undefined,"unknown"],["Stupebasseng","diving",undefined,[28,28]]],
+    guidance:"Vossabadet oppgir tre ordinære basseng: 25-metersbasseng, opplæringsbasseng og eige stupebasseng. Den ferdigstilte hallen er uavhengig dokumentert med dei same tre bassenga. Eige varmt boblebasseng eller boblekar er ikkje ein del av det dokumenterte anlegget. Dette seier ikkje om vanlege massasjedyser finst; vanntemperaturen i opplæringsbassenget er ikkje avklart. Ny kontroll seinast 30. juni 2027."},
 ];
 export const norwegianOrdinaryPoolReviews=rows.map(({proof,guidance,...row})=>({
   ...row,until,norwegianOrdinaryPoolValidTo:validTo,absent:["hotTub"],
@@ -130,12 +192,22 @@ export const norwegianOrdinaryPoolReviews=rows.map(({proof,guidance,...row})=>({
 }));
 export function recordNorwegianOrdinaryPoolAbsence(section,review,source){
   const pin=norwegianOrdinaryPoolReviews.find(r=>r.sectionId===section.id);
+  // The exact Kolvereid owner names two ordinary basins in its current
+  // inventory, but historical records only attach lane provenance; no
+  // poolMeasurements or nominal temperatures have been established.
+  const naroysund=pin?.sectionId==="no-naeroysund-arena-svommehall";
+  const measurements=section.sources?.poolMeasurements;
+  const naroysundLane=section.pools?.find(p=>p.name==="Hovedbasseng")?.lanesSource;
+  const measurementWitness=naroysund
+    ? measurements===undefined&&naroysundLane?.url===pin.website&&
+      naroysundLane.checkedAt==="2026-12-07T22:48:28.115Z"&&
+      section.pools.find(p=>p.name==="Hovedbasseng")?.lanes===6
+    : measurements?.url===pin?.basinSource&&Number.isFinite(Date.parse(measurements?.checkedAt))&&
+      Date.parse(measurements.checkedAt)<=Date.parse(pin.checkedAt);
   if(!pin||!isDeepStrictEqual(pin,review)||section.environment!=="indoor"||
     section.website!==pin.website||section.name!==pin.destination[3]||section.address!==pin.destination[4]||
     Boolean(section.reservationOnly)!==pin.destination[6]||section.poolCount!==pin.count||
-    section.sources?.poolMeasurements?.url!==pin.basinSource||
-    !Number.isFinite(Date.parse(section.sources.poolMeasurements.checkedAt))||
-    Date.parse(section.sources.poolMeasurements.checkedAt)>Date.parse(pin.checkedAt)||
+    !measurementWitness||
     source.url!==pin.url||!(Date.parse(source.checkedAt)>=Date.parse(pin.checkedAt))||!(Date.parse(source.checkedAt)<Date.parse(until)))return false;
   const pools=section.pools;
   if(!Array.isArray(pools)||pools.length!==pin.basins.length)return false;
@@ -147,10 +219,14 @@ export function recordNorwegianOrdinaryPoolAbsence(section,review,source){
       ["temperature","temperatureApproximate","temperatureRangeApproximate","temperatureMinimum"].some(k=>k!==field&&pool[k]!==undefined))return false;
     // The independently described third Austrått basin is explicitly
     // conventional moveable-floor teaching; its temperature is unknown.
-    // Allow this one exact absent measurement only, never a generic
-    // exception for a missing or unverified temperature.
+    // Kolvereid's exact complete two named conventional basins have no
+    // stated nominal temperature either. Allow only these exact missing
+    // observations, never a generic unknown-temperature exception.
     if(field==="unknown"){
-      if(pin.sectionId!=="no-austratt-svommehall"||name!=="Hev og senk-basseng"||pool.temperatureSource!==undefined)return false;
+      const austrattUnknown=pin.sectionId==="no-austratt-svommehall"&&name==="Hev og senk-basseng";
+      const naroysundUnknown=naroysund&&["Hovedbasseng","Varmtvanns- og opplæringsbasseng"].includes(name);
+      const vossUnknown=pin.sectionId==="no-vossabadet"&&name==="Opplæringsbasseng";
+      if((!austrattUnknown&&!naroysundUnknown&&!vossUnknown)||pool.temperatureSource!==undefined)return false;
     }else if(!isDeepStrictEqual(pool[field],temp)||pool.temperatureSource?.url!==pin.basinSource||
       !Number.isFinite(Date.parse(pool.temperatureSource.checkedAt))||
       Date.parse(pool.temperatureSource.checkedAt)>Date.parse(pin.checkedAt))return false;

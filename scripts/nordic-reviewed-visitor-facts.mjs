@@ -1,5 +1,7 @@
 import {recordNorwegianOrdinaryPoolAbsence} from "./norwegian-ordinary-pool-inventory.mjs";
 import {recordNorwegianOutdoorPoolAbsence} from "./norwegian-outdoor-pool-inventory.mjs";
+import {nordvestAccess} from "./danish-nordvest-access-source.mjs";
+import {vestbadTower} from "./danish-vestbad-tower-source.mjs";
 import {jellingGalleryReviews} from "./danish-jelling-gallery-source.mjs";
 import {giveGalleryReviews} from "./danish-give-gallery-source.mjs";
 import {recordNorwegianCoolPoolAbsence} from "./norwegian-cool-pool-inventory.mjs";
@@ -62,7 +64,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
     if(review.norwegianCoolPoolValidTo!==undefined && !(Date.parse(checkedAt)<Date.parse(review.until))) continue;
     if(review.norwegianOutdoorPoolValidTo!==undefined && !(Date.parse(checkedAt)<Date.parse(review.until))) continue;
     if(review.norwegianOrdinaryPoolValidTo!==undefined && !(Date.parse(checkedAt)<Date.parse(review.until))) continue;
-    if(["dk-islands-brygge","dk-bogense-soebad","dk-give-friluftsbad","dk-jelling-friluftsbad"].includes(review.sectionId)&&review.physicalReviewValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until))) continue;
+    if(["dk-islands-brygge","dk-bogense-soebad","dk-give-friluftsbad","dk-jelling-friluftsbad","dk-vestbad-friluftsbad","dk-svoemmecenter-nordvest"].includes(review.sectionId)&&review.physicalReviewValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until))) continue;
     const source = { url: review.url, checkedAt: review.checkedAt };
     if (recordNordicVisitorFacts(section, review, source)) changed = true;
   }
@@ -193,11 +195,37 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
     // venue and evidence independent of other gym or city destinations.
     const publicGymEnd=review.publicGymValidTo;
     if(publicGymEnd!==undefined){
-      if(available||key!=="gym"||section.id!=="no-baerum-idrettspark-svommehall"||review.sectionId!==section.id||
-        source.url!==review.url||review.url!=="https://www.baerum.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/idrett-idrettsanlegg-og-treningstider2/idrettsanlegg/barum-idrettspark/"||
-        review.digest!=="0de36d55bf16352a486ed6ecad17c6b1b47d94e1e697753424199f8e98d6d680"||
-        proof!=="Innendørshallene er forbehold skolebruk og organisert trening gjennom idrettslag, kretser og forbund."||
-        publicGymEnd!=="2027-03-31"||review.until!=="2027-03-31T22:00:00Z"||
+      const baerumGym=section.id==="no-baerum-idrettspark-svommehall"&&
+        review.url==="https://www.baerum.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/idrett-idrettsanlegg-og-treningstider2/idrettsanlegg/barum-idrettspark/"&&
+        review.digest==="0de36d55bf16352a486ed6ecad17c6b1b47d94e1e697753424199f8e98d6d680"&&
+        proof==="Innendørshallene er forbehold skolebruk og organisert trening gjennom idrettslag, kretser og forbund."&&
+        publicGymEnd==="2027-03-31"&&review.until==="2027-03-31T22:00:00Z";
+      const bybadetGym=section.id==="no-bybadet"&&section.name==="Bybadet"&&
+        section.website==="https://bybadet.no/"&&section.address==="Parkgata 11B, 6003 Ålesund"&&
+        section.environment==="indoor"&&!section.reservationOnly&&review.url==="https://bybadet.no/om-bybadet"&&
+        review.digest==="4b973e837dd88ea451c28d2357412d206e1d917df02d1ca1512b9e32f7b83d71"&&
+        proof==="Vi har sklier og stupetårn for de som vil leke og utfordre seg litt, og vi har velværeaktiviteter, terapibad og treningsbasseng for voksne og eldre som vil trene eller bare kose seg. Bybadet cafe og sydentemperatur vil gjøre at du kan være her lenge. Badebutikken ligger i resepsjonen, hvor du kan kjøpe badetøy og treningsutstyr."&&
+        publicGymEnd==="2027-06-30"&&review.until==="2027-06-30T22:00:00Z";
+      const naroysundGym=section.id==="no-naeroysund-arena-svommehall"&&section.name==="Nærøysund Arena Svømmehall"&&
+        section.website==="https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/naroysund-arena-kolvereid-svommehall/"&&
+        section.address==="Sentrumsgata 12"&&section.environment==="indoor"&&!section.reservationOnly&&
+        review.url==="https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/idrettshaller/naroysund-arena/"&&
+        review.digest==="2114d18088aa6c012e7f5af9d5369b5eec8b6993d56fbcd1a5deb3465b86d154"&&
+        proof==="I etasjen over garderobene finnes det flere rom som kan benyttes til ulike formål. Det er et klubbrom, to møterom/sosiale rom samt tilholdssted for Kolvereid ungdomssklubb. Her er det også anretningskjøkken."&&
+        publicGymEnd==="2027-06-30"&&review.until==="2027-06-30T22:00:00Z";
+      const kongsbadetGym=section.id==="no-kongsbadet"&&section.name==="Kongsbadet"&&
+        section.website==="https://www.kongsvinger.kommune.no/kultur-idrett-fritid/kongsbadet-svommehall/"&&
+        section.address==="Markensvegen 4, 2212 Kongsvinger, Norge"&&section.environment==="indoor"&&!section.reservationOnly&&
+        review.url===section.website&&review.digest==="2ef5cb44c0dcd35b780674694d849b00b2b3c83432e673a1b56f4854a7646b99"&&
+        proof==="Kongssbadet kan også friste med: Stort svømmebasseng på 25 meter Stupetårn i tre høyder Terapibasseng Lekebasseng Babybasseng Boblebad Vannsklie 45m Badstuer Solarium Svømmekurs Kiosk/Kafé"&&
+        publicGymEnd==="2027-06-30"&&review.until==="2027-06-30T22:00:00Z";
+      const oppdalGym=section.id==="no-oppdal-kulturhus-badeanlegg"&&section.name==="Oppdal kulturhus badeanlegg"&&
+        section.website==="https://oppdalkulturhus.no/badeanlegget"&&section.address==="Inge Krokanns veg 2, 7340 Oppdal"&&
+        section.environment==="indoor"&&!section.reservationOnly&&review.url==="https://oppdalkulturhus.no/utleie"&&
+        review.digest==="b2e24c3e335219c27c372f0c8a4553f06b0737d966002ad60c63857a82a9a37b"&&
+        proof==="Salen skal benyttes av skoler til fysisk aktivitet i skoletiden. I helg og på ettermiddag og kveld er salene ledig for utleie. Kan leies til trening og trimgrupper, dans, musikkøving, møter / konferanser, utstillinger og selskaper."&&
+        publicGymEnd==="2027-06-30"&&review.until==="2027-06-30T22:00:00Z";
+      if(available||key!=="gym"||review.sectionId!==section.id||source.url!==review.url||(!baerumGym&&!bybadetGym&&!naroysundGym&&!kongsbadetGym&&!oppdalGym)||
         !(Date.parse(source.checkedAt)>=Date.parse(review.checkedAt))||!(Date.parse(source.checkedAt)<Date.parse(review.until))||
         current?.validTo&&current.validTo>publicGymEnd)continue;
     }
@@ -266,8 +294,14 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
       const jellingPhysical=section.id==="dk-jelling-friluftsbad"&&review.jellingGallery===true&&
         jellingGalleryReviews.some(r=>r.field===key&&r.url===review.url&&r.digest===review.digest&&r.proof===proof)&&
         physicalEnd==="2027-06-30"&&review.until==="2027-06-30T22:00:00Z";
-      if(!available||(!givePhysical&&!jellingPhysical&&key!==(bogenseRest?"relaxArea":"sauna"))||review.sectionId!==section.id||
-        source.url!==review.url||(!smiaPhysical&&!lierPhysical&&!tinglevCourse&&!franaPhysical&&!engholmEvent&&!blovstroedCourse&&!islandsGuest&&!bogenseRest&&!givePhysical&&!jellingPhysical)||
+      const vestbadPhysical=section.id==="dk-vestbad-friluftsbad"&&review.vestbadTower===true&&
+        key===vestbadTower.field&&review.url===vestbadTower.url&&review.digest===vestbadTower.digest&&proof===vestbadTower.proof&&
+        physicalEnd==="2027-06-30"&&review.until==="2027-06-30T22:00:00Z";
+      const nordvestPhysical=section.id==="dk-svoemmecenter-nordvest"&&review.nordvestAccess===true&&
+        key===nordvestAccess.field&&review.url===nordvestAccess.url&&review.digest===nordvestAccess.digest&&proof===nordvestAccess.proof&&
+        physicalEnd==="2027-06-30"&&review.until==="2027-06-30T22:00:00Z";
+      if(!available||(!givePhysical&&!jellingPhysical&&!vestbadPhysical&&!nordvestPhysical&&key!==(bogenseRest?"relaxArea":"sauna"))||review.sectionId!==section.id||
+        source.url!==review.url||(!smiaPhysical&&!lierPhysical&&!tinglevCourse&&!franaPhysical&&!engholmEvent&&!blovstroedCourse&&!islandsGuest&&!bogenseRest&&!givePhysical&&!jellingPhysical&&!vestbadPhysical&&!nordvestPhysical)||
         !(Date.parse(source.checkedAt)>=Date.parse(review.checkedAt))||!(Date.parse(source.checkedAt)<Date.parse(review.until))||
         current?.available!=null)continue;
       if(current?.source&&current.source.url!==source.url)continue;

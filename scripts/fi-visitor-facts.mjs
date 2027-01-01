@@ -125,6 +125,31 @@ function appendCoolInventoryBasins(section,entry,source,checkedAt) {
 // the exact existing configuration; do not duplicate seeded records,
 // claim temperatures, alter admission or imply a new amenity.
 const namedPhysicalInventoryRules = {
+  "fi-savitaipaleen-uimahalli":{
+    url:"https://savitaipale.fi/uimahalli",digest:"9d808226564447fe4be73cb7460a73806e56025c7b80e7cd8969c3385f394a36",
+    website:"https://www.savitaipale.fi/media/ajankohtaista/kuntatiedote-2-26.pdf?v=KIHXmRbjYp0WF5v_6t6RjGl5gnvwP60jIqgMZf6R2pg#page=4",
+    address:"Peltoinlahdentie 15, 54800 Savitaipale",
+    measurements:{url:"https://savitaipale.fi/uimahalli",checkedAt:"2026-12-12T09:45:00.000Z"},
+    existing:[{name:"Iso allas",kind:"lap",length:20,lanes:4,lanesSource:{url:"https://savitaipale.fi/uimahalli",checkedAt:"2026-12-12T09:45:00.000Z"}}],
+    extra:[{name:"Lastenallas",kind:"leisure"},{name:"Terapia-allas",kind:"leisure"}],
+  },
+  "fi-sysman-uimahalli":{
+    url:"https://sysma.fi/2026/11/24/sysman-kunnalle-50-000-euron-valtionavustus-uimahallin-peruskorjauksesta/",
+    digest:"376e0dedbc0bd52fea0ccf93364ae4162c4cd756d49f00224cf6384c3eddbae6",
+    website:"https://sysma.fi/",address:"Toivolantie 8, 19700 SYSMÄ",
+    measurements:{url:"https://api.lipas.fi/v1/sports-places/505970",checkedAt:"2026-12-12T09:50:00.000Z"},
+    existing:[{name:"Aikuisten allas",length:17},{name:"Lastenallas",length:10}],
+    extra:[{name:"Terapia-allas",kind:"leisure"}],
+  },
+  "fi-kuortaneen-uintikeskus-oy":{
+    url:"https://www.kuortane.com/uintikeskus.html",digest:"7ff24c7a6fb66923dc713d313ce072095ca43dad30d7ffce54c864a1718c7239",
+    address:"Opistotie 37, 63100 Kuortane",website:"https://www.kuortane.com/uintikeskus.html",
+    measurements:{url:"https://www.kuortane.com/uintikeskus.html",checkedAt:"2026-12-12T09:30:00.000Z"},
+    existing:[{name:"Pääallas",length:50,kind:"lap",temperature:26,temperatureSource:{url:"https://api.lipas.fi/v1/sports-places/620322",checkedAt:"2026-12-07T17:43:22.149Z"},lanes:10,lanesSource:{url:"https://www.kuortane.com/uintikeskus.html",checkedAt:"2026-12-12T09:30:00.000Z"}}],
+    mainDepth:[2,2],
+    extra:[{name:"Monitoimiallas",kind:"leisure"},{name:"Opetusallas",kind:"leisure"},{name:"Kahluuallas",kind:"leisure"},
+      {name:"Poreallas",kind:"leisure"},{name:"Kylmävesiallas",kind:"leisure"}],
+  },
   "fi-norrvallan-uimahalli": {
     url:"https://www.suomi.fi/service/servicestalle/norrvalla-simhall-vora-kommun/eb2a63ee-e42b-4a45-b7fc-78652fd5e162",
     digest:"742f20de5babf460aafe23b37b1abea64a4c788b7ed6a99afccf808e0d5db6bd",
@@ -289,6 +314,12 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       entry.url===physicalInventory.url&&entry.digest===physicalInventory.digest&&
       isDeepStrictEqual(section.sources.poolMeasurements,physicalInventory.measurements)&&
       isDeepStrictEqual(section.pools,physicalInventory.existing)&&dateIn({checkedAt})<="2027-06-30"){
+    // Only the exact Kuortane full prior layout above owns the new uniform
+    // main depth. Keep independent temperature and lane proofs unchanged.
+    if(section.id==="fi-kuortaneen-uintikeskus-oy"&&physicalInventory.mainDepth){
+      section.pools[0].depth=structuredClone(physicalInventory.mainDepth);
+      section.sources.poolMeasurements={url:entry.url,checkedAt:entry.checkedAt};
+    }
     section.pools.push(...structuredClone(physicalInventory.extra));changed=true;
   }
 
@@ -357,6 +388,24 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       changed = true;
     }
   }
+  // The already-reviewed 30 October EKVAS article explicitly reports the
+  // broken swimming pier. Replace only the exact old, unsourced pier copy;
+  // retain separately sourced notices or later notes and keep the already
+  // independently collected sauna hours/admission intact.
+  const oldMuukonsaariPierVisit="Muukonsaaren (Lappeenranta/Joutseno) puulämmitteinen sauna, tilaa hyvin kymmenelle; saunanlaiturilta pääsee uimaan Saimaaseen. Vain vuokrauksella.";
+  if(entry.correctMuukonsaariPierVisit&&entry.sectionId===section.id&&section.id==="fi-muukonsaaren-sauna-lappeenranta"&&
+      section.website==="https://ekvas.fi/saunat/"&&section.address==="Muukonsaari, Lappeenranta"&&
+      section.environment==="indoor"&&section.reservationOnly===true&&!section.sources.visit&&
+      section.sources.facts?.url===section.website&&section.sources.facts.checkedAt==="2026-12-12T00:00:00.000Z"&&
+      entry.url==="https://ekvas.fi/2026/10/30/muukonsaaren-lossi-otettu-talveksi-pois-kaytosta/"&&
+      entry.checkedAt==="2027-01-01T14:59:07.390Z"&&section.visit?.notes?.includes(oldMuukonsaariPierVisit)){
+    const note="Muukonsaaren puulämmitteinen vuokrasauna, tilaa hyvin kymmenelle. EKVAS ilmoitti 30.10.2026 lossin poistetuksi talveksi käytöstä ja saunan sekä mökkien seuraavan vuokrauskauden alkavan suunnitellusti toukokuussa 2027. Saunan uintilaituri rikkoutui kesällä 2026; tavoitteena on saada se käyttökuntoon kesäkaudelle 2027. Korjauksen valmistumista, turvallista veteenmenoa tai tarkkaa avauspäivää ei ole vahvistettu. Tarkista tilanne ylläpitäjältä ennen käyntiä.";
+    section.visit.notes=section.visit.notes.map(n=>n===oldMuukonsaariPierVisit?note:n);
+    if(!section.visit.links.some(l=>l.url===entry.url))section.visit.links.push({title:"EKVAS: saaren talvikausi ja uintilaiturin kunnostus",url:entry.url});
+    // The visit can contain independent notes; do not give all of them
+    // this article's date. The exact corrected note has its own source link.
+    changed=true;
+  }
   const replaceNote = (entry.priorNote && section.visit?.notes?.length === 1 &&
     section.visit.notes[0] === entry.priorNote) || (entry.priorNotes && isDeepStrictEqual(section.visit?.notes, entry.priorNotes));
   if (entry.note && (replaceNote || !section.visit?.notes?.length) && !section.sources.visit) {
@@ -413,11 +462,17 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       entry.digest==="aa72930eced68c2a68645bf74232119fa755fc6d795af98cd5fbd8870a2a273d"&&
       section.id==="fi-vahajarven-rantasauna-eura"&&key==="divingTower"&&section.environment==="mixed"&&
       section.address==="Äimäröntie 66, Honkilahti"&&section.website==="https://www.eura.fi/kulttuuri-ja-vapaa-aika/luonto-ja-ulkoilu/rantasaunat-ja-uimarannat/";
+    const vartiokylaSeasonalSauna = key==="sauna" && section.id==="fi-vartiokylan-talviuintipaikka-helsinki" &&
+      section.environment==="outdoor" && !section.reservationOnly && section.address==="Varjakanvalkama 21 A, 00950 Helsinki" &&
+      section.website==="https://www.vrvk.fi/talviuinti-2024-2025" &&
+      entry.url==="https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/uimarannat/talviuintipaikat" &&
+      entry.digest==="09ea80490cadb24b26b9f2ac300e6d9c6259b679189fd107ff480deb92332844";
     if (entry.positiveProofThrough !== undefined && (entry.courseValidTo !== undefined ||
         entry.negativeProofThrough !== undefined ||
         !(kemiExistingBubble && entry.positiveProofThrough === "2027-04-30" ||
           siilasPhysicalSauna && entry.positiveProofThrough === "2027-03-31" ||
-          vahajarviSeasonalTower && entry.positiveProofThrough === "2027-06-30"))) continue;
+          vahajarviSeasonalTower && entry.positiveProofThrough === "2027-06-30" ||
+          vartiokylaSeasonalSauna && entry.positiveProofThrough === "2027-04-30"))) continue;
     const courseEnd = entry.courseValidTo ?? entry.positiveProofThrough;
     // A negative proof horizon is a review-by date, not an asserted change
     // date. Retain the source timestamp for a dated baby-swim pause and the
@@ -466,6 +521,10 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       section.id==="fi-laitilan-uimahalli" && key==="gym" && section.environment==="indoor" && !section.reservationOnly &&
       section.website==="https://api.lipas.fi/v1/sports-places/505878" && section.address==="Urheilutie 11, 23800 LAITILA" && negativeEnd==="2027-06-30";
     const separatePublicGym = [
+      ["fi-uimahalli-heikinhalli", "https://www.kinnula.fi/hyvinvointi-liikunta-ja-sote-palvelut/liikuntapalvelut/uimahalli.html", ["Jääjoentie 2, 43900 KINNULA"], "https://www.kinnula.fi/vapaa-aikapalvelut/liikuntapalvelut/uimahalli.html", "059128374c99c38ba946039516ff9a796b3cb7956b3546c6314f2878a7a71bd0"],
+      ["fi-kihnion-terapia-allas", "https://www.kihnio.fi/fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/sisaliikuntapaikat", ["Kivinevantie 11-13, 39820 Kihniö"], "https://www.kihnio.fi/fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/sisaliikuntapaikat", "991f171938d67a675350ca2d629523f6232a6554b2c570f00126783d08d1f284"],
+      ["fi-luumaen-palvelukeskuksen-allasosasto", "https://www.luumaki.fi/fi/palvelut/palvelukeskus/allasosasto", ["Patteritie 7, 54500 Taavetti"], "https://www.luumaki.fi/fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/liikuntapaikat/kuntosalit", "a612ab5b11c22fe33ab49515883ba6821067e81df3a9f31e1eeb75b47a497056"],
+      ["fi-pietarsaaren-uimahalli", "https://pietarsaari.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-urheilu/uimahalli", ["Pietarinpuistikko 8, 68620 Pietarsaari"], "https://pietarsaari.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-urheilu/liikuntapaikat/sisaliikuntapaikat", "bad02b3e4104720615a97459b9788789e0fecdd78231a6ce0ddac97db32d98c2"],
       ["fi-haapajarven-uimahalli","https://www.haapajarvi.fi/uimahalli",["Ståhlberginkatu 10, 85800 Haapajärvi"],"https://www.haapajarvi.fi/sisaliikuntapaikat","21864a847acea0042cae6b94ac41ad8c406243de6fa1c76fa73db5ebf5873fa4"],
       ["fi-isonkyron-uimahalli","https://isokyro.fi/hyvinvointi-ja-vapaa-aika/vapaa-aika/uimahalli-parske/",["Knaapilantie 8, 61500 ISOKYRÖ"],"https://isokyro.fi/hyvinvointi-ja-vapaa-aika/vapaa-aika/liikuntapalvelut/sisaliikuntapaikat/","2fc63b6e1a4b0baf791259a46d4ee06e118f235c5ab486511c79702d23453008"],
       ["fi-uimahalli-lahde","https://www.oulainen.fi/uimahalli-lahde",["Uimarinkatu 2, 86300 Oulainen"],"https://oulainen.fi/sisaliikuntapaikat","9aa0829487176ecd5c46f81dbc82a71e0ee618ad9d05c6bdafac2d9a4cea18fa"],
@@ -483,6 +542,28 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       section.website==="https://www.heinavesi.fi/vapaa-aika-ja-kulttuuri/liikunta/allas-osaston-varaus/" &&
       entry.url==="https://erp.asio.fi/onlinekalenteri/heinavesi/guest.php?page=" &&
       entry.digest==="75df11a2c2eec68eb1ef1ac79222ecd0c670a1f4516361cd03b8e8ce268edc4c" && negativeEnd==="2027-06-06";
+    // Exact separate pool-booking and seasonal sauna visitor scope, not all-island
+    // or health-centre physical equipment. Each proof has its own review horizon.
+    const distinctGymVisitorScope = key==="gym" && section.environment==="indoor" && [
+      ["fi-konneveden-terapia-allas", "https://konnevesi.fi/vapaa-aika-ja-kulttuuri/vapaa-aika/sisaliikuntapaikat/terapia-allas/", "Maijankuja 2, 44300 Konnevesi", true, "https://konnevesi.fi/vapaa-aika-ja-kulttuuri/", "8ba84b8c14dce008c8956e2d75d7ae1b87491c2cb0eecef78947631146003268", "2027-06-30"],
+      ["fi-kaunissaaren-niemen-sauna-helsinki", "https://www.kaunissaarenravintola.fi/uusi-sivu", "Kaunissaari, Helsinki", false, "https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/saaret/kaunissaari", "7ab128768e5dbe845661e13360090abb13b2a1588afc9d9f33f15345394bb4f0", "2027-04-30"],
+      ["fi-kaunissaaren-perhesauna-helsinki", "https://www.kaunissaarenravintola.fi/uusi-sivu", "Kaunissaari, Helsinki", true, "https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/saaret/kaunissaari", "7ab128768e5dbe845661e13360090abb13b2a1588afc9d9f33f15345394bb4f0", "2027-04-30"],
+      ["fi-uunisaaren-sauna-helsinki", "https://www.uunisaari.fi/sauna/", "Pohjoinen Uunisaari 2, 00140 Helsinki", false, "https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/saaret/uunisaari", "6967c981b8344f3e4fb9197df67523ef631339816c7de943f392f4b32ac4ea98", "2027-06-30"],
+    ].some(([id,website,address,reservationOnly,url,digest,end])=>section.id===id&&section.website===website&&section.address===address&&
+      Boolean(section.reservationOnly)===reservationOnly&&entry.url===url&&entry.digest===digest&&negativeEnd===end);
+    const ohrasaariSeparateGym = key==="gym" && section.id==="fi-ohrasaaren-sauna-sysma" &&
+      section.environment==="mixed" && section.reservationOnly===true && section.address==="Ohrasaarentie 11, Sysmä" &&
+      section.website==="https://sysma.fi/ohrasaari/" && entry.url===section.website &&
+      entry.digest==="e16ab450544a7a4fd7429459c3190de51e724968c2bbc76d4f76dcb52fffa685" && negativeEnd==="2027-06-30";
+    const vaasaSeparateClubSauna = key==="sauna" && section.id==="fi-vaasan-sisasataman-avantouintipaikka" &&
+      section.environment==="outdoor" && !section.reservationOnly && section.address==="Hietasaarenkatu, 65100 Vaasa" &&
+      section.website==="https://www.vaasa.fi/en/outdoors-and-nature/sea-and-shores/the-winter-swimming-area-in-vaasas-inner-harbour/" &&
+      entry.url==="https://www.vaasa.fi/asu-ja-ela/vapaa-aika/meri-ja-rannat/sisasataman-talviuintipaikka/" &&
+      entry.digest==="892d26b90aac4da68a015c3c33bf1bd29e704928f09da5b5930a645c2b45ef3b" && negativeEnd==="2027-04-30";
+    const sotkuWinterAmenities = ["sauna","gym"].includes(key) && section.id==="fi-sotkun-talviuintipaikka" &&
+      section.environment==="outdoor" && !section.reservationOnly && section.address==="Härköniementie 16, 74200 Vieremä" &&
+      section.website==="https://vierema.fi/vapaa-aika-ja-hyvinvointi/liikunta/liikuntapaikat/" && entry.url===section.website &&
+      entry.digest==="640a488854aebb2e729886752477aab0dddee244322c0fa847917c680c1cbe1c" && negativeEnd==="2027-04-30";
     const eskolaCitySite = entry.url === "https://kannus.fi/wp-content/uploads/2025/01/Turvallisuusasiakirja-2025.pdf" &&
       entry.digest === "a5ce7895ca268fff048f07dccc22f582592c3c0558486e3248f6fd21e18dbe7b" &&
       section.id === "fi-eskolan-maauimala" && key === "sauna" && section.environment === "outdoor" &&
@@ -522,11 +603,11 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       negativeEnd===(exactCoolInventory[2]??"2027-06-30") && section.environment==="indoor" &&
       (!coolInventoryAdditions[section.id] || section.poolCount===undefined) && section.pools?.length===exactCoolInventory[1].length &&
       exactCoolInventory[1].every(expected=>section.pools.some(p=>sameCoolInventoryPool(p,expected)));
-    if (negativeEnd !== undefined && (available !== false || !((seasonalBabySwim && !lahtiInventory && !liprakkaInventory && !coolInventorySource) || espooConfiguration || laguuniWinterOffer || lahtiConfiguration || liprakkaConfiguration || coolConfiguration || kamppiCurrentGym || orivesiSeparateGym || kurikkaPublicGym || laitilaSeparateGym || separatePublicGym || heinavesiSeparateGym || eskolaCitySite || ouluTower || allasOutdoorWhirlpool || exactOutdoorNegative(section,entry,key,negativeEnd) || solbackaPoolLadder) ||
+    if (negativeEnd !== undefined && (available !== false || !((seasonalBabySwim && !lahtiInventory && !liprakkaInventory && !coolInventorySource) || espooConfiguration || laguuniWinterOffer || lahtiConfiguration || liprakkaConfiguration || coolConfiguration || kamppiCurrentGym || orivesiSeparateGym || kurikkaPublicGym || laitilaSeparateGym || separatePublicGym || heinavesiSeparateGym || distinctGymVisitorScope || ohrasaariSeparateGym || vaasaSeparateClubSauna || sotkuWinterAmenities || eskolaCitySite || ouluTower || allasOutdoorWhirlpool || exactOutdoorNegative(section,entry,key,negativeEnd) || solbackaPoolLadder) ||
         entry.sectionId !== section.id || !/^\d{4}-\d{2}-\d{2}$/u.test(negativeEnd) ||
         !Number.isFinite(Date.parse(negativeEnd)) || prior?.validTo && prior.validTo !== negativeEnd)) continue;
     const negativeExpired = negativeEnd && dateIn({checkedAt}) > negativeEnd;
-    if (courseEnd !== undefined && (!available || !(["classes", "babysim"].includes(key) || (kemiExistingBubble || siilasPhysicalSauna || vahajarviSeasonalTower) && entry.positiveProofThrough !== undefined) ||
+    if (courseEnd !== undefined && (!available || !(["classes", "babysim"].includes(key) || (kemiExistingBubble || siilasPhysicalSauna || vahajarviSeasonalTower || vartiokylaSeasonalSauna) && entry.positiveProofThrough !== undefined) ||
         entry.sectionId !== section.id || !/^\d{4}-\d{2}-\d{2}$/u.test(courseEnd) ||
         !Number.isFinite(Date.parse(courseEnd)) || dateIn({checkedAt}) > courseEnd ||
         prior?.validTo && prior.validTo !== courseEnd)) continue;
@@ -618,6 +699,7 @@ export function applyFinnishVisitorFacts(catalogue, checkedAt) {
     const section = facility?.sections.find(s => s.id === review.section);
     if (!section || !matchesFinnishVisitorReview(review, facility, section)) continue;
     for (const entry of review.entries) {
+      if(entry.correctMuukonsaariPierVisit&&facility.operator!=="Etelä-Karjalan virkistysaluesäätiö")continue;
       if(entry.adaptedAccessPair&&!adaptedAccessMatches(entry.adaptedAccessPair,facility,section))continue;
       if (!(Date.parse(entry.checkedAt) <= Date.parse(checkedAt))) continue;
       // An expired event may still be linked as the venue's homepage.

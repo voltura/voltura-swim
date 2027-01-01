@@ -25,12 +25,14 @@ export function verifyVanaBuildingDeclaration(html,r){
   const $=load(html);
   $("script,style,noscript,template,[hidden],[inert],[aria-hidden=true i]").remove();
   if($("h1").length!==1||normalize($("h1").text())!==r.hotel||!normalize($("body").text()).includes("Ramavtalsleverantören har i sitt anbud, genom att svara JA eller NEJ på ställda tilldelningskriterier avseende Tillgänglighet bekräftat"))return false;
-  return (r.conference?[r.conference.passage,
+  const affirmative=(r.conference?[r.conference.passage,
     "automatisk dörröppnare (huvudentré)?",r.conference.parking,
     "fri passage till matsal/restaurang för person som använder rullstol?",
-    "personhiss för person som använder rullstol?"]:rows).every(label=>{
+    "personhiss för person som använder rullstol?"]:rows);
+  const expected=[...affirmative.map(label=>[label,"Ja"]),...(r.declarationNo??[]).map(label=>[label,"Nej"])];
+  return expected.every(([label,value])=>{
     const row=$("div").filter((_,e)=>$(e).children().length===0&&normalize($(e).text())===label);
-    return row.length===1&&row.parent().children().length===2&&normalize(row.next().text())==="Ja";
+    return row.length===1&&row.parent().children().length===2&&normalize(row.next().text())===value;
   });
 }
 export function verifyVanaBuildingContract(html,r){
@@ -81,7 +83,7 @@ export async function collectDeclaredBuildingAccess(f,previous,stamp,fetchOffici
       if(live!==true)break;
     }
   }
-  const note=guidance(r),links=[{title:"Avropa – hotellets tillgänglighetsdeklaration",url:r.url},{title:"Avropa – gällande "+(r.conference?"konferensavtal":"hotellavtal")+" i "+r.city,url:r.regional},...(r.extraLinks??[])];
+  const note=r.declarationGuidance??guidance(r),links=[{title:"Avropa – hotellets tillgänglighetsdeklaration",url:r.url},{title:"Avropa – gällande "+(r.conference?"konferensavtal":"hotellavtal")+" i "+r.city,url:r.regional},...(r.extraLinks??[])];
   const value=live===true?{available:true,source:{url:r.url,checkedAt:stamp},guidance:note}:live===undefined&&prior&&now-Date.parse(prior.source.checkedAt)<14*86400000?prior:undefined;
   const visit=s.visit??{notes:[],links:[]},notes=visit.notes.filter(n=>n!==note),vlinks=visit.links.filter(l=>!links.some(x=>x.url===l.url&&x.title===l.title));
   if(value){notes.push(note);for(const l of links)if(!vlinks.some(v=>v.url===l.url))vlinks.push(l);}
