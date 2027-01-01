@@ -61,7 +61,56 @@ const rows=[
    "hotTub",
    "divingTower"
   ]
- }
+ },
+ {
+ "sectionId": "dk-nakskov-svoemmecenter",
+ "website": "https://nic.lolland.dk/svoemmecenteret",
+ "destination": [
+  "Nakskov Svømmecenter",
+  "Lolland Kommune",
+  "360",
+  "Nakskov Svømmecenter",
+  "A. E. Hansensvej 1, 4900 Nakskov",
+  "indoor",
+  false
+ ],
+ "poolNames": [
+  "25 m bassin",
+  "Morskabsbassin",
+  "Varmtvandsbassin",
+  "Soppebassin"
+ ],
+ "url": "https://raunstrup.com/nyheder/indvielse-nakskov-svoemmehal/",
+ "validTo": "2027-06-30",
+ "checkedAt": "2027-01-01T22:44:00Z",
+ "pages": [
+  [
+   "https://nic.lolland.dk/om-nic/om-nakskov-idraetscenter",
+   "cb1fe6ce2461dfd88d4c1adddf70ccb2206b8aba5d602a6255a05c96e570679e"
+  ],
+  [
+   "https://nic.lolland.dk/svoemmecenteret",
+   "447d8b64283b9c7dba27c492e29166dc132000d0ac8addd69cdd126322abb384"
+  ],
+  [
+   "https://www.building-supply.dk/article/view/86330/ny_svommehal_til_70_millioner_i_nakskov",
+   "de9ca90442e132a91c03d0fa293cef40be56775f1215305473cb1c594b8b1dd1"
+  ],
+  [
+   "https://raunstrup.com/nyheder/indvielse-nakskov-svoemmehal/",
+   "5373bcdb1cf0981981de8e8c85bbfed53af6ee77b55eafea280498816f8bc057"
+  ]
+ ],
+ "amenities": {
+  "hotTub": "Kommunens aktuelle komplette bassinbeskrivelse og driftsside angiver fire bassiner: sport, morskab, varmt vand og soppe. Bygherres repræsentant beskrev de tre nybyggede bassiner samt det eksisterende varmtvandsbassin i 2012; entreprenørens meddelelse dokumenterer at anlægget blev indviet i 2014, og kommunen bekræfter den samme færdige firebassinindretning."
+ },
+ "amenityGuidance": {
+  "hotTub": "I Nakskovs almindelige svømmecenter på A. E. Hansensvej 1 er der et særskilt varmtvandsbassin, morskabsbassin, sportsbassin og soppebassin, men ikke et separat varmt boblebad i den dokumenterede firebassinindretning. Der er ikke taget stilling til eventuelle integrerede vandfunktioner."
+ },
+ "absent": [
+  "hotTub"
+ ]
+}
 ];
 // Exact composite proofs bind the complete ordinary physical scope, and do
 // not infer absence from an incomplete list. Access evidence is scoped.

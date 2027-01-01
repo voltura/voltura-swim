@@ -523,7 +523,7 @@ for (const [seed, reviews] of [[denmark, danishVisitorReviews], [norway, norwegi
           assert.equal(review.until,"2027-05-31T22:00:00Z");
         }
         if(review.danishScopedPhysical126ValidTo!==undefined){
-          assert.ok(["dk-haderslev-svoemmehal.sauna","dk-haderslev-svoemmehal.hotTub","dk-haderslev-svoemmehal.divingTower"].includes(name));
+          assert.ok(["dk-haderslev-svoemmehal.sauna","dk-haderslev-svoemmehal.hotTub","dk-haderslev-svoemmehal.divingTower","dk-nakskov-svoemmecenter.hotTub"].includes(name));
           assert.equal(review.absent.includes(key),key!=="sauna");
           assert.equal(review.danishScopedPhysical126ValidTo,"2027-06-30");
           assert.equal(review.until,"2027-06-30T22:00:00Z");
