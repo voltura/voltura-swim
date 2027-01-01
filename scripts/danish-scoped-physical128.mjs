@@ -1,0 +1,82 @@
+import {createHash} from "node:crypto";
+import {isDeepStrictEqual} from "node:util";
+import {fetchNordicSource} from "./nordic-source-resilience.mjs";
+import {nordicPageFingerprint} from "./nordic-page-fingerprint.mjs";
+
+const hash=x=>createHash("sha256").update(x).digest("hex");
+const checkedAt="2027-01-01T23:23:00Z";
+const rows=[
+ {
+ "sectionId": "dk-grindsted-svoemmehal",
+ "website": "https://www.magion.dk/svoemmehallen/",
+ "destination": [
+  "Grindsted Svømmehal",
+  "",
+  "530",
+  "Grindsted Svømmehal",
+  "Tinghusgade 11A, 7200 Grindsted",
+  "indoor",
+  false
+ ],
+ "poolNames": [
+  "25m bassin 25x12.5",
+  "Legebassin 12x6",
+  "Opvarmet børnebassin/soppeområde",
+  "Varmtvandsbassin"
+ ],
+ "url": "https://www.netavisengrindsted.dk/2025/09/01/sanders-historiske-hjoerne-grindsted-ny-friluftsbad/",
+ "validTo": "2027-04-30",
+ "checkedAt": "2027-01-01T23:23:00Z",
+ "pages": [
+  [
+   "https://www.magion.dk/svoemmehallen/",
+   "e6b712eac6eaa98ca6ee86880cd24cecb0e164a83650a729faf9d70703380dd3"
+  ],
+  [
+   "https://www.netavisengrindsted.dk/2025/09/01/sanders-historiske-hjoerne-grindsted-ny-friluftsbad/",
+   "d2dc6e22d0821da3e9a8c672e2fe76fe885e22d3325a0e4619ff712c1be0da84"
+  ],
+  [
+   "https://db.dk/bladartikel/bibliotek-med-bazargade-i-magion/",
+   "2e2d2ecc7e9575124ef36558206141810c97a6936e70f2f8cbde2439585c7ae2"
+  ],
+  [
+   "https://www.netavisengrindsted.dk/2022/10/04/den-18-oktober-fra-kl-07-13-afbrydes-al-stroem-til-magion-og-magion-biblioteket-og-borgerservice/",
+   "0464264d7ffda644102dd1318b1bcac853d60dbe899b723ad3fa8e4a8087ec62"
+  ]
+ ],
+ "amenities": {
+  "hotTub": "Den aktuelle MAGION-beskrivelse gennemgår fire bassiner: 25-meterbassinet, legebassinet, det opvarmede børnebassin med soppeområde og varmtvandsbassinet til træning. Den beskriver også et separat dampbad med sæder. Lokalhistorisk gennemgang fra 2025 dokumenterer det oprindelige 25-meterbassin og undervisningsbassinet med soppeområde; en uafhængig omtale af det færdige MAGION fra 2012 dokumenterer to tilføjede varmtvandsbassiner. Operatørens meddelelse gengivet i lokalavisen 2022 identificerer varmtvandsbassinet og børnebassinet i den nye del. Det samlede billede svarer til de fire aktuelt dokumenterede bassiner."
+ },
+ "amenityGuidance": {
+  "hotTub": "MAGIONs dokumenterede almindelige svømmehal i Grindsted har fire bassiner, herunder varmtvandsbassin til træning og opvarmet børnebassin, samt et separat dampbad med sæder. Der er ikke et særskilt varmt spabad i denne bassinbestand. Dette siger ikke noget om andre faciliteter eller om den aktuelle drift under vedligeholdelse."
+ },
+ "absent": [
+  "hotTub"
+ ]
+}
+];
+// Exact composite proofs bind the complete ordinary physical scope, and do
+// not infer absence from an incomplete list. Access evidence is scoped.
+export const scopedPhysical128Tuples=Object.fromEntries(rows.map(r=>[r.sectionId,r.pages.map(p=>p[1])]));
+export const danishScopedPhysical128Reviews=rows.map(r=>({sectionId:r.sectionId,...(r.facilityId&&{facilityId:r.facilityId}),website:r.website,destination:r.destination,poolNames:r.poolNames,url:r.url,absent:r.absent,amenities:r.amenities,amenityGuidance:r.amenityGuidance,checkedAt:r.checkedAt??checkedAt,digest:hash(JSON.stringify(scopedPhysical128Tuples[r.sectionId])),danishScopedPhysical128ValidTo:r.validTo,until:r.validTo+"T22:00:00Z"}));
+async function checkedPage(rule,fetchImpl){
+ const [url,digest]=rule;
+ const html=await fetchNordicSource(url,{fetchImpl,retries:0});
+ const p=nordicPageFingerprint(html,url);
+ if(p.digest!==digest)throw Error("Changed exact physical page "+url);
+ return html;
+}
+export async function readDanishPhysical128(sectionId,url,fetchImpl=fetch){
+ const r=rows.find(d=>d.sectionId===sectionId&&d.url===url);if(!r)throw Error("Wrong physical source");
+ const d=[];for(const page of r.pages){await checkedPage(page,fetchImpl);d.push(page[1]);}return Buffer.from(JSON.stringify(d));
+}
+export const danishScopedPhysical128Readers=new Map(danishScopedPhysical128Reviews.map(r=>[r.sectionId,(url,fetchImpl)=>readDanishPhysical128(r.sectionId,url,fetchImpl)]));
+export function recordDanishScopedPhysical128(section,review,source){
+ const r=danishScopedPhysical128Reviews.find(x=>x.sectionId===section.id);
+ // The established exact Grindsted identity binds the pool entrance (11A) to the centre postal address (15).
+ const exactAddress=section.address===r?.destination[4]||(section.id==="dk-grindsted-svoemmehal"&&r?.destination[4]==="Tinghusgade 11A, 7200 Grindsted"&&section.address==="Tinghusgade 15, 7200 Grindsted");
+ if(!r||!isDeepStrictEqual(r,review)||source.url!==r.url||section.name!==r.destination[3]||!exactAddress||!(section.website===r.website)||section.environment!==r.destination[5]||Boolean(section.reservationOnly)!==r.destination[6]||!(Date.parse(source.checkedAt)>=Date.parse(r.checkedAt))||!(Date.parse(source.checkedAt)<Date.parse(r.until)))return false;
+ if(section.pools?.some(p=>!r.poolNames.includes(p.name))||section.pools?.length>r.poolNames.length)return false;
+ let changed=false;for(const key of Object.keys(r.amenities)){const current=section.amenities[key];if(current?.source||current?.available!=null)continue;section.amenities[key]={available:!r.absent.includes(key),source:{url:r.url,checkedAt:r.checkedAt},validTo:r.danishScopedPhysical128ValidTo,guidance:r.amenityGuidance[key]};changed=true;}return changed;
+}

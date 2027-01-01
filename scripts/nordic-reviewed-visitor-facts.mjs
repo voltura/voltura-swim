@@ -22,6 +22,7 @@ import {recordDanishScopedPhysical124} from "./danish-scoped-physical124.mjs";
 import {recordDanishScopedPhysical125} from "./danish-scoped-physical125.mjs";
 import {recordDanishScopedPhysical126} from "./danish-scoped-physical126.mjs";
 import {recordDanishScopedPhysical127} from "./danish-scoped-physical127.mjs";
+import {recordDanishScopedPhysical128} from "./danish-scoped-physical128.mjs";
 import {recordDanishScopedPhysical110} from "./danish-scoped-physical110.mjs";
 import {recordSofiebadetScope} from "./danish-sofiebadet-scope.mjs";
 import {naestvedPublicGymUrl,naestvedPublicGymDigest,naestvedPublicGymProof} from "./danish-naestved-public-gym.mjs";
@@ -140,6 +141,7 @@ export function applyNordicVisitorReview(market, facility, section, entry, check
     if(review.danishScopedPhysical125ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.danishScopedPhysical126ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.danishScopedPhysical127ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
+    if(review.danishScopedPhysical128ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.danishScopedPhysical110ValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.sofiebadetScopeValidTo!==undefined&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
     if(review.naestvedPublicGym===true&&!(Date.parse(checkedAt)<Date.parse(review.until)))continue;
@@ -179,6 +181,7 @@ export function recordNordicVisitorFacts(section, review, source, rechecked = fa
   if(review.danishScopedPhysical125ValidTo!==undefined)return recordDanishScopedPhysical125(section,review,source);
   if(review.danishScopedPhysical126ValidTo!==undefined)return recordDanishScopedPhysical126(section,review,source);
   if(review.danishScopedPhysical127ValidTo!==undefined)return recordDanishScopedPhysical127(section,review,source);
+  if(review.danishScopedPhysical128ValidTo!==undefined)return recordDanishScopedPhysical128(section,review,source);
   if(review.danishScopedPhysical110ValidTo!==undefined)return recordDanishScopedPhysical110(section,review,source);
   if(review.sofiebadetScopeValidTo!==undefined)return recordSofiebadetScope(section,review,source);
   if(review.norwegianCoolPoolValidTo!==undefined)return recordNorwegianCoolPoolAbsence(section,review,source);
