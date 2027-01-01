@@ -2,6 +2,15 @@ import {fordeSaunaTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
 import {rjukanAccessUrl,rjukanAccessProof} from "./norwegian-rjukan-access.mjs";
 // Visible operator statements reviewed for this section, independent of opening hours.
 export const norwegianVisitorReviews = [
+  // The same hotel advertises recurring, independently bookable group
+  // Yogalates sessions in its second-floor studio, not aquatic classes.
+  {sectionId:"no-hotel-norge-pool-spa",website:"https://www.scandichotels.com/en/hotels/hotel-norge-by-scandic/the-pool-spa",
+    destination:["Hotel Norge The Pool & Spa","Hotel Norge by Scandic","4601","Hotel Norge The Pool & Spa","Nedre Ole Bulls plass 4, 5012 Bergen","indoor",false],
+    url:"https://www.scandichotels.com/en/hotels/hotel-norge-by-scandic/gym",checkedAt:"2027-01-01T03:32:51.716Z",
+    digest:"66e79c4cae601344602b3413a530b350216405d4c801f8545e35e9ec1dcc3f28",
+    amenities:{classes:"The Breakfast Yogalates is available almost every Saturday"},
+    amenityGuidance:{classes:"Hotellet tilbyr Breakfast Yogalates i studio i 2. etasje nesten hver lørdag, også for eksterne gjester. Det er separat bestilling og betaling; dette er ikke vanntrening eller inkludert i spaadgangen."}},
+
   // Named sauna ticket under the Førdehuset pool's own online
   // admission chapter, in the current adopted municipal tariff.
   {sectionId:"no-fordehuset-svommehall",website:"https://fordehuset.no/symjehallen",

@@ -27,6 +27,11 @@ export const voldabadetTariffUrl=voldaPlan+"#/generic/summary/feesmanagemant?scr
 const sunnfjordPlan="https://pub.framsikt.net/2027/sunnfjord/bm-2027-aaboeh2027_2030";
 export const fordeOnlineTariffUrl=sunnfjordPlan+"#/generic/summary/feesmanagemant?scrollTo=t-184";
 export const fordeSaunaTariffUrl=sunnfjordPlan+"#/generic/summary/feesmanagemant?scrollTo=t-181";
+const kongsbergPlan="https://pub.framsikt.net/2027/kongsberg/bm-2027-hop_kommunedir_forslag";
+export const kongsbergTariffUrl=kongsbergPlan+"#/generic/summary/feesmanagemant?scrollTo=t-37";
+const kongsbergCase="https://prod02.elementscloud.no/publikum/Documents/ShowDmbHandlingDocument/5a1cf4db-7b4b-480a-93df-df86d6e6d6b3/14011/";
+const fredrikstadPlan="https://pub.framsikt.net/2027/fredrikstad/bm-2027-budsjettogokonomiplanfredrikstad2020_2030";
+export const kongstenAdultTariffUrl=fredrikstadPlan+"#/generic/summary/feesmanagemant?scrollTo=t-341";
 const fordeProfile={
   plan:sunnfjordPlan,planLink:sunnfjordPlan+"#/home",municipal:"https://www.sunnfjord.kommune.no/aktuelt-fra-kommunen/kommunestyret-har-vedteke-budsjett-og-okonomiplan-for-2027-2030.37851.aspx",
   heading:"Kommunestyret har vedteke budsjett og økonomiplan for 2027–2030",
@@ -121,6 +126,34 @@ const profiles=new Map([[surnadalTariffUrl,{
   parentSection:"t-183",parentLabel:"Voldabadet",section:"t-185",label:"Dagskort",
   table:"feemangementcitylevel-7969-24223",caption:"Betalingssatsar",trendColumn:6,
   columns:["Gebyr","Eining","Sats 2026","Sats 2027","Endring i kr","Endring i %","Trendpil","Merknad"],
+}],[kongsbergTariffUrl,{
+  plan:kongsbergPlan,planLink:kongsbergPlan,municipal:"https://www.kongsberg.kommune.no/artikkel/budsjettprosess-2027",
+  heading:"Budsjettprosess 2027",adoption:"Budsjettet skal til sluttbehandling i kommunestyret 9. desember.",
+  title:"Handlings- og økonomiplan 2027-2030",subtitle:"Kommunedirektørens forslag",
+  // Case 117/2026, 9 December, final vote 21–13 and decision point
+  // 6 explicitly adopt the director's fee table from 1 January 2027.
+  // The separate case submission identifies the public Framsikt plan;
+  // voted changes concern the separate Skinnarberga rehab pool, not
+  // the ordinary Glabak swimming hall tariff.
+  adoptionPdf:{url:kongsbergCase+"Protokoll",digest:"17ea47e85292941a24150a3086de8f2f6185fc6ee79c102ebf7351f4596accdb"},
+  supportingPdf:{url:kongsbergCase+"CasesFremlegg",digest:"2c4c904ebd131bfc2fffa5a763b650eec743d913a479c49105647df281d86391"},
+  section:"t-37",label:"Svømmehall",table:"feemangementcitylevel-7950-24126",
+  scopeChain:[["t-34","Kulturskole"],["t-31","Bibliotek"],["t-29","Kultur og velferd"]],
+  columns:["Gebyr","Enhet","Sats 2026","Sats 2027","Endring i %","Merknad"],
+}],[kongstenAdultTariffUrl,{
+  plan:fredrikstadPlan,municipal:"https://www.fredrikstad.kommune.no/budsjett-og-okonomiplan/",
+  heading:"Budsjett 2027 og økonomiplan 2027-2030",
+  adoption:"Bystyret vedtar budsjett 2027 og økonomiplan 2027-2030 i sitt møte 10. desember.",
+  title:"Budsjett 2027 og økonomiplan 2027-2030",subtitle:"Fredrikstad kommune",
+  // The actual final decision in case 162/26, p.9–10, adopts
+  // the tariff chapter subject to point 17.5 (certain child/elderly
+  // services). No extrapolation to those audiences; only the ordinary
+  // adult indoor single admission is retained.
+  adoptionPdf:{url:"https://www.fredrikstad.kommune.no/media/3nanxzhl/bystyrets-moeteprotokoll-10-og-11122026.pdf",
+    digest:"3c704d9b356e28f4dd1494ee21f867c93dddbdc9d4aa9a6d6dffd8ebc7382d53"},
+  section:"t-341",label:"Kongstenbadet svømmehall og friluftsbadet",table:"feemangementcitylevel-5561-15958",
+  parentSection:"t-337",parentLabel:"Offentlig bad",
+  columns:["Gebyr","Enhet","Sats 2026","Sats 2027","Merknad"],
 }],[fordeOnlineTariffUrl,{
   ...fordeProfile,section:"t-184",label:"Offentleg bading",table:"feemangementcitylevel-5511-15859",
   scopeChain:[["t-181","Badstue"],...fordeOnlineScope],

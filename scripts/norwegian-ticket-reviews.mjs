@@ -1,11 +1,63 @@
+import {hotelNorgeWebsite,hotelNorgeAdmissionUrl,hotelNorgeAdmissionProofs} from "./norwegian-hotel-norge-admission.mjs";
+import {saudaAdmissionUrl,saudaAdmissionProofs} from "./norwegian-sauda-admission.mjs";
 import {senjaAdmissionUrl,senjaAdmissionProofs} from "./norwegian-senja-admission.mjs";
 import {melkarnTariffUrl} from "./norwegian-melkarn-tariff.mjs";
 import {kippermoenAdmissionUrl} from "./norwegian-kippermoen-admission.mjs";
-import {surnadalTariffUrl,bomloTariffUrl,nesTariffUrl,rakkestadTariffUrl,vardoTariffUrl,sunndalTariffUrl,bjorkebadetTariffUrl,voldabadetTariffUrl,fordeOnlineTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
+import {surnadalTariffUrl,bomloTariffUrl,nesTariffUrl,rakkestadTariffUrl,vardoTariffUrl,sunndalTariffUrl,bjorkebadetTariffUrl,voldabadetTariffUrl,fordeOnlineTariffUrl,kongsbergTariffUrl,kongstenAdultTariffUrl} from "./norwegian-framsikt-tariff-source.mjs";
 import {sonSpaPriceReview,svettSjoPriceReview} from "./norwegian-son-spa-prices.mjs";
 import {rjukanPriceReview} from "./norwegian-rjukan-price.mjs";
 // Only the named ticket is priced. Keep the published age, access and date conditions.
 export const norwegianTicketReviews = [
+  // The final decision's point 17.5 may modify fees for certain child
+  // and elderly services. Publish the exact adopted ordinary adult
+  // indoor price only; no assumptions about the discounted audiences.
+  {sectionId:"no-kongstenbadet",website:"https://www.fredrikstad.kommune.no/tjenester/idrett-aktivitet-og-friluftsliv/svoemmehaller/kongstenbadet-svoemmehall/",
+    destination:["Kongstenbadet svømmehall","Fredrikstad kommune","3107","Kongstenbadet svømmehall","Torsnesveien 12, 1630 Fredrikstad","indoor",false],
+    url:kongstenAdultTariffUrl,checkedAt:"2027-01-01T03:38:25.927Z",until:"2027-12-30T23:00:00Z",
+    framsiktTariff:true,digest:"33ff880c60a193e1e747da865f0f7d66a8459bbd9ae87e2e66eab0ece2027e66",
+    proofs:["Budsjett 2027 og økonomiplan 2027-2030","Kongstenbadet svømmehall og friluftsbadet","Sats 2027","01. Enkeltbillett, voksen"],
+    previous:{url:"https://www.fredrikstad.kommune.no/tjenester/idrett-aktivitet-og-friluftsliv/svoemmehaller/kongstenbadet-svoemmehall/",
+      checkedAt:"2026-12-25T06:45:52.337Z",title:"Priser og billetter",scope:"Enkeltbillett 2026",
+      prices:["Voksen 115 kr · barn under 18 år 60 kr · barn under 3 år gratis","Student, militær, ufør og alderspensjonist 80 kr"],
+      terms:["Billetten kjøpes i luka og gjelder ett besøk."]},
+    offer:{title:"Vedtatt voksenbillett 2027",scope:"Innendørs svømmehall · ordinær voksen enkeltbillett",
+      prices:["Voksen 120 kr"],terms:["Fredrikstad bystyre vedtok budsjettet 10. desember 2026, sak 162/26. Barn-, student-, honnør- og øvrige rabattvilkår for 2027 er ikke bekreftet. Friluftsbadet har egen pris."]}},
+
+  {sectionId:"no-kongsberg-svommehall",website:"https://kongsberg.kommune.no/artikkel/idretts--og-svoemmehall",
+    destination:["Kongsberg svømmehall","Kongsberg kommune","3303","Kongsberg svømmehall","Glabak 14, 3611 Kongsberg","indoor",false],
+    url:kongsbergTariffUrl,checkedAt:"2027-01-01T03:36:34.020Z",until:"2027-12-30T23:00:00Z",
+    framsiktTariff:true,digest:"25cd69f26eac767dcd0eda4111039f3687e6a0a9cd29e81eaf3df5d049a6a715",
+    proofs:["Budsjettprosess 2027","Sats 2027","Billett, barn og pensjonister, også morgenbading","Billett, morgenbading voksne","Billett, voksne","Familiebillett for 2 voksne og inntil 3 barn"],
+    retireOnVerifiedImport:true,
+    retiredPriceNote:"Nytt ukesprogram og 2027-billettpriser er ikke bekreftet. Stengt 31. desember og 1. januar.",
+    remainingNote:"Nytt ukesprogram er ikke bekreftet. Stengt 31. desember og 1. januar.",
+    offer:{title:"Vedtatte billettpriser 2027",scope:"Offentlig bading · ordinære enkeltbilletter",
+      prices:["Voksen 140 kr","Barn og pensjonister (også morgenbading) 70 kr","Morgenbading voksen 70 kr","Familie (2 voksne og inntil 3 barn) 270 kr"],
+      terms:["Kommunestyret vedtok gebyrer og brukerbetaling 9. desember 2026, sak 117/2026, med virkning fra 1. januar 2027. Avklar aldersgrenser, særvilkår og eventuelle senere endringer med svømmehallen."]}},
+
+  // The official hotel links directly to the operator's public day-spa
+  // booking page. Only the exact public price and two-hour product apply.
+  {sectionId:"no-hotel-norge-pool-spa",website:hotelNorgeWebsite,
+    destination:["Hotel Norge The Pool & Spa","Hotel Norge by Scandic","4601","Hotel Norge The Pool & Spa","Nedre Ole Bulls plass 4, 5012 Bergen","indoor",false],
+    url:hotelNorgeAdmissionUrl,checkedAt:"2027-01-01T03:30:14.013Z",until:"2027-04-01T00:00:00Z",
+    hotelNorgeAdmission:true,digest:"b0d38d34be4569b185a5eca3c7fdee249169cd76c5987a72ff64e9cc0fbd13a7",proofs:hotelNorgeAdmissionProofs,
+    offer:{title:"Inngang til Viva Spa – 2 timer",scope:"Ekstern gjest / hotellgjest · pris per person",
+      prices:["Ekstern gjest alle dager 690 kr","Hotellgjest hverdager 195 kr","Hotellgjest helger 250 kr"],
+      terms:["Barn 5–15 år gratis kl. 08–10 med betalende voksen; fra kl. 10 er aldersgrensen 16 år. Voksne som bare fører tilsyn betaler også inngang.",
+        "Inkluderer 2 timers spaadgang, badekåpe, håndkle, tøfler, garderobeskap og drikkevann. Spa og garderober stenger kl. 20. Kontroller kapasitet og bestillingsvilkår før besøk."]}},
+
+  // Municipal decision 122/2026 and the adopted tariff annex identify
+  // Saudahallen's ordinary public-swim tickets from 1 January 2027.
+  {sectionId:"no-saudahallen",website:"https://saudahallen.no/",
+    destination:["Saudahallen","Saudahallen","1135","Saudahallen","Skulegata 23, 4200 Sauda","indoor",false],
+    url:saudaAdmissionUrl,checkedAt:"2027-01-01T03:21:41.976Z",until:"2027-12-30T23:00:00Z",
+    saudaAdmission:true,digest:"573bd960a53e82fe7c0debeef131c49a9d1d90f94245da383c802bfdb094451d",proofs:saudaAdmissionProofs,
+    retireOnVerifiedImport:true,
+    retiredPriceNote:"Kjøp billett i luka. Enkel servering med is, brus og kaffe, og butikk med badeutstyr. Prislisten på nettsiden er merket 2025; nye priser er ikke bekreftet.",
+    remainingNote:"Kjøp billett i luka. Enkel servering med is, brus og kaffe, og butikk med badeutstyr.",
+    offer:{title:"Vedtatte billettpriser 2027",scope:"Offentlig bading · ordinære enkeltbilletter",
+      prices:["Voksen 165 kr","Skoleungdom/honnør 120 kr","Barn 95 kr","Familiebillett (inntil 5 personer) 350 kr"],
+      terms:["Kommunestyret vedtok gebyrregulativet 9. desember 2026, sak 122/2026. Se Saudahallen for aldersgrenser, familiekrav og øvrige vilkår."]}},
   // The council adopted the plan in its proposed form on 17 December.
   // These are web-purchase ordinary tickets; the reception and family
   // discount tables have separate conditions and are not inferred.

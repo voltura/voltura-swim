@@ -1,5 +1,5 @@
 import {parseAdlonGuestHours,ownsAdlonGuestHours,adlonTicket} from "./aland-adlon-guest-hours.mjs";
-import {recordNordicTicket, retireExpiredNorwegianYearTickets, retirePublishedBomloPriceNote, retirePublishedRakkestadPriceNote} from "./nordic-reviewed-tickets.mjs";
+import {recordNordicTicket, retireExpiredNorwegianYearTickets, retirePublishedBomloPriceNote, retirePublishedRakkestadPriceNote, retirePublishedSaudaPriceNote, retirePublishedKongsbergPriceNote} from "./nordic-reviewed-tickets.mjs";
 import { reviewedVantaaCurrentCalendar, applyVantaaCurrentDetails } from "./fi-vantaa-current-calendar.mjs";
 import { reviewedEspooCurrentCalendar } from "./fi-espoo-current-calendar.mjs";
 import { refreshNorefjellBoseter, refreshNorefjellSpa } from "./norwegian-norefjell-boseter.mjs";
@@ -1332,6 +1332,8 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   if (retireExpiredNorwegianYearTickets(candidate, checkedAt)) candidate.generatedAt = checkedAt;
   if (retirePublishedBomloPriceNote(candidate, checkedAt)) candidate.generatedAt = checkedAt;
   if (retirePublishedRakkestadPriceNote(candidate, checkedAt)) candidate.generatedAt = checkedAt;
+  if (retirePublishedSaudaPriceNote(candidate, checkedAt)) candidate.generatedAt = checkedAt;
+  if (retirePublishedKongsbergPriceNote(candidate, checkedAt)) candidate.generatedAt = checkedAt;
   if (retireIcelandAnnualAdmission(candidate,checkedAt)) candidate.generatedAt=checkedAt;
   validateMarketCatalogue(candidate.market, candidate);
   return candidate;

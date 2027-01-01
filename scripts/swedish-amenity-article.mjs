@@ -4,6 +4,19 @@ import { swedishAmenityReviews, swedishPartialAccessNotes } from "./swedish-amen
 import { nordicPageFingerprint } from "./nordic-page-fingerprint.mjs";
 
 export function swedishAmenityArticle(html, url) {
+  if (url === "https://malmsten.com/n/nyheter/2026-08-17/goco-health-innovation-center-i-moelndal") {
+    const $ = load(html);
+    if ($("h2").length !== 1 || $("h2").text().trim() !== "GoCo Health Innovation Center i Mölndal" ||
+        $("head > title").length !== 0 || $('link[rel="canonical"]').length !== 0) {
+      throw new Error("Unverified GoCo supplier project");
+    }
+    const a = nordicPageFingerprint(html, url, { allowEmptyTitle: true });
+    if (!a.text.includes("GoCo Health Innovation Center i Mölndal 2026-08-17 GoCo Health Innovation Center i Mölndal är nu färdigställt.") ||
+        !a.text.includes("Projektet har genomförts tillsammans med BRA Bygg och anläggningen kommer att drivas av Medley.")) {
+      throw new Error("Unverified GoCo project identity");
+    }
+    return a;
+  }
   const municipalTitles = {
     "https://www.dorotea.se/uppleva-och-gora/aktiviteter-anlaggningar-och-oppettider/grupptraningar/": ["Gruppträningar | Dorotea Kommun", "Gruppträningar"],
     "https://www.asele.se/fritid-turism-och-kultur/idrott-och-motion/schema-uthyrningar-simhall-sporthall-gym/": ["Schema uthyrningar simhall, sporthall, gym. | Åsele Kommun", "Schema uthyrningar simhall, sporthall, gym."],

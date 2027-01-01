@@ -25,6 +25,35 @@ const vattenhuset = [
 }]);
 
 const sourceEntries = [
+  ["vana-spa-eskilstuna", {
+    website: "https://www.elite.se/vana-spa/eskilstuna/vana-spa-eskilstuna/",
+    url: "https://ladingen.se/projekt/vana-spa",
+    title: "Vana Spa", pageTitle: "Hyresgästanpassning för Vana Spa Eskilstuna",
+    region: ".pb-0:has(h1)", rowSelector: "p.lead",
+    // The property developer documents the completed on-site installation.
+    // The water is 38°C; the adjacent 30°C refers to the room, not a pool.
+    readings: [{
+      name: "Uppvärmd inomhuspool", approximate: true,
+      reading: /När Elite Stadshotellet Eskilstuna väckte idén.*Här finns isbad, kallbad, ångbad, finsk bastu och en (\d{2})-gradig varmkälla på \d+ x \d+ meter med stämningsskapande belysning[.]/u,
+    }],
+    measurements: {
+      name: "Uppvärmd inomhuspool",
+      reading: /När Elite Stadshotellet Eskilstuna väckte idén.*Här finns isbad, kallbad, ångbad, finsk bastu och en \d{2}-gradig varmkälla på (?<width>\d{1,2}) x (?<length>\d{1,2}) meter med stämningsskapande belysning[.]/u,
+    },
+  }],
+  ["varbergs-stadshotell-asia-spa", {
+    website: "https://varbergsstadshotell.com/erbjudanden/dagspa/",
+    url: "https://enviroprocess.com/reference/asia-spa",
+    title: "Asia Spa & Varbergs Stadshotell", pageTitle: "Asia Spa & Varbergs Stadshotell - EnviroProcess",
+    region: ".elementor-location-single.reference", rowSelector: "p.wp-block-paragraph",
+    // The builder explicitly differentiates the steel infinity pool and
+    // the separate cold pool on the roof terrace.
+    readings: [],
+    measurements: {
+      name: "Uppvärmd takpool",
+      reading: /Leverans och installation av två stålbassänger på takterrassen: en kallpool och en stålpool som är (?<width>\d{1,2})×(?<length>\d{1,2}) meter pool med infinityränna, nattsänkningsfunktion och automatiskt bassängtäcke[.]$/u,
+    },
+  }],
   ["skara-sommarland-vattenpark", {
     url: "https://www.sommarland.se/tips-information/sakerhet",
     title: "Trygghet & Säkerhet", identitySelector: "h2", rowSelector: "p",
@@ -1411,6 +1440,9 @@ async function measurePool(section, previous, page, stamp, fetchOfficial, trySou
   const { url } = page;
   const prior = sources?.poolMeasurements;
   if (prior && (prior.url !== url || Date.parse(prior.checkedAt) > Date.parse(stamp))) return section;
+  if (page.website && (!prior && target && (target.length || target.width) ||
+      !prior && previous?.id===section.id && previous?.website===section.website &&
+      previous.sources?.poolMeasurements?.url && previous.sources.poolMeasurements.url!==url)) return section;
   let source = { url, checkedAt: stamp };
   let dimensions = await trySource(url, async () => {
     const lines = confirmed(await fetchOfficial(url), { proof: [], ...page, ...rule });
@@ -1520,7 +1552,7 @@ export async function collectVerifiedWater(facility, previous, stamp, fetchOffic
   if (krokomNominalWater.has(facility.id)) return collectKrokomNominalWater(facility, previous, stamp, fetchOfficial, trySource);
   const section = facility.sections.length === 1 ? facility.sections[0] : facility.sections.find(item => item.id === facility.id);
   const page = section && sources.get(section.id);
-  if (!page || !Array.isArray(section.pools) || facility.sections.length !== 1 && page.sectionId !== section.id ||
+  if (!page || page.website && section.website !== page.website || !Array.isArray(section.pools) || facility.sections.length !== 1 && page.sectionId !== section.id ||
       section.id !== facility.id && page.facilityId !== facility.id) return facility;
   // Scope each named reading independently. A missing child-pool paragraph
   // must not give an old temperature the main pool's check time.
@@ -1532,6 +1564,8 @@ export async function collectVerifiedWater(facility, previous, stamp, fetchOffic
     const pool = pools.find(matches);
     if (!pool || pools.filter(matches).length !== 1) continue;
     const url = rule.url ?? page.url;
+    if (page.website && (pool.temperatureSource?.url && pool.temperatureSource.url !== url ||
+      pool.temperatureMinimumSource?.url && pool.temperatureMinimumSource.url !== url)) continue;
     const title = rule.title ?? page.title;
     const heading = rule.heading ?? page.heading ?? title;
     const key = url + "\n" + heading;

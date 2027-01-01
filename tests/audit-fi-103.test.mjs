@@ -20,6 +20,8 @@ function snapshot(review) {
   if (section.id === "fi-satamosaaren-sauna-lappeenranta") section.name = "Satamosaaren sauna";
   if (section.id === "fi-pielaveden-rantasauna-pielavesi") section.name = "Pielaveden rantasauna";
   if (section.id === "fi-lainesauna") section.reservationOnly = false;
+  // Current independently verified Lehtimäki pool is restricted to arranged school/therapy sessions.
+  if (section.id === "fi-lehtimaen-opiston-uimahalli") section.reservationOnly = true;
   if (section.id === "fi-oulun-saunalautta-hehku") delete section.reservationOnly;
   if (review.address === null) delete section.address;
   else section.address = review.address;

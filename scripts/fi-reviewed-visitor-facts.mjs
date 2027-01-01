@@ -3,6 +3,53 @@
 import {stGeorgeEventProof} from "./fi-st-george-events.mjs";
 
 export const finnishVisitorReviews = [
+  { section: "fi-lehtimaen-opiston-uimahalli", name: "Lehtimäen Opiston uimahalli", code: "005",
+    environment: "indoor", address: "Opistotie 1, 63500 Lehtimäki",
+    website: "https://www.lehtimaenopisto.fi/palvelut/", reservationOnly: true,
+    entries: [
+      // Same school's Kuntotalo therapy service specifies its campus pools,
+      // their accessible entry and the >30°C therapy-pool lower bound.
+      // No public swim sessions; the public timetable remains unchanged.
+      { url: "https://www.lehtimaenopisto.fi/kelan-kurssit-ja-terapia/kuntotalon-avoterapiapalvelut/",
+        checkedAt: "2027-01-01T03:31:50.268Z",
+        digest: "07a1a987594e1cdc0f232ba716e87bd48b740cd201f9bbc96acfaa647e10d2de",
+        sectionId: "fi-lehtimaen-opiston-uimahalli", inventory: [],
+        amenities: { accessible: true },
+        amenityNotes: { accessible: "Kuntotalon terapia-altaaseen pääsee suihkupyörätuolilla luiskaa pitkin ja kuntouintialtaaseen allasnosturilla. Vain sovittu opisto-/terapiakäyttö; yleisöuintia ei ole tarjolla." },
+        pools: [
+          { name: "Kuntouintiallas", kind: "lap", add: true },
+          { name: "Opetusallas", kind: "teaching", add: true },
+          { name: "Terapia-allas", kind: "therapy", add: true, temperatureMinimum: 30 },
+        ] },
+    ] },
+
+  { section: "fi-saunatemppeli-tampere", name: "Saunatemppeli", code: "837",
+    environment: "indoor", address: null, website: "https://www.saunatemppeli.fi/",
+    entries: [
+      // Jurttasauna at Kaupinojan sauna is explicitly served by Kaupinoja's
+      // cashier/changing rooms; the same cashier sells drinks and food.
+      // https://talviuimarit.fi/jurttasauna/
+      { url: "https://talviuimarit.fi/saunominen-2/",
+        checkedAt: "2027-01-01T03:19:39.867Z",
+        digest: "681992d296d68d75239dd639ed2ddc6a59ff8d160acc67c7ea689a5822e23c68",
+        note: "Saunatemppelin jurttasaunan liput ostetaan Kaupinojan kassalta. Samalta saunan lämmittäjältä voi ostaa juomia ja grillattavaa makkaraa. Varmista kassapalvelu aamusaunavuorolla." },
+    ] },
+
+  { section: "fi-rantakylan-talviuintipaikka-liminka", name: "Rantakylän talviuintipaikka", code: "425",
+    environment: "outdoor", address: "Monttutie 4, 91900 Liminka",
+    website: "https://www.liminka.fi/kulttuuri-ja-vapaa-aika/liikuntapalvelut/ulkoliikuntapaikat/",
+    entries: [
+      // The municipality confirms a separate sauna entrepreneur at the
+      // exact winter swimming site, distinct from municipal changing rooms.
+      // https://www.liminka.fi/loylya-lissaa-rantakylassa-paasee-nyt-saunomaan/
+      // Current sauna operator confirms its self-service access.
+      { url: "https://rantakylansauna.fi/ukk",
+        checkedAt: "2027-01-01T03:15:57.515Z",
+        digest: "d161e23dd309d15751a05c6252a7d498c74c1895aeac6cba64dacf2c0c6d0cb5",
+        amenities: { sauna: true },
+        amenityNotes: { sauna: "Rantakylän rannassa toimii erillisen yrittäjän ympärivuorokautinen itsepalvelusauna. Saunaan oma maksu ja ovikoodi; kunnan avanto ja pukusuojan kausimaksu ovat eri palvelu." } },
+    ] },
+
   { section: "fi-levi-hotel-spa", name: "Levi Hotel Spa", code: "261",
     environment: "indoor", address: "Levintie 1590, 99130 Sirkka",
     website: "https://www.levihotelspa.fi",
@@ -1136,6 +1183,18 @@ export const finnishVisitorReviews = [
         checkedAt: "2026-12-30T04:25:55.292Z",
         digest: "0f2590252d137c13d470564f09f01a77fd7c2ff16aa67c8a79be0124d2cbd4f3",
         note: "Kylpyläkäynti kestää kaksi tuntia. Alle 15-vuotiaat tarvitsevat aikuisen seurakseen. Kello 18 alkaen ikäraja on 18 vuotta." },
+      // Hotel operator's exact Koli Relax Spa inventory, not nearby Koli
+      // Kylä hotel. Foot baths and showers aren't swimming pool rows.
+      { url: "https://www.sokoshotels.fi/fi/hotellit/lieksa/break-sokos-hotel-koli/kylpyla",
+        checkedAt: "2027-01-01T03:38:36.265Z",
+        digest: "d8c5fd4d2cc1b236d17b2977510b0b697bb53eb4ba0707b1962abade567da691",
+        sectionId: "fi-koli-relax-spa", inventory: [],
+        pools: [
+          { name: "Valo-ääniallas", kind: "leisure", add: true, temperature: [34, 34] },
+          { name: "Poreallas", kind: "leisure", add: true, temperature: [34, 34] },
+          { name: "Kylmäallas", kind: "leisure", add: true, temperature: [7, 7] },
+          { name: "Ulkopaljut", kind: "leisure", add: true, temperature: [34, 34] },
+        ] },
     ] },
   { section: "fi-kolpan-talviuintipaikka", name: "Kolpan talviuintipaikka",
     code: "171", environment: "outdoor", address: "Tuohilahdentie 132, 79600 Joroinen",
@@ -1197,6 +1256,13 @@ export const finnishVisitorReviews = [
     code: "287", environment: "indoor", address: "Köydenpunojankatu 16, 64100 Kristiinankaupunki",
     website: "https://api.lipas.fi/v1/sports-places/505860",
     entries: [
+      // Gym operator explicitly identifies its premises as adjoining the
+      // pool, at the same address confirmed on the municipality's pool page.
+      { url: "https://www.positivegym.fi/fi/ota-yhteytta",
+        checkedAt: "2027-01-01T03:36:32.372Z",
+        digest: "e80a8bb179573641ca4b396b82944113025ebfd48585c02a25d2e56b09b597dd",
+        amenities: { gym: true },
+        amenityNotes: { gym: "Uimahallin yhteydessä toimii erillisen yrittäjän Positive Gym -kuntosali, osoite Köydenpunojankatu 16. Kuntosalilla omat maksut ja aukioloajat." } },
       { url: "https://www.kristinestad.fi/fritid/idrott-och-motion/simhallen/",
         checkedAt: "2026-12-30T04:25:07.390Z",
         digest: "a3e9300e451183d4b8b75d84ce4d2cf0c3d52c3345992d123f0ca1d1f6de60f3",
@@ -2958,6 +3024,15 @@ export const finnishVisitorReviews = [
     code: "484", environment: "indoor", address: "Onnentie 1, 29900 Merikarvia",
     website: "https://merikarvia.fi/",
     entries: [
+      // Municipality's explicit operating sauna notice predates the 2025
+      // renovation; its 2025 annual accounts (p85,88), published 2026,
+      // confirm actual investment in the same Rysä sauna/pool facilities.
+      // https://merikarvia.fi/2022/11/uimahallin-saunojen-saastotoimet/
+      { url: "https://merikarvia.fi/wp-content/uploads/2026/06/TILINPAATOS-2025.pdf",
+        checkedAt: "2027-01-01T03:17:10.624Z",
+        digest: "c01db30febccdd2f4928f9da62cfac46d0b4173b92f803c43b2d398dae4f8927",
+        pdf: true, amenities: { sauna: true },
+        amenityNotes: { sauna: "Rysän uimahallissa on saunat; vuoden 2025 tilinpäätös vahvistaa sauna- ja pesutiloihin ja allastekniikkaan toteutettuja investointeja. Tarkista saunojen lämmitysajat suoraan uimahallilta." } },
       { url: "https://merikarvia.fi/vapaa-aika-ja-hyvinvointi/liikuntatilat/uimahalli/",
         checkedAt: "2026-12-30T04:24:39.236Z",
         digest: "1735cccc4725d5cc3ac75b0421cd38a2bd202493e170b1dd08b71fde67afc494",
@@ -3005,6 +3080,21 @@ export const finnishVisitorReviews = [
     code: "418", environment: "indoor", address: "Ideaparkinkatu 4, 37570 Lempäälä",
     website: "https://vesimaailmalouhi.fi/",
     entries: [
+      // Direct operator pool specifications confirm these five unchanged
+      // basin identities. Pääallas is the exact 25m six-lane Kuntouintiallas.
+      // Keep ambiguous old Lastenallas/Opetusallas/Hieronta-allas identity
+      // unresolved and do not transfer the existing geometry timestamp.
+      { url: "https://vesimaailmalouhi.fi/tilat/",
+        checkedAt: "2027-01-01T03:21:55.019Z",
+        digest: "8a00169c9ee8894d41c1969b0f0899d88f8c653a8229048aa30a84c143d341c7",
+        sectionId: "fi-vesimaailma-louhi",
+        pools: [
+          { name: "Pääallas", kind: "lap", length: 25, temperature: [27,27] },
+          { name: "Monitoimiallas", kind: "leisure", temperature: [32,32] },
+          { name: "Vesijuoksuallas", temperature: [30,30] },
+          { name: "Kylmäallas", kind: "leisure", temperature: [8,8] },
+          { name: "Poreallas", kind: "leisure", temperature: [34,35] },
+        ] },
       { url: "https://vesimaailmalouhi.fi/tilat/",
         checkedAt: "2026-12-30T04:24:42.583Z",
         digest: "8a00169c9ee8894d41c1969b0f0899d88f8c653a8229048aa30a84c143d341c7",

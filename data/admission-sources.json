@@ -818,7 +818,12 @@
   "ansia-badpark": [
     {
       "url": "https://www.ansiabadpark.se/priser.html",
-      "title": "Priser och badentré"
+      "title": "Entrépriser 2027",
+      "format": "jan1Ansia2027",
+      "heading": "Priser 2027",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 6
     }
   ],
   "aquarena-soderhamn": [
@@ -1067,27 +1072,14 @@
       }
     },
     {
-      "url": "https://arjeplog.se/wp-content/uploads/se/2026/12/taxor-2027-sammanstallning-alla-faststallda.pdf#page=11",
-      "title": "Badentré och avgifter 2027",
-      "prices": true,
-      "advertisedAt": "https://arjeplog.se/kommun-och-politik/ekonomi-och-budget/taxor-och-avgifter/",
-      "format": "pdf",
+      "url": "https://arjeplog.se/wp-content/uploads/se/2026/12/taxor-2027-sammanstallning-ver1.pdf#page=11",
+      "title": "Beslutad entrétaxa 2027",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "arjeplogs-simhall",
+      "heading": "Simhall",
       "validFrom": "2027-01-01",
       "validTo": "2027-12-31",
-      "pdfTable": {
-        "page": 11,
-        "labelX": [
-          125,
-          128
-        ],
-        "amountX": [
-          518,
-          521
-        ],
-        "count": 3,
-        "labels": "^(?:(?:Vuxna|Barn), per gång|Pensionärer, studerande - per gång)$",
-        "context": "^Simhall$"
-      }
+      "requiredPriceRows": 3
     },
     {
       "url": "https://arjeplog.se/wp-content/uploads/se/2026/08/taxor-och-avgifter-2026-ver-3.pdf#page=6",
@@ -1179,6 +1171,16 @@
     {
       "url": "https://www.asele.se/fritid-turism-och-kultur/idrott-och-motion/simhall/",
       "title": "Priser och badentré"
+    },
+    {
+      "url": "https://www.asele.se/media/3lobnnc0/taxor-och-avgifter-2027-1.pdf#page=19",
+      "title": "Beslutad entrétaxa 2027",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "asele-simhall",
+      "heading": "4.4 Simhallen",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 3
     }
   ],
   "asenbadet-alvdalen": [
@@ -1286,6 +1288,16 @@
     {
       "url": "https://www.mark.se/uppleva-och-gora/bad-idrott-och-friluftsliv/taxor-och-avgifter-for-idrottsanlaggningar",
       "title": "Kommunens aktuella taxor"
+    },
+    {
+      "url": "https://www.vastsverige.com/mark/produkter/backagardsbadet/",
+      "title": "Publicerad fri entré",
+      "format": "jan1CurrentPublicAdmission",
+      "currentPublicVenue": "backagardsbadet",
+      "heading": "Backagårdsbadet",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 1
     }
   ],
   "backefors-varmvattenbassang": [
@@ -5846,6 +5858,16 @@
     {
       "url": "https://www.mark.se/uppleva-och-gora/bad-idrott-och-friluftsliv/taxor-och-avgifter-for-idrottsanlaggningar",
       "title": "Kommunens aktuella taxor"
+    },
+    {
+      "url": "https://www.vastsverige.com/mark/produkter/kungabergsbadet/",
+      "title": "Publicerad fri entré",
+      "format": "jan1CurrentPublicAdmission",
+      "currentPublicVenue": "kungabergsbadet",
+      "heading": "Kungabergsbadet",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 1
     }
   ],
   "kungsors-badhus": [
@@ -6597,6 +6619,16 @@
       "heading": "Priser bad och bastu 2026",
       "lineBreakRows": true,
       "priceRows": "^(?:Vuxen|Barn|Ungdom|Pensionär|Student)"
+    },
+    {
+      "url": "https://mariestad.se/download/18.5d8526151a2985eccc41c03/1798011780893/Regler%20f%C3%B6r%20uthyrning%20av%20lokaler%20till%20f%C3%B6reningsverksamhet%202027.pdf#page=6",
+      "title": "Beslutad entrétaxa 2027",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "mariestads-badhus",
+      "heading": "Engångsentré inomhusbadet",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 3
     }
   ],
   "marieviksbadet": [
@@ -8037,6 +8069,15 @@
       "requiredPriceRows": 4,
       "validFrom": "2026-01-01",
       "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://simmotionbowling.se/%C3%B6ppettider-jul-och-ny%C3%A5r-.html",
+      "title": "Lovbiljett 2026/2027 – barn",
+      "format": "jan1OrkelljungaHoliday",
+      "heading": "Lovbiljetten",
+      "validFrom": "2026-12-28",
+      "validTo": "2027-01-10",
+      "requiredPriceRows": 1
     }
   ],
   "ormobadet": [
@@ -9188,6 +9229,15 @@
     {
       "url": "https://boka.skepparholmen.se/extras/ac33bae3-d359-491b-853f-3a7bb1b5b9e5",
       "title": "Boka spaentré och se priser"
+    },
+    {
+      "url": "https://boka.skepparholmen.se/sv/extras/02eacdbc-2e07-4060-a7c5-cfa7b0b11f3b",
+      "title": "Breakfast & spa – dagpaket",
+      "format": "jan1SkepparholmenBreakfast",
+      "heading": "Breakfast & spa",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 1
     }
   ],
   "skepplanda-simhall": [
@@ -11614,6 +11664,16 @@
       "terms": "^Funktionshindrad",
       "validFrom": "2026-01-01",
       "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://varnamobadet.se/priser/",
+      "title": "Publicerade dagsentrépriser",
+      "format": "jan1CurrentPublicAdmission",
+      "currentPublicVenue": "varnamobadet",
+      "heading": "Entrépriser",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 3
     }
   ],
   "vastertorps-simhall": [
@@ -13453,6 +13513,16 @@
       "priceRows": "^(?:Vuxen \\(18\\+\\)|Barn \\(4-17 år\\)|Familjebiljett|Senior)",
       "terms": "Fri entré för barn under fyra år",
       "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://www.alvesta.se/wp-content/uploads/2026/10/Avgifter-och-priser-inom-kultur-och-fritidsforvaltningen-2027.pdf#page=13",
+      "title": "Beslutad entrétaxa 2027",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "vislandabadet",
+      "heading": "Vislandabadet",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 5
     }
   ],
   "ekuddens-utebassanger": [
@@ -13465,6 +13535,16 @@
       "priceRows": "^(?:Vuxen:|Barn 6–17 år:|Barn 3–5 år:)",
       "requiredPriceRows": 3,
       "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://mariestad.se/download/18.5d8526151a2985eccc41c03/1798011780893/Regler%20f%C3%B6r%20uthyrning%20av%20lokaler%20till%20f%C3%B6reningsverksamhet%202027.pdf#page=6",
+      "title": "Beslutad entrétaxa 2027",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "ekuddens-utebassanger",
+      "heading": "Utomhusbadet Ekudden",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 3
     }
   ],
   "orebadet": [
@@ -13564,6 +13644,16 @@
       "requiredPriceRows": 4,
       "priceColumn": "1 bad",
       "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://laholm.se/download/18.b6011261a29863017c3d4cc/1798558019199/LFS%202.17%20Hyror%20och%20avgifter%20inom%20kultur-%20och%20folkh%C3%A4lson%C3%A4mnden%202027%20-%20KF%20%C2%A7%20119,%202026-11-24.pdf#page=7",
+      "title": "Beslutad entrétaxa 2027",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "flammabadet",
+      "heading": "Flammabadet och Veingebadet",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 4
     }
   ],
   "veingebadet": [
@@ -13577,6 +13667,16 @@
       "requiredPriceRows": 4,
       "priceColumn": "1 bad",
       "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://laholm.se/download/18.b6011261a29863017c3d4cc/1798558019199/LFS%202.17%20Hyror%20och%20avgifter%20inom%20kultur-%20och%20folkh%C3%A4lson%C3%A4mnden%202027%20-%20KF%20%C2%A7%20119,%202026-11-24.pdf#page=7",
+      "title": "Beslutad entrétaxa 2027",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "veingebadet",
+      "heading": "Flammabadet och Veingebadet",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 4
     }
   ],
   "malandsbadet": [
@@ -13802,6 +13902,41 @@
       "offerPattern": "^Entré (?:1 vuxen|[2-4] vuxna) - 3 h$",
       "duration": "180 min",
       "requiredPriceRows": 4
+    }
+  ],
+  "virserums-badhus": [
+    {
+      "url": "https://www.hultsfred.se/files/2026/12/Antagna-taxor-2027.pdf#page=8",
+      "title": "Beslutad entrétaxa 2027",
+      "format": "jan1ApprovedMunicipal2027",
+      "approvedMunicipalVenue": "virserums-badhus",
+      "heading": "Virserums Badhus",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 4
+    }
+  ],
+  "saby-sim-och-sporthall": [
+    {
+      "url": "https://salem.se/nyhetsarkiv/nyhetsarkiv/beslutikommunfullmaktigeden11juni.5.5e484f4b19ed4844be342d.html",
+      "title": "Beslutad entrétaxa 2027 vid återöppning",
+      "format": "jan1Saby2027",
+      "heading": "Nya avgifter för Säby sim- och sporthall",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 3
+    }
+  ],
+  "skurups-friluftsbad": [
+    {
+      "url": "https://vattnetshusskurup.se/services/priser",
+      "title": "Publicerade dagsentrépriser",
+      "format": "jan1CurrentPublicAdmission",
+      "currentPublicVenue": "skurups-friluftsbad",
+      "heading": "Entrépriser",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 3
     }
   ]
 }

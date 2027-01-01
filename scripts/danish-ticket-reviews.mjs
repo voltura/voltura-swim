@@ -5565,4 +5565,7 @@ export const danishTicketReviews = [
       ]
     }
   },
+  // Denmark Jan 1 ninth cohort.
+  {"sectionId":"dk-brolokke","website":"https://brolokke.dk/ophold/dagsspa/","destination":["Broløkke Spa & Wellness","Broløkke Herregård","482","Broløkke Spa & Wellness","Hedevejen 33, 5932 Humble","indoor",false],"url":"https://brolokke.dk/tilbud/onsdagsyoga-og-spa/","checkedAt":"2027-01-01T03:24:46.702Z","digest":"d2f52e82ca7e9cbd839becf9b121ba23b66c14afdd870da080f9e3be006776a2","proofs":["Hver onsdag fra kl. 17.00–18.00 Efter yoga har du adgang til spaen frem til kl. 19.00.","Pris: 250 kr. pr. gang Adgang inkluderer frisk frugt og isvand, badehåndklæde og lille saunahåndklæde."],"offer":{"title":"Onsdagsyoga & Spa","scope":"Kun onsdagsyoga med efterfølgende spa – ikke almindelig spaentré","prices":["250 kr. pr. gang – yoga og efterfølgende spa"],"terms":["Onsdage yoga kl. 17–18, adgang til spa indtil kl. 19. Se booking hos operatøren.","Frisk frugt, isvand og håndklæder inkluderet. Medbring egne tøfler eller køb i spaen."]}},
+  // End Denmark Jan 1 ninth cohort.
 ];

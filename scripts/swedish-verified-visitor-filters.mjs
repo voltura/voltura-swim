@@ -2,6 +2,7 @@ import { load } from "cheerio";
 import { municipalAccordionRows } from "./municipal-accordion.mjs";
 import { bookVisitProductRows } from "./swedish-day-pass-hours.mjs";
 import { collectVerifiedWater } from "./swedish-verified-water.mjs";
+import { collectSwedishProjectGeometry } from "./swedish-reviewed-project-geometry.mjs";
 import { normal } from "./stockholm.mjs";
 import { facilityPageText } from "./visitor-amenities.mjs";
 import { hotelSpaBrowserSource } from "./hotel-spa-browser-source.mjs";
@@ -1107,6 +1108,7 @@ async function optionalEvidence(trySource, url, read) {
 export async function collectVerifiedSwedishFilters(facility, previous, stamp, fetchOfficial, trySource, today = stamp.slice(0, 10)) {
   const tryOptional = (url, read) => optionalEvidence(trySource, url, read);
   facility = await collectVerifiedWater(facility, previous, stamp, fetchOfficial, tryOptional, confirmed);
+  facility = await collectSwedishProjectGeometry(facility, previous, stamp, fetchOfficial, tryOptional);
   const rules = reviewed.get(facility.id);
   if (!rules) return facility;
   const base = facility.sections.find(section => section.id === facility.id);

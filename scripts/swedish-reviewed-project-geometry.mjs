@@ -1,0 +1,152 @@
+import { load } from "cheerio";
+
+// The pool builder identifies the completed installations by type, address,
+// year and dimensions. Each row has also been checked against the current
+// operator's exact pool list; never infer dimensions for a neighboring pool,
+// multiple unnamed pools or an unfinished installation.
+const entries = [
+  ["froso-park-spa", {
+    website: "https://www.frosoparkhotel.se/spa/", project: 2320, title: "Frösö Park Hotel & Spa",
+    address: "Cronstads väg 2, 83256, Frösön, Schweden", year: "2015",
+    operator: "https://www.frosoparkhotel.se/spa/fornimmelser/",
+    pools: [
+      ["Tjärnen (inomhuspool)", "leisure", "Hotel Hallenbecken", "8,9 x 2,8 m"],
+      ["Sjön (utomhuspool)", "leisure", "Außenbecken", "3,25 x 5,55 m"],
+    ],
+  }],
+  ["marholmen-spa", {
+    website: "https://marholmen.se/marholmen-spa/dagspa/", project: 2584, title: "Marholmen Hotel",
+    address: "Marholmen 1, 76192, Norrtälje, Schweden", year: "2026",
+    operator: "https://marholmen.se/marholmen-spa/",
+    pools: [["Infinitypool utomhus", "leisure", "Hotel Freibecken", "10 x 3 m"]],
+  }],
+  ["frost-spa-hundfjallet", {
+    website: "https://www.skistar.com/sv/boende/hotel-lodge/skistar-lodge-hundfjallet/frost-pool-sauna/",
+    project: 2278, title: "Hundfjallscenter", address: "Hundfjällsvägen 14, 780 67, Sälen, Schweden", year: "2021",
+    pools: [["Utomhuspool", "leisure", "Hotel Freibecken", "11,55 x 4,3 m"]],
+  }],
+  ["vimmerby-stadshotell-spa", {
+    website: "https://www.vimmerbystadshotell.se/dagspaspaket", project: 2393, title: "Best Western Stadshotel",
+    address: "Stora Torget 9, 59837, Vimmerby, Schweden", year: "2023",
+    operator: "https://enviroprocess.com/reference/vimmerby-spa",
+    pools: [
+      ["Stilla inomhuspool", "leisure", "Hotel Hallenbecken", "3,1 x 2,5 m"],
+      ["Bubbelpool", "leisure", "Warmsprudelbecken", "2 x 2 m"],
+    ],
+  }],
+  ["malandsbadet", {
+    website: "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/utomhuspooler#h-Malandsbadet",
+    project: 2475, title: "Malandsbadet Sundsbruk", address: "Johannedalsvägen 55, 86336, Sundsbruk, Schweden", year: "2025",
+    pools: [["Motionsbassäng", "lap", "Mehrzweckbecken", "25 x 14,6 m"]],
+  }],
+  ["jacyz-pachanga-pool-club", {
+    website: "https://booking.jacyzhotel.com/sv/extras/6284b530-e785-4dab-a132-881302f71faa",
+    project: 2402, title: "Jacy’z", address: "Drakegasse 6-10, 41250, Göteborg, Schweden", year: "2022",
+    operator: "https://jacyzhotel.com/pams-pool-deck-lounge/",
+    pools: [["PAM’s, utomhuspool", "leisure", "Dachterrassenbecken", "10,5 x 2,85 m"]],
+  }],
+  ["nynas-havsbad-spa", {
+    website: "https://nynashavsbad.se/sv/spa-bad", project: 1782, title: "Nynäs Havsbad",
+    address: "Strandgaardvägen 9-13, 14934, Nynäshamn, Schweden", year: "2012",
+    operator: "https://nynashavsbad.se/sv/om-badet",
+    outside: true,
+    pools: [["Varm sittpool utomhus", "leisure", "Whirlpool", "5,91 x 4,72 m"]],
+  }],
+];
+const rules = new Map(entries);
+if (rules.size !== entries.length) throw new Error("Duplicate reviewed pool geometry");
+const reference = project => "https://www.berndorf-baederbau.com/en/referenzen/" + project;
+const normal = value => value.normalize("NFC").replace(/\s+/gu, " ").trim();
+
+function metres(value) {
+  const match = /^(\d+(?:,\d+)?) x (\d+(?:,\d+)?) m$/u.exec(value);
+  if (!match) return undefined;
+  const [length, width] = match.slice(1).map(s => Number(s.replace(",", "."))).sort((a,b) => b-a);
+  return length > 0 && length <= 100 && width > 0 ? { length, width } : undefined;
+}
+
+const cardFields = ["Pool types", "Water surface", "Construction", "Dimensions", "Year of completion", "Construction time"];
+export function verifiedProjectDimensions(html, rule) {
+  const $ = load(html);
+  if ($("head > title").length !== 1 || normal($("head > title").text()) !== rule.title + " | Berndorf Bäderbau" ||
+      $('link[rel="canonical"]').length !== 1 || $('link[rel="canonical"]').attr("href") !== reference(rule.project) ||
+      $("meta[http-equiv]").toArray().some(n => n.attribs["http-equiv"].trim().toLowerCase() === "refresh")) {
+    throw new Error("Unrecognized pool builder project");
+  }
+  $("script,style,noscript,template,[hidden],[inert],[aria-hidden=true i]").remove();
+  $("[style]").filter((_,e)=>/(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\b/iu.test($(e).attr("style"))).remove();
+  if ($("h1").length !== 1 || normal($("h1").text()) !== rule.title || normal($("h1").next().text()) !== rule.address) {
+    throw new Error("Wrong pool builder project title or location");
+  }
+  if (rule.outside && $("h1").parent().find("span").filter((_,e)=>normal($(e).text())==="Outdoor pool").length!==1) {
+    throw new Error("Missing outdoor classification");
+  }
+  const parents = $("section div.grid").filter((_,e)=>$(e).children("div.border").length === 6);
+  const cards = parents.toArray().map(e => {
+    const data = $(e).children("div.border").toArray().map(n => [normal($(n).children().eq(0).text()), normal($(n).children().eq(1).text())]);
+    if (data.length !== cardFields.length || !data.every(([k],i)=>k===cardFields[i])) {
+      throw new Error("Unrecognized pool builder project card");
+    }
+    return Object.fromEntries(data);
+  });
+  return rule.pools.map(([name,kind,type,raw]) => {
+    const matches = cards.filter(c=>c["Pool types"]===type && c["Year of completion"]===rule.year);
+    // Exact edition and uniqueness are important: the manufacturer may
+    // list multiple installations of the same pool type and later corrections.
+    if (matches.length !== 1 || matches[0].Dimensions !== raw ||
+        !/^(?:\d+(?:,\d+)?) m²$/u.test(matches[0]["Water surface"]) ||
+        Number.parseFloat(matches[0]["Water surface"].replace(",", ".")) <= 0 ||
+        !/^(?:New construction|Renovation)$/u.test(matches[0].Construction)) {
+      throw new Error("Missing or ambiguous reviewed pool builder dimensions");
+    }
+    const size = metres(raw);
+    if (!size) throw new Error("Invalid reviewed pool builder dimensions");
+    return {name,kind,...size};
+  });
+}
+
+function targetPools(section, rule) {
+  return rule.pools.map(([name,kind]) => {
+    const matches = section.pools?.filter(p=>p.name===name&&p.kind===kind&&(p.quantity??1)===1);
+    return matches?.length===1 ? matches[0] : undefined;
+  });
+}
+
+export async function collectSwedishProjectGeometry(facility, previous, stamp, fetchOfficial, trySource) {
+  const rule = rules.get(facility.id);
+  if (!rule || facility.sections.length!==1) return facility;
+  const section=facility.sections[0];
+  if(section.id!==facility.id||section.website!==rule.website) return facility;
+  const url=reference(rule.project);
+  const targets=targetPools(section,rule);
+  if(targets.some(p=>!p)) return facility;
+  const currentSource=section.sources?.poolMeasurements;
+  if(currentSource&&(currentSource.url!==url||Date.parse(currentSource.checkedAt)>Date.parse(stamp)))return facility;
+  const priorSource=previous?.id===section.id && previous.website===rule.website ? previous.sources?.poolMeasurements:undefined;
+  if(priorSource && priorSource.url!==url && !currentSource)return facility;
+  // Do not overwrite preexisting independently measured lengths/widths, even
+  // if the new project source might otherwise have matched.
+  if(!currentSource && targets.some(p=>p.length>0||p.swimLength>0||p.width>0))return facility;
+  const expected=rule.pools.map(([name,kind,,raw])=>({name,kind,...metres(raw)}));
+  const owned = [section,previous].filter(s=>s?.id===section.id && s.website===rule.website &&
+    s.sources?.poolMeasurements?.url===url && Number.isFinite(Date.parse(s.sources.poolMeasurements.checkedAt)) &&
+    Date.parse(s.sources.poolMeasurements.checkedAt)<=Date.parse(stamp) &&
+    targetPools(s,rule).every((p,i)=>p?.length===expected[i].length&&p?.width===expected[i].width))
+    .sort((a,b)=>Date.parse(b.sources.poolMeasurements.checkedAt)-Date.parse(a.sources.poolMeasurements.checkedAt))[0];
+  const age=Date.parse(stamp)-Date.parse(owned?.sources?.poolMeasurements?.checkedAt);
+  const cached=owned&&age>=0&&age<7*24*60*60_000;
+  let sizes=cached?undefined:await trySource(url,async()=>verifiedProjectDimensions(await fetchOfficial(url),rule));
+  const source=sizes?{url,checkedAt:stamp}:owned?.sources.poolMeasurements;
+  if(!source)return facility;
+  sizes??=expected;
+  const pools=section.pools.map(p=>{
+    const i=targets.indexOf(p);
+    return i<0?p:{...p,length:sizes[i].length,width:sizes[i].width};
+  });
+  const visit=section.visit??{notes:[],links:[]};
+  const link={title:"Bassängtillverkarens installation ("+rule.year+")",url};
+  const operatorLink=rule.operator&&{title:"Aktuellt badutbud på anläggningen",url:rule.operator};
+  const links=[...visit.links];
+  for(const l of [link,operatorLink].filter(Boolean))if(!links.some(x=>x.url===l.url))links.push(l);
+  return {...facility,sections:[{...section,pools,sources:{...section.sources,poolMeasurements:source},visit:{...visit,links}}]};
+}

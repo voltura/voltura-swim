@@ -9,8 +9,8 @@ import { fetchNordicSource } from "../scripts/nordic-source-resilience.mjs";
 import { validateMarketCatalogue } from "../scripts/market-catalogue.mjs";
 const seed=JSON.parse(readFileSync(new URL("../public/pilots/no/catalog.v1.json",import.meta.url),"utf8"));
 const expected=["no-britannia-spa","no-hotel-norge-pool-spa","no-norefjell-boseter-bad-trening","no-roros-hotell-badeanlegg"];
-const rules=expected.map(id=>norwegianVisitorReviews.find(r=>r.sectionId===id&&r.checkedAt>="2027-01-01T00:44:00Z"));
 const at="2027-01-01T00:48:00Z";
+const rules=expected.map(id=>norwegianVisitorReviews.find(r=>r.sectionId===id&&r.checkedAt>="2027-01-01T00:44:00Z"&&r.checkedAt<=at));
 const get=(c,r)=>{const facility=c.facilities.find(f=>f.id===(r.facilityId??r.sectionId));return {facility,section:facility.sections.find(s=>s.id===r.sectionId)};};
 test("Hotel dining and gym source claims respect exact sections and separate admission",()=>{
   assert.ok(rules.every(Boolean));assert.equal(rules.reduce((n,r)=>n+Object.keys(r.amenities).length,0),5);

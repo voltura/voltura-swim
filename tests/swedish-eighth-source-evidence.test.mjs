@@ -54,7 +54,7 @@ test("reviewed new visitor amenities have unique destination keys and preserve p
 });
 
 test("Partial spa access warnings preserve independent evidence and never claim an accessible pool",async()=>{
-  assert.equal(swedishPartialAccessNotes.length,2);
+  assert.deepEqual(swedishPartialAccessNotes.map(r=>r.sectionId).sort(), ["arbra-simhall","farna-herrgard-spa","marstrands-havshotell-kontrasternas-spa"]);
   const {refreshSweden,pages}=reviewedFilterArticles(swedishPartialAccessNotes,html=>html,"swedishAmenities");
   for(const row of swedishPartialAccessNotes){
     const [name,operator,municipalityCode,sName,address,environment,reservationOnly]=row.destination;

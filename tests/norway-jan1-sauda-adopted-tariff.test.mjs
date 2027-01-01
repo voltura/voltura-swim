@@ -1,0 +1,62 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {readFileSync} from "node:fs";
+import catalogue from "../public/pilots/no/catalog.v1.json" with {type:"json"};
+import {saudaAdmissionEvidence,readSaudaAdmission,saudaAdmissionUrl} from "../scripts/norwegian-sauda-admission.mjs";
+import {nordicTicketReviews,recordNordicTicket,retirePublishedSaudaPriceNote} from "../scripts/nordic-reviewed-tickets.mjs";
+import {nordicReviewedArticles,applyNordicReviewedArticle} from "../scripts/nordic-reviewed-articles.mjs";
+import {isNordicReviewDestination} from "../scripts/nordic-review-destination.mjs";
+import {validateMarketCatalogue} from "../scripts/market-catalogue.mjs";
+const id="no-saudahallen",rule=nordicTicketReviews.get(id).find(r=>r.url===saudaAdmissionUrl);
+const at="2027-01-01T03:30:00Z",seed=()=>structuredClone(catalogue.facilities.find(f=>f.id===id));
+const decision="c343ddb5de6f5008282867b53099e3de0a49a93fa05838b9bdcc0797a898b6e5";
+const annex="39babfd7d0c4f8eb0ee0460a78aff93e19d4ec38cb7cd9db4cc4db40272a8ffd";
+const evidence=(a=annex,d=decision)=>saudaAdmissionEvidence(rule.url,a,d);
+test("The Saudahallen ordinary tariff requires the final council decision and exact adopted 2027 annex",()=>{
+  assert.equal(createHash("sha256").update(evidence()).digest("hex"),rule.digest);
+  assert.throws(()=>evidence("draft",decision));
+  assert.throws(()=>evidence(annex,"draft resolution"));
+  assert.throws(()=>saudaAdmissionEvidence("https://example.invalid",annex,decision));
+});
+test("Saudahallen adopted prices remain scoped and do not replace independent observations",()=>{
+  const f=seed(),s=f.sections[0],entry={facility:seed(),section:seed().sections[0]};
+  assert.ok(isNordicReviewDestination("no",f,s,entry,rule,at));
+  assert.ok(!nordicReviewedArticles("no",f,"2027-01-01T03:21:41.975Z",true).some(p=>p.rules.includes(rule)));
+  assert.ok(!nordicReviewedArticles("no",f,rule.until,true).some(p=>p.rules.includes(rule)));
+  const page=nordicReviewedArticles("no",f,at,true).find(p=>p.rules.includes(rule));
+  assert.equal(page.readDocument,readSaudaAdmission);
+  const old=structuredClone(s);
+  applyNordicReviewedArticle(page,s,evidence(),at);
+  assert.deepEqual(s.admission,[{...rule.offer,url:rule.url,checkedAt:at}]);
+  old.admission=s.admission;
+  old.visit.notes=old.visit.notes.map(n=>n===rule.retiredPriceNote?rule.remainingNote:n);
+  assert.deepEqual(s,old);
+  s.admission[0].url=rule.website;assert.ok(!recordNordicTicket(s,rule,{url:rule.url,checkedAt:rule.checkedAt}));
+});
+test("Sauda's old note can only retire again with the exact current admitted offer",()=>{
+  const f=seed(),s=f.sections[0];
+  s.visit.notes.push(rule.retiredPriceNote);
+  const before=structuredClone(s.visit);
+  assert.ok(recordNordicTicket(s,rule,{url:rule.url,checkedAt:rule.checkedAt}));
+  s.visit=structuredClone(before);
+  assert.ok(retirePublishedSaudaPriceNote({market:"no",facilities:[f]},at));
+  assert.ok(s.visit.notes.includes(rule.remainingNote)&&!s.visit.notes.includes(rule.retiredPriceNote));
+  s.visit=structuredClone(before);
+  s.admission[0].title="independent tariff";
+  assert.ok(!retirePublishedSaudaPriceNote({market:"no",facilities:[f]},at));
+  assert.deepEqual(s.visit,before);
+});
+if(process.env.VOLTURA_NORWAY_SNAPSHOT)test("Actual Saudahallen missing tariff gains adopted 2027 ordinary rates",()=>{
+  const c=JSON.parse(readFileSync(process.env.VOLTURA_NORWAY_SNAPSHOT,"utf8")),f=c.facilities.find(f=>f.id===id),s=f.sections[0];
+  assert.ok(!s.admission?.length);
+  assert.ok(isNordicReviewDestination("no",f,s,{facility:seed(),section:seed().sections[0]},rule,at));
+  assert.ok(recordNordicTicket(s,rule,{url:rule.url,checkedAt:rule.checkedAt}));
+  assert.ok(s.visit.notes.includes(rule.remainingNote));
+  validateMarketCatalogue("no",c,true);
+});
+if(process.env.VOLTURA_LIVE_NORWAY)test("Live final Sauda resolution and tariff annex agree",async()=>{
+  const bytes=await readSaudaAdmission(rule.url);
+  assert.equal(createHash("sha256").update(bytes).digest("hex"),rule.digest);
+  for(const proof of rule.proofs)assert.ok(bytes.toString().includes(proof));
+});
