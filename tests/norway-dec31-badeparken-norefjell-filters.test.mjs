@@ -8,7 +8,6 @@ import { reviewedArticleFingerprint } from "../scripts/nordic-review-article-sou
 const at="2026-12-31T15:27:07.000Z";
 const cases=[
   ["no-badeparken-i-langesund","classes"],
-  ["no-norefjell-velvaere-spa","cafe"],
 ];
 function fixture(id,key){
   const f=structuredClone(seed.facilities.find(x=>x.id===id)),s=f.sections.find(x=>x.id===id);
@@ -41,3 +40,27 @@ for(const [id,key] of cases){
     applyNordicReviewedArticle(page,s,html,at);verify(s,before,rule,key);
   });
 }
+
+test("Norefjell's formerly positive spa-bar café receipt is explicitly retired, not reasserted from historical source",()=>{
+  const id="no-norefjell-velvaere-spa",now="2027-01-02T00:30:00Z";
+  const f=structuredClone(seed.facilities.find(x=>x.id===id)),s=f.sections.find(x=>x.id===id);
+  const oldRules=nordicVisitorReviews.get(id);
+  assert.ok(!oldRules.some(r=>r.amenities?.cafe));
+  const retired=oldRules.find(r=>r.norwegianCafeScope125);assert.ok(retired);
+  const legacy=retired.withdraw.cafe;
+  assert.equal(legacy.checkedAt,"2026-12-31T15:27:05.949Z");
+  assert.ok(!nordicReviewedArticles("no",f,at,true).some(p=>p.rules.includes(retired)));
+  s.amenities.cafe={available:true,source:{url:legacy.url,checkedAt:legacy.checkedAt}};
+  const before=structuredClone(f);
+  assert.equal(recordNordicVisitorFacts(s,retired,{url:retired.url,checkedAt:at}),false);assert.deepEqual(f,before);
+  assert.ok(nordicReviewedArticles("no",f,now,true).some(p=>p.rules.includes(retired)));
+  assert.ok(recordNordicVisitorFacts(s,retired,{url:retired.url,checkedAt:retired.checkedAt}));
+  assert.deepEqual(s.amenities.cafe,{available:null});
+  const old=before.sections.find(x=>x.id===id);old.amenities.cafe={available:null};
+  if(!old.visit.notes.includes(retired.note))old.visit.notes.push(retired.note);
+  if(!old.visit.links.some(x=>x.url===retired.visitLinkUrl))old.visit.links.push({title:retired.visitLinkTitle,url:retired.visitLinkUrl});
+  assert.deepEqual(f,before);
+  const independent={available:true,source:{url:"https://example.test/actual-cafe",checkedAt:now}};
+  s.amenities.cafe=independent;const exact=structuredClone(f);
+  assert.equal(recordNordicVisitorFacts(s,retired,{url:retired.url,checkedAt:now}),false);assert.deepEqual(f,exact);
+});
