@@ -120,8 +120,10 @@ test("Saunatemppeli cashier guidance does not establish a separate cafe facility
   const review=finnishVisitorReviews.find(r=>r.section==="fi-saunatemppeli-tampere"),entry=review.entries.find(e=>e.url==="https://talviuimarit.fi/saunominen-2/"&&e.checkedAt==="2027-01-01T03:19:39.867Z");
   const ritual=review.entries.find(e=>e.url==="https://www.saunatemppeli.fi/sauna-rituals");
   assert.equal(ritual.checkedAt,"2027-01-01T18:05:02.263Z");
-  assert.equal(ritual.courseValidTo,"2027-03-20");
-  assert.deepEqual(ritual.amenities,{classes:true});
+  assert.equal(ritual.retiredClassThrough,"2027-03-20");
+  assert.equal(ritual.culturalProgrammeNote,true);
+  assert.equal(ritual.amenities,undefined);
+  assert.match(ritual.scopedNote,/ei vahvista ryhmäliikuntatuntia/);
   const s=baseSection(review),f=makeFacility(review,s),before=structuredClone(s);
   const page=finnishVisitorPages("fi",f,now,true).find(p=>p.entry===entry);
   assert(!page.keys.includes("cafe"));
@@ -130,4 +132,27 @@ test("Saunatemppeli cashier guidance does not establish a separate cafe facility
   applyFinnishVisitorPage(verified,s,proofText,now);
   assert.equal(s.amenities.cafe,undefined);
   assert(s.visit.notes.some(n=>typeof n==="string"?n===entry.note:n.text===entry.note));
+});
+
+test("Saunatemppeli exact cashier recovery after failed first read keeps the cultural note and independent facts",()=>{
+  const review=finnishVisitorReviews.find(r=>r.section==="fi-saunatemppeli-tampere"),ritual=review.entries.find(e=>e.culturalProgrammeNote),cashier=review.entries.find(e=>e.url==="https://talviuimarit.fi/saunominen-2/");
+  assert.ok(review.entries.indexOf(cashier)<review.entries.indexOf(ritual));
+  const s=baseSection(review),at="2027-01-01T19:00:00Z";
+  s.amenities.classes={available:null};s.amenities.sauna={available:true};
+  const prior=structuredClone(s);
+  // First pass misses cashier, cultural source succeeds.
+  assert.equal(recordFinnishVisitorFacts(s,ritual,at,false),true);
+  assert.deepEqual(s.visit.notes,[ritual.scopedNote]);assert.equal(s.sources.visit,undefined);
+  const before=structuredClone(s);
+  for(const mutate of [x=>x.address="Wrong address",x=>x.visit.notes.push("Independent"),x=>x.sources.visit={url:"https://other.invalid",checkedAt:at}]){
+    const t=structuredClone(s);mutate(t);const old=structuredClone(t);recordFinnishVisitorFacts(t,cashier,at,false);assert.deepEqual(t,old);
+  }
+  assert.equal(recordFinnishVisitorFacts(s,cashier,at,false),true);
+  before.visit.notes.unshift(cashier.note);
+  before.visit.links.push({title:"Käyntitiedot",url:cashier.url});
+  before.sources.visit={url:cashier.url,checkedAt:cashier.checkedAt};
+  assert.deepEqual(s,before);
+  assert.deepEqual(s.amenities,prior.amenities);
+  assert.equal(recordFinnishVisitorFacts(s,cashier,at,false),false);
+  assert.deepEqual(s,before);
 });

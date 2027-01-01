@@ -9,6 +9,7 @@ import { collectBjornbadetCafe } from "./swedish-bjornbadet-cafe.mjs";
 import { collectRivieraDayAccess } from "./swedish-riviera-day-access.mjs";
 import { collectSeasonPartnerGym } from "./swedish-season-partner-gym.mjs";
 import { collectCloudSpaGym } from "./swedish-cloud-spa-gym.mjs";
+import { collectSpaPackageCafeScope } from "./swedish-spa-package-cafe-scope.mjs";
 import { collectElisefarmAccess } from "./swedish-elisefarm-common-access.mjs";
 import { collectUppsalaLiftNotice } from "./swedish-uppsala-lift-notice.mjs";
 import { collectParkmollanCourseAccess } from "./swedish-parkmollan-course-access.mjs";
@@ -701,19 +702,19 @@ const reviewedEntries = [
       proof: [/^Unna dig lite avkoppling med vårt mysiga SPA-weekendpaket[.] Paketet inkluderar inträde till vår Wellnessavdelning, där ni blir serverade en tallrik med frukt och choklad[.] På Wellnessavdelningen kan ni njuta av bubbelpool, massagefåtöljer, gym, aromabastu och mycket mer[.]$/u],
       note: "Hotellets eget spaweekendpaket anger gym i Wellnessavdelningen tillsammans med bubbelpool och aromabastu. Fråga om tillträde utan paket.",
       linkTitle: "Hotell Höglands spaweekendpaket" },
-    { key: "cafe", url: "https://www.hogland.se/spa/spa-paket/", region: "body",
+    { url: "https://www.hogland.se/spa/spa-paket/", region: "body",
       title: "SPA PAKET", heading: "Vardagsmys med lunch",
       proof: [/^Entré till Wellnessavdelningen$/u, /^Lunch i Vitan$/u],
       note: "Paketet Vardagsmys med lunch inkluderar lunch i Vitan.", linkTitle: "Wellness med lunch" },
   ]],
   ["hotel-strana-ocean-spa", [
-    { key: "cafe", url: "https://www.hotelstrana.com/dagspa",
+    { url: "https://www.hotelstrana.com/dagspa",
       title: "Upplev Strana Ocean Spa – på ditt sätt", heading: "The Nordic Morning",
       proof: [/I vårt morgonpaket ingår tillgång till Strana Ocean Spa och en generös frukostbuffé i restaurangen\./u],
       note: "Dagspapaketet The Nordic Morning inkluderar frukostbuffé i restaurangen.", linkTitle: "Dagspa med frukost" },
   ]],
   ["kusthotellet-styrso-havskuren", [
-    { key: "cafe", url: "https://kusthotelletstyrso.se/fragor-och-svar/", region: "body",
+    { url: "https://kusthotelletstyrso.se/fragor-och-svar/", region: "body",
       title: "Vanliga frågor", heading: "Kan man besöka hotellet även utan att övernatta?",
       proof: [/^Självklart! .*oavsett om du önskar övernatta eller inte\. Du är välkommen till vår restaurang .*entré till Havskuren Spa\.$/u],
       note: "Restaurangen tar också emot gäster som inte bor på hotellet.", linkTitle: "Restaurang och dagspa" },
@@ -1171,6 +1172,7 @@ export async function collectVerifiedSwedishFilters(facility, previous, stamp, f
   facility = await collectAskimCompetitionNotice(facility, previous, stamp, today, fetchOfficial, tryOptional);
   facility = await collectFagerstaOutdoorGym(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectSpaRefreshmentScope(facility, previous, stamp, fetchOfficial, tryOptional);
+  facility = await collectSpaPackageCafeScope(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectSundstaActivityAccess(facility, previous, stamp, fetchOfficial, tryOptional);
   facility = await collectUppsalaLiftNotice(facility, previous, stamp, today, fetchOfficial, tryOptional);
   facility = await collectVerifiedWater(facility, previous, stamp, fetchOfficial, tryOptional, confirmed);

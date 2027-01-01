@@ -516,6 +516,8 @@ test("reviewed Finnish visitor facts fill only the identified section, with the 
         ]:section.id==="fi-scandic-aulangon-kylpyla"?[
           entry.note,
           "Palmuaseman 13.12.2020 julkaistussa omakohtaisessa esteettömyysarviossa Aulangon monitoimialtaassa ja kuntouintialtaassa oli levyallasnostimet suihkupyörätuolia varten. Naisten pukutiloissa oli esteetön wc, ja suihkupyörätuoleja oli lainattavana. Molemmat altaat löytyvät myös nykyisestä kylpyläkuvauksesta. Nostinten ja apuvälineiden nykyistä saatavuutta tai toimintaa ei ole vahvistettu; kysy kylpylästä ennen käyntiä.",
+        ]:section.id==="fi-saunatemppeli-tampere"&&entry.url==="https://talviuimarit.fi/saunominen-2/"?[
+          entry.note,review.entries.find(e=>e.culturalProgrammeNote).scopedNote,
         ]:[entry.note];
         assert.deepEqual(section.visit.notes, expectedNotes, section.id);
         assert.deepEqual(section.sources.visit, { url, checkedAt });

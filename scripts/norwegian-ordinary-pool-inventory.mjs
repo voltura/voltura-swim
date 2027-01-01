@@ -17,6 +17,69 @@ const austevoll="https://www.austevollbadet.no/";
 const austratt="https://www.sandnes.kommune.no/artikkel/austraatt-svoemmehall";
 const rows=[
   ...kvinnheradAbsenceRows,
+  // Existing exhaustive municipal asset plan p26 names one municipal
+  // swim hall, exact Rakkestad 12.5m ordinary teaching basin. Its
+  // independently measured geometry review already owns the source.
+  // Active public sole exact Rakkestad bad #27582 teaching existing,
+  // RAKKESTAD KOMMUNE owner/drifter,59.425396,11.352098, coarse12×8,
+  // native18:46:57.368Z. Current public operator one-basin weekly
+  // heating pattern verified native, not a second warm pool or constant.
+  {sectionId:"no-rakkestad-folkebad",website:"https://www.rakkestad.kommune.no/kommunen-var/kultur-og-fritidstilbud/badet",
+    destination:["Rakkestad folkebad","Rakkestad kommune","3120","Rakkestad folkebad","Skoleveien 12, 1890 Rakkestad","indoor",false],
+    url:"https://www.rakkestad.kommune.no/kommunen-var/kultur-og-fritidstilbud/badet",
+    checkedAt:"2027-01-01T18:47:33.969Z",digest:"6c22e5c5cf98b7991b1e05fb5f29f011585e1c31cb88ae651e0915fe150bb67a",
+    proof:"Temperaturen i vannet på onsdager er 34 grader, ca 32 grader på torsdager. De andre dagene er temperaturen ca 28 grader.",
+    basinSource:"https://www.rakkestad.kommune.no/download/18.a771114197625840062655a/1750157386227/Plan%2Bfor%2Bidrett%2Bog%2Bfysisk%2Baktivtet%2B2019%2B-%2B2023.pdf",
+    basins:[["Svømmebasseng","teaching",12.5,[28,34],"temperatureRangeApproximate"]],
+    guidance:"Rakkestad kommune beskriver ett ordinært 12,5-metersbasseng og ulik vanntemperatur etter ukedag (fra ca. 28 til 34 °C). Kommunens anleggsoversikt og det aktive Anleggsregisteret bekrefter dette eksisterende bassenget. Eget varmt boblekar eller boblebasseng er ikke en del av det dokumenterte anlegget. Dette sier ikke om vanlige massasjedyser finnes eller dagens temperatur og drift. Ny kontroll senest 30. juni 2027."},
+
+  // Sole active exact Snåsa samfunnshus school teaching basin #16011,
+  // SNÅSA KOMMUNE owner/drifter,64.247133,12.363723, coarse17×8,
+  // native18:39:16.339Z. Current municipal public venue and complete
+  // rental scope confirm the 16.6m/4 lanes exactly; no current nominal
+  // published, retain the independently owned measurement and lanes.
+  {sectionId:"no-snasa-svommebasseng",website:"https://www.snasa.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng/",
+    destination:["Snåsa svømmebasseng","Snåsa kommune","5041","Snåsa svømmebasseng","Ella Holm Bulls veg 4, 7760 Snåsa","indoor",false],
+    url:"https://www.snasa.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng/",
+    checkedAt:"2027-01-01T18:41:48.191Z",digest:"38795ecd04a3fee5c7eafd4fe279f349b947992889445665efcda1d78ae63599",
+    proof:"Bassenget er 16,6 m. langt og har 4 baner.",
+    basinSource:"https://www.snasa.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommebasseng/",
+    basins:[["Svømmebasseng","lap",16.6,undefined,"unknown"]],
+    exactSinglePool:{name:"Svømmebasseng",length:16.6,kind:"lap",lanes:4},
+    guidance:"Snåsa kommune beskriver ett ordinært 16,6-metersbasseng med fire baner ved Snåsa skole/samfunnshus. Kommunens utleieopplysninger og Anleggsregisteret bekrefter dette eksisterende bassenget. Eget varmt boblekar eller boblebasseng er ikke en del av det dokumenterte anlegget. Dette sier ikke om vanlige massasjedyser finnes, eller dagens temperatur og drift. Ny kontroll senest 30. juni 2027."},
+  // Rørvik exact current owner Jan2026 completed flood-repair confirms
+  // the same two reused installed pools, native18:41:48.650Z digest
+  // c8ef85e4b5d7a4491cb095f7e9a08e85e771ed391c2ea13847e39eb5e93ae5e0
+  // https://www.naroysund.kommune.no/nyheter/endelig-er-bassenget-tatt-i-bruk-igjen.28670.aspx.
+  // Current public hall identity native18:41:48.967Z digest
+  // 0bff6733b3b69bacc88ef19b7587bad2a8d4dde78a02a33f5330b73d057d8d6d.
+  // Independently authored technical specification (p6, native
+  // 1,052,815 bytes) explicitly documents two EXISTING reused basins,
+  // not proposal-only installations. No reliance on failed registry.
+  {sectionId:"no-rorvikhallen",website:"https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/rorvik-svommehall/",
+    destination:["Rørvikhallen","Nærøysund kommune","5060","Rørvikhallen","Ingebrigt Østnes gate 25, 7900 Rørvik","indoor",false],
+    url:"https://www.mercell.com/m/file/GetFile.ashx?id=249631343&version=0",checkedAt:"2027-01-01T18:41:23.176Z",
+    digest:"2ca515d6559687e8370c6a73cf902aedf210cf9d6910879e9fe06703c5442854",pdfPage:6,
+    proof:"Svømmeanlegget inneholder i dag 1 stk. 25-metersbasseng og 1 stk. varmebasseng. Eksisterende bassenger gjenbrukes.",
+    basinSource:"https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/rorvik-svommehall/",
+    basins:[["Hovedbasseng","lap",25,undefined,"unknown"],["Varmtvannsbasseng","leisure",undefined,undefined,"unknown"]],
+    guidance:"Rørvikhallen har eit ordinært 25-metersbasseng og eit separat varmebasseng. Den tekniske beskrivinga dokumenterer gjenbruk av eksisterande to basseng, og kommunens gjenopning i januar 2026 stadfestar at dei to er rehabiliterte. Eige varmt boblekar eller boblebasseng utover desse er ikkje del av det dokumenterte anlegget. Dette seier ikkje om vanlege massasjedyser finst eller dagens temperatur, tilgang og drift. Ny kontroll seinast 30. juni 2027."},
+  // Bergen public named Stemmemyren whole district pool current one25,
+  // exact native current source18:44:28.002Z. Current district asset
+  // plan baseline 2017–27 and updated 2023–27 identify this conventional
+  // pool. Exact active #35555 BERGEN KOMMUNE owner/drifter,
+  // 60.426619,5.306606, native18:42:33.612Z. Existing exact 1–2m
+  // depth source preserved, no guessed nominal or neighbouring transfer.
+  {sectionId:"no-stemmemyren-svommehall",website:"https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",
+    destination:["Stemmemyren svømmehall","Bergen kommune","4601","Stemmemyren svømmehall","Øyjordsveien 2, 5038 Bergen","indoor",false],
+    url:"https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",
+    checkedAt:"2027-01-01T18:44:28.002Z",digest:"f08b37276acd334078a63959a3327ee87721a01cb7ac5e213eaeddba04c63cc0",
+    proof:"Bassenglengde: 25 meter Bassengdybde : 100-200 cm",
+    basinSource:"https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",
+    basins:[["Hovedbasseng","lap",25,undefined,"unknown"]],
+    exactSinglePool:{name:"Hovedbasseng",kind:"lap",length:25,depth:[1,2]},
+    guidance:"Bergen kommune beskriver ett ordinært 25-metersbasseng i Stemmemyren svømmehall; kommunal anleggsoversikt og det aktive Anleggsregisteret bekrefter dette eksisterende bassenget. Eget varmt boblekar eller boblebasseng er ikke en del av det dokumenterte Stemmemyren-anlegget. Dette gjelder ikke andre svømmehaller og sier ikke om vanlige massasjedyser finnes, eller dagens temperatur og drift. Ny kontroll senest 30. juni 2027."},
+
   // Whole current Sunndal municipal hall explicitly contains two pools
   // (native18:32:53.539Z digest06d09d1b85de38729ad9b9fea4d10bb665f7046909f09790802d3e00d13881b7).
   // Independent regional destination page confirms the main and warm
@@ -658,10 +721,12 @@ export function recordNorwegianOrdinaryPoolAbsence(section,review,source,evaluat
   const frolandia=pin?.sectionId==="no-frolandia-bad";
   const kongsten=pin?.sectionId==="no-kongstenbadet";
   const moheia=pin?.sectionId==="no-moheia-bad";
-  const exactSingle=["no-agotnes","no-andalsnes-svommehall","no-drag-svommebasseng","no-bykle-samfunnshus-symjehall","no-sor-odal-svommehall","no-tynset-svommehall","no-sor-aurdal-folkebad"].includes(pin?.sectionId);
+  const exactSingle=["no-agotnes","no-andalsnes-svommehall","no-drag-svommebasseng","no-bykle-samfunnshus-symjehall","no-sor-odal-svommehall","no-tynset-svommehall","no-sor-aurdal-folkebad","no-snasa-svommebasseng","no-stemmemyren-svommehall"].includes(pin?.sectionId);
+  const rorvik=pin?.sectionId==="no-rorvikhallen";
+  const rakkestad=pin?.sectionId==="no-rakkestad-folkebad";
   const sunndal=pin?.sectionId==="no-sunndal-svommehall";
   const stord=pin?.sectionId==="no-stord-svommehall";
-  const currentReceipt=fyri||frolandia||kongsten||moheia||exactSingle||sunndal||stord;
+  const currentReceipt=fyri||frolandia||kongsten||moheia||exactSingle||sunndal||stord||rakkestad;
   const validReceipt=(receipt,url)=>receipt?.url===url&&Number.isFinite(Date.parse(receipt.checkedAt))&&
     Date.parse(receipt.checkedAt)<=Date.parse(evaluatedAt);
   const hokksundLap=section.pools?.[0],hokksundFacts=section.sources?.facts;
@@ -677,6 +742,8 @@ export function recordNorwegianOrdinaryPoolAbsence(section,review,source,evaluat
       isDeepStrictEqual(hokksundLap.lanesSource,{url:pin.basinSource,checkedAt:"2026-12-07T22:48:28.115Z"})&&
       hokksundFacts?.url===pin.basinSource&&Number.isFinite(Date.parse(hokksundFacts.checkedAt))&&
       section.pools.every(pool=>isDeepStrictEqual(pool.temperatureSource,hokksundFacts))
+    : rorvik ? measurements===undefined&&Date.parse(evaluatedAt)<Date.parse(until)&&
+      isDeepStrictEqual(section.pools,[{name:"Hovedbasseng",kind:"lap",length:25},{name:"Varmtvannsbasseng",kind:"leisure"}])
     : ostersund ? measurements?.url===pin.basinSource&&
       Number.isFinite(Date.parse(measurements.checkedAt))&&
       Date.parse(measurements.checkedAt)<=Date.parse(evaluatedAt)&&Date.parse(evaluatedAt)<Date.parse(until)&&
@@ -719,7 +786,20 @@ export function recordNorwegianOrdinaryPoolAbsence(section,review,source,evaluat
       if(pin.sectionId==="no-sor-aurdal-folkebad"){
         if(!isDeepStrictEqual(pool,{...pin.exactSinglePool,lanesSource:pool.lanesSource})||
           !validReceipt(pool.lanesSource,"https://www.sor-aurdal.kommune.no/tjenester/kultur-idrett-og-fritid/kulturplan-for-sor-aurdal-kommune/"))return false;
+      }else if(pin.sectionId==="no-snasa-svommebasseng"){
+        if(!isDeepStrictEqual(pool,{...pin.exactSinglePool,lanesSource:pool.lanesSource})||
+          !validReceipt(pool.lanesSource,pin.basinSource))return false;
       }else if(!isDeepStrictEqual(pool,pin.exactSinglePool))return false;
+    }else if(rakkestad){
+      // Retain weekly variable temperature and exact prior owner geometry.
+      if(field!=="temperatureRangeApproximate"||
+        !isDeepStrictEqual(pool,{name,kind,length,temperatureRangeApproximate:temp,temperatureSource:pool.temperatureSource})||
+        !validReceipt(pool.temperatureSource,pin.website))return false;
+    }else if(rorvik){
+      // Exact already named complete two ordinary pools have no numeric
+      // source receipts. Current technical and completed owner evidence
+      // supports the absence independently, not new geometry or temperatures.
+      if(field!=="unknown")return false;
     }else if(sunndal||stord){
       const shape={name,...(kind!==undefined?{kind}:{}),...(length!==undefined?{length}:{}),
         temperature:temp,temperatureSource:pool.temperatureSource,

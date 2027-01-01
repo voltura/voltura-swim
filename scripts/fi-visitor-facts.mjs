@@ -9,6 +9,7 @@ import {dateIn} from "./finnish-pool-hours-shared.mjs";
 import {adaptedAccessMatches} from "./fi-adapted-venue-source.mjs";
 import {matchesReviewedSeparateIndoorWhirlpool,reviewedSeparateIndoorWhirlpoolSiteAlias} from "./fi-reviewed-separate-indoor-whirlpools.mjs";
 import {recordKatariinaPoolScope} from "./fi-katariina-pool-scope.mjs";
+import {recordFiCulturalProgrammeNote,recordFiCulturalCashierRecovery} from "./fi-cultural-programme-notes114.mjs";
 
 // Individually reviewed current owner inventories, independently
 // corroborated by the full active LIPAS basin inventory. Never infer
@@ -354,6 +355,7 @@ export function matchesFinnishVisitorReview(review, facility, section) {
 // A timetable URL alone cannot establish the provenance of a facility's
 // visitor notes. Fill gaps from dated, venue-specific reviews independently.
 export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked = false) {
+  if(entry.culturalProgrammeNote)return recordFiCulturalProgrammeNote(section,entry,checkedAt);
   if (!(Date.parse(entry.checkedAt) <= Date.parse(checkedAt))) return false;
   const source = { url: entry.url, checkedAt: rechecked ? checkedAt : entry.checkedAt };
   const renewing = prior => rechecked && prior?.url === entry.url &&
@@ -463,7 +465,8 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
   }
   const replaceNote = (entry.priorNote && section.visit?.notes?.length === 1 &&
     section.visit.notes[0] === entry.priorNote) || (entry.priorNotes && isDeepStrictEqual(section.visit?.notes, entry.priorNotes));
-  if (entry.note && (replaceNote || !section.visit?.notes?.length) && !section.sources.visit) {
+  if(recordFiCulturalCashierRecovery(section,entry,source)){changed=true;}
+  else if (entry.note && (replaceNote || !section.visit?.notes?.length) && !section.sources.visit) {
     const links = [...(section.visit?.links ?? [])];
     if (!links.some(link => link.url === entry.url)) links.push({ title: "Käyntitiedot", url: entry.url });
     section.visit = { ...section.visit, notes: [entry.note], links };
@@ -567,9 +570,19 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       entry.positiveProofThrough===reviewBy&&keys.includes(key)&&Boolean(note)&&available===true&&section.pools?.length===shape.length&&
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
     if(entry.scoped111Positive&&!scoped111Positive)continue;
+    // Exact current public cafe or outdoor seating; no transfer to private or adjacent use.
+    const scoped114Positive=entry.scoped114Positive===true && [
+      ["fi-hietasaaren-sauna-taipalsaari","Hietasaaren sauna","https://ekvas.fi/saunat/","Hietasaari, Taipalsaari","indoor",false,"https://maaseutuverkosto.fi/projects/hietasaaren-retkisataman-uudistus/","13d9b7e3111d5e07e1e62f7daa287deca6d2b35796ff404efa2477e348abadee","2027-06-30",["relaxArea"],[]],
+      ["fi-tommolansalmen-sahkorantasauna-mantyharju","Tommolansalmen sähkölämmitteinen rantasauna","https://www.tommolansalmi.fi/vanha_sivusto/sauna_en.html","Kouvolantie 2216, 52700 Mäntyharju","mixed",true,"https://www.tommolansalmi.fi/palvelut/lomakeskuspalvelut/rantasauna/","2e928caad657dae871dc237de0cce1230a0039ef9ba933ba397ba8d841485e05","2027-06-30",["relaxArea"],[]],
+    ].some(([id,venueName,website,address,environment,reservationOnly,url,digest,reviewBy,keys,shape])=>
+      section.id===id&&section.name===venueName&&section.website===website&&(section.address??null)===address&&section.environment===environment&&
+      Boolean(section.reservationOnly)===reservationOnly&&entry.sectionId===id&&entry.url===url&&entry.digest===digest&&
+      entry.positiveProofThrough===reviewBy&&keys.includes(key)&&Boolean(note)&&available===true&&section.pools?.length===shape.length&&
+      shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
+    if(entry.scoped114Positive&&!scoped114Positive)continue;
     if (entry.positiveProofThrough !== undefined && (entry.courseValidTo !== undefined ||
         entry.negativeProofThrough !== undefined ||
-        !(scoped111Positive || scoped110Positive || kemiExistingBubble && entry.positiveProofThrough === "2027-04-30" ||
+        !(scoped114Positive || scoped111Positive || scoped110Positive || kemiExistingBubble && entry.positiveProofThrough === "2027-04-30" ||
           siilasPhysicalSauna && entry.positiveProofThrough === "2027-03-31" ||
           vahajarviSeasonalTower && entry.positiveProofThrough === "2027-06-30" ||
           vartiokylaSeasonalSauna && entry.positiveProofThrough === "2027-04-30" ||
@@ -838,6 +851,22 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       negativeEnd===reviewBy&&keys.includes(key)&&Boolean(note)&&available===false&&section.pools?.length===shape.length&&
       shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
     if(entry.scoped113Amenity&&!scoped113Amenity)continue;
+    // Exact public self-service/non-gym scopes, separate neighbouring facilities.
+    const scoped114Amenity=entry.scoped114Amenity===true && [
+      ["fi-metsakylpyla-lahde-tahko","Metsäkylpylä Lähde","https://www.panoramahotel.fi/metsakylpyla/","Tahkomäentie 335, 73310 Nilsiä","outdoor",true,"https://www.panoramahotel.fi/metsakylpyla/","1d69601806061196bf76e9090e7076b53770794694317937475c205176f1c630","2027-06-30",["gym"],[]],
+      ["fi-hannukuru-sauna-enontekio","Hannukuru Sauna","https://www.eraluvat.fi/kohteet/hannukurun-saunamaksu-1219/tuotteet/sauna-61","Hannukuru, Pallas-Yllästunturin kansallispuisto, Enontekiö","indoor",false,"https://www.eraluvat.fi/kohteet/hannukurun-saunamaksu-1219/tuotteet/sauna-61","07a82d7eef829913d05376f902a7d2f17dd658df223b24b9100048bb59b8fc6f","2027-06-30",["cafe"],[]],
+      ["fi-valvatin-sauna-perho","Valvatin sauna","https://www.eraluvat.fi/kohteet/valvatin-saunamaksu-1284/tuotteet/sauna-61","Valvatti, Hirvaan kierros (Peuranpolku), Perho","mixed",false,"https://www.eraluvat.fi/kohteet/valvatin-saunamaksu-1284/tuotteet/sauna-61","24c44bfa48718a4b25518160ded812ed20a23ed679325ba8cdf7d646ef3d61ba","2027-06-30",["cafe"],[]],
+      ["fi-sauna-vitoren-parainen","Sauna Vitören","https://vitoren.com/","Vitören, Nåtö, Parainen","indoor",false,"https://vitoren.com/","abfa9cacdef927ef07197806eb8e108ace748b457363ddacbb9fdc9dd068efaf","2027-06-30",["cafe"],[]],
+      ["fi-hietasaaren-sauna-taipalsaari","Hietasaaren sauna","https://ekvas.fi/saunat/","Hietasaari, Taipalsaari","indoor",false,"https://ekvas.fi/saunat/","63fd6563ab672806b145f567fa8afdbeb890933f6aa0248f3def8398da8531ef","2027-06-30",["cafe"],[]],
+      ["fi-ruhan-sauna-taipalsaari","Ruhan sauna","https://ekvas.fi/saunat/","Ruha, Taipalsaari","indoor",false,"https://ekvas.fi/saunat/","63fd6563ab672806b145f567fa8afdbeb890933f6aa0248f3def8398da8531ef","2027-04-30",["cafe"],[]],
+      ["fi-arajarven-sauna-akaa","Arajärven sauna","https://www.vaaramaa.com/",null,"indoor",false,"https://www.vaaramaa.com/","4183cbb0f36dafa56299f32e38868845edb2e15ae2749521c64bf2604ca85a64","2027-06-30",["gym","hotTub"],[]],
+      ["fi-mansikkakari-taivassalo","Mansikkakari","https://www.taivassalo.fi/vapaa-aika/liikunta/ulkoliikuntapaikat","Mansikkakarintie, 23310 Taivassalo","outdoor",false,"https://verkkokauppa.taivassalo.fi/tuote/mansikkakarin-saunarakennus/","ed4c6debffc42737852e6faafa34e48b077b0e615cd425be4fe960227799cc28","2027-04-30",["gym","hotTub","cafe"],[]],
+    ].some(([id,venueName,website,address,environment,reservationOnly,url,digest,reviewBy,keys,shape])=>
+      section.id===id&&section.name===venueName&&section.website===website&&(section.address??null)===address&&section.environment===environment&&
+      Boolean(section.reservationOnly)===reservationOnly&&entry.sectionId===id&&entry.url===url&&entry.digest===digest&&
+      negativeEnd===reviewBy&&keys.includes(key)&&Boolean(note)&&available===false&&section.pools?.length===shape.length&&
+      shape.every(([name,kind,quantity])=>section.pools.some(p=>p.name===name&&(p.kind??null)===kind&&(p.quantity??1)===quantity)));
+    if(entry.scoped114Amenity&&!scoped114Amenity)continue;
     const seasonalBabySwim = !entry.scoped105Amenity && !espooCouncil && key === "babysim";
     const laguuniWinterOffer = entry.url === "https://shop.laguuniin.fi/fi_FI" && key === "sauna" &&
       section.id === "fi-laguuni-mustikkamaa-talviuintipaikka";
@@ -973,11 +1002,11 @@ export function recordFinnishVisitorFacts(section, entry, checkedAt, rechecked =
       negativeEnd===(exactCoolInventory[2]??"2027-06-30") && section.environment==="indoor" &&
       (!coolInventoryAdditions[section.id] || section.poolCount===undefined) && section.pools?.length===exactCoolInventory[1].length &&
       exactCoolInventory[1].every(expected=>section.pools.some(p=>sameCoolInventoryPool(p,expected)));
-    if (negativeEnd !== undefined && (available !== false || !((seasonalBabySwim && !lahtiInventory && !liprakkaInventory && !coolInventorySource) || espooConfiguration || laguuniWinterOffer || lahtiConfiguration || liprakkaConfiguration || coolConfiguration || kamppiCurrentGym || orivesiSeparateGym || kurikkaPublicGym || laitilaSeparateGym || separatePublicGym || heinavesiSeparateGym || distinctGymVisitorScope || ohrasaariSeparateGym || vaasaSeparateClubSauna || sotkuWinterAmenities || scoped105Amenity || scoped106Amenity || scoped107Amenity || scoped108Amenity || scoped109Amenity || scoped110Amenity || scoped111Amenity || scoped112Amenity || scoped113Amenity || eskolaCitySite || ouluTower || allasOutdoorWhirlpool || kuhmoPadasjokiWhirlpool || piispalaWhirlpool || matchesReviewedSeparateIndoorWhirlpool(section,entry,key,negativeEnd) || exactOutdoorNegative(section,entry,key,negativeEnd) || solbackaPoolLadder) ||
+    if (negativeEnd !== undefined && (available !== false || !((seasonalBabySwim && !lahtiInventory && !liprakkaInventory && !coolInventorySource) || espooConfiguration || laguuniWinterOffer || lahtiConfiguration || liprakkaConfiguration || coolConfiguration || kamppiCurrentGym || orivesiSeparateGym || kurikkaPublicGym || laitilaSeparateGym || separatePublicGym || heinavesiSeparateGym || distinctGymVisitorScope || ohrasaariSeparateGym || vaasaSeparateClubSauna || sotkuWinterAmenities || scoped105Amenity || scoped106Amenity || scoped107Amenity || scoped108Amenity || scoped109Amenity || scoped110Amenity || scoped111Amenity || scoped112Amenity || scoped113Amenity || scoped114Amenity || eskolaCitySite || ouluTower || allasOutdoorWhirlpool || kuhmoPadasjokiWhirlpool || piispalaWhirlpool || matchesReviewedSeparateIndoorWhirlpool(section,entry,key,negativeEnd) || exactOutdoorNegative(section,entry,key,negativeEnd) || solbackaPoolLadder) ||
         entry.sectionId !== section.id || !/^\d{4}-\d{2}-\d{2}$/u.test(negativeEnd) ||
         !Number.isFinite(Date.parse(negativeEnd)) || prior?.validTo && prior.validTo !== negativeEnd)) continue;
     const negativeExpired = negativeEnd && dateIn({checkedAt}) > negativeEnd;
-    if (courseEnd !== undefined && (!available || !(["classes", "babysim"].includes(key) || (kemiExistingBubble || siilasPhysicalSauna || vahajarviSeasonalTower || vartiokylaSeasonalSauna || stGeorgeAccessibleRoute || aaltoOutdoorRest || apparaOutdoorRest || scoped110Positive || scoped111Positive || vasatokkaAccessibleRoute) && entry.positiveProofThrough !== undefined) ||
+    if (courseEnd !== undefined && (!available || !(["classes", "babysim"].includes(key) || (kemiExistingBubble || siilasPhysicalSauna || vahajarviSeasonalTower || vartiokylaSeasonalSauna || stGeorgeAccessibleRoute || aaltoOutdoorRest || apparaOutdoorRest || scoped110Positive || scoped111Positive || scoped114Positive || vasatokkaAccessibleRoute) && entry.positiveProofThrough !== undefined) ||
         entry.sectionId !== section.id || !/^\d{4}-\d{2}-\d{2}$/u.test(courseEnd) ||
         !Number.isFinite(Date.parse(courseEnd)) || dateIn({checkedAt}) > courseEnd ||
         prior?.validTo && prior.validTo !== courseEnd)) continue;

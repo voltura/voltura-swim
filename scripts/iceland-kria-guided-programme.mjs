@@ -10,9 +10,9 @@ export const kriaGuidedProgrammeReview={
   sectionId:id,destination:["Kría fargufa","Kría fargufa","0000","Kría fargufa","Við bryggjuna í Gufunesi, 112 Reykjavík","mixed",true],
   website,url:"https://www.kriafargufa.is/gufu-og-gaedastundir",
   checkedAt:"2027-01-01T18:02:34.178Z",digest:"f509dd8d239842252597497dd889a14d7278c8816d806226318397151b3dc044",
-  kriaGuidedProgramme:true,until,absent:["classes"],
-  amenities:{classes:"Kría fargufa er ekki með leiddar sánur eða sánugús, hvorki í almennri gufu né einkagufum."},
-  amenityGuidance:{classes:"Rekstraraðili Kríu fargufu tekur skýrt fram að venjulegar almennar og einkagufur feli ekki í sér leiddar sánur eða sánugús. Gestgjafi sér um eldinn. Þetta á aðeins við venjulega gufutíma; sérstakir viðburðir geta verið auglýstir sér."},
+  kriaGuidedProgramme:true,until,
+  visitProof:"Kría fargufa er ekki með leiddar sánur eða sánugús, hvorki í almennri gufu né einkagufum.",
+  note:"Samkvæmt upplýsingum Kríu fargufu 1. janúar 2027 fela venjulegar almennar og einkagufur ekki í sér leiddar sánur eða sánugús; sérstakir viðburðir geta verið auglýstir sér. Athugið nýjustu dagskrá hjá rekstraraðila.",
 };
 export function recordKriaGuidedProgramme(section,review,source){
   const pin=kriaGuidedProgrammeReview,prior=section.amenities.classes;
@@ -20,10 +20,14 @@ export function recordKriaGuidedProgramme(section,review,source){
       section.website!==website||section.address!==pin.destination[4]||section.environment!=="mixed"||
       section.reservationOnly!==true||section.poolCount!=null||!Array.isArray(section.pools)||section.pools.length!==0||
       source.url!==pin.url||!(Date.parse(source.checkedAt)>=Date.parse(pin.checkedAt))||
-      !(Date.parse(source.checkedAt)<Date.parse(until))||!isDeepStrictEqual(prior,{available:null}))return false;
-  section.amenities.classes={available:false,source:{url:pin.url,checkedAt:pin.checkedAt},
-    validTo};
-  const note="Samkvæmt upplýsingum Kríu fargufu 1. janúar 2027 fela venjulegar almennar og einkagufur ekki í sér leiddar sánur eða sánugús; sérstakir viðburðir geta verið auglýstir sér. Athugið nýjustu dagskrá hjá rekstraraðila.";
-  if(Array.isArray(section.visit?.notes)&&section.visit.links?.some(link=>link.url===pin.url)&&!section.visit.notes.includes(note))section.visit.notes.push(note);
-  return true;
+      !(Date.parse(source.checkedAt)<Date.parse(until)))return false;
+  // No guided sauna ritual does not establish absence of group exercise.
+  let changed=false;
+  if(isDeepStrictEqual(prior,{available:false,source:{url:pin.url,checkedAt:pin.checkedAt},validTo})){
+    section.amenities.classes={available:null};changed=true;
+  }
+  if(Array.isArray(section.visit?.notes)&&section.visit.links?.some(link=>link.url===pin.url)&&!section.visit.notes.includes(pin.note)){
+    section.visit.notes.push(pin.note);changed=true;
+  }
+  return changed;
 }

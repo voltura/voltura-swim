@@ -450,6 +450,19 @@ test("Seasonal and on-site amenities require the reviewed venue heading and visi
     const header = heading ? "<" + tag + ">" + heading + "</" + tag + ">" : "";
     const html = official(url ?? venues.find(v => v.id === id).url, title, header + "<p>" + content + "</p>");
     const current = await readFilters(id, html);
+    if(key==="cafe"&&["kusthotellet-styrso-havskuren","hotell-hogland-wellness","hotel-strana-ocean-spa"].includes(id)){
+      // Exact former restaurant/package wording still does not establish
+      // an ordinary on-site café. The dedicated current multi-source
+      // scope tests preserve those historical package/restaurant notes
+      // plus independent café proof without reintroducing a filter.
+      assert.equal(current.amenities[key],undefined,id);
+      assert.equal((await readFilters(id,html.replace(heading||title,"Övriga bad"))).amenities[key],undefined,id);
+      assert.equal((await readFilters(id,html.replaceAll("<p>","<p hidden>"))).amenities[key],undefined,id);
+      const stale=await readFilters(id,"<title>Unavailable</title>",current);
+      assert.equal(stale.amenities[key],undefined,id);
+      assert.deepEqual(stale.visit,current.visit,id);
+      continue;
+    }
     assert.equal(current.amenities[key]?.available, true, id);
     assert.equal(current.amenities[key].source.checkedAt, stamp, id);
     assert.equal((await readFilters(id, html.replace(heading || title, "Övriga bad"))).amenities[key], undefined, id);
